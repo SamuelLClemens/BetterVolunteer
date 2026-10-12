@@ -14,7 +14,7 @@ Open only the files a task needs.
 - `.claude/launch.json` (11)
 
 ## .github
-- `.github/workflows/guards.yml` (60) Guards: project checks, lint, tests on SQLite and PostgreSQL, deploy checklist, dependency audit and secret scan.
+- `.github/workflows/guards.yml` (63) Guards: project checks, lint, tests on SQLite and PostgreSQL, deploy checklist, dependency audit and secret scan.
 
 ## apps
 - `apps/__init__.py` (0)
