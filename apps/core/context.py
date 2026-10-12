@@ -1,10 +1,10 @@
-"""Template context for the shell: navigation items and this page's address in every language."""
+"""Template context for the shell: navigation for this person's context and this page's address in every language."""
 
 from django.conf import settings
-from django.urls import reverse, translate_url
+from django.urls import translate_url
 from django.utils.translation import get_language, get_language_info
 
-from .nav import NAV
+from .nav import context_of, current, items_for
 
 
 def shell(request):
@@ -20,9 +20,23 @@ def shell(request):
                 "url": translate_url(path, code),
             }
         )
+    items = items_for(context_of(request), getattr(request, "org", None))
+    here = current(request.path, [url for _item, url in items])
     nav = [
-        {"label": item.label, "url": reverse(item.url_name) + item.anchor, "icon": item.icon}
-        for item in NAV
+        {
+            "label": item.label,
+            "url": url,
+            "icon": item.icon,
+            "show": item.show,
+            "current": url == here,
+        }
+        for item, url in items
     ]
+    bar = [entry for entry in nav if entry["show"] != "header"]
     short = (get_language() or "en").split("-")[0].upper()
-    return {"alternates": alternates, "nav": nav, "lang_short": short}
+    return {
+        "alternates": alternates,
+        "nav_top": [entry for entry in nav if entry["show"] != "bar"],
+        "nav_bar": bar if len(bar) >= 2 else [],  # one tab is not navigation
+        "lang_short": short,
+    }

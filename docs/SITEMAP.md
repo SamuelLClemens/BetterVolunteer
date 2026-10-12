@@ -1,0 +1,74 @@
+# Site map and navigation
+
+The page contract for every slice: build each page at the path and URL name below. Its
+navigation item then appears on its own, because `apps/core/nav.py` hides items whose page
+does not exist yet.
+
+## Who uses the site
+- One account per person. Nonprofits and businesses are organisations that people run
+  (owner, admin, coordinator, staff), like LinkedIn pages. One person can volunteer and run
+  an organisation from the same account.
+- The landing page asks one question with three doors: volunteers, nonprofits, businesses.
+  The door a person came through is saved at sign-up as their start (C1).
+- Navigation follows the context: visitor (signed out), member (signed in), and nonprofit or
+  business (inside `/o/<org>/manage/`, where the organisation views set `request.org`, C2).
+  The context comes from the URL, so links, bookmarks and the back button always work.
+
+## Fast paths (taps from the landing page)
+- Volunteer: door → opportunities near you (1) → a volunteer day (2) → Join. Looking needs no
+  account; Join asks for an email code or a passkey, then completes the join (C1).
+- Nonprofit: door → nonprofit page (1) → Register (2) → registry lookup fills the details (C3)
+  → first volunteer day.
+- Business: door → business page (1) → Register (2) → choose a plan → first reward.
+- Returning: signed-in people never see the landing page; `/` opens their start page (member
+  home, or the dashboard of the organisation they run).
+- On the day: member home shows a "Now" card that opens check-in in one tap; businesses have
+  Scan and coordinators have Verify in their bottom bar.
+
+## Pages (under `/<lang>/`; the URL names are the contract)
+| Path | URL name | What | Slice |
+|---|---|---|---|
+| `/` | `pages:home` | landing with three doors; signed in → start page | A1, A3, C1 |
+| `/opportunities/` | `events:list` | opportunities near you: list, map, filters | A3, C5 |
+| `/opportunities/<id>/` | `events:detail` | a volunteer day: join, add to calendar, check in | C4, C7 |
+| `/calendar/` | `events:calendar` | volunteer days by date; "Mine" when signed in | C4 |
+| `/nonprofits/`, `/businesses/` | `pages:nonprofits`, `pages:businesses` | what each gets; Register | A3, B3 |
+| `/levels/`, `/plans/`, `/about/` | `pages:levels`, `pages:plans`, `pages:about` | levels, sponsorship plans, story and team | B3 |
+| `/login/`, `/join/?as=<door>` | `accounts:login`, `accounts:join` | passkey or email code; sign-up keeps the door | C1 |
+| `/settings/` | `accounts:settings` | account, privacy, notifications, export, delete | C1 |
+| `/home/` | `home:index` | Now, Next, hours, level, suggestions; feed from E2 | C1 |
+| `/hours/` | `hours:mine` | my hours: log, pending, verified | C6 |
+| `/card/` | `levels:card` | member card (offline in F1, Wallet pass in D6) | C9 |
+| `/rewards/` | `rewards:mine` | level, discounts, vouchers, donate a reward | D2 |
+| `/people/` | `social:people` | people you may have met, following, invite | C12 |
+| `/profile/`, `/u/<handle>/` | `profiles:me`, `profiles:detail` | passport (members only by default) | C10 |
+| `/o/new/?kind=<door>` | `orgs:new` | register a nonprofit or a business | C2 |
+| `/o/<org>/` | `orgs:page` | the organisation's public page | C2 |
+| `/o/<org>/manage/` | `orgs:dashboard` | today, waiting for verification, totals | C2 |
+| `/o/<org>/manage/days/` | `events:manage` | volunteer days; live check-in board | C4, C7 |
+| `/o/<org>/manage/verify/` | `hours:queue` | verification queue | C6 |
+| `/o/<org>/manage/volunteers/` | `ratings:volunteers` | volunteers, private ratings, endorsements | C8 |
+| `/o/<org>/manage/offers/`, `…/scan/` | `rewards:offers`, `rewards:scan` | rewards on offer; scan a member card | D2 |
+| `/o/<org>/manage/team/`, `…/page/` | `orgs:team`, `orgs:edit` | people and roles; edit the public page | C2 |
+| `/o/<org>/manage/plan/` | `sponsors:plan` | plan, post quota, "Amplified by" | D1 |
+
+Short links without a language prefix, for posters and cards: `/c/<token>` (`checkin:qr`,
+the rotating check-in code, C7), `/v/<code>` (`credentials:verify`, a service record or member
+card, C9 and C11), `/healthz` (A1).
+
+## Navigation (`apps/core/nav.py`)
+- Visitor: Home · Explore · Calendar · Log in. Wide screens add For nonprofits, For businesses
+  and a Join button.
+- Member: Home · Explore · Calendar · Rewards · Profile. The account menu (C1) holds Hours,
+  People, Settings, the organisations the person runs, and Log out.
+- Nonprofit: Dashboard · Events · Verify · Volunteers · Profile.
+- Business: Dashboard · Offers · Scan · Team · Profile.
+- Phones show these in the bottom bar once at least two exist; wide screens show them in the
+  header, where the logo is Home. The current section carries `aria-current="page"`.
+
+## Rules that keep it fast
+- Server-rendered pages, no client framework; each page's first screen works at 375 px.
+- One primary action per page. Forms ask only for what is needed now: sign-up is an email.
+- Location is asked for only when someone taps "Use my location" or "Check in".
+- A link that needs an account goes to log in with `next`, then straight back to the action.
+- URL slugs are English in every language; the prefix carries the language.

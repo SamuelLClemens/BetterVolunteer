@@ -1,0 +1,211 @@
+/* Shared page parts: audience tones, page header band, sections, benefit cards, numbered steps, dark closing band, empty state, cross-links. */
+.for-volunteers {
+  --tone: var(--c-teal);
+  --on-tone: #0b0b0b;
+}
+
+.for-nonprofits {
+  --tone: var(--c-pink);
+  --on-tone: var(--c-white);
+}
+
+.for-businesses {
+  --tone: var(--c-blue);
+  --on-tone: var(--c-white);
+}
+
+.page-head {
+  padding: var(--s-7) var(--s-4) var(--s-6);
+  background: var(--c-ink);
+  color: var(--c-white);
+  border-block-end: 6px solid var(--tone, var(--c-teal));
+}
+
+.page-head > * {
+  max-inline-size: 46rem;
+  margin-inline: auto;
+}
+
+.page-head h1 {
+  margin-block: 0;
+  font-size: var(--fs-4);
+  line-height: 1.15;
+}
+
+.eyebrow {
+  margin-block: 0 var(--s-2);
+  color: color-mix(in srgb, var(--tone, var(--c-teal)) 60%, var(--c-white));
+  font-size: var(--fs-0);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lead {
+  margin-block: var(--s-4) 0;
+  color: #e6e6e6;
+  font-size: var(--fs-2);
+  line-height: 1.45;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-block-start: var(--s-5);
+}
+
+.section {
+  max-inline-size: var(--max-w);
+  margin-inline: auto;
+  padding: var(--s-7) var(--s-4);
+}
+
+.section + .section {
+  padding-block-start: 0;
+}
+
+.section > h2 {
+  margin-block: 0;
+  font-size: var(--fs-4);
+  text-align: center;
+}
+
+.cards,
+.steps {
+  display: grid;
+  gap: var(--s-4);
+  margin: var(--s-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .cards,
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card,
+.steps li {
+  padding: var(--s-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.card {
+  border-block-start: 4px solid var(--tone, var(--c-teal));
+  box-shadow: var(--shadow);
+}
+
+.card h3,
+.steps h3 {
+  margin-block: 0 var(--s-2);
+  font-size: var(--fs-2);
+}
+
+.card p,
+.steps p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.steps {
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  margin-block-end: var(--s-3);
+  border-radius: 50%;
+  background: var(--tone, var(--c-teal));
+  color: var(--on-tone, var(--on-accent));
+  font-weight: 900;
+}
+
+.band {
+  padding: var(--s-8) var(--s-4);
+  background: var(--c-ink);
+  color: #f2f2f2;
+  text-align: center;
+}
+
+.band h2 {
+  margin-block-start: 0;
+  color: var(--c-teal);
+  font-size: var(--fs-4);
+}
+
+.band p {
+  max-inline-size: 38rem;
+  margin-inline: auto;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-3);
+  padding: var(--s-6) var(--s-5);
+  background: var(--surface);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.empty .icon {
+  inline-size: 44px;
+  block-size: 44px;
+  color: var(--accent-text);
+}
+
+.empty h2 {
+  margin: 0;
+  font-size: var(--fs-2);
+}
+
+.empty p {
+  max-inline-size: 34rem;
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.empty a {
+  color: var(--link);
+  font-weight: 700;
+}
+
+.cross {
+  display: grid;
+  gap: var(--s-3);
+}
+
+@media (min-width: 900px) {
+  .cross {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cross a {
+  display: block;
+  padding: var(--s-4) var(--s-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--link);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cross a:hover {
+  border-color: var(--c-teal);
+}
