@@ -1,0 +1,6 @@
+{# Phone-only bottom tab bar, as in the 2017 mock-ups; hidden on wide screens. #}
+{% load i18n %}
+<nav class="bottombar" aria-label="{% translate 'Quick links' %}">
+  {% for item in nav %}<a href="{{ item.url }}">{% include "core/_icon.html" with name=item.icon %}<span>{{ item.label }}</span></a>
+  {% endfor %}
+</nav>

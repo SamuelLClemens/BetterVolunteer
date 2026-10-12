@@ -1,4 +1,4 @@
-# Guards: project checks and a secret scan on every pull request and every push to main.
+# Guards: project checks, lint, tests on SQLite and PostgreSQL, deploy checklist, dependency audit and secret scan.
 name: guards
 on:
   pull_request:
@@ -9,14 +9,50 @@ permissions:
 jobs:
   guards:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: bv
+          POSTGRES_PASSWORD: bv
+          POSTGRES_DB: bv
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+      - name: Install dependencies
+        run: uv sync --locked
       - name: Project guards
         if: ${{ !cancelled() }}
-        run: python3 scripts/check.py
+        run: uv run python scripts/check.py
+      - name: Lint
+        if: ${{ !cancelled() }}
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: Tests (SQLite)
+        if: ${{ !cancelled() }}
+        run: uv run pytest
+      - name: Tests (PostgreSQL)
+        if: ${{ !cancelled() }}
+        env:
+          DATABASE_URL: postgres://bv:bv@localhost:5432/bv
+        run: uv run pytest
+      - name: Migrations are complete
+        if: ${{ !cancelled() }}
+        run: uv run python manage.py makemigrations --check --dry-run
+      - name: Deploy checklist
+        if: ${{ !cancelled() }}
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.prod
+          DJANGO_ALLOWED_HOSTS: bettervolunteer.com
+        run: DJANGO_SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(50))')" uv run python manage.py check --deploy --fail-level WARNING
+      - name: Dependency audit
+        if: ${{ !cancelled() }}
+        run: uv export --format requirements-txt --no-hashes > "$RUNNER_TEMP/requirements.txt" && uvx pip-audit -r "$RUNNER_TEMP/requirements.txt"
       - name: Secret scan (gitleaks)
         if: ${{ !cancelled() }}
         uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0

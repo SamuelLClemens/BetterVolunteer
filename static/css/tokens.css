@@ -1,0 +1,76 @@
+/* Design tokens: colour, type, spacing, radius and shadow for light and dark themes (change brand values here). */
+:root {
+  /* Brand colours (2018 site and deck; logo colours are sampled in slice B1) */
+  --c-teal: #4ecac2;
+  --c-teal-deep: #1a7a73;
+  --c-pink: #c94e8e;
+  --c-blue: #2a78ca;
+  --c-sky: #7bb0e7;
+  --c-ink: #141414;
+  --c-white: #ffffff;
+  --c-coral: #e07b6e;
+  --c-navy: #2c3a4f;
+  --c-sand: #dcc08b;
+
+  /* Theme (light) */
+  --bg: #f6f6f3;
+  --surface: #ffffff;
+  --text: #141414;
+  --text-muted: #4f4f4f;
+  --border: #e2e2dc;
+  --accent: var(--c-teal);
+  --accent-text: var(--c-teal-deep);
+  --on-accent: #0b0b0b;
+  --link: #1d64a8;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 6px 20px rgb(0 0 0 / 0.06);
+
+  /* Type: system fonts until slice B2 measures and self-hosts a family per script */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Hebrew",
+    "Noto Sans Arabic", "Noto Sans Devanagari", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --fs-0: 0.875rem;
+  --fs-1: 1rem;
+  --fs-2: 1.25rem;
+  --fs-3: clamp(1.25rem, 3.2vw, 1.6rem);
+  --fs-4: clamp(1.75rem, 4.5vw, 2.4rem);
+  --fs-hero: clamp(2.4rem, 10vw, 5.75rem);
+  --lh: 1.55;
+
+  /* Space, shape, layout */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4.5rem;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --topbar-h: 60px;
+  --bottombar-h: 64px;
+  --max-w: 72rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e0e0e;
+    --surface: #1a1a1a;
+    --text: #f2f2f2;
+    --text-muted: #bdbdbd;
+    --border: #2d2d2d;
+    --accent-text: var(--c-teal);
+    --link: var(--c-sky);
+    --shadow: none;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0e0e0e;
+  --surface: #1a1a1a;
+  --text: #f2f2f2;
+  --text-muted: #bdbdbd;
+  --border: #2d2d2d;
+  --accent-text: var(--c-teal);
+  --link: var(--c-sky);
+  --shadow: none;
+}

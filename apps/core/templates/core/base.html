@@ -1,0 +1,27 @@
+{# Page skeleton: language and text direction, links to every language version, shell and the content block. #}
+{% load static i18n %}{% get_current_language as LANG %}{% get_current_language_bidi as RTL %}
+<!doctype html>
+<html lang="{{ LANG }}" dir="{% if RTL %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% translate "Better Volunteer" %}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{% translate "A network of volunteers, nonprofits and businesses empowering community service" %}{% endblock %}">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#141414">
+  {% for alt in alternates %}<link rel="alternate" hreflang="{{ alt.code }}" href="{{ request.scheme }}://{{ request.get_host }}{{ alt.url }}">
+  {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ request.scheme }}://{{ request.get_host }}{{ alternates.0.url }}">
+  <link rel="icon" href="{% static 'core/img/logo-interim.png' %}">
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'core/shell.css' %}">
+  {% block styles %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">{% translate "Skip to content" %}</a>
+  {% include "core/_header.html" %}
+  <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+  {% include "core/_footer.html" %}
+  {% include "core/_bottombar.html" %}
+</body>
+</html>

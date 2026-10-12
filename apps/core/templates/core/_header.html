@@ -1,0 +1,12 @@
+{# Top bar: logo and name, main navigation on wide screens, and the language menu. #}
+{% load i18n static %}
+<header class="topbar">
+  <a class="brand" href="{% url 'pages:home' %}" aria-label="{% translate 'Better Volunteer home' %}">
+    <img class="brand-logo" src="{% static 'core/img/logo-interim.png' %}" alt="" width="40" height="40">
+    <span class="brand-name">{% translate "Better Volunteer" %}</span>
+  </a>
+  <nav class="topnav" aria-label="{% translate 'Main navigation' %}">
+    {% for item in nav %}<a href="{{ item.url }}">{{ item.label }}</a>{% endfor %}
+  </nav>
+  {% include "core/_lang_switcher.html" %}
+</header>
