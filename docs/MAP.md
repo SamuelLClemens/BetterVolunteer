@@ -15,7 +15,7 @@ Open only the files a task needs.
 
 ## .github
 - `.github/workflows/deploy.yml` (88) Deploy to Cloud Run after the guards pass on main: build, push, migrate Neon, update the service, smoke test the live URL.
-- `.github/workflows/guards.yml` (90) Guards: project checks, lint, tests on SQLite and PostgreSQL, deploy checklist, dependency audit and secret scan.
+- `.github/workflows/guards.yml` (93) Guards: project checks, lint, tests on SQLite and PostgreSQL, deploy checklist, dependency audit and secret scan.
 
 ## apps
 - `apps/__init__.py` (0)
