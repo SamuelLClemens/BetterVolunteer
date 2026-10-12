@@ -1,0 +1,61 @@
+# Better Volunteer — project rules (read first, every session)
+
+bettervolunteer.com: volunteers log hours (verified by location, QR or the organizer), climb 30 levels and earn rewards funded by businesses, inside a community. Hebrew name: עדיף להתנדב. Launch: Israel and the USA; global app in 10 languages.
+
+## Session start (keeps token use low)
+1. Read this file, `docs/HANDOFF.md` and `docs/MAP.md`. Do not explore the repository.
+2. Open only the feature folder the task names. Target: at most 4 files read per change.
+3. One slice per session (`docs/PLAN.md`), on a `feat/<slice>` branch. Sonnet builds; Haiku runs translation sweeps.
+
+## Stack
+- Django 6 on Python 3.13 (uv). Server-rendered templates; htmx (self-hosted) only when a slice needs it. No Node, no build step.
+- SQLite locally; PostgreSQL in CI and production (Neon). Hosting: Cloud Run, europe-west1 (slice A2).
+
+## Commands
+- Run: `bash scripts/dev.sh` → http://127.0.0.1:8770/
+- Guards: `uv run python scripts/check.py` (runs every check, lists every failure)
+- Tests: `uv run pytest` · Lint: `uv run ruff check . && uv run ruff format --check .`
+- Map: `uv run python scripts/map.py` (after adding, removing or editing files)
+- Translations: `uv run python scripts/i18n.py extract|todo|fill|compile|stats`
+- Screenshots: `uv run python scripts/shot.py --serve /en/ /he/` (375 and 1280 px; prints file paths)
+
+## Layout
+- `config/` settings (base, dev, test, prod) and URLs.
+- `apps/<feature>/` everything for one feature: README.md, models, views, urls, services.py (rules), templates/<feature>/, static/<feature>/, locale/, tests/.
+- `static/css/tokens.css` design tokens · `static/css/base.css` shared base styles.
+- `data/` editable data files (levels, causes, plans), added by their slices.
+- `scripts/` guards and tools · `docs/` PLAN, HANDOFF, MAP (generated).
+
+## Conventions (enforced by scripts/check.py)
+- Files: at most 300 lines (migrations, vendor and .po exempt); feature README at most 30; this file at most 100; HANDOFF at most 40.
+- Line 1 of every .py, .html, .js and .css file states its purpose; `docs/MAP.md` is built from those lines.
+- CSS: colours and sizes from tokens; logical properties only (`margin-inline-start`, never `margin-left`) so Hebrew and Arabic lay out correctly; no inline styles or scripts (strict CSP).
+- Text: English in templates via `{% translate %}` or `{% blocktranslate trimmed %}`, and `gettext` in Python. Translations live in each feature's `locale/`; `.mo` files are generated and gitignored.
+- Rules (who may do what) live in `services.py`, with tests for anonymous, other-organisation and owner access.
+- New page = view + template + URL inside its feature; register navigation in `apps/core/nav.py`.
+
+## Change recipes
+- Home page text → `apps/pages/templates/pages/home.html`, then `i18n.py extract` (changed strings appear in `todo`).
+- Colours, spacing, type scale → `static/css/tokens.css`.
+- Header, bottom bar, footer, language menu → `apps/core/templates/core/_*.html` and `apps/core/static/core/shell.css`.
+- Navigation items → `apps/core/nav.py`.
+- Security headers → `config/settings/base.py` (CSP, Permissions-Policy) and `apps/core/middleware.py`.
+- Add a language → `LANGUAGES` in `config/settings/base.py` and `LANGS` in `scripts/i18n.py` and `scripts/check.py`; then `i18n.py extract`, translate, `compile`.
+- Translation sweep → `i18n.py todo --lang he`, write translations into a fill file, `i18n.py fill <file>`, then `compile`.
+
+## Languages
+en (source), he and ar (right-to-left), ru, es, fr, pt-br, de, zh-hans, hi. Brand name "Better Volunteer"; Hebrew pages use "עדיף להתנדב". Machine translations await native review (slice T2).
+
+## Brand non-negotiables
+- Logo: flying black figure, red cape, Earth head showing the Americas, BV monogram. Improve, never change.
+- The crowd hero and "Amplify Your Altruism" stay. The archived hero lives only in `local-assets/` (gitignored) until it is licensed or faithfully recreated (slice B3). Never use the watermarked 2018 "Join the revolution" band image.
+
+## Git and security
+- `main` is the integration branch: work on `feat/<slice>`, open a pull request, delete the branch after merge.
+- Stage named files only; run `git branch --show-current` and `git status` before every commit.
+- Never commit secrets, personal data or office/data files (.xlsx, .csv, .pptx, .docx, .pdf); check.py blocks them. Fixtures use synthetic people at example.com.
+- Legal questions (trademark, privacy, rewards, tax, minors) go to Omer Hanegbi or Omri Siri; record outcomes in `docs/PLAN.md`.
+
+## Gotchas
+- The in-app Browser pane cannot measure layout; use `scripts/shot.py` (headless Chrome) for screenshots.
+- No GNU gettext on this Mac: `scripts/i18n.py` (polib) replaces makemessages and compilemessages.
