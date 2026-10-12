@@ -1,0 +1,45 @@
+# Python project: dependencies (managed by uv), test runner and linter settings.
+[project]
+name = "bettervolunteer"
+version = "0.1.0"
+description = "Better Volunteer: verified volunteer hours, levels and rewards from businesses."
+requires-python = ">=3.13"
+dependencies = [
+    "django>=6.0",
+    "whitenoise>=6.9",
+    "dj-database-url>=2.3",
+    "psycopg[binary]>=3.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-django>=4.10",
+    "ruff>=0.12",
+    "polib>=1.2",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+addopts = "-q --import-mode=importlib"
+# WhiteNoise warns that staticfiles/ is missing; it is only built for deployment.
+filterwarnings = ["ignore:No directory at:UserWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["**/migrations/**"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ", "S"]
+ignore = ["E501"]  # the formatter governs code width; long purpose lines in docstrings are fine
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101", "S105", "S106"]
+"conftest.py" = ["S101"]
+"scripts/**" = ["E501", "S310", "S603", "S607", "UP031"]
+"config/settings/dev.py" = ["S105"]

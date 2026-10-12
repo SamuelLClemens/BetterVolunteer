@@ -1,0 +1,55 @@
+{# Home page: crowd hero with "Amplify Your Altruism", the network line, who it is for, how it works and the pilot note. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Better Volunteer" %} · {% translate "Amplify Your Altruism" %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'pages/home.css' %}">{% endblock %}
+{% block content %}
+<section class="hero{% if hero_url %} hero-has-image{% endif %}" aria-labelledby="hero-title">
+  {% if hero_url %}<img class="hero-img" src="{{ hero_url }}" alt="" width="1920" height="1080" fetchpriority="high">{% endif %}
+  <div class="hero-inner">
+    <h1 id="hero-title" class="hero-title">{% translate "Better Volunteer" %}</h1>
+    <p class="hero-tagline">{% translate "Amplify Your Altruism" %}</p>
+    <div class="hero-actions">
+      <a class="btn btn-ghost" href="#how">{% translate "Learn more" %}</a>
+      <a class="btn btn-primary" href="#join">{% translate "Stay in touch" %}</a>
+    </div>
+  </div>
+</section>
+
+<section class="network">
+  <p>{% translate "A network of volunteers, nonprofits and businesses empowering community service" %}</p>
+</section>
+
+<section class="audiences" aria-labelledby="audiences-title">
+  <h2 id="audiences-title" class="visually-hidden">{% translate "Who it is for" %}</h2>
+  <article class="audience audience-volunteers">
+    <h3>{% translate "Volunteers" %}</h3>
+    <p class="audience-lead">{% translate "Get more out of volunteering" %}</p>
+    <p>{% translate "Log verified hours, climb 30 levels and redeem or donate rewards from businesses that share your values." %}</p>
+  </article>
+  <article class="audience audience-nonprofits">
+    <h3>{% translate "Nonprofits" %}</h3>
+    <p class="audience-lead">{% translate "Revolutionize volunteering" %}</p>
+    <p>{% translate "Post volunteer days, check volunteers in by location and verify hours in one tap." %}</p>
+  </article>
+  <article class="audience audience-businesses">
+    <h3>{% translate "Businesses" %}</h3>
+    <p class="audience-lead">{% translate "Get more customers by doing more for the community" %}</p>
+    <p>{% translate "Reward verified volunteers with discounts and gifts, and be seen as an official sponsor." %}</p>
+  </article>
+</section>
+
+<section id="how" class="how" aria-labelledby="how-title">
+  <h2 id="how-title">{% translate "How it works" %}</h2>
+  <ol class="steps">
+    <li><h3>{% translate "Volunteer" %}</h3><p>{% translate "Join a volunteer day near you and check in when you arrive." %}</p></li>
+    <li><h3>{% translate "Get verified" %}</h3><p>{% translate "Your location and the organizer confirm your hours." %}</p></li>
+    <li><h3>{% translate "Get rewarded" %}</h3><p>{% translate "Every verified hour moves you up a level and unlocks thank-you rewards." %}</p></li>
+  </ol>
+</section>
+
+<section id="join" class="join" aria-labelledby="join-title">
+  <h2 id="join-title">{% translate "Join the revolution" %}</h2>
+  <p>{% translate "Better Volunteer is opening in Israel and the United States. During the pilot, accounts are by invitation." %}</p>
+</section>
+{% endblock %}

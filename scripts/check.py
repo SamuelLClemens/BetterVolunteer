@@ -19,8 +19,18 @@ LIMITS = {"CLAUDE.md": 100, "docs/HANDOFF.md": 40}
 README_MAX = 30
 SOURCE_EXT = (".py", ".html", ".js", ".css")
 EXEMPT = ("/migrations/", "static/vendor/", "/vendor/")
-BLOCKED_EXT = (".xlsx", ".xls", ".csv", ".pptx", ".docx", ".pdf", ".sqlite3", ".pem", ".key", ".p12")
-LANGS = ("he", "ar", "ru", "es", "fr", "pt_BR", "de", "zh_Hans", "hi")
+BLOCKED_EXT = (
+    ".xlsx",
+    ".xls",
+    ".csv",
+    ".pptx",
+    ".docx",
+    ".pdf",
+    ".sqlite3",
+    ".pem",
+    ".key",
+    ".p12",
+)
 JSC = "/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc"
 STARTS = {".py": ('"""', "#"), ".html": ("{#",), ".js": ("//", "/*"), ".css": ("/*",)}
 PHYSICAL = re.compile(
@@ -36,14 +46,20 @@ SECRET_PATTERNS = (
     ("Stripe live key", re.compile(r"\b(?:sk|rk)_live_[0-9A-Za-z]{20,}")),
     ("Slack token", re.compile(r"\bxox[abposr]-[0-9A-Za-z-]{10,}")),
     ("Resend API key", re.compile(r"\bre_[0-9A-Za-z]{8,}_[0-9A-Za-z]{16,}")),
-    ("database URL with a password", re.compile(r"\b(?:postgres(?:ql)?|mysql)://[^\s:/@]+:[^\s@/]+@(?!localhost|127\.0\.0\.1)")),
+    (
+        "database URL with a password",
+        re.compile(r"\b(?:postgres(?:ql)?|mysql)://[^\s:/@]+:[^\s@/]+@(?!localhost|127\.0\.0\.1)"),
+    ),
 )
-ASSIGNMENT = re.compile(r"(?i)\b(?:secret|token|password|passwd|api_?key|private_?key)\w*[\"']?\s*[:=]\s*[\"']([^\"'\s]{20,})[\"']")
+ASSIGNMENT = re.compile(
+    r"(?i)\b(?:secret|token|password|passwd|api_?key|private_?key)\w*[\"']?\s*[:=]\s*[\"']([^\"'\s]{20,})[\"']"
+)
 PLACEHOLDER = ("example", "changeme", "dev-only", "dummy", "placeholder", "not-a-secret", "${", "<")
 
 
-def load_map():
-    spec = importlib.util.spec_from_file_location("project_map", ROOT / "scripts" / "map.py")
+def load_script(name):
+    """Load a sibling script (map.py, check_i18n.py) as a module."""
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / (name + ".py"))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -90,10 +106,16 @@ def check_js(files):
                 errors.append("%s: %s" % (rel, (result.stderr.strip().splitlines() or [""])[-1]))
         elif os.path.exists(JSC):
             try:
-                result = subprocess.run([JSC, "-m", str(ROOT / rel)], capture_output=True, text=True, timeout=8)
+                result = subprocess.run(
+                    [JSC, "-m", str(ROOT / rel)], capture_output=True, text=True, timeout=8
+                )
             except subprocess.TimeoutExpired:
                 continue
-            bad = [line for line in (result.stdout + result.stderr).splitlines() if "SyntaxError" in line]
+            bad = [
+                line
+                for line in (result.stdout + result.stderr).splitlines()
+                if "SyntaxError" in line
+            ]
             if bad:
                 errors.append("%s: %s" % (rel, bad[0]))
         else:
@@ -137,12 +159,17 @@ def check_css(files):
             continue
         for number, line in enumerate(read(rel).splitlines(), 1):
             if "rtl-ok" not in line and PHYSICAL.search(line):
-                errors.append("%s:%d: use logical properties (inline-start/end) so right-to-left pages work" % (rel, number))
+                errors.append(
+                    "%s:%d: use logical properties (inline-start/end) so right-to-left pages work"
+                    % (rel, number)
+                )
     return errors
 
 
 def entropy(value):
-    return -sum(value.count(ch) / len(value) * math.log2(value.count(ch) / len(value)) for ch in set(value))
+    return -sum(
+        value.count(ch) / len(value) * math.log2(value.count(ch) / len(value)) for ch in set(value)
+    )
 
 
 def check_secrets(files):
@@ -154,7 +181,9 @@ def check_secrets(files):
             continue
         for name, pattern in SECRET_PATTERNS:
             if pattern.search(text):
-                errors.append("%s: looks like a %s; remove it and rotate the credential" % (rel, name))
+                errors.append(
+                    "%s: looks like a %s; remove it and rotate the credential" % (rel, name)
+                )
         for match in ASSIGNMENT.finditer(text):
             value = match.group(1)
             if entropy(value) > 3.5 and not any(p in value.lower() for p in PLACEHOLDER):
@@ -166,72 +195,52 @@ def check_blocked(files):
     errors = []
     for rel in files:
         name = os.path.basename(rel)
-        if rel.lower().endswith(BLOCKED_EXT) or name == ".env" or (name.startswith(".env.") and name != ".env.example"):
-            errors.append("%s: office, data, key and env files may hold personal data or secrets; keep them out of the project folder" % rel)
+        if (
+            rel.lower().endswith(BLOCKED_EXT)
+            or name == ".env"
+            or (name.startswith(".env.") and name != ".env.example")
+        ):
+            errors.append(
+                "%s: office, data, key and env files may hold personal data or secrets; keep them out of the project folder"
+                % rel
+            )
     return errors
 
 
 def check_readmes(files):
     present = set(files)
-    features = sorted({rel.split("/")[1] for rel in files if rel.startswith("apps/") and rel.count("/") >= 2})
-    return ["apps/%s/README.md is missing (purpose, entry points, change recipes)" % f for f in features if "apps/%s/README.md" % f not in present]
+    features = sorted(
+        {rel.split("/")[1] for rel in files if rel.startswith("apps/") and rel.count("/") >= 2}
+    )
+    return [
+        "apps/%s/README.md is missing (purpose, entry points, change recipes)" % f
+        for f in features
+        if "apps/%s/README.md" % f not in present
+    ]
 
 
 def check_map(files, project_map):
     path = ROOT / "docs" / "MAP.md"
     current = path.read_text(encoding="utf-8") if path.exists() else ""
-    return [] if current == project_map.render(files) else ["docs/MAP.md is stale; run: uv run python scripts/map.py"]
-
-
-def parse_po(text):
-    """(msgid, msgstr, fuzzy) for each entry; the header and obsolete entries are skipped."""
-    entries, current, field, fuzzy = [], {}, None, False
-    for line in text.splitlines() + [""]:
-        line = line.strip()
-        if not line:
-            if current.get("msgid"):
-                entries.append((current["msgid"], current.get("msgstr", ""), fuzzy))
-            current, field, fuzzy = {}, None, False
-        elif line.startswith("#,") and "fuzzy" in line:
-            fuzzy = True
-        elif line.startswith("#"):
-            continue
-        elif line.startswith(("msgid ", "msgstr ")):
-            field, value = line.split(" ", 1)
-            current[field] = value.strip('"')
-        elif line.startswith('"') and field:
-            current[field] += line.strip('"')
-    return entries
-
-
-def check_i18n(files, release):
-    catalogs = [rel for rel in files if rel.endswith("/LC_MESSAGES/django.po")]
-    features = sorted({rel.split("/")[1] for rel in catalogs})
-    errors = [
-        "apps/%s/locale/%s is missing; run: uv run python scripts/i18n.py extract" % (f, lang)
-        for f in features
-        for lang in LANGS
-        if "apps/%s/locale/%s/LC_MESSAGES/django.po" % (f, lang) not in catalogs
-    ]
-    pending = {}
-    for rel in catalogs:
-        lang = rel.split("/")[3]
-        pending[lang] = pending.get(lang, 0) + sum(1 for _, msgstr, fuzzy in parse_po(read(rel)) if not msgstr or fuzzy)
-    if release:
-        errors += ["%s: %d untranslated strings" % (lang, n) for lang, n in sorted(pending.items()) if n]
-    note = ", ".join("%s %d" % (lang, pending.get(lang, 0)) for lang in LANGS) if catalogs else "no catalogues yet"
-    return errors, "untranslated: " + note
+    return (
+        []
+        if current == project_map.render(files)
+        else ["docs/MAP.md is stale; run: uv run python scripts/map.py"]
+    )
 
 
 def report(name, errors, note=""):
-    print("%-14s%s%s" % (name, "FAIL (%d)" % len(errors) if errors else "ok", "  " + note if note else ""))
+    print(
+        "%-14s%s%s"
+        % (name, "FAIL (%d)" % len(errors) if errors else "ok", "  " + note if note else "")
+    )
     for error in errors[:25]:
         print("  - " + error)
     return 1 if errors else 0
 
 
 def main():
-    project_map = load_map()
+    project_map = load_script("map")
     files = project_map.project_files()
     checks = (
         ("size", check_size),
@@ -245,7 +254,7 @@ def main():
         ("map", lambda fs: check_map(fs, project_map)),
     )
     failed = sum(report(name, check(files)) for name, check in checks)
-    errors, note = check_i18n(files, "--release" in sys.argv)
+    errors, note = load_script("check_i18n").check_i18n(files, read, "--release" in sys.argv)
     failed += report("i18n", errors, note)
     print("all checks passed" if not failed else "%d check(s) failed" % failed)
     return 1 if failed else 0

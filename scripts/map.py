@@ -26,7 +26,11 @@ def project_files():
         ).stdout
         paths = [p for p in out.split("\0") if p]
     except (OSError, subprocess.CalledProcessError):
-        paths = [str(p.relative_to(ROOT)) for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.parts]
+        paths = [
+            str(p.relative_to(ROOT))
+            for p in ROOT.rglob("*")
+            if p.is_file() and ".git" not in p.parts
+        ]
     return sorted(p for p in set(paths) if (ROOT / p).is_file())
 
 
@@ -62,7 +66,9 @@ def render(files):
     rows = [
         rel
         for rel in files
-        if rel.endswith(INCLUDE) and rel not in SKIP_FILES and not any(s in "/" + rel for s in SKIP_PARTS)
+        if rel.endswith(INCLUDE)
+        and rel not in SKIP_FILES
+        and not any(s in "/" + rel for s in SKIP_PARTS)
     ]
     rows.sort(key=lambda rel: (group_of(rel) != "(root)", group_of(rel), rel))
     out = [

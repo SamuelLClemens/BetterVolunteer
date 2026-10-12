@@ -40,7 +40,7 @@ bettervolunteer.com: volunteers log hours (verified by location, QR or the organ
 - Header, bottom bar, footer, language menu → `apps/core/templates/core/_*.html` and `apps/core/static/core/shell.css`.
 - Navigation items → `apps/core/nav.py`.
 - Security headers → `config/settings/base.py` (CSP, Permissions-Policy) and `apps/core/middleware.py`.
-- Add a language → `LANGUAGES` in `config/settings/base.py` and `LANGS` in `scripts/i18n.py` and `scripts/check.py`; then `i18n.py extract`, translate, `compile`.
+- Add a language → `LANGUAGES` in `config/settings/base.py` and `LANGS` in `scripts/i18n.py` and `scripts/check_i18n.py`; then `i18n.py extract`, translate, `compile`.
 - Translation sweep → `i18n.py todo --lang he`, write translations into a fill file, `i18n.py fill <file>`, then `compile`.
 
 ## Languages

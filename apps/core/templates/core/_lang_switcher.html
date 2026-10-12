@@ -1,0 +1,9 @@
+{# Language menu without JavaScript: a details element listing this page in every language. #}
+{% load i18n %}{% get_current_language as LANG %}
+<details class="lang">
+  <summary aria-label="{% translate 'Language' %}">{% include "core/_icon.html" with name="globe" %}<span>{{ lang_short }}</span></summary>
+  <ul class="lang-list" aria-label="{% translate 'Choose a language' %}">
+    {% for alt in alternates %}<li><a href="{{ alt.url }}" hreflang="{{ alt.code }}" lang="{{ alt.code }}" dir="{{ alt.dir }}"{% if alt.code == LANG %} aria-current="true"{% endif %}>{{ alt.name }}</a></li>
+    {% endfor %}
+  </ul>
+</details>

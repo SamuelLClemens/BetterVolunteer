@@ -6,14 +6,76 @@ Open only the files a task needs.
 ## (root)
 - `CLAUDE.md` (61) Better Volunteer — project rules (read first, every session)
 - `README.md` (5) Better Volunteer
+- `conftest.py` (11) Test setup: compile translation catalogues before any test renders a page.
+- `manage.py` (16) Django command-line entry point; local commands use the development settings by default.
+- `pyproject.toml` (45) Python project: dependencies (managed by uv), test runner and linter settings.
+
+## .claude
+- `.claude/launch.json` (11)
 
 ## .github
-- `.github/workflows/guards.yml` (24) Guards: project checks and a secret scan on every pull request and every push to main.
+- `.github/workflows/guards.yml` (60) Guards: project checks, lint, tests on SQLite and PostgreSQL, deploy checklist, dependency audit and secret scan.
+
+## apps
+- `apps/__init__.py` (0)
+
+## apps/accounts
+- `apps/accounts/README.md` (8) accounts: the custom user (email is the identifier)
+- `apps/accounts/__init__.py` (0)
+- `apps/accounts/admin.py` (47) Admin for users: list, search, create and edit by email (there are no usernames).
+- `apps/accounts/apps.py` (7) App registration for accounts: the custom user, identified by email.
+- `apps/accounts/models.py` (44) Custom user: email is the sign-in identifier; passkeys and email codes arrive in slice C1.
+- `apps/accounts/tests/test_user.py` (26) User model tests: email identity, normalisation, superuser flags and the admin add page.
+
+## apps/core
+- `apps/core/README.md` (14) core: app shell, navigation, languages, health check and security headers
+- `apps/core/__init__.py` (0)
+- `apps/core/apps.py` (7) App registration for core: the shell, navigation, languages, health check and security headers.
+- `apps/core/context.py` (28) Template context for the shell: navigation items and this page's address in every language.
+- `apps/core/middleware.py` (13) Security header Django does not set itself: Permissions-Policy (location for this site only; no camera or microphone).
+- `apps/core/nav.py` (20) Navigation items shared by the top bar and the phone bottom bar (each feature adds its entry here).
+- `apps/core/static/core/shell.css` (189) App shell: top bar, language menu, phone bottom bar and footer (dark brand chrome in both themes).
+- `apps/core/templates/core/_bottombar.html` (6) Phone-only bottom tab bar, as in the 2017 mock-ups; hidden on wide screens.
+- `apps/core/templates/core/_footer.html` (10) Site footer: name, mission line and links to every language version (for people and search engines).
+- `apps/core/templates/core/_header.html` (12) Top bar: logo and name, main navigation on wide screens, and the language menu.
+- `apps/core/templates/core/_icon.html` (2) Inline SVG icons by name (decorative: the visible text label carries the meaning).
+- `apps/core/templates/core/_lang_switcher.html` (9) Language menu without JavaScript: a details element listing this page in every language.
+- `apps/core/templates/core/base.html` (27) Page skeleton: language and text direction, links to every language version, shell and the content block.
+- `apps/core/tests/test_shell.py` (51) Shell tests: language prefixes, text direction, language links, health check and security headers.
+- `apps/core/views.py` (9) Core views: the health check used by hosting and uptime monitors.
+
+## apps/pages
+- `apps/pages/README.md` (10) pages: public pages (home now; audiences, levels, plans, story and team in slice B3)
+- `apps/pages/__init__.py` (0)
+- `apps/pages/apps.py` (7) App registration for pages: the public pages (home now; more public pages in slice B3).
+- `apps/pages/static/pages/home.css` (181) Home page: crowd hero, network line, audience cards, how-it-works steps and the pilot band.
+- `apps/pages/templates/pages/home.html` (55) Home page: crowd hero with "Amplify Your Altruism", the network line, who it is for, how it works and the pilot note.
+- `apps/pages/tests/test_home.py` (37) Home page tests: brand name per language, translated tagline, audience cards and the pilot note.
+- `apps/pages/urls.py` (8) URLs for public pages, mounted under each language prefix.
+- `apps/pages/views.py` (12) Public pages: the home page in every language.
+
+## config
+- `config/__init__.py` (0)
+- `config/settings/__init__.py` (0)
+- `config/settings/base.py` (108) Settings shared by every environment; secrets and host names come from environment variables.
+- `config/settings/dev.py` (13) Local development settings: debug on, SQLite, local hosts, and the local-only crowd hero.
+- `config/settings/prod.py` (31) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
+- `config/settings/test.py` (6) Test settings: development settings plus fast password hashing and the test client host.
+- `config/urls.py` (13) Root URL map: the health check sits outside language prefixes; every page lives under /<language>/.
+- `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
 
 ## docs
-- `docs/HANDOFF.md` (14) Handoff
+- `docs/HANDOFF.md` (21) Handoff
 - `docs/PLAN.md` (92) Better Volunteer — plan
 
 ## scripts
-- `scripts/check.py` (255) Project guards: run every check, report every failure, exit non-zero if any check failed.
-- `scripts/map.py` (93) Generate docs/MAP.md: one line per project file (path, lines, purpose) so sessions open only what they need.
+- `scripts/check.py` (264) Project guards: run every check, report every failure, exit non-zero if any check failed.
+- `scripts/check_i18n.py` (52) Translation guard used by check.py: every feature has a catalogue per language; untranslated strings fail only with --release.
+- `scripts/dev.sh` (7) Local development server: compile translations, apply migrations, then serve on port 8770.
+- `scripts/i18n.py` (176) Translation catalogues per feature: extract English strings, list untranslated ones, apply translations, compile.
+- `scripts/map.py` (99) Generate docs/MAP.md: one line per project file (path, lines, purpose) so sessions open only what they need.
+- `scripts/shot.py` (245) Screenshots with headless Chrome over CDP (stdlib only): real layout at phone and desktop widths, saved as PNG files.
+
+## static
+- `static/css/base.css` (114) Base styles shared by every page: reset, typography, focus, buttons and helpers (logical properties only).
+- `static/css/tokens.css` (76) Design tokens: colour, type, spacing, radius and shadow for light and dark themes (change brand values here).

@@ -1,0 +1,10 @@
+{# Site footer: name, mission line and links to every language version (for people and search engines). #}
+{% load i18n %}
+<footer class="footer">
+  <p class="footer-brand">{% translate "Better Volunteer" %}</p>
+  <p>{% translate "Made for volunteers everywhere." %}</p>
+  <ul class="footer-langs" aria-label="{% translate 'Choose a language' %}">
+    {% for alt in alternates %}<li><a href="{{ alt.url }}" hreflang="{{ alt.code }}" lang="{{ alt.code }}">{{ alt.name }}</a></li>
+    {% endfor %}
+  </ul>
+</footer>
