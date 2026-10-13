@@ -11,7 +11,7 @@
 ## Open
 - A2 needs a Google Cloud project with billing and a Neon account.
 - A2 and A3 both regenerate `docs/MAP.md`: whichever merges second updates from `main`, then re-runs `uv run python scripts/map.py`.
-- The pilot has no way to request an invitation yet (the founder decides: a forwarding e-mail address now, or "Stay in touch" in B3 after the privacy review).
+- Pilot invitations (founder, 2026-10-13): wait for "Stay in touch" in B3, after the privacy review; until then the pages show the invitation-only note.
 
 ## Next: slice C1 (accounts), which switches on Log in, Join and the member home
 Paste into a new Sonnet session:

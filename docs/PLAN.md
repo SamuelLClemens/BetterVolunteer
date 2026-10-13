@@ -11,7 +11,7 @@
 - Crowd image origin: "1 and 3" (a stock site; licence unknown)
 - Hebrew name: "in hebrew it is adeph l'hitnadev but that in hebrew that means better volunteer" (עדיף להתנדב)
 - Site architecture: "There are three kinds of users / members, nonprofits, business / the landing page lets you choose which of the three you are and then the log in and the profit and all that and volunteer opprotunties near you and the calendar and all of / need to get the users to where they want to go as fast as possible in the best possible way"
-- Accounts: "One account, many roles" · Volunteer door: "Opportunities near them" (no account needed to look)
+- Accounts: "One account, many roles" · Volunteer door: "Opportunities near them" (no account needed to look) · Pilot invitations (2026-10-13): "Wait for Stay in touch (B3)"
 
 ## Goals and non-goals
 - Goals: verified hours (location, QR, organizer); 30 levels and a member card; rewards funded by businesses; passport profile; ratings and endorsements; people you may have met; community feed; 10 languages; US$0 hosting until there are users.
