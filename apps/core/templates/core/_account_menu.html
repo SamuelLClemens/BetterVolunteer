@@ -1,0 +1,9 @@
+{# Account menu for signed-in people: their name, the account pages that exist (Settings now; Hours and People later) and Log out. #}
+{% load i18n %}
+<details class="account">
+  <summary aria-label="{% translate 'Account menu' %}">{% include "core/_icon.html" with name="user" %}<span class="account-name">{{ user.display_name|default:user.email }}</span></summary>
+  <ul class="account-list" aria-label="{% translate 'Account' %}">
+    {% for item in account_menu %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>
+    {% endfor %}<li><form method="post" action="{% url 'account_logout' %}">{% csrf_token %}<button type="submit">{% translate "Log out" %}</button></form></li>
+  </ul>
+</details>

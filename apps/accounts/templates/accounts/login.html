@@ -1,0 +1,20 @@
+{# Log in: an email field that sends a code, a passkey button and a link to Join; `next` returns the person to the page that asked. #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Log in" %} · {{ block.super }}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Log in" %}</h1>
+<p class="auth-intro">{% translate "Enter your email address and we will send you a sign-in code. There is no password to remember." %}</p>
+<form class="form" method="post" action="{% url 'accounts:login' %}">
+  {% csrf_token %}{{ redirect_field }}
+  {% include "accounts/_fields.html" %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Email me a code" %}</button></div>
+</form>
+{% if PASSKEY_LOGIN_ENABLED %}
+<p class="or"><span>{% translate "or" %}</span></p>
+<div class="form-actions"><button class="btn btn-outline" id="passkey_login" type="submit" form="mfa_login">{% translate "Log in with a passkey" %}</button></div>
+{% endif %}
+<p class="aside">{% translate "New here?" %} <a href="{% url 'accounts:join' %}{% if redirect_field_value %}?next={{ redirect_field_value|urlencode }}{% endif %}">{% translate "Join Better Volunteer" %}</a></p>
+{% endblock %}
+{% block scripts %}{% if PASSKEY_LOGIN_ENABLED %}{% include "mfa/webauthn/snippets/login_script.html" %}{% endif %}{% endblock %}

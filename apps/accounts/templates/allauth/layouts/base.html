@@ -1,0 +1,7 @@
+{# allauth's page frame replaced by the site shell: its pages (code entry, passkeys, re-authentication) look like ours. #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% block head_title %}{% endblock %} · {% translate "Better Volunteer" %}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block styles %}{% block extra_head %}{% endblock %}{% endblock %}
+{% block scripts %}{% block extra_body %}{% endblock %}{% endblock %}

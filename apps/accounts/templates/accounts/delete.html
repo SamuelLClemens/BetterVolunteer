@@ -1,0 +1,18 @@
+{# Delete account: what goes, then a confirmation by typing the account's email address. #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Delete my account" %} · {{ block.super }}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Delete my account" %}</h1>
+<p class="auth-intro">{% translate "This removes your account and everything linked to it. It cannot be undone. You can download your data first." %}</p>
+<form class="form" method="post" action="{% url 'accounts:delete' %}">
+  {% csrf_token %}
+  {% include "accounts/_fields.html" %}
+  <div class="form-actions">
+    <button class="btn btn-danger" type="submit">{% translate "Delete my account for good" %}</button>
+    <a class="btn btn-outline" href="{% url 'accounts:settings' %}">{% translate "Keep my account" %}</a>
+  </div>
+</form>
+<p class="aside"><a href="{% url 'accounts:export' %}">{% translate "Download my data" %}</a></p>
+{% endblock %}

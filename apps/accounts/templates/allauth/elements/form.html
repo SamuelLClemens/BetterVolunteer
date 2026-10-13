@@ -1,0 +1,6 @@
+{# allauth's form element inside a site form card. #}
+{% load allauth %}
+<form class="form" method="{{ attrs.method }}"{% if attrs.action %} action="{{ attrs.action }}"{% endif %}>
+  {% slot body %}{% endslot %}
+  <div class="form-actions">{% slot actions %}{% endslot %}</div>
+</form>

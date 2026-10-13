@@ -1,8 +1,16 @@
-"""Custom user: email is the sign-in identifier; passkeys and email codes arrive in slice C1."""
+"""Custom user (email is the identifier; sign-in is by passkey or emailed code) and the pilot invitation list."""
 
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
+
+# The three doors on the landing page; the one a person joins through is saved as their start.
+DOORS = [
+    ("member", _("Volunteer")),
+    ("nonprofit", _("Nonprofit")),
+    ("business", _("Business")),
+]
 
 
 class UserManager(BaseUserManager):
@@ -30,6 +38,10 @@ class User(AbstractBaseUser, PermissionsMixin):
     is_staff = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
     date_joined = models.DateTimeField(default=timezone.now)
+    start = models.CharField(max_length=10, choices=DOORS, default="member")
+    adult_confirmed_at = models.DateTimeField(
+        null=True, blank=True
+    )  # when they confirmed they are 18+
 
     objects = UserManager()
 
@@ -42,3 +54,21 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     def __str__(self):
         return self.display_name or self.email
+
+
+class Invitation(models.Model):
+    """An email address allowed to join during the pilot (add them in the admin)."""
+
+    email = models.EmailField(unique=True)
+    note = models.CharField(max_length=200, blank=True)  # who it is for, e.g. the organisation
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["email"]
+
+    def __str__(self):
+        return self.email
+
+    def save(self, *args, **kwargs):
+        self.email = self.email.strip().lower()
+        super().save(*args, **kwargs)

@@ -1,0 +1,8 @@
+{% extends "account/email/base_message.txt" %}
+{% load i18n %}
+
+{% block content %}{% autoescape off %}{% blocktranslate %}You are receiving this email because you or someone else tried to join Better Volunteer with the email address {{ email }}. An account with that address already exists.{% endblocktranslate %}
+
+{% blocktranslate %}You can log in with a sign-in code here:{% endblocktranslate %}
+
+{{ login_url }}{% endautoescape %}{% endblock content %}

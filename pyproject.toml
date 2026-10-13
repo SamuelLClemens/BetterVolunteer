@@ -9,6 +9,11 @@ dependencies = [
     "whitenoise>=6.9",
     "dj-database-url>=2.3",
     "psycopg[binary]>=3.2",
+    "django-allauth[mfa]>=65.19.7",
+    # cryptography (a dependency of allauth's passkeys) 49+ ships no wheel for Intel Macs and building it needs
+    # Rust, so Intel Macs (local development only) stay on 48; Linux (CI, production) and Apple silicon get the latest.
+    "cryptography>=50; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+    "cryptography<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
 ]
 
 [dependency-groups]

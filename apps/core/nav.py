@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 
 from django.urls import NoReverseMatch, reverse
+from django.utils.http import url_has_allowed_host_and_scheme, urlencode
 from django.utils.translation import gettext_lazy as _
 
 
@@ -47,6 +48,13 @@ NAV = {
     ),
 }
 
+# The member's account menu (the Log out button is added by the template).
+ACCOUNT_MENU = (
+    NavItem(_("Hours"), "hours:mine", "check", "C6"),
+    NavItem(_("People"), "social:people", "people", "C12"),
+    NavItem(_("Settings"), "accounts:settings", "pen", "C1"),
+)
+
 
 def context_of(request):
     """Inside an organisation's manage pages, its kind; otherwise member or visitor."""
@@ -57,11 +65,10 @@ def context_of(request):
     return "member" if user is not None and user.is_authenticated else "visitor"
 
 
-def items_for(context, org=None):
+def existing(items, kwargs=None):
     """(item, url) for every item whose page exists; organisation pages take the organisation's slug."""
-    kwargs = {"org": org.slug} if org is not None else None
     found = []
-    for item in NAV[context]:
+    for item in items:
         try:
             found.append((item, reverse(item.url_name, kwargs=kwargs)))
         except NoReverseMatch:
@@ -69,7 +76,24 @@ def items_for(context, org=None):
     return found
 
 
+def items_for(context, org=None):
+    return existing(NAV[context], {"org": org.slug} if org is not None else None)
+
+
 def current(path, urls):
     """The URL of the section a path belongs to: the longest match; a language root matches only itself."""
     matches = [url for url in urls if path == url or (url.count("/") > 2 and path.startswith(url))]
     return max(matches, key=len, default=None)
+
+
+def next_query(request):
+    """`?next=<this page>` for Log in and Join, so they return the person to the page that asked.
+
+    On a sign-in page itself it passes along the `next` it was given instead."""
+    match = request.resolver_match
+    on_sign_in = match is not None and (
+        match.app_name == "accounts" or (match.url_name or "").startswith(("account_", "mfa_"))
+    )
+    target = request.GET.get("next", "") if on_sign_in else request.get_full_path()
+    safe = url_has_allowed_host_and_scheme(target, allowed_hosts={request.get_host()})
+    return f"?{urlencode({'next': target})}" if target and safe else ""

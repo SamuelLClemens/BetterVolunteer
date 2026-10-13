@@ -45,7 +45,7 @@ def strings_in(feature):
     found = {}
     for path in sorted((APPS / feature).rglob("*")):
         rel = str(path.relative_to(ROOT))
-        if path.suffix == ".html":
+        if path.suffix in (".html", ".txt"):
             text = path.read_text(encoding="utf-8")
             for match in TEMPLATE_TAG.finditer(text):
                 found.setdefault(match.group(2), rel)

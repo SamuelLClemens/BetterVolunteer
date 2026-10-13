@@ -1,0 +1,39 @@
+{# Settings: name, sign-in (passkeys), download or delete your data, and log out. Privacy and notification settings arrive with the features they control. #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Settings" %} · {{ block.super }}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Settings" %}</h1>
+
+<section class="panel" aria-labelledby="account-title">
+  <h2 id="account-title">{% translate "Your account" %}</h2>
+  <p>{% blocktranslate trimmed with email=user.email %}You sign in with {{ email }}.{% endblocktranslate %}</p>
+  <form class="form" method="post" action="{% url 'accounts:settings' %}">
+    {% csrf_token %}
+    {% include "accounts/_fields.html" %}
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Save" %}</button></div>
+  </form>
+</section>
+
+<section class="panel" aria-labelledby="signin-title">
+  <h2 id="signin-title">{% translate "Passkeys" %}</h2>
+  <p>{% translate "With a passkey you can log in with your fingerprint, face or screen lock instead of waiting for a code." %}</p>
+  <p>{% blocktranslate trimmed with count=passkeys %}Passkeys saved: {{ count }}{% endblocktranslate %}</p>
+  <div class="form-actions"><a class="btn btn-outline" href="{% url 'mfa_list_webauthn' %}">{% if passkeys %}{% translate "Manage passkeys" %}{% else %}{% translate "Add a passkey" %}{% endif %}</a></div>
+</section>
+
+<section class="panel" aria-labelledby="data-title">
+  <h2 id="data-title">{% translate "Your data" %}</h2>
+  <p>{% translate "Download everything Better Volunteer holds about you, or delete your account and its data." %}</p>
+  <div class="form-actions">
+    <a class="btn btn-outline" href="{% url 'accounts:export' %}">{% translate "Download my data" %}</a>
+    <a class="btn btn-danger" href="{% url 'accounts:delete' %}">{% translate "Delete my account" %}</a>
+  </div>
+</section>
+
+<form method="post" action="{% url 'account_logout' %}">
+  {% csrf_token %}
+  <div class="form-actions"><button class="btn btn-outline" type="submit">{% translate "Log out" %}</button></div>
+</form>
+{% endblock %}

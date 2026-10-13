@@ -40,6 +40,7 @@ bettervolunteer.com: volunteers log hours (verified by location, QR or the organ
 - Header, bottom bar, footer, language menu → `apps/core/templates/core/_*.html` and `apps/core/static/core/shell.css`.
 - Navigation per context (visitor, member, nonprofit, business) → `apps/core/nav.py`; pages, paths and URL names → `docs/SITEMAP.md`.
 - Nonprofit or business page text → `apps/pages/templates/pages/nonprofits.html` or `businesses.html`.
+- Sign-in, invitations, export and delete → `apps/accounts` (see its README); pilot invite list in the admin, `BV_INVITE_ONLY=0` opens sign-up.
 - Security headers → `config/settings/base.py` (CSP, Permissions-Policy) and `apps/core/middleware.py`.
 - Add a language → `LANGUAGES` in `config/settings/base.py` and `LANGS` in `scripts/i18n.py` and `scripts/check_i18n.py`; then `i18n.py extract`, translate, `compile`.
 - Translation sweep → `i18n.py todo --lang he`, write translations into a fill file, `i18n.py fill <file>`, then `compile`.
@@ -60,3 +61,4 @@ en (source), he and ar (right-to-left), ru, es, fr, pt-br, de, zh-hans, hi. Bran
 ## Gotchas
 - The in-app Browser pane cannot measure layout; use `scripts/shot.py` (headless Chrome) for screenshots.
 - No GNU gettext on this Mac: `scripts/i18n.py` (polib) replaces makemessages and compilemessages.
+- allauth's templates are overridden by ours only because `apps.accounts` is listed before `allauth` in `INSTALLED_APPS`; keep that order. Sign-in codes print in the dev server log (console mailer).
