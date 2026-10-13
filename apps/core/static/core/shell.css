@@ -212,3 +212,25 @@
 .footer-langs a {
   color: #d6d6d6;
 }
+
+/* Phones: tighter bar so the name, Join or the account menu, and the language menu fit at 375 px */
+@media (max-width: 479px) {
+  .topbar,
+  .brand {
+    gap: var(--s-2);
+  }
+
+  .brand-name {
+    font-size: var(--fs-1);
+  }
+
+  .topbar .btn {
+    min-block-size: 40px;
+    padding-inline: var(--s-4);
+    letter-spacing: 0;
+  }
+
+  .lang > summary {
+    padding-inline: var(--s-2);
+  }
+}

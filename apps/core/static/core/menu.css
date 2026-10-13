@@ -1,0 +1,97 @@
+/* Account menu (signed-in members) and one-time notices above the page; the shell's language menu pattern. */
+.account {
+  position: relative;
+}
+
+.account > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-block-size: 44px;
+  padding-inline: var(--s-3);
+  border: 1px solid #3c3c3c;
+  border-radius: 999px;
+  font-weight: 800;
+  list-style: none;
+  cursor: pointer;
+}
+
+.account > summary::-webkit-details-marker {
+  display: none;
+}
+
+.account-name {
+  display: none;
+  max-inline-size: 14rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 768px) {
+  .account-name {
+    display: inline;
+  }
+}
+
+.account-list {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: calc(100% + var(--s-2));
+  min-inline-size: 12rem;
+  margin: 0;
+  padding: var(--s-2);
+  list-style: none;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.25);
+}
+
+.account-list a,
+.account-list button {
+  display: block;
+  inline-size: 100%;
+  padding: var(--s-2) var(--s-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.account-list a:hover,
+.account-list button:hover {
+  background: color-mix(in srgb, var(--c-teal) 22%, transparent);
+}
+
+/* One-time notices above the page */
+.messages {
+  max-inline-size: 38rem;
+  margin: var(--s-4) auto 0;
+  padding-inline: var(--s-4);
+}
+
+.message {
+  margin: 0 0 var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  background: color-mix(in srgb, var(--c-teal) 20%, var(--surface));
+  border: 1px solid var(--c-teal);
+  border-radius: var(--radius-sm);
+}
+
+.message-error,
+.message-warning {
+  background: color-mix(in srgb, var(--c-coral) 20%, var(--surface));
+  border-color: var(--c-coral);
+}
+
+@media (max-width: 479px) {
+  .account > summary {
+    padding-inline: var(--s-2);
+  }
+}

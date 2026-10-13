@@ -35,7 +35,8 @@ does not exist yet.
 | `/nonprofits/`, `/businesses/` | `pages:nonprofits`, `pages:businesses` | what each gets; Register | A3, B3 |
 | `/levels/`, `/plans/`, `/about/` | `pages:levels`, `pages:plans`, `pages:about` | levels, sponsorship plans, story and team | B3 |
 | `/login/`, `/join/?as=<door>` | `accounts:login`, `accounts:join` | passkey or email code; sign-up keeps the door | C1 |
-| `/settings/` | `accounts:settings` | account, privacy, notifications, export, delete | C1 |
+| `/settings/` | `accounts:settings` | account, passkeys, your data; privacy and notifications arrive with their features | C1 |
+| `/settings/export/`, `/settings/delete/` | `accounts:export`, `accounts:delete` | download my data (JSON); delete my account | C1 |
 | `/home/` | `home:index` | Now, Next, hours, level, suggestions; feed from E2 | C1 |
 | `/hours/` | `hours:mine` | my hours: log, pending, verified | C6 |
 | `/card/` | `levels:card` | member card (offline in F1, Wallet pass in D6) | C9 |
@@ -52,6 +53,8 @@ does not exist yet.
 | `/o/<org>/manage/team/`, `…/page/` | `orgs:team`, `orgs:edit` | people and roles; edit the public page | C2 |
 | `/o/<org>/manage/plan/` | `sponsors:plan` | plan, post quota, "Amplified by" | D1 |
 
+Plumbing, not linked from navigation: `/accounts/…` holds django-allauth's code entry, logout and passkey pages (`account_logout`, `mfa_list_webauthn`, …); its login and sign-up addresses redirect to `/login/` and `/join/`.
+
 Short links without a language prefix, for posters and cards: `/c/<token>` (`checkin:qr`,
 the rotating check-in code, C7), `/v/<code>` (`credentials:verify`, a service record or member
 card, C9 and C11), `/healthz` (A1).
@@ -59,8 +62,8 @@ card, C9 and C11), `/healthz` (A1).
 ## Navigation (`apps/core/nav.py`)
 - Visitor: Home · Explore · Calendar · Log in. Wide screens add For nonprofits, For businesses
   and a Join button.
-- Member: Home · Explore · Calendar · Rewards · Profile. The account menu (C1) holds Hours,
-  People, Settings, the organisations the person runs, and Log out.
+- Member: Home · Explore · Calendar · Rewards · Profile. The account menu (header, C1) holds Settings
+  and Log out now; Hours, People and the organisations the person runs appear as their pages exist.
 - Nonprofit: Dashboard · Events · Verify · Volunteers · Profile.
 - Business: Dashboard · Offers · Scan · Team · Profile.
 - Phones show these in the bottom bar once at least two exist; wide screens show them in the
@@ -70,5 +73,6 @@ card, C9 and C11), `/healthz` (A1).
 - Server-rendered pages, no client framework; each page's first screen works at 375 px.
 - One primary action per page. Forms ask only for what is needed now: sign-up is an email.
 - Location is asked for only when someone taps "Use my location" or "Check in".
-- A link that needs an account goes to log in with `next`, then straight back to the action.
+- A link that needs an account goes to log in with `next`, then straight back to the action. Log in
+  and Join in the header and bar carry `?next=<this page>` (`apps/core/nav.py:next_query`).
 - URL slugs are English in every language; the prefix carries the language.

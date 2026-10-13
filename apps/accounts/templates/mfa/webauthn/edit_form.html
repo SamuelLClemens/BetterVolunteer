@@ -1,0 +1,12 @@
+{# Rename a passkey. #}
+{% extends "mfa/webauthn/base.html" %}
+{% load i18n %}
+{% block content %}
+<h1>{% translate "Rename passkey" %}</h1>
+<form class="form" method="post" action="{% url 'mfa_edit_webauthn' pk=authenticator.pk %}">
+  {% csrf_token %}
+  {% include "accounts/_fields.html" %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Save" %}</button></div>
+</form>
+<p class="aside"><a href="{% url 'mfa_list_webauthn' %}">{% translate "Back to your passkeys" %}</a></p>
+{% endblock %}

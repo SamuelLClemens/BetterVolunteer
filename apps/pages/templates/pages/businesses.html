@@ -9,7 +9,7 @@
   <h1 id="page-title">{% translate "Reward the people who make your community better" %}</h1>
   <p class="lead">{% translate "Offer discounts and gifts to verified volunteers. They show a member card at your counter, and the community sees you as a sponsor." %}</p>
   <div class="actions">
-    {% url 'orgs:new' as register_url %}{% if register_url %}<a class="btn btn-primary" href="{{ register_url }}?kind=business">{% translate "Register your business" %}</a>{% else %}<a class="btn btn-primary" href="#join">{% translate "Join the pilot" %}</a>{% endif %}
+    {% url 'orgs:new' as register_url %}{% if register_url %}<a class="btn btn-primary" href="{{ register_url }}?kind=business">{% translate "Register your business" %}</a>{% else %}{% url 'accounts:join' as join_url %}<a class="btn btn-primary" href="{% if join_url %}{{ join_url }}?as=business{% else %}#join{% endif %}">{% translate "Join the pilot" %}</a>{% endif %}
     {% url 'accounts:login' as login_url %}{% if login_url %}<a class="btn btn-ghost" href="{{ login_url }}">{% translate "Log in" %}</a>{% endif %}
   </div>
 </section>

@@ -1,4 +1,4 @@
-{# Page skeleton: language and text direction, links to every language version, shell and the content block. #}
+{# Page skeleton: language and text direction, links to every language version, shell, messages, the content block and page scripts. #}
 {% load static i18n %}{% get_current_language as LANG %}{% get_current_language_bidi as RTL %}
 <!doctype html>
 <html lang="{{ LANG }}" dir="{% if RTL %}rtl{% else %}ltr{% endif %}">
@@ -15,14 +15,18 @@
   <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
   <link rel="stylesheet" href="{% static 'css/base.css' %}">
   <link rel="stylesheet" href="{% static 'core/shell.css' %}">
+  <link rel="stylesheet" href="{% static 'core/menu.css' %}">
   <link rel="stylesheet" href="{% static 'css/components.css' %}">
+  <link rel="stylesheet" href="{% static 'css/forms.css' %}">
   {% block styles %}{% endblock %}
 </head>
 <body{% if nav_bar %} class="has-bar"{% endif %}>
   <a class="skip-link" href="#main">{% translate "Skip to content" %}</a>
   {% include "core/_header.html" %}
-  <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+  {% include "core/_messages.html" %}
+  <main id="main" tabindex="-1" class="{% block main_class %}{% endblock %}">{% block content %}{% endblock %}</main>
   {% include "core/_footer.html" %}
   {% include "core/_bottombar.html" %}
+  {% block scripts %}{% endblock %}
 </body>
 </html>
