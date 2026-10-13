@@ -61,3 +61,4 @@ en (source), he and ar (right-to-left), ru, es, fr, pt-br, de, zh-hans, hi. Bran
 ## Gotchas
 - The in-app Browser pane cannot measure layout; use `scripts/shot.py` (headless Chrome) for screenshots.
 - No GNU gettext on this Mac: `scripts/i18n.py` (polib) replaces makemessages and compilemessages.
+- allauth's templates are overridden by ours only because `apps.accounts` is listed before `allauth` in `INSTALLED_APPS`; keep that order. Sign-in codes print in the dev server log (console mailer).

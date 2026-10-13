@@ -1,27 +1,33 @@
-# Handoff
+# Handoff — 2026-10-13
 
-## Status (2026-10-12)
-- Merged: kickoff and A1. Open: A2 (US$0 deploy, pull request #2, waits for the cloud accounts) and A3 (site architecture, `feat/a3-architecture`).
-- A3: `docs/SITEMAP.md` is the page contract (path, URL name and slice for every page). `apps/core/nav.py` holds the navigation for visitors, members, nonprofits and businesses and shows an item only once its URL name exists, so later slices never edit navigation.
-- A3 pages: the landing page has three doors. Volunteers go to `/opportunities/` (no account needed; empty state until C4), nonprofits to `/nonprofits/` and businesses to `/businesses/`.
-- Decisions (founder, 2026-10-12): one account per person, with organisations that people run; browse first (an account is needed only to join).
-- Verified: 64 tests pass; check.py all green; ruff clean; screenshots at 375 px and 1280 px in en, he and ar, plus dark mode, with no sideways scrolling.
-- Translations: A3's 62 new strings are machine translations by Haiku, awaiting native review (T2).
+## Shipped
+- C1 accounts — `feat/c1-accounts` — [PR #4](https://github.com/SamuelLClemens/BetterVolunteer/pull/4) (commits 54225f9, 36022fc): passkey and emailed-code sign-in (django-allauth, no passwords), `/login/`, `/join/?as=` (door saved as `User.start`), 18+ confirmation, invitation-only (`Invitation` in the admin, `BV_INVITE_ONLY=0` opens), `/settings/` with export and delete, account menu and Log out, `apps/home` at `/home/`; a signed-in `/` opens the start page. Details: `apps/accounts/README.md`.
+- Still open elsewhere: A2 (PR #2, waits for the cloud accounts), untouched.
 
-## Open
-- A2 needs a Google Cloud project with billing and a Neon account.
-- A2 and A3 both regenerate `docs/MAP.md`: whichever merges second updates from `main`, then re-runs `uv run python scripts/map.py`.
-- Pilot invitations (founder, 2026-10-13): wait for "Stay in touch" in B3, after the privacy review; until then the pages show the invitation-only note.
+## Verified
+- Chrome over CDP, 375 and 1280 px: sign-up to sign-out 58/58 checks; passkey sign-up 10/10; 10 languages x 8 pages x 2 widths 161/161 (no sideways scroll, name never cut); 0 CSP violations.
+- `check.py` green, ruff clean, 114 tests (SQLite), migrations complete, `check --deploy` clean, 0 untranslated (machine translation, T2).
+- Not run locally: PostgreSQL (CI does).
 
-## Next: slice C1 (accounts), which switches on Log in, Join and the member home
-Paste into a new Sonnet session:
+## Not done / known issues
+- Phones: visitors in ru, fr, pt-br and de lose the brand name beside the long "Join" (the logo still links home).
+- Users made in the admin or by `createsuperuser` have no verified email, so their first code login asks for a second code.
+- Passkey changes need a login within 5 minutes; someone who lost their only passkey logs in again by code first.
+- The Join error reveals whether an address is invited (accepted for the pilot). Delete needs only the typed email, no fresh sign-in.
+- Rate limits live in each instance's memory; production needs a shared cache (A2).
+- Intel Macs run `cryptography` 48.0.1 (no newer wheel; advisories fixed in 49+); Linux and Apple silicon get 50.x.
 
-```text
-/slice C1. Goal: accounts per docs/SITEMAP.md: passkeys and email codes (django-allauth),
-/login/ (accounts:login), /join/?as=member|nonprofit|business (accounts:join; save the door as
-the person's start), /settings/ (accounts:settings) with export and delete, 18+ gate,
-invite-only during the pilot, and a minimal member home at /home/ (new app apps/home,
-home:index); a signed-in / redirects to the start page. Done when: sign-up to sign-out works
-at 375 px and 1280 px, the visitor bar shows Log in, the header shows Join, and next= returns
-to the page that asked. Out of scope: organisations (C2).
-```
+## Open decisions (need the user)
+1. Production email (A2): which Resend sender domain? Recommended: a sending subdomain, so MX and SPF stay untouched; then set `DJANGO_EMAIL_HOST`, `_PORT`, `_USER`, `_PASSWORD`.
+2. Legal (Omer Hanegbi or Omri Siri): is a self-confirmed 18+ box enough, and what are the export and deletion retention rules? Record the outcome in `docs/PLAN.md`.
+3. Shared rate-limit cache for production. Recommended: a database cache table in A2.
+
+## Next session prompt
+> Read CLAUDE.md and docs/HANDOFF.md. Run /slice for slice C2: organisations. Goal: nonprofit and
+> business pages, roles (owner, admin, coordinator, staff), admin approval, `/o/new/?kind=` (`orgs:new`),
+> `/o/<org>/`, `/o/<org>/manage/` with manage views setting `request.org`, team and page editing, per
+> docs/SITEMAP.md. Use C1's hooks: `accounts/services.py` `start_url` (owners start on their dashboard)
+> and `after_join_url` (already links to `orgs:new`), `@services.exporter` for data export, and decide
+> what deleting an account does to organisations the person owns.
+> Done when: an approved organisation page is visible, and an owner who logs in lands on their dashboard.
+> Out of scope: registry lookups (C3), volunteer days (C4).
