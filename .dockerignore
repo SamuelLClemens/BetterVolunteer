@@ -1,0 +1,23 @@
+# Keep the build context small and keep local-only and secret files out of every image layer.
+.git
+.github
+.claude
+.venv
+.env
+.env.*
+!.env.example
+db.sqlite3
+*.sqlite3
+local-assets
+.shots
+scratch
+staticfiles
+media
+docs
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+**/tests
+conftest.py
+*.md

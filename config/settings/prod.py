@@ -5,11 +5,16 @@ import os
 from django.core.exceptions import ImproperlyConfigured
 
 from .base import *  # noqa: F403
-from .base import ALLOWED_HOSTS, SECRET_KEY
+from .base import ALLOWED_HOSTS, DATABASES, SECRET_KEY
 
 if not SECRET_KEY:
     raise ImproperlyConfigured("DJANGO_SECRET_KEY is not set")
+if not os.environ.get("DATABASE_URL"):
+    # Fail closed: without this the container would fall back to a throwaway SQLite file.
+    raise ImproperlyConfigured("DATABASE_URL is not set")
 
+# Neon's pooled connection string runs PgBouncer in transaction mode, which has no server-side cursors.
+DATABASES["default"]["DISABLE_SERVER_SIDE_CURSORS"] = True
 DEBUG = False
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_SSL_REDIRECT = True

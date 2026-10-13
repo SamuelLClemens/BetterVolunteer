@@ -18,6 +18,7 @@ bettervolunteer.com: volunteers log hours (verified by location, QR or the organ
 - Map: `uv run python scripts/map.py` (after adding, removing or editing files)
 - Translations: `uv run python scripts/i18n.py extract|todo|fill|compile|stats`
 - Screenshots: `uv run python scripts/shot.py --serve /en/ /he/` (375 and 1280 px; prints file paths)
+- Deploy: `docs/OPS.md` (owner setup, deploy flow, rollback). Smoke test any URL: `python3 scripts/smoke.py <url>`
 
 ## Layout
 - `config/` settings (base, dev, test, prod) and URLs.
@@ -60,5 +61,6 @@ en (source), he and ar (right-to-left), ru, es, fr, pt-br, de, zh-hans, hi. Bran
 
 ## Gotchas
 - The in-app Browser pane cannot measure layout; use `scripts/shot.py` (headless Chrome) for screenshots.
+- No Docker on this Mac: the image is built and smoke tested by the `image` job in CI; gcloud lives in `~/google-cloud-sdk/bin` (not on PATH).
 - No GNU gettext on this Mac: `scripts/i18n.py` (polib) replaces makemessages and compilemessages.
 - allauth's templates are overridden by ours only because `apps.accounts` is listed before `allauth` in `INSTALLED_APPS`; keep that order. Sign-in codes print in the dev server log (console mailer).

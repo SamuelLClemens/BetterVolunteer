@@ -1,0 +1,88 @@
+# Deploy to Cloud Run after the guards pass on main: build, push, migrate Neon, update the service, smoke test the live URL.
+name: deploy
+on:
+  workflow_run:
+    workflows: [guards]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+# No default token permissions; the job asks for exactly what it needs.
+permissions: {}
+# Deploys queue and never cancel each other: stopping one half-way would leave a half-migrated release.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    # Opt-in. Set the repository variable DEPLOY_ENABLED to "true" after docs/OPS.md part 2 is done; set it to anything else to stop deploys.
+    if: >-
+      vars.DEPLOY_ENABLED == 'true' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      REGION: europe-west1
+      SERVICE: bv-web
+      MIGRATE_JOB: bv-migrate
+      REPOSITORY: bv
+      PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      PROJECT_NUMBER: ${{ vars.GCP_PROJECT_NUMBER }}
+      COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+      # Keyless: GitHub's OIDC token is exchanged for short-lived Google credentials. No key is stored anywhere.
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: projects/${{ vars.GCP_PROJECT_NUMBER }}/locations/global/workloadIdentityPools/github/providers/bettervolunteer
+          service_account: bv-deployer@${{ vars.GCP_PROJECT_ID }}.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+      - name: Name the image and register the registry with Docker
+        run: |
+          echo "IMAGE=${REGION}-docker.pkg.dev/${PROJECT_ID}/${REPOSITORY}/${SERVICE}:${COMMIT}" >> "$GITHUB_ENV"
+          gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Build and push the image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          push: true
+          provenance: false
+          tags: ${{ env.IMAGE }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Work out the allowed host names
+        run: |
+          URL="$(gcloud run services describe "$SERVICE" --region "$REGION" --format='value(status.url)')"
+          echo "HOSTS=${URL#https://},${SERVICE}-${PROJECT_NUMBER}.${REGION}.run.app" >> "$GITHUB_ENV"
+      # The migration job uses Neon's direct (unpooled) connection; the service uses the pooled one.
+      - name: Migrate the database
+        run: |
+          gcloud run jobs deploy "$MIGRATE_JOB" --region "$REGION" --image "$IMAGE" \
+            --service-account "bv-runtime@${PROJECT_ID}.iam.gserviceaccount.com" \
+            --command python --args manage.py,migrate,--noinput \
+            --set-secrets DATABASE_URL=bv-database-url-direct:latest,DJANGO_SECRET_KEY=bv-django-secret-key:latest \
+            --set-env-vars "^@^DJANGO_ALLOWED_HOSTS=${HOSTS}" \
+            --memory 512Mi --max-retries 0 --task-timeout 600s
+          gcloud run jobs execute "$MIGRATE_JOB" --region "$REGION" --wait
+      # No HTTP startup probe: Cloud Run's probe sends the instance IP as Host, which ALLOWED_HOSTS rejects. The default TCP probe is used.
+      - name: Deploy the service
+        run: |
+          gcloud run deploy "$SERVICE" --region "$REGION" --image "$IMAGE" \
+            --service-account "bv-runtime@${PROJECT_ID}.iam.gserviceaccount.com" \
+            --port 8080 --cpu 1 --memory 512Mi --cpu-boost --concurrency 8 --timeout 60s \
+            --min-instances 0 --max-instances 2 \
+            --set-secrets DATABASE_URL=bv-database-url:latest,DJANGO_SECRET_KEY=bv-django-secret-key:latest \
+            --set-env-vars "^@^DJANGO_ALLOWED_HOSTS=${HOSTS}"
+      - name: Smoke test the live service
+        run: |
+          set -o pipefail
+          URL="$(gcloud run services describe "$SERVICE" --region "$REGION" --format='value(status.url)')"
+          python3 scripts/smoke.py "$URL" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Deployed ${COMMIT} to ${URL}" >> "$GITHUB_STEP_SUMMARY"

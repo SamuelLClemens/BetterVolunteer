@@ -14,6 +14,7 @@ dependencies = [
     # Rust, so Intel Macs (local development only) stay on 48; Linux (CI, production) and Apple silicon get the latest.
     "cryptography>=50; sys_platform != 'darwin' or platform_machine != 'x86_64'",
     "cryptography<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "gunicorn>=23.0",
 ]
 
 [dependency-groups]
