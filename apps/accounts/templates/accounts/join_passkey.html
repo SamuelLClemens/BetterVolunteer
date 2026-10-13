@@ -1,11 +1,11 @@
-{# Join with a passkey: the same email and 18+ confirmation, then the browser creates the passkey (no emailed code). #}
+{# Join with a passkey: the same email and 18+ confirmation, an emailed code that confirms the address, then the browser creates the passkey. #}
 {% extends "core/base.html" %}
 {% load i18n %}
 {% block title %}{% translate "Join with a passkey" %} · {{ block.super }}{% endblock %}
 {% block main_class %}auth{% endblock %}
 {% block content %}
 <h1>{% translate "Join with a passkey" %}</h1>
-<p class="auth-intro">{% translate "Enter your email address. Next, your device will ask for your fingerprint, face or screen lock to create a passkey." %}</p>
+<p class="auth-intro">{% translate "Enter your email address and we will email you a code to confirm it. Then your device will ask for your fingerprint, face or screen lock to create a passkey." %}</p>
 {% if invite_only %}<p class="pilot-note">{% translate "Better Volunteer is open by invitation during the pilot. Use the email address your invitation was sent to." %}</p>{% endif %}
 <form class="form" method="post" action="{% url 'account_signup_by_passkey' %}">
   {% csrf_token %}{{ redirect_field }}

@@ -1,10 +1,13 @@
 """Account rules tests: who may join, where people start, and that passkeys are not a second step after a code."""
 
+import time
+
 import pytest
 
 from apps.accounts import services
 from apps.accounts.adapter import PASSKEY_SECOND_STEP, AccountAdapter
 from apps.accounts.models import Invitation, User
+from apps.accounts.signals import SESSION_KEY
 
 
 @pytest.mark.django_db
@@ -47,3 +50,14 @@ def test_new_passkeys_are_named_in_order(member):
 
     adapter = get_adapter()
     assert adapter.generate_authenticator_name(member, Authenticator.Type.WEBAUTHN) == "Passkey 1"
+
+
+def test_signed_in_recently_follows_the_window(rf, settings):
+    settings.RECENT_SIGN_IN_SECONDS = 300
+    request = rf.get("/")
+    request.session = {}
+    assert not services.signed_in_recently(request)  # no record counts as old
+    request.session = {SESSION_KEY: time.time() - 10}
+    assert services.signed_in_recently(request)
+    request.session = {SESSION_KEY: time.time() - 301}
+    assert not services.signed_in_recently(request)

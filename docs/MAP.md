@@ -20,18 +20,19 @@ Open only the files a task needs.
 - `apps/__init__.py` (0)
 
 ## apps/accounts
-- `apps/accounts/README.md` (16) accounts: sign-up, log in, settings, export and delete
+- `apps/accounts/README.md` (17) accounts: sign-up, log in, settings, export and delete
 - `apps/accounts/__init__.py` (0)
 - `apps/accounts/adapter.py` (48) django-allauth hooks: invitation-only sign-up, start pages, passkeys as an alternative to email codes, and passkey names.
 - `apps/accounts/admin.py` (55) Admin for users (by email; there are no usernames) and the pilot invitation list.
-- `apps/accounts/apps.py` (7) App registration for accounts: the custom user, identified by email.
+- `apps/accounts/apps.py` (10) App registration for accounts: the custom user (identified by email) and the sign-in receiver.
 - `apps/accounts/forms.py` (44) Forms: the extra sign-up fields (18+ and the door), the display name and the delete confirmation.
 - `apps/accounts/models.py` (74) Custom user (email is the identifier; sign-in is by passkey or emailed code) and the pilot invitation list.
-- `apps/accounts/services.py` (77) Account rules: who may join, where a person starts, and what they can take with them or delete.
+- `apps/accounts/services.py` (85) Account rules: who may join, where a person starts, and what they can take with them or delete.
+- `apps/accounts/signals.py` (14) Remember when each session last signed in, so sensitive actions can ask for a recent sign-in.
 - `apps/accounts/templates/accounts/_fields.html` (7) Every field of a form (label, input, help, errors) in the site's field style; hidden fields stay hidden.
 - `apps/accounts/templates/accounts/delete.html` (18) Delete account: what goes, then a confirmation by typing the account's email address.
 - `apps/accounts/templates/accounts/join.html` (20) Join: email, the 18+ confirmation and the door the person came through (volunteer, nonprofit or business), with an optional passkey.
-- `apps/accounts/templates/accounts/join_passkey.html` (16) Join with a passkey: the same email and 18+ confirmation, then the browser creates the passkey (no emailed code).
+- `apps/accounts/templates/accounts/join_passkey.html` (16) Join with a passkey: the same email and 18+ confirmation, an emailed code that confirms the address, then the browser creates the passkey.
 - `apps/accounts/templates/accounts/login.html` (20) Log in: an email field that sends a code, a passkey button and a link to Join; `next` returns the person to the page that asked.
 - `apps/accounts/templates/accounts/settings.html` (39) Settings: name, sign-in (passkeys), download or delete your data, and log out. Privacy and notification settings arrive with the features they control.
 - `apps/accounts/templates/allauth/elements/button.html` (9) allauth's button element as a site button: primary by default, "outline", "danger" and "link" through its tags.
@@ -47,11 +48,11 @@ Open only the files a task needs.
 - `apps/accounts/tests/conftest.py` (40) Shared fixtures for account tests: a clean rate-limit cache, invited addresses and the code from the latest email.
 - `apps/accounts/tests/test_join.py` (107) Join tests: the door is saved, invitation-only holds, 18+ is required, and sign-up ends logged in.
 - `apps/accounts/tests/test_login.py` (106) Log in tests: emailed code, `next` returns to the asking page, passkey button, log out, and the visitor and member shells.
-- `apps/accounts/tests/test_services.py` (49) Account rules tests: who may join, where people start, and that passkeys are not a second step after a code.
-- `apps/accounts/tests/test_settings.py` (87) Settings tests: sign-in required, name saving, data export and account deletion belong to the signed-in person only.
+- `apps/accounts/tests/test_services.py` (63) Account rules tests: who may join, where people start, and that passkeys are not a second step after a code.
+- `apps/accounts/tests/test_settings.py` (140) Settings tests: sign-in required, name saving, data export, and account deletion (only for the signed-in person, after a recent sign-in).
 - `apps/accounts/tests/test_user.py` (26) User model tests: email identity, normalisation, superuser flags and the admin add page.
 - `apps/accounts/urls.py` (42) URLs for accounts, mounted under each language prefix: our pages (paths and names: docs/SITEMAP.md) and allauth's plumbing.
-- `apps/accounts/views.py` (106) Account pages: log in, join, settings, data export and delete (the sign-in flows themselves are django-allauth's).
+- `apps/accounts/views.py` (128) Account pages: log in, join, settings, data export and delete (the sign-in flows themselves are django-allauth's).
 
 ## apps/core
 - `apps/core/README.md` (14) core: app shell, navigation per context, languages, health check and security headers
@@ -111,7 +112,7 @@ Open only the files a task needs.
 ## config
 - `config/__init__.py` (0)
 - `config/settings/__init__.py` (0)
-- `config/settings/base.py` (145) Settings shared by every environment; secrets and host names come from environment variables.
+- `config/settings/base.py` (147) Settings shared by every environment; secrets and host names come from environment variables.
 - `config/settings/dev.py` (16) Local development settings: debug on, SQLite, local hosts, and the local-only crowd hero.
 - `config/settings/prod.py` (46) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
 - `config/settings/test.py` (6) Test settings: development settings plus fast password hashing and the test client host.
@@ -119,7 +120,7 @@ Open only the files a task needs.
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
 
 ## docs
-- `docs/HANDOFF.md` (33) Handoff — 2026-10-13
+- `docs/HANDOFF.md` (36) Handoff — 2026-10-13
 - `docs/PLAN.md` (99) Better Volunteer — plan
 - `docs/SITEMAP.md` (78) Site map and navigation
 

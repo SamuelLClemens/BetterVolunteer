@@ -5,6 +5,7 @@
 - Still open elsewhere: A2 (PR #2, waits for the cloud accounts), untouched.
 
 ## Verified
+- Reviewed independently (2026-10-13): 80/80 browser checks at 375 and 1280 px (email code, passkey with a virtual device, `next=`, invite-only, 18+, export, delete, CSP). Review fixes: deleting needs a sign-in from the last 5 minutes (`services.signed_in_recently`); the passkey Join page now says an emailed code comes first.
 - Chrome over CDP, 375 and 1280 px: sign-up to sign-out 58/58 checks; passkey sign-up 10/10; 10 languages x 8 pages x 2 widths 161/161 (no sideways scroll, name never cut); 0 CSP violations.
 - `check.py` green, ruff clean, 114 tests (SQLite), migrations complete, `check --deploy` clean, 0 untranslated (machine translation, T2).
 - Not run locally: PostgreSQL (CI does).
@@ -13,7 +14,9 @@
 - Phones: visitors in ru, fr, pt-br and de lose the brand name beside the long "Join" (the logo still links home).
 - Users made in the admin or by `createsuperuser` have no verified email, so their first code login asks for a second code.
 - Passkey changes need a login within 5 minutes; someone who lost their only passkey logs in again by code first.
-- The Join error reveals whether an address is invited (accepted for the pilot). Delete needs only the typed email, no fresh sign-in.
+- The Join error reveals whether an address is invited (accepted for the pilot).
+- Passkeys belong to the exact host name (allauth uses the request host): passkeys made on the run.app address do not work on bettervolunteer.com. Register no real ones before B4.
+- German uses "du" on the public pages (A3) and "Sie" in accounts: choose one register in T2.
 - Rate limits live in each instance's memory; production needs a shared cache (A2).
 - Intel Macs run `cryptography` 48.0.1 (no newer wheel; advisories fixed in 49+); Linux and Apple silicon get 50.x.
 

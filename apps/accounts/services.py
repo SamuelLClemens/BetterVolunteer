@@ -1,10 +1,13 @@
 """Account rules: who may join, where a person starts, and what they can take with them or delete."""
 
+import time
+
 from django.conf import settings
 from django.contrib.auth import logout
 from django.urls import NoReverseMatch, reverse
 
 from .models import Invitation, User
+from .signals import SESSION_KEY
 
 # Apps that hold a person's data register an exporter, so "Download my data" stays complete.
 _exporters = {}
@@ -68,6 +71,11 @@ def export_data(user):
     for name, func in _exporters.items():
         data[name] = func(user)
     return data
+
+
+def signed_in_recently(request):
+    """True when this session signed in within RECENT_SIGN_IN_SECONDS; sessions without a record count as old."""
+    return time.time() - request.session.get(SESSION_KEY, 0) < settings.RECENT_SIGN_IN_SECONDS
 
 
 def delete_account(request):

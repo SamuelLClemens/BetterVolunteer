@@ -98,10 +98,6 @@ msgid "Log in"
 msgstr "دخول"
 
 #: apps/accounts/templates/accounts/join_passkey.html
-msgid "Enter your email address. Next, your device will ask for your fingerprint, face or screen lock to create a passkey."
-msgstr "أدخل عنوان بريدك الإلكتروني. بعد ذلك، سيطلب جهازك بصمة الإصبع أو التعرف على الوجه أو قفل الشاشة لإنشاء مفتاح مرور."
-
-#: apps/accounts/templates/accounts/join_passkey.html
 msgid "Continue"
 msgstr "متابعة"
 
@@ -280,3 +276,11 @@ msgstr "تمت إزالة مفتاح المرور."
 #: apps/accounts/adapter.py
 msgid "Passkey %(number)s"
 msgstr "مفتاح المرور %(number)s"
+
+#: apps/accounts/templates/accounts/join_passkey.html
+msgid "Enter your email address and we will email you a code to confirm it. Then your device will ask for your fingerprint, face or screen lock to create a passkey."
+msgstr "أدخل عنوان بريدك الإلكتروني وسنرسل إليك رمزًا لتأكيده. بعد ذلك، سيطلب جهازك بصمة الإصبع أو التعرف على الوجه أو قفل الشاشة لإنشاء مفتاح مرور."
+
+#: apps/accounts/views.py
+msgid "To protect your account, please log in again before deleting it."
+msgstr "لحماية حسابك، يُرجى تسجيل الدخول مرة أخرى قبل حذفه."

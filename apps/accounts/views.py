@@ -1,9 +1,12 @@
 """Account pages: log in, join, settings, data export and delete (the sign-in flows themselves are django-allauth's)."""
 
+from functools import wraps
+
 from allauth.account.utils import get_next_redirect_url
 from allauth.account.views import RequestLoginCodeView, SignupByPasskeyView, SignupView
 from django.conf import settings
 from django.contrib import messages
+from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
@@ -95,7 +98,26 @@ def export(request):
     return response
 
 
+def recent_sign_in_required(view):
+    """An old sign-in is ended and the person logs in again (code or passkey), then returns to this page."""
+
+    @wraps(view)
+    def wrapper(request, *args, **kwargs):
+        if services.signed_in_recently(request):
+            return view(request, *args, **kwargs)
+        logout(request)
+        messages.info(
+            request, _("To protect your account, please log in again before deleting it.")
+        )
+        return redirect(
+            f"{reverse('accounts:login')}?{urlencode({'next': request.get_full_path()})}"
+        )
+
+    return wrapper
+
+
 @login_required
+@recent_sign_in_required
 @require_http_methods(["GET", "POST"])
 def delete(request):
     form = DeleteForm(request.POST or None, user=request.user)

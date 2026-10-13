@@ -1,11 +1,13 @@
-"""Settings tests: sign-in required, name saving, data export and account deletion belong to the signed-in person only."""
+"""Settings tests: sign-in required, name saving, data export, and account deletion (only for the signed-in person, after a recent sign-in)."""
 
 import json
+import time
 
 import pytest
 
 from apps.accounts import services
 from apps.accounts.models import User
+from apps.accounts.signals import SESSION_KEY
 
 SETTINGS = "/en/settings/"
 
@@ -85,3 +87,54 @@ def test_delete_cannot_be_triggered_by_a_get(client, member):
     client.force_login(member)
     client.get("/en/settings/delete/")
     assert User.objects.filter(pk=member.pk).exists()
+
+
+def sign_in_long_ago(client, member, seconds=3600):
+    client.force_login(member)
+    session = client.session
+    session[SESSION_KEY] = time.time() - seconds
+    session.save()
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("method", ["get", "post"])
+def test_an_old_sign_in_must_log_in_again_before_deleting(client, member, method):
+    sign_in_long_ago(client, member)
+    data = {"email": member.email} if method == "post" else {}
+    response = getattr(client, method)("/en/settings/delete/", data)
+    assert response["Location"] == "/en/login/?next=%2Fen%2Fsettings%2Fdelete%2F"
+    assert User.objects.filter(pk=member.pk).exists()
+    assert client.get(SETTINGS).status_code == 302  # the old session was ended
+
+
+@pytest.mark.django_db
+def test_a_session_with_no_sign_in_record_counts_as_old(client, member):
+    client.force_login(member)
+    session = client.session
+    del session[SESSION_KEY]
+    session.save()
+    assert client.get("/en/settings/delete/")["Location"].startswith("/en/login/")
+
+
+@pytest.mark.django_db
+def test_logging_in_again_brings_the_person_back_to_the_delete_page(client, member, code_sent):
+    sign_in_long_ago(client, member)
+    login = client.get("/en/settings/delete/")["Location"]
+    notice = client.get(login).content.decode()
+    assert "please log in again before deleting it" in notice
+    response = client.post(
+        login.split("?")[0], {"email": member.email, "next": "/en/settings/delete/"}
+    )
+    response = client.post(response["Location"], {"code": code_sent()})
+    assert response["Location"] == "/en/settings/delete/"
+    assert client.get("/en/settings/delete/").status_code == 200
+    response = client.post("/en/settings/delete/", {"email": member.email})
+    assert response["Location"] == "/en/"
+    assert not User.objects.filter(pk=member.pk).exists()
+
+
+@pytest.mark.django_db
+def test_the_export_and_settings_do_not_need_a_recent_sign_in(client, member):
+    sign_in_long_ago(client, member)
+    assert client.get(SETTINGS).status_code == 200
+    assert client.get("/en/settings/export/").status_code == 200

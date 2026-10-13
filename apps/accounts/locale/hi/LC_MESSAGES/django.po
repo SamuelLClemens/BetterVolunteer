@@ -98,10 +98,6 @@ msgid "Log in"
 msgstr "लॉग इन"
 
 #: apps/accounts/templates/accounts/join_passkey.html
-msgid "Enter your email address. Next, your device will ask for your fingerprint, face or screen lock to create a passkey."
-msgstr "अपना ईमेल पता लिखें। इसके बाद आपका डिवाइस पासकी बनाने के लिए फ़िंगरप्रिंट, चेहरे या स्क्रीन लॉक की माँग करेगा।"
-
-#: apps/accounts/templates/accounts/join_passkey.html
 msgid "Continue"
 msgstr "जारी रखें"
 
@@ -280,3 +276,11 @@ msgstr "पासकी हटा दी गई।"
 #: apps/accounts/adapter.py
 msgid "Passkey %(number)s"
 msgstr "पासकी %(number)s"
+
+#: apps/accounts/templates/accounts/join_passkey.html
+msgid "Enter your email address and we will email you a code to confirm it. Then your device will ask for your fingerprint, face or screen lock to create a passkey."
+msgstr "अपना ईमेल पता लिखें, हम उसकी पुष्टि के लिए आपको एक कोड भेजेंगे। इसके बाद आपका डिवाइस पासकी बनाने के लिए फ़िंगरप्रिंट, चेहरे या स्क्रीन लॉक की माँग करेगा।"
+
+#: apps/accounts/views.py
+msgid "To protect your account, please log in again before deleting it."
+msgstr "आपके खाते की सुरक्षा के लिए, उसे हटाने से पहले कृपया फिर से लॉग इन करें।"

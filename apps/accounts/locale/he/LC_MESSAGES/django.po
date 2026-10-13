@@ -98,10 +98,6 @@ msgid "Log in"
 msgstr "התחברות"
 
 #: apps/accounts/templates/accounts/join_passkey.html
-msgid "Enter your email address. Next, your device will ask for your fingerprint, face or screen lock to create a passkey."
-msgstr "הזינו את כתובת הדוא״ל שלכם. לאחר מכן המכשיר יבקש טביעת אצבע, זיהוי פנים או נעילת מסך כדי ליצור מפתח גישה."
-
-#: apps/accounts/templates/accounts/join_passkey.html
 msgid "Continue"
 msgstr "המשך"
 
@@ -280,3 +276,11 @@ msgstr "מפתח הגישה הוסר."
 #: apps/accounts/adapter.py
 msgid "Passkey %(number)s"
 msgstr "מפתח גישה %(number)s"
+
+#: apps/accounts/templates/accounts/join_passkey.html
+msgid "Enter your email address and we will email you a code to confirm it. Then your device will ask for your fingerprint, face or screen lock to create a passkey."
+msgstr "הזינו את כתובת הדוא״ל שלכם ונשלח אליכם בדוא״ל קוד לאישורה. לאחר מכן המכשיר יבקש טביעת אצבע, זיהוי פנים או נעילת מסך כדי ליצור מפתח גישה."
+
+#: apps/accounts/views.py
+msgid "To protect your account, please log in again before deleting it."
+msgstr "כדי להגן על החשבון שלכם, יש להתחבר שוב לפני מחיקתו."

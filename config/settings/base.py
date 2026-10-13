@@ -138,6 +138,8 @@ MFA_ADAPTER = "apps.accounts.adapter.MfaAdapter"
 MFA_SUPPORTED_TYPES = ["webauthn"]
 MFA_PASSKEY_LOGIN_ENABLED = True
 MFA_PASSKEY_SIGNUP_ENABLED = True
+# Deleting an account needs a sign-in from the last few minutes (apps/accounts/services.py).
+RECENT_SIGN_IN_SECONDS = 300
 # Pilot: only invited email addresses may join (apps/accounts/services.py). Set to 0 to open sign-up.
 INVITE_ONLY = os.environ.get("BV_INVITE_ONLY", "1") != "0"
 DEFAULT_FROM_EMAIL = os.environ.get(

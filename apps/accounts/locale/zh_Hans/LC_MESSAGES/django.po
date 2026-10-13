@@ -98,10 +98,6 @@ msgid "Log in"
 msgstr "登录"
 
 #: apps/accounts/templates/accounts/join_passkey.html
-msgid "Enter your email address. Next, your device will ask for your fingerprint, face or screen lock to create a passkey."
-msgstr "输入您的电子邮件地址。接下来，您的设备会要求使用指纹、面部识别或屏幕锁定来创建通行密钥。"
-
-#: apps/accounts/templates/accounts/join_passkey.html
 msgid "Continue"
 msgstr "继续"
 
@@ -280,3 +276,11 @@ msgstr "已删除通行密钥。"
 #: apps/accounts/adapter.py
 msgid "Passkey %(number)s"
 msgstr "通行密钥 %(number)s"
+
+#: apps/accounts/templates/accounts/join_passkey.html
+msgid "Enter your email address and we will email you a code to confirm it. Then your device will ask for your fingerprint, face or screen lock to create a passkey."
+msgstr "输入您的电子邮件地址，我们会向您发送验证码以确认该地址。接下来，您的设备会要求使用指纹、面部识别或屏幕锁定来创建通行密钥。"
+
+#: apps/accounts/views.py
+msgid "To protect your account, please log in again before deleting it."
+msgstr "为了保护您的账户，请在删除前重新登录。"
