@@ -1,0 +1,282 @@
+#
+msgid ""
+msgstr ""
+"Language: hi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/accounts/adapter.py
+msgid "Better Volunteer is open by invitation during the pilot. Use the email address your invitation was sent to."
+msgstr "Better Volunteer पायलट के दौरान केवल आमंत्रण से खुला है। उस ईमेल पते का उपयोग करें जिस पर आपका आमंत्रण भेजा गया था।"
+
+#: apps/accounts/forms.py
+msgid "I am 18 years old or older"
+msgstr "मेरी उम्र 18 वर्ष या उससे अधिक है"
+
+#: apps/accounts/forms.py
+msgid "Better Volunteer is for people aged 18 and over."
+msgstr "Better Volunteer 18 वर्ष और उससे अधिक आयु के लोगों के लिए है।"
+
+#: apps/accounts/forms.py
+msgid "Name shown to others"
+msgstr "दूसरों को दिखने वाला नाम"
+
+#: apps/accounts/forms.py
+msgid "Type your email address to confirm"
+msgstr "पुष्टि के लिए अपना ईमेल पता लिखें"
+
+#: apps/accounts/forms.py
+msgid "That is not the email address of this account."
+msgstr "यह इस खाते का ईमेल पता नहीं है।"
+
+#: apps/accounts/models.py
+msgid "Volunteer"
+msgstr "स्वयंसेवक"
+
+#: apps/accounts/models.py
+msgid "Nonprofit"
+msgstr "गैर-लाभकारी संस्था"
+
+#: apps/accounts/models.py
+msgid "Business"
+msgstr "व्यवसाय"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "Delete my account"
+msgstr "मेरा खाता हटाएँ"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "This removes your account and everything linked to it. It cannot be undone. You can download your data first."
+msgstr "इससे आपका खाता और उससे जुड़ी हर चीज़ हट जाएगी। इसे वापस नहीं लाया जा सकता। आप पहले अपना डेटा डाउनलोड कर सकते हैं।"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "Delete my account for good"
+msgstr "मेरा खाता हमेशा के लिए हटाएँ"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "Keep my account"
+msgstr "मेरा खाता रखें"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "Download my data"
+msgstr "मेरा डेटा डाउनलोड करें"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Join Better Volunteer"
+msgstr "Better Volunteer से जुड़ें"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Create your account first, then register your nonprofit."
+msgstr "पहले अपना खाता बनाएँ, फिर अपनी गैर-लाभकारी संस्था पंजीकृत करें।"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Create your account first, then register your business."
+msgstr "पहले अपना खाता बनाएँ, फिर अपना व्यवसाय पंजीकृत करें।"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Join a volunteer day, check in when you arrive and build your service record."
+msgstr "किसी स्वयंसेवा दिवस में शामिल हों, पहुँचने पर चेक इन करें और अपना सेवा-रिकॉर्ड बनाएँ।"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Email me a code"
+msgstr "मुझे ईमेल से कोड भेजें"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "or"
+msgstr "या"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Join with a passkey"
+msgstr "पासकी से जुड़ें"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Already have an account?"
+msgstr "पहले से खाता है?"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Log in"
+msgstr "लॉग इन"
+
+#: apps/accounts/templates/accounts/join_passkey.html
+msgid "Enter your email address. Next, your device will ask for your fingerprint, face or screen lock to create a passkey."
+msgstr "अपना ईमेल पता लिखें। इसके बाद आपका डिवाइस पासकी बनाने के लिए फ़िंगरप्रिंट, चेहरे या स्क्रीन लॉक की माँग करेगा।"
+
+#: apps/accounts/templates/accounts/join_passkey.html
+msgid "Continue"
+msgstr "जारी रखें"
+
+#: apps/accounts/templates/accounts/join_passkey.html
+msgid "Join with an emailed code instead"
+msgstr "इसके बजाय ईमेल कोड से जुड़ें"
+
+#: apps/accounts/templates/accounts/login.html
+msgid "Enter your email address and we will send you a sign-in code. There is no password to remember."
+msgstr "अपना ईमेल पता लिखें, और हम आपको लॉग इन कोड भेजेंगे। याद रखने के लिए कोई पासवर्ड नहीं है।"
+
+#: apps/accounts/templates/accounts/login.html
+msgid "Log in with a passkey"
+msgstr "पासकी से लॉग इन करें"
+
+#: apps/accounts/templates/accounts/login.html
+msgid "New here?"
+msgstr "यहाँ नए हैं?"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Settings"
+msgstr "सेटिंग्स"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Your account"
+msgstr "आपका खाता"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Save"
+msgstr "सहेजें"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Passkeys"
+msgstr "पासकी"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Manage passkeys"
+msgstr "पासकी प्रबंधित करें"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Add a passkey"
+msgstr "पासकी जोड़ें"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Your data"
+msgstr "आपका डेटा"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Download everything Better Volunteer holds about you, or delete your account and its data."
+msgstr "Better Volunteer आपके बारे में जो कुछ रखता है, वह सब डाउनलोड करें, या अपना खाता और उसका डेटा हटाएँ।"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Log out"
+msgstr "लॉग आउट"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "You sign in with %(email)s."
+msgstr "आप %(email)s से लॉग इन करते हैं।"
+
+#: apps/accounts/templates/allauth/layouts/base.html
+msgid "Better Volunteer"
+msgstr "Better Volunteer"
+
+#: apps/accounts/templates/mfa/webauthn/add_form.html
+msgid "Your device will ask for your fingerprint, face or screen lock to create the passkey."
+msgstr "पासकी बनाने के लिए आपका डिवाइस फ़िंगरप्रिंट, चेहरे या स्क्रीन लॉक की माँग करेगा।"
+
+#: apps/accounts/templates/mfa/webauthn/add_form.html
+msgid "Name of this passkey"
+msgstr "इस पासकी का नाम"
+
+#: apps/accounts/templates/mfa/webauthn/add_form.html
+msgid "Create passkey"
+msgstr "पासकी बनाएँ"
+
+#: apps/accounts/templates/mfa/webauthn/add_form.html
+msgid "Back to your passkeys"
+msgstr "अपनी पासकी पर वापस जाएँ"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html
+msgid "Remove this passkey?"
+msgstr "यह पासकी हटाएँ?"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html
+msgid "You can still log in with an emailed code, and add a passkey again at any time."
+msgstr "आप अब भी ईमेल कोड से लॉग इन कर सकते हैं, और कभी भी फिर से पासकी जोड़ सकते हैं।"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html
+msgid "Remove passkey"
+msgstr "पासकी हटाएँ"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html
+msgid "Keep it"
+msgstr "रहने दें"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Your passkeys"
+msgstr "आपकी पासकी"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "A passkey lets you log in with your fingerprint, face or screen lock instead of waiting for a code. Add one for each device you use."
+msgstr "पासकी से आप कोड का इंतज़ार किए बिना फ़िंगरप्रिंट, चेहरे या स्क्रीन लॉक से लॉग इन कर सकते हैं। आप जिस हर डिवाइस का उपयोग करते हैं, उसके लिए एक-एक पासकी जोड़ें।"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Passkey"
+msgstr "पासकी"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Security key"
+msgstr "सुरक्षा कुंजी"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Not used yet."
+msgstr "अभी तक उपयोग नहीं हुआ।"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Rename"
+msgstr "नाम बदलें"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Remove"
+msgstr "हटाएँ"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "You have no passkeys yet."
+msgstr "आपके पास अभी कोई पासकी नहीं है।"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Back to settings"
+msgstr "सेटिंग्स पर वापस जाएँ"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Added on %(added)s."
+msgstr "%(added)s को जोड़ा गया।"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Last used %(used)s."
+msgstr "अंतिम उपयोग: %(used)s।"
+
+#: apps/accounts/templates/mfa/webauthn/edit_form.html
+msgid "Rename passkey"
+msgstr "पासकी का नाम बदलें"
+
+#: apps/accounts/views.py
+msgid "Your name was saved."
+msgstr "आपका नाम सहेज लिया गया है।"
+
+#: apps/accounts/views.py
+msgid "Your account and its data were deleted."
+msgstr "आपका खाता और उसका डेटा हटा दिया गया है।"
+
+#: apps/accounts/templates/account/email/account_already_exists_message.txt
+msgid "You are receiving this email because you or someone else tried to join Better Volunteer with the email address %(email)s. An account with that address already exists."
+msgstr "आपको यह ईमेल इसलिए मिला है क्योंकि आपने या किसी और ने %(email)s पते से Better Volunteer से जुड़ने की कोशिश की थी। इस पते से पहले ही एक खाता मौजूद है।"
+
+#: apps/accounts/templates/account/email/account_already_exists_message.txt
+msgid "You can log in with a sign-in code here:"
+msgstr "आप यहाँ लॉग इन कोड से लॉग इन कर सकते हैं:"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "With a passkey you can log in with your fingerprint, face or screen lock instead of waiting for a code."
+msgstr "पासकी से आप कोड का इंतज़ार किए बिना फ़िंगरप्रिंट, चेहरे या स्क्रीन लॉक से लॉग इन कर सकते हैं।"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Passkeys saved: %(count)s"
+msgstr "सहेजी गई पासकी: %(count)s"
+
+#: apps/accounts/templates/mfa/messages/webauthn_added.txt
+msgid "Passkey added."
+msgstr "पासकी जोड़ दी गई।"
+
+#: apps/accounts/templates/mfa/messages/webauthn_removed.txt
+msgid "Passkey removed."
+msgstr "पासकी हटा दी गई।"
+
+#: apps/accounts/adapter.py
+msgid "Passkey %(number)s"
+msgstr "पासकी %(number)s"

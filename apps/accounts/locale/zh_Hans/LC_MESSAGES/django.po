@@ -1,0 +1,282 @@
+#
+msgid ""
+msgstr ""
+"Language: zh_Hans\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/accounts/adapter.py
+msgid "Better Volunteer is open by invitation during the pilot. Use the email address your invitation was sent to."
+msgstr "Better Volunteer 在试点期间仅限受邀用户使用。请使用收到邀请的电子邮件地址。"
+
+#: apps/accounts/forms.py
+msgid "I am 18 years old or older"
+msgstr "我已年满 18 岁"
+
+#: apps/accounts/forms.py
+msgid "Better Volunteer is for people aged 18 and over."
+msgstr "Better Volunteer 面向 18 岁及以上的人士。"
+
+#: apps/accounts/forms.py
+msgid "Name shown to others"
+msgstr "向他人显示的名称"
+
+#: apps/accounts/forms.py
+msgid "Type your email address to confirm"
+msgstr "输入您的电子邮件地址以确认"
+
+#: apps/accounts/forms.py
+msgid "That is not the email address of this account."
+msgstr "这不是此账户的电子邮件地址。"
+
+#: apps/accounts/models.py
+msgid "Volunteer"
+msgstr "志愿者"
+
+#: apps/accounts/models.py
+msgid "Nonprofit"
+msgstr "非营利组织"
+
+#: apps/accounts/models.py
+msgid "Business"
+msgstr "企业"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "Delete my account"
+msgstr "删除我的账户"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "This removes your account and everything linked to it. It cannot be undone. You can download your data first."
+msgstr "此操作将删除您的账户及与其关联的所有内容，且无法撤销。您可以先下载您的数据。"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "Delete my account for good"
+msgstr "永久删除我的账户"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "Keep my account"
+msgstr "保留我的账户"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "Download my data"
+msgstr "下载我的数据"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Join Better Volunteer"
+msgstr "加入 Better Volunteer"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Create your account first, then register your nonprofit."
+msgstr "请先创建账户，然后注册您的非营利组织。"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Create your account first, then register your business."
+msgstr "请先创建账户，然后注册您的企业。"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Join a volunteer day, check in when you arrive and build your service record."
+msgstr "参加志愿服务日，到场后签到，并积累您的服务记录。"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Email me a code"
+msgstr "通过电子邮件发送验证码"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "or"
+msgstr "或"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Join with a passkey"
+msgstr "使用通行密钥加入"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Already have an account?"
+msgstr "已有账户？"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Log in"
+msgstr "登录"
+
+#: apps/accounts/templates/accounts/join_passkey.html
+msgid "Enter your email address. Next, your device will ask for your fingerprint, face or screen lock to create a passkey."
+msgstr "输入您的电子邮件地址。接下来，您的设备会要求使用指纹、面部识别或屏幕锁定来创建通行密钥。"
+
+#: apps/accounts/templates/accounts/join_passkey.html
+msgid "Continue"
+msgstr "继续"
+
+#: apps/accounts/templates/accounts/join_passkey.html
+msgid "Join with an emailed code instead"
+msgstr "改用电子邮件验证码加入"
+
+#: apps/accounts/templates/accounts/login.html
+msgid "Enter your email address and we will send you a sign-in code. There is no password to remember."
+msgstr "输入您的电子邮件地址，我们会向您发送登录验证码。无需记住密码。"
+
+#: apps/accounts/templates/accounts/login.html
+msgid "Log in with a passkey"
+msgstr "使用通行密钥登录"
+
+#: apps/accounts/templates/accounts/login.html
+msgid "New here?"
+msgstr "初次使用？"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Settings"
+msgstr "设置"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Your account"
+msgstr "您的账户"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Save"
+msgstr "保存"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Passkeys"
+msgstr "通行密钥"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Manage passkeys"
+msgstr "管理通行密钥"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Add a passkey"
+msgstr "添加通行密钥"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Your data"
+msgstr "您的数据"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Download everything Better Volunteer holds about you, or delete your account and its data."
+msgstr "下载 Better Volunteer 保存的您的全部信息，或删除您的账户及其数据。"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Log out"
+msgstr "退出登录"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "You sign in with %(email)s."
+msgstr "您使用 %(email)s 登录。"
+
+#: apps/accounts/templates/allauth/layouts/base.html
+msgid "Better Volunteer"
+msgstr "Better Volunteer"
+
+#: apps/accounts/templates/mfa/webauthn/add_form.html
+msgid "Your device will ask for your fingerprint, face or screen lock to create the passkey."
+msgstr "您的设备会要求使用指纹、面部识别或屏幕锁定来创建通行密钥。"
+
+#: apps/accounts/templates/mfa/webauthn/add_form.html
+msgid "Name of this passkey"
+msgstr "此通行密钥的名称"
+
+#: apps/accounts/templates/mfa/webauthn/add_form.html
+msgid "Create passkey"
+msgstr "创建通行密钥"
+
+#: apps/accounts/templates/mfa/webauthn/add_form.html
+msgid "Back to your passkeys"
+msgstr "返回您的通行密钥"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html
+msgid "Remove this passkey?"
+msgstr "删除此通行密钥？"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html
+msgid "You can still log in with an emailed code, and add a passkey again at any time."
+msgstr "您仍可使用电子邮件验证码登录，并可随时重新添加通行密钥。"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html
+msgid "Remove passkey"
+msgstr "删除通行密钥"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html
+msgid "Keep it"
+msgstr "保留"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Your passkeys"
+msgstr "您的通行密钥"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "A passkey lets you log in with your fingerprint, face or screen lock instead of waiting for a code. Add one for each device you use."
+msgstr "通行密钥让您无需等待验证码，即可使用指纹、面部识别或屏幕锁定登录。请为您使用的每台设备各添加一个。"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Passkey"
+msgstr "通行密钥"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Security key"
+msgstr "安全密钥"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Not used yet."
+msgstr "尚未使用。"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Rename"
+msgstr "重命名"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Remove"
+msgstr "删除"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "You have no passkeys yet."
+msgstr "您还没有通行密钥。"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Back to settings"
+msgstr "返回设置"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Added on %(added)s."
+msgstr "添加于 %(added)s。"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Last used %(used)s."
+msgstr "上次使用：%(used)s。"
+
+#: apps/accounts/templates/mfa/webauthn/edit_form.html
+msgid "Rename passkey"
+msgstr "重命名通行密钥"
+
+#: apps/accounts/views.py
+msgid "Your name was saved."
+msgstr "您的名称已保存。"
+
+#: apps/accounts/views.py
+msgid "Your account and its data were deleted."
+msgstr "您的账户及其数据已删除。"
+
+#: apps/accounts/templates/account/email/account_already_exists_message.txt
+msgid "You are receiving this email because you or someone else tried to join Better Volunteer with the email address %(email)s. An account with that address already exists."
+msgstr "您收到此邮件，是因为您或其他人曾尝试使用电子邮件地址 %(email)s 加入 Better Volunteer。该地址已有账户。"
+
+#: apps/accounts/templates/account/email/account_already_exists_message.txt
+msgid "You can log in with a sign-in code here:"
+msgstr "您可以在此处使用登录验证码登录："
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "With a passkey you can log in with your fingerprint, face or screen lock instead of waiting for a code."
+msgstr "使用通行密钥，您无需等待验证码，即可通过指纹、面部识别或屏幕锁定登录。"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Passkeys saved: %(count)s"
+msgstr "已保存的通行密钥：%(count)s"
+
+#: apps/accounts/templates/mfa/messages/webauthn_added.txt
+msgid "Passkey added."
+msgstr "已添加通行密钥。"
+
+#: apps/accounts/templates/mfa/messages/webauthn_removed.txt
+msgid "Passkey removed."
+msgstr "已删除通行密钥。"
+
+#: apps/accounts/adapter.py
+msgid "Passkey %(number)s"
+msgstr "通行密钥 %(number)s"

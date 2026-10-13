@@ -1,0 +1,282 @@
+#
+msgid ""
+msgstr ""
+"Language: pt_BR\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/accounts/adapter.py
+msgid "Better Volunteer is open by invitation during the pilot. Use the email address your invitation was sent to."
+msgstr "O Better Volunteer está aberto somente por convite durante o piloto. Use o endereço de e-mail para o qual o seu convite foi enviado."
+
+#: apps/accounts/forms.py
+msgid "I am 18 years old or older"
+msgstr "Tenho 18 anos ou mais"
+
+#: apps/accounts/forms.py
+msgid "Better Volunteer is for people aged 18 and over."
+msgstr "O Better Volunteer é para pessoas com 18 anos ou mais."
+
+#: apps/accounts/forms.py
+msgid "Name shown to others"
+msgstr "Nome exibido para outras pessoas"
+
+#: apps/accounts/forms.py
+msgid "Type your email address to confirm"
+msgstr "Digite seu endereço de e-mail para confirmar"
+
+#: apps/accounts/forms.py
+msgid "That is not the email address of this account."
+msgstr "Este não é o endereço de e-mail desta conta."
+
+#: apps/accounts/models.py
+msgid "Volunteer"
+msgstr "Voluntário"
+
+#: apps/accounts/models.py
+msgid "Nonprofit"
+msgstr "Organização sem fins lucrativos"
+
+#: apps/accounts/models.py
+msgid "Business"
+msgstr "Empresa"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "Delete my account"
+msgstr "Excluir minha conta"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "This removes your account and everything linked to it. It cannot be undone. You can download your data first."
+msgstr "Isso remove sua conta e tudo o que está vinculado a ela. Não é possível desfazer esta ação. Você pode baixar seus dados antes."
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "Delete my account for good"
+msgstr "Excluir minha conta definitivamente"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "Keep my account"
+msgstr "Manter minha conta"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "Download my data"
+msgstr "Baixar meus dados"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Join Better Volunteer"
+msgstr "Participe do Better Volunteer"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Create your account first, then register your nonprofit."
+msgstr "Primeiro crie sua conta e depois cadastre sua organização sem fins lucrativos."
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Create your account first, then register your business."
+msgstr "Primeiro crie sua conta e depois cadastre sua empresa."
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Join a volunteer day, check in when you arrive and build your service record."
+msgstr "Participe de um dia de voluntariado, faça o check-in ao chegar e construa seu histórico de serviço."
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Email me a code"
+msgstr "Enviar um código por e-mail"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "or"
+msgstr "ou"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Join with a passkey"
+msgstr "Participe com uma chave de acesso"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Already have an account?"
+msgstr "Já tem uma conta?"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Log in"
+msgstr "Entrar"
+
+#: apps/accounts/templates/accounts/join_passkey.html
+msgid "Enter your email address. Next, your device will ask for your fingerprint, face or screen lock to create a passkey."
+msgstr "Digite seu endereço de e-mail. Em seguida, seu dispositivo pedirá sua impressão digital, rosto ou bloqueio de tela para criar uma chave de acesso."
+
+#: apps/accounts/templates/accounts/join_passkey.html
+msgid "Continue"
+msgstr "Continuar"
+
+#: apps/accounts/templates/accounts/join_passkey.html
+msgid "Join with an emailed code instead"
+msgstr "Participe com um código por e-mail em vez disso"
+
+#: apps/accounts/templates/accounts/login.html
+msgid "Enter your email address and we will send you a sign-in code. There is no password to remember."
+msgstr "Digite seu endereço de e-mail e enviaremos um código de acesso. Não há senha para lembrar."
+
+#: apps/accounts/templates/accounts/login.html
+msgid "Log in with a passkey"
+msgstr "Entre com uma chave de acesso"
+
+#: apps/accounts/templates/accounts/login.html
+msgid "New here?"
+msgstr "É novo por aqui?"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Settings"
+msgstr "Configurações"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Your account"
+msgstr "Sua conta"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Save"
+msgstr "Salvar"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Passkeys"
+msgstr "Chaves de acesso"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Manage passkeys"
+msgstr "Gerenciar chaves de acesso"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Add a passkey"
+msgstr "Adicionar uma chave de acesso"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Your data"
+msgstr "Seus dados"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Download everything Better Volunteer holds about you, or delete your account and its data."
+msgstr "Baixe tudo o que o Better Volunteer armazena sobre você ou exclua sua conta e os dados dela."
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Log out"
+msgstr "Sair"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "You sign in with %(email)s."
+msgstr "Você entra com %(email)s."
+
+#: apps/accounts/templates/allauth/layouts/base.html
+msgid "Better Volunteer"
+msgstr "Better Volunteer"
+
+#: apps/accounts/templates/mfa/webauthn/add_form.html
+msgid "Your device will ask for your fingerprint, face or screen lock to create the passkey."
+msgstr "Seu dispositivo pedirá sua impressão digital, rosto ou bloqueio de tela para criar a chave de acesso."
+
+#: apps/accounts/templates/mfa/webauthn/add_form.html
+msgid "Name of this passkey"
+msgstr "Nome desta chave de acesso"
+
+#: apps/accounts/templates/mfa/webauthn/add_form.html
+msgid "Create passkey"
+msgstr "Criar chave de acesso"
+
+#: apps/accounts/templates/mfa/webauthn/add_form.html
+msgid "Back to your passkeys"
+msgstr "Voltar às suas chaves de acesso"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html
+msgid "Remove this passkey?"
+msgstr "Remover esta chave de acesso?"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html
+msgid "You can still log in with an emailed code, and add a passkey again at any time."
+msgstr "Você ainda pode entrar com um código enviado por e-mail e adicionar uma chave de acesso novamente a qualquer momento."
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html
+msgid "Remove passkey"
+msgstr "Remover chave de acesso"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html
+msgid "Keep it"
+msgstr "Manter"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Your passkeys"
+msgstr "Suas chaves de acesso"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "A passkey lets you log in with your fingerprint, face or screen lock instead of waiting for a code. Add one for each device you use."
+msgstr "Uma chave de acesso permite entrar com sua impressão digital, rosto ou bloqueio de tela, sem esperar por um código. Adicione uma para cada dispositivo que você usa."
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Passkey"
+msgstr "Chave de acesso"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Security key"
+msgstr "Chave de segurança"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Not used yet."
+msgstr "Ainda não usada."
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Rename"
+msgstr "Renomear"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Remove"
+msgstr "Remover"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "You have no passkeys yet."
+msgstr "Você ainda não tem chaves de acesso."
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Back to settings"
+msgstr "Voltar às configurações"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Added on %(added)s."
+msgstr "Adicionada em %(added)s."
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Last used %(used)s."
+msgstr "Último uso: %(used)s."
+
+#: apps/accounts/templates/mfa/webauthn/edit_form.html
+msgid "Rename passkey"
+msgstr "Renomear chave de acesso"
+
+#: apps/accounts/views.py
+msgid "Your name was saved."
+msgstr "Seu nome foi salvo."
+
+#: apps/accounts/views.py
+msgid "Your account and its data were deleted."
+msgstr "Sua conta e seus dados foram excluídos."
+
+#: apps/accounts/templates/account/email/account_already_exists_message.txt
+msgid "You are receiving this email because you or someone else tried to join Better Volunteer with the email address %(email)s. An account with that address already exists."
+msgstr "Você está recebendo este e-mail porque você ou outra pessoa tentou participar do Better Volunteer com o endereço de e-mail %(email)s. Já existe uma conta com esse endereço."
+
+#: apps/accounts/templates/account/email/account_already_exists_message.txt
+msgid "You can log in with a sign-in code here:"
+msgstr "Você pode entrar aqui com um código de acesso:"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "With a passkey you can log in with your fingerprint, face or screen lock instead of waiting for a code."
+msgstr "Com uma chave de acesso, você pode entrar com sua impressão digital, rosto ou bloqueio de tela, sem esperar por um código."
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Passkeys saved: %(count)s"
+msgstr "Chaves de acesso salvas: %(count)s"
+
+#: apps/accounts/templates/mfa/messages/webauthn_added.txt
+msgid "Passkey added."
+msgstr "Chave de acesso adicionada."
+
+#: apps/accounts/templates/mfa/messages/webauthn_removed.txt
+msgid "Passkey removed."
+msgstr "Chave de acesso removida."
+
+#: apps/accounts/adapter.py
+msgid "Passkey %(number)s"
+msgstr "Chave de acesso %(number)s"
