@@ -1,4 +1,4 @@
-"""App registration for pages: the public pages (home now; more public pages in slice B3)."""
+"""App registration for pages: the public pages (landing, nonprofits, businesses; levels, plans and story in slice B3)."""
 
 from django.apps import AppConfig
 

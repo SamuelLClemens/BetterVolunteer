@@ -1,0 +1,44 @@
+{# For businesses: what they get, how it works and one primary action; the landing page's business door leads here. #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "For businesses" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Reward volunteers in your community and be seen doing it." %}{% endblock %}
+{% block content %}
+<section class="page-head for-businesses" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "For businesses" %}</p>
+  <h1 id="page-title">{% translate "Reward the people who make your community better" %}</h1>
+  <p class="lead">{% translate "Offer discounts and gifts to verified volunteers. They show a member card at your counter, and the community sees you as a sponsor." %}</p>
+  <div class="actions">
+    {% url 'orgs:new' as register_url %}{% if register_url %}<a class="btn btn-primary" href="{{ register_url }}?kind=business">{% translate "Register your business" %}</a>{% else %}<a class="btn btn-primary" href="#join">{% translate "Join the pilot" %}</a>{% endif %}
+    {% url 'accounts:login' as login_url %}{% if login_url %}<a class="btn btn-ghost" href="{{ login_url }}">{% translate "Log in" %}</a>{% endif %}
+  </div>
+</section>
+
+<section class="section for-businesses" aria-labelledby="gets-title">
+  <h2 id="gets-title">{% translate "What your business gets" %}</h2>
+  <ul class="cards">
+    <li class="card"><h3>{% translate "Customers who care" %}</h3><p>{% translate "Volunteers near you discover the businesses that thank them." %}</p></li>
+    <li class="card"><h3>{% translate "Rewards on your terms" %}</h3><p>{% translate "Choose a discount by level or a gift at a milestone, with your own limits and dates." %}</p></li>
+    <li class="card"><h3>{% translate "Seen as a sponsor" %}</h3><p>{% translate "Your name appears on the rewards and volunteer days you support." %}</p></li>
+  </ul>
+</section>
+
+<section class="section for-businesses" aria-labelledby="steps-title">
+  <h2 id="steps-title">{% translate "How it works" %}</h2>
+  <ol class="steps">
+    <li><h3>{% translate "Register" %}</h3><p>{% translate "Add your business and invite your staff." %}</p></li>
+    <li><h3>{% translate "Set your rewards" %}</h3><p>{% translate "Choose which levels unlock each reward." %}</p></li>
+    <li><h3>{% translate "Scan the card" %}</h3><p>{% translate "Scan a member card at the counter to redeem a reward." %}</p></li>
+  </ol>
+</section>
+
+<section id="join" class="band" aria-labelledby="join-title">
+  <h2 id="join-title">{% translate "Join the pilot" %}</h2>
+  <p>{% translate "Better Volunteer is opening in Israel and the United States. During the pilot, businesses join by invitation." %}</p>
+</section>
+
+<nav class="section cross" aria-label="{% translate 'Other ways to take part' %}">
+  <a href="{% url 'events:list' %}">{% translate "Looking to volunteer? Find opportunities near you" %}</a>
+  <a href="{% url 'pages:nonprofits' %}">{% translate "Leading a nonprofit? See what nonprofits get" %}</a>
+</nav>
+{% endblock %}

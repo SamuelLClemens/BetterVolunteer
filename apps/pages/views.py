@@ -1,4 +1,4 @@
-"""Public pages: the home page in every language."""
+"""Public pages: the landing page (the nonprofit and business pages are plain templates in urls.py)."""
 
 from django.conf import settings
 from django.shortcuts import render

@@ -1,20 +1,75 @@
-"""Navigation items shared by the top bar and the phone bottom bar (each feature adds its entry here)."""
+"""Navigation for each context (visitor, member, nonprofit, business) as set out in docs/SITEMAP.md; an item appears once its page exists."""
 
 from dataclasses import dataclass
 
+from django.urls import NoReverseMatch, reverse
 from django.utils.translation import gettext_lazy as _
 
 
 @dataclass(frozen=True)
 class NavItem:
     label: str
-    url_name: str
-    anchor: str = ""
-    icon: str = "info"
+    url_name: str  # the contract in docs/SITEMAP.md
+    icon: str  # a name in core/_icon.html
+    slice: str  # the slice in docs/PLAN.md that builds the page
+    show: str = "all"  # "bar": phone bottom bar only; "header": wide-screen header only
 
 
-NAV = (
-    NavItem(_("Home"), "pages:home", "", "home"),
-    NavItem(_("How it works"), "pages:home", "#how", "info"),
-    NavItem(_("Join"), "pages:home", "#join", "heart"),
-)
+NAV = {
+    "visitor": (
+        NavItem(_("Home"), "pages:home", "home", "A1", show="bar"),
+        NavItem(_("Explore"), "events:list", "compass", "A3"),
+        NavItem(_("Calendar"), "events:calendar", "calendar", "C4"),
+        NavItem(_("For nonprofits"), "pages:nonprofits", "people", "A3", show="header"),
+        NavItem(_("For businesses"), "pages:businesses", "store", "A3", show="header"),
+        NavItem(_("Log in"), "accounts:login", "login", "C1"),
+    ),
+    "member": (
+        NavItem(_("Home"), "home:index", "home", "C1", show="bar"),
+        NavItem(_("Explore"), "events:list", "compass", "A3"),
+        NavItem(_("Calendar"), "events:calendar", "calendar", "C4"),
+        NavItem(_("Rewards"), "rewards:mine", "gift", "D2"),
+        NavItem(_("Profile"), "profiles:me", "user", "C10"),
+    ),
+    "nonprofit": (
+        NavItem(_("Dashboard"), "orgs:dashboard", "home", "C2"),
+        NavItem(_("Events"), "events:manage", "calendar", "C4"),
+        NavItem(_("Verify"), "hours:queue", "check", "C6"),
+        NavItem(_("Volunteers"), "ratings:volunteers", "people", "C8"),
+        NavItem(_("Profile"), "orgs:edit", "pen", "C2"),
+    ),
+    "business": (
+        NavItem(_("Dashboard"), "orgs:dashboard", "home", "C2"),
+        NavItem(_("Offers"), "rewards:offers", "gift", "D2"),
+        NavItem(_("Scan"), "rewards:scan", "scan", "D2"),
+        NavItem(_("Team"), "orgs:team", "people", "C2"),
+        NavItem(_("Profile"), "orgs:edit", "pen", "C2"),
+    ),
+}
+
+
+def context_of(request):
+    """Inside an organisation's manage pages, its kind; otherwise member or visitor."""
+    org = getattr(request, "org", None)  # set by the organisation's manage views (slice C2)
+    if org is not None:
+        return org.kind
+    user = getattr(request, "user", None)
+    return "member" if user is not None and user.is_authenticated else "visitor"
+
+
+def items_for(context, org=None):
+    """(item, url) for every item whose page exists; organisation pages take the organisation's slug."""
+    kwargs = {"org": org.slug} if org is not None else None
+    found = []
+    for item in NAV[context]:
+        try:
+            found.append((item, reverse(item.url_name, kwargs=kwargs)))
+        except NoReverseMatch:
+            continue  # its slice has not built the page yet
+    return found
+
+
+def current(path, urls):
+    """The URL of the section a path belongs to: the longest match; a language root matches only itself."""
+    matches = [url for url in urls if path == url or (url.count("/") > 2 and path.startswith(url))]
+    return max(matches, key=len, default=None)

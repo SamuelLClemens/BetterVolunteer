@@ -23,9 +23,9 @@ bettervolunteer.com: volunteers log hours (verified by location, QR or the organ
 ## Layout
 - `config/` settings (base, dev, test, prod) and URLs.
 - `apps/<feature>/` everything for one feature: README.md, models, views, urls, services.py (rules), templates/<feature>/, static/<feature>/, locale/, tests/.
-- `static/css/tokens.css` design tokens · `static/css/base.css` shared base styles.
+- `static/css/tokens.css` design tokens · `static/css/base.css` shared base styles · `static/css/components.css` shared page parts (page head, cards, steps, empty state).
 - `data/` editable data files (levels, causes, plans), added by their slices.
-- `scripts/` guards and tools · `docs/` PLAN, HANDOFF, MAP (generated).
+- `scripts/` guards and tools · `docs/` PLAN, SITEMAP (page contract), HANDOFF, MAP (generated).
 
 ## Conventions (enforced by scripts/check.py)
 - Files: at most 300 lines (migrations, vendor and .po exempt); feature README at most 30; this file at most 100; HANDOFF at most 40.
@@ -33,13 +33,14 @@ bettervolunteer.com: volunteers log hours (verified by location, QR or the organ
 - CSS: colours and sizes from tokens; logical properties only (`margin-inline-start`, never `margin-left`) so Hebrew and Arabic lay out correctly; no inline styles or scripts (strict CSP).
 - Text: English in templates via `{% translate %}` or `{% blocktranslate trimmed %}`, and `gettext` in Python. Translations live in each feature's `locale/`; `.mo` files are generated and gitignored.
 - Rules (who may do what) live in `services.py`, with tests for anonymous, other-organisation and owner access.
-- New page = view + template + URL inside its feature; register navigation in `apps/core/nav.py`.
+- New page = view + template + URL inside its feature, at the path and URL name in `docs/SITEMAP.md`; its navigation item then appears by itself.
 
 ## Change recipes
 - Home page text → `apps/pages/templates/pages/home.html`, then `i18n.py extract` (changed strings appear in `todo`).
 - Colours, spacing, type scale → `static/css/tokens.css`.
 - Header, bottom bar, footer, language menu → `apps/core/templates/core/_*.html` and `apps/core/static/core/shell.css`.
-- Navigation items → `apps/core/nav.py`.
+- Navigation per context (visitor, member, nonprofit, business) → `apps/core/nav.py`; pages, paths and URL names → `docs/SITEMAP.md`.
+- Nonprofit or business page text → `apps/pages/templates/pages/nonprofits.html` or `businesses.html`.
 - Security headers → `config/settings/base.py` (CSP, Permissions-Policy) and `apps/core/middleware.py`.
 - Add a language → `LANGUAGES` in `config/settings/base.py` and `LANGS` in `scripts/i18n.py` and `scripts/check_i18n.py`; then `i18n.py extract`, translate, `compile`.
 - Translation sweep → `i18n.py todo --lang he`, write translations into a fill file, `i18n.py fill <file>`, then `compile`.
