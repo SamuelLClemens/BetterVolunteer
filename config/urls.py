@@ -10,4 +10,5 @@ urlpatterns = [path("healthz", healthz, name="healthz")]
 urlpatterns += i18n_patterns(
     path("admin/", admin.site.urls),
     path("", include("apps.pages.urls")),
+    path("", include("apps.events.urls")),
 )

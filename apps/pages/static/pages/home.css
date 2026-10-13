@@ -1,4 +1,4 @@
-/* Home page: crowd hero, network line, audience cards, how-it-works steps and the pilot band. */
+/* Landing page: crowd hero with the three doors, and the network line (shared parts live in static/css/components.css). */
 .hero {
   position: relative;
   display: grid;
@@ -50,11 +50,81 @@
   text-shadow: 0 1px 14px rgb(0 0 0 / 0.7);
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+.doors-title {
+  margin-block: 0 var(--s-3);
+  font-size: var(--fs-2);
+  font-weight: 800;
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.6);
+}
+
+.doors {
+  display: grid;
   gap: var(--s-3);
+  inline-size: min(100%, 27rem);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  text-align: start;
+}
+
+@media (min-width: 900px) {
+  .doors {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    inline-size: min(100%, 62rem);
+  }
+}
+
+.door {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  block-size: 100%;
+  padding: var(--s-3) var(--s-4);
+  background: rgb(20 20 20 / 0.8);
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: var(--radius);
+  color: #dcdcdc;
+  font-size: var(--fs-0);
+  line-height: 1.4;
+  text-decoration: none;
+  backdrop-filter: blur(6px);
+}
+
+.door:hover {
+  border-color: var(--tone);
+}
+
+.door-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 50%;
+  background: var(--tone);
+  color: var(--on-tone);
+}
+
+.door-text {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+}
+
+.door-text strong {
+  color: var(--c-white);
+  font-size: var(--fs-2);
+  line-height: 1.2;
+}
+
+.door-go {
+  display: grid;
+  flex: none;
+  color: var(--tone);
+}
+
+[dir="rtl"] .door-go .icon {
+  transform: scaleX(-1);
 }
 
 .network {
@@ -68,114 +138,4 @@
 .network p {
   max-inline-size: 42rem;
   margin: 0 auto;
-}
-
-.audiences {
-  display: grid;
-  gap: var(--s-5);
-  max-inline-size: var(--max-w);
-  margin-inline: auto;
-  padding: var(--s-7) var(--s-4);
-}
-
-@media (min-width: 900px) {
-  .audiences {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.audience {
-  padding: var(--s-6) var(--s-5);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-block-start: 6px solid var(--band);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-}
-
-.audience-volunteers {
-  --band: var(--c-coral);
-}
-
-.audience-nonprofits {
-  --band: var(--c-navy);
-}
-
-.audience-businesses {
-  --band: var(--c-sand);
-}
-
-.audience h3 {
-  font-size: var(--fs-2);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.audience-lead {
-  color: var(--accent-text);
-  font-weight: 800;
-}
-
-.how {
-  max-inline-size: var(--max-w);
-  margin-inline: auto;
-  padding: var(--s-6) var(--s-4) var(--s-7);
-}
-
-.how h2 {
-  font-size: var(--fs-4);
-  text-align: center;
-}
-
-.steps {
-  display: grid;
-  gap: var(--s-5);
-  margin: var(--s-5) 0 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: step;
-}
-
-@media (min-width: 900px) {
-  .steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.steps li {
-  padding: var(--s-5);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  counter-increment: step;
-}
-
-.steps li::before {
-  content: counter(step);
-  display: grid;
-  place-items: center;
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
-  margin-block-end: var(--s-3);
-  border-radius: 50%;
-  background: var(--c-teal);
-  color: var(--on-accent);
-  font-weight: 900;
-}
-
-.join {
-  padding: var(--s-8) var(--s-4);
-  background: var(--c-ink);
-  color: #f2f2f2;
-  text-align: center;
-}
-
-.join h2 {
-  color: var(--c-teal);
-  font-size: var(--fs-4);
-}
-
-.join p {
-  max-inline-size: 38rem;
-  margin-inline: auto;
 }

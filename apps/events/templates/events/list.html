@@ -1,0 +1,21 @@
+{# Volunteer opportunities near you: the volunteer door's destination, open without an account (search, map and filters arrive in slice C5). #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Volunteer opportunities near you" %} · {{ block.super }}{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <h1 id="page-title">{% translate "Volunteer opportunities near you" %}</h1>
+  <p class="lead">{% translate "Join a volunteer day, check in when you arrive, and every verified hour counts toward your level and rewards. No account is needed to look around." %}</p>
+</section>
+
+<section class="section" aria-labelledby="results-title">
+  <div class="empty" role="status">
+    {% include "core/_icon.html" with name="compass" %}
+    <h2 id="results-title">{% translate "No volunteer opportunities are listed yet" %}</h2>
+    <p>{% translate "Nonprofits in Israel and the United States are joining the pilot. Their volunteer days will appear here." %}</p>
+    <a href="{% url 'pages:nonprofits' %}">{% translate "Are you a nonprofit? List your volunteer days" %}</a>
+  </div>
+</section>
+
+{% include "pages/_how.html" %}
+{% endblock %}

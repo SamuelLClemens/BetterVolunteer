@@ -1,19 +1,28 @@
-"""Home page tests: brand name per language, translated tagline, audience cards and the pilot note."""
+"""Landing page tests: brand name per language, translated tagline, the three doors and the pilot note."""
 
 import pytest
 
 
-def test_english_home_shows_tagline_cards_and_pilot_note(client):
+def test_english_landing_shows_tagline_doors_and_pilot_note(client):
     html = client.get("/en/").content.decode()
     for text in (
         "Better Volunteer",
         "Amplify Your Altruism",
+        "How will you take part?",
         "Volunteers",
         "Nonprofits",
         "Businesses",
+        "accounts are by invitation",
     ):
         assert text in html
-    assert "accounts are by invitation" in html
+
+
+@pytest.mark.parametrize("code", ["en", "he"])
+def test_doors_lead_to_each_audience_in_the_same_language(client, code):
+    html = client.get(f"/{code}/").content.decode()
+    assert html.count('class="door for-') == 3
+    for page in ("opportunities", "nonprofits", "businesses"):
+        assert f'href="/{code}/{page}/"' in html
 
 
 def test_hebrew_home_uses_the_hebrew_name(client):

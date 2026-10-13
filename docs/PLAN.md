@@ -10,6 +10,8 @@
 - Ratings: "1 and 3" (consent-based endorsements plus private coordinator ratings)
 - Crowd image origin: "1 and 3" (a stock site; licence unknown)
 - Hebrew name: "in hebrew it is adeph l'hitnadev but that in hebrew that means better volunteer" (עדיף להתנדב)
+- Site architecture: "There are three kinds of users / members, nonprofits, business / the landing page lets you choose which of the three you are and then the log in and the profit and all that and volunteer opprotunties near you and the calendar and all of / need to get the users to where they want to go as fast as possible in the best possible way"
+- Accounts: "One account, many roles" · Volunteer door: "Opportunities near them" (no account needed to look) · Pilot invitations (2026-10-13): "Wait for Stay in touch (B3)"
 
 ## Goals and non-goals
 - Goals: verified hours (location, QR, organizer); 30 levels and a member card; rewards funded by businesses; passport profile; ratings and endorsements; people you may have met; community feed; 10 languages; US$0 hosting until there are users.
@@ -24,6 +26,10 @@
 - SQLite locally, PostgreSQL in CI and production: zero local setup; CI catches database differences.
 - Location: checked at check-in and check-out against a geofence; raw coordinates discarded; no background tracking.
 - Hosting at US$0: Cloud Run (europe-west1, scale to zero, max 2), Neon Free, Resend Free, Cloudflare R2 Free, GitHub Actions with OIDC (no stored keys), Namecheap DNS. Pay only when a measured limit is reached.
+- One account per person; nonprofits and businesses are organisations that people run: one login for everything, and every verified hour names the coordinator who approved it.
+- Navigation context comes from the URL (visitor, member, or `/o/<org>/manage/`): no hidden state, so links, bookmarks and the back button always work.
+- Browse first: opportunities near you need no account; joining a volunteer day asks for one (fastest route to value; works while accounts are invite-only).
+- `docs/SITEMAP.md` is the page contract; `apps/core/nav.py` shows an item once its URL name exists, so later slices never edit navigation.
 - AI assist (slice E5) stays off behind a switch and a monthly budget cap until there are users.
 
 ## Data sources
@@ -43,8 +49,9 @@ One slice per session. Done = observable on screen at 375 px and 1280 px, plus t
 |---|---|---|---|
 | A1 | Running skeleton: shell, 10 languages + RTL, tokens, home v0, health, security headers, guards, CI | config/, apps/core, apps/accounts, apps/pages, static/css, scripts/ | home renders in en, he, ar, ru, es; tests and guards pass |
 | A2 | US$0 deploy: Dockerfile, Cloud Run, Neon, Secret Manager, OIDC deploy (needs the cloud accounts; otherwise continue with C1) | Dockerfile, .github/workflows/, docs/OPS.md | live on its run.app URL; `check --deploy` clean |
-| C1 | Accounts: passkeys, email codes, settings, 18+ gate, invite-only, export and delete | apps/accounts | sign-up to sign-out works |
-| C2 | Organisations: nonprofit and business pages, roles, admin approval | apps/orgs | an approved organisation page is visible |
+| A3 | Site architecture: `docs/SITEMAP.md`, navigation per context, landing with three doors, nonprofit and business pages, opportunities page (empty state) | docs/SITEMAP.md, apps/core, apps/pages, apps/events | each door reaches its page at 375 px and 1280 px; navigation shows only built pages |
+| C1 | Accounts: passkeys, email codes, settings, 18+ gate, invite-only, export and delete; join keeps the door (`?as=`); `/` opens the start page; member home | apps/accounts, apps/home | sign-up to sign-out works; a signed-in `/` opens the start page |
+| C2 | Organisations: nonprofit and business pages, roles, admin approval; manage views set `request.org` | apps/orgs | an approved organisation page is visible |
 | C3 | Registry lookups (US EIN; Israeli amutot) | apps/orgs/registry | a known number pre-fills the organisation |
 | C4 | Volunteer days: venue pin, geofence, calendar, sign-ups, ICS, causes, JobPosting markup | apps/events, data/causes.json | created, joined, shown on the calendar |
 | C5 | Nearby map and list with filters | apps/events | map and list agree; the list works without the map |
@@ -58,7 +65,7 @@ One slice per session. Done = observable on screen at 375 px and 1280 px, plus t
 | T1 | Translation sweep 1 (he, ar, ru, es), untranslated strings only | apps/*/locale | zero untranslated strings in the four |
 | B1 | Logo vector redraw and variants | static/brand | founder approves side by side |
 | B2 | Design system v1: measured fonts for every script, components, styleguide | static/css, apps/core | all scripts render; contrast reported |
-| B3 | Public pages: cleared hero, audiences, levels, plans, story, team, Stay in touch | apps/pages, apps/contact | founder approves the hero; confirmation email arrives |
+| B3 | Public pages: cleared hero, polish of the A3 audience pages, levels, plans, story, team, Stay in touch | apps/pages, apps/contact | founder approves the hero; confirmation email arrives |
 | B4 | Domain cutover (.com, .org redirect; MX and SPF untouched) | docs/OPS.md | HTTPS 200 with headers; MX unchanged |
 | — | Private pilot: 2–3 nonprofits and 2–3 businesses per country | — | real hours verified by location |
 | D1 | Sponsorship plans, business dashboard, post quotas, "Amplified by" rotation | apps/sponsors, data/plans.json | plan chosen; logo rotates |

@@ -15,9 +15,10 @@
   <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
   <link rel="stylesheet" href="{% static 'css/base.css' %}">
   <link rel="stylesheet" href="{% static 'core/shell.css' %}">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}">
   {% block styles %}{% endblock %}
 </head>
-<body>
+<body{% if nav_bar %} class="has-bar"{% endif %}>
   <a class="skip-link" href="#main">{% translate "Skip to content" %}</a>
   {% include "core/_header.html" %}
   <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>

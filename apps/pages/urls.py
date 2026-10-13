@@ -1,8 +1,21 @@
-"""URLs for public pages, mounted under each language prefix."""
+"""URLs for public pages, mounted under each language prefix (paths and names: docs/SITEMAP.md)."""
 
 from django.urls import path
+from django.views.generic import TemplateView
 
 from . import views
 
 app_name = "pages"
-urlpatterns = [path("", views.home, name="home")]
+urlpatterns = [
+    path("", views.home, name="home"),
+    path(
+        "nonprofits/",
+        TemplateView.as_view(template_name="pages/nonprofits.html"),
+        name="nonprofits",
+    ),
+    path(
+        "businesses/",
+        TemplateView.as_view(template_name="pages/businesses.html"),
+        name="businesses",
+    ),
+]

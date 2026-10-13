@@ -1,4 +1,4 @@
-{# Top bar: logo and name, main navigation on wide screens, and the language menu. #}
+{# Top bar: logo and name, this context's navigation on wide screens, Join for visitors once accounts exist (C1), and the language menu. #}
 {% load i18n static %}
 <header class="topbar">
   <a class="brand" href="{% url 'pages:home' %}" aria-label="{% translate 'Better Volunteer home' %}">
@@ -6,7 +6,8 @@
     <span class="brand-name">{% translate "Better Volunteer" %}</span>
   </a>
   <nav class="topnav" aria-label="{% translate 'Main navigation' %}">
-    {% for item in nav %}<a href="{{ item.url }}">{{ item.label }}</a>{% endfor %}
+    {% for item in nav_top %}<a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
   </nav>
+  {% if not user.is_authenticated %}{% url 'accounts:join' as join_url %}{% if join_url %}<a class="btn btn-primary" href="{{ join_url }}">{% translate "Join" %}</a>{% endif %}{% endif %}
   {% include "core/_lang_switcher.html" %}
 </header>

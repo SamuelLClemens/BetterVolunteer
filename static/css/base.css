@@ -16,11 +16,14 @@ body {
   background: var(--bg);
   color: var(--text);
   font: var(--fs-1) / var(--lh) var(--font-sans);
+}
+
+.has-bar {
   padding-block-end: calc(var(--bottombar-h) + env(safe-area-inset-bottom));
 }
 
 @media (min-width: 768px) {
-  body {
+  .has-bar {
     padding-block-end: 0;
   }
 }

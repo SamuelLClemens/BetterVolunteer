@@ -9,6 +9,9 @@ permissions:
 jobs:
   guards:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read # gitleaks lists the pull request's commits to scan them
     services:
       postgres:
         image: postgres:17
