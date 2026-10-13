@@ -25,9 +25,9 @@ def test_audience_pages_link_to_the_other_doors(client, page, other):
     assert f'href="/en/{page}/" aria-current="page"' in html
 
 
-def test_primary_action_is_the_pilot_note_until_organisations_exist(client):
+def test_primary_action_joins_the_pilot_until_organisations_exist(client):
     html = client.get("/en/businesses/").content.decode()
-    assert 'href="#join"' in html
+    assert 'href="/en/join/?as=business"' in html
     assert "businesses join by invitation" in html
     assert "/o/new/" not in html
 

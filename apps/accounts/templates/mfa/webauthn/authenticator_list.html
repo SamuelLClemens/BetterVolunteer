@@ -1,0 +1,25 @@
+{# Your passkeys: each with its kind, when it was added and last used, and Rename and Remove (allauth's list in the site's wording). #}
+{% extends "mfa/webauthn/base.html" %}
+{% load i18n humanize %}
+{% block content %}
+<h1>{% translate "Your passkeys" %}</h1>
+<p class="auth-intro">{% translate "A passkey lets you log in with your fingerprint, face or screen lock instead of waiting for a code. Add one for each device you use." %}</p>
+{% if authenticators %}
+<ul class="keys">
+  {% for authenticator in authenticators %}
+  <li class="panel">
+    <h2>{{ authenticator }}{% if authenticator.wrap.is_passwordless is True %} <span class="badge">{% translate "Passkey" %}</span>{% elif authenticator.wrap.is_passwordless is False %} <span class="badge">{% translate "Security key" %}</span>{% endif %}</h2>
+    <p class="help">{% blocktranslate trimmed with added=authenticator.created_at|date:"SHORT_DATE_FORMAT" %}Added on {{ added }}.{% endblocktranslate %} {% if authenticator.last_used_at %}{% blocktranslate trimmed with used=authenticator.last_used_at|naturaltime %}Last used {{ used }}.{% endblocktranslate %}{% else %}{% translate "Not used yet." %}{% endif %}</p>
+    <div class="form-actions">
+      <a class="btn btn-outline" href="{% url 'mfa_edit_webauthn' pk=authenticator.pk %}">{% translate "Rename" %}</a>
+      <a class="btn btn-danger" href="{% url 'mfa_remove_webauthn' pk=authenticator.pk %}">{% translate "Remove" %}</a>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>{% translate "You have no passkeys yet." %}</p>
+{% endif %}
+<div class="form-actions"><a class="btn btn-primary" href="{% url 'mfa_add_webauthn' %}">{% translate "Add a passkey" %}</a></div>
+<p class="aside"><a href="{% url 'accounts:settings' %}">{% translate "Back to settings" %}</a></p>
+{% endblock %}

@@ -1,0 +1,14 @@
+{# Remove a passkey: one confirmation; you can still log in with an emailed code. #}
+{% extends "mfa/webauthn/base.html" %}
+{% load i18n %}
+{% block content %}
+<h1>{% translate "Remove this passkey?" %}</h1>
+<p class="auth-intro">{% translate "You can still log in with an emailed code, and add a passkey again at any time." %}</p>
+<form class="form" method="post" action="{% url 'mfa_remove_webauthn' pk=authenticator.pk %}">
+  {% csrf_token %}
+  <div class="form-actions">
+    <button class="btn btn-danger" type="submit">{% translate "Remove passkey" %}</button>
+    <a class="btn btn-outline" href="{% url 'mfa_list_webauthn' %}">{% translate "Keep it" %}</a>
+  </div>
+</form>
+{% endblock %}

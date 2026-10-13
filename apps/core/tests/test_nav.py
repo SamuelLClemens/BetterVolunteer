@@ -9,6 +9,7 @@ from django.test import RequestFactory
 from apps.core.context import shell
 
 FUTURE = "apps.core.tests.future_urls"  # stand-ins for pages that later slices build
+BARE = "apps.core.tests.bare_urls"  # only the landing and audience pages
 
 
 def nav(path, user=None, org=None):
@@ -24,8 +25,24 @@ def nav(path, user=None, org=None):
 
 def test_visitors_see_only_the_pages_that_exist_today():
     bar, top, _context = nav("/en/")
+    assert bar == ["Home", "Explore", "Log in"]
+    assert top == ["Explore", "For nonprofits", "For businesses", "Log in"]
+
+
+@pytest.mark.urls(BARE)
+def test_the_bar_is_hidden_until_it_has_two_items():
+    bar, top, context = nav("/en/")
+    assert bar == []  # Home alone is not navigation
+    assert top == ["For nonprofits", "For businesses"]
+    assert context["nav_bar"] == []
+
+
+@pytest.mark.django_db
+def test_members_today_get_home_and_explore_and_an_account_menu(django_user_model):
+    member = django_user_model(email="member@example.com")
+    bar, top, context = nav("/en/home/", user=member)
     assert bar == ["Home", "Explore"]
-    assert top == ["Explore", "For nonprofits", "For businesses"]
+    assert [item["label"] for item in context["account_menu"]] == ["Settings"]
 
 
 @pytest.mark.urls(FUTURE)
@@ -62,16 +79,8 @@ def test_nonprofits_get_their_own_navigation():
     assert bar == ["Dashboard", "Profile"]
 
 
-@pytest.mark.django_db
-def test_the_bar_is_hidden_until_it_has_two_items(client, django_user_model):
-    client.force_login(django_user_model.objects.create_user(email="member@example.com"))
-    html = client.get("/en/opportunities/").content.decode()
-    assert 'class="bottombar"' not in html  # members have only Explore until slice C1
-    assert 'class="has-bar"' not in html
-
-
 @pytest.mark.urls(FUTURE)
-def test_join_button_appears_for_visitors_once_accounts_exist(client):
+def test_join_button_returns_visitors_to_this_page_and_register_appears_with_organisations(client):
     html = client.get("/en/nonprofits/").content.decode()
-    assert 'href="/en/join/"' in html
+    assert 'href="/en/join/?next=%2Fen%2Fnonprofits%2F"' in html
     assert 'href="/en/o/new/?kind=nonprofit"' in html

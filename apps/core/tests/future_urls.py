@@ -1,8 +1,10 @@
-"""Navigation test URL map: today's public pages plus stand-ins for pages that later slices build (docs/SITEMAP.md)."""
+"""Navigation test URL map: today's pages plus stand-ins for pages that later slices build (docs/SITEMAP.md)."""
 
 from django.conf.urls.i18n import i18n_patterns
 from django.http import HttpResponse
 from django.urls import include, path
+
+from apps.accounts.urls import allauth_urlpatterns
 
 
 def stand_in(request, **kwargs):
@@ -15,10 +17,11 @@ def app(namespace, *routes):
 
 
 urlpatterns = i18n_patterns(
+    path("accounts/", include(allauth_urlpatterns)),
+    path("", include("apps.accounts.urls")),
+    path("", include("apps.home.urls")),
     path("", include("apps.pages.urls")),
     app("events", ("opportunities/", "list"), ("calendar/", "calendar")),
-    app("accounts", ("login/", "login"), ("join/", "join")),
-    app("home", ("home/", "index")),
     app(
         "orgs",
         ("o/new/", "new"),

@@ -1,0 +1,23 @@
+{# Member home: greeting, one primary action (find a volunteer day) and the cards that fill in as hours, check-in and levels arrive. #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Home" %} · {{ block.super }}{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Home" %}</p>
+  <h1 id="page-title">{% if user.display_name %}{% blocktranslate trimmed with name=user.display_name %}Welcome, {{ name }}{% endblocktranslate %}{% else %}{% translate "Welcome to Better Volunteer" %}{% endif %}</h1>
+  <p class="lead">{% translate "Find a volunteer day, check in when you arrive, and every verified hour counts toward your level and rewards." %}</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="today-title">
+  <h2 id="today-title">{% translate "Your volunteering" %}</h2>
+  <ul class="cards">
+    <li class="card"><h3>{% translate "Now" %}</h3><p>{% translate "No volunteer day is happening right now. When you join one, check-in opens here." %}</p></li>
+    <li class="card"><h3>{% translate "Next" %}</h3><p>{% translate "You have not joined a volunteer day yet." %}</p></li>
+    <li class="card"><h3>{% translate "Hours and level" %}</h3><p>{% translate "Your verified hours add up here, and the first one starts your climb through 30 levels." %}</p></li>
+  </ul>
+</section>
+{% endblock %}

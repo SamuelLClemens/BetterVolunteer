@@ -1,0 +1,286 @@
+#
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/accounts/adapter.py
+msgid "Better Volunteer is open by invitation during the pilot. Use the email address your invitation was sent to."
+msgstr "Better Volunteer مفتوح بالدعوة فقط خلال المرحلة التجريبية. استخدم عنوان البريد الإلكتروني الذي أُرسلت إليه الدعوة."
+
+#: apps/accounts/forms.py
+msgid "I am 18 years old or older"
+msgstr "عمري 18 عامًا أو أكثر"
+
+#: apps/accounts/forms.py
+msgid "Better Volunteer is for people aged 18 and over."
+msgstr "Better Volunteer مخصص للأشخاص الذين تبلغ أعمارهم 18 عامًا فما فوق."
+
+#: apps/accounts/forms.py
+msgid "Name shown to others"
+msgstr "الاسم الذي يظهر للآخرين"
+
+#: apps/accounts/forms.py
+msgid "Type your email address to confirm"
+msgstr "اكتب عنوان بريدك الإلكتروني للتأكيد"
+
+#: apps/accounts/forms.py
+msgid "That is not the email address of this account."
+msgstr "هذا ليس عنوان البريد الإلكتروني لهذا الحساب."
+
+#: apps/accounts/models.py
+msgid "Volunteer"
+msgstr "متطوع"
+
+#: apps/accounts/models.py
+msgid "Nonprofit"
+msgstr "منظمة غير ربحية"
+
+#: apps/accounts/models.py
+msgid "Business"
+msgstr "شركة"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "Delete my account"
+msgstr "حذف حسابي"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "This removes your account and everything linked to it. It cannot be undone. You can download your data first."
+msgstr "سيؤدي هذا إلى حذف حسابك وكل ما هو مرتبط به. ولا يمكن التراجع عن ذلك. يمكنك تنزيل بياناتك أولًا."
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "Delete my account for good"
+msgstr "حذف حسابي نهائيًا"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "Keep my account"
+msgstr "الاحتفاظ بحسابي"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "Download my data"
+msgstr "تنزيل بياناتي"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Join Better Volunteer"
+msgstr "انضم إلى Better Volunteer"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Create your account first, then register your nonprofit."
+msgstr "أنشئ حسابك أولًا، ثم سجّل منظمتك غير الربحية."
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Create your account first, then register your business."
+msgstr "أنشئ حسابك أولًا، ثم سجّل شركتك."
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Join a volunteer day, check in when you arrive and build your service record."
+msgstr "انضم إلى يوم تطوع، سجّل حضورك عند الوصول، وابنِ سجل خدمتك التطوعية."
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Email me a code"
+msgstr "أرسل لي رمزًا عبر البريد الإلكتروني"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "or"
+msgstr "أو"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Join with a passkey"
+msgstr "انضم باستخدام مفتاح المرور"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Already have an account?"
+msgstr "لديك حساب بالفعل؟"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Log in"
+msgstr "دخول"
+
+#: apps/accounts/templates/accounts/join_passkey.html
+msgid "Continue"
+msgstr "متابعة"
+
+#: apps/accounts/templates/accounts/join_passkey.html
+msgid "Join with an emailed code instead"
+msgstr "انضم بدلًا من ذلك باستخدام رمز عبر البريد الإلكتروني"
+
+#: apps/accounts/templates/accounts/login.html
+msgid "Enter your email address and we will send you a sign-in code. There is no password to remember."
+msgstr "أدخل عنوان بريدك الإلكتروني وسنرسل إليك رمز تسجيل دخول. لا توجد كلمة مرور تحتاج إلى تذكّرها."
+
+#: apps/accounts/templates/accounts/login.html
+msgid "Log in with a passkey"
+msgstr "سجّل الدخول باستخدام مفتاح المرور"
+
+#: apps/accounts/templates/accounts/login.html
+msgid "New here?"
+msgstr "جديد هنا؟"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Your account"
+msgstr "حسابك"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Save"
+msgstr "حفظ"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Passkeys"
+msgstr "مفاتيح المرور"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Manage passkeys"
+msgstr "إدارة مفاتيح المرور"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Add a passkey"
+msgstr "إضافة مفتاح مرور"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Your data"
+msgstr "بياناتك"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Download everything Better Volunteer holds about you, or delete your account and its data."
+msgstr "نزّل كل البيانات التي يحتفظ بها Better Volunteer عنك، أو احذف حسابك وبياناته."
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Log out"
+msgstr "تسجيل الخروج"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "You sign in with %(email)s."
+msgstr "تسجّل الدخول باستخدام %(email)s."
+
+#: apps/accounts/templates/allauth/layouts/base.html
+msgid "Better Volunteer"
+msgstr "Better Volunteer"
+
+#: apps/accounts/templates/mfa/webauthn/add_form.html
+msgid "Your device will ask for your fingerprint, face or screen lock to create the passkey."
+msgstr "سيطلب جهازك بصمة الإصبع أو التعرف على الوجه أو قفل الشاشة لإنشاء مفتاح المرور."
+
+#: apps/accounts/templates/mfa/webauthn/add_form.html
+msgid "Name of this passkey"
+msgstr "اسم مفتاح المرور هذا"
+
+#: apps/accounts/templates/mfa/webauthn/add_form.html
+msgid "Create passkey"
+msgstr "إنشاء مفتاح مرور"
+
+#: apps/accounts/templates/mfa/webauthn/add_form.html
+msgid "Back to your passkeys"
+msgstr "العودة إلى مفاتيح المرور الخاصة بك"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html
+msgid "Remove this passkey?"
+msgstr "هل تريد حذف مفتاح المرور هذا؟"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html
+msgid "You can still log in with an emailed code, and add a passkey again at any time."
+msgstr "ما زال بإمكانك تسجيل الدخول برمز يُرسل إلى بريدك الإلكتروني، ويمكنك إضافة مفتاح مرور مرة أخرى في أي وقت."
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html
+msgid "Remove passkey"
+msgstr "حذف مفتاح المرور"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html
+msgid "Keep it"
+msgstr "الاحتفاظ به"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Your passkeys"
+msgstr "مفاتيح المرور الخاصة بك"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "A passkey lets you log in with your fingerprint, face or screen lock instead of waiting for a code. Add one for each device you use."
+msgstr "يتيح لك مفتاح المرور تسجيل الدخول ببصمة الإصبع أو التعرف على الوجه أو قفل الشاشة، دون انتظار رمز. أضف مفتاحًا لكل جهاز تستخدمه."
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Passkey"
+msgstr "مفتاح مرور"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Security key"
+msgstr "مفتاح أمان"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Not used yet."
+msgstr "لم يُستخدم بعد."
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Rename"
+msgstr "إعادة تسمية"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Remove"
+msgstr "حذف"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "You have no passkeys yet."
+msgstr "ليس لديك أي مفاتيح مرور بعد."
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Back to settings"
+msgstr "العودة إلى الإعدادات"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Added on %(added)s."
+msgstr "أُضيف في %(added)s."
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Last used %(used)s."
+msgstr "آخر استخدام في %(used)s."
+
+#: apps/accounts/templates/mfa/webauthn/edit_form.html
+msgid "Rename passkey"
+msgstr "إعادة تسمية مفتاح المرور"
+
+#: apps/accounts/views.py
+msgid "Your name was saved."
+msgstr "تم حفظ اسمك."
+
+#: apps/accounts/views.py
+msgid "Your account and its data were deleted."
+msgstr "تم حذف حسابك وبياناته."
+
+#: apps/accounts/templates/account/email/account_already_exists_message.txt
+msgid "You are receiving this email because you or someone else tried to join Better Volunteer with the email address %(email)s. An account with that address already exists."
+msgstr "تلقيت هذه الرسالة لأنك أنت أو شخص آخر حاولت الانضمام إلى Better Volunteer باستخدام عنوان البريد الإلكتروني %(email)s. يوجد بالفعل حساب بهذا العنوان."
+
+#: apps/accounts/templates/account/email/account_already_exists_message.txt
+msgid "You can log in with a sign-in code here:"
+msgstr "يمكنك تسجيل الدخول هنا برمز تسجيل الدخول:"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "With a passkey you can log in with your fingerprint, face or screen lock instead of waiting for a code."
+msgstr "مع مفتاح المرور يمكنك تسجيل الدخول ببصمة الإصبع أو التعرف على الوجه أو قفل الشاشة، دون انتظار رمز."
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Passkeys saved: %(count)s"
+msgstr "مفاتيح المرور المحفوظة: %(count)s"
+
+#: apps/accounts/templates/mfa/messages/webauthn_added.txt
+msgid "Passkey added."
+msgstr "تمت إضافة مفتاح المرور."
+
+#: apps/accounts/templates/mfa/messages/webauthn_removed.txt
+msgid "Passkey removed."
+msgstr "تمت إزالة مفتاح المرور."
+
+#: apps/accounts/adapter.py
+msgid "Passkey %(number)s"
+msgstr "مفتاح المرور %(number)s"
+
+#: apps/accounts/templates/accounts/join_passkey.html
+msgid "Enter your email address and we will email you a code to confirm it. Then your device will ask for your fingerprint, face or screen lock to create a passkey."
+msgstr "أدخل عنوان بريدك الإلكتروني وسنرسل إليك رمزًا لتأكيده. بعد ذلك، سيطلب جهازك بصمة الإصبع أو التعرف على الوجه أو قفل الشاشة لإنشاء مفتاح مرور."
+
+#: apps/accounts/views.py
+msgid "To protect your account, please log in again before deleting it."
+msgstr "لحماية حسابك، يُرجى تسجيل الدخول مرة أخرى قبل حذفه."

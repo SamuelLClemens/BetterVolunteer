@@ -4,7 +4,7 @@ from django.conf import settings
 from django.urls import translate_url
 from django.utils.translation import get_language, get_language_info
 
-from .nav import context_of, current, items_for
+from .nav import ACCOUNT_MENU, context_of, current, existing, items_for, next_query
 
 
 def shell(request):
@@ -22,10 +22,11 @@ def shell(request):
         )
     items = items_for(context_of(request), getattr(request, "org", None))
     here = current(request.path, [url for _item, url in items])
+    next_qs = next_query(request)
     nav = [
         {
             "label": item.label,
-            "url": url,
+            "url": url + next_qs if item.url_name == "accounts:login" else url,
             "icon": item.icon,
             "show": item.show,
             "current": url == here,
@@ -34,8 +35,15 @@ def shell(request):
     ]
     bar = [entry for entry in nav if entry["show"] != "header"]
     short = (get_language() or "en").split("-")[0].upper()
+    account_menu = (
+        [{"label": item.label, "url": url} for item, url in existing(ACCOUNT_MENU)]
+        if getattr(request, "user", None) is not None and request.user.is_authenticated
+        else []
+    )
     return {
         "alternates": alternates,
+        "account_menu": account_menu,
+        "next_query": next_qs,
         "nav_top": [entry for entry in nav if entry["show"] != "bar"],
         "nav_bar": bar if len(bar) >= 2 else [],  # one tab is not navigation
         "lang_short": short,

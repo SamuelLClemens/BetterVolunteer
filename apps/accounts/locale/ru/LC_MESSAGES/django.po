@@ -1,0 +1,286 @@
+#
+msgid ""
+msgstr ""
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/accounts/adapter.py
+msgid "Better Volunteer is open by invitation during the pilot. Use the email address your invitation was sent to."
+msgstr "Better Volunteer открыт только по приглашению на период пилотного запуска. Используйте адрес электронной почты, на который было отправлено приглашение."
+
+#: apps/accounts/forms.py
+msgid "I am 18 years old or older"
+msgstr "Мне исполнилось 18 лет или больше"
+
+#: apps/accounts/forms.py
+msgid "Better Volunteer is for people aged 18 and over."
+msgstr "Better Volunteer предназначен для людей в возрасте от 18 лет и старше."
+
+#: apps/accounts/forms.py
+msgid "Name shown to others"
+msgstr "Имя, которое видят другие"
+
+#: apps/accounts/forms.py
+msgid "Type your email address to confirm"
+msgstr "Введите адрес электронной почты для подтверждения"
+
+#: apps/accounts/forms.py
+msgid "That is not the email address of this account."
+msgstr "Это не адрес электронной почты этой учётной записи."
+
+#: apps/accounts/models.py
+msgid "Volunteer"
+msgstr "Волонтёр"
+
+#: apps/accounts/models.py
+msgid "Nonprofit"
+msgstr "Некоммерческая организация"
+
+#: apps/accounts/models.py
+msgid "Business"
+msgstr "Компания"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "Delete my account"
+msgstr "Удалить мою учётную запись"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "This removes your account and everything linked to it. It cannot be undone. You can download your data first."
+msgstr "Это действие удалит вашу учётную запись и все связанные с ней данные. Отменить его будет невозможно. Сначала вы можете скачать свои данные."
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "Delete my account for good"
+msgstr "Удалить мою учётную запись навсегда"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "Keep my account"
+msgstr "Оставить мою учётную запись"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "Download my data"
+msgstr "Скачать мои данные"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Join Better Volunteer"
+msgstr "Присоединиться к Better Volunteer"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Create your account first, then register your nonprofit."
+msgstr "Сначала создайте учётную запись, затем зарегистрируйте свою некоммерческую организацию."
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Create your account first, then register your business."
+msgstr "Сначала создайте учётную запись, затем зарегистрируйте свою компанию."
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Join a volunteer day, check in when you arrive and build your service record."
+msgstr "Присоединяйтесь к дню волонтёрства, отмечайтесь по прибытии и формируйте свою историю волонтёрства."
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Email me a code"
+msgstr "Отправить код на почту"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "or"
+msgstr "или"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Join with a passkey"
+msgstr "Присоединиться с помощью ключа доступа"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Already have an account?"
+msgstr "Уже есть учётная запись?"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Log in"
+msgstr "Войти"
+
+#: apps/accounts/templates/accounts/join_passkey.html
+msgid "Continue"
+msgstr "Продолжить"
+
+#: apps/accounts/templates/accounts/join_passkey.html
+msgid "Join with an emailed code instead"
+msgstr "Присоединиться с кодом из письма вместо этого"
+
+#: apps/accounts/templates/accounts/login.html
+msgid "Enter your email address and we will send you a sign-in code. There is no password to remember."
+msgstr "Введите адрес электронной почты, и мы отправим вам код для входа. Пароль запоминать не нужно."
+
+#: apps/accounts/templates/accounts/login.html
+msgid "Log in with a passkey"
+msgstr "Войти с помощью ключа доступа"
+
+#: apps/accounts/templates/accounts/login.html
+msgid "New here?"
+msgstr "Вы здесь впервые?"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Settings"
+msgstr "Настройки"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Your account"
+msgstr "Ваша учётная запись"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Save"
+msgstr "Сохранить"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Passkeys"
+msgstr "Ключи доступа"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Manage passkeys"
+msgstr "Управление ключами доступа"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Add a passkey"
+msgstr "Добавить ключ доступа"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Your data"
+msgstr "Ваши данные"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Download everything Better Volunteer holds about you, or delete your account and its data."
+msgstr "Скачайте все данные, которые Better Volunteer хранит о вас, или удалите свою учётную запись и связанные с ней данные."
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Log out"
+msgstr "Выйти"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "You sign in with %(email)s."
+msgstr "Вы входите с адресом %(email)s."
+
+#: apps/accounts/templates/allauth/layouts/base.html
+msgid "Better Volunteer"
+msgstr "Better Volunteer"
+
+#: apps/accounts/templates/mfa/webauthn/add_form.html
+msgid "Your device will ask for your fingerprint, face or screen lock to create the passkey."
+msgstr "Устройство запросит отпечаток пальца, распознавание лица или код блокировки экрана, чтобы создать ключ доступа."
+
+#: apps/accounts/templates/mfa/webauthn/add_form.html
+msgid "Name of this passkey"
+msgstr "Название этого ключа доступа"
+
+#: apps/accounts/templates/mfa/webauthn/add_form.html
+msgid "Create passkey"
+msgstr "Создать ключ доступа"
+
+#: apps/accounts/templates/mfa/webauthn/add_form.html
+msgid "Back to your passkeys"
+msgstr "Назад к вашим ключам доступа"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html
+msgid "Remove this passkey?"
+msgstr "Удалить этот ключ доступа?"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html
+msgid "You can still log in with an emailed code, and add a passkey again at any time."
+msgstr "Вы по-прежнему сможете войти с помощью кода из письма, а ключ доступа можно будет добавить снова в любой момент."
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html
+msgid "Remove passkey"
+msgstr "Удалить ключ доступа"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html
+msgid "Keep it"
+msgstr "Оставить"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Your passkeys"
+msgstr "Ваши ключи доступа"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "A passkey lets you log in with your fingerprint, face or screen lock instead of waiting for a code. Add one for each device you use."
+msgstr "Ключ доступа позволяет входить с помощью отпечатка пальца, распознавания лица или кода блокировки экрана, без ожидания кода. Добавьте ключ для каждого устройства, которое вы используете."
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Passkey"
+msgstr "Ключ доступа"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Security key"
+msgstr "Ключ безопасности"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Not used yet."
+msgstr "Ещё не использовался."
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Rename"
+msgstr "Переименовать"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Remove"
+msgstr "Удалить"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "You have no passkeys yet."
+msgstr "У вас пока нет ключей доступа."
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Back to settings"
+msgstr "Назад к настройкам"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Added on %(added)s."
+msgstr "Добавлен %(added)s."
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Last used %(used)s."
+msgstr "Последний раз использовался %(used)s."
+
+#: apps/accounts/templates/mfa/webauthn/edit_form.html
+msgid "Rename passkey"
+msgstr "Переименовать ключ доступа"
+
+#: apps/accounts/views.py
+msgid "Your name was saved."
+msgstr "Ваше имя сохранено."
+
+#: apps/accounts/views.py
+msgid "Your account and its data were deleted."
+msgstr "Ваша учётная запись и её данные удалены."
+
+#: apps/accounts/templates/account/email/account_already_exists_message.txt
+msgid "You are receiving this email because you or someone else tried to join Better Volunteer with the email address %(email)s. An account with that address already exists."
+msgstr "Вы получили это письмо, потому что вы или кто-то другой пытался зарегистрироваться в Better Volunteer с адресом электронной почты %(email)s. Учётная запись с этим адресом уже существует."
+
+#: apps/accounts/templates/account/email/account_already_exists_message.txt
+msgid "You can log in with a sign-in code here:"
+msgstr "Войти можно здесь с помощью кода для входа:"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "With a passkey you can log in with your fingerprint, face or screen lock instead of waiting for a code."
+msgstr "С ключом доступа можно входить с помощью отпечатка пальца, распознавания лица или кода блокировки экрана, без ожидания кода."
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Passkeys saved: %(count)s"
+msgstr "Сохранённых ключей доступа: %(count)s"
+
+#: apps/accounts/templates/mfa/messages/webauthn_added.txt
+msgid "Passkey added."
+msgstr "Ключ доступа добавлен."
+
+#: apps/accounts/templates/mfa/messages/webauthn_removed.txt
+msgid "Passkey removed."
+msgstr "Ключ доступа удалён."
+
+#: apps/accounts/adapter.py
+msgid "Passkey %(number)s"
+msgstr "Ключ доступа %(number)s"
+
+#: apps/accounts/templates/accounts/join_passkey.html
+msgid "Enter your email address and we will email you a code to confirm it. Then your device will ask for your fingerprint, face or screen lock to create a passkey."
+msgstr "Введите адрес электронной почты, и мы отправим вам код для его подтверждения. Затем устройство запросит отпечаток пальца, распознавание лица или код блокировки экрана, чтобы создать ключ доступа."
+
+#: apps/accounts/views.py
+msgid "To protect your account, please log in again before deleting it."
+msgstr "Чтобы защитить вашу учётную запись, войдите ещё раз перед её удалением."
