@@ -14,7 +14,7 @@ Open only the files a task needs.
 - `.claude/launch.json` (11)
 
 ## .github
-- `.github/workflows/deploy.yml` (88) Deploy to Cloud Run after the guards pass on main: build, push, migrate Neon, update the service, smoke test the live URL.
+- `.github/workflows/deploy.yml` (92) Deploy to Cloud Run after the guards pass on main: build, push, migrate Neon, update the service, smoke test the live URL.
 - `.github/workflows/guards.yml` (93) Guards: project checks, lint, tests on SQLite and PostgreSQL, deploy checklist, dependency audit and secret scan.
 
 ## apps
@@ -121,7 +121,8 @@ Open only the files a task needs.
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
 
 ## docs
-- `docs/HANDOFF.md` (36) Handoff — 2026-10-13
+- `docs/GO-LIVE.md` (213) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
+- `docs/HANDOFF.md` (38) Handoff — 2026-10-13
 - `docs/OPS.md` (56) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (99) Better Volunteer — plan
 - `docs/SITEMAP.md` (78) Site map and navigation

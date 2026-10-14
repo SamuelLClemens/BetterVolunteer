@@ -1,6 +1,6 @@
 # Better Volunteer — project rules (read first, every session)
 
-bettervolunteer.com: volunteers log hours (verified by location, QR or the organizer), climb 30 levels and earn rewards funded by businesses, inside a community. Hebrew name: עדיף להתנדב. Launch: Israel and the USA; global app in 10 languages.
+bettervolunteer.org (main address; bettervolunteer.com redirects to it): volunteers log hours (verified by location, QR or the organizer), climb 30 levels and earn rewards funded by businesses, inside a community. Hebrew name: עדיף להתנדב. Launch: Israel and the USA; global app in 10 languages.
 
 ## Session start (keeps token use low)
 1. Read this file, `docs/HANDOFF.md` and `docs/MAP.md`. Do not explore the repository.
@@ -18,7 +18,7 @@ bettervolunteer.com: volunteers log hours (verified by location, QR or the organ
 - Map: `uv run python scripts/map.py` (after adding, removing or editing files)
 - Translations: `uv run python scripts/i18n.py extract|todo|fill|compile|stats`
 - Screenshots: `uv run python scripts/shot.py --serve /en/ /he/` (375 and 1280 px; prints file paths)
-- Deploy: `docs/OPS.md` (owner setup, deploy flow, rollback). Smoke test any URL: `python3 scripts/smoke.py <url>`
+- Go live (beginner step-by-step: accounts, deploy, Cloudflare, domain, email): `docs/GO-LIVE.md`. Deploy reference: `docs/OPS.md` (setup, deploy flow, rollback). Smoke test any URL: `python3 scripts/smoke.py <url>`
 
 ## Layout
 - `config/` settings (base, dev, test, prod) and URLs.

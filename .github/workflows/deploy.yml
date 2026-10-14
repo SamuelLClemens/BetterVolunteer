@@ -32,6 +32,8 @@ jobs:
       PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
       PROJECT_NUMBER: ${{ vars.GCP_PROJECT_NUMBER }}
       COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
+      # Optional repository variable (docs/GO-LIVE.md): comma-separated custom host names, for example bettervolunteer.org.
+      CUSTOM_HOSTS: ${{ vars.CUSTOM_HOSTS }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -60,7 +62,9 @@ jobs:
       - name: Work out the allowed host names
         run: |
           URL="$(gcloud run services describe "$SERVICE" --region "$REGION" --format='value(status.url)')"
-          echo "HOSTS=${URL#https://},${SERVICE}-${PROJECT_NUMBER}.${REGION}.run.app" >> "$GITHUB_ENV"
+          HOSTS="${URL#https://},${SERVICE}-${PROJECT_NUMBER}.${REGION}.run.app"
+          [ -z "${CUSTOM_HOSTS}" ] || HOSTS="${HOSTS},${CUSTOM_HOSTS}"
+          echo "HOSTS=${HOSTS}" >> "$GITHUB_ENV"
       # The migration job uses Neon's direct (unpooled) connection; the service uses the pooled one.
       - name: Migrate the database
         run: |
