@@ -31,8 +31,6 @@ fi
 GITHUB_REPO_ID="${GITHUB_REPO_ID:-$(gh api "repos/$GITHUB_REPO" --jq .id 2>/dev/null || true)}"
 [ -n "$GITHUB_REPO_ID" ] || die "Set GITHUB_REPO_ID (the number printed by: gh api repos/$GITHUB_REPO --jq .id)"
 
-# Every gcloud call below uses this project without changing your saved gcloud configuration.
-export CLOUDSDK_CORE_PROJECT="$PROJECT_ID" CLOUDSDK_BILLING_QUOTA_PROJECT="$PROJECT_ID"
 RUNTIME_EMAIL="$RUNTIME_SA@$PROJECT_ID.iam.gserviceaccount.com"
 DEPLOYER_EMAIL="$DEPLOYER_SA@$PROJECT_ID.iam.gserviceaccount.com"
 
@@ -40,6 +38,9 @@ log "Project and billing"
 gcloud projects describe "$PROJECT_ID" >/dev/null 2>&1 || gcloud projects create "$PROJECT_ID" --name="Better Volunteer"
 gcloud billing projects link "$PROJECT_ID" --billing-account="$BILLING_ACCOUNT_ID" >/dev/null
 PROJECT_NUMBER="$(gcloud projects describe "$PROJECT_ID" --format='value(projectNumber)')"
+# Every gcloud call below uses this project without changing your saved gcloud configuration.
+# Set only now: as the quota project before the project exists, it makes "projects create" fail with USER_PROJECT_DENIED.
+export CLOUDSDK_CORE_PROJECT="$PROJECT_ID" CLOUDSDK_BILLING_QUOTA_PROJECT="$PROJECT_ID"
 
 log "APIs"
 gcloud services enable run.googleapis.com artifactregistry.googleapis.com secretmanager.googleapis.com \
