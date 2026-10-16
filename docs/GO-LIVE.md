@@ -69,8 +69,13 @@ gcloud auth login
 ```bash
 PROJECT_ID=bettervolunteer-prod-1234 bash scripts/gcp-bootstrap.sh
 ```
-3. The script pauses twice and asks for the two Neon strings, pooled first, then direct. In Neon, click the copy icon, click into the Terminal, paste and press Enter. Nothing appears while you paste; that is intentional.
-4. If it says "Found no or several open billing accounts", run it again with `BILLING_ACCOUNT_ID=<your id>` in front. The script is safe to run again.
+3. The script pauses and asks for the Neon address. **Do not paste it into the script**: a paste at an ordinary Terminal prompt runs as a command and is saved in the history. Press `Ctrl+C` to stop the script (safe), then store each address with the clipboard helper. It asks you to copy the address in Neon (**Connect**; pooling ON for `pooled`, OFF for `direct`; the host must contain `eu-central-1`), checks it, stores it in Google, prints only the host and empties the clipboard.
+```bash
+PROJECT_ID=bettervolunteer-prod-1234 bash scripts/store-db-secret.sh pooled
+PROJECT_ID=bettervolunteer-prod-1234 bash scripts/store-db-secret.sh direct
+```
+Then run the setup script from step 2 again. It keeps what already exists and continues.
+4. If it says "Found no or several open billing accounts", run it again with `BILLING_ACCOUNT_ID=<your id>` in front. If a step fails with "permission denied" seconds after an API was enabled, run it again: Google needs up to a couple of minutes. The script is safe to run again.
 5. At the end it prints three lines that start with `gh variable set`. Run them in the Terminal, in the order printed. The last one (`DEPLOY_ENABLED`) switches automatic deploys on.
 
 Done when: the script ends with "Done" and a placeholder `run.app` address, and `gh variable list --repo SamuelLClemens/BetterVolunteer` shows `GCP_PROJECT_ID`, `GCP_PROJECT_NUMBER` and `DEPLOY_ENABLED`.

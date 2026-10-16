@@ -121,7 +121,7 @@ Open only the files a task needs.
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
 
 ## docs
-- `docs/GO-LIVE.md` (213) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
+- `docs/GO-LIVE.md` (218) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
 - `docs/HANDOFF.md` (38) Handoff — 2026-10-13
 - `docs/OPS.md` (56) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (99) Better Volunteer — plan
@@ -131,11 +131,12 @@ Open only the files a task needs.
 - `scripts/check.py` (264) Project guards: run every check, report every failure, exit non-zero if any check failed.
 - `scripts/check_i18n.py` (52) Translation guard used by check.py: every feature has a catalogue per language; untranslated strings fail only with --release.
 - `scripts/dev.sh` (7) Local development server: compile translations, apply migrations, then serve on port 8770.
-- `scripts/gcp-bootstrap.sh` (130) One-time Google Cloud setup for Better Volunteer: project, APIs, registry, service accounts, secrets, GitHub OIDC trust, placeholder service and budget alert.
+- `scripts/gcp-bootstrap.sh` (131) One-time Google Cloud setup for Better Volunteer: project, APIs, registry, service accounts, secrets, GitHub OIDC trust, placeholder service and budget alert.
 - `scripts/i18n.py` (176) Translation catalogues per feature: extract English strings, list untranslated ones, apply translations, compile.
 - `scripts/map.py` (99) Generate docs/MAP.md: one line per project file (path, lines, purpose) so sessions open only what they need.
 - `scripts/shot.py` (245) Screenshots with headless Chrome over CDP (stdlib only): real layout at phone and desktop widths, saved as PNG files.
 - `scripts/smoke.py` (125) Smoke test for a running site: health check, home pages, translations, static files and security headers.
+- `scripts/store-db-secret.sh` (41) Stores the Neon connection string you just copied (macOS clipboard) in Google Secret Manager without ever printing it, then empties the clipboard.
 
 ## static
 - `static/css/base.css` (117) Base styles shared by every page: reset, typography, focus, buttons and helpers (logical properties only).
