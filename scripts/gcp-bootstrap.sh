@@ -17,8 +17,8 @@ PLACEHOLDER_IMAGE=us-docker.pkg.dev/cloudrun/container/hello
 
 log() { printf '\n== %s\n' "$*"; }
 die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
-# New service accounts take a few seconds to be visible to IAM, so bindings are retried.
-retry() { local n=0; until "$@"; do n=$((n + 1)); [ "$n" -ge 6 ] && return 1; sleep 5; done; }
+# New service accounts and newly enabled APIs take from seconds to a couple of minutes to be visible to IAM, so these calls are retried (up to 90 seconds).
+retry() { local n=0; until "$@"; do n=$((n + 1)); [ "$n" -ge 18 ] && return 1; sleep 5; done; }
 
 command -v gcloud >/dev/null || die "gcloud is not on the PATH (try: export PATH=\"\$HOME/google-cloud-sdk/bin:\$PATH\")"
 : "${PROJECT_ID:?Set PROJECT_ID to a globally unique id, for example bettervolunteer-prod-1234}"
@@ -49,7 +49,7 @@ gcloud services enable run.googleapis.com artifactregistry.googleapis.com secret
 
 log "Artifact Registry (keeps the 3 newest images so storage stays inside the free allowance)"
 gcloud artifacts repositories describe "$REPOSITORY" --location="$REGION" >/dev/null 2>&1 \
-  || gcloud artifacts repositories create "$REPOSITORY" --location="$REGION" --repository-format=docker \
+  || retry gcloud artifacts repositories create "$REPOSITORY" --location="$REGION" --repository-format=docker \
        --description="Better Volunteer images"
 POLICY="$(mktemp)"
 cat > "$POLICY" <<'JSON'
