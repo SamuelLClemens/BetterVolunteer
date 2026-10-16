@@ -2,7 +2,8 @@
 
 ## Shipped
 - C1 accounts — `feat/c1-accounts` — [PR #4](https://github.com/SamuelLClemens/BetterVolunteer/pull/4) (commits 54225f9, 36022fc): passkey and emailed-code sign-in (django-allauth, no passwords), `/login/`, `/join/?as=` (door saved as `User.start`), 18+ confirmation, invitation-only (`Invitation` in the admin, `BV_INVITE_ONLY=0` opens), `/settings/` with export and delete, account menu and Log out, `apps/home` at `/home/`; a signed-in `/` opens the start page. Details: `apps/accounts/README.md`.
-- Still open elsewhere: A2 (PR #2, waits for the cloud accounts), untouched.
+- B4 prep — `feat/b4-domain`: `docs/GO-LIVE.md` (beginner guide, 8 phases), main address now bettervolunteer.org (decided 2026-10-14; .com redirects), `CUSTOM_HOSTS` repository variable feeds `DJANGO_ALLOWED_HOSTS` in `deploy.yml`, DNS goes to Cloudflare (registrar stays Namecheap).
+- A2 (PR #2) is merged (2026-10-13), but nothing is deployed: `DEPLOY_ENABLED` and the GCP variables are unset and `gcloud` is not signed in. The owner runs GO-LIVE phases 1-3 first.
 
 ## Verified
 - Reviewed independently (2026-10-13): 80/80 browser checks at 375 and 1280 px (email code, passkey with a virtual device, `next=`, invite-only, 18+, export, delete, CSP). Review fixes: deleting needs a sign-in from the last 5 minutes (`services.signed_in_recently`); the passkey Join page now says an emailed code comes first.
@@ -21,12 +22,13 @@
 - Intel Macs run `cryptography` 48.0.1 (no newer wheel; advisories fixed in 49+); Linux and Apple silicon get 50.x.
 
 ## Open decisions (need the user)
-1. Production email (A2): which Resend sender domain? Recommended: a sending subdomain, so MX and SPF stay untouched; then set `DJANGO_EMAIL_HOST`, `_PORT`, `_USER`, `_PASSWORD`.
+1. Production email: verify bettervolunteer.org in Resend (GO-LIVE phase 7). Code still to write once the account exists: a `bv-email-password` secret, `--set-secrets` and the `DJANGO_EMAIL_*` variables in `deploy.yml`. Without it no member can receive a sign-in code.
 2. Legal (Omer Hanegbi or Omri Siri): is a self-confirmed 18+ box enough, and what are the export and deletion retention rules? Record the outcome in `docs/PLAN.md`.
 3. Shared rate-limit cache for production. Recommended: a database cache table in A2.
 
 ## Next session prompt
-> Read CLAUDE.md and docs/HANDOFF.md. Run /slice for slice C2: organisations. Goal: nonprofit and
+> Go-live first: read CLAUDE.md, docs/HANDOFF.md and docs/GO-LIVE.md; continue at the first phase the owner has not finished.
+> After go-live, /slice for C2. Read CLAUDE.md and docs/HANDOFF.md. Run /slice for slice C2: organisations. Goal: nonprofit and
 > business pages, roles (owner, admin, coordinator, staff), admin approval, `/o/new/?kind=` (`orgs:new`),
 > `/o/<org>/`, `/o/<org>/manage/` with manage views setting `request.org`, team and page editing, per
 > docs/SITEMAP.md. Use C1's hooks: `accounts/services.py` `start_url` (owners start on their dashboard)

@@ -25,7 +25,7 @@
 - The kickoff template's asset-manifest check is dropped: WhiteNoise's hashed static manifest derives cache-busting.
 - SQLite locally, PostgreSQL in CI and production: zero local setup; CI catches database differences.
 - Location: checked at check-in and check-out against a geofence; raw coordinates discarded; no background tracking.
-- Hosting at US$0: Cloud Run (europe-west1, scale to zero, max 2), Neon Free, Resend Free, Cloudflare R2 Free, GitHub Actions with OIDC (no stored keys), Namecheap DNS. Pay only when a measured limit is reached.
+- Hosting at US$0: Cloud Run (europe-west1, scale to zero, max 2), Neon Free, Resend Free, Cloudflare R2 Free, GitHub Actions with OIDC (no stored keys), Cloudflare DNS (registrar stays Namecheap; decided 2026-10-14). Pay only when a measured limit is reached.
 - One account per person; nonprofits and businesses are organisations that people run: one login for everything, and every verified hour names the coordinator who approved it.
 - Navigation context comes from the URL (visitor, member, or `/o/<org>/manage/`): no hidden state, so links, bookmarks and the back button always work.
 - Browse first: opportunities near you need no account; joining a volunteer day asks for one (fastest route to value; works while accounts are invite-only).
@@ -66,7 +66,7 @@ One slice per session. Done = observable on screen at 375 px and 1280 px, plus t
 | B1 | Logo vector redraw and variants | static/brand | founder approves side by side |
 | B2 | Design system v1: measured fonts for every script, components, styleguide | static/css, apps/core | all scripts render; contrast reported |
 | B3 | Public pages: cleared hero, polish of the A3 audience pages, levels, plans, story, team, Stay in touch | apps/pages, apps/contact | founder approves the hero; confirmation email arrives |
-| B4 | Domain cutover (.com, .org redirect; MX and SPF untouched) | docs/OPS.md | HTTPS 200 with headers; MX unchanged |
+| B4 | Domain cutover: bettervolunteer.org main (Cloud Run domain mapping, Preview, accepted for the invitation-only pilot; load balancer before public launch), .com and www redirect to it with Cloudflare rules; .com MX and SPF untouched | docs/GO-LIVE.md, docs/OPS.md | HTTPS 200 with headers; MX unchanged |
 | — | Private pilot: 2–3 nonprofits and 2–3 businesses per country | — | real hours verified by location |
 | D1 | Sponsorship plans, business dashboard, post quotas, "Amplified by" rotation | apps/sponsors, data/plans.json | plan chosen; logo rotates |
 | D2 | Discounts by level, redemption by card scan, business stats | apps/rewards | the redemption is counted |

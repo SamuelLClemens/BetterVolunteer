@@ -50,7 +50,7 @@ Sources: Google Cloud free tier, Cloud Run, Secret Manager and Artifact Registry
 
 ## Notes and traps
 - No HTTP startup probe on Cloud Run: it sends the instance address as the Host header and Django answers 400. The default TCP probe is used. `/healthz` is for external monitors and `smoke.py`.
-- `DJANGO_ALLOWED_HOSTS` is set by the workflow from the service URL; a custom domain is added in slice B4.
+- `DJANGO_ALLOWED_HOSTS` is set by the workflow from the service URL; custom domains are added by the repository variable `CUSTOM_HOSTS` (slice B4; steps in `docs/GO-LIVE.md`). `CSRF_TRUSTED_ORIGINS` follows `ALLOWED_HOSTS` automatically.
 - Production refuses to start without `DJANGO_SECRET_KEY` and `DATABASE_URL`, so it can never fall back to a throwaway SQLite file.
 - The crowd hero lives in `local-assets/` and is excluded from the image (`.dockerignore`) until it is licensed.
 - Cost control is by design, not a switch: scale to zero, max 2 instances, 3 images kept, secrets limited to 3 versions.
