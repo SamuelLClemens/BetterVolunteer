@@ -1,39 +1,30 @@
-# Handoff — 2026-10-13
+# Handoff — 2026-10-17
 
 ## Shipped
-- C1 accounts — `feat/c1-accounts` — [PR #4](https://github.com/SamuelLClemens/BetterVolunteer/pull/4) (commits 54225f9, 36022fc): passkey and emailed-code sign-in (django-allauth, no passwords), `/login/`, `/join/?as=` (door saved as `User.start`), 18+ confirmation, invitation-only (`Invitation` in the admin, `BV_INVITE_ONLY=0` opens), `/settings/` with export and delete, account menu and Log out, `apps/home` at `/home/`; a signed-in `/` opens the start page. Details: `apps/accounts/README.md`.
-- B4 prep — `feat/b4-domain`: `docs/GO-LIVE.md` (beginner guide, 8 phases), main address now bettervolunteer.org (decided 2026-10-14; .com redirects), `CUSTOM_HOSTS` repository variable feeds `DJANGO_ALLOWED_HOSTS` in `deploy.yml`, DNS goes to Cloudflare (registrar stays Namecheap).
-- GO-LIVE phases 1-2 done (2026-10-16): Google project `bettervolunteer-prod-4817` (number 536378759014; placeholder `bv-web` answers HTTP 200), Neon project in Frankfurt, both addresses in Secret Manager (pooled and direct hosts match), GitHub variables and `DEPLOY_ENABLED=true` set. The first real deploy has NOT run yet: the guards run after PR #5 finished before the switch was set, so deploy was skipped; the next merge to `main` (or Actions, deploy, Run workflow) starts it.
-- Fixes found on the first real run: `gcp-bootstrap.sh` set the gcloud quota project before the project existed (USER_PROJECT_DENIED) and did not retry the registry create; `scripts/store-db-secret.sh` stores a Neon address from the clipboard without printing it (a secret pasted at a normal Terminal prompt runs as a command). The old Neon project, whose password was pasted in chat, was deleted.
+- A2 live — [PR #6](https://github.com/SamuelLClemens/BetterVolunteer/pull/6), [PR #7](https://github.com/SamuelLClemens/BetterVolunteer/pull/7) (main b24be7d): Cloud Run `bv-web` at https://bv-web-rxerhqbh6a-ew.a.run.app (project `bettervolunteer-prod-4817`, number 536378759014, europe-west1, revision bv-web-00004-hvm), Neon in Frankfurt, 3 secrets in Secret Manager, GitHub variables set, `DEPLOY_ENABLED=true`: every merge to `main` deploys.
+- B4 prep — [PR #5](https://github.com/SamuelLClemens/BetterVolunteer/pull/5): `docs/GO-LIVE.md` (8 phases for a first-timer), bettervolunteer.org is the main address (.com redirects), `CUSTOM_HOSTS` feeds `DJANGO_ALLOWED_HOSTS`, DNS moves to Cloudflare (registrar stays Namecheap).
+- First-run fixes (#6, #7): bootstrap sets the quota project only after the project exists; registry create retried; Python base image from `mirror.gcr.io` (ECR Public 429 on GitHub runners); `scripts/store-db-secret.sh` stores a Neon address from the clipboard without printing it; health check moved to `/health` (Cloud Run's front end answers `/healthz` itself).
+- C1 accounts — PR #4, unchanged (see `apps/accounts/README.md`).
 
 ## Verified
-- Reviewed independently (2026-10-13): 80/80 browser checks at 375 and 1280 px (email code, passkey with a virtual device, `next=`, invite-only, 18+, export, delete, CSP). Review fixes: deleting needs a sign-in from the last 5 minutes (`services.signed_in_recently`); the passkey Join page now says an emailed code comes first.
-- Chrome over CDP, 375 and 1280 px: sign-up to sign-out 58/58 checks; passkey sign-up 10/10; 10 languages x 8 pages x 2 widths 161/161 (no sideways scroll, name never cut); 0 CSP violations.
-- `check.py` green, ruff clean, 114 tests (SQLite), migrations complete, `check --deploy` clean, 0 untranslated (machine translation, T2).
-- Not run locally: PostgreSQL (CI does).
+- Deploy run 39049189126: success. `scripts/smoke.py` on the live URL 8/8 (health ok, en 200, he right to left, CSP, Permissions-Policy, X-Frame-Options, HSTS, hashed CSS).
+- Bootstrap first real run complete: project, billing, APIs, registry, service accounts, secrets (1 version each), IAM, GitHub OIDC, placeholder, US$1 budget. Pooled and direct Neon hosts belong to the same endpoint.
+- Each PR: `check.py` green, ruff clean, pytest exit 0 (120 tests); CI guards and image green on #6 and #7.
+- Not run: `shot.py` layout check (375 and 1280 px) against the live URL.
 
 ## Not done / known issues
-- Phones: visitors in ru, fr, pt-br and de lose the brand name beside the long "Join" (the logo still links home).
-- Users made in the admin or by `createsuperuser` have no verified email, so their first code login asks for a second code.
-- Passkey changes need a login within 5 minutes; someone who lost their only passkey logs in again by code first.
-- The Join error reveals whether an address is invited (accepted for the pilot).
-- Passkeys belong to the exact host name (allauth uses the request host): passkeys made on the run.app address do not work on bettervolunteer.com. Register no real ones before B4.
-- German uses "du" on the public pages (A3) and "Sie" in accounts: choose one register in T2.
-- Rate limits live in each instance's memory; production needs a shared cache (A2).
-- Intel Macs run `cryptography` 48.0.1 (no newer wheel; advisories fixed in 49+); Linux and Apple silicon get 50.x.
+- No production email: sign-in codes cannot be sent (GO-LIVE phase 7: Resend account, then a `bv-email-password` secret and `DJANGO_EMAIL_*` in `deploy.yml`).
+- bettervolunteer.org not connected (phases 4-6). The .org DNS still fails (old FastComet nameservers); .com is untouched (Namecheap email forwarding and a Canva page).
+- Domain mapping is a Google Preview, "not production-ready": put a load balancer in front before the public launch.
+- Passkeys belong to the host: create none on the run.app address.
+- A Neon password was pasted in chat on 2026-10-16; that project was deleted. The live addresses were stored only through the helper.
+- Carried from C1: ru, fr, pt-br and de lose the brand name beside "Join" on phones; admin-made users need a second code; German du/Sie (T2); rate limits per instance.
 
 ## Open decisions (need the user)
-1. Production email: verify bettervolunteer.org in Resend (GO-LIVE phase 7). Code still to write once the account exists: a `bv-email-password` secret, `--set-secrets` and the `DJANGO_EMAIL_*` variables in `deploy.yml`. Without it no member can receive a sign-in code.
-2. Legal (Omer Hanegbi or Omri Siri): is a self-confirmed 18+ box enough, and what are the export and deletion retention rules? Record the outcome in `docs/PLAN.md`.
-3. Shared rate-limit cache for production. Recommended: a database cache table in A2.
+1. Does anyone use an @bettervolunteer.org address? — recommended: confirm "no" before the nameserver change (phase 4.0).
+2. Legal (Omer Hanegbi or Omri Siri): is a self-confirmed 18+ box enough; export and deletion retention.
+3. Shared rate-limit cache for production — recommended: a database cache table.
 
 ## Next session prompt
-> Go-live first: read CLAUDE.md, docs/HANDOFF.md and docs/GO-LIVE.md; continue at the first phase the owner has not finished.
-> After go-live, /slice for C2. Read CLAUDE.md and docs/HANDOFF.md. Run /slice for slice C2: organisations. Goal: nonprofit and
-> business pages, roles (owner, admin, coordinator, staff), admin approval, `/o/new/?kind=` (`orgs:new`),
-> `/o/<org>/`, `/o/<org>/manage/` with manage views setting `request.org`, team and page editing, per
-> docs/SITEMAP.md. Use C1's hooks: `accounts/services.py` `start_url` (owners start on their dashboard)
-> and `after_join_url` (already links to `orgs:new`), `@services.exporter` for data export, and decide
-> what deleting an account does to organisations the person owns.
-> Done when: an approved organisation page is visible, and an owner who logs in lands on their dashboard.
-> Out of scope: registry lookups (C3), volunteer days (C4).
+> Read CLAUDE.md, docs/HANDOFF.md and docs/GO-LIVE.md. Continue go-live at phase 4 (move bettervolunteer.org to Cloudflare; the owner has an account), then phase 5 (Cloud Run domain mapping, `CUSTOM_HOSTS`, redeploy). The owner is new to this: one small step per message, plain chat replies, the macOS Terminal app (the in-app panel and links do not work for them), never ask them to paste a secret.
+> Done when: `python3 scripts/smoke.py https://bettervolunteer.org` passes 8/8 and the browser shows the padlock. Out of scope: the .com redirect (6.2), Resend email (phase 7), slice C2.
