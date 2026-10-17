@@ -33,7 +33,7 @@ def wait_until_ready(base, forwarded, seconds):
     deadline = time.monotonic() + seconds
     while True:
         try:
-            if fetch(base, "/healthz", forwarded)[0] == 200:
+            if fetch(base, "/health", forwarded)[0] == 200:
                 return True
         except OSError:
             pass
@@ -48,9 +48,9 @@ def run_checks(base, forwarded):
     def check(name, ok, measured):
         results.append((name, bool(ok), measured))
 
-    status, _, body = fetch(base, "/healthz", forwarded)
+    status, _, body = fetch(base, "/health", forwarded)
     check(
-        "healthz returns ok",
+        "health returns ok",
         status == 200 and body.strip() == "ok",
         "status %s, body %r" % (status, body[:20]),
     )
@@ -109,7 +109,7 @@ def main(argv):
         return 2
     base = args[0]
     if not wait_until_ready(base, forwarded, 90):
-        print("FAIL  %s did not answer /healthz within 90 seconds" % base)
+        print("FAIL  %s did not answer /health within 90 seconds" % base)
         return 1
     results = run_checks(base, forwarded)
     for name, ok, measured in results:

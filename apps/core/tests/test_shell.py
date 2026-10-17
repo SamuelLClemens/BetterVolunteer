@@ -28,7 +28,7 @@ def test_every_language_is_linked_from_every_page(client):
 
 
 def test_health_check_is_plain_and_outside_language_prefixes(client):
-    response = client.get("/healthz")
+    response = client.get("/health")
     assert response.status_code == 200
     assert response.content == b"ok"
 

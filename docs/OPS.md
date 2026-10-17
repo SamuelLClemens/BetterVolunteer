@@ -49,7 +49,8 @@ The script creates the project and links billing, enables the APIs, creates the 
 Sources: Google Cloud free tier, Cloud Run, Secret Manager and Artifact Registry pricing pages (as summarised by search on 2026-10-12; the pricing tables did not render, so confirm before quoting to a client); Neon plans page (neon.com/docs/introduction/plans) and regions page (neon.com/docs/introduction/regions).
 
 ## Notes and traps
-- No HTTP startup probe on Cloud Run: it sends the instance address as the Host header and Django answers 400. The default TCP probe is used. `/healthz` is for external monitors and `smoke.py`.
+- No HTTP startup probe on Cloud Run: it sends the instance address as the Host header and Django answers 400. The default TCP probe is used. `/health` is for external monitors and `smoke.py`.
+- Never use `/healthz` on Cloud Run: Google's front end answers it with its own 404 before the request reaches the container (measured 2026-10-16 on the run.app address; `/readyz` and other paths ending in z reach the app). The first deploy's smoke test failed on it.
 - `DJANGO_ALLOWED_HOSTS` is set by the workflow from the service URL; custom domains are added by the repository variable `CUSTOM_HOSTS` (slice B4; steps in `docs/GO-LIVE.md`). `CSRF_TRUSTED_ORIGINS` follows `ALLOWED_HOSTS` automatically.
 - Production refuses to start without `DJANGO_SECRET_KEY` and `DATABASE_URL`, so it can never fall back to a throwaway SQLite file.
 - The crowd hero lives in `local-assets/` and is excluded from the image (`.dockerignore`) until it is licensed.

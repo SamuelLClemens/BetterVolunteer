@@ -131,7 +131,7 @@ def start_server(port):
         stderr=subprocess.DEVNULL,
         **quiet,
     )
-    wait_http(f"http://127.0.0.1:{port}/healthz")
+    wait_http(f"http://127.0.0.1:{port}/health")
     return server
 
 

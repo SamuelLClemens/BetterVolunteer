@@ -57,7 +57,7 @@ Plumbing, not linked from navigation: `/accounts/…` holds django-allauth's cod
 
 Short links without a language prefix, for posters and cards: `/c/<token>` (`checkin:qr`,
 the rotating check-in code, C7), `/v/<code>` (`credentials:verify`, a service record or member
-card, C9 and C11), `/healthz` (A1).
+card, C9 and C11), `/health` (A1).
 
 ## Navigation (`apps/core/nav.py`)
 - Visitor: Home · Explore · Calendar · Log in. Wide screens add For nonprofits, For businesses
