@@ -123,7 +123,7 @@ Open only the files a task needs.
 ## docs
 - `docs/GO-LIVE.md` (218) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
 - `docs/HANDOFF.md` (39) Handoff — 2026-10-13
-- `docs/OPS.md` (56) Operations: Cloud Run, Neon and deploys (slice A2)
+- `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (99) Better Volunteer — plan
 - `docs/SITEMAP.md` (78) Site map and navigation
 

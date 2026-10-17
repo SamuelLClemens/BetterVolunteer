@@ -5,7 +5,7 @@
 - Navigation: `nav.py` holds the items for each context (visitor, member, nonprofit, business), following `docs/SITEMAP.md`. An item shows only once its URL name exists, so slices that build a page never edit navigation. The context comes from the URL: organisation manage views set `request.org` (slice C2).
 - Context: `context.py` gives every template `nav_top` (wide-screen header), `nav_bar` (phone bottom bar, empty until it has two items), `alternates` (this page in every language) and `lang_short`.
 - Security: `middleware.py` sets Permissions-Policy; CSP and the other headers are in `config/settings/base.py`.
-- Health check: `views.healthz` at `/healthz` (outside language prefixes; exempt from the HTTPS redirect).
+- Health check: `views.health` at `/health` (outside language prefixes; exempt from the HTTPS redirect).
 - Interim logo: `static/core/img/logo-interim.png` until the SVG redraw (slice B1).
 - Tests: `tests/test_shell.py`, `tests/test_nav.py` (with `tests/future_urls.py`, stand-ins for pages later slices build).
 

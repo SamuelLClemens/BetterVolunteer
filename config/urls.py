@@ -5,9 +5,9 @@ from django.contrib import admin
 from django.urls import include, path
 
 from apps.accounts.urls import allauth_urlpatterns
-from apps.core.views import healthz
+from apps.core.views import health
 
-urlpatterns = [path("healthz", healthz, name="healthz")]
+urlpatterns = [path("health", health, name="health")]
 urlpatterns += i18n_patterns(
     path("admin/", admin.site.urls),
     path("accounts/", include(allauth_urlpatterns)),
