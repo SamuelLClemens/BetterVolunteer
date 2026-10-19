@@ -97,7 +97,7 @@ Done when: the address opens the Better Volunteer home page and the smoke test p
 **4.1 Add the domain to Cloudflare.**
 1. Cloudflare dashboard, **Domains**, **Onboard a domain**. Enter `bettervolunteer.org`.
 2. Choose the **Free** plan. Let Cloudflare scan for existing records.
-3. Delete any scanned record that points to FastComet; it no longer works. The list may be empty. That is fine.
+3. Delete any scanned record that points to FastComet; it no longer works. The list may be empty. That is fine. If the list shows `eforward` MX records or names ending in `.com`, you added bettervolunteer.com instead: leave that entry alone and add the .org.
 4. Note the two Cloudflare nameserver names shown (they look like `name.ns.cloudflare.com`). Keep the page open.
 
 **4.2 Switch the nameservers at Namecheap.**
@@ -167,11 +167,15 @@ Done when: the smoke test passes on the .org address and the padlock shows.
 2. **Rules**, **Redirect Rules**, **Create rule** (the template named like "Redirect from WWW to root" gives the same values). When the request URL matches the wildcard `https://www.*`, redirect to the URL `https://${1}`, status **301**, **Preserve query string** on. Deploy the rule.
 3. Test: `curl -sI https://www.bettervolunteer.org/ | head -5` should show `301` and a `location` header with the .org address.
 
-**6.2 bettervolunteer.com to the .org [You and Claude, last].** This step touches live email and the live Canva page, so it comes only after phases 1 to 5 work.
-1. Take a screenshot of the full list at Namecheap, **Advanced DNS** for bettervolunteer.com. Keep it. This is the complete record; the table below was measured with public queries and may be incomplete.
-2. Add bettervolunteer.com to Cloudflare (Free). Confirm that the email records were imported exactly as below, adding any that are missing.
-3. Switch the nameservers at Namecheap as in 4.2, then send a test email to one of the forwarding addresses and confirm it arrives.
-4. Only then replace the web records with proxied placeholders and add redirect rules from `bettervolunteer.com` and `www.bettervolunteer.com` to `https://bettervolunteer.org`. Claude walks through the exact values with you at that point.
+**6.2 bettervolunteer.com to the .org [You and Claude, last].** This step touches live email and the live Canva page, so it comes only after phases 1 to 5 work. Decided 2026-10-19: nobody knows whether the .com addresses are used, so they are treated as used. Namecheap's own forwarding works only while Namecheap holds the DNS, so the forwarding moves to **Cloudflare Email Routing** (free).
+1. Namecheap, **Domain List**, **Manage** for bettervolunteer.com. Take a screenshot of **Advanced DNS** and of the **Redirect Email** (forwarding) list. Keep both to yourself. Tell Claude only how many forwarding addresses exist and the part before the `@`; the destination addresses are personal.
+2. The Cloudflare zone for bettervolunteer.com already exists (added by mistake on 2026-10-17, still pending, with 2 A, 7 MX and the SPF TXT). Confirm the email records match the table below.
+3. Switch the nameservers at Namecheap as in 4.2, on the **.com** row. Wait for **Active**.
+4. Straight away: Cloudflare, bettervolunteer.com, **Email**, **Email Routing**, **Get started**. Accept when it offers to replace the Namecheap MX and SPF records with its own. Add each forwarding address with its destination, and click the link in the confirmation email Cloudflare sends to each destination.
+5. Send a test email to one address from another account and confirm it arrives.
+6. Only then: replace the two web records with proxied placeholders (`A @ 192.0.2.1` and `AAAA www 100::`, both **Proxied**), and add one **Redirect Rule**: hostname is `bettervolunteer.com` or `www.bettervolunteer.com`, dynamic redirect to `concat("https://bettervolunteer.org", http.request.uri.path)`, status **301**, **Preserve query string** on. The Canva page stops showing here. [Claude] tests it with `curl -sI`.
+
+Between steps 3 and 4 email can bounce for a few minutes; sending servers retry for several days, so most mail still arrives. Undo: Namecheap, **Nameservers**, **Namecheap BasicDNS**, then compare **Redirect Email** with the screenshot from step 1 and re-add anything missing.
 
 Records found on bettervolunteer.com on 2026-10-14 (public information):
 | Type | Name | Value |
