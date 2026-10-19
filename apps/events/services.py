@@ -1,6 +1,7 @@
 """Volunteer day rules: who may post, edit or cancel a day, who may join or leave, and what each page may list."""
 
-from datetime import UTC, datetime, timedelta
+import calendar
+from datetime import UTC, date, datetime, time, timedelta
 
 from django.db import transaction
 from django.db.models import Count
@@ -196,19 +197,40 @@ def leave(user, event):
 # --- The calendar --------------------------------------------------------------------------------
 
 
-def month_days(user, year, month, only_mine=False):
-    """(local date, [days]) for each date in the month that has a day, by the venue's clock."""
-    start = datetime(year, month, 1, tzinfo=UTC) - timedelta(days=1)
-    end = start + timedelta(days=33)
-    days = listed().filter(starts_at__gte=start, starts_at__lt=end)
+def days_between(user, start, end, only_mine=False):
+    """{local date: [days]} for the dates start to end (both included), each day on its venue's clock."""
+    low = datetime.combine(start, time.min, tzinfo=UTC) - timedelta(days=1)  # a venue's clock runs
+    high = datetime.combine(end, time.min, tzinfo=UTC) + timedelta(days=2)  # up to a day off UTC
+    days = listed().filter(starts_at__gte=low, starts_at__lt=high)
     if only_mine and user.is_authenticated:
         days = days.filter(pk__in=_joined(user))
     grouped = {}
     for event in days:
         local = event.local_start.date()
-        if (local.year, local.month) == (year, month):
+        if start <= local <= end:
             grouped.setdefault(local, []).append(event)
-    return sorted(grouped.items())
+    return grouped
+
+
+def month_days(user, year, month, only_mine=False):
+    """(local date, [days]) for each date in the month that has a day, by the venue's clock."""
+    last = calendar.monthrange(year, month)[1]
+    found = days_between(user, date(year, month, 1), date(year, month, last), only_mine)
+    return sorted(found.items())
+
+
+def org_to_post_for(user):
+    """The first approved nonprofit this person may post volunteer days for, or None (for the calendar's next step)."""
+    if not user.is_authenticated:
+        return None
+    for membership in orgs.memberships_of(user):
+        if (
+            may_run_days(membership.role)
+            and runs_days(membership.org)
+            and membership.org.is_approved
+        ):
+            return membership.org
+    return None
 
 
 # --- Accounts ------------------------------------------------------------------------------------

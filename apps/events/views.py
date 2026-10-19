@@ -16,7 +16,7 @@ from django.views.decorators.http import require_POST, require_safe
 from apps.orgs import services as orgs
 from apps.orgs.services import RuleError
 
-from . import causes, ics, schema, search, services
+from . import causes, ics, monthgrid, schema, search, services
 
 
 def _day_or_404(request, pk):
@@ -113,35 +113,57 @@ def ics_file(request, pk):
     return response
 
 
-def _month(text):
-    """(year, month) from `?month=2026-11`, or the current month for anything else."""
-    try:
-        year, month = (int(part) for part in text.split("-"))
-        date(year, month, 1)
-        if 2000 <= year <= 2100:
-            return year, month
-    except (ValueError, AttributeError):
-        pass
-    today = date.today()
-    return today.year, today.month
-
-
-def _shift(year, month, step):
-    index = year * 12 + month - 1 + step
-    return f"{index // 12:04d}-{index % 12 + 1:02d}"
+def _calendar_links(month, chosen, mine, view, today):
+    """The links around the grid: other months (None past the ends), today, the view and the filter."""
+    first, last = monthgrid.allowed(today)
+    return {
+        "previous": monthgrid.query(monthgrid.shift(month, -1), None, mine, view)
+        if month > first
+        else None,
+        "next": monthgrid.query(monthgrid.shift(month, 1), None, mine, view)
+        if month < last
+        else None,
+        "today": monthgrid.query((today.year, today.month), None, mine, view),
+        "month_view": monthgrid.query(month, chosen, mine),
+        "list_view": monthgrid.query(month, None, mine, "list"),
+        "all": monthgrid.query(month, chosen, False, view),
+        "mine": monthgrid.query(month, chosen, True, view),
+    }
 
 
 @require_safe
 def calendar(request):
-    """Volunteer days by date for one month (`?month=`); signed-in people can switch to "Mine" (`?mine=1`)."""
-    year, month = _month(request.GET.get("month", ""))
-    only_mine = request.GET.get("mine") == "1" and request.user.is_authenticated
+    """A month of volunteer days as a grid (`?month=2026-11`) with a chosen date (`&day=2026-11-03`) listed beneath,
+    or as a list (`&view=list`); signed-in people can switch to "Mine" (`&mine=1`)."""
+    today = timezone.localdate()
+    month = monthgrid.parse_month(request.GET.get("month", ""))
+    day = monthgrid.parse_day(request.GET.get("day", ""))
+    if month is None:
+        month = (day.year, day.month) if day else (today.year, today.month)
+    mine = request.GET.get("mine") == "1" and request.user.is_authenticated
+    view = "list" if request.GET.get("view") == "list" else "month"
+    fitted = monthgrid.clamp(month, today)
+    if fitted != month:  # outside the months the calendar opens: go to the nearest one
+        return redirect(reverse("events:calendar") + monthgrid.query(fitted, None, mine, view))
+    chosen = day if day and (day.year, day.month) == month else None
     context = {
-        "dates": services.month_days(request.user, year, month, only_mine),
-        "first": date(year, month, 1),
-        "only_mine": only_mine,
-        "previous": _shift(year, month, -1),
-        "next": _shift(year, month, 1),
-        "month": f"{year:04d}-{month:02d}",
+        "view": view,
+        "first": date(*month, 1),
+        "only_mine": mine,
+        "selected": chosen,
+        "organisation": services.org_to_post_for(request.user),
+        "nav": _calendar_links(month, chosen, mine, view, today),
     }
+    if view == "list":
+        context["dates"] = services.month_days(request.user, *month, only_mine=mine)
+    else:
+        shown = monthgrid.weeks(month)
+        found = services.days_between(request.user, shown[0][0], shown[-1][-1], mine)
+        rows = monthgrid.grid(month, found, today, chosen, mine)
+        context |= {
+            "headings": monthgrid.headings(),
+            "weeks": rows,
+            "month_count": sum(cell.count for row in rows for cell in row if cell.in_month),
+            "selected_days": found.get(chosen, []),
+        }
     return render(request, "events/calendar.html", context)

@@ -1,0 +1,295 @@
+"""Calendar page tests: the grid for an empty month and a busy one, a chosen date, the List view, Mine, out-of-range months and week starts."""
+
+import re
+from datetime import UTC, date, datetime, timedelta
+
+import pytest
+from django.utils import dates, timezone, translation
+
+from apps.events import monthgrid, services
+
+from .conftest import make_day
+
+PAGE = "/en/calendar/"
+
+
+def this_month():
+    today = timezone.localdate()
+    return today.year, today.month
+
+
+def at(month, day, hour=9):
+    """A start time in UTC on this date (Jerusalem is two or three hours ahead, so the date holds)."""
+    return datetime(month[0], month[1], day, hour, 0, tzinfo=UTC)
+
+
+def next_month():
+    return monthgrid.shift(this_month(), 1)
+
+
+def panel(html):
+    """The part of the page beneath the grid."""
+    return html[html.index('id="day-panel"') :]
+
+
+def cells(html):
+    return re.findall(r'<td class="cal-cell[^"]*">', html)
+
+
+def test_an_empty_month_still_shows_every_date_under_weekday_headings(client, db):
+    month = next_month()
+    html = client.get(PAGE, {"month": monthgrid.query(month)[7:]}).content.decode()
+    assert html.count('<th scope="col">') == 7 and "<table" in html
+    last = (date(month[0] + month[1] // 12, month[1] % 12 + 1, 1) - timedelta(days=1)).day
+    for number in range(1, last + 1):
+        assert f'aria-label="{monthgrid.label(date(*month, number), 0)}"' in html
+    assert len(cells(html)) % 7 == 0 and len(cells(html)) >= last
+    assert "No volunteer days are listed this month" in panel(html)
+    assert 'href="/en/opportunities/"' in html and "Post a volunteer day" not in html
+    assert 'href="/en/nonprofits/"' in html  # a next step for people who run a nonprofit
+
+
+def test_the_month_heading_and_the_controls(client, db):
+    html = client.get(PAGE).content.decode()
+    today = timezone.localdate()
+    assert f"{dates.MONTHS[today.month]} {today.year}" in html
+    assert 'rel="prev"' in html and 'rel="next"' in html and ">Today<" in html
+    assert 'aria-current="true">Month<' in html and ">List<" in html and ">Mine<" not in html
+
+
+def test_today_is_marked_once_and_the_current_month_is_the_default(client, db):
+    html = client.get(PAGE).content.decode()
+    assert html.count("is-today") == 1 and html.count('aria-current="date"') == 1
+    other = client.get(PAGE, {"month": monthgrid.query(next_month())[7:]}).content.decode()
+    assert "is-today" not in other and 'aria-current="date"' not in other
+
+
+def test_a_month_with_days_shows_counts_and_titles_in_the_cells(client, org):
+    month = next_month()
+    make_day(org, title="Morning pantry", starts_at=at(month, 10))
+    make_day(org, title="Evening cleanup", starts_at=at(month, 10, 15))
+    make_day(org, title="Third shift", starts_at=at(month, 10, 17))
+    make_day(org, title="Solo day", starts_at=at(month, 12))
+    html = client.get(PAGE, {"month": monthgrid.query(month)[7:]}).content.decode()
+    assert (
+        monthgrid.label(date(*month, 10), 3) in html
+        and monthgrid.label(date(*month, 12), 1) in html
+    )
+    assert "Morning pantry" in html and "Evening cleanup" in html and "+1 more" in html
+    assert "Third shift" not in html  # only the first two titles fit a cell
+    assert html.count('class="cal-dot"') == 4  # three on the busy date (the most shown) and one
+    assert "Choose a date" in panel(html) and "4 volunteer days this month" in panel(html)
+
+
+def test_choosing_a_date_lists_that_dates_days_beneath_the_grid(client, org):
+    month = next_month()
+    mine = make_day(org, title="Chosen day", starts_at=at(month, 10))
+    make_day(org, title="Next day", starts_at=at(month, 11))
+    url = f"{PAGE}?month={month[0]:04d}-{month[1]:02d}&day={month[0]:04d}-{month[1]:02d}-10"
+    html = client.get(url).content.decode()
+    assert f'href="/en/opportunities/{mine.pk}/"' in panel(html)
+    assert "Chosen day" in panel(html) and "Next day" not in panel(html)
+    assert html.count("is-selected") == 1 and 'aria-current="true"' in html
+
+
+def test_an_empty_date_has_a_friendly_state_and_the_grid_still_renders(client, db):
+    month = next_month()
+    html = client.get(
+        f"{PAGE}?month={month[0]:04d}-{month[1]:02d}&day={month[0]:04d}-{month[1]:02d}-05"
+    ).content.decode()
+    assert "No volunteer days on" in panel(html) and "<table" in html
+    assert 'href="/en/opportunities/"' in panel(html)
+
+
+def test_a_date_alone_opens_its_month_and_a_date_of_another_month_is_ignored(client, org):
+    month = next_month()
+    make_day(org, title="Chosen day", starts_at=at(month, 10))
+    day = f"{month[0]:04d}-{month[1]:02d}-10"
+    html = client.get(PAGE, {"day": day}).content.decode()
+    assert "Chosen day" in panel(html) and f"{dates.MONTHS[month[1]]} {month[0]}" in html
+    current = this_month()
+    stray = client.get(
+        PAGE, {"month": f"{current[0]:04d}-{current[1]:02d}", "day": day}
+    ).content.decode()
+    assert "is-selected" not in stray and "Chosen day" not in panel(stray)
+
+
+def test_the_neighbouring_days_that_fill_the_weeks_are_muted_and_show_their_days(client, org):
+    month = this_month()
+    shown = monthgrid.weeks(month, "en")
+    edge = shown[0][0] if shown[0][0].month != month[1] else shown[-1][-1]
+    if edge.month == month[1]:  # the month fills its weeks exactly: nothing to show
+        pytest.skip("this month has no neighbouring days in English")
+    make_day(
+        org,
+        title="Spill over",
+        starts_at=datetime.combine(edge, datetime.min.time(), tzinfo=UTC) + timedelta(hours=9),
+    )
+    html = client.get(PAGE).content.decode()
+    assert "is-outside" in html and "Spill over" in html
+    assert monthgrid.label(edge, 1) in html
+
+
+def test_a_late_start_lands_on_the_venues_own_date(client, org):
+    month = next_month()
+    make_day(
+        org, title="After midnight", starts_at=at(month, 10, 22)
+    )  # 00:00 or 01:00 on the 11th in Jerusalem
+    html = client.get(PAGE, {"month": monthgrid.query(month)[7:]}).content.decode()
+    assert monthgrid.label(date(*month, 11), 1) in html
+    assert monthgrid.label(date(*month, 10), 0) in html
+
+
+def test_a_cancelled_day_is_not_counted_but_the_date_still_lists_it(client, org):
+    month = next_month()
+    make_day(org, title="Called off", starts_at=at(month, 10), status="cancelled")
+    key = f"{month[0]:04d}-{month[1]:02d}"
+    grid = client.get(PAGE, {"month": key}).content.decode()
+    assert monthgrid.label(date(*month, 10), 0) in grid
+    chosen = client.get(PAGE, {"month": key, "day": f"{key}-10"}).content.decode()
+    assert "Called off" in panel(chosen) and "Cancelled" in panel(chosen)
+
+
+def test_a_day_of_an_unapproved_organisation_is_not_on_the_calendar(client, pending_org):
+    month = next_month()
+    make_day(pending_org, title="Hidden", starts_at=at(month, 10))
+    html = client.get(PAGE, {"month": monthgrid.query(month)[7:]}).content.decode()
+    assert "Hidden" not in html and monthgrid.label(date(*month, 10), 0) in html
+
+
+def test_the_list_view_keeps_the_agenda_by_date(client, org):
+    month = next_month()
+    make_day(org, title="Agenda day", starts_at=at(month, 10))
+    html = client.get(PAGE, {"month": monthgrid.query(month)[7:], "view": "list"}).content.decode()
+    assert "Agenda day" in html and "date-group" in html and "<table" not in html
+    assert 'aria-current="true">List<' in html and "view=list" in html
+    empty = client.get(
+        PAGE, {"month": monthgrid.query(monthgrid.shift(month, 1))[7:], "view": "list"}
+    )
+    assert "No volunteer days are listed this month" in empty.content.decode()
+
+
+def test_mine_filters_the_grid_and_the_list_and_keeps_the_filter_in_every_link(
+    client, org, volunteer
+):
+    month = next_month()
+    key = f"{month[0]:04d}-{month[1]:02d}"
+    joined = make_day(org, title="Mine day", starts_at=at(month, 10))
+    make_day(org, title="Other day", starts_at=at(month, 12))
+    services.join(volunteer, joined)
+    assert "Other day" in client.get(PAGE, {"month": key}).content.decode()
+    client.force_login(volunteer)
+    html = client.get(PAGE, {"month": key, "mine": "1"}).content.decode()
+    assert "Mine day" in html and "Other day" not in html
+    assert (
+        'aria-current="true">Mine<' in html
+        and f"?month={key}&amp;day={key}-10&amp;mine=1#day-panel" in html
+    )
+    assert "mine=1" in re.search(r'<a href="([^"]*)" rel="next"', html)[1]
+    listed = client.get(PAGE, {"month": key, "mine": "1", "view": "list"}).content.decode()
+    assert "Mine day" in listed and "Other day" not in listed
+    empty = client.get(PAGE, {"month": monthgrid.query(monthgrid.shift(month, 1))[7:], "mine": "1"})
+    assert "You have no volunteer days this month" in empty.content.decode()
+
+
+def test_anonymous_mine_is_ignored(client, org, day):
+    html = client.get(PAGE, {"mine": "1"}).content.decode()
+    assert ">Mine<" not in html and "&amp;mine=1" not in html and "?month=" in html
+
+
+def test_an_organiser_is_offered_posting_a_day(client, org, owner, volunteer):
+    month = next_month()
+    key = monthgrid.query(month)[7:]
+    client.force_login(volunteer)
+    assert "Post a volunteer day" not in client.get(PAGE, {"month": key}).content.decode()
+    client.force_login(owner)
+    html = client.get(PAGE, {"month": key}).content.decode()
+    assert f'href="/en/o/{org.slug}/manage/days/new/"' in html and "Run a nonprofit?" not in html
+
+
+@pytest.mark.parametrize(
+    "junk", ["", "x", "2026-13", "99999-01", "2026-5", "2026-05-01", "0000-01"]
+)
+def test_a_bad_month_shows_the_current_one(client, db, junk):
+    response = client.get(PAGE, {"month": junk})
+    assert response.status_code == 200
+    today = timezone.localdate()
+    assert f"{dates.MONTHS[today.month]} {today.year}" in response.content.decode()
+
+
+def test_a_bad_view_or_date_falls_back_to_the_month_grid(client, db):
+    html = client.get(PAGE, {"view": "x", "day": "2026-02-30"}).content.decode()
+    assert "<table" in html and "is-selected" not in html
+
+
+def test_a_month_outside_the_range_goes_to_the_nearest_allowed_one(client, db):
+    first, last = monthgrid.allowed(timezone.localdate())
+    early = client.get(PAGE, {"month": "1990-05", "mine": "1", "view": "list"})
+    assert (
+        early.status_code == 302
+        and early["Location"] == f"{PAGE}{monthgrid.query(first, None, False, 'list')}"
+    )
+    late = client.get(PAGE, {"month": "2099-01", "day": "2099-01-05"})
+    assert late.status_code == 302 and late["Location"] == f"{PAGE}{monthgrid.query(last)}"
+    before = monthgrid.shift(first, -1)
+    assert client.get(PAGE, {"month": monthgrid.query(before)[7:]}).status_code == 302
+    assert client.get(PAGE, {"day": "2099-01-05"}).status_code == 302
+
+
+def test_a_redirected_month_keeps_mine_for_a_signed_in_person(client, volunteer):
+    client.force_login(volunteer)
+    first, _last = monthgrid.allowed(timezone.localdate())
+    response = client.get(PAGE, {"month": "1990-05", "mine": "1"})
+    assert response["Location"] == f"{PAGE}{monthgrid.query(first, None, True)}"
+
+
+def test_the_first_and_last_months_open_without_a_link_past_the_edge(client, db):
+    first, last = monthgrid.allowed(timezone.localdate())
+    early = client.get(PAGE, {"month": monthgrid.query(first)[7:]})
+    assert early.status_code == 200 and 'rel="prev"' not in early.content.decode()
+    assert 'rel="next"' in early.content.decode()
+    late = client.get(PAGE, {"month": monthgrid.query(last)[7:]})
+    assert late.status_code == 200 and 'rel="next"' not in late.content.decode()
+    assert 'rel="prev"' in late.content.decode()
+
+
+def first_heading(html):
+    return re.search(
+        r'<th scope="col"><span aria-hidden="true">[^<]*</span><span class="visually-hidden">([^<]*)</span>',
+        html,
+    )[1]
+
+
+@pytest.mark.parametrize(
+    ("code", "weekday"),
+    [
+        ("en", 6),
+        ("he", 6),
+        ("ar", 6),
+        ("hi", 6),
+        ("ru", 0),
+        ("es", 0),
+        ("fr", 0),
+        ("pt-br", 0),
+        ("de", 0),
+        ("zh-hans", 0),
+    ],
+)
+def test_each_language_starts_its_week_on_its_own_day(client, db, code, weekday):
+    html = client.get(f"/{code}/calendar/").content.decode()
+    with translation.override(code):
+        assert first_heading(html) == str(dates.WEEKDAYS[weekday])
+
+
+@pytest.mark.parametrize("code", ["he", "ar"])
+def test_the_grid_lays_out_right_to_left_with_translated_names(client, db, code):
+    html = client.get(f"/{code}/calendar/").content.decode()
+    assert f'<html lang="{code}" dir="rtl">' in html and 'class="cal"' in html
+    assert not first_heading(html).isascii()
+
+
+def test_the_page_uses_no_inline_style_or_script(client, org):
+    month = next_month()
+    make_day(org, title="Any day", starts_at=at(month, 10))
+    html = client.get(PAGE, {"month": monthgrid.query(month)[7:]}).content.decode()
+    assert " style=" not in html and "<script" not in html.replace("<script src=", "")
