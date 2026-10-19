@@ -15,4 +15,5 @@ urlpatterns += i18n_patterns(
     path("", include("apps.home.urls")),
     path("", include("apps.pages.urls")),
     path("", include("apps.events.urls")),
+    path("", include("apps.orgs.urls")),
 )

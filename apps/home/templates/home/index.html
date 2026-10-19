@@ -1,4 +1,4 @@
-{# Member home: greeting, one primary action (find a volunteer day) and the cards that fill in as hours, check-in and levels arrive. #}
+{# Member home: greeting, one primary action (find a volunteer day), team invitations and the cards that fill in as hours, check-in and levels arrive. #}
 {% extends "core/base.html" %}
 {% load i18n %}
 {% block title %}{% translate "Home" %} · {{ block.super }}{% endblock %}
@@ -11,6 +11,20 @@
     <a class="btn btn-primary" href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a>
   </div>
 </section>
+
+{% if invites %}<section class="section" aria-labelledby="invites-title">
+  <h2 id="invites-title">{% translate "Invitations" %}</h2>
+  <ul class="cards">
+    {% for invite in invites %}<li class="card">
+      <h3>{{ invite.org.name }}</h3>
+      <p>{% blocktranslate trimmed with role=invite.get_role_display %}You are invited to join the team as {{ role }}.{% endblocktranslate %}</p>
+      <form method="post" action="{% url 'orgs:invitation' pk=invite.pk %}">
+        {% csrf_token %}
+        <div class="form-actions"><button class="btn btn-outline" type="submit" name="action" value="accept">{% translate "Accept" %}</button> <button class="btn btn-link" type="submit" name="action" value="decline">{% translate "Decline" %}</button></div>
+      </form>
+    </li>{% endfor %}
+  </ul>
+</section>{% endif %}
 
 <section class="section" aria-labelledby="today-title">
   <h2 id="today-title">{% translate "Your volunteering" %}</h2>

@@ -37,16 +37,21 @@ def may_join(email):
 
 
 def start_url(user):
-    """Where a signed-in person lands from `/`; slice C2 sends organisation owners to their dashboard."""
+    """Where a signed-in person lands from `/`: the dashboard of their organization if they joined as one, else home."""
+    from apps.orgs.services import landing_org  # organizations depend on accounts, so import late
+
+    org = landing_org(user) if user is not None and user.is_authenticated else None
+    if org is not None:
+        return reverse("orgs:dashboard", kwargs={"org": org.slug})
     return reverse("home:index")
 
 
 def after_join_url(user):
-    """First page after joining: organisations start by registering theirs (C2), members at home."""
+    """First page after joining: organizations start by registering theirs, members at home."""
     if user is not None and user.start != "member":
         try:
             return f"{reverse('orgs:new')}?kind={user.start}"
-        except NoReverseMatch:  # organisations arrive in slice C2
+        except NoReverseMatch:  # no organization pages installed
             pass
     return start_url(user)
 

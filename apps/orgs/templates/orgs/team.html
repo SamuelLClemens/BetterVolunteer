@@ -1,0 +1,62 @@
+{# Team: who runs the organization and with which role; owners and admins invite, change roles and remove people; anyone can leave. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Team" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}">{% endblock %}
+{% block content %}
+<h1>{% translate "Team" %}</h1>
+<p class="auth-intro">{% if can_manage %}{% translate "The people who run this organization. Invite someone by email, change their role or remove them." %}{% else %}{% translate "The people who run this organization. Owners and admins manage the team." %}{% endif %}</p>
+
+<section class="panel" aria-labelledby="people-title">
+  <h2 id="people-title">{% translate "People" %}</h2>
+  <ul class="team">
+    {% for row in rows %}<li class="team-row">
+      <p><strong>{{ row.member.user }}</strong>{% if row.own %} <span class="badge">{% translate "You" %}</span>{% endif %}<br><span class="help">{{ row.member.get_role_display }}</span></p>
+      <div class="team-controls">
+        {% if row.managed %}
+        <form method="post" action="{% url 'orgs:team' org=org.slug %}" class="team-controls">
+          {% csrf_token %}<input type="hidden" name="action" value="role"><input type="hidden" name="member" value="{{ row.member.pk }}">
+          <label class="visually-hidden" for="role-{{ row.member.pk }}">{% blocktranslate trimmed with name=row.member.user %}Role of {{ name }}{% endblocktranslate %}</label>
+          <select id="role-{{ row.member.pk }}" name="role">{% for code, label in roles %}<option value="{{ code }}"{% if code == row.member.role %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+          <button class="btn btn-outline" type="submit">{% translate "Change role" %}</button>
+        </form>
+        {% endif %}
+        {% if row.managed or row.own %}
+        <form method="post" action="{% url 'orgs:team' org=org.slug %}">
+          {% csrf_token %}<input type="hidden" name="member" value="{{ row.member.pk }}">
+          {% if row.own %}<input type="hidden" name="action" value="leave"><button class="btn btn-outline" type="submit">{% translate "Leave the team" %}</button>
+          {% else %}<input type="hidden" name="action" value="remove"><button class="btn btn-danger" type="submit">{% translate "Remove" %}</button>{% endif %}
+        </form>
+        {% endif %}
+      </div>
+    </li>{% endfor %}
+  </ul>
+</section>
+
+{% if can_manage %}
+<section class="panel" aria-labelledby="invite-title">
+  <h2 id="invite-title">{% translate "Invite someone" %}</h2>
+  <p class="help">{% translate "They see the invitation after they log in with this email address." %}</p>
+  <form class="form" method="post" action="{% url 'orgs:team' org=org.slug %}">
+    {% csrf_token %}<input type="hidden" name="action" value="invite">
+    {% include "accounts/_fields.html" %}
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Send invitation" %}</button></div>
+  </form>
+</section>
+{% if invites %}
+<section class="panel" aria-labelledby="waiting-title">
+  <h2 id="waiting-title">{% translate "Invitations waiting" %}</h2>
+  <ul class="team">
+    {% for invite in invites %}<li class="team-row">
+      <p><strong>{{ invite.email }}</strong><br><span class="help">{{ invite.get_role_display }}</span></p>
+      <form method="post" action="{% url 'orgs:team' org=org.slug %}">
+        {% csrf_token %}<input type="hidden" name="action" value="cancel"><input type="hidden" name="invite" value="{{ invite.pk }}">
+        <button class="btn btn-outline" type="submit">{% translate "Cancel invitation" %}</button>
+      </form>
+    </li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endif %}
+{% endblock %}

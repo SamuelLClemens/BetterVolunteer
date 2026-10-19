@@ -1,0 +1,374 @@
+#
+msgid ""
+msgstr ""
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/orgs/forms.py
+msgid "Name"
+msgstr ""
+
+#: apps/orgs/forms.py
+msgid "One-line summary"
+msgstr ""
+
+#: apps/orgs/forms.py
+msgid "About"
+msgstr ""
+
+#: apps/orgs/forms.py
+msgid "Country"
+msgstr ""
+
+#: apps/orgs/forms.py
+msgid "City"
+msgstr ""
+
+#: apps/orgs/forms.py
+msgid "Website"
+msgstr ""
+
+#: apps/orgs/forms.py
+msgid "Shown under the name, for example what you do or who you help."
+msgstr ""
+
+#: apps/orgs/forms.py
+msgid "Optional. Starts with https://"
+msgstr ""
+
+#: apps/orgs/forms.py
+msgid "Registering as"
+msgstr ""
+
+#: apps/orgs/forms.py
+msgid "Email address"
+msgstr ""
+
+#: apps/orgs/forms.py
+msgid "Role"
+msgstr ""
+
+#: apps/orgs/models.py
+msgid "Nonprofit"
+msgstr ""
+
+#: apps/orgs/models.py
+msgid "Business"
+msgstr ""
+
+#: apps/orgs/models.py
+msgid "Waiting for approval"
+msgstr ""
+
+#: apps/orgs/models.py
+msgid "Approved"
+msgstr ""
+
+#: apps/orgs/models.py
+msgid "Not approved"
+msgstr ""
+
+#: apps/orgs/models.py
+msgid "Closed"
+msgstr ""
+
+#: apps/orgs/models.py
+msgid "Owner"
+msgstr ""
+
+#: apps/orgs/models.py
+msgid "Admin"
+msgstr ""
+
+#: apps/orgs/models.py
+msgid "Coordinator"
+msgstr ""
+
+#: apps/orgs/models.py
+msgid "Staff"
+msgstr ""
+
+#: apps/orgs/models.py
+msgid "Israel"
+msgstr ""
+
+#: apps/orgs/models.py
+msgid "United States"
+msgstr ""
+
+#: apps/orgs/models.py
+msgid "Another country"
+msgstr ""
+
+#: apps/orgs/services.py
+msgid "You already run %(count)d organizations. Contact us if you need more."
+msgstr ""
+
+#: apps/orgs/services.py
+msgid "We could not register the organization. Please try again."
+msgstr ""
+
+#: apps/orgs/services.py
+msgid "An organization needs at least one owner. Make someone else an owner first."
+msgstr ""
+
+#: apps/orgs/services.py
+msgid "You cannot invite someone with that role."
+msgstr ""
+
+#: apps/orgs/services.py
+msgid "That person is already on the team."
+msgstr ""
+
+#: apps/orgs/services.py
+msgid "You cannot change this person's role."
+msgstr ""
+
+#: apps/orgs/services.py
+msgid "You cannot give someone that role."
+msgstr ""
+
+#: apps/orgs/services.py
+msgid "You cannot remove this person."
+msgstr ""
+
+#: apps/orgs/services.py
+msgid "You cannot cancel this invitation."
+msgstr ""
+
+#: apps/orgs/team.py
+msgid "You left the team."
+msgstr ""
+
+#: apps/orgs/team.py
+msgid "Invitation saved. They see it when they log in with that address."
+msgstr ""
+
+#: apps/orgs/team.py
+msgid "The role was changed."
+msgstr ""
+
+#: apps/orgs/team.py
+msgid "The person was removed from the team."
+msgstr ""
+
+#: apps/orgs/team.py
+msgid "The invitation was cancelled."
+msgstr ""
+
+#: apps/orgs/team.py
+msgid "You joined the team."
+msgstr ""
+
+#: apps/orgs/team.py
+msgid "The invitation was declined."
+msgstr ""
+
+#: apps/orgs/templates/orgs/dashboard.html
+msgid "Dashboard"
+msgstr ""
+
+#: apps/orgs/templates/orgs/dashboard.html
+msgid "Approved. Your page is public."
+msgstr ""
+
+#: apps/orgs/templates/orgs/dashboard.html
+msgid "Waiting for approval. We review every new organization; only your team can see your page until then."
+msgstr ""
+
+#: apps/orgs/templates/orgs/dashboard.html
+msgid "Not approved yet. Update your page and contact us to ask for another look."
+msgstr ""
+
+#: apps/orgs/templates/orgs/dashboard.html
+msgid "This organization is closed."
+msgstr ""
+
+#: apps/orgs/templates/orgs/dashboard.html
+msgid "Review your page"
+msgstr ""
+
+#: apps/orgs/templates/orgs/dashboard.html
+msgid "View your public page"
+msgstr ""
+
+#: apps/orgs/templates/orgs/dashboard.html
+msgid "At a glance"
+msgstr ""
+
+#: apps/orgs/templates/orgs/dashboard.html
+msgid "Today"
+msgstr ""
+
+#: apps/orgs/templates/orgs/dashboard.html
+msgid "No volunteer day is happening today. When you post one, its live check-in board opens here."
+msgstr ""
+
+#: apps/orgs/templates/orgs/dashboard.html
+msgid "Waiting for verification"
+msgstr ""
+
+#: apps/orgs/templates/orgs/dashboard.html
+msgid "No hours are waiting. Volunteers' hours appear here for you to confirm."
+msgstr ""
+
+#: apps/orgs/templates/orgs/dashboard.html
+msgid "Totals"
+msgstr ""
+
+#: apps/orgs/templates/orgs/dashboard.html
+msgid "Verified hours and volunteers add up here after your first volunteer day."
+msgstr ""
+
+#: apps/orgs/templates/orgs/dashboard.html
+msgid "Rewards"
+msgstr ""
+
+#: apps/orgs/templates/orgs/dashboard.html
+msgid "You have not offered a reward yet. Rewards for volunteers are coming soon."
+msgstr ""
+
+#: apps/orgs/templates/orgs/dashboard.html
+msgid "Redemptions"
+msgstr ""
+
+#: apps/orgs/templates/orgs/dashboard.html
+msgid "When volunteers use your rewards, the count appears here."
+msgstr ""
+
+#: apps/orgs/templates/orgs/dashboard.html
+msgid "Team"
+msgstr ""
+
+#: apps/orgs/templates/orgs/dashboard.html
+msgid "See the team"
+msgstr ""
+
+#: apps/orgs/templates/orgs/dashboard.html
+msgid "%(count)s person runs this organization.{% plural %}%(count)s people run this organization."
+msgstr ""
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "Your page"
+msgstr ""
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "This is what people see on your public page. Changes show straight away once the page is approved."
+msgstr ""
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "Save"
+msgstr ""
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "Only owners and admins can change this page."
+msgstr ""
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Register your organization"
+msgstr ""
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Tell us who you are. We review every new organization before its page is public. You become its owner and can invite your team afterwards."
+msgstr ""
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Register"
+msgstr ""
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Open the dashboard"
+msgstr ""
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Only your team can see this page until it is approved."
+msgstr ""
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Details"
+msgstr ""
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Location"
+msgstr ""
+
+#: apps/orgs/templates/orgs/page.html
+msgid "No volunteer days are listed yet"
+msgstr ""
+
+#: apps/orgs/templates/orgs/page.html
+msgid "When this nonprofit posts a volunteer day, it appears here."
+msgstr ""
+
+#: apps/orgs/templates/orgs/page.html
+msgid "No rewards are on offer yet"
+msgstr ""
+
+#: apps/orgs/templates/orgs/page.html
+msgid "When this business thanks volunteers with a reward, it appears here."
+msgstr ""
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Find volunteer opportunities near you"
+msgstr ""
+
+#: apps/orgs/templates/orgs/team.html
+msgid "The people who run this organization. Invite someone by email, change their role or remove them."
+msgstr ""
+
+#: apps/orgs/templates/orgs/team.html
+msgid "The people who run this organization. Owners and admins manage the team."
+msgstr ""
+
+#: apps/orgs/templates/orgs/team.html
+msgid "People"
+msgstr ""
+
+#: apps/orgs/templates/orgs/team.html
+msgid "You"
+msgstr ""
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Change role"
+msgstr ""
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Leave the team"
+msgstr ""
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Remove"
+msgstr ""
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Invite someone"
+msgstr ""
+
+#: apps/orgs/templates/orgs/team.html
+msgid "They see the invitation after they log in with this email address."
+msgstr ""
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Send invitation"
+msgstr ""
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Invitations waiting"
+msgstr ""
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Cancel invitation"
+msgstr ""
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Role of %(name)s"
+msgstr ""
+
+#: apps/orgs/views.py
+msgid "Your organization is registered. Only your team can see its page until we approve it."
+msgstr ""
+
+#: apps/orgs/views.py
+msgid "Your page was saved."
+msgstr ""
