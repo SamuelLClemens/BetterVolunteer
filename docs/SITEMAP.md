@@ -29,7 +29,7 @@ does not exist yet.
 | Path | URL name | What | Slice |
 |---|---|---|---|
 | `/` | `pages:home` | landing with three doors; signed in → start page | A1, A3, C1 |
-| `/opportunities/` | `events:list` | opportunities near you: list, map, filters | A3, C5 |
+| `/opportunities/` | `events:list` | opportunities near you: list, map, filters (`?q=&cause=&place=&when=today\|week\|month&spots=on`) | A3, C5 |
 | `/opportunities/<id>/` | `events:detail` | a volunteer day: join, add to calendar, check in | C4, C7 |
 | `/opportunities/<id>/join/`, `…/leave/`, `…/day.ics` | `events:join`, `events:leave`, `events:ics` | join and leave (POST only); the day as a calendar file | C4 |
 | `/calendar/` | `events:calendar` | volunteer days by date; "Mine" when signed in | C4 |

@@ -1,0 +1,29 @@
+{# Filters for the opportunities list: words, then cause, city, date and places left (a plain GET form), and the JavaScript-only "Closest to me" tools. #}
+{% load i18n %}
+<form class="filters" method="get" action="{% url 'events:list' %}" role="search" aria-label="{% translate 'Find volunteer days' %}">
+  <div class="filters-row">
+    <div class="field">
+      <label for="{{ search.form.q.id_for_label }}">{{ search.form.q.label }}</label>
+      {{ search.form.q }}
+    </div>
+    <button class="btn btn-primary" type="submit">{% translate "Search" %}</button>
+  </div>
+  <details class="filters-more"{% if search.form.cause.value or search.form.place.value or search.form.when.value or search.form.spots.value %} open{% endif %}>
+    <summary>{% translate "More filters" %}</summary>
+    <div class="filters-grid">
+      {% for field in search.form %}{% if field.name != "q" %}<div class="field{% if field.widget_type == 'checkbox' %} field-check{% endif %}">
+        {% if field.widget_type == 'checkbox' %}{{ field }}<label for="{{ field.id_for_label }}">{{ field.label }}</label>{% else %}<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% endif %}
+      </div>{% endif %}{% endfor %}
+    </div>
+  </details>
+  {% if search.active and search.days %}<p class="filters-clear"><a href="{% url 'events:list' %}">{% translate "Clear all filters" %}</a></p>{% endif %}
+</form>
+
+<div class="nearby-tools" data-nearby hidden data-locating="{% translate 'Finding your location…' %}" data-found="{% translate 'Closest first. Your location stays in this browser; we never receive it.' %}" data-denied="{% translate 'Location is blocked. Allow it in your browser to sort by distance.' %}" data-failed="{% translate 'We could not find your location, so the days stay in date order.' %}" data-away="{% translate '{distance} from you' %}" data-within="{% translate 'Showing days within {distance} of you.' %}" data-none="{% translate 'No volunteer days within {distance} of you. Try a wider distance.' %}">
+  <button class="btn btn-outline" type="button" data-nearby-button>{% translate "Closest to me" %}</button>
+  <div class="field nearby-radius" data-radius-field hidden>
+    <label for="nearby-radius">{% translate "Distance" %}</label>
+    <select id="nearby-radius" data-radius><option value="">{% translate "Any distance" %}</option></select>
+  </div>
+  <p class="help" data-nearby-note role="status"></p>
+</div>

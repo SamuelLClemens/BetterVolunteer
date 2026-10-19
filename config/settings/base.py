@@ -116,6 +116,10 @@ SECURE_CSP = {
     "frame-ancestors": [CSP.NONE],
 }
 PERMISSIONS_POLICY = "geolocation=(self), camera=(), microphone=(), payment=(), usb=()"
+
+# Map (slice C5): OpenFreeMap vector tiles, no key. Only the opportunities page may contact this host (apps/events/views.py).
+MAP_TILES_ORIGIN = "https://tiles.openfreemap.org"
+MAP_STYLE_URL = f"{MAP_TILES_ORIGIN}/styles/liberty"
 X_FRAME_OPTIONS = "DENY"
 SECURE_REFERRER_POLICY = "same-origin"
 SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin"
