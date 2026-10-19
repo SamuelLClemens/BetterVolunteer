@@ -63,6 +63,7 @@ BOUNDARIES
   build the most conservative default and add the question to "Legal review" in docs/PLAN.md
   for Omer Hanegbi or Omri Siri. Do not give legal advice.
 - No subagent fan-out and no workflows. Read narrowly (grep, then line ranges).
+- Leave AI attribution lines (Co-Authored-By and similar) out of commits and pull requests.
 
 STOP at a slice boundary (never mid-slice) when the conversation has been compacted once,
 passes about 40 turns, or the next slice needs an owner decision. Final report: each slice
