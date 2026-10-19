@@ -7,8 +7,9 @@ Two tracks run in separate sessions. Each edits only its own section below.
 - DNS: Cloudflare (`adam`, `jillian`), registrar stays Namecheap. Root: 8 A and AAAA records, DNS only. Google lists the name as verified; the domain mapping to `bv-web` exists; `CUSTOM_HOSTS=bettervolunteer.org`.
 - Email: Resend (shared with Mekong; free plan, 3 domains), domain verified in Europe (Ireland); Cloudflare holds `send` (CNAME) and `resend._domainkey` (TXT). Key in Secret Manager `bv-resend-api-key`; `EMAIL_ENABLED=1`; a test message reached the owner's inbox. A real sign-in code is still to be tested.
 - Landing page: the archived crowd hero is public from `apps/pages/static/pages/img/` (owner's decision; licence unconfirmed, legal item 9).
-- www and .com: not done. 6.1 needs an AAAA `www` record `100::` (Proxied) and a redirect rule; 6.2 moves .com email forwarding to Cloudflare Email Routing before its redirect (email use unknown; the .com Cloudflare zone is pending with 2 A, 7 MX, SPF TXT).
-- Next: 6.1 → 6.2 → a pilot admin (see Open decisions 3) → phase 8. Before C9 and D1: add `COPY data/ data/` to the Dockerfile.
+- www: done. `www` AAAA `100::` Proxied, redirect rule `https://www.*` to `https://${1}` (301, query kept), Always Use HTTPS on (2026-10-19).
+- .com: nameservers moved to Cloudflare (`adam`, `jillian`) on 2026-10-19; mail records identical (7 eforward MX, SPF) and still answering. Waiting on the owner: test email to a forwarding alias, then the redirect rule and Always Use HTTPS (GO-LIVE 6.2 steps 2 to 4). Until the rule exists `https://www.bettervolunteer.com/` returns 522.
+- Next: finish 6.2 and test with `curl` → create a staff login on the live database (Open decisions 3) → request a real sign-in code → phase 8. Before C9 and D1: add `COPY data/ data/` to the Dockerfile.
 - Passkeys belong to the host: create none on the run.app address. Domain mapping is a Google Preview: a load balancer goes in front before the public launch.
 
 ## Build track (build session; prompt in docs/SPRINT.md)
