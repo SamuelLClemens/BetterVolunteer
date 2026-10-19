@@ -74,7 +74,9 @@ def test_an_organization_has_a_limit_of_upcoming_days(org, owner, monkeypatch):
         services.create(mine(owner, org), DATA, [])
 
 
-def test_places_cannot_drop_below_the_people_signed_up(org, owner, day, volunteer, second_volunteer):
+def test_places_cannot_drop_below_the_people_signed_up(
+    org, owner, day, volunteer, second_volunteer
+):
     services.join(volunteer, day)
     services.join(second_volunteer, day)
     with pytest.raises(RuleError):
@@ -151,7 +153,9 @@ def test_the_calendar_groups_days_by_the_venues_clock(org):
     late = make_day(org, starts_at=FAR.replace(month=5, day=31, hour=22, minute=30))
     assert services.month_days(None, 2035, 5, False) == []
     june = services.month_days(None, 2035, 6, False)
-    assert [(day.isoformat(), [e.pk for e in found]) for day, found in june] == [("2035-06-01", [late.pk])]
+    assert [(day.isoformat(), [e.pk for e in found]) for day, found in june] == [
+        ("2035-06-01", [late.pk])
+    ]
 
 
 def test_the_data_export_lists_joined_days(org, day, volunteer, stranger):

@@ -123,6 +123,9 @@ class EventCause(models.Model):
         ordering = ["id"]
         constraints = [models.UniqueConstraint(fields=["event", "cause"], name="one_row_per_cause")]
 
+    def __str__(self):
+        return f"{self.event} · {self.cause}"
+
 
 class SignUp(models.Model):
     """A person who joined a volunteer day. Leaving deletes the row; hours and check-in build on it (C6, C7)."""

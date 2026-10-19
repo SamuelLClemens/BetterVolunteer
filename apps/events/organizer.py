@@ -93,5 +93,8 @@ def cancel(request, org, mine, pk):
     except RuleError as error:
         messages.error(request, str(error))
     else:
-        messages.success(request, _("The volunteer day is cancelled. People who joined will see that on its page."))
+        messages.success(
+            request,
+            _("The volunteer day is cancelled. People who joined will see that on its page."),
+        )
     return redirect("events:edit", org=org.slug, pk=event.pk)

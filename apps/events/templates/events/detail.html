@@ -26,7 +26,7 @@
   <h2 id="details-title">{% translate "Details" %}</h2>
   <dl class="day-facts">
     <div><dt>{% translate "When" %}</dt><dd>{% include "events/_when.html" %}{% if open and not joined %}<br><a href="{% url 'events:ics' pk=event.pk %}">{% translate "Add to calendar" %}</a>{% endif %}</dd></div>
-    <div><dt>{% translate "Where" %}</dt><dd>{{ event.venue_name }}<br>{{ event.address }}{% if event.city %}, {{ event.city }}{% endif %}, {{ event.get_country_display }}<br><a href="{{ event.map_url }}" rel="noopener noreferrer">{% translate "Open on a map" %}</a></dd></div>
+    <div><dt>{% translate "Where" %}</dt><dd><bdi>{{ event.venue_name }}</bdi><br><bdi>{{ event.address }}</bdi>{% if event.city %}, <bdi>{{ event.city }}</bdi>{% endif %}, {{ event.get_country_display }}<br><a href="{{ event.map_url }}" rel="noopener noreferrer">{% translate "Open on a map" %}</a></dd></div>
     <div><dt>{% translate "Places" %}</dt><dd>{% if event.capacity is None %}{% blocktranslate trimmed count count=event.taken_count %}{{ count }} person signed up{% plural %}{{ count }} people signed up{% endblocktranslate %}{% else %}{% blocktranslate trimmed with taken=event.taken_count total=event.capacity %}{{ taken }} of {{ total }} places taken{% endblocktranslate %}{% endif %}</dd></div>
     {% if causes %}<div><dt>{% translate "Causes" %}</dt><dd><ul class="chips">{% for slug, label in causes %}<li>{{ label }}</li>{% endfor %}</ul></dd></div>{% endif %}
   </dl>

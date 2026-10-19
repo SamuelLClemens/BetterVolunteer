@@ -9,7 +9,11 @@ def job_posting(event, url, org_url):
     """The markup as a dict, or None for a day that is cancelled or over (it must not be advertised)."""
     if event.is_cancelled or event.has_ended:
         return None
-    address = {"@type": "PostalAddress", "streetAddress": event.address, "addressCountry": event.country}
+    address = {
+        "@type": "PostalAddress",
+        "streetAddress": event.address,
+        "addressCountry": event.country,
+    }
     if event.city:
         address["addressLocality"] = event.city
     if event.country == "other":
@@ -40,4 +44,6 @@ def job_posting(event, url, org_url):
 def as_script(data):
     """JSON for a `<script type="application/ld+json">` block: < > & are escaped so text cannot close the tag."""
     text = json.dumps(data, ensure_ascii=False)
-    return mark_safe(text.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026"))
+    return mark_safe(  # noqa: S308  (JSON with < > & escaped cannot close the script tag)
+        text.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    )

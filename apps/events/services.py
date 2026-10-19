@@ -13,7 +13,11 @@ from apps.orgs.services import RuleError
 
 from .models import Event, EventCause, SignUp
 
-RUNNERS = ("owner", "admin", "coordinator")  # staff see their organization's days but do not change them
+RUNNERS = (
+    "owner",
+    "admin",
+    "coordinator",
+)  # staff see their organization's days but do not change them
 MAX_UPCOMING_PER_ORG = 100  # a brake on spam: open days one organization may have at once
 MAX_UPCOMING_SIGNUPS = 30  # and on a person's open sign-ups
 
@@ -37,6 +41,7 @@ def listed():
         .select_related("org")
         .prefetch_related("causes")
         .annotate(taken=Count("signups"))
+        .order_by("starts_at", "id")  # a Count() query ignores Meta.ordering
     )
 
 
@@ -62,6 +67,7 @@ def find(user, pk):
 def for_org(org, soon=False):
     """An organization's own days, with sign-up counts; `soon`: in progress or starting within a day."""
     days = org.events.prefetch_related("causes").annotate(taken=Count("signups"))
+    days = days.order_by("starts_at", "id")
     if soon:
         now = timezone.now()
         days = days.filter(ends_at__gt=now, starts_at__lt=now + timedelta(days=1))

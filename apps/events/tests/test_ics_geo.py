@@ -10,7 +10,9 @@ from .conftest import FAR, make_day
 
 
 def test_the_ics_download_is_a_valid_looking_calendar(client, org):
-    day = make_day(org, title="Soup, bread; and more", starts_at=FAR, description="Line one\nLine two")
+    day = make_day(
+        org, title="Soup, bread; and more", starts_at=FAR, description="Line one\nLine two"
+    )
     response = client.get(reverse("events:ics", kwargs={"pk": day.pk}))
     assert response["Content-Type"] == "text/calendar; charset=utf-8"
     assert f'filename="volunteer-day-{day.pk}.ics"' in response["Content-Disposition"]
@@ -26,7 +28,10 @@ def test_the_ics_download_is_a_valid_looking_calendar(client, org):
 
 def test_a_cancelled_day_says_so_in_the_file(client, org):
     day = make_day(org, status="cancelled")
-    assert "STATUS:CANCELLED" in client.get(reverse("events:ics", kwargs={"pk": day.pk})).content.decode()
+    assert (
+        "STATUS:CANCELLED"
+        in client.get(reverse("events:ics", kwargs={"pk": day.pk})).content.decode()
+    )
 
 
 def test_long_lines_fold_at_75_bytes_without_splitting_a_character():

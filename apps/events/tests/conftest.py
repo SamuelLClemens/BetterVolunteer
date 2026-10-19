@@ -25,11 +25,11 @@ from apps.orgs.tests.conftest import (  # noqa: F401  (fixtures shared with the 
 FAR = datetime(2035, 5, 14, 7, 0, tzinfo=UTC)  # 10:00 in Jerusalem (UTC+3 in May)
 
 
-def make_day(org, **fields):
+def make_day(organization, **fields):
     """A volunteer day three days from now unless the fields say otherwise."""
     start = fields.pop("starts_at", timezone.now() + timedelta(days=3))
     defaults = {
-        "org": org,
+        "org": organization,
         "title": "Pantry shift",
         "description": "Pack the weekly food boxes.",
         "starts_at": start,
@@ -58,9 +58,11 @@ def second_volunteer(db, django_user_model):
 @pytest.fixture
 def rival(db, django_user_model):
     """A second approved nonprofit, to prove one organization's people cannot touch another's days."""
-    org = orgs.register(make_user(django_user_model, "rita"), {**DETAILS, "name": "Hill Pantry"})
-    orgs.review(org, "approved", None)
-    return org
+    created = orgs.register(
+        make_user(django_user_model, "rita"), {**DETAILS, "name": "Hill Pantry"}
+    )
+    orgs.review(created, "approved", None)
+    return created
 
 
 @pytest.fixture
@@ -69,13 +71,13 @@ def pending_org(db, django_user_model):
 
 
 @pytest.fixture
-def day(org):
-    return make_day(org)
+def day(request):
+    return make_day(request.getfixturevalue("org"))
 
 
 def detail_url(day):
     return reverse("events:detail", kwargs={"pk": day.pk})
 
 
-def manage_url(name, org, **kwargs):
-    return reverse(f"events:{name}", kwargs={"org": org.slug, **kwargs})
+def manage_url(name, organization, **kwargs):
+    return reverse(f"events:{name}", kwargs={"org": organization.slug, **kwargs})

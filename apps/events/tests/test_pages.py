@@ -31,7 +31,10 @@ def test_the_list_shows_open_days_soonest_first(client, org, pending_org):
 
 
 def test_the_list_keeps_its_empty_state(client, db):
-    assert "No volunteer opportunities are listed yet" in client.get("/en/opportunities/").content.decode()
+    assert (
+        "No volunteer opportunities are listed yet"
+        in client.get("/en/opportunities/").content.decode()
+    )
 
 
 def test_a_visitor_sees_the_day_and_is_sent_to_log_in_to_join(client, day):
@@ -96,7 +99,9 @@ def test_a_cancelled_day_stays_visible_with_the_reason_for_the_change(client, or
     assert "application/ld+json" not in html
 
 
-def test_days_of_an_unapproved_organization_are_hidden_from_everyone_but_its_team(client, pending_org, volunteer):
+def test_days_of_an_unapproved_organization_are_hidden_from_everyone_but_its_team(
+    client, pending_org, volunteer
+):
     day = make_day(pending_org)
     assert client.get(detail_url(day)).status_code == 404
     client.force_login(volunteer)
@@ -107,7 +112,7 @@ def test_days_of_an_unapproved_organization_are_hidden_from_everyone_but_its_tea
 
 
 def test_the_day_carries_job_posting_markup(client, org):
-    day = make_day(org, title='Beach </script><b>clean-up', description="Bring gloves & a hat.")
+    day = make_day(org, title="Beach </script><b>clean-up", description="Bring gloves & a hat.")
     html = client.get(detail_url(day)).content.decode()
     block = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1)
     assert "</script" not in block and "<b>" not in block
@@ -156,7 +161,11 @@ def test_anonymous_mine_is_ignored(client, org, day):
 
 @pytest.mark.parametrize("code", ["he", "ar"])
 def test_day_pages_lay_out_right_to_left(client, org, day, code):
-    for path in (f"/{code}/opportunities/{day.pk}/", f"/{code}/calendar/", f"/{code}/opportunities/"):
+    for path in (
+        f"/{code}/opportunities/{day.pk}/",
+        f"/{code}/calendar/",
+        f"/{code}/opportunities/",
+    ):
         assert f'<html lang="{code}" dir="rtl">' in client.get(path).content.decode()
 
 

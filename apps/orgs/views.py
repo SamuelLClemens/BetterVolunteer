@@ -51,7 +51,11 @@ def page(request, org):
     role = services.role_of(request.user, org)
     if not org.is_approved and role is None:
         raise Http404
-    context = {"org": org, "role": role, "days": days.public_for_org(org) if org.is_approved else []}
+    context = {
+        "org": org,
+        "role": role,
+        "days": days.public_for_org(org) if org.is_approved else [],
+    }
     return render(request, "orgs/page.html", context)
 
 

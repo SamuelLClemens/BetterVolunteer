@@ -12,7 +12,7 @@
 <form class="form" method="post" action="{% if event %}{% url 'events:edit' org=org.slug pk=event.pk %}{% else %}{% url 'events:new' org=org.slug %}{% endif %}">
   {% csrf_token %}
   {% include "accounts/_fields.html" %}
-  <p class="pin-tools"><button class="btn btn-outline" type="button" data-pin-button hidden data-wait="{% translate 'Finding your location…' %}" data-done="{% translate 'Pin set. Check it is the venue, not where you are standing.' %}" data-denied="{% translate 'Location is blocked. Allow it in your browser, or paste the numbers instead.' %}" data-failed="{% translate 'We could not find your location. Paste the numbers instead.' %}">{% translate "Use my location" %}</button> <span data-pin-note role="status"></span></p>
+  <p class="pin-tools" data-pin-tools hidden><button class="btn btn-outline" type="button" data-pin-button data-wait="{% translate 'Finding your location…' %}" data-done="{% translate 'Pin set. Check it is the venue, not where you are standing.' %}" data-denied="{% translate 'Location is blocked. Allow it in your browser, or paste the numbers instead.' %}" data-failed="{% translate 'We could not find your location. Paste the numbers instead.' %}">{% translate "Use my location" %}</button> <span data-pin-note role="status"></span></p>
   <div class="form-actions"><button class="btn btn-primary" type="submit">{% if event %}{% translate "Save" %}{% else %}{% translate "Post this day" %}{% endif %}</button></div>
 </form>
 {% elif event %}

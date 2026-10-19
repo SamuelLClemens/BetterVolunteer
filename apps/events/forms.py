@@ -39,7 +39,9 @@ class DayForm(forms.ModelForm):
         help_text=_(
             "In a maps app, press and hold the venue, then copy the two numbers. Or stand at the venue and tap Use my location."
         ),
-        widget=forms.TextInput(attrs={"inputmode": "text", "autocomplete": "off"}),
+        widget=forms.TextInput(
+            attrs={"dir": "ltr", "autocomplete": "off"}
+        ),  # numbers read left to right in every language
     )
     radius_m = forms.IntegerField(
         label=_("Check-in distance (metres)"),
@@ -84,7 +86,13 @@ class DayForm(forms.ModelForm):
             "country": _("Country"),
         }
         widgets = {
-            "description": forms.Textarea(attrs={"rows": 6}),
+            "title": forms.TextInput(
+                attrs={"dir": "auto"}
+            ),  # the text a person types sets its own direction
+            "venue_name": forms.TextInput(attrs={"dir": "auto"}),
+            "address": forms.TextInput(attrs={"dir": "auto"}),
+            "city": forms.TextInput(attrs={"dir": "auto"}),
+            "description": forms.Textarea(attrs={"rows": 6, "dir": "auto"}),
             "starts_at": forms.DateTimeInput(attrs={"type": "datetime-local"}, format=LOCAL),
             "ends_at": forms.DateTimeInput(attrs={"type": "datetime-local"}, format=LOCAL),
         }

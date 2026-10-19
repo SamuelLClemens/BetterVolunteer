@@ -46,7 +46,7 @@ def detail(request, pk):
         "role": role,
         "joined": joined,
         "can_leave": joined and event.starts_at > timezone.now(),
-        "can_manage": role is not None and orgs.runs_days(event.org),
+        "can_manage": role is not None and services.runs_days(event.org),
         "open": not event.is_cancelled and not event.has_ended,
         "ready_to_join": request.GET.get("join") == "1" and not joined,
         "login_url": f"{reverse('accounts:login')}?{urlencode({'next': f'{here}?join=1'})}",
@@ -61,13 +61,17 @@ def join(request, pk):
     """Sign up the signed-in person; a visitor is sent to log in and returns to the day's page."""
     event = _day_or_404(request, pk)
     if not request.user.is_authenticated:
-        return redirect(f"{reverse('accounts:login')}?{urlencode({'next': event.get_absolute_url()})}")
+        return redirect(
+            f"{reverse('accounts:login')}?{urlencode({'next': event.get_absolute_url()})}"
+        )
     try:
         services.join(request.user, event)
     except RuleError as error:
         messages.error(request, str(error))
     else:
-        messages.success(request, _("You are signed up. Add the day to your calendar so you do not miss it."))
+        messages.success(
+            request, _("You are signed up. Add the day to your calendar so you do not miss it.")
+        )
     return redirect(event)
 
 
@@ -75,7 +79,9 @@ def join(request, pk):
 def leave(request, pk):
     event = _day_or_404(request, pk)
     if not request.user.is_authenticated:
-        return redirect(f"{reverse('accounts:login')}?{urlencode({'next': event.get_absolute_url()})}")
+        return redirect(
+            f"{reverse('accounts:login')}?{urlencode({'next': event.get_absolute_url()})}"
+        )
     try:
         services.leave(request.user, event)
     except RuleError as error:

@@ -4,7 +4,7 @@
   <h3><a href="{{ event.get_absolute_url }}">{{ event.title }}</a></h3>
   <p class="day-org">{{ event.org.name }}</p>
   <p>{% include "events/_when.html" %}</p>
-  <p>{{ event.venue_name }}{% if event.city %}, {{ event.city }}{% endif %}</p>
+  <p><bdi>{{ event.venue_name }}</bdi>{% if event.city %}, <bdi>{{ event.city }}</bdi>{% endif %}</p>
   {% if event.is_cancelled %}<p class="day-state">{% translate "Cancelled" %}</p>
   {% elif event.has_ended %}<p class="day-state">{% translate "Ended" %}</p>
   {% elif event.is_full %}<p class="day-state">{% translate "Full" %}</p>
