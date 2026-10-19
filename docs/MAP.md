@@ -14,7 +14,7 @@ Open only the files a task needs.
 - `.claude/launch.json` (11)
 
 ## .github
-- `.github/workflows/deploy.yml` (92) Deploy to Cloud Run after the guards pass on main: build, push, migrate Neon, update the service, smoke test the live URL.
+- `.github/workflows/deploy.yml` (101) Deploy to Cloud Run after the guards pass on main: build, push, migrate Neon, update the service, smoke test the live URL.
 - `.github/workflows/guards.yml` (93) Guards: project checks, lint, tests on SQLite and PostgreSQL, deploy checklist, dependency audit and secret scan.
 
 ## apps
@@ -175,8 +175,8 @@ Open only the files a task needs.
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
 
 ## docs
-- `docs/GO-LIVE.md` (222) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
-- `docs/HANDOFF.md` (28) Handoff — 2026-10-19
+- `docs/GO-LIVE.md` (223) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
+- `docs/HANDOFF.md` (29) Handoff — 2026-10-19
 - `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (99) Better Volunteer — plan
 - `docs/SITEMAP.md` (81) Site map and navigation
@@ -192,6 +192,7 @@ Open only the files a task needs.
 - `scripts/shot.py` (252) Screenshots with headless Chrome over CDP (stdlib only): real layout at phone and desktop widths, saved as PNG files.
 - `scripts/smoke.py` (125) Smoke test for a running site: health check, home pages, translations, static files and security headers.
 - `scripts/store-db-secret.sh` (41) Stores the Neon connection string you just copied (macOS clipboard) in Google Secret Manager without ever printing it, then empties the clipboard.
+- `scripts/store-resend-key.sh` (33) Stores the Resend API key you just copied (macOS clipboard) in Google Secret Manager without ever printing it, lets the site read it, then empties the clipboard.
 
 ## static
 - `static/css/base.css` (117) Base styles shared by every page: reset, typography, focus, buttons and helpers (logical properties only).

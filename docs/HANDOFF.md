@@ -3,11 +3,12 @@
 Two tracks run in separate sessions. Each edits only its own section below.
 
 ## Go-live track (domain session; owns GO-LIVE.md, OPS.md, workflows, prod settings)
-- Live: Cloud Run `bv-web` at https://bv-web-rxerhqbh6a-ew.a.run.app (project `bettervolunteer-prod-4817`, number 536378759014, europe-west1), Neon in Frankfurt; every merge to `main` deploys. `smoke.py` 8/8 on 2026-10-19.
-- bettervolunteer.org: nameservers still `ns1/ns2.de9.fcomet.com` (whois, 2026-10-19); they refuse every query. Cloudflare zone added (Free, no records); the owner was at **Continue to activation**.
-- bettervolunteer.com: nameservers `dns1/dns2.registrar-servers.com`, A 162.255.119.76. A pending Cloudflare zone exists with 2 A, 7 MX and the SPF TXT. Email use unknown, so 6.2 now moves forwarding to Cloudflare Email Routing first.
-- gcloud is signed in (`~/google-cloud-sdk/bin`), beta installed; bettervolunteer.org not yet verified.
-- Next: 4.2 (Custom DNS on the **.org** row) → 4.3 → phase 5 → 6.1 → 6.2 → phase 7 (Resend; sign-in emails need it) → phase 8.
+- Live: Cloud Run `bv-web` at https://bv-web-rxerhqbh6a-ew.a.run.app (project `bettervolunteer-prod-4817`, number 536378759014, europe-west1), Neon in Frankfurt; every merge to `main` deploys.
+- bettervolunteer.org (2026-10-19): nameservers are Cloudflare's `adam` and `jillian` (registry and public resolvers). Google lists the name as verified; the domain mapping to `bv-web` exists; the 8 A and AAAA records are in Cloudflare, DNS only; `CUSTOM_HOSTS=bettervolunteer.org` is set and deployed. Google's certificate was still pending ("Certificate issuance pending", retries every 5 minutes); https returned no answer yet.
+- Resend: the account is shared with Mekong (free plan: 3 domains). bettervolunteer.org was added in Europe (Ireland) with auto-configure; Cloudflare holds `send` (CNAME) and `resend._domainkey` (TXT) and nothing at the root.
+- Email is not on yet: after the owner runs `scripts/store-resend-key.sh`, set `EMAIL_ENABLED=1` and run the deploy (GO-LIVE phase 7).
+- bettervolunteer.com is untouched: Namecheap DNS, A 162.255.119.76, email forwarding of unknown use. Its Cloudflare zone is pending with 2 A, 7 MX and the SPF TXT. 6.2 moves forwarding to Cloudflare Email Routing first.
+- Next: smoke test https://bettervolunteer.org when the certificate is ready → 6.1 www redirect → phase 7 steps 3 to 5 → 6.2 → phase 8.
 - Passkeys belong to the host: create none on the run.app address. Domain mapping is a Google Preview: a load balancer goes in front before the public launch.
 
 ## Build track (build session; prompt in docs/SPRINT.md)
