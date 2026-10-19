@@ -97,7 +97,7 @@ Done when: the address opens the Better Volunteer home page and the smoke test p
 **4.1 Add the domain to Cloudflare.**
 1. Cloudflare dashboard, **Domains**, **Onboard a domain**. Enter `bettervolunteer.org`.
 2. Choose the **Free** plan. Let Cloudflare scan for existing records.
-3. Delete any scanned record that points to FastComet; it no longer works. The list may be empty. That is fine.
+3. Delete any scanned record that points to FastComet; it no longer works. The list may be empty. That is fine. If the list shows `eforward` MX records or names ending in `.com`, you added bettervolunteer.com instead: leave that entry alone and add the .org.
 4. Note the two Cloudflare nameserver names shown (they look like `name.ns.cloudflare.com`). Keep the page open.
 
 **4.2 Switch the nameservers at Namecheap.**
