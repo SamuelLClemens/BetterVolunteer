@@ -1,0 +1,45 @@
+{# One entry for the nonprofit's team: its details, the audit trail of every step, and where a team member verifies or declines it. #}
+{% extends "core/base.html" %}
+{% load i18n static hours %}
+{% block title %}{% translate "Review hours" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'hours/hours.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% blocktranslate trimmed with name=entry.user.display_name|default:_("Volunteer") %}Hours from {{ name }}{% endblocktranslate %}</h1>
+<section class="panel" aria-labelledby="details-title">
+  <h2 id="details-title">{% translate "Details" %}</h2>
+  <dl class="entry-facts">
+    <dt>{% translate "Date" %}</dt><dd>{{ entry.worked_on|day }}</dd>
+    <dt>{% translate "Length" %}</dt><dd>{{ entry.minutes|duration }}</dd>
+    {% if entry.event %}<dt>{% translate "Volunteer day" %}</dt><dd>{{ entry.event.title }}</dd>{% endif %}
+    {% if entry.description %}<dt>{% translate "What they did" %}</dt><dd>{{ entry.description }}</dd>{% endif %}
+    <dt>{% translate "Submitted" %}</dt><dd>{{ entry.created_at|moment }}</dd>
+    <dt>{% translate "Status" %}</dt><dd class="entry-state status-{{ entry.status }}">{{ entry.get_status_display }}{% if entry.decision_note %} · {{ entry.decision_note }}{% endif %}</dd>
+  </dl>
+</section>
+
+{% if entry.is_pending %}{% if is_mine %}<p class="hours-notice" role="status">{% translate "These are your hours. Another team member must decide them." %}</p>
+{% elif can_decide %}<section class="panel" aria-labelledby="decide-title">
+  <h2 id="decide-title">{% translate "Your decision" %}</h2>
+  <form method="post" action="{% url 'hours:review' org=org.slug pk=entry.pk %}">{% csrf_token %}<input type="hidden" name="action" value="verify">
+    <p class="help">{% translate "Verify only hours you know were given. Your name is recorded with the decision." %}</p>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Verify these hours" %}</button></div>
+  </form>
+</section>
+<section class="panel panel-danger" aria-labelledby="decline-title">
+  <h2 id="decline-title">{% translate "Decline" %}</h2>
+  <form class="form" method="post" action="{% url 'hours:review' org=org.slug pk=entry.pk %}">{% csrf_token %}<input type="hidden" name="action" value="decline">
+    <div class="field"><label for="note">{% translate "Reason" %}</label><textarea id="note" name="note" rows="3" maxlength="300" required></textarea><p class="help">{% translate "The volunteer sees this, so say what to fix." %}</p></div>
+    <div class="form-actions"><button class="btn btn-danger" type="submit">{% translate "Decline these hours" %}</button></div>
+  </form>
+</section>
+{% else %}<p class="hours-notice" role="status">{% translate "Only owners, admins and coordinators can verify hours." %}</p>{% endif %}{% endif %}
+
+<section class="panel" aria-labelledby="trail-title">
+  <h2 id="trail-title">{% translate "History" %}</h2>
+  <ol class="trail">{% for step in trail %}<li>
+    <strong>{{ step.get_action_display }}</strong> · {{ step.actor.display_name|default:_("A team member") }} · {{ step.created_at|moment }}{% if step.note %}<br>{{ step.note }}{% endif %}
+  </li>{% endfor %}</ol>
+</section>
+<p class="aside"><a href="{% url 'hours:queue' org=org.slug %}">{% translate "Back to the queue" %}</a></p>
+{% endblock %}

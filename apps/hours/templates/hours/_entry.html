@@ -1,0 +1,11 @@
+{# One of a volunteer's entries as a card: nonprofit, date and length, what happened to it (who verified it, or why it was declined) and, while it waits, a way to withdraw it. #}
+{% load i18n hours %}
+<li class="card entry status-{{ entry.status }}">
+  <h3><a href="{{ entry.org.get_absolute_url }}">{{ entry.org.name }}</a></h3>
+  <p>{{ entry.worked_on|day }} · {{ entry.minutes|duration }}</p>
+  {% if entry.event %}<p>{{ entry.event.title }}</p>{% endif %}
+  {% if entry.description %}<p>{{ entry.description }}</p>{% endif %}
+  <p class="entry-state">{{ entry.get_status_display }}{% if entry.status == "verified" %} · {% blocktranslate trimmed with name=entry.decided_by.display_name|default:_("A team member") date=entry.decided_at|day %}by {{ name }} on {{ date }}{% endblocktranslate %}{% endif %}</p>
+  {% if entry.status == "declined" %}<p>{% blocktranslate trimmed with name=entry.decided_by.display_name|default:_("A team member") note=entry.decision_note %}{{ name }} wrote: {{ note }}{% endblocktranslate %}</p>{% endif %}
+  {% if entry.status == "pending" %}<form method="post" action="{% url 'hours:withdraw' pk=entry.pk %}">{% csrf_token %}<button class="btn btn-link" type="submit">{% translate "Withdraw these hours" %}</button></form>{% endif %}
+</li>

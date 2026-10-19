@@ -1,0 +1,14 @@
+{# One waiting entry in the queue: who, when, how long and how long it has waited, with Verify in one tap for people who may decide it. #}
+{% load i18n hours %}
+<li class="card entry{% if overdue_list %} is-overdue{% endif %}">
+  <h3><a href="{% url 'hours:review' org=org.slug pk=entry.pk %}">{{ entry.user.display_name|default:_("Volunteer") }}</a></h3>
+  <p>{{ entry.worked_on|day }} · {{ entry.minutes|duration }}</p>
+  {% if entry.event %}<p>{{ entry.event.title }}</p>{% endif %}
+  {% if entry.description %}<p>{{ entry.description }}</p>{% endif %}
+  <p class="entry-state">{{ entry.created_at|waited }}</p>
+  {% if entry.user_id == me.pk %}<p class="help">{% translate "These are your hours. Another team member must decide them." %}</p>
+  {% elif can_decide %}<div class="entry-actions">
+    <form method="post" action="{% url 'hours:review' org=org.slug pk=entry.pk %}">{% csrf_token %}<input type="hidden" name="action" value="verify"><button class="btn btn-primary" type="submit">{% translate "Verify" %}</button></form>
+    <a class="btn btn-link" href="{% url 'hours:review' org=org.slug pk=entry.pk %}">{% translate "Details or decline" %}</a>
+  </div>{% endif %}
+</li>

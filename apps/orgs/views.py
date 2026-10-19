@@ -10,6 +10,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_http_methods, require_safe
 
 from apps.events import services as days
+from apps.hours import services as hours
 
 from . import services
 from .access import manage
@@ -67,6 +68,7 @@ def dashboard(request, org, mine):
         "mine": mine,
         "people": org.memberships.count(),
         "soon": days.for_org(org, soon=True) if org.kind == "nonprofit" else [],
+        "hours": hours.totals_for_org(org) if org.kind == "nonprofit" else None,
     }
     return render(
         request, "orgs/dashboard.html", context | {"can_edit": services.may_edit(mine.role)}

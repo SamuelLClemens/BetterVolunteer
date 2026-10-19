@@ -1,0 +1,104 @@
+/* Hours: totals, entry cards with their status, the overdue mark, details and the audit trail (logical properties only). */
+.totals .figure {
+  margin: 0;
+  color: var(--accent-text);
+  font-size: var(--fs-4);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.entry h3 {
+  max-inline-size: none;
+  margin-inline: 0;
+  overflow-wrap: anywhere;
+}
+
+.entry h3 a {
+  color: var(--text);
+}
+
+.entry p + p {
+  margin-block-start: var(--s-2);
+}
+
+.entry-state {
+  font-weight: 700;
+}
+
+.status-verified .entry-state {
+  color: var(--accent-text);
+}
+
+.status-declined .entry-state,
+.is-overdue .entry-state {
+  color: var(--c-coral);
+}
+
+.status-withdrawn {
+  opacity: 0.75;
+}
+
+.is-overdue {
+  border-inline-start: 4px solid var(--c-coral);
+}
+
+.entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+  align-items: center;
+  margin-block-start: var(--s-3);
+}
+
+.entry-actions form {
+  margin: 0;
+}
+
+.section-note {
+  max-inline-size: 46rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.entry-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--s-2) var(--s-4);
+  margin: 0;
+}
+
+.entry-facts dt {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.entry-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.trail {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding-inline-start: var(--s-5);
+}
+
+.hours-notice {
+  max-inline-size: 46rem;
+  margin: var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  background: color-mix(in srgb, var(--c-sand) 30%, var(--surface));
+  border-inline-start: 4px solid var(--c-sand);
+  border-radius: var(--radius-sm);
+}
+
+main.auth .hours-notice {
+  margin-inline: 0;
+}
+
+@media (min-width: 800px) {
+  .hours-notice {
+    margin-inline: auto;
+  }
+}

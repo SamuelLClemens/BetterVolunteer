@@ -1,0 +1,103 @@
+"""Hours a volunteer logs for a nonprofit, each one decided by a named team member, and the audit trail of every step."""
+
+from django.conf import settings
+from django.db import models
+from django.db.models import Q
+from django.utils.translation import gettext_lazy as _
+
+from apps.events.models import Event
+from apps.orgs.models import Organization
+
+MAX_ENTRY_MINUTES = 12 * 60  # one entry covers one stretch of one day
+
+STATUSES = [
+    ("pending", _("Waiting")),
+    ("verified", _("Verified")),
+    ("declined", _("Declined")),
+    ("withdrawn", _("Withdrawn")),
+]
+ACTIVE = (
+    "pending",
+    "verified",
+)  # the entries that count against the limits; the others are history
+SOURCES = [
+    ("manual", _("Logged by hand")),
+    ("location", _("Checked in by location")),  # C7 writes these two
+    ("qr", _("Checked in by QR code")),
+]
+ACTIONS = [
+    ("submitted", _("Submitted")),
+    ("verified", _("Verified")),
+    ("declined", _("Declined")),
+    ("withdrawn", _("Withdrawn")),
+]
+
+
+class HourEntry(models.Model):
+    """One stretch of volunteering at one nonprofit. It counts toward totals only once a team member verifies it."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="hour_entries"
+    )
+    org = models.ForeignKey(Organization, on_delete=models.CASCADE, related_name="hour_entries")
+    event = models.ForeignKey(
+        Event, null=True, blank=True, on_delete=models.SET_NULL, related_name="hour_entries"
+    )  # the volunteer day this was spent on, when there was one
+    worked_on = models.DateField()
+    minutes = models.PositiveIntegerField()
+    description = models.CharField(max_length=200, blank=True)
+    source = models.CharField(max_length=10, choices=SOURCES, default="manual")
+    status = models.CharField(max_length=10, choices=STATUSES, default="pending")
+    created_at = models.DateTimeField(auto_now_add=True)
+    decided_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )  # who verified or declined; empty when that person later deleted their account
+    decided_at = models.DateTimeField(null=True, blank=True)
+    decision_note = models.CharField(max_length=300, blank=True)  # why it was declined
+
+    class Meta:
+        ordering = ["-worked_on", "-id"]
+        indexes = [
+            models.Index(fields=["org", "status"]),
+            models.Index(fields=["user", "status"]),
+        ]
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(minutes__gte=1, minutes__lte=MAX_ENTRY_MINUTES),
+                name="hours_minutes_in_range",
+            ),
+            models.CheckConstraint(
+                condition=~Q(status__in=["verified", "declined"]) | Q(decided_at__isnull=False),
+                name="hours_decided_has_a_time",
+            ),
+            models.UniqueConstraint(
+                fields=["user", "event"],
+                condition=Q(event__isnull=False, status__in=ACTIVE),
+                name="hours_one_entry_per_day_joined",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.user} · {self.org} · {self.worked_on} · {self.minutes} min · {self.status}"
+
+    @property
+    def is_pending(self):
+        return self.status == "pending"
+
+
+class HourAudit(models.Model):
+    """One step in an entry's life, kept as it happened: who did what, and when. Rows are only ever added."""
+
+    entry = models.ForeignKey(HourEntry, on_delete=models.CASCADE, related_name="trail")
+    actor = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    action = models.CharField(max_length=10, choices=ACTIONS)
+    note = models.CharField(max_length=300, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["created_at", "id"]
+
+    def __str__(self):
+        return f"{self.entry_id} · {self.action} · {self.created_at:%Y-%m-%d %H:%M}"

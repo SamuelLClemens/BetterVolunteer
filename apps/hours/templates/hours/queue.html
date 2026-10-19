@@ -1,0 +1,40 @@
+{# The verification queue: hours waiting for this nonprofit (overdue first), then the latest decisions and who made them. #}
+{% extends "core/base.html" %}
+{% load i18n static hours %}
+{% block title %}{% translate "Verify hours" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'hours/hours.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-nonprofits" aria-labelledby="page-title">
+  <p class="eyebrow">{{ org.name }}</p>
+  <h1 id="page-title">{% translate "Verify hours" %}</h1>
+  <p class="lead">{% translate "Confirm the hours people gave your organization. Verified hours count toward their totals and levels, and each one names the person who verified it." %}</p>
+</section>
+{% if not org.is_approved %}<p class="hours-notice" role="status">{% translate "You can verify hours once your organization is approved." %}</p>{% endif %}
+{% if not can_decide %}<p class="hours-notice" role="status">{% translate "Only owners, admins and coordinators can verify hours." %}</p>{% endif %}
+
+{% if overdue %}<section class="section" aria-labelledby="overdue-title">
+  <h2 id="overdue-title">{% translate "Overdue" %} <span class="badge">{{ overdue|length }}</span></h2>
+  <p class="help section-note">{% translate "These have waited more than a week. Please decide them first." %}</p>
+  <ul class="cards">{% for entry in overdue %}{% include "hours/_queue_entry.html" with overdue_list=True %}{% endfor %}</ul>
+</section>{% endif %}
+
+<section class="section" aria-labelledby="waiting-title">
+  <h2 id="waiting-title">{% translate "Waiting" %} <span class="badge">{{ waiting|length }}</span></h2>
+  {% if waiting %}<ul class="cards">{% for entry in waiting %}{% include "hours/_queue_entry.html" %}{% endfor %}</ul>
+  {% elif not overdue %}<div class="empty" role="status">
+    {% include "core/_icon.html" with name="check" %}
+    <h2>{% translate "Nothing is waiting" %}</h2>
+    <p>{% translate "When volunteers log hours with you, they appear here for you to verify. People can log hours for any volunteer day they joined." %}</p>
+    <a href="{% url 'events:manage' org=org.slug %}">{% translate "Volunteer days" %}</a>
+  </div>{% endif %}
+</section>
+
+{% if decided %}<section class="section" aria-labelledby="decided-title">
+  <h2 id="decided-title">{% translate "Recently decided" %}</h2>
+  <ul class="cards">{% for entry in decided %}<li class="card entry status-{{ entry.status }}">
+    <h3><a href="{% url 'hours:review' org=org.slug pk=entry.pk %}">{{ entry.user.display_name|default:_("Volunteer") }}</a></h3>
+    <p>{{ entry.worked_on|day }} · {{ entry.minutes|duration }}</p>
+    <p class="entry-state">{{ entry.get_status_display }} · {% blocktranslate trimmed with name=entry.decided_by.display_name|default:_("A team member") date=entry.decided_at|day %}by {{ name }} on {{ date }}{% endblocktranslate %}</p>
+  </li>{% endfor %}</ul>
+</section>{% endif %}
+{% endblock %}

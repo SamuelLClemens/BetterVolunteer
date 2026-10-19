@@ -1,6 +1,6 @@
 {# Organization dashboard: its approval status, one next step, and cards that fill in as volunteer days, hours and rewards arrive. #}
 {% extends "core/base.html" %}
-{% load i18n static %}
+{% load i18n static hours %}
 {% block title %}{% translate "Dashboard" %} · {{ org.name }} · {{ block.super }}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}">{% endblock %}
 {% block content %}
@@ -23,8 +23,13 @@
       {% for event in soon %}<p><a href="{% url 'events:edit' org=org.slug pk=event.pk %}">{{ event.title }}</a> · {% include "events/_when.html" %}</p>
       {% empty %}<p>{% translate "No volunteer day starts in the next 24 hours. When one is on, its live check-in board opens here." %}</p>{% endfor %}
       <p><a href="{% url 'events:manage' org=org.slug %}">{% translate "Volunteer days" %}</a></p></li>
-    <li class="card"><h3>{% translate "Waiting for verification" %}</h3><p>{% translate "No hours are waiting. Volunteers' hours appear here for you to confirm." %}</p></li>
-    <li class="card"><h3>{% translate "Totals" %}</h3><p>{% translate "Verified hours and volunteers add up here after your first volunteer day." %}</p></li>
+    <li class="card"><h3>{% translate "Waiting for verification" %}</h3>
+      {% if hours.waiting %}<p>{% blocktranslate trimmed count count=hours.waiting %}{{ count }} entry is waiting.{% plural %}{{ count }} entries are waiting.{% endblocktranslate %}{% if hours.overdue %} {% blocktranslate trimmed count count=hours.overdue %}{{ count }} is overdue.{% plural %}{{ count }} are overdue.{% endblocktranslate %}{% endif %}</p>
+      {% else %}<p>{% translate "No hours are waiting. Volunteers' hours appear here for you to confirm." %}</p>{% endif %}
+      <p><a href="{% url 'hours:queue' org=org.slug %}">{% translate "Verify hours" %}</a></p></li>
+    <li class="card"><h3>{% translate "Totals" %}</h3>
+      {% if hours.verified %}<p>{% blocktranslate trimmed count count=hours.volunteers with time=hours.verified|duration %}{{ time }} verified from {{ count }} volunteer.{% plural %}{{ time }} verified from {{ count }} volunteers.{% endblocktranslate %}</p>
+      {% else %}<p>{% translate "Verified hours and volunteers add up here after your first volunteer day." %}</p>{% endif %}</li>
     {% else %}
     <li class="card"><h3>{% translate "Rewards" %}</h3><p>{% translate "You have not offered a reward yet. Rewards for volunteers are coming soon." %}</p></li>
     <li class="card"><h3>{% translate "Redemptions" %}</h3><p>{% translate "When volunteers use your rewards, the count appears here." %}</p></li>

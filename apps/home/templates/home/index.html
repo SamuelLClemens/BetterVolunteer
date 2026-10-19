@@ -1,6 +1,6 @@
 {# Member home: greeting, one primary action (find a volunteer day), team invitations and the cards that fill in as hours, check-in and levels arrive. #}
 {% extends "core/base.html" %}
-{% load i18n %}
+{% load i18n hours %}
 {% block title %}{% translate "Home" %} · {{ block.super }}{% endblock %}
 {% block content %}
 <section class="page-head for-volunteers" aria-labelledby="page-title">
@@ -33,7 +33,9 @@
     <li class="card"><h3>{% translate "Next" %}</h3>
       {% if next_day %}<p><a href="{{ next_day.get_absolute_url }}">{{ next_day.title }}</a></p><p>{% include "events/_when.html" with event=next_day %}</p>
       {% else %}<p>{% translate "You have not joined a volunteer day yet." %}</p>{% endif %}</li>
-    <li class="card"><h3>{% translate "Hours and level" %}</h3><p>{% translate "Your verified hours add up here, and the first one starts your climb through 30 levels." %}</p></li>
+    <li class="card"><h3>{% translate "Hours and level" %}</h3>
+      {% if hours.verified %}<p>{% blocktranslate trimmed with time=hours.verified|duration %}{{ time }} verified{% endblocktranslate %}</p>{% else %}<p>{% translate "Your verified hours add up here, and the first one starts your climb through 30 levels." %}</p>{% endif %}
+      <p><a href="{% url 'hours:mine' %}">{% translate "My hours" %}</a></p></li>
   </ul>
 </section>
 {% endblock %}

@@ -42,7 +42,7 @@ def test_members_today_get_home_and_explore_and_an_account_menu(django_user_mode
     member = django_user_model(email="member@example.com")
     bar, top, context = nav("/en/home/", user=member)
     assert bar == ["Home", "Explore", "Calendar"]
-    assert [item["label"] for item in context["account_menu"]] == ["Settings"]
+    assert [item["label"] for item in context["account_menu"]] == ["Hours", "Settings"]  # C6
 
 
 @pytest.mark.urls(FUTURE)
