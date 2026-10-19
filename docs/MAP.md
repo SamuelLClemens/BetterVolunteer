@@ -185,8 +185,8 @@ Open only the files a task needs.
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
 
 ## docs
-- `docs/GO-LIVE.md` (223) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
-- `docs/HANDOFF.md` (30) Handoff — 2026-10-19
+- `docs/GO-LIVE.md` (222) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
+- `docs/HANDOFF.md` (31) Handoff — 2026-10-19
 - `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (99) Better Volunteer — plan
 - `docs/SITEMAP.md` (81) Site map and navigation

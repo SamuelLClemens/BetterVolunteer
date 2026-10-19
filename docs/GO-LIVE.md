@@ -165,17 +165,16 @@ Done when: the smoke test passes on the .org address and the padlock shows.
 **6.1 www.bettervolunteer.org to the main address [You].**
 1. Cloudflare, **DNS**, **Add record**: Type `AAAA`, Name `www`, Content `100::`, Proxy status **Proxied** (orange cloud). This is a signpost that never reaches a server; Cloudflare answers with the redirect. Cloudflare must proxy the record for the rule to run.
 2. **Rules**, **Redirect Rules**, **Create rule** (the template named like "Redirect from WWW to root" gives the same values). When the request URL matches the wildcard `https://www.*`, redirect to the URL `https://${1}`, status **301**, **Preserve query string** on. Deploy the rule.
-3. Test: `curl -sI https://www.bettervolunteer.org/ | head -5` should show `301` and a `location` header with the .org address.
+3. Cloudflare may warn that `www` is not proxied while you deploy; the record is proxied, so choose **Ignore and deploy rule anyway**.
+4. **SSL/TLS**, **Edge Certificates**, switch **Always Use HTTPS** on. It affects only proxied names such as `www`; without it `http://www...` returns error 522 because the rule matches `https` only.
+5. Test: `curl -sI https://www.bettervolunteer.org/ | head -5` should show `301` and a `location` header with the .org address. Done 2026-10-19: http and https both reach the .org with path and query kept.
 
-**6.2 bettervolunteer.com to the .org [You and Claude, last].** This step touches live email and the live Canva page, so it comes only after phases 1 to 5 work. Decided 2026-10-19: nobody knows whether the .com addresses are used, so they are treated as used. Namecheap's own forwarding works only while Namecheap holds the DNS, so the forwarding moves to **Cloudflare Email Routing** (free).
-1. Namecheap, **Domain List**, **Manage** for bettervolunteer.com. Take a screenshot of **Advanced DNS** and of the **Redirect Email** (forwarding) list. Keep both to yourself. Tell Claude only how many forwarding addresses exist and the part before the `@`; the destination addresses are personal.
-2. The Cloudflare zone for bettervolunteer.com already exists (added by mistake on 2026-10-17, still pending, with 2 A, 7 MX and the SPF TXT). Confirm the email records match the table below.
-3. Switch the nameservers at Namecheap as in 4.2, on the **.com** row. Wait for **Active**.
-4. Straight away: Cloudflare, bettervolunteer.com, **Email**, **Email Routing**, **Get started**. Accept when it offers to replace the Namecheap MX and SPF records with its own. Add each forwarding address with its destination, and click the link in the confirmation email Cloudflare sends to each destination.
-5. Send a test email to one address from another account and confirm it arrives.
-6. Only then: replace the two web records with proxied placeholders (`A @ 192.0.2.1` and `AAAA www 100::`, both **Proxied**), and add one **Redirect Rule**: hostname is `bettervolunteer.com` or `www.bettervolunteer.com`, dynamic redirect to `concat("https://bettervolunteer.org", http.request.uri.path)`, status **301**, **Preserve query string** on. The Canva page stops showing here. [Claude] tests it with `curl -sI`.
-
-Between steps 3 and 4 email can bounce for a few minutes; sending servers retry for several days, so most mail still arrives. Undo: Namecheap, **Nameservers**, **Namecheap BasicDNS**, then compare **Redirect Email** with the screenshot from step 1 and re-add anything missing.
+**6.2 bettervolunteer.com to the .org [You and Claude, last].** The .com forwards email through Namecheap's `eforward` servers (at least one alias existed on 2026-10-19), so email must keep flowing. Cloudflare already held an exact copy of the 7 MX records and the SPF TXT (checked with `dig` against `adam.ns.cloudflare.com` and `dns1.registrar-servers.com`: all MATCH; no other common names exist; DNSSEC off).
+1. [You] Namecheap, **Domain List**, **Manage** for bettervolunteer.com, **Nameservers**, **Custom DNS**: `adam.ns.cloudflare.com` and `jillian.ns.cloudflare.com` (the same pair as the .org). Green check. Done 2026-10-19; the registry and public resolvers showed the change within minutes and the mail records answered unchanged.
+2. [You] Send a test message from another account to one forwarding alias (Namecheap, **Domain** tab, **Redirect Email** lists them) and confirm it arrives at its destination. If it fails, senders retry for days: re-add the records or set up Cloudflare Email Routing (zone **Email**) and repeat the test. Undo: Namecheap, **Nameservers**, **Namecheap BasicDNS**.
+3. [You] Cloudflare, bettervolunteer.com, **Rules**, **Redirect Rules**, **Create rule** (same form as 6.1): name `com to org`, wildcard pattern, request URL `https://*bettervolunteer.com/*`, target URL `https://bettervolunteer.org/${2}`, status 301, preserve query string on; deploy (ignore the proxy warning). Both web records (`@` and `www`, A to the old address) stay **Proxied**; the rule answers before any request reaches the old address.
+4. [You] **SSL/TLS**, **Edge Certificates**, **Always Use HTTPS** on.
+5. [Claude] Tests: `curl -sI https://bettervolunteer.com/` and `https://www.bettervolunteer.com/` show `301` to the .org; `dig +short MX bettervolunteer.com` still lists the 7 eforward servers.
 
 Records found on bettervolunteer.com on 2026-10-14 (public information):
 | Type | Name | Value |
