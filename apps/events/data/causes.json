@@ -1,0 +1,19 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_note": "The causes a volunteer day can serve. Add, rename or remove an entry, then run: uv run python scripts/i18n.py extract events. A slug is saved on every day that uses it, so never reuse one for a different cause. This file sits inside apps/events because the Dockerfile ships only apps/, config/ and static/.",
+  "causes": [
+    {"slug": "food", "label": "Food and hunger"},
+    {"slug": "housing", "label": "Housing and homelessness"},
+    {"slug": "education", "label": "Education and mentoring"},
+    {"slug": "children", "label": "Children and youth"},
+    {"slug": "older-adults", "label": "Older adults"},
+    {"slug": "health", "label": "Health and wellbeing"},
+    {"slug": "disability", "label": "Disability inclusion"},
+    {"slug": "newcomers", "label": "Newcomers and refugees"},
+    {"slug": "environment", "label": "Environment"},
+    {"slug": "animals", "label": "Animals"},
+    {"slug": "emergency", "label": "Emergency and disaster relief"},
+    {"slug": "community", "label": "Community and neighbourhood"},
+    {"slug": "arts", "label": "Arts and culture"}
+  ]
+}

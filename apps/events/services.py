@@ -1,0 +1,228 @@
+"""Volunteer day rules: who may post, edit or cancel a day, who may join or leave, and what each page may list."""
+
+from datetime import UTC, datetime, timedelta
+
+from django.db import transaction
+from django.db.models import Count
+from django.utils import timezone
+from django.utils.translation import gettext as _
+
+from apps.accounts import services as accounts
+from apps.orgs import services as orgs
+from apps.orgs.services import RuleError
+
+from .models import Event, EventCause, SignUp
+
+RUNNERS = (
+    "owner",
+    "admin",
+    "coordinator",
+)  # staff see their organization's days but do not change them
+MAX_UPCOMING_PER_ORG = 100  # a brake on spam: open days one organization may have at once
+MAX_UPCOMING_SIGNUPS = 30  # and on a person's open sign-ups
+
+
+# --- Who may see what ---------------------------------------------------------------------------
+
+
+def runs_days(org):
+    """Only nonprofits post volunteer days; businesses sponsor them later (D5)."""
+    return org.kind == "nonprofit"
+
+
+def may_run_days(role):
+    return role in RUNNERS
+
+
+def listed():
+    """Days anyone may see: published or cancelled, from approved organizations."""
+    return (
+        Event.objects.filter(org__status="approved")
+        .select_related("org")
+        .prefetch_related("causes")
+        .annotate(taken=Count("signups"))
+        .order_by("starts_at", "id")  # a Count() query ignores Meta.ordering
+    )
+
+
+def upcoming(days=None):
+    """Days that have not ended, soonest first."""
+    return (listed() if days is None else days).filter(ends_at__gt=timezone.now())
+
+
+def find(user, pk):
+    """The day if this person may see it (everyone for a listed one; the team for its own), else None."""
+    event = (
+        Event.objects.filter(pk=pk)
+        .select_related("org")
+        .prefetch_related("causes")
+        .annotate(taken=Count("signups"))
+        .first()
+    )
+    if event is None or (not event.org.is_approved and orgs.role_of(user, event.org) is None):
+        return None
+    return event
+
+
+def for_org(org, soon=False):
+    """An organization's own days, with sign-up counts; `soon`: in progress or starting within a day."""
+    days = org.events.prefetch_related("causes").annotate(taken=Count("signups"))
+    days = days.order_by("starts_at", "id")
+    if soon:
+        now = timezone.now()
+        days = days.filter(ends_at__gt=now, starts_at__lt=now + timedelta(days=1))
+        return days.exclude(status="cancelled")
+    return days
+
+
+def public_for_org(org):
+    """Open upcoming days to show on the organization's public page."""
+    return upcoming(listed().filter(org=org)).filter(status="published")
+
+
+def signed_up(user, event):
+    return user.is_authenticated and SignUp.objects.filter(user=user, event=event).exists()
+
+
+def _joined(user):
+    return SignUp.objects.filter(user=user).values("event_id")
+
+
+def mine(user):
+    """The days this person joined that have not ended, soonest first."""
+    return upcoming(listed().filter(pk__in=_joined(user)))
+
+
+def next_for(user):
+    """The next open day this person joined, for member home."""
+    return mine(user).filter(status="published").first()
+
+
+# --- Posting and changing days ------------------------------------------------------------------
+
+
+def _check_runner(actor, event=None):
+    """The person's membership must belong to the day's organization and have a role that runs days."""
+    if not runs_days(actor.org) or not may_run_days(actor.role):
+        raise RuleError(_("Your role cannot change volunteer days."))
+    if event is not None and event.org_id != actor.org_id:
+        raise RuleError(_("This volunteer day belongs to another organization."))
+
+
+def _set_causes(event, causes):
+    event.causes.exclude(cause__in=causes).delete()
+    for cause in causes:
+        EventCause.objects.get_or_create(event=event, cause=cause)
+
+
+@transaction.atomic
+def create(actor, data, causes):
+    """Post a volunteer day for the actor's (approved) organization."""
+    _check_runner(actor)
+    if not actor.org.is_approved:
+        raise RuleError(_("You can post volunteer days once your organization is approved."))
+    open_days = actor.org.events.filter(ends_at__gt=timezone.now()).count()
+    if open_days >= MAX_UPCOMING_PER_ORG:
+        raise RuleError(
+            _("You already have %(count)d upcoming days. Cancel one or wait for it to pass.")
+            % {"count": MAX_UPCOMING_PER_ORG}
+        )
+    event = Event.objects.create(org=actor.org, created_by=actor.user, **data)
+    _set_causes(event, causes)
+    return event
+
+
+@transaction.atomic
+def update(actor, event, data, causes):
+    """Change a day that has not ended; places cannot drop below the people already signed up."""
+    _check_runner(actor, event)
+    if event.has_ended:
+        raise RuleError(_("A volunteer day that has ended cannot be changed."))
+    capacity = data.get("capacity")
+    if capacity is not None and capacity < event.signups.count():
+        raise RuleError(_("Places cannot be fewer than the people already signed up."))
+    for name, value in data.items():
+        setattr(event, name, value)
+    event.save()
+    _set_causes(event, causes)
+    return event
+
+
+def cancel(actor, event):
+    """Cancel a day; the page stays up so people who joined can see why their plan changed."""
+    _check_runner(actor, event)
+    if event.has_ended:
+        raise RuleError(_("A volunteer day that has ended cannot be cancelled."))
+    event.status = "cancelled"
+    event.save(update_fields=["status", "updated_at"])
+
+
+def roster(event):
+    """Who signed up, in order (the organization's team sees names; other volunteers see only the count)."""
+    return event.signups.select_related("user")
+
+
+# --- Joining and leaving -------------------------------------------------------------------------
+
+
+@transaction.atomic
+def join(user, event):
+    """Sign this person up. Joining twice changes nothing; a full, cancelled or finished day refuses."""
+    event = Event.objects.select_for_update(of=("self",)).select_related("org").get(pk=event.pk)
+    if not event.org.is_approved:
+        raise RuleError(_("This volunteer day is not open."))
+    if SignUp.objects.filter(user=user, event=event).exists():
+        return
+    if event.is_cancelled or event.has_ended:
+        raise RuleError(_("This volunteer day is no longer open."))
+    if event.is_full:
+        raise RuleError(_("This volunteer day is full."))
+    open_signups = SignUp.objects.filter(user=user, event__ends_at__gt=timezone.now()).count()
+    if open_signups >= MAX_UPCOMING_SIGNUPS:
+        raise RuleError(
+            _("You have joined %(count)d upcoming days already. Leave one before joining another.")
+            % {"count": MAX_UPCOMING_SIGNUPS}
+        )
+    SignUp.objects.create(user=user, event=event)
+
+
+def leave(user, event):
+    """Take this person off a day that has not started; a past sign-up is the record of the day."""
+    if event.starts_at <= timezone.now():
+        raise RuleError(_("You can only leave a day that has not started."))
+    SignUp.objects.filter(user=user, event=event).delete()
+
+
+# --- The calendar --------------------------------------------------------------------------------
+
+
+def month_days(user, year, month, only_mine=False):
+    """(local date, [days]) for each date in the month that has a day, by the venue's clock."""
+    start = datetime(year, month, 1, tzinfo=UTC) - timedelta(days=1)
+    end = start + timedelta(days=33)
+    days = listed().filter(starts_at__gte=start, starts_at__lt=end)
+    if only_mine and user.is_authenticated:
+        days = days.filter(pk__in=_joined(user))
+    grouped = {}
+    for event in days:
+        local = event.local_start.date()
+        if (local.year, local.month) == (year, month):
+            grouped.setdefault(local, []).append(event)
+    return sorted(grouped.items())
+
+
+# --- Accounts ------------------------------------------------------------------------------------
+
+
+@accounts.exporter("volunteer_days")
+def export(user):
+    """Part of "Download my data": the days this person joined."""
+    return [
+        {
+            "title": signup.event.title,
+            "organization": signup.event.org.name,
+            "starts_at": signup.event.starts_at.isoformat(),
+            "joined": signup.created_at.isoformat(),
+        }
+        for signup in user.signups.select_related("event__org")
+    ]

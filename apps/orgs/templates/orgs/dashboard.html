@@ -19,7 +19,10 @@
   <h2 id="today-title">{% translate "At a glance" %}</h2>
   <ul class="cards">
     {% if org.kind == "nonprofit" %}
-    <li class="card"><h3>{% translate "Today" %}</h3><p>{% translate "No volunteer day is happening today. When you post one, its live check-in board opens here." %}</p></li>
+    <li class="card"><h3>{% translate "Coming up" %}</h3>
+      {% for event in soon %}<p><a href="{% url 'events:edit' org=org.slug pk=event.pk %}">{{ event.title }}</a> · {% include "events/_when.html" %}</p>
+      {% empty %}<p>{% translate "No volunteer day starts in the next 24 hours. When one is on, its live check-in board opens here." %}</p>{% endfor %}
+      <p><a href="{% url 'events:manage' org=org.slug %}">{% translate "Volunteer days" %}</a></p></li>
     <li class="card"><h3>{% translate "Waiting for verification" %}</h3><p>{% translate "No hours are waiting. Volunteers' hours appear here for you to confirm." %}</p></li>
     <li class="card"><h3>{% translate "Totals" %}</h3><p>{% translate "Verified hours and volunteers add up here after your first volunteer day." %}</p></li>
     {% else %}

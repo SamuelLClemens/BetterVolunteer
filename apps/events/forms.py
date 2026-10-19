@@ -1,0 +1,148 @@
+"""The volunteer day form: what, when (in the venue's time zone), where (a pasted pin) and how many places."""
+
+import re
+from datetime import timedelta
+from decimal import Decimal
+
+from django import forms
+from django.utils import timezone
+from django.utils.timezone import make_aware
+from django.utils.translation import gettext_lazy as _
+
+from . import causes
+from .models import DEFAULT_RADIUS, DEFAULT_TIMEZONE, MAX_RADIUS, MIN_RADIUS, Event
+
+PIN = re.compile(r"^\s*(-?\d{1,3}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*$")
+LOCAL = "%Y-%m-%dT%H:%M"  # what a datetime-local input sends and shows
+MAX_HOURS = 24
+
+
+def parse_pin(text):
+    """(latitude, longitude) from "32.0853, 34.7818" (as copied from a maps app), or None."""
+    match = PIN.match(text or "")
+    if not match:
+        return None
+    lat, lng = (Decimal(part).quantize(Decimal("0.000001")) for part in match.groups())
+    return (lat, lng) if abs(lat) <= 90 and abs(lng) <= 180 else None
+
+
+class DayForm(forms.ModelForm):
+    causes = forms.MultipleChoiceField(
+        label=_("Causes"),
+        choices=[],
+        required=False,
+        widget=forms.CheckboxSelectMultiple,
+        help_text=_("Optional. Pick what this day helps with."),
+    )
+    pin = forms.CharField(
+        label=_("Venue pin (latitude, longitude)"),
+        help_text=_(
+            "In a maps app, press and hold the venue, then copy the two numbers. Or stand at the venue and tap Use my location."
+        ),
+        widget=forms.TextInput(
+            attrs={"dir": "ltr", "autocomplete": "off"}
+        ),  # numbers read left to right in every language
+    )
+    radius_m = forms.IntegerField(
+        label=_("Check-in distance (metres)"),
+        min_value=MIN_RADIUS,
+        max_value=MAX_RADIUS,
+        initial=DEFAULT_RADIUS,
+        help_text=_("How close volunteers must be to the pin to check in."),
+    )
+    capacity = forms.IntegerField(
+        label=_("Places"),
+        min_value=1,
+        required=False,
+        help_text=_("Optional. Leave empty for no limit."),
+    )
+
+    class Meta:
+        model = Event
+        fields = [
+            "title",
+            "description",
+            "causes",
+            "timezone",
+            "starts_at",
+            "ends_at",
+            "venue_name",
+            "address",
+            "city",
+            "country",
+            "pin",
+            "radius_m",
+            "capacity",
+        ]
+        labels = {
+            "title": _("Title"),
+            "description": _("What volunteers will do"),
+            "timezone": _("Time zone of the venue"),
+            "starts_at": _("Starts"),
+            "ends_at": _("Ends"),
+            "venue_name": _("Venue name"),
+            "address": _("Street address"),
+            "city": _("City"),
+            "country": _("Country"),
+        }
+        widgets = {
+            "title": forms.TextInput(
+                attrs={"dir": "auto"}
+            ),  # the text a person types sets its own direction
+            "venue_name": forms.TextInput(attrs={"dir": "auto"}),
+            "address": forms.TextInput(attrs={"dir": "auto"}),
+            "city": forms.TextInput(attrs={"dir": "auto"}),
+            "description": forms.Textarea(attrs={"rows": 6, "dir": "auto"}),
+            "starts_at": forms.DateTimeInput(attrs={"type": "datetime-local"}, format=LOCAL),
+            "ends_at": forms.DateTimeInput(attrs={"type": "datetime-local"}, format=LOCAL),
+        }
+
+    def __init__(self, *args, org, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["causes"].choices = causes.choices()
+        event = self.instance
+        if event.pk:
+            self.initial["starts_at"] = event.local_start.replace(tzinfo=None)
+            self.initial["ends_at"] = event.local_end.replace(tzinfo=None)
+            self.initial["pin"] = f"{event.latitude:.6f}, {event.longitude:.6f}"
+            self.initial["causes"] = event.cause_slugs
+        else:
+            self.initial.setdefault("timezone", DEFAULT_TIMEZONE.get(org.country, "UTC"))
+            self.initial.setdefault("country", org.country)
+            self.initial.setdefault("city", org.city)
+
+    def clean_pin(self):
+        pin = parse_pin(self.cleaned_data["pin"])
+        if pin is None:
+            raise forms.ValidationError(
+                _("Enter two numbers like 32.0853, 34.7818 (latitude, then longitude).")
+            )
+        return pin
+
+    def clean(self):
+        data = super().clean()
+        zone, starts, ends = data.get("timezone"), data.get("starts_at"), data.get("ends_at")
+        if not (zone and starts and ends):
+            return data
+        # The inputs carry no zone: read them on the venue's clock, whatever the server's own is.
+        tz = Event(timezone=zone).tz
+        starts = make_aware(starts.replace(tzinfo=None), tz)
+        ends = make_aware(ends.replace(tzinfo=None), tz)
+        if ends <= starts:
+            self.add_error("ends_at", _("The day must end after it starts."))
+        elif ends - starts > timedelta(hours=MAX_HOURS):
+            self.add_error("ends_at", _("A volunteer day lasts at most 24 hours."))
+        elif ends <= timezone.now():
+            self.add_error("ends_at", _("The day must end in the future."))
+        elif not self.instance.pk and starts <= timezone.now():
+            self.add_error("starts_at", _("The day must start in the future."))
+        data["starts_at"], data["ends_at"] = starts, ends
+        return data
+
+    def day_data(self):
+        """The cleaned fields of the day itself (the causes go to the service separately)."""
+        data = {name: self.cleaned_data[name] for name in self.Meta.fields}
+        for name in ("causes", "pin"):
+            del data[name]
+        data["latitude"], data["longitude"] = self.cleaned_data["pin"]
+        return data

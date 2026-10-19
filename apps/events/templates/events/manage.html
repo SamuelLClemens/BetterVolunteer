@@ -1,0 +1,31 @@
+{# The organization's volunteer days: upcoming and past with sign-up counts, and one primary action: post a day. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Volunteer days" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-nonprofits" aria-labelledby="page-title">
+  <p class="eyebrow">{{ org.name }}</p>
+  <h1 id="page-title">{% translate "Volunteer days" %}</h1>
+  <p class="lead">{% translate "Post a day, see who signed up, and cancel it if plans change." %}</p>
+  {% if can_run and org.is_approved %}<div class="actions"><a class="btn btn-primary" href="{% url 'events:new' org=org.slug %}">{% translate "Post a volunteer day" %}</a></div>{% endif %}
+</section>
+{% if not org.is_approved %}<p class="day-notice" role="status">{% translate "You can post volunteer days once your organization is approved." %}</p>{% endif %}
+{% if not can_run %}<p class="day-notice" role="status">{% translate "Only owners, admins and coordinators can post or change volunteer days." %}</p>{% endif %}
+
+<section class="section" aria-labelledby="upcoming-title">
+  <h2 id="upcoming-title">{% translate "Upcoming" %}</h2>
+  {% if upcoming %}<ul class="days">{% for event in upcoming %}{% include "events/_manage_day.html" %}{% endfor %}</ul>
+  {% else %}<div class="empty" role="status">
+    {% include "core/_icon.html" with name="calendar" %}
+    <h2>{% translate "No upcoming volunteer days" %}</h2>
+    <p>{% translate "When you post a day, volunteers can find it, join it and add it to their calendar." %}</p>
+    {% if can_run and org.is_approved %}<a href="{% url 'events:new' org=org.slug %}">{% translate "Post your first volunteer day" %}</a>{% endif %}
+  </div>{% endif %}
+</section>
+
+{% if past %}<section class="section" aria-labelledby="past-title">
+  <h2 id="past-title">{% translate "Past" %}</h2>
+  <ul class="days">{% for event in past %}{% include "events/_manage_day.html" %}{% endfor %}</ul>
+</section>{% endif %}
+{% endblock %}

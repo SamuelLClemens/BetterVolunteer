@@ -25,8 +25,8 @@ def nav(path, user=None, org=None):
 
 def test_visitors_see_only_the_pages_that_exist_today():
     bar, top, _context = nav("/en/")
-    assert bar == ["Home", "Explore", "Log in"]
-    assert top == ["Explore", "For nonprofits", "For businesses", "Log in"]
+    assert bar == ["Home", "Explore", "Calendar", "Log in"]  # the calendar is built in C4
+    assert top == ["Explore", "Calendar", "For nonprofits", "For businesses", "Log in"]
 
 
 @pytest.mark.urls(BARE)
@@ -41,7 +41,7 @@ def test_the_bar_is_hidden_until_it_has_two_items():
 def test_members_today_get_home_and_explore_and_an_account_menu(django_user_model):
     member = django_user_model(email="member@example.com")
     bar, top, context = nav("/en/home/", user=member)
-    assert bar == ["Home", "Explore"]
+    assert bar == ["Home", "Explore", "Calendar"]
     assert [item["label"] for item in context["account_menu"]] == ["Settings"]
 
 

@@ -1,20 +1,27 @@
-{# Volunteer opportunities near you: the volunteer door's destination, open without an account (search, map and filters arrive in slice C5). #}
+{# Volunteer opportunities near you: open volunteer days, soonest first, open without an account (search, map and filters arrive in slice C5). #}
 {% extends "core/base.html" %}
-{% load i18n %}
+{% load i18n static %}
 {% block title %}{% translate "Volunteer opportunities near you" %} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}">{% endblock %}
 {% block content %}
 <section class="page-head for-volunteers" aria-labelledby="page-title">
   <h1 id="page-title">{% translate "Volunteer opportunities near you" %}</h1>
   <p class="lead">{% translate "Join a volunteer day, check in when you arrive, and every verified hour counts toward your level and rewards. No account is needed to look around." %}</p>
+  <div class="actions"><a class="btn btn-ghost" href="{% url 'events:calendar' %}">{% translate "See the calendar" %}</a></div>
 </section>
 
 <section class="section" aria-labelledby="results-title">
+  {% if days %}
+  <h2 id="results-title">{% translate "Coming up" %}</h2>
+  <ul class="days">{% for event in days %}{% include "events/_day.html" %}{% endfor %}</ul>
+  {% else %}
   <div class="empty" role="status">
     {% include "core/_icon.html" with name="compass" %}
     <h2 id="results-title">{% translate "No volunteer opportunities are listed yet" %}</h2>
     <p>{% translate "Nonprofits in Israel and the United States are joining the pilot. Their volunteer days will appear here." %}</p>
     <a href="{% url 'pages:nonprofits' %}">{% translate "Are you a nonprofit? List your volunteer days" %}</a>
   </div>
+  {% endif %}
 </section>
 
 {% include "pages/_how.html" %}

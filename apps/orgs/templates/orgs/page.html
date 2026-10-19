@@ -3,7 +3,7 @@
 {% load i18n static %}
 {% block title %}{{ org.name }} · {{ block.super }}{% endblock %}
 {% block description %}{{ org.summary|default:org.name }}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}"><link rel="stylesheet" href="{% static 'events/events.css' %}">{% endblock %}
 {% block content %}
 <section class="page-head {% if org.kind == 'nonprofit' %}for-nonprofits{% else %}for-businesses{% endif %}" aria-labelledby="page-title">
   <p class="eyebrow">{% if org.kind == "nonprofit" %}{% translate "Nonprofit" %}{% else %}{% translate "Business" %}{% endif %}</p>
@@ -26,7 +26,10 @@
   </dl>
 </section>
 
-<section class="section org-body" aria-labelledby="next-title">
+{% if days %}<section class="section org-body" aria-labelledby="days-title">
+  <h2 id="days-title">{% translate "Upcoming volunteer days" %}</h2>
+  <ul class="days">{% for event in days %}{% include "events/_day.html" %}{% endfor %}</ul>
+</section>{% else %}<section class="section org-body" aria-labelledby="next-title">
   <div class="empty" role="status">
     {% if org.kind == "nonprofit" %}{% include "core/_icon.html" with name="calendar" %}
     <h2 id="next-title">{% translate "No volunteer days are listed yet" %}</h2>
@@ -37,5 +40,5 @@
     {% endif %}
     <a href="{% url 'events:list' %}">{% translate "Find volunteer opportunities near you" %}</a>
   </div>
-</section>
+</section>{% endif %}
 {% endblock %}

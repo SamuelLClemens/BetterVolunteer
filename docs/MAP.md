@@ -79,22 +79,47 @@ Open only the files a task needs.
 - `apps/core/views.py` (9) Core views: the health check used by hosting and uptime monitors.
 
 ## apps/events
-- `apps/events/README.md` (10) events: volunteer days, opportunities near you and the calendar
+- `apps/events/README.md` (16) events: volunteer days, opportunities near you and the calendar (C4)
 - `apps/events/__init__.py` (0)
+- `apps/events/admin.py` (20) Admin for volunteer days: look up a day, who joined, and cancel one that should not run.
 - `apps/events/apps.py` (7) App registration for events: volunteer days, opportunities near you and the calendar (slices A3, C4, C5).
-- `apps/events/templates/events/list.html` (21) Volunteer opportunities near you: the volunteer door's destination, open without an account (search, map and filters arrive in slice C5).
-- `apps/events/tests/test_list.py` (28) Opportunities page tests: open without an account, honest empty state, shared steps and right-to-left layout.
-- `apps/events/urls.py` (8) URLs for volunteer days, mounted under each language prefix (planned paths and names: docs/SITEMAP.md).
-- `apps/events/views.py` (10) Volunteer days: the opportunities page now; detail, calendar and organiser pages arrive in slice C4.
+- `apps/events/causes.py` (30) The causes a volunteer day can serve, read once from data/causes.json (labels are translated when shown).
+- `apps/events/data/causes.json` (19)
+- `apps/events/forms.py` (148) The volunteer day form: what, when (in the venue's time zone), where (a pasted pin) and how many places.
+- `apps/events/geo.py` (17) The geofence: how far a point is from a venue and whether it is inside the radius (used by check-in, C7).
+- `apps/events/ics.py` (52) An iCalendar (.ics) file for one volunteer day, so it can be added to any calendar app (RFC 5545).
+- `apps/events/models.py` (144) Volunteer days (a place, a time window and a geofence), what they serve and who signed up.
+- `apps/events/organizer.py` (100) The organization's volunteer day pages: the list, post a day, edit it with its sign-ups, and cancel it.
+- `apps/events/schema.py` (49) JobPosting structured data (schema.org JSON-LD) for an open volunteer day, so search engines can list it.
+- `apps/events/services.py` (228) Volunteer day rules: who may post, edit or cancel a day, who may join or leave, and what each page may list.
+- `apps/events/static/events/events.css` (201) Volunteer days: day cards and lists, the day page (facts, notices, causes), the calendar and the organizer form (logical properties only).
+- `apps/events/static/events/pin.js` (23) Venue pin: a "Use my location" button fills the pin field; the form works without it, and location is asked for only on the tap.
+- `apps/events/templates/events/_day.html` (12) One volunteer day as a card: title, organization, when, where and its state (cancelled, full or places left).
+- `apps/events/templates/events/_manage_day.html` (7) One of the organization's days as a card: when, the sign-up count and a link to edit it.
+- `apps/events/templates/events/_when.html` (2) A day's date and time on the venue's clock with the zone's abbreviation: the same words in lists, pages and the calendar; the times sit in a bdi so right-to-left pages keep 11:00 before 14:00.
+- `apps/events/templates/events/calendar.html` (36) The calendar: volunteer days grouped by date for one month, with previous and next month and, when signed in, All or Mine.
+- `apps/events/templates/events/detail.html` (48) A volunteer day: when and where, places left, one primary action (join, add to calendar, or log in to join), and JobPosting markup.
+- `apps/events/templates/events/form.html` (43) Post or edit a volunteer day; editing also shows who signed up and the cancel button. Staff see the day without changing it.
+- `apps/events/templates/events/list.html` (28) Volunteer opportunities near you: open volunteer days, soonest first, open without an account (search, map and filters arrive in slice C5).
+- `apps/events/templates/events/manage.html` (31) The organization's volunteer days: upcoming and past with sign-up counts, and one primary action: post a day.
+- `apps/events/tests/__init__.py` (0)
+- `apps/events/tests/conftest.py` (83) Shared fixtures for volunteer day tests: synthetic people at example.com, nonprofits in each state and a day factory.
+- `apps/events/tests/test_ics_geo.py` (57) Calendar file and geofence tests: the .ics download, its escaping and folding, and the distance rules.
+- `apps/events/tests/test_list.py` (30) Opportunities page tests: open without an account, honest empty state, shared steps and right-to-left layout.
+- `apps/events/tests/test_manage.py` (229) Organizer page tests: anonymous, other-organization, staff and team access, posting, editing, cancelling and the roster.
+- `apps/events/tests/test_pages.py` (173) Page tests: the opportunities list, a day's page (visitor, member, team), join and leave, and the calendar.
+- `apps/events/tests/test_services.py` (166) Volunteer day rules tests: who may post, change and cancel, who may join and leave, and what each person may see.
+- `apps/events/urls.py` (19) URLs for volunteer days, mounted under each language prefix (paths and names: docs/SITEMAP.md).
+- `apps/events/views.py` (136) Volunteer days anyone can see: the opportunities list, a day's page with join and leave, its .ics file and the calendar.
 
 ## apps/home
 - `apps/home/README.md` (7) home: the signed-in member's start page
 - `apps/home/__init__.py` (0)
 - `apps/home/apps.py` (7) App registration for home: the signed-in member's start page (Now, Next, hours, level; more arrives with later slices).
-- `apps/home/templates/home/index.html` (37) Member home: greeting, one primary action (find a volunteer day), team invitations and the cards that fill in as hours, check-in and levels arrive.
+- `apps/home/templates/home/index.html` (39) Member home: greeting, one primary action (find a volunteer day), team invitations and the cards that fill in as hours, check-in and levels arrive.
 - `apps/home/tests/test_home.py` (40) Member home tests: a login is needed, the page greets by name and offers one action, and it lays out right to left.
 - `apps/home/urls.py` (8) URLs for the member home, mounted under each language prefix (path and name: docs/SITEMAP.md).
-- `apps/home/views.py` (13) Member home: a signed-in person's start page; Now, Next, hours and level fill in as their slices arrive.
+- `apps/home/views.py` (15) Member home: a signed-in person's start page; Now, Next, hours and level fill in as their slices arrive.
 
 ## apps/orgs
 - `apps/orgs/README.md` (15) orgs: nonprofits and businesses, their teams and admin approval (C2)
@@ -109,21 +134,21 @@ Open only the files a task needs.
 - `apps/orgs/signals.py` (13) Hand a deleted account's organizations to the rest of the team before the account goes.
 - `apps/orgs/static/orgs/orgs.css` (88) Organization pages: status notice, public page body and facts, and the team list (logical properties only).
 - `apps/orgs/team.py` (94) The team page (people, roles, invitations) and the invited person's accept or decline.
-- `apps/orgs/templates/orgs/dashboard.html` (34) Organization dashboard: its approval status, one next step, and cards that fill in as volunteer days, hours and rewards arrive.
+- `apps/orgs/templates/orgs/dashboard.html` (37) Organization dashboard: its approval status, one next step, and cards that fill in as volunteer days, hours and rewards arrive.
 - `apps/orgs/templates/orgs/edit.html` (25) Edit the organization's public page (owners and admins); other roles see the details read-only.
 - `apps/orgs/templates/orgs/new.html` (14) Register a nonprofit or a business: a short form, then it waits for approval; the person becomes its owner.
-- `apps/orgs/templates/orgs/page.html` (41) An organization's public page: name, summary, about, where it is and its website; volunteer days and rewards fill in as their slices arrive.
+- `apps/orgs/templates/orgs/page.html` (44) An organization's public page: name, summary, about, where it is and its website; volunteer days and rewards fill in as their slices arrive.
 - `apps/orgs/templates/orgs/team.html` (62) Team: who runs the organization and with which role; owners and admins invite, change roles and remove people; anyone can leave.
 - `apps/orgs/tests/__init__.py` (0)
 - `apps/orgs/tests/conftest.py` (77) Shared fixtures for organization tests: synthetic people at example.com and organizations in each state.
 - `apps/orgs/tests/test_accounts_link.py` (60) Tests for how organizations meet accounts: where people start, deleting an account, and the data export.
 - `apps/orgs/tests/test_admin.py` (58) Admin tests: only staff reach the review list, and approving records who decided and when.
-- `apps/orgs/tests/test_manage.py` (84) Manage page tests: anonymous, other-organization and team access to the dashboard and page editor, and the navigation context.
+- `apps/orgs/tests/test_manage.py` (85) Manage page tests: anonymous, other-organization and team access to the dashboard and page editor, and the navigation context.
 - `apps/orgs/tests/test_pages.py` (57) Public page tests: an approved organization is visible to everyone, the others only to their own team.
 - `apps/orgs/tests/test_register.py` (66) Registration tests: people without an account join first, a registered organization waits for approval, and the limits hold.
 - `apps/orgs/tests/test_team.py` (190) Team tests: invitations, accepting, roles, removal and leaving, who may do each, and the last owner.
 - `apps/orgs/urls.py` (15) URLs for organizations, mounted under each language prefix (paths and names: docs/SITEMAP.md).
-- `apps/orgs/views.py` (77) Organization pages: register, the public page, the dashboard and the page editor (team pages are in team.py).
+- `apps/orgs/views.py` (89) Organization pages: register, the public page, the dashboard and the page editor (team pages are in team.py).
 
 ## apps/pages
 - `apps/pages/README.md` (13) pages: public pages (landing, nonprofits, businesses; levels, plans, story and team in slice B3)
@@ -151,10 +176,10 @@ Open only the files a task needs.
 
 ## docs
 - `docs/GO-LIVE.md` (222) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
-- `docs/HANDOFF.md` (27) Handoff — 2026-10-19
+- `docs/HANDOFF.md` (28) Handoff — 2026-10-19
 - `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (99) Better Volunteer — plan
-- `docs/SITEMAP.md` (79) Site map and navigation
+- `docs/SITEMAP.md` (81) Site map and navigation
 - `docs/SPRINT.md` (72) Build sprint: the prompt for a build session
 
 ## scripts
@@ -162,7 +187,7 @@ Open only the files a task needs.
 - `scripts/check_i18n.py` (52) Translation guard used by check.py: every feature has a catalogue per language; untranslated strings fail only with --release.
 - `scripts/dev.sh` (7) Local development server: compile translations, apply migrations, then serve on port 8770.
 - `scripts/gcp-bootstrap.sh` (131) One-time Google Cloud setup for Better Volunteer: project, APIs, registry, service accounts, secrets, GitHub OIDC trust, placeholder service and budget alert.
-- `scripts/i18n.py` (176) Translation catalogues per feature: extract English strings, list untranslated ones, apply translations, compile.
+- `scripts/i18n.py` (199) Translation catalogues per feature: extract English strings, list untranslated ones, apply translations, compile.
 - `scripts/map.py` (99) Generate docs/MAP.md: one line per project file (path, lines, purpose) so sessions open only what they need.
 - `scripts/shot.py` (252) Screenshots with headless Chrome over CDP (stdlib only): real layout at phone and desktop widths, saved as PNG files.
 - `scripts/smoke.py` (125) Smoke test for a running site: health check, home pages, translations, static files and security headers.
@@ -171,5 +196,5 @@ Open only the files a task needs.
 ## static
 - `static/css/base.css` (117) Base styles shared by every page: reset, typography, focus, buttons and helpers (logical properties only).
 - `static/css/components.css` (211) Shared page parts: audience tones, page header band, sections, benefit cards, numbered steps, dark closing band, empty state, cross-links.
-- `static/css/forms.css` (233) Forms and sign-in pages: fields, buttons that need a border, errors, the narrow page frame, panels and the passkey list (logical properties only).
+- `static/css/forms.css` (267) Forms and sign-in pages: fields, buttons that need a border, errors, the narrow page frame, panels and the passkey list (logical properties only).
 - `static/css/tokens.css` (76) Design tokens: colour, type, spacing, radius and shadow for light and dark themes (change brand values here).

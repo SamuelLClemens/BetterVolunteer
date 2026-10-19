@@ -24,3 +24,515 @@ msgstr "Las organizaciones sin fines de lucro de Israel y Estados Unidos se est�
 #: apps/events/templates/events/list.html
 msgid "Are you a nonprofit? List your volunteer days"
 msgstr "¿Eres una organización sin fines de lucro? Publica tus jornadas de voluntariado"
+
+#: apps/events/forms.py
+msgid "Causes"
+msgstr ""
+
+#: apps/events/forms.py
+msgid "Optional. Pick what this day helps with."
+msgstr ""
+
+#: apps/events/forms.py
+msgid "Venue pin (latitude, longitude)"
+msgstr ""
+
+#: apps/events/forms.py
+msgid "In a maps app, press and hold the venue, then copy the two numbers. Or stand at the venue and tap Use my location."
+msgstr ""
+
+#: apps/events/forms.py
+msgid "Check-in distance (metres)"
+msgstr ""
+
+#: apps/events/forms.py
+msgid "How close volunteers must be to the pin to check in."
+msgstr ""
+
+#: apps/events/forms.py
+msgid "Places"
+msgstr ""
+
+#: apps/events/forms.py
+msgid "Optional. Leave empty for no limit."
+msgstr ""
+
+#: apps/events/forms.py
+msgid "Title"
+msgstr ""
+
+#: apps/events/forms.py
+msgid "What volunteers will do"
+msgstr ""
+
+#: apps/events/forms.py
+msgid "Time zone of the venue"
+msgstr ""
+
+#: apps/events/forms.py
+msgid "Starts"
+msgstr ""
+
+#: apps/events/forms.py
+msgid "Ends"
+msgstr ""
+
+#: apps/events/forms.py
+msgid "Venue name"
+msgstr ""
+
+#: apps/events/forms.py
+msgid "Street address"
+msgstr ""
+
+#: apps/events/forms.py
+msgid "City"
+msgstr ""
+
+#: apps/events/forms.py
+msgid "Country"
+msgstr ""
+
+#: apps/events/forms.py
+msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
+msgstr ""
+
+#: apps/events/forms.py
+msgid "The day must end after it starts."
+msgstr ""
+
+#: apps/events/forms.py
+msgid "A volunteer day lasts at most 24 hours."
+msgstr ""
+
+#: apps/events/forms.py
+msgid "The day must end in the future."
+msgstr ""
+
+#: apps/events/forms.py
+msgid "The day must start in the future."
+msgstr ""
+
+#: apps/events/models.py
+msgid "Open"
+msgstr ""
+
+#: apps/events/models.py
+msgid "Cancelled"
+msgstr ""
+
+#: apps/events/models.py
+msgid "Israel"
+msgstr ""
+
+#: apps/events/models.py
+msgid "US Eastern"
+msgstr ""
+
+#: apps/events/models.py
+msgid "US Central"
+msgstr ""
+
+#: apps/events/models.py
+msgid "US Mountain"
+msgstr ""
+
+#: apps/events/models.py
+msgid "US Arizona"
+msgstr ""
+
+#: apps/events/models.py
+msgid "US Pacific"
+msgstr ""
+
+#: apps/events/models.py
+msgid "US Alaska"
+msgstr ""
+
+#: apps/events/models.py
+msgid "US Hawaii"
+msgstr ""
+
+#: apps/events/models.py
+msgid "United Kingdom"
+msgstr ""
+
+#: apps/events/models.py
+msgid "Central Europe"
+msgstr ""
+
+#: apps/events/models.py
+msgid "UTC"
+msgstr ""
+
+#: apps/events/organizer.py
+msgid "Your volunteer day is posted."
+msgstr ""
+
+#: apps/events/organizer.py
+msgid "Your volunteer day was saved."
+msgstr ""
+
+#: apps/events/organizer.py
+msgid "The volunteer day is cancelled. People who joined will see that on its page."
+msgstr ""
+
+#: apps/events/services.py
+msgid "Your role cannot change volunteer days."
+msgstr ""
+
+#: apps/events/services.py
+msgid "This volunteer day belongs to another organization."
+msgstr ""
+
+#: apps/events/services.py
+msgid "You can post volunteer days once your organization is approved."
+msgstr ""
+
+#: apps/events/services.py
+msgid "You already have %(count)d upcoming days. Cancel one or wait for it to pass."
+msgstr ""
+
+#: apps/events/services.py
+msgid "A volunteer day that has ended cannot be changed."
+msgstr ""
+
+#: apps/events/services.py
+msgid "Places cannot be fewer than the people already signed up."
+msgstr ""
+
+#: apps/events/services.py
+msgid "A volunteer day that has ended cannot be cancelled."
+msgstr ""
+
+#: apps/events/services.py
+msgid "This volunteer day is not open."
+msgstr ""
+
+#: apps/events/services.py
+msgid "This volunteer day is no longer open."
+msgstr ""
+
+#: apps/events/services.py
+msgid "This volunteer day is full."
+msgstr ""
+
+#: apps/events/services.py
+msgid "You have joined %(count)d upcoming days already. Leave one before joining another."
+msgstr ""
+
+#: apps/events/services.py
+msgid "You can only leave a day that has not started."
+msgstr ""
+
+#: apps/events/templates/events/_day.html
+msgid "Ended"
+msgstr ""
+
+#: apps/events/templates/events/_day.html
+msgid "Full"
+msgstr ""
+
+#: apps/events/templates/events/_day.html
+msgid "%(count)s place left{% plural %}%(count)s places left"
+msgstr ""
+
+#: apps/events/templates/events/_manage_day.html
+msgid "%(count)s person signed up{% plural %}%(count)s people signed up"
+msgstr ""
+
+#: apps/events/templates/events/_manage_day.html
+msgid "%(taken)s of %(total)s places taken"
+msgstr ""
+
+#: apps/events/templates/events/calendar.html
+msgid "Calendar"
+msgstr ""
+
+#: apps/events/templates/events/calendar.html
+msgid "Volunteer days by date. Open one to join or add it to your calendar."
+msgstr ""
+
+#: apps/events/templates/events/calendar.html
+msgid "Month"
+msgstr ""
+
+#: apps/events/templates/events/calendar.html
+msgid "Previous month"
+msgstr ""
+
+#: apps/events/templates/events/calendar.html
+msgid "Next month"
+msgstr ""
+
+#: apps/events/templates/events/calendar.html
+msgid "All days"
+msgstr ""
+
+#: apps/events/templates/events/calendar.html
+msgid "Mine"
+msgstr ""
+
+#: apps/events/templates/events/calendar.html
+msgid "You have no volunteer days this month"
+msgstr ""
+
+#: apps/events/templates/events/calendar.html
+msgid "No volunteer days are listed this month"
+msgstr ""
+
+#: apps/events/templates/events/calendar.html
+msgid "Look at the next month, or find a day you can join."
+msgstr ""
+
+#: apps/events/templates/events/calendar.html
+msgid "Find volunteer opportunities near you"
+msgstr ""
+
+#: apps/events/templates/events/detail.html
+msgid "This volunteer day was cancelled."
+msgstr ""
+
+#: apps/events/templates/events/detail.html
+msgid "This volunteer day has ended."
+msgstr ""
+
+#: apps/events/templates/events/detail.html
+msgid "Add to my calendar"
+msgstr ""
+
+#: apps/events/templates/events/detail.html
+msgid "Join this volunteer day"
+msgstr ""
+
+#: apps/events/templates/events/detail.html
+msgid "Log in to join"
+msgstr ""
+
+#: apps/events/templates/events/detail.html
+msgid "Only your team can see this page until your organization is approved."
+msgstr ""
+
+#: apps/events/templates/events/detail.html
+msgid "You are signed in. Tap Join to take your place."
+msgstr ""
+
+#: apps/events/templates/events/detail.html
+msgid "You are signed up for this day."
+msgstr ""
+
+#: apps/events/templates/events/detail.html
+msgid "Details"
+msgstr ""
+
+#: apps/events/templates/events/detail.html
+msgid "When"
+msgstr ""
+
+#: apps/events/templates/events/detail.html
+msgid "Add to calendar"
+msgstr ""
+
+#: apps/events/templates/events/detail.html
+msgid "Where"
+msgstr ""
+
+#: apps/events/templates/events/detail.html
+msgid "Open on a map"
+msgstr ""
+
+#: apps/events/templates/events/detail.html
+msgid "Your sign-up"
+msgstr ""
+
+#: apps/events/templates/events/detail.html
+msgid "Plans change. You can leave until the day starts."
+msgstr ""
+
+#: apps/events/templates/events/detail.html
+msgid "Leave this volunteer day"
+msgstr ""
+
+#: apps/events/templates/events/detail.html
+msgid "Manage this volunteer day"
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "Post a volunteer day"
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "This volunteer day is cancelled. Its page stays up so people who joined can see why."
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "Changes show on the day's page straight away. Volunteers are not notified yet, so tell people about big changes yourself."
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "Tell volunteers what, when and where. They can join as soon as you post it."
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "Finding your location…"
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "Pin set. Check it is the venue, not where you are standing."
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "Location is blocked. Allow it in your browser, or paste the numbers instead."
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "We could not find your location. Paste the numbers instead."
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "Use my location"
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "Save"
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "Post this day"
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "This day has ended, so it can no longer be changed."
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "Only owners, admins and coordinators can change volunteer days."
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "Signed up"
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "No one has signed up yet. Share the day's page so people can find it."
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "View the public page"
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "Cancel this day"
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "The page stays up marked as cancelled. This cannot be undone."
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "Cancel this volunteer day"
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "Back to volunteer days"
+msgstr ""
+
+#: apps/events/templates/events/list.html
+msgid "See the calendar"
+msgstr ""
+
+#: apps/events/templates/events/list.html
+msgid "Coming up"
+msgstr ""
+
+#: apps/events/templates/events/manage.html
+msgid "Volunteer days"
+msgstr ""
+
+#: apps/events/templates/events/manage.html
+msgid "Post a day, see who signed up, and cancel it if plans change."
+msgstr ""
+
+#: apps/events/templates/events/manage.html
+msgid "Only owners, admins and coordinators can post or change volunteer days."
+msgstr ""
+
+#: apps/events/templates/events/manage.html
+msgid "Upcoming"
+msgstr ""
+
+#: apps/events/templates/events/manage.html
+msgid "No upcoming volunteer days"
+msgstr ""
+
+#: apps/events/templates/events/manage.html
+msgid "When you post a day, volunteers can find it, join it and add it to their calendar."
+msgstr ""
+
+#: apps/events/templates/events/manage.html
+msgid "Post your first volunteer day"
+msgstr ""
+
+#: apps/events/templates/events/manage.html
+msgid "Past"
+msgstr ""
+
+#: apps/events/views.py
+msgid "You are signed up. Add the day to your calendar so you do not miss it."
+msgstr ""
+
+#: apps/events/views.py
+msgid "You left this volunteer day."
+msgstr ""
+
+#: apps/events/data/causes.json
+msgid "Food and hunger"
+msgstr ""
+
+#: apps/events/data/causes.json
+msgid "Housing and homelessness"
+msgstr ""
+
+#: apps/events/data/causes.json
+msgid "Education and mentoring"
+msgstr ""
+
+#: apps/events/data/causes.json
+msgid "Children and youth"
+msgstr ""
+
+#: apps/events/data/causes.json
+msgid "Older adults"
+msgstr ""
+
+#: apps/events/data/causes.json
+msgid "Health and wellbeing"
+msgstr ""
+
+#: apps/events/data/causes.json
+msgid "Disability inclusion"
+msgstr ""
+
+#: apps/events/data/causes.json
+msgid "Newcomers and refugees"
+msgstr ""
+
+#: apps/events/data/causes.json
+msgid "Environment"
+msgstr ""
+
+#: apps/events/data/causes.json
+msgid "Animals"
+msgstr ""
+
+#: apps/events/data/causes.json
+msgid "Emergency and disaster relief"
+msgstr ""
+
+#: apps/events/data/causes.json
+msgid "Community and neighbourhood"
+msgstr ""
+
+#: apps/events/data/causes.json
+msgid "Arts and culture"
+msgstr ""

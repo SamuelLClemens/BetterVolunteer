@@ -31,6 +31,7 @@ does not exist yet.
 | `/` | `pages:home` | landing with three doors; signed in → start page | A1, A3, C1 |
 | `/opportunities/` | `events:list` | opportunities near you: list, map, filters | A3, C5 |
 | `/opportunities/<id>/` | `events:detail` | a volunteer day: join, add to calendar, check in | C4, C7 |
+| `/opportunities/<id>/join/`, `…/leave/`, `…/day.ics` | `events:join`, `events:leave`, `events:ics` | join and leave (POST only); the day as a calendar file | C4 |
 | `/calendar/` | `events:calendar` | volunteer days by date; "Mine" when signed in | C4 |
 | `/nonprofits/`, `/businesses/` | `pages:nonprofits`, `pages:businesses` | what each gets; Register | A3, B3 |
 | `/levels/`, `/plans/`, `/about/` | `pages:levels`, `pages:plans`, `pages:about` | levels, sponsorship plans, story and team | B3 |
@@ -47,6 +48,7 @@ does not exist yet.
 | `/o/<org>/` | `orgs:page` | the organisation's public page | C2 |
 | `/o/<org>/manage/` | `orgs:dashboard` | today, waiting for verification, totals | C2 |
 | `/o/<org>/manage/days/` | `events:manage` | volunteer days; live check-in board | C4, C7 |
+| `/o/<org>/manage/days/new/`, `…/<id>/`, `…/<id>/cancel/` | `events:new`, `events:edit`, `events:cancel` | post a day; edit it and see who signed up; cancel (POST only) | C4 |
 | `/o/<org>/manage/verify/` | `hours:queue` | verification queue | C6 |
 | `/o/<org>/manage/volunteers/` | `ratings:volunteers` | volunteers, private ratings, endorsements | C8 |
 | `/o/<org>/manage/offers/`, `…/scan/` | `rewards:offers`, `rewards:scan` | rewards on offer; scan a member card | D2 |

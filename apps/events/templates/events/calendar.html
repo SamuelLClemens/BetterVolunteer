@@ -1,0 +1,36 @@
+{# The calendar: volunteer days grouped by date for one month, with previous and next month and, when signed in, All or Mine. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Calendar" %} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <h1 id="page-title">{% translate "Calendar" %}</h1>
+  <p class="lead">{% translate "Volunteer days by date. Open one to join or add it to your calendar." %}</p>
+</section>
+
+<section class="section" aria-labelledby="month-title">
+  <nav class="month-nav" aria-label="{% translate 'Month' %}">
+    <a href="?month={{ previous }}{% if only_mine %}&amp;mine=1{% endif %}" rel="prev">{% translate "Previous month" %}</a>
+    <h2 id="month-title">{{ first|date:"F Y" }}</h2>
+    <a href="?month={{ next }}{% if only_mine %}&amp;mine=1{% endif %}" rel="next">{% translate "Next month" %}</a>
+  </nav>
+  {% if user.is_authenticated %}<p class="tabs">
+    <a href="?month={{ month }}"{% if not only_mine %} aria-current="true"{% endif %}>{% translate "All days" %}</a>
+    <a href="?month={{ month }}&amp;mine=1"{% if only_mine %} aria-current="true"{% endif %}>{% translate "Mine" %}</a>
+  </p>{% endif %}
+  {% for day, events in dates %}
+  <div class="date-group">
+    <h3>{{ day|date:"l" }}, {{ day|date:"DATE_FORMAT" }}</h3>
+    <ul class="days">{% for event in events %}{% include "events/_day.html" %}{% endfor %}</ul>
+  </div>
+  {% empty %}
+  <div class="empty" role="status">
+    {% include "core/_icon.html" with name="calendar" %}
+    <h2>{% if only_mine %}{% translate "You have no volunteer days this month" %}{% else %}{% translate "No volunteer days are listed this month" %}{% endif %}</h2>
+    <p>{% translate "Look at the next month, or find a day you can join." %}</p>
+    <a href="{% url 'events:list' %}">{% translate "Find volunteer opportunities near you" %}</a>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}
