@@ -1,5 +1,5 @@
 """Screenshots with headless Chrome over CDP (stdlib only): real layout at phone and desktop widths, saved as PNG files."""
-# Usage: uv run python scripts/shot.py [--serve] [--cookie sessionid=<value>] [--widths 375,1280] [--themes light,dark] /en/ /he/
+# Usage: uv run python scripts/shot.py [--serve] [--cookie sessionid=<value>] [--ready '<js>'] [--widths 375,1280] [--themes light,dark] /en/ /he/
 # Prints one line per screenshot: the file path, size, theme and whether the page scrolls sideways.
 
 import argparse
@@ -160,7 +160,7 @@ def start_chrome():
     return chrome, profile, CDP(target["webSocketDebuggerUrl"])
 
 
-def shoot(cdp, url, width, theme, out_dir):
+def shoot(cdp, url, width, theme, out_dir, ready_js=None):
     mobile = width < 768
     cdp.call(
         "Emulation.setDeviceMetricsOverride",
@@ -180,6 +180,10 @@ def shoot(cdp, url, width, theme, out_dir):
             break
         time.sleep(0.1)
     cdp.value(WAIT_JS, wait=True)
+    for _ in range(200 if ready_js else 0):  # pages that finish drawing late (the map)
+        if cdp.value(ready_js):
+            break
+        time.sleep(0.1)
     sideways = cdp.value("document.documentElement.scrollWidth > window.innerWidth")
     slug = url.split("://", 1)[1].split("/", 1)[1].strip("/").replace("/", "-") or "root"
     stem = out_dir / f"{slug}-{width}-{theme}"
@@ -217,6 +221,9 @@ def main():
         "--cookie",
         help="NAME=VALUE cookie sent to the local site, e.g. a dev session to see signed-in pages",
     )
+    parser.add_argument(
+        "--ready", help="JavaScript that is true once the page has finished drawing"
+    )
     parser.add_argument("--base", default="http://127.0.0.1:8770")
     parser.add_argument("--widths", default="375,1280")
     parser.add_argument("--themes", default="light")
@@ -236,7 +243,9 @@ def main():
         for path in args.paths:
             for width in (int(w) for w in args.widths.split(",")):
                 for theme in args.themes.split(","):
-                    file, height, sideways = shoot(cdp, base + path, width, theme, out_dir)
+                    file, height, sideways = shoot(
+                        cdp, base + path, width, theme, out_dir, args.ready
+                    )
                     print(
                         f"{file}  ({width}x{height}, {theme}, sideways scroll: {'YES' if sideways else 'no'})"
                     )

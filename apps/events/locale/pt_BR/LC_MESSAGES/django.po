@@ -441,10 +441,6 @@ msgstr ""
 msgid "See the calendar"
 msgstr ""
 
-#: apps/events/templates/events/list.html
-msgid "Coming up"
-msgstr ""
-
 #: apps/events/templates/events/manage.html
 msgid "Volunteer days"
 msgstr ""
@@ -535,4 +531,128 @@ msgstr ""
 
 #: apps/events/data/causes.json
 msgid "Arts and culture"
+msgstr ""
+
+#: apps/events/search.py
+msgid "Search"
+msgstr ""
+
+#: apps/events/search.py
+msgid "Cause"
+msgstr ""
+
+#: apps/events/search.py
+msgid "Any date"
+msgstr ""
+
+#: apps/events/search.py
+msgid "Today"
+msgstr ""
+
+#: apps/events/search.py
+msgid "Next 7 days"
+msgstr ""
+
+#: apps/events/search.py
+msgid "Next 30 days"
+msgstr ""
+
+#: apps/events/search.py
+msgid "Only days with places left"
+msgstr ""
+
+#: apps/events/search.py
+msgid "Any cause"
+msgstr ""
+
+#: apps/events/search.py
+msgid "Any city"
+msgstr ""
+
+#: apps/events/templates/events/_day.html
+msgid "Show on map"
+msgstr ""
+
+#: apps/events/templates/events/_filters.html
+msgid "Find volunteer days"
+msgstr ""
+
+#: apps/events/templates/events/_filters.html
+msgid "More filters"
+msgstr ""
+
+#: apps/events/templates/events/_filters.html
+msgid "Clear all filters"
+msgstr ""
+
+#: apps/events/templates/events/_filters.html
+msgid "Closest first. Your location stays in this browser; we never receive it."
+msgstr ""
+
+#: apps/events/templates/events/_filters.html
+msgid "Location is blocked. Allow it in your browser to sort by distance."
+msgstr ""
+
+#: apps/events/templates/events/_filters.html
+msgid "We could not find your location, so the days stay in date order."
+msgstr ""
+
+#: apps/events/templates/events/_filters.html
+msgid "{distance} from you"
+msgstr ""
+
+#: apps/events/templates/events/_filters.html
+msgid "Showing days within {distance} of you."
+msgstr ""
+
+#: apps/events/templates/events/_filters.html
+msgid "No volunteer days within {distance} of you. Try a wider distance."
+msgstr ""
+
+#: apps/events/templates/events/_filters.html
+msgid "Closest to me"
+msgstr ""
+
+#: apps/events/templates/events/_filters.html
+msgid "Distance"
+msgstr ""
+
+#: apps/events/templates/events/_filters.html
+msgid "Any distance"
+msgstr ""
+
+#: apps/events/templates/events/list.html
+msgid "Map of these volunteer days"
+msgstr ""
+
+#: apps/events/templates/events/list.html
+msgid "Use two fingers to move the map"
+msgstr ""
+
+#: apps/events/templates/events/list.html
+msgid "Use Ctrl + scroll to zoom the map"
+msgstr ""
+
+#: apps/events/templates/events/list.html
+msgid "Use ⌘ + scroll to zoom the map"
+msgstr ""
+
+#: apps/events/templates/events/list.html
+msgid "No volunteer days match these filters"
+msgstr ""
+
+#: apps/events/templates/events/list.html
+msgid "Clear a filter or two to see more."
+msgstr ""
+
+#: apps/events/templates/events/list.html
+msgid "%(count)s volunteer day matches{% plural %}%(count)s volunteer days match"
+msgstr ""
+
+#: apps/events/templates/events/list.html
+msgid "%(count)s volunteer day coming up{% plural %}%(count)s volunteer days coming up"
+msgstr ""
+
+#: apps/events/templates/events/list.html
+msgid "Showing the first %(shown)s. Narrow your search to see the rest."
 msgstr ""

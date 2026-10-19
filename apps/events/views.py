@@ -2,6 +2,7 @@
 
 from datetime import date
 
+from django.conf import settings
 from django.contrib import messages
 from django.http import Http404, HttpResponse
 from django.shortcuts import redirect, render
@@ -9,12 +10,13 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.http import urlencode
 from django.utils.translation import gettext as _
+from django.views.decorators.csp import csp_override
 from django.views.decorators.http import require_POST, require_safe
 
 from apps.orgs import services as orgs
 from apps.orgs.services import RuleError
 
-from . import causes, ics, schema, services
+from . import causes, ics, schema, search, services
 
 
 def _day_or_404(request, pk):
@@ -24,11 +26,20 @@ def _day_or_404(request, pk):
     return event
 
 
+def _map_csp():
+    """The site's policy, widened for this one page: the tile host may be fetched from (style, tiles, fonts, icons)."""
+    csp = dict(settings.SECURE_CSP)
+    for directive in ("connect-src", "img-src"):
+        csp[directive] = [*csp[directive], settings.MAP_TILES_ORIGIN]
+    return csp
+
+
 @require_safe
+@csp_override(_map_csp())
 def opportunities(request):
-    """Open volunteer days, soonest first; search, filters and the map arrive in slice C5."""
-    days = services.upcoming().filter(status="published")[:60]
-    return render(request, "events/list.html", {"days": days})
+    """Open volunteer days, soonest first, filtered by the query string; the map shows the same days."""
+    context = {"search": search.run(request.GET), "map_style_url": settings.MAP_STYLE_URL}
+    return render(request, "events/list.html", context)
 
 
 @require_safe

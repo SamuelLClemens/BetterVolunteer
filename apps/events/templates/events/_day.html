@@ -1,12 +1,14 @@
-{# One volunteer day as a card: title, organization, when, where and its state (cancelled, full or places left). #}
-{% load i18n %}
-<li class="card day{% if event.is_cancelled %} is-cancelled{% endif %}">
+{# One volunteer day as a card: title, organization, when, where and its state (cancelled, full or places left); with `pin` set, the card also carries its venue pin for the map and the "Closest to me" order. #}
+{% load i18n l10n %}
+<li class="card day{% if event.is_cancelled %} is-cancelled{% endif %}"{% if pin %} data-day data-lat="{{ event.latitude|unlocalize }}" data-lng="{{ event.longitude|unlocalize }}"{% endif %}>
   <h3><a href="{{ event.get_absolute_url }}">{{ event.title }}</a></h3>
   <p class="day-org">{{ event.org.name }}</p>
-  <p>{% include "events/_when.html" %}</p>
+  <p class="day-when">{% include "events/_when.html" %}</p>
   <p><bdi>{{ event.venue_name }}</bdi>{% if event.city %}, <bdi>{{ event.city }}</bdi>{% endif %}</p>
   {% if event.is_cancelled %}<p class="day-state">{% translate "Cancelled" %}</p>
   {% elif event.has_ended %}<p class="day-state">{% translate "Ended" %}</p>
   {% elif event.is_full %}<p class="day-state">{% translate "Full" %}</p>
   {% elif event.spots_left is not None %}<p class="day-state">{% blocktranslate trimmed count count=event.spots_left %}{{ count }} place left{% plural %}{{ count }} places left{% endblocktranslate %}</p>{% endif %}
+  {% if pin %}<p class="day-away" data-distance hidden></p>
+  <p class="day-map" hidden><button class="btn btn-link" type="button" data-show-on-map>{% translate "Show on map" %}</button></p>{% endif %}
 </li>
