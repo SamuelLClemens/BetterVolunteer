@@ -1,0 +1,58 @@
+{# A volunteer's hours: the verified total, days still waiting for hours, and every entry by what happened to it. #}
+{% extends "core/base.html" %}
+{% load i18n static hours %}
+{% block title %}{% translate "My hours" %} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'hours/hours.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Hours" %}</p>
+  <h1 id="page-title">{% translate "My hours" %}</h1>
+  <p class="lead">{% translate "Hours count toward your totals once the nonprofit you helped verifies them." %}</p>
+  <div class="actions"><a class="btn btn-primary" href="{% url 'hours:new' %}">{% translate "Log hours" %}</a></div>
+</section>
+
+<section class="section" aria-labelledby="totals-title">
+  <h2 id="totals-title" class="visually-hidden">{% translate "Totals" %}</h2>
+  <ul class="cards totals">
+    <li class="card"><h3>{% translate "Verified hours" %}</h3><p class="figure">{{ totals.verified|duration }}</p>
+      <p>{% blocktranslate trimmed count count=totals.organizations %}With {{ count }} nonprofit{% plural %}With {{ count }} nonprofits{% endblocktranslate %}</p></li>
+    <li class="card"><h3>{% translate "Waiting for verification" %}</h3><p class="figure">{{ totals.pending|duration }}</p>
+      <p>{% translate "These count once a team member verifies them." %}</p></li>
+  </ul>
+</section>
+
+{% if to_log %}<section class="section" aria-labelledby="days-title">
+  <h2 id="days-title">{% translate "Volunteer days waiting for your hours" %}</h2>
+  <ul class="cards">
+    {% for event in to_log %}<li class="card entry">
+      <h3>{{ event.title }}</h3>
+      <p>{{ event.org.name }} · {% include "events/_when.html" %}</p>
+      <div class="entry-actions"><a class="btn btn-outline" href="{% url 'hours:new' %}?day={{ event.pk }}">{% translate "Log hours for this day" %}</a></div>
+    </li>{% endfor %}
+  </ul>
+</section>{% endif %}
+
+{% if pending %}<section class="section" aria-labelledby="pending-title">
+  <h2 id="pending-title">{% translate "Waiting" %}</h2>
+  <ul class="cards">{% for entry in pending %}{% include "hours/_entry.html" %}{% endfor %}</ul>
+</section>{% endif %}
+
+{% if verified %}<section class="section" aria-labelledby="verified-title">
+  <h2 id="verified-title">{% translate "Verified" %}</h2>
+  <ul class="cards">{% for entry in verified %}{% include "hours/_entry.html" %}{% endfor %}</ul>
+</section>{% endif %}
+
+{% if other %}<section class="section" aria-labelledby="other-title">
+  <h2 id="other-title">{% translate "Not counted" %}</h2>
+  <ul class="cards">{% for entry in other %}{% include "hours/_entry.html" %}{% endfor %}</ul>
+</section>{% endif %}
+
+{% if not entries %}<section class="section">
+  <div class="empty" role="status">
+    {% include "core/_icon.html" with name="check" %}
+    <h2>{% translate "No hours yet" %}</h2>
+    <p>{% translate "Log the hours you gave, or find a volunteer day to join. Verified hours start your climb through the levels." %}</p>
+    <a href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a>
+  </div>
+</section>{% endif %}
+{% endblock %}

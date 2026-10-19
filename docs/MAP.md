@@ -126,10 +126,36 @@ Open only the files a task needs.
 - `apps/home/README.md` (7) home: the signed-in member's start page
 - `apps/home/__init__.py` (0)
 - `apps/home/apps.py` (7) App registration for home: the signed-in member's start page (Now, Next, hours, level; more arrives with later slices).
-- `apps/home/templates/home/index.html` (39) Member home: greeting, one primary action (find a volunteer day), team invitations and the cards that fill in as hours, check-in and levels arrive.
+- `apps/home/templates/home/index.html` (41) Member home: greeting, one primary action (find a volunteer day), team invitations and the cards that fill in as hours, check-in and levels arrive.
 - `apps/home/tests/test_home.py` (40) Member home tests: a login is needed, the page greets by name and offers one action, and it lays out right to left.
 - `apps/home/urls.py` (8) URLs for the member home, mounted under each language prefix (path and name: docs/SITEMAP.md).
-- `apps/home/views.py` (15) Member home: a signed-in person's start page; Now, Next, hours and level fill in as their slices arrive.
+- `apps/home/views.py` (20) Member home: a signed-in person's start page; Now, Next, hours and level fill in as their slices arrive.
+
+## apps/hours
+- `apps/hours/README.md` (12) hours: logged volunteer hours, the verification queue and the audit trail (C6)
+- `apps/hours/__init__.py` (0)
+- `apps/hours/admin.py` (32) Admin for hours: staff can look entries up with their audit trail, but nothing here can change or delete them.
+- `apps/hours/apps.py` (7) App registration for hours: logged volunteer hours, the verification queue and the audit trail (slice C6).
+- `apps/hours/forms.py` (60) The log-hours form: which nonprofit, which day, how long (a list in steps of 15 minutes) and what you did.
+- `apps/hours/models.py` (103) Hours a volunteer logs for a nonprofit, each one decided by a named team member, and the audit trail of every step.
+- `apps/hours/services.py` (276) Hours rules: who may log and decide, the integrity limits, the totals, and the audit trail that records every step.
+- `apps/hours/static/hours/hours.css` (104) Hours: totals, entry cards with their status, the overdue mark, details and the audit trail (logical properties only).
+- `apps/hours/templates/hours/_entry.html` (11) One of a volunteer's entries as a card: nonprofit, date and length, what happened to it (who verified it, or why it was declined) and, while it waits, a way to withdraw it.
+- `apps/hours/templates/hours/_queue_entry.html` (14) One waiting entry in the queue: who, when, how long and how long it has waited, with Verify in one tap for people who may decide it.
+- `apps/hours/templates/hours/mine.html` (58) A volunteer's hours: the verified total, days still waiting for hours, and every entry by what happened to it.
+- `apps/hours/templates/hours/new.html` (21) Log hours: the nonprofit and date (fixed when the hours are for a volunteer day the person joined), how long and what they did.
+- `apps/hours/templates/hours/queue.html` (40) The verification queue: hours waiting for this nonprofit (overdue first), then the latest decisions and who made them.
+- `apps/hours/templates/hours/review.html` (45) One entry for the nonprofit's team: its details, the audit trail of every step, and where a team member verifies or declines it.
+- `apps/hours/templatetags/__init__.py` (0)
+- `apps/hours/templatetags/hours.py` (41) Template filters for hours: lengths of time, dates and how long an entry has waited, each isolated so right-to-left pages keep them in order.
+- `apps/hours/tests/__init__.py` (0)
+- `apps/hours/tests/conftest.py` (54) Shared fixtures for hours tests: synthetic people at example.com, a volunteer day that took place and an entry factory.
+- `apps/hours/tests/test_access.py` (151) Hours page access tests: anonymous people, other organizations, businesses, staff and the team, on every page.
+- `apps/hours/tests/test_pages.py` (188) Hours page tests: logging by hand and for a day joined, the queue and review pages, the totals on home and the dashboard, and right-to-left layout.
+- `apps/hours/tests/test_services.py` (206) Hours rules tests: the integrity limits when logging, who may withdraw or decide, the audit trail and the totals.
+- `apps/hours/urls.py` (14) URLs for hours, mounted under each language prefix (paths and names: docs/SITEMAP.md).
+- `apps/hours/verify.py` (76) The organization's side: the verification queue, and one entry with its audit trail where a team member decides.
+- `apps/hours/views.py` (84) A volunteer's own hours: totals and entries, logging hours (by hand or for a day joined) and withdrawing waiting ones.
 
 ## apps/orgs
 - `apps/orgs/README.md` (15) orgs: nonprofits and businesses, their teams and admin approval (C2)
@@ -144,7 +170,7 @@ Open only the files a task needs.
 - `apps/orgs/signals.py` (13) Hand a deleted account's organizations to the rest of the team before the account goes.
 - `apps/orgs/static/orgs/orgs.css` (88) Organization pages: status notice, public page body and facts, and the team list (logical properties only).
 - `apps/orgs/team.py` (94) The team page (people, roles, invitations) and the invited person's accept or decline.
-- `apps/orgs/templates/orgs/dashboard.html` (37) Organization dashboard: its approval status, one next step, and cards that fill in as volunteer days, hours and rewards arrive.
+- `apps/orgs/templates/orgs/dashboard.html` (42) Organization dashboard: its approval status, one next step, and cards that fill in as volunteer days, hours and rewards arrive.
 - `apps/orgs/templates/orgs/edit.html` (25) Edit the organization's public page (owners and admins); other roles see the details read-only.
 - `apps/orgs/templates/orgs/new.html` (14) Register a nonprofit or a business: a short form, then it waits for approval; the person becomes its owner.
 - `apps/orgs/templates/orgs/page.html` (44) An organization's public page: name, summary, about, where it is and its website; volunteer days and rewards fill in as their slices arrive.
@@ -153,12 +179,12 @@ Open only the files a task needs.
 - `apps/orgs/tests/conftest.py` (77) Shared fixtures for organization tests: synthetic people at example.com and organizations in each state.
 - `apps/orgs/tests/test_accounts_link.py` (60) Tests for how organizations meet accounts: where people start, deleting an account, and the data export.
 - `apps/orgs/tests/test_admin.py` (58) Admin tests: only staff reach the review list, and approving records who decided and when.
-- `apps/orgs/tests/test_manage.py` (85) Manage page tests: anonymous, other-organization and team access to the dashboard and page editor, and the navigation context.
+- `apps/orgs/tests/test_manage.py` (86) Manage page tests: anonymous, other-organization and team access to the dashboard and page editor, and the navigation context.
 - `apps/orgs/tests/test_pages.py` (57) Public page tests: an approved organization is visible to everyone, the others only to their own team.
 - `apps/orgs/tests/test_register.py` (66) Registration tests: people without an account join first, a registered organization waits for approval, and the limits hold.
 - `apps/orgs/tests/test_team.py` (190) Team tests: invitations, accepting, roles, removal and leaving, who may do each, and the last owner.
 - `apps/orgs/urls.py` (15) URLs for organizations, mounted under each language prefix (paths and names: docs/SITEMAP.md).
-- `apps/orgs/views.py` (89) Organization pages: register, the public page, the dashboard and the page editor (team pages are in team.py).
+- `apps/orgs/views.py` (91) Organization pages: register, the public page, the dashboard and the page editor (team pages are in team.py).
 
 ## apps/pages
 - `apps/pages/README.md` (13) pages: public pages (landing, nonprofits, businesses; levels, plans, story and team in slice B3)
@@ -177,16 +203,16 @@ Open only the files a task needs.
 ## config
 - `config/__init__.py` (0)
 - `config/settings/__init__.py` (0)
-- `config/settings/base.py` (153) Settings shared by every environment; secrets and host names come from environment variables.
+- `config/settings/base.py` (154) Settings shared by every environment; secrets and host names come from environment variables.
 - `config/settings/dev.py` (16) Local development settings: debug on, SQLite, local hosts, and the local-only crowd hero.
 - `config/settings/prod.py` (51) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
 - `config/settings/test.py` (6) Test settings: development settings plus fast password hashing and the test client host.
-- `config/urls.py` (19) Root URL map: the health check sits outside language prefixes; every page lives under /<language>/.
+- `config/urls.py` (20) Root URL map: the health check sits outside language prefixes; every page lives under /<language>/.
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
 
 ## docs
 - `docs/GO-LIVE.md` (222) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
-- `docs/HANDOFF.md` (31) Handoff — 2026-10-19
+- `docs/HANDOFF.md` (32) Handoff — 2026-10-19
 - `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (99) Better Volunteer — plan
 - `docs/SITEMAP.md` (81) Site map and navigation

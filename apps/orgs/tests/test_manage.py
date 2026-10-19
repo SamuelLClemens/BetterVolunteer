@@ -32,6 +32,7 @@ def test_manage_views_set_the_organization_that_drives_navigation(
     assert [str(entry["label"]) for entry in response.context["nav_bar"]] == [
         "Dashboard",
         "Events",  # volunteer days are built in C4
+        "Verify",  # hours are built in C6
         "Profile",
     ]
     assert "no-store" in response["Cache-Control"]  # private pages are never cached

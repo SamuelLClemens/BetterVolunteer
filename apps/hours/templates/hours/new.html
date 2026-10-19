@@ -1,0 +1,21 @@
+{# Log hours: the nonprofit and date (fixed when the hours are for a volunteer day the person joined), how long and what they did. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Log hours" %} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'hours/hours.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Log hours" %}</h1>
+<p class="auth-intro">{% translate "Your hours wait for a team member of the nonprofit to verify them. Verified hours count toward your totals." %}</p>
+{% if event %}<section class="panel" aria-labelledby="day-title">
+  <h2 id="day-title">{{ event.title }}</h2>
+  <p>{{ event.org.name }} · {% include "events/_when.html" %}</p>
+</section>{% endif %}
+<form class="form" method="post" action="{% url 'hours:new' %}">
+  {% csrf_token %}
+  {% if event %}<input type="hidden" name="day" value="{{ event.pk }}">{% endif %}
+  {% include "accounts/_fields.html" %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Log these hours" %}</button></div>
+</form>
+<p class="aside"><a href="{% url 'hours:mine' %}">{% translate "Back to my hours" %}</a></p>
+{% endblock %}
