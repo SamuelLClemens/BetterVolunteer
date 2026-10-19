@@ -28,7 +28,7 @@ Open only the files a task needs.
 - `apps/accounts/apps.py` (10) App registration for accounts: the custom user (identified by email) and the sign-in receiver.
 - `apps/accounts/forms.py` (44) Forms: the extra sign-up fields (18+ and the door), the display name and the delete confirmation.
 - `apps/accounts/models.py` (74) Custom user (email is the identifier; sign-in is by passkey or emailed code) and the pilot invitation list.
-- `apps/accounts/services.py` (85) Account rules: who may join, where a person starts, and what they can take with them or delete.
+- `apps/accounts/services.py` (90) Account rules: who may join, where a person starts, and what they can take with them or delete.
 - `apps/accounts/signals.py` (14) Remember when each session last signed in, so sensitive actions can ask for a recent sign-in.
 - `apps/accounts/templates/accounts/_fields.html` (7) Every field of a form (label, input, help, errors) in the site's field style; hidden fields stay hidden.
 - `apps/accounts/templates/accounts/delete.html` (18) Delete account: what goes, then a confirmation by typing the account's email address.
@@ -64,7 +64,7 @@ Open only the files a task needs.
 - `apps/core/nav.py` (99) Navigation for each context (visitor, member, nonprofit, business) as set out in docs/SITEMAP.md; an item appears once its page exists.
 - `apps/core/static/core/menu.css` (97) Account menu (signed-in members) and one-time notices above the page; the shell's language menu pattern.
 - `apps/core/static/core/shell.css` (254) App shell: top bar, language menu, phone bottom bar and footer (dark brand chrome in both themes).
-- `apps/core/templates/core/_account_menu.html` (9) Account menu for signed-in people: their name, the account pages that exist (Settings now; Hours and People later) and Log out.
+- `apps/core/templates/core/_account_menu.html` (10) Account menu for signed-in people: their name, the organizations they run, the account pages that exist (Settings now; Hours and People later) and Log out.
 - `apps/core/templates/core/_bottombar.html` (6) Phone-only bottom tab bar for this context, shown once it has two or more items; hidden on wide screens.
 - `apps/core/templates/core/_footer.html` (15) Site footer: name, mission line, the three doors and links to every language version (for people and search engines).
 - `apps/core/templates/core/_header.html` (13) Top bar: logo and name, this context's navigation on wide screens, Join for visitors or the account menu for members, and the language menu.
@@ -91,10 +91,39 @@ Open only the files a task needs.
 - `apps/home/README.md` (7) home: the signed-in member's start page
 - `apps/home/__init__.py` (0)
 - `apps/home/apps.py` (7) App registration for home: the signed-in member's start page (Now, Next, hours, level; more arrives with later slices).
-- `apps/home/templates/home/index.html` (23) Member home: greeting, one primary action (find a volunteer day) and the cards that fill in as hours, check-in and levels arrive.
+- `apps/home/templates/home/index.html` (37) Member home: greeting, one primary action (find a volunteer day), team invitations and the cards that fill in as hours, check-in and levels arrive.
 - `apps/home/tests/test_home.py` (40) Member home tests: a login is needed, the page greets by name and offers one action, and it lays out right to left.
 - `apps/home/urls.py` (8) URLs for the member home, mounted under each language prefix (path and name: docs/SITEMAP.md).
-- `apps/home/views.py` (11) Member home: a signed-in person's start page; Now, Next, hours and level fill in as their slices arrive.
+- `apps/home/views.py` (13) Member home: a signed-in person's start page; Now, Next, hours and level fill in as their slices arrive.
+
+## apps/orgs
+- `apps/orgs/README.md` (15) orgs: nonprofits and businesses, their teams and admin approval (C2)
+- `apps/orgs/__init__.py` (0)
+- `apps/orgs/access.py` (25) Manage pages: sign in, then membership, then `request.org` so the navigation follows the organization.
+- `apps/orgs/admin.py` (42) Admin for organizations: review new registrations (approve, or reject with a note) and fix teams.
+- `apps/orgs/apps.py` (10) App registration for orgs: nonprofits and businesses, their roles and admin approval (slice C2).
+- `apps/orgs/context.py` (17) Template context: the organizations a signed-in person belongs to, for the account menu.
+- `apps/orgs/forms.py` (41) Forms: register or edit an organization's page, and invite someone to the team.
+- `apps/orgs/models.py` (98) Organizations (nonprofits and businesses), the people who run them with a role, and pending team invitations.
+- `apps/orgs/services.py` (229) Organization rules: who may see, edit and run a team, registration, approval, invitations and the hand-over when an owner leaves.
+- `apps/orgs/signals.py` (13) Hand a deleted account's organizations to the rest of the team before the account goes.
+- `apps/orgs/static/orgs/orgs.css` (88) Organization pages: status notice, public page body and facts, and the team list (logical properties only).
+- `apps/orgs/team.py` (94) The team page (people, roles, invitations) and the invited person's accept or decline.
+- `apps/orgs/templates/orgs/dashboard.html` (34) Organization dashboard: its approval status, one next step, and cards that fill in as volunteer days, hours and rewards arrive.
+- `apps/orgs/templates/orgs/edit.html` (25) Edit the organization's public page (owners and admins); other roles see the details read-only.
+- `apps/orgs/templates/orgs/new.html` (14) Register a nonprofit or a business: a short form, then it waits for approval; the person becomes its owner.
+- `apps/orgs/templates/orgs/page.html` (41) An organization's public page: name, summary, about, where it is and its website; volunteer days and rewards fill in as their slices arrive.
+- `apps/orgs/templates/orgs/team.html` (62) Team: who runs the organization and with which role; owners and admins invite, change roles and remove people; anyone can leave.
+- `apps/orgs/tests/__init__.py` (0)
+- `apps/orgs/tests/conftest.py` (77) Shared fixtures for organization tests: synthetic people at example.com and organizations in each state.
+- `apps/orgs/tests/test_accounts_link.py` (60) Tests for how organizations meet accounts: where people start, deleting an account, and the data export.
+- `apps/orgs/tests/test_admin.py` (58) Admin tests: only staff reach the review list, and approving records who decided and when.
+- `apps/orgs/tests/test_manage.py` (84) Manage page tests: anonymous, other-organization and team access to the dashboard and page editor, and the navigation context.
+- `apps/orgs/tests/test_pages.py` (57) Public page tests: an approved organization is visible to everyone, the others only to their own team.
+- `apps/orgs/tests/test_register.py` (66) Registration tests: people without an account join first, a registered organization waits for approval, and the limits hold.
+- `apps/orgs/tests/test_team.py` (190) Team tests: invitations, accepting, roles, removal and leaving, who may do each, and the last owner.
+- `apps/orgs/urls.py` (15) URLs for organizations, mounted under each language prefix (paths and names: docs/SITEMAP.md).
+- `apps/orgs/views.py` (77) Organization pages: register, the public page, the dashboard and the page editor (team pages are in team.py).
 
 ## apps/pages
 - `apps/pages/README.md` (13) pages: public pages (landing, nonprofits, businesses; levels, plans, story and team in slice B3)
@@ -113,19 +142,19 @@ Open only the files a task needs.
 ## config
 - `config/__init__.py` (0)
 - `config/settings/__init__.py` (0)
-- `config/settings/base.py` (147) Settings shared by every environment; secrets and host names come from environment variables.
+- `config/settings/base.py` (149) Settings shared by every environment; secrets and host names come from environment variables.
 - `config/settings/dev.py` (16) Local development settings: debug on, SQLite, local hosts, and the local-only crowd hero.
 - `config/settings/prod.py` (51) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
 - `config/settings/test.py` (6) Test settings: development settings plus fast password hashing and the test client host.
-- `config/urls.py` (18) Root URL map: the health check sits outside language prefixes; every page lives under /<language>/.
+- `config/urls.py` (19) Root URL map: the health check sits outside language prefixes; every page lives under /<language>/.
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
 
 ## docs
 - `docs/GO-LIVE.md` (222) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
-- `docs/HANDOFF.md` (24) Handoff — 2026-10-19
+- `docs/HANDOFF.md` (27) Handoff — 2026-10-19
 - `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (99) Better Volunteer — plan
-- `docs/SITEMAP.md` (78) Site map and navigation
+- `docs/SITEMAP.md` (79) Site map and navigation
 - `docs/SPRINT.md` (72) Build sprint: the prompt for a build session
 
 ## scripts
@@ -135,7 +164,7 @@ Open only the files a task needs.
 - `scripts/gcp-bootstrap.sh` (131) One-time Google Cloud setup for Better Volunteer: project, APIs, registry, service accounts, secrets, GitHub OIDC trust, placeholder service and budget alert.
 - `scripts/i18n.py` (176) Translation catalogues per feature: extract English strings, list untranslated ones, apply translations, compile.
 - `scripts/map.py` (99) Generate docs/MAP.md: one line per project file (path, lines, purpose) so sessions open only what they need.
-- `scripts/shot.py` (245) Screenshots with headless Chrome over CDP (stdlib only): real layout at phone and desktop widths, saved as PNG files.
+- `scripts/shot.py` (252) Screenshots with headless Chrome over CDP (stdlib only): real layout at phone and desktop widths, saved as PNG files.
 - `scripts/smoke.py` (125) Smoke test for a running site: health check, home pages, translations, static files and security headers.
 - `scripts/store-db-secret.sh` (41) Stores the Neon connection string you just copied (macOS clipboard) in Google Secret Manager without ever printing it, then empties the clipboard.
 

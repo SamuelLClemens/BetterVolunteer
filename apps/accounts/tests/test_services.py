@@ -33,10 +33,10 @@ def test_an_open_site_lets_everyone_join(settings):
 
 
 @pytest.mark.django_db
-def test_members_start_at_home_and_organisations_wait_for_c2():
+def test_members_start_at_home_and_new_organizers_register_theirs_first():
     nonprofit = User.objects.create_user("np@example.com", start="nonprofit")
-    assert services.start_url(nonprofit) == "/en/home/"
-    assert services.after_join_url(nonprofit) == "/en/home/"  # orgs:new arrives in C2
+    assert services.start_url(nonprofit) == "/en/home/"  # until they have an organization
+    assert services.after_join_url(nonprofit) == "/en/o/new/?kind=nonprofit"
 
 
 def test_passkeys_are_not_a_second_step_after_an_emailed_code():

@@ -1,0 +1,14 @@
+{# Register a nonprofit or a business: a short form, then it waits for approval; the person becomes its owner. #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Register your organization" %} · {{ block.super }}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Register your organization" %}</h1>
+<p class="auth-intro">{% translate "Tell us who you are. We review every new organization before its page is public. You become its owner and can invite your team afterwards." %}</p>
+<form class="form" method="post" action="{% url 'orgs:new' %}">
+  {% csrf_token %}
+  {% include "accounts/_fields.html" %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Register" %}</button></div>
+</form>
+{% endblock %}

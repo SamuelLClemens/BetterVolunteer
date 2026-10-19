@@ -94,6 +94,6 @@ One slice per session. Done = observable on screen at 375 px and 1280 px, plus t
 
 ## Legal review (refer to Omer Hanegbi or Omri Siri)
 1. Trademark clearance for both names next to "Better Impact" and "BetterGood" (first).
-2. Entity status and what the site may claim. 3. Old tax claims and the taxation of rewards.
-4. Volunteer versus employee status. 5. Privacy: Israel's Amendment 13, US state laws, location data, minors and COPPA, cookies, EU hosting.
+2. Entity status and what the site may claim (C2: an approved page says only "Approved"; it makes no claim about tax-exempt status, and approval is an administrator's review, not a registry check until C3: confirm the wording). 3. Old tax claims and the taxation of rewards.
+4. Volunteer versus employee status. 5. Privacy (C2 keeps an invited email address until the invitation is answered, cancelled or the person's account is deleted: confirm): Israel's Amendment 13, US state laws, location data, minors and COPPA, cookies, EU hosting.
 6. Ratings and endorsements, including access rights. 7. Terms, sponsor and voucher terms. 8. Charitable solicitation, if money is ever accepted. 9. Crowd-image licence.

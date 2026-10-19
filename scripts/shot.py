@@ -1,5 +1,5 @@
 """Screenshots with headless Chrome over CDP (stdlib only): real layout at phone and desktop widths, saved as PNG files."""
-# Usage: uv run python scripts/shot.py [--serve] [--widths 375,1280] [--themes light,dark] /en/ /he/
+# Usage: uv run python scripts/shot.py [--serve] [--cookie sessionid=<value>] [--widths 375,1280] [--themes light,dark] /en/ /he/
 # Prints one line per screenshot: the file path, size, theme and whether the page scrolls sideways.
 
 import argparse
@@ -213,6 +213,10 @@ def main():
     parser.add_argument(
         "--serve", action="store_true", help="start a temporary local server for this run"
     )
+    parser.add_argument(
+        "--cookie",
+        help="NAME=VALUE cookie sent to the local site, e.g. a dev session to see signed-in pages",
+    )
     parser.add_argument("--base", default="http://127.0.0.1:8770")
     parser.add_argument("--widths", default="375,1280")
     parser.add_argument("--themes", default="light")
@@ -226,6 +230,9 @@ def main():
         server, base = start_server(port), f"http://127.0.0.1:{port}"
     chrome, profile, cdp = start_chrome()
     try:
+        if args.cookie:
+            name, _sep, value = args.cookie.partition("=")
+            cdp.call("Network.setCookie", name=name, value=value, url=base + "/")
         for path in args.paths:
             for width in (int(w) for w in args.widths.split(",")):
                 for theme in args.themes.split(","):

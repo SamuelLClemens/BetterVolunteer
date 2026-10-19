@@ -1,0 +1,25 @@
+{# Edit the organization's public page (owners and admins); other roles see the details read-only. #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Your page" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Your page" %}</h1>
+{% if can_edit %}
+<p class="auth-intro">{% translate "This is what people see on your public page. Changes show straight away once the page is approved." %}</p>
+<form class="form" method="post" action="{% url 'orgs:edit' org=org.slug %}">
+  {% csrf_token %}
+  {% include "accounts/_fields.html" %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Save" %}</button></div>
+</form>
+{% else %}
+<p class="auth-intro">{% translate "Only owners and admins can change this page." %}</p>
+<section class="panel" aria-labelledby="details-title">
+  <h2 id="details-title">{{ org.name }}</h2>
+  {% if org.summary %}<p>{{ org.summary }}</p>{% endif %}
+  {% if org.description %}{{ org.description|linebreaks }}{% endif %}
+  <p class="help">{% if org.city %}{{ org.city }}, {% endif %}{{ org.get_country_display }}</p>
+</section>
+{% endif %}
+<p class="aside"><a href="{% url 'orgs:page' org=org.slug %}">{% translate "View your public page" %}</a></p>
+{% endblock %}
