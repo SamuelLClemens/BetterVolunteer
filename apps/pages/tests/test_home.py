@@ -42,5 +42,8 @@ def test_tagline_is_translated(client, code, tagline):
     assert tagline in client.get(f"/{code}/").content.decode()
 
 
-def test_archived_hero_is_never_served_outside_local_development(client):
-    assert "local/hero.jpg" not in client.get("/en/").content.decode()
+def test_home_shows_the_crowd_hero_from_static_files(client):
+    html = client.get("/en/").content.decode()
+    assert "pages/img/hero-crowd.jpg" in html
+    assert "pages/img/hero-crowd-960.jpg" in html
+    assert "local/hero.jpg" not in html

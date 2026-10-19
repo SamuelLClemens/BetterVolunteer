@@ -4,8 +4,8 @@
 {% block title %}{% translate "Better Volunteer" %} · {% translate "Amplify Your Altruism" %}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'pages/home.css' %}">{% endblock %}
 {% block content %}
-<section class="hero{% if hero_url %} hero-has-image{% endif %}" aria-labelledby="hero-title">
-  {% if hero_url %}<img class="hero-img" src="{{ hero_url }}" alt="" width="1920" height="1080" fetchpriority="high">{% endif %}
+<section class="hero" aria-labelledby="hero-title">
+  <img class="hero-img" src="{% static 'pages/img/hero-crowd.jpg' %}" srcset="{% static 'pages/img/hero-crowd-960.jpg' %} 960w, {% static 'pages/img/hero-crowd.jpg' %} 1920w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high">
   <div class="hero-inner">
     <h1 id="hero-title" class="hero-title">{% translate "Better Volunteer" %}</h1>
     <p class="hero-tagline">{% translate "Amplify Your Altruism" %}</p>

@@ -170,9 +170,9 @@ Open only the files a task needs.
 - `apps/pages/templates/pages/home.html` (40) Landing page: crowd hero with "Amplify Your Altruism" and three doors (volunteers, nonprofits, businesses), then the network line, how it works and the pilot note.
 - `apps/pages/templates/pages/nonprofits.html` (44) For nonprofits: what they get, how it works and one primary action; the landing page's nonprofit door leads here.
 - `apps/pages/tests/test_audiences.py` (36) Nonprofit and business page tests: every language renders, one primary action, and links to the other doors.
-- `apps/pages/tests/test_home.py` (46) Landing page tests: brand name per language, translated tagline, the three doors and the pilot note.
+- `apps/pages/tests/test_home.py` (49) Landing page tests: brand name per language, translated tagline, the three doors and the pilot note.
 - `apps/pages/urls.py` (21) URLs for public pages, mounted under each language prefix (paths and names: docs/SITEMAP.md).
-- `apps/pages/views.py` (16) Public pages: the landing page (the nonprofit and business pages are plain templates in urls.py).
+- `apps/pages/views.py` (12) Public pages: the landing page (the nonprofit and business pages are plain templates in urls.py).
 
 ## config
 - `config/__init__.py` (0)
