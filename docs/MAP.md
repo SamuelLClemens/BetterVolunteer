@@ -126,7 +126,7 @@ Open only the files a task needs.
 - `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (99) Better Volunteer — plan
 - `docs/SITEMAP.md` (78) Site map and navigation
-- `docs/SPRINT.md` (71) Build sprint: the prompt for a build session
+- `docs/SPRINT.md` (72) Build sprint: the prompt for a build session
 
 ## scripts
 - `scripts/check.py` (264) Project guards: run every check, report every failure, exit non-zero if any check failed.
