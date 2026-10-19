@@ -34,6 +34,8 @@ jobs:
       COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
       # Optional repository variable (docs/GO-LIVE.md): comma-separated custom host names, for example bettervolunteer.org.
       CUSTOM_HOSTS: ${{ vars.CUSTOM_HOSTS }}
+      # Optional repository variable (docs/GO-LIVE.md phase 7): set to 1 once secret bv-resend-api-key exists, to switch on sign-in emails.
+      EMAIL_ENABLED: ${{ vars.EMAIL_ENABLED }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -78,12 +80,19 @@ jobs:
       # No HTTP startup probe: Cloud Run's probe sends the instance IP as Host, which ALLOWED_HOSTS rejects. The default TCP probe is used.
       - name: Deploy the service
         run: |
+          SM_REFS="DATABASE_URL=bv-database-url:latest,DJANGO_SECRET_KEY=bv-django-secret-key:latest"
+          ENVVARS="^@^DJANGO_ALLOWED_HOSTS=${HOSTS}"
+          # Resend's SMTP login is the fixed user "resend"; the password is the API key, read from Secret Manager.
+          if [ "${EMAIL_ENABLED}" = "1" ]; then
+            SM_REFS="${SM_REFS},DJANGO_EMAIL_PASSWORD=bv-resend-api-key:latest"
+            ENVVARS="${ENVVARS}@DJANGO_EMAIL_HOST=smtp.resend.com@DJANGO_EMAIL_PORT=587@DJANGO_EMAIL_USER=resend"
+          fi
           gcloud run deploy "$SERVICE" --region "$REGION" --image "$IMAGE" \
             --service-account "bv-runtime@${PROJECT_ID}.iam.gserviceaccount.com" \
             --port 8080 --cpu 1 --memory 512Mi --cpu-boost --concurrency 8 --timeout 60s \
             --min-instances 0 --max-instances 2 \
-            --set-secrets DATABASE_URL=bv-database-url:latest,DJANGO_SECRET_KEY=bv-django-secret-key:latest \
-            --set-env-vars "^@^DJANGO_ALLOWED_HOSTS=${HOSTS}"
+            --set-secrets "$SM_REFS" \
+            --set-env-vars "$ENVVARS"
       - name: Smoke test the live service
         run: |
           set -o pipefail

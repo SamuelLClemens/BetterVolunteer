@@ -187,11 +187,12 @@ Records found on bettervolunteer.com on 2026-10-14 (public information):
 | TXT | @ | `v=spf1 include:spf.efwd.registrar-servers.com ~all` |
 
 ## Phase 7: sign-in emails with Resend [You and Claude]
-Members sign in with a passkey or an emailed code, so production cannot work for new members until email sends. The deploy workflow does not carry the email settings yet; [Claude] adds them when you have the account.
-1. [You] Create an account at resend.com and switch on two-factor authentication.
-2. [You] **Domains**, **Add domain**, `bettervolunteer.org`, region Europe. Resend lists the records to add (verification keys and sending records). Add them in Cloudflare exactly as listed, DNS only. Resend states which names it uses; confirm that none asks you to replace the main `@` MX or SPF of this domain. Click **Verify**.
-3. [You] **API Keys**, **Create**, permission **Sending access**, limited to this domain. The key is shown once. Do not paste it in a chat. Claude gives you a command with a hidden prompt that stores it in Google Secret Manager.
-4. [Claude] adds a secret, passes it to the service, sets the SMTP host, port and user from Resend's documentation, sets the sender address to `noreply@bettervolunteer.org`, and tests a real sign-in code.
+Members sign in with a passkey or an emailed code, so production cannot work for new members until email sends. The deploy carries the email settings once the repository variable `EMAIL_ENABLED` is `1` (done in step 4, after the key is stored).
+1. [You] Use a Resend account with two-factor authentication on. The free plan allows three domains and shares 100 emails a day and 3,000 a month across them.
+2. [You] **Domains**, **Add domain**, `bettervolunteer.org`, region Europe (Ireland). Resend lists the records (a `send` CNAME and a `resend._domainkey` TXT as of 2026-10-19). Add them in Cloudflare exactly as listed, DNS only; do not accept an automatic connection to Cloudflare unless you accept that Resend writes records there. Confirm that none asks you to replace the main `@` records. Click **Verify**.
+3. [You] **API Keys**, **Create API key**, permission **Sending access**, domain `bettervolunteer.org`. The key is shown once. Click its **Copy** button and tell nobody the value. In the Terminal app, from the project folder, run `PROJECT_ID=bettervolunteer-prod-4817 bash scripts/store-resend-key.sh`. It reads the clipboard, stores the key in Secret Manager as `bv-resend-api-key`, lets only the site read it and empties the clipboard.
+4. [Claude] `gh variable set EMAIL_ENABLED --repo SamuelLClemens/BetterVolunteer --body 1`, then runs the deploy workflow. The service then gets `DJANGO_EMAIL_HOST=smtp.resend.com`, port 587, user `resend` and the key as `DJANGO_EMAIL_PASSWORD`; the sender is `noreply@bettervolunteer.org`.
+5. [You and Claude] Join the pilot list in the admin, request a sign-in code on https://bettervolunteer.org and confirm that the email arrives. Switch `EMAIL_ENABLED` off (`gh variable delete EMAIL_ENABLED`) to return to no email.
 
 ## Phase 8: final checks [Claude]
 | Check | Command | Expected |
