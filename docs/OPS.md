@@ -53,5 +53,5 @@ Sources: Google Cloud free tier, Cloud Run, Secret Manager and Artifact Registry
 - Never use `/healthz` on Cloud Run: Google's front end answers it with its own 404 before the request reaches the container (measured 2026-10-16 on the run.app address; `/readyz` and other paths ending in z reach the app). The first deploy's smoke test failed on it.
 - `DJANGO_ALLOWED_HOSTS` is set by the workflow from the service URL; custom domains are added by the repository variable `CUSTOM_HOSTS` (slice B4; steps in `docs/GO-LIVE.md`). `CSRF_TRUSTED_ORIGINS` follows `ALLOWED_HOSTS` automatically.
 - Production refuses to start without `DJANGO_SECRET_KEY` and `DATABASE_URL`, so it can never fall back to a throwaway SQLite file.
-- The crowd hero lives in `local-assets/` and is excluded from the image (`.dockerignore`) until it is licensed.
+- The crowd hero ships in the image from `apps/pages/static/pages/img/` (owner's decision 2026-10-19; licence unconfirmed, see docs/PLAN.md legal item 9). `local-assets/` stays excluded.
 - Cost control is by design, not a switch: scale to zero, max 2 instances, 3 images kept, secrets limited to 3 versions.
