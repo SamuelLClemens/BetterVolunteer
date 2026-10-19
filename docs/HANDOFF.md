@@ -12,7 +12,8 @@ Two tracks run in separate sessions. Each edits only its own section below.
 
 ## Build track (build session; prompt in docs/SPRINT.md)
 - Shipped: A1, A2, A3, C1 (accounts), C2 (organizations: register, public page, dashboard, team and roles, admin approval). Owner allowed merging each slice once `guards` passes (2026-10-19).
-- Next: C4 volunteer days, then the SPRINT.md queue. Approving organizations needs a staff login at `/en/admin/` → Organizations (see Open decisions 3).
+- C4 volunteer days is a DRAFT on `feat/c4-volunteer-days`, stopped mid-slice at the owner's request (2026-10-19) to save tokens. Not green: `test_nav.py::test_members_today_get_home_and_explore_and_an_account_menu` fails, ruff reports 6 errors and 8 files need `ruff format`, `docs/MAP.md` is stale, and no screenshots were checked. Do not merge until `check.py`, `pytest` and `ruff` pass.
+- Next: finish C4 from that branch, then the SPRINT.md queue. Approving organizations needs a staff login at `/en/admin/` → Organizations (see Open decisions 3).
 - Carried from C1: ru, fr, pt-br and de lose the brand name beside "Join" on phones; admin-made users need a second code; German du/Sie (T2); rate limits per instance.
 - Carried from C2: edits to an approved page go live without a new review (E3 adds reports); a deleted sole owner passes the organization to the next team member, or it closes; `orgs` strings are untranslated outside English until T1.
 - Tests for signed-in pages: `scripts/shot.py --cookie sessionid=<dev session>` against a local server on a seeded dev database (synthetic people at example.com).

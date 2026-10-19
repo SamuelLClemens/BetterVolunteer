@@ -1,0 +1,7 @@
+{# One of the organization's days as a card: when, the sign-up count and a link to edit it. #}
+{% load i18n %}
+<li class="card day{% if event.is_cancelled %} is-cancelled{% endif %}">
+  <h3><a href="{% url 'events:edit' org=org.slug pk=event.pk %}">{{ event.title }}</a></h3>
+  <p>{% include "events/_when.html" %}</p>
+  <p class="day-state">{% if event.is_cancelled %}{% translate "Cancelled" %}{% elif event.capacity is None %}{% blocktranslate trimmed count count=event.taken %}{{ count }} person signed up{% plural %}{{ count }} people signed up{% endblocktranslate %}{% else %}{% blocktranslate trimmed with taken=event.taken total=event.capacity %}{{ taken }} of {{ total }} places taken{% endblocktranslate %}{% endif %}</p>
+</li>

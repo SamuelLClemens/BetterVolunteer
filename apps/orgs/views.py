@@ -9,6 +9,8 @@ from django.utils.http import urlencode
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_http_methods, require_safe
 
+from apps.events import services as days
+
 from . import services
 from .access import manage
 from .forms import OrganizationForm, RegisterForm
@@ -49,13 +51,19 @@ def page(request, org):
     role = services.role_of(request.user, org)
     if not org.is_approved and role is None:
         raise Http404
-    return render(request, "orgs/page.html", {"org": org, "role": role})
+    context = {"org": org, "role": role, "days": days.public_for_org(org) if org.is_approved else []}
+    return render(request, "orgs/page.html", context)
 
 
 @require_safe
 @manage
 def dashboard(request, org, mine):
-    context = {"org": org, "mine": mine, "people": org.memberships.count()}
+    context = {
+        "org": org,
+        "mine": mine,
+        "people": org.memberships.count(),
+        "soon": days.for_org(org, soon=True) if org.kind == "nonprofit" else [],
+    }
     return render(
         request, "orgs/dashboard.html", context | {"can_edit": services.may_edit(mine.role)}
     )

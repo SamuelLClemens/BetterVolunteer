@@ -2,6 +2,8 @@
 
 import pytest
 
+pytestmark = pytest.mark.django_db
+
 
 def test_opportunities_open_without_an_account(client):
     response = client.get("/en/opportunities/")

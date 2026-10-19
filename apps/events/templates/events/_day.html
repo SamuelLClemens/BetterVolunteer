@@ -1,0 +1,12 @@
+{# One volunteer day as a card: title, organization, when, where and its state (cancelled, full or places left). #}
+{% load i18n %}
+<li class="card day{% if event.is_cancelled %} is-cancelled{% endif %}">
+  <h3><a href="{{ event.get_absolute_url }}">{{ event.title }}</a></h3>
+  <p class="day-org">{{ event.org.name }}</p>
+  <p>{% include "events/_when.html" %}</p>
+  <p>{{ event.venue_name }}{% if event.city %}, {{ event.city }}{% endif %}</p>
+  {% if event.is_cancelled %}<p class="day-state">{% translate "Cancelled" %}</p>
+  {% elif event.has_ended %}<p class="day-state">{% translate "Ended" %}</p>
+  {% elif event.is_full %}<p class="day-state">{% translate "Full" %}</p>
+  {% elif event.spots_left is not None %}<p class="day-state">{% blocktranslate trimmed count count=event.spots_left %}{{ count }} place left{% plural %}{{ count }} places left{% endblocktranslate %}</p>{% endif %}
+</li>

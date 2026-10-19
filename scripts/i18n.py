@@ -55,7 +55,30 @@ def strings_in(feature):
         elif path.suffix == ".py" and not {"tests", "migrations"} & set(path.parts):
             for match in PYTHON_CALL.finditer(path.read_text(encoding="utf-8")):
                 found.setdefault(match.group(2), rel)
+    for text, rel in data_labels(feature).items():
+        found.setdefault(text, rel)
     return found
+
+
+def data_labels(feature):
+    """English "label" values in the feature's own data files (apps/<feature>/data/*.json, e.g. its causes)."""
+    found = {}
+    for path in sorted((APPS / feature / "data").glob("*.json")):
+        for text in labels_in(json.loads(path.read_text(encoding="utf-8"))):
+            found.setdefault(text, str(path.relative_to(ROOT)))
+    return found
+
+
+def labels_in(node):
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key == "label" and isinstance(value, str):
+                yield value
+            else:
+                yield from labels_in(value)
+    elif isinstance(node, list):
+        for item in node:
+            yield from labels_in(item)
 
 
 def po_path(feature, lang):
