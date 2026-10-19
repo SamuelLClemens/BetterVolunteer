@@ -1,0 +1,18 @@
+{# The calendar's controls: previous and next month around the month and year heading, then Today, the Month or List view and, when signed in, All days or Mine. #}
+{% load i18n %}
+<nav class="month-nav" aria-label="{% translate 'Month' %}">
+  {% if nav.previous %}<a href="{{ nav.previous }}" rel="prev">{% translate "Previous month" %}</a>{% else %}<span class="is-off">{% translate "Previous month" %}</span>{% endif %}
+  <h2 id="month-title">{{ first|date:"YEAR_MONTH_FORMAT" }}</h2>
+  {% if nav.next %}<a href="{{ nav.next }}" rel="next">{% translate "Next month" %}</a>{% else %}<span class="is-off">{% translate "Next month" %}</span>{% endif %}
+</nav>
+<div class="cal-tools">
+  <p class="tabs"><a href="{{ nav.today }}">{% translate "Today" %}</a></p>
+  <nav class="tabs" aria-label="{% translate 'View' %}">
+    <a href="{{ nav.month_view }}"{% if view == "month" %} aria-current="true"{% endif %}>{% translate "Month" %}</a>
+    <a href="{{ nav.list_view }}"{% if view == "list" %} aria-current="true"{% endif %}>{% translate "List" %}</a>
+  </nav>
+  {% if user.is_authenticated %}<nav class="tabs" aria-label="{% translate 'Show' %}">
+    <a href="{{ nav.all }}"{% if not only_mine %} aria-current="true"{% endif %}>{% translate "All days" %}</a>
+    <a href="{{ nav.mine }}"{% if only_mine %} aria-current="true"{% endif %}>{% translate "Mine" %}</a>
+  </nav>{% endif %}
+</div>

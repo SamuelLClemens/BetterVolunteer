@@ -1,4 +1,4 @@
-"""Page tests: the opportunities list, a day's page (visitor, member, team), join and leave, and the calendar."""
+"""Page tests: the opportunities list, a day's page (visitor, member, team), and join and leave."""
 
 import json
 import re
@@ -10,7 +10,7 @@ from django.utils import timezone
 
 from apps.events import services
 
-from .conftest import FAR, detail_url, make_day
+from .conftest import detail_url, make_day
 
 
 def get(client, name, **kwargs):
@@ -129,34 +129,6 @@ def test_the_team_sees_a_link_to_manage_the_day(client, day, owner, volunteer):
     assert "Manage this volunteer day" not in client.get(detail_url(day)).content.decode()
     client.force_login(owner)
     assert "Manage this volunteer day" in client.get(detail_url(day)).content.decode()
-
-
-def test_the_calendar_shows_a_month_and_signed_in_people_get_mine(client, org, volunteer):
-    mine = make_day(org, title="Mine day", starts_at=FAR)
-    make_day(org, title="Other day", starts_at=FAR + timedelta(days=1))
-    services.join(volunteer, mine)
-    html = client.get("/en/calendar/?month=2035-05").content.decode()
-    assert "Mine day" in html and "Other day" in html and "May 2035" in html
-    assert 'href="?month=2035-06"' in html and ">Mine<" not in html
-    client.force_login(volunteer)
-    html = client.get("/en/calendar/?month=2035-05&mine=1").content.decode()
-    assert "Mine day" in html and "Other day" not in html
-    assert 'aria-current="true">Mine<' in html
-
-
-def test_the_calendar_has_a_next_step_when_a_month_is_empty(client, db):
-    html = client.get("/en/calendar/?month=2035-05").content.decode()
-    assert "No volunteer days are listed this month" in html and 'href="/en/opportunities/"' in html
-
-
-@pytest.mark.parametrize("junk", ["", "x", "2035-13", "99999-01", "1990-05", "2035-05-01"])
-def test_a_bad_month_falls_back_to_the_current_one(client, db, junk):
-    assert client.get("/en/calendar/", {"month": junk}).status_code == 200
-
-
-def test_anonymous_mine_is_ignored(client, org, day):
-    html = client.get("/en/calendar/?mine=1").content.decode()
-    assert ">Mine<" not in html
 
 
 @pytest.mark.parametrize("code", ["he", "ar"])

@@ -282,10 +282,6 @@ msgid "No volunteer days are listed this month"
 msgstr ""
 
 #: apps/events/templates/events/calendar.html
-msgid "Look at the next month, or find a day you can join."
-msgstr ""
-
-#: apps/events/templates/events/calendar.html
 msgid "Find volunteer opportunities near you"
 msgstr ""
 
@@ -655,4 +651,52 @@ msgstr ""
 
 #: apps/events/templates/events/list.html
 msgid "Showing the first %(shown)s. Narrow your search to see the rest."
+msgstr ""
+
+#: apps/events/monthgrid.py
+msgid "%(date)s, no volunteer days"
+msgstr ""
+
+#: apps/events/templates/events/_calendar_bar.html
+msgid "View"
+msgstr ""
+
+#: apps/events/templates/events/_calendar_bar.html
+msgid "List"
+msgstr ""
+
+#: apps/events/templates/events/_calendar_bar.html
+msgid "Show"
+msgstr ""
+
+#: apps/events/templates/events/_calendar_empty.html
+msgid "Look at another date, or find a day you can join."
+msgstr ""
+
+#: apps/events/templates/events/_calendar_empty.html
+msgid "Run a nonprofit?"
+msgstr ""
+
+#: apps/events/templates/events/_calendar_empty.html
+msgid "See how to post a volunteer day"
+msgstr ""
+
+#: apps/events/templates/events/_calendar_empty.html
+msgid "You have no volunteer days on %(weekday)s, %(when)s"
+msgstr ""
+
+#: apps/events/templates/events/_calendar_empty.html
+msgid "No volunteer days on %(weekday)s, %(when)s"
+msgstr ""
+
+#: apps/events/templates/events/_calendar_grid.html
+msgid "+%(count)s more"
+msgstr ""
+
+#: apps/events/templates/events/calendar.html
+msgid "Choose a date"
+msgstr ""
+
+#: apps/events/templates/events/calendar.html
+msgid "%(count)s volunteer day this month. Choose a date to see it.{% plural %}%(count)s volunteer days this month. Choose a date to see them."
 msgstr ""
