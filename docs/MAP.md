@@ -93,12 +93,12 @@ Open only the files a task needs.
 - `apps/core/apps.py` (7) App registration for core: the shell, navigation, languages, health check and security headers.
 - `apps/core/context.py` (50) Template context for the shell: navigation for this person's context and this page's address in every language.
 - `apps/core/middleware.py` (13) Security header Django does not set itself: Permissions-Policy (location for this site only; no camera or microphone).
-- `apps/core/nav.py` (99) Navigation for each context (visitor, member, nonprofit, business) as set out in docs/SITEMAP.md; an item appears once its page exists.
+- `apps/core/nav.py` (100) Navigation for each context (visitor, member, nonprofit, business) as set out in docs/SITEMAP.md; an item appears once its page exists.
 - `apps/core/static/core/menu.css` (97) Account menu (signed-in members) and one-time notices above the page; the shell's language menu pattern.
 - `apps/core/static/core/shell.css` (254) App shell: top bar, language menu, phone bottom bar and footer (dark brand chrome in both themes).
 - `apps/core/templates/core/_account_menu.html` (10) Account menu for signed-in people: their name, the organizations they run, the account pages that exist (Settings now; Hours and People later) and Log out.
 - `apps/core/templates/core/_bottombar.html` (6) Phone-only bottom tab bar for this context, shown once it has two or more items; hidden on wide screens.
-- `apps/core/templates/core/_footer.html` (15) Site footer: name, mission line, the three doors and links to every language version (for people and search engines).
+- `apps/core/templates/core/_footer.html` (16) Site footer: name, mission line, the three doors and links to every language version (for people and search engines).
 - `apps/core/templates/core/_header.html` (13) Top bar: logo and name, this context's navigation on wide screens, Join for visitors or the account menu for members, and the language menu.
 - `apps/core/templates/core/_icon.html` (18) Inline SVG icons by name (decorative: the visible text label carries the meaning); nav.py and the page templates use these names.
 - `apps/core/templates/core/_lang_switcher.html` (9) Language menu without JavaScript: a details element listing this page in every language.
@@ -106,7 +106,7 @@ Open only the files a task needs.
 - `apps/core/templates/core/base.html` (32) Page skeleton: language and text direction, links to every language version, shell, messages, the content block and page scripts.
 - `apps/core/tests/bare_urls.py` (6) Navigation test URL map with only the landing and audience pages, for checking that the phone bar needs two items.
 - `apps/core/tests/future_urls.py` (32) Navigation test URL map: today's pages plus stand-ins for pages that later slices build (docs/SITEMAP.md).
-- `apps/core/tests/test_nav.py` (86) Navigation tests: each context shows only pages that exist, organisation pages carry the organisation, and the bar needs two items.
+- `apps/core/tests/test_nav.py` (90) Navigation tests: each context shows only pages that exist, organisation pages carry the organisation, and the bar needs two items.
 - `apps/core/tests/test_shell.py` (51) Shell tests: language prefixes, text direction, language links, health check and security headers.
 - `apps/core/views.py` (9) Core views: the health check used by hosting and uptime monitors.
 
@@ -165,10 +165,10 @@ Open only the files a task needs.
 - `apps/home/README.md` (7) home: the signed-in member's start page
 - `apps/home/__init__.py` (0)
 - `apps/home/apps.py` (7) App registration for home: the signed-in member's start page (Now, Next, hours, level; more arrives with later slices).
-- `apps/home/templates/home/index.html` (41) Member home: greeting, one primary action (find a volunteer day), team invitations and the cards that fill in as hours, check-in and levels arrive.
+- `apps/home/templates/home/index.html` (44) Member home: greeting, one primary action (find a volunteer day), team invitations and the cards that fill in as hours, check-in and levels arrive.
 - `apps/home/tests/test_home.py` (40) Member home tests: a login is needed, the page greets by name and offers one action, and it lays out right to left.
 - `apps/home/urls.py` (8) URLs for the member home, mounted under each language prefix (path and name: docs/SITEMAP.md).
-- `apps/home/views.py` (20) Member home: a signed-in person's start page; Now, Next, hours and level fill in as their slices arrive.
+- `apps/home/views.py` (22) Member home: a signed-in person's start page with Now, Next, hours and level.
 
 ## apps/hours
 - `apps/hours/README.md` (12) hours: logged volunteer hours, the verification queue and the audit trail (C6)
@@ -196,6 +196,29 @@ Open only the files a task needs.
 - `apps/hours/urls.py` (14) URLs for hours, mounted under each language prefix (paths and names: docs/SITEMAP.md).
 - `apps/hours/verify.py` (76) The organization's side: the verification queue, and one entry with its audit trail where a team member decides.
 - `apps/hours/views.py` (84) A volunteer's own hours: totals and entries, logging hours (by hand or for a day joined) and withdrawing waiting ones.
+
+## apps/levels
+- `apps/levels/README.md` (11) levels: 30 levels, the member card and the business verify page (C9)
+- `apps/levels/__init__.py` (0)
+- `apps/levels/apps.py` (7) App registration for levels: the 30-level ladder, the member card and the business verify page (slice C9).
+- `apps/levels/ladder.py` (64) The 30 levels, read once from data/levels.json; names and fruits are translated when shown.
+- `apps/levels/models.py` (17) A member's card number: random, never the database id. The level itself is computed from verified hours, not stored.
+- `apps/levels/services.py` (169) Level rules: the level and progress come from verified hours (read only), the card gets a random number, and a short-lived signed token lets a business check it.
+- `apps/levels/static/levels/ladder.css` (249) Levels pages: the ladder, the member's standing and progress bar, the member card and the business verify page (logical properties only).
+- `apps/levels/static/levels/levels.css` (195) Level badge and ladder: one colour per level (--level-1 to --level-30), the filled and locked badge, the ladder and the progress bar (logical properties only).
+- `apps/levels/templates/levels/_badge.html` (2) Level badge. Include with `level` (a levels.ladder.Level) and `locked` (true when the level is not reached yet: a lock in the level's colour on an outline). The fruit has its name in text and in the label, never the emoji alone. Pages load levels/levels.css.
+- `apps/levels/templates/levels/card.html` (37) The member card: name, level badge, a random card number and a QR code, link and code a business can check for the next few minutes.
+- `apps/levels/templates/levels/ladder.html` (44) The ladder: all 30 levels (unlocked in colour, locked with a lock in the level's colour); a member also sees their level and the way to the next, a visitor a prompt to join.
+- `apps/levels/templates/levels/verify.html` (38) The business verify page: a valid card shows only the first name, the level and when the check ends; an expired or invalid one shows nothing about the person. Without a token it asks for the code.
+- `apps/levels/templatetags/__init__.py` (0)
+- `apps/levels/tests/__init__.py` (0)
+- `apps/levels/tests/conftest.py` (44) Shared fixtures for levels tests: synthetic people at example.com and verified hours written straight to the table (hours rules are tested in apps/hours).
+- `apps/levels/tests/test_ladder.py` (64) The ladder data: 30 distinct levels in order, hours that only rise, a colour for each, and the level reached for any number of minutes.
+- `apps/levels/tests/test_pages.py` (196) Levels pages: the public ladder, the member card (own card only) and the business verify page that shows a first name and a level, never an email, and rejects expired or tampered tokens.
+- `apps/levels/tests/test_palette.py` (63) The level colours are measured, not eyeballed: the badge ink reads at 4.5:1 on every fill, and each fill and the page text stand out in both themes.
+- `apps/levels/tests/test_services.py` (164) Level rules: the level comes from verified hours only and rises with them, the card number is random, and a card token is valid, expired or rejected.
+- `apps/levels/urls.py` (10) URLs for the member card, mounted under each language prefix (paths and names: docs/SITEMAP.md); the ladder is `pages:levels` and the verify short links are in config/urls.py.
+- `apps/levels/views.py` (79) Levels pages: the public ladder, the member's own card and the business verify page (a short link without a language prefix).
 
 ## apps/orgs
 - `apps/orgs/README.md` (15) orgs: nonprofits and businesses, their teams and admin approval (C2)
@@ -237,25 +260,26 @@ Open only the files a task needs.
 - `apps/pages/templates/pages/nonprofits.html` (44) For nonprofits: what they get, how it works and one primary action; the landing page's nonprofit door leads here.
 - `apps/pages/tests/test_audiences.py` (36) Nonprofit and business page tests: every language renders, one primary action, and links to the other doors.
 - `apps/pages/tests/test_home.py` (49) Landing page tests: brand name per language, translated tagline, the three doors and the pilot note.
-- `apps/pages/urls.py` (21) URLs for public pages, mounted under each language prefix (paths and names: docs/SITEMAP.md).
+- `apps/pages/urls.py` (24) URLs for public pages, mounted under each language prefix (paths and names: docs/SITEMAP.md).
 - `apps/pages/views.py` (12) Public pages: the landing page (the nonprofit and business pages are plain templates in urls.py).
 
 ## config
 - `config/__init__.py` (0)
 - `config/settings/__init__.py` (0)
-- `config/settings/base.py` (155) Settings shared by every environment; secrets and host names come from environment variables.
+- `config/settings/base.py` (156) Settings shared by every environment; secrets and host names come from environment variables.
 - `config/settings/dev.py` (16) Local development settings: debug on, SQLite, local hosts, and the local-only crowd hero.
 - `config/settings/prod.py` (51) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
 - `config/settings/test.py` (6) Test settings: development settings plus fast password hashing and the test client host.
-- `config/urls.py` (21) Root URL map: the health check sits outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
+- `config/urls.py` (29) Root URL map: the health check and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
 
 ## data
 - `data/README.md` (3) Editable data files
+- `data/levels.json` (36) The 30 levels: number, name, fruit (an emoji plus its name), the colour (a custom property in apps/levels/static/levels/levels.css) and the cumulative verified hours needed. Names, fruits, colours and hours are drafts, not the founder's ladder. Fruits that have no emoji show a colour dot or a related symbol until illustrations replace them. Keep numbers 1 to 30 in order and hours strictly rising; apps/levels/tests/test_ladder.py checks this. After editing a name or fruit run: uv run python scripts/i18n.py extract levels
 
 ## docs
 - `docs/GO-LIVE.md` (222) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
-- `docs/HANDOFF.md` (34) Handoff — 2026-10-19
+- `docs/HANDOFF.md` (35) Handoff — 2026-10-19
 - `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (99) Better Volunteer — plan
 - `docs/SITEMAP.md` (83) Site map and navigation
@@ -266,7 +290,7 @@ Open only the files a task needs.
 - `scripts/check_i18n.py` (52) Translation guard used by check.py: every feature has a catalogue per language; untranslated strings fail only with --release.
 - `scripts/dev.sh` (7) Local development server: compile translations, apply migrations, then serve on port 8770.
 - `scripts/gcp-bootstrap.sh` (131) One-time Google Cloud setup for Better Volunteer: project, APIs, registry, service accounts, secrets, GitHub OIDC trust, placeholder service and budget alert.
-- `scripts/i18n.py` (199) Translation catalogues per feature: extract English strings, list untranslated ones, apply translations, compile.
+- `scripts/i18n.py` (207) Translation catalogues per feature: extract English strings, list untranslated ones, apply translations, compile.
 - `scripts/map.py` (99) Generate docs/MAP.md: one line per project file (path, lines, purpose) so sessions open only what they need.
 - `scripts/shot.py` (261) Screenshots with headless Chrome over CDP (stdlib only): real layout at phone and desktop widths, saved as PNG files.
 - `scripts/smoke.py` (125) Smoke test for a running site: health check, home pages, translations, static files and security headers.

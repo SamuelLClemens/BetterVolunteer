@@ -32,6 +32,11 @@ TEMPLATE_TAG = re.compile(r"""{%\s*(?:translate|trans)\s+(["'])(.+?)\1[^%]*%}"""
 TEMPLATE_BLOCK = re.compile(r"{%\s*blocktranslate\b[^%]*%}(.+?){%\s*endblocktranslate\s*%}", re.S)
 PYTHON_CALL = re.compile(r"""\b(?:_|gettext|gettext_lazy)\(\s*(["'])(.+?)\1\s*\)""")
 TEMPLATE_VAR = re.compile(r"{{\s*(\w+)\s*}}")
+DATA_TEXT_KEYS = (
+    "label",
+    "name",
+    "fruit",
+)  # keys whose English values in a data file are translated
 
 
 def features():
@@ -61,9 +66,12 @@ def strings_in(feature):
 
 
 def data_labels(feature):
-    """English "label" values in the feature's own data files (apps/<feature>/data/*.json, e.g. its causes)."""
+    """English texts in the feature's data files: apps/<feature>/data/*.json (its causes) and data/<feature>.json (its levels)."""
     found = {}
-    for path in sorted((APPS / feature / "data").glob("*.json")):
+    paths = sorted((APPS / feature / "data").glob("*.json")) + sorted(
+        (ROOT / "data").glob(f"{feature}.json")
+    )
+    for path in paths:
         for text in labels_in(json.loads(path.read_text(encoding="utf-8"))):
             found.setdefault(text, str(path.relative_to(ROOT)))
     return found
@@ -72,7 +80,7 @@ def data_labels(feature):
 def labels_in(node):
     if isinstance(node, dict):
         for key, value in node.items():
-            if key == "label" and isinstance(value, str):
+            if key in DATA_TEXT_KEYS and isinstance(value, str):
                 yield value
             else:
                 yield from labels_in(value)

@@ -1,0 +1,38 @@
+{# The business verify page: a valid card shows only the first name, the level and when the check ends; an expired or invalid one shows nothing about the person. Without a token it asks for the code. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Check a member card" %} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'levels/ladder.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-businesses" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Business check" %}</p>
+  <h1 id="page-title">{% translate "Check a member card" %}</h1>
+</section>
+
+<section class="section verify" aria-live="polite">
+  {% if check.valid %}
+  <div class="card verdict verdict-valid">
+    <p class="verdict-state">{% translate "Valid card" %}</p>
+    <p class="verdict-name">{{ check.first_name|default:_("A member") }}</p>
+    {% include "levels/_badge.html" with level=check.level locked=False %}
+    <p class="verdict-level">{{ check.level.display_name }}</p>
+    <p class="verdict-note">{% translate "Only the first name and the level are shown." %}</p>
+    <p class="verdict-note">{% blocktranslate trimmed with time=check.expires_at|time %}This check is good until {{ time }}{% endblocktranslate %}</p>
+  </div>
+  {% elif check.status == "expired" %}
+  <div class="card verdict verdict-bad" role="alert">
+    <p class="verdict-state">{% translate "Expired card" %}</p>
+    <p>{% translate "This card link has expired. Ask the member to open their card again and share the new link." %}</p>
+  </div>
+  {% elif check.status == "invalid" %}
+  <div class="card verdict verdict-bad" role="alert">
+    <p class="verdict-state">{% translate "Not a valid card" %}</p>
+    <p>{% translate "This code was not recognised. Check that the whole link or code was copied, or ask the member to open their card again." %}</p>
+  </div>
+  {% endif %}
+  {% if not check.valid %}<form class="form verify-form" method="get" action="{% url 'card_check' %}">
+    <div class="field"><label for="code">{% translate "Card code or link" %}</label><input id="code" name="code" type="text" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" required></div>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Check the card" %}</button></div>
+  </form>{% endif %}
+</section>
+{% endblock %}

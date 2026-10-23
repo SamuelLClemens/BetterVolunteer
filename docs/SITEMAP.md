@@ -35,13 +35,13 @@ does not exist yet.
 | `/opportunities/<id>/check-in/`, `…/check-out/` | `checkin:in`, `checkin:out` | check in and out of a day the person joined (POST only; the day's page shows the button while check-in is open); a position is compared with the venue and dropped | C7 |
 | `/calendar/` | `events:calendar` | month grid of volunteer days, always shown (`?month=YYYY-MM&day=YYYY-MM-DD&view=list&mine=1`); the chosen date is listed beneath; "Mine" when signed in | C4, calendar grid |
 | `/nonprofits/`, `/businesses/` | `pages:nonprofits`, `pages:businesses` | what each gets; Register | A3, B3 |
-| `/levels/`, `/plans/`, `/about/` | `pages:levels`, `pages:plans`, `pages:about` | levels, sponsorship plans, story and team | B3 |
+| `/levels/`, `/plans/`, `/about/` | `pages:levels`, `pages:plans`, `pages:about` | levels (all 30, public; built in `apps/levels`), sponsorship plans, story and team | B3, C9 |
 | `/login/`, `/join/?as=<door>` | `accounts:login`, `accounts:join` | passkey or email code; sign-up keeps the door | C1 |
 | `/settings/` | `accounts:settings` | account, passkeys, your data; privacy and notifications arrive with their features | C1 |
 | `/settings/export/`, `/settings/delete/` | `accounts:export`, `accounts:delete` | download my data (JSON); delete my account | C1 |
 | `/home/` | `home:index` | Now, Next, hours, level, suggestions; feed from E2 | C1 |
 | `/hours/` | `hours:mine` | my hours: log, pending, verified | C6 |
-| `/card/` | `levels:card` | member card (offline in F1, Wallet pass in D6) | C9 |
+| `/card/` | `levels:card` | member card: own name, level, random card number and a link a business can check for 10 minutes (offline in F1, Wallet pass in D6) | C9 |
 | `/rewards/` | `rewards:mine` | level, discounts, vouchers, donate a reward | D2 |
 | `/people/` | `social:people` | people you may have met, following, invite | C12 |
 | `/profile/`, `/u/<handle>/` | `profiles:me`, `profiles:detail` | passport (members only by default) | C10 |
@@ -61,8 +61,8 @@ does not exist yet.
 Plumbing, not linked from navigation: `/accounts/…` holds django-allauth's code entry, logout and passkey pages (`account_logout`, `mfa_list_webauthn`, …); its login and sign-up addresses redirect to `/login/` and `/join/`.
 
 Short links without a language prefix, for posters and cards: `/c/<token>` (`checkin:qr`,
-the rotating check-in code, C7; Django redirects it to the visitor's language prefix), `/v/<code>` (`credentials:verify`, a service record or member
-card, C9 and C11), `/health` (A1).
+the rotating check-in code, C7; Django redirects it to the visitor's language prefix), `/v/<token>` (`card_verify`, the business check of a member card:
+first name, level, valid or expired; `/v/` is `card_check`, where a code or link is pasted; C9; C11 adds `credentials:verify` for service records), `/health` (A1).
 
 ## Navigation (`apps/core/nav.py`)
 - Visitor: Home · Explore · Calendar · Log in. Wide screens add For nonprofits, For businesses
