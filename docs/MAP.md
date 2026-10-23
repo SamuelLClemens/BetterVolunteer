@@ -217,6 +217,9 @@ Open only the files a task needs.
 - `config/urls.py` (20) Root URL map: the health check sits outside language prefixes; every page lives under /<language>/.
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
 
+## data
+- `data/README.md` (3) Editable data files
+
 ## docs
 - `docs/GO-LIVE.md` (222) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
 - `docs/HANDOFF.md` (33) Handoff — 2026-10-19
