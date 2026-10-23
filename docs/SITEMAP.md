@@ -32,6 +32,7 @@ does not exist yet.
 | `/opportunities/` | `events:list` | opportunities near you: list, map, filters (`?q=&cause=&place=&when=today\|week\|month&spots=on`) | A3, C5 |
 | `/opportunities/<id>/` | `events:detail` | a volunteer day: join, add to calendar, check in | C4, C7 |
 | `/opportunities/<id>/join/`, `…/leave/`, `…/day.ics` | `events:join`, `events:leave`, `events:ics` | join and leave (POST only); the day as a calendar file | C4 |
+| `/opportunities/<id>/check-in/`, `…/check-out/` | `checkin:in`, `checkin:out` | check in and out of a day the person joined (POST only; the day's page shows the button while check-in is open); a position is compared with the venue and dropped | C7 |
 | `/calendar/` | `events:calendar` | month grid of volunteer days, always shown (`?month=YYYY-MM&day=YYYY-MM-DD&view=list&mine=1`); the chosen date is listed beneath; "Mine" when signed in | C4, calendar grid |
 | `/nonprofits/`, `/businesses/` | `pages:nonprofits`, `pages:businesses` | what each gets; Register | A3, B3 |
 | `/levels/`, `/plans/`, `/about/` | `pages:levels`, `pages:plans`, `pages:about` | levels, sponsorship plans, story and team | B3 |
@@ -49,6 +50,7 @@ does not exist yet.
 | `/o/<org>/manage/` | `orgs:dashboard` | today, waiting for verification, totals | C2 |
 | `/o/<org>/manage/days/` | `events:manage` | volunteer days; live check-in board | C4, C7 |
 | `/o/<org>/manage/days/new/`, `…/<id>/`, `…/<id>/cancel/` | `events:new`, `events:edit`, `events:cancel` | post a day; edit it and see who signed up; cancel (POST only) | C4 |
+| `/o/<org>/manage/days/<id>/code/` | `checkin:code` | the venue's rotating check-in QR code, for a screen at the entrance (the live board itself is on `events:manage`) | C7 |
 | `/o/<org>/manage/verify/` | `hours:queue` | verification queue | C6 |
 | `/o/<org>/manage/volunteers/` | `ratings:volunteers` | volunteers, private ratings, endorsements | C8 |
 | `/o/<org>/manage/offers/`, `…/scan/` | `rewards:offers`, `rewards:scan` | rewards on offer; scan a member card | D2 |
@@ -59,7 +61,7 @@ does not exist yet.
 Plumbing, not linked from navigation: `/accounts/…` holds django-allauth's code entry, logout and passkey pages (`account_logout`, `mfa_list_webauthn`, …); its login and sign-up addresses redirect to `/login/` and `/join/`.
 
 Short links without a language prefix, for posters and cards: `/c/<token>` (`checkin:qr`,
-the rotating check-in code, C7), `/v/<code>` (`credentials:verify`, a service record or member
+the rotating check-in code, C7; Django redirects it to the visitor's language prefix), `/v/<code>` (`credentials:verify`, a service record or member
 card, C9 and C11), `/health` (A1).
 
 ## Navigation (`apps/core/nav.py`)

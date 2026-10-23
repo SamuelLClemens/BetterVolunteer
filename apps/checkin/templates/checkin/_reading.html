@@ -1,0 +1,2 @@
+{# Hidden fields the page fills with the phone's position when the person taps; the rule is in services.measure: the position is compared with the venue, then dropped. #}
+<input type="hidden" name="lat" value=""><input type="hidden" name="lng" value=""><input type="hidden" name="accuracy" value="">{% if token %}<input type="hidden" name="token" value="{{ token }}">{% endif %}

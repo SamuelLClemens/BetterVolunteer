@@ -188,7 +188,9 @@ def decide(actor, entry, verdict, note=""):
 
 
 def of_user(user):
-    return HourEntry.objects.filter(user=user).select_related("org", "event", "decided_by")
+    return HourEntry.objects.filter(user=user).select_related(
+        "org", "event", "decided_by", "checkin"
+    )
 
 
 def days_to_log(user):
@@ -234,7 +236,7 @@ def queue(org):
     cutoff = timezone.now() - timedelta(days=OVERDUE_DAYS)
     pending = list(
         org.hour_entries.filter(status="pending")
-        .select_related("user", "event")
+        .select_related("user", "event", "checkin")
         .order_by("created_at", "id")[:QUEUE_SHOWN]
     )
     return [e for e in pending if e.created_at <= cutoff], [
@@ -245,7 +247,7 @@ def queue(org):
 def recently_decided(org):
     return (
         org.hour_entries.filter(status__in=["verified", "declined"])
-        .select_related("user", "decided_by")
+        .select_related("user", "decided_by", "checkin")
         .order_by("-decided_at", "-id")[:DECIDED_SHOWN]
     )
 

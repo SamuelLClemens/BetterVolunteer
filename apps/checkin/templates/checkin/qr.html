@@ -1,0 +1,24 @@
+{# Where a scanned venue code lands: the day it belongs to and check-in one tap away; a visitor logs in first, an old code says so and points to the screen at the venue. #}
+{% extends "core/base.html" %}
+{% load i18n static checkin %}
+{% block title %}{% translate "Check in" %} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'checkin/checkin.css' %}">{% endblock %}
+{% block scripts %}<script src="{% static 'checkin/checkin.js' %}" defer></script>{% endblock %}
+{% block content %}
+{% if expired %}<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Check in" %}</p>
+  <h1 id="page-title">{% translate "This code has expired" %}</h1>
+  <p class="lead">{% translate "Codes change every 30 seconds so they cannot be shared. Scan the code on the screen at the venue again." %}</p>
+  <div class="actions"><a class="btn btn-primary" href="{% url 'events:calendar' %}">{% translate "Open the calendar" %}</a></div>
+</section>
+{% else %}<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <p class="eyebrow">{{ event.org.name }}</p>
+  <h1 id="page-title">{{ event.title }}</h1>
+  <p class="lead">{% include "events/_when.html" %}</p>
+  <div class="actions">
+    {% if not user.is_authenticated %}<a class="btn btn-primary" href="{{ login_url }}">{% translate "Log in to check in" %}</a>
+    {% elif state.active %}{% checkin_panel event token=token %}
+    {% else %}<p class="day-notice" role="status">{{ state.reason }}</p><a class="btn btn-primary" href="{{ event.get_absolute_url }}">{% translate "Open this volunteer day" %}</a>{% endif %}
+  </div>
+</section>{% endif %}
+{% endblock %}

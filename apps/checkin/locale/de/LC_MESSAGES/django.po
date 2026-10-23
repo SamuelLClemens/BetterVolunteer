@@ -1,0 +1,318 @@
+#
+msgid ""
+msgstr ""
+"Language: de\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/checkin/models.py
+msgid "Location"
+msgstr ""
+
+#: apps/checkin/models.py
+msgid "Code at the venue"
+msgstr ""
+
+#: apps/checkin/models.py
+msgid "Here now"
+msgstr ""
+
+#: apps/checkin/models.py
+msgid "Verified"
+msgstr ""
+
+#: apps/checkin/models.py
+msgid "Waiting for review"
+msgstr ""
+
+#: apps/checkin/models.py
+msgid "No hours"
+msgstr ""
+
+#: apps/checkin/models.py
+msgid "Outside the venue radius"
+msgstr ""
+
+#: apps/checkin/models.py
+msgid "Position not shared or too vague"
+msgstr ""
+
+#: apps/checkin/models.py
+msgid "Too far from the previous check-in to have travelled in the time"
+msgstr ""
+
+#: apps/checkin/models.py
+msgid "Same position reading as earlier check-ins"
+msgstr ""
+
+#: apps/checkin/models.py
+msgid "Check-out time is before the check-in"
+msgstr ""
+
+#: apps/checkin/services.py
+msgid "This volunteer day was cancelled."
+msgstr ""
+
+#: apps/checkin/services.py
+msgid "Join this volunteer day before you check in."
+msgstr ""
+
+#: apps/checkin/services.py
+msgid "You already checked out of this volunteer day."
+msgstr ""
+
+#: apps/checkin/services.py
+msgid "The time to check out has passed. Log your hours by hand."
+msgstr ""
+
+#: apps/checkin/services.py
+msgid "You are already checked in."
+msgstr ""
+
+#: apps/checkin/services.py
+msgid "You already logged hours for this volunteer day."
+msgstr ""
+
+#: apps/checkin/services.py
+msgid "Check-in opens at %(time)s."
+msgstr ""
+
+#: apps/checkin/services.py
+msgid "This volunteer day has ended. If you were there, log your hours by hand."
+msgstr ""
+
+#: apps/checkin/services.py
+msgid "That code has expired. Scan the code on the screen again."
+msgstr ""
+
+#: apps/checkin/services.py
+msgid "You cannot check in to this volunteer day."
+msgstr ""
+
+#: apps/checkin/services.py
+msgid "You have not checked in to this volunteer day."
+msgstr ""
+
+#: apps/checkin/services.py
+msgid "The check-out is dated before the check-in, so no hours were recorded. Log your hours by hand if you were there."
+msgstr ""
+
+#: apps/checkin/services.py
+msgid "You were there for less than %(time)s, so no hours were recorded."
+msgstr ""
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Happening now"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "here"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "left"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "not here yet"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "flagged"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Review these hours"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Nobody has checked in yet."
+msgstr ""
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Show the check-in code"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Here since %(time)s"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Left at %(time)s"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Checked in"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "position not shared or too vague"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Checked out"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Flags"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Verified by"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "inside the radius (%(metres)s m from the pin)"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "outside the radius (%(metres)s m from the pin)"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "Now"
+msgstr "Jetzt"
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "Check out"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "Check in"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "No volunteer day is happening right now. When you join one, check-in opens here."
+msgstr "Derzeit findet kein Einsatztag statt. Sobald Sie an einem teilnehmen, wird hier der Check-in angezeigt."
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "You checked in at %(time)s."
+msgstr ""
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Finding your position…"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "We could not find your position. Tap again to check in without it; the team will review your hours."
+msgstr ""
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Check in without location"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Your phone's position is compared with the venue once, now. It is not saved, and nothing follows you after you check in."
+msgstr ""
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "We could not find your position. Tap again to check out without it; the team will review your hours."
+msgstr ""
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Check out without location"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Check out when you leave. Your phone's position is compared with the venue once, then dropped."
+msgstr ""
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "You did not check out in time, so no hours were recorded."
+msgstr ""
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Log your hours by hand"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "My hours"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "You checked in at %(in)s and out at %(out)s."
+msgstr ""
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "%(time)s verified."
+msgstr ""
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "%(time)s are waiting for the team to review."
+msgstr ""
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Check-in code"
+msgstr ""
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Code to scan"
+msgstr ""
+
+#: apps/checkin/templates/checkin/code.html
+msgid "QR code for check-in"
+msgstr ""
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Volunteers who joined this day scan the code with their phone camera."
+msgstr ""
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Check-in has closed for this day"
+msgstr ""
+
+#: apps/checkin/templates/checkin/code.html
+msgid "People can no longer check in or out. Volunteers can log hours by hand, and you verify them in the queue."
+msgstr ""
+
+#: apps/checkin/templates/checkin/code.html
+msgid "The code appears when check-in opens"
+msgstr ""
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Back to the live board"
+msgstr ""
+
+#: apps/checkin/templates/checkin/code.html
+msgid "The code changes every %(seconds)s seconds, and a photo of it stops working after two minutes."
+msgstr ""
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Check-in opens at %(time)s, half an hour before the day starts."
+msgstr ""
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "This code has expired"
+msgstr ""
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "Codes change every 30 seconds so they cannot be shared. Scan the code on the screen at the venue again."
+msgstr ""
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "Open the calendar"
+msgstr ""
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "Log in to check in"
+msgstr ""
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "Open this volunteer day"
+msgstr ""
+
+#: apps/checkin/views.py
+msgid "You checked out. Your %(time)s are verified and now count."
+msgstr ""
+
+#: apps/checkin/views.py
+msgid "You checked out. Your %(time)s are waiting for the team to review (%(why)s)."
+msgstr ""
+
+#: apps/checkin/views.py
+msgid "You checked out. %(why)s"
+msgstr ""
+
+#: apps/checkin/views.py
+msgid "You are checked in. Check out when you leave."
+msgstr ""
