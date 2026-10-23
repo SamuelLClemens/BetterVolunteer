@@ -1,0 +1,235 @@
+/* Levels pages: the ladder, the member's standing and progress bar, the member card and the business verify page (logical properties only). */
+.ladder-note {
+  max-inline-size: 46rem;
+  margin: var(--s-4) auto 0;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.ladder {
+  display: grid;
+  gap: var(--s-3);
+  max-inline-size: 46rem;
+  margin: var(--s-5) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ladder-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-2) var(--s-3);
+  align-items: center;
+  padding: var(--s-3) var(--s-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.ladder-step > .level-badge {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.ladder-text {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.ladder-state {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.ladder-name,
+.ladder-need,
+.ladder-state {
+  margin: 0;
+}
+
+.ladder-name {
+  font-weight: 700;
+}
+
+.ladder-need,
+.ladder-state {
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+}
+
+.ladder-step.is-current {
+  border-inline-start: 6px solid var(--accent);
+}
+
+.ladder-step.is-current .ladder-state,
+.ladder-step.is-unlocked .ladder-state {
+  color: var(--text);
+  font-weight: 700;
+}
+
+@media (min-width: 600px) {
+  .ladder-step {
+    grid-template-columns: 17rem minmax(0, 1fr) auto;
+  }
+
+  .ladder-step > .level-badge {
+    grid-column: 1;
+  }
+
+  .ladder-text {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .ladder-state {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+.standing,
+.check {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: start;
+  max-inline-size: 46rem;
+  margin: var(--s-5) auto 0;
+}
+
+.standing p,
+.check p,
+.verdict p {
+  margin: 0;
+}
+
+.standing .standing-name {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.progress {
+  inline-size: 100%;
+  block-size: 14px;
+  overflow: hidden;
+  background: var(--border);
+  border: 0;
+  border-radius: 999px;
+  appearance: none;
+}
+
+.progress::-webkit-progress-bar {
+  background: var(--border);
+}
+
+.progress::-webkit-progress-value {
+  background: var(--level);
+}
+
+.progress::-moz-progress-bar {
+  background: var(--level);
+}
+
+.member-card {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: start;
+  max-inline-size: 26rem;
+  margin-inline: auto;
+  padding: var(--s-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-block-start: 10px solid var(--level);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.member-card p {
+  margin: 0;
+}
+
+.member-brand {
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.member-name {
+  font-size: var(--fs-3);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.member-level {
+  font-weight: 700;
+}
+
+.member-number {
+  display: grid;
+  font-size: var(--fs-2);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+.member-number span {
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+  letter-spacing: 0;
+}
+
+.check-link {
+  overflow-wrap: anywhere;
+}
+
+.check-code summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.check-code[open] > * + * {
+  margin-block-start: var(--s-3);
+}
+
+.verify {
+  max-inline-size: 32rem;
+  padding-block-start: var(--s-6);
+}
+
+.verdict {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: start;
+  margin-block-end: var(--s-5);
+}
+
+.verdict .verdict-state {
+  color: var(--text);
+  font-size: var(--fs-2);
+  font-weight: 800;
+}
+
+.verdict-valid .verdict-state {
+  color: var(--accent-text);
+}
+
+.verdict-bad {
+  border-inline-start: 6px solid var(--c-coral);
+}
+
+.verdict .verdict-name {
+  color: var(--text);
+  font-size: var(--fs-4);
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.verdict .verdict-level {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.verdict-note {
+  color: var(--text-muted);
+}

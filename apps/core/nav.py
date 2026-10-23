@@ -51,6 +51,7 @@ NAV = {
 # The member's account menu (the Log out button is added by the template).
 ACCOUNT_MENU = (
     NavItem(_("Hours"), "hours:mine", "check", "C6"),
+    NavItem(_("Member card"), "levels:card", "user", "C9"),
     NavItem(_("People"), "social:people", "people", "C12"),
     NavItem(_("Settings"), "accounts:settings", "pen", "C1"),
 )

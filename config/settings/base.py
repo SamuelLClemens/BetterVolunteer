@@ -30,6 +30,7 @@ INSTALLED_APPS = [
     "apps.events",
     "apps.orgs",
     "apps.hours",
+    "apps.levels",
 ]
 
 MIDDLEWARE = [

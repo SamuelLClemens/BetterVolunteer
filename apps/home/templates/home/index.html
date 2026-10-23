@@ -1,7 +1,8 @@
 {# Member home: greeting, one primary action (find a volunteer day), team invitations and the cards that fill in as hours, check-in and levels arrive. #}
 {% extends "core/base.html" %}
-{% load i18n hours %}
+{% load i18n static hours %}
 {% block title %}{% translate "Home" %} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}">{% endblock %}
 {% block content %}
 <section class="page-head for-volunteers" aria-labelledby="page-title">
   <p class="eyebrow">{% translate "Home" %}</p>
@@ -35,7 +36,9 @@
       {% else %}<p>{% translate "You have not joined a volunteer day yet." %}</p>{% endif %}</li>
     <li class="card"><h3>{% translate "Hours and level" %}</h3>
       {% if hours.verified %}<p>{% blocktranslate trimmed with time=hours.verified|duration %}{{ time }} verified{% endblocktranslate %}</p>{% else %}<p>{% translate "Your verified hours add up here, and the first one starts your climb through 30 levels." %}</p>{% endif %}
-      <p><a href="{% url 'hours:mine' %}">{% translate "My hours" %}</a></p></li>
+      {% include "levels/_badge.html" with level=standing.level locked=False %}
+      {% if standing.next_level %}<p>{% blocktranslate trimmed with time=standing.minutes_to_next|duration number=standing.next_level.number %}{{ time }} more to reach level {{ number }}.{% endblocktranslate %}</p>{% endif %}
+      <p><a href="{% url 'hours:mine' %}">{% translate "My hours" %}</a> · <a href="{% url 'levels:card' %}">{% translate "My member card" %}</a> · <a href="{% url 'pages:levels' %}">{% translate "All levels" %}</a></p></li>
   </ul>
 </section>
 {% endblock %}

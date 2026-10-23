@@ -3,6 +3,8 @@
 from django.urls import path
 from django.views.generic import TemplateView
 
+from apps.levels import views as levels
+
 from . import views
 
 app_name = "pages"
@@ -18,4 +20,5 @@ urlpatterns = [
         TemplateView.as_view(template_name="pages/businesses.html"),
         name="businesses",
     ),
+    path("levels/", levels.ladder, name="levels"),  # the ladder is built in apps/levels (slice C9)
 ]

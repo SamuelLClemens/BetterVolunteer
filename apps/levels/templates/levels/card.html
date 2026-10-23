@@ -1,0 +1,36 @@
+{# The member card: name, level badge, a random card number and a link (and code) a business can check for the next few minutes. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Member card" %} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'levels/ladder.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Member card" %}</p>
+  <h1 id="page-title">{% translate "My member card" %}</h1>
+  <p class="lead">{% translate "Show this card to a business that thanks volunteers. It proves your level without sharing your email address." %}</p>
+</section>
+
+<section class="section" aria-labelledby="card-title">
+  <h2 id="card-title" class="visually-hidden">{% translate "Card" %}</h2>
+  <div class="member-card level-{{ standing.level.number }}">
+    <p class="member-brand">{% translate "Better Volunteer" %}</p>
+    <p class="member-name">{{ user.display_name|default:_("Member") }}</p>
+    {% include "levels/_badge.html" with level=standing.level locked=False %}
+    <p class="member-level">{{ standing.level.display_name }}</p>
+    <p class="member-number"><span>{% translate "Card number" %}</span> <bdi dir="ltr">{{ number }}</bdi></p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="check-title">
+  <h2 id="check-title">{% translate "For a business to check" %}</h2>
+  <div class="card check">
+    <p>{% blocktranslate trimmed with time=expires_at|time %}Until {{ time }}, this link shows your first name, your level and that the card is valid. Open this page again for a new one.{% endblocktranslate %}</p>
+    <p class="check-link" dir="ltr"><a href="{{ link }}">{{ link }}</a></p>
+    <details class="check-code">
+      <summary>{% translate "Show the code instead" %}</summary>
+      <p>{% blocktranslate trimmed with page=request.get_host %}A business can paste this code on its check page at {{ page }}/v/.{% endblocktranslate %}</p>
+      <p class="check-link" dir="ltr"><code>{{ token }}</code></p>
+    </details>
+  </div>
+</section>
+{% endblock %}
