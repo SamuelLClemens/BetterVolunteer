@@ -8,7 +8,7 @@
 <section class="page-head for-nonprofits" aria-labelledby="page-title">
   <p class="eyebrow">{{ org.name }}</p>
   <h1 id="page-title">{% translate "Check-in code" %}</h1>
-  <p class="lead">{{ event.title }} · {% include "events/_when.html" %}</p>
+  <p class="lead"><bdi>{{ event.title }}</bdi> · {% include "events/_when.html" %}</p>
 </section>
 <section class="section code-page" aria-labelledby="code-title">
   <h2 id="code-title" class="visually-hidden">{% translate "Code to scan" %}</h2>
