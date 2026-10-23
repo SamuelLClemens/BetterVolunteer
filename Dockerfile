@@ -17,6 +17,7 @@ COPY manage.py ./
 COPY config/ config/
 COPY apps/ apps/
 COPY static/ static/
+COPY data/ data/
 COPY scripts/i18n.py scripts/i18n.py
 # Translation catalogues (.mo files are not committed) and hashed static files.
 RUN python scripts/i18n.py compile \
@@ -36,6 +37,7 @@ COPY --from=build /app/.venv /app/.venv
 COPY --from=build /app/manage.py /app/manage.py
 COPY --from=build /app/config /app/config
 COPY --from=build /app/apps /app/apps
+COPY --from=build /app/data /app/data
 COPY --from=build /app/staticfiles /app/staticfiles
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \

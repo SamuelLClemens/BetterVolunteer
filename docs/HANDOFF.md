@@ -9,7 +9,7 @@ Two tracks run in separate sessions. Each edits only its own section below.
 - Landing page: the archived crowd hero is public from `apps/pages/static/pages/img/` (owner's decision; licence unconfirmed, legal item 9).
 - www: done. `www` AAAA `100::` Proxied, redirect rule `https://www.*` to `https://${1}` (301, query kept), Always Use HTTPS on (2026-10-19).
 - .com: nameservers moved to Cloudflare (`adam`, `jillian`) on 2026-10-19; mail records identical (7 eforward MX, SPF) and still answering. Waiting on the owner: test email to a forwarding alias, then the redirect rule and Always Use HTTPS (GO-LIVE 6.2 steps 2 to 4). Until the rule exists `https://www.bettervolunteer.com/` returns 522.
-- Next: finish 6.2 and test with `curl` → create a staff login on the live database (Open decisions 3) → request a real sign-in code → phase 8. Before C9 and D1: add `COPY data/ data/` to the Dockerfile.
+- Next: finish 6.2 and test with `curl` → create a staff login on the live database (Open decisions 3) → request a real sign-in code → phase 8.
 - Passkeys belong to the host: create none on the run.app address. Domain mapping is a Google Preview: a load balancer goes in front before the public launch.
 
 ## Build track (build session; prompt in docs/SPRINT.md)
