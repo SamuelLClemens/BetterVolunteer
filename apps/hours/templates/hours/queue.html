@@ -2,12 +2,12 @@
 {% extends "core/base.html" %}
 {% load i18n static hours %}
 {% block title %}{% translate "Verify hours" %} · {{ org.name }} · {{ block.super }}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'hours/hours.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'hours/hours.css' %}"><link rel="stylesheet" href="{% static 'checkin/checkin.css' %}">{% endblock %}
 {% block content %}
 <section class="page-head for-nonprofits" aria-labelledby="page-title">
   <p class="eyebrow">{{ org.name }}</p>
   <h1 id="page-title">{% translate "Verify hours" %}</h1>
-  <p class="lead">{% translate "Confirm the hours people gave your organization. Verified hours count toward their totals and levels, and each one names the person who verified it." %}</p>
+  <p class="lead">{% translate "Confirm the hours people gave your organization. Verified hours count toward their totals and levels, and each one names the person or rule that verified it." %}</p>
 </section>
 {% if not org.is_approved %}<p class="hours-notice" role="status">{% translate "You can verify hours once your organization is approved." %}</p>{% endif %}
 {% if not can_decide %}<p class="hours-notice" role="status">{% translate "Only owners, admins and coordinators can verify hours." %}</p>{% endif %}
@@ -34,7 +34,8 @@
   <ul class="cards">{% for entry in decided %}<li class="card entry status-{{ entry.status }}">
     <h3><a href="{% url 'hours:review' org=org.slug pk=entry.pk %}">{{ entry.user.display_name|default:_("Volunteer") }}</a></h3>
     <p>{{ entry.worked_on|day }} · {{ entry.minutes|duration }}</p>
-    <p class="entry-state">{{ entry.get_status_display }} · {% blocktranslate trimmed with name=entry.decided_by.display_name|default:_("A team member") date=entry.decided_at|day %}by {{ name }} on {{ date }}{% endblocktranslate %}</p>
+    <p class="entry-state">{{ entry.get_status_display }} · {% if entry.is_automatic %}{% blocktranslate trimmed with date=entry.decided_at|day %}automatically on {{ date }}{% endblocktranslate %}{% else %}{% blocktranslate trimmed with name=entry.decided_by.display_name|default:_("A team member") date=entry.decided_at|day %}by {{ name }} on {{ date }}{% endblocktranslate %}{% endif %}</p>
+    {% if entry.is_automatic %}<p>{{ entry.get_auto_rule_display }}</p>{% endif %}
   </li>{% endfor %}</ul>
 </section>{% endif %}
 {% endblock %}

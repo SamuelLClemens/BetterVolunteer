@@ -187,3 +187,10 @@ def test_the_level_on_the_card_rises_with_a_verified_hour_total(client, voluntee
     assert 'aria-label="Level 1, Cherry"' in client.get(CARD).content.decode()
     give_hours(volunteer, org, 3)
     assert 'aria-label="Level 2, Strawberry"' in client.get(CARD).content.decode()
+
+
+def test_the_card_draws_the_link_as_a_qr_code(client, climber):
+    client.force_login(climber)
+    html = client.get(CARD).content.decode()
+    assert 'class="check-qr" role="img" aria-label="QR code of the card link"' in html
+    assert "<svg" in html.split('class="check-qr"')[1].split("</div>")[0]

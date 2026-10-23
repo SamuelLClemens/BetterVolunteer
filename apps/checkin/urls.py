@@ -1,0 +1,13 @@
+"""URLs for check-in, mounted under each language prefix (paths and names: docs/SITEMAP.md); /c/<token> also works without the prefix."""
+
+from django.urls import path
+
+from . import organizer, views
+
+app_name = "checkin"
+urlpatterns = [
+    path("opportunities/<int:pk>/check-in/", views.check_in, name="in"),
+    path("opportunities/<int:pk>/check-out/", views.check_out, name="out"),
+    path("c/<str:token>", views.qr, name="qr"),
+    path("o/<slug:org>/manage/days/<int:pk>/code/", organizer.code, name="code"),
+]

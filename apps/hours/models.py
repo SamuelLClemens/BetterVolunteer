@@ -25,8 +25,13 @@ SOURCES = [
     ("location", _("Checked in by location")),  # C7 writes these two
     ("qr", _("Checked in by QR code")),
 ]
+AUTO_RULES = [  # the rule that verified an entry without a person: named on the entry and in its trail
+    ("geofence", _("Inside the venue radius at check-in and at check-out")),
+    ("qr_geofence", _("Scanned the venue's code, and inside the radius at check-in and check-out")),
+]
 ACTIONS = [
     ("submitted", _("Submitted")),
+    ("flagged", _("Flagged for review")),  # by the check-in rules (C7), never by a person
     ("verified", _("Verified")),
     ("declined", _("Declined")),
     ("withdrawn", _("Withdrawn")),
@@ -54,6 +59,9 @@ class HourEntry(models.Model):
     )  # who verified or declined; empty when that person later deleted their account
     decided_at = models.DateTimeField(null=True, blank=True)
     decision_note = models.CharField(max_length=300, blank=True)  # why it was declined
+    auto_rule = models.CharField(
+        max_length=20, choices=AUTO_RULES, blank=True
+    )  # set when a check-in rule verified it: no person decided it
 
     class Meta:
         ordering = ["-worked_on", "-id"]
@@ -83,6 +91,10 @@ class HourEntry(models.Model):
     @property
     def is_pending(self):
         return self.status == "pending"
+
+    @property
+    def is_automatic(self):
+        return self.status == "verified" and bool(self.auto_rule)
 
 
 class HourAudit(models.Model):

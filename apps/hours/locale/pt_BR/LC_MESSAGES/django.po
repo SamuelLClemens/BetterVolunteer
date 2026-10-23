@@ -258,10 +258,6 @@ msgid "Verify hours"
 msgstr ""
 
 #: apps/hours/templates/hours/queue.html
-msgid "Confirm the hours people gave your organization. Verified hours count toward their totals and levels, and each one names the person who verified it."
-msgstr ""
-
-#: apps/hours/templates/hours/queue.html
 msgid "You can verify hours once your organization is approved."
 msgstr ""
 
@@ -375,4 +371,36 @@ msgstr ""
 
 #: apps/hours/templatetags/hours.py
 msgid "Submitted just now"
+msgstr ""
+
+#: apps/hours/models.py
+msgid "Inside the venue radius at check-in and at check-out"
+msgstr ""
+
+#: apps/hours/models.py
+msgid "Scanned the venue's code, and inside the radius at check-in and check-out"
+msgstr ""
+
+#: apps/hours/models.py
+msgid "Flagged for review"
+msgstr ""
+
+#: apps/hours/templates/hours/_entry.html
+msgid "automatically on %(date)s"
+msgstr ""
+
+#: apps/hours/templates/hours/queue.html
+msgid "Confirm the hours people gave your organization. Verified hours count toward their totals and levels, and each one names the person or rule that verified it."
+msgstr ""
+
+#: apps/hours/templates/hours/review.html
+msgid "Source"
+msgstr ""
+
+#: apps/hours/templates/hours/review.html
+msgid "Automatic check"
+msgstr ""
+
+#: apps/hours/templates/hours/review.html
+msgid "A team member"
 msgstr ""

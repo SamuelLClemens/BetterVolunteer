@@ -6,5 +6,6 @@
 - `models.Card` holds only a random 12-character card number per person (never the database id); deleting the account deletes it, and "Download my data" includes it.
 - Card token: `services.make_token` signs `NUMBER.ISSUED` with Django's `Signer` (salt `levels.card.v1`, so the site secret is the key); `services.check` rejects a bad signature, a future time or a deleted or inactive account as invalid, and a token older than `CARD_TOKEN_MINUTES` (10) as expired. Only a valid card carries the first name and level: an expired or invalid one names nobody. The verify page answers 200, 410 (expired) or 400, with `no-store` and `noindex`, and never shows an email, hours or last name.
 - Badge: `{% include "levels/_badge.html" with level=level locked=True %}` (any page; load `levels/levels.css`). Filled in the level's colour when unlocked; a lock and outline in that colour when locked; the fruit is always in text and in `aria-label`. `levels.css` holds `--level-1` to `--level-30`, measured by `tests/test_palette.py` (ink 4.5:1 on each fill, fills 3:1 against both themes).
-- Not yet: a QR image of the link (C7 brings a QR renderer: add it to `card.html`), the offline card (F1), the Wallet pass (D6), redemption by scan (D2).
+- The card shows the link as a QR image too (`apps.checkin.rotating.svg`, segno, inline SVG, dark on white); the link and the code stay as text for a business without a scanner.
+- Not yet: the offline card (F1), the Wallet pass (D6), redemption by scan (D2).
 - Tests: `tests/` (data and palette, rules, pages).

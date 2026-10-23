@@ -8,7 +8,7 @@ Open only the files a task needs.
 - `README.md` (5) Better Volunteer
 - `conftest.py` (11) Test setup: compile translation catalogues before any test renders a page.
 - `manage.py` (16) Django command-line entry point; local commands use the development settings by default.
-- `pyproject.toml` (51) Python project: dependencies (managed by uv), test runner and linter settings.
+- `pyproject.toml` (52) Python project: dependencies (managed by uv), test runner and linter settings.
 
 ## .claude
 - `.claude/launch.json` (11)
@@ -54,6 +54,38 @@ Open only the files a task needs.
 - `apps/accounts/tests/test_user.py` (26) User model tests: email identity, normalisation, superuser flags and the admin add page.
 - `apps/accounts/urls.py` (42) URLs for accounts, mounted under each language prefix: our pages (paths and names: docs/SITEMAP.md) and allauth's plumbing.
 - `apps/accounts/views.py` (128) Account pages: log in, join, settings, data export and delete (the sign-in flows themselves are django-allauth's).
+
+## apps/checkin
+- `apps/checkin/README.md` (15) checkin: location check-in and check-out, the rotating venue code, auto-verification and risk flags (C7)
+- `apps/checkin/__init__.py` (0)
+- `apps/checkin/admin.py` (21) Admin for check-ins: staff can look them up (who, when, which checks, which flags), but nothing here can change or delete them.
+- `apps/checkin/apps.py` (7) App registration for checkin: location check-in and check-out, the rotating venue code, auto-verification and risk flags (slice C7).
+- `apps/checkin/forms.py` (34) The position a phone sends with a check-in: checked against the geofence in the request and never stored.
+- `apps/checkin/models.py` (81) One person's check-in at one volunteer day: when they came and left, what each position check said (never the position), the flags raised and the hours that followed.
+- `apps/checkin/organizer.py` (41) The organization's check-in code screen: a rotating QR code for the entrance of a day that is open for check-in.
+- `apps/checkin/risk.py` (56) Risk flags for check-ins: each rule compares one check-in with the person's earlier ones (venues and times, never a stored position).
+- `apps/checkin/rotating.py` (29) The venue's rotating check-in code: a short-lived signed token for one volunteer day, drawn as a QR code (signed with the site's secret key; nothing is stored).
+- `apps/checkin/services.py` (267) Check-in rules: who may check in and out and when, the position check at each end (the position is never kept), the risk flags, and what happens to the hours.
+- `apps/checkin/static/checkin/checkin.css` (142) Check-in: the panel on a day's page, the live board for the team and the venue's code screen (logical properties only).
+- `apps/checkin/static/checkin/checkin.js` (29) Check in and out: the browser reads the position once, on the tap, and sends it with the form; nothing is kept in this page.
+- `apps/checkin/static/checkin/live.js` (22) Live board and rotating code: every few seconds read this page again and swap in the parts marked data-live; nothing else changes.
+- `apps/checkin/templates/checkin/_board.html` (20) The team's live check-in board: each day open for check-in (or just finished) with who is here, who left, who has not come and what was flagged. It refreshes itself every 20 seconds.
+- `apps/checkin/templates/checkin/_facts.html` (7) Check-in facts for the team's review page: when the person came and left, how each was proved and what each position check found (never a position).
+- `apps/checkin/templates/checkin/_now.html` (10) The Now card on member home: a joined day that is open for check-in or check-out right now, with one tap to its page, or the empty state.
+- `apps/checkin/templates/checkin/_panel.html` (29) Check-in panel on a volunteer day: check in, check out, or what came of it. The browser reads the position once, on the tap; without JavaScript the check-in is sent with no position and the team reviews it.
+- `apps/checkin/templates/checkin/_reading.html` (2) Hidden fields the page fills with the phone's position when the person taps; the rule is in services.measure: the position is compared with the venue, then dropped.
+- `apps/checkin/templates/checkin/code.html` (33) The venue's check-in code: a QR code that changes every 30 seconds, to show on a screen at the entrance; volunteers who joined the day scan it with their phone camera.
+- `apps/checkin/templates/checkin/qr.html` (24) Where a scanned venue code lands: the day it belongs to and check-in one tap away; a visitor logs in first, an old code says so and points to the screen at the venue.
+- `apps/checkin/templatetags/__init__.py` (0)
+- `apps/checkin/templatetags/checkin.py` (56) Template tags that put check-in on other apps' pages: the panel on a day, the Now card on member home and the live board for the team.
+- `apps/checkin/tests/__init__.py` (0)
+- `apps/checkin/tests/conftest.py` (61) Shared fixtures for check-in tests: synthetic people at example.com, a volunteer day that is running now, and positions inside and outside its geofence.
+- `apps/checkin/tests/test_pages.py` (200) Check-in page tests: the day's panel, check-in and check-out posts, the venue code page, the team's code screen and live board, and the hours pages for what check-in creates.
+- `apps/checkin/tests/test_risk.py` (170) Risk flag tests: impossible speed between check-ins, repeated identical positions, check-out before check-in, and outside the radius (each flag alone, and each not raised by honest behaviour).
+- `apps/checkin/tests/test_services.py` (218) Check-in rules tests: who may check in and when, the geofence verdict at each end, the hours each outcome creates, and that no position is kept.
+- `apps/checkin/tests/test_team.py` (114) Team-side check-in tests: the code screen and live board (anonymous, other-organization and owner access), and the hours queue for what check-in creates.
+- `apps/checkin/urls.py` (13) URLs for check-in, mounted under each language prefix (paths and names: docs/SITEMAP.md); /c/<token> also works without the prefix.
+- `apps/checkin/views.py` (90) Volunteer check-in pages: check in and out of a day (POST only), and the page behind the venue's rotating code.
 
 ## apps/core
 - `apps/core/README.md` (14) core: app shell, navigation per context, languages, health check and security headers
@@ -112,10 +144,10 @@ Open only the files a task needs.
 - `apps/events/templates/events/_manage_day.html` (7) One of the organization's days as a card: when, the sign-up count and a link to edit it.
 - `apps/events/templates/events/_when.html` (2) A day's date and time on the venue's clock with the zone's abbreviation: the same words in lists, pages and the calendar; the times sit in a bdi so right-to-left pages keep 11:00 before 14:00.
 - `apps/events/templates/events/calendar.html` (41) The calendar: a month grid with every date (even with no volunteer days), the chosen date listed beneath it, a List view, Today, previous and next month and, when signed in, All or Mine.
-- `apps/events/templates/events/detail.html` (48) A volunteer day: when and where, places left, one primary action (join, add to calendar, or log in to join), and JobPosting markup.
+- `apps/events/templates/events/detail.html` (51) A volunteer day: when and where, places left, one primary action (join, add to calendar, or log in to join), and JobPosting markup.
 - `apps/events/templates/events/form.html` (43) Post or edit a volunteer day; editing also shows who signed up and the cancel button. Staff see the day without changing it.
 - `apps/events/templates/events/list.html` (49) Volunteer opportunities near you: open volunteer days filtered by the query string, soonest first, with a map of the same days; open without an account and without JavaScript.
-- `apps/events/templates/events/manage.html` (31) The organization's volunteer days: upcoming and past with sign-up counts, and one primary action: post a day.
+- `apps/events/templates/events/manage.html` (34) The organization's volunteer days: upcoming and past with sign-up counts, and one primary action: post a day.
 - `apps/events/tests/__init__.py` (0)
 - `apps/events/tests/conftest.py` (83) Shared fixtures for volunteer day tests: synthetic people at example.com, nonprofits in each state and a day factory.
 - `apps/events/tests/test_calendar.py` (295) Calendar page tests: the grid for an empty month and a busy one, a chosen date, the List view, Mine, out-of-range months and week starts.
@@ -143,16 +175,17 @@ Open only the files a task needs.
 - `apps/hours/__init__.py` (0)
 - `apps/hours/admin.py` (32) Admin for hours: staff can look entries up with their audit trail, but nothing here can change or delete them.
 - `apps/hours/apps.py` (7) App registration for hours: logged volunteer hours, the verification queue and the audit trail (slice C6).
+- `apps/hours/automatic.py` (29) Hours that come from a check-in: logged through the same integrity rules as hand-logged ones, then verified by a named rule or left for the team.
 - `apps/hours/forms.py` (60) The log-hours form: which nonprofit, which day, how long (a list in steps of 15 minutes) and what you did.
-- `apps/hours/models.py` (103) Hours a volunteer logs for a nonprofit, each one decided by a named team member, and the audit trail of every step.
-- `apps/hours/services.py` (276) Hours rules: who may log and decide, the integrity limits, the totals, and the audit trail that records every step.
+- `apps/hours/models.py` (115) Hours a volunteer logs for a nonprofit, each one decided by a named team member, and the audit trail of every step.
+- `apps/hours/services.py` (278) Hours rules: who may log and decide, the integrity limits, the totals, and the audit trail that records every step.
 - `apps/hours/static/hours/hours.css` (104) Hours: totals, entry cards with their status, the overdue mark, details and the audit trail (logical properties only).
-- `apps/hours/templates/hours/_entry.html` (11) One of a volunteer's entries as a card: nonprofit, date and length, what happened to it (who verified it, or why it was declined) and, while it waits, a way to withdraw it.
-- `apps/hours/templates/hours/_queue_entry.html` (14) One waiting entry in the queue: who, when, how long and how long it has waited, with Verify in one tap for people who may decide it.
+- `apps/hours/templates/hours/_entry.html` (13) One of a volunteer's entries as a card: nonprofit, date and length, what happened to it (who verified it, or why it was declined) and, while it waits, a way to withdraw it.
+- `apps/hours/templates/hours/_queue_entry.html` (15) One waiting entry in the queue: who, when, how long and how long it has waited, with Verify in one tap for people who may decide it.
 - `apps/hours/templates/hours/mine.html` (58) A volunteer's hours: the verified total, days still waiting for hours, and every entry by what happened to it.
 - `apps/hours/templates/hours/new.html` (21) Log hours: the nonprofit and date (fixed when the hours are for a volunteer day the person joined), how long and what they did.
-- `apps/hours/templates/hours/queue.html` (40) The verification queue: hours waiting for this nonprofit (overdue first), then the latest decisions and who made them.
-- `apps/hours/templates/hours/review.html` (45) One entry for the nonprofit's team: its details, the audit trail of every step, and where a team member verifies or declines it.
+- `apps/hours/templates/hours/queue.html` (41) The verification queue: hours waiting for this nonprofit (overdue first), then the latest decisions and who made them.
+- `apps/hours/templates/hours/review.html` (47) One entry for the nonprofit's team: its details, the audit trail of every step, and where a team member verifies or declines it.
 - `apps/hours/templatetags/__init__.py` (0)
 - `apps/hours/templatetags/hours.py` (41) Template filters for hours: lengths of time, dates and how long an entry has waited, each isolated so right-to-left pages keep them in order.
 - `apps/hours/tests/__init__.py` (0)
@@ -165,27 +198,27 @@ Open only the files a task needs.
 - `apps/hours/views.py` (84) A volunteer's own hours: totals and entries, logging hours (by hand or for a day joined) and withdrawing waiting ones.
 
 ## apps/levels
-- `apps/levels/README.md` (10) levels: 30 levels, the member card and the business verify page (C9)
+- `apps/levels/README.md` (11) levels: 30 levels, the member card and the business verify page (C9)
 - `apps/levels/__init__.py` (0)
 - `apps/levels/apps.py` (7) App registration for levels: the 30-level ladder, the member card and the business verify page (slice C9).
 - `apps/levels/ladder.py` (64) The 30 levels, read once from data/levels.json; names and fruits are translated when shown.
 - `apps/levels/models.py` (17) A member's card number: random, never the database id. The level itself is computed from verified hours, not stored.
 - `apps/levels/services.py` (169) Level rules: the level and progress come from verified hours (read only), the card gets a random number, and a short-lived signed token lets a business check it.
-- `apps/levels/static/levels/ladder.css` (235) Levels pages: the ladder, the member's standing and progress bar, the member card and the business verify page (logical properties only).
+- `apps/levels/static/levels/ladder.css` (249) Levels pages: the ladder, the member's standing and progress bar, the member card and the business verify page (logical properties only).
 - `apps/levels/static/levels/levels.css` (195) Level badge and ladder: one colour per level (--level-1 to --level-30), the filled and locked badge, the ladder and the progress bar (logical properties only).
 - `apps/levels/templates/levels/_badge.html` (2) Level badge. Include with `level` (a levels.ladder.Level) and `locked` (true when the level is not reached yet: a lock in the level's colour on an outline). The fruit has its name in text and in the label, never the emoji alone. Pages load levels/levels.css.
-- `apps/levels/templates/levels/card.html` (36) The member card: name, level badge, a random card number and a link (and code) a business can check for the next few minutes.
+- `apps/levels/templates/levels/card.html` (37) The member card: name, level badge, a random card number and a QR code, link and code a business can check for the next few minutes.
 - `apps/levels/templates/levels/ladder.html` (44) The ladder: all 30 levels (unlocked in colour, locked with a lock in the level's colour); a member also sees their level and the way to the next, a visitor a prompt to join.
 - `apps/levels/templates/levels/verify.html` (38) The business verify page: a valid card shows only the first name, the level and when the check ends; an expired or invalid one shows nothing about the person. Without a token it asks for the code.
 - `apps/levels/templatetags/__init__.py` (0)
 - `apps/levels/tests/__init__.py` (0)
 - `apps/levels/tests/conftest.py` (43) Shared fixtures for levels tests: synthetic people at example.com and verified hours written straight to the table (hours rules are tested in apps/hours).
 - `apps/levels/tests/test_ladder.py` (64) The ladder data: 30 distinct levels in order, hours that only rise, a colour for each, and the level reached for any number of minutes.
-- `apps/levels/tests/test_pages.py` (189) Levels pages: the public ladder, the member card (own card only) and the business verify page that shows a first name and a level, never an email, and rejects expired or tampered tokens.
+- `apps/levels/tests/test_pages.py` (196) Levels pages: the public ladder, the member card (own card only) and the business verify page that shows a first name and a level, never an email, and rejects expired or tampered tokens.
 - `apps/levels/tests/test_palette.py` (63) The level colours are measured, not eyeballed: the badge ink reads at 4.5:1 on every fill, and each fill and the page text stand out in both themes.
 - `apps/levels/tests/test_services.py` (157) Level rules: the level comes from verified hours only and rises with them, the card number is random, and a card token is valid, expired or rejected.
 - `apps/levels/urls.py` (10) URLs for the member card, mounted under each language prefix (paths and names: docs/SITEMAP.md); the ladder is `pages:levels` and the verify short links are in config/urls.py.
-- `apps/levels/views.py` (75) Levels pages: the public ladder, the member's own card and the business verify page (a short link without a language prefix).
+- `apps/levels/views.py` (79) Levels pages: the public ladder, the member's own card and the business verify page (a short link without a language prefix).
 
 ## apps/orgs
 - `apps/orgs/README.md` (15) orgs: nonprofits and businesses, their teams and admin approval (C2)
@@ -233,11 +266,11 @@ Open only the files a task needs.
 ## config
 - `config/__init__.py` (0)
 - `config/settings/__init__.py` (0)
-- `config/settings/base.py` (155) Settings shared by every environment; secrets and host names come from environment variables.
+- `config/settings/base.py` (156) Settings shared by every environment; secrets and host names come from environment variables.
 - `config/settings/dev.py` (16) Local development settings: debug on, SQLite, local hosts, and the local-only crowd hero.
 - `config/settings/prod.py` (51) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
 - `config/settings/test.py` (6) Test settings: development settings plus fast password hashing and the test client host.
-- `config/urls.py` (28) Root URL map: the health check and the card-check short links sit outside language prefixes; every page lives under /<language>/.
+- `config/urls.py` (29) Root URL map: the health check and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
 
 ## data
@@ -246,10 +279,10 @@ Open only the files a task needs.
 
 ## docs
 - `docs/GO-LIVE.md` (222) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
-- `docs/HANDOFF.md` (34) Handoff — 2026-10-19
+- `docs/HANDOFF.md` (35) Handoff — 2026-10-19
 - `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (99) Better Volunteer — plan
-- `docs/SITEMAP.md` (81) Site map and navigation
+- `docs/SITEMAP.md` (83) Site map and navigation
 - `docs/SPRINT.md` (72) Build sprint: the prompt for a build session
 
 ## scripts

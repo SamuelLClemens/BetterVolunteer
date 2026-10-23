@@ -1,6 +1,6 @@
 {# Member home: greeting, one primary action (find a volunteer day), team invitations and the cards that fill in as hours, check-in and levels arrive. #}
 {% extends "core/base.html" %}
-{% load i18n static hours %}
+{% load i18n static hours checkin %}
 {% block title %}{% translate "Home" %} · {{ block.super }}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}">{% endblock %}
 {% block content %}
@@ -30,7 +30,7 @@
 <section class="section" aria-labelledby="today-title">
   <h2 id="today-title">{% translate "Your volunteering" %}</h2>
   <ul class="cards">
-    <li class="card"><h3>{% translate "Now" %}</h3><p>{% translate "No volunteer day is happening right now. When you join one, check-in opens here." %}</p></li>
+    {% checkin_now %}
     <li class="card"><h3>{% translate "Next" %}</h3>
       {% if next_day %}<p><a href="{{ next_day.get_absolute_url }}">{{ next_day.title }}</a></p><p>{% include "events/_when.html" with event=next_day %}</p>
       {% else %}<p>{% translate "You have not joined a volunteer day yet." %}</p>{% endif %}</li>

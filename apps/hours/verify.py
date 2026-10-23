@@ -46,7 +46,7 @@ def review(request, org, mine, pk):
     """One entry with its trail. POST `action=verify` or `action=decline` (with a note) decides it."""
     _nonprofit(org)
     entry = get_object_or_404(
-        HourEntry.objects.select_related("user", "event", "decided_by"), pk=pk, org=org
+        HourEntry.objects.select_related("user", "event", "decided_by", "checkin"), pk=pk, org=org
     )
     if request.method == "POST":
         if not services.may_decide(mine.role):

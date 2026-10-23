@@ -178,6 +178,20 @@
   letter-spacing: 0;
 }
 
+.check-qr {
+  inline-size: min(100%, 16rem);
+  padding: var(--s-3);
+  background: var(--c-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.check-qr svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
 .check-link {
   overflow-wrap: anywhere;
 }

@@ -7,6 +7,8 @@ from django.utils import timezone
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
+from apps.checkin import rotating
+
 from . import services
 
 STATUS_CODES = {
@@ -33,11 +35,13 @@ def card(request):
     mine = services.card_for(request.user)
     now = timezone.now()
     token = services.make_token(mine, now)
+    link = request.build_absolute_uri(reverse("card_verify", args=[token]))
     context = {
         "standing": services.standing(request.user),
         "number": services.display_number(mine),
         "token": token,
-        "link": request.build_absolute_uri(reverse("card_verify", args=[token])),
+        "link": link,
+        "qr": rotating.svg(link),  # the same QR renderer as the venue check-in code (C7)
         "expires_at": services.token_expires_at(now),
     }
     return render(request, "levels/card.html", context)
