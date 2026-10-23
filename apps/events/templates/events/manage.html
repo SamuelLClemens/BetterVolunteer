@@ -1,8 +1,9 @@
 {# The organization's volunteer days: upcoming and past with sign-up counts, and one primary action: post a day. #}
 {% extends "core/base.html" %}
-{% load i18n static %}
+{% load i18n static checkin %}
 {% block title %}{% translate "Volunteer days" %} · {{ org.name }} · {{ block.super }}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'checkin/checkin.css' %}">{% endblock %}
+{% block scripts %}<script src="{% static 'checkin/live.js' %}" defer></script>{% endblock %}
 {% block content %}
 <section class="page-head for-nonprofits" aria-labelledby="page-title">
   <p class="eyebrow">{{ org.name }}</p>
@@ -12,6 +13,8 @@
 </section>
 {% if not org.is_approved %}<p class="day-notice" role="status">{% translate "You can post volunteer days once your organization is approved." %}</p>{% endif %}
 {% if not can_run %}<p class="day-notice" role="status">{% translate "Only owners, admins and coordinators can post or change volunteer days." %}</p>{% endif %}
+
+{% live_board org %}
 
 <section class="section" aria-labelledby="upcoming-title">
   <h2 id="upcoming-title">{% translate "Upcoming" %}</h2>

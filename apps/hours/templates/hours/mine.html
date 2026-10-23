@@ -2,7 +2,7 @@
 {% extends "core/base.html" %}
 {% load i18n static hours %}
 {% block title %}{% translate "My hours" %} · {{ block.super }}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'hours/hours.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'hours/hours.css' %}"><link rel="stylesheet" href="{% static 'checkin/checkin.css' %}">{% endblock %}
 {% block content %}
 <section class="page-head for-volunteers" aria-labelledby="page-title">
   <p class="eyebrow">{% translate "Hours" %}</p>

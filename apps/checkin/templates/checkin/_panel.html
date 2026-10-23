@@ -1,0 +1,29 @@
+{# Check-in panel on a volunteer day: check in, check out, or what came of it. The browser reads the position once, on the tap; without JavaScript the check-in is sent with no position and the team reviews it. #}
+{% load i18n hours checkin %}
+{% if state.kind == "ready" %}<form class="checkin" method="post" action="{% url 'checkin:in' pk=event.pk %}" data-checkin data-wait="{% translate 'Finding your position…' %}" data-failed="{% translate 'We could not find your position. Tap again to check in without it; the team will review your hours.' %}" data-retry="{% translate 'Check in without location' %}">
+  {% csrf_token %}{% include "checkin/_reading.html" %}
+  <button class="btn btn-primary" type="submit">{% translate "Check in" %}</button>
+  <p class="checkin-note" data-status role="status"></p>
+  <p class="checkin-note">{% translate "Your phone's position is compared with the venue once, now. It is not saved, and nothing follows you after you check in." %}</p>
+</form>
+{% elif state.kind == "here" %}<form class="checkin" method="post" action="{% url 'checkin:out' pk=event.pk %}" data-checkin data-wait="{% translate 'Finding your position…' %}" data-failed="{% translate 'We could not find your position. Tap again to check out without it; the team will review your hours.' %}" data-retry="{% translate 'Check out without location' %}">
+  {% csrf_token %}{% include "checkin/_reading.html" %}
+  <p class="checkin-state">{% blocktranslate trimmed with time=state.checkin.checked_in_at|clock:event %}You checked in at {{ time }}.{% endblocktranslate %}</p>
+  <button class="btn btn-primary" type="submit">{% translate "Check out" %}</button>
+  <p class="checkin-note" data-status role="status"></p>
+  <p class="checkin-note">{% translate "Check out when you leave. Your phone's position is compared with the venue once, then dropped." %}</p>
+</form>
+{% elif state.kind == "lapsed" %}<div class="checkin">
+  <p class="checkin-state">{% translate "You did not check out in time, so no hours were recorded." %}</p>
+  <a class="btn btn-primary" href="{% url 'hours:new' %}?day={{ event.pk }}">{% translate "Log your hours by hand" %}</a>
+</div>
+{% elif state.kind == "done" %}<div class="checkin">
+  {% with mine=state.checkin %}
+  <p class="checkin-state">{% blocktranslate trimmed with in=mine.checked_in_at|clock:event out=mine.checked_out_at|clock:event %}You checked in at {{ in }} and out at {{ out }}.{% endblocktranslate %}</p>
+  {% if mine.outcome == "verified" %}<p>{% blocktranslate trimmed with time=mine.entry.minutes|duration %}{{ time }} verified.{% endblocktranslate %} {{ mine.entry.get_auto_rule_display }}.</p>
+  {% elif mine.outcome == "review" %}<p>{% blocktranslate trimmed with time=mine.entry.minutes|duration %}{{ time }} are waiting for the team to review.{% endblocktranslate %}</p>
+  {% else %}<p>{{ mine.note }}</p>{% endif %}
+  <a class="btn btn-outline" href="{% url 'hours:mine' %}">{% translate "My hours" %}</a>
+  {% endwith %}
+</div>
+{% elif state.kind == "soon" %}<p class="day-notice" role="status">{{ state.reason }}</p>{% endif %}

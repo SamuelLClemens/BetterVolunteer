@@ -5,7 +5,9 @@
   <p>{{ entry.worked_on|day }} · {{ entry.minutes|duration }}</p>
   {% if entry.event %}<p>{{ entry.event.title }}</p>{% endif %}
   {% if entry.description %}<p>{{ entry.description }}</p>{% endif %}
-  <p class="entry-state">{{ entry.get_status_display }}{% if entry.status == "verified" %} · {% blocktranslate trimmed with name=entry.decided_by.display_name|default:_("A team member") date=entry.decided_at|day %}by {{ name }} on {{ date }}{% endblocktranslate %}{% endif %}</p>
+  <p class="entry-state">{{ entry.get_status_display }}{% if entry.status == "verified" %} · {% if entry.is_automatic %}{% blocktranslate trimmed with date=entry.decided_at|day %}automatically on {{ date }}{% endblocktranslate %}{% else %}{% blocktranslate trimmed with name=entry.decided_by.display_name|default:_("A team member") date=entry.decided_at|day %}by {{ name }} on {{ date }}{% endblocktranslate %}{% endif %}{% endif %}</p>
+  {% if entry.is_automatic %}<p>{{ entry.get_auto_rule_display }}</p>
+  {% elif entry.source != "manual" %}<p>{{ entry.get_source_display }}</p>{% if entry.status == "pending" and entry.checkin.flags %}<ul class="flags">{% for label in entry.checkin.flag_labels %}<li>{{ label }}</li>{% endfor %}</ul>{% endif %}{% endif %}
   {% if entry.status == "declined" %}<p>{% blocktranslate trimmed with name=entry.decided_by.display_name|default:_("A team member") note=entry.decision_note %}{{ name }} wrote: {{ note }}{% endblocktranslate %}</p>{% endif %}
   {% if entry.status == "pending" %}<form method="post" action="{% url 'hours:withdraw' pk=entry.pk %}">{% csrf_token %}<button class="btn btn-link" type="submit">{% translate "Withdraw these hours" %}</button></form>{% endif %}
 </li>

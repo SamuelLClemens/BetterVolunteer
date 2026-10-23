@@ -1,0 +1,7 @@
+{# Check-in facts for the team's review page: when the person came and left, how each was proved and what each position check found (never a position). #}
+{% load i18n checkin %}{% with c=entry.checkin %}{% if c %}
+    <dt>{% translate "Checked in" %}</dt><dd>{{ c.checked_in_at|clock:entry.event }} · {{ c.get_in_method_display }} · {% if c.in_inside %}{% blocktranslate trimmed with metres=c.in_distance_m %}inside the radius ({{ metres }} m from the pin){% endblocktranslate %}{% elif c.in_inside is None %}{% translate "position not shared or too vague" %}{% else %}{% blocktranslate trimmed with metres=c.in_distance_m %}outside the radius ({{ metres }} m from the pin){% endblocktranslate %}{% endif %}</dd>
+    {% if c.checked_out_at %}<dt>{% translate "Checked out" %}</dt><dd>{{ c.checked_out_at|clock:entry.event }} · {{ c.get_out_method_display }} · {% if c.out_inside %}{% blocktranslate trimmed with metres=c.out_distance_m %}inside the radius ({{ metres }} m from the pin){% endblocktranslate %}{% elif c.out_inside is None %}{% translate "position not shared or too vague" %}{% else %}{% blocktranslate trimmed with metres=c.out_distance_m %}outside the radius ({{ metres }} m from the pin){% endblocktranslate %}{% endif %}</dd>{% endif %}
+    {% if c.flags %}<dt>{% translate "Flags" %}</dt><dd><ul class="flags">{% for label in c.flag_labels %}<li>{{ label }}</li>{% endfor %}</ul></dd>{% endif %}
+    {% if entry.is_automatic %}<dt>{% translate "Verified by" %}</dt><dd>{{ entry.get_auto_rule_display }}</dd>{% endif %}
+{% endif %}{% endwith %}

@@ -5,6 +5,7 @@
   <p>{{ entry.worked_on|day }} · {{ entry.minutes|duration }}</p>
   {% if entry.event %}<p>{{ entry.event.title }}</p>{% endif %}
   {% if entry.description %}<p>{{ entry.description }}</p>{% endif %}
+  {% if entry.source != "manual" %}<p>{{ entry.get_source_display }}</p>{% if entry.checkin.flags %}<ul class="flags">{% for label in entry.checkin.flag_labels %}<li>{{ label }}</li>{% endfor %}</ul>{% endif %}{% endif %}
   <p class="entry-state">{{ entry.created_at|waited }}</p>
   {% if entry.user_id == me.pk %}<p class="help">{% translate "These are your hours. Another team member must decide them." %}</p>
   {% elif can_decide %}<div class="entry-actions">

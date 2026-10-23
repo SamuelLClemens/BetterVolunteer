@@ -1,0 +1,20 @@
+{# The team's live check-in board: each day open for check-in (or just finished) with who is here, who left, who has not come and what was flagged. It refreshes itself every 20 seconds. #}
+{% load i18n checkin %}
+{% if days %}<section class="section board" aria-labelledby="board-title">
+  <h2 id="board-title">{% translate "Happening now" %}</h2>
+  <div id="live-board" class="board-days" data-live="20">
+  {% for day in days %}<article class="card board-day">
+    <h3><a href="{% url 'events:edit' org=org.slug pk=day.event.pk %}">{{ day.event.title }}</a></h3>
+    <p>{% include "events/_when.html" with event=day.event %}</p>
+    <p class="board-counts"><span><strong>{{ day.here }}</strong> {% translate "here" %}</span><span><strong>{{ day.left }}</strong> {% translate "left" %}</span><span><strong>{{ day.missing }}</strong> {% translate "not here yet" %}</span>{% if day.flagged %}<span><strong>{{ day.flagged }}</strong> {% translate "flagged" %}</span>{% endif %}</p>
+    {% if day.rows %}<ul class="board-rows">{% for row in day.rows %}<li class="board-row{% if row.flags %} is-flagged{% endif %}">
+      <span class="board-name">{{ row.user.display_name|default:_("Volunteer") }}</span>
+      <span class="board-state">{% if row.is_open %}{% blocktranslate trimmed with time=row.checked_in_at|clock:day.event %}Here since {{ time }}{% endblocktranslate %}{% else %}{% blocktranslate trimmed with time=row.checked_out_at|clock:day.event %}Left at {{ time }}{% endblocktranslate %} · {{ row.get_outcome_display }}{% endif %}</span>
+      {% if row.flags %}<ul class="flags">{% for label in row.flag_labels %}<li>{{ label }}</li>{% endfor %}</ul>{% endif %}
+      {% if row.outcome == "review" %}<a href="{% url 'hours:review' org=org.slug pk=row.entry_id %}">{% translate "Review these hours" %}</a>{% endif %}
+    </li>{% endfor %}</ul>
+    {% else %}<p class="help">{% translate "Nobody has checked in yet." %}</p>{% endif %}
+    <div class="board-actions"><a class="btn btn-outline" href="{% url 'checkin:code' org=org.slug pk=day.event.pk %}">{% translate "Show the check-in code" %}</a></div>
+  </article>{% endfor %}
+  </div>
+</section>{% endif %}

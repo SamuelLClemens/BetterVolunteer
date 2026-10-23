@@ -1,0 +1,10 @@
+{# The Now card on member home: a joined day that is open for check-in or check-out right now, with one tap to its page, or the empty state. #}
+{% load i18n checkin %}
+<li class="card"><h3>{% translate "Now" %}</h3>
+  {% if state %}<p><a href="{{ state.event.get_absolute_url }}">{{ state.event.title }}</a></p>
+  <p>{% include "events/_when.html" with event=state.event %}</p>
+  {% if state.kind == "here" %}<p>{% blocktranslate trimmed with time=state.checkin.checked_in_at|clock:state.event %}You checked in at {{ time }}.{% endblocktranslate %}</p>
+  <a class="btn btn-primary" href="{{ state.event.get_absolute_url }}">{% translate "Check out" %}</a>
+  {% else %}<a class="btn btn-primary" href="{{ state.event.get_absolute_url }}">{% translate "Check in" %}</a>{% endif %}
+  {% else %}<p>{% translate "No volunteer day is happening right now. When you join one, check-in opens here." %}</p>{% endif %}
+</li>

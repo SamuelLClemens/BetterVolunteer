@@ -1,0 +1,33 @@
+{# The venue's check-in code: a QR code that changes every 30 seconds, to show on a screen at the entrance; volunteers who joined the day scan it with their phone camera. #}
+{% extends "core/base.html" %}
+{% load i18n static checkin %}
+{% block title %}{% translate "Check-in code" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'checkin/checkin.css' %}">{% endblock %}
+{% block scripts %}{% if live %}<script src="{% static 'checkin/live.js' %}" defer></script>{% endif %}{% endblock %}
+{% block content %}
+<section class="page-head for-nonprofits" aria-labelledby="page-title">
+  <p class="eyebrow">{{ org.name }}</p>
+  <h1 id="page-title">{% translate "Check-in code" %}</h1>
+  <p class="lead">{{ event.title }} · {% include "events/_when.html" %}</p>
+</section>
+<section class="section code-page" aria-labelledby="code-title">
+  <h2 id="code-title" class="visually-hidden">{% translate "Code to scan" %}</h2>
+  <div id="code-box" class="code-box" data-live="{{ rotate }}">
+    {% if live %}<div class="qr" role="img" aria-label="{% translate 'QR code for check-in' %}">{{ svg }}</div>
+    <p class="code-help">{% translate "Volunteers who joined this day scan the code with their phone camera." %}</p>
+    <p class="code-help">{% blocktranslate trimmed with seconds=rotate %}The code changes every {{ seconds }} seconds, and a photo of it stops working after two minutes.{% endblocktranslate %}</p>
+    <p class="code-link"><bdi>{{ url }}</bdi></p>
+    {% elif closed %}<div class="empty" role="status">
+      {% include "core/_icon.html" with name="check" %}
+      <h2>{% translate "Check-in has closed for this day" %}</h2>
+      <p>{% translate "People can no longer check in or out. Volunteers can log hours by hand, and you verify them in the queue." %}</p>
+    </div>
+    {% else %}<div class="empty" role="status">
+      {% include "core/_icon.html" with name="calendar" %}
+      <h2>{% translate "The code appears when check-in opens" %}</h2>
+      <p>{% blocktranslate trimmed with time=opens_at|clock:event %}Check-in opens at {{ time }}, half an hour before the day starts.{% endblocktranslate %}</p>
+    </div>{% endif %}
+  </div>
+  <p class="aside"><a href="{% url 'events:manage' org=org.slug %}">{% translate "Back to the live board" %}</a></p>
+</section>
+{% endblock %}

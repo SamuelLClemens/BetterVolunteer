@@ -2,7 +2,7 @@
 {% extends "core/base.html" %}
 {% load i18n static hours %}
 {% block title %}{% translate "Review hours" %} · {{ org.name }} · {{ block.super }}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'hours/hours.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'hours/hours.css' %}"><link rel="stylesheet" href="{% static 'checkin/checkin.css' %}">{% endblock %}
 {% block main_class %}auth{% endblock %}
 {% block content %}
 <h1>{% blocktranslate trimmed with name=entry.user.display_name|default:_("Volunteer") %}Hours from {{ name }}{% endblocktranslate %}</h1>
@@ -13,6 +13,8 @@
     <dt>{% translate "Length" %}</dt><dd>{{ entry.minutes|duration }}</dd>
     {% if entry.event %}<dt>{% translate "Volunteer day" %}</dt><dd>{{ entry.event.title }}</dd>{% endif %}
     {% if entry.description %}<dt>{% translate "What they did" %}</dt><dd>{{ entry.description }}</dd>{% endif %}
+    <dt>{% translate "Source" %}</dt><dd>{{ entry.get_source_display }}</dd>
+    {% include "checkin/_facts.html" %}
     <dt>{% translate "Submitted" %}</dt><dd>{{ entry.created_at|moment }}</dd>
     <dt>{% translate "Status" %}</dt><dd class="entry-state status-{{ entry.status }}">{{ entry.get_status_display }}{% if entry.decision_note %} · {{ entry.decision_note }}{% endif %}</dd>
   </dl>
@@ -38,7 +40,7 @@
 <section class="panel" aria-labelledby="trail-title">
   <h2 id="trail-title">{% translate "History" %}</h2>
   <ol class="trail">{% for step in trail %}<li>
-    <strong>{{ step.get_action_display }}</strong> · {{ step.actor.display_name|default:_("A team member") }} · {{ step.created_at|moment }}{% if step.note %}<br>{{ step.note }}{% endif %}
+    <strong>{{ step.get_action_display }}</strong> · {% if step.actor %}{{ step.actor.display_name|default:_("A team member") }}{% elif step.action == "flagged" or entry.is_automatic and step.action == "verified" %}{% translate "Automatic check" %}{% else %}{% translate "A team member" %}{% endif %} · {{ step.created_at|moment }}{% if step.note %}<br>{{ step.note }}{% endif %}
   </li>{% endfor %}</ol>
 </section>
 <p class="aside"><a href="{% url 'hours:queue' org=org.slug %}">{% translate "Back to the queue" %}</a></p>
