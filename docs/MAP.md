@@ -212,11 +212,11 @@ Open only the files a task needs.
 - `apps/levels/templates/levels/verify.html` (38) The business verify page: a valid card shows only the first name, the level and when the check ends; an expired or invalid one shows nothing about the person. Without a token it asks for the code.
 - `apps/levels/templatetags/__init__.py` (0)
 - `apps/levels/tests/__init__.py` (0)
-- `apps/levels/tests/conftest.py` (43) Shared fixtures for levels tests: synthetic people at example.com and verified hours written straight to the table (hours rules are tested in apps/hours).
+- `apps/levels/tests/conftest.py` (44) Shared fixtures for levels tests: synthetic people at example.com and verified hours written straight to the table (hours rules are tested in apps/hours).
 - `apps/levels/tests/test_ladder.py` (64) The ladder data: 30 distinct levels in order, hours that only rise, a colour for each, and the level reached for any number of minutes.
 - `apps/levels/tests/test_pages.py` (196) Levels pages: the public ladder, the member card (own card only) and the business verify page that shows a first name and a level, never an email, and rejects expired or tampered tokens.
 - `apps/levels/tests/test_palette.py` (63) The level colours are measured, not eyeballed: the badge ink reads at 4.5:1 on every fill, and each fill and the page text stand out in both themes.
-- `apps/levels/tests/test_services.py` (157) Level rules: the level comes from verified hours only and rises with them, the card number is random, and a card token is valid, expired or rejected.
+- `apps/levels/tests/test_services.py` (164) Level rules: the level comes from verified hours only and rises with them, the card number is random, and a card token is valid, expired or rejected.
 - `apps/levels/urls.py` (10) URLs for the member card, mounted under each language prefix (paths and names: docs/SITEMAP.md); the ladder is `pages:levels` and the verify short links are in config/urls.py.
 - `apps/levels/views.py` (79) Levels pages: the public ladder, the member's own card and the business verify page (a short link without a language prefix).
 

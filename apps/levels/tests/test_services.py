@@ -35,6 +35,13 @@ def test_only_verified_hours_count(volunteer, org):
     assert services.standing(volunteer).level.number == 1
 
 
+def test_hours_verified_by_a_check_in_rule_count_like_any_verified_hours(volunteer, org):
+    give_hours(
+        volunteer, org, 3, auto_rule="geofence"
+    )  # C7: verified at once, no person decided it
+    assert services.standing(volunteer).level.number == 2
+
+
 def test_one_persons_hours_never_lift_anothers_level(volunteer, stranger, org):
     give_hours(volunteer, org, 100)
     assert services.standing(volunteer).level.number == 14
