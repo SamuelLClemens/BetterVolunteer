@@ -1,7 +1,11 @@
-# home: the signed-in member's start page
+# home: the signed-in member's start page (follows the owner's Member mock-up)
 
-- Now (C1): `views.index` → `templates/home/index.html` at `/<lang>/home/` (URL name `home:index`). Needs a login; anonymous visitors go to `accounts:login?next=`. A signed-in `/` redirects here (`apps/pages/views.py`).
-- Cards for Now, Next, hours and level show honest empty states. Each is filled by its slice: check-in (C7), calendar (C4), hours (C6), levels (C9); suggestions (C12) and the feed (E2) follow.
-- Organisation owners start on their dashboard (C2): change `apps/accounts/services.py:start_url`.
-- Translations: `locale/<lang>/LC_MESSAGES/django.po` (`uv run python scripts/i18n.py extract home`).
-- Tests: `tests/test_home.py`.
+- `views.index` → `templates/home/index.html` at `/<lang>/home/` (URL name `home:index`). Needs a login; anonymous visitors go to `accounts:login?next=`. A signed-in `/` redirects here (`apps/pages/views.py`). Organisation owners start on their dashboard (C2): change `apps/accounts/services.py:start_url`; a member who also runs an organisation gets a "Your organisations" row under the profile header.
+- Layout (`docs/MOCKUPS.md`; the picture is private in `local-assets/mockups/`): from 1100 px three columns (left: level badge, verified hours as a very large number, Rewards, compact Log hours, links to `hours:mine`; centre: profile header with cover band, avatar and progress, Now and Next, feed; right: small month calendar, meeting people); on phones one column in the order header, Now and Next, hours and Log hours, feed, calendar. No JavaScript is needed; `checkin.js` only adds the position to the check-in button.
+- Rules and queries: `services.build(user)` returns a `Home` (level and progress from `apps.levels`; joined days split into today and later on each venue's clock; organisations the person runs; invitations; the calendar built from `apps/events/monthgrid.py`). `feed.py` makes the speech bubbles from real records only: the person's own verified hours (blue), open days from nonprofits they joined or logged hours with, then the soonest (purple), level-ups (celebratory). Seven reads whatever the history, 14 queries on the busiest page; `tests/test_home.py` fails above 15.
+- A brand-new member (no hours of any kind, nothing joined) gets a welcome card with three steps; every empty state names the next step.
+- Not drawn because it does not work yet: the Post box and business offers (E2; one calm card says so), "Invite a friend" and people you may have met (C12), the Rewards button (appears once `rewards:mine` exists), "nearby" days (no member home area is stored), and the mock-up's Location, Start and End on Log hours (the hours table holds nonprofit, date and length, so the compact form asks for those).
+- Log hours: the form posts to `hours:new`, which validates it and shows errors beside the fields. It is a closed `<details>` on phones and always open from 1100 px where the browser supports `::details-content` (others keep the closed details).
+- Styles: `static/home/home.css`, `side.css`, `feed.css`; colours from `static/css/tokens.css` (`--c-green`, `--c-purple`, `--c-yellow`) and the level colours.
+- Translations: `locale/<lang>/LC_MESSAGES/django.po` (`uv run python scripts/i18n.py extract home`); strings stay English outside T1.
+- Tests: `tests/test_services.py` (rules, feed, calendar), `tests/test_home.py` (page).

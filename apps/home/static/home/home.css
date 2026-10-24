@@ -1,0 +1,281 @@
+/* Member home layout: one column on phones; three columns on wide screens (left stats, centre profile and cards, right calendar). Profile header, avatar, Now and Next cards, welcome card (logical properties only). */
+main.home {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  max-inline-size: 44rem;
+  margin-inline: auto;
+  padding: var(--s-4);
+}
+
+@media (min-width: 1100px) {
+  main.home {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr) 18rem;
+    grid-template-rows: repeat(5, auto) 1fr;
+    align-items: start;
+    column-gap: var(--s-5);
+    row-gap: 0;
+    max-inline-size: 82rem;
+    padding: var(--s-5) var(--s-5) var(--s-7);
+  }
+
+  .home-centre {
+    grid-column: 2;
+    margin-block-end: var(--s-4);
+  }
+
+  .home-left {
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+
+  .home-right {
+    grid-column: 3;
+    grid-row: 1 / -1;
+  }
+}
+
+.home h2 {
+  margin-block: 0 var(--s-3);
+  font-size: var(--fs-2);
+}
+
+.home-card {
+  padding: var(--s-4);
+}
+
+.home-card > :last-child {
+  margin-block-end: 0;
+}
+
+.home-meta {
+  display: block;
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+}
+
+.home-day {
+  margin-block-end: var(--s-1);
+  font-size: var(--fs-2);
+  font-weight: 800;
+}
+
+.home-day a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+
+.home-card p {
+  color: var(--text);
+}
+
+.home-card .home-meta {
+  color: var(--text-muted);
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-weight: 700;
+}
+
+.home-list {
+  display: grid;
+  gap: var(--s-3);
+  margin: var(--s-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-list a:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-weight: 700;
+}
+
+/* Avatar: a round badge with initials (or the person icon) */
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: 50%;
+  background: var(--level, var(--c-teal));
+  color: var(--level-ink, var(--c-ink));
+  font-size: var(--fs-0);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.avatar .icon {
+  inline-size: 60%;
+  block-size: 60%;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+}
+
+/* Profile header */
+.home-profile {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.home-cover {
+  block-size: 6.5rem;
+  background: linear-gradient(
+    135deg,
+    var(--level, var(--c-teal)),
+    color-mix(in srgb, var(--level, var(--c-teal)) 55%, var(--c-navy))
+  );
+}
+
+.home-who {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-3);
+  margin-block-start: -2.75rem;
+  padding-inline: var(--s-4);
+}
+
+.avatar-lg {
+  inline-size: 5.5rem;
+  block-size: 5.5rem;
+  border: 4px solid var(--surface);
+  font-size: var(--fs-4);
+}
+
+.home-who h1 {
+  flex: 1;
+  min-inline-size: 0;
+  margin-block: 0 var(--s-2);
+  font-size: var(--fs-3);
+  overflow-wrap: anywhere;
+}
+
+.home-gear {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  margin-block-end: var(--s-1);
+  border-radius: 50%;
+  color: var(--text-muted);
+}
+
+.home-gear:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.home-gear .icon {
+  inline-size: 30px;
+  block-size: 30px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+}
+
+.home-level {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-4) var(--s-4);
+}
+
+.home-level p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+}
+
+.home-level .level-badge {
+  justify-self: start;
+}
+
+.member-level {
+  font-weight: 800;
+}
+
+.home-orgs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  padding: var(--s-2) var(--s-4);
+  background: var(--bg);
+  border-block-start: 1px solid var(--border);
+  font-size: var(--fs-0);
+}
+
+.home-orgs-label {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.home-orgs a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-weight: 700;
+}
+
+/* Now and Next */
+.home-pair {
+  display: grid;
+  gap: var(--s-4);
+}
+
+@media (min-width: 640px) {
+  .home-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.home-pair .card {
+  margin: 0;
+}
+
+.home-pair .checkin {
+  margin-block-start: var(--s-3);
+}
+
+/* Welcome card for a brand-new member */
+.home-welcome .steps {
+  grid-template-columns: 1fr;
+  gap: var(--s-3);
+  margin-block-start: var(--s-3);
+}
+
+.home-welcome .steps li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--s-3);
+  padding: var(--s-3);
+}
+
+.home-welcome .steps li::before {
+  grid-row: span 2;
+  margin: 0;
+}
+
+.home-welcome .steps a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-weight: 800;
+}
+
+.home-welcome .steps p {
+  grid-column: 2;
+  margin: 0;
+  font-size: var(--fs-0);
+}

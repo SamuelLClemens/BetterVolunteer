@@ -1,0 +1,39 @@
+{# The feed as speech bubbles with a small round avatar and name: the member's verified hours (blue), open volunteer days from nonprofits (purple) and level-ups (celebratory). Posts and business offers arrive with slice E2, so one calm card says so instead of a dead Post box. #}
+{% load i18n home hours %}
+<section class="home-centre home-feed" aria-labelledby="feed-title">
+  <h2 id="feed-title">{% translate "Your community" %}</h2>
+  <div class="card feed-soon">
+    <h3>{% translate "Sharing with your community is coming soon" %}</h3>
+    <p>{% translate "Soon you will be able to share news with the people you volunteer with. Until then, your verified hours, level-ups and open volunteer days appear here." %}</p>
+  </div>
+  {% if home.feed %}<ol class="feed">
+    {% for item in home.feed %}<li class="feed-item is-{{ item.kind }}{% if item.level %} level-{{ item.level.number }}{% endif %}">
+      {% if item.kind == "member" %}
+      <div class="feed-who"><span class="avatar" aria-hidden="true">{% with letters=user.display_name|initials %}{% if letters %}{{ letters }}{% else %}{% include "core/_icon.html" with name="user" %}{% endif %}{% endwith %}</span><span class="feed-name">{% if user.display_name %}{{ user.display_name }}{% else %}{% translate "You" %}{% endif %}</span></div>
+      <div class="bubble">
+        <p>{% blocktranslate trimmed with time=item.minutes|duration org=item.org_name %}{{ time }} verified with {{ org }}.{% endblocktranslate %}</p>
+        <p class="bubble-when"><time datetime="{{ item.when|date:'c' }}">{{ item.when|date:"DATE_FORMAT" }}</time></p>
+      </div>
+      {% elif item.kind == "nonprofit" %}
+      <div class="feed-who"><span class="avatar avatar-org" aria-hidden="true">{{ item.org_name|initials }}</span><a class="feed-name" href="{{ item.event.org.get_absolute_url }}">{{ item.org_name }}</a></div>
+      <div class="bubble">
+        <p>{% blocktranslate trimmed with title=item.event.title %}Volunteers wanted: {{ title }}{% endblocktranslate %}</p>
+        <p class="bubble-when">{% include "events/_when.html" with event=item.event %}</p>
+        <a class="bubble-link" href="{{ item.event.get_absolute_url }}">{% translate "See the volunteer day" %}</a>
+      </div>
+      {% else %}
+      <div class="feed-who"><span class="avatar avatar-bv" aria-hidden="true">BV</span><span class="feed-name">{% translate "Better Volunteer" %}</span></div>
+      <div class="bubble">
+        <p>{% blocktranslate trimmed with number=item.level.number fruit=item.level.fruit_name %}You reached level {{ number }}: {{ fruit }}. Congratulations!{% endblocktranslate %}</p>
+        {% include "levels/_badge.html" with level=item.level locked=False %}
+        <p class="bubble-when"><time datetime="{{ item.when|date:'c' }}">{{ item.when|date:"DATE_FORMAT" }}</time></p>
+      </div>
+      {% endif %}
+    </li>{% endfor %}
+  </ol>{% else %}<div class="empty" role="status">
+    {% include "core/_icon.html" with name="people" %}
+    <h3>{% translate "Nothing here yet" %}</h3>
+    <p>{% translate "Join a volunteer day. Your verified hours, level-ups and open days from nonprofits appear here." %}</p>
+    <a href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a>
+  </div>{% endif %}
+</section>

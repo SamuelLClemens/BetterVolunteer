@@ -11,6 +11,10 @@
   --c-coral: #e07b6e;
   --c-navy: #2c3a4f;
   --c-sand: #dcc08b;
+  /* Roles in the owner's Member mock-up: green log and add actions, purple nonprofit bubbles, yellow Rewards */
+  --c-green: #2e7d32;
+  --c-purple: #7b52b9;
+  --c-yellow: #f2c230;
 
   /* Theme (light) */
   --bg: #f6f6f3;
@@ -33,6 +37,7 @@
   --fs-3: clamp(1.25rem, 3.2vw, 1.6rem);
   --fs-4: clamp(1.75rem, 4.5vw, 2.4rem);
   --fs-hero: clamp(2.4rem, 10vw, 5.75rem);
+  --fs-figure: clamp(3.25rem, 9vw, 4.75rem); /* a very large number, such as total verified hours */
   --lh: 1.55;
 
   /* Space, shape, layout */

@@ -1,0 +1,10 @@
+{# Welcome card for a brand-new member (no hours, nothing joined): three steps, each a link, and how far the first level is. #}
+{% load i18n hours %}
+<section class="home-centre card home-card home-welcome" aria-labelledby="welcome-title">
+  <h2 id="welcome-title">{% translate "Three steps to your first verified hour" %}</h2>
+  <ol class="steps">
+    <li><a href="{% url 'events:list' %}">{% translate "Find a volunteer day near you" %}</a><p>{% translate "Browse the list or the map and join a day that suits you." %}</p></li>
+    <li><a href="{% url 'events:calendar' %}">{% translate "Check in when you arrive" %}</a><p>{% translate "Days you join appear on the calendar. On the day, tap Check in on this page." %}</p></li>
+    <li><a href="{% url 'pages:levels' %}">{% translate "Get verified and level up" %}</a><p>{% blocktranslate trimmed with time=standing.minutes_to_next|duration fruit=standing.next_level.fruit_name %}Verified hours move you up 30 fruit levels. The first, {{ fruit }}, is {{ time }} away.{% endblocktranslate %}</p></li>
+  </ol>
+</section>

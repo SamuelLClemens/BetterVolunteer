@@ -1,0 +1,22 @@
+{# Right column: a small month calendar (today shaded, a dot on each date the member joined a day, linking to the full calendar) and a quiet card about meeting people; the invite box and avatar grid arrive with slice C12. #}
+{% load i18n %}
+<section class="home-right" aria-label="{% translate 'Calendar' %}">
+  <div class="card home-cal">
+    <h2><a href="{{ home.calendar.url }}">{{ home.calendar.first|date:"YEAR_MONTH_FORMAT" }}</a></h2>
+    <table class="minical">
+      <caption class="visually-hidden">{{ home.calendar.first|date:"YEAR_MONTH_FORMAT" }}</caption>
+      <thead><tr>{% for full, short in home.calendar.headings %}<th scope="col"><span aria-hidden="true">{{ short }}</span><span class="visually-hidden">{{ full }}</span></th>{% endfor %}</tr></thead>
+      <tbody>{% for week in home.calendar.weeks %}<tr>
+        {% for cell in week %}<td class="minical-cell{% if not cell.in_month %} is-outside{% endif %}{% if cell.is_today %} is-today{% endif %}">
+          {% if cell.url %}<a class="minical-link" href="{{ cell.url }}" aria-label="{{ cell.label }}"{% if cell.is_today %} aria-current="date"{% endif %}><span aria-hidden="true">{{ cell.day.day }}</span><span class="minical-dot" aria-hidden="true"></span></a>{% else %}<span class="minical-link"{% if cell.is_today %} aria-current="date"{% endif %}>{{ cell.day.day }}</span>{% endif %}
+        </td>{% endfor %}
+      </tr>{% endfor %}</tbody>
+    </table>
+    <a class="home-link" href="{{ home.calendar.url }}">{% translate "Open my calendar" %}</a>
+  </div>
+  <div class="card home-meet">
+    <h2>{% translate "Meet people while volunteering" %}</h2>
+    <p>{% translate "Every volunteer day is a chance to meet neighbours who care about what you care about. Seeing the people you volunteered beside is coming with community features." %}</p>
+    <a class="home-link" href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a>
+  </div>
+</section>

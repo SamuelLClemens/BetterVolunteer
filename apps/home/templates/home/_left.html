@@ -1,0 +1,16 @@
+{# Left column: the level badge and label, the verified hours as a very large number, Rewards once that page exists, the compact Log hours form and the links to the member's hours. #}
+{% load i18n %}
+<section class="home-left" aria-label="{% translate 'Your hours' %}">
+  <div class="card home-stats">
+    {% if standing.level.number %}{% include "levels/_badge.html" with level=standing.level locked=False %}{% endif %}
+    <p class="home-label">{% blocktranslate trimmed with level=standing.level.display_name %}{{ level }} member{% endblocktranslate %}</p>
+    <p class="home-figure">{{ home.verified_hours|floatformat:"-2" }}</p>
+    <p class="home-figure-label">{% translate "Total verified hours" %}</p>
+    {% if home.rewards_url %}<a class="btn btn-yellow" href="{{ home.rewards_url }}">{% translate "Rewards" %}</a>{% endif %}
+  </div>
+  {% include "home/_log.html" %}
+  <div class="home-tables">
+    <a class="btn btn-blue" href="{% url 'hours:mine' %}#verified-title">{% translate "Verified hours" %}</a>
+    <a class="btn btn-blue" href="{% url 'hours:mine' %}">{% translate "Logged hours" %}</a>
+  </div>
+</section>

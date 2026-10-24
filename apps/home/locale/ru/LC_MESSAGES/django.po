@@ -14,16 +14,8 @@ msgid "Welcome to Better Volunteer"
 msgstr "Добро пожаловать в Better Volunteer"
 
 #: apps/home/templates/home/index.html
-msgid "Find a volunteer day, check in when you arrive, and every verified hour counts toward your level and rewards."
-msgstr "Найдите день волонтёрства, отметьтесь по прибытии, и каждый подтверждённый час засчитывается в ваш уровень и награды."
-
-#: apps/home/templates/home/index.html
 msgid "Find a volunteer day"
 msgstr "Найти день волонтёрства"
-
-#: apps/home/templates/home/index.html
-msgid "Your volunteering"
-msgstr "Ваше волонтёрство"
 
 #: apps/home/templates/home/index.html
 msgid "Next"
@@ -32,14 +24,6 @@ msgstr "Ближайший"
 #: apps/home/templates/home/index.html
 msgid "You have not joined a volunteer day yet."
 msgstr "Вы ещё не записались ни на один день волонтёрства."
-
-#: apps/home/templates/home/index.html
-msgid "Hours and level"
-msgstr "Часы волонтёрства и уровень"
-
-#: apps/home/templates/home/index.html
-msgid "Welcome, %(name)s"
-msgstr "Добро пожаловать, %(name)s"
 
 #: apps/home/templates/home/index.html
 msgid "Invitations"
@@ -58,25 +42,153 @@ msgid "You are invited to join the team as %(role)s."
 msgstr ""
 
 #: apps/home/templates/home/index.html
-msgid "My hours"
-msgstr ""
-
-#: apps/home/templates/home/index.html
-msgid "%(time)s verified"
-msgstr ""
-
-#: apps/home/templates/home/index.html
-msgid "My member card"
-msgstr ""
-
-#: apps/home/templates/home/index.html
-msgid "All levels"
-msgstr ""
-
-#: apps/home/templates/home/index.html
 msgid "%(time)s more to reach level %(number)s."
 msgstr ""
 
-#: apps/home/templates/home/index.html
-msgid "Your verified hours add up here and move you up through 30 fruit levels."
+#: apps/home/templates/home/_feed.html
+msgid "Your community"
+msgstr ""
+
+#: apps/home/templates/home/_feed.html
+msgid "Sharing with your community is coming soon"
+msgstr ""
+
+#: apps/home/templates/home/_feed.html
+msgid "Soon you will be able to share news with the people you volunteer with. Until then, your verified hours, level-ups and open volunteer days appear here."
+msgstr ""
+
+#: apps/home/templates/home/_feed.html
+msgid "You"
+msgstr ""
+
+#: apps/home/templates/home/_feed.html
+msgid "See the volunteer day"
+msgstr ""
+
+#: apps/home/templates/home/_feed.html
+msgid "Better Volunteer"
+msgstr ""
+
+#: apps/home/templates/home/_feed.html
+msgid "Nothing here yet"
+msgstr ""
+
+#: apps/home/templates/home/_feed.html
+msgid "Join a volunteer day. Your verified hours, level-ups and open days from nonprofits appear here."
+msgstr ""
+
+#: apps/home/templates/home/_feed.html
+msgid "%(time)s verified with %(org)s."
+msgstr ""
+
+#: apps/home/templates/home/_feed.html
+msgid "Volunteers wanted: %(title)s"
+msgstr ""
+
+#: apps/home/templates/home/_feed.html
+msgid "You reached level %(number)s: %(fruit)s. Congratulations!"
+msgstr ""
+
+#: apps/home/templates/home/_left.html
+msgid "Your hours"
+msgstr ""
+
+#: apps/home/templates/home/_left.html
+msgid "Total verified hours"
+msgstr ""
+
+#: apps/home/templates/home/_left.html
+msgid "Rewards"
+msgstr ""
+
+#: apps/home/templates/home/_left.html
+msgid "Verified hours"
+msgstr ""
+
+#: apps/home/templates/home/_left.html
+msgid "Logged hours"
+msgstr ""
+
+#: apps/home/templates/home/_left.html
+msgid "%(level)s member"
+msgstr ""
+
+#: apps/home/templates/home/_log.html
+msgid "Log hours"
+msgstr ""
+
+#: apps/home/templates/home/_log.html
+msgid "Log these hours"
+msgstr ""
+
+#: apps/home/templates/home/_now_next.html
+msgid "Now"
+msgstr ""
+
+#: apps/home/templates/home/_now_next.html
+msgid "No volunteer day today."
+msgstr ""
+
+#: apps/home/templates/home/_now_next.html
+msgid "See all your volunteer days"
+msgstr ""
+
+#: apps/home/templates/home/_profile.html
+msgid "Settings"
+msgstr ""
+
+#: apps/home/templates/home/_profile.html
+msgid "Progress to the next level"
+msgstr ""
+
+#: apps/home/templates/home/_profile.html
+msgid "You have reached the top level. Thank you."
+msgstr ""
+
+#: apps/home/templates/home/_profile.html
+msgid "Your organisations"
+msgstr ""
+
+#: apps/home/templates/home/_right.html
+msgid "Calendar"
+msgstr ""
+
+#: apps/home/templates/home/_right.html
+msgid "Open my calendar"
+msgstr ""
+
+#: apps/home/templates/home/_right.html
+msgid "Meet people while volunteering"
+msgstr ""
+
+#: apps/home/templates/home/_right.html
+msgid "Every volunteer day is a chance to meet neighbours who care about what you care about. Seeing the people you volunteered beside is coming with community features."
+msgstr ""
+
+#: apps/home/templates/home/_welcome.html
+msgid "Three steps to your first verified hour"
+msgstr ""
+
+#: apps/home/templates/home/_welcome.html
+msgid "Find a volunteer day near you"
+msgstr ""
+
+#: apps/home/templates/home/_welcome.html
+msgid "Browse the list or the map and join a day that suits you."
+msgstr ""
+
+#: apps/home/templates/home/_welcome.html
+msgid "Check in when you arrive"
+msgstr ""
+
+#: apps/home/templates/home/_welcome.html
+msgid "Days you join appear on the calendar. On the day, tap Check in on this page."
+msgstr ""
+
+#: apps/home/templates/home/_welcome.html
+msgid "Get verified and level up"
+msgstr ""
+
+#: apps/home/templates/home/_welcome.html
+msgid "Verified hours move you up 30 fruit levels. The first, %(fruit)s, is %(time)s away."
 msgstr ""
