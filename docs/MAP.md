@@ -21,20 +21,24 @@ Open only the files a task needs.
 - `apps/__init__.py` (0)
 
 ## apps/accounts
-- `apps/accounts/README.md` (17) accounts: sign-up, log in, settings, export and delete
+- `apps/accounts/README.md` (18) accounts: sign-up, log in, settings, export and delete
 - `apps/accounts/__init__.py` (0)
-- `apps/accounts/adapter.py` (48) django-allauth hooks: invitation-only sign-up, start pages, passkeys as an alternative to email codes, and passkey names.
+- `apps/accounts/adapter.py` (56) django-allauth hooks: invitation-only sign-up, start pages, passkeys as an alternative to email codes, stages that never trap, and passkey names.
 - `apps/accounts/admin.py` (55) Admin for users (by email; there are no usernames) and the pilot invitation list.
-- `apps/accounts/apps.py` (10) App registration for accounts: the custom user (identified by email) and the sign-in receiver.
+- `apps/accounts/apps.py` (10) App registration for accounts: the custom user (identified by email) and the sign-in receivers.
 - `apps/accounts/forms.py` (44) Forms: the extra sign-up fields (18+ and the door), the display name and the delete confirmation.
 - `apps/accounts/models.py` (74) Custom user (email is the identifier; sign-in is by passkey or emailed code) and the pilot invitation list.
+- `apps/accounts/pending.py` (61) A half-finished code entry in the session: what Cancel clears, and the one entry that Log in or Join may keep.
 - `apps/accounts/services.py` (90) Account rules: who may join, where a person starts, and what they can take with them or delete.
-- `apps/accounts/signals.py` (14) Remember when each session last signed in, so sensitive actions can ask for a recent sign-in.
+- `apps/accounts/signals.py` (39) Sign-in receivers: remember when each session last signed in, and let a correct emailed code verify the address.
+- `apps/accounts/stages.py` (27) allauth login stages that never pull a visitor off Log in or Join: a code page is reached by its own link only.
+- `apps/accounts/templates/account/base_confirm_code.html` (87) The code entry page for emailed codes (join and log in): Cancel posts to our own view, which forgets the half-finished sign-in and opens Log in.
 - `apps/accounts/templates/accounts/_fields.html` (7) Every field of a form (label, input, help, errors) in the site's field style; hidden fields stay hidden.
+- `apps/accounts/templates/accounts/_waiting.html` (3) A young code entry is still waiting in this session: finish it, or send this form to start again.
 - `apps/accounts/templates/accounts/delete.html` (18) Delete account: what goes, then a confirmation by typing the account's email address.
-- `apps/accounts/templates/accounts/join.html` (20) Join: email, the 18+ confirmation and the door the person came through (volunteer, nonprofit or business), with an optional passkey.
-- `apps/accounts/templates/accounts/join_passkey.html` (16) Join with a passkey: the same email and 18+ confirmation, an emailed code that confirms the address, then the browser creates the passkey.
-- `apps/accounts/templates/accounts/login.html` (20) Log in: an email field that sends a code, a passkey button and a link to Join; `next` returns the person to the page that asked.
+- `apps/accounts/templates/accounts/join.html` (21) Join: email, the 18+ confirmation and the door the person came through (volunteer, nonprofit or business), with an optional passkey.
+- `apps/accounts/templates/accounts/join_passkey.html` (17) Join with a passkey: the same email and 18+ confirmation, an emailed code that confirms the address, then the browser creates the passkey.
+- `apps/accounts/templates/accounts/login.html` (21) Log in: an email field that sends a code, a passkey button and a link to Join; `next` returns the person to the page that asked.
 - `apps/accounts/templates/accounts/settings.html` (39) Settings: name, sign-in (passkeys), download or delete your data, and log out. Privacy and notification settings arrive with the features they control.
 - `apps/accounts/templates/allauth/elements/button.html` (9) allauth's button element as a site button: primary by default, "outline", "danger" and "link" through its tags.
 - `apps/accounts/templates/allauth/elements/button_group.html` (3) allauth's button group: buttons side by side, wrapping on phones.
@@ -47,13 +51,16 @@ Open only the files a task needs.
 - `apps/accounts/templates/mfa/webauthn/base.html` (4) Frame for the passkey pages: the site shell with "Passkeys" as the page name.
 - `apps/accounts/templates/mfa/webauthn/edit_form.html` (12) Rename a passkey.
 - `apps/accounts/tests/conftest.py` (40) Shared fixtures for account tests: a clean rate-limit cache, invited addresses and the code from the latest email.
+- `apps/accounts/tests/test_code_page.py` (141) Code page tests: Cancel forgets the half-finished sign-in, and a code page with nothing to finish never errors.
 - `apps/accounts/tests/test_join.py` (107) Join tests: the door is saved, invitation-only holds, 18+ is required, and sign-up ends logged in.
 - `apps/accounts/tests/test_login.py` (106) Log in tests: emailed code, `next` returns to the asking page, passkey button, log out, and the visitor and member shells.
+- `apps/accounts/tests/test_login_code.py` (164) Login code tests: each code page posts to its own URL, and one correct code signs in a user who has no EmailAddress row.
+- `apps/accounts/tests/test_pending.py` (271) Log in and Join always show their form: old, foreign or broken half-finished state never traps, expired and wrong codes end cleanly.
 - `apps/accounts/tests/test_services.py` (63) Account rules tests: who may join, where people start, and that passkeys are not a second step after a code.
 - `apps/accounts/tests/test_settings.py` (140) Settings tests: sign-in required, name saving, data export, and account deletion (only for the signed-in person, after a recent sign-in).
 - `apps/accounts/tests/test_user.py` (26) User model tests: email identity, normalisation, superuser flags and the admin add page.
-- `apps/accounts/urls.py` (42) URLs for accounts, mounted under each language prefix: our pages (paths and names: docs/SITEMAP.md) and allauth's plumbing.
-- `apps/accounts/views.py` (128) Account pages: log in, join, settings, data export and delete (the sign-in flows themselves are django-allauth's).
+- `apps/accounts/urls.py` (43) URLs for accounts, mounted under each language prefix: our pages (paths and names: docs/SITEMAP.md) and allauth's plumbing.
+- `apps/accounts/views.py` (184) Account pages: log in, join, settings, data export and delete (the sign-in flows themselves are django-allauth's).
 
 ## apps/checkin
 - `apps/checkin/README.md` (15) checkin: location check-in and check-out, the rotating venue code, auto-verification and risk flags (C7)
@@ -294,7 +301,7 @@ Open only the files a task needs.
 
 ## docs
 - `docs/GO-LIVE.md` (225) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
-- `docs/HANDOFF.md` (38) Handoff — 2026-10-19
+- `docs/HANDOFF.md` (39) Handoff — 2026-10-19
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
 - `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (100) Better Volunteer — plan

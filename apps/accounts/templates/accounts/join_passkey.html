@@ -7,6 +7,7 @@
 <h1>{% translate "Join with a passkey" %}</h1>
 <p class="auth-intro">{% translate "Enter your email address and we will email you a code to confirm it. Then your device will ask for your fingerprint, face or screen lock to create a passkey." %}</p>
 {% if invite_only %}<p class="pilot-note">{% translate "Better Volunteer is open by invitation during the pilot. Use the email address your invitation was sent to." %}</p>{% endif %}
+{% include "accounts/_waiting.html" %}
 <form class="form" method="post" action="{% url 'account_signup_by_passkey' %}">
   {% csrf_token %}{{ redirect_field }}
   {% include "accounts/_fields.html" %}

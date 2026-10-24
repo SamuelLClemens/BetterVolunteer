@@ -1,4 +1,4 @@
-"""django-allauth hooks: invitation-only sign-up, start pages, passkeys as an alternative to email codes, and passkey names."""
+"""django-allauth hooks: invitation-only sign-up, start pages, passkeys as an alternative to email codes, stages that never trap, and passkey names."""
 
 from allauth.account.adapter import DefaultAccountAdapter
 from allauth.core import context
@@ -13,6 +13,13 @@ from django.utils.translation import gettext_lazy as _
 from . import services
 
 PASSKEY_SECOND_STEP = "allauth.mfa.stages.AuthenticateStage"
+# allauth's stages, swapped for ours that never redirect Log in or Join (stages.py).
+OUR_STAGES = {
+    "allauth.account.stages.LoginByCodeStage": "apps.accounts.stages.LoginByCodeStage",
+    "allauth.account.stages.PhoneVerificationStage": "apps.accounts.stages.PhoneVerificationStage",
+    "allauth.account.stages.EmailVerificationStage": "apps.accounts.stages.EmailVerificationStage",
+    "allauth.mfa.webauthn.stages.PasskeySignupStage": "apps.accounts.stages.PasskeySignupStage",
+}
 
 
 class AccountAdapter(DefaultAccountAdapter):
@@ -27,7 +34,8 @@ class AccountAdapter(DefaultAccountAdapter):
 
     def get_login_stages(self):
         # A passkey signs a person in by itself; it is not a second step after an emailed code.
-        return [stage for stage in super().get_login_stages() if stage != PASSKEY_SECOND_STEP]
+        stages = [stage for stage in super().get_login_stages() if stage != PASSKEY_SECOND_STEP]
+        return [OUR_STAGES.get(stage, stage) for stage in stages]
 
     def get_login_redirect_url(self, request):
         return services.start_url(request.user)
