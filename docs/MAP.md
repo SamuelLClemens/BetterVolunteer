@@ -25,12 +25,12 @@ Open only the files a task needs.
 - `apps/accounts/__init__.py` (0)
 - `apps/accounts/adapter.py` (56) django-allauth hooks: invitation-only sign-up, start pages, passkeys as an alternative to email codes, stages that never trap, and passkey names.
 - `apps/accounts/admin.py` (55) Admin for users (by email; there are no usernames) and the pilot invitation list.
-- `apps/accounts/apps.py` (10) App registration for accounts: the custom user (identified by email) and the sign-in receiver.
+- `apps/accounts/apps.py` (10) App registration for accounts: the custom user (identified by email) and the sign-in receivers.
 - `apps/accounts/forms.py` (44) Forms: the extra sign-up fields (18+ and the door), the display name and the delete confirmation.
 - `apps/accounts/models.py` (74) Custom user (email is the identifier; sign-in is by passkey or emailed code) and the pilot invitation list.
 - `apps/accounts/pending.py` (61) A half-finished code entry in the session: what Cancel clears, and the one entry that Log in or Join may keep.
 - `apps/accounts/services.py` (90) Account rules: who may join, where a person starts, and what they can take with them or delete.
-- `apps/accounts/signals.py` (14) Remember when each session last signed in, so sensitive actions can ask for a recent sign-in.
+- `apps/accounts/signals.py` (39) Sign-in receivers: remember when each session last signed in, and let a correct emailed code verify the address.
 - `apps/accounts/stages.py` (27) allauth login stages that never pull a visitor off Log in or Join: a code page is reached by its own link only.
 - `apps/accounts/templates/account/base_confirm_code.html` (87) The code entry page for emailed codes (join and log in): Cancel posts to our own view, which forgets the half-finished sign-in and opens Log in.
 - `apps/accounts/templates/accounts/_fields.html` (7) Every field of a form (label, input, help, errors) in the site's field style; hidden fields stay hidden.
@@ -54,6 +54,7 @@ Open only the files a task needs.
 - `apps/accounts/tests/test_code_page.py` (141) Code page tests: Cancel forgets the half-finished sign-in, and a code page with nothing to finish never errors.
 - `apps/accounts/tests/test_join.py` (107) Join tests: the door is saved, invitation-only holds, 18+ is required, and sign-up ends logged in.
 - `apps/accounts/tests/test_login.py` (106) Log in tests: emailed code, `next` returns to the asking page, passkey button, log out, and the visitor and member shells.
+- `apps/accounts/tests/test_login_code.py` (164) Login code tests: each code page posts to its own URL, and one correct code signs in a user who has no EmailAddress row.
 - `apps/accounts/tests/test_pending.py` (271) Log in and Join always show their form: old, foreign or broken half-finished state never traps, expired and wrong codes end cleanly.
 - `apps/accounts/tests/test_services.py` (63) Account rules tests: who may join, where people start, and that passkeys are not a second step after a code.
 - `apps/accounts/tests/test_settings.py` (140) Settings tests: sign-in required, name saving, data export, and account deletion (only for the signed-in person, after a recent sign-in).
