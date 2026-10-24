@@ -13,45 +13,48 @@ from apps.levels.models import Card
 from .conftest import give_hours
 
 
-def test_a_member_with_no_hours_is_level_one_with_the_way_to_level_two(volunteer):
+def test_a_member_with_no_hours_is_a_better_volunteer_with_the_way_to_level_one(volunteer):
     standing = services.standing(volunteer)
-    assert standing.level.number == 1 and standing.next_level.number == 2
-    assert standing.minutes == 0 and standing.minutes_to_next == 180 and standing.percent == 0
+    assert standing.level.number == 0 and standing.level.display_name == "Better Volunteer"
+    assert standing.next_level.number == 1 and standing.next_level.fruit == "Apple"
+    assert standing.minutes == 0 and standing.minutes_to_next == 480 and standing.percent == 0
 
 
 def test_the_level_rises_as_verified_hours_are_added(volunteer, org):
-    give_hours(volunteer, org, 2)
-    assert services.standing(volunteer).level.number == 1
+    give_hours(volunteer, org, 7)
+    assert services.standing(volunteer).level.number == 0  # a day is 8 hours
     give_hours(volunteer, org, 1)
+    assert services.standing(volunteer).level.number == 1
+    give_hours(volunteer, org, 10)
     assert services.standing(volunteer).level.number == 2
     give_hours(volunteer, org, 70)
-    assert services.standing(volunteer).level.number == 12
+    assert services.standing(volunteer).level.number == 6
 
 
 def test_only_verified_hours_count(volunteer, org):
     give_hours(volunteer, org, 40, status="pending")
     give_hours(volunteer, org, 40, status="declined")
     give_hours(volunteer, org, 40, status="withdrawn")
-    assert services.standing(volunteer).level.number == 1
+    assert services.standing(volunteer).level.number == 0
 
 
 def test_hours_verified_by_a_check_in_rule_count_like_any_verified_hours(volunteer, org):
     give_hours(
-        volunteer, org, 3, auto_rule="geofence"
+        volunteer, org, 8, auto_rule="geofence"
     )  # C7: verified at once, no person decided it
-    assert services.standing(volunteer).level.number == 2
+    assert services.standing(volunteer).level.number == 1
 
 
 def test_one_persons_hours_never_lift_anothers_level(volunteer, stranger, org):
     give_hours(volunteer, org, 100)
-    assert services.standing(volunteer).level.number == 14
-    assert services.standing(stranger).level.number == 1
+    assert services.standing(volunteer).level.number == 6
+    assert services.standing(stranger).level.number == 0
 
 
 def test_progress_is_the_share_of_the_way_to_the_next_level(volunteer, org):
-    give_hours(volunteer, org, 4.5)  # level 2 starts at 3 h and level 3 at 6 h
+    give_hours(volunteer, org, 24)  # level 2 starts at 18 h and level 3 at 30 h
     standing = services.standing(volunteer)
-    assert (standing.level.number, standing.minutes_to_next, standing.percent) == (2, 90, 50)
+    assert (standing.level.number, standing.minutes_to_next, standing.percent) == (2, 360, 50)
 
 
 def test_the_top_level_has_no_next_step():
@@ -68,8 +71,13 @@ def test_a_visitor_has_every_level_locked():
 def test_a_member_has_lower_levels_unlocked_their_own_current_and_higher_ones_locked():
     ladder = services.steps(services.standing_for(72 * 60))
     states = [step.state for step in ladder]
-    assert states[:11] == ["unlocked"] * 11 and states[11] == "current"
-    assert states[12:] == ["locked"] * 18
+    assert states[:4] == ["unlocked"] * 4 and states[4] == "current"
+    assert states[5:] == ["locked"] * 25
+
+
+def test_a_member_before_the_first_fruit_has_every_level_locked_and_none_current():
+    ladder = services.steps(services.standing_for(7 * 60 + 59))
+    assert len(ladder) == 30 and all(step.locked for step in ladder)
 
 
 def test_the_card_number_is_random_stable_and_not_the_database_id(volunteer, stranger):
@@ -90,13 +98,13 @@ def test_the_first_name_is_never_an_email_address(django_user_model):
 
 def test_a_fresh_token_is_valid_and_names_only_the_first_name_and_level(climber):
     result = services.check(services.make_token(services.card_for(climber)))
-    assert result.valid and result.first_name == "Vera" and result.level.number == 12
+    assert result.valid and result.first_name == "Vera" and result.level.number == 5
 
 
 def test_a_token_shows_the_level_at_the_time_it_is_checked(volunteer, org):
     token = services.make_token(services.card_for(volunteer))
-    assert services.check(token).level.number == 1
-    give_hours(volunteer, org, 6)
+    assert services.check(token).level.number == 0
+    give_hours(volunteer, org, 30)  # level 3, Cherry, starts at 30 h
     assert services.check(token).level.number == 3
 
 

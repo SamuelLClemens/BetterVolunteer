@@ -74,10 +74,6 @@ msgid "Find a volunteer day"
 msgstr ""
 
 #: apps/levels/templates/levels/ladder.html
-msgid "Join to start at level 1"
-msgstr ""
-
-#: apps/levels/templates/levels/ladder.html
 msgid "Your level"
 msgstr ""
 
@@ -95,14 +91,6 @@ msgstr ""
 
 #: apps/levels/templates/levels/ladder.html
 msgid "The ladder"
-msgstr ""
-
-#: apps/levels/templates/levels/ladder.html
-msgid "Join to unlock level 1 and start climbing. Every level shows its lock until you reach it."
-msgstr ""
-
-#: apps/levels/templates/levels/ladder.html
-msgid "Where everyone starts"
 msgstr ""
 
 #: apps/levels/templates/levels/ladder.html
@@ -162,31 +150,7 @@ msgid "Check the card"
 msgstr ""
 
 #: data/levels.json
-msgid "Newcomer"
-msgstr ""
-
-#: data/levels.json
 msgid "Cherry"
-msgstr ""
-
-#: data/levels.json
-msgid "Helper"
-msgstr ""
-
-#: data/levels.json
-msgid "Strawberry"
-msgstr ""
-
-#: data/levels.json
-msgid "Neighbour"
-msgstr ""
-
-#: data/levels.json
-msgid "Tangerine"
-msgstr ""
-
-#: data/levels.json
-msgid "Regular"
 msgstr ""
 
 #: data/levels.json
@@ -194,23 +158,7 @@ msgid "Peach"
 msgstr ""
 
 #: data/levels.json
-msgid "Dependable"
-msgstr ""
-
-#: data/levels.json
 msgid "Mango"
-msgstr ""
-
-#: data/levels.json
-msgid "Contributor"
-msgstr ""
-
-#: data/levels.json
-msgid "Banana"
-msgstr ""
-
-#: data/levels.json
-msgid "Teammate"
 msgstr ""
 
 #: data/levels.json
@@ -218,23 +166,7 @@ msgid "Pineapple"
 msgstr ""
 
 #: data/levels.json
-msgid "Supporter"
-msgstr ""
-
-#: data/levels.json
 msgid "Lemon"
-msgstr ""
-
-#: data/levels.json
-msgid "Steward"
-msgstr ""
-
-#: data/levels.json
-msgid "Starfruit"
-msgstr ""
-
-#: data/levels.json
-msgid "Guide"
 msgstr ""
 
 #: data/levels.json
@@ -242,47 +174,7 @@ msgid "Pear"
 msgstr ""
 
 #: data/levels.json
-msgid "Mentor"
-msgstr ""
-
-#: data/levels.json
-msgid "Green apple"
-msgstr ""
-
-#: data/levels.json
-msgid "Champion"
-msgstr ""
-
-#: data/levels.json
 msgid "Kiwi"
-msgstr ""
-
-#: data/levels.json
-msgid "Anchor"
-msgstr ""
-
-#: data/levels.json
-msgid "Avocado"
-msgstr ""
-
-#: data/levels.json
-msgid "Backbone"
-msgstr ""
-
-#: data/levels.json
-msgid "Olive"
-msgstr ""
-
-#: data/levels.json
-msgid "Trailblazer"
-msgstr ""
-
-#: data/levels.json
-msgid "Melon"
-msgstr ""
-
-#: data/levels.json
-msgid "Torchbearer"
 msgstr ""
 
 #: data/levels.json
@@ -290,31 +182,7 @@ msgid "Coconut"
 msgstr ""
 
 #: data/levels.json
-msgid "Advocate"
-msgstr ""
-
-#: data/levels.json
-msgid "Bilberry"
-msgstr ""
-
-#: data/levels.json
-msgid "Ambassador"
-msgstr ""
-
-#: data/levels.json
 msgid "Blueberry"
-msgstr ""
-
-#: data/levels.json
-msgid "Pillar"
-msgstr ""
-
-#: data/levels.json
-msgid "Blackberry"
-msgstr ""
-
-#: data/levels.json
-msgid "Visionary"
 msgstr ""
 
 #: data/levels.json
@@ -322,15 +190,7 @@ msgid "Plum"
 msgstr ""
 
 #: data/levels.json
-msgid "Catalyst"
-msgstr ""
-
-#: data/levels.json
 msgid "Passion fruit"
-msgstr ""
-
-#: data/levels.json
-msgid "Luminary"
 msgstr ""
 
 #: data/levels.json
@@ -338,23 +198,7 @@ msgid "Fig"
 msgstr ""
 
 #: data/levels.json
-msgid "Changemaker"
-msgstr ""
-
-#: data/levels.json
 msgid "Lychee"
-msgstr ""
-
-#: data/levels.json
-msgid "Humanitarian"
-msgstr ""
-
-#: data/levels.json
-msgid "Grapes"
-msgstr ""
-
-#: data/levels.json
-msgid "Hero"
 msgstr ""
 
 #: data/levels.json
@@ -362,39 +206,7 @@ msgid "Dragon fruit"
 msgstr ""
 
 #: data/levels.json
-msgid "Paragon"
-msgstr ""
-
-#: data/levels.json
 msgid "Pomegranate"
-msgstr ""
-
-#: data/levels.json
-msgid "Legend"
-msgstr ""
-
-#: data/levels.json
-msgid "Persimmon"
-msgstr ""
-
-#: data/levels.json
-msgid "Beacon"
-msgstr ""
-
-#: data/levels.json
-msgid "Watermelon"
-msgstr ""
-
-#: data/levels.json
-msgid "Guardian"
-msgstr ""
-
-#: data/levels.json
-msgid "Tomato"
-msgstr ""
-
-#: data/levels.json
-msgid "Red apple"
 msgstr ""
 
 #: apps/levels/templates/levels/card.html
@@ -411,4 +223,76 @@ msgstr ""
 
 #: apps/levels/templates/levels/card.html
 msgid "QR code of the card link"
+msgstr ""
+
+#: apps/levels/ladder.py
+msgid "%(fruit)s level Better Volunteer"
+msgstr ""
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Join and become a Better Volunteer"
+msgstr ""
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Everyone who joins is a Better Volunteer. Your first %(time)s of verified hours unlock level 1, %(fruit)s. Every level shows its lock until you reach it."
+msgstr ""
+
+#: data/levels.json
+msgid "Apple"
+msgstr ""
+
+#: data/levels.json
+msgid "Cranberry"
+msgstr ""
+
+#: data/levels.json
+msgid "Date"
+msgstr ""
+
+#: data/levels.json
+msgid "Elderberry"
+msgstr ""
+
+#: data/levels.json
+msgid "Grape"
+msgstr ""
+
+#: data/levels.json
+msgid "Grapefruit"
+msgstr ""
+
+#: data/levels.json
+msgid "Guava"
+msgstr ""
+
+#: data/levels.json
+msgid "Honeydew"
+msgstr ""
+
+#: data/levels.json
+msgid "Jackfruit"
+msgstr ""
+
+#: data/levels.json
+msgid "Lime"
+msgstr ""
+
+#: data/levels.json
+msgid "Nectarine"
+msgstr ""
+
+#: data/levels.json
+msgid "Orange"
+msgstr ""
+
+#: data/levels.json
+msgid "Papaya"
+msgstr ""
+
+#: data/levels.json
+msgid "Raspberry"
+msgstr ""
+
+#: data/levels.json
+msgid "Star fruit"
 msgstr ""

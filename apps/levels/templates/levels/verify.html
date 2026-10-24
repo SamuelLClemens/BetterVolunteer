@@ -14,7 +14,7 @@
   <div class="card verdict verdict-valid">
     <p class="verdict-state">{% translate "Valid card" %}</p>
     <p class="verdict-name">{{ check.first_name|default:_("A member") }}</p>
-    {% include "levels/_badge.html" with level=check.level locked=False %}
+    {% if check.level.number %}{% include "levels/_badge.html" with level=check.level locked=False %}{% endif %}
     <p class="verdict-level">{{ check.level.display_name }}</p>
     <p class="verdict-note">{% translate "Only the first name and the level are shown." %}</p>
     <p class="verdict-note">{% blocktranslate trimmed with time=check.expires_at|time %}This check is good until {{ time }}{% endblocktranslate %}</p>

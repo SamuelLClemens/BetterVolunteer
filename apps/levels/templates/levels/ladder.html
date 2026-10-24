@@ -1,4 +1,4 @@
-{# The ladder: all 30 levels (unlocked in colour, locked with a lock in the level's colour); a member also sees their level and the way to the next, a visitor a prompt to join. #}
+{# The ladder: all 30 fruit levels (unlocked in colour, locked with a lock in the level's colour); a member also sees their level (a Better Volunteer with no fruit until the first level's hours) and the way to the next, a visitor a prompt to join. #}
 {% extends "core/base.html" %}
 {% load i18n static hours %}
 {% block title %}{% translate "Levels" %} · {{ block.super }}{% endblock %}
@@ -11,14 +11,14 @@
   <p class="lead">{% translate "Every level has its own colour and fruit. Verified volunteer hours add up across every nonprofit and unlock the next one." %}</p>
   <div class="actions">
     {% if standing %}<a class="btn btn-primary" href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a>
-    {% else %}{% url 'accounts:join' as join_url %}{% if join_url %}<a class="btn btn-primary" href="{{ join_url }}{{ next_query }}">{% translate "Join to start at level 1" %}</a>{% endif %}{% endif %}
+    {% else %}{% url 'accounts:join' as join_url %}{% if join_url %}<a class="btn btn-primary" href="{{ join_url }}{{ next_query }}">{% translate "Join and become a Better Volunteer" %}</a>{% endif %}{% endif %}
   </div>
 </section>
 
 {% if standing %}<section class="section" aria-labelledby="yours-title">
   <h2 id="yours-title">{% translate "Your level" %}</h2>
   <div class="card standing">
-    {% include "levels/_badge.html" with level=standing.level locked=False %}
+    {% if standing.level.number %}{% include "levels/_badge.html" with level=standing.level locked=False %}{% endif %}
     <p class="standing-name">{{ standing.level.display_name }} · {% blocktranslate trimmed with time=standing.minutes|duration %}{{ time }} verified in all{% endblocktranslate %}</p>
     {% if standing.next_level %}<progress class="progress level-{{ standing.next_level.number }}" max="100" value="{{ standing.percent }}" aria-label="{% translate 'Progress to the next level' %}">{{ standing.percent }}%</progress>
     <p>{% blocktranslate trimmed with time=standing.minutes_to_next|duration number=standing.next_level.number fruit=standing.next_level.fruit_name %}{{ time }} more to reach level {{ number }}, {{ fruit }}.{% endblocktranslate %}</p>
@@ -29,13 +29,12 @@
 
 <section class="section" aria-labelledby="ladder-title">
   <h2 id="ladder-title">{% translate "The ladder" %}</h2>
-  {% if not standing %}<p class="ladder-note">{% translate "Join to unlock level 1 and start climbing. Every level shows its lock until you reach it." %}</p>{% endif %}
+  {% with first=steps.0.level %}{% if not standing or not standing.level.number %}<p class="ladder-note">{% blocktranslate trimmed with time=first.minutes|duration fruit=first.fruit_name %}Everyone who joins is a Better Volunteer. Your first {{ time }} of verified hours unlock level 1, {{ fruit }}. Every level shows its lock until you reach it.{% endblocktranslate %}</p>{% endif %}{% endwith %}
   <ol class="ladder">
     {% for step in steps %}<li class="ladder-step is-{{ step.state }}"{% if step.state == "current" %} aria-current="true"{% endif %}>
       {% include "levels/_badge.html" with level=step.level locked=step.locked %}
       <div class="ladder-text">
-        <p class="ladder-name">{{ step.level.display_name }}</p>
-        <p class="ladder-need">{% if step.level.hours %}{% blocktranslate trimmed with time=step.level.minutes|duration %}From {{ time }} verified{% endblocktranslate %}{% else %}{% translate "Where everyone starts" %}{% endif %}</p>
+        <p class="ladder-need">{% blocktranslate trimmed with time=step.level.minutes|duration %}From {{ time }} verified{% endblocktranslate %}</p>
       </div>
       <p class="ladder-state">{% if step.state == "current" %}{% translate "Your level" %}{% elif step.state == "unlocked" %}{% translate "Unlocked" %}{% else %}{% translate "Locked" %}{% endif %}</p>
     </li>{% endfor %}
