@@ -284,3 +284,23 @@ msgstr "Digite seu endereço de e-mail e enviaremos um código para confirmá-lo
 #: apps/accounts/views.py
 msgid "To protect your account, please log in again before deleting it."
 msgstr "Para proteger sua conta, faça login novamente antes de excluí-la."
+
+#: apps/accounts/templates/account/base_confirm_code.html
+msgid "Confirm"
+msgstr ""
+
+#: apps/accounts/templates/account/base_confirm_code.html
+msgid "Request new code"
+msgstr ""
+
+#: apps/accounts/templates/account/base_confirm_code.html
+msgid "Cancel"
+msgstr ""
+
+#: apps/accounts/templates/account/base_confirm_code.html
+msgid "We've sent a code to %(recipient)s. The code expires shortly, so please enter it soon."
+msgstr ""
+
+#: apps/accounts/templates/accounts/_waiting.html
+msgid "A sign-in code is waiting for you. <a href=\"%(waiting_url)s\">Finish entering your code</a> or start again below."
+msgstr "Um código de acesso está esperando por você. <a href=\"%(waiting_url)s\">Termine de digitar o código</a> ou comece de novo abaixo."

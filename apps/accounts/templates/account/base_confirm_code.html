@@ -1,0 +1,87 @@
+{# The code entry page for emailed codes (join and log in): Cancel posts to our own view, which forgets the half-finished sign-in and opens Log in. #}
+{% extends "account/base_entrance.html" %}
+{% load i18n %}
+{% load allauth account %}
+{% block content %}
+    {% setvar title_ %}
+        {% block title %}{% endblock %}
+    {% endsetvar %}
+    {% setvar action_url %}
+        {% block action_url %}{% endblock %}
+    {% endsetvar %}
+    {% setvar extra_tags %}
+        {% block extra_tags %}{% endblock %}
+    {% endsetvar %}
+    {% setvar form_tags %}
+        entrance,{{ extra_tags }}
+    {% endsetvar %}
+    {% setvar submit_button_tags %}
+        confirm,{{ extra_tags }}
+    {% endsetvar %}
+    {% setvar recipient %}
+        {% block recipient %}{% endblock %}
+    {% endsetvar %}
+    {% element h1 %}
+        {{ title_ }}
+    {% endelement %}
+    {% element p %}
+        {% blocktranslate %}We've sent a code to {{ recipient }}. The code expires shortly, so please enter it soon.{% endblocktranslate %}
+    {% endelement %}
+    {% element form form=verify_form method="post" action=action_url tags=form_tags %}
+        {% slot body %}
+            {% csrf_token %}
+            {% element fields form=verify_form unlabeled=True %}
+            {% endelement %}
+            {{ redirect_field }}
+        {% endslot %}
+        {% slot actions %}
+            {% element button_group %}
+                {% element button type="submit" tags=submit_button_tags %}
+                    {% translate "Confirm" %}
+                {% endelement %}
+                {% if can_resend %}
+                    {% element button form="resend" tags="outline,resend" %}
+                        {% translate "Request new code" %}
+                    {% endelement %}
+                {% endif %}
+                {% element button type="submit" form="cancel-code" tags="outline,cancel" %}
+                    {% translate "Cancel" %}
+                {% endelement %}
+            {% endelement %}
+        {% endslot %}
+    {% endelement %}
+    <form id="resend" method="post" action="{{ action_url }}">
+        <input type="hidden" name="action" value="resend">
+        {{ redirect_field }}
+        {% csrf_token %}
+    </form>
+    <form id="cancel-code" method="post" action="{% url 'account_cancel_code' %}">
+        {{ redirect_field }}
+        {% csrf_token %}
+    </form>
+    {% setvar summary_ %}
+        {% block change_title %}{% endblock %}
+    {% endsetvar %}
+    {% if can_change %}
+        {% element details open=change_form.errors %}
+            {% slot summary %}
+                {{ summary_ }}
+            {% endslot %}
+            {% slot body %}
+                {% element form form=change_form method="post" action=action_url %}
+                    {% slot body %}
+                        {% csrf_token %}
+                        {% element fields form=change_form unlabeled=True %}
+                        {% endelement %}
+                        {{ redirect_field }}
+                    {% endslot %}
+                    {% slot actions %}
+                        {% element button name="action" value="change" type="submit" %}
+                            Change
+                        {% endelement %}
+                    {% endslot %}
+                {% endelement %}
+            {% endslot %}
+        {% endelement %}
+    {% endif %}
+{% endblock content %}
