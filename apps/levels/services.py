@@ -32,7 +32,7 @@ NAME_LENGTH = 40
 
 @dataclass(frozen=True)
 class Standing:
-    """Where a person is on the ladder, worked out from their verified minutes each time."""
+    """Where a person is on the ladder, worked out from their verified minutes each time. Level 0 (START) is a Better Volunteer with no fruit yet."""
 
     level: Level
     minutes: int  # verified minutes in all

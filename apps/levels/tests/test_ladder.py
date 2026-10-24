@@ -1,4 +1,4 @@
-"""The ladder data: 30 distinct levels in order, hours that only rise, a colour for each, and the level reached for any number of minutes."""
+"""The ladder data: 30 fruit levels in order, alphabetical from Apple to Star fruit, uneven hours that only rise from one day to a full-time year, a colour for each, and the level reached for any number of minutes."""
 
 import json
 import re
@@ -23,19 +23,31 @@ def test_there_are_thirty_levels_numbered_in_order():
     assert [level.number for level in levels] == list(range(1, 31))
 
 
-def test_level_one_starts_at_zero_and_hours_only_rise():
+def test_the_fruits_run_alphabetically_from_apple_to_star_fruit():
+    fruits = [level.fruit for level in ladder.all_levels()]
+    assert fruits == sorted(fruits, key=str.lower)
+    assert fruits[0] == "Apple" and fruits[1] == "Blueberry" and fruits[-1] == "Star fruit"
+
+
+def test_level_one_is_one_volunteering_day_and_hours_only_rise():
     levels = ladder.all_levels()
-    assert levels[0].hours == 0
+    assert levels[0].hours == 8  # 8 hours is 1 day: nobody has a fruit before it
     assert all(later.hours > earlier.hours for earlier, later in pairwise(levels))
 
 
-def test_the_curve_is_gentle_at_the_start_and_a_lifetime_at_the_end():
-    levels = ladder.all_levels()
-    assert levels[4].hours <= 20  # level 5 comes within a handful of volunteer days
-    assert levels[-1].hours >= 1500  # level 30 is a long-term goal
+def test_the_top_level_is_a_full_time_working_year():
+    assert ladder.all_levels()[-1].hours == 40 * 52  # 2080 hours
 
 
-@pytest.mark.parametrize("field", ["name", "fruit", "emoji", "colour"])
+def test_the_hours_are_spaced_unevenly_and_not_by_a_formula():
+    hours = [level.hours for level in ladder.all_levels()]
+    gaps = [later - earlier for earlier, later in pairwise(hours)]
+    assert len(set(gaps)) >= 15  # many different step sizes
+    assert any(later < earlier for earlier, later in pairwise(gaps))  # the steps do not only grow
+    assert sum(gaps[-5:]) > sum(gaps[:5]) * 5  # the climb gets longer, not shorter
+
+
+@pytest.mark.parametrize("field", ["fruit", "emoji", "colour"])
 def test_every_level_is_different(field):
     values = [getattr(level, field) for level in ladder.all_levels()]
     assert all(values) and len(set(values)) == 30
@@ -53,11 +65,18 @@ def test_minutes_are_hours_times_sixty():
 
 @pytest.mark.parametrize(
     ("minutes", "expected"),
-    [(0, 1), (179, 1), (180, 2), (359, 2), (360, 3), (72 * 60, 12), (2000 * 60 - 1, 29)]
-    + [(2000 * 60, 30), (99999 * 60, 30)],
+    [(0, 0), (479, 0), (480, 1), (1079, 1), (1080, 2), (429 * 60, 14), (430 * 60, 15)]
+    + [(2080 * 60 - 1, 29), (2080 * 60, 30), (99999 * 60, 30)],
 )
 def test_the_level_reached_for_verified_minutes(minutes, expected):
     assert ladder.level_for(minutes).number == expected
+
+
+def test_below_the_first_fruit_a_person_is_a_better_volunteer_with_no_fruit():
+    start = ladder.level_for(0)
+    assert start is ladder.START and start.number == 0 and start.hours == 0
+    assert start.fruit == "" and start.fruit_name == "" and start.display_name == "Better Volunteer"
+    assert ladder.get(1).display_name == "Apple level Better Volunteer"
 
 
 def test_get_returns_none_outside_the_ladder():

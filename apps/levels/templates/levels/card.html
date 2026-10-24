@@ -15,7 +15,7 @@
   <div class="member-card level-{{ standing.level.number }}">
     <p class="member-brand">{% translate "Better Volunteer" %}</p>
     <p class="member-name">{{ user.display_name|default:_("Member") }}</p>
-    {% include "levels/_badge.html" with level=standing.level locked=False %}
+    {% if standing.level.number %}{% include "levels/_badge.html" with level=standing.level locked=False %}{% endif %}
     <p class="member-level">{{ standing.level.display_name }}</p>
     <p class="member-number"><span>{% translate "Card number" %}</span> <bdi dir="ltr">{{ number }}</bdi></p>
   </div>

@@ -35,8 +35,8 @@
       {% if next_day %}<p><a href="{{ next_day.get_absolute_url }}">{{ next_day.title }}</a></p><p>{% include "events/_when.html" with event=next_day %}</p>
       {% else %}<p>{% translate "You have not joined a volunteer day yet." %}</p>{% endif %}</li>
     <li class="card"><h3>{% translate "Hours and level" %}</h3>
-      {% if hours.verified %}<p>{% blocktranslate trimmed with time=hours.verified|duration %}{{ time }} verified{% endblocktranslate %}</p>{% else %}<p>{% translate "Your verified hours add up here, and the first one starts your climb through 30 levels." %}</p>{% endif %}
-      {% include "levels/_badge.html" with level=standing.level locked=False %}
+      {% if hours.verified %}<p>{% blocktranslate trimmed with time=hours.verified|duration %}{{ time }} verified{% endblocktranslate %}</p>{% else %}<p>{% translate "Your verified hours add up here and move you up through 30 fruit levels." %}</p>{% endif %}
+      {% if standing.level.number %}{% include "levels/_badge.html" with level=standing.level locked=False %}{% else %}<p class="member-level">{{ standing.level.display_name }}</p>{% endif %}
       {% if standing.next_level %}<p>{% blocktranslate trimmed with time=standing.minutes_to_next|duration number=standing.next_level.number %}{{ time }} more to reach level {{ number }}.{% endblocktranslate %}</p>{% endif %}
       <p><a href="{% url 'hours:mine' %}">{% translate "My hours" %}</a> · <a href="{% url 'levels:card' %}">{% translate "My member card" %}</a> · <a href="{% url 'pages:levels' %}">{% translate "All levels" %}</a></p></li>
   </ul>

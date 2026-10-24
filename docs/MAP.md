@@ -198,25 +198,25 @@ Open only the files a task needs.
 - `apps/hours/views.py` (84) A volunteer's own hours: totals and entries, logging hours (by hand or for a day joined) and withdrawing waiting ones.
 
 ## apps/levels
-- `apps/levels/README.md` (11) levels: 30 levels, the member card and the business verify page (C9)
+- `apps/levels/README.md` (12) levels: 30 fruit levels, the member card and the business verify page (C9)
 - `apps/levels/__init__.py` (0)
 - `apps/levels/apps.py` (7) App registration for levels: the 30-level ladder, the member card and the business verify page (slice C9).
-- `apps/levels/ladder.py` (64) The 30 levels, read once from data/levels.json; names and fruits are translated when shown.
+- `apps/levels/ladder.py` (62) The 30 fruit levels, read once from data/levels.json; fruits are translated when shown. Everyone who joins is a Better Volunteer (START, no fruit) until the first level's hours.
 - `apps/levels/models.py` (17) A member's card number: random, never the database id. The level itself is computed from verified hours, not stored.
 - `apps/levels/services.py` (169) Level rules: the level and progress come from verified hours (read only), the card gets a random number, and a short-lived signed token lets a business check it.
-- `apps/levels/static/levels/ladder.css` (249) Levels pages: the ladder, the member's standing and progress bar, the member card and the business verify page (logical properties only).
+- `apps/levels/static/levels/ladder.css` (245) Levels pages: the ladder, the member's standing and progress bar, the member card and the business verify page (logical properties only).
 - `apps/levels/static/levels/levels.css` (195) Level badge and ladder: one colour per level (--level-1 to --level-30), the filled and locked badge, the ladder and the progress bar (logical properties only).
 - `apps/levels/templates/levels/_badge.html` (2) Level badge. Include with `level` (a levels.ladder.Level) and `locked` (true when the level is not reached yet: a lock in the level's colour on an outline). The fruit has its name in text and in the label, never the emoji alone. Pages load levels/levels.css.
 - `apps/levels/templates/levels/card.html` (37) The member card: name, level badge, a random card number and a QR code, link and code a business can check for the next few minutes.
-- `apps/levels/templates/levels/ladder.html` (44) The ladder: all 30 levels (unlocked in colour, locked with a lock in the level's colour); a member also sees their level and the way to the next, a visitor a prompt to join.
+- `apps/levels/templates/levels/ladder.html` (43) The ladder: all 30 fruit levels (unlocked in colour, locked with a lock in the level's colour); a member also sees their level (a Better Volunteer with no fruit until the first level's hours) and the way to the next, a visitor a prompt to join.
 - `apps/levels/templates/levels/verify.html` (38) The business verify page: a valid card shows only the first name, the level and when the check ends; an expired or invalid one shows nothing about the person. Without a token it asks for the code.
 - `apps/levels/templatetags/__init__.py` (0)
 - `apps/levels/tests/__init__.py` (0)
 - `apps/levels/tests/conftest.py` (44) Shared fixtures for levels tests: synthetic people at example.com and verified hours written straight to the table (hours rules are tested in apps/hours).
-- `apps/levels/tests/test_ladder.py` (64) The ladder data: 30 distinct levels in order, hours that only rise, a colour for each, and the level reached for any number of minutes.
-- `apps/levels/tests/test_pages.py` (196) Levels pages: the public ladder, the member card (own card only) and the business verify page that shows a first name and a level, never an email, and rejects expired or tampered tokens.
+- `apps/levels/tests/test_ladder.py` (83) The ladder data: 30 fruit levels in order, alphabetical from Apple to Star fruit, uneven hours that only rise from one day to a full-time year, a colour for each, and the level reached for any number of minutes.
+- `apps/levels/tests/test_pages.py` (220) Levels pages: the public ladder, the member card (own card only) and the business verify page that shows a first name and a level, never an email, and rejects expired or tampered tokens.
 - `apps/levels/tests/test_palette.py` (63) The level colours are measured, not eyeballed: the badge ink reads at 4.5:1 on every fill, and each fill and the page text stand out in both themes.
-- `apps/levels/tests/test_services.py` (164) Level rules: the level comes from verified hours only and rises with them, the card number is random, and a card token is valid, expired or rejected.
+- `apps/levels/tests/test_services.py` (172) Level rules: the level comes from verified hours only and rises with them, the card number is random, and a card token is valid, expired or rejected.
 - `apps/levels/urls.py` (10) URLs for the member card, mounted under each language prefix (paths and names: docs/SITEMAP.md); the ladder is `pages:levels` and the verify short links are in config/urls.py.
 - `apps/levels/views.py` (79) Levels pages: the public ladder, the member's own card and the business verify page (a short link without a language prefix).
 
@@ -275,11 +275,11 @@ Open only the files a task needs.
 
 ## data
 - `data/README.md` (3) Editable data files
-- `data/levels.json` (36) The 30 levels: number, name, fruit (an emoji plus its name), the colour (a custom property in apps/levels/static/levels/levels.css) and the cumulative verified hours needed. Names, fruits, colours and hours are drafts, not the founder's ladder. Fruits that have no emoji show a colour dot or a related symbol until illustrations replace them. Keep numbers 1 to 30 in order and hours strictly rising; apps/levels/tests/test_ladder.py checks this. After editing a name or fruit run: uv run python scripts/i18n.py extract levels
+- `data/levels.json` (36) The 30 fruit levels. Everyone who joins is a Better Volunteer with no fruit; verified hours earn the fruits (8 hours is one volunteering day, so level 1, Apple, starts at 8 h). Fruits run in alphabetical order from Apple to Star fruit. Each level has its number, fruit (an emoji plus its name), colour (a custom property in apps/levels/static/levels/levels.css) and the cumulative verified hours needed. The hours rise unevenly on purpose, from one day to 2080 h, a full-time working year (40 h x 52 weeks); milestones: 40 h a work week, 80 h two weeks, 160 h four weeks, 480 h twelve weeks, 1040 h half a year. The founder set this shape on 2026-10-24; the exact hours are a proposal to confirm.
 
 ## docs
 - `docs/GO-LIVE.md` (225) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
-- `docs/HANDOFF.md` (35) Handoff — 2026-10-19
+- `docs/HANDOFF.md` (36) Handoff — 2026-10-19
 - `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (99) Better Volunteer — plan
 - `docs/SITEMAP.md` (83) Site map and navigation

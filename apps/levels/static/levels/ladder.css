@@ -41,18 +41,9 @@
   grid-row: 2;
 }
 
-.ladder-name,
 .ladder-need,
 .ladder-state {
   margin: 0;
-}
-
-.ladder-name {
-  font-weight: 700;
-}
-
-.ladder-need,
-.ladder-state {
   color: var(--text-muted);
   font-size: var(--fs-0);
 }
@@ -141,6 +132,11 @@
   border-block-start: 10px solid var(--level);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+}
+
+/* A Better Volunteer with no fruit yet has no level colour: the card edge takes the border colour. */
+.member-card.level-0 {
+  --level: var(--border);
 }
 
 .member-card p {
