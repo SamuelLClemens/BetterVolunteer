@@ -1,0 +1,25 @@
+{# Now and Next: today's days the member joined, with check-in a tap away (the check-in panel reads the position on the tap), and the days after today. Every empty state names the next step. #}
+{% load i18n checkin %}
+<div class="home-centre home-pair">
+  <section class="card home-card" aria-labelledby="now-title">
+    <h2 id="now-title">{% translate "Now" %}</h2>
+    {% if home.today %}{% with first=home.today.0 %}
+    <p class="home-day"><a href="{{ first.get_absolute_url }}">{{ first.title }}</a></p>
+    <p class="home-meta">{{ first.org.name }} · {% include "events/_when.html" with event=first %}</p>
+    {% checkin_panel first %}{% endwith %}
+    {% if home.today|length > 1 %}<ul class="home-list">{% for event in home.today|slice:"1:" %}
+      <li><a href="{{ event.get_absolute_url }}">{{ event.title }}</a><span class="home-meta">{% include "events/_when.html" %}</span></li>{% endfor %}
+    </ul>{% endif %}
+    {% else %}<p>{% translate "No volunteer day today." %}</p>
+    <a class="home-link" href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a>{% endif %}
+  </section>
+  <section class="card home-card" aria-labelledby="next-title">
+    <h2 id="next-title">{% translate "Next" %}</h2>
+    {% if home.later %}<ul class="home-list">{% for event in home.later %}
+      <li><a href="{{ event.get_absolute_url }}">{{ event.title }}</a><span class="home-meta">{{ event.org.name }} · {% include "events/_when.html" %}</span></li>{% endfor %}
+    </ul>
+    {% if home.more_later %}<a class="home-link" href="{{ home.calendar.url }}">{% translate "See all your volunteer days" %}</a>{% endif %}
+    {% else %}<p>{% translate "You have not joined a volunteer day yet." %}</p>
+    <a class="home-link" href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a>{% endif %}
+  </section>
+</div>

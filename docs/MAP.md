@@ -80,7 +80,7 @@ Open only the files a task needs.
 - `apps/checkin/templatetags/checkin.py` (56) Template tags that put check-in on other apps' pages: the panel on a day, the Now card on member home and the live board for the team.
 - `apps/checkin/tests/__init__.py` (0)
 - `apps/checkin/tests/conftest.py` (61) Shared fixtures for check-in tests: synthetic people at example.com, a volunteer day that is running now, and positions inside and outside its geofence.
-- `apps/checkin/tests/test_pages.py` (200) Check-in page tests: the day's panel, check-in and check-out posts, the venue code page, the team's code screen and live board, and the hours pages for what check-in creates.
+- `apps/checkin/tests/test_pages.py` (198) Check-in page tests: the day's panel, check-in and check-out posts, the venue code page, the team's code screen and live board, and the hours pages for what check-in creates.
 - `apps/checkin/tests/test_risk.py` (170) Risk flag tests: impossible speed between check-ins, repeated identical positions, check-out before check-in, and outside the radius (each flag alone, and each not raised by honest behaviour).
 - `apps/checkin/tests/test_services.py` (218) Check-in rules tests: who may check in and when, the geofence verdict at each end, the hours each outcome creates, and that no position is kept.
 - `apps/checkin/tests/test_team.py` (114) Team-side check-in tests: the code screen and live board (anonymous, other-organization and owner access), and the hours queue for what check-in creates.
@@ -100,7 +100,7 @@ Open only the files a task needs.
 - `apps/core/templates/core/_bottombar.html` (6) Phone-only bottom tab bar for this context, shown once it has two or more items; hidden on wide screens.
 - `apps/core/templates/core/_footer.html` (16) Site footer: name, mission line, the three doors and links to every language version (for people and search engines).
 - `apps/core/templates/core/_header.html` (13) Top bar: logo and name, this context's navigation on wide screens, Join for visitors or the account menu for members, and the language menu.
-- `apps/core/templates/core/_icon.html` (18) Inline SVG icons by name (decorative: the visible text label carries the meaning); nav.py and the page templates use these names.
+- `apps/core/templates/core/_icon.html` (19) Inline SVG icons by name (decorative: the visible text label carries the meaning); nav.py and the page templates use these names.
 - `apps/core/templates/core/_lang_switcher.html` (9) Language menu without JavaScript: a details element listing this page in every language.
 - `apps/core/templates/core/_messages.html` (2) One-time notices (signed out, name saved, account deleted) shown above the page.
 - `apps/core/templates/core/base.html` (32) Page skeleton: language and text direction, links to every language version, shell, messages, the content block and page scripts.
@@ -125,7 +125,7 @@ Open only the files a task needs.
 - `apps/events/organizer.py` (100) The organization's volunteer day pages: the list, post a day, edit it with its sign-ups, and cancel it.
 - `apps/events/schema.py` (49) JobPosting structured data (schema.org JSON-LD) for an open volunteer day, so search engines can list it.
 - `apps/events/search.py` (107) Search the open volunteer days: words, cause, city, date window and places left; the list and the map show the same result.
-- `apps/events/services.py` (250) Volunteer day rules: who may post, edit or cancel a day, who may join or leave, and what each page may list.
+- `apps/events/services.py` (254) Volunteer day rules: who may post, edit or cancel a day, who may join or leave, and what each page may list.
 - `apps/events/static/events/calendar.css` (276) Calendar page: the month bar and tabs, the month grid (a real table; dots on phones, titles on wide screens), the list view and the day panel (logical properties only).
 - `apps/events/static/events/events.css` (126) Volunteer days: day cards and lists, the day page (facts, notices, causes) and the organizer form (logical properties only).
 - `apps/events/static/events/map.js` (202) Opportunities map: one pin per venue for the days in the list (read from the cards, so map and list cannot disagree); the list works without it.
@@ -162,13 +162,31 @@ Open only the files a task needs.
 - `apps/events/views.py` (169) Volunteer days anyone can see: the opportunities list, a day's page with join and leave, its .ics file and the calendar.
 
 ## apps/home
-- `apps/home/README.md` (7) home: the signed-in member's start page
+- `apps/home/README.md` (11) home: the signed-in member's start page (follows the owner's Member mock-up)
 - `apps/home/__init__.py` (0)
 - `apps/home/apps.py` (7) App registration for home: the signed-in member's start page (Now, Next, hours, level; more arrives with later slices).
-- `apps/home/templates/home/index.html` (44) Member home: greeting, one primary action (find a volunteer day), team invitations and the cards that fill in as hours, check-in and levels arrive.
-- `apps/home/tests/test_home.py` (40) Member home tests: a login is needed, the page greets by name and offers one action, and it lays out right to left.
+- `apps/home/feed.py` (91) The member home feed, drawn only from records that exist today and newest first: the person's verified hours, open volunteer days from nonprofits they know, and level-ups.
+- `apps/home/services.py` (114) Member home rules and queries: the level and progress, today's and later volunteer days, the feed, the organisations the person runs and the month calendar, each read in a bounded number of queries.
+- `apps/home/static/home/feed.css` (162) Member home feed: speech-bubble cards with a small round avatar and name; member bubbles blue, nonprofit bubbles purple, level-ups in the level colour (logical properties only, so the tails mirror in right-to-left languages).
+- `apps/home/static/home/home.css` (281) Member home layout: one column on phones; three columns on wide screens (left stats, centre profile and cards, right calendar). Profile header, avatar, Now and Next cards, welcome card (logical properties only).
+- `apps/home/static/home/side.css` (229) Member home side columns: the stats card, Rewards and table buttons, the compact Log hours form (a closed details on phones, always open on wide screens), the small month calendar and the quiet community card (logical properties only).
+- `apps/home/templates/home/_feed.html` (39) The feed as speech bubbles with a small round avatar and name: the member's verified hours (blue), open volunteer days from nonprofits (purple) and level-ups (celebratory). Posts and business offers arrive with slice E2, so one calm card says so instead of a dead Post box.
+- `apps/home/templates/home/_invites.html` (15) Team invitations waiting for this person: accept or decline (POST only, handled by the organisations app).
+- `apps/home/templates/home/_left.html` (16) Left column: the level badge and label, the verified hours as a very large number, Rewards once that page exists, the compact Log hours form and the links to the member's hours.
+- `apps/home/templates/home/_log.html` (11) The compact Log hours form: closed on phones, always open on wide screens where the browser allows (see side.css). It posts to the Log hours page, which validates it and shows any errors beside the fields.
+- `apps/home/templates/home/_now_next.html` (25) Now and Next: today's days the member joined, with check-in a tap away (the check-in panel reads the position on the tap), and the days after today. Every empty state names the next step.
+- `apps/home/templates/home/_profile.html` (20) Profile header: a cover band in the member's level colour, a round avatar with initials, the name, the settings gear, the level badge and the progress to the next level; then the organisations they run.
+- `apps/home/templates/home/_right.html` (22) Right column: a small month calendar (today shaded, a dot on each date the member joined a day, linking to the full calendar) and a quiet card about meeting people; the invite box and avatar grid arrive with slice C12.
+- `apps/home/templates/home/_welcome.html` (10) Welcome card for a brand-new member (no hours, nothing joined): three steps, each a link, and how far the first level is.
+- `apps/home/templates/home/index.html` (16) Member home, laid out like the owner's Member mock-up: three columns on wide screens; on phones one column in the order profile header, Now and Next, Log hours, feed, calendar.
+- `apps/home/templatetags/__init__.py` (0)
+- `apps/home/templatetags/home.py` (11) Template filters for the member home: the letters inside a round avatar.
+- `apps/home/tests/__init__.py` (0)
+- `apps/home/tests/conftest.py` (50) Shared fixtures for member home tests: synthetic people at example.com, volunteer days running now and later, and verified hours.
+- `apps/home/tests/test_home.py` (217) Member home page tests: a login is needed; a new member is welcomed; the three columns hold the level, hours, Log hours, Now and Next, feed and calendar; nothing is drawn that does not work yet; the page is bounded in queries and lays out right to left.
+- `apps/home/tests/test_services.py` (216) Member home rules: a new member, hours and levels, days today and later, the feed, the organisations a member runs, the small calendar and what stays out.
 - `apps/home/urls.py` (8) URLs for the member home, mounted under each language prefix (path and name: docs/SITEMAP.md).
-- `apps/home/views.py` (22) Member home: a signed-in person's start page with Now, Next, hours and level.
+- `apps/home/views.py` (22) Member home: a signed-in person's start page, laid out like the owner's Member mock-up.
 
 ## apps/hours
 - `apps/hours/README.md` (12) hours: logged volunteer hours, the verification queue and the audit trail (C6)
@@ -279,7 +297,7 @@ Open only the files a task needs.
 
 ## docs
 - `docs/GO-LIVE.md` (225) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
-- `docs/HANDOFF.md` (37) Handoff — 2026-10-19
+- `docs/HANDOFF.md` (38) Handoff — 2026-10-19
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
 - `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (99) Better Volunteer — plan
@@ -303,4 +321,4 @@ Open only the files a task needs.
 - `static/css/base.css` (117) Base styles shared by every page: reset, typography, focus, buttons and helpers (logical properties only).
 - `static/css/components.css` (211) Shared page parts: audience tones, page header band, sections, benefit cards, numbered steps, dark closing band, empty state, cross-links.
 - `static/css/forms.css` (267) Forms and sign-in pages: fields, buttons that need a border, errors, the narrow page frame, panels and the passkey list (logical properties only).
-- `static/css/tokens.css` (76) Design tokens: colour, type, spacing, radius and shadow for light and dark themes (change brand values here).
+- `static/css/tokens.css` (81) Design tokens: colour, type, spacing, radius and shadow for light and dark themes (change brand values here).

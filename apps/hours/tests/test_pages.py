@@ -135,7 +135,7 @@ def test_verified_hours_update_member_home_and_the_dashboard(
 ):
     entry = log_hours(volunteer, org, minutes=135)
     client.force_login(volunteer)
-    assert "Your verified hours add up here" in client.get(reverse("home:index")).content.decode()
+    assert 'class="home-figure">0<' in client.get(reverse("home:index")).content.decode()
     client.force_login(owner)
     board = client.get(reverse("orgs:dashboard", kwargs={"org": org.slug})).content.decode()
     assert "1 entry is waiting." in board

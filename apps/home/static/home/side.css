@@ -1,0 +1,229 @@
+/* Member home side columns: the stats card, Rewards and table buttons, the compact Log hours form (a closed details on phones, always open on wide screens), the small month calendar and the quiet community card (logical properties only). */
+.home-left,
+.home-right {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.home-left .card,
+.home-right .card {
+  margin: 0;
+  padding: var(--s-4);
+}
+
+.home-stats {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-2);
+  text-align: center;
+}
+
+.home-stats p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.home-stats .level-badge {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .home-stats .level-badge {
+    display: inline-flex;
+  }
+}
+
+.home-stats .home-label {
+  font-size: var(--fs-0);
+  font-weight: 700;
+}
+
+.home-stats .home-figure {
+  color: var(--text);
+  font-size: var(--fs-figure);
+  font-weight: 900;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.home-stats .btn,
+.home-tables .btn,
+.home-log .btn {
+  inline-size: 100%;
+}
+
+.btn-yellow {
+  margin-block-start: var(--s-2);
+  background: var(--c-yellow);
+  color: var(--c-ink);
+}
+
+.btn-green {
+  background: var(--c-green);
+  color: var(--c-white);
+}
+
+.btn-blue {
+  background: var(--c-blue);
+  color: var(--c-white);
+}
+
+.home-tables {
+  display: grid;
+  gap: var(--s-2);
+}
+
+/* Log hours */
+.home-log summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 44px;
+  font-weight: 800;
+  list-style: none;
+  cursor: pointer;
+}
+
+.home-log summary::-webkit-details-marker {
+  display: none;
+}
+
+.home-log summary::after {
+  content: "";
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  border-block-end: 3px solid currentcolor;
+  border-inline-end: 3px solid currentcolor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.home-log[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+[dir="rtl"] .home-log summary::after {
+  transform: translateY(-2px) rotate(-45deg);
+}
+
+[dir="rtl"] .home-log[open] summary::after {
+  transform: translateY(2px) rotate(135deg);
+}
+
+.home-log[open] summary {
+  margin-block-end: var(--s-3);
+}
+
+.home-log form {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.home-log .field {
+  gap: var(--s-1);
+}
+
+.home-log .field label {
+  font-size: var(--fs-0);
+}
+
+.home-log-title {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  @supports selector(::details-content) {
+    .home-log::details-content {
+      display: block;
+      content-visibility: visible;
+    }
+
+    .home-log summary {
+      display: none;
+    }
+
+    .home-log-title {
+      display: block;
+    }
+  }
+}
+
+/* Small month calendar */
+.home-cal h2 {
+  margin-block-end: var(--s-2);
+  text-align: center;
+}
+
+.home-cal h2 a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.minical {
+  inline-size: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.minical th {
+  padding-block: var(--s-1);
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+  font-weight: 700;
+}
+
+.minical-cell {
+  padding: 0;
+  text-align: center;
+}
+
+.minical-link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-block-size: 44px;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: var(--fs-0);
+  text-decoration: none;
+}
+
+.is-outside .minical-link {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.is-today .minical-link {
+  background: var(--border);
+  font-weight: 800;
+}
+
+a.minical-link {
+  font-weight: 800;
+}
+
+a.minical-link:hover {
+  background: color-mix(in srgb, var(--c-blue) 18%, var(--surface));
+}
+
+.minical-dot {
+  position: absolute;
+  inset-block-end: 5px;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--c-blue);
+}
+
+.home-meet p {
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+}
+
+@media (min-width: 1100px) {
+  .minical-link {
+    min-block-size: 36px;
+  }
+}

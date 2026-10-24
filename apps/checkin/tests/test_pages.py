@@ -130,10 +130,8 @@ def test_the_member_home_now_card_opens_check_in(client, volunteer, running_day)
     arrive(volunteer, running_day)
     assert "Check out" in client.get(reverse("home:index")).content.decode()
     leave(volunteer, running_day)
-    assert (
-        "No volunteer day is happening right now"
-        in client.get(reverse("home:index")).content.decode()
-    )
+    html = client.get(reverse("home:index")).content.decode()
+    assert "and out at" in html and "Check out</button>" not in html
 
 
 # --- The venue's code --------------------------------------------------------------------------

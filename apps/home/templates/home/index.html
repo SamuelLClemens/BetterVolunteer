@@ -1,44 +1,16 @@
-{# Member home: greeting, one primary action (find a volunteer day), team invitations and the cards that fill in as hours, check-in and levels arrive. #}
+{# Member home, laid out like the owner's Member mock-up: three columns on wide screens; on phones one column in the order profile header, Now and Next, Log hours, feed, calendar. #}
 {% extends "core/base.html" %}
-{% load i18n static hours checkin %}
+{% load i18n static %}
 {% block title %}{% translate "Home" %} · {{ block.super }}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'levels/ladder.css' %}"><link rel="stylesheet" href="{% static 'checkin/checkin.css' %}"><link rel="stylesheet" href="{% static 'home/home.css' %}"><link rel="stylesheet" href="{% static 'home/side.css' %}"><link rel="stylesheet" href="{% static 'home/feed.css' %}">{% endblock %}
+{% block scripts %}<script src="{% static 'checkin/checkin.js' %}" defer></script>{% endblock %}
+{% block main_class %}home{% endblock %}
 {% block content %}
-<section class="page-head for-volunteers" aria-labelledby="page-title">
-  <p class="eyebrow">{% translate "Home" %}</p>
-  <h1 id="page-title">{% if user.display_name %}{% blocktranslate trimmed with name=user.display_name %}Welcome, {{ name }}{% endblocktranslate %}{% else %}{% translate "Welcome to Better Volunteer" %}{% endif %}</h1>
-  <p class="lead">{% translate "Find a volunteer day, check in when you arrive, and every verified hour counts toward your level and rewards." %}</p>
-  <div class="actions">
-    <a class="btn btn-primary" href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a>
-  </div>
-</section>
-
-{% if invites %}<section class="section" aria-labelledby="invites-title">
-  <h2 id="invites-title">{% translate "Invitations" %}</h2>
-  <ul class="cards">
-    {% for invite in invites %}<li class="card">
-      <h3>{{ invite.org.name }}</h3>
-      <p>{% blocktranslate trimmed with role=invite.get_role_display %}You are invited to join the team as {{ role }}.{% endblocktranslate %}</p>
-      <form method="post" action="{% url 'orgs:invitation' pk=invite.pk %}">
-        {% csrf_token %}
-        <div class="form-actions"><button class="btn btn-outline" type="submit" name="action" value="accept">{% translate "Accept" %}</button> <button class="btn btn-link" type="submit" name="action" value="decline">{% translate "Decline" %}</button></div>
-      </form>
-    </li>{% endfor %}
-  </ul>
-</section>{% endif %}
-
-<section class="section" aria-labelledby="today-title">
-  <h2 id="today-title">{% translate "Your volunteering" %}</h2>
-  <ul class="cards">
-    {% checkin_now %}
-    <li class="card"><h3>{% translate "Next" %}</h3>
-      {% if next_day %}<p><a href="{{ next_day.get_absolute_url }}">{{ next_day.title }}</a></p><p>{% include "events/_when.html" with event=next_day %}</p>
-      {% else %}<p>{% translate "You have not joined a volunteer day yet." %}</p>{% endif %}</li>
-    <li class="card"><h3>{% translate "Hours and level" %}</h3>
-      {% if hours.verified %}<p>{% blocktranslate trimmed with time=hours.verified|duration %}{{ time }} verified{% endblocktranslate %}</p>{% else %}<p>{% translate "Your verified hours add up here and move you up through 30 fruit levels." %}</p>{% endif %}
-      {% if standing.level.number %}{% include "levels/_badge.html" with level=standing.level locked=False %}{% else %}<p class="member-level">{{ standing.level.display_name }}</p>{% endif %}
-      {% if standing.next_level %}<p>{% blocktranslate trimmed with time=standing.minutes_to_next|duration number=standing.next_level.number %}{{ time }} more to reach level {{ number }}.{% endblocktranslate %}</p>{% endif %}
-      <p><a href="{% url 'hours:mine' %}">{% translate "My hours" %}</a> · <a href="{% url 'levels:card' %}">{% translate "My member card" %}</a> · <a href="{% url 'pages:levels' %}">{% translate "All levels" %}</a></p></li>
-  </ul>
-</section>
+{% include "home/_profile.html" %}
+{% include "home/_invites.html" %}
+{% if home.is_new %}{% include "home/_welcome.html" %}{% endif %}
+{% include "home/_now_next.html" %}
+{% include "home/_left.html" %}
+{% include "home/_feed.html" %}
+{% include "home/_right.html" %}
 {% endblock %}

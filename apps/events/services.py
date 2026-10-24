@@ -197,11 +197,15 @@ def leave(user, event):
 # --- The calendar --------------------------------------------------------------------------------
 
 
-def days_between(user, start, end, only_mine=False):
-    """{local date: [days]} for the dates start to end (both included), each day on its venue's clock."""
+def days_between(user, start, end, only_mine=False, with_causes=True):
+    """{local date: [days]} for the dates start to end (both included), each day on its venue's clock.
+
+    `with_causes=False` skips loading each day's causes, for a page that only counts and titles days."""
     low = datetime.combine(start, time.min, tzinfo=UTC) - timedelta(days=1)  # a venue's clock runs
     high = datetime.combine(end, time.min, tzinfo=UTC) + timedelta(days=2)  # up to a day off UTC
     days = listed().filter(starts_at__gte=low, starts_at__lt=high)
+    if not with_causes:
+        days = days.prefetch_related(None)
     if only_mine and user.is_authenticated:
         days = days.filter(pk__in=_joined(user))
     grouped = {}

@@ -1,0 +1,20 @@
+{# Profile header: a cover band in the member's level colour, a round avatar with initials, the name, the settings gear, the level badge and the progress to the next level; then the organisations they run. #}
+{% load i18n home hours %}
+<section class="home-centre home-profile{% if standing.level.number %} level-{{ standing.level.number }}{% endif %}" aria-labelledby="page-title">
+  <div class="home-cover" aria-hidden="true"></div>
+  <div class="home-who">
+    <span class="avatar avatar-lg" aria-hidden="true">{% with letters=user.display_name|initials %}{% if letters %}{{ letters }}{% else %}{% include "core/_icon.html" with name="user" %}{% endif %}{% endwith %}</span>
+    <h1 id="page-title">{% if user.display_name %}{{ user.display_name }}{% else %}{% translate "Welcome to Better Volunteer" %}{% endif %}</h1>
+    <a class="home-gear" href="{% url 'accounts:settings' %}" aria-label="{% translate 'Settings' %}">{% include "core/_icon.html" with name="gear" %}</a>
+  </div>
+  <div class="home-level">
+    {% if standing.level.number %}{% include "levels/_badge.html" with level=standing.level locked=False %}{% else %}<span class="member-level">{{ standing.level.display_name }}</span>{% endif %}
+    {% if standing.next_level %}<progress class="progress level-{{ standing.next_level.number }}" max="100" value="{{ standing.percent }}" aria-label="{% translate 'Progress to the next level' %}">{{ standing.percent }}%</progress>
+    <p>{% blocktranslate trimmed with time=standing.minutes_to_next|duration number=standing.next_level.number %}{{ time }} more to reach level {{ number }}.{% endblocktranslate %}</p>
+    {% else %}<p>{% translate "You have reached the top level. Thank you." %}</p>{% endif %}
+  </div>
+  {% if home.organisations %}<nav class="home-orgs" aria-label="{% translate 'Your organisations' %}">
+    <span class="home-orgs-label">{% translate "Your organisations" %}</span>
+    {% for membership in home.organisations %}<a href="{% url 'orgs:dashboard' org=membership.org.slug %}">{{ membership.org.name }}</a>{% endfor %}
+  </nav>{% endif %}
+</section>

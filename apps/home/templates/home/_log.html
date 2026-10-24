@@ -1,0 +1,11 @@
+{# The compact Log hours form: closed on phones, always open on wide screens where the browser allows (see side.css). It posts to the Log hours page, which validates it and shows any errors beside the fields. #}
+{% load i18n %}
+<details class="card home-log">
+  <summary>{% translate "Log hours" %}</summary>
+  <h2 class="home-log-title">{% translate "Log hours" %}</h2>
+  <form method="post" action="{% url 'hours:new' %}">
+    {% csrf_token %}
+    {% include "accounts/_fields.html" with form=log_form %}
+    <button class="btn btn-green" type="submit">{% translate "Log these hours" %}</button>
+  </form>
+</details>

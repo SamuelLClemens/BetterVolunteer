@@ -1,22 +1,22 @@
-"""Member home: a signed-in person's start page with Now, Next, hours and level."""
+"""Member home: a signed-in person's start page, laid out like the owner's Member mock-up."""
 
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
+from django.utils import timezone
+from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
-from apps.events import services as days
-from apps.hours import services as hours
-from apps.levels import services as levels
-from apps.orgs.services import invitations_for
+from apps.hours.forms import LogForm
+
+from . import services
 
 
 @require_safe
 @login_required
+@never_cache
 def index(request):
-    context = {
-        "invites": invitations_for(request.user),
-        "next_day": days.next_for(request.user),
-        "hours": hours.totals_for_user(request.user),
-        "standing": levels.standing(request.user),
-    }
+    home = services.build(request.user)
+    log_form = LogForm(initial={"worked_on": timezone.localdate()})
+    del log_form.fields["description"]  # optional, and left out of the compact form on this page
+    context = {"home": home, "standing": home.standing, "log_form": log_form}
     return render(request, "home/index.html", context)

@@ -1,0 +1,15 @@
+{# Team invitations waiting for this person: accept or decline (POST only, handled by the organisations app). #}
+{% load i18n %}
+{% if home.invites %}<section class="home-centre card home-card" aria-labelledby="invites-title">
+  <h2 id="invites-title">{% translate "Invitations" %}</h2>
+  <ul class="home-list">
+    {% for invite in home.invites %}<li>
+      <strong>{{ invite.org.name }}</strong>
+      <span class="home-meta">{% blocktranslate trimmed with role=invite.get_role_display %}You are invited to join the team as {{ role }}.{% endblocktranslate %}</span>
+      <form method="post" action="{% url 'orgs:invitation' pk=invite.pk %}">
+        {% csrf_token %}
+        <div class="form-actions"><button class="btn btn-outline" type="submit" name="action" value="accept">{% translate "Accept" %}</button> <button class="btn btn-link" type="submit" name="action" value="decline">{% translate "Decline" %}</button></div>
+      </form>
+    </li>{% endfor %}
+  </ul>
+</section>{% endif %}
