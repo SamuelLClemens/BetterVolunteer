@@ -396,3 +396,151 @@ msgstr ""
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "%(time)s verified from %(count)s volunteer.{% plural %}%(time)s verified from %(count)s volunteers."
 msgstr ""
+
+#: apps/orgs/forms.py
+msgid "Registry number (optional)"
+msgstr "מספר רישום (לא חובה)"
+
+#: apps/orgs/forms.py
+msgid "Nonprofits in the United States and Israel can give their EIN or amuta number to speed up the review. Leave it empty in another country."
+msgstr "ארגונים ללא מטרות רווח בארצות הברית ובישראל יכולים להזין את מספר ה-EIN או את מספר העמותה כדי להאיץ את הבדיקה. במדינה אחרת אפשר להשאיר את השדה ריק."
+
+#: apps/orgs/models.py
+msgid "Active"
+msgstr "פעיל"
+
+#: apps/orgs/models.py
+msgid "Not active"
+msgstr "לא פעיל"
+
+#: apps/orgs/models.py
+msgid "Public charity"
+msgstr "ארגון צדקה ציבורי"
+
+#: apps/orgs/models.py
+msgid "Registered association (amuta)"
+msgstr "עמותה רשומה"
+
+#: apps/orgs/models.py
+msgid "Matched"
+msgstr "נמצאה התאמה"
+
+#: apps/orgs/models.py
+msgid "Matched, but not active"
+msgstr "נמצאה התאמה, אך אינו פעיל"
+
+#: apps/orgs/models.py
+msgid "Not found"
+msgstr "לא נמצא"
+
+#: apps/orgs/registry/il.py
+msgid "amuta number"
+msgstr "מספר עמותה"
+
+#: apps/orgs/registry/il.py
+msgid "Amuta registration number"
+msgstr "מספר עמותה"
+
+#: apps/orgs/registry/il.py
+msgid "Nine digits, with or without dashes, for example 58-012345-6. It is on your certificate from the Registrar of Amutot."
+msgstr "תשע ספרות, עם מקפים או בלעדיהם, לדוגמה 58‑012345‑6. המספר מופיע בתעודה שקיבלתם מרשם העמותות."
+
+#: apps/orgs/registry/il.py
+msgid "That does not look like an amuta number. Use nine digits, for example 58-012345-6."
+msgstr "זה לא נראה כמו מספר עמותה. יש להזין תשע ספרות, לדוגמה 58‑012345‑6."
+
+#: apps/orgs/registry/il.py
+msgid "Registrar of Amutot, Ministry of Justice (data.gov.il)"
+msgstr "רשם העמותות, משרד המשפטים (data.gov.il)"
+
+#: apps/orgs/registry/services.py
+msgid "name differs"
+msgstr "השם שונה"
+
+#: apps/orgs/registry/services.py
+msgid "another organization gave this number"
+msgstr "ארגון אחר הזין את המספר הזה"
+
+#: apps/orgs/registry/services.py
+msgid "Registered nonprofit (%(country)s %(name)s ending %(last)s)"
+msgstr "ארגון ללא מטרות רווח רשום: %(country)s %(name)s, מסתיים ב-%(last)s"
+
+#: apps/orgs/registry/us.py
+msgid "EIN"
+msgstr "EIN"
+
+#: apps/orgs/registry/us.py
+msgid "EIN (Employer Identification Number)"
+msgstr "EIN (מספר זיהוי מעסיק בארצות הברית)"
+
+#: apps/orgs/registry/us.py
+msgid "Nine digits, with or without the dash, for example 12-3456789. It is on your IRS determination letter."
+msgstr "תשע ספרות, עם מקף או בלעדיו, לדוגמה 12‑3456789. המספר מופיע במכתב ההכרה שקיבלתם מרשות המסים האמריקאית (IRS)."
+
+#: apps/orgs/registry/us.py
+msgid "That does not look like an EIN. Use nine digits, for example 12-3456789."
+msgstr "זה לא נראה כמו מספר EIN. יש להזין תשע ספרות, לדוגמה 12‑3456789."
+
+#: apps/orgs/registry/us.py
+msgid "IRS Publication 78"
+msgstr "פרסום 78 של ה-IRS"
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "We could not find that number"
+msgstr "לא מצאנו את המספר הזה"
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "We found this in the official register"
+msgstr "מצאנו את הארגון במרשם הרשמי"
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "The register lists it as not active"
+msgstr "המרשם מציג אותו כלא פעיל"
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "Source"
+msgstr "מקור"
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "A register may list a body as struck off, dissolved or winding up. You can still register; our team will look at it."
+msgstr "מרשם עשוי לציין שגוף נמחק, פורק או נמצא בהליכי פירוק. אפשר להמשיך ולהירשם; הצוות שלנו יבדוק את הבקשה."
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "Use this name and city on our page"
+msgstr "להשתמש בשם ובעיר האלה בעמוד שלנו"
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "Another organization has already registered with this number. You can still register: our team reviews both."
+msgstr "ארגון אחר כבר נרשם עם המספר הזה. אפשר להמשיך ולהירשם: הצוות שלנו יבדוק את שתי הבקשות."
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "A number alone does not show who you are. Our team still reviews every organization before its page is public."
+msgstr "מספר לבדו אינו מוכיח מי אתם. הצוות שלנו בודק כל ארגון לפני שהעמוד שלו הופך לציבורי."
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "We did not find %(name)s %(number)s in the list from %(source)s. Please look for a typing mistake. If the number is right (a new organization may not be listed yet), you can still register: our team reviews it by hand."
+msgstr "לא מצאנו את %(name)s %(number)s ברשימה של %(source)s. כדאי לבדוק אם נפלה טעות הקלדה. אם המספר נכון (ארגון חדש אולי עדיין לא מופיע ברשימה), אפשר להמשיך ולהירשם: הצוות שלנו יבדוק זאת ידנית."
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Is this your organization?"
+msgstr "האם זה הארגון שלכם?"
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Yes, this is our organization"
+msgstr "כן, זה הארגון שלנו"
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Register anyway"
+msgstr "להירשם בכל זאת"
+
+#: apps/orgs/templates/orgs/new.html
+msgid "No, change the number"
+msgstr "לא, לשנות את המספר"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Registry"
+msgstr "מרשם"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Source: %(source)s"
+msgstr "מקור: %(source)s"

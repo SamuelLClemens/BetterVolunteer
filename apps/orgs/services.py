@@ -10,6 +10,7 @@ from django.utils.translation import gettext as _
 from apps.accounts import services as accounts
 
 from .models import ROLES, Membership, Organization, TeamInvite
+from .registry import services as registry
 
 MAX_OWNED = 5  # organizations one person may own: a brake on spam registrations
 RESERVED_SLUGS = {"new"}  # path words that sit where a slug would
@@ -78,8 +79,11 @@ def new_slug(name, kind):
 
 
 @transaction.atomic
-def register(user, data):
-    """Create an organization (waiting for approval) with this person as its owner."""
+def register(user, data, check=None):
+    """Create an organization (waiting for approval) with this person as its owner.
+
+    `check` is the registry result the registrant confirmed: it is stored for the reviewer and never approves anything.
+    """
     if Membership.objects.filter(user=user, role="owner").count() >= MAX_OWNED:
         raise RuleError(
             _("You already run %(count)d organizations. Contact us if you need more.")
@@ -95,6 +99,8 @@ def register(user, data):
     else:
         raise RuleError(_("We could not register the organization. Please try again."))
     Membership.objects.create(org=org, user=user, role="owner")
+    if check and check.asks:
+        registry.save_claim(org, check)
     return org
 
 

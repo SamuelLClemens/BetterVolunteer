@@ -151,6 +151,12 @@ MFA_PASSKEY_SIGNUP_ENABLED = True
 RECENT_SIGN_IN_SECONDS = 300
 # Pilot: only invited email addresses may join (apps/accounts/services.py). Set to 0 to open sign-up.
 INVITE_ONLY = os.environ.get("BV_INVITE_ONLY", "1") != "0"
+# Countries whose official nonprofit register is checked at registration (apps/orgs/registry). Remove one to switch its lookups off.
+REGISTRY_COUNTRIES = [
+    code.strip().upper()
+    for code in os.environ.get("BV_REGISTRY_COUNTRIES", "US,IL").split(",")
+    if code.strip()
+]
 DEFAULT_FROM_EMAIL = os.environ.get(
     "DJANGO_DEFAULT_FROM_EMAIL", "Better Volunteer <noreply@bettervolunteer.org>"
 )

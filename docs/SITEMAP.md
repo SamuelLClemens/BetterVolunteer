@@ -17,7 +17,7 @@ does not exist yet.
 ## Fast paths (taps from the landing page)
 - Volunteer: door → opportunities near you (1) → a volunteer day (2) → Join. Looking needs no
   account; Join asks for an email code or a passkey, then completes the join (C1).
-- Nonprofit: door → nonprofit page (1) → Register (2) → registry lookup fills the details (C3)
+- Nonprofit: door → nonprofit page (1) → Register (2) → EIN or amuta number, confirm what the register says (C3)
   → first volunteer day.
 - Business: door → business page (1) → Register (2) → choose a plan → first reward.
 - Returning: signed-in people never see the landing page; `/` opens their start page (member
@@ -45,7 +45,7 @@ does not exist yet.
 | `/rewards/` | `rewards:mine` | level, discounts, vouchers, donate a reward | D2 |
 | `/people/` | `social:people` | people you may have met, following, invite | C12 |
 | `/profile/`, `/u/<handle>/` | `profiles:me`, `profiles:detail` | passport (members only by default) | C10 |
-| `/o/new/?kind=<door>` | `orgs:new` | register a nonprofit or a business | C2 |
+| `/o/new/?kind=<door>&country=<US\|IL\|other>` | `orgs:new` | register a nonprofit or a business; a nonprofit in the US or Israel may add its EIN or amuta number and confirms the register's name and city before it is registered (the match goes to the admin reviewer, it never approves) | C2, C3 |
 | `/o/<org>/` | `orgs:page` | the organisation's public page | C2 |
 | `/o/<org>/manage/` | `orgs:dashboard` | today, waiting for verification, totals | C2 |
 | `/o/<org>/manage/days/` | `events:manage` | volunteer days; live check-in board | C4, C7 |

@@ -396,3 +396,151 @@ msgstr ""
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "%(time)s verified from %(count)s volunteer.{% plural %}%(time)s verified from %(count)s volunteers."
 msgstr ""
+
+#: apps/orgs/forms.py
+msgid "Registry number (optional)"
+msgstr ""
+
+#: apps/orgs/forms.py
+msgid "Nonprofits in the United States and Israel can give their EIN or amuta number to speed up the review. Leave it empty in another country."
+msgstr ""
+
+#: apps/orgs/models.py
+msgid "Active"
+msgstr ""
+
+#: apps/orgs/models.py
+msgid "Not active"
+msgstr ""
+
+#: apps/orgs/models.py
+msgid "Public charity"
+msgstr ""
+
+#: apps/orgs/models.py
+msgid "Registered association (amuta)"
+msgstr ""
+
+#: apps/orgs/models.py
+msgid "Matched"
+msgstr ""
+
+#: apps/orgs/models.py
+msgid "Matched, but not active"
+msgstr ""
+
+#: apps/orgs/models.py
+msgid "Not found"
+msgstr ""
+
+#: apps/orgs/registry/il.py
+msgid "amuta number"
+msgstr ""
+
+#: apps/orgs/registry/il.py
+msgid "Amuta registration number"
+msgstr ""
+
+#: apps/orgs/registry/il.py
+msgid "Nine digits, with or without dashes, for example 58-012345-6. It is on your certificate from the Registrar of Amutot."
+msgstr ""
+
+#: apps/orgs/registry/il.py
+msgid "That does not look like an amuta number. Use nine digits, for example 58-012345-6."
+msgstr ""
+
+#: apps/orgs/registry/il.py
+msgid "Registrar of Amutot, Ministry of Justice (data.gov.il)"
+msgstr ""
+
+#: apps/orgs/registry/services.py
+msgid "name differs"
+msgstr ""
+
+#: apps/orgs/registry/services.py
+msgid "another organization gave this number"
+msgstr ""
+
+#: apps/orgs/registry/services.py
+msgid "Registered nonprofit (%(country)s %(name)s ending %(last)s)"
+msgstr ""
+
+#: apps/orgs/registry/us.py
+msgid "EIN"
+msgstr ""
+
+#: apps/orgs/registry/us.py
+msgid "EIN (Employer Identification Number)"
+msgstr ""
+
+#: apps/orgs/registry/us.py
+msgid "Nine digits, with or without the dash, for example 12-3456789. It is on your IRS determination letter."
+msgstr ""
+
+#: apps/orgs/registry/us.py
+msgid "That does not look like an EIN. Use nine digits, for example 12-3456789."
+msgstr ""
+
+#: apps/orgs/registry/us.py
+msgid "IRS Publication 78"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "We could not find that number"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "We found this in the official register"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "The register lists it as not active"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "Source"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "A register may list a body as struck off, dissolved or winding up. You can still register; our team will look at it."
+msgstr ""
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "Use this name and city on our page"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "Another organization has already registered with this number. You can still register: our team reviews both."
+msgstr ""
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "A number alone does not show who you are. Our team still reviews every organization before its page is public."
+msgstr ""
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "We did not find %(name)s %(number)s in the list from %(source)s. Please look for a typing mistake. If the number is right (a new organization may not be listed yet), you can still register: our team reviews it by hand."
+msgstr ""
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Is this your organization?"
+msgstr ""
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Yes, this is our organization"
+msgstr ""
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Register anyway"
+msgstr ""
+
+#: apps/orgs/templates/orgs/new.html
+msgid "No, change the number"
+msgstr ""
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Registry"
+msgstr ""
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Source: %(source)s"
+msgstr ""

@@ -86,3 +86,31 @@
   color: var(--text);
   font: inherit;
 }
+
+/* Register number: the box can be hidden by the registration script; the confirmation step names what the register said */
+.field[hidden] {
+  display: none;
+}
+
+.registry-check .facts {
+  margin-block: var(--s-3);
+}
+
+.registry-check .field-check {
+  margin-block: var(--s-3);
+}
+
+.registry-check h2 {
+  margin-block: 0 var(--s-2);
+  font-size: var(--fs-3);
+  text-align: start;
+}
+
+.registry-check .help {
+  margin-block-start: var(--s-3);
+}
+
+.registry-source {
+  display: block;
+  font-size: var(--fs-0);
+}
