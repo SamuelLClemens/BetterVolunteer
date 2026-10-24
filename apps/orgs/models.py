@@ -1,4 +1,4 @@
-"""Organizations (nonprofits and businesses), the people who run them with a role, and pending team invitations."""
+"""Organizations (nonprofits and businesses), the people who run them with a role, pending team invitations, and the registry tables (C3)."""
 
 from django.conf import settings
 from django.core.validators import URLValidator
@@ -96,3 +96,65 @@ class TeamInvite(models.Model):
 
     def __str__(self):
         return f"{self.email} · {self.org} · {self.role}"
+
+
+# --- Registry tables (C3) ---------------------------------------------------------------------
+# One row per organization in a country's official list, loaded by `manage.py load_registry`.
+# Small integers and a date keep the US table (about 1.25 million rows) near 150 MB on Neon Free.
+
+
+class RegistryStatus(models.IntegerChoices):
+    ACTIVE = 1, _("Active")
+    INACTIVE = 2, _("Not active")  # struck off, dissolved or winding up, as the register says
+
+
+class RegistryKind(models.IntegerChoices):
+    PUBLIC_CHARITY = 1, _("Public charity")  # US: listed in IRS Publication 78 with code PC
+    ASSOCIATION = 2, _("Registered association (amuta)")  # Israel: Registrar of Amutot
+
+
+class RegistryEntry(models.Model):
+    """One organization in an official register. The key is the pair (country, identifier): the index the lookups use."""
+
+    pk = models.CompositePrimaryKey("country", "identifier")
+    status = models.PositiveSmallIntegerField(choices=RegistryStatus, default=RegistryStatus.ACTIVE)
+    kind = models.PositiveSmallIntegerField(choices=RegistryKind)
+    loaded_at = models.DateField()  # the day this row was added or last changed by a load
+    country = models.CharField(max_length=2)  # ISO 3166-1 alpha-2
+    identifier = models.CharField(max_length=20)  # digits only (EIN, amuta number)
+    name = models.CharField(max_length=200)
+    name_alt = models.CharField(
+        max_length=200, blank=True
+    )  # the other-language name, when the register gives one
+    city = models.CharField(max_length=80, blank=True)
+
+    def __str__(self):
+        return f"{self.country} {self.identifier} {self.name}"
+
+
+CLAIM_STATES = [
+    ("matched", _("Matched")),
+    ("inactive", _("Matched, but not active")),
+    ("unmatched", _("Not found")),
+]
+
+
+class RegistryClaim(models.Model):
+    """The register number a registrant gave, with what the register said then, kept for the admin reviewer."""
+
+    org = models.OneToOneField(
+        Organization, on_delete=models.CASCADE, related_name="registry_claim"
+    )
+    country = models.CharField(max_length=2)
+    identifier = models.CharField(max_length=20)
+    state = models.CharField(max_length=10, choices=CLAIM_STATES, verbose_name="registry result")
+    official_name = models.CharField(max_length=200, blank=True)
+    official_name_alt = models.CharField(max_length=200, blank=True)
+    official_city = models.CharField(max_length=80, blank=True)
+    checked_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["country", "identifier"], name="claim_by_number")]
+
+    def __str__(self):
+        return f"{self.org} · {self.country} {self.identifier} · {self.state}"

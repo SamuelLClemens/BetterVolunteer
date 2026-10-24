@@ -1,0 +1,23 @@
+{# What the official register says about the number a nonprofit gave: shown for the registrant to confirm. Needs `check`. #}
+{% load i18n %}
+<section class="registry-check" role="status" aria-labelledby="registry-check-title">
+  {% if check.state == "unmatched" %}
+  <h2 id="registry-check-title">{% translate "We could not find that number" %}</h2>
+  <p>{% blocktranslate trimmed with name=check.adapter.identifier_name number=check.identifier source=check.adapter.source_name %}
+    We did not find {{ name }} {{ number }} in the list from {{ source }}. Please look for a typing mistake. If the number is right (a new organization may not be listed yet), you can still register: our team reviews it by hand.
+  {% endblocktranslate %}</p>
+  {% else %}
+  <h2 id="registry-check-title">{% if check.state == "matched" %}{% translate "We found this in the official register" %}{% else %}{% translate "The register lists it as not active" %}{% endif %}</h2>
+  <dl class="facts">
+    <div><dt>{% translate "Name" %}</dt><dd>{{ check.match.name }}{% if check.match.name_alt %}<br>{{ check.match.name_alt }}{% endif %}</dd></div>
+    {% if check.match.city %}<div><dt>{% translate "City" %}</dt><dd>{{ check.match.city }}</dd></div>{% endif %}
+    <div><dt>{{ check.adapter.identifier_name }}</dt><dd>{{ check.identifier }}</dd></div>
+    <div><dt>{% translate "Source" %}</dt><dd>{{ check.adapter.source_name }}</dd></div>
+  </dl>
+  {% if check.state == "inactive" %}<p>{% translate "A register may list a body as struck off, dissolved or winding up. You can still register; our team will look at it." %}</p>{% else %}
+  <div class="field field-check"><input type="checkbox" id="use-official" name="use_official" value="1"><label for="use-official">{% translate "Use this name and city on our page" %}</label></div>
+  {% endif %}
+  {% endif %}
+  {% if check.conflict %}<p class="help">{% translate "Another organization has already registered with this number. You can still register: our team reviews both." %}</p>{% endif %}
+  <p class="help">{% translate "A number alone does not show who you are. Our team still reviews every organization before its page is public." %}</p>
+</section>
