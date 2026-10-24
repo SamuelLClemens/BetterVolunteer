@@ -230,7 +230,7 @@ Open only the files a task needs.
 - `apps/orgs/forms.py` (97) Forms: register or edit an organization's page, and invite someone to the team.
 - `apps/orgs/management/__init__.py` (1) Management commands for organizations.
 - `apps/orgs/management/commands/__init__.py` (1) Management commands for organizations: load_registry.
-- `apps/orgs/management/commands/load_registry.py` (57) Management command: download a country's official nonprofit list and load it into the registry table (monthly refresh).
+- `apps/orgs/management/commands/load_registry.py` (66) Management command: download a country's official nonprofit list and load it into the registry table (monthly refresh).
 - `apps/orgs/models.py` (160) Organizations (nonprofits and businesses), the people who run them with a role, pending team invitations, and the registry tables (C3).
 - `apps/orgs/registry/__init__.py` (14) Registry lookups: the country adapters, keyed by ISO country code. A country with no adapter keeps the manual review flow.
 - `apps/orgs/registry/base.py` (104) Registry adapter interface: one small class per country (identifier shape, labels, where its official list comes from).
@@ -257,7 +257,7 @@ Open only the files a task needs.
 - `apps/orgs/tests/test_pages.py` (57) Public page tests: an approved organization is visible to everyone, the others only to their own team.
 - `apps/orgs/tests/test_register.py` (66) Registration tests: people without an account join first, a registered organization waits for approval, and the limits hold.
 - `apps/orgs/tests/test_registry_adapters.py` (123) Registry adapter tests: identifier shapes, reading the official lists (from small synthetic copies) and the country table.
-- `apps/orgs/tests/test_registry_load.py` (131) Registry loading tests: add, change and remove rows without rewriting unchanged ones, the safety limits, and the load_registry command.
+- `apps/orgs/tests/test_registry_load.py` (139) Registry loading tests: add, change and remove rows without rewriting unchanged ones, the safety limits, and the load_registry command.
 - `apps/orgs/tests/test_registry_register.py` (155) Registration with a register number: hit, miss, not active, a bad number, a country with no register, and the confirmation step.
 - `apps/orgs/tests/test_registry_review.py` (212) Review tests: what the admin reviewer sees (match, name difference, conflict), the public badge, and who can see what.
 - `apps/orgs/tests/test_team.py` (190) Team tests: invitations, accepting, roles, removal and leaving, who may do each, and the last owner.
@@ -294,7 +294,8 @@ Open only the files a task needs.
 
 ## docs
 - `docs/GO-LIVE.md` (225) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
-- `docs/HANDOFF.md` (37) Handoff — 2026-10-19
+- `docs/HANDOFF.md` (38) Handoff — 2026-10-19
+- `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
 - `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (100) Better Volunteer — plan
 - `docs/SITEMAP.md` (83) Site map and navigation
