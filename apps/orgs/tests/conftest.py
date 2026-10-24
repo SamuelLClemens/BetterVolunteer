@@ -5,7 +5,7 @@ from django.urls import reverse
 from django.utils import translation
 
 from apps.orgs import services
-from apps.orgs.models import Membership
+from apps.orgs.models import Membership, RegistryEntry, RegistryKind, RegistryStatus
 
 DETAILS = {
     "kind": "nonprofit",
@@ -75,3 +75,51 @@ def other_org(stranger):
 
 def url(name, org=None, **kwargs):
     return reverse(f"orgs:{name}", kwargs={"org": org.slug, **kwargs} if org else kwargs)
+
+
+# --- Synthetic registry rows: example names and fake numbers, never real organizations ---------
+
+EIN = "99-0000001"  # in the fake US list, active
+EIN_OTHER = "990000002"  # in the fake US list, active
+EIN_MISSING = "99-0000099"  # valid shape, not in any list
+AMUTA = "58-999001-9"  # in the fake Israeli list, registered
+AMUTA_STRUCK_OFF = "589990027"  # in the fake Israeli list, struck off
+AMUTA_MISSING = "589990035"  # valid number, not in the list
+
+
+def _entry(country, identifier, name, city, status, kind, name_alt=""):
+    return RegistryEntry(
+        country=country,
+        identifier=identifier,
+        name=name,
+        name_alt=name_alt,
+        city=city,
+        status=status,
+        kind=kind,
+        loaded_at="2026-10-01",
+    )
+
+
+@pytest.fixture
+def us_registry(db):
+    active, charity = RegistryStatus.ACTIVE, RegistryKind.PUBLIC_CHARITY
+    RegistryEntry.objects.bulk_create(
+        [
+            _entry("US", "990000001", "Example Food Bank Inc", "Austin, TX", active, charity),
+            _entry("US", EIN_OTHER, "Example Youth League", "Dallas, TX", active, charity),
+        ]
+    )
+
+
+@pytest.fixture
+def il_registry(db):
+    kind = RegistryKind.ASSOCIATION
+    RegistryEntry.objects.bulk_create(
+        [
+            _entry(
+                "IL", "589990019", 'עמותת דוגמה (ע"ר)', "חיפה", RegistryStatus.ACTIVE, kind,
+                "Example Association (R.A.)",
+            ),
+            _entry("IL", AMUTA_STRUCK_OFF, 'עמותה ישנה (ע"ר)', "חיפה", RegistryStatus.INACTIVE, kind),
+        ]
+    )  # fmt: skip

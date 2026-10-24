@@ -1,14 +1,29 @@
-{# Register a nonprofit or a business: a short form, then it waits for approval; the person becomes its owner. #}
+{# Register a nonprofit or a business: a short form (nonprofits may add their register number), a confirmation step when the register answers, then it waits for approval; the person becomes its owner. #}
 {% extends "core/base.html" %}
-{% load i18n %}
-{% block title %}{% translate "Register your organization" %} · {{ block.super }}{% endblock %}
+{% load i18n static %}
+{% block title %}{% if check %}{% translate "Is this your organization?" %}{% else %}{% translate "Register your organization" %}{% endif %} · {{ block.super }}{% endblock %}
 {% block main_class %}auth{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}">{% endblock %}
+{% block scripts %}<script src="{% static 'orgs/registry.js' %}" defer></script>{% endblock %}
 {% block content %}
+{% if check %}
+<h1>{% translate "Is this your organization?" %}</h1>
+<form class="form" method="post" action="{% url 'orgs:new' %}">
+  {% csrf_token %}
+  {% for field in form %}{{ field.as_hidden }}{% endfor %}
+  {% include "orgs/_registry_check.html" %}
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit" name="confirm" value="{{ check.identifier }}">{% if check.state == "matched" %}{% translate "Yes, this is our organization" %}{% else %}{% translate "Register anyway" %}{% endif %}</button>
+    <button class="btn" type="submit" name="change" value="1">{% translate "No, change the number" %}</button>
+  </div>
+</form>
+{% else %}
 <h1>{% translate "Register your organization" %}</h1>
 <p class="auth-intro">{% translate "Tell us who you are. We review every new organization before its page is public. You become its owner and can invite your team afterwards." %}</p>
-<form class="form" method="post" action="{% url 'orgs:new' %}">
+<form class="form" method="post" action="{% url 'orgs:new' %}"{% if form.hints %} data-registry="{{ form.hints_json }}"{% endif %}>
   {% csrf_token %}
   {% include "accounts/_fields.html" %}
   <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Register" %}</button></div>
 </form>
+{% endif %}
 {% endblock %}

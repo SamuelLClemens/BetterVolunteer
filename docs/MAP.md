@@ -221,33 +221,48 @@ Open only the files a task needs.
 - `apps/levels/views.py` (79) Levels pages: the public ladder, the member's own card and the business verify page (a short link without a language prefix).
 
 ## apps/orgs
-- `apps/orgs/README.md` (15) orgs: nonprofits and businesses, their teams and admin approval (C2)
+- `apps/orgs/README.md` (21) orgs: nonprofits and businesses, their teams and admin approval (C2)
 - `apps/orgs/__init__.py` (0)
 - `apps/orgs/access.py` (25) Manage pages: sign in, then membership, then `request.org` so the navigation follows the organization.
-- `apps/orgs/admin.py` (42) Admin for organizations: review new registrations (approve, or reject with a note) and fix teams.
+- `apps/orgs/admin.py` (95) Admin for organizations: review new registrations (approve, or reject with a note) and fix teams.
 - `apps/orgs/apps.py` (10) App registration for orgs: nonprofits and businesses, their roles and admin approval (slice C2).
 - `apps/orgs/context.py` (17) Template context: the organizations a signed-in person belongs to, for the account menu.
-- `apps/orgs/forms.py` (41) Forms: register or edit an organization's page, and invite someone to the team.
-- `apps/orgs/models.py` (98) Organizations (nonprofits and businesses), the people who run them with a role, and pending team invitations.
-- `apps/orgs/services.py` (229) Organization rules: who may see, edit and run a team, registration, approval, invitations and the hand-over when an owner leaves.
+- `apps/orgs/forms.py` (97) Forms: register or edit an organization's page, and invite someone to the team.
+- `apps/orgs/management/__init__.py` (1) Management commands for organizations.
+- `apps/orgs/management/commands/__init__.py` (1) Management commands for organizations: load_registry.
+- `apps/orgs/management/commands/load_registry.py` (57) Management command: download a country's official nonprofit list and load it into the registry table (monthly refresh).
+- `apps/orgs/models.py` (160) Organizations (nonprofits and businesses), the people who run them with a role, pending team invitations, and the registry tables (C3).
+- `apps/orgs/registry/__init__.py` (14) Registry lookups: the country adapters, keyed by ISO country code. A country with no adapter keeps the manual review flow.
+- `apps/orgs/registry/base.py` (104) Registry adapter interface: one small class per country (identifier shape, labels, where its official list comes from).
+- `apps/orgs/registry/il.py` (97) Israel adapter: the amuta registration number, checked against the Registrar of Amutot list on data.gov.il.
+- `apps/orgs/registry/loader.py` (126) Load a country's official list into the registry table without rewriting what did not change, so a monthly refresh leaves no bloat on Neon Free.
+- `apps/orgs/registry/services.py` (144) Registry rules: is a country's list available, check a number, keep the match for the reviewer, flag conflicts and name differences, and decide the public badge.
+- `apps/orgs/registry/us.py` (70) United States adapter: the EIN, checked against IRS Publication 78 (public charities eligible for deductible gifts).
+- `apps/orgs/services.py` (235) Organization rules: who may see, edit and run a team, registration, approval, invitations and the hand-over when an owner leaves.
 - `apps/orgs/signals.py` (13) Hand a deleted account's organizations to the rest of the team before the account goes.
-- `apps/orgs/static/orgs/orgs.css` (88) Organization pages: status notice, public page body and facts, and the team list (logical properties only).
+- `apps/orgs/static/orgs/orgs.css` (116) Organization pages: status notice, public page body and facts, and the team list (logical properties only).
+- `apps/orgs/static/orgs/registry.js` (22) Registration form: the register-number box follows the chosen country and kind (the page works without this script).
 - `apps/orgs/team.py` (94) The team page (people, roles, invitations) and the invited person's accept or decline.
+- `apps/orgs/templates/orgs/_registry_check.html` (23) What the official register says about the number a nonprofit gave: shown for the registrant to confirm. Needs `check`.
 - `apps/orgs/templates/orgs/dashboard.html` (42) Organization dashboard: its approval status, one next step, and cards that fill in as volunteer days, hours and rewards arrive.
 - `apps/orgs/templates/orgs/edit.html` (25) Edit the organization's public page (owners and admins); other roles see the details read-only.
-- `apps/orgs/templates/orgs/new.html` (14) Register a nonprofit or a business: a short form, then it waits for approval; the person becomes its owner.
-- `apps/orgs/templates/orgs/page.html` (44) An organization's public page: name, summary, about, where it is and its website; volunteer days and rewards fill in as their slices arrive.
+- `apps/orgs/templates/orgs/new.html` (29) Register a nonprofit or a business: a short form (nonprofits may add their register number), a confirmation step when the register answers, then it waits for approval; the person becomes its owner.
+- `apps/orgs/templates/orgs/page.html` (45) An organization's public page: name, summary, about, where it is and its website; volunteer days and rewards fill in as their slices arrive.
 - `apps/orgs/templates/orgs/team.html` (62) Team: who runs the organization and with which role; owners and admins invite, change roles and remove people; anyone can leave.
 - `apps/orgs/tests/__init__.py` (0)
-- `apps/orgs/tests/conftest.py` (77) Shared fixtures for organization tests: synthetic people at example.com and organizations in each state.
+- `apps/orgs/tests/conftest.py` (125) Shared fixtures for organization tests: synthetic people at example.com and organizations in each state.
 - `apps/orgs/tests/test_accounts_link.py` (60) Tests for how organizations meet accounts: where people start, deleting an account, and the data export.
 - `apps/orgs/tests/test_admin.py` (58) Admin tests: only staff reach the review list, and approving records who decided and when.
 - `apps/orgs/tests/test_manage.py` (86) Manage page tests: anonymous, other-organization and team access to the dashboard and page editor, and the navigation context.
 - `apps/orgs/tests/test_pages.py` (57) Public page tests: an approved organization is visible to everyone, the others only to their own team.
 - `apps/orgs/tests/test_register.py` (66) Registration tests: people without an account join first, a registered organization waits for approval, and the limits hold.
+- `apps/orgs/tests/test_registry_adapters.py` (123) Registry adapter tests: identifier shapes, reading the official lists (from small synthetic copies) and the country table.
+- `apps/orgs/tests/test_registry_load.py` (131) Registry loading tests: add, change and remove rows without rewriting unchanged ones, the safety limits, and the load_registry command.
+- `apps/orgs/tests/test_registry_register.py` (155) Registration with a register number: hit, miss, not active, a bad number, a country with no register, and the confirmation step.
+- `apps/orgs/tests/test_registry_review.py` (212) Review tests: what the admin reviewer sees (match, name difference, conflict), the public badge, and who can see what.
 - `apps/orgs/tests/test_team.py` (190) Team tests: invitations, accepting, roles, removal and leaving, who may do each, and the last owner.
 - `apps/orgs/urls.py` (15) URLs for organizations, mounted under each language prefix (paths and names: docs/SITEMAP.md).
-- `apps/orgs/views.py` (91) Organization pages: register, the public page, the dashboard and the page editor (team pages are in team.py).
+- `apps/orgs/views.py` (120) Organization pages: register, the public page, the dashboard and the page editor (team pages are in team.py).
 
 ## apps/pages
 - `apps/pages/README.md` (13) pages: public pages (landing, nonprofits, businesses; levels, plans, story and team in slice B3)
@@ -266,7 +281,7 @@ Open only the files a task needs.
 ## config
 - `config/__init__.py` (0)
 - `config/settings/__init__.py` (0)
-- `config/settings/base.py` (156) Settings shared by every environment; secrets and host names come from environment variables.
+- `config/settings/base.py` (162) Settings shared by every environment; secrets and host names come from environment variables.
 - `config/settings/dev.py` (16) Local development settings: debug on, SQLite, local hosts, and the local-only crowd hero.
 - `config/settings/prod.py` (51) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
 - `config/settings/test.py` (6) Test settings: development settings plus fast password hashing and the test client host.
@@ -279,9 +294,9 @@ Open only the files a task needs.
 
 ## docs
 - `docs/GO-LIVE.md` (225) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
-- `docs/HANDOFF.md` (36) Handoff — 2026-10-19
+- `docs/HANDOFF.md` (37) Handoff — 2026-10-19
 - `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
-- `docs/PLAN.md` (99) Better Volunteer — plan
+- `docs/PLAN.md` (100) Better Volunteer — plan
 - `docs/SITEMAP.md` (83) Site map and navigation
 - `docs/SPRINT.md` (72) Build sprint: the prompt for a build session
 
@@ -291,6 +306,7 @@ Open only the files a task needs.
 - `scripts/dev.sh` (7) Local development server: compile translations, apply migrations, then serve on port 8770.
 - `scripts/gcp-bootstrap.sh` (131) One-time Google Cloud setup for Better Volunteer: project, APIs, registry, service accounts, secrets, GitHub OIDC trust, placeholder service and budget alert.
 - `scripts/i18n.py` (207) Translation catalogues per feature: extract English strings, list untranslated ones, apply translations, compile.
+- `scripts/load-registry.sh` (52) Loads (or refreshes) a country's official nonprofit register into the live database as a one-off Cloud Run job from the live image, then deletes the job. It needs no new secret: the job reuses the two the website already has.
 - `scripts/make-staff-login.sh` (61) Creates (or resets) the staff login for the admin on the live site, with a random password that only you see: it is put on your clipboard, never printed, and the temporary copy in Secret Manager is deleted.
 - `scripts/map.py` (99) Generate docs/MAP.md: one line per project file (path, lines, purpose) so sessions open only what they need.
 - `scripts/shot.py` (261) Screenshots with headless Chrome over CDP (stdlib only): real layout at phone and desktop widths, saved as PNG files.

@@ -15,34 +15,62 @@ from apps.hours import services as hours
 from . import services
 from .access import manage
 from .forms import OrganizationForm, RegisterForm
-from .models import KINDS, Organization
+from .models import COUNTRIES, KINDS, Organization
+from .registry import services as registry
 
 KIND_CODES = [code for code, _label in KINDS]
+COUNTRY_CODES = [code for code, _label in COUNTRIES]
+NAME_MAX, CITY_MAX = (
+    120,
+    80,
+)  # the Organization field sizes: an official name that is longer cannot replace the typed one
 
 
 @require_http_methods(["GET", "POST"])
 def new(request):
-    """Register a nonprofit or a business (`?kind=`); people without an account join first and come straight back."""
+    """Register a nonprofit or a business (`?kind=`, `?country=`); people without an account join first and come straight back.
+
+    A nonprofit that gives a register number sees what the register says and confirms before it is registered.
+    The number never approves anything: an administrator still reviews every organization.
+    """
     kind = request.GET.get("kind") or request.POST.get("kind")
     kind = kind if kind in KIND_CODES else ""
     if not request.user.is_authenticated:
         params = {"next": request.get_full_path(), **({"as": kind} if kind else {})}
         return redirect(f"{reverse('accounts:join')}?{urlencode(params)}")
-    form = RegisterForm(request.POST or None, initial={"kind": kind or "nonprofit"})
-    if request.method == "POST" and form.is_valid():
-        try:
-            org = services.register(request.user, form.cleaned_data)
-        except services.RuleError as error:
-            form.add_error(None, str(error))
-        else:
-            messages.success(
-                request,
-                _(
-                    "Your organization is registered. Only your team can see its page until we approve it."
-                ),
-            )
-            return redirect("orgs:dashboard", org=org.slug)
-    return render(request, "orgs/new.html", {"form": form, "kind": form["kind"].value()})
+    country = request.GET.get("country")
+    initial = {
+        "kind": kind or "nonprofit",
+        **({"country": country} if country in COUNTRY_CODES else {}),
+    }
+    form = RegisterForm(request.POST or None, initial=initial)
+    result = None
+    if request.method == "POST" and "change" not in request.POST and form.is_valid():
+        data = form.cleaned_data
+        result = registry.check(data["country"], data["kind"], data["identifier"])
+        if not result.asks or request.POST.get("confirm") == result.identifier:
+            return _register(request, form, result)
+    context = {"form": form, "kind": form["kind"].value()}
+    return render(
+        request, "orgs/new.html", context | {"check": result if result and result.asks else None}
+    )
+
+
+def _register(request, form, result):
+    data = {key: value for key, value in form.cleaned_data.items() if key != "identifier"}
+    official = result.match
+    if official and request.POST.get("use_official") and len(official.name) <= NAME_MAX:
+        data["name"], data["city"] = official.name, official.city[:CITY_MAX]
+    try:
+        org = services.register(request.user, data, check=result)
+    except services.RuleError as error:
+        form.add_error(None, str(error))
+        return render(request, "orgs/new.html", {"form": form, "kind": data["kind"], "check": None})
+    messages.success(
+        request,
+        _("Your organization is registered. Only your team can see its page until we approve it."),
+    )
+    return redirect("orgs:dashboard", org=org.slug)
 
 
 @require_safe
@@ -56,6 +84,7 @@ def page(request, org):
         "org": org,
         "role": role,
         "days": days.public_for_org(org) if org.is_approved else [],
+        "registry_badge": registry.badge(org),
     }
     return render(request, "orgs/page.html", context)
 

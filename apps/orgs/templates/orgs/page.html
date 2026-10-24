@@ -22,6 +22,7 @@
   <h2 id="details-title">{% translate "Details" %}</h2>
   <dl class="facts">
     <div><dt>{% translate "Location" %}</dt><dd>{% if org.city %}{{ org.city }}, {% endif %}{{ org.get_country_display }}</dd></div>
+    {% if registry_badge %}<div><dt>{% translate "Registry" %}</dt><dd>{{ registry_badge.text }}<span class="registry-source">{% blocktranslate with source=registry_badge.source %}Source: {{ source }}{% endblocktranslate %}</span></dd></div>{% endif %}
     {% if org.website %}<div><dt>{% translate "Website" %}</dt><dd><a href="{{ org.website }}" rel="nofollow ugc noopener noreferrer">{{ org.website }}</a></dd></div>{% endif %}
   </dl>
 </section>
