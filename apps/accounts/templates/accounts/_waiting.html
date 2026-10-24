@@ -1,0 +1,3 @@
+{# A young code entry is still waiting in this session: finish it, or send this form to start again. #}
+{% load i18n %}
+{% if waiting_url %}<p class="pilot-note" role="status">{% blocktranslate trimmed %}A sign-in code is waiting for you. <a href="{{ waiting_url }}">Finish entering your code</a> or start again below.{% endblocktranslate %}</p>{% endif %}

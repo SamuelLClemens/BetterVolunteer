@@ -27,13 +27,14 @@ _KEPT = {
     "account_inactive",
     "account_reauthenticate",
     "account_confirm_login_code",
-    "account_email_verification_sent",
 }
 allauth_urlpatterns = [
     path("login/", _to("accounts:login"), name="account_login"),
     path("signup/", _to("accounts:join"), name="account_signup"),
     path("login/code/", _to("accounts:login"), name="account_request_login_code"),
     path("signup/passkey/", views.JoinByPasskeyView.as_view(), name="account_signup_by_passkey"),
+    path("confirm-email/", views.EmailCodeView.as_view(), name="account_email_verification_sent"),
+    path("code/cancel/", views.cancel_code, name="account_cancel_code"),
     *[p for p in allauth_account_urls.urlpatterns if getattr(p, "name", None) in _KEPT],
     path(
         "2fa/", _to("mfa_list_webauthn"), name="mfa_index"

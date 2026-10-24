@@ -6,6 +6,7 @@
 {% block content %}
 <h1>{% translate "Log in" %}</h1>
 <p class="auth-intro">{% translate "Enter your email address and we will send you a sign-in code. There is no password to remember." %}</p>
+{% include "accounts/_waiting.html" %}
 <form class="form" method="post" action="{% url 'accounts:login' %}">
   {% csrf_token %}{{ redirect_field }}
   {% include "accounts/_fields.html" %}

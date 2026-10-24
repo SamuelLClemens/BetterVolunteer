@@ -58,7 +58,7 @@ does not exist yet.
 | `/invitations/<id>/` | `orgs:invitation` | accept or decline a team invitation (buttons on member home, POST only) | C2 |
 | `/o/<org>/manage/plan/` | `sponsors:plan` | plan, post quota, "Amplified by" | D1 |
 
-Plumbing, not linked from navigation: `/accounts/…` holds django-allauth's code entry, logout and passkey pages (`account_logout`, `mfa_list_webauthn`, …); its login and sign-up addresses redirect to `/login/` and `/join/`.
+Plumbing, not linked from navigation: `/accounts/…` holds django-allauth's code entry, logout and passkey pages (`account_logout`, `mfa_list_webauthn`, …); its login and sign-up addresses redirect to `/login/` and `/join/`; the code pages' Cancel posts to `/accounts/code/cancel/` (`account_cancel_code`) and opens `/login/`.
 
 Short links without a language prefix, for posters and cards: `/c/<token>` (`checkin:qr`,
 the rotating check-in code, C7; Django redirects it to the visitor's language prefix), `/v/<token>` (`card_verify`, the business check of a member card:
