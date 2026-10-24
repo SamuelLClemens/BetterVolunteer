@@ -278,7 +278,7 @@ Open only the files a task needs.
 - `data/levels.json` (36) The 30 levels: number, name, fruit (an emoji plus its name), the colour (a custom property in apps/levels/static/levels/levels.css) and the cumulative verified hours needed. Names, fruits, colours and hours are drafts, not the founder's ladder. Fruits that have no emoji show a colour dot or a related symbol until illustrations replace them. Keep numbers 1 to 30 in order and hours strictly rising; apps/levels/tests/test_ladder.py checks this. After editing a name or fruit run: uv run python scripts/i18n.py extract levels
 
 ## docs
-- `docs/GO-LIVE.md` (222) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
+- `docs/GO-LIVE.md` (225) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
 - `docs/HANDOFF.md` (35) Handoff — 2026-10-19
 - `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (99) Better Volunteer — plan
@@ -291,6 +291,7 @@ Open only the files a task needs.
 - `scripts/dev.sh` (7) Local development server: compile translations, apply migrations, then serve on port 8770.
 - `scripts/gcp-bootstrap.sh` (131) One-time Google Cloud setup for Better Volunteer: project, APIs, registry, service accounts, secrets, GitHub OIDC trust, placeholder service and budget alert.
 - `scripts/i18n.py` (207) Translation catalogues per feature: extract English strings, list untranslated ones, apply translations, compile.
+- `scripts/make-staff-login.sh` (61) Creates (or resets) the staff login for the admin on the live site, with a random password that only you see: it is put on your clipboard, never printed, and the temporary copy in Secret Manager is deleted.
 - `scripts/map.py` (99) Generate docs/MAP.md: one line per project file (path, lines, purpose) so sessions open only what they need.
 - `scripts/shot.py` (261) Screenshots with headless Chrome over CDP (stdlib only): real layout at phone and desktop widths, saved as PNG files.
 - `scripts/smoke.py` (125) Smoke test for a running site: health check, home pages, translations, static files and security headers.
