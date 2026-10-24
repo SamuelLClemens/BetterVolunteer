@@ -278,7 +278,7 @@ Open only the files a task needs.
 - `data/levels.json` (36) The 30 fruit levels. Everyone who joins is a Better Volunteer with no fruit; verified hours earn the fruits (8 hours is one volunteering day, so level 1, Apple, starts at 8 h). Fruits run in alphabetical order from Apple to Star fruit. Each level has its number, fruit (an emoji plus its name), colour (a custom property in apps/levels/static/levels/levels.css) and the cumulative verified hours needed. The hours rise unevenly on purpose, from one day to 2080 h, a full-time working year (40 h x 52 weeks); milestones: 40 h a work week, 80 h two weeks, 160 h four weeks, 480 h twelve weeks, 1040 h half a year. The founder set this shape on 2026-10-24; the exact hours are a proposal to confirm.
 
 ## docs
-- `docs/GO-LIVE.md` (222) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
+- `docs/GO-LIVE.md` (225) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
 - `docs/HANDOFF.md` (36) Handoff — 2026-10-19
 - `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (99) Better Volunteer — plan
@@ -291,6 +291,7 @@ Open only the files a task needs.
 - `scripts/dev.sh` (7) Local development server: compile translations, apply migrations, then serve on port 8770.
 - `scripts/gcp-bootstrap.sh` (131) One-time Google Cloud setup for Better Volunteer: project, APIs, registry, service accounts, secrets, GitHub OIDC trust, placeholder service and budget alert.
 - `scripts/i18n.py` (207) Translation catalogues per feature: extract English strings, list untranslated ones, apply translations, compile.
+- `scripts/make-staff-login.sh` (61) Creates (or resets) the staff login for the admin on the live site, with a random password that only you see: it is put on your clipboard, never printed, and the temporary copy in Secret Manager is deleted.
 - `scripts/map.py` (99) Generate docs/MAP.md: one line per project file (path, lines, purpose) so sessions open only what they need.
 - `scripts/shot.py` (261) Screenshots with headless Chrome over CDP (stdlib only): real layout at phone and desktop widths, saved as PNG files.
 - `scripts/smoke.py` (125) Smoke test for a running site: health check, home pages, translations, static files and security headers.
