@@ -193,6 +193,9 @@ Members sign in with a passkey or an emailed code, so production cannot work for
 4. [Claude] `gh variable set EMAIL_ENABLED --repo SamuelLClemens/BetterVolunteer --body 1`, then runs the deploy workflow. The service then gets `DJANGO_EMAIL_HOST=smtp.resend.com`, port 587, user `resend` and the key as `DJANGO_EMAIL_PASSWORD`; the sender is `noreply@bettervolunteer.org`.
 5. [You and Claude] Join the pilot list in the admin, request a sign-in code on https://bettervolunteer.org and confirm that the email arrives. Switch `EMAIL_ENABLED` off (`gh variable delete EMAIL_ENABLED`) to return to no email.
 
+## Phase 7b: a staff login for the admin [You]
+Organisations wait for approval in the admin (`/en/admin/`, Organizations). In the Terminal app, from the project folder, run `PROJECT_ID=bettervolunteer-prod-4817 STAFF_EMAIL=<your address> bash scripts/make-staff-login.sh`. It makes a random password, puts it on the clipboard (never printed), waits while you save it in your password manager, creates the staff user with a one-off Cloud Run job, then deletes the job and the temporary secret. Run it again to reset the password.
+
 ## Phase 8: final checks [Claude]
 | Check | Command | Expected |
 |---|---|---|
