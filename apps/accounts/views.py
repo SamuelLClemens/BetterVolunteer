@@ -2,8 +2,14 @@
 
 from functools import wraps
 
+from allauth.account.stages import EmailVerificationStage, LoginStageController
 from allauth.account.utils import get_next_redirect_url
-from allauth.account.views import RequestLoginCodeView, SignupByPasskeyView, SignupView
+from allauth.account.views import (
+    ConfirmEmailVerificationCodeView,
+    RequestLoginCodeView,
+    SignupByPasskeyView,
+    SignupView,
+)
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import logout
@@ -14,23 +20,48 @@ from django.urls import reverse
 from django.utils.http import urlencode
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
-from django.views.decorators.http import require_http_methods, require_safe
+from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
-from . import services
+from . import pending, services
 from .forms import DeleteForm, DisplayNameForm
 from .models import DOORS
 
 DOOR_CODES = [code for code, _label in DOORS]
 
 
-class LoginView(RequestLoginCodeView):
+class PendingCodeMixin:
+    """Log in and Join always show their form, never a code page.
+
+    A half-finished code entry of the other door, or one older than `pending.GRACE_SECONDS`, is dropped; a
+    young one of this door stays, and the page says so with a link back to its code page. Sending the form
+    starts again, so it clears first.
+    """
+
+    entry = "login"  # "join" for the sign-up pages
+
+    def dispatch(self, request, *args, **kwargs):
+        self.waiting = None
+        if request.user.is_anonymous:
+            self.waiting = pending.settle(request, self.entry, start=request.method == "POST")
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_context_data(self, **kwargs):
+        ret = super().get_context_data(**kwargs)
+        urlname = {"join": "account_email_verification_sent", "login": "account_confirm_login_code"}
+        ret["waiting_url"] = reverse(urlname[self.waiting]) if self.waiting else None
+        return ret
+
+
+class LoginView(PendingCodeMixin, RequestLoginCodeView):
     """Log in: an email code (or a passkey button); `next` brings the person back to where they were."""
 
     template_name = "accounts/login.html"
 
 
-class JoinMixin:
+class JoinMixin(PendingCodeMixin):
     """The door, the pilot note and the first page after joining; shared by the email and the passkey sign-up."""
+
+    entry = "join"
 
     def door(self):
         door = self.request.POST.get("door") or self.request.GET.get("as")
@@ -73,6 +104,31 @@ class JoinByPasskeyView(JoinMixin, SignupByPasskeyView):
     """The same sign-up, finished with a passkey instead of an emailed code."""
 
     template_name = "accounts/join_passkey.html"
+
+
+class EmailCodeView(ConfirmEmailVerificationCodeView):
+    """The code page after Join: with nothing waiting (a stale tab, Back after Cancel) it goes to Log in."""
+
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated:
+            pending.clear(request)
+            return redirect("accounts:login")
+        if LoginStageController.enter(request, EmailVerificationStage.key) is None:
+            pending.clear_emailed_code(
+                request
+            )  # a leftover must not open a page that cannot finish
+            return redirect("accounts:login")
+        return super().dispatch(request, *args, **kwargs)
+
+
+@require_POST
+@never_cache
+def cancel_code(request):
+    """Cancel on a code page: forget the half-finished sign-in and show Log in (a safe `next` is kept)."""
+    pending.clear(request)
+    url = reverse("accounts:login")
+    next_url = get_next_redirect_url(request)
+    return redirect(f"{url}?{urlencode({'next': next_url})}" if next_url else url)
 
 
 @login_required

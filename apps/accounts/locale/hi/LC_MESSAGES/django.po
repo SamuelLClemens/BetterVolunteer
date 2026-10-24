@@ -284,3 +284,23 @@ msgstr "अपना ईमेल पता लिखें, हम उसकी
 #: apps/accounts/views.py
 msgid "To protect your account, please log in again before deleting it."
 msgstr "आपके खाते की सुरक्षा के लिए, उसे हटाने से पहले कृपया फिर से लॉग इन करें।"
+
+#: apps/accounts/templates/account/base_confirm_code.html
+msgid "Confirm"
+msgstr ""
+
+#: apps/accounts/templates/account/base_confirm_code.html
+msgid "Request new code"
+msgstr ""
+
+#: apps/accounts/templates/account/base_confirm_code.html
+msgid "Cancel"
+msgstr ""
+
+#: apps/accounts/templates/account/base_confirm_code.html
+msgid "We've sent a code to %(recipient)s. The code expires shortly, so please enter it soon."
+msgstr ""
+
+#: apps/accounts/templates/accounts/_waiting.html
+msgid "A sign-in code is waiting for you. <a href=\"%(waiting_url)s\">Finish entering your code</a> or start again below."
+msgstr "आपके लिए एक लॉग इन कोड प्रतीक्षा कर रहा है। <a href=\"%(waiting_url)s\">अपना कोड दर्ज करना पूरा करें</a> या नीचे फिर से शुरू करें।"
