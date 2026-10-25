@@ -41,7 +41,7 @@ def test_the_bar_is_hidden_until_it_has_two_items():
 def test_members_today_get_home_and_explore_and_an_account_menu(django_user_model):
     member = django_user_model(email="member@example.com")
     bar, top, context = nav("/en/home/", user=member)
-    assert bar == ["Home", "Explore", "Calendar"]
+    assert bar == ["Home", "Explore", "Calendar", "Rewards"]  # Rewards since the rewards page (D2)
     assert [item["label"] for item in context["account_menu"]] == [
         "Hours",
         "Member card",

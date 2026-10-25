@@ -1,0 +1,8 @@
+{# The benefit of one tier as sentences, built here from numbers and kinds only (the discount percent, the gift card kind and size band) so each sentence translates whole. Include with `tier` (a rewards.catalog.Tier). #}
+{% load i18n %}
+<ul class="reward-benefits">
+  <li>{% blocktranslate trimmed with percent=tier.discount_text %}{{ percent }} off at participating businesses{% endblocktranslate %}</li>
+  {% if tier.gift_card %}{% if tier.gift_card.kind == "shared" %}{% translate "funded by several businesses together" as kind %}{% else %}{% translate "from one participating business" as kind %}{% endif %}
+  {% if tier.gift_card.size == "large" %}{% translate "large" as band %}{% elif tier.gift_card.size == "medium" %}{% translate "medium" as band %}{% else %}{% translate "small" as band %}{% endif %}
+  <li>{% blocktranslate trimmed with kind=kind band=band %}Gift card {{ kind }}, {{ band }} size band{% endblocktranslate %}</li>{% endif %}
+</ul>

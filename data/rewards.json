@@ -1,0 +1,18 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "The benefit tiers on the member Rewards page (apps/rewards). Each tier unlocks at a fruit level from data/levels.json and stays unlocked at every higher level; a higher tier replaces the lower discount, it does not add to it. Draft shape from the founder plan: 5% at participating businesses from 8 verified hours (level 1, Apple), a gentle rise to 25% at the top level, and gift cards from the middle levels on. Fields: level (1 to 30), discount (percent), and optional gift_card with kind (business: from one participating business; shared: funded by several businesses together) and size (small, medium or large). Kinds and size bands are words only: the amounts belong to the business plans (D1) and vouchers (D3), and nothing about rewards, tax or vouchers is final until Omer Hanegbi or Omri Siri has answered docs/PLAN.md.",
+  "tiers": [
+    { "level": 1, "discount": 5 },
+    { "level": 3, "discount": 6 },
+    { "level": 5, "discount": 7 },
+    { "level": 7, "discount": 8 },
+    { "level": 9, "discount": 10 },
+    { "level": 12, "discount": 12, "gift_card": { "kind": "business", "size": "small" } },
+    { "level": 15, "discount": 14, "gift_card": { "kind": "business", "size": "small" } },
+    { "level": 18, "discount": 16, "gift_card": { "kind": "business", "size": "medium" } },
+    { "level": 21, "discount": 18, "gift_card": { "kind": "business", "size": "medium" } },
+    { "level": 24, "discount": 20, "gift_card": { "kind": "shared", "size": "medium" } },
+    { "level": 27, "discount": 22, "gift_card": { "kind": "shared", "size": "large" } },
+    { "level": 30, "discount": 25, "gift_card": { "kind": "shared", "size": "large" } }
+  ]
+}

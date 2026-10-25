@@ -190,8 +190,8 @@ Open only the files a task needs.
 - `apps/home/templatetags/home.py` (11) Template filters for the member home: the letters inside a round avatar.
 - `apps/home/tests/__init__.py` (0)
 - `apps/home/tests/conftest.py` (50) Shared fixtures for member home tests: synthetic people at example.com, volunteer days running now and later, and verified hours.
-- `apps/home/tests/test_home.py` (217) Member home page tests: a login is needed; a new member is welcomed; the three columns hold the level, hours, Log hours, Now and Next, feed and calendar; nothing is drawn that does not work yet; the page is bounded in queries and lays out right to left.
-- `apps/home/tests/test_services.py` (216) Member home rules: a new member, hours and levels, days today and later, the feed, the organisations a member runs, the small calendar and what stays out.
+- `apps/home/tests/test_home.py` (219) Member home page tests: a login is needed; a new member is welcomed; the three columns hold the level, hours, Log hours, Now and Next, feed and calendar; nothing is drawn that does not work yet; the page is bounded in queries and lays out right to left.
+- `apps/home/tests/test_services.py` (217) Member home rules: a new member, hours and levels, days today and later, the feed, the organisations a member runs, the small calendar and what stays out.
 - `apps/home/urls.py` (8) URLs for the member home, mounted under each language prefix (path and name: docs/SITEMAP.md).
 - `apps/home/views.py` (22) Member home: a signed-in person's start page, laid out like the owner's Member mock-up.
 
@@ -303,26 +303,46 @@ Open only the files a task needs.
 - `apps/pages/urls.py` (24) URLs for public pages, mounted under each language prefix (paths and names: docs/SITEMAP.md).
 - `apps/pages/views.py` (12) Public pages: the landing page (the nonprofit and business pages are plain templates in urls.py).
 
+## apps/rewards
+- `apps/rewards/README.md` (10) rewards: the member Rewards page (slice D2, first part)
+- `apps/rewards/__init__.py` (0)
+- `apps/rewards/apps.py` (7) App registration for rewards: the member's Rewards page (slice D2; redemption, vouchers and donating come with D2 to D4).
+- `apps/rewards/catalog.py` (49) The benefit tiers, read once from data/rewards.json: each tier unlocks at a fruit level (apps.levels) and carries numbers and kinds only; the words are built and translated in the templates.
+- `apps/rewards/services.py` (78) Rewards rules: a tier is unlocked when the member's verified hours reach its level (read from apps.levels, never stored); the next tier to unlock and the hours still to go are worked out for each reader.
+- `apps/rewards/static/rewards/rewards.css` (234) Rewards page: the member summary, the filter links, the reward cards (locked in the level colour with a lock over the fruit, unlocked filled) and the calm card; logical properties only, colours from tokens and --level-N.
+- `apps/rewards/templates/rewards/_benefits.html` (8) The benefit of one tier as sentences, built here from numbers and kinds only (the discount percent, the gift card kind and size band) so each sentence translates whole. Include with `tier` (a rewards.catalog.Tier).
+- `apps/rewards/templates/rewards/_card.html` (15) One reward card. Include with `reward` (a rewards.services.Reward). Unlocked: the level colour fills the label and the card links to the member card. Locked: a lock in the level colour sits over the fruit, and the lock is also text and an aria-label. The next reward to unlock carries a tag and a progress bar.
+- `apps/rewards/templates/rewards/mine.html` (62) The member's Rewards page: their level and verified hours, All, Unlocked and Locked as plain links, one card per benefit tier (locked in the level colour with its lock and fruit, the next one highlighted with progress) and a calm card until participating businesses exist.
+- `apps/rewards/tests/__init__.py` (0)
+- `apps/rewards/tests/conftest.py` (31) Shared fixtures for rewards tests: synthetic people at example.com and verified hours written straight to the table (hours rules are tested in apps/hours).
+- `apps/rewards/tests/test_catalog.py` (64) The benefit tiers in data/rewards.json: flagged as a draft, on real fruit levels, in order, with a gentle curve that follows the founder plan.
+- `apps/rewards/tests/test_page.py` (157) The Rewards page: a visitor is sent to log in, a new member sees every card locked, an unlocked card links to the member card, the filters are plain links, the page shows only its own member and uses a bounded number of queries.
+- `apps/rewards/tests/test_services.py` (79) Rewards rules: a new member (all locked), exactly at a threshold, in the middle, at the top, the filters, and that only verified hours count.
+- `apps/rewards/tests/test_style.py` (43) The page styles are measured: the label on every level colour used by a reward reads at 4.5:1 and each level colour stands out in both themes; the sheet uses tokens and level colours, never raw colours.
+- `apps/rewards/urls.py` (8) URLs for the member Rewards page, mounted under each language prefix (path and name: docs/SITEMAP.md).
+- `apps/rewards/views.py` (19) The member's Rewards page: every benefit tier, locked or unlocked for the signed-in person, with plain-link filters.
+
 ## config
 - `config/__init__.py` (0)
 - `config/settings/__init__.py` (0)
-- `config/settings/base.py` (162) Settings shared by every environment; secrets and host names come from environment variables.
+- `config/settings/base.py` (163) Settings shared by every environment; secrets and host names come from environment variables.
 - `config/settings/dev.py` (16) Local development settings: debug on, SQLite, local hosts, and the local-only crowd hero.
 - `config/settings/prod.py` (51) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
 - `config/settings/test.py` (6) Test settings: development settings plus fast password hashing and the test client host.
-- `config/urls.py` (29) Root URL map: the health check and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
+- `config/urls.py` (30) Root URL map: the health check and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
 
 ## data
 - `data/README.md` (3) Editable data files
 - `data/levels.json` (36) The 30 fruit levels. Everyone who joins is a Better Volunteer with no fruit; verified hours earn the fruits (8 hours is one volunteering day, so level 1, Apple, starts at 8 h). Fruits run in alphabetical order from Apple to Star fruit. Each level has its number, fruit (an emoji plus its name), colour (a custom property in apps/levels/static/levels/levels.css) and the cumulative verified hours needed. The hours rise unevenly on purpose, from one day to 2080 h, a full-time working year (40 h x 52 weeks); milestones: 40 h a work week, 80 h two weeks, 160 h four weeks, 480 h twelve weeks, 1040 h half a year. The founder set this shape on 2026-10-24; the exact hours are a proposal to confirm.
+- `data/rewards.json` (18) The benefit tiers on the member Rewards page (apps/rewards). Each tier unlocks at a fruit level from data/levels.json and stays unlocked at every higher level; a higher tier replaces the lower discount, it does not add to it. Draft shape from the founder plan: 5% at participating businesses from 8 verified hours (level 1, Apple), a gentle rise to 25% at the top level, and gift cards from the middle levels on. Fields: level (1 to 30), discount (percent), and optional gift_card with kind (business: from one participating business; shared: funded by several businesses together) and size (small, medium or large). Kinds and size bands are words only: the amounts belong to the business plans (D1) and vouchers (D3), and nothing about rewards, tax or vouchers is final until Omer Hanegbi or Omri Siri has answered docs/PLAN.md.
 
 ## docs
 - `docs/GO-LIVE.md` (225) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
 - `docs/HANDOFF.md` (40) Handoff — 2026-10-19
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
 - `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
-- `docs/PLAN.md` (100) Better Volunteer — plan
+- `docs/PLAN.md` (101) Better Volunteer — plan
 - `docs/SITEMAP.md` (83) Site map and navigation
 - `docs/SPRINT.md` (72) Build sprint: the prompt for a build session
 

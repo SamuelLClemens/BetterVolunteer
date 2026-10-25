@@ -26,4 +26,5 @@ urlpatterns += i18n_patterns(
     path("", include("apps.hours.urls")),
     path("", include("apps.checkin.urls")),
     path("", include("apps.levels.urls")),
+    path("", include("apps.rewards.urls")),
 )
