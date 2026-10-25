@@ -1,62 +1,86 @@
-/* Design tokens: colour, type, spacing, radius and shadow for light and dark themes (change brand values here). */
+/* Design tokens v2: OKLCH colour for the light and dark themes (light-dark), type, space, shape, elevation and motion; an sRGB light fallback closes the file (change brand values here). */
 :root {
-  /* Brand colours (2018 site and deck; logo colours are sampled in slice B1) */
-  --c-teal: #4ecac2;
-  --c-teal-deep: #1a7a73;
-  --c-pink: #c94e8e;
-  --c-blue: #2a78ca;
-  --c-sky: #7bb0e7;
-  --c-ink: #141414;
-  --c-white: #ffffff;
-  --c-coral: #e07b6e;
-  --c-navy: #2c3a4f;
-  --c-sand: #dcc08b;
-  /* Roles in the owner's Member mock-up: green log and add actions, purple nonprofit bubbles, yellow Rewards */
-  --c-green: #2e7d32;
-  --c-purple: #7b52b9;
-  --c-yellow: #f2c230;
-  /* Roles in the Nonprofit and Business mock-ups: orange for add-a-day and plan options, red for overdue */
-  --c-orange: #f28c28;
-  --c-red: #c0392b;
-  /* Sponsorship plans, colour roles of the owner's mock-up: band, ink on the band (4.5:1) and mark for stars on the page (3:1) */
-  --plan-slate: #4a5568;
-  --plan-slate-ink: #ffffff;
-  --plan-slate-mark: #4a5568;
-  --plan-blue: #2a62c0;
-  --plan-blue-ink: #ffffff;
-  --plan-blue-mark: #2a62c0;
-  --plan-green: #2e7d32;
-  --plan-green-ink: #ffffff;
-  --plan-green-mark: #2e7d32;
-  --plan-orange: #f28c28;
-  --plan-orange-ink: #141414;
-  --plan-orange-mark: #b45309;
+  color-scheme: light dark;
 
-  /* Theme (light) */
-  --bg: #f6f6f3;
-  --surface: #ffffff;
-  --text: #141414;
-  --text-muted: #4f4f4f;
-  --border: #e2e2dc;
+  /* Brand colours: the 2018 site and deck, now written in OKLCH (nonprofit pink is 3 points darker so white text reads at 4.5:1) */
+  --c-teal: oklch(0.768 0.11 189.2);
+  --c-teal-deep: oklch(0.525 0.085 187.5);
+  --c-pink: oklch(0.585 0.17 351.1);
+  --c-blue: oklch(0.563 0.147 252.9);
+  --c-sky: oklch(0.741 0.098 250.1);
+  --c-ink: oklch(0.19 0.012 215);
+  --c-white: oklch(1 0 0);
+  --c-coral: oklch(0.692 0.128 28.5);
+  --c-navy: oklch(0.346 0.041 258.3);
+  --c-sand: oklch(0.819 0.076 83);
+  --c-green: oklch(0.523 0.135 144.2);
+  --c-purple: oklch(0.533 0.157 299.4);
+  --c-yellow: oklch(0.834 0.158 89);
+  --c-orange: oklch(0.735 0.161 58.8);
+  --c-red: oklch(0.543 0.174 29.7);
+  /* Roles: a volunteer is teal, a nonprofit pink, a business blue; text on each colour */
+  --role-volunteer: var(--c-teal);
+  --role-nonprofit: var(--c-pink);
+  --role-business: var(--c-blue);
+  --on-role-volunteer: oklch(0.15 0.01 200);
+  --on-role-nonprofit: var(--c-white);
+  --on-role-business: var(--c-white);
+
+  /* Teal duotone for photographs: dark end, then the stops of the hero's vignette from the text outward */
+  --duo-dark: oklch(0.2 0.045 200);
+  --duo-core: oklch(0.46 0.075 195);
+  --duo-mid: oklch(0.66 0.1 191);
+  --duo-edge: oklch(0.82 0.1 190);
+
+  /* Sponsorship plans: band, ink on the band (4.5:1) and mark for stars on the page (3:1), per theme */
+  --plan-slate: light-dark(oklch(0.447 0.034 261.3), oklch(0.746 0.028 262.3));
+  --plan-slate-ink: light-dark(oklch(1 0 0), oklch(0.191 0 0));
+  --plan-slate-mark: light-dark(oklch(0.447 0.034 261.3), oklch(0.746 0.028 262.3));
+  --plan-blue: light-dark(oklch(0.512 0.159 260.2), oklch(0.715 0.123 262.9));
+  --plan-blue-ink: light-dark(oklch(1 0 0), oklch(0.191 0 0));
+  --plan-blue-mark: light-dark(oklch(0.512 0.159 260.2), oklch(0.715 0.123 262.9));
+  --plan-green: light-dark(oklch(0.523 0.135 144.2), oklch(0.735 0.14 145));
+  --plan-green-ink: light-dark(oklch(1 0 0), oklch(0.191 0 0));
+  --plan-green-mark: light-dark(oklch(0.523 0.135 144.2), oklch(0.735 0.14 145));
+  --plan-orange: light-dark(oklch(0.735 0.161 58.8), oklch(0.735 0.161 58.8));
+  --plan-orange-ink: light-dark(oklch(0.191 0 0), oklch(0.191 0 0));
+  --plan-orange-mark: light-dark(oklch(0.555 0.146 49), oklch(0.735 0.161 58.8));
+
+  /* Theme: neutrals with a faint teal tint; each pair is light then dark */
+  --bg: light-dark(oklch(0.982 0.004 200), oklch(0.165 0.011 205));
+  --surface: light-dark(oklch(1 0 0), oklch(0.215 0.013 205));
+  --surface-2: light-dark(oklch(0.962 0.006 200), oklch(0.255 0.015 205));
+  --text: light-dark(oklch(0.205 0.014 215), oklch(0.965 0.005 200));
+  --text-muted: light-dark(oklch(0.46 0.016 215), oklch(0.77 0.014 205));
+  --border: light-dark(oklch(0.915 0.007 200), oklch(0.32 0.015 205));
+  --border-strong: light-dark(oklch(0.63 0.012 215), oklch(0.55 0.012 205));
+  --focus: light-dark(var(--c-teal-deep), var(--c-teal));
   --accent: var(--c-teal);
-  --accent-text: var(--c-teal-deep);
-  --on-accent: #0b0b0b;
-  --link: #1d64a8;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 6px 20px rgb(0 0 0 / 0.06);
+  --accent-text: light-dark(var(--c-teal-deep), var(--c-teal));
+  --on-accent: oklch(0.15 0.01 200);
+  --link: light-dark(oklch(0.496 0.128 251.5), var(--c-sky));
+  --glass: light-dark(oklch(0.982 0.004 200 / 0.78), oklch(0.165 0.011 205 / 0.72));
+  --shadow-1: 0 1px 2px light-dark(oklch(0.2 0.02 215 / 0.07), oklch(0 0 0 / 0.4)),
+    0 4px 14px light-dark(oklch(0.2 0.02 215 / 0.06), oklch(0 0 0 / 0.25));
+  --shadow-2: 0 2px 6px light-dark(oklch(0.2 0.02 215 / 0.08), oklch(0 0 0 / 0.45)),
+    0 18px 40px -8px light-dark(oklch(0.2 0.02 215 / 0.22), oklch(0 0 0 / 0.6));
+  --shadow: var(--shadow-1);
 
-  /* Type: system fonts until slice B2 measures and self-hosts a family per script */
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Hebrew",
-    "Noto Sans Arabic", "Noto Sans Devanagari", "PingFang SC", "Microsoft YaHei", sans-serif;
+  /* Type: Inter for Latin and Cyrillic, Noto Sans for Hebrew, Arabic and Devanagari (self-hosted, static/css/fonts.css); Chinese uses the system font */
+  --font-sans: "Inter", "Inter Fallback", "Noto Sans Hebrew", "Noto Sans Arabic", "Noto Sans Devanagari",
+    system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-system: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; /* language names: each in its own script, no web font to fetch */
   --fs-0: 0.875rem;
   --fs-1: 1rem;
   --fs-2: 1.25rem;
   --fs-3: clamp(1.25rem, 3.2vw, 1.6rem);
   --fs-4: clamp(1.75rem, 4.5vw, 2.4rem);
-  --fs-hero: clamp(2.4rem, 10vw, 5.75rem);
+  --fs-hero: clamp(2.25rem, 8vw, 4.5rem);
   --fs-figure: clamp(3.25rem, 9vw, 4.75rem); /* a very large number, such as total verified hours */
   --lh: 1.55;
+  --fw-strong: 650;
 
-  /* Space, shape, layout */
+  /* Space, shape, layout, motion */
   --s-1: 0.25rem;
   --s-2: 0.5rem;
   --s-3: 0.75rem;
@@ -65,57 +89,78 @@
   --s-6: 2rem;
   --s-7: 3rem;
   --s-8: 4.5rem;
-  --radius: 14px;
-  --radius-sm: 8px;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --radius-lg: 28px;
   --topbar-h: 60px;
   --bottombar-h: 64px;
   --max-w: 72rem;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur: 220ms;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0e0e0e;
-    --surface: #1a1a1a;
-    --text: #f2f2f2;
-    --text-muted: #bdbdbd;
-    --border: #2d2d2d;
-    --accent-text: var(--c-teal);
-    --link: var(--c-sky);
-    --shadow: none;
-    --plan-slate: #a3adbf;
-    --plan-slate-ink: #141414;
-    --plan-slate-mark: #a3adbf;
-    --plan-blue: #7aa2f0;
-    --plan-blue-ink: #141414;
-    --plan-blue-mark: #7aa2f0;
-    --plan-green: #6cc070;
-    --plan-green-ink: #141414;
-    --plan-green-mark: #6cc070;
-    --plan-orange: #f28c28;
-    --plan-orange-ink: #141414;
-    --plan-orange-mark: #f28c28;
-  }
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --bg: #0e0e0e;
-  --surface: #1a1a1a;
-  --text: #f2f2f2;
-  --text-muted: #bdbdbd;
-  --border: #2d2d2d;
-  --accent-text: var(--c-teal);
-  --link: var(--c-sky);
-  --shadow: none;
-  --plan-slate: #a3adbf;
-  --plan-slate-ink: #141414;
-  --plan-slate-mark: #a3adbf;
-  --plan-blue: #7aa2f0;
-  --plan-blue-ink: #141414;
-  --plan-blue-mark: #7aa2f0;
-  --plan-green: #6cc070;
-  --plan-green-ink: #141414;
-  --plan-green-mark: #6cc070;
-  --plan-orange: #f28c28;
-  --plan-orange-ink: #141414;
-  --plan-orange-mark: #f28c28;
+  color-scheme: dark;
+}
+
+/* sRGB fallback for browsers without oklch() and light-dark(): the light theme in hex (checked against the values above by apps/core/tests/test_tokens.py) */
+@supports not (color: light-dark(oklch(0 0 0), oklch(1 0 0))) {
+  :root {
+    --c-teal: #4dcac2;
+    --c-teal-deep: #197a73;
+    --c-pink: #c24788;
+    --c-blue: #2877c8;
+    --c-sky: #7bb0e7;
+    --c-ink: #0e1517;
+    --c-white: #ffffff;
+    --c-coral: #e07b6e;
+    --c-navy: #2c3a4f;
+    --c-sand: #dcc08b;
+    --c-green: #2e7d32;
+    --c-purple: #7b52b9;
+    --c-yellow: #f2c231;
+    --c-orange: #f28c29;
+    --c-red: #c0392b;
+    --role-volunteer: #4dcac2;
+    --role-nonprofit: #c24788;
+    --role-business: #2877c8;
+    --on-role-volunteer: #070c0d;
+    --on-role-nonprofit: #ffffff;
+    --on-role-business: #ffffff;
+    --duo-dark: #001c1e;
+    --duo-core: #0d6565;
+    --duo-mid: #33a5a1;
+    --duo-edge: #6ed9d2;
+    --plan-slate: #4a5568;
+    --plan-slate-ink: #ffffff;
+    --plan-slate-mark: #4a5568;
+    --plan-blue: #2a62c0;
+    --plan-blue-ink: #ffffff;
+    --plan-blue-mark: #2a62c0;
+    --plan-green: #2e7d32;
+    --plan-green-ink: #ffffff;
+    --plan-green-mark: #2e7d32;
+    --plan-orange: #f28c29;
+    --plan-orange-ink: #141414;
+    --plan-orange-mark: #b45307;
+    --bg: #f6fafa;
+    --surface: #ffffff;
+    --surface-2: #eef4f4;
+    --text: #10191b;
+    --text-muted: #4e5a5e;
+    --border: #dee4e5;
+    --border-strong: #818b8e;
+    --focus: #197a73;
+    --accent: #4dcac2;
+    --accent-text: #197a73;
+    --on-accent: #070c0d;
+    --link: #1d64a8;
+    --glass: #f6fafa;
+    --shadow-1: 0 1px 2px rgb(20 30 32 / 0.07), 0 4px 14px rgb(20 30 32 / 0.06);
+    --shadow-2: 0 2px 6px rgb(20 30 32 / 0.08), 0 18px 40px -8px rgb(20 30 32 / 0.22);
+  }
 }

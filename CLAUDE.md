@@ -23,7 +23,7 @@ bettervolunteer.org (main address; bettervolunteer.com redirects to it): volunte
 ## Layout
 - `config/` settings (base, dev, test, prod) and URLs.
 - `apps/<feature>/` everything for one feature: README.md, models, views, urls, services.py (rules), templates/<feature>/, static/<feature>/, locale/, tests/.
-- `static/css/tokens.css` design tokens · `static/css/base.css` shared base styles · `static/css/components.css` shared page parts (page head, cards, steps, empty state).
+- `static/css/tokens.css` design tokens · `fonts.css` self-hosted fonts (`static/fonts/`) · `base.css` shared base styles · `components.css` and `parts.css` shared page parts (page head, cards, steps, empty state, chips, thermometer, bento, sheet).
 - `data/` editable data files (levels, causes, plans), added by their slices.
 - `scripts/` guards and tools · `docs/` PLAN, SITEMAP (page contract), HANDOFF, MAP (generated).
 
@@ -37,7 +37,7 @@ bettervolunteer.org (main address; bettervolunteer.com redirects to it): volunte
 
 ## Change recipes
 - Home page text → `apps/pages/templates/pages/home.html`, then `i18n.py extract` (changed strings appear in `todo`).
-- Colours, spacing, type scale → `static/css/tokens.css`.
+- Colours, spacing, type scale, radius, motion → `static/css/tokens.css` (OKLCH with a hex fallback block at the end; `uv run pytest apps/core/tests/test_tokens.py` measures contrast). Fonts → `static/css/fonts.css`. Shared parts → `components.css`, `parts.css`; every part is shown at `/en/styleguide/` (staff only). Icons → `apps/core/static/core/img/icons.svg`. Budgets (LCP, CLS, JS, fonts) → `uv run python scripts/budget.py --serve /en/`.
 - Header, bottom bar, footer, language menu → `apps/core/templates/core/_*.html` and `apps/core/static/core/shell.css`.
 - Navigation per context (visitor, member, nonprofit, business) → `apps/core/nav.py`; pages, paths and URL names → `docs/SITEMAP.md`.
 - Nonprofit or business page text → `apps/pages/templates/pages/nonprofits.html` or `businesses.html`.

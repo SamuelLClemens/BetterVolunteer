@@ -95,27 +95,35 @@ Open only the files a task needs.
 - `apps/checkin/views.py` (90) Volunteer check-in pages: check in and out of a day (POST only), and the page behind the venue's rotating code.
 
 ## apps/core
-- `apps/core/README.md` (14) core: app shell, navigation per context, languages, health check and security headers
+- `apps/core/README.md` (18) core: app shell, navigation per context, languages, health check and security headers
 - `apps/core/__init__.py` (0)
 - `apps/core/apps.py` (7) App registration for core: the shell, navigation, languages, health check and security headers.
+- `apps/core/colour.py` (179) Colour maths for the design tokens: OKLCH and hex to sRGB, WCAG contrast, and the resolved colours of each theme in static/css/tokens.css.
 - `apps/core/context.py` (50) Template context for the shell: navigation for this person's context and this page's address in every language.
 - `apps/core/middleware.py` (13) Security header Django does not set itself: Permissions-Policy (location for this site only; no camera or microphone).
 - `apps/core/nav.py` (100) Navigation for each context (visitor, member, nonprofit, business) as set out in docs/SITEMAP.md; an item appears once its page exists.
-- `apps/core/static/core/menu.css` (97) Account menu (signed-in members) and one-time notices above the page; the shell's language menu pattern.
-- `apps/core/static/core/shell.css` (254) App shell: top bar, language menu, phone bottom bar and footer (dark brand chrome in both themes).
+- `apps/core/static/core/menu.css` (178) Menus and notices: popover menu (language), account menu (details, so Log out works everywhere) and one-time notices above the page.
+- `apps/core/static/core/shell.css` (253) App shell: frosted top bar, language button, phone bottom bar and footer (design system v2; the bars keep their place during page transitions).
+- `apps/core/static/core/styleguide.css` (225) Style guide page (staff only): swatches, contrast tables, type and icon specimens, and the four forced-scheme panels.
+- `apps/core/styleguide.py` (96) Content of the staff-only style guide: token swatches, the measured contrast table, the icon names and the four light/dark, left-to-right/right-to-left panels.
 - `apps/core/templates/core/_account_menu.html` (10) Account menu for signed-in people: their name, the organizations they run, the account pages that exist (Settings now; Hours and People later) and Log out.
 - `apps/core/templates/core/_bottombar.html` (6) Phone-only bottom tab bar for this context, shown once it has two or more items; hidden on wide screens.
 - `apps/core/templates/core/_footer.html` (16) Site footer: name, mission line, the three doors and links to every language version (for people and search engines).
 - `apps/core/templates/core/_header.html` (13) Top bar: logo and name, this context's navigation on wide screens, Join for visitors or the account menu for members, and the language menu.
-- `apps/core/templates/core/_icon.html` (19) Inline SVG icons by name (decorative: the visible text label carries the meaning); nav.py and the page templates use these names.
-- `apps/core/templates/core/_lang_switcher.html` (9) Language menu without JavaScript: a details element listing this page in every language.
+- `apps/core/templates/core/_icon.html` (2) Icon by name from the sprite (core/img/icons.svg, Lucide); decorative: the visible text label carries the meaning. Names: the sprite's symbol ids without "i-".
+- `apps/core/templates/core/_lang_switcher.html` (11) Language menu without JavaScript: a popover listing this page in every language (the footer lists them too, for browsers without popovers).
 - `apps/core/templates/core/_messages.html` (2) One-time notices (signed out, name saved, account deleted) shown above the page.
-- `apps/core/templates/core/base.html` (32) Page skeleton: language and text direction, links to every language version, shell, messages, the content block and page scripts.
+- `apps/core/templates/core/_sg_parts.html` (56) One style-guide panel: every shared part once, in the scheme and direction of `p` (included for each of the four modes).
+- `apps/core/templates/core/base.html` (39) Page skeleton: language and text direction, links to every language version, shell, messages, the content block and page scripts.
+- `apps/core/templates/core/styleguide.html` (64) Style guide (staff only): colours with measured contrast, type for every script, icons, and every shared part in light, dark, left-to-right and right-to-left.
 - `apps/core/tests/bare_urls.py` (6) Navigation test URL map with only the landing and audience pages, for checking that the phone bar needs two items.
 - `apps/core/tests/future_urls.py` (32) Navigation test URL map: today's pages plus stand-ins for pages that later slices build (docs/SITEMAP.md).
 - `apps/core/tests/test_nav.py` (90) Navigation tests: each context shows only pages that exist, organisation pages carry the organisation, and the bar needs two items.
 - `apps/core/tests/test_shell.py` (51) Shell tests: language prefixes, text direction, language links, health check and security headers.
-- `apps/core/views.py` (9) Core views: the health check used by hosting and uptime monitors.
+- `apps/core/tests/test_styleguide.py` (78) Style guide: staff only (anonymous visitors and members get a 404), not indexed, shows every part in all four modes, paints every swatch from the stylesheet and carries no inline style or script.
+- `apps/core/tests/test_tokens.py` (64) The design tokens are measured, not eyeballed: every oklch() colour is inside sRGB, text and graphic pairs meet WCAG 2.2 AA in both themes, the hex fallback matches the light theme, and no sheet uses an undefined token.
+- `apps/core/urls.py` (10) Core URLs under a language prefix: the staff-only style guide (the health check has no prefix and lives in config/urls.py).
+- `apps/core/views.py` (31) Core views: the health check used by hosting and uptime monitors, and the staff-only style guide.
 
 ## apps/events
 - `apps/events/README.md` (21) events: volunteer days, opportunities near you (list, filters, map) and the calendar (C4, C5)
@@ -229,18 +237,18 @@ Open only the files a task needs.
 - `apps/levels/ladder.py` (62) The 30 fruit levels, read once from data/levels.json; fruits are translated when shown. Everyone who joins is a Better Volunteer (START, no fruit) until the first level's hours.
 - `apps/levels/models.py` (17) A member's card number: random, never the database id. The level itself is computed from verified hours, not stored.
 - `apps/levels/services.py` (161) Level rules: the level and progress come from verified hours (read only), the card gets a random number, and a short-lived signed token lets a business check it.
-- `apps/levels/static/levels/ladder.css` (237) Levels pages: the ladder, the member's standing and progress bar, the member card and the business verify page (logical properties only).
+- `apps/levels/static/levels/ladder.css` (236) Levels pages: the ladder, the member's standing and progress bar, the member card and the business verify page (logical properties only).
 - `apps/levels/static/levels/levels.css` (195) Level badge and ladder: one colour per level (--level-1 to --level-30), the filled and locked badge, the ladder and the progress bar (logical properties only).
 - `apps/levels/templates/levels/_badge.html` (2) Level badge. Include with `level` (a levels.ladder.Level) and `locked` (true when the level is not reached yet: a lock in the level's colour on an outline). The fruit has its name in text and in the label, never the emoji alone. Pages load levels/levels.css.
 - `apps/levels/templates/levels/card.html` (37) The member card: name, level badge, a random card number and a QR code, link and code a business can check for the next few minutes.
-- `apps/levels/templates/levels/ladder.html` (43) The ladder: all 30 fruit levels (unlocked in colour, locked with a lock in the level's colour); a member also sees their level (a Better Volunteer with no fruit until the first level's hours) and the way to the next, a visitor a prompt to join.
+- `apps/levels/templates/levels/ladder.html` (42) The path: all 30 fruit levels (unlocked in colour, locked with a lock in the level's colour); a member also sees their level (a Better Volunteer with no fruit until the first level's hours) and the way to the next, a visitor a prompt to join.
 - `apps/levels/templates/levels/verify.html` (37) The business verify page: a valid card shows only the level and when the check ends, never a name; an expired or invalid one shows nothing about the person. Without a token it asks for the code.
 - `apps/levels/templatetags/__init__.py` (0)
 - `apps/levels/tests/__init__.py` (0)
 - `apps/levels/tests/conftest.py` (44) Shared fixtures for levels tests: synthetic people at example.com and verified hours written straight to the table (hours rules are tested in apps/hours).
 - `apps/levels/tests/test_ladder.py` (83) The ladder data: 30 fruit levels in order, alphabetical from Apple to Star fruit, uneven hours that only rise from one day to a full-time year, a colour for each, and the level reached for any number of minutes.
 - `apps/levels/tests/test_pages.py` (221) Levels pages: the public ladder, the member card (own card only) and the business verify page that shows a level, never a name or an email, and rejects expired or tampered tokens.
-- `apps/levels/tests/test_palette.py` (63) The level colours are measured, not eyeballed: the badge ink reads at 4.5:1 on every fill, and each fill and the page text stand out in both themes.
+- `apps/levels/tests/test_palette.py` (43) The level colours are measured, not eyeballed: the badge ink reads at 4.5:1 on every fill, and each fill and the page text stand out in both themes.
 - `apps/levels/tests/test_services.py` (165) Level rules: the level comes from verified hours only and rises with them, the card number is random, and a card token is valid, expired or rejected.
 - `apps/levels/urls.py` (10) URLs for the member card, mounted under each language prefix (paths and names: docs/SITEMAP.md); the ladder is `pages:levels` and the verify short links are in config/urls.py.
 - `apps/levels/views.py` (79) Levels pages: the public ladder, the member's own card and the business verify page (a short link without a language prefix).
@@ -305,10 +313,10 @@ Open only the files a task needs.
 - `apps/pages/README.md` (13) pages: public pages (landing, nonprofits, businesses; levels, plans, story and team in slice B3)
 - `apps/pages/__init__.py` (0)
 - `apps/pages/apps.py` (7) App registration for pages: the public pages (landing, nonprofits, businesses; levels, plans and story in slice B3).
-- `apps/pages/static/pages/home.css` (141) Landing page: crowd hero with the three doors, and the network line (shared parts live in static/css/components.css).
+- `apps/pages/static/pages/home.css` (164) Landing page: shortened crowd hero under a teal duotone with the three doors, the network line and the closing band's actions (shared parts live in static/css/components.css).
 - `apps/pages/templates/pages/_how.html` (10) How it works for volunteers (three steps); shared by the landing page and the opportunities page.
 - `apps/pages/templates/pages/businesses.html` (44) For businesses: what they get, how it works and one primary action; the landing page's business door leads here.
-- `apps/pages/templates/pages/home.html` (40) Landing page: crowd hero with "Amplify Your Altruism" and three doors (volunteers, nonprofits, businesses), then the network line, how it works and the pilot note.
+- `apps/pages/templates/pages/home.html` (45) Landing page: crowd hero with "Amplify Your Altruism" and three doors (volunteers, nonprofits, businesses), then the network line, how it works and the pilot note.
 - `apps/pages/templates/pages/nonprofits.html` (44) For nonprofits: what they get, how it works and one primary action; the landing page's nonprofit door leads here.
 - `apps/pages/tests/test_audiences.py` (36) Nonprofit and business page tests: every language renders, one primary action, and links to the other doors.
 - `apps/pages/tests/test_home.py` (49) Landing page tests: brand name per language, translated tagline, the three doors and the pilot note.
@@ -351,7 +359,7 @@ Open only the files a task needs.
 - `apps/sponsors/tests/test_catalog.py` (120) data/plans.json is the founder's draft: marked DRAFT, the mock-up's four plans in order with prices empty, and bad edits are refused with a clear message.
 - `apps/sponsors/tests/test_page.py` (207) The plans page for each viewer, the choose POST, the business dashboard reading plan_for, Hebrew mirroring, and a page with no inline styles or scripts.
 - `apps/sponsors/tests/test_services.py` (146) Sponsorship rules: plan_for, who may choose (anonymous, nonprofit owner, business owner, another business's owner, staff, admin), a plan that does not exist, changing plans with an audit line, and the viewer kinds.
-- `apps/sponsors/tests/test_style.py` (66) The plan colours are measured, not eyeballed: the name on its band reads at 4.5:1 and the stars stand out from the page at 3:1, in the light and the dark theme; the sheet takes colours only from tokens.
+- `apps/sponsors/tests/test_style.py` (55) The plan colours are measured, not eyeballed: the name on its band reads at 4.5:1 and the stars stand out from the page at 3:1, in the light and the dark theme; the sheet takes colours only from tokens.
 - `apps/sponsors/urls.py` (8) URLs for sponsors, mounted under each language prefix. The plans page itself sits in apps/pages/urls.py (`pages:plans`, docs/SITEMAP.md).
 - `apps/sponsors/views.py` (50) Sponsors pages: the public plans page (its URL is listed with the other public pages) and the POST that records a business owner's choice.
 
@@ -362,7 +370,7 @@ Open only the files a task needs.
 - `config/settings/dev.py` (16) Local development settings: debug on, SQLite, local hosts, and the local-only crowd hero.
 - `config/settings/prod.py` (51) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
 - `config/settings/test.py` (6) Test settings: development settings plus fast password hashing and the test client host.
-- `config/urls.py` (31) Root URL map: the health check and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
+- `config/urls.py` (32) Root URL map: the health check and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
 
 ## data
@@ -377,12 +385,13 @@ Open only the files a task needs.
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
 - `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (129) Better Volunteer — plan
-- `docs/SITEMAP.md` (84) Site map and navigation
+- `docs/SITEMAP.md` (85) Site map and navigation
 - `docs/SPRINT.md` (121) Build sprint: the prompt for a build session
 - `docs/VISION.md` (261) Better Volunteer — vision and product spec (founder's direction of 2026-10-25)
 
 ## scripts
-- `scripts/check.py` (264) Project guards: run every check, report every failure, exit non-zero if any check failed.
+- `scripts/budget.py` (158) Performance budgets measured in headless Chrome over CDP: largest contentful paint, layout shift, page JavaScript and font bytes per script, on an emulated mid-range phone over 4G.
+- `scripts/check.py` (280) Project guards: run every check, report every failure, exit non-zero if any check failed.
 - `scripts/check_i18n.py` (52) Translation guard used by check.py: every feature has a catalogue per language; untranslated strings fail only with --release.
 - `scripts/dev.sh` (7) Local development server: compile translations, apply migrations, then serve on port 8770.
 - `scripts/gcp-bootstrap.sh` (131) One-time Google Cloud setup for Better Volunteer: project, APIs, registry, service accounts, secrets, GitHub OIDC trust, placeholder service and budget alert.
@@ -396,7 +405,9 @@ Open only the files a task needs.
 - `scripts/store-resend-key.sh` (33) Stores the Resend API key you just copied (macOS clipboard) in Google Secret Manager without ever printing it, lets the site read it, then empties the clipboard.
 
 ## static
-- `static/css/base.css` (117) Base styles shared by every page: reset, typography, focus, buttons and helpers (logical properties only).
-- `static/css/components.css` (211) Shared page parts: audience tones, page header band, sections, benefit cards, numbered steps, dark closing band, empty state, cross-links.
+- `static/css/base.css` (195) Base styles shared by every page: reset, typography, focus, buttons, page transitions and motion rules (logical properties only).
+- `static/css/components.css` (248) Shared page parts: audience tones, page header band, sections, cards, numbered steps, closing band, empty state, cross-links (surfaces and tones of design system v2).
+- `static/css/fonts.css` (81) Self-hosted fonts, one file per script so a page downloads only the scripts it shows (unicode-range): Inter, Noto Sans Hebrew, Arabic and Devanagari; licences in static/fonts/LICENSE.txt.
 - `static/css/forms.css` (267) Forms and sign-in pages: fields, buttons that need a border, errors, the narrow page frame, panels and the passkey list (logical properties only).
-- `static/css/tokens.css` (121) Design tokens: colour, type, spacing, radius and shadow for light and dark themes (change brand values here).
+- `static/css/parts.css` (274) Design system parts used across features: chips, stats, thermometer, bento grid and tiles, disclosure, selectable choice, bottom sheet (popover). Shown together at /styleguide/.
+- `static/css/tokens.css` (166) Design tokens v2: OKLCH colour for the light and dark themes (light-dark), type, space, shape, elevation and motion; an sRGB light fallback closes the file (change brand values here).

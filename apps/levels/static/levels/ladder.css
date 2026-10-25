@@ -6,76 +6,97 @@
   text-align: center;
 }
 
-.ladder {
+/* The path: thirty cards, one column on phones and as many as the section is wide beyond (container queries) */
+.path {
   display: grid;
-  gap: var(--s-3);
-  max-inline-size: 46rem;
-  margin: var(--s-5) auto 0;
+  gap: var(--s-4);
+  grid-template-columns: minmax(0, 1fr);
+  margin: var(--s-5) 0 0;
   padding: 0;
   list-style: none;
 }
 
-.ladder-step {
+@container section (min-width: 40rem) {
+  .path {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container section (min-width: 62rem) {
+  .path {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.path-step {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--s-2) var(--s-3);
-  align-items: center;
-  padding: var(--s-3) var(--s-4);
+  gap: var(--s-3);
+  align-content: start;
+  justify-items: start;
+  padding: var(--s-5) var(--s-4) var(--s-4);
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
 }
 
-.ladder-step > .level-badge {
-  grid-column: 1 / -1;
-  justify-self: start;
+.path-step::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 5px;
+  background: var(--level);
 }
 
-.ladder-text {
-  grid-column: 1;
-  grid-row: 2;
+.path-step.is-locked::before {
+  opacity: 0.4;
 }
 
-.ladder-state {
-  grid-column: 2;
-  grid-row: 2;
+.path-step.is-current {
+  border-color: var(--level);
+  box-shadow:
+    0 0 0 3px color-mix(in oklab, var(--level) 38%, transparent),
+    var(--shadow-2);
 }
 
-.ladder-need,
-.ladder-state {
+.path-top {
+  inline-size: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.path-num {
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.path-need {
   margin: 0;
   color: var(--text-muted);
   font-size: var(--fs-0);
 }
 
-.ladder-step.is-current {
-  border-inline-start: 6px solid var(--accent);
+.path-state {
+  --tone: var(--level);
+  font-size: 0.8125rem;
 }
 
-.ladder-step.is-current .ladder-state,
-.ladder-step.is-unlocked .ladder-state {
-  color: var(--text);
-  font-weight: 700;
+.path-step.is-locked .path-state {
+  --tone: var(--border-strong);
+  color: var(--text-muted);
 }
 
-@media (min-width: 600px) {
-  .ladder-step {
-    grid-template-columns: 17rem minmax(0, 1fr) auto;
-  }
-
-  .ladder-step > .level-badge {
-    grid-column: 1;
-  }
-
-  .ladder-text {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .ladder-state {
-    grid-column: 3;
-    grid-row: 1;
-  }
+.path-step.is-current .path-state {
+  background: var(--level);
+  border-color: var(--level);
+  color: var(--level-ink);
 }
 
 .standing,
@@ -96,28 +117,6 @@
 .standing .standing-name {
   color: var(--text);
   font-weight: 700;
-}
-
-.progress {
-  inline-size: 100%;
-  block-size: 14px;
-  overflow: hidden;
-  background: var(--border);
-  border: 0;
-  border-radius: 999px;
-  appearance: none;
-}
-
-.progress::-webkit-progress-bar {
-  background: var(--border);
-}
-
-.progress::-webkit-progress-value {
-  background: var(--level);
-}
-
-.progress::-moz-progress-bar {
-  background: var(--level);
 }
 
 .member-card {

@@ -1,4 +1,4 @@
-/* App shell: top bar, language menu, phone bottom bar and footer (dark brand chrome in both themes). */
+/* App shell: frosted top bar, language button, phone bottom bar and footer (design system v2; the bars keep their place during page transitions). */
 .topbar {
   position: sticky;
   inset-block-start: 0;
@@ -8,8 +8,19 @@
   gap: var(--s-4);
   block-size: var(--topbar-h);
   padding-inline: var(--s-4);
-  background: var(--c-ink);
-  color: var(--c-white);
+  background: var(--glass);
+  color: var(--text);
+  border-block-end: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  view-transition-name: topbar;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .topbar,
+  .bottombar {
+    background: var(--bg);
+  }
 }
 
 .brand {
@@ -26,7 +37,8 @@
   inline-size: 40px;
   block-size: 40px;
   padding: 2px;
-  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   background: var(--c-white);
   object-fit: contain;
 }
@@ -34,25 +46,36 @@
 .brand-name {
   overflow: hidden;
   font-size: var(--fs-2);
-  font-weight: 800;
+  font-weight: 750;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
 .topnav {
   display: none;
-  gap: var(--s-5);
+  gap: var(--s-1);
 }
 
 .topnav a {
-  color: #e6e6e6;
-  font-weight: 700;
+  padding: var(--s-2) var(--s-3);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-weight: var(--fw-strong);
   text-decoration: none;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
 }
 
-.topnav a:hover,
+.topnav a:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
 .topnav a[aria-current="page"] {
-  color: var(--c-teal);
+  background: color-mix(in oklab, var(--accent) 22%, transparent);
+  color: var(--text);
 }
 
 @media (min-width: 768px) {
@@ -61,62 +84,28 @@
   }
 }
 
-.lang {
-  position: relative;
-}
-
-.lang > summary {
+.lang-btn {
   display: flex;
   align-items: center;
   gap: var(--s-2);
   min-block-size: 44px;
   padding-inline: var(--s-3);
-  border: 1px solid #3c3c3c;
-  border-radius: 999px;
-  font-weight: 800;
-  list-style: none;
-  cursor: pointer;
-}
-
-.lang > summary::-webkit-details-marker {
-  display: none;
-}
-
-.lang-list {
-  position: absolute;
-  inset-inline-end: 0;
-  inset-block-start: calc(100% + var(--s-2));
-  min-inline-size: 13rem;
-  max-block-size: 70vh;
-  margin: 0;
-  padding: var(--s-2);
-  overflow-y: auto;
-  list-style: none;
-  background: var(--surface);
-  color: var(--text);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: 0 12px 32px rgb(0 0 0 / 0.25);
-}
-
-.lang-list a {
-  display: block;
-  padding: var(--s-2) var(--s-3);
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
+  background: transparent;
   color: inherit;
-  text-decoration: none;
+  font: inherit;
+  font-weight: var(--fw-strong);
+  cursor: pointer;
+  anchor-name: --lang;
 }
 
-.lang-list a:hover,
-.lang-list a[aria-current] {
-  background: color-mix(in srgb, var(--c-teal) 22%, transparent);
-}
-
-.lang-list a[aria-current] {
-  font-weight: 800;
+.lang-btn:hover {
+  background: var(--surface-2);
 }
 
 .icon {
+  flex: none;
   inline-size: 24px;
   block-size: 24px;
   fill: none;
@@ -136,8 +125,11 @@
   grid-auto-flow: column;
   block-size: calc(var(--bottombar-h) + env(safe-area-inset-bottom));
   padding-block-end: env(safe-area-inset-bottom);
-  background: var(--c-ink);
-  border-block-start: 1px solid #2a2a2a;
+  background: var(--glass);
+  border-block-start: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  view-transition-name: bottombar;
 }
 
 .bottombar a {
@@ -146,15 +138,21 @@
   align-items: center;
   justify-content: center;
   gap: 2px;
-  color: #d9d9d9;
+  border-block-start: 3px solid transparent;
+  color: var(--text-muted);
   font-size: var(--fs-0);
-  font-weight: 700;
+  font-weight: var(--fw-strong);
   text-decoration: none;
+  transition: color var(--dur) var(--ease);
 }
 
-.bottombar a:hover,
+.bottombar a:hover {
+  color: var(--text);
+}
+
 .bottombar a[aria-current="page"] {
-  color: var(--c-teal);
+  border-block-start-color: var(--accent-text);
+  color: var(--accent-text);
 }
 
 .bottombar span {
@@ -173,15 +171,16 @@
 
 .footer {
   padding: var(--s-7) var(--s-4);
-  background: var(--c-ink);
-  color: #cfcfcf;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border-block-start: 1px solid var(--border);
   text-align: center;
 }
 
 .footer-brand {
-  color: var(--c-white);
+  color: var(--text);
   font-size: var(--fs-2);
-  font-weight: 800;
+  font-weight: 750;
 }
 
 .footer-links {
@@ -195,8 +194,8 @@
 }
 
 .footer-links a {
-  color: var(--c-white);
-  font-weight: 700;
+  color: var(--text);
+  font-weight: var(--fw-strong);
 }
 
 .footer-langs {
@@ -210,7 +209,8 @@
 }
 
 .footer-langs a {
-  color: #d6d6d6;
+  color: var(--text-muted);
+  font-family: var(--font-system);
 }
 
 /* Phones: tighter bar. The name shows only if it fits beside Join (or the account menu) and the language
@@ -245,10 +245,9 @@
   .topbar .btn {
     min-block-size: 40px;
     padding-inline: var(--s-4);
-    letter-spacing: 0;
   }
 
-  .lang > summary {
+  .lang-btn {
     padding-inline: var(--s-2);
   }
 }

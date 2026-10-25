@@ -5,38 +5,18 @@ from pathlib import Path
 
 import pytest
 
+from apps.core import colour
 from apps.levels import ladder
 
-ROOT = Path(__file__).resolve().parents[3]
-TOKENS = (ROOT / "static" / "css" / "tokens.css").read_text()
 LEVELS_CSS = (Path(ladder.__file__).parent / "static" / "levels" / "levels.css").read_text()
 FILLS = dict(re.findall(r"^\s*(--level-\d+):\s*(#[0-9a-f]{6});", LEVELS_CSS, re.M))
-INK = re.search(r"--c-ink:\s*(#[0-9a-f]{6});", TOKENS).group(1)
-TEXT_RATIO, EDGE_RATIO = 4.5, 3.0  # WCAG 2.2 AA for text, and for a graphic that carries meaning
-
-
-def luminance(colour):
-    channels = [int(colour[i : i + 2], 16) / 255 for i in (1, 3, 5)]
-    linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
-    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
-
-
-def contrast(first, second):
-    high, low = sorted((luminance(first), luminance(second)), reverse=True)
-    return (high + 0.05) / (low + 0.05)
-
-
-def theme(block):
-    """--bg, --surface and --text of one theme block in tokens.css."""
-    return {
-        name: re.search(rf"{name}:\s*(#[0-9a-f]{{6}});", block).group(1)
-        for name in ("--bg", "--surface", "--text")
-    }
-
-
-LIGHT = theme(TOKENS.split(":root {", 1)[1].split("@media", 1)[0])
-DARK = theme(TOKENS.split(':root[data-theme="dark"] {', 1)[1])
-THEMES = {"light": LIGHT, "dark": DARK}
+INK = colour.theme_colours("light")["--c-ink"]
+TEXT_RATIO, EDGE_RATIO = colour.TEXT_RATIO, colour.EDGE_RATIO
+contrast = colour.contrast
+THEMES = {
+    name: {key: colour.theme_colours(name)[key] for key in ("--bg", "--surface", "--text")}
+    for name in ("light", "dark")
+}
 
 
 def test_all_thirty_fills_are_declared():

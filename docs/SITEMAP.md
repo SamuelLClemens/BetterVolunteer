@@ -58,6 +58,7 @@ does not exist yet.
 | `/o/<org>/manage/team/`, `…/page/` | `orgs:team`, `orgs:edit` | people and roles; edit the public page | C2 |
 | `/invitations/<id>/` | `orgs:invitation` | accept or decline a team invitation (buttons on member home, POST only) | C2 |
 | `/o/<org>/manage/plan/` | `sponsors:plan` | plan, post quota, "Amplified by" | D1 |
+| `/styleguide/` | `core:styleguide` | staff only (404 for everyone else, `noindex`): colours with measured contrast, type for every script, icons, and every shared part in light, dark, left-to-right and right-to-left | B2 |
 
 Plumbing, not linked from navigation: `/accounts/…` holds django-allauth's code entry, logout and passkey pages (`account_logout`, `mfa_list_webauthn`, …); its login and sign-up addresses redirect to `/login/` and `/join/`; the code pages' Cancel posts to `/accounts/code/cancel/` (`account_cancel_code`) and opens `/login/`.
 

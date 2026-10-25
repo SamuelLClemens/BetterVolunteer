@@ -1,0 +1,64 @@
+"""The design tokens are measured, not eyeballed: every oklch() colour is inside sRGB, text and graphic pairs meet WCAG 2.2 AA in both themes, the hex fallback matches the light theme, and no sheet uses an undefined token."""
+
+import re
+from pathlib import Path
+
+import pytest
+
+from apps.core import colour
+
+ROOT = Path(__file__).resolve().parents[3]
+THEMES = ("light", "dark")
+
+
+def show(theme, rows):
+    print(f"\ncontrast, {theme} theme")
+    for first, second, ratio, floor in rows:
+        flag = "ok " if ratio >= floor else "LOW"
+        print(f"  {flag} {ratio:5.2f}  (needs {floor})  {first} on {second}")
+
+
+@pytest.mark.parametrize("theme", THEMES)
+def test_text_and_graphic_pairs_meet_wcag_aa(theme):
+    rows = colour.report(theme)
+    show(theme, rows)
+    assert [row[:2] for row in rows if row[2] < row[3]] == []
+
+
+def test_every_oklch_colour_is_inside_srgb():
+    assert colour.gamut_errors() == []
+
+
+def test_the_hex_fallback_matches_the_light_theme():
+    light, fallback = colour.theme_colours("light"), colour.fallback_colours()
+    assert sorted(set(light) - set(fallback)) == []
+    for name, value in light.items():
+        for index in (1, 3, 5):
+            assert (
+                abs(int(value[index : index + 2], 16) - int(fallback[name][index : index + 2], 16))
+                <= 2
+            )
+
+
+def test_the_theme_can_be_chosen_as_well_as_followed():
+    css = colour.TOKENS_CSS.read_text()
+    assert "color-scheme: light dark;" in css
+    assert ':root[data-theme="dark"]' in css
+    assert ':root[data-theme="light"]' in css
+
+
+def test_no_sheet_uses_a_token_nobody_defines():
+    sheets = [
+        path
+        for path in ROOT.rglob("*.css")
+        if not {".venv", "vendor", ".shots", "node_modules"} & set(path.parts)
+    ]
+    defined = set()
+    for path in sheets:
+        defined |= set(re.findall(r"(--[a-z0-9-]+)\s*:", path.read_text()))
+    missing = {}
+    for path in sheets:
+        for name in re.findall(r"var\((--[a-z0-9-]+)", path.read_text()):
+            if name not in defined:
+                missing.setdefault(name, path.name)
+    assert missing == {}

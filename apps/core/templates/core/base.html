@@ -8,15 +8,22 @@
   <title>{% block title %}{% translate "Better Volunteer" %}{% endblock %}</title>
   <meta name="description" content="{% block description %}{% translate "A network of volunteers, nonprofits and businesses empowering community service" %}{% endblock %}">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#141414">
+  <meta name="theme-color" content="#0e1517" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6fafa" media="(prefers-color-scheme: light)">
   {% for alt in alternates %}<link rel="alternate" hreflang="{{ alt.code }}" href="{{ request.scheme }}://{{ request.get_host }}{{ alt.url }}">
   {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ request.scheme }}://{{ request.get_host }}{{ alternates.0.url }}">
-  <link rel="icon" href="{% static 'core/img/logo-interim.png' %}">
-  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="icon" href="{% static 'core/img/logo-interim-96.png' %}">
+  <link rel="preload" href="{% static 'fonts/inter-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+  {% if LANG == "he" %}<link rel="preload" href="{% static 'fonts/noto-sans-hebrew.woff2' %}" as="font" type="font/woff2" crossorigin>
+  {% elif LANG == "ar" %}<link rel="preload" href="{% static 'fonts/noto-sans-arabic-400.woff2' %}" as="font" type="font/woff2" crossorigin>
+  {% elif LANG == "hi" %}<link rel="preload" href="{% static 'fonts/noto-sans-devanagari-400.woff2' %}" as="font" type="font/woff2" crossorigin>
+  {% endif %}<link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
   <link rel="stylesheet" href="{% static 'css/base.css' %}">
   <link rel="stylesheet" href="{% static 'core/shell.css' %}">
   <link rel="stylesheet" href="{% static 'core/menu.css' %}">
   <link rel="stylesheet" href="{% static 'css/components.css' %}">
+  <link rel="stylesheet" href="{% static 'css/parts.css' %}">
   <link rel="stylesheet" href="{% static 'css/forms.css' %}">
   {% block styles %}{% endblock %}
 </head>
