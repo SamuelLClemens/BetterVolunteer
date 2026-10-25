@@ -334,10 +334,19 @@ Open only the files a task needs.
 - `apps/rewards/urls.py` (8) URLs for the member Rewards page, mounted under each language prefix (path and name: docs/SITEMAP.md).
 - `apps/rewards/views.py` (19) The member's Rewards page: every benefit tier, locked or unlocked for the signed-in person, with plain-link filters.
 
+## apps/sponsors
+- `apps/sponsors/README.md` (14) sponsors: the sponsorship plans and a business's plan choice (D1, no payment yet)
+- `apps/sponsors/__init__.py` (0)
+- `apps/sponsors/admin.py` (28) Admin for sponsors: staff read each business's plan and the audit trail of its changes; nothing is edited here.
+- `apps/sponsors/apps.py` (7) App registration for sponsors: the sponsorship plans page and a business owner's plan choice (slice D1; payments come later).
+- `apps/sponsors/catalog.py` (136) The sponsorship plans, read once from data/plans.json: numbers and kinds only; the words are built and translated in the templates.
+- `apps/sponsors/models.py` (41) A business's chosen sponsorship plan, and an append-only line for every change of it (no payment is taken in this slice).
+- `apps/sponsors/services.py` (109) Sponsorship rules: the plan a business has, who may choose one (the owner of a business that is not rejected or closed), choosing and changing it with an audit line, and what a viewer of the plans page sees.
+
 ## config
 - `config/__init__.py` (0)
 - `config/settings/__init__.py` (0)
-- `config/settings/base.py` (163) Settings shared by every environment; secrets and host names come from environment variables.
+- `config/settings/base.py` (164) Settings shared by every environment; secrets and host names come from environment variables.
 - `config/settings/dev.py` (16) Local development settings: debug on, SQLite, local hosts, and the local-only crowd hero.
 - `config/settings/prod.py` (51) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
 - `config/settings/test.py` (6) Test settings: development settings plus fast password hashing and the test client host.
@@ -347,6 +356,7 @@ Open only the files a task needs.
 ## data
 - `data/README.md` (3) Editable data files
 - `data/levels.json` (36) The 30 fruit levels. Everyone who joins is a Better Volunteer with no fruit; verified hours earn the fruits (8 hours is one volunteering day, so level 1, Apple, starts at 8 h). Fruits run in alphabetical order from Apple to Star fruit. Each level has its number, fruit (an emoji plus its name), colour (a custom property in apps/levels/static/levels/levels.css) and the cumulative verified hours needed. The hours rise unevenly on purpose, from one day to 2080 h, a full-time working year (40 h x 52 weeks); milestones: 40 h a work week, 80 h two weeks, 160 h four weeks, 480 h twelve weeks, 1040 h half a year. The founder set this shape on 2026-10-24; the exact hours are a proposal to confirm.
+- `data/plans.json` (50) The four sponsorship plans of the owner's 2017 mock-up (docs/MOCKUPS.md). Numbers only: the words are built and translated in apps/sponsors/templates. Prices were left empty in the mock-up, so price is null until the founder sets it as {"amount": 100, "currency": "USD", "period": "month"}; money amounts need currency and legal review first (docs/PLAN.md). The mock-up gives gift cards as a range "1-10K" without a unit (a number of cards or an amount): the page shows the range as written. Every plan lists the business as an official sponsor and shows its logo and links in rotation: those two rows are the same for all plans, so they are fixed in the page template, not here.
 - `data/rewards.json` (18) The benefit tiers on the member Rewards page (apps/rewards). Each tier unlocks at a fruit level from data/levels.json and stays unlocked at every higher level; a higher tier replaces the lower discount, it does not add to it. Draft shape from the founder plan: 5% at participating businesses from 8 verified hours (level 1, Apple), a gentle rise to 25% at the top level, and gift cards from the middle levels on. Fields: level (1 to 30), discount (percent), and optional gift_card with kind (business: from one participating business; shared: funded by several businesses together) and size (small, medium or large). Kinds and size bands are words only: the amounts belong to the business plans (D1) and vouchers (D3), and nothing about rewards, tax or vouchers is final until Omer Hanegbi or Omri Siri has answered docs/PLAN.md.
 
 ## docs

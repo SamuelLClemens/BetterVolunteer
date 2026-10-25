@@ -1,0 +1,14 @@
+# sponsors: the sponsorship plans and a business's plan choice (D1, no payment yet)
+
+- The public page `/plans/` (`pages:plans`, listed in `apps/pages/urls.py` beside `pages:levels`) shows the four plans of the owner's 2017 mock-up (`docs/MOCKUPS.md`): Starter, Basic, Pro, Ultimate, each a column on wide screens and a card on phones, with a coloured band, stars, and one row per benefit. `/plans/choose/` (`sponsors:choose`, POST only) records a choice.
+- Data: `data/plans.json` (DRAFT, founder to confirm) holds numbers only; `catalog.py` reads and checks it once (a bad value stops the first request, and the test). The words are built and translated in `templates/sponsors/plans.html`. `price` is null for every plan until the founder sets it (`{"amount", "currency", "period"}`); the page then says "Pricing is agreed when you join". Money, currency and tax wording await legal review (`docs/PLAN.md`).
+- Colours: tokens `--plan-slate|blue|green|orange` (band), `-ink` (text on it) and `-mark` (stars on the page) in `static/css/tokens.css`, light and dark; tests measure 4.5:1 for the name on its band and 3:1 for the mark.
+- Rules live in `services.py`. Only the owner of a business that is pending or approved chooses (`may_choose`); admins and staff read. `choose` keeps one `SponsorshipChoice` per business and adds a `SponsorshipChange` line (who, from, to, when) for every change; choosing the same plan again changes nothing. Both tables are read-only in the admin.
+- `services.plan_for(org)` returns `{"key", "name", "colour", "stars"}` or None (no choice, or a key no longer in the file). It is a dict whose keys also read as attributes (`plan.name`): the business dashboard in `apps/orgs` imports it lazily, so keep the name and the signature.
+- The page for each viewer (`services.viewer`): a visitor sees "Join as a business to choose"; a person with no business, "Register a business to choose"; an owner sees a choose button per plan (and links between their businesses when there are several); a team member reads the page and the current plan. It works without JavaScript; the site has no Open Graph tags yet, so none are added here.
+- Change recipes
+  - A plan's numbers, colour or stars → `data/plans.json`; a new colour also needs a `--plan-<colour>` token set and a `.plan-<colour>` rule in `plans.css`.
+  - Set a price → `price` in `data/plans.json` (after legal review).
+  - Page text → `templates/sponsors/plans.html`, then `uv run python scripts/i18n.py extract sponsors`.
+- Not built yet: payment and invoices, a plan change request flow, the manage page `sponsors:plan` (post quota and "Amplified by", D1 later parts), and the rotating logo placement.
+- Tests: `tests/` (`test_services.py` rules, `test_page.py` page and choose, `test_style.py` contrast, `test_catalog.py` data).
