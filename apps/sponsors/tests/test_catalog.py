@@ -39,6 +39,23 @@ def test_prices_are_empty_until_the_founder_sets_them():
     assert all(plan.price is None for plan in catalog.all_plans())
 
 
+def test_the_launch_notice_is_on_in_the_draft():
+    assert catalog.launch_notice() is True
+
+
+def test_the_launch_notice_must_be_true_or_false(tmp_path, monkeypatch):
+    data = json.loads(catalog.SOURCE.read_text(encoding="utf-8"))
+    data["launch_notice"] = "yes"
+    path = tmp_path / "plans.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    monkeypatch.setattr(catalog, "SOURCE", path)
+    catalog.launch_notice.cache_clear()
+    with pytest.raises(ValueError, match="launch_notice"):
+        catalog.launch_notice()
+    monkeypatch.undo()
+    catalog.launch_notice.cache_clear()
+
+
 def test_get_finds_a_plan_or_none():
     assert catalog.get("pro").name == "Pro"
     assert catalog.get("gold") is None and catalog.get("") is None

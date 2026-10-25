@@ -34,6 +34,11 @@ def test_a_visitor_sees_four_plans_in_order_and_a_way_to_join(client):
     assert "1 star" in html and "2 stars" in html and "3 stars" in html and "4 stars" in html
 
 
+def test_the_page_says_no_business_has_joined_yet(client):
+    html = page(client).content.decode()
+    assert "No business has joined yet, so nothing can be redeemed today." in html
+
+
 def test_each_plan_shows_its_numbers(client):
     html = page(client).content.decode()
     assert "Discounts of <bdi>5%</bdi> to <bdi>20%</bdi>" in html  # Starter only
@@ -162,6 +167,24 @@ def test_the_business_dashboard_shows_the_plan_from_plan_for(client, shop, shop_
     html = client.get(url).content.decode()
     assert "No plan yet" not in html and re.search(r'class="plan-name">\s*Pro\s*<', html)
     assert f'href="{reverse("pages:plans")}"' in html  # the Sponsorship options button
+
+
+@pytest.fixture
+def notice_off(tmp_path, monkeypatch):
+    """The plans file with the launch notice switched off, as the founder will when a business has joined."""
+    data = json.loads(catalog.SOURCE.read_text(encoding="utf-8"))
+    data["launch_notice"] = False
+    path = tmp_path / "plans.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    monkeypatch.setattr(catalog, "SOURCE", path)
+    catalog.launch_notice.cache_clear()
+    yield
+    monkeypatch.undo()
+    catalog.launch_notice.cache_clear()
+
+
+def test_the_notice_goes_when_the_file_switches_it_off(client, notice_off):
+    assert "No business has joined yet" not in page(client).content.decode()
 
 
 @pytest.fixture
