@@ -47,7 +47,7 @@ does not exist yet.
 | `/profile/`, `/u/<handle>/` | `profiles:me`, `profiles:detail` | passport (members only by default) | C10 |
 | `/o/new/?kind=<door>&country=<US\|IL\|other>` | `orgs:new` | register a nonprofit or a business; a nonprofit in the US or Israel may add its EIN or amuta number and confirms the register's name and city before it is registered (the match goes to the admin reviewer, it never approves) | C2, C3 |
 | `/o/<org>/` | `orgs:page` | the organisation's public page | C2 |
-| `/o/<org>/manage/` | `orgs:dashboard` | today, waiting for verification, totals | C2 |
+| `/o/<org>/manage/` | `orgs:dashboard` | three columns like the owner mock-ups: nonprofit hours, pending and overdue, days and calendar; business plan, facts and calendar | C2 |
 | `/o/<org>/manage/days/` | `events:manage` | volunteer days; live check-in board | C4, C7 |
 | `/o/<org>/manage/days/new/`, `…/<id>/`, `…/<id>/cancel/` | `events:new`, `events:edit`, `events:cancel` | post a day; edit it and see who signed up; cancel (POST only) | C4 |
 | `/o/<org>/manage/days/<id>/code/` | `checkin:code` | the venue's rotating check-in QR code, for a screen at the entrance (the live board itself is on `events:manage`) | C7 |

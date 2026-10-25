@@ -1,42 +1,18 @@
-{# Organization dashboard: its approval status, one next step, and cards that fill in as volunteer days, hours and rewards arrive. #}
+{# Organization dashboard, laid out like the owner's Nonprofit and Business mock-ups on the member home's three columns (key figures and actions, profile and cards, calendar); on phones one column in the order profile header, figures and actions, cards, calendar. #}
 {% extends "core/base.html" %}
-{% load i18n static hours %}
+{% load i18n static %}
 {% block title %}{% translate "Dashboard" %} · {{ org.name }} · {{ block.super }}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'home/home.css' %}"><link rel="stylesheet" href="{% static 'home/side.css' %}"><link rel="stylesheet" href="{% static 'orgs/orgs.css' %}"><link rel="stylesheet" href="{% static 'orgs/dash.css' %}">{% endblock %}
+{% block main_class %}home org-dash{% endblock %}
 {% block content %}
-<section class="page-head {% if org.kind == 'nonprofit' %}for-nonprofits{% else %}for-businesses{% endif %}" aria-labelledby="page-title">
-  <p class="eyebrow">{% translate "Dashboard" %}</p>
-  <h1 id="page-title">{{ org.name }}</h1>
-  <p class="lead">{% if org.status == "approved" %}{% translate "Approved. Your page is public." %}{% elif org.status == "pending" %}{% translate "Waiting for approval. We review every new organization; only your team can see your page until then." %}{% elif org.status == "rejected" %}{% translate "Not approved yet. Update your page and contact us to ask for another look." %}{% else %}{% translate "This organization is closed." %}{% endif %}</p>
-  {% if org.status_note %}<p class="lead">{{ org.status_note }}</p>{% endif %}
-  <div class="actions">
-    {% if org.status != "approved" and can_edit %}<a class="btn btn-primary" href="{% url 'orgs:edit' org=org.slug %}">{% translate "Review your page" %}</a>
-    {% else %}<a class="btn btn-primary" href="{% url 'orgs:page' org=org.slug %}">{% translate "View your public page" %}</a>{% endif %}
-  </div>
-</section>
-
-<section class="section" aria-labelledby="today-title">
-  <h2 id="today-title">{% translate "At a glance" %}</h2>
-  <ul class="cards">
-    {% if org.kind == "nonprofit" %}
-    <li class="card"><h3>{% translate "Coming up" %}</h3>
-      {% for event in soon %}<p><a href="{% url 'events:edit' org=org.slug pk=event.pk %}">{{ event.title }}</a> · {% include "events/_when.html" %}</p>
-      {% empty %}<p>{% translate "No volunteer day starts in the next 24 hours. When one is on, its live check-in board opens here." %}</p>{% endfor %}
-      <p><a href="{% url 'events:manage' org=org.slug %}">{% translate "Volunteer days" %}</a></p></li>
-    <li class="card"><h3>{% translate "Waiting for verification" %}</h3>
-      {% if hours.waiting %}<p>{% blocktranslate trimmed count count=hours.waiting %}{{ count }} entry is waiting.{% plural %}{{ count }} entries are waiting.{% endblocktranslate %}{% if hours.overdue %} {% blocktranslate trimmed count count=hours.overdue %}{{ count }} is overdue.{% plural %}{{ count }} are overdue.{% endblocktranslate %}{% endif %}</p>
-      {% else %}<p>{% translate "No hours are waiting. Volunteers' hours appear here for you to confirm." %}</p>{% endif %}
-      <p><a href="{% url 'hours:queue' org=org.slug %}">{% translate "Verify hours" %}</a></p></li>
-    <li class="card"><h3>{% translate "Totals" %}</h3>
-      {% if hours.verified %}<p>{% blocktranslate trimmed count count=hours.volunteers with time=hours.verified|duration %}{{ time }} verified from {{ count }} volunteer.{% plural %}{{ time }} verified from {{ count }} volunteers.{% endblocktranslate %}</p>
-      {% else %}<p>{% translate "Verified hours and volunteers add up here after your first volunteer day." %}</p>{% endif %}</li>
-    {% else %}
-    <li class="card"><h3>{% translate "Rewards" %}</h3><p>{% translate "You have not offered a reward yet. Rewards for volunteers are coming soon." %}</p></li>
-    <li class="card"><h3>{% translate "Redemptions" %}</h3><p>{% translate "When volunteers use your rewards, the count appears here." %}</p></li>
-    {% endif %}
-    <li class="card"><h3>{% translate "Team" %}</h3>
-      <p>{% blocktranslate trimmed count count=people %}{{ count }} person runs this organization.{% plural %}{{ count }} people run this organization.{% endblocktranslate %}</p>
-      <p><a href="{% url 'orgs:team' org=org.slug %}">{% translate "See the team" %}</a></p></li>
-  </ul>
-</section>
+{% include "orgs/_dash_profile.html" %}
+{% if org.kind == "nonprofit" %}
+{% include "orgs/_dash_np_left.html" %}
+{% include "orgs/_dash_np_centre.html" %}
+{% include "orgs/_dash_np_right.html" %}
+{% else %}
+{% include "orgs/_dash_biz_left.html" %}
+{% include "orgs/_dash_biz_centre.html" %}
+{% include "orgs/_dash_biz_right.html" %}
+{% endif %}
 {% endblock %}

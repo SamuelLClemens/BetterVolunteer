@@ -1,0 +1,217 @@
+/* Organization dashboard: the Nonprofit and Business mock-ups on top of the member home layout from home.css and side.css. Adds the profile intro and status, the facts list, the plan frame, the overdue block, the orange and red buttons, the count badge and the category chips. Logical properties only. */
+.org-profile.org-nonprofit {
+  --level: var(--c-purple);
+  --level-ink: var(--c-white);
+}
+
+.org-profile.org-business {
+  --level: var(--c-green);
+  --level-ink: var(--c-white);
+}
+
+.org-intro {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-4) var(--s-4);
+}
+
+.org-intro p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+  overflow-wrap: anywhere;
+}
+
+.org-intro .org-kind {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.org-intro .org-tagline {
+  color: var(--text);
+  font-size: var(--fs-1);
+}
+
+.org-intro .org-status {
+  padding: var(--s-2) var(--s-3);
+  background: color-mix(in srgb, var(--tone, var(--c-sand)) 18%, var(--surface));
+  border-inline-start: 4px solid var(--tone, var(--c-sand));
+  border-radius: var(--radius-sm);
+  color: var(--text);
+}
+
+.org-status.is-approved {
+  --tone: var(--c-green);
+}
+
+.org-status.is-rejected,
+.org-status.is-closed {
+  --tone: var(--c-coral);
+}
+
+.org-registry {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+}
+
+.org-registry .icon {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  fill: none;
+  stroke: var(--c-green);
+  stroke-width: 2;
+}
+
+.org-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+}
+
+/* Buttons in the side columns: the orange and red roles of the mock-ups, and the waiting count */
+.org-dash .home-left .btn,
+.org-dash .home-right > .btn {
+  inline-size: 100%;
+  padding-block: var(--s-2);
+  padding-inline: var(--s-4);
+  text-align: center;
+}
+
+.btn-orange {
+  background: var(--c-orange);
+  color: var(--c-ink);
+}
+
+.btn-red {
+  background: var(--c-red);
+  color: var(--c-white);
+}
+
+.btn-count {
+  min-inline-size: 1.75rem;
+  margin-inline-start: var(--s-2);
+  padding-inline: var(--s-2);
+  background: var(--c-white);
+  border-radius: 999px;
+  color: var(--c-blue);
+  text-align: center;
+}
+
+/* Overdue entries: a red block under the figure */
+.org-dash .org-overdue {
+  --tone: var(--c-red);
+  display: grid;
+  gap: var(--s-2);
+  text-align: center;
+}
+
+.org-overdue h2,
+.org-overdue p {
+  margin: 0;
+}
+
+.org-overdue p {
+  color: var(--text);
+}
+
+/* Business: the framed plan box and the profile facts */
+.org-dash .plan-frame {
+  --tone: var(--c-purple);
+  border: 3px solid var(--c-purple);
+  text-align: center;
+}
+
+.plan-frame p {
+  margin: 0;
+}
+
+.plan-frame .home-label {
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+  font-weight: 700;
+}
+
+.plan-frame .plan-name {
+  color: var(--text);
+  font-size: var(--fs-4);
+  font-weight: 900;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.plan-frame .plan-name.is-none {
+  color: var(--text-muted);
+  font-size: var(--fs-2);
+  font-weight: 700;
+}
+
+.org-facts {
+  gap: 0;
+  margin-block-start: 0;
+}
+
+.org-facts > div {
+  padding-block: var(--s-3);
+  border-block-end: 1px solid var(--border);
+}
+
+.org-facts > div:last-child {
+  padding-block-end: 0;
+  border-block-end: 0;
+}
+
+/* Lists inside cards, notes and the category chips */
+.org-day {
+  display: grid;
+  gap: var(--s-1);
+}
+
+.org-day-title {
+  font-weight: 700;
+}
+
+.org-note {
+  margin: var(--s-3) 0 0;
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+}
+
+.org-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.org-chips li {
+  padding: var(--s-1) var(--s-3);
+  background: color-mix(in srgb, var(--c-purple) 18%, var(--surface));
+  border-radius: 999px;
+  font-size: var(--fs-0);
+  font-weight: 600;
+}
+
+/* A long name wraps downward under the cover band, never up over it */
+.org-profile .home-who {
+  align-items: flex-start;
+}
+
+.org-profile .home-who h1 {
+  margin-block: calc(2.75rem + var(--s-2)) var(--s-2);
+}
+
+.org-profile .home-gear {
+  margin-block: calc(2.75rem + var(--s-1)) 0;
+}
+
+/* Hebrew and Arabic weekday names are longer than the narrow column: keep them from running together */
+.org-dash .minical th {
+  padding-inline: 0;
+  font-size: 0.8em;
+}

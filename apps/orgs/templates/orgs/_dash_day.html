@@ -1,0 +1,5 @@
+{# One volunteer day in a dashboard list: its title (to the editor), when it is on the venue's clock and how many people signed up. Needs event with taken. #}
+{% load i18n %}
+<a class="org-day-title" href="{% url 'events:edit' org=org.slug pk=event.pk %}">{{ event.title }}</a>
+<span class="home-meta">{% include "events/_when.html" %}</span>
+<span class="home-meta">{% if event.capacity %}{% blocktranslate trimmed with count=event.taken capacity=event.capacity %}Signed up: {{ count }} of {{ capacity }}{% endblocktranslate %}{% else %}{% blocktranslate trimmed with count=event.taken %}Signed up: {{ count }}{% endblocktranslate %}{% endif %}</span>

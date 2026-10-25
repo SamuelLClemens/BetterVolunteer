@@ -217,7 +217,8 @@ def test_the_organization_page_lists_open_days_and_the_dashboard_what_is_next(
     client.force_login(owner)
     soon = make_day(org, title="Tonight", starts_at=timezone.now() + timedelta(hours=5))
     html = client.get(f"/en/o/{org.slug}/manage/").content.decode()
-    assert soon.title in html and day.title not in html  # the other day is three days away
+    assert soon.title in html and day.title in html  # the dashboard lists both, soonest first
+    assert html.index(soon.title) < html.index(day.title)
     assert f"/en/o/{org.slug}/manage/days/" in html
 
 

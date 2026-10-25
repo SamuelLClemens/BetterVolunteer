@@ -160,7 +160,7 @@ Open only the files a task needs.
 - `apps/events/tests/test_calendar.py` (295) Calendar page tests: the grid for an empty month and a busy one, a chosen date, the List view, Mine, out-of-range months and week starts.
 - `apps/events/tests/test_ics_geo.py` (57) Calendar file and geofence tests: the .ics download, its escaping and folding, and the distance rules.
 - `apps/events/tests/test_list.py` (128) Opportunities page tests: open without an account, honest empty states, filters, the map markup and its policy, and right-to-left layout.
-- `apps/events/tests/test_manage.py` (229) Organizer page tests: anonymous, other-organization, staff and team access, posting, editing, cancelling and the roster.
+- `apps/events/tests/test_manage.py` (230) Organizer page tests: anonymous, other-organization, staff and team access, posting, editing, cancelling and the roster.
 - `apps/events/tests/test_monthgrid.py` (165) Month grid tests: week starts by language, February and leap years, month boundaries, the months the calendar opens, and each date cell.
 - `apps/events/tests/test_pages.py` (145) Page tests: the opportunities list, a day's page (visitor, member, team), and join and leave.
 - `apps/events/tests/test_search.py` (148) Search tests: words, cause, city, date window and places left (on each venue's own clock), the cap, and bad values.
@@ -246,12 +246,13 @@ Open only the files a task needs.
 - `apps/levels/views.py` (79) Levels pages: the public ladder, the member's own card and the business verify page (a short link without a language prefix).
 
 ## apps/orgs
-- `apps/orgs/README.md` (21) orgs: nonprofits and businesses, their teams and admin approval (C2)
+- `apps/orgs/README.md` (22) orgs: nonprofits and businesses, their teams and admin approval (C2)
 - `apps/orgs/__init__.py` (0)
 - `apps/orgs/access.py` (25) Manage pages: sign in, then membership, then `request.org` so the navigation follows the organization.
 - `apps/orgs/admin.py` (95) Admin for organizations: review new registrations (approve, or reject with a note) and fix teams.
 - `apps/orgs/apps.py` (10) App registration for orgs: nonprofits and businesses, their roles and admin approval (slice C2).
 - `apps/orgs/context.py` (17) Template context: the organizations a signed-in person belongs to, for the account menu.
+- `apps/orgs/dashboard.py` (147) What the organization dashboard draws: the key figures, today's and later volunteer days, recent verified hours, causes, the month calendar and the business plan, read in a bounded number of queries.
 - `apps/orgs/forms.py` (97) Forms: register or edit an organization's page, and invite someone to the team.
 - `apps/orgs/management/__init__.py` (1) Management commands for organizations.
 - `apps/orgs/management/commands/__init__.py` (1) Management commands for organizations: load_registry.
@@ -265,11 +266,21 @@ Open only the files a task needs.
 - `apps/orgs/registry/us.py` (70) United States adapter: the EIN, checked against IRS Publication 78 (public charities eligible for deductible gifts).
 - `apps/orgs/services.py` (235) Organization rules: who may see, edit and run a team, registration, approval, invitations and the hand-over when an owner leaves.
 - `apps/orgs/signals.py` (13) Hand a deleted account's organizations to the rest of the team before the account goes.
+- `apps/orgs/static/orgs/dash.css` (217) Organization dashboard: the Nonprofit and Business mock-ups on top of the member home layout from home.css and side.css. Adds the profile intro and status, the facts list, the plan frame, the overdue block, the orange and red buttons, the count badge and the category chips. Logical properties only.
 - `apps/orgs/static/orgs/orgs.css` (116) Organization pages: status notice, public page body and facts, and the team list (logical properties only).
 - `apps/orgs/static/orgs/registry.js` (22) Registration form: the register-number box follows the chosen country and kind (the page works without this script).
 - `apps/orgs/team.py` (94) The team page (people, roles, invitations) and the invited person's accept or decline.
+- `apps/orgs/templates/orgs/_dash_biz_centre.html` (16) Business centre: the profile facts as in the mock-up (company name, country, sponsorship plan, website and city when given) and one calm card about what arrives later. Industry is left out because organizations have no such field.
+- `apps/orgs/templates/orgs/_dash_biz_left.html` (13) Business left column: the framed box with the sponsorship plan name (or No plan yet), the orange Sponsorship options button once the plans page exists, and links to the business profile for owners and admins and to the team.
+- `apps/orgs/templates/orgs/_dash_biz_right.html` (7) Business right column: the month calendar of the volunteer days the business hosts or sponsors and, for owners and admins, the button to invite staff on the team page. Sponsoring a day arrives with slices D1 to D5.
+- `apps/orgs/templates/orgs/_dash_calendar.html` (15) The small month calendar: today shaded and a dot on each date with a volunteer day; the heading and the dated cells lead to the days page when there is one. The optional hint line sits under the table.
+- `apps/orgs/templates/orgs/_dash_day.html` (5) One volunteer day in a dashboard list: its title (to the editor), when it is on the venue's clock and how many people signed up. Needs event with taken.
+- `apps/orgs/templates/orgs/_dash_np_centre.html` (34) Nonprofit centre: days of today and later with sign-up counts and the live check-in board, recently verified hours, and two calm cards for the team and for posts that arrive later. Every empty state names the next step.
+- `apps/orgs/templates/orgs/_dash_np_left.html` (16) Nonprofit left column: the verified hours as a very large number, the blue Pending logged hours button with the waiting count and, when entries are overdue, a red block with its button.
+- `apps/orgs/templates/orgs/_dash_np_right.html` (12) Nonprofit right column: the month calendar, the orange Add a volunteer day button for the roles that may post days, and the causes of the days as Category chips.
+- `apps/orgs/templates/orgs/_dash_profile.html` (21) Profile header: a cover band in the organization's colour, a round avatar with initials, the name, the settings gear for owners and admins, the tagline, the review status with its note, the registry badge and the link to the public page.
 - `apps/orgs/templates/orgs/_registry_check.html` (23) What the official register says about the number a nonprofit gave: shown for the registrant to confirm. Needs `check`.
-- `apps/orgs/templates/orgs/dashboard.html` (42) Organization dashboard: its approval status, one next step, and cards that fill in as volunteer days, hours and rewards arrive.
+- `apps/orgs/templates/orgs/dashboard.html` (18) Organization dashboard, laid out like the owner's Nonprofit and Business mock-ups on the member home's three columns (key figures and actions, profile and cards, calendar); on phones one column in the order profile header, figures and actions, cards, calendar.
 - `apps/orgs/templates/orgs/edit.html` (25) Edit the organization's public page (owners and admins); other roles see the details read-only.
 - `apps/orgs/templates/orgs/new.html` (29) Register a nonprofit or a business: a short form (nonprofits may add their register number), a confirmation step when the register answers, then it waits for approval; the person becomes its owner.
 - `apps/orgs/templates/orgs/page.html` (45) An organization's public page: name, summary, about, where it is and its website; volunteer days and rewards fill in as their slices arrive.
@@ -278,6 +289,7 @@ Open only the files a task needs.
 - `apps/orgs/tests/conftest.py` (125) Shared fixtures for organization tests: synthetic people at example.com and organizations in each state.
 - `apps/orgs/tests/test_accounts_link.py` (60) Tests for how organizations meet accounts: where people start, deleting an account, and the data export.
 - `apps/orgs/tests/test_admin.py` (58) Admin tests: only staff reach the review list, and approving records who decided and when.
+- `apps/orgs/tests/test_dashboard.py` (180) Dashboard tests: what each kind of organization shows, which controls each role sees, the sponsorship plan hook and the query budget.
 - `apps/orgs/tests/test_manage.py` (86) Manage page tests: anonymous, other-organization and team access to the dashboard and page editor, and the navigation context.
 - `apps/orgs/tests/test_pages.py` (57) Public page tests: an approved organization is visible to everyone, the others only to their own team.
 - `apps/orgs/tests/test_register.py` (66) Registration tests: people without an account join first, a registered organization waits for approval, and the limits hold.
@@ -287,7 +299,7 @@ Open only the files a task needs.
 - `apps/orgs/tests/test_registry_review.py` (212) Review tests: what the admin reviewer sees (match, name difference, conflict), the public badge, and who can see what.
 - `apps/orgs/tests/test_team.py` (190) Team tests: invitations, accepting, roles, removal and leaving, who may do each, and the last owner.
 - `apps/orgs/urls.py` (15) URLs for organizations, mounted under each language prefix (paths and names: docs/SITEMAP.md).
-- `apps/orgs/views.py` (120) Organization pages: register, the public page, the dashboard and the page editor (team pages are in team.py).
+- `apps/orgs/views.py` (122) Organization pages: register, the public page, the dashboard and the page editor (team pages are in team.py).
 
 ## apps/pages
 - `apps/pages/README.md` (13) pages: public pages (landing, nonprofits, businesses; levels, plans, story and team in slice B3)
@@ -364,4 +376,4 @@ Open only the files a task needs.
 - `static/css/base.css` (117) Base styles shared by every page: reset, typography, focus, buttons and helpers (logical properties only).
 - `static/css/components.css` (211) Shared page parts: audience tones, page header band, sections, benefit cards, numbered steps, dark closing band, empty state, cross-links.
 - `static/css/forms.css` (267) Forms and sign-in pages: fields, buttons that need a border, errors, the narrow page frame, panels and the passkey list (logical properties only).
-- `static/css/tokens.css` (81) Design tokens: colour, type, spacing, radius and shadow for light and dark themes (change brand values here).
+- `static/css/tokens.css` (84) Design tokens: colour, type, spacing, radius and shadow for light and dark themes (change brand values here).

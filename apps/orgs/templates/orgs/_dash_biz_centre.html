@@ -1,0 +1,16 @@
+{# Business centre: the profile facts as in the mock-up (company name, country, sponsorship plan, website and city when given) and one calm card about what arrives later. Industry is left out because organizations have no such field. #}
+{% load i18n %}
+<section class="home-centre card home-card" aria-labelledby="facts-title">
+  <h2 id="facts-title">{% translate "About your business" %}</h2>
+  <dl class="facts org-facts">
+    <div><dt>{% translate "Company name" %}</dt><dd>{{ org.name }}</dd></div>
+    <div><dt>{% translate "Country" %}</dt><dd>{{ org.get_country_display }}</dd></div>
+    {% if org.city %}<div><dt>{% translate "City" %}</dt><dd>{{ org.city }}</dd></div>{% endif %}
+    <div><dt>{% translate "Sponsorship plan" %}</dt><dd>{% if dash.plan_name %}{{ dash.plan_name }}{% else %}{% translate "No plan yet" %}{% endif %}</dd></div>
+    {% if org.website %}<div><dt>{% translate "Website" %}</dt><dd><a href="{{ org.website }}" rel="nofollow ugc noopener noreferrer">{{ org.website }}</a></dd></div>{% endif %}
+  </dl>
+</section>
+<section class="home-centre card home-card" aria-labelledby="soon-title">
+  <h2 id="soon-title">{% translate "Sponsoring and rewards" %}</h2>
+  <p>{% translate "Sponsoring a volunteer day and thanking volunteers with gifts arrive in later releases. Your profile and team are ready for them." %}</p>
+</section>

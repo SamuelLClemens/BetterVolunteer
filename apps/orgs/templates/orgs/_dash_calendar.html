@@ -1,0 +1,15 @@
+{# The small month calendar: today shaded and a dot on each date with a volunteer day; the heading and the dated cells lead to the days page when there is one. The optional hint line sits under the table. #}
+{% load i18n %}
+<div class="card home-cal">
+  <h2>{% if dash.calendar.url %}<a href="{{ dash.calendar.url }}">{{ dash.calendar.first|date:"YEAR_MONTH_FORMAT" }}</a>{% else %}{{ dash.calendar.first|date:"YEAR_MONTH_FORMAT" }}{% endif %}</h2>
+  <table class="minical">
+    <caption class="visually-hidden">{{ dash.calendar.first|date:"YEAR_MONTH_FORMAT" }}</caption>
+    <thead><tr>{% for full, short in dash.calendar.headings %}<th scope="col"><span aria-hidden="true">{{ short }}</span><span class="visually-hidden">{{ full }}</span></th>{% endfor %}</tr></thead>
+    <tbody>{% for week in dash.calendar.weeks %}<tr>
+      {% for cell in week %}<td class="minical-cell{% if not cell.in_month %} is-outside{% endif %}{% if cell.is_today %} is-today{% endif %}">
+        {% if cell.url %}<a class="minical-link" href="{{ cell.url }}" aria-label="{{ cell.label }}"{% if cell.is_today %} aria-current="date"{% endif %}><span aria-hidden="true">{{ cell.day.day }}</span><span class="minical-dot" aria-hidden="true"></span></a>{% else %}<span class="minical-link"{% if cell.is_today %} aria-current="date"{% endif %}>{{ cell.day.day }}</span>{% endif %}
+      </td>{% endfor %}
+    </tr>{% endfor %}</tbody>
+  </table>
+  {% if hint %}<p class="org-note">{{ hint }}</p>{% endif %}
+</div>
