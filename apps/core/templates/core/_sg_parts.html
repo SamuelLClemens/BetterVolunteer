@@ -1,0 +1,56 @@
+{# One style-guide panel: every shared part once, in the scheme and direction of `p` (included for each of the four modes). #}
+{% with c=p.copy %}
+<div class="sg-panel sg-{{ p.scheme }}" dir="{{ p.dir }}" lang="{{ p.lang }}">
+  <h3 class="sg-mode">{{ p.label }}</h3>
+  <p class="eyebrow for-volunteers">{{ c.title }}</p>
+  <h4 class="sg-title">{{ c.lead }}</h4>
+
+  <div class="sg-row">
+    <a class="btn btn-primary" href="#sg-parts">{{ c.primary }}</a>
+    <a class="btn btn-outline" href="#sg-parts">{{ c.outline }}</a>
+    <a class="btn btn-ghost" href="#sg-parts">{{ c.ghost }}</a>
+    <a class="btn btn-danger" href="#sg-parts">{{ c.danger }}</a>
+    <a class="btn btn-link" href="#sg-parts">{{ c.link }}</a>
+  </div>
+
+  <div class="sg-row">
+    <span class="chip for-volunteers">{% include "core/_icon.html" with name="heart" %}{{ c.roles.0 }}</span>
+    <span class="chip for-nonprofits">{% include "core/_icon.html" with name="people" %}{{ c.roles.1 }}</span>
+    <span class="chip for-businesses">{% include "core/_icon.html" with name="store" %}{{ c.roles.2 }}</span>
+  </div>
+
+  <div class="sg-row sg-stats">
+    <div class="stat"><span class="stat-figure">{{ c.figure }}</span><span class="stat-label">{{ c.figure_label }}</span></div>
+    <div class="sg-thermos">
+      <progress class="thermo level-3" max="100" value="22" aria-label="{{ c.thermo }}">22%</progress>
+      <progress class="thermo level-14" max="100" value="58" aria-label="{{ c.thermo }}">58%</progress>
+      <progress class="thermo level-26" max="100" value="91" aria-label="{{ c.thermo }}">91%</progress>
+    </div>
+  </div>
+
+  <div class="bento"><div class="bento-grid">
+    <div class="tile tile-wide for-volunteers"><h4>{% include "core/_icon.html" with name="calendar" %} {{ c.tiles.0 }}</h4><p>{{ c.tile_text }}</p></div>
+    <div class="tile for-nonprofits"><h4>{{ c.tiles.1 }}</h4><p>{{ c.tile_text }}</p></div>
+    <div class="tile for-businesses"><h4>{{ c.tiles.2 }}</h4><p>{{ c.tile_text }}</p></div>
+  </div></div>
+
+  <a class="card card-link for-nonprofits" href="#sg-parts"><h4>{{ c.card }}</h4><p>{{ c.card_text }}</p></a>
+
+  <details class="disclosure"><summary>{{ c.summary }}</summary><p>{{ c.details }}</p></details>
+
+  <div class="sg-row">
+    <label class="choice"><input type="radio" name="choice-{{ p.id }}" checked> {{ c.choices.0 }}</label>
+    <label class="choice"><input type="radio" name="choice-{{ p.id }}"> {{ c.choices.1 }}</label>
+  </div>
+
+  <div class="field"><label for="field-{{ p.id }}">{{ c.field }}</label><input id="field-{{ p.id }}" type="email" autocomplete="off"></div>
+
+  <div class="empty">{% include "core/_icon.html" with name="compass" %}<h4>{{ c.empty }}</h4><p>{{ c.empty_text }}</p></div>
+
+  <button class="btn btn-outline" type="button" popovertarget="sheet-{{ p.id }}">{{ c.sheet_open }}</button>
+  <div id="sheet-{{ p.id }}" class="sheet" popover dir="{{ p.dir }}" lang="{{ p.lang }}">
+    <h4>{{ c.sheet_title }}</h4><p>{{ c.sheet_text }}</p>
+    <button class="btn btn-primary" type="button" popovertarget="sheet-{{ p.id }}" popovertargetaction="hide">{{ c.close }}</button>
+  </div>
+</div>
+{% endwith %}

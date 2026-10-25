@@ -2,10 +2,11 @@
 {% extends "core/base.html" %}
 {% load i18n static %}
 {% block title %}{% translate "Better Volunteer" %} · {% translate "Amplify Your Altruism" %}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'pages/home.css' %}">{% endblock %}
+{% block styles %}<link rel="preload" as="image" fetchpriority="high" imagesrcset="{% static 'pages/img/hero-crowd-640.jpg' %} 640w, {% static 'pages/img/hero-crowd-960.jpg' %} 960w, {% static 'pages/img/hero-crowd.jpg' %} 1920w" imagesizes="(max-width: 767px) 80vw, 100vw">
+<link rel="stylesheet" href="{% static 'pages/home.css' %}">{% endblock %}
 {% block content %}
 <section class="hero" aria-labelledby="hero-title">
-  <img class="hero-img" src="{% static 'pages/img/hero-crowd.jpg' %}" srcset="{% static 'pages/img/hero-crowd-960.jpg' %} 960w, {% static 'pages/img/hero-crowd.jpg' %} 1920w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high">
+  <img class="hero-img" src="{% static 'pages/img/hero-crowd.jpg' %}" srcset="{% static 'pages/img/hero-crowd-640.jpg' %} 640w, {% static 'pages/img/hero-crowd-960.jpg' %} 960w, {% static 'pages/img/hero-crowd.jpg' %} 1920w" sizes="(max-width: 767px) 80vw, 100vw" alt="" width="1920" height="1080" fetchpriority="high">
   <div class="hero-inner">
     <h1 id="hero-title" class="hero-title">{% translate "Better Volunteer" %}</h1>
     <p class="hero-tagline">{% translate "Amplify Your Altruism" %}</p>
@@ -36,5 +37,9 @@
 <section id="join" class="band" aria-labelledby="join-title">
   <h2 id="join-title">{% translate "Join the revolution" %}</h2>
   <p>{% translate "Better Volunteer is opening in Israel and the United States. During the pilot, accounts are by invitation." %}</p>
+  <div class="actions">
+    {% url 'accounts:join' as join_url %}{% if join_url %}<a class="btn btn-primary" href="{{ join_url }}">{% translate "Join" %}</a>{% endif %}
+    {% url 'accounts:login' as login_url %}{% if login_url %}<a class="btn btn-ghost" href="{{ login_url }}">{% translate "Log in" %}</a>{% endif %}
+  </div>
 </section>
 {% endblock %}

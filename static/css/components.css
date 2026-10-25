@@ -1,24 +1,31 @@
-/* Shared page parts: audience tones, page header band, sections, benefit cards, numbered steps, dark closing band, empty state, cross-links. */
+/* Shared page parts: audience tones, page header band, sections, cards, numbered steps, closing band, empty state, cross-links (surfaces and tones of design system v2). */
 .for-volunteers {
-  --tone: var(--c-teal);
-  --on-tone: #0b0b0b;
+  --tone: var(--role-volunteer);
+  --on-tone: var(--on-role-volunteer);
 }
 
 .for-nonprofits {
-  --tone: var(--c-pink);
-  --on-tone: var(--c-white);
+  --tone: var(--role-nonprofit);
+  --on-tone: var(--on-role-nonprofit);
 }
 
 .for-businesses {
-  --tone: var(--c-blue);
-  --on-tone: var(--c-white);
+  --tone: var(--role-business);
+  --on-tone: var(--on-role-business);
 }
 
 .page-head {
   padding: var(--s-7) var(--s-4) var(--s-6);
-  background: var(--c-ink);
-  color: var(--c-white);
-  border-block-end: 6px solid var(--tone, var(--c-teal));
+  background:
+    radial-gradient(
+      46rem 18rem at 85% -35%,
+      color-mix(in oklab, var(--tone, var(--c-teal)) 45%, transparent),
+      transparent 70%
+    ),
+    var(--c-ink);
+  color-scheme: dark;
+  color: var(--text);
+  border-block-end: 1px solid color-mix(in oklab, var(--tone, var(--c-teal)) 45%, transparent);
 }
 
 .page-head > * {
@@ -34,16 +41,16 @@
 
 .eyebrow {
   margin-block: 0 var(--s-2);
-  color: color-mix(in srgb, var(--tone, var(--c-teal)) 60%, var(--c-white));
+  color: color-mix(in oklab, var(--tone, var(--c-teal)) 60%, var(--c-white));
   font-size: var(--fs-0);
-  font-weight: 800;
+  font-weight: 750;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .lead {
   margin-block: var(--s-4) 0;
-  color: #e6e6e6;
+  color: var(--text-muted);
   font-size: var(--fs-2);
   line-height: 1.45;
 }
@@ -56,6 +63,7 @@
 }
 
 .section {
+  container: section / inline-size;
   max-inline-size: var(--max-w);
   margin-inline: auto;
   padding: var(--s-7) var(--s-4);
@@ -80,6 +88,13 @@
   list-style: none;
 }
 
+@container section (min-width: 52rem) {
+  .cards,
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (min-width: 900px) {
   .cards,
   .steps {
@@ -93,11 +108,29 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
 }
 
 .card {
-  border-block-start: 4px solid var(--tone, var(--c-teal));
-  box-shadow: var(--shadow);
+  background:
+    linear-gradient(180deg, color-mix(in oklab, var(--tone, var(--c-teal)) 11%, var(--surface)), var(--surface) 5rem),
+    var(--surface);
+}
+
+a.card,
+.card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+a.card:hover,
+.card-link:hover {
+  box-shadow: var(--shadow-2);
+  transform: translateY(-2px);
 }
 
 .card h3,
@@ -128,15 +161,18 @@
   block-size: 2.5rem;
   margin-block-end: var(--s-3);
   border-radius: 50%;
-  background: var(--tone, var(--c-teal));
+  background: var(--tone, var(--accent));
   color: var(--on-tone, var(--on-accent));
-  font-weight: 900;
+  font-weight: 800;
 }
 
 .band {
   padding: var(--s-8) var(--s-4);
-  background: var(--c-ink);
-  color: #f2f2f2;
+  background:
+    radial-gradient(40rem 16rem at 50% 120%, color-mix(in oklab, var(--c-teal) 28%, transparent), transparent 70%),
+    var(--c-ink);
+  color-scheme: dark;
+  color: var(--text);
   text-align: center;
 }
 
@@ -157,7 +193,7 @@
   gap: var(--s-3);
   padding: var(--s-6) var(--s-5);
   background: var(--surface);
-  border: 2px dashed var(--border);
+  border: 2px dashed var(--border-strong);
   border-radius: var(--radius);
   text-align: center;
 }
@@ -204,8 +240,9 @@
   color: var(--link);
   font-weight: 700;
   text-decoration: none;
+  transition: border-color var(--dur) var(--ease);
 }
 
 .cross a:hover {
-  border-color: var(--c-teal);
+  border-color: var(--accent-text);
 }

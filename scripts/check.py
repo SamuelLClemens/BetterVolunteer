@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MAX_LINES = 300
 LIMITS = {"CLAUDE.md": 100, "docs/HANDOFF.md": 40}
 README_MAX = 30
+FONT_BUDGET = 120_000  # bytes of font files per script
 SOURCE_EXT = (".py", ".html", ".js", ".css")
 EXEMPT = ("/migrations/", "static/vendor/", "/vendor/")
 BLOCKED_EXT = (
@@ -207,6 +208,20 @@ def check_blocked(files):
     return errors
 
 
+def check_fonts(files):
+    """Each script's self-hosted font files stay under 120 KB together (slice B2 budget)."""
+    sizes = {}
+    for rel in files:
+        if rel.startswith("static/fonts/") and rel.endswith(".woff2"):
+            script = re.sub(r"(-\d{3})?\.woff2$", "", os.path.basename(rel))
+            sizes[script] = sizes.get(script, 0) + (ROOT / rel).stat().st_size
+    return [
+        "static/fonts: %s is %d bytes; keep each script under %d" % (script, size, FONT_BUDGET)
+        for script, size in sorted(sizes.items())
+        if size > FONT_BUDGET
+    ]
+
+
 def check_readmes(files):
     present = set(files)
     features = sorted(
@@ -250,6 +265,7 @@ def main():
         ("rtl-css", check_css),
         ("secrets", check_secrets),
         ("blocked-files", check_blocked),
+        ("fonts", check_fonts),
         ("readmes", check_readmes),
         ("map", lambda fs: check_map(fs, project_map)),
     )

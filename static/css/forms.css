@@ -79,7 +79,7 @@ main.auth h2 {
   inline-size: 100%;
   min-block-size: 48px;
   padding: var(--s-2) var(--s-3);
-  border: 2px solid var(--border);
+  border: 2px solid var(--border-strong);
   border-radius: var(--radius-sm);
   background: var(--bg);
   color: var(--text);
@@ -89,7 +89,7 @@ main.auth h2 {
 .field input:focus-visible,
 .field select:focus-visible,
 .field textarea:focus-visible {
-  border-color: var(--c-teal);
+  border-color: var(--focus);
 }
 
 .field-check {
@@ -102,7 +102,7 @@ main.auth h2 {
   inline-size: 1.5rem;
   block-size: 1.5rem;
   margin: 0;
-  accent-color: var(--c-teal-deep);
+  accent-color: var(--accent-text);
 }
 
 .field-check label {
@@ -263,5 +263,5 @@ fieldset.field input {
   inline-size: 1.5rem;
   block-size: 1.5rem;
   margin: 0;
-  accent-color: var(--c-teal-deep);
+  accent-color: var(--accent-text);
 }

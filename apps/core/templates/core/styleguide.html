@@ -1,0 +1,64 @@
+{# Style guide (staff only): colours with measured contrast, type for every script, icons, and every shared part in light, dark, left-to-right and right-to-left. #}
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Style guide · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'core/styleguide.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head" lang="en" dir="ltr">
+  <p class="eyebrow">Design system v2</p>
+  <h1>Style guide</h1>
+  <p class="lead">Colour, type, icons and every shared part, in the four modes the site must work in. Staff only; not indexed.</p>
+</section>
+
+<section class="section" aria-labelledby="sg-colour" lang="en" dir="ltr">
+  <h2 id="sg-colour">Colour</h2>
+  {% for group, items in swatches %}<h3 class="sg-h">{{ group }}</h3>
+  <ul class="sg-swatches">
+    {% for name, light, dark in items %}<li><span class="sg-sw" data-sw="{{ name }}"></span><code>{{ name }}</code><small>{{ light }} · {{ dark }}</small></li>
+    {% endfor %}
+  </ul>{% endfor %}
+  <h3 class="sg-h">Contrast, measured (WCAG 2.2 AA)</h3>
+  <div class="sg-tables">
+    {% for theme, rows in tables %}<table class="sg-table">
+      <caption>{{ theme|title }} theme</caption>
+      <thead><tr><th scope="col">Pair</th><th scope="col">Ratio</th><th scope="col">Needs</th></tr></thead>
+      <tbody>{% for first, second, ratio, floor, ok in rows %}<tr class="{% if ok %}is-ok{% else %}is-low{% endif %}"><td><code>{{ first }}</code> on <code>{{ second }}</code></td><td>{{ ratio }}:1</td><td>{{ floor }}:1 {% if ok %}pass{% else %}FAIL{% endif %}</td></tr>
+      {% endfor %}</tbody>
+    </table>{% endfor %}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="sg-type" lang="en" dir="ltr">
+  <h2 id="sg-type">Type</h2>
+  <p class="sg-note">Inter for Latin and Cyrillic, Noto Sans for Hebrew, Arabic and Devanagari, self-hosted; Chinese uses the system font.</p>
+  <ul class="sg-scripts">
+    {% for script, lang, line in scripts %}<li><small>{{ script }}</small><span lang="{{ lang }}">{{ line }}</span></li>
+    {% endfor %}
+  </ul>
+  <div class="sg-scale">
+    <p class="sg-fs0">fs-0 · Small print and labels</p>
+    <p class="sg-fs1">fs-1 · Body text, one rem</p>
+    <p class="sg-fs2">fs-2 · Lead and card titles</p>
+    <p class="sg-fs3">fs-3 · Section intro</p>
+    <p class="sg-fs4">fs-4 · Page title</p>
+    <p class="sg-fsfig">128</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="sg-icons" lang="en" dir="ltr">
+  <h2 id="sg-icons">Icons</h2>
+  <p class="sg-note">Lucide, ISC licence, one self-hosted sprite. Name is the argument of <code>core/_icon.html</code>.</p>
+  <ul class="sg-icons">
+    {% for name in icons %}<li>{% include "core/_icon.html" with name=name %}<small>{{ name }}</small></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="section" aria-labelledby="sg-parts" lang="en" dir="ltr">
+  <h2 id="sg-parts">Parts in four modes</h2>
+  <p class="sg-note">The page theme follows your system; each panel forces its own scheme and direction.</p>
+  <div class="sg-panels">
+    {% for p in panels %}{% include "core/_sg_parts.html" %}{% endfor %}
+  </div>
+</section>
+{% endblock %}

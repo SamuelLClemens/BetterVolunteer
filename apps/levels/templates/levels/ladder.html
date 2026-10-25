@@ -1,4 +1,4 @@
-{# The ladder: all 30 fruit levels (unlocked in colour, locked with a lock in the level's colour); a member also sees their level (a Better Volunteer with no fruit until the first level's hours) and the way to the next, a visitor a prompt to join. #}
+{# The path: all 30 fruit levels (unlocked in colour, locked with a lock in the level's colour); a member also sees their level (a Better Volunteer with no fruit until the first level's hours) and the way to the next, a visitor a prompt to join. #}
 {% extends "core/base.html" %}
 {% load i18n static hours %}
 {% block title %}{% translate "Levels" %} · {{ block.super }}{% endblock %}
@@ -30,13 +30,12 @@
 <section class="section" aria-labelledby="ladder-title">
   <h2 id="ladder-title">{% translate "The ladder" %}</h2>
   {% with first=steps.0.level %}{% if not standing or not standing.level.number %}<p class="ladder-note">{% blocktranslate trimmed with time=first.minutes|duration fruit=first.fruit_name %}Everyone who joins is a Better Volunteer. Your first {{ time }} of verified hours unlock level 1, {{ fruit }}. Every level shows its lock until you reach it.{% endblocktranslate %}</p>{% endif %}{% endwith %}
-  <ol class="ladder">
-    {% for step in steps %}<li class="ladder-step is-{{ step.state }}"{% if step.state == "current" %} aria-current="true"{% endif %}>
+  <ol class="path">
+    {% for step in steps %}<li class="path-step level-{{ step.level.number }} is-{{ step.state }} reveal"{% if step.state == "current" %} aria-current="true"{% endif %}>
+      <div class="path-top"><span class="path-num" aria-hidden="true">{{ forloop.counter }} / {{ steps|length }}</span>
+        <p class="path-state chip">{% if step.state == "current" %}{% include "core/_icon.html" with name="map-pin" %}{% translate "Your level" %}{% elif step.state == "unlocked" %}{% include "core/_icon.html" with name="check" %}{% translate "Unlocked" %}{% else %}{% translate "Locked" %}{% endif %}</p></div>
       {% include "levels/_badge.html" with level=step.level locked=step.locked %}
-      <div class="ladder-text">
-        <p class="ladder-need">{% blocktranslate trimmed with time=step.level.minutes|duration %}From {{ time }} verified{% endblocktranslate %}</p>
-      </div>
-      <p class="ladder-state">{% if step.state == "current" %}{% translate "Your level" %}{% elif step.state == "unlocked" %}{% translate "Unlocked" %}{% else %}{% translate "Locked" %}{% endif %}</p>
+      <p class="path-need">{% blocktranslate trimmed with time=step.level.minutes|duration %}From {{ time }} verified{% endblocktranslate %}</p>
     </li>{% endfor %}
   </ol>
 </section>
