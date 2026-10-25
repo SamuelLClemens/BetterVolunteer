@@ -376,9 +376,10 @@ Open only the files a task needs.
 - `docs/HANDOFF.md` (40) Handoff — 2026-10-19
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
 - `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
-- `docs/PLAN.md` (125) Better Volunteer — plan
+- `docs/PLAN.md` (129) Better Volunteer — plan
 - `docs/SITEMAP.md` (84) Site map and navigation
-- `docs/SPRINT.md` (72) Build sprint: the prompt for a build session
+- `docs/SPRINT.md` (121) Build sprint: the prompt for a build session
+- `docs/VISION.md` (261) Better Volunteer — vision and product spec (founder's direction of 2026-10-25)
 
 ## scripts
 - `scripts/check.py` (264) Project guards: run every check, report every failure, exit non-zero if any check failed.
