@@ -4,6 +4,7 @@ from django.urls import path
 from django.views.generic import TemplateView
 
 from apps.levels import views as levels
+from apps.sponsors import views as sponsors
 
 from . import views
 
@@ -21,4 +22,5 @@ urlpatterns = [
         name="businesses",
     ),
     path("levels/", levels.ladder, name="levels"),  # the ladder is built in apps/levels (slice C9)
+    path("plans/", sponsors.plans, name="plans"),  # the plans are built in apps/sponsors (slice D1)
 ]

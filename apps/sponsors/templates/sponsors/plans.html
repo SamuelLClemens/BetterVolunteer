@@ -1,0 +1,23 @@
+{# The sponsorship plans page: a short note for the viewer (visitor, no business, owner or team member), then the four plans as columns on wide screens and stacked cards on phones. No payment is taken here. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Sponsorship plans" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Four ways for a business to sponsor Better Volunteer, from Starter to Ultimate: member discounts, gift cards and visibility." %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'sponsors/plans.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-businesses" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Sponsorship plans" %}</p>
+  <h1 id="page-title">{% translate "Sponsor the people who make your community better" %}</h1>
+  <p class="lead">{% translate "Every plan puts your business in front of volunteers and funds rewards for the people who give their time. Start small and grow into the next plan." %}</p>
+</section>
+
+<section class="section" aria-labelledby="plans-title">
+  <h2 id="plans-title" class="visually-hidden">{% translate "Compare the plans" %}</h2>
+  {% include "sponsors/_viewer.html" %}
+  <ul class="plans{% if not viewer.may_choose %} is-readonly{% endif %}">
+    {% for plan in plans %}<li class="plan plan-{{ plan.colour }}{% if viewer.current.key == plan.key %} is-current{% endif %}" id="plan-{{ plan.key }}">{% include "sponsors/_plan.html" %}</li>
+    {% endfor %}
+  </ul>
+  <p class="plans-foot">{% translate "These plans are a draft and may change before the first sponsors join." %}</p>
+</section>
+{% endblock %}
