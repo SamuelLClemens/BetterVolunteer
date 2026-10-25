@@ -70,7 +70,7 @@ def lookup(request):
 @require_safe
 @never_cache
 def verify(request, token):
-    """Valid or expired, and for a valid card only the first name and the level: never an email address."""
+    """Valid or expired, and for a valid card only the level: never a name or an email address."""
     result = services.check(token)
     response = render(
         request, "levels/verify.html", {"check": result}, status=STATUS_CODES[result.status]

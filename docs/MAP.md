@@ -228,20 +228,20 @@ Open only the files a task needs.
 - `apps/levels/apps.py` (7) App registration for levels: the 30-level ladder, the member card and the business verify page (slice C9).
 - `apps/levels/ladder.py` (62) The 30 fruit levels, read once from data/levels.json; fruits are translated when shown. Everyone who joins is a Better Volunteer (START, no fruit) until the first level's hours.
 - `apps/levels/models.py` (17) A member's card number: random, never the database id. The level itself is computed from verified hours, not stored.
-- `apps/levels/services.py` (169) Level rules: the level and progress come from verified hours (read only), the card gets a random number, and a short-lived signed token lets a business check it.
-- `apps/levels/static/levels/ladder.css` (245) Levels pages: the ladder, the member's standing and progress bar, the member card and the business verify page (logical properties only).
+- `apps/levels/services.py` (161) Level rules: the level and progress come from verified hours (read only), the card gets a random number, and a short-lived signed token lets a business check it.
+- `apps/levels/static/levels/ladder.css` (237) Levels pages: the ladder, the member's standing and progress bar, the member card and the business verify page (logical properties only).
 - `apps/levels/static/levels/levels.css` (195) Level badge and ladder: one colour per level (--level-1 to --level-30), the filled and locked badge, the ladder and the progress bar (logical properties only).
 - `apps/levels/templates/levels/_badge.html` (2) Level badge. Include with `level` (a levels.ladder.Level) and `locked` (true when the level is not reached yet: a lock in the level's colour on an outline). The fruit has its name in text and in the label, never the emoji alone. Pages load levels/levels.css.
 - `apps/levels/templates/levels/card.html` (37) The member card: name, level badge, a random card number and a QR code, link and code a business can check for the next few minutes.
 - `apps/levels/templates/levels/ladder.html` (43) The ladder: all 30 fruit levels (unlocked in colour, locked with a lock in the level's colour); a member also sees their level (a Better Volunteer with no fruit until the first level's hours) and the way to the next, a visitor a prompt to join.
-- `apps/levels/templates/levels/verify.html` (38) The business verify page: a valid card shows only the first name, the level and when the check ends; an expired or invalid one shows nothing about the person. Without a token it asks for the code.
+- `apps/levels/templates/levels/verify.html` (37) The business verify page: a valid card shows only the level and when the check ends, never a name; an expired or invalid one shows nothing about the person. Without a token it asks for the code.
 - `apps/levels/templatetags/__init__.py` (0)
 - `apps/levels/tests/__init__.py` (0)
 - `apps/levels/tests/conftest.py` (44) Shared fixtures for levels tests: synthetic people at example.com and verified hours written straight to the table (hours rules are tested in apps/hours).
 - `apps/levels/tests/test_ladder.py` (83) The ladder data: 30 fruit levels in order, alphabetical from Apple to Star fruit, uneven hours that only rise from one day to a full-time year, a colour for each, and the level reached for any number of minutes.
-- `apps/levels/tests/test_pages.py` (220) Levels pages: the public ladder, the member card (own card only) and the business verify page that shows a first name and a level, never an email, and rejects expired or tampered tokens.
+- `apps/levels/tests/test_pages.py` (221) Levels pages: the public ladder, the member card (own card only) and the business verify page that shows a level, never a name or an email, and rejects expired or tampered tokens.
 - `apps/levels/tests/test_palette.py` (63) The level colours are measured, not eyeballed: the badge ink reads at 4.5:1 on every fill, and each fill and the page text stand out in both themes.
-- `apps/levels/tests/test_services.py` (172) Level rules: the level comes from verified hours only and rises with them, the card number is random, and a card token is valid, expired or rejected.
+- `apps/levels/tests/test_services.py` (165) Level rules: the level comes from verified hours only and rises with them, the card number is random, and a card token is valid, expired or rejected.
 - `apps/levels/urls.py` (10) URLs for the member card, mounted under each language prefix (paths and names: docs/SITEMAP.md); the ladder is `pages:levels` and the verify short links are in config/urls.py.
 - `apps/levels/views.py` (79) Levels pages: the public ladder, the member's own card and the business verify page (a short link without a language prefix).
 
@@ -339,21 +339,21 @@ Open only the files a task needs.
 - `apps/sponsors/__init__.py` (0)
 - `apps/sponsors/admin.py` (28) Admin for sponsors: staff read each business's plan and the audit trail of its changes; nothing is edited here.
 - `apps/sponsors/apps.py` (7) App registration for sponsors: the sponsorship plans page and a business owner's plan choice (slice D1; payments come later).
-- `apps/sponsors/catalog.py` (158) The sponsorship plans, read once from data/plans.json: numbers and kinds only; the words are built and translated in the templates.
+- `apps/sponsors/catalog.py` (167) The sponsorship plans, read once from data/plans.json: numbers and kinds only; the words are built and translated in the templates.
 - `apps/sponsors/models.py` (41) A business's chosen sponsorship plan, and an append-only line for every change of it (no payment is taken in this slice).
 - `apps/sponsors/services.py` (109) Sponsorship rules: the plan a business has, who may choose one (the owner of a business that is not rejected or closed), choosing and changing it with an audit line, and what a viewer of the plans page sees.
-- `apps/sponsors/static/sponsors/plans.css` (231) Sponsorship plans page: the note for the viewer and the four plans (coloured band, ringed stars, benefit rows, choose button); stacked cards on phones, two columns, then four columns whose rows line up (subgrid); logical properties only, colours from the --plan-* tokens.
+- `apps/sponsors/static/sponsors/plans.css` (238) Sponsorship plans page: the note for the viewer and the four plans (coloured band, ringed stars, benefit rows, choose button); stacked cards on phones, two columns, then four columns whose rows line up (subgrid); logical properties only, colours from the --plan-* tokens.
 - `apps/sponsors/templates/sponsors/_plan.html` (30) One plan (`plan`, `viewer`): coloured band with the name, the stars (drawn, with a text for screen readers), one row per benefit under Investment and Benefits, and the choose button for an owner. Twelve rows (eleven without the button) line up across the columns on wide screens.
 - `apps/sponsors/templates/sponsors/_viewer.html` (22) The note above the plans, by who is looking (`viewer`): a visitor and a person with no business are pointed to joining or registering a business, an owner sees which business and plan the buttons change, a team member reads that only the owner chooses.
-- `apps/sponsors/templates/sponsors/plans.html` (23) The sponsorship plans page: a short note for the viewer (visitor, no business, owner or team member), then the four plans as columns on wide screens and stacked cards on phones. No payment is taken here.
+- `apps/sponsors/templates/sponsors/plans.html` (24) The sponsorship plans page: a short note for the viewer (visitor, no business, owner or team member), a line while no business has joined yet, then the four plans as columns on wide screens and stacked cards on phones. No payment is taken here.
 - `apps/sponsors/tests/__init__.py` (0)
 - `apps/sponsors/tests/conftest.py` (49) Shared fixtures for sponsors tests: synthetic people at example.com, a business with an owner, an admin and a staff member, and a nonprofit and another business to prove the rules against.
-- `apps/sponsors/tests/test_catalog.py` (103) data/plans.json is the founder's draft: marked DRAFT, the mock-up's four plans in order with prices empty, and bad edits are refused with a clear message.
-- `apps/sponsors/tests/test_page.py` (184) The plans page for each viewer, the choose POST, the business dashboard reading plan_for, Hebrew mirroring, and a page with no inline styles or scripts.
+- `apps/sponsors/tests/test_catalog.py` (120) data/plans.json is the founder's draft: marked DRAFT, the mock-up's four plans in order with prices empty, and bad edits are refused with a clear message.
+- `apps/sponsors/tests/test_page.py` (207) The plans page for each viewer, the choose POST, the business dashboard reading plan_for, Hebrew mirroring, and a page with no inline styles or scripts.
 - `apps/sponsors/tests/test_services.py` (146) Sponsorship rules: plan_for, who may choose (anonymous, nonprofit owner, business owner, another business's owner, staff, admin), a plan that does not exist, changing plans with an audit line, and the viewer kinds.
 - `apps/sponsors/tests/test_style.py` (66) The plan colours are measured, not eyeballed: the name on its band reads at 4.5:1 and the stars stand out from the page at 3:1, in the light and the dark theme; the sheet takes colours only from tokens.
 - `apps/sponsors/urls.py` (8) URLs for sponsors, mounted under each language prefix. The plans page itself sits in apps/pages/urls.py (`pages:plans`, docs/SITEMAP.md).
-- `apps/sponsors/views.py` (45) Sponsors pages: the public plans page (its URL is listed with the other public pages) and the POST that records a business owner's choice.
+- `apps/sponsors/views.py` (50) Sponsors pages: the public plans page (its URL is listed with the other public pages) and the POST that records a business owner's choice.
 
 ## config
 - `config/__init__.py` (0)
@@ -368,7 +368,7 @@ Open only the files a task needs.
 ## data
 - `data/README.md` (3) Editable data files
 - `data/levels.json` (36) The 30 fruit levels. Everyone who joins is a Better Volunteer with no fruit; verified hours earn the fruits (8 hours is one volunteering day, so level 1, Apple, starts at 8 h). Fruits run in alphabetical order from Apple to Star fruit. Each level has its number, fruit (an emoji plus its name), colour (a custom property in apps/levels/static/levels/levels.css) and the cumulative verified hours needed. The hours rise unevenly on purpose, from one day to 2080 h, a full-time working year (40 h x 52 weeks); milestones: 40 h a work week, 80 h two weeks, 160 h four weeks, 480 h twelve weeks, 1040 h half a year. The founder set this shape on 2026-10-24; the exact hours are a proposal to confirm.
-- `data/plans.json` (50) The four sponsorship plans of the owner's 2017 mock-up (docs/MOCKUPS.md). Numbers only: the words are built and translated in apps/sponsors/templates. Prices were left empty in the mock-up, so price is null until the founder sets it as {"amount": 100, "currency": "USD", "period": "month"}; money amounts need currency and legal review first (docs/PLAN.md). The mock-up gives gift cards as a range "1-10K"; the owner confirmed on 2026-10-25 that it counts gift cards (a number of cards), not an amount, so the page shows it as a count with no currency. Every plan lists the business as an official sponsor and shows its logo and links in rotation: those two rows are the same for all plans, so they are fixed in the page template, not here.
+- `data/plans.json` (51) The four sponsorship plans of the owner's 2017 mock-up (docs/MOCKUPS.md). Numbers only: the words are built and translated in apps/sponsors/templates. Prices were left empty in the mock-up, so price is null until the founder sets it as {"amount": 100, "currency": "USD", "period": "month"}; money amounts need currency and legal review first (docs/PLAN.md). The mock-up gives gift cards as a range "1-10K"; the owner confirmed on 2026-10-25 that it counts gift cards (a number of cards), not an amount, so the page shows it as a count with no currency. Every plan lists the business as an official sponsor and shows its logo and links in rotation: those two rows are the same for all plans, so they are fixed in the page template, not here. launch_notice shows the line saying no business has joined yet and nothing can be redeemed: set it to false when the first business has joined and rewards can be redeemed.
 - `data/rewards.json` (18) The benefit tiers on the member Rewards page (apps/rewards). Each tier unlocks at a fruit level from data/levels.json and stays unlocked at every higher level; a higher tier replaces the lower discount, it does not add to it. Draft shape from the founder plan: 5% at participating businesses from 8 verified hours (level 1, Apple), a gentle rise to 25% at the top level, and gift cards from the middle levels on. Fields: level (1 to 30), discount (percent), and optional gift_card with kind (business: from one participating business; shared: funded by several businesses together) and size (small, medium or large). Kinds and size bands are words only: the amounts belong to the business plans (D1) and vouchers (D3), and nothing about rewards, tax or vouchers is final until Omer Hanegbi or Omri Siri has answered docs/PLAN.md.
 
 ## docs
@@ -376,7 +376,7 @@ Open only the files a task needs.
 - `docs/HANDOFF.md` (40) Handoff — 2026-10-19
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
 - `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
-- `docs/PLAN.md` (114) Better Volunteer — plan
+- `docs/PLAN.md` (125) Better Volunteer — plan
 - `docs/SITEMAP.md` (84) Site map and navigation
 - `docs/SPRINT.md` (72) Build sprint: the prompt for a build session
 

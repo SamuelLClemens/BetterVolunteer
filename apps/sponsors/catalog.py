@@ -144,6 +144,15 @@ def _plan(item):
 
 
 @cache
+def launch_notice():
+    """True while the page should say that no business has joined yet and nothing can be redeemed (a switch in the file)."""
+    value = json.loads(SOURCE.read_text(encoding="utf-8"))["launch_notice"]
+    if not isinstance(value, bool):
+        raise ValueError("data/plans.json: launch_notice must be true or false")
+    return value
+
+
+@cache
 def all_plans():
     """The plans in the order of the file (smallest first)."""
     data = json.loads(SOURCE.read_text(encoding="utf-8"))

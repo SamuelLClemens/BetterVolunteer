@@ -17,7 +17,12 @@ from . import catalog, services
 def plans(request):
     """The four plans for everyone; the choose buttons only for the owner of a business (`?org=<slug>` picks one of several)."""
     seen = services.viewer(request.user, request.GET.get("org", ""))
-    return render(request, "sponsors/plans.html", {"plans": catalog.all_plans(), "viewer": seen})
+    context = {
+        "plans": catalog.all_plans(),
+        "viewer": seen,
+        "launch_notice": catalog.launch_notice(),
+    }
+    return render(request, "sponsors/plans.html", context)
 
 
 @require_POST

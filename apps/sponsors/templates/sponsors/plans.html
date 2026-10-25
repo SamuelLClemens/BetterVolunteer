@@ -1,4 +1,4 @@
-{# The sponsorship plans page: a short note for the viewer (visitor, no business, owner or team member), then the four plans as columns on wide screens and stacked cards on phones. No payment is taken here. #}
+{# The sponsorship plans page: a short note for the viewer (visitor, no business, owner or team member), a line while no business has joined yet, then the four plans as columns on wide screens and stacked cards on phones. No payment is taken here. #}
 {% extends "core/base.html" %}
 {% load i18n static %}
 {% block title %}{% translate "Sponsorship plans" %} · {{ block.super }}{% endblock %}
@@ -13,6 +13,7 @@
 
 <section class="section" aria-labelledby="plans-title">
   <h2 id="plans-title" class="visually-hidden">{% translate "Compare the plans" %}</h2>
+  {% if launch_notice %}<p class="plans-notice">{% translate "No business has joined yet, so nothing can be redeemed today." %}</p>{% endif %}
   {% include "sponsors/_viewer.html" %}
   <ul class="plans{% if not viewer.may_choose %} is-readonly{% endif %}">
     {% for plan in plans %}<li class="plan plan-{{ plan.colour }}{% if viewer.current.key == plan.key %} is-current{% endif %}" id="plan-{{ plan.key }}">{% include "sponsors/_plan.html" %}</li>

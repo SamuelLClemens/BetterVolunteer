@@ -88,17 +88,10 @@ def test_the_card_number_is_random_stable_and_not_the_database_id(volunteer, str
     assert services.display_number(card).count("-") == 2
 
 
-def test_the_first_name_is_never_an_email_address(django_user_model):
-    named = django_user_model.objects.create_user("a@example.com", display_name="Vera Lee")
-    emailed = django_user_model.objects.create_user("b@example.com", display_name="b@example.com")
-    blank = django_user_model.objects.create_user("c@example.com")
-    assert services.first_name(named) == "Vera"
-    assert services.first_name(emailed) == "" and services.first_name(blank) == ""
-
-
-def test_a_fresh_token_is_valid_and_names_only_the_first_name_and_level(climber):
+def test_a_fresh_token_is_valid_and_shows_only_the_level(climber):
     result = services.check(services.make_token(services.card_for(climber)))
-    assert result.valid and result.first_name == "Vera" and result.level.number == 5
+    assert result.valid and result.level.number == 5
+    assert not hasattr(result, "first_name")  # a check carries no name at all
 
 
 def test_a_token_shows_the_level_at_the_time_it_is_checked(volunteer, org):
@@ -114,7 +107,7 @@ def test_a_token_is_good_for_ten_minutes_and_then_expired(volunteer):
     assert services.check(token, now + timedelta(minutes=9, seconds=59)).valid
     expired = services.check(token, now + timedelta(minutes=services.CARD_TOKEN_MINUTES))
     assert expired.status == "expired" and not expired.valid
-    assert expired.first_name == "" and expired.level is None  # nothing about the person
+    assert expired.level is None  # nothing about the person
 
 
 def test_a_tampered_token_is_invalid(volunteer, stranger):
