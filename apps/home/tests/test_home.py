@@ -88,7 +88,9 @@ def test_the_left_column_has_the_level_the_hours_and_the_links(client, busy):
     assert 'class="home-figure">270<' in html
     assert f'href="{reverse("hours:mine")}#verified-title"' in html
     assert f'href="{reverse("hours:mine")}">Logged hours' in html
-    assert "Rewards" not in html  # no dead link: its page arrives with slice D2
+    assert (
+        '<a class="btn btn-yellow" href="/en/rewards/">Rewards</a>' in html
+    )  # its page exists since D2
 
 
 def test_the_hours_figure_keeps_quarter_hours(client, member, org):

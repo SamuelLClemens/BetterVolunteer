@@ -23,7 +23,7 @@ def test_a_new_member_has_nothing_yet_and_is_welcomed(member):
     assert home.standing.minutes_to_next == ladder.get(1).minutes
     assert home.verified_hours == 0
     assert (home.today, home.later, home.organisations, home.invites) == ([], [], [], [])
-    assert home.rewards_url == ""  # the rewards page does not exist yet
+    assert home.rewards_url == reverse("rewards:mine")
 
 
 def test_verified_hours_set_the_level_the_number_and_the_progress(member, org):
@@ -102,8 +102,9 @@ def test_the_day_is_today_on_the_venue_clock(member, org):
     assert services.split_today([tonight], now) == ([tonight], [])
 
 
-def test_rewards_has_no_link_until_its_page_exists():
-    assert services.url_if_exists("rewards:mine") == ""
+def test_a_link_exists_only_once_its_page_does():
+    assert services.url_if_exists("rewards:mine") == reverse("rewards:mine")
+    assert services.url_if_exists("nowhere:none") == ""
     assert services.url_if_exists("home:index") == reverse("home:index")
 
 
