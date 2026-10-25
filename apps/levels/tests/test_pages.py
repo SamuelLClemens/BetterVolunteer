@@ -1,4 +1,4 @@
-"""Levels pages: the public ladder, the member card (own card only) and the business verify page that shows a first name and a level, never an email, and rejects expired or tampered tokens."""
+"""Levels pages: the public ladder, the member card (own card only) and the business verify page that shows a level, never a name or an email, and rejects expired or tampered tokens."""
 
 import re
 from datetime import timedelta
@@ -119,11 +119,12 @@ def test_the_link_on_the_card_opens_the_business_check(client, climber):
     page = client.get(link[link.index("/v/") :])
     body = page.content.decode()
     assert page.status_code == 200 and "Valid card" in body
-    assert "Vera" in body and 'aria-label="Level 5, Cranberry"' in body
+    assert "Vera" not in body and 'aria-label="Level 5, Cranberry"' in body
+    assert "your first name" not in html  # the card page says what the link shows
     assert "vera@example.com" not in body and "72 h" not in body  # no email, and no hours total
 
 
-def test_the_check_page_shows_only_a_first_name_and_a_level_to_anyone_including_other_organizations(
+def test_the_check_page_shows_only_a_level_to_anyone_including_other_organizations(
     client, climber, other_org
 ):
     token = fresh_token(climber)
@@ -132,7 +133,7 @@ def test_the_check_page_shows_only_a_first_name_and_a_level_to_anyone_including_
         if who is not None:
             client.force_login(who)
         body = client.get(verify_url(token)).content.decode()
-        assert "Vera" in body and "Level 5" in body
+        assert "Vera" not in body and "Level 5" in body
         assert "example.com" not in body and "Lee" not in body
 
 

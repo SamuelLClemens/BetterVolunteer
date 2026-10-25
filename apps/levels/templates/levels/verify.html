@@ -1,4 +1,4 @@
-{# The business verify page: a valid card shows only the first name, the level and when the check ends; an expired or invalid one shows nothing about the person. Without a token it asks for the code. #}
+{# The business verify page: a valid card shows only the level and when the check ends, never a name; an expired or invalid one shows nothing about the person. Without a token it asks for the code. #}
 {% extends "core/base.html" %}
 {% load i18n static %}
 {% block title %}{% translate "Check a member card" %} · {{ block.super }}{% endblock %}
@@ -13,10 +13,9 @@
   {% if check.valid %}
   <div class="card verdict verdict-valid">
     <p class="verdict-state">{% translate "Valid card" %}</p>
-    <p class="verdict-name">{{ check.first_name|default:_("A member") }}</p>
     {% if check.level.number %}{% include "levels/_badge.html" with level=check.level locked=False %}{% endif %}
     <p class="verdict-level">{{ check.level.display_name }}</p>
-    <p class="verdict-note">{% translate "Only the first name and the level are shown." %}</p>
+    <p class="verdict-note">{% translate "Only the level is shown." %}</p>
     <p class="verdict-note">{% blocktranslate trimmed with time=check.expires_at|time %}This check is good until {{ time }}{% endblocktranslate %}</p>
   </div>
   {% elif check.status == "expired" %}

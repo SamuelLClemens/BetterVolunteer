@@ -25,7 +25,7 @@
   <h2 id="check-title">{% translate "For a business to check" %}</h2>
   <div class="card check">
     <div class="check-qr" role="img" aria-label="{% translate 'QR code of the card link' %}">{{ qr }}</div>
-    <p>{% blocktranslate trimmed with time=expires_at|time %}Until {{ time }}, this link shows your first name, your level and that the card is valid. Open this page again for a new one.{% endblocktranslate %}</p>
+    <p>{% blocktranslate trimmed with time=expires_at|time %}Until {{ time }}, this link shows your level and that the card is valid. Open this page again for a new one.{% endblocktranslate %}</p>
     <p class="check-link" dir="ltr"><a href="{{ link }}">{{ link }}</a></p>
     <details class="check-code">
       <summary>{% translate "Show the code instead" %}</summary>

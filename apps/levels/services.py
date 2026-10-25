@@ -24,7 +24,6 @@ CARD_ALPHABET = (
 CARD_LENGTH = 12
 SIGNING_PURPOSE = "levels.card.v1"
 MAX_TOKEN_LENGTH = 200
-NAME_LENGTH = 40
 
 
 # --- Level and progress ----------------------------------------------------------------------------
@@ -105,21 +104,14 @@ def display_number(card):
     return "-".join(card.number[i : i + 4] for i in range(0, len(card.number), 4))
 
 
-def first_name(user):
-    """The first word of the display name, or "" when there is none: never the email address."""
-    words = (user.display_name or "").split()
-    return words[0][:NAME_LENGTH] if words and "@" not in words[0] else ""
-
-
 # --- The token a business checks -------------------------------------------------------------------
 
 
 @dataclass(frozen=True)
 class Check:
-    """What the business verify page may show. Only a valid card carries a name and a level."""
+    """What the business verify page may show. Only a valid card carries a level, and no card shows a name."""
 
     status: str  # "valid", "expired" or "invalid"
-    first_name: str = ""
     level: Level | None = None
     expires_at: datetime | None = None
 
@@ -139,7 +131,7 @@ def token_expires_at(token_issued_at):
 
 
 def check(token, now=None):
-    """Check a token: a tampered or unknown one is invalid, an old one expired; only a valid one names the person."""
+    """Check a token: a tampered or unknown one is invalid, an old one expired; only a valid one shows a level, and none shows a name."""
     now = now or timezone.now()
     if not token or len(token) > MAX_TOKEN_LENGTH:
         return Check("invalid")
@@ -156,7 +148,7 @@ def check(token, now=None):
     card = Card.objects.select_related("user").filter(number=number, user__is_active=True).first()
     if card is None:
         return Check("invalid")
-    return Check("valid", first_name(card.user), standing(card.user).level, expires_at)
+    return Check("valid", level=standing(card.user).level, expires_at=expires_at)
 
 
 # --- Accounts ---------------------------------------------------------------------------------------
