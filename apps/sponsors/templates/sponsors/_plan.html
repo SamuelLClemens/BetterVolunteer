@@ -1,0 +1,30 @@
+{# One plan (`plan`, `viewer`): coloured band with the name, the stars (drawn, with a text for screen readers), one row per benefit under Investment and Benefits, and the choose button for an owner. Twelve rows (eleven without the button) line up across the columns on wide screens. #}
+{% load i18n %}
+<h3 class="plan-band">{{ plan.name }}</h3>
+<div class="plan-mark">
+  <span class="plan-ring"><svg viewBox="0 0 {{ plan.star_width }} 24" width="{{ plan.star_width }}" height="24" aria-hidden="true" focusable="false">{% for x in plan.star_offsets %}<path transform="translate({{ x }} 0)" d="M12 2.8l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2-5.6-3.2-5.6 3.2 1.3-6.2L3 9.3l6.3-.7z"/>{% endfor %}</svg></span>
+  <span class="visually-hidden">{% if plan.stars == 1 %}{% translate "1 star" %}{% else %}{% blocktranslate trimmed with count=plan.stars %}{{ count }} stars{% endblocktranslate %}{% endif %}</span>
+</div>
+<p class="plan-head">{% translate "Investment" %}</p>
+<ul class="plan-rows">
+  <li class="plan-row"><span>{% if plan.price %}{% if plan.price.period == "year" %}{% blocktranslate trimmed with amount=plan.price.amount_text currency=plan.price.currency %}{{ amount }} {{ currency }} a year{% endblocktranslate %}{% else %}{% blocktranslate trimmed with amount=plan.price.amount_text currency=plan.price.currency %}{{ amount }} {{ currency }} a month{% endblocktranslate %}{% endif %}{% else %}{% translate "Pricing is agreed when you join" %}{% endif %}</span></li>
+  <li class="plan-row"><span>{% blocktranslate trimmed with low=plan.discount_low high=plan.discount_high %}Discounts of {{ low }} to {{ high }} for Better Volunteer members{% endblocktranslate %}</span></li>
+  {% if plan.gift_cards %}<li class="plan-row"><span>{% blocktranslate trimmed with low=plan.gift_cards.low_text high=plan.gift_cards.high_text %}Gift cards for Better Volunteer members, {{ low }} to {{ high }}{% endblocktranslate %}</span></li>
+  {% else %}<li class="plan-row is-none"><span>{% translate "No gift cards" %}</span></li>{% endif %}
+</ul>
+<p class="plan-head">{% translate "Benefits" %}</p>
+<ul class="plan-rows">
+  <li class="plan-row"><span>{% blocktranslate trimmed with count=plan.posts_per_month %}Posts visible to members each month: {{ count }}{% endblocktranslate %}</span></li>
+  <li class="plan-row"><span>{% translate "Logo and links displayed in rotation" %}</span></li>
+  <li class="plan-row"><span>{% translate "Business listed as an official sponsor" %}</span></li>
+  {% if plan.free_backup %}<li class="plan-row"><span>{% translate "Free backup" %}</span></li>
+  {% else %}<li class="plan-row is-none"><span>{% translate "No free backup" %}</span></li>{% endif %}
+</ul>
+{% if viewer.may_choose %}<div class="plan-action">
+  {% if viewer.current.key == plan.key %}<p class="plan-current">{% translate "Your plan" %}</p>
+  {% else %}<form method="post" action="{% url 'sponsors:choose' %}">{% csrf_token %}
+    <input type="hidden" name="org" value="{{ viewer.org.slug }}">
+    <input type="hidden" name="plan" value="{{ plan.key }}">
+    <button class="btn plan-btn" type="submit">{% blocktranslate trimmed with name=plan.name %}Choose {{ name }}{% endblocktranslate %}</button>
+  </form>{% endif %}
+</div>{% endif %}

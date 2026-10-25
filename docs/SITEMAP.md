@@ -36,6 +36,7 @@ does not exist yet.
 | `/calendar/` | `events:calendar` | month grid of volunteer days, always shown (`?month=YYYY-MM&day=YYYY-MM-DD&view=list&mine=1`); the chosen date is listed beneath; "Mine" when signed in | C4, calendar grid |
 | `/nonprofits/`, `/businesses/` | `pages:nonprofits`, `pages:businesses` | what each gets; Register | A3, B3 |
 | `/levels/`, `/plans/`, `/about/` | `pages:levels`, `pages:plans`, `pages:about` | levels (all 30, public; built in `apps/levels`), sponsorship plans, story and team | B3, C9 |
+| `/plans/choose/` | `sponsors:choose` | choose a plan: POST only, the owner of a business (pending or approved); back to `/plans/` with a note; no payment | D1 |
 | `/login/`, `/join/?as=<door>` | `accounts:login`, `accounts:join` | passkey or email code; sign-up keeps the door | C1 |
 | `/settings/` | `accounts:settings` | account, passkeys, your data; privacy and notifications arrive with their features | C1 |
 | `/settings/export/`, `/settings/delete/` | `accounts:export`, `accounts:delete` | download my data (JSON); delete my account | C1 |

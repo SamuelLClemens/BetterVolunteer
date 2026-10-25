@@ -312,7 +312,7 @@ Open only the files a task needs.
 - `apps/pages/templates/pages/nonprofits.html` (44) For nonprofits: what they get, how it works and one primary action; the landing page's nonprofit door leads here.
 - `apps/pages/tests/test_audiences.py` (36) Nonprofit and business page tests: every language renders, one primary action, and links to the other doors.
 - `apps/pages/tests/test_home.py` (49) Landing page tests: brand name per language, translated tagline, the three doors and the pilot note.
-- `apps/pages/urls.py` (24) URLs for public pages, mounted under each language prefix (paths and names: docs/SITEMAP.md).
+- `apps/pages/urls.py` (26) URLs for public pages, mounted under each language prefix (paths and names: docs/SITEMAP.md).
 - `apps/pages/views.py` (12) Public pages: the landing page (the nonprofit and business pages are plain templates in urls.py).
 
 ## apps/rewards
@@ -339,9 +339,21 @@ Open only the files a task needs.
 - `apps/sponsors/__init__.py` (0)
 - `apps/sponsors/admin.py` (28) Admin for sponsors: staff read each business's plan and the audit trail of its changes; nothing is edited here.
 - `apps/sponsors/apps.py` (7) App registration for sponsors: the sponsorship plans page and a business owner's plan choice (slice D1; payments come later).
-- `apps/sponsors/catalog.py` (136) The sponsorship plans, read once from data/plans.json: numbers and kinds only; the words are built and translated in the templates.
+- `apps/sponsors/catalog.py` (158) The sponsorship plans, read once from data/plans.json: numbers and kinds only; the words are built and translated in the templates.
 - `apps/sponsors/models.py` (41) A business's chosen sponsorship plan, and an append-only line for every change of it (no payment is taken in this slice).
 - `apps/sponsors/services.py` (109) Sponsorship rules: the plan a business has, who may choose one (the owner of a business that is not rejected or closed), choosing and changing it with an audit line, and what a viewer of the plans page sees.
+- `apps/sponsors/static/sponsors/plans.css` (231) Sponsorship plans page: the note for the viewer and the four plans (coloured band, ringed stars, benefit rows, choose button); stacked cards on phones, two columns, then four columns whose rows line up (subgrid); logical properties only, colours from the --plan-* tokens.
+- `apps/sponsors/templates/sponsors/_plan.html` (30) One plan (`plan`, `viewer`): coloured band with the name, the stars (drawn, with a text for screen readers), one row per benefit under Investment and Benefits, and the choose button for an owner. Twelve rows (eleven without the button) line up across the columns on wide screens.
+- `apps/sponsors/templates/sponsors/_viewer.html` (22) The note above the plans, by who is looking (`viewer`): a visitor and a person with no business are pointed to joining or registering a business, an owner sees which business and plan the buttons change, a team member reads that only the owner chooses.
+- `apps/sponsors/templates/sponsors/plans.html` (23) The sponsorship plans page: a short note for the viewer (visitor, no business, owner or team member), then the four plans as columns on wide screens and stacked cards on phones. No payment is taken here.
+- `apps/sponsors/tests/__init__.py` (0)
+- `apps/sponsors/tests/conftest.py` (49) Shared fixtures for sponsors tests: synthetic people at example.com, a business with an owner, an admin and a staff member, and a nonprofit and another business to prove the rules against.
+- `apps/sponsors/tests/test_catalog.py` (103) data/plans.json is the founder's draft: marked DRAFT, the mock-up's four plans in order with prices empty, and bad edits are refused with a clear message.
+- `apps/sponsors/tests/test_page.py` (184) The plans page for each viewer, the choose POST, the business dashboard reading plan_for, Hebrew mirroring, and a page with no inline styles or scripts.
+- `apps/sponsors/tests/test_services.py` (146) Sponsorship rules: plan_for, who may choose (anonymous, nonprofit owner, business owner, another business's owner, staff, admin), a plan that does not exist, changing plans with an audit line, and the viewer kinds.
+- `apps/sponsors/tests/test_style.py` (66) The plan colours are measured, not eyeballed: the name on its band reads at 4.5:1 and the stars stand out from the page at 3:1, in the light and the dark theme; the sheet takes colours only from tokens.
+- `apps/sponsors/urls.py` (8) URLs for sponsors, mounted under each language prefix. The plans page itself sits in apps/pages/urls.py (`pages:plans`, docs/SITEMAP.md).
+- `apps/sponsors/views.py` (45) Sponsors pages: the public plans page (its URL is listed with the other public pages) and the POST that records a business owner's choice.
 
 ## config
 - `config/__init__.py` (0)
@@ -350,7 +362,7 @@ Open only the files a task needs.
 - `config/settings/dev.py` (16) Local development settings: debug on, SQLite, local hosts, and the local-only crowd hero.
 - `config/settings/prod.py` (51) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
 - `config/settings/test.py` (6) Test settings: development settings plus fast password hashing and the test client host.
-- `config/urls.py` (30) Root URL map: the health check and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
+- `config/urls.py` (31) Root URL map: the health check and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
 
 ## data
@@ -364,8 +376,8 @@ Open only the files a task needs.
 - `docs/HANDOFF.md` (40) Handoff — 2026-10-19
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
 - `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
-- `docs/PLAN.md` (101) Better Volunteer — plan
-- `docs/SITEMAP.md` (83) Site map and navigation
+- `docs/PLAN.md` (102) Better Volunteer — plan
+- `docs/SITEMAP.md` (84) Site map and navigation
 - `docs/SPRINT.md` (72) Build sprint: the prompt for a build session
 
 ## scripts
@@ -386,4 +398,4 @@ Open only the files a task needs.
 - `static/css/base.css` (117) Base styles shared by every page: reset, typography, focus, buttons and helpers (logical properties only).
 - `static/css/components.css` (211) Shared page parts: audience tones, page header band, sections, benefit cards, numbered steps, dark closing band, empty state, cross-links.
 - `static/css/forms.css` (267) Forms and sign-in pages: fields, buttons that need a border, errors, the narrow page frame, panels and the passkey list (logical properties only).
-- `static/css/tokens.css` (84) Design tokens: colour, type, spacing, radius and shadow for light and dark themes (change brand values here).
+- `static/css/tokens.css` (121) Design tokens: colour, type, spacing, radius and shadow for light and dark themes (change brand values here).

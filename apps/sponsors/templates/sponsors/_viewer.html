@@ -1,0 +1,22 @@
+{# The note above the plans, by who is looking (`viewer`): a visitor and a person with no business are pointed to joining or registering a business, an owner sees which business and plan the buttons change, a team member reads that only the owner chooses. #}
+{% load i18n %}
+<div class="card plans-note" role="region" aria-label="{% translate 'Your plan' %}">
+{% if viewer.kind == "visitor" %}
+  <p>{% translate "Join as a business to choose a plan. No payment is taken here." %}</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="{% url 'accounts:join' %}?as=business">{% translate "Join as a business" %}</a>
+    <a class="btn btn-outline" href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">{% translate "Log in" %}</a>
+  </div>
+{% elif viewer.kind == "no_business" %}
+  <p>{% translate "Plans are for businesses. Register a business to choose one. No payment is taken here." %}</p>
+  <div class="actions"><a class="btn btn-primary" href="{% url 'orgs:new' %}?kind=business">{% translate "Register a business" %}</a></div>
+{% else %}
+  <p class="plans-for">{% blocktranslate trimmed with name=viewer.org.name %}Sponsorship plan of {{ name }}{% endblocktranslate %}</p>
+  <p class="plans-current">{% if viewer.current %}<strong>{{ viewer.current.name }}</strong>{% else %}{% translate "No plan chosen yet" %}{% endif %}</p>
+  {% if viewer.may_choose %}<p>{% translate "Choosing a plan tells us which one you want. No payment is taken here." %}</p>
+  {% else %}<p>{% blocktranslate trimmed with name=viewer.org.name %}Only the owner of {{ name }} can choose its plan.{% endblocktranslate %}</p>{% endif %}
+  {% if viewer.businesses %}<nav class="plans-switch" aria-label="{% translate 'Your businesses' %}">
+    <ul>{% for business in viewer.businesses %}<li><a href="{% url 'pages:plans' %}?org={{ business.slug|urlencode }}"{% if business.pk == viewer.org.pk %} aria-current="page"{% endif %}>{{ business.name }}</a></li>{% endfor %}</ul>
+  </nav>{% endif %}
+{% endif %}
+</div>

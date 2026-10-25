@@ -18,6 +18,19 @@
   /* Roles in the Nonprofit and Business mock-ups: orange for add-a-day and plan options, red for overdue */
   --c-orange: #f28c28;
   --c-red: #c0392b;
+  /* Sponsorship plans, colour roles of the owner's mock-up: band, ink on the band (4.5:1) and mark for stars on the page (3:1) */
+  --plan-slate: #4a5568;
+  --plan-slate-ink: #ffffff;
+  --plan-slate-mark: #4a5568;
+  --plan-blue: #2a62c0;
+  --plan-blue-ink: #ffffff;
+  --plan-blue-mark: #2a62c0;
+  --plan-green: #2e7d32;
+  --plan-green-ink: #ffffff;
+  --plan-green-mark: #2e7d32;
+  --plan-orange: #f28c28;
+  --plan-orange-ink: #141414;
+  --plan-orange-mark: #b45309;
 
   /* Theme (light) */
   --bg: #f6f6f3;
@@ -69,6 +82,18 @@
     --accent-text: var(--c-teal);
     --link: var(--c-sky);
     --shadow: none;
+    --plan-slate: #a3adbf;
+    --plan-slate-ink: #141414;
+    --plan-slate-mark: #a3adbf;
+    --plan-blue: #7aa2f0;
+    --plan-blue-ink: #141414;
+    --plan-blue-mark: #7aa2f0;
+    --plan-green: #6cc070;
+    --plan-green-ink: #141414;
+    --plan-green-mark: #6cc070;
+    --plan-orange: #f28c28;
+    --plan-orange-ink: #141414;
+    --plan-orange-mark: #f28c28;
   }
 }
 
@@ -81,4 +106,16 @@
   --accent-text: var(--c-teal);
   --link: var(--c-sky);
   --shadow: none;
+  --plan-slate: #a3adbf;
+  --plan-slate-ink: #141414;
+  --plan-slate-mark: #a3adbf;
+  --plan-blue: #7aa2f0;
+  --plan-blue-ink: #141414;
+  --plan-blue-mark: #7aa2f0;
+  --plan-green: #6cc070;
+  --plan-green-ink: #141414;
+  --plan-green-mark: #6cc070;
+  --plan-orange: #f28c28;
+  --plan-orange-ink: #141414;
+  --plan-orange-mark: #f28c28;
 }

@@ -1,0 +1,231 @@
+/* Sponsorship plans page: the note for the viewer and the four plans (coloured band, ringed stars, benefit rows, choose button); stacked cards on phones, two columns, then four columns whose rows line up (subgrid); logical properties only, colours from the --plan-* tokens. */
+.plan-slate {
+  --plan: var(--plan-slate);
+  --plan-on: var(--plan-slate-ink);
+  --plan-edge: var(--plan-slate-mark);
+}
+
+.plan-blue {
+  --plan: var(--plan-blue);
+  --plan-on: var(--plan-blue-ink);
+  --plan-edge: var(--plan-blue-mark);
+}
+
+.plan-green {
+  --plan: var(--plan-green);
+  --plan-on: var(--plan-green-ink);
+  --plan-edge: var(--plan-green-mark);
+}
+
+.plan-orange {
+  --plan: var(--plan-orange);
+  --plan-on: var(--plan-orange-ink);
+  --plan-edge: var(--plan-orange-mark);
+}
+
+.plans-note {
+  display: grid;
+  gap: var(--s-3);
+  max-inline-size: 46rem;
+  margin: 0 auto var(--s-6);
+  text-align: center;
+}
+
+.plans-note p {
+  margin: 0;
+}
+
+.plans-note .actions {
+  justify-content: center;
+  margin-block-start: var(--s-2);
+}
+
+.plans-for {
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+  font-weight: 700;
+}
+
+.plans-current {
+  color: var(--text);
+  font-size: var(--fs-3);
+}
+
+.plans-switch ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plans-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: var(--s-4);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.plans-switch a[aria-current="page"] {
+  border-color: var(--text);
+}
+
+.plans {
+  display: grid;
+  gap: var(--s-5) var(--s-4);
+  grid-template-columns: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.plan.is-current {
+  outline: 3px solid var(--plan-edge);
+  outline-offset: 2px;
+}
+
+.plan-band {
+  margin: 0;
+  padding: var(--s-4);
+  background: var(--plan);
+  color: var(--plan-on);
+  font-size: var(--fs-3);
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.plan-mark {
+  display: grid;
+  place-items: center;
+  padding: var(--s-5) var(--s-4);
+}
+
+.plan-ring {
+  display: grid;
+  place-items: center;
+  inline-size: 9rem;
+  aspect-ratio: 2 / 1;
+  border: 2px solid var(--plan-edge);
+  border-radius: 50%;
+}
+
+.plan-ring svg {
+  block-size: 1.5rem;
+  inline-size: auto;
+  fill: none;
+  stroke: var(--plan-edge);
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.plan-head {
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  background: var(--c-ink);
+  border-block: 1px solid var(--border);
+  color: var(--c-white);
+  font-weight: 700;
+  text-align: center;
+}
+
+.plan-rows {
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plan-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-3) var(--s-4);
+  border-block-end: 1px solid var(--border);
+  text-align: center;
+}
+
+.plan-row.is-none {
+  color: var(--text-muted);
+}
+
+.plan-action {
+  display: grid;
+  place-items: center;
+  margin-block-start: auto;
+  padding: var(--s-5) var(--s-4);
+}
+
+.plan-action form {
+  display: contents;
+}
+
+.plan-btn {
+  padding-block: var(--s-2);
+  background: var(--plan);
+  color: var(--plan-on);
+  line-height: 1.25;
+  text-align: center;
+}
+
+.plan-current {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 48px;
+  margin: 0;
+  padding-inline: var(--s-6);
+  border: 2px solid var(--plan-edge);
+  border-radius: 999px;
+  color: var(--plan-edge);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.plans-foot {
+  max-inline-size: 46rem;
+  margin: var(--s-5) auto 0;
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+  text-align: center;
+}
+
+@media (min-width: 48rem) {
+  .plans {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 72rem) {
+  .plans {
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: 0;
+  }
+
+  .plan {
+    display: grid;
+    grid-row: span 12;
+    grid-template-rows: subgrid;
+  }
+
+  .plans.is-readonly .plan {
+    grid-row: span 11;
+  }
+}

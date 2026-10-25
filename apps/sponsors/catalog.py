@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 
+from django.utils import numberformat
+from django.utils.formats import get_format
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
@@ -26,10 +28,26 @@ STAR_STEP = 26  # one star's width in the drawing's own units (the star itself i
 MAX_STARS = 5
 
 
+def grouped(number):
+    """A whole number in groups of three with the language's own separator, as one unit. Django leaves Hebrew and Arabic ungrouped, so the grouping is set here."""
+    text = numberformat.format(
+        number, get_format("DECIMAL_SEPARATOR"), 0, 3, get_format("THOUSAND_SEPARATOR"), True
+    )
+    return format_html("<bdi>{}</bdi>", text)
+
+
 @dataclass(frozen=True)
 class Span:
     low: int
     high: int
+
+    @property
+    def low_text(self):
+        return grouped(self.low)
+
+    @property
+    def high_text(self):
+        return grouped(self.high)
 
 
 @dataclass(frozen=True)
@@ -37,6 +55,10 @@ class Price:
     amount: int
     currency: str  # a three-letter code, such as USD or ILS
     period: str  # one of PERIODS
+
+    @property
+    def amount_text(self):
+        return grouped(self.amount)
 
 
 @dataclass(frozen=True)
