@@ -19,15 +19,15 @@ msgstr ""
 
 #: apps/orgs/forms.py
 msgid "Country"
-msgstr ""
+msgstr "מדינה"
 
 #: apps/orgs/forms.py
 msgid "City"
-msgstr ""
+msgstr "עיר"
 
 #: apps/orgs/forms.py
 msgid "Website"
-msgstr ""
+msgstr "אתר"
 
 #: apps/orgs/forms.py
 msgid "Shown under the name, for example what you do or who you help."
@@ -51,11 +51,11 @@ msgstr ""
 
 #: apps/orgs/models.py
 msgid "Nonprofit"
-msgstr ""
+msgstr "עמותה"
 
 #: apps/orgs/models.py
 msgid "Business"
-msgstr ""
+msgstr "עסק"
 
 #: apps/orgs/models.py
 msgid "Waiting for approval"
@@ -167,79 +167,39 @@ msgstr ""
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Dashboard"
-msgstr ""
+msgstr "לוח בקרה"
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Approved. Your page is public."
-msgstr ""
+msgstr "אושר. הדף שלכם פומבי."
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Waiting for approval. We review every new organization; only your team can see your page until then."
-msgstr ""
+msgstr "ממתין לאישור. אנחנו בודקים כל ארגון חדש; עד אז רק הצוות שלכם רואה את הדף."
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Not approved yet. Update your page and contact us to ask for another look."
-msgstr ""
+msgstr "עדיין לא אושר. עדכנו את הדף ופנו אלינו כדי שנבדוק שוב."
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "This organization is closed."
-msgstr ""
+msgstr "הארגון הזה סגור."
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Review your page"
-msgstr ""
+msgstr "בדקו את הדף שלכם"
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "View your public page"
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "At a glance"
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "Waiting for verification"
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "No hours are waiting. Volunteers' hours appear here for you to confirm."
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "Totals"
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "Verified hours and volunteers add up here after your first volunteer day."
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "Rewards"
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "You have not offered a reward yet. Rewards for volunteers are coming soon."
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "Redemptions"
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "When volunteers use your rewards, the count appears here."
-msgstr ""
+msgstr "צפו בדף הציבורי שלכם"
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Team"
-msgstr ""
+msgstr "צוות"
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "See the team"
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "%(count)s person runs this organization.{% plural %}%(count)s people run this organization."
-msgstr ""
+msgstr "לצפייה בצוות"
 
 #: apps/orgs/templates/orgs/edit.html
 msgid "Your page"
@@ -367,15 +327,7 @@ msgstr ""
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Coming up"
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "No volunteer day starts in the next 24 hours. When one is on, its live check-in board opens here."
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "Volunteer days"
-msgstr ""
+msgstr "בקרוב"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Upcoming volunteer days"
@@ -383,19 +335,7 @@ msgstr ""
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Verify hours"
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "%(count)s entry is waiting.{% plural %}%(count)s entries are waiting."
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "%(count)s is overdue.{% plural %}%(count)s are overdue."
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "%(time)s verified from %(count)s volunteer.{% plural %}%(time)s verified from %(count)s volunteers."
-msgstr ""
+msgstr "אימות שעות"
 
 #: apps/orgs/forms.py
 msgid "Registry number (optional)"
@@ -544,3 +484,151 @@ msgstr "מרשם"
 #: apps/orgs/templates/orgs/page.html
 msgid "Source: %(source)s"
 msgstr "מקור: %(source)s"
+
+#: apps/orgs/_probe1.txt
+msgid "Today"
+msgstr "היום"
+
+#: apps/orgs/_probe2.txt
+msgid "Open the live check-in board"
+msgstr "פתחו את לוח ההגעה החי"
+
+#: apps/orgs/_probe2.txt
+msgid "No volunteer day today."
+msgstr "אין יום התנדבות היום."
+
+#: apps/orgs/templates/orgs/_dash_biz_centre.html
+msgid "About your business"
+msgstr "על העסק שלכם"
+
+#: apps/orgs/templates/orgs/_dash_biz_centre.html
+msgid "Company name"
+msgstr "שם החברה"
+
+#: apps/orgs/templates/orgs/_dash_biz_centre.html
+msgid "Sponsorship plan"
+msgstr "תוכנית חסות"
+
+#: apps/orgs/templates/orgs/_dash_biz_centre.html
+msgid "No plan yet"
+msgstr "אין עדיין תוכנית"
+
+#: apps/orgs/templates/orgs/_dash_biz_centre.html
+msgid "Sponsoring and rewards"
+msgstr "חסות ותגמולים"
+
+#: apps/orgs/templates/orgs/_dash_biz_centre.html
+msgid "Sponsoring a volunteer day and thanking volunteers with gifts arrive in later releases. Your profile and team are ready for them."
+msgstr "חסות על יום התנדבות ומתנות תודה למתנדבים יגיעו בגרסאות הבאות. הפרופיל והצוות שלכם כבר מוכנים."
+
+#: apps/orgs/templates/orgs/_dash_biz_left.html
+msgid "Sponsorship"
+msgstr "חסות"
+
+#: apps/orgs/templates/orgs/_dash_biz_left.html
+msgid "Sponsorship options"
+msgstr "אפשרויות חסות"
+
+#: apps/orgs/templates/orgs/_dash_biz_left.html
+msgid "Business profile"
+msgstr "פרופיל העסק"
+
+#: apps/orgs/templates/orgs/_dash_biz_right.html
+msgid "Calendar"
+msgstr "לוח שנה"
+
+#: apps/orgs/templates/orgs/_dash_biz_right.html
+msgid "Days your business hosts or sponsors show a dot here. Sponsoring arrives in a later release."
+msgstr "ימים שהעסק שלכם מארח או נותן להם חסות מסומנים כאן בנקודה. חסות תגיע בגרסה מאוחרת יותר."
+
+#: apps/orgs/templates/orgs/_dash_biz_right.html
+msgid "Invite staff to join us"
+msgstr "הזמינו עובדים להצטרף"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "See all volunteer days"
+msgstr "כל ימי ההתנדבות"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "No volunteer day is planned yet."
+msgstr "עדיין לא תוכנן יום התנדבות."
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Post your first volunteer day"
+msgstr "פרסמו את יום ההתנדבות הראשון שלכם"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Recently verified hours"
+msgstr "שעות שאומתו לאחרונה"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Verified hours appear here once you confirm the first entry from a volunteer."
+msgstr "שעות מאומתות יופיעו כאן אחרי שתאשרו את הרישום הראשון של מתנדב."
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Your team"
+msgstr "הצוות שלכם"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Posts to the community"
+msgstr "פוסטים לקהילה"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Soon you can share news and photos with your volunteers here. This arrives in a later release."
+msgstr "בקרוב תוכלו לשתף כאן חדשות ותמונות עם המתנדבים שלכם. זה יגיע בגרסה מאוחרת יותר."
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "Your hours"
+msgstr "השעות שלכם"
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "Total Better Volunteer hours registered"
+msgstr "סך שעות עדיף להתנדב שנרשמו"
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "Pending logged hours"
+msgstr "שעות ממתינות לאימות"
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "You have overdue entries"
+msgstr "יש לכם רישומים באיחור"
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "View overdue"
+msgstr "לצפייה באיחורים"
+
+#: apps/orgs/templates/orgs/_dash_np_right.html
+msgid "Add a volunteer day"
+msgstr "הוספת יום התנדבות"
+
+#: apps/orgs/templates/orgs/_dash_np_right.html
+msgid "Only owners, admins and coordinators can post or change volunteer days."
+msgstr "רק בעלים, מנהלים ורכזים יכולים לפרסם או לשנות ימי התנדבות."
+
+#: apps/orgs/templates/orgs/_dash_np_right.html
+msgid "You can post volunteer days once your organization is approved."
+msgstr "תוכלו לפרסם ימי התנדבות אחרי שהארגון שלכם יאושר."
+
+#: apps/orgs/templates/orgs/_dash_np_right.html
+msgid "Categories"
+msgstr "קטגוריות"
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "Edit your page"
+msgstr "עריכת הדף שלכם"
+
+#: apps/orgs/templates/orgs/_dash_day.html
+msgid "Signed up: %(count)s of %(capacity)s"
+msgstr "נרשמו: %(count)s מתוך %(capacity)s"
+
+#: apps/orgs/templates/orgs/_dash_day.html
+msgid "Signed up: %(count)s"
+msgstr "נרשמו: %(count)s"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "People on the team: %(count)s"
+msgstr "אנשים בצוות: %(count)s"
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "Overdue: %(count)s"
+msgstr "באיחור: %(count)s"

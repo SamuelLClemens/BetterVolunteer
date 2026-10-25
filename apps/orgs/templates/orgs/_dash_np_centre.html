@@ -1,0 +1,34 @@
+{# Nonprofit centre: days of today and later with sign-up counts and the live check-in board, recently verified hours, and two calm cards for the team and for posts that arrive later. Every empty state names the next step. #}
+{% load i18n hours %}
+<div class="home-centre home-pair">
+  <section class="card home-card" aria-labelledby="today-title">
+    <h2 id="today-title">{% translate "Today" %}</h2>
+    {% if dash.today %}<ul class="home-list">{% for event in dash.today %}<li class="org-day">{% include "orgs/_dash_day.html" %}</li>{% endfor %}</ul>
+    <a class="home-link" href="{% url 'events:manage' org=org.slug %}">{% translate "Open the live check-in board" %}</a>
+    {% else %}<p>{% translate "No volunteer day today." %}</p>{% endif %}
+  </section>
+  <section class="card home-card" aria-labelledby="later-title">
+    <h2 id="later-title">{% translate "Coming up" %}</h2>
+    {% if dash.later %}<ul class="home-list">{% for event in dash.later %}<li class="org-day">{% include "orgs/_dash_day.html" %}</li>{% endfor %}</ul>
+    {% if dash.more_later %}<a class="home-link" href="{% url "events:manage" org=org.slug %}">{% translate "See all volunteer days" %}</a>{% endif %}
+    {% else %}<p>{% translate "No volunteer day is planned yet." %}</p>
+    {% if can_post %}<a class="home-link" href="{% url "events:new" org=org.slug %}">{% translate "Post your first volunteer day" %}</a>{% endif %}{% endif %}
+  </section>
+</div>
+<section class="home-centre card home-card" aria-labelledby="recent-title">
+  <h2 id="recent-title">{% translate "Recently verified hours" %}</h2>
+  {% if dash.recent %}<ul class="home-list">{% for entry in dash.recent %}<li class="org-day"><span class="org-day-title">{{ entry.user.display_name|default:_("Volunteer") }}</span><span class="home-meta">{{ entry.minutes|duration }} · {{ entry.worked_on|date:"DATE_FORMAT" }}</span></li>{% endfor %}</ul>
+  {% else %}<p>{% translate "Verified hours appear here once you confirm the first entry from a volunteer." %}</p>{% endif %}
+  <a class="home-link" href="{% url "hours:queue" org=org.slug %}">{% translate "Verify hours" %}</a>
+</section>
+<div class="home-centre home-pair">
+  <section class="card home-card" aria-labelledby="team-title">
+    <h2 id="team-title">{% translate "Your team" %}</h2>
+    <p>{% blocktranslate trimmed with count=people %}People on the team: {{ count }}{% endblocktranslate %}</p>
+    <a class="home-link" href="{% url "orgs:team" org=org.slug %}">{% translate "See the team" %}</a>
+  </section>
+  <section class="card home-card" aria-labelledby="posts-title">
+    <h2 id="posts-title">{% translate "Posts to the community" %}</h2>
+    <p>{% translate "Soon you can share news and photos with your volunteers here. This arrives in a later release." %}</p>
+  </section>
+</div>

@@ -10,8 +10,8 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_http_methods, require_safe
 
 from apps.events import services as days
-from apps.hours import services as hours
 
+from . import dashboard as overview
 from . import services
 from .access import manage
 from .forms import OrganizationForm, RegisterForm
@@ -92,16 +92,18 @@ def page(request, org):
 @require_safe
 @manage
 def dashboard(request, org, mine):
+    """The team's start page: a nonprofit sees its hours, days and calendar, a business its plan and facts (docs/MOCKUPS.md)."""
     context = {
         "org": org,
         "mine": mine,
+        "dash": overview.build(org),
         "people": org.memberships.count(),
-        "soon": days.for_org(org, soon=True) if org.kind == "nonprofit" else [],
-        "hours": hours.totals_for_org(org) if org.kind == "nonprofit" else None,
+        "can_edit": services.may_edit(mine.role),
+        "can_invite": services.may_manage_team(mine.role),
+        "can_post": org.is_approved and days.runs_days(org) and days.may_run_days(mine.role),
+        "registry_badge": registry.badge(org),
     }
-    return render(
-        request, "orgs/dashboard.html", context | {"can_edit": services.may_edit(mine.role)}
-    )
+    return render(request, "orgs/dashboard.html", context)
 
 
 @require_http_methods(["GET", "POST"])

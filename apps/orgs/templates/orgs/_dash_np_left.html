@@ -1,0 +1,16 @@
+{# Nonprofit left column: the verified hours as a very large number, the blue Pending logged hours button with the waiting count and, when entries are overdue, a red block with its button. #}
+{% load i18n %}
+<section class="home-left" aria-label="{% translate 'Your hours' %}">
+  <div class="card home-stats">
+    <p class="home-figure">{{ dash.verified_hours|floatformat:"-2" }}</p>
+    <p class="home-figure-label">{% translate "Total Better Volunteer hours registered" %}</p>
+  </div>
+  <div class="home-tables">
+    <a class="btn btn-blue" href="{% url 'hours:queue' org=org.slug %}">{% translate "Pending logged hours" %}<span class="btn-count">{{ dash.waiting }}</span></a>
+  </div>
+  {% if dash.overdue %}<div class="card org-overdue" role="status">
+    <h2>{% translate "You have overdue entries" %}</h2>
+    <p>{% blocktranslate trimmed with count=dash.overdue %}Overdue: {{ count }}{% endblocktranslate %}</p>
+    <a class="btn btn-red" href="{% url 'hours:queue' org=org.slug %}">{% translate "View overdue" %}</a>
+  </div>{% endif %}
+</section>

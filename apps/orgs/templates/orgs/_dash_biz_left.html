@@ -1,0 +1,13 @@
+{# Business left column: the framed box with the sponsorship plan name (or No plan yet), the orange Sponsorship options button once the plans page exists, and links to the business profile for owners and admins and to the team. #}
+{% load i18n %}
+<section class="home-left" aria-label="{% translate 'Sponsorship' %}">
+  <div class="card plan-frame">
+    <p class="home-label">{% translate "Sponsorship plan" %}</p>
+    <p class="plan-name{% if not dash.plan_name %} is-none{% endif %}">{% if dash.plan_name %}{{ dash.plan_name }}{% else %}{% translate "No plan yet" %}{% endif %}</p>
+  </div>
+  <div class="home-tables">
+    {% if dash.plans_url %}<a class="btn btn-orange" href="{{ dash.plans_url }}">{% translate "Sponsorship options" %}</a>{% endif %}
+    {% if can_edit %}<a class="btn btn-blue" href="{% url "orgs:edit" org=org.slug %}">{% translate "Business profile" %}</a>{% endif %}
+    <a class="btn btn-blue" href="{% url "orgs:team" org=org.slug %}">{% translate "Team" %}</a>
+  </div>
+</section>

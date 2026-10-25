@@ -194,51 +194,11 @@ msgid "View your public page"
 msgstr ""
 
 #: apps/orgs/templates/orgs/dashboard.html
-msgid "At a glance"
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "Waiting for verification"
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "No hours are waiting. Volunteers' hours appear here for you to confirm."
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "Totals"
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "Verified hours and volunteers add up here after your first volunteer day."
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "Rewards"
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "You have not offered a reward yet. Rewards for volunteers are coming soon."
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "Redemptions"
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "When volunteers use your rewards, the count appears here."
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
 msgid "Team"
 msgstr ""
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "See the team"
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "%(count)s person runs this organization.{% plural %}%(count)s people run this organization."
 msgstr ""
 
 #: apps/orgs/templates/orgs/edit.html
@@ -369,32 +329,12 @@ msgstr ""
 msgid "Coming up"
 msgstr ""
 
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "No volunteer day starts in the next 24 hours. When one is on, its live check-in board opens here."
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "Volunteer days"
-msgstr ""
-
 #: apps/orgs/templates/orgs/page.html
 msgid "Upcoming volunteer days"
 msgstr ""
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Verify hours"
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "%(count)s entry is waiting.{% plural %}%(count)s entries are waiting."
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "%(count)s is overdue.{% plural %}%(count)s are overdue."
-msgstr ""
-
-#: apps/orgs/templates/orgs/dashboard.html
-msgid "%(time)s verified from %(count)s volunteer.{% plural %}%(time)s verified from %(count)s volunteers."
 msgstr ""
 
 #: apps/orgs/forms.py
@@ -543,4 +483,152 @@ msgstr ""
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Source: %(source)s"
+msgstr ""
+
+#: apps/orgs/_probe1.txt
+msgid "Today"
+msgstr ""
+
+#: apps/orgs/_probe2.txt
+msgid "Open the live check-in board"
+msgstr ""
+
+#: apps/orgs/_probe2.txt
+msgid "No volunteer day today."
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_biz_centre.html
+msgid "About your business"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_biz_centre.html
+msgid "Company name"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_biz_centre.html
+msgid "Sponsorship plan"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_biz_centre.html
+msgid "No plan yet"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_biz_centre.html
+msgid "Sponsoring and rewards"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_biz_centre.html
+msgid "Sponsoring a volunteer day and thanking volunteers with gifts arrive in later releases. Your profile and team are ready for them."
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_biz_left.html
+msgid "Sponsorship"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_biz_left.html
+msgid "Sponsorship options"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_biz_left.html
+msgid "Business profile"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_biz_right.html
+msgid "Calendar"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_biz_right.html
+msgid "Days your business hosts or sponsors show a dot here. Sponsoring arrives in a later release."
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_biz_right.html
+msgid "Invite staff to join us"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "See all volunteer days"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "No volunteer day is planned yet."
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Post your first volunteer day"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Recently verified hours"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Verified hours appear here once you confirm the first entry from a volunteer."
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Your team"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Posts to the community"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Soon you can share news and photos with your volunteers here. This arrives in a later release."
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "Your hours"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "Total Better Volunteer hours registered"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "Pending logged hours"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "You have overdue entries"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "View overdue"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_np_right.html
+msgid "Add a volunteer day"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_np_right.html
+msgid "Only owners, admins and coordinators can post or change volunteer days."
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_np_right.html
+msgid "You can post volunteer days once your organization is approved."
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_np_right.html
+msgid "Categories"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "Edit your page"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_day.html
+msgid "Signed up: %(count)s of %(capacity)s"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_day.html
+msgid "Signed up: %(count)s"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "People on the team: %(count)s"
+msgstr ""
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "Overdue: %(count)s"
 msgstr ""
