@@ -1,0 +1,285 @@
+/* Contributions profile: the header card (avatar, name, badge, thermometer), stat tiles, badges, the visibility choice and the share card; one column on phones (logical properties only). */
+.profile-section > h2 {
+  text-align: start;
+}
+
+.profile-note {
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+}
+
+.profile-note a,
+.profile-hint a,
+.empty a {
+  color: var(--link);
+  font-weight: 700;
+}
+
+/* Header card: a bar in the level's colour on top, who it is, then how far to the next fruit */
+.profile-card {
+  position: relative;
+  display: grid;
+  gap: var(--s-5);
+  padding: var(--s-6) var(--s-4) var(--s-5);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+}
+
+.profile-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 6px;
+  background: var(--level, var(--accent));
+}
+
+.profile-id {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.profile-id h1 {
+  margin: 0 0 var(--s-2);
+  font-size: var(--fs-4);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.profile-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 4rem;
+  block-size: 4rem;
+  border-radius: 50%;
+  background: var(--level, var(--c-teal));
+  color: var(--level-ink, var(--c-ink));
+  font-size: var(--fs-3);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.profile-avatar .icon {
+  inline-size: 55%;
+  block-size: 55%;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+}
+
+.profile-level {
+  margin: var(--s-2) 0 0;
+  color: var(--text-muted);
+}
+
+.profile-hint {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+@container section (min-width: 40rem) {
+  .profile-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--s-7);
+    padding-inline: var(--s-7);
+  }
+
+  .profile-hint {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Stat tiles: two across on phones, four on wide screens */
+.profile-tiles,
+.profile-badges {
+  display: grid;
+  gap: var(--s-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-tiles .tile {
+  padding: var(--s-4);
+}
+
+.profile-section .empty {
+  margin-block-start: var(--s-4);
+}
+
+@container section (min-width: 40rem) {
+  .profile-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Badges */
+.profile-badges {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.profile-badge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  padding: var(--s-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.profile-badge-note {
+  flex-basis: 100%;
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+}
+
+@container section (min-width: 40rem) {
+  .profile-badges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Who can see it */
+.profile-visibility {
+  display: grid;
+  gap: var(--s-4);
+  margin-block-start: var(--s-4);
+}
+
+.profile-choices {
+  display: grid;
+  gap: var(--s-3);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.profile-choices .choice {
+  align-items: flex-start;
+}
+
+.profile-choices .choice input {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin-block-start: 0.15rem;
+}
+
+.profile-fineprint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+}
+
+.profile-visibility .btn {
+  justify-self: start;
+}
+
+/* Share card: what a shared link says about the member, drawn like a small card */
+.share-card {
+  display: grid;
+  gap: var(--s-2);
+  max-inline-size: 26rem;
+  margin: var(--s-4) auto 0;
+  padding: var(--s-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-block-start: 6px solid var(--level, var(--accent));
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-2);
+}
+
+.share-card p {
+  margin: 0;
+}
+
+.share-brand {
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+  font-weight: var(--fw-strong);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.share-name {
+  font-size: var(--fs-3);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.share-level,
+.share-hours {
+  color: var(--text-muted);
+}
+
+.share-card .thermo-bar {
+  margin-block: var(--s-2);
+}
+
+.profile-link {
+  display: grid;
+  gap: var(--s-2);
+  max-inline-size: 26rem;
+  margin: var(--s-4) auto 0;
+}
+
+.profile-link label {
+  font-weight: var(--fw-strong);
+}
+
+.profile-link input {
+  inline-size: 100%;
+  min-block-size: 48px;
+  padding-inline: var(--s-3);
+  background: var(--surface-2);
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font: inherit;
+}
+
+.profile-link input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.profile-link p {
+  margin: 0;
+}
+
+.profile-link a {
+  color: var(--link);
+  font-weight: 700;
+}
+
+/* Join prompt under someone else's profile */
+.profile-join {
+  text-align: center;
+}
+
+.profile-join h2 {
+  text-align: center;
+}
+
+.profile-join p {
+  margin: var(--s-3) auto 0;
+  max-inline-size: 34rem;
+  color: var(--text-muted);
+}
+
+.profile-join .actions {
+  justify-content: center;
+}

@@ -1,0 +1,246 @@
+#
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/profiles/badges.py
+msgid "Regular"
+msgstr ""
+
+#: apps/profiles/badges.py
+msgid "First responder"
+msgstr ""
+
+#: apps/profiles/badges.py
+msgid "Mentor"
+msgstr ""
+
+#: apps/profiles/badges.py
+msgid "Connector"
+msgstr ""
+
+#: apps/profiles/badges.py
+msgid "Giver"
+msgstr ""
+
+#: apps/profiles/badges.py
+msgid "Reviewer"
+msgstr ""
+
+#: apps/profiles/badges.py
+msgid "Bronze"
+msgstr ""
+
+#: apps/profiles/badges.py
+msgid "Silver"
+msgstr ""
+
+#: apps/profiles/badges.py
+msgid "Gold"
+msgstr ""
+
+#: apps/profiles/models.py
+msgid "Only me"
+msgstr ""
+
+#: apps/profiles/models.py
+msgid "Anyone with the link"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_badges.html
+msgid "Badges"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_badges.html
+msgid "No badges yet"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_badges.html
+msgid "Find a volunteer day"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_badges.html
+msgid "Longest run: %(weeks)s weeks in a row"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_badges.html
+msgid "Volunteer in %(weeks)s weeks in a row to earn %(badge)s, %(tier)s."
+msgstr ""
+
+#: apps/profiles/templates/profiles/_header.html
+msgid "Your profile"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_header.html
+msgid "A Better Volunteer"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_header.html
+msgid "Add your name in Settings so others know who you are."
+msgstr ""
+
+#: apps/profiles/templates/profiles/_header.html
+msgid "Open Settings"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_join.html
+msgid "Volunteer too"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_join.html
+msgid "Every verified hour counts towards your own profile, level and rewards."
+msgstr ""
+
+#: apps/profiles/templates/profiles/_join.html
+msgid "Join and become a Better Volunteer"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_share.html
+msgid "Share your profile"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_share.html
+msgid "Better Volunteer"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_share.html
+msgid "Your profile link"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_share.html
+msgid "Open the page as others see it"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_share.html
+msgid "Your profile is private"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_share.html
+msgid "Choose Anyone with the link above and save, and your link and share card appear here."
+msgstr ""
+
+#: apps/profiles/templates/profiles/_share.html
+msgid "Verified volunteer hours: %(hours)s"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_thermo_bar.html
+msgid "Progress to the next fruit"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_thermo_bar.html
+msgid "Top fruit reached"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_thermo_bar.html
+msgid "%(hours)s h to %(fruit)s"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_thermo_tube.html
+msgid "Thank you for every hour."
+msgstr ""
+
+#: apps/profiles/templates/profiles/_thermo_tube.html
+msgid "Progress to the next fruit: %(percent)s percent"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_thermo_tube.html
+msgid "Next: level %(number)s"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_tiles.html
+msgid "Contributions"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_tiles.html
+msgid "Verified hours"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_tiles.html
+msgid "Days volunteered"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_tiles.html
+msgid "Nonprofits"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_tiles.html
+msgid "Causes"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_tiles.html
+msgid "Your profile fills in as hours are verified"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_tiles.html
+msgid "Only hours a nonprofit verifies count here."
+msgstr ""
+
+#: apps/profiles/templates/profiles/_tiles.html
+msgid "Log hours"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_tiles.html
+msgid "No verified hours yet"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_visibility.html
+msgid "Who can see your profile"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_visibility.html
+msgid "Nobody else can open this page. This is the default."
+msgstr ""
+
+#: apps/profiles/templates/profiles/_visibility.html
+msgid "Anyone who has your link can open it. Search engines are asked not to list it."
+msgstr ""
+
+#: apps/profiles/templates/profiles/_visibility.html
+msgid "A public page shows your name, level, verified hours, days, the number of nonprofits and causes, and your badges. It never shows your email address, which nonprofits, dates or places. You can go back to private at any time."
+msgstr ""
+
+#: apps/profiles/templates/profiles/_visibility.html
+msgid "Save"
+msgstr ""
+
+#: apps/profiles/templates/profiles/profile.html
+msgid "My profile"
+msgstr ""
+
+#: apps/profiles/templates/profiles/profile.html
+msgid "Better Volunteer logo"
+msgstr ""
+
+#: apps/profiles/templates/profiles/profile.html
+msgid "This is how others see your profile."
+msgstr ""
+
+#: apps/profiles/templates/profiles/profile.html
+msgid "Only you can see this page, because your profile is private."
+msgstr ""
+
+#: apps/profiles/templates/profiles/profile.html
+msgid "Back to my profile"
+msgstr ""
+
+#: apps/profiles/views.py
+msgid "%(name)s on Better Volunteer"
+msgstr ""
+
+#: apps/profiles/views.py
+msgid "%(level)s. Verified volunteer hours: %(hours)s."
+msgstr ""
+
+#: apps/profiles/views.py
+msgid "Choose who can see your profile."
+msgstr ""
+
+#: apps/profiles/views.py
+msgid "Your profile is public: anyone with the link can see it."
+msgstr ""
+
+#: apps/profiles/views.py
+msgid "Your profile is private: only you can see it."
+msgstr ""

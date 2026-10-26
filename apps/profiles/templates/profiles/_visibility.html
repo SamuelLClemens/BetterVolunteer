@@ -1,0 +1,14 @@
+{# Who sees the profile: only the owner (the default) or anyone with the link; says exactly what a public page shows and what it never shows. A plain POST form, so it works without JavaScript. #}
+{% load i18n %}<section class="section profile-section" aria-labelledby="visibility-title">
+  <h2 id="visibility-title">{% translate "Who can see your profile" %}</h2>
+  <form class="card profile-visibility" method="post" action="{% url 'profiles:visibility' %}">
+    {% csrf_token %}
+    <fieldset class="profile-choices">
+      <legend class="visually-hidden">{% translate "Who can see your profile" %}</legend>
+      <label class="choice"><input type="radio" name="visibility" value="private"{% if not profile.is_public %} checked{% endif %}> <span><strong>{% translate "Only me" %}</strong><br>{% translate "Nobody else can open this page. This is the default." %}</span></label>
+      <label class="choice"><input type="radio" name="visibility" value="public"{% if profile.is_public %} checked{% endif %}> <span><strong>{% translate "Anyone with the link" %}</strong><br>{% translate "Anyone who has your link can open it. Search engines are asked not to list it." %}</span></label>
+    </fieldset>
+    <p class="profile-fineprint">{% translate "A public page shows your name, level, verified hours, days, the number of nonprofits and causes, and your badges. It never shows your email address, which nonprofits, dates or places. You can go back to private at any time." %}</p>
+    <button class="btn btn-primary" type="submit">{% translate "Save" %}</button>
+  </form>
+</section>

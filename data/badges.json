@@ -1,0 +1,72 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "Badges per contribution type, each in tiers (docs/VISION.md section 7). A tier is earned for good: a member never loses a badge. Only badges whose measure is built are awarded today (see MEASURES in apps/profiles/badges.py); the others wait for the slice named in needs and show nothing until then. weeks_in_a_row is the longest run of calendar weeks (Monday to Sunday) that each hold at least one verified hour. Every threshold is the founder's to confirm.",
+  "badges": [
+    {
+      "slug": "regular",
+      "name": "Regular",
+      "measure": "weeks_in_a_row",
+      "needs": null,
+      "tiers": [
+        {"name": "Bronze", "at": 4},
+        {"name": "Silver", "at": 12},
+        {"name": "Gold", "at": 26}
+      ]
+    },
+    {
+      "slug": "first-responder",
+      "name": "First responder",
+      "measure": "disaster_days",
+      "needs": "disaster-relief days, not planned",
+      "tiers": [
+        {"name": "Bronze", "at": 1},
+        {"name": "Silver", "at": 3},
+        {"name": "Gold", "at": 6}
+      ]
+    },
+    {
+      "slug": "mentor",
+      "name": "Mentor",
+      "measure": "newcomers_guided",
+      "needs": "C13 roles and waitlists",
+      "tiers": [
+        {"name": "Bronze", "at": 1},
+        {"name": "Silver", "at": 5},
+        {"name": "Gold", "at": 15}
+      ]
+    },
+    {
+      "slug": "connector",
+      "name": "Connector",
+      "measure": "people_invited",
+      "needs": "C12 invites",
+      "tiers": [
+        {"name": "Bronze", "at": 1},
+        {"name": "Silver", "at": 5},
+        {"name": "Gold", "at": 15}
+      ]
+    },
+    {
+      "slug": "giver",
+      "name": "Giver",
+      "measure": "benefits_donated",
+      "needs": "G6 donate and the Community Pool",
+      "tiers": [
+        {"name": "Bronze", "at": 1},
+        {"name": "Silver", "at": 5},
+        {"name": "Gold", "at": 15}
+      ]
+    },
+    {
+      "slug": "reviewer",
+      "name": "Reviewer",
+      "measure": "reviews_written",
+      "needs": "C8 reviews",
+      "tiers": [
+        {"name": "Bronze", "at": 1},
+        {"name": "Silver", "at": 5},
+        {"name": "Gold", "at": 15}
+      ]
+    }
+  ]
+}

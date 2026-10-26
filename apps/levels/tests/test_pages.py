@@ -187,7 +187,7 @@ def test_a_deleted_account_leaves_no_card_and_its_old_token_is_rejected(client, 
 def test_member_home_shows_the_level_and_links_to_the_card_and_the_ladder(client, climber):
     client.force_login(climber)
     html = client.get("/en/home/").content.decode()
-    assert 'aria-label="Level 5, Cranberry"' in html and "to reach level 6" in html
+    assert 'aria-label="Level 5, Cranberry"' in html and "h to Date</bdi>" in html
     assert 'href="/en/card/"' in html and 'href="/en/levels/"' in html
 
 
@@ -211,7 +211,7 @@ def test_the_business_check_names_a_new_member_a_better_volunteer_with_no_fruit(
 def test_member_home_shows_a_new_member_as_a_better_volunteer(client, volunteer):
     client.force_login(volunteer)
     html = client.get("/en/home/").content.decode()
-    assert "Better Volunteer" in html and "more to reach level 1" in html
+    assert "Better Volunteer" in html and "<bdi>8 h to Apple</bdi>" in html
 
 
 def test_the_card_draws_the_link_as_a_qr_code(client, climber):
