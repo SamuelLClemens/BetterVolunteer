@@ -1,4 +1,4 @@
-{# Page skeleton: language and text direction, links to every language version, shell, messages, the content block and page scripts. #}
+{# Page skeleton: language and text direction, links to every language version, a meta block for pages that add tags (Open Graph), shell, messages, the content block and page scripts. #}
 {% load static i18n %}{% get_current_language as LANG %}{% get_current_language_bidi as RTL %}
 <!doctype html>
 <html lang="{{ LANG }}" dir="{% if RTL %}rtl{% else %}ltr{% endif %}">
@@ -7,6 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{% translate "Better Volunteer" %}{% endblock %}</title>
   <meta name="description" content="{% block description %}{% translate "A network of volunteers, nonprofits and businesses empowering community service" %}{% endblock %}">
+  {% block meta %}{% endblock %}
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#0e1517" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f6fafa" media="(prefers-color-scheme: light)">

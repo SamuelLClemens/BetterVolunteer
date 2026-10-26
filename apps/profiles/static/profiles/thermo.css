@@ -1,0 +1,85 @@
+/* Thermometer: the compact bar's caption and the vertical tube drawn from SVG attributes computed in Python; fills use the colour of the fruit being climbed towards (logical properties only). */
+.thermo-bar {
+  display: grid;
+  gap: var(--s-2);
+  color: var(--level, var(--accent));
+}
+
+.thermo-text {
+  margin: 0;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--fw-strong);
+}
+
+.thermo-tube {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  margin: 0;
+  color: var(--level, var(--accent));
+}
+
+.thermo-svg {
+  flex: none;
+  inline-size: 3.25rem;
+  block-size: auto;
+  overflow: visible;
+}
+
+/* The drawing has no text, so mirroring it for right-to-left languages only moves the tick marks */
+[dir="rtl"] .thermo-svg {
+  transform: scaleX(-1);
+}
+
+.thermo-edge {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 3;
+}
+
+.thermo-well {
+  fill: var(--surface-2);
+  stroke: none;
+}
+
+.thermo-fill {
+  fill: currentcolor;
+}
+
+.thermo-tick {
+  stroke: var(--border-strong);
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+
+.thermo-caption {
+  display: grid;
+  gap: var(--s-1);
+  color: var(--text-muted);
+}
+
+.thermo-big {
+  color: var(--text);
+  font-size: var(--fs-3);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+@keyframes thermo-rise {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .thermo-rise {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: thermo-rise 1100ms var(--ease) both;
+  }
+}

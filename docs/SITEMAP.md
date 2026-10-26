@@ -45,7 +45,9 @@ does not exist yet.
 | `/card/` | `levels:card` | member card: own name, level, random card number and a link a business can check for 10 minutes (offline in F1, Wallet pass in D6) | C9 |
 | `/rewards/` | `rewards:mine` | level, discounts, vouchers, donate a reward | D2 |
 | `/people/` | `social:people` | people you may have met, following, invite | C12 |
-| `/profile/`, `/u/<handle>/` | `profiles:me`, `profiles:detail` | passport (members only by default) | C10 |
+| `/profile/` | `profiles:me` | my contributions profile: name, fruit badge, level, thermometer to the next fruit, stat tiles from verified hours, badges, and the visibility choice with the share link; always the signed-in person's own | C10 |
+| `/profile/visibility/` | `profiles:visibility` | choose who sees the profile: only me (the default) or anyone with the link; POST only, the owner | C10 |
+| `/u/<handle>/` | `profiles:detail` | the profile as others see it; 404 for everyone but the owner while it is private; a public one carries Open Graph tags (link preview) and `noindex` | C10 |
 | `/o/new/?kind=<door>&country=<US\|IL\|other>` | `orgs:new` | register a nonprofit or a business; a nonprofit in the US or Israel may add its EIN or amuta number and confirms the register's name and city before it is registered (the match goes to the admin reviewer, it never approves) | C2, C3 |
 | `/o/<org>/` | `orgs:page` | the organisation's public page | C2 |
 | `/o/<org>/manage/` | `orgs:dashboard` | three columns like the owner mock-ups: nonprofit hours, pending and overdue, days and calendar; business plan, facts and calendar | C2 |

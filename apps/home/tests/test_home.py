@@ -49,7 +49,7 @@ def test_a_new_member_sees_a_welcome_with_three_steps_and_the_way_to_the_first_l
     assert "Three steps to your first verified hour" in html
     for href in ("/en/opportunities/", "/en/calendar/", "/en/levels/"):
         assert f'<a href="{href}">' in html
-    assert "<bdi>8 h</bdi> more to reach level 1." in html
+    assert "<bdi>8 h to Apple</bdi>" in html
     assert "Better Volunteer member" in html
     assert 'class="home-figure">0<' in html
     assert "Total verified hours" in html
@@ -105,9 +105,9 @@ def test_the_rewards_button_appears_once_that_page_exists(client, busy, monkeypa
 
 def test_progress_toward_the_next_level_is_shown(client, busy):
     html = page(client, busy)
-    assert 'class="progress level-13"' in html
+    assert 'class="thermo-bar level-13"' in html and '<progress class="thermo" max="100"' in html
     assert re.search(r'value="\d+"', html)
-    assert "<bdi>50 h</bdi> more to reach level 13." in html  # Honeydew at 320 h, 270 h done
+    assert "<bdi>50 h to Honeydew</bdi>" in html  # Honeydew at 320 h, 270 h done
 
 
 def test_the_log_form_is_a_closed_details_that_posts_to_the_log_page(client, busy):

@@ -1,0 +1,5 @@
+{# The compact thermometer bar: a native progress element in the colour of the fruit being climbed towards, and "N h to <next fruit>". Use it through `{% thermo_bar standing %}` (profiles tags); the page loads levels/levels.css and profiles/thermo.css. #}
+{% load i18n %}<div class="thermo-bar level-{{ t.colour_level }}">
+  <progress class="thermo" max="100" value="{{ t.percent }}" aria-label="{% translate 'Progress to the next fruit' %}">{{ t.percent }}%</progress>
+  <p class="thermo-text">{% if t.at_top %}{% translate "Top fruit reached" %}{% else %}<bdi>{% blocktranslate trimmed with hours=t.hours_to_next fruit=t.next_fruit %}{{ hours }} h to {{ fruit }}{% endblocktranslate %}</bdi>{% endif %}</p>
+</div>

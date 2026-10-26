@@ -1,0 +1,7 @@
+{# The one next step for someone reading another member's public profile: a visitor is asked to join, a member to find a volunteer day. #}
+{% load i18n %}<section class="section profile-section profile-join" aria-labelledby="join-title">
+  <h2 id="join-title">{% translate "Volunteer too" %}</h2>
+  <p>{% translate "Every verified hour counts towards your own profile, level and rewards." %}</p>
+  <div class="actions">{% if user.is_authenticated %}<a class="btn btn-primary" href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a>
+    {% else %}{% url 'accounts:join' as join_url %}{% if join_url %}<a class="btn btn-primary" href="{{ join_url }}{{ next_query }}">{% translate "Join and become a Better Volunteer" %}</a>{% endif %}{% endif %}</div>
+</section>

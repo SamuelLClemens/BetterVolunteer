@@ -2,7 +2,7 @@
 {% extends "core/base.html" %}
 {% load i18n static %}
 {% block title %}{% translate "Home" %} · {{ block.super }}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'levels/ladder.css' %}"><link rel="stylesheet" href="{% static 'checkin/checkin.css' %}"><link rel="stylesheet" href="{% static 'home/home.css' %}"><link rel="stylesheet" href="{% static 'home/side.css' %}"><link rel="stylesheet" href="{% static 'home/feed.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'levels/ladder.css' %}"><link rel="stylesheet" href="{% static 'profiles/thermo.css' %}"><link rel="stylesheet" href="{% static 'checkin/checkin.css' %}"><link rel="stylesheet" href="{% static 'home/home.css' %}"><link rel="stylesheet" href="{% static 'home/side.css' %}"><link rel="stylesheet" href="{% static 'home/feed.css' %}">{% endblock %}
 {% block scripts %}<script src="{% static 'checkin/checkin.js' %}" defer></script>{% endblock %}
 {% block main_class %}home{% endblock %}
 {% block content %}
