@@ -52,6 +52,8 @@ def test_rejecting_with_a_note_through_the_edit_form_is_recorded(
         "status_note": "Please add a website.",
         "memberships-TOTAL_FORMS": "0",
         "memberships-INITIAL_FORMS": "0",
+        "documents-TOTAL_FORMS": "0",
+        "documents-INITIAL_FORMS": "0",
     }
     client.post(reverse("admin:orgs_organization_change", args=[pending.pk]), form)
     assert Organization.objects.get(pk=pending.pk).status_note == "Please add a website."

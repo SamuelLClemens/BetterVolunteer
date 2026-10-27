@@ -18,6 +18,12 @@ DETAILS = {
 }
 
 
+PDF = (
+    b"%PDF-1.4\n% synthetic test letter\n"  # the first bytes of a PDF: enough for the content check
+)
+CHURCH = {**DETAILS, "name": "Hillside Chapel", "country": "other"}  # in no register (G1c)
+
+
 def make_user(django_user_model, name):
     return django_user_model.objects.create_user(f"{name}@example.com", display_name=name.title())
 
@@ -62,6 +68,33 @@ def org(owner, admin_user, coordinator, staff_user):
     for user, role in ((admin_user, "admin"), (coordinator, "coordinator"), (staff_user, "staff")):
         Membership.objects.create(org=org, user=user, role=role)
     services.review(org, "approved", None)
+    return org
+
+
+@pytest.fixture
+def private_folder(settings, tmp_path):
+    """A test's own folder for claim documents, so the file system tells the truth about what was stored."""
+    settings.STORAGES = {
+        **settings.STORAGES,
+        "claim_documents": {
+            "BACKEND": "django.core.files.storage.FileSystemStorage",
+            "OPTIONS": {"location": str(tmp_path)},
+        },
+    }
+    return tmp_path
+
+
+def stored(folder):
+    """The names of the files kept for the reviewer."""
+    return sorted(path.name for path in (folder / "claims").glob("*"))
+
+
+@pytest.fixture
+def waiting(owner, admin_user, coordinator, staff_user):
+    """A church that registered by hand and waits for the reviewer, with one person in every role."""
+    org = services.register(owner, CHURCH)
+    for user, role in ((admin_user, "admin"), (coordinator, "coordinator"), (staff_user, "staff")):
+        Membership.objects.create(org=org, user=user, role=role)
     return org
 
 

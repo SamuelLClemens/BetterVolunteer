@@ -9,6 +9,7 @@ from django.utils.translation import gettext as _
 
 from apps.accounts import services as accounts
 
+from . import documents
 from .models import ROLES, Membership, Organization, TeamInvite
 from .registry import services as registry
 
@@ -109,6 +110,8 @@ def review(org, status, reviewer, note=""):
     org.status, org.status_note = status, note
     org.reviewed_by, org.reviewed_at = reviewer, timezone.now()
     org.save(update_fields=["status", "status_note", "reviewed_by", "reviewed_at"])
+    if status != "pending":
+        documents.purge(org)  # the proof is deleted once the claim is decided (legal item 18)
 
 
 # --- The team ---------------------------------------------------------------------------------
@@ -217,7 +220,7 @@ def hand_over(user):
 
 @accounts.exporter("organizations")
 def export(user):
-    """Part of "Download my data": the teams this person is on and the invitations waiting for them."""
+    """Part of "Download my data": the teams this person is on, the invitations waiting for them and the documents they gave a reviewer."""
     return {
         "teams": [
             {
@@ -232,4 +235,5 @@ def export(user):
             {"organization": invite.org.name, "role": invite.role}
             for invite in invitations_for(user)
         ],
+        "documents": documents.export(user),
     }

@@ -1,4 +1,4 @@
-"""Organizations (nonprofits and businesses), the people who run them with a role, pending team invitations, and the registry tables (C3)."""
+"""Organizations (nonprofits and businesses), the people who run them with a role, pending team invitations, the documents a church or public agency gives the reviewer (G1c), and the registry tables (C3)."""
 
 from django.conf import settings
 from django.core.validators import URLValidator
@@ -96,6 +96,42 @@ class TeamInvite(models.Model):
 
     def __str__(self):
         return f"{self.email} · {self.org} · {self.role}"
+
+
+DOCUMENT_KINDS = [
+    ("tax", _("Tax authority letter")),
+    ("body", _("Denomination or parent body letter")),
+    ("agency", _("Official letter for the agency")),
+    ("other", _("Another document")),
+]
+
+
+class ClaimDocument(models.Model):
+    """A document a church or public agency gave the reviewer. The bytes sit in the private `claim_documents` storage; they are deleted when the claim is decided and the row stays as the record (G1c)."""
+
+    org = models.ForeignKey(Organization, on_delete=models.CASCADE, related_name="documents")
+    kind = models.CharField(max_length=10, choices=DOCUMENT_KINDS)
+    stored_as = models.CharField(
+        max_length=60, blank=True
+    )  # random name in storage; empty once deleted
+    original_name = models.CharField(
+        max_length=120
+    )  # what the person called it; display only, never a path
+    content_type = models.CharField(
+        max_length=20
+    )  # found by reading the file, never from the browser
+    size = models.PositiveIntegerField()
+    uploaded_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+    purged_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["uploaded_at", "id"]
+
+    def __str__(self):
+        return f"{self.org} · {self.kind} · {self.original_name}"
 
 
 # --- Registry tables (C3) ---------------------------------------------------------------------

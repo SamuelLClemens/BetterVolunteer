@@ -1,6 +1,16 @@
-"""Test settings: development settings plus fast password hashing and the test client host."""
+"""Test settings: development settings plus fast password hashing, the test client host and a throw-away folder for claim documents."""
+
+import tempfile
 
 from .dev import *  # noqa: F403
+from .dev import STORAGES
 
 ALLOWED_HOSTS = ["testserver", "localhost"]
 PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
+STORAGES = {
+    **STORAGES,
+    "claim_documents": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        "OPTIONS": {"location": tempfile.mkdtemp(prefix="bv-claims-")},
+    },
+}

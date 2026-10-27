@@ -1,0 +1,47 @@
+{# Show who you are: a church or public agency adds up to 3 documents for the reviewer while its registration waits. Owners and admins add and take back; the rest read. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Show us who you are" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}">{% endblock %}
+{% block content %}
+<h1>{% translate "Show us who you are" %}</h1>
+<p class="auth-intro">{% translate "Churches and public agencies such as schools, libraries and parks are in no nonprofit register, so we ask for one document before we hand you the page. Only our review team can open it, and we delete it as soon as we have decided." %}</p>
+
+{% if form %}
+<section class="panel" aria-labelledby="add-title">
+  <h2 id="add-title">{% translate "Add a document" %}</h2>
+  {% if full %}<p>{% translate "You have added the most we accept (3). Take one back to add another." %}</p>
+  {% else %}
+  <p class="help">{% translate "For example a letter from the tax authority, from your denomination or district, or an official letter showing you act for the agency. Do not send identity cards, passports, bank details or anyone’s home address." %}</p>
+  <form class="form proof-form" method="post" enctype="multipart/form-data" action="{% url 'orgs:proof' org=org.slug %}">
+    {% csrf_token %}
+    {% include "accounts/_fields.html" %}
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Add the document" %}</button></div>
+  </form>
+  {% endif %}
+</section>
+{% elif waiting and not can_edit %}
+<p class="auth-intro">{% translate "Owners and admins add the documents. Ask one of them if something is still missing." %}</p>
+{% endif %}
+
+<section class="panel" aria-labelledby="added-title">
+  <h2 id="added-title">{% translate "Documents for the review" %}</h2>
+  {% if rows %}
+  <ul class="team">
+    {% for doc in rows %}<li class="team-row">
+      <p><strong><bdi>{{ doc.original_name }}</bdi></strong></p>
+      <p class="help proof-meta"><span>{{ doc.get_kind_display }}</span><span>{{ doc.size|filesizeformat }}</span><span>{{ doc.uploaded_at|date:"SHORT_DATE_FORMAT" }}</span>{% if doc.purged_at %}<span>{% translate "Deleted after the review" %}</span>{% endif %}</p>
+      {% if form and doc.stored_as %}<div class="team-controls">
+        <form method="post" action="{% url 'orgs:proof_delete' org=org.slug pk=doc.pk %}">
+          {% csrf_token %}<button class="btn btn-danger" type="submit">{% translate "Take it back" %}</button>
+        </form>
+      </div>{% endif %}
+    </li>{% endfor %}
+  </ul>
+  {% else %}
+  <p>{% translate "Nothing added yet." %}{% if form %} {% translate "Add one above and we will look at your registration with it." %}{% endif %}</p>
+  {% endif %}
+  <p class="proof-back"><a href="{% url 'orgs:dashboard' org=org.slug %}">{% translate "Back to your dashboard" %}</a></p>
+</section>
+{% endblock %}

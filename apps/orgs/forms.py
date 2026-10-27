@@ -1,11 +1,12 @@
-"""Forms: register or edit an organization's page, and invite someone to the team."""
+"""Forms: register or edit an organization's page, give the reviewer a document, and invite someone to the team."""
 
 import json
 
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
-from .models import ROLES, Organization
+from . import documents
+from .models import DOCUMENT_KINDS, ROLES, Organization
 from .registry import ADAPTERS, InvalidIdentifier
 from .registry import services as registry
 
@@ -85,6 +86,27 @@ class RegisterForm(OrganizationForm):
             except InvalidIdentifier as error:
                 self.add_error("identifier", str(error))
         return data
+
+
+class ClaimDocumentForm(forms.Form):
+    """One document for the reviewer: what it is, and a PDF, JPG or PNG that the rules check by content."""
+
+    kind = forms.ChoiceField(label=_("What is this document?"), choices=DOCUMENT_KINDS)
+    document = forms.FileField(
+        label=_("File"),
+        help_text=_(
+            "PDF, JPG or PNG, up to 5 MB. Only our review team can open it, and we delete it once we have decided."
+        ),
+        widget=forms.FileInput(attrs={"accept": ".pdf,.jpg,.jpeg,.png"}),
+    )
+
+    def clean_document(self):
+        upload = self.cleaned_data["document"]
+        try:
+            documents.check(upload)
+        except documents.DocumentError as error:
+            raise forms.ValidationError(str(error)) from error
+        return upload
 
 
 class InviteForm(forms.Form):
