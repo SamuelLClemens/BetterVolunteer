@@ -1,4 +1,6 @@
-"""Local development settings: debug on, SQLite, local hosts, and the local-only crowd hero."""
+"""Local development settings: debug on, SQLite, local hosts, private folder for claim documents, and the local-only crowd hero."""
+
+from django.conf import global_settings
 
 from .base import *  # noqa: F403
 from .base import BASE_DIR, SECRET_KEY, STATICFILES_DIRS
@@ -14,3 +16,13 @@ MAILERS = {"default": {"BACKEND": "django.core.mail.backends.console.EmailBacken
 LOCAL_ASSETS = BASE_DIR / "local-assets"
 if LOCAL_ASSETS.exists():
     STATICFILES_DIRS = [*STATICFILES_DIRS, ("local", LOCAL_ASSETS)]
+
+# Claim documents (G1c) are kept in a private folder that is never served or committed. Production has no such entry
+# until the go-live session sets up a private bucket, so the document step stays off there (docs/HANDOFF.md).
+STORAGES = {
+    **global_settings.STORAGES,
+    "claim_documents": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        "OPTIONS": {"location": BASE_DIR / "private-media"},
+    },
+}

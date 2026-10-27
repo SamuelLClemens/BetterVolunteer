@@ -12,7 +12,7 @@ from django.views.decorators.http import require_http_methods, require_safe
 from apps.events import services as days
 
 from . import dashboard as overview
-from . import services
+from . import documents, services
 from .access import manage
 from .forms import OrganizationForm, RegisterForm
 from .models import COUNTRIES, KINDS, Organization
@@ -72,6 +72,8 @@ def _register(request, form, result):
         request,
         _("Your organization is registered. Only your team can see its page until we approve it."),
     )
+    if documents.asked(org):  # in no register (a church, a school, a library): proof comes next
+        return redirect("orgs:proof", org=org.slug)
     return redirect("orgs:dashboard", org=org.slug)
 
 
@@ -105,6 +107,8 @@ def dashboard(request, org, mine):
         "can_post": org.is_approved and days.runs_days(org) and days.may_run_days(mine.role),
         "registry_badge": registry.badge(org),
     }
+    context["proof_asked"] = services.may_edit(mine.role) and documents.asked(org)
+    context["proof_added"] = context["proof_asked"] and org.documents.exists()
     return render(request, "orgs/dashboard.html", context)
 
 

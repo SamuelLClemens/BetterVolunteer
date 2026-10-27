@@ -1,5 +1,12 @@
-{# Nonprofit centre: days of today and later with sign-up counts and the live check-in board, recently verified hours, and two calm cards for the team and for posts that arrive later. Every empty state names the next step. #}
+{# Nonprofit centre: a card asking a church or agency for its document while it waits, days of today and later with sign-up counts and the live check-in board, recently verified hours, and two calm cards for the team and for posts that arrive later. Every empty state names the next step. #}
 {% load i18n hours %}
+{% if proof_asked %}<section class="home-centre card home-card" aria-labelledby="proof-title">
+  <h2 id="proof-title">{% translate "Show us who you are" %}</h2>
+  {% if proof_added %}<p>{% translate "We have your document and will review your registration. You can add another or take one back." %}</p>
+  <a class="home-link" href="{% url "orgs:proof" org=org.slug %}">{% translate "See your documents" %}</a>
+  {% else %}<p>{% translate "A church or public agency is in no nonprofit register. Add a document and we can review your registration." %}</p>
+  <a class="home-link" href="{% url "orgs:proof" org=org.slug %}">{% translate "Add a document" %}</a>{% endif %}
+</section>{% endif %}
 <div class="home-centre home-pair">
   <section class="card home-card" aria-labelledby="today-title">
     <h2 id="today-title">{% translate "Today" %}</h2>

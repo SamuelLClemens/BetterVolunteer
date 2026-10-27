@@ -69,6 +69,9 @@ does not exist yet.
 | `/o/<org>/manage/volunteers/reviews/<id>/reply/` | `ratings:reply` | answer a review once, in public (POST only) | C8 |
 | `/o/<org>/manage/offers/`, `…/scan/` | `rewards:offers`, `rewards:scan` | rewards on offer; scan a member card | D2 |
 | `/o/<org>/manage/team/`, `…/page/` | `orgs:team`, `orgs:edit` | people and roles; edit the public page | C2 |
+| `/o/<org>/manage/proof/` | `orgs:proof` | show who you are: a church or public agency (school, library, park) that is in no register adds up to 3 documents (PDF, JPG or PNG, 5 MB each) for the reviewer while its registration waits; owners and admins add, the rest read; 404 where private file storage is not set up | G1c |
+| `/o/<org>/manage/proof/<id>/delete/` | `orgs:proof_delete` | take a document back (POST only, owners and admins, while the registration waits) | G1c |
+| `/proof/<id>/` | `orgs:proof_file` | staff only (404 for everyone else): the document as a download, never shown inside a page | G1c |
 | `/invitations/<id>/` | `orgs:invitation` | accept or decline a team invitation (buttons on member home, POST only) | C2 |
 | `/o/<org>/manage/plan/` | `sponsors:plan` | plan, post quota, "Amplified by" | D1 |
 | `/styleguide/` | `core:styleguide` | staff only (404 for everyone else, `noindex`): colours with measured contrast, type for every script, icons, and every shared part in light, dark, left-to-right and right-to-left | B2 |

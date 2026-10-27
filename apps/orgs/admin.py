@@ -2,12 +2,13 @@
 
 from django.contrib import admin, messages
 from django.db.models import Exists, OuterRef
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.html import format_html, format_html_join
 from django.utils.safestring import mark_safe
 
-from . import services
-from .models import Membership, Organization, RegistryClaim, TeamInvite
+from . import documents, services
+from .models import ClaimDocument, Membership, Organization, RegistryClaim, TeamInvite
 from .registry import services as registry
 
 
@@ -15,6 +16,37 @@ class MembershipInline(admin.TabularInline):
     model = Membership
     extra = 0
     raw_id_fields = ("user",)
+
+
+class ClaimDocumentInline(admin.TabularInline):
+    """What the registrant gave the reviewer: open each as a download; the files are deleted when the claim is decided."""
+
+    model = ClaimDocument
+    extra = 0
+    can_delete = False
+    fields = (
+        "kind",
+        "original_name",
+        "content_type",
+        "size",
+        "uploaded_by",
+        "uploaded_at",
+        "download",
+    )
+    readonly_fields = fields
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    @admin.display(description="Document")
+    def download(self, doc):
+        """A link to the staff-only download (the file is never shown inline); gone once the claim is decided."""
+        if not doc.stored_as:
+            return f"Deleted {doc.purged_at:%Y-%m-%d}" if doc.purged_at else "—"
+        return format_html('<a href="{}">Download</a>', reverse("orgs:proof_file", args=[doc.pk]))
 
 
 @admin.register(Organization)
@@ -29,7 +61,7 @@ class OrganizationAdmin(admin.ModelAdmin):
         "registry_info", "status", "status_note", "created_at", "reviewed_at", "reviewed_by",
     )  # fmt: skip
     readonly_fields = ("slug", "registry_info", "created_at", "reviewed_at", "reviewed_by")
-    inlines = [MembershipInline]
+    inlines = [MembershipInline, ClaimDocumentInline]
     actions = ["approve"]
 
     def get_queryset(self, request):
@@ -81,6 +113,8 @@ class OrganizationAdmin(admin.ModelAdmin):
         if "status" in form.changed_data:
             obj.reviewed_by, obj.reviewed_at = request.user, timezone.now()
         super().save_model(request, obj, form, change)
+        if "status" in form.changed_data and obj.status != "pending":
+            documents.purge(obj)  # a decision made on the edit form deletes the proof too
 
     @admin.action(description="Approve the selected organizations")
     def approve(self, request, queryset):

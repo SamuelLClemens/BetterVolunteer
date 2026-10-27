@@ -29,7 +29,9 @@ def test_registering_creates_a_pending_organization_owned_by_the_person(client, 
     response = client.post(url("new"), PAYLOAD)
     org = Organization.objects.get()
     assert response.status_code == 302
-    assert response["Location"] == url("dashboard", org)
+    assert response["Location"] == url(
+        "proof", org
+    )  # no register number: the document step comes first (G1c)
     assert org.status == "pending" and org.slug == "city-shelter"
     assert Membership.objects.get(org=org, user=stranger).role == "owner"
 
