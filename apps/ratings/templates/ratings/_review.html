@@ -1,0 +1,26 @@
+{# One public review: stars and aspects, a first name with the verified mark, the words, the nonprofit's single reply and, when `reasons` is given, the report form for signed-in people. #}
+{% load i18n hours ratings %}
+<li class="card review" id="review-{{ review.pk }}">
+  <div class="review-head">
+    {% include "ratings/_stars.html" with value=review.stars %}
+    <p class="review-who"><strong>{{ review.user|first_name }}</strong> <span class="chip">{% include "core/_icon.html" with name="badge-check" %}{% translate "Verified volunteer" %}</span></p>
+  </div>
+  <p class="help">{{ review.created_at|day }}</p>
+  {% if review.aspect_marks %}<ul class="aspects">{% for label, mark in review.aspect_marks %}<li><span>{{ label }}</span> <bdi>{{ mark }}/5</bdi></li>{% endfor %}</ul>{% endif %}
+  {% if review.body %}<p class="review-body">{{ review.body|linebreaksbr }}</p>{% endif %}
+  {% if review.reply %}<div class="review-reply">
+    <p class="eyebrow">{% blocktranslate with name=org.name %}Reply from {{ name }}{% endblocktranslate %}</p>
+    <p>{{ review.reply|linebreaksbr }}</p>
+  </div>{% endif %}
+  {% if reasons %}{% if review.user_id == user.pk %}<p class="help"><a href="{% url 'ratings:write' org=org.slug %}">{% translate "This is your review. Change or withdraw it." %}</a></p>
+  {% elif user.is_authenticated %}<details class="report">
+    <summary>{% translate "Report this review" %}</summary>
+    <form class="form" method="post" action="{% url 'ratings:report' org=org.slug pk=review.pk %}">{% csrf_token %}
+      <div class="field"><label for="reason-{{ review.pk }}">{% translate "What is wrong with it?" %}</label>
+      <select name="reason" id="reason-{{ review.pk }}">{% for code, label in reasons %}<option value="{{ code }}">{{ label }}</option>{% endfor %}</select></div>
+      <div class="field"><label for="note-{{ review.pk }}">{% translate "More detail (optional)" %}</label>
+      <input type="text" name="note" id="note-{{ review.pk }}" maxlength="200"></div>
+      <div class="form-actions"><button class="btn btn-link" type="submit">{% translate "Send report" %}</button></div>
+    </form>
+  </details>{% endif %}{% endif %}
+</li>

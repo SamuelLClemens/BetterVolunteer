@@ -55,7 +55,15 @@ does not exist yet.
 | `/o/<org>/manage/days/new/`, `…/<id>/`, `…/<id>/cancel/` | `events:new`, `events:edit`, `events:cancel` | post a day; edit it and see who signed up; cancel (POST only) | C4 |
 | `/o/<org>/manage/days/<id>/code/` | `checkin:code` | the venue's rotating check-in QR code, for a screen at the entrance (the live board itself is on `events:manage`) | C7 |
 | `/o/<org>/manage/verify/` | `hours:queue` | verification queue | C6 |
-| `/o/<org>/manage/volunteers/` | `ratings:volunteers` | volunteers, private ratings, endorsements | C8 |
+| `/o/<org>/reviews/` | `ratings:reviews` | the public reviews of an approved nonprofit: average, aspect marks, the approval share once 5 coordinator ratings exist, each review with the nonprofit's one reply and a report form | C8 |
+| `/o/<org>/review/` | `ratings:write` | write, change or withdraw your review (needs verified hours there; not for its own team) and privately rate the coordinators who verified your hours | C8 |
+| `/o/<org>/review/delete/`, `…/rate/`, `/o/<org>/reviews/<id>/report/` | `ratings:delete`, `ratings:rate`, `ratings:report` | withdraw your review, save a private coordinator rating, report a review for staff (POST only) | C8 |
+| `/feedback/` | `ratings:mine` | endorsements written about you (accept or hide each; nothing shows until accepted) and the nonprofits you may review | C8 |
+| `/feedback/endorsements/<id>/` | `ratings:answer` | accept or hide an endorsement (POST only, the volunteer) | C8 |
+| `/o/<org>/manage/volunteers/` | `ratings:volunteers` | people with verified hours here, and the endorsement the signed-in team member gave each | C8 |
+| `/o/<org>/manage/volunteers/<user>/endorse/` | `ratings:endorse` | endorse a volunteer: skills and a recommendation (owners, admins, coordinators); the volunteer decides whether it shows | C8 |
+| `/o/<org>/manage/volunteers/reviews/` | `ratings:feedback` | reviews of the nonprofit with one public reply each (owners, admins), and the private coordinator ratings (owners and admins read all, a coordinator only their own, staff none) | C8 |
+| `/o/<org>/manage/volunteers/reviews/<id>/reply/` | `ratings:reply` | answer a review once, in public (POST only) | C8 |
 | `/o/<org>/manage/offers/`, `…/scan/` | `rewards:offers`, `rewards:scan` | rewards on offer; scan a member card | D2 |
 | `/o/<org>/manage/team/`, `…/page/` | `orgs:team`, `orgs:edit` | people and roles; edit the public page | C2 |
 | `/invitations/<id>/` | `orgs:invitation` | accept or decline a team invitation (buttons on member home, POST only) | C2 |
@@ -72,7 +80,7 @@ first name, level, valid or expired; `/v/` is `card_check`, where a code or link
 - Visitor: Home · Explore · Calendar · Log in. Wide screens add For nonprofits, For businesses
   and a Join button.
 - Member: Home · Explore · Calendar · Rewards · Profile. The account menu (header, C1) holds Settings
-  and Log out now; Hours, People and the organisations the person runs appear as their pages exist.
+  and Log out now; Hours, Reviews, People and the organisations the person runs appear as their pages exist.
 - Nonprofit: Dashboard · Events · Verify · Volunteers · Profile.
 - Business: Dashboard · Offers · Scan · Team · Profile.
 - Phones show these in the bottom bar once at least two exist; wide screens show them in the

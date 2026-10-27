@@ -1,0 +1,37 @@
+{# Write or change your review of a nonprofit, and privately rate the coordinators who verified your hours. People who cannot review read why and what to do. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Review" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'ratings/ratings.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% blocktranslate with name=org.name %}Review {{ name }}{% endblocktranslate %}</h1>
+{% if why_not %}<div class="empty" role="status">
+  {% include "core/_icon.html" with name="shield-check" %}
+  <h2>{% translate "You cannot review this nonprofit yet" %}</h2>
+  <p>{{ why_not }}</p>
+  <a href="{% url 'hours:mine' %}">{% translate "My hours" %}</a>
+</div>
+{% else %}
+<p class="auth-intro">{% translate "Your first name and a Verified volunteer mark show beside your review. Nobody is rewarded for a review, and the nonprofit may answer it once." %}</p>
+{% if review and review.status == "hidden" %}<p class="ratings-notice" role="status">{% translate "Our team hid this review, so only you can see it." %}</p>{% endif %}
+<form class="form" method="post" action="{% url 'ratings:write' org=org.slug %}">
+  {% csrf_token %}
+  {% include "accounts/_fields.html" %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Save my review" %}</button></div>
+</form>
+{% if review %}<form class="review-withdraw" method="post" action="{% url 'ratings:delete' org=org.slug %}">{% csrf_token %}<button class="btn btn-link" type="submit">{% translate "Withdraw my review" %}</button></form>{% endif %}
+
+{% if rating_forms %}<section class="section" id="coordinators" aria-labelledby="coordinators-title">
+  <h2 id="coordinators-title">{% translate "Rate the people who verified your hours" %}</h2>
+  <p class="help">{% translate "These ratings are private. They are never shown with your name, and only the coordinator and the nonprofit's owners and admins can read them. Once enough volunteers have rated, only a share of approvals shows on the nonprofit's page." %}</p>
+  {% for coordinator, rating_form in rating_forms %}<form class="panel form" method="post" action="{% url 'ratings:rate' org=org.slug %}">
+    {% csrf_token %}
+    <h3>{{ coordinator.display_name|default:_("A team member") }}</h3>
+    {% include "accounts/_fields.html" with form=rating_form %}
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Save rating" %}</button></div>
+  </form>{% endfor %}
+</section>{% endif %}
+{% endif %}
+<p class="aside"><a href="{% url 'ratings:reviews' org=org.slug %}">{% translate "Read the reviews" %}</a></p>
+{% endblock %}

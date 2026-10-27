@@ -1,0 +1,2 @@
+{# Stars for a mark out of 5 (`value`), with the mark read aloud as text. #}
+{% load i18n ratings %}<span class="stars" role="img" aria-label="{% blocktranslate with mark=value %}{{ mark }} out of 5 stars{% endblocktranslate %}"><span aria-hidden="true">{{ value|star_glyphs }}</span></span>

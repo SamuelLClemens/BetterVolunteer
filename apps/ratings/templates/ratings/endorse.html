@@ -1,0 +1,19 @@
+{# Endorse one volunteer: choose skills and perhaps write a recommendation. The volunteer decides whether it is shown; a change asks them again. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Endorse" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'ratings/ratings.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% blocktranslate with name=volunteer.display_name|default:_("this volunteer") %}Endorse {{ name }}{% endblocktranslate %}</h1>
+<p class="auth-intro">{% translate "Say what you saw them do well. It shows on their profile only if they accept it, and if you change it later they are asked again." %}</p>
+{% if earlier %}<p class="ratings-notice" role="status">{% translate "Your endorsement:" %} {{ earlier.get_status_display }}.</p>{% endif %}
+{% if can_endorse %}<form class="form" method="post" action="{% url 'ratings:endorse' org=org.slug user_id=volunteer.pk %}">
+  {% csrf_token %}
+  {% include "accounts/_fields.html" %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Send endorsement" %}</button></div>
+</form>
+{% if earlier %}<form class="review-withdraw" method="post" action="{% url 'ratings:endorse' org=org.slug user_id=volunteer.pk %}">{% csrf_token %}<input type="hidden" name="action" value="withdraw"><button class="btn btn-link" type="submit">{% translate "Take back my endorsement" %}</button></form>{% endif %}
+{% else %}<p class="ratings-notice" role="status">{% translate "Only owners, admins and coordinators of an approved nonprofit can endorse volunteers." %}</p>{% endif %}
+<p class="aside"><a href="{% url 'ratings:volunteers' org=org.slug %}">{% translate "Back to volunteers" %}</a></p>
+{% endblock %}

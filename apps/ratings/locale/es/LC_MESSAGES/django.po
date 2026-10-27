@@ -1,0 +1,646 @@
+#
+msgid ""
+msgstr ""
+"Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/ratings/endorse.py
+msgid "Only owners, admins and coordinators can endorse volunteers."
+msgstr ""
+
+#: apps/ratings/endorse.py
+msgid "Only approved nonprofits can endorse volunteers."
+msgstr ""
+
+#: apps/ratings/endorse.py
+msgid "You cannot endorse yourself."
+msgstr ""
+
+#: apps/ratings/endorse.py
+msgid "You can endorse people who have verified hours with your nonprofit."
+msgstr ""
+
+#: apps/ratings/endorse.py
+msgid "Choose skills from the list."
+msgstr ""
+
+#: apps/ratings/endorse.py
+msgid "Choose at most %(count)d skills."
+msgstr ""
+
+#: apps/ratings/endorse.py
+msgid "Choose at least one skill or write a recommendation."
+msgstr ""
+
+#: apps/ratings/endorse.py
+msgid "This volunteer chose not to show your endorsement. It cannot be sent again."
+msgstr ""
+
+#: apps/ratings/endorse.py
+msgid "This endorsement changed while you were reading. Please read it again."
+msgstr ""
+
+#: apps/ratings/forms.py
+msgid "1 · Poor"
+msgstr ""
+
+#: apps/ratings/forms.py
+msgid "2 · Fair"
+msgstr ""
+
+#: apps/ratings/forms.py
+msgid "3 · Good"
+msgstr ""
+
+#: apps/ratings/forms.py
+msgid "4 · Very good"
+msgstr ""
+
+#: apps/ratings/forms.py
+msgid "5 · Excellent"
+msgstr ""
+
+#: apps/ratings/forms.py
+msgid "Your rating"
+msgstr ""
+
+#: apps/ratings/forms.py
+msgid "Your review (optional)"
+msgstr ""
+
+#: apps/ratings/forms.py
+msgid "Say what it was like to volunteer here. Plain text only; no links."
+msgstr ""
+
+#: apps/ratings/forms.py
+msgid "No answer"
+msgstr ""
+
+#: apps/ratings/forms.py
+msgid "Reviews are plain text. Please leave out web links."
+msgstr ""
+
+#: apps/ratings/forms.py
+msgid "Do you approve of how this person coordinates?"
+msgstr ""
+
+#: apps/ratings/forms.py
+msgid "I approve"
+msgstr ""
+
+#: apps/ratings/forms.py
+msgid "I do not approve"
+msgstr ""
+
+#: apps/ratings/forms.py
+msgid "A private note (optional)"
+msgstr ""
+
+#: apps/ratings/forms.py
+msgid "Only this person and the owners and admins of the nonprofit can read it, and it is shown without your name."
+msgstr ""
+
+#: apps/ratings/forms.py
+msgid "What is wrong with it?"
+msgstr ""
+
+#: apps/ratings/forms.py
+msgid "More detail (optional)"
+msgstr ""
+
+#: apps/ratings/forms.py
+msgid "Your public reply"
+msgstr ""
+
+#: apps/ratings/forms.py
+msgid "One reply per review. Everyone can read it, and you cannot change it later."
+msgstr ""
+
+#: apps/ratings/forms.py
+msgid "Skills"
+msgstr ""
+
+#: apps/ratings/forms.py
+msgid "Choose what you saw them do well."
+msgstr ""
+
+#: apps/ratings/forms.py
+msgid "A recommendation (optional)"
+msgstr ""
+
+#: apps/ratings/forms.py
+msgid "A few honest sentences, in your own words."
+msgstr ""
+
+#: apps/ratings/models.py
+msgid "Impact"
+msgstr ""
+
+#: apps/ratings/models.py
+msgid "Organisation"
+msgstr ""
+
+#: apps/ratings/models.py
+msgid "Safety"
+msgstr ""
+
+#: apps/ratings/models.py
+msgid "Coordinators"
+msgstr ""
+
+#: apps/ratings/models.py
+msgid "Published"
+msgstr ""
+
+#: apps/ratings/models.py
+msgid "Hidden by our team"
+msgstr ""
+
+#: apps/ratings/models.py
+msgid "It is not accurate"
+msgstr ""
+
+#: apps/ratings/models.py
+msgid "It is abusive or hateful"
+msgstr ""
+
+#: apps/ratings/models.py
+msgid "It shares private information"
+msgstr ""
+
+#: apps/ratings/models.py
+msgid "Something else"
+msgstr ""
+
+#: apps/ratings/models.py
+msgid "Waiting for the volunteer"
+msgstr ""
+
+#: apps/ratings/models.py
+msgid "Accepted"
+msgstr ""
+
+#: apps/ratings/models.py
+msgid "Declined"
+msgstr ""
+
+#: apps/ratings/services.py
+msgid "A volunteer"
+msgstr ""
+
+#: apps/ratings/services.py
+msgid "Only approved nonprofits can be reviewed."
+msgstr ""
+
+#: apps/ratings/services.py
+msgid "You are on this nonprofit's team, so you cannot review it or rate its coordinators."
+msgstr ""
+
+#: apps/ratings/services.py
+msgid "Only people with verified hours here can review this nonprofit, so every review comes from someone who was there."
+msgstr ""
+
+#: apps/ratings/services.py
+msgid "You cannot report your own review."
+msgstr ""
+
+#: apps/ratings/services.py
+msgid "This review is not shown."
+msgstr ""
+
+#: apps/ratings/services.py
+msgid "Choose a reason."
+msgstr ""
+
+#: apps/ratings/services.py
+msgid "This review belongs to another organization."
+msgstr ""
+
+#: apps/ratings/services.py
+msgid "Only owners and admins can reply in public."
+msgstr ""
+
+#: apps/ratings/services.py
+msgid "This review is hidden."
+msgstr ""
+
+#: apps/ratings/services.py
+msgid "You already replied to this review. A reply cannot be changed."
+msgstr ""
+
+#: apps/ratings/services.py
+msgid "Write your reply first."
+msgstr ""
+
+#: apps/ratings/services.py
+msgid "You can rate only people who verified your hours here."
+msgstr ""
+
+#: apps/ratings/team.py
+msgid "Your endorsement is taken back."
+msgstr ""
+
+#: apps/ratings/team.py
+msgid "Sent. It shows on their profile only if they accept it."
+msgstr ""
+
+#: apps/ratings/team.py
+msgid "Your reply is public."
+msgstr ""
+
+#: apps/ratings/templates/ratings/_endorsement.html
+msgid "Accept it for my profile"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_endorsement.html
+msgid "Show it again"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_endorsement.html
+msgid "Hide it"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_endorsement.html
+msgid "%(name)s, %(role)s at %(org)s"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "Reviews"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "of volunteers who rated approve of the coordinators here."
+msgstr ""
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "All reviews"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "Write a review"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "No reviews yet"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "Only people with verified hours here can review this nonprofit. Be the first once your hours are verified."
+msgstr ""
+
+#: apps/ratings/templates/ratings/_profile_endorsements.html
+msgid "Endorsements"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_profile_endorsements.html
+msgid "Endorsements are waiting for you to accept or hide them."
+msgstr ""
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "Verified volunteer"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "This is your review. Change or withdraw it."
+msgstr ""
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "Report this review"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "Send report"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "Reply from %(name)s"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_stars.html
+msgid "%(mark)s out of 5 stars"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_tabs.html
+msgid "Volunteer pages"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_tabs.html
+msgid "Volunteers"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_tabs.html
+msgid "Reviews and ratings"
+msgstr ""
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Endorse"
+msgstr ""
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Say what you saw them do well. It shows on their profile only if they accept it, and if you change it later they are asked again."
+msgstr ""
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Your endorsement:"
+msgstr ""
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Send endorsement"
+msgstr ""
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Take back my endorsement"
+msgstr ""
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Only owners, admins and coordinators of an approved nonprofit can endorse volunteers."
+msgstr ""
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Back to volunteers"
+msgstr ""
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Endorse %(name)s"
+msgstr ""
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "What volunteers with verified hours say about your nonprofit, and how they rate your coordinators in private."
+msgstr ""
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Reply in public"
+msgstr ""
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Volunteers with verified hours can review you once their hours are verified. Verify hours promptly so they can."
+msgstr ""
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Verify hours"
+msgstr ""
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Private ratings of coordinators"
+msgstr ""
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Volunteers rate the coordinators who verified their hours. Notes are shown without a volunteer's name."
+msgstr ""
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "The public sees only the share of approvals:"
+msgstr ""
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "The public sees only a share of approvals, and only once enough volunteers have rated."
+msgstr ""
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Only owners, admins and coordinators can read ratings."
+msgstr ""
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "You see ratings about you only."
+msgstr ""
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "approve"
+msgstr ""
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Ratings"
+msgstr ""
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "No ratings yet"
+msgstr ""
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "When a volunteer rates the coordinator who verified their hours, it appears here, privately."
+msgstr ""
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Reply to %(name)s"
+msgstr ""
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Reviews and endorsements"
+msgstr ""
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Coordinators can endorse your skills and write a recommendation. You decide what shows on your profile: nothing appears until you accept it."
+msgstr ""
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Waiting for you"
+msgstr ""
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Only you can see these until you accept them."
+msgstr ""
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "On your profile"
+msgstr ""
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "No endorsements yet"
+msgstr ""
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "When a coordinator endorses you and you accept it, it shows on your profile, if your profile is public."
+msgstr ""
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "My profile"
+msgstr ""
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Hidden"
+msgstr ""
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "You hid these. Nobody else sees them."
+msgstr ""
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Review a nonprofit"
+msgstr ""
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Change my review"
+msgstr ""
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Nothing to review yet"
+msgstr ""
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Once a nonprofit verifies your hours, you can review it here."
+msgstr ""
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "My hours"
+msgstr ""
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "Every review comes from a volunteer whose hours this nonprofit verified. Nobody is rewarded for writing one, and negative reviews stay."
+msgstr ""
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "At a glance"
+msgstr ""
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "What volunteers say"
+msgstr ""
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "When a volunteer with verified hours writes a review, it appears here."
+msgstr ""
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "Back to the nonprofit"
+msgstr ""
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "People with verified hours here. Coordinators can endorse a volunteer's skills and write a recommendation; the volunteer decides whether it shows on their profile."
+msgstr ""
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "Change or take back my endorsement"
+msgstr ""
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "No volunteers yet"
+msgstr ""
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "People appear here once you verify their hours."
+msgstr ""
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "last on %(date)s"
+msgstr ""
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Review"
+msgstr ""
+
+#: apps/ratings/templates/ratings/write.html
+msgid "You cannot review this nonprofit yet"
+msgstr ""
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Your first name and a Verified volunteer mark show beside your review. Nobody is rewarded for a review, and the nonprofit may answer it once."
+msgstr ""
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Our team hid this review, so only you can see it."
+msgstr ""
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Save my review"
+msgstr ""
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Withdraw my review"
+msgstr ""
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Rate the people who verified your hours"
+msgstr ""
+
+#: apps/ratings/templates/ratings/write.html
+msgid "These ratings are private. They are never shown with your name, and only the coordinator and the nonprofit's owners and admins can read them. Once enough volunteers have rated, only a share of approvals shows on the nonprofit's page."
+msgstr ""
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Save rating"
+msgstr ""
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Read the reviews"
+msgstr ""
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Review %(name)s"
+msgstr ""
+
+#: apps/ratings/views.py
+msgid "Your review is saved."
+msgstr ""
+
+#: apps/ratings/views.py
+msgid "Your review is withdrawn."
+msgstr ""
+
+#: apps/ratings/views.py
+msgid "Choose whether you approve."
+msgstr ""
+
+#: apps/ratings/views.py
+msgid "Your rating is saved. Only the nonprofit's leaders can read it."
+msgstr ""
+
+#: apps/ratings/views.py
+msgid "Thank you. Our team will read your report."
+msgstr ""
+
+#: apps/ratings/views.py
+msgid "It can now show on your public profile, if your profile is public."
+msgstr ""
+
+#: apps/ratings/views.py
+msgid "It is hidden. Nobody else sees it."
+msgstr ""
+
+#: data/ratings.json
+msgid "Reliable"
+msgstr ""
+
+#: data/ratings.json
+msgid "Teamwork"
+msgstr ""
+
+#: data/ratings.json
+msgid "Leadership"
+msgstr ""
+
+#: data/ratings.json
+msgid "Communication"
+msgstr ""
+
+#: data/ratings.json
+msgid "Kindness"
+msgstr ""
+
+#: data/ratings.json
+msgid "Problem solving"
+msgstr ""
+
+#: data/ratings.json
+msgid "Teaching and mentoring"
+msgstr ""
+
+#: data/ratings.json
+msgid "Event organising"
+msgstr ""
+
+#: data/ratings.json
+msgid "Cooking and serving"
+msgstr ""
+
+#: data/ratings.json
+msgid "Building and repairs"
+msgstr ""
+
+#: data/ratings.json
+msgid "Driving and delivery"
+msgstr ""
+
+#: data/ratings.json
+msgid "Office and data work"
+msgstr ""

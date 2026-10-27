@@ -1,9 +1,9 @@
 {# An organization's public page: name, summary, about, where it is and its website; volunteer days and rewards fill in as their slices arrive. #}
 {% extends "core/base.html" %}
-{% load i18n static %}
+{% load i18n static ratings %}
 {% block title %}{{ org.name }} · {{ block.super }}{% endblock %}
 {% block description %}{{ org.summary|default:org.name }}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}"><link rel="stylesheet" href="{% static 'events/events.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}"><link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'ratings/ratings.css' %}">{% endblock %}
 {% block content %}
 <section class="page-head {% if org.kind == 'nonprofit' %}for-nonprofits{% else %}for-businesses{% endif %}" aria-labelledby="page-title">
   <p class="eyebrow">{% if org.kind == "nonprofit" %}{% translate "Nonprofit" %}{% else %}{% translate "Business" %}{% endif %}</p>
@@ -42,4 +42,5 @@
     <a href="{% url 'events:list' %}">{% translate "Find volunteer opportunities near you" %}</a>
   </div>
 </section>{% endif %}
+{% org_reviews org %}
 {% endblock %}

@@ -1,0 +1,186 @@
+/* Reviews, private coordinator ratings and endorsements: stars, aspect marks, review cards with the nonprofit's reply, the report disclosure, skill chips, recommendations and the team tabs (logical properties only). */
+.stars {
+  color: var(--accent-text);
+  font-size: var(--fs-2);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.page-head .eyebrow a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.review-average,
+.review-approval {
+  margin-block: var(--s-2);
+}
+
+.review-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.review-who {
+  margin: 0;
+}
+
+.review-who .chip {
+  --tone: var(--c-teal);
+  margin-inline-start: var(--s-2);
+}
+
+.aspects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-4);
+  margin: var(--s-3) 0 0;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-1);
+  list-style: none;
+}
+
+.review-body {
+  margin-block-start: var(--s-3);
+  overflow-wrap: anywhere;
+}
+
+.review-reply {
+  margin-block-start: var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  background: var(--surface-2);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+}
+
+.review-reply p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.review-reply .eyebrow {
+  margin-block-end: var(--s-1);
+}
+
+.report {
+  margin-block-start: var(--s-3);
+}
+
+.report summary {
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: var(--fs-1);
+}
+
+.report .form {
+  margin-block-start: var(--s-3);
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.review-withdraw {
+  margin-block-start: var(--s-3);
+  text-align: center;
+}
+
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+  align-items: center;
+  margin-block-start: var(--s-3);
+}
+
+.review-actions form {
+  margin: 0;
+}
+
+.ratings-notice {
+  max-inline-size: 46rem;
+  margin: var(--s-4) 0;
+  padding: var(--s-3) var(--s-4);
+  background: color-mix(in srgb, var(--c-sand) 30%, var(--surface));
+  border-inline-start: 4px solid var(--c-sand);
+  border-radius: var(--radius-sm);
+}
+
+.ratings-note {
+  max-inline-size: 46rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: var(--s-3) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recommendation {
+  margin: var(--s-3) 0;
+  padding-inline-start: var(--s-4);
+  border-inline-start: 4px solid var(--border-strong);
+}
+
+.recommendation blockquote {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.recommendation figcaption {
+  margin-block-start: var(--s-1);
+  color: var(--text-muted);
+  font-size: var(--fs-1);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  justify-content: center;
+  margin-block: var(--s-5);
+}
+
+.tabs a {
+  padding: var(--s-2) var(--s-4);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tabs a[aria-current="page"] {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: transparent;
+}
+
+.notes {
+  margin: var(--s-3) 0 0;
+  padding-inline-start: var(--s-5);
+}
+
+.notes li + li {
+  margin-block-start: var(--s-2);
+}
+
+.review-reply-form {
+  margin-block-start: calc(var(--s-3) * -1);
+}
+
+.review-reply-form .report {
+  margin: 0;
+}
+
+#coordinators > h2 {
+  text-align: start;
+}

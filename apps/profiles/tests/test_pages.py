@@ -49,7 +49,7 @@ def test_the_header_shows_the_level_the_thermometer_and_the_tiles(client, climbe
 def test_leaving_out_what_is_not_built_yet(client, climber):
     client.force_login(climber)
     html = client.get(ME).content.decode()
-    for word in ("Reviews", "Endorsements", "invited", "donated", "Estimated value"):
+    for word in ("Reviews written", "Endorsements", "invited", "donated", "Estimated value"):
         assert word not in html
 
 

@@ -1,0 +1,11 @@
+{# One endorsement written about the signed-in person: who gave it, the skills and words, and the buttons for its state (`mode`: waiting, shown or hidden). #}
+{% load i18n ratings %}
+<li class="card endorsement">
+  <h3>{% blocktranslate with name=e.endorser|first_name role=e.get_endorser_role_display org=e.org.name %}{{ name }}, {{ role }} at {{ org }}{% endblocktranslate %}</h3>
+  {% if e.skills %}<ul class="skills">{% for label in e|skills %}<li class="chip">{{ label }}</li>{% endfor %}</ul>{% endif %}
+  {% if e.recommendation %}<blockquote class="recommendation">{{ e.recommendation|linebreaksbr }}</blockquote>{% endif %}
+  <div class="review-actions">
+    {% if mode != "shown" %}<form method="post" action="{% url 'ratings:answer' pk=e.pk %}">{% csrf_token %}<input type="hidden" name="action" value="accept"><input type="hidden" name="version" value="{{ e|version }}"><button class="btn btn-primary" type="submit">{% if mode == "waiting" %}{% translate "Accept it for my profile" %}{% else %}{% translate "Show it again" %}{% endif %}</button></form>{% endif %}
+    {% if mode != "hidden" %}<form method="post" action="{% url 'ratings:answer' pk=e.pk %}">{% csrf_token %}<input type="hidden" name="action" value="hide"><button class="btn btn-link" type="submit">{% translate "Hide it" %}</button></form>{% endif %}
+  </div>
+</li>

@@ -1,0 +1,10 @@
+{# The endorsements section of a profile: skills with how many endorsed each and the accepted recommendations (a first name and role, never the nonprofit); the owner also sees how many wait for an answer. #}
+{% load i18n %}{% if view or waiting %}<section class="section profile-section" aria-labelledby="endorse-title">
+  <h2 id="endorse-title">{% translate "Endorsements" %}</h2>
+  {% if view.skills %}<ul class="skills">{% for name, count in view.skills %}<li class="chip">{{ name }} <bdi>{{ count }}</bdi></li>{% endfor %}</ul>{% endif %}
+  {% for item in view.recommendations %}<figure class="recommendation">
+    <blockquote>{{ item.text|linebreaksbr }}</blockquote>
+    <figcaption>{{ item.name }}, {{ item.role }}</figcaption>
+  </figure>{% endfor %}
+  {% if waiting %}<p class="profile-note" role="note"><a href="{% url 'ratings:mine' %}">{% translate "Endorsements are waiting for you to accept or hide them." %}</a></p>{% endif %}
+</section>{% endif %}

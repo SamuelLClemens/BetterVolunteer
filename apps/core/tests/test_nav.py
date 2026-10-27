@@ -50,9 +50,10 @@ def test_members_today_get_home_and_explore_and_an_account_menu(django_user_mode
     ]  # Rewards (D2), Profile (C10)
     assert [item["label"] for item in context["account_menu"]] == [
         "Hours",
+        "Reviews",
         "Member card",
         "Settings",
-    ]  # C6, C9
+    ]  # C6, C8, C9
 
 
 @pytest.mark.urls(FUTURE)

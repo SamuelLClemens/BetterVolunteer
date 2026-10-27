@@ -1,0 +1,35 @@
+{# All public reviews of one nonprofit: the average and aspect marks, the approval share once it is public, each review with the nonprofit's reply, and the way to write or report one. #}
+{% extends "core/base.html" %}
+{% load i18n static ratings %}
+{% block title %}{% translate "Reviews" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'ratings/ratings.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-nonprofits" aria-labelledby="page-title">
+  <p class="eyebrow"><a href="{% url 'orgs:page' org=org.slug %}">{{ org.name }}</a></p>
+  <h1 id="page-title">{% translate "Reviews" %}</h1>
+  <p class="lead">{% translate "Every review comes from a volunteer whose hours this nonprofit verified. Nobody is rewarded for writing one, and negative reviews stay." %}</p>
+  <div class="actions"><a class="btn btn-primary" href="{% url 'ratings:write' org=org.slug %}">{% translate "Write a review" %}</a></div>
+</section>
+
+{% if summary %}<section class="section" aria-labelledby="figures-title">
+  <h2 id="figures-title">{% translate "At a glance" %}</h2>
+  <div class="panel review-figures">
+    <p class="review-average">{% include "ratings/_stars.html" with value=summary.average %} <strong><bdi>{{ summary.average }}</bdi></strong> · {% translate "Reviews" %}: <bdi>{{ summary.count }}</bdi></p>
+    {% if summary.aspects %}<ul class="aspects">{% for label, mark in summary.aspects %}<li><span>{{ label }}</span> <bdi>{{ mark }}/5</bdi></li>{% endfor %}</ul>{% endif %}
+    {% if approval %}<p class="review-approval"><strong><bdi>{{ approval.percent }}%</bdi></strong> {% translate "of volunteers who rated approve of the coordinators here." %}</p>{% endif %}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="list-title">
+  <h2 id="list-title">{% translate "What volunteers say" %}</h2>
+  <ul class="cards">{% for review in reviews %}{% include "ratings/_review.html" %}{% endfor %}</ul>
+</section>
+{% else %}<section class="section">
+  <div class="empty" role="status">
+    {% include "core/_icon.html" with name="star" %}
+    <h2>{% translate "No reviews yet" %}</h2>
+    <p>{% translate "When a volunteer with verified hours writes a review, it appears here." %}</p>
+    <a href="{% url 'orgs:page' org=org.slug %}">{% translate "Back to the nonprofit" %}</a>
+  </div>
+</section>{% endif %}
+{% endblock %}

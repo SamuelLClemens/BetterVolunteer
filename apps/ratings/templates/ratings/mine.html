@@ -1,0 +1,49 @@
+{# The signed-in person's reviews and endorsements: what coordinators wrote about them (accept or hide each; nothing shows until accepted), and the nonprofits they may review. #}
+{% extends "core/base.html" %}
+{% load i18n static ratings %}
+{% block title %}{% translate "Reviews and endorsements" %} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'ratings/ratings.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <h1 id="page-title">{% translate "Reviews and endorsements" %}</h1>
+  <p class="lead">{% translate "Coordinators can endorse your skills and write a recommendation. You decide what shows on your profile: nothing appears until you accept it." %}</p>
+</section>
+
+{% if waiting %}<section class="section" aria-labelledby="waiting-title">
+  <h2 id="waiting-title">{% translate "Waiting for you" %} <span class="badge">{{ waiting|length }}</span></h2>
+  <p class="help ratings-note">{% translate "Only you can see these until you accept them." %}</p>
+  <ul class="cards">{% for e in waiting %}{% include "ratings/_endorsement.html" with mode="waiting" %}{% endfor %}</ul>
+</section>{% endif %}
+
+<section class="section" aria-labelledby="shown-title">
+  <h2 id="shown-title">{% translate "On your profile" %}</h2>
+  {% if shown %}<ul class="cards">{% for e in shown %}{% include "ratings/_endorsement.html" with mode="shown" %}{% endfor %}</ul>
+  {% else %}<div class="empty" role="status">
+    {% include "core/_icon.html" with name="award" %}
+    <h3>{% translate "No endorsements yet" %}</h3>
+    <p>{% translate "When a coordinator endorses you and you accept it, it shows on your profile, if your profile is public." %}</p>
+    <a href="{% url 'profiles:me' %}">{% translate "My profile" %}</a>
+  </div>{% endif %}
+</section>
+
+{% if hidden %}<section class="section" aria-labelledby="hidden-title">
+  <h2 id="hidden-title">{% translate "Hidden" %}</h2>
+  <p class="help ratings-note">{% translate "You hid these. Nobody else sees them." %}</p>
+  <ul class="cards">{% for e in hidden %}{% include "ratings/_endorsement.html" with mode="hidden" %}{% endfor %}</ul>
+</section>{% endif %}
+
+<section class="section" aria-labelledby="review-title">
+  <h2 id="review-title">{% translate "Review a nonprofit" %}</h2>
+  {% if reviewable %}<ul class="cards">{% for org, review in reviewable %}<li class="card">
+    <h3><a href="{% url 'orgs:page' org=org.slug %}">{{ org.name }}</a></h3>
+    {% if review %}<p>{% include "ratings/_stars.html" with value=review.stars %}</p>{% endif %}
+    <p><a class="btn btn-link" href="{% url 'ratings:write' org=org.slug %}">{% if review %}{% translate "Change my review" %}{% else %}{% translate "Write a review" %}{% endif %}</a></p>
+  </li>{% endfor %}</ul>
+  {% else %}<div class="empty" role="status">
+    {% include "core/_icon.html" with name="star" %}
+    <h3>{% translate "Nothing to review yet" %}</h3>
+    <p>{% translate "Once a nonprofit verifies your hours, you can review it here." %}</p>
+    <a href="{% url 'hours:mine' %}">{% translate "My hours" %}</a>
+  </div>{% endif %}
+</section>
+{% endblock %}
