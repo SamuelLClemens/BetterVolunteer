@@ -8,13 +8,13 @@ Open only the files a task needs.
 - `README.md` (5) Better Volunteer
 - `conftest.py` (11) Test setup: compile translation catalogues before any test renders a page.
 - `manage.py` (16) Django command-line entry point; local commands use the development settings by default.
-- `pyproject.toml` (52) Python project: dependencies (managed by uv), test runner and linter settings.
+- `pyproject.toml` (53) Python project: dependencies (managed by uv), test runner and linter settings.
 
 ## .claude
 - `.claude/launch.json` (11)
 
 ## .github
-- `.github/workflows/deploy.yml` (101) Deploy to Cloud Run after the guards pass on main: build, push, migrate Neon, update the service, smoke test the live URL.
+- `.github/workflows/deploy.yml` (105) Deploy to Cloud Run after the guards pass on main: build, push, migrate Neon, update the service, smoke test the live URL.
 - `.github/workflows/guards.yml` (93) Guards: project checks, lint, tests on SQLite and PostgreSQL, deploy checklist, dependency audit and secret scan.
 
 ## apps
@@ -454,7 +454,7 @@ Open only the files a task needs.
 - `config/settings/__init__.py` (0)
 - `config/settings/base.py` (166) Settings shared by every environment; secrets and host names come from environment variables.
 - `config/settings/dev.py` (28) Local development settings: debug on, SQLite, local hosts, private folder for claim documents, and the local-only crowd hero.
-- `config/settings/prod.py` (51) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
+- `config/settings/prod.py` (58) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
 - `config/settings/test.py` (16) Test settings: development settings plus fast password hashing, the test client host and a throw-away folder for claim documents.
 - `config/urls.py` (34) Root URL map: the health check and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
