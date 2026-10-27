@@ -1,4 +1,4 @@
-"""The benefit tiers in data/rewards.json: flagged as a draft, on real fruit levels, in order, with a gentle curve that follows the founder plan."""
+"""The rewards in data/rewards.json: flagged as a draft, a flat base discount, and tiers of level-weighted pool access on real fruit levels that never shrink as the level rises."""
 
 import json
 
@@ -7,6 +7,7 @@ import pytest
 from apps.rewards import catalog
 
 TIERS = catalog.all_tiers()
+SIZE_ORDER = {size: place for place, size in enumerate(catalog.SIZES)}
 
 
 def test_the_file_opens_with_its_draft_flag_and_a_description():
@@ -15,50 +16,73 @@ def test_the_file_opens_with_its_draft_flag_and_a_description():
     assert data["_status"] == "DRAFT: founder to confirm"
 
 
+def test_the_base_discount_is_a_flat_five_percent():
+    assert catalog.base().discount == 5
+    assert str(catalog.base().discount_text) == "<bdi>5%</bdi>"
+
+
+def test_no_tier_carries_a_discount_so_the_level_never_changes_the_base():
+    data = json.loads(catalog.SOURCE.read_text(encoding="utf-8"))
+    assert set(data["base"]) == {"discount"}
+    for item in data["tiers"]:
+        assert "discount" not in item
+        assert set(item) <= {"level", "early_hours", "offer_size", "monthly_claims", "gift_card"}
+        assert set(item.get("gift_card", {})) <= {"kind", "size"}
+
+
 def test_every_tier_sits_on_a_fruit_level_and_the_levels_rise():
     numbers = [tier.level.number for tier in TIERS]
     assert numbers == sorted(set(numbers)) and 1 <= numbers[0] and numbers[-1] <= 30
 
 
-def test_the_first_tier_is_five_percent_at_the_first_level():
-    assert TIERS[0].level.number == 1 and TIERS[0].level.hours == 8
-    assert TIERS[0].discount == 5 and TIERS[0].gift_card is None
+def test_the_first_tier_is_the_first_level_with_the_smallest_access():
+    first = TIERS[0]
+    assert first.level.number == 1 and first.level.hours == 8
+    assert (first.early_hours, first.offer_size, first.monthly_claims) == (0, "small", 1)
+    assert first.gift_card is None
 
 
-def test_discounts_rise_gently_and_stop_at_twenty_five_percent():
-    discounts = [tier.discount for tier in TIERS]
-    assert discounts == sorted(discounts) and discounts[-1] == 25
-    assert all(
-        later - earlier <= 3 for earlier, later in zip(discounts, discounts[1:], strict=False)
-    )
+def test_access_only_grows_with_the_level():
+    for earlier, later in zip(TIERS, TIERS[1:], strict=False):
+        assert later.early_hours >= earlier.early_hours
+        assert later.monthly_claims >= earlier.monthly_claims
+        assert SIZE_ORDER[later.offer_size] >= SIZE_ORDER[earlier.offer_size]
+    assert TIERS[-1].monthly_claims > TIERS[0].monthly_claims
 
 
 def test_gift_cards_start_in_the_middle_levels_and_use_known_kinds_and_bands():
     gifted = [tier for tier in TIERS if tier.gift_card]
     assert gifted and min(tier.level.number for tier in gifted) >= 10
-    assert all(tier.level.number >= 10 for tier in gifted if tier.gift_card)
+    assert all(tier.gift_card for tier in TIERS if tier.level.number >= 12)
     assert all(
-        tier.gift_card.kind in catalog.GIFT_KINDS and tier.gift_card.size in catalog.GIFT_SIZES
+        tier.gift_card.kind in catalog.GIFT_KINDS and tier.gift_card.size in catalog.SIZES
         for tier in gifted
     )
-    assert all(tier.gift_card for tier in TIERS if tier.level.number >= 12)
-
-
-def test_the_file_holds_numbers_and_kinds_only():
-    data = json.loads(catalog.SOURCE.read_text(encoding="utf-8"))
-    for item in data["tiers"]:
-        assert set(item) <= {"level", "discount", "gift_card"}
-        assert set(item.get("gift_card", {})) <= {"kind", "size"}
 
 
 @pytest.mark.parametrize(
     "item",
     [
-        {"level": 99, "discount": 5},
-        {"level": 1, "discount": 5, "gift_card": {"kind": "cash", "size": "small"}},
-        {"level": 1, "discount": 5, "gift_card": {"kind": "business", "size": "huge"}},
+        {"level": 99, "early_hours": 0, "offer_size": "small", "monthly_claims": 1},
+        {"level": 1, "early_hours": 0, "offer_size": "huge", "monthly_claims": 1},
+        {"level": 1, "early_hours": -1, "offer_size": "small", "monthly_claims": 1},
+        {"level": 1, "early_hours": 0, "offer_size": "small", "monthly_claims": 0},
+        {
+            "level": 1,
+            "early_hours": 0,
+            "offer_size": "small",
+            "monthly_claims": 1,
+            "gift_card": {"kind": "cash", "size": "small"},
+        },
+        {
+            "level": 1,
+            "early_hours": 0,
+            "offer_size": "small",
+            "monthly_claims": 1,
+            "gift_card": {"kind": "business", "size": "huge"},
+        },
     ],
 )
-def test_a_tier_on_an_unknown_level_or_gift_card_is_refused(item):
+def test_a_tier_on_an_unknown_level_size_or_gift_card_is_refused(item):
     with pytest.raises(ValueError):
         catalog._tier(item)

@@ -1,4 +1,4 @@
-"""Levels pages: the public ladder, the member's own card and the business verify page (a short link without a language prefix)."""
+"""Levels pages: the public ladder, the member's own card (level and Active or not) and the business verify page (a short link without a language prefix)."""
 
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
@@ -31,13 +31,15 @@ def ladder(request):
 @login_required
 @never_cache
 def card(request):
-    """The member's own card: number, level and a link a business can open for the next few minutes."""
+    """The member's own card: number, level, Active or not and a link a business can open for the next few minutes."""
     mine = services.card_for(request.user)
+    current, member = services.read(request.user)
     now = timezone.now()
     token = services.make_token(mine, now)
     link = request.build_absolute_uri(reverse("card_verify", args=[token]))
     context = {
-        "standing": services.standing(request.user),
+        "standing": current,
+        "membership": member,
         "number": services.display_number(mine),
         "token": token,
         "link": link,
@@ -70,7 +72,7 @@ def lookup(request):
 @require_safe
 @never_cache
 def verify(request, token):
-    """Valid or expired, and for a valid card only the level: never a name or an email address."""
+    """Valid or expired, and for a valid card only the level and Active or not: never a name, an email address or hours."""
     result = services.check(token)
     response = render(
         request, "levels/verify.html", {"check": result}, status=STATUS_CODES[result.status]

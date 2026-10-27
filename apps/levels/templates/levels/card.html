@@ -1,6 +1,6 @@
-{# The member card: name, level badge, a random card number and a QR code, link and code a business can check for the next few minutes. #}
+{# The member card: name, level badge, Active or not, a random card number and a QR code, link and code a business can check for the next few minutes. #}
 {% extends "core/base.html" %}
-{% load i18n static %}
+{% load i18n static hours %}
 {% block title %}{% translate "Member card" %} · {{ block.super }}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'levels/ladder.css' %}">{% endblock %}
 {% block content %}
@@ -17,15 +17,17 @@
     <p class="member-name">{{ user.display_name|default:_("Member") }}</p>
     {% if standing.level.number %}{% include "levels/_badge.html" with level=standing.level locked=False %}{% endif %}
     <p class="member-level">{{ standing.level.display_name }}</p>
+    <p class="member-status">{% include "levels/_active.html" with membership=membership %}</p>
     <p class="member-number"><span>{% translate "Card number" %}</span> <bdi dir="ltr">{{ number }}</bdi></p>
   </div>
+  <p class="member-active-note">{% if membership.active %}{% blocktranslate trimmed with hours=membership.hours_needed days=membership.window_days %}You are Active: you have at least {{ hours }} verified hours in the last {{ days }} days. A business sees that your card is Active, never your name.{% endblocktranslate %}{% else %}{% blocktranslate trimmed with time=membership.minutes_to_active|duration days=membership.window_days %}You are not Active yet. {{ time }} more of verified volunteering in the last {{ days }} days makes you Active. A business sees that your card is not Active, never your name.{% endblocktranslate %} <a href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a>{% endif %}</p>
 </section>
 
 <section class="section" aria-labelledby="check-title">
   <h2 id="check-title">{% translate "For a business to check" %}</h2>
   <div class="card check">
     <div class="check-qr" role="img" aria-label="{% translate 'QR code of the card link' %}">{{ qr }}</div>
-    <p>{% blocktranslate trimmed with time=expires_at|time %}Until {{ time }}, this link shows your level and that the card is valid. Open this page again for a new one.{% endblocktranslate %}</p>
+    <p>{% blocktranslate trimmed with time=expires_at|time %}Until {{ time }}, this link shows your level, whether you are Active, and that the card is valid. Open this page again for a new one.{% endblocktranslate %}</p>
     <p class="check-link" dir="ltr"><a href="{{ link }}">{{ link }}</a></p>
     <details class="check-code">
       <summary>{% translate "Show the code instead" %}</summary>

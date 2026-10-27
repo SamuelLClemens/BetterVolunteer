@@ -160,6 +160,16 @@
   font-weight: 700;
 }
 
+.member-status {
+  display: flex;
+}
+
+.member-active-note {
+  max-inline-size: 26rem;
+  margin: var(--s-3) auto 0;
+  color: var(--text-muted);
+}
+
 .member-number {
   display: grid;
   font-size: var(--fs-2);
@@ -224,6 +234,10 @@
 
 .verdict-bad {
   border-inline-start: 6px solid var(--c-coral);
+}
+
+.verdict-idle {
+  border-inline-start: 6px solid var(--c-orange);
 }
 
 .verdict .verdict-level {

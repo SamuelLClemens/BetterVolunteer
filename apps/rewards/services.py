@@ -1,10 +1,10 @@
-"""Rewards rules: a tier is unlocked when the member's verified hours reach its level (read from apps.levels, never stored); the next tier to unlock and the hours still to go are worked out for each reader."""
+"""Rewards rules: the base discount belongs to Active members (8 verified hours in the last 365 days) and a tier is unlocked when the member's verified hours reach its level (both read from apps.levels, never stored); the next tier to unlock and the hours still to go are worked out for each reader."""
 
 from dataclasses import dataclass
 
 from apps.levels import services as levels
 
-from .catalog import Tier, all_tiers
+from .catalog import Base, Tier, all_tiers, base
 
 FILTERS = ("all", "unlocked", "locked")  # the ?show= values; anything else shows all
 
@@ -36,6 +36,8 @@ class Overview:
     rewards: tuple[Reward, ...]  # the tiers the filter lets through, lowest level first
     counts: dict[str, int]  # how many tiers each filter shows
     upcoming: Reward | None  # the next tier to unlock; None once every tier is unlocked
+    membership: levels.Membership  # Active or not: the base discount is for Active members
+    base: Base  # the flat discount for them
 
 
 def rewards_for(minutes):
@@ -62,7 +64,7 @@ def clean_filter(value):
 
 def overview(user, show="all"):
     """The member's own rewards: one read of their verified hours, then everything is worked out here."""
-    standing = levels.standing(user)
+    standing, membership = levels.read(user)
     everything = rewards_for(standing.minutes)
     show = clean_filter(show)
     unlocked = [reward for reward in everything if not reward.locked]
@@ -75,4 +77,4 @@ def overview(user, show="all"):
         "locked": len(everything) - len(unlocked),
     }
     upcoming = next((reward for reward in everything if reward.state == "next"), None)
-    return Overview(standing, show, tuple(shown), counts, upcoming)
+    return Overview(standing, show, tuple(shown), counts, upcoming, membership, base())

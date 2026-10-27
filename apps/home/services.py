@@ -34,6 +34,9 @@ class Home:
     """Everything the member home page draws, worked out for one person."""
 
     standing: levels.Standing
+    membership: (
+        levels.Membership
+    )  # Active (8 verified hours in the last 365 days) or the time still to go
     verified_hours: float  # for the large number
     is_new: bool  # no hours of any kind and nothing joined: the page welcomes them instead
     today: list  # joined days that have started or start today on the venue's clock
@@ -95,12 +98,13 @@ def month_calendar(user, today):
 def build(user, now=None):
     """The page for a signed-in person: seven reads however long their history is (the check-in panel and the log form add four more)."""
     now = now or timezone.now()
-    totals = hours.totals_for_user(user)
+    totals = hours.totals_for_user(user, since=levels.window_start(timezone.localdate(now)))
     verified = totals["verified"] or 0
     joined = joined_days(user, now)
     today, later = split_today(joined, now)
     return Home(
         standing=levels.standing_for(verified),
+        membership=levels.membership_for(totals["recent"]),
         verified_hours=round(verified / 60, 2),
         is_new=not (verified or totals["pending"] or joined),
         today=today[:TODAY_SHOWN],

@@ -1,0 +1,5 @@
+{# The Active status as a chip: "Active", or with `togo` the time still to go ("2 h 30 min to Active"), else "Not active". Include with `membership` (levels.services.Membership); it carries no name and no hours. #}
+{% load i18n hours %}
+{% if membership.active %}<span class="chip chip-active">{% include "core/_icon.html" with name="badge-check" %}{% translate "Active" %}</span>
+{% elif togo %}<span class="chip chip-idle">{% blocktranslate trimmed with time=membership.minutes_to_active|duration %}{{ time }} to Active{% endblocktranslate %}</span>
+{% else %}<span class="chip chip-idle">{% translate "Not active" %}</span>{% endif %}

@@ -1,4 +1,4 @@
-{# The business verify page: a valid card shows only the level and when the check ends, never a name; an expired or invalid one shows nothing about the person. Without a token it asks for the code. #}
+{# The business verify page: a valid card shows only Active or Not active, the level and when the check ends, never a name or hours; an expired or invalid one shows nothing about the person. Without a token it asks for the code. #}
 {% extends "core/base.html" %}
 {% load i18n static %}
 {% block title %}{% translate "Check a member card" %} · {{ block.super }}{% endblock %}
@@ -11,11 +11,13 @@
 
 <section class="section verify" aria-live="polite">
   {% if check.valid %}
-  <div class="card verdict verdict-valid">
-    <p class="verdict-state">{% translate "Valid card" %}</p>
+  <div class="card verdict {% if check.membership.active %}verdict-valid{% else %}verdict-idle{% endif %}">
+    <p class="verdict-note">{% translate "Valid card" %}</p>
+    <p class="verdict-state">{% if check.membership.active %}{% translate "Active" %}{% else %}{% translate "Not active" %}{% endif %}</p>
     {% if check.level.number %}{% include "levels/_badge.html" with level=check.level locked=False %}{% endif %}
     <p class="verdict-level">{{ check.level.display_name }}</p>
-    <p class="verdict-note">{% translate "Only the level is shown." %}</p>
+    {% if not check.membership.active %}<p class="verdict-note">{% translate "This member is not Active at the moment, so the base member discount does not apply." %}</p>{% endif %}
+    <p class="verdict-note">{% translate "Only the level and whether the member is Active are shown." %}</p>
     <p class="verdict-note">{% blocktranslate trimmed with time=check.expires_at|time %}This check is good until {{ time }}{% endblocktranslate %}</p>
   </div>
   {% elif check.status == "expired" %}

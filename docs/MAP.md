@@ -177,11 +177,11 @@ Open only the files a task needs.
 - `apps/events/views.py` (169) Volunteer days anyone can see: the opportunities list, a day's page with join and leave, its .ics file and the calendar.
 
 ## apps/home
-- `apps/home/README.md` (11) home: the signed-in member's start page (follows the owner's Member mock-up)
+- `apps/home/README.md` (12) home: the signed-in member's start page (follows the owner's Member mock-up)
 - `apps/home/__init__.py` (0)
 - `apps/home/apps.py` (7) App registration for home: the signed-in member's start page (Now, Next, hours, level; more arrives with later slices).
 - `apps/home/feed.py` (91) The member home feed, drawn only from records that exist today and newest first: the person's verified hours, open volunteer days from nonprofits they know, and level-ups.
-- `apps/home/services.py` (114) Member home rules and queries: the level and progress, today's and later volunteer days, the feed, the organisations the person runs and the month calendar, each read in a bounded number of queries.
+- `apps/home/services.py` (118) Member home rules and queries: the level and progress, today's and later volunteer days, the feed, the organisations the person runs and the month calendar, each read in a bounded number of queries.
 - `apps/home/static/home/feed.css` (162) Member home feed: speech-bubble cards with a small round avatar and name; member bubbles blue, nonprofit bubbles purple, level-ups in the level colour (logical properties only, so the tails mirror in right-to-left languages).
 - `apps/home/static/home/home.css` (281) Member home layout: one column on phones; three columns on wide screens (left stats, centre profile and cards, right calendar). Profile header, avatar, Now and Next cards, welcome card (logical properties only).
 - `apps/home/static/home/side.css` (229) Member home side columns: the stats card, Rewards and table buttons, the compact Log hours form (a closed details on phones, always open on wide screens), the small month calendar and the quiet community card (logical properties only).
@@ -190,7 +190,7 @@ Open only the files a task needs.
 - `apps/home/templates/home/_left.html` (16) Left column: the level badge and label, the verified hours as a very large number, Rewards once that page exists, the compact Log hours form and the links to the member's hours.
 - `apps/home/templates/home/_log.html` (11) The compact Log hours form: closed on phones, always open on wide screens where the browser allows (see side.css). It posts to the Log hours page, which validates it and shows any errors beside the fields.
 - `apps/home/templates/home/_now_next.html` (25) Now and Next: today's days the member joined, with check-in a tap away (the check-in panel reads the position on the tap), and the days after today. Every empty state names the next step.
-- `apps/home/templates/home/_profile.html` (19) Profile header: a cover band in the member's level colour, a round avatar with initials, the name, the settings gear, the level badge and the thermometer to the next fruit (profiles tags); then the organisations they run.
+- `apps/home/templates/home/_profile.html` (20) Profile header: a cover band in the member's level colour, a round avatar with initials, the name, the settings gear, the level badge, Active or the time to Active, and the thermometer to the next fruit (profiles tags); then the organisations they run.
 - `apps/home/templates/home/_right.html` (22) Right column: a small month calendar (today shaded, a dot on each date the member joined a day, linking to the full calendar) and a quiet card about meeting people; the invite box and avatar grid arrive with slice C12.
 - `apps/home/templates/home/_welcome.html` (10) Welcome card for a brand-new member (no hours, nothing joined): three steps, each a link, and how far the first level is.
 - `apps/home/templates/home/index.html` (16) Member home, laid out like the owner's Member mock-up: three columns on wide screens; on phones one column in the order profile header, Now and Next, Log hours, feed, calendar.
@@ -198,6 +198,7 @@ Open only the files a task needs.
 - `apps/home/templatetags/home.py` (11) Template filters for the member home: the letters inside a round avatar.
 - `apps/home/tests/__init__.py` (0)
 - `apps/home/tests/conftest.py` (50) Shared fixtures for member home tests: synthetic people at example.com, volunteer days running now and later, and verified hours.
+- `apps/home/tests/test_active.py` (55) Active on member home (G2): "N h to Active" while under 8 verified hours in the last 365 days, "Active" from then on, for the signed-in person only.
 - `apps/home/tests/test_home.py` (219) Member home page tests: a login is needed; a new member is welcomed; the three columns hold the level, hours, Log hours, Now and Next, feed and calendar; nothing is drawn that does not work yet; the page is bounded in queries and lays out right to left.
 - `apps/home/tests/test_services.py` (217) Member home rules: a new member, hours and levels, days today and later, the feed, the organisations a member runs, the small calendar and what stays out.
 - `apps/home/urls.py` (8) URLs for the member home, mounted under each language prefix (path and name: docs/SITEMAP.md).
@@ -212,7 +213,7 @@ Open only the files a task needs.
 - `apps/hours/forms.py` (68) The log-hours form: which nonprofit, which day, how long (a list in steps of 15 minutes) and what you did.
 - `apps/hours/models.py` (166) Hours a volunteer logs for a nonprofit, each one decided by a named team member, and the audit trail of every step.
 - `apps/hours/selfreport.py` (156) Self-reported hours at an unclaimed nonprofit (G1b): noted by the volunteer, seen by nobody else, counted toward nothing until the nonprofit has joined and a coordinator verifies them.
-- `apps/hours/services.py` (278) Hours rules: who may log and decide, the integrity limits, the totals, and the audit trail that records every step.
+- `apps/hours/services.py` (282) Hours rules: who may log and decide, the integrity limits, the totals, and the audit trail that records every step.
 - `apps/hours/static/hours/hours.css` (134) Hours: totals, entry cards with their status, the overdue mark, details and the audit trail (logical properties only).
 - `apps/hours/templates/hours/_entry.html` (13) One of a volunteer's entries as a card: nonprofit, date and length, what happened to it (who verified it, or why it was declined) and, while it waits, a way to withdraw it.
 - `apps/hours/templates/hours/_noted.html` (13) One note of self-reported hours at a nonprofit that had not joined: private and counted toward nothing; once the nonprofit has joined it can be sent for verification, until then the person can invite its coordinator.
@@ -237,27 +238,30 @@ Open only the files a task needs.
 - `apps/hours/views.py` (85) A volunteer's own hours: totals and entries, logging hours (by hand or for a day joined) and withdrawing waiting ones.
 
 ## apps/levels
-- `apps/levels/README.md` (12) levels: 30 fruit levels, the member card and the business verify page (C9)
+- `apps/levels/README.md` (13) levels: 30 fruit levels, Active membership, the member card and the business verify page (C9, G2)
 - `apps/levels/__init__.py` (0)
 - `apps/levels/apps.py` (7) App registration for levels: the 30-level ladder, the member card and the business verify page (slice C9).
 - `apps/levels/ladder.py` (62) The 30 fruit levels, read once from data/levels.json; fruits are translated when shown. Everyone who joins is a Better Volunteer (START, no fruit) until the first level's hours.
 - `apps/levels/models.py` (17) A member's card number: random, never the database id. The level itself is computed from verified hours, not stored.
-- `apps/levels/services.py` (161) Level rules: the level and progress come from verified hours (read only), the card gets a random number, and a short-lived signed token lets a business check it.
-- `apps/levels/static/levels/ladder.css` (236) Levels pages: the ladder, the member's standing and progress bar, the member card and the business verify page (logical properties only).
-- `apps/levels/static/levels/levels.css` (195) Level badge and ladder: one colour per level (--level-1 to --level-30), the filled and locked badge, the ladder and the progress bar (logical properties only).
+- `apps/levels/services.py` (211) Level rules: the level and progress come from verified hours (read only), a member is Active with 8 verified hours inside the last 365 days, the card gets a random number, and a short-lived signed token lets a business check it.
+- `apps/levels/static/levels/ladder.css` (250) Levels pages: the ladder, the member's standing and progress bar, the member card and the business verify page (logical properties only).
+- `apps/levels/static/levels/levels.css` (204) Level badge and ladder: one colour per level (--level-1 to --level-30), the filled and locked badge, the ladder, the progress bar and the Active chip (logical properties only).
+- `apps/levels/templates/levels/_active.html` (5) The Active status as a chip: "Active", or with `togo` the time still to go ("2 h 30 min to Active"), else "Not active". Include with `membership` (levels.services.Membership); it carries no name and no hours.
 - `apps/levels/templates/levels/_badge.html` (2) Level badge. Include with `level` (a levels.ladder.Level) and `locked` (true when the level is not reached yet: a lock in the level's colour on an outline). The fruit has its name in text and in the label, never the emoji alone. Pages load levels/levels.css.
-- `apps/levels/templates/levels/card.html` (37) The member card: name, level badge, a random card number and a QR code, link and code a business can check for the next few minutes.
+- `apps/levels/templates/levels/card.html` (39) The member card: name, level badge, Active or not, a random card number and a QR code, link and code a business can check for the next few minutes.
 - `apps/levels/templates/levels/ladder.html` (42) The path: all 30 fruit levels (unlocked in colour, locked with a lock in the level's colour); a member also sees their level (a Better Volunteer with no fruit until the first level's hours) and the way to the next, a visitor a prompt to join.
-- `apps/levels/templates/levels/verify.html` (37) The business verify page: a valid card shows only the level and when the check ends, never a name; an expired or invalid one shows nothing about the person. Without a token it asks for the code.
+- `apps/levels/templates/levels/verify.html` (39) The business verify page: a valid card shows only Active or Not active, the level and when the check ends, never a name or hours; an expired or invalid one shows nothing about the person. Without a token it asks for the code.
 - `apps/levels/templatetags/__init__.py` (0)
 - `apps/levels/tests/__init__.py` (0)
 - `apps/levels/tests/conftest.py` (44) Shared fixtures for levels tests: synthetic people at example.com and verified hours written straight to the table (hours rules are tested in apps/hours).
+- `apps/levels/tests/test_active.py` (137) Active membership (G2): 8 verified hours inside the last 365 days. Older hours, waiting, declined and noted hours do not count; the level still counts all verified hours and neither is stored.
+- `apps/levels/tests/test_active_pages.py` (102) Active on the pages (G2): the member card and the business check show Active or Not active, the check stays nameless and hours-free, and each person sees only their own status.
 - `apps/levels/tests/test_ladder.py` (83) The ladder data: 30 fruit levels in order, alphabetical from Apple to Star fruit, uneven hours that only rise from one day to a full-time year, a colour for each, and the level reached for any number of minutes.
 - `apps/levels/tests/test_pages.py` (221) Levels pages: the public ladder, the member card (own card only) and the business verify page that shows a level, never a name or an email, and rejects expired or tampered tokens.
 - `apps/levels/tests/test_palette.py` (43) The level colours are measured, not eyeballed: the badge ink reads at 4.5:1 on every fill, and each fill and the page text stand out in both themes.
 - `apps/levels/tests/test_services.py` (165) Level rules: the level comes from verified hours only and rises with them, the card number is random, and a card token is valid, expired or rejected.
 - `apps/levels/urls.py` (10) URLs for the member card, mounted under each language prefix (paths and names: docs/SITEMAP.md); the ladder is `pages:levels` and the verify short links are in config/urls.py.
-- `apps/levels/views.py` (79) Levels pages: the public ladder, the member's own card and the business verify page (a short link without a language prefix).
+- `apps/levels/views.py` (81) Levels pages: the public ladder, the member's own card (level and Active or not) and the business verify page (a short link without a language prefix).
 
 ## apps/orgs
 - `apps/orgs/README.md` (29) orgs: nonprofits and businesses, their teams and admin approval (C2)
@@ -400,19 +404,20 @@ Open only the files a task needs.
 - `apps/ratings/views.py` (174) The volunteer's side: read a nonprofit's reviews, write or withdraw your own, rate the coordinators who verified your hours, report a review, and answer the endorsements written about you.
 
 ## apps/rewards
-- `apps/rewards/README.md` (10) rewards: the member Rewards page (slice D2, first part)
+- `apps/rewards/README.md` (10) rewards: the member Rewards page (slice D2, first part; G2 base discount)
 - `apps/rewards/__init__.py` (0)
 - `apps/rewards/apps.py` (7) App registration for rewards: the member's Rewards page (slice D2; redemption, vouchers and donating come with D2 to D4).
-- `apps/rewards/catalog.py` (49) The benefit tiers, read once from data/rewards.json: each tier unlocks at a fruit level (apps.levels) and carries numbers and kinds only; the words are built and translated in the templates.
-- `apps/rewards/services.py` (78) Rewards rules: a tier is unlocked when the member's verified hours reach its level (read from apps.levels, never stored); the next tier to unlock and the hours still to go are worked out for each reader.
+- `apps/rewards/catalog.py` (94) What a member gets, read once from data/rewards.json: a flat base discount for every Active member, and tiers of level-weighted pool access (apps.levels). Numbers and kinds only; the words are built and translated in the templates.
+- `apps/rewards/services.py` (80) Rewards rules: the base discount belongs to Active members (8 verified hours in the last 365 days) and a tier is unlocked when the member's verified hours reach its level (both read from apps.levels, never stored); the next tier to unlock and the hours still to go are worked out for each reader.
 - `apps/rewards/static/rewards/rewards.css` (234) Rewards page: the member summary, the filter links, the reward cards (locked in the level colour with a lock over the fruit, unlocked filled) and the calm card; logical properties only, colours from tokens and --level-N.
-- `apps/rewards/templates/rewards/_benefits.html` (8) The benefit of one tier as sentences, built here from numbers and kinds only (the discount percent, the gift card kind and size band) so each sentence translates whole. Include with `tier` (a rewards.catalog.Tier).
+- `apps/rewards/templates/rewards/_benefits.html` (11) The pool access of one tier as sentences, built here from numbers and kinds only (hours of early access, the offer size band, claims a month and the optional gift card kind and size band) so each sentence translates whole. The base discount is not here: it is the same at every level (see mine.html). Include with `tier` (a rewards.catalog.Tier).
 - `apps/rewards/templates/rewards/_card.html` (15) One reward card. Include with `reward` (a rewards.services.Reward). Unlocked: the level colour fills the label and the card links to the member card. Locked: a lock in the level colour sits over the fruit, and the lock is also text and an aria-label. The next reward to unlock carries a tag and a progress bar.
-- `apps/rewards/templates/rewards/mine.html` (62) The member's Rewards page: their level and verified hours, All, Unlocked and Locked as plain links, one card per benefit tier (locked in the level colour with its lock and fruit, the next one highlighted with progress) and a calm card until participating businesses exist.
+- `apps/rewards/templates/rewards/mine.html` (73) The member's Rewards page: their level, verified hours and Active status, the flat base discount for Active members, All, Unlocked and Locked as plain links, one card per benefit tier (locked in the level colour with its lock and fruit, the next one highlighted with progress) and a calm card until participating businesses exist.
 - `apps/rewards/tests/__init__.py` (0)
 - `apps/rewards/tests/conftest.py` (31) Shared fixtures for rewards tests: synthetic people at example.com and verified hours written straight to the table (hours rules are tested in apps/hours).
-- `apps/rewards/tests/test_catalog.py` (64) The benefit tiers in data/rewards.json: flagged as a draft, on real fruit levels, in order, with a gentle curve that follows the founder plan.
-- `apps/rewards/tests/test_page.py` (157) The Rewards page: a visitor is sent to log in, a new member sees every card locked, an unlocked card links to the member card, the filters are plain links, the page shows only its own member and uses a bounded number of queries.
+- `apps/rewards/tests/test_base.py` (69) The base discount and Active status on the Rewards page (G2): the same 5% for every Active member at every level, "Not active" with the way back for a lapsed member, and each tier showing its pool access.
+- `apps/rewards/tests/test_catalog.py` (88) The rewards in data/rewards.json: flagged as a draft, a flat base discount, and tiers of level-weighted pool access on real fruit levels that never shrink as the level rises.
+- `apps/rewards/tests/test_page.py` (162) The Rewards page: a visitor is sent to log in, a new member sees every card locked, an unlocked card links to the member card, the filters are plain links, the page shows only its own member and uses a bounded number of queries.
 - `apps/rewards/tests/test_services.py` (79) Rewards rules: a new member (all locked), exactly at a threshold, in the middle, at the top, the filters, and that only verified hours count.
 - `apps/rewards/tests/test_style.py` (43) The page styles are measured: the label on every level colour used by a reward reads at 4.5:1 and each level colour stands out in both themes; the sheet uses tokens and level colours, never raw colours.
 - `apps/rewards/urls.py` (8) URLs for the member Rewards page, mounted under each language prefix (path and name: docs/SITEMAP.md).
@@ -455,14 +460,14 @@ Open only the files a task needs.
 - `data/levels.json` (36) The 30 fruit levels. Everyone who joins is a Better Volunteer with no fruit; verified hours earn the fruits (8 hours is one volunteering day, so level 1, Apple, starts at 8 h). Fruits run in alphabetical order from Apple to Star fruit. Each level has its number, fruit (an emoji plus its name), colour (a custom property in apps/levels/static/levels/levels.css) and the cumulative verified hours needed. The hours rise unevenly on purpose, from one day to 2080 h, a full-time working year (40 h x 52 weeks); milestones: 40 h a work week, 80 h two weeks, 160 h four weeks, 480 h twelve weeks, 1040 h half a year. The founder set this shape on 2026-10-24; the exact hours are a proposal to confirm.
 - `data/plans.json` (51) The four sponsorship plans of the owner's 2017 mock-up (docs/MOCKUPS.md). Numbers only: the words are built and translated in apps/sponsors/templates. Prices were left empty in the mock-up, so price is null until the founder sets it as {"amount": 100, "currency": "USD", "period": "month"}; money amounts need currency and legal review first (docs/PLAN.md). The mock-up gives gift cards as a range "1-10K"; the owner confirmed on 2026-10-25 that it counts gift cards (a number of cards), not an amount, so the page shows it as a count with no currency. Every plan lists the business as an official sponsor and shows its logo and links in rotation: those two rows are the same for all plans, so they are fixed in the page template, not here. launch_notice shows the line saying no business has joined yet and nothing can be redeemed: set it to false when the first business has joined and rewards can be redeemed.
 - `data/ratings.json` (20) Values the founder owns for reviews and endorsements (slice C8). min_public_ratings: the public approval share of a nonprofit's coordinators appears only from this many ratings (founder, 2026-10-27: 5; before that the ratings are private to the coordinator and the nonprofit's owners and admins). skills: what a coordinator may endorse a volunteer for; a volunteer accepts an endorsement before anyone else sees it.
-- `data/rewards.json` (18) The benefit tiers on the member Rewards page (apps/rewards). Each tier unlocks at a fruit level from data/levels.json and stays unlocked at every higher level; a higher tier replaces the lower discount, it does not add to it. Draft shape from the founder plan: 5% at participating businesses from 8 verified hours (level 1, Apple), a gentle rise to 25% at the top level, and gift cards from the middle levels on. Fields: level (1 to 30), discount (percent), and optional gift_card with kind (business: from one participating business; shared: funded by several businesses together) and size (small, medium or large). Kinds and size bands are words only: the amounts belong to the business plans (D1) and vouchers (D3), and nothing about rewards, tax or vouchers is final until Omer Hanegbi or Omri Siri has answered docs/PLAN.md.
+- `data/rewards.json` (19) What a member gets on the Rewards page (apps/rewards): a flat base discount for every Active member, plus level-weighted access to the benefit pool (founder's rule, docs/VISION.md section 3; it replaces the earlier 5% to 25% tiers). Active means 8 verified hours inside the last 365 days; the discount is the same at every participating business and at every level. Each tier unlocks at a fruit level from data/levels.json and stays unlocked at every higher level. Fields: level (1 to 30); early_hours (how many hours before other members this level may claim from the pool); offer_size (the largest pool offer it reaches: small, medium or large, in words); monthly_claims (the most pool claims a month); optional gift_card with kind (business: from one participating business; shared: funded by several businesses together) and size (small, medium or large). Numbers, kinds and size bands are words only: amounts belong to the business plans (D1) and vouchers (D3), the pool itself arrives with G4 and G5, and nothing about rewards, tax or vouchers is final until Omer Hanegbi or Omri Siri has answered docs/PLAN.md.
 
 ## docs
 - `docs/GO-LIVE.md` (225) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
 - `docs/HANDOFF.md` (40) Handoff — 2026-10-27
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
 - `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
-- `docs/PLAN.md` (131) Better Volunteer — plan
+- `docs/PLAN.md` (132) Better Volunteer — plan
 - `docs/SITEMAP.md` (98) Site map and navigation
 - `docs/SPRINT.md` (121) Build sprint: the prompt for a build session
 - `docs/VISION.md` (261) Better Volunteer — vision and product spec (founder's direction of 2026-10-25)

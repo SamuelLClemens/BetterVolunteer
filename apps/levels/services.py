@@ -1,4 +1,4 @@
-"""Level rules: the level and progress come from verified hours (read only), the card gets a random number, and a short-lived signed token lets a business check it."""
+"""Level rules: the level and progress come from verified hours (read only), a member is Active with 8 verified hours inside the last 365 days, the card gets a random number, and a short-lived signed token lets a business check it."""
 
 import secrets
 from dataclasses import dataclass
@@ -24,6 +24,11 @@ CARD_ALPHABET = (
 CARD_LENGTH = 12
 SIGNING_PURPOSE = "levels.card.v1"
 MAX_TOKEN_LENGTH = 200
+ACTIVE_HOURS = 8  # verified hours that make a member Active (the founder's rule of 2026-10-25, docs/VISION.md section 3)
+ACTIVE_WINDOW_DAYS = (
+    365  # the rolling window those hours must fall in, counted by the day volunteered
+)
+ACTIVE_MINUTES = ACTIVE_HOURS * 60
 
 
 # --- Level and progress ----------------------------------------------------------------------------
@@ -64,6 +69,49 @@ def standing_for(minutes):
 def standing(user):
     """The person's level and progress: only verified hours count (`hours.totals_for_user`)."""
     return standing_for(hours.totals_for_user(user)["verified"] or 0)
+
+
+@dataclass(frozen=True)
+class Membership:
+    """Active or not: 8 verified hours inside the last 365 days. Worked out from the hours each time and never stored, like the level."""
+
+    recent_minutes: int  # verified minutes worked inside the window
+
+    @property
+    def active(self):
+        return self.recent_minutes >= ACTIVE_MINUTES
+
+    @property
+    def minutes_to_active(self):
+        return max(ACTIVE_MINUTES - self.recent_minutes, 0)
+
+    @property
+    def hours_needed(self):
+        return ACTIVE_HOURS
+
+    @property
+    def window_days(self):
+        return ACTIVE_WINDOW_DAYS
+
+
+def window_start(today=None):
+    """The first date inside the Active window: a day volunteered exactly 365 days ago still counts."""
+    return (today or timezone.localdate()) - timedelta(days=ACTIVE_WINDOW_DAYS)
+
+
+def membership_for(recent_minutes):
+    return Membership(recent_minutes or 0)
+
+
+def read(user, today=None):
+    """(standing, membership) from one read of the person's verified hours: the level counts all of them, Active only those inside the window."""
+    totals = hours.totals_for_user(user, since=window_start(today))
+    return standing_for(totals["verified"] or 0), membership_for(totals["recent"])
+
+
+def membership(user, today=None):
+    """Whether the person is Active: only verified hours count (`hours.totals_for_user`); noted hours at an unclaimed page are not read."""
+    return read(user, today)[1]
 
 
 def steps(current=None):
@@ -109,11 +157,12 @@ def display_number(card):
 
 @dataclass(frozen=True)
 class Check:
-    """What the business verify page may show. Only a valid card carries a level, and no card shows a name."""
+    """What the business verify page may show. Only a valid card carries a level and Active or not, and no card shows a name."""
 
     status: str  # "valid", "expired" or "invalid"
     level: Level | None = None
     expires_at: datetime | None = None
+    membership: Membership | None = None
 
     @property
     def valid(self):
@@ -131,7 +180,7 @@ def token_expires_at(token_issued_at):
 
 
 def check(token, now=None):
-    """Check a token: a tampered or unknown one is invalid, an old one expired; only a valid one shows a level, and none shows a name."""
+    """Check a token: a tampered or unknown one is invalid, an old one expired; only a valid one shows a level and Active or not, and none shows a name."""
     now = now or timezone.now()
     if not token or len(token) > MAX_TOKEN_LENGTH:
         return Check("invalid")
@@ -148,7 +197,8 @@ def check(token, now=None):
     card = Card.objects.select_related("user").filter(number=number, user__is_active=True).first()
     if card is None:
         return Check("invalid")
-    return Check("valid", level=standing(card.user).level, expires_at=expires_at)
+    current, member = read(card.user, timezone.localdate(now))
+    return Check("valid", level=current.level, expires_at=expires_at, membership=member)
 
 
 # --- Accounts ---------------------------------------------------------------------------------------

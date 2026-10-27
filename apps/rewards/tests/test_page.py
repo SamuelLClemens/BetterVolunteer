@@ -51,7 +51,8 @@ def test_a_member_at_exactly_eight_hours_has_the_first_card_unlocked(member_with
     assert (
         'href="/en/card/"' in html and "Show your member card at a participating business" in html
     )
-    assert "<bdi>5%</bdi> off at participating businesses" in html
+    assert "Pool claims a month: 1" in html and "Pool offers up to the small size band" in html
+    assert "before other members" not in html.split('id="reward-1"')[1].split("</li>")[0]
 
 
 def test_just_under_eight_hours_is_still_locked(member_with, client):
@@ -82,7 +83,11 @@ def test_the_top_member_has_everything_unlocked(member_with, client):
     assert {state for state, _level in cards(html)} == {"unlocked"} and len(cards(html)) == TOTAL
     assert "Locked:" not in html and "Next to unlock" not in html
     assert "You have unlocked every reward" in html
-    assert "<bdi>25%</bdi> off at participating businesses" in html
+    assert (
+        "Pool claims a month: 5" in html
+        and "Pool offers open <bdi>72 h</bdi> before other members" in html
+    )
+    assert "Pool offers up to the large size band" in html
     assert "Gift card funded by several businesses together, large size band" in html
 
 

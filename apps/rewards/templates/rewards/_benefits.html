@@ -1,7 +1,10 @@
-{# The benefit of one tier as sentences, built here from numbers and kinds only (the discount percent, the gift card kind and size band) so each sentence translates whole. Include with `tier` (a rewards.catalog.Tier). #}
-{% load i18n %}
+{# The pool access of one tier as sentences, built here from numbers and kinds only (hours of early access, the offer size band, claims a month and the optional gift card kind and size band) so each sentence translates whole. The base discount is not here: it is the same at every level (see mine.html). Include with `tier` (a rewards.catalog.Tier). #}
+{% load i18n hours %}
+{% if tier.offer_size == "large" %}{% translate "large" as offer_band %}{% elif tier.offer_size == "medium" %}{% translate "medium" as offer_band %}{% else %}{% translate "small" as offer_band %}{% endif %}
 <ul class="reward-benefits">
-  <li>{% blocktranslate trimmed with percent=tier.discount_text %}{{ percent }} off at participating businesses{% endblocktranslate %}</li>
+  {% if tier.early_hours %}<li>{% blocktranslate trimmed with time=tier.early_minutes|duration %}Pool offers open {{ time }} before other members{% endblocktranslate %}</li>{% endif %}
+  <li>{% blocktranslate trimmed with band=offer_band %}Pool offers up to the {{ band }} size band{% endblocktranslate %}</li>
+  <li>{% blocktranslate trimmed with count=tier.monthly_claims %}Pool claims a month: {{ count }}{% endblocktranslate %}</li>
   {% if tier.gift_card %}{% if tier.gift_card.kind == "shared" %}{% translate "funded by several businesses together" as kind %}{% else %}{% translate "from one participating business" as kind %}{% endif %}
   {% if tier.gift_card.size == "large" %}{% translate "large" as band %}{% elif tier.gift_card.size == "medium" %}{% translate "medium" as band %}{% else %}{% translate "small" as band %}{% endif %}
   <li>{% blocktranslate trimmed with kind=kind band=band %}Gift card {{ kind }}, {{ band }} size band{% endblocktranslate %}</li>{% endif %}

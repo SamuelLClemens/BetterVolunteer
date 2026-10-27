@@ -289,10 +289,34 @@ msgstr ""
 msgid "Star fruit"
 msgstr ""
 
+#: apps/levels/templates/levels/_active.html
+msgid "Active"
+msgstr ""
+
+#: apps/levels/templates/levels/_active.html
+msgid "Not active"
+msgstr ""
+
+#: apps/levels/templates/levels/_active.html
+msgid "%(time)s to Active"
+msgstr ""
+
 #: apps/levels/templates/levels/card.html
-msgid "Until %(time)s, this link shows your level and that the card is valid. Open this page again for a new one."
+msgid "You are Active: you have at least %(hours)s verified hours in the last %(days)s days. A business sees that your card is Active, never your name."
+msgstr ""
+
+#: apps/levels/templates/levels/card.html
+msgid "You are not Active yet. %(time)s more of verified volunteering in the last %(days)s days makes you Active. A business sees that your card is not Active, never your name."
+msgstr ""
+
+#: apps/levels/templates/levels/card.html
+msgid "Until %(time)s, this link shows your level, whether you are Active, and that the card is valid. Open this page again for a new one."
 msgstr ""
 
 #: apps/levels/templates/levels/verify.html
-msgid "Only the level is shown."
+msgid "This member is not Active at the moment, so the base member discount does not apply."
+msgstr ""
+
+#: apps/levels/templates/levels/verify.html
+msgid "Only the level and whether the member is Active are shown."
 msgstr ""

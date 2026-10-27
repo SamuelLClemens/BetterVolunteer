@@ -40,11 +40,11 @@ does not exist yet.
 | `/login/`, `/join/?as=<door>` | `accounts:login`, `accounts:join` | passkey or email code; sign-up keeps the door | C1 |
 | `/settings/` | `accounts:settings` | account, passkeys, your data; privacy and notifications arrive with their features | C1 |
 | `/settings/export/`, `/settings/delete/` | `accounts:export`, `accounts:delete` | download my data (JSON); delete my account | C1 |
-| `/home/` | `home:index` | Now, Next, hours, level, suggestions; feed from E2 | C1 |
+| `/home/` | `home:index` | Now, Next, hours, level, Active or "N h to Active", suggestions; feed from E2 | C1, G2 |
 | `/hours/` | `hours:mine` | my hours: log, pending, verified | C6 |
 | `/nonprofits/<country>/<number>/hours/` | `hours:self_report` | note hours at an unclaimed register entry (signed in; `noindex`; only the person sees them, they count toward nothing) and invite its coordinator by link, WhatsApp or text message (never a contact upload); a claimed entry redirects to the nonprofit's page, a number that is not an active entry is a 404; POSTs `hours:send_noted` (once the nonprofit has joined: becomes ordinary waiting hours) and `hours:withdraw_noted` | G1b |
-| `/card/` | `levels:card` | member card: own name, level, random card number and a link a business can check for 10 minutes (offline in F1, Wallet pass in D6) | C9 |
-| `/rewards/` | `rewards:mine` | level, discounts, vouchers, donate a reward | D2 |
+| `/card/` | `levels:card` | member card: own name, level, Active or Not active (8 verified hours in the last 365 days, with the hours to go), random card number and a link a business can check for 10 minutes (offline in F1, Wallet pass in D6) | C9, G2 |
+| `/rewards/` | `rewards:mine` | level, Active status, the flat 5% base discount for Active members, level-weighted pool access per tier (vouchers and donating later) | D2, G2 |
 | `/people/` | `social:people` | people you may have met, following, invite | C12 |
 | `/profile/` | `profiles:me` | my contributions profile: name, fruit badge, level, thermometer to the next fruit, stat tiles from verified hours, badges, and the visibility choice with the share link; always the signed-in person's own | C10 |
 | `/profile/visibility/` | `profiles:visibility` | choose who sees the profile: only me (the default) or anyone with the link; POST only, the owner | C10 |
@@ -77,7 +77,7 @@ Plumbing, not linked from navigation: `/accounts/…` holds django-allauth's cod
 
 Short links without a language prefix, for posters and cards: `/c/<token>` (`checkin:qr`,
 the rotating check-in code, C7; Django redirects it to the visitor's language prefix), `/v/<token>` (`card_verify`, the business check of a member card:
-first name, level, valid or expired; `/v/` is `card_check`, where a code or link is pasted; C9; C11 adds `credentials:verify` for service records), `/health` (A1).
+level, Active or Not active, valid or expired, never a name; `/v/` is `card_check`, where a code or link is pasted; C9; C11 adds `credentials:verify` for service records), `/health` (A1).
 
 ## Navigation (`apps/core/nav.py`)
 - Visitor: Home · Explore · Calendar · Log in. Wide screens add For nonprofits, For businesses
