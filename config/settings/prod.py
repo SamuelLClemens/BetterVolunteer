@@ -28,6 +28,13 @@ STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
 }
+# Claim documents (slice G1c) go to a private Cloud Storage bucket; without the variable the document step stays off.
+# Cloud Run's service account supplies the credentials, so no key is configured. default_acl None keeps uniform access.
+if os.environ.get("BV_CLAIM_BUCKET"):
+    STORAGES["claim_documents"] = {
+        "BACKEND": "storages.backends.gcloud.GoogleCloudStorage",
+        "OPTIONS": {"bucket_name": os.environ["BV_CLAIM_BUCKET"], "default_acl": None},
+    }
 # Sign-in codes are emailed over SMTP (Resend; slice A2 supplies the host and credentials).
 MAILERS = {
     "default": {

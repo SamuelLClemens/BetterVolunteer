@@ -36,6 +36,9 @@ jobs:
       CUSTOM_HOSTS: ${{ vars.CUSTOM_HOSTS }}
       # Optional repository variable (docs/GO-LIVE.md phase 7): set to 1 once secret bv-resend-api-key exists, to switch on sign-in emails.
       EMAIL_ENABLED: ${{ vars.EMAIL_ENABLED }}
+      # Optional repository variable (docs/HANDOFF.md, go-live track): the private bucket for claim documents (slice G1c).
+      # Unset keeps the document step off. The deploy replaces every variable, so it must be set here and not by hand.
+      CLAIM_BUCKET: ${{ vars.CLAIM_BUCKET }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -87,6 +90,7 @@ jobs:
             SM_REFS="${SM_REFS},DJANGO_EMAIL_PASSWORD=bv-resend-api-key:latest"
             ENVVARS="${ENVVARS}@DJANGO_EMAIL_HOST=smtp.resend.com@DJANGO_EMAIL_PORT=587@DJANGO_EMAIL_USER=resend"
           fi
+          [ -z "${CLAIM_BUCKET}" ] || ENVVARS="${ENVVARS}@BV_CLAIM_BUCKET=${CLAIM_BUCKET}"
           gcloud run deploy "$SERVICE" --region "$REGION" --image "$IMAGE" \
             --service-account "bv-runtime@${PROJECT_ID}.iam.gserviceaccount.com" \
             --port 8080 --cpu 1 --memory 512Mi --cpu-boost --concurrency 8 --timeout 60s \
