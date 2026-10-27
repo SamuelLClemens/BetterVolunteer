@@ -12,6 +12,7 @@
     {% url 'orgs:new' as register_url %}{% if register_url %}<a class="btn btn-primary" href="{{ register_url }}?kind=nonprofit">{% translate "Register your nonprofit" %}</a>{% else %}{% url 'accounts:join' as join_url %}<a class="btn btn-primary" href="{% if join_url %}{{ join_url }}?as=nonprofit{% else %}#join{% endif %}">{% translate "Join the pilot" %}</a>{% endif %}
     {% url 'accounts:login' as login_url %}{% if login_url %}<a class="btn btn-ghost" href="{{ login_url }}">{% translate "Log in" %}</a>{% endif %}
   </div>
+  {% url 'orgs:find' as find_url %}{% if find_url %}<p class="help"><a href="{{ find_url }}">{% translate "Registered in the US or Israel? Find your nonprofit: it may already be listed." %}</a></p>{% endif %}
 </section>
 
 <section class="section for-nonprofits" aria-labelledby="gets-title">

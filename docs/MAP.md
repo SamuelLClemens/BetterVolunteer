@@ -254,7 +254,7 @@ Open only the files a task needs.
 - `apps/levels/views.py` (79) Levels pages: the public ladder, the member's own card and the business verify page (a short link without a language prefix).
 
 ## apps/orgs
-- `apps/orgs/README.md` (22) orgs: nonprofits and businesses, their teams and admin approval (C2)
+- `apps/orgs/README.md` (29) orgs: nonprofits and businesses, their teams and admin approval (C2)
 - `apps/orgs/__init__.py` (0)
 - `apps/orgs/access.py` (25) Manage pages: sign in, then membership, then `request.org` so the navigation follows the organization.
 - `apps/orgs/admin.py` (95) Admin for organizations: review new registrations (approve, or reject with a note) and fix teams.
@@ -262,6 +262,7 @@ Open only the files a task needs.
 - `apps/orgs/context.py` (17) Template context: the organizations a signed-in person belongs to, for the account menu.
 - `apps/orgs/dashboard.py` (147) What the organization dashboard draws: the key figures, today's and later volunteer days, recent verified hours, causes, the month calendar and the business plan, read in a bounded number of queries.
 - `apps/orgs/forms.py` (97) Forms: register or edit an organization's page, and invite someone to the team.
+- `apps/orgs/listed.py` (76) Unclaimed nonprofit pages (G1): search the loaded registers, and a page for each register entry with the one action "I work here", which opens the claim at /o/new/.
 - `apps/orgs/management/__init__.py` (1) Management commands for organizations.
 - `apps/orgs/management/commands/__init__.py` (1) Management commands for organizations: load_registry.
 - `apps/orgs/management/commands/load_registry.py` (66) Management command: download a country's official nonprofit list and load it into the registry table (monthly refresh).
@@ -269,13 +270,14 @@ Open only the files a task needs.
 - `apps/orgs/registry/__init__.py` (14) Registry lookups: the country adapters, keyed by ISO country code. A country with no adapter keeps the manual review flow.
 - `apps/orgs/registry/base.py` (104) Registry adapter interface: one small class per country (identifier shape, labels, where its official list comes from).
 - `apps/orgs/registry/il.py` (97) Israel adapter: the amuta registration number, checked against the Registrar of Amutot list on data.gov.il.
+- `apps/orgs/registry/listing.py` (77) Unclaimed pages: search the loaded registers by name or number, say whether a register number is unclaimed, waiting for review or claimed, and prefill the claim form.
 - `apps/orgs/registry/loader.py` (126) Load a country's official list into the registry table without rewriting what did not change, so a monthly refresh leaves no bloat on Neon Free.
 - `apps/orgs/registry/services.py` (144) Registry rules: is a country's list available, check a number, keep the match for the reviewer, flag conflicts and name differences, and decide the public badge.
 - `apps/orgs/registry/us.py` (70) United States adapter: the EIN, checked against IRS Publication 78 (public charities eligible for deductible gifts).
 - `apps/orgs/services.py` (235) Organization rules: who may see, edit and run a team, registration, approval, invitations and the hand-over when an owner leaves.
 - `apps/orgs/signals.py` (13) Hand a deleted account's organizations to the rest of the team before the account goes.
 - `apps/orgs/static/orgs/dash.css` (217) Organization dashboard: the Nonprofit and Business mock-ups on top of the member home layout from home.css and side.css. Adds the profile intro and status, the facts list, the plan frame, the overdue block, the orange and red buttons, the count badge and the category chips. Logical properties only.
-- `apps/orgs/static/orgs/orgs.css` (116) Organization pages: status notice, public page body and facts, and the team list (logical properties only).
+- `apps/orgs/static/orgs/orgs.css` (151) Organization pages: status notice, public page body and facts, and the team list (logical properties only).
 - `apps/orgs/static/orgs/registry.js` (22) Registration form: the register-number box follows the chosen country and kind (the page works without this script).
 - `apps/orgs/team.py` (94) The team page (people, roles, invitations) and the invited person's accept or decline.
 - `apps/orgs/templates/orgs/_dash_biz_centre.html` (16) Business centre: the profile facts as in the mock-up (company name, country, sponsorship plan, website and city when given) and one calm card about what arrives later. Industry is left out because organizations have no such field.
@@ -290,6 +292,8 @@ Open only the files a task needs.
 - `apps/orgs/templates/orgs/_registry_check.html` (23) What the official register says about the number a nonprofit gave: shown for the registrant to confirm. Needs `check`.
 - `apps/orgs/templates/orgs/dashboard.html` (18) Organization dashboard, laid out like the owner's Nonprofit and Business mock-ups on the member home's three columns (key figures and actions, profile and cards, calendar); on phones one column in the order profile header, figures and actions, cards, calendar.
 - `apps/orgs/templates/orgs/edit.html` (25) Edit the organization's public page (owners and admins); other roles see the details read-only.
+- `apps/orgs/templates/orgs/find.html` (60) Find a nonprofit in the official registers by name or number, to open its unclaimed page; the page is noindex.
+- `apps/orgs/templates/orgs/listed.html` (32) A register entry nobody has claimed: name, city, the register's words, and one action, "I work here", which opens the claim. The page is noindex.
 - `apps/orgs/templates/orgs/new.html` (29) Register a nonprofit or a business: a short form (nonprofits may add their register number), a confirmation step when the register answers, then it waits for approval; the person becomes its owner.
 - `apps/orgs/templates/orgs/page.html` (46) An organization's public page: name, summary, about, where it is and its website; volunteer days and rewards fill in as their slices arrive.
 - `apps/orgs/templates/orgs/team.html` (62) Team: who runs the organization and with which role; owners and admins invite, change roles and remove people; anyone can leave.
@@ -298,6 +302,7 @@ Open only the files a task needs.
 - `apps/orgs/tests/test_accounts_link.py` (60) Tests for how organizations meet accounts: where people start, deleting an account, and the data export.
 - `apps/orgs/tests/test_admin.py` (58) Admin tests: only staff reach the review list, and approving records who decided and when.
 - `apps/orgs/tests/test_dashboard.py` (180) Dashboard tests: what each kind of organization shows, which controls each role sees, the sponsorship plan hook and the query budget.
+- `apps/orgs/tests/test_listed.py` (262) Unclaimed page tests (G1): search by name, other-language name and number; the page for a register entry; the claim that starts from it and reaches the admin.
 - `apps/orgs/tests/test_manage.py` (87) Manage page tests: anonymous, other-organization and team access to the dashboard and page editor, and the navigation context.
 - `apps/orgs/tests/test_pages.py` (57) Public page tests: an approved organization is visible to everyone, the others only to their own team.
 - `apps/orgs/tests/test_register.py` (66) Registration tests: people without an account join first, a registered organization waits for approval, and the limits hold.
@@ -306,8 +311,8 @@ Open only the files a task needs.
 - `apps/orgs/tests/test_registry_register.py` (155) Registration with a register number: hit, miss, not active, a bad number, a country with no register, and the confirmation step.
 - `apps/orgs/tests/test_registry_review.py` (212) Review tests: what the admin reviewer sees (match, name difference, conflict), the public badge, and who can see what.
 - `apps/orgs/tests/test_team.py` (190) Team tests: invitations, accepting, roles, removal and leaving, who may do each, and the last owner.
-- `apps/orgs/urls.py` (15) URLs for organizations, mounted under each language prefix (paths and names: docs/SITEMAP.md).
-- `apps/orgs/views.py` (122) Organization pages: register, the public page, the dashboard and the page editor (team pages are in team.py).
+- `apps/orgs/urls.py` (17) URLs for organizations, mounted under each language prefix (paths and names: docs/SITEMAP.md).
+- `apps/orgs/views.py` (124) Organization pages: register, the public page, the dashboard and the page editor (team pages are in team.py).
 
 ## apps/pages
 - `apps/pages/README.md` (13) pages: public pages (landing, nonprofits, businesses; levels, plans, story and team in slice B3)
@@ -317,7 +322,7 @@ Open only the files a task needs.
 - `apps/pages/templates/pages/_how.html` (10) How it works for volunteers (three steps); shared by the landing page and the opportunities page.
 - `apps/pages/templates/pages/businesses.html` (44) For businesses: what they get, how it works and one primary action; the landing page's business door leads here.
 - `apps/pages/templates/pages/home.html` (45) Landing page: crowd hero with "Amplify Your Altruism" and three doors (volunteers, nonprofits, businesses), then the network line, how it works and the pilot note.
-- `apps/pages/templates/pages/nonprofits.html` (44) For nonprofits: what they get, how it works and one primary action; the landing page's nonprofit door leads here.
+- `apps/pages/templates/pages/nonprofits.html` (45) For nonprofits: what they get, how it works and one primary action; the landing page's nonprofit door leads here.
 - `apps/pages/tests/test_audiences.py` (36) Nonprofit and business page tests: every language renders, one primary action, and links to the other doors.
 - `apps/pages/tests/test_home.py` (49) Landing page tests: brand name per language, translated tagline, the three doors and the pilot note.
 - `apps/pages/urls.py` (26) URLs for public pages, mounted under each language prefix (paths and names: docs/SITEMAP.md).
@@ -452,7 +457,7 @@ Open only the files a task needs.
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
 - `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (131) Better Volunteer — plan
-- `docs/SITEMAP.md` (95) Site map and navigation
+- `docs/SITEMAP.md` (97) Site map and navigation
 - `docs/SPRINT.md` (121) Build sprint: the prompt for a build session
 - `docs/VISION.md` (261) Better Volunteer — vision and product spec (founder's direction of 2026-10-25)
 

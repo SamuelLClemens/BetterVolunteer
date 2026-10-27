@@ -1,0 +1,32 @@
+{# A register entry nobody has claimed: name, city, the register's words, and one action, "I work here", which opens the claim. The page is noindex. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{{ match.name }} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "This nonprofit is listed from the official register and has not joined Better Volunteer yet." %}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-nonprofits" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Nonprofit" %}</p>
+  <h1 id="page-title">{{ match.name }}</h1>
+  {% if match.name_alt %}<p class="lead">{{ match.name_alt }}</p>{% endif %}
+  <p><span class="chip">{% if waiting %}{% translate "A claim is waiting for review" %}{% else %}{% translate "Unclaimed" %}{% endif %}</span></p>
+  {% if not waiting %}<div class="actions"><a class="btn btn-primary" href="{{ claim_url }}">{% translate "I work here" %}</a></div>{% endif %}
+</section>
+
+<section class="section org-body" aria-labelledby="about-title">
+  <h2 id="about-title">{% translate "About this page" %}</h2>
+  <p>{% translate "This nonprofit is listed from the official register. It has not joined Better Volunteer yet, so it has no volunteer days here and nobody can verify volunteer hours for it." %}</p>
+  {% if waiting %}<p>{% translate "Someone has already asked to claim this page and we are reviewing it. If you work here too, ask them to invite you to the team." %}</p>
+  {% else %}<p>{% translate "If you work here, choose “I work here”. We check the register and review every claim before the page is handed to you." %}</p>{% endif %}
+</section>
+
+<section class="section org-body" aria-labelledby="details-title">
+  <h2 id="details-title">{% translate "Details" %}</h2>
+  <dl class="facts">
+    {% if match.city %}<div><dt>{% translate "Location" %}</dt><dd>{{ match.city }}</dd></div>{% endif %}
+    <div><dt>{% translate "Registry" %}</dt><dd>{% blocktranslate with kind=match.kind name=adapter.identifier_name last=masked %}{{ kind }} ({{ name }} ending {{ last }}){% endblocktranslate %}<span class="registry-source">{% blocktranslate with source=adapter.source_name %}Source: {{ source }}{% endblocktranslate %}</span></dd></div>
+  </dl>
+  <p><a href="{% url 'orgs:find' %}?country={{ adapter.country }}">{% translate "Search for another nonprofit" %}</a></p>
+</section>
+{% endblock %}

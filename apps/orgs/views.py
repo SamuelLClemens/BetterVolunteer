@@ -16,6 +16,7 @@ from . import services
 from .access import manage
 from .forms import OrganizationForm, RegisterForm
 from .models import COUNTRIES, KINDS, Organization
+from .registry import listing
 from .registry import services as registry
 
 KIND_CODES = [code for code, _label in KINDS]
@@ -42,6 +43,7 @@ def new(request):
     initial = {
         "kind": kind or "nonprofit",
         **({"country": country} if country in COUNTRY_CODES else {}),
+        **(listing.prefill(country, request.GET.get("number")) if kind != "business" else {}),
     }
     form = RegisterForm(request.POST or None, initial=initial)
     result = None

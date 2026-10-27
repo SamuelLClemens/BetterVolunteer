@@ -2,10 +2,12 @@
 
 from django.urls import path
 
-from . import team, views
+from . import listed, team, views
 
 app_name = "orgs"
 urlpatterns = [
+    path("nonprofits/find/", listed.find, name="find"),
+    path("nonprofits/<str:country>/<str:number>/", listed.listed, name="listed"),
     path("o/new/", views.new, name="new"),
     path("o/<slug:org>/", views.page, name="page"),
     path("o/<slug:org>/manage/", views.dashboard, name="dashboard"),

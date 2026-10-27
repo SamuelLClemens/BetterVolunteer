@@ -20,3 +20,10 @@
 - One adapter per country: `registry/base.py` is the interface (identifier name, label, normaliser, validator, `lookup`, `fetch`), `us.py` and `il.py` the two adapters. Add a country: one subclass and one line in `registry/__init__.py`. Rules are in `registry/services.py`; `BV_REGISTRY_COUNTRIES` (default `US,IL`) turns a country off.
 - The lists live in `RegistryEntry` (key: country and identifier). Real organization data is downloaded by the command and never committed: `uv run python manage.py load_registry US|IL [--file copy] [--dry-run]`. On the live site: `PROJECT_ID=<id> bash scripts/load-registry.sh US` in the Terminal (a temporary Cloud Run job from the live image, no new secret).
 - Refresh monthly, US and IL, by hand (the IRS posts mid-month; the Israeli list changes weekly). Only rows that changed are written, so there is no table bloat; a list that would remove over half the rows is refused (`--force`). A scheduler is not set up.
+
+## Unclaimed pages (G1, `listed.py`, `registry/listing.py`)
+- Every active entry of a loaded register has a page at `/nonprofits/<country>/<number>/` (`orgs:listed`) and is found at `/nonprofits/find/` (`orgs:find`). Nothing is stored for a page: it reads `RegistryEntry` and the claims. Both are `noindex` (meta tag and `X-Robots-Tag`) until claimed; a claimed number redirects to the nonprofit's own page (founder, 2026-10-27).
+- "I work here" opens `/o/new/?kind=nonprofit&country=&number=`, which fills in the number, official name and city; the rest is the C3 claim and the admin review. A waiting claim hides the button and never names the claimant; a rejected or closed one makes the page unclaimed again.
+- Search: at least 3 characters, one country, every word in the name or the other-language name (`icontains`, no new index), or an exact number; 20 results, no count. On PostgreSQL it has a 3 second budget (`SET LOCAL statement_timeout`). If the live search is slow after the US load, add a trigram index.
+- Not built (G1b, G1c): self-reported hours at an unclaimed page and the coordinator invite; the document claim for churches and agencies (needs file storage).
+
