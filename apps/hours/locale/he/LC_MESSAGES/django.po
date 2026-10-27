@@ -404,3 +404,127 @@ msgstr ""
 #: apps/hours/templates/hours/review.html
 msgid "A team member"
 msgstr ""
+
+#: apps/hours/models.py
+msgid "Self-reported"
+msgstr ""
+
+#: apps/hours/models.py
+msgid "Sent for verification"
+msgstr ""
+
+#: apps/hours/selfreport.py
+msgid "This nonprofit is not in the official register."
+msgstr ""
+
+#: apps/hours/selfreport.py
+msgid "This nonprofit has joined Better Volunteer. Log your hours with it instead."
+msgstr ""
+
+#: apps/hours/selfreport.py
+msgid "You already noted exactly these hours."
+msgstr ""
+
+#: apps/hours/selfreport.py
+msgid "Too many of your notes are waiting. Please withdraw some first."
+msgstr ""
+
+#: apps/hours/selfreport.py
+msgid "Only hours that are still unsent can be withdrawn."
+msgstr ""
+
+#: apps/hours/selfreport.py
+msgid "Only hours that are still unsent can be sent."
+msgstr ""
+
+#: apps/hours/selfreport.py
+msgid "This nonprofit has not joined Better Volunteer yet, so nobody can verify these hours."
+msgstr ""
+
+#: apps/hours/selfreport.py
+msgid "I volunteer with %(name)s. Please claim its page on Better Volunteer so you can verify my volunteer hours: %(url)s"
+msgstr ""
+
+#: apps/hours/templates/hours/_noted.html
+msgid "Self-reported, counts toward nothing yet"
+msgstr ""
+
+#: apps/hours/templates/hours/_noted.html
+msgid "This nonprofit has joined. Send these hours so a team member can verify them."
+msgstr ""
+
+#: apps/hours/templates/hours/_noted.html
+msgid "Send for verification"
+msgstr ""
+
+#: apps/hours/templates/hours/_noted.html
+msgid "A claim for this nonprofit is waiting for review."
+msgstr ""
+
+#: apps/hours/templates/hours/_noted.html
+msgid "Invite its coordinator"
+msgstr ""
+
+#: apps/hours/templates/hours/mine.html
+msgid "Self-reported at nonprofits that have not joined"
+msgstr ""
+
+#: apps/hours/templates/hours/mine.html
+msgid "Only you can see these. They count toward nothing (your level, Active status or benefits) until the nonprofit joins and a team member verifies them."
+msgstr ""
+
+#: apps/hours/templates/hours/note.html
+msgid "Note your hours"
+msgstr ""
+
+#: apps/hours/templates/hours/note.html
+msgid "A claim is waiting for review"
+msgstr ""
+
+#: apps/hours/templates/hours/note.html
+msgid "Unclaimed"
+msgstr ""
+
+#: apps/hours/templates/hours/note.html
+msgid "About this nonprofit"
+msgstr ""
+
+#: apps/hours/templates/hours/note.html
+msgid "This nonprofit is listed from the official register and has not joined Better Volunteer, so nobody there can verify your hours yet. Note them here. Only you can see them, and they count toward nothing (your level, Active status or benefits) until the nonprofit joins and a team member verifies them."
+msgstr ""
+
+#: apps/hours/templates/hours/note.html
+msgid "Note these hours"
+msgstr ""
+
+#: apps/hours/templates/hours/note.html
+msgid "Invite your coordinator"
+msgstr ""
+
+#: apps/hours/templates/hours/note.html
+msgid "Only the nonprofit's own team can verify your hours. Send its coordinator the link to this nonprofit's page so they can claim it."
+msgstr ""
+
+#: apps/hours/templates/hours/note.html
+msgid "Link to send"
+msgstr ""
+
+#: apps/hours/templates/hours/note.html
+msgid "Send by WhatsApp"
+msgstr ""
+
+#: apps/hours/templates/hours/note.html
+msgid "Send a text message"
+msgstr ""
+
+#: apps/hours/templates/hours/note.html
+msgid "Each button opens your own app with the message ready. Better Volunteer never reads your contacts and sends nothing for you."
+msgstr ""
+
+#: apps/hours/unclaimed.py
+msgid "Your hours are noted. Only you can see them, and they count once the nonprofit has joined and a coordinator verifies them."
+msgstr ""
+
+#: apps/hours/unclaimed.py
+msgid "Your hours were sent to the nonprofit. They count once a team member verifies them."
+msgstr ""

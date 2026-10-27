@@ -42,6 +42,7 @@ does not exist yet.
 | `/settings/export/`, `/settings/delete/` | `accounts:export`, `accounts:delete` | download my data (JSON); delete my account | C1 |
 | `/home/` | `home:index` | Now, Next, hours, level, suggestions; feed from E2 | C1 |
 | `/hours/` | `hours:mine` | my hours: log, pending, verified | C6 |
+| `/nonprofits/<country>/<number>/hours/` | `hours:self_report` | note hours at an unclaimed register entry (signed in; `noindex`; only the person sees them, they count toward nothing) and invite its coordinator by link, WhatsApp or text message (never a contact upload); a claimed entry redirects to the nonprofit's page, a number that is not an active entry is a 404; POSTs `hours:send_noted` (once the nonprofit has joined: becomes ordinary waiting hours) and `hours:withdraw_noted` | G1b |
 | `/card/` | `levels:card` | member card: own name, level, random card number and a link a business can check for 10 minutes (offline in F1, Wallet pass in D6) | C9 |
 | `/rewards/` | `rewards:mine` | level, discounts, vouchers, donate a reward | D2 |
 | `/people/` | `social:people` | people you may have met, following, invite | C12 |

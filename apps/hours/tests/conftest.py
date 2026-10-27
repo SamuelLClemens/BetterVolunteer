@@ -22,7 +22,10 @@ from apps.events.tests.conftest import (  # noqa: F401  (fixtures shared with th
     volunteer,
 )
 from apps.hours import services
-from apps.orgs.models import Membership
+from apps.orgs.models import Membership, RegistryClaim
+from apps.orgs.tests.conftest import us_registry  # noqa: F401  (the synthetic register for unclaimed pages)
+
+FOOD_BANK = "990000001"  # "Example Food Bank Inc", Austin, TX (us_registry)
 
 
 def yesterday():
@@ -41,6 +44,17 @@ def log_hours(user, organization, **fields):
 def member_of(organization, user):
     """The person's membership: the actor the rules take when someone decides hours."""
     return Membership.objects.get(org=organization, user=user)
+
+
+def claim_for(organization, identifier=FOOD_BANK):
+    """The organization registered with this register number: its page is then the nonprofit's own."""
+    return RegistryClaim.objects.create(
+        org=organization,
+        country="US",
+        identifier=identifier,
+        state="matched",
+        official_name="Example Food Bank Inc",
+    )
 
 
 @pytest.fixture

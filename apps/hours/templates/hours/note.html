@@ -1,0 +1,32 @@
+{# Hours at an unclaimed nonprofit: the form to note them, what they count for, and the invite for its coordinator by link, WhatsApp or text message. The page is noindex. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Note your hours" %} · {{ match.name }} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'hours/hours.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Note your hours" %}</h1>
+<section class="panel" aria-labelledby="nonprofit-title">
+  <h2 id="nonprofit-title">{{ match.name }}</h2>
+  <p>{% if match.city %}{{ match.city }} · {% endif %}{% if waiting %}{% translate "A claim is waiting for review" %}{% else %}{% translate "Unclaimed" %}{% endif %} · <a href="{{ listed_url }}">{% translate "About this nonprofit" %}</a></p>
+</section>
+<p class="auth-intro">{% translate "This nonprofit is listed from the official register and has not joined Better Volunteer, so nobody there can verify your hours yet. Note them here. Only you can see them, and they count toward nothing (your level, Active status or benefits) until the nonprofit joins and a team member verifies them." %}</p>
+<form class="form" method="post" action="{% url 'hours:self_report' country=adapter.country number=match.identifier %}">
+  {% csrf_token %}
+  {% include "accounts/_fields.html" %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Note these hours" %}</button></div>
+</form>
+{% if invite %}<section class="panel invite" aria-labelledby="invite-title">
+  <h2 id="invite-title">{% translate "Invite your coordinator" %}</h2>
+  <p>{% translate "Only the nonprofit's own team can verify your hours. Send its coordinator the link to this nonprofit's page so they can claim it." %}</p>
+  <label for="invite-link">{% translate "Link to send" %}</label>
+  <input id="invite-link" type="text" readonly value="{{ page_url }}" dir="ltr">
+  <div class="actions">
+    <a class="btn btn-outline" href="{{ invite.whatsapp }}" rel="noopener">{% translate "Send by WhatsApp" %}</a>
+    <a class="btn btn-outline" href="{{ invite.sms }}">{% translate "Send a text message" %}</a>
+  </div>
+  <p class="aside">{% translate "Each button opens your own app with the message ready. Better Volunteer never reads your contacts and sends nothing for you." %}</p>
+</section>{% endif %}
+<p class="aside"><a href="{% url 'hours:mine' %}">{% translate "Back to my hours" %}</a></p>
+{% endblock %}

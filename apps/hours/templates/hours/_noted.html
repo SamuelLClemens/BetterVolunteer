@@ -1,0 +1,13 @@
+{# One note of self-reported hours at a nonprofit that had not joined: private and counted toward nothing; once the nonprofit has joined it can be sent for verification, until then the person can invite its coordinator. #}
+{% load i18n hours %}
+<li class="card entry status-noted">
+  <h3>{{ row.org_name }}</h3>
+  <p>{{ row.worked_on|day }} · {{ row.minutes|duration }}</p>
+  {% if row.description %}<p>{{ row.description }}</p>{% endif %}
+  <p class="entry-state">{% translate "Self-reported, counts toward nothing yet" %}</p>
+  {% if row.claimed_org %}<p>{% translate "This nonprofit has joined. Send these hours so a team member can verify them." %}</p>
+  <form method="post" action="{% url 'hours:send_noted' pk=row.pk %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Send for verification" %}</button></form>
+  {% elif row.page_state == "waiting" %}<p>{% translate "A claim for this nonprofit is waiting for review." %}</p>
+  {% else %}<p><a href="{% url 'hours:self_report' country=row.country number=row.identifier %}">{% translate "Invite its coordinator" %}</a></p>{% endif %}
+  <form method="post" action="{% url 'hours:withdraw_noted' pk=row.pk %}">{% csrf_token %}<button class="btn btn-link" type="submit">{% translate "Withdraw these hours" %}</button></form>
+</li>

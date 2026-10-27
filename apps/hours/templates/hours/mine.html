@@ -47,7 +47,13 @@
   <ul class="cards">{% for entry in other %}{% include "hours/_entry.html" %}{% endfor %}</ul>
 </section>{% endif %}
 
-{% if not entries %}<section class="section">
+{% if noted %}<section class="section" aria-labelledby="noted-title">
+  <h2 id="noted-title">{% translate "Self-reported at nonprofits that have not joined" %}</h2>
+  <p class="noted-intro">{% translate "Only you can see these. They count toward nothing (your level, Active status or benefits) until the nonprofit joins and a team member verifies them." %}</p>
+  <ul class="cards">{% for row in noted %}{% include "hours/_noted.html" %}{% endfor %}</ul>
+</section>{% endif %}
+
+{% if not entries and not noted %}<section class="section">
   <div class="empty" role="status">
     {% include "core/_icon.html" with name="check" %}
     <h2>{% translate "No hours yet" %}</h2>
