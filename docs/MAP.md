@@ -475,6 +475,7 @@ Open only the files a task needs.
 - `docs/PLAN.md` (133) Better Volunteer — plan
 - `docs/SITEMAP.md` (101) Site map and navigation
 - `docs/SPRINT.md` (121) Build sprint: the prompt for a build session
+- `docs/STORAGE-PROMPT.md` (88) Go-live prompt: private storage for claim documents (slice G1c)
 - `docs/VISION.md` (261) Better Volunteer — vision and product spec (founder's direction of 2026-10-25)
 
 ## scripts
