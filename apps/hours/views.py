@@ -10,7 +10,7 @@ from django.views.decorators.http import require_http_methods, require_POST, req
 from apps.events.models import Event
 from apps.orgs.services import RuleError
 
-from . import services
+from . import selfreport, services
 from .forms import LogForm
 from .models import HourEntry
 
@@ -31,6 +31,7 @@ def mine(request):
     context = {
         "totals": services.totals_for_user(request.user),
         "to_log": services.days_to_log(request.user),
+        "noted": selfreport.of_user(request.user),
         "entries": entries,
         **groups,
     }

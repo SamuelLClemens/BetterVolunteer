@@ -102,3 +102,33 @@ main.auth .hours-notice {
     margin-inline: auto;
   }
 }
+
+/* Self-reported hours: the note under the section heading, and the coordinator invite (link to send, buttons that open the person's own app) */
+.noted-intro {
+  max-inline-size: 40rem;
+  margin: var(--s-3) auto var(--s-5);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.invite label {
+  display: block;
+  margin-block-end: var(--s-2);
+  font-weight: var(--fw-strong);
+}
+
+.invite input {
+  inline-size: 100%;
+  min-block-size: 48px;
+  padding-inline: var(--s-3);
+  background: var(--surface-2);
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font: inherit;
+}
+
+.invite input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}

@@ -50,6 +50,17 @@ def search(country, text):
         raise Slow from error
 
 
+def lookup(country, number):
+    """(adapter, match) for a number that is an active entry of a loaded register, or None: the page of an unclaimed nonprofit and the hours reported at it both start here."""
+    adapter = registry.adapter(str(country).upper())
+    if adapter is None or not adapter.is_valid(adapter.normalise(number)):
+        return None
+    match = adapter.lookup(adapter.normalise(number))
+    if match is None or match.status != "active":
+        return None
+    return adapter, match
+
+
 def state(country, identifier):
     """("claimed", the organization), ("waiting", None) or ("unclaimed", None) for a register number.
 

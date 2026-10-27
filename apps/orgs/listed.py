@@ -8,10 +8,9 @@ from django.views.decorators.http import require_safe
 
 from .models import COUNTRIES
 from .registry import listing
-from .registry import services as registry
 
 
-def _unlisted(response):
+def unlisted(response):
     """Unclaimed pages are not for search engines until the nonprofit claims its page (founder's decision 2026-10-27)."""
     response["X-Robots-Tag"] = "noindex, nofollow"
     return response
@@ -49,20 +48,17 @@ def find(request):
         "more": len(results) > listing.PAGE,
         "claim_new": f"{reverse('orgs:new')}?kind=nonprofit&country={country or 'other'}",
     }
-    return _unlisted(render(request, "orgs/find.html", context))
+    return unlisted(render(request, "orgs/find.html", context))
 
 
 @require_safe
 def listed(request, country, number):
     """A register entry that nobody has claimed. A claimed one sends people to its own page; a number that is not an active entry is a 404."""
-    country = country.upper()
-    adapter = registry.adapter(country)
-    if adapter is None or not adapter.is_valid(adapter.normalise(number)):
+    found = listing.lookup(country, number)
+    if found is None:
         raise Http404
-    identifier = adapter.normalise(number)
-    match = adapter.lookup(identifier)
-    if match is None or match.status != "active":
-        raise Http404
+    adapter, match = found
+    country, identifier = adapter.country, match.identifier
     claimed, org = listing.state(country, identifier)
     if org is not None:
         return redirect(org)
@@ -72,5 +68,6 @@ def listed(request, country, number):
         "masked": adapter.mask(identifier),
         "waiting": claimed == "waiting",
         "claim_url": claim_url(country, identifier),
+        "hours_url": reverse("hours:self_report", args=[country, identifier]),
     }
-    return _unlisted(render(request, "orgs/listed.html", context))
+    return unlisted(render(request, "orgs/listed.html", context))

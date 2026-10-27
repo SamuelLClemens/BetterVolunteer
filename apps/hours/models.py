@@ -113,3 +113,54 @@ class HourAudit(models.Model):
 
     def __str__(self):
         return f"{self.entry_id} · {self.action} · {self.created_at:%Y-%m-%d %H:%M}"
+
+
+REPORT_STATUSES = [
+    ("reported", _("Self-reported")),
+    ("withdrawn", _("Withdrawn")),
+    (
+        "sent",
+        _("Sent for verification"),
+    ),  # became an ordinary entry once the nonprofit joined (`entry`)
+]
+
+
+class SelfReportedHours(models.Model):
+    """Hours a volunteer says they gave at a register entry nobody has claimed (G1b).
+
+    Only the volunteer sees them and they count toward nothing: levels, Active status and benefits read `HourEntry`,
+    and this row becomes one only when the nonprofit has joined and the volunteer sends it (`selfreport.send`).
+    """
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="self_reported_hours"
+    )
+    country = models.CharField(max_length=2)
+    identifier = models.CharField(
+        max_length=20
+    )  # the register number, with no link to the register table: a monthly load may drop the row
+    org_name = models.CharField(max_length=200)  # the register's name when the hours were noted
+    worked_on = models.DateField()
+    minutes = models.PositiveIntegerField()
+    description = models.CharField(max_length=200, blank=True)
+    status = models.CharField(max_length=10, choices=REPORT_STATUSES, default="reported")
+    created_at = models.DateTimeField(auto_now_add=True)
+    entry = models.OneToOneField(
+        HourEntry, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )  # the ordinary entry this became
+
+    class Meta:
+        ordering = ["-worked_on", "-id"]
+        indexes = [
+            models.Index(fields=["user", "status"]),
+            models.Index(fields=["country", "identifier"], name="reported_by_number"),
+        ]
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(minutes__gte=1, minutes__lte=MAX_ENTRY_MINUTES),
+                name="reported_minutes_in_range",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.user} · {self.country} {self.identifier} · {self.worked_on} · {self.minutes} min · {self.status}"

@@ -58,3 +58,11 @@ class LogForm(forms.Form):
 
     def organization(self):
         return self.event.org if self.event is not None else self.cleaned_data["org"]
+
+
+class SelfReportForm(LogForm):
+    """The same form for hours at a register entry nobody has claimed: the page names the nonprofit, so there is none to choose."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        del self.fields["org"]
