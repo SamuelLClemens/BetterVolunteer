@@ -114,3 +114,38 @@
   display: block;
   font-size: var(--fs-0);
 }
+
+/* Find your nonprofit (G1): one search row on wide screens, a stacked form on phones; each result is a card that opens the unclaimed page */
+.find-form {
+  display: grid;
+  gap: var(--s-3);
+  margin-block-end: var(--s-5);
+}
+
+.find-form .btn {
+  justify-self: start;
+}
+
+@media (min-width: 700px) {
+  .find-form {
+    grid-template-columns: auto 1fr auto;
+    align-items: start;
+  }
+
+  .find-form .btn {
+    margin-block-start: var(--s-6);
+  }
+}
+
+.find-results {
+  margin-block-end: var(--s-3);
+}
+
+.find-results h2 {
+  margin: 0;
+  font-size: var(--fs-2);
+}
+
+.find-meta {
+  color: var(--text-muted);
+}

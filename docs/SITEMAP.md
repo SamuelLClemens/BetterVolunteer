@@ -49,6 +49,8 @@ does not exist yet.
 | `/profile/visibility/` | `profiles:visibility` | choose who sees the profile: only me (the default) or anyone with the link; POST only, the owner | C10 |
 | `/u/<handle>/` | `profiles:detail` | the profile as others see it; 404 for everyone but the owner while it is private; a public one carries Open Graph tags (link preview) and `noindex` | C10 |
 | `/o/new/?kind=<door>&country=<US\|IL\|other>` | `orgs:new` | register a nonprofit or a business; a nonprofit in the US or Israel may add its EIN or amuta number and confirms the register's name and city before it is registered (the match goes to the admin reviewer, it never approves) | C2, C3 |
+| `/nonprofits/find/?country=&q=` | `orgs:find` | search the loaded registers by name (either language) or register number, one country at a time; `noindex` | G1 |
+| `/nonprofits/<country>/<number>/` | `orgs:listed` | the unclaimed page of one active register entry: name, city, "Unclaimed", the register's words and one action, "I work here", which opens `orgs:new` filled in; an approved claim redirects to `orgs:page`, a waiting claim hides the button; `noindex`; 404 for any number that is not an active entry | G1 |
 | `/o/<org>/` | `orgs:page` | the organisation's public page | C2 |
 | `/o/<org>/manage/` | `orgs:dashboard` | three columns like the owner mock-ups: nonprofit hours, pending and overdue, days and calendar; business plan, facts and calendar | C2 |
 | `/o/<org>/manage/days/` | `events:manage` | volunteer days; live check-in board | C4, C7 |

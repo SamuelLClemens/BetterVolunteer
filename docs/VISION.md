@@ -255,7 +255,7 @@ each month; fraud flags under 2% of hours; at least five P1 and five P2 members 
 ## 15. Open founder decisions (asked at the slice that needs them, recommended option first)
 1. G2: flat 5% base plus pool access replaces the 5% to 25% tiers (recommended: yes).
 2. C8: coordinator ratings private with a public aggregate from 5 ratings (recommended), or public.
-3. G1: unclaimed pages `noindex` until claimed (recommended), or indexed.
+3. G1: unclaimed pages `noindex` until claimed (recommended), or indexed. Decided 2026-10-27: noindex until claimed.
 4. C12: invite reward is a badge only (recommended), or a material benefit (needs legal review).
 5. Pilot cities: one in Israel and one in the US (founder names them).
 6. Entity type: for counsel (section 11, item 13).

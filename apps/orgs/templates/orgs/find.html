@@ -1,0 +1,60 @@
+{# Find a nonprofit in the official registers by name or number, to open its unclaimed page; the page is noindex. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Find your nonprofit" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Every nonprofit in the official registers is listed. Find yours and claim its page." %}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-nonprofits" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "For nonprofits" %}</p>
+  <h1 id="page-title">{% translate "Find your nonprofit" %}</h1>
+  <p class="lead">{% translate "Every nonprofit in the official registers is already listed. Find yours, then claim its page." %}</p>
+</section>
+
+{% if countries %}
+<section class="section find" aria-label="{% translate 'Search' %}">
+  <form class="find-form" method="get" action="{% url 'orgs:find' %}" role="search">
+    {% if countries|length > 1 %}<div class="field">
+      <label for="find-country">{% translate "Country" %}</label>
+      <select id="find-country" name="country">{% for code, label in countries %}<option value="{{ code }}"{% if code == country %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+    </div>{% else %}<input type="hidden" name="country" value="{{ country }}">{% endif %}
+    <div class="field">
+      <label for="find-q">{% translate "Name or register number" %}</label>
+      <input id="find-q" type="search" name="q" value="{{ q }}" autocomplete="off" aria-describedby="find-help">
+      <p class="help" id="find-help">{% translate "Type at least three letters of the name, or the whole number." %}</p>
+    </div>
+    <button class="btn btn-primary" type="submit">{% translate "Search" %}</button>
+  </form>
+
+  {% if too_short %}<p class="notice" role="status">{% translate "Type at least three letters, or the whole register number." %}</p>
+  {% elif slow %}<p class="notice" role="status">{% translate "That search took too long. Try more of the name, or the register number." %}</p>
+  {% elif results %}
+  <ul class="cards find-results">{% for entry in results %}
+    <li class="card">
+      <h2><a href="{% url 'orgs:listed' country=entry.country number=entry.identifier %}">{{ entry.name }}</a></h2>
+      {% if entry.name_alt %}<p>{{ entry.name_alt }}</p>{% endif %}
+      <p class="find-meta">{% if entry.city %}{{ entry.city }} · {% endif %}{{ entry.get_kind_display }}</p>
+    </li>{% endfor %}
+  </ul>
+  {% if more %}<p class="help" role="status">{% translate "Showing the first 20. Add more of the name to narrow the list." %}</p>{% endif %}
+  {% elif searched %}
+  <div class="empty" role="status">
+    {% include "core/_icon.html" with name="search" %}
+    <h2>{% translate "Nothing found" %}</h2>
+    <p>{% translate "Check the spelling, or try a shorter part of the name or the register number. A nonprofit that is not in the register can still register by hand." %}</p>
+    <a href="{{ claim_new }}">{% translate "Register your nonprofit" %}</a>
+  </div>
+  {% endif %}
+</section>
+{% else %}
+<section class="section">
+  <div class="empty" role="status">
+    {% include "core/_icon.html" with name="search" %}
+    <h2>{% translate "The registers are not available yet" %}</h2>
+    <p>{% translate "You can still register your nonprofit by hand. We review every new organization before its page is public." %}</p>
+    <a href="{{ claim_new }}">{% translate "Register your nonprofit" %}</a>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
