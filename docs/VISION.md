@@ -55,7 +55,7 @@ Nonprofits
   geofence does; nonprofits endorse volunteers; volunteers review nonprofits and coordinators.
 Change to the earlier draft: `data/rewards.json` (5% rising to 25% by level) becomes a flat 5% base
 plus level-weighted access to the pool. Businesses rarely commit to 25%; a flat base keeps the
-buy-in low. Slice G2 rewrites the file once the founder confirms (section 15).
+buy-in low. Slice G2 rewrote the file on 2026-10-27 with the recommended option of section 15 applied (the founder may still reverse it).
 
 ## 4. The benefit engine (the backend at the heart of it)
 Goal: every unit a business gives reaches a member who will use it, near where they can use it,
@@ -253,7 +253,7 @@ automatically; median verification under 24 hours; 30% of Active members claim o
 each month; fraud flags under 2% of hours; at least five P1 and five P2 members interviewed.
 
 ## 15. Open founder decisions (asked at the slice that needs them, recommended option first)
-1. G2: flat 5% base plus pool access replaces the 5% to 25% tiers (recommended: yes).
+1. G2: flat 5% base plus pool access replaces the 5% to 25% tiers (recommended: yes). Applied 2026-10-27: the recommended option, because the founder answered "go" while it was open; G2 rewrote `data/rewards.json` (still DRAFT).
 2. C8: coordinator ratings private with a public aggregate from 5 ratings (recommended), or public.
 3. G1: unclaimed pages `noindex` until claimed (recommended), or indexed. Decided 2026-10-27: noindex until claimed.
 4. C12: invite reward is a badge only (recommended), or a material benefit (needs legal review).

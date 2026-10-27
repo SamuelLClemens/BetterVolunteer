@@ -1,4 +1,4 @@
-{# The member's Rewards page: their level and verified hours, All, Unlocked and Locked as plain links, one card per benefit tier (locked in the level colour with its lock and fruit, the next one highlighted with progress) and a calm card until participating businesses exist. #}
+{# The member's Rewards page: their level, verified hours and Active status, the flat base discount for Active members, All, Unlocked and Locked as plain links, one card per benefit tier (locked in the level colour with its lock and fruit, the next one highlighted with progress) and a calm card until participating businesses exist. #}
 {% extends "core/base.html" %}
 {% load i18n static hours %}
 {% block title %}{% translate "Rewards" %} · {{ block.super }}{% endblock %}
@@ -18,14 +18,25 @@
     {% if standing.level.number %}{% include "levels/_badge.html" with level=standing.level locked=False %}{% endif %}
     <p class="reward-summary-name">{{ standing.level.display_name }}</p>
     <p class="reward-hours"><strong>{{ standing.minutes|duration }}</strong> <span>{% translate "verified in all" %}</span></p>
+    <p>{% include "levels/_active.html" with membership=overview.membership togo=True %}</p>
     {% if overview.upcoming %}{% with next=overview.upcoming %}<p>{% if standing.level.number %}{% blocktranslate trimmed with time=next.minutes_to_go|duration number=next.level.number fruit=next.level.fruit_name %}Your next reward unlocks at level {{ number }}, {{ fruit }}: {{ time }} more.{% endblocktranslate %}{% else %}{% blocktranslate trimmed with time=next.minutes_to_go|duration number=next.level.number fruit=next.level.fruit_name %}Earn your first level: {{ time }} more of verified volunteering unlocks level {{ number }}, {{ fruit }}.{% endblocktranslate %}{% endif %}</p>{% endwith %}
-    {% if not standing.level.number %}<div class="actions"><a class="btn btn-primary" href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a></div>{% endif %}
     {% else %}<p>{% translate "You have unlocked every reward. Thank you for all you give." %}</p>{% endif %}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="base-title">
+  <h2 id="base-title">{% translate "Your base discount" %}</h2>
+  <div class="card reward-summary">
+    <p class="reward-summary-name">{% blocktranslate trimmed with percent=overview.base.discount_text %}{{ percent }} off at participating businesses{% endblocktranslate %}</p>
+    {% if overview.membership.active %}<p>{% blocktranslate trimmed with hours=overview.membership.hours_needed days=overview.membership.window_days %}Every Active member gets it at every participating business, whatever their level. You are Active: you have at least {{ hours }} verified hours in the last {{ days }} days.{% endblocktranslate %}</p>
+    {% else %}<p>{% blocktranslate trimmed with hours=overview.membership.hours_needed days=overview.membership.window_days time=overview.membership.minutes_to_active|duration %}Every Active member gets it at every participating business, whatever their level. You become Active with {{ hours }} verified hours in the last {{ days }} days: {{ time }} more to go.{% endblocktranslate %}</p>
+    <div class="actions"><a class="btn btn-primary" href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a></div>{% endif %}
   </div>
 </section>
 
 <section class="section" id="rewards" aria-labelledby="rewards-title">
   <h2 id="rewards-title">{% translate "Rewards by level" %}</h2>
+  <p class="reward-note">{% translate "Higher levels get more from the benefit pool: earlier access, larger offers and more claims a month. The base discount does not change with the level." %}</p>
   <p class="reward-note">{% translate "These are the planned benefits for each level. No business has joined yet, so nothing can be redeemed today." %}</p>
   <nav class="reward-filters" aria-label="{% translate 'Show rewards' %}">
     <ul>

@@ -1,4 +1,4 @@
-/* Level badge and ladder: one colour per level (--level-1 to --level-30), the filled and locked badge, the ladder and the progress bar (logical properties only). */
+/* Level badge and ladder: one colour per level (--level-1 to --level-30), the filled and locked badge, the ladder, the progress bar and the Active chip (logical properties only). */
 /* The 30 colours sweep the rainbow at one lightness. Each passes 4.5:1 with the badge ink on its fill and 3:1 against the light and dark page and card colours
    (apps/levels/tests/test_palette.py measures it), so the label stays readable and a locked outline stays visible in both themes. */
 :root {
@@ -192,4 +192,13 @@
 
 .card > .level-badge {
   margin-block: var(--s-2);
+}
+
+/* The Active status chip (levels/_active.html) on the card, home and rewards; the tone is the chip part's own custom property. */
+.chip-active {
+  --tone: var(--c-green);
+}
+
+.chip-idle {
+  --tone: var(--c-orange);
 }

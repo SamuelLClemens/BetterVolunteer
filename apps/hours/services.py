@@ -211,12 +211,16 @@ def days_to_log(user):
     )
 
 
-def totals_for_user(user):
-    """Verified and waiting minutes for a person: only verified hours count toward totals."""
+def totals_for_user(user, since=None):
+    """Verified and waiting minutes for a person: only verified hours count toward totals.
+
+    With `since` (a date) the same read also returns `recent`: the verified minutes worked on or after it (the Active window, G2)."""
+    recent = {"recent": Sum("minutes", filter=Q(status="verified", worked_on__gte=since))}
     return HourEntry.objects.filter(user=user).aggregate(
         verified=Sum("minutes", filter=Q(status="verified")),
         pending=Sum("minutes", filter=Q(status="pending")),
         organizations=Count("org", filter=Q(status="verified"), distinct=True),
+        **(recent if since else {}),
     )
 
 

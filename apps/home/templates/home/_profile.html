@@ -1,4 +1,4 @@
-{# Profile header: a cover band in the member's level colour, a round avatar with initials, the name, the settings gear, the level badge and the thermometer to the next fruit (profiles tags); then the organisations they run. #}
+{# Profile header: a cover band in the member's level colour, a round avatar with initials, the name, the settings gear, the level badge, Active or the time to Active, and the thermometer to the next fruit (profiles tags); then the organisations they run. #}
 {% load i18n home profiles %}
 <section class="home-centre home-profile{% if standing.level.number %} level-{{ standing.level.number }}{% endif %}" aria-labelledby="page-title">
   <div class="home-cover" aria-hidden="true"></div>
@@ -9,6 +9,7 @@
   </div>
   <div class="home-level">
     {% if standing.level.number %}{% include "levels/_badge.html" with level=standing.level locked=False %}{% else %}<span class="member-level">{{ standing.level.display_name }}</span>{% endif %}
+    <p class="home-active">{% include "levels/_active.html" with membership=home.membership togo=True %}</p>
     {% if standing.next_level %}{% thermo_bar standing %}
     {% else %}<p>{% translate "You have reached the top level. Thank you." %}</p>{% endif %}
   </div>

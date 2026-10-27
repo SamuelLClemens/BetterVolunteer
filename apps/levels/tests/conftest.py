@@ -19,9 +19,9 @@ from apps.events.tests.conftest import (  # noqa: F401  (fixtures shared with th
 from apps.hours.models import HourEntry
 
 
-def give_hours(user, organization, hours, status="verified", auto_rule=""):
-    """Entries of up to 12 hours on separate days, `status` as given (verified ones carry a decision time; `auto_rule` marks a check-in rule as the verifier)."""
-    left, day = int(hours * 60), 1
+def give_hours(user, organization, hours, status="verified", auto_rule="", first_day=1):
+    """Entries of up to 12 hours on separate days, the first `first_day` days ago and each later one a day earlier, `status` as given (verified ones carry a decision time; `auto_rule` marks a check-in rule as the verifier)."""
+    left, day = int(hours * 60), first_day
     while left > 0:
         minutes = min(left, 12 * 60)
         HourEntry.objects.create(
