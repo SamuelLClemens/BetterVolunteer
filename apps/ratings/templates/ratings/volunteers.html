@@ -1,0 +1,28 @@
+{# The nonprofit's volunteers: people with verified hours here, and the state of the endorsement the signed-in team member gave each one. #}
+{% extends "core/base.html" %}
+{% load i18n static hours %}
+{% block title %}{% translate "Volunteers" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'hours/hours.css' %}"><link rel="stylesheet" href="{% static 'ratings/ratings.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-nonprofits" aria-labelledby="page-title">
+  <p class="eyebrow">{{ org.name }}</p>
+  <h1 id="page-title">{% translate "Volunteers" %}</h1>
+  <p class="lead">{% translate "People with verified hours here. Coordinators can endorse a volunteer's skills and write a recommendation; the volunteer decides whether it shows on their profile." %}</p>
+</section>
+{% include "ratings/_tabs.html" %}
+{% if not can_endorse %}<p class="ratings-notice" role="status">{% translate "Only owners, admins and coordinators of an approved nonprofit can endorse volunteers." %}</p>{% endif %}
+<section class="section" aria-labelledby="page-title">
+{% if rows %}<ul class="cards">{% for person, given in rows %}<li class="card entry">
+  <h3>{{ person.display_name|default:_("Volunteer") }}</h3>
+  <p>{{ person.minutes|duration }} · {% blocktranslate with date=person.last_day|day %}last on {{ date }}{% endblocktranslate %}</p>
+  {% if given %}<p class="entry-state">{{ given.get_status_display }}</p>{% endif %}
+  {% if can_endorse %}<div class="entry-actions"><a class="btn btn-link" href="{% url 'ratings:endorse' org=org.slug user_id=person.pk %}">{% if given %}{% translate "Change or take back my endorsement" %}{% else %}{% translate "Endorse" %}{% endif %}</a></div>{% endif %}
+</li>{% endfor %}</ul>
+{% else %}<div class="empty" role="status">
+  {% include "core/_icon.html" with name="people" %}
+  <h2>{% translate "No volunteers yet" %}</h2>
+  <p>{% translate "People appear here once you verify their hours." %}</p>
+  <a href="{% url 'hours:queue' org=org.slug %}">{% translate "Verify hours" %}</a>
+</div>{% endif %}
+</section>
+{% endblock %}

@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     "apps.checkin",
     "apps.levels",
     "apps.profiles",
+    "apps.ratings",
     "apps.rewards",
     "apps.sponsors",
 ]

@@ -1,0 +1,54 @@
+{# The nonprofit's reviews (owners and admins reply once, in public) and the private ratings of its coordinators, which only this nonprofit's leaders and the coordinator themselves read. #}
+{% extends "core/base.html" %}
+{% load i18n static hours ratings %}
+{% block title %}{% translate "Reviews and ratings" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'hours/hours.css' %}"><link rel="stylesheet" href="{% static 'ratings/ratings.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-nonprofits" aria-labelledby="page-title">
+  <p class="eyebrow">{{ org.name }}</p>
+  <h1 id="page-title">{% translate "Reviews and ratings" %}</h1>
+  <p class="lead">{% translate "What volunteers with verified hours say about your nonprofit, and how they rate your coordinators in private." %}</p>
+</section>
+{% include "ratings/_tabs.html" %}
+
+<section class="section" aria-labelledby="reviews-title">
+  <h2 id="reviews-title">{% translate "Reviews" %}</h2>
+  {% if summary %}<p class="review-average">{% include "ratings/_stars.html" with value=summary.average %} <strong><bdi>{{ summary.average }}</bdi></strong> · {% translate "Reviews" %}: <bdi>{{ summary.count }}</bdi></p>{% endif %}
+  {% if reviews %}<ul class="cards">{% for review in reviews %}
+    {% include "ratings/_review.html" %}
+    {% if can_reply and not review.reply %}<li class="card review-reply-form"><details class="report">
+      <summary>{% blocktranslate with name=review.user|first_name %}Reply to {{ name }}{% endblocktranslate %}</summary>
+      <form class="form" method="post" action="{% url 'ratings:reply' org=org.slug pk=review.pk %}">{% csrf_token %}
+      <div class="field"><label for="reply-{{ review.pk }}">{% translate "Your public reply" %}</label>
+      <textarea name="reply" id="reply-{{ review.pk }}" rows="3" maxlength="600" required></textarea>
+      <p class="help">{% translate "One reply per review. Everyone can read it, and you cannot change it later." %}</p></div>
+      <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Reply in public" %}</button></div>
+    </form></details></li>{% endif %}
+  {% endfor %}</ul>
+  {% else %}<div class="empty" role="status">
+    {% include "core/_icon.html" with name="star" %}
+    <h3>{% translate "No reviews yet" %}</h3>
+    <p>{% translate "Volunteers with verified hours can review you once their hours are verified. Verify hours promptly so they can." %}</p>
+    <a href="{% url 'hours:queue' org=org.slug %}">{% translate "Verify hours" %}</a>
+  </div>{% endif %}
+  {% if not can_reply and reviews %}<p class="help">{% translate "Only owners and admins can reply in public." %}</p>{% endif %}
+</section>
+
+<section class="section" aria-labelledby="ratings-title">
+  <h2 id="ratings-title">{% translate "Private ratings of coordinators" %}</h2>
+  <p class="help">{% translate "Volunteers rate the coordinators who verified their hours. Notes are shown without a volunteer's name." %}
+    {% if approval %}{% translate "The public sees only the share of approvals:" %} <strong><bdi>{{ approval.percent }}%</bdi></strong>.{% else %}{% translate "The public sees only a share of approvals, and only once enough volunteers have rated." %}{% endif %}</p>
+  {% if not can_read_ratings %}<p class="ratings-notice" role="status">{% translate "Only owners, admins and coordinators can read ratings." %}</p>
+  {% elif ratings %}{% if own_only %}<p class="help">{% translate "You see ratings about you only." %}</p>{% endif %}
+  <ul class="cards">{% for row in ratings %}<li class="card">
+    <h3>{{ row.coordinator.display_name|default:_("A team member") }}</h3>
+    <p><strong><bdi>{{ row.percent }}%</bdi></strong> {% translate "approve" %} · {% translate "Ratings" %}: <bdi>{{ row.total }}</bdi></p>
+    {% if row.notes %}<ul class="notes">{% for item in row.notes %}<li>{{ item.note }} <span class="help">{{ item.at|day }}</span></li>{% endfor %}</ul>{% endif %}
+  </li>{% endfor %}</ul>
+  {% else %}<div class="empty" role="status">
+    {% include "core/_icon.html" with name="lock" %}
+    <h3>{% translate "No ratings yet" %}</h3>
+    <p>{% translate "When a volunteer rates the coordinator who verified their hours, it appears here, privately." %}</p>
+  </div>{% endif %}
+</section>
+{% endblock %}

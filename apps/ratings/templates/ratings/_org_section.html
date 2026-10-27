@@ -1,0 +1,15 @@
+{# The reviews block on a nonprofit's public page: the average, the approval share once it is public, the latest reviews and the way to write one. #}
+{% load i18n ratings %}{% if show %}<section class="section org-body" aria-labelledby="reviews-title">
+  <h2 id="reviews-title">{% translate "Reviews" %}</h2>
+  {% if summary %}<p class="review-average">{% include "ratings/_stars.html" with value=summary.average %} <strong><bdi>{{ summary.average }}</bdi></strong> · {% translate "Reviews" %}: <bdi>{{ summary.count }}</bdi></p>
+  {% if approval %}<p class="review-approval"><strong><bdi>{{ approval.percent }}%</bdi></strong> {% translate "of volunteers who rated approve of the coordinators here." %}</p>{% endif %}
+  <ul class="cards">{% for review in latest %}{% include "ratings/_review.html" %}{% endfor %}</ul>
+  <p class="actions"><a class="btn btn-link" href="{% url 'ratings:reviews' org=org.slug %}">{% translate "All reviews" %}</a>
+  <a class="btn btn-primary" href="{% url 'ratings:write' org=org.slug %}">{% translate "Write a review" %}</a></p>
+  {% else %}<div class="empty" role="status">
+    {% include "core/_icon.html" with name="star" %}
+    <h3>{% translate "No reviews yet" %}</h3>
+    <p>{% translate "Only people with verified hours here can review this nonprofit. Be the first once your hours are verified." %}</p>
+    <a href="{% url 'ratings:write' org=org.slug %}">{% translate "Write a review" %}</a>
+  </div>{% endif %}
+</section>{% endif %}

@@ -101,7 +101,7 @@ Open only the files a task needs.
 - `apps/core/colour.py` (179) Colour maths for the design tokens: OKLCH and hex to sRGB, WCAG contrast, and the resolved colours of each theme in static/css/tokens.css.
 - `apps/core/context.py` (50) Template context for the shell: navigation for this person's context and this page's address in every language.
 - `apps/core/middleware.py` (13) Security header Django does not set itself: Permissions-Policy (location for this site only; no camera or microphone).
-- `apps/core/nav.py` (100) Navigation for each context (visitor, member, nonprofit, business) as set out in docs/SITEMAP.md; an item appears once its page exists.
+- `apps/core/nav.py` (101) Navigation for each context (visitor, member, nonprofit, business) as set out in docs/SITEMAP.md; an item appears once its page exists.
 - `apps/core/static/core/menu.css` (178) Menus and notices: popover menu (language), account menu (details, so Log out works everywhere) and one-time notices above the page.
 - `apps/core/static/core/shell.css` (253) App shell: frosted top bar, language button, phone bottom bar and footer (design system v2; the bars keep their place during page transitions).
 - `apps/core/static/core/styleguide.css` (225) Style guide page (staff only): swatches, contrast tables, type and icon specimens, and the four forced-scheme panels.
@@ -118,7 +118,7 @@ Open only the files a task needs.
 - `apps/core/templates/core/styleguide.html` (64) Style guide (staff only): colours with measured contrast, type for every script, icons, and every shared part in light, dark, left-to-right and right-to-left.
 - `apps/core/tests/bare_urls.py` (6) Navigation test URL map with only the landing and audience pages, for checking that the phone bar needs two items.
 - `apps/core/tests/future_urls.py` (32) Navigation test URL map: today's pages plus stand-ins for pages that later slices build (docs/SITEMAP.md).
-- `apps/core/tests/test_nav.py` (96) Navigation tests: each context shows only pages that exist, organisation pages carry the organisation, and the bar needs two items.
+- `apps/core/tests/test_nav.py` (97) Navigation tests: each context shows only pages that exist, organisation pages carry the organisation, and the bar needs two items.
 - `apps/core/tests/test_shell.py` (51) Shell tests: language prefixes, text direction, language links, health check and security headers.
 - `apps/core/tests/test_styleguide.py` (78) Style guide: staff only (anonymous visitors and members get a 404), not indexed, shows every part in all four modes, paints every swatch from the stylesheet and carries no inline style or script.
 - `apps/core/tests/test_tokens.py` (64) The design tokens are measured, not eyeballed: every oklch() colour is inside sRGB, text and graphic pairs meet WCAG 2.2 AA in both themes, the hex fallback matches the light theme, and no sheet uses an undefined token.
@@ -291,14 +291,14 @@ Open only the files a task needs.
 - `apps/orgs/templates/orgs/dashboard.html` (18) Organization dashboard, laid out like the owner's Nonprofit and Business mock-ups on the member home's three columns (key figures and actions, profile and cards, calendar); on phones one column in the order profile header, figures and actions, cards, calendar.
 - `apps/orgs/templates/orgs/edit.html` (25) Edit the organization's public page (owners and admins); other roles see the details read-only.
 - `apps/orgs/templates/orgs/new.html` (29) Register a nonprofit or a business: a short form (nonprofits may add their register number), a confirmation step when the register answers, then it waits for approval; the person becomes its owner.
-- `apps/orgs/templates/orgs/page.html` (45) An organization's public page: name, summary, about, where it is and its website; volunteer days and rewards fill in as their slices arrive.
+- `apps/orgs/templates/orgs/page.html` (46) An organization's public page: name, summary, about, where it is and its website; volunteer days and rewards fill in as their slices arrive.
 - `apps/orgs/templates/orgs/team.html` (62) Team: who runs the organization and with which role; owners and admins invite, change roles and remove people; anyone can leave.
 - `apps/orgs/tests/__init__.py` (0)
 - `apps/orgs/tests/conftest.py` (125) Shared fixtures for organization tests: synthetic people at example.com and organizations in each state.
 - `apps/orgs/tests/test_accounts_link.py` (60) Tests for how organizations meet accounts: where people start, deleting an account, and the data export.
 - `apps/orgs/tests/test_admin.py` (58) Admin tests: only staff reach the review list, and approving records who decided and when.
 - `apps/orgs/tests/test_dashboard.py` (180) Dashboard tests: what each kind of organization shows, which controls each role sees, the sponsorship plan hook and the query budget.
-- `apps/orgs/tests/test_manage.py` (86) Manage page tests: anonymous, other-organization and team access to the dashboard and page editor, and the navigation context.
+- `apps/orgs/tests/test_manage.py` (87) Manage page tests: anonymous, other-organization and team access to the dashboard and page editor, and the navigation context.
 - `apps/orgs/tests/test_pages.py` (57) Public page tests: an approved organization is visible to everyone, the others only to their own team.
 - `apps/orgs/tests/test_register.py` (66) Registration tests: people without an account join first, a registered organization waits for approval, and the limits hold.
 - `apps/orgs/tests/test_registry_adapters.py` (123) Registry adapter tests: identifier shapes, reading the official lists (from small synthetic copies) and the country table.
@@ -340,7 +340,7 @@ Open only the files a task needs.
 - `apps/profiles/templates/profiles/_thermo_tube.html` (20) The vertical thermometer: a tube on a bulb drawn with SVG attributes worked out in profiles/thermometer.py (the strict CSP allows no inline styles), with "N h to <next fruit>" beside it. Use it through `{% thermo_tube standing %}`; the page loads levels/levels.css and profiles/thermo.css.
 - `apps/profiles/templates/profiles/_tiles.html` (15) Stat tiles built only from records that exist today: verified hours, days volunteered, nonprofits and causes. Reviews, endorsements, people invited and benefits donated get tiles when their slices exist.
 - `apps/profiles/templates/profiles/_visibility.html` (14) Who sees the profile: only the owner (the default) or anyone with the link; says exactly what a public page shows and what it never shows. A plain POST form, so it works without JavaScript.
-- `apps/profiles/templates/profiles/profile.html` (29) The contributions profile: name, fruit badge, level and the vertical thermometer, stat tiles from verified hours, badges, and (on the owner's own page) who may see it and the share card. A public page also carries Open Graph tags so a shared link previews; every profile page is noindex.
+- `apps/profiles/templates/profiles/profile.html` (30) The contributions profile: name, fruit badge, level and the vertical thermometer, stat tiles from verified hours, badges, and (on the owner's own page) who may see it and the share card. A public page also carries Open Graph tags so a shared link previews; every profile page is noindex.
 - `apps/profiles/templatetags/__init__.py` (0)
 - `apps/profiles/templatetags/profiles.py` (19) Template tags for the thermometer, so any page with a member's standing can draw it: the compact bar (home, the share card) and the vertical tube (the profile).
 - `apps/profiles/tests/__init__.py` (0)
@@ -352,6 +352,41 @@ Open only the files a task needs.
 - `apps/profiles/thermometer.py` (82) The thermometer: how far a member is from the next fruit, as numbers and as SVG geometry worked out here (the strict CSP allows no inline styles, so the vertical tube is drawn with SVG attributes and the compact bar with a <progress> element).
 - `apps/profiles/urls.py` (12) URLs for the contributions profile, mounted under each language prefix (paths and names: docs/SITEMAP.md).
 - `apps/profiles/views.py` (76) Profile pages: the signed-in person's own profile with its visibility choice, the profile as others see it (404 unless the owner made it public), and the POST that changes who sees it.
+
+## apps/ratings
+- `apps/ratings/README.md` (11) ratings: reviews of nonprofits, private coordinator ratings and endorsements (C8)
+- `apps/ratings/__init__.py` (0)
+- `apps/ratings/admin.py` (49) Admin for reviews: staff read the reports and hide or show a review, but cannot edit its words or delete it. Coordinator ratings and endorsements are private and have no admin page.
+- `apps/ratings/apps.py` (7) App registration for ratings: reviews of nonprofits, private coordinator ratings and consent-based endorsements (slice C8).
+- `apps/ratings/config.py` (40) The founder's draft values for reviews and endorsements, read once from data/ratings.json (DRAFT): the ratings needed before an approval share is public, and the skills that can be endorsed.
+- `apps/ratings/endorse.py` (182) Endorsements: a coordinator names skills, and may write a recommendation, for a volunteer with verified hours at their nonprofit. Nothing is public until the volunteer accepts it, and an edit asks again.
+- `apps/ratings/forms.py` (107) Forms: write a review, rate a coordinator, report a review, reply to one, and endorse a volunteer.
+- `apps/ratings/models.py` (171) Reviews of nonprofits and their reports, private ratings of coordinators, and endorsements that stay private until the volunteer accepts them (slice C8).
+- `apps/ratings/services.py` (265) Review and rating rules: who may review a nonprofit and rate its coordinators, what is public, and what each team role may read. Views only ask these functions.
+- `apps/ratings/static/ratings/ratings.css` (186) Reviews, private coordinator ratings and endorsements: stars, aspect marks, review cards with the nonprofit's reply, the report disclosure, skill chips, recommendations and the team tabs (logical properties only).
+- `apps/ratings/team.py` (126) The nonprofit's side: its volunteers and the endorsements its coordinators give, the reviews it may answer once, and the private ratings of its coordinators.
+- `apps/ratings/templates/ratings/_endorsement.html` (11) One endorsement written about the signed-in person: who gave it, the skills and words, and the buttons for its state (`mode`: waiting, shown or hidden).
+- `apps/ratings/templates/ratings/_org_section.html` (15) The reviews block on a nonprofit's public page: the average, the approval share once it is public, the latest reviews and the way to write one.
+- `apps/ratings/templates/ratings/_profile_endorsements.html` (10) The endorsements section of a profile: skills with how many endorsed each and the accepted recommendations (a first name and role, never the nonprofit); the owner also sees how many wait for an answer.
+- `apps/ratings/templates/ratings/_review.html` (26) One public review: stars and aspects, a first name with the verified mark, the words, the nonprofit's single reply and, when `reasons` is given, the report form for signed-in people.
+- `apps/ratings/templates/ratings/_stars.html` (2) Stars for a mark out of 5 (`value`), with the mark read aloud as text.
+- `apps/ratings/templates/ratings/_tabs.html` (6) Tabs between the nonprofit's two volunteer pages: the volunteers with their endorsements, and the reviews with the private ratings (`tab` names the current one).
+- `apps/ratings/templates/ratings/endorse.html` (19) Endorse one volunteer: choose skills and perhaps write a recommendation. The volunteer decides whether it is shown; a change asks them again.
+- `apps/ratings/templates/ratings/feedback.html` (54) The nonprofit's reviews (owners and admins reply once, in public) and the private ratings of its coordinators, which only this nonprofit's leaders and the coordinator themselves read.
+- `apps/ratings/templates/ratings/mine.html` (49) The signed-in person's reviews and endorsements: what coordinators wrote about them (accept or hide each; nothing shows until accepted), and the nonprofits they may review.
+- `apps/ratings/templates/ratings/reviews.html` (35) All public reviews of one nonprofit: the average and aspect marks, the approval share once it is public, each review with the nonprofit's reply, and the way to write or report one.
+- `apps/ratings/templates/ratings/volunteers.html` (28) The nonprofit's volunteers: people with verified hours here, and the state of the endorsement the signed-in team member gave each one.
+- `apps/ratings/templates/ratings/write.html` (37) Write or change your review of a nonprofit, and privately rate the coordinators who verified your hours. People who cannot review read why and what to do.
+- `apps/ratings/templatetags/__init__.py` (0)
+- `apps/ratings/templatetags/ratings.py` (53) Template parts for ratings: star glyphs, an endorsement's skill names and version, and the two sections other pages include (a nonprofit's reviews, a profile's endorsements).
+- `apps/ratings/tests/__init__.py` (0)
+- `apps/ratings/tests/conftest.py` (46) Shared fixtures for ratings tests: synthetic people at example.com, and volunteers whose hours a coordinator verified.
+- `apps/ratings/tests/test_endorsements.py` (112) Endorsement rules: coordinators endorse volunteers with verified hours, nothing is public until the volunteer accepts, an edit asks again, and the volunteer can change their mind.
+- `apps/ratings/tests/test_pages.py` (280) Page tests: who may read, write and answer on every ratings page (a visitor, an outsider, each team role, the owner), the flows end to end, and what a profile shows.
+- `apps/ratings/tests/test_ratings.py` (86) Coordinator ratings: only the people who verified your hours can be rated, ratings are private (owners, admins and the coordinator read them, never a volunteer's name), and one public figure appears from five ratings.
+- `apps/ratings/tests/test_reviews.py` (125) Review rules: only verified volunteers review, one review each, the nonprofit replies once, anyone signed in may report, and staff hiding takes a review off the public list.
+- `apps/ratings/urls.py` (22) URLs for reviews, coordinator ratings and endorsements, mounted under each language prefix (paths and names: docs/SITEMAP.md).
+- `apps/ratings/views.py` (174) The volunteer's side: read a nonprofit's reviews, write or withdraw your own, rate the coordinators who verified your hours, report a review, and answer the endorsements written about you.
 
 ## apps/rewards
 - `apps/rewards/README.md` (10) rewards: the member Rewards page (slice D2, first part)
@@ -396,11 +431,11 @@ Open only the files a task needs.
 ## config
 - `config/__init__.py` (0)
 - `config/settings/__init__.py` (0)
-- `config/settings/base.py` (165) Settings shared by every environment; secrets and host names come from environment variables.
+- `config/settings/base.py` (166) Settings shared by every environment; secrets and host names come from environment variables.
 - `config/settings/dev.py` (16) Local development settings: debug on, SQLite, local hosts, and the local-only crowd hero.
 - `config/settings/prod.py` (51) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
 - `config/settings/test.py` (6) Test settings: development settings plus fast password hashing and the test client host.
-- `config/urls.py` (33) Root URL map: the health check and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
+- `config/urls.py` (34) Root URL map: the health check and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
 
 ## data
@@ -408,15 +443,16 @@ Open only the files a task needs.
 - `data/badges.json` (72) Badges per contribution type, each in tiers (docs/VISION.md section 7). A tier is earned for good: a member never loses a badge. Only badges whose measure is built are awarded today (see MEASURES in apps/profiles/badges.py); the others wait for the slice named in needs and show nothing until then. weeks_in_a_row is the longest run of calendar weeks (Monday to Sunday) that each hold at least one verified hour. Every threshold is the founder's to confirm.
 - `data/levels.json` (36) The 30 fruit levels. Everyone who joins is a Better Volunteer with no fruit; verified hours earn the fruits (8 hours is one volunteering day, so level 1, Apple, starts at 8 h). Fruits run in alphabetical order from Apple to Star fruit. Each level has its number, fruit (an emoji plus its name), colour (a custom property in apps/levels/static/levels/levels.css) and the cumulative verified hours needed. The hours rise unevenly on purpose, from one day to 2080 h, a full-time working year (40 h x 52 weeks); milestones: 40 h a work week, 80 h two weeks, 160 h four weeks, 480 h twelve weeks, 1040 h half a year. The founder set this shape on 2026-10-24; the exact hours are a proposal to confirm.
 - `data/plans.json` (51) The four sponsorship plans of the owner's 2017 mock-up (docs/MOCKUPS.md). Numbers only: the words are built and translated in apps/sponsors/templates. Prices were left empty in the mock-up, so price is null until the founder sets it as {"amount": 100, "currency": "USD", "period": "month"}; money amounts need currency and legal review first (docs/PLAN.md). The mock-up gives gift cards as a range "1-10K"; the owner confirmed on 2026-10-25 that it counts gift cards (a number of cards), not an amount, so the page shows it as a count with no currency. Every plan lists the business as an official sponsor and shows its logo and links in rotation: those two rows are the same for all plans, so they are fixed in the page template, not here. launch_notice shows the line saying no business has joined yet and nothing can be redeemed: set it to false when the first business has joined and rewards can be redeemed.
+- `data/ratings.json` (20) Values the founder owns for reviews and endorsements (slice C8). min_public_ratings: the public approval share of a nonprofit's coordinators appears only from this many ratings (founder, 2026-10-27: 5; before that the ratings are private to the coordinator and the nonprofit's owners and admins). skills: what a coordinator may endorse a volunteer for; a volunteer accepts an endorsement before anyone else sees it.
 - `data/rewards.json` (18) The benefit tiers on the member Rewards page (apps/rewards). Each tier unlocks at a fruit level from data/levels.json and stays unlocked at every higher level; a higher tier replaces the lower discount, it does not add to it. Draft shape from the founder plan: 5% at participating businesses from 8 verified hours (level 1, Apple), a gentle rise to 25% at the top level, and gift cards from the middle levels on. Fields: level (1 to 30), discount (percent), and optional gift_card with kind (business: from one participating business; shared: funded by several businesses together) and size (small, medium or large). Kinds and size bands are words only: the amounts belong to the business plans (D1) and vouchers (D3), and nothing about rewards, tax or vouchers is final until Omer Hanegbi or Omri Siri has answered docs/PLAN.md.
 
 ## docs
 - `docs/GO-LIVE.md` (225) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
-- `docs/HANDOFF.md` (40) Handoff — 2026-10-26
+- `docs/HANDOFF.md` (40) Handoff — 2026-10-27
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
 - `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
-- `docs/PLAN.md` (130) Better Volunteer — plan
-- `docs/SITEMAP.md` (87) Site map and navigation
+- `docs/PLAN.md` (131) Better Volunteer — plan
+- `docs/SITEMAP.md` (95) Site map and navigation
 - `docs/SPRINT.md` (121) Build sprint: the prompt for a build session
 - `docs/VISION.md` (261) Better Volunteer — vision and product spec (founder's direction of 2026-10-25)
 
