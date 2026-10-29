@@ -87,7 +87,7 @@
 
 @container section (min-width: 40rem) {
   .profile-card {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem);
     align-items: center;
     gap: var(--s-7);
     padding-inline: var(--s-7);
