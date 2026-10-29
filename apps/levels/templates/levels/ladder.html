@@ -1,4 +1,4 @@
-{# The path: all 30 fruit levels (unlocked in colour, locked with a lock in the level's colour); a member also sees their level (a Better Volunteer with no fruit until the first level's hours) and the way to the next, a visitor a prompt to join. #}
+{# The path: all 30 fruit levels (unlocked in colour, locked with a lock in the level's colour); a member also sees their level (a Better Volunteer with no fruit until the first level's hours) and the way to the next, a visitor a prompt to join or log in. #}
 {% extends "core/base.html" %}
 {% load i18n static hours %}
 {% block title %}{% translate "Levels" %} · {{ block.super }}{% endblock %}
@@ -11,7 +11,8 @@
   <p class="lead">{% translate "Every level has its own colour and fruit. Verified volunteer hours add up across every nonprofit and unlock the next one." %}</p>
   <div class="actions">
     {% if standing %}<a class="btn btn-primary" href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a>
-    {% else %}{% url 'accounts:join' as join_url %}{% if join_url %}<a class="btn btn-primary" href="{{ join_url }}{{ next_query }}">{% translate "Join and become a Better Volunteer" %}</a>{% endif %}{% endif %}
+    {% else %}{% url 'accounts:join' as join_url %}{% if join_url %}<a class="btn btn-primary" href="{{ join_url }}{{ next_query }}">{% translate "Join and become a Better Volunteer" %}</a>{% endif %}
+    {% url 'accounts:login' as login_url %}{% if login_url %}<a class="btn btn-outline" href="{{ login_url }}{{ next_query }}">{% translate "Log in" %}</a>{% endif %}{% endif %}
   </div>
 </section>
 
