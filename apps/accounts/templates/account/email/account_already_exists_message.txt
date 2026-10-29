@@ -3,6 +3,10 @@
 
 {% block content %}{% autoescape off %}{% blocktranslate %}You are receiving this email because you or someone else tried to join Better Volunteer with the email address {{ email }}. An account with that address already exists.{% endblocktranslate %}
 
-{% blocktranslate %}You can log in with a sign-in code here:{% endblocktranslate %}
+{% if link_url %}{% blocktranslate %}Open this link to sign in to it. It works once, for 15 minutes, on any device:{% endblocktranslate %}
 
-{{ login_url }}{% endautoescape %}{% endblock content %}
+{{ link_url }}{% else %}{% blocktranslate %}You can log in here:{% endblocktranslate %}
+
+{{ login_url }}{% endif %}
+
+{% blocktranslate %}If this was not you, you can ignore this email.{% endblocktranslate %}{% endautoescape %}{% endblock content %}

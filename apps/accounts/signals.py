@@ -1,4 +1,4 @@
-"""Sign-in receivers: remember when each session last signed in, and let a correct emailed code verify the address."""
+"""Sign-in receivers: remember when each session last signed in, and let a correct emailed code or link verify the address."""
 
 import time
 
@@ -18,7 +18,7 @@ def remember_sign_in(sender, request, user, **kwargs):
 
 @receiver(authentication_step_completed)
 def code_proves_the_address(sender, request, method, user, email=None, **kwargs):
-    """A correct emailed sign-in code proves the person reads that address.
+    """A correct emailed sign-in code or link proves the person reads that address.
 
     A user made in the admin, a shell or a script has no allauth EmailAddress row, so with mandatory
     verification allauth would send a second code after the first. The row is added as verified (and
@@ -27,7 +27,11 @@ def code_proves_the_address(sender, request, method, user, email=None, **kwargs)
     """
     from allauth.account.models import EmailAddress
 
-    if method != "code" or not email or email.strip().lower() != user.email.strip().lower():
+    if (
+        method not in ("code", "link")
+        or not email
+        or email.strip().lower() != user.email.strip().lower()
+    ):
         return
     if EmailAddress.objects.filter(user=user, email__iexact=user.email).exists():
         return

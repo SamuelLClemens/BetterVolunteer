@@ -1,11 +1,11 @@
-"""Account rules tests: who may join, where people start, and that passkeys are not a second step after a code."""
+"""Account rules tests: who may join, where people start, and that only the authenticator app is a second step after a code or link."""
 
 import time
 
 import pytest
 
 from apps.accounts import services
-from apps.accounts.adapter import PASSKEY_SECOND_STEP, AccountAdapter
+from apps.accounts.adapter import AccountAdapter
 from apps.accounts.models import Invitation, User
 from apps.accounts.signals import SESSION_KEY
 
@@ -39,8 +39,12 @@ def test_members_start_at_home_and_new_organizers_register_theirs_first():
     assert services.after_join_url(nonprofit) == "/en/o/new/?kind=nonprofit"
 
 
-def test_passkeys_are_not_a_second_step_after_an_emailed_code():
-    assert PASSKEY_SECOND_STEP not in AccountAdapter().get_login_stages()
+def test_only_the_authenticator_app_is_a_second_step_after_an_emailed_code():
+    stages = AccountAdapter().get_login_stages()
+    assert (
+        "allauth.mfa.stages.AuthenticateStage" not in stages
+    )  # allauth's would also ask for a passkey
+    assert "apps.accounts.stages.AuthenticateStage" in stages
 
 
 @pytest.mark.django_db

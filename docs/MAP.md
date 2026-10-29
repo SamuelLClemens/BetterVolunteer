@@ -21,30 +21,43 @@ Open only the files a task needs.
 - `apps/__init__.py` (0)
 
 ## apps/accounts
-- `apps/accounts/README.md` (18) accounts: sign-up, log in, settings, export and delete
+- `apps/accounts/README.md` (20) accounts: sign-up, log in, settings, export and delete
 - `apps/accounts/__init__.py` (0)
-- `apps/accounts/adapter.py` (56) django-allauth hooks: invitation-only sign-up, start pages, passkeys as an alternative to email codes, stages that never trap, and passkey names.
+- `apps/accounts/adapter.py` (85) django-allauth hooks: invitation-only sign-up, start pages, the emailed link, passkeys and the authenticator app, stages that never trap, and passkey names.
 - `apps/accounts/admin.py` (55) Admin for users (by email; there are no usernames) and the pilot invitation list.
 - `apps/accounts/apps.py` (10) App registration for accounts: the custom user (identified by email) and the sign-in receivers.
+- `apps/accounts/crypto.py` (25) Encryption at rest for authenticator-app secrets and recovery-code seeds: Fernet, keyed from SECRET_KEY (and its fallbacks).
 - `apps/accounts/forms.py` (44) Forms: the extra sign-up fields (18+ and the door), the display name and the delete confirmation.
-- `apps/accounts/models.py` (74) Custom user (email is the identifier; sign-in is by passkey or emailed code) and the pilot invitation list.
+- `apps/accounts/links.py` (79) Emailed sign-in links: issue one for an existing account, look one up, and spend it exactly once.
+- `apps/accounts/linkviews.py` (42) The sign-in link page: a GET asks "sign in as this address?", a POST spends the link and signs in through allauth.
+- `apps/accounts/middleware.py` (41) Changing how an account signs in (passkeys, authenticator app, recovery codes) needs a recent sign-in.
+- `apps/accounts/models.py` (88) Custom user (email is the identifier; sign-in is by passkey or emailed code) and the pilot invitation list.
 - `apps/accounts/pending.py` (61) A half-finished code entry in the session: what Cancel clears, and the one entry that Log in or Join may keep.
-- `apps/accounts/services.py` (90) Account rules: who may join, where a person starts, and what they can take with them or delete.
-- `apps/accounts/signals.py` (39) Sign-in receivers: remember when each session last signed in, and let a correct emailed code verify the address.
-- `apps/accounts/stages.py` (27) allauth login stages that never pull a visitor off Log in or Join: a code page is reached by its own link only.
+- `apps/accounts/services.py` (93) Account rules: who may join, where a person starts, and what they can take with them or delete.
+- `apps/accounts/signals.py` (43) Sign-in receivers: remember when each session last signed in, and let a correct emailed code or link verify the address.
+- `apps/accounts/stages.py` (44) allauth login stages: never pull a visitor off Log in or Join (a code page is reached by its own link), and ask for the authenticator app only.
 - `apps/accounts/templates/account/base_confirm_code.html` (87) The code entry page for emailed codes (join and log in): Cancel posts to our own view, which forgets the half-finished sign-in and opens Log in.
 - `apps/accounts/templates/accounts/_fields.html` (7) Every field of a form (label, input, help, errors) in the site's field style; hidden fields stay hidden.
 - `apps/accounts/templates/accounts/_waiting.html` (3) A young code entry is still waiting in this session: finish it, or send this form to start again.
 - `apps/accounts/templates/accounts/delete.html` (18) Delete account: what goes, then a confirmation by typing the account's email address.
 - `apps/accounts/templates/accounts/join.html` (21) Join: email, the 18+ confirmation and the door the person came through (volunteer, nonprofit or business), with an optional passkey.
 - `apps/accounts/templates/accounts/join_passkey.html` (17) Join with a passkey: the same email and 18+ confirmation, an emailed code that confirms the address, then the browser creates the passkey.
-- `apps/accounts/templates/accounts/login.html` (21) Log in: an email field that sends a code, a passkey button and a link to Join; `next` returns the person to the page that asked.
-- `apps/accounts/templates/accounts/settings.html` (39) Settings: name, sign-in (passkeys), download or delete your data, and log out. Privacy and notification settings arrive with the features they control.
+- `apps/accounts/templates/accounts/link_confirm.html` (14) Sign-in link page: names the address the link signs in and asks for one tap, so a mail scanner that opens the link cannot spend it.
+- `apps/accounts/templates/accounts/link_expired.html` (10) Sign-in link that was already used, has expired or is unknown: the same page for all three, with a way to ask again.
+- `apps/accounts/templates/accounts/login.html` (21) Log in: an email field that sends a sign-in link, a passkey button and a link to Join; `next` returns the person to the page that asked.
+- `apps/accounts/templates/accounts/settings.html` (53) Settings: name, ways to sign in (passkeys, authenticator app), download or delete your data, and log out. Privacy and notification settings arrive with the features they control.
 - `apps/accounts/templates/allauth/elements/button.html` (9) allauth's button element as a site button: primary by default, "outline", "danger" and "link" through its tags.
 - `apps/accounts/templates/allauth/elements/button_group.html` (3) allauth's button group: buttons side by side, wrapping on phones.
 - `apps/accounts/templates/allauth/elements/fields.html` (2) allauth's form fields, drawn by the shared field partial.
 - `apps/accounts/templates/allauth/elements/form.html` (6) allauth's form element inside a site form card.
 - `apps/accounts/templates/allauth/layouts/base.html` (7) allauth's page frame replaced by the site shell: its pages (code entry, passkeys, re-authentication) look like ours.
+- `apps/accounts/templates/mfa/authenticate.html` (17) The step after the emailed link or code for people with the authenticator app: its 6-digit code or a recovery code.
+- `apps/accounts/templates/mfa/recovery_codes/base.html` (4) Frame for the recovery-code pages: the site shell with "Recovery codes" as the page name.
+- `apps/accounts/templates/mfa/recovery_codes/generate.html` (14) Make a new set of recovery codes: the old codes stop working.
+- `apps/accounts/templates/mfa/recovery_codes/index.html` (15) Recovery codes: ten one-time codes for a lost phone; each works once in place of the app code.
+- `apps/accounts/templates/mfa/totp/activate_form.html` (20) Set up an authenticator app: install one, scan the code (or type the key), enter the 6-digit number it shows.
+- `apps/accounts/templates/mfa/totp/base.html` (4) Frame for the authenticator-app pages: the site shell with "Authenticator app" as the page name.
+- `apps/accounts/templates/mfa/totp/deactivate_form.html` (14) Turn the authenticator app off: one confirmation.
 - `apps/accounts/templates/mfa/webauthn/add_form.html` (22) Add a passkey: a name, then the browser asks for fingerprint, face or screen lock; every key added here is a passkey (it can log you in on its own).
 - `apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html` (14) Remove a passkey: one confirmation; you can still log in with an emailed code.
 - `apps/accounts/templates/mfa/webauthn/authenticator_list.html` (25) Your passkeys: each with its kind, when it was added and last used, and Rename and Remove (allauth's list in the site's wording).
@@ -56,11 +69,13 @@ Open only the files a task needs.
 - `apps/accounts/tests/test_login.py` (106) Log in tests: emailed code, `next` returns to the asking page, passkey button, log out, and the visitor and member shells.
 - `apps/accounts/tests/test_login_code.py` (164) Login code tests: each code page posts to its own URL, and one correct code signs in a user who has no EmailAddress row.
 - `apps/accounts/tests/test_pending.py` (271) Log in and Join always show their form: old, foreign or broken half-finished state never traps, expired and wrong codes end cleanly.
-- `apps/accounts/tests/test_services.py` (63) Account rules tests: who may join, where people start, and that passkeys are not a second step after a code.
+- `apps/accounts/tests/test_second_factor.py` (206) Authenticator-app and passkey tests: an extra step after the link for app users only, recovery codes, encryption at rest, the passkey host.
+- `apps/accounts/tests/test_services.py` (67) Account rules tests: who may join, where people start, and that only the authenticator app is a second step after a code or link.
 - `apps/accounts/tests/test_settings.py` (140) Settings tests: sign-in required, name saving, data export, and account deletion (only for the signed-in person, after a recent sign-in).
+- `apps/accounts/tests/test_sign_in_link.py` (185) Emailed sign-in link tests: one tap signs an existing account in, once, before it expires, and reveals nothing about unknown addresses.
 - `apps/accounts/tests/test_user.py` (26) User model tests: email identity, normalisation, superuser flags and the admin add page.
-- `apps/accounts/urls.py` (43) URLs for accounts, mounted under each language prefix: our pages (paths and names: docs/SITEMAP.md) and allauth's plumbing.
-- `apps/accounts/views.py` (184) Account pages: log in, join, settings, data export and delete (the sign-in flows themselves are django-allauth's).
+- `apps/accounts/urls.py` (44) URLs for accounts, mounted under each language prefix: our pages (paths and names: docs/SITEMAP.md) and allauth's plumbing.
+- `apps/accounts/views.py` (192) Account pages: log in, join, settings, data export and delete (the sign-in flows themselves are django-allauth's).
 
 ## apps/checkin
 - `apps/checkin/README.md` (15) checkin: location check-in and check-out, the rotating venue code, auto-verification and risk flags (C7)
@@ -452,9 +467,9 @@ Open only the files a task needs.
 ## config
 - `config/__init__.py` (0)
 - `config/settings/__init__.py` (0)
-- `config/settings/base.py` (166) Settings shared by every environment; secrets and host names come from environment variables.
+- `config/settings/base.py` (173) Settings shared by every environment; secrets and host names come from environment variables.
 - `config/settings/dev.py` (28) Local development settings: debug on, SQLite, local hosts, private folder for claim documents, and the local-only crowd hero.
-- `config/settings/prod.py` (58) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
+- `config/settings/prod.py` (62) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
 - `config/settings/test.py` (16) Test settings: development settings plus fast password hashing, the test client host and a throw-away folder for claim documents.
 - `config/urls.py` (34) Root URL map: the health check and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
@@ -497,6 +512,6 @@ Open only the files a task needs.
 - `static/css/base.css` (195) Base styles shared by every page: reset, typography, focus, buttons, page transitions and motion rules (logical properties only).
 - `static/css/components.css` (248) Shared page parts: audience tones, page header band, sections, cards, numbered steps, closing band, empty state, cross-links (surfaces and tones of design system v2).
 - `static/css/fonts.css` (81) Self-hosted fonts, one file per script so a page downloads only the scripts it shows (unicode-range): Inter, Noto Sans Hebrew, Arabic and Devanagari; licences in static/fonts/LICENSE.txt.
-- `static/css/forms.css` (267) Forms and sign-in pages: fields, buttons that need a border, errors, the narrow page frame, panels and the passkey list (logical properties only).
+- `static/css/forms.css` (293) Forms and sign-in pages: fields, buttons that need a border, errors, the narrow page frame, panels and the passkey list (logical properties only).
 - `static/css/parts.css` (274) Design system parts used across features: chips, stats, thermometer, bento grid and tiles, disclosure, selectable choice, bottom sheet (popover). Shown together at /styleguide/.
 - `static/css/tokens.css` (166) Design tokens v2: OKLCH colour for the light and dark themes (light-dark), type, space, shape, elevation and motion; an sRGB light fallback closes the file (change brand values here).

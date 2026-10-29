@@ -50,6 +50,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "allauth.account.middleware.AccountMiddleware",
+    "apps.accounts.middleware.RecentSignInMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
@@ -131,7 +132,7 @@ X_FRAME_OPTIONS = "DENY"
 SECURE_REFERRER_POLICY = "same-origin"
 SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin"
 
-# Accounts (slice C1): no passwords; people sign in with a passkey or an emailed code (django-allauth).
+# Accounts (slice C1): no passwords; people sign in with a passkey or an emailed link or code (django-allauth).
 LOGIN_URL = "accounts:login"
 LOGIN_REDIRECT_URL = "home:index"
 LOGOUT_REDIRECT_URL = "pages:home"
@@ -148,11 +149,17 @@ ACCOUNT_LOGIN_BY_CODE_TIMEOUT = 600
 ACCOUNT_SESSION_REMEMBER = True
 ACCOUNT_EMAIL_SUBJECT_PREFIX = "[Better Volunteer] "
 MFA_ADAPTER = "apps.accounts.adapter.MfaAdapter"
-MFA_SUPPORTED_TYPES = ["webauthn"]
+# Passkeys sign in by themselves; an authenticator app (with recovery codes) is an extra step after the emailed link or code.
+MFA_SUPPORTED_TYPES = ["webauthn", "totp", "recovery_codes"]
+MFA_TOTP_ISSUER = "Better Volunteer"
+# WebAuthn relying party ID: passkeys belong to this name, whichever host served the page (None: the request's host, for development).
+WEBAUTHN_RP_ID = os.environ.get("BV_WEBAUTHN_RP_ID") or None
 MFA_PASSKEY_LOGIN_ENABLED = True
 MFA_PASSKEY_SIGNUP_ENABLED = True
 # Deleting an account needs a sign-in from the last few minutes (apps/accounts/services.py).
 RECENT_SIGN_IN_SECONDS = 300
+# Adding or removing a passkey or the authenticator app, or showing recovery codes, needs a sign-in from the last quarter hour.
+SECURITY_CHANGE_SIGN_IN_SECONDS = 900
 # Pilot: only invited email addresses may join (apps/accounts/services.py). Set to 0 to open sign-up.
 INVITE_ONLY = os.environ.get("BV_INVITE_ONLY", "1") != "0"
 # Countries whose official nonprofit register is checked at registration (apps/orgs/registry). Remove one to switch its lookups off.

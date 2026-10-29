@@ -1,0 +1,14 @@
+{# Make a new set of recovery codes: the old codes stop working. #}
+{% extends "mfa/recovery_codes/base.html" %}
+{% load i18n %}
+{% block content %}
+<h1>{% translate "Make new recovery codes?" %}</h1>
+<p class="auth-intro">{% if unused_code_count %}{% translate "Your current codes will stop working." %}{% else %}{% translate "You will get ten codes. Each works once." %}{% endif %}</p>
+<form class="form" method="post" action="{% url 'mfa_generate_recovery_codes' %}">
+  {% csrf_token %}
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">{% translate "Make new codes" %}</button>
+    <a class="btn btn-outline" href="{% url 'accounts:settings' %}">{% translate "Cancel" %}</a>
+  </div>
+</form>
+{% endblock %}

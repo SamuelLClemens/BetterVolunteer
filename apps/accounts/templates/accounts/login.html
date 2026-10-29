@@ -1,16 +1,16 @@
-{# Log in: an email field that sends a code, a passkey button and a link to Join; `next` returns the person to the page that asked. #}
+{# Log in: an email field that sends a sign-in link, a passkey button and a link to Join; `next` returns the person to the page that asked. #}
 {% extends "core/base.html" %}
 {% load i18n %}
 {% block title %}{% translate "Log in" %} · {{ block.super }}{% endblock %}
 {% block main_class %}auth{% endblock %}
 {% block content %}
 <h1>{% translate "Log in" %}</h1>
-<p class="auth-intro">{% translate "Enter your email address and we will send you a sign-in code. There is no password to remember." %}</p>
+<p class="auth-intro">{% translate "Enter your email address and we will email you a link that signs you in. There is no password to remember." %}</p>
 {% include "accounts/_waiting.html" %}
 <form class="form" method="post" action="{% url 'accounts:login' %}">
   {% csrf_token %}{{ redirect_field }}
   {% include "accounts/_fields.html" %}
-  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Email me a code" %}</button></div>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Email me a sign-in link" %}</button></div>
 </form>
 {% if PASSKEY_LOGIN_ENABLED %}
 <p class="or"><span>{% translate "or" %}</span></p>

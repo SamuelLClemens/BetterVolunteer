@@ -4,7 +4,7 @@ from allauth.account import urls as allauth_account_urls
 from django.urls import include, path
 from django.views.generic import RedirectView
 
-from . import views
+from . import linkviews, views
 
 app_name = "accounts"
 urlpatterns = [
@@ -35,9 +35,10 @@ allauth_urlpatterns = [
     path("signup/passkey/", views.JoinByPasskeyView.as_view(), name="account_signup_by_passkey"),
     path("confirm-email/", views.EmailCodeView.as_view(), name="account_email_verification_sent"),
     path("code/cancel/", views.cancel_code, name="account_cancel_code"),
+    path("link/<str:token>/", linkviews.sign_in_link, name="account_sign_in_link"),
     *[p for p in allauth_account_urls.urlpatterns if getattr(p, "name", None) in _KEPT],
     path(
-        "2fa/", _to("mfa_list_webauthn"), name="mfa_index"
-    ),  # the only second-factor page is the passkey list
+        "2fa/", _to("accounts:settings"), name="mfa_index"
+    ),  # our settings page lists every way in
     path("2fa/", include("allauth.mfa.urls")),
 ]

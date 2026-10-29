@@ -37,8 +37,8 @@ does not exist yet.
 | `/nonprofits/`, `/businesses/` | `pages:nonprofits`, `pages:businesses` | what each gets; Register | A3, B3 |
 | `/levels/`, `/plans/`, `/about/` | `pages:levels`, `pages:plans`, `pages:about` | levels (all 30, public; built in `apps/levels`), sponsorship plans, story and team | B3, C9 |
 | `/plans/choose/` | `sponsors:choose` | choose a plan: POST only, the owner of a business (pending or approved); back to `/plans/` with a note; no payment | D1 |
-| `/login/`, `/join/?as=<door>` | `accounts:login`, `accounts:join` | passkey or email code; sign-up keeps the door | C1 |
-| `/settings/` | `accounts:settings` | account, passkeys, your data; privacy and notifications arrive with their features | C1 |
+| `/login/`, `/join/?as=<door>` | `accounts:login`, `accounts:join` | emailed one-click link (code as a fallback) or passkey; sign-up keeps the door | C1, link and passkeys |
+| `/settings/` | `accounts:settings` | account, passkeys, authenticator app and recovery codes, your data; privacy and notifications arrive with their features | C1 |
 | `/settings/export/`, `/settings/delete/` | `accounts:export`, `accounts:delete` | download my data (JSON); delete my account | C1 |
 | `/home/` | `home:index` | Now, Next, hours, level, Active or "N h to Active", suggestions; feed from E2 | C1, G2 |
 | `/hours/` | `hours:mine` | my hours: log, pending, verified | C6 |
@@ -76,7 +76,7 @@ does not exist yet.
 | `/o/<org>/manage/plan/` | `sponsors:plan` | plan, post quota, "Amplified by" | D1 |
 | `/styleguide/` | `core:styleguide` | staff only (404 for everyone else, `noindex`): colours with measured contrast, type for every script, icons, and every shared part in light, dark, left-to-right and right-to-left | B2 |
 
-Plumbing, not linked from navigation: `/accounts/…` holds django-allauth's code entry, logout and passkey pages (`account_logout`, `mfa_list_webauthn`, …); its login and sign-up addresses redirect to `/login/` and `/join/`; the code pages' Cancel posts to `/accounts/code/cancel/` (`account_cancel_code`) and opens `/login/`.
+Plumbing, not linked from navigation: `/accounts/…` holds django-allauth's code entry, logout, passkey and authenticator-app pages (`account_logout`, `mfa_list_webauthn`, `mfa_activate_totp`, …) and the emailed sign-in link `/accounts/link/<token>/` (`account_sign_in_link`: GET asks, POST signs in, `noindex`); its login and sign-up addresses redirect to `/login/` and `/join/`; the code pages' Cancel posts to `/accounts/code/cancel/` (`account_cancel_code`) and opens `/login/`.
 
 Short links without a language prefix, for posters and cards: `/c/<token>` (`checkin:qr`,
 the rotating check-in code, C7; Django redirects it to the visitor's language prefix), `/v/<token>` (`card_verify`, the business check of a member card:

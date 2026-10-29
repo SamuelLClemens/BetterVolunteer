@@ -72,15 +72,18 @@ def export_data(user):
             {"name": key.wrap().name, "added": key.created_at.isoformat()}
             for key in user.authenticator_set.filter(type="webauthn")
         ],
+        "authenticator_app": user.authenticator_set.filter(type="totp").exists(),
     }
     for name, func in _exporters.items():
         data[name] = func(user)
     return data
 
 
-def signed_in_recently(request):
-    """True when this session signed in within RECENT_SIGN_IN_SECONDS; sessions without a record count as old."""
-    return time.time() - request.session.get(SESSION_KEY, 0) < settings.RECENT_SIGN_IN_SECONDS
+def signed_in_recently(request, seconds=None):
+    """True when this session signed in within `seconds` (default RECENT_SIGN_IN_SECONDS); sessions without a record count as old."""
+    return time.time() - request.session.get(SESSION_KEY, 0) < (
+        seconds or settings.RECENT_SIGN_IN_SECONDS
+    )
 
 
 def delete_account(request):

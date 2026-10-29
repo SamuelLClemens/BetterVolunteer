@@ -265,3 +265,29 @@ fieldset.field input {
   margin: 0;
   accent-color: var(--accent-text);
 }
+
+/* Authenticator app setup: the QR picture, the typed key and the recovery codes */
+.qr {
+  display: block;
+  max-inline-size: 14rem;
+  margin-block: var(--s-3);
+  padding: var(--s-2);
+  background: var(--c-white);
+}
+
+.secret,
+.codes {
+  display: block;
+  padding: var(--s-2) var(--s-3);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.codes {
+  margin-block: var(--s-3);
+  white-space: pre-line;
+}
