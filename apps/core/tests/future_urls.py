@@ -5,6 +5,7 @@ from django.http import HttpResponse
 from django.urls import include, path
 
 from apps.accounts.urls import allauth_urlpatterns
+from apps.core.views import manifest
 
 
 def stand_in(request, **kwargs):
@@ -16,7 +17,9 @@ def app(namespace, *routes):
     return path("", include((patterns, namespace)))
 
 
-urlpatterns = i18n_patterns(
+# The page head links the manifest, so every URL map that renders a page needs it.
+urlpatterns = [path("manifest.webmanifest", manifest, name="manifest")]
+urlpatterns += i18n_patterns(
     path("accounts/", include(allauth_urlpatterns)),
     path("", include("apps.accounts.urls")),
     path("", include("apps.home.urls")),

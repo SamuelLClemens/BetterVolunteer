@@ -1,4 +1,4 @@
-{# Page skeleton: language and text direction, links to every language version, a meta block for pages that add tags (Open Graph), shell, messages, the content block and page scripts. #}
+{# Page skeleton: language and text direction, links to every language version, the icon and app name for a saved home-screen shortcut, a meta block for pages that add tags (Open Graph), shell, messages, the content block and page scripts. #}
 {% load static i18n %}{% get_current_language as LANG %}{% get_current_language_bidi as RTL %}
 <!doctype html>
 <html lang="{{ LANG }}" dir="{% if RTL %}rtl{% else %}ltr{% endif %}">
@@ -14,6 +14,10 @@
   {% for alt in alternates %}<link rel="alternate" hreflang="{{ alt.code }}" href="{{ request.scheme }}://{{ request.get_host }}{{ alt.url }}">
   {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ request.scheme }}://{{ request.get_host }}{{ alternates.0.url }}">
   <link rel="icon" href="{% static 'core/img/logo-interim-96.png' %}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'core/img/apple-touch-icon.png' %}">
+  <link rel="manifest" href="{% url 'manifest' %}">
+  <meta name="apple-mobile-web-app-title" content="Better Volunteer">
+  <meta name="application-name" content="Better Volunteer">
   <link rel="preload" href="{% static 'fonts/inter-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
   {% if LANG == "he" %}<link rel="preload" href="{% static 'fonts/noto-sans-hebrew.woff2' %}" as="font" type="font/woff2" crossorigin>
   {% elif LANG == "ar" %}<link rel="preload" href="{% static 'fonts/noto-sans-arabic-400.woff2' %}" as="font" type="font/woff2" crossorigin>

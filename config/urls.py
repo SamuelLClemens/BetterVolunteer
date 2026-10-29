@@ -1,15 +1,18 @@
-"""Root URL map: the health check and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language)."""
+"""Root URL map: the health check, the web app manifest and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language)."""
 
 from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
 from django.urls import include, path
 
 from apps.accounts.urls import allauth_urlpatterns
-from apps.core.views import health
+from apps.core.views import health, manifest
 from apps.levels import views as levels
 
 urlpatterns = [
     path("health", health, name="health"),
+    path(
+        "manifest.webmanifest", manifest, name="manifest"
+    ),  # the saved home-screen name and icons: no language prefix
     path(
         "v/", levels.lookup, name="card_check"
     ),  # short links for a card check: no language prefix

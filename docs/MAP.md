@@ -110,7 +110,7 @@ Open only the files a task needs.
 - `apps/checkin/views.py` (90) Volunteer check-in pages: check in and out of a day (POST only), and the page behind the venue's rotating code.
 
 ## apps/core
-- `apps/core/README.md` (18) core: app shell, navigation per context, languages, health check and security headers
+- `apps/core/README.md` (19) core: app shell, navigation per context, languages, health check and security headers
 - `apps/core/__init__.py` (0)
 - `apps/core/apps.py` (7) App registration for core: the shell, navigation, languages, health check and security headers.
 - `apps/core/colour.py` (179) Colour maths for the design tokens: OKLCH and hex to sRGB, WCAG contrast, and the resolved colours of each theme in static/css/tokens.css.
@@ -129,16 +129,17 @@ Open only the files a task needs.
 - `apps/core/templates/core/_lang_switcher.html` (11) Language menu without JavaScript: a popover listing this page in every language (the footer lists them too, for browsers without popovers).
 - `apps/core/templates/core/_messages.html` (2) One-time notices (signed out, name saved, account deleted) shown above the page.
 - `apps/core/templates/core/_sg_parts.html` (56) One style-guide panel: every shared part once, in the scheme and direction of `p` (included for each of the four modes).
-- `apps/core/templates/core/base.html` (40) Page skeleton: language and text direction, links to every language version, a meta block for pages that add tags (Open Graph), shell, messages, the content block and page scripts.
+- `apps/core/templates/core/base.html` (44) Page skeleton: language and text direction, links to every language version, the icon and app name for a saved home-screen shortcut, a meta block for pages that add tags (Open Graph), shell, messages, the content block and page scripts.
 - `apps/core/templates/core/styleguide.html` (64) Style guide (staff only): colours with measured contrast, type for every script, icons, and every shared part in light, dark, left-to-right and right-to-left.
-- `apps/core/tests/bare_urls.py` (6) Navigation test URL map with only the landing and audience pages, for checking that the phone bar needs two items.
-- `apps/core/tests/future_urls.py` (32) Navigation test URL map: today's pages plus stand-ins for pages that later slices build (docs/SITEMAP.md).
+- `apps/core/tests/bare_urls.py` (10) Navigation test URL map with only the landing and audience pages, for checking that the phone bar needs two items.
+- `apps/core/tests/future_urls.py` (35) Navigation test URL map: today's pages plus stand-ins for pages that later slices build (docs/SITEMAP.md).
+- `apps/core/tests/test_homescreen.py` (75) Home-screen tests: a saved shortcut is named and drawn the same whichever page was open, and the strict policy still holds.
 - `apps/core/tests/test_nav.py` (97) Navigation tests: each context shows only pages that exist, organisation pages carry the organisation, and the bar needs two items.
 - `apps/core/tests/test_shell.py` (51) Shell tests: language prefixes, text direction, language links, health check and security headers.
 - `apps/core/tests/test_styleguide.py` (78) Style guide: staff only (anonymous visitors and members get a 404), not indexed, shows every part in all four modes, paints every swatch from the stylesheet and carries no inline style or script.
 - `apps/core/tests/test_tokens.py` (64) The design tokens are measured, not eyeballed: every oklch() colour is inside sRGB, text and graphic pairs meet WCAG 2.2 AA in both themes, the hex fallback matches the light theme, and no sheet uses an undefined token.
 - `apps/core/urls.py` (10) Core URLs under a language prefix: the staff-only style guide (the health check has no prefix and lives in config/urls.py).
-- `apps/core/views.py` (31) Core views: the health check used by hosting and uptime monitors, and the staff-only style guide.
+- `apps/core/views.py` (59) Core views: the health check used by hosting and uptime monitors, the web app manifest (home-screen name and icons) and the staff-only style guide.
 
 ## apps/events
 - `apps/events/README.md` (21) events: volunteer days, opportunities near you (list, filters, map) and the calendar (C4, C5)
@@ -471,7 +472,7 @@ Open only the files a task needs.
 - `config/settings/dev.py` (28) Local development settings: debug on, SQLite, local hosts, private folder for claim documents, and the local-only crowd hero.
 - `config/settings/prod.py` (62) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
 - `config/settings/test.py` (16) Test settings: development settings plus fast password hashing, the test client host and a throw-away folder for claim documents.
-- `config/urls.py` (34) Root URL map: the health check and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
+- `config/urls.py` (37) Root URL map: the health check, the web app manifest and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
 
 ## data
@@ -502,6 +503,7 @@ Open only the files a task needs.
 - `scripts/i18n.py` (207) Translation catalogues per feature: extract English strings, list untranslated ones, apply translations, compile.
 - `scripts/load-registry.sh` (52) Loads (or refreshes) a country's official nonprofit register into the live database as a one-off Cloud Run job from the live image, then deletes the job. It needs no new secret: the job reuses the two the website already has.
 - `scripts/make-staff-login.sh` (61) Creates (or resets) the staff login for the admin on the live site, with a random password that only you see: it is put on your clipboard, never printed, and the temporary copy in Secret Manager is deleted.
+- `scripts/make_icons.py` (36) Home-screen icon maker: cuts the 180, 192 and 512 px icons (opaque white, no transparency) from the interim logo; run `uv run --with pillow python scripts/make_icons.py` (Pillow is not a project dependency).
 - `scripts/map.py` (99) Generate docs/MAP.md: one line per project file (path, lines, purpose) so sessions open only what they need.
 - `scripts/shot.py` (261) Screenshots with headless Chrome over CDP (stdlib only): real layout at phone and desktop widths, saved as PNG files.
 - `scripts/smoke.py` (125) Smoke test for a running site: health check, home pages, translations, static files and security headers.
