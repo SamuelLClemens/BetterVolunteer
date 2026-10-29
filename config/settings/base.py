@@ -160,6 +160,9 @@ MFA_PASSKEY_SIGNUP_ENABLED = True
 RECENT_SIGN_IN_SECONDS = 300
 # Adding or removing a passkey or the authenticator app, or showing recovery codes, needs a sign-in from the last quarter hour.
 SECURITY_CHANGE_SIGN_IN_SECONDS = 900
+# allauth's own check on those pages (default five minutes) sends people to a password page nobody here can use.
+# Set just above ours, our check (log in again with a link) always comes first (apps/accounts/middleware.py).
+ACCOUNT_REAUTHENTICATION_TIMEOUT = SECURITY_CHANGE_SIGN_IN_SECONDS + 60
 # Pilot: only invited email addresses may join (apps/accounts/services.py). Set to 0 to open sign-up.
 INVITE_ONLY = os.environ.get("BV_INVITE_ONLY", "1") != "0"
 # Countries whose official nonprofit register is checked at registration (apps/orgs/registry). Remove one to switch its lookups off.
