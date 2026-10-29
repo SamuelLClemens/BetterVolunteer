@@ -25,7 +25,6 @@ def _to(name):
 _KEPT = {
     "account_logout",
     "account_inactive",
-    "account_reauthenticate",
     "account_confirm_login_code",
 }
 allauth_urlpatterns = [
@@ -36,6 +35,7 @@ allauth_urlpatterns = [
     path("confirm-email/", views.EmailCodeView.as_view(), name="account_email_verification_sent"),
     path("code/cancel/", views.cancel_code, name="account_cancel_code"),
     path("link/<str:token>/", linkviews.sign_in_link, name="account_sign_in_link"),
+    path("reauthenticate/", views.reauthenticate, name="account_reauthenticate"),
     *[p for p in allauth_account_urls.urlpatterns if getattr(p, "name", None) in _KEPT],
     path(
         "2fa/", _to("accounts:settings"), name="mfa_index"

@@ -69,13 +69,13 @@ Open only the files a task needs.
 - `apps/accounts/tests/test_login.py` (106) Log in tests: emailed code, `next` returns to the asking page, passkey button, log out, and the visitor and member shells.
 - `apps/accounts/tests/test_login_code.py` (164) Login code tests: each code page posts to its own URL, and one correct code signs in a user who has no EmailAddress row.
 - `apps/accounts/tests/test_pending.py` (271) Log in and Join always show their form: old, foreign or broken half-finished state never traps, expired and wrong codes end cleanly.
-- `apps/accounts/tests/test_second_factor.py` (206) Authenticator-app and passkey tests: an extra step after the link for app users only, recovery codes, encryption at rest, the passkey host.
+- `apps/accounts/tests/test_second_factor.py` (265) Authenticator-app and passkey tests: an extra step after the link for app users only, recovery codes, encryption at rest, the passkey host.
 - `apps/accounts/tests/test_services.py` (67) Account rules tests: who may join, where people start, and that only the authenticator app is a second step after a code or link.
 - `apps/accounts/tests/test_settings.py` (140) Settings tests: sign-in required, name saving, data export, and account deletion (only for the signed-in person, after a recent sign-in).
 - `apps/accounts/tests/test_sign_in_link.py` (185) Emailed sign-in link tests: one tap signs an existing account in, once, before it expires, and reveals nothing about unknown addresses.
 - `apps/accounts/tests/test_user.py` (26) User model tests: email identity, normalisation, superuser flags and the admin add page.
 - `apps/accounts/urls.py` (44) URLs for accounts, mounted under each language prefix: our pages (paths and names: docs/SITEMAP.md) and allauth's plumbing.
-- `apps/accounts/views.py` (192) Account pages: log in, join, settings, data export and delete (the sign-in flows themselves are django-allauth's).
+- `apps/accounts/views.py` (202) Account pages: log in, join, settings, data export and delete (the sign-in flows themselves are django-allauth's).
 
 ## apps/checkin
 - `apps/checkin/README.md` (15) checkin: location check-in and check-out, the rotating venue code, auto-verification and risk flags (C7)
@@ -467,7 +467,7 @@ Open only the files a task needs.
 ## config
 - `config/__init__.py` (0)
 - `config/settings/__init__.py` (0)
-- `config/settings/base.py` (173) Settings shared by every environment; secrets and host names come from environment variables.
+- `config/settings/base.py` (176) Settings shared by every environment; secrets and host names come from environment variables.
 - `config/settings/dev.py` (28) Local development settings: debug on, SQLite, local hosts, private folder for claim documents, and the local-only crowd hero.
 - `config/settings/prod.py` (62) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
 - `config/settings/test.py` (16) Test settings: development settings plus fast password hashing, the test client host and a throw-away folder for claim documents.

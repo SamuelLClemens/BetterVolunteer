@@ -159,11 +159,21 @@ def export(request):
     return response
 
 
-def log_in_again(request, text):
-    """End the session and send the person to Log in with `text`; they return to this page afterwards."""
+def log_in_again(request, text, next_url=None):
+    """End the session and send the person to Log in with `text`; they return to `next_url` (this page) afterwards."""
     logout(request)
     messages.info(request, text)
-    return redirect(f"{reverse('accounts:login')}?{urlencode({'next': request.get_full_path()})}")
+    target = next_url or request.get_full_path()
+    return redirect(f"{reverse('accounts:login')}?{urlencode({'next': target})}")
+
+
+def reauthenticate(request):
+    """allauth sends an old sign-in here to retype a password; nobody here uses one, so they log in again and return."""
+    return log_in_again(
+        request,
+        _("To protect your account, please log in again before changing how you sign in."),
+        get_next_redirect_url(request) or reverse("accounts:settings"),
+    )
 
 
 def recent_sign_in_required(view):

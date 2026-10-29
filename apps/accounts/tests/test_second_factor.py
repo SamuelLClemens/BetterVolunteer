@@ -3,6 +3,7 @@
 import secrets
 
 import pytest
+from allauth.account.internal.flows.login import AUTHENTICATION_METHODS_SESSION_KEY
 from allauth.mfa.models import Authenticator
 from allauth.mfa.recovery_codes.internal.auth import RecoveryCodes
 from allauth.mfa.totp.internal.auth import (
@@ -204,3 +205,61 @@ def test_guessing_the_app_code_is_rate_limited(client, app_user):
         client.post(AUTHENTICATE, {"code": "000000"})
     client.post(AUTHENTICATE, {"code": totp_code(secret)})
     assert not signed_in(client)
+
+
+def age_sign_in(client, seconds):
+    """Make the session look `seconds` older, in our record and in allauth's."""
+    session = client.session
+    session["signed_in_at"] -= seconds
+    for record in session[AUTHENTICATION_METHODS_SESSION_KEY]:
+        record["at"] -= seconds
+    session.save()
+
+
+@pytest.fixture
+def passkey_user(member, monkeypatch):
+    """A person with a saved passkey (a stand-in row: the registration page only needs to list none to exclude)."""
+    Authenticator.objects.create(
+        user=member, type=Authenticator.Type.WEBAUTHN, data={"name": "Passkey 1"}
+    )
+    monkeypatch.setattr("allauth.mfa.webauthn.internal.auth.get_credentials", lambda user: [])
+    return member
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "path", ["/en/accounts/2fa/webauthn/add/", "/en/accounts/2fa/totp/activate/"]
+)
+def test_a_person_with_a_passkey_can_add_a_way_in_for_fifteen_minutes(client, passkey_user, path):
+    """allauth alone asks such a person to retype a password after five minutes; nobody here has one."""
+    follow_link(client, passkey_user)
+    age_sign_in(client, 400)
+    response = client.get(path)
+    assert response.status_code == 200
+    assert signed_in(client)
+
+
+@pytest.mark.django_db
+def test_the_password_page_is_never_a_way_to_confirm_a_sign_in(client, passkey_user):
+    follow_link(client, passkey_user)
+    response = client.get("/en/accounts/reauthenticate/?next=/en/accounts/2fa/webauthn/add/")
+    assert response.status_code == 302
+    assert response["Location"].startswith(
+        "/en/login/?next=%2Fen%2Faccounts%2F2fa%2Fwebauthn%2Fadd%2F"
+    )
+    assert not signed_in(client)
+    again = client.get("/en/accounts/reauthenticate/?next=https://evil.example/")
+    assert "evil" not in again["Location"]
+
+
+@pytest.mark.django_db
+def test_a_leftover_password_does_not_send_anyone_to_a_password_page(client, member):
+    """The log showed an account with a usable password it never chose; allauth then asks for that password."""
+    member.set_password(secrets.token_urlsafe(16))
+    member.save()
+    follow_link(client, member)
+    age_sign_in(client, 400)
+    assert client.get("/en/accounts/2fa/webauthn/add/").status_code == 200
+    age_sign_in(client, 600)  # now past our quarter hour
+    response = client.get("/en/accounts/2fa/webauthn/add/")
+    assert response.status_code == 302 and response["Location"].startswith("/en/login/?next=")
