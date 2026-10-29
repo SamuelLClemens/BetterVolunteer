@@ -1,0 +1,14 @@
+{# Turn the authenticator app off: one confirmation. #}
+{% extends "mfa/totp/base.html" %}
+{% load i18n %}
+{% block content %}
+<h1>{% translate "Turn off the authenticator app?" %}</h1>
+<p class="auth-intro">{% translate "You will no longer be asked for a code after your emailed link. Your recovery codes stop working too." %}</p>
+<form class="form" method="post" action="{% url 'mfa_deactivate_totp' %}">
+  {% csrf_token %}
+  <div class="form-actions">
+    <button class="btn btn-danger" type="submit">{% translate "Turn it off" %}</button>
+    <a class="btn btn-outline" href="{% url 'accounts:settings' %}">{% translate "Keep it on" %}</a>
+  </div>
+</form>
+{% endblock %}

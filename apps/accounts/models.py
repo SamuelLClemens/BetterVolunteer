@@ -72,3 +72,17 @@ class Invitation(models.Model):
     def save(self, *args, **kwargs):
         self.email = self.email.strip().lower()
         super().save(*args, **kwargs)
+
+
+class SignInLink(models.Model):
+    """One emailed sign-in link. Only a hash of the token is kept; it works once and expires (`links.py`)."""
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="sign_in_links")
+    email = models.EmailField()  # the address the link was sent to
+    token_hash = models.CharField(max_length=64, unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField()
+    used_at = models.DateTimeField(null=True, blank=True)
+
+    def __str__(self):
+        return f"{self.email} ({'used' if self.used_at else 'open'})"

@@ -1,0 +1,14 @@
+{# Sign-in link page: names the address the link signs in and asks for one tap, so a mail scanner that opens the link cannot spend it. #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Sign in" %} · {{ block.super }}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Sign in" %}</h1>
+<p class="auth-intro">{% blocktranslate trimmed %}Sign in to Better Volunteer as <strong>{{ email }}</strong>?{% endblocktranslate %}</p>
+<form class="form" method="post" action="{% url 'account_sign_in_link' token %}">
+  {% csrf_token %}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Sign me in" %}</button></div>
+</form>
+<p class="aside">{% translate "This link works once. If you did not ask for it, close this page." %}</p>
+{% endblock %}

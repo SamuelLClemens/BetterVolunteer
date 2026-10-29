@@ -1,0 +1,10 @@
+{# Sign-in link that was already used, has expired or is unknown: the same page for all three, with a way to ask again. #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Sign-in link" %} · {{ block.super }}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "This link no longer works" %}</h1>
+<p class="auth-intro">{% translate "A sign-in link works once and only for 15 minutes. Ask for a new one and use the newest email." %}</p>
+<div class="form-actions"><a class="btn btn-primary" href="{% url 'accounts:login' %}">{% translate "Get a new link" %}</a></div>
+{% endblock %}

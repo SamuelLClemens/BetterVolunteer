@@ -139,8 +139,13 @@ def account_settings(request):
         form.save()
         messages.success(request, _("Your name was saved."))
         return redirect("accounts:settings")
-    passkeys = request.user.authenticator_set.filter(type="webauthn").count()
-    return render(request, "accounts/settings.html", {"form": form, "passkeys": passkeys})
+    methods = request.user.authenticator_set
+    context = {
+        "form": form,
+        "passkeys": methods.filter(type="webauthn").count(),
+        "authenticator_app": methods.filter(type="totp").exists(),
+    }
+    return render(request, "accounts/settings.html", context)
 
 
 @login_required
@@ -154,19 +159,22 @@ def export(request):
     return response
 
 
+def log_in_again(request, text):
+    """End the session and send the person to Log in with `text`; they return to this page afterwards."""
+    logout(request)
+    messages.info(request, text)
+    return redirect(f"{reverse('accounts:login')}?{urlencode({'next': request.get_full_path()})}")
+
+
 def recent_sign_in_required(view):
-    """An old sign-in is ended and the person logs in again (code or passkey), then returns to this page."""
+    """An old sign-in is ended and the person logs in again (link, code or passkey), then returns to this page."""
 
     @wraps(view)
     def wrapper(request, *args, **kwargs):
         if services.signed_in_recently(request):
             return view(request, *args, **kwargs)
-        logout(request)
-        messages.info(
+        return log_in_again(
             request, _("To protect your account, please log in again before deleting it.")
-        )
-        return redirect(
-            f"{reverse('accounts:login')}?{urlencode({'next': request.get_full_path()})}"
         )
 
     return wrapper

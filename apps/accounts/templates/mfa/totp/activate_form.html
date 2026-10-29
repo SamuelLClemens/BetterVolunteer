@@ -1,0 +1,20 @@
+{# Set up an authenticator app: install one, scan the code (or type the key), enter the 6-digit number it shows. #}
+{% extends "mfa/totp/base.html" %}
+{% load i18n %}
+{% block content %}
+<h1>{% translate "Set up an authenticator app" %}</h1>
+<p class="auth-intro">{% translate "After you open your emailed link, the app gives you a 6-digit code as one more step. Anyone who only has your email cannot get in." %}</p>
+<ol>
+  <li>{% translate "Install an authenticator app on your phone, such as Google Authenticator, Microsoft Authenticator, Authy or 1Password." %}</li>
+  <li>{% translate "In the app, add an account and scan this picture." %}</li>
+</ol>
+<img class="qr" src="{{ totp_svg_data_uri }}" width="224" height="224" alt="{% translate 'QR code for your authenticator app' %}">
+<p class="help">{% translate "Cannot scan? Type this key into the app instead:" %}</p>
+<p><code class="secret">{{ form.secret }}</code></p>
+<form class="form" method="post" action="{% url 'mfa_activate_totp' %}">
+  {% csrf_token %}
+  {% include "accounts/_fields.html" %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Turn on the authenticator app" %}</button></div>
+</form>
+<p class="aside"><a href="{% url 'accounts:settings' %}">{% translate "Back to settings" %}</a></p>
+{% endblock %}

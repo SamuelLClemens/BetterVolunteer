@@ -24,6 +24,10 @@ SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 CSRF_TRUSTED_ORIGINS = [f"https://{host}" for host in ALLOWED_HOSTS]
+# Passkeys belong to the main address; the temporary run.app address and www cannot use or create them.
+WEBAUTHN_RP_ID = os.environ.get("BV_WEBAUTHN_RP_ID", "bettervolunteer.org")
+# Links in emails (sign-in links, codes) are always https, whatever the proxy reports.
+ACCOUNT_DEFAULT_HTTP_PROTOCOL = "https"
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},

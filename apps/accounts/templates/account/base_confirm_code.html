@@ -25,7 +25,7 @@
         {{ title_ }}
     {% endelement %}
     {% element p %}
-        {% blocktranslate %}We've sent a code to {{ recipient }}. The code expires shortly, so please enter it soon.{% endblocktranslate %}
+        {% blocktranslate %}We emailed {{ recipient }}. If the email has a sign-in link, open it; it works on any device. If it shows a code, enter the code below. Both expire shortly.{% endblocktranslate %}
     {% endelement %}
     {% element form form=verify_form method="post" action=action_url tags=form_tags %}
         {% slot body %}

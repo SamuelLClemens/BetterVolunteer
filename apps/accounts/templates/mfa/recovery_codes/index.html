@@ -1,0 +1,15 @@
+{# Recovery codes: ten one-time codes for a lost phone; each works once in place of the app code. #}
+{% extends "mfa/recovery_codes/base.html" %}
+{% load i18n %}
+{% block content %}
+<h1>{% translate "Recovery codes" %}</h1>
+<p class="auth-intro">{% translate "If you lose your phone, type one of these codes instead of the app code. Each code works once. Keep them somewhere safe and private, such as a password manager or a printout." %}</p>
+<p>{% blocktranslate trimmed with unused=unused_codes|length total=total_count %}Codes left: {{ unused }} of {{ total }}.{% endblocktranslate %}</p>
+{% if can_view_codes %}<pre class="codes" id="recovery_codes">{% for code in unused_codes %}{{ code }}
+{% endfor %}</pre>{% endif %}
+<div class="form-actions">
+  {% if can_download_codes %}<a class="btn btn-outline" href="{% url 'mfa_download_recovery_codes' %}">{% translate "Download the codes" %}</a>{% endif %}
+  {% if can_generate_codes %}<a class="btn btn-outline" href="{% url 'mfa_generate_recovery_codes' %}">{% translate "Make new codes" %}</a>{% endif %}
+</div>
+<p class="aside"><a href="{% url 'accounts:settings' %}">{% translate "Back to settings" %}</a></p>
+{% endblock %}

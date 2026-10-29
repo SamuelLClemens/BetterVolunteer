@@ -1,4 +1,4 @@
-{# Settings: name, sign-in (passkeys), download or delete your data, and log out. Privacy and notification settings arrive with the features they control. #}
+{# Settings: name, ways to sign in (passkeys, authenticator app), download or delete your data, and log out. Privacy and notification settings arrive with the features they control. #}
 {% extends "core/base.html" %}
 {% load i18n %}
 {% block title %}{% translate "Settings" %} · {{ block.super }}{% endblock %}
@@ -18,9 +18,23 @@
 
 <section class="panel" aria-labelledby="signin-title">
   <h2 id="signin-title">{% translate "Passkeys" %}</h2>
-  <p>{% translate "With a passkey you can log in with your fingerprint, face or screen lock instead of waiting for a code." %}</p>
+  <p>{% translate "With a passkey you can log in with your fingerprint, face or screen lock, without waiting for an email." %}</p>
   <p>{% blocktranslate trimmed with count=passkeys %}Passkeys saved: {{ count }}{% endblocktranslate %}</p>
   <div class="form-actions"><a class="btn btn-outline" href="{% url 'mfa_list_webauthn' %}">{% if passkeys %}{% translate "Manage passkeys" %}{% else %}{% translate "Add a passkey" %}{% endif %}</a></div>
+</section>
+
+<section class="panel" aria-labelledby="app-title">
+  <h2 id="app-title">{% translate "Authenticator app" %}</h2>
+  {% if authenticator_app %}
+  <p>{% translate "On. After your emailed link you enter a 6-digit code from your authenticator app." %}</p>
+  <div class="form-actions">
+    <a class="btn btn-outline" href="{% url 'mfa_view_recovery_codes' %}">{% translate "Recovery codes" %}</a>
+    <a class="btn btn-danger" href="{% url 'mfa_deactivate_totp' %}">{% translate "Turn off" %}</a>
+  </div>
+  {% else %}
+  <p>{% translate "Add one more step for extra safety: after your emailed link you enter a 6-digit code from an app such as Google Authenticator." %}</p>
+  <div class="form-actions"><a class="btn btn-outline" href="{% url 'mfa_activate_totp' %}">{% translate "Set up an authenticator app" %}</a></div>
+  {% endif %}
 </section>
 
 <section class="panel" aria-labelledby="data-title">

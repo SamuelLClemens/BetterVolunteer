@@ -1,0 +1,17 @@
+{# The step after the emailed link or code for people with the authenticator app: its 6-digit code or a recovery code. #}
+{% extends "mfa/base_entrance.html" %}
+{% load i18n static %}
+{% block head_title %}{% translate "One more step" %}{% endblock %}
+{% block content %}
+<h1>{% translate "One more step" %}</h1>
+<p class="auth-intro">{% translate "Enter the 6-digit code from your authenticator app. If you lost your phone, enter one of your recovery codes." %}</p>
+<form class="form" method="post" action="{% url 'mfa_authenticate' %}">
+  {% csrf_token %}
+  {% include "accounts/_fields.html" %}
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">{% translate "Log in" %}</button>
+    <button class="btn btn-outline" type="submit" form="cancel-code">{% translate "Cancel" %}</button>
+  </div>
+</form>
+<form id="cancel-code" method="post" action="{% url 'account_cancel_code' %}">{% csrf_token %}</form>
+{% endblock %}
