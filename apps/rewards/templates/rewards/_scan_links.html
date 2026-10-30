@@ -1,0 +1,3 @@
+{# After a camera scan opens the card check: one Record button for each pledged business the signed-in person works for, leading to that business's Scan page with the code filled in. #}
+{% load i18n %}
+{% for shop in shops %}<p><a class="btn btn-primary" href="{% url 'rewards:scan' org=shop.slug %}?code={{ token|urlencode }}">{% blocktranslate trimmed with name=shop.name %}Record the discount at {{ name }}{% endblocktranslate %}</a></p>{% endfor %}

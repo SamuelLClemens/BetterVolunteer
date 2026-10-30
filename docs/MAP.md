@@ -122,7 +122,7 @@ Open only the files a task needs.
 - `apps/core/management/commands/backup_data.py` (46) manage.py backup_data: dump everything people entered, prove it restores, then copy it to a folder or a private bucket.
 - `apps/core/management/commands/restore_check.py` (28) manage.py restore_check FILE: the restore drill on any dump, a local file or a gs: object, in an empty scratch database.
 - `apps/core/middleware.py` (13) Security header Django does not set itself: Permissions-Policy (location for this site only; no camera or microphone).
-- `apps/core/nav.py` (101) Navigation for each context (visitor, member, nonprofit, business) as set out in docs/SITEMAP.md; an item appears once its page exists.
+- `apps/core/nav.py` (103) Navigation for each context (visitor, member, nonprofit, business) as set out in docs/SITEMAP.md; an item appears once its page exists.
 - `apps/core/static/core/menu.css` (178) Menus and notices: popover menu (language), account menu (details, so Log out works everywhere) and one-time notices above the page.
 - `apps/core/static/core/shell.css` (295) App shell: frosted top bar, language button, phone bottom bar and footer (design system v2; the bars keep their place during page transitions).
 - `apps/core/static/core/styleguide.css` (225) Style guide page (staff only): swatches, contrast tables, type and icon specimens, and the four forced-scheme panels.
@@ -143,7 +143,7 @@ Open only the files a task needs.
 - `apps/core/tests/test_homescreen.py` (75) Home-screen tests: a saved shortcut is named and drawn the same whichever page was open, and the strict policy still holds.
 - `apps/core/tests/test_login_beside_join.py` (100) Log in beside Join: wherever a visitor is asked to join or register, the same row of buttons (and the top bar, on phones too) offers Log in (to the page they were on); a signed-in member sees neither.
 - `apps/core/tests/test_migration_guard.py` (91) The migration guard (scripts/check_migrations.py): additions pass; anything that can lose stored data needs a stated reason.
-- `apps/core/tests/test_nav.py` (97) Navigation tests: each context shows only pages that exist, organisation pages carry the organisation, and the bar needs two items.
+- `apps/core/tests/test_nav.py` (105) Navigation tests: each context shows only pages that exist, organisation pages carry the organisation, and the bar needs two items.
 - `apps/core/tests/test_shell.py` (51) Shell tests: language prefixes, text direction, language links, health check and security headers.
 - `apps/core/tests/test_styleguide.py` (78) Style guide: staff only (anonymous visitors and members get a 404), not indexed, shows every part in all four modes, paints every swatch from the stylesheet and carries no inline style or script.
 - `apps/core/tests/test_tokens.py` (64) The design tokens are measured, not eyeballed: every oklch() colour is inside sRGB, text and graphic pairs meet WCAG 2.2 AA in both themes, the hex fallback matches the light theme, and no sheet uses an undefined token.
@@ -268,14 +268,14 @@ Open only the files a task needs.
 - `apps/levels/apps.py` (7) App registration for levels: the 30-level ladder, the member card and the business verify page (slice C9).
 - `apps/levels/ladder.py` (62) The 30 fruit levels, read once from data/levels.json; fruits are translated when shown. Everyone who joins is a Better Volunteer (START, no fruit) until the first level's hours.
 - `apps/levels/models.py` (17) A member's card number: random, never the database id. The level itself is computed from verified hours, not stored.
-- `apps/levels/services.py` (211) Level rules: the level and progress come from verified hours (read only), a member is Active with 8 verified hours inside the last 365 days, the card gets a random number, and a short-lived signed token lets a business check it.
+- `apps/levels/services.py` (221) Level rules: the level and progress come from verified hours (read only), a member is Active with 8 verified hours inside the last 365 days, the card gets a random number, and a short-lived signed token lets a business check it.
 - `apps/levels/static/levels/ladder.css` (250) Levels pages: the ladder, the member's standing and progress bar, the member card and the business verify page (logical properties only).
 - `apps/levels/static/levels/levels.css` (204) Level badge and ladder: one colour per level (--level-1 to --level-30), the filled and locked badge, the ladder, the progress bar and the Active chip (logical properties only).
 - `apps/levels/templates/levels/_active.html` (5) The Active status as a chip: "Active", or with `togo` the time still to go ("2 h 30 min to Active"), else "Not active". Include with `membership` (levels.services.Membership); it carries no name and no hours.
 - `apps/levels/templates/levels/_badge.html` (2) Level badge. Include with `level` (a levels.ladder.Level) and `locked` (true when the level is not reached yet: a lock in the level's colour on an outline). The fruit has its name in text and in the label, never the emoji alone. Pages load levels/levels.css.
 - `apps/levels/templates/levels/card.html` (39) The member card: name, level badge, Active or not, a random card number and a QR code, link and code a business can check for the next few minutes.
 - `apps/levels/templates/levels/ladder.html` (43) The path: all 30 fruit levels (unlocked in colour, locked with a lock in the level's colour); a member also sees their level (a Better Volunteer with no fruit until the first level's hours) and the way to the next, a visitor a prompt to join or log in.
-- `apps/levels/templates/levels/verify.html` (39) The business verify page: a valid card shows only Active or Not active, the level and when the check ends, never a name or hours; an expired or invalid one shows nothing about the person. Without a token it asks for the code.
+- `apps/levels/templates/levels/verify.html` (40) The business verify page: a valid card shows only Active or Not active, the level and when the check ends, never a name or hours; an expired or invalid one shows nothing about the person. Without a token it asks for the code.
 - `apps/levels/templatetags/__init__.py` (0)
 - `apps/levels/tests/__init__.py` (0)
 - `apps/levels/tests/conftest.py` (44) Shared fixtures for levels tests: synthetic people at example.com and verified hours written straight to the table (hours rules are tested in apps/hours).
@@ -286,7 +286,7 @@ Open only the files a task needs.
 - `apps/levels/tests/test_palette.py` (43) The level colours are measured, not eyeballed: the badge ink reads at 4.5:1 on every fill, and each fill and the page text stand out in both themes.
 - `apps/levels/tests/test_services.py` (165) Level rules: the level comes from verified hours only and rises with them, the card number is random, and a card token is valid, expired or rejected.
 - `apps/levels/urls.py` (10) URLs for the member card, mounted under each language prefix (paths and names: docs/SITEMAP.md); the ladder is `pages:levels` and the verify short links are in config/urls.py.
-- `apps/levels/views.py` (81) Levels pages: the public ladder, the member's own card (level and Active or not) and the business verify page (a short link without a language prefix).
+- `apps/levels/views.py` (84) Levels pages: the public ladder, the member's own card (level and Active or not) and the business verify page (a short link without a language prefix).
 
 ## apps/orgs
 - `apps/orgs/README.md` (30) orgs: nonprofits and businesses, their teams and admin approval (C2)
@@ -317,7 +317,7 @@ Open only the files a task needs.
 - `apps/orgs/static/orgs/orgs.css` (177) Organization pages: status notice, public page body and facts, and the team list (logical properties only).
 - `apps/orgs/static/orgs/registry.js` (22) Registration form: the register-number box follows the chosen country and kind (the page works without this script).
 - `apps/orgs/team.py` (94) The team page (people, roles, invitations) and the invited person's accept or decline.
-- `apps/orgs/templates/orgs/_dash_biz_centre.html` (16) Business centre: the profile facts as in the mock-up (company name, country, sponsorship plan, website and city when given) and one calm card about what arrives later. Industry is left out because organizations have no such field.
+- `apps/orgs/templates/orgs/_dash_biz_centre.html` (17) Business centre: the profile facts as in the mock-up (company name, country, sponsorship plan, website and city when given) the pledge card (G3) and one calm card about what arrives later. Industry is left out because organizations have no such field.
 - `apps/orgs/templates/orgs/_dash_biz_left.html` (13) Business left column: the framed box with the sponsorship plan name (or No plan yet), the orange Sponsorship options button once the plans page exists, and links to the business profile for owners and admins and to the team.
 - `apps/orgs/templates/orgs/_dash_biz_right.html` (7) Business right column: the month calendar of the volunteer days the business hosts or sponsors and, for owners and admins, the button to invite staff on the team page. Sponsoring a day arrives with slices D1 to D5.
 - `apps/orgs/templates/orgs/_dash_calendar.html` (15) The small month calendar: today shaded and a dot on each date with a volunteer day; the heading and the dated cells lead to the days page when there is one. The optional hint line sits under the table.
@@ -434,24 +434,44 @@ Open only the files a task needs.
 - `apps/ratings/views.py` (174) The volunteer's side: read a nonprofit's reviews, write or withdraw your own, rate the coordinators who verified your hours, report a review, and answer the endorsements written about you.
 
 ## apps/rewards
-- `apps/rewards/README.md` (10) rewards: the member Rewards page (slice D2, first part; G2 base discount)
+- `apps/rewards/README.md` (18) rewards: the member Rewards page (D2 first part, G2 base discount) and the business pledge, Perks near me and Scan (G3)
 - `apps/rewards/__init__.py` (0)
+- `apps/rewards/admin.py` (28) Admin for rewards: staff read each business's pledge and the redemptions recorded under it; nothing is edited here.
 - `apps/rewards/apps.py` (7) App registration for rewards: the member's Rewards page (slice D2; redemption, vouchers and donating come with D2 to D4).
 - `apps/rewards/catalog.py` (94) What a member gets, read once from data/rewards.json: a flat base discount for every Active member, and tiers of level-weighted pool access (apps.levels). Numbers and kinds only; the words are built and translated in the templates.
+- `apps/rewards/data/perks.json` (15)
+- `apps/rewards/forms.py` (62) The pledge form: what the business sells, where the shop is (an address and a pin) and, the first time, accepting the 5% terms.
+- `apps/rewards/models.py` (88) The business pledge (G3): one pledge per business, with the shop's category and pin, and the redemptions a cashier records by scanning an Active member's card.
+- `apps/rewards/perkdata.py` (42) What a business may say about itself when it takes the pledge, read once from apps/rewards/data/perks.json: its categories (labels are translated when shown) and the largest purchase a cashier may type.
+- `apps/rewards/pledges.py` (105) The business pledge (G3): who may take it, what it records, and which pledged businesses Perks near me lists (approved businesses with a pledge that has not ended).
+- `apps/rewards/scan.py` (153) Scan (G3): a cashier checks a member's card and records one redemption. An expired, unknown or Not active card is refused, the card link of one scan cannot be recorded twice, and the business sees when and how much, never who.
 - `apps/rewards/services.py` (80) Rewards rules: the base discount belongs to Active members (8 verified hours in the last 365 days) and a tier is unlocked when the member's verified hours reach its level (both read from apps.levels, never stored); the next tier to unlock and the hours still to go are worked out for each reader.
+- `apps/rewards/static/rewards/perks.css` (57) Perks near me, the pledge screen and Scan (slice G3): the pledge terms, the amount box and the list of what was recorded; the cards, filters and map are the events page's (logical properties only).
 - `apps/rewards/static/rewards/rewards.css` (234) Rewards page: the member summary, the filter links, the reward cards (locked in the level colour with a lock over the fruit, unlocked filled) and the calm card; logical properties only, colours from tokens and --level-N.
+- `apps/rewards/team.py` (100) The business's pages (G3): the pledge screen, where an owner or admin takes, changes or ends the 5% pledge, and Scan, where any team member checks a member's card and records the discount.
 - `apps/rewards/templates/rewards/_benefits.html` (11) The pool access of one tier as sentences, built here from numbers and kinds only (hours of early access, the offer size band, claims a month and the optional gift card kind and size band) so each sentence translates whole. The base discount is not here: it is the same at every level (see mine.html). Include with `tier` (a rewards.catalog.Tier).
 - `apps/rewards/templates/rewards/_card.html` (15) One reward card. Include with `reward` (a rewards.services.Reward). Unlocked: the level colour fills the label and the card links to the member card. Locked: a lock in the level colour sits over the fruit, and the lock is also text and an aria-label. The next reward to unlock carries a tag and a progress bar.
-- `apps/rewards/templates/rewards/mine.html` (73) The member's Rewards page: their level, verified hours and Active status, the flat base discount for Active members, All, Unlocked and Locked as plain links, one card per benefit tier (locked in the level colour with its lock and fruit, the next one highlighted with progress) and a calm card until participating businesses exist.
+- `apps/rewards/templates/rewards/_perk.html` (10) One pledged business as a card: name, category, the discount for Active members and the address. It carries its pin for the map and the "Closest to me" order, with the same markup contract as a volunteer day card (events/map.js and nearby.js read it).
+- `apps/rewards/templates/rewards/_pledge_card.html` (13) The pledge on a business's dashboard: one card, one action. Take the pledge (owners and admins), or Scan once it is taken and the business is approved.
+- `apps/rewards/templates/rewards/_scan_links.html` (3) After a camera scan opens the card check: one Record button for each pledged business the signed-in person works for, leading to that business's Scan page with the code filled in.
+- `apps/rewards/templates/rewards/mine.html` (74) The member's Rewards page: their level, verified hours and Active status, the flat base discount for Active members, All, Unlocked and Locked as plain links, one card per benefit tier (locked in the level colour with its lock and fruit, the next one highlighted with progress) and a card that leads to Perks near me.
+- `apps/rewards/templates/rewards/offers.html` (59) Your pledge: the 5% terms and one form to take it (category, address, pin, accept); once taken, the shop details, Scan and a way to end it. Owners and admins act, the rest of the team reads.
+- `apps/rewards/templates/rewards/perks.html` (66) Perks near me: the businesses that took the pledge, as a list and a map, open without an account and without JavaScript. Filters are a plain GET form; Closest to me and the map are the events page's scripts reading the same cards.
+- `apps/rewards/templates/rewards/scan.html` (64) Scan: paste or open a member's card, see Active or not, and record the discount with an optional purchase total. An expired, unknown or Not active card is refused. Every team member may scan; the page lists what was recorded, never who.
+- `apps/rewards/templatetags/__init__.py` (0)
+- `apps/rewards/templatetags/rewards.py` (33) Template tags that put the pledge on other apps' pages: the pledge card on a business's dashboard and the Record button on the card check page.
 - `apps/rewards/tests/__init__.py` (0)
-- `apps/rewards/tests/conftest.py` (31) Shared fixtures for rewards tests: synthetic people at example.com and verified hours written straight to the table (hours rules are tested in apps/hours).
+- `apps/rewards/tests/conftest.py` (63) Shared fixtures for rewards tests: synthetic people at example.com, verified hours written straight to the table (hours rules are tested in apps/hours) and an approved business that has taken the pledge.
 - `apps/rewards/tests/test_base.py` (69) The base discount and Active status on the Rewards page (G2): the same 5% for every Active member at every level, "Not active" with the way back for a lapsed member, and each tier showing its pool access.
 - `apps/rewards/tests/test_catalog.py` (88) The rewards in data/rewards.json: flagged as a draft, a flat base discount, and tiers of level-weighted pool access on real fruit levels that never shrink as the level rises.
 - `apps/rewards/tests/test_page.py` (162) The Rewards page: a visitor is sent to log in, a new member sees every card locked, an unlocked card links to the member card, the filters are plain links, the page shows only its own member and uses a bounded number of queries.
+- `apps/rewards/tests/test_perks.py` (92) Perks near me (G3): open to everyone, lists only approved businesses with a live pledge, carries the pin the map and Closest to me read, and filters by what they sell and where.
+- `apps/rewards/tests/test_pledge.py` (163) The business pledge (G3): who may take it and end it, what it records, and the pledge screen for each kind of visitor (anonymous, other business, nonprofit, staff, owner).
+- `apps/rewards/tests/test_scan.py` (222) Scan (G3): an Active member's card records one redemption; an inactive, expired, tampered, own or twice-used card is refused; the amount is optional and checked; the business sees when and how much, never who.
 - `apps/rewards/tests/test_services.py` (79) Rewards rules: a new member (all locked), exactly at a threshold, in the middle, at the top, the filters, and that only verified hours count.
 - `apps/rewards/tests/test_style.py` (43) The page styles are measured: the label on every level colour used by a reward reads at 4.5:1 and each level colour stands out in both themes; the sheet uses tokens and level colours, never raw colours.
-- `apps/rewards/urls.py` (8) URLs for the member Rewards page, mounted under each language prefix (path and name: docs/SITEMAP.md).
-- `apps/rewards/views.py` (19) The member's Rewards page: every benefit tier, locked or unlocked for the signed-in person, with plain-link filters.
+- `apps/rewards/urls.py` (13) URLs for the member Rewards page, Perks near me and the business's pledge and Scan pages, mounted under each language prefix (paths and names: docs/SITEMAP.md).
+- `apps/rewards/views.py` (39) The member's Rewards page (every benefit tier, locked or unlocked for the signed-in person, with plain-link filters) and Perks near me, the public list and map of businesses that took the pledge.
 
 ## apps/sponsors
 - `apps/sponsors/README.md` (14) sponsors: the sponsorship plans and a business's plan choice (D1, no payment yet)
@@ -494,12 +514,12 @@ Open only the files a task needs.
 
 ## docs
 - `docs/GO-LIVE.md` (225) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
-- `docs/HANDOFF.md` (40) Handoff — 2026-10-27
+- `docs/HANDOFF.md` (40) Handoff — 2026-10-31
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
 - `docs/OPS.md` (79) Operations: Cloud Run, Neon and deploys (slice A2)
-- `docs/PLAN.md` (348) Better Volunteer — plan
+- `docs/PLAN.md` (359) Better Volunteer — plan
 - `docs/RESEARCH.md` (116) Research: identity providers, data sources and trademark searches (2026-10-30)
-- `docs/SITEMAP.md` (101) Site map and navigation
+- `docs/SITEMAP.md` (103) Site map and navigation
 - `docs/SPRINT.md` (136) Build sprint: the prompt for a build session
 - `docs/STORAGE-PROMPT.md` (88) Go-live prompt: private storage for claim documents (slice G1c)
 - `docs/VISION.md` (315) Better Volunteer — vision and product spec (founder's direction of 2026-10-25)

@@ -1,0 +1,64 @@
+{# Scan: paste or open a member's card, see Active or not, and record the discount with an optional purchase total. An expired, unknown or Not active card is refused. Every team member may scan; the page lists what was recorded, never who. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Scan a member card" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'levels/ladder.css' %}"><link rel="stylesheet" href="{% static 'rewards/perks.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-businesses" aria-labelledby="page-title">
+  <p class="eyebrow">{{ org.name }}</p>
+  <h1 id="page-title">{% translate "Scan a member card" %}</h1>
+</section>
+
+{% if not pledge %}
+<section class="section">
+  <div class="empty" role="status">
+    {% include "core/_icon.html" with name="scan" %}
+    <h2>{% translate "Scan opens when you have taken the pledge" %}</h2>
+    <p>{% if waiting %}{% translate "Your business is waiting for approval. Scan opens as soon as we approve it and you have taken the pledge." %}{% else %}{% translate "Take the pledge, then scan a member's card to give the discount." %}{% endif %}</p>
+    <a href="{% url 'rewards:offers' org=org.slug %}">{% translate "Go to your pledge" %}</a>
+  </div>
+</section>
+{% else %}
+<section class="section verify" aria-live="polite">
+  {% if error %}<div class="card verdict verdict-bad" role="alert"><p>{{ error }}</p></div>{% endif %}
+  {% if verdict.ok %}
+  <div class="card verdict verdict-valid">
+    <p class="verdict-note">{% translate "Valid card" %}</p>
+    <p class="verdict-state">{% translate "Active" %}</p>
+    {% if verdict.check.level.number %}{% include "levels/_badge.html" with level=verdict.check.level locked=False %}{% endif %}
+    <p class="verdict-level">{{ verdict.check.level.display_name }}</p>
+    <p class="verdict-note">{% blocktranslate trimmed with percent=pledge.discount_text %}Give this member {{ percent }} off, then record it.{% endblocktranslate %}</p>
+    <form class="form scan-form" method="post" action="{% url 'rewards:scan' org=org.slug %}">
+      {% csrf_token %}
+      <input type="hidden" name="code" value="{{ code }}">
+      <div class="field"><label for="amount">{% translate "Purchase total before the discount (optional)" %}</label><input id="amount" name="amount" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="{{ amount }}"><p class="help">{% translate "Leave it empty if you would rather not say. We never show it to the member or to anyone else." %}</p></div>
+      <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Record the discount" %}</button></div>
+    </form>
+  </div>
+  {% elif verdict %}
+  <div class="card verdict {% if verdict.reason == 'not_active' %}verdict-idle{% else %}verdict-bad{% endif %}" role="alert">
+    <p class="verdict-state">{% if verdict.reason == "not_active" %}{% translate "Not active" %}{% elif verdict.reason == "expired" %}{% translate "Expired card" %}{% elif verdict.reason == "own_card" %}{% translate "Your own card" %}{% else %}{% translate "Not a valid card" %}{% endif %}</p>
+    <p>{{ refusal }}</p>
+  </div>
+  {% endif %}
+  {% if not verdict.ok %}
+  <form class="form verify-form" method="get" action="{% url 'rewards:scan' org=org.slug %}">
+    <div class="field"><label for="code">{% translate "Card code or link" %}</label><input id="code" name="code" type="text" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" required></div>
+    <p class="help">{% translate "Or open the member's QR code with your phone's camera while you are signed in here, and tap Record." %}</p>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Check the card" %}</button></div>
+  </form>
+  {% endif %}
+</section>
+
+<section class="section" aria-labelledby="recent-title">
+  <h2 id="recent-title" class="recent-title">{% translate "Recorded lately" %}</h2>
+  {% if recent %}
+  <ul class="recent">
+    {% for row in recent %}<li class="card recent-row"><span>{% blocktranslate trimmed with ago=row.created_at|timesince %}{{ ago }} ago{% endblocktranslate %}</span><span>{{ row.discount_text }}</span>{% if row.purchase %}<span><bdi>{{ row.purchase|floatformat:2 }}{% if row.currency %} {{ row.currency }}{% endif %}</bdi></span>{% endif %}</li>{% endfor %}
+  </ul>
+  {% else %}
+  <div class="empty"><p>{% translate "Nothing recorded yet. Ask a member to open their card, then check it here." %}</p></div>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

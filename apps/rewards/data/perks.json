@@ -1,0 +1,15 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_note": "Founder-owned values of the business pledge and Perks near me (slice G3, apps/rewards). categories: what a business says it sells (a slug is saved on every pledge that uses it, so never reuse one for another category); the order is the order shown. max_purchase: the largest purchase total a cashier may type when recording a redemption, in whole currency units (a typing-mistake guard, not a business rule). The 5% itself is base.discount in data/rewards.json. After editing run: uv run python scripts/i18n.py extract rewards. This file sits inside apps/rewards because the Dockerfile ships apps/ with the code.",
+  "categories": [
+    {"slug": "food", "label": "Food and drink"},
+    {"slug": "grocery", "label": "Groceries"},
+    {"slug": "clothing", "label": "Clothing and shoes"},
+    {"slug": "school", "label": "School and children's supplies"},
+    {"slug": "health", "label": "Health and beauty"},
+    {"slug": "services", "label": "Services and repairs"},
+    {"slug": "culture", "label": "Culture and entertainment"},
+    {"slug": "other", "label": "Something else"}
+  ],
+  "max_purchase": 10000
+}

@@ -1,0 +1,10 @@
+{# One pledged business as a card: name, category, the discount for Active members and the address. It carries its pin for the map and the "Closest to me" order, with the same markup contract as a volunteer day card (events/map.js and nearby.js read it). #}
+{% load i18n l10n %}
+<li class="card day perk" data-day data-lat="{{ pledge.latitude|unlocalize }}" data-lng="{{ pledge.longitude|unlocalize }}">
+  <h3><a href="{{ pledge.org.get_absolute_url }}">{{ pledge.org.name }}</a></h3>
+  <p class="day-org">{{ pledge.category_label }}</p>
+  <p class="day-when">{% blocktranslate trimmed with percent=pledge.discount_text %}{{ percent }} off for Active members{% endblocktranslate %}</p>
+  <p><bdi>{{ pledge.address }}</bdi></p>
+  <p class="day-away" data-distance hidden></p>
+  <p class="day-map" hidden><button class="btn btn-link" type="button" data-show-on-map>{% translate "Show on map" %}</button></p>
+</li>

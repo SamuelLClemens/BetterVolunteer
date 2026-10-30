@@ -1,4 +1,4 @@
-{# The member's Rewards page: their level, verified hours and Active status, the flat base discount for Active members, All, Unlocked and Locked as plain links, one card per benefit tier (locked in the level colour with its lock and fruit, the next one highlighted with progress) and a calm card until participating businesses exist. #}
+{# The member's Rewards page: their level, verified hours and Active status, the flat base discount for Active members, All, Unlocked and Locked as plain links, one card per benefit tier (locked in the level colour with its lock and fruit, the next one highlighted with progress) and a card that leads to Perks near me. #}
 {% extends "core/base.html" %}
 {% load i18n static hours %}
 {% block title %}{% translate "Rewards" %} · {{ block.super }}{% endblock %}
@@ -37,7 +37,7 @@
 <section class="section" id="rewards" aria-labelledby="rewards-title">
   <h2 id="rewards-title">{% translate "Rewards by level" %}</h2>
   <p class="reward-note">{% translate "Higher levels get more from the benefit pool: earlier access, larger offers and more claims a month. The base discount does not change with the level." %}</p>
-  <p class="reward-note">{% translate "These are the planned benefits for each level. No business has joined yet, so nothing can be redeemed today." %}</p>
+  <p class="reward-note">{% translate "These are the planned benefits for each level. Today the one thing you can use is the base discount above: show your card at a business on Perks near me." %}</p>
   <nav class="reward-filters" aria-label="{% translate 'Show rewards' %}">
     <ul>
       <li><a href="{{ rewards_url }}?show=all#rewards"{% if overview.show == "all" %} aria-current="page"{% endif %}>{% blocktranslate trimmed with count=overview.counts.all %}All ({{ count }}){% endblocktranslate %}</a></li>
@@ -66,8 +66,9 @@
 <section class="section" aria-labelledby="businesses-title">
   <div class="empty reward-soon">
     {% include "core/_icon.html" with name="store" %}
-    <h2 id="businesses-title">{% translate "Participating businesses will appear here" %}</h2>
-    <p>{% translate "When businesses join, their offers for your level will be listed here. Until then, the benefits above are the plan for each level." %}</p>
+    <h2 id="businesses-title">{% translate "Perks near me" %}</h2>
+    <p>{% translate "Businesses that took the pledge give every Active member the base discount. See them on a map and in a list." %}</p>
+    <a href="{% url 'rewards:perks' %}">{% translate "See Perks near me" %}</a>
   </div>
 </section>
 {% endblock %}

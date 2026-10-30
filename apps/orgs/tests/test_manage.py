@@ -37,9 +37,9 @@ def test_manage_views_set_the_organization_that_drives_navigation(
         "Profile",
     ]
     assert "no-store" in response["Cache-Control"]  # private pages are never cached
-    client.force_login(stranger)  # a business: Dashboard, Team, Profile
+    client.force_login(stranger)  # a business: Dashboard, Offers and Scan (G3), Team, Profile
     labels = [str(e["label"]) for e in client.get(url("dashboard", other_org)).context["nav_bar"]]
-    assert labels == ["Dashboard", "Team", "Profile"]
+    assert labels == ["Dashboard", "Offers", "Scan", "Team", "Profile"]
 
 
 def test_the_dashboard_explains_a_pending_organization(client, org, owner):

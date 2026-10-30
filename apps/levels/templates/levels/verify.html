@@ -1,6 +1,6 @@
 {# The business verify page: a valid card shows only Active or Not active, the level and when the check ends, never a name or hours; an expired or invalid one shows nothing about the person. Without a token it asks for the code. #}
 {% extends "core/base.html" %}
-{% load i18n static %}
+{% load i18n static rewards %}
 {% block title %}{% translate "Check a member card" %} · {{ block.super }}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'levels/ladder.css' %}">{% endblock %}
 {% block content %}
@@ -17,6 +17,7 @@
     {% if check.level.number %}{% include "levels/_badge.html" with level=check.level locked=False %}{% endif %}
     <p class="verdict-level">{{ check.level.display_name }}</p>
     {% if not check.membership.active %}<p class="verdict-note">{% translate "This member is not Active at the moment, so the base member discount does not apply." %}</p>{% endif %}
+    {% if check.membership.active %}{% scan_links token %}{% endif %}
     <p class="verdict-note">{% translate "Only the level and whether the member is Active are shown." %}</p>
     <p class="verdict-note">{% blocktranslate trimmed with time=check.expires_at|time %}This check is good until {{ time }}{% endblocktranslate %}</p>
   </div>

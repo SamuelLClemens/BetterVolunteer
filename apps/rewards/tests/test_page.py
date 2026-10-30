@@ -2,6 +2,8 @@
 
 import re
 
+from django.urls import reverse
+
 from apps.rewards import catalog
 
 from .conftest import give_hours
@@ -115,14 +117,12 @@ def test_an_empty_filter_names_the_next_step(member_with, client):
     assert not cards(html) and "Nothing unlocked yet" in html and "Show all rewards" in html
 
 
-def test_the_calm_card_stands_in_for_business_offers_and_nothing_is_a_dead_button(
-    member_with, client
-):
+def test_the_last_card_leads_to_perks_near_me_and_nothing_is_a_dead_button(member_with, client):
     member_with(40)
     html = client.get(PAGE).content.decode()
-    assert "Participating businesses will appear here" in html
+    assert "See Perks near me" in html and reverse("rewards:perks") in html
     assert "<button" not in html.split('id="rewards-title"')[1] and "Redeem" not in html
-    assert "No business has joined yet" in html
+    assert "No business has joined yet" not in html  # a business may have pledged since (G3)
 
 
 def test_each_member_sees_only_their_own_standing(client, volunteer, second_volunteer, org):

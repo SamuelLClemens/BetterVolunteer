@@ -21,6 +21,7 @@ NAV = {
         NavItem(_("Home"), "pages:home", "home", "A1", show="bar"),
         NavItem(_("Explore"), "events:list", "compass", "A3"),
         NavItem(_("Calendar"), "events:calendar", "calendar", "C4"),
+        NavItem(_("Perks"), "rewards:perks", "store", "G3", show="header"),
         NavItem(_("For nonprofits"), "pages:nonprofits", "people", "A3", show="header"),
         NavItem(_("For businesses"), "pages:businesses", "store", "A3", show="header"),
         NavItem(_("Log in"), "accounts:login", "login", "C1"),
@@ -53,6 +54,7 @@ ACCOUNT_MENU = (
     NavItem(_("Hours"), "hours:mine", "check", "C6"),
     NavItem(_("Reviews"), "ratings:mine", "star", "C8"),
     NavItem(_("Member card"), "levels:card", "user", "C9"),
+    NavItem(_("Perks near me"), "rewards:perks", "store", "G3"),
     NavItem(_("People"), "social:people", "people", "C12"),
     NavItem(_("Settings"), "accounts:settings", "pen", "C1"),
 )

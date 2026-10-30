@@ -1,0 +1,59 @@
+{# Your pledge: the 5% terms and one form to take it (category, address, pin, accept); once taken, the shop details, Scan and a way to end it. Owners and admins act, the rest of the team reads. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Your pledge" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}"><link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'rewards/perks.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% if live %}{% translate "Your pledge" %}{% else %}{% translate "Take the pledge in two minutes" %}{% endif %}</h1>
+<p class="auth-intro">{% blocktranslate trimmed with percent=discount name=org.name %}Give every Active member {{ percent }} off at {{ name }}. No fee, no app and no contract.{% endblocktranslate %}</p>
+{% if org.status == "pending" %}<p class="day-notice" role="status">{% translate "Your business is waiting for approval. The pledge is saved now, and you show on Perks near me once we approve it." %}</p>{% endif %}
+
+{% if live %}
+<section class="panel" aria-labelledby="live-title">
+  <h2 id="live-title">{% translate "You are on the pledge" %}</h2>
+  <dl class="facts">
+    <div><dt>{% translate "Discount" %}</dt><dd>{{ pledge.discount_text }}</dd></div>
+    <div><dt>{% translate "What you sell" %}</dt><dd>{{ pledge.category_label }}</dd></div>
+    <div><dt>{% translate "Shop address" %}</dt><dd><bdi>{{ pledge.address }}</bdi></dd></div>
+    <div><dt>{% translate "On Perks near me" %}</dt><dd>{% if org.status == "approved" %}{% translate "Yes" %}{% else %}{% translate "Once we approve your business" %}{% endif %}</dd></div>
+  </dl>
+  {% if org.status == "approved" %}<div class="actions"><a class="btn btn-primary" href="{% url 'rewards:scan' org=org.slug %}">{% translate "Scan a member card" %}</a>{% if org.status == "approved" %} <a class="btn btn-ghost" href="{% url 'rewards:perks' %}">{% translate "See Perks near me" %}</a>{% endif %}</div>{% endif %}
+</section>
+{% else %}
+<section class="panel" aria-labelledby="terms-title">
+  <h2 id="terms-title">{% translate "The pledge" %}</h2>
+  <ul class="terms">
+    <li>{% blocktranslate trimmed with percent=discount %}Every Active member gets {{ percent }} off at your business, every time they pay.{% endblocktranslate %}</li>
+    <li>{% blocktranslate trimmed with hours=active_hours days=active_days %}Active means {{ hours }} verified volunteer hours in the last {{ days }} days. You see a member's level and whether they are Active, never a name.{% endblocktranslate %}</li>
+    <li>{% translate "Your cashier scans the member's card with a phone, or types its code, and records the discount. Typing the purchase total is optional." %}</li>
+    <li>{% translate "You show on Perks near me, with your address on a map, once we approve your business." %}</li>
+    <li>{% translate "The discount is your own price reduction at the till. Better Volunteer takes no part in the sale and no share of it." %}</li>
+    <li>{% translate "You may end the pledge at any time. Discounts already recorded stay in your history." %}</li>
+  </ul>
+</section>
+{% endif %}
+
+{% if form %}
+<section class="panel" aria-labelledby="form-title">
+  <h2 id="form-title">{% if live %}{% translate "Change your shop details" %}{% else %}{% translate "Tell members where you are" %}{% endif %}</h2>
+  <form class="form" method="post" action="{% url 'rewards:offers' org=org.slug %}">
+    {% csrf_token %}
+    {% include "accounts/_fields.html" %}
+    <p class="pin-tools" data-pin-tools hidden><button class="btn btn-outline" type="button" data-pin-button data-wait="{% translate 'Finding your location…' %}" data-done="{% translate 'Pin set. Check it is your shop, not where you are standing.' %}" data-denied="{% translate 'Location is blocked. Allow it in your browser, or paste the numbers instead.' %}" data-failed="{% translate 'We could not find your location. Paste the numbers instead.' %}">{% translate "Use my location" %}</button> <span data-pin-note role="status"></span></p>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% if live %}{% translate "Save" %}{% else %}{% translate "Take the pledge" %}{% endif %}</button></div>
+  </form>
+</section>
+{% if live %}
+<section class="panel" aria-labelledby="end-title">
+  <h2 id="end-title">{% translate "End the pledge" %}</h2>
+  <p>{% translate "You leave Perks near me and Scan stops. Discounts already recorded stay in your history, and you can take the pledge again later." %}</p>
+  <form method="post" action="{% url 'rewards:offers' org=org.slug %}">{% csrf_token %}<input type="hidden" name="action" value="end"><button class="btn btn-danger" type="submit">{% translate "End the pledge" %}</button></form>
+</section>
+{% endif %}
+{% elif not live %}
+<p class="help">{% translate "Owners and admins take the pledge. Ask one of them if you would like your business to join." %}</p>
+{% endif %}
+<p class="proof-back"><a href="{% url 'orgs:dashboard' org=org.slug %}">{% translate "Back to your dashboard" %}</a></p>
+{% endblock %}
+{% block scripts %}{% if form %}<script src="{% static 'events/pin.js' %}" defer></script>{% endif %}{% endblock %}
