@@ -43,6 +43,17 @@
   object-fit: contain;
 }
 
+/* Where Log in shows in the bar (phones and tablets): slimmer buttons, and the name gives way before the logo does. */
+@media (max-width: 767px) {
+  .brand {
+    min-inline-size: 40px;
+  }
+
+  .topbar .btn {
+    padding-inline: var(--s-3);
+  }
+}
+
 .brand-name {
   overflow: hidden;
   font-size: var(--fs-2);
@@ -81,6 +92,11 @@
 @media (min-width: 768px) {
   .topnav {
     display: flex;
+  }
+
+  /* Wide screens already list Log in in the navigation beside Join. */
+  .topbar-login {
+    display: none;
   }
 }
 
@@ -213,8 +229,8 @@
   font-family: var(--font-system);
 }
 
-/* Phones: tighter bar. The name shows only if it fits beside Join (or the account menu) and the language
-   menu; otherwise it wraps out of sight instead of being cut in half (the logo is the home link). */
+/* Phones: tighter bar. The name shows only if it fits beside Log in and Join (or the account menu) and the
+   language menu; otherwise it wraps out of sight instead of being cut in half (the logo is the home link). */
 @media (max-width: 479px) {
   .topbar,
   .brand {
@@ -244,10 +260,36 @@
 
   .topbar .btn {
     min-block-size: 40px;
-    padding-inline: var(--s-4);
   }
 
   .lang-btn {
+    padding-inline: var(--s-2);
+  }
+}
+
+/* Narrow phones: Log in and Join both fit beside the logo only if the language button is just the globe
+   (it keeps its "Language" label) and the bar is a little tighter; the logo never gets squeezed. */
+@media (max-width: 399px) {
+  .topbar {
+    padding-inline: var(--s-2);
+  }
+
+  .topbar .btn {
+    font-size: 0.875rem;
+  }
+
+  .lang-btn span {
+    display: none;
+  }
+}
+
+/* The narrowest phones (320px) with the longest words (Russian). */
+@media (max-width: 339px) {
+  .topbar {
+    gap: var(--s-1);
+  }
+
+  .topbar .btn {
     padding-inline: var(--s-2);
   }
 }
