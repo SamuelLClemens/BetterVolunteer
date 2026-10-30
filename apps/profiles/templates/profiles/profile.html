@@ -1,4 +1,4 @@
-{# The contributions profile: name, fruit badge, level and the vertical thermometer, stat tiles from verified hours, badges, and (on the owner's own page) who may see it and the share card. A public page also carries Open Graph tags so a shared link previews; every profile page is noindex. #}
+{# The contributions profile: name, fruit badge, level and the wide thermometer, stat tiles from verified hours, badges, and (on the owner's own page) who may see it and the share card. A public page also carries Open Graph tags so a shared link previews; every profile page is noindex. #}
 {% extends "core/base.html" %}
 {% load i18n static ratings %}
 {% block title %}{% if owner_view %}{% translate "My profile" %} · {{ block.super }}{% else %}{{ og.title }}{% endif %}{% endblock %}

@@ -110,7 +110,7 @@ Open only the files a task needs.
 - `apps/checkin/views.py` (90) Volunteer check-in pages: check in and out of a day (POST only), and the page behind the venue's rotating code.
 
 ## apps/core
-- `apps/core/README.md` (18) core: app shell, navigation per context, languages, health check and security headers
+- `apps/core/README.md` (19) core: app shell, navigation per context, languages, health check and security headers
 - `apps/core/__init__.py` (0)
 - `apps/core/apps.py` (7) App registration for core: the shell, navigation, languages, health check and security headers.
 - `apps/core/colour.py` (179) Colour maths for the design tokens: OKLCH and hex to sRGB, WCAG contrast, and the resolved colours of each theme in static/css/tokens.css.
@@ -129,17 +129,19 @@ Open only the files a task needs.
 - `apps/core/templates/core/_lang_switcher.html` (11) Language menu without JavaScript: a popover listing this page in every language (the footer lists them too, for browsers without popovers).
 - `apps/core/templates/core/_messages.html` (2) One-time notices (signed out, name saved, account deleted) shown above the page.
 - `apps/core/templates/core/_sg_parts.html` (56) One style-guide panel: every shared part once, in the scheme and direction of `p` (included for each of the four modes).
-- `apps/core/templates/core/base.html` (40) Page skeleton: language and text direction, links to every language version, a meta block for pages that add tags (Open Graph), shell, messages, the content block and page scripts.
+- `apps/core/templates/core/base.html` (44) Page skeleton: language and text direction, links to every language version, the icon and app name for a saved home-screen shortcut, a meta block for pages that add tags (Open Graph), shell, messages, the content block and page scripts.
 - `apps/core/templates/core/styleguide.html` (64) Style guide (staff only): colours with measured contrast, type for every script, icons, and every shared part in light, dark, left-to-right and right-to-left.
-- `apps/core/tests/bare_urls.py` (6) Navigation test URL map with only the landing and audience pages, for checking that the phone bar needs two items.
-- `apps/core/tests/future_urls.py` (32) Navigation test URL map: today's pages plus stand-ins for pages that later slices build (docs/SITEMAP.md).
+- `apps/core/tests/bare_urls.py` (10) Navigation test URL map with only the landing and audience pages, for checking that the phone bar needs two items.
+- `apps/core/tests/future_urls.py` (35) Navigation test URL map: today's pages plus stand-ins for pages that later slices build (docs/SITEMAP.md).
+- `apps/core/tests/test_homescreen.py` (75) Home-screen tests: a saved shortcut is named and drawn the same whichever page was open, and the strict policy still holds.
+- `apps/core/tests/test_login_beside_join.py` (70) Log in beside Join: wherever a visitor is asked to join or register, the same row of buttons offers Log in (to the page they were on); a signed-in member sees neither.
 - `apps/core/tests/test_migration_guard.py` (91) The migration guard (scripts/check_migrations.py): additions pass; anything that can lose stored data needs a stated reason.
 - `apps/core/tests/test_nav.py` (97) Navigation tests: each context shows only pages that exist, organisation pages carry the organisation, and the bar needs two items.
 - `apps/core/tests/test_shell.py` (51) Shell tests: language prefixes, text direction, language links, health check and security headers.
 - `apps/core/tests/test_styleguide.py` (78) Style guide: staff only (anonymous visitors and members get a 404), not indexed, shows every part in all four modes, paints every swatch from the stylesheet and carries no inline style or script.
 - `apps/core/tests/test_tokens.py` (64) The design tokens are measured, not eyeballed: every oklch() colour is inside sRGB, text and graphic pairs meet WCAG 2.2 AA in both themes, the hex fallback matches the light theme, and no sheet uses an undefined token.
 - `apps/core/urls.py` (10) Core URLs under a language prefix: the staff-only style guide (the health check has no prefix and lives in config/urls.py).
-- `apps/core/views.py` (31) Core views: the health check used by hosting and uptime monitors, and the staff-only style guide.
+- `apps/core/views.py` (59) Core views: the health check used by hosting and uptime monitors, the web app manifest (home-screen name and icons) and the staff-only style guide.
 
 ## apps/events
 - `apps/events/README.md` (21) events: volunteer days, opportunities near you (list, filters, map) and the calendar (C4, C5)
@@ -265,7 +267,7 @@ Open only the files a task needs.
 - `apps/levels/templates/levels/_active.html` (5) The Active status as a chip: "Active", or with `togo` the time still to go ("2 h 30 min to Active"), else "Not active". Include with `membership` (levels.services.Membership); it carries no name and no hours.
 - `apps/levels/templates/levels/_badge.html` (2) Level badge. Include with `level` (a levels.ladder.Level) and `locked` (true when the level is not reached yet: a lock in the level's colour on an outline). The fruit has its name in text and in the label, never the emoji alone. Pages load levels/levels.css.
 - `apps/levels/templates/levels/card.html` (39) The member card: name, level badge, Active or not, a random card number and a QR code, link and code a business can check for the next few minutes.
-- `apps/levels/templates/levels/ladder.html` (42) The path: all 30 fruit levels (unlocked in colour, locked with a lock in the level's colour); a member also sees their level (a Better Volunteer with no fruit until the first level's hours) and the way to the next, a visitor a prompt to join.
+- `apps/levels/templates/levels/ladder.html` (43) The path: all 30 fruit levels (unlocked in colour, locked with a lock in the level's colour); a member also sees their level (a Better Volunteer with no fruit until the first level's hours) and the way to the next, a visitor a prompt to join or log in.
 - `apps/levels/templates/levels/verify.html` (39) The business verify page: a valid card shows only Active or Not active, the level and when the check ends, never a name or hours; an expired or invalid one shows nothing about the person. Without a token it asks for the code.
 - `apps/levels/templatetags/__init__.py` (0)
 - `apps/levels/tests/__init__.py` (0)
@@ -367,25 +369,25 @@ Open only the files a task needs.
 - `apps/profiles/models.py` (32) A member's profile settings: a random public handle and who may see the page (private until the member chooses otherwise). The numbers on the page are computed from verified hours, never stored.
 - `apps/profiles/services.py` (154) Profile rules: who may see a profile (the owner always; everyone else only while the owner has made it public), the numbers on the page worked out from verified hours, and the badges they earn.
 - `apps/profiles/static/profiles/profile.css` (285) Contributions profile: the header card (avatar, name, badge, thermometer), stat tiles, badges, the visibility choice and the share card; one column on phones (logical properties only).
-- `apps/profiles/static/profiles/thermo.css` (85) Thermometer: the compact bar's caption and the vertical tube drawn from SVG attributes computed in Python; fills use the colour of the fruit being climbed towards (logical properties only).
+- `apps/profiles/static/profiles/thermo.css` (35) Thermometer: the compact bar's caption and the profile's wide bar with its caption above; fills use the colour of the fruit being climbed towards and the bar itself is the shared .thermo progress (logical properties only, so it fills from the right in Hebrew and Arabic).
 - `apps/profiles/templates/profiles/_badges.html` (11) Badges earned, each at its highest tier. Owners with none see the nearest goal; others see nothing until a badge is earned. The goal sentence is written for the measure that exists today (weeks in a row); add one per measure as others are built.
-- `apps/profiles/templates/profiles/_header.html` (13) Profile header: round avatar with initials, the name (or "A Better Volunteer" when none is set), the fruit badge, the level's name, and the vertical thermometer to the next fruit.
-- `apps/profiles/templates/profiles/_join.html` (7) The one next step for someone reading another member's public profile: a visitor is asked to join, a member to find a volunteer day.
+- `apps/profiles/templates/profiles/_header.html` (13) Profile header: round avatar with initials, the name (or "A Better Volunteer" when none is set), the fruit badge, the level's name, and the wide thermometer to the next fruit.
+- `apps/profiles/templates/profiles/_join.html` (8) The one next step for someone reading another member's public profile: a visitor is asked to join or, if already a member, to log in, a member to find a volunteer day.
 - `apps/profiles/templates/profiles/_share.html` (18) The share card: what a shared link says about the member (name, level, compact thermometer, verified hours), and the link to copy. A private profile has no link to share, so it names the next step.
 - `apps/profiles/templates/profiles/_thermo_bar.html` (5) The compact thermometer bar: a native progress element in the colour of the fruit being climbed towards, and "N h to <next fruit>". Use it through `{% thermo_bar standing %}` (profiles tags); the page loads levels/levels.css and profiles/thermo.css.
-- `apps/profiles/templates/profiles/_thermo_tube.html` (20) The vertical thermometer: a tube on a bulb drawn with SVG attributes worked out in profiles/thermometer.py (the strict CSP allows no inline styles), with "N h to <next fruit>" beside it. Use it through `{% thermo_tube standing %}`; the page loads levels/levels.css and profiles/thermo.css.
+- `apps/profiles/templates/profiles/_thermo_wide.html` (10) The wide thermometer (the profile): "N h to <next fruit>" and the next level above a full-width native progress element in the colour of the fruit being climbed towards, so it takes one short row instead of a tall tube. Use it through `{% thermo_wide standing %}`; the page loads levels/levels.css and profiles/thermo.css.
 - `apps/profiles/templates/profiles/_tiles.html` (15) Stat tiles built only from records that exist today: verified hours, days volunteered, nonprofits and causes. Reviews, endorsements, people invited and benefits donated get tiles when their slices exist.
 - `apps/profiles/templates/profiles/_visibility.html` (14) Who sees the profile: only the owner (the default) or anyone with the link; says exactly what a public page shows and what it never shows. A plain POST form, so it works without JavaScript.
-- `apps/profiles/templates/profiles/profile.html` (30) The contributions profile: name, fruit badge, level and the vertical thermometer, stat tiles from verified hours, badges, and (on the owner's own page) who may see it and the share card. A public page also carries Open Graph tags so a shared link previews; every profile page is noindex.
+- `apps/profiles/templates/profiles/profile.html` (30) The contributions profile: name, fruit badge, level and the wide thermometer, stat tiles from verified hours, badges, and (on the owner's own page) who may see it and the share card. A public page also carries Open Graph tags so a shared link previews; every profile page is noindex.
 - `apps/profiles/templatetags/__init__.py` (0)
-- `apps/profiles/templatetags/profiles.py` (19) Template tags for the thermometer, so any page with a member's standing can draw it: the compact bar (home, the share card) and the vertical tube (the profile).
+- `apps/profiles/templatetags/profiles.py` (19) Template tags for the thermometer, so any page with a member's standing can draw it: the compact bar (home, the share card) and the wide bar with its caption (the profile).
 - `apps/profiles/tests/__init__.py` (0)
 - `apps/profiles/tests/conftest.py` (32) Shared fixtures for profile tests: synthetic people at example.com (Vera volunteers, Walt and Rita are other members) and verified hours written straight to the table (hours rules are tested in apps/hours).
 - `apps/profiles/tests/test_badges.py` (76) Badges: data/badges.json is the founder's draft (DRAFT first, tiers rising, every name listed for translation), and a tier is earned from the best a member has reached.
-- `apps/profiles/tests/test_pages.py` (259) Profile pages: private by default; the owner's own page; a public page for anyone with the link (with Open Graph tags that name no email or place); 404 for everyone else; and a visibility choice only the owner can make.
+- `apps/profiles/tests/test_pages.py` (260) Profile pages: private by default; the owner's own page; a public page for anyone with the link (with Open Graph tags that name no email or place); 404 for everyone else; and a visibility choice only the owner can make.
 - `apps/profiles/tests/test_services.py` (174) Profile rules: private until the member chooses, who may view (anonymous, another member, the owner, staff, a closed account), the numbers from verified hours only, and the export.
-- `apps/profiles/tests/test_thermometer.py` (73) The thermometer: whole hours to the next fruit (rounded up), the percentage, the tube's geometry inside its box, and markup that carries no inline style.
-- `apps/profiles/thermometer.py` (82) The thermometer: how far a member is from the next fruit, as numbers and as SVG geometry worked out here (the strict CSP allows no inline styles, so the vertical tube is drawn with SVG attributes and the compact bar with a <progress> element).
+- `apps/profiles/tests/test_thermometer.py` (64) The thermometer: whole hours to the next fruit (rounded up), the percentage, and markup for the compact and wide bars that is accessible, never leans on colour alone and carries no inline style.
+- `apps/profiles/thermometer.py` (38) The thermometer: how far a member is from the next fruit, as whole hours and a percentage (the strict CSP allows no inline styles, so both the compact bar and the profile's wide bar are native <progress> elements).
 - `apps/profiles/urls.py` (12) URLs for the contributions profile, mounted under each language prefix (paths and names: docs/SITEMAP.md).
 - `apps/profiles/views.py` (76) Profile pages: the signed-in person's own profile with its visibility choice, the profile as others see it (404 unless the owner made it public), and the POST that changes who sees it.
 
@@ -472,7 +474,7 @@ Open only the files a task needs.
 - `config/settings/dev.py` (28) Local development settings: debug on, SQLite, local hosts, private folder for claim documents, and the local-only crowd hero.
 - `config/settings/prod.py` (62) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
 - `config/settings/test.py` (16) Test settings: development settings plus fast password hashing, the test client host and a throw-away folder for claim documents.
-- `config/urls.py` (34) Root URL map: the health check and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
+- `config/urls.py` (37) Root URL map: the health check, the web app manifest and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
 
 ## data
@@ -504,6 +506,7 @@ Open only the files a task needs.
 - `scripts/i18n.py` (207) Translation catalogues per feature: extract English strings, list untranslated ones, apply translations, compile.
 - `scripts/load-registry.sh` (52) Loads (or refreshes) a country's official nonprofit register into the live database as a one-off Cloud Run job from the live image, then deletes the job. It needs no new secret: the job reuses the two the website already has.
 - `scripts/make-staff-login.sh` (61) Creates (or resets) the staff login for the admin on the live site, with a random password that only you see: it is put on your clipboard, never printed, and the temporary copy in Secret Manager is deleted.
+- `scripts/make_icons.py` (36) Home-screen icon maker: cuts the 180, 192 and 512 px icons (opaque white, no transparency) from the interim logo; run `uv run --with pillow python scripts/make_icons.py` (Pillow is not a project dependency).
 - `scripts/map.py` (99) Generate docs/MAP.md: one line per project file (path, lines, purpose) so sessions open only what they need.
 - `scripts/shot.py` (261) Screenshots with headless Chrome over CDP (stdlib only): real layout at phone and desktop widths, saved as PNG files.
 - `scripts/smoke.py` (125) Smoke test for a running site: health check, home pages, translations, static files and security headers.

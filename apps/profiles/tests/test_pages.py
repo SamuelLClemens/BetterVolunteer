@@ -40,7 +40,8 @@ def test_the_header_shows_the_level_the_thermometer_and_the_tiles(client, climbe
     client.force_login(climber)
     html = client.get(ME).content.decode()
     assert "Cranberry level Better Volunteer" in html and "Level 5, Cranberry" in html
-    assert "h to " in html and 'viewBox="0 0 48 200"' in html
+    assert "h to " in html and 'class="thermo-wide level-6"' in html
+    assert '<progress class="thermo"' in html
     for label in ("Verified hours", "Days volunteered", "Nonprofits", "Causes"):
         assert label in html
     assert '<span class="stat-figure">72</span>' in html
