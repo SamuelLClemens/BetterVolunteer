@@ -26,7 +26,7 @@ def _day_or_404(request, pk):
     return event
 
 
-def _map_csp():
+def map_csp():
     """The site's policy, widened for this one page: the tile host may be fetched from (style, tiles, fonts, icons)."""
     csp = dict(settings.SECURE_CSP)
     for directive in ("connect-src", "img-src"):
@@ -35,7 +35,7 @@ def _map_csp():
 
 
 @require_safe
-@csp_override(_map_csp())
+@csp_override(map_csp())
 def opportunities(request):
     """Open volunteer days, soonest first, filtered by the query string; the map shows the same days."""
     context = {"search": search.run(request.GET), "map_style_url": settings.MAP_STYLE_URL}

@@ -346,3 +346,14 @@ free allowance. Each step is taken only when its trigger is measured.
     any partner's API terms (Idealist, Points of Light) before an import; paid job listings wait for item 4.
 27. Hour edits and corrections (H3; extends item 5, C6): a corrected verified entry stays in history marked
     "Corrected", with its trail; the team sees the old and new values. Confirm retention and who may see the versions.
+28. Business pledge, Perks near me and Scan (G3, `apps/rewards`, `apps/rewards/data/perks.json`; Omer Hanegbi or Omri Siri
+    decide): (a) the pledge terms a business accepts (5% to every Active member, no fee, ended at any time, "the discount is
+    your own price reduction; Better Volunteer takes no part in the sale") are my wording: confirm them, whether accepting
+    by a tick binds the business, and what the business may say about the discount (item 11). (b) Scan records, per
+    redemption, the member (never shown to the business), the time, the discount and an optional purchase total the cashier
+    types; the business sees time, discount and total, never who. Confirm what may be kept, for how long, that a member's
+    account deletion leaves the row without a person, and that a business's yearly total is not a value per hour (item 14,
+    rule 3). (c) A shop's address and pin are public on Perks near me once approved and the pledge is live. (d) One card
+    link records once; a team member cannot record their own card; the cashier decides nothing about eligibility beyond
+    Active (item 17): confirm that this is enough against staff abuse. (e) "Closest to me" runs in the browser: the member's
+    position is never sent (item 5).

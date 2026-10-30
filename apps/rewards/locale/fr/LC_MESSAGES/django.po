@@ -106,10 +106,6 @@ msgid "Rewards by level"
 msgstr ""
 
 #: apps/rewards/templates/rewards/mine.html
-msgid "These are the planned benefits for each level. No business has joined yet, so nothing can be redeemed today."
-msgstr ""
-
-#: apps/rewards/templates/rewards/mine.html
 msgid "Show rewards"
 msgstr ""
 
@@ -131,14 +127,6 @@ msgstr ""
 
 #: apps/rewards/templates/rewards/mine.html
 msgid "There is nothing left to unlock. Show your member card at a participating business."
-msgstr ""
-
-#: apps/rewards/templates/rewards/mine.html
-msgid "Participating businesses will appear here"
-msgstr ""
-
-#: apps/rewards/templates/rewards/mine.html
-msgid "When businesses join, their offers for your level will be listed here. Until then, the benefits above are the plan for each level."
 msgstr ""
 
 #: apps/rewards/templates/rewards/mine.html
@@ -191,4 +179,500 @@ msgstr ""
 
 #: apps/rewards/templates/rewards/mine.html
 msgid "Every Active member gets it at every participating business, whatever their level. You become Active with %(hours)s verified hours in the last %(days)s days: %(time)s more to go."
+msgstr ""
+
+#: apps/rewards/forms.py
+msgid "What does your business sell?"
+msgstr ""
+
+#: apps/rewards/forms.py
+msgid "Shop address"
+msgstr ""
+
+#: apps/rewards/forms.py
+msgid "As a customer would read it: street, number and city."
+msgstr ""
+
+#: apps/rewards/forms.py
+msgid "Shop pin (latitude, longitude)"
+msgstr ""
+
+#: apps/rewards/forms.py
+msgid "In a maps app, press and hold your shop, then copy the two numbers. Or stand in the shop and tap Use my location."
+msgstr ""
+
+#: apps/rewards/forms.py
+msgid "I accept the 5% pledge terms above."
+msgstr ""
+
+#: apps/rewards/forms.py
+msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
+msgstr ""
+
+#: apps/rewards/forms.py
+msgid "Tick the box to take the pledge."
+msgstr ""
+
+#: apps/rewards/pledges.py
+msgid "Only an owner or admin of a business can take the pledge."
+msgstr ""
+
+#: apps/rewards/pledges.py
+msgid "Pick what your business sells."
+msgstr ""
+
+#: apps/rewards/pledges.py
+msgid "Only an owner or admin of a business can end the pledge."
+msgstr ""
+
+#: apps/rewards/pledges.py
+msgid "There is no pledge to end."
+msgstr ""
+
+#: apps/rewards/scan.py
+msgid "This member is not Active at the moment, so the base member discount does not apply. Nothing was recorded."
+msgstr ""
+
+#: apps/rewards/scan.py
+msgid "You cannot record your own card."
+msgstr ""
+
+#: apps/rewards/scan.py
+msgid "This card link has expired. Ask the member to open their card again and share the new link."
+msgstr ""
+
+#: apps/rewards/scan.py
+msgid "This code was not recognised. Check that the whole link or code was copied, or ask the member to open their card again."
+msgstr ""
+
+#: apps/rewards/scan.py
+msgid "Type the purchase total as a number, like 24.50."
+msgstr ""
+
+#: apps/rewards/scan.py
+msgid "That total looks too large. Check it and type it again."
+msgstr ""
+
+#: apps/rewards/scan.py
+msgid "Only people on the business's team can scan cards."
+msgstr ""
+
+#: apps/rewards/scan.py
+msgid "Scan works once the business is approved and has taken the pledge."
+msgstr ""
+
+#: apps/rewards/scan.py
+msgid "This card link was already recorded. Ask the member to open their card again."
+msgstr ""
+
+#: apps/rewards/team.py
+msgid "Your pledge has ended. You no longer show on Perks near me."
+msgstr ""
+
+#: apps/rewards/team.py
+msgid "Saved. Active members now get the discount at your business."
+msgstr ""
+
+#: apps/rewards/team.py
+msgid "You have taken the pledge. Thank you."
+msgstr ""
+
+#: apps/rewards/team.py
+msgid "Recorded: %(percent)s%% off."
+msgstr ""
+
+#: apps/rewards/templates/rewards/_perk.html
+msgid "Show on map"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_perk.html
+msgid "%(percent)s off for Active members"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Your pledge"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Scan a member card"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Take the pledge"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Owners and admins take the pledge."
+msgstr ""
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "You give every Active member %(percent)s off."
+msgstr ""
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Give every Active member %(percent)s off. No fee, no app, two minutes."
+msgstr ""
+
+#: apps/rewards/templates/rewards/_scan_links.html
+msgid "Record the discount at %(name)s"
+msgstr ""
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "These are the planned benefits for each level. Today the one thing you can use is the base discount above: show your card at a business on Perks near me."
+msgstr ""
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Perks near me"
+msgstr ""
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Businesses that took the pledge give every Active member the base discount. See them on a map and in a list."
+msgstr ""
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "See Perks near me"
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Take the pledge in two minutes"
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Your business is waiting for approval. The pledge is saved now, and you show on Perks near me once we approve it."
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "You are on the pledge"
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Discount"
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "What you sell"
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "On Perks near me"
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Yes"
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Once we approve your business"
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "The pledge"
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Your cashier scans the member's card with a phone, or types its code, and records the discount. Typing the purchase total is optional."
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "You show on Perks near me, with your address on a map, once we approve your business."
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "The discount is your own price reduction at the till. Better Volunteer takes no part in the sale and no share of it."
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "You may end the pledge at any time. Discounts already recorded stay in your history."
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Change your shop details"
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Tell members where you are"
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Finding your location…"
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Pin set. Check it is your shop, not where you are standing."
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Location is blocked. Allow it in your browser, or paste the numbers instead."
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "We could not find your location. Paste the numbers instead."
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Use my location"
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Save"
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "End the pledge"
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "You leave Perks near me and Scan stops. Discounts already recorded stay in your history, and you can take the pledge again later."
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Owners and admins take the pledge. Ask one of them if you would like your business to join."
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Back to your dashboard"
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Every Active member gets %(percent)s off at your business, every time they pay."
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Active means %(hours)s verified volunteer hours in the last %(days)s days. You see a member's level and whether they are Active, never a name."
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Businesses that give every Active volunteer a discount. Look around, then show your member card at the till."
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Open my member card"
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Join as a volunteer"
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Find perks"
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "What they sell"
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Anything"
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "City or street"
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Search"
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Clear all filters"
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Closest first. Your location stays in this browser; we never receive it."
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Location is blocked. Allow it in your browser to sort by distance."
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "We could not find your location, so the businesses stay in name order."
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "{distance} from you"
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Showing businesses within {distance} of you."
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "No businesses within {distance} of you. Try a wider distance."
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Closest to me"
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Distance"
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Any distance"
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Map of these businesses"
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Use two fingers to move the map"
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Use Ctrl + scroll to zoom the map"
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Use ⌘ + scroll to zoom the map"
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "No businesses match these filters"
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Clear a filter or two to see more."
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "No business has taken the pledge yet"
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Local businesses are joining the pilot. When one does, it appears here, with its address on a map."
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Own a business? Take the pledge in two minutes"
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Businesses that give every Active member %(percent)s off. Open your member card at the till and they do the rest."
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "%(count)s business gives the discount{% plural %}%(count)s businesses give the discount"
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Showing the first %(shown)s. Narrow your search to see the rest."
+msgstr ""
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Scan opens when you have taken the pledge"
+msgstr ""
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Your business is waiting for approval. Scan opens as soon as we approve it and you have taken the pledge."
+msgstr ""
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Take the pledge, then scan a member's card to give the discount."
+msgstr ""
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Go to your pledge"
+msgstr ""
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Valid card"
+msgstr ""
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Active"
+msgstr ""
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Purchase total before the discount (optional)"
+msgstr ""
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Leave it empty if you would rather not say. We never show it to the member or to anyone else."
+msgstr ""
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Record the discount"
+msgstr ""
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Not active"
+msgstr ""
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Expired card"
+msgstr ""
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Your own card"
+msgstr ""
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Not a valid card"
+msgstr ""
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Card code or link"
+msgstr ""
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Or open the member's QR code with your phone's camera while you are signed in here, and tap Record."
+msgstr ""
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Check the card"
+msgstr ""
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Recorded lately"
+msgstr ""
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Nothing recorded yet. Ask a member to open their card, then check it here."
+msgstr ""
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Give this member %(percent)s off, then record it."
+msgstr ""
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "%(ago)s ago"
+msgstr ""
+
+#: apps/rewards/data/perks.json
+msgid "Food and drink"
+msgstr ""
+
+#: apps/rewards/data/perks.json
+msgid "Groceries"
+msgstr ""
+
+#: apps/rewards/data/perks.json
+msgid "Clothing and shoes"
+msgstr ""
+
+#: apps/rewards/data/perks.json
+msgid "School and children's supplies"
+msgstr ""
+
+#: apps/rewards/data/perks.json
+msgid "Health and beauty"
+msgstr ""
+
+#: apps/rewards/data/perks.json
+msgid "Services and repairs"
+msgstr ""
+
+#: apps/rewards/data/perks.json
+msgid "Culture and entertainment"
+msgstr ""
+
+#: apps/rewards/data/perks.json
+msgid "Something else"
+msgstr ""
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Give every Active member %(percent)s off at %(name)s. No fee, no app and no contract."
 msgstr ""

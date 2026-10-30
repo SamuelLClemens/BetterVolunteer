@@ -75,7 +75,10 @@ def verify(request, token):
     """Valid or expired, and for a valid card only the level and Active or not: never a name, an email address or hours."""
     result = services.check(token)
     response = render(
-        request, "levels/verify.html", {"check": result}, status=STATUS_CODES[result.status]
+        request,
+        "levels/verify.html",
+        {"check": result, "token": token},
+        status=STATUS_CODES[result.status],
     )
     response["X-Robots-Tag"] = "noindex, nofollow"
     return response

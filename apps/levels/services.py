@@ -1,7 +1,7 @@
 """Level rules: the level and progress come from verified hours (read only), a member is Active with 8 verified hours inside the last 365 days, the card gets a random number, and a short-lived signed token lets a business check it."""
 
 import secrets
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 
 from django.core import signing
@@ -163,6 +163,9 @@ class Check:
     level: Level | None = None
     expires_at: datetime | None = None
     membership: Membership | None = None
+    # Who holds the card and when the link was made: for a business's Scan (G3, apps/rewards) only; no page shows them.
+    user_id: int | None = field(default=None, repr=False, compare=False)
+    issued: int | None = field(default=None, repr=False, compare=False)
 
     @property
     def valid(self):
@@ -198,7 +201,14 @@ def check(token, now=None):
     if card is None:
         return Check("invalid")
     current, member = read(card.user, timezone.localdate(now))
-    return Check("valid", level=current.level, expires_at=expires_at, membership=member)
+    return Check(
+        "valid",
+        level=current.level,
+        expires_at=expires_at,
+        membership=member,
+        user_id=card.user_id,
+        issued=int(issued_at.timestamp()),
+    )
 
 
 # --- Accounts ---------------------------------------------------------------------------------------

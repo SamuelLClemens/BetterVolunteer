@@ -67,7 +67,9 @@ does not exist yet.
 | `/o/<org>/manage/volunteers/<user>/endorse/` | `ratings:endorse` | endorse a volunteer: skills and a recommendation (owners, admins, coordinators); the volunteer decides whether it shows | C8 |
 | `/o/<org>/manage/volunteers/reviews/` | `ratings:feedback` | reviews of the nonprofit with one public reply each (owners, admins), and the private coordinator ratings (owners and admins read all, a coordinator only their own, staff none) | C8 |
 | `/o/<org>/manage/volunteers/reviews/<id>/reply/` | `ratings:reply` | answer a review once, in public (POST only) | C8 |
-| `/o/<org>/manage/offers/`, `…/scan/` | `rewards:offers`, `rewards:scan` | rewards on offer; scan a member card | D2 |
+| `/perks/` | `rewards:perks` | Perks near me: the approved businesses that took the pledge, as a list and a map, open to everyone (`?category=&place=`; Closest to me runs in the browser and the position is never sent) | G3 |
+| `/o/<org>/manage/offers/` | `rewards:offers` | the business's pledge: the 5% terms, take, change or end it (owners and admins; the rest of the team reads); a nonprofit gets a 404; offers beyond the base pledge arrive with G4 | G3 |
+| `/o/<org>/manage/scan/` | `rewards:scan` | scan a member card: paste or open its code (`?code=`), see Active or not, record the discount with an optional purchase total (any team member of an approved, pledged business; an inactive, expired, own or already-recorded card is refused); lists what was recorded, never who | G3 |
 | `/o/<org>/manage/team/`, `…/page/` | `orgs:team`, `orgs:edit` | people and roles; edit the public page | C2 |
 | `/o/<org>/manage/proof/` | `orgs:proof` | show who you are: a church or public agency (school, library, park) that is in no register adds up to 3 documents (PDF, JPG or PNG, 5 MB each) for the reviewer while its registration waits; owners and admins add, the rest read; 404 where private file storage is not set up | G1c |
 | `/o/<org>/manage/proof/<id>/delete/` | `orgs:proof_delete` | take a document back (POST only, owners and admins, while the registration waits) | G1c |
@@ -83,9 +85,9 @@ the rotating check-in code, C7; Django redirects it to the visitor's language pr
 level, Active or Not active, valid or expired, never a name; `/v/` is `card_check`, where a code or link is pasted; C9; C11 adds `credentials:verify` for service records), `/health` (A1).
 
 ## Navigation (`apps/core/nav.py`)
-- Visitor: Home · Explore · Calendar · Log in. Wide screens add For nonprofits, For businesses
+- Visitor: Home · Explore · Calendar · Log in. Wide screens add Perks, For nonprofits, For businesses
   and a Join button.
-- Member: Home · Explore · Calendar · Rewards · Profile. The account menu (header, C1) holds Settings
+- Member: Home · Explore · Calendar · Rewards · Profile. The account menu (header, C1) holds Perks near me, Settings
   and Log out now; Hours, Reviews, People and the organisations the person runs appear as their pages exist.
 - Nonprofit: Dashboard · Events · Verify · Volunteers · Profile.
 - Business: Dashboard · Offers · Scan · Team · Profile.

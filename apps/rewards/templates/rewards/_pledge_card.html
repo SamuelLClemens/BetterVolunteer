@@ -1,0 +1,13 @@
+{# The pledge on a business's dashboard: one card, one action. Take the pledge (owners and admins), or Scan once it is taken and the business is approved. #}
+{% load i18n %}
+<section class="home-centre card home-card pledge-card" aria-labelledby="pledge-title">
+  <h2 id="pledge-title">{% translate "Your pledge" %}</h2>
+  {% if live %}
+  <p>{% blocktranslate trimmed with percent=discount %}You give every Active member {{ percent }} off.{% endblocktranslate %}</p>
+  <div class="actions">{% if org.status == "approved" %}<a class="btn btn-primary" href="{% url 'rewards:scan' org=org.slug %}">{% translate "Scan a member card" %}</a>{% endif %}<a class="btn btn-ghost" href="{% url 'rewards:offers' org=org.slug %}">{% translate "Your pledge" %}</a></div>
+  {% else %}
+  <p>{% blocktranslate trimmed with percent=discount %}Give every Active member {{ percent }} off. No fee, no app, two minutes.{% endblocktranslate %}</p>
+  {% if can_act %}<div class="actions"><a class="btn btn-primary" href="{% url 'rewards:offers' org=org.slug %}">{% translate "Take the pledge" %}</a></div>
+  {% else %}<p class="help">{% translate "Owners and admins take the pledge." %}</p>{% endif %}
+  {% endif %}
+</section>

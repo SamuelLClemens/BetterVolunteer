@@ -1,0 +1,66 @@
+{# Perks near me: the businesses that took the pledge, as a list and a map, open without an account and without JavaScript. Filters are a plain GET form; Closest to me and the map are the events page's scripts reading the same cards. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Perks near me" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Businesses that give every Active volunteer a discount. Look around, then show your member card at the till." %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}">
+<link rel="stylesheet" href="{% static 'events/nearby.css' %}">
+<link rel="stylesheet" href="{% static 'rewards/perks.css' %}">{% if found.pledges %}
+<link rel="stylesheet" href="{% static 'events/vendor/maplibre/maplibre-gl.css' %}">{% endif %}{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <h1 id="page-title">{% translate "Perks near me" %}</h1>
+  <p class="lead">{% blocktranslate trimmed with percent=discount %}Businesses that give every Active member {{ percent }} off. Open your member card at the till and they do the rest.{% endblocktranslate %}</p>
+  <div class="actions">{% if user.is_authenticated %}<a class="btn btn-primary" href="{% url 'levels:card' %}">{% translate "Open my member card" %}</a>{% else %}<a class="btn btn-primary" href="{% url 'accounts:join' %}">{% translate "Join as a volunteer" %}</a>{% endif %}</div>
+</section>
+
+<section class="section nearby" aria-labelledby="results-title">
+  {% if found.known %}
+  <form class="filters" method="get" action="{% url 'rewards:perks' %}" role="search" aria-label="{% translate 'Find perks' %}">
+    <div class="filters-grid">
+      <div class="field"><label for="perk-category">{% translate "What they sell" %}</label>
+        <select id="perk-category" name="category"><option value="">{% translate "Anything" %}</option>{% for slug, name in categories %}<option value="{{ slug }}"{% if slug == category %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></div>
+      <div class="field"><label for="perk-place">{% translate "City or street" %}</label>
+        <input id="perk-place" name="place" type="text" value="{{ place }}" maxlength="80" autocomplete="off"></div>
+      <button class="btn btn-primary" type="submit">{% translate "Search" %}</button>
+    </div>
+    {% if found.active %}<p class="filters-clear"><a href="{% url 'rewards:perks' %}">{% translate "Clear all filters" %}</a></p>{% endif %}
+  </form>
+  <div class="nearby-tools" data-nearby hidden data-locating="{% translate 'Finding your location…' %}" data-found="{% translate 'Closest first. Your location stays in this browser; we never receive it.' %}" data-denied="{% translate 'Location is blocked. Allow it in your browser to sort by distance.' %}" data-failed="{% translate 'We could not find your location, so the businesses stay in name order.' %}" data-away="{% translate '{distance} from you' %}" data-within="{% translate 'Showing businesses within {distance} of you.' %}" data-none="{% translate 'No businesses within {distance} of you. Try a wider distance.' %}">
+    <button class="btn btn-outline" type="button" data-nearby-button>{% translate "Closest to me" %}</button>
+    <div class="field nearby-radius" data-radius-field hidden>
+      <label for="nearby-radius">{% translate "Distance" %}</label>
+      <select id="nearby-radius" data-radius><option value="">{% translate "Any distance" %}</option></select>
+    </div>
+    <p class="help" data-nearby-note role="status"></p>
+  </div>
+  <div class="nearby-layout">
+    {% if found.pledges %}<div class="nearby-map" data-map hidden role="region" aria-label="{% translate 'Map of these businesses' %}" data-style="{{ map_style_url }}" data-worker="{% static 'events/vendor/maplibre/maplibre-gl-csp-worker.js' %}" data-help-touch="{% translate 'Use two fingers to move the map' %}" data-help-ctrl="{% translate 'Use Ctrl + scroll to zoom the map' %}" data-help-cmd="{% translate 'Use ⌘ + scroll to zoom the map' %}"></div>{% endif %}
+    <div class="nearby-list">
+      {% if found.pledges %}
+      <h2 id="results-title" class="nearby-count" data-count>{% blocktranslate trimmed count count=found.total %}{{ count }} business gives the discount{% plural %}{{ count }} businesses give the discount{% endblocktranslate %}</h2>
+      {% if found.capped %}<p class="help">{% blocktranslate trimmed with shown=found.pledges|length %}Showing the first {{ shown }}. Narrow your search to see the rest.{% endblocktranslate %}</p>{% endif %}
+      <ul class="days" data-days>{% for pledge in found.pledges %}{% include "rewards/_perk.html" %}{% endfor %}</ul>
+      {% else %}
+      <div class="empty" role="status">
+        {% include "core/_icon.html" with name="store" %}
+        <h2 id="results-title">{% translate "No businesses match these filters" %}</h2>
+        <p>{% translate "Clear a filter or two to see more." %}</p>
+        <a href="{% url 'rewards:perks' %}">{% translate "Clear all filters" %}</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  {% else %}
+  <div class="empty" role="status">
+    {% include "core/_icon.html" with name="store" %}
+    <h2 id="results-title">{% translate "No business has taken the pledge yet" %}</h2>
+    <p>{% translate "Local businesses are joining the pilot. When one does, it appears here, with its address on a map." %}</p>
+    <a href="{% url 'pages:businesses' %}">{% translate "Own a business? Take the pledge in two minutes" %}</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}{% if found.pledges %}<script src="{% static 'events/vendor/maplibre/maplibre-gl-csp.js' %}" defer></script>
+<script src="{% static 'events/map.js' %}" defer></script>
+<script src="{% static 'events/nearby.js' %}" defer></script>{% endif %}{% endblock %}
