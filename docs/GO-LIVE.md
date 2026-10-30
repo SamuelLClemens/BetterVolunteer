@@ -212,6 +212,7 @@ Organisations wait for approval in the admin (`/en/admin/`, Organizations). In t
 | Certificate not issued after 24 hours | A record is still proxied (orange), a record is missing, or ownership (5.1) is not verified. `dig +short A bettervolunteer.org` must print Google addresses. |
 | Sign-in code never arrives | Expected until phase 7 is complete. |
 | First page load is slow | Cold start plus the database waking up. Expected on the free plan; measure before judging. |
+| A deploy stops at "Find the release that is serving now" or "Back up the database before migrating" | Nothing was migrated and the site still serves the previous release: that stop is the safeguard working. Open the step's log (it holds no secrets) and give its last lines to Claude; `docs/OPS.md`, Backups, explains the order. Do not unset `BACKUP_BUCKET` to get past it. |
 
 ## Rollback
 - Name: delete the A and AAAA records in Cloudflare, or set the Namecheap nameservers back to **Namecheap BasicDNS**.
