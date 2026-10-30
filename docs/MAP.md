@@ -135,6 +135,7 @@ Open only the files a task needs.
 - `apps/core/tests/future_urls.py` (35) Navigation test URL map: today's pages plus stand-ins for pages that later slices build (docs/SITEMAP.md).
 - `apps/core/tests/test_homescreen.py` (75) Home-screen tests: a saved shortcut is named and drawn the same whichever page was open, and the strict policy still holds.
 - `apps/core/tests/test_login_beside_join.py` (70) Log in beside Join: wherever a visitor is asked to join or register, the same row of buttons offers Log in (to the page they were on); a signed-in member sees neither.
+- `apps/core/tests/test_migration_guard.py` (91) The migration guard (scripts/check_migrations.py): additions pass; anything that can lose stored data needs a stated reason.
 - `apps/core/tests/test_nav.py` (97) Navigation tests: each context shows only pages that exist, organisation pages carry the organisation, and the bar needs two items.
 - `apps/core/tests/test_shell.py` (51) Shell tests: language prefixes, text direction, language links, health check and security headers.
 - `apps/core/tests/test_styleguide.py` (78) Style guide: staff only (anonymous visitors and members get a 404), not indexed, shows every part in all four modes, paints every swatch from the stylesheet and carries no inline style or script.
@@ -488,7 +489,7 @@ Open only the files a task needs.
 - `docs/GO-LIVE.md` (225) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
 - `docs/HANDOFF.md` (40) Handoff — 2026-10-27
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
-- `docs/OPS.md` (57) Operations: Cloud Run, Neon and deploys (slice A2)
+- `docs/OPS.md` (63) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (133) Better Volunteer — plan
 - `docs/SITEMAP.md` (101) Site map and navigation
 - `docs/SPRINT.md` (121) Build sprint: the prompt for a build session
@@ -497,8 +498,9 @@ Open only the files a task needs.
 
 ## scripts
 - `scripts/budget.py` (158) Performance budgets measured in headless Chrome over CDP: largest contentful paint, layout shift, page JavaScript and font bytes per script, on an emulated mid-range phone over 4G.
-- `scripts/check.py` (280) Project guards: run every check, report every failure, exit non-zero if any check failed.
+- `scripts/check.py` (281) Project guards: run every check, report every failure, exit non-zero if any check failed.
 - `scripts/check_i18n.py` (52) Translation guard used by check.py: every feature has a catalogue per language; untranslated strings fail only with --release.
+- `scripts/check_migrations.py` (46) Migration guard used by check.py: a migration may add to what people entered, never remove or rewrite it without a stated reason.
 - `scripts/dev.sh` (7) Local development server: compile translations, apply migrations, then serve on port 8770.
 - `scripts/gcp-bootstrap.sh` (131) One-time Google Cloud setup for Better Volunteer: project, APIs, registry, service accounts, secrets, GitHub OIDC trust, placeholder service and budget alert.
 - `scripts/i18n.py` (207) Translation catalogues per feature: extract English strings, list untranslated ones, apply translations, compile.

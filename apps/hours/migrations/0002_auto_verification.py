@@ -15,6 +15,7 @@ class Migration(migrations.Migration):
             name='auto_rule',
             field=models.CharField(blank=True, choices=[('geofence', 'Inside the venue radius at check-in and at check-out'), ('qr_geofence', "Scanned the venue's code, and inside the radius at check-in and check-out")], max_length=20),
         ),
+        # data-safe: only the list of allowed choices changed; the column and every stored row stay as they are
         migrations.AlterField(
             model_name='houraudit',
             name='action',
