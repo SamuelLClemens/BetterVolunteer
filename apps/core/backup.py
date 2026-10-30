@@ -38,14 +38,6 @@ class RestoreFailed(Exception):
     """The dump could not be loaded into the scratch database."""
 
 
-def missing_tables():
-    """Models whose table the database does not have yet. The backup before migrating runs the release being deployed against the schema still in production, so a model that release adds has no table, and no rows, until migrate runs."""
-    existing = set(connection.introspection.table_names())
-    return [
-        model._meta.label_lower for model in dumped_models() if model._meta.db_table not in existing
-    ]
-
-
 def write_dump(directory, label="daily", now=None):
     """Dump every table people write to; returns (dump path, manifest path). Postgres reads one snapshot."""
     directory = Path(directory)
@@ -61,7 +53,7 @@ def write_dump(directory, label="daily", now=None):
             connection.cursor().execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ")
         call_command(
             "dumpdata",
-            exclude=[*EXCLUDED, *missing_tables()],
+            exclude=EXCLUDED,
             use_natural_foreign_keys=True,
             output=str(plain),
             verbosity=0,
