@@ -1,4 +1,4 @@
-{# Profile header: round avatar with initials, the name (or "A Better Volunteer" when none is set), the fruit badge, the level's name, and the vertical thermometer to the next fruit. #}
+{# Profile header: round avatar with initials, the name (or "A Better Volunteer" when none is set), the fruit badge, the level's name, and the wide thermometer to the next fruit. #}
 {% load i18n profiles %}<header class="section profile-head"><div class="profile-card level-{{ view.standing.level.number }}">
   <div class="profile-id">
     <span class="profile-avatar" aria-hidden="true">{% if view.initials %}{{ view.initials }}{% else %}{% include "core/_icon.html" with name="user" %}{% endif %}</span>
@@ -8,6 +8,6 @@
       <p class="profile-level">{{ view.standing.level.display_name }}</p>
     </div>
   </div>
-  {% thermo_tube view.standing %}
+  {% thermo_wide view.standing %}
   {% if owner_view and not view.name %}<p class="profile-hint">{% translate "Add your name in Settings so others know who you are." %} <a href="{% url 'accounts:settings' %}">{% translate "Open Settings" %}</a></p>{% endif %}
 </div></header>
