@@ -73,12 +73,26 @@ jobs:
           HOSTS="${URL#https://},${SERVICE}-${PROJECT_NUMBER}.${REGION}.run.app"
           [ -z "${CUSTOM_HOSTS}" ] || HOSTS="${HOSTS},${CUSTOM_HOSTS}"
           echo "HOSTS=${HOSTS}" >> "$GITHUB_ENV"
+      # The backup reads every table the code knows. The new release may add tables or columns that do not exist until migrate runs
+      # (the G3 deploy of 2026-10-30 died here on rewards_pledge), so the copy is taken with the image that is serving now:
+      # the service only moves to a new image after migrate has made the tables that image needs (docs/OPS.md, Backups).
+      - name: Find the release that is serving now
+        if: env.BACKUP_BUCKET != ''
+        run: |
+          LIVE_IMAGE="$(gcloud run services describe "$SERVICE" --region "$REGION" --format='value(spec.template.spec.containers[0].image)')"
+          PREFIX="${REGION}-docker.pkg.dev/${PROJECT_ID}/${REPOSITORY}/${SERVICE}"
+          case "$LIVE_IMAGE" in
+            "${PREFIX}:"*|"${PREFIX}@"*) ;;
+            *) echo "::error::The service runs '${LIVE_IMAGE}', not an image this workflow built, so there is nothing to back up with. Stopping before the database is touched."; exit 1 ;;
+          esac
+          echo "LIVE_IMAGE=${LIVE_IMAGE}" >> "$GITHUB_ENV"
+          echo "Backup before migrating: made by ${LIVE_IMAGE##*:} (serving now); migrating to ${COMMIT}." | tee -a "$GITHUB_STEP_SUMMARY"
       # Before any migration runs, a full copy goes to the private backup bucket and is proven to restore into a scratch database.
       # If this step fails the deploy stops here and the database is untouched. Same direct connection as the migration.
       - name: Back up the database before migrating
         if: env.BACKUP_BUCKET != ''
         run: |
-          gcloud run jobs deploy "$BACKUP_JOB" --region "$REGION" --image "$IMAGE" \
+          gcloud run jobs deploy "$BACKUP_JOB" --region "$REGION" --image "$LIVE_IMAGE" \
             --service-account "bv-runtime@${PROJECT_ID}.iam.gserviceaccount.com" \
             --command python --args manage.py,backup_data,--label,pre-migrate \
             --set-secrets DATABASE_URL=bv-database-url-direct:latest,DJANGO_SECRET_KEY=bv-django-secret-key:latest \
