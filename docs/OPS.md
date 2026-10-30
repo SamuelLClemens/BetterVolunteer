@@ -51,7 +51,14 @@ The script creates the project and links billing, enables the APIs, creates the 
 - Set up once (owner): `bash scripts/backup-setup.sh`, then the two commands it prints (`gh variable set BACKUP_BUCKET`, `gh workflow run deploy`). The deploy creates the `bv-backup` job and takes the first copy.
 - Restore: make an empty Neon database or branch, point `DATABASE_URL` at it, run `python manage.py migrate` and `python manage.py loaddata <file>.json.gz`, then compare row counts with the manifest. Practise without risk: `python manage.py restore_check gs://<bucket>/<label>/<file>` (scratch SQLite, never the live database).
 - Not in a copy: the imported nonprofit registers (`orgs.RegistryEntry`, about 1.25 million public rows nobody entered). With them the first run used more than 1 GiB and was killed (2026-10-30). After a restore, reload them: `PROJECT_ID=<id> bash scripts/load-registry.sh US`, then `IL`. Registry results saved for each organization (`RegistryClaim`) are in the copy.
-- Limits: a dump is read into memory; move to `pg_dump` when a file passes about 200 MB. Uploaded files are not in the database: claim documents live in the claim bucket, which had no versioning and no soft delete on 2026-10-30.
+- Limits: a dump is read into memory; move to `pg_dump` when a file passes about 200 MB. Uploaded files are not in the database: claim documents live in the claim bucket (next section).
+
+## Claim documents bucket (retention settings)
+- `gs://bv-claim-documents-4817`, europe-west1, private (public access prevention, uniform access). Built for legal item 18 in `docs/PLAN.md` (Omer Hanegbi or Omri Siri decide): a proof letter may carry a name and address and is meant to be gone when its claim is decided.
+- Since 2026-10-30 (owner's decision): object versioning on, seven-day soft delete, and the rule that deletes any object 90 days after upload. Before that, versioning was off and soft delete was 0, on purpose, so that a deleted letter was gone at once. The owner chose to turn both on so that a lost or overwritten file can be recovered, knowing this conflicts with item 18.
+- Effect: when the site deletes a file, the old version stays hidden until the 90-day rule reaches it, then seven more days in soft delete. The 90 days count from upload, not from deletion (Google: "the age of an object is unaffected by the object becoming a noncurrent version"). So a letter removed on day 1 can remain for about 97 days. Erasing one sooner means deleting each version and the soft-deleted copy by hand.
+- Not applied, owner's call: a second rule, `{"action":{"type":"Delete"},"condition":{"isLive":false,"daysSinceNoncurrentTime":7}}`, would purge each old version seven days after the site deletes it.
+- Undo: `gcloud storage buckets update gs://bv-claim-documents-4817 --no-versioning --clear-soft-delete`. Versions and soft-deleted copies already kept stay until their own time runs out.
 
 ## Limits and costs (read 2026-10-12)
 | Item | Free allowance | Our use |

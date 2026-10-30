@@ -496,7 +496,7 @@ Open only the files a task needs.
 - `docs/GO-LIVE.md` (225) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
 - `docs/HANDOFF.md` (40) Handoff — 2026-10-27
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
-- `docs/OPS.md` (72) Operations: Cloud Run, Neon and deploys (slice A2)
+- `docs/OPS.md` (79) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (133) Better Volunteer — plan
 - `docs/SITEMAP.md` (101) Site map and navigation
 - `docs/SPRINT.md` (121) Build sprint: the prompt for a build session
