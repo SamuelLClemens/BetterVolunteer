@@ -493,6 +493,7 @@ Open only the files a task needs.
 - `data/rewards.json` (19) What a member gets on the Rewards page (apps/rewards): a flat base discount for every Active member, plus level-weighted access to the benefit pool (founder's rule, docs/VISION.md section 3; it replaces the earlier 5% to 25% tiers). Active means 8 verified hours inside the last 365 days; the discount is the same at every participating business and at every level. Each tier unlocks at a fruit level from data/levels.json and stays unlocked at every higher level. Fields: level (1 to 30); early_hours (how many hours before other members this level may claim from the pool); offer_size (the largest pool offer it reaches: small, medium or large, in words); monthly_claims (the most pool claims a month); optional gift_card with kind (business: from one participating business; shared: funded by several businesses together) and size (small, medium or large). Numbers, kinds and size bands are words only: amounts belong to the business plans (D1) and vouchers (D3), the pool itself arrives with G4 and G5, and nothing about rewards, tax or vouchers is final until Omer Hanegbi or Omri Siri has answered docs/PLAN.md.
 
 ## docs
+- `docs/EXPERT-PLAN-PROMPT.md` (220) Expert council: the prompt for a planning session
 - `docs/GO-LIVE.md` (225) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
 - `docs/HANDOFF.md` (40) Handoff — 2026-10-27
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
