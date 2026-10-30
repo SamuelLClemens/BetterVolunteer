@@ -5,7 +5,9 @@ ask Claude to "start the build session from docs/SPRINT.md". It builds the queue
 session and stops cleanly at a slice boundary. Owner decisions recorded 2026-10-19: build in a
 separate session from the go-live work; merge each slice's pull request into `main` once its
 checks pass (each merge deploys the invitation-only pilot). Queue and scope rewritten on
-2026-10-25 from the founder's vision (`docs/VISION.md`); the previous queue shipped C2 to C9 and C3.
+2026-10-25 from the founder's vision (`docs/VISION.md`); the previous queue shipped C2 to C9 and C3. The
+owner's requests of 2026-10-30 added the H, P, S, ID and AV slices, B6, B7 and E3a, and widened E1 and E4
+(`docs/PLAN.md`, Owner's requests of 2026-10-30); the owner placed them after G3 and C12.
 
 ```text
 ROLE
@@ -45,16 +47,24 @@ QUEUE (in order; the section of docs/VISION.md each slice reads is in brackets)
 Phase 1, pilot-ready value: B2 design system v2 [9] · C10 contributions profile and thermometer
 [7] · C8 reviews, coordinator ratings and endorsements [5] · G1 claimable nonprofit pages [13] ·
 G2 Active membership and the base 5% [3, 13] · G3 business pledge, Perks near me and Scan [3, 13] ·
-C12 people you met and WhatsApp or text invites [6] · E4 notifications, in-app and email.
+C12 people you met and WhatsApp or text invites [6].
+Phase 1b, the owner's requests of 2026-10-30 (rows in docs/PLAN.md): H1 one Log hours page · H2
+start and end times · H3 edit with history · H4 location evidence and consent · H6 register
+coverage · E4 notifications, in-app and email (widened) · P1 printable card · P2 team check-in by
+card and assisted sign-up (was C15) · P3 paper sign-in sheet · B6 three design directions [9]
+(stop: the owner picks one) · B7 design system v3 [9] · E1 media (widened; off until the images
+bucket exists, like G1c) · E3a report and hide · E1b banner and photo · AV1 avatar builder · ID1
+identity through Didit, switched off · S1 current and outdated hours [3] · S2 status reminders [3].
 Phase 2, the benefit engine: G4 offer inventory [4] · G5 allocation engine and ledger [4, 11] ·
 D3 vouchers · G6 donate and the Community Pool [4, 8] · G9 business impact report [4].
-Phase 3, parity and growth: C13 roles and waitlists · C14 waivers · C15 kiosk · C16 hours
+Phase 3, parity and growth: C13 roles and waitlists · C14 waivers · C16 hours
 download · C17 remote and skills-based days · G10 embeddable opportunities · C11 verifiable
 service record · G11 reference-ready record [8] · E3 trust and safety · E2 posts and feed ·
 D5 business teams · G8 B2B sponsorship and marketplace [3] · D6 Wallet pass · E6 impact
 dashboards and Year in volunteering · F1 PWA. Phase 4: T1 translation sweep.
-Skip, and list in the final report as waiting on the owner: B1, B3, B5, E1, E5, T2, F2, F3.
-Slice rows: docs/PLAN.md for A to F and T; docs/VISION.md section 13 for G.
+Skip, and list in the final report as waiting on the owner: B1 (also legal item 20), B3, B5, E5,
+T2, F2, F3, R1 (partner terms and cost); H5 is built by the go-live session.
+Slice rows: docs/PLAN.md for A to F, T and the rows of 2026-10-30; docs/VISION.md section 13 for G.
 
 PER SLICE
 1. Branch `feat/<slice>` from the latest `origin/main`. Read only the slice's row, its VISION
@@ -101,6 +111,10 @@ BENEFIT AND LEGAL GUARDRAILS (VISION section 11; never relax one to ship faster)
   and the expiry, and businesses never see it. Business reports need at least 10 members per cell.
 - Any new legal question: build the most conservative default and add it to docs/PLAN.md,
   Legal review, for Omer Hanegbi or Omri Siri. Do not give legal advice.
+- Never lose: no slice deletes or rewrites hours, notes, history or benefits; "outdated" is
+  computed (S1); each slice row's data-safety note is part of its done criterion.
+- Paid services stay off until the owner approves a budget with a quoted cost (owner, 2026-10-30:
+  "for now everything needs to stay free for us"); ID1 ships with BV_IDENTITY_PROVIDER unset.
 
 BOUNDARIES
 - Do not edit docs/GO-LIVE.md, docs/OPS.md, .github/workflows/, config/settings/prod.py or the
@@ -109,8 +123,9 @@ BOUNDARIES
 - Never read files outside this repository. Never commit or print secrets, tokens or personal
   data; fixtures use synthetic people at example.com. Never create a real passkey on the run.app
   address.
-- Location: check against the geofence at check-in and check-out, then discard the raw
-  coordinates. No background tracking.
+- Location: check against the geofence at check-in, every 10 minutes while checked in with the
+  day's page open (H4), and at check-out, then discard the raw coordinates. No background
+  tracking and no native app.
 - No subagent fan-out and no workflows. Read narrowly (grep, then line ranges).
 - Leave AI attribution lines (Co-Authored-By and similar) out of commits and pull requests.
 
