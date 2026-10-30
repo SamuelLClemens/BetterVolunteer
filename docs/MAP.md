@@ -14,7 +14,8 @@ Open only the files a task needs.
 - `.claude/launch.json` (11)
 
 ## .github
-- `.github/workflows/deploy.yml` (105) Deploy to Cloud Run after the guards pass on main: build, push, migrate Neon, update the service, smoke test the live URL.
+- `.github/workflows/backup.yml` (31) Nightly copy of the database to the private backup bucket, proven to restore into a scratch database (docs/OPS.md, Backups). Also runnable by hand.
+- `.github/workflows/deploy.yml` (123) Deploy to Cloud Run after the guards pass on main: build, push, migrate Neon, update the service, smoke test the live URL.
 - `.github/workflows/guards.yml` (93) Guards: project checks, lint, tests on SQLite and PostgreSQL, deploy checklist, dependency audit and secret scan.
 
 ## apps
@@ -110,11 +111,16 @@ Open only the files a task needs.
 - `apps/checkin/views.py` (90) Volunteer check-in pages: check in and out of a day (POST only), and the page behind the venue's rotating code.
 
 ## apps/core
-- `apps/core/README.md` (19) core: app shell, navigation per context, languages, health check and security headers
+- `apps/core/README.md` (20) core: app shell, navigation per context, languages, health check and security headers
 - `apps/core/__init__.py` (0)
 - `apps/core/apps.py` (7) App registration for core: the shell, navigation, languages, health check and security headers.
+- `apps/core/backup.py` (167) Backups of everything people entered: a compressed JSON dump with a row-count manifest, a restore drill, and delivery to a private bucket.
 - `apps/core/colour.py` (179) Colour maths for the design tokens: OKLCH and hex to sRGB, WCAG contrast, and the resolved colours of each theme in static/css/tokens.css.
 - `apps/core/context.py` (50) Template context for the shell: navigation for this person's context and this page's address in every language.
+- `apps/core/management/__init__.py` (0)
+- `apps/core/management/commands/__init__.py` (0)
+- `apps/core/management/commands/backup_data.py` (46) manage.py backup_data: dump everything people entered, prove it restores, then copy it to a folder or a private bucket.
+- `apps/core/management/commands/restore_check.py` (28) manage.py restore_check FILE: the restore drill on any dump, a local file or a gs: object, in an empty scratch database.
 - `apps/core/middleware.py` (13) Security header Django does not set itself: Permissions-Policy (location for this site only; no camera or microphone).
 - `apps/core/nav.py` (101) Navigation for each context (visitor, member, nonprofit, business) as set out in docs/SITEMAP.md; an item appears once its page exists.
 - `apps/core/static/core/menu.css` (178) Menus and notices: popover menu (language), account menu (details, so Log out works everywhere) and one-time notices above the page.
@@ -133,6 +139,7 @@ Open only the files a task needs.
 - `apps/core/templates/core/styleguide.html` (64) Style guide (staff only): colours with measured contrast, type for every script, icons, and every shared part in light, dark, left-to-right and right-to-left.
 - `apps/core/tests/bare_urls.py` (10) Navigation test URL map with only the landing and audience pages, for checking that the phone bar needs two items.
 - `apps/core/tests/future_urls.py` (35) Navigation test URL map: today's pages plus stand-ins for pages that later slices build (docs/SITEMAP.md).
+- `apps/core/tests/test_backup.py` (146) Backups: the dump holds what people entered, the restore drill proves it loads, and nothing is delivered unless it does.
 - `apps/core/tests/test_homescreen.py` (75) Home-screen tests: a saved shortcut is named and drawn the same whichever page was open, and the strict policy still holds.
 - `apps/core/tests/test_login_beside_join.py` (70) Log in beside Join: wherever a visitor is asked to join or register, the same row of buttons offers Log in (to the page they were on); a signed-in member sees neither.
 - `apps/core/tests/test_migration_guard.py` (91) The migration guard (scripts/check_migrations.py): additions pass; anything that can lose stored data needs a stated reason.
@@ -489,7 +496,7 @@ Open only the files a task needs.
 - `docs/GO-LIVE.md` (225) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
 - `docs/HANDOFF.md` (40) Handoff — 2026-10-27
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
-- `docs/OPS.md` (63) Operations: Cloud Run, Neon and deploys (slice A2)
+- `docs/OPS.md` (71) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (133) Better Volunteer — plan
 - `docs/SITEMAP.md` (101) Site map and navigation
 - `docs/SPRINT.md` (121) Build sprint: the prompt for a build session
@@ -497,6 +504,7 @@ Open only the files a task needs.
 - `docs/VISION.md` (261) Better Volunteer — vision and product spec (founder's direction of 2026-10-25)
 
 ## scripts
+- `scripts/backup-setup.sh` (39) One-time setup for database backups: a private bucket the site's service account may add files to but never read or delete (docs/OPS.md, Backups). Safe to repeat.
 - `scripts/budget.py` (158) Performance budgets measured in headless Chrome over CDP: largest contentful paint, layout shift, page JavaScript and font bytes per script, on an emulated mid-range phone over 4G.
 - `scripts/check.py` (281) Project guards: run every check, report every failure, exit non-zero if any check failed.
 - `scripts/check_i18n.py` (52) Translation guard used by check.py: every feature has a catalogue per language; untranslated strings fail only with --release.

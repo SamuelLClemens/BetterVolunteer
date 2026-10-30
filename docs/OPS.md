@@ -40,9 +40,17 @@ The script creates the project and links billing, enables the APIs, creates the 
 
 ## Data safety (owner rule, 2026-10-29: nobody may ever lose anything they entered)
 - Migrations only add. `scripts/check.py` (check `migrations`) fails any `RemoveField`, `DeleteModel`, `RenameField`, `RenameModel`, `AlterModelTable`, `AlterField`, `RunPython`, `RunSQL` or `SeparateDatabaseAndState` without a `# data-safe: <reason>` comment on its line or the line above.
-- Before writing that comment: keep a copy you can restore, prove the restore on a scratch database, and say so in the pull request. Neon Free keeps a 6-hour restore window and no scheduled backups (neon.com/docs/introduction/plans, read 2026-10-30; its backups page says one day, so confirm in the Neon console), so make a manual snapshot or a `pg_dump` first.
+- Before writing that comment: take a backup, run `restore_check` on it (see Backups below) and say so in the pull request. Neon Free keeps a 6-hour restore window and no scheduled backups (neon.com/docs/introduction/plans, read 2026-10-30; its backups page says one day, so confirm in the Neon console), so the backup in the bucket is the only independent copy.
 - Remove in two releases: stop using the field in one, drop it in a later one. The old release must keep working while the new one rolls out (see Rollback).
 - Never replace `DJANGO_SECRET_KEY`. Authenticator-app secrets are encrypted with a key made from it (`apps/accounts/crypto.py` reads `SECRET_KEY_FALLBACKS` too, but production settings and the deploy do not set that list), so a new value would make every stored authenticator secret unreadable and lock those members out. Wire the fallbacks before any rotation.
+
+## Backups (what is copied, where, and how to restore)
+- What: `manage.py backup_data` writes every table people write to (all but sessions, content types and permissions) as `bv-<label>-<time>.json.gz`, with a manifest of row counts and a SHA-256. It restores the file into a scratch SQLite database (`migrate`, `loaddata`, row counts compared) and uploads only if that proof passes; a failed proof uploads nothing and fails the job.
+- When: before every migration in the deploy (job `bv-backup`, label `pre-migrate`; a failed backup stops the deploy before the database is touched) and nightly at 02:17 UTC (`.github/workflows/backup.yml`, label `daily`). The repository variable `BACKUP_BUCKET` switches both on; unset, the deploy skips the backup and shows a warning.
+- Where: a private bucket made by `scripts/backup-setup.sh` (uniform access, public access prevention, seven-day soft delete, copies removed after 90 days). The site's service account may create objects there and nothing else. Copies hold personal data (emails, names): keep read access with the project owners. Authenticator secrets in a copy are encrypted with a key made from `DJANGO_SECRET_KEY`, so a restore needs the same secret.
+- Set up once (owner): `bash scripts/backup-setup.sh`, then the two commands it prints (`gh variable set BACKUP_BUCKET`, `gh workflow run deploy`). The deploy creates the `bv-backup` job and takes the first copy.
+- Restore: make an empty Neon database or branch, point `DATABASE_URL` at it, run `python manage.py migrate` and `python manage.py loaddata <file>.json.gz`, then compare row counts with the manifest. Practise without risk: `python manage.py restore_check gs://<bucket>/<label>/<file>` (scratch SQLite, never the live database).
+- Limits: a dump is read into memory; move to `pg_dump` when a file passes about 200 MB. Uploaded files are not in the database: claim documents live in the claim bucket, which had no versioning and no soft delete on 2026-10-30.
 
 ## Limits and costs (read 2026-10-12)
 | Item | Free allowance | Our use |
