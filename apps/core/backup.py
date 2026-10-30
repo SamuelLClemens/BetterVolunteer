@@ -17,8 +17,9 @@ from django.conf import settings
 from django.core.management import call_command
 from django.db import connection, transaction
 
-# Left out: content types and permissions are rebuilt by migrate, sessions only hold who is signed in.
-EXCLUDED = ["contenttypes", "auth.permission", "sessions"]
+# Left out: content types and permissions are rebuilt by migrate, sessions only hold who is signed in, and the
+# registers (about 1.25 million public rows nobody entered, reloaded by scripts/load-registry.sh) ran the job out of memory.
+EXCLUDED = ["contenttypes", "auth.permission", "sessions", "orgs.registryentry"]
 # Runs in a child process whose DATABASE_URL points at a scratch SQLite file, so it can never touch the real database.
 RESTORE_SCRIPT = """
 import json, sys, django

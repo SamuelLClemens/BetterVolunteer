@@ -39,6 +39,21 @@ def test_a_dump_holds_what_people_entered_and_leaves_out_sessions(dump):
     assert info["sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def test_the_imported_registers_are_not_in_the_dump_but_the_claims_are_kept(dump):
+    from datetime import date
+
+    from apps.orgs.models import RegistryEntry
+
+    RegistryEntry.objects.create(
+        country="US", identifier="1", kind=1, loaded_at=date.today(), name="Example"
+    )
+    path, _ = backup.write_dump(dump[0].parent, "again")
+    rows = backup.row_counts(path)
+    assert "orgs.registryentry" not in rows
+    assert "orgs.registryentry" not in {m._meta.label_lower for m in backup.dumped_models()}
+    assert "orgs.organization" in {m._meta.label_lower for m in backup.dumped_models()}
+
+
 def test_the_restore_drill_passes_for_a_good_dump(dump):
     assert backup.restore_check(dump[0]) == {}
 
