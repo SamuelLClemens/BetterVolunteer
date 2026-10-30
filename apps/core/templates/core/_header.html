@@ -1,4 +1,4 @@
-{# Top bar: logo and name, this context's navigation on wide screens, Join for visitors or the account menu for members, and the language menu. #}
+{# Top bar: logo and name, this context's navigation on wide screens, Log in (phones only; wide screens list it in the navigation) and Join for visitors or the account menu for members, and the language menu. #}
 {% load i18n static %}
 <header class="topbar">
   <a class="brand" href="{% url 'pages:home' %}" aria-label="{% translate 'Better Volunteer home' %}">
@@ -8,6 +8,6 @@
   <nav class="topnav" aria-label="{% translate 'Main navigation' %}">
     {% for item in nav_top %}<a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
   </nav>
-  {% if user.is_authenticated %}{% include "core/_account_menu.html" %}{% else %}{% url 'accounts:join' as join_url %}{% if join_url %}<a class="btn btn-primary" href="{{ join_url }}{{ next_query }}">{% translate "Join" %}</a>{% endif %}{% endif %}
+  {% if user.is_authenticated %}{% include "core/_account_menu.html" %}{% else %}{% url 'accounts:login' as login_url %}{% if login_url %}<a class="btn btn-outline topbar-login" href="{{ login_url }}{{ next_query }}">{% translate "Log in" %}</a>{% endif %}{% url 'accounts:join' as join_url %}{% if join_url %}<a class="btn btn-primary" href="{{ join_url }}{{ next_query }}">{% translate "Join" %}</a>{% endif %}{% endif %}
   {% include "core/_lang_switcher.html" %}
 </header>

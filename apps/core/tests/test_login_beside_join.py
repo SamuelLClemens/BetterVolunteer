@@ -1,14 +1,23 @@
-"""Log in beside Join: wherever a visitor is asked to join or register, the same row of buttons offers Log in (to the page they were on); a signed-in member sees neither."""
+"""Log in beside Join: wherever a visitor is asked to join or register, the same row of buttons (and the top bar, on phones too) offers Log in (to the page they were on); a signed-in member sees neither."""
 
 import re
 
 import pytest
+from django.utils import translation
 from django.utils.http import urlencode
 
 from apps.orgs.tests.conftest import make_user
 from apps.profiles import services
 
 LANGS = ("en", "he")
+
+
+@pytest.fixture(autouse=True)
+def english():
+    """A page request leaves its language active; the tests that run next must start from English."""
+    translation.activate("en")
+    yield
+    translation.deactivate()
 
 
 def rows(html):
@@ -59,6 +68,27 @@ def test_the_levels_profile_and_plans_buttons_are_secondary_outline_links(client
     for path, entry, login in pages(code, vera)[1:4]:
         row = next(r for r in rows(client.get(path).content.decode()) if f'href="{entry}"' in r)
         assert f'<a class="btn btn-outline" href="{login}">' in row, path
+
+
+def top_bar(html):
+    """The inner HTML of the top bar."""
+    return re.search(r'<header class="topbar">(.*?)</header>', html, re.S).group(1)
+
+
+@pytest.mark.parametrize("code", LANGS)
+def test_the_top_bar_offers_log_in_just_before_join_to_a_visitor(client, code):
+    for path in (f"/{code}/", f"/{code}/levels/", f"/{code}/nonprofits/"):
+        bar = top_bar(client.get(path).content.decode())
+        login = f'<a class="btn btn-outline topbar-login" href="/{code}/login/{back_to(path)}">'
+        join = f'<a class="btn btn-primary" href="/{code}/join/{back_to(path)}">'
+        assert login in bar and join in bar, path
+        assert bar.index(login) < bar.index(join), path
+
+
+def test_a_signed_in_member_sees_no_log_in_in_the_top_bar(client, vera):
+    client.force_login(vera)
+    bar = top_bar(client.get("/en/levels/").content.decode())
+    assert "topbar-login" not in bar and "/en/login/" not in bar
 
 
 def test_a_signed_in_member_is_offered_neither_join_nor_log_in(client, vera):

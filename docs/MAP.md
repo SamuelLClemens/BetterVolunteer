@@ -124,13 +124,13 @@ Open only the files a task needs.
 - `apps/core/middleware.py` (13) Security header Django does not set itself: Permissions-Policy (location for this site only; no camera or microphone).
 - `apps/core/nav.py` (101) Navigation for each context (visitor, member, nonprofit, business) as set out in docs/SITEMAP.md; an item appears once its page exists.
 - `apps/core/static/core/menu.css` (178) Menus and notices: popover menu (language), account menu (details, so Log out works everywhere) and one-time notices above the page.
-- `apps/core/static/core/shell.css` (253) App shell: frosted top bar, language button, phone bottom bar and footer (design system v2; the bars keep their place during page transitions).
+- `apps/core/static/core/shell.css` (295) App shell: frosted top bar, language button, phone bottom bar and footer (design system v2; the bars keep their place during page transitions).
 - `apps/core/static/core/styleguide.css` (225) Style guide page (staff only): swatches, contrast tables, type and icon specimens, and the four forced-scheme panels.
 - `apps/core/styleguide.py` (96) Content of the staff-only style guide: token swatches, the measured contrast table, the icon names and the four light/dark, left-to-right/right-to-left panels.
 - `apps/core/templates/core/_account_menu.html` (10) Account menu for signed-in people: their name, the organizations they run, the account pages that exist (Settings now; Hours and People later) and Log out.
 - `apps/core/templates/core/_bottombar.html` (6) Phone-only bottom tab bar for this context, shown once it has two or more items; hidden on wide screens.
 - `apps/core/templates/core/_footer.html` (16) Site footer: name, mission line, the three doors and links to every language version (for people and search engines).
-- `apps/core/templates/core/_header.html` (13) Top bar: logo and name, this context's navigation on wide screens, Join for visitors or the account menu for members, and the language menu.
+- `apps/core/templates/core/_header.html` (13) Top bar: logo and name, this context's navigation on wide screens, Log in (phones only; wide screens list it in the navigation) and Join for visitors or the account menu for members, and the language menu.
 - `apps/core/templates/core/_icon.html` (2) Icon by name from the sprite (core/img/icons.svg, Lucide); decorative: the visible text label carries the meaning. Names: the sprite's symbol ids without "i-".
 - `apps/core/templates/core/_lang_switcher.html` (11) Language menu without JavaScript: a popover listing this page in every language (the footer lists them too, for browsers without popovers).
 - `apps/core/templates/core/_messages.html` (2) One-time notices (signed out, name saved, account deleted) shown above the page.
@@ -141,7 +141,7 @@ Open only the files a task needs.
 - `apps/core/tests/future_urls.py` (35) Navigation test URL map: today's pages plus stand-ins for pages that later slices build (docs/SITEMAP.md).
 - `apps/core/tests/test_backup.py` (161) Backups: the dump holds what people entered, the restore drill proves it loads, and nothing is delivered unless it does.
 - `apps/core/tests/test_homescreen.py` (75) Home-screen tests: a saved shortcut is named and drawn the same whichever page was open, and the strict policy still holds.
-- `apps/core/tests/test_login_beside_join.py` (70) Log in beside Join: wherever a visitor is asked to join or register, the same row of buttons offers Log in (to the page they were on); a signed-in member sees neither.
+- `apps/core/tests/test_login_beside_join.py` (100) Log in beside Join: wherever a visitor is asked to join or register, the same row of buttons (and the top bar, on phones too) offers Log in (to the page they were on); a signed-in member sees neither.
 - `apps/core/tests/test_migration_guard.py` (91) The migration guard (scripts/check_migrations.py): additions pass; anything that can lose stored data needs a stated reason.
 - `apps/core/tests/test_nav.py` (97) Navigation tests: each context shows only pages that exist, organisation pages carry the organisation, and the bar needs two items.
 - `apps/core/tests/test_shell.py` (51) Shell tests: language prefixes, text direction, language links, health check and security headers.
