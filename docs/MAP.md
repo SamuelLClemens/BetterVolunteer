@@ -114,7 +114,7 @@ Open only the files a task needs.
 - `apps/core/README.md` (20) core: app shell, navigation per context, languages, health check and security headers
 - `apps/core/__init__.py` (0)
 - `apps/core/apps.py` (7) App registration for core: the shell, navigation, languages, health check and security headers.
-- `apps/core/backup.py` (168) Backups of everything people entered: a compressed JSON dump with a row-count manifest, a restore drill, and delivery to a private bucket.
+- `apps/core/backup.py` (176) Backups of everything people entered: a compressed JSON dump with a row-count manifest, a restore drill, and delivery to a private bucket.
 - `apps/core/colour.py` (179) Colour maths for the design tokens: OKLCH and hex to sRGB, WCAG contrast, and the resolved colours of each theme in static/css/tokens.css.
 - `apps/core/context.py` (50) Template context for the shell: navigation for this person's context and this page's address in every language.
 - `apps/core/management/__init__.py` (0)
@@ -139,7 +139,7 @@ Open only the files a task needs.
 - `apps/core/templates/core/styleguide.html` (64) Style guide (staff only): colours with measured contrast, type for every script, icons, and every shared part in light, dark, left-to-right and right-to-left.
 - `apps/core/tests/bare_urls.py` (10) Navigation test URL map with only the landing and audience pages, for checking that the phone bar needs two items.
 - `apps/core/tests/future_urls.py` (35) Navigation test URL map: today's pages plus stand-ins for pages that later slices build (docs/SITEMAP.md).
-- `apps/core/tests/test_backup.py` (161) Backups: the dump holds what people entered, the restore drill proves it loads, and nothing is delivered unless it does.
+- `apps/core/tests/test_backup.py` (188) Backups: the dump holds what people entered, the restore drill proves it loads, and nothing is delivered unless it does.
 - `apps/core/tests/test_homescreen.py` (75) Home-screen tests: a saved shortcut is named and drawn the same whichever page was open, and the strict policy still holds.
 - `apps/core/tests/test_login_beside_join.py` (100) Log in beside Join: wherever a visitor is asked to join or register, the same row of buttons (and the top bar, on phones too) offers Log in (to the page they were on); a signed-in member sees neither.
 - `apps/core/tests/test_migration_guard.py` (91) The migration guard (scripts/check_migrations.py): additions pass; anything that can lose stored data needs a stated reason.
