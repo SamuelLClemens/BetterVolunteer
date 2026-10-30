@@ -112,8 +112,8 @@ paced so the budget lasts, fair across members, and fully accounted for.
 - Feed with impact moments (E2); "Year in volunteering" (E6).
 
 ## 7. Contributions profile (Google Maps Local Guides pattern)
-- Header: name, fruit badge, level, Active status and a thermometer to the next fruit (vertical on
-  the profile, a compact bar on home and the card) with "N h to <next fruit>".
+- Header: name, fruit badge, level, Active status and a thermometer to the next fruit (a wide
+  horizontal bar on the profile, a compact bar on home and the card) with "N h to <next fruit>".
 - Stat tiles: verified hours, volunteer days, nonprofits, causes, reviews written, endorsements,
   people invited, benefits donated; in the US also the estimated value of the time (Independent
   Sector rate, `docs/PLAN.md` data sources).

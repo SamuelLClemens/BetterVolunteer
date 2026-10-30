@@ -9,7 +9,8 @@
 - Security: `middleware.py` sets Permissions-Policy; CSP and the other headers are in `config/settings/base.py`.
 - Health check: `views.health` at `/health` (outside language prefixes; exempt from the HTTPS redirect).
 - Interim logo: `static/core/img/logo-interim.png` (header and favicon use the 96 px copy `logo-interim-96.png`) until the SVG redraw (slice B1).
-- Tests: `tests/test_shell.py`, `tests/test_tokens.py`, `tests/test_styleguide.py`, `tests/test_nav.py` (with `tests/future_urls.py`, stand-ins for pages later slices build).
+- Home screen: `base.html` links `apple-touch-icon.png` (180 px) and `/manifest.webmanifest` (`views.manifest`, outside language prefixes) and sets the app title, so a saved shortcut is always "Better Volunteer" with the logo, whichever page was open. Icons (180, 192, 512 px, opaque white) are cut from the logo by `scripts/make_icons.py`; rerun it when the logo changes (slice B1). A phone keeps the old icon until the shortcut is deleted and added again.
+- Tests: `tests/test_shell.py`, `tests/test_tokens.py`, `tests/test_styleguide.py`, `tests/test_homescreen.py`, `tests/test_nav.py` (with `tests/future_urls.py`, stand-ins for pages later slices build; every test URL map includes the manifest because the page head links it).
 
 ## Change recipes
 - Move, rename or add a navigation item → `nav.py` and the table in `docs/SITEMAP.md` (icon names: the ids in `icons.svg` without `i-`, listed at `/styleguide/`).

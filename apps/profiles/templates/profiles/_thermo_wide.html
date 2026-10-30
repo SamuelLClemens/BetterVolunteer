@@ -1,0 +1,10 @@
+{# The wide thermometer (the profile): "N h to <next fruit>" and the next level above a full-width native progress element in the colour of the fruit being climbed towards, so it takes one short row instead of a tall tube. Use it through `{% thermo_wide standing %}`; the page loads levels/levels.css and profiles/thermo.css. #}
+{% load i18n %}<figure class="thermo-wide level-{{ t.colour_level }}">
+  <figcaption class="thermo-caption">
+    {% if t.at_top %}<strong class="thermo-big">{% translate "Top fruit reached" %}</strong>
+    <span>{% translate "Thank you for every hour." %}</span>
+    {% else %}<strong class="thermo-big"><bdi>{% blocktranslate trimmed with hours=t.hours_to_next fruit=t.next_fruit %}{{ hours }} h to {{ fruit }}{% endblocktranslate %}</bdi></strong>
+    <span>{% blocktranslate trimmed with number=t.next_number %}Next: level {{ number }}{% endblocktranslate %} <span aria-hidden="true">{{ t.next_emoji }}</span></span>{% endif %}
+  </figcaption>
+  <progress class="thermo" max="100" value="{{ t.percent }}" aria-label="{% translate 'Progress to the next fruit' %}" aria-valuetext="{% if t.at_top %}{% translate 'Top fruit reached' %}{% else %}{% blocktranslate trimmed with hours=t.hours_to_next fruit=t.next_fruit %}{{ hours }} h to {{ fruit }}{% endblocktranslate %}{% endif %}">{{ t.percent }}%</progress>
+</figure>
