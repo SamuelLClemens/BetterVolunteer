@@ -267,6 +267,7 @@ def main():
         ("blocked-files", check_blocked),
         ("fonts", check_fonts),
         ("readmes", check_readmes),
+        ("migrations", lambda fs: load_script("check_migrations").check_migrations(fs, read)),
         ("map", lambda fs: check_map(fs, project_map)),
     )
     failed = sum(report(name, check(files)) for name, check in checks)

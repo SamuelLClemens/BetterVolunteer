@@ -38,6 +38,12 @@ The script creates the project and links billing, enables the APIs, creates the 
 - Smoke test any URL: `python3 scripts/smoke.py https://<host>` (add `--forwarded-https` for http://localhost).
 - Delete everything: `gcloud projects delete <project id>` and delete the Neon project.
 
+## Data safety (owner rule, 2026-10-29: nobody may ever lose anything they entered)
+- Migrations only add. `scripts/check.py` (check `migrations`) fails any `RemoveField`, `DeleteModel`, `RenameField`, `RenameModel`, `AlterModelTable`, `AlterField`, `RunPython`, `RunSQL` or `SeparateDatabaseAndState` without a `# data-safe: <reason>` comment on its line or the line above.
+- Before writing that comment: keep a copy you can restore, prove the restore on a scratch database, and say so in the pull request. Neon Free keeps a 6-hour restore window and no scheduled backups (neon.com/docs/introduction/plans, read 2026-10-30; its backups page says one day, so confirm in the Neon console), so make a manual snapshot or a `pg_dump` first.
+- Remove in two releases: stop using the field in one, drop it in a later one. The old release must keep working while the new one rolls out (see Rollback).
+- Never replace `DJANGO_SECRET_KEY`. Authenticator-app secrets are encrypted with a key made from it (`apps/accounts/crypto.py` reads `SECRET_KEY_FALLBACKS` too, but production settings and the deploy do not set that list), so a new value would make every stored authenticator secret unreadable and lock those members out. Wire the fallbacks before any rotation.
+
 ## Limits and costs (read 2026-10-12)
 | Item | Free allowance | Our use |
 |---|---|---|
