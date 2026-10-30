@@ -3,4 +3,8 @@
 from django.conf.urls.i18n import i18n_patterns
 from django.urls import include, path
 
-urlpatterns = i18n_patterns(path("", include("apps.pages.urls")))
+from apps.core.views import manifest
+
+# The page head links the manifest, so every URL map that renders a page needs it.
+urlpatterns = [path("manifest.webmanifest", manifest, name="manifest")]
+urlpatterns += i18n_patterns(path("", include("apps.pages.urls")))
