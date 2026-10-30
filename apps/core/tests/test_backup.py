@@ -55,8 +55,8 @@ def test_the_imported_registers_are_not_in_the_dump_but_the_claims_are_kept(dump
 
 
 @pytest.mark.django_db(transaction=True)
-def test_a_dump_before_migrating_skips_tables_the_release_adds(people, tmp_path):
-    """The deploy backs up with the new image against the old schema: G3's first run died on `relation "rewards_pledge" does not exist`."""
+def test_a_backup_stops_and_delivers_nothing_when_a_table_is_missing(people, tmp_path):
+    """A table gone from the database must stop the backup, never be skipped. The deploy backs up with the image that is serving (deploy.yml), which knows exactly the tables that exist, so a missing one is a real loss."""
     from django.db import connection
 
     from apps.rewards.models import Pledge, Redemption
@@ -65,20 +65,14 @@ def test_a_dump_before_migrating_skips_tables_the_release_adds(people, tmp_path)
         editor.delete_model(Redemption)
         editor.delete_model(Pledge)
     try:
-        assert {"rewards.pledge", "rewards.redemption"} <= set(backup.missing_tables())
-        path, manifest = backup.write_dump(tmp_path, "pre-migrate")
-        rows = backup.row_counts(path)
-        assert rows["accounts.user"] == 3 and not any(
-            label.startswith("rewards.") for label in rows
-        )
-        assert (
-            backup.restore_check(path) == {}
-        )  # the drill migrates a scratch database, new tables included
+        for label in ("daily", "pre-migrate"):
+            with pytest.raises(CommandError):
+                call_command("backup_data", "--to", str(tmp_path / label), "--label", label)
+            assert not (tmp_path / label).exists()
     finally:
         with connection.schema_editor() as editor:
             editor.create_model(Pledge)
             editor.create_model(Redemption)
-    assert backup.missing_tables() == []
 
 
 def test_the_restore_drill_passes_for_a_good_dump(dump):
