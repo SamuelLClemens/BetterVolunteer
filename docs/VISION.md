@@ -38,7 +38,8 @@ Volunteers
 - Joining is free; everyone who joins is a Better Volunteer.
 - Active member: at least 8 verified hours in the last 365 days. Active members receive the base
   member discount (5%) at every participating business. Status renews on a rolling window.
-- Levels (30 fruits, `data/levels.json`) count lifetime verified hours and are never lost. Higher
+- Levels (30 fruits, `data/levels.json`) count current verified hours (owner, 2026-10-30: see Current and outdated
+  hours below; until S1 ships they count all verified hours). Hours themselves are never lost. Higher
   levels unlock more from the benefit pool: earlier access, larger offers, higher monthly caps.
 - Every benefit offers "Donate instead" beside "Claim" (founder, 2026-10-24: donating comes first).
 Businesses
@@ -56,6 +57,27 @@ Nonprofits
 Change to the earlier draft: `data/rewards.json` (5% rising to 25% by level) becomes a flat 5% base
 plus level-weighted access to the pool. Businesses rarely commit to 25%; a flat base keeps the
 buy-in low. Slice G2 rewrote the file on 2026-10-27 with the recommended option of section 15 applied (the founder may still reverse it).
+
+Current and outdated hours (owner, 2026-10-30; slices S1 and S2; values DRAFT in `data/status.json`)
+- Hours are never deleted. Each verified hour is current or outdated, computed on every read from the day it was
+  worked; nothing is moved or rewritten (the owner: "hours stay but moved to an outdated hour bucket").
+- While a member is Active (8 verified hours in the last 365 days), every hour stays current, with no time limit.
+- After Active ends: an Apple member keeps Apple 6 more months (18 months after the hours), then returns to Better
+  Volunteer with no fruit; a member above Apple keeps the full level 2 more years (3 years after the last hours), then
+  current hours fall evenly, oldest first, to none 4 years after Active ended (5 years after the last hours).
+- Coming back: 8 verified hours make the member Active again and stop the fade; hours already outdated stay outdated,
+  in history and export.
+- The level counts current hours; Active works as before; history, profile, card and export show current and outdated
+  hours side by side; benefits already granted are never taken back.
+- Notices (E4, S2) come first, and nothing outdates before `effective_from`: encouraging, specific, one action ("8
+  hours before 1 March keeps your Mango"), never shaming, with an opt-out. A returning member reads "Welcome back. Your
+  <N> hours stay in your history."
+- Timelines (S1's tests; months, because the exact day follows the 365-day rule): T1 steady, 4 h a month from January
+  2027: never loses an hour, Lemon (480 h) in 2037, all current. T2 stops at Mango (690 h, last hours in March 2028):
+  Active ends in March 2029 ("Your Mango is safe until March 2031"), the fade starts in March 2031, Honeydew (345 h
+  current) in March 2032, no fruit in March 2033, and the history still shows 690 h. T3 is T2 returning in March 2032:
+  345 h current and 345 h outdated; 8 hours later 353 h are current (Honeydew), 698 h in all. Apple: 8 h in June 2027,
+  a notice in June 2028 ("8 hours before December keeps your Apple"), no fruit in December 2028.
 
 ## 4. The benefit engine (the backend at the heart of it)
 Goal: every unit a business gives reaches a member who will use it, near where they can use it,
@@ -162,6 +184,32 @@ CLAUDE.md stay (logo, crowd hero, "Amplify Your Altruism").
   30 KB, fonts under 120 KB per script. A staff-only `/styleguide/` renders every component in
   light, dark, LTR and RTL, and `scripts/shot.py` captures it.
 
+Design brief v3 (the owner's words of 2026-10-30; slices B6 and B7)
+- The owner: "far more modern and fun and professional and light and like facebook meets linkedin and groupon meets
+  diners club a place where people feel safe and can connect with other volunteers, find volunteering ops and do it
+  all in a safe and fun way".
+- What each reference lends: Facebook, people first (banner and round photo, a feed of real moments, friendly empty
+  states); LinkedIn, credibility (verified hours, endorsements, a profile that reads like a record: C10 and C8 are
+  built, C12 and E2 are queued); Groupon, offers clear at a glance (one large benefit line, plain terms, Claim beside
+  Donate instead, no amounts until legal items 11 and 12); Diners Club, a card and status that feel premium (deep
+  surfaces, fine lines, the fruit colour as the card's accent, calm motion).
+- The mascot is a guide in empty states, first steps and celebrations (motion off under `prefers-reduced-motion`).
+  Until legal item 20 is answered it appears only on staff-only mock-ups, in no new public place.
+- Three directions (B6), the same five screens each (profile with banner and photo, member home with feed,
+  opportunities, offers, member card) at 375 and 1280 px in light and dark:
+  A. Bright community: white and warm-grey canvas, teal primary, coral accents, round photos, generous space, soft
+     cards; closest to Facebook and LinkedIn.
+  B. Premium status: light pages with deep navy surfaces kept for the card, status and offers, hairline borders,
+     larger numerals, the fruit colour as accent; closest to Diners Club and an airline status page.
+  C. Playful light: pastel role colours, larger radii, illustrated avatars (AV1) and the mascot slot in headers, bold
+     offer tiles; closest to Groupon, with a friendly tone.
+- Kept from version 2: no Node and no build step, strict CSP, logical properties, RTL, WCAG 2.2 AA (contrast measured
+  by tests), light and dark, the budgets above, one primary action per screen, pages that work without JavaScript.
+- Older adults and paper: body text at least 18 px on the card and print pages, tap targets at least 44 px, nothing
+  carried by colour alone, plain words.
+- Ask the owner before changing a brand non-negotiable in CLAUDE.md (the logo, the dark crowd hero, "Amplify Your
+  Altruism"); a direction may show another hero only as an option.
+
 ## 10. Competitor parity (features rivals already offer, and where they land)
 | Rival | Feature they have | Slice |
 |---|---|---|
@@ -247,6 +295,9 @@ D6 · E6 · F1. Phase 4, launch: T1 · T2 · F2 · F3.
 | G10 | Embeddable opportunities: one `<iframe>` per nonprofit with its open days and Join links; `frame-ancestors` opened for that route only | apps/events | it renders inside a plain HTML page on another origin; every other route still refuses framing |
 | G11 | Reference-ready record: share link with expiry, reliability rate, accepted recommendations, printable page; builds on C8 and C11 | apps/profiles, apps/credentials | an expired link shows nothing; a hidden recommendation never appears |
 
+The owner's requests of 2026-10-30 add H1 to H6, P1 to P3, B6, B7, E3a, AV1, ID1, S1, S2 and R1 and widen E1 and E4
+(rows in `docs/PLAN.md`); `docs/SPRINT.md` places them after G3 and C12 (owner, 2026-10-30).
+
 ## 14. Success measures (pilot, per city, after six months)
 20 claimed nonprofits; 50 pledged businesses; 500 Active members; at least 70% of hours verified
 automatically; median verification under 24 hours; 30% of Active members claim or donate a benefit
@@ -259,3 +310,6 @@ each month; fraud flags under 2% of hours; at least five P1 and five P2 members 
 4. C12: invite reward is a badge only (recommended), or a material benefit (needs legal review).
 5. Pilot cities: one in Israel and one in the US (founder names them).
 6. Entity type: for counsel (section 11, item 13).
+7. B6: which design direction (the owner picks from the screenshots at the end of B6).
+8. ID1: a budget for identity checks (Didit, about US$0.33 a check); until then the switch stays off (owner, 2026-10-30).
+9. B1 and the mascot: wait for legal item 20 (the owner's statement of 2026-10-30).
