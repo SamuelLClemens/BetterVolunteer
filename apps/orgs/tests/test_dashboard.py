@@ -44,9 +44,13 @@ def busy(org, django_user_model):
     old = entry(people[3], org, status="pending")
     HourEntry.objects.filter(pk=old.pk).update(created_at=timezone.now() - timedelta(days=10))
     now = timezone.now()
-    started = {"starts_at": now - timedelta(hours=1), "ends_at": now + timedelta(hours=2)}
+    started = {
+        "starts_at": now - timedelta(hours=1),
+        "ends_at": now + timedelta(hours=2),
+        "timezone": "UTC",  # the calendar's month is the server's, so a venue on another clock would sit in the next month for an hour or two at a month's end
+    }
     on_now = make_day(org, title="Pantry now", **started)
-    later = make_day(org, title="Park cleanup", starts_at=now + timedelta(days=3))
+    later = make_day(org, title="Park cleanup", starts_at=now + timedelta(days=3), timezone="UTC")
     for person in people[:3]:
         SignUp.objects.create(event=on_now, user=person)
     EventCause.objects.create(event=later, cause=causes.choices()[0][0])

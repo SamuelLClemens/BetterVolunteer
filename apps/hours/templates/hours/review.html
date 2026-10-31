@@ -22,6 +22,20 @@
   </dl>
 </section>
 
+{% if entry.corrects %}<section class="panel" aria-labelledby="corrects-title">
+  <h2 id="corrects-title">{% translate "Correction" %}</h2>
+  <p class="help">{% translate "These hours ask to replace hours already verified. The verified hours keep counting until a correction is verified; declining it leaves them as they are." %} <a href="{% url 'hours:review' org=org.slug pk=entry.corrects.pk %}">{% translate "See the verified hours" %}</a></p>
+  <table class="compare">
+    <thead><tr><td></td><th scope="col">{% translate "Verified now" %}</th><th scope="col">{% translate "Asked for" %}</th></tr></thead>
+    <tbody>
+      <tr{% if entry.corrects.worked_on != entry.worked_on %} class="changed"{% endif %}><th scope="row">{% translate "Date" %}</th><td data-label="{% translate 'Verified now' %}">{{ entry.corrects.worked_on|day }}</td><td data-label="{% translate 'Asked for' %}">{{ entry.worked_on|day }}</td></tr>
+      {% if entry.local_times or entry.corrects.local_times %}<tr{% if entry.corrects.starts_at != entry.starts_at or entry.corrects.ends_at != entry.ends_at %} class="changed"{% endif %}><th scope="row">{% translate "Time" %}</th><td data-label="{% translate 'Verified now' %}">{% if entry.corrects.local_times %}{{ entry.corrects|times }}{% else %}{% translate "not given" %}{% endif %}</td><td data-label="{% translate 'Asked for' %}">{% if entry.local_times %}{{ entry|times }}{% else %}{% translate "not given" %}{% endif %}</td></tr>{% endif %}
+      <tr{% if entry.corrects.minutes != entry.minutes %} class="changed"{% endif %}><th scope="row">{% translate "Length" %}</th><td data-label="{% translate 'Verified now' %}">{{ entry.corrects.minutes|duration }}</td><td data-label="{% translate 'Asked for' %}">{{ entry.minutes|duration }}</td></tr>
+      <tr{% if entry.corrects.description != entry.description %} class="changed"{% endif %}><th scope="row">{% translate "What they did" %}</th><td data-label="{% translate 'Verified now' %}">{{ entry.corrects.description|default:"–" }}</td><td data-label="{% translate 'Asked for' %}">{{ entry.description|default:"–" }}</td></tr>
+    </tbody>
+  </table>
+</section>{% endif %}
+
 {% if entry.is_pending %}{% if is_mine %}<p class="hours-notice" role="status">{% translate "These are your hours. Another team member must decide them." %}</p>
 {% elif can_decide %}<section class="panel" aria-labelledby="decide-title">
   <h2 id="decide-title">{% translate "Your decision" %}</h2>

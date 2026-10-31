@@ -175,3 +175,76 @@ main.auth .hours-notice {
 .entry-noted {
   color: var(--text-muted);
 }
+
+/* Edit with history (H3): a corrected entry is history like a withdrawn one; the team's old-and-new table marks the rows that differ */
+.status-corrected {
+  opacity: 0.75;
+}
+
+.compare {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.compare th,
+.compare td {
+  padding: var(--s-2) var(--s-3);
+  border-block-end: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+.compare thead th {
+  color: var(--text-muted);
+  font-weight: var(--fw-strong);
+}
+
+.compare tbody th {
+  font-weight: var(--fw-strong);
+}
+
+.compare .changed td:last-child {
+  color: var(--accent-text);
+  font-weight: var(--fw-strong);
+}
+
+/* On a phone each row is a small block: the field, then the verified value and the asked-for value, each with its label */
+@media (max-width: 699px) {
+  .compare thead {
+    position: absolute;
+    overflow: hidden;
+    inline-size: 1px;
+    block-size: 1px;
+    clip-path: inset(50%);
+  }
+
+  .compare,
+  .compare tbody,
+  .compare tr,
+  .compare th,
+  .compare td {
+    display: block;
+  }
+
+  .compare tr {
+    padding-block: var(--s-3);
+    border-block-end: 1px solid var(--border);
+  }
+
+  .compare th,
+  .compare td {
+    padding: 0;
+    border: 0;
+  }
+
+  .compare td {
+    margin-block-start: var(--s-1);
+  }
+
+  .compare td::before {
+    content: attr(data-label) ": ";
+    color: var(--text-muted);
+    font-weight: var(--fw-strong);
+  }
+}

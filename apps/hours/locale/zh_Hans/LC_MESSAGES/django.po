@@ -672,3 +672,191 @@ msgstr ""
 #: apps/hours/templatetags/hours.py
 msgid "%(span)s (next day)"
 msgstr ""
+
+#: apps/hours/corrected.py
+msgid "The hours this corrects are no longer verified."
+msgstr ""
+
+#: apps/hours/corrected.py
+msgid "Replaced by the corrected hours."
+msgstr ""
+
+#: apps/hours/edits.py
+msgid "not given"
+msgstr ""
+
+#: apps/hours/edits.py
+msgid "none"
+msgstr ""
+
+#: apps/hours/edits.py
+msgid "%(field)s: was %(old)s, now %(new)s"
+msgstr ""
+
+#: apps/hours/edits.py
+msgid "Description"
+msgstr ""
+
+#: apps/hours/edits.py
+msgid "Only hours that are still waiting can be edited. Verified hours can be corrected."
+msgstr ""
+
+#: apps/hours/edits.py
+msgid "Hours from a check-in cannot be edited. Withdraw them and log them by hand."
+msgstr ""
+
+#: apps/hours/edits.py
+msgid "Nothing changed."
+msgstr ""
+
+#: apps/hours/edits.py
+msgid "Only verified hours can be corrected. Waiting hours can be edited."
+msgstr ""
+
+#: apps/hours/edits.py
+msgid "A correction of these hours is already waiting for the team."
+msgstr ""
+
+#: apps/hours/edits.py
+msgid "Asks to correct the hours of %(date)s."
+msgstr ""
+
+#: apps/hours/history.py
+msgid "Only verified hours can be corrected."
+msgstr ""
+
+#: apps/hours/history.py
+msgid "Only hours that are still waiting can be edited."
+msgstr ""
+
+#: apps/hours/history.py
+msgid "Your correction is waiting for the team. These hours keep counting until it is verified."
+msgstr ""
+
+#: apps/hours/history.py
+msgid "Your hours are changed. The old values stay in the history."
+msgstr ""
+
+#: apps/hours/models.py
+msgid "Corrected"
+msgstr ""
+
+#: apps/hours/models.py
+msgid "Edited"
+msgstr ""
+
+#: apps/hours/models.py
+msgid "Asked to correct"
+msgstr ""
+
+#: apps/hours/templates/hours/_entry.html
+msgid "A correction is waiting for the team. These hours keep counting until it is verified."
+msgstr ""
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Edit"
+msgstr ""
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Ask to correct"
+msgstr ""
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Asks to correct your hours of %(date)s"
+msgstr ""
+
+#: apps/hours/templates/hours/_queue_entry.html
+msgid "Asks to correct verified hours"
+msgstr ""
+
+#: apps/hours/templates/hours/change.html
+msgid "Edit hours"
+msgstr ""
+
+#: apps/hours/templates/hours/change.html
+msgid "Ask to correct these hours"
+msgstr ""
+
+#: apps/hours/templates/hours/change.html
+msgid "Edit these hours"
+msgstr ""
+
+#: apps/hours/templates/hours/change.html
+msgid "Your verified hours keep counting until a team member verifies the new values. If the team declines, they stay as they are. Nothing is lost: both versions stay in the history."
+msgstr ""
+
+#: apps/hours/templates/hours/change.html
+msgid "Each change you save is kept in the history with its old and new value, and your hours keep waiting for a team member."
+msgstr ""
+
+#: apps/hours/templates/hours/change.html
+msgid "Send the correction"
+msgstr ""
+
+#: apps/hours/templates/hours/change.html
+msgid "Save changes"
+msgstr ""
+
+#: apps/hours/templates/hours/change.html
+msgid "Back without saving"
+msgstr ""
+
+#: apps/hours/templates/hours/detail.html
+msgid "See those hours"
+msgstr ""
+
+#: apps/hours/templates/hours/detail.html
+msgid "A correction of these hours is waiting for the team. These hours keep counting until it is verified."
+msgstr ""
+
+#: apps/hours/templates/hours/detail.html
+msgid "See the correction"
+msgstr ""
+
+#: apps/hours/templates/hours/detail.html
+msgid "What you did"
+msgstr ""
+
+#: apps/hours/templates/hours/detail.html
+msgid "You"
+msgstr ""
+
+#: apps/hours/templates/hours/detail.html
+msgid "Corrections"
+msgstr ""
+
+#: apps/hours/templates/hours/detail.html
+msgid "This asks to correct your verified hours of %(date)s. Those keep counting until a team member verifies this correction."
+msgstr ""
+
+#: apps/hours/templates/hours/review.html
+msgid "Correction"
+msgstr ""
+
+#: apps/hours/templates/hours/review.html
+msgid "These hours ask to replace hours already verified. The verified hours keep counting until a correction is verified; declining it leaves them as they are."
+msgstr ""
+
+#: apps/hours/templates/hours/review.html
+msgid "See the verified hours"
+msgstr ""
+
+#: apps/hours/templates/hours/review.html
+msgid "Verified now"
+msgstr ""
+
+#: apps/hours/templates/hours/review.html
+msgid "Asked for"
+msgstr ""
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Correction of your hours of %(date)s"
+msgstr ""
+
+#: apps/hours/templates/hours/detail.html
+msgid "This correction was verified. It replaced your hours of %(date)s, which stay in the history."
+msgstr ""
+
+#: apps/hours/templates/hours/detail.html
+msgid "This was a request to correct your hours of %(date)s. Those hours stand as they were."
+msgstr ""

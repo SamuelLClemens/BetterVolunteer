@@ -94,8 +94,8 @@ def agrees(window, worked_on, minutes):
     return window.ends_at - window.starts_at == timedelta(minutes=minutes) and began_on == worked_on
 
 
-def check_window(user, window, worked_on, minutes, now=None):
-    """Hand-logged hours: the window is the one the date and minutes describe (a bug if not), not ahead of the clock, and not at the same time as other hours this person logged."""
+def check_window(user, window, worked_on, minutes, now=None, ignore=()):
+    """Hand-logged hours: the window is the one the date and minutes describe (a bug if not), not ahead of the clock, and not at the same time as other hours this person logged (not counting the entries in `ignore`: the one being edited and the one it corrects, H3)."""
     if not agrees(window, worked_on, minutes):
         raise ValueError("the window does not match the date and minutes")
     now = now or timezone.now()
@@ -105,6 +105,7 @@ def check_window(user, window, worked_on, minutes, now=None):
         HourEntry.objects.filter(
             user=user, status__in=ACTIVE, starts_at__lt=window.ends_at, ends_at__gt=window.starts_at
         )
+        .exclude(pk__in=ignore)
         .select_related("org")
         .first()
     )

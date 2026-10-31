@@ -2,12 +2,15 @@
 
 from django.urls import path
 
-from . import unclaimed, verify, views
+from . import history, unclaimed, verify, views
 
 app_name = "hours"
 urlpatterns = [
     path("hours/", views.mine, name="mine"),
     path("hours/new/", views.new, name="new"),
+    path("hours/<int:pk>/", history.detail, name="detail"),
+    path("hours/<int:pk>/edit/", history.edit, name="edit"),
+    path("hours/<int:pk>/correct/", history.correct, name="correct"),
     path("hours/<int:pk>/withdraw/", views.withdraw, name="withdraw"),
     path("hours/noted/<int:pk>/send/", unclaimed.send, name="send_noted"),
     path("hours/noted/<int:pk>/withdraw/", unclaimed.withdraw, name="withdraw_noted"),

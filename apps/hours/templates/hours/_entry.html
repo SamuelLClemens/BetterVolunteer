@@ -1,9 +1,10 @@
-{# One of a volunteer's entries as a card: nonprofit, date, clock times (when it was logged with a Start and End) and length, what happened to it (who verified it, or why it was declined) and, while it waits, a way to withdraw it. #}
+{# One of a volunteer's entries as a card: nonprofit, date, clock times (when it was logged with a Start and End) and length, what happened to it (who verified it, or why it was declined) and, while it waits, a way to edit or withdraw it, or, once verified, to ask for a correction; History opens its whole trail (H3). #}
 {% load i18n hours %}
 <li class="card entry status-{{ entry.status }}">
   <h3><a href="{{ entry.org.get_absolute_url }}">{{ entry.org.name }}</a></h3>
   <p>{{ entry.worked_on|day }} · {{ entry.minutes|duration }}</p>
   {% if entry.local_times %}<p class="entry-times">{{ entry|times }}</p>{% endif %}
+  {% if entry.corrects %}<p class="entry-noted">{% if entry.status == "pending" %}{% blocktranslate trimmed with date=entry.corrects.worked_on|day %}Asks to correct your hours of {{ date }}{% endblocktranslate %}{% else %}{% blocktranslate trimmed with date=entry.corrects.worked_on|day %}Correction of your hours of {{ date }}{% endblocktranslate %}{% endif %}</p>{% endif %}
   {% if entry.noted_on %}<p class="entry-noted">{% blocktranslate trimmed with date=entry.noted_on|day %}Noted on {{ date }}{% endblocktranslate %}</p>{% endif %}
   {% if entry.event %}<p>{{ entry.event.title }}</p>{% endif %}
   {% if entry.description %}<p>{{ entry.description }}</p>{% endif %}
@@ -11,5 +12,11 @@
   {% if entry.is_automatic %}<p>{{ entry.get_auto_rule_display }}</p>
   {% elif entry.source != "manual" %}<p>{{ entry.get_source_display }}</p>{% if entry.status == "pending" and entry.checkin.flags %}<ul class="flags">{% for label in entry.checkin.flag_labels %}<li>{{ label }}</li>{% endfor %}</ul>{% endif %}{% endif %}
   {% if entry.status == "declined" %}<p>{% blocktranslate trimmed with name=entry.decided_by.display_name|default:_("A team member") note=entry.decision_note %}{{ name }} wrote: {{ note }}{% endblocktranslate %}</p>{% endif %}
-  {% if entry.status == "pending" %}<form method="post" action="{% url 'hours:withdraw' pk=entry.pk %}">{% csrf_token %}<button class="btn btn-link" type="submit">{% translate "Withdraw these hours" %}</button></form>{% endif %}
+  {% if entry.pk in correcting %}<p class="entry-noted">{% translate "A correction is waiting for the team. These hours keep counting until it is verified." %}</p>{% endif %}
+  <div class="entry-actions">
+    {% if entry.status == "pending" and entry.source == "manual" %}<a class="btn btn-outline" href="{% url 'hours:edit' pk=entry.pk %}">{% translate "Edit" %}</a>{% endif %}
+    {% if entry.status == "verified" and entry.pk not in correcting %}<a class="btn btn-outline" href="{% url 'hours:correct' pk=entry.pk %}">{% translate "Ask to correct" %}</a>{% endif %}
+    <a class="btn btn-link" href="{% url 'hours:detail' pk=entry.pk %}">{% translate "History" %}</a>
+    {% if entry.status == "pending" %}<form method="post" action="{% url 'hours:withdraw' pk=entry.pk %}">{% csrf_token %}<button class="btn btn-link" type="submit">{% translate "Withdraw these hours" %}</button></form>{% endif %}
+  </div>
 </li>
