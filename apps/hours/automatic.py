@@ -10,14 +10,17 @@ RULE_NAMES = dict(AUTO_RULES)
 
 
 @transaction.atomic
-def record(user, org, event, worked_on, minutes, source, rule="", flags=()):
+def record(user, org, event, worked_on, minutes, source, rule="", flags=(), window=None):
     """Log the minutes of a check-in. With a `rule` the entry is verified on the spot and names that rule;
     without one it waits in the team's queue, and `flags` (readable reasons) say why it needs a person.
 
-    Every limit in `services.log` applies, so a check-in can never exceed what a hand-logged entry could."""
+    Every limit in `services.log` applies, so a check-in can never exceed what a hand-logged entry could. The `window` (H2) keeps the clock times the minutes began at; it is written here, after the limits, so it adds no refusal."""
     entry = services.log(user, org, worked_on, minutes, "", event)
     entry.source = source
     fields = ["source"]
+    if window is not None:
+        entry.starts_at, entry.ends_at, entry.tz = window
+        fields += ["starts_at", "ends_at", "tz"]
     if rule:
         entry.status, entry.auto_rule, entry.decided_at = "verified", rule, timezone.now()
         fields += ["status", "auto_rule", "decided_at"]

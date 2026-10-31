@@ -10,6 +10,7 @@
   <h2 id="details-title">{% translate "Details" %}</h2>
   <dl class="entry-facts">
     <dt>{% translate "Date" %}</dt><dd>{{ entry.worked_on|day }}</dd>
+    {% if entry.local_times %}<dt>{% translate "Time" %}</dt><dd>{{ entry|times }}</dd>{% endif %}
     <dt>{% translate "Length" %}</dt><dd>{{ entry.minutes|duration }}</dd>
     {% if entry.event %}<dt>{% translate "Volunteer day" %}</dt><dd>{{ entry.event.title }}</dd>{% endif %}
     {% if entry.description %}<dt>{% translate "What they did" %}</dt><dd>{{ entry.description }}</dd>{% endif %}

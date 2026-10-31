@@ -1,8 +1,9 @@
-{# One of a volunteer's entries as a card: nonprofit, date and length, what happened to it (who verified it, or why it was declined) and, while it waits, a way to withdraw it. #}
+{# One of a volunteer's entries as a card: nonprofit, date, clock times (when it was logged with a Start and End) and length, what happened to it (who verified it, or why it was declined) and, while it waits, a way to withdraw it. #}
 {% load i18n hours %}
 <li class="card entry status-{{ entry.status }}">
   <h3><a href="{{ entry.org.get_absolute_url }}">{{ entry.org.name }}</a></h3>
   <p>{{ entry.worked_on|day }} · {{ entry.minutes|duration }}</p>
+  {% if entry.local_times %}<p class="entry-times">{{ entry|times }}</p>{% endif %}
   {% if entry.noted_on %}<p class="entry-noted">{% blocktranslate trimmed with date=entry.noted_on|day %}Noted on {{ date }}{% endblocktranslate %}</p>{% endif %}
   {% if entry.event %}<p>{{ entry.event.title }}</p>{% endif %}
   {% if entry.description %}<p>{{ entry.description }}</p>{% endif %}

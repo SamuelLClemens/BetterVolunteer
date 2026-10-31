@@ -383,3 +383,9 @@ free allowance. Each step is taken only when its trigger is measured.
     claim (up to the limit of 60 days before the note) can reach a team months later: confirm that this is acceptable,
     since the team can only verify what it remembers (owner decision 6, 2026-10-30), and how long an unsent note may
     wait. (d) Notes are kept as they are when a register entry later leaves the register (item 26, H5).
+31. Clock times on hours (H2, `apps/hours/clock.py`; Omer Hanegbi or Omri Siri decide; extends item 5): an hour entry now
+    keeps when it began and ended and the name of the clock it was told on, besides its date and length (for a check-in,
+    the minute it began, from the check-in's own time). The volunteer and the nonprofit's team see them, and "Download my
+    data" includes them; nothing else shows them and no position is stored (H4 is the location slice). Confirm that this
+    is covered by the notice already given for the hours record and by its retention, and whether the nonprofit's team
+    should see the clock times or only the length. Entries made before H2 have no clock times and none was added to them.

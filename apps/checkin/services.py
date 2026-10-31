@@ -12,7 +12,7 @@ from django.utils.translation import gettext as _
 from apps.accounts import services as accounts
 from apps.events import geo
 from apps.events.models import Event
-from apps.hours import automatic
+from apps.hours import automatic, clock
 from apps.hours.models import ACTIVE, HourEntry
 from apps.hours.services import MIN_ENTRY_MINUTES, format_duration
 from apps.orgs.services import RuleError
@@ -198,6 +198,7 @@ def _settle(mine, event):
             "qr" if by_code else "location",
             rule,
             mine.flag_labels,
+            window=clock.after(start, minutes, event.timezone),
         )
     except RuleError as error:
         return _no_hours(mine, str(error))

@@ -164,9 +164,10 @@ def test_nonprofits_logged_with_before_are_one_tap_when_nothing_is_typed(signed_
 def test_logging_through_the_chosen_nonprofit_still_creates_waiting_hours(
     signed_in, org, volunteer
 ):
-    data = {"org": org.pk, "worked_on": yesterday().isoformat(), "minutes": "90"}
+    data = {"org": org.pk, "worked_on": yesterday().isoformat(), "start": "09:00", "end": "10:30"}
     assert signed_in.post(reverse("hours:new"), data).status_code == 302
-    assert HourEntry.objects.get().org == org
+    entry = HourEntry.objects.get()
+    assert (entry.org, entry.minutes) == (org, 90)
 
 
 # --- Who may use it -----------------------------------------------------------------------------------

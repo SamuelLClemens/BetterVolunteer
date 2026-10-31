@@ -636,3 +636,39 @@ msgstr ""
 #: apps/hours/unclaimed.py
 msgid "They stay with you until you send them."
 msgstr ""
+
+#: apps/hours/clock.py
+msgid "The clocks go forward on %(date)s, so %(time)s does not exist. Pick another time."
+msgstr ""
+
+#: apps/hours/clock.py
+msgid "Those hours have not happened yet."
+msgstr ""
+
+#: apps/hours/clock.py
+msgid "These hours overlap hours you already logged at %(org)s on %(date)s."
+msgstr ""
+
+#: apps/hours/forms.py
+msgid "Start"
+msgstr ""
+
+#: apps/hours/forms.py
+msgid "End"
+msgstr ""
+
+#: apps/hours/forms.py
+msgid "An end at or before the start counts as the next day. One entry is 15 minutes to 12 hours."
+msgstr ""
+
+#: apps/hours/forms.py
+msgid "Times are on the nonprofit's clock (%(zone)s)."
+msgstr ""
+
+#: apps/hours/templates/hours/review.html
+msgid "Time"
+msgstr ""
+
+#: apps/hours/templatetags/hours.py
+msgid "%(span)s (next day)"
+msgstr ""

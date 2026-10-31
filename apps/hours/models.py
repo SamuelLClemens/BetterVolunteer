@@ -1,5 +1,7 @@
 """Hours a volunteer logs for a nonprofit, each one decided by a named team member, and the audit trail of every step."""
 
+from zoneinfo import ZoneInfo
+
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
@@ -65,6 +67,13 @@ class HourEntry(models.Model):
     noted_on = models.DateField(
         null=True, blank=True
     )  # the day the volunteer wrote this down as a note at a register entry (H1), when it began as one
+    starts_at = models.DateTimeField(
+        null=True, blank=True
+    )  # H2: when the stretch began and ended (UTC) and the name of the clock it was told on (`Event.timezone`'s names);
+    ends_at = models.DateTimeField(
+        null=True, blank=True
+    )  # all three are empty for hours logged by length only, which is every entry from before H2, and `minutes` stays the truth
+    tz = models.CharField(max_length=40, null=True, blank=True)  # noqa: DJ001  (nullable like its two companions: the new column writes nothing into existing rows)
 
     class Meta:
         ordering = ["-worked_on", "-id"]
@@ -98,6 +107,14 @@ class HourEntry(models.Model):
     @property
     def is_automatic(self):
         return self.status == "verified" and bool(self.auto_rule)
+
+    @property
+    def local_times(self):
+        """(start, end) on the clock of the place the hours were given, or None for hours logged by length only."""
+        if not (self.starts_at and self.ends_at and self.tz):
+            return None
+        zone = ZoneInfo(self.tz)
+        return self.starts_at.astimezone(zone), self.ends_at.astimezone(zone)
 
 
 class HourAudit(models.Model):

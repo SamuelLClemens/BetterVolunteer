@@ -1,6 +1,7 @@
 """Shared fixtures for hours tests: synthetic people at example.com, a volunteer day that took place and an entry factory."""
 
 from datetime import timedelta
+from zoneinfo import ZoneInfo
 
 import pytest
 from django.utils import timezone
@@ -58,6 +59,19 @@ def claim_for(organization, identifier=FOOD_BANK):
         state="matched",
         official_name="Example Food Bank Inc",
     )
+
+
+@pytest.fixture
+def morning_day(request):
+    """A three-hour volunteer day that began yesterday at 09:07 on its own clock (a daytime window, so no clock change can fall inside it), with the volunteer signed up."""
+    zone = ZoneInfo("Asia/Jerusalem")
+    start = (timezone.now() - timedelta(days=1)).astimezone(zone)
+    start = start.replace(hour=9, minute=7, second=0, microsecond=0)
+    day = make_day(
+        request.getfixturevalue("org"), starts_at=start, ends_at=start + timedelta(hours=3)
+    )
+    SignUp.objects.create(event=day, user=request.getfixturevalue("volunteer"))
+    return day
 
 
 @pytest.fixture

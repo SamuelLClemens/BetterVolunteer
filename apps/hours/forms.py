@@ -1,19 +1,23 @@
-"""The log-hours form: which nonprofit (chosen by the search, so the form carries it), which day, how long (a list in steps of 15 minutes) and what you did."""
+"""The log-hours form: which nonprofit (chosen by the search, so the form carries it), which day, Start and End in steps of 15 minutes and what you did; a note at a nonprofit that has not joined keeps a list of lengths."""
+
+from datetime import timedelta
 
 from django import forms
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from apps.events.models import TIMEZONES
 from apps.orgs.services import RuleError
 
-from . import services
+from . import clock, services
 from .models import MAX_ENTRY_MINUTES
 
-STEP = 15
+STEP = clock.STEP
+ZONES = dict(TIMEZONES)
 
 
-class LogForm(forms.Form):
-    """For hours on a volunteer day pass `event`: the organization and date then come from the day. Pass `org` once the search has chosen one: it travels as a hidden field."""
+class _DayForm(forms.Form):
+    """The nonprofit, the date and what was done. For hours on a volunteer day pass `event`: the organization and date then come from the day. Pass `org` once the search has chosen one: it travels as a hidden field."""
 
     org = forms.ModelChoiceField(
         label=_("Nonprofit"), queryset=None, empty_label=_("Choose a nonprofit")
@@ -21,7 +25,6 @@ class LogForm(forms.Form):
     worked_on = forms.DateField(
         label=_("Date"), widget=forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")
     )
-    minutes = forms.ChoiceField(label=_("How long?"), choices=())
     description = forms.CharField(
         label=_("What did you do?"),
         required=False,
@@ -38,15 +41,9 @@ class LogForm(forms.Form):
             self.fields["org"].widget = forms.HiddenInput()
             self.initial["org"] = org.pk
         self.fields["worked_on"].widget.attrs["max"] = timezone.now().date().isoformat()
-        self.fields["minutes"].choices = [
-            (str(m), services.format_duration(m)) for m in range(STEP, MAX_ENTRY_MINUTES + 1, STEP)
-        ]
-        self.initial.setdefault("minutes", "60")
         if event is not None:
             del self.fields["org"]
-            length = int((event.ends_at - event.starts_at).total_seconds() // 60)
             self.initial["worked_on"] = event.local_start.date()
-            self.initial["minutes"] = str(max(STEP, min(length, MAX_ENTRY_MINUTES) // STEP * STEP))
 
     def clean_worked_on(self):
         worked_on = self.cleaned_data["worked_on"]
@@ -56,16 +53,67 @@ class LogForm(forms.Form):
             raise forms.ValidationError(str(error)) from error
         return worked_on
 
-    def clean_minutes(self):
-        return int(self.cleaned_data["minutes"])
-
     def organization(self):
         return self.event.org if self.event is not None else self.cleaned_data["org"]
 
 
-class SelfReportForm(LogForm):
-    """The same form for hours at a register entry nobody has claimed: the page names the nonprofit, so there is none to choose, and one tick says whether the note goes to its team once it joins."""
+def _step_down(minutes):
+    return minutes // STEP * STEP
 
+
+class LogForm(_DayForm):
+    """Start and End are times on the nonprofit's clock; an End at or before the Start is on the next day, and the minutes the two imply (15 minutes to 12 hours) are what `clean` hands on with the `window` they came from."""
+
+    start = forms.TypedChoiceField(label=_("Start"), choices=(), coerce=clock.parse)
+    end = forms.TypedChoiceField(label=_("End"), choices=(), coerce=clock.parse)
+    field_order = ["org", "worked_on", "start", "end", "description"]
+
+    def __init__(self, *args, event=None, org=None, **kwargs):
+        super().__init__(*args, event=event, org=org, **kwargs)
+        for name in ("start", "end"):
+            self.fields[name].choices = clock.steps()
+        self.fields["end"].help_text = _(
+            "An end at or before the start counts as the next day. One entry is 15 minutes to 12 hours."
+        )
+        here = event.org if event is not None else org
+        if here is not None and clock.zone_is_known(here, event):
+            zone = clock.zone_for(here, event)
+            self.fields["start"].help_text = _("Times are on the nonprofit's clock (%(zone)s).") % {
+                "zone": ZONES.get(zone, zone)
+            }
+        self.initial.setdefault("start", "09:00")
+        self.initial.setdefault("end", "10:00")
+        if event is not None:
+            length = _step_down(
+                min(int((event.ends_at - event.starts_at).total_seconds() // 60), MAX_ENTRY_MINUTES)
+            )
+            begin = event.local_start.replace(second=0, microsecond=0)
+            begin -= timedelta(minutes=begin.minute % STEP)
+            finish = (begin + timedelta(minutes=max(STEP, length))).astimezone(event.tz)
+            self.initial["start"], self.initial["end"] = (
+                begin.strftime("%H:%M"),
+                finish.strftime("%H:%M"),
+            )
+
+    def clean(self):
+        data = super().clean()
+        worked_on, start, end = data.get("worked_on"), data.get("start"), data.get("end")
+        org = self.event.org if self.event is not None else data.get("org")
+        if org is None or worked_on is None or start is None or end is None:
+            return data
+        try:
+            window = clock.window_for(worked_on, start, end, clock.zone_for(org, self.event))
+        except RuleError as error:
+            self.add_error("start", str(error))
+        else:
+            data["window"], data["minutes"] = window, window.minutes
+        return data
+
+
+class SelfReportForm(_DayForm):
+    """The same form for hours at a register entry nobody has claimed: the page names the nonprofit, so there is none to choose, a note keeps only its length (it has no clock times to keep), and one tick says whether the note goes to its team once it joins."""
+
+    minutes = forms.ChoiceField(label=_("How long?"), choices=())
     send_on_join = forms.BooleanField(
         label=_("Send to the team when it joins"),
         required=False,
@@ -74,7 +122,15 @@ class SelfReportForm(LogForm):
             "When this nonprofit joins Better Volunteer, your name and these hours go once to its team to verify. Untick to keep them private until you send them yourself."
         ),
     )
+    field_order = ["org", "worked_on", "minutes", "description", "send_on_join"]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         del self.fields["org"]
+        self.fields["minutes"].choices = [
+            (str(m), services.format_duration(m)) for m in range(STEP, MAX_ENTRY_MINUTES + 1, STEP)
+        ]
+        self.initial.setdefault("minutes", "60")
+
+    def clean_minutes(self):
+        return int(self.cleaned_data["minutes"])

@@ -1,6 +1,7 @@
 """Hours page tests: logging by hand and for a day joined, the queue and review pages, the totals on home and the dashboard, and right-to-left layout."""
 
 import json
+import re
 from datetime import timedelta
 
 import pytest
@@ -15,7 +16,12 @@ from .conftest import log_hours, member_of, yesterday
 
 
 def form(org=None, **fields):
-    data = {"worked_on": yesterday().isoformat(), "minutes": "90", "description": "Packed boxes"}
+    data = {
+        "worked_on": yesterday().isoformat(),
+        "start": "09:00",
+        "end": "10:30",
+        "description": "Packed boxes",
+    }
     if org is not None:
         data["org"] = org.pk
     return {**data, **fields}
@@ -40,25 +46,32 @@ def test_the_form_explains_each_mistake_in_place(client, org, volunteer, other_o
     assert "Hours can only be logged for days that have started." in page
     page = client.post(reverse("hours:new"), form(other_org)).content.decode()
     assert "Select a valid choice" in page  # a business is not on the list
-    page = client.post(reverse("hours:new"), form(org, minutes="7")).content.decode()
+    page = client.post(reverse("hours:new"), form(org, start="09:07")).content.decode()
     assert "Select a valid choice" in page
     assert not HourEntry.objects.exists()
 
 
-def test_hours_for_a_day_joined_fix_the_organization_and_the_date(client, org, held_day, volunteer):
+def test_hours_for_a_day_joined_fix_the_organization_and_the_date(
+    client, org, morning_day, volunteer
+):
     client.force_login(volunteer)
-    page = client.get(f"{reverse('hours:new')}?day={held_day.pk}").content.decode()
-    assert held_day.title in page and 'name="org"' not in page
-    assert f'value="{held_day.local_start.date().isoformat()}"' in page
-    assert '<option value="180" selected>3 h</option>' in page  # the day's own length
+    page = client.get(f"{reverse('hours:new')}?day={morning_day.pk}").content.decode()
+    assert morning_day.title in page and 'name="org"' not in page
+    assert f'value="{morning_day.local_start.date().isoformat()}"' in page
+    start, end = re.findall(r'<option value="(\d\d:\d\d)" selected>', page)
+    assert (start, end) == ("09:00", "12:00")  # the day's own start, rounded down, and its length
     client.post(
         reverse("hours:new"),
         form(
-            None, minutes="180", worked_on=held_day.local_start.date().isoformat(), day=held_day.pk
+            None,
+            start=start,
+            end=end,
+            worked_on=morning_day.local_start.date().isoformat(),
+            day=morning_day.pk,
         ),
     )
     entry = HourEntry.objects.get()
-    assert (entry.org, entry.event, entry.minutes) == (org, held_day, 180)
+    assert (entry.org, entry.event, entry.minutes) == (org, morning_day, 180)
 
 
 def test_a_day_the_person_did_not_join_is_not_found(client, org, held_day, second_volunteer):

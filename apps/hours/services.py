@@ -13,6 +13,7 @@ from apps.events.models import Event
 from apps.orgs.models import Organization
 from apps.orgs.services import RuleError
 
+from . import clock
 from .models import ACTIVE, MAX_ENTRY_MINUTES, HourAudit, HourEntry
 
 DECIDERS = (
@@ -105,18 +106,25 @@ def _audit(entry, actor, action, note=""):
     HourAudit.objects.create(entry=entry, actor=actor, action=action, note=note)
 
 
-def check_new(user, org, worked_on, minutes, event=None, noted_on=None):
-    """Every limit on new hours, as a RuleError the person can read; `noted_on` is the day a note was written, from which its 60 days run (H1). Writes nothing, so a waiting note can be asked."""
+def check_new(user, org, worked_on, minutes, event=None, noted_on=None, window=None):
+    """Every limit on new hours, as a RuleError the person can read; `noted_on` is the day a note was written, from which its 60 days run (H1); a `window` (H2, `clock.Window`) must be the one the date and minutes describe and clashes with no timed hours. Writes nothing, so a waiting note can be asked."""
     if not takes_hours(org):
         raise RuleError(_("This organization is not taking hours yet."))
     check_date(worked_on, noted_on)
     check_minutes(minutes)
+    if window is not None:
+        clock.check_window(user, window, worked_on, minutes)
     mine = HourEntry.objects.filter(user=user, status__in=ACTIVE)
     if event is not None:
         _check_event(user, org, event, worked_on, minutes)
         if mine.filter(event=event).exists():
             raise RuleError(_("You already logged hours for that volunteer day."))
-    if mine.filter(org=org, worked_on=worked_on, minutes=minutes).exists():
+    same = mine.filter(org=org, worked_on=worked_on, minutes=minutes)
+    if window is not None:
+        same = same.filter(
+            starts_at__isnull=True
+        )  # timed hours are told apart by the overlap check
+    if same.exists():
         raise RuleError(_("You already logged exactly these hours."))
     on_day = mine.filter(worked_on=worked_on).aggregate(total=Sum("minutes"))["total"] or 0
     if on_day + minutes > MAX_DAY_MINUTES:
@@ -132,12 +140,11 @@ def check_new(user, org, worked_on, minutes, event=None, noted_on=None):
 
 
 @transaction.atomic
-def log(user, org, worked_on, minutes, description="", event=None, noted_on=None):
-    """Record hours a volunteer says they gave; they wait for a team member of the organization. `noted_on` marks hours that began as a note at a register entry (H1)."""
-    get_user_model().objects.select_for_update().get(
-        pk=user.pk
-    )  # one person's entries, one at a time
-    check_new(user, org, worked_on, minutes, event, noted_on)
+def log(user, org, worked_on, minutes, description="", event=None, noted_on=None, window=None):
+    """Record hours a volunteer says they gave; they wait for a team member of the organization. `noted_on` marks hours that began as a note at a register entry (H1); `window` keeps the Start and End they were told with (H2)."""
+    # one person's entries, one at a time
+    get_user_model().objects.select_for_update().get(pk=user.pk)
+    check_new(user, org, worked_on, minutes, event, noted_on, window)
     entry = HourEntry.objects.create(
         user=user,
         org=org,
@@ -146,6 +153,7 @@ def log(user, org, worked_on, minutes, description="", event=None, noted_on=None
         minutes=minutes,
         description=description.strip()[:200],
         noted_on=noted_on,
+        **(window._asdict() if window else {}),
     )
     _audit(entry, user, "submitted", _("Noted before the nonprofit joined.") if noted_on else "")
     return entry
@@ -276,6 +284,9 @@ def export(user):
             "description": entry.description,
             "status": entry.status,
             "noted_on": entry.noted_on.isoformat() if entry.noted_on else None,
+            "starts_at": entry.starts_at.isoformat() if entry.starts_at else None,
+            "ends_at": entry.ends_at.isoformat() if entry.ends_at else None,
+            "tz": entry.tz,
             "decided_at": entry.decided_at.isoformat() if entry.decided_at else None,
             "decision_note": entry.decision_note,
             "trail": [

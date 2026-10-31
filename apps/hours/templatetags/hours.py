@@ -9,6 +9,7 @@ from django.utils.html import format_html
 from django.utils.timesince import timesince
 from django.utils.translation import gettext as _
 
+from apps.hours import clock
 from apps.hours.services import format_duration
 
 register = template.Library()
@@ -18,6 +19,19 @@ register = template.Library()
 def duration(minutes):
     """Minutes as words; the bdi keeps "2 h 30 min" in order inside a right-to-left line."""
     return format_html("<bdi>{}</bdi>", format_duration(minutes or 0))
+
+
+@register.filter
+def times(entry):
+    """The clock times of hours logged with a Start and End, on the clock of the place and in the reader's format; empty for hours logged by length only."""
+    window = entry.local_times
+    if window is None:
+        return ""
+    begin, end = window
+    text = f"{clock.show(begin.time())} – {clock.show(end.time())}"
+    if end.date() != begin.date():
+        text = _("%(span)s (next day)") % {"span": text}
+    return format_html("<bdi>{}</bdi>", text)
 
 
 @register.filter
