@@ -1,0 +1,17 @@
+{# The one switch: off until the member turns it on; says what others see (name and fruit level), what they never see, and that both people must have it on. A plain POST form, so it works without JavaScript. #}
+{% load i18n %}<section class="section people-section" id="optin" aria-labelledby="optin-title">
+  <h2 id="optin-title">{% translate "Let people find you" %}</h2>
+  <form class="card people-card" method="post" action="{% url 'social:optin' %}">
+    {% csrf_token %}
+    {% if page.preference.discoverable %}
+    <p class="people-state"><span class="chip">{% translate "On" %}</span> <span>{% translate "People you volunteered beside can see your name and fruit level, if they have this on too." %}</span></p>
+    <input type="hidden" name="discoverable" value="off">
+    <button class="btn btn-outline" type="submit">{% translate "Turn off" %}</button>
+    {% else %}
+    <p class="people-state"><span class="chip">{% translate "Off" %}</span> <span>{% translate "Nobody can see you, and you see nobody, until you turn this on." %}</span></p>
+    <input type="hidden" name="discoverable" value="on">
+    <button class="btn btn-primary" type="submit">{% translate "Let people I volunteered beside find me" %}</button>
+    {% endif %}
+    <p class="people-fineprint">{% translate "Two people appear to each other only when both have this on and both had hours verified on the same volunteer day. They see your name and fruit level. They never see your email address, which nonprofit, the date or the place. Turn it off at any time: you disappear at once, and what you follow is kept." %}</p>
+  </form>
+</section>

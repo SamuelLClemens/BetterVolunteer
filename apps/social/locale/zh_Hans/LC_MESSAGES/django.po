@@ -1,0 +1,230 @@
+#
+msgid ""
+msgstr ""
+"Language: zh_Hans\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/social/invite.py
+msgid "I use Better Volunteer to log my volunteer hours. You are welcome to join: %(url)s"
+msgstr ""
+
+#: apps/social/meet.py
+msgid "A Better Volunteer"
+msgstr ""
+
+#: apps/social/services.py
+msgid "You follow as many people as the pilot allows. Stop following someone to follow another."
+msgstr ""
+
+#: apps/social/templates/social/_following.html
+msgid "People you follow"
+msgstr ""
+
+#: apps/social/templates/social/_following.html
+msgid "Turn the switch on to follow people. Anyone you already follow is kept and returns here."
+msgstr ""
+
+#: apps/social/templates/social/_following.html
+msgid "You are not following anyone yet"
+msgstr ""
+
+#: apps/social/templates/social/_following.html
+msgid "Choose Follow beside someone you may have met."
+msgstr ""
+
+#: apps/social/templates/social/_following.html
+msgid "People following you: %(count)s"
+msgstr ""
+
+#: apps/social/templates/social/_invite.html
+msgid "Invite a friend"
+msgstr ""
+
+#: apps/social/templates/social/_invite.html
+msgid "Send this from your own phone. We never read your contacts, and the message holds no name or hours of yours."
+msgstr ""
+
+#: apps/social/templates/social/_invite.html
+msgid "Send by WhatsApp"
+msgstr ""
+
+#: apps/social/templates/social/_invite.html
+msgid "Send by text message"
+msgstr ""
+
+#: apps/social/templates/social/_invite.html
+msgid "Your invite link"
+msgstr ""
+
+#: apps/social/templates/social/_invite.html
+msgid "While Better Volunteer is open by invitation, a friend can join only if their email address is on the pilot list."
+msgstr ""
+
+#: apps/social/templates/social/_invite.html
+msgid "Friends who joined with your link: %(count)s"
+msgstr ""
+
+#: apps/social/templates/social/_met.html
+msgid "People you may have met"
+msgstr ""
+
+#: apps/social/templates/social/_met.html
+msgid "Turn on to see who you volunteered beside"
+msgstr ""
+
+#: apps/social/templates/social/_met.html
+msgid "Suggestions stay hidden until you choose."
+msgstr ""
+
+#: apps/social/templates/social/_met.html
+msgid "Go to the switch"
+msgstr ""
+
+#: apps/social/templates/social/_met.html
+msgid "You and each person below had hours verified on the same volunteer day, and you both have this turned on."
+msgstr ""
+
+#: apps/social/templates/social/_met.html
+msgid "No one to suggest yet"
+msgstr ""
+
+#: apps/social/templates/social/_met.html
+msgid "After a volunteer day beside someone who also has this turned on, and once your hours are verified, they appear here."
+msgstr ""
+
+#: apps/social/templates/social/_met.html
+msgid "Find a volunteer day"
+msgstr ""
+
+#: apps/social/templates/social/_met.html
+msgid "People you hid: %(count)s"
+msgstr ""
+
+#: apps/social/templates/social/_optin.html
+msgid "Let people find you"
+msgstr ""
+
+#: apps/social/templates/social/_optin.html
+msgid "On"
+msgstr ""
+
+#: apps/social/templates/social/_optin.html
+msgid "People you volunteered beside can see your name and fruit level, if they have this on too."
+msgstr ""
+
+#: apps/social/templates/social/_optin.html
+msgid "Turn off"
+msgstr ""
+
+#: apps/social/templates/social/_optin.html
+msgid "Off"
+msgstr ""
+
+#: apps/social/templates/social/_optin.html
+msgid "Nobody can see you, and you see nobody, until you turn this on."
+msgstr ""
+
+#: apps/social/templates/social/_optin.html
+msgid "Let people I volunteered beside find me"
+msgstr ""
+
+#: apps/social/templates/social/_optin.html
+msgid "Two people appear to each other only when both have this on and both had hours verified on the same volunteer day. They see your name and fruit level. They never see your email address, which nonprofit, the date or the place. Turn it off at any time: you disappear at once, and what you follow is kept."
+msgstr ""
+
+#: apps/social/templates/social/_person.html
+msgid "Follow"
+msgstr ""
+
+#: apps/social/templates/social/_person.html
+msgid "Not now"
+msgstr ""
+
+#: apps/social/templates/social/_person.html
+msgid "Stop following"
+msgstr ""
+
+#: apps/social/templates/social/_person.html
+msgid "Show again"
+msgstr ""
+
+#: apps/social/templates/social/_person.html
+msgid "View profile"
+msgstr ""
+
+#: apps/social/templates/social/invite.html
+msgid "You are invited"
+msgstr ""
+
+#: apps/social/templates/social/invite.html
+msgid "Better Volunteer"
+msgstr ""
+
+#: apps/social/templates/social/invite.html
+msgid "You are invited to Better Volunteer"
+msgstr ""
+
+#: apps/social/templates/social/invite.html
+msgid "Volunteers here log their hours, checked by location, a QR code or the organizer, and climb 30 fruit levels."
+msgstr ""
+
+#: apps/social/templates/social/invite.html
+msgid "You are already a member."
+msgstr ""
+
+#: apps/social/templates/social/invite.html
+msgid "Go to my home"
+msgstr ""
+
+#: apps/social/templates/social/invite.html
+msgid "Join"
+msgstr ""
+
+#: apps/social/templates/social/invite.html
+msgid "Log in"
+msgstr ""
+
+#: apps/social/templates/social/invite.html
+msgid "Better Volunteer is open by invitation while it is in pilot: you can join if your email address is on the pilot list."
+msgstr ""
+
+#: apps/social/templates/social/people.html
+msgid "People"
+msgstr ""
+
+#: apps/social/templates/social/people.html
+msgid "Community"
+msgstr ""
+
+#: apps/social/templates/social/people.html
+msgid "Meet the neighbours you volunteered beside, follow the ones you want to stay in touch with, and invite a friend. It is private until you choose."
+msgstr ""
+
+#: apps/social/views.py
+msgid "Choose whether people you volunteered beside can find you."
+msgstr ""
+
+#: apps/social/views.py
+msgid "Done. People you volunteered beside can now find you."
+msgstr ""
+
+#: apps/social/views.py
+msgid "Done. Nobody can find you now. What you follow and hid is kept for when you turn it on."
+msgstr ""
+
+#: apps/social/views.py
+msgid "You now follow them."
+msgstr ""
+
+#: apps/social/views.py
+msgid "You stopped following them."
+msgstr ""
+
+#: apps/social/views.py
+msgid "Hidden. You can show them again below."
+msgstr ""
+
+#: apps/social/views.py
+msgid "They can appear in your suggestions again."
+msgstr ""

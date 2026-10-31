@@ -1,0 +1,20 @@
+{# People you may have met: shown only when the member opted in; each card has Follow and Not now. Every empty state names the next step. #}
+{% load i18n %}<section class="section people-section" aria-labelledby="met-title">
+  <h2 id="met-title">{% translate "People you may have met" %}</h2>
+  {% if not page.preference.discoverable %}
+  <div class="empty">{% include "core/_icon.html" with name="people" %}<h3>{% translate "Turn on to see who you volunteered beside" %}</h3>
+    <p>{% translate "Suggestions stay hidden until you choose." %} <a href="#optin">{% translate "Go to the switch" %}</a></p>
+  </div>
+  {% elif page.suggestions %}
+  <p class="people-note">{% translate "You and each person below had hours verified on the same volunteer day, and you both have this turned on." %}</p>
+  <ul class="people-list">{% for person in page.suggestions %}{% include "social/_person.html" with mode="suggest" %}{% endfor %}</ul>
+  {% else %}
+  <div class="empty">{% include "core/_icon.html" with name="people" %}<h3>{% translate "No one to suggest yet" %}</h3>
+    <p>{% translate "After a volunteer day beside someone who also has this turned on, and once your hours are verified, they appear here." %} <a href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a></p>
+  </div>
+  {% endif %}
+  {% if page.hidden %}<details class="people-hidden">
+    <summary>{% blocktranslate trimmed with count=page.hidden|length %}People you hid: {{ count }}{% endblocktranslate %}</summary>
+    <ul class="people-list">{% for person in page.hidden %}{% include "social/_person.html" with mode="hidden" %}{% endfor %}</ul>
+  </details>{% endif %}
+</section>

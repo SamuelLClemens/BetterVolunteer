@@ -34,9 +34,10 @@ def test_each_badge_has_rising_tiers_and_a_unique_slug():
         assert len(badge.tiers) >= 2
 
 
-def test_only_regular_can_be_earned_today_and_the_rest_name_the_slice_they_wait_for():
-    waiting = {b.slug: b.needs for b in badges.all_badges() if b.measure not in badges.MEASURES}
-    assert "regular" not in waiting and len(waiting) == 5 and all(waiting.values())
+def test_only_regular_and_connector_can_be_earned_today_and_the_rest_name_the_slice_they_wait_for():
+    waiting = {b.slug: b.needs for b in badges.all_badges() if not badges.buildable(b.measure)}
+    assert {"regular", "connector"}.isdisjoint(waiting) and len(waiting) == 4
+    assert all(waiting.values())
 
 
 def test_weeks_in_a_row_counts_calendar_weeks_with_a_verified_hour():
@@ -66,8 +67,15 @@ def test_no_badge_below_four_weeks_then_bronze_silver_and_gold():
 
 
 def test_a_measure_that_is_not_built_never_earns_anything():
-    values = {"people_invited": 99, "reviews_written": 99}
+    values = {"benefits_donated": 99, "reviews_written": 99}
     assert badges.earned(values) == [] and badges.next_goal(values) is None
+
+
+def test_connector_is_earned_from_friends_who_joined_but_never_sets_the_goal():
+    assert badges.earned({"people_invited": 0}) == []
+    one = badges.earned({"people_invited": 1})[0]
+    assert (one.badge.slug, one.tier.name, one.next_tier.name) == ("connector", "Bronze", "Silver")
+    assert badges.next_goal({"people_invited": 0}) is None, "the goal sentence is about weeks only"
 
 
 def test_the_next_goal_is_the_nearest_unreached_tier():

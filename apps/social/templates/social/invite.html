@@ -1,0 +1,20 @@
+{# Where an invite link lands: the same page for every code, naming nobody. Join and Log in, or the way home for a member. noindex. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "You are invited" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'social/social.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Better Volunteer" %}</p>
+  <h1 id="page-title">{% translate "You are invited to Better Volunteer" %}</h1>
+  <p class="lead">{% translate "Volunteers here log their hours, checked by location, a QR code or the organizer, and climb 30 fruit levels." %}</p>
+  {% if user.is_authenticated %}
+  <p>{% translate "You are already a member." %}</p>
+  <div class="actions"><a class="btn btn-primary" href="{% url 'home:index' %}">{% translate "Go to my home" %}</a></div>
+  {% else %}
+  <div class="actions"><a class="btn btn-primary" href="{% url 'accounts:join' %}?as=member">{% translate "Join" %}</a><a class="btn btn-outline" href="{% url 'accounts:login' %}">{% translate "Log in" %}</a></div>
+  {% if invite_only %}<p class="invite-pilot">{% translate "Better Volunteer is open by invitation while it is in pilot: you can join if your email address is on the pilot list." %}</p>{% endif %}
+  {% endif %}
+</section>
+{% endblock %}

@@ -161,11 +161,14 @@ def test_the_feed_shows_each_kind_of_bubble(client, busy, org):
     assert "Sharing with your community is coming soon" in html
 
 
-def test_there_is_no_dead_post_box_and_no_invite_box(client, busy):
+def test_there_is_no_dead_post_box_and_invite_a_friend_is_a_link_not_a_box(client, busy):
     html = page(client, busy)
     assert "<textarea" not in html
-    for text in ("Invite a friend", "Post :", ">Post<", "Your Community", "View more"):
+    for text in ("Post :", ">Post<", "Your Community", "View more"):
         assert text not in html
+    assert (
+        f'href="{reverse("social:people")}#invite"' in html
+    )  # C12: the invite lives on the people page
 
 
 def test_the_small_calendar_links_to_the_full_one(client, busy):

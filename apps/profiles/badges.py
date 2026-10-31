@@ -71,6 +71,13 @@ def weeks_in_a_row(dates):
 
 # Every measure that can be worked out today, from the dates of a member's verified hours.
 MEASURES = {"weeks_in_a_row": weeks_in_a_row}
+# Measures another app supplies when the page is built: friends who joined through an invite link (apps/social).
+FROM_OTHER_APPS = ("people_invited",)
+
+
+def buildable(measure):
+    """Whether a badge's measure can be worked out today."""
+    return measure in MEASURES or measure in FROM_OTHER_APPS
 
 
 @cache
@@ -98,7 +105,7 @@ def earned(values):
     won = []
     for badge in all_badges():
         value = values.get(badge.measure)
-        if value is None or badge.measure not in MEASURES:
+        if value is None or not buildable(badge.measure):
             continue  # its measure is not built yet
         reached = [tier for tier in badge.tiers if value >= tier.at]
         if reached:

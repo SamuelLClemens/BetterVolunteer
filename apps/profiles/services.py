@@ -11,6 +11,7 @@ from apps.accounts import services as accounts
 from apps.events.models import EventCause
 from apps.hours.models import HourEntry
 from apps.levels import services as levels
+from apps.social import invite
 
 from . import badges, thermometer
 from .models import PUBLIC, VISIBILITIES, Profile
@@ -123,12 +124,13 @@ class ProfileView:
 
 
 def build(profile):
-    """Everything the page shows for this profile's owner, in four queries once the profile is loaded."""
+    """Everything the page shows for this profile's owner, in five queries once the profile is loaded."""
     user = profile.user
     minutes_stats = stats_for(user)
     standing = levels.standing_for(minutes_stats.minutes)
     dates = _verified(user).values_list("worked_on", flat=True).distinct()
     values = badges.values_for(dates)
+    values["people_invited"] = invite.people_joined(user)  # the Connector badge (C12)
     return ProfileView(
         profile=profile,
         name=user.display_name.strip(),
