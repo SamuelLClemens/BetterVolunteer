@@ -74,7 +74,13 @@ def changes(entry, worked_on, minutes, description, window):
 def _lock(user, entry):
     """One person's entries, one at a time (as `services.log`), then the entry itself, which must be theirs."""
     get_user_model().objects.select_for_update().get(pk=user.pk)
-    entry = HourEntry.objects.select_for_update().select_related("org", "event").get(pk=entry.pk)
+    entry = (
+        HourEntry.objects.select_for_update(
+            of=("self",)
+        )  # the joined event may be empty: PostgreSQL cannot lock that side
+        .select_related("org", "event")
+        .get(pk=entry.pk)
+    )
     if entry.user_id != user.pk:
         raise RuleError(_("These are not your hours."))
     return entry
