@@ -354,7 +354,7 @@ Open only the files a task needs.
 - `apps/orgs/tests/conftest.py` (158) Shared fixtures for organization tests: synthetic people at example.com and organizations in each state.
 - `apps/orgs/tests/test_accounts_link.py` (60) Tests for how organizations meet accounts: where people start, deleting an account, and the data export.
 - `apps/orgs/tests/test_admin.py` (60) Admin tests: only staff reach the review list, and approving records who decided and when.
-- `apps/orgs/tests/test_dashboard.py` (180) Dashboard tests: what each kind of organization shows, which controls each role sees, the sponsorship plan hook and the query budget.
+- `apps/orgs/tests/test_dashboard.py` (184) Dashboard tests: what each kind of organization shows, which controls each role sees, the sponsorship plan hook and the query budget.
 - `apps/orgs/tests/test_listed.py` (262) Unclaimed page tests (G1): search by name, other-language name and number; the page for a register entry; the claim that starts from it and reaches the admin.
 - `apps/orgs/tests/test_manage.py` (87) Manage page tests: anonymous, other-organization and team access to the dashboard and page editor, and the navigation context.
 - `apps/orgs/tests/test_pages.py` (57) Public page tests: an approved organization is visible to everyone, the others only to their own team.
