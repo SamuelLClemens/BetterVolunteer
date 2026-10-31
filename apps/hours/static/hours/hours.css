@@ -132,3 +132,46 @@ main.auth .hours-notice {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
+
+/* Log hours (H1): one search row on wide screens, a stacked form on phones; each result is a card with one action. "Noted on" marks hours that began as a note */
+.hours-find {
+  display: grid;
+  gap: var(--s-3);
+  margin-block-end: var(--s-5);
+}
+
+.hours-find .btn {
+  justify-self: start;
+}
+
+@media (min-width: 700px) {
+  .hours-find {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+
+  .hours-find .btn {
+    margin-block-start: var(--s-6);
+  }
+}
+
+.hours-results {
+  grid-template-columns: 1fr;
+}
+
+.hours-results h2,
+.hours-results h3 {
+  max-inline-size: none;
+  margin: 0;
+  font-size: var(--fs-2);
+  overflow-wrap: anywhere;
+}
+
+.hours-results .btn {
+  margin-block-start: var(--s-3);
+}
+
+.hours-meta,
+.entry-noted {
+  color: var(--text-muted);
+}

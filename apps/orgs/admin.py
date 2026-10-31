@@ -7,7 +7,7 @@ from django.utils import timezone
 from django.utils.html import format_html, format_html_join
 from django.utils.safestring import mark_safe
 
-from . import documents, services
+from . import services
 from .models import ClaimDocument, Membership, Organization, RegistryClaim, TeamInvite
 from .registry import services as registry
 
@@ -113,8 +113,10 @@ class OrganizationAdmin(admin.ModelAdmin):
         if "status" in form.changed_data:
             obj.reviewed_by, obj.reviewed_at = request.user, timezone.now()
         super().save_model(request, obj, form, change)
-        if "status" in form.changed_data and obj.status != "pending":
-            documents.purge(obj)  # a decision made on the edit form deletes the proof too
+        if "status" in form.changed_data:
+            services.settled(
+                obj
+            )  # a decision made on the edit form deletes the proof and announces an approval too
 
     @admin.action(description="Approve the selected organizations")
     def approve(self, request, queryset):

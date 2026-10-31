@@ -1,4 +1,4 @@
-"""A volunteer's own hours: totals and entries, logging hours (by hand or for a day joined) and withdrawing waiting ones."""
+"""A volunteer's own hours: totals and entries, logging hours (found by one search, by hand or for a day joined) and withdrawing waiting ones."""
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -10,7 +10,7 @@ from django.views.decorators.http import require_http_methods, require_POST, req
 from apps.events.models import Event
 from apps.orgs.services import RuleError
 
-from . import selfreport, services
+from . import find, selfreport, services
 from .forms import LogForm
 from .models import HourEntry
 
@@ -38,11 +38,20 @@ def mine(request):
     return render(request, "hours/mine.html", context)
 
 
+def chosen_org(request):
+    """The nonprofit that has joined and that the search chose (`?org=<slug>`) or the form carries (`org=<id>`), or None."""
+    open_orgs = services.open_orgs()
+    slug, pk = request.GET.get("org"), request.POST.get("org", "")
+    if slug:
+        return open_orgs.filter(slug=slug).first()
+    return open_orgs.filter(pk=pk).first() if pk.isdigit() else None
+
+
 @require_http_methods(["GET", "POST"])
 @login_required
 @never_cache
 def new(request):
-    """Log hours; `?day=<id>` fixes the organization and date to a volunteer day the person joined."""
+    """Log hours. With no nonprofit chosen the page is one search (joined nonprofits and both registers); `?org=<slug>` then shows the form for one that has joined, and `?day=<id>` fixes the organization and date to a volunteer day the person joined."""
     event = None
     day = request.GET.get("day") or request.POST.get("day")
     if day:
@@ -51,7 +60,8 @@ def new(request):
             pk=day if day.isdigit() else 0,
             signups__user=request.user,
         )
-    form = LogForm(request.POST or None, event=event)
+    chosen = None if event else chosen_org(request)
+    form = LogForm(request.POST or None, event=event, org=chosen)
     if request.method == "POST" and form.is_valid():
         try:
             services.log(
@@ -69,7 +79,10 @@ def new(request):
                 request, _("Your hours are logged. They count once the organization verifies them.")
             )
             return redirect("hours:mine")
-    return render(request, "hours/new.html", {"form": form, "event": event})
+    context = {"form": form, "event": event, "chosen": chosen}
+    if event is None and chosen is None:
+        context.update(find.look(request.user, request.GET.get("q", "")))
+    return render(request, "hours/new.html", context)
 
 
 @require_POST

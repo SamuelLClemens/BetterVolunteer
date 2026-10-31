@@ -1,5 +1,6 @@
-"""Self-reported hours at an unclaimed nonprofit (G1b): noted by the volunteer, seen by nobody else, counted toward nothing until the nonprofit has joined and a coordinator verifies them."""
+"""Self-reported hours at an unclaimed nonprofit (G1b): noted by the volunteer, seen by nobody else, counted toward nothing until the nonprofit has joined and a coordinator verifies them. When it joins, each ticked note is sent once (H1)."""
 
+import logging
 from urllib.parse import quote
 
 from django.contrib.auth import get_user_model
@@ -16,10 +17,11 @@ from .models import ACTIVE, HourEntry, SelfReportedHours
 
 MAX_WAITING_PER_NONPROFIT = 10  # the same brakes as hours at a claimed nonprofit (`services`)
 MAX_WAITING = 30
+logger = logging.getLogger(__name__)
 
 
 def of_user(user):
-    """The person's own notes that were not sent or withdrawn, newest date first; each carries `page_state` ("unclaimed", "waiting" or "claimed") and `claimed_org`, the nonprofit once it has joined."""
+    """The person's own notes that were not sent or withdrawn, newest date first; each carries `page_state` ("unclaimed", "waiting" or "claimed"), `claimed_org`, the nonprofit once it has joined, and `held`, what still stops it being sent there ("" when nothing does)."""
     rows = list(SelfReportedHours.objects.filter(user=user, status="reported"))
     joined = {}
     for row in rows:
@@ -27,7 +29,17 @@ def of_user(user):
         if key not in joined:
             joined[key] = listing.state(*key)
         row.page_state, row.claimed_org = joined[key]
+        row.held = why_waiting(user, row, row.claimed_org) if row.claimed_org else ""
     return rows
+
+
+def why_waiting(user, row, org):
+    """The first limit `services.log` would refuse this note for at the nonprofit that has joined, as a sentence, or "" when it can be sent now. Asked on every read and never stored, so it clears the moment the limit does."""
+    try:
+        services.check_new(user, org, row.worked_on, row.minutes, noted_on=row.created_at.date())
+    except RuleError as error:
+        return str(error)
+    return ""
 
 
 def waiting_minutes(user):
@@ -37,7 +49,7 @@ def waiting_minutes(user):
 
 
 @transaction.atomic
-def report(user, country, number, worked_on, minutes, description=""):
+def report(user, country, number, worked_on, minutes, description="", send_on_join=True):
     """Note hours at an active register entry that no approved nonprofit has claimed. They wait for the nonprofit to join."""
     get_user_model().objects.select_for_update().get(
         pk=user.pk
@@ -84,6 +96,7 @@ def report(user, country, number, worked_on, minutes, description=""):
         worked_on=worked_on,
         minutes=minutes,
         description=description.strip()[:200],
+        send_on_join=send_on_join,
     )
 
 
@@ -101,27 +114,77 @@ def withdraw(user, row):
 
 @transaction.atomic
 def send(user, row):
-    """Once the nonprofit has joined, hand the note to its team as ordinary waiting hours.
-
-    This goes through `services.log`, so every limit for a claimed nonprofit applies (for example the 60 days
-    back); a team member verifies or declines the entry as any other. Nothing counts before that.
-    """
-    row = SelfReportedHours.objects.select_for_update().get(pk=row.pk)
+    """The volunteer sends one note by hand once the nonprofit has joined (the way for a note left unticked, or one a limit held back)."""
     if row.user_id != user.pk:
         raise RuleError(_("These are not your hours."))
+    return _send(row)
+
+
+@transaction.atomic
+def _send(row, org=None):
+    """Hand one unsent note to the team of the nonprofit that has joined, as ordinary waiting hours.
+
+    The note's row is locked and then marked sent, so two sends (a retry, a second approval, a tap at the same
+    moment) cannot both pass: each note becomes one entry, once. `services.log` applies every limit for a claimed
+    nonprofit, but counts the 60 days from the day the note was written (owner decision 6, 2026-10-30), so a
+    note stays sendable however long the nonprofit took. A team member verifies or declines it as any other.
+    """
+    row = (
+        SelfReportedHours.objects.select_for_update(of=("self",))
+        .select_related("user")
+        .get(pk=row.pk)
+    )
     if row.status != "reported":
         raise RuleError(_("Only hours that are still unsent can be sent."))
-    org = listing.state(row.country, row.identifier)[1]
+    org = org or listing.state(row.country, row.identifier)[1]
     if org is None:
         raise RuleError(
             _(
                 "This nonprofit has not joined Better Volunteer yet, so nobody can verify these hours."
             )
         )
-    entry = services.log(user, org, row.worked_on, row.minutes, row.description)
+    entry = services.log(
+        row.user,
+        org,
+        row.worked_on,
+        row.minutes,
+        row.description,
+        noted_on=row.created_at.date(),
+    )
     row.status, row.entry = "sent", entry
     row.save(update_fields=["status", "entry"])
     return entry
+
+
+def send_for_claim(org):
+    """A nonprofit's claim was approved: send each ticked, unsent note at its register number, oldest first.
+
+    Returns (sent, waiting). A note that a limit still stops stays waiting, untouched, for its volunteer, who is told
+    why on `/hours/` and may send it by hand once the limit clears. Running this again sends nothing twice.
+    """
+    claim = getattr(org, "registry_claim", None)
+    if org.kind != "nonprofit" or claim is None:
+        return 0, 0
+    rows = SelfReportedHours.objects.filter(
+        country=claim.country, identifier=claim.identifier, status="reported", send_on_join=True
+    ).order_by("worked_on", "id")
+    sent = waiting = 0
+    for row in list(rows):
+        try:
+            _send(row, org)
+        except RuleError:
+            waiting += 1
+        else:
+            sent += 1
+    return sent, waiting
+
+
+def on_approved(sender, org, **kwargs):
+    """The receiver for the organization's approval signal (connected in `apps.py`)."""
+    sent, waiting = send_for_claim(org)
+    logger.info(
+        "claim approved for organization %s: %s notes sent, %s waiting", org.pk, sent, waiting
+    )
 
 
 def invite_links(name, page_url):
@@ -151,6 +214,7 @@ def export(user):
             "minutes": row.minutes,
             "description": row.description,
             "status": row.status,
+            "send_on_join": row.send_on_join,
         }
         for row in SelfReportedHours.objects.filter(user=user)
     ]

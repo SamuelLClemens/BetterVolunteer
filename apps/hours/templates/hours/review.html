@@ -15,6 +15,7 @@
     {% if entry.description %}<dt>{% translate "What they did" %}</dt><dd>{{ entry.description }}</dd>{% endif %}
     <dt>{% translate "Source" %}</dt><dd>{{ entry.get_source_display }}</dd>
     {% include "checkin/_facts.html" %}
+    {% if entry.noted_on %}<dt>{% translate "Noted" %}</dt><dd>{% blocktranslate trimmed with date=entry.noted_on|day %}Noted on {{ date }}, before this nonprofit joined{% endblocktranslate %}</dd>{% endif %}
     <dt>{% translate "Submitted" %}</dt><dd>{{ entry.created_at|moment }}</dd>
     <dt>{% translate "Status" %}</dt><dd class="entry-state status-{{ entry.status }}">{{ entry.get_status_display }}{% if entry.decision_note %} · {{ entry.decision_note }}{% endif %}</dd>
   </dl>

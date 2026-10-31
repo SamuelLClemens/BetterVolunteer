@@ -3,6 +3,7 @@
 <li class="card entry{% if overdue_list %} is-overdue{% endif %}">
   <h3><a href="{% url 'hours:review' org=org.slug pk=entry.pk %}">{{ entry.user.display_name|default:_("Volunteer") }}</a></h3>
   <p>{{ entry.worked_on|day }} · {{ entry.minutes|duration }}</p>
+  {% if entry.noted_on %}<p class="entry-noted">{% blocktranslate trimmed with date=entry.noted_on|day %}Noted on {{ date }}{% endblocktranslate %}</p>{% endif %}
   {% if entry.event %}<p>{{ entry.event.title }}</p>{% endif %}
   {% if entry.description %}<p>{{ entry.description }}</p>{% endif %}
   {% if entry.source != "manual" %}<p>{{ entry.get_source_display }}</p>{% if entry.checkin.flags %}<ul class="flags">{% for label in entry.checkin.flag_labels %}<li>{{ label }}</li>{% endfor %}</ul>{% endif %}{% endif %}

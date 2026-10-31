@@ -60,9 +60,9 @@ def open_orgs():
 # --- Checks shared by the form and the rules -----------------------------------------------------
 
 
-def check_date(worked_on):
-    """Not in the future (a day of slack covers people ahead of UTC) and not too long ago."""
-    today = timezone.now().date()
+def check_date(worked_on, today=None):
+    """Not in the future (a day of slack covers people ahead of UTC) and not too long ago, counted from `today` (a note's own day when it is sent later, H1)."""
+    today = today or timezone.now().date()
     if worked_on > today + timedelta(days=1):
         raise RuleError(_("Hours can only be logged for days that have started."))
     if worked_on < today - timedelta(days=MAX_BACKDATE_DAYS):
@@ -105,15 +105,11 @@ def _audit(entry, actor, action, note=""):
     HourAudit.objects.create(entry=entry, actor=actor, action=action, note=note)
 
 
-@transaction.atomic
-def log(user, org, worked_on, minutes, description="", event=None):
-    """Record hours a volunteer says they gave; they wait for a team member of the organization."""
-    get_user_model().objects.select_for_update().get(
-        pk=user.pk
-    )  # one person's entries, one at a time
+def check_new(user, org, worked_on, minutes, event=None, noted_on=None):
+    """Every limit on new hours, as a RuleError the person can read; `noted_on` is the day a note was written, from which its 60 days run (H1). Writes nothing, so a waiting note can be asked."""
     if not takes_hours(org):
         raise RuleError(_("This organization is not taking hours yet."))
-    check_date(worked_on)
+    check_date(worked_on, noted_on)
     check_minutes(minutes)
     mine = HourEntry.objects.filter(user=user, status__in=ACTIVE)
     if event is not None:
@@ -133,6 +129,15 @@ def log(user, org, worked_on, minutes, description="", event=None):
         raise RuleError(
             _("Too many of your hours are waiting. Please wait for them to be decided.")
         )
+
+
+@transaction.atomic
+def log(user, org, worked_on, minutes, description="", event=None, noted_on=None):
+    """Record hours a volunteer says they gave; they wait for a team member of the organization. `noted_on` marks hours that began as a note at a register entry (H1)."""
+    get_user_model().objects.select_for_update().get(
+        pk=user.pk
+    )  # one person's entries, one at a time
+    check_new(user, org, worked_on, minutes, event, noted_on)
     entry = HourEntry.objects.create(
         user=user,
         org=org,
@@ -140,8 +145,9 @@ def log(user, org, worked_on, minutes, description="", event=None):
         worked_on=worked_on,
         minutes=minutes,
         description=description.strip()[:200],
+        noted_on=noted_on,
     )
-    _audit(entry, user, "submitted")
+    _audit(entry, user, "submitted", _("Noted before the nonprofit joined.") if noted_on else "")
     return entry
 
 
@@ -269,6 +275,7 @@ def export(user):
             "minutes": entry.minutes,
             "description": entry.description,
             "status": entry.status,
+            "noted_on": entry.noted_on.isoformat() if entry.noted_on else None,
             "decided_at": entry.decided_at.isoformat() if entry.decided_at else None,
             "decision_note": entry.decision_note,
             "trail": [

@@ -1,7 +1,10 @@
 """Organization rules: who may see, edit and run a team, registration, approval, invitations and the hand-over when an owner leaves."""
 
+import logging
+
 from django.db import IntegrityError, transaction
 from django.db.models import Case, IntegerField, When
+from django.dispatch import Signal
 from django.utils import timezone
 from django.utils.crypto import get_random_string
 from django.utils.text import slugify
@@ -16,6 +19,8 @@ from .registry import services as registry
 MAX_OWNED = 5  # organizations one person may own: a brake on spam registrations
 RESERVED_SLUGS = {"new"}  # path words that sit where a slug would
 MANAGERS = ("owner", "admin")
+logger = logging.getLogger(__name__)
+approved = Signal()  # sent with `org` when an administrator approves an organization; apps that hold work waiting for it listen (hours sends the noted hours, H1)
 
 
 class RuleError(Exception):
@@ -110,8 +115,20 @@ def review(org, status, reviewer, note=""):
     org.status, org.status_note = status, note
     org.reviewed_by, org.reviewed_at = reviewer, timezone.now()
     org.save(update_fields=["status", "status_note", "reviewed_by", "reviewed_at"])
-    if status != "pending":
-        documents.purge(org)  # the proof is deleted once the claim is decided (legal item 18)
+    settled(org)
+
+
+def settled(org):
+    """What follows a decision, whether it came from the Approve action or from the edit form: the proof is deleted once the claim is decided (legal item 18), and an approval is announced.
+
+    A listener that fails is logged and never undoes the approval; the listeners keep their own work safe to repeat.
+    """
+    if org.status != "pending":
+        documents.purge(org)
+    if org.status == "approved":
+        for receiver, answer in approved.send_robust(sender=Organization, org=org):
+            if isinstance(answer, Exception):
+                logger.error("approval listener %r failed", receiver, exc_info=answer)
 
 
 # --- The team ---------------------------------------------------------------------------------
