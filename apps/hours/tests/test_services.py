@@ -5,7 +5,7 @@ from datetime import timedelta
 import pytest
 from django.utils import timezone
 
-from apps.hours import services
+from apps.hours import export, services
 from apps.hours.models import HourEntry
 from apps.orgs.services import RuleError
 
@@ -200,7 +200,7 @@ def test_old_waiting_hours_are_overdue_and_listed_first(org, volunteer, second_v
 def test_the_export_lists_hours_with_their_trail(org, volunteer, coordinator):
     entry = log_hours(volunteer, org)
     services.decide(member_of(org, coordinator), entry, "verified")
-    (row,) = services.export(volunteer)
+    (row,) = export.rows(volunteer)
     assert (row["organization"], row["minutes"], row["status"]) == ("City Shelter", 60, "verified")
     assert [step["action"] for step in row["trail"]] == ["submitted", "verified"]
     assert "cora" not in str(row).lower()  # the verifier's name is not part of the volunteer's data

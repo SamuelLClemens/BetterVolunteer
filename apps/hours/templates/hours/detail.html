@@ -1,0 +1,44 @@
+{# One of the volunteer's entries: its values, every step of its trail with who and when (edits show the old and new value), the corrections made of it, and what they may do with it now. #}
+{% extends "core/base.html" %}
+{% load i18n static hours %}
+{% block title %}{% translate "Hours" %} · {{ entry.org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'hours/hours.css' %}"><link rel="stylesheet" href="{% static 'checkin/checkin.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{{ entry.org.name }}</h1>
+{% if entry.corrects %}<p class="hours-notice" role="status">{% if entry.status == "pending" %}{% blocktranslate trimmed with date=entry.corrects.worked_on|day %}This asks to correct your verified hours of {{ date }}. Those keep counting until a team member verifies this correction.{% endblocktranslate %}{% elif entry.status == "verified" %}{% blocktranslate trimmed with date=entry.corrects.worked_on|day %}This correction was verified. It replaced your hours of {{ date }}, which stay in the history.{% endblocktranslate %}{% else %}{% blocktranslate trimmed with date=entry.corrects.worked_on|day %}This was a request to correct your hours of {{ date }}. Those hours stand as they were.{% endblocktranslate %}{% endif %} <a href="{% url 'hours:detail' pk=entry.corrects.pk %}">{% translate "See those hours" %}</a></p>{% endif %}
+{% if waiting %}<p class="hours-notice" role="status">{% translate "A correction of these hours is waiting for the team. These hours keep counting until it is verified." %} <a href="{% url 'hours:detail' pk=waiting.pk %}">{% translate "See the correction" %}</a></p>{% endif %}
+<section class="panel" aria-labelledby="details-title">
+  <h2 id="details-title">{% translate "Details" %}</h2>
+  <dl class="entry-facts">
+    <dt>{% translate "Date" %}</dt><dd>{{ entry.worked_on|day }}</dd>
+    {% if entry.local_times %}<dt>{% translate "Time" %}</dt><dd>{{ entry|times }}</dd>{% endif %}
+    <dt>{% translate "Length" %}</dt><dd>{{ entry.minutes|duration }}</dd>
+    {% if entry.event %}<dt>{% translate "Volunteer day" %}</dt><dd>{{ entry.event.title }}</dd>{% endif %}
+    {% if entry.description %}<dt>{% translate "What you did" %}</dt><dd>{{ entry.description }}</dd>{% endif %}
+    <dt>{% translate "Source" %}</dt><dd>{{ entry.get_source_display }}</dd>
+    {% if entry.noted_on %}<dt>{% translate "Noted" %}</dt><dd>{% blocktranslate trimmed with date=entry.noted_on|day %}Noted on {{ date }}, before this nonprofit joined{% endblocktranslate %}</dd>{% endif %}
+    <dt>{% translate "Status" %}</dt><dd class="entry-state status-{{ entry.status }}">{{ entry.get_status_display }}{% if entry.decision_note %} · {{ entry.decision_note }}{% endif %}</dd>
+  </dl>
+  <div class="entry-actions">
+    {% if can_edit %}<a class="btn btn-primary" href="{% url 'hours:edit' pk=entry.pk %}">{% translate "Edit these hours" %}</a>{% endif %}
+    {% if can_ask %}<a class="btn btn-primary" href="{% url 'hours:correct' pk=entry.pk %}">{% translate "Ask to correct" %}</a>{% endif %}
+    {% if entry.status == "pending" %}<form method="post" action="{% url 'hours:withdraw' pk=entry.pk %}">{% csrf_token %}<button class="btn btn-link" type="submit">{% translate "Withdraw these hours" %}</button></form>{% endif %}
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="trail-title">
+  <h2 id="trail-title">{% translate "History" %}</h2>
+  <ol class="trail">{% for step in trail %}<li>
+    <strong>{{ step.get_action_display }}</strong> · {% if step.actor_id == me.pk %}{% translate "You" %}{% elif step.actor %}{{ step.actor.display_name|default:_("A team member") }}{% elif step.action == "flagged" or entry.is_automatic and step.action == "verified" %}{% translate "Automatic check" %}{% else %}{% translate "A team member" %}{% endif %} · {{ step.created_at|moment }}{% if step.note %}<br>{{ step.note }}{% endif %}
+  </li>{% endfor %}</ol>
+</section>
+
+{% if corrections %}<section class="panel" aria-labelledby="corrections-title">
+  <h2 id="corrections-title">{% translate "Corrections" %}</h2>
+  <ul class="trail">{% for c in corrections %}<li>
+    <a href="{% url 'hours:detail' pk=c.pk %}">{{ c.worked_on|day }} · {{ c.minutes|duration }}</a> · <strong>{{ c.get_status_display }}</strong> · {{ c.created_at|moment }}
+  </li>{% endfor %}</ul>
+</section>{% endif %}
+<p class="aside"><a href="{% url 'hours:mine' %}">{% translate "Back to my hours" %}</a></p>
+{% endblock %}

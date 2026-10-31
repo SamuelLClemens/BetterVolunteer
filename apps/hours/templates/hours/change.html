@@ -1,0 +1,20 @@
+{# Edit a waiting entry in place, or ask to correct a verified one: the log form filled with the entry's values, and what happens to the old values. #}
+{% extends "core/base.html" %}
+{% load i18n static hours %}
+{% block title %}{% if correcting %}{% translate "Ask to correct" %}{% else %}{% translate "Edit hours" %}{% endif %} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'hours/hours.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% if correcting %}{% translate "Ask to correct these hours" %}{% else %}{% translate "Edit these hours" %}{% endif %}</h1>
+<p class="auth-intro">{% if correcting %}{% translate "Your verified hours keep counting until a team member verifies the new values. If the team declines, they stay as they are. Nothing is lost: both versions stay in the history." %}{% else %}{% translate "Each change you save is kept in the history with its old and new value, and your hours keep waiting for a team member." %}{% endif %}</p>
+<section class="panel" aria-labelledby="now-title">
+  <h2 id="now-title">{{ entry.org.name }}</h2>
+  <p>{{ entry.worked_on|day }} · {{ entry.minutes|duration }}{% if entry.local_times %} · {{ entry|times }}{% endif %}</p>
+</section>
+<form class="form" method="post" action="{% if correcting %}{% url 'hours:correct' pk=entry.pk %}{% else %}{% url 'hours:edit' pk=entry.pk %}{% endif %}">
+  {% csrf_token %}
+  {% include "accounts/_fields.html" %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% if correcting %}{% translate "Send the correction" %}{% else %}{% translate "Save changes" %}{% endif %}</button></div>
+</form>
+<p class="aside"><a href="{% url 'hours:detail' pk=entry.pk %}">{% translate "Back without saving" %}</a></p>
+{% endblock %}

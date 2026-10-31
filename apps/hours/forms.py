@@ -33,9 +33,10 @@ class _DayForm(forms.Form):
         widget=forms.Textarea(attrs={"rows": 3}),
     )
 
-    def __init__(self, *args, event=None, org=None, **kwargs):
+    def __init__(self, *args, event=None, org=None, today=None, **kwargs):
         super().__init__(*args, **kwargs)
         self.event = event
+        self.today = today  # the day the 60 days run from; an edit counts from the day the entry was written (H3)
         self.fields["org"].queryset = services.open_orgs()
         if org is not None:
             self.fields["org"].widget = forms.HiddenInput()
@@ -43,12 +44,12 @@ class _DayForm(forms.Form):
         self.fields["worked_on"].widget.attrs["max"] = timezone.now().date().isoformat()
         if event is not None:
             del self.fields["org"]
-            self.initial["worked_on"] = event.local_start.date()
+            self.initial.setdefault("worked_on", event.local_start.date())
 
     def clean_worked_on(self):
         worked_on = self.cleaned_data["worked_on"]
         try:
-            services.check_date(worked_on)
+            services.check_date(worked_on, self.today)
         except RuleError as error:
             raise forms.ValidationError(str(error)) from error
         return worked_on
@@ -81,8 +82,6 @@ class LogForm(_DayForm):
             self.fields["start"].help_text = _("Times are on the nonprofit's clock (%(zone)s).") % {
                 "zone": ZONES.get(zone, zone)
             }
-        self.initial.setdefault("start", "09:00")
-        self.initial.setdefault("end", "10:00")
         if event is not None:
             length = _step_down(
                 min(int((event.ends_at - event.starts_at).total_seconds() // 60), MAX_ENTRY_MINUTES)
@@ -92,10 +91,10 @@ class LogForm(_DayForm):
             finish = (begin.astimezone(UTC) + timedelta(minutes=max(STEP, length))).astimezone(
                 event.tz
             )  # added as time that passes, not as clock readings
-            self.initial["start"], self.initial["end"] = (
-                begin.strftime("%H:%M"),
-                finish.strftime("%H:%M"),
-            )
+            self.initial.setdefault("start", begin.strftime("%H:%M"))
+            self.initial.setdefault("end", finish.strftime("%H:%M"))
+        self.initial.setdefault("start", "09:00")
+        self.initial.setdefault("end", "10:00")
 
     def clean(self):
         data = super().clean()

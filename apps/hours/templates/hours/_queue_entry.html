@@ -4,6 +4,7 @@
   <h3><a href="{% url 'hours:review' org=org.slug pk=entry.pk %}">{{ entry.user.display_name|default:_("Volunteer") }}</a></h3>
   <p>{{ entry.worked_on|day }} · {{ entry.minutes|duration }}</p>
   {% if entry.local_times %}<p class="entry-times">{{ entry|times }}</p>{% endif %}
+  {% if entry.corrects_id %}<p class="entry-noted">{% translate "Asks to correct verified hours" %}</p>{% endif %}
   {% if entry.noted_on %}<p class="entry-noted">{% blocktranslate trimmed with date=entry.noted_on|day %}Noted on {{ date }}{% endblocktranslate %}</p>{% endif %}
   {% if entry.event %}<p>{{ entry.event.title }}</p>{% endif %}
   {% if entry.description %}<p>{{ entry.description }}</p>{% endif %}

@@ -26,12 +26,17 @@ def mine(request):
     groups = {
         "pending": [e for e in entries if e.status == "pending"],
         "verified": [e for e in entries if e.status == "verified"],
-        "other": [e for e in entries if e.status in ("declined", "withdrawn")],
+        "other": [e for e in entries if e.status in ("declined", "withdrawn", "corrected")],
     }
     context = {
         "totals": services.totals_for_user(request.user),
         "to_log": services.days_to_log(request.user),
         "noted": selfreport.of_user(request.user),
+        "correcting": set(
+            HourEntry.objects.filter(
+                user=request.user, status="pending", corrects__isnull=False
+            ).values_list("corrects_id", flat=True)
+        ),  # verified entries with a correction waiting (H3)
         "entries": entries,
         **groups,
     }

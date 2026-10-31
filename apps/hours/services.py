@@ -8,12 +8,11 @@ from django.db.models import Count, Q, Sum
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
-from apps.accounts import services as accounts
 from apps.events.models import Event
 from apps.orgs.models import Organization
 from apps.orgs.services import RuleError
 
-from . import clock
+from . import clock, corrected
 from .models import ACTIVE, MAX_ENTRY_MINUTES, HourAudit, HourEntry
 
 DECIDERS = (
@@ -106,15 +105,15 @@ def _audit(entry, actor, action, note=""):
     HourAudit.objects.create(entry=entry, actor=actor, action=action, note=note)
 
 
-def check_new(user, org, worked_on, minutes, event=None, noted_on=None, window=None):
-    """Every limit on new hours, as a RuleError the person can read; `noted_on` is the day a note was written, from which its 60 days run (H1); a `window` (H2, `clock.Window`) must be the one the date and minutes describe and clashes with no timed hours. Writes nothing, so a waiting note can be asked."""
+def check_new(user, org, worked_on, minutes, event=None, noted_on=None, window=None, ignore=()):
+    """Every limit on new hours, as a RuleError the person can read; `noted_on` is the day a note was written, from which its 60 days run (H1); a `window` (H2, `clock.Window`) must be the one the date and minutes describe and clashes with no timed hours; the entries in `ignore` (the one being edited and the one it corrects, H3) count against no limit. Writes nothing, so a waiting note can be asked."""
     if not takes_hours(org):
         raise RuleError(_("This organization is not taking hours yet."))
     check_date(worked_on, noted_on)
     check_minutes(minutes)
     if window is not None:
-        clock.check_window(user, window, worked_on, minutes)
-    mine = HourEntry.objects.filter(user=user, status__in=ACTIVE)
+        clock.check_window(user, window, worked_on, minutes, ignore=ignore)
+    mine = HourEntry.objects.filter(user=user, status__in=ACTIVE).exclude(pk__in=ignore)
     if event is not None:
         _check_event(user, org, event, worked_on, minutes)
         if mine.filter(event=event).exists():
@@ -195,6 +194,7 @@ def decide(actor, entry, verdict, note=""):
     entry.decision_note = note if verdict == "declined" else ""
     entry.save(update_fields=["status", "decided_by", "decided_at", "decision_note"])
     _audit(entry, actor.user, verdict, entry.decision_note)
+    corrected.settle(entry, actor.user)
     return entry
 
 
@@ -203,7 +203,7 @@ def decide(actor, entry, verdict, note=""):
 
 def of_user(user):
     return HourEntry.objects.filter(user=user).select_related(
-        "org", "event", "decided_by", "checkin"
+        "org", "event", "decided_by", "checkin", "corrects"
     )
 
 
@@ -232,7 +232,9 @@ def totals_for_user(user, since=None):
     recent = {"recent": Sum("minutes", filter=Q(status="verified", worked_on__gte=since))}
     return HourEntry.objects.filter(user=user).aggregate(
         verified=Sum("minutes", filter=Q(status="verified")),
-        pending=Sum("minutes", filter=Q(status="pending")),
+        pending=Sum(
+            "minutes", filter=Q(status="pending", corrects__isnull=True)
+        ),  # a waiting correction replaces hours already counted, so it adds nothing here (H3)
         organizations=Count("org", filter=Q(status="verified"), distinct=True),
         **(recent if since else {}),
     )
@@ -268,33 +270,3 @@ def recently_decided(org):
         .select_related("user", "decided_by", "checkin")
         .order_by("-decided_at", "-id")[:DECIDED_SHOWN]
     )
-
-
-# --- Accounts ------------------------------------------------------------------------------------
-
-
-@accounts.exporter("hours")
-def export(user):
-    """Part of "Download my data": every entry with what happened to it."""
-    return [
-        {
-            "organization": entry.org.name,
-            "date": entry.worked_on.isoformat(),
-            "minutes": entry.minutes,
-            "description": entry.description,
-            "status": entry.status,
-            "noted_on": entry.noted_on.isoformat() if entry.noted_on else None,
-            "starts_at": entry.starts_at.isoformat() if entry.starts_at else None,
-            "ends_at": entry.ends_at.isoformat() if entry.ends_at else None,
-            "tz": entry.tz,
-            "decided_at": entry.decided_at.isoformat() if entry.decided_at else None,
-            "decision_note": entry.decision_note,
-            "trail": [
-                {"action": step.action, "at": step.created_at.isoformat()}
-                for step in entry.trail.all()
-            ],
-        }
-        for entry in HourEntry.objects.filter(user=user)
-        .select_related("org")
-        .prefetch_related("trail")
-    ]

@@ -17,6 +17,10 @@ STATUSES = [
     ("verified", _("Verified")),
     ("declined", _("Declined")),
     ("withdrawn", _("Withdrawn")),
+    (
+        "corrected",
+        _("Corrected"),
+    ),  # H3: a verified entry a verified correction replaced; kept as history
 ]
 ACTIVE = (
     "pending",
@@ -37,6 +41,15 @@ ACTIONS = [
     ("verified", _("Verified")),
     ("declined", _("Declined")),
     ("withdrawn", _("Withdrawn")),
+    (
+        "edited",
+        _("Edited"),
+    ),  # H3: the volunteer changed a waiting entry; one line per field, old and new value in the note
+    (
+        "asked",
+        _("Asked to correct"),
+    ),  # H3: on a verified entry, when its volunteer asks for new values
+    ("corrected", _("Corrected")),  # H3: on a verified entry, when the team verified the correction
 ]
 
 
@@ -74,6 +87,9 @@ class HourEntry(models.Model):
         null=True, blank=True
     )  # all three are empty for hours logged by length only, which is every entry from before H2, and `minutes` stays the truth
     tz = models.CharField(max_length=40, null=True, blank=True)  # noqa: DJ001  (nullable like its two companions: the new column writes nothing into existing rows)
+    corrects = models.ForeignKey(
+        "self", null=True, blank=True, on_delete=models.SET_NULL, related_name="corrections"
+    )  # H3: the verified entry this one asks to correct; that one keeps counting until this one is verified, then it is marked Corrected
 
     class Meta:
         ordering = ["-worked_on", "-id"]
@@ -92,8 +108,13 @@ class HourEntry(models.Model):
             ),
             models.UniqueConstraint(
                 fields=["user", "event"],
-                condition=Q(event__isnull=False, status__in=ACTIVE),
+                condition=Q(event__isnull=False, status__in=ACTIVE, corrects__isnull=True),
                 name="hours_one_entry_per_day_joined",
+            ),  # a correction sits beside the entry it replaces until it is decided (H3); `check_new` still allows one entry per day
+            models.UniqueConstraint(
+                fields=["corrects"],
+                condition=Q(corrects__isnull=False, status="pending"),
+                name="hours_one_open_correction",
             ),
         ]
 
