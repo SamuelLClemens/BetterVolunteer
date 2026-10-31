@@ -71,6 +71,7 @@ def new(request):
                 form.cleaned_data["minutes"],
                 form.cleaned_data["description"],
                 event,
+                window=form.cleaned_data["window"],
             )
         except RuleError as error:
             form.add_error(None, str(error))

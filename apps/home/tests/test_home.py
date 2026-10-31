@@ -115,7 +115,7 @@ def test_the_log_form_is_a_closed_details_that_posts_to_the_log_page(client, bus
     details = re.search(r'<details class="card home-log"(.*?)</details>', html, re.S)[0]
     assert '<details class="card home-log">' in details  # not open: closed on phones
     assert f'action="{reverse("hours:new")}"' in details
-    for name in ("org", "worked_on", "minutes"):
+    for name in ("org", "worked_on", "start", "end"):
         assert f'name="{name}"' in details
     assert "Log these hours" in details
 
@@ -124,9 +124,10 @@ def test_the_compact_form_posts_what_the_log_page_accepts(client, busy, org):
     form = re.search(r'<details class="card home-log"(.*?)</details>', page(client, busy), re.S)[0]
     assert 'name="description"' not in form  # optional, left out of the compact form
     day = (timezone.localdate() - timedelta(days=1)).isoformat()
-    response = client.post(reverse("hours:new"), {"org": org.pk, "worked_on": day, "minutes": "60"})
+    when = {"worked_on": day, "start": "09:00", "end": "10:00"}
+    response = client.post(reverse("hours:new"), {"org": org.pk, **when})
     assert response.status_code == 302 and response["Location"] == reverse("hours:mine")
-    bad = client.post(reverse("hours:new"), {"worked_on": day, "minutes": "60"})
+    bad = client.post(reverse("hours:new"), when)
     assert (
         bad.status_code == 200 and "This field is required." in bad.content.decode()
     )  # inline error
