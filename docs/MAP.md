@@ -237,7 +237,7 @@ Open only the files a task needs.
 - `apps/hours/automatic.py` (32) Hours that come from a check-in: logged through the same integrity rules as hand-logged ones, then verified by a named rule or left for the team.
 - `apps/hours/clock.py` (115) Start and End (H2): the clock times behind an entry's minutes, read on the wall clock of the place the hours were given, so that midnight and daylight-saving days count the time that really passed.
 - `apps/hours/find.py` (47) The Log hours page before a nonprofit is chosen (H1): one search over the nonprofits that joined and both registers, and the nonprofits this person logged with before.
-- `apps/hours/forms.py` (136) The log-hours form: which nonprofit (chosen by the search, so the form carries it), which day, Start and End in steps of 15 minutes and what you did; a note at a nonprofit that has not joined keeps a list of lengths.
+- `apps/hours/forms.py` (138) The log-hours form: which nonprofit (chosen by the search, so the form carries it), which day, Start and End in steps of 15 minutes and what you did; a note at a nonprofit that has not joined keeps a list of lengths.
 - `apps/hours/models.py` (189) Hours a volunteer logs for a nonprofit, each one decided by a named team member, and the audit trail of every step.
 - `apps/hours/selfreport.py` (220) Self-reported hours at an unclaimed nonprofit (G1b): noted by the volunteer, seen by nobody else, counted toward nothing until the nonprofit has joined and a coordinator verifies them. When it joins, each ticked note is sent once (H1).
 - `apps/hours/services.py` (300) Hours rules: who may log and decide, the integrity limits, the totals, and the audit trail that records every step.
@@ -258,7 +258,7 @@ Open only the files a task needs.
 - `apps/hours/tests/test_access.py` (151) Hours page access tests: anonymous people, other organizations, businesses, staff and the team, on every page.
 - `apps/hours/tests/test_h1_search.py` (212) H1 tests, the one search on the Log hours page: joined nonprofits and both registers, in English and Hebrew, who may use it, and the note's tick.
 - `apps/hours/tests/test_h1_send.py` (265) H1 tests, sending: approving a claim sends each ticked note once, the 60 days run from the day it was noted, limits that still apply leave it waiting with a message, and the team's queue says "Noted on".
-- `apps/hours/tests/test_h2_times.py` (289) H2 tests, Start and End: the minutes two clock times imply (midnight, clock changes, the 15-minute and 12-hour limits), how they are stored and shown, who sees them, and that older and check-in entries read as before.
+- `apps/hours/tests/test_h2_times.py` (299) H2 tests, Start and End: the minutes two clock times imply (midnight, clock changes, the 15-minute and 12-hour limits), how they are stored and shown, who sees them, and that older and check-in entries read as before.
 - `apps/hours/tests/test_pages.py` (201) Hours page tests: logging by hand and for a day joined, the queue and review pages, the totals on home and the dashboard, and right-to-left layout.
 - `apps/hours/tests/test_selfreport_access.py` (131) Self-reported hours access tests (G1b): anonymous people, another person, the owner of the hours, staff and the nonprofit's own team.
 - `apps/hours/tests/test_selfreport_rules.py` (181) Self-reported hours rule tests (G1b): what may be noted, that nothing counts, the invite and sending after the nonprofit joined.

@@ -1,6 +1,6 @@
 """The log-hours form: which nonprofit (chosen by the search, so the form carries it), which day, Start and End in steps of 15 minutes and what you did; a note at a nonprofit that has not joined keeps a list of lengths."""
 
-from datetime import timedelta
+from datetime import UTC, timedelta
 
 from django import forms
 from django.utils import timezone
@@ -89,7 +89,9 @@ class LogForm(_DayForm):
             )
             begin = event.local_start.replace(second=0, microsecond=0)
             begin -= timedelta(minutes=begin.minute % STEP)
-            finish = (begin + timedelta(minutes=max(STEP, length))).astimezone(event.tz)
+            finish = (begin.astimezone(UTC) + timedelta(minutes=max(STEP, length))).astimezone(
+                event.tz
+            )  # added as time that passes, not as clock readings
             self.initial["start"], self.initial["end"] = (
                 begin.strftime("%H:%M"),
                 finish.strftime("%H:%M"),

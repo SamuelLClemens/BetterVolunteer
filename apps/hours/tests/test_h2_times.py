@@ -12,6 +12,7 @@ from django.urls import reverse
 from apps.accounts import services as accounts
 from apps.checkin.tests.conftest import arrive, leave, running_day_for
 from apps.hours import clock, services
+from apps.hours.forms import LogForm
 from apps.hours.models import HourEntry
 from apps.orgs.services import RuleError
 
@@ -91,6 +92,15 @@ def test_the_form_offers_every_quarter_hour_and_no_other_minute(client, org, vol
         select = re.search(rf'<select name="{name}".*?</select>', page, re.S)[0]
         values = re.findall(r'<option value="(\d\d:\d\d)"', select)
         assert len(values) == 96 and {v[3:] for v in values} == {"00", "15", "30", "45"}
+
+
+def test_a_day_across_a_clock_change_ends_where_the_day_does(org):
+    start = datetime(
+        2026, 3, 8, 6, 0, tzinfo=UTC
+    )  # 01:00 in New York, before the clocks go forward
+    day = make_day(org, starts_at=start, ends_at=start + timedelta(hours=2), timezone=NEW_YORK)
+    initial = LogForm(event=day).initial
+    assert (initial["start"], initial["end"]) == ("01:00", "04:00")  # two hours, not 01:00 to 03:00
 
 
 def test_the_form_names_the_clock_only_when_it_is_known(client, org, volunteer):
