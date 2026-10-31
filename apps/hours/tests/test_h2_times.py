@@ -230,9 +230,7 @@ def test_a_137_minute_check_in_entry_reads_2_h_17_min_before_and_after(client, o
     assert after.ends_at - after.starts_at == timedelta(minutes=137) and after.tz == JERUSALEM
     client.force_login(volunteer)
     html = client.get(reverse("hours:mine")).content.decode()
-    shown = times(
-        after
-    )  # the page's own filter: it adds "(next day)" when the check-in ran past midnight, which depends on the hour the test runs
+    shown = times(after)  # the page's own filter: past midnight it adds "(next day)"
     assert html.count("<bdi>2 h 17 min</bdi></p>") == 2  # as before, and with its clock times
     assert html.count('<p class="entry-times">') == 1 and f"{shown}</p>" in html
     assert before.local_times is None
