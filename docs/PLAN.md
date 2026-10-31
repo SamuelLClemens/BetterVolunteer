@@ -357,3 +357,18 @@ free allowance. Each step is taken only when its trigger is measured.
     link records once; a team member cannot record their own card; the cashier decides nothing about eligibility beyond
     Active (item 17): confirm that this is enough against staff abuse. (e) "Closest to me" runs in the browser: the member's
     position is never sent (item 5).
+29. People you may have met, follow and invites (C12, `apps/social`, `data/social.json`; Omer Hanegbi or Omri Siri
+    decide): (a) item 16 held back peer features until it is decided whether volunteers may see who else was at a day.
+    The most conservative form is built: off by default; two people appear to each other only when both turned the
+    switch on and both had hours verified on the same volunteer day; a card shows a display name (which may be a real
+    name) and a fruit level, and a profile link only if that person made their profile public, never an email, a
+    nonprofit, a date or a place. Confirm that a tick of the switch is valid consent, the wording beside it, and whether
+    a card may ever name the nonprofit or the date. (b) Following is one way and private: the followed person sees a
+    number of followers, never names. Rows are kept when someone turns the switch off (they are hidden, not deleted) and
+    deleted with either account: confirm retention. (c) An invite is a page link plus `wa.me` and `sms:` links that open
+    the person's own apps; no contact upload, and the text holds no name, hours or promise of rewards (item 11). A friend
+    who joins in the browser that opened the link is recorded (inviter, friend, time) so the inviter can earn the
+    Connector badge (not a material benefit); the inviter sees only a number. The row stays without a person if the friend
+    deletes their account: confirm that recording who invited whom is acceptable and its retention, and whether an
+    invitation message sent by a member needs any notice. (d) While `BV_INVITE_ONLY` is on, the link does not let an
+    uninvited address join: confirm whether a friend invite may ever replace the pilot list.

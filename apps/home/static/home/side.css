@@ -222,6 +222,16 @@ a.minical-link:hover {
   font-size: var(--fs-0);
 }
 
+/* Faces of people met (the community card) */
+.home-people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-3);
+  padding: 0;
+  list-style: none;
+}
+
 @media (min-width: 1100px) {
   .minical-link {
     min-block-size: 36px;

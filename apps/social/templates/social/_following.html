@@ -1,0 +1,13 @@
+{# People the member follows, and how many follow them (a number, never names). With the switch off nothing about others is drawn, but follows are kept. #}
+{% load i18n %}<section class="section people-section" aria-labelledby="following-title">
+  <h2 id="following-title">{% translate "People you follow" %}</h2>
+  {% if not page.preference.discoverable %}
+  <p class="people-note">{% translate "Turn the switch on to follow people. Anyone you already follow is kept and returns here." %}</p>
+  {% else %}
+  {% if page.following %}<ul class="people-list">{% for person in page.following %}{% include "social/_person.html" with mode="following" %}{% endfor %}</ul>
+  {% else %}<div class="empty">{% include "core/_icon.html" with name="user" %}<h3>{% translate "You are not following anyone yet" %}</h3>
+    <p>{% translate "Choose Follow beside someone you may have met." %}</p>
+  </div>{% endif %}
+  <p class="people-note">{% blocktranslate trimmed with count=page.followers %}People following you: {{ count }}{% endblocktranslate %}</p>
+  {% endif %}
+</section>

@@ -1,0 +1,157 @@
+/* Community page and invite landing: the opt-in card, person cards, the invite box (tokens and logical properties only, so it mirrors in Hebrew and Arabic). */
+.people-section > h2 {
+  text-align: start;
+}
+
+.people-note,
+.people-fineprint,
+.invite-pilot {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.people-note a,
+.empty a {
+  color: var(--link);
+  font-weight: 700;
+}
+
+.people-card {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+  padding: var(--s-5) var(--s-4);
+}
+
+.people-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  margin: 0;
+}
+
+.people-section .empty {
+  margin-block-start: var(--s-4);
+}
+
+/* Person cards: one column on phones, two on wide screens */
+.people-list {
+  display: grid;
+  gap: var(--s-3);
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.person {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-3) var(--s-4);
+  margin: 0;
+  padding: var(--s-4);
+}
+
+.person-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 3.25rem;
+  block-size: 3.25rem;
+  border-radius: 50%;
+  background: var(--level, var(--c-teal));
+  color: var(--level-ink, var(--c-ink));
+  font-size: var(--fs-1);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.person-avatar .icon {
+  inline-size: 55%;
+  block-size: 55%;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+}
+
+.person-who {
+  display: grid;
+  gap: var(--s-1);
+  min-inline-size: 0;
+}
+
+.person-name {
+  margin: 0;
+  font-weight: var(--fw-strong);
+  overflow-wrap: anywhere;
+}
+
+.person-actions {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: var(--s-2);
+}
+
+.person-actions form {
+  margin: 0;
+}
+
+.people-hidden {
+  margin-block-start: var(--s-4);
+}
+
+.people-hidden summary {
+  cursor: pointer;
+  color: var(--text-muted);
+  font-weight: var(--fw-strong);
+}
+
+/* Invite box */
+.invite-message {
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  background: var(--surface-2);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+}
+
+.invite-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.invite-link {
+  display: grid;
+  gap: var(--s-1);
+  inline-size: 100%;
+  margin: 0;
+}
+
+.invite-link label {
+  font-weight: var(--fw-strong);
+}
+
+.invite-link input {
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding-inline: var(--s-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.invite-pilot {
+  margin-block-start: var(--s-3);
+}
+
+@media (min-width: 40rem) {
+  .people-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

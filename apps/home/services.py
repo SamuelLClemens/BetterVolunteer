@@ -12,6 +12,7 @@ from apps.events.models import Event
 from apps.hours import services as hours
 from apps.levels import services as levels
 from apps.orgs.services import invitations_for, memberships_of
+from apps.social import services as social
 
 from . import feed
 
@@ -47,6 +48,7 @@ class Home:
     invites: list
     calendar: MiniMonth
     rewards_url: str  # "" until the rewards page exists (slice D2)
+    community: social.Community  # the people-met switch and a few faces (slice C12)
 
 
 def url_if_exists(name, **kwargs):
@@ -115,4 +117,5 @@ def build(user, now=None):
         invites=list(invitations_for(user)),
         calendar=month_calendar(user, timezone.localdate()),
         rewards_url=url_if_exists("rewards:mine"),
+        community=social.home_card(user),
     )

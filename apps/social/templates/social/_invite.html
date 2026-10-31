@@ -1,0 +1,16 @@
+{# Invite a friend: the message, a WhatsApp link, a text message link and the page link. These open the person's own apps with the text filled in; nothing is uploaded and the message holds no name or hours. Shows how many friends joined, never who. #}
+{% load i18n %}<section class="section people-section" id="invite" aria-labelledby="invite-title">
+  <h2 id="invite-title">{% translate "Invite a friend" %}</h2>
+  <div class="card people-card">
+    <p class="people-note">{% translate "Send this from your own phone. We never read your contacts, and the message holds no name or hours of yours." %}</p>
+    <blockquote class="invite-message">{{ page.invite.text }}</blockquote>
+    <div class="invite-actions">
+      <a class="btn btn-primary" href="{{ page.invite.whatsapp }}" rel="noopener">{% translate "Send by WhatsApp" %}</a>
+      <a class="btn btn-outline" href="{{ page.invite.sms }}">{% translate "Send by text message" %}</a>
+    </div>
+    <p class="invite-link"><label for="invite-link">{% translate "Your invite link" %}</label>
+      <input id="invite-link" type="text" dir="ltr" readonly value="{{ page.invite.url }}"></p>
+    <p class="people-note">{% blocktranslate trimmed with count=page.joined %}Friends who joined with your link: {{ count }}{% endblocktranslate %}</p>
+    {% if invite_only %}<p class="people-note">{% translate "While Better Volunteer is open by invitation, a friend can join only if their email address is on the pilot list." %}</p>{% endif %}
+  </div>
+</section>

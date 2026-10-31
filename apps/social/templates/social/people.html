@@ -1,0 +1,18 @@
+{# Your community: the opt-in switch, people you may have met, the people you follow and inviting a friend. Signed in only, always the member's own page, noindex. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "People" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'social/social.css' %}">{% endblock %}
+{% block main_class %}people-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Community" %}</p>
+  <h1 id="page-title">{% translate "People" %}</h1>
+  <p class="lead">{% translate "Meet the neighbours you volunteered beside, follow the ones you want to stay in touch with, and invite a friend. It is private until you choose." %}</p>
+</section>
+{% include "social/_optin.html" %}
+{% include "social/_met.html" %}
+{% include "social/_following.html" %}
+{% include "social/_invite.html" %}
+{% endblock %}

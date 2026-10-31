@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     "apps.ratings",
     "apps.rewards",
     "apps.sponsors",
+    "apps.social",
 ]
 
 MIDDLEWARE = [

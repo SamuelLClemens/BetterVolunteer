@@ -143,7 +143,7 @@ Open only the files a task needs.
 - `apps/core/tests/test_homescreen.py` (75) Home-screen tests: a saved shortcut is named and drawn the same whichever page was open, and the strict policy still holds.
 - `apps/core/tests/test_login_beside_join.py` (100) Log in beside Join: wherever a visitor is asked to join or register, the same row of buttons (and the top bar, on phones too) offers Log in (to the page they were on); a signed-in member sees neither.
 - `apps/core/tests/test_migration_guard.py` (91) The migration guard (scripts/check_migrations.py): additions pass; anything that can lose stored data needs a stated reason.
-- `apps/core/tests/test_nav.py` (105) Navigation tests: each context shows only pages that exist, organisation pages carry the organisation, and the bar needs two items.
+- `apps/core/tests/test_nav.py` (106) Navigation tests: each context shows only pages that exist, organisation pages carry the organisation, and the bar needs two items.
 - `apps/core/tests/test_shell.py` (51) Shell tests: language prefixes, text direction, language links, health check and security headers.
 - `apps/core/tests/test_styleguide.py` (78) Style guide: staff only (anonymous visitors and members get a 404), not indexed, shows every part in all four modes, paints every swatch from the stylesheet and carries no inline style or script.
 - `apps/core/tests/test_tokens.py` (64) The design tokens are measured, not eyeballed: every oklch() colour is inside sRGB, text and graphic pairs meet WCAG 2.2 AA in both themes, the hex fallback matches the light theme, and no sheet uses an undefined token.
@@ -206,17 +206,17 @@ Open only the files a task needs.
 - `apps/home/__init__.py` (0)
 - `apps/home/apps.py` (7) App registration for home: the signed-in member's start page (Now, Next, hours, level; more arrives with later slices).
 - `apps/home/feed.py` (91) The member home feed, drawn only from records that exist today and newest first: the person's verified hours, open volunteer days from nonprofits they know, and level-ups.
-- `apps/home/services.py` (118) Member home rules and queries: the level and progress, today's and later volunteer days, the feed, the organisations the person runs and the month calendar, each read in a bounded number of queries.
+- `apps/home/services.py` (121) Member home rules and queries: the level and progress, today's and later volunteer days, the feed, the organisations the person runs and the month calendar, each read in a bounded number of queries.
 - `apps/home/static/home/feed.css` (162) Member home feed: speech-bubble cards with a small round avatar and name; member bubbles blue, nonprofit bubbles purple, level-ups in the level colour (logical properties only, so the tails mirror in right-to-left languages).
 - `apps/home/static/home/home.css` (281) Member home layout: one column on phones; three columns on wide screens (left stats, centre profile and cards, right calendar). Profile header, avatar, Now and Next cards, welcome card (logical properties only).
-- `apps/home/static/home/side.css` (229) Member home side columns: the stats card, Rewards and table buttons, the compact Log hours form (a closed details on phones, always open on wide screens), the small month calendar and the quiet community card (logical properties only).
+- `apps/home/static/home/side.css` (239) Member home side columns: the stats card, Rewards and table buttons, the compact Log hours form (a closed details on phones, always open on wide screens), the small month calendar and the quiet community card (logical properties only).
 - `apps/home/templates/home/_feed.html` (39) The feed as speech bubbles with a small round avatar and name: the member's verified hours (blue), open volunteer days from nonprofits (purple) and level-ups (celebratory). Posts and business offers arrive with slice E2, so one calm card says so instead of a dead Post box.
 - `apps/home/templates/home/_invites.html` (15) Team invitations waiting for this person: accept or decline (POST only, handled by the organisations app).
 - `apps/home/templates/home/_left.html` (16) Left column: the level badge and label, the verified hours as a very large number, Rewards once that page exists, the compact Log hours form and the links to the member's hours.
 - `apps/home/templates/home/_log.html` (11) The compact Log hours form: closed on phones, always open on wide screens where the browser allows (see side.css). It posts to the Log hours page, which validates it and shows any errors beside the fields.
 - `apps/home/templates/home/_now_next.html` (25) Now and Next: today's days the member joined, with check-in a tap away (the check-in panel reads the position on the tap), and the days after today. Every empty state names the next step.
 - `apps/home/templates/home/_profile.html` (20) Profile header: a cover band in the member's level colour, a round avatar with initials, the name, the settings gear, the level badge, Active or the time to Active, and the thermometer to the next fruit (profiles tags); then the organisations they run.
-- `apps/home/templates/home/_right.html` (22) Right column: a small month calendar (today shaded, a dot on each date the member joined a day, linking to the full calendar) and a quiet card about meeting people; the invite box and avatar grid arrive with slice C12.
+- `apps/home/templates/home/_right.html` (28) Right column: a small month calendar (today shaded, a dot on each date the member joined a day, linking to the full calendar) and and the community card: faces of people met when the member opted in, the switch when not, and Invite a friend (C12).
 - `apps/home/templates/home/_welcome.html` (10) Welcome card for a brand-new member (no hours, nothing joined): three steps, each a link, and how far the first level is.
 - `apps/home/templates/home/index.html` (16) Member home, laid out like the owner's Member mock-up: three columns on wide screens; on phones one column in the order profile header, Now and Next, Log hours, feed, calendar.
 - `apps/home/templatetags/__init__.py` (0)
@@ -224,7 +224,7 @@ Open only the files a task needs.
 - `apps/home/tests/__init__.py` (0)
 - `apps/home/tests/conftest.py` (50) Shared fixtures for member home tests: synthetic people at example.com, volunteer days running now and later, and verified hours.
 - `apps/home/tests/test_active.py` (55) Active on member home (G2): "N h to Active" while under 8 verified hours in the last 365 days, "Active" from then on, for the signed-in person only.
-- `apps/home/tests/test_home.py` (219) Member home page tests: a login is needed; a new member is welcomed; the three columns hold the level, hours, Log hours, Now and Next, feed and calendar; nothing is drawn that does not work yet; the page is bounded in queries and lays out right to left.
+- `apps/home/tests/test_home.py` (222) Member home page tests: a login is needed; a new member is welcomed; the three columns hold the level, hours, Log hours, Now and Next, feed and calendar; nothing is drawn that does not work yet; the page is bounded in queries and lays out right to left.
 - `apps/home/tests/test_services.py` (217) Member home rules: a new member, hours and levels, days today and later, the feed, the organisations a member runs, the small calendar and what stays out.
 - `apps/home/urls.py` (8) URLs for the member home, mounted under each language prefix (path and name: docs/SITEMAP.md).
 - `apps/home/views.py` (22) Member home: a signed-in person's start page, laid out like the owner's Member mock-up.
@@ -372,9 +372,9 @@ Open only the files a task needs.
 - `apps/profiles/README.md` (12) profiles: the contributions profile, its thermometer and badges, and who may see it (C10)
 - `apps/profiles/__init__.py` (0)
 - `apps/profiles/apps.py` (7) App registration for profiles: the member's contributions profile, its thermometer and badges, and who may see it (slice C10).
-- `apps/profiles/badges.py` (123) Badges per contribution type in tiers, read once from data/badges.json (DRAFT). Only badges whose measure is built are awarded; a tier once earned is never lost because the measure is the best the member ever reached.
+- `apps/profiles/badges.py` (130) Badges per contribution type in tiers, read once from data/badges.json (DRAFT). Only badges whose measure is built are awarded; a tier once earned is never lost because the measure is the best the member ever reached.
 - `apps/profiles/models.py` (32) A member's profile settings: a random public handle and who may see the page (private until the member chooses otherwise). The numbers on the page are computed from verified hours, never stored.
-- `apps/profiles/services.py` (154) Profile rules: who may see a profile (the owner always; everyone else only while the owner has made it public), the numbers on the page worked out from verified hours, and the badges they earn.
+- `apps/profiles/services.py` (156) Profile rules: who may see a profile (the owner always; everyone else only while the owner has made it public), the numbers on the page worked out from verified hours, and the badges they earn.
 - `apps/profiles/static/profiles/profile.css` (285) Contributions profile: the header card (avatar, name, badge, thermometer), stat tiles, badges, the visibility choice and the share card; one column on phones (logical properties only).
 - `apps/profiles/static/profiles/thermo.css` (35) Thermometer: the compact bar's caption and the profile's wide bar with its caption above; fills use the colour of the fruit being climbed towards and the bar itself is the shared .thermo progress (logical properties only, so it fills from the right in Hebrew and Arabic).
 - `apps/profiles/templates/profiles/_badges.html` (11) Badges earned, each at its highest tier. Owners with none see the nearest goal; others see nothing until a badge is earned. The goal sentence is written for the measure that exists today (weeks in a row); add one per measure as others are built.
@@ -390,7 +390,7 @@ Open only the files a task needs.
 - `apps/profiles/templatetags/profiles.py` (19) Template tags for the thermometer, so any page with a member's standing can draw it: the compact bar (home, the share card) and the wide bar with its caption (the profile).
 - `apps/profiles/tests/__init__.py` (0)
 - `apps/profiles/tests/conftest.py` (32) Shared fixtures for profile tests: synthetic people at example.com (Vera volunteers, Walt and Rita are other members) and verified hours written straight to the table (hours rules are tested in apps/hours).
-- `apps/profiles/tests/test_badges.py` (76) Badges: data/badges.json is the founder's draft (DRAFT first, tiers rising, every name listed for translation), and a tier is earned from the best a member has reached.
+- `apps/profiles/tests/test_badges.py` (84) Badges: data/badges.json is the founder's draft (DRAFT first, tiers rising, every name listed for translation), and a tier is earned from the best a member has reached.
 - `apps/profiles/tests/test_pages.py` (260) Profile pages: private by default; the owner's own page; a public page for anyone with the link (with Open Graph tags that name no email or place); 404 for everyone else; and a visibility choice only the owner can make.
 - `apps/profiles/tests/test_services.py` (174) Profile rules: private until the member chooses, who may view (anonymous, another member, the owner, staff, a closed account), the numbers from verified hours only, and the export.
 - `apps/profiles/tests/test_thermometer.py` (64) The thermometer: whole hours to the next fruit (rounded up), the percentage, and markup for the compact and wide bars that is accessible, never leans on colour alone and carries no inline style.
@@ -473,6 +473,32 @@ Open only the files a task needs.
 - `apps/rewards/urls.py` (13) URLs for the member Rewards page, Perks near me and the business's pledge and Scan pages, mounted under each language prefix (paths and names: docs/SITEMAP.md).
 - `apps/rewards/views.py` (39) The member's Rewards page (every benefit tier, locked or unlocked for the signed-in person, with plain-link filters) and Perks near me, the public list and map of businesses that took the pledge.
 
+## apps/social
+- `apps/social/README.md` (10) social: people you may have met, follow and invite a friend (C12)
+- `apps/social/__init__.py` (0)
+- `apps/social/apps.py` (10) App registration for social: people you may have met, following and invite a friend (slice C12).
+- `apps/social/invite.py` (51) Invite a friend: the page link and the WhatsApp and text message links that carry it (never a contact upload, nothing about the inviter), the code kept when a friend lands, and the count of friends who joined.
+- `apps/social/limits.py` (27) The founder's draft numbers for the community page, read once from data/social.json (DRAFT: founder to confirm).
+- `apps/social/meet.py` (124) Who a member has volunteered beside: two verified hour entries on the same volunteer day, for people who both opted in and where neither hid the other. A card carries a name and a fruit level; no email, nonprofit, date or place is read into it.
+- `apps/social/models.py` (92) Community tables: the one opt-in switch (with a random code), who follows whom, suggestions a person hid, and friends who joined through an invite link.
+- `apps/social/services.py` (205) Community rules: the opt-in switch, follow, hide and the lists on the page. Nobody is shown to anyone unless both opted in; an unknown code, a person who did not opt in and a person never met all answer the same, so nothing reveals who is a member.
+- `apps/social/signals.py` (12) Sign-up receiver: a new account made in a browser that had opened an invite link counts for the person who invited them.
+- `apps/social/static/social/social.css` (157) Community page and invite landing: the opt-in card, person cards, the invite box (tokens and logical properties only, so it mirrors in Hebrew and Arabic).
+- `apps/social/templates/social/_following.html` (13) People the member follows, and how many follow them (a number, never names). With the switch off nothing about others is drawn, but follows are kept.
+- `apps/social/templates/social/_invite.html` (16) Invite a friend: the message, a WhatsApp link, a text message link and the page link. These open the person's own apps with the text filled in; nothing is uploaded and the message holds no name or hours. Shows how many friends joined, never who.
+- `apps/social/templates/social/_met.html` (20) People you may have met: shown only when the member opted in; each card has Follow and Not now. Every empty state names the next step.
+- `apps/social/templates/social/_optin.html` (17) The one switch: off until the member turns it on; says what others see (name and fruit level), what they never see, and that both people must have it on. A plain POST form, so it works without JavaScript.
+- `apps/social/templates/social/_person.html` (19) One person who opted in: a round avatar in their level colour, name and fruit level, and the buttons for the list they are in (Follow and Not now, Stop following, or Show again). Nothing else about them is drawn: never an email, a nonprofit, a date or a place. Include with `person` and `mode` (suggest, following or hidden).
+- `apps/social/templates/social/invite.html` (20) Where an invite link lands: the same page for every code, naming nobody. Join and Log in, or the way home for a member. noindex.
+- `apps/social/templates/social/people.html` (18) Your community: the opt-in switch, people you may have met, the people you follow and inviting a friend. Signed in only, always the member's own page, noindex.
+- `apps/social/tests/__init__.py` (0)
+- `apps/social/tests/conftest.py` (59) Shared fixtures for community tests: synthetic people at example.com (Vera, Walt and Stan) who worked volunteer days, with hours written straight to the table (hours rules are tested in apps/hours).
+- `apps/social/tests/test_invite.py` (164) Invite a friend: the links carry no name or contact, the landing page is the same for every code, a friend who joins in that browser counts for the inviter (a number, never a name) and earns the Connector badge, and nothing is lost when the friend leaves.
+- `apps/social/tests/test_pages.py` (210) Community pages: a visitor is sent to log in and nothing changes, the page shows names only after both opted in and never an email, nonprofit, date or place, and every button answers the same 404 for every reason.
+- `apps/social/tests/test_rules.py` (256) Community rules: who may see whom (a member who did not opt in, a person who did not, another nonprofit's volunteers, the owner), follow and hide, and that nothing is lost when the switch goes off.
+- `apps/social/urls.py` (16) URLs for the community pages, mounted under each language prefix (paths and names: docs/SITEMAP.md).
+- `apps/social/views.py` (96) Community pages: the signed-in member's page (the switch, people met, who they follow, the invite), the POSTs behind its buttons, and the public page an invite link opens.
+
 ## apps/sponsors
 - `apps/sponsors/README.md` (14) sponsors: the sponsorship plans and a business's plan choice (D1, no payment yet)
 - `apps/sponsors/__init__.py` (0)
@@ -497,11 +523,11 @@ Open only the files a task needs.
 ## config
 - `config/__init__.py` (0)
 - `config/settings/__init__.py` (0)
-- `config/settings/base.py` (176) Settings shared by every environment; secrets and host names come from environment variables.
+- `config/settings/base.py` (177) Settings shared by every environment; secrets and host names come from environment variables.
 - `config/settings/dev.py` (28) Local development settings: debug on, SQLite, local hosts, private folder for claim documents, and the local-only crowd hero.
 - `config/settings/prod.py` (62) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
 - `config/settings/test.py` (16) Test settings: development settings plus fast password hashing, the test client host and a throw-away folder for claim documents.
-- `config/urls.py` (37) Root URL map: the health check, the web app manifest and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
+- `config/urls.py` (38) Root URL map: the health check, the web app manifest and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
 
 ## data
@@ -511,15 +537,16 @@ Open only the files a task needs.
 - `data/plans.json` (51) The four sponsorship plans of the owner's 2017 mock-up (docs/MOCKUPS.md). Numbers only: the words are built and translated in apps/sponsors/templates. Prices were left empty in the mock-up, so price is null until the founder sets it as {"amount": 100, "currency": "USD", "period": "month"}; money amounts need currency and legal review first (docs/PLAN.md). The mock-up gives gift cards as a range "1-10K"; the owner confirmed on 2026-10-25 that it counts gift cards (a number of cards), not an amount, so the page shows it as a count with no currency. Every plan lists the business as an official sponsor and shows its logo and links in rotation: those two rows are the same for all plans, so they are fixed in the page template, not here. launch_notice shows the line saying no business has joined yet and nothing can be redeemed: set it to false when the first business has joined and rewards can be redeemed.
 - `data/ratings.json` (20) Values the founder owns for reviews and endorsements (slice C8). min_public_ratings: the public approval share of a nonprofit's coordinators appears only from this many ratings (founder, 2026-10-27: 5; before that the ratings are private to the coordinator and the nonprofit's owners and admins). skills: what a coordinator may endorse a volunteer for; a volunteer accepts an endorsement before anyone else sees it.
 - `data/rewards.json` (19) What a member gets on the Rewards page (apps/rewards): a flat base discount for every Active member, plus level-weighted access to the benefit pool (founder's rule, docs/VISION.md section 3; it replaces the earlier 5% to 25% tiers). Active means 8 verified hours inside the last 365 days; the discount is the same at every participating business and at every level. Each tier unlocks at a fruit level from data/levels.json and stays unlocked at every higher level. Fields: level (1 to 30); early_hours (how many hours before other members this level may claim from the pool); offer_size (the largest pool offer it reaches: small, medium or large, in words); monthly_claims (the most pool claims a month); optional gift_card with kind (business: from one participating business; shared: funded by several businesses together) and size (small, medium or large). Numbers, kinds and size bands are words only: amounts belong to the business plans (D1) and vouchers (D3), the pool itself arrives with G4 and G5, and nothing about rewards, tax or vouchers is final until Omer Hanegbi or Omri Siri has answered docs/PLAN.md.
+- `data/social.json` (8) Numbers for the community page (slice C12, apps/social). suggestion_window_days: a volunteer day older than this no longer produces a suggestion (a person already met can still be followed). max_suggestions: people listed under People you may have met. max_day_size: a volunteer day with more verified volunteers than this produces no suggestions at all (a crowd is not a meeting). max_following: people one member can follow. Every number is the founder's to confirm.
 
 ## docs
 - `docs/GO-LIVE.md` (226) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
 - `docs/HANDOFF.md` (40) Handoff — 2026-10-31
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
 - `docs/OPS.md` (81) Operations: Cloud Run, Neon and deploys (slice A2)
-- `docs/PLAN.md` (359) Better Volunteer — plan
+- `docs/PLAN.md` (374) Better Volunteer — plan
 - `docs/RESEARCH.md` (116) Research: identity providers, data sources and trademark searches (2026-10-30)
-- `docs/SITEMAP.md` (103) Site map and navigation
+- `docs/SITEMAP.md` (106) Site map and navigation
 - `docs/SPRINT.md` (136) Build sprint: the prompt for a build session
 - `docs/STORAGE-PROMPT.md` (88) Go-live prompt: private storage for claim documents (slice G1c)
 - `docs/VISION.md` (315) Better Volunteer — vision and product spec (founder's direction of 2026-10-25)
