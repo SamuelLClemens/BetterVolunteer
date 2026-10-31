@@ -23,7 +23,10 @@ from apps.events.tests.conftest import (  # noqa: F401  (fixtures shared with th
 )
 from apps.hours import services
 from apps.orgs.models import Membership, RegistryClaim
-from apps.orgs.tests.conftest import us_registry  # noqa: F401  (the synthetic register for unclaimed pages)
+from apps.orgs.tests.conftest import (  # noqa: F401  (the synthetic registers for unclaimed pages)
+    il_registry,
+    us_registry,
+)
 
 FOOD_BANK = "990000001"  # "Example Food Bank Inc", Austin, TX (us_registry)
 

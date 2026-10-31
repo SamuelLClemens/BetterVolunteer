@@ -1,0 +1,41 @@
+{# The one search of the Log hours page: nonprofits that have joined first, then register entries nobody has claimed (their hours are kept as a note); with nothing typed, the nonprofits the person logged with before. #}
+{% load i18n %}
+{% if form.org.errors or form.non_field_errors %}<div class="form-error" role="alert">{{ form.org.errors }}{{ form.non_field_errors }}</div>{% endif %}
+<p class="auth-intro">{% translate "Find the nonprofit you volunteered with. Nonprofits in the official registers are listed even when they have not joined Better Volunteer: note your hours there and they go to the team when it joins." %}</p>
+<form class="hours-find" method="get" action="{% url 'hours:new' %}" role="search">
+  <div class="field">
+    <label for="hours-q">{% translate "Name in English or Hebrew, or register number" %}</label>
+    <input id="hours-q" type="search" name="q" value="{{ q }}" autocomplete="off" aria-describedby="hours-q-help">
+    <p class="help" id="hours-q-help">{% translate "Type at least three letters of the name, or the whole number." %}</p>
+  </div>
+  <button class="btn btn-primary" type="submit">{% translate "Search" %}</button>
+</form>
+{% if too_short %}<p class="notice" role="status">{% translate "Type at least three letters, or the whole register number." %}</p>{% endif %}
+{% if slow %}<p class="notice" role="status">{% translate "That search took too long. Try more of the name, or the register number." %}</p>{% endif %}
+{% if joined or entries %}<ul class="cards hours-results">
+  {% for org in joined %}<li class="card">
+    <h2><a href="{% url 'hours:new' %}?org={{ org.slug }}"><bdi>{{ org.name }}</bdi></a></h2>
+    <p class="hours-meta">{% if org.city %}{{ org.city }} · {% endif %}{% translate "On Better Volunteer" %}</p>
+    <a class="btn btn-outline" href="{% url 'hours:new' %}?org={{ org.slug }}">{% translate "Log hours here" %}</a>
+  </li>{% endfor %}
+  {% for entry in entries %}<li class="card">
+    <h2><a href="{% url 'hours:self_report' country=entry.country number=entry.identifier %}"><bdi>{{ entry.name }}</bdi></a></h2>
+    {% if entry.name_alt %}<p><bdi>{{ entry.name_alt }}</bdi></p>{% endif %}
+    <p class="hours-meta">{% if entry.city %}{{ entry.city }} · {% endif %}{{ entry.country_name }} · {% translate "Not on Better Volunteer yet" %}</p>
+    <a class="btn btn-outline" href="{% url 'hours:self_report' country=entry.country number=entry.identifier %}">{% translate "Note hours here" %}</a>
+  </li>{% endfor %}
+</ul>
+{% if more %}<p class="help" role="status">{% translate "Some results are left out. Add more of the name to narrow the list." %}</p>{% endif %}
+{% elif searched and not too_short and not slow %}<div class="empty" role="status">
+  {% include "core/_icon.html" with name="search" %}
+  <h2>{% translate "Nothing found" %}</h2>
+  <p>{% translate "Check the spelling, or try a shorter part of the name or the register number. A nonprofit that is in no register can register by hand, and once it is approved you can log hours with it." %}</p>
+  <a href="{% url 'orgs:find' %}">{% translate "Find your nonprofit in the registers" %}</a>
+</div>
+{% elif recent %}<section aria-labelledby="recent-title">
+  <h2 id="recent-title">{% translate "Where you logged hours before" %}</h2>
+  <ul class="cards hours-results">{% for org in recent %}<li class="card">
+    <h3><a href="{% url 'hours:new' %}?org={{ org.slug }}"><bdi>{{ org.name }}</bdi></a></h3>
+    <a class="btn btn-outline" href="{% url 'hours:new' %}?org={{ org.slug }}">{% translate "Log hours here" %}</a>
+  </li>{% endfor %}</ul>
+</section>{% endif %}

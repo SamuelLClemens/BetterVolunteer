@@ -62,6 +62,9 @@ class HourEntry(models.Model):
     auto_rule = models.CharField(
         max_length=20, choices=AUTO_RULES, blank=True
     )  # set when a check-in rule verified it: no person decided it
+    noted_on = models.DateField(
+        null=True, blank=True
+    )  # the day the volunteer wrote this down as a note at a register entry (H1), when it began as one
 
     class Meta:
         ordering = ["-worked_on", "-id"]
@@ -145,6 +148,9 @@ class SelfReportedHours(models.Model):
     description = models.CharField(max_length=200, blank=True)
     status = models.CharField(max_length=10, choices=REPORT_STATUSES, default="reported")
     created_at = models.DateTimeField(auto_now_add=True)
+    send_on_join = models.BooleanField(
+        default=False
+    )  # "Send to the team when it joins" (H1): the column default is off, so a note written before the box existed is never sent for its volunteer; `selfreport.report` and the form turn it on for a new note unless the volunteer unticks it
     entry = models.OneToOneField(
         HourEntry, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
     )  # the ordinary entry this became

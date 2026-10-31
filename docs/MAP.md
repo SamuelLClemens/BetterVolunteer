@@ -230,37 +230,41 @@ Open only the files a task needs.
 - `apps/home/views.py` (22) Member home: a signed-in person's start page, laid out like the owner's Member mock-up.
 
 ## apps/hours
-- `apps/hours/README.md` (13) hours: logged volunteer hours, the verification queue and the audit trail (C6)
+- `apps/hours/README.md` (14) hours: logged volunteer hours, the verification queue and the audit trail (C6)
 - `apps/hours/__init__.py` (0)
 - `apps/hours/admin.py` (32) Admin for hours: staff can look entries up with their audit trail, but nothing here can change or delete them.
-- `apps/hours/apps.py` (7) App registration for hours: logged volunteer hours, the verification queue and the audit trail (slice C6).
+- `apps/hours/apps.py` (14) App registration for hours: logged volunteer hours, the verification queue and the audit trail (slice C6); it hears when a nonprofit is approved and sends the notes waiting for it (H1).
 - `apps/hours/automatic.py` (29) Hours that come from a check-in: logged through the same integrity rules as hand-logged ones, then verified by a named rule or left for the team.
-- `apps/hours/forms.py` (68) The log-hours form: which nonprofit, which day, how long (a list in steps of 15 minutes) and what you did.
-- `apps/hours/models.py` (166) Hours a volunteer logs for a nonprofit, each one decided by a named team member, and the audit trail of every step.
-- `apps/hours/selfreport.py` (156) Self-reported hours at an unclaimed nonprofit (G1b): noted by the volunteer, seen by nobody else, counted toward nothing until the nonprofit has joined and a coordinator verifies them.
-- `apps/hours/services.py` (282) Hours rules: who may log and decide, the integrity limits, the totals, and the audit trail that records every step.
-- `apps/hours/static/hours/hours.css` (134) Hours: totals, entry cards with their status, the overdue mark, details and the audit trail (logical properties only).
-- `apps/hours/templates/hours/_entry.html` (13) One of a volunteer's entries as a card: nonprofit, date and length, what happened to it (who verified it, or why it was declined) and, while it waits, a way to withdraw it.
-- `apps/hours/templates/hours/_noted.html` (13) One note of self-reported hours at a nonprofit that had not joined: private and counted toward nothing; once the nonprofit has joined it can be sent for verification, until then the person can invite its coordinator.
-- `apps/hours/templates/hours/_queue_entry.html` (15) One waiting entry in the queue: who, when, how long and how long it has waited, with Verify in one tap for people who may decide it.
+- `apps/hours/find.py` (47) The Log hours page before a nonprofit is chosen (H1): one search over the nonprofits that joined and both registers, and the nonprofits this person logged with before.
+- `apps/hours/forms.py` (80) The log-hours form: which nonprofit (chosen by the search, so the form carries it), which day, how long (a list in steps of 15 minutes) and what you did.
+- `apps/hours/models.py` (172) Hours a volunteer logs for a nonprofit, each one decided by a named team member, and the audit trail of every step.
+- `apps/hours/selfreport.py` (220) Self-reported hours at an unclaimed nonprofit (G1b): noted by the volunteer, seen by nobody else, counted toward nothing until the nonprofit has joined and a coordinator verifies them. When it joins, each ticked note is sent once (H1).
+- `apps/hours/services.py` (289) Hours rules: who may log and decide, the integrity limits, the totals, and the audit trail that records every step.
+- `apps/hours/static/hours/hours.css` (177) Hours: totals, entry cards with their status, the overdue mark, details and the audit trail (logical properties only).
+- `apps/hours/templates/hours/_entry.html` (14) One of a volunteer's entries as a card: nonprofit, date and length, what happened to it (who verified it, or why it was declined) and, while it waits, a way to withdraw it.
+- `apps/hours/templates/hours/_find.html` (41) The one search of the Log hours page: nonprofits that have joined first, then register entries nobody has claimed (their hours are kept as a note); with nothing typed, the nonprofits the person logged with before.
+- `apps/hours/templates/hours/_noted.html` (15) One note of self-reported hours at a nonprofit that had not joined: private and counted toward nothing; once the nonprofit has joined it can be sent for verification, until then the person can invite its coordinator.
+- `apps/hours/templates/hours/_queue_entry.html` (16) One waiting entry in the queue: who, when, how long and how long it has waited, with Verify in one tap for people who may decide it.
 - `apps/hours/templates/hours/mine.html` (64) A volunteer's hours: the verified total, days still waiting for hours, and every entry by what happened to it.
-- `apps/hours/templates/hours/new.html` (21) Log hours: the nonprofit and date (fixed when the hours are for a volunteer day the person joined), how long and what they did.
+- `apps/hours/templates/hours/new.html` (25) Log hours: one search finds the nonprofit (joined, or only in a register); then the date, how long and what they did. The nonprofit and date are fixed when the hours are for a volunteer day the person joined.
 - `apps/hours/templates/hours/note.html` (32) Hours at an unclaimed nonprofit: the form to note them, what they count for, and the invite for its coordinator by link, WhatsApp or text message. The page is noindex.
 - `apps/hours/templates/hours/queue.html` (41) The verification queue: hours waiting for this nonprofit (overdue first), then the latest decisions and who made them.
-- `apps/hours/templates/hours/review.html` (47) One entry for the nonprofit's team: its details, the audit trail of every step, and where a team member verifies or declines it.
+- `apps/hours/templates/hours/review.html` (48) One entry for the nonprofit's team: its details, the audit trail of every step, and where a team member verifies or declines it.
 - `apps/hours/templatetags/__init__.py` (0)
 - `apps/hours/templatetags/hours.py` (41) Template filters for hours: lengths of time, dates and how long an entry has waited, each isolated so right-to-left pages keep them in order.
 - `apps/hours/tests/__init__.py` (0)
-- `apps/hours/tests/conftest.py` (68) Shared fixtures for hours tests: synthetic people at example.com, a volunteer day that took place and an entry factory.
+- `apps/hours/tests/conftest.py` (71) Shared fixtures for hours tests: synthetic people at example.com, a volunteer day that took place and an entry factory.
 - `apps/hours/tests/test_access.py` (151) Hours page access tests: anonymous people, other organizations, businesses, staff and the team, on every page.
+- `apps/hours/tests/test_h1_search.py` (211) H1 tests, the one search on the Log hours page: joined nonprofits and both registers, in English and Hebrew, who may use it, and the note's tick.
+- `apps/hours/tests/test_h1_send.py` (265) H1 tests, sending: approving a claim sends each ticked note once, the 60 days run from the day it was noted, limits that still apply leave it waiting with a message, and the team's queue says "Noted on".
 - `apps/hours/tests/test_pages.py` (188) Hours page tests: logging by hand and for a day joined, the queue and review pages, the totals on home and the dashboard, and right-to-left layout.
-- `apps/hours/tests/test_selfreport_access.py` (130) Self-reported hours access tests (G1b): anonymous people, another person, the owner of the hours, staff and the nonprofit's own team.
+- `apps/hours/tests/test_selfreport_access.py` (131) Self-reported hours access tests (G1b): anonymous people, another person, the owner of the hours, staff and the nonprofit's own team.
 - `apps/hours/tests/test_selfreport_rules.py` (181) Self-reported hours rule tests (G1b): what may be noted, that nothing counts, the invite and sending after the nonprofit joined.
 - `apps/hours/tests/test_services.py` (206) Hours rules tests: the integrity limits when logging, who may withdraw or decide, the audit trail and the totals.
-- `apps/hours/unclaimed.py` (99) Hours at an unclaimed nonprofit (G1b): the volunteer notes them on its page, invites its coordinator, and sends them for verification once the nonprofit has joined.
+- `apps/hours/unclaimed.py` (106) Hours at an unclaimed nonprofit (G1b): the volunteer notes them on its page, invites its coordinator, and sends them for verification once the nonprofit has joined.
 - `apps/hours/urls.py` (17) URLs for hours, mounted under each language prefix (paths and names: docs/SITEMAP.md).
 - `apps/hours/verify.py` (76) The organization's side: the verification queue, and one entry with its audit trail where a team member decides.
-- `apps/hours/views.py` (85) A volunteer's own hours: totals and entries, logging hours (by hand or for a day joined) and withdrawing waiting ones.
+- `apps/hours/views.py` (98) A volunteer's own hours: totals and entries, logging hours (found by one search, by hand or for a day joined) and withdrawing waiting ones.
 
 ## apps/levels
 - `apps/levels/README.md` (13) levels: 30 fruit levels, Active membership, the member card and the business verify page (C9, G2)
@@ -292,7 +296,7 @@ Open only the files a task needs.
 - `apps/orgs/README.md` (30) orgs: nonprofits and businesses, their teams and admin approval (C2)
 - `apps/orgs/__init__.py` (0)
 - `apps/orgs/access.py` (25) Manage pages: sign in, then membership, then `request.org` so the navigation follows the organization.
-- `apps/orgs/admin.py` (129) Admin for organizations: review new registrations (approve, or reject with a note) and fix teams.
+- `apps/orgs/admin.py` (131) Admin for organizations: review new registrations (approve, or reject with a note) and fix teams.
 - `apps/orgs/apps.py` (10) App registration for orgs: nonprofits and businesses, their roles and admin approval (slice C2).
 - `apps/orgs/context.py` (17) Template context: the organizations a signed-in person belongs to, for the account menu.
 - `apps/orgs/dashboard.py` (147) What the organization dashboard draws: the key figures, today's and later volunteer days, recent verified hours, causes, the month calendar and the business plan, read in a bounded number of queries.
@@ -306,12 +310,13 @@ Open only the files a task needs.
 - `apps/orgs/proof.py` (88) Documents for the reviewer (G1c): a church or public agency adds proof while its registration waits; staff open it as a download; nobody else can.
 - `apps/orgs/registry/__init__.py` (14) Registry lookups: the country adapters, keyed by ISO country code. A country with no adapter keeps the manual review flow.
 - `apps/orgs/registry/base.py` (104) Registry adapter interface: one small class per country (identifier shape, labels, where its official list comes from).
+- `apps/orgs/registry/fold.py` (39) Name folding for search (H1): one plain form for the typed words and for the stored names, so a Hebrew final letter, the register's tilde or a quote mark never hides an entry.
 - `apps/orgs/registry/il.py` (97) Israel adapter: the amuta registration number, checked against the Registrar of Amutot list on data.gov.il.
-- `apps/orgs/registry/listing.py` (88) Unclaimed pages: search the loaded registers by name or number, say whether a register number is unclaimed, waiting for review or claimed, and prefill the claim form.
+- `apps/orgs/registry/listing.py` (209) Unclaimed pages: search the loaded registers by name or number, say whether a register number is unclaimed, waiting for review or claimed, and prefill the claim form. `find_all` is the one search of the Log hours page (H1).
 - `apps/orgs/registry/loader.py` (126) Load a country's official list into the registry table without rewriting what did not change, so a monthly refresh leaves no bloat on Neon Free.
 - `apps/orgs/registry/services.py` (144) Registry rules: is a country's list available, check a number, keep the match for the reviewer, flag conflicts and name differences, and decide the public badge.
 - `apps/orgs/registry/us.py` (70) United States adapter: the EIN, checked against IRS Publication 78 (public charities eligible for deductible gifts).
-- `apps/orgs/services.py` (239) Organization rules: who may see, edit and run a team, registration, approval, invitations and the hand-over when an owner leaves.
+- `apps/orgs/services.py` (256) Organization rules: who may see, edit and run a team, registration, approval, invitations and the hand-over when an owner leaves.
 - `apps/orgs/signals.py` (28) Hand a deleted account's organizations to the rest of the team before the account goes, and keep claim document files from outliving their rows.
 - `apps/orgs/static/orgs/dash.css` (217) Organization dashboard: the Nonprofit and Business mock-ups on top of the member home layout from home.css and side.css. Adds the profile intro and status, the facts list, the plan frame, the overdue block, the orange and red buttons, the count badge and the category chips. Logical properties only.
 - `apps/orgs/static/orgs/orgs.css` (177) Organization pages: status notice, public page body and facts, and the team list (logical properties only).
@@ -544,9 +549,9 @@ Open only the files a task needs.
 - `docs/HANDOFF.md` (40) Handoff — 2026-10-31
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
 - `docs/OPS.md` (81) Operations: Cloud Run, Neon and deploys (slice A2)
-- `docs/PLAN.md` (374) Better Volunteer — plan
+- `docs/PLAN.md` (385) Better Volunteer — plan
 - `docs/RESEARCH.md` (116) Research: identity providers, data sources and trademark searches (2026-10-30)
-- `docs/SITEMAP.md` (106) Site map and navigation
+- `docs/SITEMAP.md` (107) Site map and navigation
 - `docs/SPRINT.md` (136) Build sprint: the prompt for a build session
 - `docs/STORAGE-PROMPT.md` (88) Go-live prompt: private storage for claim documents (slice G1c)
 - `docs/VISION.md` (315) Better Volunteer — vision and product spec (founder's direction of 2026-10-25)

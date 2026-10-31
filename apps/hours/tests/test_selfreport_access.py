@@ -113,6 +113,7 @@ def test_the_download_of_my_data_includes_the_notes_and_deleting_the_account_rem
             "minutes": 90,
             "description": "Sorted cans",
             "status": "reported",
+            "send_on_join": True,
         }
     ]
     volunteer.delete()

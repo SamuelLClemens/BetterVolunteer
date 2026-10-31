@@ -528,3 +528,111 @@ msgstr ""
 #: apps/hours/unclaimed.py
 msgid "Your hours were sent to the nonprofit. They count once a team member verifies them."
 msgstr ""
+
+#: apps/hours/forms.py
+msgid "Send to the team when it joins"
+msgstr ""
+
+#: apps/hours/forms.py
+msgid "When this nonprofit joins Better Volunteer, your name and these hours go once to its team to verify. Untick to keep them private until you send them yourself."
+msgstr ""
+
+#: apps/hours/services.py
+msgid "Noted before the nonprofit joined."
+msgstr ""
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Noted on %(date)s"
+msgstr ""
+
+#: apps/hours/templates/hours/_find.html
+msgid "Find the nonprofit you volunteered with. Nonprofits in the official registers are listed even when they have not joined Better Volunteer: note your hours there and they go to the team when it joins."
+msgstr ""
+
+#: apps/hours/templates/hours/_find.html
+msgid "Name in English or Hebrew, or register number"
+msgstr ""
+
+#: apps/hours/templates/hours/_find.html
+msgid "Type at least three letters of the name, or the whole number."
+msgstr ""
+
+#: apps/hours/templates/hours/_find.html
+msgid "Search"
+msgstr ""
+
+#: apps/hours/templates/hours/_find.html
+msgid "Type at least three letters, or the whole register number."
+msgstr ""
+
+#: apps/hours/templates/hours/_find.html
+msgid "That search took too long. Try more of the name, or the register number."
+msgstr ""
+
+#: apps/hours/templates/hours/_find.html
+msgid "On Better Volunteer"
+msgstr ""
+
+#: apps/hours/templates/hours/_find.html
+msgid "Log hours here"
+msgstr ""
+
+#: apps/hours/templates/hours/_find.html
+msgid "Not on Better Volunteer yet"
+msgstr ""
+
+#: apps/hours/templates/hours/_find.html
+msgid "Note hours here"
+msgstr ""
+
+#: apps/hours/templates/hours/_find.html
+msgid "Some results are left out. Add more of the name to narrow the list."
+msgstr ""
+
+#: apps/hours/templates/hours/_find.html
+msgid "Nothing found"
+msgstr ""
+
+#: apps/hours/templates/hours/_find.html
+msgid "Check the spelling, or try a shorter part of the name or the register number. A nonprofit that is in no register can register by hand, and once it is approved you can log hours with it."
+msgstr ""
+
+#: apps/hours/templates/hours/_find.html
+msgid "Find your nonprofit in the registers"
+msgstr ""
+
+#: apps/hours/templates/hours/_find.html
+msgid "Where you logged hours before"
+msgstr ""
+
+#: apps/hours/templates/hours/_noted.html
+msgid "It goes to the team when the nonprofit joins."
+msgstr ""
+
+#: apps/hours/templates/hours/_noted.html
+msgid "This nonprofit has joined. These hours were meant to go to its team but have not been sent yet; send them so a team member can verify them."
+msgstr ""
+
+#: apps/hours/templates/hours/_noted.html
+msgid "%(name)s has joined, but these hours are still waiting here:"
+msgstr ""
+
+#: apps/hours/templates/hours/new.html
+msgid "Choose a different nonprofit"
+msgstr ""
+
+#: apps/hours/templates/hours/review.html
+msgid "Noted"
+msgstr ""
+
+#: apps/hours/templates/hours/review.html
+msgid "Noted on %(date)s, before this nonprofit joined"
+msgstr ""
+
+#: apps/hours/unclaimed.py
+msgid "They go to the team when it joins."
+msgstr ""
+
+#: apps/hours/unclaimed.py
+msgid "They stay with you until you send them."
+msgstr ""

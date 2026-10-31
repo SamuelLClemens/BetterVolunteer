@@ -1,4 +1,4 @@
-{# Log hours: the nonprofit and date (fixed when the hours are for a volunteer day the person joined), how long and what they did. #}
+{# Log hours: one search finds the nonprofit (joined, or only in a register); then the date, how long and what they did. The nonprofit and date are fixed when the hours are for a volunteer day the person joined. #}
 {% extends "core/base.html" %}
 {% load i18n static %}
 {% block title %}{% translate "Log hours" %} · {{ block.super }}{% endblock %}
@@ -6,10 +6,13 @@
 {% block main_class %}auth{% endblock %}
 {% block content %}
 <h1>{% translate "Log hours" %}</h1>
-<p class="auth-intro">{% translate "Your hours wait for a team member of the nonprofit to verify them. Verified hours count toward your totals." %}</p>
+{% if event or chosen %}<p class="auth-intro">{% translate "Your hours wait for a team member of the nonprofit to verify them. Verified hours count toward your totals." %}</p>
 {% if event %}<section class="panel" aria-labelledby="day-title">
   <h2 id="day-title">{{ event.title }}</h2>
   <p>{{ event.org.name }} · {% include "events/_when.html" %}</p>
+</section>{% else %}<section class="panel" aria-labelledby="chosen-title">
+  <h2 id="chosen-title">{{ chosen.name }}</h2>
+  <p>{% if chosen.city %}{{ chosen.city }} · {% endif %}<a href="{% url 'hours:new' %}">{% translate "Choose a different nonprofit" %}</a></p>
 </section>{% endif %}
 <form class="form" method="post" action="{% url 'hours:new' %}">
   {% csrf_token %}
@@ -17,5 +20,6 @@
   {% include "accounts/_fields.html" %}
   <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Log these hours" %}</button></div>
 </form>
+{% else %}{% include "hours/_find.html" %}{% endif %}
 <p class="aside"><a href="{% url 'hours:mine' %}">{% translate "Back to my hours" %}</a></p>
 {% endblock %}

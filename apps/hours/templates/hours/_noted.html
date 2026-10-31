@@ -5,8 +5,10 @@
   <p>{{ row.worked_on|day }} · {{ row.minutes|duration }}</p>
   {% if row.description %}<p>{{ row.description }}</p>{% endif %}
   <p class="entry-state">{% translate "Self-reported, counts toward nothing yet" %}</p>
-  {% if row.claimed_org %}<p>{% translate "This nonprofit has joined. Send these hours so a team member can verify them." %}</p>
-  <form method="post" action="{% url 'hours:send_noted' pk=row.pk %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Send for verification" %}</button></form>
+  {% if row.send_on_join and not row.claimed_org %}<p>{% translate "It goes to the team when the nonprofit joins." %}</p>{% endif %}
+  {% if row.claimed_org %}{% if row.held %}<p class="hours-notice" role="status">{% blocktranslate trimmed with name=row.claimed_org.name %}{{ name }} has joined, but these hours are still waiting here:{% endblocktranslate %} {{ row.held }}</p>
+  {% else %}<p>{% if row.send_on_join %}{% translate "This nonprofit has joined. These hours were meant to go to its team but have not been sent yet; send them so a team member can verify them." %}{% else %}{% translate "This nonprofit has joined. Send these hours so a team member can verify them." %}{% endif %}</p>
+  <form method="post" action="{% url 'hours:send_noted' pk=row.pk %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Send for verification" %}</button></form>{% endif %}
   {% elif row.page_state == "waiting" %}<p>{% translate "A claim for this nonprofit is waiting for review." %}</p>
   {% else %}<p><a href="{% url 'hours:self_report' country=row.country number=row.identifier %}">{% translate "Invite its coordinator" %}</a></p>{% endif %}
   <form method="post" action="{% url 'hours:withdraw_noted' pk=row.pk %}">{% csrf_token %}<button class="btn btn-link" type="submit">{% translate "Withdraw these hours" %}</button></form>

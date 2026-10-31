@@ -372,3 +372,14 @@ free allowance. Each step is taken only when its trigger is measured.
     deletes their account: confirm that recording who invited whom is acceptable and its retention, and whether an
     invitation message sent by a member needs any notice. (d) While `BV_INVITE_ONLY` is on, the link does not let an
     uninvited address join: confirm whether a friend invite may ever replace the pilot list.
+30. Noted hours sent to a team when its claim is approved (H1, `apps/hours/selfreport.py`; Omer Hanegbi or Omri Siri
+    decide): (a) a volunteer's note at a register entry carries a box, "Send to the team when it joins", ticked by default;
+    when an administrator approves the nonprofit's claim for that register number, the volunteer's display name, the date,
+    the length and the few words they wrote go once to that nonprofit's team as waiting hours, marked "Noted on <date>".
+    Confirm that a box ticked by default is valid consent for this, the wording beside it, and whether it must be unticked
+    by default. (b) The most conservative rules are built: notes written before H1 were never offered the box and are not
+    sent unless their volunteer sends them; an unticked note never moves; nothing is sent to a claim that is only waiting
+    or rejected; the team sees the date the note was written and nothing else about it. (c) Hours noted long before the
+    claim (up to the limit of 60 days before the note) can reach a team months later: confirm that this is acceptable,
+    since the team can only verify what it remembers (owner decision 6, 2026-10-30), and how long an unsent note may
+    wait. (d) Notes are kept as they are when a register entry later leaves the register (item 26, H5).

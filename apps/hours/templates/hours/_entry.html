@@ -3,6 +3,7 @@
 <li class="card entry status-{{ entry.status }}">
   <h3><a href="{{ entry.org.get_absolute_url }}">{{ entry.org.name }}</a></h3>
   <p>{{ entry.worked_on|day }} · {{ entry.minutes|duration }}</p>
+  {% if entry.noted_on %}<p class="entry-noted">{% blocktranslate trimmed with date=entry.noted_on|day %}Noted on {{ date }}{% endblocktranslate %}</p>{% endif %}
   {% if entry.event %}<p>{{ entry.event.title }}</p>{% endif %}
   {% if entry.description %}<p>{{ entry.description }}</p>{% endif %}
   <p class="entry-state">{{ entry.get_status_display }}{% if entry.status == "verified" %} · {% if entry.is_automatic %}{% blocktranslate trimmed with date=entry.decided_at|day %}automatically on {{ date }}{% endblocktranslate %}{% else %}{% blocktranslate trimmed with name=entry.decided_by.display_name|default:_("A team member") date=entry.decided_at|day %}by {{ name }} on {{ date }}{% endblocktranslate %}{% endif %}{% endif %}</p>

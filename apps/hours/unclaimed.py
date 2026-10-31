@@ -41,6 +41,7 @@ def note(request, country, number):
                 form.cleaned_data["worked_on"],
                 form.cleaned_data["minutes"],
                 form.cleaned_data["description"],
+                form.cleaned_data["send_on_join"],
             )
         except RuleError as error:
             form.add_error(None, str(error))
@@ -49,6 +50,12 @@ def note(request, country, number):
                 request,
                 _(
                     "Your hours are noted. Only you can see them, and they count once the nonprofit has joined and a coordinator verifies them."
+                )
+                + " "
+                + (
+                    _("They go to the team when it joins.")
+                    if form.cleaned_data["send_on_join"]
+                    else _("They stay with you until you send them.")
                 ),
             )
             return redirect(here)

@@ -1,4 +1,4 @@
-"""The log-hours form: which nonprofit, which day, how long (a list in steps of 15 minutes) and what you did."""
+"""The log-hours form: which nonprofit (chosen by the search, so the form carries it), which day, how long (a list in steps of 15 minutes) and what you did."""
 
 from django import forms
 from django.utils import timezone
@@ -13,7 +13,7 @@ STEP = 15
 
 
 class LogForm(forms.Form):
-    """For hours on a volunteer day pass `event`: the organization and date then come from the day."""
+    """For hours on a volunteer day pass `event`: the organization and date then come from the day. Pass `org` once the search has chosen one: it travels as a hidden field."""
 
     org = forms.ModelChoiceField(
         label=_("Nonprofit"), queryset=None, empty_label=_("Choose a nonprofit")
@@ -30,10 +30,13 @@ class LogForm(forms.Form):
         widget=forms.Textarea(attrs={"rows": 3}),
     )
 
-    def __init__(self, *args, event=None, **kwargs):
+    def __init__(self, *args, event=None, org=None, **kwargs):
         super().__init__(*args, **kwargs)
         self.event = event
         self.fields["org"].queryset = services.open_orgs()
+        if org is not None:
+            self.fields["org"].widget = forms.HiddenInput()
+            self.initial["org"] = org.pk
         self.fields["worked_on"].widget.attrs["max"] = timezone.now().date().isoformat()
         self.fields["minutes"].choices = [
             (str(m), services.format_duration(m)) for m in range(STEP, MAX_ENTRY_MINUTES + 1, STEP)
@@ -61,7 +64,16 @@ class LogForm(forms.Form):
 
 
 class SelfReportForm(LogForm):
-    """The same form for hours at a register entry nobody has claimed: the page names the nonprofit, so there is none to choose."""
+    """The same form for hours at a register entry nobody has claimed: the page names the nonprofit, so there is none to choose, and one tick says whether the note goes to its team once it joins."""
+
+    send_on_join = forms.BooleanField(
+        label=_("Send to the team when it joins"),
+        required=False,
+        initial=True,
+        help_text=_(
+            "When this nonprofit joins Better Volunteer, your name and these hours go once to its team to verify. Untick to keep them private until you send them yourself."
+        ),
+    )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
