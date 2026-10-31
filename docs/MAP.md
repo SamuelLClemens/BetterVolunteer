@@ -209,7 +209,7 @@ Open only the files a task needs.
 - `apps/home/services.py` (121) Member home rules and queries: the level and progress, today's and later volunteer days, the feed, the organisations the person runs and the month calendar, each read in a bounded number of queries.
 - `apps/home/static/home/feed.css` (162) Member home feed: speech-bubble cards with a small round avatar and name; member bubbles blue, nonprofit bubbles purple, level-ups in the level colour (logical properties only, so the tails mirror in right-to-left languages).
 - `apps/home/static/home/home.css` (281) Member home layout: one column on phones; three columns on wide screens (left stats, centre profile and cards, right calendar). Profile header, avatar, Now and Next cards, welcome card (logical properties only).
-- `apps/home/static/home/side.css` (239) Member home side columns: the stats card, Rewards and table buttons, the compact Log hours form (a closed details on phones, always open on wide screens), the small month calendar and the quiet community card (logical properties only).
+- `apps/home/static/home/side.css` (238) Member home side columns: the stats card, Rewards and table buttons, the compact Log hours form (a closed details on phones, always open on wide screens), the small month calendar and the quiet community card (logical properties only).
 - `apps/home/templates/home/_feed.html` (39) The feed as speech bubbles with a small round avatar and name: the member's verified hours (blue), open volunteer days from nonprofits (purple) and level-ups (celebratory). Posts and business offers arrive with slice E2, so one calm card says so instead of a dead Post box.
 - `apps/home/templates/home/_invites.html` (15) Team invitations waiting for this person: accept or decline (POST only, handled by the organisations app).
 - `apps/home/templates/home/_left.html` (16) Left column: the level badge and label, the verified hours as a very large number, Rewards once that page exists, the compact Log hours form and the links to the member's hours.
@@ -373,7 +373,7 @@ Open only the files a task needs.
 - `apps/pages/README.md` (13) pages: public pages (landing, nonprofits, businesses; levels, plans, story and team in slice B3)
 - `apps/pages/__init__.py` (0)
 - `apps/pages/apps.py` (7) App registration for pages: the public pages (landing, nonprofits, businesses; levels, plans and story in slice B3).
-- `apps/pages/static/pages/home.css` (164) Landing page: shortened crowd hero under a teal duotone with the three doors, the network line and the closing band's actions (shared parts live in static/css/components.css).
+- `apps/pages/static/pages/home.css` (160) Landing page: shortened crowd hero in its own blue sky under a blue wash, with the three doors, the network line and the closing band's actions (shared parts live in static/css/components.css).
 - `apps/pages/templates/pages/_how.html` (10) How it works for volunteers (three steps); shared by the landing page and the opportunities page.
 - `apps/pages/templates/pages/businesses.html` (44) For businesses: what they get, how it works and one primary action; the landing page's business door leads here.
 - `apps/pages/templates/pages/home.html` (45) Landing page: crowd hero with "Amplify Your Altruism" and three doors (volunteers, nonprofits, businesses), then the network line, how it works and the pilot note.
@@ -590,4 +590,4 @@ Open only the files a task needs.
 - `static/css/fonts.css` (81) Self-hosted fonts, one file per script so a page downloads only the scripts it shows (unicode-range): Inter, Noto Sans Hebrew, Arabic and Devanagari; licences in static/fonts/LICENSE.txt.
 - `static/css/forms.css` (293) Forms and sign-in pages: fields, buttons that need a border, errors, the narrow page frame, panels and the passkey list (logical properties only).
 - `static/css/parts.css` (274) Design system parts used across features: chips, stats, thermometer, bento grid and tiles, disclosure, selectable choice, bottom sheet (popover). Shown together at /styleguide/.
-- `static/css/tokens.css` (166) Design tokens v2: OKLCH colour for the light and dark themes (light-dark), type, space, shape, elevation and motion; an sRGB light fallback closes the file (change brand values here).
+- `static/css/tokens.css` (172) Design tokens v3: a calm sky-blue and warm-paper palette in OKLCH for the light and dark themes (light-dark), type, space, shape, elevation and motion; an sRGB light fallback closes the file (change brand values here).

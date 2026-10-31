@@ -1,4 +1,4 @@
-/* Landing page: shortened crowd hero under a teal duotone with the three doors, the network line and the closing band's actions (shared parts live in static/css/components.css). */
+/* Landing page: shortened crowd hero in its own blue sky under a blue wash, with the three doors, the network line and the closing band's actions (shared parts live in static/css/components.css). */
 .hero {
   position: relative;
   isolation: isolate;
@@ -12,8 +12,8 @@
   text-align: center;
 }
 
-/* Duotone without an image editor: grey photograph screened over the dark end, then multiplied by a
-   vignette that is darkest where the text sits and lightest at the edges */
+/* The photograph keeps its own colour (a blue sky); a blue wash is multiplied over it, darkest where the
+   text sits and lightest at the edges, so white text reads on the clouds without turning the sky green */
 .hero-img {
   position: absolute;
   inset: 0;
@@ -21,8 +21,6 @@
   block-size: 100%;
   object-fit: cover;
   object-position: 50% 35%;
-  filter: grayscale(1) contrast(1.08);
-  mix-blend-mode: screen;
 }
 
 .hero::after {
@@ -51,7 +49,7 @@
   letter-spacing: 0.01em;
   line-height: 1.05;
   text-transform: uppercase;
-  text-shadow: 0 2px 22px oklch(0 0 0 / 0.45);
+  text-shadow: 0 1px 3px color-mix(in oklab, var(--c-ink) 55%, transparent);
 }
 
 .hero-tagline {
@@ -59,14 +57,14 @@
   color: color-mix(in oklab, var(--c-teal) 40%, var(--c-white));
   font-size: clamp(1.3rem, 4.4vw, 2.1rem);
   font-weight: 650;
-  text-shadow: 0 1px 16px oklch(0 0 0 / 0.55);
+  text-shadow: 0 1px 3px color-mix(in oklab, var(--c-ink) 60%, transparent);
 }
 
 .doors-title {
   margin-block: 0 var(--s-3);
   font-size: var(--fs-2);
   font-weight: var(--fw-strong);
-  text-shadow: 0 1px 12px oklch(0 0 0 / 0.55);
+  text-shadow: 0 1px 3px color-mix(in oklab, var(--c-ink) 60%, transparent);
 }
 
 .doors {
@@ -92,15 +90,13 @@
   gap: var(--s-3);
   block-size: 100%;
   padding: var(--s-3) var(--s-4);
-  background: oklch(0.2 0.03 200 / 0.62);
-  border: 1px solid oklch(1 0 0 / 0.2);
+  background: color-mix(in oklab, var(--c-ink) 82%, transparent);
+  border: 1px solid color-mix(in oklab, var(--c-white) 24%, transparent);
   border-radius: var(--radius);
   color: var(--text-muted);
   font-size: var(--fs-0);
   line-height: 1.4;
   text-decoration: none;
-  -webkit-backdrop-filter: blur(14px) saturate(1.3);
-  backdrop-filter: blur(14px) saturate(1.3);
   transition:
     border-color var(--dur) var(--ease),
     transform var(--dur) var(--ease);
