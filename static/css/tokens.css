@@ -1,36 +1,41 @@
-/* Design tokens v2: OKLCH colour for the light and dark themes (light-dark), type, space, shape, elevation and motion; an sRGB light fallback closes the file (change brand values here). */
+/* Design tokens v3: a calm sky-blue and warm-paper palette in OKLCH for the light and dark themes (light-dark), type, space, shape, elevation and motion; an sRGB light fallback closes the file (change brand values here). */
 :root {
   color-scheme: light dark;
 
-  /* Brand colours: the 2018 site and deck, now written in OKLCH (nonprofit pink is 3 points darker so white text reads at 4.5:1) */
-  --c-teal: oklch(0.768 0.11 189.2);
-  --c-teal-deep: oklch(0.525 0.085 187.5);
-  --c-pink: oklch(0.585 0.17 351.1);
-  --c-blue: oklch(0.563 0.147 252.9);
-  --c-sky: oklch(0.741 0.098 250.1);
-  --c-ink: oklch(0.19 0.012 215);
+  /* Brand colours, taken from the logo: sky blue is the Earth head, brick red the cape, ink the figure. Pairs are light then dark where a colour is used as text or an edge. */
+  --c-sky: oklch(0.72 0.12 241);
+  --c-sky-deep: oklch(0.47 0.135 250);
+  --c-cape: light-dark(oklch(0.5 0.155 31), oklch(0.72 0.135 31));
+  --c-ink: oklch(0.2 0.035 258);
   --c-white: oklch(1 0 0);
-  --c-coral: oklch(0.692 0.128 28.5);
-  --c-navy: oklch(0.346 0.041 258.3);
-  --c-sand: oklch(0.819 0.076 83);
-  --c-green: oklch(0.523 0.135 144.2);
-  --c-purple: oklch(0.533 0.157 299.4);
-  --c-yellow: oklch(0.834 0.158 89);
-  --c-orange: oklch(0.735 0.161 58.8);
-  --c-red: oklch(0.543 0.174 29.7);
-  /* Roles: a volunteer is teal, a nonprofit pink, a business blue; text on each colour */
-  --role-volunteer: var(--c-teal);
-  --role-nonprofit: var(--c-pink);
-  --role-business: var(--c-blue);
-  --on-role-volunteer: oklch(0.15 0.01 200);
-  --on-role-nonprofit: var(--c-white);
-  --on-role-business: var(--c-white);
+  /* Older names kept so no sheet changes: teal is now the sky blue, pink the cape, coral the attention colour */
+  --c-teal: var(--c-sky);
+  --c-teal-deep: var(--c-sky-deep);
+  --c-pink: var(--c-cape);
+  --c-coral: var(--c-cape);
+  --on-coral: light-dark(oklch(1 0 0), oklch(0.17 0.03 258));
+  /* Supporting colours for dashboards, notes and bubbles, all at the same calm strength; each is one value because sheets set white or ink text on it */
+  --c-blue: oklch(0.48 0.14 268);
+  --c-navy: oklch(0.35 0.05 258);
+  --c-sand: oklch(0.83 0.065 85);
+  --c-green: oklch(0.52 0.115 150);
+  --c-purple: oklch(0.533 0.13 300);
+  --c-yellow: oklch(0.83 0.12 90);
+  --c-orange: oklch(0.735 0.14 62);
+  --c-red: oklch(0.5 0.155 31);
+  /* Roles: a volunteer is sky blue, a nonprofit brick red, a business dusk blue; text on each colour */
+  --role-volunteer: var(--c-sky);
+  --role-nonprofit: var(--c-cape);
+  --role-business: light-dark(var(--c-blue), oklch(0.74 0.11 268));
+  --on-role-volunteer: oklch(0.17 0.03 258);
+  --on-role-nonprofit: light-dark(oklch(1 0 0), oklch(0.17 0.03 258));
+  --on-role-business: light-dark(oklch(1 0 0), oklch(0.17 0.03 258));
 
-  /* Teal duotone for photographs: dark end, then the stops of the hero's vignette from the text outward */
-  --duo-dark: oklch(0.2 0.045 200);
-  --duo-core: oklch(0.46 0.075 195);
-  --duo-mid: oklch(0.66 0.1 191);
-  --duo-edge: oklch(0.82 0.1 190);
+  /* Hero photograph: it keeps its own colour and a blue wash is multiplied over it. Dark end (behind the photo while it loads), then the stops of the wash from the text outward */
+  --duo-dark: oklch(0.28 0.09 258);
+  --duo-core: oklch(0.48 0.12 255);
+  --duo-mid: oklch(0.58 0.12 250);
+  --duo-edge: oklch(0.8 0.09 240);
 
   /* Sponsorship plans: band, ink on the band (4.5:1) and mark for stars on the page (3:1), per theme */
   --plan-slate: light-dark(oklch(0.447 0.034 261.3), oklch(0.746 0.028 262.3));
@@ -46,24 +51,22 @@
   --plan-orange-ink: light-dark(oklch(0.191 0 0), oklch(0.191 0 0));
   --plan-orange-mark: light-dark(oklch(0.555 0.146 49), oklch(0.735 0.161 58.8));
 
-  /* Theme: neutrals with a faint teal tint; each pair is light then dark */
-  --bg: light-dark(oklch(0.982 0.004 200), oklch(0.165 0.011 205));
-  --surface: light-dark(oklch(1 0 0), oklch(0.215 0.013 205));
-  --surface-2: light-dark(oklch(0.962 0.006 200), oklch(0.255 0.015 205));
-  --text: light-dark(oklch(0.205 0.014 215), oklch(0.965 0.005 200));
-  --text-muted: light-dark(oklch(0.46 0.016 215), oklch(0.77 0.014 205));
-  --border: light-dark(oklch(0.915 0.007 200), oklch(0.32 0.015 205));
-  --border-strong: light-dark(oklch(0.63 0.012 215), oklch(0.55 0.012 205));
-  --focus: light-dark(var(--c-teal-deep), var(--c-teal));
-  --accent: var(--c-teal);
-  --accent-text: light-dark(var(--c-teal-deep), var(--c-teal));
-  --on-accent: oklch(0.15 0.01 200);
-  --link: light-dark(oklch(0.496 0.128 251.5), var(--c-sky));
-  --glass: light-dark(oklch(0.982 0.004 200 / 0.78), oklch(0.165 0.011 205 / 0.72));
-  --shadow-1: 0 1px 2px light-dark(oklch(0.2 0.02 215 / 0.07), oklch(0 0 0 / 0.4)),
-    0 4px 14px light-dark(oklch(0.2 0.02 215 / 0.06), oklch(0 0 0 / 0.25));
-  --shadow-2: 0 2px 6px light-dark(oklch(0.2 0.02 215 / 0.08), oklch(0 0 0 / 0.45)),
-    0 18px 40px -8px light-dark(oklch(0.2 0.02 215 / 0.22), oklch(0 0 0 / 0.6));
+  /* Theme: warm paper and deep ink in the light theme, deep navy in the dark; each pair is light then dark. Body text is 12:1 or better and muted text 7:1 or better on every surface. */
+  --bg: light-dark(oklch(0.985 0.005 90), oklch(0.17 0.025 258));
+  --surface: light-dark(oklch(1 0 0), oklch(0.225 0.028 258));
+  --surface-2: light-dark(oklch(0.955 0.008 90), oklch(0.275 0.03 258));
+  --text: light-dark(oklch(0.22 0.03 258), oklch(0.965 0.006 90));
+  --text-muted: light-dark(oklch(0.42 0.03 258), oklch(0.8 0.02 258));
+  --border: light-dark(oklch(0.9 0.01 90), oklch(0.34 0.03 258));
+  --border-strong: light-dark(oklch(0.58 0.025 258), oklch(0.6 0.03 258));
+  --focus: light-dark(var(--c-sky-deep), oklch(0.8 0.11 241));
+  --accent: var(--c-sky);
+  --accent-text: light-dark(var(--c-sky-deep), oklch(0.8 0.11 241));
+  --on-accent: oklch(0.17 0.03 258);
+  --link: light-dark(oklch(0.47 0.14 252), oklch(0.8 0.11 241));
+  --glass: var(--bg);
+  --shadow-1: 0 1px 2px light-dark(oklch(0.25 0.03 258 / 0.1), oklch(0 0 0 / 0.4));
+  --shadow-2: 0 6px 16px -6px light-dark(oklch(0.25 0.03 258 / 0.2), oklch(0 0 0 / 0.55));
   --shadow: var(--shadow-1);
 
   /* Type: Inter for Latin and Cyrillic, Noto Sans for Hebrew, Arabic and Devanagari (self-hosted, static/css/fonts.css); Chinese uses the system font */
@@ -110,31 +113,34 @@
 /* sRGB fallback for browsers without oklch() and light-dark(): the light theme in hex (checked against the values above by apps/core/tests/test_tokens.py) */
 @supports not (color: light-dark(oklch(0 0 0), oklch(1 0 0))) {
   :root {
-    --c-teal: #4dcac2;
-    --c-teal-deep: #197a73;
-    --c-pink: #c24788;
-    --c-blue: #2877c8;
-    --c-sky: #7bb0e7;
-    --c-ink: #0e1517;
+    --c-sky: #57aee8;
+    --c-sky-deep: #005da3;
+    --c-cape: #aa3525;
+    --c-ink: #0c1626;
     --c-white: #ffffff;
-    --c-coral: #e07b6e;
-    --c-navy: #2c3a4f;
-    --c-sand: #dcc08b;
-    --c-green: #2e7d32;
-    --c-purple: #7b52b9;
-    --c-yellow: #f2c231;
-    --c-orange: #f28c29;
-    --c-red: #c0392b;
-    --role-volunteer: #4dcac2;
-    --role-nonprofit: #c24788;
-    --role-business: #2877c8;
-    --on-role-volunteer: #070c0d;
+    --c-teal: #57aee8;
+    --c-teal-deep: #005da3;
+    --c-pink: #aa3525;
+    --c-coral: #aa3525;
+    --on-coral: #ffffff;
+    --c-blue: #3c56ac;
+    --c-navy: #2a3b55;
+    --c-sand: #dbc597;
+    --c-green: #2d7b44;
+    --c-purple: #7958ac;
+    --c-yellow: #e6c465;
+    --c-orange: #e79340;
+    --c-red: #aa3525;
+    --role-volunteer: #57aee8;
+    --role-nonprofit: #aa3525;
+    --role-business: #3c56ac;
+    --on-role-volunteer: #07101c;
     --on-role-nonprofit: #ffffff;
     --on-role-business: #ffffff;
-    --duo-dark: #001c1e;
-    --duo-core: #0d6565;
-    --duo-mid: #33a5a1;
-    --duo-edge: #6ed9d2;
+    --duo-dark: #072754;
+    --duo-core: #285e9f;
+    --duo-mid: #3c7ebe;
+    --duo-edge: #87c6f2;
     --plan-slate: #4a5568;
     --plan-slate-ink: #ffffff;
     --plan-slate-mark: #4a5568;
@@ -147,20 +153,20 @@
     --plan-orange: #f28c29;
     --plan-orange-ink: #141414;
     --plan-orange-mark: #b45307;
-    --bg: #f6fafa;
+    --bg: #fbfaf6;
     --surface: #ffffff;
-    --surface-2: #eef4f4;
-    --text: #10191b;
-    --text-muted: #4e5a5e;
-    --border: #dee4e5;
-    --border-strong: #818b8e;
-    --focus: #197a73;
-    --accent: #4dcac2;
-    --accent-text: #197a73;
-    --on-accent: #070c0d;
-    --link: #1d64a8;
-    --glass: #f6fafa;
-    --shadow-1: 0 1px 2px rgb(20 30 32 / 0.07), 0 4px 14px rgb(20 30 32 / 0.06);
-    --shadow-2: 0 2px 6px rgb(20 30 32 / 0.08), 0 18px 40px -8px rgb(20 30 32 / 0.22);
+    --surface-2: #f2f0ea;
+    --text: #121b28;
+    --text-muted: #434e5e;
+    --border: #e0ded7;
+    --border-strong: #717b89;
+    --focus: #005da3;
+    --accent: #57aee8;
+    --accent-text: #005da3;
+    --on-accent: #07101c;
+    --link: #015ba6;
+    --glass: #fbfaf6;
+    --shadow-1: 0 1px 2px rgb(26 33 51 / 0.1);
+    --shadow-2: 0 6px 16px -6px rgb(26 33 51 / 0.2);
   }
 }
