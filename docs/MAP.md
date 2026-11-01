@@ -260,7 +260,7 @@ Open only the files a task needs.
 - `apps/hours/templatetags/__init__.py` (0)
 - `apps/hours/templatetags/hours.py` (55) Template filters for hours: lengths of time, dates and how long an entry has waited, each isolated so right-to-left pages keep them in order.
 - `apps/hours/tests/__init__.py` (0)
-- `apps/hours/tests/conftest.py` (85) Shared fixtures for hours tests: synthetic people at example.com, a volunteer day that took place and an entry factory.
+- `apps/hours/tests/conftest.py` (92) Shared fixtures for hours tests: synthetic people at example.com, a volunteer day that took place and an entry factory.
 - `apps/hours/tests/test_access.py` (151) Hours page access tests: anonymous people, other organizations, businesses, staff and the team, on every page.
 - `apps/hours/tests/test_h1_search.py` (212) H1 tests, the one search on the Log hours page: joined nonprofits and both registers, in English and Hebrew, who may use it, and the note's tick.
 - `apps/hours/tests/test_h1_send.py` (265) H1 tests, sending: approving a claim sends each ticked note once, the 60 days run from the day it was noted, limits that still apply leave it waiting with a message, and the team's queue says "Noted on".

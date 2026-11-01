@@ -193,7 +193,7 @@ def test_hebrew_reads_the_same_length_and_the_times_on_its_own_clock(client, org
     assert "<bdi>2 h 15 min</bdi></p>" in html  # the length is English until T1
 
 
-def test_past_midnight_says_the_next_day(client, org, volunteer):
+def test_past_midnight_says_the_next_day(client, org, volunteer, at_midday):
     client.force_login(volunteer)
     html = post(client, org, "22:00", "01:00").content.decode()
     assert HourEntry.objects.get().minutes == 180
@@ -208,7 +208,7 @@ def test_an_older_entry_looks_unchanged(client, org, volunteer):
     assert re.search(r"<p><bdi>[^<]+</bdi> · <bdi>2 h 15 min</bdi></p>", html)
 
 
-def test_a_137_minute_check_in_entry_reads_2_h_17_min_before_and_after(client, org, volunteer):
+def test_a_137_minute_check_in_reads_2_h_17_min_before_and_after(client, org, volunteer, at_midday):
     before = HourEntry.objects.create(  # a check-in entry as C7 wrote it, with no clock times
         user=volunteer,
         org=org,

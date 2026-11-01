@@ -1,6 +1,6 @@
 """Shared fixtures for hours tests: synthetic people at example.com, a volunteer day that took place and an entry factory."""
 
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -30,6 +30,13 @@ from apps.orgs.tests.conftest import (  # noqa: F401  (the synthetic registers f
 )
 
 FOOD_BANK = "990000001"  # "Example Food Bank Inc", Austin, TX (us_registry)
+
+
+@pytest.fixture
+def at_midday(monkeypatch):
+    """The clock stands at 12:00 UTC on a fixed day. Tests about evenings that run past midnight on a nonprofit's own clock need it: on the real clock they fail in the hours after midnight UTC, when yesterday evening in New York or Jerusalem has not ended yet."""
+    now = datetime(2026, 10, 20, 12, 0, tzinfo=UTC)
+    monkeypatch.setattr(timezone, "now", lambda: now)
 
 
 def yesterday():
