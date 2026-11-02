@@ -25,13 +25,14 @@ def nav(path, user=None, org=None):
 
 def test_visitors_see_only_the_pages_that_exist_today():
     bar, top, _context = nav("/en/")
-    assert bar == ["Home", "Explore", "Calendar", "Log in"]  # the calendar is built in C4
+    assert bar == ["Home", "Explore", "Calendar", "Donate", "Log in"]  # the calendar is built in C4
     assert top == [
         "Explore",
         "Calendar",
         "Perks",
         "For nonprofits",
         "For businesses",
+        "Donate",
         "Log in",
     ]  # Perks (G3)
 
@@ -60,9 +61,10 @@ def test_members_today_get_home_and_explore_and_an_account_menu(django_user_mode
         "Reviews",
         "Member card",
         "Perks near me",
+        "Donate",
         "People",
         "Settings",
-    ]  # C6, C8, C9, G3, C12
+    ]  # C6, C8, C9, G3, G6, C12
 
 
 @pytest.mark.urls(FUTURE)

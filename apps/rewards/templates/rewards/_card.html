@@ -1,15 +1,14 @@
-{# One reward card. Include with `reward` (a rewards.services.Reward). Unlocked: the level colour fills the label and the card links to the member card. Locked: a lock in the level colour sits over the fruit, and the lock is also text and an aria-label. The next reward to unlock carries a tag and a progress bar. #}
+{# One level's benefit on the path. Include with `reward` (a rewards.services.Reward). Unlocked: the fruit in colour, a check, and the Claim or Donate form. Locked: greyed, a large lock in the level colour over the fruit (also text and an aria-label), the hours still to go; the next one to unlock carries a tag and a progress bar. #}
 {% load i18n hours %}
+<span class="reward-node" aria-hidden="true">{{ reward.level.number }}</span>
 <div class="reward-art" aria-hidden="true"><span class="reward-fruit">{{ reward.level.emoji }}</span>{% if reward.locked %}<svg class="reward-lock" viewBox="0 0 24 24" focusable="false"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>{% endif %}</div>
-{% if reward.state == "next" %}<p class="reward-tag">{% translate "Next to unlock" %}</p>{% endif %}
-{% include "levels/_badge.html" with level=reward.level locked=reward.locked %}
-{% if reward.locked %}<h3 class="reward-title">{% blocktranslate trimmed with fruit=reward.level.fruit_name %}Reach {{ fruit }}{% endblocktranslate %}</h3>
-{% else %}<h3 class="reward-title">{% blocktranslate trimmed with fruit=reward.level.fruit_name %}{{ fruit }} reward{% endblocktranslate %}</h3>{% endif %}
-<p class="reward-need">{% blocktranslate trimmed with time=reward.level.minutes|duration %}From {{ time }} verified{% endblocktranslate %}</p>
-{% include "rewards/_benefits.html" with tier=reward.tier %}
-{% if reward.locked %}{% blocktranslate trimmed asvar lock_label with number=reward.level.number fruit=reward.level.fruit_name %}Locked: reach {{ fruit }}, level {{ number }}{% endblocktranslate %}
-<p class="reward-state"><span role="img" aria-label="{{ lock_label }}"><svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span aria-hidden="true">{% translate "Locked" %}</span></p>
-<p class="reward-togo">{% blocktranslate trimmed with time=reward.minutes_to_go|duration %}{{ time }} still to go{% endblocktranslate %}</p>
-{% if reward.state == "next" %}<progress class="reward-progress" max="100" value="{{ reward.percent }}" aria-label="{% translate 'Progress to this reward' %}">{{ reward.percent }}%</progress>{% endif %}
-{% else %}<p class="reward-state"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg><span>{% translate "Unlocked" %}</span></p>
-<a class="reward-link" href="{% url 'levels:card' %}">{% translate "Show your member card at a participating business" %}</a>{% endif %}
+<div class="reward-body">
+  {% if reward.state == "next" %}<p class="reward-tag">{% translate "Next to unlock" %}</p>{% endif %}
+  {% include "levels/_badge.html" with level=reward.level locked=reward.locked %}
+  {% include "rewards/_benefits.html" with tier=reward.tier %}
+  {% if reward.locked %}{% blocktranslate trimmed asvar lock_label with number=reward.level.number fruit=reward.level.fruit_name %}Locked: reach {{ fruit }}, level {{ number }}{% endblocktranslate %}
+  <p class="reward-state"><span role="img" aria-label="{{ lock_label }}">{% include "core/_icon.html" with name="lock" %}</span><span aria-hidden="true">{% translate "Locked" %}</span> <span class="reward-togo">{% blocktranslate trimmed with time=reward.minutes_to_go|duration %}{{ time }} still to go{% endblocktranslate %}</span></p>
+  {% if reward.state == "next" %}<progress class="reward-progress" max="100" value="{{ reward.percent }}" aria-label="{% translate 'Progress to this reward' %}">{{ reward.percent }}%</progress>{% endif %}
+  {% else %}<p class="reward-state is-open">{% include "core/_icon.html" with name="check" %}<span>{% translate "Unlocked" %}</span></p>
+  {% include "rewards/_choice.html" %}{% endif %}
+</div>

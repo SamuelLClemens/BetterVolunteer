@@ -31,9 +31,9 @@ def test_verified_hours_set_the_level_the_number_and_the_progress(member, org):
     home = services.build(member)
     assert not home.is_new
     assert home.verified_hours == 20
-    assert home.standing.level.number == 2  # Blueberry from 18 hours
+    assert home.standing.level.number == 2  # Avocado from 20 hours
     assert home.standing.next_level.number == 3
-    assert home.standing.minutes_to_next == (30 - 20) * 60
+    assert home.standing.minutes_to_next == (40 - 20) * 60
 
 
 def test_hours_that_are_not_verified_do_not_count_but_end_the_welcome(member, org):
@@ -162,13 +162,13 @@ def test_level_ups_are_found_where_the_running_total_crosses_a_level():
     found = feed.level_ups(entries)
     assert [(item.level.number, item.when) for item in found] == [
         (1, day + timedelta(days=1)),  # 10 h reaches Apple (8 h)
-        (2, day + timedelta(days=2)),  # 20 h reaches Blueberry (18 h)
+        (2, day + timedelta(days=2)),  # 20 h reaches Avocado (20 h)
     ]
 
 
 def test_one_entry_that_crosses_several_levels_is_one_level_up():
     entries = [(40 * 60, datetime(2026, 5, 1, tzinfo=UTC), "A")]
-    assert [item.level.number for item in feed.level_ups(entries)] == [4]  # 40 h is Coconut
+    assert [item.level.number for item in feed.level_ups(entries)] == [3]  # 40 h is Banana
 
 
 def test_the_feed_offers_open_days_from_known_nonprofits_first(member, org, rival):

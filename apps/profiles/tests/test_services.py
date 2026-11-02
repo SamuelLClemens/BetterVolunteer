@@ -141,7 +141,7 @@ def test_causes_come_from_the_volunteer_days_the_verified_hours_were_logged_agai
 def test_the_page_data_follows_the_level_the_hours_reach(climber):
     view = services.build(services.profile_for(climber))
     assert view.name == "Vera" and view.initials == "V"
-    assert view.standing.level.number == 5 and view.thermometer.next_number == 6
+    assert view.standing.level.number == 4 and view.thermometer.next_number == 5
     assert view.stats.hours == 72
 
 

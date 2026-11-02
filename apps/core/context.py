@@ -29,6 +29,7 @@ def shell(request):
             "url": url + next_qs if item.url_name == "accounts:login" else url,
             "icon": item.icon,
             "show": item.show,
+            "emphasis": item.emphasis,
             "current": url == here,
         }
         for item, url in items

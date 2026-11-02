@@ -1,43 +1,45 @@
-{# The member's Rewards page: their level, verified hours and Active status, the flat base discount for Active members, All, Unlocked and Locked as plain links, one card per benefit tier (locked in the level colour with its lock and fruit, the next one highlighted with progress) and a card that leads to Perks near me. #}
+{# The member's Rewards page: Donate your benefits first (the switch), then their place (level, verified hours, Active status), the flat base discount for Active members, and the path of every level's benefit with All, Unlocked and Locked as plain links (locked ones greyed with the level-coloured lock, unlocked ones with Claim and Donate). #}
 {% extends "core/base.html" %}
 {% load i18n static hours %}
 {% block title %}{% translate "Rewards" %} · {{ block.super }}{% endblock %}
-{% block description %}{% translate "Each level unlocks a benefit at participating businesses. See what you have unlocked and what comes next." %}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'rewards/rewards.css' %}">{% endblock %}
+{% block description %}{% translate "Every level opens one benefit from participating businesses. Donate yours to the Community Pool, or claim it." %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'rewards/rewards.css' %}"><link rel="stylesheet" href="{% static 'rewards/path.css' %}"><link rel="stylesheet" href="{% static 'rewards/choice.css' %}">{% endblock %}
 {% block content %}
 {% url 'rewards:mine' as rewards_url %}
 <section class="page-head for-volunteers" aria-labelledby="page-title">
   <p class="eyebrow">{% translate "Rewards" %}</p>
-  <h1 id="page-title">{% translate "Rewards that unlock as you volunteer" %}</h1>
-  <p class="lead">{% translate "Every level has its own colour, fruit and benefit. A locked reward opens when your verified hours reach that level." %}</p>
+  <h1 id="page-title">{% translate "Rewards that grow with you" %}</h1>
+  <p class="lead">{% translate "Each level opens one benefit. Keep it, or pass it on." %}</p>
 </section>
+
+{% include "rewards/_donate.html" %}
 
 <section class="section" aria-labelledby="summary-title">
-  <h2 id="summary-title">{% translate "Your level" %}</h2>
-  <div class="card reward-summary">
-    {% if standing.level.number %}{% include "levels/_badge.html" with level=standing.level locked=False %}{% endif %}
-    <p class="reward-summary-name">{{ standing.level.display_name }}</p>
-    <p class="reward-hours"><strong>{{ standing.minutes|duration }}</strong> <span>{% translate "verified in all" %}</span></p>
-    <p>{% include "levels/_active.html" with membership=overview.membership togo=True %}</p>
-    {% if overview.upcoming %}{% with next=overview.upcoming %}<p>{% if standing.level.number %}{% blocktranslate trimmed with time=next.minutes_to_go|duration number=next.level.number fruit=next.level.fruit_name %}Your next reward unlocks at level {{ number }}, {{ fruit }}: {{ time }} more.{% endblocktranslate %}{% else %}{% blocktranslate trimmed with time=next.minutes_to_go|duration number=next.level.number fruit=next.level.fruit_name %}Earn your first level: {{ time }} more of verified volunteering unlocks level {{ number }}, {{ fruit }}.{% endblocktranslate %}{% endif %}</p>{% endwith %}
-    {% else %}<p>{% translate "You have unlocked every reward. Thank you for all you give." %}</p>{% endif %}
-  </div>
-</section>
-
-<section class="section" aria-labelledby="base-title">
-  <h2 id="base-title">{% translate "Your base discount" %}</h2>
-  <div class="card reward-summary">
-    <p class="reward-summary-name">{% blocktranslate trimmed with percent=overview.base.discount_text %}{{ percent }} off at participating businesses{% endblocktranslate %}</p>
-    {% if overview.membership.active %}<p>{% blocktranslate trimmed with hours=overview.membership.hours_needed days=overview.membership.window_days %}Every Active member gets it at every participating business, whatever their level. You are Active: you have at least {{ hours }} verified hours in the last {{ days }} days.{% endblocktranslate %}</p>
-    {% else %}<p>{% blocktranslate trimmed with hours=overview.membership.hours_needed days=overview.membership.window_days time=overview.membership.minutes_to_active|duration %}Every Active member gets it at every participating business, whatever their level. You become Active with {{ hours }} verified hours in the last {{ days }} days: {{ time }} more to go.{% endblocktranslate %}</p>
-    <div class="actions"><a class="btn btn-primary" href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a></div>{% endif %}
+  <h2 class="visually-hidden" id="summary-title">{% translate "Your level and your base discount" %}</h2>
+  <div class="place">
+    <div class="card place-card">
+      <p class="place-label">{% translate "Your level" %}</p>
+      {% if standing.level.number %}{% include "levels/_badge.html" with level=standing.level locked=False %}{% endif %}
+      <p class="place-name">{{ standing.level.display_name }}</p>
+      <p class="place-hours"><strong>{{ standing.minutes|duration }}</strong> <span>{% translate "verified in all" %}</span></p>
+      <p>{% include "levels/_active.html" with membership=overview.membership togo=True %}</p>
+      {% if overview.upcoming %}{% with next=overview.upcoming %}<p>{% if standing.level.number %}{% blocktranslate trimmed with time=next.minutes_to_go|duration number=next.level.number fruit=next.level.fruit_name %}Your next reward unlocks at level {{ number }}, {{ fruit }}: {{ time }} more.{% endblocktranslate %}{% else %}{% blocktranslate trimmed with time=next.minutes_to_go|duration number=next.level.number fruit=next.level.fruit_name %}Earn your first level: {{ time }} more of verified volunteering unlocks level {{ number }}, {{ fruit }}.{% endblocktranslate %}{% endif %}</p>{% endwith %}
+      {% else %}<p>{% translate "You have unlocked every reward. Thank you for all you give." %}</p>{% endif %}
+    </div>
+    <div class="card place-card">
+      <p class="place-label">{% translate "Your base discount" %}</p>
+      <p class="place-name">{% blocktranslate trimmed with percent=overview.base.discount_text %}{{ percent }} off at participating businesses{% endblocktranslate %}</p>
+      {% if overview.membership.active %}<p>{% blocktranslate trimmed with hours=overview.membership.hours_needed days=overview.membership.window_days %}Every Active member gets it at every participating business, whatever their level. You are Active: you have at least {{ hours }} verified hours in the last {{ days }} days.{% endblocktranslate %}</p>
+      {% else %}<p>{% blocktranslate trimmed with hours=overview.membership.hours_needed days=overview.membership.window_days time=overview.membership.minutes_to_active|duration %}Every Active member gets it at every participating business, whatever their level. You become Active with {{ hours }} verified hours in the last {{ days }} days: {{ time }} more to go.{% endblocktranslate %}</p>
+      <div class="actions"><a class="btn btn-outline" href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a></div>{% endif %}
+      <a class="place-link" href="{% url 'rewards:perks' %}">{% translate "See Perks near me" %}</a>
+    </div>
   </div>
 </section>
 
 <section class="section" id="rewards" aria-labelledby="rewards-title">
   <h2 id="rewards-title">{% translate "Rewards by level" %}</h2>
-  <p class="reward-note">{% translate "Higher levels get more from the benefit pool: earlier access, larger offers and more claims a month. The base discount does not change with the level." %}</p>
-  <p class="reward-note">{% translate "These are the planned benefits for each level. Today the one thing you can use is the base discount above: show your card at a business on Perks near me." %}</p>
+  <p class="reward-note">{% blocktranslate trimmed with count=overview.counts.all %}{{ count }} levels, one benefit each. A locked benefit shows its lock and the hours still to go.{% endblocktranslate %} {% translate "Higher levels also get earlier access to the pool and more claims a month." %}</p>
   <nav class="reward-filters" aria-label="{% translate 'Show rewards' %}">
     <ul>
       <li><a href="{{ rewards_url }}?show=all#rewards"{% if overview.show == "all" %} aria-current="page"{% endif %}>{% blocktranslate trimmed with count=overview.counts.all %}All ({{ count }}){% endblocktranslate %}</a></li>
@@ -45,30 +47,23 @@
       <li><a href="{{ rewards_url }}?show=locked#rewards"{% if overview.show == "locked" %} aria-current="page"{% endif %}>{% blocktranslate trimmed with count=overview.counts.locked %}Locked ({{ count }}){% endblocktranslate %}</a></li>
     </ul>
   </nav>
-  {% if overview.rewards %}<ul class="reward-grid">
-    {% for reward in overview.rewards %}<li class="reward is-{{ reward.state }} level-{{ reward.level.number }}" id="reward-{{ reward.level.number }}">{% include "rewards/_card.html" %}</li>
+  {% if overview.rewards %}<ol class="path-list">
+    {% for reward in overview.rewards %}{% if reward.state == "next" %}<li class="path-here"><span class="chip">{% include "core/_icon.html" with name="map-pin" %}<span>{% blocktranslate trimmed with time=standing.minutes|duration %}You are here: {{ time }} verified{% endblocktranslate %}</span></span></li>{% endif %}
+    <li class="reward is-{{ reward.state }} level-{{ reward.level.number }} reveal" id="level-{{ reward.level.number }}">{% include "rewards/_card.html" %}</li>
     {% endfor %}
-  </ul>
+  </ol>
   {% elif overview.show == "unlocked" %}<div class="empty" role="status">
     {% include "core/_icon.html" with name="gift" %}
     <h2>{% translate "Nothing unlocked yet" %}</h2>
     <p>{% translate "Your first reward opens with your first level. Every verified hour counts towards it." %}</p>
+    <a class="btn btn-primary" href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a>
     <a href="{{ rewards_url }}?show=all#rewards">{% translate "Show all rewards" %}</a>
   </div>
   {% else %}<div class="empty" role="status">
     {% include "core/_icon.html" with name="gift" %}
     <h2>{% translate "Every reward is unlocked" %}</h2>
-    <p>{% translate "There is nothing left to unlock. Show your member card at a participating business." %}</p>
+    <p>{% translate "There is nothing left to unlock. Donate a benefit above, or show your member card at a participating business." %}</p>
     <a href="{{ rewards_url }}?show=all#rewards">{% translate "Show all rewards" %}</a>
   </div>{% endif %}
-</section>
-
-<section class="section" aria-labelledby="businesses-title">
-  <div class="empty reward-soon">
-    {% include "core/_icon.html" with name="store" %}
-    <h2 id="businesses-title">{% translate "Perks near me" %}</h2>
-    <p>{% translate "Businesses that took the pledge give every Active member the base discount. See them on a map and in a list." %}</p>
-    <a href="{% url 'rewards:perks' %}">{% translate "See Perks near me" %}</a>
-  </div>
 </section>
 {% endblock %}

@@ -1,0 +1,11 @@
+{# Claim or Donate for one unlocked benefit: a plain form with two buttons (the saved one is pressed), and one line saying what is saved. Include with `reward` (a rewards.services.Reward). #}
+{% load i18n %}
+<form class="reward-choice" method="post" action="{% url 'rewards:choose' reward.level.number %}">
+  {% csrf_token %}
+  <p class="reward-choice-label" id="choice-{{ reward.level.number }}">{% translate "What would you like to do with this benefit?" %}</p>
+  <div class="reward-choice-buttons" role="group" aria-labelledby="choice-{{ reward.level.number }}">
+    <button class="btn btn-outline" type="submit" name="choice" value="donate" aria-pressed="{% if reward.choice == 'donate' %}true{% else %}false{% endif %}">{% include "core/_icon.html" with name="heart" %}{% translate "Donate benefit" %}</button>
+    <button class="btn btn-outline" type="submit" name="choice" value="claim" aria-pressed="{% if reward.choice == 'claim' %}true{% else %}false{% endif %}">{% include "core/_icon.html" with name="gift" %}{% translate "Claim benefit" %}</button>
+  </div>
+  <p class="reward-choice-state">{% if reward.choice == "claim" %}{% translate "You will claim this benefit. Your place is saved for when a business lists it." %}{% elif reward.by_switch %}{% translate "You are donating this benefit because your switch is on. Choose Claim to keep it." %}{% elif reward.choice == "donate" %}{% translate "You are donating this benefit to the Community Pool." %}{% else %}{% translate "Nothing chosen yet." %}{% endif %}</p>
+</form>

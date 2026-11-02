@@ -20,7 +20,7 @@ STATUS_CODES = {
 
 @require_safe
 def ladder(request):
-    """All 30 levels. A visitor sees every one locked; a member sees theirs and the way to the next."""
+    """All 20 levels. A visitor sees every one locked; a member sees theirs and the way to the next."""
     current = services.standing(request.user) if request.user.is_authenticated else None
     return render(
         request, "levels/ladder.html", {"standing": current, "steps": services.steps(current)}

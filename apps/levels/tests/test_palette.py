@@ -19,11 +19,11 @@ THEMES = {
 }
 
 
-def test_all_thirty_fills_are_declared():
+def test_all_twenty_fills_are_declared():
     assert sorted(FILLS, key=lambda name: int(name.split("-")[-1])) == [
-        f"--level-{n}" for n in range(1, 31)
+        f"--level-{n}" for n in range(1, 21)
     ]
-    assert len(set(FILLS.values())) == 30
+    assert len(set(FILLS.values())) == 20
 
 
 @pytest.mark.parametrize("level", ladder.all_levels(), ids=lambda level: f"level-{level.number}")

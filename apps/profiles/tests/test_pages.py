@@ -39,8 +39,8 @@ def test_a_new_member_sees_a_private_profile_that_names_the_next_step(client, vo
 def test_the_header_shows_the_level_the_thermometer_and_the_tiles(client, climber):
     client.force_login(climber)
     html = client.get(ME).content.decode()
-    assert "Cranberry level Better Volunteer" in html and "Level 5, Cranberry" in html
-    assert "h to " in html and 'class="thermo-wide level-6"' in html
+    assert "Blueberry level Better Volunteer" in html and "Level 4, Blueberry" in html
+    assert "h to " in html and 'class="thermo-wide level-5"' in html
     assert '<progress class="thermo"' in html
     for label in ("Verified hours", "Days volunteered", "Nonprofits", "Causes"):
         assert label in html
@@ -122,7 +122,7 @@ def test_a_public_profile_opens_for_a_visitor_without_a_sign_in(client, climber)
     response = client.get(profile_url(profile))
     html = response.content.decode()
     assert response.status_code == 200
-    assert "Vera" in html and "Cranberry level Better Volunteer" in html
+    assert "Vera" in html and "Blueberry level Better Volunteer" in html
     assert "visibility-title" not in html and "Share your profile" not in html
     assert "Join and become a Better Volunteer" in html
     assert response["X-Robots-Tag"] == "noindex, nofollow" and 'name="robots"' in html
@@ -162,7 +162,7 @@ def test_the_link_preview_tags_name_the_member_the_level_and_the_hours(client, c
     assert meta(html, "og:title") == "Vera on Better Volunteer"
     assert (
         meta(html, "og:description")
-        == "Cranberry level Better Volunteer. Verified volunteer hours: 72."
+        == "Blueberry level Better Volunteer. Verified volunteer hours: 72."
     )
     assert meta(html, "og:url") == f"http://testserver{profile_url(profile)}"
     assert meta(html, "og:type") == "profile" and meta(html, "twitter:card") == "summary"

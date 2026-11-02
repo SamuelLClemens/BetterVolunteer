@@ -1,4 +1,4 @@
-"""The business pledge (G3): one pledge per business, with the shop's category and pin, and the redemptions a cashier records by scanning an Active member's card."""
+"""The business pledge (G3): one pledge per business, with the shop's category and pin, and the redemptions a cashier records by scanning an Active member's card; and a member's saved choices for their own benefits (Donate my benefits, and Claim or Donate for each unlocked level)."""
 
 from decimal import Decimal
 
@@ -86,3 +86,39 @@ class Redemption(models.Model):
     def purchase(self):
         """The typed total in currency units, or None when the cashier left it empty."""
         return None if self.purchase_cents is None else Decimal(self.purchase_cents) / 100
+
+
+class DonateSetting(models.Model):
+    """A member's one switch, "Donate my benefits": off until they turn it on. Only a saved wish: nothing is handed over yet, and the pool (G6) will honour it. Deleted with the account."""
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="donate_setting"
+    )
+    donate_all = models.BooleanField(default=False)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.user} · {'on' if self.donate_all else 'off'}"
+
+
+class BenefitChoice(models.Model):
+    """What a member chose to do with the benefit of one level they have unlocked: claim it or donate it. Changeable at any time; kept when the level is no longer reached, so a choice is never lost."""
+
+    CLAIM, DONATE = "claim", "donate"
+    CHOICES = ((CLAIM, "Claim"), (DONATE, "Donate"))
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="benefit_choices"
+    )
+    level = models.PositiveSmallIntegerField()  # a fruit level number of data/levels.json
+    choice = models.CharField(max_length=6, choices=CHOICES)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["level"]
+        constraints = [
+            models.UniqueConstraint(fields=["user", "level"], name="one_choice_per_member_level")
+        ]
+
+    def __str__(self):
+        return f"{self.user} · level {self.level} · {self.choice}"

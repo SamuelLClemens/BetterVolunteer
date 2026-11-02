@@ -1,0 +1,41 @@
+/* The public Donate page: the two ways to donate side by side (benefits now, money not yet) and its closing line (logical properties only, colours from tokens). The switch and its card are in rewards.css. */
+.donate-ways {
+  display: grid;
+  gap: var(--s-4);
+  max-inline-size: 72rem;
+  margin-inline: auto;
+}
+
+@container section (min-width: 44rem) {
+  .donate-ways {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.donate-way {
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+  justify-items: start;
+}
+
+.donate-way h3 {
+  margin: 0;
+}
+
+.donate-way .chip {
+  color: var(--text);
+}
+
+.donate-fine-page {
+  max-inline-size: 46rem;
+  margin: var(--s-5) auto 0;
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+  text-align: center;
+}
+
+.donate-fine-page a {
+  color: var(--link);
+  font-weight: 700;
+}

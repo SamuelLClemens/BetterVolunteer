@@ -35,7 +35,7 @@ does not exist yet.
 | `/opportunities/<id>/check-in/`, `…/check-out/` | `checkin:in`, `checkin:out` | check in and out of a day the person joined (POST only; the day's page shows the button while check-in is open); a position is compared with the venue and dropped | C7 |
 | `/calendar/` | `events:calendar` | month grid of volunteer days, always shown (`?month=YYYY-MM&day=YYYY-MM-DD&view=list&mine=1`); the chosen date is listed beneath; "Mine" when signed in | C4, calendar grid |
 | `/nonprofits/`, `/businesses/` | `pages:nonprofits`, `pages:businesses` | what each gets; Register | A3, B3 |
-| `/levels/`, `/plans/`, `/about/` | `pages:levels`, `pages:plans`, `pages:about` | levels (all 30, public; built in `apps/levels`), sponsorship plans, story and team | B3, C9 |
+| `/levels/`, `/plans/`, `/about/` | `pages:levels`, `pages:plans`, `pages:about` | levels (all 20, public; built in `apps/levels`), sponsorship plans, story and team | B3, C9 |
 | `/plans/choose/` | `sponsors:choose` | choose a plan: POST only, the owner of a business (pending or approved); back to `/plans/` with a note; no payment | D1 |
 | `/login/`, `/join/?as=<door>` | `accounts:login`, `accounts:join` | emailed one-click link (code as a fallback) or passkey; sign-up keeps the door | C1, link and passkeys |
 | `/settings/` | `accounts:settings` | account, passkeys, authenticator app and recovery codes, your data; privacy and notifications arrive with their features | C1 |
@@ -48,7 +48,9 @@ does not exist yet.
 | `/hours/<id>/correct/` | `hours:correct` | ask to correct a verified entry: the same form, saved as a new waiting entry linked to it; the verified one keeps counting until the team verifies the new one, then it is marked Corrected; a decline leaves it standing | H3 |
 | `/nonprofits/<country>/<number>/hours/` | `hours:self_report` | note hours at an unclaimed register entry, with "Send to the team when it joins" ticked by default (signed in; `noindex`; only the person sees them, they count toward nothing) and invite its coordinator by link, WhatsApp or text message (never a contact upload); a claimed entry redirects to the nonprofit's page, a number that is not an active entry is a 404; POSTs `hours:send_noted` (once the nonprofit has joined: becomes ordinary waiting hours; the claim's approval sends every ticked note once, H1) and `hours:withdraw_noted` | G1b, H1 |
 | `/card/` | `levels:card` | member card: own name, level, Active or Not active (8 verified hours in the last 365 days, with the hours to go), random card number and a link a business can check for 10 minutes (offline in F1, Wallet pass in D6) | C9, G2 |
-| `/rewards/` | `rewards:mine` | level, Active status, the flat 5% base discount for Active members, level-weighted pool access per tier (vouchers and donating later) | D2, G2 |
+| `/rewards/` | `rewards:mine` | Donate my benefits (switch, first), level, Active status, the flat 5% base discount, then 20 levels as a path, each with one benefit: greyed with the level lock until reached, then Claim and Donate (saved choices only); `?show=all\|unlocked\|locked` | D2, G2 |
+| `/rewards/donate/`, `/rewards/choose/<level>/` | `rewards:switch`, `rewards:choose` | POST only, signed in: turn Donate my benefits on or off; save Claim or Donate for one unlocked level | D2 |
+| `/donate/` | `rewards:donate` | Donate, open to everyone and in the menu: donating benefits works for members, donating money is not open yet (no payment field) | D2, G6 |
 | `/people/` | `social:people` | your community: the one opt-in switch (off by default); people you may have met after a verified volunteer day you both worked, only when both of you opted in (name and fruit level, never an email, nonprofit, date or place); the people you follow; invite a friend by link, WhatsApp or text message (never a contact upload); a count of friends who joined | C12 |
 | `/people/optin/` | `social:optin` | turn "let people I volunteered beside find me" on or off (POST only, the member); turning it off hides the person at once and deletes nothing | C12 |
 | `/people/<code>/follow/`, `…/unfollow/`, `…/hide/`, `…/unhide/` | `social:follow`, `social:unfollow`, `social:hide`, `social:unhide` | follow a person met, stop following, hide a suggestion (Not now, for both people) or show it again (POST only; the same 404 for an unknown code, a person who did not opt in and a person never met) | C12 |
@@ -92,9 +94,9 @@ the rotating check-in code, C7; Django redirects it to the visitor's language pr
 level, Active or Not active, valid or expired, never a name; `/v/` is `card_check`, where a code or link is pasted; C9; C11 adds `credentials:verify` for service records), `/health` (A1).
 
 ## Navigation (`apps/core/nav.py`)
-- Visitor: Home · Explore · Calendar · Log in. Wide screens add Perks, For nonprofits, For businesses
-  and a Join button.
-- Member: Home · Explore · Calendar · Rewards · Profile. The account menu (header, C1) holds Perks near me, Settings
+- Visitor: Home · Explore · Calendar · Donate · Log in. Wide screens add Perks, For nonprofits, For businesses
+  and a Join button; Donate is a filled pill in the header.
+- Member: Home · Explore · Calendar · Rewards · Profile (Donate joins them in the wide header). The account menu (header, C1) holds Perks near me, Donate, Settings
   and Log out now; Hours, Reviews, People and the organisations the person runs appear as their pages exist.
 - Nonprofit: Dashboard · Events · Verify · Volunteers · Profile.
 - Business: Dashboard · Offers · Scan · Team · Profile.

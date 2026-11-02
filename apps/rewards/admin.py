@@ -1,8 +1,8 @@
-"""Admin for rewards: staff read each business's pledge and the redemptions recorded under it; nothing is edited here."""
+"""Admin for rewards: staff read each business's pledge and the redemptions recorded under it, and members' saved benefit choices; nothing is edited here."""
 
 from django.contrib import admin
 
-from .models import Pledge, Redemption
+from .models import BenefitChoice, DonateSetting, Pledge, Redemption
 
 
 class ReadOnlyAdmin(admin.ModelAdmin):
@@ -26,3 +26,15 @@ class PledgeAdmin(ReadOnlyAdmin):
 class RedemptionAdmin(ReadOnlyAdmin):
     list_display = ("pledge", "discount_percent", "purchase_cents", "currency", "created_at")
     list_select_related = ("pledge__org",)
+
+
+@admin.register(DonateSetting)
+class DonateSettingAdmin(ReadOnlyAdmin):
+    list_display = ("user", "donate_all", "updated_at")
+    list_select_related = ("user",)
+
+
+@admin.register(BenefitChoice)
+class BenefitChoiceAdmin(ReadOnlyAdmin):
+    list_display = ("user", "level", "choice", "updated_at")
+    list_select_related = ("user",)

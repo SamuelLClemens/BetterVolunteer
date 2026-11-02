@@ -176,3 +176,15 @@
     padding-inline: var(--s-2);
   }
 }
+
+/* Donate in the header navigation: a filled pill so it reads as a button */
+.topnav a.is-emphasis {
+  background: var(--c-cape);
+  color: var(--on-coral);
+}
+
+.topnav a.is-emphasis:hover,
+.topnav a.is-emphasis[aria-current="page"] {
+  background: color-mix(in oklab, var(--c-cape) 82%, var(--text));
+  color: var(--on-coral);
+}

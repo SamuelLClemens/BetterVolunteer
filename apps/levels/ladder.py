@@ -1,4 +1,4 @@
-"""The 30 fruit levels, read once from data/levels.json; fruits are translated when shown. Everyone who joins is a Better Volunteer (START, no fruit) until the first level's hours."""
+"""The 20 fruit levels, read once from data/levels.json; fruits are translated when shown. Everyone who joins is a Better Volunteer (START, no fruit) until the first level's hours."""
 
 import json
 from dataclasses import dataclass
@@ -12,7 +12,7 @@ SOURCE = Path(__file__).resolve().parent.parent.parent / "data" / "levels.json"
 
 @dataclass(frozen=True)
 class Level:
-    number: int  # 1 to 30; 0 is START, a Better Volunteer who has no fruit yet
+    number: int  # 1 to 20; 0 is START, a Better Volunteer who has no fruit yet
     fruit: str  # English; "" for START
     emoji: str
     colour: str  # the custom property in static/levels/levels.css, for example --level-7
@@ -39,7 +39,7 @@ START = Level(0, "", "", "", 0)
 
 @cache
 def all_levels():
-    """The 30 fruit levels in order, level 1 first (START is not among them)."""
+    """The 20 fruit levels in order, level 1 first (START is not among them)."""
     data = json.loads(SOURCE.read_text(encoding="utf-8"))
     return tuple(
         Level(item["number"], item["fruit"], item["emoji"], item["colour"], item["hours"])
@@ -48,7 +48,7 @@ def all_levels():
 
 
 def get(number):
-    """The fruit level with this number (1 to 30), or None."""
+    """The fruit level with this number (1 to 20), or None."""
     levels = all_levels()
     return levels[number - 1] if 1 <= number <= len(levels) else None
 

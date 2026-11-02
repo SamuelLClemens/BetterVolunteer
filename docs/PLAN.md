@@ -14,7 +14,7 @@
 - Accounts: "One account, many roles" · Volunteer door: "Opportunities near them" (no account needed to look) · Pilot invitations (2026-10-13): "Wait for Stay in touch (B3)"
 
 ## Goals and non-goals
-- Goals: verified hours (location, QR, organizer); 30 levels and a member card; rewards funded by businesses; passport profile; ratings and endorsements; people you may have met; community feed; 10 languages; US$0 hosting until there are users.
+- Goals: verified hours (location, QR, organizer); 20 levels and a member card; rewards funded by businesses; passport profile; ratings and endorsements; people you may have met; community feed; 10 languages; US$0 hosting until there are users.
 - Not in v1: private messaging; video uploads (links only); cash payments or donations; app-store apps (v1 is a PWA); background location tracking.
 
 ## Architecture decisions (one-line reasons)
@@ -61,7 +61,7 @@ One slice per session. Done = observable on screen at 375 px and 1280 px, plus t
 | C6 | Hours: manual log, verification queue (pending, overdue), integrity rules, audit | apps/hours | verified hours update the totals |
 | C7 | Location check-in and check-out, rotating QR, auto-verification, risk flags | apps/checkin | inside the radius verifies; outside goes to review |
 | C8 | Ratings: private coordinator ratings, consent-based endorsements, volunteer feedback | apps/ratings | an endorsement is public only after acceptance |
-| C9 | 30 fruit levels (Apple at 8 verified hours to Star fruit at 2080), member card, business verify page | apps/levels, data/levels.json | the level rises; an expired card is rejected |
+| C9 | 20 fruit levels (Apple at 8 verified hours to Watermelon at 2080; 30 until the owner cut it to 20 on 2026-11-02), member card, business verify page | apps/levels, data/levels.json | the level rises; an expired card is rejected |
 | C10 | Passport page per the mock-up, visibility, impact value, share card, LinkedIn "Add to profile" | apps/profiles | visibility holds; the link preview renders |
 | C11 | Verifiable service record (VC 2.0, printable, verify page) | apps/credentials | a tampered record fails verification |
 | C12 | People you may have met (opt-in), follow, community, invite a friend | apps/social | a suggestion appears after a shared event |
@@ -72,8 +72,8 @@ One slice per session. Done = observable on screen at 375 px and 1280 px, plus t
 | B4 | Domain cutover: bettervolunteer.org main (Cloud Run domain mapping, Preview, accepted for the invitation-only pilot; load balancer before public launch), .com and www redirect to it with Cloudflare rules; .com MX and SPF untouched | docs/GO-LIVE.md, docs/OPS.md | HTTPS 200 with headers; MX unchanged |
 | — | Private pilot: 2–3 nonprofits and 2–3 businesses per country | — | real hours verified by location |
 | D1 | Sponsorship plans, business dashboard, post quotas, "Amplified by" rotation | apps/sponsors, data/plans.json | plan chosen; logo rotates |
-| D2 | Rewards page: donating your benefits back into the system is its first option (founder, 2026-10-24); discounts by level, redemption by card scan, business stats | apps/rewards | the redemption is counted |
-| D3 | Vouchers for levels 6–30: claim, show, redeem once, expiry | apps/rewards | a second redemption is rejected |
+| D2 | Rewards page: donating your benefits back into the system is its first option (founder, 2026-10-24; built 2026-11-02 as a switch and a Claim or Donate choice on each level's benefit, saved only); discounts by level, redemption by card scan, business stats | apps/rewards | the redemption is counted |
+| D3 | Vouchers for levels 6–20: claim, show, redeem once, expiry | apps/rewards | a second redemption is rejected |
 | D4 | Donate rewards; co-sponsored gifts | apps/rewards | a voucher is donated to a nonprofit |
 | D5 | Business teams; sponsor an event | apps/teams | staff hours roll up |
 | D6 | Perks near me; Google Wallet member pass | apps/rewards | the pass saves on Android |
@@ -389,3 +389,20 @@ free allowance. Each step is taken only when its trigger is measured.
     data" includes them; nothing else shows them and no position is stored (H4 is the location slice). Confirm that this
     is covered by the notice already given for the hours record and by its retention, and whether the nonprofit's team
     should see the clock times or only the length. Entries made before H2 have no clock times and none was added to them.
+32. Rewards page and Donate (D2, G6 groundwork; `apps/rewards`, `data/rewards.json`, `data/levels.json`; Omer Hanegbi or
+    Omri Siri decide; extends items 3, 11 and 14). The owner of 2026-11-02 asked for 20 levels, one benefit window per
+    level (gift cards, discounts, merchandise discounts, free merchandise, other benefits), locked ones greyed with the
+    level's lock, Claim and Donate buttons once unlocked, a switch "Donate my benefits", and a Donate item in the menu.
+    Built the most conservative way, as saved choices only (`BenefitChoice`, `DonateSetting`: a member, a level number and
+    claim or donate; deleted with the account, in "Download my data"): nothing is reserved, handed over or counted, and
+    the page says no business has listed a benefit. (a) May a benefit kind be shown per level before any business has
+    agreed to honour it (item 11), and may a gift card be listed as a benefit kind at all (cash equivalent, item 14)?
+    (b) "Donate" on a benefit hands a unit to the Community Pool: confirm the wording "no cash value, no tax receipt",
+    that a donated benefit may later reach people in need who cannot volunteer, and that a member who donates is not
+    treated differently in ranking. (c) The owner also said businesses give "cash": money given to the site is not a
+    member benefit and is not built; it needs charitable-solicitation review (item 8) and the entity question (item 13)
+    first. (d) The Donate page (`/donate/`, in the menu for everyone) says money cannot be given yet, asks for no card
+    or bank detail, and makes no claim about tax status or deductibility; the owner said Better Volunteer is not yet a
+    registered charity (the owner wrote "401c3", read as US 501(c)(3) status) and wants to work towards it: confirm what the page may say about
+    that and when a payment form may appear. (e) The 20-level ladder moves every member's level number down (30 hours
+    was level 3 and is level 2; 2080 hours was level 30 and is level 20); nothing is stored, and no benefit was live.
