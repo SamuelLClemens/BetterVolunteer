@@ -1,6 +1,6 @@
 # Better Volunteer — project rules (read first, every session)
 
-bettervolunteer.org (main address; bettervolunteer.com redirects to it): volunteers log hours (verified by location, QR or the organizer), climb 30 levels and earn rewards funded by businesses, inside a community. Hebrew name: עדיף להתנדב. Launch: Israel and the USA; global app in 10 languages.
+bettervolunteer.org (main address; bettervolunteer.com redirects to it): volunteers log hours (verified by location, QR or the organizer), climb 20 levels and earn rewards funded by businesses, inside a community. Hebrew name: עדיף להתנדב. Launch: Israel and the USA; global app in 10 languages.
 
 ## Session start (keeps token use low)
 1. Read this file, `docs/HANDOFF.md` and `docs/MAP.md`. Do not explore the repository.

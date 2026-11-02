@@ -5,6 +5,6 @@
   <ol class="steps">
     <li><a href="{% url 'events:list' %}">{% translate "Find a volunteer day near you" %}</a><p>{% translate "Browse the list or the map and join a day that suits you." %}</p></li>
     <li><a href="{% url 'events:calendar' %}">{% translate "Check in when you arrive" %}</a><p>{% translate "Days you join appear on the calendar. On the day, tap Check in on this page." %}</p></li>
-    <li><a href="{% url 'pages:levels' %}">{% translate "Get verified and level up" %}</a><p>{% blocktranslate trimmed with time=standing.minutes_to_next|duration fruit=standing.next_level.fruit_name %}Verified hours move you up 30 fruit levels. The first, {{ fruit }}, is {{ time }} away.{% endblocktranslate %}</p></li>
+    <li><a href="{% url 'pages:levels' %}">{% translate "Get verified and level up" %}</a><p>{% blocktranslate trimmed with time=standing.minutes_to_next|duration fruit=standing.next_level.fruit_name %}Verified hours move you up 20 fruit levels. The first, {{ fruit }}, is {{ time }} away.{% endblocktranslate %}</p></li>
   </ol>
 </section>

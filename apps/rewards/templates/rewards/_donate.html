@@ -1,0 +1,31 @@
+{# The first card of the Rewards page: Donate your benefits. A plain form turns the member's switch on or off (saved, off by default); no JavaScript. Include with `overview`. Wording: no cash value, no tax receipt, and nothing can be donated until businesses list benefits (G4 to G6). #}
+{% load i18n %}
+<section class="section" id="donate" aria-labelledby="donate-title">
+  <div class="card donate{% if overview.donating %} is-on{% endif %}">
+    <div class="donate-main">
+    <div class="donate-head">
+      <span class="donate-mark">{% include "core/_icon.html" with name="heart-handshake" %}</span>
+      <div>
+        <p class="eyebrow">{% translate "Amplify your altruism" %}</p>
+        <h2 id="donate-title">{% translate "Donate your benefits" %}</h2>
+      </div>
+    </div>
+    <p class="donate-lead">{% translate "You already give your time. Donate your benefits and the goodness you started reaches another member too, so the whole community lasts longer." %}</p>
+    <ol class="donate-steps">
+      <li>{% translate "Turn it on once. Every benefit you unlock then goes to the Community Pool." %}</li>
+      <li>{% translate "Another member uses it, which keeps the pool full for longer." %}</li>
+      <li>{% translate "Later, the pool will also help people in need who cannot volunteer." %}</li>
+    </ol>
+    </div>
+    <div class="donate-side">
+    <form class="donate-switch" method="post" action="{% url 'rewards:switch' %}">
+      {% csrf_token %}
+      <p class="donate-state"><span class="chip {% if overview.donating %}chip-on{% else %}chip-off{% endif %}">{% if overview.donating %}{% include "core/_icon.html" with name="check" %}{% translate "On" %}{% else %}{% translate "Off" %}{% endif %}</span> {% if overview.donating %}{% translate "Donate my benefits is on. Choose Claim on any card to keep that one." %}{% else %}{% translate "Donate my benefits is off. Nothing changes until you turn it on." %}{% endif %}</p>
+      {% if overview.donating %}<input type="hidden" name="on" value="0"><button class="btn btn-outline" type="submit">{% translate "Turn off Donate my benefits" %}</button>
+      {% else %}<input type="hidden" name="on" value="1"><button class="btn btn-primary" type="submit">{% translate "Turn on Donate my benefits" %}</button>{% endif %}
+    </form>
+    <p class="donate-fine">{% translate "Businesses have not listed any benefits yet, so nothing can be claimed or donated today. Your choices are saved and will be used when they do." %}</p>
+    <p class="donate-fine">{% translate "A benefit has no cash value, and donating one gives no tax receipt." %} <a href="{% url 'rewards:donate' %}">{% translate "More about donating" %}</a></p>
+    </div>
+  </div>
+</section>

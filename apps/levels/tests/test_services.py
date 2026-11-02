@@ -25,10 +25,10 @@ def test_the_level_rises_as_verified_hours_are_added(volunteer, org):
     assert services.standing(volunteer).level.number == 0  # a day is 8 hours
     give_hours(volunteer, org, 1)
     assert services.standing(volunteer).level.number == 1
-    give_hours(volunteer, org, 10)
-    assert services.standing(volunteer).level.number == 2
-    give_hours(volunteer, org, 70)
-    assert services.standing(volunteer).level.number == 6
+    give_hours(volunteer, org, 12)
+    assert services.standing(volunteer).level.number == 2  # 20 h
+    give_hours(volunteer, org, 60)
+    assert services.standing(volunteer).level.number == 5  # 80 h
 
 
 def test_only_verified_hours_count(volunteer, org):
@@ -47,37 +47,37 @@ def test_hours_verified_by_a_check_in_rule_count_like_any_verified_hours(volunte
 
 def test_one_persons_hours_never_lift_anothers_level(volunteer, stranger, org):
     give_hours(volunteer, org, 100)
-    assert services.standing(volunteer).level.number == 6
+    assert services.standing(volunteer).level.number == 5
     assert services.standing(stranger).level.number == 0
 
 
 def test_progress_is_the_share_of_the_way_to_the_next_level(volunteer, org):
-    give_hours(volunteer, org, 24)  # level 2 starts at 18 h and level 3 at 30 h
+    give_hours(volunteer, org, 30)  # level 2 starts at 20 h and level 3 at 40 h
     standing = services.standing(volunteer)
-    assert (standing.level.number, standing.minutes_to_next, standing.percent) == (2, 360, 50)
+    assert (standing.level.number, standing.minutes_to_next, standing.percent) == (2, 600, 50)
 
 
 def test_the_top_level_has_no_next_step():
     standing = services.standing_for(2500 * 60)
-    assert standing.level.number == 30 and standing.next_level is None
+    assert standing.level.number == 20 and standing.next_level is None
     assert standing.minutes_to_next == 0 and standing.percent == 100
 
 
 def test_a_visitor_has_every_level_locked():
     ladder = services.steps(None)
-    assert len(ladder) == 30 and all(step.locked for step in ladder)
+    assert len(ladder) == 20 and all(step.locked for step in ladder)
 
 
 def test_a_member_has_lower_levels_unlocked_their_own_current_and_higher_ones_locked():
     ladder = services.steps(services.standing_for(72 * 60))
     states = [step.state for step in ladder]
-    assert states[:4] == ["unlocked"] * 4 and states[4] == "current"
-    assert states[5:] == ["locked"] * 25
+    assert states[:3] == ["unlocked"] * 3 and states[3] == "current"
+    assert states[4:] == ["locked"] * 16
 
 
 def test_a_member_before_the_first_fruit_has_every_level_locked_and_none_current():
     ladder = services.steps(services.standing_for(7 * 60 + 59))
-    assert len(ladder) == 30 and all(step.locked for step in ladder)
+    assert len(ladder) == 20 and all(step.locked for step in ladder)
 
 
 def test_the_card_number_is_random_stable_and_not_the_database_id(volunteer, stranger):
@@ -90,15 +90,15 @@ def test_the_card_number_is_random_stable_and_not_the_database_id(volunteer, str
 
 def test_a_fresh_token_is_valid_and_shows_only_the_level(climber):
     result = services.check(services.make_token(services.card_for(climber)))
-    assert result.valid and result.level.number == 5
+    assert result.valid and result.level.number == 4
     assert not hasattr(result, "first_name")  # a check carries no name at all
 
 
 def test_a_token_shows_the_level_at_the_time_it_is_checked(volunteer, org):
     token = services.make_token(services.card_for(volunteer))
     assert services.check(token).level.number == 0
-    give_hours(volunteer, org, 30)  # level 3, Cherry, starts at 30 h
-    assert services.check(token).level.number == 3
+    give_hours(volunteer, org, 20)  # level 2, Avocado, starts at 20 h
+    assert services.check(token).level.number == 2
 
 
 def test_a_token_is_good_for_ten_minutes_and_then_expired(volunteer):

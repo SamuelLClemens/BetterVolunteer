@@ -38,7 +38,7 @@ Volunteers
 - Joining is free; everyone who joins is a Better Volunteer.
 - Active member: at least 8 verified hours in the last 365 days. Active members receive the base
   member discount (5%) at every participating business. Status renews on a rolling window.
-- Levels (30 fruits, `data/levels.json`) count current verified hours (owner, 2026-10-30: see Current and outdated
+- Levels (20 fruits, `data/levels.json`) count current verified hours (owner, 2026-10-30: see Current and outdated
   hours below; until S1 ships they count all verified hours). Hours themselves are never lost. Higher
   levels unlock more from the benefit pool: earlier access, larger offers, higher monthly caps.
 - Every benefit offers "Donate instead" beside "Claim" (founder, 2026-10-24: donating comes first).
@@ -178,8 +178,10 @@ CLAUDE.md stay (logo, crowd hero, "Amplify Your Altruism").
 - Landing (measured on the live site, 2026-10-25, 1280 px): the hero fills the first screen;
   shorten it, put the crowd under a teal duotone, keep the three doors above the fold at 375 px,
   and fill the empty band under "Join the revolution" with the invite or Stay-in-touch action.
-- Levels page (same date): a 30-row list today; make it a fruit path of cards (three across at
-  1280 px, one at 375 px) with the member's place marked.
+- Levels page (same date): a long list then; made a fruit path of 20 cards (three across at
+  1280 px, one at 375 px) with the member's place marked. The Rewards page (2026-11-02) opens with Donate your
+  benefits, then the same 20 levels as a dotted path, each with one benefit: locked and greyed with a lock in the level
+  colour, or unlocked with Claim and Donate buttons.
 - Budgets: LCP under 2.0 s on a mid-range phone over 4G, CLS under 0.05, page JavaScript under
   30 KB, fonts under 120 KB per script. A staff-only `/styleguide/` renders every component in
   light, dark, LTR and RTL, and `scripts/shot.py` captures it.

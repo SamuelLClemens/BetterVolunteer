@@ -25,7 +25,7 @@ def fresh_token(user, now=None):
 
 def test_a_visitor_sees_every_level_locked_and_a_prompt_to_join(client):
     html = client.get(LADDER).content.decode()
-    assert html.count('class="level-badge level-') == 30 and html.count("is-locked") >= 30
+    assert html.count('class="level-badge level-') == 20 and html.count("is-locked") >= 20
     assert (
         "Join and become a Better Volunteer" in html
         and 'href="/en/join/?next=%2Fen%2Flevels%2F"' in html
@@ -37,28 +37,28 @@ def test_a_visitor_sees_every_level_locked_and_a_prompt_to_join(client):
 
 def test_every_badge_names_its_fruit_in_text_and_in_its_label(client):
     html = client.get(LADDER).content.decode()
-    assert 'aria-label="Level 7, Dragon fruit, locked"' in html and "Level 7 · Dragon fruit" in html
-    assert 'aria-label="Level 30, Star fruit, locked"' in html
+    assert 'aria-label="Level 7, Grape, locked"' in html and "Level 7 · Grape" in html
+    assert 'aria-label="Level 20, Watermelon, locked"' in html
 
 
 def test_a_member_sees_unlocked_levels_their_own_and_the_way_to_the_next(client, climber):
     client.force_login(climber)
     html = client.get(LADDER).content.decode()
-    assert html.count("is-unlocked") == 4 and html.count("is-current") == 1
+    assert html.count("is-unlocked") == 3 and html.count("is-current") == 1
     assert (
-        len(re.findall(r'class="level-badge level-\d+" role', html)) == 4 + 1 + 1
+        len(re.findall(r'class="level-badge level-\d+" role', html)) == 3 + 1 + 1
     )  # and the standing badge
-    assert 'aria-label="Level 5, Cranberry"' in html and "<bdi>72 h</bdi> verified in all" in html
-    assert "Cranberry level Better Volunteer" in html
-    assert "more to reach level 6, Date" in html and 'aria-current="true"' in html
+    assert 'aria-label="Level 4, Blueberry"' in html and "<bdi>72 h</bdi> verified in all" in html
+    assert "Blueberry level Better Volunteer" in html
+    assert "more to reach level 5, Cherry" in html and 'aria-current="true"' in html
 
 
 def test_a_new_member_is_a_better_volunteer_with_every_fruit_still_locked(client, volunteer):
     client.force_login(volunteer)
     html = client.get(LADDER).content.decode()
     assert html.count("is-current") == 0 and html.count("is-unlocked") == 0
-    assert html.count("is-locked") >= 30 and "Your level" in html
-    assert len(re.findall(r'class="level-badge level-\d+', html)) == 30  # no badge of their own
+    assert html.count("is-locked") >= 20 and "Your level" in html
+    assert len(re.findall(r'class="level-badge level-\d+', html)) == 20  # no badge of their own
     assert "Better Volunteer · <bdi>0 h</bdi> verified in all" in html
     assert "<bdi>8 h</bdi> more to reach level 1, Apple" in html
     assert "Everyone who joins is a Better Volunteer" in html
@@ -83,7 +83,7 @@ def test_the_card_shows_the_members_own_name_level_and_number_and_no_email(clien
     client.force_login(climber)
     html = client.get(CARD).content.decode()
     number = services.display_number(services.card_for(climber))
-    assert "Vera" in html and number in html and 'aria-label="Level 5, Cranberry"' in html
+    assert "Vera" in html and number in html and 'aria-label="Level 4, Blueberry"' in html
     assert "vera@example.com" not in html
     assert number.replace("-", "") != str(Card.objects.get(user=climber).pk)
 
@@ -119,7 +119,7 @@ def test_the_link_on_the_card_opens_the_business_check(client, climber):
     page = client.get(link[link.index("/v/") :])
     body = page.content.decode()
     assert page.status_code == 200 and "Valid card" in body
-    assert "Vera" not in body and 'aria-label="Level 5, Cranberry"' in body
+    assert "Vera" not in body and 'aria-label="Level 4, Blueberry"' in body
     assert "your first name" not in html  # the card page says what the link shows
     assert "vera@example.com" not in body and "72 h" not in body  # no email, and no hours total
 
@@ -133,7 +133,7 @@ def test_the_check_page_shows_only_a_level_to_anyone_including_other_organizatio
         if who is not None:
             client.force_login(who)
         body = client.get(verify_url(token)).content.decode()
-        assert "Vera" not in body and "Level 5" in body
+        assert "Vera" not in body and "Level 4" in body
         assert "example.com" not in body and "Lee" not in body
 
 
@@ -142,7 +142,7 @@ def test_an_expired_card_is_rejected_and_names_nobody(client, climber):
     response = client.get(verify_url(token))
     body = response.content.decode()
     assert response.status_code == 410 and "Expired card" in body
-    assert "Vera" not in body and "Level 5" not in body and "Valid card" not in body
+    assert "Vera" not in body and "Level 4" not in body and "Valid card" not in body
 
 
 def test_a_tampered_card_is_rejected(client, climber):
@@ -187,7 +187,7 @@ def test_a_deleted_account_leaves_no_card_and_its_old_token_is_rejected(client, 
 def test_member_home_shows_the_level_and_links_to_the_card_and_the_ladder(client, climber):
     client.force_login(climber)
     html = client.get("/en/home/").content.decode()
-    assert 'aria-label="Level 5, Cranberry"' in html and "h to Date</bdi>" in html
+    assert 'aria-label="Level 4, Blueberry"' in html and "h to Cherry</bdi>" in html
     assert 'href="/en/card/"' in html and 'href="/en/levels/"' in html
 
 
@@ -199,8 +199,8 @@ def test_the_card_starts_with_no_fruit_and_the_level_rises_with_verified_hours(
     assert "Better Volunteer" in new and 'aria-label="Level' not in new
     give_hours(volunteer, org, 8)
     assert 'aria-label="Level 1, Apple"' in client.get(CARD).content.decode()
-    give_hours(volunteer, org, 10)
-    assert 'aria-label="Level 2, Blueberry"' in client.get(CARD).content.decode()
+    give_hours(volunteer, org, 12)
+    assert 'aria-label="Level 2, Avocado"' in client.get(CARD).content.decode()
 
 
 def test_the_business_check_names_a_new_member_a_better_volunteer_with_no_fruit(client, volunteer):

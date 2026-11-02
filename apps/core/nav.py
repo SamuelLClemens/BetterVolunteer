@@ -14,6 +14,7 @@ class NavItem:
     icon: str  # a name in core/_icon.html
     slice: str  # the slice in docs/PLAN.md that builds the page
     show: str = "all"  # "bar": phone bottom bar only; "header": wide-screen header only
+    emphasis: bool = False  # drawn as a filled pill in the header (Donate)
 
 
 NAV = {
@@ -24,6 +25,7 @@ NAV = {
         NavItem(_("Perks"), "rewards:perks", "store", "G3", show="header"),
         NavItem(_("For nonprofits"), "pages:nonprofits", "people", "A3", show="header"),
         NavItem(_("For businesses"), "pages:businesses", "store", "A3", show="header"),
+        NavItem(_("Donate"), "rewards:donate", "heart", "G6", emphasis=True),
         NavItem(_("Log in"), "accounts:login", "login", "C1"),
     ),
     "member": (
@@ -32,6 +34,7 @@ NAV = {
         NavItem(_("Calendar"), "events:calendar", "calendar", "C4"),
         NavItem(_("Rewards"), "rewards:mine", "gift", "D2"),
         NavItem(_("Profile"), "profiles:me", "user", "C10"),
+        NavItem(_("Donate"), "rewards:donate", "heart", "G6", show="header", emphasis=True),
     ),
     "nonprofit": (
         NavItem(_("Dashboard"), "orgs:dashboard", "home", "C2"),
@@ -55,6 +58,7 @@ ACCOUNT_MENU = (
     NavItem(_("Reviews"), "ratings:mine", "star", "C8"),
     NavItem(_("Member card"), "levels:card", "user", "C9"),
     NavItem(_("Perks near me"), "rewards:perks", "store", "G3"),
+    NavItem(_("Donate"), "rewards:donate", "heart", "G6"),
     NavItem(_("People"), "social:people", "people", "C12"),
     NavItem(_("Settings"), "accounts:settings", "pen", "C1"),
 )

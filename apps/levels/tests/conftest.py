@@ -38,7 +38,7 @@ def give_hours(user, organization, hours, status="verified", auto_rule="", first
 
 @pytest.fixture
 def climber(request):
-    """Vera: 72 verified hours, which is level 5, Cranberry, on the draft ladder."""
+    """Vera: 72 verified hours, which is level 4, Blueberry, on the draft ladder."""
     user = request.getfixturevalue("volunteer")
     give_hours(user, request.getfixturevalue("org"), 72)
     return user

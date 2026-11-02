@@ -6,14 +6,6 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: apps/rewards/templates/rewards/_benefits.html
-msgid "funded by several businesses together"
-msgstr ""
-
-#: apps/rewards/templates/rewards/_benefits.html
-msgid "from one participating business"
-msgstr ""
-
-#: apps/rewards/templates/rewards/_benefits.html
 msgid "large"
 msgstr ""
 
@@ -23,10 +15,6 @@ msgstr ""
 
 #: apps/rewards/templates/rewards/_benefits.html
 msgid "small"
-msgstr ""
-
-#: apps/rewards/templates/rewards/_benefits.html
-msgid "Gift card %(kind)s, %(band)s size band"
 msgstr ""
 
 #: apps/rewards/templates/rewards/_card.html
@@ -46,22 +34,6 @@ msgid "Unlocked"
 msgstr ""
 
 #: apps/rewards/templates/rewards/_card.html
-msgid "Show your member card at a participating business"
-msgstr ""
-
-#: apps/rewards/templates/rewards/_card.html
-msgid "Reach %(fruit)s"
-msgstr ""
-
-#: apps/rewards/templates/rewards/_card.html
-msgid "%(fruit)s reward"
-msgstr ""
-
-#: apps/rewards/templates/rewards/_card.html
-msgid "From %(time)s verified"
-msgstr ""
-
-#: apps/rewards/templates/rewards/_card.html
 msgid "Locked: reach %(fruit)s, level %(number)s"
 msgstr ""
 
@@ -71,18 +43,6 @@ msgstr ""
 
 #: apps/rewards/templates/rewards/mine.html
 msgid "Rewards"
-msgstr ""
-
-#: apps/rewards/templates/rewards/mine.html
-msgid "Each level unlocks a benefit at participating businesses. See what you have unlocked and what comes next."
-msgstr ""
-
-#: apps/rewards/templates/rewards/mine.html
-msgid "Rewards that unlock as you volunteer"
-msgstr ""
-
-#: apps/rewards/templates/rewards/mine.html
-msgid "Every level has its own colour, fruit and benefit. A locked reward opens when your verified hours reach that level."
 msgstr ""
 
 #: apps/rewards/templates/rewards/mine.html
@@ -126,10 +86,6 @@ msgid "Every reward is unlocked"
 msgstr ""
 
 #: apps/rewards/templates/rewards/mine.html
-msgid "There is nothing left to unlock. Show your member card at a participating business."
-msgstr ""
-
-#: apps/rewards/templates/rewards/mine.html
 msgid "Your next reward unlocks at level %(number)s, %(fruit)s: %(time)s more."
 msgstr ""
 
@@ -158,19 +114,11 @@ msgid "Pool offers open %(time)s before other members"
 msgstr ""
 
 #: apps/rewards/templates/rewards/_benefits.html
-msgid "Pool offers up to the %(band)s size band"
-msgstr ""
-
-#: apps/rewards/templates/rewards/_benefits.html
 msgid "Pool claims a month: %(count)s"
 msgstr ""
 
 #: apps/rewards/templates/rewards/mine.html
 msgid "Your base discount"
-msgstr ""
-
-#: apps/rewards/templates/rewards/mine.html
-msgid "Higher levels get more from the benefit pool: earlier access, larger offers and more claims a month. The base discount does not change with the level."
 msgstr ""
 
 #: apps/rewards/templates/rewards/mine.html
@@ -318,15 +266,7 @@ msgid "Record the discount at %(name)s"
 msgstr ""
 
 #: apps/rewards/templates/rewards/mine.html
-msgid "These are the planned benefits for each level. Today the one thing you can use is the base discount above: show your card at a business on Perks near me."
-msgstr ""
-
-#: apps/rewards/templates/rewards/mine.html
 msgid "Perks near me"
-msgstr ""
-
-#: apps/rewards/templates/rewards/mine.html
-msgid "Businesses that took the pledge give every Active member the base discount. See them on a map and in a list."
 msgstr ""
 
 #: apps/rewards/templates/rewards/mine.html
@@ -675,4 +615,232 @@ msgstr ""
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "Give every Active member %(percent)s off at %(name)s. No fee, no app and no contract."
+msgstr ""
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Gift card"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Free merchandise"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Discount on merchandise"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "A meal or a service"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Discount on a purchase"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Funded by several businesses together, %(band)s size band"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "From one participating business, %(band)s size band"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "From a participating business, %(band)s size band"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "What would you like to do with this benefit?"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "Donate benefit"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "Claim benefit"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "You will claim this benefit. Your place is saved for when a business lists it."
+msgstr ""
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "You are donating this benefit because your switch is on. Choose Claim to keep it."
+msgstr ""
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "You are donating this benefit to the Community Pool."
+msgstr ""
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "Nothing chosen yet."
+msgstr ""
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Amplify your altruism"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Donate your benefits"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "You already give your time. Donate your benefits and the goodness you started reaches another member too, so the whole community lasts longer."
+msgstr ""
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Turn it on once. Every benefit you unlock then goes to the Community Pool."
+msgstr ""
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Another member uses it, which keeps the pool full for longer."
+msgstr ""
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Later, the pool will also help people in need who cannot volunteer."
+msgstr ""
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "On"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Off"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Donate my benefits is on. Choose Claim on any card to keep that one."
+msgstr ""
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Donate my benefits is off. Nothing changes until you turn it on."
+msgstr ""
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Turn off Donate my benefits"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Turn on Donate my benefits"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Businesses have not listed any benefits yet, so nothing can be claimed or donated today. Your choices are saved and will be used when they do."
+msgstr ""
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "A benefit has no cash value, and donating one gives no tax receipt."
+msgstr ""
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "More about donating"
+msgstr ""
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Donate"
+msgstr ""
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Members can donate their benefits to the Community Pool today. Donating money is not open yet."
+msgstr ""
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Pass your goodness on"
+msgstr ""
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Volunteers give their time. Businesses give benefits. Here is how a gift can travel one step further."
+msgstr ""
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Ways to donate"
+msgstr ""
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Open to members now"
+msgstr ""
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Members who earn benefits can donate them to the Community Pool, where another member can use them. A benefit has no cash value, and donating one gives no tax receipt."
+msgstr ""
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Donate my benefits"
+msgstr ""
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Join and start volunteering"
+msgstr ""
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Log in"
+msgstr ""
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Donate money"
+msgstr ""
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Not open yet"
+msgstr ""
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "We cannot accept money yet. We are working to be ready, and we will say so here when it opens. Nothing on this site asks for a card, a bank detail or a payment. If someone asks for money in our name, it is not us."
+msgstr ""
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Give time instead: find a volunteer day"
+msgstr ""
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Better Volunteer makes no promise about tax treatment. Benefits and donations of benefits are not tax receipts."
+msgstr ""
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Are you a business? Offer a benefit"
+msgstr ""
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Every level opens one benefit from participating businesses. Donate yours to the Community Pool, or claim it."
+msgstr ""
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Rewards that grow with you"
+msgstr ""
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Each level opens one benefit. Keep it, or pass it on."
+msgstr ""
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your level and your base discount"
+msgstr ""
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Higher levels also get earlier access to the pool and more claims a month."
+msgstr ""
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "There is nothing left to unlock. Donate a benefit above, or show your member card at a participating business."
+msgstr ""
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "%(count)s levels, one benefit each. A locked benefit shows its lock and the hours still to go."
+msgstr ""
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "You are here: %(time)s verified"
+msgstr ""
+
+#: apps/rewards/views.py
+msgid "Donate my benefits is on. Thank you for passing your goodness on."
+msgstr ""
+
+#: apps/rewards/views.py
+msgid "Donate my benefits is off. You can turn it on again at any time."
+msgstr ""
+
+#: apps/rewards/views.py
+msgid "That benefit is still locked, so there was nothing to save."
 msgstr ""

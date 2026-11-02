@@ -1,0 +1,97 @@
+/* What each level card says it is and what the member can do with it: the Locked or Unlocked line, the progress bar to the next level and the Claim and Donate buttons (logical properties only, colours from tokens and --level-N). */
+.reward-state {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-2);
+  align-items: center;
+  color: var(--text);
+  font-weight: 800;
+}
+
+.reward-state .icon {
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  color: var(--level);
+  stroke-width: 2.4;
+}
+
+.reward-togo {
+  font-size: var(--fs-0);
+  font-weight: 600;
+}
+
+.reward-state.is-open {
+  padding: var(--s-1) var(--s-3);
+  background: var(--level);
+  color: var(--level-ink);
+  border-radius: 999px;
+}
+
+.reward-state.is-open .icon {
+  color: var(--level-ink);
+}
+
+.reward-progress {
+  inline-size: 100%;
+  block-size: 14px;
+  overflow: hidden;
+  background: var(--border);
+  border: 0;
+  border-radius: 999px;
+  appearance: none;
+}
+
+.reward-progress::-webkit-progress-bar {
+  background: var(--border);
+}
+
+.reward-progress::-webkit-progress-value {
+  background: var(--level);
+}
+
+.reward-progress::-moz-progress-bar {
+  background: var(--level);
+}
+
+.reward-choice {
+  display: grid;
+  gap: var(--s-2);
+  inline-size: 100%;
+  margin-block-start: var(--s-2);
+}
+
+.reward-choice p {
+  margin: 0;
+}
+
+.reward-choice-label {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.reward-choice-state {
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+}
+
+.reward-choice-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.reward-choice-buttons .btn {
+  flex: 1 1 10rem;
+  padding-inline: var(--s-4);
+}
+
+.reward-choice-buttons .icon {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.reward-choice-buttons [aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}

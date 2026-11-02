@@ -76,7 +76,7 @@ def test_the_page_greets_by_name_with_initials_and_a_settings_gear(client, membe
 
 @pytest.fixture
 def busy(member, org):
-    give_hours(member, org, 270)  # level 12, Guava
+    give_hours(member, org, 270)  # level 8, Green apple
     running_day(org, member, title="Pantry shift")
     later_day(org, member, title="Garden day")
     return member
@@ -84,7 +84,7 @@ def busy(member, org):
 
 def test_the_left_column_has_the_level_the_hours_and_the_links(client, busy):
     html = page(client, busy)
-    assert "Level 12, Guava" in html and "Guava level Better Volunteer member" in html
+    assert "Level 8, Green apple" in html and "Green apple level Better Volunteer member" in html
     assert 'class="home-figure">270<' in html
     assert f'href="{reverse("hours:mine")}#verified-title"' in html
     assert f'href="{reverse("hours:mine")}">Logged hours' in html
@@ -105,9 +105,9 @@ def test_the_rewards_button_appears_once_that_page_exists(client, busy, monkeypa
 
 def test_progress_toward_the_next_level_is_shown(client, busy):
     html = page(client, busy)
-    assert 'class="thermo-bar level-13"' in html and '<progress class="thermo" max="100"' in html
+    assert 'class="thermo-bar level-9"' in html and '<progress class="thermo" max="100"' in html
     assert re.search(r'value="\d+"', html)
-    assert "<bdi>50 h to Honeydew</bdi>" in html  # Honeydew at 320 h, 270 h done
+    assert "<bdi>20 h to Kiwi</bdi>" in html  # Kiwi at 290 h, 270 h done
 
 
 def test_the_log_form_is_a_closed_details_that_posts_to_the_log_page(client, busy):
@@ -158,7 +158,7 @@ def test_the_feed_shows_each_kind_of_bubble(client, busy, org):
     html = page(client, busy)
     assert "feed-item is-member" in html and "verified with City Shelter." in html
     assert "feed-item is-nonprofit" in html and "Volunteers wanted: Beach clean-up" in html
-    assert "feed-item is-levelup level-12" in html and "You reached level 12: Guava." in html
+    assert "feed-item is-levelup level-8" in html and "You reached level 8: Green apple." in html
     assert "Sharing with your community is coming soon" in html
 
 

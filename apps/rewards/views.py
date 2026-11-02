@@ -1,15 +1,19 @@
-"""The member's Rewards page (every benefit tier, locked or unlocked for the signed-in person, with plain-link filters) and Perks near me, the public list and map of businesses that took the pledge."""
+"""The member's Rewards page (the Donate my benefits switch first, then every level's benefit, locked or unlocked for the signed-in person, with plain-link filters), the Claim or Donate choice for one level, the public Donate page and Perks near me, the public list and map of businesses that took the pledge."""
 
 from django.conf import settings
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import render
+from django.shortcuts import redirect, render
+from django.urls import reverse
+from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csp import csp_override
-from django.views.decorators.http import require_safe
+from django.views.decorators.http import require_POST, require_safe
 
 from apps.events.views import map_csp
+from apps.levels import services as levels
 
-from . import perkdata, pledges, services
+from . import choices, perkdata, pledges, services
 from .catalog import base
 
 
@@ -22,6 +26,48 @@ def mine(request):
     return render(
         request, "rewards/mine.html", {"overview": overview, "standing": overview.standing}
     )
+
+
+def _back(anchor):
+    return redirect(f"{reverse('rewards:mine')}#{anchor}")
+
+
+@require_POST
+@login_required
+def switch(request):
+    """Turn Donate my benefits on or off (a plain form, no JavaScript); back to the page where it is."""
+    on = request.POST.get("on") == "1"
+    choices.set_switch(request.user, on)
+    messages.success(
+        request,
+        _("Donate my benefits is on. Thank you for passing your goodness on.")
+        if on
+        else _("Donate my benefits is off. You can turn it on again at any time."),
+    )
+    return _back("donate")
+
+
+@require_POST
+@login_required
+def choose(request, level):
+    """Save Claim or Donate for one unlocked level; a level not reached or an unknown answer saves nothing."""
+    try:
+        choices.choose(
+            request.user,
+            level,
+            request.POST.get("choice", ""),
+            levels.standing(request.user).minutes,
+        )
+    except choices.Refused:
+        messages.error(request, _("That benefit is still locked, so there was nothing to save."))
+        return _back("rewards")
+    return _back(f"level-{level}")  # the card itself shows what was saved
+
+
+@require_safe
+def donate(request):
+    """Open to everyone: what donating means today (benefits, for members) and what is not open yet (money)."""
+    return render(request, "rewards/donate.html", {"base": base()})
 
 
 @require_safe

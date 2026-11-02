@@ -1,11 +1,9 @@
-{# The pool access of one tier as sentences, built here from numbers and kinds only (hours of early access, the offer size band, claims a month and the optional gift card kind and size band) so each sentence translates whole. The base discount is not here: it is the same at every level (see mine.html). Include with `tier` (a rewards.catalog.Tier). #}
+{# The benefit of one level as words, built from its kind, size band and source only (never an amount) so each sentence translates whole, then its pool access: hours of early access and claims a month. Include with `tier` (a rewards.catalog.Tier). #}
 {% load i18n hours %}
-{% if tier.offer_size == "large" %}{% translate "large" as offer_band %}{% elif tier.offer_size == "medium" %}{% translate "medium" as offer_band %}{% else %}{% translate "small" as offer_band %}{% endif %}
-<ul class="reward-benefits">
+{% if tier.size == "large" %}{% translate "large" as band %}{% elif tier.size == "medium" %}{% translate "medium" as band %}{% else %}{% translate "small" as band %}{% endif %}
+<h3 class="reward-title">{% if tier.kind == "gift_card" %}{% translate "Gift card" %}{% elif tier.kind == "free_merchandise" %}{% translate "Free merchandise" %}{% elif tier.kind == "merchandise_discount" %}{% translate "Discount on merchandise" %}{% elif tier.kind == "service" %}{% translate "A meal or a service" %}{% else %}{% translate "Discount on a purchase" %}{% endif %}</h3>
+<p class="reward-line">{% if tier.source == "shared" %}{% blocktranslate trimmed %}Funded by several businesses together, {{ band }} size band{% endblocktranslate %}{% elif tier.source == "business" %}{% blocktranslate trimmed %}From one participating business, {{ band }} size band{% endblocktranslate %}{% else %}{% blocktranslate trimmed %}From a participating business, {{ band }} size band{% endblocktranslate %}{% endif %}</p>
+<ul class="reward-access">
   {% if tier.early_hours %}<li>{% blocktranslate trimmed with time=tier.early_minutes|duration %}Pool offers open {{ time }} before other members{% endblocktranslate %}</li>{% endif %}
-  <li>{% blocktranslate trimmed with band=offer_band %}Pool offers up to the {{ band }} size band{% endblocktranslate %}</li>
   <li>{% blocktranslate trimmed with count=tier.monthly_claims %}Pool claims a month: {{ count }}{% endblocktranslate %}</li>
-  {% if tier.gift_card %}{% if tier.gift_card.kind == "shared" %}{% translate "funded by several businesses together" as kind %}{% else %}{% translate "from one participating business" as kind %}{% endif %}
-  {% if tier.gift_card.size == "large" %}{% translate "large" as band %}{% elif tier.gift_card.size == "medium" %}{% translate "medium" as band %}{% else %}{% translate "small" as band %}{% endif %}
-  <li>{% blocktranslate trimmed with kind=kind band=band %}Gift card {{ kind }}, {{ band }} size band{% endblocktranslate %}</li>{% endif %}
 </ul>

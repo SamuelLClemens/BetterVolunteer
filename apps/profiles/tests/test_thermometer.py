@@ -30,7 +30,7 @@ def test_the_hours_to_go_round_up_so_zero_never_shows_while_time_remains():
 
 def test_the_top_level_is_full_with_no_hours_to_go():
     t = thermometer.build(standing(2080))
-    assert t.at_top and t.hours_to_next == 0 and t.percent == 100 and t.colour_level == 30
+    assert t.at_top and t.hours_to_next == 0 and t.percent == 100 and t.colour_level == 20
 
 
 def render(tag, s):

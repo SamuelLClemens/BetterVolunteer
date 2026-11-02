@@ -6,7 +6,7 @@
     <span class="brand-name">{% translate "Better Volunteer" %}</span>
   </a>
   <nav class="topnav" aria-label="{% translate 'Main navigation' %}">
-    {% for item in nav_top %}<a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
+    {% for item in nav_top %}<a href="{{ item.url }}"{% if item.emphasis %} class="is-emphasis"{% endif %}{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
   </nav>
   {% if user.is_authenticated %}{% include "core/_account_menu.html" %}{% else %}{% url 'accounts:login' as login_url %}{% if login_url %}<a class="btn btn-outline topbar-login" href="{{ login_url }}{{ next_query }}">{% translate "Log in" %}</a>{% endif %}{% url 'accounts:join' as join_url %}{% if join_url %}<a class="btn btn-primary" href="{{ join_url }}{{ next_query }}">{% translate "Join" %}</a>{% endif %}{% endif %}
   {% include "core/_lang_switcher.html" %}

@@ -47,7 +47,7 @@ def test_hours_older_than_the_window_do_not_count_but_the_level_keeps_them(volun
     assert lapsed[0].level.number == 1  # Apple is never lost
     give_hours(volunteer, org, 100, first_day=400)
     standing, member = services.read(volunteer)
-    assert standing.level.number == 7 and not member.active  # 108 h in all, none this year
+    assert standing.level.number == 5 and not member.active  # 108 h in all, none this year
 
 
 def test_a_day_volunteered_exactly_365_days_ago_still_counts(volunteer, org):
@@ -123,15 +123,15 @@ def test_the_level_and_the_status_are_never_stored(volunteer, org):
     assert names == {"id", "user", "number", "created_at"}
     user_fields = {field.name for field in type(volunteer)._meta.get_fields()}
     assert not {"level", "active_member", "is_active_member", "membership"} & user_fields
-    give_hours(volunteer, org, 30)
+    give_hours(volunteer, org, 40)
     volunteer.refresh_from_db()
     assert services.standing(volunteer).level.number == 3
 
 
 def test_the_level_counts_all_verified_hours_while_active_counts_the_window(volunteer, org):
-    give_hours(volunteer, org, 30, first_day=500)  # level 3, Cherry, but long ago
+    give_hours(volunteer, org, 40, first_day=500)  # level 3, Banana, but long ago
     standing, member = services.read(volunteer)
     assert standing.level.number == 3 and not member.active
-    give_hours(volunteer, org, 10)
+    give_hours(volunteer, org, 20)
     standing, member = services.read(volunteer)
-    assert standing.level.number == 4 and member.active  # 40 h in all, 10 h this year
+    assert standing.level.number == 4 and member.active  # 60 h in all, 20 h this year
