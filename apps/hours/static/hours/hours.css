@@ -35,7 +35,8 @@
 }
 
 .status-withdrawn {
-  opacity: 0.75;
+  background: var(--surface-2);
+  border-style: dashed;
 }
 
 .is-overdue {
@@ -178,7 +179,8 @@ main.auth .hours-notice {
 
 /* Edit with history (H3): a corrected entry is history like a withdrawn one; the team's old-and-new table marks the rows that differ */
 .status-corrected {
-  opacity: 0.75;
+  background: var(--surface-2);
+  border-style: dashed;
 }
 
 .compare {

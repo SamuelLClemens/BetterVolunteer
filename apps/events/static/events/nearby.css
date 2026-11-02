@@ -228,3 +228,14 @@
   color: var(--c-ink);
   font-size: 1.5rem;
 }
+
+/* The map credit stays legible: solid white, full-strength ink, no smaller than other small text */
+.nearby-map .maplibregl-ctrl-attrib {
+  background: var(--c-white);
+}
+
+.nearby-map .maplibregl-ctrl-attrib,
+.nearby-map .maplibregl-ctrl-attrib a {
+  color: var(--c-ink);
+  font-size: var(--fs-0);
+}
