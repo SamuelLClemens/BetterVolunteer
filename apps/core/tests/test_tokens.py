@@ -1,4 +1,4 @@
-"""The design tokens are measured, not eyeballed: every oklch() colour is inside sRGB, text and graphic pairs meet WCAG 2.2 AA in both themes, the hex fallback matches the light theme, and no sheet uses an undefined token."""
+"""The design tokens are measured, not eyeballed: every oklch() colour is inside sRGB, every text pair reaches 7:1 (WCAG AAA) and every graphic pair 3:1 in both themes, the hex fallback matches the light theme, and no sheet uses an undefined token."""
 
 import re
 from pathlib import Path
@@ -23,6 +23,14 @@ def test_text_and_graphic_pairs_meet_wcag_aa(theme):
     rows = colour.report(theme)
     show(theme, rows)
     assert [row[:2] for row in rows if row[2] < row[3]] == []
+
+
+@pytest.mark.parametrize("theme", THEMES)
+def test_every_text_colour_reaches_seven_to_one_on_every_surface_it_sits_on(theme):
+    rows = [row for row in colour.report(theme) if row[3] == colour.READING_RATIO]
+    assert len(rows) >= len(colour.TEXT_PAIRS) + len(colour.BAND_PAIRS)
+    assert colour.READING_RATIO == 7.0
+    assert [row[:2] for row in rows if row[2] < 7.0] == []
 
 
 def test_every_oklch_colour_is_inside_srgb():

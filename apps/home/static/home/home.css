@@ -194,7 +194,7 @@ main.home {
 .home-level p {
   margin: 0;
   color: var(--text-muted);
-  font-size: var(--fs-0);
+  font-size: var(--fs-1);
 }
 
 .home-level .level-badge {
@@ -213,7 +213,7 @@ main.home {
   padding: var(--s-2) var(--s-4);
   background: var(--bg);
   border-block-start: 1px solid var(--border);
-  font-size: var(--fs-0);
+  font-size: var(--fs-1);
 }
 
 .home-orgs-label {
@@ -277,5 +277,5 @@ main.home {
 .home-welcome .steps p {
   grid-column: 2;
   margin: 0;
-  font-size: var(--fs-0);
+  font-size: var(--fs-1);
 }

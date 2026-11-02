@@ -115,7 +115,7 @@ Open only the files a task needs.
 - `apps/core/__init__.py` (0)
 - `apps/core/apps.py` (7) App registration for core: the shell, navigation, languages, health check and security headers.
 - `apps/core/backup.py` (168) Backups of everything people entered: a compressed JSON dump with a row-count manifest, a restore drill, and delivery to a private bucket.
-- `apps/core/colour.py` (179) Colour maths for the design tokens: OKLCH and hex to sRGB, WCAG contrast, and the resolved colours of each theme in static/css/tokens.css.
+- `apps/core/colour.py` (198) Colour maths for the design tokens: OKLCH and hex to sRGB, WCAG contrast, and the resolved colours of each theme in static/css/tokens.css.
 - `apps/core/context.py` (51) Template context for the shell: navigation for this person's context and this page's address in every language.
 - `apps/core/management/__init__.py` (0)
 - `apps/core/management/commands/__init__.py` (0)
@@ -146,7 +146,7 @@ Open only the files a task needs.
 - `apps/core/tests/test_nav.py` (108) Navigation tests: each context shows only pages that exist, organisation pages carry the organisation, and the bar needs two items.
 - `apps/core/tests/test_shell.py` (51) Shell tests: language prefixes, text direction, language links, health check and security headers.
 - `apps/core/tests/test_styleguide.py` (78) Style guide: staff only (anonymous visitors and members get a 404), not indexed, shows every part in all four modes, paints every swatch from the stylesheet and carries no inline style or script.
-- `apps/core/tests/test_tokens.py` (64) The design tokens are measured, not eyeballed: every oklch() colour is inside sRGB, text and graphic pairs meet WCAG 2.2 AA in both themes, the hex fallback matches the light theme, and no sheet uses an undefined token.
+- `apps/core/tests/test_tokens.py` (72) The design tokens are measured, not eyeballed: every oklch() colour is inside sRGB, every text pair reaches 7:1 (WCAG AAA) and every graphic pair 3:1 in both themes, the hex fallback matches the light theme, and no sheet uses an undefined token.
 - `apps/core/urls.py` (10) Core URLs under a language prefix: the staff-only style guide (the health check has no prefix and lives in config/urls.py).
 - `apps/core/views.py` (59) Core views: the health check used by hosting and uptime monitors, the web app manifest (home-screen name and icons) and the staff-only style guide.
 
@@ -169,7 +169,7 @@ Open only the files a task needs.
 - `apps/events/static/events/calendar.css` (276) Calendar page: the month bar and tabs, the month grid (a real table; dots on phones, titles on wide screens), the list view and the day panel (logical properties only).
 - `apps/events/static/events/events.css` (126) Volunteer days: day cards and lists, the day page (facts, notices, causes) and the organizer form (logical properties only).
 - `apps/events/static/events/map.js` (202) Opportunities map: one pin per venue for the days in the list (read from the cards, so map and list cannot disagree); the list works without it.
-- `apps/events/static/events/nearby.css` (230) Opportunities page: filters, the map beside the list, pins and popups, and the Closest to me tools (logical properties only).
+- `apps/events/static/events/nearby.css` (241) Opportunities page: filters, the map beside the list, pins and popups, and the Closest to me tools (logical properties only).
 - `apps/events/static/events/nearby.js` (94) Closest to me: one tap orders the list by distance and offers a distance filter; the position stays in this page and is never sent, stored or logged.
 - `apps/events/static/events/pin.js` (23) Venue pin: a "Use my location" button fills the pin field; the form works without it, and location is asked for only on the tap.
 - `apps/events/static/events/vendor/maplibre/README.md` (9) MapLibre GL JS 5.24.0 (vendored)
@@ -245,7 +245,7 @@ Open only the files a task needs.
 - `apps/hours/models.py` (210) Hours a volunteer logs for a nonprofit, each one decided by a named team member, and the audit trail of every step.
 - `apps/hours/selfreport.py` (220) Self-reported hours at an unclaimed nonprofit (G1b): noted by the volunteer, seen by nobody else, counted toward nothing until the nonprofit has joined and a coordinator verifies them. When it joins, each ticked note is sent once (H1).
 - `apps/hours/services.py` (272) Hours rules: who may log and decide, the integrity limits, the totals, and the audit trail that records every step.
-- `apps/hours/static/hours/hours.css` (250) Hours: totals, entry cards with their status, the overdue mark, details and the audit trail (logical properties only).
+- `apps/hours/static/hours/hours.css` (252) Hours: totals, entry cards with their status, the overdue mark, details and the audit trail (logical properties only).
 - `apps/hours/templates/hours/_entry.html` (22) One of a volunteer's entries as a card: nonprofit, date, clock times (when it was logged with a Start and End) and length, what happened to it (who verified it, or why it was declined) and, while it waits, a way to edit or withdraw it, or, once verified, to ask for a correction; History opens its whole trail (H3).
 - `apps/hours/templates/hours/_find.html` (41) The one search of the Log hours page: nonprofits that have joined first, then register entries nobody has claimed (their hours are kept as a note); with nothing typed, the nonprofits the person logged with before.
 - `apps/hours/templates/hours/_noted.html` (15) One note of self-reported hours at a nonprofit that had not joined: private and counted toward nothing; once the nonprofit has joined it can be sent for verification, until then the person can invite its coordinator.
@@ -464,7 +464,7 @@ Open only the files a task needs.
 - `apps/rewards/services.py` (86) Rewards rules: the base discount belongs to Active members (8 verified hours in the last 365 days) and a tier is unlocked when the member's verified hours reach its level (both read from apps.levels, never stored); the next tier to unlock and the hours still to go are worked out for each reader, together with what the member chose to do with each benefit (choices.py).
 - `apps/rewards/static/rewards/choice.css` (97) What each level card says it is and what the member can do with it: the Locked or Unlocked line, the progress bar to the next level and the Claim and Donate buttons (logical properties only, colours from tokens and --level-N).
 - `apps/rewards/static/rewards/donate.css` (41) The public Donate page: the two ways to donate side by side (benefits now, money not yet) and its closing line (logical properties only, colours from tokens). The switch and its card are in rewards.css.
-- `apps/rewards/static/rewards/path.css` (223) The path of benefits on the Rewards page: one numbered card for each level on a dotted line (a column on phones; two and then three across in a wide section), the "You are here" marker, locked cards greyed with a large lock in the level colour, unlocked cards with Claim and Donate (logical properties only, colours from tokens and --level-N).
+- `apps/rewards/static/rewards/path.css` (222) The path of benefits on the Rewards page: one numbered card for each level on a dotted line (a column on phones; two and then three across in a wide section), the "You are here" marker, locked cards greyed with a large lock in the level colour, unlocked cards with Claim and Donate (logical properties only, colours from tokens and --level-N).
 - `apps/rewards/static/rewards/perks.css` (57) Perks near me, the pledge screen and Scan (slice G3): the pledge terms, the amount box and the list of what was recorded; the cards, filters and map are the events page's (logical properties only).
 - `apps/rewards/static/rewards/rewards.css` (261) Rewards and Donate pages: the Donate your benefits card, the Active chip tones, the level and base discount cards and the filter links (logical properties only, colours from tokens). The path of benefit cards is in path.css.
 - `apps/rewards/team.py` (100) The business's pages (G3): the pledge screen, where an owner or admin takes, changes or ends the 5% pledge, and Scan, where any team member checks a member's card and records the discount.
@@ -599,4 +599,4 @@ Open only the files a task needs.
 - `static/css/fonts.css` (81) Self-hosted fonts, one file per script so a page downloads only the scripts it shows (unicode-range): Inter, Noto Sans Hebrew, Arabic and Devanagari; licences in static/fonts/LICENSE.txt.
 - `static/css/forms.css` (293) Forms and sign-in pages: fields, buttons that need a border, errors, the narrow page frame, panels and the passkey list (logical properties only).
 - `static/css/parts.css` (274) Design system parts used across features: chips, stats, thermometer, bento grid and tiles, disclosure, selectable choice, bottom sheet (popover). Shown together at /styleguide/.
-- `static/css/tokens.css` (172) Design tokens v3: a calm sky-blue and warm-paper palette in OKLCH for the light and dark themes (light-dark), type, space, shape, elevation and motion; an sRGB light fallback closes the file (change brand values here).
+- `static/css/tokens.css` (173) Design tokens v3: a calm sky-blue and warm-paper palette in OKLCH for the light and dark themes (light-dark), type, space, shape, elevation and motion; an sRGB light fallback closes the file (change brand values here).

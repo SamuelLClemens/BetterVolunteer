@@ -120,7 +120,6 @@
 .reward.is-locked .reward-fruit,
 .reward.is-next .reward-fruit {
   filter: grayscale(1);
-  opacity: 0.5;
 }
 
 .reward-lock {
@@ -177,7 +176,7 @@
   display: grid;
   gap: var(--s-1);
   padding-inline-start: var(--s-5);
-  font-size: var(--fs-0);
+  font-size: var(--fs-1);
 }
 
 @container section (min-width: 40rem) {

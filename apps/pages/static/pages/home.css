@@ -54,7 +54,7 @@
 
 .hero-tagline {
   margin-block: var(--s-3) var(--s-5);
-  color: color-mix(in oklab, var(--c-teal) 40%, var(--c-white));
+  color: color-mix(in oklab, var(--c-teal) 15%, var(--c-white));
   font-size: clamp(1.3rem, 4.4vw, 2.1rem);
   font-weight: 650;
   text-shadow: 0 1px 3px color-mix(in oklab, var(--c-ink) 60%, transparent);
@@ -94,8 +94,8 @@
   border: 1px solid color-mix(in oklab, var(--c-white) 24%, transparent);
   border-radius: var(--radius);
   color: var(--text-muted);
-  font-size: var(--fs-0);
-  line-height: 1.4;
+  font-size: var(--fs-1);
+  line-height: 1.5;
   text-decoration: none;
   transition:
     border-color var(--dur) var(--ease),

@@ -7,6 +7,7 @@ from pathlib import Path
 
 TOKENS_CSS = Path(__file__).resolve().parents[2] / "static" / "css" / "tokens.css"
 TEXT_RATIO, EDGE_RATIO = 4.5, 3.0  # WCAG 2.2 AA: text, and a graphic that carries meaning
+READING_RATIO = 7.0  # WCAG AAA for text: the bar for every text colour of the theme (the owner asked for more than AA)
 
 _OKLCH = re.compile(r"oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*/\s*[\d.%]+)?\s*\)")
 _HEX = re.compile(r"#([0-9a-fA-F]{6})\b")
@@ -137,23 +138,36 @@ def gamut_errors(path=TOKENS_CSS):
     ]
 
 
-# Pairs the design must keep readable, in both themes: text on its background (4.5:1), graphics and
+# Pairs the design must keep readable, in both themes: text on its background (7:1, AAA), graphics and
 # field edges against the page (3:1). Teal is a fill, not a line, on the light page, so only its
 # dark-theme edge is measured (its ink on it is measured as text).
 TEXT_PAIRS = [
     ("--text", "--bg"),
     ("--text", "--surface"),
+    ("--text", "--surface-2"),
     ("--text-muted", "--bg"),
     ("--text-muted", "--surface"),
     ("--text-muted", "--surface-2"),
     ("--accent-text", "--bg"),
     ("--accent-text", "--surface"),
+    ("--accent-text", "--surface-2"),
     ("--link", "--bg"),
     ("--link", "--surface"),
+    ("--link", "--surface-2"),
     ("--on-accent", "--accent"),
+    ("--on-coral", "--c-coral"),
     ("--on-role-volunteer", "--role-volunteer"),
     ("--on-role-nonprofit", "--role-nonprofit"),
     ("--on-role-business", "--role-business"),
+]
+# The page head, the closing band and the hero are dark in both themes: the text colours of the dark theme sit on the ink.
+BAND_PAIRS = [
+    ("--text", "--c-ink"),
+    ("--text-muted", "--c-ink"),
+    ("--link", "--c-ink"),
+    ("--accent-text", "--c-ink"),
+    ("--text", "--duo-dark"),
+    ("--text-muted", "--duo-dark"),
 ]
 EDGE_PAIRS = [
     ("--focus", "--bg"),
@@ -170,7 +184,12 @@ EDGE_EXEMPT = {("light", "--role-volunteer", "--bg")}
 def report(theme, path=TOKENS_CSS):
     """(first, second, ratio, floor) for every measured pair of a theme."""
     found = theme_colours(theme, path)
-    rows = [(a, b, contrast(found[a], found[b]), TEXT_RATIO) for a, b in TEXT_PAIRS]
+    rows = [(a, b, contrast(found[a], found[b]), READING_RATIO) for a, b in TEXT_PAIRS]
+    dark = theme_colours("dark", path)
+    rows += [
+        (f"{a} (dark, in a band)", b, contrast(dark[a], found[b]), READING_RATIO)
+        for a, b in BAND_PAIRS
+    ]
     rows += [
         (a, b, contrast(found[a], found[b]), EDGE_RATIO)
         for a, b in EDGE_PAIRS
