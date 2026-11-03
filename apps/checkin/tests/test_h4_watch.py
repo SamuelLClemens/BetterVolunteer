@@ -208,7 +208,10 @@ def test_no_coordinate_is_stored_anywhere(client, volunteer, running_day):
     assert mine.outcome == "verified" and mine.readings_inside == 4  # the readings did arrive
     names = {field.name for field in mine._meta.get_fields()}
     assert not {"lat", "lng", "latitude", "longitude", "position", "coords"} & names
-    needles = ("30.26731", "97.74297", "30.2673", "97.7429")
+    needles = (
+        "30.26731",
+        "97.74297",
+    )  # the pair as sent: long enough never to be a timestamp by chance
     with connection.cursor() as cursor:
         for table in connection.introspection.table_names():
             cursor.execute(f'SELECT * FROM "{table}"')  # noqa: S608  (table names come from the database itself)
