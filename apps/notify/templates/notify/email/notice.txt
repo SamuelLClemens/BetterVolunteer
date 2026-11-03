@@ -1,0 +1,9 @@
+{# The plain-text email for one notice: its title and words, the page it leads to, and the one-click link to the member's choices. #}{% load i18n %}{% autoescape off %}{{ title }}
+
+{{ body }}
+
+{% translate "Open it:" %} {{ url }}
+
+{% translate "You get this email because you have a Better Volunteer account. Choose which notices reach your email (they always stay in the app):" %}
+{{ choices_url }}
+{% endautoescape %}

@@ -41,7 +41,10 @@ does not exist yet.
 | `/levels/`, `/plans/`, `/about/` | `pages:levels`, `pages:plans`, `pages:about` | levels (all 20, public; built in `apps/levels`), sponsorship plans, story and team | B3, C9 |
 | `/plans/choose/` | `sponsors:choose` | choose a plan: POST only, the owner of a business (pending or approved); back to `/plans/` with a note; no payment | D1 |
 | `/login/`, `/join/?as=<door>` | `accounts:login`, `accounts:join` | emailed one-click link (code as a fallback) or passkey; sign-up keeps the door | C1, link and passkeys |
-| `/settings/` | `accounts:settings` | account, passkeys, authenticator app and recovery codes, your data; privacy and notifications arrive with their features | C1 |
+| `/settings/` | `accounts:settings` | account, passkeys, authenticator app and recovery codes, your data; privacy arrives with its feature; notice email choices are at `/settings/notices/` | C1 |
+| `/notices/` | `notify:list` | my notices, newest first (the latest 50): hours verified or declined, a correction decided, noted hours sent when a nonprofit joined; each with its words, a link to the page it is about and a plain Mark as read button; signed in, always the member's own, `noindex`; the header menu shows the unread count without JavaScript | E4 |
+| `/notices/read/`, `/notices/<id>/read/` | `notify:read_all`, `notify:read` | mark every notice, or one, read (POST only; another member's notice, or none, is a 404; a visitor goes to log in) | E4 |
+| `/settings/notices/` | `notify:preferences` | email choices: one box per notice kind, ticked until the member turns it off; the notice in the app stays whatever is chosen; the link every notice email carries; signed in, `noindex` | E4 |
 | `/settings/export/`, `/settings/delete/` | `accounts:export`, `accounts:delete` | download my data (JSON); delete my account | C1 |
 | `/home/` | `home:index` | Now, Next, hours, level, Active or "N h to Active", suggestions; feed from E2 | C1, G2 |
 | `/hours/` | `hours:mine` | my hours: log, pending, verified | C6 |
@@ -99,7 +102,7 @@ level, Active or Not active, valid or expired, never a name; `/v/` is `card_chec
 ## Navigation (`apps/core/nav.py`)
 - Visitor: Home · Explore · Calendar · Donate · Log in. Wide screens add Perks, For nonprofits, For businesses
   and a Join button; Donate is a filled pill in the header.
-- Member: Home · Explore · Calendar · Rewards · Profile (Donate joins them in the wide header). The account menu (header, C1) holds Perks near me, Donate, Settings
+- Member: Home · Explore · Calendar · Rewards · Profile (Donate joins them in the wide header). The account menu (header, C1) holds Notices (with the unread count, E4), Perks near me, Donate, Settings
   and Log out now; Hours, Reviews, People and the organisations the person runs appear as their pages exist.
 - Nonprofit: Dashboard · Events · Verify · Volunteers · Profile.
 - Business: Dashboard · Offers · Scan · Team · Profile.

@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     "apps.rewards",
     "apps.sponsors",
     "apps.social",
+    "apps.notify",
 ]
 
 MIDDLEWARE = [
@@ -70,6 +71,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "apps.core.context.shell",
                 "apps.orgs.context.my_organizations",
+                "apps.notify.context.unread",
             ],
         },
     },

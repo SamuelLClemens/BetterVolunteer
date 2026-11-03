@@ -37,6 +37,12 @@
   {% endif %}
 </section>
 
+<section class="panel" aria-labelledby="notices-title">
+  <h2 id="notices-title">{% translate "Notices" %}</h2>
+  <p>{% translate "Choose which notices also reach your email. They always appear in the app." %}</p>
+  <div class="form-actions"><a class="btn btn-outline" href="{% url 'notify:preferences' %}">{% translate "Email choices" %}</a></div>
+</section>
+
 <section class="panel" aria-labelledby="data-title">
   <h2 id="data-title">{% translate "Your data" %}</h2>
   <p>{% translate "Download everything Better Volunteer holds about you, or delete your account and its data." %}</p>

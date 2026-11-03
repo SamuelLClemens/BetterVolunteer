@@ -1,10 +1,10 @@
-{# Account menu for signed-in people: their name, the organizations they run, the account pages that exist (Settings now; Hours and People later) and Log out. #}
+{# Account menu for signed-in people: their name, how many notices are unread, the organizations they run, the account pages that exist (Notices, Settings, Hours and People) and Log out. #}
 {% load i18n %}
 <details class="account">
-  <summary aria-label="{% translate 'Account menu' %}">{% include "core/_icon.html" with name="user" %}<span class="account-name">{{ user.display_name|default:user.email }}</span></summary>
+  <summary aria-label="{% translate 'Account menu' %}{% if notice_unread %}, {% blocktranslate trimmed with count=notice_unread %}notices not read: {{ count }}{% endblocktranslate %}{% endif %}">{% include "core/_icon.html" with name="user" %}<span class="account-name">{{ user.display_name|default:user.email }}</span>{% if notice_unread %}<span class="chip account-count" aria-hidden="true">{{ notice_unread }}</span>{% endif %}</summary>
   <ul class="account-list" aria-label="{% translate 'Account' %}">
     {% for entry in my_organizations %}<li><a href="{{ entry.url }}">{% blocktranslate trimmed with name=entry.name %}Manage {{ name }}{% endblocktranslate %}</a></li>
-    {% endfor %}{% for item in account_menu %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>
+    {% endfor %}{% for item in account_menu %}<li><a href="{{ item.url }}">{{ item.label }}{% if notice_unread and item.url_name == "notify:list" %} <span class="chip account-count">{{ notice_unread }}</span>{% endif %}</a></li>
     {% endfor %}<li><form method="post" action="{% url 'account_logout' %}">{% csrf_token %}<button type="submit">{% translate "Log out" %}</button></form></li>
   </ul>
 </details>

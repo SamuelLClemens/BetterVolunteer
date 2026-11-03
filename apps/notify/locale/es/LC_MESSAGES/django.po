@@ -1,0 +1,170 @@
+#
+msgid ""
+msgstr ""
+"Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/notify/builtin.py
+msgid "Your hours at %(org)s were verified"
+msgstr ""
+
+#: apps/notify/builtin.py
+msgid "%(length)s on %(day)s now count toward your verified hours."
+msgstr ""
+
+#: apps/notify/builtin.py
+msgid "Your hours at %(org)s were declined"
+msgstr ""
+
+#: apps/notify/builtin.py
+msgid "%(length)s on %(day)s were not verified. Open them to see why and what you can do."
+msgstr ""
+
+#: apps/notify/builtin.py
+msgid "Your correction at %(org)s was verified"
+msgstr ""
+
+#: apps/notify/builtin.py
+msgid "The corrected hours, %(length)s on %(day)s, now replace the entry they corrected."
+msgstr ""
+
+#: apps/notify/builtin.py
+msgid "Your correction at %(org)s was declined"
+msgstr ""
+
+#: apps/notify/builtin.py
+msgid "The hours you asked to correct stay as they were. Open the correction to see why."
+msgstr ""
+
+#: apps/notify/builtin.py
+msgid "Your noted hours went to %(org)s"
+msgstr ""
+
+#: apps/notify/builtin.py
+msgid "%(org)s has joined Better Volunteer, so the hours you noted there went to its team to verify. Notes sent: %(count)s. Time in all: %(length)s."
+msgstr ""
+
+#: apps/notify/builtin.py
+msgid "Hours verified or declined"
+msgstr ""
+
+#: apps/notify/builtin.py
+msgid "When a nonprofit's team decides hours you logged."
+msgstr ""
+
+#: apps/notify/builtin.py
+msgid "Correction decided"
+msgstr ""
+
+#: apps/notify/builtin.py
+msgid "When a nonprofit's team decides a correction you asked for."
+msgstr ""
+
+#: apps/notify/builtin.py
+msgid "Noted hours sent"
+msgstr ""
+
+#: apps/notify/builtin.py
+msgid "When a nonprofit joins and the hours you noted there go to its team."
+msgstr ""
+
+#: apps/notify/services.py
+msgid "A notice"
+msgstr ""
+
+#: apps/notify/templates/notify/_notice.html
+msgid "New"
+msgstr ""
+
+#: apps/notify/templates/notify/_notice.html
+msgid "Open"
+msgstr ""
+
+#: apps/notify/templates/notify/_notice.html
+msgid "Mark as read"
+msgstr ""
+
+#: apps/notify/templates/notify/email/notice.txt
+msgid "Open it:"
+msgstr ""
+
+#: apps/notify/templates/notify/email/notice.txt
+msgid "You get this email because you have a Better Volunteer account. Choose which notices reach your email (they always stay in the app):"
+msgstr ""
+
+#: apps/notify/templates/notify/list.html
+msgid "Notices"
+msgstr ""
+
+#: apps/notify/templates/notify/list.html
+msgid "Account"
+msgstr ""
+
+#: apps/notify/templates/notify/list.html
+msgid "What happened to your hours, in one place. Some also reach your email: you choose which."
+msgstr ""
+
+#: apps/notify/templates/notify/list.html
+msgid "All read"
+msgstr ""
+
+#: apps/notify/templates/notify/list.html
+msgid "Mark all as read"
+msgstr ""
+
+#: apps/notify/templates/notify/list.html
+msgid "Email choices"
+msgstr ""
+
+#: apps/notify/templates/notify/list.html
+msgid "No notices yet"
+msgstr ""
+
+#: apps/notify/templates/notify/list.html
+msgid "When a nonprofit verifies or declines your hours, it shows here."
+msgstr ""
+
+#: apps/notify/templates/notify/list.html
+msgid "Go to your hours"
+msgstr ""
+
+#: apps/notify/templates/notify/list.html
+msgid "Not read yet: %(count)s"
+msgstr ""
+
+#: apps/notify/templates/notify/list.html
+msgid "The newest %(count)s are listed. Every notice is in Download my data on your settings page."
+msgstr ""
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Settings"
+msgstr ""
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Every notice appears in the app. Choose which ones also come to your email."
+msgstr ""
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Notices by email"
+msgstr ""
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Send me an email when"
+msgstr ""
+
+#: apps/notify/templates/notify/preferences.html
+msgid "An email holds the nonprofit's public name, the length and date of your hours and a link. It never holds anyone else's name or contact details, and never a note's text. Sign-in emails are separate and always sent."
+msgstr ""
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Save"
+msgstr ""
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Back to notices"
+msgstr ""
+
+#: apps/notify/views.py
+msgid "Saved. Notices still appear in the app whatever you choose."
+msgstr ""

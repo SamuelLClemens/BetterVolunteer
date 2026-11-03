@@ -12,7 +12,7 @@ from apps.accounts import services as accounts
 from apps.orgs.registry import listing
 from apps.orgs.services import RuleError
 
-from . import services
+from . import notices, services
 from .models import ACTIVE, HourEntry, SelfReportedHours
 
 MAX_WAITING_PER_NONPROFIT = 10  # the same brakes as hours at a claimed nonprofit (`services`)
@@ -169,6 +169,7 @@ def send_for_claim(org):
         country=claim.country, identifier=claim.identifier, status="reported", send_on_join=True
     ).order_by("worked_on", "id")
     sent = waiting = 0
+    per_member = {}
     for row in list(rows):
         try:
             _send(row, org)
@@ -176,6 +177,9 @@ def send_for_claim(org):
             waiting += 1
         else:
             sent += 1
+            count, minutes = per_member.get(row.user_id, (0, 0))
+            per_member[row.user_id] = (count + 1, minutes + row.minutes)
+    notices.notes_sent(org, per_member)
     return sent, waiting
 
 

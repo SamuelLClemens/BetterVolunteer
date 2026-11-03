@@ -37,7 +37,10 @@ def shell(request):
     bar = [entry for entry in nav if entry["show"] != "header"]
     short = (get_language() or "en").split("-")[0].upper()
     account_menu = (
-        [{"label": item.label, "url": url} for item, url in existing(ACCOUNT_MENU)]
+        [
+            {"label": item.label, "url": url, "url_name": item.url_name}
+            for item, url in existing(ACCOUNT_MENU)
+        ]
         if getattr(request, "user", None) is not None and request.user.is_authenticated
         else []
     )

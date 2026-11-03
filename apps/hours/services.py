@@ -12,7 +12,7 @@ from apps.events.models import Event
 from apps.orgs.models import Organization
 from apps.orgs.services import RuleError
 
-from . import clock, corrected
+from . import clock, corrected, notices
 from .models import ACTIVE, MAX_ENTRY_MINUTES, HourAudit, HourEntry
 
 DECIDERS = (
@@ -195,6 +195,7 @@ def decide(actor, entry, verdict, note=""):
     entry.save(update_fields=["status", "decided_by", "decided_at", "decision_note"])
     _audit(entry, actor.user, verdict, entry.decision_note)
     corrected.settle(entry, actor.user)
+    notices.decided(entry)
     return entry
 
 

@@ -1,0 +1,43 @@
+"""The registry of notice kinds: what each is called, how its text is written from the stored facts, and where it leads. A later slice adds a kind by registering one here, with no schema change."""
+
+from collections import namedtuple
+from collections.abc import Callable
+from dataclasses import dataclass
+
+# Stored on every notice of that kind (`Notice.kind`), so a slug never changes. The hours rules import these, never `builtin.py`.
+HOURS_DECIDED = "hours_decided"
+CORRECTION_DECIDED = "correction_decided"
+NOTES_SENT = "notes_sent"
+
+# `link` is (URL name, keyword arguments): the page the notice is about, built when the notice is shown.
+Written = namedtuple("Written", "title body link")
+
+
+@dataclass(frozen=True)
+class Kind:
+    slug: str  # stored on every notice, so it never changes
+    label: str  # the name on the preferences page (lazy, translated)
+    about: str  # one line there saying when it is sent
+    write: Callable[[dict], Written]  # facts in, words out (translated into the active language)
+    email: bool = True  # False: in-app only, with no email choice to offer
+
+
+_kinds = {}
+
+
+def register(kind):
+    """Add a kind. Registering the same slug twice is a mistake."""
+    if kind.slug in _kinds:
+        raise ValueError(f"notice kind {kind.slug!r} is already registered")
+    _kinds[kind.slug] = kind
+    return kind
+
+
+def get(slug):
+    """The kind, or None for a notice whose kind no longer exists (its row stays; it is listed without words)."""
+    return _kinds.get(slug)
+
+
+def emailing():
+    """The kinds a member can switch email on or off for, in the order they were registered."""
+    return [kind for kind in _kinds.values() if kind.email]
