@@ -136,9 +136,15 @@ def badge(org):
         or in_conflict(org)
     ):
         return None
+    kind = (  # the list the entry came from names the source and the number (a company number is not an amuta number)
+        RegistryEntry.objects.filter(country=claim.country, identifier=claim.identifier)
+        .values_list("kind", flat=True)
+        .first()
+    )
+    source, number_name = candidate.names(kind)
     text = _("Registered nonprofit (%(country)s %(name)s ending %(last)s)") % {
         "country": claim.country,
-        "name": candidate.identifier_name,
+        "name": number_name,
         "last": candidate.mask(claim.identifier),
     }
-    return {"text": text, "source": candidate.source_name}
+    return {"text": text, "source": source}

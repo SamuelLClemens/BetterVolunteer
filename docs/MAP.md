@@ -326,17 +326,19 @@ Open only the files a task needs.
 - `apps/orgs/listed.py` (73) Unclaimed nonprofit pages (G1): search the loaded registers, and a page for each register entry with the one action "I work here", which opens the claim at /o/new/.
 - `apps/orgs/management/__init__.py` (1) Management commands for organizations.
 - `apps/orgs/management/commands/__init__.py` (1) Management commands for organizations: load_registry.
-- `apps/orgs/management/commands/load_registry.py` (66) Management command: download a country's official nonprofit list and load it into the registry table (monthly refresh).
-- `apps/orgs/models.py` (196) Organizations (nonprofits and businesses), the people who run them with a role, pending team invitations, the documents a church or public agency gives the reviewer (G1c), and the registry tables (C3).
+- `apps/orgs/management/commands/load_registry.py` (102) Management command: download a country's official nonprofit list and load it into the registry table (monthly refresh).
+- `apps/orgs/models.py` (200) Organizations (nonprofits and businesses), the people who run them with a role, pending team invitations, the documents a church or public agency gives the reviewer (G1c), and the registry tables (C3).
 - `apps/orgs/proof.py` (88) Documents for the reviewer (G1c): a church or public agency adds proof while its registration waits; staff open it as a download; nobody else can.
 - `apps/orgs/registry/__init__.py` (14) Registry lookups: the country adapters, keyed by ISO country code. A country with no adapter keeps the manual review flow.
-- `apps/orgs/registry/base.py` (104) Registry adapter interface: one small class per country (identifier shape, labels, where its official list comes from).
+- `apps/orgs/registry/base.py` (161) Registry adapter interface: one small class per country (identifier shape, labels, where its official list comes from).
+- `apps/orgs/registry/bmf.py` (93) IRS Exempt Organizations Business Master File (H6): the group-ruling subordinates and churches that Publication 78 does not list. Only the EIN, name, city, state and the codes that decide are read; the street and care-of person never leave the file.
 - `apps/orgs/registry/fold.py` (39) Name folding for search (H1): one plain form for the typed words and for the stored names, so a Hebrew final letter, the register's tilde or a quote mark never hides an entry.
-- `apps/orgs/registry/il.py` (97) Israel adapter: the amuta registration number, checked against the Registrar of Amutot list on data.gov.il.
+- `apps/orgs/registry/il.py` (186) Israel adapter: the registration number, checked against the Registrar of Amutot list (with its public-benefit companies) and the Registrar of Endowments, both on data.gov.il.
 - `apps/orgs/registry/listing.py` (209) Unclaimed pages: search the loaded registers by name or number, say whether a register number is unclaimed, waiting for review or claimed, and prefill the claim form. `find_all` is the one search of the Log hours page (H1).
-- `apps/orgs/registry/loader.py` (126) Load a country's official list into the registry table without rewriting what did not change, so a monthly refresh leaves no bloat on Neon Free.
-- `apps/orgs/registry/services.py` (144) Registry rules: is a country's list available, check a number, keep the match for the reviewer, flag conflicts and name differences, and decide the public badge.
-- `apps/orgs/registry/us.py` (70) United States adapter: the EIN, checked against IRS Publication 78 (public charities eligible for deductible gifts).
+- `apps/orgs/registry/loader.py` (136) Load one of a country's official lists into the registry table without rewriting what did not change, so a monthly refresh leaves no bloat on Neon Free.
+- `apps/orgs/registry/services.py` (150) Registry rules: is a country's list available, check a number, keep the match for the reviewer, flag conflicts and name differences, and decide the public badge.
+- `apps/orgs/registry/size.py` (36) Size of the database around a register load (H6, PostgreSQL only): read before and after, and a stop before Neon Free's 1 GB write block.
+- `apps/orgs/registry/us.py` (94) United States adapter: the EIN, checked against IRS Publication 78 (public charities eligible for deductible gifts) and the EO BMF (group-ruling subordinates and churches, H6).
 - `apps/orgs/services.py` (256) Organization rules: who may see, edit and run a team, registration, approval, invitations and the hand-over when an owner leaves.
 - `apps/orgs/signals.py` (28) Hand a deleted account's organizations to the rest of the team before the account goes, and keep claim document files from outliving their rows.
 - `apps/orgs/static/orgs/dash.css` (217) Organization dashboard: the Nonprofit and Business mock-ups on top of the member home layout from home.css and side.css. Adds the profile intro and status, the facts list, the plan frame, the overdue block, the orange and red buttons, the count badge and the category chips. Logical properties only.
@@ -373,9 +375,13 @@ Open only the files a task needs.
 - `apps/orgs/tests/test_proof_files.py` (183) Document claim tests (G1c), files: taking one back, the staff-only download, deletion when the claim is decided, the admin list, the data export and account deletion.
 - `apps/orgs/tests/test_register.py` (68) Registration tests: people without an account join first, a registered organization waits for approval, and the limits hold.
 - `apps/orgs/tests/test_registry_adapters.py` (123) Registry adapter tests: identifier shapes, reading the official lists (from small synthetic copies) and the country table.
+- `apps/orgs/tests/test_registry_bmf.py` (131) IRS EO BMF tests (H6): which records make an entry, that no street or care-of name is ever read, reading a local copy or the four downloads.
+- `apps/orgs/tests/test_registry_h6_pages.py` (160) H6 page tests: a subordinate the IRS Publication 78 lacks has an unclaimed page, an Israeli public-benefit company and an endowment are found by name, and every page names its own source.
+- `apps/orgs/tests/test_registry_il_lists.py` (187) Israeli lists tests (H6): public-benefit companies are told from amutot (the newer list's status wins), the Registrar of Endowments' list is read, and each kind names its own source and number.
 - `apps/orgs/tests/test_registry_load.py` (139) Registry loading tests: add, change and remove rows without rewriting unchanged ones, the safety limits, and the load_registry command.
 - `apps/orgs/tests/test_registry_register.py` (155) Registration with a register number: hit, miss, not active, a bad number, a country with no register, and the confirmation step.
 - `apps/orgs/tests/test_registry_review.py` (212) Review tests: what the admin reviewer sees (match, name difference, conflict), the public badge, and who can see what.
+- `apps/orgs/tests/test_registry_sources.py` (182) Registry sources tests (H6): each list loads, changes and removes only the kinds it supplies, a number two lists share goes to the better one, and the command says which list it reads.
 - `apps/orgs/tests/test_team.py` (190) Team tests: invitations, accepting, roles, removal and leaving, who may do each, and the last owner.
 - `apps/orgs/urls.py` (20) URLs for organizations, mounted under each language prefix (paths and names: docs/SITEMAP.md).
 - `apps/orgs/views.py` (128) Organization pages: register, the public page, the dashboard and the page editor (team pages are in team.py).
@@ -580,11 +586,11 @@ Open only the files a task needs.
 
 ## docs
 - `docs/GO-LIVE.md` (226) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
-- `docs/HANDOFF.md` (40) Handoff — 2026-10-31
+- `docs/HANDOFF.md` (40) Handoff — 2026-11-03
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
 - `docs/OPS.md` (81) Operations: Cloud Run, Neon and deploys (slice A2)
-- `docs/PLAN.md` (422) Better Volunteer — plan
-- `docs/RESEARCH.md` (116) Research: identity providers, data sources and trademark searches (2026-10-30)
+- `docs/PLAN.md` (441) Better Volunteer — plan
+- `docs/RESEARCH.md` (120) Research: identity providers, data sources and trademark searches (2026-10-30)
 - `docs/SITEMAP.md` (115) Site map and navigation
 - `docs/SPRINT.md` (136) Build sprint: the prompt for a build session
 - `docs/STORAGE-PROMPT.md` (88) Go-live prompt: private storage for claim documents (slice G1c)
@@ -599,7 +605,7 @@ Open only the files a task needs.
 - `scripts/dev.sh` (7) Local development server: compile translations, apply migrations, then serve on port 8770.
 - `scripts/gcp-bootstrap.sh` (131) One-time Google Cloud setup for Better Volunteer: project, APIs, registry, service accounts, secrets, GitHub OIDC trust, placeholder service and budget alert.
 - `scripts/i18n.py` (207) Translation catalogues per feature: extract English strings, list untranslated ones, apply translations, compile.
-- `scripts/load-registry.sh` (52) Loads (or refreshes) a country's official nonprofit register into the live database as a one-off Cloud Run job from the live image, then deletes the job. It needs no new secret: the job reuses the two the website already has.
+- `scripts/load-registry.sh` (58) Loads (or refreshes) a country's official nonprofit register into the live database as a one-off Cloud Run job from the live image, then deletes the job. It needs no new secret: the job reuses the two the website already has.
 - `scripts/make-staff-login.sh` (61) Creates (or resets) the staff login for the admin on the live site, with a random password that only you see: it is put on your clipboard, never printed, and the temporary copy in Secret Manager is deleted.
 - `scripts/make_icons.py` (36) Home-screen icon maker: cuts the 180, 192 and 512 px icons (opaque white, no transparency) from the interim logo; run `uv run --with pillow python scripts/make_icons.py` (Pillow is not a project dependency).
 - `scripts/map.py` (99) Generate docs/MAP.md: one line per project file (path, lines, purpose) so sessions open only what they need.

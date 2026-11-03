@@ -147,6 +147,10 @@ class RegistryStatus(models.IntegerChoices):
 class RegistryKind(models.IntegerChoices):
     PUBLIC_CHARITY = 1, _("Public charity")  # US: listed in IRS Publication 78 with code PC
     ASSOCIATION = 2, _("Registered association (amuta)")  # Israel: Registrar of Amutot
+    GROUP_SUBORDINATE = 3, _("Group-ruling subordinate")  # US: IRS EO BMF, affiliation code 9
+    CHURCH = 4, _("Church")  # US: IRS EO BMF, foundation code 10
+    COMPANY = 5, _("Public-benefit company")  # Israel: listed with the Registrar of Amutot
+    ENDOWMENT = 6, _("Public endowment")  # Israel: Registrar of Endowments
 
 
 class RegistryEntry(models.Model):
