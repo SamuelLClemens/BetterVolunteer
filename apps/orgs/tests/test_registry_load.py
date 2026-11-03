@@ -118,10 +118,10 @@ def test_the_command_loads_a_local_copy_and_reports(tmp_path, capsys):
             "990000002|Example Trust|Dallas|TX|United States|PF\n"
             "990000003|Example Youth League|Dallas|TX|United States|PC\n",
         )
-    call_command("load_registry", "us", file=str(path))
+    call_command("load_registry", "us", source="pub78", file=str(path))
     assert "2 read, 2 added, 0 changed, 0 unchanged, 0 removed" in capsys.readouterr().out
     assert stored() == ["990000001", "990000003"]
-    call_command("load_registry", "US", file=str(path), dry_run=True)
+    call_command("load_registry", "US", source="pub78", file=str(path), dry_run=True)
     assert "Would change" in capsys.readouterr().out
 
 
@@ -135,5 +135,5 @@ def test_the_command_refuses_a_country_with_no_adapter_and_says_which_have_one()
 def test_an_unreadable_source_is_reported_and_nothing_is_removed(tmp_path):
     loader.load(US, rows("990000001"), today="2026-10-01")
     with pytest.raises(CommandError, match="Could not read the list"):
-        call_command("load_registry", "US", file=str(tmp_path / "missing.zip"))
+        call_command("load_registry", "US", source="pub78", file=str(tmp_path / "missing.zip"))
     assert stored() == ["990000001"]

@@ -1,4 +1,4 @@
-"""Load a country's official list into the registry table without rewriting what did not change, so a monthly refresh leaves no bloat on Neon Free."""
+"""Load one of a country's official lists into the registry table without rewriting what did not change, so a monthly refresh leaves no bloat on Neon Free."""
 
 import itertools
 from dataclasses import dataclass, field
@@ -25,6 +25,7 @@ class Counts:
     changed: int = 0
     unchanged: int = 0
     removed: int = 0
+    skipped: int = 0  # numbers another list of the country already supplies (a subordinate that Publication 78 lists, a number two registers share)
     notes: list = field(default_factory=list)
 
 
@@ -57,28 +58,37 @@ def _batches(rows):
         yield batch
 
 
-def load(adapter, rows, today=None, dry_run=False, force=False, prune=True):
-    """Bring the stored rows for the adapter's country in line with `rows`: add new, update changed, drop the vanished.
+def load(adapter, rows, today=None, dry_run=False, force=False, prune=True, source=None):
+    """Bring the stored rows of one list (`source`, the country's main one by default) in line with `rows`: add new, update changed, drop the vanished.
 
+    A list only touches the kinds of entry it supplies (`Source.kinds`) and may take over the kinds it `replaces`; a number
+    stored as any other kind belongs to another list and is left alone and counted as skipped.
     Each batch commits on its own, so a stopped load leaves a usable table and the next run finishes the job.
     `prune=False` (a trial run on part of the list) never removes anything.
     """
+    source = source or adapter.source()
     country, today, counts, seen = adapter.country, today or timezone.localdate(), Counts(), set()
-    stored = RegistryEntry.objects.filter(country=country)
-    stored_before = stored.count()
+    own, takes = set(source.kinds), set(source.kinds) | set(source.replaces)
+    stored = RegistryEntry.objects.filter(country=country, kind__in=own)
+    stored_before, kept = stored.count(), 0
     for batch in _batches(rows):
         by_id = {row.identifier: row for row in batch}  # the last line wins if a number repeats
         counts.read += len(batch)
-        seen.update(by_id)
         old = {
             e.identifier: e
             for e in RegistryEntry.objects.filter(country=country, identifier__in=list(by_id))
         }
+        held = {i for i, e in old.items() if e.kind not in takes}  # another list's entries
+        seen.update(i for i in by_id if i not in held)
+        kept += sum(1 for e in old.values() if e.kind in own)
         new = [_entry(country, row, today) for i, row in by_id.items() if i not in old]
-        changed = [row for i, row in by_id.items() if i in old and _differs(old[i], row)]
+        changed = [
+            row for i, row in by_id.items() if i in old and i not in held and _differs(old[i], row)
+        ]
         counts.added += len(new)
         counts.changed += len(changed)
-        counts.unchanged += len(by_id) - len(new) - len(changed)
+        counts.skipped += len(held)
+        counts.unchanged += len(by_id) - len(new) - len(changed) - len(held)
         if dry_run:
             continue
         with transaction.atomic():
@@ -92,13 +102,13 @@ def load(adapter, rows, today=None, dry_run=False, force=False, prune=True):
                     kind=row.kind,
                     loaded_at=today,
                 )
-    if not seen:
+    if not counts.read:
         raise LoadError(
             "The list was empty, so nothing was removed. Check the source and try again."
         )
     if not prune:
         return counts
-    vanished = stored_before - (len(seen) - counts.added)  # stored rows the new list no longer has
+    vanished = stored_before - kept  # stored rows of this list that the new list no longer has
     if not force and vanished > SHRINK_LIMIT * stored_before:
         raise LoadError(
             f"{vanished} of {stored_before} stored rows are not in the new list: a failed download? "
