@@ -4,6 +4,7 @@ import io
 
 import pytest
 from django.core.management import CommandError, call_command
+from django.db import connection
 
 from apps.orgs.models import RegistryEntry, RegistryKind, RegistryStatus
 from apps.orgs.registry import adapter_for, loader, size
@@ -139,12 +140,19 @@ def test_a_saved_copy_needs_to_say_which_list_it_is():
 
 
 @pytest.mark.django_db
-def test_the_size_is_reported_before_and_after_and_only_where_it_can_be_read(tmp_path, capsys):
+def test_the_size_is_read_where_the_database_reports_it_and_said_not_measured_elsewhere(
+    tmp_path, capsys
+):
     (tmp_path / "eo1.csv").write_text(lines("990100001,Example Chapel,Austin,TX,03,9,1,10,01"))
     call_command("load_registry", "US", source="bmf", file=str(tmp_path))
     out = capsys.readouterr().out
-    assert "Size before: not measured" in out and "Size after: not measured" in out  # SQLite
-    assert size.read() is None
+    if connection.vendor == "postgresql":  # the real query, on the CI database
+        database, table = size.read()
+        assert database > 0 and table > 0
+        assert "Size before: database" in out and "Size after: database" in out
+    else:
+        assert size.read() is None
+        assert "Size before: not measured" in out and "Size after: not measured" in out
 
 
 @pytest.mark.django_db

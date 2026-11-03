@@ -381,7 +381,7 @@ Open only the files a task needs.
 - `apps/orgs/tests/test_registry_load.py` (139) Registry loading tests: add, change and remove rows without rewriting unchanged ones, the safety limits, and the load_registry command.
 - `apps/orgs/tests/test_registry_register.py` (155) Registration with a register number: hit, miss, not active, a bad number, a country with no register, and the confirmation step.
 - `apps/orgs/tests/test_registry_review.py` (212) Review tests: what the admin reviewer sees (match, name difference, conflict), the public badge, and who can see what.
-- `apps/orgs/tests/test_registry_sources.py` (174) Registry sources tests (H6): each list loads, changes and removes only the kinds it supplies, a number two lists share goes to the better one, and the command says which list it reads.
+- `apps/orgs/tests/test_registry_sources.py` (182) Registry sources tests (H6): each list loads, changes and removes only the kinds it supplies, a number two lists share goes to the better one, and the command says which list it reads.
 - `apps/orgs/tests/test_team.py` (190) Team tests: invitations, accepting, roles, removal and leaving, who may do each, and the last owner.
 - `apps/orgs/urls.py` (20) URLs for organizations, mounted under each language prefix (paths and names: docs/SITEMAP.md).
 - `apps/orgs/views.py` (128) Organization pages: register, the public page, the dashboard and the page editor (team pages are in team.py).
