@@ -8,7 +8,14 @@ from django.utils.translation import gettext_lazy as _
 from apps.events.models import Event
 from apps.hours.models import HourEntry
 
-METHODS = [("location", _("Location")), ("qr", _("Code at the venue"))]
+METHODS = [
+    ("location", _("Location")),
+    ("qr", _("Code at the venue")),
+    (
+        "recovered",
+        _("Last reading inside the venue"),
+    ),  # a missed check-out ended by hand at the last reading (H4)
+]
 OUTCOMES = [
     ("open", _("Here now")),
     ("verified", _("Verified")),
@@ -21,12 +28,14 @@ NO_POSITION = "no_position"
 SPEED = "impossible_speed"
 REPEAT = "repeated_position"
 ORDER = "checkout_before_checkin"
+LEFT = "left_venue"
 FLAG_LABELS = {
     OUTSIDE: _("Outside the venue radius"),
     NO_POSITION: _("Position not shared or too vague"),
     SPEED: _("Too far from the previous check-in to have travelled in the time"),
     REPEAT: _("Same position reading as earlier check-ins"),
     ORDER: _("Check-out time is before the check-in"),
+    LEFT: _("A position reading during the stay was outside the venue radius"),
 }
 
 
@@ -48,6 +57,14 @@ class CheckIn(models.Model):
     out_inside = models.BooleanField(null=True)
     out_distance_m = models.PositiveIntegerField(null=True, blank=True)
     out_accuracy_m = models.PositiveIntegerField(null=True, blank=True)
+    readings_inside = models.PositiveSmallIntegerField(
+        default=0
+    )  # H4: how many position readings were inside, outside or unusable, at check-in, every 10 minutes while the page was open, and check-out;
+    readings_outside = models.PositiveSmallIntegerField(
+        default=0
+    )  # only these counts and the time of the last reading inside are kept, never a position
+    readings_none = models.PositiveSmallIntegerField(default=0)
+    last_inside_at = models.DateTimeField(null=True, blank=True)
     flags = models.JSONField(default=list, blank=True)  # codes from FLAG_LABELS
     outcome = models.CharField(max_length=10, choices=OUTCOMES, default="open")
     note = models.CharField(max_length=300, blank=True)  # why no hours followed
@@ -79,3 +96,24 @@ class CheckIn(models.Model):
     @property
     def flag_labels(self):
         return [FLAG_LABELS[code] for code in self.flags if code in FLAG_LABELS]
+
+
+class LocationConsent(models.Model):
+    """That a person agreed to location checks, when, and to which version of the wording (H4). Add-only: nothing edits or deletes a row except deleting the account."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="location_consents"
+    )
+    given_at = models.DateTimeField(auto_now_add=True)
+    text_version = models.CharField(max_length=20)
+
+    class Meta:
+        ordering = ["given_at", "id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "text_version"], name="location_consent_once_per_wording"
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.user} · wording {self.text_version}"

@@ -140,3 +140,24 @@
   font-size: var(--fs-0);
   overflow-wrap: anywhere;
 }
+
+.consent-page {
+  display: grid;
+  gap: var(--s-5);
+  max-inline-size: 40rem;
+  margin: var(--s-5) auto 0;
+  padding-inline: var(--s-4);
+}
+
+.consent-list {
+  display: grid;
+  gap: var(--s-3);
+  padding-inline-start: var(--s-5);
+  margin: 0 0 var(--s-4);
+}
+
+.consent-actions {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+}

@@ -8,6 +8,7 @@
     <li><a href="{% url 'pages:levels' %}">{% translate "Levels" %}</a></li>
     <li><a href="{% url 'pages:nonprofits' %}">{% translate "For nonprofits" %}</a></li>
     <li><a href="{% url 'pages:businesses' %}">{% translate "For businesses" %}</a></li>
+    <li><a href="{% url 'pages:privacy' %}">{% translate "Privacy" %}</a></li>
   </ul>
   <ul class="footer-langs" aria-label="{% translate 'Choose a language' %}">
     {% for alt in alternates %}<li><a href="{{ alt.url }}" hreflang="{{ alt.code }}" lang="{{ alt.code }}">{{ alt.name }}</a></li>

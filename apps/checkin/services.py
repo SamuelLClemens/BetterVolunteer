@@ -17,7 +17,7 @@ from apps.hours.models import ACTIVE, HourEntry
 from apps.hours.services import MIN_ENTRY_MINUTES, format_duration
 from apps.orgs.services import RuleError
 
-from . import risk, rotating
+from . import readings, risk, rotating
 from .models import NO_POSITION, ORDER, OUTSIDE, REPEAT, SPEED, CheckIn
 
 EARLY = timedelta(minutes=30)  # check-in opens this long before a day starts
@@ -135,6 +135,7 @@ def check_in(user, event, reading=None, token="", now=None):
         in_distance_m=distance,
         in_accuracy_m=accuracy,
         flags=flags,
+        **readings.counts(inside, now),
     )
 
 
@@ -162,6 +163,7 @@ def check_out(user, event, reading=None, token="", now=None, at=None):
     mine.flags = list(dict.fromkeys([*mine.flags, *raised]))
     mine.checked_out_at, mine.out_method, mine.out_inside = when, method, inside
     mine.out_distance_m, mine.out_accuracy_m = distance, accuracy
+    readings.tally(mine, inside, when)
     _settle(mine, event)
     mine.save()
     return mine
@@ -261,6 +263,12 @@ def export(user):
             "inside_at_check_in": row.in_inside,
             "inside_at_check_out": row.out_inside,
             "distance_from_venue_pin_m": [row.in_distance_m, row.out_distance_m],
+            "position_readings": {
+                "inside": row.readings_inside,
+                "outside": row.readings_outside,
+                "unusable": row.readings_none,
+                "last_inside_at": row.last_inside_at.isoformat() if row.last_inside_at else None,
+            },
             "flags": row.flags,
             "outcome": row.outcome,
         }

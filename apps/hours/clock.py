@@ -4,6 +4,7 @@ from datetime import UTC, datetime, time, timedelta
 from typing import NamedTuple
 from zoneinfo import ZoneInfo
 
+from django.db.models import Q
 from django.utils import timezone
 from django.utils.formats import date_format, time_format
 from django.utils.translation import gettext as _
@@ -102,8 +103,14 @@ def check_window(user, window, worked_on, minutes, now=None, ignore=()):
     if window.ends_at > now + SLACK:
         raise RuleError(_("Those hours have not happened yet."))
     clash = (
-        HourEntry.objects.filter(
-            user=user, status__in=ACTIVE, starts_at__lt=window.ends_at, ends_at__gt=window.starts_at
+        HourEntry.objects.filter(user=user, status__in=ACTIVE)
+        .filter(
+            Q(starts_at__lt=window.ends_at, ends_at__gt=window.starts_at)
+            | Q(  # hours a check-in made before H2 have no clock times: its own stay stands for them (H4)
+                starts_at__isnull=True,
+                checkin__checked_in_at__lt=window.ends_at,
+                checkin__checked_out_at__gt=window.starts_at,
+            )
         )
         .exclude(pk__in=ignore)
         .select_related("org")

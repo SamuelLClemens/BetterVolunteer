@@ -79,36 +79,47 @@ Open only the files a task needs.
 - `apps/accounts/views.py` (202) Account pages: log in, join, settings, data export and delete (the sign-in flows themselves are django-allauth's).
 
 ## apps/checkin
-- `apps/checkin/README.md` (15) checkin: location check-in and check-out, the rotating venue code, auto-verification and risk flags (C7)
+- `apps/checkin/README.md` (22) checkin: location check-in and check-out, the rotating venue code, auto-verification, risk flags (C7) and location evidence (H4)
 - `apps/checkin/__init__.py` (0)
-- `apps/checkin/admin.py` (21) Admin for check-ins: staff can look them up (who, when, which checks, which flags), but nothing here can change or delete them.
+- `apps/checkin/admin.py` (38) Admin for check-ins and location consents: staff can look them up (who, when, which checks, which flags), but nothing here can change or delete them.
 - `apps/checkin/apps.py` (7) App registration for checkin: location check-in and check-out, the rotating venue code, auto-verification and risk flags (slice C7).
+- `apps/checkin/consent.py` (34) Consent to location checks (H4): a person agrees once to the wording below before the first position is used; without it check-in still works, no position is read or kept, and the hours go to the team.
 - `apps/checkin/forms.py` (34) The position a phone sends with a check-in: checked against the geofence in the request and never stored.
-- `apps/checkin/models.py` (81) One person's check-in at one volunteer day: when they came and left, what each position check said (never the position), the flags raised and the hours that followed.
+- `apps/checkin/models.py` (119) One person's check-in at one volunteer day: when they came and left, what each position check said (never the position), the flags raised and the hours that followed.
 - `apps/checkin/organizer.py` (41) The organization's check-in code screen: a rotating QR code for the entrance of a day that is open for check-in.
+- `apps/checkin/policy.py` (30) The founder's draft numbers for location evidence, read once from data/checkin.json (DRAFT: founder to confirm).
+- `apps/checkin/readings.py` (45) Position readings during a stay (H4): each reading is compared with the venue and dropped; a check-in keeps how many were inside, outside or unusable and the time of the last one inside.
+- `apps/checkin/recover.py` (141) Hours a clean check-in vouches for (H4): a hand-logged entry that sits inside the time the person's own position readings put them at the venue verifies by a named rule, and a missed check-out is offered the last reading inside as its end; anything else waits for the team.
 - `apps/checkin/risk.py` (56) Risk flags for check-ins: each rule compares one check-in with the person's earlier ones (venues and times, never a stored position).
 - `apps/checkin/rotating.py` (29) The venue's rotating check-in code: a short-lived signed token for one volunteer day, drawn as a QR code (signed with the site's secret key; nothing is stored).
-- `apps/checkin/services.py` (268) Check-in rules: who may check in and out and when, the position check at each end (the position is never kept), the risk flags, and what happens to the hours.
-- `apps/checkin/static/checkin/checkin.css` (142) Check-in: the panel on a day's page, the live board for the team and the venue's code screen (logical properties only).
-- `apps/checkin/static/checkin/checkin.js` (29) Check in and out: the browser reads the position once, on the tap, and sends it with the form; nothing is kept in this page.
+- `apps/checkin/services.py` (276) Check-in rules: who may check in and out and when, the position check at each end (the position is never kept), the risk flags, and what happens to the hours.
+- `apps/checkin/static/checkin/checkin.css` (163) Check-in: the panel on a day's page, the live board for the team and the venue's code screen (logical properties only).
+- `apps/checkin/static/checkin/checkin.js` (69) Check in and out: the browser reads the position on the tap and sends it with the form, and while a checked-in day's page is open and on screen it reads again every few minutes; nothing is kept in this page.
 - `apps/checkin/static/checkin/live.js` (22) Live board and rotating code: every few seconds read this page again and swap in the parts marked data-live; nothing else changes.
 - `apps/checkin/templates/checkin/_board.html` (20) The team's live check-in board: each day open for check-in (or just finished) with who is here, who left, who has not come and what was flagged. It refreshes itself every 20 seconds.
-- `apps/checkin/templates/checkin/_facts.html` (7) Check-in facts for the team's review page: when the person came and left, how each was proved and what each position check found (never a position).
+- `apps/checkin/templates/checkin/_facts.html` (9) Check-in facts for the team's review page: when the person came and left, how each was proved and what each position check found (never a position).
 - `apps/checkin/templates/checkin/_now.html` (10) The Now card on member home: a joined day that is open for check-in or check-out right now, with one tap to its page, or the empty state.
-- `apps/checkin/templates/checkin/_panel.html` (29) Check-in panel on a volunteer day: check in, check out, or what came of it. The browser reads the position once, on the tap; without JavaScript the check-in is sent with no position and the team reviews it.
+- `apps/checkin/templates/checkin/_panel.html` (43) Check-in panel on a volunteer day: check in, check out, or what came of it. The position is read on the tap, only after the person agreed to location checks, and while this page is open and on screen every few minutes; without JavaScript or without agreement the check-in is sent with no position and the team reviews it.
 - `apps/checkin/templates/checkin/_reading.html` (2) Hidden fields the page fills with the phone's position when the person taps; the rule is in services.measure: the position is compared with the venue, then dropped.
 - `apps/checkin/templates/checkin/code.html` (33) The venue's check-in code: a QR code that changes every 30 seconds, to show on a screen at the entrance; volunteers who joined the day scan it with their phone camera.
+- `apps/checkin/templates/checkin/consent.html` (39) The screen before the first location use: what is read, what is kept, who sees it, and two ways on: check in with location, or without it.
 - `apps/checkin/templates/checkin/qr.html` (24) Where a scanned venue code lands: the day it belongs to and check-in one tap away; a visitor logs in first, an old code says so and points to the screen at the venue.
 - `apps/checkin/templatetags/__init__.py` (0)
-- `apps/checkin/templatetags/checkin.py` (56) Template tags that put check-in on other apps' pages: the panel on a day, the Now card on member home and the live board for the team.
+- `apps/checkin/templatetags/checkin.py` (64) Template tags that put check-in on other apps' pages: the panel on a day, the Now card on member home and the live board for the team.
 - `apps/checkin/tests/__init__.py` (0)
-- `apps/checkin/tests/conftest.py` (61) Shared fixtures for check-in tests: synthetic people at example.com, a volunteer day that is running now, and positions inside and outside its geofence.
+- `apps/checkin/tests/conftest.py` (81) Shared fixtures for check-in tests: synthetic people at example.com, a volunteer day that is running now, and positions inside and outside its geofence.
+- `apps/checkin/tests/h4.py` (44) Shared by the H4 tests of hours a clean check-in vouches for: a fixed evening, a held day (09:00 to 12:00 on its own clock) and the helpers that arrive, log and look.
+- `apps/checkin/tests/test_h4_consent.py` (138) H4 tests, consent: the screen before the first location use, that nothing is read or kept without agreement (check-in still works and the hours go to the team), the record of who agreed to which wording, and who may open the screen.
+- `apps/checkin/tests/test_h4_recover.py` (164) H4 tests, hours a clean check-in vouches for: a missed check-out is offered the last reading inside as its end and verifies by rule within the margin, a hand-logged entry inside a clean check-in verifies by a named rule, hours a check-in already made are never logged twice, and everything else waits for the team.
+- `apps/checkin/tests/test_h4_watch.py` (220) H4 tests, readings while checked in: each is compared with the venue and dropped, only counts and the last time inside are kept, an outside reading sends the hours to the team, a reading stream faster than the page's is ignored, and no coordinate is stored anywhere.
+- `apps/checkin/tests/test_h4_window.py` (109) H4 tests, a hand-logged entry inside a clean check-in verifies by a named rule, and hours a check-in already made are never logged twice.
 - `apps/checkin/tests/test_pages.py` (198) Check-in page tests: the day's panel, check-in and check-out posts, the venue code page, the team's code screen and live board, and the hours pages for what check-in creates.
 - `apps/checkin/tests/test_risk.py` (170) Risk flag tests: impossible speed between check-ins, repeated identical positions, check-out before check-in, and outside the radius (each flag alone, and each not raised by honest behaviour).
 - `apps/checkin/tests/test_services.py` (218) Check-in rules tests: who may check in and when, the geofence verdict at each end, the hours each outcome creates, and that no position is kept.
 - `apps/checkin/tests/test_team.py` (114) Team-side check-in tests: the code screen and live board (anonymous, other-organization and owner access), and the hours queue for what check-in creates.
-- `apps/checkin/urls.py` (13) URLs for check-in, mounted under each language prefix (paths and names: docs/SITEMAP.md); /c/<token> also works without the prefix.
-- `apps/checkin/views.py` (90) Volunteer check-in pages: check in and out of a day (POST only), and the page behind the venue's rotating code.
+- `apps/checkin/urls.py` (15) URLs for check-in, mounted under each language prefix (paths and names: docs/SITEMAP.md); /c/<token> also works without the prefix.
+- `apps/checkin/views.py` (127) Volunteer check-in pages: check in and out of a day (POST only), the screen that asks before the first location use, the open page's position readings (POST only), and the page behind the venue's rotating code.
+- `apps/checkin/watch.py` (38) One reading while a person is checked in (H4): the open day's page sends its position every few minutes, it is compared with the venue here and dropped; only the counts and the time of the last reading inside are kept.
 
 ## apps/core
 - `apps/core/README.md` (20) core: app shell, navigation per context, languages, health check and security headers
@@ -129,7 +140,7 @@ Open only the files a task needs.
 - `apps/core/styleguide.py` (96) Content of the staff-only style guide: token swatches, the measured contrast table, the icon names and the four light/dark, left-to-right/right-to-left panels.
 - `apps/core/templates/core/_account_menu.html` (10) Account menu for signed-in people: their name, the organizations they run, the account pages that exist (Settings now; Hours and People later) and Log out.
 - `apps/core/templates/core/_bottombar.html` (6) Phone-only bottom tab bar for this context, shown once it has two or more items; hidden on wide screens.
-- `apps/core/templates/core/_footer.html` (16) Site footer: name, mission line, the three doors and links to every language version (for people and search engines).
+- `apps/core/templates/core/_footer.html` (17) Site footer: name, mission line, the three doors and links to every language version (for people and search engines).
 - `apps/core/templates/core/_header.html` (13) Top bar: logo and name, this context's navigation on wide screens, Log in (phones only; wide screens list it in the navigation) and Join for visitors or the account menu for members, and the language menu.
 - `apps/core/templates/core/_icon.html` (2) Icon by name from the sprite (core/img/icons.svg, Lucide); decorative: the visible text label carries the meaning. Names: the sprite's symbol ids without "i-".
 - `apps/core/templates/core/_lang_switcher.html` (11) Language menu without JavaScript: a popover listing this page in every language (the footer lists them too, for browsers without popovers).
@@ -224,7 +235,7 @@ Open only the files a task needs.
 - `apps/home/tests/__init__.py` (0)
 - `apps/home/tests/conftest.py` (50) Shared fixtures for member home tests: synthetic people at example.com, volunteer days running now and later, and verified hours.
 - `apps/home/tests/test_active.py` (55) Active on member home (G2): "N h to Active" while under 8 verified hours in the last 365 days, "Active" from then on, for the signed-in person only.
-- `apps/home/tests/test_home.py` (223) Member home page tests: a login is needed; a new member is welcomed; the three columns hold the level, hours, Log hours, Now and Next, feed and calendar; nothing is drawn that does not work yet; the page is bounded in queries and lays out right to left.
+- `apps/home/tests/test_home.py` (229) Member home page tests: a login is needed; a new member is welcomed; the three columns hold the level, hours, Log hours, Now and Next, feed and calendar; nothing is drawn that does not work yet; the page is bounded in queries and lays out right to left.
 - `apps/home/tests/test_services.py` (217) Member home rules: a new member, hours and levels, days today and later, the feed, the organisations a member runs, the small calendar and what stays out.
 - `apps/home/urls.py` (8) URLs for the member home, mounted under each language prefix (path and name: docs/SITEMAP.md).
 - `apps/home/views.py` (22) Member home: a signed-in person's start page, laid out like the owner's Member mock-up.
@@ -234,15 +245,15 @@ Open only the files a task needs.
 - `apps/hours/__init__.py` (0)
 - `apps/hours/admin.py` (32) Admin for hours: staff can look entries up with their audit trail, but nothing here can change or delete them.
 - `apps/hours/apps.py` (14) App registration for hours: logged volunteer hours, the verification queue and the audit trail (slice C6); it registers its data export, and hears when a nonprofit is approved and sends the notes waiting for it (H1).
-- `apps/hours/automatic.py` (32) Hours that come from a check-in: logged through the same integrity rules as hand-logged ones, then verified by a named rule or left for the team.
-- `apps/hours/clock.py` (116) Start and End (H2): the clock times behind an entry's minutes, read on the wall clock of the place the hours were given, so that midnight and daylight-saving days count the time that really passed.
+- `apps/hours/automatic.py` (46) Hours that come from a check-in: logged through the same integrity rules as hand-logged ones, then verified by a named rule or left for the team.
+- `apps/hours/clock.py` (123) Start and End (H2): the clock times behind an entry's minutes, read on the wall clock of the place the hours were given, so that midnight and daylight-saving days count the time that really passed.
 - `apps/hours/corrected.py` (21) What a verified correction does to the entry it replaces (H3): that entry stops counting and stays in history, marked Corrected.
 - `apps/hours/edits.py` (152) Edit with history (H3): a waiting entry is edited in place by its volunteer, a verified one is corrected by asking, and every change keeps its old and new values; a decided entry is never rewritten.
 - `apps/hours/export.py` (33) Part of "Download my data": every hours entry with what happened to it, the notes of its trail (old and new values of an edit, H3) and the entry a correction replaces.
 - `apps/hours/find.py` (47) The Log hours page before a nonprofit is chosen (H1): one search over the nonprofits that joined and both registers, and the nonprofits this person logged with before.
 - `apps/hours/forms.py` (137) The log-hours form: which nonprofit (chosen by the search, so the form carries it), which day, Start and End in steps of 15 minutes and what you did; a note at a nonprofit that has not joined keeps a list of lengths.
 - `apps/hours/history.py` (125) A volunteer's own entry with its whole trail (H3), and the two ways to change it: edit a waiting one in place, ask to correct a verified one.
-- `apps/hours/models.py` (210) Hours a volunteer logs for a nonprofit, each one decided by a named team member, and the audit trail of every step.
+- `apps/hours/models.py` (218) Hours a volunteer logs for a nonprofit, each one decided by a named team member, and the audit trail of every step.
 - `apps/hours/selfreport.py` (220) Self-reported hours at an unclaimed nonprofit (G1b): noted by the volunteer, seen by nobody else, counted toward nothing until the nonprofit has joined and a coordinator verifies them. When it joins, each ticked note is sent once (H1).
 - `apps/hours/services.py` (272) Hours rules: who may log and decide, the integrity limits, the totals, and the audit trail that records every step.
 - `apps/hours/static/hours/hours.css` (252) Hours: totals, entry cards with their status, the overdue mark, details and the audit trail (logical properties only).
@@ -253,7 +264,7 @@ Open only the files a task needs.
 - `apps/hours/templates/hours/change.html` (20) Edit a waiting entry in place, or ask to correct a verified one: the log form filled with the entry's values, and what happens to the old values.
 - `apps/hours/templates/hours/detail.html` (44) One of the volunteer's entries: its values, every step of its trail with who and when (edits show the old and new value), the corrections made of it, and what they may do with it now.
 - `apps/hours/templates/hours/mine.html` (64) A volunteer's hours: the verified total, days still waiting for hours, and every entry by what happened to it.
-- `apps/hours/templates/hours/new.html` (25) Log hours: one search finds the nonprofit (joined, or only in a register); then the date, Start and End and what they did. The nonprofit and date are fixed when the hours are for a volunteer day the person joined.
+- `apps/hours/templates/hours/new.html` (26) Log hours: one search finds the nonprofit (joined, or only in a register); then the date, Start and End and what they did. The nonprofit and date are fixed when the hours are for a volunteer day the person joined.
 - `apps/hours/templates/hours/note.html` (32) Hours at an unclaimed nonprofit: the form to note them, what they count for, and the invite for its coordinator by link, WhatsApp or text message. The page is noindex.
 - `apps/hours/templates/hours/queue.html` (41) The verification queue: hours waiting for this nonprofit (overdue first), then the latest decisions and who made them.
 - `apps/hours/templates/hours/review.html` (63) One entry for the nonprofit's team: its details, the audit trail of every step, and where a team member verifies or declines it.
@@ -274,7 +285,7 @@ Open only the files a task needs.
 - `apps/hours/unclaimed.py` (106) Hours at an unclaimed nonprofit (G1b): the volunteer notes them on its page, invites its coordinator, and sends them for verification once the nonprofit has joined.
 - `apps/hours/urls.py` (20) URLs for hours, mounted under each language prefix (paths and names: docs/SITEMAP.md).
 - `apps/hours/verify.py` (78) The organization's side: the verification queue, and one entry with its audit trail where a team member decides.
-- `apps/hours/views.py` (104) A volunteer's own hours: totals and entries, logging hours (found by one search, by hand or for a day joined) and withdrawing waiting ones.
+- `apps/hours/views.py` (119) A volunteer's own hours: totals and entries, logging hours (found by one search, by hand or for a day joined) and withdrawing waiting ones.
 
 ## apps/levels
 - `apps/levels/README.md` (13) levels: 20 fruit levels, Active membership, the member card and the business verify page (C9, G2)
@@ -374,13 +385,16 @@ Open only the files a task needs.
 - `apps/pages/__init__.py` (0)
 - `apps/pages/apps.py` (7) App registration for pages: the public pages (landing, nonprofits, businesses; levels, plans and story in slice B3).
 - `apps/pages/static/pages/home.css` (160) Landing page: shortened crowd hero in its own blue sky under a blue wash, with the three doors, the network line and the closing band's actions (shared parts live in static/css/components.css).
+- `apps/pages/static/pages/privacy.css` (27) Privacy page: one readable column of short headed lists (logical properties only).
 - `apps/pages/templates/pages/_how.html` (10) How it works for volunteers (three steps); shared by the landing page and the opportunities page.
 - `apps/pages/templates/pages/businesses.html` (44) For businesses: what they get, how it works and one primary action; the landing page's business door leads here.
 - `apps/pages/templates/pages/home.html` (45) Landing page: crowd hero with "Amplify Your Altruism" and three doors (volunteers, nonprofits, businesses), then the network line, how it works and the pilot note.
 - `apps/pages/templates/pages/nonprofits.html` (45) For nonprofits: what they get, how it works and one primary action; the landing page's nonprofit door leads here.
+- `apps/pages/templates/pages/privacy.html` (46) Privacy: what Better Volunteer does with your phone's location when you check in (H4). Other parts of the notice are added as they are reviewed.
 - `apps/pages/tests/test_audiences.py` (36) Nonprofit and business page tests: every language renders, one primary action, and links to the other doors.
 - `apps/pages/tests/test_home.py` (49) Landing page tests: brand name per language, translated tagline, the three doors and the pilot note.
-- `apps/pages/urls.py` (26) URLs for public pages, mounted under each language prefix (paths and names: docs/SITEMAP.md).
+- `apps/pages/tests/test_privacy.py` (37) Privacy page tests (H4): open to everyone, describes the location checks as built (when, what is dropped, what is kept, who sees it, the choice, how long), in right-to-left too, and linked from the footer.
+- `apps/pages/urls.py` (31) URLs for public pages, mounted under each language prefix (paths and names: docs/SITEMAP.md).
 - `apps/pages/views.py` (12) Public pages: the landing page (the nonprofit and business pages are plain templates in urls.py).
 
 ## apps/profiles
@@ -557,6 +571,7 @@ Open only the files a task needs.
 ## data
 - `data/README.md` (3) Editable data files
 - `data/badges.json` (72) Badges per contribution type, each in tiers (docs/VISION.md section 7). A tier is earned for good: a member never loses a badge. Only badges whose measure is built are awarded today (see MEASURES in apps/profiles/badges.py); the others wait for the slice named in needs and show nothing until then. weeks_in_a_row is the longest run of calendar weeks (Monday to Sunday) that each hold at least one verified hour. Every threshold is the founder's to confirm.
+- `data/checkin.json` (7) Numbers for location evidence (slice H4, apps/checkin). reading_every_minutes: while a person is checked in with the day's page open and on screen, the page reads the position this often (the owner's number, 2026-10-30). recover_within_minutes: a missed check-out may end this long after the last reading inside the venue and still be verified by rule. outside_readings_allowed: readings outside the venue radius during a stay that still leave the hours verified by rule (0: any one sends them to the team). Every number is the founder's to confirm.
 - `data/levels.json` (26) The 20 fruit levels. Everyone who joins is a Better Volunteer with no fruit; verified hours earn the fruits (8 hours is one volunteering day, so level 1, Apple, starts at 8 h). Fruits run in alphabetical order from Apple to Watermelon, and every one has a real fruit emoji. Each level has its number, fruit (an emoji plus its name), colour (a custom property in apps/levels/static/levels/levels.css) and the cumulative verified hours needed. The hours rise unevenly on purpose, from one day to 2080 h, a full-time working year (40 h x 52 weeks); milestones: 40 h a work week, 80 h two weeks, 160 h four weeks, 480 h twelve weeks, 1040 h half a year. The founder set this shape on 2026-10-24 and chose 20 fruits from Apple to Watermelon on 2026-11-02; the exact hours are a proposal to confirm.
 - `data/plans.json` (51) The four sponsorship plans of the owner's 2017 mock-up (docs/MOCKUPS.md). Numbers only: the words are built and translated in apps/sponsors/templates. Prices were left empty in the mock-up, so price is null until the founder sets it as {"amount": 100, "currency": "USD", "period": "month"}; money amounts need currency and legal review first (docs/PLAN.md). The mock-up gives gift cards as a range "1-10K"; the owner confirmed on 2026-10-25 that it counts gift cards (a number of cards), not an amount, so the page shows it as a count with no currency. Every plan lists the business as an official sponsor and shows its logo and links in rotation: those two rows are the same for all plans, so they are fixed in the page template, not here. launch_notice shows the line saying no business has joined yet and nothing can be redeemed: set it to false when the first business has joined and rewards can be redeemed.
 - `data/ratings.json` (20) Values the founder owns for reviews and endorsements (slice C8). min_public_ratings: the public approval share of a nonprofit's coordinators appears only from this many ratings (founder, 2026-10-27: 5; before that the ratings are private to the coordinator and the nonprofit's owners and admins). skills: what a coordinator may endorse a volunteer for; a volunteer accepts an endorsement before anyone else sees it.
@@ -568,9 +583,9 @@ Open only the files a task needs.
 - `docs/HANDOFF.md` (40) Handoff — 2026-10-31
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
 - `docs/OPS.md` (81) Operations: Cloud Run, Neon and deploys (slice A2)
-- `docs/PLAN.md` (408) Better Volunteer — plan
+- `docs/PLAN.md` (422) Better Volunteer — plan
 - `docs/RESEARCH.md` (116) Research: identity providers, data sources and trademark searches (2026-10-30)
-- `docs/SITEMAP.md` (112) Site map and navigation
+- `docs/SITEMAP.md` (115) Site map and navigation
 - `docs/SPRINT.md` (136) Build sprint: the prompt for a build session
 - `docs/STORAGE-PROMPT.md` (88) Go-live prompt: private storage for claim documents (slice G1c)
 - `docs/VISION.md` (317) Better Volunteer — vision and product spec (founder's direction of 2026-10-25)

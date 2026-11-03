@@ -406,3 +406,17 @@ free allowance. Each step is taken only when its trigger is measured.
     registered charity (the owner wrote "401c3", read as US 501(c)(3) status) and wants to work towards it: confirm what the page may say about
     that and when a payment form may appear. (e) The 20-level ladder moves every member's level number down (30 hours
     was level 3 and is level 2; 2080 hours was level 30 and is level 20); nothing is stored, and no benefit was live.
+33. Location consent, the privacy page and what the readings decide (H4, `apps/checkin`, `data/checkin.json` DRAFT; Omer Hanegbi or
+    Omri Siri decide; extends items 5 and 21). (a) The consent screen (`/opportunities/<id>/location/`) and the new privacy page
+    (`/privacy/`) are my wording: confirm both, that one tap on "Allow location and check in" is valid consent, and what else
+    belongs on a privacy notice before public sign-up (the page says the rest "is still being reviewed"). (b) The table
+    `LocationConsent` (person, time, wording version) is add-only and deleted with the account; there is no button to take the
+    agreement back (a person can say no by choosing "Check in without location", or by switching location off for the site in
+    the browser): decide whether a withdrawal must be possible in the app and how it is recorded. (c) Without agreement no
+    position is read or kept and the hours go to the team. (d) A reading outside the venue radius during a stay, or none inside
+    after the check-in, sends the hours to the team; check-ins keep counts of readings (inside, outside, unusable) and the time
+    of the last one inside, never a position: confirm that these counts are acceptable evidence and how long they are kept
+    (until the account is deleted, as item 5). (e) A hand-logged entry inside a clean check-in, and a missed check-out ended
+    within 10 minutes of the last reading inside, are verified by a named rule with no person: confirm that hours verified this
+    way are a record we may hold (item 21). (f) The page reads only while it is open and on screen; a phone that blocks that
+    (screen locked) simply gives fewer readings and less to recover.

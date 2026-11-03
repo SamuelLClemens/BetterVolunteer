@@ -1,6 +1,6 @@
 {# Log hours: one search finds the nonprofit (joined, or only in a register); then the date, Start and End and what they did. The nonprofit and date are fixed when the hours are for a volunteer day the person joined. #}
 {% extends "core/base.html" %}
-{% load i18n static %}
+{% load i18n static checkin %}
 {% block title %}{% translate "Log hours" %} · {{ block.super }}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'hours/hours.css' %}">{% endblock %}
 {% block main_class %}auth{% endblock %}
@@ -14,6 +14,7 @@
   <h2 id="chosen-title">{{ chosen.name }}</h2>
   <p>{% if chosen.city %}{{ chosen.city }} · {% endif %}<a href="{% url 'hours:new' %}">{% translate "Choose a different nonprofit" %}</a></p>
 </section>{% endif %}
+{% if recovery %}<p class="auth-intro">{% blocktranslate trimmed with time=recovery.reading|clock:event %}You did not check out. Your last position reading inside the venue was at {{ time }}, so the times below end there. Hours that end within a few minutes of it are verified at once; change the end and the team decides.{% endblocktranslate %}</p>{% endif %}
 <form class="form" method="post" action="{% url 'hours:new' %}">
   {% csrf_token %}
   {% if event %}<input type="hidden" name="day" value="{{ event.pk }}">{% endif %}

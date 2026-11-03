@@ -1,0 +1,39 @@
+{# The screen before the first location use: what is read, what is kept, who sees it, and two ways on: check in with location, or without it. #}
+{% extends "core/base.html" %}
+{% load i18n static checkin %}
+{% block title %}{% translate "Before your first check-in" %} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'checkin/checkin.css' %}">{% endblock %}
+{% block scripts %}<script src="{% static 'checkin/checkin.js' %}" defer></script>{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <p class="eyebrow">{{ event.org.name }} · {{ event.title }}</p>
+  <h1 id="page-title">{% translate "Check in with your location?" %}</h1>
+  <p class="lead">{% translate "Your phone can prove you are at the venue, so your hours are verified without waiting for a person. We ask once." %}</p>
+</section>
+<div class="consent-page">
+<section class="panel" aria-labelledby="consent-title">
+  <h2 id="consent-title">{% translate "What happens to your location" %}</h2>
+  <ul class="consent-list">
+    <li>{% translate "Your phone's position is read when you check in, when you check out and, while the day's page is open and on screen, every 10 minutes in between." %}</li>
+    <li>{% translate "Each position is compared with the venue and dropped. We never save it, and nothing is kept in your browser." %}</li>
+    <li>{% translate "We keep only whether you were inside or outside, how far from the venue pin, how accurate your phone said it was, how many readings were inside, outside or unusable, and when the last one inside was." %}</li>
+    <li>{% translate "You and the nonprofit's team see those results, never a position. They are kept until you delete your account." %}</li>
+    <li>{% translate "If you forget to check out, the last reading inside the venue can end your hours." %}</li>
+    <li>{% translate "Nothing runs once you close or hide the page. There is no app and no background tracking." %}</li>
+  </ul>
+  <p>{% translate "If you say no you can still check in. Your hours then wait for the nonprofit's team to verify them." %} <a href="{% url 'pages:privacy' %}">{% translate "Read more on the privacy page" %}</a>.</p>
+</section>
+<div class="consent-actions">
+  <form class="checkin" method="post" action="{% url 'checkin:in' pk=event.pk %}" data-checkin data-wait="{% translate 'Finding your position…' %}" data-failed="{% translate 'We could not find your position. Tap again to check in without it; the team will review your hours.' %}" data-retry="{% translate 'Check in without location' %}">
+    {% csrf_token %}{% include "checkin/_reading.html" %}<input type="hidden" name="agree" value="1">
+    <button class="btn btn-primary" type="submit">{% translate "Allow location and check in" %}</button>
+    <p class="checkin-note" data-status role="status"></p>
+  </form>
+  <form class="checkin" method="post" action="{% url 'checkin:in' pk=event.pk %}">
+    {% csrf_token %}{% include "checkin/_reading.html" %}
+    <button class="btn btn-outline" type="submit">{% translate "Check in without location" %}</button>
+  </form>
+  <a href="{{ event.get_absolute_url }}">{% translate "Back to the volunteer day" %}</a>
+</div>
+</div>
+{% endblock %}
