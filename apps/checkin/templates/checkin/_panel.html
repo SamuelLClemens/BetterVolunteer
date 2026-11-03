@@ -1,21 +1,35 @@
-{# Check-in panel on a volunteer day: check in, check out, or what came of it. The browser reads the position once, on the tap; without JavaScript the check-in is sent with no position and the team reviews it. #}
+{# Check-in panel on a volunteer day: check in, check out, or what came of it. The position is read on the tap, only after the person agreed to location checks, and while this page is open and on screen every few minutes; without JavaScript or without agreement the check-in is sent with no position and the team reviews it. #}
 {% load i18n hours checkin %}
-{% if state.kind == "ready" %}<form class="checkin" method="post" action="{% url 'checkin:in' pk=event.pk %}" data-checkin data-wait="{% translate 'Finding your position…' %}" data-failed="{% translate 'We could not find your position. Tap again to check in without it; the team will review your hours.' %}" data-retry="{% translate 'Check in without location' %}">
+{% if state.kind == "ready" and not consented %}<div class="checkin">
+  <p class="checkin-note">{% translate "Check-in compares your phone's position with the venue. We ask for your OK first, once." %}</p>
+  <a class="btn btn-primary" href="{% url 'checkin:consent' pk=event.pk %}{% if token %}?token={{ token|urlencode }}{% endif %}">{% translate "Check in" %}</a>
+  <form method="post" action="{% url 'checkin:in' pk=event.pk %}">
+    {% csrf_token %}{% include "checkin/_reading.html" %}
+    <button class="btn btn-outline" type="submit">{% translate "Check in without location" %}</button>
+  </form>
+  <p class="checkin-note">{% translate "Without location the team reviews your hours." %}</p>
+</div>
+{% elif state.kind == "ready" %}<form class="checkin" method="post" action="{% url 'checkin:in' pk=event.pk %}" data-checkin data-wait="{% translate 'Finding your position…' %}" data-failed="{% translate 'We could not find your position. Tap again to check in without it; the team will review your hours.' %}" data-retry="{% translate 'Check in without location' %}">
   {% csrf_token %}{% include "checkin/_reading.html" %}
   <button class="btn btn-primary" type="submit">{% translate "Check in" %}</button>
   <p class="checkin-note" data-status role="status"></p>
-  <p class="checkin-note">{% translate "Your phone's position is compared with the venue once, now. It is not saved, and nothing follows you after you check in." %}</p>
+  <p class="checkin-note">{% translate "Your phone's position is compared with the venue once, now, then dropped. Nothing follows you after you close this page." %}</p>
 </form>
-{% elif state.kind == "here" %}<form class="checkin" method="post" action="{% url 'checkin:out' pk=event.pk %}" data-checkin data-wait="{% translate 'Finding your position…' %}" data-failed="{% translate 'We could not find your position. Tap again to check out without it; the team will review your hours.' %}" data-retry="{% translate 'Check out without location' %}">
-  {% csrf_token %}{% include "checkin/_reading.html" %}
+{% elif state.kind == "here" %}<form class="checkin" method="post" action="{% url 'checkin:out' pk=event.pk %}"{% if consented %} data-checkin data-watch="{% url 'checkin:reading' pk=event.pk %}" data-every="{{ every }}" data-first="{{ due }}" data-wait="{% translate 'Finding your position…' %}" data-failed="{% translate 'We could not find your position. Tap again to check out without it; the team will review your hours.' %}" data-retry="{% translate 'Check out without location' %}"{% endif %}>
+  {% csrf_token %}{% if consented %}{% include "checkin/_reading.html" %}{% endif %}
   <p class="checkin-state">{% blocktranslate trimmed with time=state.checkin.checked_in_at|clock:event %}You checked in at {{ time }}.{% endblocktranslate %}</p>
   <button class="btn btn-primary" type="submit">{% translate "Check out" %}</button>
   <p class="checkin-note" data-status role="status"></p>
-  <p class="checkin-note">{% translate "Check out when you leave. Your phone's position is compared with the venue once, then dropped." %}</p>
+  {% if consented %}<p class="checkin-note">{% translate "Check out when you leave. Your phone's position is compared with the venue, then dropped." %}</p>
+  <p class="checkin-note" data-watching hidden>{% blocktranslate trimmed with minutes=every %}While this page is open and on screen, the position is checked every {{ minutes }} minutes and dropped each time.{% endblocktranslate %} <span data-last hidden>{% translate "Last checked:" %} <bdi data-when></bdi></span></p>
+  {% else %}<p class="checkin-note">{% translate "You are checked in without location, so the team will review your hours. Check out when you leave." %}</p>{% endif %}
 </form>
 {% elif state.kind == "lapsed" %}<div class="checkin">
-  <p class="checkin-state">{% translate "You did not check out in time, so no hours were recorded." %}</p>
-  <a class="btn btn-primary" href="{% url 'hours:new' %}?day={{ event.pk }}">{% translate "Log your hours by hand" %}</a>
+  {% if offer %}<p class="checkin-state">{% blocktranslate trimmed with time=offer.reading|clock:event %}You did not check out. Your last position reading inside the venue was at {{ time }}.{% endblocktranslate %}</p>
+  <p class="checkin-note">{% translate "If you stayed until then, your hours are verified at once. If you stayed longer, change the end time and the team decides." %}</p>
+  <a class="btn btn-primary" href="{% url 'hours:new' %}?day={{ event.pk }}">{% translate "Log my hours until then" %}</a>
+  {% else %}<p class="checkin-state">{% translate "You did not check out in time, so no hours were recorded." %}</p>
+  <a class="btn btn-primary" href="{% url 'hours:new' %}?day={{ event.pk }}">{% translate "Log your hours by hand" %}</a>{% endif %}
 </div>
 {% elif state.kind == "done" %}<div class="checkin">
   {% with mine=state.checkin %}

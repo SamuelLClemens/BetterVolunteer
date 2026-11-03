@@ -1,6 +1,7 @@
-"""Volunteer check-in pages: check in and out of a day (POST only), and the page behind the venue's rotating code."""
+"""Volunteer check-in pages: check in and out of a day (POST only), the screen that asks before the first location use, the open page's position readings (POST only), and the page behind the venue's rotating code."""
 
 from django.contrib import messages
+from django.http import HttpResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils.http import urlencode
@@ -12,7 +13,7 @@ from apps.events import services as days
 from apps.hours.services import format_duration
 from apps.orgs.services import RuleError
 
-from . import rotating, services
+from . import consent, rotating, services, watch
 from .forms import PositionForm
 
 
@@ -42,7 +43,11 @@ def check_in(request, pk):
         return redirect("events:list")
     if not request.user.is_authenticated:
         return _sign_in_first(event)
-    reading = PositionForm(request.POST).reading()
+    if (
+        request.POST.get("agree") == "1"
+    ):  # the consent screen's button: the person agreed to the wording shown
+        consent.give(request.user)
+    reading = consent.usable(request.user, PositionForm(request.POST).reading())
     try:
         services.check_in(request.user, event, reading, request.POST.get("token", ""))
     except RuleError as error:
@@ -61,7 +66,7 @@ def check_out(request, pk):
         return redirect("events:list")
     if not request.user.is_authenticated:
         return _sign_in_first(event)
-    reading = PositionForm(request.POST).reading()
+    reading = consent.usable(request.user, PositionForm(request.POST).reading())
     try:
         mine = services.check_out(request.user, event, reading, request.POST.get("token", ""))
     except RuleError as error:
@@ -70,6 +75,38 @@ def check_out(request, pk):
         level, text = _settled(mine)
         messages.add_message(request, level, text)
     return redirect(event)
+
+
+@require_safe
+@never_cache
+def consent_screen(request, pk):
+    """The screen before the first location use: what is read, what is kept, and two ways on (check in with location, or without it). A person who already agreed, or cannot check in now, goes back to the day."""
+    event = days.find(request.user, pk)
+    if event is None:
+        return redirect("events:list")
+    if not request.user.is_authenticated:
+        return _sign_in_first(event)
+    if consent.has(request.user) or services.state_for(request.user, event).kind != "ready":
+        return redirect(event)
+    return render(
+        request, "checkin/consent.html", {"event": event, "token": request.GET.get("token", "")}
+    )
+
+
+@require_POST
+@never_cache
+def position_reading(request, pk):
+    """One position reading from the open day's page: compared with the venue and dropped, nothing returned. Without consent no position is accepted."""
+    if not request.user.is_authenticated:
+        return HttpResponse(status=401)
+    event = days.find(request.user, pk)
+    if event is None or not consent.has(request.user):
+        return HttpResponse(status=403)
+    try:
+        watch.record(request.user, event, PositionForm(request.POST).reading())
+    except RuleError:
+        return HttpResponse(status=409)
+    return HttpResponse(status=204)
 
 
 @require_safe

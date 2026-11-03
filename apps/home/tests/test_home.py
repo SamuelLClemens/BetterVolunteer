@@ -7,6 +7,7 @@ import pytest
 from django.urls import reverse
 from django.utils import timezone
 
+from apps.checkin import consent
 from apps.home import services
 from apps.home.tests.conftest import give_hours, later_day, make_day, running_day
 from apps.orgs.models import TeamInvite
@@ -134,6 +135,9 @@ def test_the_compact_form_posts_what_the_log_page_accepts(client, busy, org):
 
 
 def test_now_has_a_one_tap_check_in_for_a_day_that_is_running(client, busy):
+    consent.give(
+        busy
+    )  # location checks agreed to (H4); before that the same card leads to the consent screen
     html = page(client, busy)
     now = re.search(
         r'<section class="card home-card" aria-labelledby="now-title">(.*?)</section>', html, re.S
@@ -219,5 +223,7 @@ def test_the_page_stays_within_a_bounded_number_of_queries(
         make_day(org, title=f"Open {n}")
     TeamInvite.objects.create(org=org, email=busy.email, role="staff", invited_by=owner)
     client.force_login(busy)
-    with django_assert_max_num_queries(15):
+    with django_assert_max_num_queries(
+        16
+    ):  # one more since H4: has this person agreed to location checks
         assert client.get("/en/home/").status_code == 200

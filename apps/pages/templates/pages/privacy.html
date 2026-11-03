@@ -1,0 +1,46 @@
+{# Privacy: what Better Volunteer does with your phone's location when you check in (H4). Other parts of the notice are added as they are reviewed. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Privacy" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "What Better Volunteer does with your phone's location when you check in." %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'pages/privacy.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Privacy" %}</p>
+  <h1 id="page-title">{% translate "Your privacy" %}</h1>
+  <p class="lead">{% translate "This page says what we do with your phone's location. The other parts of our privacy notice are still being reviewed and will be added here." %}</p>
+</section>
+<article class="privacy" aria-labelledby="location-title">
+  <h2 id="location-title">{% translate "Your location when you check in" %}</h2>
+  <h3>{% translate "When your position is read" %}</h3>
+  <ul>
+    <li>{% translate "When you tap Check in and when you tap Check out." %}</li>
+    <li>{% translate "While you are checked in and the volunteer day's page is open and on screen, every 10 minutes." %}</li>
+    <li>{% translate "Never when the page is closed or hidden, never in the background, and never without your agreement. There is no app." %}</li>
+  </ul>
+  <h3>{% translate "What we do with it" %}</h3>
+  <ul>
+    <li>{% translate "Each position is compared with the venue's pin and then dropped. The latitude and longitude are not saved on our servers and not in your browser." %}</li>
+    <li>{% translate "We keep, for each check-in: whether you were inside or outside the venue radius, how far from the pin in metres, how accurate your phone said the position was, how many readings were inside, outside or unusable, and the time of the last reading inside." %}</li>
+  </ul>
+  <h3>{% translate "What it is used for" %}</h3>
+  <ul>
+    <li>{% translate "To verify your hours without waiting for a person when you were at the venue when you checked in and out." %}</li>
+    <li>{% translate "If you forget to check out, the last reading inside the venue is offered as the end of your hours. If you end your hours within 10 minutes of it they are verified by that rule; otherwise the nonprofit's team decides." %}</li>
+    <li>{% translate "A reading outside the venue radius, or one that is too vague, sends your hours to the nonprofit's team to verify." %}</li>
+  </ul>
+  <h3>{% translate "Who sees it" %}</h3>
+  <ul>
+    <li>{% translate "You see these results in your hours and in the data you download from your settings." %}</li>
+    <li>{% translate "The team of the nonprofit whose day it was sees them when it reviews your hours, never a position." %}</li>
+  </ul>
+  <h3>{% translate "Your choice" %}</h3>
+  <ul>
+    <li>{% translate "Before your first location check we show a screen and ask for your agreement. We keep the date and the version of the wording you agreed to." %}</li>
+    <li>{% translate "You can say no. You can still check in, and your hours then wait for the nonprofit's team to verify them." %}</li>
+    <li>{% translate "You can switch location off for this site in your browser at any time." %}</li>
+  </ul>
+  <h3>{% translate "How long we keep it" %}</h3>
+  <p>{% translate "Until you delete your account, as with the rest of your hours record. Deleting your account deletes it." %}</p>
+</article>
+{% endblock %}

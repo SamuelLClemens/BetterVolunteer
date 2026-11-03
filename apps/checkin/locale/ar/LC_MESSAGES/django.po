@@ -202,19 +202,11 @@ msgid "Check in without location"
 msgstr ""
 
 #: apps/checkin/templates/checkin/_panel.html
-msgid "Your phone's position is compared with the venue once, now. It is not saved, and nothing follows you after you check in."
-msgstr ""
-
-#: apps/checkin/templates/checkin/_panel.html
 msgid "We could not find your position. Tap again to check out without it; the team will review your hours."
 msgstr ""
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "Check out without location"
-msgstr ""
-
-#: apps/checkin/templates/checkin/_panel.html
-msgid "Check out when you leave. Your phone's position is compared with the venue once, then dropped."
 msgstr ""
 
 #: apps/checkin/templates/checkin/_panel.html
@@ -315,4 +307,128 @@ msgstr ""
 
 #: apps/checkin/views.py
 msgid "You are checked in. Check out when you leave."
+msgstr ""
+
+#: apps/checkin/models.py
+msgid "Last reading inside the venue"
+msgstr ""
+
+#: apps/checkin/models.py
+msgid "A position reading during the stay was outside the venue radius"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Position readings"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "%(inside)s inside, %(outside)s outside, %(none)s unusable"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "last inside at %(time)s"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Check-in compares your phone's position with the venue. We ask for your OK first, once."
+msgstr ""
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Without location the team reviews your hours."
+msgstr ""
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Your phone's position is compared with the venue once, now, then dropped. Nothing follows you after you close this page."
+msgstr ""
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Check out when you leave. Your phone's position is compared with the venue, then dropped."
+msgstr ""
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Last checked:"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "You are checked in without location, so the team will review your hours. Check out when you leave."
+msgstr ""
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "If you stayed until then, your hours are verified at once. If you stayed longer, change the end time and the team decides."
+msgstr ""
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Log my hours until then"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "While this page is open and on screen, the position is checked every %(minutes)s minutes and dropped each time."
+msgstr ""
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "You did not check out. Your last position reading inside the venue was at %(time)s."
+msgstr ""
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Before your first check-in"
+msgstr ""
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Check in with your location?"
+msgstr ""
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Your phone can prove you are at the venue, so your hours are verified without waiting for a person. We ask once."
+msgstr ""
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "What happens to your location"
+msgstr ""
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Your phone's position is read when you check in, when you check out and, while the day's page is open and on screen, every 10 minutes in between."
+msgstr ""
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Each position is compared with the venue and dropped. We never save it, and nothing is kept in your browser."
+msgstr ""
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "We keep only whether you were inside or outside, how far from the venue pin, how accurate your phone said it was, how many readings were inside, outside or unusable, and when the last one inside was."
+msgstr ""
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "You and the nonprofit's team see those results, never a position. They are kept until you delete your account."
+msgstr ""
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "If you forget to check out, the last reading inside the venue can end your hours."
+msgstr ""
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Nothing runs once you close or hide the page. There is no app and no background tracking."
+msgstr ""
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "If you say no you can still check in. Your hours then wait for the nonprofit's team to verify them."
+msgstr ""
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Read more on the privacy page"
+msgstr ""
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Allow location and check in"
+msgstr ""
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Back to the volunteer day"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Ended"
+msgstr ""
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "never checked out; the person ended these hours there"
 msgstr ""

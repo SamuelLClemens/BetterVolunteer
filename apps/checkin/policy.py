@@ -1,0 +1,30 @@
+"""The founder's draft numbers for location evidence, read once from data/checkin.json (DRAFT: founder to confirm)."""
+
+import json
+from dataclasses import dataclass
+from datetime import timedelta
+from functools import cache
+from pathlib import Path
+
+SOURCE = Path(__file__).resolve().parent.parent.parent / "data" / "checkin.json"
+
+
+@dataclass(frozen=True)
+class Policy:
+    every: timedelta  # how often the open day's page reads the position
+    recover: timedelta  # how long after the last reading inside a missed check-out may end and still verify by rule
+    outside_allowed: int  # readings outside the radius during a stay that still verify by rule
+
+    @property
+    def every_minutes(self):
+        return int(self.every.total_seconds() // 60)
+
+
+@cache
+def policy():
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    return Policy(
+        every=timedelta(minutes=data["reading_every_minutes"]),
+        recover=timedelta(minutes=data["recover_within_minutes"]),
+        outside_allowed=data["outside_readings_allowed"],
+    )

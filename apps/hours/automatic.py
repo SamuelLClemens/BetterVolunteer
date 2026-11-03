@@ -22,11 +22,25 @@ def record(user, org, event, worked_on, minutes, source, rule="", flags=(), wind
         entry.starts_at, entry.ends_at, entry.tz = window
         fields += ["starts_at", "ends_at", "tz"]
     if rule:
-        entry.status, entry.auto_rule, entry.decided_at = "verified", rule, timezone.now()
-        fields += ["status", "auto_rule", "decided_at"]
-        HourAudit.objects.create(entry=entry, actor=None, action="verified", note=RULE_NAMES[rule])
+        fields += _verified(entry, rule)
     elif flags:
         note = "; ".join(str(flag) for flag in flags)[:300]
         HourAudit.objects.create(entry=entry, actor=None, action="flagged", note=note)
     entry.save(update_fields=fields)
+    return entry
+
+
+def _verified(entry, rule):
+    """Mark the entry verified by a named rule and write the trail line; the fields to save."""
+    entry.status, entry.auto_rule, entry.decided_at = "verified", rule, timezone.now()
+    HourAudit.objects.create(entry=entry, actor=None, action="verified", note=RULE_NAMES[rule])
+    return ["status", "auto_rule", "decided_at"]
+
+
+@transaction.atomic
+def verify(entry, rule):
+    """Verify a waiting, hand-logged entry by a named rule (H4: it sits inside a clean check-in). The same limits applied when it was logged; nobody decides it."""
+    if entry.status != "pending":
+        raise ValueError("only a waiting entry can be verified by a rule")
+    entry.save(update_fields=_verified(entry, rule))
     return entry

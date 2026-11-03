@@ -2,15 +2,17 @@
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
+from apps.checkin import recover
 from apps.events.models import Event
 from apps.orgs.services import RuleError
 
-from . import find, selfreport, services
+from . import automatic, find, selfreport, services
 from .forms import LogForm
 from .models import HourEntry
 
@@ -66,26 +68,39 @@ def new(request):
             signups__user=request.user,
         )
     chosen = None if event else chosen_org(request)
-    form = LogForm(request.POST or None, event=event, org=chosen)
+    recovery = (
+        recover.offer(request.user, event) if event else None
+    )  # a missed check-out's last reading (H4)
+    initial = {"start": recovery.start, "end": recovery.end} if recovery else None
+    form = LogForm(request.POST or None, event=event, org=chosen, initial=initial)
     if request.method == "POST" and form.is_valid():
         try:
-            services.log(
-                request.user,
-                form.organization(),
-                form.cleaned_data["worked_on"],
-                form.cleaned_data["minutes"],
-                form.cleaned_data["description"],
-                event,
-                window=form.cleaned_data["window"],
-            )
+            with transaction.atomic():
+                entry = services.log(
+                    request.user,
+                    form.organization(),
+                    form.cleaned_data["worked_on"],
+                    form.cleaned_data["minutes"],
+                    form.cleaned_data["description"],
+                    event,
+                    window=form.cleaned_data["window"],
+                )
+                rule = recover.settle(
+                    entry
+                )  # inside a clean check-in's evidence: verified by a named rule
         except RuleError as error:
             form.add_error(None, str(error))
         else:
-            messages.success(
-                request, _("Your hours are logged. They count once the organization verifies them.")
-            )
+            if rule:
+                text = _("Your hours are logged and verified: %(rule)s.")
+                messages.success(request, text % {"rule": automatic.RULE_NAMES[rule]})
+            else:
+                messages.success(
+                    request,
+                    _("Your hours are logged. They count once the organization verifies them."),
+                )
             return redirect("hours:mine")
-    context = {"form": form, "event": event, "chosen": chosen}
+    context = {"form": form, "event": event, "chosen": chosen, "recovery": recovery}
     if event is None and chosen is None:
         context.update(find.look(request.user, request.GET.get("q", "")))
     return render(request, "hours/new.html", context)

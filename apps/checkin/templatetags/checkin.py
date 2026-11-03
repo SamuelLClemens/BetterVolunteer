@@ -5,7 +5,8 @@ from django.utils import timezone
 from django.utils.formats import date_format
 from django.utils.html import format_html
 
-from apps.checkin import services
+from apps.checkin import consent, readings, recover, services
+from apps.checkin.policy import policy
 
 register = template.Library()
 
@@ -26,11 +27,18 @@ def checkin_state(context, event):
 @register.inclusion_tag("checkin/_panel.html", takes_context=True)
 def checkin_panel(context, event, token=""):
     """Check in, check out, or what came of it, for the signed-in person on this day."""
+    state, user = checkin_state(context, event), _user(context)
+    now = timezone.now()
     return {
         "event": event,
-        "state": checkin_state(context, event),
+        "state": state,
         "token": token,
         "csrf_token": context.get("csrf_token"),
+        "consented": bool(user)
+        and consent.has(user),  # no position is read or sent before the person agreed
+        "every": policy().every_minutes,
+        "due": readings.due_in(state.checkin, now) if state and state.kind == "here" else 0,
+        "offer": recover.offer(user, event, now) if state and state.kind == "lapsed" else None,
     }
 
 

@@ -860,3 +860,19 @@ msgstr ""
 #: apps/hours/templates/hours/detail.html
 msgid "This was a request to correct your hours of %(date)s. Those hours stand as they were."
 msgstr ""
+
+#: apps/hours/models.py
+msgid "Inside the venue radius for the whole time, from a clean check-in (position readings)"
+msgstr ""
+
+#: apps/hours/models.py
+msgid "Check-out missed; ended at the last position reading inside the venue radius"
+msgstr ""
+
+#: apps/hours/templates/hours/new.html
+msgid "You did not check out. Your last position reading inside the venue was at %(time)s, so the times below end there. Hours that end within a few minutes of it are verified at once; change the end and the team decides."
+msgstr ""
+
+#: apps/hours/views.py
+msgid "Your hours are logged and verified: %(rule)s."
+msgstr ""

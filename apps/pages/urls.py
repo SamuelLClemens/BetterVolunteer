@@ -21,6 +21,11 @@ urlpatterns = [
         TemplateView.as_view(template_name="pages/businesses.html"),
         name="businesses",
     ),
+    path(
+        "privacy/",
+        TemplateView.as_view(template_name="pages/privacy.html"),
+        name="privacy",
+    ),
     path("levels/", levels.ladder, name="levels"),  # the ladder is built in apps/levels (slice C9)
     path("plans/", sponsors.plans, name="plans"),  # the plans are built in apps/sponsors (slice D1)
 ]

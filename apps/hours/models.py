@@ -34,6 +34,14 @@ SOURCES = [
 AUTO_RULES = [  # the rule that verified an entry without a person: named on the entry and in its trail
     ("geofence", _("Inside the venue radius at check-in and at check-out")),
     ("qr_geofence", _("Scanned the venue's code, and inside the radius at check-in and check-out")),
+    (
+        "checkin_window",
+        _("Inside the venue radius for the whole time, from a clean check-in (position readings)"),
+    ),  # H4
+    (
+        "recovered_checkout",
+        _("Check-out missed; ended at the last position reading inside the venue radius"),
+    ),  # H4
 ]
 ACTIONS = [
     ("submitted", _("Submitted")),

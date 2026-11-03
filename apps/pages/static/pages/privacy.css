@@ -1,0 +1,27 @@
+/* Privacy page: one readable column of short headed lists (logical properties only). */
+.privacy {
+  max-inline-size: 40rem;
+  margin-inline: auto;
+  padding: var(--s-5) var(--s-4) var(--s-7);
+}
+
+.privacy h2 {
+  margin-block: 0 var(--s-4);
+  font-size: var(--fs-3);
+}
+
+.privacy h3 {
+  margin-block: var(--s-5) var(--s-2);
+  font-size: var(--fs-1);
+}
+
+.privacy ul {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding-inline-start: var(--s-5);
+}
+
+.privacy p {
+  margin: 0;
+}
