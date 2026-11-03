@@ -57,10 +57,13 @@ def evidence(checkin, now):
 
 
 def _candidates(entry):
+    """The person's check-ins this entry can be about: the day it names, else the days of that nonprofit that were on during the whole entry."""
     rows = CheckIn.objects.filter(
         user_id=entry.user_id, event__org_id=entry.org_id, checked_in_at__lt=entry.ends_at
     ).select_related("event")
-    return rows.filter(event_id=entry.event_id) if entry.event_id else rows
+    if entry.event_id:
+        return rows.filter(event_id=entry.event_id)
+    return rows.filter(event__starts_at__lte=entry.starts_at, event__ends_at__gte=entry.ends_at)
 
 
 def _close(checkin, entry):

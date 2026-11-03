@@ -89,7 +89,7 @@ Open only the files a task needs.
 - `apps/checkin/organizer.py` (41) The organization's check-in code screen: a rotating QR code for the entrance of a day that is open for check-in.
 - `apps/checkin/policy.py` (30) The founder's draft numbers for location evidence, read once from data/checkin.json (DRAFT: founder to confirm).
 - `apps/checkin/readings.py` (45) Position readings during a stay (H4): each reading is compared with the venue and dropped; a check-in keeps how many were inside, outside or unusable and the time of the last one inside.
-- `apps/checkin/recover.py` (138) Hours a clean check-in vouches for (H4): a hand-logged entry that sits inside the time the person's own position readings put them at the venue verifies by a named rule, and a missed check-out is offered the last reading inside as its end; anything else waits for the team.
+- `apps/checkin/recover.py` (141) Hours a clean check-in vouches for (H4): a hand-logged entry that sits inside the time the person's own position readings put them at the venue verifies by a named rule, and a missed check-out is offered the last reading inside as its end; anything else waits for the team.
 - `apps/checkin/risk.py` (56) Risk flags for check-ins: each rule compares one check-in with the person's earlier ones (venues and times, never a stored position).
 - `apps/checkin/rotating.py` (29) The venue's rotating check-in code: a short-lived signed token for one volunteer day, drawn as a QR code (signed with the site's secret key; nothing is stored).
 - `apps/checkin/services.py` (276) Check-in rules: who may check in and out and when, the position check at each end (the position is never kept), the risk flags, and what happens to the hours.
