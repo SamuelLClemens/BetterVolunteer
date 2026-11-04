@@ -669,12 +669,13 @@ Open only the files a task needs.
 - `docs/GO-LIVE.md` (226) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
 - `docs/HANDOFF.md` (40) Handoff — 2026-11-04
 - `docs/IMAGES-PROMPT.md` (93) Go-live prompt: private storage for profile photos and banners (slice E1)
+- `docs/LAUNCH.md` (72) Launch readiness: from an invitation-only pilot to a site that businesses will back
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
 - `docs/OPS.md` (81) Operations: Cloud Run, Neon and deploys (slice A2)
-- `docs/PLAN.md` (477) Better Volunteer — plan
+- `docs/PLAN.md` (509) Better Volunteer — plan
 - `docs/RESEARCH.md` (120) Research: identity providers, data sources and trademark searches (2026-10-30)
 - `docs/SITEMAP.md` (123) Site map and navigation
-- `docs/SPRINT.md` (136) Build sprint: the prompt for a build session
+- `docs/SPRINT.md` (137) Build sprint: the prompt for a build session
 - `docs/STORAGE-PROMPT.md` (88) Go-live prompt: private storage for claim documents (slice G1c)
 - `docs/VISION.md` (317) Better Volunteer — vision and product spec (founder's direction of 2026-10-25)
 
