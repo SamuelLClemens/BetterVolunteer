@@ -23,6 +23,13 @@ class Profile(models.Model):
         null=True, blank=True
     )  # when the member last made it public
     created_at = models.DateTimeField(auto_now_add=True)
+    # The member's photo (1:1) and banner (3:1) of E1b: a link to the stored image, cleared (never the profile deleted) when the image row goes.
+    photo = models.ForeignKey(
+        "media.Image", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    banner = models.ForeignKey(
+        "media.Image", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
 
     def __str__(self):
         return self.handle

@@ -453,7 +453,7 @@ free allowance. Each step is taken only when its trigger is measured.
     scheduled job from the go-live session).
 36. Stored images (E1, `apps/media`, `data/media.json` DRAFT; extends item 24; Omer Hanegbi or Omri Siri decide): (a) What is kept: only a
     new JPEG of at most 2048 px made from the picture's pixels; the original upload is never stored and its EXIF (location, camera,
-    time), colour profile and comments are not copied. Members are not yet told this on screen (E1b's page will say it): confirm the
+    time), colour profile and comments are not copied. E1b's crop page now tells the member this on screen (item 38): confirm the
     wording. (b) Removing an image deletes its file at once, and the private bucket's 7-day soft delete (set by the go-live session)
     keeps a recoverable copy for 7 days; deleting an account does the same for every file. Confirm 7 days, and that nobody restores a
     deleted image except to answer a legal request. The nightly database backup holds no images. (c) The row stays after a removal
@@ -475,3 +475,14 @@ free allowance. Each step is taken only when its trigger is measured.
     only an image somebody reported; confirm who on staff may. (f) The daily limit is 10 sends per member, counted even for a send
     about something that is not there (DRAFT). (g) Hiding covers the profile page and its images; the member's name and fruit level
     still show on `/people/` to members who both opted in (item 29): confirm that is enough.
+38. Profile photo and banner (E1b, `apps/profiles`; extends items 15, 24, 36 and 37; Omer Hanegbi or Omri Siri decide): (a) The words on the
+    crop page (what we keep and drop; removal; public only on a public profile; anyone can report it): the conservative text is built
+    in `apps/profiles/templates/profiles/picture.html`; confirm it, and whether a tick box or a notice at the point of upload is
+    needed. (b) A photo is public to anyone with the link while the profile is public (a visitor needs no account), is reachable at
+    `/images/<key>/` and may be a face: confirm that is acceptable, what a photo showing another person or a child needs, and that
+    minors stay out until item 5 is answered (no age is asked; the 18+ self-confirmation of item 15 is all there is). (c) Link preview:
+    the photo is the `og:image` of a public profile, so a messaging app or social network that fetches it may keep a copy we cannot
+    delete; a private profile never names it. Confirm that is acceptable, or whether the logo should always be used. (d) The photo's alt
+    text is the display name (which may be a real name), never an email. (e) The picture is stored at most 640 px (photo) or 1500 px
+    (banner) wide, cut on our server from the member's own rectangle; nothing is analysed (no face detection, no filter). (f) Before
+    the private bucket is switched on in production, the owner decides item 37's appeal question: nothing is built for it.

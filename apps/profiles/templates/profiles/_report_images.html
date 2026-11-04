@@ -1,0 +1,8 @@
+{# Next to "Report this profile" (E1b): a signed-in member who is not the owner can report the photo or the banner they are looking at; each is a plain link to E3a's report form for that image. Nothing is drawn where images are off or a picture is not shown. #}
+{% load i18n %}{% if user.is_authenticated and pictures_on %}{% if pictures.photo or pictures.banner %}<section class="section profile-section safety-report" aria-labelledby="report-pictures-title">
+  <h2 id="report-pictures-title" class="visually-hidden">{% translate "Report a picture" %}</h2>
+  <ul class="report-links">
+    {% if pictures.photo %}<li><a href="{% url 'safety:report_image' key=pictures.photo.key %}">{% translate "Report this photo" %}</a></li>{% endif %}
+    {% if pictures.banner %}<li><a href="{% url 'safety:report_image' key=pictures.banner.key %}">{% translate "Report this banner" %}</a></li>{% endif %}
+  </ul>
+</section>{% endif %}{% endif %}

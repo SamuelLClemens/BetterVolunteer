@@ -1,7 +1,16 @@
-"""App registration for profiles: the member's contributions profile, its thermometer and badges, and who may see it (slice C10)."""
+"""App registration for profiles: the member's contributions profile, its thermometer and badges, its photo and banner, and who may see it (slices C10, E1b)."""
 
 from django.apps import AppConfig
 
 
 class ProfilesConfig(AppConfig):
     name = "apps.profiles"
+
+    def ready(self):
+        from apps.media import visibility  # noqa: PLC0415  (models must be loaded first)
+
+        from . import pictures  # noqa: PLC0415
+
+        # A public profile's photo and banner may be fetched by anyone it shows them to (E1b).
+        for kind in pictures.KINDS:
+            visibility.register(kind, pictures.can_fetch)

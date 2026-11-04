@@ -1,0 +1,171 @@
+/* Photo and banner (E1b): the pictures in the profile header, the owner's section on /profile/ and the crop page. Tokens and logical properties only; the boxes have fixed shapes so nothing moves when a picture loads. */
+.profile-banner {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 3 / 1;
+  margin-block-end: var(--s-3);
+  object-fit: cover;
+  background: var(--surface-2);
+  border-radius: var(--radius);
+}
+
+img.profile-photo {
+  max-inline-size: none;
+  block-size: 4rem;
+  object-fit: cover;
+  background: var(--surface-2);
+}
+
+/* The owner's section: one row per picture, a small preview and the actions beside it */
+.profile-pictures {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.picture-row {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: var(--s-4);
+  align-items: start;
+}
+
+.picture-row:has(.picture-thumb-banner) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.picture-thumb {
+  display: block;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  object-fit: cover;
+}
+
+.picture-thumb-photo {
+  inline-size: 5rem;
+  block-size: 5rem;
+  border-radius: 50%;
+}
+
+.picture-thumb-banner {
+  inline-size: 100%;
+  max-inline-size: 24rem;
+  block-size: auto;
+  aspect-ratio: 3 / 1;
+  border-radius: var(--radius-sm);
+}
+
+.picture-empty {
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+}
+
+.picture-empty .icon {
+  inline-size: 50%;
+  block-size: 50%;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+}
+
+.picture-text h3,
+.picture-text p {
+  margin: 0 0 var(--s-2);
+}
+
+.picture-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-block-start: var(--s-3);
+}
+
+/* The crop page */
+.picture-section {
+  display: grid;
+  gap: var(--s-5);
+  max-inline-size: 48rem;
+}
+
+.picture-form {
+  margin-block-end: 0;
+}
+
+.crop {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.crop[hidden] {
+  display: none;
+}
+
+.crop-frame {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 28rem;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.crop-frame:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.crop-ratio-1 {
+  aspect-ratio: 1 / 1;
+}
+
+.crop-ratio-3 {
+  aspect-ratio: 3 / 1;
+  max-inline-size: 100%;
+}
+
+.crop-image {
+  position: absolute;
+  max-inline-size: none;
+  block-size: auto;
+  pointer-events: none;
+}
+
+.crop-zoom input {
+  inline-size: 100%;
+  max-inline-size: 28rem;
+  accent-color: var(--accent);
+}
+
+.has-js .crop-fallback {
+  display: none;
+}
+
+.picture-note:empty {
+  display: none;
+}
+
+.picture-kept ul {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding-inline-start: var(--s-5);
+}
+
+.picture-kept h2 {
+  margin-block-start: 0;
+}
+
+/* Report this photo / Report this banner: plain links beside "Report this profile" */
+.report-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
