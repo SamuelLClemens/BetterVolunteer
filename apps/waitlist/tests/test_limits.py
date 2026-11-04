@@ -1,7 +1,9 @@
 """Rate limit and honeypot tests, through Django's cache API: one browser, one address and a tripped honeypot are slowed down, the slowed answer is the same for a listed and an unlisted address, and the cache never holds an address or an IP in the clear."""
 
 import pytest
+from django.conf import settings
 from django.core.cache import cache
+from django.db import connection
 
 from apps.waitlist import config, throttle
 from apps.waitlist.models import Entry
@@ -9,6 +11,16 @@ from apps.waitlist.models import Entry
 from .conftest import FORM, JOIN, shape, sign_up
 
 REMOVE = "/en/waitlist/remove/"
+
+
+def stored_keys():
+    """Every key the cache holds, read from the backend: the in-memory map or the cache table."""
+    if hasattr(cache, "_cache"):
+        return list(cache._cache)
+    table = connection.ops.quote_name(settings.CACHES["default"]["LOCATION"])
+    with connection.cursor() as cursor:
+        cursor.execute(f"SELECT cache_key FROM {table}")  # noqa: S608  (our own setting, quoted by the backend)
+        return [row[0] for row in cursor.fetchall()]
 
 
 @pytest.mark.django_db
@@ -55,7 +67,9 @@ def test_a_tripped_honeypot_counts_against_its_browser(client):
 
 def test_the_window_ends(monkeypatch):
     moment = [1_000_000.0]
-    monkeypatch.setattr(throttle.time, "time", lambda: moment[0])
+    monkeypatch.setattr(
+        throttle, "_now", lambda: moment[0]
+    )  # not time.time: the cache table dates its rows with that
     assert all(throttle.hit("t", "x", 2, 60) for _ in range(2))
     assert not throttle.hit("t", "x", 2, 60)
     moment[0] += 61
@@ -65,6 +79,6 @@ def test_the_window_ends(monkeypatch):
 @pytest.mark.django_db
 def test_the_cache_holds_neither_an_address_nor_an_ip_in_the_clear(client):
     client.post(JOIN, {**FORM, "email": "secret.person@example.com"}, REMOTE_ADDR="203.0.113.77")
-    keys = " ".join(cache._cache) if hasattr(cache, "_cache") else ""
+    keys = " ".join(stored_keys())
     assert "waitlist:" in keys
     assert "secret.person" not in keys and "203.0.113.77" not in keys

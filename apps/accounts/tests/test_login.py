@@ -49,7 +49,8 @@ def test_an_outside_address_in_next_is_ignored(client, member, code_sent):
 def test_an_unknown_email_gets_no_code_and_no_hint(client):
     response = request_code(client, "nobody@example.com")
     assert response.status_code == 302  # same answer as for a real account
-    assert "any record of such an account" in mail.outbox[0].body
+    # no code, and no "no such account" message either: the daily email quota is shared
+    assert mail.outbox == []
 
 
 @pytest.mark.django_db

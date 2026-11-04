@@ -126,6 +126,7 @@ def start_server(port):
     quiet = {"cwd": ROOT, "env": env, "stdout": subprocess.DEVNULL}
     subprocess.run([sys.executable, "scripts/i18n.py", "compile"], check=True, **quiet)
     subprocess.run([sys.executable, "manage.py", "migrate", "--noinput"], check=True, **quiet)
+    subprocess.run([sys.executable, "manage.py", "createcachetable"], check=True, **quiet)
     server = subprocess.Popen(
         [sys.executable, "manage.py", "runserver", "--noreload", f"127.0.0.1:{port}"],
         stderr=subprocess.DEVNULL,

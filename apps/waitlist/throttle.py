@@ -1,4 +1,4 @@
-"""Rate limits for the waiting list through Django's cache API: per instance today, shared by every instance once the cache setting points at a shared backend (the L2 security slice's database cache)."""
+"""Rate limits for the waiting list through Django's cache API: shared by every instance, because the cache is the database table `bv_cache` (slice L2)."""
 
 import hashlib
 import time
@@ -7,6 +7,10 @@ from django.conf import settings as django_settings
 from django.core.cache import cache
 
 from . import config
+
+
+def _now():
+    return time.time()
 
 
 def _key(scope, who):
@@ -22,7 +26,7 @@ def hit(scope, who, limit, window, weight=1):
     same window (a bare `incr` would restart the expiry on the database cache). Two requests at the same
     instant can undercount by one; that is fine for a brake on abuse.
     """
-    now = time.time()
+    now = _now()
     key = _key(scope, who)
     count, start = cache.get(key, (0, now))
     if now - start >= window:
