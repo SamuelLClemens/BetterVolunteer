@@ -17,6 +17,7 @@ urlpatterns = [
         "v/", levels.lookup, name="card_check"
     ),  # short links for a card check: no language prefix
     path("v/<str:token>", levels.verify, name="card_verify"),
+    path("", include("apps.media.urls")),  # stored images: /images/<key>/, no language prefix
 ]
 urlpatterns += i18n_patterns(
     path("admin/", admin.site.urls),

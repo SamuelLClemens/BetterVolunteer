@@ -8,7 +8,7 @@ Open only the files a task needs.
 - `README.md` (5) Better Volunteer
 - `conftest.py` (11) Test setup: compile translation catalogues before any test renders a page.
 - `manage.py` (16) Django command-line entry point; local commands use the development settings by default.
-- `pyproject.toml` (53) Python project: dependencies (managed by uv), test runner and linter settings.
+- `pyproject.toml` (54) Python project: dependencies (managed by uv), test runner and linter settings.
 
 ## .claude
 - `.claude/launch.json` (11)
@@ -314,6 +314,27 @@ Open only the files a task needs.
 - `apps/levels/urls.py` (10) URLs for the member card, mounted under each language prefix (paths and names: docs/SITEMAP.md); the ladder is `pages:levels` and the verify short links are in config/urls.py.
 - `apps/levels/views.py` (84) Levels pages: the public ladder, the member's own card (level and Active or not) and the business verify page (a short link without a language prefix).
 
+## apps/media
+- `apps/media/README.md` (13) media: the safe image store for profile photos and banners (E1)
+- `apps/media/__init__.py` (1) media: the safe image store that profile photos and banners will use (slice E1).
+- `apps/media/apps.py` (10) App registration for media: files go with their rows, and the data export lists each image's metadata (slice E1).
+- `apps/media/encode.py` (103) Reads an upload safely and re-encodes it (E1): size limit while reading, type from the bytes, pixel limit before decoding, one frame, no metadata. Touches no storage and no database.
+- `apps/media/export.py` (18) Part of "Download my data" (E1): what we hold about each image the person stored, never the bytes and never the key.
+- `apps/media/limits.py` (20) The founder's draft numbers for stored images, read once from data/media.json (DRAFT: founder to confirm).
+- `apps/media/models.py` (32) One row per image a member stored (E1): who, what for, the random key of its file, its size, when it came and when it was removed.
+- `apps/media/services.py` (104) Rules for stored images (E1): accept an upload, remove an image, open its file and find the image a viewer may fetch. E1b calls these; nothing else touches the store.
+- `apps/media/signals.py` (16) Any way an image row goes (the account is deleted, the row is removed in code) takes its file with it once the change is saved (E1).
+- `apps/media/store.py` (56) The private image storage (E1): the only module that talks to `STORAGES["images"]`. Files sit under random keys; no URL for a file is ever asked for.
+- `apps/media/tests/__init__.py` (0)
+- `apps/media/tests/conftest.py` (56) Shared fixtures for image tests: synthetic people at example.com, the private test storage and a way to run the work a commit triggers.
+- `apps/media/tests/images.py` (72) Test images made on the spot (E1): no real photo and no real person's metadata. Every helper returns the bytes of a file.
+- `apps/media/tests/test_encode.py` (147) E1 acceptance: the encoder reads at most 10 MB, trusts only the bytes, refuses pixel bombs and returns one clean JPEG with no metadata.
+- `apps/media/tests/test_services.py` (173) E1 acceptance: accepting, removing, opening and deleting stored images; the caps; the data export; off where the storage is not set.
+- `apps/media/tests/test_view.py` (158) E1 acceptance: who may fetch an image at /images/<key>/ (owner yes; another member, staff and anonymous no), the headers, no bucket address, off without the storage.
+- `apps/media/urls.py` (10) URL for stored images, mounted outside the language prefixes so one image has one address (path and name: docs/SITEMAP.md).
+- `apps/media/views.py` (32) Serves a stored image through our own domain (E1): the bytes are streamed from private storage, so `img-src` stays 'self' and no address ever points at the bucket.
+- `apps/media/visibility.py` (16) Who may fetch an image (E1): its owner, and nobody else unless a rule is registered for the image's kind. Default deny; E1b registers the photo of a public profile.
+
 ## apps/notify
 - `apps/notify/README.md` (12) notify: notices in the app, email per kind, and the day's email count (E4)
 - `apps/notify/__init__.py` (0)
@@ -593,11 +614,11 @@ Open only the files a task needs.
 ## config
 - `config/__init__.py` (0)
 - `config/settings/__init__.py` (0)
-- `config/settings/base.py` (179) Settings shared by every environment; secrets and host names come from environment variables.
-- `config/settings/dev.py` (28) Local development settings: debug on, SQLite, local hosts, private folder for claim documents, and the local-only crowd hero.
+- `config/settings/base.py` (180) Settings shared by every environment; secrets and host names come from environment variables.
+- `config/settings/dev.py` (34) Local development settings: debug on, SQLite, local hosts, private folder for claim documents and images, and the local-only crowd hero.
 - `config/settings/prod.py` (62) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
-- `config/settings/test.py` (16) Test settings: development settings plus fast password hashing, the test client host and a throw-away folder for claim documents.
-- `config/urls.py` (39) Root URL map: the health check, the web app manifest and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
+- `config/settings/test.py` (20) Test settings: development settings plus fast password hashing, the test client host and throw-away folders for claim documents and images.
+- `config/urls.py` (40) Root URL map: the health check, the web app manifest and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
 
 ## data
@@ -605,6 +626,7 @@ Open only the files a task needs.
 - `data/badges.json` (72) Badges per contribution type, each in tiers (docs/VISION.md section 7). A tier is earned for good: a member never loses a badge. Only badges whose measure is built are awarded today (see MEASURES in apps/profiles/badges.py); the others wait for the slice named in needs and show nothing until then. weeks_in_a_row is the longest run of calendar weeks (Monday to Sunday) that each hold at least one verified hour. Every threshold is the founder's to confirm.
 - `data/checkin.json` (7) Numbers for location evidence (slice H4, apps/checkin). reading_every_minutes: while a person is checked in with the day's page open and on screen, the page reads the position this often (the owner's number, 2026-10-30). recover_within_minutes: a missed check-out may end this long after the last reading inside the venue and still be verified by rule. outside_readings_allowed: readings outside the venue radius during a stay that still leave the hours verified by rule (0: any one sends them to the team). Every number is the founder's to confirm.
 - `data/levels.json` (26) The 20 fruit levels. Everyone who joins is a Better Volunteer with no fruit; verified hours earn the fruits (8 hours is one volunteering day, so level 1, Apple, starts at 8 h). Fruits run in alphabetical order from Apple to Watermelon, and every one has a real fruit emoji. Each level has its number, fruit (an emoji plus its name), colour (a custom property in apps/levels/static/levels/levels.css) and the cumulative verified hours needed. The hours rise unevenly on purpose, from one day to 2080 h, a full-time working year (40 h x 52 weeks); milestones: 40 h a work week, 80 h two weeks, 160 h four weeks, 480 h twelve weeks, 1040 h half a year. The founder set this shape on 2026-10-24 and chose 20 fruits from Apple to Watermelon on 2026-11-02; the exact hours are a proposal to confirm.
+- `data/media.json` (6) Numbers for stored images (slice E1, apps/media). live_per_owner: the most images one member keeps at a time (a profile photo and a banner, with room to swap one). uploads_per_day: the most images one member may send in 24 hours, removed ones included, so nobody can fill the store or keep the server busy. The size (10 MB in), the length of the long side (2048 px) and the pixel limits are fixed in the code. Every number here is the founder's to confirm.
 - `data/notify.json` (7) Numbers for notices (slice E4, apps/notify). notice_emails_per_day: the most notice emails Better Volunteer sends in one UTC day. Resend Free allows resend_free_per_day in all, shared with the Mekong project, and sign-in emails never pass through this cap, so the default of 60 leaves 40 a day for sign-in emails and the Mekong project (the owner gave Better Volunteer priority over Mekong, 2026-11-04; Mekong's own sending can only be capped in that project). Over the number a notice still appears in the app and its email is skipped and logged, never retried. notices_shown: how many of a member's newest notices the page lists (all stay in Download my data). Every number is the founder's to confirm.
 - `data/plans.json` (51) The four sponsorship plans of the owner's 2017 mock-up (docs/MOCKUPS.md). Numbers only: the words are built and translated in apps/sponsors/templates. Prices were left empty in the mock-up, so price is null until the founder sets it as {"amount": 100, "currency": "USD", "period": "month"}; money amounts need currency and legal review first (docs/PLAN.md). The mock-up gives gift cards as a range "1-10K"; the owner confirmed on 2026-10-25 that it counts gift cards (a number of cards), not an amount, so the page shows it as a count with no currency. Every plan lists the business as an official sponsor and shows its logo and links in rotation: those two rows are the same for all plans, so they are fixed in the page template, not here. launch_notice shows the line saying no business has joined yet and nothing can be redeemed: set it to false when the first business has joined and rewards can be redeemed.
 - `data/ratings.json` (20) Values the founder owns for reviews and endorsements (slice C8). min_public_ratings: the public approval share of a nonprofit's coordinators appears only from this many ratings (founder, 2026-10-27: 5; before that the ratings are private to the coordinator and the nonprofit's owners and admins). skills: what a coordinator may endorse a volunteer for; a volunteer accepts an endorsement before anyone else sees it.
@@ -613,12 +635,13 @@ Open only the files a task needs.
 
 ## docs
 - `docs/GO-LIVE.md` (226) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
-- `docs/HANDOFF.md` (40) Handoff — 2026-11-03
+- `docs/HANDOFF.md` (40) Handoff — 2026-11-04
+- `docs/IMAGES-PROMPT.md` (93) Go-live prompt: private storage for profile photos and banners (slice E1)
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
 - `docs/OPS.md` (81) Operations: Cloud Run, Neon and deploys (slice A2)
-- `docs/PLAN.md` (453) Better Volunteer — plan
+- `docs/PLAN.md` (462) Better Volunteer — plan
 - `docs/RESEARCH.md` (120) Research: identity providers, data sources and trademark searches (2026-10-30)
-- `docs/SITEMAP.md` (118) Site map and navigation
+- `docs/SITEMAP.md` (119) Site map and navigation
 - `docs/SPRINT.md` (136) Build sprint: the prompt for a build session
 - `docs/STORAGE-PROMPT.md` (88) Go-live prompt: private storage for claim documents (slice G1c)
 - `docs/VISION.md` (317) Better Volunteer — vision and product spec (founder's direction of 2026-10-25)

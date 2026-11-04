@@ -451,3 +451,12 @@ free allowance. Each step is taken only when its trigger is measured.
     language the member last signed in or saved their choices in (`Recipient.language`; the account has no language setting).
     (e) Not built, and each needs the owner first: web push (a new VAPID key secret and a production setting) and the digest (a
     scheduled job from the go-live session).
+36. Stored images (E1, `apps/media`, `data/media.json` DRAFT; extends item 24; Omer Hanegbi or Omri Siri decide): (a) What is kept: only a
+    new JPEG of at most 2048 px made from the picture's pixels; the original upload is never stored and its EXIF (location, camera,
+    time), colour profile and comments are not copied. Members are not yet told this on screen (E1b's page will say it): confirm the
+    wording. (b) Removing an image deletes its file at once, and the private bucket's 7-day soft delete (set by the go-live session)
+    keeps a recoverable copy for 7 days; deleting an account does the same for every file. Confirm 7 days, and that nobody restores a
+    deleted image except to answer a legal request. The nightly database backup holds no images. (c) The row stays after a removal
+    (kind, size in bytes, created, removed; no picture, no key) until the account is deleted, and "Download my data" lists those rows
+    but not the picture (the member has it). Confirm that is enough. (d) Caps per member: 6 kept and 20 sent in 24 hours (DRAFT).
+    (e) No virus scan: a file is never opened by us beyond re-encoding it and is never served as anything but image/jpeg.

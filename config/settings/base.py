@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     "apps.sponsors",
     "apps.social",
     "apps.notify",
+    "apps.media",
 ]
 
 MIDDLEWARE = [
