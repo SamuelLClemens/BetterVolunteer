@@ -52,7 +52,7 @@ Businesses fund the rewards, so the site must look complete and honest to a busi
 2. Give the domain a mailbox that someone reads (the .org has no MX record today) and choose the contact address.
 3. Add the DMARC record (the exact record is in the `bv-security` pull request).
 4. Decide whether Better Volunteer gets its own Resend account (D4) before invitations go out in batches.
-5. Send the legal pack to Omer Hanegbi or Omri Siri: privacy notice, terms of use, the 18+ rule, waiting-list consent and retention, accessibility statement, entity type (item 13), trademark (item 1), the hero photo licence (item 9); the new items 38 to 41 in `docs/PLAN.md`.
+5. Send the legal pack to Omer Hanegbi or Omri Siri: privacy notice, terms of use, the 18+ rule, waiting-list consent and retention, accessibility statement, entity type (item 13), trademark (item 1), the hero photo licence (item 9); the new items 39 to 42 in `docs/PLAN.md`.
 6. Supply the About page content: names, roles, photographs with consent, entity name.
 7. Name a native reviewer per language: Hebrew first, then Russian and Arabic, then Spanish and Chinese.
 8. Choose the first 20 nonprofits per city to approach, and the first 10 businesses.

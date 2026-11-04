@@ -1,0 +1,16 @@
+{# Remove an address from the waiting list: type it, and it is deleted at once if it is there. The answer never says whether it was. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Remove your address" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'waitlist/waitlist.css' %}">{% endblock %}
+{% block main_class %}auth waitlist{% endblock %}
+{% block content %}
+<h1>{% translate "Remove your address" %}</h1>
+<p class="auth-intro">{% translate "Type the address you gave. If it is on the waiting list, it is deleted at once. We show the same answer whether it was or not." %}</p>
+<form class="form" method="post" action="{% url 'waitlist:remove' %}">
+  {% csrf_token %}
+  {% include "accounts/_fields.html" %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Remove my address" %}</button></div>
+</form>
+{% endblock %}

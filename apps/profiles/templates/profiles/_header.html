@@ -1,7 +1,9 @@
-{# Profile header: round avatar with initials, the name (or "A Better Volunteer" when none is set), the fruit badge, the level's name, and the wide thermometer to the next fruit. #}
-{% load i18n profiles %}<header class="section profile-head"><div class="profile-card level-{{ view.standing.level.number }}">
+{# Profile header: banner, round avatar with initials, the name (or "A Better Volunteer" when none is set), the fruit badge, the level's name, and the wide thermometer to the next fruit. #}
+{% load i18n profiles %}<header class="section profile-head">
+  {% if pictures.banner %}<img class="profile-banner" src="{% url 'media:image' key=pictures.banner.key %}" width="1500" height="500" alt="" decoding="async" fetchpriority="high">{% endif %}
+  <div class="profile-card level-{{ view.standing.level.number }}">
   <div class="profile-id">
-    <span class="profile-avatar" aria-hidden="true">{% if view.initials %}{{ view.initials }}{% else %}{% include "core/_icon.html" with name="user" %}{% endif %}</span>
+    {% if pictures.photo %}<img class="profile-avatar profile-photo" src="{% url 'media:image' key=pictures.photo.key %}" width="640" height="640" alt="{% if view.name %}{{ view.name }}{% else %}{% translate 'Profile photo' %}{% endif %}" decoding="async">{% else %}<span class="profile-avatar" aria-hidden="true">{% if view.initials %}{{ view.initials }}{% else %}{% include "core/_icon.html" with name="user" %}{% endif %}</span>{% endif %}
     <div>
       <h1 id="page-title">{% if view.name %}{{ view.name }}{% elif owner_view %}{% translate "Your profile" %}{% else %}{% translate "A Better Volunteer" %}{% endif %}</h1>
       {% if view.standing.level.number %}{% include "levels/_badge.html" with level=view.standing.level locked=False %}{% endif %}

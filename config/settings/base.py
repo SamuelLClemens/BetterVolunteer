@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     "apps.notify",
     "apps.media",
     "apps.safety",
+    "apps.waitlist",
 ]
 
 MIDDLEWARE = [
@@ -47,6 +48,7 @@ MIDDLEWARE = [
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.middleware.csp.ContentSecurityPolicyMiddleware",
     "apps.core.middleware.PermissionsPolicyMiddleware",
+    "apps.media.middleware.BodyLimitMiddleware",  # E1b: no body over 11 MB is read
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",

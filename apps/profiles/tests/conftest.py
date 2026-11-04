@@ -15,6 +15,7 @@ from apps.levels.tests.conftest import (  # noqa: F401  (fixtures and helper sha
     stranger,
     volunteer,
 )
+from apps.media.tests.conftest import settle  # noqa: F401  (runs what a commit triggers: a removed image's file is deleted then)
 from apps.orgs.tests.conftest import make_user
 from apps.profiles import services
 

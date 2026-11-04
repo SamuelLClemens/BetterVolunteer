@@ -35,6 +35,7 @@
 <section id="join" class="band" aria-labelledby="join-title">
   <h2 id="join-title">{% translate "Join the pilot" %}</h2>
   <p>{% translate "Better Volunteer is opening in Israel and the United States. During the pilot, businesses join by invitation." %}</p>
+  {% url 'waitlist:join' as waitlist_url %}{% if waitlist_url %}<div class="actions"><a class="btn btn-outline" href="{{ waitlist_url }}?as=business">{% translate "Join the waiting list" %}</a></div>{% endif %}
 </section>
 
 <nav class="section cross" aria-label="{% translate 'Other ways to take part' %}">

@@ -83,14 +83,16 @@ def _decode(data, fmt):
     return Image.frombytes("RGB", picture.size, picture.tobytes())
 
 
-def reencode(data):
-    """A fresh JPEG (at most MAX_SIDE on the long side) made from an upload's bytes, or `ImageError`."""
+def reencode(data, crop=None):
+    """A fresh JPEG (at most MAX_SIDE on the long side) made from an upload's bytes, or `ImageError`. A `crop.Crop` (E1b) cuts the decoded pixels to a ratio inside the same lock, so the pixel and memory limits above hold for it too."""
     fmt = sniff(data[:12])
     if fmt is None:
         raise ImageError(_("Use a JPEG, PNG or WebP photo."))
     try:
         with _one_at_a_time:
             clean = _decode(data, fmt)
+            if crop is not None:
+                clean = crop.apply(clean)
         out = io.BytesIO()
         clean.save(out, "JPEG", quality=QUALITY, optimize=True, progressive=True)
     except ImageError:
