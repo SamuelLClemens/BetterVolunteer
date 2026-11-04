@@ -1,0 +1,56 @@
+{# The crop page for the photo or the banner (E1b): choose a file, pick the area (with JavaScript; the server checks it and cuts the picture itself) or let the server use the middle (without), and what we keep and drop, in plain words. The only page whose policy allows blob: images, for the preview of a file just chosen. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% if kind == "photo" %}{% translate "Your profile photo" %}{% else %}{% translate "Your profile banner" %}{% endif %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'profiles/pictures.css' %}">{% endblock %}
+{% block main_class %}picture-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "My profile" %}</p>
+  <h1 id="page-title">{% if kind == "photo" %}{% if current %}{% translate "Replace your profile photo" %}{% else %}{% translate "Add a profile photo" %}{% endif %}{% else %}{% if current %}{% translate "Replace your profile banner" %}{% else %}{% translate "Add a profile banner" %}{% endif %}{% endif %}</h1>
+  <p class="lead">{% if kind == "photo" %}{% translate "Your photo is a square. Choose a picture, then the part of it to show." %}{% else %}{% translate "Your banner is a wide strip, three times as wide as it is tall. Choose a picture, then the part of it to show." %}{% endif %}</p>
+</section>
+<section class="section picture-section" aria-label="{% translate 'Choose a picture' %}">
+  {% blocktranslate trimmed with mb=max_mb asvar too_big %}This file is larger than {{ mb }} MB. Choose a smaller picture.{% endblocktranslate %}
+  {% translate "We cannot show a preview of this file. If you save it, the middle of the picture is used." as no_preview %}
+  <form class="form picture-form" method="post" enctype="multipart/form-data" action="{{ request.path }}" data-crop data-ratio-w="{{ spec.ratio_w }}" data-ratio-h="{{ spec.ratio_h }}" data-max-bytes="{{ max_bytes }}" data-too-big="{{ too_big }}" data-no-preview="{{ no_preview }}">
+    {% csrf_token %}
+    {% if problem %}<ul class="errorlist" role="alert"><li>{{ problem }}</li></ul>{% endif %}
+    <div class="field">
+      <label for="picture-file">{% translate "Choose a picture" %}</label>
+      <input id="picture-file" name="picture" type="file" accept="image/jpeg,image/png,image/webp" required{% if problem %} aria-invalid="true"{% endif %}>
+      <p class="help">{% blocktranslate trimmed with mb=max_mb %}JPEG, PNG or WebP, up to {{ mb }} MB.{% endblocktranslate %}</p>
+      <p class="help picture-note" role="status" data-crop-note></p>
+    </div>
+    <div class="crop" data-crop-stage hidden>
+      <div class="crop-frame crop-ratio-{{ spec.ratio_w }}" data-crop-frame tabindex="0" role="group" aria-label="{% translate 'Crop area' %}" aria-describedby="crop-help">
+        <img class="crop-image" data-crop-image alt="">
+      </div>
+      <div class="field crop-zoom">
+        <label for="crop-zoom">{% translate "Zoom" %}</label>
+        <input id="crop-zoom" type="range" min="1" max="4" step="0.01" value="1" data-crop-zoom>
+      </div>
+      <p id="crop-help" class="help">{% translate "Drag the picture, or click it and use the arrow keys, to choose the part to show. Use Zoom to show less of it." %}</p>
+    </div>
+    <input type="hidden" name="crop_x" value="" data-crop-field="x">
+    <input type="hidden" name="crop_y" value="" data-crop-field="y">
+    <input type="hidden" name="crop_w" value="" data-crop-field="w">
+    <input type="hidden" name="crop_h" value="" data-crop-field="h">
+    <p class="help crop-fallback">{% translate "The middle of your picture is used. You can choose the part to show if JavaScript is on." %}</p>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">{% translate "Save picture" %}</button>
+      <a class="btn btn-ghost" href="{% url 'profiles:me' %}">{% translate "Cancel" %}</a>
+    </div>
+  </form>
+  <aside class="card picture-kept" aria-labelledby="kept-title">
+    <h2 id="kept-title">{% translate "What we keep" %}</h2>
+    <ul>
+      <li>{% translate "We keep only a new picture rebuilt from the pixels of yours. The location, the camera and the time hidden inside a photo are dropped, and your original is never stored." %}</li>
+      <li>{% translate "If you remove the picture it is deleted. A copy we could recover stays in our private storage for 7 days, and then it is gone." %}</li>
+      <li>{% translate "Your picture is public only if your profile is public. Anyone who can see it can report it to our team." %}</li>
+    </ul>
+  </aside>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'profiles/crop.js' %}" defer></script>{% endblock %}

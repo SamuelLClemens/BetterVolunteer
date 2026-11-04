@@ -32,7 +32,7 @@ def _new_handle():
 
 def profile_for(user):
     """The person's profile, created on first use: private, with a random handle (never their name or email)."""
-    profile = Profile.objects.filter(user=user).first()
+    profile = Profile.objects.select_related("photo", "banner").filter(user=user).first()
     for _attempt in range(5):
         if profile:
             return profile
@@ -40,13 +40,17 @@ def profile_for(user):
             with transaction.atomic():
                 return Profile.objects.create(user=user, handle=_new_handle())
         except IntegrityError:  # a handle clash, or a second request created the profile first
-            profile = Profile.objects.filter(user=user).first()
+            profile = Profile.objects.select_related("photo", "banner").filter(user=user).first()
     raise RuntimeError("Could not create a profile handle")
 
 
 def find(handle):
     """The profile with this handle, or None; whether anyone may see it is `can_view`."""
-    return Profile.objects.select_related("user").filter(handle=handle.lower()).first()
+    return (
+        Profile.objects.select_related("user", "photo", "banner")
+        .filter(handle=handle.lower())
+        .first()
+    )
 
 
 def can_view(viewer, profile):
