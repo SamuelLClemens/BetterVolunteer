@@ -10,7 +10,7 @@
 - Templates: ours in `templates/accounts/`; allauth's pages wear the site shell through `templates/allauth/` (layout and form elements) and `templates/mfa/webauthn/` (passkey pages, worded as "passkeys"). Email text: `templates/account/email/`.
 - Model: `models.py` (`User`, `UserManager`, `Invitation`). No usernames. Admin: `admin.py`. Signals: `signals.py`.
 - Admin sign-in: `/en/admin/login/` has no password form (`config/urls.py`, allauth's `secure_admin_login`). A visitor goes to Log in and comes back; a signed-in member who is not staff gets a 403; staff sign in like everyone (link or code, passkey, authenticator app).
-- Limits and keys: allauth's rate limits and the one-time use of authenticator codes live in the `bv_cache` database table (`CACHES`; run `manage.py createcachetable` after `migrate`), so every instance shares them. `SECRET_KEY_FALLBACKS` reads `DJANGO_SECRET_KEY_FALLBACKS`; rotation steps in `docs/OPS.md`.
+- Limits and keys: allauth's rate limits and the one-time use of authenticator codes live in the `bv_cache` database table (`CACHES`; run `manage.py createcachetable` after `migrate`), so every instance shares them. `SECRET_KEY_FALLBACKS` reads `DJANGO_SECRET_KEY_FALLBACKS`; the deploy does not pass it yet, so no key can be rotated (`docs/OPS.md`, Data safety).
 - Tests: `tests/` (join, login, login code, sign-in link, second factor, code page and cancel, pending entries, settings, services, user, admin login, email quota, rate-limit store, key rotation).
 
 ## Change recipes

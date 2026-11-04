@@ -10,7 +10,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")
 # Retired keys, comma-separated, most recent first. Signatures and authenticator-app secrets made under them still verify and decrypt
-# (apps/accounts/crypto.py), so DJANGO_SECRET_KEY can change without locking anyone out. Empty until a rotation (docs/OPS.md).
+# (apps/accounts/crypto.py), so DJANGO_SECRET_KEY can change without locking anyone out. Empty until a rotation; the deploy does not pass it yet (docs/OPS.md, Data safety).
 SECRET_KEY_FALLBACKS = [
     key.strip()
     for key in os.environ.get("DJANGO_SECRET_KEY_FALLBACKS", "").split(",")

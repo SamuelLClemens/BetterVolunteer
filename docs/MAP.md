@@ -15,7 +15,7 @@ Open only the files a task needs.
 
 ## .github
 - `.github/workflows/backup.yml` (40) Nightly copy of the database to the private backup bucket, proven to restore into a scratch database (docs/OPS.md, Backups). Also runnable by hand.
-- `.github/workflows/deploy.yml` (145) Deploy to Cloud Run after the guards pass on main: build, push, migrate Neon, update the service, smoke test the live URL.
+- `.github/workflows/deploy.yml` (139) Deploy to Cloud Run after the guards pass on main: build, push, migrate Neon, update the service, smoke test the live URL.
 - `.github/workflows/guards.yml` (93) Guards: project checks, lint, tests on SQLite and PostgreSQL, deploy checklist, dependency audit and secret scan.
 
 ## apps
@@ -674,7 +674,7 @@ Open only the files a task needs.
 - `docs/HANDOFF.md` (40) Handoff — 2026-11-04
 - `docs/IMAGES-PROMPT.md` (93) Go-live prompt: private storage for profile photos and banners (slice E1)
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
-- `docs/OPS.md` (101) Operations: Cloud Run, Neon and deploys (slice A2)
+- `docs/OPS.md` (85) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (477) Better Volunteer — plan
 - `docs/RESEARCH.md` (120) Research: identity providers, data sources and trademark searches (2026-10-30)
 - `docs/SITEMAP.md` (123) Site map and navigation
