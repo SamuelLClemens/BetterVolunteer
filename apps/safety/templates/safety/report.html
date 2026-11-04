@@ -1,0 +1,18 @@
+{# The report form page for a profile or an image: a reason and an optional note. It shows nothing about the item (not even its name), so it is the same page for every handle or key; the send always ends on the neutral thanks. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{{ title }} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'safety/safety.css' %}">{% endblock %}
+{% block main_class %}safety-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Safety" %}</p>
+  <h1 id="page-title">{{ title }}</h1>
+  <p class="lead">{% translate "Tell us what is wrong. Our team reads every report we receive. The person you report is never told who reported." %}</p>
+</section>
+<section class="section" aria-label="{{ title }}">
+  {% include "safety/_form.html" with id="report" %}
+  {% if back %}<p class="safety-back"><a href="{{ back }}">{% translate "Cancel and go back" %}</a></p>{% endif %}
+</section>
+{% endblock %}

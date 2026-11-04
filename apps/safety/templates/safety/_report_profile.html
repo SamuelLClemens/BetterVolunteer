@@ -1,0 +1,9 @@
+{# The report control at the foot of another member's public profile: a signed-in member opens a short form (plain POST); a visitor gets a link that asks them to sign in first and then brings them to the same form. #}
+{% load i18n %}<section class="section profile-section safety-report" aria-labelledby="report-title">
+  <h2 id="report-title" class="visually-hidden">{% translate "Report this profile" %}</h2>
+  {% if user.is_authenticated %}<details class="report">
+    <summary>{% translate "Report this profile" %}</summary>
+    {% include "safety/_form.html" with id="profile-report" %}
+  </details>
+  {% else %}<p class="help"><a href="{{ action }}">{% translate "Report this profile" %}</a> <span>{% translate "(you will be asked to log in first)" %}</span></p>{% endif %}
+</section>

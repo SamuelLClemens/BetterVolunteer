@@ -460,3 +460,18 @@ free allowance. Each step is taken only when its trigger is measured.
     (kind, size in bytes, created, removed; no picture, no key) until the account is deleted, and "Download my data" lists those rows
     but not the picture (the member has it). Confirm that is enough. (d) Caps per member: 6 kept and 20 sent in 24 hours (DRAFT).
     (e) No virus scan: a file is never opened by us beyond re-encoding it and is never served as anything but image/jpeg.
+37. Report and hide (E3a, `apps/safety`, `data/safety.json` DRAFT; extends items 15, 16 and 36; Omer Hanegbi or Omri Siri decide): (a) Who
+    sees what: a signed-in member reports a public profile or an image they may see; the reported person is never told who reported;
+    staff read the reporter's email in the admin. Confirm that, and whether a reporter must be told the outcome (they are not now). (b)
+    The reason list (hateful or violent, harassment or threats, private information, impersonation, sexual or graphic content, spam,
+    other) is a draft; confirm it, and whether any case (a child's picture, an illegal image) needs a faster path or a named contact
+    point than the admin queue. (c) What the owner is told when staff hide something of theirs: the reason's name only, in the app,
+    never the reporter or a staff note, with "a way to reply is not built yet" because the site has no contact path. Confirm the
+    wording, and whether an appeal or a reply must exist before a profile photo can be public (an input for E1b).
+    (d) Retention: reports, hide lines and the staff notes on them are kept with no end date and are add-only. When the reported
+    person deletes their account the reports and hide lines stay with the item link and every free-text note erased; when a reporter
+    deletes theirs the reporter link is cleared and the note stays (the note is about the item). Confirm how long to keep them, and
+    whether a deleted reporter's note must go too. (e) Staff look at a reported image in the admin only (never at `/images/<key>/`) and
+    only an image somebody reported; confirm who on staff may. (f) The daily limit is 10 sends per member, counted even for a send
+    about something that is not there (DRAFT). (g) Hiding covers the profile page and its images; the member's name and fruit level
+    still show on `/people/` to members who both opted in (item 29): confirm that is enough.

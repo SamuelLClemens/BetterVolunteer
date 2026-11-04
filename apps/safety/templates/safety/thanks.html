@@ -1,0 +1,17 @@
+{# The one neutral thanks after any report: it says the same whether the report was recorded, repeated, about your own page, about something you could not see or about something that is not there. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Thank you" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'safety/safety.css' %}">{% endblock %}
+{% block main_class %}safety-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Safety" %}</p>
+  <h1 id="page-title">{% translate "Thank you" %}</h1>
+  <p class="lead">{% translate "Our team reads the reports we receive. The person you reported is never told who reported." %}</p>
+</section>
+<section class="section">
+  <div class="actions"><a class="btn btn-primary" href="{% url 'home:index' %}">{% translate "Back to home" %}</a></div>
+</section>
+{% endblock %}

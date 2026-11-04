@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     "apps.social",
     "apps.notify",
     "apps.media",
+    "apps.safety",
 ]
 
 MIDDLEWARE = [
