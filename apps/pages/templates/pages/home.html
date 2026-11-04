@@ -41,5 +41,6 @@
     {% url 'accounts:join' as join_url %}{% if join_url %}<a class="btn btn-primary" href="{{ join_url }}">{% translate "Join" %}</a>{% endif %}
     {% url 'accounts:login' as login_url %}{% if login_url %}<a class="btn btn-ghost" href="{{ login_url }}">{% translate "Log in" %}</a>{% endif %}
   </div>
+  {% url 'waitlist:join' as waitlist_url %}{% if waitlist_url %}<div class="actions"><a class="btn btn-outline" href="{{ waitlist_url }}">{% translate "Not invited yet? Join the waiting list" %}</a></div>{% endif %}
 </section>
 {% endblock %}

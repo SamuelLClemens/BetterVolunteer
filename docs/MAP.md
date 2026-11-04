@@ -15,7 +15,7 @@ Open only the files a task needs.
 
 ## .github
 - `.github/workflows/backup.yml` (40) Nightly copy of the database to the private backup bucket, proven to restore into a scratch database (docs/OPS.md, Backups). Also runnable by hand.
-- `.github/workflows/deploy.yml` (139) Deploy to Cloud Run after the guards pass on main: build, push, migrate Neon, update the service, smoke test the live URL.
+- `.github/workflows/deploy.yml` (143) Deploy to Cloud Run after the guards pass on main: build, push, migrate Neon, update the service, smoke test the live URL.
 - `.github/workflows/guards.yml` (93) Guards: project checks, lint, tests on SQLite and PostgreSQL, deploy checklist, dependency audit and secret scan.
 
 ## apps
@@ -41,8 +41,8 @@ Open only the files a task needs.
 - `apps/accounts/templates/accounts/_fields.html` (7) Every field of a form (label, input, help, errors) in the site's field style; hidden fields stay hidden.
 - `apps/accounts/templates/accounts/_waiting.html` (3) A young code entry is still waiting in this session: finish it, or send this form to start again.
 - `apps/accounts/templates/accounts/delete.html` (18) Delete account: what goes, then a confirmation by typing the account's email address.
-- `apps/accounts/templates/accounts/join.html` (21) Join: email, the 18+ confirmation and the door the person came through (volunteer, nonprofit or business), with an optional passkey.
-- `apps/accounts/templates/accounts/join_passkey.html` (17) Join with a passkey: the same email and 18+ confirmation, an emailed code that confirms the address, then the browser creates the passkey.
+- `apps/accounts/templates/accounts/join.html` (22) Join: email, the 18+ confirmation and the door the person came through (volunteer, nonprofit or business), with an optional passkey.
+- `apps/accounts/templates/accounts/join_passkey.html` (18) Join with a passkey: the same email and 18+ confirmation, an emailed code that confirms the address, then the browser creates the passkey.
 - `apps/accounts/templates/accounts/link_confirm.html` (14) Sign-in link page: names the address the link signs in and asks for one tap, so a mail scanner that opens the link cannot spend it.
 - `apps/accounts/templates/accounts/link_expired.html` (10) Sign-in link that was already used, has expired or is unknown: the same page for all three, with a way to ask again.
 - `apps/accounts/templates/accounts/login.html` (21) Log in: an email field that sends a sign-in link, a passkey button and a link to Join; `next` returns the person to the page that asked.
@@ -447,9 +447,9 @@ Open only the files a task needs.
 - `apps/pages/static/pages/home.css` (160) Landing page: shortened crowd hero in its own blue sky under a blue wash, with the three doors, the network line and the closing band's actions (shared parts live in static/css/components.css).
 - `apps/pages/static/pages/privacy.css` (27) Privacy page: one readable column of short headed lists (logical properties only).
 - `apps/pages/templates/pages/_how.html` (10) How it works for volunteers (three steps); shared by the landing page and the opportunities page.
-- `apps/pages/templates/pages/businesses.html` (44) For businesses: what they get, how it works and one primary action; the landing page's business door leads here.
-- `apps/pages/templates/pages/home.html` (45) Landing page: crowd hero with "Amplify Your Altruism" and three doors (volunteers, nonprofits, businesses), then the network line, how it works and the pilot note.
-- `apps/pages/templates/pages/nonprofits.html` (45) For nonprofits: what they get, how it works and one primary action; the landing page's nonprofit door leads here.
+- `apps/pages/templates/pages/businesses.html` (45) For businesses: what they get, how it works and one primary action; the landing page's business door leads here.
+- `apps/pages/templates/pages/home.html` (46) Landing page: crowd hero with "Amplify Your Altruism" and three doors (volunteers, nonprofits, businesses), then the network line, how it works and the pilot note.
+- `apps/pages/templates/pages/nonprofits.html` (46) For nonprofits: what they get, how it works and one primary action; the landing page's nonprofit door leads here.
 - `apps/pages/templates/pages/privacy.html` (46) Privacy: what Better Volunteer does with your phone's location when you check in (H4). Other parts of the notice are added as they are reviewed.
 - `apps/pages/tests/test_audiences.py` (36) Nonprofit and business page tests: every language renders, one primary action, and links to the other doors.
 - `apps/pages/tests/test_home.py` (49) Landing page tests: brand name per language, translated tagline, the three doors and the pilot note.
@@ -626,7 +626,7 @@ Open only the files a task needs.
 - `apps/social/templates/social/_met.html` (20) People you may have met: shown only when the member opted in; each card has Follow and Not now. Every empty state names the next step.
 - `apps/social/templates/social/_optin.html` (17) The one switch: off until the member turns it on; says what others see (name and fruit level), what they never see, and that both people must have it on. A plain POST form, so it works without JavaScript.
 - `apps/social/templates/social/_person.html` (19) One person who opted in: a round avatar in their level colour, name and fruit level, and the buttons for the list they are in (Follow and Not now, Stop following, or Show again). Nothing else about them is drawn: never an email, a nonprofit, a date or a place. Include with `person` and `mode` (suggest, following or hidden).
-- `apps/social/templates/social/invite.html` (20) Where an invite link lands: the same page for every code, naming nobody. Join and Log in, or the way home for a member. noindex.
+- `apps/social/templates/social/invite.html` (21) Where an invite link lands: the same page for every code, naming nobody. Join and Log in, or the way home for a member. noindex.
 - `apps/social/templates/social/people.html` (18) Your community: the opt-in switch, people you may have met, the people you follow and inviting a friend. Signed in only, always the member's own page, noindex.
 - `apps/social/tests/__init__.py` (0)
 - `apps/social/tests/conftest.py` (59) Shared fixtures for community tests: synthetic people at example.com (Vera, Walt and Stan) who worked volunteer days, with hours written straight to the table (hours rules are tested in apps/hours).
@@ -657,14 +657,50 @@ Open only the files a task needs.
 - `apps/sponsors/urls.py` (8) URLs for sponsors, mounted under each language prefix. The plans page itself sits in apps/pages/urls.py (`pages:plans`, docs/SITEMAP.md).
 - `apps/sponsors/views.py` (50) Sponsors pages: the public plans page (its URL is listed with the other public pages) and the POST that records a business owner's choice.
 
+## apps/waitlist
+- `apps/waitlist/README.md` (11) waitlist: the waiting list people join while sign-up is by invitation (L1)
+- `apps/waitlist/__init__.py` (0)
+- `apps/waitlist/admin.py` (99) Staff view of the waiting list: every entry with filters (door, country, language, city, status) and the counts of each step, an action that invites the selected confirmed addresses, and one that sends the confirmations that waited for room in the day's ceiling.
+- `apps/waitlist/apps.py` (10) App registration for the waiting list: the account hooks (joined marking and the data export) are registered when the app loads (slice L1).
+- `apps/waitlist/config.py` (34) The founder's draft numbers for the waiting list, read once from data/waitlist.json (DRAFT: founder to confirm).
+- `apps/waitlist/forms.py` (60) Forms: join the waiting list (email, door, country, language, optional city and organisation, the versioned consent) and remove an address. The honeypot is read from the POST in views.py, not declared here.
+- `apps/waitlist/hooks.py` (39) Hooks into accounts: an account made for an address on the list marks its row joined, and "Download my data" includes the person's row. Deleting the account deletes the row (a cascade).
+- `apps/waitlist/mail.py` (92) The confirmation email: counted in the notice email day (apps/notify) against the list's own ceiling, written in the person's language, and never raising into the page. Sign-in emails never come through here.
+- `apps/waitlist/management/__init__.py` (0)
+- `apps/waitlist/management/commands/__init__.py` (0)
+- `apps/waitlist/management/commands/waitlist_daily.py` (16) Daily waiting-list upkeep: delete entries nobody confirmed in time, then send waiting confirmations while the day's ceiling has room. Safe to run twice; the go-live session schedules it.
+- `apps/waitlist/models.py` (57) The waiting list: one row per address, with what the person chose, the wording they agreed to and the steps they passed (sent, confirmed, invited, joined).
+- `apps/waitlist/services.py` (149) Waiting-list rules: join (the same for a new and an existing address), confirm, remove, purge, the counts, and the staff actions that invite and send.
+- `apps/waitlist/static/waitlist/waitlist.css` (66) Waiting list (slice L1): the honeypot kept out of sight, the public count by door, what-we-keep list and the offer beside "by invitation" notes. Tokens and logical properties only, so it mirrors in Hebrew and Arabic.
+- `apps/waitlist/templates/admin/waitlist/entry/change_list.html` (11) Waiting list in the admin: the counts of each step and today's email count above the usual list.
+- `apps/waitlist/templates/waitlist/_offer.html` (8) The waiting-list offer beside every "by invitation" note: a link, and when the Join page still holds a typed address, a button that carries it in a POST (never in a URL).
+- `apps/waitlist/templates/waitlist/confirm.html` (22) The confirmation link's page: a GET only asks, so a mail scanner that opens the link confirms nothing; the button posts. Once confirmed it says so, with no button.
+- `apps/waitlist/templates/waitlist/invalid.html` (12) A confirmation link that is unknown or too old (the entry was removed or purged): the same page for both, with a way to join again.
+- `apps/waitlist/templates/waitlist/join.html` (32) The waiting list form: email, door, country, language, optional city and organisation, the versioned consent and a honeypot field that only scripts fill. A plain POST, no JavaScript; the public count by door shows once the list is large enough.
+- `apps/waitlist/templates/waitlist/remove.html` (16) Remove an address from the waiting list: type it, and it is deleted at once if it is there. The answer never says whether it was.
+- `apps/waitlist/templates/waitlist/removed.html` (12) The one answer after a removal: the same whether the address was on the list or not.
+- `apps/waitlist/templates/waitlist/thanks.html` (13) The one answer after every send to the waiting list: it says the same for a new address, one already listed, an account's address and a script.
+- `apps/waitlist/tests/__init__.py` (0)
+- `apps/waitlist/tests/conftest.py` (75) Shared fixtures for waiting-list tests: a clean rate-limit cache, synthetic people at example.com, a small ceiling and the helpers that join, find the confirmation link and read the notice email count.
+- `apps/waitlist/tests/test_admin.py` (130) Staff tests: only staff see the list, the filters and counts work, Invite selected adds confirmed addresses to the invitation list (and an invited address can then join), and Send the waiting confirmations respects the day's ceiling.
+- `apps/waitlist/tests/test_ceiling.py` (107) Ceiling tests: the list sends while the day's shared email count (notices and list together) is under its ceiling, a new entry over it waits as pending, staff or the daily command send it later, and no sign-in email is ever delayed or counted.
+- `apps/waitlist/tests/test_confirm.py` (102) Confirmation and removal tests: a GET only shows a button, the POST confirms, only a hash of the token is stored, and removal answers the same whether or not the address was listed.
+- `apps/waitlist/tests/test_data.py` (124) Data tests: unconfirmed entries are purged after the retention days and nothing else is, the public count shows from 25 confirmed entries, the consent wording is pinned to its version, and an account's row is exported and goes with the account.
+- `apps/waitlist/tests/test_join.py` (143) Join tests: a stranger joins in English and Hebrew, a repeated address changes nothing, and what the page and the answers show is the same for a new, a listed, an account's and a script's address.
+- `apps/waitlist/tests/test_limits.py` (70) Rate limit and honeypot tests, through Django's cache API: one browser, one address and a tripped honeypot are slowed down, the slowed answer is the same for a listed and an unlisted address, and the cache never holds an address or an IP in the clear.
+- `apps/waitlist/tests/test_pages.py` (66) Page tests: the Join page and every "by invitation" note offer the waiting list, the address travels in a POST and never in a URL, and the offer goes when sign-up is open to everyone.
+- `apps/waitlist/throttle.py` (53) Rate limits for the waiting list through Django's cache API: per instance today, shared by every instance once the cache setting points at a shared backend (the L2 security slice's database cache).
+- `apps/waitlist/urls.py` (14) URLs for the waiting list, mounted under each language prefix (paths and names: docs/SITEMAP.md).
+- `apps/waitlist/views.py` (111) Waiting-list pages: join (the same answer for a new and an existing address), the confirmation button, and remove. Every address a person types gets the same page back, so nothing says who is on the list.
+
 ## config
 - `config/__init__.py` (0)
 - `config/settings/__init__.py` (0)
-- `config/settings/base.py` (204) Settings shared by every environment; secrets and host names come from environment variables.
+- `config/settings/base.py` (205) Settings shared by every environment; secrets and host names come from environment variables.
 - `config/settings/dev.py` (34) Local development settings: debug on, SQLite, local hosts, private folder for claim documents and images, and the local-only crowd hero.
-- `config/settings/prod.py` (62) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
+- `config/settings/prod.py` (70) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
 - `config/settings/test.py` (20) Test settings: development settings plus fast password hashing, the test client host and throw-away folders for claim documents and images.
-- `config/urls.py` (47) Root URL map: the health check, the web app manifest and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language); the admin signs in through the site's own sign-in.
+- `config/urls.py` (48) Root URL map: the health check, the web app manifest and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language); the admin signs in through the site's own sign-in.
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
 
 ## data
@@ -679,16 +715,17 @@ Open only the files a task needs.
 - `data/rewards.json` (27) What a member gets on the Rewards page (apps/rewards): a flat base discount for every Active member, plus one pool benefit for each of the 20 fruit levels of data/levels.json, with level-weighted pool access (founder's rule, docs/VISION.md section 3; it replaces the earlier 5% to 25% tiers). Active means 8 verified hours inside the last 365 days; the base discount is the same at every participating business and at every level. Each tier unlocks at its fruit level and stays unlocked at every higher level; every level from 1 to 20 has exactly one tier. Fields: level (1 to 20); kind (discount, merchandise_discount, free_merchandise, service or gift_card, in the order the guardrails set: a discount first, goods and services second, gift cards last); size (small, medium or large, a band in words); source (gift cards only: business, from one participating business, or shared, funded by several together); early_hours (how many hours before other members this level may claim from the pool); monthly_claims (the most pool claims a month). Kinds and size bands are words only, never an amount, a percent or a value per hour: amounts belong to the business plans (D1) and vouchers (D3), the pool itself arrives with G4 and G5, and nothing about rewards, tax or vouchers is final until Omer Hanegbi or Omri Siri has answered docs/PLAN.md. The owner asked on 2026-11-02 for one benefit window per level, Claim or Donate on each once unlocked, and a switch to donate all.
 - `data/safety.json` (20) Report and hide for profiles and images (slice E3a, apps/safety). reports_per_day: the most reports one member may send in a UTC day (every send counts, including one about something that is not there, so a report cannot be used to find out what exists). note_max_length: the longest optional note a reporter may add (the note is plain text, never put in an email or a notice). reasons: the fixed list a reporter picks from; staff use the same list when they hide, so a report's reason becomes the hide reason in one click, and the owner is shown the reason's words. restore_reasons: the fixed list staff pick from when they show an item again. Every number and word here is the founder's to confirm (docs/PLAN.md, legal item 37).
 - `data/social.json` (8) Numbers for the community page (slice C12, apps/social). suggestion_window_days: a volunteer day older than this no longer produces a suggestion (a person already met can still be followed). max_suggestions: people listed under People you may have met. max_day_size: a volunteer day with more verified volunteers than this produces no suggestions at all (a crowd is not a meeting). max_following: people one member can follow. Every number is the founder's to confirm.
+- `data/waitlist.json` (13) Numbers for the waiting list (slice L1, apps/waitlist; legal item 38). confirmations_per_day: the most waiting-list confirmation emails sent in one UTC day. They are counted in the notice email count of apps/notify (the same day row), so the list can never take the day's total past this number and the notice ceiling keeps its own share; sign-in emails never pass through either count. A new entry over the number waits as pending, and an admin action or the daily command sends it on a day with room. purge_unconfirmed_days: an entry nobody confirmed is deleted after this many days. public_count_from: the public count by door appears only once this many entries are confirmed. consent_version: raise it whenever the consent wording in forms.py changes (a test pins the wording to the version). client_tries and address_tries: how many sends one browser, and one address, may make in the window (seconds); a tripped honeypot counts as honeypot_weight tries. Every number is the founder's to confirm.
 
 ## docs
 - `docs/GO-LIVE.md` (226) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
 - `docs/HANDOFF.md` (40) Handoff — 2026-11-04
 - `docs/IMAGES-PROMPT.md` (93) Go-live prompt: private storage for profile photos and banners (slice E1)
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
-- `docs/OPS.md` (85) Operations: Cloud Run, Neon and deploys (slice A2)
+- `docs/OPS.md` (92) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (488) Better Volunteer — plan
 - `docs/RESEARCH.md` (120) Research: identity providers, data sources and trademark searches (2026-10-30)
-- `docs/SITEMAP.md` (125) Site map and navigation
+- `docs/SITEMAP.md` (130) Site map and navigation
 - `docs/SPRINT.md` (136) Build sprint: the prompt for a build session
 - `docs/STORAGE-PROMPT.md` (88) Go-live prompt: private storage for claim documents (slice G1c)
 - `docs/VISION.md` (317) Better Volunteer — vision and product spec (founder's direction of 2026-10-25)
@@ -713,7 +750,7 @@ Open only the files a task needs.
 
 ## static
 - `static/css/base.css` (195) Base styles shared by every page: reset, typography, focus, buttons, page transitions and motion rules (logical properties only).
-- `static/css/components.css` (248) Shared page parts: audience tones, page header band, sections, cards, numbered steps, closing band, empty state, cross-links (surfaces and tones of design system v2).
+- `static/css/components.css` (252) Shared page parts: audience tones, page header band, sections, cards, numbered steps, closing band, empty state, cross-links (surfaces and tones of design system v2).
 - `static/css/fonts.css` (81) Self-hosted fonts, one file per script so a page downloads only the scripts it shows (unicode-range): Inter, Noto Sans Hebrew, Arabic and Devanagari; licences in static/fonts/LICENSE.txt.
 - `static/css/forms.css` (293) Forms and sign-in pages: fields, buttons that need a border, errors, the narrow page frame, panels and the passkey list (logical properties only).
 - `static/css/parts.css` (274) Design system parts used across features: chips, stats, thermometer, bento grid and tiles, disclosure, selectable choice, bottom sheet (popover). Shown together at /styleguide/.

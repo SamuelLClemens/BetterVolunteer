@@ -1,0 +1,218 @@
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/waitlist/forms.py
+msgid "I agree that Better Volunteer keeps these answers and emails me to confirm my place and, later, to tell me when I can join. I can remove my address at any time."
+msgstr ""
+
+#: apps/waitlist/forms.py
+msgid "Choose a country"
+msgstr ""
+
+#: apps/waitlist/forms.py
+msgid "Email address"
+msgstr ""
+
+#: apps/waitlist/forms.py
+msgid "I am joining as"
+msgstr ""
+
+#: apps/waitlist/forms.py
+msgid "Country"
+msgstr ""
+
+#: apps/waitlist/forms.py
+msgid "Preferred language"
+msgstr ""
+
+#: apps/waitlist/forms.py
+msgid "City (optional)"
+msgstr ""
+
+#: apps/waitlist/forms.py
+msgid "Organisation name (optional)"
+msgstr ""
+
+#: apps/waitlist/forms.py
+msgid "Register number (optional)"
+msgstr ""
+
+#: apps/waitlist/forms.py
+msgid "For a nonprofit or business: its number in the official register."
+msgstr ""
+
+#: apps/waitlist/forms.py
+msgid "Please tick the box so that we may email you."
+msgstr ""
+
+#: apps/waitlist/mail.py
+msgid "Confirm your place on the waiting list"
+msgstr ""
+
+#: apps/waitlist/models.py
+msgid "Israel"
+msgstr ""
+
+#: apps/waitlist/models.py
+msgid "United States"
+msgstr ""
+
+#: apps/waitlist/models.py
+msgid "Another country"
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/_offer.html
+msgid "Not invited yet?"
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/_offer.html
+msgid "Join the waiting list"
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/_offer.html
+msgid "Join the waiting list with this address"
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "Confirm your place"
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "You are on the list"
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "Back to the home page"
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "Yes, keep me on the list"
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "If you did not ask for this, close the page: nothing happens until you press the button, and an unconfirmed entry is deleted."
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "<strong>%(email)s</strong> is confirmed. We will email you when there is room for you."
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "Confirm that <strong>%(email)s</strong> should stay on the Better Volunteer waiting list?"
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/email/confirm.txt
+msgid "You asked to join the Better Volunteer waiting list."
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/email/confirm.txt
+msgid "Open this link and press the button to confirm your place:"
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/email/confirm.txt
+msgid "If you did not ask for this, ignore this email: an unconfirmed entry is deleted automatically. To remove your address now, go to:"
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/email/confirm.txt
+msgid "Better Volunteer"
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/invalid.html
+msgid "Confirmation link"
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/invalid.html
+msgid "This link no longer works"
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/invalid.html
+msgid "The entry was removed, or it was not confirmed in time and was deleted. You can join the waiting list again."
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "Better Volunteer is opening in Israel and the United States, a few places at a time. Leave your address and we will invite you when there is room for you."
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "Leave this field empty"
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "Join the list"
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "What we keep"
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "Your email address, your answers above, and when you agreed to the wording."
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "No IP address is stored with your entry."
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "You can remove your address at any time."
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "Already invited?"
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "Join Better Volunteer"
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "%(total)s people are on the list"
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "We send one email with a link. If you do not confirm within %(days)s days, your entry is deleted."
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/remove.html
+msgid "Remove your address"
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/remove.html
+msgid "Type the address you gave. If it is on the waiting list, it is deleted at once. We show the same answer whether it was or not."
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/remove.html
+msgid "Remove my address"
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/removed.html
+msgid "Done"
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/removed.html
+msgid "If that address was on the waiting list, it has been deleted. You will not hear from us about the list."
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Check your email"
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Thank you. We are sending one email with a link; your place on the list counts once you open it and press the button. It usually arrives within minutes, and on busy days it can take a few days. Look in your spam folder too."
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "If you typed the address wrongly, or the email never comes, you can remove the address and join again."
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Remove an address"
+msgstr ""
+
+#: apps/waitlist/views.py
+msgid "Too many tries from here. Please wait a few minutes and try again."
+msgstr ""

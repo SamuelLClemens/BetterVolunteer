@@ -39,6 +39,9 @@ jobs:
       # Optional repository variable (docs/HANDOFF.md, go-live track): the private bucket for claim documents (slice G1c).
       # Unset keeps the document step off. The deploy replaces every variable, so it must be set here and not by hand.
       CLAIM_BUCKET: ${{ vars.CLAIM_BUCKET }}
+      # Optional repository variable (docs/OPS.md, Image bucket): the private bucket for profile photos and banners (slices E1, E1b).
+      # Unset keeps every image feature off (the pages answer 404); clearing it and deploying again is the rollback.
+      IMAGE_BUCKET: ${{ vars.IMAGE_BUCKET }}
       # Optional repository variable (docs/OPS.md, Backups): the private bucket for database backups. Unset skips the backup before migrating.
       BACKUP_JOB: bv-backup
       BACKUP_BUCKET: ${{ vars.BACKUP_BUCKET }}
@@ -125,6 +128,7 @@ jobs:
             ENVVARS="${ENVVARS}@DJANGO_EMAIL_HOST=smtp.resend.com@DJANGO_EMAIL_PORT=587@DJANGO_EMAIL_USER=resend"
           fi
           [ -z "${CLAIM_BUCKET}" ] || ENVVARS="${ENVVARS}@BV_CLAIM_BUCKET=${CLAIM_BUCKET}"
+          [ -z "${IMAGE_BUCKET}" ] || ENVVARS="${ENVVARS}@BV_IMAGE_BUCKET=${IMAGE_BUCKET}"
           gcloud run deploy "$SERVICE" --region "$REGION" --image "$IMAGE" \
             --service-account "bv-runtime@${PROJECT_ID}.iam.gserviceaccount.com" \
             --port 8080 --cpu 1 --memory 512Mi --cpu-boost --concurrency 8 --timeout 60s \

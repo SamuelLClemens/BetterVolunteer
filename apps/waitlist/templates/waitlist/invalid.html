@@ -1,0 +1,12 @@
+{# A confirmation link that is unknown or too old (the entry was removed or purged): the same page for both, with a way to join again. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Confirmation link" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'waitlist/waitlist.css' %}">{% endblock %}
+{% block main_class %}auth waitlist{% endblock %}
+{% block content %}
+<h1>{% translate "This link no longer works" %}</h1>
+<p class="auth-intro">{% translate "The entry was removed, or it was not confirmed in time and was deleted. You can join the waiting list again." %}</p>
+<div class="form-actions"><a class="btn btn-primary" href="{% url 'waitlist:join' %}">{% translate "Join the waiting list" %}</a></div>
+{% endblock %}

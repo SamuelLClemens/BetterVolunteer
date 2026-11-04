@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     "apps.notify",
     "apps.media",
     "apps.safety",
+    "apps.waitlist",
 ]
 
 MIDDLEWARE = [

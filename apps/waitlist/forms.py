@@ -1,0 +1,60 @@
+"""Forms: join the waiting list (email, door, country, language, optional city and organisation, the versioned consent) and remove an address. The honeypot is read from the POST in views.py, not declared here."""
+
+from django import forms
+from django.conf import settings
+from django.utils.translation import get_language_info
+from django.utils.translation import gettext_lazy as _
+
+from apps.accounts.models import DOORS
+
+from .models import COUNTRIES
+
+# The wording a person agrees to. When it changes, raise `consent_version` in data/waitlist.json (a test pins the two together).
+CONSENT = _(
+    "I agree that Better Volunteer keeps these answers and emails me to confirm my place and, later, to tell me when I can join. I can remove my address at any time."
+)
+COUNTRY_CHOICES = [("", _("Choose a country")), *COUNTRIES]
+# Each language in its own script, as the footer shows them, so a person can find theirs on any page.
+LANGUAGE_CHOICES = [
+    (code, get_language_info(code)["name_local"]) for code, _name in settings.LANGUAGES
+]
+
+
+class JoinForm(forms.Form):
+    email = forms.EmailField(label=_("Email address"), max_length=254)
+    door = forms.ChoiceField(label=_("I am joining as"), choices=DOORS, initial="member")
+    country = forms.ChoiceField(label=_("Country"), choices=COUNTRY_CHOICES)
+    language = forms.ChoiceField(
+        label=_("Preferred language"), choices=LANGUAGE_CHOICES, initial="en"
+    )
+    city = forms.CharField(label=_("City (optional)"), max_length=80, required=False)
+    org_name = forms.CharField(
+        label=_("Organisation name (optional)"), max_length=120, required=False
+    )
+    org_number = forms.CharField(
+        label=_("Register number (optional)"),
+        max_length=40,
+        required=False,
+        help_text=_("For a nonprofit or business: its number in the official register."),
+    )
+    consent = forms.BooleanField(
+        label=CONSENT,
+        error_messages={"required": _("Please tick the box so that we may email you.")},
+    )
+
+    def clean_email(self):
+        return self.cleaned_data["email"].strip().lower()
+
+    def clean(self):
+        data = super().clean()
+        for name in ("city", "org_name", "org_number"):
+            if name in data:
+                data[name] = " ".join(data[name].split())
+        return data
+
+
+class RemoveForm(forms.Form):
+    email = forms.EmailField(label=_("Email address"), max_length=254)
+
+    def clean_email(self):
+        return self.cleaned_data["email"].strip().lower()

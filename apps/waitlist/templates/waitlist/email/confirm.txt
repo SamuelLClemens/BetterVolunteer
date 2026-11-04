@@ -1,0 +1,10 @@
+{% load i18n %}{% autoescape off %}{% translate "You asked to join the Better Volunteer waiting list." %}
+
+{% translate "Open this link and press the button to confirm your place:" %}
+{{ confirm_url }}
+
+{% translate "If you did not ask for this, ignore this email: an unconfirmed entry is deleted automatically. To remove your address now, go to:" %}
+{{ remove_url }}
+
+{% translate "Better Volunteer" %}
+{% endautoescape %}
