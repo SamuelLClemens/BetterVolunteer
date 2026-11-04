@@ -1,0 +1,13 @@
+{# One notice in the list: unread ones carry a New chip and the button that marks them read; read ones show only their words. #}
+{% load i18n %}<li class="card notice{% if not item.notice.read_at %} notice-new{% endif %}">
+  <div class="notice-head">
+    <h3>{{ item.title }}</h3>
+    {% if not item.notice.read_at %}<span class="chip notice-chip">{% translate "New" %}</span>{% endif %}
+  </div>
+  {% if item.body %}<p>{{ item.body }}</p>{% endif %}
+  <p class="notice-when"><time datetime="{{ item.notice.created_at|date:'c' }}">{{ item.notice.created_at|date:"DATE_FORMAT" }}</time></p>
+  <div class="notice-actions">
+    {% if item.url %}<a class="btn btn-outline" href="{{ item.url }}">{% translate "Open" %}</a>{% endif %}
+    {% if not item.notice.read_at %}<form method="post" action="{% url 'notify:read' item.notice.pk %}">{% csrf_token %}<button class="btn btn-ghost" type="submit">{% translate "Mark as read" %}</button></form>{% endif %}
+  </div>
+</li>

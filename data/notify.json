@@ -1,0 +1,7 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "Numbers for notices (slice E4, apps/notify). notice_emails_per_day: the most notice emails Better Volunteer sends in one UTC day. Resend Free allows resend_free_per_day in all, shared with the Mekong project, and sign-in emails never pass through this cap, so the default keeps well under half. Over the number a notice still appears in the app and its email is skipped and logged, never retried. notices_shown: how many of a member's newest notices the page lists (all stay in Download my data). Every number is the founder's to confirm.",
+  "notice_emails_per_day": 40,
+  "resend_free_per_day": 100,
+  "notices_shown": 50
+}

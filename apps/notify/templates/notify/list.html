@@ -1,0 +1,31 @@
+{# My notices: newest first, each with its words, the page it leads to and a plain button to mark it read. Signed in only, always the member's own, noindex. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Notices" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'notify/notify.css' %}">{% endblock %}
+{% block main_class %}notices-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Account" %}</p>
+  <h1 id="page-title">{% translate "Notices" %}</h1>
+  <p class="lead">{% translate "What happened to your hours, in one place. Some also reach your email: you choose which." %}</p>
+</section>
+<section class="section" aria-labelledby="list-title">
+  <div class="notices-bar">
+    <h2 id="list-title">{% if unread %}{% blocktranslate trimmed with count=unread %}Not read yet: {{ count }}{% endblocktranslate %}{% else %}{% translate "All read" %}{% endif %}</h2>
+    {% if unread %}<form method="post" action="{% url 'notify:read_all' %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Mark all as read" %}</button></form>{% endif %}
+    <a class="btn btn-ghost" href="{% url 'notify:preferences' %}">{% translate "Email choices" %}</a>
+  </div>
+  {% if shown %}
+  <ul class="notices-list">
+    {% for item in shown %}{% include "notify/_notice.html" %}{% endfor %}
+  </ul>
+  <p class="notices-note">{% blocktranslate trimmed with count=limit %}The newest {{ count }} are listed. Every notice is in Download my data on your settings page.{% endblocktranslate %}</p>
+  {% else %}
+  <div class="empty">{% include "core/_icon.html" with name="bell" %}<h3>{% translate "No notices yet" %}</h3>
+    <p>{% translate "When a nonprofit verifies or declines your hours, it shows here." %} <a href="{% url 'hours:mine' %}">{% translate "Go to your hours" %}</a></p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

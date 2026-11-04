@@ -1,0 +1,32 @@
+{# Email choices: one box per notice kind, ticked until the member turns it off. The notice in the app stays whatever is chosen. The link every notice email carries opens this page. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Email choices" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'notify/notify.css' %}">{% endblock %}
+{% block main_class %}notices-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Settings" %}</p>
+  <h1 id="page-title">{% translate "Email choices" %}</h1>
+  <p class="lead">{% translate "Every notice appears in the app. Choose which ones also come to your email." %}</p>
+</section>
+<section class="section" aria-labelledby="choices-title">
+  <h2 id="choices-title" class="visually-hidden">{% translate "Notices by email" %}</h2>
+  <form class="card notices-form" method="post" action="{% url 'notify:preferences' %}">
+    {% csrf_token %}
+    <fieldset class="notices-kinds">
+      <legend>{% translate "Send me an email when" %}</legend>
+      {% for kind, on in choices %}<div class="field field-check">
+        <input type="checkbox" id="email-{{ kind.slug }}" name="email" value="{{ kind.slug }}"{% if on %} checked{% endif %}>
+        <label for="email-{{ kind.slug }}"><strong>{{ kind.label }}</strong><br><span class="notices-about">{{ kind.about }}</span></label>
+      </div>{% endfor %}
+    </fieldset>
+    <p class="notices-note">{% translate "An email holds the nonprofit's public name, the length and date of your hours and a link. It never holds anyone else's name or contact details, and never a note's text. Sign-in emails are separate and always sent." %}</p>
+    <div class="notice-actions">
+      <button class="btn btn-primary" type="submit">{% translate "Save" %}</button>
+      <a class="btn btn-ghost" href="{% url 'notify:list' %}">{% translate "Back to notices" %}</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

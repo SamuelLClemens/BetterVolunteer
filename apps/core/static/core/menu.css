@@ -188,3 +188,10 @@
   background: color-mix(in oklab, var(--c-cape) 82%, var(--text));
   color: var(--on-coral);
 }
+
+/* Unread notices: a small count beside the name and beside Notices in the list (the chip, in the warm tone) */
+.account-count {
+  --tone: var(--c-orange);
+  padding-block: 0;
+  padding-inline: var(--s-2);
+}

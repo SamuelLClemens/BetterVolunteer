@@ -439,3 +439,15 @@ free allowance. Each step is taken only when its trigger is measured.
     confirm the wording for each. The label of the Israeli number box on `/o/new/` still says "amuta"; a company or
     endowment number is accepted and shown as "company number" or "endowment file number". (e) Not used, as in item 26: the
     volunteering-coordinators dataset (named people), GuideStar/Candid, the ProPublica API.
+35. Notices and notice email (E4, `apps/notify`, `data/notify.json` DRAFT; Omer Hanegbi or Omri Siri decide; extends item 5): (a) Email consent:
+    a member gets an email for each notice kind (hours verified or declined, correction decided, noted hours sent) until they turn
+    that kind off at `/settings/notices/`; sign-up asks nothing about it and the notice always stays in the app. Confirm that such a
+    message about the member's own hours is a service message that needs no opt-in in the USA and in Israel, and the footer wording.
+    Every email links to the choices page (a sign-in is needed there), not to a signed one-click unsubscribe: confirm that is enough.
+    (b) What a notice and its email hold: the nonprofit's public name, the length and date of the hours, a link; never the reason a
+    team gave, a note's text, a position or another member's name or contact detail. (c) Retention: the notice log is add-only and
+    stays until the member deletes their account (it is in Download my data); each notice keeps whether its email was sent, skipped
+    or refused, and a daily table counts emails with no person in it. Confirm how long to keep them. (d) The email is written in the
+    language the member last signed in or saved their choices in (`Recipient.language`; the account has no language setting).
+    (e) Not built, and each needs the owner first: web push (a new VAPID key secret and a production setting) and the digest (a
+    scheduled job from the go-live session).

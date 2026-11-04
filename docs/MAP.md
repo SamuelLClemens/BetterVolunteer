@@ -46,7 +46,7 @@ Open only the files a task needs.
 - `apps/accounts/templates/accounts/link_confirm.html` (14) Sign-in link page: names the address the link signs in and asks for one tap, so a mail scanner that opens the link cannot spend it.
 - `apps/accounts/templates/accounts/link_expired.html` (10) Sign-in link that was already used, has expired or is unknown: the same page for all three, with a way to ask again.
 - `apps/accounts/templates/accounts/login.html` (21) Log in: an email field that sends a sign-in link, a passkey button and a link to Join; `next` returns the person to the page that asked.
-- `apps/accounts/templates/accounts/settings.html` (53) Settings: name, ways to sign in (passkeys, authenticator app), download or delete your data, and log out. Privacy and notification settings arrive with the features they control.
+- `apps/accounts/templates/accounts/settings.html` (59) Settings: name, ways to sign in (passkeys, authenticator app), download or delete your data, and log out. Privacy and notification settings arrive with the features they control.
 - `apps/accounts/templates/allauth/elements/button.html` (9) allauth's button element as a site button: primary by default, "outline", "danger" and "link" through its tags.
 - `apps/accounts/templates/allauth/elements/button_group.html` (3) allauth's button group: buttons side by side, wrapping on phones.
 - `apps/accounts/templates/allauth/elements/fields.html` (2) allauth's form fields, drawn by the shared field partial.
@@ -127,18 +127,18 @@ Open only the files a task needs.
 - `apps/core/apps.py` (7) App registration for core: the shell, navigation, languages, health check and security headers.
 - `apps/core/backup.py` (168) Backups of everything people entered: a compressed JSON dump with a row-count manifest, a restore drill, and delivery to a private bucket.
 - `apps/core/colour.py` (198) Colour maths for the design tokens: OKLCH and hex to sRGB, WCAG contrast, and the resolved colours of each theme in static/css/tokens.css.
-- `apps/core/context.py` (51) Template context for the shell: navigation for this person's context and this page's address in every language.
+- `apps/core/context.py` (54) Template context for the shell: navigation for this person's context and this page's address in every language.
 - `apps/core/management/__init__.py` (0)
 - `apps/core/management/commands/__init__.py` (0)
 - `apps/core/management/commands/backup_data.py` (46) manage.py backup_data: dump everything people entered, prove it restores, then copy it to a folder or a private bucket.
 - `apps/core/management/commands/restore_check.py` (28) manage.py restore_check FILE: the restore drill on any dump, a local file or a gs: object, in an empty scratch database.
 - `apps/core/middleware.py` (13) Security header Django does not set itself: Permissions-Policy (location for this site only; no camera or microphone).
-- `apps/core/nav.py` (107) Navigation for each context (visitor, member, nonprofit, business) as set out in docs/SITEMAP.md; an item appears once its page exists.
-- `apps/core/static/core/menu.css` (190) Menus and notices: popover menu (language), account menu (details, so Log out works everywhere) and one-time notices above the page.
+- `apps/core/nav.py` (108) Navigation for each context (visitor, member, nonprofit, business) as set out in docs/SITEMAP.md; an item appears once its page exists.
+- `apps/core/static/core/menu.css` (197) Menus and notices: popover menu (language), account menu (details, so Log out works everywhere) and one-time notices above the page.
 - `apps/core/static/core/shell.css` (295) App shell: frosted top bar, language button, phone bottom bar and footer (design system v2; the bars keep their place during page transitions).
 - `apps/core/static/core/styleguide.css` (225) Style guide page (staff only): swatches, contrast tables, type and icon specimens, and the four forced-scheme panels.
 - `apps/core/styleguide.py` (96) Content of the staff-only style guide: token swatches, the measured contrast table, the icon names and the four light/dark, left-to-right/right-to-left panels.
-- `apps/core/templates/core/_account_menu.html` (10) Account menu for signed-in people: their name, the organizations they run, the account pages that exist (Settings now; Hours and People later) and Log out.
+- `apps/core/templates/core/_account_menu.html` (10) Account menu for signed-in people: their name, how many notices are unread, the organizations they run, the account pages that exist (Notices, Settings, Hours and People) and Log out.
 - `apps/core/templates/core/_bottombar.html` (6) Phone-only bottom tab bar for this context, shown once it has two or more items; hidden on wide screens.
 - `apps/core/templates/core/_footer.html` (17) Site footer: name, mission line, the three doors and links to every language version (for people and search engines).
 - `apps/core/templates/core/_header.html` (13) Top bar: logo and name, this context's navigation on wide screens, Log in (phones only; wide screens list it in the navigation) and Join for visitors or the account menu for members, and the language menu.
@@ -154,7 +154,7 @@ Open only the files a task needs.
 - `apps/core/tests/test_homescreen.py` (75) Home-screen tests: a saved shortcut is named and drawn the same whichever page was open, and the strict policy still holds.
 - `apps/core/tests/test_login_beside_join.py` (100) Log in beside Join: wherever a visitor is asked to join or register, the same row of buttons (and the top bar, on phones too) offers Log in (to the page they were on); a signed-in member sees neither.
 - `apps/core/tests/test_migration_guard.py` (91) The migration guard (scripts/check_migrations.py): additions pass; anything that can lose stored data needs a stated reason.
-- `apps/core/tests/test_nav.py` (108) Navigation tests: each context shows only pages that exist, organisation pages carry the organisation, and the bar needs two items.
+- `apps/core/tests/test_nav.py` (109) Navigation tests: each context shows only pages that exist, organisation pages carry the organisation, and the bar needs two items.
 - `apps/core/tests/test_shell.py` (51) Shell tests: language prefixes, text direction, language links, health check and security headers.
 - `apps/core/tests/test_styleguide.py` (78) Style guide: staff only (anonymous visitors and members get a 404), not indexed, shows every part in all four modes, paints every swatch from the stylesheet and carries no inline style or script.
 - `apps/core/tests/test_tokens.py` (72) The design tokens are measured, not eyeballed: every oklch() colour is inside sRGB, every text pair reaches 7:1 (WCAG AAA) and every graphic pair 3:1 in both themes, the hex fallback matches the light theme, and no sheet uses an undefined token.
@@ -254,8 +254,9 @@ Open only the files a task needs.
 - `apps/hours/forms.py` (137) The log-hours form: which nonprofit (chosen by the search, so the form carries it), which day, Start and End in steps of 15 minutes and what you did; a note at a nonprofit that has not joined keeps a list of lengths.
 - `apps/hours/history.py` (125) A volunteer's own entry with its whole trail (H3), and the two ways to change it: edit a waiting one in place, ask to correct a verified one.
 - `apps/hours/models.py` (218) Hours a volunteer logs for a nonprofit, each one decided by a named team member, and the audit trail of every step.
-- `apps/hours/selfreport.py` (220) Self-reported hours at an unclaimed nonprofit (G1b): noted by the volunteer, seen by nobody else, counted toward nothing until the nonprofit has joined and a coordinator verifies them. When it joins, each ticked note is sent once (H1).
-- `apps/hours/services.py` (272) Hours rules: who may log and decide, the integrity limits, the totals, and the audit trail that records every step.
+- `apps/hours/notices.py` (27) What the hours rules tell a member (E4): a notice when a team decides their hours or a correction, and when noted hours are sent after a claim is approved. Only a public name, a length, a date and an entry number are handed over.
+- `apps/hours/selfreport.py` (224) Self-reported hours at an unclaimed nonprofit (G1b): noted by the volunteer, seen by nobody else, counted toward nothing until the nonprofit has joined and a coordinator verifies them. When it joins, each ticked note is sent once (H1).
+- `apps/hours/services.py` (273) Hours rules: who may log and decide, the integrity limits, the totals, and the audit trail that records every step.
 - `apps/hours/static/hours/hours.css` (252) Hours: totals, entry cards with their status, the overdue mark, details and the audit trail (logical properties only).
 - `apps/hours/templates/hours/_entry.html` (22) One of a volunteer's entries as a card: nonprofit, date, clock times (when it was logged with a Start and End) and length, what happened to it (who verified it, or why it was declined) and, while it waits, a way to edit or withdraw it, or, once verified, to ask for a correction; History opens its whole trail (H3).
 - `apps/hours/templates/hours/_find.html` (41) The one search of the Log hours page: nonprofits that have joined first, then register entries nobody has claimed (their hours are kept as a note); with nothing typed, the nonprofits the person logged with before.
@@ -312,6 +313,31 @@ Open only the files a task needs.
 - `apps/levels/tests/test_services.py` (165) Level rules: the level comes from verified hours only and rises with them, the card number is random, and a card token is valid, expired or rejected.
 - `apps/levels/urls.py` (10) URLs for the member card, mounted under each language prefix (paths and names: docs/SITEMAP.md); the ladder is `pages:levels` and the verify short links are in config/urls.py.
 - `apps/levels/views.py` (84) Levels pages: the public ladder, the member's own card (level and Active or not) and the business verify page (a short link without a language prefix).
+
+## apps/notify
+- `apps/notify/README.md` (12) notify: notices in the app, email per kind, and the day's email count (E4)
+- `apps/notify/__init__.py` (0)
+- `apps/notify/admin.py` (35) Staff view of the day's notice email count against the ceiling and Resend Free's limit; read only.
+- `apps/notify/apps.py` (10) App registration for notify: in-app notices, per-kind email choices and the daily email count (slice E4).
+- `apps/notify/builtin.py` (95) The notice kinds of slice E4: hours decided (H1 to H3's decision), a correction decided (H3) and noted hours sent when a nonprofit's claim is approved (H1).
+- `apps/notify/context.py` (10) Template context for the header menu: how many notices the signed-in member has not read.
+- `apps/notify/kinds.py` (43) The registry of notice kinds: what each is called, how its text is written from the stored facts, and where it leads. A later slice adds a kind by registering one here, with no schema change.
+- `apps/notify/limits.py` (35) The founder's draft numbers for notices, read once from data/notify.json (DRAFT: founder to confirm), and the site's address for emailed links.
+- `apps/notify/mail.py` (107) The email side of a notice: skip it for a kind the member switched off, keep to the day's ceiling, send it in the member's language and record what happened. Sign-in emails never come through here.
+- `apps/notify/models.py` (95) Notify tables: the add-only notice log, one row per email choice turned off, the member's language for emails, and each UTC day's email count.
+- `apps/notify/services.py` (128) Notice rules: make a notice, list and read a member's own, the email choices and "Download my data". Every read is of one member's rows; nobody sees another member's notices.
+- `apps/notify/signals.py` (12) Remember the language a member signs in with, so a notice email is written in it.
+- `apps/notify/static/notify/notify.css` (86) Notices and email choices: the list of cards, the New marker, the checkbox rows (tokens and logical properties only, so it mirrors in Hebrew and Arabic).
+- `apps/notify/templates/notify/_notice.html` (13) One notice in the list: unread ones carry a New chip and the button that marks them read; read ones show only their words.
+- `apps/notify/templates/notify/list.html` (31) My notices: newest first, each with its words, the page it leads to and a plain button to mark it read. Signed in only, always the member's own, noindex.
+- `apps/notify/templates/notify/preferences.html` (32) Email choices: one box per notice kind, ticked until the member turns it off. The notice in the app stays whatever is chosen. The link every notice email carries opens this page.
+- `apps/notify/tests/__init__.py` (0)
+- `apps/notify/tests/conftest.py` (46) Shared fixtures for notice tests: synthetic people at example.com, hours decided by a coordinator, and the founder's draft ceiling swapped for a small one.
+- `apps/notify/tests/test_data.py` (108) Notice data tests: what Download my data holds, what deleting an account removes, the staff count of the day's email and the draft numbers.
+- `apps/notify/tests/test_hooks.py` (199) Notice tests, the hours rules: a decision makes an in-app notice and, when allowed, one email that carries no more than needed; a member's choice and the day's ceiling keep the email back and never the notice.
+- `apps/notify/tests/test_pages.py` (161) Notice page tests: a visitor is sent to log in, a member sees and marks only their own notices, the header shows the unread count and the email choices save per kind.
+- `apps/notify/urls.py` (13) URLs for notices, mounted under each language prefix (paths and names: docs/SITEMAP.md).
+- `apps/notify/views.py` (62) Notice pages: the signed-in member's own list, the POSTs that mark notices read, and their email choices.
 
 ## apps/orgs
 - `apps/orgs/README.md` (30) orgs: nonprofits and businesses, their teams and admin approval (C2)
@@ -567,11 +593,11 @@ Open only the files a task needs.
 ## config
 - `config/__init__.py` (0)
 - `config/settings/__init__.py` (0)
-- `config/settings/base.py` (177) Settings shared by every environment; secrets and host names come from environment variables.
+- `config/settings/base.py` (179) Settings shared by every environment; secrets and host names come from environment variables.
 - `config/settings/dev.py` (28) Local development settings: debug on, SQLite, local hosts, private folder for claim documents, and the local-only crowd hero.
 - `config/settings/prod.py` (62) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
 - `config/settings/test.py` (16) Test settings: development settings plus fast password hashing, the test client host and a throw-away folder for claim documents.
-- `config/urls.py` (38) Root URL map: the health check, the web app manifest and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
+- `config/urls.py` (39) Root URL map: the health check, the web app manifest and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
 
 ## data
@@ -579,6 +605,7 @@ Open only the files a task needs.
 - `data/badges.json` (72) Badges per contribution type, each in tiers (docs/VISION.md section 7). A tier is earned for good: a member never loses a badge. Only badges whose measure is built are awarded today (see MEASURES in apps/profiles/badges.py); the others wait for the slice named in needs and show nothing until then. weeks_in_a_row is the longest run of calendar weeks (Monday to Sunday) that each hold at least one verified hour. Every threshold is the founder's to confirm.
 - `data/checkin.json` (7) Numbers for location evidence (slice H4, apps/checkin). reading_every_minutes: while a person is checked in with the day's page open and on screen, the page reads the position this often (the owner's number, 2026-10-30). recover_within_minutes: a missed check-out may end this long after the last reading inside the venue and still be verified by rule. outside_readings_allowed: readings outside the venue radius during a stay that still leave the hours verified by rule (0: any one sends them to the team). Every number is the founder's to confirm.
 - `data/levels.json` (26) The 20 fruit levels. Everyone who joins is a Better Volunteer with no fruit; verified hours earn the fruits (8 hours is one volunteering day, so level 1, Apple, starts at 8 h). Fruits run in alphabetical order from Apple to Watermelon, and every one has a real fruit emoji. Each level has its number, fruit (an emoji plus its name), colour (a custom property in apps/levels/static/levels/levels.css) and the cumulative verified hours needed. The hours rise unevenly on purpose, from one day to 2080 h, a full-time working year (40 h x 52 weeks); milestones: 40 h a work week, 80 h two weeks, 160 h four weeks, 480 h twelve weeks, 1040 h half a year. The founder set this shape on 2026-10-24 and chose 20 fruits from Apple to Watermelon on 2026-11-02; the exact hours are a proposal to confirm.
+- `data/notify.json` (7) Numbers for notices (slice E4, apps/notify). notice_emails_per_day: the most notice emails Better Volunteer sends in one UTC day. Resend Free allows resend_free_per_day in all, shared with the Mekong project, and sign-in emails never pass through this cap, so the default keeps well under half. Over the number a notice still appears in the app and its email is skipped and logged, never retried. notices_shown: how many of a member's newest notices the page lists (all stay in Download my data). Every number is the founder's to confirm.
 - `data/plans.json` (51) The four sponsorship plans of the owner's 2017 mock-up (docs/MOCKUPS.md). Numbers only: the words are built and translated in apps/sponsors/templates. Prices were left empty in the mock-up, so price is null until the founder sets it as {"amount": 100, "currency": "USD", "period": "month"}; money amounts need currency and legal review first (docs/PLAN.md). The mock-up gives gift cards as a range "1-10K"; the owner confirmed on 2026-10-25 that it counts gift cards (a number of cards), not an amount, so the page shows it as a count with no currency. Every plan lists the business as an official sponsor and shows its logo and links in rotation: those two rows are the same for all plans, so they are fixed in the page template, not here. launch_notice shows the line saying no business has joined yet and nothing can be redeemed: set it to false when the first business has joined and rewards can be redeemed.
 - `data/ratings.json` (20) Values the founder owns for reviews and endorsements (slice C8). min_public_ratings: the public approval share of a nonprofit's coordinators appears only from this many ratings (founder, 2026-10-27: 5; before that the ratings are private to the coordinator and the nonprofit's owners and admins). skills: what a coordinator may endorse a volunteer for; a volunteer accepts an endorsement before anyone else sees it.
 - `data/rewards.json` (27) What a member gets on the Rewards page (apps/rewards): a flat base discount for every Active member, plus one pool benefit for each of the 20 fruit levels of data/levels.json, with level-weighted pool access (founder's rule, docs/VISION.md section 3; it replaces the earlier 5% to 25% tiers). Active means 8 verified hours inside the last 365 days; the base discount is the same at every participating business and at every level. Each tier unlocks at its fruit level and stays unlocked at every higher level; every level from 1 to 20 has exactly one tier. Fields: level (1 to 20); kind (discount, merchandise_discount, free_merchandise, service or gift_card, in the order the guardrails set: a discount first, goods and services second, gift cards last); size (small, medium or large, a band in words); source (gift cards only: business, from one participating business, or shared, funded by several together); early_hours (how many hours before other members this level may claim from the pool); monthly_claims (the most pool claims a month). Kinds and size bands are words only, never an amount, a percent or a value per hour: amounts belong to the business plans (D1) and vouchers (D3), the pool itself arrives with G4 and G5, and nothing about rewards, tax or vouchers is final until Omer Hanegbi or Omri Siri has answered docs/PLAN.md. The owner asked on 2026-11-02 for one benefit window per level, Claim or Donate on each once unlocked, and a switch to donate all.
@@ -589,9 +616,9 @@ Open only the files a task needs.
 - `docs/HANDOFF.md` (40) Handoff — 2026-11-03
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
 - `docs/OPS.md` (81) Operations: Cloud Run, Neon and deploys (slice A2)
-- `docs/PLAN.md` (441) Better Volunteer — plan
+- `docs/PLAN.md` (453) Better Volunteer — plan
 - `docs/RESEARCH.md` (120) Research: identity providers, data sources and trademark searches (2026-10-30)
-- `docs/SITEMAP.md` (115) Site map and navigation
+- `docs/SITEMAP.md` (118) Site map and navigation
 - `docs/SPRINT.md` (136) Build sprint: the prompt for a build session
 - `docs/STORAGE-PROMPT.md` (88) Go-live prompt: private storage for claim documents (slice G1c)
 - `docs/VISION.md` (317) Better Volunteer — vision and product spec (founder's direction of 2026-10-25)

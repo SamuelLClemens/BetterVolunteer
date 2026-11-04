@@ -35,4 +35,5 @@ urlpatterns += i18n_patterns(
     path("", include("apps.rewards.urls")),
     path("", include("apps.sponsors.urls")),
     path("", include("apps.social.urls")),
+    path("", include("apps.notify.urls")),
 )

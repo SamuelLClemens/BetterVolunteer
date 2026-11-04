@@ -1,0 +1,86 @@
+/* Notices and email choices: the list of cards, the New marker, the checkbox rows (tokens and logical properties only, so it mirrors in Hebrew and Arabic). */
+.notices-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  margin-block-end: var(--s-4);
+}
+
+.notices-bar h2 {
+  flex: 1 1 auto;
+  margin: 0;
+}
+
+.notices-list {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notice {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-4);
+}
+
+.notice-new {
+  border-inline-start: 4px solid var(--c-orange);
+}
+
+.notice-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+}
+
+.notice-head h3,
+.notice p {
+  margin: 0;
+}
+
+.notice-chip {
+  --tone: var(--c-orange);
+}
+
+.notice-when,
+.notices-note,
+.notices-about {
+  color: var(--text-muted);
+}
+
+.notices-about {
+  font-weight: normal;
+}
+
+.notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.notices-note {
+  margin: var(--s-4) 0 0;
+}
+
+.notices-form {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-5) var(--s-4);
+}
+
+.notices-kinds {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.notices-kinds legend {
+  margin-block-end: var(--s-3);
+  font-weight: var(--fw-strong);
+}
