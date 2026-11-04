@@ -1,0 +1,8 @@
+{# The waiting-list offer beside every "by invitation" note: a link, and when the Join page still holds a typed address, a button that carries it in a POST (never in a URL). #}
+{% load i18n %}{% url 'waitlist:join' as waitlist_url %}{% if waitlist_url %}<div class="wl-offer">
+  <p>{% translate "Not invited yet?" %} <a href="{{ waitlist_url }}{% if door %}?as={{ door|urlencode }}{% endif %}">{% translate "Join the waiting list" %}</a></p>
+  {% if email %}<form method="post" action="{{ waitlist_url }}">{% csrf_token %}
+    <input type="hidden" name="email" value="{{ email }}"><input type="hidden" name="door" value="{{ door|default:'member' }}"><input type="hidden" name="prefill" value="1">
+    <button class="btn btn-outline" type="submit">{% translate "Join the waiting list with this address" %}</button>
+  </form>{% endif %}
+</div>{% endif %}
