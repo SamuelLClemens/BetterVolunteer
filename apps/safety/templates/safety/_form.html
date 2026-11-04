@@ -1,0 +1,16 @@
+{# The report form itself, used on its own page and inside the Report this profile control: a labelled reason, an optional note and one button. A plain POST, so it works without JavaScript; `id` keeps the field ids apart when it appears twice. #}
+{% load i18n %}<form class="form safety-form" method="post" action="{{ action }}">{% csrf_token %}
+  {% if form.non_field_errors %}<ul class="errorlist" role="alert"><li>{{ form.non_field_errors.0 }}</li></ul>{% endif %}
+  <div class="field">
+    <label for="{{ id }}-reason">{{ form.reason.label }}</label>
+    <select name="reason" id="{{ id }}-reason" required{% if form.reason.errors %} aria-invalid="true"{% endif %}>{% for code, words in form.fields.reason.choices %}<option value="{{ code }}"{% if form.reason.value == code %} selected{% endif %}>{{ words }}</option>{% endfor %}</select>
+    {% if form.reason.errors %}<ul class="errorlist" role="alert"><li>{{ form.reason.errors.0 }}</li></ul>{% endif %}
+  </div>
+  <div class="field">
+    <label for="{{ id }}-note">{{ form.note.label }}</label>
+    <textarea name="note" id="{{ id }}-note" rows="3" maxlength="{{ form.fields.note.max_length }}"{% if form.note.errors %} aria-invalid="true"{% endif %}>{{ form.note.value|default_if_none:"" }}</textarea>
+    <p class="help">{% blocktranslate trimmed with count=form.fields.note.max_length %}Plain text, at most {{ count }} characters. Do not add anyone's contact details.{% endblocktranslate %}</p>
+    {% if form.note.errors %}<ul class="errorlist" role="alert"><li>{{ form.note.errors.0 }}</li></ul>{% endif %}
+  </div>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Send report" %}</button></div>
+</form>

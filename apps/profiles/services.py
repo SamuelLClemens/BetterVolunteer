@@ -11,6 +11,7 @@ from apps.accounts import services as accounts
 from apps.events.models import EventCause
 from apps.hours.models import HourEntry
 from apps.levels import services as levels
+from apps.safety import hide
 from apps.social import invite
 
 from . import badges, thermometer
@@ -49,10 +50,10 @@ def find(handle):
 
 
 def can_view(viewer, profile):
-    """The owner always; anyone else (a visitor included) only while the profile is public and the account active."""
+    """The owner always; anyone else (a visitor included, staff too) only while the profile is public, the account active and the page not hidden by our team (E3a)."""
     if viewer is not None and viewer.is_authenticated and viewer.pk == profile.user_id:
         return True
-    return profile.visibility == PUBLIC and profile.user.is_active
+    return profile.visibility == PUBLIC and profile.user.is_active and not hide.is_hidden(profile)
 
 
 def set_visibility(user, visibility):

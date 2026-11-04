@@ -1,6 +1,6 @@
 {# The contributions profile: name, fruit badge, level and the wide thermometer, stat tiles from verified hours, badges, and (on the owner's own page) who may see it and the share card. A public page also carries Open Graph tags so a shared link previews; every profile page is noindex. #}
 {% extends "core/base.html" %}
-{% load i18n static ratings %}
+{% load i18n static ratings safety %}
 {% block title %}{% if owner_view %}{% translate "My profile" %} · {{ block.super }}{% else %}{{ og.title }}{% endif %}{% endblock %}
 {% block description %}{% if owner_view %}{{ block.super }}{% else %}{{ og.description }}{% endif %}{% endblock %}
 {% block meta %}<meta name="robots" content="noindex, nofollow">
@@ -14,17 +14,18 @@
   <meta property="og:image:height" content="200">
   <meta property="og:image:alt" content="{% translate 'Better Volunteer logo' %}">
   <meta name="twitter:card" content="summary">{% endif %}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'profiles/thermo.css' %}"><link rel="stylesheet" href="{% static 'profiles/profile.css' %}"><link rel="stylesheet" href="{% static 'ratings/ratings.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'profiles/thermo.css' %}"><link rel="stylesheet" href="{% static 'profiles/profile.css' %}"><link rel="stylesheet" href="{% static 'ratings/ratings.css' %}"><link rel="stylesheet" href="{% static 'safety/safety.css' %}">{% endblock %}
 {% block main_class %}profile-page{% endblock %}
 {% block content %}
 {% if is_owner and not owner_view %}<div class="section profile-section"><p class="profile-note" role="note">{% if profile.is_public %}{% translate "This is how others see your profile." %}{% else %}{% translate "Only you can see this page, because your profile is private." %}{% endif %} <a href="{% url 'profiles:me' %}">{% translate "Back to my profile" %}</a></p></div>{% endif %}
 
+{% if is_owner %}{% hidden_notice user %}{% endif %}
 <article class="profile" aria-labelledby="page-title">
   {% include "profiles/_header.html" %}
   {% include "profiles/_tiles.html" %}
   {% include "profiles/_badges.html" %}
   {% profile_endorsements profile.user owner_view %}
   {% if owner_view %}{% include "profiles/_visibility.html" %}{% include "profiles/_share.html" %}
-  {% elif not is_owner %}{% include "profiles/_join.html" %}{% endif %}
+  {% elif not is_owner %}{% include "profiles/_join.html" %}{% report_profile profile.handle %}{% endif %}
 </article>
 {% endblock %}

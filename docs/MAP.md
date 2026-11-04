@@ -333,7 +333,7 @@ Open only the files a task needs.
 - `apps/media/tests/test_view.py` (158) E1 acceptance: who may fetch an image at /images/<key>/ (owner yes; another member, staff and anonymous no), the headers, no bucket address, off without the storage.
 - `apps/media/urls.py` (10) URL for stored images, mounted outside the language prefixes so one image has one address (path and name: docs/SITEMAP.md).
 - `apps/media/views.py` (32) Serves a stored image through our own domain (E1): the bytes are streamed from private storage, so `img-src` stays 'self' and no address ever points at the bucket.
-- `apps/media/visibility.py` (16) Who may fetch an image (E1): its owner, and nobody else unless a rule is registered for the image's kind. Default deny; E1b registers the photo of a public profile.
+- `apps/media/visibility.py` (20) Who may fetch an image (E1): its owner, and nobody else unless a rule is registered for the image's kind. Default deny; E1b registers the photo of a public profile. An image our team hid (E3a) is the owner's alone, whatever a rule says.
 
 ## apps/notify
 - `apps/notify/README.md` (12) notify: notices in the app, email per kind, and the day's email count (E4)
@@ -456,7 +456,7 @@ Open only the files a task needs.
 - `apps/profiles/apps.py` (7) App registration for profiles: the member's contributions profile, its thermometer and badges, and who may see it (slice C10).
 - `apps/profiles/badges.py` (130) Badges per contribution type in tiers, read once from data/badges.json (DRAFT). Only badges whose measure is built are awarded; a tier once earned is never lost because the measure is the best the member ever reached.
 - `apps/profiles/models.py` (32) A member's profile settings: a random public handle and who may see the page (private until the member chooses otherwise). The numbers on the page are computed from verified hours, never stored.
-- `apps/profiles/services.py` (156) Profile rules: who may see a profile (the owner always; everyone else only while the owner has made it public), the numbers on the page worked out from verified hours, and the badges they earn.
+- `apps/profiles/services.py` (157) Profile rules: who may see a profile (the owner always; everyone else only while the owner has made it public), the numbers on the page worked out from verified hours, and the badges they earn.
 - `apps/profiles/static/profiles/profile.css` (285) Contributions profile: the header card (avatar, name, badge, thermometer), stat tiles, badges, the visibility choice and the share card; one column on phones (logical properties only).
 - `apps/profiles/static/profiles/thermo.css` (35) Thermometer: the compact bar's caption and the profile's wide bar with its caption above; fills use the colour of the fruit being climbed towards and the bar itself is the shared .thermo progress (logical properties only, so it fills from the right in Hebrew and Arabic).
 - `apps/profiles/templates/profiles/_badges.html` (11) Badges earned, each at its highest tier. Owners with none see the nearest goal; others see nothing until a badge is earned. The goal sentence is written for the measure that exists today (weeks in a row); add one per measure as others are built.
@@ -467,7 +467,7 @@ Open only the files a task needs.
 - `apps/profiles/templates/profiles/_thermo_wide.html` (10) The wide thermometer (the profile): "N h to <next fruit>" and the next level above a full-width native progress element in the colour of the fruit being climbed towards, so it takes one short row instead of a tall tube. Use it through `{% thermo_wide standing %}`; the page loads levels/levels.css and profiles/thermo.css.
 - `apps/profiles/templates/profiles/_tiles.html` (15) Stat tiles built only from records that exist today: verified hours, days volunteered, nonprofits and causes. Reviews, endorsements, people invited and benefits donated get tiles when their slices exist.
 - `apps/profiles/templates/profiles/_visibility.html` (14) Who sees the profile: only the owner (the default) or anyone with the link; says exactly what a public page shows and what it never shows. A plain POST form, so it works without JavaScript.
-- `apps/profiles/templates/profiles/profile.html` (30) The contributions profile: name, fruit badge, level and the wide thermometer, stat tiles from verified hours, badges, and (on the owner's own page) who may see it and the share card. A public page also carries Open Graph tags so a shared link previews; every profile page is noindex.
+- `apps/profiles/templates/profiles/profile.html` (31) The contributions profile: name, fruit badge, level and the wide thermometer, stat tiles from verified hours, badges, and (on the owner's own page) who may see it and the share card. A public page also carries Open Graph tags so a shared link previews; every profile page is noindex.
 - `apps/profiles/templatetags/__init__.py` (0)
 - `apps/profiles/templatetags/profiles.py` (19) Template tags for the thermometer, so any page with a member's standing can draw it: the compact bar (home, the share card) and the wide bar with its caption (the profile).
 - `apps/profiles/tests/__init__.py` (0)
@@ -564,6 +564,37 @@ Open only the files a task needs.
 - `apps/rewards/urls.py` (16) URLs for the member Rewards page and its saved choices, the Donate page, Perks near me and the business's pledge and Scan pages, mounted under each language prefix (paths and names: docs/SITEMAP.md).
 - `apps/rewards/views.py` (85) The member's Rewards page (the Donate my benefits switch first, then every level's benefit, locked or unlocked for the signed-in person, with plain-link filters), the Claim or Donate choice for one level, the public Donate page and Perks near me, the public list and map of businesses that took the pledge.
 
+## apps/safety
+- `apps/safety/README.md` (13) safety: report and hide for profiles and images (E3a)
+- `apps/safety/__init__.py` (0)
+- `apps/safety/admin.py` (271) Staff tools for report and hide (E3a). Reports: the open ones first, with the item, the reason, how many reports it has and who reported; a one-click Hide and a "reviewed, no action" mark. Hide lines: the add-only history, and a form to hide or show a profile (by handle) or an image (by number). Nothing here edits or deletes a record.
+- `apps/safety/adminviews.py` (22) The admin's own way to look at a reported image (E3a): the only place staff see a member's image, and only an image somebody reported. It is not `/images/<key>/`, which stays closed to staff.
+- `apps/safety/apps.py` (10) App registration for safety: the data export, the clean-up of free text when an item's account is deleted, and the two notice kinds (slice E3a).
+- `apps/safety/config.py` (46) The founder's draft numbers and word lists for report and hide, read once from data/safety.json (DRAFT: founder to confirm).
+- `apps/safety/export.py` (38) Part of "Download my data" (E3a): the reports the member made (their own words only) and when our team hid or showed something of theirs, with the reason. Never who reported, never a staff note or a staff member.
+- `apps/safety/forms.py` (20) The report form (E3a): a reason from the founder's list and an optional short plain-text note.
+- `apps/safety/hide.py` (124) Hide and show a profile or an image (E3a): the state is the newest line of the item, `set_hidden` adds a line and settles the item's open reports, and `for_owner` is what the owner is told. Hiding deletes nothing; staff do it in the admin.
+- `apps/safety/models.py` (106) Report and hide records (E3a): a member's report of a profile or an image, the add-only line for each time staff hide or show an item, how a report was settled, and each member's count of reports sent today. Reports and hide lines are never edited or deleted by the app.
+- `apps/safety/notices.py` (67) The two notice kinds of E3a, through E4: an item of the member was hidden, or shown again. In the app only (no email); the words hold the reason's name and never the reporter, a note or a staff member.
+- `apps/safety/reports.py` (64) Reporting a profile or an image (E3a): the one rule `file`. Whatever the outcome (recorded, a repeat, your own, something you cannot see, something that does not exist) the caller answers the same neutral thanks, so a report cannot be used to find out what exists. The daily limit counts every send for the same reason.
+- `apps/safety/signals.py` (18) When an account is deleted, its profile and images go with it; reports and hide lines about them stay, with the item link cleared (a foreign key set to null) and the free-text notes erased, so nothing personal is kept (E3a; legal item 37).
+- `apps/safety/static/safety/safety.css` (55) Report and hide (E3a): the report control, its form page, the thanks page and the owner's hidden notice. Tokens and logical properties only, so it mirrors in Hebrew and Arabic.
+- `apps/safety/templates/safety/_form.html` (16) The report form itself, used on its own page and inside the Report this profile control: a labelled reason, an optional note and one button. A plain POST, so it works without JavaScript; `id` keeps the field ids apart when it appears twice.
+- `apps/safety/templates/safety/_hidden.html` (8) What the owner reads on their own profile when our team hid something of theirs: one card per item with the reason's words and what they can do. Never who reported and never a staff note.
+- `apps/safety/templates/safety/_report_profile.html` (9) The report control at the foot of another member's public profile: a signed-in member opens a short form (plain POST); a visitor gets a link that asks them to sign in first and then brings them to the same form.
+- `apps/safety/templates/safety/report.html` (18) The report form page for a profile or an image: a reason and an optional note. It shows nothing about the item (not even its name), so it is the same page for every handle or key; the send always ends on the neutral thanks.
+- `apps/safety/templates/safety/thanks.html` (17) The one neutral thanks after any report: it says the same whether the report was recorded, repeated, about your own page, about something you could not see or about something that is not there.
+- `apps/safety/templatetags/__init__.py` (0)
+- `apps/safety/templatetags/safety.py` (26) Template tags for report and hide (E3a): the report control on a public profile, and the notice an owner reads when something of theirs is hidden.
+- `apps/safety/tests/__init__.py` (0)
+- `apps/safety/tests/conftest.py` (54) Shared fixtures for report and hide tests: synthetic people at example.com (Olive owns a public profile and an image, Otto and Rita are other members, Sam is staff), a registered visibility rule that says yes, and the helpers that file and read reports.
+- `apps/safety/tests/test_accounts.py` (78) E3a acceptance, accounts: deleting an account does not crash on its reports and hides and keeps no personal text; a deleted reporter's reports stay with the link cleared; the data export holds a member's own reports and the hide history of their own items, never anyone else's.
+- `apps/safety/tests/test_admin.py` (194) E3a acceptance, the staff view: the admin lists open reports with the item, reason, count and reporter; one action hides an item and settles its reports; another marks reports reviewed, no action; a hide or show form takes a handle or an image number; every change is an add-only line; a report's note is escaped; only staff see a reported image, and only through the admin.
+- `apps/safety/tests/test_hide.py` (155) E3a acceptance, hide: a hidden image leaves the public path on the next request even when a rule allows it; a hidden profile is a 404 to everyone but its owner, who reads the reason; unhide restores; every change leaves an audit line; the owner is told through E4 without the reporter or a staff note.
+- `apps/safety/tests/test_reports.py` (211) E3a acceptance, reports: a member cannot report themselves; a visitor is sent to sign in; a second report is not counted twice; the daily limit blocks the next one; a report about something the reporter cannot see answers exactly like one about something that does not exist; nobody reads another member's report; a note is cut and never trusted.
+- `apps/safety/urls.py` (12) URLs for report and hide, mounted under each language prefix (paths and names: docs/SITEMAP.md). Hiding is done in the admin and has no page here.
+- `apps/safety/views.py` (56) Report pages (E3a): the form for a profile (`/u/<handle>/report/`) or an image, the POST that files a report and the one neutral thanks every send ends on. The form page says nothing about the item, so it is the same for every handle or key.
+
 ## apps/social
 - `apps/social/README.md` (10) social: people you may have met, follow and invite a friend (C12)
 - `apps/social/__init__.py` (0)
@@ -614,11 +645,11 @@ Open only the files a task needs.
 ## config
 - `config/__init__.py` (0)
 - `config/settings/__init__.py` (0)
-- `config/settings/base.py` (180) Settings shared by every environment; secrets and host names come from environment variables.
+- `config/settings/base.py` (181) Settings shared by every environment; secrets and host names come from environment variables.
 - `config/settings/dev.py` (34) Local development settings: debug on, SQLite, local hosts, private folder for claim documents and images, and the local-only crowd hero.
 - `config/settings/prod.py` (62) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
 - `config/settings/test.py` (20) Test settings: development settings plus fast password hashing, the test client host and throw-away folders for claim documents and images.
-- `config/urls.py` (40) Root URL map: the health check, the web app manifest and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
+- `config/urls.py` (41) Root URL map: the health check, the web app manifest and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
 
 ## data
@@ -631,6 +662,7 @@ Open only the files a task needs.
 - `data/plans.json` (51) The four sponsorship plans of the owner's 2017 mock-up (docs/MOCKUPS.md). Numbers only: the words are built and translated in apps/sponsors/templates. Prices were left empty in the mock-up, so price is null until the founder sets it as {"amount": 100, "currency": "USD", "period": "month"}; money amounts need currency and legal review first (docs/PLAN.md). The mock-up gives gift cards as a range "1-10K"; the owner confirmed on 2026-10-25 that it counts gift cards (a number of cards), not an amount, so the page shows it as a count with no currency. Every plan lists the business as an official sponsor and shows its logo and links in rotation: those two rows are the same for all plans, so they are fixed in the page template, not here. launch_notice shows the line saying no business has joined yet and nothing can be redeemed: set it to false when the first business has joined and rewards can be redeemed.
 - `data/ratings.json` (20) Values the founder owns for reviews and endorsements (slice C8). min_public_ratings: the public approval share of a nonprofit's coordinators appears only from this many ratings (founder, 2026-10-27: 5; before that the ratings are private to the coordinator and the nonprofit's owners and admins). skills: what a coordinator may endorse a volunteer for; a volunteer accepts an endorsement before anyone else sees it.
 - `data/rewards.json` (27) What a member gets on the Rewards page (apps/rewards): a flat base discount for every Active member, plus one pool benefit for each of the 20 fruit levels of data/levels.json, with level-weighted pool access (founder's rule, docs/VISION.md section 3; it replaces the earlier 5% to 25% tiers). Active means 8 verified hours inside the last 365 days; the base discount is the same at every participating business and at every level. Each tier unlocks at its fruit level and stays unlocked at every higher level; every level from 1 to 20 has exactly one tier. Fields: level (1 to 20); kind (discount, merchandise_discount, free_merchandise, service or gift_card, in the order the guardrails set: a discount first, goods and services second, gift cards last); size (small, medium or large, a band in words); source (gift cards only: business, from one participating business, or shared, funded by several together); early_hours (how many hours before other members this level may claim from the pool); monthly_claims (the most pool claims a month). Kinds and size bands are words only, never an amount, a percent or a value per hour: amounts belong to the business plans (D1) and vouchers (D3), the pool itself arrives with G4 and G5, and nothing about rewards, tax or vouchers is final until Omer Hanegbi or Omri Siri has answered docs/PLAN.md. The owner asked on 2026-11-02 for one benefit window per level, Claim or Donate on each once unlocked, and a switch to donate all.
+- `data/safety.json` (20) Report and hide for profiles and images (slice E3a, apps/safety). reports_per_day: the most reports one member may send in a UTC day (every send counts, including one about something that is not there, so a report cannot be used to find out what exists). note_max_length: the longest optional note a reporter may add (the note is plain text, never put in an email or a notice). reasons: the fixed list a reporter picks from; staff use the same list when they hide, so a report's reason becomes the hide reason in one click, and the owner is shown the reason's words. restore_reasons: the fixed list staff pick from when they show an item again. Every number and word here is the founder's to confirm (docs/PLAN.md, legal item 37).
 - `data/social.json` (8) Numbers for the community page (slice C12, apps/social). suggestion_window_days: a volunteer day older than this no longer produces a suggestion (a person already met can still be followed). max_suggestions: people listed under People you may have met. max_day_size: a volunteer day with more verified volunteers than this produces no suggestions at all (a crowd is not a meeting). max_following: people one member can follow. Every number is the founder's to confirm.
 
 ## docs
@@ -639,9 +671,9 @@ Open only the files a task needs.
 - `docs/IMAGES-PROMPT.md` (93) Go-live prompt: private storage for profile photos and banners (slice E1)
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
 - `docs/OPS.md` (81) Operations: Cloud Run, Neon and deploys (slice A2)
-- `docs/PLAN.md` (462) Better Volunteer — plan
+- `docs/PLAN.md` (477) Better Volunteer — plan
 - `docs/RESEARCH.md` (120) Research: identity providers, data sources and trademark searches (2026-10-30)
-- `docs/SITEMAP.md` (119) Site map and navigation
+- `docs/SITEMAP.md` (123) Site map and navigation
 - `docs/SPRINT.md` (136) Build sprint: the prompt for a build session
 - `docs/STORAGE-PROMPT.md` (88) Go-live prompt: private storage for claim documents (slice G1c)
 - `docs/VISION.md` (317) Better Volunteer — vision and product spec (founder's direction of 2026-10-25)

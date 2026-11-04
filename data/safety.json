@@ -1,0 +1,20 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "Report and hide for profiles and images (slice E3a, apps/safety). reports_per_day: the most reports one member may send in a UTC day (every send counts, including one about something that is not there, so a report cannot be used to find out what exists). note_max_length: the longest optional note a reporter may add (the note is plain text, never put in an email or a notice). reasons: the fixed list a reporter picks from; staff use the same list when they hide, so a report's reason becomes the hide reason in one click, and the owner is shown the reason's words. restore_reasons: the fixed list staff pick from when they show an item again. Every number and word here is the founder's to confirm (docs/PLAN.md, legal item 37).",
+  "reports_per_day": 10,
+  "note_max_length": 300,
+  "reasons": [
+    {"code": "offensive", "label": "Hateful, offensive or violent"},
+    {"code": "harassment", "label": "Harassment or threats"},
+    {"code": "private_info", "label": "Shows someone's private information"},
+    {"code": "impersonation", "label": "Pretends to be another person or organization"},
+    {"code": "explicit", "label": "Sexual or graphic content"},
+    {"code": "spam", "label": "Spam or advertising"},
+    {"code": "other", "label": "Something else"}
+  ],
+  "restore_reasons": [
+    {"code": "mistake", "label": "It was hidden by mistake"},
+    {"code": "changed", "label": "The owner changed it"},
+    {"code": "reviewed", "label": "Our team looked again and it is fine"}
+  ]
+}

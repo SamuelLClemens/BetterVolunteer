@@ -1,0 +1,55 @@
+/* Report and hide (E3a): the report control, its form page, the thanks page and the owner's hidden notice. Tokens and logical properties only, so it mirrors in Hebrew and Arabic. */
+.safety-form {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.safety-page .section {
+  max-inline-size: 48rem; /* the page head's text column (46rem) plus the section's own side padding */
+}
+
+.safety-form select,
+.safety-form textarea {
+  inline-size: 100%;
+}
+
+.safety-back {
+  margin-block-start: var(--s-4);
+}
+
+.safety-back a,
+.safety-report a {
+  color: var(--link);
+  font-weight: 700;
+}
+
+.safety-report .form {
+  margin-block-end: 0;
+}
+
+.safety-report summary {
+  cursor: pointer;
+  color: var(--link);
+  font-weight: 700;
+}
+
+.safety-report details[open] > summary {
+  margin-block-end: var(--s-4);
+}
+
+.safety-hidden {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.safety-card {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-4);
+  border-inline-start: 4px solid var(--c-orange);
+}
+
+.safety-card h2,
+.safety-card p {
+  margin: 0;
+}
