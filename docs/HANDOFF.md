@@ -33,8 +33,8 @@ Two tracks run in separate sessions. Each edits only its own section below.
 
 ## Open decisions (need the user)
 1. Legal (Omer Hanegbi or Omri Siri): is a self-confirmed 18+ box enough; export and deletion retention.
-2. Shared rate-limit cache for production — recommended: a database cache table.
-3. Who approves organizations: run `PROJECT_ID=bettervolunteer-prod-4817 STAFF_EMAIL=<address> bash scripts/make-staff-login.sh` in the Terminal (random password to the clipboard, never printed; also resets it); the admin at `/en/admin/` signs in with email and password.
+2. Shared rate-limit cache for production — recommended and built (draft PR `feat/security-hardening`): a database cache table `bv_cache`; merging that PR approves it (`docs/OPS.md`, Security hardening).
+3. Who approves organizations: run `PROJECT_ID=bettervolunteer-prod-4817 STAFF_EMAIL=<address> bash scripts/make-staff-login.sh` in the Terminal (random password to the clipboard, never printed; also resets it). The admin at `/en/admin/` no longer takes that password (`feat/security-hardening`): staff sign in at `/en/login/` with the emailed link or a passkey, then open it; whether staff keep a password is open (`docs/OPS.md`, Owner actions).
 
 ## Next session prompt (go-live)
 > Go-live: Read CLAUDE.md, docs/HANDOFF.md and docs/GO-LIVE.md. Continue at the first unfinished go-live step above. The owner is new to this: one small step per message with reply buttons, plain words, the macOS Terminal app, never ask them to paste a secret; check each step yourself with `dig`, `curl` and `gcloud`. Done when `python3 scripts/smoke.py https://bettervolunteer.org` passes 8/8 and .com redirects with a 301.

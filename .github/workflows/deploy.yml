@@ -42,6 +42,9 @@ jobs:
       # Optional repository variable (docs/OPS.md, Backups): the private bucket for database backups. Unset skips the backup before migrating.
       BACKUP_JOB: bv-backup
       BACKUP_BUCKET: ${{ vars.BACKUP_BUCKET }}
+      # Optional repository variable (docs/OPS.md, Rotating the secret key): set to 1 once secret bv-django-secret-key-fallbacks exists, so the
+      # service reads the retired keys from it. Unset leaves the list empty. The deploy replaces every secret reference, so set it here, not by hand.
+      SECRET_KEY_FALLBACKS_ENABLED: ${{ vars.SECRET_KEY_FALLBACKS_ENABLED }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -103,11 +106,14 @@ jobs:
         if: env.BACKUP_BUCKET == ''
         run: echo "::warning::No backup was taken before migrating, because the repository variable BACKUP_BUCKET is not set (docs/OPS.md, Backups)."
       # The migration job uses Neon's direct (unpooled) connection; the service uses the pooled one.
+      # After migrate it makes the table the sign-in rate limits are kept in (CACHES in config/settings/base.py); createcachetable does
+      # nothing when the table exists. The service only moves to the new image after this job succeeds, so it never meets a missing table.
+      # `^@^` makes @ the list separator for --args, so the second argument can hold spaces and &&.
       - name: Migrate the database
         run: |
           gcloud run jobs deploy "$MIGRATE_JOB" --region "$REGION" --image "$IMAGE" \
             --service-account "bv-runtime@${PROJECT_ID}.iam.gserviceaccount.com" \
-            --command python --args manage.py,migrate,--noinput \
+            --command sh --args "^@^-c@python manage.py migrate --noinput && python manage.py createcachetable" \
             --set-secrets DATABASE_URL=bv-database-url-direct:latest,DJANGO_SECRET_KEY=bv-django-secret-key:latest \
             --set-env-vars "^@^DJANGO_ALLOWED_HOSTS=${HOSTS}" \
             --memory 512Mi --max-retries 0 --task-timeout 600s
@@ -123,6 +129,8 @@ jobs:
             ENVVARS="${ENVVARS}@DJANGO_EMAIL_HOST=smtp.resend.com@DJANGO_EMAIL_PORT=587@DJANGO_EMAIL_USER=resend"
           fi
           [ -z "${CLAIM_BUCKET}" ] || ENVVARS="${ENVVARS}@BV_CLAIM_BUCKET=${CLAIM_BUCKET}"
+          # Retired secret keys (comma-separated, one secret) after a rotation; the service account must be allowed to read the secret.
+          [ "${SECRET_KEY_FALLBACKS_ENABLED}" != "1" ] || SM_REFS="${SM_REFS},DJANGO_SECRET_KEY_FALLBACKS=bv-django-secret-key-fallbacks:latest"
           gcloud run deploy "$SERVICE" --region "$REGION" --image "$IMAGE" \
             --service-account "bv-runtime@${PROJECT_ID}.iam.gserviceaccount.com" \
             --port 8080 --cpu 1 --memory 512Mi --cpu-boost --concurrency 8 --timeout 60s \

@@ -194,7 +194,7 @@ Members sign in with a passkey or an emailed code, so production cannot work for
 5. [You and Claude] Join the pilot list in the admin, request a sign-in code on https://bettervolunteer.org and confirm that the email arrives. Switch `EMAIL_ENABLED` off (`gh variable delete EMAIL_ENABLED`) to return to no email.
 
 ## Phase 7b: a staff login for the admin [You]
-Organisations wait for approval in the admin (`/en/admin/`, Organizations). In the Terminal app, from the project folder, run `PROJECT_ID=bettervolunteer-prod-4817 STAFF_EMAIL=<your address> bash scripts/make-staff-login.sh`. It makes a random password, puts it on the clipboard (never printed), waits while you save it in your password manager, creates the staff user with a one-off Cloud Run job, then deletes the job and the temporary secret. Run it again to reset the password.
+Organisations wait for approval in the admin (`/en/admin/`, Organizations). In the Terminal app, from the project folder, run `PROJECT_ID=bettervolunteer-prod-4817 STAFF_EMAIL=<your address> bash scripts/make-staff-login.sh`. It makes a random password, puts it on the clipboard (never printed), waits while you save it in your password manager, creates the staff user with a one-off Cloud Run job, then deletes the job and the temporary secret. Run it again to reset the password. Since `feat/security-hardening` the admin does not ask for this password: sign in at `/en/login/` with the emailed link (or a passkey), then open `/en/admin/`.
 
 ## Phase 8: final checks [Claude]
 | Check | Command | Expected |

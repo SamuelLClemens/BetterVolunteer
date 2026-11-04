@@ -1,5 +1,6 @@
-"""Root URL map: the health check, the web app manifest and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language)."""
+"""Root URL map: the health check, the web app manifest and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language); the admin signs in through the site's own sign-in."""
 
+from allauth.account.decorators import secure_admin_login
 from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
 from django.urls import include, path
@@ -7,6 +8,11 @@ from django.urls import include, path
 from apps.accounts.urls import allauth_urlpatterns
 from apps.core.views import health, manifest
 from apps.levels import views as levels
+
+# Staff reach /<language>/admin/ only through the normal sign-in (emailed link or code, passkey, authenticator app, allauth's limits):
+# an anonymous visitor is sent to Log in, a signed-in member who is not staff gets a 403, and the admin's own password form is gone.
+# Must run before `admin.site.urls` is read below, because the admin URL list is built from `admin.site.login`.
+admin.site.login = secure_admin_login(admin.site.login)
 
 urlpatterns = [
     path("health", health, name="health"),

@@ -9,6 +9,13 @@ from django.utils.csp import CSP
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")
+# Retired keys, comma-separated, most recent first. Signatures and authenticator-app secrets made under them still verify and decrypt
+# (apps/accounts/crypto.py), so DJANGO_SECRET_KEY can change without locking anyone out. Empty until a rotation (docs/OPS.md).
+SECRET_KEY_FALLBACKS = [
+    key.strip()
+    for key in os.environ.get("DJANGO_SECRET_KEY_FALLBACKS", "").split(",")
+    if key.strip()
+]
 DEBUG = False
 ALLOWED_HOSTS = [h.strip() for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(",") if h]
 
@@ -80,6 +87,17 @@ TEMPLATES = [
 ]
 
 DATABASES = {"default": dj_database_url.config(default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}")}
+# One store for allauth's rate limits and locks that every Cloud Run instance shares: a table in the main database. Without it each
+# instance counts alone (the default cache lives in one process), so the limits multiply with the instances. The table is made by
+# `manage.py createcachetable` after `migrate` (the deploy job and scripts/dev.sh run it; the test runner makes it by itself).
+# Django culls a third of the rows at random once a table passes MAX_ENTRIES (default 300), which would drop live counters.
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+        "LOCATION": "bv_cache",
+        "OPTIONS": {"MAX_ENTRIES": 10000},
+    }
+}
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 AUTH_USER_MODEL = "accounts.User"
 AUTHENTICATION_BACKENDS = [
@@ -151,6 +169,10 @@ ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED = True
 ACCOUNT_EMAIL_VERIFICATION_BY_CODE_TIMEOUT = 600
 ACCOUNT_LOGIN_BY_CODE_ENABLED = True
 ACCOUNT_LOGIN_BY_CODE_TIMEOUT = 600
+# By default allauth emails "no account for this address" to anyone who asks for a sign-in code, so one visitor can spend the day's
+# email quota (Resend Free: 100 a day, shared with Mekong) and block sign-in for everyone. An unknown address gets the same
+# screens as a real one and no email at all.
+ACCOUNT_EMAIL_UNKNOWN_ACCOUNTS = False
 ACCOUNT_SESSION_REMEMBER = True
 ACCOUNT_EMAIL_SUBJECT_PREFIX = "[Better Volunteer] "
 MFA_ADAPTER = "apps.accounts.adapter.MfaAdapter"
