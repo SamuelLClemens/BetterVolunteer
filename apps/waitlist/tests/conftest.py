@@ -26,7 +26,8 @@ FORM = {
 
 
 @pytest.fixture(autouse=True)
-def _fresh_rate_limits():
+def _fresh_rate_limits(db):
+    # `db`: the shared cache is a database table (CACHES, config/settings/base.py), so clearing it needs the database.
     cache.clear()
 
 
