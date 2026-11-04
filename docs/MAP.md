@@ -15,7 +15,7 @@ Open only the files a task needs.
 
 ## .github
 - `.github/workflows/backup.yml` (40) Nightly copy of the database to the private backup bucket, proven to restore into a scratch database (docs/OPS.md, Backups). Also runnable by hand.
-- `.github/workflows/deploy.yml` (137) Deploy to Cloud Run after the guards pass on main: build, push, migrate Neon, update the service, smoke test the live URL.
+- `.github/workflows/deploy.yml` (141) Deploy to Cloud Run after the guards pass on main: build, push, migrate Neon, update the service, smoke test the live URL.
 - `.github/workflows/guards.yml` (93) Guards: project checks, lint, tests on SQLite and PostgreSQL, deploy checklist, dependency audit and secret scan.
 
 ## apps
@@ -658,7 +658,7 @@ Open only the files a task needs.
 - `config/settings/__init__.py` (0)
 - `config/settings/base.py` (182) Settings shared by every environment; secrets and host names come from environment variables.
 - `config/settings/dev.py` (34) Local development settings: debug on, SQLite, local hosts, private folder for claim documents and images, and the local-only crowd hero.
-- `config/settings/prod.py` (62) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
+- `config/settings/prod.py` (70) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
 - `config/settings/test.py` (20) Test settings: development settings plus fast password hashing, the test client host and throw-away folders for claim documents and images.
 - `config/urls.py` (41) Root URL map: the health check, the web app manifest and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language).
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
@@ -681,7 +681,7 @@ Open only the files a task needs.
 - `docs/HANDOFF.md` (40) Handoff — 2026-11-04
 - `docs/IMAGES-PROMPT.md` (93) Go-live prompt: private storage for profile photos and banners (slice E1)
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
-- `docs/OPS.md` (81) Operations: Cloud Run, Neon and deploys (slice A2)
+- `docs/OPS.md` (88) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (488) Better Volunteer — plan
 - `docs/RESEARCH.md` (120) Research: identity providers, data sources and trademark searches (2026-10-30)
 - `docs/SITEMAP.md` (125) Site map and navigation

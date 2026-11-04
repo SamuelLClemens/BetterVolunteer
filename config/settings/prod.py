@@ -39,6 +39,14 @@ if os.environ.get("BV_CLAIM_BUCKET"):
         "BACKEND": "storages.backends.gcloud.GoogleCloudStorage",
         "OPTIONS": {"bucket_name": os.environ["BV_CLAIM_BUCKET"], "default_acl": None},
     }
+# Profile photos and banners (slices E1, E1b) go to a private Cloud Storage bucket the same way; without the variable every image
+# route answers 404 and nothing can be stored. The site never asks for a public or signed address (it streams the bytes itself),
+# so the service account needs no signing right and no key is configured.
+if os.environ.get("BV_IMAGE_BUCKET"):
+    STORAGES["images"] = {
+        "BACKEND": "storages.backends.gcloud.GoogleCloudStorage",
+        "OPTIONS": {"bucket_name": os.environ["BV_IMAGE_BUCKET"], "default_acl": None},
+    }
 # Sign-in codes are emailed over SMTP (Resend; slice A2 supplies the host and credentials).
 MAILERS = {
     "default": {
