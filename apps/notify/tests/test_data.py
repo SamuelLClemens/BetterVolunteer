@@ -58,7 +58,7 @@ def test_staff_see_the_days_count_against_the_ceiling(client, django_user_model)
     client.force_login(boss)
     page = client.get(reverse("admin:notify_emailday_changelist")).content.decode()
     assert "2026-11-03" in page or "Nov. 3, 2026" in page
-    assert ">7<" in page and ">40<" in page and ">33<" in page and ">100<" in page
+    assert ">7<" in page and ">60<" in page and ">53<" in page and ">100<" in page
 
 
 def test_the_day_count_is_not_for_members_or_visitors(client, volunteer):
@@ -74,7 +74,7 @@ def test_the_day_count_is_not_for_members_or_visitors(client, volunteer):
 def test_the_draft_numbers_are_the_founders_to_confirm():
     data = json.loads(limits.SOURCE.read_text(encoding="utf-8"))
     assert next(iter(data)) == "_status" and data["_status"] == "DRAFT: founder to confirm"
-    assert limits.limits().emails_per_day == 40 and limits.limits().resend_per_day == 100
+    assert limits.limits().emails_per_day == 60 and limits.limits().resend_per_day == 100
 
 
 def test_the_ceiling_can_never_be_set_above_resends_limit(monkeypatch, tmp_path):
