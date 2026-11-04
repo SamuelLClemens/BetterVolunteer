@@ -1,0 +1,32 @@
+{# The waiting list form: email, door, country, language, optional city and organisation, the versioned consent and a honeypot field that only scripts fill. A plain POST, no JavaScript; the public count by door shows once the list is large enough. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Join the waiting list" %} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'waitlist/waitlist.css' %}">{% endblock %}
+{% block main_class %}auth waitlist{% endblock %}
+{% block content %}
+<h1>{% translate "Join the waiting list" %}</h1>
+<p class="auth-intro">{% translate "Better Volunteer is opening in Israel and the United States, a few places at a time. Leave your address and we will invite you when there is room for you." %}</p>
+{% if counts %}
+<section class="wl-count" aria-labelledby="wl-count-title">
+  <h2 id="wl-count-title">{% blocktranslate trimmed with total=counts.total %}{{ total }} people are on the list{% endblocktranslate %}</h2>
+  <ul>{% for label, number in counts.doors %}<li><strong>{{ number }}</strong> {{ label }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+<form class="form" method="post" action="{% url 'waitlist:join' %}">
+  {% csrf_token %}
+  <div class="wl-trap" aria-hidden="true"><label for="wl-extra">{% translate "Leave this field empty" %}</label><input type="text" name="{{ honeypot }}" id="wl-extra" tabindex="-1" autocomplete="off" value=""></div>
+  {% include "accounts/_fields.html" %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Join the list" %}</button></div>
+</form>
+<section class="wl-keep" aria-labelledby="wl-keep-title">
+  <h2 id="wl-keep-title">{% translate "What we keep" %}</h2>
+  <ul>
+    <li>{% translate "Your email address, your answers above, and when you agreed to the wording." %}</li>
+    <li>{% translate "No IP address is stored with your entry." %}</li>
+    <li>{% blocktranslate trimmed with days=purge_days %}We send one email with a link. If you do not confirm within {{ days }} days, your entry is deleted.{% endblocktranslate %}</li>
+    <li><a href="{% url 'waitlist:remove' %}">{% translate "You can remove your address at any time." %}</a></li>
+  </ul>
+</section>
+<p class="aside">{% translate "Already invited?" %} <a href="{% url 'accounts:join' %}">{% translate "Join Better Volunteer" %}</a></p>
+{% endblock %}
