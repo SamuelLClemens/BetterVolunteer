@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Creates (or resets) the staff login for the admin on the live site, with a random password that only you see: it is put on your clipboard, never printed, and the temporary copy in Secret Manager is deleted.
+# The admin no longer asks for this password (staff sign in at /en/login/ with the emailed link or a passkey; docs/OPS.md, Owner actions).
 # Run it yourself in the Terminal, never through a chat. Usage: PROJECT_ID=<id> STAFF_EMAIL=<address> bash scripts/make-staff-login.sh
 set -euo pipefail
 
@@ -32,8 +33,8 @@ gcloud secrets add-iam-policy-binding "$SECRET" --project="$PROJECT_ID" --member
 printf '%s' "$PASSWORD" | pbcopy
 unset PASSWORD
 printf '\nYour new admin password is on the clipboard (it is not shown here).\n'
-printf 'Save it NOW in your password manager: name "Better Volunteer admin", address https://bettervolunteer.org/en/admin/, user %s.\n' "$STAFF_EMAIL"
-printf 'When it is saved, come back here and press Enter. '
+printf 'The admin no longer asks for it: %s signs in at https://bettervolunteer.org/en/login/ with the emailed link, then opens /en/admin/. You do not need to save it.\n' "$STAFF_EMAIL"
+printf 'When you are ready, press Enter. '
 read -r _ || true
 
 IMAGE="$(gcloud run services describe "$SERVICE" --region="$REGION" --project="$PROJECT_ID" --format='value(spec.template.spec.containers[0].image)')"
@@ -53,7 +54,7 @@ gcloud run jobs delete "$JOB" --region="$REGION" --project="$PROJECT_ID" --quiet
 gcloud secrets delete "$SECRET" --project="$PROJECT_ID" --quiet >/dev/null 2>&1 || true
 printf '' | pbcopy
 if [ "$RESULT" = 0 ]; then
-  printf '\nDone: the staff login for %s is ready. Sign in at https://bettervolunteer.org/en/admin/ with the saved password.\n' "$STAFF_EMAIL"
+  printf '\nDone: the staff login for %s is ready. Sign in at https://bettervolunteer.org/en/login/ with the emailed link, then open https://bettervolunteer.org/en/admin/.\n' "$STAFF_EMAIL"
 else
   printf '\nThe setup job failed. The temporary secret and job were removed. Run this script again; it makes a new password.\n'
   exit 1

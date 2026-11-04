@@ -11,7 +11,8 @@ from apps.accounts.models import Invitation, User
 
 
 @pytest.fixture(autouse=True)
-def _fresh_rate_limits():
+def _fresh_rate_limits(db):
+    """The limits live in the database cache table (settings CACHES), so clearing them needs the database."""
     cache.clear()
 
 

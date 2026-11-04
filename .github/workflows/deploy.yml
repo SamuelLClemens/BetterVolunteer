@@ -106,11 +106,13 @@ jobs:
         if: env.BACKUP_BUCKET == ''
         run: echo "::warning::No backup was taken before migrating, because the repository variable BACKUP_BUCKET is not set (docs/OPS.md, Backups)."
       # The migration job uses Neon's direct (unpooled) connection; the service uses the pooled one.
+      # createcachetable follows migrate: it makes the table the sign-in rate limits are kept in (CACHES, config/settings/base.py)
+      # and does nothing if the table exists. The service moves to the new image only after this job succeeds.
       - name: Migrate the database
         run: |
           gcloud run jobs deploy "$MIGRATE_JOB" --region "$REGION" --image "$IMAGE" \
             --service-account "bv-runtime@${PROJECT_ID}.iam.gserviceaccount.com" \
-            --command python --args manage.py,migrate,--noinput \
+            --command sh --args "^@^-c@python manage.py migrate --noinput && python manage.py createcachetable" \
             --set-secrets DATABASE_URL=bv-database-url-direct:latest,DJANGO_SECRET_KEY=bv-django-secret-key:latest \
             --set-env-vars "^@^DJANGO_ALLOWED_HOSTS=${HOSTS}" \
             --memory 512Mi --max-retries 0 --task-timeout 600s
