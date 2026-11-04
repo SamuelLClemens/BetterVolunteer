@@ -1,4 +1,4 @@
-"""Test settings: development settings plus fast password hashing, the test client host and a throw-away folder for claim documents."""
+"""Test settings: development settings plus fast password hashing, the test client host and throw-away folders for claim documents and images."""
 
 import tempfile
 
@@ -12,5 +12,9 @@ STORAGES = {
     "claim_documents": {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
         "OPTIONS": {"location": tempfile.mkdtemp(prefix="bv-claims-")},
+    },
+    "images": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        "OPTIONS": {"location": tempfile.mkdtemp(prefix="bv-images-")},
     },
 }

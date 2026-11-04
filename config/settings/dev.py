@@ -1,4 +1,4 @@
-"""Local development settings: debug on, SQLite, local hosts, private folder for claim documents, and the local-only crowd hero."""
+"""Local development settings: debug on, SQLite, local hosts, private folder for claim documents and images, and the local-only crowd hero."""
 
 from django.conf import global_settings
 
@@ -17,12 +17,18 @@ LOCAL_ASSETS = BASE_DIR / "local-assets"
 if LOCAL_ASSETS.exists():
     STATICFILES_DIRS = [*STATICFILES_DIRS, ("local", LOCAL_ASSETS)]
 
-# Claim documents (G1c) are kept in a private folder that is never served or committed. Production has no such entry
-# until the go-live session sets up a private bucket, so the document step stays off there (docs/HANDOFF.md).
+# Claim documents (G1c) and stored images (E1) are kept in a private folder that is never served or committed. Production has
+# no such entries until the go-live session sets up private buckets, so both steps stay off there (docs/HANDOFF.md).
 STORAGES = {
     **global_settings.STORAGES,
     "claim_documents": {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
         "OPTIONS": {"location": BASE_DIR / "private-media"},
+    },
+    "images": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        "OPTIONS": {
+            "location": BASE_DIR / "private-media"
+        },  # keys are images/<hex>.jpg, so they never meet claims/
     },
 }

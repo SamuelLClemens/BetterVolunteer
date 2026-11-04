@@ -98,6 +98,7 @@ Plumbing, not linked from navigation: `/accounts/…` holds django-allauth's cod
 Short links without a language prefix, for posters and cards: `/c/<token>` (`checkin:qr`,
 the rotating check-in code, C7; Django redirects it to the visitor's language prefix), `/v/<token>` (`card_verify`, the business check of a member card:
 level, Active or Not active, valid or expired, never a name; `/v/` is `card_check`, where a code or link is pasted; C9; C11 adds `credentials:verify` for service records), `/health` (A1).
+`/images/<key>/` (`media:image`, E1): a stored image streamed through our own domain, so no address points at the bucket; `<key>` is 32 random hex characters; the owner only, unless a feature registers a rule for the image's kind (E1b: the photo of a public profile); unknown, removed, not allowed, staff, anonymous and storage-not-configured are all the same 404; `Cache-Control: private`, `noindex`; there is no upload page until E1b.
 
 ## Navigation (`apps/core/nav.py`)
 - Visitor: Home · Explore · Calendar · Donate · Log in. Wide screens add Perks, For nonprofits, For businesses
