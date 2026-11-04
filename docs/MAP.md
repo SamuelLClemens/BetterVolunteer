@@ -319,12 +319,14 @@ Open only the files a task needs.
 - `apps/levels/views.py` (84) Levels pages: the public ladder, the member's own card (level and Active or not) and the business verify page (a short link without a language prefix).
 
 ## apps/media
-- `apps/media/README.md` (13) media: the safe image store for profile photos and banners (E1)
+- `apps/media/README.md` (14) media: the safe image store for profile photos and banners (E1)
 - `apps/media/__init__.py` (1) media: the safe image store that profile photos and banners will use (slice E1).
 - `apps/media/apps.py` (10) App registration for media: files go with their rows, and the data export lists each image's metadata (slice E1).
-- `apps/media/encode.py` (103) Reads an upload safely and re-encodes it (E1): size limit while reading, type from the bytes, pixel limit before decoding, one frame, no metadata. Touches no storage and no database.
+- `apps/media/crop.py` (108) Cuts a decoded picture to a ratio (E1b), on the server and on pixels only: the member's rectangle is a request, checked here (finite, inside the picture, positive, the right shape) and never trusted as drawn. Runs inside `encode.reencode`, after the decode and under its one-at-a-time rule, so it adds no second decode path and no memory beyond a copy of one picture of at most 2048 px.
+- `apps/media/encode.py` (105) Reads an upload safely and re-encodes it (E1): size limit while reading, type from the bytes, pixel limit before decoding, one frame, no metadata. Touches no storage and no database.
 - `apps/media/export.py` (18) Part of "Download my data" (E1): what we hold about each image the person stored, never the bytes and never the key.
 - `apps/media/limits.py` (20) The founder's draft numbers for stored images, read once from data/media.json (DRAFT: founder to confirm).
+- `apps/media/middleware.py` (25) Refuses a request whose body is far larger than any upload we take (E1b), before Django reads it: the multipart reader runs in the CSRF check, ahead of every view, so a view cannot do this itself. The server has 512 MiB and Cloud Run caps a request at 32 MiB; the biggest picture we read is 10 MB.
 - `apps/media/models.py` (32) One row per image a member stored (E1): who, what for, the random key of its file, its size, when it came and when it was removed.
 - `apps/media/services.py` (104) Rules for stored images (E1): accept an upload, remove an image, open its file and find the image a viewer may fetch. E1b calls these; nothing else touches the store.
 - `apps/media/signals.py` (16) Any way an image row goes (the account is deleted, the row is removed in code) takes its file with it once the change is saved (E1).
@@ -332,6 +334,7 @@ Open only the files a task needs.
 - `apps/media/tests/__init__.py` (0)
 - `apps/media/tests/conftest.py` (56) Shared fixtures for image tests: synthetic people at example.com, the private test storage and a way to run the work a commit triggers.
 - `apps/media/tests/images.py` (72) Test images made on the spot (E1): no real photo and no real person's metadata. Every helper returns the bytes of a file.
+- `apps/media/tests/test_crop.py` (166) E1b acceptance, the crop step: the member's rectangle is checked and the server cuts the decoded pixels itself (exact ratio, never enlarged, the pixel limits and the one-at-a-time lock still apply), the centre is used without a rectangle, hostile numbers are refused with a plain message, and no request body over 11 MB is read.
 - `apps/media/tests/test_encode.py` (147) E1 acceptance: the encoder reads at most 10 MB, trusts only the bytes, refuses pixel bombs and returns one clean JPEG with no metadata.
 - `apps/media/tests/test_services.py` (173) E1 acceptance: accepting, removing, opening and deleting stored images; the caps; the data export; off where the storage is not set.
 - `apps/media/tests/test_view.py` (158) E1 acceptance: who may fetch an image at /images/<key>/ (owner yes; another member, staff and anonymous no), the headers, no bucket address, off without the storage.
@@ -455,34 +458,42 @@ Open only the files a task needs.
 - `apps/pages/views.py` (12) Public pages: the landing page (the nonprofit and business pages are plain templates in urls.py).
 
 ## apps/profiles
-- `apps/profiles/README.md` (12) profiles: the contributions profile, its thermometer and badges, and who may see it (C10)
+- `apps/profiles/README.md` (14) profiles: the contributions profile, its thermometer and badges, and who may see it (C10)
 - `apps/profiles/__init__.py` (0)
-- `apps/profiles/apps.py` (7) App registration for profiles: the member's contributions profile, its thermometer and badges, and who may see it (slice C10).
+- `apps/profiles/apps.py` (16) App registration for profiles: the member's contributions profile, its thermometer and badges, its photo and banner, and who may see it (slices C10, E1b).
 - `apps/profiles/badges.py` (130) Badges per contribution type in tiers, read once from data/badges.json (DRAFT). Only badges whose measure is built are awarded; a tier once earned is never lost because the measure is the best the member ever reached.
-- `apps/profiles/models.py` (32) A member's profile settings: a random public handle and who may see the page (private until the member chooses otherwise). The numbers on the page are computed from verified hours, never stored.
-- `apps/profiles/services.py` (157) Profile rules: who may see a profile (the owner always; everyone else only while the owner has made it public), the numbers on the page worked out from verified hours, and the badges they earn.
+- `apps/profiles/models.py` (39) A member's profile settings: a random public handle and who may see the page (private until the member chooses otherwise). The numbers on the page are computed from verified hours, never stored.
+- `apps/profiles/pictures.py` (96) The photo (1:1) and banner (3:1) of a profile (E1b): add, replace and remove them, which of them a viewer sees, and the rule that lets a public profile's pictures be fetched. Storing, re-encoding and the crop itself are `apps.media`; the image is public only while its profile is.
+- `apps/profiles/services.py` (161) Profile rules: who may see a profile (the owner always; everyone else only while the owner has made it public), the numbers on the page worked out from verified hours, and the badges they earn.
+- `apps/profiles/static/profiles/crop.js` (129) Crop control for the photo and banner pages (E1b): shows the chosen file in a frame of the right shape, lets the member drag it, zoom or use the arrow keys, and writes the area into four hidden fields as fractions of the picture. The form works without this file (the server then cuts the middle) and the server checks every number again.
+- `apps/profiles/static/profiles/pictures.css` (171) Photo and banner (E1b): the pictures in the profile header, the owner's section on /profile/ and the crop page. Tokens and logical properties only; the boxes have fixed shapes so nothing moves when a picture loads.
 - `apps/profiles/static/profiles/profile.css` (285) Contributions profile: the header card (avatar, name, badge, thermometer), stat tiles, badges, the visibility choice and the share card; one column on phones (logical properties only).
 - `apps/profiles/static/profiles/thermo.css` (35) Thermometer: the compact bar's caption and the profile's wide bar with its caption above; fills use the colour of the fruit being climbed towards and the bar itself is the shared .thermo progress (logical properties only, so it fills from the right in Hebrew and Arabic).
 - `apps/profiles/templates/profiles/_badges.html` (11) Badges earned, each at its highest tier. Owners with none see the nearest goal; others see nothing until a badge is earned. The goal sentence is written for the measure that exists today (weeks in a row); add one per measure as others are built.
-- `apps/profiles/templates/profiles/_header.html` (13) Profile header: round avatar with initials, the name (or "A Better Volunteer" when none is set), the fruit badge, the level's name, and the wide thermometer to the next fruit.
+- `apps/profiles/templates/profiles/_header.html` (15) Profile header: banner, round avatar with initials, the name (or "A Better Volunteer" when none is set), the fruit badge, the level's name, and the wide thermometer to the next fruit.
 - `apps/profiles/templates/profiles/_join.html` (8) The one next step for someone reading another member's public profile: a visitor is asked to join or, if already a member, to log in, a member to find a volunteer day.
+- `apps/profiles/templates/profiles/_pictures.html` (29) The owner's section on /profile/ (E1b): the photo and the banner as they are now, with Add or Replace (the crop page) and Remove (a plain POST). Drawn only where image storage is on.
+- `apps/profiles/templates/profiles/_report_images.html` (8) Next to "Report this profile" (E1b): a signed-in member who is not the owner can report the photo or the banner they are looking at; each is a plain link to E3a's report form for that image. Nothing is drawn where images are off or a picture is not shown.
 - `apps/profiles/templates/profiles/_share.html` (18) The share card: what a shared link says about the member (name, level, compact thermometer, verified hours), and the link to copy. A private profile has no link to share, so it names the next step.
 - `apps/profiles/templates/profiles/_thermo_bar.html` (5) The compact thermometer bar: a native progress element in the colour of the fruit being climbed towards, and "N h to <next fruit>". Use it through `{% thermo_bar standing %}` (profiles tags); the page loads levels/levels.css and profiles/thermo.css.
 - `apps/profiles/templates/profiles/_thermo_wide.html` (10) The wide thermometer (the profile): "N h to <next fruit>" and the next level above a full-width native progress element in the colour of the fruit being climbed towards, so it takes one short row instead of a tall tube. Use it through `{% thermo_wide standing %}`; the page loads levels/levels.css and profiles/thermo.css.
 - `apps/profiles/templates/profiles/_tiles.html` (15) Stat tiles built only from records that exist today: verified hours, days volunteered, nonprofits and causes. Reviews, endorsements, people invited and benefits donated get tiles when their slices exist.
 - `apps/profiles/templates/profiles/_visibility.html` (14) Who sees the profile: only the owner (the default) or anyone with the link; says exactly what a public page shows and what it never shows. A plain POST form, so it works without JavaScript.
+- `apps/profiles/templates/profiles/picture.html` (56) The crop page for the photo or the banner (E1b): choose a file, pick the area (with JavaScript; the server checks it and cuts the picture itself) or let the server use the middle (without), and what we keep and drop, in plain words. The only page whose policy allows blob: images, for the preview of a file just chosen.
 - `apps/profiles/templates/profiles/profile.html` (31) The contributions profile: name, fruit badge, level and the wide thermometer, stat tiles from verified hours, badges, and (on the owner's own page) who may see it and the share card. A public page also carries Open Graph tags so a shared link previews; every profile page is noindex.
 - `apps/profiles/templatetags/__init__.py` (0)
 - `apps/profiles/templatetags/profiles.py` (19) Template tags for the thermometer, so any page with a member's standing can draw it: the compact bar (home, the share card) and the wide bar with its caption (the profile).
 - `apps/profiles/tests/__init__.py` (0)
-- `apps/profiles/tests/conftest.py` (32) Shared fixtures for profile tests: synthetic people at example.com (Vera volunteers, Walt and Rita are other members) and verified hours written straight to the table (hours rules are tested in apps/hours).
+- `apps/profiles/tests/conftest.py` (33) Shared fixtures for profile tests: synthetic people at example.com (Vera volunteers, Walt and Rita are other members) and verified hours written straight to the table (hours rules are tested in apps/hours).
 - `apps/profiles/tests/test_badges.py` (84) Badges: data/badges.json is the founder's draft (DRAFT first, tiers rising, every name listed for translation), and a tier is earned from the best a member has reached.
 - `apps/profiles/tests/test_pages.py` (260) Profile pages: private by default; the owner's own page; a public page for anyone with the link (with Open Graph tags that name no email or place); 404 for everyone else; and a visibility choice only the owner can make.
+- `apps/profiles/tests/test_picture_access.py` (225) E1b acceptance, who sees the pictures: a public profile's photo and banner to anyone (anonymous included), a private profile's to nobody but its owner (404, staff too), a hidden picture or profile gone for others on the next request, one live picture per kind, the link preview and alt text that follow the same rule, and the report links for a signed-in viewer who is not the owner. Test images are generated.
+- `apps/profiles/tests/test_pictures.py` (243) E1b acceptance, the owner's side: add, crop, replace and remove the photo and the banner on the crop pages; refusals with a plain message and no change; hostile rectangles; the policy of the crop page alone; and everything off where image storage is off. Test images are generated, never real photos.
 - `apps/profiles/tests/test_services.py` (174) Profile rules: private until the member chooses, who may view (anonymous, another member, the owner, staff, a closed account), the numbers from verified hours only, and the export.
 - `apps/profiles/tests/test_thermometer.py` (64) The thermometer: whole hours to the next fruit (rounded up), the percentage, and markup for the compact and wide bars that is accessible, never leans on colour alone and carries no inline style.
 - `apps/profiles/thermometer.py` (38) The thermometer: how far a member is from the next fruit, as whole hours and a percentage (the strict CSP allows no inline styles, so both the compact bar and the profile's wide bar are native <progress> elements).
-- `apps/profiles/urls.py` (12) URLs for the contributions profile, mounted under each language prefix (paths and names: docs/SITEMAP.md).
-- `apps/profiles/views.py` (76) Profile pages: the signed-in person's own profile with its visibility choice, the profile as others see it (404 unless the owner made it public), and the POST that changes who sees it.
+- `apps/profiles/urls.py` (16) URLs for the contributions profile, mounted under each language prefix (paths and names: docs/SITEMAP.md).
+- `apps/profiles/views.py` (145) Profile pages: the signed-in person's own profile with its visibility choice, the profile as others see it (404 unless the owner made it public), the POST that changes who sees it, and the pages that add, replace and remove the photo and the banner (E1b).
 
 ## apps/ratings
 - `apps/ratings/README.md` (11) ratings: reviews of nonprofits, private coordinator ratings and endorsements (C8)
@@ -649,7 +660,7 @@ Open only the files a task needs.
 ## config
 - `config/__init__.py` (0)
 - `config/settings/__init__.py` (0)
-- `config/settings/base.py` (203) Settings shared by every environment; secrets and host names come from environment variables.
+- `config/settings/base.py` (204) Settings shared by every environment; secrets and host names come from environment variables.
 - `config/settings/dev.py` (34) Local development settings: debug on, SQLite, local hosts, private folder for claim documents and images, and the local-only crowd hero.
 - `config/settings/prod.py` (62) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
 - `config/settings/test.py` (20) Test settings: development settings plus fast password hashing, the test client host and throw-away folders for claim documents and images.
@@ -675,9 +686,9 @@ Open only the files a task needs.
 - `docs/IMAGES-PROMPT.md` (93) Go-live prompt: private storage for profile photos and banners (slice E1)
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
 - `docs/OPS.md` (85) Operations: Cloud Run, Neon and deploys (slice A2)
-- `docs/PLAN.md` (477) Better Volunteer — plan
+- `docs/PLAN.md` (488) Better Volunteer — plan
 - `docs/RESEARCH.md` (120) Research: identity providers, data sources and trademark searches (2026-10-30)
-- `docs/SITEMAP.md` (123) Site map and navigation
+- `docs/SITEMAP.md` (125) Site map and navigation
 - `docs/SPRINT.md` (136) Build sprint: the prompt for a build session
 - `docs/STORAGE-PROMPT.md` (88) Go-live prompt: private storage for claim documents (slice G1c)
 - `docs/VISION.md` (317) Better Volunteer — vision and product spec (founder's direction of 2026-10-25)

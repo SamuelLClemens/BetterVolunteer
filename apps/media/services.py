@@ -23,8 +23,8 @@ class Unavailable(ImageError):
 enabled = store.enabled
 
 
-def accept(owner, upload, kind):
-    """Keep one image for `owner`: read at most 10 MB, check the type by its bytes, re-encode to a JPEG of at most 2048 px, store it under a random key and return the row. Raises `ImageError`.
+def accept(owner, upload, kind, crop=None):
+    """Keep one image for `owner`: read at most 10 MB, check the type by its bytes, re-encode to a JPEG of at most 2048 px (cut to a ratio first when a `crop.Crop` is given), store it under a random key and return the row. Raises `ImageError`.
 
     Call it outside a transaction that might roll back: the file is written before the row is saved.
     """
@@ -32,7 +32,7 @@ def accept(owner, upload, kind):
         raise Unavailable(_("Photos are not available yet."))
     if not KIND.fullmatch(kind):
         raise ValueError("an image kind is a short lower-case word")
-    data = encode.reencode(encode.read(upload))  # the slow part runs before any lock is taken
+    data = encode.reencode(encode.read(upload), crop)  # the slow part runs before any lock is taken
     with transaction.atomic():
         get_user_model().objects.select_for_update().get(
             pk=owner.pk

@@ -1,0 +1,29 @@
+{# The owner's section on /profile/ (E1b): the photo and the banner as they are now, with Add or Replace (the crop page) and Remove (a plain POST). Drawn only where image storage is on. #}
+{% load i18n %}{% if pictures_on %}<section class="section profile-section" aria-labelledby="pictures-title">
+  <h2 id="pictures-title">{% translate "Photo and banner" %}</h2>
+  <div class="card profile-pictures">
+    <div class="picture-row">
+      {% if pictures.photo %}<img class="picture-thumb picture-thumb-photo" src="{% url 'media:image' key=pictures.photo.key %}" width="640" height="640" alt="{% translate 'Your profile photo' %}" loading="lazy" decoding="async">{% else %}<span class="picture-thumb picture-thumb-photo picture-empty" aria-hidden="true">{% include "core/_icon.html" with name="user" %}</span>{% endif %}
+      <div class="picture-text">
+        <h3>{% translate "Profile photo" %}</h3>
+        <p class="help">{% if pictures.photo %}{% translate "Shown on your public page. Others see initials when you have no photo." %}{% else %}{% translate "You have no photo yet, so your initials show." %}{% endif %}</p>
+        <div class="picture-actions">
+          <a class="btn btn-outline" href="{% url 'profiles:photo' %}">{% if pictures.photo %}{% translate "Replace the photo" %}{% else %}{% translate "Add a photo" %}{% endif %}</a>
+          {% if pictures.photo %}<form method="post" action="{% url 'profiles:photo_remove' %}">{% csrf_token %}<button class="btn btn-danger" type="submit">{% translate "Remove the photo" %}</button></form>{% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="picture-row">
+      {% if pictures.banner %}<img class="picture-thumb picture-thumb-banner" src="{% url 'media:image' key=pictures.banner.key %}" width="1500" height="500" alt="{% translate 'Your profile banner' %}" loading="lazy" decoding="async">{% else %}<span class="picture-thumb picture-thumb-banner picture-empty" aria-hidden="true"></span>{% endif %}
+      <div class="picture-text">
+        <h3>{% translate "Profile banner" %}</h3>
+        <p class="help">{% if pictures.banner %}{% translate "Shown above your name on your public page." %}{% else %}{% translate "You have no banner yet. A banner is a wide strip above your name." %}{% endif %}</p>
+        <div class="picture-actions">
+          <a class="btn btn-outline" href="{% url 'profiles:banner' %}">{% if pictures.banner %}{% translate "Replace the banner" %}{% else %}{% translate "Add a banner" %}{% endif %}</a>
+          {% if pictures.banner %}<form method="post" action="{% url 'profiles:banner_remove' %}">{% csrf_token %}<button class="btn btn-danger" type="submit">{% translate "Remove the banner" %}</button></form>{% endif %}
+        </div>
+      </div>
+    </div>
+    <p class="profile-fineprint">{% translate "Your photo and banner show to others only while your profile is public, and anyone who can see them can report them. Removing one deletes it." %}</p>
+  </div>
+</section>{% endif %}
