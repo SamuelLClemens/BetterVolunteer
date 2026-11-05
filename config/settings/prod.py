@@ -17,6 +17,13 @@ if not os.environ.get("DATABASE_URL"):
 DATABASES["default"]["DISABLE_SERVER_SIDE_CURSORS"] = True
 DEBUG = False
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+# The visitor's address. Cloud Run's front end connects from its own link-local address, so REMOTE_ADDR is one value for every visitor
+# (measured 2026-11-05, docs/OPS.md "Client address") and every per-address limit, allauth's and the waiting list's
+# (apps/waitlist/throttle.py), was one counter for the whole site. The front end is expected to append the visitor's address to
+# X-Forwarded-For (not yet seen: the check is in docs/OPS.md); allauth reads the entry this many places from the end, so entries a
+# visitor writes are ignored. Raise it by one for each proxy put in front (a load balancer, Cloudflare's orange cloud on the main
+# name). Too high lets a visitor choose their own address; 0 is one counter for everyone again.
+ALLAUTH_TRUSTED_PROXY_COUNT = 1
 SECURE_SSL_REDIRECT = True
 SECURE_REDIRECT_EXEMPT = [r"^health$"]
 SECURE_HSTS_SECONDS = 31536000
