@@ -2,6 +2,8 @@
 # Usage: python3 scripts/client_probe.py BASE_URL [--tries N] [--family 4|6]
 #   Run it only AFTER the change that sets ALLAUTH_TRUSTED_PROXY_COUNT is deployed. While the site still counts the proxy,
 #   25 tries fill the one counter for the whole site and close the waiting list for everyone for 10 minutes.
+# NOT a valid check on its own (docs/OPS.md, "Client address"): on 2026-11-05 its `--family 6` step reached the site from the same IPv4
+#   address, so it tested no second visitor. Do not run it against production without the owner's yes.
 # Reading the result (docs/OPS.md, "Client address behind Cloud Run"):
 #   --tries 25 --family 4   a first refusal (429) at try 21 means the header you write is ignored; none means the number is too high.
 #   --tries 1 --family 6    while the first machine is refused, one try from the other address family (or run it from a phone) must

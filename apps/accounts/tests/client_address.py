@@ -1,5 +1,6 @@
 """Helpers for the client-address tests: the address Cloud Run connects from, a header as the front end writes it, and the proxy count production really loads."""
 
+import ast
 import os
 import subprocess
 import sys
@@ -23,16 +24,21 @@ def post_as(client, path, data, visitor, *spoofed):
 
 
 @cache
-def prod_count():
-    """`ALLAUTH_TRUSTED_PROXY_COUNT` as the production settings module sets it, read in a fresh interpreter (the module edits shared settings)."""
+def prod_value(expression):
+    """A Python expression on `django.conf.settings` as the production settings module sets it, read in a fresh interpreter (the module edits shared settings)."""
     env = {
         **os.environ,
         "DJANGO_SETTINGS_MODULE": "config.settings.prod",
         "DJANGO_SECRET_KEY": "x" * 50,
         "DATABASE_URL": "sqlite:///:memory:",
     }
-    code = "from django.conf import settings; print(settings.ALLAUTH_TRUSTED_PROXY_COUNT)"
+    code = f"from django.conf import settings; print(repr({expression}))"
     done = subprocess.run(  # noqa: S603  (our own interpreter and a fixed program)
         [sys.executable, "-c", code], cwd=ROOT, env=env, capture_output=True, text=True, check=True
     )
-    return int(done.stdout.strip())
+    return ast.literal_eval(done.stdout.strip())
+
+
+def prod_count():
+    """`ALLAUTH_TRUSTED_PROXY_COUNT` as production sets it."""
+    return prod_value("settings.ALLAUTH_TRUSTED_PROXY_COUNT")
