@@ -3,8 +3,8 @@
 bettervolunteer.org (main address; bettervolunteer.com redirects to it): volunteers log hours (verified by location, QR or the organizer), climb 20 levels and earn rewards funded by businesses, inside a community. Hebrew name: עדיף להתנדב. Launch: Israel and the USA; global app in 10 languages.
 
 ## Session start (keeps token use low)
-1. Read this file, `docs/HANDOFF.md` and `docs/MAP.md`. Do not explore the repository.
-2. Open only the feature folder the task names. Target: at most 4 files read per change.
+1. Read this file and `docs/HANDOFF.md`. Run `uv run python scripts/map.py`, then grep `docs/MAP.md` (generated, never committed) and `docs/SITEMAP.md` for the folder or page the task names; never read either whole. Do not explore the repository.
+2. Open only the feature folder the task names; read its `README.md` and `NOTES.md` (what earlier slices left for the next one) first. Target: at most 4 files read per change.
 3. One slice per session (`docs/PLAN.md`), on a `feat/<slice>` branch. Sonnet builds; Haiku runs translation sweeps.
 
 ## Stack
@@ -15,20 +15,20 @@ bettervolunteer.org (main address; bettervolunteer.com redirects to it): volunte
 - Run: `bash scripts/dev.sh` → http://127.0.0.1:8770/
 - Guards: `uv run python scripts/check.py` (runs every check, lists every failure)
 - Tests: `uv run pytest` · Lint: `uv run ruff check . && uv run ruff format --check .`
-- Map: `uv run python scripts/map.py` (after adding, removing or editing files)
+- Map: `uv run python scripts/map.py` writes `docs/MAP.md` (local, gitignored): run it at session start and after adding or removing files; grep it, never read it whole
 - Translations: `uv run python scripts/i18n.py extract|todo|fill|compile|stats`
 - Screenshots: `uv run python scripts/shot.py --serve /en/ /he/` (375 and 1280 px; prints file paths)
 - Go live (beginner step-by-step: accounts, deploy, Cloudflare, domain, email): `docs/GO-LIVE.md`. Deploy reference: `docs/OPS.md` (setup, deploy flow, rollback). Smoke test any URL: `python3 scripts/smoke.py <url>`
 
 ## Layout
 - `config/` settings (base, dev, test, prod) and URLs.
-- `apps/<feature>/` everything for one feature: README.md, models, views, urls, services.py (rules), templates/<feature>/, static/<feature>/, locale/, tests/.
+- `apps/<feature>/` everything for one feature: README.md, NOTES.md, models, views, urls, services.py (rules), templates/<feature>/, static/<feature>/, locale/, tests/.
 - `static/css/tokens.css` design tokens · `fonts.css` self-hosted fonts (`static/fonts/`) · `base.css` shared base styles · `components.css` and `parts.css` shared page parts (page head, cards, steps, empty state, chips, thermometer, bento, sheet).
 - `data/` editable data files (levels, causes, plans), added by their slices.
-- `scripts/` guards and tools · `docs/` PLAN, SITEMAP (page contract), HANDOFF, MAP (generated).
+- `scripts/` guards and tools · `docs/` PLAN, SITEMAP (page contract), HANDOFF, MAP (generated, not committed).
 
 ## Conventions (enforced by scripts/check.py)
-- Files: at most 300 lines (migrations, vendor and .po exempt); feature README at most 30; this file at most 100; HANDOFF at most 40.
+- Files: at most 300 lines (migrations, vendor and .po exempt); feature README at most 30; NOTES at most 300; this file at most 100; HANDOFF at most 40.
 - Line 1 of every .py, .html, .js and .css file states its purpose; `docs/MAP.md` is built from those lines.
 - CSS: colours and sizes from tokens; logical properties only (`margin-inline-start`, never `margin-left`) so Hebrew and Arabic lay out correctly; no inline styles or scripts (strict CSP).
 - Text: English in templates via `{% translate %}` or `{% blocktranslate trimmed %}`, and `gettext` in Python. Translations live in each feature's `locale/`; `.mo` files are generated and gitignored.

@@ -1,0 +1,14 @@
+# apps/home notes: what earlier slices left for the next one
+
+Moved out of `docs/HANDOFF.md` on 2026-11-05 so that no session reads it at start. Open this file when a slice changes this feature, and add the notes for a new slice here, never to HANDOFF. Contract and recipes: `README.md`.
+
+## Shipped
+- member home (PR 26)
+
+## Carried
+- Carried from member home (PR 26; owner asked for the Member mock-up, 2026-10-24): `/home/` has three columns from 1100 px and one on phones, a welcome card for a new member, Now and Next with check-in a tap away (the day's check-in panel, so the position is read on the tap), a feed of real records only, and a small calendar. Waiting on other slices: Post box and business bubbles (E2), invite and people met (built in C12), Rewards button (shown since the rewards page), "nearby" days (no home area stored), the mock-up's Location, Start and End on Log hours (`hours` holds nonprofit, date and length), and a real filter on `hours:mine` (the two links jump to its sections). Strings stay English outside T1.
+
+## See also
+- `apps/hours/NOTES.md`: H1 (member home's compact log form posts `org=<id>`).
+- `apps/orgs/NOTES.md`: the owner mock-ups and the dashboards.
+- `apps/levels/NOTES.md`: G2 ("N h to Active" on home).

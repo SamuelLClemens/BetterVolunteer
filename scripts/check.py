@@ -81,6 +81,8 @@ def check_size(files):
             limit = LIMITS[rel]
         elif rel.startswith("apps/") and rel.endswith("/README.md"):
             limit = README_MAX
+        elif rel.startswith("apps/") and rel.endswith("/NOTES.md"):
+            limit = MAX_LINES
         elif rel.endswith(SOURCE_EXT) and not exempt(rel):
             limit = MAX_LINES
         else:
@@ -235,13 +237,17 @@ def check_readmes(files):
 
 
 def check_map(files, project_map):
-    path = ROOT / "docs" / "MAP.md"
-    current = path.read_text(encoding="utf-8") if path.exists() else ""
-    return (
-        []
-        if current == project_map.render(files)
-        else ["docs/MAP.md is stale; run: uv run python scripts/map.py"]
-    )
+    """docs/MAP.md is built on each machine and never committed: guard the generator, not a copy."""
+    errors = []
+    if "docs/MAP.md" in files:
+        errors.append(
+            "docs/MAP.md is committed; it is generated and gitignored: git rm --cached docs/MAP.md"
+        )
+    try:
+        project_map.render(files)
+    except Exception as exc:
+        errors.append("scripts/map.py cannot render the map: %s" % exc)
+    return errors
 
 
 def report(name, errors, note=""):

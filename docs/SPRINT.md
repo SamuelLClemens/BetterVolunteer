@@ -35,9 +35,10 @@ P1 the stretched parent, P2 the returning citizen, P3 the coordinator and P4 the
 (docs/VISION.md section 2). A slice that helps none of them is not the next slice.
 
 START (once per session)
-1. Read CLAUDE.md, docs/HANDOFF.md, docs/MAP.md and docs/SITEMAP.md, and docs/VISION.md
-   sections 1 to 3. Read other VISION sections only when the slice names them. Do not explore
-   the repository.
+1. Read CLAUDE.md and docs/HANDOFF.md, and docs/VISION.md sections 1 to 3. Run
+   `uv run python scripts/map.py`, then grep docs/MAP.md (generated, not committed) and
+   docs/SITEMAP.md for the folders and pages the slice names; never read either whole. Read
+   other VISION sections only when the slice names them. Do not explore the repository.
 2. `git fetch origin`. The current slice is the first one in the QUEUE with no merged pull
    request (`gh pr list --state merged --search "<slice id>"`).
 3. If the slice has an open founder decision (VISION section 15), ask it now with
@@ -69,8 +70,8 @@ Slice rows: docs/PLAN.md for A to F, T and the rows of 2026-10-30; docs/VISION.m
 
 PER SLICE
 1. Branch `feat/<slice>` from the latest `origin/main`. Read only the slice's row, its VISION
-   section, its pages in docs/SITEMAP.md (add new pages there first) and the files you change
-   (target: 4 per change).
+   section, its pages in docs/SITEMAP.md (add new pages there first), the NOTES.md of each
+   feature it changes and the files you change (target: 4 per change).
 2. Restate the done criterion in one line, the P1 to P4 sentences, and each page path and URL
    name you will build.
 3. Build inside `apps/<feature>/`: models (additive migrations only; production holds real
@@ -86,16 +87,19 @@ PER SLICE
    prefers-reduced-motion; the page works without JavaScript; visible focus and labels on every
    control.
 5. Verify, and read every output yourself: `uv run python scripts/check.py`, `uv run pytest`,
-   `uv run ruff check . && uv run ruff format --check .`, `uv run python scripts/map.py`,
+   `uv run ruff check . && uv run ruff format --check .`,
    `uv run python scripts/i18n.py extract` and `compile`, `jsc -m <file>` for every edited JS
    file, then `uv run python scripts/shot.py --serve --themes light,dark <each new page in /en/
    and /he/>` and look at every screenshot at 375 and 1280 px. Fix what looks wrong first.
+   docs/MAP.md is not committed, so there is nothing to regenerate.
 6. `git branch --show-current` and `git status`; stage named files only; commit; push; open the
    pull request with `gh pr create` (body: what, why, checks run with their measured results).
    Wait for the `guards` run to pass, then `gh pr merge --merge --delete-branch`. Wait for the
    `deploy` run, then `python3 scripts/smoke.py https://bettervolunteer.org` (expect 8/8).
-7. Update the build track of docs/HANDOFF.md (at most 40 lines in the whole file) in the next
-   slice's pull request.
+7. Update the build track of docs/HANDOFF.md in the next slice's pull request: the slice and
+   its pull request number under Shipped, and Next. Put what the next session must know about
+   the feature in a "Carried from <slice>" paragraph in apps/<feature>/NOTES.md, never in
+   HANDOFF (at most 40 lines and about 8 KB in the whole file).
 
 BENEFIT AND LEGAL GUARDRAILS (VISION section 11; never relax one to ship faster)
 - Benefit forms in this order: discount at purchase, then in-kind goods or services, then

@@ -72,14 +72,16 @@ STEPS
    d. The owner sets Status to Not approved and saves. You check the bucket is empty and the
       admin row reads "Deleted <date>". Then the owner deletes the test organization.
    e. Privacy: `gcloud storage buckets describe gs://BUCKET` shows uniform access on, public access
-      prevention enforced, soft delete 0, europe-west1; an anonymous
+      prevention enforced, europe-west1, and the versioning and soft delete settings that docs/OPS.md
+      records under "Claim documents bucket (retention settings)": versioning on and seven-day soft
+      delete since 2026-10-30, the owner's choice, so do not expect soft delete 0; an anonymous
       `curl -s -o /dev/null -w "%{http_code}" https://storage.googleapis.com/BUCKET/claims/x.pdf`
       is 401 or 403, never 200.
 7. Record it in a docs-only pull request: the go-live section of docs/HANDOFF.md (bucket, region,
    who has access, lifecycle, how to turn it off), a row in docs/OPS.md (Cloud Storage is billed in
    europe-west1; its free allowance covers only some US regions, so confirm the price on Google's page
    before quoting it; expected use is a few megabytes for a short time, under the US$1 budget alert),
-   and delete docs/STORAGE-PROMPT.md, then run `uv run python scripts/map.py` (the map lists docs). The build track's "Next" line in HANDOFF is the build
+   and delete docs/STORAGE-PROMPT.md. The build track's "Next" line in HANDOFF is the build
    session's to clean up.
 
 TELL THE OWNER at the end: legal item 18 (docs/PLAN.md) is still open for Omer Hanegbi or Omri Siri
