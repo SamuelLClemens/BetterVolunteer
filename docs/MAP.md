@@ -64,8 +64,10 @@ Open only the files a task needs.
 - `apps/accounts/templates/mfa/webauthn/authenticator_list.html` (25) Your passkeys: each with its kind, when it was added and last used, and Rename and Remove (allauth's list in the site's wording).
 - `apps/accounts/templates/mfa/webauthn/base.html` (4) Frame for the passkey pages: the site shell with "Passkeys" as the page name.
 - `apps/accounts/templates/mfa/webauthn/edit_form.html` (12) Rename a passkey.
+- `apps/accounts/tests/client_address.py` (38) Helpers for the client-address tests: the address Cloud Run connects from, a header as the front end writes it, and the proxy count production really loads.
 - `apps/accounts/tests/conftest.py` (41) Shared fixtures for account tests: a clean rate-limit cache, invited addresses and the code from the latest email.
 - `apps/accounts/tests/test_admin_login.py` (103) Admin sign-in tests: the admin has no password form of its own; staff arrive through the site's sign-in (link, passkey, authenticator app) and anyone else is sent away or refused.
+- `apps/accounts/tests/test_client_address.py` (68) Client-address tests for allauth's per-address limits: behind Cloud Run one visitor is one counter, never the proxy and never an address the visitor wrote; both a count too low and a count too high are shown to fail.
 - `apps/accounts/tests/test_code_page.py` (141) Code page tests: Cancel forgets the half-finished sign-in, and a code page with nothing to finish never errors.
 - `apps/accounts/tests/test_email_quota.py` (39) Email quota tests: an address with no account costs no email and sees the same screens as a real one, so nobody can spend the shared daily quota by asking for codes.
 - `apps/accounts/tests/test_join.py` (107) Join tests: the door is saved, invitation-only holds, 18+ is required, and sign-up ends logged in.
@@ -684,12 +686,13 @@ Open only the files a task needs.
 - `apps/waitlist/tests/conftest.py` (76) Shared fixtures for waiting-list tests: a clean rate-limit cache, synthetic people at example.com, a small ceiling and the helpers that join, find the confirmation link and read the notice email count.
 - `apps/waitlist/tests/test_admin.py` (130) Staff tests: only staff see the list, the filters and counts work, Invite selected adds confirmed addresses to the invitation list (and an invited address can then join), and Send the waiting confirmations respects the day's ceiling.
 - `apps/waitlist/tests/test_ceiling.py` (107) Ceiling tests: the list sends while the day's shared email count (notices and list together) is under its ceiling, a new entry over it waits as pending, staff or the daily command send it later, and no sign-in email is ever delayed or counted.
+- `apps/waitlist/tests/test_client_address.py` (99) Client-address tests for the waiting list's per-browser limit: it counts the same address allauth counts, so one setting governs both, and a header the visitor wrote never changes which counter a try lands in.
 - `apps/waitlist/tests/test_confirm.py` (102) Confirmation and removal tests: a GET only shows a button, the POST confirms, only a hash of the token is stored, and removal answers the same whether or not the address was listed.
 - `apps/waitlist/tests/test_data.py` (124) Data tests: unconfirmed entries are purged after the retention days and nothing else is, the public count shows from 25 confirmed entries, the consent wording is pinned to its version, and an account's row is exported and goes with the account.
 - `apps/waitlist/tests/test_join.py` (143) Join tests: a stranger joins in English and Hebrew, a repeated address changes nothing, and what the page and the answers show is the same for a new, a listed, an account's and a script's address.
 - `apps/waitlist/tests/test_limits.py` (84) Rate limit and honeypot tests, through Django's cache API: one browser, one address and a tripped honeypot are slowed down, the slowed answer is the same for a listed and an unlisted address, and the cache never holds an address or an IP in the clear.
 - `apps/waitlist/tests/test_pages.py` (66) Page tests: the Join page and every "by invitation" note offer the waiting list, the address travels in a POST and never in a URL, and the offer goes when sign-up is open to everyone.
-- `apps/waitlist/throttle.py` (57) Rate limits for the waiting list through Django's cache API: shared by every instance, because the cache is the database table `bv_cache` (slice L2).
+- `apps/waitlist/throttle.py` (63) Rate limits for the waiting list through Django's cache API: shared by every instance, because the cache is the database table `bv_cache` (slice L2).
 - `apps/waitlist/urls.py` (14) URLs for the waiting list, mounted under each language prefix (paths and names: docs/SITEMAP.md).
 - `apps/waitlist/views.py` (111) Waiting-list pages: join (the same answer for a new and an existing address), the confirmation button, and remove. Every address a person types gets the same page back, so nothing says who is on the list.
 
@@ -698,7 +701,7 @@ Open only the files a task needs.
 - `config/settings/__init__.py` (0)
 - `config/settings/base.py` (205) Settings shared by every environment; secrets and host names come from environment variables.
 - `config/settings/dev.py` (34) Local development settings: debug on, SQLite, local hosts, private folder for claim documents and images, and the local-only crowd hero.
-- `config/settings/prod.py` (70) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
+- `config/settings/prod.py` (77) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
 - `config/settings/test.py` (20) Test settings: development settings plus fast password hashing, the test client host and throw-away folders for claim documents and images.
 - `config/urls.py` (48) Root URL map: the health check, the web app manifest and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language); the admin signs in through the site's own sign-in.
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
@@ -722,7 +725,7 @@ Open only the files a task needs.
 - `docs/HANDOFF.md` (40) Handoff — 2026-11-04
 - `docs/IMAGES-PROMPT.md` (93) Go-live prompt: private storage for profile photos and banners (slice E1)
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
-- `docs/OPS.md` (92) Operations: Cloud Run, Neon and deploys (slice A2)
+- `docs/OPS.md` (100) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (488) Better Volunteer — plan
 - `docs/RESEARCH.md` (120) Research: identity providers, data sources and trademark searches (2026-10-30)
 - `docs/SITEMAP.md` (130) Site map and navigation
@@ -736,6 +739,8 @@ Open only the files a task needs.
 - `scripts/check.py` (281) Project guards: run every check, report every failure, exit non-zero if any check failed.
 - `scripts/check_i18n.py` (52) Translation guard used by check.py: every feature has a catalogue per language; untranslated strings fail only with --release.
 - `scripts/check_migrations.py` (46) Migration guard used by check.py: a migration may add to what people entered, never remove or rewrite it without a stated reason.
+- `scripts/client_counts.py` (70) Counts how many distinct visitor addresses the app sees and how many Cloud Run saw, from recent `bv-web` logs; prints numbers only, never an address.
+- `scripts/client_probe.py` (68) Probe for the client-address setting on a live site: sends invalid waiting-list forms (nothing is stored) with a different X-Forwarded-For each time and reports when the site starts refusing; prints status counts only.
 - `scripts/dev.sh` (8) Local development server: compile translations, apply migrations, make the cache table, then serve on port 8770.
 - `scripts/gcp-bootstrap.sh` (131) One-time Google Cloud setup for Better Volunteer: project, APIs, registry, service accounts, secrets, GitHub OIDC trust, placeholder service and budget alert.
 - `scripts/i18n.py` (207) Translation catalogues per feature: extract English strings, list untranslated ones, apply translations, compile.
