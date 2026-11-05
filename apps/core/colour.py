@@ -123,10 +123,47 @@ def theme_colours(theme, path=TOKENS_CSS):
 
 
 def fallback_colours(path=TOKENS_CSS):
-    """The sRGB fallback block (the light theme): token to #rrggbb."""
-    block = Path(path).read_text().split("@supports not", 1)[1]
+    """The sRGB fallback block (the light theme, before its dark-mode block): token to #rrggbb."""
+    block = Path(path).read_text().split("@supports not", 1)[1].split("@media", 1)[0]
     pattern = r"(--[a-z0-9-]+):\s*#([0-9a-fA-F]{6})\s*;"
     return {name: "#" + digits.lower() for name, digits in re.findall(pattern, block)}
+
+
+def _rules(css):
+    """{selector: {property: value}} for the top-level rules of a sheet (comments removed)."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    return {
+        " ".join(selector.split()): dict(re.findall(r"([-a-z0-9]+):\s*([^;]+);", body))
+        for selector, body in re.findall(r"(?m)^([.:\w\[\]=\",\-\s]+?)\s*\{([^{}]*)\}", css)
+    }
+
+
+def always_dark_rule(path=TOKENS_CSS):
+    """(selectors, declarations) of the rule at the end of the tokens that makes regions dark in both themes."""
+    for selector, declarations in _rules(
+        Path(path).read_text().split("@supports not", 1)[1]
+    ).items():
+        if declarations.get("color-scheme") == "dark":
+            return selector.replace(" ", "").split(","), declarations
+    raise ValueError("no rule with color-scheme: dark in the tokens")
+
+
+def legacy_colours(theme, region=False, path=TOKENS_CSS):
+    """Every colour token as a browser WITHOUT light-dark() resolves it, as #rrggbb: the sRGB fallback block, its dark-mode block when `theme` is 'dark', and (with `region`) the always-dark rule on top."""
+    css = Path(path).read_text()
+    found = fallback_colours(path)
+    layers = []
+    if theme == "dark":
+        media = css.split("@media (prefers-color-scheme: dark)", 1)[1].split("}", 1)[0]
+        layers.append(dict(re.findall(r"(--[a-z0-9-]+):\s*([^;]+);", media)))
+    if region:
+        layers.append(always_dark_rule(path)[1])
+    for layer in layers:
+        for name, value in layer.items():
+            if name.startswith("--"):
+                ref = re.fullmatch(r"var\((--[a-z0-9-]+)\)", value.strip())
+                found[name] = found[ref.group(1)] if ref else _to_hex(value)
+    return found
 
 
 def gamut_errors(path=TOKENS_CSS):
@@ -192,6 +229,25 @@ def report(theme, path=TOKENS_CSS):
     ]
     rows += [
         (a, b, contrast(found[a], found[b]), EDGE_RATIO)
+        for a, b in EDGE_PAIRS
+        if (theme, a, b) not in EDGE_EXEMPT
+    ]
+    return rows
+
+
+def legacy_report(theme, path=TOKENS_CSS):
+    """(first, second, ratio, floor) for every measured pair as a browser WITHOUT light-dark() draws it: the page in `theme`, and the always-dark regions (page head, band, hero) on their ink or deep blue."""
+    page, region = legacy_colours(theme, False, path), legacy_colours(theme, True, path)
+    rows = [
+        (f"{a} (no light-dark)", b, contrast(page[a], page[b]), READING_RATIO)
+        for a, b in TEXT_PAIRS
+    ]
+    rows += [
+        (f"{a} (no light-dark, in a band)", b, contrast(region[a], region[b]), READING_RATIO)
+        for a, b in BAND_PAIRS
+    ]
+    rows += [
+        (f"{a} (no light-dark)", b, contrast(page[a], page[b]), EDGE_RATIO)
         for a, b in EDGE_PAIRS
         if (theme, a, b) not in EDGE_EXEMPT
     ]

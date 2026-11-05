@@ -132,7 +132,7 @@ Open only the files a task needs.
 - `apps/core/__init__.py` (0)
 - `apps/core/apps.py` (7) App registration for core: the shell, navigation, languages, health check and security headers.
 - `apps/core/backup.py` (168) Backups of everything people entered: a compressed JSON dump with a row-count manifest, a restore drill, and delivery to a private bucket.
-- `apps/core/colour.py` (198) Colour maths for the design tokens: OKLCH and hex to sRGB, WCAG contrast, and the resolved colours of each theme in static/css/tokens.css.
+- `apps/core/colour.py` (254) Colour maths for the design tokens: OKLCH and hex to sRGB, WCAG contrast, and the resolved colours of each theme in static/css/tokens.css.
 - `apps/core/context.py` (54) Template context for the shell: navigation for this person's context and this page's address in every language.
 - `apps/core/management/__init__.py` (0)
 - `apps/core/management/commands/__init__.py` (0)
@@ -158,12 +158,13 @@ Open only the files a task needs.
 - `apps/core/tests/future_urls.py` (35) Navigation test URL map: today's pages plus stand-ins for pages that later slices build (docs/SITEMAP.md).
 - `apps/core/tests/test_backup.py` (182) Backups: the dump holds what people entered, the restore drill proves it loads, and nothing is delivered unless it does.
 - `apps/core/tests/test_homescreen.py` (75) Home-screen tests: a saved shortcut is named and drawn the same whichever page was open, and the strict policy still holds.
+- `apps/core/tests/test_legacy_colours.py` (81) Browsers that cannot evaluate light-dark() (Safari and Chrome before 2024, older phones) still read the page: the sRGB fallback holds both themes, and the page head, band and hero, which are dark in both, carry the dark theme's colours as plain values (dark ink on the ink was the 'both too dark' report).
 - `apps/core/tests/test_login_beside_join.py` (100) Log in beside Join: wherever a visitor is asked to join or register, the same row of buttons (and the top bar, on phones too) offers Log in (to the page they were on); a signed-in member sees neither.
 - `apps/core/tests/test_migration_guard.py` (91) The migration guard (scripts/check_migrations.py): additions pass; anything that can lose stored data needs a stated reason.
 - `apps/core/tests/test_nav.py` (109) Navigation tests: each context shows only pages that exist, organisation pages carry the organisation, and the bar needs two items.
 - `apps/core/tests/test_shell.py` (51) Shell tests: language prefixes, text direction, language links, health check and security headers.
 - `apps/core/tests/test_styleguide.py` (78) Style guide: staff only (anonymous visitors and members get a 404), not indexed, shows every part in all four modes, paints every swatch from the stylesheet and carries no inline style or script.
-- `apps/core/tests/test_tokens.py` (72) The design tokens are measured, not eyeballed: every oklch() colour is inside sRGB, every text pair reaches 7:1 (WCAG AAA) and every graphic pair 3:1 in both themes, the hex fallback matches the light theme, and no sheet uses an undefined token.
+- `apps/core/tests/test_tokens.py` (81) The design tokens are measured, not eyeballed: every oklch() colour is inside sRGB, every text pair reaches 7:1 (WCAG AAA) and every graphic pair 3:1 in both themes, the hex fallback matches the light theme, and no sheet uses an undefined token.
 - `apps/core/urls.py` (10) Core URLs under a language prefix: the staff-only style guide (the health check has no prefix and lives in config/urls.py).
 - `apps/core/views.py` (59) Core views: the health check used by hosting and uptime monitors, the web app manifest (home-screen name and icons) and the staff-only style guide.
 
@@ -446,7 +447,7 @@ Open only the files a task needs.
 - `apps/pages/README.md` (13) pages: public pages (landing, nonprofits, businesses; levels, plans, story and team in slice B3)
 - `apps/pages/__init__.py` (0)
 - `apps/pages/apps.py` (7) App registration for pages: the public pages (landing, nonprofits, businesses; levels, plans and story in slice B3).
-- `apps/pages/static/pages/home.css` (160) Landing page: shortened crowd hero in its own blue sky under a blue wash, with the three doors, the network line and the closing band's actions (shared parts live in static/css/components.css).
+- `apps/pages/static/pages/home.css` (159) Landing page: shortened crowd hero in its own blue sky under a blue wash, with the three doors, the network line and the closing band's actions (shared parts live in static/css/components.css).
 - `apps/pages/static/pages/privacy.css` (27) Privacy page: one readable column of short headed lists (logical properties only).
 - `apps/pages/templates/pages/_how.html` (10) How it works for volunteers (three steps); shared by the landing page and the opportunities page.
 - `apps/pages/templates/pages/businesses.html` (45) For businesses: what they get, how it works and one primary action; the landing page's business door leads here.
@@ -754,9 +755,9 @@ Open only the files a task needs.
 - `scripts/store-resend-key.sh` (33) Stores the Resend API key you just copied (macOS clipboard) in Google Secret Manager without ever printing it, lets the site read it, then empties the clipboard.
 
 ## static
-- `static/css/base.css` (195) Base styles shared by every page: reset, typography, focus, buttons, page transitions and motion rules (logical properties only).
+- `static/css/base.css` (201) Base styles shared by every page: reset, typography, focus, buttons, page transitions and motion rules (logical properties only).
 - `static/css/components.css` (252) Shared page parts: audience tones, page header band, sections, cards, numbered steps, closing band, empty state, cross-links (surfaces and tones of design system v2).
 - `static/css/fonts.css` (81) Self-hosted fonts, one file per script so a page downloads only the scripts it shows (unicode-range): Inter, Noto Sans Hebrew, Arabic and Devanagari; licences in static/fonts/LICENSE.txt.
 - `static/css/forms.css` (293) Forms and sign-in pages: fields, buttons that need a border, errors, the narrow page frame, panels and the passkey list (logical properties only).
 - `static/css/parts.css` (274) Design system parts used across features: chips, stats, thermometer, bento grid and tiles, disclosure, selectable choice, bottom sheet (popover). Shown together at /styleguide/.
-- `static/css/tokens.css` (173) Design tokens v3: a calm sky-blue and warm-paper palette in OKLCH for the light and dark themes (light-dark), type, space, shape, elevation and motion; an sRGB light fallback closes the file (change brand values here).
+- `static/css/tokens.css` (258) Design tokens v3: a calm sky-blue and warm-paper palette in OKLCH for the light and dark themes (light-dark), type, space, shape, elevation and motion; an sRGB fallback for browsers without light-dark() and the always-dark regions close the file (change brand values here).
