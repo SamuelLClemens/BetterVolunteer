@@ -722,10 +722,9 @@ Open only the files a task needs.
 
 ## docs
 - `docs/GO-LIVE.md` (226) Go live on bettervolunteer.org: a step-by-step guide for a first-timer
-- `docs/HANDOFF.md` (40) Handoff — 2026-11-04
-- `docs/IMAGES-PROMPT.md` (93) Go-live prompt: private storage for profile photos and banners (slice E1)
+- `docs/HANDOFF.md` (40) Handoff — 2026-11-05
 - `docs/MOCKUPS.md` (40) Owner mock-ups, written down (from the founder's 2022 deck "BV Website&Vision")
-- `docs/OPS.md` (100) Operations: Cloud Run, Neon and deploys (slice A2)
+- `docs/OPS.md` (101) Operations: Cloud Run, Neon and deploys (slice A2)
 - `docs/PLAN.md` (488) Better Volunteer — plan
 - `docs/RESEARCH.md` (120) Research: identity providers, data sources and trademark searches (2026-10-30)
 - `docs/SITEMAP.md` (130) Site map and navigation
