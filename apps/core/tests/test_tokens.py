@@ -70,3 +70,12 @@ def test_no_sheet_uses_a_token_nobody_defines():
             if name not in defined:
                 missing.setdefault(name, path.name)
     assert missing == {}
+
+
+def test_placeholders_use_the_muted_text_token_not_the_browsers_grey():
+    """The browser's own placeholder grey measured 4.4:1 on the paper page and 4.1:1 on the dark one."""
+    base = (ROOT / "static" / "css" / "base.css").read_text()
+    rule = re.search(r"::placeholder\s*\{([^}]*)\}", base)
+    assert rule is not None
+    assert "color: var(--text-muted)" in rule.group(1)
+    assert "opacity: 1" in rule.group(1)

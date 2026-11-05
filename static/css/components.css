@@ -16,6 +16,7 @@
 
 .page-head {
   padding: var(--s-7) var(--s-4) var(--s-6);
+  background-color: var(--c-ink);
   background:
     radial-gradient(
       46rem 18rem at 85% -35%,
@@ -23,7 +24,6 @@
       transparent 70%
     ),
     var(--c-ink);
-  color-scheme: dark;
   color: var(--text);
   border-block-end: 1px solid color-mix(in oklab, var(--tone, var(--c-teal)) 45%, transparent);
 }
@@ -168,10 +168,10 @@ a.card:hover,
 
 .band {
   padding: var(--s-8) var(--s-4);
+  background-color: var(--c-ink);
   background:
     radial-gradient(40rem 16rem at 50% 120%, color-mix(in oklab, var(--c-teal) 28%, transparent), transparent 70%),
     var(--c-ink);
-  color-scheme: dark;
   color: var(--text);
   text-align: center;
 }

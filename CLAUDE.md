@@ -37,7 +37,7 @@ bettervolunteer.org (main address; bettervolunteer.com redirects to it): volunte
 
 ## Change recipes
 - Home page text → `apps/pages/templates/pages/home.html`, then `i18n.py extract` (changed strings appear in `todo`).
-- Colours, spacing, type scale, radius, motion → `static/css/tokens.css` (OKLCH with a hex fallback block at the end; `uv run pytest apps/core/tests/test_tokens.py` measures contrast). Fonts → `static/css/fonts.css`. Shared parts → `components.css`, `parts.css`; every part is shown at `/en/styleguide/` (staff only). Icons → `apps/core/static/core/img/icons.svg`. Budgets (LCP, CLS, JS, fonts) → `uv run python scripts/budget.py --serve /en/`.
+- Colours, spacing, type scale, radius, motion → `static/css/tokens.css` (OKLCH with a hex fallback block at the end; `uv run pytest apps/core/tests/test_tokens.py apps/core/tests/test_legacy_colours.py` measures contrast, also for browsers without `light-dark()`). A region that is dark in both themes (page head, band, hero) is listed in the last rule of `tokens.css`, never given its own `color-scheme: dark`. Fonts → `static/css/fonts.css`. Shared parts → `components.css`, `parts.css`; every part is shown at `/en/styleguide/` (staff only). Icons → `apps/core/static/core/img/icons.svg`. Budgets (LCP, CLS, JS, fonts) → `uv run python scripts/budget.py --serve /en/`.
 - Header, bottom bar, footer, language menu → `apps/core/templates/core/_*.html` and `apps/core/static/core/shell.css`.
 - Navigation per context (visitor, member, nonprofit, business) → `apps/core/nav.py`; pages, paths and URL names → `docs/SITEMAP.md`.
 - Nonprofit or business page text → `apps/pages/templates/pages/nonprofits.html` or `businesses.html`.
