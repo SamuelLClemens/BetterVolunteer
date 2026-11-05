@@ -64,7 +64,7 @@ Open only the files a task needs.
 - `apps/accounts/templates/mfa/webauthn/authenticator_list.html` (25) Your passkeys: each with its kind, when it was added and last used, and Rename and Remove (allauth's list in the site's wording).
 - `apps/accounts/templates/mfa/webauthn/base.html` (4) Frame for the passkey pages: the site shell with "Passkeys" as the page name.
 - `apps/accounts/templates/mfa/webauthn/edit_form.html` (12) Rename a passkey.
-- `apps/accounts/tests/client_address.py` (38) Helpers for the client-address tests: the address Cloud Run connects from, a header as the front end writes it, and the proxy count production really loads.
+- `apps/accounts/tests/client_address.py` (44) Helpers for the client-address tests: the address Cloud Run connects from, a header as the front end writes it, and the proxy count production really loads.
 - `apps/accounts/tests/conftest.py` (41) Shared fixtures for account tests: a clean rate-limit cache, invited addresses and the code from the latest email.
 - `apps/accounts/tests/test_admin_login.py` (103) Admin sign-in tests: the admin has no password form of its own; staff arrive through the site's sign-in (link, passkey, authenticator app) and anyone else is sent away or refused.
 - `apps/accounts/tests/test_client_address.py` (68) Client-address tests for allauth's per-address limits: behind Cloud Run one visitor is one counter, never the proxy and never an address the visitor wrote; both a count too low and a count too high are shown to fail.
@@ -165,8 +165,11 @@ Open only the files a task needs.
 - `apps/core/tests/test_shell.py` (51) Shell tests: language prefixes, text direction, language links, health check and security headers.
 - `apps/core/tests/test_styleguide.py` (78) Style guide: staff only (anonymous visitors and members get a 404), not indexed, shows every part in all four modes, paints every swatch from the stylesheet and carries no inline style or script.
 - `apps/core/tests/test_tokens.py` (81) The design tokens are measured, not eyeballed: every oklch() colour is inside sRGB, every text pair reaches 7:1 (WCAG AAA) and every graphic pair 3:1 in both themes, the hex fallback matches the light theme, and no sheet uses an undefined token.
+- `apps/core/tests/test_xff_counts.py` (58) Tests for the temporary reader scripts/xff_counts.py: a wrong reading would set the wrong proxy count, so its decision rule is pinned.
+- `apps/core/tests/test_xff_diagnostic.py` (156) Tests for the temporary X-Forwarded-For diagnostic: it logs counts and kinds, never an address, and never changes a response.
 - `apps/core/urls.py` (10) Core URLs under a language prefix: the staff-only style guide (the health check has no prefix and lives in config/urls.py).
 - `apps/core/views.py` (59) Core views: the health check used by hosting and uptime monitors, the web app manifest (home-screen name and icons) and the staff-only style guide.
+- `apps/core/xff_diagnostic.py` (90) TEMPORARY diagnostic, deleted once docs/OPS.md "Client address" is settled: logs how X-Forwarded-For arrives behind Cloud Run, as counts and kinds only, never an address.
 
 ## apps/events
 - `apps/events/README.md` (21) events: volunteer days, opportunities near you (list, filters, map) and the calendar (C4, C5)
@@ -702,7 +705,7 @@ Open only the files a task needs.
 - `config/settings/__init__.py` (0)
 - `config/settings/base.py` (205) Settings shared by every environment; secrets and host names come from environment variables.
 - `config/settings/dev.py` (34) Local development settings: debug on, SQLite, local hosts, private folder for claim documents and images, and the local-only crowd hero.
-- `config/settings/prod.py` (77) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
+- `config/settings/prod.py` (81) Production settings: secrets from the environment, HTTPS everywhere, hashed and compressed static files.
 - `config/settings/test.py` (20) Test settings: development settings plus fast password hashing, the test client host and throw-away folders for claim documents and images.
 - `config/urls.py` (48) Root URL map: the health check, the web app manifest and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language); the admin signs in through the site's own sign-in.
 - `config/wsgi.py` (8) WSGI entry point for production servers (gunicorn on Cloud Run, slice A2).
@@ -741,7 +744,7 @@ Open only the files a task needs.
 - `scripts/check_i18n.py` (52) Translation guard used by check.py: every feature has a catalogue per language; untranslated strings fail only with --release.
 - `scripts/check_migrations.py` (46) Migration guard used by check.py: a migration may add to what people entered, never remove or rewrite it without a stated reason.
 - `scripts/client_counts.py` (70) Counts how many distinct visitor addresses the app sees and how many Cloud Run saw, from recent `bv-web` logs; prints numbers only, never an address.
-- `scripts/client_probe.py` (68) Probe for the client-address setting on a live site: sends invalid waiting-list forms (nothing is stored) with a different X-Forwarded-For each time and reports when the site starts refusing; prints status counts only.
+- `scripts/client_probe.py` (70) Probe for the client-address setting on a live site: sends invalid waiting-list forms (nothing is stored) with a different X-Forwarded-For each time and reports when the site starts refusing; prints status counts only.
 - `scripts/dev.sh` (8) Local development server: compile translations, apply migrations, make the cache table, then serve on port 8770.
 - `scripts/gcp-bootstrap.sh` (131) One-time Google Cloud setup for Better Volunteer: project, APIs, registry, service accounts, secrets, GitHub OIDC trust, placeholder service and budget alert.
 - `scripts/i18n.py` (207) Translation catalogues per feature: extract English strings, list untranslated ones, apply translations, compile.
@@ -753,6 +756,7 @@ Open only the files a task needs.
 - `scripts/smoke.py` (125) Smoke test for a running site: health check, home pages, translations, static files and security headers.
 - `scripts/store-db-secret.sh` (41) Stores the Neon connection string you just copied (macOS clipboard) in Google Secret Manager without ever printing it, then empties the clipboard.
 - `scripts/store-resend-key.sh` (33) Stores the Resend API key you just copied (macOS clipboard) in Google Secret Manager without ever printing it, lets the site read it, then empties the clipboard.
+- `scripts/xff_counts.py` (133) TEMPORARY reader for the `xffdiag` lines (apps/core/xff_diagnostic.py): sets each instance's own counts beside Cloud Run's count of visitors; prints counts only, never an address.
 
 ## static
 - `static/css/base.css` (201) Base styles shared by every page: reset, typography, focus, buttons, page transitions and motion rules (logical properties only).
