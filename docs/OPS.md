@@ -6,6 +6,7 @@
 | Site | Cloud Run, europe-west1 | `bv-web` (min 0, max 2 instances) | scales to zero, so no traffic costs nothing |
 | Database | Neon Postgres (Free plan) | one project, region AWS Frankfurt `aws-eu-central-1` | closest listed Neon region to europe-west1 (Belgium); latency not yet measured |
 | Images | Artifact Registry | `bv`, keeps the 3 newest | stays inside the free storage allowance |
+| Profile pictures | Cloud Storage, europe-west1 | `bv-images-4817` (private) | members' photos and banners; billed from the first byte, see Image bucket below |
 | Secrets | Secret Manager | `bv-django-secret-key`, `bv-database-url` (pooled), `bv-database-url-direct` | the site never receives a key in the image or in GitHub |
 | Migrations | Cloud Run job | `bv-migrate` | uses the direct (unpooled) Neon string |
 | Deploys | GitHub Actions `deploy.yml` | OIDC, no stored keys | only this repository on `main` may deploy |
