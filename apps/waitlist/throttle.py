@@ -3,6 +3,7 @@
 import hashlib
 import time
 
+from allauth.core.internal.ratelimit import get_ip
 from django.conf import settings as django_settings
 from django.core.cache import cache
 
@@ -37,7 +38,12 @@ def hit(scope, who, limit, window, weight=1):
 
 
 def client_of(request):
-    return request.META.get("REMOTE_ADDR", "")
+    """The visitor's address exactly as allauth counts it for its own limits, so `ALLAUTH_TRUSTED_PROXY_COUNT` governs both.
+
+    Behind Cloud Run `REMOTE_ADDR` is the proxy, so it is never read directly here; allauth takes the visitor from
+    `X-Forwarded-For` (the entry the trusted proxies wrote, never one the visitor sent) and folds IPv6 to its /64.
+    """
+    return get_ip(request)
 
 
 def client_ok(request, scope, weight=1):
