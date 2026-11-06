@@ -1,4 +1,4 @@
-"""Core views: the health check used by hosting and uptime monitors, the web app manifest (home-screen name and icons), the branded 404 handler and the staff-only style guide."""
+"""Core views: the health check used by hosting and uptime monitors, the web app manifest (home-screen name and icons), robots.txt and the sitemap, the branded 404 handler and the staff-only style guide."""
 
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import render
@@ -7,6 +7,8 @@ from django.views.decorators.cache import cache_control, never_cache
 from django.views.decorators.http import require_safe
 from django.views.defaults import page_not_found
 
+from . import seo
+from . import sitemap as sitemap_pages
 from . import styleguide as guide
 
 
@@ -39,6 +41,24 @@ def manifest(request):
     }
     return JsonResponse(
         data, content_type="application/manifest+json", json_dumps_params={"indent": 2}
+    )
+
+
+@require_safe
+@cache_control(public=True, max_age=3600)
+def robots(request):
+    """What search engines may not read (the lines are in `seo.DISALLOWED`) and where the sitemap is. Everything else is open."""
+    lines = ["User-agent: *", *(f"Disallow: {path}" for path in seo.DISALLOWED)]
+    lines += ["", f"Sitemap: {seo.origin(request)}/sitemap.xml"]
+    return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; charset=utf-8")
+
+
+@require_safe
+@cache_control(public=True, max_age=3600)
+def sitemap(request):
+    """Every public page in the live languages, with its other-language versions (`sitemap.py`)."""
+    return HttpResponse(
+        sitemap_pages.render(seo.origin(request)), content_type="application/xml; charset=utf-8"
     )
 
 

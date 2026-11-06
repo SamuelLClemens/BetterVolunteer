@@ -1,4 +1,4 @@
-"""Root URL map (with the branded 404 handler): the health check, the web app manifest and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language); the admin signs in through the site's own sign-in."""
+"""Root URL map (with the branded 404 handler): the health check, the web app manifest, robots.txt, the sitemap and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language); the admin signs in through the site's own sign-in."""
 
 from allauth.account.decorators import secure_admin_login
 from django.conf.urls.i18n import i18n_patterns
@@ -6,7 +6,7 @@ from django.contrib import admin
 from django.urls import include, path
 
 from apps.accounts.urls import allauth_urlpatterns
-from apps.core.views import health, manifest
+from apps.core.views import health, manifest, robots, sitemap
 from apps.levels import views as levels
 
 # Staff reach /<language>/admin/ only through the normal sign-in (emailed link or code, passkey, authenticator app, allauth's limits):
@@ -21,6 +21,8 @@ urlpatterns = [
     path(
         "manifest.webmanifest", manifest, name="manifest"
     ),  # the saved home-screen name and icons: no language prefix
+    path("robots.txt", robots, name="robots"),  # what search engines may not read, and the sitemap
+    path("sitemap.xml", sitemap, name="sitemap"),  # the public pages in the live languages
     path(
         "v/", levels.lookup, name="card_check"
     ),  # short links for a card check: no language prefix

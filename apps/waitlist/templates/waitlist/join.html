@@ -2,6 +2,7 @@
 {% extends "core/base.html" %}
 {% load i18n static %}
 {% block title %}{% translate "Join the waiting list" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Better Volunteer is opening in Israel and the United States, a few places at a time. Leave your address and we will invite you when there is room for you." %}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'waitlist/waitlist.css' %}">{% endblock %}
 {% block main_class %}auth waitlist{% endblock %}
 {% block content %}

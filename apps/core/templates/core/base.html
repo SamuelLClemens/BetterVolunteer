@@ -1,18 +1,35 @@
-{# Page skeleton: language and text direction, links to every language version, the icon and app name for a saved home-screen shortcut, a meta block for pages that add tags (Open Graph), shell, messages, the content block and page scripts. #}
-{% load static i18n %}{% get_current_language as LANG %}{% get_current_language_bidi as RTL %}
+{# Page skeleton: language and text direction, the title and description (written once, reused by the preview tags), the canonical link and the live-language versions, Open Graph and Twitter tags (a page may replace the `social` block), the icon and app name for a saved home-screen shortcut, a meta block for pages that add tags, shell, messages, the content block and page scripts. #}
+{% load static i18n capture %}{% get_current_language as LANG %}{% get_current_language_bidi as RTL %}
 <!doctype html>
 <html lang="{{ LANG }}" dir="{% if RTL %}rtl{% else %}ltr{% endif %}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{% translate "Better Volunteer" %}{% endblock %}</title>
-  <meta name="description" content="{% block description %}{% translate "A network of volunteers, nonprofits and businesses empowering community service" %}{% endblock %}">
+  {% capture as page_title %}{% block title %}{% translate "Better Volunteer" %}{% endblock %}{% endcapture %}{% capture as page_description %}{% block description %}{% translate "A network of volunteers, nonprofits and businesses empowering community service" %}{% endblock %}{% endcapture %}<title>{{ page_title }}</title>
+  <meta name="description" content="{{ page_description }}">
   {% block meta %}{% endblock %}
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#0e1517" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f6fafa" media="(prefers-color-scheme: light)">
-  {% for alt in alternates %}<link rel="alternate" hreflang="{{ alt.code }}" href="{{ request.scheme }}://{{ request.get_host }}{{ alt.url }}">
-  {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ request.scheme }}://{{ request.get_host }}{{ alternates.0.url }}">
+  {% if seo.page %}<link rel="canonical" href="{{ seo.canonical }}">
+  {% for alt in seo.alternates %}<link rel="alternate" hreflang="{{ alt.code }}" href="{{ alt.url }}">
+  {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ seo.x_default }}">
+  {% block social %}{% translate 'Better Volunteer' as site_name %}{% translate 'The Better Volunteer logo: a flying figure in a red cape with the Earth for a head' as image_alt %}<meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site_name|force_escape }}">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ page_description }}">
+  <meta property="og:url" content="{{ seo.canonical }}">
+  <meta property="og:locale" content="{{ seo.locale }}">
+  <meta property="og:image" content="{{ seo.image }}">
+  <meta property="og:image:width" content="{{ seo.image_width }}">
+  <meta property="og:image:height" content="{{ seo.image_height }}">
+  <meta property="og:image:alt" content="{{ image_alt|force_escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page_title }}">
+  <meta name="twitter:description" content="{{ page_description }}">
+  <meta name="twitter:image" content="{{ seo.image }}">
+  <meta name="twitter:image:alt" content="{{ image_alt|force_escape }}">
+  {% endblock %}{% endif %}
   <link rel="icon" href="{% static 'core/img/logo-interim-96.png' %}">
   <link rel="apple-touch-icon" sizes="180x180" href="{% static 'core/img/apple-touch-icon.png' %}">
   <link rel="manifest" href="{% url 'manifest' %}">

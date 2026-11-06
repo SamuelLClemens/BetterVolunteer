@@ -3,6 +3,8 @@
 import pytest
 from django.conf import settings
 
+from .head import Head
+
 CODES = [code for code, _name in settings.LANGUAGES]
 
 
@@ -23,8 +25,10 @@ def test_root_redirects_to_the_visitor_language(client):
 def test_every_language_is_linked_from_every_page(client):
     html = client.get("/en/").content.decode()
     for code in CODES:
-        assert f'hreflang="{code}"' in html
-    assert 'href="/he/"' in html
+        assert (
+            f'href="/{code}/"' in html
+        )  # the menus and footer list every language (hreflang: only live ones, test_search_share.py)
+    assert set(Head(html).alternates()) == {"en", "he", "x-default"}
 
 
 def test_health_check_is_plain_and_outside_language_prefixes(client):

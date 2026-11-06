@@ -2,6 +2,7 @@
 {% extends "core/base.html" %}
 {% load i18n static %}
 {% block title %}{% translate "Better Volunteer" %} · {% translate "Amplify Your Altruism" %}{% endblock %}
+{% block description %}{% translate "Volunteer near you. Get thanked by local businesses." %}{% endblock %}
 {% block styles %}<link rel="preload" as="image" fetchpriority="high" imagesrcset="{% static 'pages/img/hero-crowd-640.jpg' %} 640w, {% static 'pages/img/hero-crowd-960.jpg' %} 960w, {% static 'pages/img/hero-crowd.jpg' %} 1920w" imagesizes="(max-width: 767px) 80vw, 100vw">
 <link rel="stylesheet" href="{% static 'pages/home.css' %}">{% endblock %}
 {% block content %}
