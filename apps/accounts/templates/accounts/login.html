@@ -2,6 +2,7 @@
 {% extends "core/base.html" %}
 {% load i18n %}
 {% block title %}{% translate "Log in" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Enter your email address and we will email you a link that signs you in. There is no password to remember." %}{% endblock %}
 {% block main_class %}auth{% endblock %}
 {% block content %}
 <h1>{% translate "Log in" %}</h1>

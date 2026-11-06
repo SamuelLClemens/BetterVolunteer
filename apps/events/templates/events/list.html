@@ -2,6 +2,7 @@
 {% extends "core/base.html" %}
 {% load i18n static %}
 {% block title %}{% translate "Volunteer opportunities near you" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Join a volunteer day, check in when you arrive, and every verified hour counts toward your level and rewards. No account is needed to look around." %}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}">
 <link rel="stylesheet" href="{% static 'events/nearby.css' %}">{% if search.days %}
 <link rel="stylesheet" href="{% static 'events/vendor/maplibre/maplibre-gl.css' %}">{% endif %}{% endblock %}

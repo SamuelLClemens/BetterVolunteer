@@ -1,13 +1,15 @@
-"""Smoke test for a running site: health check, home pages, translations, static files and security headers."""
+"""Smoke test for a running site: health check, home pages, translations, static files and security headers. A run.app address is tested through its redirect to the main address."""
 # Usage: python3 scripts/smoke.py BASE_URL [--forwarded-https]
 #   --forwarded-https  send X-Forwarded-Proto: https, as Cloud Run does; use it against http://localhost.
-# Used by CI against the built image and by the deploy workflow against the run.app URL.
+# Used by CI against the built image and by the deploy workflow against the run.app URL. That address answers every page except
+# /health with a 301 to the main address (slice L4), so the pages are tested where the redirect leads and the redirect is one more check.
 
 import re
 import sys
 import time
 import urllib.error
 import urllib.request
+from urllib.parse import urlsplit
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -42,6 +44,28 @@ def wait_until_ready(base, forwarded, seconds):
         time.sleep(2)
 
 
+def follow_run_app_redirect(base, forwarded, check):
+    """A run.app address sends every page except /health to the main address: prove it, then give back the address to test the pages on (the main one when the redirect is right, else the one given). Any other address is tested as it is."""
+    if not (urlsplit(base).hostname or "").endswith(".run.app"):
+        return base
+    status, headers, _ = fetch(base, "/en/", forwarded)
+    location = headers.get("Location", "")
+    target = urlsplit(location)
+    ok = (
+        status == 301
+        and target.scheme == "https"
+        and target.path == "/en/"
+        and bool(target.hostname)
+        and not target.hostname.endswith(".run.app")
+    )
+    check(
+        "run.app redirects to the main address",
+        ok,
+        "status %s, to %s" % (status, location or "nowhere"),
+    )
+    return "https://%s" % target.hostname if ok else base
+
+
 def run_checks(base, forwarded):
     results = []
 
@@ -55,6 +79,7 @@ def run_checks(base, forwarded):
         "status %s, body %r" % (status, body[:20]),
     )
 
+    base = follow_run_app_redirect(base, forwarded, check)
     status, headers, home = fetch(base, "/en/", forwarded)
     check(
         "English home page",

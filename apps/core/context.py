@@ -1,9 +1,10 @@
-"""Template context for the shell: navigation for this person's context, the launch gates of their market and this page's address in every language."""
+"""Template context for the shell: navigation for this person's context, the launch gates of their market, this page's address in every language and the tags search engines and link previews read (`seo`)."""
 
 from django.conf import settings
 from django.urls import reverse, translate_url
 from django.utils.translation import get_language, get_language_info
 
+from . import seo
 from .launch import gates_for
 from .nav import ACCOUNT_MENU, context_of, current, existing, items_for, next_query
 
@@ -62,4 +63,5 @@ def shell(request):
         "nav_top": [entry for entry in nav if entry["show"] != "bar"],
         "nav_bar": bar if len(bar) >= 2 else [],  # one tab is not navigation
         "lang_short": short,
+        "seo": seo.tags(request),
     }

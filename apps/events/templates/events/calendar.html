@@ -2,6 +2,7 @@
 {% extends "core/base.html" %}
 {% load i18n static %}
 {% block title %}{% translate "Calendar" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Volunteer days by date. Open one to join or add it to your calendar." %}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'events/calendar.css' %}">{% endblock %}
 {% block content %}
 <section class="page-head for-volunteers" aria-labelledby="page-title">

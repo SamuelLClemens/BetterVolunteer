@@ -2,6 +2,7 @@
 {% extends "core/base.html" %}
 {% load i18n static ratings %}
 {% block title %}{% translate "Reviews" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Every review comes from a volunteer whose hours this nonprofit verified. Nobody is rewarded for writing one, and negative reviews stay." %}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'ratings/ratings.css' %}">{% endblock %}
 {% block content %}
 <section class="page-head for-nonprofits" aria-labelledby="page-title">

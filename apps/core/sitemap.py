@@ -1,0 +1,88 @@
+"""The sitemap (slice L4): every public page in every live language, each with its versions in the other live languages and the default. A page that waits for its launch gate is listed once the gate is open in the default market; unclaimed register pages, profiles and the members' own pages are never listed (docs/LAUNCH.md D3 and D6)."""
+
+from django.conf import settings
+from django.urls import NoReverseMatch, reverse
+from django.utils import timezone
+from django.utils.html import escape
+from django.utils.translation import override
+
+from apps.events.models import Event
+from apps.orgs.models import Organization
+
+from . import launch, seo
+from .languages import live_languages
+
+# The protocol's limit for one file; beyond it the sitemap needs an index of files.
+MAX_ENTRIES = 50_000
+HEAD = (
+    '<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+)
+# The fixed public pages. Second item: what must hold for the page to be listed; None for always, the name of a launch gate
+# (apps/core/launch.py, read for the default market because a crawler has no cookie) or "invite_only" while sign-up is by invitation.
+PAGES = (
+    ("pages:home", None),
+    ("pages:nonprofits", None),
+    ("pages:businesses", None),
+    ("pages:levels", None),
+    ("pages:plans", None),
+    ("pages:privacy", None),
+    ("waitlist:join", "invite_only"),
+    ("events:list", "days"),
+    ("events:calendar", "days"),
+    ("rewards:perks", "pledges"),
+    ("rewards:donate", "money"),
+)
+
+
+def _listed(condition, gates):
+    if condition is None:
+        return True
+    if condition == "invite_only":
+        return settings.INVITE_ONLY
+    return getattr(gates, condition)
+
+
+def pages():
+    """(URL name, arguments) of every page to list: the fixed pages, then the pages of approved organisations, then their open days that have not ended."""
+    gates = launch.Gates(launch.DEFAULT_MARKET)
+    for name, condition in PAGES:
+        if _listed(condition, gates):
+            yield name, None
+    for slug in (
+        Organization.objects.filter(status="approved").order_by("pk").values_list("slug", flat=True)
+    ):
+        yield "orgs:page", {"org": slug}
+    days = Event.objects.filter(
+        org__status="approved", status="published", ends_at__gt=timezone.now()
+    )
+    for pk in days.order_by("pk").values_list("pk", flat=True):
+        yield "events:detail", {"pk": pk}
+
+
+def render(base):
+    """The sitemap as XML. A URL name that does not exist yet is skipped, like a navigation item whose page is not built."""
+    languages = live_languages()
+    parts, count = [HEAD], 0
+    for name, kwargs in pages():
+        if count + len(languages) > MAX_ENTRIES:
+            break
+        try:
+            versions = {}
+            for code in languages:
+                with override(code):
+                    versions[code] = base + reverse(name, kwargs=kwargs)
+        except NoReverseMatch:
+            continue
+        links = (
+            "".join(
+                f'<xhtml:link rel="alternate" hreflang="{seo.hreflang(code)}" href="{escape(url)}"/>'
+                for code, url in versions.items()
+            )
+            + f'<xhtml:link rel="alternate" hreflang="x-default" href="{escape(versions[languages[0]])}"/>'
+        )
+        for url in versions.values():
+            parts.append(f"<url><loc>{escape(url)}</loc>{links}</url>\n")
+        count += len(languages)
+    parts.append("</urlset>\n")
+    return "".join(parts)

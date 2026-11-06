@@ -1,0 +1,67 @@
+"""Search and share (slice L4): the site's one public address, a page's canonical link, its versions in the live languages and the link-preview image, as the page head and the sitemap use them."""
+
+from django.conf import settings
+from django.templatetags.static import static
+from django.urls import translate_url
+from django.utils.translation import get_language
+
+from .languages import live_languages
+
+IMAGE = "core/img/og-card.png"  # 1200 by 630, made from the logo by scripts/make_og_card.py
+IMAGE_WIDTH, IMAGE_HEIGHT = 1200, 630
+# Open Graph names a language with a region; the site has none, so each language gets its commonest one.
+LOCALES = {
+    "en": "en_US",
+    "he": "he_IL",
+    "ar": "ar_AR",
+    "ru": "ru_RU",
+    "es": "es_LA",
+    "fr": "fr_FR",
+    "pt-br": "pt_BR",
+    "de": "de_DE",
+    "zh-hans": "zh_CN",
+    "hi": "hi_IN",
+}
+# What search engines are asked to keep out. `*` is any text, so one line covers every language prefix (/en/admin/, /he/admin/, ...).
+# A listed unclaimed page is also noindex in its own headers (docs/LAUNCH.md D6); the line saves the crawl of a million register entries.
+DISALLOWED = (
+    "/*/admin/",
+    "/*/accounts/",
+    "/*/settings/",
+    "/*/login/",
+    "/*/join/",
+    "/*/o/*/manage/",
+    "/*/nonprofits/find/",
+    "/*/nonprofits/*/*/",
+)
+
+
+def origin(request):
+    """The address every canonical link, link preview and the sitemap name: the main address where one is set (in production the passkey host, bettervolunteer.org), else the address the request came to."""
+    host = settings.WEBAUTHN_RP_ID
+    return f"https://{host}" if host else f"{request.scheme}://{request.get_host()}"
+
+
+def hreflang(code):
+    """A Django language code as the language tag search engines read: pt-br is pt-BR, zh-hans is zh-Hans."""
+    first, *rest = code.split("-")
+    return "-".join([first, *(part.title() if len(part) == 4 else part.upper() for part in rest)])
+
+
+def tags(request):
+    """What the page head needs: this page's canonical address (no query string), the same page in each live language plus the default, the preview image and the locale. A page that is not there (404) has none of them."""
+    if getattr(request, "_bv_not_found", False):
+        return {"page": False}
+    base = origin(request)
+    live = live_languages()
+    versions = {code: base + translate_url(request.path, code) for code in live}
+    return {
+        "page": True,
+        "canonical": base + request.path,
+        "alternates": [{"code": hreflang(code), "url": url} for code, url in versions.items()],
+        "x_default": versions[live[0]],
+        "image": base + static(IMAGE),
+        "image_width": IMAGE_WIDTH,
+        "image_height": IMAGE_HEIGHT,
+        "locale": LOCALES.get(get_language() or "en", "en_US"),
+    }
