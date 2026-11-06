@@ -7,8 +7,8 @@ STOP_MB = 700  # the owner's limit: Neon Free blocks writes at 1 GB, and volunte
 ROOM_MB = 40  # what the largest list adds (the EO BMF: about 30 MB, estimated in H6); a load does not start without this much room
 
 
-def read():
-    """(database size, registry table size with its index) in megabytes, or None where the size cannot be read (SQLite)."""
+def read_bytes():
+    """(database size, registry table size with its index) in bytes as the database reports them, or None where the size cannot be read (SQLite)."""
     if connection.vendor != "postgresql":
         return None
     with connection.cursor() as cursor:
@@ -16,7 +16,15 @@ def read():
             "SELECT pg_database_size(current_database()), pg_total_relation_size('orgs_registryentry')"
         )
         database, table = cursor.fetchone()
-    return round(database / MB, 1), round(table / MB, 1)
+    return database, table
+
+
+def read():
+    """The same two sizes in megabytes to one decimal (a table of a few 8 KB pages reads 0.0), or None where the size cannot be read (SQLite)."""
+    sizes = read_bytes()
+    if sizes is None:
+        return None
+    return round(sizes[0] / MB, 1), round(sizes[1] / MB, 1)
 
 
 def describe(sizes):

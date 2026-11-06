@@ -147,12 +147,17 @@ def test_the_size_is_read_where_the_database_reports_it_and_said_not_measured_el
     call_command("load_registry", "US", source="bmf", file=str(tmp_path))
     out = capsys.readouterr().out
     if connection.vendor == "postgresql":  # the real query, on the CI database
-        database, table = size.read()
+        database, table = size.read_bytes()  # bytes: in MB a small table can read 0.0 (below)
         assert database > 0 and table > 0
         assert "Size before: database" in out and "Size after: database" in out
     else:
-        assert size.read() is None
+        assert size.read_bytes() is None and size.read() is None
         assert "Size before: not measured" in out and "Size after: not measured" in out
+
+
+def test_the_size_in_megabytes_is_the_bytes_rounded_to_one_decimal(monkeypatch):
+    monkeypatch.setattr(size, "read_bytes", lambda: (13_212_345, 32_768))  # four 8 KB pages
+    assert size.read() == (12.6, 0.0)  # a table this small reads 0.0: the test above asks the bytes
 
 
 @pytest.mark.django_db
