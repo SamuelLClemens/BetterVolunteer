@@ -27,8 +27,8 @@ def test_a_visitor_sees_every_level_locked_and_a_prompt_to_join(client):
     html = client.get(LADDER).content.decode()
     assert html.count('class="level-badge level-') == 20 and html.count("is-locked") >= 20
     assert (
-        "Join and become a Better Volunteer" in html
-        and 'href="/en/join/?next=%2Fen%2Flevels%2F"' in html
+        "Request an invitation" in html
+        and 'href="/en/waitlist/?as=member">Request an invitation</a>' in html
     )
     assert (
         "Your level" not in html.split('<ol class="ladder">')[0]

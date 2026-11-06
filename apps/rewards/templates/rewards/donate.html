@@ -1,8 +1,8 @@
-{# The public Donate page (the Donate item of the site menu): donating your benefits is open to members now, donating money is not open yet. No payment, card or bank field exists on it, and it makes no claim about tax status or receipts. #}
+{# The public Donate page (the Donate benefits item of the member's menu; visitors see Donate in the menus only once money donations work): donating your benefits is open to members, and the site takes no money. No payment, card or bank field exists on it, and it makes no claim about tax status or receipts. #}
 {% extends "core/base.html" %}
 {% load i18n static %}
 {% block title %}{% translate "Donate" %} · {{ block.super }}{% endblock %}
-{% block description %}{% translate "Members can donate their benefits to the Community Pool today. Donating money is not open yet." %}{% endblock %}
+{% block description %}{% translate "Members can donate their benefits to the Community Pool." %}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'rewards/rewards.css' %}"><link rel="stylesheet" href="{% static 'rewards/donate.css' %}">{% endblock %}
 {% block content %}
 <section class="page-head for-volunteers" aria-labelledby="page-title">
@@ -21,18 +21,11 @@
       <p>{% translate "Members who earn benefits can donate them to the Community Pool, where another member can use them. A benefit has no cash value, and donating one gives no tax receipt." %}</p>
       <div class="actions">
         {% if user.is_authenticated %}<a class="btn btn-primary" href="{% url 'rewards:mine' %}#donate">{% translate "Donate my benefits" %}</a>
-        {% else %}{% url 'accounts:join' as join_url %}{% if join_url %}<a class="btn btn-primary" href="{{ join_url }}{{ next_query }}">{% translate "Join and start volunteering" %}</a>{% endif %}
+        {% else %}{% translate "Join and start volunteering" as join_label %}{% include "core/_enter.html" with label=join_label suffix=next_query %}
         {% url 'accounts:login' as login_url %}{% if login_url %}<a class="btn btn-outline" href="{{ login_url }}{{ next_query }}">{% translate "Log in" %}</a>{% endif %}{% endif %}
       </div>
     </div>
-    <div class="card donate-way">
-      <span class="donate-mark">{% include "core/_icon.html" with name="clock" %}</span>
-      <h3>{% translate "Donate money" %}</h3>
-      <p class="chip chip-off">{% translate "Not open yet" %}</p>
-      <p>{% translate "We cannot accept money yet. We are working to be ready, and we will say so here when it opens. Nothing on this site asks for a card, a bank detail or a payment. If someone asks for money in our name, it is not us." %}</p>
-      <div class="actions"><a class="btn btn-outline" href="{% url 'events:list' %}">{% translate "Give time instead: find a volunteer day" %}</a></div>
-    </div>
   </div>
-  <p class="donate-fine donate-fine-page">{% translate "Better Volunteer makes no promise about tax treatment. Benefits and donations of benefits are not tax receipts." %} <a href="{% url 'pages:businesses' %}">{% translate "Are you a business? Offer a benefit" %}</a></p>
+  <p class="donate-fine donate-fine-page">{% translate "Better Volunteer does not take money. Nothing on this site asks for a card, a bank detail or a payment. If someone asks for money in our name, it is not us." %} {% translate "Better Volunteer makes no promise about tax treatment. Benefits and donations of benefits are not tax receipts." %} <a href="{% url 'pages:businesses' %}">{% translate "Are you a business? Offer a benefit" %}</a></p>
 </section>
 {% endblock %}

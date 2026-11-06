@@ -1,10 +1,11 @@
-"""Core views: the health check used by hosting and uptime monitors, the web app manifest (home-screen name and icons) and the staff-only style guide."""
+"""Core views: the health check used by hosting and uptime monitors, the web app manifest (home-screen name and icons), the branded 404 handler and the staff-only style guide."""
 
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import render
 from django.templatetags.static import static
 from django.views.decorators.cache import cache_control, never_cache
 from django.views.decorators.http import require_safe
+from django.views.defaults import page_not_found
 
 from . import styleguide as guide
 
@@ -39,6 +40,12 @@ def manifest(request):
     return JsonResponse(
         data, content_type="application/manifest+json", json_dumps_params={"indent": 2}
     )
+
+
+def not_found(request, exception, template_name="404.html"):
+    """The branded 404 page (`handler404`). The request is marked so that the shell leaves out what depends on the missing address (language links, the way back after Log in): every refusal then looks the same and nothing of the address is echoed."""
+    request._bv_not_found = True
+    return page_not_found(request, exception, template_name)
 
 
 @require_safe

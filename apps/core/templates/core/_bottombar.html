@@ -1,6 +1,6 @@
 {# Phone-only bottom tab bar for this context, shown once it has two or more items; hidden on wide screens. #}
 {% load i18n %}
 {% if nav_bar %}<nav class="bottombar" aria-label="{% translate 'Quick links' %}">
-  {% for item in nav_bar %}<a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{% include "core/_icon.html" with name=item.icon %}<span>{{ item.label }}</span></a>
+  {% for item in nav_bar %}<a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{% include "core/_icon.html" with name=item.icon %}<span>{{ item.bar_label }}</span></a>
   {% endfor %}
 </nav>{% endif %}

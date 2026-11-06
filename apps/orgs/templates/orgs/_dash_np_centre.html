@@ -1,4 +1,4 @@
-{# Nonprofit centre: a card asking a church or agency for its document while it waits, days of today and later with sign-up counts and the live check-in board, recently verified hours, and two calm cards for the team and for posts that arrive later. Every empty state names the next step. #}
+{# Nonprofit centre: a card asking a church or agency for its document while it waits, days of today and later with sign-up counts and the live check-in board, recently verified hours, and a card for the team. Every empty state names the next step. #}
 {% load i18n hours %}
 {% if proof_asked %}<section class="home-centre card home-card" aria-labelledby="proof-title">
   <h2 id="proof-title">{% translate "Show us who you are" %}</h2>
@@ -28,14 +28,8 @@
   {% else %}<p>{% translate "Verified hours appear here once you confirm the first entry from a volunteer." %}</p>{% endif %}
   <a class="home-link" href="{% url "hours:queue" org=org.slug %}">{% translate "Verify hours" %}</a>
 </section>
-<div class="home-centre home-pair">
-  <section class="card home-card" aria-labelledby="team-title">
-    <h2 id="team-title">{% translate "Your team" %}</h2>
-    <p>{% blocktranslate trimmed with count=people %}People on the team: {{ count }}{% endblocktranslate %}</p>
-    <a class="home-link" href="{% url "orgs:team" org=org.slug %}">{% translate "See the team" %}</a>
-  </section>
-  <section class="card home-card" aria-labelledby="posts-title">
-    <h2 id="posts-title">{% translate "Posts to the community" %}</h2>
-    <p>{% translate "Soon you can share news and photos with your volunteers here. This arrives in a later release." %}</p>
-  </section>
-</div>
+<section class="home-centre card home-card" aria-labelledby="team-title">
+  <h2 id="team-title">{% translate "Your team" %}</h2>
+  <p>{% blocktranslate trimmed with count=people %}People on the team: {{ count }}{% endblocktranslate %}</p>
+  <a class="home-link" href="{% url "orgs:team" org=org.slug %}">{% translate "See the team" %}</a>
+</section>

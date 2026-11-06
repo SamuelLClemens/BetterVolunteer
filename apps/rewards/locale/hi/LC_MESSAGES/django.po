@@ -478,14 +478,6 @@ msgid "Clear a filter or two to see more."
 msgstr ""
 
 #: apps/rewards/templates/rewards/perks.html
-msgid "No business has taken the pledge yet"
-msgstr ""
-
-#: apps/rewards/templates/rewards/perks.html
-msgid "Local businesses are joining the pilot. When one does, it appears here, with its address on a map."
-msgstr ""
-
-#: apps/rewards/templates/rewards/perks.html
 msgid "Own a business? Take the pledge in two minutes"
 msgstr ""
 
@@ -742,10 +734,6 @@ msgid "Donate"
 msgstr ""
 
 #: apps/rewards/templates/rewards/donate.html
-msgid "Members can donate their benefits to the Community Pool today. Donating money is not open yet."
-msgstr ""
-
-#: apps/rewards/templates/rewards/donate.html
 msgid "Pass your goodness on"
 msgstr ""
 
@@ -775,22 +763,6 @@ msgstr ""
 
 #: apps/rewards/templates/rewards/donate.html
 msgid "Log in"
-msgstr ""
-
-#: apps/rewards/templates/rewards/donate.html
-msgid "Donate money"
-msgstr ""
-
-#: apps/rewards/templates/rewards/donate.html
-msgid "Not open yet"
-msgstr ""
-
-#: apps/rewards/templates/rewards/donate.html
-msgid "We cannot accept money yet. We are working to be ready, and we will say so here when it opens. Nothing on this site asks for a card, a bank detail or a payment. If someone asks for money in our name, it is not us."
-msgstr ""
-
-#: apps/rewards/templates/rewards/donate.html
-msgid "Give time instead: find a volunteer day"
 msgstr ""
 
 #: apps/rewards/templates/rewards/donate.html
@@ -843,4 +815,20 @@ msgstr ""
 
 #: apps/rewards/views.py
 msgid "That benefit is still locked, so there was nothing to save."
+msgstr ""
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Members can donate their benefits to the Community Pool."
+msgstr ""
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Better Volunteer does not take money. Nothing on this site asks for a card, a bank detail or a payment. If someone asks for money in our name, it is not us."
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "No perks are listed yet"
+msgstr ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "When a business takes the pledge it appears here, with its address on a map."
 msgstr ""

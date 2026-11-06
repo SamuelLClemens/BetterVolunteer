@@ -30,7 +30,7 @@ class AccountAdapter(DefaultAccountAdapter):
         if not services.may_join(email):
             raise ValidationError(
                 _(
-                    "Better Volunteer is open by invitation during the pilot. Use the email address your invitation was sent to."
+                    "Better Volunteer is open by invitation. Use the email address your invitation was sent to."
                 )
             )
         return email

@@ -1,14 +1,20 @@
-"""Template context for the shell: navigation for this person's context and this page's address in every language."""
+"""Template context for the shell: navigation for this person's context, the launch gates of their market and this page's address in every language."""
 
 from django.conf import settings
-from django.urls import translate_url
+from django.urls import reverse, translate_url
 from django.utils.translation import get_language, get_language_info
 
+from .launch import gates_for
 from .nav import ACCOUNT_MENU, context_of, current, existing, items_for, next_query
 
 
 def shell(request):
-    path = request.get_full_path()
+    # An address that leads nowhere (the 404 page) has no versions in other languages: each language's link goes to its home page.
+    path = (
+        reverse("pages:home")
+        if getattr(request, "_bv_not_found", False)
+        else request.get_full_path()
+    )
     alternates = []
     for code, _name in settings.LANGUAGES:
         info = get_language_info(code)
@@ -20,15 +26,18 @@ def shell(request):
                 "url": translate_url(path, code),
             }
         )
-    items = items_for(context_of(request), getattr(request, "org", None))
+    gates = gates_for(request)
+    items = items_for(context_of(request), getattr(request, "org", None), gates)
     here = current(request.path, [url for _item, url in items])
     next_qs = next_query(request)
     nav = [
         {
             "label": item.label,
+            "bar_label": item.short or item.label,
             "url": url + next_qs if item.url_name == "accounts:login" else url,
             "icon": item.icon,
-            "show": item.show,
+            # While a launch gate is closed its tabs are missing, so the pages a visitor can open take their places in the phone bar.
+            "show": "all" if item.fills and not getattr(gates, item.fills) else item.show,
             "emphasis": item.emphasis,
             "current": url == here,
         }
@@ -47,6 +56,8 @@ def shell(request):
     return {
         "alternates": alternates,
         "account_menu": account_menu,
+        "gates": gates,
+        "invite_only": settings.INVITE_ONLY,
         "next_query": next_qs,
         "nav_top": [entry for entry in nav if entry["show"] != "bar"],
         "nav_bar": bar if len(bar) >= 2 else [],  # one tab is not navigation

@@ -1,4 +1,4 @@
-/* App shell: frosted top bar, language button, phone bottom bar and footer (design system v2; the bars keep their place during page transitions). */
+/* App shell: frosted top bar, language button and phone bottom bar (design system v2; the bars keep their place during page transitions). The footer is in footer.css. */
 .topbar {
   position: sticky;
   inset-block-start: 0;
@@ -27,6 +27,7 @@
   display: flex;
   align-items: center;
   gap: var(--s-3);
+  min-block-size: 44px;
   min-inline-size: 0;
   margin-inline-end: auto;
   color: inherit;
@@ -46,7 +47,7 @@
 /* Where Log in shows in the bar (phones and tablets): slimmer buttons, and the name gives way before the logo does. */
 @media (max-width: 767px) {
   .brand {
-    min-inline-size: 40px;
+    min-inline-size: 44px;
   }
 
   .topbar .btn {
@@ -69,6 +70,9 @@
 }
 
 .topnav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
   padding: var(--s-2) var(--s-3);
   border-radius: 999px;
   color: var(--text-muted);
@@ -105,6 +109,8 @@
   align-items: center;
   gap: var(--s-2);
   min-block-size: 44px;
+  min-inline-size: 44px;
+  justify-content: center;
   padding-inline: var(--s-3);
   border: 1px solid var(--border-strong);
   border-radius: 999px;
@@ -185,50 +191,6 @@
   }
 }
 
-.footer {
-  padding: var(--s-7) var(--s-4);
-  background: var(--surface-2);
-  color: var(--text-muted);
-  border-block-start: 1px solid var(--border);
-  text-align: center;
-}
-
-.footer-brand {
-  color: var(--text);
-  font-size: var(--fs-2);
-  font-weight: 750;
-}
-
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--s-2) var(--s-5);
-  margin: var(--s-4) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.footer-links a {
-  color: var(--text);
-  font-weight: var(--fw-strong);
-}
-
-.footer-langs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--s-2) var(--s-4);
-  margin: var(--s-5) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.footer-langs a {
-  color: var(--text-muted);
-  font-family: var(--font-system);
-}
-
 /* Phones: tighter bar. The name shows only if it fits beside Log in and Join (or the account menu) and the
    language menu; otherwise it wraps out of sight instead of being cut in half (the logo is the home link). */
 @media (max-width: 479px) {
@@ -248,7 +210,7 @@
   .brand {
     flex-wrap: wrap;
     align-content: flex-start;
-    block-size: 40px;
+    block-size: 44px;
     overflow: hidden;
   }
 
@@ -259,7 +221,7 @@
   }
 
   .topbar .btn {
-    min-block-size: 40px;
+    min-block-size: 44px;
   }
 
   .lang-btn {

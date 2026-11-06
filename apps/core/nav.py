@@ -15,17 +15,39 @@ class NavItem:
     slice: str  # the slice in docs/PLAN.md that builds the page
     show: str = "all"  # "bar": phone bottom bar only; "header": wide-screen header only
     emphasis: bool = False  # drawn as a filled pill in the header (Donate)
+    # A launch gate (apps/core/launch.py): the item shows only while that gate is open.
+    gate: str = ""
+    # A launch gate: while it is closed this header-only item also takes a place in the phone bar.
+    fills: str = ""
+    # Shorter words for the phone bar, where a tab is narrow.
+    short: str = ""
 
 
 NAV = {
     "visitor": (
         NavItem(_("Home"), "pages:home", "home", "A1", show="bar"),
-        NavItem(_("Explore"), "events:list", "compass", "A3"),
-        NavItem(_("Calendar"), "events:calendar", "calendar", "C4"),
-        NavItem(_("Perks"), "rewards:perks", "store", "G3", show="header"),
-        NavItem(_("For nonprofits"), "pages:nonprofits", "people", "A3", show="header"),
-        NavItem(_("For businesses"), "pages:businesses", "store", "A3", show="header"),
-        NavItem(_("Donate"), "rewards:donate", "heart", "G6", emphasis=True),
+        NavItem(_("Explore"), "events:list", "compass", "A3", gate="days"),
+        NavItem(_("Calendar"), "events:calendar", "calendar", "C4", gate="days"),
+        NavItem(_("Perks"), "rewards:perks", "store", "G3", show="header", gate="pledges"),
+        NavItem(
+            _("For nonprofits"),
+            "pages:nonprofits",
+            "people",
+            "A3",
+            show="header",
+            fills="days",
+            short=_("Nonprofits"),
+        ),
+        NavItem(
+            _("For businesses"),
+            "pages:businesses",
+            "store",
+            "A3",
+            show="header",
+            fills="days",
+            short=_("Businesses"),
+        ),
+        NavItem(_("Donate"), "rewards:donate", "heart", "G6", emphasis=True, gate="money"),
         NavItem(_("Log in"), "accounts:login", "login", "C1"),
     ),
     "member": (
@@ -34,7 +56,9 @@ NAV = {
         NavItem(_("Calendar"), "events:calendar", "calendar", "C4"),
         NavItem(_("Rewards"), "rewards:mine", "gift", "D2"),
         NavItem(_("Profile"), "profiles:me", "user", "C10"),
-        NavItem(_("Donate"), "rewards:donate", "heart", "G6", show="header", emphasis=True),
+        NavItem(
+            _("Donate"), "rewards:donate", "heart", "G6", show="header", emphasis=True, gate="money"
+        ),
     ),
     "nonprofit": (
         NavItem(_("Dashboard"), "orgs:dashboard", "home", "C2"),
@@ -52,14 +76,15 @@ NAV = {
     ),
 }
 
-# The member's account menu (the Log out button is added by the template).
+# The member's account menu (the Log out button is added by the template). Donate benefits stays here even while the
+# header's Donate is hidden: donating benefits works for members, donating money does not.
 ACCOUNT_MENU = (
     NavItem(_("Notices"), "notify:list", "bell", "E4"),
     NavItem(_("Hours"), "hours:mine", "check", "C6"),
     NavItem(_("Reviews"), "ratings:mine", "star", "C8"),
     NavItem(_("Member card"), "levels:card", "user", "C9"),
     NavItem(_("Perks near me"), "rewards:perks", "store", "G3"),
-    NavItem(_("Donate"), "rewards:donate", "heart", "G6"),
+    NavItem(_("Donate benefits"), "rewards:donate", "heart", "G6"),
     NavItem(_("People"), "social:people", "people", "C12"),
     NavItem(_("Settings"), "accounts:settings", "pen", "C1"),
 )
@@ -85,8 +110,10 @@ def existing(items, kwargs=None):
     return found
 
 
-def items_for(context, org=None):
-    return existing(NAV[context], {"org": org.slug} if org is not None else None)
+def items_for(context, org=None, gates=None):
+    """(item, url) for the context's pages that exist and whose launch gate is open (`gates`: apps/core/launch.py)."""
+    found = existing(NAV[context], {"org": org.slug} if org is not None else None)
+    return [(item, url) for item, url in found if not item.gate or getattr(gates, item.gate)]
 
 
 def current(path, urls):
@@ -99,6 +126,8 @@ def next_query(request):
     """`?next=<this page>` for Log in and Join, so they return the person to the page that asked.
 
     On a sign-in page itself it passes along the `next` it was given instead."""
+    if getattr(request, "_bv_not_found", False):  # the 404 page: its address leads nowhere
+        return ""
     match = request.resolver_match
     on_sign_in = match is not None and (
         match.app_name == "accounts" or (match.url_name or "").startswith(("account_", "mfa_"))

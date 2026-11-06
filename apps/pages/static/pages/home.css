@@ -1,4 +1,4 @@
-/* Landing page: shortened crowd hero in its own blue sky under a blue wash, with the three doors, the network line and the closing band's actions (shared parts live in static/css/components.css). */
+/* Landing page: shortened crowd hero in its own blue sky under a blue wash, with the slogan, one line on the outcome, the three doors and the closing band's actions (shared parts live in static/css/components.css). */
 .hero {
   position: relative;
   isolation: isolate;
@@ -41,6 +41,20 @@
   padding: var(--s-6) var(--s-4) var(--s-7);
 }
 
+.hero-brand {
+  margin: 0 0 var(--s-2);
+  color: color-mix(in oklab, var(--c-teal) 15%, var(--c-white));
+  font-size: var(--fs-0);
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-shadow: 0 1px 3px color-mix(in oklab, var(--c-ink) 60%, transparent);
+  text-transform: uppercase;
+}
+
+[dir="rtl"] .hero-brand {
+  letter-spacing: 0; /* spaced-out letters break right-to-left scripts */
+}
+
 .hero-title {
   margin: 0;
   font-size: var(--fs-hero);
@@ -52,17 +66,12 @@
 }
 
 .hero-tagline {
-  margin-block: var(--s-3) var(--s-5);
+  max-inline-size: 42rem;
+  margin: var(--s-3) auto var(--s-5);
   color: color-mix(in oklab, var(--c-teal) 15%, var(--c-white));
-  font-size: clamp(1.3rem, 4.4vw, 2.1rem);
-  font-weight: 650;
-  text-shadow: 0 1px 3px color-mix(in oklab, var(--c-ink) 60%, transparent);
-}
-
-.doors-title {
-  margin-block: 0 var(--s-3);
-  font-size: var(--fs-2);
-  font-weight: var(--fw-strong);
+  font-size: clamp(1.1rem, 3.4vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.35;
   text-shadow: 0 1px 3px color-mix(in oklab, var(--c-ink) 60%, transparent);
 }
 
@@ -137,20 +146,6 @@
 
 [dir="rtl"] .door-go .icon {
   transform: scaleX(-1);
-}
-
-.network {
-  padding: var(--s-7) var(--s-4);
-  background: var(--surface-2);
-  border-block-end: 1px solid var(--border);
-  font-size: var(--fs-3);
-  font-weight: var(--fw-strong);
-  text-align: center;
-}
-
-.network p {
-  max-inline-size: 42rem;
-  margin: 0 auto;
 }
 
 .band .actions {

@@ -1,0 +1,2 @@
+{# The "looking to volunteer" cross-link of the audience pages: to Explore once the visitor's market has days, until then to the waiting list. #}
+{% load i18n %}{% url 'waitlist:join' as waitlist_url %}{% if gates.days or not waitlist_url %}<a href="{% url 'events:list' %}">{% translate "Looking to volunteer? Find opportunities near you" %}</a>{% else %}<a href="{{ waitlist_url }}?as=member">{% translate "Looking to volunteer? Tell me when days open near me" %}</a>{% endif %}

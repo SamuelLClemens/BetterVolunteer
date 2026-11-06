@@ -28,7 +28,7 @@ does not exist yet.
 ## Pages (under `/<lang>/`; the URL names are the contract)
 | Path | URL name | What | Slice |
 |---|---|---|---|
-| `/` | `pages:home` | landing with three doors; signed in → start page | A1, A3, C1 |
+| `/` | `pages:home` | landing: the slogan, one line on the outcome, three doors (the Volunteers door leads to the waiting list until the visitor's market has days), how it works, one closing action; signed in → start page | A1, A3, C1, L3 |
 | `/opportunities/` | `events:list` | opportunities near you: list, map, filters (`?q=&cause=&place=&when=today\|week\|month&spots=on`) | A3, C5 |
 | `/opportunities/<id>/` | `events:detail` | a volunteer day: join, add to calendar, check in | C4, C7 |
 | `/opportunities/<id>/join/`, `…/leave/`, `…/day.ics` | `events:join`, `events:leave`, `events:ics` | join and leave (POST only); the day as a calendar file | C4 |
@@ -37,7 +37,7 @@ does not exist yet.
 | `/opportunities/<id>/reading/` | `checkin:reading` | one position reading from the open day's page (POST only; 204 and no body; 401 visitor, 403 no agreement, 409 not checked in); compared with the venue and dropped | H4 |
 | `/privacy/` | `pages:privacy` | privacy, so far what is done with your phone's location when you check in; public, linked from the footer | H4 |
 | `/calendar/` | `events:calendar` | month grid of volunteer days, always shown (`?month=YYYY-MM&day=YYYY-MM-DD&view=list&mine=1`); the chosen date is listed beneath; "Mine" when signed in | C4, calendar grid |
-| `/nonprofits/`, `/businesses/` | `pages:nonprofits`, `pages:businesses` | what each gets; Register | A3, B3 |
+| `/nonprofits/`, `/businesses/` | `pages:nonprofits`, `pages:businesses` | what each gets; Request an invitation while sign-up is by invitation (a visitor), Register once it is open or for a signed-in person | A3, B3, L3 |
 | `/levels/`, `/plans/`, `/about/` | `pages:levels`, `pages:plans`, `pages:about` | levels (all 20, public; built in `apps/levels`), sponsorship plans, story and team | B3, C9 |
 | `/plans/choose/` | `sponsors:choose` | choose a plan: POST only, the owner of a business (pending or approved); back to `/plans/` with a note; no payment | D1 |
 | `/login/`, `/join/?as=<door>` | `accounts:login`, `accounts:join` | emailed one-click link (code as a fallback) or passkey; sign-up keeps the door | C1, link and passkeys |
@@ -111,10 +111,11 @@ the rotating check-in code, C7; Django redirects it to the visitor's language pr
 level, Active or Not active, valid or expired, never a name; `/v/` is `card_check`, where a code or link is pasted; C9; C11 adds `credentials:verify` for service records), `/health` (A1).
 `/images/<key>/` (`media:image`, E1): a stored image streamed through our own domain, so no address points at the bucket; `<key>` is 32 random hex characters; the owner only, unless a feature registers a rule for the image's kind (E1b registers one for "photo" and "banner": the picture a public profile uses now, for anyone, and for nobody else while the profile is private), and never for an image our team hid (E3a: the owner's alone, whatever a rule says); unknown, removed, not allowed, staff, anonymous and storage-not-configured are all the same 404; `Cache-Control: private`, `noindex`; uploads come only through the crop pages of E1b (`/profile/photo/`, `/profile/banner/`).
 
+Error pages (L3, `apps/core/templates/404.html` and `500.html`, translated like every page): an unknown address is a branded 404 inside the site shell (`handler404` in `config/urls.py`; its language links go to each language's home page, and `/images/<key>/` keeps a plain empty 404); a crash is the standalone 500, which renders with an empty context and so needs no database. There is no 403 or 400 page yet.
+
 ## Navigation (`apps/core/nav.py`)
-- Visitor: Home · Explore · Calendar · Donate · Log in. Wide screens add Perks, For nonprofits, For businesses
-  and a Join button; Donate is a filled pill in the header.
-- Member: Home · Explore · Calendar · Rewards · Profile (Donate joins them in the wide header). The account menu (header, C1) holds Notices (with the unread count, E4), Perks near me, Donate, Settings
+- Visitor (L3, `apps/core/launch.py`, numbers in `data/launch.json`): a tab shows only once its page has something behind it, in the visitor's market (the chosen country, else the United States). Explore and Calendar need 5 upcoming days (DRAFT), Perks one pledged business, Donate money donations that work (none yet). Today: Home · For nonprofits · For businesses · Log in (the two audience pages take the phone bar's places while Explore and Calendar are hidden). With everything open: Home · Explore · Calendar · Donate · Log in on phones; wide screens add Perks, For nonprofits, For businesses. The header's button is Request an invitation while sign-up is by invitation (`BV_INVITE_ONLY`), Join once it is open.
+- Member: Home · Explore · Calendar · Rewards · Profile (Donate joins them in the wide header only once money donations work). The account menu (header, C1) holds Notices (with the unread count, E4), Perks near me, Donate benefits, Settings
   and Log out now; Hours, Reviews, People and the organisations the person runs appear as their pages exist.
 - Nonprofit: Dashboard · Events · Verify · Volunteers · Profile.
 - Business: Dashboard · Offers · Scan · Team · Profile.

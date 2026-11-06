@@ -52,11 +52,15 @@ def test_the_offer_goes_when_sign_up_is_open_to_everyone(client):
 @pytest.mark.django_db
 @pytest.mark.parametrize(
     ("path", "door"),
-    [("/en/", ""), ("/en/nonprofits/", "?as=nonprofit"), ("/en/businesses/", "?as=business")],
+    [
+        ("/en/", "?as=member"),
+        ("/en/nonprofits/", "?as=nonprofit"),
+        ("/en/businesses/", "?as=business"),
+    ],
 )
-def test_the_public_pages_with_a_by_invitation_note_offer_the_list(client, path, door):
+def test_the_public_pages_offer_the_list_as_a_request_for_an_invitation(client, path, door):
     html = client.get(path).content.decode()
-    assert f'href="{LIST}{door}"' in html and "Join the waiting list" in html
+    assert f'href="{LIST}{door}"' in html and "Request an invitation" in html
 
 
 @pytest.mark.django_db

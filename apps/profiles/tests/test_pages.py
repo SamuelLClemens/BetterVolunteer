@@ -124,7 +124,7 @@ def test_a_public_profile_opens_for_a_visitor_without_a_sign_in(client, climber)
     assert response.status_code == 200
     assert "Vera" in html and "Blueberry level Better Volunteer" in html
     assert "visibility-title" not in html and "Share your profile" not in html
-    assert "Join and become a Better Volunteer" in html
+    assert "Request an invitation" in html
     assert response["X-Robots-Tag"] == "noindex, nofollow" and 'name="robots"' in html
     assert "no-store" in response["Cache-Control"] or "no-cache" in response["Cache-Control"]
 

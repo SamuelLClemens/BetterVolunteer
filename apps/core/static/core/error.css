@@ -1,0 +1,52 @@
+/* The standalone 500 page, centred on the screen (it has no site shell); the 404 page uses the shell and the page head (logical properties only). */
+.error-page {
+  display: grid;
+  min-block-size: 100dvh;
+  place-items: center;
+  padding: var(--s-5) var(--s-4);
+}
+
+.error-page main {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-3);
+  max-inline-size: 30rem;
+  text-align: center;
+}
+
+.error-page img {
+  inline-size: 64px;
+  block-size: 64px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--c-white);
+  object-fit: contain;
+}
+
+.error-brand {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+[dir="rtl"] .error-brand {
+  letter-spacing: 0; /* spaced-out letters break right-to-left scripts */
+}
+
+.error-page h1 {
+  margin: 0;
+  font-size: var(--fs-4);
+  line-height: 1.15;
+}
+
+.error-page p {
+  margin: 0;
+}
+
+.error-page .btn {
+  margin-block-start: var(--s-3);
+}

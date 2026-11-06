@@ -11,7 +11,7 @@
 <section class="page-head for-volunteers" aria-labelledby="page-title">
   <h1 id="page-title">{% translate "Perks near me" %}</h1>
   <p class="lead">{% blocktranslate trimmed with percent=discount %}Businesses that give every Active member {{ percent }} off. Open your member card at the till and they do the rest.{% endblocktranslate %}</p>
-  <div class="actions">{% if user.is_authenticated %}<a class="btn btn-primary" href="{% url 'levels:card' %}">{% translate "Open my member card" %}</a>{% else %}<a class="btn btn-primary" href="{% url 'accounts:join' %}">{% translate "Join as a volunteer" %}</a>{% endif %}</div>
+  <div class="actions">{% if user.is_authenticated %}<a class="btn btn-primary" href="{% url 'levels:card' %}">{% translate "Open my member card" %}</a>{% else %}{% translate "Join as a volunteer" as join_label %}{% include "core/_enter.html" with label=join_label %}{% endif %}</div>
 </section>
 
 <section class="section nearby" aria-labelledby="results-title">
@@ -54,8 +54,8 @@
   {% else %}
   <div class="empty" role="status">
     {% include "core/_icon.html" with name="store" %}
-    <h2 id="results-title">{% translate "No business has taken the pledge yet" %}</h2>
-    <p>{% translate "Local businesses are joining the pilot. When one does, it appears here, with its address on a map." %}</p>
+    <h2 id="results-title">{% translate "No perks are listed yet" %}</h2>
+    <p>{% translate "When a business takes the pledge it appears here, with its address on a map." %}</p>
     <a href="{% url 'pages:businesses' %}">{% translate "Own a business? Take the pledge in two minutes" %}</a>
   </div>
   {% endif %}

@@ -46,14 +46,6 @@ msgid "Your community"
 msgstr ""
 
 #: apps/home/templates/home/_feed.html
-msgid "Sharing with your community is coming soon"
-msgstr ""
-
-#: apps/home/templates/home/_feed.html
-msgid "Soon you will be able to share news with the people you volunteer with. Until then, your verified hours, level-ups and open volunteer days appear here."
-msgstr ""
-
-#: apps/home/templates/home/_feed.html
 msgid "You"
 msgstr ""
 
@@ -75,7 +67,7 @@ msgstr ""
 
 #: apps/home/templates/home/_feed.html
 msgid "%(time)s verified with %(org)s."
-msgstr ""
+msgstr "%(time)s אומתו אצל %(org)s."
 
 #: apps/home/templates/home/_feed.html
 msgid "Volunteers wanted: %(title)s"
@@ -159,7 +151,7 @@ msgstr ""
 
 #: apps/home/templates/home/_welcome.html
 msgid "Find a volunteer day near you"
-msgstr ""
+msgstr "מצאו יום התנדבות קרוב אליכם"
 
 #: apps/home/templates/home/_welcome.html
 msgid "Browse the list or the map and join a day that suits you."
@@ -200,3 +192,11 @@ msgstr ""
 #: apps/home/templates/home/_welcome.html
 msgid "Verified hours move you up 20 fruit levels. The first, %(fruit)s, is %(time)s away."
 msgstr "שעות מאומתות מקדמות אתכם ב-20 רמות פרי. הראשונה, %(fruit)s, במרחק %(time)s."
+
+#: apps/home/templates/home/_feed.html
+msgid "%(time)s verified with %(org)s in %(count)s entries."
+msgstr "%(time)s אומתו אצל %(org)s ב-%(count)s רישומים."
+
+#: apps/home/templates/home/_feed.html
+msgid "More days from this nonprofit: %(count)s"
+msgstr "ימים נוספים מהעמותה הזו: %(count)s"

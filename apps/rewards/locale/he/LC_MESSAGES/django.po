@@ -478,14 +478,6 @@ msgid "Clear a filter or two to see more."
 msgstr ""
 
 #: apps/rewards/templates/rewards/perks.html
-msgid "No business has taken the pledge yet"
-msgstr ""
-
-#: apps/rewards/templates/rewards/perks.html
-msgid "Local businesses are joining the pilot. When one does, it appears here, with its address on a map."
-msgstr ""
-
-#: apps/rewards/templates/rewards/perks.html
 msgid "Own a business? Take the pledge in two minutes"
 msgstr ""
 
@@ -742,10 +734,6 @@ msgid "Donate"
 msgstr "תרומה"
 
 #: apps/rewards/templates/rewards/donate.html
-msgid "Members can donate their benefits to the Community Pool today. Donating money is not open yet."
-msgstr "חברים יכולים לתרום היום את ההטבות שלהם למאגר הקהילתי. תרומת כסף עדיין לא נפתחה."
-
-#: apps/rewards/templates/rewards/donate.html
 msgid "Pass your goodness on"
 msgstr "העבירו את הטוב הלאה"
 
@@ -776,22 +764,6 @@ msgstr "הצטרפו והתחילו להתנדב"
 #: apps/rewards/templates/rewards/donate.html
 msgid "Log in"
 msgstr "התחברות"
-
-#: apps/rewards/templates/rewards/donate.html
-msgid "Donate money"
-msgstr "לתרום כסף"
-
-#: apps/rewards/templates/rewards/donate.html
-msgid "Not open yet"
-msgstr "עדיין לא נפתח"
-
-#: apps/rewards/templates/rewards/donate.html
-msgid "We cannot accept money yet. We are working to be ready, and we will say so here when it opens. Nothing on this site asks for a card, a bank detail or a payment. If someone asks for money in our name, it is not us."
-msgstr "אנחנו עדיין לא יכולים לקבל כסף. אנחנו עובדים כדי להיות מוכנים, ונודיע כאן כשזה ייפתח. שום דבר באתר הזה לא מבקש כרטיס אשראי, פרטי בנק או תשלום. אם מישהו מבקש כסף בשמנו, זה לא אנחנו."
-
-#: apps/rewards/templates/rewards/donate.html
-msgid "Give time instead: find a volunteer day"
-msgstr "תנו זמן במקום זה: מצאו יום התנדבות"
 
 #: apps/rewards/templates/rewards/donate.html
 msgid "Better Volunteer makes no promise about tax treatment. Benefits and donations of benefits are not tax receipts."
@@ -844,3 +816,19 @@ msgstr "\"לתרום את ההטבות שלי\" כבוי. אפשר להפעיל 
 #: apps/rewards/views.py
 msgid "That benefit is still locked, so there was nothing to save."
 msgstr "ההטבה הזו עדיין נעולה, ולכן לא היה מה לשמור."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Members can donate their benefits to the Community Pool."
+msgstr "חברים יכולים לתרום את ההטבות שלהם למאגר הקהילתי."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Better Volunteer does not take money. Nothing on this site asks for a card, a bank detail or a payment. If someone asks for money in our name, it is not us."
+msgstr "עדיף להתנדב אינו מקבל כסף. שום דבר באתר הזה לא מבקש כרטיס, פרטי בנק או תשלום. אם מישהו מבקש כסף בשמנו, זה לא אנחנו."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "No perks are listed yet"
+msgstr "עדיין אין הטבות ברשימה"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "When a business takes the pledge it appears here, with its address on a map."
+msgstr "כשעסק מקבל על עצמו את ההתחייבות, הוא מופיע כאן, עם הכתובת שלו על מפה."

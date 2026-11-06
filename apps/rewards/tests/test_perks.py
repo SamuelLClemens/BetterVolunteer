@@ -20,7 +20,7 @@ def test_an_empty_page_names_the_next_step(client):
     response = perks(client)
     page = response.content.decode()
     assert response.status_code == 200
-    assert "No business has taken the pledge yet" in page
+    assert "No perks are listed yet" in page and "pilot" not in page.lower()
     assert reverse("pages:businesses") in page and "data-map" not in page
 
 
@@ -68,8 +68,11 @@ def test_filter_by_category_and_place_and_ignore_a_bad_category(client, pledged)
     assert "Corner Shop" in perks(client, category="casino").content.decode()  # ignored
 
 
-def test_a_member_is_offered_the_card_and_a_visitor_the_join_button(client, pledged, volunteer):
-    assert reverse("accounts:join") in perks(client).content.decode()
+def test_a_member_is_offered_the_card_and_a_visitor_the_invitation_button(
+    client, pledged, volunteer
+):
+    page = perks(client).content.decode()
+    assert f'href="{reverse("waitlist:join")}?as=member">Request an invitation</a>' in page
     client.force_login(volunteer)
     assert reverse("levels:card") in perks(client).content.decode()
 
@@ -81,7 +84,9 @@ def test_the_page_costs_a_few_queries_however_many_businesses(
         perks(client)
 
 
-def test_visitors_find_perks_in_the_header_and_members_in_the_account_menu(client, volunteer):
+def test_visitors_find_perks_in_the_header_and_members_in_the_account_menu(
+    client, volunteer, pledged
+):
     assert reverse("rewards:perks") in client.get(reverse("pages:home")).content.decode()
     client.force_login(volunteer)
     assert reverse("rewards:perks") in client.get(reverse("home:index")).content.decode()

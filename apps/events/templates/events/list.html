@@ -35,8 +35,9 @@
   {% else %}
   <div class="empty" role="status">
     {% include "core/_icon.html" with name="compass" %}
-    <h2 id="results-title">{% translate "No volunteer opportunities are listed yet" %}</h2>
-    <p>{% translate "Nonprofits in Israel and the United States are joining the pilot. Their volunteer days will appear here." %}</p>
+    <h2 id="results-title">{% translate "No volunteer days are open yet" %}</h2>
+    <p>{% translate "Tell us where you are and we will email you when days open near you." %}</p>
+    {% url 'waitlist:join' as waitlist_url %}{% if waitlist_url %}<a class="btn btn-primary" href="{{ waitlist_url }}?as=member">{% translate "Tell me when days open near me" %}</a>{% endif %}
     <a href="{% url 'pages:nonprofits' %}">{% translate "Are you a nonprofit? List your volunteer days" %}</a>
   </div>
   {% endif %}

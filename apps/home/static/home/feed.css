@@ -3,23 +3,6 @@
   margin-block-end: var(--s-3);
 }
 
-.feed-soon {
-  margin-block-end: var(--s-4);
-  padding: var(--s-4);
-  background: var(--bg);
-  border-block-start-width: 1px;
-  border-style: dashed;
-  box-shadow: none;
-}
-
-.feed-soon h3 {
-  font-size: var(--fs-1);
-}
-
-.feed-soon p {
-  font-size: var(--fs-1);
-}
-
 .feed {
   display: grid;
   gap: var(--s-5);

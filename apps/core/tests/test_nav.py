@@ -6,10 +6,18 @@ import pytest
 from django.contrib.auth.models import AnonymousUser
 from django.test import RequestFactory
 
+from apps.core import launch
 from apps.core.context import shell
 
 FUTURE = "apps.core.tests.future_urls"  # stand-ins for pages that later slices build
 BARE = "apps.core.tests.bare_urls"  # only the landing and audience pages
+
+
+@pytest.fixture
+def open_gates(monkeypatch):
+    """Every launch gate open, as once a market has days, a pledged business and money donations (closed gates: test_launch.py)."""
+    for name in ("days", "pledges", "money"):
+        monkeypatch.setattr(launch.Gates, name, True)
 
 
 def nav(path, user=None, org=None):
@@ -23,7 +31,7 @@ def nav(path, user=None, org=None):
     return bar, top, context
 
 
-def test_visitors_see_only_the_pages_that_exist_today():
+def test_visitors_see_only_the_pages_that_exist_today(open_gates):
     bar, top, _context = nav("/en/")
     assert bar == ["Home", "Explore", "Calendar", "Donate", "Log in"]  # the calendar is built in C4
     assert top == [
@@ -38,7 +46,7 @@ def test_visitors_see_only_the_pages_that_exist_today():
 
 
 @pytest.mark.urls(BARE)
-def test_the_bar_is_hidden_until_it_has_two_items():
+def test_the_bar_is_hidden_until_it_has_two_items(open_gates):
     bar, top, context = nav("/en/")
     assert bar == []  # Home alone is not navigation
     assert top == ["For nonprofits", "For businesses"]
@@ -62,14 +70,14 @@ def test_members_today_get_home_and_explore_and_an_account_menu(django_user_mode
         "Reviews",
         "Member card",
         "Perks near me",
-        "Donate",
+        "Donate benefits",
         "People",
         "Settings",
     ]  # E4, C6, C8, C9, G3, G6, C12
 
 
 @pytest.mark.urls(FUTURE)
-def test_items_appear_once_their_slice_builds_the_page():
+def test_items_appear_once_their_slice_builds_the_page(open_gates):
     bar, top, _context = nav("/en/")
     assert bar == ["Home", "Explore", "Calendar", "Log in"]
     assert top == ["Explore", "Calendar", "For nonprofits", "For businesses", "Log in"]
@@ -103,7 +111,9 @@ def test_nonprofits_get_their_own_navigation():
 
 
 @pytest.mark.urls(FUTURE)
-def test_join_button_returns_visitors_to_this_page_and_register_appears_with_organisations(client):
+def test_join_button_returns_visitors_to_this_page_and_register_appears_with_organisations(
+    client, open_gates
+):
     html = client.get("/en/nonprofits/").content.decode()
     assert 'href="/en/join/?next=%2Fen%2Fnonprofits%2F"' in html
     assert 'href="/en/o/new/?kind=nonprofit"' in html

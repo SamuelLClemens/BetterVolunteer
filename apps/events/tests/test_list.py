@@ -18,7 +18,8 @@ def test_opportunities_open_without_an_account(client):
     assert response.status_code == 200
     html = response.content.decode()
     assert "Volunteer opportunities near you" in html
-    assert "No volunteer opportunities are listed yet" in html
+    assert "No volunteer days are open yet" in html and "pilot" not in html.lower()
+    assert 'href="/en/waitlist/?as=member"' in html and "Tell me when days open near me" in html
     assert 'href="/en/nonprofits/"' in html
     assert "How it works" in html
 
@@ -29,7 +30,9 @@ def test_with_nothing_listed_there_is_no_filter_map_or_script(client):
         assert part not in html
 
 
-def test_explore_is_marked_as_the_current_section(client):
+def test_explore_is_marked_as_the_current_section(client, org):
+    for n in range(5):  # a visitor's menu lists Explore once the market has 5 upcoming days
+        make_day(org, title=f"Day {n}")
     html = client.get("/en/opportunities/").content.decode()
     assert 'href="/en/opportunities/" aria-current="page"' in html
 
@@ -91,7 +94,7 @@ def test_no_match_says_so_and_keeps_the_filters(client, org):
     assert "No volunteer days match these filters" in html
     assert 'role="search"' in html
     assert "data-map" not in html  # nothing to pin
-    assert "No volunteer opportunities are listed yet" not in html
+    assert "No volunteer days are open yet" not in html
 
 
 def test_a_long_result_tells_people_to_narrow_it(client, org, monkeypatch):

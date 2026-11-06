@@ -6,6 +6,7 @@ from .dev import *  # noqa: F403
 from .dev import STORAGES
 
 ALLOWED_HOSTS = ["testserver", "localhost"]
+LAUNCH_GATE_SECONDS = 0  # every test reads the gates afresh
 PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
 STORAGES = {
     **STORAGES,
