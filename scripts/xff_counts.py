@@ -18,6 +18,9 @@ from urllib.parse import urlsplit
 GCLOUD = os.path.expanduser("~/google-cloud-sdk/bin/gcloud")
 FIELD = re.compile(r"(\w+)=(\S+)")
 SKIP = ("/static/", "/health")
+# A fresh instance takes 5 to 8 s to boot after Cloud Run receives its first request, so the diagnostic's clock starts that much later
+# than the request log's first entry; a margin of 5 s left that first request out of the visitor count (measured 2026-11-06).
+MARGIN = 30
 
 
 def read(project, flt, limit, freshness=None):
@@ -54,6 +57,19 @@ def is_page(entry):
     """False for the requests the diagnostic does not count (static files and the health check)."""
     url = (entry.get("httpRequest") or {}).get("requestUrl", "")
     return not ("/" + url.split("//", 1)[-1].partition("/")[2]).startswith(SKIP)
+
+
+def served(requests, instance, host, line):
+    """The page requests the request log shows this instance answering through this front door, from its boot up to the line."""
+    start = line["at"] - timedelta(seconds=line["up"] + MARGIN)
+    return [
+        r
+        for r in requests
+        if (r.get("labels") or {}).get("instanceId") == instance
+        and host_class(r) == host
+        and start <= datetime.fromisoformat(r["timestamp"]) <= line["at"]
+        and is_page(r)
+    ]
 
 
 def position(d, visitors):
@@ -103,7 +119,7 @@ def main():
     last_of = {}
     for line in lines:
         last_of[(line["instance"], line["host"])] = line
-    begin = min(line["at"] - timedelta(seconds=line["up"] + 5) for line in last_of.values())
+    begin = min(line["at"] - timedelta(seconds=line["up"] + MARGIN) for line in last_of.values())
     window = f'timestamp>="{begin.isoformat()}" AND timestamp<="{max(line["at"] for line in lines).isoformat()}"'
     requests = read(args.project, f'{base} AND logName="{name}requests" AND {window}', 10000)
     if len(requests) >= 10000:
@@ -112,15 +128,7 @@ def main():
         "per instance and front door: its own counts, then Cloud Run's request log over the same time (N requests, R distinct visitors)"
     )
     for (instance, host), line in last_of.items():
-        start = line["at"] - timedelta(seconds=line["up"] + 5)
-        mine = [
-            r
-            for r in requests
-            if (r.get("labels") or {}).get("instanceId") == instance
-            and host_class(r) == host
-            and start <= datetime.fromisoformat(r["timestamp"]) <= line["at"]
-            and is_page(r)
-        ]
+        mine = served(requests, instance, host, line)
         visitors = len({(r.get("httpRequest") or {}).get("remoteIp") for r in mine})
         d = (line["d1"], line["d2"], line["d3"])
         print(
