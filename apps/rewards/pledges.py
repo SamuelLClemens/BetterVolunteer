@@ -76,6 +76,11 @@ def listed():
     ).select_related("org")
 
 
+def live_count(country):
+    """How many pledged businesses in one country Perks near me lists: the launch gate of the Perks tab (apps/core/launch.py)."""
+    return listed().filter(org__country=country).count()
+
+
 @dataclass(frozen=True)
 class Perks:
     """The result of one Perks search."""

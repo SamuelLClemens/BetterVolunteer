@@ -3,6 +3,6 @@
 {% for item in told %}  <div class="card safety-card" role="note" aria-labelledby="hidden-title-{{ forloop.counter }}">
     <h2 id="hidden-title-{{ forloop.counter }}">{% blocktranslate trimmed with what=item.what %}{{ what }} is hidden from others{% endblocktranslate %}</h2>
     <p>{% blocktranslate trimmed with reason=item.reason %}Our team hid it. Reason: {{ reason }}.{% endblocktranslate %} {% translate "Only you can see it now. Nothing was deleted." %}</p>
-    <p>{% translate "You can change what it shows, or make your profile private. A way to reply to this decision is not built yet." %}</p>
+    <p>{% translate "You can change what it shows, or make your profile private." %}</p>
   </div>
 {% endfor %}</section>{% endif %}

@@ -160,10 +160,10 @@ def test_next_lists_the_day_joined_for_later(client, busy):
 def test_the_feed_shows_each_kind_of_bubble(client, busy, org):
     make_day(org, title="Beach clean-up")
     html = page(client, busy)
-    assert "feed-item is-member" in html and "verified with City Shelter." in html
+    assert "feed-item is-member" in html and "verified with City Shelter in 23 entries." in html
     assert "feed-item is-nonprofit" in html and "Volunteers wanted: Beach clean-up" in html
     assert "feed-item is-levelup level-8" in html and "You reached level 8: Green apple." in html
-    assert "Sharing with your community is coming soon" in html
+    assert "coming soon" not in html and "Sharing with your community" not in html
 
 
 def test_there_is_no_dead_post_box_and_invite_a_friend_is_a_link_not_a_box(client, busy):

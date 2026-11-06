@@ -215,3 +215,43 @@ def test_the_feed_is_newest_first_and_short(member, org):
 
 def test_the_feed_is_empty_when_there_is_nothing_to_say(member):
     assert feed.build(member) == []
+
+
+def test_hours_in_a_row_with_one_nonprofit_are_one_bubble_with_the_time_added_up(member, org):
+    for _ in range(3):
+        give_hours(member, org, 2)
+    bubbles = [item for item in feed.build(member) if item.kind == "member"]
+    assert [(item.org_name, item.minutes, item.entries) for item in bubbles] == [
+        (org.name, 6 * 60, 3)
+    ]
+
+
+def test_hours_with_another_nonprofit_in_between_stay_apart(member, org, rival):
+    give_hours(member, org, 1)
+    give_hours(member, rival, 1)
+    give_hours(member, org, 1)
+    bubbles = [item for item in feed.build(member) if item.kind == "member"]
+    assert [item.org_name for item in bubbles] == [org.name, rival.name, org.name]
+    assert [item.entries for item in bubbles] == [1, 1, 1]
+
+
+def test_the_open_days_of_one_nonprofit_are_one_bubble_that_counts_the_others(member, org, rival):
+    for n in range(3):
+        make_day(org, title=f"Pantry {n}", starts_at=timezone.now() + timedelta(days=n + 1))
+    make_day(rival, title="Hill day", starts_at=timezone.now() + timedelta(days=9))
+    bubbles = [item for item in feed.build(member) if item.kind == "nonprofit"]
+    assert [(item.event.title, item.more) for item in bubbles] == [("Hill day", 0), ("Pantry 0", 2)]
+
+
+def test_the_home_page_says_how_many_entries_and_days_a_bubble_stands_for(
+    client, member, org, rival
+):
+    for _ in range(2):
+        give_hours(member, org, 1)
+    for n in range(3):
+        make_day(rival, title=f"Hill {n}", starts_at=timezone.now() + timedelta(days=n + 1))
+    client.force_login(member)
+    html = client.get("/en/home/").content.decode()
+    assert "verified with City Shelter in 2 entries." in html
+    assert "More days from this nonprofit: 2" in html
+    assert html.count("Volunteers wanted:") == 1

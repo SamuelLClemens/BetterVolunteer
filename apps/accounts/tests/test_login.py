@@ -2,6 +2,7 @@
 
 import pytest
 from django.core import mail
+from django.test import override_settings
 
 LOGIN = "/en/login/"
 
@@ -60,13 +61,24 @@ def test_a_protected_page_sends_visitors_to_log_in_and_back(client):
 
 
 @pytest.mark.django_db
-def test_visitors_see_log_in_and_join_that_return_them_to_this_page(client):
+def test_visitors_see_log_in_that_returns_them_to_this_page_and_ask_for_an_invitation(client):
     html = client.get("/en/opportunities/").content.decode()
     assert 'href="/en/login/?next=%2Fen%2Fopportunities%2F"' in html
-    assert 'href="/en/join/?next=%2Fen%2Fopportunities%2F"' in html
+    assert 'href="/en/waitlist/">Request an invitation</a>' in html  # sign-up is by invitation
 
 
 @pytest.mark.django_db
+@override_settings(INVITE_ONLY=False)
+def test_once_sign_up_is_open_join_returns_visitors_to_this_page(client):
+    html = client.get("/en/opportunities/").content.decode()
+    assert (
+        'href="/en/join/?next=%2Fen%2Fopportunities%2F"' in html
+        and "Request an invitation" not in html
+    )
+
+
+@pytest.mark.django_db
+@override_settings(INVITE_ONLY=False)
 def test_the_join_button_on_the_login_page_carries_its_next(client):
     html = client.get(f"{LOGIN}?next=/en/opportunities/").content.decode()
     assert 'href="/en/join/?next=%2Fen%2Fopportunities%2F"' in html

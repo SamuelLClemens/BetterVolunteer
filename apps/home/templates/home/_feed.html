@@ -1,17 +1,13 @@
-{# The feed as speech bubbles with a small round avatar and name: the member's verified hours (blue), open volunteer days from nonprofits (purple) and level-ups (celebratory). Posts and business offers arrive with slice E2, so one calm card says so instead of a dead Post box. #}
+{# The feed as speech bubbles with a small round avatar and name: the member's verified hours (blue; entries in a row with one nonprofit share a bubble), open volunteer days from nonprofits (purple; one bubble per nonprofit) and level-ups (celebratory). #}
 {% load i18n home hours %}
 <section class="home-centre home-feed" aria-labelledby="feed-title">
   <h2 id="feed-title">{% translate "Your community" %}</h2>
-  <div class="card feed-soon">
-    <h3>{% translate "Sharing with your community is coming soon" %}</h3>
-    <p>{% translate "Soon you will be able to share news with the people you volunteer with. Until then, your verified hours, level-ups and open volunteer days appear here." %}</p>
-  </div>
   {% if home.feed %}<ol class="feed">
     {% for item in home.feed %}<li class="feed-item is-{{ item.kind }}{% if item.level %} level-{{ item.level.number }}{% endif %}">
       {% if item.kind == "member" %}
       <div class="feed-who"><span class="avatar" aria-hidden="true">{% with letters=user.display_name|initials %}{% if letters %}{{ letters }}{% else %}{% include "core/_icon.html" with name="user" %}{% endif %}{% endwith %}</span><span class="feed-name">{% if user.display_name %}{{ user.display_name }}{% else %}{% translate "You" %}{% endif %}</span></div>
       <div class="bubble">
-        <p>{% blocktranslate trimmed with time=item.minutes|duration org=item.org_name %}{{ time }} verified with {{ org }}.{% endblocktranslate %}</p>
+        <p>{% if item.entries > 1 %}{% blocktranslate trimmed with time=item.minutes|duration org=item.org_name count=item.entries %}{{ time }} verified with {{ org }} in {{ count }} entries.{% endblocktranslate %}{% else %}{% blocktranslate trimmed with time=item.minutes|duration org=item.org_name %}{{ time }} verified with {{ org }}.{% endblocktranslate %}{% endif %}</p>
         <p class="bubble-when"><time datetime="{{ item.when|date:'c' }}">{{ item.when|date:"DATE_FORMAT" }}</time></p>
       </div>
       {% elif item.kind == "nonprofit" %}
@@ -19,6 +15,7 @@
       <div class="bubble">
         <p>{% blocktranslate trimmed with title=item.event.title %}Volunteers wanted: {{ title }}{% endblocktranslate %}</p>
         <p class="bubble-when">{% include "events/_when.html" with event=item.event %}</p>
+        {% if item.more %}<p class="bubble-when">{% blocktranslate trimmed with count=item.more %}More days from this nonprofit: {{ count }}{% endblocktranslate %}</p>{% endif %}
         <a class="bubble-link" href="{{ item.event.get_absolute_url }}">{% translate "See the volunteer day" %}</a>
       </div>
       {% else %}

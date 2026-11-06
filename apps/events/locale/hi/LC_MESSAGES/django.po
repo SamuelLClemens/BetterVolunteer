@@ -14,14 +14,6 @@ msgid "Join a volunteer day, check in when you arrive, and every verified hour c
 msgstr "किसी स्वयंसेवा दिवस से जुड़ें, पहुँचने पर चेक-इन करें, और हर सत्यापित घंटा आपके स्तर और पुरस्कारों में गिना जाता है। देखने के लिए खाते की ज़रूरत नहीं है।"
 
 #: apps/events/templates/events/list.html
-msgid "No volunteer opportunities are listed yet"
-msgstr "अभी तक कोई स्वयंसेवा का अवसर सूचीबद्ध नहीं है"
-
-#: apps/events/templates/events/list.html
-msgid "Nonprofits in Israel and the United States are joining the pilot. Their volunteer days will appear here."
-msgstr "इज़राइल और संयुक्त राज्य अमेरिका की गैर-लाभकारी संस्थाएँ पायलट से जुड़ रही हैं। उनके स्वयंसेवा दिवस यहाँ दिखाई देंगे।"
-
-#: apps/events/templates/events/list.html
 msgid "Are you a nonprofit? List your volunteer days"
 msgstr "क्या आप एक गैर-लाभकारी संस्था हैं? अपने स्वयंसेवा दिवस सूचीबद्ध करें"
 
@@ -699,4 +691,16 @@ msgstr ""
 
 #: apps/events/templates/events/calendar.html
 msgid "%(count)s volunteer day this month. Choose a date to see it.{% plural %}%(count)s volunteer days this month. Choose a date to see them."
+msgstr ""
+
+#: apps/events/templates/events/list.html
+msgid "No volunteer days are open yet"
+msgstr ""
+
+#: apps/events/templates/events/list.html
+msgid "Tell us where you are and we will email you when days open near you."
+msgstr ""
+
+#: apps/events/templates/events/list.html
+msgid "Tell me when days open near me"
 msgstr ""

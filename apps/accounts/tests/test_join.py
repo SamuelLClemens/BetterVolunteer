@@ -16,11 +16,11 @@ def join(client, email="ada@example.com", door="member", age=True, **extra):
 
 
 @pytest.mark.django_db
-def test_join_page_asks_for_email_and_age_and_explains_the_pilot(client):
+def test_join_page_asks_for_email_and_age_and_says_it_is_by_invitation(client):
     html = client.get(JOIN).content.decode()
     assert 'name="email"' in html
     assert 'name="confirm_age"' in html
-    assert "open by invitation" in html
+    assert "open by invitation" in html and "during the pilot" not in html
     assert 'name="door" value="member"' in html
 
 

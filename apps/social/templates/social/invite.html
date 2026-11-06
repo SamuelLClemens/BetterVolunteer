@@ -14,7 +14,7 @@
   <div class="actions"><a class="btn btn-primary" href="{% url 'home:index' %}">{% translate "Go to my home" %}</a></div>
   {% else %}
   <div class="actions"><a class="btn btn-primary" href="{% url 'accounts:join' %}?as=member">{% translate "Join" %}</a><a class="btn btn-outline" href="{% url 'accounts:login' %}">{% translate "Log in" %}</a></div>
-  {% if invite_only %}<p class="invite-pilot">{% translate "Better Volunteer is open by invitation while it is in pilot: you can join if your email address is on the pilot list." %}</p>
+  {% if invite_only %}<p class="invite-pilot">{% translate "Better Volunteer is open by invitation: you can join if your email address is on the invitation list." %}</p>
   {% include "waitlist/_offer.html" %}{% endif %}
   {% endif %}
 </section>

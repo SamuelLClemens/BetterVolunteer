@@ -67,7 +67,7 @@ def test_the_owner_of_a_hidden_profile_reads_that_and_why(client, owner, public,
         html = client.get(url).content.decode()
         assert "Your profile is hidden from others" in html
         assert "Reason: Spam or advertising." in html
-        assert "A way to reply to this decision is not built yet." in html
+        assert "not built yet" not in html and "make your profile private" in html
         assert "staff only words" not in html and "Nothing was deleted" in html
 
 

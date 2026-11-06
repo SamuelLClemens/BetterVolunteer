@@ -1,0 +1,25 @@
+{# The 500 page: branded and in the visitor's language. It renders with an empty context, so it needs no database, no session and no context processor: plain links only, and a stylesheet from the static files. #}
+{% load i18n static %}{% get_current_language as LANG %}{% get_current_language_bidi as RTL %}<!doctype html>
+<html lang="{{ LANG }}" dir="{% if RTL %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% translate "Something went wrong" %} · {% translate "Better Volunteer" %}</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="{% static 'core/img/logo-interim-96.png' %}">
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'core/error.css' %}">
+</head>
+<body class="error-page">
+  <main>
+    <img src="{% static 'core/img/logo-interim-96.png' %}" alt="" width="64" height="64">
+    <p class="error-brand">{% translate "Better Volunteer" %}</p>
+    <h1>{% translate "Something went wrong on our side" %}</h1>
+    <p>{% translate "Please try again in a few minutes." %}</p>
+    <a class="btn btn-primary" href="/">{% translate "Go to the home page" %}</a>
+  </main>
+</body>
+</html>

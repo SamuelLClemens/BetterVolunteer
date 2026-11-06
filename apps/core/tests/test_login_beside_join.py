@@ -1,4 +1,4 @@
-"""Log in beside Join: wherever a visitor is asked to join or register, the same row of buttons (and the top bar, on phones too) offers Log in (to the page they were on); a signed-in member sees neither."""
+"""Log in beside the entry button: wherever a visitor is asked to join (Request an invitation while sign-up is by invitation) or register, the same row of buttons (and the top bar, on phones too) offers Log in (to the page they were on); a signed-in member sees neither."""
 
 import re
 
@@ -39,14 +39,18 @@ def pages(code, user):
     services.set_visibility(user, "public")
     profile = f"/{code}/u/{services.profile_for(user).handle}/"
     levels, plans = f"/{code}/levels/", f"/{code}/plans/"
-    join, login = f"/{code}/join/", f"/{code}/login/"
+    ask, join, login = f"/{code}/waitlist/", f"/{code}/join/", f"/{code}/login/"
     return [
-        (f"/{code}/", join, login),
-        (levels, join + back_to(levels), login + back_to(levels)),
-        (profile, join + back_to(profile), login + back_to(profile)),
-        (plans, join + "?as=business", f"{login}?next={plans}"),  # the plans note keeps its slashes
-        (f"/{code}/nonprofits/", f"/{code}/o/new/?kind=nonprofit", login),
-        (f"/{code}/businesses/", f"/{code}/o/new/?kind=business", login),
+        (f"/{code}/", f"{ask}?as=member", login),
+        (levels, f"{ask}?as=member", login + back_to(levels)),
+        (profile, f"{ask}?as=member", login + back_to(profile)),
+        (
+            plans,
+            join + "?as=business",
+            f"{login}?next={plans}",
+        ),  # the plans note keeps its slashes (L6a rewrites it)
+        (f"/{code}/nonprofits/", f"{ask}?as=nonprofit", login),
+        (f"/{code}/businesses/", f"{ask}?as=business", login),
     ]
 
 
@@ -56,11 +60,13 @@ def test_a_visitor_gets_log_in_in_the_row_after_the_entry_button(client, vera, c
         response = client.get(path)
         assert response.status_code == 200, path
         found = [row for row in rows(response.content.decode()) if f'href="{entry}"' in row]
-        assert len(found) == 1, (path, entry)
-        row = found[0]
-        assert f'<a class="btn btn-primary" href="{entry}"' in row, path
-        assert f'href="{login}"' in row, (path, login)
-        assert row.index(f'href="{entry}"') < row.index(f'href="{login}"'), path
+        assert found, (path, entry)
+        for row in (
+            found
+        ):  # a page may repeat its entry button (a closing band); each row keeps Log in after it
+            assert f'<a class="btn btn-primary" href="{entry}"' in row, path
+            assert f'href="{login}"' in row, (path, login)
+            assert row.index(f'href="{entry}"') < row.index(f'href="{login}"'), path
 
 
 @pytest.mark.parametrize("code", LANGS)
@@ -80,7 +86,7 @@ def test_the_top_bar_offers_log_in_just_before_join_to_a_visitor(client, code):
     for path in (f"/{code}/", f"/{code}/levels/", f"/{code}/nonprofits/"):
         bar = top_bar(client.get(path).content.decode())
         login = f'<a class="btn btn-outline topbar-login" href="/{code}/login/{back_to(path)}">'
-        join = f'<a class="btn btn-primary" href="/{code}/join/{back_to(path)}">'
+        join = f'<a class="btn btn-primary" href="/{code}/waitlist/">'  # Request an invitation
         assert login in bar and join in bar, path
         assert bar.index(login) < bar.index(join), path
 

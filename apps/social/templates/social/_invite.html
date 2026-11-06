@@ -11,6 +11,6 @@
     <p class="invite-link"><label for="invite-link">{% translate "Your invite link" %}</label>
       <input id="invite-link" type="text" dir="ltr" readonly value="{{ page.invite.url }}"></p>
     <p class="people-note">{% blocktranslate trimmed with count=page.joined %}Friends who joined with your link: {{ count }}{% endblocktranslate %}</p>
-    {% if invite_only %}<p class="people-note">{% translate "While Better Volunteer is open by invitation, a friend can join only if their email address is on the pilot list." %} <a href="{% url 'waitlist:join' %}">{% translate "A friend who is not on it can join the waiting list." %}</a></p>{% endif %}
+    {% if invite_only %}<p class="people-note">{% translate "While Better Volunteer is open by invitation, a friend can join only if their email address is on the invitation list." %} <a href="{% url 'waitlist:join' %}">{% translate "A friend who is not on it can join the waiting list." %}</a></p>{% endif %}
   </div>
 </section>

@@ -51,6 +51,13 @@ def upcoming(days=None):
     return (listed() if days is None else days).filter(ends_at__gt=timezone.now())
 
 
+def upcoming_count(country):
+    """Open days that have not ended, from approved organizations, in one country: the launch gate of Explore and Calendar (apps/core/launch.py)."""
+    return Event.objects.filter(
+        org__status="approved", status="published", ends_at__gt=timezone.now(), country=country
+    ).count()
+
+
 def find(user, pk):
     """The day if this person may see it (everyone for a listed one; the team for its own), else None."""
     event = (

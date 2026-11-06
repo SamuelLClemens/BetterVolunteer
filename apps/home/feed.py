@@ -1,6 +1,6 @@
-"""The member home feed, drawn only from records that exist today and newest first: the person's verified hours, open volunteer days from nonprofits they know, and level-ups."""
+"""The member home feed, drawn only from records that exist today and newest first: the person's verified hours, open volunteer days from nonprofits they know, and level-ups. Repeated entries collapse: hours in a row with one nonprofit are one bubble, and so are the open days of one nonprofit."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 
 from django.db.models import Case, Count, IntegerField, Q, When
@@ -12,9 +12,11 @@ from apps.levels import ladder
 from apps.levels.ladder import Level
 
 FEED_SHOWN = 8
-HOURS_SHOWN = 4  # the latest verified entries
+HOURS_SHOWN = (
+    4  # bubbles for the latest verified hours (entries in a row with one nonprofit share a bubble)
+)
 LEVEL_UPS_SHOWN = 2  # the latest levels reached
-DAYS_SHOWN = 3  # open volunteer days offered at most
+DAYS_SHOWN = 3  # open volunteer days offered at most, one bubble per nonprofit
 
 
 @dataclass(frozen=True)
@@ -28,6 +30,8 @@ class FeedItem:
     org_name: str = ""
     event: Event | None = None
     level: Level | None = None
+    entries: int = 1  # verified entries a "member" bubble adds up (a run with the same nonprofit)
+    more: int = 0  # other open days of the same nonprofit that a "nonprofit" bubble stands for
 
 
 def verified_entries(user):
@@ -36,6 +40,33 @@ def verified_entries(user):
     return list(
         entries.order_by("decided_at", "id").values_list("minutes", "decided_at", "org__name")
     )
+
+
+def collapse_hours(entries):
+    """One "member" bubble for each run of verified entries with the same nonprofit: the time added up, the number of entries and the latest decision."""
+    bubbles = []
+    for minutes, decided_at, org_name in entries:
+        if bubbles and bubbles[-1].org_name == org_name:
+            last = bubbles[-1]
+            bubbles[-1] = replace(
+                last, when=decided_at, minutes=last.minutes + minutes, entries=last.entries + 1
+            )
+        else:
+            bubbles.append(FeedItem("member", decided_at, minutes, org_name))
+    return bubbles
+
+
+def collapse_days(days):
+    """One "nonprofit" bubble for each nonprofit, for its first open day, with the number of its other open days."""
+    bubbles = {}
+    for day in days:
+        if day.org_id in bubbles:
+            bubbles[day.org_id] = replace(bubbles[day.org_id], more=bubbles[day.org_id].more + 1)
+        else:
+            bubbles[day.org_id] = FeedItem(
+                "nonprofit", day.created_at, org_name=day.org.name, event=day
+            )
+    return list(bubbles.values())
 
 
 def level_ups(entries):
@@ -53,7 +84,7 @@ def level_ups(entries):
 
 
 def open_days(user, now):
-    """Open days with room, from nonprofits the person joined or logged hours with first, then the soonest.
+    """Open days with room, from nonprofits the person joined or logged hours with first, then the soonest (a few more than the feed shows, so that collapsing a nonprofit's days still leaves several nonprofits).
 
     Nothing records where a member lives yet, so "nearby" has no meaning until a home area exists;
     days the person already joined are left out (they appear under Now and Next)."""
@@ -71,21 +102,15 @@ def open_days(user, now):
         .select_related("org")
         .order_by("-known", "starts_at", "id")[: DAYS_SHOWN * 2]
     )
-    return [day for day in days if not day.is_full][:DAYS_SHOWN]
+    return [day for day in days if not day.is_full]
 
 
 def build(user, entries=None, now=None):
     """The feed for one person: at most FEED_SHOWN bubbles, newest first, in two queries."""
     now = now or timezone.now()
     entries = verified_entries(user) if entries is None else entries
-    items = [
-        FeedItem("member", decided_at, minutes, org_name)
-        for minutes, decided_at, org_name in entries[-HOURS_SHOWN:]
-    ]
+    items = collapse_hours(entries)[-HOURS_SHOWN:]
     items += level_ups(entries)[-LEVEL_UPS_SHOWN:]
-    items += [
-        FeedItem("nonprofit", day.created_at, org_name=day.org.name, event=day)
-        for day in open_days(user, now)
-    ]
+    items += collapse_days(open_days(user, now))[:DAYS_SHOWN]
     items.sort(key=lambda item: item.when, reverse=True)
     return items[:FEED_SHOWN]

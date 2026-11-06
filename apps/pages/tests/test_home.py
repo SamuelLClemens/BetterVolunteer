@@ -1,30 +1,50 @@
-"""Landing page tests: brand name per language, translated tagline, the three doors and the pilot note."""
+"""Landing page tests: brand name per language, the slogan and the outcome line, the three doors, one closing action and no pilot wording."""
 
 import pytest
 
 
-def test_english_landing_shows_tagline_doors_and_pilot_note(client):
+@pytest.mark.django_db
+def test_english_landing_shows_the_slogan_the_outcome_line_and_the_doors(client):
     html = client.get("/en/").content.decode()
     for text in (
         "Better Volunteer",
         "Amplify Your Altruism",
-        "How will you take part?",
+        "Volunteer near you. Get thanked by local businesses.",
         "Volunteers",
         "Nonprofits",
         "Businesses",
-        "accounts are by invitation",
+        "Request an invitation",
     ):
         assert text in html
+    assert "pilot" not in html.lower() and "How will you take part?" not in html
 
 
+@pytest.mark.django_db
+def test_the_slogan_is_the_headline_and_the_page_has_one_h1(client):
+    html = client.get("/en/").content.decode()
+    assert html.count("<h1") == 1
+    assert '<h1 id="hero-title" class="hero-title">Amplify Your Altruism</h1>' in html
+
+
+@pytest.mark.django_db
 @pytest.mark.parametrize("code", ["en", "he"])
 def test_doors_lead_to_each_audience_in_the_same_language(client, code):
     html = client.get(f"/{code}/").content.decode()
     assert html.count('class="door for-') == 3
-    for page in ("opportunities", "nonprofits", "businesses"):
-        assert f'href="/{code}/{page}/"' in html
+    # No market has days yet, so the volunteers' door leads to the waiting list (L3).
+    for page in ("waitlist", "nonprofits", "businesses"):
+        assert f'href="/{code}/{page}/' in html
 
 
+@pytest.mark.django_db
+def test_the_closing_band_is_one_action_and_log_in(client):
+    html = client.get("/en/").content.decode()
+    band = html.split('id="join"')[1].split("</section>")[0]
+    assert band.count("btn btn-primary") == 1 and "Request an invitation" in band
+    assert 'href="/en/login/"' in band and "<p" not in band
+
+
+@pytest.mark.django_db
 def test_hebrew_home_uses_the_hebrew_name(client):
     assert "עדיף להתנדב" in client.get("/he/").content.decode()
 
@@ -38,10 +58,12 @@ def test_hebrew_home_uses_the_hebrew_name(client):
         ("ar", "عزّز إيثارك"),
     ],
 )
+@pytest.mark.django_db
 def test_tagline_is_translated(client, code, tagline):
     assert tagline in client.get(f"/{code}/").content.decode()
 
 
+@pytest.mark.django_db
 def test_home_shows_the_crowd_hero_from_static_files(client):
     html = client.get("/en/").content.decode()
     assert "pages/img/hero-crowd.jpg" in html

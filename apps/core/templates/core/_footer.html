@@ -1,10 +1,10 @@
-{# Site footer: name, mission line, the three doors and links to every language version (for people and search engines). #}
+{# Site footer: name, mission line, the doors and links to every language version (for people and search engines). Volunteer opportunities shows to a visitor once their market has days. #}
 {% load i18n %}
 <footer class="footer">
   <p class="footer-brand">{% translate "Better Volunteer" %}</p>
   <p>{% translate "Made for volunteers everywhere." %}</p>
   <ul class="footer-links">
-    <li><a href="{% url 'events:list' %}">{% translate "Volunteer opportunities" %}</a></li>
+    {% if user.is_authenticated or gates.days %}<li><a href="{% url 'events:list' %}">{% translate "Volunteer opportunities" %}</a></li>{% endif %}
     <li><a href="{% url 'pages:levels' %}">{% translate "Levels" %}</a></li>
     <li><a href="{% url 'pages:nonprofits' %}">{% translate "For nonprofits" %}</a></li>
     <li><a href="{% url 'pages:businesses' %}">{% translate "For businesses" %}</a></li>

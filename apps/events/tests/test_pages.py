@@ -27,14 +27,11 @@ def test_the_list_shows_open_days_soonest_first(client, org, pending_org):
     assert html.index(soon.title) < html.index(late.title)
     for left_out in (cancelled, gone, hidden):
         assert left_out.title not in html
-    assert "No volunteer opportunities are listed yet" not in html
+    assert "No volunteer days are open yet" not in html
 
 
 def test_the_list_keeps_its_empty_state(client, db):
-    assert (
-        "No volunteer opportunities are listed yet"
-        in client.get("/en/opportunities/").content.decode()
-    )
+    assert "No volunteer days are open yet" in client.get("/en/opportunities/").content.decode()
 
 
 def test_a_visitor_sees_the_day_and_is_sent_to_log_in_to_join(client, day):
@@ -141,5 +138,8 @@ def test_day_pages_lay_out_right_to_left(client, org, day, code):
         assert f'<html lang="{code}" dir="rtl">' in client.get(path).content.decode()
 
 
-def test_the_calendar_is_in_the_visitor_navigation(client, db):
+def test_the_calendar_is_in_the_visitor_navigation_once_the_market_has_days(client, org):
+    assert 'href="/en/calendar/"' not in client.get("/en/").content.decode()
+    for n in range(5):
+        make_day(org, title=f"Day {n}")
     assert 'href="/en/calendar/"' in client.get("/en/").content.decode()

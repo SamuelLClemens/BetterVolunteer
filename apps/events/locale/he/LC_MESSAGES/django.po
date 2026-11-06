@@ -14,14 +14,6 @@ msgid "Join a volunteer day, check in when you arrive, and every verified hour c
 msgstr "הצטרפו ליום התנדבות, עשו צ׳ק-אין כשאתם מגיעים, וכל שעה מאומתת נספרת לרמה ולהטבות שלכם. אין צורך בחשבון כדי לגלוש."
 
 #: apps/events/templates/events/list.html
-msgid "No volunteer opportunities are listed yet"
-msgstr "עדיין אין הזדמנויות התנדבות מפורסמות"
-
-#: apps/events/templates/events/list.html
-msgid "Nonprofits in Israel and the United States are joining the pilot. Their volunteer days will appear here."
-msgstr "עמותות בישראל ובארצות הברית מצטרפות לפיילוט. ימי ההתנדבות שלהן יופיעו כאן."
-
-#: apps/events/templates/events/list.html
 msgid "Are you a nonprofit? List your volunteer days"
 msgstr "אתם עמותה? פרסמו את ימי ההתנדבות שלכם"
 
@@ -700,3 +692,15 @@ msgstr ""
 #: apps/events/templates/events/calendar.html
 msgid "%(count)s volunteer day this month. Choose a date to see it.{% plural %}%(count)s volunteer days this month. Choose a date to see them."
 msgstr ""
+
+#: apps/events/templates/events/list.html
+msgid "No volunteer days are open yet"
+msgstr "עדיין אין ימי התנדבות פתוחים"
+
+#: apps/events/templates/events/list.html
+msgid "Tell us where you are and we will email you when days open near you."
+msgstr "ספרו לנו איפה אתם ונשלח לכם דוא״ל כשייפתחו ימי התנדבות קרובים אליכם."
+
+#: apps/events/templates/events/list.html
+msgid "Tell me when days open near me"
+msgstr "עדכנו אותי כשייפתחו ימי התנדבות קרובים אליי"

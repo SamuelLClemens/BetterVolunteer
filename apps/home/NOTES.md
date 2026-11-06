@@ -4,9 +4,12 @@ Moved out of `docs/HANDOFF.md` on 2026-11-05 so that no session reads it at star
 
 ## Shipped
 - member home (PR 26)
+- L3: the feed collapses repeated entries (the pull request number is in `docs/HANDOFF.md`)
 
 ## Carried
 - Carried from member home (PR 26; owner asked for the Member mock-up, 2026-10-24): `/home/` has three columns from 1100 px and one on phones, a welcome card for a new member, Now and Next with check-in a tap away (the day's check-in panel, so the position is read on the tap), a feed of real records only, and a small calendar. Waiting on other slices: Post box and business bubbles (E2), invite and people met (built in C12), Rewards button (shown since the rewards page), "nearby" days (no home area stored), the mock-up's Location, Start and End on Log hours (`hours` holds nonprofit, date and length), and a real filter on `hours:mine` (the two links jump to its sections). Strings stay English outside T1.
+
+- Carried from L3: `feed.collapse_hours` makes one "member" bubble of each run of verified entries with the same nonprofit (time added up, `entries` counted, the latest decision date; the whole history is read, not a window) and `feed.collapse_days` one "nonprofit" bubble per nonprofit for its first open day with `more` other days counted; `open_days` now returns up to six non-full days and `build` keeps three bubbles. The "Sharing with your community is coming soon" card is gone (the Post box returns with E2). The query count is unchanged.
 
 ## See also
 - `apps/hours/NOTES.md`: H1 (member home's compact log form posts `org=<id>`).

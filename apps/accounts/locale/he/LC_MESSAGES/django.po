@@ -5,10 +5,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: apps/accounts/adapter.py
-msgid "Better Volunteer is open by invitation during the pilot. Use the email address your invitation was sent to."
-msgstr "עדיף להתנדב פתוח בהזמנה בלבד בשלב הפיילוט. יש להשתמש בכתובת הדוא״ל שאליה נשלחה ההזמנה."
-
 #: apps/accounts/forms.py
 msgid "I am 18 years old or older"
 msgstr "הגעתי לגיל 18 ומעלה"
@@ -471,7 +467,7 @@ msgstr ""
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Notices"
-msgstr ""
+msgstr "התראות"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Choose which notices also reach your email. They always appear in the app."
@@ -480,3 +476,11 @@ msgstr ""
 #: apps/accounts/templates/accounts/settings.html
 msgid "Email choices"
 msgstr ""
+
+#: apps/accounts/adapter.py
+msgid "Better Volunteer is open by invitation. Use the email address your invitation was sent to."
+msgstr "עדיף להתנדב פתוח בהזמנה בלבד. יש להשתמש בכתובת הדוא״ל שאליה נשלחה ההזמנה."
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Join"
+msgstr "הצטרפות"

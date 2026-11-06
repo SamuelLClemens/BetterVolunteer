@@ -83,9 +83,7 @@ def follow(user, code):
         return
     if Follow.objects.filter(follower=user).count() >= limits().max_following:
         raise LimitReached(
-            _(
-                "You follow as many people as the pilot allows. Stop following someone to follow another."
-            )
+            _("You follow as many people as is allowed. Stop following someone to follow another.")
         )
     Follow.objects.get_or_create(follower=user, followee=target)
 

@@ -14,10 +14,6 @@ msgid "Amplify Your Altruism"
 msgstr "अपनी परोपकारिता को बढ़ाएँ"
 
 #: apps/pages/templates/pages/home.html
-msgid "A network of volunteers, nonprofits and businesses empowering community service"
-msgstr "स्वयंसेवकों, गैर-लाभकारी संस्थाओं और व्यवसायों का एक नेटवर्क, जो सामुदायिक सेवा को सशक्त बनाता है"
-
-#: apps/pages/templates/pages/home.html
 msgid "Volunteers"
 msgstr "स्वयंसेवक"
 
@@ -38,10 +34,6 @@ msgid "Volunteer"
 msgstr "स्वयंसेवक"
 
 #: apps/pages/templates/pages/home.html
-msgid "Join a volunteer day near you and check in when you arrive."
-msgstr "अपने पास के स्वयंसेवा दिवस से जुड़ें और पहुँचने पर चेक-इन करें।"
-
-#: apps/pages/templates/pages/home.html
 msgid "Get verified"
 msgstr "सत्यापन पाएँ"
 
@@ -54,16 +46,8 @@ msgid "Get rewarded"
 msgstr "पुरस्कार पाएँ"
 
 #: apps/pages/templates/pages/home.html
-msgid "Every verified hour moves you up a level and unlocks thank-you rewards."
-msgstr "हर सत्यापित घंटा आपका स्तर बढ़ाता है और धन्यवाद पुरस्कार खोलता है।"
-
-#: apps/pages/templates/pages/home.html
 msgid "Join the revolution"
 msgstr "इस बदलाव से जुड़ें"
-
-#: apps/pages/templates/pages/home.html
-msgid "Better Volunteer is opening in Israel and the United States. During the pilot, accounts are by invitation."
-msgstr "Better Volunteer इज़राइल और संयुक्त राज्य अमेरिका में शुरू हो रहा है। पायलट के दौरान खाते केवल आमंत्रण से बनते हैं।"
 
 #: apps/pages/templates/pages/businesses.html
 msgid "For businesses"
@@ -84,10 +68,6 @@ msgstr "सत्यापित स्वयंसेवकों को छू
 #: apps/pages/templates/pages/businesses.html
 msgid "Register your business"
 msgstr "अपना व्यवसाय पंजीकृत करें"
-
-#: apps/pages/templates/pages/businesses.html
-msgid "Join the pilot"
-msgstr "पायलट से जुड़ें"
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Log in"
@@ -146,10 +126,6 @@ msgid "Scan a member card at the counter to redeem a reward."
 msgstr "पुरस्कार भुनाने के लिए काउंटर पर सदस्यता कार्ड स्कैन करें।"
 
 #: apps/pages/templates/pages/businesses.html
-msgid "Better Volunteer is opening in Israel and the United States. During the pilot, businesses join by invitation."
-msgstr "Better Volunteer इज़राइल और संयुक्त राज्य अमेरिका में शुरू हो रहा है। पायलट के दौरान व्यवसाय केवल आमंत्रण से जुड़ते हैं।"
-
-#: apps/pages/templates/pages/businesses.html
 msgid "Other ways to take part"
 msgstr "भाग लेने के अन्य तरीके"
 
@@ -160,14 +136,6 @@ msgstr "स्वयंसेवा करना चाहते हैं? अ�
 #: apps/pages/templates/pages/businesses.html
 msgid "Leading a nonprofit? See what nonprofits get"
 msgstr "गैर-लाभकारी संस्था चला रहे हैं? जानें कि गैर-लाभकारी संस्थाओं को क्या मिलता है"
-
-#: apps/pages/templates/pages/home.html
-msgid "How will you take part?"
-msgstr "आप किस तरह भाग लेंगे?"
-
-#: apps/pages/templates/pages/home.html
-msgid "Find opportunities near you and earn rewards for verified hours."
-msgstr "अपने पास के अवसर खोजें और सत्यापित घंटों के लिए पुरस्कार पाएँ।"
 
 #: apps/pages/templates/pages/home.html
 msgid "Post volunteer days, check volunteers in and verify their hours."
@@ -236,10 +204,6 @@ msgstr "सत्यापित करें और धन्यवाद द�
 #: apps/pages/templates/pages/nonprofits.html
 msgid "Confirm hours, rate privately and endorse your best volunteers."
 msgstr "घंटों की पुष्टि करें, निजी तौर पर मूल्यांकन करें और अपने सर्वश्रेष्ठ स्वयंसेवकों का समर्थन करें।"
-
-#: apps/pages/templates/pages/nonprofits.html
-msgid "Better Volunteer is opening in Israel and the United States. During the pilot, nonprofits join by invitation."
-msgstr "Better Volunteer इज़राइल और संयुक्त राज्य अमेरिका में शुरू हो रहा है। पायलट के दौरान गैर-लाभकारी संस्थाएँ केवल आमंत्रण से जुड़ती हैं।"
 
 #: apps/pages/templates/pages/nonprofits.html
 msgid "Running a business? See what businesses get"
@@ -353,10 +317,50 @@ msgstr ""
 msgid "Until you delete your account, as with the rest of your hours record. Deleting your account deletes it."
 msgstr ""
 
+#: apps/pages/templates/pages/_ask.html
+msgid "Request an invitation"
+msgstr ""
+
+#: apps/pages/templates/pages/_how.html
+msgid "Join a day near you and check in."
+msgstr ""
+
+#: apps/pages/templates/pages/_how.html
+msgid "Every verified hour levels you up and unlocks rewards."
+msgstr ""
+
+#: apps/pages/templates/pages/_volunteer_link.html
+msgid "Looking to volunteer? Tell me when days open near me"
+msgstr ""
+
 #: apps/pages/templates/pages/businesses.html
-msgid "Join the waiting list"
+msgid "Opening in Israel and the United States"
+msgstr ""
+
+#: apps/pages/templates/pages/businesses.html
+msgid "Tell us about your business and we will email you when your place is ready."
 msgstr ""
 
 #: apps/pages/templates/pages/home.html
-msgid "Not invited yet? Join the waiting list"
+msgid "Volunteer near you. Get thanked by local businesses."
+msgstr ""
+
+#: apps/pages/templates/pages/home.html
+msgid "Find a volunteer day near you"
+msgstr ""
+
+#: apps/pages/templates/pages/home.html
+msgid "Tell me when days open near me"
+msgstr ""
+
+#: apps/pages/templates/pages/home.html
+msgid "Post days. Verify hours."
+msgstr ""
+
+#: apps/pages/templates/pages/home.html
+msgid "Thank local volunteers with rewards."
+msgstr ""
+
+#: apps/pages/templates/pages/nonprofits.html
+msgid "Tell us about your nonprofit and we will email you when your place is ready."
 msgstr ""

@@ -13,10 +13,6 @@ msgstr ""
 msgid "A Better Volunteer"
 msgstr ""
 
-#: apps/social/services.py
-msgid "You follow as many people as the pilot allows. Stop following someone to follow another."
-msgstr ""
-
 #: apps/social/templates/social/_following.html
 msgid "People you follow"
 msgstr ""
@@ -55,10 +51,6 @@ msgstr ""
 
 #: apps/social/templates/social/_invite.html
 msgid "Your invite link"
-msgstr ""
-
-#: apps/social/templates/social/_invite.html
-msgid "While Better Volunteer is open by invitation, a friend can join only if their email address is on the pilot list."
 msgstr ""
 
 #: apps/social/templates/social/_invite.html
@@ -175,14 +167,10 @@ msgstr ""
 
 #: apps/social/templates/social/invite.html
 msgid "Join"
-msgstr ""
+msgstr "הצטרפות"
 
 #: apps/social/templates/social/invite.html
 msgid "Log in"
-msgstr ""
-
-#: apps/social/templates/social/invite.html
-msgid "Better Volunteer is open by invitation while it is in pilot: you can join if your email address is on the pilot list."
 msgstr ""
 
 #: apps/social/templates/social/people.html
@@ -232,3 +220,15 @@ msgstr "מתנדבים כאן רושמים את שעותיהם, שנבדקות �
 #: apps/social/templates/social/_invite.html
 msgid "A friend who is not on it can join the waiting list."
 msgstr "חברים שאינם ברשימה יכולים להצטרף לרשימת ההמתנה."
+
+#: apps/social/services.py
+msgid "You follow as many people as is allowed. Stop following someone to follow another."
+msgstr "אתם כבר עוקבים אחרי המספר המרבי של אנשים. הפסיקו לעקוב אחרי מישהו כדי לעקוב אחרי אדם אחר."
+
+#: apps/social/templates/social/_invite.html
+msgid "While Better Volunteer is open by invitation, a friend can join only if their email address is on the invitation list."
+msgstr "כל עוד עדיף להתנדב פתוח בהזמנה בלבד, חבר או חברה יכולים להצטרף רק אם כתובת הדוא״ל שלהם ברשימת ההזמנות."
+
+#: apps/social/templates/social/invite.html
+msgid "Better Volunteer is open by invitation: you can join if your email address is on the invitation list."
+msgstr "עדיף להתנדב פתוח בהזמנה בלבד: אפשר להצטרף אם כתובת הדוא״ל שלכם ברשימת ההזמנות."

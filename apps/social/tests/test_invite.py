@@ -54,7 +54,8 @@ def test_the_invite_box_shows_the_message_and_both_links(client, volunteer):
     assert "https://wa.me/?text=" in html and 'href="sms:?&amp;body=' in html
     assert f"http://testserver{landing(code_of(volunteer))}" in html
     assert "Friends who joined with your link: 0" in html
-    assert "open by invitation" in html, "the pilot list still applies"
+    assert "open by invitation" in html, "the invitation list still applies"
+    assert "pilot" not in html.lower()
 
 
 def test_the_landing_page_is_the_same_for_every_code_and_names_nobody(client, volunteer):

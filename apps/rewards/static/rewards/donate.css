@@ -1,15 +1,9 @@
-/* The public Donate page: the two ways to donate side by side (benefits now, money not yet) and its closing line (logical properties only, colours from tokens). The switch and its card are in rewards.css. */
+/* The public Donate page: the one way to donate (benefits, for members) as a centred card, and its closing line (logical properties only, colours from tokens). The switch and its card are in rewards.css. */
 .donate-ways {
   display: grid;
   gap: var(--s-4);
-  max-inline-size: 72rem;
+  max-inline-size: 36rem;
   margin-inline: auto;
-}
-
-@container section (min-width: 44rem) {
-  .donate-ways {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 .donate-way {

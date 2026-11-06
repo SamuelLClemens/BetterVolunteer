@@ -1,4 +1,4 @@
-{# Landing page: crowd hero with "Amplify Your Altruism" and three doors (volunteers, nonprofits, businesses), then the network line, how it works and the pilot note. #}
+{# Landing page: the slogan and one line on what a volunteer gets, three doors (volunteers, nonprofits, businesses), how it works and one closing action. The Volunteers door opens Explore once the visitor's market has days and, until then, leads to the waiting list. #}
 {% extends "core/base.html" %}
 {% load i18n static %}
 {% block title %}{% translate "Better Volunteer" %} · {% translate "Amplify Your Altruism" %}{% endblock %}
@@ -8,39 +8,34 @@
 <section class="hero" aria-labelledby="hero-title">
   <img class="hero-img" src="{% static 'pages/img/hero-crowd.jpg' %}" srcset="{% static 'pages/img/hero-crowd-640.jpg' %} 640w, {% static 'pages/img/hero-crowd-960.jpg' %} 960w, {% static 'pages/img/hero-crowd.jpg' %} 1920w" sizes="(max-width: 767px) 80vw, 100vw" alt="" width="1920" height="1080" fetchpriority="high">
   <div class="hero-inner">
-    <h1 id="hero-title" class="hero-title">{% translate "Better Volunteer" %}</h1>
-    <p class="hero-tagline">{% translate "Amplify Your Altruism" %}</p>
-    <h2 class="doors-title">{% translate "How will you take part?" %}</h2>
+    <p class="hero-brand">{% translate "Better Volunteer" %}</p>
+    <h1 id="hero-title" class="hero-title">{% translate "Amplify Your Altruism" %}</h1>
+    <p class="hero-tagline">{% translate "Volunteer near you. Get thanked by local businesses." %}</p>
     <ul class="doors">
-      <li><a class="door for-volunteers" href="{% url 'events:list' %}">
+      <li>{% url 'waitlist:join' as waitlist_url %}{% if gates.days or not waitlist_url %}<a class="door for-volunteers" href="{% url 'events:list' %}">{% else %}<a class="door for-volunteers" href="{{ waitlist_url }}?as=member">{% endif %}
         <span class="door-icon">{% include "core/_icon.html" with name="heart" %}</span>
-        <span class="door-text"><strong>{% translate "Volunteers" %}</strong>{% translate "Find opportunities near you and earn rewards for verified hours." %}</span>
+        <span class="door-text"><strong>{% translate "Volunteers" %}</strong>{% if gates.days or not waitlist_url %}{% translate "Find a volunteer day near you" %}{% else %}{% translate "Tell me when days open near me" %}{% endif %}</span>
         <span class="door-go">{% include "core/_icon.html" with name="chevron" %}</span></a></li>
       <li><a class="door for-nonprofits" href="{% url 'pages:nonprofits' %}">
         <span class="door-icon">{% include "core/_icon.html" with name="people" %}</span>
-        <span class="door-text"><strong>{% translate "Nonprofits" %}</strong>{% translate "Post volunteer days, check volunteers in and verify their hours." %}</span>
+        <span class="door-text"><strong>{% translate "Nonprofits" %}</strong>{% translate "Post days. Verify hours." %}</span>
         <span class="door-go">{% include "core/_icon.html" with name="chevron" %}</span></a></li>
       <li><a class="door for-businesses" href="{% url 'pages:businesses' %}">
         <span class="door-icon">{% include "core/_icon.html" with name="store" %}</span>
-        <span class="door-text"><strong>{% translate "Businesses" %}</strong>{% translate "Reward volunteers in your community and be seen doing it." %}</span>
+        <span class="door-text"><strong>{% translate "Businesses" %}</strong>{% translate "Thank local volunteers with rewards." %}</span>
         <span class="door-go">{% include "core/_icon.html" with name="chevron" %}</span></a></li>
     </ul>
   </div>
 </section>
 
-<section class="network">
-  <p>{% translate "A network of volunteers, nonprofits and businesses empowering community service" %}</p>
-</section>
-
 {% include "pages/_how.html" %}
 
 <section id="join" class="band" aria-labelledby="join-title">
-  <h2 id="join-title">{% translate "Join the revolution" %}</h2>
-  <p>{% translate "Better Volunteer is opening in Israel and the United States. During the pilot, accounts are by invitation." %}</p>
+  {% url 'waitlist:join' as waitlist_url %}{% url 'accounts:join' as join_url %}{% url 'accounts:login' as login_url %}
+  <h2 id="join-title">{% if invite_only and waitlist_url %}{% translate "Opening in Israel and the United States" %}{% else %}{% translate "Join the revolution" %}{% endif %}</h2>
   <div class="actions">
-    {% url 'accounts:join' as join_url %}{% if join_url %}<a class="btn btn-primary" href="{{ join_url }}">{% translate "Join" %}</a>{% endif %}
-    {% url 'accounts:login' as login_url %}{% if login_url %}<a class="btn btn-ghost" href="{{ login_url }}">{% translate "Log in" %}</a>{% endif %}
+    {% if invite_only and waitlist_url %}<a class="btn btn-primary" href="{{ waitlist_url }}?as=member">{% translate "Request an invitation" %}</a>{% elif join_url %}<a class="btn btn-primary" href="{{ join_url }}">{% translate "Join" %}</a>{% endif %}
+    {% if login_url %}<a class="btn btn-ghost" href="{{ login_url }}">{% translate "Log in" %}</a>{% endif %}
   </div>
-  {% url 'waitlist:join' as waitlist_url %}{% if waitlist_url %}<div class="actions"><a class="btn btn-outline" href="{{ waitlist_url }}">{% translate "Not invited yet? Join the waiting list" %}</a></div>{% endif %}
 </section>
 {% endblock %}

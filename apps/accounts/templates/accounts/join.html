@@ -1,12 +1,12 @@
 {# Join: email, the 18+ confirmation and the door the person came through (volunteer, nonprofit or business), with an optional passkey. #}
 {% extends "core/base.html" %}
 {% load i18n %}
-{% block title %}{% translate "Join Better Volunteer" %} · {{ block.super }}{% endblock %}
+{% block title %}{% translate "Join" %} · {{ block.super }}{% endblock %}
 {% block main_class %}auth{% endblock %}
 {% block content %}
 <h1>{% translate "Join Better Volunteer" %}</h1>
 <p class="auth-intro">{% if door == "nonprofit" %}{% translate "Create your account first, then register your nonprofit." %}{% elif door == "business" %}{% translate "Create your account first, then register your business." %}{% else %}{% translate "Join a volunteer day, check in when you arrive and build your service record." %}{% endif %}</p>
-{% if invite_only %}<p class="pilot-note">{% translate "Better Volunteer is open by invitation during the pilot. Use the email address your invitation was sent to." %}</p>
+{% if invite_only %}<p class="pilot-note">{% translate "Better Volunteer is open by invitation. Use the email address your invitation was sent to." %}</p>
 {% include "waitlist/_offer.html" with door=door email=form.email.value %}{% endif %}
 {% include "accounts/_waiting.html" %}
 <form class="form" method="post" action="{% url 'accounts:join' %}">

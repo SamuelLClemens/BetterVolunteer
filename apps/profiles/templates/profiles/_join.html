@@ -3,6 +3,6 @@
   <h2 id="join-title">{% translate "Volunteer too" %}</h2>
   <p>{% translate "Every verified hour counts towards your own profile, level and rewards." %}</p>
   <div class="actions">{% if user.is_authenticated %}<a class="btn btn-primary" href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a>
-    {% else %}{% url 'accounts:join' as join_url %}{% if join_url %}<a class="btn btn-primary" href="{{ join_url }}{{ next_query }}">{% translate "Join and become a Better Volunteer" %}</a>{% endif %}
+    {% else %}{% translate "Join and become a Better Volunteer" as join_label %}{% include "core/_enter.html" with label=join_label suffix=next_query %}
     {% url 'accounts:login' as login_url %}{% if login_url %}<a class="btn btn-outline" href="{{ login_url }}{{ next_query }}">{% translate "Log in" %}</a>{% endif %}{% endif %}</div>
 </section>

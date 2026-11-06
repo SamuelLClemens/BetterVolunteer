@@ -14,14 +14,6 @@ msgid "Join a volunteer day, check in when you arrive, and every verified hour c
 msgstr "参加志愿服务日，到达时签到，每一个经过验证的服务小时都计入你的等级和奖励。浏览无需账户。"
 
 #: apps/events/templates/events/list.html
-msgid "No volunteer opportunities are listed yet"
-msgstr "暂时还没有志愿服务机会"
-
-#: apps/events/templates/events/list.html
-msgid "Nonprofits in Israel and the United States are joining the pilot. Their volunteer days will appear here."
-msgstr "以色列和美国的非营利组织正在加入试点。它们的志愿服务日将显示在此处。"
-
-#: apps/events/templates/events/list.html
 msgid "Are you a nonprofit? List your volunteer days"
 msgstr "你是非营利组织吗？发布你的志愿服务日"
 
@@ -699,4 +691,16 @@ msgstr ""
 
 #: apps/events/templates/events/calendar.html
 msgid "%(count)s volunteer day this month. Choose a date to see it.{% plural %}%(count)s volunteer days this month. Choose a date to see them."
+msgstr ""
+
+#: apps/events/templates/events/list.html
+msgid "No volunteer days are open yet"
+msgstr ""
+
+#: apps/events/templates/events/list.html
+msgid "Tell us where you are and we will email you when days open near you."
+msgstr ""
+
+#: apps/events/templates/events/list.html
+msgid "Tell me when days open near me"
 msgstr ""

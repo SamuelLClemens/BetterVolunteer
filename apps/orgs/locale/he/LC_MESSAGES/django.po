@@ -513,14 +513,6 @@ msgstr "תוכנית חסות"
 msgid "No plan yet"
 msgstr "אין עדיין תוכנית"
 
-#: apps/orgs/templates/orgs/_dash_biz_centre.html
-msgid "Sponsoring and rewards"
-msgstr "חסות ותגמולים"
-
-#: apps/orgs/templates/orgs/_dash_biz_centre.html
-msgid "Sponsoring a volunteer day and thanking volunteers with gifts arrive in later releases. Your profile and team are ready for them."
-msgstr "חסות על יום התנדבות ומתנות תודה למתנדבים יגיעו בגרסאות הבאות. הפרופיל והצוות שלכם כבר מוכנים."
-
 #: apps/orgs/templates/orgs/_dash_biz_left.html
 msgid "Sponsorship"
 msgstr "חסות"
@@ -536,10 +528,6 @@ msgstr "פרופיל העסק"
 #: apps/orgs/templates/orgs/_dash_biz_right.html
 msgid "Calendar"
 msgstr "לוח שנה"
-
-#: apps/orgs/templates/orgs/_dash_biz_right.html
-msgid "Days your business hosts or sponsors show a dot here. Sponsoring arrives in a later release."
-msgstr "ימים שהעסק שלכם מארח או נותן להם חסות מסומנים כאן בנקודה. חסות תגיע בגרסה מאוחרת יותר."
 
 #: apps/orgs/templates/orgs/_dash_biz_right.html
 msgid "Invite staff to join us"
@@ -568,14 +556,6 @@ msgstr "שעות מאומתות יופיעו כאן אחרי שתאשרו את �
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "Your team"
 msgstr "הצוות שלכם"
-
-#: apps/orgs/templates/orgs/_dash_np_centre.html
-msgid "Posts to the community"
-msgstr "פוסטים לקהילה"
-
-#: apps/orgs/templates/orgs/_dash_np_centre.html
-msgid "Soon you can share news and photos with your volunteers here. This arrives in a later release."
-msgstr "בקרוב תוכלו לשתף כאן חדשות ותמונות עם המתנדבים שלכם. זה יגיע בגרסה מאוחרת יותר."
 
 #: apps/orgs/templates/orgs/_dash_np_left.html
 msgid "Your hours"
@@ -888,3 +868,7 @@ msgstr "מספר תיק הקדש"
 #: apps/orgs/registry/us.py
 msgid "IRS Exempt Organizations Business Master File"
 msgstr "קובץ הארגונים הפטורים ממס (EO BMF) של שירות המסים האמריקאי (IRS)"
+
+#: apps/orgs/templates/orgs/_dash_biz_right.html
+msgid "Days your business hosts or sponsors show a dot here."
+msgstr "ימים שהעסק שלכם מארח או נותן להם חסות מסומנים כאן בנקודה."
