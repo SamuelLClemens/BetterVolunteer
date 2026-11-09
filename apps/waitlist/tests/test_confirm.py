@@ -35,7 +35,10 @@ def test_the_button_confirms_once_and_the_page_then_says_so(client):
     assert stamp and client.post(path).status_code == 302
     assert Entry.objects.get().confirmed_at == stamp  # a second tap changes nothing
     page = client.get(path).content.decode()
-    assert "You are on the list" in page and 'type="submit"' not in page
+    main = page.split("<main", 1)[1].split("</main>", 1)[
+        0
+    ]  # the shell's country switch has buttons
+    assert "You are on the list" in page and 'type="submit"' not in main
 
 
 @pytest.mark.django_db

@@ -1,7 +1,12 @@
-"""Two small pieces of middleware: the Permissions-Policy header Django does not set itself (location for this site only; no camera or microphone), and the permanent redirect from the temporary run.app address to the main address (slice L4)."""
+"""Small pieces of middleware: the Permissions-Policy header Django does not set itself (location for this site only; no camera or microphone), the permanent redirect from the temporary run.app address to the main address (slice L4), and the language and market pieces of slice L5a: a visitor with no language in the address is sent to a live language only, pages vary by the market's cookie and the browser's language, and a draft language answers noindex."""
 
 from django.conf import settings
 from django.http import HttpResponsePermanentRedirect
+from django.middleware.locale import LocaleMiddleware
+from django.utils import translation
+from django.utils.cache import patch_vary_headers
+
+from . import languages, markets
 
 
 class PermissionsPolicyMiddleware:
@@ -32,3 +37,29 @@ class RunAppRedirect:
                 response["Cache-Control"] = "max-age=3600"
                 return response
         return self.get_response(request)
+
+
+class LiveLocaleMiddleware(LocaleMiddleware):
+    """Django's language middleware, except that a language is never guessed for a visitor unless it is live (docs/LAUNCH.md D3). The address decides when it names a language (a draft language is reached that way); otherwise the first live language of the browser's list, then the market's default. Everything else, including the redirect from an address with no language, is Django's."""
+
+    def process_request(self, request):
+        code = translation.get_language_from_path(request.path_info)
+        translation.activate(
+            code or languages.from_browser(request) or markets.default_language(markets.of(request))
+        )
+        request.LANGUAGE_CODE = translation.get_language()
+
+
+class MarketMiddleware:
+    """A page that read the market varies by the cookie and the browser's language, so no shared cache serves one market's page to the other. A page in a draft language is asked to stay out of search (`noindex` in the header; the page head says it too), and robots.txt does not forbid crawling it, so the engine can read that."""
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        response = self.get_response(request)
+        if hasattr(request, "_bv_market"):
+            patch_vary_headers(response, ("Cookie", "Accept-Language"))
+        if languages.draft_in(request.path_info):
+            response.headers.setdefault("X-Robots-Tag", "noindex")
+        return response

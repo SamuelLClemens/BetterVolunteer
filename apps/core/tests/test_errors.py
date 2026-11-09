@@ -20,7 +20,9 @@ def test_a_missing_page_is_a_branded_404_in_the_visitors_language(client):
 
 
 @pytest.mark.django_db
+@pytest.mark.usefixtures("he_live")
 def test_the_404_language_links_lead_to_each_languages_home_page(client):
+    client.cookies["bv_market"] = "IL"  # Hebrew is listed for the Israeli version
     html = client.get("/en/no-such-page/").content.decode()
     assert 'hreflang="he"' in html and 'href="/he/"' in html
     assert "no-such-page" not in html

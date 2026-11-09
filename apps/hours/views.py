@@ -9,6 +9,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from apps.checkin import recover
+from apps.core import markets
 from apps.events.models import Event
 from apps.orgs.services import RuleError
 
@@ -102,7 +103,7 @@ def new(request):
             return redirect("hours:mine")
     context = {"form": form, "event": event, "chosen": chosen, "recovery": recovery}
     if event is None and chosen is None:
-        context.update(find.look(request.user, request.GET.get("q", "")))
+        context.update(find.look(request.user, request.GET.get("q", ""), markets.of(request)))
     return render(request, "hours/new.html", context)
 
 

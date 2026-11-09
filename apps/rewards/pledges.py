@@ -95,9 +95,11 @@ class Perks:
         return self.total > len(self.pledges)
 
 
-def search(params):
-    """Filter the listed pledges by `category` and `place` (a city or part of the address); a bad value is ignored."""
+def search(params, country=None):
+    """Filter the listed pledges by `category` and `place` (a city or part of the address); a bad value is ignored. With `country`, only that market's businesses are listed (slice L5a), and "known" means one of them is."""
     found = listed()
+    if country:
+        found = found.filter(org__country=country)
     known = found.exists()
     category = params.get("category", "")
     place = params.get("place", "").strip()[:80]

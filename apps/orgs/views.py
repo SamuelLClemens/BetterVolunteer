@@ -9,6 +9,7 @@ from django.utils.http import urlencode
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_http_methods, require_safe
 
+from apps.core import markets
 from apps.events import services as days
 
 from . import dashboard as overview
@@ -40,9 +41,11 @@ def new(request):
         params = {"next": request.get_full_path(), **({"as": kind} if kind else {})}
         return redirect(f"{reverse('accounts:join')}?{urlencode(params)}")
     country = request.GET.get("country")
+    # The form opens on the visitor's country version unless the address names a country (slice L5a).
+    opens_on = markets.of(request) if country is None else country
     initial = {
         "kind": kind or "nonprofit",
-        **({"country": country} if country in COUNTRY_CODES else {}),
+        **({"country": opens_on} if opens_on in COUNTRY_CODES else {}),
         **(listing.prefill(country, request.GET.get("number")) if kind != "business" else {}),
     }
     form = RegisterForm(request.POST or None, initial=initial)

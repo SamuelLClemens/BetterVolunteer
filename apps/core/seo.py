@@ -5,7 +5,7 @@ from django.templatetags.static import static
 from django.urls import translate_url
 from django.utils.translation import get_language
 
-from .languages import live_languages
+from .languages import draft_in, live_languages
 
 IMAGE = "core/img/og-card.png"  # 1200 by 630, made from the logo by scripts/make_og_card.py
 IMAGE_WIDTH, IMAGE_HEIGHT = 1200, 630
@@ -49,7 +49,7 @@ def hreflang(code):
 
 
 def tags(request):
-    """What the page head needs: this page's canonical address (no query string), the same page in each live language plus the default, the preview image and the locale. A page that is not there (404) has none of them."""
+    """What the page head needs: this page's canonical address (no query string), the same page in each live language plus the default, the preview image and the locale. A page that is not there (404) has none of them; a page in a draft language says noindex and keeps only the preview tags."""
     if getattr(request, "_bv_not_found", False):
         return {"page": False}
     base = origin(request)
@@ -57,6 +57,8 @@ def tags(request):
     versions = {code: base + translate_url(request.path, code) for code in live}
     return {
         "page": True,
+        # A page in a draft language is not offered to search (docs/LAUNCH.md D3): noindex, and no canonical or versions to consolidate.
+        "noindex": bool(draft_in(request.path_info)),
         "canonical": base + request.path,
         "alternates": [{"code": hreflang(code), "url": url} for code, url in versions.items()],
         "x_default": versions[live[0]],

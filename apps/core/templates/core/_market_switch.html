@@ -1,0 +1,10 @@
+{# Country switch (L5a): one button per market and, once the visitor has chosen, a way back to the browser's settings. A plain POST to /market/ with no script; it carries no CSRF token on purpose (a token would set a cookie on every page), and its cookie is written only when a button is pressed. Not drawn where the URL does not exist (a test URL map). #}
+{% load i18n %}{% url 'market' as market_url %}{% if market_url %}
+<form class="market" method="post" action="{{ market_url }}" aria-label="{% translate 'Choose a country' %}">
+  <input type="hidden" name="next" value="{{ market_next }}">
+  <ul class="market-list">
+    {% for choice in market_choices %}<li><button type="submit" name="market" value="{{ choice.code }}"{% if choice.current %} aria-current="true"{% endif %}>{{ choice.name }}</button></li>
+    {% endfor %}{% if market_chosen %}<li><button type="submit" name="market" value="auto" class="market-auto">{% translate "Use my browser's settings" %}</button></li>{% endif %}
+  </ul>
+</form>
+{% endif %}

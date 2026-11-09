@@ -12,13 +12,10 @@ from django.conf import settings
 from apps.events import services as events
 from apps.rewards import pledges
 
+from . import markets
+
 logger = logging.getLogger(__name__)
 SOURCE = Path(__file__).resolve().parent.parent.parent / "data" / "launch.json"
-MARKETS = ("US", "IL")  # the two country versions of the site (docs/LAUNCH.md, D1)
-# The owner, 2026-11-06: when nothing says where the visitor is, the site is the United States'.
-DEFAULT_MARKET = "US"
-# Set only after an explicit choice; the country switch that writes it is slice L5a.
-MARKET_COOKIE = "bv_market"
 
 
 @dataclass(frozen=True)
@@ -59,9 +56,8 @@ def _is_open(gate, market, read):
 
 
 def market_of(request):
-    """The visitor's market: the one they chose and the browser remembered, otherwise the United States."""
-    chosen = request.COOKIES.get(MARKET_COOKIE, "")
-    return chosen if chosen in MARKETS else DEFAULT_MARKET
+    """The visitor's market (slice L5a, apps/core/markets.py): their choice, else the browser's language, else the United States."""
+    return markets.of(request)
 
 
 class Gates:

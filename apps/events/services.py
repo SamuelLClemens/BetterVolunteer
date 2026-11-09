@@ -204,10 +204,11 @@ def leave(user, event):
 # --- The calendar --------------------------------------------------------------------------------
 
 
-def days_between(user, start, end, only_mine=False, with_causes=True):
+def days_between(user, start, end, only_mine=False, with_causes=True, country=None):
     """{local date: [days]} for the dates start to end (both included), each day on its venue's clock.
 
-    `with_causes=False` skips loading each day's causes, for a page that only counts and titles days."""
+    `with_causes=False` skips loading each day's causes, for a page that only counts and titles days.
+    `country` keeps one market's days (slice L5a); a member's own days, whatever the country, are never narrowed."""
     low = datetime.combine(start, time.min, tzinfo=UTC) - timedelta(days=1)  # a venue's clock runs
     high = datetime.combine(end, time.min, tzinfo=UTC) + timedelta(days=2)  # up to a day off UTC
     days = listed().filter(starts_at__gte=low, starts_at__lt=high)
@@ -215,6 +216,8 @@ def days_between(user, start, end, only_mine=False, with_causes=True):
         days = days.prefetch_related(None)
     if only_mine and user.is_authenticated:
         days = days.filter(pk__in=_joined(user))
+    elif country:
+        days = days.filter(country=country)
     grouped = {}
     for event in days:
         local = event.local_start.date()
@@ -223,10 +226,12 @@ def days_between(user, start, end, only_mine=False, with_causes=True):
     return grouped
 
 
-def month_days(user, year, month, only_mine=False):
+def month_days(user, year, month, only_mine=False, country=None):
     """(local date, [days]) for each date in the month that has a day, by the venue's clock."""
     last = calendar.monthrange(year, month)[1]
-    found = days_between(user, date(year, month, 1), date(year, month, last), only_mine)
+    found = days_between(
+        user, date(year, month, 1), date(year, month, last), only_mine, country=country
+    )
     return sorted(found.items())
 
 

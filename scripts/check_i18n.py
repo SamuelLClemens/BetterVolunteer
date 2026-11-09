@@ -1,6 +1,56 @@
-"""Translation guard used by check.py: every feature has a catalogue per language; untranslated strings fail only with --release."""
+"""Translation guard used by check.py: every feature has a catalogue per language; untranslated strings fail only with --release, except in a language that data/languages.json marks live, which must be 100% translated and carry its review date (slice L5a, docs/LAUNCH.md D3). Also checks data/languages.json and data/markets.json agree."""
+
+import json
 
 LANGS = ("he", "ar", "ru", "es", "fr", "pt_BR", "de", "zh_Hans", "hi")
+SOURCE = "en"  # the language the strings are written in
+
+
+def locale_of(code):
+    """A site language code as the catalogue folder names it: pt-br is pt_BR, zh-hans is zh_Hans."""
+    first, *rest = code.split("-")
+    return "_".join([first, *(part.title() if len(part) == 4 else part.upper() for part in rest)])
+
+
+def check_languages(read, files, pending):
+    """Errors for data/languages.json and data/markets.json: a live language is 100% translated and reviewed; every market offers only known languages, its default first."""
+    if "data/languages.json" not in files or "data/markets.json" not in files:
+        return ["data/languages.json and data/markets.json are required (slice L5a)"]
+    try:
+        languages = json.loads(read("data/languages.json"))["languages"]
+        markets = json.loads(read("data/markets.json"))
+    except (ValueError, KeyError) as error:
+        return ["data/languages.json or data/markets.json is not valid: %r" % (error,)]
+    errors = []
+    known = {SOURCE} | {code for code in languages if locale_of(code) in LANGS}
+    for code, entry in sorted(languages.items()):
+        if code not in known:
+            errors.append("languages.json: %s has no catalogue (add it to LANGS first)" % code)
+        elif entry.get("status") not in ("live", "draft"):
+            errors.append("languages.json: %s status must be live or draft" % code)
+        elif entry["status"] == "live" and code != SOURCE:
+            left = pending.get(locale_of(code), 0)
+            if left:
+                errors.append(
+                    "%s is live but %d strings are untranslated or fuzzy: a live language is 100%% translated (set it to draft or finish it)"
+                    % (code, left)
+                )
+            if not entry.get("reviewed_on"):
+                errors.append(
+                    "languages.json: %s is live without reviewed_on, the date of its native review"
+                    % code
+                )
+    if languages.get(SOURCE, {}).get("status") != "live":
+        errors.append("languages.json: en is the source language and must be live")
+    if markets.get("default") not in markets.get("markets", {}):
+        errors.append("markets.json: default must be one of the markets")
+    for code, market in markets.get("markets", {}).items():
+        offered = market.get("languages", [])
+        if not offered or any(lang not in languages for lang in offered):
+            errors.append(
+                "markets.json: %s offers a language that languages.json does not list" % code
+            )
+    return errors
 
 
 def parse_po(text):
@@ -25,7 +75,7 @@ def parse_po(text):
 
 
 def check_i18n(files, read, release):
-    """Return (errors, note): missing catalogues are errors; untranslated counts become errors with --release."""
+    """Return (errors, note): missing catalogues are errors; untranslated counts become errors with --release, and always for a live language."""
     catalogs = [rel for rel in files if rel.endswith("/LC_MESSAGES/django.po")]
     features = sorted({rel.split("/")[1] for rel in catalogs})
     errors = [
@@ -45,6 +95,7 @@ def check_i18n(files, read, release):
         errors += [
             "%s: %d untranslated strings" % (lang, n) for lang, n in sorted(pending.items()) if n
         ]
+    errors += check_languages(read, files, pending)
     if not catalogs:
         return errors, "untranslated: no catalogues yet"
     return errors, "untranslated: " + ", ".join(

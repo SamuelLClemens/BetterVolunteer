@@ -1,11 +1,14 @@
-{# Language menu without JavaScript: a popover listing this page in every language (the footer lists them too, for browsers without popovers). #}
+{# Language and country menu without JavaScript: a popover listing this page in each language the visitor's market offers that is live, then the country switch (the footer lists both too, for browsers without popovers). #}
 {% load i18n %}{% get_current_language as LANG %}
 <div class="lang">
-  <button class="lang-btn" type="button" popovertarget="lang-menu" aria-label="{% translate 'Language' %}">{% include "core/_icon.html" with name="globe" %}<span>{{ lang_short }}</span></button>
+  <button class="lang-btn" type="button" popovertarget="lang-menu" aria-label="{% translate 'Language and country' %}">{% include "core/_icon.html" with name="globe" %}<span>{{ lang_short }}</span></button>
   <div id="lang-menu" class="menu" popover>
+    <p class="menu-label">{% translate "Language" %}</p>
     <ul class="lang-list" aria-label="{% translate 'Choose a language' %}">
       {% for alt in alternates %}<li><a href="{{ alt.url }}" hreflang="{{ alt.code }}" lang="{{ alt.code }}" dir="{{ alt.dir }}"{% if alt.code == LANG %} aria-current="true"{% endif %}>{{ alt.name }}</a></li>
       {% endfor %}
     </ul>
+    <p class="menu-label">{% translate "Country" %}</p>
+    {% include "core/_market_switch.html" %}
   </div>
 </div>

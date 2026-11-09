@@ -158,7 +158,9 @@ def test_the_check_page_is_not_indexed_or_cached(client, climber):
     assert "noindex" in response["X-Robots-Tag"] and "no-store" in response["Cache-Control"]
 
 
-def test_the_short_link_has_no_language_prefix_and_takes_the_visitors_language(client, climber):
+def test_the_short_link_has_no_language_prefix_and_takes_the_visitors_language(
+    client, climber, he_live
+):
     token = fresh_token(climber)
     assert verify_url(token).startswith("/v/")
     response = client.get(verify_url(token), headers={"accept-language": "he"})

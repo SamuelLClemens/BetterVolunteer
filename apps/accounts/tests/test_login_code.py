@@ -22,9 +22,9 @@ def request_code(client, email, next_url=None):
 def form_targets(response):
     """Every form action on the page, and the form id each outside button is tied to."""
     html = response.content.decode()
-    return set(re.findall(r'<form[^>]*action="([^"]*)"', html)), set(
-        re.findall(r'form="([^"]*)"', html)
-    )
+    actions = set(re.findall(r'<form[^>]*action="([^"]*)"', html))
+    # The shell's country switch (L5a) is on every page and posts nowhere else.
+    return actions - {"/market/"}, set(re.findall(r'form="([^"]*)"', html))
 
 
 @pytest.fixture
