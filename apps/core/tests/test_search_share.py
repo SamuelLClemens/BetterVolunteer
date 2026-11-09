@@ -15,7 +15,10 @@ from apps.profiles import services as profiles
 
 from .head import Head
 
-pytestmark = pytest.mark.django_db
+pytestmark = [
+    pytest.mark.django_db,
+    pytest.mark.usefixtures("he_live"),
+]  # two live languages (data/languages.json has Hebrew as a draft)
 
 SITE_DEFAULT = "A network of volunteers, nonprofits and businesses empowering community service"
 PUBLIC = [
@@ -116,15 +119,19 @@ def test_the_main_address_is_used_where_one_is_set(client, settings):
     assert head.meta["og:image"] == "https://bettervolunteer.org/static/core/img/og-card.png"
 
 
-def test_a_language_that_is_not_live_offers_only_the_live_ones(client):
-    head = head_of(client, "/fr/")
-    assert head.link("canonical") == "http://testserver/fr/"
-    assert set(head.alternates()) == {"en", "he", "x-default"}
-    html = client.get("/en/").content.decode()
+def test_a_page_in_a_language_that_is_not_live_says_noindex_and_offers_no_versions(client):
+    response = client.get("/fr/")
+    assert response.status_code == 200  # reachable by its address (docs/LAUNCH.md D3)
+    assert response["X-Robots-Tag"] == "noindex"
+    head = Head(response.content.decode())
+    assert head.meta["robots"] == "noindex"
+    assert head.link("canonical") is None and not head.alternates()
+    assert head.meta["og:title"]  # a shared link still has its preview
+    live = client.get("/en/")
+    assert "X-Robots-Tag" not in live and Head(live.content.decode()).meta.get("robots") is None
+    html = live.content.decode()
     for code, _name in settings.LANGUAGES:
-        assert (
-            f'href="/{code}/"' in html
-        )  # the menus still list every language (slice L5a gates them)
+        assert (f'href="/{code}/"' in html) == (code == "en")  # a draft language is in no menu
 
 
 def test_a_page_that_is_not_there_carries_no_canonical_link_language_versions_or_preview(client):

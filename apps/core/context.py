@@ -1,10 +1,10 @@
-"""Template context for the shell: navigation for this person's context, the launch gates of their market, this page's address in every language and the tags search engines and link previews read (`seo`)."""
+"""Template context for the shell: navigation for this person's context, the launch gates and languages of their market, the country switch, this page's address in each language the menu offers and the tags search engines and link previews read (`seo`)."""
 
 from django.conf import settings
 from django.urls import reverse, translate_url
 from django.utils.translation import get_language, get_language_info
 
-from . import seo
+from . import markets, seo
 from .launch import gates_for
 from .nav import ACCOUNT_MENU, context_of, current, existing, items_for, next_query
 
@@ -16,8 +16,10 @@ def shell(request):
         if getattr(request, "_bv_not_found", False)
         else request.get_full_path()
     )
+    market = markets.of(request)
     alternates = []
-    for code, _name in settings.LANGUAGES:
+    # The menu offers the market's live languages (and this page's own when it is live); a draft language is never listed.
+    for code in markets.menu_languages(market, get_language() or "en"):
         info = get_language_info(code)
         alternates.append(
             {
@@ -56,6 +58,13 @@ def shell(request):
     )
     return {
         "alternates": alternates,
+        "market": market,
+        "market_choices": [
+            {"code": code, "name": markets.name(code), "current": code == market}
+            for code in markets.MARKETS
+        ],
+        "market_chosen": markets.chosen(request) is not None,
+        "market_next": path,
         "account_menu": account_menu,
         "gates": gates,
         "invite_only": settings.INVITE_ONLY,

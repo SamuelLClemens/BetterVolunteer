@@ -41,14 +41,14 @@ bettervolunteer.org (main address; bettervolunteer.com redirects to it): volunte
 - Header, bottom bar, footer, language menu → `apps/core/templates/core/_*.html` and `apps/core/static/core/shell.css`.
 - Navigation per context (visitor, member, nonprofit, business) → `apps/core/nav.py`; pages, paths and URL names → `docs/SITEMAP.md`. A visitor's tab that waits for content (Explore, Calendar, Perks, Donate) → its gate in `apps/core/launch.py` and the numbers in `data/launch.json` (DRAFT).
 - Nonprofit or business page text → `apps/pages/templates/pages/nonprofits.html` or `businesses.html`.
-- Search and share → every page writes its own `{% block title %}` and `{% block description %}` (the preview tags reuse them); canonical link, hreflang, robots.txt, sitemap and the run.app redirect → `apps/core/seo.py`, `sitemap.py`, `middleware.py`; live languages → `apps/core/languages.py` (L5a: `data/languages.json`); the 1200 by 630 preview card → `scripts/make_og_card.py`.
+- Search and share → every page writes its own `{% block title %}` and `{% block description %}` (the preview tags reuse them); canonical link, hreflang, robots.txt, sitemap and the run.app redirect → `apps/core/seo.py`, `sitemap.py`, `middleware.py`; live languages → `data/languages.json` through `apps/core/languages.py`; markets, the country switch and the cookie → `data/markets.json`, `apps/core/markets.py`, `views.market`; the 1200 by 630 preview card → `scripts/make_og_card.py`.
 - Sign-in, invitations, export and delete → `apps/accounts` (see its README); pilot invite list in the admin, `BV_INVITE_ONLY=0` opens sign-up.
 - Security headers → `config/settings/base.py` (CSP, Permissions-Policy) and `apps/core/middleware.py`.
-- Add a language → `LANGUAGES` in `config/settings/base.py` and `LANGS` in `scripts/i18n.py` and `scripts/check_i18n.py`; then `i18n.py extract`, translate, `compile`.
+- Add a language → `LANGUAGES` in `config/settings/base.py`, `LANGS` in `scripts/i18n.py` and `scripts/check_i18n.py`, the language in `data/languages.json` (draft) and in the markets of `data/markets.json` that offer it; then `i18n.py extract`, translate, `compile`. Make it live (`status` live and `reviewed_on`) only at 100% and after a native review: `check_i18n.py` fails otherwise.
 - Translation sweep → `i18n.py todo --lang he`, write translations into a fill file, `i18n.py fill <file>`, then `compile`.
 
 ## Languages
-en (source), he and ar (right-to-left), ru, es, fr, pt-br, de, zh-hans, hi. Brand name "Better Volunteer"; Hebrew pages use "עדיף להתנדב". Machine translations await native review (slice T2).
+en (source), he and ar (right-to-left), ru, es, fr, pt-br, de, zh-hans, hi. Brand name "Better Volunteer"; Hebrew pages use "עדיף להתנדב". Machine translations await native review (slice T2). Only English is live (`data/languages.json`); the others are drafts: reachable by address with `noindex`, in no menu, hreflang or sitemap, until each is 100% translated and reviewed (L5b).
 
 ## Brand non-negotiables
 - Logo: flying black figure, red cape, Earth head showing the Americas, BV monogram. Improve, never change.

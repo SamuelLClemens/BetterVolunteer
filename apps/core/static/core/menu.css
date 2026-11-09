@@ -1,4 +1,4 @@
-/* Menus and notices: popover menu (language), account menu (details, so Log out works everywhere) and one-time notices above the page. */
+/* Menus and notices: popover menu (language and country), account menu (details, so Log out works everywhere) and one-time notices above the page. */
 /* Menus are popovers: the browser handles open, close on outside click and Escape, and focus */
 .menu[popover] {
   position: fixed;
@@ -73,6 +73,47 @@
 
 .lang-list a[aria-current] {
   font-weight: 800;
+}
+
+.menu-label {
+  margin: var(--s-2) var(--s-3) var(--s-1);
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+  font-weight: var(--fw-strong);
+}
+
+.market,
+.market-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.market-list button {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: var(--s-2) var(--s-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.market-list button:hover,
+.market-list button[aria-current] {
+  background: color-mix(in oklab, var(--accent) 22%, transparent);
+}
+
+.market-list button[aria-current] {
+  font-weight: 800;
+}
+
+.market-auto {
+  color: var(--text-muted);
 }
 
 .account {

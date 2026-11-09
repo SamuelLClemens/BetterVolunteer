@@ -13,6 +13,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.csp import csp_override
 from django.views.decorators.http import require_POST, require_safe
 
+from apps.core import markets
 from apps.orgs import services as orgs
 from apps.orgs.services import RuleError
 
@@ -38,7 +39,8 @@ def map_csp():
 @csp_override(map_csp())
 def opportunities(request):
     """Open volunteer days, soonest first, filtered by the query string; the map shows the same days."""
-    context = {"search": search.run(request.GET), "map_style_url": settings.MAP_STYLE_URL}
+    market = markets.of(request)  # a visitor sees the days of their country version (slice L5a)
+    context = {"search": search.run(request.GET, market), "map_style_url": settings.MAP_STYLE_URL}
     return render(request, "events/list.html", context)
 
 
@@ -155,10 +157,14 @@ def calendar(request):
         "nav": _calendar_links(month, chosen, mine, view, today),
     }
     if view == "list":
-        context["dates"] = services.month_days(request.user, *month, only_mine=mine)
+        context["dates"] = services.month_days(
+            request.user, *month, only_mine=mine, country=markets.of(request)
+        )
     else:
         shown = monthgrid.weeks(month)
-        found = services.days_between(request.user, shown[0][0], shown[-1][-1], mine)
+        found = services.days_between(
+            request.user, shown[0][0], shown[-1][-1], mine, country=markets.of(request)
+        )
         rows = monthgrid.grid(month, found, today, chosen, mine)
         context |= {
             "headings": monthgrid.headings(),

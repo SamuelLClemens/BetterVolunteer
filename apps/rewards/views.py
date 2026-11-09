@@ -10,6 +10,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.csp import csp_override
 from django.views.decorators.http import require_POST, require_safe
 
+from apps.core import markets
 from apps.events.views import map_csp
 from apps.levels import services as levels
 
@@ -74,8 +75,9 @@ def donate(request):
 @csp_override(map_csp())
 def perks(request):
     """Businesses that took the pledge, by name, filtered by category and place; the map and "Closest to me" are the events page's, reading the same cards."""
+    country = markets.of(request)  # the visitor's country version (slice L5a)
     context = {
-        "found": pledges.search(request.GET),
+        "found": pledges.search(request.GET, country),
         "categories": perkdata.categories(),
         "category": request.GET.get("category", ""),
         "place": request.GET.get("place", "").strip()[:80],

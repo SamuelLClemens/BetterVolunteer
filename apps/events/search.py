@@ -96,10 +96,13 @@ def _matches(event, data):
     return not (data.get("spots") and event.is_full)
 
 
-def run(params):
-    """Filter the open days by the query string. Done in Python so words match in every script
+def run(params, country=None):
+    """Filter the open days by the query string, in one market's country when it is given (slice L5a). Done in Python so words match in every script
     (SQLite folds case for English only) and "today" follows each venue's clock, not the server's."""
-    rows = list(services.upcoming().filter(status="published")[:MAX_SCAN])
+    days = services.upcoming().filter(status="published")
+    if country:
+        days = days.filter(country=country)
+    rows = list(days[:MAX_SCAN])
     cities = sorted({row.city for row in rows if row.city}, key=str.casefold)
     form = SearchForm(params, cities)
     form.is_valid()  # a bad value drops out of cleaned_data; the page never shows a filter error

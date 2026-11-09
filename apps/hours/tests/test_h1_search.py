@@ -187,7 +187,8 @@ def test_the_search_shows_every_signed_in_person_the_same_public_register_facts(
 ):
     claim_for(org)
     client.force_login(stranger)  # owner of another organization: no more and no less than anyone
-    assert found(client, "example") == (["City Shelter"], ["589990019", "990000002"])
+    # The visitor's market is the United States (nothing chosen), so its register entry comes first (L5a).
+    assert found(client, "example") == (["City Shelter"], ["990000002", "589990019"])
 
 
 # --- The tick ----------------------------------------------------------------------------------------

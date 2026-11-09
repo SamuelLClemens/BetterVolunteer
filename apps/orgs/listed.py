@@ -6,6 +6,8 @@ from django.urls import reverse
 from django.utils.http import urlencode
 from django.views.decorators.http import require_safe
 
+from apps.core import markets
+
 from .models import COUNTRIES
 from .registry import listing
 
@@ -24,11 +26,13 @@ def claim_url(country, number):
 
 @require_safe
 def find(request):
-    """Search by name (any language the register gives) or by register number, one country at a time."""
+    """Search by name (any language the register gives) or by register number, one country at a time; the visitor's market is the country when none is chosen (slice L5a)."""
     codes = [adapter.country for adapter in listing.countries()]
     choices = [(code, label) for code, label in COUNTRIES if code in codes]
     country = request.GET.get("country")
-    country = country if country in codes else (codes[0] if codes else "")
+    market = markets.of(request)
+    fallback = market if market in codes else (codes[0] if codes else "")
+    country = country if country in codes else fallback
     text = " ".join(request.GET.get("q", "").split())
     searched = bool(text)
     results, slow = [], False

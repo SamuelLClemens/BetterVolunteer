@@ -58,7 +58,8 @@ MIDDLEWARE = [
     "apps.core.middleware.PermissionsPolicyMiddleware",
     "apps.media.middleware.BodyLimitMiddleware",  # E1b: no body over 11 MB is read
     "django.contrib.sessions.middleware.SessionMiddleware",
-    "django.middleware.locale.LocaleMiddleware",
+    "apps.core.middleware.LiveLocaleMiddleware",  # L5a: Django's, but a language is guessed only if it is live
+    "apps.core.middleware.MarketMiddleware",  # L5a: Vary by market, noindex for a draft language
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",

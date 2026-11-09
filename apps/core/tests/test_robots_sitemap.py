@@ -11,7 +11,10 @@ from django.utils import timezone
 from apps.core import launch, seo, sitemap
 from apps.events.tests.conftest import make_day
 
-pytestmark = pytest.mark.django_db
+pytestmark = [
+    pytest.mark.django_db,
+    pytest.mark.usefixtures("he_live"),
+]  # two live languages (data/languages.json has Hebrew as a draft)
 
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "x": "http://www.w3.org/1999/xhtml"}
 

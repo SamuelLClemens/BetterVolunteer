@@ -16,18 +16,28 @@ def test_home_renders_in_every_language_with_the_right_direction(client, code):
     assert f'<html lang="{code}" dir="{direction}">' in response.content.decode()
 
 
-def test_root_redirects_to_the_visitor_language(client):
-    response = client.get("/", HTTP_ACCEPT_LANGUAGE="es")
+def test_root_redirects_to_the_visitors_language_when_it_is_live(client, he_live):
+    response = client.get("/", HTTP_ACCEPT_LANGUAGE="he")
     assert response.status_code == 302
-    assert response["Location"] == "/es/"
+    assert response["Location"] == "/he/"
 
 
-def test_every_language_is_linked_from_every_page(client):
+def test_root_never_guesses_a_draft_language(client):
+    """Spanish is a draft (data/languages.json): a browser that asks for it is shown English (docs/LAUNCH.md D3); the address /es/ still works."""
+    response = client.get("/", HTTP_ACCEPT_LANGUAGE="es, en;q=0.5")
+    assert response["Location"] == "/en/"
+    assert client.get("/es/").status_code == 200
+
+
+def test_every_live_language_of_the_market_is_linked_from_every_page_and_no_draft_one(
+    client, he_live
+):
+    client.cookies["bv_market"] = "IL"
     html = client.get("/en/").content.decode()
+    assert 'href="/en/"' in html and 'href="/he/"' in html  # the menu and the footer
     for code in CODES:
-        assert (
-            f'href="/{code}/"' in html
-        )  # the menus and footer list every language (hreflang: only live ones, test_search_share.py)
+        if code not in ("en", "he"):
+            assert f'href="/{code}/"' not in html
     assert set(Head(html).alternates()) == {"en", "he", "x-default"}
 
 

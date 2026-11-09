@@ -1,13 +1,17 @@
-"""Core views: the health check used by hosting and uptime monitors, the web app manifest (home-screen name and icons), robots.txt and the sitemap, the branded 404 handler and the staff-only style guide."""
+"""Core views: the health check used by hosting and uptime monitors, the web app manifest (home-screen name and icons), robots.txt and the sitemap, the country switch, the branded 404 handler and the staff-only style guide."""
 
 from django.http import Http404, HttpResponse, JsonResponse
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.templatetags.static import static
+from django.urls import reverse, translate_url
+from django.utils import translation
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.cache import cache_control, never_cache
-from django.views.decorators.http import require_safe
+from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST, require_safe
 from django.views.defaults import page_not_found
 
-from . import seo
+from . import markets, seo
 from . import sitemap as sitemap_pages
 from . import styleguide as guide
 
@@ -83,4 +87,31 @@ def styleguide(request):
     }
     response = render(request, "core/styleguide.html", context)
     response["X-Robots-Tag"] = "noindex"
+    return response
+
+
+@csrf_exempt  # A preference, not an account action: nothing here can be forged for gain, and a token would put a second cookie on every visitor's first page.
+@require_POST
+@never_cache
+def market(request):
+    """The country switch (slice L5a): the visitor's explicit choice of Israel or the United States is kept in the functional cookie `bv_market` (the only place it is written); `auto` removes it again. They return to the page they were on, in the same language when the new market offers it live, otherwise in the market's default language. Anything else changes nothing."""
+    target = request.POST.get("next", "")
+    safe = target.startswith("/") and url_has_allowed_host_and_scheme(
+        target, allowed_hosts={request.get_host()}, require_https=request.is_secure()
+    )
+    target = target if safe else reverse("pages:home")
+    choice = request.POST.get("market", "")
+    if choice == markets.AUTO:
+        response = redirect(target)
+        response.delete_cookie(markets.COOKIE, samesite="Lax")
+    elif choice in markets.MARKETS:
+        current = translation.get_language_from_path(target) or translation.get_language()
+        if current not in markets.live_in(choice):
+            # The address only resolves in the language it is written in.
+            with translation.override(current):
+                target = translate_url(target, markets.default_language(choice))
+        response = redirect(target)
+        response.set_cookie(markets.COOKIE, choice, **markets.cookie_settings())
+    else:
+        response = redirect(target)
     return response

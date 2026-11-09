@@ -24,8 +24,8 @@ def recent(user):
     return [found[pk] for pk in ids if pk in found]
 
 
-def look(user, text):
-    """What the page shows: results for the text, or the person's recent nonprofits when nothing was typed."""
+def look(user, text, country=None):
+    """What the page shows: results for the text, or the person's recent nonprofits when nothing was typed. A register entry in the visitor's country (their market, slice L5a) comes first."""
     text = " ".join(str(text or "").split())
     short = bool(text) and len(text) < listing.MIN_CHARS
     context = {
@@ -41,6 +41,8 @@ def look(user, text):
     if text and not short:
         joined, entries, more, slow = listing.find_all(text)
         names = dict(COUNTRIES)
+        # Stable: the order inside each group stays.
+        entries = sorted(entries, key=lambda entry: entry.country != country)
         for entry in entries:
             entry.country_name = names.get(entry.country, entry.country)
         context.update(joined=joined, entries=entries, more=more, slow=slow)

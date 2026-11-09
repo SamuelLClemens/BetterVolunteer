@@ -9,7 +9,7 @@ from django.utils.translation import override
 from apps.events.models import Event
 from apps.orgs.models import Organization
 
-from . import launch, seo
+from . import launch, markets, seo
 from .languages import live_languages
 
 # The protocol's limit for one file; beyond it the sitemap needs an index of files.
@@ -45,7 +45,7 @@ def _listed(condition, gates):
 
 def pages():
     """(URL name, arguments) of every page to list: the fixed pages, then the pages of approved organisations, then their open days that have not ended."""
-    gates = launch.Gates(launch.DEFAULT_MARKET)
+    gates = launch.Gates(markets.DEFAULT_MARKET)
     for name, condition in PAGES:
         if _listed(condition, gates):
             yield name, None
