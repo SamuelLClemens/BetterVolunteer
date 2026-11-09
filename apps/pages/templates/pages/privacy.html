@@ -8,7 +8,7 @@
 <section class="page-head" aria-labelledby="page-title">
   <p class="eyebrow">{% translate "Privacy" %}</p>
   <h1 id="page-title">{% translate "Your privacy" %}</h1>
-  <p class="lead">{% translate "This page says what we do with your phone's location. The other parts of our privacy notice are still being reviewed and will be added here." %}</p>
+  <p class="lead">{% translate "This page says what we do with your phone's location and how we count visits. The other parts of our privacy notice are still being reviewed and will be added here." %}</p>
 </section>
 <article class="privacy" aria-labelledby="location-title">
   <h2 id="location-title">{% translate "Your location when you check in" %}</h2>
@@ -42,5 +42,9 @@
   </ul>
   <h3>{% translate "How long we keep it" %}</h3>
   <p>{% translate "Until you delete your account, as with the rest of your hours record. Deleting your account deletes it." %}</p>
+</article>
+<article class="privacy" aria-labelledby="visits-title">
+  <h2 id="visits-title">{% translate "Counting visits" %}</h2>
+  <p>{% translate "If you are not signed in, we count visits to our public pages with GoatCounter, a service that says it stores no IP address and sets no cookie." %}</p>
 </article>
 {% endblock %}

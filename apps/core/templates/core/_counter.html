@@ -1,0 +1,3 @@
+{# The visit counter's two scripts, only on a fixed public page, for a visitor who is not signed in, on an address named in data/analytics.json (apps/core/analytics.py sets request.analytics). count.js is the pinned GoatCounter copy; counter.js removes the query string and our own addresses before it counts. #}
+{% load static %}{% if request.analytics %}<script data-goatcounter="{{ request.analytics.endpoint }}" data-goatcounter-settings="{{ request.analytics.options }}" defer src="{% static 'core/vendor/goatcounter/count.js' %}"></script>
+<script defer src="{% static 'core/counter.js' %}"></script>{% endif %}
