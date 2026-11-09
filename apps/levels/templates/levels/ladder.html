@@ -29,14 +29,14 @@
 </section>{% endif %}
 
 <section class="section" aria-labelledby="ladder-title">
-  <h2 id="ladder-title">{% translate "The ladder" %}</h2>
-  {% with first=steps.0.level %}{% if not standing or not standing.level.number %}<p class="ladder-note">{% blocktranslate trimmed with time=first.minutes|duration fruit=first.fruit_name %}Everyone who joins is a Better Volunteer. Your first {{ time }} of verified hours unlock level 1, {{ fruit }}. Every level shows its lock until you reach it.{% endblocktranslate %}</p>{% endif %}{% endwith %}
+  <h2 id="ladder-title">{% translate "Level by level" %}</h2>
+  {% with first=steps.0.level %}{% if not standing or not standing.level.number %}<p class="ladder-note">{% blocktranslate trimmed with time=first.minutes|duration fruit=first.fruit_name %}Everyone who joins is a Better Volunteer. Your first {{ time }} of verified volunteering unlock level 1, {{ fruit }}. A level shows a lock until you reach it.{% endblocktranslate %}</p>{% endif %}{% endwith %}
   <ol class="path">
     {% for step in steps %}<li class="path-step level-{{ step.level.number }} is-{{ step.state }} reveal"{% if step.state == "current" %} aria-current="true"{% endif %}>
       <div class="path-top"><span class="path-num" aria-hidden="true">{{ forloop.counter }} / {{ steps|length }}</span>
         <p class="path-state chip">{% if step.state == "current" %}{% include "core/_icon.html" with name="map-pin" %}{% translate "Your level" %}{% elif step.state == "unlocked" %}{% include "core/_icon.html" with name="check" %}{% translate "Unlocked" %}{% else %}{% translate "Locked" %}{% endif %}</p></div>
       {% include "levels/_badge.html" with level=step.level locked=step.locked %}
-      <p class="path-need">{% blocktranslate trimmed with time=step.level.minutes|duration %}From {{ time }} verified{% endblocktranslate %}</p>
+      <p class="path-need">{% blocktranslate trimmed with time=step.level.minutes|duration %}Unlocks at {{ time }} verified{% endblocktranslate %}</p>
     </li>{% endfor %}
   </ol>
 </section>

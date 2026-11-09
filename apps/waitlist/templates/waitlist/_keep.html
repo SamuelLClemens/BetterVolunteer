@@ -1,0 +1,11 @@
+{# What the waiting list keeps, in four lines, under every form that joins it. Include with `purge_days`. #}
+{% load i18n %}
+<section class="wl-keep" aria-labelledby="wl-keep-title">
+  <h2 id="wl-keep-title">{% translate "What we keep" %}</h2>
+  <ul>
+    <li>{% translate "Your email address, your answers above, and when you agreed to the wording." %}</li>
+    <li>{% translate "No IP address is stored with your entry." %}</li>
+    <li>{% blocktranslate trimmed with days=purge_days %}We send one email with a link. If you do not confirm within {{ days }} days, your entry is deleted.{% endblocktranslate %}</li>
+    <li><a href="{% url 'waitlist:remove' %}">{% translate "You can remove your address at any time." %}</a></li>
+  </ul>
+</section>

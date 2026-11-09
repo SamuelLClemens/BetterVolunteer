@@ -1,0 +1,15 @@
+{# The founding-partner form on its own page: where a mistake in the form on the business page comes back to. It is the waiting list with door business. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Become a founding partner" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Tell us about your business. We will invite you when there is room for you." %}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'waitlist/waitlist.css' %}">{% endblock %}
+{% block main_class %}auth waitlist{% endblock %}
+{% block content %}
+<h1>{% translate "Become a founding partner" %}</h1>
+<p class="auth-intro">{% translate "Tell us about your business. We will invite you when there is room for you." %}</p>
+{% include "waitlist/_partner_form.html" %}
+{% include "waitlist/_keep.html" %}
+<p class="aside"><a href="{% url 'pages:businesses' %}">{% translate "Back to the business page" %}</a></p>
+{% endblock %}

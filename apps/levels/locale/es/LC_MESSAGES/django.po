@@ -82,10 +82,6 @@ msgid "Show my member card"
 msgstr ""
 
 #: apps/levels/templates/levels/ladder.html
-msgid "The ladder"
-msgstr ""
-
-#: apps/levels/templates/levels/ladder.html
 msgid "Unlocked"
 msgstr ""
 
@@ -99,10 +95,6 @@ msgstr ""
 
 #: apps/levels/templates/levels/ladder.html
 msgid "%(time)s more to reach level %(number)s, %(fruit)s."
-msgstr ""
-
-#: apps/levels/templates/levels/ladder.html
-msgid "From %(time)s verified"
 msgstr ""
 
 #: apps/levels/templates/levels/verify.html
@@ -193,10 +185,6 @@ msgstr ""
 msgid "Join and become a Better Volunteer"
 msgstr ""
 
-#: apps/levels/templates/levels/ladder.html
-msgid "Everyone who joins is a Better Volunteer. Your first %(time)s of verified hours unlock level 1, %(fruit)s. Every level shows its lock until you reach it."
-msgstr ""
-
 #: data/levels.json
 msgid "Apple"
 msgstr ""
@@ -283,4 +271,16 @@ msgstr ""
 
 #: data/levels.json
 msgid "Watermelon"
+msgstr ""
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Level by level"
+msgstr ""
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Everyone who joins is a Better Volunteer. Your first %(time)s of verified volunteering unlock level 1, %(fruit)s. A level shows a lock until you reach it."
+msgstr ""
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Unlocks at %(time)s verified"
 msgstr ""

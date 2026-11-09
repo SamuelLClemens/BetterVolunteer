@@ -1,11 +1,12 @@
-"""Forms: join the waiting list (email, door, country, language, optional city and organisation, the versioned consent) and remove an address. The honeypot is read from the POST in views.py, not declared here."""
+"""Forms: join the waiting list (email, door, country, language, optional city and organisation, the versioned consent), the founding-partner form (the same list, door business, with the business's name, category and city) and remove an address. The honeypot is read from the POST in views.py, not declared here."""
 
 from django import forms
 from django.conf import settings
-from django.utils.translation import get_language_info
+from django.utils.translation import get_language, get_language_info
 from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import DOORS
+from apps.rewards import perkdata
 
 from .models import COUNTRIES
 
@@ -48,6 +49,43 @@ class JoinForm(forms.Form):
     def clean(self):
         data = super().clean()
         for name in ("city", "org_name", "org_number"):
+            if name in data:
+                data[name] = " ".join(data[name].split())
+        return data
+
+
+def partner_initial():
+    """What the founding-partner form starts with: the page's own language (the confirmation email is written in it) and Israel for Hebrew."""
+    language = get_language() or "en"
+    return {
+        "language": language if language in dict(settings.LANGUAGES) else "en",
+        "country": "IL" if language == "he" else "",
+    }
+
+
+class PartnerForm(forms.Form):
+    """The founding-partner form (slice L6a): a business joins the waiting list as door business. The door is not asked: the view sets it. The language is the page's own, carried in a hidden field."""
+
+    email = forms.EmailField(label=_("Email address"), max_length=254)
+    org_name = forms.CharField(label=_("Business name"), max_length=120)
+    category = forms.ChoiceField(
+        label=_("What you sell"),
+        choices=[("", _("Choose a category")), *perkdata.categories()],
+    )
+    country = forms.ChoiceField(label=_("Country"), choices=COUNTRY_CHOICES)
+    city = forms.CharField(label=_("City"), max_length=80)
+    language = forms.ChoiceField(choices=LANGUAGE_CHOICES, widget=forms.HiddenInput, initial="en")
+    consent = forms.BooleanField(
+        label=CONSENT,
+        error_messages={"required": _("Please tick the box so that we may email you.")},
+    )
+
+    def clean_email(self):
+        return self.cleaned_data["email"].strip().lower()
+
+    def clean(self):
+        data = super().clean()
+        for name in ("city", "org_name"):
             if name in data:
                 data[name] = " ".join(data[name].split())
         return data

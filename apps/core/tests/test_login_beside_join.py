@@ -39,18 +39,18 @@ def pages(code, user):
     services.set_visibility(user, "public")
     profile = f"/{code}/u/{services.profile_for(user).handle}/"
     levels, plans = f"/{code}/levels/", f"/{code}/plans/"
-    ask, join, login = f"/{code}/waitlist/", f"/{code}/join/", f"/{code}/login/"
+    ask, login = f"/{code}/waitlist/", f"/{code}/login/"
     return [
         (f"/{code}/", f"{ask}?as=member", login),
         (levels, f"{ask}?as=member", login + back_to(levels)),
         (profile, f"{ask}?as=member", login + back_to(profile)),
         (
             plans,
-            join + "?as=business",
+            f"/{code}/businesses/#partner",
             f"{login}?next={plans}",
-        ),  # the plans note keeps its slashes (L6a rewrites it)
+        ),  # L6a: the founding-partner offer; its note keeps the slashes of the address
         (f"/{code}/nonprofits/", f"{ask}?as=nonprofit", login),
-        (f"/{code}/businesses/", f"{ask}?as=business", login),
+        (f"/{code}/businesses/", "#partner", login),  # L6a: the founding-partner form, same page
     ]
 
 

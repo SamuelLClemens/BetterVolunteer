@@ -16,11 +16,7 @@ urlpatterns = [
         TemplateView.as_view(template_name="pages/nonprofits.html"),
         name="nonprofits",
     ),
-    path(
-        "businesses/",
-        TemplateView.as_view(template_name="pages/businesses.html"),
-        name="businesses",
-    ),
+    path("businesses/", views.businesses, name="businesses"),
     path(
         "privacy/",
         TemplateView.as_view(template_name="pages/privacy.html"),

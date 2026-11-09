@@ -1,0 +1,139 @@
+/* Business page (slice L6a): the offer card with its big number, the real counts, the sample screens (a row you swipe on phones, three across on wide screens, each labelled Sample) and the founding-partner form. Tokens and logical properties only. */
+.offer-card {
+  display: grid;
+  gap: var(--s-3);
+  max-inline-size: 40rem;
+  margin: var(--s-5) auto 0;
+  text-align: center;
+}
+
+.offer-figure {
+  margin: 0;
+  color: var(--accent-text);
+  font-size: var(--fs-figure);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.offer-line {
+  margin: 0;
+  font-size: var(--fs-2);
+  font-weight: 700;
+}
+
+.offer-terms {
+  display: grid;
+  gap: var(--s-3);
+  margin: var(--s-3) 0 0;
+  padding-inline-start: var(--s-5);
+  color: var(--text-muted);
+  text-align: start;
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-3) var(--s-6);
+  margin: var(--s-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.counts li {
+  display: grid;
+  gap: var(--s-1);
+  text-align: center;
+}
+
+.counts strong {
+  font-size: var(--fs-4);
+  line-height: 1;
+}
+
+.counts-note,
+.sample-note {
+  max-inline-size: 38rem;
+  margin: var(--s-4) auto 0;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.samples {
+  display: flex;
+  gap: var(--s-4);
+  margin-block-start: var(--s-5);
+  padding-block-end: var(--s-3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.samples:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.sample {
+  flex: 0 0 min(72%, 16rem);
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.sample-frame {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.sample img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+/* The word Sample sits above every screen in the page, and again inside the picture itself. */
+.sample-tag {
+  display: inline-block;
+  margin-block-end: var(--s-2);
+  padding: var(--s-1) var(--s-3);
+  background: var(--text);
+  border-radius: var(--radius-sm);
+  color: var(--surface);
+  font-size: var(--fs-00);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sample figcaption {
+  margin-block-start: var(--s-3);
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+}
+
+.sample figcaption strong {
+  display: block;
+  color: var(--text);
+}
+
+@media (min-width: 48rem) {
+  .samples {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    overflow: visible;
+  }
+}
+
+.partner > p {
+  max-inline-size: 36rem;
+  margin: var(--s-4) auto;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.partner .form,
+.partner .wl-keep {
+  max-inline-size: 36rem;
+  margin-inline: auto;
+}

@@ -32,10 +32,11 @@ def test_audience_pages_link_to_the_other_doors(client, page, other):
 
 
 @pytest.mark.django_db
-def test_primary_action_asks_for_an_invitation_while_sign_up_is_by_invitation(client):
+def test_primary_action_is_the_founding_partner_form_while_sign_up_is_by_invitation(client):
     html = client.get("/en/businesses/").content.decode()
-    assert 'href="/en/waitlist/?as=business"' in html and "Request an invitation" in html
-    assert "Register your business" not in html and "pilot" not in html.lower()
+    assert 'href="#partner"' in html and "Become a founding partner" in html
+    assert 'id="partner"' in html and 'action="/en/waitlist/partner/"' in html
+    assert ">Register your business</a>" not in html and "pilot" not in html.lower()
 
 
 @pytest.mark.django_db
@@ -43,6 +44,7 @@ def test_primary_action_asks_for_an_invitation_while_sign_up_is_by_invitation(cl
 def test_primary_action_registers_the_organization_once_sign_up_is_open(client):
     html = client.get("/en/businesses/").content.decode()
     assert 'href="/en/o/new/?kind=business"' in html and "Register your business" in html
+    assert 'id="partner"' not in html and "/waitlist/partner/" not in html
 
 
 @pytest.mark.django_db

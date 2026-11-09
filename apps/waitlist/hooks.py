@@ -29,6 +29,7 @@ def export(user):
         "language": entry.language,
         "city": entry.city,
         "organisation_name": entry.org_name,
+        "category": entry.category,
         "register_number": entry.org_number,
         "consent_wording_version": entry.consent_version,
         "consent_at": entry.consent_at.isoformat(),

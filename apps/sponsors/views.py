@@ -1,5 +1,6 @@
-"""Sponsors pages: the public plans page (its URL is listed with the other public pages) and the POST that records a business owner's choice."""
+"""Sponsors pages: the public plans page (the founding-partner offer until a price exists, then the four plans; its URL is listed with the other public pages) and the POST that records a business owner's choice."""
 
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.views import redirect_to_login
 from django.shortcuts import redirect, render
@@ -9,18 +10,23 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST, require_safe
 
 from apps.orgs import services as orgs
+from apps.pages import offer
 
 from . import catalog, services
 
 
 @require_safe
 def plans(request):
-    """The four plans for everyone; the choose buttons only for the owner of a business (`?org=<slug>` picks one of several)."""
+    """Until the founder sets a price the page shows the founding-partner offer (slice L6a); once a plan has one it shows the four plans for everyone, with the choose buttons only for the owner of a business (`?org=<slug>` picks one of several)."""
     seen = services.viewer(request.user, request.GET.get("org", ""))
+    tiers = catalog.prices_exist()
     context = {
-        "plans": catalog.all_plans(),
+        "tiers": tiers,
+        "plans": catalog.all_plans() if tiers else (),
         "viewer": seen,
         "launch_notice": catalog.launch_notice(),
+        "partner": settings.INVITE_ONLY and not request.user.is_authenticated,
+        **offer.terms(),
     }
     return render(request, "sponsors/plans.html", context)
 

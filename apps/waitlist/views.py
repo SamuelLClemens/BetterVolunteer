@@ -1,4 +1,4 @@
-"""Waiting-list pages: join (the same answer for a new and an existing address), the confirmation button, and remove. Every address a person types gets the same page back, so nothing says who is on the list."""
+"""Waiting-list pages: join and the founding-partner form (the same answer for a new and an existing address), the confirmation button, and remove. Every address a person types gets the same page back, so nothing says who is on the list."""
 
 from django.conf import settings
 from django.shortcuts import redirect, render
@@ -10,7 +10,7 @@ from django.views.decorators.http import require_http_methods, require_safe
 from apps.accounts.models import DOORS
 
 from . import config, services, throttle
-from .forms import JoinForm, RemoveForm
+from .forms import JoinForm, PartnerForm, RemoveForm, partner_initial
 
 HONEYPOT = "wl_extra"  # a field people never see; a script that fills every field fills it
 DOOR_CODES = {code for code, _label in DOORS}
@@ -34,6 +34,20 @@ def _initial(request):
     }
 
 
+def _send(request, form, extra=None):
+    """Put a posted form through the limits and the list. Returns (the redirect to the thanks page, 200) when it was sent, else (None, the status to show the form with: 200, or 429 when a limit tripped)."""
+    if not throttle.client_ok(request, "join"):
+        form.add_error(None, TOO_MANY)
+        return None, 429
+    if form.is_valid():
+        if not throttle.address_ok("join", form.cleaned_data["email"]):
+            form.add_error(None, TOO_MANY)
+            return None, 429
+        services.join({**form.cleaned_data, **(extra or {})})
+        return redirect("waitlist:thanks"), 200
+    return None, 200
+
+
 @require_http_methods(["GET", "POST"])
 @never_cache
 def join(request):
@@ -43,17 +57,9 @@ def join(request):
             throttle.trapped(request)
             return redirect("waitlist:thanks")  # a script gets the usual answer and nothing is kept
         form = JoinForm(request.POST)
-        status = 200
-        if not throttle.client_ok(request, "join"):
-            form.add_error(None, TOO_MANY)
-            status = 429
-        elif form.is_valid():
-            if not throttle.address_ok("join", form.cleaned_data["email"]):
-                form.add_error(None, TOO_MANY)
-                status = 429
-            else:
-                services.join(form.cleaned_data)
-                return redirect("waitlist:thanks")
+        done, status = _send(request, form)
+        if done:
+            return done
     else:
         form, status = JoinForm(initial=_initial(request)), 200
     context = {
@@ -63,6 +69,28 @@ def join(request):
         "purge_days": config.settings().purge_unconfirmed_days,
     }
     return render(request, "waitlist/join.html", context, status=status)
+
+
+@require_http_methods(["GET", "POST"])
+@never_cache
+def partner(request):
+    """The founding-partner form (slice L6a): the business page shows it and posts here, and a mistake comes back on this page. It is the waiting list with door business: the same limits, honeypot and one answer."""
+    if request.method == "POST":
+        if request.POST.get(HONEYPOT):
+            throttle.trapped(request)
+            return redirect("waitlist:thanks")
+        form = PartnerForm(request.POST)
+        done, status = _send(request, form, {"door": "business"})
+        if done:
+            return done
+    else:
+        form, status = PartnerForm(initial=partner_initial()), 200
+    context = {
+        "form": form,
+        "honeypot": HONEYPOT,
+        "purge_days": config.settings().purge_unconfirmed_days,
+    }
+    return _noindex(render(request, "waitlist/partner.html", context, status=status))
 
 
 @require_safe

@@ -9,8 +9,7 @@
 
 .donate,
 .place,
-.reward-note,
-.reward-filters ul {
+.reward-note {
   max-inline-size: 46rem;
   margin-inline: auto;
 }
@@ -225,37 +224,4 @@
   margin-block: var(--s-3) 0;
   color: var(--text-muted);
   text-align: center;
-}
-
-.reward-filters ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2);
-  justify-content: center;
-  margin-block: var(--s-4) 0;
-  padding: 0;
-  list-style: none;
-}
-
-.reward-filters a {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 44px;
-  padding-inline: var(--s-4);
-  background: var(--surface);
-  color: var(--text);
-  font-weight: 700;
-  text-decoration: none;
-  border: 2px solid var(--border);
-  border-radius: 999px;
-}
-
-.reward-filters a:hover {
-  border-color: var(--text-muted);
-}
-
-.reward-filters a[aria-current="page"] {
-  background: var(--text);
-  color: var(--bg);
-  border-color: var(--text);
 }

@@ -1,4 +1,4 @@
-"""The Rewards page: a visitor is sent to log in, Donate your benefits comes first, a new member sees every card locked, an unlocked card offers Claim and Donate, the filters are plain links, the page shows only its own member and uses a bounded number of queries."""
+"""The Rewards page: a visitor is sent to log in, Donate your benefits comes first, a new member sees every card locked, an unlocked card offers Claim and Donate, the locked ones after the next are folded behind one control, the page shows only its own member and uses a bounded number of queries."""
 
 import re
 
@@ -14,7 +14,7 @@ TOTAL = len(catalog.all_tiers())
 
 def cards(html):
     """The level cards as (state, level number) in page order."""
-    return re.findall(r'<li class="reward is-(\w+) level-(\d+) reveal"', html)
+    return re.findall(r'<li class="reward is-(\w+) level-(\d+)(?: reveal)?"', html)
 
 
 def test_a_visitor_is_sent_to_log_in_and_back(client):
@@ -67,7 +67,7 @@ def test_a_member_at_exactly_eight_hours_has_the_first_card_unlocked_with_two_bu
     assert first.count('name="choice"') == 2
     assert first.index("Donate benefit") < first.index("Claim benefit")  # donating comes first
     assert "Nothing chosen yet." in first
-    assert "Pool claims a month: 1" in first and "before other members" not in first
+    assert "Up to 1 claim a month" in first and "before other members" not in first
 
 
 def test_just_under_eight_hours_is_still_locked(member_with, client):
@@ -102,29 +102,56 @@ def test_the_top_member_has_everything_unlocked(member_with, client):
     assert "Locked:" not in html and "Next to unlock" not in html
     assert "You have unlocked every reward" in html
     assert (
-        "Pool claims a month: 5" in html
-        and "Pool offers open <bdi>72 h</bdi> before other members" in html
+        "Up to 5 claims a month" in html
+        and "See new offers <bdi>72 h</bdi> before other members" in html
     )
-    assert "Funded by several businesses together, large size band" in html
+    assert "A large reward, funded by several businesses together" in html
+    assert "reward-fold" not in html  # nothing is locked, so there is nothing to fold
     assert html.count('name="choice"') == 2 * TOTAL
 
 
-def test_the_filters_are_plain_links_with_a_query_string(member_with, client):
-    member_with(100)
+def test_the_locked_rewards_after_the_next_are_folded_behind_one_control(member_with, client):
+    member_with(100)  # five unlocked
     html = client.get(PAGE).content.decode()
-    for name in ("all", "unlocked", "locked"):
-        assert f'href="{PAGE}?show={name}#rewards"' in html
-    assert (
-        'aria-current="page">All (20)' in html and "Unlocked (5)" in html and "Locked (15)" in html
-    )
+    shown, folded = html.split('<details class="reward-fold">')
+    assert html.count('<details class="reward-fold">') == 1
+    assert "reward-filters" not in html and "?show=" not in html
+    assert [state for state, _level in cards(shown)] == ["unlocked"] * 5 + ["next"]
+    assert [state for state, _level in cards(folded)] == ["locked"] * (TOTAL - 6)
+    assert f"Show {TOTAL - 6} more locked rewards" in folded and "Hide the locked rewards" in folded
+    assert "You are here" in shown and "You are here" not in folded
+
+
+def test_a_new_member_sees_the_first_reward_open_and_the_rest_folded(member_with, client):
+    member_with(0)
+    shown, folded = client.get(PAGE).content.decode().split('<details class="reward-fold">')
+    assert [state for state, _level in cards(shown)] == ["next"]
+    assert f"Show {TOTAL - 1} more locked rewards" in folded
+
+
+def test_one_locked_reward_left_says_so_in_the_singular(member_with, client):
+    member_with(catalog.all_tiers()[17].level.minutes // 60)  # level 18 open, 19 next, 20 locked
+    html = client.get(PAGE).content.decode()
+    assert "Show 1 more locked reward<" in html and "1 more locked rewards" not in html
+
+
+def test_old_filter_links_still_work(member_with, client):
+    member_with(100)
     unlocked = client.get(PAGE, {"show": "unlocked"}).content.decode()
     assert [state for state, _level in cards(unlocked)] == ["unlocked"] * 5
-    assert 'aria-current="page">Unlocked (5)' in unlocked
+    assert "reward-fold" not in unlocked
     locked = client.get(PAGE, {"show": "locked"}).content.decode()
     assert [state for state, _level in cards(locked)] == ["next"] + ["locked"] * (TOTAL - 6)
     assert (
         client.get(PAGE, {"show": "nonsense"}).content.decode().count('class="reward is-') == TOTAL
     )
+
+
+def test_the_page_uses_no_internal_terms(member_with, client):
+    member_with(100)
+    html = client.get(PAGE).content.decode().lower()
+    for term in ("size band", "pool offers", "pool claims", "pool access"):
+        assert term not in html, term
 
 
 def test_an_empty_filter_names_the_next_step(member_with, client):
