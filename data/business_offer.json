@@ -1,0 +1,6 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "What the business page and the founding-partner offer may show (slice L6a, apps/pages/offer.py; legal item 41 in docs/PLAN.md). nonprofits_listed_from: the page says how many nonprofits are listed only once this many approved nonprofits exist. people_waiting_from: the page says how many people are on the waiting list only once this many volunteers have confirmed their address. Both counts are real (read from the database when the page is shown, never typed in here) and each stays hidden below its number, so a business never reads a small or invented figure. The 5% itself is base.discount in data/rewards.json; no price exists yet (every price in data/plans.json is null), so the page names none. Every number is the founder's to confirm.",
+  "nonprofits_listed_from": 10,
+  "people_waiting_from": 100
+}

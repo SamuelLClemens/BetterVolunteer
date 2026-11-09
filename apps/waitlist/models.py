@@ -19,6 +19,9 @@ class Entry(models.Model):
     language = models.CharField(max_length=10)
     city = models.CharField(max_length=80, blank=True)
     org_name = models.CharField(max_length=120, blank=True)
+    category = models.CharField(
+        max_length=30, blank=True
+    )  # a founding partner's category (slug of apps/rewards perks.json)
     org_number = models.CharField(max_length=40, blank=True)
     consent_version = models.CharField(max_length=10)
     consent_at = models.DateTimeField()

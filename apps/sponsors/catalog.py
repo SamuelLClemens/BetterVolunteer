@@ -162,6 +162,11 @@ def all_plans():
     return plans
 
 
+def prices_exist():
+    """True once the founder has put a price on any plan. Until then the plans page shows the founding-partner offer instead of the four plans (slice L6a); the file and every rule stay."""
+    return any(plan.price for plan in all_plans())
+
+
 def get(key):
     """The plan with this key, or None (a key that is not in the file, such as an old choice)."""
     return next((plan for plan in all_plans() if plan.key == key), None)

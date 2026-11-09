@@ -13,6 +13,12 @@ pytestmark = pytest.mark.django_db
 NAMES = ["Starter", "Basic", "Pro", "Ultimate"]
 
 
+@pytest.fixture(autouse=True)
+def tiers_shown(monkeypatch):
+    """These tests are about the four plans, which the page shows once a price exists (slice L6a; the founding-partner offer shown until then is in test_founding.py)."""
+    monkeypatch.setattr(catalog, "prices_exist", lambda: True)
+
+
 def page(client):
     return client.get(reverse("pages:plans"))
 

@@ -1,0 +1,13 @@
+{# The one offer a business reads: the 5% pledge as a big number and its terms in plain words. Shared by the business page and the plans page. Include with `percent`, `active_hours` and `active_days` (apps/pages/offer.py `terms`). #}
+{% load i18n %}
+<div class="card offer-card">
+  <p class="offer-figure">{{ percent }}</p>
+  <p class="offer-line">{% translate "off for every Active member, every time they pay" %}</p>
+  <ul class="offer-terms">
+    <li>{% blocktranslate trimmed with hours=active_hours days=active_days %}Active means {{ hours }} verified volunteer hours in the last {{ days }} days. You see a member's level and whether they are Active, never a name.{% endblocktranslate %}</li>
+    <li>{% translate "Your cashier scans the member's card with a phone, or types its code, and records the discount. Typing the purchase total is optional." %}</li>
+    <li>{% translate "You show on Perks near me, with your address on a map, once we approve your business." %}</li>
+    <li>{% translate "The discount is your own price reduction at the till. Better Volunteer takes no part in the sale and no share of it." %}</li>
+    <li>{% translate "No fee, no app and no contract. You may end the pledge at any time, and the discounts already recorded stay in your history." %}</li>
+  </ul>
+</div>

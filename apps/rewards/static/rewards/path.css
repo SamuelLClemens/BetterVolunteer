@@ -220,3 +220,50 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* The locked benefits after the next one sit behind one control (slice L6a): a native details, so it works without scripts. */
+.reward-fold {
+  max-inline-size: 46rem;
+  margin: var(--s-5) auto 0;
+}
+
+.reward-fold summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  padding-inline: var(--s-4);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+}
+
+.reward-fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.reward-fold summary:hover {
+  border-color: var(--text-muted);
+}
+
+.reward-fold summary:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.reward-fold .fold-open,
+.reward-fold[open] .fold-closed {
+  display: none;
+}
+
+.reward-fold[open] .fold-open {
+  display: inline;
+}
+
+.reward-fold[open] summary {
+  margin-block-end: var(--s-5);
+}

@@ -55,7 +55,6 @@ def test_the_offer_goes_when_sign_up_is_open_to_everyone(client):
     [
         ("/en/", "?as=member"),
         ("/en/nonprofits/", "?as=nonprofit"),
-        ("/en/businesses/", "?as=business"),
     ],
 )
 def test_the_public_pages_offer_the_list_as_a_request_for_an_invitation(client, path, door):
@@ -68,3 +67,10 @@ def test_the_invite_page_and_the_members_invite_note_offer_the_list(client, memb
     assert f'href="{LIST}' in client.get("/en/invite/abc123/").content.decode()
     client.force_login(member)
     assert f'href="{LIST}' in client.get("/en/people/").content.decode()
+
+
+@pytest.mark.django_db
+def test_the_business_page_offers_the_list_as_the_founding_partner_form(client):
+    html = client.get("/en/businesses/").content.decode()
+    assert 'action="/en/waitlist/partner/"' in html and 'href="#partner"' in html
+    assert f'href="{LIST}?as=business"' not in html  # L6a: the form replaces the plain request

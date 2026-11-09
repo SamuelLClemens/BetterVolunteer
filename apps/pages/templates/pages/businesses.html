@@ -1,43 +1,78 @@
-{# For businesses: what they get, how it works and one primary action; the landing page's business door leads here. #}
+{# For businesses: the one offer (the 5% pledge), how it looks (sample screens), how it works, the real counts that clear the founder's floors, and the founding-partner form. The landing page's business door leads here. #}
 {% extends "core/base.html" %}
-{% load i18n %}
+{% load i18n static %}
 {% block title %}{% translate "For businesses" %} · {{ block.super }}{% endblock %}
 {% block description %}{% translate "Reward volunteers in your community and be seen doing it." %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'pages/business.css' %}">{% if form %}<link rel="stylesheet" href="{% static 'waitlist/waitlist.css' %}">{% endif %}{% endblock %}
 {% block content %}
 <section class="page-head for-businesses" aria-labelledby="page-title">
   <p class="eyebrow">{% translate "For businesses" %}</p>
-  <h1 id="page-title">{% translate "Reward the people who make your community better" %}</h1>
-  <p class="lead">{% translate "Offer discounts and gifts to verified volunteers. They show a member card at your counter, and the community sees you as a sponsor." %}</p>
+  <h1 id="page-title">{% blocktranslate trimmed with percent=percent %}Give volunteers {{ percent }} off and be seen doing it{% endblocktranslate %}</h1>
+  <p class="lead">{% translate "Active members show a member card at your counter. You take the discount, and they find you on Perks near me." %}</p>
   <div class="actions">
-    {% translate "Register your business" as register_label %}{% include "pages/_ask.html" with kind="business" label=register_label %}
+    {% if form %}<a class="btn btn-primary" href="#partner">{% translate "Become a founding partner" %}</a>
+    {% else %}{% translate "Register your business" as register_label %}{% include "pages/_ask.html" with kind="business" label=register_label %}{% endif %}
     {% url 'accounts:login' as login_url %}{% if login_url %}<a class="btn btn-ghost" href="{{ login_url }}">{% translate "Log in" %}</a>{% endif %}
   </div>
 </section>
 
-<section class="section for-businesses" aria-labelledby="gets-title">
-  <h2 id="gets-title">{% translate "What your business gets" %}</h2>
-  <ul class="cards">
-    <li class="card"><h3>{% translate "Customers who care" %}</h3><p>{% translate "Volunteers near you discover the businesses that thank them." %}</p></li>
-    <li class="card"><h3>{% translate "Rewards on your terms" %}</h3><p>{% translate "Choose a discount by level or a gift at a milestone, with your own limits and dates." %}</p></li>
-    <li class="card"><h3>{% translate "Seen as a sponsor" %}</h3><p>{% translate "Your name appears on the rewards and volunteer days you support." %}</p></li>
+<section class="section for-businesses" aria-labelledby="offer-title">
+  <h2 id="offer-title">{% translate "The offer" %}</h2>
+  {% include "pages/_offer.html" %}
+</section>
+
+{% if counts.shown %}<section class="section for-businesses" aria-labelledby="today-title">
+  <h2 id="today-title">{% translate "Better Volunteer today" %}</h2>
+  <ul class="counts">
+    {% if counts.nonprofits %}<li><span>{% translate "Nonprofits listed" %}</span> <strong>{{ counts.nonprofits }}</strong></li>{% endif %}
+    {% if counts.people %}<li><span>{% translate "People on the waiting list" %}</span> <strong>{{ counts.people }}</strong></li>{% endif %}
   </ul>
+  <p class="counts-note">{% translate "Counted on the live site. A person on the list has asked to be invited; it is not a promise to visit any business." %}</p>
+</section>{% endif %}
+
+<section class="section for-businesses" aria-labelledby="look-title">
+  <h2 id="look-title">{% translate "How it looks" %}</h2>
+  <p class="sample-note">{% translate "Sample screens. The businesses, members and numbers in them are made up and none is real." %}</p>
+  <div class="samples" role="region" tabindex="0" aria-label="{% translate 'Sample screens' %}">
+    <figure class="sample">
+      <span class="sample-tag">{% translate "Sample" %}</span>
+      <div class="sample-frame"><img src="{% static 'pages/img/sample-perks.webp' %}" width="750" height="1624" loading="lazy" alt="{% translate 'Sample: the Perks near me list, with made-up businesses that give Active members a discount.' %}"></div>
+      <figcaption><strong>{% translate "Perks near me" %}</strong> {% translate "Members find you on a list and a map." %}</figcaption>
+    </figure>
+    <figure class="sample">
+      <span class="sample-tag">{% translate "Sample" %}</span>
+      <div class="sample-frame"><img src="{% static 'pages/img/sample-scan.webp' %}" width="750" height="1624" loading="lazy" alt="{% translate 'Sample: the Scan page, where a cashier checks a member card and records the discount.' %}"></div>
+      <figcaption><strong>{% translate "Scan" %}</strong> {% translate "Your cashier checks the card and records the discount. You see when and how much, never who." %}</figcaption>
+    </figure>
+    <figure class="sample">
+      <span class="sample-tag">{% translate "Sample" %}</span>
+      <div class="sample-frame"><img src="{% static 'pages/img/sample-card.webp' %}" width="750" height="1624" loading="lazy" alt="{% translate 'Sample: a member card with a level, Active status and a QR code.' %}"></div>
+      <figcaption><strong>{% translate "Member card" %}</strong> {% translate "What a member shows at your counter." %}</figcaption>
+    </figure>
+  </div>
 </section>
 
 <section class="section for-businesses" aria-labelledby="steps-title">
   <h2 id="steps-title">{% translate "How it works" %}</h2>
   <ol class="steps">
-    <li><h3>{% translate "Register" %}</h3><p>{% translate "Add your business and invite your staff." %}</p></li>
-    <li><h3>{% translate "Set your rewards" %}</h3><p>{% translate "Choose which levels unlock each reward." %}</p></li>
-    <li><h3>{% translate "Scan the card" %}</h3><p>{% translate "Scan a member card at the counter to redeem a reward." %}</p></li>
+    <li><h3>{% translate "Tell us about your business" %}</h3><p>{% translate "Founding partners are the first businesses we invite." %}</p></li>
+    <li><h3>{% translate "Take the pledge" %}</h3><p>{% translate "Register your business, add your address and agree to the offer." %}</p></li>
+    <li><h3>{% translate "Scan the card" %}</h3><p>{% translate "A member shows their card at the counter and your cashier records the discount." %}</p></li>
   </ol>
 </section>
 
-<section id="join" class="band" aria-labelledby="join-title">
+{% if form %}<section id="partner" class="section for-businesses partner" aria-labelledby="partner-title">
+  <h2 id="partner-title">{% translate "Become a founding partner" %}</h2>
+  <p>{% translate "Tell us about your business. We will invite you when there is room for you." %}</p>
+  {% include "waitlist/_partner_form.html" %}
+  {% include "waitlist/_keep.html" %}
+</section>
+{% else %}<section id="join" class="band" aria-labelledby="join-title">
   <h2 id="join-title">{% translate "Opening in Israel and the United States" %}</h2>
   <p>{% translate "Tell us about your business and we will email you when your place is ready." %}</p>
   <div class="actions">{% include "pages/_ask.html" with kind="business" label=register_label %}
     {% url 'accounts:login' as login_url %}{% if login_url %}<a class="btn btn-ghost" href="{{ login_url }}">{% translate "Log in" %}</a>{% endif %}</div>
-</section>
+</section>{% endif %}
 
 <nav class="section cross" aria-label="{% translate 'Other ways to take part' %}">
   {% include "pages/_volunteer_link.html" %}

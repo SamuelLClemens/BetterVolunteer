@@ -1,0 +1,8 @@
+{# The founding-partner form: a plain POST to the waiting list's partner page, no JavaScript. Used on the business page and on the partner page itself. Include with `form` and `honeypot`. #}
+{% load i18n %}
+<form class="form" method="post" action="{% url 'waitlist:partner' %}">
+  {% csrf_token %}
+  <div class="wl-trap" aria-hidden="true"><label for="wl-extra">{% translate "Leave this field empty" %}</label><input type="text" name="{{ honeypot }}" id="wl-extra" tabindex="-1" autocomplete="off" value=""></div>
+  {% include "accounts/_fields.html" %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Become a founding partner" %}</button></div>
+</form>

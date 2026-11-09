@@ -43,6 +43,16 @@ class Overview:
     base: Base  # the flat discount for them
     donating: bool  # the Donate my benefits switch
 
+    @property
+    def visible(self):
+        """The benefits shown in the open: the unlocked ones and the next to unlock (slice L6a)."""
+        return tuple(reward for reward in self.rewards if reward.state != "locked")
+
+    @property
+    def folded(self):
+        """The locked benefits after the next one: the page folds them behind one control."""
+        return tuple(reward for reward in self.rewards if reward.state == "locked")
+
 
 def rewards_for(minutes, picks=None, switch=False):
     """Every tier for a member with this many verified minutes, lowest level first. A choice is shown only on an unlocked tier."""

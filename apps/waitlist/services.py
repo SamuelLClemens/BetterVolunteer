@@ -40,6 +40,7 @@ def join(data):
                 "language": data["language"],
                 "city": data.get("city", ""),
                 "org_name": data.get("org_name", ""),
+                "category": data.get("category", ""),
                 "org_number": data.get("org_number", ""),
                 "consent_version": config.settings().consent_version,
                 "consent_at": now,
@@ -147,3 +148,8 @@ def send_pending(entries=None):
         sent += result == mail.SENT
         failed += result == mail.FAILED
     return sent, 0, failed
+
+
+def confirmed_count(door):
+    """How many addresses of one door confirmed their email: the real size of that part of the list, for pages that may show it above a floor."""
+    return Entry.objects.filter(confirmed_at__isnull=False, door=door).count()

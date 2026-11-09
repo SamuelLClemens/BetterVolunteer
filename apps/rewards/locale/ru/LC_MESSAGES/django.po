@@ -66,10 +66,6 @@ msgid "Rewards by level"
 msgstr ""
 
 #: apps/rewards/templates/rewards/mine.html
-msgid "Show rewards"
-msgstr ""
-
-#: apps/rewards/templates/rewards/mine.html
 msgid "Nothing unlocked yet"
 msgstr ""
 
@@ -93,28 +89,8 @@ msgstr ""
 msgid "Earn your first level: %(time)s more of verified volunteering unlocks level %(number)s, %(fruit)s."
 msgstr ""
 
-#: apps/rewards/templates/rewards/mine.html
-msgid "All (%(count)s)"
-msgstr ""
-
-#: apps/rewards/templates/rewards/mine.html
-msgid "Unlocked (%(count)s)"
-msgstr ""
-
-#: apps/rewards/templates/rewards/mine.html
-msgid "Locked (%(count)s)"
-msgstr ""
-
 #: apps/rewards/templates/rewards/_benefits.html
 msgid "%(percent)s off at participating businesses"
-msgstr ""
-
-#: apps/rewards/templates/rewards/_benefits.html
-msgid "Pool offers open %(time)s before other members"
-msgstr ""
-
-#: apps/rewards/templates/rewards/_benefits.html
-msgid "Pool claims a month: %(count)s"
 msgstr ""
 
 #: apps/rewards/templates/rewards/mine.html
@@ -629,18 +605,6 @@ msgstr ""
 msgid "Discount on a purchase"
 msgstr ""
 
-#: apps/rewards/templates/rewards/_benefits.html
-msgid "Funded by several businesses together, %(band)s size band"
-msgstr ""
-
-#: apps/rewards/templates/rewards/_benefits.html
-msgid "From one participating business, %(band)s size band"
-msgstr ""
-
-#: apps/rewards/templates/rewards/_benefits.html
-msgid "From a participating business, %(band)s size band"
-msgstr ""
-
 #: apps/rewards/templates/rewards/_choice.html
 msgid "What would you like to do with this benefit?"
 msgstr ""
@@ -774,10 +738,6 @@ msgid "Are you a business? Offer a benefit"
 msgstr ""
 
 #: apps/rewards/templates/rewards/mine.html
-msgid "Every level opens one benefit from participating businesses. Donate yours to the Community Pool, or claim it."
-msgstr ""
-
-#: apps/rewards/templates/rewards/mine.html
 msgid "Rewards that grow with you"
 msgstr ""
 
@@ -787,10 +747,6 @@ msgstr ""
 
 #: apps/rewards/templates/rewards/mine.html
 msgid "Your level and your base discount"
-msgstr ""
-
-#: apps/rewards/templates/rewards/mine.html
-msgid "Higher levels also get earlier access to the pool and more claims a month."
 msgstr ""
 
 #: apps/rewards/templates/rewards/mine.html
@@ -831,4 +787,40 @@ msgstr ""
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "When a business takes the pledge it appears here, with its address on a map."
+msgstr ""
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "A %(band)s reward, funded by several businesses together"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "A %(band)s reward from one participating business"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "A %(band)s reward from a participating business"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "See new offers %(time)s before other members"
+msgstr ""
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Up to %(counter)s claim a month{% plural %}Up to %(counter)s claims a month"
+msgstr ""
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Every level opens one benefit from participating businesses. Claim it, or pass it on."
+msgstr ""
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Higher levels also see new offers earlier and can claim more each month."
+msgstr ""
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Hide the locked rewards"
+msgstr ""
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Show %(counter)s more locked reward{% plural %}Show %(counter)s more locked rewards"
 msgstr ""

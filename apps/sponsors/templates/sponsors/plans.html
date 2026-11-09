@@ -1,10 +1,11 @@
-{# The sponsorship plans page: a short note for the viewer (visitor, no business, owner or team member), a line while no business has joined yet, then the four plans as columns on wide screens and stacked cards on phones. No payment is taken here. #}
+{# The plans page. Until the founder sets a price it shows the founding-partner offer (the pledge, one action for who is looking); once a plan has a price it shows a short note for the viewer, a line while no business has joined yet, then the four plans as columns on wide screens and stacked cards on phones. No payment is taken here. #}
 {% extends "core/base.html" %}
 {% load i18n static %}
-{% block title %}{% translate "Sponsorship plans" %} · {{ block.super }}{% endblock %}
-{% block description %}{% translate "Four ways for a business to sponsor Better Volunteer, from Starter to Ultimate: member discounts, gift cards and visibility." %}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'sponsors/plans.css' %}">{% endblock %}
+{% block title %}{% if tiers %}{% translate "Sponsorship plans" %}{% else %}{% translate "Founding partners" %}{% endif %} · {{ block.super }}{% endblock %}
+{% block description %}{% if tiers %}{% translate "Four ways for a business to sponsor Better Volunteer, from Starter to Ultimate: member discounts, gift cards and visibility." %}{% else %}{% translate "Be one of the first businesses on Better Volunteer: give Active members a discount and be listed on Perks near me." %}{% endif %}{% endblock %}
+{% block styles %}{% if tiers %}<link rel="stylesheet" href="{% static 'sponsors/plans.css' %}">{% else %}<link rel="stylesheet" href="{% static 'pages/business.css' %}">{% endif %}{% endblock %}
 {% block content %}
+{% if tiers %}
 <section class="page-head for-businesses" aria-labelledby="page-title">
   <p class="eyebrow">{% translate "Sponsorship plans" %}</p>
   <h1 id="page-title">{% translate "Sponsor the people who make your community better" %}</h1>
@@ -21,4 +22,25 @@
   </ul>
   <p class="plans-foot">{% translate "These plans are a draft and may change before the first sponsors join." %}</p>
 </section>
+{% else %}
+<section class="page-head for-businesses" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Founding partners" %}</p>
+  <h1 id="page-title">{% translate "Be one of the first businesses on Better Volunteer" %}</h1>
+  <p class="lead">{% translate "There is one offer today. Plans with prices are not set yet." %}</p>
+  <div class="actions">
+    {% if viewer.kind == "visitor" and partner %}<a class="btn btn-primary" href="{% url 'pages:businesses' %}#partner">{% translate "Become a founding partner" %}</a>
+    {% elif viewer.kind == "visitor" %}<a class="btn btn-primary" href="{% url 'accounts:join' %}?as=business">{% translate "Join as a business" %}</a>
+    {% elif viewer.kind == "no_business" %}<a class="btn btn-primary" href="{% url 'orgs:new' %}?kind=business">{% translate "Register a business" %}</a>
+    {% else %}<a class="btn btn-primary" href="{% url 'rewards:offers' org=viewer.org.slug %}">{% translate "Open your pledge" %}</a>{% endif %}
+    {% if viewer.kind == "visitor" %}<a class="btn btn-outline" href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">{% translate "Log in" %}</a>{% endif %}
+  </div>
+</section>
+
+<section class="section for-businesses" aria-labelledby="offer-title">
+  <h2 id="offer-title">{% translate "The offer" %}</h2>
+  {% if launch_notice %}<p class="counts-note">{% translate "No business has joined yet, so nothing can be redeemed today." %}</p>{% endif %}
+  {% include "pages/_offer.html" %}
+  <p class="counts-note"><a href="{% url 'pages:businesses' %}">{% translate "See how it looks and how it works" %}</a></p>
+</section>
+{% endif %}
 {% endblock %}

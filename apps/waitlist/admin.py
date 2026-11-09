@@ -37,8 +37,18 @@ class StatusFilter(admin.SimpleListFilter):
 
 @admin.register(Entry)
 class EntryAdmin(admin.ModelAdmin):
-    list_display = ["email", "door", "country", "language", "city", "state", "created_at"]
-    list_filter = ["door", "country", "language", "city", StatusFilter]
+    list_display = [
+        "email",
+        "door",
+        "org_name",
+        "category",
+        "country",
+        "language",
+        "city",
+        "state",
+        "created_at",
+    ]
+    list_filter = ["door", "category", "country", "language", "city", StatusFilter]
     search_fields = ["email", "city", "org_name", "org_number"]
     date_hierarchy = "created_at"
     actions = ["invite_selected", "send_confirmations"]

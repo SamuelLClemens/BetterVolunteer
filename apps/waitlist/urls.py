@@ -7,6 +7,7 @@ from . import views
 app_name = "waitlist"
 urlpatterns = [
     path("waitlist/", views.join, name="join"),
+    path("waitlist/partner/", views.partner, name="partner"),
     path("waitlist/thanks/", views.thanks, name="thanks"),
     path("waitlist/confirm/<str:token>/", views.confirm, name="confirm"),
     path("waitlist/remove/", views.remove, name="remove"),

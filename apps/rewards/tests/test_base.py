@@ -50,13 +50,11 @@ def test_each_tier_lists_its_benefit_and_pool_access_in_words(member_with, clien
     member_with(220)  # level 8
     html = client.get(PAGE).content.decode()
     card = html.split('id="level-4"')[1].split('<li class="reward')[0]
-    assert "Pool offers open <bdi>6 h</bdi> before other members" in card
-    assert (
-        "A meal or a service" in card and "From a participating business, small size band" in card
-    )
-    assert "Pool claims a month: 2" in card
+    assert "See new offers <bdi>6 h</bdi> before other members" in card
+    assert "A meal or a service" in card and "A small reward from a participating business" in card
+    assert "Up to 2 claims a month" in card
     gift = html.split('id="level-8"')[1].split('<li class="reward')[0]
-    assert "Gift card" in gift and "From one participating business, small size band" in gift
+    assert "Gift card" in gift and "A small reward from one participating business" in gift
     assert "$" not in gift and "per hour" not in gift  # a kind and a band, never an amount
 
 
