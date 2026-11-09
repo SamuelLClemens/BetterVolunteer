@@ -43,6 +43,7 @@ bettervolunteer.org (main address; bettervolunteer.com redirects to it): volunte
 - Nonprofit or business page text → `apps/pages/templates/pages/nonprofits.html` or `businesses.html`.
 - Search and share → every page writes its own `{% block title %}` and `{% block description %}` (the preview tags reuse them); canonical link, hreflang, robots.txt, sitemap and the run.app redirect → `apps/core/seo.py`, `sitemap.py`, `middleware.py`; live languages → `apps/core/languages.py` (L5a: `data/languages.json`); the 1200 by 630 preview card → `scripts/make_og_card.py`.
 - Sign-in, invitations, export and delete → `apps/accounts` (see its README); pilot invite list in the admin, `BV_INVITE_ONLY=0` opens sign-up.
+- Visit counter (GoatCounter; fixed public pages, signed-out visitors, one host) → `apps/core/analytics.py` (`COUNTED`) and `data/analytics.json` (DRAFT; `enabled`, `hosts`); notes in `apps/core/NOTES.md`.
 - Security headers → `config/settings/base.py` (CSP, Permissions-Policy) and `apps/core/middleware.py`.
 - Add a language → `LANGUAGES` in `config/settings/base.py` and `LANGS` in `scripts/i18n.py` and `scripts/check_i18n.py`; then `i18n.py extract`, translate, `compile`.
 - Translation sweep → `i18n.py todo --lang he`, write translations into a fill file, `i18n.py fill <file>`, then `compile`.

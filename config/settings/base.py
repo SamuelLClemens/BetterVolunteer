@@ -56,6 +56,7 @@ MIDDLEWARE = [
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.middleware.csp.ContentSecurityPolicyMiddleware",
     "apps.core.middleware.PermissionsPolicyMiddleware",
+    "apps.core.analytics.CounterMiddleware",  # the visit counter: fixed public pages only, one more address in their policy
     "apps.media.middleware.BodyLimitMiddleware",  # E1b: no body over 11 MB is read
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",

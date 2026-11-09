@@ -35,3 +35,12 @@ def test_the_ten_minutes_it_names_are_the_ones_the_page_uses(client):
 def test_the_footer_links_to_it(client):
     html = client.get(reverse("pages:home")).content.decode()
     assert f'href="{reverse("pages:privacy")}"' in html
+
+
+def test_it_says_visits_are_counted_with_a_service_that_names_what_it_keeps(client):
+    html = client.get(reverse("pages:privacy")).content.decode()
+    assert "how we count visits" in html
+    assert (
+        "If you are not signed in, we count visits to our public pages with GoatCounter, "
+        "a service that says it stores no IP address and sets no cookie." in html
+    )
