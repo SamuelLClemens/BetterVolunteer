@@ -1,7 +1,5 @@
 """Unclaimed pages: search the loaded registers by name or number, say whether a register number is unclaimed, waiting for review or claimed, and prefill the claim form. `find_all` is the one search of the Log hours page (H1)."""
 
-from itertools import chain, zip_longest
-
 from django.db import OperationalError, connection, transaction
 from django.db.models import Q
 
@@ -12,7 +10,7 @@ from . import services as registry
 MIN_CHARS = 3  # shorter text would match half the register
 MAX_WORDS = 4
 PAGE = 20  # results shown; one more is read to know whether there are more
-EACH = 10  # entries shown from each register when both are searched at once (so the Hebrew names are not pushed out by the English ones)
+EACH = 10  # register entries shown with the nonprofits that have joined
 JOINED = 10  # nonprofits that have joined, shown above the register entries
 BUDGET_MS = 3000  # PostgreSQL only: a name that forces a long scan fails fast instead of holding a connection
 NAME_MAX, CITY_MAX = 120, 80  # the Organization field sizes, as in views.new
@@ -87,17 +85,16 @@ def search(country, text):
     return [] if found is None else _run([found], PAGE + 1)[0]
 
 
-def joined(text):
-    """The approved nonprofits a text finds: by their own name, by the names the register gave them (either language) or by their register number."""
+def joined(text, country):
+    """The approved nonprofits of one country (and of none of ours) that a text finds: by their own name, by the names the register gave them (either language) or by their register number."""
     text = _words(text)
-    found = Organization.objects.filter(kind="nonprofit", status="approved")
-    numbers = Q()
-    for adapter in countries():
-        number = adapter.normalise(text)
-        if adapter.is_valid(number):
-            numbers |= Q(registry_claim__country=adapter.country, registry_claim__identifier=number)
-    if numbers:
-        return found.filter(numbers)
+    found = Organization.objects.filter(
+        kind="nonprofit", status="approved", country__in=(country, "other")
+    )
+    adapter = registry.adapter(country)
+    number = adapter.normalise(text) if adapter else ""
+    if adapter and adapter.is_valid(number):
+        return found.filter(registry_claim__country=country, registry_claim__identifier=number)
     own, official = "name", "registry_claim__official_name"
     words = text.split()[:MAX_WORDS]
     if any(fold.needs_fold(word) for word in words):
@@ -124,28 +121,25 @@ def joined(text):
     return found
 
 
-def find_all(text):
-    """One search for the Log hours page: (joined, entries, more, slow).
+def find_all(text, country):
+    """One search for the Log hours page, in one country only (the visitor's market, M1): (joined, entries, more, slow).
 
-    `joined` are approved nonprofits; `entries` are active register entries nobody has claimed, taken from every
-    loaded register in turn so that neither language crowds the other out; an entry an approved nonprofit
-    has claimed shows as that nonprofit instead. `more` says some results were left out, `slow` that a register's
-    search used up its time budget (what was found is still returned).
+    `joined` are approved nonprofits of that country; `entries` are its active register entries nobody has
+    claimed; an entry an approved nonprofit has claimed shows as that nonprofit instead. The other country's
+    register and nonprofits are never searched. `more` says some results were left out, `slow` that the
+    register's search used up its time budget (what was found is still returned).
     """
     text = _words(text)
     if len(text) < MIN_CHARS:
         return [], [], False, False
-    per_country, slow, more = [], False, False
-    for adapter in countries():
-        found = _entries(adapter.country, text)
-        try:
-            rows = _run([found], EACH + 1)[0] if found is not None else []
-        except Slow:
-            slow = True
-            continue
-        more = more or len(rows) > EACH
-        per_country.append(rows[:EACH])
-    entries = [row for row in chain.from_iterable(zip_longest(*per_country)) if row is not None]
+    slow, more, entries = False, False, []
+    found = _entries(country, text)
+    try:
+        rows = _run([found], EACH + 1)[0] if found is not None else []
+        more = len(rows) > EACH
+        entries = rows[:EACH]
+    except Slow:
+        slow = True
     claimed = {
         (claim.country, claim.identifier): claim.org
         for claim in RegistryClaim.objects.filter(
@@ -155,7 +149,7 @@ def find_all(text):
         ).select_related("org")
     }
     try:
-        orgs = _run([joined(text).order_by("name")], JOINED + 1)[0]
+        orgs = _run([joined(text, country).order_by("name")], JOINED + 1)[0]
     except Slow:
         orgs, slow = [], True
     more = more or len(orgs) > JOINED

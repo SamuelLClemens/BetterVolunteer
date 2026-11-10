@@ -54,6 +54,6 @@
   {% endif %}
 
   <p class="help">{% blocktranslate with sources=sources %}Listed from the official registers: {{ sources }}. Better Volunteer has not checked these entries.{% endblocktranslate %}</p>
-  <p class="help"><a href="{{ find_url }}">{% translate "Rather search by name or register number?" %}</a>{% for other in switch %} · <a href="{{ other.url }}">{{ other.name }}</a>{% endfor %}</p>
+  {% if find_url %}<p class="help"><a href="{{ find_url }}">{% translate "Rather search by name or register number?" %}</a></p>{% endif %}
 </section>
 {% endblock %}

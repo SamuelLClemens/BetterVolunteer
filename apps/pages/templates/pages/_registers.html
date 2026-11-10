@@ -1,11 +1,11 @@
-{# The real count of organizations listed from the official registers (L7), by country with the visitor's market first, and the way to browse and find them. Needs `registers` (apps.orgs.registry.browse.summary); nothing shows while no register is loaded. `hide_find` leaves out the Find button (the nonprofit page has its own search). #}
+{# The real count of organizations listed from the official registers (L7), for the visitor's market only (never the other country), and the way to browse and find them. Needs `registers` (apps.orgs.registry.browse.summary); nothing shows while no register is loaded. `hide_find` leaves out the Find button (the nonprofit page has its own search). #}
 {% load i18n humanize %}
 {% if registers %}
 <section class="section register-total" aria-labelledby="register-total-title">
   <h2 id="register-total-title">{% translate "Listed from the official registers" %}</h2>
   <p class="register-count">{{ registers.total|intcomma }}</p>
   <p class="register-by">{% for place in registers.countries %}{{ place.label }} {{ place.count|intcomma }}{% if not forloop.last %} · {% endif %}{% endfor %}</p>
-  <p>{% translate "Every organization in the official registers of the United States and Israel already has a page here. Better Volunteer has not checked these entries. Find yours, or browse by state or city." %}</p>
+  <p>{% blocktranslate with country=registers.countries.0.label %}Every organization in the official register ({{ country }}) already has a page here. Better Volunteer has not checked these entries. Find yours, or browse by state or city.{% endblocktranslate %}</p>
   <p class="actions">{% url 'orgs:browse_start' as browse_url %}{% if browse_url %}<a class="btn btn-outline" href="{{ browse_url }}">{% translate "Browse the list" %}</a>{% endif %}
     {% url 'orgs:find' as find_url %}{% if find_url and not hide_find %}<a class="btn btn-ghost" href="{{ find_url }}">{% translate "Find your nonprofit" %}</a>{% endif %}</p>
 </section>

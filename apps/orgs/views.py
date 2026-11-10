@@ -48,7 +48,7 @@ def new(request):
         **({"country": opens_on} if opens_on in COUNTRY_CODES else {}),
         **(listing.prefill(country, request.GET.get("number")) if kind != "business" else {}),
     }
-    form = RegisterForm(request.POST or None, initial=initial)
+    form = RegisterForm(request.POST or None, initial=initial, market=markets.of(request))
     result = None
     if request.method == "POST" and "change" not in request.POST and form.is_valid():
         data = form.cleaned_data

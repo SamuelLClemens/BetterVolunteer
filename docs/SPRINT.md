@@ -45,7 +45,7 @@ START (once per session)
    AskUserQuestion and keep working on whatever does not depend on the answer.
 
 QUEUE (in order; the section of docs/VISION.md each slice reads is in brackets)
-Phase 0, launch readiness (the owner's request of 2026-11-04; `docs/LAUNCH.md`, rows L1 to L9 in `docs/PLAN.md`; this phase comes before every phase below, and its slices also read `docs/LAUNCH.md`): L2 security hardening (session `bv-security`) · L1 waiting list · L3 honest front door · L4 search and share · L5a markets and language gating · L6a business page and offer · L5b wave 1 Hebrew · L7 register coverage and directories · L8a nonprofit door · L8b nonprofit tools · L6b public pages (each page waits for its data and its legal sign-off) · L9 release from the waiting list · L5b waves 2 to 4. Stacked branches, never parallel (`docs/LAUNCH.md`, How the slices run). E1b and AV1 follow L6a.
+Phase 0, launch readiness (the owner's request of 2026-11-04; `docs/LAUNCH.md`, rows L1 to L9 in `docs/PLAN.md`; this phase comes before every phase below, and its slices also read `docs/LAUNCH.md`): L2 security hardening (session `bv-security`) · L1 waiting list · L3 honest front door · L4 search and share · L5a markets and language gating · L6a business page and offer · L5b wave 1 Hebrew · L7 register coverage and directories · L8a nonprofit door · M1 strict country separation · R1a link-out page and national days · R1b organisation feeds (behind `BV_EXTERNAL_DAYS`) · R1c partner importer (only after the Idealist inquiry returns a free tier) · L8b nonprofit tools · L6b public pages (each page waits for its data and its legal sign-off) · L9 release from the waiting list · L5b waves 2 to 4. Stacked branches, never parallel (`docs/LAUNCH.md`, How the slices run). E1b and AV1 follow L6a.
 Phase 1, pilot-ready value: B2 design system v2 [9] · C10 contributions profile and thermometer
 [7] · C8 reviews, coordinator ratings and endorsements [5] · G1 claimable nonprofit pages [13] ·
 G2 Active membership and the base 5% [3, 13] · G3 business pledge, Perks near me and Scan [3, 13] ·
@@ -65,7 +65,7 @@ service record · G11 reference-ready record [8] · E3 trust and safety · E2 po
 D5 business teams · G8 B2B sponsorship and marketplace [3] · D6 Wallet pass · E6 impact
 dashboards and Year in volunteering · F1 PWA. Phase 4: T1 translation sweep.
 Skip, and list in the final report as waiting on the owner: B1 (also legal item 20), B3 (its Stay in touch part is L1; the hero, story and team wait on the owner), B5, E5,
-T2, F2, F3, R1 (partner terms and cost); H5 is built by the go-live session.
+T2, F2, F3, R1c (partner terms and cost); H5 is built by the go-live session.
 Slice rows: docs/PLAN.md for A to F, T and the rows of 2026-10-30; docs/VISION.md section 13 for G.
 
 PER SLICE

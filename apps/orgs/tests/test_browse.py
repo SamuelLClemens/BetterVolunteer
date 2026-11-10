@@ -188,15 +188,25 @@ def test_the_start_page_opens_on_the_visitors_market(client, browse_registry):
     assert client.get(url("browse_start")).headers["Location"] == browse("IL")
 
 
-def test_the_start_page_falls_back_to_a_loaded_country(client, db):
+def test_the_start_page_never_falls_back_to_the_other_country(client, db):
     RegistryEntry.objects.bulk_create([us(1, "Example Group", "Austin, TX")])
     client.cookies["bv_market"] = "IL"  # Israel's register is not loaded
-    assert client.get(url("browse_start")).headers["Location"] == browse("US")
+    assert client.get(url("browse_start")).status_code == 404  # M1: not the United States' list
 
 
-def test_a_page_names_the_other_country_and_the_search(client, browse_registry):
-    html = client.get(browse()).content.decode()
-    assert browse("IL") in html and "Rather search by name" in html
+def test_a_page_links_the_search_and_never_the_other_country(client, browse_registry):
+    for market, other in (("US", "IL"), ("IL", "US")):
+        client.cookies["bv_market"] = market
+        html = client.get(browse(market)).content.decode()
+        assert "Rather search by name" in html and browse(other) not in html
+
+
+def test_a_shared_address_of_the_other_country_still_opens_without_crossing_links(
+    client, browse_registry
+):
+    client.cookies["bv_market"] = "US"
+    response = client.get(browse("IL"))
+    assert response.status_code == 200 and browse("US") not in response.content.decode()
 
 
 def test_unknown_places_are_a_404(client, browse_registry):

@@ -29,6 +29,6 @@
     {% if match.city %}<div><dt>{% translate "Location" %}</dt><dd>{{ match.city }}</dd></div>{% endif %}
     <div><dt>{% translate "Registry" %}</dt><dd>{% blocktranslate with kind=match.kind name=match.identifier_name last=masked %}{{ kind }} ({{ name }} ending {{ last }}){% endblocktranslate %}<span class="registry-source">{% blocktranslate with source=match.source %}Source: {{ source }}{% endblocktranslate %}</span></dd></div>
   </dl>
-  <p><a href="{% url 'orgs:find' %}?country={{ adapter.country }}">{% translate "Search for another nonprofit" %}</a></p>
+  <p><a href="{% url 'orgs:find' %}">{% translate "Search for another nonprofit" %}</a></p>
 </section>
 {% endblock %}

@@ -1,4 +1,4 @@
-"""H1 tests, the one search on the Log hours page: joined nonprofits and both registers, in English and Hebrew, who may use it, and the note's tick."""
+"""H1 tests, the one search on the Log hours page: joined nonprofits and the visitor's register (one country at a time, M1), in English and Hebrew, who may use it, and the note's tick."""
 
 import pytest
 from django.urls import reverse
@@ -15,13 +15,14 @@ pytestmark = pytest.mark.usefixtures("us_registry", "il_registry")
 IL_AMUTA = "589990019"  # 'עמותת דוגמה (ע"ר)' / "Example Association (R.A.)"
 
 
-def look(client, text):
+def look(client, text, market="US"):
+    client.cookies["bv_market"] = market  # the visitor's choice with the country switch
     return client.get(reverse("hours:new"), {"q": text})
 
 
-def found(client, text):
-    """(names of the joined nonprofits, register numbers of the unclaimed entries) one search returns."""
-    context = look(client, text).context
+def found(client, text, market="US"):
+    """(names of the joined nonprofits, register numbers of the unclaimed entries) one search returns in one market."""
+    context = look(client, text, market).context
     return [org.name for org in context["joined"]], [e.identifier for e in context["entries"]]
 
 
@@ -45,51 +46,63 @@ def test_one_search_finds_a_joined_nonprofit_and_an_unclaimed_entry(signed_in, o
     claim_for(org)  # City Shelter joined with the register's "Example Food Bank Inc"
     joined, entries = found(signed_in, "example")
     assert joined == ["City Shelter"]  # by the register's name for it
-    assert sorted(entries) == ["589990019", "990000002"]  # Youth League (US), Association (IL)
+    assert entries == [
+        "990000002"
+    ]  # Youth League (US); the Israeli Association is the other country's
     assert FOOD_BANK not in entries  # claimed: it shows once, as the nonprofit
     assert found(signed_in, "shelter") == (["City Shelter"], [])  # by its own name
 
 
 def test_the_hebrew_name_finds_the_israeli_entry_and_the_english_one_too(signed_in):
-    assert found(signed_in, "עמותת דוגמה") == ([], [IL_AMUTA])  # the name column
-    assert found(signed_in, "Association") == ([], [IL_AMUTA])  # the other-language column
-    assert found(signed_in, "דוגמה Example") == ([], [IL_AMUTA])  # a word in each, one entry
+    assert found(signed_in, "עמותת דוגמה", "IL") == ([], [IL_AMUTA])  # the name column
+    assert found(signed_in, "Association", "IL") == ([], [IL_AMUTA])  # the other-language column
+    assert found(signed_in, "דוגמה Example", "IL") == ([], [IL_AMUTA])  # a word in each, one entry
 
 
 def test_a_joined_nonprofit_is_found_by_its_hebrew_register_name(signed_in, org):
+    org.country = "IL"
+    org.save()
     RegistryClaim.objects.create(
         org=org, country="IL", identifier=IL_AMUTA, state="matched",
         official_name='עמותת דוגמה (ע"ר)', official_name_alt="Example Association (R.A.)",
     )  # fmt: skip
-    assert found(signed_in, "דוגמה") == (["City Shelter"], [])  # the entry is now the nonprofit
-    assert found(signed_in, "Example Association") == (["City Shelter"], [])
+    assert found(signed_in, "דוגמה", "IL") == (
+        ["City Shelter"],
+        [],
+    )  # the entry is now the nonprofit
+    assert found(signed_in, "Example Association", "IL") == (["City Shelter"], [])
 
 
 def test_the_number_finds_either_kind_with_or_without_dashes(signed_in, org):
     claim_for(org)
     assert found(signed_in, "99-0000001") == (["City Shelter"], [])
     assert found(signed_in, "990000002") == ([], ["990000002"])
-    assert found(signed_in, "58-999001-9") == ([], [IL_AMUTA])
+    assert found(signed_in, "58-999001-9") == (
+        [],
+        [],
+    )  # an Israeli number in the United States market
+    assert found(signed_in, "58-999001-9", "IL") == ([], [IL_AMUTA])
+    assert found(signed_in, "990000002", "IL") == ([], [])  # and an EIN in Israel's
 
 
 @pytest.mark.parametrize("typed", ["שלום", "שלומ", "ילדים", "ילדימ", "לדים שלו"])
 def test_hebrew_final_letters_are_the_same_letters_in_the_search(signed_in, typed):
     hebrew_entry("589990035", "עמותת שלום ילדים")
-    assert found(signed_in, typed) == ([], ["589990035"])
+    assert found(signed_in, typed, "IL") == ([], ["589990035"])
 
 
 def test_a_register_name_written_with_ordinary_letters_is_found_by_the_final_form(signed_in):
     hebrew_entry("589990043", "עמותת שלומי ילדימ")  # a stored name that never used the final form
-    assert found(signed_in, "ילדים") == ([], ["589990043"])
+    assert found(signed_in, "ילדים", "IL") == ([], ["589990043"])
 
 
 @pytest.mark.parametrize("typed", ['ע"ר', "ע~ר", "ע״ר", "(ע~ר)"])
 def test_the_registers_tilde_and_the_quote_marks_are_one_thing(signed_in, typed):
     hebrew_entry("589990051", "עמותת הגן ע~ר")  # a name as an older load left it
-    assert found(signed_in, typed) == ([], [IL_AMUTA, "589990051"])  # both read ע"ר the same
+    assert found(signed_in, typed, "IL") == ([], [IL_AMUTA, "589990051"])  # both read ע"ר the same
 
 
-def test_neither_register_crowds_the_other_out(signed_in):
+def test_the_markets_register_is_capped_and_the_other_one_is_never_mixed_in(signed_in):
     RegistryEntry.objects.bulk_create(
         RegistryEntry(
             country="US", identifier=f"97000{n:04d}", name=f"Alpha Aid {n:02d}", city="Austin, TX",
@@ -97,12 +110,11 @@ def test_neither_register_crowds_the_other_out(signed_in):
         )
         for n in range(25)
     )  # fmt: skip
-    hebrew_entry(
-        "589990060", "עמותת אלפא", "Alpha Association"
-    )  # Hebrew names sort after Latin ones
+    hebrew_entry("589990060", "עמותת אלפא", "Alpha Association")
     context = look(signed_in, "alpha").context
-    countries = [entry.country for entry in context["entries"]]
-    assert "IL" in countries and countries.count("US") == listing.EACH and context["more"]
+    assert [e.country for e in context["entries"]] == ["US"] * listing.EACH and context["more"]
+    context = look(signed_in, "alpha", "IL").context
+    assert [e.identifier for e in context["entries"]] == ["589990060"] and not context["more"]
 
 
 def test_only_active_entries_and_short_text_are_searched(signed_in):
@@ -113,18 +125,23 @@ def test_only_active_entries_and_short_text_are_searched(signed_in):
     assert "Nothing found" in page
 
 
-def test_a_search_that_runs_out_of_time_says_so_and_keeps_what_it_found(signed_in, monkeypatch):
+def test_a_search_that_runs_out_of_time_says_so_and_keeps_what_it_found(
+    signed_in, monkeypatch, org
+):
+    claim_for(org)
     real = listing._run
 
-    def slow_for_us(querysets, limit):
-        if querysets[0].query.where and "US" in str(querysets[0].query):
+    def slow_register(querysets, limit):
+        if querysets[0].model is RegistryEntry:
             raise listing.Slow
         return real(querysets, limit)
 
-    monkeypatch.setattr(listing, "_run", slow_for_us)
+    monkeypatch.setattr(listing, "_run", slow_register)
     response = look(signed_in, "example")
     assert "took too long" in response.content.decode()
-    assert [e.identifier for e in response.context["entries"]] == [IL_AMUTA]
+    assert response.context["entries"] == [] and [o.name for o in response.context["joined"]] == [
+        "City Shelter"
+    ]
 
 
 # --- What the page links to ---------------------------------------------------------------------------
@@ -136,7 +153,10 @@ def test_each_result_opens_its_own_way_in(signed_in, org):
     assert f'href="{reverse("hours:new")}?org={org.slug}"' in page and "On Better Volunteer" in page
     note_page = reverse("hours:self_report", kwargs={"country": "US", "number": "990000002"})
     assert f'href="{note_page}"' in page and "Not on Better Volunteer yet" in page
-    assert "United States" in page and "Israel" in page
+    context = look(signed_in, "example").context
+    assert {e.country for e in context["entries"]} == {
+        "US"
+    }  # the other country's entry is not listed
 
 
 def test_a_chosen_nonprofit_shows_the_form_with_the_nonprofit_carried(signed_in, org):
@@ -187,8 +207,8 @@ def test_the_search_shows_every_signed_in_person_the_same_public_register_facts(
 ):
     claim_for(org)
     client.force_login(stranger)  # owner of another organization: no more and no less than anyone
-    # The visitor's market is the United States (nothing chosen), so its register entry comes first (L5a).
-    assert found(client, "example") == (["City Shelter"], ["990000002", "589990019"])
+    # The visitor's market is the United States (nothing chosen): only its list is searched (L5a, M1).
+    assert found(client, "example") == (["City Shelter"], ["990000002"])
 
 
 # --- The tick ----------------------------------------------------------------------------------------

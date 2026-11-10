@@ -220,7 +220,8 @@ def main():
     )
     parser.add_argument(
         "--cookie",
-        help="NAME=VALUE cookie sent to the local site, e.g. a dev session to see signed-in pages",
+        action="append",
+        help="NAME=VALUE cookie sent to the local site, e.g. a dev session to see signed-in pages; repeat it for more (a session and bv_market=IL)",
     )
     parser.add_argument(
         "--ready", help="JavaScript that is true once the page has finished drawing"
@@ -238,8 +239,8 @@ def main():
         server, base = start_server(port), f"http://127.0.0.1:{port}"
     chrome, profile, cdp = start_chrome()
     try:
-        if args.cookie:
-            name, _sep, value = args.cookie.partition("=")
+        for cookie in args.cookie or []:
+            name, _sep, value = cookie.partition("=")
             cdp.call("Network.setCookie", name=name, value=value, url=base + "/")
         for path in args.paths:
             for width in (int(w) for w in args.widths.split(",")):

@@ -6,7 +6,7 @@ from django import forms
 from django.utils.translation import gettext_lazy as _
 
 from . import documents
-from .models import DOCUMENT_KINDS, ROLES, Organization
+from .models import COUNTRIES, DOCUMENT_KINDS, ROLES, Organization
 from .registry import ADAPTERS, InvalidIdentifier
 from .registry import services as registry
 
@@ -56,8 +56,11 @@ class RegisterForm(OrganizationForm):
         fields = ["kind", *OrganizationForm.Meta.fields]
         labels = {**OrganizationForm.Meta.labels, "kind": _("Registering as")}
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, market=None, **kwargs):
         super().__init__(*args, **kwargs)
+        if market:  # M1: the country choice offers the visitor's market, "another country", and the country the address or the form already named (a shared claim link keeps working)
+            keep = {market, "other", str(self["country"].value() or "")}
+            self.fields["country"].choices = [pair for pair in COUNTRIES if pair[0] in keep]
         self.hints = {
             code: {"label": str(a.label), "help": str(a.help_text)}
             for code in ADAPTERS
