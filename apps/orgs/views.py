@@ -13,7 +13,7 @@ from apps.core import markets
 from apps.events import services as days
 
 from . import dashboard as overview
-from . import documents, services
+from . import documents, door, services
 from .access import manage
 from .forms import OrganizationForm, RegisterForm
 from .models import COUNTRIES, KINDS, Organization
@@ -109,6 +109,7 @@ def dashboard(request, org, mine):
         "can_invite": services.may_manage_team(mine.role),
         "can_post": org.is_approved and days.runs_days(org) and days.may_run_days(mine.role),
         "registry_badge": registry.badge(org),
+        "waiting": door.waiting(org),
     }
     context["proof_asked"] = services.may_edit(mine.role) and documents.asked(org)
     context["proof_added"] = context["proof_asked"] and org.documents.exists()

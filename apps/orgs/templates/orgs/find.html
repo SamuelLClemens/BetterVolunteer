@@ -5,6 +5,7 @@
 {% block description %}{% translate "Every nonprofit in the official registers is listed. Find yours and claim its page." %}{% endblock %}
 {% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}">{% endblock %}
+{% block scripts %}<script src="{% static 'orgs/finder.js' %}" defer></script>{% endblock %}
 {% block content %}
 <section class="page-head for-nonprofits" aria-labelledby="page-title">
   <p class="eyebrow">{% translate "For nonprofits" %}</p>
@@ -14,18 +15,7 @@
 
 {% if countries %}
 <section class="section find" aria-label="{% translate 'Search' %}">
-  <form class="find-form" method="get" action="{% url 'orgs:find' %}" role="search">
-    {% if countries|length > 1 %}<div class="field">
-      <label for="find-country">{% translate "Country" %}</label>
-      <select id="find-country" name="country">{% for code, label in countries %}<option value="{{ code }}"{% if code == country %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
-    </div>{% else %}<input type="hidden" name="country" value="{{ country }}">{% endif %}
-    <div class="field">
-      <label for="find-q">{% translate "Name or register number" %}</label>
-      <input id="find-q" type="search" name="q" value="{{ q }}" autocomplete="off" aria-describedby="find-help">
-      <p class="help" id="find-help">{% translate "Type at least three letters of the name, or the whole number." %}</p>
-    </div>
-    <button class="btn btn-primary" type="submit">{% translate "Search" %}</button>
-  </form>
+  {% include "orgs/_finder.html" with selected=country %}
 
   {% if too_short %}<p class="notice" role="status">{% translate "Type at least three letters, or the whole register number." %}</p>
   {% elif slow %}<p class="notice" role="status">{% translate "That search took too long. Try more of the name, or the register number." %}</p>

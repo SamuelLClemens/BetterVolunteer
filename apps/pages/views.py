@@ -7,6 +7,7 @@ from django.views.decorators.http import require_safe
 
 from apps.accounts.services import start_url
 from apps.core import markets
+from apps.orgs import door
 from apps.orgs.registry import browse as register
 from apps.waitlist import config as waitlist_config
 from apps.waitlist.forms import PartnerForm, partner_initial
@@ -29,8 +30,15 @@ def _registers(request):
 
 @require_safe
 def nonprofits(request):
-    """For nonprofits: what they get, and the count of organizations already listed from the official registers."""
-    return render(request, "pages/nonprofits.html", {"registers": _registers(request)})
+    """For nonprofits (L8a): the search for your own nonprofit first, the real count of organizations already listed from the official registers, then how claiming and posting a day work."""
+    places = door.places(request)
+    context = {
+        "registers": _registers(request),
+        "places": places,
+        "selected": places[0].code if places else "",
+        "number": places[0].number if places else "",
+    }
+    return render(request, "pages/nonprofits.html", context)
 
 
 @require_safe

@@ -726,3 +726,51 @@ msgid_plural "%(count)s volunteer days coming up"
 msgstr[0] "יום התנדבות אחד בקרוב"
 msgstr[1] "שני ימי התנדבות בקרוב"
 msgstr[2] "%(count)s ימי התנדבות בקרוב"
+
+#: apps/events/forms.py
+msgid "Repeat"
+msgstr "חזרה"
+
+#: apps/events/forms.py
+msgid "Optional. Every repeat is a day of its own: you can change or cancel any one without touching the others."
+msgstr "לא חובה. כל חזרה היא יום בפני עצמו: אפשר לשנות או לבטל כל יום בלי לגעת באחרים."
+
+#: apps/events/forms.py
+msgid "Repeat until"
+msgstr "לחזור עד"
+
+#: apps/events/forms.py
+msgid "The last date a day may fall on, at most a year after the first day."
+msgstr "התאריך האחרון שבו יכול לחול יום, לכל היותר שנה אחרי היום הראשון."
+
+#: apps/events/forms.py
+msgid "Choose the date the repeats end."
+msgstr "בחרו את התאריך שבו החזרות מסתיימות."
+
+#: apps/events/forms.py
+msgid "Repeats can run for at most a year."
+msgstr "החזרות יכולות להימשך שנה לכל היותר."
+
+#: apps/events/forms.py
+msgid "That date comes before the first repeat. Choose a later date, or choose Does not repeat."
+msgstr "התאריך הזה מוקדם מהחזרה הראשונה. בחרו תאריך מאוחר יותר, או בחרו ״ללא חזרה״."
+
+#: apps/events/organizer.py
+msgid "Volunteer days posted: %(count)d. Each stands alone: change or cancel any of them."
+msgstr "ימי התנדבות שפורסמו: %(count)d. כל יום עומד בפני עצמו: אפשר לשנות או לבטל כל אחד מהם."
+
+#: apps/events/recurrence.py
+msgid "Does not repeat"
+msgstr "ללא חזרה"
+
+#: apps/events/recurrence.py
+msgid "Every week"
+msgstr "כל שבוע"
+
+#: apps/events/recurrence.py
+msgid "Every month, on the same date"
+msgstr "כל חודש, באותו תאריך"
+
+#: apps/events/recurrence.py
+msgid "That would make %(total)d upcoming days, and %(most)d is the most. Choose an earlier end date, or cancel a day you no longer need."
+msgstr "זה יוצר %(total)d ימים קרובים, והמקסימום הוא %(most)d. בחרו תאריך סיום מוקדם יותר, או בטלו יום שאינכם צריכים."

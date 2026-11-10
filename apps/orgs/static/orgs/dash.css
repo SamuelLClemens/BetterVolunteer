@@ -215,3 +215,51 @@
   padding-inline: 0;
   font-size: var(--fs-00);
 }
+
+/* What happens next while a registration waits (L8a): three numbered steps, the first done, the second now */
+.org-next {
+  display: grid;
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: next;
+}
+
+.org-next li {
+  position: relative;
+  display: grid;
+  gap: var(--s-1);
+  padding-inline-start: var(--s-7);
+  counter-increment: next;
+}
+
+.org-next li::before {
+  content: counter(next);
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  display: grid;
+  place-items: center;
+  inline-size: var(--s-6);
+  block-size: var(--s-6);
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.org-next .is-done::before {
+  content: "\2713";
+  border-color: var(--c-green);
+  background: var(--c-green);
+  color: var(--c-white);
+}
+
+.org-next .is-now::before {
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+}
+
+.org-next span {
+  color: var(--text-muted);
+}

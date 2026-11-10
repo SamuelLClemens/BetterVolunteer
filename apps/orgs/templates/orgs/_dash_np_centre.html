@@ -1,5 +1,6 @@
-{# Nonprofit centre: a card asking a church or agency for its document while it waits, days of today and later with sign-up counts and the live check-in board, recently verified hours, and a card for the team. Every empty state names the next step. #}
+{# Nonprofit centre: what happens next while the registration waits (L8a), a card asking a church or agency for its document while it waits, days of today and later with sign-up counts and the live check-in board, recently verified hours, and a card for the team. Every empty state names the next step. #}
 {% load i18n hours %}
+{% if waiting %}{% include "orgs/_dash_waiting.html" %}{% endif %}
 {% if proof_asked %}<section class="home-centre card home-card" aria-labelledby="proof-title">
   <h2 id="proof-title">{% translate "Show us who you are" %}</h2>
   {% if proof_added %}<p>{% translate "We have your document and will review your registration. You can add another or take one back." %}</p>

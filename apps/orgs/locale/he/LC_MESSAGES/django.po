@@ -634,10 +634,6 @@ msgid "Search"
 msgstr "חיפוש"
 
 #: apps/orgs/templates/orgs/find.html
-msgid "Name or register number"
-msgstr "שם או מספר רישום"
-
-#: apps/orgs/templates/orgs/find.html
 msgid "Type at least three letters of the name, or the whole number."
 msgstr "הקלידו לפחות שלוש אותיות מהשם, או את המספר כולו."
 
@@ -1012,3 +1008,47 @@ msgstr "רשום מהמרשמים הרשמיים: %(sources)s. עדיף להתנ
 #: apps/orgs/templates/orgs/listed.html
 msgid "This organization is listed from an official public list. It is not a member of Better Volunteer, so it has no volunteer days here and nobody can verify volunteer hours for it."
 msgstr "ארגון זה רשום מתוך רשימה ציבורית רשמית. הוא אינו חבר ב'עדיף להתנדב', ולכן אין לו כאן ימי התנדבות ואיש אינו יכול לאמת עבורו שעות התנדבות."
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "What happens next"
+msgstr "מה קורה בהמשך"
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "You registered"
+msgstr "נרשמתם"
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "We review it"
+msgstr "אנחנו בודקים"
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "A member of our team reads your registration. If you gave a register number, they check it against the official register."
+msgstr "חבר או חברת צוות אצלנו קוראים את הרישום שלכם. אם נתתם מספר רישום, הוא נבדק מול המרשם הרשמי."
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "Your page goes public"
+msgstr "הדף שלכם נהיה ציבורי"
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "When we approve it, the message at the top of this page changes, your page is public and you can post volunteer days, once or every week."
+msgstr "כשנאשר, ההודעה בראש הדף הזה תשתנה, הדף שלכם יהיה ציבורי ותוכלו לפרסם ימי התנדבות, פעם אחת או כל שבוע."
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "Invite your team while you wait"
+msgstr "הזמינו את הצוות שלכם בזמן שאתם ממתינים"
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "On %(day)s. Only your team can see your page until we decide."
+msgstr "ב-%(day)s. רק הצוות שלכם רואה את הדף עד שנחליט."
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "We aimed to answer by %(day)s and it is taking longer. Your registration is still waiting, and nothing is lost."
+msgstr "שאפנו לענות עד %(day)s וזה לוקח יותר זמן. הרישום שלכם עדיין ממתין, ושום דבר לא אבד."
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "We aim to answer by %(day)s."
+msgstr "אנחנו שואפים לענות עד %(day)s."
+
+#: apps/orgs/templates/orgs/_finder.html
+msgid "Name or %(number)s"
+msgstr "שם או %(number)s"

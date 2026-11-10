@@ -68,6 +68,7 @@ def shell(request):
         "account_menu": account_menu,
         "gates": gates,
         "invite_only": settings.INVITE_ONLY,
+        "nonprofit_open": settings.NONPROFIT_OPEN,  # nonprofits may join ahead of volunteers (L8a)
         "next_query": next_qs,
         "nav_top": [entry for entry in nav if entry["show"] != "bar"],
         "nav_bar": bar if len(bar) >= 2 else [],  # one tab is not navigation

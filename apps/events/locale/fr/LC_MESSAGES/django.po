@@ -720,3 +720,51 @@ msgid "%(count)s volunteer day coming up"
 msgid_plural "%(count)s volunteer days coming up"
 msgstr[0] ""
 msgstr[1] ""
+
+#: apps/events/forms.py
+msgid "Repeat"
+msgstr ""
+
+#: apps/events/forms.py
+msgid "Optional. Every repeat is a day of its own: you can change or cancel any one without touching the others."
+msgstr ""
+
+#: apps/events/forms.py
+msgid "Repeat until"
+msgstr ""
+
+#: apps/events/forms.py
+msgid "The last date a day may fall on, at most a year after the first day."
+msgstr ""
+
+#: apps/events/forms.py
+msgid "Choose the date the repeats end."
+msgstr ""
+
+#: apps/events/forms.py
+msgid "Repeats can run for at most a year."
+msgstr ""
+
+#: apps/events/forms.py
+msgid "That date comes before the first repeat. Choose a later date, or choose Does not repeat."
+msgstr ""
+
+#: apps/events/organizer.py
+msgid "Volunteer days posted: %(count)d. Each stands alone: change or cancel any of them."
+msgstr ""
+
+#: apps/events/recurrence.py
+msgid "Does not repeat"
+msgstr ""
+
+#: apps/events/recurrence.py
+msgid "Every week"
+msgstr ""
+
+#: apps/events/recurrence.py
+msgid "Every month, on the same date"
+msgstr ""
+
+#: apps/events/recurrence.py
+msgid "That would make %(total)d upcoming days, and %(most)d is the most. Choose an earlier end date, or cancel a day you no longer need."
+msgstr ""

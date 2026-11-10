@@ -1,0 +1,79 @@
+{# Staff review of one registration (L8a): what the registrant gave beside what the official register says, who registered, other claims on the number, documents and the decision. English only, like the admin; noindex. #}
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Review · {{ org.name }}{% endblock %}
+{% block description %}Staff review of a registration.{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}"><link rel="stylesheet" href="{% static 'orgs/review.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-nonprofits" aria-labelledby="page-title">
+  <p class="eyebrow">Staff review</p>
+  <h1 id="page-title">{{ org.name }}</h1>
+  <p class="lead">{{ org.get_kind_display }} · {{ org.get_country_display }}{% if org.city %} · {{ org.city }}{% endif %} · registered {{ org.created_at|date:"Y-m-d" }}</p>
+  <p><span class="chip">{{ org.get_status_display }}</span>{% for flag in flags %} <span class="chip">{{ flag }}</span>{% endfor %}</p>
+</section>
+
+<section class="section review" aria-labelledby="compare-title">
+  <h2 id="compare-title">The registration beside the register</h2>
+  {% if rows %}
+  <div class="compare">{% for row in rows %}
+    <div class="compare-row is-{{ row.verdict }}">
+      <h3>{{ row.label }}</h3>
+      <p class="compare-given"><span class="compare-tag">They gave</span>{{ row.given }}</p>
+      <p class="compare-reg"><span class="compare-tag">The register says</span>{{ row.register }}</p>
+      <p class="compare-verdict">{% if row.verdict == "same" %}Matches{% elif row.verdict == "differs" %}Differs: check it{% else %}Nothing to compare{% endif %}</p>
+    </div>{% endfor %}
+  </div>
+  <p class="help">Source: {{ source }}. This is what the register said on {{ claim.checked_at|date:"Y-m-d" }}, when they registered. A number match does not prove that the registrant represents this organization: check who they are before approving.</p>
+  {% else %}
+  <p>No register number was given, so there is nothing to compare. A church, a school, a library or a nonprofit outside the loaded registers is reviewed by hand: use the documents and the page they wrote below.</p>
+  {% endif %}
+</section>
+
+{% if rival %}<section class="section review" aria-labelledby="rival-title">
+  <h2 id="rival-title">Other registrations with this number</h2>
+  <ul class="review-list">{% for other in rival %}<li><a href="{% url 'orgs:review' pk=other.pk %}">{{ other.name }}</a> · {{ other.get_status_display }} · registered {{ other.created_at|date:"Y-m-d" }}</li>{% endfor %}</ul>
+  <p class="help">Never approve two registrations for one number without checking both.</p>
+</section>{% endif %}
+
+<section class="section review" aria-labelledby="who-title">
+  <h2 id="who-title">Who registered</h2>
+  <ul class="review-list">{% for owner in owners %}<li>{{ owner.user.display_name|default:"(no name given)" }} · {{ owner.user.email }} · joined {{ owner.user.date_joined|date:"Y-m-d" }}</li>{% endfor %}</ul>
+  <p class="help">People on the team: {{ people }}. Only staff see these addresses.</p>
+</section>
+
+{% if documents %}<section class="section review" aria-labelledby="docs-title">
+  <h2 id="docs-title">Documents</h2>
+  <ul class="review-list">{% for doc in documents %}<li>{{ doc.get_kind_display }} · {{ doc.original_name }} · {{ doc.size|filesizeformat }}{% if doc.stored_as %} · <a href="{% url 'orgs:proof_file' pk=doc.pk %}">Download</a>{% else %} · deleted{% if doc.purged_at %} {{ doc.purged_at|date:"Y-m-d" }}{% endif %}{% endif %}</li>{% endfor %}</ul>
+  <p class="help">Each opens as a download, never in the browser. The files are deleted when the registration is decided.</p>
+</section>{% endif %}
+
+<section class="section review" aria-labelledby="page-text-title">
+  <h2 id="page-text-title">The page they wrote</h2>
+  {% if org.summary %}<p><strong>{{ org.summary }}</strong></p>{% endif %}
+  {% if org.description %}{{ org.description|linebreaks }}{% endif %}
+  <p class="help">{% if org.website %}Website: {{ org.website }}{% else %}No website given.{% endif %}</p>
+</section>
+
+<section class="section review" aria-labelledby="decide-title">
+  <h2 id="decide-title">Decision</h2>
+  {% if org.status == "pending" %}
+  <form class="form" method="post" action="{% url 'orgs:review' pk=org.pk %}">
+    {% csrf_token %}
+    <div class="field">
+      <label for="review-note">Note for the team (required when you do not approve)</label>
+      <input id="review-note" type="text" name="note" maxlength="300" autocomplete="off">
+      <p class="help">The team reads this on their page. Say what to fix.</p>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit" name="decision" value="approved">Approve</button>
+      <button class="btn btn-outline" type="submit" name="decision" value="rejected">Not approved</button>
+    </div>
+  </form>
+  {% else %}
+  <p>{{ org.get_status_display }}{% if org.reviewed_at %} on {{ org.reviewed_at|date:"Y-m-d" }}{% endif %}{% if org.reviewed_by %} by {{ org.reviewed_by.email }}{% endif %}.{% if org.status_note %} Note: {{ org.status_note }}{% endif %}</p>
+  <p class="help">To change a decision, use the <a href="{% url 'admin:orgs_organization_change' org.pk %}">admin</a>.</p>
+  {% endif %}
+  <p class="help"><a href="{% url 'orgs:review_queue' %}">All registrations that wait</a></p>
+</section>
+{% endblock %}

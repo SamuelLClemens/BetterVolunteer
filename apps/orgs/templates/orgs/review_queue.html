@@ -1,0 +1,25 @@
+{# Staff: the registrations that wait for a decision, oldest first, each with what the register said (L8a). English only, like the admin; noindex. #}
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Registrations that wait{% endblock %}
+{% block description %}Staff list of registrations that wait for a decision.{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}"><link rel="stylesheet" href="{% static 'orgs/review.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-nonprofits" aria-labelledby="page-title">
+  <p class="eyebrow">Staff review</p>
+  <h1 id="page-title">Registrations that wait</h1>
+  <p class="lead">The oldest first. Open one to see it beside the register.</p>
+</section>
+<section class="section review" aria-label="Registrations">
+  {% if items %}<ul class="cards">{% for item in items %}
+    <li class="card">
+      <h2><a href="{% url 'orgs:review' pk=item.org.pk %}">{{ item.org.name }}</a></h2>
+      <p class="find-meta">{{ item.org.get_kind_display }} · {{ item.org.get_country_display }}{% if item.org.city %} · {{ item.org.city }}{% endif %} · registered {{ item.org.created_at|date:"Y-m-d" }}</p>
+      <p>{% for flag in item.flags %}<span class="chip">{{ flag }}</span> {% empty %}<span class="chip">No register number given</span>{% endfor %}</p>
+    </li>{% endfor %}
+  </ul>
+  {% if more %}<p class="help">Showing the oldest 200.</p>{% endif %}
+  {% else %}<div class="empty" role="status"><h2>Nothing is waiting</h2><p>Every registration has a decision.</p></div>{% endif %}
+</section>
+{% endblock %}

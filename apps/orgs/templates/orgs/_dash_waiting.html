@@ -1,0 +1,15 @@
+{# What happens next, for a nonprofit that registered and waits for a decision (L8a): three steps and, when the draft target in data/nonprofit_door.json names one, the day staff aim to have answered. Needs `waiting` (apps.orgs.door.waiting). #}
+{% load i18n %}
+<section class="home-centre card home-card org-waiting" aria-labelledby="waiting-title">
+  <h2 id="waiting-title">{% translate "What happens next" %}</h2>
+  <ol class="org-next">
+    <li class="is-done"><strong>{% translate "You registered" %}</strong>
+      <span>{% blocktranslate trimmed with day=waiting.registered|date:"DATE_FORMAT" %}On {{ day }}. Only your team can see your page until we decide.{% endblocktranslate %}</span></li>
+    <li class="is-now"><strong>{% translate "We review it" %}</strong>
+      <span>{% translate "A member of our team reads your registration. If you gave a register number, they check it against the official register." %}
+      {% if waiting.target %}{% if waiting.late %}{% blocktranslate trimmed with day=waiting.target|date:"DATE_FORMAT" %}We aimed to answer by {{ day }} and it is taking longer. Your registration is still waiting, and nothing is lost.{% endblocktranslate %}{% else %}{% blocktranslate trimmed with day=waiting.target|date:"DATE_FORMAT" %}We aim to answer by {{ day }}.{% endblocktranslate %}{% endif %}{% endif %}</span></li>
+    <li><strong>{% translate "Your page goes public" %}</strong>
+      <span>{% translate "When we approve it, the message at the top of this page changes, your page is public and you can post volunteer days, once or every week." %}</span></li>
+  </ol>
+  {% if can_invite %}<p><a class="home-link" href="{% url 'orgs:team' org=org.slug %}">{% translate "Invite your team while you wait" %}</a></p>{% endif %}
+</section>

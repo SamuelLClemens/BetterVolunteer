@@ -53,14 +53,30 @@ class ClaimDocumentInline(admin.TabularInline):
 class OrganizationAdmin(admin.ModelAdmin):
     """New registrations wait here: open one, check it, set Status to Approved (or Not approved with a note)."""
 
-    list_display = ("name", "kind", "country", "city", "status", "registry_match", "created_at")
+    list_display = (
+        "name",
+        "kind",
+        "country",
+        "city",
+        "status",
+        "registry_match",
+        "created_at",
+        "review",
+    )
     list_filter = ("status", "kind", "country", "registry_claim__state")
     search_fields = ("name", "slug", "city", "registry_claim__identifier")
     fields = (
-        "kind", "name", "slug", "summary", "description", "country", "city", "website",
+        "review", "kind", "name", "slug", "summary", "description", "country", "city", "website",
         "registry_info", "status", "status_note", "created_at", "reviewed_at", "reviewed_by",
     )  # fmt: skip
-    readonly_fields = ("slug", "registry_info", "created_at", "reviewed_at", "reviewed_by")
+    readonly_fields = (
+        "review",
+        "slug",
+        "registry_info",
+        "created_at",
+        "reviewed_at",
+        "reviewed_by",
+    )
     inlines = [MembershipInline, ClaimDocumentInline]
     actions = ["approve"]
 
@@ -75,6 +91,15 @@ class OrganizationAdmin(admin.ModelAdmin):
             .get_queryset(request)
             .select_related("registry_claim")
             .annotate(has_conflict=Exists(same_number))
+        )
+
+    @admin.display(description="Review screen")
+    def review(self, org):
+        """The way into the side-by-side review (L8a): the registration beside what the register says, with Approve and Not approved."""
+        if not org.pk:
+            return "—"
+        return format_html(
+            '<a href="{}">Open the review screen</a>', reverse("orgs:review", args=[org.pk])
         )
 
     @admin.display(description="Registry match")

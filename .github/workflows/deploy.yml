@@ -42,6 +42,9 @@ jobs:
       # Optional repository variable (docs/OPS.md, Image bucket): the private bucket for profile photos and banners (slices E1, E1b).
       # Unset keeps every image feature off (the pages answer 404); clearing it and deploying again is the rollback.
       IMAGE_BUCKET: ${{ vars.IMAGE_BUCKET }}
+      # Optional repository variable (slice L8a, legal item 55): set to 1 to let nonprofits join ahead of volunteers (BV_NONPROFIT_OPEN).
+      # Unset keeps the nonprofit door by invitation like the rest; clearing it and deploying again is the rollback.
+      NONPROFIT_OPEN: ${{ vars.NONPROFIT_OPEN }}
       # Optional repository variable (docs/OPS.md, Backups): the private bucket for database backups. Unset skips the backup before migrating.
       BACKUP_JOB: bv-backup
       BACKUP_BUCKET: ${{ vars.BACKUP_BUCKET }}
@@ -129,6 +132,7 @@ jobs:
           fi
           [ -z "${CLAIM_BUCKET}" ] || ENVVARS="${ENVVARS}@BV_CLAIM_BUCKET=${CLAIM_BUCKET}"
           [ -z "${IMAGE_BUCKET}" ] || ENVVARS="${ENVVARS}@BV_IMAGE_BUCKET=${IMAGE_BUCKET}"
+          [ "${NONPROFIT_OPEN}" != "1" ] || ENVVARS="${ENVVARS}@BV_NONPROFIT_OPEN=1"
           gcloud run deploy "$SERVICE" --region "$REGION" --image "$IMAGE" \
             --service-account "bv-runtime@${PROJECT_ID}.iam.gserviceaccount.com" \
             --port 8080 --cpu 1 --memory 512Mi --cpu-boost --concurrency 8 --timeout 60s \
