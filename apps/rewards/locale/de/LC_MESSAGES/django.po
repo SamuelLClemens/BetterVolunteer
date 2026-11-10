@@ -462,10 +462,6 @@ msgid "Businesses that give every Active member %(percent)s off. Open your membe
 msgstr ""
 
 #: apps/rewards/templates/rewards/perks.html
-msgid "%(count)s business gives the discount{% plural %}%(count)s businesses give the discount"
-msgstr ""
-
-#: apps/rewards/templates/rewards/perks.html
 msgid "Showing the first %(shown)s. Narrow your search to see the rest."
 msgstr ""
 
@@ -805,10 +801,6 @@ msgstr ""
 msgid "See new offers %(time)s before other members"
 msgstr ""
 
-#: apps/rewards/templates/rewards/_benefits.html
-msgid "Up to %(counter)s claim a month{% plural %}Up to %(counter)s claims a month"
-msgstr ""
-
 #: apps/rewards/templates/rewards/mine.html
 msgid "Every level opens one benefit from participating businesses. Claim it, or pass it on."
 msgstr ""
@@ -821,6 +813,20 @@ msgstr ""
 msgid "Hide the locked rewards"
 msgstr ""
 
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Up to %(counter)s claim a month"
+msgid_plural "Up to %(counter)s claims a month"
+msgstr[0] ""
+msgstr[1] ""
+
 #: apps/rewards/templates/rewards/mine.html
-msgid "Show %(counter)s more locked reward{% plural %}Show %(counter)s more locked rewards"
-msgstr ""
+msgid "Show %(counter)s more locked reward"
+msgid_plural "Show %(counter)s more locked rewards"
+msgstr[0] ""
+msgstr[1] ""
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "%(count)s business gives the discount"
+msgid_plural "%(count)s businesses give the discount"
+msgstr[0] ""
+msgstr[1] ""

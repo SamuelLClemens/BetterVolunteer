@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Language: he\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
 
 #: apps/events/templates/events/list.html
 msgid "Volunteer opportunities near you"
@@ -19,679 +19,659 @@ msgstr "אתם עמותה? פרסמו את ימי ההתנדבות שלכם"
 
 #: apps/events/forms.py
 msgid "Causes"
-msgstr ""
+msgstr "תחומי פעילות"
 
 #: apps/events/forms.py
 msgid "Optional. Pick what this day helps with."
-msgstr ""
+msgstr "לא חובה. בחרו את התחום שבו היום הזה עוזר."
 
 #: apps/events/forms.py
 msgid "Venue pin (latitude, longitude)"
-msgstr ""
+msgstr "סימון המקום במפה (קו רוחב, קו אורך)"
 
 #: apps/events/forms.py
 msgid "In a maps app, press and hold the venue, then copy the two numbers. Or stand at the venue and tap Use my location."
-msgstr ""
+msgstr "באפליקציית מפות, לחצו לחיצה ארוכה על המקום והעתיקו את שני המספרים. או עמדו במקום ולחצו על \"שימוש במיקום שלי\"."
 
 #: apps/events/forms.py
 msgid "Check-in distance (metres)"
-msgstr ""
+msgstr "מרחק צ'ק-אין (במטרים)"
 
 #: apps/events/forms.py
 msgid "How close volunteers must be to the pin to check in."
-msgstr ""
+msgstr "כמה קרוב חייבים המתנדבים להיות לסימון במפה כדי לבצע צ'ק-אין."
 
 #: apps/events/forms.py
 msgid "Places"
-msgstr ""
+msgstr "מקומות"
 
 #: apps/events/forms.py
 msgid "Optional. Leave empty for no limit."
-msgstr ""
+msgstr "לא חובה. יש להשאיר ריק אם אין הגבלה."
 
 #: apps/events/forms.py
 msgid "Title"
-msgstr ""
+msgstr "כותרת"
 
 #: apps/events/forms.py
 msgid "What volunteers will do"
-msgstr ""
+msgstr "מה המתנדבים יעשו"
 
 #: apps/events/forms.py
 msgid "Time zone of the venue"
-msgstr ""
+msgstr "אזור הזמן של המקום"
 
 #: apps/events/forms.py
 msgid "Starts"
-msgstr ""
+msgstr "התחלה"
 
 #: apps/events/forms.py
 msgid "Ends"
-msgstr ""
+msgstr "סיום"
 
 #: apps/events/forms.py
 msgid "Venue name"
-msgstr ""
+msgstr "שם המקום"
 
 #: apps/events/forms.py
 msgid "Street address"
-msgstr ""
+msgstr "כתובת רחוב"
 
 #: apps/events/forms.py
 msgid "City"
-msgstr ""
+msgstr "עיר"
 
 #: apps/events/forms.py
 msgid "Country"
-msgstr ""
+msgstr "מדינה"
 
 #: apps/events/forms.py
 msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
-msgstr ""
+msgstr "הזינו שני מספרים, לדוגמה 32.0853, 34.7818 (קו רוחב, לאחר מכן קו אורך)."
 
 #: apps/events/forms.py
 msgid "The day must end after it starts."
-msgstr ""
+msgstr "יום ההתנדבות חייב להסתיים אחרי תחילתו."
 
 #: apps/events/forms.py
 msgid "A volunteer day lasts at most 24 hours."
-msgstr ""
+msgstr "יום התנדבות נמשך עד 24 שעות לכל היותר."
 
 #: apps/events/forms.py
 msgid "The day must end in the future."
-msgstr ""
+msgstr "יום ההתנדבות חייב להסתיים בעתיד."
 
 #: apps/events/forms.py
 msgid "The day must start in the future."
-msgstr ""
+msgstr "יום ההתנדבות חייב להתחיל בעתיד."
 
 #: apps/events/models.py
 msgid "Open"
-msgstr ""
+msgstr "פתוח"
 
 #: apps/events/models.py
 msgid "Cancelled"
-msgstr ""
+msgstr "בוטל"
 
 #: apps/events/models.py
 msgid "Israel"
-msgstr ""
+msgstr "ישראל"
 
 #: apps/events/models.py
 msgid "US Eastern"
-msgstr ""
+msgstr "ארה״ב – מזרח"
 
 #: apps/events/models.py
 msgid "US Central"
-msgstr ""
+msgstr "ארה״ב – מרכז"
 
 #: apps/events/models.py
 msgid "US Mountain"
-msgstr ""
+msgstr "ארה״ב – ההרים"
 
 #: apps/events/models.py
 msgid "US Arizona"
-msgstr ""
+msgstr "ארה״ב – אריזונה"
 
 #: apps/events/models.py
 msgid "US Pacific"
-msgstr ""
+msgstr "ארה״ב – החוף השקט"
 
 #: apps/events/models.py
 msgid "US Alaska"
-msgstr ""
+msgstr "ארה״ב – אלסקה"
 
 #: apps/events/models.py
 msgid "US Hawaii"
-msgstr ""
+msgstr "ארה״ב – הוואי"
 
 #: apps/events/models.py
 msgid "United Kingdom"
-msgstr ""
+msgstr "בריטניה"
 
 #: apps/events/models.py
 msgid "Central Europe"
-msgstr ""
+msgstr "מרכז אירופה"
 
 #: apps/events/models.py
 msgid "UTC"
-msgstr ""
+msgstr "UTC"
 
 #: apps/events/organizer.py
 msgid "Your volunteer day is posted."
-msgstr ""
+msgstr "יום ההתנדבות שלכם פורסם."
 
 #: apps/events/organizer.py
 msgid "Your volunteer day was saved."
-msgstr ""
+msgstr "יום ההתנדבות שלכם נשמר."
 
 #: apps/events/organizer.py
 msgid "The volunteer day is cancelled. People who joined will see that on its page."
-msgstr ""
+msgstr "יום ההתנדבות בוטל. מי שנרשמו אליו יראו זאת בעמוד של היום."
 
 #: apps/events/services.py
 msgid "Your role cannot change volunteer days."
-msgstr ""
+msgstr "התפקיד שלכם אינו מאפשר לשנות ימי התנדבות."
 
 #: apps/events/services.py
 msgid "This volunteer day belongs to another organization."
-msgstr ""
+msgstr "יום ההתנדבות הזה שייך לארגון אחר."
 
 #: apps/events/services.py
 msgid "You can post volunteer days once your organization is approved."
-msgstr ""
+msgstr "תוכלו לפרסם ימי התנדבות אחרי שהארגון שלכם יאושר."
 
 #: apps/events/services.py
 msgid "You already have %(count)d upcoming days. Cancel one or wait for it to pass."
-msgstr ""
+msgstr "כבר יש לכם %(count)d ימי התנדבות קרובים. בטלו הרשמה לאחד מהם או המתינו עד שיעבור."
 
 #: apps/events/services.py
 msgid "A volunteer day that has ended cannot be changed."
-msgstr ""
+msgstr "אי אפשר לשנות יום התנדבות שכבר הסתיים."
 
 #: apps/events/services.py
 msgid "Places cannot be fewer than the people already signed up."
-msgstr ""
+msgstr "מספר המקומות לא יכול להיות קטן ממספר הנרשמים."
 
 #: apps/events/services.py
 msgid "A volunteer day that has ended cannot be cancelled."
-msgstr ""
+msgstr "אי אפשר לבטל יום התנדבות שכבר הסתיים."
 
 #: apps/events/services.py
 msgid "This volunteer day is not open."
-msgstr ""
+msgstr "יום ההתנדבות הזה אינו פתוח להרשמה."
 
 #: apps/events/services.py
 msgid "This volunteer day is no longer open."
-msgstr ""
+msgstr "יום ההתנדבות הזה כבר אינו פתוח להרשמה."
 
 #: apps/events/services.py
 msgid "This volunteer day is full."
-msgstr ""
+msgstr "יום ההתנדבות הזה מלא."
 
 #: apps/events/services.py
 msgid "You have joined %(count)d upcoming days already. Leave one before joining another."
-msgstr ""
+msgstr "כבר נרשמתם ל-%(count)d ימי התנדבות קרובים. בטלו הרשמה לאחד מהם לפני הרשמה נוספת."
 
 #: apps/events/services.py
 msgid "You can only leave a day that has not started."
-msgstr ""
+msgstr "אפשר לבטל הרשמה רק ליום התנדבות שטרם התחיל."
 
 #: apps/events/templates/events/_day.html
 msgid "Ended"
-msgstr ""
+msgstr "הסתיים"
 
 #: apps/events/templates/events/_day.html
 msgid "Full"
-msgstr ""
-
-#: apps/events/templates/events/_day.html
-msgid "%(count)s place left{% plural %}%(count)s places left"
-msgstr ""
-
-#: apps/events/templates/events/_manage_day.html
-msgid "%(count)s person signed up{% plural %}%(count)s people signed up"
-msgstr ""
+msgstr "מלא"
 
 #: apps/events/templates/events/_manage_day.html
 msgid "%(taken)s of %(total)s places taken"
-msgstr ""
+msgstr "תפוסים %(taken)s מתוך %(total)s מקומות"
 
 #: apps/events/templates/events/calendar.html
 msgid "Calendar"
-msgstr ""
+msgstr "לוח שנה"
 
 #: apps/events/templates/events/calendar.html
 msgid "Volunteer days by date. Open one to join or add it to your calendar."
-msgstr ""
+msgstr "ימי התנדבות לפי תאריך. פתחו יום כדי להצטרף אליו או להוסיף אותו ללוח השנה שלכם."
 
 #: apps/events/templates/events/calendar.html
 msgid "Month"
-msgstr ""
+msgstr "חודש"
 
 #: apps/events/templates/events/calendar.html
 msgid "Previous month"
-msgstr ""
+msgstr "החודש הקודם"
 
 #: apps/events/templates/events/calendar.html
 msgid "Next month"
-msgstr ""
+msgstr "החודש הבא"
 
 #: apps/events/templates/events/calendar.html
 msgid "All days"
-msgstr ""
+msgstr "כל הימים"
 
 #: apps/events/templates/events/calendar.html
 msgid "Mine"
-msgstr ""
+msgstr "שלי"
 
 #: apps/events/templates/events/calendar.html
 msgid "You have no volunteer days this month"
-msgstr ""
+msgstr "אין לכם ימי התנדבות החודש"
 
 #: apps/events/templates/events/calendar.html
 msgid "No volunteer days are listed this month"
-msgstr ""
+msgstr "אין ימי התנדבות מפורסמים החודש"
 
 #: apps/events/templates/events/calendar.html
 msgid "Find volunteer opportunities near you"
-msgstr ""
+msgstr "מצאו הזדמנויות התנדבות קרובות אליכם"
 
 #: apps/events/templates/events/detail.html
 msgid "This volunteer day was cancelled."
-msgstr ""
+msgstr "יום ההתנדבות בוטל."
 
 #: apps/events/templates/events/detail.html
 msgid "This volunteer day has ended."
-msgstr ""
+msgstr "יום ההתנדבות הזה הסתיים."
 
 #: apps/events/templates/events/detail.html
 msgid "Add to my calendar"
-msgstr ""
+msgstr "הוספה ללוח השנה שלי"
 
 #: apps/events/templates/events/detail.html
 msgid "Join this volunteer day"
-msgstr ""
+msgstr "הצטרפות ליום התנדבות הזה"
 
 #: apps/events/templates/events/detail.html
 msgid "Log in to join"
-msgstr ""
+msgstr "כניסה כדי להצטרף"
 
 #: apps/events/templates/events/detail.html
 msgid "Only your team can see this page until your organization is approved."
-msgstr ""
+msgstr "עד שהארגון שלכם יאושר, רק הצוות שלכם רואה את העמוד הזה."
 
 #: apps/events/templates/events/detail.html
 msgid "You are signed in. Tap Join to take your place."
-msgstr ""
+msgstr "התחברתם. לחצו על \"הצטרפות\" כדי לשמור את מקומכם."
 
 #: apps/events/templates/events/detail.html
 msgid "You are signed up for this day."
-msgstr ""
+msgstr "אתם רשומים ליום הזה."
 
 #: apps/events/templates/events/detail.html
 msgid "Details"
-msgstr ""
+msgstr "פרטים"
 
 #: apps/events/templates/events/detail.html
 msgid "When"
-msgstr ""
+msgstr "מתי"
 
 #: apps/events/templates/events/detail.html
 msgid "Add to calendar"
-msgstr ""
+msgstr "הוספה ללוח שנה"
 
 #: apps/events/templates/events/detail.html
 msgid "Where"
-msgstr ""
+msgstr "היכן"
 
 #: apps/events/templates/events/detail.html
 msgid "Open on a map"
-msgstr ""
+msgstr "פתיחה במפה"
 
 #: apps/events/templates/events/detail.html
 msgid "Your sign-up"
-msgstr ""
+msgstr "ההרשמה שלכם"
 
 #: apps/events/templates/events/detail.html
 msgid "Plans change. You can leave until the day starts."
-msgstr ""
+msgstr "תוכניות משתנות. אפשר לבטל הרשמה עד תחילת היום."
 
 #: apps/events/templates/events/detail.html
 msgid "Leave this volunteer day"
-msgstr ""
+msgstr "ביטול הרשמה ליום התנדבות הזה"
 
 #: apps/events/templates/events/detail.html
 msgid "Manage this volunteer day"
-msgstr ""
+msgstr "ניהול יום ההתנדבות הזה"
 
 #: apps/events/templates/events/form.html
 msgid "Post a volunteer day"
-msgstr ""
+msgstr "פרסמו יום התנדבות"
 
 #: apps/events/templates/events/form.html
 msgid "This volunteer day is cancelled. Its page stays up so people who joined can see why."
-msgstr ""
+msgstr "יום ההתנדבות הזה בוטל. הדף שלו יישאר באתר, כדי שמי שהצטרף יוכל לראות את הסיבה."
 
 #: apps/events/templates/events/form.html
 msgid "Changes show on the day's page straight away. Volunteers are not notified yet, so tell people about big changes yourself."
-msgstr ""
+msgstr "השינויים מופיעים בעמוד היום מיד. המתנדבים עדיין לא מקבלים הודעה, ולכן עדכנו בעצמכם את האנשים על שינויים גדולים."
 
 #: apps/events/templates/events/form.html
 msgid "Tell volunteers what, when and where. They can join as soon as you post it."
-msgstr ""
+msgstr "ספרו למתנדבים מה, מתי ואיפה. הם יכולים להצטרף ברגע שתפרסמו אותו."
 
 #: apps/events/templates/events/form.html
 msgid "Finding your location…"
-msgstr ""
+msgstr "מאתרים את המיקום שלכם…"
 
 #: apps/events/templates/events/form.html
 msgid "Pin set. Check it is the venue, not where you are standing."
-msgstr ""
+msgstr "הסיכה הוצבה. בדקו שהיא מסמנת את מקום הפעילות ולא את המקום שבו אתם נמצאים."
 
 #: apps/events/templates/events/form.html
 msgid "Location is blocked. Allow it in your browser, or paste the numbers instead."
-msgstr ""
+msgstr "המיקום חסום. אפשרו אותו בדפדפן, או הדביקו את המספרים במקום."
 
 #: apps/events/templates/events/form.html
 msgid "We could not find your location. Paste the numbers instead."
-msgstr ""
+msgstr "לא הצלחנו לאתר את המיקום שלכם. הדביקו את המספרים במקום זאת."
 
 #: apps/events/templates/events/form.html
 msgid "Use my location"
-msgstr ""
+msgstr "שימוש במיקום שלי"
 
 #: apps/events/templates/events/form.html
 msgid "Save"
-msgstr ""
+msgstr "שמירה"
 
 #: apps/events/templates/events/form.html
 msgid "Post this day"
-msgstr ""
+msgstr "פרסום היום הזה"
 
 #: apps/events/templates/events/form.html
 msgid "This day has ended, so it can no longer be changed."
-msgstr ""
+msgstr "היום הזה הסתיים, ולכן אי אפשר לשנות אותו עוד."
 
 #: apps/events/templates/events/form.html
 msgid "Only owners, admins and coordinators can change volunteer days."
-msgstr ""
+msgstr "רק בעלים, מנהלים ורכזים יכולים לשנות ימי התנדבות."
 
 #: apps/events/templates/events/form.html
 msgid "Signed up"
-msgstr ""
+msgstr "נרשמו"
 
 #: apps/events/templates/events/form.html
 msgid "No one has signed up yet. Share the day's page so people can find it."
-msgstr ""
+msgstr "עדיין אין נרשמים. שתפו את העמוד של היום כדי שאנשים יוכלו למצוא אותו."
 
 #: apps/events/templates/events/form.html
 msgid "View the public page"
-msgstr ""
+msgstr "צפייה בדף הציבורי"
 
 #: apps/events/templates/events/form.html
 msgid "Cancel this day"
-msgstr ""
+msgstr "ביטול היום הזה"
 
 #: apps/events/templates/events/form.html
 msgid "The page stays up marked as cancelled. This cannot be undone."
-msgstr ""
+msgstr "הדף יישאר מוצג עם סימון של ביטול. אי אפשר לבטל פעולה זו."
 
 #: apps/events/templates/events/form.html
 msgid "Cancel this volunteer day"
-msgstr ""
+msgstr "ביטול יום ההתנדבות הזה"
 
 #: apps/events/templates/events/form.html
 msgid "Back to volunteer days"
-msgstr ""
+msgstr "חזרה לימי ההתנדבות"
 
 #: apps/events/templates/events/list.html
 msgid "See the calendar"
-msgstr ""
+msgstr "צפייה בלוח השנה"
 
 #: apps/events/templates/events/manage.html
 msgid "Volunteer days"
-msgstr ""
+msgstr "ימי התנדבות"
 
 #: apps/events/templates/events/manage.html
 msgid "Post a day, see who signed up, and cancel it if plans change."
-msgstr ""
+msgstr "פרסמו יום, ראו מי נרשם, ובטלו אותו אם התוכניות משתנות."
 
 #: apps/events/templates/events/manage.html
 msgid "Only owners, admins and coordinators can post or change volunteer days."
-msgstr ""
+msgstr "רק בעלים, מנהלים ורכזים יכולים לפרסם או לשנות ימי התנדבות."
 
 #: apps/events/templates/events/manage.html
 msgid "Upcoming"
-msgstr ""
+msgstr "בקרוב"
 
 #: apps/events/templates/events/manage.html
 msgid "No upcoming volunteer days"
-msgstr ""
+msgstr "אין ימי התנדבות בקרוב"
 
 #: apps/events/templates/events/manage.html
 msgid "When you post a day, volunteers can find it, join it and add it to their calendar."
-msgstr ""
+msgstr "כשתפרסמו יום, מתנדבים יוכלו למצוא אותו, להצטרף אליו ולהוסיף אותו ללוח השנה שלהם."
 
 #: apps/events/templates/events/manage.html
 msgid "Post your first volunteer day"
-msgstr ""
+msgstr "פרסמו את יום ההתנדבות הראשון שלכם"
 
 #: apps/events/templates/events/manage.html
 msgid "Past"
-msgstr ""
+msgstr "עבר"
 
 #: apps/events/views.py
 msgid "You are signed up. Add the day to your calendar so you do not miss it."
-msgstr ""
+msgstr "נרשמתם. הוסיפו את היום ללוח השנה כדי לא לפספס אותו."
 
 #: apps/events/views.py
 msgid "You left this volunteer day."
-msgstr ""
+msgstr "עזבתם את יום ההתנדבות הזה."
 
 #: apps/events/data/causes.json
 msgid "Food and hunger"
-msgstr ""
+msgstr "מזון ורעב"
 
 #: apps/events/data/causes.json
 msgid "Housing and homelessness"
-msgstr ""
+msgstr "דיור וחסרי בית"
 
 #: apps/events/data/causes.json
 msgid "Education and mentoring"
-msgstr ""
+msgstr "חינוך וחונכות"
 
 #: apps/events/data/causes.json
 msgid "Children and youth"
-msgstr ""
+msgstr "ילדים ונוער"
 
 #: apps/events/data/causes.json
 msgid "Older adults"
-msgstr ""
+msgstr "אזרחים ותיקים"
 
 #: apps/events/data/causes.json
 msgid "Health and wellbeing"
-msgstr ""
+msgstr "בריאות ורווחה"
 
 #: apps/events/data/causes.json
 msgid "Disability inclusion"
-msgstr ""
+msgstr "שילוב אנשים עם מוגבלויות"
 
 #: apps/events/data/causes.json
 msgid "Newcomers and refugees"
-msgstr ""
+msgstr "עולים ופליטים"
 
 #: apps/events/data/causes.json
 msgid "Environment"
-msgstr ""
+msgstr "סביבה"
 
 #: apps/events/data/causes.json
 msgid "Animals"
-msgstr ""
+msgstr "בעלי חיים"
 
 #: apps/events/data/causes.json
 msgid "Emergency and disaster relief"
-msgstr ""
+msgstr "סיוע בחירום ובאסונות"
 
 #: apps/events/data/causes.json
 msgid "Community and neighbourhood"
-msgstr ""
+msgstr "קהילה ושכונה"
 
 #: apps/events/data/causes.json
 msgid "Arts and culture"
-msgstr ""
+msgstr "אמנות ותרבות"
 
 #: apps/events/search.py
 msgid "Search"
-msgstr ""
+msgstr "חיפוש"
 
 #: apps/events/search.py
 msgid "Cause"
-msgstr ""
+msgstr "תחום"
 
 #: apps/events/search.py
 msgid "Any date"
-msgstr ""
+msgstr "כל התאריכים"
 
 #: apps/events/search.py
 msgid "Today"
-msgstr ""
+msgstr "היום"
 
 #: apps/events/search.py
 msgid "Next 7 days"
-msgstr ""
+msgstr "7 הימים הבאים"
 
 #: apps/events/search.py
 msgid "Next 30 days"
-msgstr ""
+msgstr "30 הימים הבאים"
 
 #: apps/events/search.py
 msgid "Only days with places left"
-msgstr ""
+msgstr "רק ימים עם מקומות פנויים"
 
 #: apps/events/search.py
 msgid "Any cause"
-msgstr ""
+msgstr "כל התחומים"
 
 #: apps/events/search.py
 msgid "Any city"
-msgstr ""
+msgstr "כל הערים"
 
 #: apps/events/templates/events/_day.html
 msgid "Show on map"
-msgstr ""
+msgstr "הצגה במפה"
 
 #: apps/events/templates/events/_filters.html
 msgid "Find volunteer days"
-msgstr ""
+msgstr "חיפוש ימי התנדבות"
 
 #: apps/events/templates/events/_filters.html
 msgid "More filters"
-msgstr ""
+msgstr "מסננים נוספים"
 
 #: apps/events/templates/events/_filters.html
 msgid "Clear all filters"
-msgstr ""
+msgstr "ניקוי כל המסננים"
 
 #: apps/events/templates/events/_filters.html
 msgid "Closest first. Your location stays in this browser; we never receive it."
-msgstr ""
+msgstr "הקרובים ראשונים. המיקום שלכם נשאר בדפדפן הזה ולעולם לא מתקבל אצלנו."
 
 #: apps/events/templates/events/_filters.html
 msgid "Location is blocked. Allow it in your browser to sort by distance."
-msgstr ""
+msgstr "המיקום חסום. יש לאפשר אותו בדפדפן כדי למיין לפי מרחק."
 
 #: apps/events/templates/events/_filters.html
 msgid "We could not find your location, so the days stay in date order."
-msgstr ""
+msgstr "לא הצלחנו לאתר את מיקומכם, ולכן הימים מוצגים לפי סדר התאריכים."
 
 #: apps/events/templates/events/_filters.html
 msgid "{distance} from you"
-msgstr ""
+msgstr "במרחק {distance} מכם"
 
 #: apps/events/templates/events/_filters.html
 msgid "Showing days within {distance} of you."
-msgstr ""
+msgstr "מוצגים ימים בטווח של {distance} מכם."
 
 #: apps/events/templates/events/_filters.html
 msgid "No volunteer days within {distance} of you. Try a wider distance."
-msgstr ""
+msgstr "אין ימי התנדבות בטווח של {distance} מכם. נסו מרחק רחב יותר."
 
 #: apps/events/templates/events/_filters.html
 msgid "Closest to me"
-msgstr ""
+msgstr "הקרובים לידי"
 
 #: apps/events/templates/events/_filters.html
 msgid "Distance"
-msgstr ""
+msgstr "מרחק"
 
 #: apps/events/templates/events/_filters.html
 msgid "Any distance"
-msgstr ""
+msgstr "כל מרחק"
 
 #: apps/events/templates/events/list.html
 msgid "Map of these volunteer days"
-msgstr ""
+msgstr "מפה של ימי ההתנדבות האלה"
 
 #: apps/events/templates/events/list.html
 msgid "Use two fingers to move the map"
-msgstr ""
+msgstr "הזיזו את המפה באמצעות שתי אצבעות"
 
 #: apps/events/templates/events/list.html
 msgid "Use Ctrl + scroll to zoom the map"
-msgstr ""
+msgstr "השתמשו ב-Ctrl + גלילה כדי לזום במפה"
 
 #: apps/events/templates/events/list.html
 msgid "Use ⌘ + scroll to zoom the map"
-msgstr ""
+msgstr "השתמשו ב-⌘ + גלילה כדי לזום במפה"
 
 #: apps/events/templates/events/list.html
 msgid "No volunteer days match these filters"
-msgstr ""
+msgstr "אין ימי התנדבות התואמים למסננים האלה"
 
 #: apps/events/templates/events/list.html
 msgid "Clear a filter or two to see more."
-msgstr ""
-
-#: apps/events/templates/events/list.html
-msgid "%(count)s volunteer day matches{% plural %}%(count)s volunteer days match"
-msgstr ""
-
-#: apps/events/templates/events/list.html
-msgid "%(count)s volunteer day coming up{% plural %}%(count)s volunteer days coming up"
-msgstr ""
+msgstr "נקו מסנן אחד או שניים כדי לראות עוד."
 
 #: apps/events/templates/events/list.html
 msgid "Showing the first %(shown)s. Narrow your search to see the rest."
-msgstr ""
+msgstr "מוצגים %(shown)s הראשונים. צמצמו את החיפוש כדי לראות את השאר."
 
 #: apps/events/monthgrid.py
 msgid "%(date)s, no volunteer days"
-msgstr ""
+msgstr "%(date)s, אין ימי התנדבות"
 
 #: apps/events/templates/events/_calendar_bar.html
 msgid "View"
-msgstr ""
+msgstr "תצוגה"
 
 #: apps/events/templates/events/_calendar_bar.html
 msgid "List"
-msgstr ""
+msgstr "רשימה"
 
 #: apps/events/templates/events/_calendar_bar.html
 msgid "Show"
-msgstr ""
+msgstr "הצגה"
 
 #: apps/events/templates/events/_calendar_empty.html
 msgid "Look at another date, or find a day you can join."
-msgstr ""
+msgstr "בדקו תאריך אחר, או מצאו יום התנדבות שאפשר להצטרף אליו."
 
 #: apps/events/templates/events/_calendar_empty.html
 msgid "Run a nonprofit?"
-msgstr ""
+msgstr "מנהלים עמותה?"
 
 #: apps/events/templates/events/_calendar_empty.html
 msgid "See how to post a volunteer day"
-msgstr ""
+msgstr "ראו איך מפרסמים יום התנדבות"
 
 #: apps/events/templates/events/_calendar_empty.html
 msgid "You have no volunteer days on %(weekday)s, %(when)s"
-msgstr ""
+msgstr "אין לכם ימי התנדבות ביום %(weekday)s, %(when)s"
 
 #: apps/events/templates/events/_calendar_empty.html
 msgid "No volunteer days on %(weekday)s, %(when)s"
-msgstr ""
+msgstr "אין ימי התנדבות ביום %(weekday)s, %(when)s"
 
 #: apps/events/templates/events/_calendar_grid.html
 msgid "+%(count)s more"
-msgstr ""
+msgstr "+%(count)s נוספים"
 
 #: apps/events/templates/events/calendar.html
 msgid "Choose a date"
-msgstr ""
-
-#: apps/events/templates/events/calendar.html
-msgid "%(count)s volunteer day this month. Choose a date to see it.{% plural %}%(count)s volunteer days this month. Choose a date to see them."
-msgstr ""
+msgstr "בחירת תאריך"
 
 #: apps/events/templates/events/list.html
 msgid "No volunteer days are open yet"
@@ -704,3 +684,45 @@ msgstr "ספרו לנו איפה אתם ונשלח לכם דוא״ל כשייפ�
 #: apps/events/templates/events/list.html
 msgid "Tell me when days open near me"
 msgstr "עדכנו אותי כשייפתחו ימי התנדבות קרובים אליי"
+
+#: apps/events/monthgrid.py
+msgid "%(date)s, %(count)d volunteer day"
+msgid_plural "%(date)s, %(count)d volunteer days"
+msgstr[0] "%(date)s, יום התנדבות אחד"
+msgstr[1] "%(date)s, שני ימי התנדבות"
+msgstr[2] "%(date)s, %(count)d ימי התנדבות"
+
+#: apps/events/templates/events/_day.html
+msgid "%(count)s place left"
+msgid_plural "%(count)s places left"
+msgstr[0] "נשאר מקום אחד"
+msgstr[1] "נשארו שני מקומות"
+msgstr[2] "נשארו %(count)s מקומות"
+
+#: apps/events/templates/events/_manage_day.html
+msgid "%(count)s person signed up"
+msgid_plural "%(count)s people signed up"
+msgstr[0] "נרשם אדם אחד"
+msgstr[1] "נרשמו שני אנשים"
+msgstr[2] "נרשמו %(count)s אנשים"
+
+#: apps/events/templates/events/calendar.html
+msgid "%(count)s volunteer day this month. Choose a date to see it."
+msgid_plural "%(count)s volunteer days this month. Choose a date to see them."
+msgstr[0] "יום התנדבות אחד החודש. בחרו תאריך כדי לראות אותו."
+msgstr[1] "שני ימי התנדבות החודש. בחרו תאריך כדי לראות אותם."
+msgstr[2] "%(count)s ימי התנדבות החודש. בחרו תאריך כדי לראות אותם."
+
+#: apps/events/templates/events/list.html
+msgid "%(count)s volunteer day matches"
+msgid_plural "%(count)s volunteer days match"
+msgstr[0] "יום התנדבות אחד תואם"
+msgstr[1] "שני ימי התנדבות תואמים"
+msgstr[2] "%(count)s ימי התנדבות תואמים"
+
+#: apps/events/templates/events/list.html
+msgid "%(count)s volunteer day coming up"
+msgid_plural "%(count)s volunteer days coming up"
+msgstr[0] "יום התנדבות אחד בקרוב"
+msgstr[1] "שני ימי התנדבות בקרוב"
+msgstr[2] "%(count)s ימי התנדבות בקרוב"

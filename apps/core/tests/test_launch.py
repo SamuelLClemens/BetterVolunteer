@@ -201,18 +201,20 @@ LATIN_SENTENCE = re.compile(r"(?:[A-Za-z][A-Za-z'â€™-]*\s+){2}[A-Za-z][A-Za-z'â€
     [
         "/he/",
         "/he/nonprofits/",
-        pytest.param(
-            "/he/businesses/",
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason="L6a rewrote the business page; Hebrew is a draft language and its new strings wait for L5b wave 1 (remove this mark when they are translated)",
-            ),
-        ),
+        "/he/businesses/",
+        "/he/levels/",
+        "/he/plans/",
+        "/he/about/",
+        "/he/privacy/",
+        "/he/waitlist/",
+        "/he/login/",
+        "/he/join/",
     ],
 )
 def test_the_hebrew_front_door_has_no_english_sentence_left(client, path):
     html = client.get(path).content.decode().split("<body", 1)[1]
-    html = re.sub(r"<(script|svg|details)\b.*?</\1>", " ", html, flags=re.S)
+    html = re.sub(r"<(script|svg|details|select)\b.*?</\1>", " ", html, flags=re.S)
     html = re.sub(r"<a [^>]*hreflang=.*?</a>", " ", html, flags=re.S)  # the languages' own names
+    # a <select> is skipped for the same reason: the waiting list's language choice names each language in itself
     text = " ".join(re.sub(r"<[^>]+>", " ", html).split())
     assert LATIN_SENTENCE.findall(text) == []

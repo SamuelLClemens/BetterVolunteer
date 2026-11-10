@@ -53,20 +53,28 @@ def check_languages(read, files, pending):
     return errors
 
 
+def text_of(entry):
+    """The translation of one parsed entry; for plural forms the texts joined, or empty when any form is empty (a half-translated plural is untranslated)."""
+    forms = [text for key, text in entry.items() if key.startswith("msgstr[")]
+    if "msgid_plural" in entry:
+        return "\n".join(forms) if forms and all(forms) else ""
+    return entry.get("msgstr", "")
+
+
 def parse_po(text):
-    """(msgid, msgstr, fuzzy) for each entry; the header and obsolete entries are skipped."""
+    """(msgid, msgstr, fuzzy) for each entry, plural entries included; the header and obsolete entries are skipped."""
     entries, current, field, fuzzy = [], {}, None, False
     for line in text.splitlines() + [""]:
         line = line.strip()
         if not line:
             if current.get("msgid"):
-                entries.append((current["msgid"], current.get("msgstr", ""), fuzzy))
+                entries.append((current["msgid"], text_of(current), fuzzy))
             current, field, fuzzy = {}, None, False
         elif line.startswith("#,") and "fuzzy" in line:
             fuzzy = True
         elif line.startswith("#"):
             continue
-        elif line.startswith(("msgid ", "msgstr ")):
+        elif line.startswith(("msgid ", "msgid_plural ", "msgstr ", "msgstr[")):
             field, value = line.split(" ", 1)
             current[field] = value.strip('"')
         elif line.startswith('"') and field:

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Language: he\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
 
 #: apps/rewards/templates/rewards/_benefits.html
 msgid "large"
@@ -43,7 +43,7 @@ msgstr "עוד %(time)s"
 
 #: apps/rewards/templates/rewards/mine.html
 msgid "Rewards"
-msgstr "פרסים"
+msgstr "הטבות"
 
 #: apps/rewards/templates/rewards/mine.html
 msgid "Your level"
@@ -107,139 +107,139 @@ msgstr "כל חבר פעיל מקבל אותה בכל עסק משתתף, בכל 
 
 #: apps/rewards/forms.py
 msgid "What does your business sell?"
-msgstr ""
+msgstr "מה העסק שלכם מוכר?"
 
 #: apps/rewards/forms.py
 msgid "Shop address"
-msgstr ""
+msgstr "כתובת העסק"
 
 #: apps/rewards/forms.py
 msgid "As a customer would read it: street, number and city."
-msgstr ""
+msgstr "כפי שלקוח יקרא אותה: רחוב, מספר ועיר."
 
 #: apps/rewards/forms.py
 msgid "Shop pin (latitude, longitude)"
-msgstr ""
+msgstr "סיכת מיקום של העסק (קו רוחב, קו אורך)"
 
 #: apps/rewards/forms.py
 msgid "In a maps app, press and hold your shop, then copy the two numbers. Or stand in the shop and tap Use my location."
-msgstr ""
+msgstr "באפליקציית מפות, לחצו לחיצה ארוכה על העסק שלכם והעתיקו את שני המספרים. או עמדו בתוך העסק ולחצו על \"שימוש במיקומי\"."
 
 #: apps/rewards/forms.py
 msgid "I accept the 5% pledge terms above."
-msgstr ""
+msgstr "אני מאשר/ת את תנאי ההתחייבות של 5% המופיעים למעלה."
 
 #: apps/rewards/forms.py
 msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
-msgstr ""
+msgstr "הזינו שני מספרים, לדוגמה 32.0853, 34.7818 (קו רוחב, לאחר מכן קו אורך)."
 
 #: apps/rewards/forms.py
 msgid "Tick the box to take the pledge."
-msgstr ""
+msgstr "סמנו את התיבה כדי לקבל על עצמכם את ההתחייבות."
 
 #: apps/rewards/pledges.py
 msgid "Only an owner or admin of a business can take the pledge."
-msgstr ""
+msgstr "רק בעלים או מנהלים של עסק יכולים לקבל על עצמם את ההתחייבות."
 
 #: apps/rewards/pledges.py
 msgid "Pick what your business sells."
-msgstr ""
+msgstr "בחרו מה העסק שלכם מוכר."
 
 #: apps/rewards/pledges.py
 msgid "Only an owner or admin of a business can end the pledge."
-msgstr ""
+msgstr "רק בעלים או מנהל של עסק יכולים לבטל את ההתחייבות."
 
 #: apps/rewards/pledges.py
 msgid "There is no pledge to end."
-msgstr ""
+msgstr "אין התחייבות לביטול."
 
 #: apps/rewards/scan.py
 msgid "This member is not Active at the moment, so the base member discount does not apply. Nothing was recorded."
-msgstr ""
+msgstr "החבר אינו פעיל כרגע, ולכן ההנחה הבסיסית לחברים אינה חלה. דבר לא נרשם."
 
 #: apps/rewards/scan.py
 msgid "You cannot record your own card."
-msgstr ""
+msgstr "לא ניתן לרשום את הכרטיס שלכם."
 
 #: apps/rewards/scan.py
 msgid "This card link has expired. Ask the member to open their card again and share the new link."
-msgstr ""
+msgstr "קישור הכרטיס הזה פג תוקף. בקשו מהחבר לפתוח שוב את הכרטיס שלו ולשתף את הקישור החדש."
 
 #: apps/rewards/scan.py
 msgid "This code was not recognised. Check that the whole link or code was copied, or ask the member to open their card again."
-msgstr ""
+msgstr "הקוד לא זוהה. בדקו שהקישור או הקוד הועתקו במלואם, או בקשו מהחבר לפתוח שוב את הכרטיס שלו."
 
 #: apps/rewards/scan.py
 msgid "Type the purchase total as a number, like 24.50."
-msgstr ""
+msgstr "הקלידו את סכום הרכישה כמספר, לדוגמה 24.50."
 
 #: apps/rewards/scan.py
 msgid "That total looks too large. Check it and type it again."
-msgstr ""
+msgstr "הסכום הזה נראה גבוה מדי. בדקו אותו והקלידו אותו שוב."
 
 #: apps/rewards/scan.py
 msgid "Only people on the business's team can scan cards."
-msgstr ""
+msgstr "רק אנשים מצוות העסק יכולים לסרוק כרטיסים."
 
 #: apps/rewards/scan.py
 msgid "Scan works once the business is approved and has taken the pledge."
-msgstr ""
+msgstr "הסריקה פועלת לאחר שהעסק אושר וקיבל על עצמו את ההתחייבות."
 
 #: apps/rewards/scan.py
 msgid "This card link was already recorded. Ask the member to open their card again."
-msgstr ""
+msgstr "קישור הכרטיס הזה כבר נרשם. בקשו מהחבר לפתוח שוב את הכרטיס שלו."
 
 #: apps/rewards/team.py
 msgid "Your pledge has ended. You no longer show on Perks near me."
-msgstr ""
+msgstr "ההתחייבות שלכם הסתיימה. אתם כבר לא מופיעים ב\"הטבות לידי\"."
 
 #: apps/rewards/team.py
 msgid "Saved. Active members now get the discount at your business."
-msgstr ""
+msgstr "נשמר. חברים פעילים מקבלים מעתה הנחה בעסק שלכם."
 
 #: apps/rewards/team.py
 msgid "You have taken the pledge. Thank you."
-msgstr ""
+msgstr "קיבלתם על עצמכם את ההתחייבות. תודה."
 
 #: apps/rewards/team.py
 msgid "Recorded: %(percent)s%% off."
-msgstr ""
+msgstr "נרשמה הנחה של %(percent)s%%."
 
 #: apps/rewards/templates/rewards/_perk.html
 msgid "Show on map"
-msgstr ""
+msgstr "הצגה במפה"
 
 #: apps/rewards/templates/rewards/_perk.html
 msgid "%(percent)s off for Active members"
-msgstr ""
+msgstr "הנחה של %(percent)s לחברים פעילים"
 
 #: apps/rewards/templates/rewards/_pledge_card.html
 msgid "Your pledge"
-msgstr ""
+msgstr "ההתחייבות שלכם"
 
 #: apps/rewards/templates/rewards/_pledge_card.html
 msgid "Scan a member card"
-msgstr ""
+msgstr "סריקת כרטיס חבר"
 
 #: apps/rewards/templates/rewards/_pledge_card.html
 msgid "Take the pledge"
-msgstr ""
+msgstr "להתחייב"
 
 #: apps/rewards/templates/rewards/_pledge_card.html
 msgid "Owners and admins take the pledge."
-msgstr ""
+msgstr "בעלים ומנהלים מקבלים על עצמם את ההתחייבות."
 
 #: apps/rewards/templates/rewards/_pledge_card.html
 msgid "You give every Active member %(percent)s off."
-msgstr ""
+msgstr "אתם נותנים לכל חבר פעיל הנחה של %(percent)s."
 
 #: apps/rewards/templates/rewards/_pledge_card.html
 msgid "Give every Active member %(percent)s off. No fee, no app, two minutes."
-msgstr ""
+msgstr "תנו לכל חבר פעיל הנחה של %(percent)s. בלי עמלה, בלי אפליקציה ותוך שתי דקות."
 
 #: apps/rewards/templates/rewards/_scan_links.html
 msgid "Record the discount at %(name)s"
-msgstr ""
+msgstr "רישום ההנחה ב-%(name)s"
 
 #: apps/rewards/templates/rewards/mine.html
 msgid "Perks near me"
@@ -251,339 +251,335 @@ msgstr "הצגת הטבות לידי"
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "Take the pledge in two minutes"
-msgstr ""
+msgstr "קבלו על עצמכם את ההתחייבות תוך שתי דקות"
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "Your business is waiting for approval. The pledge is saved now, and you show on Perks near me once we approve it."
-msgstr ""
+msgstr "העסק שלכם ממתין לאישור. ההתחייבות כבר נשמרה, ותופיעו ב\"הטבות לידי\" לאחר שנאשר אותו."
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "You are on the pledge"
-msgstr ""
+msgstr "קיבלתם על עצמכם את ההתחייבות"
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "Discount"
-msgstr ""
+msgstr "הנחה"
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "What you sell"
-msgstr ""
+msgstr "מה אתם מוכרים"
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "On Perks near me"
-msgstr ""
+msgstr "ב\"הטבות לידי\""
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "Yes"
-msgstr ""
+msgstr "כן"
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "Once we approve your business"
-msgstr ""
+msgstr "לאחר שנאשר את העסק שלכם"
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "The pledge"
-msgstr ""
+msgstr "ההתחייבות"
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "Your cashier scans the member's card with a phone, or types its code, and records the discount. Typing the purchase total is optional."
-msgstr ""
+msgstr "הנציג בקופה סורק את כרטיס החבר בטלפון, או מקליד את הקוד שלו, ורושם את ההנחה. הזנת סכום הקנייה אופציונלית."
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "You show on Perks near me, with your address on a map, once we approve your business."
-msgstr ""
+msgstr "העסק שלכם יופיע בהטבות לידי, עם הכתובת שלו על המפה, לאחר שנאשר את העסק."
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "The discount is your own price reduction at the till. Better Volunteer takes no part in the sale and no share of it."
-msgstr ""
+msgstr "ההנחה היא הוזלה שלכם במחיר בקופה. עדיף להתנדב אינה לוקחת חלק במכירה ואינה מקבלת ממנה נתח."
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "You may end the pledge at any time. Discounts already recorded stay in your history."
-msgstr ""
+msgstr "אפשר לבטל את ההתחייבות בכל עת. הנחות שכבר נרשמו יישארו בהיסטוריה שלכם."
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "Change your shop details"
-msgstr ""
+msgstr "שינוי פרטי העסק"
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "Tell members where you are"
-msgstr ""
+msgstr "הודיעו לחברים איפה אתם נמצאים"
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "Finding your location…"
-msgstr ""
+msgstr "מאתרים את המיקום שלכם…"
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "Pin set. Check it is your shop, not where you are standing."
-msgstr ""
+msgstr "סיכת המיקום נקבעה. בדקו שהיא מציינת את העסק שלכם ולא את המקום שבו אתם עומדים."
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "Location is blocked. Allow it in your browser, or paste the numbers instead."
-msgstr ""
+msgstr "המיקום חסום. אפשרו אותו בדפדפן, או הדביקו את המספרים במקום."
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "We could not find your location. Paste the numbers instead."
-msgstr ""
+msgstr "לא הצלחנו לאתר את המיקום שלכם. הדביקו את המספרים במקום זאת."
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "Use my location"
-msgstr ""
+msgstr "שימוש במיקום שלי"
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "Save"
-msgstr ""
+msgstr "שמירה"
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "End the pledge"
-msgstr ""
+msgstr "ביטול ההתחייבות"
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "You leave Perks near me and Scan stops. Discounts already recorded stay in your history, and you can take the pledge again later."
-msgstr ""
+msgstr "אתם יוצאים מ\"הטבות לידי\", והסריקה מפסיקה לפעול. הנחות שכבר נרשמו יישארו בהיסטוריה שלכם, ותוכלו לקבל על עצמכם את ההתחייבות שוב בהמשך."
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "Owners and admins take the pledge. Ask one of them if you would like your business to join."
-msgstr ""
+msgstr "בעלים ומנהלים מקבלים על עצמם את ההתחייבות. אם תרצו שהעסק שלכם יצטרף, בקשו מאחד מהם."
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "Back to your dashboard"
-msgstr ""
+msgstr "חזרה ללוח הבקרה שלכם"
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "Every Active member gets %(percent)s off at your business, every time they pay."
-msgstr ""
+msgstr "כל חבר פעיל מקבל הנחה של %(percent)s בעסק שלכם, בכל פעם שהוא משלם."
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "Active means %(hours)s verified volunteer hours in the last %(days)s days. You see a member's level and whether they are Active, never a name."
-msgstr ""
+msgstr "פעיל פירושו %(hours)s שעות התנדבות מאומתות ב-%(days)s הימים האחרונים. ניתן לראות את הרמה של החבר ואם הוא פעיל, אך לעולם לא את השם."
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "Businesses that give every Active volunteer a discount. Look around, then show your member card at the till."
-msgstr ""
+msgstr "עסקים שנותנים לכל מתנדב פעיל הנחה. הסתכלו סביבכם, ואז הציגו את כרטיס החבר בקופה."
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "Open my member card"
-msgstr ""
+msgstr "פתיחת כרטיס החבר שלי"
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "Join as a volunteer"
-msgstr ""
+msgstr "הצטרפות כמתנדב"
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "Find perks"
-msgstr ""
+msgstr "חיפוש הטבות"
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "What they sell"
-msgstr ""
+msgstr "מה הם מוכרים"
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "Anything"
-msgstr ""
+msgstr "הכול"
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "City or street"
-msgstr ""
+msgstr "עיר או רחוב"
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "Search"
-msgstr ""
+msgstr "חיפוש"
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "Clear all filters"
-msgstr ""
+msgstr "ניקוי כל המסננים"
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "Closest first. Your location stays in this browser; we never receive it."
-msgstr ""
+msgstr "הקרובים ראשונים. המיקום שלכם נשאר בדפדפן הזה ולעולם לא מתקבל אצלנו."
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "Location is blocked. Allow it in your browser to sort by distance."
-msgstr ""
+msgstr "המיקום חסום. יש לאפשר אותו בדפדפן כדי למיין לפי מרחק."
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "We could not find your location, so the businesses stay in name order."
-msgstr ""
+msgstr "לא מצאנו את המיקום שלכם, ולכן העסקים מוצגים לפי סדר השמות."
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "{distance} from you"
-msgstr ""
+msgstr "במרחק {distance} מכם"
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "Showing businesses within {distance} of you."
-msgstr ""
+msgstr "מוצגים עסקים במרחק של {distance} מכם."
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "No businesses within {distance} of you. Try a wider distance."
-msgstr ""
+msgstr "אין עסקים במרחק של {distance} מכם. נסו מרחק רחב יותר."
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "Closest to me"
-msgstr ""
+msgstr "הקרובים לידי"
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "Distance"
-msgstr ""
+msgstr "מרחק"
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "Any distance"
-msgstr ""
+msgstr "כל מרחק"
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "Map of these businesses"
-msgstr ""
+msgstr "מפה של העסקים האלה"
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "Use two fingers to move the map"
-msgstr ""
+msgstr "הזיזו את המפה באמצעות שתי אצבעות"
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "Use Ctrl + scroll to zoom the map"
-msgstr ""
+msgstr "השתמשו ב-Ctrl + גלילה כדי לזום במפה"
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "Use ⌘ + scroll to zoom the map"
-msgstr ""
+msgstr "השתמשו ב-⌘ + גלילה כדי לזום במפה"
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "No businesses match these filters"
-msgstr ""
+msgstr "אין עסקים שתואמים את המסננים האלה"
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "Clear a filter or two to see more."
-msgstr ""
+msgstr "נקו מסנן אחד או שניים כדי לראות עוד."
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "Own a business? Take the pledge in two minutes"
-msgstr ""
+msgstr "בעלים של עסק? קבלו על עצמכם את ההתחייבות תוך שתי דקות"
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "Businesses that give every Active member %(percent)s off. Open your member card at the till and they do the rest."
-msgstr ""
-
-#: apps/rewards/templates/rewards/perks.html
-msgid "%(count)s business gives the discount{% plural %}%(count)s businesses give the discount"
-msgstr ""
+msgstr "עסקים שנותנים לכל חבר פעיל הנחה של %(percent)s. הציגו את כרטיס החבר בקופה, והם יטפלו בשאר."
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "Showing the first %(shown)s. Narrow your search to see the rest."
-msgstr ""
+msgstr "מוצגים %(shown)s הראשונים. צמצמו את החיפוש כדי לראות את השאר."
 
 #: apps/rewards/templates/rewards/scan.html
 msgid "Scan opens when you have taken the pledge"
-msgstr ""
+msgstr "הסריקה נפתחת לאחר שקיבלתם על עצמכם את ההתחייבות"
 
 #: apps/rewards/templates/rewards/scan.html
 msgid "Your business is waiting for approval. Scan opens as soon as we approve it and you have taken the pledge."
-msgstr ""
+msgstr "העסק שלכם ממתין לאישור. הסריקה תיפתח ברגע שנאשר אותו ותקבלו על עצמכם את ההתחייבות."
 
 #: apps/rewards/templates/rewards/scan.html
 msgid "Take the pledge, then scan a member's card to give the discount."
-msgstr ""
+msgstr "קבלו על עצמכם את ההתחייבות, ואז סרקו את כרטיס החבר כדי לתת את ההנחה."
 
 #: apps/rewards/templates/rewards/scan.html
 msgid "Go to your pledge"
-msgstr ""
+msgstr "מעבר להתחייבות שלכם"
 
 #: apps/rewards/templates/rewards/scan.html
 msgid "Valid card"
-msgstr ""
+msgstr "כרטיס תקף"
 
 #: apps/rewards/templates/rewards/scan.html
 msgid "Active"
-msgstr ""
+msgstr "פעיל"
 
 #: apps/rewards/templates/rewards/scan.html
 msgid "Purchase total before the discount (optional)"
-msgstr ""
+msgstr "סך הרכישה לפני ההנחה (לא חובה)"
 
 #: apps/rewards/templates/rewards/scan.html
 msgid "Leave it empty if you would rather not say. We never show it to the member or to anyone else."
-msgstr ""
+msgstr "השאירו את השדה ריק אם מעדיפים לא לציין. לעולם לא נציג אותו בפני החבר או בפני אף אחד אחר."
 
 #: apps/rewards/templates/rewards/scan.html
 msgid "Record the discount"
-msgstr ""
+msgstr "רישום ההנחה"
 
 #: apps/rewards/templates/rewards/scan.html
 msgid "Not active"
-msgstr ""
+msgstr "לא פעיל"
 
 #: apps/rewards/templates/rewards/scan.html
 msgid "Expired card"
-msgstr ""
+msgstr "כרטיס שפג תוקפו"
 
 #: apps/rewards/templates/rewards/scan.html
 msgid "Your own card"
-msgstr ""
+msgstr "הכרטיס שלכם"
 
 #: apps/rewards/templates/rewards/scan.html
 msgid "Not a valid card"
-msgstr ""
+msgstr "הכרטיס אינו תקף"
 
 #: apps/rewards/templates/rewards/scan.html
 msgid "Card code or link"
-msgstr ""
+msgstr "קוד הכרטיס או קישור"
 
 #: apps/rewards/templates/rewards/scan.html
 msgid "Or open the member's QR code with your phone's camera while you are signed in here, and tap Record."
-msgstr ""
+msgstr "או פתחו את קוד ה-QR של החבר במצלמת הטלפון שלכם, בזמן שאתם מחוברים כאן, ולחצו על \"רישום\"."
 
 #: apps/rewards/templates/rewards/scan.html
 msgid "Check the card"
-msgstr ""
+msgstr "בדיקת הכרטיס"
 
 #: apps/rewards/templates/rewards/scan.html
 msgid "Recorded lately"
-msgstr ""
+msgstr "נרשמו לאחרונה"
 
 #: apps/rewards/templates/rewards/scan.html
 msgid "Nothing recorded yet. Ask a member to open their card, then check it here."
-msgstr ""
+msgstr "עדיין לא נרשם דבר. בקשו מחבר לפתוח את הכרטיס שלו, ואז בדקו זאת כאן."
 
 #: apps/rewards/templates/rewards/scan.html
 msgid "Give this member %(percent)s off, then record it."
-msgstr ""
+msgstr "תנו לחבר הזה הנחה של %(percent)s, ואז רשמו אותה."
 
 #: apps/rewards/templates/rewards/scan.html
 msgid "%(ago)s ago"
-msgstr ""
+msgstr "לפני %(ago)s"
 
 #: apps/rewards/data/perks.json
 msgid "Food and drink"
-msgstr ""
+msgstr "אוכל ושתייה"
 
 #: apps/rewards/data/perks.json
 msgid "Groceries"
-msgstr ""
+msgstr "מוצרי מזון"
 
 #: apps/rewards/data/perks.json
 msgid "Clothing and shoes"
-msgstr ""
+msgstr "ביגוד והנעלה"
 
 #: apps/rewards/data/perks.json
 msgid "School and children's supplies"
-msgstr ""
+msgstr "ציוד לבית הספר ולילדים"
 
 #: apps/rewards/data/perks.json
 msgid "Health and beauty"
-msgstr ""
+msgstr "בריאות ויופי"
 
 #: apps/rewards/data/perks.json
 msgid "Services and repairs"
-msgstr ""
+msgstr "שירותים ותיקונים"
 
 #: apps/rewards/data/perks.json
 msgid "Culture and entertainment"
-msgstr ""
+msgstr "תרבות ובידור"
 
 #: apps/rewards/data/perks.json
 msgid "Something else"
-msgstr ""
+msgstr "משהו אחר"
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "Give every Active member %(percent)s off at %(name)s. No fee, no app and no contract."
-msgstr ""
+msgstr "תנו לכל חבר פעיל הנחה של %(percent)s ב-%(name)s. בלי עמלה, בלי אפליקציה ובלי חוזה."
 
 #: apps/rewards/templates/rewards/_benefits.html
 msgid "Gift card"
@@ -791,36 +787,49 @@ msgstr "כשעסק מקבל על עצמו את ההתחייבות, הוא מופ
 
 #: apps/rewards/templates/rewards/_benefits.html
 msgid "A %(band)s reward, funded by several businesses together"
-msgstr ""
+msgstr "פרס %(band)s, שמומן יחד על ידי כמה עסקים"
 
 #: apps/rewards/templates/rewards/_benefits.html
 msgid "A %(band)s reward from one participating business"
-msgstr ""
+msgstr "פרס %(band)s מעסק משתתף אחד"
 
 #: apps/rewards/templates/rewards/_benefits.html
 msgid "A %(band)s reward from a participating business"
-msgstr ""
+msgstr "פרס %(band)s מעסק משתתף"
 
 #: apps/rewards/templates/rewards/_benefits.html
 msgid "See new offers %(time)s before other members"
-msgstr ""
-
-#: apps/rewards/templates/rewards/_benefits.html
-msgid "Up to %(counter)s claim a month{% plural %}Up to %(counter)s claims a month"
-msgstr ""
+msgstr "רואים הצעות חדשות %(time)s לפני חברים אחרים"
 
 #: apps/rewards/templates/rewards/mine.html
 msgid "Every level opens one benefit from participating businesses. Claim it, or pass it on."
-msgstr ""
+msgstr "כל רמה פותחת הטבה אחת מעסקים משתתפים. ממשו אותה, או העבירו אותה הלאה."
 
 #: apps/rewards/templates/rewards/mine.html
 msgid "Higher levels also see new offers earlier and can claim more each month."
-msgstr ""
+msgstr "רמות גבוהות יותר רואות הצעות חדשות מוקדם יותר, ויכולות לממש יותר בכל חודש."
 
 #: apps/rewards/templates/rewards/mine.html
 msgid "Hide the locked rewards"
-msgstr ""
+msgstr "הסתרת הפרסים הנעולים"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Up to %(counter)s claim a month"
+msgid_plural "Up to %(counter)s claims a month"
+msgstr[0] "עד מימוש אחד בחודש"
+msgstr[1] "עד שני מימושים בחודש"
+msgstr[2] "עד %(counter)s מימושים בחודש"
 
 #: apps/rewards/templates/rewards/mine.html
-msgid "Show %(counter)s more locked reward{% plural %}Show %(counter)s more locked rewards"
-msgstr ""
+msgid "Show %(counter)s more locked reward"
+msgid_plural "Show %(counter)s more locked rewards"
+msgstr[0] "הצגת פרס נעול נוסף אחד"
+msgstr[1] "הצגת שני פרסים נעולים נוספים"
+msgstr[2] "הצגת %(counter)s פרסים נעולים נוספים"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "%(count)s business gives the discount"
+msgid_plural "%(count)s businesses give the discount"
+msgstr[0] "עסק אחד נותן את ההנחה"
+msgstr[1] "שני עסקים נותנים את ההנחה"
+msgstr[2] "%(count)s עסקים נותנים את ההנחה"

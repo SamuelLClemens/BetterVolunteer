@@ -190,7 +190,10 @@ def test_hebrew_reads_the_same_length_and_the_times_on_its_own_clock(client, org
     html = post(client, org, "09:00", "11:15", path="/he/hours/new/").content.decode()
     assert HourEntry.objects.get().minutes == 135
     assert '<p class="entry-times"><bdi>09:00 – 11:15</bdi></p>' in html
-    assert "<bdi>2 h 15 min</bdi></p>" in html  # the length is English until T1
+    assert (
+        "<bdi>2 ש&#x27; 15 דק&#x27;</bdi></p>" in html
+    )  # the length reads in Hebrew since L5b wave 1
+    assert "2 h 15 min" not in html
 
 
 def test_past_midnight_says_the_next_day(client, org, volunteer, at_midday):

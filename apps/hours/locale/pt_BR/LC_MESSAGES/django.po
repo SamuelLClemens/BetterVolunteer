@@ -237,10 +237,6 @@ msgstr ""
 msgid "Find a volunteer day"
 msgstr ""
 
-#: apps/hours/templates/hours/mine.html
-msgid "With %(count)s nonprofit{% plural %}With %(count)s nonprofits"
-msgstr ""
-
 #: apps/hours/templates/hours/new.html
 msgid "Your hours wait for a team member of the nonprofit to verify them. Verified hours count toward your totals."
 msgstr ""
@@ -876,3 +872,9 @@ msgstr ""
 #: apps/hours/views.py
 msgid "Your hours are logged and verified: %(rule)s."
 msgstr ""
+
+#: apps/hours/templates/hours/mine.html
+msgid "With %(count)s nonprofit"
+msgid_plural "With %(count)s nonprofits"
+msgstr[0] ""
+msgstr[1] ""

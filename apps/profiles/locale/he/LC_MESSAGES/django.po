@@ -3,159 +3,159 @@ msgid ""
 msgstr ""
 "Language: he\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
 
 #: apps/profiles/badges.py
 msgid "Regular"
-msgstr ""
+msgstr "קבוע"
 
 #: apps/profiles/badges.py
 msgid "First responder"
-msgstr ""
+msgstr "מגיב ראשון"
 
 #: apps/profiles/badges.py
 msgid "Mentor"
-msgstr ""
+msgstr "מנטור"
 
 #: apps/profiles/badges.py
 msgid "Connector"
-msgstr ""
+msgstr "מחבר"
 
 #: apps/profiles/badges.py
 msgid "Giver"
-msgstr ""
+msgstr "נותן"
 
 #: apps/profiles/badges.py
 msgid "Reviewer"
-msgstr ""
+msgstr "סוקר"
 
 #: apps/profiles/badges.py
 msgid "Bronze"
-msgstr ""
+msgstr "ברונזה"
 
 #: apps/profiles/badges.py
 msgid "Silver"
-msgstr ""
+msgstr "כסף"
 
 #: apps/profiles/badges.py
 msgid "Gold"
-msgstr ""
+msgstr "זהב"
 
 #: apps/profiles/models.py
 msgid "Only me"
-msgstr ""
+msgstr "רק אני"
 
 #: apps/profiles/models.py
 msgid "Anyone with the link"
-msgstr ""
+msgstr "כל מי שיש לו את הקישור"
 
 #: apps/profiles/templates/profiles/_badges.html
 msgid "Badges"
-msgstr ""
+msgstr "תגים"
 
 #: apps/profiles/templates/profiles/_badges.html
 msgid "No badges yet"
-msgstr ""
+msgstr "עדיין אין תגים"
 
 #: apps/profiles/templates/profiles/_badges.html
 msgid "Find a volunteer day"
-msgstr ""
+msgstr "מצאו יום התנדבות"
 
 #: apps/profiles/templates/profiles/_badges.html
 msgid "Longest run: %(weeks)s weeks in a row"
-msgstr ""
+msgstr "הרצף הארוך ביותר: %(weeks)s שבועות ברצף"
 
 #: apps/profiles/templates/profiles/_badges.html
 msgid "Volunteer in %(weeks)s weeks in a row to earn %(badge)s, %(tier)s."
-msgstr ""
+msgstr "התנדבו %(weeks)s שבועות ברצף כדי לזכות ב%(badge)s, %(tier)s."
 
 #: apps/profiles/templates/profiles/_header.html
 msgid "Your profile"
-msgstr ""
+msgstr "הפרופיל שלכם"
 
 #: apps/profiles/templates/profiles/_header.html
 msgid "A Better Volunteer"
-msgstr ""
+msgstr "חלק מקהילת עדיף להתנדב"
 
 #: apps/profiles/templates/profiles/_header.html
 msgid "Add your name in Settings so others know who you are."
-msgstr ""
+msgstr "הוסיפו את שמכם בהגדרות, כדי שאחרים ידעו מי אתם."
 
 #: apps/profiles/templates/profiles/_header.html
 msgid "Open Settings"
-msgstr ""
+msgstr "פתיחת ההגדרות"
 
 #: apps/profiles/templates/profiles/_join.html
 msgid "Volunteer too"
-msgstr ""
+msgstr "גם להתנדב"
 
 #: apps/profiles/templates/profiles/_join.html
 msgid "Every verified hour counts towards your own profile, level and rewards."
-msgstr ""
+msgstr "כל שעה מאומתת נספרת לפרופיל, לרמה ולהטבות שלכם."
 
 #: apps/profiles/templates/profiles/_join.html
 msgid "Join and become a Better Volunteer"
-msgstr ""
+msgstr "הצטרפו והפכו לחלק מקהילת עדיף להתנדב"
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "Share your profile"
-msgstr ""
+msgstr "שיתוף הפרופיל שלכם"
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "Better Volunteer"
-msgstr ""
+msgstr "עדיף להתנדב"
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "Your profile link"
-msgstr ""
+msgstr "קישור לפרופיל שלכם"
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "Open the page as others see it"
-msgstr ""
+msgstr "פתחו את הדף כפי שאחרים רואים אותו"
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "Your profile is private"
-msgstr ""
+msgstr "הפרופיל שלכם פרטי"
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "Choose Anyone with the link above and save, and your link and share card appear here."
-msgstr ""
+msgstr "בחרו \"כל מי שיש לו את הקישור\" למעלה ושמרו, והקישור וכרטיס השיתוף שלכם יופיעו כאן."
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "Verified volunteer hours: %(hours)s"
-msgstr ""
+msgstr "שעות התנדבות מאומתות: %(hours)s"
 
 #: apps/profiles/templates/profiles/_thermo_bar.html
 msgid "Progress to the next fruit"
-msgstr ""
+msgstr "ההתקדמות לפרי הבא"
 
 #: apps/profiles/templates/profiles/_thermo_bar.html
 msgid "Top fruit reached"
-msgstr ""
+msgstr "הגעתם לפרי הגבוה ביותר"
 
 #: apps/profiles/templates/profiles/_thermo_bar.html
 msgid "%(hours)s h to %(fruit)s"
-msgstr ""
+msgstr "%(hours)s ש' עד %(fruit)s"
 
 #: apps/profiles/templates/profiles/_thermo_wide.html
 msgid "Thank you for every hour."
-msgstr ""
+msgstr "תודה על כל שעה."
 
 #: apps/profiles/templates/profiles/_thermo_wide.html
 msgid "Next: level %(number)s"
-msgstr ""
+msgstr "הבאה: רמה %(number)s"
 
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "Contributions"
-msgstr ""
+msgstr "תרומות"
 
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "Verified hours"
-msgstr ""
+msgstr "שעות מאומתות"
 
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "Days volunteered"
-msgstr ""
+msgstr "ימי התנדבות"
 
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "Nonprofits"
@@ -163,252 +163,252 @@ msgstr "עמותות"
 
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "Causes"
-msgstr ""
+msgstr "תחומי פעילות"
 
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "Your profile fills in as hours are verified"
-msgstr ""
+msgstr "הפרופיל שלכם יתמלא ככל שהשעות יאומתו"
 
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "Only hours a nonprofit verifies count here."
-msgstr ""
+msgstr "כאן נספרות רק שעות שעמותה מאמתת."
 
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "Log hours"
-msgstr ""
+msgstr "רישום שעות"
 
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "No verified hours yet"
-msgstr ""
+msgstr "עדיין אין שעות מאומתות"
 
 #: apps/profiles/templates/profiles/_visibility.html
 msgid "Who can see your profile"
-msgstr ""
+msgstr "מי יכול לראות את הפרופיל שלכם"
 
 #: apps/profiles/templates/profiles/_visibility.html
 msgid "Nobody else can open this page. This is the default."
-msgstr ""
+msgstr "אף אחד אחר לא יכול לפתוח את הדף הזה. זו ברירת המחדל."
 
 #: apps/profiles/templates/profiles/_visibility.html
 msgid "Anyone who has your link can open it. Search engines are asked not to list it."
-msgstr ""
+msgstr "כל מי שיש לו את הקישור שלכם יכול לפתוח אותו. מנועי חיפוש מתבקשים לא להציג אותו בתוצאות."
 
 #: apps/profiles/templates/profiles/_visibility.html
 msgid "A public page shows your name, level, verified hours, days, the number of nonprofits and causes, and your badges. It never shows your email address, which nonprofits, dates or places. You can go back to private at any time."
-msgstr ""
+msgstr "דף ציבורי מציג את השם שלכם, את הרמה, את השעות המאומתות, את הימים, את מספר העמותות והמטרות ואת התגים שלכם. הוא לעולם אינו מציג את כתובת הדוא\"ל שלכם, את שמות העמותות, את התאריכים או את המקומות. אפשר לחזור לפרטיות בכל עת."
 
 #: apps/profiles/templates/profiles/_visibility.html
 msgid "Save"
-msgstr ""
+msgstr "שמירה"
 
 #: apps/profiles/templates/profiles/profile.html
 msgid "My profile"
-msgstr ""
+msgstr "הפרופיל שלי"
 
 #: apps/profiles/templates/profiles/profile.html
 msgid "Better Volunteer logo"
-msgstr ""
+msgstr "הלוגו של עדיף להתנדב"
 
 #: apps/profiles/templates/profiles/profile.html
 msgid "This is how others see your profile."
-msgstr ""
+msgstr "כך אחרים רואים את הפרופיל שלכם."
 
 #: apps/profiles/templates/profiles/profile.html
 msgid "Only you can see this page, because your profile is private."
-msgstr ""
+msgstr "רק אתם יכולים לראות את הדף הזה, מפני שהפרופיל שלכם פרטי."
 
 #: apps/profiles/templates/profiles/profile.html
 msgid "Back to my profile"
-msgstr ""
+msgstr "חזרה לפרופיל שלי"
 
 #: apps/profiles/views.py
 msgid "%(name)s on Better Volunteer"
-msgstr ""
+msgstr "%(name)s בעדיף להתנדב"
 
 #: apps/profiles/views.py
 msgid "%(level)s. Verified volunteer hours: %(hours)s."
-msgstr ""
+msgstr "%(level)s. שעות התנדבות מאומתות: %(hours)s."
 
 #: apps/profiles/views.py
 msgid "Choose who can see your profile."
-msgstr ""
+msgstr "יש לבחור מי יכול לראות את הפרופיל שלכם."
 
 #: apps/profiles/views.py
 msgid "Your profile is public: anyone with the link can see it."
-msgstr ""
+msgstr "הפרופיל שלכם פומבי: כל מי שיש לו את הקישור יכול לראות אותו."
 
 #: apps/profiles/views.py
 msgid "Your profile is private: only you can see it."
-msgstr ""
+msgstr "הפרופיל שלכם פרטי: רק אתם יכולים לראות אותו."
 
 #: apps/profiles/templates/profiles/_join.html
 msgid "Log in"
-msgstr ""
+msgstr "התחברות"
 
 #: apps/profiles/templates/profiles/_header.html
 msgid "Profile photo"
-msgstr ""
+msgstr "תמונת פרופיל"
 
 #: apps/profiles/templates/profiles/_pictures.html
 msgid "Photo and banner"
-msgstr ""
+msgstr "תמונה ובאנר"
 
 #: apps/profiles/templates/profiles/_pictures.html
 msgid "Your profile photo"
-msgstr ""
+msgstr "תמונת הפרופיל שלכם"
 
 #: apps/profiles/templates/profiles/_pictures.html
 msgid "Shown on your public page. Others see initials when you have no photo."
-msgstr ""
+msgstr "מוצג בדף הציבורי שלכם. אחרים רואים ראשי תיבות כשאין לכם תמונה."
 
 #: apps/profiles/templates/profiles/_pictures.html
 msgid "You have no photo yet, so your initials show."
-msgstr ""
+msgstr "עדיין אין לכם תמונה, ולכן מוצגים ראשי התיבות שלכם."
 
 #: apps/profiles/templates/profiles/_pictures.html
 msgid "Replace the photo"
-msgstr ""
+msgstr "החלפת התמונה"
 
 #: apps/profiles/templates/profiles/_pictures.html
 msgid "Add a photo"
-msgstr ""
+msgstr "הוספת תמונה"
 
 #: apps/profiles/templates/profiles/_pictures.html
 msgid "Remove the photo"
-msgstr ""
+msgstr "הסרת התמונה"
 
 #: apps/profiles/templates/profiles/_pictures.html
 msgid "Your profile banner"
-msgstr ""
+msgstr "הבאנר שלכם בפרופיל"
 
 #: apps/profiles/templates/profiles/_pictures.html
 msgid "Profile banner"
-msgstr ""
+msgstr "באנר פרופיל"
 
 #: apps/profiles/templates/profiles/_pictures.html
 msgid "Shown above your name on your public page."
-msgstr ""
+msgstr "מוצג מעל השם בדף הציבורי שלכם."
 
 #: apps/profiles/templates/profiles/_pictures.html
 msgid "You have no banner yet. A banner is a wide strip above your name."
-msgstr ""
+msgstr "עדיין אין לכם באנר. באנר הוא רצועה רחבה מעל השם שלכם."
 
 #: apps/profiles/templates/profiles/_pictures.html
 msgid "Replace the banner"
-msgstr ""
+msgstr "החלפת הבאנר"
 
 #: apps/profiles/templates/profiles/_pictures.html
 msgid "Add a banner"
-msgstr ""
+msgstr "הוספת באנר"
 
 #: apps/profiles/templates/profiles/_pictures.html
 msgid "Remove the banner"
-msgstr ""
+msgstr "הסרת הבאנר"
 
 #: apps/profiles/templates/profiles/_pictures.html
 msgid "Your photo and banner show to others only while your profile is public, and anyone who can see them can report them. Removing one deletes it."
-msgstr ""
+msgstr "התמונה והבאנר שלכם מוצגים לאחרים רק בזמן שהפרופיל שלכם פומבי, וכל מי שיכול לראות אותם יכול לדווח עליהם. הסרה של אחד מהם מוחקת אותו."
 
 #: apps/profiles/templates/profiles/_report_images.html
 msgid "Report a picture"
-msgstr ""
+msgstr "דיווח על תמונה"
 
 #: apps/profiles/templates/profiles/_report_images.html
 msgid "Report this photo"
-msgstr ""
+msgstr "דיווח על התמונה הזו"
 
 #: apps/profiles/templates/profiles/_report_images.html
 msgid "Report this banner"
-msgstr ""
+msgstr "דיווח על הבאנר הזה"
 
 #: apps/profiles/templates/profiles/picture.html
 msgid "Replace your profile photo"
-msgstr ""
+msgstr "החלפת תמונת הפרופיל שלכם"
 
 #: apps/profiles/templates/profiles/picture.html
 msgid "Add a profile photo"
-msgstr ""
+msgstr "הוספת תמונת פרופיל"
 
 #: apps/profiles/templates/profiles/picture.html
 msgid "Replace your profile banner"
-msgstr ""
+msgstr "החלפת תמונת הכותרת שלכם"
 
 #: apps/profiles/templates/profiles/picture.html
 msgid "Add a profile banner"
-msgstr ""
+msgstr "הוספת תמונת כותרת לפרופיל"
 
 #: apps/profiles/templates/profiles/picture.html
 msgid "Your photo is a square. Choose a picture, then the part of it to show."
-msgstr ""
+msgstr "תמונת הפרופיל שלכם היא ריבוע. בחרו תמונה, ואז את החלק שבה שיוצג."
 
 #: apps/profiles/templates/profiles/picture.html
 msgid "Your banner is a wide strip, three times as wide as it is tall. Choose a picture, then the part of it to show."
-msgstr ""
+msgstr "תמונת הכותרת שלכם היא רצועה רחבה, פי שלושה מגובהה. בחרו תמונה, ואז את החלק שבה שיוצג."
 
 #: apps/profiles/templates/profiles/picture.html
 msgid "Choose a picture"
-msgstr ""
+msgstr "בחירת תמונה"
 
 #: apps/profiles/templates/profiles/picture.html
 msgid "We cannot show a preview of this file. If you save it, the middle of the picture is used."
-msgstr ""
+msgstr "איננו יכולים להציג תצוגה מקדימה של הקובץ הזה. אם תשמרו אותו, ייעשה שימוש באמצע התמונה."
 
 #: apps/profiles/templates/profiles/picture.html
 msgid "Crop area"
-msgstr ""
+msgstr "אזור החיתוך"
 
 #: apps/profiles/templates/profiles/picture.html
 msgid "Zoom"
-msgstr ""
+msgstr "הגדלה"
 
 #: apps/profiles/templates/profiles/picture.html
 msgid "Drag the picture, or click it and use the arrow keys, to choose the part to show. Use Zoom to show less of it."
-msgstr ""
+msgstr "גררו את התמונה, או לחצו עליה והשתמשו במקשי החצים, כדי לבחור את החלק שיוצג. השתמשו ב\"הגדלה\" כדי להציג חלק קטן יותר ממנה."
 
 #: apps/profiles/templates/profiles/picture.html
 msgid "The middle of your picture is used. You can choose the part to show if JavaScript is on."
-msgstr ""
+msgstr "נעשה שימוש באמצע התמונה שלכם. אפשר לבחור את החלק שיוצג כאשר JavaScript מופעל."
 
 #: apps/profiles/templates/profiles/picture.html
 msgid "Save picture"
-msgstr ""
+msgstr "שמירת התמונה"
 
 #: apps/profiles/templates/profiles/picture.html
 msgid "Cancel"
-msgstr ""
+msgstr "ביטול"
 
 #: apps/profiles/templates/profiles/picture.html
 msgid "What we keep"
-msgstr ""
+msgstr "מה אנחנו שומרים"
 
 #: apps/profiles/templates/profiles/picture.html
 msgid "We keep only a new picture rebuilt from the pixels of yours. The location, the camera and the time hidden inside a photo are dropped, and your original is never stored."
-msgstr ""
+msgstr "אנו שומרים רק תמונה חדשה שנבנתה מחדש מהפיקסלים של התמונה שלכם. המיקום, המצלמה והזמן המוסתרים בתוך התמונה מוסרים, והמקור שלכם לעולם אינו נשמר."
 
 #: apps/profiles/templates/profiles/picture.html
 msgid "If you remove the picture it is deleted. A copy we could recover stays in our private storage for 7 days, and then it is gone."
-msgstr ""
+msgstr "אם תסירו את התמונה, היא תימחק. עותק שניתן לשחזר נשמר באחסון הפרטי שלנו למשך 7 ימים, ולאחר מכן הוא נמחק."
 
 #: apps/profiles/templates/profiles/picture.html
 msgid "Your picture is public only if your profile is public. Anyone who can see it can report it to our team."
-msgstr ""
+msgstr "התמונה שלכם פומבית רק אם הפרופיל שלכם פומבי. כל מי שיכול לראות אותה יכול לדווח עליה לצוות שלנו."
 
 #: apps/profiles/templates/profiles/picture.html
 msgid "This file is larger than %(mb)s MB. Choose a smaller picture."
-msgstr ""
+msgstr "הקובץ גדול מ-%(mb)s MB. בחרו תמונה קטנה יותר."
 
 #: apps/profiles/templates/profiles/picture.html
 msgid "JPEG, PNG or WebP, up to %(mb)s MB."
-msgstr ""
+msgstr "JPEG, PNG או WebP, עד %(mb)s MB."
 
 #: apps/profiles/views.py
 msgid "Choose a picture first."
-msgstr ""
+msgstr "יש לבחור תמונה תחילה."
 
 #: apps/profiles/views.py
 msgid "Your picture was saved."
-msgstr ""
+msgstr "התמונה שלכם נשמרה."
 
 #: apps/profiles/views.py
 msgid "Your picture was removed."
-msgstr ""
+msgstr "התמונה שלכם הוסרה."

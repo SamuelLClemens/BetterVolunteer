@@ -46,7 +46,7 @@ bettervolunteer.org (main address; bettervolunteer.com redirects to it): volunte
 - Visit counter (GoatCounter; fixed public pages, signed-out visitors, one host) → `apps/core/analytics.py` (`COUNTED`) and `data/analytics.json` (DRAFT; `enabled`, `hosts`); notes in `apps/core/NOTES.md`.
 - Security headers → `config/settings/base.py` (CSP, Permissions-Policy) and `apps/core/middleware.py`.
 - Add a language → `LANGUAGES` in `config/settings/base.py`, `LANGS` in `scripts/i18n.py` and `scripts/check_i18n.py`, the language in `data/languages.json` (draft) and in the markets of `data/markets.json` that offer it; then `i18n.py extract`, translate, `compile`. Make it live (`status` live and `reviewed_on`) only at 100% and after a native review: `check_i18n.py` fails otherwise.
-- Translation sweep → `i18n.py todo --lang he`, write translations into a fill file, `i18n.py fill <file>`, then `compile`.
+- Translation sweep → `i18n.py todo --lang he`, write translations into a fill file, `i18n.py fill <file>`, then `compile`; `stats` counts done, untranslated and fuzzy. A string with plural forms (blocktranslate with count, `ngettext`) shows `forms` and `examples` in `todo` and takes a list of one text per form in `fill`; `fill` rejects a text that breaks a placeholder, a tag or the form count (`scripts/i18n_forms.py`).
 
 ## Languages
 en (source), he and ar (right-to-left), ru, es, fr, pt-br, de, zh-hans, hi. Brand name "Better Volunteer"; Hebrew pages use "עדיף להתנדב". Machine translations await native review (slice T2). Only English is live (`data/languages.json`); the others are drafts: reachable by address with `noindex`, in no menu, hreflang or sitemap, until each is 100% translated and reviewed (L5b).
