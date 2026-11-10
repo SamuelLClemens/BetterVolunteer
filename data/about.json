@@ -1,0 +1,16 @@
+{
+  "_about": "DRAFT (slice L6b). The About page and the contact page. Each page is hidden (404, in no menu, footer or sitemap) until its switch `enabled` is true AND its data is complete: About needs a mission line and at least one named person; Contact needs an address. Text is one line per language; English is required and is the fallback. Owner supplies names, roles and the entity (docs/LAUNCH.md owner actions 2 and 6); legal item 42 for Omer Hanegbi or Omri Siri.",
+  "about": {
+    "enabled": false,
+    "legal_item": 42,
+    "mission": {},
+    "people": [],
+    "entity": ""
+  },
+  "contact": {
+    "enabled": false,
+    "legal_item": 42,
+    "address": "",
+    "form": true
+  }
+}

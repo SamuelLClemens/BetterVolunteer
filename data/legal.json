@@ -1,0 +1,27 @@
+{
+  "_about": "DRAFT (slice L6b). Legal texts, written by or approved by Omer Hanegbi or Omri Siri (legal item 42). A page shows only when `enabled` is true AND `version`, `approved_on` (YYYY-MM-DD), `approved_by` and at least one section are set; it then prints the version and date. Never put wording here that counsel has not approved. A section is {heading, body}: each a map of language code to text (English required, the fallback); body is a list of paragraphs. `privacy` adds its sections to the privacy page after the location part that is already live.",
+  "terms": {
+    "enabled": false,
+    "legal_item": 42,
+    "version": "",
+    "approved_on": "",
+    "approved_by": "",
+    "sections": []
+  },
+  "privacy": {
+    "enabled": false,
+    "legal_item": 42,
+    "version": "",
+    "approved_on": "",
+    "approved_by": "",
+    "sections": []
+  },
+  "accessibility": {
+    "enabled": false,
+    "legal_item": 42,
+    "version": "",
+    "approved_on": "",
+    "approved_by": "",
+    "sections": []
+  }
+}

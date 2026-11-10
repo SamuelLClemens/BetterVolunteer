@@ -19,8 +19,8 @@ HEAD = (
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
 )
 # The fixed public pages. Second item: what must hold for the page to be listed; None for always, the name of a launch gate
-# (apps/core/launch.py, read for the default market because a crawler has no cookie), "invite_only" while sign-up is by invitation
-# or "other_opportunities" once a switch of data/external-links.json or data/national-days.json is on.
+# (apps/core/launch.py, read for the default market because a crawler has no cookie), "invite_only" while sign-up is by invitation,
+# "other_opportunities" once a switch of data/external-links.json or data/national-days.json is on, or "public:<name>" once that page of apps/pages/public.py is open.
 PAGES = (
     ("pages:home", None),
     ("pages:nonprofits", None),
@@ -29,6 +29,10 @@ PAGES = (
     ("pages:levels", None),
     ("pages:plans", None),
     ("pages:privacy", None),
+    ("pages:about", "public:about"),
+    ("pages:terms", "public:terms"),
+    ("pages:accessibility", "public:accessibility"),
+    ("pages:contact", "public:contact"),
     ("waitlist:join", "invite_only"),
     ("events:list", "days"),
     ("events:calendar", "days"),
@@ -48,6 +52,10 @@ def _listed(condition, gates):
         from apps.pages import elsewhere
 
         return elsewhere.is_open()
+    if condition.startswith("public:"):  # L6b: a page that waits for its data and sign-off
+        from apps.pages import public
+
+        return public.is_open(condition.removeprefix("public:"))
     return getattr(gates, condition)
 
 

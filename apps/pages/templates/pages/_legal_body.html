@@ -1,0 +1,8 @@
+{# The approved sections of a legal page, then the version and the date it was approved. Include with `legal` (version, approved_on, sections). #}
+{% load i18n %}
+{% for section in legal.sections %}<article class="privacy" aria-labelledby="legal-{{ forloop.counter }}">
+  <h2 id="legal-{{ forloop.counter }}">{{ section.heading }}</h2>
+  {% for paragraph in section.body %}<p>{{ paragraph }}</p>{% endfor %}
+</article>
+{% endfor %}
+<p class="privacy legal-version">{% blocktranslate trimmed with version=legal.version date=legal.approved_on|date:"DATE_FORMAT" %}Version {{ version }}, approved {{ date }}.{% endblocktranslate %}</p>

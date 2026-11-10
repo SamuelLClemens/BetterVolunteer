@@ -1,0 +1,18 @@
+{# Contact (L6b): the address and a form whose messages reach staff in the admin; a 404 until its switch is on and an address is set. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Contact" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "How to reach the Better Volunteer team." %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'waitlist/waitlist.css' %}">{% endblock %}
+{% block main_class %}auth waitlist{% endblock %}
+{% block content %}
+<h1>{% translate "Contact us" %}</h1>
+<p class="auth-intro">{% if form %}{% blocktranslate trimmed %}Write to <a href="mailto:{{ address }}">{{ address }}</a> or use the form.{% endblocktranslate %}{% else %}{% blocktranslate trimmed %}Write to <a href="mailto:{{ address }}">{{ address }}</a>.{% endblocktranslate %}{% endif %}</p>
+{% if form %}<form class="form" method="post" action="{% url 'pages:contact' %}">
+  {% csrf_token %}
+  <div class="wl-trap" aria-hidden="true"><label for="wl-extra">{% translate "Leave this field empty" %}</label><input type="text" name="{{ honeypot }}" id="wl-extra" tabindex="-1" autocomplete="off" value=""></div>
+  {% include "accounts/_fields.html" %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Send message" %}</button></div>
+</form>{% endif %}
+<p class="aside"><a href="{% url 'pages:privacy' %}">{% translate "How we handle your data" %}</a></p>
+{% endblock %}

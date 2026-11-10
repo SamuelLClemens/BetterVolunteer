@@ -8,7 +8,7 @@
 <section class="page-head" aria-labelledby="page-title">
   <p class="eyebrow">{% translate "Privacy" %}</p>
   <h1 id="page-title">{% translate "Your privacy" %}</h1>
-  <p class="lead">{% translate "This page says what we do with your phone's location and how we count visits. The other parts of our privacy notice are still being reviewed and will be added here." %}</p>
+  <p class="lead">{% if notice %}{% translate "This page says what we do with your data, including your phone's location when you check in and how we count visits." %}{% else %}{% translate "This page says what we do with your phone's location and how we count visits. The other parts of our privacy notice are still being reviewed and will be added here." %}{% endif %}</p>
 </section>
 <article class="privacy" aria-labelledby="location-title">
   <h2 id="location-title">{% translate "Your location when you check in" %}</h2>
@@ -47,4 +47,5 @@
   <h2 id="visits-title">{% translate "Counting visits" %}</h2>
   <p>{% translate "If you are not signed in, we count visits to our public pages with GoatCounter, a service that says it stores no IP address and sets no cookie." %}</p>
 </article>
+{% if notice %}{% include "pages/_legal_body.html" with legal=notice %}{% endif %}
 {% endblock %}

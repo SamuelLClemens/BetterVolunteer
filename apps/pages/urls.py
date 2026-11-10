@@ -1,7 +1,6 @@
 """URLs for public pages, mounted under each language prefix (paths and names: docs/SITEMAP.md)."""
 
 from django.urls import path
-from django.views.generic import TemplateView
 
 from apps.levels import views as levels
 from apps.sponsors import views as sponsors
@@ -14,11 +13,12 @@ urlpatterns = [
     path("nonprofits/", views.nonprofits, name="nonprofits"),
     path("businesses/", views.businesses, name="businesses"),
     path("other-opportunities/", views.other_opportunities, name="other_opportunities"),
-    path(
-        "privacy/",
-        TemplateView.as_view(template_name="pages/privacy.html"),
-        name="privacy",
-    ),
+    path("privacy/", views.privacy, name="privacy"),
+    path("about/", views.about, name="about"),
+    path("terms/", views.terms, name="terms"),
+    path("accessibility/", views.accessibility, name="accessibility"),
+    path("contact/", views.contact, name="contact"),
+    path("contact/thanks/", views.contact_thanks, name="contact_thanks"),
     path("levels/", levels.ladder, name="levels"),  # the ladder is built in apps/levels (slice C9)
     path("plans/", sponsors.plans, name="plans"),  # the plans are built in apps/sponsors (slice D1)
 ]

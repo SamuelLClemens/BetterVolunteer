@@ -1,0 +1,13 @@
+{# Terms (L6b): the approved text from data/legal.json; a 404 until its switch is on and the text is complete. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Terms" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "The terms for using Better Volunteer." %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'pages/privacy.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Terms" %}</p>
+  <h1 id="page-title">{% translate "Terms" %}</h1>
+</section>
+{% include "pages/_legal_body.html" %}
+{% endblock %}

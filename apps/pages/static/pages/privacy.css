@@ -25,3 +25,14 @@
 .privacy p {
   margin: 0;
 }
+
+/* About and legal pages (L6b): paragraphs and the version line breathe. */
+.privacy p,
+.privacy .people {
+  margin-block: 0 var(--s-3);
+}
+
+.legal-version {
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+}
