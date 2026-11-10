@@ -3,27 +3,29 @@
 {% load i18n static %}
 {% block title %}{% translate "Hours report" %} · {{ org.name }} · {{ block.super }}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'hours/hours.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
 {% block content %}
-<section class="page-head for-nonprofits" aria-labelledby="page-title">
-  <p class="eyebrow">{{ org.name }}</p>
-  <h1 id="page-title">{% translate "Hours report" %}</h1>
-  <p class="lead">{% translate "Verified hours for a range of dates, as a file a spreadsheet opens. It lists display names, never email addresses, and changes nothing." %}</p>
-</section>
+<h1>{% translate "Hours report" %} · {{ org.name }}</h1>
+<p class="auth-intro">{% translate "Verified hours for a range of dates, as a file a spreadsheet opens. It lists display names, never email addresses, and changes nothing." %}</p>
 <section class="panel" aria-labelledby="range-title">
   <h2 id="range-title">{% translate "Dates" %}</h2>
-  <form method="get">
-    <label for="report-start">{% translate "First date" %}</label>
-    <input id="report-start" type="date" name="start" value="{{ start }}" required>
-    <label for="report-end">{% translate "Last date" %}</label>
-    <input id="report-end" type="date" name="end" value="{{ end }}" required>
-    <button class="btn" type="submit">{% translate "Show the total" %}</button>
+  <form class="form" method="get">
+    <div class="field">
+      <label for="report-start">{% translate "First date" %}</label>
+      <input id="report-start" type="date" name="start" value="{{ start }}" required>
+    </div>
+    <div class="field">
+      <label for="report-end">{% translate "Last date" %}</label>
+      <input id="report-end" type="date" name="end" value="{{ end }}" required>
+    </div>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Show the total" %}</button></div>
   </form>
   {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
 </section>
 {% if chosen and not error %}<section class="panel" aria-labelledby="total-title">
   <h2 id="total-title">{% translate "Verified hours" %}</h2>
   {% if count %}<p>{% blocktranslate trimmed count count=count with length=length %}{{ count }} entry, {{ length }} in all.{% plural %}{{ count }} entries, {{ length }} in all.{% endblocktranslate %}</p>
-  <p><a class="btn" href="{% url 'hours:report_csv' org=org.slug %}?start={{ start }}&amp;end={{ end }}">{% translate "Download the file" %}</a></p>
+  <p><a class="btn btn-primary" href="{% url 'hours:report_csv' org=org.slug %}?start={{ start }}&amp;end={{ end }}">{% translate "Download the file" %}</a></p>
   {% else %}<p>{% translate "No verified hours fall in these dates." %}</p>{% endif %}
 </section>{% endif %}
 <p class="aside"><a href="{% url 'hours:queue' org=org.slug %}">{% translate "Back to verifying hours" %}</a></p>
