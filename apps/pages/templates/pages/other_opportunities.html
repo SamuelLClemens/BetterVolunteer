@@ -1,0 +1,34 @@
+{# Other opportunities (R1a): the volunteering platforms of the visitor's market, each a link to the platform's own page, then the few dated national days. Better Volunteer does not run or check any of it. Data: data/external-links.json and data/national-days.json, each behind its own switch. #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Other volunteer opportunities" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Other places to find volunteer opportunities, and the national volunteering days coming up." %}{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow">{{ market_name }}</p>
+  <h1 id="page-title">{% translate "Other volunteer opportunities" %}</h1>
+  <p class="lead">{% translate "These are run by other organizations, not by Better Volunteer, and we have not checked them. Hours you log there do not count here." %}</p>
+</section>
+
+{% if platforms %}<section class="section" aria-labelledby="places-title">
+  <h2 id="places-title">{% translate "Where to look" %}</h2>
+  <ul class="cards">{% for platform in platforms %}
+    <li class="card"><h3><a href="{{ platform.link }}" target="_blank" rel="noopener nofollow">{{ platform.name }}<span class="visually-hidden"> {% translate "(opens in a new tab)" %}</span></a></h3><p>{{ platform.text }}</p></li>{% endfor %}
+  </ul>
+</section>{% endif %}
+
+{% if days %}<section class="section" aria-labelledby="coming-title">
+  <h2 id="coming-title">{% translate "Coming up" %}</h2>
+  <ul class="cards">{% for day in days %}
+    <li class="card"><h3><a href="{{ day.link }}" target="_blank" rel="noopener nofollow">{{ day.title }}<span class="visually-hidden"> {% translate "(opens in a new tab)" %}</span></a></h3>
+      <p><strong>{% if day.through %}{% blocktranslate trimmed with first=day.date|date:"DATE_FORMAT" last=day.through|date:"DATE_FORMAT" %}{{ first }} to {{ last }}{% endblocktranslate %}{% else %}{{ day.date|date:"DATE_FORMAT" }}{% endif %}</strong></p>
+      <p>{{ day.summary }}</p>
+      <p class="help">{% blocktranslate trimmed with source=day.source %}Source: {{ source }}{% endblocktranslate %}</p></li>{% endfor %}
+  </ul>
+</section>{% endif %}
+
+<nav class="section cross" aria-label="{% translate 'Other ways to take part' %}">
+  {% include "pages/_volunteer_link.html" %}
+  <a href="{% url 'pages:nonprofits' %}">{% translate "Run a nonprofit? See how to post a volunteer day" %}</a>
+</nav>
+{% endblock %}

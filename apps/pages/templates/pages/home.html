@@ -28,6 +28,7 @@
     </ul>
   </div>
 </section>
+{% if other_opportunities_open %}<nav class="section cross" aria-label="{% translate 'Other ways to take part' %}"><a href="{% url 'pages:other_opportunities' %}">{% translate "Want to volunteer now? See other places to look" %}</a></nav>{% endif %}
 
 {% include "pages/_registers.html" %}
 
