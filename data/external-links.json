@@ -1,0 +1,54 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "R1a (apps/pages/elsewhere.py, docs/RESEARCH.md 6.9): the volunteering platforms the page /other-opportunities/ names, with one line of our own words each and a link to the platform's own page. Nothing is copied but the name and the link. Each link was opened on 2026-11-10 and answered 200. SWITCH, OFF: `enabled` stays false until Omer Hanegbi or Omri Siri answer legal item 60 (naming and linking third-party platforms); while it is false the platform list is not shown, and with `enabled` false here and in data/national-days.json the page answers 404 and is in no menu and no sitemap. `text` keeps one entry per live language; the page falls back to English for a language without one, and a test fails when a live language has none. A build session edits this file in a pull request: no admin screen, no staff entry.",
+  "enabled": false,
+  "legal_item": 60,
+  "markets": {
+    "US": [
+      {
+        "name": "Idealist",
+        "link": "https://www.idealist.org/en/volunteer",
+        "text": {
+          "en": "A large directory of volunteer roles that nonprofits post, on-site and online."
+        }
+      },
+      {
+        "name": "Points of Light Engage",
+        "link": "https://engage.pointsoflight.org/",
+        "text": {
+          "en": "A search for volunteer opportunities near you, run by Points of Light."
+        }
+      },
+      {
+        "name": "JustServe",
+        "link": "https://www.justserve.org/",
+        "text": {
+          "en": "A free service that lists community service projects that local organizations post."
+        }
+      },
+      {
+        "name": "volunteer.gov",
+        "link": "https://www.volunteer.gov/s/",
+        "text": {
+          "en": "Volunteer roles on public lands, from the federal land agencies."
+        }
+      }
+    ],
+    "IL": [
+      {
+        "name": "Ruach Tova",
+        "link": "https://www.ruachtova.org.il/en/",
+        "text": {
+          "en": "Israel's largest database of nonprofits, with a search for volunteering that matches you to a place."
+        }
+      },
+      {
+        "name": "The Israeli Volunteering Council",
+        "link": "https://ivolunteer.org.il/",
+        "text": {
+          "en": "The umbrella body for volunteering in Israel (the site is in Hebrew)."
+        }
+      }
+    ]
+  }
+}

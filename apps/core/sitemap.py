@@ -19,11 +19,13 @@ HEAD = (
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
 )
 # The fixed public pages. Second item: what must hold for the page to be listed; None for always, the name of a launch gate
-# (apps/core/launch.py, read for the default market because a crawler has no cookie) or "invite_only" while sign-up is by invitation.
+# (apps/core/launch.py, read for the default market because a crawler has no cookie), "invite_only" while sign-up is by invitation
+# or "other_opportunities" once a switch of data/external-links.json or data/national-days.json is on.
 PAGES = (
     ("pages:home", None),
     ("pages:nonprofits", None),
     ("pages:businesses", None),
+    ("pages:other_opportunities", "other_opportunities"),
     ("pages:levels", None),
     ("pages:plans", None),
     ("pages:privacy", None),
@@ -40,6 +42,12 @@ def _listed(condition, gates):
         return True
     if condition == "invite_only":
         return settings.INVITE_ONLY
+    if (
+        condition == "other_opportunities"
+    ):  # R1a: the page exists only while a switch in its data files is on
+        from apps.pages import elsewhere
+
+        return elsewhere.is_open()
     return getattr(gates, condition)
 
 

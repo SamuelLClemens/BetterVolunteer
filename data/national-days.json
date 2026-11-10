@@ -1,0 +1,59 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "R1a (apps/pages/elsewhere.py, docs/RESEARCH.md 6.9 and 6.10): the few dated national volunteering moments the page /other-opportunities/ lists under Coming up, each in our own words with the organiser's own page as the link. Edited by a build session in a pull request: no admin screen, no staff entry, nothing copied. `date` is the day (or the first day), `through` the last day of a longer period, `expires` the last day the entry is shown (it leaves the list the day after), `markets` the countries that see it. Each date and link was read on the organiser's own page on 2026-11-10 (the organiser named in `source`). SWITCH, OFF: `enabled` stays false until Omer Hanegbi or Omri Siri answer legal item 59 (listing another body's dated event in our own words with a link back); with `enabled` false here and in data/external-links.json the page answers 404. Left out because the organiser's page could not be opened (HTTP 403): the Martin Luther King Jr. Day of Service, third Monday of January, americorps.gov. `text` keeps one entry per live language for `title` and `summary`; English is the fallback and a test fails when a live language has none.",
+  "enabled": false,
+  "legal_item": 59,
+  "days": [
+    {
+      "id": "international-volunteer-day-2026",
+      "title": { "en": "International Volunteer Day" },
+      "summary": { "en": "The United Nations' yearly day to recognize volunteers around the world, on 5 December." },
+      "date": "2026-12-05",
+      "expires": "2026-12-05",
+      "markets": ["US", "IL"],
+      "source": "United Nations",
+      "link": "https://www.un.org/en/observances/volunteer-day"
+    },
+    {
+      "id": "giving-tuesday-2026",
+      "title": { "en": "GivingTuesday" },
+      "summary": { "en": "A global day of giving that follows Thanksgiving; time and skills count as well as money." },
+      "date": "2026-12-01",
+      "expires": "2026-12-01",
+      "markets": ["US"],
+      "source": "GivingTuesday",
+      "link": "https://www.givingtuesday.org/"
+    },
+    {
+      "id": "global-volunteer-month-2027",
+      "title": { "en": "Global Volunteer Month" },
+      "summary": { "en": "All of April, a month to find a volunteer opportunity or organize a project." },
+      "date": "2027-04-01",
+      "through": "2027-04-30",
+      "expires": "2027-04-30",
+      "markets": ["US"],
+      "source": "Points of Light",
+      "link": "https://www.pointsoflight.org/global-volunteer-month/"
+    },
+    {
+      "id": "good-deeds-day-2027",
+      "title": { "en": "Good Deeds Day" },
+      "summary": { "en": "A worldwide day when millions of people do something good for others, on 11 April 2027." },
+      "date": "2027-04-11",
+      "expires": "2027-04-11",
+      "markets": ["US", "IL"],
+      "source": "Good Deeds Day",
+      "link": "https://www.good-deeds-day.org/"
+    },
+    {
+      "id": "national-public-lands-day-2027",
+      "title": { "en": "National Public Lands Day" },
+      "summary": { "en": "The largest one-day volunteer event for public lands, on the fourth Saturday of September." },
+      "date": "2027-09-25",
+      "expires": "2027-09-25",
+      "markets": ["US"],
+      "source": "National Environmental Education Foundation",
+      "link": "https://www.neefusa.org/what-we-do/conservation/national-public-lands-day"
+    }
+  ]
+}

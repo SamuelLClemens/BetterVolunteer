@@ -1,7 +1,9 @@
 """Public pages: the landing page, the nonprofit page and the business page."""
 
 from django.conf import settings
+from django.http import Http404
 from django.shortcuts import redirect, render
+from django.utils.translation import get_language
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
@@ -13,7 +15,7 @@ from apps.waitlist import config as waitlist_config
 from apps.waitlist.forms import PartnerForm, partner_initial
 from apps.waitlist.views import HONEYPOT
 
-from . import offer
+from . import elsewhere, offer
 
 
 def home(request):
@@ -54,3 +56,18 @@ def businesses(request):
         "purge_days": waitlist_config.settings().purge_unconfirmed_days,
     }
     return render(request, "pages/businesses.html", context)
+
+
+@require_safe
+def other_opportunities(request):
+    """Other opportunities (R1a): the volunteering platforms of the visitor's market with a link to each, then the few dated national days; Better Volunteer does not run or check them. A 404 while both switches of `data/external-links.json` and `data/national-days.json` are off (legal items 59 and 60)."""
+    if not elsewhere.is_open():
+        raise Http404("Other opportunities are not open yet")
+    market = markets.of(request)
+    code = get_language() or "en"
+    context = {
+        "platforms": elsewhere.platforms(market, code),
+        "days": elsewhere.coming_up(market, code),
+        "market_name": markets.name(market),
+    }
+    return render(request, "pages/other_opportunities.html", context)
