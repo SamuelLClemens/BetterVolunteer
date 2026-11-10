@@ -56,3 +56,27 @@ def test_static_files_and_the_health_check_are_left_out_of_the_visitor_count():
     assert reader.is_page(request("https://bettervolunteer.org/en/waitlist/"))
     assert not reader.is_page(request("https://bettervolunteer.org/static/app.css"))
     assert not reader.is_page(request("https://bettervolunteer.org/health"))
+
+
+def test_the_first_request_of_a_cold_started_instance_is_counted_for_it():
+    line = reader.parse(
+        entry(LINE.replace("up=300", "up=0").replace("seen=40", "seen=1"), "2026-11-05T12:00:08Z")
+    )
+
+    def served(stamp, url="https://bettervolunteer.org/en/", instance="abc"):
+        return {
+            "timestamp": stamp,
+            "labels": {"instanceId": instance},
+            "httpRequest": {"requestUrl": url, "remoteIp": "8.8.8.8"},
+        }
+
+    requests = [
+        served(
+            "2026-11-05T12:00:00Z"
+        ),  # received 8 s before the app finished booting: this instance's first request
+        served("2026-11-05T11:58:00Z"),  # two minutes earlier: an older process, not this one
+        served("2026-11-05T12:00:00Z", instance="other"),
+        served("2026-11-05T12:00:00Z", url="https://bettervolunteer.org/static/app.css"),
+        served("2026-11-05T12:00:30Z"),  # after the line: not yet counted by the diagnostic
+    ]
+    assert len(reader.served(requests, "abc", "main", line)) == 1

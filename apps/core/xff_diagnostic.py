@@ -12,8 +12,10 @@ from collections import Counter
 logger = logging.getLogger("bv.xffdiag")
 SALT = os.urandom(8)  # per process, never logged: a value is kept only as an 8-byte hash, in memory
 CAP = 20_000  # distinct values kept per position; a d-number at the cap means "at least this many"
-EVERY = 25  # besides every new shape, one line per this many requests of the main name (it carries the running d-numbers)
-FULL = 500  # any other host is logged on every request until it has sent this many (it is rare: the run.app address)
+EVERY = (
+    25  # once a host has sent FULL requests: one line per this many (a new shape is always logged)
+)
+FULL = 500  # every request of a host is logged, with its running d-numbers, until the host has sent this many: instances live minutes and serve a few pages
 MAX_SHAPES = 60  # a visitor writing odd headers cannot make this log grow without bound
 POSITIONS = (1, 2, 3)  # counted from the END of the header, the way allauth counts
 
@@ -82,7 +84,7 @@ class XffDiagnostic:
             if new:
                 self.shapes.add(shape)
             seen = self.seen[host]
-            if not new and seen % EVERY and (host == "main" or seen > FULL):
+            if not new and seen > FULL and seen % EVERY:
                 return
             counts = " ".join(f"d{place}={len(sets[place])}" for place in POSITIONS)
             up = int(time.monotonic() - self.started)
