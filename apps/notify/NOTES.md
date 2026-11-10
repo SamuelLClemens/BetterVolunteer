@@ -11,3 +11,6 @@ Moved out of `docs/HANDOFF.md` on 2026-11-05 so that no session reads it at star
 ## See also
 - `apps/hours/NOTES.md`: G1b and H1 (`selfreport.send_for_claim`, `hours/notices.py`).
 - `apps/waitlist/NOTES.md`: L1 (the confirmation email counts in `EmailDay`).
+
+## L8b
+- L8b adds two kinds in `daykinds.py`: `day_message` and `day_reminder` (both email-capable, in-app always, a member's choice and the day's ceiling apply as for every kind). Three limit fields were added to `limits.py` with defaults. Callers: `apps/events/messaging.py`, `reminders.py`.

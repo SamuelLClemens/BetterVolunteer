@@ -772,3 +772,61 @@ msgstr ""
 #: apps/events/templates/events/list.html
 msgid "Looking now? See other places to find volunteer opportunities"
 msgstr ""
+
+#: apps/events/messageview.py
+msgid "Your message went to %(count)s person. It is in their notices and, if they allow it, their email."
+msgid_plural "Your message went to %(count)s people. It is in their notices and, if they allow it, their email."
+msgstr[0] ""
+msgstr[1] ""
+
+#: apps/events/messaging.py
+msgid "Only owners, admins and coordinators can write to a day's volunteers."
+msgstr ""
+
+#: apps/events/messaging.py
+msgid "This day is not yours to write about."
+msgstr ""
+
+#: apps/events/messaging.py
+msgid "You can write only about a day that is open and has not ended."
+msgstr ""
+
+#: apps/events/messaging.py
+msgid "Write the message first."
+msgstr ""
+
+#: apps/events/messaging.py
+msgid "Keep the message to %(count)s characters or fewer."
+msgstr ""
+
+#: apps/events/messaging.py
+msgid "This day has had as many messages as are allowed in 24 hours. Try again tomorrow."
+msgstr ""
+
+#: apps/events/messaging.py
+msgid "Your organization has sent as many messages as are allowed in 24 hours."
+msgstr ""
+
+#: apps/events/messaging.py
+msgid "No one has signed up yet, so there is no one to write to."
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "Write to the people signed up"
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "Each person gets your message in their notices, and by email unless they turned that off. Say only what they need for the day. Never put a phone number or an address in it that is not public."
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "Message"
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "Send to everyone signed up"
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "Sent so far"
+msgstr ""

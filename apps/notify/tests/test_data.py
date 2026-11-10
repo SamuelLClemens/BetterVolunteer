@@ -18,7 +18,12 @@ def test_the_export_holds_every_notice_and_the_choices(volunteer):
     Recipient.objects.create(user=volunteer, language="he")
     part = accounts.export_data(volunteer)["notices"]
     assert part["email_language"] == "he"
-    assert part["email_off_for"] == ["correction_decided", "notes_sent"]
+    assert part["email_off_for"] == [
+        "correction_decided",
+        "day_message",
+        "day_reminder",
+        "notes_sent",
+    ]
     assert [(row["kind"], row["read"], row["facts"]["org"]) for row in part["notices"]] == [
         ("notes_sent", None, "Example Food Bank")
     ]

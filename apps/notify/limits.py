@@ -17,6 +17,9 @@ class Limits:
         int  # what Resend Free allows in all (shared with Mekong); shown to staff beside the count
     )
     shown: int  # notices listed on a member's page
+    messages_per_event: int = 3  # team messages to one day's volunteers in 24 hours (L8b)
+    messages_per_org: int = 10  # team messages from one nonprofit in one UTC day (L8b)
+    message_length: int = 500  # characters in one message (L8b)
 
 
 @cache
@@ -26,6 +29,9 @@ def limits():
         emails_per_day=min(data["notice_emails_per_day"], data["resend_free_per_day"]),
         resend_per_day=data["resend_free_per_day"],
         shown=data["notices_shown"],
+        messages_per_event=data.get("day_messages_per_event_per_day", 3),
+        messages_per_org=data.get("day_messages_per_org_per_day", 10),
+        message_length=data.get("day_message_length", 500),
     )
 
 

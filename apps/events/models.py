@@ -142,3 +142,22 @@ class SignUp(models.Model):
 
     def __str__(self):
         return f"{self.user} · {self.event}"
+
+
+class DayMessage(models.Model):
+    """One message a team sent to the people signed up for a day (L8b). Added to and never changed: it is the record the sending limits count, and the team sees what it sent."""
+
+    event = models.ForeignKey(Event, on_delete=models.CASCADE, related_name="messages")
+    sender = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    body = models.CharField(max_length=500)
+    recipients = models.PositiveIntegerField()  # people it went to when it was sent
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+        indexes = [models.Index(fields=["created_at"])]
+
+    def __str__(self):
+        return f"{self.event} · {self.created_at:%Y-%m-%d}"

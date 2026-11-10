@@ -8,6 +8,8 @@ from dataclasses import dataclass
 HOURS_DECIDED = "hours_decided"
 CORRECTION_DECIDED = "correction_decided"
 NOTES_SENT = "notes_sent"
+DAY_MESSAGE = "day_message"
+DAY_REMINDER = "day_reminder"
 
 # `link` is (URL name, keyword arguments): the page the notice is about, built when the notice is shown.
 Written = namedtuple("Written", "title body link")

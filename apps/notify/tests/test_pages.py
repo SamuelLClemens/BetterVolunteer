@@ -122,13 +122,23 @@ def test_saving_the_choices_turns_the_unticked_kinds_off_and_the_notice_stays(cl
     assert response.status_code == 302
     assert set(EmailOptOut.objects.filter(user=volunteer).values_list("kind", flat=True)) == {
         "correction_decided",
+        "day_message",
+        "day_reminder",
         "notes_sent",
     }
     page = client.get(reverse("notify:preferences")).content.decode()
     assert 'value="hours_decided" checked' in page and 'value="notes_sent" checked' not in page
     client.post(
         reverse("notify:preferences"),
-        {"email": ["notes_sent", "hours_decided", "correction_decided"]},
+        {
+            "email": [
+                "notes_sent",
+                "hours_decided",
+                "correction_decided",
+                "day_message",
+                "day_reminder",
+            ]
+        },
     )
     assert EmailOptOut.objects.count() == 0
     make_notice(volunteer)
@@ -139,7 +149,7 @@ def test_one_members_choices_never_change_another_members(client, volunteer, sec
     client.force_login(second_volunteer)
     client.post(reverse("notify:preferences"), {"email": []})
     assert not EmailOptOut.objects.filter(user=volunteer).exists()
-    assert EmailOptOut.objects.filter(user=second_volunteer).count() == 3
+    assert EmailOptOut.objects.filter(user=second_volunteer).count() == 5
 
 
 def test_a_notice_of_a_kind_that_no_longer_exists_is_listed_without_words(client, volunteer):

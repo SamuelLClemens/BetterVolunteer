@@ -86,6 +86,8 @@ does not exist yet.
 | `/o/<org>/manage/days/new/`, `…/<id>/`, `…/<id>/cancel/` | `events:new`, `events:edit`, `events:cancel` | post a day (new days only: Repeat every week or every month until a date at most a year on; every repeat is an ordinary day made at once and then stands alone, so editing or cancelling one never touches another; all or none, at most 100 upcoming days; L8a); edit it and see who signed up; cancel (POST only) | C4, L8a |
 | `/o/<org>/manage/days/<id>/code/` | `checkin:code` | the venue's rotating check-in QR code, for a screen at the entrance (the live board itself is on `events:manage`) | C7 |
 | `/o/<org>/manage/verify/` | `hours:queue` | verification queue | C6 |
+| `/o/<org>/manage/verify/report/`, `…/report.csv` | `hours:report`, `hours:report_csv` | hours report for a date range and its CSV (owner, admin, coordinator; 404 until `BV_HOURS_REPORT=1`) | L8b |
+| `/o/<org>/manage/days/<id>/message/` | `events:message` | POST: write to the people signed up for a day | L8b |
 | `/o/<org>/reviews/` | `ratings:reviews` | the public reviews of an approved nonprofit: average, aspect marks, the approval share once 5 coordinator ratings exist, each review with the nonprofit's one reply and a report form | C8 |
 | `/o/<org>/review/` | `ratings:write` | write, change or withdraw your review (needs verified hours there; not for its own team) and privately rate the coordinators who verified your hours | C8 |
 | `/o/<org>/review/delete/`, `…/rate/`, `/o/<org>/reviews/<id>/report/` | `ratings:delete`, `ratings:rate`, `ratings:report` | withdraw your review, save a private coordinator rating, report a review for staff (POST only) | C8 |
