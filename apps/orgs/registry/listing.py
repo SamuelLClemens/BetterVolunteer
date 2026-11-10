@@ -73,7 +73,7 @@ def _entries(country, text):
         return None
     found = RegistryEntry.objects.filter(country=country, status=RegistryStatus.ACTIVE)
     number = adapter.normalise(text)
-    if adapter.is_valid(number):
+    if adapter.is_listed(number):
         return found.filter(identifier=number)
     return _narrow(found, text, "name", "name_alt").order_by("name", "identifier")
 
@@ -174,7 +174,7 @@ def find_all(text):
 def lookup(country, number):
     """(adapter, match) for a number that is an active entry of a loaded register, or None: the page of an unclaimed nonprofit and the hours reported at it both start here."""
     adapter = registry.adapter(str(country).upper())
-    if adapter is None or not adapter.is_valid(adapter.normalise(number)):
+    if adapter is None or not adapter.is_listed(adapter.normalise(number)):
         return None
     match = adapter.lookup(adapter.normalise(number))
     if match is None or match.status != "active":

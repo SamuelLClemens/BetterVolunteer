@@ -14,8 +14,8 @@ case "$COUNTRY" in US|IL) ;; *) die "Say which country to load: US or IL (usage:
 EXTRA=""
 for option in "${@:2}"; do
   case "$option" in
-    --dry-run|--source=pub78|--source=bmf|--source=amutot|--source=endowments) EXTRA="${EXTRA},${option}" ;;
-    *) die "The only extra options are --dry-run and --source=pub78, bmf, amutot or endowments" ;;
+    --dry-run|--source=pub78|--source=bmf|--source=amutot|--source=endowments|--source=nces_schools|--source=imls_libraries|--source=il_authorities|--source=il_schools) EXTRA="${EXTRA},${option}" ;;
+    *) die "The only extra options are --dry-run and --source=pub78, bmf, amutot, endowments, nces_schools, imls_libraries, il_authorities or il_schools (the last four load only once data/registry_lists.json switches them on)" ;;
   esac
 done
 

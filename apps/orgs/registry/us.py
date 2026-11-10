@@ -8,7 +8,7 @@ import zipfile
 from django.utils.translation import gettext_lazy as _
 
 from ..models import RegistryKind, RegistryStatus
-from . import bmf
+from . import bmf, regions, us_public
 from .base import RegistryAdapter, Row, Source, place
 
 PUB78_URL = "https://apps.irs.gov/pub/epostcard/data-download-pub78.zip"
@@ -44,6 +44,26 @@ SOURCES = (
         "No licence or use restriction stated (a US federal publication)",
         (RegistryKind.GROUP_SUBORDINATE, RegistryKind.CHURCH),
     ),
+    Source(
+        "nces_schools",
+        _(
+            "National Center for Education Statistics, Common Core of Data (US Department of Education)"
+        ),
+        us_public.SCHOOLS_URL,
+        "Public domain, by the NCES disclaimer page (read 2026-11-10); OFF until legal item 51 is answered and data/registry_lists.json says so",
+        (RegistryKind.PUBLIC_SCHOOL,),
+        gate="nces_schools",
+        shape=us_public.SCHOOL_ID,
+    ),
+    Source(
+        "imls_libraries",
+        _("Institute of Museum and Library Services, Public Libraries Survey"),
+        us_public.LIBRARIES_URL,
+        "Public-use files, publicly available without restriction, citation required (IMLS pages, read 2026-11-10); OFF until legal item 52 is answered and data/registry_lists.json says so",
+        (RegistryKind.PUBLIC_LIBRARY,),
+        gate="imls_libraries",
+        shape=us_public.LIBRARY_ID,
+    ),
 )
 
 
@@ -58,6 +78,27 @@ class UnitedStatesAdapter(RegistryAdapter):
     source_name = _("IRS Publication 78")
     source_url = PUB78_URL
     sources = SOURCES
+    number_names = {
+        RegistryKind.PUBLIC_SCHOOL: _("NCES school ID"),
+        RegistryKind.PUBLIC_LIBRARY: _("IMLS library key"),
+    }
+
+    def region(self, city):
+        return regions.us_region(city)
+
+    def region_label(self, code):
+        return regions.US_REGIONS.get(code, code)
+
+    def city_label(self, city):
+        return regions.us_city(city)
+
+    def fetch_nces_schools(self, path=None):
+        """Rows for the open public schools of the NCES school directory: a local copy (csv or zip) when `path` is given, otherwise the NCES download. Loads only when switched on."""
+        return us_public.school_rows(us_public.lines(self, path, us_public.SCHOOLS_URL))
+
+    def fetch_imls_libraries(self, path=None):
+        """Rows for the public library systems of the IMLS file: a local copy (csv or zip) when `path` is given, otherwise the IMLS download. Loads only when switched on."""
+        return us_public.library_rows(us_public.lines(self, path, us_public.LIBRARIES_URL))
 
     def fetch_bmf(self, path=None):
         """Rows for the subordinates and churches of the EO BMF that Publication 78 lacks: a local copy when `path` is given, otherwise the IRS download."""

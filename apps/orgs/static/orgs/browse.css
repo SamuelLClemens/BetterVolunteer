@@ -1,0 +1,124 @@
+/* Browse the registers (L7): a grid of links with their counts, the trail above it, the letters and the page links (logical properties only, so right-to-left languages mirror). */
+.browse .browse-title {
+  margin-block: var(--s-5) var(--s-3);
+  font-size: var(--fs-2);
+  text-align: start;
+}
+
+.browse-trail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-2);
+  margin: 0 0 var(--s-3);
+  padding: 0;
+  list-style: none;
+}
+
+.browse-trail li + li::before {
+  content: "/";
+  margin-inline-end: var(--s-2);
+  color: var(--text-muted);
+}
+
+.browse-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+  gap: var(--s-2);
+  margin: 0 0 var(--s-4);
+  padding: 0;
+  list-style: none;
+}
+
+.browse-grid a,
+.browse-pager a,
+.browse-pager span,
+.browse-letters a {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-inline: var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.browse-grid a {
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.browse-grid a:hover,
+.browse-grid a:focus-visible,
+.browse-pager a:hover,
+.browse-pager a:focus-visible,
+.browse-letters a:hover,
+.browse-letters a:focus-visible {
+  border-color: var(--border-strong);
+}
+
+.browse-count {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.browse-letters,
+.browse-pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-block: var(--s-3);
+}
+
+.browse-letters a,
+.browse-pager a,
+.browse-pager span {
+  justify-content: center;
+  min-inline-size: 2.75rem;
+}
+
+.browse-pager [aria-current="page"] {
+  border-color: var(--border-strong);
+  font-weight: 700;
+}
+
+.browse-orgs {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-4);
+  padding: 0;
+  list-style: none;
+}
+
+.browse-orgs li {
+  position: relative;
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.browse-orgs h3 {
+  margin: 0;
+  font-size: var(--fs-1);
+  text-align: start;
+}
+
+.browse-orgs a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.browse-orgs p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+}
+
+@media (min-width: 800px) {
+  .browse-orgs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

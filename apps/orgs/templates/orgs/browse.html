@@ -1,0 +1,59 @@
+{# Browse the registers (L7): the regions of a country, the cities of a region, then the organizations of one city, 50 to a page, each level with its counts; the page is noindex. #}
+{% extends "core/base.html" %}
+{% load i18n static humanize %}
+{% block title %}{% if level == "organizations" %}{{ city_label }} · {{ region_label }} · {% elif level == "cities" %}{{ region_label }} · {% endif %}{% translate "Browse nonprofits" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Every organization in the official registers, by state or city." %}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}"><link rel="stylesheet" href="{% static 'orgs/browse.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-nonprofits" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Browse the registers" %}</p>
+  <h1 id="page-title">{% if level == "regions" %}{% blocktranslate with country=country_name %}Organizations listed in {{ country }}{% endblocktranslate %}{% elif level == "cities" %}{{ region_label }}{% else %}{{ city_label }}{% endif %}</h1>
+  <p class="lead">{% if level == "regions" %}{% blocktranslate with total=total|intcomma %}{{ total }} organizations from the official registers. Choose where to start, then a city, then the organization.{% endblocktranslate %}
+  {% elif level == "cities" %}{% blocktranslate with count=count|intcomma %}{{ count }} organizations here. Choose a city.{% endblocktranslate %}
+  {% else %}{% blocktranslate with count=count|intcomma %}{{ count }} organizations in this city, in name order.{% endblocktranslate %}{% endif %}</p>
+</section>
+
+<section class="section browse" aria-label="{% translate 'Browse' %}">
+  {% if trail %}<nav aria-label="{% translate 'Where you are' %}"><ol class="browse-trail">
+    {% for step in trail %}<li><a href="{{ step.url }}">{{ step.label }}</a></li>{% endfor %}
+  </ol></nav>{% endif %}
+
+  {% if level == "regions" %}
+  <h2 class="browse-title">{% if country == "US" %}{% translate "States" %}{% else %}{% translate "First letter of the city" %}{% endif %}</h2>
+  <ul class="browse-grid">{% for place in places %}
+    <li><a href="{{ place.url }}"><span>{{ place.label }}</span><span class="browse-count">{{ place.count|intcomma }}</span></a></li>{% endfor %}
+  </ul>
+
+  {% elif level == "cities" %}
+  {% if jump %}<nav class="browse-letters" aria-label="{% translate 'Jump to a letter' %}">{% for group in groups %}<a href="#letter-{{ forloop.counter }}">{% if group.letter == "-" %}#{% else %}{{ group.letter }}{% endif %}</a>{% endfor %}</nav>{% endif %}
+  {% for group in groups %}
+  {% if jump %}<h2 class="browse-title" id="letter-{{ forloop.counter }}">{% if group.letter == "-" %}{% translate "No city given" %}{% else %}{{ group.letter }}{% endif %}</h2>{% elif forloop.first %}<h2 class="browse-title">{% translate "Cities" %}</h2>{% endif %}
+  <ul class="browse-grid">{% for place in group.places %}
+    <li><a href="{{ place.url }}"><span>{{ place.label }}</span><span class="browse-count">{{ place.count|intcomma }}</span></a></li>{% endfor %}
+  </ul>
+  {% endfor %}
+
+  {% else %}
+  {% if slow %}<p class="notice" role="status">{% translate "That page took too long to load. Try again in a moment." %}</p>
+  {% else %}
+  <p class="help" role="status">{% blocktranslate with first=first|intcomma last=last|intcomma count=count|intcomma %}Showing {{ first }} to {{ last }} of {{ count }}.{% endblocktranslate %}</p>
+  <ul class="browse-orgs">{% for entry in entries %}
+    <li>
+      <h3><a href="{% url 'orgs:listed' country=entry.country number=entry.identifier %}">{{ entry.name }}</a></h3>
+      {% if entry.name_alt %}<p>{{ entry.name_alt }}</p>{% endif %}
+      <p class="find-meta">{{ entry.get_kind_display }}</p>
+    </li>{% endfor %}
+  </ul>
+  {% if pager %}<nav class="browse-pager" aria-label="{% translate 'Pages' %}">
+    {% if previous_url %}<a href="{{ previous_url }}" rel="prev">{% translate "Previous" %}</a>{% endif %}
+    {% for item in pager %}{% if item.gap %}<span aria-hidden="true">…</span>{% elif item.current %}<span aria-current="page">{{ item.n }}</span>{% else %}<a href="{{ item.url }}">{{ item.n }}</a>{% endif %}{% endfor %}
+    {% if next_url %}<a href="{{ next_url }}" rel="next">{% translate "Next" %}</a>{% endif %}
+  </nav>{% endif %}
+  {% endif %}
+  {% endif %}
+
+  <p class="help">{% blocktranslate with sources=sources %}Listed from the official registers: {{ sources }}. Better Volunteer has not checked these entries.{% endblocktranslate %}</p>
+  <p class="help"><a href="{{ find_url }}">{% translate "Rather search by name or register number?" %}</a>{% for other in switch %} · <a href="{{ other.url }}">{{ other.name }}</a>{% endfor %}</p>
+</section>
+{% endblock %}

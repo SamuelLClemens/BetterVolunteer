@@ -6,21 +6,22 @@ import zipfile
 
 from django.core.management.base import BaseCommand, CommandError
 
-from apps.orgs.registry import ADAPTERS, adapter_for, loader, size
+from apps.orgs.registry import ADAPTERS, adapter_for, browse, gate, loader, size
 
 
 class Command(BaseCommand):
     help = (
         "Download a country's official registers (US: IRS Publication 78, then the IRS EO BMF; IL: Registrar of Amutot "
         "with its public-benefit companies, then the Registrar of Endowments) and bring the registry table in line with them. "
-        "Safe to run again: unchanged rows are not rewritten."
+        "Safe to run again: unchanged rows are not rewritten. The further open lists (US schools and libraries, Israeli "
+        "authorities and institutions) are refused until data/registry_lists.json switches them on."
     )
 
     def add_arguments(self, parser):
         parser.add_argument("country", help="ISO country code: " + ", ".join(sorted(ADAPTERS)))
         parser.add_argument(
             "--source",
-            help="load only this list of the country (US: pub78, bmf; IL: amutot, endowments); default: every list, in that order",
+            help="load only this list of the country (US: pub78, bmf; IL: amutot, endowments; a further list only once switched on); default: every list that is on, in that order",
         )
         parser.add_argument(
             "--file",
@@ -60,14 +61,24 @@ class Command(BaseCommand):
             raise CommandError(
                 f"{adapter.country} has no list {source!r}. Its lists: {', '.join(keys)}."
             )
+        wanted = adapter.source(source) if source else None
+        if wanted and wanted.gate and not gate.is_on(wanted.gate):
+            raise CommandError(
+                f"The list {wanted.key!r} is switched off: it loads nothing until legal item "
+                f"{gate.legal_item(wanted.gate)} in docs/PLAN.md is answered and `enabled` is true "
+                f"for {wanted.gate!r} in data/registry_lists.json."
+            )
+        keys = [found.key for found in adapter.live_sources]
         if file and not source and len(keys) > 1:
             raise CommandError(f"Say which list the file is with --source ({', '.join(keys)}).")
         before = size.read()
         self.stdout.write(f"Size before: {size.describe(before)}.")
-        for found in [adapter.source(source)] if source else adapter.sources:
+        for found in [wanted] if wanted else adapter.live_sources:
             if not dry_run and (stop := size.room(size.read())):
                 raise CommandError(stop)
             self._load(adapter, found, file, limit, dry_run, force)
+            if not dry_run:
+                browse.invalidate(adapter.country)  # the browse counts are read again after a load
         self.stdout.write(f"Size after: {size.describe(size.read())}.")
 
     def _load(self, adapter, source, file, limit, dry_run, force):

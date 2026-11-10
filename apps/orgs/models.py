@@ -151,6 +151,30 @@ class RegistryKind(models.IntegerChoices):
     CHURCH = 4, _("Church")  # US: IRS EO BMF, foundation code 10
     COMPANY = 5, _("Public-benefit company")  # Israel: listed with the Registrar of Amutot
     ENDOWMENT = 6, _("Public endowment")  # Israel: Registrar of Endowments
+    PUBLIC_SCHOOL = (
+        7,
+        _("Public school"),
+    )  # US: NCES Common Core of Data (L7, off until legal item 51)
+    PUBLIC_LIBRARY = (
+        8,
+        _("Public library"),
+    )  # US: IMLS Public Libraries Survey (L7, off until legal item 52)
+    LOCAL_AUTHORITY = (
+        9,
+        _("Local authority"),
+    )  # Israel: data.gov.il municipal-authorities (L7, off until legal item 53)
+    EDUCATION_INSTITUTION = (
+        10,
+        _("Educational institution"),
+    )  # Israel: Ministry of Education institutions (L7, off until legal item 54)
+
+
+PUBLIC_KINDS = (
+    RegistryKind.PUBLIC_SCHOOL,
+    RegistryKind.PUBLIC_LIBRARY,
+    RegistryKind.LOCAL_AUTHORITY,
+    RegistryKind.EDUCATION_INSTITUTION,
+)  # institutions of the further lists: browsed and searched like the rest, never claimed as a nonprofit (L7)
 
 
 class RegistryEntry(models.Model):
@@ -167,6 +191,15 @@ class RegistryEntry(models.Model):
         max_length=200, blank=True
     )  # the other-language name, when the register gives one
     city = models.CharField(max_length=80, blank=True)
+
+    class Meta:
+        indexes = [
+            models.Index(
+                fields=["country", "city"],
+                condition=models.Q(status=RegistryStatus.ACTIVE),
+                name="registry_by_city",
+            )  # the browse pages: the cities of a country and the entries of one city (L7)
+        ]
 
     def __str__(self):
         return f"{self.country} {self.identifier} {self.name}"

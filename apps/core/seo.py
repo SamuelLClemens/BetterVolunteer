@@ -32,6 +32,7 @@ DISALLOWED = (
     "/*/join/",
     "/*/o/*/manage/",
     "/*/nonprofits/find/",
+    "/*/nonprofits/browse/",
     "/*/nonprofits/*/*/",
 )
 
