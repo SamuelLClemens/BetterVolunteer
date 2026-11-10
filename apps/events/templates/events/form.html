@@ -32,6 +32,18 @@
   {% else %}<p>{% translate "No one has signed up yet. Share the day's page so people can find it." %}</p>{% endif %}
   <p class="help"><a href="{{ event.get_absolute_url }}">{% translate "View the public page" %}</a></p>
 </section>
+{% if can_run and people and not event.is_cancelled and not event.has_ended %}<section class="panel" aria-labelledby="message-title">
+  <h2 id="message-title">{% translate "Write to the people signed up" %}</h2>
+  <p class="help">{% translate "Each person gets your message in their notices, and by email unless they turned that off. Say only what they need for the day. Never put a phone number or an address in it that is not public." %}</p>
+  <form class="form" method="post" action="{% url 'events:message' org=org.slug pk=event.pk %}">{% csrf_token %}
+    <div class="field">
+      <label for="message-text">{% translate "Message" %}</label>
+      <textarea id="message-text" name="message" rows="4" maxlength="500" required></textarea>
+    </div>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Send to everyone signed up" %}</button></div>
+  </form>
+  {% if sent %}<h3>{% translate "Sent so far" %}</h3><ul class="roster">{% for note in sent %}<li>{{ note.created_at|date:"SHORT_DATETIME_FORMAT" }}: {{ note.body }}</li>{% endfor %}</ul>{% endif %}
+</section>{% endif %}
 {% if form and not event.is_cancelled %}<section class="panel panel-danger" aria-labelledby="cancel-title">
   <h2 id="cancel-title">{% translate "Cancel this day" %}</h2>
   <p>{% translate "The page stays up marked as cancelled. This cannot be undone." %}</p>

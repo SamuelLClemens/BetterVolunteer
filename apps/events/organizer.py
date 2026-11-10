@@ -94,6 +94,7 @@ def edit(request, org, mine, pk):
                 return redirect("events:edit", org=org.slug, pk=event.pk)
     context = {"org": org, "form": form, "event": event, "can_run": can_run}
     context["people"] = services.roster(event)
+    context["sent"] = event.messages.all()[:10] if event else []
     context["listed"] = org.is_approved
     return render(request, "events/form.html", context)
 

@@ -10,7 +10,7 @@ from django.views.decorators.http import require_http_methods, require_safe
 from apps.orgs.access import manage
 from apps.orgs.services import RuleError
 
-from . import services
+from . import report, services
 from .models import HourEntry
 
 VERDICTS = {"verify": "verified", "decline": "declined"}
@@ -31,6 +31,7 @@ def queue(request, org, mine):
     context = {
         "org": org,
         "can_decide": services.may_decide(mine.role),
+        "report_open": report.is_open(),
         "me": request.user,
         "overdue": overdue,
         "waiting": waiting,

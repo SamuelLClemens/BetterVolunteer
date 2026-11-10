@@ -66,11 +66,17 @@ def test_a_member_who_turned_the_kind_off_still_gets_the_notice(org, volunteer, 
 
 def test_turning_one_kind_off_leaves_the_others_on(volunteer):
     notices.save_choices(volunteer, {"hours_decided", "notes_sent"})
-    assert set(EmailOptOut.objects.values_list("kind", flat=True)) == {"correction_decided"}
+    assert set(EmailOptOut.objects.values_list("kind", flat=True)) == {
+        "correction_decided",
+        "day_message",
+        "day_reminder",
+    }
     assert [(kind.slug, on) for kind, on in notices.choices(volunteer)] == [
         ("hours_decided", True),
         ("correction_decided", False),
         ("notes_sent", True),
+        ("day_message", False),
+        ("day_reminder", False),
     ]
 
 
