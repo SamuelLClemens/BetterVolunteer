@@ -3,6 +3,7 @@
 import gettext
 import importlib.util
 import json
+import re
 from datetime import date
 from pathlib import Path
 
@@ -211,3 +212,16 @@ def test_hebrew_python_ngettext_reads_a_hebrew_form():
     with translation.override("he"):
         one, two = monthgrid.label(date(2026, 11, 3), 1), monthgrid.label(date(2026, 11, 3), 2)
     assert one != two and "volunteer" not in one + two
+
+
+def test_the_image_copies_every_script_that_i18n_py_loads():
+    """The image runs `python scripts/i18n.py compile`; a sibling it loads but the Dockerfile leaves out fails the build (found in CI on L5b wave 1)."""
+    loaded = re.findall(
+        r'sibling\("(\w+)"\)', (ROOT / "scripts/i18n.py").read_text(encoding="utf-8")
+    )
+    copied = [
+        line
+        for line in (ROOT / "Dockerfile").read_text(encoding="utf-8").splitlines()
+        if line.startswith("COPY scripts/")
+    ]
+    assert loaded and all(any(f"scripts/{name}.py" in line for line in copied) for name in loaded)

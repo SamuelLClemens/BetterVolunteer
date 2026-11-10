@@ -18,7 +18,7 @@ COPY config/ config/
 COPY apps/ apps/
 COPY static/ static/
 COPY data/ data/
-COPY scripts/i18n.py scripts/i18n.py
+COPY scripts/i18n.py scripts/i18n_forms.py scripts/
 # Translation catalogues (.mo files are not committed) and hashed static files.
 RUN python scripts/i18n.py compile \
  && DJANGO_SETTINGS_MODULE=config.settings.prod \
