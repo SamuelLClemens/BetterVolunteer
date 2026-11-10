@@ -9,6 +9,10 @@
     <li><a href="{% url 'pages:nonprofits' %}">{% translate "For nonprofits" %}</a></li>
     <li><a href="{% url 'pages:businesses' %}">{% translate "For businesses" %}</a></li>
     <li><a href="{% url 'pages:privacy' %}">{% translate "Privacy" %}</a></li>
+    {% if "about" in open_pages %}<li><a href="{% url 'pages:about' %}">{% translate "About" %}</a></li>{% endif %}
+    {% if "terms" in open_pages %}<li><a href="{% url 'pages:terms' %}">{% translate "Terms" %}</a></li>{% endif %}
+    {% if "accessibility" in open_pages %}<li><a href="{% url 'pages:accessibility' %}">{% translate "Accessibility" %}</a></li>{% endif %}
+    {% if "contact" in open_pages %}<li><a href="{% url 'pages:contact' %}">{% translate "Contact" %}</a></li>{% endif %}
   </ul>
   <ul class="footer-langs" aria-label="{% translate 'Choose a language' %}">
     {% for alt in alternates %}<li><a href="{{ alt.url }}" hreflang="{{ alt.code }}" lang="{{ alt.code }}">{{ alt.name }}</a></li>

@@ -1,0 +1,12 @@
+{# After the contact form: the same words whether or not the message was kept. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Message received" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'waitlist/waitlist.css' %}">{% endblock %}
+{% block main_class %}auth waitlist{% endblock %}
+{% block content %}
+<h1>{% translate "Thank you" %}</h1>
+<p class="auth-intro">{% translate "We have your message and will answer by email." %}</p>
+<p class="aside"><a href="{% url 'pages:home' %}">{% translate "Back to the home page" %}</a></p>
+{% endblock %}

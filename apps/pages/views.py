@@ -1,21 +1,24 @@
-"""Public pages: the landing page, the nonprofit page and the business page."""
+"""Public pages: the landing page, the nonprofit page, the business page, other opportunities and the pages that wait for sign-off (About, Terms, Accessibility, Contact, privacy)."""
 
 from django.conf import settings
 from django.http import Http404
 from django.shortcuts import redirect, render
 from django.utils.translation import get_language
 from django.views.decorators.cache import never_cache
-from django.views.decorators.http import require_safe
+from django.views.decorators.http import require_http_methods, require_safe
 
 from apps.accounts.services import start_url
 from apps.core import markets
 from apps.orgs import door
 from apps.orgs.registry import browse as register
 from apps.waitlist import config as waitlist_config
+from apps.waitlist import throttle
 from apps.waitlist.forms import PartnerForm, partner_initial
-from apps.waitlist.views import HONEYPOT
+from apps.waitlist.views import HONEYPOT, TOO_MANY
 
-from . import elsewhere, offer
+from . import elsewhere, offer, public
+from .forms import ContactForm
+from .models import ContactMessage
 
 
 def home(request):
@@ -71,3 +74,79 @@ def other_opportunities(request):
         "market_name": markets.name(market),
     }
     return render(request, "pages/other_opportunities.html", context)
+
+
+def _must_be_open(name):
+    if not public.is_open(name):
+        raise Http404(f"The {name} page is not open yet")
+
+
+@require_safe
+def about(request):
+    """About (L6b): the mission, the named people and the entity, from data/about.json. A 404 until its switch is on and the data is complete."""
+    _must_be_open("about")
+    return render(request, "pages/about.html", public.about(get_language() or "en"))
+
+
+def _legal_page(name, template):
+    @require_safe
+    def view(request):
+        _must_be_open(name)
+        return render(request, template, {"legal": public.legal(name, get_language() or "en")})
+
+    view.__doc__ = f"The approved text of the {name} page (L6b), with its version and date; a 404 until its switch is on and the text is complete."
+    return view
+
+
+terms = _legal_page("terms", "pages/terms.html")
+accessibility = _legal_page("accessibility", "pages/accessibility.html")
+
+
+@require_safe
+def privacy(request):
+    """Privacy: the location part that is live, then (L6b) the approved full notice once its switch is on."""
+    extra = public.legal("privacy", get_language() or "en") if public.is_open("privacy") else None
+    return render(request, "pages/privacy.html", {"notice": extra})
+
+
+@require_http_methods(["GET", "POST"])
+@never_cache
+def contact(request):
+    """Contact (L6b): the address and a form whose messages are kept for staff in the admin. A 404 until its switch is on and an address is set. Same limits and honeypot as the waiting list."""
+    _must_be_open("contact")
+    info, status = public.contact(), 200
+    form = ContactForm(request.POST or None) if info["form"] else None
+    if form is not None and request.method == "POST":
+        if request.POST.get(HONEYPOT):
+            throttle.trapped(request)
+            return redirect(
+                "pages:contact_thanks"
+            )  # a script gets the usual answer and nothing is kept
+        if not throttle.client_ok(request, "contact"):
+            form.add_error(None, TOO_MANY)
+            status = 429
+        elif form.is_valid():
+            if not throttle.address_ok("contact", form.cleaned_data["email"]):
+                form.add_error(None, TOO_MANY)
+                status = 429
+            else:
+                data = form.cleaned_data
+                ContactMessage.objects.create(
+                    name=data["name"],
+                    email=data["email"],
+                    message=data["message"],
+                    language=get_language() or "",
+                )
+                return redirect("pages:contact_thanks")
+    context = {"address": info["address"], "form": form, "honeypot": HONEYPOT}
+    return render(request, "pages/contact.html", context, status=status)
+
+
+@require_safe
+@never_cache
+def contact_thanks(request):
+    """The same words after every send, including a script's."""
+    _must_be_open("contact")
+    response = render(request, "pages/contact_thanks.html")
+    response["X-Robots-Tag"] = "noindex"
+    return response

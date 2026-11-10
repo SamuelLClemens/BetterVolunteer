@@ -14,6 +14,7 @@ from django.utils import translation
 from django.utils.csp import build_policy
 
 from apps.core import analytics
+from apps.pages import public
 
 ROOT = Path(__file__).resolve().parents[3]
 VENDOR = ROOT / "apps" / "core" / "static" / "core" / "vendor" / "goatcounter"
@@ -37,13 +38,16 @@ class Scripts(HTMLParser):
 
 
 def built():
-    """The listed pages that exist today."""
+    """The listed pages that exist and are open today."""
     names = []
     for name in sorted(analytics.COUNTED):
         try:
             reverse(name)
         except NoReverseMatch:
             continue
+        short = name.removeprefix("pages:")
+        if short in public.HIDDEN and not public.is_open(short):
+            continue  # L6b: a page that waits for sign-off answers 404 until it is open
         names.append(name)
     return names
 

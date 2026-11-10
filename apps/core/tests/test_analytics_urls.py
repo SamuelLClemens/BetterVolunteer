@@ -7,6 +7,7 @@ from django.urls import URLResolver, get_resolver
 from django.urls.resolvers import RegexPattern
 
 from apps.core import analytics
+from apps.pages import public
 
 ENDPOINT = "https://bettervolunteer.goatcounter.com/count"
 SAMPLE = {
@@ -61,11 +62,15 @@ def test_the_fixed_list_holds_no_address_with_a_secret_or_an_id_and_none_that_ne
     db, client
 ):
     table = routes()
-    assert set(analytics.COUNTED) - table.keys() == {"pages:about"}  # until that page is built
+    assert set(analytics.COUNTED) - table.keys() == set()
     for name in analytics.COUNTED & table.keys():
         route, path = table[name]
         assert "<" not in route, f"{name} has a variable part in its address"
         response = client.get(path)
+        short = name.removeprefix("pages:")
+        if short in public.HIDDEN and not public.is_open(short):
+            assert response.status_code == 404, name  # L6b: waits for sign-off
+            continue
         assert response.status_code == 200, f"{name} needs more than a visit"
 
 

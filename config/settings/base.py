@@ -87,6 +87,7 @@ TEMPLATES = [
                 "apps.orgs.context.my_organizations",
                 "apps.notify.context.unread",
                 "apps.pages.context.other_opportunities",
+                "apps.pages.context.open_pages",
             ],
         },
     },

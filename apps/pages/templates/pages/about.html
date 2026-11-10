@@ -1,0 +1,19 @@
+{# About (L6b): the mission, the named people and the entity, from data/about.json; a 404 until its switch is on and the data is complete. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "About" %} · {{ block.super }}{% endblock %}
+{% block description %}{{ mission }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'pages/privacy.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "About" %}</p>
+  <h1 id="page-title">{% translate "About Better Volunteer" %}</h1>
+  <p class="lead">{{ mission }}</p>
+</section>
+<article class="privacy" aria-labelledby="people-title">
+  <h2 id="people-title">{% translate "The people behind it" %}</h2>
+  <ul class="people">{% for person in people %}<li><strong>{{ person.name }}</strong> · {{ person.role }}</li>{% endfor %}</ul>
+  {% if entity %}<p>{% blocktranslate trimmed with entity=entity %}Better Volunteer is run by {{ entity }}.{% endblocktranslate %}</p>{% endif %}
+  <p><a href="{% url 'pages:levels' %}">{% translate "See how levels and rewards work" %}</a></p>
+</article>
+{% endblock %}
