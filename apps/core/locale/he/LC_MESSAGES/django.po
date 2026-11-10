@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Language: he\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
 
 #: apps/core/nav.py
 msgid "Home"
@@ -223,16 +223,16 @@ msgstr "הלוגו של עדיף להתנדב: דמות מעופפת בגלימ�
 
 #: apps/core/templates/core/_lang_switcher.html
 msgid "Language and country"
-msgstr ""
+msgstr "שפה ומדינה"
 
 #: apps/core/templates/core/_lang_switcher.html
 msgid "Country"
-msgstr ""
+msgstr "מדינה"
 
 #: apps/core/templates/core/_market_switch.html
 msgid "Choose a country"
-msgstr ""
+msgstr "בחרו מדינה"
 
 #: apps/core/templates/core/_market_switch.html
 msgid "Use my browser's settings"
-msgstr ""
+msgstr "להשתמש בהגדרות הדפדפן שלי"

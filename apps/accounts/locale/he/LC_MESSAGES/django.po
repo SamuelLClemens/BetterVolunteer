@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Language: he\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
 
 #: apps/accounts/forms.py
 msgid "I am 18 years old or older"
@@ -271,15 +271,15 @@ msgstr "כדי להגן על החשבון שלכם, יש להתחבר שוב ל�
 
 #: apps/accounts/templates/account/base_confirm_code.html
 msgid "Confirm"
-msgstr ""
+msgstr "אישור"
 
 #: apps/accounts/templates/account/base_confirm_code.html
 msgid "Request new code"
-msgstr ""
+msgstr "בקשת קוד חדש"
 
 #: apps/accounts/templates/account/base_confirm_code.html
 msgid "Cancel"
-msgstr ""
+msgstr "ביטול"
 
 #: apps/accounts/templates/accounts/_waiting.html
 msgid "A sign-in code is waiting for you. <a href=\"%(waiting_url)s\">Finish entering your code</a> or start again below."
@@ -287,183 +287,183 @@ msgstr "ממתין לכם קוד התחברות. <a href=\"%(waiting_url)s\">ס�
 
 #: apps/accounts/middleware.py
 msgid "To protect your account, please log in again before changing how you sign in."
-msgstr ""
+msgstr "כדי להגן על החשבון שלכם, יש להתחבר שוב לפני שינוי אופן ההתחברות לחשבון."
 
 #: apps/accounts/templates/account/base_confirm_code.html
 msgid "We emailed %(recipient)s. If the email has a sign-in link, open it; it works on any device. If it shows a code, enter the code below. Both expire shortly."
-msgstr ""
+msgstr "שלחנו דוא\"ל אל %(recipient)s. אם בהודעה יש קישור להתחברות, פתחו אותו; הוא פועל בכל מכשיר. אם מופיע בה קוד, הזינו למטה את הקוד. שניהם פוקעים בקרוב."
 
 #: apps/accounts/templates/account/email/account_already_exists_message.txt
 msgid "Open this link to sign in to it. It works once, for 15 minutes, on any device:"
-msgstr ""
+msgstr "פתחו את הקישור כדי להתחבר לחשבון. הקישור פועל פעם אחת, למשך 15 דקות, בכל מכשיר:"
 
 #: apps/accounts/templates/account/email/account_already_exists_message.txt
 msgid "You can log in here:"
-msgstr ""
+msgstr "אפשר להתחבר כאן:"
 
 #: apps/accounts/templates/account/email/account_already_exists_message.txt
 msgid "If this was not you, you can ignore this email."
-msgstr ""
+msgstr "אם לא אתם ביקשתם זאת, אפשר להתעלם מהודעה זו."
 
 #: apps/accounts/templates/account/email/login_code_message.txt
 msgid "Open this link to sign in to Better Volunteer. It works once, for 15 minutes, on any device:"
-msgstr ""
+msgstr "פתחו את הקישור כדי להתחבר לעדיף להתנדב. הקישור פועל פעם אחת, למשך 15 דקות, בכל מכשיר:"
 
 #: apps/accounts/templates/account/email/login_code_message.txt
 msgid "Or, if you started on this computer, enter this code in the window you left open:"
-msgstr ""
+msgstr "או, אם התחלתם בתהליך במחשב הזה, הזינו את הקוד הזה בחלון שהשארתם פתוח:"
 
 #: apps/accounts/templates/account/email/login_code_message.txt
 msgid "Your sign-in code is listed below. Please enter it in your open browser window."
-msgstr ""
+msgstr "קוד ההתחברות שלכם מופיע למטה. יש להזין אותו בחלון הדפדפן הפתוח."
 
 #: apps/accounts/templates/account/email/login_code_message.txt
 msgid "If you did not ask to sign in, you can ignore this email. Nobody can get into your account without it."
-msgstr ""
+msgstr "אם לא ביקשתם להתחבר, אפשר להתעלם מהודעה זו. אף אחד לא יכול להיכנס לחשבון שלכם בלעדיה."
 
 #: apps/accounts/templates/accounts/link_confirm.html
 msgid "Sign in"
-msgstr ""
+msgstr "התחברות"
 
 #: apps/accounts/templates/accounts/link_confirm.html
 msgid "Sign me in"
-msgstr ""
+msgstr "להתחבר"
 
 #: apps/accounts/templates/accounts/link_confirm.html
 msgid "This link works once. If you did not ask for it, close this page."
-msgstr ""
+msgstr "הקישור פועל פעם אחת. אם לא ביקשתם אותו, סגרו את הדף."
 
 #: apps/accounts/templates/accounts/link_confirm.html
 msgid "Sign in to Better Volunteer as <strong>%(email)s</strong>?"
-msgstr ""
+msgstr "להתחבר לעדיף להתנדב בתור <strong>%(email)s</strong>?"
 
 #: apps/accounts/templates/accounts/link_expired.html
 msgid "Sign-in link"
-msgstr ""
+msgstr "קישור התחברות"
 
 #: apps/accounts/templates/accounts/link_expired.html
 msgid "This link no longer works"
-msgstr ""
+msgstr "הקישור הזה כבר לא פעיל"
 
 #: apps/accounts/templates/accounts/link_expired.html
 msgid "A sign-in link works once and only for 15 minutes. Ask for a new one and use the newest email."
-msgstr ""
+msgstr "קישור התחברות פועל פעם אחת בלבד, ורק למשך 15 דקות. בקשו קישור חדש והשתמשו בהודעה האחרונה."
 
 #: apps/accounts/templates/accounts/link_expired.html
 msgid "Get a new link"
-msgstr ""
+msgstr "קבלת קישור חדש"
 
 #: apps/accounts/templates/accounts/login.html
 msgid "Enter your email address and we will email you a link that signs you in. There is no password to remember."
-msgstr ""
+msgstr "הזינו את כתובת הדוא\"ל שלכם ונשלח אליכם בדוא\"ל קישור שמתחבר אתכם לחשבון. אין סיסמה לזכור."
 
 #: apps/accounts/templates/accounts/login.html
 msgid "Email me a sign-in link"
-msgstr ""
+msgstr "שלחו לי קישור התחברות בדוא\"ל"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "With a passkey you can log in with your fingerprint, face or screen lock, without waiting for an email."
-msgstr ""
+msgstr "באמצעות מפתח גישה אפשר להתחבר בטביעת אצבע, בזיהוי פנים או בנעילת מסך, בלי לחכות להודעה בדוא\"ל."
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Authenticator app"
-msgstr ""
+msgstr "אפליקציית אימות"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "On. After your emailed link you enter a 6-digit code from your authenticator app."
-msgstr ""
+msgstr "דולק. לאחר הקישור שנשלח בדוא\"ל, הזינו קוד בן 6 ספרות מאפליקציית האימות שלכם."
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Recovery codes"
-msgstr ""
+msgstr "קודי שחזור"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Turn off"
-msgstr ""
+msgstr "כיבוי"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Add one more step for extra safety: after your emailed link you enter a 6-digit code from an app such as Google Authenticator."
-msgstr ""
+msgstr "הוסיפו שלב נוסף לביטחון: אחרי הקישור שנשלח בדוא\"ל, הזינו קוד בן 6 ספרות מאפליקציה כגון Google Authenticator."
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Set up an authenticator app"
-msgstr ""
+msgstr "הגדרת אפליקציית אימות"
 
 #: apps/accounts/templates/mfa/authenticate.html
 msgid "One more step"
-msgstr ""
+msgstr "שלב נוסף"
 
 #: apps/accounts/templates/mfa/authenticate.html
 msgid "Enter the 6-digit code from your authenticator app. If you lost your phone, enter one of your recovery codes."
-msgstr ""
+msgstr "הזינו את הקוד בן 6 הספרות מאפליקציית האימות. אם אבד הטלפון, הזינו אחד מקודי השחזור שלכם."
 
 #: apps/accounts/templates/mfa/recovery_codes/generate.html
 msgid "Make new recovery codes?"
-msgstr ""
+msgstr "ליצור קודי שחזור חדשים?"
 
 #: apps/accounts/templates/mfa/recovery_codes/generate.html
 msgid "Your current codes will stop working."
-msgstr ""
+msgstr "הקודים הנוכחיים שלכם יפסיקו לפעול."
 
 #: apps/accounts/templates/mfa/recovery_codes/generate.html
 msgid "You will get ten codes. Each works once."
-msgstr ""
+msgstr "תקבלו עשרה קודים. כל אחד פועל פעם אחת."
 
 #: apps/accounts/templates/mfa/recovery_codes/generate.html
 msgid "Make new codes"
-msgstr ""
+msgstr "יצירת קודים חדשים"
 
 #: apps/accounts/templates/mfa/recovery_codes/index.html
 msgid "If you lose your phone, type one of these codes instead of the app code. Each code works once. Keep them somewhere safe and private, such as a password manager or a printout."
-msgstr ""
+msgstr "אם תאבדו את הטלפון, הקלידו אחד מהקודים האלה במקום קוד האפליקציה. כל קוד פועל פעם אחת. שמרו אותם במקום בטוח ופרטי, כמו מנהל סיסמאות או הדפסה."
 
 #: apps/accounts/templates/mfa/recovery_codes/index.html
 msgid "Download the codes"
-msgstr ""
+msgstr "הורדת הקודים"
 
 #: apps/accounts/templates/mfa/recovery_codes/index.html
 msgid "Codes left: %(unused)s of %(total)s."
-msgstr ""
+msgstr "נותרו קודים: %(unused)s מתוך %(total)s."
 
 #: apps/accounts/templates/mfa/totp/activate_form.html
 msgid "After you open your emailed link, the app gives you a 6-digit code as one more step. Anyone who only has your email cannot get in."
-msgstr ""
+msgstr "לאחר פתיחת הקישור שנשלח בדוא\"ל, האפליקציה תבקש קוד בן 6 ספרות כשלב נוסף. מי שיש לו רק את כתובת הדוא\"ל שלכם לא יוכל להיכנס."
 
 #: apps/accounts/templates/mfa/totp/activate_form.html
 msgid "Install an authenticator app on your phone, such as Google Authenticator, Microsoft Authenticator, Authy or 1Password."
-msgstr ""
+msgstr "התקינו בטלפון אפליקציית אימות, כגון Google Authenticator, Microsoft Authenticator, Authy או 1Password."
 
 #: apps/accounts/templates/mfa/totp/activate_form.html
 msgid "In the app, add an account and scan this picture."
-msgstr ""
+msgstr "באפליקציה, הוסיפו חשבון וסרקו את התמונה הזו."
 
 #: apps/accounts/templates/mfa/totp/activate_form.html
 msgid "QR code for your authenticator app"
-msgstr ""
+msgstr "קוד QR לאפליקציית האימות שלכם"
 
 #: apps/accounts/templates/mfa/totp/activate_form.html
 msgid "Cannot scan? Type this key into the app instead:"
-msgstr ""
+msgstr "לא מצליחים לסרוק? הקלידו במקום זאת את המפתח הזה באפליקציה:"
 
 #: apps/accounts/templates/mfa/totp/activate_form.html
 msgid "Turn on the authenticator app"
-msgstr ""
+msgstr "הפעלת אפליקציית האימות"
 
 #: apps/accounts/templates/mfa/totp/deactivate_form.html
 msgid "Turn off the authenticator app?"
-msgstr ""
+msgstr "לכבות את אפליקציית האימות?"
 
 #: apps/accounts/templates/mfa/totp/deactivate_form.html
 msgid "You will no longer be asked for a code after your emailed link. Your recovery codes stop working too."
-msgstr ""
+msgstr "לא תתבקשו עוד להזין קוד לאחר הקישור שנשלח בדוא\"ל. קודי השחזור שלכם יפסיקו לפעול גם הם."
 
 #: apps/accounts/templates/mfa/totp/deactivate_form.html
 msgid "Turn it off"
-msgstr ""
+msgstr "לכבות"
 
 #: apps/accounts/templates/mfa/totp/deactivate_form.html
 msgid "Keep it on"
-msgstr ""
+msgstr "להשאיר דולק"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Notices"
@@ -471,11 +471,11 @@ msgstr "התראות"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Choose which notices also reach your email. They always appear in the app."
-msgstr ""
+msgstr "בחרו אילו התראות יגיעו גם לדוא\"ל שלכם. התראות תמיד יופיעו באפליקציה."
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Email choices"
-msgstr ""
+msgstr "בחירות דוא\"ל"
 
 #: apps/accounts/adapter.py
 msgid "Better Volunteer is open by invitation. Use the email address your invitation was sent to."

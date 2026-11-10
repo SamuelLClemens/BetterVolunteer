@@ -3,44 +3,44 @@ msgid ""
 msgstr ""
 "Language: he\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
 
 #: apps/media/encode.py
 msgid "The file is larger than 10 MB. Choose a smaller photo."
-msgstr ""
+msgstr "הקובץ גדול מ-10 MB. בחרו תמונה קטנה יותר."
 
 #: apps/media/encode.py
 msgid "This image has too many pixels. Choose a smaller photo."
-msgstr ""
+msgstr "לתמונה הזו יש יותר מדי פיקסלים. בחרו תמונה קטנה יותר."
 
 #: apps/media/encode.py
 msgid "Use a JPEG, PNG or WebP photo."
-msgstr ""
+msgstr "יש להשתמש בתמונה מסוג JPEG, PNG או WebP."
 
 #: apps/media/encode.py
 msgid "We could not read this image. Choose a different photo."
-msgstr ""
+msgstr "לא הצלחנו לקרוא את התמונה הזו. בחרו תמונה אחרת."
 
 #: apps/media/services.py
 msgid "Photos are not available yet."
-msgstr ""
+msgstr "תמונות עדיין אינן זמינות."
 
 #: apps/media/services.py
 msgid "You keep the most images we allow. Remove one to add another."
-msgstr ""
+msgstr "יש לכם את מספר התמונות המרבי המותר. הסירו תמונה כדי להוסיף אחרת."
 
 #: apps/media/services.py
 msgid "You have sent a lot of images today. Try again tomorrow."
-msgstr ""
+msgstr "שלחתם היום תמונות רבות. נסו שוב מחר."
 
 #: apps/media/crop.py
 msgid "The area you chose does not have the right shape. Choose it again."
-msgstr ""
+msgstr "לאזור שבחרתם אין את הצורה הנכונה. בחרו אותו שוב."
 
 #: apps/media/crop.py
 msgid "This picture is too small. Choose one that is at least %(side)s pixels wide and high."
-msgstr ""
+msgstr "התמונה קטנה מדי. בחרו תמונה שרוחבה וגובהה הם לפחות %(side)s פיקסלים."
 
 #: apps/media/crop.py
 msgid "The area you chose could not be used. Choose it again."
-msgstr ""
+msgstr "לא ניתן להשתמש באזור שבחרתם. בחרו אותו שוב."

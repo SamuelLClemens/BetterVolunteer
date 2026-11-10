@@ -225,14 +225,6 @@ msgstr ""
 msgid "Full"
 msgstr ""
 
-#: apps/events/templates/events/_day.html
-msgid "%(count)s place left{% plural %}%(count)s places left"
-msgstr ""
-
-#: apps/events/templates/events/_manage_day.html
-msgid "%(count)s person signed up{% plural %}%(count)s people signed up"
-msgstr ""
-
 #: apps/events/templates/events/_manage_day.html
 msgid "%(taken)s of %(total)s places taken"
 msgstr ""
@@ -634,14 +626,6 @@ msgid "Clear a filter or two to see more."
 msgstr ""
 
 #: apps/events/templates/events/list.html
-msgid "%(count)s volunteer day matches{% plural %}%(count)s volunteer days match"
-msgstr ""
-
-#: apps/events/templates/events/list.html
-msgid "%(count)s volunteer day coming up{% plural %}%(count)s volunteer days coming up"
-msgstr ""
-
-#: apps/events/templates/events/list.html
 msgid "Showing the first %(shown)s. Narrow your search to see the rest."
 msgstr ""
 
@@ -689,10 +673,6 @@ msgstr ""
 msgid "Choose a date"
 msgstr ""
 
-#: apps/events/templates/events/calendar.html
-msgid "%(count)s volunteer day this month. Choose a date to see it.{% plural %}%(count)s volunteer days this month. Choose a date to see them."
-msgstr ""
-
 #: apps/events/templates/events/list.html
 msgid "No volunteer days are open yet"
 msgstr ""
@@ -704,3 +684,63 @@ msgstr ""
 #: apps/events/templates/events/list.html
 msgid "Tell me when days open near me"
 msgstr ""
+
+#: apps/events/monthgrid.py
+msgid "%(date)s, %(count)d volunteer day"
+msgid_plural "%(date)s, %(count)d volunteer days"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#: apps/events/templates/events/_day.html
+msgid "%(count)s place left"
+msgid_plural "%(count)s places left"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#: apps/events/templates/events/_manage_day.html
+msgid "%(count)s person signed up"
+msgid_plural "%(count)s people signed up"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#: apps/events/templates/events/calendar.html
+msgid "%(count)s volunteer day this month. Choose a date to see it."
+msgid_plural "%(count)s volunteer days this month. Choose a date to see them."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#: apps/events/templates/events/list.html
+msgid "%(count)s volunteer day matches"
+msgid_plural "%(count)s volunteer days match"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#: apps/events/templates/events/list.html
+msgid "%(count)s volunteer day coming up"
+msgid_plural "%(count)s volunteer days coming up"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""

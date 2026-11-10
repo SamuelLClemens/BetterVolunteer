@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Language: he\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
 
 #: apps/pages/templates/pages/home.html
 msgid "Better Volunteer"
@@ -171,95 +171,95 @@ msgstr "פרטיות"
 
 #: apps/pages/templates/pages/privacy.html
 msgid "What Better Volunteer does with your phone's location when you check in."
-msgstr ""
+msgstr "מה עושה עדיף להתנדב במיקום הטלפון שלכם בעת הצ'ק-אין."
 
 #: apps/pages/templates/pages/privacy.html
 msgid "Your privacy"
-msgstr ""
+msgstr "הפרטיות שלכם"
 
 #: apps/pages/templates/pages/privacy.html
 msgid "Your location when you check in"
-msgstr ""
+msgstr "המיקום שלכם בעת צ'ק-אין"
 
 #: apps/pages/templates/pages/privacy.html
 msgid "When your position is read"
-msgstr ""
+msgstr "מתי קוראים את המיקום שלכם"
 
 #: apps/pages/templates/pages/privacy.html
 msgid "When you tap Check in and when you tap Check out."
-msgstr ""
+msgstr "בעת הלחיצה על צ'ק-אין ובעת הלחיצה על צ'ק-אאוט."
 
 #: apps/pages/templates/pages/privacy.html
 msgid "While you are checked in and the volunteer day's page is open and on screen, every 10 minutes."
-msgstr ""
+msgstr "בזמן שביצעתם צ'ק-אין, ודף יום ההתנדבות פתוח ומוצג על המסך, כל 10 דקות."
 
 #: apps/pages/templates/pages/privacy.html
 msgid "Never when the page is closed or hidden, never in the background, and never without your agreement. There is no app."
-msgstr ""
+msgstr "לעולם לא כשהדף סגור או מוסתר, לעולם לא ברקע, ולעולם לא ללא הסכמתכם. אין אפליקציה."
 
 #: apps/pages/templates/pages/privacy.html
 msgid "What we do with it"
-msgstr ""
+msgstr "מה אנו עושים איתו"
 
 #: apps/pages/templates/pages/privacy.html
 msgid "Each position is compared with the venue's pin and then dropped. The latitude and longitude are not saved on our servers and not in your browser."
-msgstr ""
+msgstr "כל מיקום נבדק מול הנקודה המסומנת של המקום ולאחר מכן נמחק. קו הרוחב וקו האורך אינם נשמרים בשרתים שלנו ולא בדפדפן שלכם."
 
 #: apps/pages/templates/pages/privacy.html
 msgid "We keep, for each check-in: whether you were inside or outside the venue radius, how far from the pin in metres, how accurate your phone said the position was, how many readings were inside, outside or unusable, and the time of the last reading inside."
-msgstr ""
+msgstr "אנו שומרים, לכל צ'ק-אין: האם הייתם בתוך רדיוס המקום או מחוצה לו, כמה רחוק הייתם מהנקודה המסומנת במטרים, מה דיוק המיקום שהטלפון דיווח עליו, כמה קריאות היו בתוך המקום, מחוצה לו או בלתי שמישות, ואת השעה של הקריאה האחרונה בתוך המקום."
 
 #: apps/pages/templates/pages/privacy.html
 msgid "What it is used for"
-msgstr ""
+msgstr "למה זה משמש"
 
 #: apps/pages/templates/pages/privacy.html
 msgid "To verify your hours without waiting for a person when you were at the venue when you checked in and out."
-msgstr ""
+msgstr "לאמת את השעות שלכם בלי להמתין לאדם, כשהייתם במקום בעת הצ'ק-אין והצ'ק-אאוט."
 
 #: apps/pages/templates/pages/privacy.html
 msgid "If you forget to check out, the last reading inside the venue is offered as the end of your hours. If you end your hours within 10 minutes of it they are verified by that rule; otherwise the nonprofit's team decides."
-msgstr ""
+msgstr "אם שכחתם לבצע צ'ק-אאוט, הקריאה האחרונה בתוך המקום מוצעת כסיום השעות שלכם. אם תסיימו את השעות בתוך 10 דקות ממנה, הן יאומתו לפי הכלל הזה; אחרת, צוות העמותה מחליט."
 
 #: apps/pages/templates/pages/privacy.html
 msgid "A reading outside the venue radius, or one that is too vague, sends your hours to the nonprofit's team to verify."
-msgstr ""
+msgstr "קריאה מחוץ לרדיוס המקום, או קריאה מעורפלת מדי, מעבירה את השעות שלכם לצוות העמותה לאימות."
 
 #: apps/pages/templates/pages/privacy.html
 msgid "Who sees it"
-msgstr ""
+msgstr "מי רואה את זה"
 
 #: apps/pages/templates/pages/privacy.html
 msgid "You see these results in your hours and in the data you download from your settings."
-msgstr ""
+msgstr "התוצאות האלה מופיעות בשעות שלכם ובנתונים שאפשר להוריד מההגדרות."
 
 #: apps/pages/templates/pages/privacy.html
 msgid "The team of the nonprofit whose day it was sees them when it reviews your hours, never a position."
-msgstr ""
+msgstr "צוות העמותה שבה התקיים יום ההתנדבות רואה את הנתונים כשהוא בודק את השעות שלכם, אך לעולם לא מיקום."
 
 #: apps/pages/templates/pages/privacy.html
 msgid "Your choice"
-msgstr ""
+msgstr "הבחירה שלכם"
 
 #: apps/pages/templates/pages/privacy.html
 msgid "Before your first location check we show a screen and ask for your agreement. We keep the date and the version of the wording you agreed to."
-msgstr ""
+msgstr "לפני בדיקת המיקום הראשונה מוצג מסך, ונבקש את הסכמתכם. אנו שומרים את התאריך ואת גרסת הנוסח שהסכמתם לו."
 
 #: apps/pages/templates/pages/privacy.html
 msgid "You can say no. You can still check in, and your hours then wait for the nonprofit's team to verify them."
-msgstr ""
+msgstr "אפשר לסרב. עדיין אפשר לבצע צ'ק-אין, ואז השעות ממתינות לאימות של צוות העמותה."
 
 #: apps/pages/templates/pages/privacy.html
 msgid "You can switch location off for this site in your browser at any time."
-msgstr ""
+msgstr "אפשר לכבות את המיקום לאתר הזה בדפדפן בכל עת."
 
 #: apps/pages/templates/pages/privacy.html
 msgid "How long we keep it"
-msgstr ""
+msgstr "משך השמירה"
 
 #: apps/pages/templates/pages/privacy.html
 msgid "Until you delete your account, as with the rest of your hours record. Deleting your account deletes it."
-msgstr ""
+msgstr "עד שתמחקו את החשבון, כמו שאר רישום השעות שלכם. מחיקת החשבון מוחקת אותו."
 
 #: apps/pages/templates/pages/_ask.html
 msgid "Request an invitation"
@@ -311,144 +311,144 @@ msgstr "ספרו לנו על העמותה שלכם ונשלח לכם דוא״ל 
 
 #: apps/pages/templates/pages/privacy.html
 msgid "This page says what we do with your phone's location and how we count visits. The other parts of our privacy notice are still being reviewed and will be added here."
-msgstr ""
+msgstr "דף זה מפרט מה אנו עושים עם מיקום הטלפון שלכם ואיך אנו סופרים ביקורים. החלקים האחרים של הודעת הפרטיות שלנו עדיין נבדקים ויתווספו כאן."
 
 #: apps/pages/templates/pages/privacy.html
 msgid "Counting visits"
-msgstr ""
+msgstr "ספירת ביקורים"
 
 #: apps/pages/templates/pages/privacy.html
 msgid "If you are not signed in, we count visits to our public pages with GoatCounter, a service that says it stores no IP address and sets no cookie."
-msgstr ""
+msgstr "אם לא התחברתם, אנו סופרים ביקורים בדפים הציבוריים שלנו באמצעות GoatCounter, שירות שטוען שאינו שומר כתובת IP ואינו מציב עוגייה."
 
 #: apps/pages/templates/pages/_offer.html
 msgid "off for every Active member, every time they pay"
-msgstr ""
+msgstr "הנחה לכל חבר פעיל, בכל פעם שהוא משלם"
 
 #: apps/pages/templates/pages/_offer.html
 msgid "Your cashier scans the member's card with a phone, or types its code, and records the discount. Typing the purchase total is optional."
-msgstr ""
+msgstr "הנציג בקופה סורק את כרטיס החבר בטלפון, או מקליד את הקוד שלו, ורושם את ההנחה. הזנת סכום הקנייה אופציונלית."
 
 #: apps/pages/templates/pages/_offer.html
 msgid "You show on Perks near me, with your address on a map, once we approve your business."
-msgstr ""
+msgstr "העסק שלכם יופיע בהטבות לידי, עם הכתובת שלו על המפה, לאחר שנאשר את העסק."
 
 #: apps/pages/templates/pages/_offer.html
 msgid "The discount is your own price reduction at the till. Better Volunteer takes no part in the sale and no share of it."
-msgstr ""
+msgstr "ההנחה היא הוזלה שלכם במחיר בקופה. עדיף להתנדב אינה לוקחת חלק במכירה ואינה מקבלת ממנה נתח."
 
 #: apps/pages/templates/pages/_offer.html
 msgid "No fee, no app and no contract. You may end the pledge at any time, and the discounts already recorded stay in your history."
-msgstr ""
+msgstr "ללא עלות, בלי אפליקציה ובלי חוזה. אפשר לסיים את ההתחייבות בכל עת, וההנחות שכבר נרשמו יישארו בהיסטוריה שלכם."
 
 #: apps/pages/templates/pages/_offer.html
 msgid "Active means %(hours)s verified volunteer hours in the last %(days)s days. You see a member's level and whether they are Active, never a name."
-msgstr ""
+msgstr "פעיל פירושו %(hours)s שעות התנדבות מאומתות ב-%(days)s הימים האחרונים. ניתן לראות את הרמה של החבר ואם הוא פעיל, אך לעולם לא את השם."
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Active members show a member card at your counter. You take the discount, and they find you on Perks near me."
-msgstr ""
+msgstr "חברים פעילים מציגים כרטיס חבר בדלפק שלכם. אתם מעניקים את ההנחה, והם מוצאים אתכם בהטבות לידי."
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Become a founding partner"
-msgstr ""
+msgstr "להפוך לשותף מייסד"
 
 #: apps/pages/templates/pages/businesses.html
 msgid "The offer"
-msgstr ""
+msgstr "ההצעה"
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Better Volunteer today"
-msgstr ""
+msgstr "עדיף להתנדב כבר היום"
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Nonprofits listed"
-msgstr ""
+msgstr "עמותות שברשימה"
 
 #: apps/pages/templates/pages/businesses.html
 msgid "People on the waiting list"
-msgstr ""
+msgstr "אנשים ברשימת ההמתנה"
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Counted on the live site. A person on the list has asked to be invited; it is not a promise to visit any business."
-msgstr ""
+msgstr "נספר באתר החי. מי שברשימה ביקש להיות מוזמן; זו אינה הבטחה לביקור בעסק כלשהו."
 
 #: apps/pages/templates/pages/businesses.html
 msgid "How it looks"
-msgstr ""
+msgstr "איך זה נראה"
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Sample screens. The businesses, members and numbers in them are made up and none is real."
-msgstr ""
+msgstr "מסכי דוגמה. העסקים, החברים והמספרים בהם מומצאים, ואף אחד מהם אינו אמיתי."
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Sample screens"
-msgstr ""
+msgstr "מסכי דוגמה"
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Sample: the Perks near me list, with made-up businesses that give Active members a discount."
-msgstr ""
+msgstr "דוגמה: רשימת ההטבות לידי, עם עסקים מומצאים שנותנים לחברים פעילים הנחה."
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Sample"
-msgstr ""
+msgstr "דוגמה"
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Perks near me"
-msgstr ""
+msgstr "הטבות לידי"
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Members find you on a list and a map."
-msgstr ""
+msgstr "חברים מוצאים אתכם ברשימה ובמפה."
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Sample: the Scan page, where a cashier checks a member card and records the discount."
-msgstr ""
+msgstr "דוגמה: דף הסריקה, שבו נציג קופה בודק כרטיס חבר ורושם את ההנחה."
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Scan"
-msgstr ""
+msgstr "סריקה"
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Your cashier checks the card and records the discount. You see when and how much, never who."
-msgstr ""
+msgstr "נציג הקופה שלכם בודק את הכרטיס ורושם את ההנחה. ניתן לראות מתי ובכמה, אך לעולם לא מי."
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Sample: a member card with a level, Active status and a QR code."
-msgstr ""
+msgstr "דוגמה: כרטיס חבר עם רמה, סטטוס פעיל וקוד QR."
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Member card"
-msgstr ""
+msgstr "כרטיס חבר"
 
 #: apps/pages/templates/pages/businesses.html
 msgid "What a member shows at your counter."
-msgstr ""
+msgstr "מה חבר מציג בדלפק שלכם."
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Tell us about your business"
-msgstr ""
+msgstr "ספרו לנו על העסק שלכם"
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Founding partners are the first businesses we invite."
-msgstr ""
+msgstr "שותפים מייסדים הם העסקים הראשונים שאנו מזמינים."
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Take the pledge"
-msgstr ""
+msgstr "להתחייב"
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Register your business, add your address and agree to the offer."
-msgstr ""
+msgstr "רשמו את העסק שלכם, הוסיפו את הכתובת שלו והסכימו להצעה."
 
 #: apps/pages/templates/pages/businesses.html
 msgid "A member shows their card at the counter and your cashier records the discount."
-msgstr ""
+msgstr "חבר מציג את כרטיסו בדלפק, ונציג הקופה שלכם רושם את ההנחה."
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Tell us about your business. We will invite you when there is room for you."
-msgstr ""
+msgstr "ספרו לנו על העסק שלכם. נזמין אתכם כשיהיה מקום עבורכם."
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Give volunteers %(percent)s off and be seen doing it"
-msgstr ""
+msgstr "תנו למתנדבים %(percent)s הנחה, והיו גלויים בזכות זה"

@@ -3,207 +3,207 @@ msgid ""
 msgstr ""
 "Language: he\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
 
 #: apps/safety/forms.py
 msgid "What is wrong?"
-msgstr ""
+msgstr "מה הבעיה?"
 
 #: apps/safety/forms.py
 msgid "Choose a reason"
-msgstr ""
+msgstr "בחרו סיבה"
 
 #: apps/safety/forms.py
 msgid "More detail (optional)"
-msgstr ""
+msgstr "פירוט נוסף (לא חובה)"
 
 #: apps/safety/hide.py
 msgid "Your profile"
-msgstr ""
+msgstr "הפרופיל שלכם"
 
 #: apps/safety/hide.py
 msgid "Your photo"
-msgstr ""
+msgstr "התמונה שלכם"
 
 #: apps/safety/hide.py
 msgid "Your banner"
-msgstr ""
+msgstr "הבאנר שלכם"
 
 #: apps/safety/hide.py
 msgid "Your picture"
-msgstr ""
+msgstr "התמונה שלכם"
 
 #: apps/safety/hide.py
 msgid "Choose a reason from the list."
-msgstr ""
+msgstr "בחרו סיבה מהרשימה."
 
 #: apps/safety/hide.py
 msgid "That item no longer exists."
-msgstr ""
+msgstr "הפריט הזה כבר לא קיים."
 
 #: apps/safety/notices.py
 msgid "Your profile was hidden from others"
-msgstr ""
+msgstr "הפרופיל שלכם הוסתר מאחרים"
 
 #: apps/safety/notices.py
 msgid "Your photo was hidden from others"
-msgstr ""
+msgstr "התמונה שלכם הוסתרה מאחרים"
 
 #: apps/safety/notices.py
 msgid "Your banner was hidden from others"
-msgstr ""
+msgstr "הבאנר שלכם הוסתר מאחרים"
 
 #: apps/safety/notices.py
 msgid "Your picture was hidden from others"
-msgstr ""
+msgstr "התמונה שלכם הוסתרה מאחרים"
 
 #: apps/safety/notices.py
 msgid "Your profile is shown again"
-msgstr ""
+msgstr "הפרופיל שלכם מוצג שוב"
 
 #: apps/safety/notices.py
 msgid "Your photo is shown again"
-msgstr ""
+msgstr "התמונה שלכם מוצגת שוב"
 
 #: apps/safety/notices.py
 msgid "Your banner is shown again"
-msgstr ""
+msgstr "הבאנר שלכם מוצג שוב"
 
 #: apps/safety/notices.py
 msgid "Your picture is shown again"
-msgstr ""
+msgstr "התמונה שלכם מוצגת שוב"
 
 #: apps/safety/notices.py
 msgid "Reason: %(reason)s. Only you can see it now. Open your profile to see what you can do."
-msgstr ""
+msgstr "סיבה: %(reason)s. כרגע רק אתם רואים את זה. פתחו את הפרופיל שלכם כדי לראות מה אפשר לעשות."
 
 #: apps/safety/notices.py
 msgid "Our team showed it again. Who can see your profile still follows your own choice."
-msgstr ""
+msgstr "הצוות שלנו הציג אותו שוב. מי יכול לראות את הפרופיל שלכם נקבע לפי הבחירה שלכם."
 
 #: apps/safety/notices.py
 msgid "Something of yours was hidden"
-msgstr ""
+msgstr "משהו שלכם הוסתר"
 
 #: apps/safety/notices.py
 msgid "When our team hides your profile or a picture."
-msgstr ""
+msgstr "כשהצוות שלנו מסתיר את הפרופיל שלכם או תמונה."
 
 #: apps/safety/notices.py
 msgid "Something of yours was shown again"
-msgstr ""
+msgstr "משהו שלכם הוצג שוב"
 
 #: apps/safety/notices.py
 msgid "When our team shows your profile or a picture again."
-msgstr ""
+msgstr "כשהצוות שלנו מציג שוב את הפרופיל שלכם או תמונה."
 
 #: apps/safety/reports.py
 msgid "Choose a reason."
-msgstr ""
+msgstr "יש לבחור סיבה."
 
 #: apps/safety/templates/safety/_form.html
 msgid "Send report"
-msgstr ""
+msgstr "שליחת דיווח"
 
 #: apps/safety/templates/safety/_form.html
 msgid "Plain text, at most %(count)s characters. Do not add anyone's contact details."
-msgstr ""
+msgstr "טקסט פשוט, עד %(count)s תווים. אין להוסיף פרטי קשר של אף אדם."
 
 #: apps/safety/templates/safety/_hidden.html
 msgid "Only you can see it now. Nothing was deleted."
-msgstr ""
+msgstr "כרגע רק אתם רואים את זה. דבר לא נמחק."
 
 #: apps/safety/templates/safety/_hidden.html
 msgid "%(what)s is hidden from others"
-msgstr ""
+msgstr "אחרים לא רואים את %(what)s"
 
 #: apps/safety/templates/safety/_hidden.html
 msgid "Our team hid it. Reason: %(reason)s."
-msgstr ""
+msgstr "הצוות שלנו הסתיר את זה. סיבה: %(reason)s."
 
 #: apps/safety/templates/safety/_report_profile.html
 msgid "Report this profile"
-msgstr ""
+msgstr "דיווח על הפרופיל"
 
 #: apps/safety/templates/safety/_report_profile.html
 msgid "(you will be asked to log in first)"
-msgstr ""
+msgstr "(תתבקשו להתחבר קודם)"
 
 #: apps/safety/templates/safety/report.html
 msgid "Safety"
-msgstr ""
+msgstr "בטיחות"
 
 #: apps/safety/templates/safety/report.html
 msgid "Tell us what is wrong. Our team reads every report we receive. The person you report is never told who reported."
-msgstr ""
+msgstr "ספרו לנו מה הבעיה. הצוות שלנו קורא כל דיווח שאנו מקבלים. האדם שעליו אתם מדווחים לעולם לא ייודע מי דיווח."
 
 #: apps/safety/templates/safety/report.html
 msgid "Cancel and go back"
-msgstr ""
+msgstr "ביטול וחזרה"
 
 #: apps/safety/templates/safety/thanks.html
 msgid "Thank you"
-msgstr ""
+msgstr "תודה"
 
 #: apps/safety/templates/safety/thanks.html
 msgid "Our team reads the reports we receive. The person you reported is never told who reported."
-msgstr ""
+msgstr "הצוות שלנו קורא את הדיווחים שאנו מקבלים. האדם שעליו דיווחתם לעולם לא ייודע מי דיווח."
 
 #: apps/safety/templates/safety/thanks.html
 msgid "Back to home"
-msgstr ""
+msgstr "חזרה לדף הבית"
 
 #: apps/safety/views.py
 msgid "You have sent the most reports we take in one day. Please try again tomorrow."
-msgstr ""
+msgstr "שלחתם את מספר הדיווחים המרבי שאנו מקבלים ביום אחד. נסו שוב מחר."
 
 #: apps/safety/views.py
 msgid "Report this image"
-msgstr ""
+msgstr "דיווח על התמונה הזו"
 
 #: data/safety.json
 msgid "Hateful, offensive or violent"
-msgstr ""
+msgstr "שנאה, פוגענות או אלימות"
 
 #: data/safety.json
 msgid "Harassment or threats"
-msgstr ""
+msgstr "הטרדה או איומים"
 
 #: data/safety.json
 msgid "Shows someone's private information"
-msgstr ""
+msgstr "חושף מידע פרטי של אדם"
 
 #: data/safety.json
 msgid "Pretends to be another person or organization"
-msgstr ""
+msgstr "מתחזה לאדם אחר או לארגון אחר"
 
 #: data/safety.json
 msgid "Sexual or graphic content"
-msgstr ""
+msgstr "תוכן מיני או גרפי"
 
 #: data/safety.json
 msgid "Spam or advertising"
-msgstr ""
+msgstr "ספאם או פרסומת"
 
 #: data/safety.json
 msgid "Something else"
-msgstr ""
+msgstr "משהו אחר"
 
 #: data/safety.json
 msgid "It was hidden by mistake"
-msgstr ""
+msgstr "הוסתר בטעות"
 
 #: data/safety.json
 msgid "The owner changed it"
-msgstr ""
+msgstr "הבעלים שינו את זה"
 
 #: data/safety.json
 msgid "Our team looked again and it is fine"
-msgstr ""
+msgstr "הצוות שלנו בדק שוב והכול תקין"
 
 #: apps/safety/templates/safety/_hidden.html
 msgid "Hidden by our team"
-msgstr ""
+msgstr "מוסתר על ידי הצוות שלנו"
 
 #: apps/safety/templates/safety/_hidden.html
 msgid "You can change what it shows, or make your profile private."

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Language: he\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
 
 #: apps/home/templates/home/index.html
 msgid "Home"
@@ -27,43 +27,43 @@ msgstr "עדיין לא הצטרפתם ליום התנדבות."
 
 #: apps/home/templates/home/index.html
 msgid "Invitations"
-msgstr ""
+msgstr "הזמנות"
 
 #: apps/home/templates/home/index.html
 msgid "Accept"
-msgstr ""
+msgstr "אישור"
 
 #: apps/home/templates/home/index.html
 msgid "Decline"
-msgstr ""
+msgstr "דחייה"
 
 #: apps/home/templates/home/index.html
 msgid "You are invited to join the team as %(role)s."
-msgstr ""
+msgstr "הוזמנתם להצטרף לצוות בתפקיד %(role)s."
 
 #: apps/home/templates/home/_feed.html
 msgid "Your community"
-msgstr ""
+msgstr "הקהילה שלכם"
 
 #: apps/home/templates/home/_feed.html
 msgid "You"
-msgstr ""
+msgstr "אתם"
 
 #: apps/home/templates/home/_feed.html
 msgid "See the volunteer day"
-msgstr ""
+msgstr "צפייה ביום ההתנדבות"
 
 #: apps/home/templates/home/_feed.html
 msgid "Better Volunteer"
-msgstr ""
+msgstr "עדיף להתנדב"
 
 #: apps/home/templates/home/_feed.html
 msgid "Nothing here yet"
-msgstr ""
+msgstr "עדיין אין כאן דבר"
 
 #: apps/home/templates/home/_feed.html
 msgid "Join a volunteer day. Your verified hours, level-ups and open days from nonprofits appear here."
-msgstr ""
+msgstr "הצטרפו ליום התנדבות. השעות המאומתות שלכם, עליות הרמה וימים פתוחים מעמותות מופיעים כאן."
 
 #: apps/home/templates/home/_feed.html
 msgid "%(time)s verified with %(org)s."
@@ -71,83 +71,83 @@ msgstr "%(time)s אומתו אצל %(org)s."
 
 #: apps/home/templates/home/_feed.html
 msgid "Volunteers wanted: %(title)s"
-msgstr ""
+msgstr "מתנדבים נדרשים: %(title)s"
 
 #: apps/home/templates/home/_feed.html
 msgid "You reached level %(number)s: %(fruit)s. Congratulations!"
-msgstr ""
+msgstr "הגעתם לרמה %(number)s: %(fruit)s. מזל טוב!"
 
 #: apps/home/templates/home/_left.html
 msgid "Your hours"
-msgstr ""
+msgstr "השעות שלכם"
 
 #: apps/home/templates/home/_left.html
 msgid "Total verified hours"
-msgstr ""
+msgstr "סך השעות המאומתות"
 
 #: apps/home/templates/home/_left.html
 msgid "Rewards"
-msgstr ""
+msgstr "הטבות"
 
 #: apps/home/templates/home/_left.html
 msgid "Verified hours"
-msgstr ""
+msgstr "שעות מאומתות"
 
 #: apps/home/templates/home/_left.html
 msgid "Logged hours"
-msgstr ""
+msgstr "שעות שנרשמו"
 
 #: apps/home/templates/home/_left.html
 msgid "%(level)s member"
-msgstr ""
+msgstr "חבר ברמת %(level)s"
 
 #: apps/home/templates/home/_log.html
 msgid "Log hours"
-msgstr ""
+msgstr "רישום שעות"
 
 #: apps/home/templates/home/_log.html
 msgid "Log these hours"
-msgstr ""
+msgstr "רישום השעות האלה"
 
 #: apps/home/templates/home/_now_next.html
 msgid "Now"
-msgstr ""
+msgstr "עכשיו"
 
 #: apps/home/templates/home/_now_next.html
 msgid "No volunteer day today."
-msgstr ""
+msgstr "אין יום התנדבות היום."
 
 #: apps/home/templates/home/_now_next.html
 msgid "See all your volunteer days"
-msgstr ""
+msgstr "צפייה בכל ימי ההתנדבות שלכם"
 
 #: apps/home/templates/home/_profile.html
 msgid "Settings"
-msgstr ""
+msgstr "הגדרות"
 
 #: apps/home/templates/home/_profile.html
 msgid "You have reached the top level. Thank you."
-msgstr ""
+msgstr "הגעתם לרמה הגבוהה ביותר. תודה."
 
 #: apps/home/templates/home/_profile.html
 msgid "Your organisations"
-msgstr ""
+msgstr "הארגונים שלכם"
 
 #: apps/home/templates/home/_right.html
 msgid "Calendar"
-msgstr ""
+msgstr "לוח שנה"
 
 #: apps/home/templates/home/_right.html
 msgid "Open my calendar"
-msgstr ""
+msgstr "פתיחת לוח השנה שלי"
 
 #: apps/home/templates/home/_right.html
 msgid "Meet people while volunteering"
-msgstr ""
+msgstr "הכירו אנשים תוך כדי התנדבות"
 
 #: apps/home/templates/home/_welcome.html
 msgid "Three steps to your first verified hour"
-msgstr ""
+msgstr "שלושה צעדים לשעת ההתנדבות המאומתת הראשונה שלכם"
 
 #: apps/home/templates/home/_welcome.html
 msgid "Find a volunteer day near you"
@@ -155,39 +155,39 @@ msgstr "מצאו יום התנדבות קרוב אליכם"
 
 #: apps/home/templates/home/_welcome.html
 msgid "Browse the list or the map and join a day that suits you."
-msgstr ""
+msgstr "עיינו ברשימה או במפה, והצטרפו ליום שמתאים לכם."
 
 #: apps/home/templates/home/_welcome.html
 msgid "Check in when you arrive"
-msgstr ""
+msgstr "בצעו צ'ק-אין כשאתם מגיעים"
 
 #: apps/home/templates/home/_welcome.html
 msgid "Days you join appear on the calendar. On the day, tap Check in on this page."
-msgstr ""
+msgstr "ימים שתצטרפו אליהם יופיעו בלוח השנה. ביום עצמו, לחצו על צ'ק-אין בדף הזה."
 
 #: apps/home/templates/home/_welcome.html
 msgid "Get verified and level up"
-msgstr ""
+msgstr "מקבלים אימות ועולים ברמה"
 
 #: apps/home/templates/home/_right.html
 msgid "People you may have met"
-msgstr ""
+msgstr "אנשים שאולי פגשתם"
 
 #: apps/home/templates/home/_right.html
 msgid "After a volunteer day beside someone who also has this turned on, and once your hours are verified, they appear here."
-msgstr ""
+msgstr "אחרי יום התנדבות לצד מי שגם הפעיל את האפשרות הזו, ולאחר שהשעות שלכם אומתו, הם יופיעו כאן."
 
 #: apps/home/templates/home/_right.html
 msgid "Every volunteer day is a chance to meet neighbours who care about what you care about. Turn on People you may have met to see who you volunteered beside. It is off until you choose."
-msgstr ""
+msgstr "כל יום התנדבות הוא הזדמנות להכיר שכנים שאכפת להם ממה שאכפת לכם. הפעילו את 'אנשים שאולי פגשתם' כדי לראות לצד מי התנדבתם. האפשרות כבויה עד שתבחרו אחרת."
 
 #: apps/home/templates/home/_right.html
 msgid "Choose who can find you"
-msgstr ""
+msgstr "בחרו מי יכול למצוא אתכם"
 
 #: apps/home/templates/home/_right.html
 msgid "Invite a friend"
-msgstr ""
+msgstr "הזמנת חבר"
 
 #: apps/home/templates/home/_welcome.html
 msgid "Verified hours move you up 20 fruit levels. The first, %(fruit)s, is %(time)s away."

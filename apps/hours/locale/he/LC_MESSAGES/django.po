@@ -3,876 +3,879 @@ msgid ""
 msgstr ""
 "Language: he\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
 
 #: apps/hours/forms.py
 msgid "Nonprofit"
-msgstr ""
+msgstr "עמותה"
 
 #: apps/hours/forms.py
 msgid "Choose a nonprofit"
-msgstr ""
+msgstr "בחרו עמותה"
 
 #: apps/hours/forms.py
 msgid "Date"
-msgstr ""
+msgstr "תאריך"
 
 #: apps/hours/forms.py
 msgid "How long?"
-msgstr ""
+msgstr "כמה זמן?"
 
 #: apps/hours/forms.py
 msgid "What did you do?"
-msgstr ""
+msgstr "מה עשיתם?"
 
 #: apps/hours/forms.py
 msgid "A few words help the organization recognise your hours."
-msgstr ""
+msgstr "כמה מילים יעזרו לארגון לזהות את השעות שלכם."
 
 #: apps/hours/models.py
 msgid "Waiting"
-msgstr ""
+msgstr "ממתין"
 
 #: apps/hours/models.py
 msgid "Verified"
-msgstr ""
+msgstr "מאומת"
 
 #: apps/hours/models.py
 msgid "Declined"
-msgstr ""
+msgstr "נדחה"
 
 #: apps/hours/models.py
 msgid "Withdrawn"
-msgstr ""
+msgstr "בוטל"
 
 #: apps/hours/models.py
 msgid "Logged by hand"
-msgstr ""
+msgstr "נרשם ידנית"
 
 #: apps/hours/models.py
 msgid "Checked in by location"
-msgstr ""
+msgstr "בוצע צ'ק-אין לפי מיקום"
 
 #: apps/hours/models.py
 msgid "Checked in by QR code"
-msgstr ""
+msgstr "בוצע צ'ק-אין באמצעות קוד QR"
 
 #: apps/hours/models.py
 msgid "Submitted"
-msgstr ""
+msgstr "הוגש"
 
 #: apps/hours/services.py
 msgid "%(hours)d h"
-msgstr ""
+msgstr "%(hours)d ש'"
 
 #: apps/hours/services.py
 msgid "%(minutes)d min"
-msgstr ""
+msgstr "%(minutes)d דק'"
 
 #: apps/hours/services.py
 msgid "%(hours)d h %(minutes)d min"
-msgstr ""
+msgstr "%(hours)d ש' %(minutes)d דק'"
 
 #: apps/hours/services.py
 msgid "Hours can only be logged for days that have started."
-msgstr ""
+msgstr "אפשר לרשום שעות רק לימים שכבר התחילו."
 
 #: apps/hours/services.py
 msgid "Hours older than %(days)d days cannot be logged. Ask the organization to help."
-msgstr ""
+msgstr "אי אפשר לרשום שעות שעברו עליהן יותר מ-%(days)d ימים. פנו לארגון לעזרה."
 
 #: apps/hours/services.py
 msgid "Log at least %(time)s."
-msgstr ""
+msgstr "רשמו לפחות %(time)s."
 
 #: apps/hours/services.py
 msgid "One entry can be at most %(time)s. Log long days as separate entries."
-msgstr ""
+msgstr "רישום אחד יכול להיות באורך של עד %(time)s. רשמו ימים ארוכים כרישומים נפרדים."
 
 #: apps/hours/services.py
 msgid "You can only log hours for a volunteer day you joined."
-msgstr ""
+msgstr "אפשר לרשום שעות רק ליום התנדבות שהצטרפתם אליו."
 
 #: apps/hours/services.py
 msgid "Hours can only be logged for a volunteer day that took place."
-msgstr ""
+msgstr "אפשר לרשום שעות רק ליום התנדבות שהתקיים."
 
 #: apps/hours/services.py
 msgid "The date is not the date of that volunteer day."
-msgstr ""
+msgstr "התאריך אינו התאריך של יום ההתנדבות ההוא."
 
 #: apps/hours/services.py
 msgid "That volunteer day lasted %(time)s, so you cannot log more than that for it."
-msgstr ""
+msgstr "יום ההתנדבות ההוא נמשך %(time)s, ולכן אי אפשר לרשום עבורו יותר מזה."
 
 #: apps/hours/services.py
 msgid "This organization is not taking hours yet."
-msgstr ""
+msgstr "הארגון הזה עדיין אינו מקבל שעות."
 
 #: apps/hours/services.py
 msgid "You already logged hours for that volunteer day."
-msgstr ""
+msgstr "כבר רשמתם שעות עבור יום ההתנדבות ההוא."
 
 #: apps/hours/services.py
 msgid "You already logged exactly these hours."
-msgstr ""
+msgstr "כבר רשמתם בדיוק את השעות האלה."
 
 #: apps/hours/services.py
 msgid "A day has room for at most %(time)s of volunteering, and you have logged %(done)s."
-msgstr ""
+msgstr "ביום אחד אפשר לרשום עד %(time)s של התנדבות, ואתם כבר רשמתם %(done)s."
 
 #: apps/hours/services.py
 msgid "Too many of your hours are waiting. Please wait for them to be decided."
-msgstr ""
+msgstr "יש יותר מדי שעות שממתינות. המתינו עד שיוחלט עליהן."
 
 #: apps/hours/services.py
 msgid "These are not your hours."
-msgstr ""
+msgstr "אלה אינן השעות שלכם."
 
 #: apps/hours/services.py
 msgid "Only hours that are still waiting can be withdrawn."
-msgstr ""
+msgstr "אפשר לבטל רק שעות שעדיין ממתינות."
 
 #: apps/hours/services.py
 msgid "These hours belong to another organization."
-msgstr ""
+msgstr "השעות האלה שייכות לארגון אחר."
 
 #: apps/hours/services.py
 msgid "Only owners, admins and coordinators can verify hours."
-msgstr ""
+msgstr "רק בעלים, מנהלים ורכזים יכולים לאמת שעות."
 
 #: apps/hours/services.py
 msgid "You cannot decide your own hours. Another person on the team must."
-msgstr ""
+msgstr "אי אפשר להחליט על השעות של עצמכם. אדם אחר בצוות צריך להחליט."
 
 #: apps/hours/services.py
 msgid "These hours were already decided."
-msgstr ""
+msgstr "כבר הוחלט על השעות האלה."
 
 #: apps/hours/services.py
 msgid "Say why you are declining, so the volunteer knows what to fix."
-msgstr ""
+msgstr "כתבו מדוע אתם דוחים, כדי שמי שרשם ידע מה לתקן."
 
 #: apps/hours/templates/hours/_entry.html
 msgid "Withdraw these hours"
-msgstr ""
+msgstr "ביטול השעות האלה"
 
 #: apps/hours/templates/hours/_entry.html
 msgid "by %(name)s on %(date)s"
-msgstr ""
+msgstr "על ידי %(name)s בתאריך %(date)s"
 
 #: apps/hours/templates/hours/_entry.html
 msgid "%(name)s wrote: %(note)s"
-msgstr ""
+msgstr "%(name)s כתב/ה: %(note)s"
 
 #: apps/hours/templates/hours/_queue_entry.html
 msgid "These are your hours. Another team member must decide them."
-msgstr ""
+msgstr "אלה השעות שלכם. אדם אחר מהצוות צריך להחליט עליהן."
 
 #: apps/hours/templates/hours/_queue_entry.html
 msgid "Verify"
-msgstr ""
+msgstr "אימות"
 
 #: apps/hours/templates/hours/_queue_entry.html
 msgid "Details or decline"
-msgstr ""
+msgstr "פרטים או דחייה"
 
 #: apps/hours/templates/hours/_queue_entry.html
 msgid "Waiting for %(time)s"
-msgstr ""
+msgstr "ממתין כבר %(time)s"
 
 #: apps/hours/templates/hours/mine.html
 msgid "My hours"
-msgstr ""
+msgstr "השעות שלי"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Hours"
-msgstr ""
+msgstr "שעות התנדבות"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Hours count toward your totals once the nonprofit you helped verifies them."
-msgstr ""
+msgstr "השעות נספרות לסך השעות שלכם אחרי שהעמותה שסייעתם לה תאמת אותן."
 
 #: apps/hours/templates/hours/mine.html
 msgid "Log hours"
-msgstr ""
+msgstr "רישום שעות"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Totals"
-msgstr ""
+msgstr "סיכומים"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Verified hours"
-msgstr ""
+msgstr "שעות מאומתות"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Waiting for verification"
-msgstr ""
+msgstr "ממתין לאימות"
 
 #: apps/hours/templates/hours/mine.html
 msgid "These count once a team member verifies them."
-msgstr ""
+msgstr "השעות האלה נספרות אחרי שחבר צוות יאמת אותן."
 
 #: apps/hours/templates/hours/mine.html
 msgid "Volunteer days waiting for your hours"
-msgstr ""
+msgstr "ימי התנדבות הממתינים לשעות שלכם"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Log hours for this day"
-msgstr ""
+msgstr "רישום שעות ליום הזה"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Not counted"
-msgstr ""
+msgstr "לא נספרות"
 
 #: apps/hours/templates/hours/mine.html
 msgid "No hours yet"
-msgstr ""
+msgstr "עדיין אין שעות"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Log the hours you gave, or find a volunteer day to join. Verified hours start your climb through the levels."
-msgstr ""
+msgstr "רשמו את השעות שנתתם, או מצאו יום התנדבות להצטרף אליו. שעות מאומתות מתחילות את העלייה שלכם ברמות."
 
 #: apps/hours/templates/hours/mine.html
 msgid "Find a volunteer day"
-msgstr ""
-
-#: apps/hours/templates/hours/mine.html
-msgid "With %(count)s nonprofit{% plural %}With %(count)s nonprofits"
-msgstr ""
+msgstr "מצאו יום התנדבות"
 
 #: apps/hours/templates/hours/new.html
 msgid "Your hours wait for a team member of the nonprofit to verify them. Verified hours count toward your totals."
-msgstr ""
+msgstr "השעות שלכם ממתינות לאימות של חבר צוות בעמותה. שעות מאומתות נספרות לסיכום שלכם."
 
 #: apps/hours/templates/hours/new.html
 msgid "Log these hours"
-msgstr ""
+msgstr "רישום השעות האלה"
 
 #: apps/hours/templates/hours/new.html
 msgid "Back to my hours"
-msgstr ""
+msgstr "חזרה לשעות שלי"
 
 #: apps/hours/templates/hours/queue.html
 msgid "Verify hours"
-msgstr ""
+msgstr "אימות שעות"
 
 #: apps/hours/templates/hours/queue.html
 msgid "You can verify hours once your organization is approved."
-msgstr ""
+msgstr "תוכלו לאמת שעות לאחר שהארגון שלכם יאושר."
 
 #: apps/hours/templates/hours/queue.html
 msgid "Overdue"
-msgstr ""
+msgstr "באיחור"
 
 #: apps/hours/templates/hours/queue.html
 msgid "These have waited more than a week. Please decide them first."
-msgstr ""
+msgstr "אלה ממתינים יותר משבוע. יש להחליט עליהם קודם."
 
 #: apps/hours/templates/hours/queue.html
 msgid "Nothing is waiting"
-msgstr ""
+msgstr "אין פריטים הממתינים"
 
 #: apps/hours/templates/hours/queue.html
 msgid "When volunteers log hours with you, they appear here for you to verify. People can log hours for any volunteer day they joined."
-msgstr ""
+msgstr "כשמתנדבים רושמים שעות אצלכם, הן מופיעות כאן לאימות. אנשים יכולים לרשום שעות בכל יום התנדבות שהצטרפו אליו."
 
 #: apps/hours/templates/hours/queue.html
 msgid "Volunteer days"
-msgstr ""
+msgstr "ימי התנדבות"
 
 #: apps/hours/templates/hours/queue.html
 msgid "Recently decided"
-msgstr ""
+msgstr "הוחלטו לאחרונה"
 
 #: apps/hours/templates/hours/review.html
 msgid "Review hours"
-msgstr ""
+msgstr "בדיקת שעות"
 
 #: apps/hours/templates/hours/review.html
 msgid "Details"
-msgstr ""
+msgstr "פרטים"
 
 #: apps/hours/templates/hours/review.html
 msgid "Length"
-msgstr ""
+msgstr "משך"
 
 #: apps/hours/templates/hours/review.html
 msgid "Volunteer day"
-msgstr ""
+msgstr "יום התנדבות"
 
 #: apps/hours/templates/hours/review.html
 msgid "What they did"
-msgstr ""
+msgstr "מה הם עשו"
 
 #: apps/hours/templates/hours/review.html
 msgid "Status"
-msgstr ""
+msgstr "סטטוס"
 
 #: apps/hours/templates/hours/review.html
 msgid "Your decision"
-msgstr ""
+msgstr "ההחלטה שלכם"
 
 #: apps/hours/templates/hours/review.html
 msgid "Verify only hours you know were given. Your name is recorded with the decision."
-msgstr ""
+msgstr "אשרו רק שעות שאתם יודעים שניתנו. שמכם נרשם יחד עם ההחלטה."
 
 #: apps/hours/templates/hours/review.html
 msgid "Verify these hours"
-msgstr ""
+msgstr "לאמת את השעות האלה"
 
 #: apps/hours/templates/hours/review.html
 msgid "Decline"
-msgstr ""
+msgstr "דחייה"
 
 #: apps/hours/templates/hours/review.html
 msgid "Reason"
-msgstr ""
+msgstr "סיבה"
 
 #: apps/hours/templates/hours/review.html
 msgid "The volunteer sees this, so say what to fix."
-msgstr ""
+msgstr "המתנדב רואה זאת, לכן כתבו מה יש לתקן."
 
 #: apps/hours/templates/hours/review.html
 msgid "Decline these hours"
-msgstr ""
+msgstr "דחיית השעות האלה"
 
 #: apps/hours/templates/hours/review.html
 msgid "History"
-msgstr ""
+msgstr "היסטוריה"
 
 #: apps/hours/templates/hours/review.html
 msgid "Back to the queue"
-msgstr ""
+msgstr "חזרה לתור"
 
 #: apps/hours/templates/hours/review.html
 msgid "Hours from %(name)s"
-msgstr ""
+msgstr "שעות מ-%(name)s"
 
 #: apps/hours/verify.py
 msgid "Choose verify or decline."
-msgstr ""
+msgstr "בחרו אימות או דחייה."
 
 #: apps/hours/verify.py
 msgid "The hours are verified and now count."
-msgstr ""
+msgstr "השעות אומתו וכעת נספרות."
 
 #: apps/hours/verify.py
 msgid "The hours are declined. The volunteer sees your reason."
-msgstr ""
+msgstr "השעות נדחו. המתנדב רואה את הסיבה שלכם."
 
 #: apps/hours/views.py
 msgid "Your hours are logged. They count once the organization verifies them."
-msgstr ""
+msgstr "השעות שלכם נרשמו. הן ייספרו אחרי שהארגון יאמת אותן."
 
 #: apps/hours/views.py
 msgid "Your hours are withdrawn."
-msgstr ""
+msgstr "השעות שלכם הוסרו."
 
 #: apps/hours/templatetags/hours.py
 msgid "Submitted just now"
-msgstr ""
+msgstr "נשלח כעת"
 
 #: apps/hours/models.py
 msgid "Inside the venue radius at check-in and at check-out"
-msgstr ""
+msgstr "בתוך רדיוס המקום בצ'ק-אין ובצ'ק-אאוט"
 
 #: apps/hours/models.py
 msgid "Scanned the venue's code, and inside the radius at check-in and check-out"
-msgstr ""
+msgstr "נסרק קוד המקום, ובתוך הרדיוס בצ'ק-אין ובצ'ק-אאוט"
 
 #: apps/hours/models.py
 msgid "Flagged for review"
-msgstr ""
+msgstr "סומן לבדיקה"
 
 #: apps/hours/templates/hours/_entry.html
 msgid "automatically on %(date)s"
-msgstr ""
+msgstr "אוטומטית בתאריך %(date)s"
 
 #: apps/hours/templates/hours/queue.html
 msgid "Confirm the hours people gave your organization. Verified hours count toward their totals and levels, and each one names the person or rule that verified it."
-msgstr ""
+msgstr "אשרו את השעות שאנשים נתנו לארגון שלכם. שעות מאומתות נספרות לסיכום ולרמות שלהם, ולכל אחת מצוין מי או איזה כלל אימת אותה."
 
 #: apps/hours/templates/hours/review.html
 msgid "Source"
-msgstr ""
+msgstr "מקור"
 
 #: apps/hours/templates/hours/review.html
 msgid "Automatic check"
-msgstr ""
+msgstr "בדיקה אוטומטית"
 
 #: apps/hours/templates/hours/review.html
 msgid "A team member"
-msgstr ""
+msgstr "חבר צוות"
 
 #: apps/hours/models.py
 msgid "Self-reported"
-msgstr ""
+msgstr "דיווח עצמי"
 
 #: apps/hours/models.py
 msgid "Sent for verification"
-msgstr ""
+msgstr "נשלח לאימות"
 
 #: apps/hours/selfreport.py
 msgid "This nonprofit is not in the official register."
-msgstr ""
+msgstr "העמותה הזו אינה מופיעה במרשם הרשמי."
 
 #: apps/hours/selfreport.py
 msgid "This nonprofit has joined Better Volunteer. Log your hours with it instead."
-msgstr ""
+msgstr "העמותה הזו הצטרפה לעדיף להתנדב. רשמו את השעות שלכם אצלה במקום זאת."
 
 #: apps/hours/selfreport.py
 msgid "You already noted exactly these hours."
-msgstr ""
+msgstr "כבר רשמתם בדיוק את השעות האלה."
 
 #: apps/hours/selfreport.py
 msgid "Too many of your notes are waiting. Please withdraw some first."
-msgstr ""
+msgstr "יש יותר מדי רישומים ממתינים. בטלו קודם חלק מהם."
 
 #: apps/hours/selfreport.py
 msgid "Only hours that are still unsent can be withdrawn."
-msgstr ""
+msgstr "אפשר לבטל רק שעות שעדיין לא נשלחו."
 
 #: apps/hours/selfreport.py
 msgid "Only hours that are still unsent can be sent."
-msgstr ""
+msgstr "אפשר לשלוח רק שעות שעדיין לא נשלחו."
 
 #: apps/hours/selfreport.py
 msgid "This nonprofit has not joined Better Volunteer yet, so nobody can verify these hours."
-msgstr ""
+msgstr "העמותה הזו טרם הצטרפה לעדיף להתנדב, ולכן אין מי שיוכל לאמת את השעות האלה."
 
 #: apps/hours/selfreport.py
 msgid "I volunteer with %(name)s. Please claim its page on Better Volunteer so you can verify my volunteer hours: %(url)s"
-msgstr ""
+msgstr "אני מתנדב/ת ב-%(name)s. אנא תבעו את הדף שלה בעדיף להתנדב כדי שתוכלו לאמת את שעות ההתנדבות שלי: %(url)s"
 
 #: apps/hours/templates/hours/_noted.html
 msgid "Self-reported, counts toward nothing yet"
-msgstr ""
+msgstr "דיווח עצמי, עדיין לא נספר לשום דבר"
 
 #: apps/hours/templates/hours/_noted.html
 msgid "This nonprofit has joined. Send these hours so a team member can verify them."
-msgstr ""
+msgstr "העמותה הצטרפה. שלחו את השעות האלה כדי שאדם מהצוות יוכל לאמת אותן."
 
 #: apps/hours/templates/hours/_noted.html
 msgid "Send for verification"
-msgstr ""
+msgstr "שליחה לאימות"
 
 #: apps/hours/templates/hours/_noted.html
 msgid "A claim for this nonprofit is waiting for review."
-msgstr ""
+msgstr "בקשה לתביעה על העמותה הזו ממתינה לבדיקה."
 
 #: apps/hours/templates/hours/_noted.html
 msgid "Invite its coordinator"
-msgstr ""
+msgstr "הזמנת רכז העמותה"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Self-reported at nonprofits that have not joined"
-msgstr ""
+msgstr "דווח עצמית בעמותות שטרם הצטרפו"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Only you can see these. They count toward nothing (your level, Active status or benefits) until the nonprofit joins and a team member verifies them."
-msgstr ""
+msgstr "רק אתם יכולים לראות אותן. הן אינן נספרות לשום דבר (הרמה שלכם, סטטוס פעיל או הטבות) עד שהעמותה תצטרף וחבר צוות יאמת אותן."
 
 #: apps/hours/templates/hours/note.html
 msgid "Note your hours"
-msgstr ""
+msgstr "רישום השעות שלכם"
 
 #: apps/hours/templates/hours/note.html
 msgid "A claim is waiting for review"
-msgstr ""
+msgstr "בקשת שיוך ממתינה לבדיקה"
 
 #: apps/hours/templates/hours/note.html
 msgid "Unclaimed"
-msgstr ""
+msgstr "לא משויכת"
 
 #: apps/hours/templates/hours/note.html
 msgid "About this nonprofit"
-msgstr ""
+msgstr "על העמותה הזו"
 
 #: apps/hours/templates/hours/note.html
 msgid "This nonprofit is listed from the official register and has not joined Better Volunteer, so nobody there can verify your hours yet. Note them here. Only you can see them, and they count toward nothing (your level, Active status or benefits) until the nonprofit joins and a team member verifies them."
-msgstr ""
+msgstr "העמותה הזו מופיעה ברשם הרשמי ואינה מצטרפת לעדיף להתנדב, ולכן אף אחד בה עדיין לא יכול לאמת את השעות שלכם. רשמו אותן כאן. רק אתם יכולים לראות אותן, והן אינן נספרות לשום דבר (הרמה שלכם, סטטוס פעיל או הטבות) עד שהעמותה תצטרף וחבר צוות יאמת אותן."
 
 #: apps/hours/templates/hours/note.html
 msgid "Note these hours"
-msgstr ""
+msgstr "לרשום את השעות האלה"
 
 #: apps/hours/templates/hours/note.html
 msgid "Invite your coordinator"
-msgstr ""
+msgstr "הזמנת המתאם שלכם"
 
 #: apps/hours/templates/hours/note.html
 msgid "Only the nonprofit's own team can verify your hours. Send its coordinator the link to this nonprofit's page so they can claim it."
-msgstr ""
+msgstr "רק הצוות של העמותה עצמה יכול לאמת את השעות שלכם. שלחו למתאם שלה את הקישור לדף העמותה הזו, כדי שיוכל לשייך אותה."
 
 #: apps/hours/templates/hours/note.html
 msgid "Link to send"
-msgstr ""
+msgstr "קישור לשליחה"
 
 #: apps/hours/templates/hours/note.html
 msgid "Send by WhatsApp"
-msgstr ""
+msgstr "שליחה בוואטסאפ"
 
 #: apps/hours/templates/hours/note.html
 msgid "Send a text message"
-msgstr ""
+msgstr "שליחת הודעת טקסט"
 
 #: apps/hours/templates/hours/note.html
 msgid "Each button opens your own app with the message ready. Better Volunteer never reads your contacts and sends nothing for you."
-msgstr ""
+msgstr "כל לחצן פותח את האפליקציה שלכם עם ההודעה מוכנה. עדיף להתנדב לעולם אינה קוראת את אנשי הקשר שלכם ואינה שולחת דבר בשמכם."
 
 #: apps/hours/unclaimed.py
 msgid "Your hours are noted. Only you can see them, and they count once the nonprofit has joined and a coordinator verifies them."
-msgstr ""
+msgstr "השעות שלכם נרשמו. רק אתם יכולים לראות אותן, והן ייספרו לאחר שהעמותה תצטרף ומתאם יאמת אותן."
 
 #: apps/hours/unclaimed.py
 msgid "Your hours were sent to the nonprofit. They count once a team member verifies them."
-msgstr ""
+msgstr "השעות שלכם נשלחו לעמותה. הן ייספרו אחרי שחבר צוות יאמת אותן."
 
 #: apps/hours/forms.py
 msgid "Send to the team when it joins"
-msgstr ""
+msgstr "שליחה לצוות כשהוא מצטרף"
 
 #: apps/hours/forms.py
 msgid "When this nonprofit joins Better Volunteer, your name and these hours go once to its team to verify. Untick to keep them private until you send them yourself."
-msgstr ""
+msgstr "כשהעמותה הזו תצטרף לעדיף להתנדב, השם שלכם והשעות האלה יישלחו פעם אחת לצוות שלה לאימות. בטלו את הסימון כדי לשמור אותם בפרטיות עד שתשלחו אותם בעצמכם."
 
 #: apps/hours/services.py
 msgid "Noted before the nonprofit joined."
-msgstr ""
+msgstr "נרשם לפני שהעמותה הצטרפה."
 
 #: apps/hours/templates/hours/_entry.html
 msgid "Noted on %(date)s"
-msgstr ""
+msgstr "נרשם בתאריך %(date)s"
 
 #: apps/hours/templates/hours/_find.html
 msgid "Find the nonprofit you volunteered with. Nonprofits in the official registers are listed even when they have not joined Better Volunteer: note your hours there and they go to the team when it joins."
-msgstr ""
+msgstr "מצאו את העמותה שבה התנדבתם. עמותות הרשומות במרשמים הרשמיים מופיעות גם כשטרם הצטרפו לעדיף להתנדב: רשמו שם את השעות שלכם, והן יועברו לצוות כשהעמותה תצטרף."
 
 #: apps/hours/templates/hours/_find.html
 msgid "Name in English or Hebrew, or register number"
-msgstr ""
+msgstr "שם באנגלית או בעברית, או מספר רישום"
 
 #: apps/hours/templates/hours/_find.html
 msgid "Type at least three letters of the name, or the whole number."
-msgstr ""
+msgstr "הקלידו לפחות שלוש אותיות מהשם, או את המספר כולו."
 
 #: apps/hours/templates/hours/_find.html
 msgid "Search"
-msgstr ""
+msgstr "חיפוש"
 
 #: apps/hours/templates/hours/_find.html
 msgid "Type at least three letters, or the whole register number."
-msgstr ""
+msgstr "הקלידו לפחות שלוש אותיות, או את מספר הרישום כולו."
 
 #: apps/hours/templates/hours/_find.html
 msgid "That search took too long. Try more of the name, or the register number."
-msgstr ""
+msgstr "החיפוש ארך יותר מדי זמן. נסו להוסיף עוד חלק מהשם, או את מספר הרישום."
 
 #: apps/hours/templates/hours/_find.html
 msgid "On Better Volunteer"
-msgstr ""
+msgstr "בעדיף להתנדב"
 
 #: apps/hours/templates/hours/_find.html
 msgid "Log hours here"
-msgstr ""
+msgstr "רשמו שעות כאן"
 
 #: apps/hours/templates/hours/_find.html
 msgid "Not on Better Volunteer yet"
-msgstr ""
+msgstr "עדיין לא בעדיף להתנדב"
 
 #: apps/hours/templates/hours/_find.html
 msgid "Note hours here"
-msgstr ""
+msgstr "רשמו שעות כאן"
 
 #: apps/hours/templates/hours/_find.html
 msgid "Some results are left out. Add more of the name to narrow the list."
-msgstr ""
+msgstr "חלק מהתוצאות לא מוצגות. הוסיפו עוד חלק מהשם כדי לצמצם את הרשימה."
 
 #: apps/hours/templates/hours/_find.html
 msgid "Nothing found"
-msgstr ""
+msgstr "לא נמצאו תוצאות"
 
 #: apps/hours/templates/hours/_find.html
 msgid "Check the spelling, or try a shorter part of the name or the register number. A nonprofit that is in no register can register by hand, and once it is approved you can log hours with it."
-msgstr ""
+msgstr "בדקו את האיות, או נסו חלק קצר יותר מהשם או ממספר הרישום. עמותה שאינה מופיעה באף מרשם יכולה להירשם ידנית, וברגע שתאושר אפשר לרשום אצלה שעות."
 
 #: apps/hours/templates/hours/_find.html
 msgid "Find your nonprofit in the registers"
-msgstr ""
+msgstr "מצאו את העמותה שלכם במרשמים"
 
 #: apps/hours/templates/hours/_find.html
 msgid "Where you logged hours before"
-msgstr ""
+msgstr "איפה רשמתם שעות בעבר"
 
 #: apps/hours/templates/hours/_noted.html
 msgid "It goes to the team when the nonprofit joins."
-msgstr ""
+msgstr "השעות יועברו לצוות כשהעמותה תצטרף."
 
 #: apps/hours/templates/hours/_noted.html
 msgid "This nonprofit has joined. These hours were meant to go to its team but have not been sent yet; send them so a team member can verify them."
-msgstr ""
+msgstr "העמותה הצטרפה. השעות האלה נועדו להגיע לצוות שלה, אך עדיין לא נשלחו; שלחו אותן כדי שאדם מהצוות יוכל לאמת אותן."
 
 #: apps/hours/templates/hours/_noted.html
 msgid "%(name)s has joined, but these hours are still waiting here:"
-msgstr ""
+msgstr "%(name)s הצטרפה, אך השעות האלה עדיין ממתינות כאן:"
 
 #: apps/hours/templates/hours/new.html
 msgid "Choose a different nonprofit"
-msgstr ""
+msgstr "בחירת עמותה אחרת"
 
 #: apps/hours/templates/hours/review.html
 msgid "Noted"
-msgstr ""
+msgstr "נרשם"
 
 #: apps/hours/templates/hours/review.html
 msgid "Noted on %(date)s, before this nonprofit joined"
-msgstr ""
+msgstr "נרשם בתאריך %(date)s, לפני שהעמותה הצטרפה"
 
 #: apps/hours/unclaimed.py
 msgid "They go to the team when it joins."
-msgstr ""
+msgstr "הן יועברו לצוות כשהעמותה תצטרף."
 
 #: apps/hours/unclaimed.py
 msgid "They stay with you until you send them."
-msgstr ""
+msgstr "הן יישארו אצלכם עד שתשלחו אותן."
 
 #: apps/hours/clock.py
 msgid "The clocks go forward on %(date)s, so %(time)s does not exist. Pick another time."
-msgstr ""
+msgstr "השעון עובר קדימה ב-%(date)s, ולכן השעה %(time)s אינה קיימת. בחרו שעה אחרת."
 
 #: apps/hours/clock.py
 msgid "Those hours have not happened yet."
-msgstr ""
+msgstr "השעות האלה טרם התרחשו."
 
 #: apps/hours/clock.py
 msgid "These hours overlap hours you already logged at %(org)s on %(date)s."
-msgstr ""
+msgstr "השעות האלה חופפות לשעות שכבר נרשמו אצל %(org)s בתאריך %(date)s."
 
 #: apps/hours/forms.py
 msgid "Start"
-msgstr ""
+msgstr "התחלה"
 
 #: apps/hours/forms.py
 msgid "End"
-msgstr ""
+msgstr "סיום"
 
 #: apps/hours/forms.py
 msgid "An end at or before the start counts as the next day. One entry is 15 minutes to 12 hours."
-msgstr ""
+msgstr "שעת סיום לפני שעת ההתחלה או בדיוק בה נחשבת ליום הבא. רישום אחד הוא בין 15 דקות ל-12 שעות."
 
 #: apps/hours/forms.py
 msgid "Times are on the nonprofit's clock (%(zone)s)."
-msgstr ""
+msgstr "השעות לפי השעון של העמותה (%(zone)s)."
 
 #: apps/hours/templates/hours/review.html
 msgid "Time"
-msgstr ""
+msgstr "שעה"
 
 #: apps/hours/templatetags/hours.py
 msgid "%(span)s (next day)"
-msgstr ""
+msgstr "%(span)s (למחרת)"
 
 #: apps/hours/corrected.py
 msgid "The hours this corrects are no longer verified."
-msgstr ""
+msgstr "השעות שמתוקנות כאן כבר אינן מאומתות."
 
 #: apps/hours/corrected.py
 msgid "Replaced by the corrected hours."
-msgstr ""
+msgstr "הוחלפו בשעות המתוקנות."
 
 #: apps/hours/edits.py
 msgid "not given"
-msgstr ""
+msgstr "לא צוין"
 
 #: apps/hours/edits.py
 msgid "none"
-msgstr ""
+msgstr "ללא"
 
 #: apps/hours/edits.py
 msgid "%(field)s: was %(old)s, now %(new)s"
-msgstr ""
+msgstr "%(field)s: היה %(old)s, עכשיו %(new)s"
 
 #: apps/hours/edits.py
 msgid "Description"
-msgstr ""
+msgstr "תיאור"
 
 #: apps/hours/edits.py
 msgid "Only hours that are still waiting can be edited. Verified hours can be corrected."
-msgstr ""
+msgstr "אפשר לערוך רק שעות שעדיין ממתינות. שעות מאומתות ניתנות לתיקון."
 
 #: apps/hours/edits.py
 msgid "Hours from a check-in cannot be edited. Withdraw them and log them by hand."
-msgstr ""
+msgstr "אי אפשר לערוך שעות שנרשמו בצ'ק-אין. יש לבטל אותן ולרשום אותן ידנית."
 
 #: apps/hours/edits.py
 msgid "Nothing changed."
-msgstr ""
+msgstr "שום דבר לא השתנה."
 
 #: apps/hours/edits.py
 msgid "Only verified hours can be corrected. Waiting hours can be edited."
-msgstr ""
+msgstr "אפשר לתקן רק שעות מאומתות. שעות ממתינות ניתנות לעריכה."
 
 #: apps/hours/edits.py
 msgid "A correction of these hours is already waiting for the team."
-msgstr ""
+msgstr "תיקון של השעות האלה כבר ממתין לצוות."
 
 #: apps/hours/edits.py
 msgid "Asks to correct the hours of %(date)s."
-msgstr ""
+msgstr "מבקש לתקן את השעות של %(date)s."
 
 #: apps/hours/history.py
 msgid "Only verified hours can be corrected."
-msgstr ""
+msgstr "אפשר לתקן רק שעות מאומתות."
 
 #: apps/hours/history.py
 msgid "Only hours that are still waiting can be edited."
-msgstr ""
+msgstr "אפשר לערוך רק שעות שעדיין ממתינות."
 
 #: apps/hours/history.py
 msgid "Your correction is waiting for the team. These hours keep counting until it is verified."
-msgstr ""
+msgstr "התיקון שלכם ממתין לצוות. השעות האלה ממשיכות להיספר עד שיאומתו."
 
 #: apps/hours/history.py
 msgid "Your hours are changed. The old values stay in the history."
-msgstr ""
+msgstr "השעות שלכם שונו. הערכים הישנים נשארים בהיסטוריה."
 
 #: apps/hours/models.py
 msgid "Corrected"
-msgstr ""
+msgstr "תוקן"
 
 #: apps/hours/models.py
 msgid "Edited"
-msgstr ""
+msgstr "נערך"
 
 #: apps/hours/models.py
 msgid "Asked to correct"
-msgstr ""
+msgstr "התבקש תיקון"
 
 #: apps/hours/templates/hours/_entry.html
 msgid "A correction is waiting for the team. These hours keep counting until it is verified."
-msgstr ""
+msgstr "תיקון ממתין לצוות. השעות האלה ממשיכות להיספר עד שהוא יאומת."
 
 #: apps/hours/templates/hours/_entry.html
 msgid "Edit"
-msgstr ""
+msgstr "עריכה"
 
 #: apps/hours/templates/hours/_entry.html
 msgid "Ask to correct"
-msgstr ""
+msgstr "בקשה לתיקון"
 
 #: apps/hours/templates/hours/_entry.html
 msgid "Asks to correct your hours of %(date)s"
-msgstr ""
+msgstr "מבקשים לתקן את השעות שלכם מתאריך %(date)s"
 
 #: apps/hours/templates/hours/_queue_entry.html
 msgid "Asks to correct verified hours"
-msgstr ""
+msgstr "מבקשים לתקן שעות מאומתות"
 
 #: apps/hours/templates/hours/change.html
 msgid "Edit hours"
-msgstr ""
+msgstr "עריכת שעות"
 
 #: apps/hours/templates/hours/change.html
 msgid "Ask to correct these hours"
-msgstr ""
+msgstr "בקשה לתיקון השעות האלה"
 
 #: apps/hours/templates/hours/change.html
 msgid "Edit these hours"
-msgstr ""
+msgstr "עריכת השעות האלה"
 
 #: apps/hours/templates/hours/change.html
 msgid "Your verified hours keep counting until a team member verifies the new values. If the team declines, they stay as they are. Nothing is lost: both versions stay in the history."
-msgstr ""
+msgstr "השעות המאומתות שלכם ממשיכות להיספר עד שאדם מהצוות יאמת את הערכים החדשים. אם הצוות ידחה, השעות יישארו כפי שהן. דבר לא אובד: שתי הגרסאות נשמרות בהיסטוריה."
 
 #: apps/hours/templates/hours/change.html
 msgid "Each change you save is kept in the history with its old and new value, and your hours keep waiting for a team member."
-msgstr ""
+msgstr "כל שינוי ששמרתם נשמר בהיסטוריה עם הערך הישן והחדש, והשעות שלכם ממשיכות לחכות לאישור מאדם מהצוות."
 
 #: apps/hours/templates/hours/change.html
 msgid "Send the correction"
-msgstr ""
+msgstr "שליחת התיקון"
 
 #: apps/hours/templates/hours/change.html
 msgid "Save changes"
-msgstr ""
+msgstr "שמירת שינויים"
 
 #: apps/hours/templates/hours/change.html
 msgid "Back without saving"
-msgstr ""
+msgstr "חזרה ללא שמירה"
 
 #: apps/hours/templates/hours/detail.html
 msgid "See those hours"
-msgstr ""
+msgstr "צפייה בשעות האלה"
 
 #: apps/hours/templates/hours/detail.html
 msgid "A correction of these hours is waiting for the team. These hours keep counting until it is verified."
-msgstr ""
+msgstr "תיקון לשעות האלה ממתין לצוות. השעות האלה ממשיכות להיספר עד שהוא יאומת."
 
 #: apps/hours/templates/hours/detail.html
 msgid "See the correction"
-msgstr ""
+msgstr "צפייה בתיקון"
 
 #: apps/hours/templates/hours/detail.html
 msgid "What you did"
-msgstr ""
+msgstr "מה עשיתם"
 
 #: apps/hours/templates/hours/detail.html
 msgid "You"
-msgstr ""
+msgstr "אתם"
 
 #: apps/hours/templates/hours/detail.html
 msgid "Corrections"
-msgstr ""
+msgstr "תיקונים"
 
 #: apps/hours/templates/hours/detail.html
 msgid "This asks to correct your verified hours of %(date)s. Those keep counting until a team member verifies this correction."
-msgstr ""
+msgstr "זוהי בקשה לתקן את השעות המאומתות שלכם מתאריך %(date)s. השעות האלה ממשיכות להיספר עד שאדם מהצוות יאמת את התיקון הזה."
 
 #: apps/hours/templates/hours/review.html
 msgid "Correction"
-msgstr ""
+msgstr "תיקון"
 
 #: apps/hours/templates/hours/review.html
 msgid "These hours ask to replace hours already verified. The verified hours keep counting until a correction is verified; declining it leaves them as they are."
-msgstr ""
+msgstr "השעות האלה מבקשות להחליף שעות שכבר אומתו. השעות המאומתות ממשיכות להיספר עד שתיקון יאומת; דחייתו משאירה אותן כפי שהן."
 
 #: apps/hours/templates/hours/review.html
 msgid "See the verified hours"
-msgstr ""
+msgstr "צפייה בשעות המאומתות"
 
 #: apps/hours/templates/hours/review.html
 msgid "Verified now"
-msgstr ""
+msgstr "אומתו כעת"
 
 #: apps/hours/templates/hours/review.html
 msgid "Asked for"
-msgstr ""
+msgstr "מבוקש"
 
 #: apps/hours/templates/hours/_entry.html
 msgid "Correction of your hours of %(date)s"
-msgstr ""
+msgstr "תיקון השעות שלכם מתאריך %(date)s"
 
 #: apps/hours/templates/hours/detail.html
 msgid "This correction was verified. It replaced your hours of %(date)s, which stay in the history."
-msgstr ""
+msgstr "התיקון אומת. הוא החליף את השעות שלכם מתאריך %(date)s, והשעות הישנות נשארות בהיסטוריה."
 
 #: apps/hours/templates/hours/detail.html
 msgid "This was a request to correct your hours of %(date)s. Those hours stand as they were."
-msgstr ""
+msgstr "זו הייתה בקשה לתיקון השעות שלכם מתאריך %(date)s. השעות האלה נשארות כפי שהיו."
 
 #: apps/hours/models.py
 msgid "Inside the venue radius for the whole time, from a clean check-in (position readings)"
-msgstr ""
+msgstr "בתוך רדיוס המקום לכל אורך הזמן, מצ'ק-אין תקין (קריאות מיקום)"
 
 #: apps/hours/models.py
 msgid "Check-out missed; ended at the last position reading inside the venue radius"
-msgstr ""
+msgstr "לא בוצע צ'ק-אאוט; הסתיים בקריאת המיקום האחרונה בתוך רדיוס המקום"
 
 #: apps/hours/templates/hours/new.html
 msgid "You did not check out. Your last position reading inside the venue was at %(time)s, so the times below end there. Hours that end within a few minutes of it are verified at once; change the end and the team decides."
-msgstr ""
+msgstr "לא בוצע צ'ק-אאוט. קריאת המיקום האחרונה שלכם בתוך המקום הייתה בשעה %(time)s, ולכן השעות שלמטה מסתיימות שם. שעות שמסתיימות בתוך כמה דקות ממנה מאומתות מיד; אם משנים את שעת הסיום, הצוות מחליט."
 
 #: apps/hours/views.py
 msgid "Your hours are logged and verified: %(rule)s."
-msgstr ""
+msgstr "השעות שלכם נרשמו ואומתו: %(rule)s."
+
+#: apps/hours/templates/hours/mine.html
+msgid "With %(count)s nonprofit"
+msgid_plural "With %(count)s nonprofits"
+msgstr[0] "עם עמותה אחת"
+msgstr[1] "עם שתי עמותות"
+msgstr[2] "עם %(count)s עמותות"

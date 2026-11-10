@@ -3,19 +3,19 @@ msgid ""
 msgstr ""
 "Language: he\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
 
 #: apps/orgs/forms.py
 msgid "Name"
-msgstr ""
+msgstr "שם"
 
 #: apps/orgs/forms.py
 msgid "One-line summary"
-msgstr ""
+msgstr "תקציר בשורה אחת"
 
 #: apps/orgs/forms.py
 msgid "About"
-msgstr ""
+msgstr "אודות"
 
 #: apps/orgs/forms.py
 msgid "Country"
@@ -31,23 +31,23 @@ msgstr "אתר"
 
 #: apps/orgs/forms.py
 msgid "Shown under the name, for example what you do or who you help."
-msgstr ""
+msgstr "מוצג מתחת לשם, לדוגמה מה אתם עושים או את מי אתם עוזרים."
 
 #: apps/orgs/forms.py
 msgid "Optional. Starts with https://"
-msgstr ""
+msgstr "אופציונלי. מתחיל ב-https://"
 
 #: apps/orgs/forms.py
 msgid "Registering as"
-msgstr ""
+msgstr "נרשמים בתור"
 
 #: apps/orgs/forms.py
 msgid "Email address"
-msgstr ""
+msgstr "כתובת דוא\"ל"
 
 #: apps/orgs/forms.py
 msgid "Role"
-msgstr ""
+msgstr "תפקיד"
 
 #: apps/orgs/models.py
 msgid "Nonprofit"
@@ -59,111 +59,111 @@ msgstr "עסק"
 
 #: apps/orgs/models.py
 msgid "Waiting for approval"
-msgstr ""
+msgstr "ממתין לאישור"
 
 #: apps/orgs/models.py
 msgid "Approved"
-msgstr ""
+msgstr "אושר"
 
 #: apps/orgs/models.py
 msgid "Not approved"
-msgstr ""
+msgstr "לא אושר"
 
 #: apps/orgs/models.py
 msgid "Closed"
-msgstr ""
+msgstr "סגור"
 
 #: apps/orgs/models.py
 msgid "Owner"
-msgstr ""
+msgstr "בעלים"
 
 #: apps/orgs/models.py
 msgid "Admin"
-msgstr ""
+msgstr "מנהל"
 
 #: apps/orgs/models.py
 msgid "Coordinator"
-msgstr ""
+msgstr "רכז"
 
 #: apps/orgs/models.py
 msgid "Staff"
-msgstr ""
+msgstr "עובדים"
 
 #: apps/orgs/models.py
 msgid "Israel"
-msgstr ""
+msgstr "ישראל"
 
 #: apps/orgs/models.py
 msgid "United States"
-msgstr ""
+msgstr "ארצות הברית"
 
 #: apps/orgs/models.py
 msgid "Another country"
-msgstr ""
+msgstr "מדינה אחרת"
 
 #: apps/orgs/services.py
 msgid "You already run %(count)d organizations. Contact us if you need more."
-msgstr ""
+msgstr "אתם כבר מנהלים %(count)d ארגונים. פנו אלינו אם אתם צריכים יותר."
 
 #: apps/orgs/services.py
 msgid "We could not register the organization. Please try again."
-msgstr ""
+msgstr "לא הצלחנו לרשום את הארגון. נסו שוב."
 
 #: apps/orgs/services.py
 msgid "An organization needs at least one owner. Make someone else an owner first."
-msgstr ""
+msgstr "בארגון חייב להיות לפחות בעלים אחד. הגדירו קודם מישהו אחר כבעלים."
 
 #: apps/orgs/services.py
 msgid "You cannot invite someone with that role."
-msgstr ""
+msgstr "לא ניתן להזמין אדם בתפקיד הזה."
 
 #: apps/orgs/services.py
 msgid "That person is already on the team."
-msgstr ""
+msgstr "האדם הזה כבר נמצא בצוות."
 
 #: apps/orgs/services.py
 msgid "You cannot change this person's role."
-msgstr ""
+msgstr "לא ניתן לשנות את התפקיד של האדם הזה."
 
 #: apps/orgs/services.py
 msgid "You cannot give someone that role."
-msgstr ""
+msgstr "לא ניתן להעניק לאדם את התפקיד הזה."
 
 #: apps/orgs/services.py
 msgid "You cannot remove this person."
-msgstr ""
+msgstr "לא ניתן להסיר את האדם הזה."
 
 #: apps/orgs/services.py
 msgid "You cannot cancel this invitation."
-msgstr ""
+msgstr "לא ניתן לבטל את ההזמנה הזו."
 
 #: apps/orgs/team.py
 msgid "You left the team."
-msgstr ""
+msgstr "עזבתם את הצוות."
 
 #: apps/orgs/team.py
 msgid "Invitation saved. They see it when they log in with that address."
-msgstr ""
+msgstr "ההזמנה נשמרה. היא תוצג למוזמנים כשיתחברו עם הכתובת הזו."
 
 #: apps/orgs/team.py
 msgid "The role was changed."
-msgstr ""
+msgstr "התפקיד שונה."
 
 #: apps/orgs/team.py
 msgid "The person was removed from the team."
-msgstr ""
+msgstr "האדם הוסר מהצוות."
 
 #: apps/orgs/team.py
 msgid "The invitation was cancelled."
-msgstr ""
+msgstr "ההזמנה בוטלה."
 
 #: apps/orgs/team.py
 msgid "You joined the team."
-msgstr ""
+msgstr "הצטרפתם לצוות."
 
 #: apps/orgs/team.py
 msgid "The invitation was declined."
-msgstr ""
+msgstr "ההזמנה נדחתה."
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Dashboard"
@@ -203,127 +203,127 @@ msgstr "לצפייה בצוות"
 
 #: apps/orgs/templates/orgs/edit.html
 msgid "Your page"
-msgstr ""
+msgstr "הדף שלכם"
 
 #: apps/orgs/templates/orgs/edit.html
 msgid "This is what people see on your public page. Changes show straight away once the page is approved."
-msgstr ""
+msgstr "זה מה שאנשים רואים בדף הציבורי שלכם. שינויים יוצגו מיד אחרי שהדף יאושר."
 
 #: apps/orgs/templates/orgs/edit.html
 msgid "Save"
-msgstr ""
+msgstr "שמירה"
 
 #: apps/orgs/templates/orgs/edit.html
 msgid "Only owners and admins can change this page."
-msgstr ""
+msgstr "רק בעלים ומנהלים יכולים לשנות את הדף הזה."
 
 #: apps/orgs/templates/orgs/new.html
 msgid "Register your organization"
-msgstr ""
+msgstr "רשמו את הארגון שלכם"
 
 #: apps/orgs/templates/orgs/new.html
 msgid "Tell us who you are. We review every new organization before its page is public. You become its owner and can invite your team afterwards."
-msgstr ""
+msgstr "ספרו לנו מי אתם. אנחנו בודקים כל ארגון חדש לפני שהדף שלו הופך לציבורי. תהיו הבעלים שלו ותוכלו להזמין את הצוות שלכם לאחר מכן."
 
 #: apps/orgs/templates/orgs/new.html
 msgid "Register"
-msgstr ""
+msgstr "הרשמה"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Open the dashboard"
-msgstr ""
+msgstr "פתיחת לוח הבקרה"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Only your team can see this page until it is approved."
-msgstr ""
+msgstr "רק הצוות שלכם רואה את הדף הזה עד שיאושר."
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Details"
-msgstr ""
+msgstr "פרטים"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Location"
-msgstr ""
+msgstr "מיקום"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "No volunteer days are listed yet"
-msgstr ""
+msgstr "עדיין אין ימי התנדבות מפורסמים"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "When this nonprofit posts a volunteer day, it appears here."
-msgstr ""
+msgstr "כשהעמותה הזו מפרסמת יום התנדבות, הוא יופיע כאן."
 
 #: apps/orgs/templates/orgs/page.html
 msgid "No rewards are on offer yet"
-msgstr ""
+msgstr "עדיין אין הטבות מוצעות"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "When this business thanks volunteers with a reward, it appears here."
-msgstr ""
+msgstr "כשהעסק הזה מודה למתנדבים בתגמול, הוא יופיע כאן."
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Find volunteer opportunities near you"
-msgstr ""
+msgstr "מצאו הזדמנויות התנדבות קרובות אליכם"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "The people who run this organization. Invite someone by email, change their role or remove them."
-msgstr ""
+msgstr "האנשים שמנהלים את הארגון הזה. הזמינו מישהו בדוא\"ל, שנו את תפקידם או הסירו אותם."
 
 #: apps/orgs/templates/orgs/team.html
 msgid "The people who run this organization. Owners and admins manage the team."
-msgstr ""
+msgstr "האנשים שמנהלים את הארגון הזה. בעלים ומנהלים אחראים על הצוות."
 
 #: apps/orgs/templates/orgs/team.html
 msgid "People"
-msgstr ""
+msgstr "אנשים"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "You"
-msgstr ""
+msgstr "אתם"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Change role"
-msgstr ""
+msgstr "שינוי תפקיד"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Leave the team"
-msgstr ""
+msgstr "עזיבת הצוות"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Remove"
-msgstr ""
+msgstr "הסרה"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Invite someone"
-msgstr ""
+msgstr "הזמנת מישהו"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "They see the invitation after they log in with this email address."
-msgstr ""
+msgstr "הם רואים את ההזמנה לאחר שהתחברו עם כתובת הדוא\"ל הזו."
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Send invitation"
-msgstr ""
+msgstr "שליחת הזמנה"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Invitations waiting"
-msgstr ""
+msgstr "הזמנות ממתינות"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Cancel invitation"
-msgstr ""
+msgstr "ביטול הזמנה"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Role of %(name)s"
-msgstr ""
+msgstr "התפקיד של %(name)s"
 
 #: apps/orgs/views.py
 msgid "Your organization is registered. Only your team can see its page until we approve it."
-msgstr ""
+msgstr "הארגון שלכם נרשם. רק הצוות שלכם יכול לראות את הדף עד שנאשר אותו."
 
 #: apps/orgs/views.py
 msgid "Your page was saved."
-msgstr ""
+msgstr "הדף שלכם נשמר."
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Coming up"
@@ -331,7 +331,7 @@ msgstr "בקרוב"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Upcoming volunteer days"
-msgstr ""
+msgstr "ימי התנדבות קרובים"
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Verify hours"
@@ -615,227 +615,227 @@ msgstr "באיחור: %(count)s"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Find your nonprofit"
-msgstr ""
+msgstr "מצאו את העמותה שלכם"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Every nonprofit in the official registers is listed. Find yours and claim its page."
-msgstr ""
+msgstr "כל העמותות במרשמים הרשמיים מופיעות כאן. מצאו את העמותה שלכם וקחו בעלות על הדף שלה."
 
 #: apps/orgs/templates/orgs/find.html
 msgid "For nonprofits"
-msgstr ""
+msgstr "לעמותות"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Every nonprofit in the official registers is already listed. Find yours, then claim its page."
-msgstr ""
+msgstr "כל העמותות במרשמים הרשמיים כבר מופיעות כאן. מצאו את העמותה שלכם, ואז קחו בעלות על הדף שלה."
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Search"
-msgstr ""
+msgstr "חיפוש"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Name or register number"
-msgstr ""
+msgstr "שם או מספר רישום"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Type at least three letters of the name, or the whole number."
-msgstr ""
+msgstr "הקלידו לפחות שלוש אותיות מהשם, או את המספר כולו."
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Type at least three letters, or the whole register number."
-msgstr ""
+msgstr "הקלידו לפחות שלוש אותיות, או את מספר הרישום כולו."
 
 #: apps/orgs/templates/orgs/find.html
 msgid "That search took too long. Try more of the name, or the register number."
-msgstr ""
+msgstr "החיפוש ארך יותר מדי זמן. נסו להוסיף עוד חלק מהשם, או את מספר הרישום."
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Showing the first 20. Add more of the name to narrow the list."
-msgstr ""
+msgstr "מוצגות 20 הראשונות. הוסיפו עוד חלק מהשם כדי לצמצם את הרשימה."
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Nothing found"
-msgstr ""
+msgstr "לא נמצאו תוצאות"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Check the spelling, or try a shorter part of the name or the register number. A nonprofit that is not in the register can still register by hand."
-msgstr ""
+msgstr "בדקו את האיות, או נסו חלק קצר יותר מהשם או ממספר הרישום. עמותה שאינה נמצאת במרשם עדיין יכולה להירשם ידנית."
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Register your nonprofit"
-msgstr ""
+msgstr "רשמו את העמותה שלכם"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "The registers are not available yet"
-msgstr ""
+msgstr "המרשמים עדיין לא זמינים"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "You can still register your nonprofit by hand. We review every new organization before its page is public."
-msgstr ""
+msgstr "אפשר עדיין לרשום את העמותה שלכם ידנית. אנחנו בודקים כל ארגון חדש לפני שהדף שלו הופך לציבורי."
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "This nonprofit is listed from the official register and has not joined Better Volunteer yet."
-msgstr ""
+msgstr "עמותה זו מופיעה במרשם הרשמי ועדיין לא הצטרפה לעדיף להתנדב."
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "A claim is waiting for review"
-msgstr ""
+msgstr "בקשת שיוך ממתינה לבדיקה"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "Unclaimed"
-msgstr ""
+msgstr "לא משויכת"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "I work here"
-msgstr ""
+msgstr "אני עובד/ת כאן"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "About this page"
-msgstr ""
+msgstr "אודות הדף הזה"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "This nonprofit is listed from the official register. It has not joined Better Volunteer yet, so it has no volunteer days here and nobody can verify volunteer hours for it."
-msgstr ""
+msgstr "עמותה זו מופיעה במרשם הרשמי. היא עדיין לא הצטרפה לעדיף להתנדב, ולכן אין לה כאן ימי התנדבות, ואין מי שיכול לאמת עבורה שעות התנדבות."
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "Someone has already asked to claim this page and we are reviewing it. If you work here too, ask them to invite you to the team."
-msgstr ""
+msgstr "מישהו כבר ביקש לקחת בעלות על הדף הזה, ואנחנו בודקים את הבקשה. אם גם אתם עובדים כאן, בקשו מהם להזמין אתכם לצוות."
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "If you work here, choose “I work here”. We check the register and review every claim before the page is handed to you."
-msgstr ""
+msgstr "אם אתם עובדים כאן, בחרו \"אני עובד/ת כאן\". אנחנו בודקים את המרשם ובוחנים כל תביעה לפני שהדף יועבר אליכם."
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "Search for another nonprofit"
-msgstr ""
+msgstr "חיפוש עמותה אחרת"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "%(kind)s (%(name)s ending %(last)s)"
-msgstr ""
+msgstr "%(kind)s (%(name)s, מסתיים ב-%(last)s)"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "I volunteered here"
-msgstr ""
+msgstr "התנדבתי כאן"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "If you volunteered here, choose “I volunteered here” to note your hours. Only you can see them, and they count toward nothing until this nonprofit joins and a team member verifies them."
-msgstr ""
+msgstr "אם התנדבתם כאן, בחרו \"התנדבתי כאן\" כדי לרשום את שעותיכם. רק אתם רואים אותן, והן אינן נספרות לשום דבר עד שהעמותה תצטרף לעדיף להתנדב וחבר צוות יאמת אותן."
 
 #: apps/orgs/documents.py
 msgid "The file is larger than 5 MB. Send a smaller scan or photo."
-msgstr ""
+msgstr "הקובץ גדול מ-5 MB. שלחו סריקה או תמונה קטנה יותר."
 
 #: apps/orgs/documents.py
 msgid "Use a PDF, JPG or PNG file."
-msgstr ""
+msgstr "יש להשתמש בקובץ PDF, JPG או PNG."
 
 #: apps/orgs/documents.py
 msgid "Choose what the document is."
-msgstr ""
+msgstr "בחרו את סוג המסמך."
 
 #: apps/orgs/documents.py
 msgid "Documents can only be added while your registration is waiting."
-msgstr ""
+msgstr "אפשר להוסיף מסמכים רק בזמן שהרישום שלכם ממתין."
 
 #: apps/orgs/documents.py
 msgid "You have added the most we accept (3). Take one back to add another."
-msgstr ""
+msgstr "הוספתם את המספר המרבי שאנחנו מקבלים (3). הסירו אחד כדי להוסיף אחר."
 
 #: apps/orgs/forms.py
 msgid "What is this document?"
-msgstr ""
+msgstr "מה המסמך הזה?"
 
 #: apps/orgs/forms.py
 msgid "File"
-msgstr ""
+msgstr "קובץ"
 
 #: apps/orgs/forms.py
 msgid "PDF, JPG or PNG, up to 5 MB. Only our review team can open it, and we delete it once we have decided."
-msgstr ""
+msgstr "קובץ PDF, JPG או PNG, עד 5 MB. רק צוות הבדיקה שלנו יכול לפתוח אותו, ואנחנו מוחקים אותו לאחר שקיבלנו החלטה."
 
 #: apps/orgs/models.py
 msgid "Another document"
-msgstr ""
+msgstr "מסמך אחר"
 
 #: apps/orgs/proof.py
 msgid "Your document was added. Only our review team can open it."
-msgstr ""
+msgstr "המסמך נוסף. רק צוות הבדיקה שלנו יכול לפתוח אותו."
 
 #: apps/orgs/proof.py
 msgid "The document was taken back and deleted."
-msgstr ""
+msgstr "המסמך הוחזר ונמחק."
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "Show us who you are"
-msgstr ""
+msgstr "הציגו לנו מי אתם"
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "A church or public agency is in no nonprofit register. Add a document and we can review your registration."
-msgstr ""
+msgstr "כנסייה או רשות ציבורית אינן נמצאות באף מרשם עמותות. הוסיפו מסמך ונוכל לבדוק את הרישום שלכם."
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "Add a document"
-msgstr ""
+msgstr "הוספת מסמך"
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Churches and public agencies such as schools, libraries and parks are in no nonprofit register, so we ask for one document before we hand you the page. Only our review team can open it, and we delete it as soon as we have decided."
-msgstr ""
+msgstr "כנסיות ורשויות ציבוריות, כמו בתי ספר, ספריות ופארקים, אינן נמצאות באף מרשם עמותות, ולכן אנחנו מבקשים מסמך אחד לפני שנעביר אליכם את הדף. רק צוות הבדיקה שלנו יכול לפתוח אותו, ואנחנו מוחקים אותו ברגע שקיבלנו החלטה."
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "For example a letter from the tax authority, from your denomination or district, or an official letter showing you act for the agency. Do not send identity cards, passports, bank details or anyone’s home address."
-msgstr ""
+msgstr "למשל מכתב מרשות המסים, מהזרם הדתי או מהמחוז שלכם, או מכתב רשמי המאשר שאתם פועלים עבור הרשות. אל תשלחו תעודות זהות, דרכונים, פרטי בנק או כתובת מגורים של אף אדם."
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Add the document"
-msgstr ""
+msgstr "הוספת המסמך"
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Owners and admins add the documents. Ask one of them if something is still missing."
-msgstr ""
+msgstr "בעלים ומנהלים מוסיפים את המסמכים. אם עדיין חסר משהו, פנו לאחד מהם."
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Documents for the review"
-msgstr ""
+msgstr "מסמכים לבדיקה"
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Take it back"
-msgstr ""
+msgstr "להחזיר אותו"
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Nothing added yet."
-msgstr ""
+msgstr "עדיין לא נוסף דבר."
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Add one above and we will look at your registration with it."
-msgstr ""
+msgstr "הוסיפו מסמך למעלה ונבדוק את הרישום שלכם יחד איתו."
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Back to your dashboard"
-msgstr ""
+msgstr "חזרה ללוח הבקרה שלכם"
 
 #: apps/orgs/models.py
 msgid "Tax authority letter"
-msgstr ""
+msgstr "מכתב מרשות המסים"
 
 #: apps/orgs/models.py
 msgid "Denomination or parent body letter"
-msgstr ""
+msgstr "מכתב מהזרם הדתי או מהגוף המרכזי"
 
 #: apps/orgs/models.py
 msgid "Official letter for the agency"
-msgstr ""
+msgstr "מכתב רשמי מהרשות"
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "We have your document and will review your registration. You can add another or take one back."
-msgstr ""
+msgstr "קיבלנו את המסמך שלכם ונבדוק את הרישום. אפשר להוסיף מסמך נוסף או להחזיר מסמך."
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "See your documents"
-msgstr ""
+msgstr "צפייה במסמכים שלכם"
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Deleted after the review"
-msgstr ""
+msgstr "נמחק לאחר הבדיקה"
 
 #: apps/orgs/models.py
 msgid "Group-ruling subordinate"

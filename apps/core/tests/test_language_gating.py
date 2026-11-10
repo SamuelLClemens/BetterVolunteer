@@ -27,7 +27,9 @@ def test_the_shipped_files_agree_and_only_english_is_live_until_l5b_has_translat
     ]
     assert set(shipped) == {code for code, _name in settings.LANGUAGES}
     assert languages.live_languages() == ("en",)
-    assert shipped["he"]["status"] == "draft"  # 20% translated and no native review yet
+    assert (
+        shipped["he"]["status"] == "draft"
+    )  # 100% translated since L5b wave 1; draft until a native review (the step that makes it live changes this line and the one above)
     for code in markets.MARKETS:
         offered = markets.offered(code)
         assert offered and all(lang in shipped for lang in offered)
