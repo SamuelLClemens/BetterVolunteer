@@ -124,8 +124,11 @@ def test_the_download_reads_the_four_regional_files_over_https(monkeypatch):
 
 
 def test_the_two_us_lists_each_have_a_source_and_a_licence_line():
-    assert [source.key for source in US.sources] == ["pub78", "bmf"]
+    assert [source.key for source in US.live_sources] == [
+        "pub78",
+        "bmf",
+    ]  # the further lists (L7) are off
     assert str(US.source("bmf").name) == "IRS Exempt Organizations Business Master File"
-    assert all("US federal publication" in source.licence for source in US.sources)
+    assert all("US federal publication" in source.licence for source in US.live_sources)
     with pytest.raises(KeyError):
         US.source("guidestar")  # never used (legal item 10)

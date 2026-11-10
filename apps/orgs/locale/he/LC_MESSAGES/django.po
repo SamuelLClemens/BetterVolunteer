@@ -872,3 +872,143 @@ msgstr "קובץ הארגונים הפטורים ממס (EO BMF) של שירות
 #: apps/orgs/templates/orgs/_dash_biz_right.html
 msgid "Days your business hosts or sponsors show a dot here."
 msgstr "ימים שהעסק שלכם מארח או נותן להם חסות מסומנים כאן בנקודה."
+
+#: apps/orgs/browse.py
+msgid "No city given"
+msgstr "לא צוינה עיר"
+
+#: apps/orgs/browse.py
+msgid "Not given"
+msgstr "לא צוין"
+
+#: apps/orgs/models.py
+msgid "Public school"
+msgstr "בית ספר ציבורי"
+
+#: apps/orgs/models.py
+msgid "Public library"
+msgstr "ספרייה ציבורית"
+
+#: apps/orgs/models.py
+msgid "Local authority"
+msgstr "רשות מקומית"
+
+#: apps/orgs/models.py
+msgid "Educational institution"
+msgstr "מוסד חינוך"
+
+#: apps/orgs/registry/il.py
+msgid "National Digital Agency, local authorities (data.gov.il)"
+msgstr "מערך הדיגיטל הלאומי, רשויות מקומיות (data.gov.il)"
+
+#: apps/orgs/registry/il.py
+msgid "Ministry of Education, educational institutions (data.gov.il)"
+msgstr "משרד החינוך, מוסדות חינוך (data.gov.il)"
+
+#: apps/orgs/registry/il.py
+msgid "authority code"
+msgstr "קוד רשות"
+
+#: apps/orgs/registry/il.py
+msgid "institution symbol"
+msgstr "סמל מוסד"
+
+#: apps/orgs/registry/us.py
+msgid "National Center for Education Statistics, Common Core of Data (US Department of Education)"
+msgstr "המרכז הלאומי לסטטיסטיקה של החינוך, Common Core of Data (משרד החינוך של ארצות הברית)"
+
+#: apps/orgs/registry/us.py
+msgid "Institute of Museum and Library Services, Public Libraries Survey"
+msgstr "המכון לשירותי מוזיאונים וספריות, סקר הספריות הציבוריות"
+
+#: apps/orgs/registry/us.py
+msgid "NCES school ID"
+msgstr "מזהה בית ספר של NCES"
+
+#: apps/orgs/registry/us.py
+msgid "IMLS library key"
+msgstr "מפתח ספרייה של IMLS"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Browse nonprofits"
+msgstr "עיון בעמותות"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Every organization in the official registers, by state or city."
+msgstr "כל ארגון במרשמים הרשמיים, לפי מדינה או עיר."
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Browse the registers"
+msgstr "עיון במרשמים"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Browse"
+msgstr "עיון"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Where you are"
+msgstr "איפה אתם נמצאים"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "States"
+msgstr "מדינות"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "First letter of the city"
+msgstr "האות הראשונה של שם העיר"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Jump to a letter"
+msgstr "מעבר לאות"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Cities"
+msgstr "ערים"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "That page took too long to load. Try again in a moment."
+msgstr "טעינת הדף ארכה זמן רב מדי. נסו שוב בעוד רגע."
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Pages"
+msgstr "עמודים"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Previous"
+msgstr "הקודם"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Next"
+msgstr "הבא"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Rather search by name or register number?"
+msgstr "מעדיפים לחפש לפי שם או מספר רישום?"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Organizations listed in %(country)s"
+msgstr "ארגונים ברשימה: %(country)s"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "%(total)s organizations from the official registers. Choose where to start, then a city, then the organization."
+msgstr "%(total)s ארגונים מהמרשמים הרשמיים. בחרו נקודת התחלה, אחר כך עיר, ואז את הארגון."
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "%(count)s organizations here. Choose a city."
+msgstr "%(count)s ארגונים כאן. בחרו עיר."
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "%(count)s organizations in this city, in name order."
+msgstr "%(count)s ארגונים בעיר זו, לפי סדר השם."
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Showing %(first)s to %(last)s of %(count)s."
+msgstr "מוצגים %(first)s עד %(last)s מתוך %(count)s."
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Listed from the official registers: %(sources)s. Better Volunteer has not checked these entries."
+msgstr "רשום מהמרשמים הרשמיים: %(sources)s. עדיף להתנדב לא בדקה רשומות אלה."
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "This organization is listed from an official public list. It is not a member of Better Volunteer, so it has no volunteer days here and nobody can verify volunteer hours for it."
+msgstr "ארגון זה רשום מתוך רשימה ציבורית רשמית. הוא אינו חבר ב'עדיף להתנדב', ולכן אין לו כאן ימי התנדבות ואיש אינו יכול לאמת עבורו שעות התנדבות."

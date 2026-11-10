@@ -11,11 +11,7 @@ from . import views
 app_name = "pages"
 urlpatterns = [
     path("", views.home, name="home"),
-    path(
-        "nonprofits/",
-        TemplateView.as_view(template_name="pages/nonprofits.html"),
-        name="nonprofits",
-    ),
+    path("nonprofits/", views.nonprofits, name="nonprofits"),
     path("businesses/", views.businesses, name="businesses"),
     path(
         "privacy/",

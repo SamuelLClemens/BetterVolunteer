@@ -28,7 +28,7 @@ does not exist yet.
 ## Pages (under `/<lang>/`; the URL names are the contract)
 | Path | URL name | What | Slice |
 |---|---|---|---|
-| `/` | `pages:home` | landing: the slogan, one line on the outcome, three doors (the Volunteers door leads to the waiting list until the visitor's market has days), how it works, one closing action; signed in → start page | A1, A3, C1, L3 |
+| `/` | `pages:home` | landing: the slogan, one line on the outcome, three doors (the Volunteers door leads to the waiting list until the visitor's market has days), the real count of organizations listed from the official registers (L7; hidden while no register is loaded), how it works, one closing action; signed in → start page | A1, A3, C1, L3, L7 |
 | `/opportunities/` | `events:list` | opportunities near you: list, map, filters (`?q=&cause=&place=&when=today\|week\|month&spots=on`) | A3, C5 |
 | `/opportunities/<id>/` | `events:detail` | a volunteer day: join, add to calendar, check in | C4, C7 |
 | `/opportunities/<id>/join/`, `…/leave/`, `…/day.ics` | `events:join`, `events:leave`, `events:ics` | join and leave (POST only); the day as a calendar file | C4 |
@@ -76,6 +76,8 @@ does not exist yet.
 | `/report/thanks/` | `safety:thanks` | the one neutral thanks after any report; signed in, `noindex` | E3a |
 | `/o/new/?kind=<door>&country=<US\|IL\|other>` | `orgs:new` | register a nonprofit or a business; a nonprofit in the US or Israel may add its EIN or amuta number and confirms the register's name and city before it is registered (the match goes to the admin reviewer, it never approves) | C2, C3 |
 | `/nonprofits/find/?country=&q=` | `orgs:find` | search the loaded registers by name (either language; Hebrew final letters, quotes and the register's tilde ignored) or register number, one country at a time; `noindex` | G1, H1 |
+| `/nonprofits/browse/` | `orgs:browse_start` | on to the browse page of the visitor's market (the country switch's choice, else the browser's language, else the first loaded register); `noindex` | L7 |
+| `/nonprofits/<country>/browse/?region=&city=&page=` | `orgs:browse` | browse the loaded registers: the states (United States) or first letters of the city (Israel), then the cities of one, then the organizations of one city, 50 to a page, each level with its counts, the register's source line and a link to search; three taps from this page reach any organization (a city of over 50 adds one tap for a page link); `noindex` (meta tag, header and robots.txt); 404 for a country whose register is not loaded and for an unknown region or city | L7 |
 | `/nonprofits/<country>/<number>/` | `orgs:listed` | the unclaimed page of one active register entry: name, city, "Unclaimed", the register's words and one action, "I work here", which opens `orgs:new` filled in; an approved claim redirects to `orgs:page`, a waiting claim hides the button; `noindex`; 404 for any number that is not an active entry | G1 |
 | `/o/<org>/` | `orgs:page` | the organisation's public page | C2 |
 | `/o/<org>/manage/` | `orgs:dashboard` | three columns like the owner mock-ups: nonprofit hours, pending and overdue, days and calendar; business plan, facts and calendar | C2 |

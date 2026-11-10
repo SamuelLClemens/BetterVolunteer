@@ -1,0 +1,25 @@
+/* The count of organizations listed from the official registers, on the landing page and the nonprofit page (L7). */
+.register-total {
+  text-align: center;
+}
+
+.register-total h2 {
+  margin-block-end: var(--s-2);
+  font-size: var(--fs-2);
+}
+
+.register-count {
+  margin: 0;
+  font-size: var(--fs-4);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.register-by {
+  margin-block: var(--s-1) var(--s-3);
+  color: var(--text-muted);
+}
+
+.register-total .actions {
+  justify-content: center;
+}

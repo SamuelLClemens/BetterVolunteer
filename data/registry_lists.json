@@ -1,0 +1,30 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "The further open lists the register loader can read (slice L7, apps/orgs/registry/gate.py). Each is built and tested on made-up files and is OFF: `enabled` stays false, and `load_registry` refuses the list, until its licence line is in docs/RESEARCH.md section 7, its legal item in docs/PLAN.md is answered by Omer Hanegbi or Omri Siri, and the founder sets `enabled` to true. Nothing here lists people: every list is of institutions, and no column that names a person is read.",
+  "lists": {
+    "nces_schools": {
+      "enabled": false,
+      "country": "US",
+      "legal_item": 51,
+      "what": "US public schools, NCES Common Core of Data school directory"
+    },
+    "imls_libraries": {
+      "enabled": false,
+      "country": "US",
+      "legal_item": 52,
+      "what": "US public libraries, IMLS Public Libraries Survey, library system file"
+    },
+    "il_authorities": {
+      "enabled": false,
+      "country": "IL",
+      "legal_item": 53,
+      "what": "Israeli local authorities, data.gov.il dataset municipal-authorities"
+    },
+    "il_schools": {
+      "enabled": false,
+      "country": "IL",
+      "legal_item": 54,
+      "what": "Israeli educational institutions, data.gov.il dataset mosdot_edu (licence not specified)"
+    }
+  }
+}

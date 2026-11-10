@@ -7,6 +7,7 @@ import urllib.parse
 from django.utils.translation import gettext_lazy as _
 
 from ..models import RegistryKind, RegistryStatus
+from . import il_public
 from .base import RegistryAdapter, Row, Source
 
 DATASTORE_URL = "https://data.gov.il/api/3/action/datastore_search"
@@ -71,6 +72,24 @@ SOURCES = (
         "Creative Commons Attribution (cc-by; read 2026-10-30): the source must be named",
         (RegistryKind.ENDOWMENT,),
     ),
+    Source(
+        "il_authorities",
+        _("National Digital Agency, local authorities (data.gov.il)"),
+        il_public.PAGE_URL,
+        "Other (Open): the general data.gov.il licence (read 2026-11-10); OFF until legal item 53 is answered and data/registry_lists.json says so",
+        (RegistryKind.LOCAL_AUTHORITY,),
+        gate="il_authorities",
+        shape=il_public.AUTHORITY_SHAPE,
+    ),
+    Source(
+        "il_schools",
+        _("Ministry of Education, educational institutions (data.gov.il)"),
+        il_public.SCHOOLS_PAGE_URL,
+        "Licence not specified on the dataset (read 2026-11-10): the general data.gov.il licence may not apply; OFF until legal item 54 is answered and data/registry_lists.json says so",
+        (RegistryKind.EDUCATION_INSTITUTION,),
+        gate="il_schools",
+        shape=il_public.SCHOOL_SHAPE,
+    ),
 )
 
 
@@ -88,7 +107,19 @@ class IsraelAdapter(RegistryAdapter):
     number_names = {
         RegistryKind.COMPANY: _("company number"),
         RegistryKind.ENDOWMENT: _("endowment file number"),
+        RegistryKind.LOCAL_AUTHORITY: _("authority code"),
+        RegistryKind.EDUCATION_INSTITUTION: _("institution symbol"),
     }
+
+    def fetch_il_authorities(self, path=None):
+        """Rows for the local authorities (a saved JSON list when `path` is given, otherwise the data.gov.il API). Loads only when switched on."""
+        records = self._records(il_public.AUTHORITIES_ID, il_public.AUTHORITY_FIELDS, path)
+        return il_public.authority_rows(records)
+
+    def fetch_il_schools(self, path=None):
+        """Rows for the active educational institutions (a saved JSON list when `path` is given, otherwise the data.gov.il API). Loads only when switched on."""
+        records = self._records(il_public.SCHOOLS_ID, il_public.SCHOOL_FIELDS, path)
+        return il_public.school_rows(records)
 
     def is_valid(self, identifier):
         return bool(re.fullmatch(r"[1-9]\d{8}", identifier)) and check_digit_ok(

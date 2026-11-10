@@ -1,4 +1,4 @@
-"""Public pages: the landing page, and the business page (the nonprofit page is a plain template in urls.py)."""
+"""Public pages: the landing page, the nonprofit page and the business page."""
 
 from django.conf import settings
 from django.shortcuts import redirect, render
@@ -6,6 +6,8 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
 from apps.accounts.services import start_url
+from apps.core import markets
+from apps.orgs.registry import browse as register
 from apps.waitlist import config as waitlist_config
 from apps.waitlist.forms import PartnerForm, partner_initial
 from apps.waitlist.views import HONEYPOT
@@ -17,7 +19,18 @@ def home(request):
     """Landing page with the crowd hero; signed-in people go to their start page."""
     if request.user.is_authenticated:
         return redirect(start_url(request.user))
-    return render(request, "pages/home.html")
+    return render(request, "pages/home.html", {"registers": _registers(request)})
+
+
+def _registers(request):
+    """The real count of organizations in the loaded registers, the visitor's market first (None while nothing is loaded)."""
+    return register.summary(first=markets.of(request))
+
+
+@require_safe
+def nonprofits(request):
+    """For nonprofits: what they get, and the count of organizations already listed from the official registers."""
+    return render(request, "pages/nonprofits.html", {"registers": _registers(request)})
 
 
 @require_safe

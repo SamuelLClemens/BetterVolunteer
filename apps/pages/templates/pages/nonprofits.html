@@ -1,8 +1,9 @@
 {# For nonprofits: what they get, how it works and one primary action; the landing page's nonprofit door leads here. #}
 {% extends "core/base.html" %}
-{% load i18n %}
+{% load i18n static %}
 {% block title %}{% translate "For nonprofits" %} · {{ block.super }}{% endblock %}
 {% block description %}{% translate "Post volunteer days, check volunteers in and verify their hours." %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'pages/register.css' %}">{% endblock %}
 {% block content %}
 <section class="page-head for-nonprofits" aria-labelledby="page-title">
   <p class="eyebrow">{% translate "For nonprofits" %}</p>
@@ -14,6 +15,8 @@
   </div>
   {% url 'orgs:find' as find_url %}{% if find_url %}<p class="help"><a href="{{ find_url }}">{% translate "Registered in the US or Israel? Find your nonprofit: it may already be listed." %}</a></p>{% endif %}
 </section>
+
+{% include "pages/_registers.html" %}
 
 <section class="section for-nonprofits" aria-labelledby="gets-title">
   <h2 id="gets-title">{% translate "What your nonprofit gets" %}</h2>

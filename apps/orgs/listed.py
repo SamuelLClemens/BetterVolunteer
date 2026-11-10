@@ -70,6 +70,7 @@ def listed(request, country, number):
         "match": match,
         "adapter": adapter,
         "masked": adapter.mask(identifier),
+        "public": match.public,
         "waiting": claimed == "waiting",
         "claim_url": claim_url(country, identifier),
         "hours_url": reverse("hours:self_report", args=[country, identifier]),

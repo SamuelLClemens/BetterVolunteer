@@ -6,7 +6,8 @@ from dataclasses import dataclass
 
 from django.conf import settings
 
-from ..models import RegistryEntry, RegistryStatus
+from ..models import PUBLIC_KINDS, RegistryEntry, RegistryStatus
+from . import gate, regions
 
 USER_AGENT = "BetterVolunteer registry loader (https://bettervolunteer.org)"
 
@@ -34,6 +35,7 @@ class Match:
     kind: str  # "Public charity", "Registered association (amuta)", ...
     source: str = ""  # who published the list this entry came from (the attribution line)
     identifier_name: str = ""  # what the register calls the number of this kind of entry
+    public: bool = False  # a school, library or local authority (L7): listed, but not a nonprofit that can be claimed
 
 
 @dataclass(frozen=True)
@@ -63,6 +65,8 @@ class Source:
     licence: str  # the licence words, as docs/RESEARCH.md section 2 records them (English, for the people who run and review the load)
     kinds: tuple  # RegistryKind values this source supplies, and alone may change or remove
     replaces: tuple = ()  # kinds of another source this one may take over: its own word on the same number is better
+    gate: str = ""  # the key in data/registry_lists.json that must be true before this list loads (L7); empty: always on
+    shape: str = ""  # a regular expression for this list's identifiers when they are not the country's registration number
 
 
 class RegistryAdapter:
@@ -106,6 +110,29 @@ class RegistryAdapter:
         """Switched on in settings (`BV_REGISTRY_COUNTRIES`), so a country can be turned off without a release."""
         return self.country in settings.REGISTRY_COUNTRIES
 
+    @property
+    def live_sources(self):
+        """The lists that may load and be named: every list except a further open list that data/registry_lists.json has not switched on (L7)."""
+        return tuple(found for found in self.sources if not found.gate or gate.is_on(found.gate))
+
+    def is_listed(self, identifier):
+        """True when the identifier has the shape of an entry of a list that is on: the registration number, or the number of a school, library or authority (L7)."""
+        return self.is_valid(identifier) or any(
+            found.shape and re.fullmatch(found.shape, identifier) for found in self.live_sources
+        )
+
+    def region(self, city):
+        """The first level of the browse pages an entry's city falls under: the first letter of the city unless a country knows better (L7)."""
+        return regions.letter_region(city)
+
+    def region_label(self, code):
+        """What the browse pages call a region."""
+        return code
+
+    def city_label(self, city):
+        """What the browse pages call a city: the register's text."""
+        return city
+
     def source(self, key=None):
         """The list with this key, or the main one when no key is given; raises KeyError for a key the country does not have."""
         if key is None:
@@ -122,7 +149,9 @@ class RegistryAdapter:
     def names(self, kind=None):
         """(attribution line, name of the number) for an entry of this kind, in the active language; with no kind, the attribution of every list."""
         if kind is None:
-            return ", ".join(str(found.name) for found in self.sources), str(self.identifier_name)
+            return ", ".join(str(found.name) for found in self.live_sources), str(
+                self.identifier_name
+            )
         return str(self.source_for(kind).name), str(
             self.number_names.get(kind, self.identifier_name)
         )
@@ -147,6 +176,7 @@ class RegistryAdapter:
             kind=entry.get_kind_display(),
             source=source,
             identifier_name=identifier_name,
+            public=entry.kind in PUBLIC_KINDS,
         )
 
     def fetch(self, path=None, source=None):

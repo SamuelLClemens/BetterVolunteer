@@ -11,14 +11,15 @@
   <h1 id="page-title">{{ match.name }}</h1>
   {% if match.name_alt %}<p class="lead">{{ match.name_alt }}</p>{% endif %}
   <p><span class="chip">{% if waiting %}{% translate "A claim is waiting for review" %}{% else %}{% translate "Unclaimed" %}{% endif %}</span></p>
-  <div class="actions">{% if not waiting %}<a class="btn btn-primary" href="{{ claim_url }}">{% translate "I work here" %}</a>{% endif %}<a class="btn btn-outline" href="{{ hours_url }}">{% translate "I volunteered here" %}</a></div>
+  <div class="actions">{% if not waiting and not public %}<a class="btn btn-primary" href="{{ claim_url }}">{% translate "I work here" %}</a>{% endif %}<a class="btn btn-outline" href="{{ hours_url }}">{% translate "I volunteered here" %}</a></div>
 </section>
 
 <section class="section org-body" aria-labelledby="about-title">
   <h2 id="about-title">{% translate "About this page" %}</h2>
-  <p>{% translate "This nonprofit is listed from the official register. It has not joined Better Volunteer yet, so it has no volunteer days here and nobody can verify volunteer hours for it." %}</p>
+  {% if public %}<p>{% translate "This organization is listed from an official public list. It is not a member of Better Volunteer, so it has no volunteer days here and nobody can verify volunteer hours for it." %}</p>
+  {% else %}<p>{% translate "This nonprofit is listed from the official register. It has not joined Better Volunteer yet, so it has no volunteer days here and nobody can verify volunteer hours for it." %}</p>{% endif %}
   <p>{% translate "If you volunteered here, choose “I volunteered here” to note your hours. Only you can see them, and they count toward nothing until this nonprofit joins and a team member verifies them." %}</p>
-  {% if waiting %}<p>{% translate "Someone has already asked to claim this page and we are reviewing it. If you work here too, ask them to invite you to the team." %}</p>
+  {% if public %}{% elif waiting %}<p>{% translate "Someone has already asked to claim this page and we are reviewing it. If you work here too, ask them to invite you to the team." %}</p>
   {% else %}<p>{% translate "If you work here, choose “I work here”. We check the register and review every claim before the page is handed to you." %}</p>{% endif %}
 </section>
 
