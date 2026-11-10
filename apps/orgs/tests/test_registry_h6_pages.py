@@ -77,7 +77,7 @@ def test_a_public_benefit_company_and_an_endowment_are_found_by_name(h6_registry
         ("הקדש לדוגמה", ENDOWMENT),
         ("קרן לבי", ENDOWMENT),
     ):
-        _joined, entries, _more, _slow = listing.find_all(typed)
+        _joined, entries, _more, _slow = listing.find_all(typed, "IL")
         assert [entry.identifier for entry in entries] == [expected], typed
 
 
@@ -102,7 +102,7 @@ def test_a_hebrew_page_for_an_endowment_opens(client, h6_registry):
 def test_a_number_not_active_in_the_register_has_no_page(client, h6_registry):
     RegistryEntry.objects.filter(identifier=ENDOWMENT).update(status=RegistryStatus.INACTIVE)
     assert client.get(listed(ENDOWMENT, "IL")).status_code == 404
-    assert listing.find_all("הקדש לדוגמה")[1] == []
+    assert listing.find_all("הקדש לדוגמה", "IL")[1] == []
 
 
 # --- Claiming and the badge ---------------------------------------------------------------------
@@ -156,5 +156,6 @@ def test_the_registry_check_names_the_source_of_what_it_found_and_of_what_it_did
 
 
 def test_the_search_page_reaches_a_company_without_any_reload_of_the_sources(client, h6_registry):
-    response = client.get(reverse("orgs:find"), {"country": "IL", "q": "בית ספר"})
+    client.cookies["bv_market"] = "IL"
+    response = client.get(reverse("orgs:find"), {"q": "בית ספר"})
     assert names(response.context["results"]) == ['בית ספר לדוגמה בע"מ (חל"צ)']

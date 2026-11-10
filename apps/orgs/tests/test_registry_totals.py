@@ -1,4 +1,4 @@
-"""Register total tests (L7): the counts equal the tables, a market's first, cleared by a load and by `invalidate`, and the landing and nonprofit pages show them without ever failing because of them."""
+"""Register total tests (L7): the counts equal the tables, the visitor's market only (M1), cleared by a load and by `invalidate`, and the landing and nonprofit pages show them without ever failing because of them."""
 
 import zipfile
 
@@ -41,14 +41,12 @@ def test_the_totals_equal_the_tables(counted):
         assert sum(place.count for place in register.regions(country)["places"]) == number
 
 
-def test_the_summary_names_the_countries_and_puts_the_market_first(counted):
-    summary = register.summary(first="IL")
-    assert summary["total"] == 5
-    assert [(p.key, p.label, p.count) for p in summary["countries"]] == [
-        ("IL", "Israel", 2),
-        ("US", "United States", 3),
-    ]
-    assert register.summary(first="US")["countries"][0].key == "US"
+def test_the_summary_counts_the_visitors_market_only(counted):
+    israel, america = register.summary("IL"), register.summary("US")
+    assert israel["total"] == 2 and america["total"] == 3  # never the sum of both
+    assert [(p.key, p.label, p.count) for p in israel["countries"]] == [("IL", "Israel", 2)]
+    assert [(p.key, p.label, p.count) for p in america["countries"]] == [("US", "United States", 3)]
+    assert register.summary("FR") is None  # a market with no loaded list says nothing
 
 
 def test_a_country_switched_off_is_not_counted(counted, settings):
@@ -57,7 +55,7 @@ def test_a_country_switched_off_is_not_counted(counted, settings):
 
 
 def test_nothing_loaded_gives_no_summary(db):
-    assert register.summary() is None
+    assert register.summary("US") is None
 
 
 def test_a_total_that_cannot_be_read_gives_no_summary_and_no_error(monkeypatch):
@@ -65,7 +63,7 @@ def test_a_total_that_cannot_be_read_gives_no_summary_and_no_error(monkeypatch):
         raise RuntimeError("the database is away")
 
     monkeypatch.setattr(register, "totals", broken)
-    assert register.summary() is None
+    assert register.summary("US") is None
 
 
 def test_the_landing_and_nonprofit_pages_show_the_total(client, db):
@@ -88,10 +86,13 @@ def test_the_pages_say_nothing_while_no_register_is_loaded(client, db):
         assert "Listed from the official registers" not in response.content.decode()
 
 
-def test_the_pages_put_the_visitors_market_first(client, counted):
-    client.cookies["bv_market"] = "IL"
-    response = client.get(reverse("pages:nonprofits"))
-    assert [p.key for p in response.context["registers"]["countries"]] == ["IL", "US"]
+def test_the_pages_count_the_visitors_market_only(client, counted):
+    for market, key, number in (("IL", "IL", 2), ("US", "US", 3)):
+        client.cookies["bv_market"] = market
+        for name in ("pages:home", "pages:nonprofits"):
+            registers = client.get(reverse(name)).context["registers"]
+            assert [(p.key, p.count) for p in registers["countries"]] == [(key, number)]
+            assert registers["total"] == number
 
 
 def test_a_failing_count_never_takes_a_page_down(client, db, monkeypatch):

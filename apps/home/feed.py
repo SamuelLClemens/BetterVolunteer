@@ -83,17 +83,18 @@ def level_ups(entries):
     return found
 
 
-def open_days(user, now):
+def open_days(user, now, country=None):
     """Open days with room, from nonprofits the person joined or logged hours with first, then the soonest (a few more than the feed shows, so that collapsing a nonprofit's days still leaves several nonprofits).
 
     Nothing records where a member lives yet, so "nearby" has no meaning until a home area exists;
-    days the person already joined are left out (they appear under Now and Next)."""
+    days the person already joined are left out (they appear under Now and Next). With `country` (the visitor's market, M1) only that country's days are suggested."""
     joined = SignUp.objects.filter(user=user)
     known = Q(org_id__in=joined.values("event__org_id")) | Q(
         org_id__in=HourEntry.objects.filter(user=user).values("org_id")
     )
     days = (
         Event.objects.filter(org__status="approved", status="published", ends_at__gt=now)
+        .filter(**({"country": country} if country else {}))
         .exclude(pk__in=joined.values("event_id"))
         .annotate(
             taken=Count("signups"),
@@ -105,12 +106,12 @@ def open_days(user, now):
     return [day for day in days if not day.is_full]
 
 
-def build(user, entries=None, now=None):
-    """The feed for one person: at most FEED_SHOWN bubbles, newest first, in two queries."""
+def build(user, entries=None, now=None, country=None):
+    """The feed for one person: at most FEED_SHOWN bubbles, newest first, in two queries; the open days suggested are the market's (`country`)."""
     now = now or timezone.now()
     entries = verified_entries(user) if entries is None else entries
     items = collapse_hours(entries)[-HOURS_SHOWN:]
     items += level_ups(entries)[-LEVEL_UPS_SHOWN:]
-    items += collapse_days(open_days(user, now))[:DAYS_SHOWN]
+    items += collapse_days(open_days(user, now, country))[:DAYS_SHOWN]
     items.sort(key=lambda item: item.when, reverse=True)
     return items[:FEED_SHOWN]

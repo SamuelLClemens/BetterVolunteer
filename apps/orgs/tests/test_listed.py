@@ -57,20 +57,27 @@ def test_the_register_number_finds_it_with_or_without_dashes(client, us_registry
 
 
 def test_the_other_language_name_is_searched_too(client, il_registry):
+    client.cookies["bv_market"] = "IL"
     for typed in ("Example Association", "דוגמה"):
         response = client.get(url("find"), {"country": "IL", "q": typed})
         assert [entry.identifier for entry in response.context["results"]] == [IL_AMUTA]
 
 
 def test_a_struck_off_organization_is_not_found(client, il_registry):
+    client.cookies["bv_market"] = "IL"
     response = client.get(url("find"), {"country": "IL", "q": AMUTA_STRUCK_OFF})
     assert result_names(response) == []
     assert "Nothing found" in response.content.decode()
 
 
-def test_a_search_stays_inside_the_chosen_country(client, us_registry, il_registry):
-    response = client.get(url("find"), {"country": "IL", "q": "example"})
-    assert {entry.country for entry in response.context["results"]} == {"IL"}
+def test_a_search_stays_inside_the_visitors_market(client, us_registry, il_registry):
+    for market, other in (("IL", "US"), ("US", "IL")):
+        client.cookies["bv_market"] = market
+        for asked in (market, other, None):  # a country in the address changes nothing (M1)
+            query = {"q": "example", **({"country": asked} if asked else {})}
+            response = client.get(url("find"), query)
+            assert {entry.country for entry in response.context["results"]} == {market}
+            assert [code for code, _label in response.context["countries"]] == [market]
 
 
 def test_short_text_and_no_text_search_nothing(client, us_registry):

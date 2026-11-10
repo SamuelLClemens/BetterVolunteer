@@ -1,4 +1,4 @@
-"""Browse pages (L7): the loaded registers by state or district, then city, then the organizations of one city, 50 to a page with the counts. Three taps from /nonprofits/<country>/browse/ reach any listed organization; the pages are noindex."""
+"""Browse pages (L7): the loaded registers by state or district, then city, then the organizations of one city, 50 to a page with the counts. Three taps from /nonprofits/<country>/browse/ reach any listed organization; the pages are noindex. A page links to no other country (M1); an address that names the other country still opens, so a shared link never breaks."""
 
 from math import ceil
 
@@ -62,13 +62,11 @@ def _letters(country, region, places):
 
 @require_safe
 def start(request):
-    """/nonprofits/browse/: on to the browse page of the visitor's market (or the first loaded country)."""
-    codes = [adapter.country for adapter in listing.countries()]
-    if not codes:
-        raise Http404
+    """/nonprofits/browse/: on to the browse page of the visitor's market; a market whose list is not loaded has none (never the other country's, M1)."""
     market = markets.of(request)
-    response = redirect("orgs:browse", country=market if market in codes else codes[0])
-    return unlisted(response)
+    if market not in [adapter.country for adapter in listing.countries()]:
+        raise Http404
+    return unlisted(redirect("orgs:browse", country=market))
 
 
 @require_safe
@@ -86,14 +84,9 @@ def browse(request, country):
     context = {
         "country": country,
         "country_name": names.get(country, country),
-        "switch": [
-            {"code": code, "name": names.get(code, code), "url": _href(code)}
-            for code in adapters
-            if code != country
-        ],
         "total": summary["total"],
         "sources": adapter.source_names,
-        "find_url": f"{reverse('orgs:find')}?country={country}",
+        "find_url": reverse("orgs:find") if country == markets.of(request) else "",
         "level": "regions",
         "trail": [],
     }

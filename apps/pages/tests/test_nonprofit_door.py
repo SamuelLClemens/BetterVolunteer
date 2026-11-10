@@ -1,7 +1,5 @@
 """The nonprofit page (L8a): it leads with the search for your own nonprofit, then the real count, how claiming works and one primary action; the number is called an EIN in the United States and an amuta number in Israel."""
 
-import re
-
 import pytest
 from django.core.cache import cache
 from django.test import override_settings
@@ -37,12 +35,12 @@ def test_the_page_leads_with_the_search_then_the_count_then_how_it_works(client,
 
 
 def test_the_count_is_the_real_count_of_the_loaded_registers(client, us_registry, il_registry):
-    expected = browse.summary()["total"]
-    assert (
-        expected == 3
-    )  # two US entries and one active Israeli one (a struck-off entry is not listed)
-    html = client.get(PAGE).content.decode()
-    assert f'<p class="register-count">{expected}</p>' in html
+    # two US entries and one active Israeli one (a struck-off entry is not listed); each market sees its own count only (M1)
+    for market, expected in (("US", 2), ("IL", 1)):
+        client.cookies["bv_market"] = market
+        assert browse.summary(market)["total"] == expected
+        html = client.get(PAGE).content.decode()
+        assert f'<p class="register-count">{expected}</p>' in html
 
 
 def test_no_search_and_no_count_while_no_register_is_loaded(client):
@@ -67,14 +65,16 @@ def test_an_israeli_visitor_reads_amuta_throughout(client, us_registry, il_regis
     )  # the first (selected) country decides; the other shows on a change
 
 
-def test_the_country_choice_carries_the_name_of_each_number(client, us_registry, il_registry):
-    html = client.get(PAGE).content.decode()
-    options = re.findall(r'<option value="(\w+)" data-number="([^"]+)" data-label="([^"]+)"', html)
-    assert {code: (number, label) for code, number, label in options} == {
-        "US": ("EIN", "Name or EIN"),
-        "IL": ("amuta number", "Name or amuta number"),
-    }  # each option carries its own label, so the script never builds a sentence
-    assert "finder.js" in html
+def test_the_search_has_no_country_choice_and_names_its_own_number(
+    client, us_registry, il_registry
+):
+    for market, number in (("US", "Name or EIN"), ("IL", "Name or amuta number")):
+        client.cookies["bv_market"] = market
+        html = client.get(PAGE).content.decode()
+        assert (
+            "<option" not in html.split('role="search"')[1].split("</form>")[0]
+        )  # M1: one country
+        assert f'name="country" value="{market}"' in html and f"{number}</label>" in html
 
 
 def test_the_hebrew_page_says_amuta_for_israel_and_ein_for_the_united_states(
@@ -83,20 +83,18 @@ def test_the_hebrew_page_says_amuta_for_israel_and_ein_for_the_united_states(
     html = client.get(HEBREW, HTTP_ACCEPT_LANGUAGE="he-IL").content.decode()
     assert 'dir="rtl"' in html
     assert "שם או מספר עמותה" in html  # Israel is the market of a visitor whose browser is Hebrew
-    options = {
-        code: (number, label)
-        for code, number, label in re.findall(
-            r'<option value="(\w+)" data-number="([^"]+)" data-label="([^"]+)"', html
-        )
-    }
-    assert options == {"IL": ("מספר עמותה", "שם או מספר עמותה"), "US": ("EIN", "שם או EIN")}
+    assert "<option" not in html.split('role="search"')[1].split("</form>")[0]
+    assert "שם או EIN" not in html  # the United States' number is not offered to an Israeli market
 
 
 def test_the_find_page_names_the_number_of_the_chosen_country(client, us_registry, il_registry):
-    us = client.get("/en/nonprofits/find/?country=US").content.decode()
-    il = client.get("/en/nonprofits/find/?country=IL").content.decode()
+    client.cookies["bv_market"] = "US"
+    us = client.get("/en/nonprofits/find/").content.decode()
+    client.cookies["bv_market"] = "IL"
+    il = client.get("/en/nonprofits/find/").content.decode()
     assert "Name or EIN" in us and "Name or amuta number" in il
-    assert "שם או מספר עמותה" in client.get("/he/nonprofits/find/?country=IL").content.decode()
+    assert "Name or amuta number" not in us and "Name or EIN" not in il
+    assert "שם או מספר עמותה" in client.get("/he/nonprofits/find/").content.decode()
 
 
 @pytest.mark.parametrize("code", ["en", "he"])

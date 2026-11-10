@@ -80,7 +80,9 @@ def test_perks_lists_the_businesses_of_the_visitors_market(client, pledged):
     assert client.get(url).context["found"].total == 1
 
 
-def test_nonprofit_search_opens_on_the_market_and_an_explicit_country_wins(client, monkeypatch):
+def test_nonprofit_search_follows_the_market_and_ignores_a_country_in_the_address(
+    client, monkeypatch
+):
     # a register is loaded for each country (none is in the test database)
     registers = [SimpleNamespace(country="IL"), SimpleNamespace(country="US")]
     monkeypatch.setattr(listed.listing, "countries", lambda: registers)
@@ -88,8 +90,8 @@ def test_nonprofit_search_opens_on_the_market_and_an_explicit_country_wins(clien
     assert client.get(url).context["country"] == "US"
     as_market(client, "IL")
     assert client.get(url).context["country"] == "IL"
-    assert client.get(url + "?country=US").context["country"] == "US"
-    assert client.get(url + "?country=XX").context["country"] == "IL"  # an unknown one falls back
+    assert client.get(url + "?country=US").context["country"] == "IL"  # M1: no second country
+    assert client.get(url + "?country=XX").context["country"] == "IL"
 
 
 def test_registration_opens_on_the_market_and_an_explicit_country_wins(client, volunteer):
@@ -102,21 +104,15 @@ def test_registration_opens_on_the_market_and_an_explicit_country_wins(client, v
     assert client.get(url + "&country=other").context["form"]["country"].value() == "other"
 
 
-def test_log_hours_puts_register_entries_of_the_visitors_country_first(monkeypatch, volunteer):
-    entries = [
-        SimpleNamespace(country=code, name=name)
-        for code, name in (
-            ("IL", "Amuta one"),
-            ("US", "Charity one"),
-            ("IL", "Amuta two"),
-            ("US", "Charity two"),
-        )
-    ]
-    monkeypatch.setattr(find.listing, "find_all", lambda text: ([], entries, False, False))
-    first = find.look(volunteer, "charity", "US")["entries"]
-    assert [e.name for e in first] == ["Charity one", "Charity two", "Amuta one", "Amuta two"]
-    second = find.look(volunteer, "charity", "IL")["entries"]
-    assert [e.name for e in second] == ["Amuta one", "Amuta two", "Charity one", "Charity two"]
-    assert [e.name for e in find.look(volunteer, "charity")["entries"]][
-        0
-    ] == "Amuta one"  # no country: unchanged order
+def test_log_hours_searches_the_visitors_country_only(monkeypatch, volunteer):
+    asked = []
+
+    def fake(text, country):
+        asked.append(country)
+        return [], [SimpleNamespace(country=country, name="Entry")], False, False
+
+    monkeypatch.setattr(find.listing, "find_all", fake)
+    for market in ("US", "IL"):
+        entries = find.look(volunteer, "charity", market)["entries"]
+        assert [e.country for e in entries] == [market]
+    assert asked == ["US", "IL"]  # the other country's register is never asked (M1)

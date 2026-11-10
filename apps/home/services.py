@@ -97,8 +97,8 @@ def month_calendar(user, today):
     return MiniMonth(date(*month, 1), monthgrid.headings(), rows, link)
 
 
-def build(user, now=None):
-    """The page for a signed-in person: seven reads however long their history is (the check-in panel and the log form add four more)."""
+def build(user, now=None, country=None):
+    """The page for a signed-in person: seven reads however long their history is (the check-in panel and the log form add four more). `country` is the visitor's market: the open days suggested come from it only (M1); the person's own days are never narrowed."""
     now = now or timezone.now()
     totals = hours.totals_for_user(user, since=levels.window_start(timezone.localdate(now)))
     verified = totals["verified"] or 0
@@ -112,7 +112,7 @@ def build(user, now=None):
         today=today[:TODAY_SHOWN],
         later=later[:NEXT_SHOWN],
         more_later=max(len(later) - NEXT_SHOWN, 0) + max(len(today) - TODAY_SHOWN, 0),
-        feed=feed.build(user, now=now),
+        feed=feed.build(user, now=now, country=country),
         organisations=list(memberships_of(user)),
         invites=list(invitations_for(user)),
         calendar=month_calendar(user, timezone.localdate()),

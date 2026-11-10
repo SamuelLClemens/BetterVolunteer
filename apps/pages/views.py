@@ -25,7 +25,7 @@ def home(request):
 
 def _registers(request):
     """The real count of organizations in the loaded registers, the visitor's market first (None while nothing is loaded)."""
-    return register.summary(first=markets.of(request))
+    return register.summary(markets.of(request))
 
 
 @require_safe

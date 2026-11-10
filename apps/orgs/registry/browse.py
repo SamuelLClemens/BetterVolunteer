@@ -116,19 +116,18 @@ def totals():
     return found
 
 
-def summary(first=None):
-    """What the landing and nonprofit pages say: {"total": n, "countries": [Place(code, name, n)]} for every country with entries, `first` (the visitor's market) first. None when nothing is loaded, or when the counts cannot be read (a decoration never takes a page down)."""
+def summary(market):
+    """What the landing and nonprofit pages say about the visitor's market only (M1): {"total": n, "countries": [Place(code, name, n)]} with the one country, never the other. None when that country's list is not loaded or switched on, or when the counts cannot be read (a decoration never takes a page down)."""
     try:
         counted = totals()
     except Exception:
         logger.warning("The register totals could not be read", exc_info=True)
         return None
-    if not counted:
+    n = counted.get(market)
+    if not n:
         return None
     names = {code: str(label) for code, label in COUNTRIES}
-    places = [Place(code, names.get(code, code), n) for code, n in counted.items()]
-    places.sort(key=lambda p: (p.key != first, p.label))
-    return {"total": sum(counted.values()), "countries": places}
+    return {"total": n, "countries": [Place(market, names.get(market, market), n)]}
 
 
 def invalidate(country=None):

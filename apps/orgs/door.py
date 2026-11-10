@@ -67,18 +67,19 @@ def config():
 
 
 def places(request):
-    """The loaded registers, the visitor's market first, each with the name of its number."""
+    """The visitor's market's register with the name of its number, or none when that register is not loaded (M1: never the other country's)."""
     names = {code: str(label) for code, label in COUNTRIES}
     market = markets.of(request)
     try:
         found = [
             Place(a.country, names.get(a.country, a.country), str(a.identifier_name))
             for a in listing.countries()
+            if a.country == market
         ]
     except Exception:  # the search is a lead, never a reason for the page to fail
         logger.warning("The loaded registers could not be read", exc_info=True)
         return []
-    return sorted(found, key=lambda place: place.code != market)
+    return found
 
 
 def working_days_after(start, days, weekend):
