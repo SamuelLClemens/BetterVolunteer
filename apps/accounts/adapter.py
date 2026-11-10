@@ -27,7 +27,10 @@ OUR_STAGES = {
 
 class AccountAdapter(DefaultAccountAdapter):
     def clean_email(self, email):
-        if not services.may_join(email):
+        door = (
+            getattr(context.request, "POST", {}).get("door") or "member"
+        )  # the door the Join form came through
+        if not services.may_join(email, door):
             raise ValidationError(
                 _(
                     "Better Volunteer is open by invitation. Use the email address your invitation was sent to."

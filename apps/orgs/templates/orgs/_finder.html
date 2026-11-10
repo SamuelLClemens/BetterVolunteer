@@ -1,0 +1,14 @@
+{# Find your nonprofit: one search over the official registers, by name or number. The number is called an EIN in the United States and an amuta number in Israel, in the words of the chosen country. Include with `places` (apps.orgs.door.places), `selected` (the country code) and `q`. #}
+{% load i18n %}
+<form class="find-form" method="get" action="{% url 'orgs:find' %}" role="search" data-finder>
+  {% if places|length > 1 %}<div class="field">
+    <label for="find-country">{% translate "Country" %}</label>
+    <select id="find-country" name="country">{% for place in places %}<option value="{{ place.code }}" data-number="{{ place.number }}" data-label="{% blocktranslate with number=place.number %}Name or {{ number }}{% endblocktranslate %}"{% if place.code == selected %} selected{% endif %}>{{ place.label }}</option>{% endfor %}</select>
+  </div>{% else %}<input type="hidden" name="country" value="{{ selected }}">{% endif %}
+  <div class="field">
+    <label for="find-q">{% for place in places %}{% if place.code == selected %}{% blocktranslate with number=place.number %}Name or {{ number }}{% endblocktranslate %}{% endif %}{% endfor %}</label>
+    <input id="find-q" type="search" name="q" value="{{ q }}" autocomplete="off" aria-describedby="find-help">
+    <p class="help" id="find-help">{% translate "Type at least three letters of the name, or the whole number." %}</p>
+  </div>
+  <button class="btn btn-primary" type="submit">{% translate "Search" %}</button>
+</form>

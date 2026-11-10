@@ -8,6 +8,7 @@ from django.views.decorators.http import require_safe
 
 from apps.core import markets
 
+from . import door
 from .models import COUNTRIES
 from .registry import listing
 
@@ -43,6 +44,7 @@ def find(request):
             slow = True
     context = {
         "countries": choices,
+        "places": door.places(request),
         "country": country,
         "q": text,
         "searched": searched,

@@ -197,6 +197,9 @@ SECURITY_CHANGE_SIGN_IN_SECONDS = 900
 ACCOUNT_REAUTHENTICATION_TIMEOUT = SECURITY_CHANGE_SIGN_IN_SECONDS + 60
 # Pilot: only invited email addresses may join (apps/accounts/services.py). Set to 0 to open sign-up.
 INVITE_ONLY = os.environ.get("BV_INVITE_ONLY", "1") != "0"
+# Nonprofits may join ahead of volunteers (slice L8a, docs/LAUNCH.md D5; legal item 55). OFF unless this is exactly "1": the Join page of the nonprofit door
+# then accepts any address while INVITE_ONLY is on. A registration still waits for staff approval. The deploy passes it from the repository variable NONPROFIT_OPEN.
+NONPROFIT_OPEN = os.environ.get("BV_NONPROFIT_OPEN", "0") == "1"
 # How long one server keeps the launch gate counts (apps/core/launch.py), so that a visitor's page does not wake the database for them; 0 reads them every time (the tests).
 LAUNCH_GATE_SECONDS = int(os.environ.get("BV_LAUNCH_GATE_SECONDS", "60"))
 # Countries whose official nonprofit register is checked at registration (apps/orgs/registry). Remove one to switch its lookups off.

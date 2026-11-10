@@ -79,7 +79,7 @@ class JoinMixin(PendingCodeMixin):
         }
         ret.update(
             door=door,
-            invite_only=settings.INVITE_ONLY,
+            invite_only=settings.INVITE_ONLY and not services.nonprofit_door_open(door),
             passkey_join_url=f"{reverse('account_signup_by_passkey')}?{urlencode(params)}",
             email_join_url=f"{reverse('accounts:join')}?{urlencode(params)}",
         )

@@ -23,10 +23,15 @@ def exporter(name):
     return register
 
 
-def may_join(email):
-    """Sign-up is open to invited addresses (and to anyone once INVITE_ONLY is off)."""
+def nonprofit_door_open(door):
+    """True when this door is the nonprofit one and `BV_NONPROFIT_OPEN` has opened it ahead of volunteers (L8a)."""
+    return door == "nonprofit" and settings.NONPROFIT_OPEN
+
+
+def may_join(email, door="member"):
+    """Sign-up is open to invited addresses, to anyone at the nonprofit door once `BV_NONPROFIT_OPEN` is on, and to anyone once INVITE_ONLY is off."""
     email = email.strip().lower()
-    if not settings.INVITE_ONLY:
+    if not settings.INVITE_ONLY or nonprofit_door_open(door):
         return True
     return (
         Invitation.objects.filter(email=email).exists()

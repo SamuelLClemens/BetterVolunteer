@@ -1,0 +1,73 @@
+/* Staff review (L8a): what the registrant gave beside what the register says; stacked on phones, side by side from 700px (logical properties only). */
+.review {
+  max-inline-size: 46rem;
+}
+
+.review > h2 {
+  margin-block: 0 var(--s-3);
+  font-size: var(--fs-3);
+  text-align: start;
+}
+
+.compare {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.compare + .help {
+  margin-block-start: var(--s-3);
+}
+
+.compare-row {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  background: color-mix(in srgb, var(--tone, var(--c-sand)) 14%, var(--surface));
+  border-inline-start: 4px solid var(--tone, var(--c-sand));
+  border-radius: var(--radius-sm);
+}
+
+.compare-row.is-same {
+  --tone: var(--c-green);
+}
+
+.compare-row.is-differs {
+  --tone: var(--c-coral);
+}
+
+.compare-row h3 {
+  margin: 0;
+  font-size: var(--fs-1);
+}
+
+.compare-row p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.compare-tag {
+  display: block;
+  color: var(--text-muted);
+  font-size: var(--fs-00);
+  font-weight: 700;
+}
+
+.compare-verdict {
+  font-weight: 700;
+}
+
+@media (min-width: 700px) {
+  .compare-row {
+    grid-template-columns: 9rem 1fr 1fr 11rem;
+    align-items: start;
+  }
+}
+
+.review-list {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}

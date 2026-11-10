@@ -1,0 +1,10 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "What a nonprofit that has registered is told while it waits for staff (slice L8a, apps/orgs/door.py; legal item 56 in docs/PLAN.md). review_target_working_days: the number of working days staff aim to take to answer a registration; the dashboard of a waiting nonprofit names the date it counts to. Set it to 0 to say no date at all (the steps still show). weekend: the weekdays that are not working days where the nonprofit is, counted from Monday as 0 (Israel's weekend is Friday and Saturday, the United States' Saturday and Sunday, any other country follows 'other'). Holidays are not counted, so the sentence says 'aim'. Every number is the founder's to confirm.",
+  "review_target_working_days": 2,
+  "weekend": {
+    "IL": [4, 5],
+    "US": [5, 6],
+    "other": [5, 6]
+  }
+}

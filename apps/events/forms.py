@@ -1,4 +1,4 @@
-"""The volunteer day form: what, when (in the venue's time zone), where (a pasted pin) and how many places."""
+"""The volunteer day form: what, when (in the venue's time zone), whether it repeats (a new day only), where (a pasted pin) and how many places."""
 
 import re
 from datetime import timedelta
@@ -9,7 +9,7 @@ from django.utils import timezone
 from django.utils.timezone import make_aware
 from django.utils.translation import gettext_lazy as _
 
-from . import causes
+from . import causes, recurrence
 from .models import DEFAULT_RADIUS, DEFAULT_TIMEZONE, MAX_RADIUS, MIN_RADIUS, Event
 
 PIN = re.compile(r"^\s*(-?\d{1,3}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*$")
@@ -33,6 +33,21 @@ class DayForm(forms.ModelForm):
         required=False,
         widget=forms.CheckboxSelectMultiple,
         help_text=_("Optional. Pick what this day helps with."),
+    )
+    repeat = forms.ChoiceField(
+        label=_("Repeat"),
+        choices=recurrence.REPEATS,
+        initial="none",
+        required=False,
+        help_text=_(
+            "Optional. Every repeat is a day of its own: you can change or cancel any one without touching the others."
+        ),
+    )
+    repeat_until = forms.DateField(
+        label=_("Repeat until"),
+        required=False,
+        widget=forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+        help_text=_("The last date a day may fall on, at most a year after the first day."),
     )
     pin = forms.CharField(
         label=_("Venue pin (latitude, longitude)"),
@@ -66,6 +81,8 @@ class DayForm(forms.ModelForm):
             "timezone",
             "starts_at",
             "ends_at",
+            "repeat",
+            "repeat_until",
             "venue_name",
             "address",
             "city",
@@ -100,8 +117,13 @@ class DayForm(forms.ModelForm):
     def __init__(self, *args, org, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["causes"].choices = causes.choices()
+        self.times = []  # the days of a series (recurrence.occurrences); empty for a day that does not repeat
         event = self.instance
         if event.pk:
+            del (
+                self.fields["repeat"],
+                self.fields["repeat_until"],
+            )  # a day that exists never becomes a series
             self.initial["starts_at"] = event.local_start.replace(tzinfo=None)
             self.initial["ends_at"] = event.local_end.replace(tzinfo=None)
             self.initial["pin"] = f"{event.latitude:.6f}, {event.longitude:.6f}"
@@ -137,12 +159,37 @@ class DayForm(forms.ModelForm):
         elif not self.instance.pk and starts <= timezone.now():
             self.add_error("starts_at", _("The day must start in the future."))
         data["starts_at"], data["ends_at"] = starts, ends
+        if not self.errors:
+            self.times = self._repeats(data, tz)
         return data
+
+    def _repeats(self, data, tz):
+        """The days of the series once the first day is valid ([] for a day that does not repeat); a mistake goes on the date field."""
+        repeat, until = data.get("repeat") or "none", data.get("repeat_until")
+        if repeat == "none" or "repeat" not in self.fields:
+            return []
+        if until is None:
+            self.add_error("repeat_until", _("Choose the date the repeats end."))
+            return []
+        first = data["starts_at"].astimezone(tz).date()
+        if until > first + timedelta(days=recurrence.MAX_SPAN_DAYS):
+            self.add_error("repeat_until", _("Repeats can run for at most a year."))
+            return []
+        found = recurrence.occurrences(data["starts_at"], data["ends_at"], tz, repeat, until)
+        if len(found) < 2:
+            self.add_error(
+                "repeat_until",
+                _(
+                    "That date comes before the first repeat. Choose a later date, or choose Does not repeat."
+                ),
+            )
+            return []
+        return found
 
     def day_data(self):
         """The cleaned fields of the day itself (the causes go to the service separately)."""
-        data = {name: self.cleaned_data[name] for name in self.Meta.fields}
-        for name in ("causes", "pin"):
-            del data[name]
+        data = {name: self.cleaned_data[name] for name in self.Meta.fields if name in self.fields}
+        for name in ("causes", "pin", "repeat", "repeat_until"):
+            data.pop(name, None)
         data["latitude"], data["longitude"] = self.cleaned_data["pin"]
         return data

@@ -11,7 +11,7 @@ from django.views.decorators.http import require_http_methods, require_POST, req
 from apps.orgs.access import manage
 from apps.orgs.services import RuleError
 
-from . import services
+from . import recurrence, services
 from .forms import DayForm
 from .models import Event
 
@@ -47,10 +47,27 @@ def new(request, org, mine):
     form = DayForm(request.POST or None, org=org)
     if request.method == "POST" and form.is_valid():
         try:
-            event = services.create(mine, form.day_data(), form.cleaned_data["causes"])
+            if (
+                form.times
+            ):  # a weekly or monthly day: every repeat is made now and stands alone (L8a)
+                found = recurrence.create_series(
+                    mine, form.day_data(), form.cleaned_data["causes"], form.times
+                )
+                event = found[0]
+            else:
+                event = services.create(mine, form.day_data(), form.cleaned_data["causes"])
         except RuleError as error:
             form.add_error(None, str(error))
         else:
+            if form.times:
+                messages.success(
+                    request,
+                    _(
+                        "Volunteer days posted: %(count)d. Each stands alone: change or cancel any of them."
+                    )
+                    % {"count": len(found)},
+                )
+                return redirect("events:manage", org=org.slug)
             messages.success(request, _("Your volunteer day is posted."))
             return redirect("events:edit", org=org.slug, pk=event.pk)
     return render(request, "events/form.html", {"org": org, "form": form, "event": None})
