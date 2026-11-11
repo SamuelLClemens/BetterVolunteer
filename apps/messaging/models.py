@@ -13,6 +13,9 @@ class Message(models.Model):
     recipient = models.ForeignKey(USER, on_delete=models.CASCADE, related_name="+")
     market = models.CharField(max_length=5)
     body = models.TextField(max_length=4000)
+    org_name = models.CharField(
+        max_length=200, blank=True
+    )  # set when it was written to a nonprofit and released to its team
     delivered = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
     read_at = models.DateTimeField(null=True, blank=True)
@@ -105,3 +108,20 @@ class QueuedMessage(models.Model):
 
     def __str__(self):
         return f"queued for {self.org_name} · {self.created_at:%Y-%m-%d}"
+
+
+class NonprofitInvite(models.Model):
+    """The one invitation email sent to an unclaimed nonprofit's public contact address, so a nonprofit is invited once whatever runs again. The row is made before the send and removed when the send does not happen, so only a sent email keeps its row. The address itself is not kept here."""
+
+    country = models.CharField(max_length=5)
+    identifier = models.CharField(max_length=40)
+    state = models.CharField(max_length=10, default="sending")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["country", "identifier"], name="msg_invite_once")
+        ]
+
+    def __str__(self):
+        return f"invitation {self.country} {self.identifier} · {self.state}"

@@ -11,6 +11,7 @@
   <h1 id="page-title">{% if mine %}{% translate "Message you sent" %}{% else %}{% blocktranslate trimmed with name=message.sender.display_name|default:_("A member") %}Message from {{ name }}{% endblocktranslate %}{% endif %}</h1>
 </section>
 <section class="section">
+  {% if message.org_name %}<p class="msg-about">{% blocktranslate trimmed with name=message.org_name %}Written to {{ name }}{% endblocktranslate %}</p>{% endif %}
   <p class="msg-when"><time datetime="{{ message.created_at|date:'c' }}">{{ message.created_at|date:"DATETIME_FORMAT" }}</time></p>
   <p class="msg-body">{{ message.body|linebreaksbr }}</p>
   {% if not mine %}

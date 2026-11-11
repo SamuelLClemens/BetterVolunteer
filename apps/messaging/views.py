@@ -1,16 +1,19 @@
-"""Pages of messaging (slice M2): write to a member, inbox, sent, one message with Report and Block, and the blocked list. A 404 while the switch is off. Lists follow the visitor's market (M1) and never show the other country."""
+"""Pages of messaging (slice M2): write to a member or a nonprofit, inbox, sent, one message with Report and Block, and the blocked list. A 404 while the switch is off. Lists follow the visitor's market (M1) and never show the other country."""
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import Http404
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from apps.core import markets
+from apps.orgs.models import Organization
+from apps.orgs.registry import listing
 
-from . import config, services
+from . import config, queue, services
 from .forms import MessageForm, ReasonForm
 
 
@@ -60,8 +63,91 @@ def compose(request, handle):
             return redirect("messaging:sent")
     else:
         form = MessageForm(initial={"body": services.draft_for(request.user, target)})
-    context = {"form": form, "max_length": config.settings().max_length, "handle": handle}
+    context = {"form": form, "max_length": config.settings().max_length, "action": request.path}
     return render(request, "messaging/compose.html", context)
+
+
+@require_http_methods(["GET", "POST"])
+@_page
+def compose_nonprofit(request, country, number):
+    """Write to a nonprofit of the register (an unclaimed page's address carries its public register number)."""
+    _guard(request)
+    found = listing.lookup(country, number)
+    if found is None or found[1].public:
+        raise Http404
+    adapter, match = found
+    return _write(request, adapter.country, match.identifier, match.name)
+
+
+@require_http_methods(["GET", "POST"])
+@_page
+def compose_org(request, org):
+    """Write to a claimed, approved nonprofit by its own address (the page never carries the full register number)."""
+    _guard(request)
+    row = Organization.objects.filter(slug=org, kind="nonprofit", status="approved").first()
+    claim = getattr(row, "registry_claim", None)
+    if claim is None:
+        raise Http404
+    return _write(request, claim.country, claim.identifier, row.name)
+
+
+def _write(request, country, identifier, name):
+    """Queue a message for a register entry (released at once when its nonprofit is claimed and approved). Only in the visitor's own market."""
+    market = markets.of(request)
+    if country != market:
+        raise Http404
+    target = services.org_target(country, identifier)
+    if request.method == "POST":
+        form = MessageForm(request.POST)
+        form.is_valid()
+        body = form.cleaned_data.get("body", "")
+        if request.POST.get("action") == "draft":
+            services.save_draft(request.user, target, body)
+            messages.success(request, _("Your draft is saved."))
+            return redirect(request.path)
+        try:
+            org = queue.write(request.user, country, identifier, name, body, market)
+        except services.Refused as problem:
+            form.add_error(None, str(problem))
+        except services.TooMany:
+            form.add_error(
+                None,
+                _(
+                    "You have sent the most messages we take in one day. Your words are kept as a draft; please try again tomorrow."
+                ),
+            )
+        except services.NotFound:
+            raise Http404 from None
+        else:
+            if org is None:
+                queue.try_invite(country, identifier)
+                messages.success(
+                    request,
+                    _(
+                        "Your message is waiting. This nonprofit has not joined yet; when it does, its team will be able to read it."
+                    ),
+                )
+            else:
+                messages.success(request, _("Your message was sent to the team of this nonprofit."))
+            return redirect(_after(org, country, identifier))
+    else:
+        form = MessageForm(initial={"body": services.draft_for(request.user, target)})
+    context = {
+        "form": form,
+        "max_length": config.settings().max_length,
+        "org_name": name,
+        "action": request.path,
+    }
+    return render(request, "messaging/compose.html", context)
+
+
+def _after(org, country, identifier):
+    """Back to the nonprofit's page, where the person started."""
+    return (
+        org.get_absolute_url()
+        if org is not None
+        else reverse("orgs:listed", kwargs={"country": country, "number": identifier})
+    )
 
 
 def _list(request, rows, kind):

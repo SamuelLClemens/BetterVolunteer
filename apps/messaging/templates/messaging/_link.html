@@ -1,0 +1,5 @@
+{# The link that starts a message: to a member (profile page) or to a nonprofit (its page). Nothing when `show` is false; a visitor who is not signed in is sent to log in and back. #}
+{% load i18n %}{% if show %}{% if label == "nonprofit" %}<a class="btn btn-outline" href="{{ url }}">{% translate "Message this nonprofit" %}</a>{% else %}<section class="section profile-section msg-profile-link" aria-labelledby="msg-link-title">
+  <h2 id="msg-link-title">{% translate "Messages" %}</h2>
+  <div class="actions"><a class="btn btn-outline" href="{{ url }}">{% translate "Send a message" %}</a></div>
+</section>{% endif %}{% endif %}

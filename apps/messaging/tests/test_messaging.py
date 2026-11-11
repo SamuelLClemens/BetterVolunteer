@@ -23,7 +23,7 @@ def compose(client, to, body, action="send"):
 # --- The switch and who may send ----------------------------------------------------------
 
 
-def test_everything_is_a_404_while_the_switch_is_off(client, ann, bob):
+def test_everything_is_a_404_while_the_switch_is_off(client, off, ann, bob):
     as_member(client, ann)
     for name in ("inbox", "sent", "blocked"):
         assert client.get(reverse(f"messaging:{name}")).status_code == 404

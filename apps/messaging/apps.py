@@ -8,4 +8,4 @@ class MessagingConfig(AppConfig):
     name = "apps.messaging"
 
     def ready(self):
-        from . import export  # noqa: F401  (registers the data export)
+        from . import export, queue  # noqa: F401  (the data export; release on approval)
