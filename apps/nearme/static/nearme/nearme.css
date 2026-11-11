@@ -1,0 +1,79 @@
+/* Near-me search: the nonprofit cards and the filter row (logical properties only). */
+.near-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-block-start: var(--s-3);
+}
+
+.near-actions [hidden],
+.near-card[hidden],
+.near-away[hidden] {
+  display: none;
+}
+
+.near-list {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.near-card {
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-start;
+  padding: var(--s-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.near-logo {
+  flex: none;
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+.near-logo-blank {
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  font-weight: 700;
+}
+
+.near-body {
+  min-inline-size: 0;
+}
+
+.near-name,
+.near-meta,
+.near-day {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.near-meta {
+  color: var(--text-muted);
+}
+
+.near-credit {
+  margin-block-start: var(--s-4);
+}
+
+.near-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: var(--s-2) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.near-count {
+  margin-block: var(--s-5) var(--s-3);
+  text-align: start;
+}

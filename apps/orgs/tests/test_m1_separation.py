@@ -127,3 +127,21 @@ def test_direct_links_to_the_other_country_keep_opening(
     unclaimed = reverse("orgs:listed", args=[other, OWN[other]])
     assert client.get(unclaimed).status_code == 200
     assert client.get(reverse("orgs:browse", args=[other])).status_code == 200
+
+
+@pytest.mark.parametrize(("market", "other"), MARKETS)
+def test_near_me_lists_only_the_markets_nonprofits(client, org, market, other, monkeypatch):
+    from apps.nearme import config  # noqa: PLC0415
+
+    monkeypatch.setattr(config, "settings", lambda: config.Settings(enabled=True))
+    org.country, org.city = market, {"US": "Austin", "IL": "Tel Aviv"}[market]
+    org.save()
+    there = services.register(org.memberships.first().user, {**DETAILS, "name": "Far Away Hall"})
+    there.country, there.city = other, {"US": "Austin", "IL": "Tel Aviv"}[other]
+    there.save()
+    services.review(there, "approved", None)
+    client.cookies["bv_market"] = market
+    body = client.get(reverse("nearme:search")).content.decode()
+    assert org.name in body and "Far Away Hall" not in body
+    typed = client.get(reverse("nearme:search"), {"place": there.city}).content.decode()
+    assert "Far Away Hall" not in typed  # the other country's city is not even found
