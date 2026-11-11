@@ -42,8 +42,13 @@ def feed_text(*events, header=""):
     return f"BEGIN:VCALENDAR\r\nVERSION:2.0\r\n{header}{body}END:VCALENDAR\r\n"
 
 
+START = timezone.now().replace(
+    microsecond=0
+)  # fixed for the whole run: a day's id hashes its start time, so a clock that ticks between two feeds in one test would make a new day
+
+
 def soon(days=5, hours=0):
-    return (timezone.now() + timedelta(days=days, hours=hours)).strftime("%Y%m%dT%H%M%SZ")
+    return (START + timedelta(days=days, hours=hours)).strftime("%Y%m%dT%H%M%SZ")
 
 
 def event(uid, title, days=5, **extra):
