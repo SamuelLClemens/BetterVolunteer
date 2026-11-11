@@ -1,4 +1,4 @@
-# Once a day: tell members when volunteer days open near them (notify_openings, L9) and remind the people signed up for tomorrow's days (remind_days, L8b). Also runnable by hand (docs/OPS.md, Daily jobs).
+# Once a day: refresh the organisations' calendar feeds (refresh_external_feeds, R1b; a no-op while its switch is off), tell members when volunteer days open near them (notify_openings, L9) and remind the people signed up for tomorrow's days (remind_days, L8b). Also runnable by hand (docs/OPS.md, Daily jobs).
 name: daily-jobs
 on:
   schedule:
@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   daily:
-    # Needs the deploy to have run once after this file merged, because that deploy creates the two jobs.
+    # Needs the deploy to have run once after this file merged, because that deploy creates the three jobs.
     if: vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -29,12 +29,13 @@ jobs:
           service_account: bv-deployer@${{ vars.GCP_PROJECT_ID }}.iam.gserviceaccount.com
       - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
       # A job left on a newer image than the serving one would query tables that do not exist yet (the backup job's lesson), so each is pointed at the release that serves now.
-      - name: Point both jobs at the release that is serving now
+      - name: Point the three jobs at the release that is serving now
         run: |
           LIVE_IMAGE="$(gcloud run services describe "$SERVICE" --region "$REGION" --format='value(spec.template.spec.containers[0].image)')"
           [ -n "$LIVE_IMAGE" ] || { echo "::error::The service has no image, so the jobs cannot be pointed at it."; exit 1; }
           gcloud run jobs update bv-notify-openings --region "$REGION" --image "$LIVE_IMAGE"
           gcloud run jobs update bv-remind-days --region "$REGION" --image "$LIVE_IMAGE"
+          gcloud run jobs update bv-refresh-feeds --region "$REGION" --image "$LIVE_IMAGE"
       # Each command tells a person once (a notice key), so a second run the same day, or a retry after a failure, emails no one twice.
       # The reminder runs first: it is the time-sensitive one. If it fails the next step still runs and the job ends red.
       - name: Remind the people signed up for tomorrow's days
@@ -42,9 +43,16 @@ jobs:
         continue-on-error: true
         run: gcloud run jobs execute bv-remind-days --region "$REGION" --wait
       - name: Tell members where volunteer days have opened
+        id: notify
+        continue-on-error: true
         run: gcloud run jobs execute bv-notify-openings --region "$REGION" --wait
-      - name: Fail the run if the reminders failed
-        if: steps.remind.outcome == 'failure'
+      # Reads each due calendar feed once (20 hours apart at least, so a second run the same day asks no host again). Prints that it is off, and exits 0, while `enabled` is false in data/external_feeds.json.
+      - name: Refresh the organisations' calendar feeds
+        id: feeds
+        continue-on-error: true
+        run: gcloud run jobs execute bv-refresh-feeds --region "$REGION" --wait
+      - name: Fail the run if any job failed
+        if: steps.remind.outcome == 'failure' || steps.notify.outcome == 'failure' || steps.feeds.outcome == 'failure'
         run: |
-          echo "::error::bv-remind-days failed; see its execution log in Cloud Run."
+          echo "::error::A daily job failed (reminders: ${{ steps.remind.outcome }}, openings: ${{ steps.notify.outcome }}, feeds: ${{ steps.feeds.outcome }}); see its execution log in Cloud Run."
           exit 1
