@@ -5,7 +5,7 @@ import os
 from django.core.exceptions import ImproperlyConfigured
 
 from .base import *  # noqa: F403
-from .base import ALLOWED_HOSTS, DATABASES, MIDDLEWARE, SECRET_KEY
+from .base import ALLOWED_HOSTS, DATABASES, SECRET_KEY
 
 if not SECRET_KEY:
     raise ImproperlyConfigured("DJANGO_SECRET_KEY is not set")
@@ -19,14 +19,11 @@ DEBUG = False
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 # The visitor's address. Cloud Run's front end connects from its own link-local address, so REMOTE_ADDR is one value for every visitor
 # (measured 2026-11-05, docs/OPS.md "Client address") and every per-address limit, allauth's and the waiting list's
-# (apps/waitlist/throttle.py), was one counter for the whole site. The front end is expected to append the visitor's address to
-# X-Forwarded-For (not yet seen, so unconfirmed: docs/OPS.md); allauth reads the entry this many places from the end, so entries a
+# (apps/waitlist/throttle.py), was one counter for the whole site. The front end appends the visitor's address to
+# X-Forwarded-For (measured 2026-11-11: one proxy hop, docs/OPS.md); allauth reads the entry this many places from the end, so entries a
 # visitor writes are ignored. Raise it by one for each proxy put in front (a load balancer, Cloudflare's orange cloud on the main
 # name). Too high lets a visitor choose their own address; 0 is one counter for everyone again.
 ALLAUTH_TRUSTED_PROXY_COUNT = 1
-# TEMPORARY (docs/OPS.md "Client address"): logs the shape of X-Forwarded-For, counts and kinds only, so the number above can be
-# set from a measurement. The next pull request deletes it (apps/core/xff_diagnostic.py, scripts/xff_counts.py).
-MIDDLEWARE = ["apps.core.xff_diagnostic.XffDiagnostic", *MIDDLEWARE]
 SECURE_SSL_REDIRECT = True
 SECURE_REDIRECT_EXEMPT = [r"^health$"]
 SECURE_HSTS_SECONDS = 31536000
@@ -77,5 +74,4 @@ LOGGING = {
     "disable_existing_loggers": False,
     "handlers": {"console": {"class": "logging.StreamHandler"}},
     "root": {"handlers": ["console"], "level": "WARNING"},
-    "loggers": {"bv.xffdiag": {"level": "INFO"}},
 }
