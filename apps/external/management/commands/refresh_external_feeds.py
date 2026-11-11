@@ -9,7 +9,7 @@ class Command(BaseCommand):
     help = "Refresh each due calendar feed (one request each) and delete rows expired 30 days ago."
 
     def handle(self, *args, **options):
-        if not config.enabled():
+        if not config.anything_on():
             self.stdout.write("external feeds are off (data/external_feeds.json)")
             return
         self.stdout.write(str(importer.run_all()))

@@ -6,7 +6,7 @@ from datetime import timedelta
 from django.db import transaction
 from django.utils import timezone
 
-from . import config, icsparse, netguard
+from . import config, icsparse, netguard, nps
 from .models import ExternalDay, ExternalSource
 
 logger = logging.getLogger(__name__)
@@ -37,6 +37,7 @@ def _store(source, parsed, now):
             "ends_at": day.ends_at,
             "timezone": day.timezone,
             "all_day": day.all_day,
+            "time_note": getattr(day, "time_note", ""),
             "local_date": day.local_date,
             "original_url": day.url,
             "content_hash": day.content(),
@@ -65,21 +66,25 @@ def refresh(source, now=None):
     now = now or timezone.now()
     source.last_try_at = now
     try:
-        body = netguard.fetch(source.url)
-        market = source.org.country
+        market = source.country
         if market not in icsparse.FALLBACK_ZONES:
             raise netguard.FetchError(
                 "no_market"
             )  # the site has two markets: another country is never listed
         s = config.settings()
-        parsed = icsparse.parse(
-            _decode(body),
-            market,
-            now,
-            horizon_days=s.horizon_days,
-            max_events=s.max_events,
-            max_instances=s.max_instances_per_event,
-        )
+        if source.provider == "nps":
+            if market != nps.MARKET:
+                raise netguard.FetchError("no_market")
+            parsed = nps.fetch_days(now, s)
+        else:
+            parsed = icsparse.parse(
+                _decode(netguard.fetch(source.url)),
+                market,
+                now,
+                horizon_days=s.horizon_days,
+                max_events=s.max_events,
+                max_instances=s.max_instances_per_event,
+            )
         with transaction.atomic():
             source.last_count = _store(source, parsed, now)
         source.last_ok_at, source.last_error, source.failures = now, "", 0
@@ -95,17 +100,31 @@ def refresh(source, now=None):
     return code
 
 
+def provider_sources():
+    """The public-data sources whose switch is on, made on first use (one row each: US National Park Service)."""
+    rows = []
+    for name in config.providers_on():
+        row, _ = ExternalSource.objects.get_or_create(
+            provider=name,
+            defaults={"url": nps.API, "market": nps.MARKET, "label": nps.LABEL},
+        )
+        rows.append(row)
+    return rows
+
+
 def due(now=None):
-    """Sources to refresh in the daily run: enabled, approved organisation, not tried within the refresh interval."""
+    """Sources to refresh in the daily run: enabled and not tried within the refresh interval; an organisation's calendar only while R1b is on and the organisation is approved, a public-data source only while its own switch is on."""
     now = now or timezone.now()
     cutoff = now - timedelta(hours=config.settings().refresh_hours)
-    return [
-        s
-        for s in ExternalSource.objects.filter(enabled=True, org__status="approved")
-        .select_related("org")
-        .order_by("last_try_at", "id")
-        if s.last_try_at is None or s.last_try_at <= cutoff
-    ]
+    sources = provider_sources()
+    if config.enabled():
+        sources += ExternalSource.objects.filter(
+            enabled=True, provider="", org__status="approved"
+        ).select_related("org")
+    return sorted(
+        (s for s in sources if s.enabled and (s.last_try_at is None or s.last_try_at <= cutoff)),
+        key=lambda s: (s.last_try_at is not None, s.last_try_at or now, s.id),
+    )
 
 
 def clean_up(now=None):

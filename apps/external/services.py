@@ -105,17 +105,20 @@ def remove(user, org):
 
 
 def listed(market):
-    """Days from feeds that people may see in this market: active, not expired, source on, organisation approved and in this country (M1: never the other one)."""
-    if not config.enabled() or market not in FALLBACK_ZONES:
+    """Days that people may see in this market: active, not expired, source on; from an organisation's calendar only while R1b is on, its organisation approved and in this country; from a public-data source only while its switch is on and its market is this one (M1: never the other country)."""
+    if market not in FALLBACK_ZONES or not config.anything_on():
         return ExternalDay.objects.none()
     now = timezone.now()
+    allowed = Q(pk__in=[])
+    if config.enabled():
+        allowed |= Q(
+            source__provider="", source__org__status="approved", source__org__country=market
+        )
+    if config.providers_on():
+        allowed |= Q(source__provider__in=config.providers_on(), source__market=market)
     return (
         ExternalDay.objects.filter(
-            status="active",
-            expires_at__gt=now,
-            source__enabled=True,
-            source__org__status="approved",
-            source__org__country=market,
+            allowed, status="active", expires_at__gt=now, source__enabled=True
         )
         .filter(Q(ends_at__gt=now) | Q(ends_at__isnull=True, starts_at__gt=now - timedelta(days=1)))
         .select_related("source__org")

@@ -13,6 +13,7 @@ SOURCE = Path(__file__).resolve().parent.parent.parent / "data" / "external_feed
 @dataclass(frozen=True)
 class Settings:
     enabled: bool = False
+    nps_enabled: bool = False
     max_bytes: int = 1_000_000
     timeout_seconds: int = 10
     max_redirects: int = 3
@@ -40,3 +41,16 @@ def settings():
 def enabled():
     """True when the owner's switch is on (a pull request edits the file; legal items 45, 47, 49)."""
     return settings().enabled
+
+
+def provider_on(name):
+    """True when a public-data source (a provider with its own switch in the file) is on."""
+    return bool(getattr(settings(), f"{name}_enabled", False))
+
+
+def providers_on():
+    return [name for name in ("nps",) if provider_on(name)]
+
+
+def anything_on():
+    return enabled() or bool(providers_on())

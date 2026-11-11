@@ -24,6 +24,12 @@ from apps.orgs.tests.conftest import (  # noqa: F401  (fixtures shared with the 
 NOW = datetime(2030, 3, 1, 12, 0, tzinfo=UTC)
 
 
+@pytest.fixture(autouse=True)
+def all_off(monkeypatch):
+    """Every switch off unless a test turns one on (data/external_feeds.json holds the live setting; no test may reach a real host)."""
+    monkeypatch.setattr(config, "settings", lambda: config.Settings())
+
+
 @pytest.fixture
 def on(monkeypatch):
     """The R1b switch on (it is off in data/external_feeds.json)."""
