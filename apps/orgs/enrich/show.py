@@ -3,7 +3,7 @@
 from django.urls import reverse
 
 from ..models import Enrichment
-from . import run
+from . import clean, run
 from .config import settings
 
 LABEL_KEYS = ("mission", "address", "phone", "email", "website", "programs")
@@ -38,7 +38,9 @@ def view(row, *, org=None):
     if not settings().show or row is None or row.hidden or row.state == "empty":
         return None
     shown = {
-        "mission": row.mission if not (org and org.description) else "",
+        "mission": ""
+        if (org and org.description) or clean.empty_mission(row.mission)
+        else row.mission,
         "address": row.address,
         "phone": row.phone,
         "email": row.email,
