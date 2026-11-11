@@ -16,6 +16,6 @@
     {% if rich.email %}<div><dt>{% translate "Public contact" %}</dt><dd dir="ltr"><a href="mailto:{{ rich.email }}">{{ rich.email }}</a></dd></div>{% endif %}
     {% if rich.website %}<div><dt>{% translate "Website" %}</dt><dd dir="ltr"><a href="{{ rich.website }}" rel="nofollow ugc noopener noreferrer">{{ rich.website }}</a></dd></div>{% endif %}
   </dl>{% endif %}
-  <p class="rich-source">{% if rich.images_from %}{% blocktranslate with host=rich.images_from %}Pictures were taken from {{ host }}, the nonprofit’s own website.{% endblocktranslate %} {% endif %}{% translate "Details come from public sources and may be out of date." %}{% if claim_url %} {% translate "Do you work here? Claim this page to correct, replace or remove any of it." %}{% endif %}</p>
+  <p class="rich-source">{% if rich.images_from %}{% blocktranslate with host=rich.images_from %}Pictures were taken from {{ host }}, the nonprofit’s own website.{% endblocktranslate %} {% endif %}{% translate "Details come from public sources and may be out of date." %}{% if claim_url %} {% translate "Do you work here? Claim this page to correct, replace or remove any of it." %}{% endif %}{% if removal_url %} <a href="{{ removal_url }}" rel="nofollow">{% translate "Ask for removal" %}</a>{% endif %}</p>
 </section>
 {% endif %}

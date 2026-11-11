@@ -51,8 +51,8 @@ def manifest(request):
 @require_safe
 @cache_control(public=True, max_age=3600)
 def robots(request):
-    """What search engines may not read (the lines are in `seo.DISALLOWED`) and where the sitemap is. Everything else is open."""
-    lines = ["User-agent: *", *(f"Disallow: {path}" for path in seo.DISALLOWED)]
+    """What search engines may not read (the lines are in `seo.disallowed()`) and where the sitemap is. Everything else is open."""
+    lines = ["User-agent: *", *(f"Disallow: {path}" for path in seo.disallowed())]
     lines += ["", f"Sitemap: {seo.origin(request)}/sitemap.xml"]
     return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; charset=utf-8")
 

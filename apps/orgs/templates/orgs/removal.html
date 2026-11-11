@@ -1,0 +1,23 @@
+{# Ask for the imported details of an unclaimed page to be removed (R3): kept for staff; noindex. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Ask for removal" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'waitlist/waitlist.css' %}">{% endblock %}
+{% block main_class %}auth waitlist{% endblock %}
+{% block content %}
+<h1>{% translate "Ask for removal" %}</h1>
+{% if sent %}
+<p class="auth-intro">{% translate "Thank you. We read every request and hide the copied details of the page when it is right to." %}</p>
+<p class="aside"><a href="{% url 'orgs:listed' country number %}">{% translate "Back to the page" %}</a></p>
+{% else %}
+<p class="auth-intro">{% blocktranslate trimmed with name=match.name %}The details on the page of {{ name }} were copied from public sources. Tell us what should go. Staff decide; nothing is removed by this form alone. If you work here, claiming the page lets you correct or remove it yourself.{% endblocktranslate %}</p>
+<form class="form" method="post" action="{% url 'orgs:removal' country number %}">
+  {% csrf_token %}
+  <div class="wl-trap" aria-hidden="true"><label for="wl-extra">{% translate "Leave this field empty" %}</label><input type="text" name="{{ honeypot }}" id="wl-extra" tabindex="-1" autocomplete="off" value=""></div>
+  {% include "accounts/_fields.html" %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Send request" %}</button></div>
+</form>
+<p class="aside"><a href="{% url 'pages:privacy' %}">{% translate "How we handle your data" %}</a></p>
+{% endif %}
+{% endblock %}

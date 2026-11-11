@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import browse, imported, listed, proof, review, team, views
+from . import browse, imported, listed, proof, removal, review, team, views
 
 app_name = "orgs"
 urlpatterns = [
@@ -10,6 +10,7 @@ urlpatterns = [
     path("nonprofits/browse/", browse.start, name="browse_start"),
     path("nonprofits/<str:country>/browse/", browse.browse, name="browse"),
     path("nonprofits/<str:country>/<str:number>/", listed.listed, name="listed"),
+    path("nonprofits/<str:country>/<str:number>/removal/", removal.ask, name="removal"),
     path("o/new/", views.new, name="new"),
     path("o/<slug:org>/", views.page, name="page"),
     path("o/<slug:org>/manage/", views.dashboard, name="dashboard"),

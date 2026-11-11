@@ -8,7 +8,15 @@ from django.utils.html import format_html, format_html_join
 from django.utils.safestring import mark_safe
 
 from . import services
-from .models import ClaimDocument, Membership, Organization, RegistryClaim, TeamInvite
+from .models import (
+    ClaimDocument,
+    Enrichment,
+    Membership,
+    Organization,
+    RegistryClaim,
+    RemovalRequest,
+    TeamInvite,
+)
 from .registry import services as registry
 
 
@@ -154,3 +162,60 @@ class OrganizationAdmin(admin.ModelAdmin):
 class TeamInviteAdmin(admin.ModelAdmin):
     list_display = ("email", "org", "role", "created_at")
     search_fields = ("email", "org__name")
+
+
+@admin.register(Enrichment)
+class EnrichmentAdmin(admin.ModelAdmin):
+    """The details copied from public sources (R3). Staff may only withdraw them (`hidden`); the text is not edited here."""
+
+    list_display = ("country", "identifier", "state", "sources", "fetched_at", "hidden")
+    list_filter = ("country", "state", "hidden")
+    search_fields = ("identifier", "mission", "address")
+    fields = (
+        "country",
+        "identifier",
+        "state",
+        "sources",
+        "mission",
+        "address",
+        "website",
+        "images_from",
+        "hidden",
+    )
+    readonly_fields = (
+        "country",
+        "identifier",
+        "state",
+        "sources",
+        "mission",
+        "address",
+        "website",
+        "images_from",
+    )
+
+    def has_add_permission(self, request):
+        return False
+
+
+@admin.register(RemovalRequest)
+class RemovalRequestAdmin(admin.ModelAdmin):
+    """Requests to remove the copied details of an unclaimed page. The action hides them (reversible: untick `hidden` on the Enrichment row)."""
+
+    list_display = ("created_at", "country", "identifier", "handled")
+    list_filter = ("handled", "country")
+    readonly_fields = ("country", "identifier", "note", "email", "created_at")
+    fields = ("created_at", "country", "identifier", "note", "email", "handled")
+    actions = ["hide_imported_details"]
+
+    def has_add_permission(self, request):
+        return False
+
+    @admin.action(description="Hide imported details of the selected pages and mark handled")
+    def hide_imported_details(self, request, queryset):
+        hidden = 0
+        for item in queryset:
+            hidden += Enrichment.objects.filter(
+                country=item.country, identifier=item.identifier
+            ).update(hidden=True)
+        queryset.update(handled=True)
+        self.message_user(request, f"{hidden} page(s) now show nothing imported.", messages.SUCCESS)
