@@ -11,6 +11,7 @@ from django.views.decorators.http import require_http_methods, require_safe
 
 from apps.core import markets
 from apps.events import services as days
+from apps.external import services as external
 
 from . import dashboard as overview
 from . import documents, door, services
@@ -110,6 +111,7 @@ def dashboard(request, org, mine):
         "can_post": org.is_approved and days.runs_days(org) and days.may_run_days(mine.role),
         "registry_badge": registry.badge(org),
         "waiting": door.waiting(org),
+        "calendar_feed_url": external.dashboard_url(org, mine.role),  # "" while R1b is off
     }
     context["proof_asked"] = services.may_edit(mine.role) and documents.asked(org)
     context["proof_added"] = context["proof_asked"] and org.documents.exists()

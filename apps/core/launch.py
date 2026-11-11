@@ -10,6 +10,7 @@ from pathlib import Path
 from django.conf import settings
 
 from apps.events import services as events
+from apps.external import services as external
 from apps.rewards import pledges
 
 from . import markets
@@ -26,6 +27,8 @@ class Numbers:
     perks_min_businesses: int
     # Donate is shown to visitors only when the site really takes money.
     money_donations_open: bool
+    # Days listed from organisations' own calendars (R1b) count toward the gate of Explore and Calendar, and nowhere else.
+    external_days_count_toward_gate: bool
 
 
 @cache
@@ -66,13 +69,20 @@ class Gates:
     def __init__(self, market):
         self.market = market
 
+    def _days_in_market(self):
+        """Posted days, plus (only while R1b is on and the setting says so) days listed from organisations' calendars. The L9 release rule and business numbers never add the second part."""
+        total = events.upcoming_count(self.market)
+        if numbers().external_days_count_toward_gate:
+            total += external.count(self.market)
+        return total
+
     @cached_property
     def days(self):
         """Explore and Calendar: the market has enough upcoming volunteer days."""
         return _is_open(
             "days",
             self.market,
-            lambda: events.upcoming_count(self.market) >= numbers().explore_min_days,
+            lambda: self._days_in_market() >= numbers().explore_min_days,
         )
 
     @cached_property

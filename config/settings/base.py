@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     "apps.media",
     "apps.safety",
     "apps.waitlist",
+    "apps.external",  # R1b: days listed from organisations' own calendars (OFF: data/external_feeds.json)
 ]
 
 MIDDLEWARE = [

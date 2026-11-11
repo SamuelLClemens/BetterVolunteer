@@ -14,6 +14,7 @@ from django.views.decorators.csp import csp_override
 from django.views.decorators.http import require_POST, require_safe
 
 from apps.core import markets
+from apps.external import services as external
 from apps.orgs import services as orgs
 from apps.orgs.services import RuleError
 
@@ -40,7 +41,13 @@ def map_csp():
 def opportunities(request):
     """Open volunteer days, soonest first, filtered by the query string; the map shows the same days."""
     market = markets.of(request)  # a visitor sees the days of their country version (slice L5a)
-    context = {"search": search.run(request.GET, market), "map_style_url": settings.MAP_STYLE_URL}
+    found = search.run(request.GET, market)
+    context = {
+        "search": found,
+        "map_style_url": settings.MAP_STYLE_URL,
+        # days listed from organisations' own calendars (R1b): this market only, and only when no filter is in use
+        "elsewhere": [] if found.active else external.upcoming(market),
+    }
     return render(request, "events/list.html", context)
 
 
@@ -156,6 +163,13 @@ def calendar(request):
         "organisation": services.org_to_post_for(request.user),
         "nav": _calendar_links(month, chosen, mine, view, today),
     }
+    market = markets.of(request)
+    # days listed from organisations' own calendars (R1b): this market only, never in "Mine"
+    context["elsewhere"] = (
+        []
+        if mine
+        else external.in_month(market, *month, only_date=chosen if view == "month" else None)
+    )
     if view == "list":
         context["dates"] = services.month_days(
             request.user, *month, only_mine=mine, country=markets.of(request)

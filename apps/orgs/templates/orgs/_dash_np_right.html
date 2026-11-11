@@ -5,6 +5,7 @@
   {% if can_post %}<a class="btn btn-orange" href="{% url "events:new" org=org.slug %}">{% translate "Add a volunteer day" %}</a>
   {% elif org.is_approved %}<p class="org-note">{% translate "Only owners, admins and coordinators can post or change volunteer days." %}</p>
   {% else %}<p class="org-note">{% translate "You can post volunteer days once your organization is approved." %}</p>{% endif %}
+  {% if calendar_feed_url %}<a class="btn btn-ghost" href="{{ calendar_feed_url }}">{% translate "List days from your own calendar" %}</a>{% endif %}
   {% if dash.causes %}<div class="card">
     <h2>{% translate "Categories" %}</h2>
     <ul class="org-chips">{% for name in dash.causes %}<li>{{ name }}</li>{% endfor %}</ul>
