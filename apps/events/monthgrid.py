@@ -82,8 +82,8 @@ def parse_day(text):
         return None
 
 
-def query(month, day=None, mine=False, view="month"):
-    """A link to a month (and a chosen date) that keeps the Mine filter and the view; relative to the page."""
+def query(month, day=None, mine=False, view="month", extra=None):
+    """A link to a month (and a chosen date) that keeps the Mine filter, the view and the calendar filters (`extra`, a dict); relative to the page."""
     params = {"month": f"{month[0]:04d}-{month[1]:02d}"}
     if day:
         params["day"] = day.isoformat()
@@ -91,6 +91,7 @@ def query(month, day=None, mine=False, view="month"):
         params["mine"] = "1"
     if view == "list":
         params["view"] = "list"
+    params.update(extra or {})
     return f"?{urlencode(params)}"
 
 
@@ -116,7 +117,7 @@ def weeks(month, language=None):
     return calendar.Calendar(first_weekday(language)).monthdatescalendar(*month)
 
 
-def grid(month, found, today, selected, mine, language=None):
+def grid(month, found, today, selected, mine, language=None, extra=None):
     """The month as whole weeks of cells; `found` is {date: [volunteer days]} for every date shown.
 
     A cancelled day does not count toward a cell (the day list still shows it as cancelled).
@@ -128,7 +129,11 @@ def grid(month, found, today, selected, mine, language=None):
         for day in week:
             open_days = [event for event in found.get(day, []) if not event.is_cancelled]
             reachable = first <= (day.year, day.month) <= last
-            link = query((day.year, day.month), day, mine) + "#day-panel" if reachable else None
+            link = (
+                query((day.year, day.month), day, mine, extra=extra) + "#day-panel"
+                if reachable
+                else None
+            )
             cells.append(
                 Cell(
                     day=day,

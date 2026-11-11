@@ -25,6 +25,12 @@ TIMEZONES = [
     ("Europe/Berlin", _("Central Europe")),
     ("UTC", _("UTC")),
 ]
+NEEDS = [
+    ("general", _("No experience needed")),
+    ("physical", _("Physical work")),
+    ("people", _("Working with people")),
+    ("skills", _("A particular skill")),
+]  # what a day asks of volunteers; empty means the team did not say (calendar filter "Need")
 DEFAULT_TIMEZONE = {"IL": "Asia/Jerusalem", "US": "America/New_York"}
 MIN_RADIUS, MAX_RADIUS, DEFAULT_RADIUS = 25, 1000, 150  # metres around the venue pin
 
@@ -36,6 +42,7 @@ class Event(models.Model):
     title = models.CharField(max_length=120)
     description = models.TextField(max_length=2000, blank=True)
     status = models.CharField(max_length=10, choices=STATUSES, default="published")
+    need = models.CharField(max_length=10, choices=NEEDS, blank=True, default="")
     starts_at = models.DateTimeField()  # stored in UTC; shown in `timezone`, the venue's clock
     ends_at = models.DateTimeField()
     timezone = models.CharField(max_length=40, choices=TIMEZONES, default="UTC")
