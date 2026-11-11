@@ -7,7 +7,7 @@ from collections import defaultdict
 from django.core.management.base import BaseCommand, CommandError
 from django.utils import timezone
 
-from apps.orgs.enrich import irs990, run, sources
+from apps.orgs.enrich import irs990, ranking, run, sources
 from apps.orgs.enrich.config import USER_AGENT, settings
 from apps.orgs.models import Enrichment, RegistryEntry, RegistryStatus
 from apps.orgs.registry import size
@@ -46,6 +46,12 @@ class Command(BaseCommand):
         parser.add_argument("--index", help="US: an IRS index_<year>.csv saved on this machine")
         parser.add_argument("--year", default="2025", help="US: the IRS year of that index")
         parser.add_argument(
+            "--pool",
+            type=int,
+            default=1500,
+            help="US: how many candidates are sized by revenue before the biggest --limit are taken (default 1500; about 0.1 s each)",
+        )
+        parser.add_argument(
             "--site",
             action="store_true",
             help="also read each nonprofit's own homepage and copy its two pictures",
@@ -79,10 +85,18 @@ class Command(BaseCommand):
                 )
             index = irs990.load_index(opts["index"])
             have = [(ein, index[ein]) for ein in names if ein in index and ein not in done]
-            # A full Form 990 means over $200,000 in receipts: the size proxy. The newest filing is the activity proxy.
-            have.sort(key=lambda item: (item[1][2] != "990", item[1][3]), reverse=False)
-            order = [ein for ein, _ in have[:limit]]
-            filings = {ein: pair for ein, pair in have[:limit]}
+            # Candidates: full Form 990 filers (over $200,000 in receipts) newest filing first, then 990-EZ; at most --pool of them.
+            have.sort(key=lambda item: (item[1][2] != "990", item[1][3]))
+            have = have[: opts["pool"]]
+            self.stdout.write(f"Sizing {len(have)} candidates by revenue (ProPublica) ...")
+            order = ranking.by_size(
+                [ein for ein, _ in have],
+                lambda ein: sources.propublica(ein, timeout=10),
+                lambda n: self.stdout.write(
+                    f"  {n} of them could not be sized (no revenue known)."
+                ),
+            )[:limit]
+            filings = dict(have)
         self.stdout.write(f"{len(order)} nonprofits chosen in {opts['city']} ({country}).")
         if opts["dry_run"]:
             for number in order:
