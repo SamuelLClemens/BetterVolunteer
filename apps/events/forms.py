@@ -10,7 +10,7 @@ from django.utils.timezone import make_aware
 from django.utils.translation import gettext_lazy as _
 
 from . import causes, recurrence
-from .models import DEFAULT_RADIUS, DEFAULT_TIMEZONE, MAX_RADIUS, MIN_RADIUS, Event
+from .models import DEFAULT_RADIUS, DEFAULT_TIMEZONE, MAX_RADIUS, MIN_RADIUS, NEEDS, Event
 
 PIN = re.compile(r"^\s*(-?\d{1,3}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*$")
 LOCAL = "%Y-%m-%dT%H:%M"  # what a datetime-local input sends and shows
@@ -65,6 +65,12 @@ class DayForm(forms.ModelForm):
         initial=DEFAULT_RADIUS,
         help_text=_("How close volunteers must be to the pin to check in."),
     )
+    need = forms.ChoiceField(
+        label=_("What the day asks of volunteers"),
+        required=False,
+        choices=[("", _("Not said")), *NEEDS],
+        help_text=_("Optional. Lets volunteers filter the calendar by what a day asks of them."),
+    )
     capacity = forms.IntegerField(
         label=_("Places"),
         min_value=1,
@@ -89,6 +95,7 @@ class DayForm(forms.ModelForm):
             "country",
             "pin",
             "radius_m",
+            "need",
             "capacity",
         ]
         labels = {

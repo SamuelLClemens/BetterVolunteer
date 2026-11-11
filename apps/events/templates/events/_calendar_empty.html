@@ -3,6 +3,9 @@
 <div class="empty" role="status">
   {% include "core/_icon.html" with name="calendar" %}
   <h2 id="day-title">{% if selected %}{% if only_mine %}{% blocktranslate trimmed with weekday=selected|date:"l" when=selected|date:"DATE_FORMAT" %}You have no volunteer days on {{ weekday }}, {{ when }}{% endblocktranslate %}{% else %}{% blocktranslate trimmed with weekday=selected|date:"l" when=selected|date:"DATE_FORMAT" %}No volunteer days on {{ weekday }}, {{ when }}{% endblocktranslate %}{% endif %}{% elif only_mine %}{% translate "You have no volunteer days this month" %}{% else %}{% translate "No volunteer days are listed this month" %}{% endif %}</h2>
+  {% if relax %}<p>{% blocktranslate trimmed with filters=relax|join:", " %}No day matches all your filters. Try removing one: {{ filters }}.{% endblocktranslate %}</p>
+  <p><a href="{{ nav.clear }}">{% translate "Clear all filters" %}</a></p>
+  {% endif %}
   <p>{% translate "Look at another date, or find a day you can join." %}</p>
   <a href="{% url 'events:list' %}">{% translate "Find volunteer opportunities near you" %}</a>
   {% if organisation %}<a href="{% url 'events:new' org=organisation.slug %}">{% translate "Post a volunteer day" %}</a>

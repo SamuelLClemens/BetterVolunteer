@@ -274,3 +274,16 @@ a.cal-link:focus-visible {
   margin: 0;
   color: var(--text-muted);
 }
+
+/* The filter form above the calendar: collapsed until a filter is in use. */
+.cal-filters {
+  margin-block: var(--s-3);
+}
+
+.cal-filters .form-actions {
+  margin-block-start: var(--s-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  align-items: center;
+}
