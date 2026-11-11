@@ -80,6 +80,9 @@ NAV = {
 # header's Donate is hidden: donating benefits works for members, donating money does not.
 ACCOUNT_MENU = (
     NavItem(_("Notices"), "notify:list", "bell", "E4"),
+    NavItem(
+        _("Inbox"), "messaging:inbox", "message-circle", "M2"
+    ),  # drawn only while messaging is on (the menu template)
     NavItem(_("Hours"), "hours:mine", "check", "C6"),
     NavItem(_("Reviews"), "ratings:mine", "star", "C8"),
     NavItem(_("Member card"), "levels:card", "user", "C9"),

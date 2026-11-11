@@ -7,152 +7,206 @@ msgstr ""
 
 #: apps/messaging/forms.py
 msgid "Your message"
-msgstr ""
+msgstr "رسالتك"
 
 #: apps/messaging/forms.py
 msgid "What is wrong?"
-msgstr ""
+msgstr "ما المشكلة؟"
 
 #: apps/messaging/services.py
 msgid "Write a message first."
-msgstr ""
+msgstr "اكتب رسالة أولاً."
 
 #: apps/messaging/services.py
 msgid "That message is too long."
-msgstr ""
+msgstr "الرسالة طويلة جداً."
 
 #: apps/messaging/services.py
 msgid "Choose a reason."
-msgstr ""
+msgstr "اختر سبباً."
 
 #: apps/messaging/templates/messaging/_tabs.html
 msgid "Messages"
-msgstr ""
+msgstr "الرسائل"
 
 #: apps/messaging/templates/messaging/_tabs.html
 msgid "Inbox"
-msgstr ""
+msgstr "الوارد"
 
 #: apps/messaging/templates/messaging/_tabs.html
 msgid "Sent"
-msgstr ""
+msgstr "المرسلة"
 
 #: apps/messaging/templates/messaging/_tabs.html
 msgid "Blocked members"
-msgstr ""
+msgstr "الأعضاء المحظورون"
 
 #: apps/messaging/templates/messaging/blocked.html
 msgid "Unblock"
-msgstr ""
+msgstr "إلغاء الحظر"
 
 #: apps/messaging/templates/messaging/blocked.html
 msgid "You have not blocked anyone."
-msgstr ""
+msgstr "لم تحظر أي عضو."
 
 #: apps/messaging/templates/messaging/compose.html
 msgid "Write a message"
-msgstr ""
+msgstr "اكتب رسالة"
 
 #: apps/messaging/templates/messaging/compose.html
 msgid "Be kind and keep it about volunteering. The member can report a message or block you, and you will not be told if they do."
-msgstr ""
+msgstr "كن لطيفاً وركّز الحديث على التطوع. يمكن للعضو الإبلاغ عن رسالة أو حظرك، ولن نُبلغك إن فعل ذلك."
 
 #: apps/messaging/templates/messaging/compose.html
 msgid "Send message"
-msgstr ""
+msgstr "إرسال الرسالة"
 
 #: apps/messaging/templates/messaging/compose.html
 msgid "Save as draft"
-msgstr ""
+msgstr "حفظ كمسودة"
 
 #: apps/messaging/templates/messaging/compose.html
 msgid "Back to messages"
-msgstr ""
+msgstr "العودة إلى الرسائل"
 
 #: apps/messaging/templates/messaging/compose.html
 msgid "Plain text, at most %(count)s characters. Do not add anyone's contact details."
-msgstr ""
+msgstr "نص عادي، بحد أقصى %(count)s حرفاً. لا تُضف بيانات التواصل الخاصة بأي شخص."
 
 #: apps/messaging/templates/messaging/detail.html
 msgid "Message"
-msgstr ""
+msgstr "الرسالة"
 
 #: apps/messaging/templates/messaging/detail.html
 msgid "Message you sent"
-msgstr ""
+msgstr "الرسالة التي أرسلتها"
 
 #: apps/messaging/templates/messaging/detail.html
 msgid "Report this message"
-msgstr ""
+msgstr "الإبلاغ عن هذه الرسالة"
 
 #: apps/messaging/templates/messaging/detail.html
 msgid "Send report"
-msgstr ""
+msgstr "إرسال البلاغ"
 
 #: apps/messaging/templates/messaging/detail.html
 msgid "Blocking is private: this member is not told, and their messages simply stop reaching you."
-msgstr ""
+msgstr "الحظر خاص: لن يُبلَّغ العضو بذلك، وتتوقف رسائله عن الوصول إليك."
 
 #: apps/messaging/templates/messaging/detail.html
 msgid "Block this member"
-msgstr ""
+msgstr "حظر هذا العضو"
 
 #: apps/messaging/templates/messaging/detail.html
 msgid "Message from %(name)s"
-msgstr ""
+msgstr "رسالة من %(name)s"
 
 #: apps/messaging/templates/messaging/list.html
 msgid "To a member"
-msgstr ""
+msgstr "إلى عضو"
 
 #: apps/messaging/templates/messaging/list.html
 msgid "No messages yet."
-msgstr ""
+msgstr "لا توجد رسائل بعد."
 
 #: apps/messaging/templates/messaging/list.html
 msgid "You have not sent a message yet."
-msgstr ""
+msgstr "لم ترسل أي رسالة بعد."
 
 #: apps/messaging/views.py
 msgid "Your draft is saved."
-msgstr ""
+msgstr "تم حفظ مسودتك."
 
 #: apps/messaging/views.py
 msgid "You have sent the most messages we take in one day. Your words are kept as a draft; please try again tomorrow."
-msgstr ""
+msgstr "لقد أرسلت أكبر عدد من الرسائل نقبله في يوم واحد. تم حفظ رسالتك كمسودة؛ يرجى المحاولة مرة أخرى غداً."
 
 #: apps/messaging/views.py
 msgid "Your message was sent."
-msgstr ""
+msgstr "تم إرسال رسالتك."
 
 #: apps/messaging/views.py
 msgid "Thank you. Our team reads the reports we receive."
-msgstr ""
+msgstr "شكراً لك. يقرأ فريقنا البلاغات التي نتلقاها."
 
 #: apps/messaging/views.py
 msgid "Done. You will not receive messages from this member again."
-msgstr ""
+msgstr "تم. لن تتلقى رسائل من هذا العضو مجدداً."
 
 #: apps/messaging/views.py
 msgid "Done. This member can write to you again."
-msgstr ""
+msgstr "تم. يمكن لهذا العضو مراسلتك مجدداً."
 
 #: data/messaging.json
 msgid "Harassment or threats"
-msgstr ""
+msgstr "مضايقة أو تهديد"
 
 #: data/messaging.json
 msgid "Hateful, offensive or violent"
-msgstr ""
+msgstr "كراهية أو إساءة أو عنف"
 
 #: data/messaging.json
 msgid "Sexual or graphic content"
-msgstr ""
+msgstr "محتوى جنسي أو صادم"
 
 #: data/messaging.json
 msgid "Spam or advertising"
-msgstr ""
+msgstr "رسائل مزعجة أو إعلانات"
 
 #: data/messaging.json
 msgid "Something else"
-msgstr ""
+msgstr "سبب آخر"
+
+#: apps/messaging/queue.py
+msgid "People are writing to %(name)s on Better Volunteer"
+msgstr "أشخاص يراسلون %(name)s على Better Volunteer"
+
+#: apps/messaging/queue.py
+msgid "To read the messages, claim your page. We check the official register and review every claim before the page is handed over."
+msgstr "لقراءة الرسائل، يُرجى المطالبة بصفحتكم. نتحقق من السجل الرسمي ونراجع كل طلب قبل تسليم الصفحة."
+
+#: apps/messaging/queue.py
+msgid "This is the only email we send about these messages. You do not need to reply."
+msgstr "هذه هي الرسالة الإلكترونية الوحيدة التي نرسلها بشأن هذه الرسائل. لا حاجة إلى الرد."
+
+#: apps/messaging/queue.py
+msgid "%(count)s volunteer has written to %(name)s on Better Volunteer, a free site where volunteers log and verify their hours."
+msgid_plural "%(count)s volunteers have written to %(name)s on Better Volunteer, a free site where volunteers log and verify their hours."
+msgstr[0] "لم يكتب أي متطوع إلى %(name)s على Better Volunteer، وهو موقع مجاني يسجّل فيه المتطوعون ساعات عملهم ويتحقّقون منها (العدد: %(count)s)."
+msgstr[1] "%(count)s متطوع كتب إلى %(name)s على Better Volunteer، وهو موقع مجاني يسجّل فيه المتطوعون ساعات عملهم ويتحقّقون منها."
+msgstr[2] "%(count)s متطوعان كتبا إلى %(name)s على Better Volunteer، وهو موقع مجاني يسجّل فيه المتطوعون ساعات عملهم ويتحقّقون منها."
+msgstr[3] "%(count)s متطوعين كتبوا إلى %(name)s على Better Volunteer، وهو موقع مجاني يسجّل فيه المتطوعون ساعات عملهم ويتحقّقون منها."
+msgstr[4] "%(count)s متطوعاً كتبوا إلى %(name)s على Better Volunteer، وهو موقع مجاني يسجّل فيه المتطوعون ساعات عملهم ويتحقّقون منها."
+msgstr[5] "%(count)s متطوعاً كتبوا إلى %(name)s على Better Volunteer، وهو موقع مجاني يسجّل فيه المتطوعون ساعات عملهم ويتحقّقون منها."
+
+#: apps/messaging/templates/messaging/_link.html
+msgid "Message this nonprofit"
+msgstr "راسل هذه المنظمة غير الربحية"
+
+#: apps/messaging/templates/messaging/_link.html
+msgid "Send a message"
+msgstr "أرسل رسالة"
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Be kind and keep it about volunteering. If this nonprofit has not joined Better Volunteer yet, your message waits until it does, and we invite its public contact to read it. Its team can report a message or block you, and you will not be told if they do."
+msgstr "كن لطيفاً وركّز الحديث على التطوع. إذا لم تنضم هذه المنظمة إلى Better Volunteer بعد، فستنتظر رسالتك حتى تنضم، وسندعو جهة اتصالها العامة لقراءتها. يمكن لفريق المنظمة الإبلاغ عن رسالة أو حظرك، ولن نُبلغك إن فعل ذلك."
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Write to %(name)s"
+msgstr "اكتب إلى %(name)s"
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Written to %(name)s"
+msgstr "مكتوبة إلى %(name)s"
+
+#: apps/messaging/templates/messaging/list.html
+msgid "to %(name)s"
+msgstr "إلى %(name)s"
+
+#: apps/messaging/views.py
+msgid "Your message is waiting. This nonprofit has not joined yet; when it does, its team will be able to read it."
+msgstr "رسالتك في الانتظار. لم تنضم المنظمة بعد؛ وعندما تنضم، سيتمكن فريقها من قراءتها."
+
+#: apps/messaging/views.py
+msgid "Your message was sent to the team of this nonprofit."
+msgstr "تم إرسال رسالتك إلى فريق هذه المنظمة."

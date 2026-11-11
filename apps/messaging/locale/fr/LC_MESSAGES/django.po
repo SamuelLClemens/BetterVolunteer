@@ -156,3 +156,53 @@ msgstr ""
 #: data/messaging.json
 msgid "Something else"
 msgstr ""
+
+#: apps/messaging/queue.py
+msgid "People are writing to %(name)s on Better Volunteer"
+msgstr ""
+
+#: apps/messaging/queue.py
+msgid "To read the messages, claim your page. We check the official register and review every claim before the page is handed over."
+msgstr ""
+
+#: apps/messaging/queue.py
+msgid "This is the only email we send about these messages. You do not need to reply."
+msgstr ""
+
+#: apps/messaging/queue.py
+msgid "%(count)s volunteer has written to %(name)s on Better Volunteer, a free site where volunteers log and verify their hours."
+msgid_plural "%(count)s volunteers have written to %(name)s on Better Volunteer, a free site where volunteers log and verify their hours."
+msgstr[0] ""
+msgstr[1] ""
+
+#: apps/messaging/templates/messaging/_link.html
+msgid "Message this nonprofit"
+msgstr ""
+
+#: apps/messaging/templates/messaging/_link.html
+msgid "Send a message"
+msgstr ""
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Be kind and keep it about volunteering. If this nonprofit has not joined Better Volunteer yet, your message waits until it does, and we invite its public contact to read it. Its team can report a message or block you, and you will not be told if they do."
+msgstr ""
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Write to %(name)s"
+msgstr ""
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Written to %(name)s"
+msgstr ""
+
+#: apps/messaging/templates/messaging/list.html
+msgid "to %(name)s"
+msgstr ""
+
+#: apps/messaging/views.py
+msgid "Your message is waiting. This nonprofit has not joined yet; when it does, its team will be able to read it."
+msgstr ""
+
+#: apps/messaging/views.py
+msgid "Your message was sent to the team of this nonprofit."
+msgstr ""

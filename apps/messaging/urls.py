@@ -14,4 +14,10 @@ urlpatterns = [
     path("messages/<int:pk>/report/", views.report, name="report"),
     path("messages/<int:pk>/block/", views.block, name="block"),
     path("u/<slug:handle>/message/", views.compose, name="compose"),
+    path("o/<slug:org>/message/", views.compose_org, name="compose_org"),
+    path(
+        "nonprofits/<str:country>/<str:number>/message/",
+        views.compose_nonprofit,
+        name="compose_nonprofit",
+    ),
 ]

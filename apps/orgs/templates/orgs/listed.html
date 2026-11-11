@@ -1,6 +1,6 @@
 {# A register entry nobody has claimed: name, city, the register's words, and one action, "I work here", which opens the claim. The page is noindex. #}
 {% extends "core/base.html" %}
-{% load i18n static %}
+{% load i18n static messaging_tags %}
 {% block title %}{{ match.name }} · {{ block.super }}{% endblock %}
 {% block description %}{% if rich.mission %}{{ rich.mission|truncatechars:155 }}{% else %}{% translate "This nonprofit is listed from the official register and has not joined Better Volunteer yet." %}{% endif %}{% endblock %}
 {% block meta %}{% if noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}{% endblock %}
@@ -11,7 +11,7 @@
   <h1 id="page-title">{{ match.name }}</h1>
   {% if match.name_alt %}<p class="lead">{{ match.name_alt }}</p>{% endif %}
   <p><span class="chip">{% if waiting %}{% translate "A claim is waiting for review" %}{% else %}{% translate "Unclaimed" %}{% endif %}</span></p>
-  <div class="actions">{% if not waiting and not public %}<a class="btn btn-primary" href="{{ claim_url }}">{% translate "I work here" %}</a>{% endif %}<a class="btn btn-outline" href="{{ hours_url }}">{% translate "I volunteered here" %}</a></div>
+  <div class="actions">{% if not waiting and not public %}<a class="btn btn-primary" href="{{ claim_url }}">{% translate "I work here" %}</a>{% endif %}<a class="btn btn-outline" href="{{ hours_url }}">{% translate "I volunteered here" %}</a>{% if not public %}{% message_listed adapter.country match.identifier %}{% endif %}</div>
 </section>
 
 {% include "orgs/_rich.html" with name=match.name %}

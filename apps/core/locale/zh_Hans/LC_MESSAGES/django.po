@@ -169,10 +169,6 @@ msgstr "隐私"
 msgid "Notices"
 msgstr "通知"
 
-#: apps/core/templates/core/_account_menu.html
-msgid "notices not read: %(count)s"
-msgstr "未读通知：%(count)s"
-
 #: apps/core/nav.py
 msgid "Donate benefits"
 msgstr "捐赠福利"
@@ -252,3 +248,15 @@ msgstr "无障碍"
 #: apps/core/templates/core/_footer.html
 msgid "Contact"
 msgstr "联系我们"
+
+#: apps/core/nav.py
+msgid "Inbox"
+msgstr "收件箱"
+
+#: apps/core/templates/core/_account_menu.html
+msgid "not read: %(count)s"
+msgstr "未读：%(count)s"
+
+#: apps/core/templates/core/_account_menu.html
+msgid "notices not read: %(count)s"
+msgstr "未读通知:%(count)s"
