@@ -8,8 +8,17 @@ class ExternalSource(models.Model):
     """One calendar address an approved organisation gave us. The market is the organisation's country, read when shown."""
 
     org = models.OneToOneField(
-        "orgs.Organization", on_delete=models.CASCADE, related_name="calendar_feed"
-    )
+        "orgs.Organization",
+        on_delete=models.CASCADE,
+        related_name="calendar_feed",
+        null=True,
+        blank=True,
+    )  # empty for a public-data source (`provider`), which names its own market and label
+    provider = models.CharField(
+        max_length=20, blank=True
+    )  # "" = an organisation's calendar; "nps" = National Park Service
+    market = models.CharField(max_length=2, blank=True)  # a provider source's country (IL or US)
+    label = models.CharField(max_length=80, blank=True)  # a provider source's public name
     url = models.URLField(max_length=500)
     enabled = models.BooleanField(default=True)  # staff can switch one source off at once
     added_by = models.ForeignKey(
@@ -23,7 +32,16 @@ class ExternalSource(models.Model):
     failures = models.PositiveSmallIntegerField(default=0)  # in a row
 
     def __str__(self):
-        return f"{self.org.name} calendar"
+        return f"{self.display_name} calendar"
+
+    @property
+    def display_name(self):
+        return self.org.name if self.org_id else self.label
+
+    @property
+    def country(self):
+        """The market this source's days belong to (M1)."""
+        return self.org.country if self.org_id else self.market
 
 
 class ExternalDay(models.Model):
@@ -46,6 +64,9 @@ class ExternalDay(models.Model):
     ends_at = models.DateTimeField(null=True, blank=True)
     timezone = models.CharField(max_length=64)
     all_day = models.BooleanField(default=False)
+    time_note = models.CharField(
+        max_length=40, blank=True
+    )  # a start time given without a zone, shown as text
     local_date = models.DateField()  # the day on its own clock; the calendar places it here
     original_url = models.URLField(
         max_length=500, blank=True

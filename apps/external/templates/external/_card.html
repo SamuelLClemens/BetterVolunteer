@@ -2,10 +2,10 @@
 {% load i18n tz %}
 <li class="card day listed-elsewhere">
   <h3>{% if day.original_url %}<a href="{{ day.original_url }}" target="_blank" rel="noopener nofollow noreferrer">{{ day.title }}</a>{% else %}{{ day.title }}{% endif %}</h3>
-  <p class="day-org"><a href="{{ day.source.org.get_absolute_url }}">{{ day.source.org.name }}</a></p>
-  <p class="day-when">{% if day.all_day %}<time datetime="{{ day.local_date|date:'Y-m-d' }}">{{ day.local_date|date:"l" }}, {{ day.local_date|date:"DATE_FORMAT" }}</time> · {% translate "All day" %}{% else %}{% timezone day.timezone %}<time datetime="{{ day.starts_at|date:'c' }}">{{ day.starts_at|date:"l" }}, {{ day.starts_at|date:"DATE_FORMAT" }}</time> · <bdi>{{ day.starts_at|time:"TIME_FORMAT" }}{% if day.ends_at %}–{{ day.ends_at|time:"TIME_FORMAT" }}{% endif %} {{ day.starts_at|date:"T" }}</bdi>{% endtimezone %}{% endif %}</p>
+  <p class="day-org">{% if day.source.org %}<a href="{{ day.source.org.get_absolute_url }}">{{ day.source.org.name }}</a>{% else %}{{ day.source.label }}{% endif %}</p>
+  <p class="day-when">{% if day.all_day %}<time datetime="{{ day.local_date|date:'Y-m-d' }}">{{ day.local_date|date:"l" }}, {{ day.local_date|date:"DATE_FORMAT" }}</time> · {% if day.time_note %}<bdi>{{ day.time_note }}</bdi>{% else %}{% translate "All day" %}{% endif %}{% else %}{% timezone day.timezone %}<time datetime="{{ day.starts_at|date:'c' }}">{{ day.starts_at|date:"l" }}, {{ day.starts_at|date:"DATE_FORMAT" }}</time> · <bdi>{{ day.starts_at|time:"TIME_FORMAT" }}{% if day.ends_at %}–{{ day.ends_at|time:"TIME_FORMAT" }}{% endif %} {{ day.starts_at|date:"T" }}</bdi>{% endtimezone %}{% endif %}</p>
   {% if day.place %}<p><bdi>{{ day.place }}</bdi></p>{% endif %}
   {% if day.summary %}<p class="help"><bdi>{{ day.summary }}</bdi></p>{% endif %}
-  <p class="day-state">{% blocktranslate trimmed with name=day.source.org.name %}Listed from {{ name }}’s own calendar. Better Volunteer has not checked this day, and hours here are not verified by us.{% endblocktranslate %}</p>
-  <p><a href="{% if day.original_url %}{{ day.original_url }}{% else %}{{ day.source.org.website|default:day.source.org.get_absolute_url }}{% endif %}" target="_blank" rel="noopener nofollow noreferrer">{% translate "See it on their calendar" %}</a></p>
+  <p class="day-state">{% blocktranslate trimmed with name=day.source.display_name %}Listed from {{ name }}’s own calendar. Better Volunteer has not checked this day, and hours here are not verified by us.{% endblocktranslate %}</p>
+  <p><a href="{% if day.original_url %}{{ day.original_url }}{% else %}{% if day.source.org %}{{ day.source.org.website|default:day.source.org.get_absolute_url }}{% else %}https://www.nps.gov/{% endif %}{% endif %}" target="_blank" rel="noopener nofollow noreferrer">{% translate "See it on their calendar" %}</a></p>
 </li>
