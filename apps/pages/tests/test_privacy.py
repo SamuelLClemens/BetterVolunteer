@@ -2,8 +2,16 @@
 
 import pytest
 from django.urls import reverse
+from django.utils import translation
 
 from apps.checkin.policy import policy
+
+
+@pytest.fixture(autouse=True)
+def english():
+    """Each test starts in English, so a language another test activated cannot leak into `reverse`."""
+    with translation.override("en"):
+        yield
 
 
 @pytest.mark.parametrize("lang", ["en", "he", "ar", "ru"])

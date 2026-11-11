@@ -7,1048 +7,1048 @@ msgstr ""
 
 #: apps/orgs/forms.py
 msgid "Name"
-msgstr ""
+msgstr "Название"
 
 #: apps/orgs/forms.py
 msgid "One-line summary"
-msgstr ""
+msgstr "Краткое описание в одну строку"
 
 #: apps/orgs/forms.py
 msgid "About"
-msgstr ""
+msgstr "О проекте"
 
 #: apps/orgs/forms.py
 msgid "Country"
-msgstr ""
+msgstr "Страна"
 
 #: apps/orgs/forms.py
 msgid "City"
-msgstr ""
+msgstr "Город"
 
 #: apps/orgs/forms.py
 msgid "Website"
-msgstr ""
+msgstr "Веб-сайт"
 
 #: apps/orgs/forms.py
 msgid "Shown under the name, for example what you do or who you help."
-msgstr ""
+msgstr "Отображается под названием, например, чем занимается организация и кому она помогает."
 
 #: apps/orgs/forms.py
 msgid "Optional. Starts with https://"
-msgstr ""
+msgstr "Необязательно. Начинается с https://"
 
 #: apps/orgs/forms.py
 msgid "Registering as"
-msgstr ""
+msgstr "Регистрация в качестве"
 
 #: apps/orgs/forms.py
 msgid "Email address"
-msgstr ""
+msgstr "Адрес электронной почты"
 
 #: apps/orgs/forms.py
 msgid "Role"
-msgstr ""
+msgstr "Роль"
 
 #: apps/orgs/models.py
 msgid "Nonprofit"
-msgstr ""
+msgstr "Некоммерческая организация"
 
 #: apps/orgs/models.py
 msgid "Business"
-msgstr ""
+msgstr "Компания"
 
 #: apps/orgs/models.py
 msgid "Waiting for approval"
-msgstr ""
+msgstr "Ожидает одобрения"
 
 #: apps/orgs/models.py
 msgid "Approved"
-msgstr ""
+msgstr "Одобрено"
 
 #: apps/orgs/models.py
 msgid "Not approved"
-msgstr ""
+msgstr "Не одобрено"
 
 #: apps/orgs/models.py
 msgid "Closed"
-msgstr ""
+msgstr "Закрыто"
 
 #: apps/orgs/models.py
 msgid "Owner"
-msgstr ""
+msgstr "Владелец"
 
 #: apps/orgs/models.py
 msgid "Admin"
-msgstr ""
+msgstr "Администратор"
 
 #: apps/orgs/models.py
 msgid "Coordinator"
-msgstr ""
+msgstr "Координатор"
 
 #: apps/orgs/models.py
 msgid "Staff"
-msgstr ""
+msgstr "Сотрудник"
 
 #: apps/orgs/models.py
 msgid "Israel"
-msgstr ""
+msgstr "Израиль"
 
 #: apps/orgs/models.py
 msgid "United States"
-msgstr ""
+msgstr "Соединённые Штаты"
 
 #: apps/orgs/models.py
 msgid "Another country"
-msgstr ""
+msgstr "Другая страна"
 
 #: apps/orgs/services.py
 msgid "You already run %(count)d organizations. Contact us if you need more."
-msgstr ""
+msgstr "Вы уже управляете организациями (%(count)d). Свяжитесь с нами, если вам нужно больше."
 
 #: apps/orgs/services.py
 msgid "We could not register the organization. Please try again."
-msgstr ""
+msgstr "Не удалось зарегистрировать организацию. Попробуйте ещё раз."
 
 #: apps/orgs/services.py
 msgid "An organization needs at least one owner. Make someone else an owner first."
-msgstr ""
+msgstr "Организации нужен хотя бы один владелец. Сначала назначьте владельцем другого участника."
 
 #: apps/orgs/services.py
 msgid "You cannot invite someone with that role."
-msgstr ""
+msgstr "Вы не можете пригласить человека с этой ролью."
 
 #: apps/orgs/services.py
 msgid "That person is already on the team."
-msgstr ""
+msgstr "Этот человек уже в команде."
 
 #: apps/orgs/services.py
 msgid "You cannot change this person's role."
-msgstr ""
+msgstr "Вы не можете изменить роль этого человека."
 
 #: apps/orgs/services.py
 msgid "You cannot give someone that role."
-msgstr ""
+msgstr "Вы не можете назначить этому человеку такую роль."
 
 #: apps/orgs/services.py
 msgid "You cannot remove this person."
-msgstr ""
+msgstr "Вы не можете удалить этого человека."
 
 #: apps/orgs/services.py
 msgid "You cannot cancel this invitation."
-msgstr ""
+msgstr "Вы не можете отменить это приглашение."
 
 #: apps/orgs/team.py
 msgid "You left the team."
-msgstr ""
+msgstr "Вы вышли из команды."
 
 #: apps/orgs/team.py
 msgid "Invitation saved. They see it when they log in with that address."
-msgstr ""
+msgstr "Приглашение сохранено. Человек увидит его, когда войдёт в систему с этим адресом."
 
 #: apps/orgs/team.py
 msgid "The role was changed."
-msgstr ""
+msgstr "Роль изменена."
 
 #: apps/orgs/team.py
 msgid "The person was removed from the team."
-msgstr ""
+msgstr "Человек удалён из команды."
 
 #: apps/orgs/team.py
 msgid "The invitation was cancelled."
-msgstr ""
+msgstr "Приглашение отменено."
 
 #: apps/orgs/team.py
 msgid "You joined the team."
-msgstr ""
+msgstr "Вы присоединились к команде."
 
 #: apps/orgs/team.py
 msgid "The invitation was declined."
-msgstr ""
+msgstr "Приглашение отклонено."
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Dashboard"
-msgstr ""
+msgstr "Панель управления"
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Approved. Your page is public."
-msgstr ""
+msgstr "Одобрено. Ваша страница общедоступна."
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Waiting for approval. We review every new organization; only your team can see your page until then."
-msgstr ""
+msgstr "Ожидает одобрения. Мы проверяем каждую новую организацию; до тех пор страницу видит только ваша команда."
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Not approved yet. Update your page and contact us to ask for another look."
-msgstr ""
+msgstr "Пока не одобрено. Обновите страницу и свяжитесь с нами, чтобы попросить повторно её рассмотреть."
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "This organization is closed."
-msgstr ""
+msgstr "Эта организация закрыта."
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Review your page"
-msgstr ""
+msgstr "Проверить страницу"
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "View your public page"
-msgstr ""
+msgstr "Открыть общедоступную страницу"
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Team"
-msgstr ""
+msgstr "Команда"
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "See the team"
-msgstr ""
+msgstr "Посмотреть команду"
 
 #: apps/orgs/templates/orgs/edit.html
 msgid "Your page"
-msgstr ""
+msgstr "Ваша страница"
 
 #: apps/orgs/templates/orgs/edit.html
 msgid "This is what people see on your public page. Changes show straight away once the page is approved."
-msgstr ""
+msgstr "Это то, что люди видят на вашей общедоступной странице. После одобрения страницы изменения отображаются сразу."
 
 #: apps/orgs/templates/orgs/edit.html
 msgid "Save"
-msgstr ""
+msgstr "Сохранить"
 
 #: apps/orgs/templates/orgs/edit.html
 msgid "Only owners and admins can change this page."
-msgstr ""
+msgstr "Изменить эту страницу могут только владельцы и администраторы."
 
 #: apps/orgs/templates/orgs/new.html
 msgid "Register your organization"
-msgstr ""
+msgstr "Зарегистрируйте организацию"
 
 #: apps/orgs/templates/orgs/new.html
 msgid "Tell us who you are. We review every new organization before its page is public. You become its owner and can invite your team afterwards."
-msgstr ""
+msgstr "Расскажите нам, кто вы. Мы проверяем каждую новую организацию, прежде чем её страница станет общедоступной. Вы станете её владельцем и сможете позже пригласить свою команду."
 
 #: apps/orgs/templates/orgs/new.html
 msgid "Register"
-msgstr ""
+msgstr "Зарегистрировать"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Open the dashboard"
-msgstr ""
+msgstr "Открыть панель управления"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Only your team can see this page until it is approved."
-msgstr ""
+msgstr "До одобрения эту страницу видит только ваша команда."
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Details"
-msgstr ""
+msgstr "Подробности"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Location"
-msgstr ""
+msgstr "Местоположение"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "No volunteer days are listed yet"
-msgstr ""
+msgstr "Дни волонтёрства пока не добавлены"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "When this nonprofit posts a volunteer day, it appears here."
-msgstr ""
+msgstr "Когда эта некоммерческая организация опубликует день волонтёрства, он появится здесь."
 
 #: apps/orgs/templates/orgs/page.html
 msgid "No rewards are on offer yet"
-msgstr ""
+msgstr "Вознаграждения пока не предлагаются"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "When this business thanks volunteers with a reward, it appears here."
-msgstr ""
+msgstr "Когда эта компания отблагодарит волонтёров вознаграждением, оно появится здесь."
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Find volunteer opportunities near you"
-msgstr ""
+msgstr "Найдите возможности для волонтёрства рядом с вами"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "The people who run this organization. Invite someone by email, change their role or remove them."
-msgstr ""
+msgstr "Люди, которые управляют этой организацией. Пригласите кого-либо по электронной почте, измените их роль или удалите."
 
 #: apps/orgs/templates/orgs/team.html
 msgid "The people who run this organization. Owners and admins manage the team."
-msgstr ""
+msgstr "Люди, которые управляют этой организацией. Команду ведут владельцы и администраторы."
 
 #: apps/orgs/templates/orgs/team.html
 msgid "People"
-msgstr ""
+msgstr "Участники"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "You"
-msgstr ""
+msgstr "Вы"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Change role"
-msgstr ""
+msgstr "Изменить роль"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Leave the team"
-msgstr ""
+msgstr "Покинуть команду"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Remove"
-msgstr ""
+msgstr "Удалить"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Invite someone"
-msgstr ""
+msgstr "Пригласить участника"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "They see the invitation after they log in with this email address."
-msgstr ""
+msgstr "Они увидят приглашение после входа с этим адресом электронной почты."
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Send invitation"
-msgstr ""
+msgstr "Отправить приглашение"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Invitations waiting"
-msgstr ""
+msgstr "Ожидающие приглашения"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Cancel invitation"
-msgstr ""
+msgstr "Отменить приглашение"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Role of %(name)s"
-msgstr ""
+msgstr "Роль: %(name)s"
 
 #: apps/orgs/views.py
 msgid "Your organization is registered. Only your team can see its page until we approve it."
-msgstr ""
+msgstr "Ваша организация зарегистрирована. До нашего одобрения её страницу видит только ваша команда."
 
 #: apps/orgs/views.py
 msgid "Your page was saved."
-msgstr ""
+msgstr "Страница сохранена."
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Coming up"
-msgstr ""
+msgstr "Скоро"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Upcoming volunteer days"
-msgstr ""
+msgstr "Предстоящие дни волонтёрства"
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Verify hours"
-msgstr ""
+msgstr "Подтвердить часы"
 
 #: apps/orgs/forms.py
 msgid "Registry number (optional)"
-msgstr ""
+msgstr "Регистрационный номер (необязательно)"
 
 #: apps/orgs/forms.py
 msgid "Nonprofits in the United States and Israel can give their EIN or amuta number to speed up the review. Leave it empty in another country."
-msgstr ""
+msgstr "Некоммерческие организации в Соединённых Штатах и Израиле могут указать свой EIN или номер амуты, чтобы ускорить проверку. В других странах оставьте поле пустым."
 
 #: apps/orgs/models.py
 msgid "Active"
-msgstr ""
+msgstr "Активен"
 
 #: apps/orgs/models.py
 msgid "Not active"
-msgstr ""
+msgstr "Не активен"
 
 #: apps/orgs/models.py
 msgid "Public charity"
-msgstr ""
+msgstr "Общественная благотворительная организация"
 
 #: apps/orgs/models.py
 msgid "Registered association (amuta)"
-msgstr ""
+msgstr "Зарегистрированная ассоциация (амута)"
 
 #: apps/orgs/models.py
 msgid "Matched"
-msgstr ""
+msgstr "Совпадает"
 
 #: apps/orgs/models.py
 msgid "Matched, but not active"
-msgstr ""
+msgstr "Совпадает, но не действует"
 
 #: apps/orgs/models.py
 msgid "Not found"
-msgstr ""
+msgstr "Не найдено"
 
 #: apps/orgs/registry/il.py
 msgid "amuta number"
-msgstr ""
+msgstr "номер амуты"
 
 #: apps/orgs/registry/il.py
 msgid "Amuta registration number"
-msgstr ""
+msgstr "Регистрационный номер амуты"
 
 #: apps/orgs/registry/il.py
 msgid "Nine digits, with or without dashes, for example 58-012345-6. It is on your certificate from the Registrar of Amutot."
-msgstr ""
+msgstr "Девять цифр, с дефисами или без них, например 58-012345-6. Номер указан в вашем свидетельстве от Регистратора амут."
 
 #: apps/orgs/registry/il.py
 msgid "That does not look like an amuta number. Use nine digits, for example 58-012345-6."
-msgstr ""
+msgstr "Это не похоже на номер амуты. Используйте девять цифр, например 58-012345-6."
 
 #: apps/orgs/registry/il.py
 msgid "Registrar of Amutot, Ministry of Justice (data.gov.il)"
-msgstr ""
+msgstr "Регистратор амут, Министерство юстиции (data.gov.il)"
 
 #: apps/orgs/registry/services.py
 msgid "name differs"
-msgstr ""
+msgstr "название отличается"
 
 #: apps/orgs/registry/services.py
 msgid "another organization gave this number"
-msgstr ""
+msgstr "этот номер указала другая организация"
 
 #: apps/orgs/registry/services.py
 msgid "Registered nonprofit (%(country)s %(name)s ending %(last)s)"
-msgstr ""
+msgstr "Зарегистрированная некоммерческая организация (%(country)s, %(name)s, заканчивается на %(last)s)"
 
 #: apps/orgs/registry/us.py
 msgid "EIN"
-msgstr ""
+msgstr "EIN"
 
 #: apps/orgs/registry/us.py
 msgid "EIN (Employer Identification Number)"
-msgstr ""
+msgstr "EIN (идентификационный номер работодателя)"
 
 #: apps/orgs/registry/us.py
 msgid "Nine digits, with or without the dash, for example 12-3456789. It is on your IRS determination letter."
-msgstr ""
+msgstr "Девять цифр, с дефисом или без него, например 12-3456789. Номер указан в вашем письме IRS о присвоении статуса."
 
 #: apps/orgs/registry/us.py
 msgid "That does not look like an EIN. Use nine digits, for example 12-3456789."
-msgstr ""
+msgstr "Это не похоже на EIN. Используйте девять цифр, например 12-3456789."
 
 #: apps/orgs/registry/us.py
 msgid "IRS Publication 78"
-msgstr ""
+msgstr "Публикация IRS 78"
 
 #: apps/orgs/templates/orgs/_registry_check.html
 msgid "We could not find that number"
-msgstr ""
+msgstr "Мы не нашли этот номер"
 
 #: apps/orgs/templates/orgs/_registry_check.html
 msgid "We found this in the official register"
-msgstr ""
+msgstr "Мы нашли это в официальном реестре"
 
 #: apps/orgs/templates/orgs/_registry_check.html
 msgid "The register lists it as not active"
-msgstr ""
+msgstr "В реестре указано, что организация не действует"
 
 #: apps/orgs/templates/orgs/_registry_check.html
 msgid "Source"
-msgstr ""
+msgstr "Источник"
 
 #: apps/orgs/templates/orgs/_registry_check.html
 msgid "A register may list a body as struck off, dissolved or winding up. You can still register; our team will look at it."
-msgstr ""
+msgstr "В реестре организация может значиться как исключённая, распущенная или находящаяся в процессе ликвидации. Вы всё равно можете зарегистрироваться; наша команда рассмотрит её."
 
 #: apps/orgs/templates/orgs/_registry_check.html
 msgid "Use this name and city on our page"
-msgstr ""
+msgstr "Использовать это название и этот город на странице"
 
 #: apps/orgs/templates/orgs/_registry_check.html
 msgid "Another organization has already registered with this number. You can still register: our team reviews both."
-msgstr ""
+msgstr "Другая организация уже зарегистрировала этот номер. Вы всё равно можете зарегистрироваться: наша команда проверит обе заявки."
 
 #: apps/orgs/templates/orgs/_registry_check.html
 msgid "A number alone does not show who you are. Our team still reviews every organization before its page is public."
-msgstr ""
+msgstr "Один только номер не показывает, кто вы. Наша команда всё равно проверяет каждую организацию, прежде чем её страница станет общедоступной."
 
 #: apps/orgs/templates/orgs/_registry_check.html
 msgid "We did not find %(name)s %(number)s in the list from %(source)s. Please look for a typing mistake. If the number is right (a new organization may not be listed yet), you can still register: our team reviews it by hand."
-msgstr ""
+msgstr "Мы не нашли %(name)s %(number)s в списке из источника %(source)s. Проверьте, нет ли опечатки. Если номер верный (новая организация может ещё не быть в списке), вы всё равно можете зарегистрироваться: наша команда проверит её вручную."
 
 #: apps/orgs/templates/orgs/new.html
 msgid "Is this your organization?"
-msgstr ""
+msgstr "Это ваша организация?"
 
 #: apps/orgs/templates/orgs/new.html
 msgid "Yes, this is our organization"
-msgstr ""
+msgstr "Да, это наша организация"
 
 #: apps/orgs/templates/orgs/new.html
 msgid "Register anyway"
-msgstr ""
+msgstr "Всё равно зарегистрировать"
 
 #: apps/orgs/templates/orgs/new.html
 msgid "No, change the number"
-msgstr ""
+msgstr "Нет, изменить номер"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Registry"
-msgstr ""
+msgstr "Реестр"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Source: %(source)s"
-msgstr ""
+msgstr "Источник: %(source)s"
 
 #: apps/orgs/_probe1.txt
 msgid "Today"
-msgstr ""
+msgstr "Сегодня"
 
 #: apps/orgs/_probe2.txt
 msgid "Open the live check-in board"
-msgstr ""
+msgstr "Открыть доску регистрации в реальном времени"
 
 #: apps/orgs/_probe2.txt
 msgid "No volunteer day today."
-msgstr ""
+msgstr "Сегодня нет дня волонтёрства."
 
 #: apps/orgs/templates/orgs/_dash_biz_centre.html
 msgid "About your business"
-msgstr ""
+msgstr "О вашей компании"
 
 #: apps/orgs/templates/orgs/_dash_biz_centre.html
 msgid "Company name"
-msgstr ""
+msgstr "Название компании"
 
 #: apps/orgs/templates/orgs/_dash_biz_centre.html
 msgid "Sponsorship plan"
-msgstr ""
+msgstr "План спонсорства"
 
 #: apps/orgs/templates/orgs/_dash_biz_centre.html
 msgid "No plan yet"
-msgstr ""
+msgstr "План пока не выбран"
 
 #: apps/orgs/templates/orgs/_dash_biz_left.html
 msgid "Sponsorship"
-msgstr ""
+msgstr "Спонсорство"
 
 #: apps/orgs/templates/orgs/_dash_biz_left.html
 msgid "Sponsorship options"
-msgstr ""
+msgstr "Варианты спонсорства"
 
 #: apps/orgs/templates/orgs/_dash_biz_left.html
 msgid "Business profile"
-msgstr ""
+msgstr "Профиль компании"
 
 #: apps/orgs/templates/orgs/_dash_biz_right.html
 msgid "Calendar"
-msgstr ""
+msgstr "Календарь"
 
 #: apps/orgs/templates/orgs/_dash_biz_right.html
 msgid "Invite staff to join us"
-msgstr ""
+msgstr "Пригласите сотрудников присоединиться"
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "See all volunteer days"
-msgstr ""
+msgstr "Посмотреть все дни волонтёрства"
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "No volunteer day is planned yet."
-msgstr ""
+msgstr "День волонтёрства пока не запланирован."
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "Post your first volunteer day"
-msgstr ""
+msgstr "Опубликовать первый день волонтёрства"
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "Recently verified hours"
-msgstr ""
+msgstr "Недавно подтверждённые часы"
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "Verified hours appear here once you confirm the first entry from a volunteer."
-msgstr ""
+msgstr "Подтверждённые часы появятся здесь после того, как вы подтвердите первую запись волонтёра."
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "Your team"
-msgstr ""
+msgstr "Ваша команда"
 
 #: apps/orgs/templates/orgs/_dash_np_left.html
 msgid "Your hours"
-msgstr ""
+msgstr "Ваши часы"
 
 #: apps/orgs/templates/orgs/_dash_np_left.html
 msgid "Total Better Volunteer hours registered"
-msgstr ""
+msgstr "Всего зарегистрировано часов в Better Volunteer"
 
 #: apps/orgs/templates/orgs/_dash_np_left.html
 msgid "Pending logged hours"
-msgstr ""
+msgstr "Часы, ожидающие подтверждения"
 
 #: apps/orgs/templates/orgs/_dash_np_left.html
 msgid "You have overdue entries"
-msgstr ""
+msgstr "У вас есть просроченные записи"
 
 #: apps/orgs/templates/orgs/_dash_np_left.html
 msgid "View overdue"
-msgstr ""
+msgstr "Показать просроченные"
 
 #: apps/orgs/templates/orgs/_dash_np_right.html
 msgid "Add a volunteer day"
-msgstr ""
+msgstr "Добавить день волонтёрства"
 
 #: apps/orgs/templates/orgs/_dash_np_right.html
 msgid "Only owners, admins and coordinators can post or change volunteer days."
-msgstr ""
+msgstr "Публиковать и изменять дни волонтёрства могут только владельцы, администраторы и координаторы."
 
 #: apps/orgs/templates/orgs/_dash_np_right.html
 msgid "You can post volunteer days once your organization is approved."
-msgstr ""
+msgstr "Дни волонтёрства можно публиковать после одобрения вашей организации."
 
 #: apps/orgs/templates/orgs/_dash_np_right.html
 msgid "Categories"
-msgstr ""
+msgstr "Категории"
 
 #: apps/orgs/templates/orgs/_dash_profile.html
 msgid "Edit your page"
-msgstr ""
+msgstr "Редактировать страницу"
 
 #: apps/orgs/templates/orgs/_dash_day.html
 msgid "Signed up: %(count)s of %(capacity)s"
-msgstr ""
+msgstr "Записались: %(count)s из %(capacity)s"
 
 #: apps/orgs/templates/orgs/_dash_day.html
 msgid "Signed up: %(count)s"
-msgstr ""
+msgstr "Записались: %(count)s"
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "People on the team: %(count)s"
-msgstr ""
+msgstr "Участников в команде: %(count)s"
 
 #: apps/orgs/templates/orgs/_dash_np_left.html
 msgid "Overdue: %(count)s"
-msgstr ""
+msgstr "Просрочено: %(count)s"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Find your nonprofit"
-msgstr ""
+msgstr "Найдите свою некоммерческую организацию"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Every nonprofit in the official registers is listed. Find yours and claim its page."
-msgstr ""
+msgstr "Все некоммерческие организации из официальных реестров включены в список. Найдите свою и заявите права на её страницу."
 
 #: apps/orgs/templates/orgs/find.html
 msgid "For nonprofits"
-msgstr ""
+msgstr "Для некоммерческих организаций"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Every nonprofit in the official registers is already listed. Find yours, then claim its page."
-msgstr ""
+msgstr "Все некоммерческие организации из официальных реестров уже включены в список. Найдите свою, а затем заявите права на её страницу."
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Search"
-msgstr ""
+msgstr "Поиск"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Type at least three letters of the name, or the whole number."
-msgstr ""
+msgstr "Введите не менее трёх букв названия или весь номер."
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Type at least three letters, or the whole register number."
-msgstr ""
+msgstr "Введите не менее трёх букв или весь регистрационный номер."
 
 #: apps/orgs/templates/orgs/find.html
 msgid "That search took too long. Try more of the name, or the register number."
-msgstr ""
+msgstr "Поиск занял слишком много времени. Введите больше букв названия или регистрационный номер."
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Showing the first 20. Add more of the name to narrow the list."
-msgstr ""
+msgstr "Показаны первые 20. Добавьте больше символов названия, чтобы сузить список."
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Nothing found"
-msgstr ""
+msgstr "Ничего не найдено"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Check the spelling, or try a shorter part of the name or the register number. A nonprofit that is not in the register can still register by hand."
-msgstr ""
+msgstr "Проверьте написание или введите более короткую часть названия или регистрационного номера. Некоммерческая организация, которой нет в реестре, всё равно может зарегистрироваться вручную."
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Register your nonprofit"
-msgstr ""
+msgstr "Зарегистрируйте некоммерческую организацию"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "The registers are not available yet"
-msgstr ""
+msgstr "Реестры пока недоступны"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "You can still register your nonprofit by hand. We review every new organization before its page is public."
-msgstr ""
+msgstr "Вы всё равно можете зарегистрировать некоммерческую организацию вручную. Мы проверяем каждую новую организацию, прежде чем её страница станет общедоступной."
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "This nonprofit is listed from the official register and has not joined Better Volunteer yet."
-msgstr ""
+msgstr "Эта некоммерческая организация включена в список из официального реестра и ещё не присоединилась к Better Volunteer."
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "A claim is waiting for review"
-msgstr ""
+msgstr "Заявка ожидает рассмотрения"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "Unclaimed"
-msgstr ""
+msgstr "Права не заявлены"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "I work here"
-msgstr ""
+msgstr "Я работаю здесь"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "About this page"
-msgstr ""
+msgstr "О этой странице"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "This nonprofit is listed from the official register. It has not joined Better Volunteer yet, so it has no volunteer days here and nobody can verify volunteer hours for it."
-msgstr ""
+msgstr "Эта некоммерческая организация включена в список из официального реестра. Она ещё не присоединилась к Better Volunteer, поэтому здесь нет дней волонтёрства, и никто не может подтвердить часы волонтёрства для неё."
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "Someone has already asked to claim this page and we are reviewing it. If you work here too, ask them to invite you to the team."
-msgstr ""
+msgstr "Кто-то уже запросил права на эту страницу, и мы её рассматриваем. Если вы тоже работаете здесь, попросите этого человека пригласить вас в команду."
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "If you work here, choose “I work here”. We check the register and review every claim before the page is handed to you."
-msgstr ""
+msgstr "Если вы работаете здесь, выберите «Я работаю здесь». Мы проверяем реестр и рассматриваем каждую заявку, прежде чем передать вам страницу."
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "Search for another nonprofit"
-msgstr ""
+msgstr "Искать другую некоммерческую организацию"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "%(kind)s (%(name)s ending %(last)s)"
-msgstr ""
+msgstr "%(kind)s (%(name)s, заканчивается на %(last)s)"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "I volunteered here"
-msgstr ""
+msgstr "Работа здесь в качестве волонтёра"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "If you volunteered here, choose “I volunteered here” to note your hours. Only you can see them, and they count toward nothing until this nonprofit joins and a team member verifies them."
-msgstr ""
+msgstr "Если вы работали здесь волонтёрами, выберите «Работа здесь в качестве волонтёра», чтобы отметить свои часы. Видеть их можете только вы, и они не засчитываются, пока эта организация не присоединится к сервису и сотрудник команды не подтвердит их."
 
 #: apps/orgs/documents.py
 msgid "The file is larger than 5 MB. Send a smaller scan or photo."
-msgstr ""
+msgstr "Файл больше 5 МБ. Отправьте файл меньшего размера: скан или фото."
 
 #: apps/orgs/documents.py
 msgid "Use a PDF, JPG or PNG file."
-msgstr ""
+msgstr "Используйте файл PDF, JPG или PNG."
 
 #: apps/orgs/documents.py
 msgid "Choose what the document is."
-msgstr ""
+msgstr "Выберите, что это за документ."
 
 #: apps/orgs/documents.py
 msgid "Documents can only be added while your registration is waiting."
-msgstr ""
+msgstr "Документы можно добавить только пока ваша регистрация ожидает рассмотрения."
 
 #: apps/orgs/documents.py
 msgid "You have added the most we accept (3). Take one back to add another."
-msgstr ""
+msgstr "Вы добавили максимально допустимое количество документов (3). Чтобы добавить другой, удалите один из имеющихся."
 
 #: apps/orgs/forms.py
 msgid "What is this document?"
-msgstr ""
+msgstr "Что это за документ?"
 
 #: apps/orgs/forms.py
 msgid "File"
-msgstr ""
+msgstr "Файл"
 
 #: apps/orgs/forms.py
 msgid "PDF, JPG or PNG, up to 5 MB. Only our review team can open it, and we delete it once we have decided."
-msgstr ""
+msgstr "PDF, JPG или PNG, до 5 МБ. Открыть его может только наша группа проверки, и мы удалим его после принятия решения."
 
 #: apps/orgs/models.py
 msgid "Another document"
-msgstr ""
+msgstr "Другой документ"
 
 #: apps/orgs/proof.py
 msgid "Your document was added. Only our review team can open it."
-msgstr ""
+msgstr "Документ добавлен. Открыть его может только наша группа проверки."
 
 #: apps/orgs/proof.py
 msgid "The document was taken back and deleted."
-msgstr ""
+msgstr "Документ удалён."
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "Show us who you are"
-msgstr ""
+msgstr "Покажите нам, кто вы"
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "A church or public agency is in no nonprofit register. Add a document and we can review your registration."
-msgstr ""
+msgstr "Церкви и государственные учреждения не входят ни в один реестр некоммерческих организаций. Добавьте документ, и мы сможем проверить вашу регистрацию."
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "Add a document"
-msgstr ""
+msgstr "Добавить документ"
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Churches and public agencies such as schools, libraries and parks are in no nonprofit register, so we ask for one document before we hand you the page. Only our review team can open it, and we delete it as soon as we have decided."
-msgstr ""
+msgstr "Церкви и государственные учреждения, такие как школы, библиотеки и парки, не входят ни в один реестр некоммерческих организаций, поэтому мы просим предоставить один документ, прежде чем открыть вам страницу. Открыть его может только наша группа проверки, и мы удалим его сразу после принятия решения."
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "For example a letter from the tax authority, from your denomination or district, or an official letter showing you act for the agency. Do not send identity cards, passports, bank details or anyone’s home address."
-msgstr ""
+msgstr "Например, письмо от налогового органа, от вашей конфессии или епархии либо официальное письмо, подтверждающее полномочия действовать от имени учреждения. Не отправляйте удостоверения личности, паспорта, банковские реквизиты или домашние адреса кого-либо."
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Add the document"
-msgstr ""
+msgstr "Добавить документ"
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Owners and admins add the documents. Ask one of them if something is still missing."
-msgstr ""
+msgstr "Документы добавляют владельцы и администраторы. Если чего-то не хватает, обратитесь к одному из них."
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Documents for the review"
-msgstr ""
+msgstr "Документы для проверки"
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Take it back"
-msgstr ""
+msgstr "Удалить"
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Nothing added yet."
-msgstr ""
+msgstr "Пока ничего не добавлено."
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Add one above and we will look at your registration with it."
-msgstr ""
+msgstr "Добавьте документ выше, и мы рассмотрим вашу регистрацию с его учётом."
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Back to your dashboard"
-msgstr ""
+msgstr "Вернуться на панель управления"
 
 #: apps/orgs/models.py
 msgid "Tax authority letter"
-msgstr ""
+msgstr "Письмо налогового органа"
 
 #: apps/orgs/models.py
 msgid "Denomination or parent body letter"
-msgstr ""
+msgstr "Письмо конфессии или вышестоящей организации"
 
 #: apps/orgs/models.py
 msgid "Official letter for the agency"
-msgstr ""
+msgstr "Официальное письмо для учреждения"
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "We have your document and will review your registration. You can add another or take one back."
-msgstr ""
+msgstr "Мы получили ваш документ и рассмотрим вашу регистрацию. Вы можете добавить ещё один документ или удалить один из имеющихся."
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "See your documents"
-msgstr ""
+msgstr "Просмотреть ваши документы"
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Deleted after the review"
-msgstr ""
+msgstr "Удаляется после проверки"
 
 #: apps/orgs/models.py
 msgid "Group-ruling subordinate"
-msgstr ""
+msgstr "Подразделение в групповом освобождении"
 
 #: apps/orgs/models.py
 msgid "Church"
-msgstr ""
+msgstr "Церковь"
 
 #: apps/orgs/models.py
 msgid "Public-benefit company"
-msgstr ""
+msgstr "Компания общественной пользы"
 
 #: apps/orgs/models.py
 msgid "Public endowment"
-msgstr ""
+msgstr "Публичный целевой фонд"
 
 #: apps/orgs/registry/il.py
 msgid "Registrar of Endowments, Ministry of Justice (data.gov.il), Creative Commons Attribution"
-msgstr ""
+msgstr "Регистратура благотворительных фондов, Министерство юстиции (data.gov.il), Creative Commons Attribution"
 
 #: apps/orgs/registry/il.py
 msgid "company number"
-msgstr ""
+msgstr "номер компании"
 
 #: apps/orgs/registry/il.py
 msgid "endowment file number"
-msgstr ""
+msgstr "номер дела фонда"
 
 #: apps/orgs/registry/us.py
 msgid "IRS Exempt Organizations Business Master File"
-msgstr ""
+msgstr "IRS Exempt Organizations Business Master File"
 
 #: apps/orgs/templates/orgs/_dash_biz_right.html
 msgid "Days your business hosts or sponsors show a dot here."
-msgstr ""
+msgstr "Здесь точкой отмечаются дни, когда ваш бизнес принимает или поддерживает волонтёрские дни."
 
 #: apps/orgs/browse.py
 msgid "No city given"
-msgstr ""
+msgstr "Город не указан"
 
 #: apps/orgs/browse.py
 msgid "Not given"
-msgstr ""
+msgstr "Не указано"
 
 #: apps/orgs/models.py
 msgid "Public school"
-msgstr ""
+msgstr "Государственная школа"
 
 #: apps/orgs/models.py
 msgid "Public library"
-msgstr ""
+msgstr "Государственная библиотека"
 
 #: apps/orgs/models.py
 msgid "Local authority"
-msgstr ""
+msgstr "Местные органы власти"
 
 #: apps/orgs/models.py
 msgid "Educational institution"
-msgstr ""
+msgstr "Образовательное учреждение"
 
 #: apps/orgs/registry/il.py
 msgid "National Digital Agency, local authorities (data.gov.il)"
-msgstr ""
+msgstr "Национальное цифровое агентство, местные органы власти (data.gov.il)"
 
 #: apps/orgs/registry/il.py
 msgid "Ministry of Education, educational institutions (data.gov.il)"
-msgstr ""
+msgstr "Министерство образования, образовательные учреждения (data.gov.il)"
 
 #: apps/orgs/registry/il.py
 msgid "authority code"
-msgstr ""
+msgstr "код органа власти"
 
 #: apps/orgs/registry/il.py
 msgid "institution symbol"
-msgstr ""
+msgstr "символ учреждения"
 
 #: apps/orgs/registry/us.py
 msgid "National Center for Education Statistics, Common Core of Data (US Department of Education)"
-msgstr ""
+msgstr "National Center for Education Statistics, Common Core of Data (Министерство образования США)"
 
 #: apps/orgs/registry/us.py
 msgid "Institute of Museum and Library Services, Public Libraries Survey"
-msgstr ""
+msgstr "Institute of Museum and Library Services, Public Libraries Survey"
 
 #: apps/orgs/registry/us.py
 msgid "NCES school ID"
-msgstr ""
+msgstr "идентификатор школы NCES"
 
 #: apps/orgs/registry/us.py
 msgid "IMLS library key"
-msgstr ""
+msgstr "ключ библиотеки IMLS"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Browse nonprofits"
-msgstr ""
+msgstr "Просмотр некоммерческих организаций"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Every organization in the official registers, by state or city."
-msgstr ""
+msgstr "Все организации из официальных реестров, по штатам или городам."
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Browse the registers"
-msgstr ""
+msgstr "Просмотр реестров"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Browse"
-msgstr ""
+msgstr "Просмотр"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Where you are"
-msgstr ""
+msgstr "Ваше местоположение"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "States"
-msgstr ""
+msgstr "Штаты"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "First letter of the city"
-msgstr ""
+msgstr "Первая буква названия города"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Jump to a letter"
-msgstr ""
+msgstr "Перейти к букве"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Cities"
-msgstr ""
+msgstr "Города"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "That page took too long to load. Try again in a moment."
-msgstr ""
+msgstr "Загрузка страницы заняла слишком много времени. Попробуйте ещё раз немного позже."
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Pages"
-msgstr ""
+msgstr "Страницы"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Previous"
-msgstr ""
+msgstr "Назад"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Next"
-msgstr ""
+msgstr "Далее"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Rather search by name or register number?"
-msgstr ""
+msgstr "Лучше искать по названию или по регистрационному номеру?"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Organizations listed in %(country)s"
-msgstr ""
+msgstr "Организации, включённые в список: %(country)s"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "%(total)s organizations from the official registers. Choose where to start, then a city, then the organization."
-msgstr ""
+msgstr "Организаций из официальных реестров: %(total)s. Выберите сначала регион, затем город и организацию."
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "%(count)s organizations here. Choose a city."
-msgstr ""
+msgstr "Здесь организаций: %(count)s. Выберите город."
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "%(count)s organizations in this city, in name order."
-msgstr ""
+msgstr "Организаций в этом городе: %(count)s, по алфавиту."
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Showing %(first)s to %(last)s of %(count)s."
-msgstr ""
+msgstr "Показано с %(first)s по %(last)s из %(count)s."
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Listed from the official registers: %(sources)s. Better Volunteer has not checked these entries."
-msgstr ""
+msgstr "Сведения взяты из официальных реестров: %(sources)s. Эти записи не проверялись сервисом Better Volunteer."
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "This organization is listed from an official public list. It is not a member of Better Volunteer, so it has no volunteer days here and nobody can verify volunteer hours for it."
-msgstr ""
+msgstr "Эта организация включена в официальный публичный список. Она не является участником Better Volunteer, поэтому здесь у неё нет волонтёрских дней, и никто не может подтвердить для неё часы волонтёрской работы."
 
 #: apps/orgs/templates/orgs/_dash_waiting.html
 msgid "What happens next"
-msgstr ""
+msgstr "Что будет дальше"
 
 #: apps/orgs/templates/orgs/_dash_waiting.html
 msgid "You registered"
-msgstr ""
+msgstr "Вы зарегистрированы"
 
 #: apps/orgs/templates/orgs/_dash_waiting.html
 msgid "We review it"
-msgstr ""
+msgstr "Мы рассматриваем заявку"
 
 #: apps/orgs/templates/orgs/_dash_waiting.html
 msgid "A member of our team reads your registration. If you gave a register number, they check it against the official register."
-msgstr ""
+msgstr "Сотрудник нашей команды изучает вашу регистрацию. Если вы указали регистрационный номер, он сверяет его с официальным реестром."
 
 #: apps/orgs/templates/orgs/_dash_waiting.html
 msgid "Your page goes public"
-msgstr ""
+msgstr "Ваша страница становится публичной"
 
 #: apps/orgs/templates/orgs/_dash_waiting.html
 msgid "When we approve it, the message at the top of this page changes, your page is public and you can post volunteer days, once or every week."
-msgstr ""
+msgstr "После одобрения сообщение в верхней части страницы изменится, страница станет публичной, и вы сможете публиковать волонтёрские дни: разовые или еженедельные."
 
 #: apps/orgs/templates/orgs/_dash_waiting.html
 msgid "Invite your team while you wait"
-msgstr ""
+msgstr "Пригласите команду, пока ждёте"
 
 #: apps/orgs/templates/orgs/_dash_waiting.html
 msgid "On %(day)s. Only your team can see your page until we decide."
-msgstr ""
+msgstr "К %(day)s. До принятия решения страницу видит только ваша команда."
 
 #: apps/orgs/templates/orgs/_dash_waiting.html
 msgid "We aimed to answer by %(day)s and it is taking longer. Your registration is still waiting, and nothing is lost."
-msgstr ""
+msgstr "Мы планировали ответить до %(day)s, но это занимает больше времени. Ваша регистрация по-прежнему ожидает рассмотрения, и ничего не потеряно."
 
 #: apps/orgs/templates/orgs/_dash_waiting.html
 msgid "We aim to answer by %(day)s."
-msgstr ""
+msgstr "Мы стремимся ответить до %(day)s."
 
 #: apps/orgs/templates/orgs/_finder.html
 msgid "Name or %(number)s"
-msgstr ""
+msgstr "Название или %(number)s"

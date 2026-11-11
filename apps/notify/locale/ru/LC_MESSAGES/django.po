@@ -7,215 +7,215 @@ msgstr ""
 
 #: apps/notify/builtin.py
 msgid "Your hours at %(org)s were verified"
-msgstr ""
+msgstr "Ваши часы в %(org)s подтверждены"
 
 #: apps/notify/builtin.py
 msgid "%(length)s on %(day)s now count toward your verified hours."
-msgstr ""
+msgstr "%(length)s за %(day)s теперь учитываются в подтверждённых часах."
 
 #: apps/notify/builtin.py
 msgid "Your hours at %(org)s were declined"
-msgstr ""
+msgstr "Ваши часы в %(org)s не подтверждены"
 
 #: apps/notify/builtin.py
 msgid "%(length)s on %(day)s were not verified. Open them to see why and what you can do."
-msgstr ""
+msgstr "%(length)s за %(day)s не подтверждены. Откройте запись, чтобы узнать причину и возможные действия."
 
 #: apps/notify/builtin.py
 msgid "Your correction at %(org)s was verified"
-msgstr ""
+msgstr "Ваша корректировка в %(org)s подтверждена"
 
 #: apps/notify/builtin.py
 msgid "The corrected hours, %(length)s on %(day)s, now replace the entry they corrected."
-msgstr ""
+msgstr "Исправленные часы, %(length)s за %(day)s, теперь заменяют исправляемую запись."
 
 #: apps/notify/builtin.py
 msgid "Your correction at %(org)s was declined"
-msgstr ""
+msgstr "Ваша корректировка в %(org)s не подтверждена"
 
 #: apps/notify/builtin.py
 msgid "The hours you asked to correct stay as they were. Open the correction to see why."
-msgstr ""
+msgstr "Часы, которые вы просили исправить, остаются без изменений. Откройте корректировку, чтобы узнать причину."
 
 #: apps/notify/builtin.py
 msgid "Your noted hours went to %(org)s"
-msgstr ""
+msgstr "Ваши отмеченные часы переданы в %(org)s"
 
 #: apps/notify/builtin.py
 msgid "%(org)s has joined Better Volunteer, so the hours you noted there went to its team to verify. Notes sent: %(count)s. Time in all: %(length)s."
-msgstr ""
+msgstr "Организация %(org)s подключилась к Better Volunteer, поэтому отмеченные вами там часы переданы её команде для подтверждения. Отправлено записей: %(count)s. Всего времени: %(length)s."
 
 #: apps/notify/builtin.py
 msgid "Hours verified or declined"
-msgstr ""
+msgstr "Часы подтверждены или отклонены"
 
 #: apps/notify/builtin.py
 msgid "When a nonprofit's team decides hours you logged."
-msgstr ""
+msgstr "Когда команда некоммерческой организации принимает решение по записанным вами часам."
 
 #: apps/notify/builtin.py
 msgid "Correction decided"
-msgstr ""
+msgstr "Решение по корректировке принято"
 
 #: apps/notify/builtin.py
 msgid "When a nonprofit's team decides a correction you asked for."
-msgstr ""
+msgstr "Когда команда некоммерческой организации принимает решение по запрошенной вами корректировке."
 
 #: apps/notify/builtin.py
 msgid "Noted hours sent"
-msgstr ""
+msgstr "Отмеченные часы отправлены"
 
 #: apps/notify/builtin.py
 msgid "When a nonprofit joins and the hours you noted there go to its team."
-msgstr ""
+msgstr "Когда некоммерческая организация подключается к сервису и отмеченные вами там часы переходят к её команде."
 
 #: apps/notify/services.py
 msgid "A notice"
-msgstr ""
+msgstr "Уведомление"
 
 #: apps/notify/templates/notify/_notice.html
 msgid "New"
-msgstr ""
+msgstr "Новое"
 
 #: apps/notify/templates/notify/_notice.html
 msgid "Open"
-msgstr ""
+msgstr "Открыто"
 
 #: apps/notify/templates/notify/_notice.html
 msgid "Mark as read"
-msgstr ""
+msgstr "Отметить как прочитанное"
 
 #: apps/notify/templates/notify/email/notice.txt
 msgid "Open it:"
-msgstr ""
+msgstr "Открыть:"
 
 #: apps/notify/templates/notify/email/notice.txt
 msgid "You get this email because you have a Better Volunteer account. Choose which notices reach your email (they always stay in the app):"
-msgstr ""
+msgstr "Вы получаете это письмо, потому что у вас есть учётная запись Better Volunteer. Выберите, какие уведомления приходят на вашу электронную почту (они всегда остаются в приложении):"
 
 #: apps/notify/templates/notify/list.html
 msgid "Notices"
-msgstr ""
+msgstr "Уведомления"
 
 #: apps/notify/templates/notify/list.html
 msgid "Account"
-msgstr ""
+msgstr "Учётная запись"
 
 #: apps/notify/templates/notify/list.html
 msgid "What happened to your hours, in one place. Some also reach your email: you choose which."
-msgstr ""
+msgstr "Что произошло с вашими часами, в одном месте. Некоторые уведомления также приходят на электронную почту: вы выбираете, какие именно."
 
 #: apps/notify/templates/notify/list.html
 msgid "All read"
-msgstr ""
+msgstr "Всё прочитано"
 
 #: apps/notify/templates/notify/list.html
 msgid "Mark all as read"
-msgstr ""
+msgstr "Отметить всё как прочитанное"
 
 #: apps/notify/templates/notify/list.html
 msgid "Email choices"
-msgstr ""
+msgstr "Настройки электронной почты"
 
 #: apps/notify/templates/notify/list.html
 msgid "No notices yet"
-msgstr ""
+msgstr "Уведомлений пока нет"
 
 #: apps/notify/templates/notify/list.html
 msgid "When a nonprofit verifies or declines your hours, it shows here."
-msgstr ""
+msgstr "Когда некоммерческая организация подтверждает или отклоняет ваши часы, это отображается здесь."
 
 #: apps/notify/templates/notify/list.html
 msgid "Go to your hours"
-msgstr ""
+msgstr "Перейти к вашим часам"
 
 #: apps/notify/templates/notify/list.html
 msgid "Not read yet: %(count)s"
-msgstr ""
+msgstr "Не прочитано: %(count)s"
 
 #: apps/notify/templates/notify/list.html
 msgid "The newest %(count)s are listed. Every notice is in Download my data on your settings page."
-msgstr ""
+msgstr "Показаны последние %(count)s. Все уведомления есть в разделе «Скачать мои данные» на странице настроек."
 
 #: apps/notify/templates/notify/preferences.html
 msgid "Settings"
-msgstr ""
+msgstr "Настройки"
 
 #: apps/notify/templates/notify/preferences.html
 msgid "Every notice appears in the app. Choose which ones also come to your email."
-msgstr ""
+msgstr "Все уведомления отображаются в приложении. Выберите, какие из них также приходят на электронную почту."
 
 #: apps/notify/templates/notify/preferences.html
 msgid "Notices by email"
-msgstr ""
+msgstr "Уведомления по электронной почте"
 
 #: apps/notify/templates/notify/preferences.html
 msgid "Send me an email when"
-msgstr ""
+msgstr "Отправлять мне письмо, когда"
 
 #: apps/notify/templates/notify/preferences.html
 msgid "An email holds the nonprofit's public name, the length and date of your hours and a link. It never holds anyone else's name or contact details, and never a note's text. Sign-in emails are separate and always sent."
-msgstr ""
+msgstr "Письмо содержит публичное название некоммерческой организации, продолжительность и дату ваших часов, а также ссылку. Оно никогда не содержит имён или контактных данных других людей и никогда не содержит текст заметки. Письма для входа отправляются отдельно и всегда."
 
 #: apps/notify/templates/notify/preferences.html
 msgid "Save"
-msgstr ""
+msgstr "Сохранить"
 
 #: apps/notify/templates/notify/preferences.html
 msgid "Back to notices"
-msgstr ""
+msgstr "Назад к уведомлениям"
 
 #: apps/notify/views.py
 msgid "Saved. Notices still appear in the app whatever you choose."
-msgstr ""
+msgstr "Сохранено. Уведомления в любом случае отображаются в приложении."
 
 #: apps/notify/daykinds.py
 msgid "%(org)s wrote about %(title)s"
-msgstr ""
+msgstr "Сообщение от %(org)s о «%(title)s»"
 
 #: apps/notify/daykinds.py
 msgid "%(message)s (The day is on %(day)s at %(time)s.)"
-msgstr ""
+msgstr "%(message)s (День: %(day)s, %(time)s.)"
 
 #: apps/notify/daykinds.py
 msgid "Tomorrow: %(title)s"
-msgstr ""
+msgstr "Завтра: %(title)s"
 
 #: apps/notify/daykinds.py
 msgid "%(org)s is expecting you on %(day)s at %(time)s. Open the day to see where, or to leave it if your plans changed."
-msgstr ""
+msgstr "%(org)s ждёт вас %(day)s в %(time)s. Откройте день, чтобы узнать место, или откажитесь от участия, если ваши планы изменились."
 
 #: apps/notify/daykinds.py
 msgid "A message about a day you joined"
-msgstr ""
+msgstr "Сообщение о дне, на который вы записались"
 
 #: apps/notify/daykinds.py
 msgid "When a nonprofit's team writes to the people signed up for a volunteer day."
-msgstr ""
+msgstr "Когда команда некоммерческой организации пишет людям, записавшимся на день волонтёрской работы."
 
 #: apps/notify/daykinds.py
 msgid "Reminder the day before"
-msgstr ""
+msgstr "Напоминание за день до"
 
 #: apps/notify/daykinds.py
 msgid "The day before a volunteer day you joined."
-msgstr ""
+msgstr "За день до дня волонтёрской работы, на который вы записались."
 
 #: apps/notify/daykinds.py
 msgid "Volunteer days are open near you"
-msgstr ""
+msgstr "Рядом с вами открыты дни волонтёрской работы"
 
 #: apps/notify/daykinds.py
 msgid "Days open near you"
-msgstr ""
+msgstr "Дни рядом с вами"
 
 #: apps/notify/daykinds.py
 msgid "Once, when volunteer days first open in your city or country."
-msgstr ""
+msgstr "Однократно, когда дни волонтёрской работы впервые открываются в вашем городе или стране."
 
 #: apps/notify/daykinds.py
 msgid "%(count)s volunteer day is open in %(place)s. Pick one and check in when you arrive."
 msgid_plural "%(count)s volunteer days are open in %(place)s. Pick one and check in when you arrive."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%(count)s день волонтёрской работы открыт в %(place)s. Выберите один и отметьтесь по прибытии."
+msgstr[1] "%(count)s дня волонтёрской работы открыты в %(place)s. Выберите один и отметьтесь по прибытии."
+msgstr[2] "%(count)s дней волонтёрской работы открыты в %(place)s. Выберите один и отметьтесь по прибытии."
