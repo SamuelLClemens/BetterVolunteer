@@ -7,944 +7,944 @@ msgstr ""
 
 #: apps/hours/forms.py
 msgid "Nonprofit"
-msgstr ""
+msgstr "Organisation à but non lucratif"
 
 #: apps/hours/forms.py
 msgid "Choose a nonprofit"
-msgstr ""
+msgstr "Choisir une organisation"
 
 #: apps/hours/forms.py
 msgid "Date"
-msgstr ""
+msgstr "Date"
 
 #: apps/hours/forms.py
 msgid "How long?"
-msgstr ""
+msgstr "Combien de temps ?"
 
 #: apps/hours/forms.py
 msgid "What did you do?"
-msgstr ""
+msgstr "Qu'avez-vous fait ?"
 
 #: apps/hours/forms.py
 msgid "A few words help the organization recognise your hours."
-msgstr ""
+msgstr "Quelques mots aident l'organisation à reconnaître vos heures."
 
 #: apps/hours/models.py
 msgid "Waiting"
-msgstr ""
+msgstr "En attente"
 
 #: apps/hours/models.py
 msgid "Verified"
-msgstr ""
+msgstr "Vérifié"
 
 #: apps/hours/models.py
 msgid "Declined"
-msgstr ""
+msgstr "Refusées"
 
 #: apps/hours/models.py
 msgid "Withdrawn"
-msgstr ""
+msgstr "Retirées"
 
 #: apps/hours/models.py
 msgid "Logged by hand"
-msgstr ""
+msgstr "Saisies manuellement"
 
 #: apps/hours/models.py
 msgid "Checked in by location"
-msgstr ""
+msgstr "Pointées par position"
 
 #: apps/hours/models.py
 msgid "Checked in by QR code"
-msgstr ""
+msgstr "Pointées par code QR"
 
 #: apps/hours/models.py
 msgid "Submitted"
-msgstr ""
+msgstr "Soumises"
 
 #: apps/hours/services.py
 msgid "%(hours)d h"
-msgstr ""
+msgstr "%(hours)d h"
 
 #: apps/hours/services.py
 msgid "%(minutes)d min"
-msgstr ""
+msgstr "%(minutes)d min"
 
 #: apps/hours/services.py
 msgid "%(hours)d h %(minutes)d min"
-msgstr ""
+msgstr "%(hours)d h %(minutes)d min"
 
 #: apps/hours/services.py
 msgid "Hours can only be logged for days that have started."
-msgstr ""
+msgstr "Les heures ne peuvent être saisies que pour les journées commencées."
 
 #: apps/hours/services.py
 msgid "Hours older than %(days)d days cannot be logged. Ask the organization to help."
-msgstr ""
+msgstr "Les heures de plus de %(days)d jours ne peuvent pas être saisies. Demandez l'aide de l'organisation."
 
 #: apps/hours/services.py
 msgid "Log at least %(time)s."
-msgstr ""
+msgstr "Saisissez au moins %(time)s."
 
 #: apps/hours/services.py
 msgid "One entry can be at most %(time)s. Log long days as separate entries."
-msgstr ""
+msgstr "Une saisie ne peut pas dépasser %(time)s. Saisissez les longues journées en plusieurs entrées."
 
 #: apps/hours/services.py
 msgid "You can only log hours for a volunteer day you joined."
-msgstr ""
+msgstr "Vous ne pouvez saisir des heures que pour une journée de bénévolat à laquelle vous vous êtes inscrit(e)."
 
 #: apps/hours/services.py
 msgid "Hours can only be logged for a volunteer day that took place."
-msgstr ""
+msgstr "Les heures ne peuvent être saisies que pour une journée de bénévolat qui a eu lieu."
 
 #: apps/hours/services.py
 msgid "The date is not the date of that volunteer day."
-msgstr ""
+msgstr "Cette date n'est pas celle de la journée de bénévolat."
 
 #: apps/hours/services.py
 msgid "That volunteer day lasted %(time)s, so you cannot log more than that for it."
-msgstr ""
+msgstr "Cette journée de bénévolat a duré %(time)s : vous ne pouvez donc pas saisir davantage."
 
 #: apps/hours/services.py
 msgid "This organization is not taking hours yet."
-msgstr ""
+msgstr "Cette organisation n'accepte pas encore de saisies d'heures."
 
 #: apps/hours/services.py
 msgid "You already logged hours for that volunteer day."
-msgstr ""
+msgstr "Vous avez déjà saisi des heures pour cette journée de bénévolat."
 
 #: apps/hours/services.py
 msgid "You already logged exactly these hours."
-msgstr ""
+msgstr "Vous avez déjà saisi exactement ces heures."
 
 #: apps/hours/services.py
 msgid "A day has room for at most %(time)s of volunteering, and you have logged %(done)s."
-msgstr ""
+msgstr "Une journée ne peut compter que %(time)s de bénévolat au maximum, et vous avez déjà saisi %(done)s."
 
 #: apps/hours/services.py
 msgid "Too many of your hours are waiting. Please wait for them to be decided."
-msgstr ""
+msgstr "Trop de vos heures sont en attente. Veuillez patienter jusqu'à leur décision."
 
 #: apps/hours/services.py
 msgid "These are not your hours."
-msgstr ""
+msgstr "Ces heures ne sont pas les vôtres."
 
 #: apps/hours/services.py
 msgid "Only hours that are still waiting can be withdrawn."
-msgstr ""
+msgstr "Seules les heures encore en attente peuvent être retirées."
 
 #: apps/hours/services.py
 msgid "These hours belong to another organization."
-msgstr ""
+msgstr "Ces heures appartiennent à une autre organisation."
 
 #: apps/hours/services.py
 msgid "Only owners, admins and coordinators can verify hours."
-msgstr ""
+msgstr "Seuls les propriétaires, administrateurs et coordinateurs peuvent valider les heures."
 
 #: apps/hours/services.py
 msgid "You cannot decide your own hours. Another person on the team must."
-msgstr ""
+msgstr "Vous ne pouvez pas statuer sur vos propres heures. Une autre personne de l'équipe doit le faire."
 
 #: apps/hours/services.py
 msgid "These hours were already decided."
-msgstr ""
+msgstr "Ces heures ont déjà fait l'objet d'une décision."
 
 #: apps/hours/services.py
 msgid "Say why you are declining, so the volunteer knows what to fix."
-msgstr ""
+msgstr "Indiquez pourquoi vous refusez, afin que le bénévole sache ce qu'il faut corriger."
 
 #: apps/hours/templates/hours/_entry.html
 msgid "Withdraw these hours"
-msgstr ""
+msgstr "Retirer ces heures"
 
 #: apps/hours/templates/hours/_entry.html
 msgid "by %(name)s on %(date)s"
-msgstr ""
+msgstr "par %(name)s le %(date)s"
 
 #: apps/hours/templates/hours/_entry.html
 msgid "%(name)s wrote: %(note)s"
-msgstr ""
+msgstr "%(name)s a écrit : %(note)s"
 
 #: apps/hours/templates/hours/_queue_entry.html
 msgid "These are your hours. Another team member must decide them."
-msgstr ""
+msgstr "Ce sont vos heures. Un autre membre de l'équipe doit les valider."
 
 #: apps/hours/templates/hours/_queue_entry.html
 msgid "Verify"
-msgstr ""
+msgstr "Valider"
 
 #: apps/hours/templates/hours/_queue_entry.html
 msgid "Details or decline"
-msgstr ""
+msgstr "Détails ou refus"
 
 #: apps/hours/templates/hours/_queue_entry.html
 msgid "Waiting for %(time)s"
-msgstr ""
+msgstr "En attente : %(time)s"
 
 #: apps/hours/templates/hours/mine.html
 msgid "My hours"
-msgstr ""
+msgstr "Mes heures"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Hours"
-msgstr ""
+msgstr "Heures"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Hours count toward your totals once the nonprofit you helped verifies them."
-msgstr ""
+msgstr "Les heures comptent dans vos totaux une fois validées par l'organisation que vous avez aidée."
 
 #: apps/hours/templates/hours/mine.html
 msgid "Log hours"
-msgstr ""
+msgstr "Saisir des heures"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Totals"
-msgstr ""
+msgstr "Totaux"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Verified hours"
-msgstr ""
+msgstr "Heures validées"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Waiting for verification"
-msgstr ""
+msgstr "En attente de validation"
 
 #: apps/hours/templates/hours/mine.html
 msgid "These count once a team member verifies them."
-msgstr ""
+msgstr "Elles comptent une fois validées par un membre de l'équipe."
 
 #: apps/hours/templates/hours/mine.html
 msgid "Volunteer days waiting for your hours"
-msgstr ""
+msgstr "Journées de bénévolat en attente de vos heures"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Log hours for this day"
-msgstr ""
+msgstr "Saisir des heures pour cette journée"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Not counted"
-msgstr ""
+msgstr "Non comptabilisées"
 
 #: apps/hours/templates/hours/mine.html
 msgid "No hours yet"
-msgstr ""
+msgstr "Aucune heure pour l'instant"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Log the hours you gave, or find a volunteer day to join. Verified hours start your climb through the levels."
-msgstr ""
+msgstr "Saisissez les heures que vous avez données, ou trouvez une journée de bénévolat à laquelle vous inscrire. Les heures validées lancent votre progression dans les niveaux."
 
 #: apps/hours/templates/hours/mine.html
 msgid "Find a volunteer day"
-msgstr ""
+msgstr "Trouver une journée de bénévolat"
 
 #: apps/hours/templates/hours/new.html
 msgid "Your hours wait for a team member of the nonprofit to verify them. Verified hours count toward your totals."
-msgstr ""
+msgstr "Vos heures attendent qu'un membre de l'équipe de l'organisation les valide. Les heures validées comptent dans vos totaux."
 
 #: apps/hours/templates/hours/new.html
 msgid "Log these hours"
-msgstr ""
+msgstr "Enregistrer ces heures"
 
 #: apps/hours/templates/hours/new.html
 msgid "Back to my hours"
-msgstr ""
+msgstr "Retour à mes heures"
 
 #: apps/hours/templates/hours/queue.html
 msgid "Verify hours"
-msgstr ""
+msgstr "Valider des heures"
 
 #: apps/hours/templates/hours/queue.html
 msgid "You can verify hours once your organization is approved."
-msgstr ""
+msgstr "Vous pourrez valider des heures une fois votre organisation approuvée."
 
 #: apps/hours/templates/hours/queue.html
 msgid "Overdue"
-msgstr ""
+msgstr "En retard"
 
 #: apps/hours/templates/hours/queue.html
 msgid "These have waited more than a week. Please decide them first."
-msgstr ""
+msgstr "Elles attendent depuis plus d'une semaine. Veuillez les traiter en priorité."
 
 #: apps/hours/templates/hours/queue.html
 msgid "Nothing is waiting"
-msgstr ""
+msgstr "Rien n'est en attente"
 
 #: apps/hours/templates/hours/queue.html
 msgid "When volunteers log hours with you, they appear here for you to verify. People can log hours for any volunteer day they joined."
-msgstr ""
+msgstr "Lorsque des bénévoles saisissent des heures auprès de vous, elles apparaissent ici pour que vous les validiez. Les personnes peuvent saisir des heures pour toute journée de bénévolat à laquelle elles se sont inscrites."
 
 #: apps/hours/templates/hours/queue.html
 msgid "Volunteer days"
-msgstr ""
+msgstr "Journées de bénévolat"
 
 #: apps/hours/templates/hours/queue.html
 msgid "Recently decided"
-msgstr ""
+msgstr "Décidées récemment"
 
 #: apps/hours/templates/hours/review.html
 msgid "Review hours"
-msgstr ""
+msgstr "Examiner les heures"
 
 #: apps/hours/templates/hours/review.html
 msgid "Details"
-msgstr ""
+msgstr "Détails"
 
 #: apps/hours/templates/hours/review.html
 msgid "Length"
-msgstr ""
+msgstr "Durée"
 
 #: apps/hours/templates/hours/review.html
 msgid "Volunteer day"
-msgstr ""
+msgstr "Journée de bénévolat"
 
 #: apps/hours/templates/hours/review.html
 msgid "What they did"
-msgstr ""
+msgstr "Ce qu'ils ont fait"
 
 #: apps/hours/templates/hours/review.html
 msgid "Status"
-msgstr ""
+msgstr "Statut"
 
 #: apps/hours/templates/hours/review.html
 msgid "Your decision"
-msgstr ""
+msgstr "Votre décision"
 
 #: apps/hours/templates/hours/review.html
 msgid "Verify only hours you know were given. Your name is recorded with the decision."
-msgstr ""
+msgstr "Ne validez que les heures dont vous savez qu'elles ont été données. Votre nom est enregistré avec la décision."
 
 #: apps/hours/templates/hours/review.html
 msgid "Verify these hours"
-msgstr ""
+msgstr "Valider ces heures"
 
 #: apps/hours/templates/hours/review.html
 msgid "Decline"
-msgstr ""
+msgstr "Refuser"
 
 #: apps/hours/templates/hours/review.html
 msgid "Reason"
-msgstr ""
+msgstr "Motif"
 
 #: apps/hours/templates/hours/review.html
 msgid "The volunteer sees this, so say what to fix."
-msgstr ""
+msgstr "Le bénévole voit ce message : indiquez donc ce qu'il faut corriger."
 
 #: apps/hours/templates/hours/review.html
 msgid "Decline these hours"
-msgstr ""
+msgstr "Refuser ces heures"
 
 #: apps/hours/templates/hours/review.html
 msgid "History"
-msgstr ""
+msgstr "Historique"
 
 #: apps/hours/templates/hours/review.html
 msgid "Back to the queue"
-msgstr ""
+msgstr "Retour à la file d'attente"
 
 #: apps/hours/templates/hours/review.html
 msgid "Hours from %(name)s"
-msgstr ""
+msgstr "Heures de %(name)s"
 
 #: apps/hours/verify.py
 msgid "Choose verify or decline."
-msgstr ""
+msgstr "Choisissez Valider ou Refuser."
 
 #: apps/hours/verify.py
 msgid "The hours are verified and now count."
-msgstr ""
+msgstr "Les heures sont validées et comptent désormais."
 
 #: apps/hours/verify.py
 msgid "The hours are declined. The volunteer sees your reason."
-msgstr ""
+msgstr "Les heures sont refusées. Le bénévole voit votre motif."
 
 #: apps/hours/views.py
 msgid "Your hours are logged. They count once the organization verifies them."
-msgstr ""
+msgstr "Vos heures sont enregistrées. Elles comptent une fois validées par l'organisation."
 
 #: apps/hours/views.py
 msgid "Your hours are withdrawn."
-msgstr ""
+msgstr "Vos heures ont été retirées."
 
 #: apps/hours/templatetags/hours.py
 msgid "Submitted just now"
-msgstr ""
+msgstr "Soumises à l'instant"
 
 #: apps/hours/models.py
 msgid "Inside the venue radius at check-in and at check-out"
-msgstr ""
+msgstr "Dans le rayon du lieu au pointage d'arrivée et au pointage de départ"
 
 #: apps/hours/models.py
 msgid "Scanned the venue's code, and inside the radius at check-in and check-out"
-msgstr ""
+msgstr "Code du lieu scanné, et dans le rayon au pointage d'arrivée et au pointage de départ"
 
 #: apps/hours/models.py
 msgid "Flagged for review"
-msgstr ""
+msgstr "Signalées pour examen"
 
 #: apps/hours/templates/hours/_entry.html
 msgid "automatically on %(date)s"
-msgstr ""
+msgstr "automatiquement le %(date)s"
 
 #: apps/hours/templates/hours/queue.html
 msgid "Confirm the hours people gave your organization. Verified hours count toward their totals and levels, and each one names the person or rule that verified it."
-msgstr ""
+msgstr "Confirmez les heures que les personnes ont données à votre organisation. Les heures validées comptent dans leurs totaux et leurs niveaux, et chacune indique la personne ou la règle qui l'a validée."
 
 #: apps/hours/templates/hours/review.html
 msgid "Source"
-msgstr ""
+msgstr "Source"
 
 #: apps/hours/templates/hours/review.html
 msgid "Automatic check"
-msgstr ""
+msgstr "Contrôle automatique"
 
 #: apps/hours/templates/hours/review.html
 msgid "A team member"
-msgstr ""
+msgstr "Un membre de l'équipe"
 
 #: apps/hours/models.py
 msgid "Self-reported"
-msgstr ""
+msgstr "Déclaré par la personne"
 
 #: apps/hours/models.py
 msgid "Sent for verification"
-msgstr ""
+msgstr "Envoyé pour validation"
 
 #: apps/hours/selfreport.py
 msgid "This nonprofit is not in the official register."
-msgstr ""
+msgstr "Cette organisation ne figure pas dans le registre officiel."
 
 #: apps/hours/selfreport.py
 msgid "This nonprofit has joined Better Volunteer. Log your hours with it instead."
-msgstr ""
+msgstr "Cette organisation a rejoint Better Volunteer. Saisissez plutôt vos heures auprès d'elle."
 
 #: apps/hours/selfreport.py
 msgid "You already noted exactly these hours."
-msgstr ""
+msgstr "Vous avez déjà noté exactement ces heures."
 
 #: apps/hours/selfreport.py
 msgid "Too many of your notes are waiting. Please withdraw some first."
-msgstr ""
+msgstr "Trop de vos notes sont en attente. Veuillez d'abord en retirer certaines."
 
 #: apps/hours/selfreport.py
 msgid "Only hours that are still unsent can be withdrawn."
-msgstr ""
+msgstr "Seules les heures non encore envoyées peuvent être retirées."
 
 #: apps/hours/selfreport.py
 msgid "Only hours that are still unsent can be sent."
-msgstr ""
+msgstr "Seules les heures non encore envoyées peuvent être transmises."
 
 #: apps/hours/selfreport.py
 msgid "This nonprofit has not joined Better Volunteer yet, so nobody can verify these hours."
-msgstr ""
+msgstr "Cette organisation n'a pas encore rejoint Better Volunteer : personne ne peut donc valider ces heures."
 
 #: apps/hours/selfreport.py
 msgid "I volunteer with %(name)s. Please claim its page on Better Volunteer so you can verify my volunteer hours: %(url)s"
-msgstr ""
+msgstr "Je fais du bénévolat avec %(name)s. Veuillez revendiquer sa page sur Better Volunteer afin de pouvoir valider mes heures de bénévolat : %(url)s"
 
 #: apps/hours/templates/hours/_noted.html
 msgid "Self-reported, counts toward nothing yet"
-msgstr ""
+msgstr "Déclaré par la personne, ne compte encore pour rien"
 
 #: apps/hours/templates/hours/_noted.html
 msgid "This nonprofit has joined. Send these hours so a team member can verify them."
-msgstr ""
+msgstr "Cette organisation a rejoint Better Volunteer. Envoyez ces heures pour qu'un membre de l'équipe puisse les valider."
 
 #: apps/hours/templates/hours/_noted.html
 msgid "Send for verification"
-msgstr ""
+msgstr "Envoyer pour validation"
 
 #: apps/hours/templates/hours/_noted.html
 msgid "A claim for this nonprofit is waiting for review."
-msgstr ""
+msgstr "Une demande de rattachement à cette organisation attend d'être examinée."
 
 #: apps/hours/templates/hours/_noted.html
 msgid "Invite its coordinator"
-msgstr ""
+msgstr "Inviter son coordinateur"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Self-reported at nonprofits that have not joined"
-msgstr ""
+msgstr "Déclaré auprès d'organisations qui n'ont pas encore rejoint Better Volunteer"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Only you can see these. They count toward nothing (your level, Active status or benefits) until the nonprofit joins and a team member verifies them."
-msgstr ""
+msgstr "Vous seul pouvez les voir. Elles ne comptent pour rien (votre niveau, votre statut Actif ou vos avantages) tant que l'organisation n'a pas rejoint Better Volunteer et qu'un membre de l'équipe ne les a pas validées."
 
 #: apps/hours/templates/hours/note.html
 msgid "Note your hours"
-msgstr ""
+msgstr "Noter vos heures"
 
 #: apps/hours/templates/hours/note.html
 msgid "A claim is waiting for review"
-msgstr ""
+msgstr "Une demande attend d'être examinée"
 
 #: apps/hours/templates/hours/note.html
 msgid "Unclaimed"
-msgstr ""
+msgstr "Non réclamée"
 
 #: apps/hours/templates/hours/note.html
 msgid "About this nonprofit"
-msgstr ""
+msgstr "À propos de cette organisation"
 
 #: apps/hours/templates/hours/note.html
 msgid "This nonprofit is listed from the official register and has not joined Better Volunteer, so nobody there can verify your hours yet. Note them here. Only you can see them, and they count toward nothing (your level, Active status or benefits) until the nonprofit joins and a team member verifies them."
-msgstr ""
+msgstr "Cette organisation figure dans le registre officiel et n'a pas encore rejoint Better Volunteer : personne là-bas ne peut donc encore valider vos heures. Notez-les ici. Vous seul pouvez les voir, et elles ne comptent pour rien (votre niveau, votre statut Actif ou vos avantages) tant que l'organisation n'a pas rejoint Better Volunteer et qu'un membre de l'équipe ne les a pas validées."
 
 #: apps/hours/templates/hours/note.html
 msgid "Note these hours"
-msgstr ""
+msgstr "Noter ces heures"
 
 #: apps/hours/templates/hours/note.html
 msgid "Invite your coordinator"
-msgstr ""
+msgstr "Inviter votre coordinateur"
 
 #: apps/hours/templates/hours/note.html
 msgid "Only the nonprofit's own team can verify your hours. Send its coordinator the link to this nonprofit's page so they can claim it."
-msgstr ""
+msgstr "Seule l'équipe de l'organisation peut valider vos heures. Envoyez à son coordinateur le lien vers la page de cette organisation afin qu'il puisse la réclamer."
 
 #: apps/hours/templates/hours/note.html
 msgid "Link to send"
-msgstr ""
+msgstr "Lien à envoyer"
 
 #: apps/hours/templates/hours/note.html
 msgid "Send by WhatsApp"
-msgstr ""
+msgstr "Envoyer par WhatsApp"
 
 #: apps/hours/templates/hours/note.html
 msgid "Send a text message"
-msgstr ""
+msgstr "Envoyer un SMS"
 
 #: apps/hours/templates/hours/note.html
 msgid "Each button opens your own app with the message ready. Better Volunteer never reads your contacts and sends nothing for you."
-msgstr ""
+msgstr "Chaque bouton ouvre votre propre application avec le message prêt. Better Volunteer ne lit jamais vos contacts et n'envoie rien à votre place."
 
 #: apps/hours/unclaimed.py
 msgid "Your hours are noted. Only you can see them, and they count once the nonprofit has joined and a coordinator verifies them."
-msgstr ""
+msgstr "Vos heures sont notées. Vous seul pouvez les voir, et elles comptent une fois que l'organisation a rejoint Better Volunteer et qu'un coordinateur les a validées."
 
 #: apps/hours/unclaimed.py
 msgid "Your hours were sent to the nonprofit. They count once a team member verifies them."
-msgstr ""
+msgstr "Vos heures ont été envoyées à l'organisation. Elles comptent une fois validées par un membre de l'équipe."
 
 #: apps/hours/forms.py
 msgid "Send to the team when it joins"
-msgstr ""
+msgstr "Envoyer à l'équipe lorsqu'elle rejoindra"
 
 #: apps/hours/forms.py
 msgid "When this nonprofit joins Better Volunteer, your name and these hours go once to its team to verify. Untick to keep them private until you send them yourself."
-msgstr ""
+msgstr "Lorsque cette organisation rejoindra Better Volunteer, votre nom et ces heures seront transmis une seule fois à son équipe pour validation. Décochez pour les garder privées jusqu'à ce que vous les envoyiez vous-même."
 
 #: apps/hours/services.py
 msgid "Noted before the nonprofit joined."
-msgstr ""
+msgstr "Notées avant que l'organisation ne rejoigne Better Volunteer."
 
 #: apps/hours/templates/hours/_entry.html
 msgid "Noted on %(date)s"
-msgstr ""
+msgstr "Notées le %(date)s"
 
 #: apps/hours/templates/hours/_find.html
 msgid "Find the nonprofit you volunteered with. Nonprofits in the official registers are listed even when they have not joined Better Volunteer: note your hours there and they go to the team when it joins."
-msgstr ""
+msgstr "Trouvez l'organisation auprès de laquelle vous avez fait du bénévolat. Les organisations figurant dans les registres officiels sont listées même lorsqu'elles n'ont pas rejoint Better Volunteer : notez-y vos heures, elles seront transmises à l'équipe lorsqu'elle rejoindra."
 
 #: apps/hours/templates/hours/_find.html
 msgid "Name in English or Hebrew, or register number"
-msgstr ""
+msgstr "Nom en anglais ou en hébreu, ou numéro d'enregistrement"
 
 #: apps/hours/templates/hours/_find.html
 msgid "Type at least three letters of the name, or the whole number."
-msgstr ""
+msgstr "Saisissez au moins trois lettres du nom, ou le numéro complet."
 
 #: apps/hours/templates/hours/_find.html
 msgid "Search"
-msgstr ""
+msgstr "Rechercher"
 
 #: apps/hours/templates/hours/_find.html
 msgid "Type at least three letters, or the whole register number."
-msgstr ""
+msgstr "Saisissez au moins trois lettres, ou le numéro d'enregistrement complet."
 
 #: apps/hours/templates/hours/_find.html
 msgid "That search took too long. Try more of the name, or the register number."
-msgstr ""
+msgstr "Cette recherche a pris trop de temps. Saisissez davantage du nom, ou le numéro d'enregistrement."
 
 #: apps/hours/templates/hours/_find.html
 msgid "On Better Volunteer"
-msgstr ""
+msgstr "Sur Better Volunteer"
 
 #: apps/hours/templates/hours/_find.html
 msgid "Log hours here"
-msgstr ""
+msgstr "Saisir des heures ici"
 
 #: apps/hours/templates/hours/_find.html
 msgid "Not on Better Volunteer yet"
-msgstr ""
+msgstr "Pas encore sur Better Volunteer"
 
 #: apps/hours/templates/hours/_find.html
 msgid "Note hours here"
-msgstr ""
+msgstr "Noter des heures ici"
 
 #: apps/hours/templates/hours/_find.html
 msgid "Some results are left out. Add more of the name to narrow the list."
-msgstr ""
+msgstr "Certains résultats ne sont pas affichés. Ajoutez des lettres au nom pour affiner la liste."
 
 #: apps/hours/templates/hours/_find.html
 msgid "Nothing found"
-msgstr ""
+msgstr "Aucun résultat"
 
 #: apps/hours/templates/hours/_find.html
 msgid "Check the spelling, or try a shorter part of the name or the register number. A nonprofit that is in no register can register by hand, and once it is approved you can log hours with it."
-msgstr ""
+msgstr "Vérifiez l'orthographe, ou essayez une partie plus courte du nom ou le numéro d'enregistrement. Une organisation absente de tout registre peut s'inscrire manuellement ; une fois approuvée, vous pourrez y saisir des heures."
 
 #: apps/hours/templates/hours/_find.html
 msgid "Find your nonprofit in the registers"
-msgstr ""
+msgstr "Trouver votre organisation dans les registres"
 
 #: apps/hours/templates/hours/_find.html
 msgid "Where you logged hours before"
-msgstr ""
+msgstr "Là où vous avez déjà saisi des heures"
 
 #: apps/hours/templates/hours/_noted.html
 msgid "It goes to the team when the nonprofit joins."
-msgstr ""
+msgstr "Elles sont transmises à l'équipe lorsque l'organisation rejoint Better Volunteer."
 
 #: apps/hours/templates/hours/_noted.html
 msgid "This nonprofit has joined. These hours were meant to go to its team but have not been sent yet; send them so a team member can verify them."
-msgstr ""
+msgstr "Cette organisation a rejoint Better Volunteer. Ces heures devaient être transmises à son équipe mais ne l'ont pas encore été : envoyez-les pour qu'un membre de l'équipe puisse les valider."
 
 #: apps/hours/templates/hours/_noted.html
 msgid "%(name)s has joined, but these hours are still waiting here:"
-msgstr ""
+msgstr "%(name)s a rejoint Better Volunteer, mais ces heures attendent encore ici :"
 
 #: apps/hours/templates/hours/new.html
 msgid "Choose a different nonprofit"
-msgstr ""
+msgstr "Choisir une autre organisation"
 
 #: apps/hours/templates/hours/review.html
 msgid "Noted"
-msgstr ""
+msgstr "Notées"
 
 #: apps/hours/templates/hours/review.html
 msgid "Noted on %(date)s, before this nonprofit joined"
-msgstr ""
+msgstr "Notées le %(date)s, avant que cette organisation ne rejoigne Better Volunteer"
 
 #: apps/hours/unclaimed.py
 msgid "They go to the team when it joins."
-msgstr ""
+msgstr "Elles sont transmises à l'équipe lorsqu'elle rejoint Better Volunteer."
 
 #: apps/hours/unclaimed.py
 msgid "They stay with you until you send them."
-msgstr ""
+msgstr "Elles restent chez vous jusqu'à ce que vous les envoyiez."
 
 #: apps/hours/clock.py
 msgid "The clocks go forward on %(date)s, so %(time)s does not exist. Pick another time."
-msgstr ""
+msgstr "Les horloges avancent le %(date)s, donc %(time)s n'existe pas. Choisissez une autre heure."
 
 #: apps/hours/clock.py
 msgid "Those hours have not happened yet."
-msgstr ""
+msgstr "Ces heures n'ont pas encore eu lieu."
 
 #: apps/hours/clock.py
 msgid "These hours overlap hours you already logged at %(org)s on %(date)s."
-msgstr ""
+msgstr "Ces heures chevauchent des heures que vous avez déjà saisies auprès de %(org)s le %(date)s."
 
 #: apps/hours/forms.py
 msgid "Start"
-msgstr ""
+msgstr "Début"
 
 #: apps/hours/forms.py
 msgid "End"
-msgstr ""
+msgstr "Fin"
 
 #: apps/hours/forms.py
 msgid "An end at or before the start counts as the next day. One entry is 15 minutes to 12 hours."
-msgstr ""
+msgstr "Une fin égale ou antérieure au début est comptée comme le lendemain. Une saisie dure de 15 minutes à 12 heures."
 
 #: apps/hours/forms.py
 msgid "Times are on the nonprofit's clock (%(zone)s)."
-msgstr ""
+msgstr "Les heures sont données à l'heure de l'organisation (%(zone)s)."
 
 #: apps/hours/templates/hours/review.html
 msgid "Time"
-msgstr ""
+msgstr "Heure"
 
 #: apps/hours/templatetags/hours.py
 msgid "%(span)s (next day)"
-msgstr ""
+msgstr "%(span)s (le lendemain)"
 
 #: apps/hours/corrected.py
 msgid "The hours this corrects are no longer verified."
-msgstr ""
+msgstr "Les heures que celle-ci corrige ne sont plus validées."
 
 #: apps/hours/corrected.py
 msgid "Replaced by the corrected hours."
-msgstr ""
+msgstr "Remplacées par les heures corrigées."
 
 #: apps/hours/edits.py
 msgid "not given"
-msgstr ""
+msgstr "non indiqué"
 
 #: apps/hours/edits.py
 msgid "none"
-msgstr ""
+msgstr "aucun"
 
 #: apps/hours/edits.py
 msgid "%(field)s: was %(old)s, now %(new)s"
-msgstr ""
+msgstr "%(field)s : était %(old)s, est maintenant %(new)s"
 
 #: apps/hours/edits.py
 msgid "Description"
-msgstr ""
+msgstr "Description"
 
 #: apps/hours/edits.py
 msgid "Only hours that are still waiting can be edited. Verified hours can be corrected."
-msgstr ""
+msgstr "Seules les heures encore en attente peuvent être modifiées. Les heures validées peuvent être corrigées."
 
 #: apps/hours/edits.py
 msgid "Hours from a check-in cannot be edited. Withdraw them and log them by hand."
-msgstr ""
+msgstr "Les heures issues d'un pointage ne peuvent pas être modifiées. Retirez-les et saisissez-les manuellement."
 
 #: apps/hours/edits.py
 msgid "Nothing changed."
-msgstr ""
+msgstr "Aucune modification."
 
 #: apps/hours/edits.py
 msgid "Only verified hours can be corrected. Waiting hours can be edited."
-msgstr ""
+msgstr "Seules les heures validées peuvent être corrigées. Les heures en attente peuvent être modifiées."
 
 #: apps/hours/edits.py
 msgid "A correction of these hours is already waiting for the team."
-msgstr ""
+msgstr "Une correction de ces heures attend déjà l'équipe."
 
 #: apps/hours/edits.py
 msgid "Asks to correct the hours of %(date)s."
-msgstr ""
+msgstr "Demande la correction des heures du %(date)s."
 
 #: apps/hours/history.py
 msgid "Only verified hours can be corrected."
-msgstr ""
+msgstr "Seules les heures validées peuvent être corrigées."
 
 #: apps/hours/history.py
 msgid "Only hours that are still waiting can be edited."
-msgstr ""
+msgstr "Seules les heures encore en attente peuvent être modifiées."
 
 #: apps/hours/history.py
 msgid "Your correction is waiting for the team. These hours keep counting until it is verified."
-msgstr ""
+msgstr "Votre correction attend l'équipe. Ces heures continuent de compter jusqu'à sa validation."
 
 #: apps/hours/history.py
 msgid "Your hours are changed. The old values stay in the history."
-msgstr ""
+msgstr "Vos heures ont été modifiées. Les anciennes valeurs restent dans l'historique."
 
 #: apps/hours/models.py
 msgid "Corrected"
-msgstr ""
+msgstr "Corrigées"
 
 #: apps/hours/models.py
 msgid "Edited"
-msgstr ""
+msgstr "Modifiées"
 
 #: apps/hours/models.py
 msgid "Asked to correct"
-msgstr ""
+msgstr "Correction demandée"
 
 #: apps/hours/templates/hours/_entry.html
 msgid "A correction is waiting for the team. These hours keep counting until it is verified."
-msgstr ""
+msgstr "Une correction attend l'équipe. Ces heures continuent de compter jusqu'à sa validation."
 
 #: apps/hours/templates/hours/_entry.html
 msgid "Edit"
-msgstr ""
+msgstr "Modifier"
 
 #: apps/hours/templates/hours/_entry.html
 msgid "Ask to correct"
-msgstr ""
+msgstr "Demander une correction"
 
 #: apps/hours/templates/hours/_entry.html
 msgid "Asks to correct your hours of %(date)s"
-msgstr ""
+msgstr "Demande la correction de vos heures du %(date)s"
 
 #: apps/hours/templates/hours/_queue_entry.html
 msgid "Asks to correct verified hours"
-msgstr ""
+msgstr "Demande la correction d'heures validées"
 
 #: apps/hours/templates/hours/change.html
 msgid "Edit hours"
-msgstr ""
+msgstr "Modifier les heures"
 
 #: apps/hours/templates/hours/change.html
 msgid "Ask to correct these hours"
-msgstr ""
+msgstr "Demander la correction de ces heures"
 
 #: apps/hours/templates/hours/change.html
 msgid "Edit these hours"
-msgstr ""
+msgstr "Modifier ces heures"
 
 #: apps/hours/templates/hours/change.html
 msgid "Your verified hours keep counting until a team member verifies the new values. If the team declines, they stay as they are. Nothing is lost: both versions stay in the history."
-msgstr ""
+msgstr "Vos heures validées continuent de compter jusqu'à ce qu'un membre de l'équipe valide les nouvelles valeurs. Si l'équipe refuse, elles restent telles quelles. Rien n'est perdu : les deux versions restent dans l'historique."
 
 #: apps/hours/templates/hours/change.html
 msgid "Each change you save is kept in the history with its old and new value, and your hours keep waiting for a team member."
-msgstr ""
+msgstr "Chaque modification enregistrée est conservée dans l'historique avec son ancienne et sa nouvelle valeur, et vos heures continuent d'attendre un membre de l'équipe."
 
 #: apps/hours/templates/hours/change.html
 msgid "Send the correction"
-msgstr ""
+msgstr "Envoyer la correction"
 
 #: apps/hours/templates/hours/change.html
 msgid "Save changes"
-msgstr ""
+msgstr "Enregistrer les modifications"
 
 #: apps/hours/templates/hours/change.html
 msgid "Back without saving"
-msgstr ""
+msgstr "Retour sans enregistrer"
 
 #: apps/hours/templates/hours/detail.html
 msgid "See those hours"
-msgstr ""
+msgstr "Voir ces heures"
 
 #: apps/hours/templates/hours/detail.html
 msgid "A correction of these hours is waiting for the team. These hours keep counting until it is verified."
-msgstr ""
+msgstr "Une correction de ces heures attend l'équipe. Ces heures continuent de compter jusqu'à sa validation."
 
 #: apps/hours/templates/hours/detail.html
 msgid "See the correction"
-msgstr ""
+msgstr "Voir la correction"
 
 #: apps/hours/templates/hours/detail.html
 msgid "What you did"
-msgstr ""
+msgstr "Ce que vous avez fait"
 
 #: apps/hours/templates/hours/detail.html
 msgid "You"
-msgstr ""
+msgstr "Vous"
 
 #: apps/hours/templates/hours/detail.html
 msgid "Corrections"
-msgstr ""
+msgstr "Corrections"
 
 #: apps/hours/templates/hours/detail.html
 msgid "This asks to correct your verified hours of %(date)s. Those keep counting until a team member verifies this correction."
-msgstr ""
+msgstr "Cette demande vise à corriger vos heures validées du %(date)s. Elles continuent de compter jusqu'à ce qu'un membre de l'équipe valide cette correction."
 
 #: apps/hours/templates/hours/review.html
 msgid "Correction"
-msgstr ""
+msgstr "Correction"
 
 #: apps/hours/templates/hours/review.html
 msgid "These hours ask to replace hours already verified. The verified hours keep counting until a correction is verified; declining it leaves them as they are."
-msgstr ""
+msgstr "Ces heures demandent à remplacer des heures déjà validées. Les heures validées continuent de compter jusqu'à la validation d'une correction ; la refuser les laisse telles quelles."
 
 #: apps/hours/templates/hours/review.html
 msgid "See the verified hours"
-msgstr ""
+msgstr "Voir les heures validées"
 
 #: apps/hours/templates/hours/review.html
 msgid "Verified now"
-msgstr ""
+msgstr "Validées désormais"
 
 #: apps/hours/templates/hours/review.html
 msgid "Asked for"
-msgstr ""
+msgstr "Demandées"
 
 #: apps/hours/templates/hours/_entry.html
 msgid "Correction of your hours of %(date)s"
-msgstr ""
+msgstr "Correction de vos heures du %(date)s"
 
 #: apps/hours/templates/hours/detail.html
 msgid "This correction was verified. It replaced your hours of %(date)s, which stay in the history."
-msgstr ""
+msgstr "Cette correction a été validée. Elle a remplacé vos heures du %(date)s, qui restent dans l'historique."
 
 #: apps/hours/templates/hours/detail.html
 msgid "This was a request to correct your hours of %(date)s. Those hours stand as they were."
-msgstr ""
+msgstr "Il s'agissait d'une demande de correction de vos heures du %(date)s. Ces heures restent telles quelles."
 
 #: apps/hours/models.py
 msgid "Inside the venue radius for the whole time, from a clean check-in (position readings)"
-msgstr ""
+msgstr "Dans le rayon du lieu pendant toute la durée, à partir d'un pointage propre (relevés de position)"
 
 #: apps/hours/models.py
 msgid "Check-out missed; ended at the last position reading inside the venue radius"
-msgstr ""
+msgstr "Pointage de départ manqué ; terminé au dernier relevé de position dans le rayon du lieu"
 
 #: apps/hours/templates/hours/new.html
 msgid "You did not check out. Your last position reading inside the venue was at %(time)s, so the times below end there. Hours that end within a few minutes of it are verified at once; change the end and the team decides."
-msgstr ""
+msgstr "Vous n'avez pas pointé votre départ. Votre dernier relevé de position à l'intérieur du lieu date de %(time)s : les heures ci-dessous se terminent donc à ce moment. Les heures qui se terminent à quelques minutes près sont validées immédiatement ; si vous modifiez l'heure de fin, l'équipe décide."
 
 #: apps/hours/views.py
 msgid "Your hours are logged and verified: %(rule)s."
-msgstr ""
+msgstr "Vos heures sont enregistrées et validées : %(rule)s."
 
 #: apps/hours/templates/hours/mine.html
 msgid "With %(count)s nonprofit"
 msgid_plural "With %(count)s nonprofits"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Avec %(count)s organisation"
+msgstr[1] "Avec %(count)s organisations"
 
 #: apps/hours/report.py
 msgid "Choose a first and a last date."
-msgstr ""
+msgstr "Choisissez une première et une dernière date."
 
 #: apps/hours/report.py
 msgid "The last date comes before the first."
-msgstr ""
+msgstr "La dernière date précède la première."
 
 #: apps/hours/report.py
 msgid "A report covers at most a year."
-msgstr ""
+msgstr "Un rapport couvre une année au maximum."
 
 #: apps/hours/report.py
 msgid "Volunteer"
-msgstr ""
+msgstr "Bénévole"
 
 #: apps/hours/report.py
 msgid "Minutes"
-msgstr ""
+msgstr "Minutes"
 
 #: apps/hours/report.py
 msgid "Total"
-msgstr ""
+msgstr "Total"
 
 #: apps/hours/templates/hours/queue.html
 msgid "Hours report for a funder"
-msgstr ""
+msgstr "Rapport d'heures pour un bailleur de fonds"
 
 #: apps/hours/templates/hours/report.html
 msgid "Hours report"
-msgstr ""
+msgstr "Rapport d'heures"
 
 #: apps/hours/templates/hours/report.html
 msgid "Verified hours for a range of dates, as a file a spreadsheet opens. It lists display names, never email addresses, and changes nothing."
-msgstr ""
+msgstr "Heures validées pour une période donnée, sous forme de fichier ouvrable dans un tableur. Il indique les noms affichés, jamais les adresses e-mail, et ne modifie rien."
 
 #: apps/hours/templates/hours/report.html
 msgid "Dates"
-msgstr ""
+msgstr "Dates"
 
 #: apps/hours/templates/hours/report.html
 msgid "First date"
-msgstr ""
+msgstr "Première date"
 
 #: apps/hours/templates/hours/report.html
 msgid "Last date"
-msgstr ""
+msgstr "Dernière date"
 
 #: apps/hours/templates/hours/report.html
 msgid "Show the total"
-msgstr ""
+msgstr "Afficher le total"
 
 #: apps/hours/templates/hours/report.html
 msgid "Download the file"
-msgstr ""
+msgstr "Télécharger le fichier"
 
 #: apps/hours/templates/hours/report.html
 msgid "No verified hours fall in these dates."
-msgstr ""
+msgstr "Aucune heure validée n'est comprise dans ces dates."
 
 #: apps/hours/templates/hours/report.html
 msgid "Back to verifying hours"
-msgstr ""
+msgstr "Retour à la validation des heures"
 
 #: apps/hours/templates/hours/report.html
 msgid "%(count)s entry, %(length)s in all."
 msgid_plural "%(count)s entries, %(length)s in all."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s saisie, %(length)s au total."
+msgstr[1] "%(count)s saisies, %(length)s au total."

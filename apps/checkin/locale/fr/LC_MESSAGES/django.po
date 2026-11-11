@@ -7,167 +7,167 @@ msgstr ""
 
 #: apps/checkin/models.py
 msgid "Location"
-msgstr ""
+msgstr "Lieu"
 
 #: apps/checkin/models.py
 msgid "Code at the venue"
-msgstr ""
+msgstr "Code sur place"
 
 #: apps/checkin/models.py
 msgid "Here now"
-msgstr ""
+msgstr "Présent ici"
 
 #: apps/checkin/models.py
 msgid "Verified"
-msgstr ""
+msgstr "Vérifié"
 
 #: apps/checkin/models.py
 msgid "Waiting for review"
-msgstr ""
+msgstr "En attente de validation"
 
 #: apps/checkin/models.py
 msgid "No hours"
-msgstr ""
+msgstr "Aucune heure"
 
 #: apps/checkin/models.py
 msgid "Outside the venue radius"
-msgstr ""
+msgstr "En dehors du rayon du lieu"
 
 #: apps/checkin/models.py
 msgid "Position not shared or too vague"
-msgstr ""
+msgstr "Position non partagée ou trop imprécise"
 
 #: apps/checkin/models.py
 msgid "Too far from the previous check-in to have travelled in the time"
-msgstr ""
+msgstr "Trop éloigné du précédent pointage pour avoir parcouru cette distance dans le temps imparti"
 
 #: apps/checkin/models.py
 msgid "Same position reading as earlier check-ins"
-msgstr ""
+msgstr "Même position que lors des pointages précédents"
 
 #: apps/checkin/models.py
 msgid "Check-out time is before the check-in"
-msgstr ""
+msgstr "L'heure de départ précède le pointage d'arrivée"
 
 #: apps/checkin/services.py
 msgid "This volunteer day was cancelled."
-msgstr ""
+msgstr "Cette journée de bénévolat a été annulée."
 
 #: apps/checkin/services.py
 msgid "Join this volunteer day before you check in."
-msgstr ""
+msgstr "Inscrivez-vous à cette journée de bénévolat avant de pointer votre arrivée."
 
 #: apps/checkin/services.py
 msgid "You already checked out of this volunteer day."
-msgstr ""
+msgstr "Vous avez déjà pointé votre départ de cette journée de bénévolat."
 
 #: apps/checkin/services.py
 msgid "The time to check out has passed. Log your hours by hand."
-msgstr ""
+msgstr "Le délai pour pointer le départ est dépassé. Saisissez vos heures manuellement."
 
 #: apps/checkin/services.py
 msgid "You are already checked in."
-msgstr ""
+msgstr "Vous êtes déjà pointé(e)."
 
 #: apps/checkin/services.py
 msgid "You already logged hours for this volunteer day."
-msgstr ""
+msgstr "Vous avez déjà enregistré des heures pour cette journée de bénévolat."
 
 #: apps/checkin/services.py
 msgid "Check-in opens at %(time)s."
-msgstr ""
+msgstr "Le pointage ouvre à %(time)s."
 
 #: apps/checkin/services.py
 msgid "This volunteer day has ended. If you were there, log your hours by hand."
-msgstr ""
+msgstr "Cette journée de bénévolat est terminée. Si vous étiez présent, saisissez vos heures manuellement."
 
 #: apps/checkin/services.py
 msgid "That code has expired. Scan the code on the screen again."
-msgstr ""
+msgstr "Ce code a expiré. Scannez à nouveau le code affiché à l'écran."
 
 #: apps/checkin/services.py
 msgid "You cannot check in to this volunteer day."
-msgstr ""
+msgstr "Vous ne pouvez pas pointer votre arrivée à cette journée de bénévolat."
 
 #: apps/checkin/services.py
 msgid "You have not checked in to this volunteer day."
-msgstr ""
+msgstr "Vous n'avez pas pointé votre arrivée à cette journée de bénévolat."
 
 #: apps/checkin/services.py
 msgid "The check-out is dated before the check-in, so no hours were recorded. Log your hours by hand if you were there."
-msgstr ""
+msgstr "La date de départ précède celle de l'arrivée : aucune heure n'a été enregistrée. Saisissez vos heures manuellement si vous étiez présent."
 
 #: apps/checkin/services.py
 msgid "You were there for less than %(time)s, so no hours were recorded."
-msgstr ""
+msgstr "Vous êtes resté moins de %(time)s, donc aucune heure n'a été enregistrée."
 
 #: apps/checkin/templates/checkin/_board.html
 msgid "Happening now"
-msgstr ""
+msgstr "En cours"
 
 #: apps/checkin/templates/checkin/_board.html
 msgid "here"
-msgstr ""
+msgstr "présent"
 
 #: apps/checkin/templates/checkin/_board.html
 msgid "left"
-msgstr ""
+msgstr "parti"
 
 #: apps/checkin/templates/checkin/_board.html
 msgid "not here yet"
-msgstr ""
+msgstr "pas encore arrivé"
 
 #: apps/checkin/templates/checkin/_board.html
 msgid "flagged"
-msgstr ""
+msgstr "signalé"
 
 #: apps/checkin/templates/checkin/_board.html
 msgid "Review these hours"
-msgstr ""
+msgstr "Valider ces heures"
 
 #: apps/checkin/templates/checkin/_board.html
 msgid "Nobody has checked in yet."
-msgstr ""
+msgstr "Personne n'a encore pointé."
 
 #: apps/checkin/templates/checkin/_board.html
 msgid "Show the check-in code"
-msgstr ""
+msgstr "Afficher le code de pointage"
 
 #: apps/checkin/templates/checkin/_board.html
 msgid "Here since %(time)s"
-msgstr ""
+msgstr "Présent depuis %(time)s"
 
 #: apps/checkin/templates/checkin/_board.html
 msgid "Left at %(time)s"
-msgstr ""
+msgstr "Parti à %(time)s"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "Checked in"
-msgstr ""
+msgstr "Pointé à l'arrivée"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "position not shared or too vague"
-msgstr ""
+msgstr "position non partagée ou trop imprécise"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "Checked out"
-msgstr ""
+msgstr "Pointé au départ"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "Flags"
-msgstr ""
+msgstr "Signalements"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "Verified by"
-msgstr ""
+msgstr "Vérifié par"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "inside the radius (%(metres)s m from the pin)"
-msgstr ""
+msgstr "dans le rayon (%(metres)s m du repère)"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "outside the radius (%(metres)s m from the pin)"
-msgstr ""
+msgstr "en dehors du rayon (%(metres)s m du repère)"
 
 #: apps/checkin/templates/checkin/_now.html
 msgid "Now"
@@ -175,11 +175,11 @@ msgstr "En cours"
 
 #: apps/checkin/templates/checkin/_now.html
 msgid "Check out"
-msgstr ""
+msgstr "Pointer le départ"
 
 #: apps/checkin/templates/checkin/_now.html
 msgid "Check in"
-msgstr ""
+msgstr "Pointer l'arrivée"
 
 #: apps/checkin/templates/checkin/_now.html
 msgid "No volunteer day is happening right now. When you join one, check-in opens here."
@@ -187,248 +187,248 @@ msgstr "Aucune journée de bénévolat n'a lieu en ce moment. Lorsque vous en re
 
 #: apps/checkin/templates/checkin/_now.html
 msgid "You checked in at %(time)s."
-msgstr ""
+msgstr "Vous avez pointé votre arrivée à %(time)s."
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "Finding your position…"
-msgstr ""
+msgstr "Recherche de votre position…"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "We could not find your position. Tap again to check in without it; the team will review your hours."
-msgstr ""
+msgstr "Nous n'avons pas pu trouver votre position. Appuyez à nouveau pour pointer sans position ; l'équipe validera vos heures."
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "Check in without location"
-msgstr ""
+msgstr "Pointer sans position"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "We could not find your position. Tap again to check out without it; the team will review your hours."
-msgstr ""
+msgstr "Nous n'avons pas pu trouver votre position. Appuyez à nouveau pour pointer le départ sans position ; l'équipe validera vos heures."
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "Check out without location"
-msgstr ""
+msgstr "Pointer le départ sans position"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "You did not check out in time, so no hours were recorded."
-msgstr ""
+msgstr "Vous n'avez pas pointé le départ à temps : aucune heure n'a été enregistrée."
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "Log your hours by hand"
-msgstr ""
+msgstr "Saisir vos heures manuellement"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "My hours"
-msgstr ""
+msgstr "Mes heures"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "You checked in at %(in)s and out at %(out)s."
-msgstr ""
+msgstr "Vous avez pointé votre arrivée à %(in)s et votre départ à %(out)s."
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "%(time)s verified."
-msgstr ""
+msgstr "%(time)s validées."
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "%(time)s are waiting for the team to review."
-msgstr ""
+msgstr "%(time)s en attente de validation par l'équipe."
 
 #: apps/checkin/templates/checkin/code.html
 msgid "Check-in code"
-msgstr ""
+msgstr "Code de pointage"
 
 #: apps/checkin/templates/checkin/code.html
 msgid "Code to scan"
-msgstr ""
+msgstr "Code à scanner"
 
 #: apps/checkin/templates/checkin/code.html
 msgid "QR code for check-in"
-msgstr ""
+msgstr "Code QR de pointage"
 
 #: apps/checkin/templates/checkin/code.html
 msgid "Volunteers who joined this day scan the code with their phone camera."
-msgstr ""
+msgstr "Les bénévoles inscrits à cette journée scannent le code avec l'appareil photo de leur téléphone."
 
 #: apps/checkin/templates/checkin/code.html
 msgid "Check-in has closed for this day"
-msgstr ""
+msgstr "Le pointage est clos pour cette journée"
 
 #: apps/checkin/templates/checkin/code.html
 msgid "People can no longer check in or out. Volunteers can log hours by hand, and you verify them in the queue."
-msgstr ""
+msgstr "Les personnes ne peuvent plus pointer l'arrivée ni le départ. Les bénévoles peuvent saisir leurs heures manuellement, et vous les validez dans la file d'attente."
 
 #: apps/checkin/templates/checkin/code.html
 msgid "The code appears when check-in opens"
-msgstr ""
+msgstr "Le code apparaît à l'ouverture du pointage"
 
 #: apps/checkin/templates/checkin/code.html
 msgid "Back to the live board"
-msgstr ""
+msgstr "Retour au tableau en direct"
 
 #: apps/checkin/templates/checkin/code.html
 msgid "The code changes every %(seconds)s seconds, and a photo of it stops working after two minutes."
-msgstr ""
+msgstr "Le code change toutes les %(seconds)s secondes, et une photo de celui-ci cesse de fonctionner après deux minutes."
 
 #: apps/checkin/templates/checkin/code.html
 msgid "Check-in opens at %(time)s, half an hour before the day starts."
-msgstr ""
+msgstr "Le pointage ouvre à %(time)s, une demi-heure avant le début de la journée."
 
 #: apps/checkin/templates/checkin/qr.html
 msgid "This code has expired"
-msgstr ""
+msgstr "Ce code a expiré"
 
 #: apps/checkin/templates/checkin/qr.html
 msgid "Codes change every 30 seconds so they cannot be shared. Scan the code on the screen at the venue again."
-msgstr ""
+msgstr "Les codes changent toutes les 30 secondes pour ne pas pouvoir être partagés. Scannez à nouveau le code affiché sur place."
 
 #: apps/checkin/templates/checkin/qr.html
 msgid "Open the calendar"
-msgstr ""
+msgstr "Ouvrir le calendrier"
 
 #: apps/checkin/templates/checkin/qr.html
 msgid "Log in to check in"
-msgstr ""
+msgstr "Connectez-vous pour pointer"
 
 #: apps/checkin/templates/checkin/qr.html
 msgid "Open this volunteer day"
-msgstr ""
+msgstr "Ouvrir cette journée de bénévolat"
 
 #: apps/checkin/views.py
 msgid "You checked out. Your %(time)s are verified and now count."
-msgstr ""
+msgstr "Vous avez pointé votre départ. Vos %(time)s sont validées et comptent désormais."
 
 #: apps/checkin/views.py
 msgid "You checked out. Your %(time)s are waiting for the team to review (%(why)s)."
-msgstr ""
+msgstr "Vous avez pointé votre départ. Vos %(time)s attendent la validation de l'équipe (%(why)s)."
 
 #: apps/checkin/views.py
 msgid "You checked out. %(why)s"
-msgstr ""
+msgstr "Vous avez pointé votre départ. %(why)s"
 
 #: apps/checkin/views.py
 msgid "You are checked in. Check out when you leave."
-msgstr ""
+msgstr "Vous êtes pointé(e). Pointez votre départ en partant."
 
 #: apps/checkin/models.py
 msgid "Last reading inside the venue"
-msgstr ""
+msgstr "Dernière position relevée sur le lieu"
 
 #: apps/checkin/models.py
 msgid "A position reading during the stay was outside the venue radius"
-msgstr ""
+msgstr "Une position relevée pendant le séjour se trouvait en dehors du rayon du lieu"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "Position readings"
-msgstr ""
+msgstr "Relevés de position"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "%(inside)s inside, %(outside)s outside, %(none)s unusable"
-msgstr ""
+msgstr "%(inside)s à l'intérieur, %(outside)s à l'extérieur, %(none)s inutilisables"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "last inside at %(time)s"
-msgstr ""
+msgstr "dernier relevé à l'intérieur à %(time)s"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "Check-in compares your phone's position with the venue. We ask for your OK first, once."
-msgstr ""
+msgstr "Le pointage compare la position de votre téléphone avec le lieu. Nous vous demandons d'abord votre accord, une seule fois."
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "Without location the team reviews your hours."
-msgstr ""
+msgstr "Sans position, l'équipe valide vos heures."
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "Your phone's position is compared with the venue once, now, then dropped. Nothing follows you after you close this page."
-msgstr ""
+msgstr "La position de votre téléphone est comparée au lieu une seule fois, maintenant, puis supprimée. Rien ne vous suit après la fermeture de cette page."
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "Check out when you leave. Your phone's position is compared with the venue, then dropped."
-msgstr ""
+msgstr "Pointez votre départ en partant. La position de votre téléphone est comparée au lieu, puis supprimée."
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "Last checked:"
-msgstr ""
+msgstr "Dernière vérification :"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "You are checked in without location, so the team will review your hours. Check out when you leave."
-msgstr ""
+msgstr "Vous êtes pointé(e) sans position : l'équipe validera donc vos heures. Pointez votre départ en partant."
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "If you stayed until then, your hours are verified at once. If you stayed longer, change the end time and the team decides."
-msgstr ""
+msgstr "Si vous êtes resté jusqu'à cette heure, vos heures sont validées immédiatement. Si vous êtes resté plus longtemps, modifiez l'heure de fin et l'équipe décide."
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "Log my hours until then"
-msgstr ""
+msgstr "Saisir mes heures jusqu'à cette heure"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "While this page is open and on screen, the position is checked every %(minutes)s minutes and dropped each time."
-msgstr ""
+msgstr "Tant que cette page est ouverte et affichée, la position est vérifiée toutes les %(minutes)s minutes, puis supprimée à chaque fois."
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "You did not check out. Your last position reading inside the venue was at %(time)s."
-msgstr ""
+msgstr "Vous n'avez pas pointé votre départ. Votre dernier relevé de position à l'intérieur du lieu date de %(time)s."
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "Before your first check-in"
-msgstr ""
+msgstr "Avant votre premier pointage"
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "Check in with your location?"
-msgstr ""
+msgstr "Pointer avec votre position ?"
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "Your phone can prove you are at the venue, so your hours are verified without waiting for a person. We ask once."
-msgstr ""
+msgstr "Votre téléphone peut prouver que vous êtes sur le lieu, ce qui permet de valider vos heures sans attendre une personne. Nous ne demandons qu'une fois."
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "What happens to your location"
-msgstr ""
+msgstr "Ce qui advient de votre position"
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "Your phone's position is read when you check in, when you check out and, while the day's page is open and on screen, every 10 minutes in between."
-msgstr ""
+msgstr "La position de votre téléphone est relevée au moment du pointage d'arrivée, du pointage de départ et, tant que la page de la journée est ouverte et affichée, toutes les 10 minutes entre-temps."
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "Each position is compared with the venue and dropped. We never save it, and nothing is kept in your browser."
-msgstr ""
+msgstr "Chaque position est comparée au lieu, puis supprimée. Nous ne la conservons jamais, et rien n'est gardé dans votre navigateur."
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "We keep only whether you were inside or outside, how far from the venue pin, how accurate your phone said it was, how many readings were inside, outside or unusable, and when the last one inside was."
-msgstr ""
+msgstr "Nous conservons seulement si vous étiez à l'intérieur ou à l'extérieur, la distance par rapport au repère du lieu, la précision annoncée par votre téléphone, le nombre de relevés à l'intérieur, à l'extérieur ou inutilisables, et l'heure du dernier relevé à l'intérieur."
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "You and the nonprofit's team see those results, never a position. They are kept until you delete your account."
-msgstr ""
+msgstr "Vous et l'équipe de l'organisation voyez ces résultats, jamais une position. Ils sont conservés jusqu'à la suppression de votre compte."
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "If you forget to check out, the last reading inside the venue can end your hours."
-msgstr ""
+msgstr "Si vous oubliez de pointer votre départ, le dernier relevé à l'intérieur du lieu peut mettre fin à vos heures."
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "Nothing runs once you close or hide the page. There is no app and no background tracking."
-msgstr ""
+msgstr "Rien ne fonctionne une fois la page fermée ou masquée. Il n'y a ni application ni suivi en arrière-plan."
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "If you say no you can still check in. Your hours then wait for the nonprofit's team to verify them."
-msgstr ""
+msgstr "Si vous refusez, vous pouvez quand même pointer. Vos heures attendent alors la validation de l'équipe de l'organisation."
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "Read more on the privacy page"
-msgstr ""
+msgstr "En savoir plus sur la page de confidentialité"
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "Allow location and check in"
-msgstr ""
+msgstr "Autoriser la position et pointer"
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "Back to the volunteer day"
-msgstr ""
+msgstr "Retour à la journée de bénévolat"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "Ended"
-msgstr ""
+msgstr "Terminé"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "never checked out; the person ended these hours there"
-msgstr ""
+msgstr "jamais pointé au départ ; la personne a clôturé ces heures à cet endroit"

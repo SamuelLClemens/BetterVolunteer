@@ -271,15 +271,15 @@ msgstr "आपके खाते की सुरक्षा के लिए,
 
 #: apps/accounts/templates/account/base_confirm_code.html
 msgid "Confirm"
-msgstr ""
+msgstr "पुष्टि करें"
 
 #: apps/accounts/templates/account/base_confirm_code.html
 msgid "Request new code"
-msgstr ""
+msgstr "नया कोड मांगें"
 
 #: apps/accounts/templates/account/base_confirm_code.html
 msgid "Cancel"
-msgstr ""
+msgstr "रद्द करें"
 
 #: apps/accounts/templates/accounts/_waiting.html
 msgid "A sign-in code is waiting for you. <a href=\"%(waiting_url)s\">Finish entering your code</a> or start again below."
@@ -287,208 +287,208 @@ msgstr "आपके लिए एक लॉग इन कोड प्रती
 
 #: apps/accounts/middleware.py
 msgid "To protect your account, please log in again before changing how you sign in."
-msgstr ""
+msgstr "अपने खाते की सुरक्षा के लिए, साइन-इन का तरीका बदलने से पहले कृपया फिर से लॉग इन करें।"
 
 #: apps/accounts/templates/account/base_confirm_code.html
 msgid "We emailed %(recipient)s. If the email has a sign-in link, open it; it works on any device. If it shows a code, enter the code below. Both expire shortly."
-msgstr ""
+msgstr "हमने %(recipient)s पर ईमेल भेजा है। अगर ईमेल में साइन-इन लिंक है, तो उसे खोलें; वह किसी भी डिवाइस पर काम करता है। अगर उसमें कोड दिखता है, तो नीचे दिया गया कोड दर्ज करें। दोनों जल्द ही समाप्त हो जाते हैं।"
 
 #: apps/accounts/templates/account/email/account_already_exists_message.txt
 msgid "Open this link to sign in to it. It works once, for 15 minutes, on any device:"
-msgstr ""
+msgstr "साइन इन करने के लिए यह लिंक खोलें। यह एक बार, 15 मिनट के लिए, किसी भी डिवाइस पर काम करेगा:"
 
 #: apps/accounts/templates/account/email/account_already_exists_message.txt
 msgid "You can log in here:"
-msgstr ""
+msgstr "आप यहां लॉग इन कर सकते हैं:"
 
 #: apps/accounts/templates/account/email/account_already_exists_message.txt
 msgid "If this was not you, you can ignore this email."
-msgstr ""
+msgstr "अगर यह आपने नहीं किया, तो आप इस ईमेल को अनदेखा कर सकते हैं।"
 
 #: apps/accounts/templates/account/email/login_code_message.txt
 msgid "Open this link to sign in to Better Volunteer. It works once, for 15 minutes, on any device:"
-msgstr ""
+msgstr "Better Volunteer में साइन इन करने के लिए यह लिंक खोलें। यह एक बार, 15 मिनट के लिए, किसी भी डिवाइस पर काम करेगा:"
 
 #: apps/accounts/templates/account/email/login_code_message.txt
 msgid "Or, if you started on this computer, enter this code in the window you left open:"
-msgstr ""
+msgstr "या, अगर आपने इसी कंप्यूटर पर शुरुआत की थी, तो खुली हुई विंडो में यह कोड दर्ज करें:"
 
 #: apps/accounts/templates/account/email/login_code_message.txt
 msgid "Your sign-in code is listed below. Please enter it in your open browser window."
-msgstr ""
+msgstr "आपका साइन-इन कोड नीचे दिया गया है। कृपया इसे अपनी खुली हुई ब्राउज़र विंडो में दर्ज करें।"
 
 #: apps/accounts/templates/account/email/login_code_message.txt
 msgid "If you did not ask to sign in, you can ignore this email. Nobody can get into your account without it."
-msgstr ""
+msgstr "अगर आपने साइन इन करने का अनुरोध नहीं किया था, तो आप इस ईमेल को अनदेखा कर सकते हैं। इसके बिना कोई भी आपके खाते में प्रवेश नहीं कर सकता।"
 
 #: apps/accounts/templates/accounts/link_confirm.html
 msgid "Sign in"
-msgstr ""
+msgstr "साइन इन"
 
 #: apps/accounts/templates/accounts/link_confirm.html
 msgid "Sign me in"
-msgstr ""
+msgstr "मुझे साइन इन करें"
 
 #: apps/accounts/templates/accounts/link_confirm.html
 msgid "This link works once. If you did not ask for it, close this page."
-msgstr ""
+msgstr "यह लिंक केवल एक बार काम करता है। अगर आपने इसका अनुरोध नहीं किया, तो यह पेज बंद कर दें।"
 
 #: apps/accounts/templates/accounts/link_confirm.html
 msgid "Sign in to Better Volunteer as <strong>%(email)s</strong>?"
-msgstr ""
+msgstr "<strong>%(email)s</strong> के रूप में Better Volunteer में साइन इन करें?"
 
 #: apps/accounts/templates/accounts/link_expired.html
 msgid "Sign-in link"
-msgstr ""
+msgstr "साइन-इन लिंक"
 
 #: apps/accounts/templates/accounts/link_expired.html
 msgid "This link no longer works"
-msgstr ""
+msgstr "यह लिंक अब काम नहीं करता"
 
 #: apps/accounts/templates/accounts/link_expired.html
 msgid "A sign-in link works once and only for 15 minutes. Ask for a new one and use the newest email."
-msgstr ""
+msgstr "साइन-इन लिंक केवल एक बार और केवल 15 मिनट के लिए काम करता है। नया लिंक मांगें और सबसे नई ईमेल का उपयोग करें।"
 
 #: apps/accounts/templates/accounts/link_expired.html
 msgid "Get a new link"
-msgstr ""
+msgstr "नया लिंक प्राप्त करें"
 
 #: apps/accounts/templates/accounts/login.html
 msgid "Enter your email address and we will email you a link that signs you in. There is no password to remember."
-msgstr ""
+msgstr "अपना ईमेल पता दर्ज करें, और हम आपको एक लिंक भेजेंगे जिससे आप साइन इन कर सकेंगे। याद रखने के लिए कोई पासवर्ड नहीं है।"
 
 #: apps/accounts/templates/accounts/login.html
 msgid "Email me a sign-in link"
-msgstr ""
+msgstr "मुझे ईमेल से साइन-इन लिंक भेजें"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "With a passkey you can log in with your fingerprint, face or screen lock, without waiting for an email."
-msgstr ""
+msgstr "पासकी के साथ आप फ़िंगरप्रिंट, चेहरे या स्क्रीन लॉक से बिना ईमेल का इंतज़ार किए साइन इन कर सकते हैं।"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Authenticator app"
-msgstr ""
+msgstr "ऑथेंटिकेटर ऐप"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "On. After your emailed link you enter a 6-digit code from your authenticator app."
-msgstr ""
+msgstr "चालू। ईमेल वाले लिंक के बाद आप अपने ऑथेंटिकेटर ऐप से 6 अंकों का कोड दर्ज करते हैं।"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Recovery codes"
-msgstr ""
+msgstr "रिकवरी कोड"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Turn off"
-msgstr ""
+msgstr "बंद करें"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Add one more step for extra safety: after your emailed link you enter a 6-digit code from an app such as Google Authenticator."
-msgstr ""
+msgstr "अतिरिक्त सुरक्षा के लिए एक और चरण जोड़ें: ईमेल वाले लिंक के बाद Google Authenticator जैसे ऐप से 6 अंकों का कोड दर्ज करें।"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Set up an authenticator app"
-msgstr ""
+msgstr "ऑथेंटिकेटर ऐप सेट अप करें"
 
 #: apps/accounts/templates/mfa/authenticate.html
 msgid "One more step"
-msgstr ""
+msgstr "एक और चरण"
 
 #: apps/accounts/templates/mfa/authenticate.html
 msgid "Enter the 6-digit code from your authenticator app. If you lost your phone, enter one of your recovery codes."
-msgstr ""
+msgstr "अपने ऑथेंटिकेटर ऐप से 6 अंकों का कोड दर्ज करें। अगर आपका फ़ोन खो गया है, तो अपने रिकवरी कोड में से कोई एक दर्ज करें।"
 
 #: apps/accounts/templates/mfa/recovery_codes/generate.html
 msgid "Make new recovery codes?"
-msgstr ""
+msgstr "नए रिकवरी कोड बनाएं?"
 
 #: apps/accounts/templates/mfa/recovery_codes/generate.html
 msgid "Your current codes will stop working."
-msgstr ""
+msgstr "आपके मौजूदा कोड काम करना बंद कर देंगे।"
 
 #: apps/accounts/templates/mfa/recovery_codes/generate.html
 msgid "You will get ten codes. Each works once."
-msgstr ""
+msgstr "आपको दस कोड मिलेंगे। हर कोड एक बार काम करता है।"
 
 #: apps/accounts/templates/mfa/recovery_codes/generate.html
 msgid "Make new codes"
-msgstr ""
+msgstr "नए कोड बनाएं"
 
 #: apps/accounts/templates/mfa/recovery_codes/index.html
 msgid "If you lose your phone, type one of these codes instead of the app code. Each code works once. Keep them somewhere safe and private, such as a password manager or a printout."
-msgstr ""
+msgstr "अगर आपका फ़ोन खो जाए, तो ऐप के कोड की जगह इनमें से कोई एक कोड दर्ज करें। हर कोड एक बार काम करता है। इन्हें किसी सुरक्षित और निजी जगह पर रखें, जैसे पासवर्ड मैनेजर या प्रिंटआउट।"
 
 #: apps/accounts/templates/mfa/recovery_codes/index.html
 msgid "Download the codes"
-msgstr ""
+msgstr "कोड डाउनलोड करें"
 
 #: apps/accounts/templates/mfa/recovery_codes/index.html
 msgid "Codes left: %(unused)s of %(total)s."
-msgstr ""
+msgstr "बचे हुए कोड: %(total)s में से %(unused)s।"
 
 #: apps/accounts/templates/mfa/totp/activate_form.html
 msgid "After you open your emailed link, the app gives you a 6-digit code as one more step. Anyone who only has your email cannot get in."
-msgstr ""
+msgstr "ईमेल वाला लिंक खोलने के बाद ऐप एक और चरण के रूप में 6 अंकों का कोड मांगता है। जिसके पास केवल आपका ईमेल है, वह प्रवेश नहीं कर सकता।"
 
 #: apps/accounts/templates/mfa/totp/activate_form.html
 msgid "Install an authenticator app on your phone, such as Google Authenticator, Microsoft Authenticator, Authy or 1Password."
-msgstr ""
+msgstr "अपने फ़ोन में कोई ऑथेंटिकेटर ऐप इंस्टॉल करें, जैसे Google Authenticator, Microsoft Authenticator, Authy या 1Password।"
 
 #: apps/accounts/templates/mfa/totp/activate_form.html
 msgid "In the app, add an account and scan this picture."
-msgstr ""
+msgstr "ऐप में एक खाता जोड़ें और यह चित्र स्कैन करें।"
 
 #: apps/accounts/templates/mfa/totp/activate_form.html
 msgid "QR code for your authenticator app"
-msgstr ""
+msgstr "आपके ऑथेंटिकेटर ऐप के लिए QR कोड"
 
 #: apps/accounts/templates/mfa/totp/activate_form.html
 msgid "Cannot scan? Type this key into the app instead:"
-msgstr ""
+msgstr "स्कैन नहीं हो रहा? इसके बजाय यह कुंजी ऐप में दर्ज करें:"
 
 #: apps/accounts/templates/mfa/totp/activate_form.html
 msgid "Turn on the authenticator app"
-msgstr ""
+msgstr "ऑथेंटिकेटर ऐप चालू करें"
 
 #: apps/accounts/templates/mfa/totp/deactivate_form.html
 msgid "Turn off the authenticator app?"
-msgstr ""
+msgstr "ऑथेंटिकेटर ऐप बंद करें?"
 
 #: apps/accounts/templates/mfa/totp/deactivate_form.html
 msgid "You will no longer be asked for a code after your emailed link. Your recovery codes stop working too."
-msgstr ""
+msgstr "ईमेल वाले लिंक के बाद अब आपसे कोड नहीं मांगा जाएगा। आपके रिकवरी कोड भी काम करना बंद कर देंगे।"
 
 #: apps/accounts/templates/mfa/totp/deactivate_form.html
 msgid "Turn it off"
-msgstr ""
+msgstr "बंद करें"
 
 #: apps/accounts/templates/mfa/totp/deactivate_form.html
 msgid "Keep it on"
-msgstr ""
+msgstr "चालू रखें"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Notices"
-msgstr ""
+msgstr "सूचनाएं"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Choose which notices also reach your email. They always appear in the app."
-msgstr ""
+msgstr "चुनें कि कौन-सी सूचनाएं आपके ईमेल पर भी आएं। ये हमेशा ऐप में दिखती हैं।"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Email choices"
-msgstr ""
+msgstr "ईमेल विकल्प"
 
 #: apps/accounts/adapter.py
 msgid "Better Volunteer is open by invitation. Use the email address your invitation was sent to."
-msgstr ""
+msgstr "Better Volunteer केवल निमंत्रण से उपलब्ध है। उसी ईमेल पते का उपयोग करें जिस पर आपका निमंत्रण भेजा गया था।"
 
 #: apps/accounts/templates/accounts/join.html
 msgid "Join"
-msgstr ""
+msgstr "जुड़ें"
 
 #: apps/accounts/forms.py
 msgid "Your city (optional)"
-msgstr ""
+msgstr "आपका शहर (वैकल्पिक)"
 
 #: apps/accounts/forms.py
 msgid "Used only to show you volunteer days near you."
-msgstr ""
+msgstr "इसका उपयोग केवल आपके पास के स्वयंसेवा दिवस दिखाने के लिए होता है।"
