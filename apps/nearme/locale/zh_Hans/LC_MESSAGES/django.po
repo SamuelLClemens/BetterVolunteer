@@ -7,207 +7,207 @@ msgstr ""
 
 #: apps/nearme/forms.py
 msgid "Cause"
-msgstr ""
+msgstr "类别"
 
 #: apps/nearme/forms.py
 msgid "Distance"
-msgstr ""
+msgstr "距离"
 
 #: apps/nearme/forms.py
 msgid "Any cause"
-msgstr ""
+msgstr "任何类别"
 
 #: apps/nearme/forms.py
 msgid "%(n)d miles"
-msgstr ""
+msgstr "%(n)d 英里"
 
 #: apps/nearme/forms.py
 msgid "%(n)d km"
-msgstr ""
+msgstr "%(n)d 公里"
 
 #: apps/nearme/forms.py
 msgid "ZIP code or city"
-msgstr ""
+msgstr "邮政编码或城市"
 
 #: apps/nearme/forms.py
 msgid "City"
-msgstr ""
+msgstr "城市"
 
 #: apps/nearme/forms.py
 msgid "Causes"
-msgstr ""
+msgstr "公益领域"
 
 #: apps/nearme/forms.py
 msgid "Up to five. Volunteers searching by cause find you here."
-msgstr ""
+msgstr "最多五项。按类别搜索的志愿者可在此找到您。"
 
 #: apps/nearme/services.py
 msgid "Only owners and admins can change this."
-msgstr ""
+msgstr "只有所有者和管理员可以更改此项。"
 
 #: apps/nearme/services.py
 msgid "Choose at most %(n)d causes."
-msgstr ""
+msgstr "最多选择 %(n)d 个类别。"
 
 #: apps/nearme/templates/nearme/_card.html
 msgid "Next volunteer day: %(title)s, %(when)s"
-msgstr ""
+msgstr "下一个志愿日：%(title)s，%(when)s"
 
 #: apps/nearme/templates/nearme/causes.html
 msgid "Your causes"
-msgstr ""
+msgstr "您的公益领域"
 
 #: apps/nearme/templates/nearme/causes.html
 msgid "Choose the causes you serve. Volunteers who search by cause find you, near them."
-msgstr ""
+msgstr "请选择您所服务的公益领域。按类别搜索的志愿者会在其附近找到您。"
 
 #: apps/nearme/templates/nearme/causes.html
 msgid "Save"
-msgstr ""
+msgstr "保存"
 
 #: apps/nearme/templates/nearme/causes.html
 msgid "Only owners and admins can change this page."
-msgstr ""
+msgstr "只有所有者和管理员可以更改此页面。"
 
 #: apps/nearme/templates/nearme/causes.html
 msgid "Back to your page"
-msgstr ""
+msgstr "返回您的页面"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Find nonprofits that fit what you care about and are close to you. Type a city or ZIP code, or let your browser sort the list. Your location is never stored."
-msgstr ""
+msgstr "查找符合您关注领域且距离您较近的非营利组织。输入城市或邮政编码，或让浏览器为列表排序。我们从不存储您的位置。"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Find nonprofits"
-msgstr ""
+msgstr "查找非营利组织"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Search"
-msgstr ""
+msgstr "搜索"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Use my location"
-msgstr ""
+msgstr "使用我的位置"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Finding your location…"
-msgstr ""
+msgstr "正在定位您的位置…"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Closest first. Your location stays in this browser; we never receive it."
-msgstr ""
+msgstr "按距离由近到远排序。您的位置只保留在本浏览器中，我们从不接收。"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Location is blocked. Allow it in your browser, or type a city or ZIP code."
-msgstr ""
+msgstr "位置权限已被禁止。请在浏览器中允许，或输入城市或邮政编码。"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "We could not find your location. Type a city or ZIP code instead."
-msgstr ""
+msgstr "无法确定您的位置。请改为输入城市或邮政编码。"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "{distance} from you"
-msgstr ""
+msgstr "距您 {distance}"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "No nonprofits within {distance} of you. Try a wider distance."
-msgstr ""
+msgstr "您 {distance} 范围内没有非营利组织。请尝试更大的距离。"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "We could not find that place. Try a five-digit ZIP code, or a city such as Austin, TX."
-msgstr ""
+msgstr "无法找到该地点。请尝试五位数邮政编码，或城市名称，例如 Austin, TX。"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "We could not find that city. Try its name in English or Hebrew."
-msgstr ""
+msgstr "无法找到该城市。请尝试使用英文或希伯来文名称。"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Places: GeoNames, CC BY 4.0."
-msgstr ""
+msgstr "地名数据：GeoNames，CC BY 4.0。"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "%(count)s nonprofit"
 msgid_plural "%(count)s nonprofits"
-msgstr[0] ""
+msgstr[0] "%(count)s 个非营利组织"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Showing the nearest %(shown)s. Narrow the cause or the distance to see the rest."
-msgstr ""
+msgstr "显示最近的 %(shown)s 个。缩小类别或距离以查看其余结果。"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Showing the first %(shown)s by name. Choose a cause, or type a city or ZIP code, to narrow the list."
-msgstr ""
+msgstr "按名称显示前 %(shown)s 个。选择一个类别，或输入城市或邮政编码，以缩小列表范围。"
 
 #: apps/nearme/views.py
 msgid "%(n)d mi"
-msgstr ""
+msgstr "%(n)d 英里"
 
 #: apps/nearme/views.py
 msgid "Your causes are saved."
-msgstr ""
+msgstr "您的公益领域已保存。"
 
 #: apps/nearme/templates/nearme/_card.html
 msgid "%(distance)s away"
-msgstr ""
+msgstr "距离 %(distance)s"
 
 #: apps/nearme/views.py
 msgid "under 1 mi"
-msgstr ""
+msgstr "不到 1 英里"
 
 #: apps/nearme/views.py
 msgid "under 1 km"
-msgstr ""
+msgstr "不到 1 公里"
 
 #: apps/nearme/forms.py
 msgid "Show"
-msgstr ""
+msgstr "显示"
 
 #: apps/nearme/forms.py
 msgid "Nonprofits"
-msgstr ""
+msgstr "非营利组织"
 
 #: apps/nearme/forms.py
 msgid "Volunteer days"
-msgstr ""
+msgstr "志愿活动日"
 
 #: apps/nearme/forms.py
 msgid "Perks"
-msgstr ""
+msgstr "福利"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Near you"
-msgstr ""
+msgstr "附近"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Find nonprofits, volunteer days and perks that fit what you care about and are close to you."
-msgstr ""
+msgstr "查找符合您关注领域且距离您较近的非营利组织、志愿活动日和福利。"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Nothing matches within that distance yet."
-msgstr ""
+msgstr "该距离范围内暂无匹配结果。"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Nothing matches yet."
-msgstr ""
+msgstr "暂无匹配结果。"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Nonprofits are still adding their volunteer days."
-msgstr ""
+msgstr "非营利组织仍在添加其志愿活动日。"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "The closest nonprofits to you, however far:"
-msgstr ""
+msgstr "离您最近的非营利组织，无论距离多远："
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Tell us when something opens near you"
-msgstr ""
+msgstr "有附近新开放的机会时请通知我们"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "%(count)s volunteer day"
 msgid_plural "%(count)s volunteer days"
-msgstr[0] ""
+msgstr[0] "%(count)s 个志愿活动日"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "%(count)s perk"
 msgid_plural "%(count)s perks"
-msgstr[0] ""
+msgstr[0] "%(count)s 项福利"

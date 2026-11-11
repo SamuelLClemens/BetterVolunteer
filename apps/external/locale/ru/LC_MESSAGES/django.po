@@ -7,127 +7,127 @@ msgstr ""
 
 #: apps/external/services.py
 msgid "Use the https address of your calendar (an .ics link)."
-msgstr ""
+msgstr "Укажите адрес https вашего календаря (ссылка .ics)."
 
 #: apps/external/services.py
 msgid "That address did not give us a calendar file."
-msgstr ""
+msgstr "По этому адресу не нашлось файла календаря."
 
 #: apps/external/services.py
 msgid "That calendar file is too large."
-msgstr ""
+msgstr "Файл календаря слишком большой."
 
 #: apps/external/services.py
 msgid "We could not read that calendar. Check the address and try again."
-msgstr ""
+msgstr "Не удалось прочитать этот календарь. Проверьте адрес и попробуйте снова."
 
 #: apps/external/services.py
 msgid "You cannot change this organization's calendar."
-msgstr ""
+msgstr "Вы не можете изменить календарь этой организации."
 
 #: apps/external/services.py
 msgid "Too many tries. Please wait an hour."
-msgstr ""
+msgstr "Слишком много попыток. Подождите час."
 
 #: apps/external/services.py
 msgid "The calendar was read a moment ago. Please try again in a few minutes."
-msgstr ""
+msgstr "Календарь был прочитан только что. Попробуйте снова через несколько минут."
 
 #: apps/external/templates/external/_card.html
 msgid "All day"
-msgstr ""
+msgstr "Весь день"
 
 #: apps/external/templates/external/_card.html
 msgid "See it on their calendar"
-msgstr ""
+msgstr "Смотреть в их календаре"
 
 #: apps/external/templates/external/_card.html
 msgid "Listed from %(name)s’s own calendar. Better Volunteer has not checked this day, and hours here are not verified by us."
-msgstr ""
+msgstr "Указано из собственного календаря организации %(name)s. Better Volunteer не проверял этот день, и часы здесь нами не подтверждаются."
 
 #: apps/external/templates/external/_section.html
 msgid "Listed from organisations’ own calendars"
-msgstr ""
+msgstr "Указано из собственных календарей организаций"
 
 #: apps/external/templates/external/_section.html
 msgid "These days are not posted on Better Volunteer. You sign up with the organisation, and the hours are not verified here."
-msgstr ""
+msgstr "Эти дни не размещены на Better Volunteer. Вы записываетесь непосредственно в организацию, а часы здесь не проверяются."
 
 #: apps/external/templates/external/feed.html
 msgid "Your calendar"
-msgstr ""
+msgstr "Ваш календарь"
 
 #: apps/external/templates/external/feed.html
 msgid "List days from your own calendar"
-msgstr ""
+msgstr "Публиковать дни из вашего календаря"
 
 #: apps/external/templates/external/feed.html
 msgid "Add the address of your public calendar and the coming volunteer days in it appear on Better Volunteer’s Calendar and Explore pages, marked as listed from your calendar and linked back to it. We read it about once a day, never log in to anything and never copy anything but each day’s title, date, place and a short summary. These days are not volunteer days posted here: people sign up with you, and hours are not verified by us."
-msgstr ""
+msgstr "Добавьте адрес вашего публичного календаря, и предстоящие дни волонтёрства из него появятся на страницах «Календарь» и «Обзор» Better Volunteer с пометкой, что они взяты из вашего календаря, и со ссылкой на него. Мы читаем его примерно раз в день, никуда не входим и копируем только название, дату, место и краткое описание каждого дня. Эти дни не размещаются здесь как вакансии: люди записываются непосредственно к вам, а часы мы не проверяем."
 
 #: apps/external/templates/external/feed.html
 msgid "Your calendar address"
-msgstr ""
+msgstr "Адрес вашего календаря"
 
 #: apps/external/templates/external/feed.html
 msgid "Add your calendar address"
-msgstr ""
+msgstr "Добавить адрес календаря"
 
 #: apps/external/templates/external/feed.html
 msgid "Save and read it now"
-msgstr ""
+msgstr "Сохранить и прочитать сейчас"
 
 #: apps/external/templates/external/feed.html
 msgid "Add and read it now"
-msgstr ""
+msgstr "Добавить и прочитать сейчас"
 
 #: apps/external/templates/external/feed.html
 msgid "Only owners and admins of an approved nonprofit can change the calendar."
-msgstr ""
+msgstr "Изменять календарь могут только владельцы и администраторы одобренной некоммерческой организации."
 
 #: apps/external/templates/external/feed.html
 msgid "What we last read"
-msgstr ""
+msgstr "Что мы прочитали в последний раз"
 
 #: apps/external/templates/external/feed.html
 msgid "Not read successfully yet."
-msgstr ""
+msgstr "Пока не прочитан успешно."
 
 #: apps/external/templates/external/feed.html
 msgid "The last try did not work. The days already listed stay for up to a week; check the address."
-msgstr ""
+msgstr "Последняя попытка не удалась. Уже указанные дни остаются не более недели; проверьте адрес."
 
 #: apps/external/templates/external/feed.html
 msgid "Read it again"
-msgstr ""
+msgstr "Прочитать снова"
 
 #: apps/external/templates/external/feed.html
 msgid "Stop listing my calendar"
-msgstr ""
+msgstr "Прекратить публикацию моего календаря"
 
 #: apps/external/templates/external/feed.html
 msgid "Back to your dashboard"
-msgstr ""
+msgstr "Вернуться на панель управления"
 
 #: apps/external/templates/external/feed.html
 msgid "%(count)s coming day listed, read %(when)s."
 msgid_plural "%(count)s coming days listed, read %(when)s."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%(count)s предстоящий день в списке, календарь прочитан %(when)s."
+msgstr[1] "%(count)s предстоящих дня в списке, календарь прочитан %(when)s."
+msgstr[2] "%(count)s предстоящих дней в списке, календарь прочитан %(when)s."
 
 #: apps/external/views.py
 msgid "Calendar address"
-msgstr ""
+msgstr "Адрес календаря"
 
 #: apps/external/views.py
 msgid "The https address of your public calendar (an .ics link, or webcal://). Google Calendar, Outlook and most volunteer tools give you one."
-msgstr ""
+msgstr "Адрес https вашего публичного календаря (ссылка .ics или webcal://). Такой адрес дают Google Календарь, Outlook и большинство инструментов для волонтёров."
 
 #: apps/external/views.py
 msgid "Your calendar was read. Its coming days are listed."
-msgstr ""
+msgstr "Календарь прочитан. Его предстоящие дни указаны."
 
 #: apps/external/views.py
 msgid "Your calendar is no longer listed."
-msgstr ""
+msgstr "Ваш календарь больше не публикуется."
