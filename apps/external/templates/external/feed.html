@@ -1,0 +1,38 @@
+{# Organisation's calendar page: add the calendar address, read it again, stop listing from it. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Your calendar" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}">{% endblock %}
+{% block content %}
+<h1>{% translate "List days from your own calendar" %}</h1>
+<p class="auth-intro">{% translate "Add the address of your public calendar and the coming volunteer days in it appear on Better Volunteer’s Calendar and Explore pages, marked as listed from your calendar and linked back to it. We read it about once a day, never log in to anything and never copy anything but each day’s title, date, place and a short summary. These days are not volunteer days posted here: people sign up with you, and hours are not verified by us." %}</p>
+
+{% if can %}
+<section class="panel" aria-labelledby="add-title">
+  <h2 id="add-title">{% if source %}{% translate "Your calendar address" %}{% else %}{% translate "Add your calendar address" %}{% endif %}</h2>
+  <form class="form" method="post" action="{% url 'external:feed' org=org.slug %}">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="save">
+    {% include "accounts/_fields.html" %}
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% if source %}{% translate "Save and read it now" %}{% else %}{% translate "Add and read it now" %}{% endif %}</button></div>
+  </form>
+</section>
+{% else %}
+<p class="auth-intro">{% translate "Only owners and admins of an approved nonprofit can change the calendar." %}</p>
+{% endif %}
+
+{% if source %}
+<section class="panel" aria-labelledby="state-title">
+  <h2 id="state-title">{% translate "What we last read" %}</h2>
+  {% if source.last_ok_at %}<p>{% blocktranslate trimmed count count=source.last_count with when=source.last_ok_at|date:"DATETIME_FORMAT" %}{{ count }} coming day listed, read {{ when }}.{% plural %}{{ count }} coming days listed, read {{ when }}.{% endblocktranslate %}</p>
+  {% else %}<p>{% translate "Not read successfully yet." %}</p>{% endif %}
+  {% if source.last_error %}<p class="help" role="status">{% translate "The last try did not work. The days already listed stay for up to a week; check the address." %}</p>{% endif %}
+  {% if can %}<div class="team-controls">
+    <form method="post" action="{% url 'external:feed' org=org.slug %}">{% csrf_token %}<input type="hidden" name="action" value="refresh"><button class="btn btn-ghost" type="submit">{% translate "Read it again" %}</button></form>
+    <form method="post" action="{% url 'external:feed' org=org.slug %}">{% csrf_token %}<input type="hidden" name="action" value="remove"><button class="btn btn-danger" type="submit">{% translate "Stop listing my calendar" %}</button></form>
+  </div>{% endif %}
+</section>
+{% endif %}
+<p class="proof-back"><a href="{% url 'orgs:dashboard' org=org.slug %}">{% translate "Back to your dashboard" %}</a></p>
+{% endblock %}

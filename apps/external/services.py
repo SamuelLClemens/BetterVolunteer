@@ -1,0 +1,141 @@
+"""Rules for calendar feeds (slice R1b): who may add one, what is listed to visitors, and what is counted. Days from a feed reach the launch gate of Explore and Calendar only; hours, levels, sign-ups, reminders, the L9 release rule and every business number read `events.Event` and never this module."""
+
+from datetime import timedelta
+
+from django.db.models import Q
+from django.urls import reverse
+from django.utils import timezone
+from django.utils.translation import gettext as _
+
+from apps.orgs import services as orgs
+from apps.orgs.services import RuleError
+from apps.waitlist import throttle
+
+from . import config, importer, netguard
+from .icsparse import FALLBACK_ZONES
+from .models import ExternalDay, ExternalSource
+
+MESSAGES = {
+    "bad_url": lambda: _("Use the https address of your calendar (an .ics link)."),
+    "not_calendar": lambda: _("That address did not give us a calendar file."),
+    "too_big": lambda: _("That calendar file is too large."),
+}
+
+
+def may_manage(user, org):
+    """An owner or admin of an approved nonprofit in one of the two markets, while the switch is on."""
+    role = orgs.role_of(user, org)
+    return (
+        config.enabled()
+        and org.kind == "nonprofit"
+        and org.is_approved
+        and org.country in FALLBACK_ZONES
+        and orgs.may_edit(role)
+    )
+
+
+def dashboard_url(org, role):
+    """The address of the feed page for the dashboard, or "" when it is not offered."""
+    ok = config.enabled() and org.kind == "nonprofit" and org.is_approved
+    if ok and org.country in FALLBACK_ZONES and orgs.may_edit(role):
+        return reverse("external:feed", kwargs={"org": org.slug})
+    return ""
+
+
+def normalise(text):
+    """The address as typed, with `webcal://` (what calendar apps copy) read as https."""
+    text = (text or "").strip()
+    if text.lower().startswith("webcal://"):
+        text = "https://" + text[9:]
+    return text
+
+
+def _explain(code):
+    make = MESSAGES.get(code)
+    return (
+        make() if make else _("We could not read that calendar. Check the address and try again.")
+    )
+
+
+def save(user, org, text):
+    """Keep the address and read it once now. Returns (source, code). A different address withdraws the days of the old one."""
+    if not may_manage(user, org):
+        raise RuleError(_("You cannot change this organization's calendar."))
+    if not throttle.hit("feed-add", user.pk, config.settings().add_tries_per_hour, 3600):
+        raise RuleError(_("Too many tries. Please wait an hour."))
+    url = normalise(text)
+    try:
+        netguard.check_url(url)
+    except netguard.FetchError as error:
+        raise RuleError(_explain(error.code)) from None
+    source, made = ExternalSource.objects.get_or_create(
+        org=org, defaults={"url": url, "added_by": user}
+    )
+    if not made and source.url != url:
+        source.days.filter(status="active").update(status="withdrawn")
+        source.url, source.added_by, source.failures, source.last_error = url, user, 0, ""
+        source.save(update_fields=["url", "added_by", "failures", "last_error"])
+    source.enabled = True
+    source.save(update_fields=["enabled"])
+    return source, importer.refresh(source)
+
+
+def explain(code):
+    return "" if code == "ok" else _explain(code)
+
+
+def refresh_now(user, org):
+    """Read the calendar again now, at most once every few minutes."""
+    source = getattr(org, "calendar_feed", None) if may_manage(user, org) else None
+    if source is None:
+        raise RuleError(_("You cannot change this organization's calendar."))
+    wait = timedelta(minutes=config.settings().manual_refresh_minutes)
+    if source.last_try_at and timezone.now() - source.last_try_at < wait:
+        raise RuleError(_("The calendar was read a moment ago. Please try again in a few minutes."))
+    if not throttle.hit("feed-refresh", user.pk, 10, 3600):
+        raise RuleError(_("Too many tries. Please wait an hour."))
+    return source, importer.refresh(source)
+
+
+def remove(user, org):
+    """Stop listing from this calendar: the address and its days go at once."""
+    if not orgs.may_edit(orgs.role_of(user, org)):
+        raise RuleError(_("You cannot change this organization's calendar."))
+    ExternalSource.objects.filter(org=org).delete()
+
+
+def listed(market):
+    """Days from feeds that people may see in this market: active, not expired, source on, organisation approved and in this country (M1: never the other one)."""
+    if not config.enabled() or market not in FALLBACK_ZONES:
+        return ExternalDay.objects.none()
+    now = timezone.now()
+    return (
+        ExternalDay.objects.filter(
+            status="active",
+            expires_at__gt=now,
+            source__enabled=True,
+            source__org__status="approved",
+            source__org__country=market,
+        )
+        .filter(Q(ends_at__gt=now) | Q(ends_at__isnull=True, starts_at__gt=now - timedelta(days=1)))
+        .select_related("source__org")
+        .order_by("starts_at", "id")
+    )
+
+
+def upcoming(market, limit=None):
+    limit = limit or config.settings().shown_per_page
+    return list(listed(market)[:limit])
+
+
+def in_month(market, year, month, only_date=None):
+    """The days on a month's calendar (or one date), by the day's own date."""
+    days = listed(market).filter(local_date__year=year, local_date__month=month)
+    if only_date:
+        days = days.filter(local_date=only_date)
+    return list(days[: config.settings().shown_per_page])
+
+
+def count(market):
+    """How many days a market has from feeds: used by the launch gate only (apps/core/launch.py)."""
+    return listed(market).count()

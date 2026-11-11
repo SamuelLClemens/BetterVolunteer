@@ -1,0 +1,67 @@
+"""Days listed from an organisation's own calendar: the feed address an approved organisation adds, and the days read from it. Nothing else in the site points at these rows (a test walks every relation)."""
+
+from django.conf import settings
+from django.db import models
+
+
+class ExternalSource(models.Model):
+    """One calendar address an approved organisation gave us. The market is the organisation's country, read when shown."""
+
+    org = models.OneToOneField(
+        "orgs.Organization", on_delete=models.CASCADE, related_name="calendar_feed"
+    )
+    url = models.URLField(max_length=500)
+    enabled = models.BooleanField(default=True)  # staff can switch one source off at once
+    added_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    added_at = models.DateTimeField(auto_now_add=True)
+    last_try_at = models.DateTimeField(null=True, blank=True)
+    last_ok_at = models.DateTimeField(null=True, blank=True)
+    last_error = models.CharField(max_length=20, blank=True)  # a short code, never a response body
+    last_count = models.PositiveIntegerField(default=0)
+    failures = models.PositiveSmallIntegerField(default=0)  # in a row
+
+    def __str__(self):
+        return f"{self.org.name} calendar"
+
+
+class ExternalDay(models.Model):
+    """One dated opportunity read from a source. No organiser data, no raw payload; reloadable from the source."""
+
+    STATUSES = [
+        ("active", "Active"),
+        ("withdrawn", "Withdrawn"),  # the source dropped it
+        ("hidden", "Hidden"),  # staff hid it; an import never brings it back
+        ("removal_requested", "Removal requested"),
+    ]
+    source = models.ForeignKey(ExternalSource, on_delete=models.CASCADE, related_name="days")
+    external_id = models.CharField(
+        max_length=64
+    )  # a hash of the feed's id and start: unique per source
+    title = models.CharField(max_length=120)
+    summary = models.CharField(max_length=300, blank=True)
+    place = models.CharField(max_length=150, blank=True)
+    starts_at = models.DateTimeField()
+    ends_at = models.DateTimeField(null=True, blank=True)
+    timezone = models.CharField(max_length=64)
+    all_day = models.BooleanField(default=False)
+    local_date = models.DateField()  # the day on its own clock; the calendar places it here
+    original_url = models.URLField(
+        max_length=500, blank=True
+    )  # the day's own page when the feed names one
+    first_seen_at = models.DateTimeField(auto_now_add=True)
+    last_seen_at = models.DateTimeField()
+    expires_at = models.DateTimeField()
+    status = models.CharField(max_length=20, choices=STATUSES, default="active")
+    content_hash = models.CharField(max_length=64)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["source", "external_id"], name="one_row_per_feed_day")
+        ]
+        indexes = [models.Index(fields=["status", "expires_at"], name="external_live")]
+        ordering = ["starts_at", "id"]
+
+    def __str__(self):
+        return self.title

@@ -45,6 +45,8 @@
   {% endif %}
 </section>
 
+{% include "external/_section.html" %}
+
 {% include "pages/_how.html" %}
 {% endblock %}
 {% block scripts %}{% if search.days %}<script src="{% static 'events/vendor/maplibre/maplibre-gl-csp.js' %}" defer></script>

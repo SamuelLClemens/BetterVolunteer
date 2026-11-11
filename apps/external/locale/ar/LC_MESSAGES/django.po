@@ -1,0 +1,136 @@
+#
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/external/services.py
+msgid "Use the https address of your calendar (an .ics link)."
+msgstr ""
+
+#: apps/external/services.py
+msgid "That address did not give us a calendar file."
+msgstr ""
+
+#: apps/external/services.py
+msgid "That calendar file is too large."
+msgstr ""
+
+#: apps/external/services.py
+msgid "We could not read that calendar. Check the address and try again."
+msgstr ""
+
+#: apps/external/services.py
+msgid "You cannot change this organization's calendar."
+msgstr ""
+
+#: apps/external/services.py
+msgid "Too many tries. Please wait an hour."
+msgstr ""
+
+#: apps/external/services.py
+msgid "The calendar was read a moment ago. Please try again in a few minutes."
+msgstr ""
+
+#: apps/external/templates/external/_card.html
+msgid "All day"
+msgstr ""
+
+#: apps/external/templates/external/_card.html
+msgid "See it on their calendar"
+msgstr ""
+
+#: apps/external/templates/external/_card.html
+msgid "Listed from %(name)s’s own calendar. Better Volunteer has not checked this day, and hours here are not verified by us."
+msgstr ""
+
+#: apps/external/templates/external/_section.html
+msgid "Listed from organisations’ own calendars"
+msgstr ""
+
+#: apps/external/templates/external/_section.html
+msgid "These days are not posted on Better Volunteer. You sign up with the organisation, and the hours are not verified here."
+msgstr ""
+
+#: apps/external/templates/external/feed.html
+msgid "Your calendar"
+msgstr ""
+
+#: apps/external/templates/external/feed.html
+msgid "List days from your own calendar"
+msgstr ""
+
+#: apps/external/templates/external/feed.html
+msgid "Add the address of your public calendar and the coming volunteer days in it appear on Better Volunteer’s Calendar and Explore pages, marked as listed from your calendar and linked back to it. We read it about once a day, never log in to anything and never copy anything but each day’s title, date, place and a short summary. These days are not volunteer days posted here: people sign up with you, and hours are not verified by us."
+msgstr ""
+
+#: apps/external/templates/external/feed.html
+msgid "Your calendar address"
+msgstr ""
+
+#: apps/external/templates/external/feed.html
+msgid "Add your calendar address"
+msgstr ""
+
+#: apps/external/templates/external/feed.html
+msgid "Save and read it now"
+msgstr ""
+
+#: apps/external/templates/external/feed.html
+msgid "Add and read it now"
+msgstr ""
+
+#: apps/external/templates/external/feed.html
+msgid "Only owners and admins of an approved nonprofit can change the calendar."
+msgstr ""
+
+#: apps/external/templates/external/feed.html
+msgid "What we last read"
+msgstr ""
+
+#: apps/external/templates/external/feed.html
+msgid "Not read successfully yet."
+msgstr ""
+
+#: apps/external/templates/external/feed.html
+msgid "The last try did not work. The days already listed stay for up to a week; check the address."
+msgstr ""
+
+#: apps/external/templates/external/feed.html
+msgid "Read it again"
+msgstr ""
+
+#: apps/external/templates/external/feed.html
+msgid "Stop listing my calendar"
+msgstr ""
+
+#: apps/external/templates/external/feed.html
+msgid "Back to your dashboard"
+msgstr ""
+
+#: apps/external/templates/external/feed.html
+msgid "%(count)s coming day listed, read %(when)s."
+msgid_plural "%(count)s coming days listed, read %(when)s."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#: apps/external/views.py
+msgid "Calendar address"
+msgstr ""
+
+#: apps/external/views.py
+msgid "The https address of your public calendar (an .ics link, or webcal://). Google Calendar, Outlook and most volunteer tools give you one."
+msgstr ""
+
+#: apps/external/views.py
+msgid "Your calendar was read. Its coming days are listed."
+msgstr ""
+
+#: apps/external/views.py
+msgid "Your calendar is no longer listed."
+msgstr ""

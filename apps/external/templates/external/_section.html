@@ -1,0 +1,9 @@
+{# The layer "Listed elsewhere": days that organisations list in their own calendars, kept apart from the days posted on Better Volunteer. Include with `elsewhere` (a list of days); nothing is drawn when it is empty. #}
+{% load i18n %}
+{% if elsewhere %}
+<section class="section elsewhere" aria-labelledby="elsewhere-title">
+  <h2 id="elsewhere-title">{% translate "Listed from organisations’ own calendars" %}</h2>
+  <p class="help">{% translate "These days are not posted on Better Volunteer. You sign up with the organisation, and the hours are not verified here." %}</p>
+  <ul class="days">{% for day in elsewhere %}{% include "external/_card.html" %}{% endfor %}</ul>
+</section>
+{% endif %}

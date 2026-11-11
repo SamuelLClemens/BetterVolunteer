@@ -1,0 +1,17 @@
+{
+  "_status": "DRAFT: counsel and founder to confirm (legal items 45, 47 to 49, 61 to 66 in docs/PLAN.md)",
+  "_about": "Days listed from an organisation's own calendar address (slice R1b, apps/external). enabled is the switch: false hides everything (dashboard form, Calendar and Explore layer, the refresh command does nothing). The limits protect the site and the organisation's server; every number is a draft.",
+  "enabled": false,
+  "max_bytes": 1000000,
+  "timeout_seconds": 10,
+  "max_redirects": 3,
+  "max_events": 2000,
+  "max_active_days": 200,
+  "max_instances_per_event": 60,
+  "horizon_days": 180,
+  "refresh_hours": 20,
+  "manual_refresh_minutes": 15,
+  "add_tries_per_hour": 5,
+  "delete_after_days": 30,
+  "shown_per_page": 50
+}
