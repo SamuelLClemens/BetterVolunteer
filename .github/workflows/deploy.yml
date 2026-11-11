@@ -151,10 +151,15 @@ jobs:
             ENVVARS="${ENVVARS}@DJANGO_EMAIL_HOST=smtp.resend.com@DJANGO_EMAIL_PORT=587@DJANGO_EMAIL_USER=resend"
           fi
           for PAIR in "bv-notify-openings:notify_openings" "bv-remind-days:remind_days" "bv-refresh-feeds:refresh_external_feeds"; do
+            JOB_REFS="$SM_REFS"
+            # The refresh job also gets the optional NPS key (scripts/store-nps-key.sh); without the secret it uses the public demo key.
+            if [ "${PAIR%%:*}" = "bv-refresh-feeds" ] && gcloud secrets describe bv-nps-api-key >/dev/null 2>&1; then
+              JOB_REFS="${SM_REFS},NPS_API_KEY=bv-nps-api-key:latest"
+            fi
             gcloud run jobs deploy "${PAIR%%:*}" --region "$REGION" --image "$IMAGE" \
               --service-account "bv-runtime@${PROJECT_ID}.iam.gserviceaccount.com" \
               --command python --args "manage.py,${PAIR##*:}" \
-              --set-secrets "$SM_REFS" \
+              --set-secrets "$JOB_REFS" \
               --set-env-vars "$ENVVARS" \
               --memory 512Mi --max-retries 0 --task-timeout 600s
           done
