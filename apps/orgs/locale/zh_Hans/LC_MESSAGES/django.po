@@ -7,1048 +7,1048 @@ msgstr ""
 
 #: apps/orgs/forms.py
 msgid "Name"
-msgstr ""
+msgstr "名称"
 
 #: apps/orgs/forms.py
 msgid "One-line summary"
-msgstr ""
+msgstr "一句话简介"
 
 #: apps/orgs/forms.py
 msgid "About"
-msgstr ""
+msgstr "关于"
 
 #: apps/orgs/forms.py
 msgid "Country"
-msgstr ""
+msgstr "国家/地区"
 
 #: apps/orgs/forms.py
 msgid "City"
-msgstr ""
+msgstr "城市"
 
 #: apps/orgs/forms.py
 msgid "Website"
-msgstr ""
+msgstr "网站"
 
 #: apps/orgs/forms.py
 msgid "Shown under the name, for example what you do or who you help."
-msgstr ""
+msgstr "显示在名称下方，例如你的工作内容或服务对象。"
 
 #: apps/orgs/forms.py
 msgid "Optional. Starts with https://"
-msgstr ""
+msgstr "可选。以 https:// 开头"
 
 #: apps/orgs/forms.py
 msgid "Registering as"
-msgstr ""
+msgstr "注册身份"
 
 #: apps/orgs/forms.py
 msgid "Email address"
-msgstr ""
+msgstr "电子邮箱"
 
 #: apps/orgs/forms.py
 msgid "Role"
-msgstr ""
+msgstr "角色"
 
 #: apps/orgs/models.py
 msgid "Nonprofit"
-msgstr ""
+msgstr "非营利组织"
 
 #: apps/orgs/models.py
 msgid "Business"
-msgstr ""
+msgstr "企业"
 
 #: apps/orgs/models.py
 msgid "Waiting for approval"
-msgstr ""
+msgstr "等待审核"
 
 #: apps/orgs/models.py
 msgid "Approved"
-msgstr ""
+msgstr "已通过"
 
 #: apps/orgs/models.py
 msgid "Not approved"
-msgstr ""
+msgstr "未通过"
 
 #: apps/orgs/models.py
 msgid "Closed"
-msgstr ""
+msgstr "已关闭"
 
 #: apps/orgs/models.py
 msgid "Owner"
-msgstr ""
+msgstr "所有者"
 
 #: apps/orgs/models.py
 msgid "Admin"
-msgstr ""
+msgstr "管理员"
 
 #: apps/orgs/models.py
 msgid "Coordinator"
-msgstr ""
+msgstr "协调人"
 
 #: apps/orgs/models.py
 msgid "Staff"
-msgstr ""
+msgstr "工作人员"
 
 #: apps/orgs/models.py
 msgid "Israel"
-msgstr ""
+msgstr "以色列"
 
 #: apps/orgs/models.py
 msgid "United States"
-msgstr ""
+msgstr "美国"
 
 #: apps/orgs/models.py
 msgid "Another country"
-msgstr ""
+msgstr "其他国家"
 
 #: apps/orgs/services.py
 msgid "You already run %(count)d organizations. Contact us if you need more."
-msgstr ""
+msgstr "你已管理 %(count)d 个组织。如需更多，请与我们联系。"
 
 #: apps/orgs/services.py
 msgid "We could not register the organization. Please try again."
-msgstr ""
+msgstr "无法注册该组织，请重试。"
 
 #: apps/orgs/services.py
 msgid "An organization needs at least one owner. Make someone else an owner first."
-msgstr ""
+msgstr "组织至少需要一名所有者。请先将其他人设为所有者。"
 
 #: apps/orgs/services.py
 msgid "You cannot invite someone with that role."
-msgstr ""
+msgstr "你不能以该角色邀请他人。"
 
 #: apps/orgs/services.py
 msgid "That person is already on the team."
-msgstr ""
+msgstr "该成员已在团队中。"
 
 #: apps/orgs/services.py
 msgid "You cannot change this person's role."
-msgstr ""
+msgstr "你不能更改该成员的角色。"
 
 #: apps/orgs/services.py
 msgid "You cannot give someone that role."
-msgstr ""
+msgstr "你不能授予该角色。"
 
 #: apps/orgs/services.py
 msgid "You cannot remove this person."
-msgstr ""
+msgstr "你不能移除该成员。"
 
 #: apps/orgs/services.py
 msgid "You cannot cancel this invitation."
-msgstr ""
+msgstr "你不能取消该邀请。"
 
 #: apps/orgs/team.py
 msgid "You left the team."
-msgstr ""
+msgstr "你已离开团队。"
 
 #: apps/orgs/team.py
 msgid "Invitation saved. They see it when they log in with that address."
-msgstr ""
+msgstr "邀请已保存。该成员使用此邮箱登录时即可看到。"
 
 #: apps/orgs/team.py
 msgid "The role was changed."
-msgstr ""
+msgstr "角色已更改。"
 
 #: apps/orgs/team.py
 msgid "The person was removed from the team."
-msgstr ""
+msgstr "该成员已从团队中移除。"
 
 #: apps/orgs/team.py
 msgid "The invitation was cancelled."
-msgstr ""
+msgstr "邀请已取消。"
 
 #: apps/orgs/team.py
 msgid "You joined the team."
-msgstr ""
+msgstr "你已加入团队。"
 
 #: apps/orgs/team.py
 msgid "The invitation was declined."
-msgstr ""
+msgstr "邀请已被拒绝。"
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Dashboard"
-msgstr ""
+msgstr "控制台"
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Approved. Your page is public."
-msgstr ""
+msgstr "已通过。你的页面已公开。"
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Waiting for approval. We review every new organization; only your team can see your page until then."
-msgstr ""
+msgstr "等待审核。我们会审核每个新组织；在此之前，只有你的团队可以查看你的页面。"
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Not approved yet. Update your page and contact us to ask for another look."
-msgstr ""
+msgstr "尚未通过。请更新你的页面，并与我们联系申请重新审核。"
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "This organization is closed."
-msgstr ""
+msgstr "该组织已关闭。"
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Review your page"
-msgstr ""
+msgstr "检查你的页面"
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "View your public page"
-msgstr ""
+msgstr "查看你的公开页面"
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Team"
-msgstr ""
+msgstr "团队"
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "See the team"
-msgstr ""
+msgstr "查看团队"
 
 #: apps/orgs/templates/orgs/edit.html
 msgid "Your page"
-msgstr ""
+msgstr "你的页面"
 
 #: apps/orgs/templates/orgs/edit.html
 msgid "This is what people see on your public page. Changes show straight away once the page is approved."
-msgstr ""
+msgstr "这是公众在你的公开页面上看到的内容。页面通过审核后，更改会立即显示。"
 
 #: apps/orgs/templates/orgs/edit.html
 msgid "Save"
-msgstr ""
+msgstr "保存"
 
 #: apps/orgs/templates/orgs/edit.html
 msgid "Only owners and admins can change this page."
-msgstr ""
+msgstr "只有所有者和管理员可以更改此页面。"
 
 #: apps/orgs/templates/orgs/new.html
 msgid "Register your organization"
-msgstr ""
+msgstr "注册你的组织"
 
 #: apps/orgs/templates/orgs/new.html
 msgid "Tell us who you are. We review every new organization before its page is public. You become its owner and can invite your team afterwards."
-msgstr ""
+msgstr "请告诉我们你是谁。我们会在页面公开前审核每个新组织。你将成为该组织的所有者，之后可以邀请团队成员。"
 
 #: apps/orgs/templates/orgs/new.html
 msgid "Register"
-msgstr ""
+msgstr "注册"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Open the dashboard"
-msgstr ""
+msgstr "打开控制台"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Only your team can see this page until it is approved."
-msgstr ""
+msgstr "页面通过审核前，只有你的团队可以查看。"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Details"
-msgstr ""
+msgstr "详情"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Location"
-msgstr ""
+msgstr "位置"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "No volunteer days are listed yet"
-msgstr ""
+msgstr "暂无已发布的志愿活动日"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "When this nonprofit posts a volunteer day, it appears here."
-msgstr ""
+msgstr "该非营利组织发布志愿活动日后，将在此显示。"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "No rewards are on offer yet"
-msgstr ""
+msgstr "目前还没有提供奖励"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "When this business thanks volunteers with a reward, it appears here."
-msgstr ""
+msgstr "该企业向志愿者提供奖励后，将在此显示。"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Find volunteer opportunities near you"
-msgstr ""
+msgstr "查找您附近的志愿服务机会"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "The people who run this organization. Invite someone by email, change their role or remove them."
-msgstr ""
+msgstr "管理本组织的成员。可通过邮箱邀请他人、更改其角色或移除。"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "The people who run this organization. Owners and admins manage the team."
-msgstr ""
+msgstr "管理本组织的成员。所有者和管理员负责管理团队。"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "People"
-msgstr ""
+msgstr "成员"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "You"
-msgstr ""
+msgstr "你"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Change role"
-msgstr ""
+msgstr "更改角色"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Leave the team"
-msgstr ""
+msgstr "离开团队"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Remove"
-msgstr ""
+msgstr "移除"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Invite someone"
-msgstr ""
+msgstr "邀请成员"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "They see the invitation after they log in with this email address."
-msgstr ""
+msgstr "对方使用此邮箱登录后即可看到邀请。"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Send invitation"
-msgstr ""
+msgstr "发送邀请"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Invitations waiting"
-msgstr ""
+msgstr "待处理的邀请"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Cancel invitation"
-msgstr ""
+msgstr "取消邀请"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Role of %(name)s"
-msgstr ""
+msgstr "%(name)s 的角色"
 
 #: apps/orgs/views.py
 msgid "Your organization is registered. Only your team can see its page until we approve it."
-msgstr ""
+msgstr "你的组织已注册。在我们审核通过之前，只有你的团队可以查看其页面。"
 
 #: apps/orgs/views.py
 msgid "Your page was saved."
-msgstr ""
+msgstr "你的页面已保存。"
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Coming up"
-msgstr ""
+msgstr "即将开始"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Upcoming volunteer days"
-msgstr ""
+msgstr "即将开始的志愿活动日"
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Verify hours"
-msgstr ""
+msgstr "核实时长"
 
 #: apps/orgs/forms.py
 msgid "Registry number (optional)"
-msgstr ""
+msgstr "登记编号（可选）"
 
 #: apps/orgs/forms.py
 msgid "Nonprofits in the United States and Israel can give their EIN or amuta number to speed up the review. Leave it empty in another country."
-msgstr ""
+msgstr "美国和以色列的非营利组织可填写其 EIN 或 amuta 编号，以加快审核。其他国家请留空。"
 
 #: apps/orgs/models.py
 msgid "Active"
-msgstr ""
+msgstr "活跃"
 
 #: apps/orgs/models.py
 msgid "Not active"
-msgstr ""
+msgstr "非活跃"
 
 #: apps/orgs/models.py
 msgid "Public charity"
-msgstr ""
+msgstr "公共慈善机构"
 
 #: apps/orgs/models.py
 msgid "Registered association (amuta)"
-msgstr ""
+msgstr "已注册协会（amuta）"
 
 #: apps/orgs/models.py
 msgid "Matched"
-msgstr ""
+msgstr "已匹配"
 
 #: apps/orgs/models.py
 msgid "Matched, but not active"
-msgstr ""
+msgstr "已匹配，但登记状态非活跃"
 
 #: apps/orgs/models.py
 msgid "Not found"
-msgstr ""
+msgstr "未找到"
 
 #: apps/orgs/registry/il.py
 msgid "amuta number"
-msgstr ""
+msgstr "amuta 编号"
 
 #: apps/orgs/registry/il.py
 msgid "Amuta registration number"
-msgstr ""
+msgstr "Amuta 登记编号"
 
 #: apps/orgs/registry/il.py
 msgid "Nine digits, with or without dashes, for example 58-012345-6. It is on your certificate from the Registrar of Amutot."
-msgstr ""
+msgstr "九位数字，可带或不带连字符，例如 58-012345-6。可在 Amutot 登记处颁发的证书上找到。"
 
 #: apps/orgs/registry/il.py
 msgid "That does not look like an amuta number. Use nine digits, for example 58-012345-6."
-msgstr ""
+msgstr "这不像是 amuta 编号。请输入九位数字，例如 58-012345-6。"
 
 #: apps/orgs/registry/il.py
 msgid "Registrar of Amutot, Ministry of Justice (data.gov.il)"
-msgstr ""
+msgstr "Amutot 登记处，司法部（data.gov.il）"
 
 #: apps/orgs/registry/services.py
 msgid "name differs"
-msgstr ""
+msgstr "名称不符"
 
 #: apps/orgs/registry/services.py
 msgid "another organization gave this number"
-msgstr ""
+msgstr "该编号已由其他机构使用"
 
 #: apps/orgs/registry/services.py
 msgid "Registered nonprofit (%(country)s %(name)s ending %(last)s)"
-msgstr ""
+msgstr "已登记的非营利组织（%(country)s %(name)s，末尾为 %(last)s）"
 
 #: apps/orgs/registry/us.py
 msgid "EIN"
-msgstr ""
+msgstr "EIN"
 
 #: apps/orgs/registry/us.py
 msgid "EIN (Employer Identification Number)"
-msgstr ""
+msgstr "EIN（雇主识别号）"
 
 #: apps/orgs/registry/us.py
 msgid "Nine digits, with or without the dash, for example 12-3456789. It is on your IRS determination letter."
-msgstr ""
+msgstr "九位数字，可带或不带连字符，例如 12-3456789。可在您的 IRS 认定函上找到。"
 
 #: apps/orgs/registry/us.py
 msgid "That does not look like an EIN. Use nine digits, for example 12-3456789."
-msgstr ""
+msgstr "这不像是 EIN。请输入九位数字，例如 12-3456789。"
 
 #: apps/orgs/registry/us.py
 msgid "IRS Publication 78"
-msgstr ""
+msgstr "IRS 第 78 号出版物"
 
 #: apps/orgs/templates/orgs/_registry_check.html
 msgid "We could not find that number"
-msgstr ""
+msgstr "未找到该编号"
 
 #: apps/orgs/templates/orgs/_registry_check.html
 msgid "We found this in the official register"
-msgstr ""
+msgstr "官方登记册中有此机构"
 
 #: apps/orgs/templates/orgs/_registry_check.html
 msgid "The register lists it as not active"
-msgstr ""
+msgstr "登记册显示该机构未处于有效状态"
 
 #: apps/orgs/templates/orgs/_registry_check.html
 msgid "Source"
-msgstr ""
+msgstr "来源"
 
 #: apps/orgs/templates/orgs/_registry_check.html
 msgid "A register may list a body as struck off, dissolved or winding up. You can still register; our team will look at it."
-msgstr ""
+msgstr "登记册可能将机构列为已注销、已解散或正在清算。您仍可注册，我们的团队会进行审核。"
 
 #: apps/orgs/templates/orgs/_registry_check.html
 msgid "Use this name and city on our page"
-msgstr ""
+msgstr "在我们的页面上使用此名称和城市"
 
 #: apps/orgs/templates/orgs/_registry_check.html
 msgid "Another organization has already registered with this number. You can still register: our team reviews both."
-msgstr ""
+msgstr "已有其他机构使用此编号注册。您仍可注册：我们的团队会同时审核两者。"
 
 #: apps/orgs/templates/orgs/_registry_check.html
 msgid "A number alone does not show who you are. Our team still reviews every organization before its page is public."
-msgstr ""
+msgstr "仅凭编号无法证明您的身份。在页面公开之前，我们的团队仍会审核每个机构。"
 
 #: apps/orgs/templates/orgs/_registry_check.html
 msgid "We did not find %(name)s %(number)s in the list from %(source)s. Please look for a typing mistake. If the number is right (a new organization may not be listed yet), you can still register: our team reviews it by hand."
-msgstr ""
+msgstr "在 %(source)s 的名单中未找到 %(name)s %(number)s。请检查是否输错。如果编号无误（新成立的机构可能尚未列入），您仍可注册：我们的团队会人工审核。"
 
 #: apps/orgs/templates/orgs/new.html
 msgid "Is this your organization?"
-msgstr ""
+msgstr "这是您的机构吗？"
 
 #: apps/orgs/templates/orgs/new.html
 msgid "Yes, this is our organization"
-msgstr ""
+msgstr "是的，这是我们的机构"
 
 #: apps/orgs/templates/orgs/new.html
 msgid "Register anyway"
-msgstr ""
+msgstr "仍然注册"
 
 #: apps/orgs/templates/orgs/new.html
 msgid "No, change the number"
-msgstr ""
+msgstr "否，更改编号"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Registry"
-msgstr ""
+msgstr "登记册"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Source: %(source)s"
-msgstr ""
+msgstr "来源：%(source)s"
 
 #: apps/orgs/_probe1.txt
 msgid "Today"
-msgstr ""
+msgstr "今天"
 
 #: apps/orgs/_probe2.txt
 msgid "Open the live check-in board"
-msgstr ""
+msgstr "打开实时签到看板"
 
 #: apps/orgs/_probe2.txt
 msgid "No volunteer day today."
-msgstr ""
+msgstr "今天没有志愿服务日。"
 
 #: apps/orgs/templates/orgs/_dash_biz_centre.html
 msgid "About your business"
-msgstr ""
+msgstr "关于您的企业"
 
 #: apps/orgs/templates/orgs/_dash_biz_centre.html
 msgid "Company name"
-msgstr ""
+msgstr "公司名称"
 
 #: apps/orgs/templates/orgs/_dash_biz_centre.html
 msgid "Sponsorship plan"
-msgstr ""
+msgstr "赞助计划"
 
 #: apps/orgs/templates/orgs/_dash_biz_centre.html
 msgid "No plan yet"
-msgstr ""
+msgstr "尚无计划"
 
 #: apps/orgs/templates/orgs/_dash_biz_left.html
 msgid "Sponsorship"
-msgstr ""
+msgstr "赞助"
 
 #: apps/orgs/templates/orgs/_dash_biz_left.html
 msgid "Sponsorship options"
-msgstr ""
+msgstr "赞助选项"
 
 #: apps/orgs/templates/orgs/_dash_biz_left.html
 msgid "Business profile"
-msgstr ""
+msgstr "企业资料"
 
 #: apps/orgs/templates/orgs/_dash_biz_right.html
 msgid "Calendar"
-msgstr ""
+msgstr "日历"
 
 #: apps/orgs/templates/orgs/_dash_biz_right.html
 msgid "Invite staff to join us"
-msgstr ""
+msgstr "邀请员工加入我们"
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "See all volunteer days"
-msgstr ""
+msgstr "查看所有志愿活动日"
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "No volunteer day is planned yet."
-msgstr ""
+msgstr "尚未安排志愿活动日。"
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "Post your first volunteer day"
-msgstr ""
+msgstr "发布您的第一个志愿活动日"
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "Recently verified hours"
-msgstr ""
+msgstr "近期已核实时长"
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "Verified hours appear here once you confirm the first entry from a volunteer."
-msgstr ""
+msgstr "您确认志愿者的第一条记录后，已核实时长将显示在此处。"
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "Your team"
-msgstr ""
+msgstr "您的团队"
 
 #: apps/orgs/templates/orgs/_dash_np_left.html
 msgid "Your hours"
-msgstr ""
+msgstr "你的时长"
 
 #: apps/orgs/templates/orgs/_dash_np_left.html
 msgid "Total Better Volunteer hours registered"
-msgstr ""
+msgstr "Better Volunteer 已登记时长总计"
 
 #: apps/orgs/templates/orgs/_dash_np_left.html
 msgid "Pending logged hours"
-msgstr ""
+msgstr "待处理的登记时长"
 
 #: apps/orgs/templates/orgs/_dash_np_left.html
 msgid "You have overdue entries"
-msgstr ""
+msgstr "您有逾期记录"
 
 #: apps/orgs/templates/orgs/_dash_np_left.html
 msgid "View overdue"
-msgstr ""
+msgstr "查看逾期记录"
 
 #: apps/orgs/templates/orgs/_dash_np_right.html
 msgid "Add a volunteer day"
-msgstr ""
+msgstr "添加志愿活动日"
 
 #: apps/orgs/templates/orgs/_dash_np_right.html
 msgid "Only owners, admins and coordinators can post or change volunteer days."
-msgstr ""
+msgstr "只有所有者、管理员和协调员可以发布或修改志愿活动日。"
 
 #: apps/orgs/templates/orgs/_dash_np_right.html
 msgid "You can post volunteer days once your organization is approved."
-msgstr ""
+msgstr "贵机构获批后，你方可发布志愿服务日。"
 
 #: apps/orgs/templates/orgs/_dash_np_right.html
 msgid "Categories"
-msgstr ""
+msgstr "类别"
 
 #: apps/orgs/templates/orgs/_dash_profile.html
 msgid "Edit your page"
-msgstr ""
+msgstr "编辑您的页面"
 
 #: apps/orgs/templates/orgs/_dash_day.html
 msgid "Signed up: %(count)s of %(capacity)s"
-msgstr ""
+msgstr "已报名：%(count)s / %(capacity)s"
 
 #: apps/orgs/templates/orgs/_dash_day.html
 msgid "Signed up: %(count)s"
-msgstr ""
+msgstr "已报名：%(count)s"
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "People on the team: %(count)s"
-msgstr ""
+msgstr "团队成员：%(count)s"
 
 #: apps/orgs/templates/orgs/_dash_np_left.html
 msgid "Overdue: %(count)s"
-msgstr ""
+msgstr "逾期：%(count)s"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Find your nonprofit"
-msgstr ""
+msgstr "查找您的非营利组织"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Every nonprofit in the official registers is listed. Find yours and claim its page."
-msgstr ""
+msgstr "官方登记册中的每个非营利组织都已列出。请找到您的机构并认领其页面。"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "For nonprofits"
-msgstr ""
+msgstr "面向非营利组织"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Every nonprofit in the official registers is already listed. Find yours, then claim its page."
-msgstr ""
+msgstr "官方登记册中的每个非营利组织均已列出。请找到您的机构，然后认领其页面。"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Search"
-msgstr ""
+msgstr "搜索"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Type at least three letters of the name, or the whole number."
-msgstr ""
+msgstr "请至少输入名称的三个字母，或完整的编号。"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Type at least three letters, or the whole register number."
-msgstr ""
+msgstr "请至少输入三个字母，或完整的登记编号。"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "That search took too long. Try more of the name, or the register number."
-msgstr ""
+msgstr "搜索耗时过长。请输入更多名称或登记编号。"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Showing the first 20. Add more of the name to narrow the list."
-msgstr ""
+msgstr "显示前 20 项。请输入更多名称以缩小范围。"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Nothing found"
-msgstr ""
+msgstr "未找到结果"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Check the spelling, or try a shorter part of the name or the register number. A nonprofit that is not in the register can still register by hand."
-msgstr ""
+msgstr "请检查拼写，或尝试输入名称的较短部分或登记编号。未收录在登记册中的非营利组织仍可手动登记。"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "Register your nonprofit"
-msgstr ""
+msgstr "登记您的非营利组织"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "The registers are not available yet"
-msgstr ""
+msgstr "登记册暂时不可用"
 
 #: apps/orgs/templates/orgs/find.html
 msgid "You can still register your nonprofit by hand. We review every new organization before its page is public."
-msgstr ""
+msgstr "您仍可手动登记您的非营利组织。我们会在页面公开前审核每个新机构。"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "This nonprofit is listed from the official register and has not joined Better Volunteer yet."
-msgstr ""
+msgstr "该非营利组织信息来自官方登记册，尚未加入 Better Volunteer。"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "A claim is waiting for review"
-msgstr ""
+msgstr "认领申请正在等待审核"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "Unclaimed"
-msgstr ""
+msgstr "未认领"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "I work here"
-msgstr ""
+msgstr "我在此工作"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "About this page"
-msgstr ""
+msgstr "关于此页面"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "This nonprofit is listed from the official register. It has not joined Better Volunteer yet, so it has no volunteer days here and nobody can verify volunteer hours for it."
-msgstr ""
+msgstr "该非营利组织信息来自官方登记册。它尚未加入 Better Volunteer，因此此处没有志愿活动日，也无人能核实其志愿时长。"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "Someone has already asked to claim this page and we are reviewing it. If you work here too, ask them to invite you to the team."
-msgstr ""
+msgstr "已有人申请认领此页面，我们正在审核。如果您也在此工作，请让他们邀请您加入团队。"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "If you work here, choose “I work here”. We check the register and review every claim before the page is handed to you."
-msgstr ""
+msgstr "如果您在此工作，请选择“我在此工作”。我们会核对登记册，并在将页面交给您之前审核每项认领申请。"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "Search for another nonprofit"
-msgstr ""
+msgstr "搜索其他非营利组织"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "%(kind)s (%(name)s ending %(last)s)"
-msgstr ""
+msgstr "%(kind)s（%(name)s，末尾为 %(last)s）"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "I volunteered here"
-msgstr ""
+msgstr "我曾在此做志愿者"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "If you volunteered here, choose “I volunteered here” to note your hours. Only you can see them, and they count toward nothing until this nonprofit joins and a team member verifies them."
-msgstr ""
+msgstr "如果您曾在此做志愿者，请选择“我曾在此做志愿者”以记录您的时长。只有您能看到这些记录；在该非营利组织加入并由团队成员核实之前，它们不计入任何统计。"
 
 #: apps/orgs/documents.py
 msgid "The file is larger than 5 MB. Send a smaller scan or photo."
-msgstr ""
+msgstr "文件大于 5 MB。请发送较小的扫描件或照片。"
 
 #: apps/orgs/documents.py
 msgid "Use a PDF, JPG or PNG file."
-msgstr ""
+msgstr "请使用 PDF、JPG 或 PNG 文件。"
 
 #: apps/orgs/documents.py
 msgid "Choose what the document is."
-msgstr ""
+msgstr "请选择文件类型。"
 
 #: apps/orgs/documents.py
 msgid "Documents can only be added while your registration is waiting."
-msgstr ""
+msgstr "仅当您的登记处于待处理状态时才能添加文件。"
 
 #: apps/orgs/documents.py
 msgid "You have added the most we accept (3). Take one back to add another."
-msgstr ""
+msgstr "您已添加我们接受的最多数量（3 份）。请先移除一份，再添加其他文件。"
 
 #: apps/orgs/forms.py
 msgid "What is this document?"
-msgstr ""
+msgstr "这是什么文件？"
 
 #: apps/orgs/forms.py
 msgid "File"
-msgstr ""
+msgstr "文件"
 
 #: apps/orgs/forms.py
 msgid "PDF, JPG or PNG, up to 5 MB. Only our review team can open it, and we delete it once we have decided."
-msgstr ""
+msgstr "PDF、JPG 或 PNG，最大 5 MB。只有我们的审核团队能打开，决定后即删除。"
 
 #: apps/orgs/models.py
 msgid "Another document"
-msgstr ""
+msgstr "其他文件"
 
 #: apps/orgs/proof.py
 msgid "Your document was added. Only our review team can open it."
-msgstr ""
+msgstr "您的文件已添加。只有我们的审核团队能打开。"
 
 #: apps/orgs/proof.py
 msgid "The document was taken back and deleted."
-msgstr ""
+msgstr "文件已移除并删除。"
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "Show us who you are"
-msgstr ""
+msgstr "请向我们证明您的身份"
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "A church or public agency is in no nonprofit register. Add a document and we can review your registration."
-msgstr ""
+msgstr "教会或公共机构不在任何非营利组织登记册中。请添加一份文件，我们即可审核您的登记。"
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "Add a document"
-msgstr ""
+msgstr "添加文件"
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Churches and public agencies such as schools, libraries and parks are in no nonprofit register, so we ask for one document before we hand you the page. Only our review team can open it, and we delete it as soon as we have decided."
-msgstr ""
+msgstr "教会以及学校、图书馆、公园等公共机构不在任何非营利组织登记册中，因此在交付页面之前，我们需要您提供一份文件。只有我们的审核团队能打开，决定后我们会立即删除。"
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "For example a letter from the tax authority, from your denomination or district, or an official letter showing you act for the agency. Do not send identity cards, passports, bank details or anyone’s home address."
-msgstr ""
+msgstr "例如税务机关的函件、您所属教派或教区的函件，或证明您代表该机构行事的正式函件。请勿提交身份证、护照、银行信息或任何人的家庭住址。"
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Add the document"
-msgstr ""
+msgstr "添加文件"
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Owners and admins add the documents. Ask one of them if something is still missing."
-msgstr ""
+msgstr "由所有者和管理员添加文件。如仍缺少材料，请询问其中一位。"
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Documents for the review"
-msgstr ""
+msgstr "待审核文件"
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Take it back"
-msgstr ""
+msgstr "移除"
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Nothing added yet."
-msgstr ""
+msgstr "尚未添加任何内容。"
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Add one above and we will look at your registration with it."
-msgstr ""
+msgstr "请在上方添加一份文件，我们将据此审核您的登记。"
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Back to your dashboard"
-msgstr ""
+msgstr "返回您的控制台"
 
 #: apps/orgs/models.py
 msgid "Tax authority letter"
-msgstr ""
+msgstr "税务机关函件"
 
 #: apps/orgs/models.py
 msgid "Denomination or parent body letter"
-msgstr ""
+msgstr "教派或上级机构函件"
 
 #: apps/orgs/models.py
 msgid "Official letter for the agency"
-msgstr ""
+msgstr "机构正式函件"
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "We have your document and will review your registration. You can add another or take one back."
-msgstr ""
+msgstr "我们已收到您的文件，将审核您的登记。您可以再添加一份，或移除一份。"
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "See your documents"
-msgstr ""
+msgstr "查看您的文件"
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Deleted after the review"
-msgstr ""
+msgstr "审核后删除"
 
 #: apps/orgs/models.py
 msgid "Group-ruling subordinate"
-msgstr ""
+msgstr "集体豁免下属机构"
 
 #: apps/orgs/models.py
 msgid "Church"
-msgstr ""
+msgstr "教会"
 
 #: apps/orgs/models.py
 msgid "Public-benefit company"
-msgstr ""
+msgstr "公益公司"
 
 #: apps/orgs/models.py
 msgid "Public endowment"
-msgstr ""
+msgstr "公共基金会"
 
 #: apps/orgs/registry/il.py
 msgid "Registrar of Endowments, Ministry of Justice (data.gov.il), Creative Commons Attribution"
-msgstr ""
+msgstr "基金会登记处，司法部（data.gov.il），知识共享署名许可"
 
 #: apps/orgs/registry/il.py
 msgid "company number"
-msgstr ""
+msgstr "公司编号"
 
 #: apps/orgs/registry/il.py
 msgid "endowment file number"
-msgstr ""
+msgstr "基金会档案编号"
 
 #: apps/orgs/registry/us.py
 msgid "IRS Exempt Organizations Business Master File"
-msgstr ""
+msgstr "IRS 免税组织企业总档案"
 
 #: apps/orgs/templates/orgs/_dash_biz_right.html
 msgid "Days your business hosts or sponsors show a dot here."
-msgstr ""
+msgstr "您企业主办或赞助的日期会在此显示一个圆点。"
 
 #: apps/orgs/browse.py
 msgid "No city given"
-msgstr ""
+msgstr "未填写城市"
 
 #: apps/orgs/browse.py
 msgid "Not given"
-msgstr ""
+msgstr "未填写"
 
 #: apps/orgs/models.py
 msgid "Public school"
-msgstr ""
+msgstr "公立学校"
 
 #: apps/orgs/models.py
 msgid "Public library"
-msgstr ""
+msgstr "公共图书馆"
 
 #: apps/orgs/models.py
 msgid "Local authority"
-msgstr ""
+msgstr "地方政府"
 
 #: apps/orgs/models.py
 msgid "Educational institution"
-msgstr ""
+msgstr "教育机构"
 
 #: apps/orgs/registry/il.py
 msgid "National Digital Agency, local authorities (data.gov.il)"
-msgstr ""
+msgstr "国家数字局，地方政府（data.gov.il）"
 
 #: apps/orgs/registry/il.py
 msgid "Ministry of Education, educational institutions (data.gov.il)"
-msgstr ""
+msgstr "教育部，教育机构（data.gov.il）"
 
 #: apps/orgs/registry/il.py
 msgid "authority code"
-msgstr ""
+msgstr "机构代码"
 
 #: apps/orgs/registry/il.py
 msgid "institution symbol"
-msgstr ""
+msgstr "机构代号"
 
 #: apps/orgs/registry/us.py
 msgid "National Center for Education Statistics, Common Core of Data (US Department of Education)"
-msgstr ""
+msgstr "国家教育统计中心，共同核心数据（美国教育部）"
 
 #: apps/orgs/registry/us.py
 msgid "Institute of Museum and Library Services, Public Libraries Survey"
-msgstr ""
+msgstr "博物馆与图书馆服务研究所，公共图书馆调查"
 
 #: apps/orgs/registry/us.py
 msgid "NCES school ID"
-msgstr ""
+msgstr "NCES 学校编号"
 
 #: apps/orgs/registry/us.py
 msgid "IMLS library key"
-msgstr ""
+msgstr "IMLS 图书馆代码"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Browse nonprofits"
-msgstr ""
+msgstr "浏览非营利组织"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Every organization in the official registers, by state or city."
-msgstr ""
+msgstr "官方登记册中的所有组织，按州或城市排列。"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Browse the registers"
-msgstr ""
+msgstr "浏览登记册"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Browse"
-msgstr ""
+msgstr "浏览"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Where you are"
-msgstr ""
+msgstr "你所在的位置"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "States"
-msgstr ""
+msgstr "州"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "First letter of the city"
-msgstr ""
+msgstr "城市名首字母"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Jump to a letter"
-msgstr ""
+msgstr "跳转到字母"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Cities"
-msgstr ""
+msgstr "城市"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "That page took too long to load. Try again in a moment."
-msgstr ""
+msgstr "该页面加载时间过长。请稍后再试。"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Pages"
-msgstr ""
+msgstr "页面"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Previous"
-msgstr ""
+msgstr "上一页"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Next"
-msgstr ""
+msgstr "下一页"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Rather search by name or register number?"
-msgstr ""
+msgstr "要改为按名称或登记编号搜索吗？"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Organizations listed in %(country)s"
-msgstr ""
+msgstr "%(country)s 已登记的组织"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "%(total)s organizations from the official registers. Choose where to start, then a city, then the organization."
-msgstr ""
+msgstr "官方登记册中共有 %(total)s 个组织。请先选择地区，再选择城市，然后选择组织。"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "%(count)s organizations here. Choose a city."
-msgstr ""
+msgstr "此处有 %(count)s 个组织。请选择一个城市。"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "%(count)s organizations in this city, in name order."
-msgstr ""
+msgstr "此城市共有 %(count)s 个组织，按名称排序。"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Showing %(first)s to %(last)s of %(count)s."
-msgstr ""
+msgstr "显示第 %(first)s 至 %(last)s 项，共 %(count)s 项。"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Listed from the official registers: %(sources)s. Better Volunteer has not checked these entries."
-msgstr ""
+msgstr "信息来源于官方登记册：%(sources)s。Better Volunteer 尚未核实这些条目。"
 
 #: apps/orgs/templates/orgs/listed.html
 msgid "This organization is listed from an official public list. It is not a member of Better Volunteer, so it has no volunteer days here and nobody can verify volunteer hours for it."
-msgstr ""
+msgstr "该组织来源于官方公开名录。它不是 Better Volunteer 的成员，因此这里没有志愿服务日，也无人能为其核实志愿时长。"
 
 #: apps/orgs/templates/orgs/_dash_waiting.html
 msgid "What happens next"
-msgstr ""
+msgstr "接下来会怎样"
 
 #: apps/orgs/templates/orgs/_dash_waiting.html
 msgid "You registered"
-msgstr ""
+msgstr "你已完成登记"
 
 #: apps/orgs/templates/orgs/_dash_waiting.html
 msgid "We review it"
-msgstr ""
+msgstr "我们会审核"
 
 #: apps/orgs/templates/orgs/_dash_waiting.html
 msgid "A member of our team reads your registration. If you gave a register number, they check it against the official register."
-msgstr ""
+msgstr "我们的团队成员会审阅你的登记信息。如果你提供了登记编号，他们会将其与官方登记册核对。"
 
 #: apps/orgs/templates/orgs/_dash_waiting.html
 msgid "Your page goes public"
-msgstr ""
+msgstr "你的页面将公开"
 
 #: apps/orgs/templates/orgs/_dash_waiting.html
 msgid "When we approve it, the message at the top of this page changes, your page is public and you can post volunteer days, once or every week."
-msgstr ""
+msgstr "审核通过后，本页顶部的提示会更新，你的页面将公开，你可以发布一次或每周重复的志愿服务日。"
 
 #: apps/orgs/templates/orgs/_dash_waiting.html
 msgid "Invite your team while you wait"
-msgstr ""
+msgstr "等待期间邀请你的团队"
 
 #: apps/orgs/templates/orgs/_dash_waiting.html
 msgid "On %(day)s. Only your team can see your page until we decide."
-msgstr ""
+msgstr "%(day)s。在我们作出决定之前，只有你的团队能看到你的页面。"
 
 #: apps/orgs/templates/orgs/_dash_waiting.html
 msgid "We aimed to answer by %(day)s and it is taking longer. Your registration is still waiting, and nothing is lost."
-msgstr ""
+msgstr "我们原定在 %(day)s 前答复，但目前耗时更长。你的登记仍在等待处理，没有任何信息丢失。"
 
 #: apps/orgs/templates/orgs/_dash_waiting.html
 msgid "We aim to answer by %(day)s."
-msgstr ""
+msgstr "我们的目标是在 %(day)s 前答复。"
 
 #: apps/orgs/templates/orgs/_finder.html
 msgid "Name or %(number)s"
-msgstr ""
+msgstr "名称或 %(number)s"

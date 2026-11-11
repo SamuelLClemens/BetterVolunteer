@@ -7,167 +7,167 @@ msgstr ""
 
 #: apps/checkin/models.py
 msgid "Location"
-msgstr ""
+msgstr "位置"
 
 #: apps/checkin/models.py
 msgid "Code at the venue"
-msgstr ""
+msgstr "现场签到码"
 
 #: apps/checkin/models.py
 msgid "Here now"
-msgstr ""
+msgstr "当前在场"
 
 #: apps/checkin/models.py
 msgid "Verified"
-msgstr ""
+msgstr "已核实"
 
 #: apps/checkin/models.py
 msgid "Waiting for review"
-msgstr ""
+msgstr "等待审核"
 
 #: apps/checkin/models.py
 msgid "No hours"
-msgstr ""
+msgstr "无时长"
 
 #: apps/checkin/models.py
 msgid "Outside the venue radius"
-msgstr ""
+msgstr "超出场地范围"
 
 #: apps/checkin/models.py
 msgid "Position not shared or too vague"
-msgstr ""
+msgstr "未共享位置或位置过于模糊"
 
 #: apps/checkin/models.py
 msgid "Too far from the previous check-in to have travelled in the time"
-msgstr ""
+msgstr "与上一次签到地点距离过远，无法在该时间内到达"
 
 #: apps/checkin/models.py
 msgid "Same position reading as earlier check-ins"
-msgstr ""
+msgstr "与之前的签到位置相同"
 
 #: apps/checkin/models.py
 msgid "Check-out time is before the check-in"
-msgstr ""
+msgstr "签出时间早于签到时间"
 
 #: apps/checkin/services.py
 msgid "This volunteer day was cancelled."
-msgstr ""
+msgstr "该志愿服务日已取消。"
 
 #: apps/checkin/services.py
 msgid "Join this volunteer day before you check in."
-msgstr ""
+msgstr "签到前请先加入此志愿服务日。"
 
 #: apps/checkin/services.py
 msgid "You already checked out of this volunteer day."
-msgstr ""
+msgstr "你已在此志愿服务日签出。"
 
 #: apps/checkin/services.py
 msgid "The time to check out has passed. Log your hours by hand."
-msgstr ""
+msgstr "签出时间已过。请手动记录你的时长。"
 
 #: apps/checkin/services.py
 msgid "You are already checked in."
-msgstr ""
+msgstr "你已签到。"
 
 #: apps/checkin/services.py
 msgid "You already logged hours for this volunteer day."
-msgstr ""
+msgstr "你已为此志愿服务日记录过时长。"
 
 #: apps/checkin/services.py
 msgid "Check-in opens at %(time)s."
-msgstr ""
+msgstr "签到将于 %(time)s 开放。"
 
 #: apps/checkin/services.py
 msgid "This volunteer day has ended. If you were there, log your hours by hand."
-msgstr ""
+msgstr "该志愿服务日已结束。如果你当时在场，请手动记录你的时长。"
 
 #: apps/checkin/services.py
 msgid "That code has expired. Scan the code on the screen again."
-msgstr ""
+msgstr "该代码已过期。请重新扫描屏幕上的代码。"
 
 #: apps/checkin/services.py
 msgid "You cannot check in to this volunteer day."
-msgstr ""
+msgstr "你无法在此志愿服务日签到。"
 
 #: apps/checkin/services.py
 msgid "You have not checked in to this volunteer day."
-msgstr ""
+msgstr "你尚未在此志愿服务日签到。"
 
 #: apps/checkin/services.py
 msgid "The check-out is dated before the check-in, so no hours were recorded. Log your hours by hand if you were there."
-msgstr ""
+msgstr "签出日期早于签到日期，因此未记录时长。如果你当时在场，请手动记录你的时长。"
 
 #: apps/checkin/services.py
 msgid "You were there for less than %(time)s, so no hours were recorded."
-msgstr ""
+msgstr "你在场的时间少于 %(time)s，因此未记录时长。"
 
 #: apps/checkin/templates/checkin/_board.html
 msgid "Happening now"
-msgstr ""
+msgstr "正在进行"
 
 #: apps/checkin/templates/checkin/_board.html
 msgid "here"
-msgstr ""
+msgstr "在场"
 
 #: apps/checkin/templates/checkin/_board.html
 msgid "left"
-msgstr ""
+msgstr "已离开"
 
 #: apps/checkin/templates/checkin/_board.html
 msgid "not here yet"
-msgstr ""
+msgstr "尚未到达"
 
 #: apps/checkin/templates/checkin/_board.html
 msgid "flagged"
-msgstr ""
+msgstr "已标记"
 
 #: apps/checkin/templates/checkin/_board.html
 msgid "Review these hours"
-msgstr ""
+msgstr "审核这些时长"
 
 #: apps/checkin/templates/checkin/_board.html
 msgid "Nobody has checked in yet."
-msgstr ""
+msgstr "目前还没有人签到。"
 
 #: apps/checkin/templates/checkin/_board.html
 msgid "Show the check-in code"
-msgstr ""
+msgstr "显示签到码"
 
 #: apps/checkin/templates/checkin/_board.html
 msgid "Here since %(time)s"
-msgstr ""
+msgstr "自 %(time)s 起在场"
 
 #: apps/checkin/templates/checkin/_board.html
 msgid "Left at %(time)s"
-msgstr ""
+msgstr "%(time)s 离开"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "Checked in"
-msgstr ""
+msgstr "已签到"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "position not shared or too vague"
-msgstr ""
+msgstr "未共享位置或位置过于模糊"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "Checked out"
-msgstr ""
+msgstr "已签出"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "Flags"
-msgstr ""
+msgstr "标记"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "Verified by"
-msgstr ""
+msgstr "核实人"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "inside the radius (%(metres)s m from the pin)"
-msgstr ""
+msgstr "在范围内（距定位点 %(metres)s 米）"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "outside the radius (%(metres)s m from the pin)"
-msgstr ""
+msgstr "超出范围（距定位点 %(metres)s 米）"
 
 #: apps/checkin/templates/checkin/_now.html
 msgid "Now"
@@ -175,11 +175,11 @@ msgstr "当前"
 
 #: apps/checkin/templates/checkin/_now.html
 msgid "Check out"
-msgstr ""
+msgstr "签出"
 
 #: apps/checkin/templates/checkin/_now.html
 msgid "Check in"
-msgstr ""
+msgstr "签到"
 
 #: apps/checkin/templates/checkin/_now.html
 msgid "No volunteer day is happening right now. When you join one, check-in opens here."
@@ -187,248 +187,248 @@ msgstr "目前没有正在进行的志愿服务日。您加入后，签到入口
 
 #: apps/checkin/templates/checkin/_now.html
 msgid "You checked in at %(time)s."
-msgstr ""
+msgstr "你已于 %(time)s 签到。"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "Finding your position…"
-msgstr ""
+msgstr "正在获取你的位置…"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "We could not find your position. Tap again to check in without it; the team will review your hours."
-msgstr ""
+msgstr "无法获取你的位置。再次点击即可在不提供位置的情况下签到；团队将审核你的时长。"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "Check in without location"
-msgstr ""
+msgstr "不提供位置签到"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "We could not find your position. Tap again to check out without it; the team will review your hours."
-msgstr ""
+msgstr "无法获取你的位置。再次点击即可在不提供位置的情况下签出；团队将审核你的时长。"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "Check out without location"
-msgstr ""
+msgstr "不提供位置签出"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "You did not check out in time, so no hours were recorded."
-msgstr ""
+msgstr "你未能按时签出，因此未记录时长。"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "Log your hours by hand"
-msgstr ""
+msgstr "手动记录时长"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "My hours"
-msgstr ""
+msgstr "我的时长"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "You checked in at %(in)s and out at %(out)s."
-msgstr ""
+msgstr "你于 %(in)s 签到，于 %(out)s 签出。"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "%(time)s verified."
-msgstr ""
+msgstr "已核实 %(time)s。"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "%(time)s are waiting for the team to review."
-msgstr ""
+msgstr "%(time)s 正在等待团队审核。"
 
 #: apps/checkin/templates/checkin/code.html
 msgid "Check-in code"
-msgstr ""
+msgstr "签到码"
 
 #: apps/checkin/templates/checkin/code.html
 msgid "Code to scan"
-msgstr ""
+msgstr "待扫描的代码"
 
 #: apps/checkin/templates/checkin/code.html
 msgid "QR code for check-in"
-msgstr ""
+msgstr "签到二维码"
 
 #: apps/checkin/templates/checkin/code.html
 msgid "Volunteers who joined this day scan the code with their phone camera."
-msgstr ""
+msgstr "加入此日的志愿者可使用手机摄像头扫描此代码。"
 
 #: apps/checkin/templates/checkin/code.html
 msgid "Check-in has closed for this day"
-msgstr ""
+msgstr "此日签到已结束"
 
 #: apps/checkin/templates/checkin/code.html
 msgid "People can no longer check in or out. Volunteers can log hours by hand, and you verify them in the queue."
-msgstr ""
+msgstr "无法再进行签到或签出。志愿者可手动记录时长，你可在待处理队列中核实。"
 
 #: apps/checkin/templates/checkin/code.html
 msgid "The code appears when check-in opens"
-msgstr ""
+msgstr "签到开放时将显示代码"
 
 #: apps/checkin/templates/checkin/code.html
 msgid "Back to the live board"
-msgstr ""
+msgstr "返回实时看板"
 
 #: apps/checkin/templates/checkin/code.html
 msgid "The code changes every %(seconds)s seconds, and a photo of it stops working after two minutes."
-msgstr ""
+msgstr "代码每 %(seconds)s 秒更换一次，拍下的照片在两分钟后失效。"
 
 #: apps/checkin/templates/checkin/code.html
 msgid "Check-in opens at %(time)s, half an hour before the day starts."
-msgstr ""
+msgstr "签到将于 %(time)s 开放，即活动开始前半小时。"
 
 #: apps/checkin/templates/checkin/qr.html
 msgid "This code has expired"
-msgstr ""
+msgstr "此代码已过期"
 
 #: apps/checkin/templates/checkin/qr.html
 msgid "Codes change every 30 seconds so they cannot be shared. Scan the code on the screen at the venue again."
-msgstr ""
+msgstr "代码每 30 秒更换一次，以防止分享。请在现场重新扫描屏幕上的代码。"
 
 #: apps/checkin/templates/checkin/qr.html
 msgid "Open the calendar"
-msgstr ""
+msgstr "打开日历"
 
 #: apps/checkin/templates/checkin/qr.html
 msgid "Log in to check in"
-msgstr ""
+msgstr "登录后签到"
 
 #: apps/checkin/templates/checkin/qr.html
 msgid "Open this volunteer day"
-msgstr ""
+msgstr "打开此志愿服务日"
 
 #: apps/checkin/views.py
 msgid "You checked out. Your %(time)s are verified and now count."
-msgstr ""
+msgstr "你已签退。你的%(time)s已核实，现已计入。"
 
 #: apps/checkin/views.py
 msgid "You checked out. Your %(time)s are waiting for the team to review (%(why)s)."
-msgstr ""
+msgstr "你已签退。你的%(time)s正等待团队审核（%(why)s）。"
 
 #: apps/checkin/views.py
 msgid "You checked out. %(why)s"
-msgstr ""
+msgstr "你已签退。%(why)s"
 
 #: apps/checkin/views.py
 msgid "You are checked in. Check out when you leave."
-msgstr ""
+msgstr "你已签到。离开时请签退。"
 
 #: apps/checkin/models.py
 msgid "Last reading inside the venue"
-msgstr ""
+msgstr "场地内的最后一次位置读数"
 
 #: apps/checkin/models.py
 msgid "A position reading during the stay was outside the venue radius"
-msgstr ""
+msgstr "停留期间有一次位置读数位于场地范围之外"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "Position readings"
-msgstr ""
+msgstr "位置读数"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "%(inside)s inside, %(outside)s outside, %(none)s unusable"
-msgstr ""
+msgstr "场内%(inside)s次，场外%(outside)s次，不可用%(none)s次"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "last inside at %(time)s"
-msgstr ""
+msgstr "最后一次在场内的时间为%(time)s"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "Check-in compares your phone's position with the venue. We ask for your OK first, once."
-msgstr ""
+msgstr "签到时会将你手机的位置与场地进行比对。我们会先征得你的同意，且只询问一次。"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "Without location the team reviews your hours."
-msgstr ""
+msgstr "若不提供位置，团队将审核你的志愿时长。"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "Your phone's position is compared with the venue once, now, then dropped. Nothing follows you after you close this page."
-msgstr ""
+msgstr "手机位置将立即与场地比对一次，随后即被丢弃。关闭此页面后，不会对你进行任何追踪。"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "Check out when you leave. Your phone's position is compared with the venue, then dropped."
-msgstr ""
+msgstr "离开时请签退。手机位置将与场地比对，随后即被丢弃。"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "Last checked:"
-msgstr ""
+msgstr "上次检查："
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "You are checked in without location, so the team will review your hours. Check out when you leave."
-msgstr ""
+msgstr "你已在未提供位置的情况下签到，因此团队将审核你的志愿时长。离开时请签退。"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "If you stayed until then, your hours are verified at once. If you stayed longer, change the end time and the team decides."
-msgstr ""
+msgstr "如果你一直待到那个时间，你的志愿时长将立即核实。如果你待的时间更长，请修改结束时间，由团队决定。"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "Log my hours until then"
-msgstr ""
+msgstr "记录截至该时间的志愿时长"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "While this page is open and on screen, the position is checked every %(minutes)s minutes and dropped each time."
-msgstr ""
+msgstr "此页面打开并显示在屏幕上期间，位置每%(minutes)s分钟检查一次，每次检查后即被丢弃。"
 
 #: apps/checkin/templates/checkin/_panel.html
 msgid "You did not check out. Your last position reading inside the venue was at %(time)s."
-msgstr ""
+msgstr "你未签退。你最后一次位于场地内的位置读数时间为%(time)s。"
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "Before your first check-in"
-msgstr ""
+msgstr "首次签到前"
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "Check in with your location?"
-msgstr ""
+msgstr "是否提供位置信息进行签到？"
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "Your phone can prove you are at the venue, so your hours are verified without waiting for a person. We ask once."
-msgstr ""
+msgstr "你的手机可以证明你身处场地，因此你的志愿时长无需等待人工核实即可确认。我们只询问一次。"
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "What happens to your location"
-msgstr ""
+msgstr "你的位置信息如何处理"
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "Your phone's position is read when you check in, when you check out and, while the day's page is open and on screen, every 10 minutes in between."
-msgstr ""
+msgstr "手机位置会在签到和签退时读取；在当日页面打开并显示期间，两者之间每10分钟读取一次。"
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "Each position is compared with the venue and dropped. We never save it, and nothing is kept in your browser."
-msgstr ""
+msgstr "每个位置都会与场地比对，随后即被丢弃。我们从不保存位置信息，浏览器中也不保留任何内容。"
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "We keep only whether you were inside or outside, how far from the venue pin, how accurate your phone said it was, how many readings were inside, outside or unusable, and when the last one inside was."
-msgstr ""
+msgstr "我们仅保留以下信息：你是否位于场内或场外、距场地标记点的距离、手机报告的精确度、场内、场外或不可用的读数数量，以及最后一次位于场内的时间。"
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "You and the nonprofit's team see those results, never a position. They are kept until you delete your account."
-msgstr ""
+msgstr "你和非营利组织的团队只能看到这些结果，绝不会看到具体位置。这些结果将保留至你删除账户为止。"
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "If you forget to check out, the last reading inside the venue can end your hours."
-msgstr ""
+msgstr "如果你忘记签退，场地内的最后一次读数可能会结束你的志愿时长。"
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "Nothing runs once you close or hide the page. There is no app and no background tracking."
-msgstr ""
+msgstr "关闭或隐藏页面后，不会运行任何程序。没有应用程序，也没有后台追踪。"
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "If you say no you can still check in. Your hours then wait for the nonprofit's team to verify them."
-msgstr ""
+msgstr "如果你拒绝，仍可签到。你的志愿时长将等待非营利组织团队核实。"
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "Read more on the privacy page"
-msgstr ""
+msgstr "在隐私页面了解更多"
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "Allow location and check in"
-msgstr ""
+msgstr "允许位置信息并签到"
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "Back to the volunteer day"
-msgstr ""
+msgstr "返回志愿服务日"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "Ended"
-msgstr ""
+msgstr "已结束"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "never checked out; the person ended these hours there"
-msgstr ""
+msgstr "从未签退；该人员在此结束了这段时长"

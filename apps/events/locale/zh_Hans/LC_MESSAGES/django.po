@@ -19,807 +19,807 @@ msgstr "你是非营利组织吗？发布你的志愿服务日"
 
 #: apps/events/forms.py
 msgid "Causes"
-msgstr ""
+msgstr "公益领域"
 
 #: apps/events/forms.py
 msgid "Optional. Pick what this day helps with."
-msgstr ""
+msgstr "可选。请选择此志愿服务日的帮助领域。"
 
 #: apps/events/forms.py
 msgid "Venue pin (latitude, longitude)"
-msgstr ""
+msgstr "场地标记点（纬度，经度）"
 
 #: apps/events/forms.py
 msgid "In a maps app, press and hold the venue, then copy the two numbers. Or stand at the venue and tap Use my location."
-msgstr ""
+msgstr "在地图应用中长按场地，然后复制这两个数字。或者站在场地内，点击“使用我的位置”。"
 
 #: apps/events/forms.py
 msgid "Check-in distance (metres)"
-msgstr ""
+msgstr "签到距离（米）"
 
 #: apps/events/forms.py
 msgid "How close volunteers must be to the pin to check in."
-msgstr ""
+msgstr "志愿者须距离标记点多近才能签到。"
 
 #: apps/events/forms.py
 msgid "Places"
-msgstr ""
+msgstr "名额"
 
 #: apps/events/forms.py
 msgid "Optional. Leave empty for no limit."
-msgstr ""
+msgstr "可选。留空表示不限名额。"
 
 #: apps/events/forms.py
 msgid "Title"
-msgstr ""
+msgstr "标题"
 
 #: apps/events/forms.py
 msgid "What volunteers will do"
-msgstr ""
+msgstr "志愿者将做什么"
 
 #: apps/events/forms.py
 msgid "Time zone of the venue"
-msgstr ""
+msgstr "场地所在时区"
 
 #: apps/events/forms.py
 msgid "Starts"
-msgstr ""
+msgstr "开始时间"
 
 #: apps/events/forms.py
 msgid "Ends"
-msgstr ""
+msgstr "结束时间"
 
 #: apps/events/forms.py
 msgid "Venue name"
-msgstr ""
+msgstr "场地名称"
 
 #: apps/events/forms.py
 msgid "Street address"
-msgstr ""
+msgstr "街道地址"
 
 #: apps/events/forms.py
 msgid "City"
-msgstr ""
+msgstr "城市"
 
 #: apps/events/forms.py
 msgid "Country"
-msgstr ""
+msgstr "国家/地区"
 
 #: apps/events/forms.py
 msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
-msgstr ""
+msgstr "请输入两个数字，如 32.0853, 34.7818（纬度在前，经度在后）。"
 
 #: apps/events/forms.py
 msgid "The day must end after it starts."
-msgstr ""
+msgstr "结束时间必须晚于开始时间。"
 
 #: apps/events/forms.py
 msgid "A volunteer day lasts at most 24 hours."
-msgstr ""
+msgstr "志愿服务日最长为24小时。"
 
 #: apps/events/forms.py
 msgid "The day must end in the future."
-msgstr ""
+msgstr "结束时间必须在未来。"
 
 #: apps/events/forms.py
 msgid "The day must start in the future."
-msgstr ""
+msgstr "开始时间必须在未来。"
 
 #: apps/events/models.py
 msgid "Open"
-msgstr ""
+msgstr "开放中"
 
 #: apps/events/models.py
 msgid "Cancelled"
-msgstr ""
+msgstr "已取消"
 
 #: apps/events/models.py
 msgid "Israel"
-msgstr ""
+msgstr "以色列"
 
 #: apps/events/models.py
 msgid "US Eastern"
-msgstr ""
+msgstr "美国东部"
 
 #: apps/events/models.py
 msgid "US Central"
-msgstr ""
+msgstr "美国中部"
 
 #: apps/events/models.py
 msgid "US Mountain"
-msgstr ""
+msgstr "美国山区"
 
 #: apps/events/models.py
 msgid "US Arizona"
-msgstr ""
+msgstr "美国亚利桑那"
 
 #: apps/events/models.py
 msgid "US Pacific"
-msgstr ""
+msgstr "美国太平洋沿岸"
 
 #: apps/events/models.py
 msgid "US Alaska"
-msgstr ""
+msgstr "美国阿拉斯加"
 
 #: apps/events/models.py
 msgid "US Hawaii"
-msgstr ""
+msgstr "美国夏威夷"
 
 #: apps/events/models.py
 msgid "United Kingdom"
-msgstr ""
+msgstr "英国"
 
 #: apps/events/models.py
 msgid "Central Europe"
-msgstr ""
+msgstr "中欧"
 
 #: apps/events/models.py
 msgid "UTC"
-msgstr ""
+msgstr "UTC"
 
 #: apps/events/organizer.py
 msgid "Your volunteer day is posted."
-msgstr ""
+msgstr "你的志愿服务日已发布。"
 
 #: apps/events/organizer.py
 msgid "Your volunteer day was saved."
-msgstr ""
+msgstr "你的志愿服务日已保存。"
 
 #: apps/events/organizer.py
 msgid "The volunteer day is cancelled. People who joined will see that on its page."
-msgstr ""
+msgstr "该志愿服务日已取消。已报名的人将在其页面上看到此信息。"
 
 #: apps/events/services.py
 msgid "Your role cannot change volunteer days."
-msgstr ""
+msgstr "你的角色无权修改志愿服务日。"
 
 #: apps/events/services.py
 msgid "This volunteer day belongs to another organization."
-msgstr ""
+msgstr "此志愿服务日属于另一家机构。"
 
 #: apps/events/services.py
 msgid "You can post volunteer days once your organization is approved."
-msgstr ""
+msgstr "贵机构获批后，你方可发布志愿服务日。"
 
 #: apps/events/services.py
 msgid "You already have %(count)d upcoming days. Cancel one or wait for it to pass."
-msgstr ""
+msgstr "你已有%(count)d个即将到来的志愿服务日。请取消一个，或等待其结束。"
 
 #: apps/events/services.py
 msgid "A volunteer day that has ended cannot be changed."
-msgstr ""
+msgstr "已结束的志愿服务日无法修改。"
 
 #: apps/events/services.py
 msgid "Places cannot be fewer than the people already signed up."
-msgstr ""
+msgstr "名额数不能少于已报名人数。"
 
 #: apps/events/services.py
 msgid "A volunteer day that has ended cannot be cancelled."
-msgstr ""
+msgstr "已结束的志愿服务日无法取消。"
 
 #: apps/events/services.py
 msgid "This volunteer day is not open."
-msgstr ""
+msgstr "此志愿服务日尚未开放。"
 
 #: apps/events/services.py
 msgid "This volunteer day is no longer open."
-msgstr ""
+msgstr "此志愿服务日已不再开放。"
 
 #: apps/events/services.py
 msgid "This volunteer day is full."
-msgstr ""
+msgstr "此志愿服务日名额已满。"
 
 #: apps/events/services.py
 msgid "You have joined %(count)d upcoming days already. Leave one before joining another."
-msgstr ""
+msgstr "你已报名%(count)d个即将到来的志愿服务日。请先退出一个，再报名其他日期。"
 
 #: apps/events/services.py
 msgid "You can only leave a day that has not started."
-msgstr ""
+msgstr "只能退出尚未开始的志愿服务日。"
 
 #: apps/events/templates/events/_day.html
 msgid "Ended"
-msgstr ""
+msgstr "已结束"
 
 #: apps/events/templates/events/_day.html
 msgid "Full"
-msgstr ""
+msgstr "已满"
 
 #: apps/events/templates/events/_manage_day.html
 msgid "%(taken)s of %(total)s places taken"
-msgstr ""
+msgstr "已占用%(taken)s/%(total)s个名额"
 
 #: apps/events/templates/events/calendar.html
 msgid "Calendar"
-msgstr ""
+msgstr "日历"
 
 #: apps/events/templates/events/calendar.html
 msgid "Volunteer days by date. Open one to join or add it to your calendar."
-msgstr ""
+msgstr "按日期查看志愿服务日。打开某一日即可报名，或将其添加到你的日历。"
 
 #: apps/events/templates/events/calendar.html
 msgid "Month"
-msgstr ""
+msgstr "月"
 
 #: apps/events/templates/events/calendar.html
 msgid "Previous month"
-msgstr ""
+msgstr "上个月"
 
 #: apps/events/templates/events/calendar.html
 msgid "Next month"
-msgstr ""
+msgstr "下个月"
 
 #: apps/events/templates/events/calendar.html
 msgid "All days"
-msgstr ""
+msgstr "全部日期"
 
 #: apps/events/templates/events/calendar.html
 msgid "Mine"
-msgstr ""
+msgstr "我的"
 
 #: apps/events/templates/events/calendar.html
 msgid "You have no volunteer days this month"
-msgstr ""
+msgstr "您本月没有志愿活动日。"
 
 #: apps/events/templates/events/calendar.html
 msgid "No volunteer days are listed this month"
-msgstr ""
+msgstr "本月没有列出志愿活动日。"
 
 #: apps/events/templates/events/calendar.html
 msgid "Find volunteer opportunities near you"
-msgstr ""
+msgstr "查找您附近的志愿服务机会"
 
 #: apps/events/templates/events/detail.html
 msgid "This volunteer day was cancelled."
-msgstr ""
+msgstr "该志愿服务日已取消。"
 
 #: apps/events/templates/events/detail.html
 msgid "This volunteer day has ended."
-msgstr ""
+msgstr "此志愿活动日已结束。"
 
 #: apps/events/templates/events/detail.html
 msgid "Add to my calendar"
-msgstr ""
+msgstr "添加到我的日历"
 
 #: apps/events/templates/events/detail.html
 msgid "Join this volunteer day"
-msgstr ""
+msgstr "参加此志愿活动日"
 
 #: apps/events/templates/events/detail.html
 msgid "Log in to join"
-msgstr ""
+msgstr "登录后参加"
 
 #: apps/events/templates/events/detail.html
 msgid "Only your team can see this page until your organization is approved."
-msgstr ""
+msgstr "在您的组织获得批准之前，只有您的团队可以看到此页面。"
 
 #: apps/events/templates/events/detail.html
 msgid "You are signed in. Tap Join to take your place."
-msgstr ""
+msgstr "您已登录。点击“参加”即可占得名额。"
 
 #: apps/events/templates/events/detail.html
 msgid "You are signed up for this day."
-msgstr ""
+msgstr "您已报名此日。"
 
 #: apps/events/templates/events/detail.html
 msgid "Details"
-msgstr ""
+msgstr "详情"
 
 #: apps/events/templates/events/detail.html
 msgid "When"
-msgstr ""
+msgstr "时间"
 
 #: apps/events/templates/events/detail.html
 msgid "Add to calendar"
-msgstr ""
+msgstr "添加到日历"
 
 #: apps/events/templates/events/detail.html
 msgid "Where"
-msgstr ""
+msgstr "地点"
 
 #: apps/events/templates/events/detail.html
 msgid "Open on a map"
-msgstr ""
+msgstr "在地图上打开"
 
 #: apps/events/templates/events/detail.html
 msgid "Your sign-up"
-msgstr ""
+msgstr "您的报名"
 
 #: apps/events/templates/events/detail.html
 msgid "Plans change. You can leave until the day starts."
-msgstr ""
+msgstr "计划可能有变。活动开始前您都可以退出。"
 
 #: apps/events/templates/events/detail.html
 msgid "Leave this volunteer day"
-msgstr ""
+msgstr "退出此志愿活动日"
 
 #: apps/events/templates/events/detail.html
 msgid "Manage this volunteer day"
-msgstr ""
+msgstr "管理此志愿活动日"
 
 #: apps/events/templates/events/form.html
 msgid "Post a volunteer day"
-msgstr ""
+msgstr "发布志愿活动日"
 
 #: apps/events/templates/events/form.html
 msgid "This volunteer day is cancelled. Its page stays up so people who joined can see why."
-msgstr ""
+msgstr "此志愿活动日已取消。页面将保留，方便已报名的人了解原因。"
 
 #: apps/events/templates/events/form.html
 msgid "Changes show on the day's page straight away. Volunteers are not notified yet, so tell people about big changes yourself."
-msgstr ""
+msgstr "更改会立即显示在该日页面上。志愿者尚未收到通知，因此重大变更请您自行告知大家。"
 
 #: apps/events/templates/events/form.html
 msgid "Tell volunteers what, when and where. They can join as soon as you post it."
-msgstr ""
+msgstr "请告知志愿者活动内容、时间和地点。发布后，他们即可立即参加。"
 
 #: apps/events/templates/events/form.html
 msgid "Finding your location…"
-msgstr ""
+msgstr "正在获取您的位置…"
 
 #: apps/events/templates/events/form.html
 msgid "Pin set. Check it is the venue, not where you are standing."
-msgstr ""
+msgstr "已设置标记。请确认是活动地点，而不是您当前所在的位置。"
 
 #: apps/events/templates/events/form.html
 msgid "Location is blocked. Allow it in your browser, or paste the numbers instead."
-msgstr ""
+msgstr "位置权限已被阻止。请在浏览器中允许，或改为粘贴坐标。"
 
 #: apps/events/templates/events/form.html
 msgid "We could not find your location. Paste the numbers instead."
-msgstr ""
+msgstr "无法获取您的位置。请改为粘贴坐标。"
 
 #: apps/events/templates/events/form.html
 msgid "Use my location"
-msgstr ""
+msgstr "使用我的位置"
 
 #: apps/events/templates/events/form.html
 msgid "Save"
-msgstr ""
+msgstr "保存"
 
 #: apps/events/templates/events/form.html
 msgid "Post this day"
-msgstr ""
+msgstr "发布此日"
 
 #: apps/events/templates/events/form.html
 msgid "This day has ended, so it can no longer be changed."
-msgstr ""
+msgstr "此日已结束，无法再修改。"
 
 #: apps/events/templates/events/form.html
 msgid "Only owners, admins and coordinators can change volunteer days."
-msgstr ""
+msgstr "只有所有者、管理员和协调员可以修改志愿活动日。"
 
 #: apps/events/templates/events/form.html
 msgid "Signed up"
-msgstr ""
+msgstr "已报名"
 
 #: apps/events/templates/events/form.html
 msgid "No one has signed up yet. Share the day's page so people can find it."
-msgstr ""
+msgstr "尚无人报名。请分享该日的页面，方便大家找到。"
 
 #: apps/events/templates/events/form.html
 msgid "View the public page"
-msgstr ""
+msgstr "查看公开页面"
 
 #: apps/events/templates/events/form.html
 msgid "Cancel this day"
-msgstr ""
+msgstr "取消此日"
 
 #: apps/events/templates/events/form.html
 msgid "The page stays up marked as cancelled. This cannot be undone."
-msgstr ""
+msgstr "页面将保留并标记为已取消。此操作无法撤销。"
 
 #: apps/events/templates/events/form.html
 msgid "Cancel this volunteer day"
-msgstr ""
+msgstr "取消此志愿活动日"
 
 #: apps/events/templates/events/form.html
 msgid "Back to volunteer days"
-msgstr ""
+msgstr "返回志愿活动日"
 
 #: apps/events/templates/events/list.html
 msgid "See the calendar"
-msgstr ""
+msgstr "查看日历"
 
 #: apps/events/templates/events/manage.html
 msgid "Volunteer days"
-msgstr ""
+msgstr "志愿活动日"
 
 #: apps/events/templates/events/manage.html
 msgid "Post a day, see who signed up, and cancel it if plans change."
-msgstr ""
+msgstr "发布活动日、查看报名情况；如计划有变，可将其取消。"
 
 #: apps/events/templates/events/manage.html
 msgid "Only owners, admins and coordinators can post or change volunteer days."
-msgstr ""
+msgstr "只有所有者、管理员和协调员可以发布或修改志愿活动日。"
 
 #: apps/events/templates/events/manage.html
 msgid "Upcoming"
-msgstr ""
+msgstr "即将开始"
 
 #: apps/events/templates/events/manage.html
 msgid "No upcoming volunteer days"
-msgstr ""
+msgstr "暂无即将开始的志愿活动日"
 
 #: apps/events/templates/events/manage.html
 msgid "When you post a day, volunteers can find it, join it and add it to their calendar."
-msgstr ""
+msgstr "发布活动日后，志愿者即可找到、参加并将其添加到日历中。"
 
 #: apps/events/templates/events/manage.html
 msgid "Post your first volunteer day"
-msgstr ""
+msgstr "发布您的第一个志愿活动日"
 
 #: apps/events/templates/events/manage.html
 msgid "Past"
-msgstr ""
+msgstr "已结束"
 
 #: apps/events/views.py
 msgid "You are signed up. Add the day to your calendar so you do not miss it."
-msgstr ""
+msgstr "您已报名。请将此日添加到日历，以免错过。"
 
 #: apps/events/views.py
 msgid "You left this volunteer day."
-msgstr ""
+msgstr "您已退出此志愿活动日。"
 
 #: apps/events/data/causes.json
 msgid "Food and hunger"
-msgstr ""
+msgstr "粮食与饥饿"
 
 #: apps/events/data/causes.json
 msgid "Housing and homelessness"
-msgstr ""
+msgstr "住房与无家可归"
 
 #: apps/events/data/causes.json
 msgid "Education and mentoring"
-msgstr ""
+msgstr "教育与辅导"
 
 #: apps/events/data/causes.json
 msgid "Children and youth"
-msgstr ""
+msgstr "儿童与青少年"
 
 #: apps/events/data/causes.json
 msgid "Older adults"
-msgstr ""
+msgstr "老年人"
 
 #: apps/events/data/causes.json
 msgid "Health and wellbeing"
-msgstr ""
+msgstr "健康与福祉"
 
 #: apps/events/data/causes.json
 msgid "Disability inclusion"
-msgstr ""
+msgstr "残障融合"
 
 #: apps/events/data/causes.json
 msgid "Newcomers and refugees"
-msgstr ""
+msgstr "新来者与难民"
 
 #: apps/events/data/causes.json
 msgid "Environment"
-msgstr ""
+msgstr "环境"
 
 #: apps/events/data/causes.json
 msgid "Animals"
-msgstr ""
+msgstr "动物"
 
 #: apps/events/data/causes.json
 msgid "Emergency and disaster relief"
-msgstr ""
+msgstr "紧急救援与灾害援助"
 
 #: apps/events/data/causes.json
 msgid "Community and neighbourhood"
-msgstr ""
+msgstr "社区与邻里"
 
 #: apps/events/data/causes.json
 msgid "Arts and culture"
-msgstr ""
+msgstr "艺术与文化"
 
 #: apps/events/search.py
 msgid "Search"
-msgstr ""
+msgstr "搜索"
 
 #: apps/events/search.py
 msgid "Cause"
-msgstr ""
+msgstr "类别"
 
 #: apps/events/search.py
 msgid "Any date"
-msgstr ""
+msgstr "任何日期"
 
 #: apps/events/search.py
 msgid "Today"
-msgstr ""
+msgstr "今天"
 
 #: apps/events/search.py
 msgid "Next 7 days"
-msgstr ""
+msgstr "未来 7 天"
 
 #: apps/events/search.py
 msgid "Next 30 days"
-msgstr ""
+msgstr "未来 30 天"
 
 #: apps/events/search.py
 msgid "Only days with places left"
-msgstr ""
+msgstr "仅显示仍有名额的日期"
 
 #: apps/events/search.py
 msgid "Any cause"
-msgstr ""
+msgstr "任何类别"
 
 #: apps/events/search.py
 msgid "Any city"
-msgstr ""
+msgstr "任何城市"
 
 #: apps/events/templates/events/_day.html
 msgid "Show on map"
-msgstr ""
+msgstr "在地图上显示"
 
 #: apps/events/templates/events/_filters.html
 msgid "Find volunteer days"
-msgstr ""
+msgstr "查找志愿活动日"
 
 #: apps/events/templates/events/_filters.html
 msgid "More filters"
-msgstr ""
+msgstr "更多筛选"
 
 #: apps/events/templates/events/_filters.html
 msgid "Clear all filters"
-msgstr ""
+msgstr "清除所有筛选"
 
 #: apps/events/templates/events/_filters.html
 msgid "Closest first. Your location stays in this browser; we never receive it."
-msgstr ""
+msgstr "按距离由近到远排序。您的位置仅保存在此浏览器中，我们从不接收。"
 
 #: apps/events/templates/events/_filters.html
 msgid "Location is blocked. Allow it in your browser to sort by distance."
-msgstr ""
+msgstr "位置权限已被阻止。请在浏览器中允许，以便按距离排序。"
 
 #: apps/events/templates/events/_filters.html
 msgid "We could not find your location, so the days stay in date order."
-msgstr ""
+msgstr "无法获取您的位置，因此活动日仍按日期排序。"
 
 #: apps/events/templates/events/_filters.html
 msgid "{distance} from you"
-msgstr ""
+msgstr "距您 {distance}"
 
 #: apps/events/templates/events/_filters.html
 msgid "Showing days within {distance} of you."
-msgstr ""
+msgstr "显示距您 {distance} 以内的活动日。"
 
 #: apps/events/templates/events/_filters.html
 msgid "No volunteer days within {distance} of you. Try a wider distance."
-msgstr ""
+msgstr "距您 {distance} 以内没有志愿活动日。请尝试更远的距离。"
 
 #: apps/events/templates/events/_filters.html
 msgid "Closest to me"
-msgstr ""
+msgstr "离我最近"
 
 #: apps/events/templates/events/_filters.html
 msgid "Distance"
-msgstr ""
+msgstr "距离"
 
 #: apps/events/templates/events/_filters.html
 msgid "Any distance"
-msgstr ""
+msgstr "任何距离"
 
 #: apps/events/templates/events/list.html
 msgid "Map of these volunteer days"
-msgstr ""
+msgstr "这些志愿活动日的地图"
 
 #: apps/events/templates/events/list.html
 msgid "Use two fingers to move the map"
-msgstr ""
+msgstr "用两根手指移动地图"
 
 #: apps/events/templates/events/list.html
 msgid "Use Ctrl + scroll to zoom the map"
-msgstr ""
+msgstr "按 Ctrl + 滚动以缩放地图"
 
 #: apps/events/templates/events/list.html
 msgid "Use ⌘ + scroll to zoom the map"
-msgstr ""
+msgstr "按 ⌘ + 滚动以缩放地图"
 
 #: apps/events/templates/events/list.html
 msgid "No volunteer days match these filters"
-msgstr ""
+msgstr "没有符合这些筛选条件的志愿活动日"
 
 #: apps/events/templates/events/list.html
 msgid "Clear a filter or two to see more."
-msgstr ""
+msgstr "请清除一两个筛选条件以查看更多。"
 
 #: apps/events/templates/events/list.html
 msgid "Showing the first %(shown)s. Narrow your search to see the rest."
-msgstr ""
+msgstr "仅显示前 %(shown)s 项。请缩小搜索范围以查看其余内容。"
 
 #: apps/events/monthgrid.py
 msgid "%(date)s, no volunteer days"
-msgstr ""
+msgstr "%(date)s，暂无志愿活动日"
 
 #: apps/events/templates/events/_calendar_bar.html
 msgid "View"
-msgstr ""
+msgstr "视图"
 
 #: apps/events/templates/events/_calendar_bar.html
 msgid "List"
-msgstr ""
+msgstr "列表"
 
 #: apps/events/templates/events/_calendar_bar.html
 msgid "Show"
-msgstr ""
+msgstr "显示"
 
 #: apps/events/templates/events/_calendar_empty.html
 msgid "Look at another date, or find a day you can join."
-msgstr ""
+msgstr "请查看其他日期，或找一个您可以参加的活动日。"
 
 #: apps/events/templates/events/_calendar_empty.html
 msgid "Run a nonprofit?"
-msgstr ""
+msgstr "您是否经营非营利组织？"
 
 #: apps/events/templates/events/_calendar_empty.html
 msgid "See how to post a volunteer day"
-msgstr ""
+msgstr "了解如何发布志愿活动日"
 
 #: apps/events/templates/events/_calendar_empty.html
 msgid "You have no volunteer days on %(weekday)s, %(when)s"
-msgstr ""
+msgstr "您在 %(weekday)s，%(when)s 没有志愿活动日"
 
 #: apps/events/templates/events/_calendar_empty.html
 msgid "No volunteer days on %(weekday)s, %(when)s"
-msgstr ""
+msgstr "%(weekday)s，%(when)s 没有志愿活动日"
 
 #: apps/events/templates/events/_calendar_grid.html
 msgid "+%(count)s more"
-msgstr ""
+msgstr "还有 %(count)s 个"
 
 #: apps/events/templates/events/calendar.html
 msgid "Choose a date"
-msgstr ""
+msgstr "选择日期"
 
 #: apps/events/templates/events/list.html
 msgid "No volunteer days are open yet"
-msgstr ""
+msgstr "暂时还没有开放的志愿活动日"
 
 #: apps/events/templates/events/list.html
 msgid "Tell us where you are and we will email you when days open near you."
-msgstr ""
+msgstr "请告知您所在的位置，附近有活动日开放时我们将通过电子邮件通知您。"
 
 #: apps/events/templates/events/list.html
 msgid "Tell me when days open near me"
-msgstr ""
+msgstr "附近有活动日开放时请通知我"
 
 #: apps/events/monthgrid.py
 msgid "%(date)s, %(count)d volunteer day"
 msgid_plural "%(date)s, %(count)d volunteer days"
-msgstr[0] ""
+msgstr[0] "%(date)s，%(count)d 个志愿活动日"
 
 #: apps/events/templates/events/_day.html
 msgid "%(count)s place left"
 msgid_plural "%(count)s places left"
-msgstr[0] ""
+msgstr[0] "剩余 %(count)s 个名额"
 
 #: apps/events/templates/events/_manage_day.html
 msgid "%(count)s person signed up"
 msgid_plural "%(count)s people signed up"
-msgstr[0] ""
+msgstr[0] "已有 %(count)s 人报名"
 
 #: apps/events/templates/events/calendar.html
 msgid "%(count)s volunteer day this month. Choose a date to see it."
 msgid_plural "%(count)s volunteer days this month. Choose a date to see them."
-msgstr[0] ""
+msgstr[0] "本月有 %(count)s 个志愿活动日。请选择日期查看。"
 
 #: apps/events/templates/events/list.html
 msgid "%(count)s volunteer day matches"
 msgid_plural "%(count)s volunteer days match"
-msgstr[0] ""
+msgstr[0] "有 %(count)s 个志愿活动日符合条件"
 
 #: apps/events/templates/events/list.html
 msgid "%(count)s volunteer day coming up"
 msgid_plural "%(count)s volunteer days coming up"
-msgstr[0] ""
+msgstr[0] "有 %(count)s 个志愿活动日即将开始"
 
 #: apps/events/forms.py
 msgid "Repeat"
-msgstr ""
+msgstr "重复"
 
 #: apps/events/forms.py
 msgid "Optional. Every repeat is a day of its own: you can change or cancel any one without touching the others."
-msgstr ""
+msgstr "可选。每次重复都是独立的一天：您可以修改或取消任何一次，而不影响其他次。"
 
 #: apps/events/forms.py
 msgid "Repeat until"
-msgstr ""
+msgstr "重复至"
 
 #: apps/events/forms.py
 msgid "The last date a day may fall on, at most a year after the first day."
-msgstr ""
+msgstr "活动日可落在的最后日期，且不得晚于首个活动日一年。"
 
 #: apps/events/forms.py
 msgid "Choose the date the repeats end."
-msgstr ""
+msgstr "请选择重复结束的日期。"
 
 #: apps/events/forms.py
 msgid "Repeats can run for at most a year."
-msgstr ""
+msgstr "重复期限最长为一年。"
 
 #: apps/events/forms.py
 msgid "That date comes before the first repeat. Choose a later date, or choose Does not repeat."
-msgstr ""
+msgstr "该日期早于首次重复。请选择较晚的日期，或选择“不重复”。"
 
 #: apps/events/organizer.py
 msgid "Volunteer days posted: %(count)d. Each stands alone: change or cancel any of them."
-msgstr ""
+msgstr "已发布志愿活动日：%(count)d 个。每个都是独立的：您可以修改或取消其中任何一个。"
 
 #: apps/events/recurrence.py
 msgid "Does not repeat"
-msgstr ""
+msgstr "不重复"
 
 #: apps/events/recurrence.py
 msgid "Every week"
-msgstr ""
+msgstr "每周"
 
 #: apps/events/recurrence.py
 msgid "Every month, on the same date"
-msgstr ""
+msgstr "每月同一日期"
 
 #: apps/events/recurrence.py
 msgid "That would make %(total)d upcoming days, and %(most)d is the most. Choose an earlier end date, or cancel a day you no longer need."
-msgstr ""
+msgstr "这将生成%(total)d个志愿服务日，而上限为%(most)d个。请选择更早的结束日期，或取消不再需要的某一天。"
 
 #: apps/events/templates/events/list.html
 msgid "Looking now? See other places to find volunteer opportunities"
-msgstr ""
+msgstr "现在想找？查看其他可以找到志愿机会的地方。"
 
 #: apps/events/messageview.py
 msgid "Your message went to %(count)s person. It is in their notices and, if they allow it, their email."
 msgid_plural "Your message went to %(count)s people. It is in their notices and, if they allow it, their email."
-msgstr[0] ""
+msgstr[0] "你的消息已发送给%(count)s人。消息会出现在对方的通知中；若对方允许，也会发送至其电子邮箱。"
 
 #: apps/events/messaging.py
 msgid "Only owners, admins and coordinators can write to a day's volunteers."
-msgstr ""
+msgstr "只有所有者、管理员和协调员可以给某一志愿服务日的志愿者发消息。"
 
 #: apps/events/messaging.py
 msgid "This day is not yours to write about."
-msgstr ""
+msgstr "你无权就此志愿服务日发消息。"
 
 #: apps/events/messaging.py
 msgid "You can write only about a day that is open and has not ended."
-msgstr ""
+msgstr "只能就仍然开放且尚未结束的志愿服务日发消息。"
 
 #: apps/events/messaging.py
 msgid "Write the message first."
-msgstr ""
+msgstr "请先填写消息。"
 
 #: apps/events/messaging.py
 msgid "Keep the message to %(count)s characters or fewer."
-msgstr ""
+msgstr "消息请控制在%(count)s个字符以内。"
 
 #: apps/events/messaging.py
 msgid "This day has had as many messages as are allowed in 24 hours. Try again tomorrow."
-msgstr ""
+msgstr "该志愿服务日在24小时内已达到消息数量上限。请明天再试。"
 
 #: apps/events/messaging.py
 msgid "Your organization has sent as many messages as are allowed in 24 hours."
-msgstr ""
+msgstr "你的组织在24小时内已达到消息发送数量上限。"
 
 #: apps/events/messaging.py
 msgid "No one has signed up yet, so there is no one to write to."
-msgstr ""
+msgstr "目前还没有人报名，因此没有可以发消息的对象。"
 
 #: apps/events/templates/events/form.html
 msgid "Write to the people signed up"
-msgstr ""
+msgstr "向已报名的人发消息"
 
 #: apps/events/templates/events/form.html
 msgid "Each person gets your message in their notices, and by email unless they turned that off. Say only what they need for the day. Never put a phone number or an address in it that is not public."
-msgstr ""
+msgstr "每位志愿者都会在通知中收到你的消息；除非其已关闭此项设置，也会收到电子邮件。只说明其参与当天所需的信息。切勿包含非公开的电话号码或地址。"
 
 #: apps/events/templates/events/form.html
 msgid "Message"
-msgstr ""
+msgstr "消息"
 
 #: apps/events/templates/events/form.html
 msgid "Send to everyone signed up"
-msgstr ""
+msgstr "发送给所有已报名的人"
 
 #: apps/events/templates/events/form.html
 msgid "Sent so far"
-msgstr ""
+msgstr "迄今已发送"
