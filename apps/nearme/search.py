@@ -93,9 +93,9 @@ def _cards(rows, country):
     return cards
 
 
-def near(country, cause, origin, radius_km):
+def near(country, cause, origin, radius_km, limit=None):
     """Nonprofits within `radius_km` of a typed place, nearest first, capped. `origin` is a `places.Place`."""
-    limit = config.settings().max_results
+    limit = limit or config.settings().max_results
     south, north, west, east = places.box(origin.latitude, origin.longitude, radius_km)
     squeeze = cos(
         radians(origin.latitude)

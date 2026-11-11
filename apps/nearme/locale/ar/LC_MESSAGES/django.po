@@ -74,15 +74,7 @@ msgid "Back to your page"
 msgstr ""
 
 #: apps/nearme/templates/nearme/search.html
-msgid "Nonprofits near you"
-msgstr ""
-
-#: apps/nearme/templates/nearme/search.html
 msgid "Find nonprofits that fit what you care about and are close to you. Type a city or ZIP code, or let your browser sort the list. Your location is never stored."
-msgstr ""
-
-#: apps/nearme/templates/nearme/search.html
-msgid "Find nonprofits that fit what you care about and are close to you."
 msgstr ""
 
 #: apps/nearme/templates/nearme/search.html
@@ -130,26 +122,8 @@ msgid "We could not find that city. Try its name in English or Hebrew."
 msgstr ""
 
 #: apps/nearme/templates/nearme/search.html
-msgid "No nonprofits match within that distance yet. Try a wider distance or another cause."
-msgstr ""
-
-#: apps/nearme/templates/nearme/search.html
-msgid "No nonprofits match yet. Try another cause."
-msgstr ""
-
-#: apps/nearme/templates/nearme/search.html
 msgid "Places: GeoNames, CC BY 4.0."
 msgstr ""
-
-#: apps/nearme/templates/nearme/search.html
-msgid "%(count)s nonprofit near %(place)s"
-msgid_plural "%(count)s nonprofits near %(place)s"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
 
 #: apps/nearme/templates/nearme/search.html
 msgid "%(count)s nonprofit"
@@ -188,3 +162,67 @@ msgstr ""
 #: apps/nearme/views.py
 msgid "under 1 km"
 msgstr ""
+
+#: apps/nearme/forms.py
+msgid "Show"
+msgstr ""
+
+#: apps/nearme/forms.py
+msgid "Nonprofits"
+msgstr ""
+
+#: apps/nearme/forms.py
+msgid "Volunteer days"
+msgstr ""
+
+#: apps/nearme/forms.py
+msgid "Perks"
+msgstr ""
+
+#: apps/nearme/templates/nearme/search.html
+msgid "Near you"
+msgstr ""
+
+#: apps/nearme/templates/nearme/search.html
+msgid "Find nonprofits, volunteer days and perks that fit what you care about and are close to you."
+msgstr ""
+
+#: apps/nearme/templates/nearme/search.html
+msgid "Nothing matches within that distance yet."
+msgstr ""
+
+#: apps/nearme/templates/nearme/search.html
+msgid "Nothing matches yet."
+msgstr ""
+
+#: apps/nearme/templates/nearme/search.html
+msgid "Nonprofits are still adding their volunteer days."
+msgstr ""
+
+#: apps/nearme/templates/nearme/search.html
+msgid "The closest nonprofits to you, however far:"
+msgstr ""
+
+#: apps/nearme/templates/nearme/search.html
+msgid "Tell us when something opens near you"
+msgstr ""
+
+#: apps/nearme/templates/nearme/search.html
+msgid "%(count)s volunteer day"
+msgid_plural "%(count)s volunteer days"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#: apps/nearme/templates/nearme/search.html
+msgid "%(count)s perk"
+msgid_plural "%(count)s perks"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""

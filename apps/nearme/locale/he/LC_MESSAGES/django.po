@@ -74,16 +74,8 @@ msgid "Back to your page"
 msgstr "חזרה לדף שלכם"
 
 #: apps/nearme/templates/nearme/search.html
-msgid "Nonprofits near you"
-msgstr "עמותות לידך"
-
-#: apps/nearme/templates/nearme/search.html
 msgid "Find nonprofits that fit what you care about and are close to you. Type a city or ZIP code, or let your browser sort the list. Your location is never stored."
 msgstr "מצאו עמותות שמתאימות לנושאים שחשובים לכם ונמצאות קרוב אליכם. הקלידו עיר או מיקוד, או תנו לדפדפן למיין את הרשימה. המיקום שלכם אינו נשמר לעולם."
-
-#: apps/nearme/templates/nearme/search.html
-msgid "Find nonprofits that fit what you care about and are close to you."
-msgstr "מצאו עמותות שמתאימות לנושאים שחשובים לכם ונמצאות קרוב אליכם."
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Find nonprofits"
@@ -130,23 +122,8 @@ msgid "We could not find that city. Try its name in English or Hebrew."
 msgstr "לא מצאנו את העיר הזאת. נסו את שמה בעברית או באנגלית."
 
 #: apps/nearme/templates/nearme/search.html
-msgid "No nonprofits match within that distance yet. Try a wider distance or another cause."
-msgstr "עדיין אין עמותות מתאימות במרחק הזה. נסו מרחק גדול יותר או תחום אחר."
-
-#: apps/nearme/templates/nearme/search.html
-msgid "No nonprofits match yet. Try another cause."
-msgstr "עדיין אין עמותות מתאימות. נסו תחום אחר."
-
-#: apps/nearme/templates/nearme/search.html
 msgid "Places: GeoNames, CC BY 4.0."
 msgstr "מקומות: GeoNames, CC BY 4.0."
-
-#: apps/nearme/templates/nearme/search.html
-msgid "%(count)s nonprofit near %(place)s"
-msgid_plural "%(count)s nonprofits near %(place)s"
-msgstr[0] "עמותה אחת ליד %(place)s"
-msgstr[1] "שתי עמותות ליד %(place)s"
-msgstr[2] "%(count)s עמותות ליד %(place)s"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "%(count)s nonprofit"
@@ -182,3 +159,61 @@ msgstr "פחות ממייל"
 #: apps/nearme/views.py
 msgid "under 1 km"
 msgstr "פחות מק״מ"
+
+#: apps/nearme/forms.py
+msgid "Show"
+msgstr "הצג"
+
+#: apps/nearme/forms.py
+msgid "Nonprofits"
+msgstr "עמותות"
+
+#: apps/nearme/forms.py
+msgid "Volunteer days"
+msgstr "ימי התנדבות"
+
+#: apps/nearme/forms.py
+msgid "Perks"
+msgstr "הטבות"
+
+#: apps/nearme/templates/nearme/search.html
+msgid "Near you"
+msgstr "לידך"
+
+#: apps/nearme/templates/nearme/search.html
+msgid "Find nonprofits, volunteer days and perks that fit what you care about and are close to you."
+msgstr "מצאו עמותות, ימי התנדבות והטבות שמתאימים למה שחשוב לכם וקרובים אליכם."
+
+#: apps/nearme/templates/nearme/search.html
+msgid "Nothing matches within that distance yet."
+msgstr "עדיין אין התאמות במרחק הזה."
+
+#: apps/nearme/templates/nearme/search.html
+msgid "Nothing matches yet."
+msgstr "עדיין אין התאמות."
+
+#: apps/nearme/templates/nearme/search.html
+msgid "Nonprofits are still adding their volunteer days."
+msgstr "העמותות עדיין מוסיפות את ימי ההתנדבות שלהן."
+
+#: apps/nearme/templates/nearme/search.html
+msgid "The closest nonprofits to you, however far:"
+msgstr "העמותות הקרובות ביותר אליכם, בכל מרחק:"
+
+#: apps/nearme/templates/nearme/search.html
+msgid "Tell us when something opens near you"
+msgstr "ספרו לנו מתי ייפתח משהו קרוב אליכם"
+
+#: apps/nearme/templates/nearme/search.html
+msgid "%(count)s volunteer day"
+msgid_plural "%(count)s volunteer days"
+msgstr[0] "יום התנדבות אחד"
+msgstr[1] "יומיים של התנדבות"
+msgstr[2] "%(count)s ימי התנדבות"
+
+#: apps/nearme/templates/nearme/search.html
+msgid "%(count)s perk"
+msgid_plural "%(count)s perks"
+msgstr[0] "הטבה אחת"
+msgstr[1] "שתי הטבות"
+msgstr[2] "%(count)s הטבות"

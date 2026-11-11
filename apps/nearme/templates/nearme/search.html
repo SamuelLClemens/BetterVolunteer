@@ -1,18 +1,19 @@
 {# Near-me search: nonprofits by cause and distance inside the visitor's country; a plain GET form that works without JavaScript. The browser's own position (button, JavaScript only) reorders the cards in the page and is never sent anywhere. #}
 {% extends "core/base.html" %}
 {% load i18n static %}
-{% block title %}{% translate "Nonprofits near you" %} · {{ block.super }}{% endblock %}
+{% block title %}{% translate "Near you" %} · {{ block.super }}{% endblock %}
 {% block description %}{% translate "Find nonprofits that fit what you care about and are close to you. Type a city or ZIP code, or let your browser sort the list. Your location is never stored." %}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'nearme/nearme.css' %}">{% endblock %}
 {% block scripts %}<script src="{% static 'nearme/near.js' %}" defer></script>{% endblock %}
 {% block content %}
 <section class="page-head for-volunteers" aria-labelledby="page-title">
-  <h1 id="page-title">{% translate "Nonprofits near you" %}</h1>
-  <p class="lead">{% translate "Find nonprofits that fit what you care about and are close to you." %}</p>
+  <h1 id="page-title">{% translate "Near you" %}</h1>
+  <p class="lead">{% translate "Find nonprofits, volunteer days and perks that fit what you care about and are close to you." %}</p>
 </section>
 <section class="section near" aria-labelledby="results-title">
   <form class="filters" method="get" action="{% url 'nearme:search' %}" role="search" aria-label="{% translate 'Find nonprofits' %}">
     <div class="filters-grid">
+      <div class="field"><label for="{{ form.what.id_for_label }}">{{ form.what.label }}</label>{{ form.what }}</div>
       <div class="field"><label for="{{ form.cause.id_for_label }}">{{ form.cause.label }}</label>{{ form.cause }}</div>
       <div class="field"><label for="{{ form.place.id_for_label }}">{{ form.place.label }}</label>{{ form.place }}</div>
       <div class="field"><label for="{{ form.radius.id_for_label }}">{{ form.radius.label }}</label>{{ form.radius }}</div>
@@ -23,14 +24,20 @@
     </div>
     <p class="help" data-near-note role="status" data-locating="{% translate 'Finding your location…' %}" data-found="{% translate 'Closest first. Your location stays in this browser; we never receive it.' %}" data-denied="{% translate 'Location is blocked. Allow it in your browser, or type a city or ZIP code.' %}" data-failed="{% translate 'We could not find your location. Type a city or ZIP code instead.' %}" data-away="{% translate '{distance} from you' %}" data-none="{% translate 'No nonprofits within {distance} of you. Try a wider distance.' %}" data-unit="{{ unit }}" data-radius="{{ radius_km|floatformat:"2u" }}" data-keep="{{ result.cards|length }}"></p>
   </form>
-  <h2 id="results-title" class="near-count" data-near-count>{% if origin %}{% blocktranslate trimmed count count=result.total with place=origin.label %}{{ count }} nonprofit near {{ place }}{% plural %}{{ count }} nonprofits near {{ place }}{% endblocktranslate %}{% else %}{% blocktranslate trimmed count count=result.total %}{{ count }} nonprofit{% plural %}{{ count }} nonprofits{% endblocktranslate %}{% endif %}</h2>
+  <h2 id="results-title" class="near-count" data-near-count>{% if what == "days" %}{% blocktranslate trimmed count count=result.total %}{{ count }} volunteer day{% plural %}{{ count }} volunteer days{% endblocktranslate %}{% elif what == "perks" %}{% blocktranslate trimmed count count=result.total %}{{ count }} perk{% plural %}{{ count }} perks{% endblocktranslate %}{% else %}{% blocktranslate trimmed count count=result.total %}{{ count }} nonprofit{% plural %}{{ count }} nonprofits{% endblocktranslate %}{% endif %}</h2>
+  {% if origin %}<p class="help near-place"><bdi>{{ origin.label }}</bdi></p>{% endif %}
   {% if not_found %}<p class="help" role="alert">{% if market == "US" %}{% translate "We could not find that place. Try a five-digit ZIP code, or a city such as Austin, TX." %}{% else %}{% translate "We could not find that city. Try its name in English or Hebrew." %}{% endif %}</p>{% endif %}
   {% if result.capped and origin %}<p class="help">{% blocktranslate trimmed with shown=result.cards|length %}Showing the nearest {{ shown }}. Narrow the cause or the distance to see the rest.{% endblocktranslate %}</p>{% endif %}
   {% if result.capped and not origin %}<p class="help" data-near-capped>{% blocktranslate trimmed with shown=result.cards|length %}Showing the first {{ shown }} by name. Choose a cause, or type a city or ZIP code, to narrow the list.{% endblocktranslate %}</p>{% endif %}
   {% if result.cards %}
-  <ul class="near-list" data-near-list>{% for card in result.cards %}{% include "nearme/_card.html" %}{% endfor %}</ul>
+  <ul class="near-list" data-near-list>{% for card in result.cards %}{% if what == "nonprofits" %}{% include "nearme/_card.html" %}{% else %}{% include "nearme/_item.html" %}{% endif %}{% endfor %}</ul>
   {% else %}
-  <p class="empty">{% if origin %}{% translate "No nonprofits match within that distance yet. Try a wider distance or another cause." %}{% else %}{% translate "No nonprofits match yet. Try another cause." %}{% endif %}</p>
+  <div class="empty" data-near-empty>
+    <p>{% if origin %}{% translate "Nothing matches within that distance yet." %}{% else %}{% translate "Nothing matches yet." %}{% endif %}{% if what == "days" %} {% translate "Nonprofits are still adding their volunteer days." %}{% endif %}</p>
+    {% if nearest %}<p>{% translate "The closest nonprofits to you, however far:" %}</p>
+    <ul class="near-list">{% for card in nearest %}{% with origin=origin %}{% include "nearme/_card.html" %}{% endwith %}{% endfor %}</ul>{% endif %}
+    <p><a class="btn btn-outline" href="{% url 'waitlist:join' %}">{% translate "Tell us when something opens near you" %}</a></p>
+  </div>
   {% endif %}
   <p class="help near-credit">{% translate "Places: GeoNames, CC BY 4.0." %}</p>
 </section>

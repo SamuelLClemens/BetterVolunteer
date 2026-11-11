@@ -11,6 +11,7 @@ from .config import settings
 class SearchForm(forms.Form):
     """Cause, a typed place and a distance, read from the query string; a value that is not on offer is ignored."""
 
+    what = forms.ChoiceField(label=_("Show"), required=False)
     cause = forms.ChoiceField(label=_("Cause"), required=False)
     place = forms.CharField(
         required=False, max_length=80, widget=forms.TextInput(attrs={"autocomplete": "postal-code"})
@@ -22,6 +23,11 @@ class SearchForm(forms.Form):
         unit, values, _default = settings().units[market]
         self.unit = unit
         self.default = _default
+        self.fields["what"].choices = [
+            ("nonprofits", _("Nonprofits")),
+            ("days", _("Volunteer days")),
+            ("perks", _("Perks")),
+        ]
         self.fields["cause"].choices = [("", _("Any cause")), *causes.choices()]
         names = {"mi": _("%(n)d miles"), "km": _("%(n)d km")}
         self.fields["radius"].choices = [(str(v), names[unit] % {"n": v}) for v in values]
@@ -35,7 +41,8 @@ class SearchForm(forms.Form):
                 if key not in self.errors:
                     self.cleaned_data[key] = self.fields[key].clean(self.data.get(key, ""))
         got = self.cleaned_data.get(name, "")
-        return got or (str(self.default) if name == "radius" else "")
+        default = {"radius": str(self.default), "what": "nonprofits"}.get(name, "")
+        return got or default
 
 
 class CausesForm(forms.Form):
