@@ -271,15 +271,15 @@ msgstr "Zum Schutz Ihres Kontos melden Sie sich bitte erneut an, bevor Sie es l�
 
 #: apps/accounts/templates/account/base_confirm_code.html
 msgid "Confirm"
-msgstr ""
+msgstr "Bestätigen"
 
 #: apps/accounts/templates/account/base_confirm_code.html
 msgid "Request new code"
-msgstr ""
+msgstr "Neuen Code anfordern"
 
 #: apps/accounts/templates/account/base_confirm_code.html
 msgid "Cancel"
-msgstr ""
+msgstr "Abbrechen"
 
 #: apps/accounts/templates/accounts/_waiting.html
 msgid "A sign-in code is waiting for you. <a href=\"%(waiting_url)s\">Finish entering your code</a> or start again below."
@@ -287,208 +287,208 @@ msgstr "Ein Anmeldecode wartet auf Sie. <a href=\"%(waiting_url)s\">Geben Sie Ih
 
 #: apps/accounts/middleware.py
 msgid "To protect your account, please log in again before changing how you sign in."
-msgstr ""
+msgstr "Zum Schutz Ihres Kontos melden Sie sich bitte erneut an, bevor Sie ändern, wie Sie sich anmelden."
 
 #: apps/accounts/templates/account/base_confirm_code.html
 msgid "We emailed %(recipient)s. If the email has a sign-in link, open it; it works on any device. If it shows a code, enter the code below. Both expire shortly."
-msgstr ""
+msgstr "Wir haben an %(recipient)s eine E-Mail gesendet. Wenn die E-Mail einen Anmeldelink enthält, öffnen Sie ihn; er funktioniert auf jedem Gerät. Wenn sie einen Code anzeigt, geben Sie den Code unten ein. Beide laufen bald ab."
 
 #: apps/accounts/templates/account/email/account_already_exists_message.txt
 msgid "Open this link to sign in to it. It works once, for 15 minutes, on any device:"
-msgstr ""
+msgstr "Öffnen Sie diesen Link, um sich anzumelden. Er funktioniert einmal, 15 Minuten lang, auf jedem Gerät:"
 
 #: apps/accounts/templates/account/email/account_already_exists_message.txt
 msgid "You can log in here:"
-msgstr ""
+msgstr "Sie können sich hier anmelden:"
 
 #: apps/accounts/templates/account/email/account_already_exists_message.txt
 msgid "If this was not you, you can ignore this email."
-msgstr ""
+msgstr "Falls Sie das nicht waren, können Sie diese E-Mail ignorieren."
 
 #: apps/accounts/templates/account/email/login_code_message.txt
 msgid "Open this link to sign in to Better Volunteer. It works once, for 15 minutes, on any device:"
-msgstr ""
+msgstr "Öffnen Sie diesen Link, um sich bei Better Volunteer anzumelden. Er funktioniert einmal, 15 Minuten lang, auf jedem Gerät:"
 
 #: apps/accounts/templates/account/email/login_code_message.txt
 msgid "Or, if you started on this computer, enter this code in the window you left open:"
-msgstr ""
+msgstr "Oder geben Sie, falls Sie auf diesem Computer begonnen haben, diesen Code in dem noch geöffneten Fenster ein:"
 
 #: apps/accounts/templates/account/email/login_code_message.txt
 msgid "Your sign-in code is listed below. Please enter it in your open browser window."
-msgstr ""
+msgstr "Ihr Anmeldecode steht unten. Bitte geben Sie ihn in Ihrem geöffneten Browserfenster ein."
 
 #: apps/accounts/templates/account/email/login_code_message.txt
 msgid "If you did not ask to sign in, you can ignore this email. Nobody can get into your account without it."
-msgstr ""
+msgstr "Falls Sie die Anmeldung nicht angefordert haben, können Sie diese E-Mail ignorieren. Ohne den Code kann niemand auf Ihr Konto zugreifen."
 
 #: apps/accounts/templates/accounts/link_confirm.html
 msgid "Sign in"
-msgstr ""
+msgstr "Anmelden"
 
 #: apps/accounts/templates/accounts/link_confirm.html
 msgid "Sign me in"
-msgstr ""
+msgstr "Mich anmelden"
 
 #: apps/accounts/templates/accounts/link_confirm.html
 msgid "This link works once. If you did not ask for it, close this page."
-msgstr ""
+msgstr "Dieser Link funktioniert nur einmal. Wenn Sie ihn nicht angefordert haben, schließen Sie diese Seite."
 
 #: apps/accounts/templates/accounts/link_confirm.html
 msgid "Sign in to Better Volunteer as <strong>%(email)s</strong>?"
-msgstr ""
+msgstr "Bei Better Volunteer als <strong>%(email)s</strong> anmelden?"
 
 #: apps/accounts/templates/accounts/link_expired.html
 msgid "Sign-in link"
-msgstr ""
+msgstr "Anmeldelink"
 
 #: apps/accounts/templates/accounts/link_expired.html
 msgid "This link no longer works"
-msgstr ""
+msgstr "Dieser Link funktioniert nicht mehr"
 
 #: apps/accounts/templates/accounts/link_expired.html
 msgid "A sign-in link works once and only for 15 minutes. Ask for a new one and use the newest email."
-msgstr ""
+msgstr "Ein Anmeldelink funktioniert nur einmal und nur 15 Minuten lang. Fordern Sie einen neuen an und verwenden Sie die neueste E-Mail."
 
 #: apps/accounts/templates/accounts/link_expired.html
 msgid "Get a new link"
-msgstr ""
+msgstr "Neuen Link anfordern"
 
 #: apps/accounts/templates/accounts/login.html
 msgid "Enter your email address and we will email you a link that signs you in. There is no password to remember."
-msgstr ""
+msgstr "Geben Sie Ihre E-Mail-Adresse ein, und wir senden Ihnen einen Link, mit dem Sie sich anmelden. Es gibt kein Passwort, das Sie sich merken müssen."
 
 #: apps/accounts/templates/accounts/login.html
 msgid "Email me a sign-in link"
-msgstr ""
+msgstr "Mir einen Anmeldelink per E-Mail senden"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "With a passkey you can log in with your fingerprint, face or screen lock, without waiting for an email."
-msgstr ""
+msgstr "Mit einem Passkey können Sie sich mit Fingerabdruck, Gesichtserkennung oder Bildschirmsperre anmelden, ohne auf eine E-Mail warten zu müssen."
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Authenticator app"
-msgstr ""
+msgstr "Authenticator-App"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "On. After your emailed link you enter a 6-digit code from your authenticator app."
-msgstr ""
+msgstr "Ein. Nach Ihrem Anmeldelink geben Sie einen 6-stelligen Code aus Ihrer Authenticator-App ein."
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Recovery codes"
-msgstr ""
+msgstr "Wiederherstellungscodes"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Turn off"
-msgstr ""
+msgstr "Ausschalten"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Add one more step for extra safety: after your emailed link you enter a 6-digit code from an app such as Google Authenticator."
-msgstr ""
+msgstr "Fügen Sie zur zusätzlichen Sicherheit einen weiteren Schritt hinzu: Nach Ihrem Anmeldelink geben Sie einen 6-stelligen Code aus einer App wie Google Authenticator ein."
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Set up an authenticator app"
-msgstr ""
+msgstr "Authenticator-App einrichten"
 
 #: apps/accounts/templates/mfa/authenticate.html
 msgid "One more step"
-msgstr ""
+msgstr "Noch ein Schritt"
 
 #: apps/accounts/templates/mfa/authenticate.html
 msgid "Enter the 6-digit code from your authenticator app. If you lost your phone, enter one of your recovery codes."
-msgstr ""
+msgstr "Geben Sie den 6-stelligen Code aus Ihrer Authenticator-App ein. Falls Sie Ihr Telefon verloren haben, geben Sie einen Ihrer Wiederherstellungscodes ein."
 
 #: apps/accounts/templates/mfa/recovery_codes/generate.html
 msgid "Make new recovery codes?"
-msgstr ""
+msgstr "Neue Wiederherstellungscodes erstellen?"
 
 #: apps/accounts/templates/mfa/recovery_codes/generate.html
 msgid "Your current codes will stop working."
-msgstr ""
+msgstr "Ihre aktuellen Codes funktionieren dann nicht mehr."
 
 #: apps/accounts/templates/mfa/recovery_codes/generate.html
 msgid "You will get ten codes. Each works once."
-msgstr ""
+msgstr "Sie erhalten zehn Codes. Jeder funktioniert einmal."
 
 #: apps/accounts/templates/mfa/recovery_codes/generate.html
 msgid "Make new codes"
-msgstr ""
+msgstr "Neue Codes erstellen"
 
 #: apps/accounts/templates/mfa/recovery_codes/index.html
 msgid "If you lose your phone, type one of these codes instead of the app code. Each code works once. Keep them somewhere safe and private, such as a password manager or a printout."
-msgstr ""
+msgstr "Falls Sie Ihr Telefon verlieren, geben Sie statt des App-Codes einen dieser Codes ein. Jeder Code funktioniert nur einmal. Bewahren Sie sie sicher und privat auf, etwa in einem Passwort-Manager oder als Ausdruck."
 
 #: apps/accounts/templates/mfa/recovery_codes/index.html
 msgid "Download the codes"
-msgstr ""
+msgstr "Codes herunterladen"
 
 #: apps/accounts/templates/mfa/recovery_codes/index.html
 msgid "Codes left: %(unused)s of %(total)s."
-msgstr ""
+msgstr "Verbleibende Codes: %(unused)s von %(total)s."
 
 #: apps/accounts/templates/mfa/totp/activate_form.html
 msgid "After you open your emailed link, the app gives you a 6-digit code as one more step. Anyone who only has your email cannot get in."
-msgstr ""
+msgstr "Nachdem Sie Ihren Anmeldelink geöffnet haben, verlangt die App als weiteren Schritt einen 6-stelligen Code. Wer nur Ihre E-Mail hat, kann nicht hinein."
 
 #: apps/accounts/templates/mfa/totp/activate_form.html
 msgid "Install an authenticator app on your phone, such as Google Authenticator, Microsoft Authenticator, Authy or 1Password."
-msgstr ""
+msgstr "Installieren Sie eine Authenticator-App auf Ihrem Telefon, etwa Google Authenticator, Microsoft Authenticator, Authy oder 1Password."
 
 #: apps/accounts/templates/mfa/totp/activate_form.html
 msgid "In the app, add an account and scan this picture."
-msgstr ""
+msgstr "Fügen Sie in der App ein Konto hinzu und scannen Sie dieses Bild."
 
 #: apps/accounts/templates/mfa/totp/activate_form.html
 msgid "QR code for your authenticator app"
-msgstr ""
+msgstr "QR-Code für Ihre Authenticator-App"
 
 #: apps/accounts/templates/mfa/totp/activate_form.html
 msgid "Cannot scan? Type this key into the app instead:"
-msgstr ""
+msgstr "Scannen nicht möglich? Geben Sie stattdessen diesen Schlüssel in die App ein:"
 
 #: apps/accounts/templates/mfa/totp/activate_form.html
 msgid "Turn on the authenticator app"
-msgstr ""
+msgstr "Authenticator-App aktivieren"
 
 #: apps/accounts/templates/mfa/totp/deactivate_form.html
 msgid "Turn off the authenticator app?"
-msgstr ""
+msgstr "Authenticator-App deaktivieren?"
 
 #: apps/accounts/templates/mfa/totp/deactivate_form.html
 msgid "You will no longer be asked for a code after your emailed link. Your recovery codes stop working too."
-msgstr ""
+msgstr "Nach Ihrem Anmeldelink wird Ihnen kein Code mehr abgefragt. Ihre Wiederherstellungscodes funktionieren dann ebenfalls nicht mehr."
 
 #: apps/accounts/templates/mfa/totp/deactivate_form.html
 msgid "Turn it off"
-msgstr ""
+msgstr "Ausschalten"
 
 #: apps/accounts/templates/mfa/totp/deactivate_form.html
 msgid "Keep it on"
-msgstr ""
+msgstr "Eingeschaltet lassen"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Notices"
-msgstr ""
+msgstr "Hinweise"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Choose which notices also reach your email. They always appear in the app."
-msgstr ""
+msgstr "Wählen Sie, welche Hinweise zusätzlich per E-Mail kommen sollen. Sie erscheinen immer in der App."
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Email choices"
-msgstr ""
+msgstr "E-Mail-Optionen"
 
 #: apps/accounts/adapter.py
 msgid "Better Volunteer is open by invitation. Use the email address your invitation was sent to."
-msgstr ""
+msgstr "Better Volunteer ist nur auf Einladung zugänglich. Verwenden Sie die E-Mail-Adresse, an die Ihre Einladung gesendet wurde."
 
 #: apps/accounts/templates/accounts/join.html
 msgid "Join"
-msgstr ""
+msgstr "Beitreten"
 
 #: apps/accounts/forms.py
 msgid "Your city (optional)"
-msgstr ""
+msgstr "Ihre Stadt (optional)"
 
 #: apps/accounts/forms.py
 msgid "Used only to show you volunteer days near you."
-msgstr ""
+msgstr "Wird nur verwendet, um Ihnen Einsatztage in Ihrer Nähe zu zeigen."
