@@ -19,821 +19,821 @@ msgstr "Вы некоммерческая организация? Добавьт
 
 #: apps/events/forms.py
 msgid "Causes"
-msgstr ""
+msgstr "Направления"
 
 #: apps/events/forms.py
 msgid "Optional. Pick what this day helps with."
-msgstr ""
+msgstr "Необязательно. Выберите, с чем связан этот день."
 
 #: apps/events/forms.py
 msgid "Venue pin (latitude, longitude)"
-msgstr ""
+msgstr "Метка места проведения (широта, долгота)"
 
 #: apps/events/forms.py
 msgid "In a maps app, press and hold the venue, then copy the two numbers. Or stand at the venue and tap Use my location."
-msgstr ""
+msgstr "В приложении карт нажмите и удерживайте место проведения, затем скопируйте два числа. Или встаньте на месте проведения и нажмите «Использовать мою геолокацию»."
 
 #: apps/events/forms.py
 msgid "Check-in distance (metres)"
-msgstr ""
+msgstr "Расстояние для регистрации прибытия (метры)"
 
 #: apps/events/forms.py
 msgid "How close volunteers must be to the pin to check in."
-msgstr ""
+msgstr "Насколько близко волонтёры должны находиться к метке, чтобы зарегистрировать прибытие."
 
 #: apps/events/forms.py
 msgid "Places"
-msgstr ""
+msgstr "Места"
 
 #: apps/events/forms.py
 msgid "Optional. Leave empty for no limit."
-msgstr ""
+msgstr "Необязательно. Оставьте пустым, если ограничения нет."
 
 #: apps/events/forms.py
 msgid "Title"
-msgstr ""
+msgstr "Название"
 
 #: apps/events/forms.py
 msgid "What volunteers will do"
-msgstr ""
+msgstr "Что будут делать волонтёры"
 
 #: apps/events/forms.py
 msgid "Time zone of the venue"
-msgstr ""
+msgstr "Часовой пояс места проведения"
 
 #: apps/events/forms.py
 msgid "Starts"
-msgstr ""
+msgstr "Начало"
 
 #: apps/events/forms.py
 msgid "Ends"
-msgstr ""
+msgstr "Окончание"
 
 #: apps/events/forms.py
 msgid "Venue name"
-msgstr ""
+msgstr "Название места проведения"
 
 #: apps/events/forms.py
 msgid "Street address"
-msgstr ""
+msgstr "Адрес"
 
 #: apps/events/forms.py
 msgid "City"
-msgstr ""
+msgstr "Город"
 
 #: apps/events/forms.py
 msgid "Country"
-msgstr ""
+msgstr "Страна"
 
 #: apps/events/forms.py
 msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
-msgstr ""
+msgstr "Введите два числа, например 32.0853, 34.7818 (сначала широта, затем долгота)."
 
 #: apps/events/forms.py
 msgid "The day must end after it starts."
-msgstr ""
+msgstr "День должен заканчиваться после начала."
 
 #: apps/events/forms.py
 msgid "A volunteer day lasts at most 24 hours."
-msgstr ""
+msgstr "День волонтёрства длится не более 24 часов."
 
 #: apps/events/forms.py
 msgid "The day must end in the future."
-msgstr ""
+msgstr "День должен завершиться в будущем."
 
 #: apps/events/forms.py
 msgid "The day must start in the future."
-msgstr ""
+msgstr "День должен начинаться в будущем."
 
 #: apps/events/models.py
 msgid "Open"
-msgstr ""
+msgstr "Открыто"
 
 #: apps/events/models.py
 msgid "Cancelled"
-msgstr ""
+msgstr "Отменено"
 
 #: apps/events/models.py
 msgid "Israel"
-msgstr ""
+msgstr "Израиль"
 
 #: apps/events/models.py
 msgid "US Eastern"
-msgstr ""
+msgstr "США, восточное время"
 
 #: apps/events/models.py
 msgid "US Central"
-msgstr ""
+msgstr "США, центральное время"
 
 #: apps/events/models.py
 msgid "US Mountain"
-msgstr ""
+msgstr "США, горное время"
 
 #: apps/events/models.py
 msgid "US Arizona"
-msgstr ""
+msgstr "США, Аризона"
 
 #: apps/events/models.py
 msgid "US Pacific"
-msgstr ""
+msgstr "США, тихоокеанское время"
 
 #: apps/events/models.py
 msgid "US Alaska"
-msgstr ""
+msgstr "США, Аляска"
 
 #: apps/events/models.py
 msgid "US Hawaii"
-msgstr ""
+msgstr "США, Гавайи"
 
 #: apps/events/models.py
 msgid "United Kingdom"
-msgstr ""
+msgstr "Великобритания"
 
 #: apps/events/models.py
 msgid "Central Europe"
-msgstr ""
+msgstr "Центральная Европа"
 
 #: apps/events/models.py
 msgid "UTC"
-msgstr ""
+msgstr "UTC"
 
 #: apps/events/organizer.py
 msgid "Your volunteer day is posted."
-msgstr ""
+msgstr "Ваш день волонтёрства опубликован."
 
 #: apps/events/organizer.py
 msgid "Your volunteer day was saved."
-msgstr ""
+msgstr "День волонтёрства сохранён."
 
 #: apps/events/organizer.py
 msgid "The volunteer day is cancelled. People who joined will see that on its page."
-msgstr ""
+msgstr "День волонтёрства отменён. Участники, которые записались, увидят это на его странице."
 
 #: apps/events/services.py
 msgid "Your role cannot change volunteer days."
-msgstr ""
+msgstr "Ваша роль не позволяет изменять дни волонтёрства."
 
 #: apps/events/services.py
 msgid "This volunteer day belongs to another organization."
-msgstr ""
+msgstr "Этот день волонтёрства относится к другой организации."
 
 #: apps/events/services.py
 msgid "You can post volunteer days once your organization is approved."
-msgstr ""
+msgstr "Дни волонтёрства можно публиковать после одобрения вашей организации."
 
 #: apps/events/services.py
 msgid "You already have %(count)d upcoming days. Cancel one or wait for it to pass."
-msgstr ""
+msgstr "Количество предстоящих дней: %(count)d. Отмените один из них или дождитесь его окончания."
 
 #: apps/events/services.py
 msgid "A volunteer day that has ended cannot be changed."
-msgstr ""
+msgstr "День волонтёрства, который уже завершился, нельзя изменить."
 
 #: apps/events/services.py
 msgid "Places cannot be fewer than the people already signed up."
-msgstr ""
+msgstr "Количество мест не может быть меньше числа уже записавшихся."
 
 #: apps/events/services.py
 msgid "A volunteer day that has ended cannot be cancelled."
-msgstr ""
+msgstr "День волонтёрства, который уже завершился, нельзя отменить."
 
 #: apps/events/services.py
 msgid "This volunteer day is not open."
-msgstr ""
+msgstr "Этот день волонтёрства не открыт для записи."
 
 #: apps/events/services.py
 msgid "This volunteer day is no longer open."
-msgstr ""
+msgstr "Запись на этот день волонтёрства больше не открыта."
 
 #: apps/events/services.py
 msgid "This volunteer day is full."
-msgstr ""
+msgstr "На этот день волонтёрства нет свободных мест."
 
 #: apps/events/services.py
 msgid "You have joined %(count)d upcoming days already. Leave one before joining another."
-msgstr ""
+msgstr "Количество предстоящих дней, на которые вы уже записаны: %(count)d. Откажитесь от одного, прежде чем записаться на другой."
 
 #: apps/events/services.py
 msgid "You can only leave a day that has not started."
-msgstr ""
+msgstr "Выйти можно только из дня, который ещё не начался."
 
 #: apps/events/templates/events/_day.html
 msgid "Ended"
-msgstr ""
+msgstr "Завершено"
 
 #: apps/events/templates/events/_day.html
 msgid "Full"
-msgstr ""
+msgstr "Мест нет"
 
 #: apps/events/templates/events/_manage_day.html
 msgid "%(taken)s of %(total)s places taken"
-msgstr ""
+msgstr "Занятых мест: %(taken)s из %(total)s"
 
 #: apps/events/templates/events/calendar.html
 msgid "Calendar"
-msgstr ""
+msgstr "Календарь"
 
 #: apps/events/templates/events/calendar.html
 msgid "Volunteer days by date. Open one to join or add it to your calendar."
-msgstr ""
+msgstr "Дни волонтёрства по датам. Откройте день, чтобы записаться или добавить его в свой календарь."
 
 #: apps/events/templates/events/calendar.html
 msgid "Month"
-msgstr ""
+msgstr "Месяц"
 
 #: apps/events/templates/events/calendar.html
 msgid "Previous month"
-msgstr ""
+msgstr "Предыдущий месяц"
 
 #: apps/events/templates/events/calendar.html
 msgid "Next month"
-msgstr ""
+msgstr "Следующий месяц"
 
 #: apps/events/templates/events/calendar.html
 msgid "All days"
-msgstr ""
+msgstr "Все дни"
 
 #: apps/events/templates/events/calendar.html
 msgid "Mine"
-msgstr ""
+msgstr "Мои"
 
 #: apps/events/templates/events/calendar.html
 msgid "You have no volunteer days this month"
-msgstr ""
+msgstr "В этом месяце у вас нет дней волонтёрства"
 
 #: apps/events/templates/events/calendar.html
 msgid "No volunteer days are listed this month"
-msgstr ""
+msgstr "В этом месяце дни волонтёрства не опубликованы"
 
 #: apps/events/templates/events/calendar.html
 msgid "Find volunteer opportunities near you"
-msgstr ""
+msgstr "Найдите возможности для волонтёрства рядом с вами"
 
 #: apps/events/templates/events/detail.html
 msgid "This volunteer day was cancelled."
-msgstr ""
+msgstr "Этот день волонтёрской работы отменён."
 
 #: apps/events/templates/events/detail.html
 msgid "This volunteer day has ended."
-msgstr ""
+msgstr "Этот день волонтёрства завершился."
 
 #: apps/events/templates/events/detail.html
 msgid "Add to my calendar"
-msgstr ""
+msgstr "Добавить в мой календарь"
 
 #: apps/events/templates/events/detail.html
 msgid "Join this volunteer day"
-msgstr ""
+msgstr "Записаться на этот день волонтёрства"
 
 #: apps/events/templates/events/detail.html
 msgid "Log in to join"
-msgstr ""
+msgstr "Войдите, чтобы записаться"
 
 #: apps/events/templates/events/detail.html
 msgid "Only your team can see this page until your organization is approved."
-msgstr ""
+msgstr "Эту страницу видит только команда, пока ваша организация не одобрена."
 
 #: apps/events/templates/events/detail.html
 msgid "You are signed in. Tap Join to take your place."
-msgstr ""
+msgstr "Вы вошли в систему. Нажмите «Записаться», чтобы занять место."
 
 #: apps/events/templates/events/detail.html
 msgid "You are signed up for this day."
-msgstr ""
+msgstr "Вы записаны на этот день."
 
 #: apps/events/templates/events/detail.html
 msgid "Details"
-msgstr ""
+msgstr "Подробности"
 
 #: apps/events/templates/events/detail.html
 msgid "When"
-msgstr ""
+msgstr "Когда"
 
 #: apps/events/templates/events/detail.html
 msgid "Add to calendar"
-msgstr ""
+msgstr "Добавить в календарь"
 
 #: apps/events/templates/events/detail.html
 msgid "Where"
-msgstr ""
+msgstr "Где"
 
 #: apps/events/templates/events/detail.html
 msgid "Open on a map"
-msgstr ""
+msgstr "Открыть на карте"
 
 #: apps/events/templates/events/detail.html
 msgid "Your sign-up"
-msgstr ""
+msgstr "Ваша запись"
 
 #: apps/events/templates/events/detail.html
 msgid "Plans change. You can leave until the day starts."
-msgstr ""
+msgstr "Планы меняются. Вы можете отказаться до начала дня."
 
 #: apps/events/templates/events/detail.html
 msgid "Leave this volunteer day"
-msgstr ""
+msgstr "Отказаться от этого дня волонтёрства"
 
 #: apps/events/templates/events/detail.html
 msgid "Manage this volunteer day"
-msgstr ""
+msgstr "Управление этим днём волонтёрства"
 
 #: apps/events/templates/events/form.html
 msgid "Post a volunteer day"
-msgstr ""
+msgstr "Опубликовать день волонтёрства"
 
 #: apps/events/templates/events/form.html
 msgid "This volunteer day is cancelled. Its page stays up so people who joined can see why."
-msgstr ""
+msgstr "Этот день волонтёрства отменён. Его страница остаётся доступной, чтобы записавшиеся могли увидеть причину."
 
 #: apps/events/templates/events/form.html
 msgid "Changes show on the day's page straight away. Volunteers are not notified yet, so tell people about big changes yourself."
-msgstr ""
+msgstr "Изменения сразу отображаются на странице дня. Волонтёры пока не получают уведомлений, поэтому о крупных изменениях сообщайте им самостоятельно."
 
 #: apps/events/templates/events/form.html
 msgid "Tell volunteers what, when and where. They can join as soon as you post it."
-msgstr ""
+msgstr "Сообщите волонтёрам, что, когда и где будет происходить. Записаться они смогут сразу после публикации."
 
 #: apps/events/templates/events/form.html
 msgid "Finding your location…"
-msgstr ""
+msgstr "Определяем ваше местоположение…"
 
 #: apps/events/templates/events/form.html
 msgid "Pin set. Check it is the venue, not where you are standing."
-msgstr ""
+msgstr "Метка установлена. Проверьте, что она указывает на место проведения, а не на то место, где находитесь вы."
 
 #: apps/events/templates/events/form.html
 msgid "Location is blocked. Allow it in your browser, or paste the numbers instead."
-msgstr ""
+msgstr "Доступ к геопозиции заблокирован. Разрешите его в браузере или введите координаты вручную."
 
 #: apps/events/templates/events/form.html
 msgid "We could not find your location. Paste the numbers instead."
-msgstr ""
+msgstr "Не удалось определить ваше местоположение. Введите координаты вручную."
 
 #: apps/events/templates/events/form.html
 msgid "Use my location"
-msgstr ""
+msgstr "Использовать моё местоположение"
 
 #: apps/events/templates/events/form.html
 msgid "Save"
-msgstr ""
+msgstr "Сохранить"
 
 #: apps/events/templates/events/form.html
 msgid "Post this day"
-msgstr ""
+msgstr "Опубликовать этот день"
 
 #: apps/events/templates/events/form.html
 msgid "This day has ended, so it can no longer be changed."
-msgstr ""
+msgstr "Этот день уже прошёл, поэтому его больше нельзя изменить."
 
 #: apps/events/templates/events/form.html
 msgid "Only owners, admins and coordinators can change volunteer days."
-msgstr ""
+msgstr "Изменять дни волонтёрства могут только владельцы, администраторы и координаторы."
 
 #: apps/events/templates/events/form.html
 msgid "Signed up"
-msgstr ""
+msgstr "Записавшиеся"
 
 #: apps/events/templates/events/form.html
 msgid "No one has signed up yet. Share the day's page so people can find it."
-msgstr ""
+msgstr "Пока никто не записался. Поделитесь страницей дня, чтобы людям было проще её найти."
 
 #: apps/events/templates/events/form.html
 msgid "View the public page"
-msgstr ""
+msgstr "Открыть публичную страницу"
 
 #: apps/events/templates/events/form.html
 msgid "Cancel this day"
-msgstr ""
+msgstr "Отменить этот день"
 
 #: apps/events/templates/events/form.html
 msgid "The page stays up marked as cancelled. This cannot be undone."
-msgstr ""
+msgstr "Страница останется доступной с пометкой «отменён». Это действие нельзя отменить."
 
 #: apps/events/templates/events/form.html
 msgid "Cancel this volunteer day"
-msgstr ""
+msgstr "Отменить этот день волонтёрства"
 
 #: apps/events/templates/events/form.html
 msgid "Back to volunteer days"
-msgstr ""
+msgstr "Назад к дням волонтёрства"
 
 #: apps/events/templates/events/list.html
 msgid "See the calendar"
-msgstr ""
+msgstr "Открыть календарь"
 
 #: apps/events/templates/events/manage.html
 msgid "Volunteer days"
-msgstr ""
+msgstr "Дни волонтёрства"
 
 #: apps/events/templates/events/manage.html
 msgid "Post a day, see who signed up, and cancel it if plans change."
-msgstr ""
+msgstr "Публикуйте дни, смотрите, кто записался, и отменяйте их, если планы изменятся."
 
 #: apps/events/templates/events/manage.html
 msgid "Only owners, admins and coordinators can post or change volunteer days."
-msgstr ""
+msgstr "Публиковать и изменять дни волонтёрства могут только владельцы, администраторы и координаторы."
 
 #: apps/events/templates/events/manage.html
 msgid "Upcoming"
-msgstr ""
+msgstr "Предстоящие"
 
 #: apps/events/templates/events/manage.html
 msgid "No upcoming volunteer days"
-msgstr ""
+msgstr "Предстоящих дней волонтёрства нет"
 
 #: apps/events/templates/events/manage.html
 msgid "When you post a day, volunteers can find it, join it and add it to their calendar."
-msgstr ""
+msgstr "После публикации дня волонтёры смогут найти его, записаться на него и добавить в свой календарь."
 
 #: apps/events/templates/events/manage.html
 msgid "Post your first volunteer day"
-msgstr ""
+msgstr "Опубликовать первый день волонтёрства"
 
 #: apps/events/templates/events/manage.html
 msgid "Past"
-msgstr ""
+msgstr "Прошедшие"
 
 #: apps/events/views.py
 msgid "You are signed up. Add the day to your calendar so you do not miss it."
-msgstr ""
+msgstr "Вы записаны. Добавьте день в календарь, чтобы не пропустить его."
 
 #: apps/events/views.py
 msgid "You left this volunteer day."
-msgstr ""
+msgstr "Вы отказались от участия в этом дне волонтёрства."
 
 #: apps/events/data/causes.json
 msgid "Food and hunger"
-msgstr ""
+msgstr "Продовольствие и голод"
 
 #: apps/events/data/causes.json
 msgid "Housing and homelessness"
-msgstr ""
+msgstr "Жильё и бездомность"
 
 #: apps/events/data/causes.json
 msgid "Education and mentoring"
-msgstr ""
+msgstr "Образование и наставничество"
 
 #: apps/events/data/causes.json
 msgid "Children and youth"
-msgstr ""
+msgstr "Дети и молодёжь"
 
 #: apps/events/data/causes.json
 msgid "Older adults"
-msgstr ""
+msgstr "Пожилые люди"
 
 #: apps/events/data/causes.json
 msgid "Health and wellbeing"
-msgstr ""
+msgstr "Здоровье и благополучие"
 
 #: apps/events/data/causes.json
 msgid "Disability inclusion"
-msgstr ""
+msgstr "Инклюзия людей с инвалидностью"
 
 #: apps/events/data/causes.json
 msgid "Newcomers and refugees"
-msgstr ""
+msgstr "Новоприбывшие и беженцы"
 
 #: apps/events/data/causes.json
 msgid "Environment"
-msgstr ""
+msgstr "Экология"
 
 #: apps/events/data/causes.json
 msgid "Animals"
-msgstr ""
+msgstr "Животные"
 
 #: apps/events/data/causes.json
 msgid "Emergency and disaster relief"
-msgstr ""
+msgstr "Помощь при чрезвычайных ситуациях и ликвидация последствий катастроф"
 
 #: apps/events/data/causes.json
 msgid "Community and neighbourhood"
-msgstr ""
+msgstr "Сообщество и район"
 
 #: apps/events/data/causes.json
 msgid "Arts and culture"
-msgstr ""
+msgstr "Искусство и культура"
 
 #: apps/events/search.py
 msgid "Search"
-msgstr ""
+msgstr "Поиск"
 
 #: apps/events/search.py
 msgid "Cause"
-msgstr ""
+msgstr "Направление"
 
 #: apps/events/search.py
 msgid "Any date"
-msgstr ""
+msgstr "Любая дата"
 
 #: apps/events/search.py
 msgid "Today"
-msgstr ""
+msgstr "Сегодня"
 
 #: apps/events/search.py
 msgid "Next 7 days"
-msgstr ""
+msgstr "Ближайшие 7 дней"
 
 #: apps/events/search.py
 msgid "Next 30 days"
-msgstr ""
+msgstr "Ближайшие 30 дней"
 
 #: apps/events/search.py
 msgid "Only days with places left"
-msgstr ""
+msgstr "Только дни со свободными местами"
 
 #: apps/events/search.py
 msgid "Any cause"
-msgstr ""
+msgstr "Любое направление"
 
 #: apps/events/search.py
 msgid "Any city"
-msgstr ""
+msgstr "Любой город"
 
 #: apps/events/templates/events/_day.html
 msgid "Show on map"
-msgstr ""
+msgstr "Показать на карте"
 
 #: apps/events/templates/events/_filters.html
 msgid "Find volunteer days"
-msgstr ""
+msgstr "Найти дни волонтёрства"
 
 #: apps/events/templates/events/_filters.html
 msgid "More filters"
-msgstr ""
+msgstr "Другие фильтры"
 
 #: apps/events/templates/events/_filters.html
 msgid "Clear all filters"
-msgstr ""
+msgstr "Сбросить все фильтры"
 
 #: apps/events/templates/events/_filters.html
 msgid "Closest first. Your location stays in this browser; we never receive it."
-msgstr ""
+msgstr "Сначала ближайшие. Ваше местоположение хранится только в этом браузере; мы его не получаем."
 
 #: apps/events/templates/events/_filters.html
 msgid "Location is blocked. Allow it in your browser to sort by distance."
-msgstr ""
+msgstr "Доступ к геопозиции заблокирован. Разрешите его в браузере, чтобы сортировать по расстоянию."
 
 #: apps/events/templates/events/_filters.html
 msgid "We could not find your location, so the days stay in date order."
-msgstr ""
+msgstr "Не удалось определить ваше местоположение, поэтому дни показаны в порядке дат."
 
 #: apps/events/templates/events/_filters.html
 msgid "{distance} from you"
-msgstr ""
+msgstr "{distance} от вас"
 
 #: apps/events/templates/events/_filters.html
 msgid "Showing days within {distance} of you."
-msgstr ""
+msgstr "Показаны дни в радиусе {distance} от вас."
 
 #: apps/events/templates/events/_filters.html
 msgid "No volunteer days within {distance} of you. Try a wider distance."
-msgstr ""
+msgstr "Нет дней волонтёрства в радиусе {distance} от вас. Попробуйте увеличить расстояние."
 
 #: apps/events/templates/events/_filters.html
 msgid "Closest to me"
-msgstr ""
+msgstr "Ближайшие к вам"
 
 #: apps/events/templates/events/_filters.html
 msgid "Distance"
-msgstr ""
+msgstr "Расстояние"
 
 #: apps/events/templates/events/_filters.html
 msgid "Any distance"
-msgstr ""
+msgstr "Любое расстояние"
 
 #: apps/events/templates/events/list.html
 msgid "Map of these volunteer days"
-msgstr ""
+msgstr "Карта этих дней волонтёрства"
 
 #: apps/events/templates/events/list.html
 msgid "Use two fingers to move the map"
-msgstr ""
+msgstr "Для перемещения карты используйте два пальца"
 
 #: apps/events/templates/events/list.html
 msgid "Use Ctrl + scroll to zoom the map"
-msgstr ""
+msgstr "Для масштабирования карты используйте Ctrl и прокрутку"
 
 #: apps/events/templates/events/list.html
 msgid "Use ⌘ + scroll to zoom the map"
-msgstr ""
+msgstr "Для масштабирования карты используйте ⌘ и прокрутку"
 
 #: apps/events/templates/events/list.html
 msgid "No volunteer days match these filters"
-msgstr ""
+msgstr "Нет дней волонтёрства, подходящих под эти фильтры"
 
 #: apps/events/templates/events/list.html
 msgid "Clear a filter or two to see more."
-msgstr ""
+msgstr "Уберите один-два фильтра, чтобы увидеть больше."
 
 #: apps/events/templates/events/list.html
 msgid "Showing the first %(shown)s. Narrow your search to see the rest."
-msgstr ""
+msgstr "Показаны первые %(shown)s. Уточните поиск, чтобы увидеть остальные."
 
 #: apps/events/monthgrid.py
 msgid "%(date)s, no volunteer days"
-msgstr ""
+msgstr "%(date)s, дней волонтёрства нет"
 
 #: apps/events/templates/events/_calendar_bar.html
 msgid "View"
-msgstr ""
+msgstr "Просмотр"
 
 #: apps/events/templates/events/_calendar_bar.html
 msgid "List"
-msgstr ""
+msgstr "Список"
 
 #: apps/events/templates/events/_calendar_bar.html
 msgid "Show"
-msgstr ""
+msgstr "Показать"
 
 #: apps/events/templates/events/_calendar_empty.html
 msgid "Look at another date, or find a day you can join."
-msgstr ""
+msgstr "Выберите другую дату или найдите день, в котором можно принять участие."
 
 #: apps/events/templates/events/_calendar_empty.html
 msgid "Run a nonprofit?"
-msgstr ""
+msgstr "Руководите некоммерческой организацией?"
 
 #: apps/events/templates/events/_calendar_empty.html
 msgid "See how to post a volunteer day"
-msgstr ""
+msgstr "Узнайте, как опубликовать день волонтёрства"
 
 #: apps/events/templates/events/_calendar_empty.html
 msgid "You have no volunteer days on %(weekday)s, %(when)s"
-msgstr ""
+msgstr "У вас нет дней волонтёрства на %(weekday)s, %(when)s"
 
 #: apps/events/templates/events/_calendar_empty.html
 msgid "No volunteer days on %(weekday)s, %(when)s"
-msgstr ""
+msgstr "Нет дней волонтёрства на %(weekday)s, %(when)s"
 
 #: apps/events/templates/events/_calendar_grid.html
 msgid "+%(count)s more"
-msgstr ""
+msgstr "Ещё +%(count)s"
 
 #: apps/events/templates/events/calendar.html
 msgid "Choose a date"
-msgstr ""
+msgstr "Выберите дату"
 
 #: apps/events/templates/events/list.html
 msgid "No volunteer days are open yet"
-msgstr ""
+msgstr "Дни волонтёрства пока не открыты"
 
 #: apps/events/templates/events/list.html
 msgid "Tell us where you are and we will email you when days open near you."
-msgstr ""
+msgstr "Укажите, где вы находитесь, и мы пришлём вам письмо, когда рядом откроются дни волонтёрства."
 
 #: apps/events/templates/events/list.html
 msgid "Tell me when days open near me"
-msgstr ""
+msgstr "Сообщить, когда рядом откроются дни"
 
 #: apps/events/monthgrid.py
 msgid "%(date)s, %(count)d volunteer day"
 msgid_plural "%(date)s, %(count)d volunteer days"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%(date)s, %(count)d день волонтёрства"
+msgstr[1] "%(date)s, %(count)d дня волонтёрства"
+msgstr[2] "%(date)s, %(count)d дней волонтёрства"
 
 #: apps/events/templates/events/_day.html
 msgid "%(count)s place left"
 msgid_plural "%(count)s places left"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Осталось %(count)s место"
+msgstr[1] "Осталось %(count)s места"
+msgstr[2] "Осталось %(count)s мест"
 
 #: apps/events/templates/events/_manage_day.html
 msgid "%(count)s person signed up"
 msgid_plural "%(count)s people signed up"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Записан %(count)s человек"
+msgstr[1] "Записаны %(count)s человека"
+msgstr[2] "Записаны %(count)s человек"
 
 #: apps/events/templates/events/calendar.html
 msgid "%(count)s volunteer day this month. Choose a date to see it."
 msgid_plural "%(count)s volunteer days this month. Choose a date to see them."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%(count)s день волонтёрства в этом месяце. Выберите дату, чтобы его посмотреть."
+msgstr[1] "%(count)s дня волонтёрства в этом месяце. Выберите дату, чтобы их посмотреть."
+msgstr[2] "%(count)s дней волонтёрства в этом месяце. Выберите дату, чтобы их посмотреть."
 
 #: apps/events/templates/events/list.html
 msgid "%(count)s volunteer day matches"
 msgid_plural "%(count)s volunteer days match"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Найден %(count)s день волонтёрства"
+msgstr[1] "Найдено %(count)s дня волонтёрства"
+msgstr[2] "Найдено %(count)s дней волонтёрства"
 
 #: apps/events/templates/events/list.html
 msgid "%(count)s volunteer day coming up"
 msgid_plural "%(count)s volunteer days coming up"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "В ближайшее время: %(count)s день волонтёрства"
+msgstr[1] "В ближайшее время: %(count)s дня волонтёрства"
+msgstr[2] "В ближайшее время: %(count)s дней волонтёрства"
 
 #: apps/events/forms.py
 msgid "Repeat"
-msgstr ""
+msgstr "Повтор"
 
 #: apps/events/forms.py
 msgid "Optional. Every repeat is a day of its own: you can change or cancel any one without touching the others."
-msgstr ""
+msgstr "Необязательно. Каждый повтор — отдельный день: вы можете изменить или отменить любой из них, не затрагивая остальные."
 
 #: apps/events/forms.py
 msgid "Repeat until"
-msgstr ""
+msgstr "Повторять до"
 
 #: apps/events/forms.py
 msgid "The last date a day may fall on, at most a year after the first day."
-msgstr ""
+msgstr "Последняя дата, на которую может прийтись день, — не позднее года после первого дня."
 
 #: apps/events/forms.py
 msgid "Choose the date the repeats end."
-msgstr ""
+msgstr "Выберите дату окончания повторов."
 
 #: apps/events/forms.py
 msgid "Repeats can run for at most a year."
-msgstr ""
+msgstr "Повторы могут продолжаться не более года."
 
 #: apps/events/forms.py
 msgid "That date comes before the first repeat. Choose a later date, or choose Does not repeat."
-msgstr ""
+msgstr "Эта дата наступает раньше первого повтора. Выберите более позднюю дату или вариант «Не повторяется»."
 
 #: apps/events/organizer.py
 msgid "Volunteer days posted: %(count)d. Each stands alone: change or cancel any of them."
-msgstr ""
+msgstr "Опубликовано дней волонтёрства: %(count)d. Каждый день существует отдельно: любой из них можно изменить или отменить."
 
 #: apps/events/recurrence.py
 msgid "Does not repeat"
-msgstr ""
+msgstr "Не повторяется"
 
 #: apps/events/recurrence.py
 msgid "Every week"
-msgstr ""
+msgstr "Каждую неделю"
 
 #: apps/events/recurrence.py
 msgid "Every month, on the same date"
-msgstr ""
+msgstr "Каждый месяц в ту же дату"
 
 #: apps/events/recurrence.py
 msgid "That would make %(total)d upcoming days, and %(most)d is the most. Choose an earlier end date, or cancel a day you no longer need."
-msgstr ""
+msgstr "Это даст предстоящих дней: %(total)d, при максимуме %(most)d. Выберите более раннюю дату окончания или отмените ненужный день."
 
 #: apps/events/templates/events/list.html
 msgid "Looking now? See other places to find volunteer opportunities"
-msgstr ""
+msgstr "Ищете прямо сейчас? Посмотрите другие места, где можно найти возможности для волонтёрства"
 
 #: apps/events/messageview.py
 msgid "Your message went to %(count)s person. It is in their notices and, if they allow it, their email."
 msgid_plural "Your message went to %(count)s people. It is in their notices and, if they allow it, their email."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Ваше сообщение доставлено: %(count)s участнику. Оно отображается в их уведомлениях и, если они разрешили это, в электронной почте."
+msgstr[1] "Ваше сообщение доставлено: %(count)s участникам. Оно отображается в их уведомлениях и, если они разрешили это, в электронной почте."
+msgstr[2] "Ваше сообщение доставлено: %(count)s участникам. Оно отображается в их уведомлениях и, если они разрешили это, в электронной почте."
 
 #: apps/events/messaging.py
 msgid "Only owners, admins and coordinators can write to a day's volunteers."
-msgstr ""
+msgstr "Писать волонтёрам дня могут только владельцы, администраторы и координаторы."
 
 #: apps/events/messaging.py
 msgid "This day is not yours to write about."
-msgstr ""
+msgstr "Этот день не принадлежит вашей организации, поэтому написать о нём нельзя."
 
 #: apps/events/messaging.py
 msgid "You can write only about a day that is open and has not ended."
-msgstr ""
+msgstr "Писать можно только о дне, который открыт и ещё не завершился."
 
 #: apps/events/messaging.py
 msgid "Write the message first."
-msgstr ""
+msgstr "Сначала напишите сообщение."
 
 #: apps/events/messaging.py
 msgid "Keep the message to %(count)s characters or fewer."
-msgstr ""
+msgstr "Длина сообщения не должна превышать %(count)s символов."
 
 #: apps/events/messaging.py
 msgid "This day has had as many messages as are allowed in 24 hours. Try again tomorrow."
-msgstr ""
+msgstr "По этому дню уже отправлено максимально допустимое за 24 часа число сообщений. Попробуйте завтра."
 
 #: apps/events/messaging.py
 msgid "Your organization has sent as many messages as are allowed in 24 hours."
-msgstr ""
+msgstr "Ваша организация отправила максимально допустимое за 24 часа число сообщений."
 
 #: apps/events/messaging.py
 msgid "No one has signed up yet, so there is no one to write to."
-msgstr ""
+msgstr "Пока никто не записался, поэтому написать некому."
 
 #: apps/events/templates/events/form.html
 msgid "Write to the people signed up"
-msgstr ""
+msgstr "Написать записавшимся"
 
 #: apps/events/templates/events/form.html
 msgid "Each person gets your message in their notices, and by email unless they turned that off. Say only what they need for the day. Never put a phone number or an address in it that is not public."
-msgstr ""
+msgstr "Каждый участник получит ваше сообщение в уведомлениях, а также по электронной почте, если эта функция не отключена. Указывайте только то, что нужно для этого дня. Никогда не размещайте в сообщении номер телефона или адрес, если они не являются публичными."
 
 #: apps/events/templates/events/form.html
 msgid "Message"
-msgstr ""
+msgstr "Сообщение"
 
 #: apps/events/templates/events/form.html
 msgid "Send to everyone signed up"
-msgstr ""
+msgstr "Отправить всем записавшимся"
 
 #: apps/events/templates/events/form.html
 msgid "Sent so far"
-msgstr ""
+msgstr "Отправлено на данный момент"
