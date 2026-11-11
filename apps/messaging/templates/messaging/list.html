@@ -1,0 +1,25 @@
+{# Inbox or Sent: the newest 100 messages in the visitor's market, each a link to the message. A message the sender's block kept from its recipient looks exactly like any other here. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% if kind == "inbox" %}{% translate "Inbox" %}{% else %}{% translate "Sent" %}{% endif %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'messaging/messaging.css' %}">{% endblock %}
+{% block main_class %}msg-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Messages" %}</p>
+  <h1 id="page-title">{% if kind == "inbox" %}{% translate "Inbox" %}{% else %}{% translate "Sent" %}{% endif %}</h1>
+</section>
+<section class="section">
+  {% include "messaging/_tabs.html" with here=kind %}
+  {% if rows %}<ul class="msg-list">
+    {% for m in rows %}<li class="msg-row{% if kind == 'inbox' and not m.read_at %} msg-unread{% endif %}">
+      <a href="{% url 'messaging:detail' pk=m.pk %}">
+        <span class="msg-who">{% if kind == "inbox" %}{{ m.sender.display_name|default:_("A member") }}{% else %}{% translate "To a member" %}{% endif %}</span>
+        <span class="msg-snippet">{{ m.body|truncatechars:90 }}</span>
+        <time class="msg-when" datetime="{{ m.created_at|date:'c' }}">{{ m.created_at|date:"SHORT_DATE_FORMAT" }}</time>
+      </a>
+    </li>{% endfor %}
+  </ul>{% else %}<p class="empty">{% if kind == "inbox" %}{% translate "No messages yet." %}{% else %}{% translate "You have not sent a message yet." %}{% endif %}</p>{% endif %}
+</section>
+{% endblock %}

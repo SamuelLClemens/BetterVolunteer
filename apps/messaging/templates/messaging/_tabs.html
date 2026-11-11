@@ -1,0 +1,6 @@
+{# The three message pages as links: inbox, sent, blocked members; `here` marks the open one. #}
+{% load i18n %}<nav class="msg-tabs" aria-label="{% translate 'Messages' %}">
+  <a href="{% url 'messaging:inbox' %}"{% if here == "inbox" %} aria-current="page"{% endif %}>{% translate "Inbox" %}</a>
+  <a href="{% url 'messaging:sent' %}"{% if here == "sent" %} aria-current="page"{% endif %}>{% translate "Sent" %}</a>
+  <a href="{% url 'messaging:blocked' %}"{% if here == "blocked" %} aria-current="page"{% endif %}>{% translate "Blocked members" %}</a>
+</nav>

@@ -53,4 +53,5 @@ urlpatterns += i18n_patterns(
     path("", include("apps.safety.urls")),
     path("", include("apps.waitlist.urls")),
     path("", include("apps.external.urls")),
+    path("", include("apps.messaging.urls")),
 )

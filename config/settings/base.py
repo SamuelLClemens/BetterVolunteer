@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     "apps.safety",
     "apps.waitlist",
     "apps.external",  # R1b: days listed from organisations' own calendars (OFF: data/external_feeds.json)
+    "apps.messaging",  # M2: messages between members, silent block (OFF: data/messaging.json)
 ]
 
 MIDDLEWARE = [

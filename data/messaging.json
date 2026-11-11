@@ -1,0 +1,14 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "Messages between members (slice M2, apps/messaging). enabled is the switch: false makes every messaging page a 404 and every send refuse (a pull request flips it). messages_per_day: the most sends one member may make in a UTC day; every attempt counts, including one a block silently drops, so the limit says nothing about blocks. max_length: the longest message in characters. reasons: the fixed list a recipient picks from when reporting a message. Every number and word is the founder's to confirm.",
+  "enabled": false,
+  "messages_per_day": 20,
+  "max_length": 2000,
+  "reasons": [
+    {"code": "harassment", "label": "Harassment or threats"},
+    {"code": "offensive", "label": "Hateful, offensive or violent"},
+    {"code": "explicit", "label": "Sexual or graphic content"},
+    {"code": "spam", "label": "Spam or advertising"},
+    {"code": "other", "label": "Something else"}
+  ]
+}

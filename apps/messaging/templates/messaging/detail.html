@@ -1,0 +1,32 @@
+{# One message. The recipient may Report it or Block its sender; the sender sees only their own words. The text is escaped and shown as plain lines. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Message" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'messaging/messaging.css' %}">{% endblock %}
+{% block main_class %}msg-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Messages" %}</p>
+  <h1 id="page-title">{% if mine %}{% translate "Message you sent" %}{% else %}{% blocktranslate trimmed with name=message.sender.display_name|default:_("A member") %}Message from {{ name }}{% endblocktranslate %}{% endif %}</h1>
+</section>
+<section class="section">
+  <p class="msg-when"><time datetime="{{ message.created_at|date:'c' }}">{{ message.created_at|date:"DATETIME_FORMAT" }}</time></p>
+  <p class="msg-body">{{ message.body|linebreaksbr }}</p>
+  {% if not mine %}
+  <details class="report">
+    <summary>{% translate "Report this message" %}</summary>
+    <form class="form msg-form" method="post" action="{% url 'messaging:report' pk=message.pk %}">{% csrf_token %}
+      <div class="field"><label for="reason">{{ form.reason.label }}</label>
+      <select name="reason" id="reason" required>{% for code, words in form.fields.reason.choices %}<option value="{{ code }}">{{ words }}</option>{% endfor %}</select></div>
+      <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Send report" %}</button></div>
+    </form>
+  </details>
+  <form class="msg-block" method="post" action="{% url 'messaging:block' pk=message.pk %}">{% csrf_token %}
+    <p class="help">{% translate "Blocking is private: this member is not told, and their messages simply stop reaching you." %}</p>
+    <button class="btn btn-danger" type="submit">{% translate "Block this member" %}</button>
+  </form>
+  {% endif %}
+  <p class="msg-back"><a href="{% if mine %}{% url 'messaging:sent' %}{% else %}{% url 'messaging:inbox' %}{% endif %}">{% translate "Back to messages" %}</a></p>
+</section>
+{% endblock %}
