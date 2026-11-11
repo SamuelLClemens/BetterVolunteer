@@ -1,0 +1,20 @@
+{# The members you blocked, each with an Unblock button. They are shown by the name they chose, never an address. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Blocked members" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'messaging/messaging.css' %}">{% endblock %}
+{% block main_class %}msg-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Messages" %}</p>
+  <h1 id="page-title">{% translate "Blocked members" %}</h1>
+</section>
+<section class="section">
+  {% include "messaging/_tabs.html" with here="blocked" %}
+  {% if rows %}<ul class="msg-list">{% for b in rows %}<li class="msg-row msg-blocked">
+    <span class="msg-who">{{ b.blocked.display_name|default:_("A member") }}</span>
+    <form method="post" action="{% url 'messaging:unblock' pk=b.pk %}">{% csrf_token %}<button class="btn btn-ghost" type="submit">{% translate "Unblock" %}</button></form>
+  </li>{% endfor %}</ul>{% else %}<p class="empty">{% translate "You have not blocked anyone." %}</p>{% endif %}
+</section>
+{% endblock %}

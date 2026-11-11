@@ -1,0 +1,158 @@
+#
+msgid ""
+msgstr ""
+"Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/messaging/forms.py
+msgid "Your message"
+msgstr ""
+
+#: apps/messaging/forms.py
+msgid "What is wrong?"
+msgstr ""
+
+#: apps/messaging/services.py
+msgid "Write a message first."
+msgstr ""
+
+#: apps/messaging/services.py
+msgid "That message is too long."
+msgstr ""
+
+#: apps/messaging/services.py
+msgid "Choose a reason."
+msgstr ""
+
+#: apps/messaging/templates/messaging/_tabs.html
+msgid "Messages"
+msgstr ""
+
+#: apps/messaging/templates/messaging/_tabs.html
+msgid "Inbox"
+msgstr ""
+
+#: apps/messaging/templates/messaging/_tabs.html
+msgid "Sent"
+msgstr ""
+
+#: apps/messaging/templates/messaging/_tabs.html
+msgid "Blocked members"
+msgstr ""
+
+#: apps/messaging/templates/messaging/blocked.html
+msgid "Unblock"
+msgstr ""
+
+#: apps/messaging/templates/messaging/blocked.html
+msgid "You have not blocked anyone."
+msgstr ""
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Write a message"
+msgstr ""
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Be kind and keep it about volunteering. The member can report a message or block you, and you will not be told if they do."
+msgstr ""
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Send message"
+msgstr ""
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Save as draft"
+msgstr ""
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Back to messages"
+msgstr ""
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Plain text, at most %(count)s characters. Do not add anyone's contact details."
+msgstr ""
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Message"
+msgstr ""
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Message you sent"
+msgstr ""
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Report this message"
+msgstr ""
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Send report"
+msgstr ""
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Blocking is private: this member is not told, and their messages simply stop reaching you."
+msgstr ""
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Block this member"
+msgstr ""
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Message from %(name)s"
+msgstr ""
+
+#: apps/messaging/templates/messaging/list.html
+msgid "To a member"
+msgstr ""
+
+#: apps/messaging/templates/messaging/list.html
+msgid "No messages yet."
+msgstr ""
+
+#: apps/messaging/templates/messaging/list.html
+msgid "You have not sent a message yet."
+msgstr ""
+
+#: apps/messaging/views.py
+msgid "Your draft is saved."
+msgstr ""
+
+#: apps/messaging/views.py
+msgid "You have sent the most messages we take in one day. Your words are kept as a draft; please try again tomorrow."
+msgstr ""
+
+#: apps/messaging/views.py
+msgid "Your message was sent."
+msgstr ""
+
+#: apps/messaging/views.py
+msgid "Thank you. Our team reads the reports we receive."
+msgstr ""
+
+#: apps/messaging/views.py
+msgid "Done. You will not receive messages from this member again."
+msgstr ""
+
+#: apps/messaging/views.py
+msgid "Done. This member can write to you again."
+msgstr ""
+
+#: data/messaging.json
+msgid "Harassment or threats"
+msgstr ""
+
+#: data/messaging.json
+msgid "Hateful, offensive or violent"
+msgstr ""
+
+#: data/messaging.json
+msgid "Sexual or graphic content"
+msgstr ""
+
+#: data/messaging.json
+msgid "Spam or advertising"
+msgstr ""
+
+#: data/messaging.json
+msgid "Something else"
+msgstr ""

@@ -1,0 +1,29 @@
+{# Write to a member. The page says nothing about who they are. Plain POST, no script; the words are kept as a draft whenever a send does not go through. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Write a message" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'messaging/messaging.css' %}">{% endblock %}
+{% block main_class %}msg-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Messages" %}</p>
+  <h1 id="page-title">{% translate "Write a message" %}</h1>
+  <p class="lead">{% translate "Be kind and keep it about volunteering. The member can report a message or block you, and you will not be told if they do." %}</p>
+</section>
+<section class="section">
+  <form class="form msg-form" method="post" action="{% url 'messaging:compose' handle=handle %}">{% csrf_token %}
+    {% if form.non_field_errors %}<ul class="errorlist" role="alert"><li>{{ form.non_field_errors.0 }}</li></ul>{% endif %}
+    <div class="field">
+      <label for="body">{{ form.body.label }}</label>
+      <textarea name="body" id="body" rows="6" maxlength="{{ max_length }}">{{ form.body.value|default_if_none:"" }}</textarea>
+      <p class="help">{% blocktranslate trimmed with count=max_length %}Plain text, at most {{ count }} characters. Do not add anyone's contact details.{% endblocktranslate %}</p>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit" name="action" value="send">{% translate "Send message" %}</button>
+      <button class="btn btn-ghost" type="submit" name="action" value="draft">{% translate "Save as draft" %}</button>
+    </div>
+  </form>
+  <p class="msg-back"><a href="{% url 'messaging:inbox' %}">{% translate "Back to messages" %}</a></p>
+</section>
+{% endblock %}

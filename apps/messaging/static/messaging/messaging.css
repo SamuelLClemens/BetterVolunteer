@@ -1,0 +1,69 @@
+/* Messaging (slice M2): tabs, the message list, one message and its forms. Tokens and logical properties only, so it mirrors in Hebrew and Arabic. */
+.msg-page .section {
+  max-inline-size: 48rem;
+}
+
+.msg-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  margin-block-end: var(--s-4);
+}
+
+.msg-tabs a,
+.msg-back a {
+  color: var(--link);
+  font-weight: 700;
+}
+
+.msg-tabs a[aria-current="page"] {
+  text-decoration: underline;
+}
+
+.msg-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+
+.msg-row > a,
+.msg-blocked {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.msg-unread .msg-who {
+  font-weight: 800;
+}
+
+.msg-snippet,
+.msg-when {
+  color: var(--text-muted);
+}
+
+.msg-body {
+  overflow-wrap: anywhere;
+}
+
+.msg-form,
+.msg-block {
+  display: grid;
+  gap: var(--s-4);
+  margin-block-start: var(--s-4);
+}
+
+.msg-form textarea {
+  inline-size: 100%;
+}
+
+.msg-back {
+  margin-block-start: var(--s-4);
+}
