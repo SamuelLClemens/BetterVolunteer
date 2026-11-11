@@ -1,0 +1,19 @@
+{# The causes a nonprofit serves, chosen by its team; near-me search uses them. #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Your causes" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Your causes" %}</h1>
+{% if can_edit %}
+<p class="auth-intro">{% translate "Choose the causes you serve. Volunteers who search by cause find you, near them." %}</p>
+<form class="form" method="post" action="{% url 'nearme:causes' org=org.slug %}">
+  {% csrf_token %}
+  {% include "accounts/_fields.html" %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Save" %}</button></div>
+</form>
+{% else %}
+<p class="auth-intro">{% translate "Only owners and admins can change this page." %}</p>
+{% endif %}
+<p class="aside"><a href="{% url 'orgs:edit' org=org.slug %}">{% translate "Back to your page" %}</a></p>
+{% endblock %}
