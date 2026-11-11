@@ -211,7 +211,7 @@ msgstr "重命名"
 
 #: apps/accounts/templates/mfa/webauthn/authenticator_list.html
 msgid "Remove"
-msgstr "删除"
+msgstr "移除"
 
 #: apps/accounts/templates/mfa/webauthn/authenticator_list.html
 msgid "You have no passkeys yet."
@@ -271,15 +271,15 @@ msgstr "为了保护您的账户，请在删除前重新登录。"
 
 #: apps/accounts/templates/account/base_confirm_code.html
 msgid "Confirm"
-msgstr ""
+msgstr "确认"
 
 #: apps/accounts/templates/account/base_confirm_code.html
 msgid "Request new code"
-msgstr ""
+msgstr "申请新的验证码"
 
 #: apps/accounts/templates/account/base_confirm_code.html
 msgid "Cancel"
-msgstr ""
+msgstr "取消"
 
 #: apps/accounts/templates/accounts/_waiting.html
 msgid "A sign-in code is waiting for you. <a href=\"%(waiting_url)s\">Finish entering your code</a> or start again below."
@@ -287,208 +287,208 @@ msgstr "有一个登录验证码在等您。<a href=\"%(waiting_url)s\">继续�
 
 #: apps/accounts/middleware.py
 msgid "To protect your account, please log in again before changing how you sign in."
-msgstr ""
+msgstr "为保护你的账户，请在更改登录方式之前重新登录。"
 
 #: apps/accounts/templates/account/base_confirm_code.html
 msgid "We emailed %(recipient)s. If the email has a sign-in link, open it; it works on any device. If it shows a code, enter the code below. Both expire shortly."
-msgstr ""
+msgstr "我们已向 %(recipient)s 发送了一封电子邮件。如果邮件中有登录链接，请打开它；它可在任何设备上使用。如果邮件中显示的是验证码，请在下方输入。两者都会很快过期。"
 
 #: apps/accounts/templates/account/email/account_already_exists_message.txt
 msgid "Open this link to sign in to it. It works once, for 15 minutes, on any device:"
-msgstr ""
+msgstr "打开此链接以登录该账户。链接仅可使用一次，有效期 15 分钟，可在任何设备上打开："
 
 #: apps/accounts/templates/account/email/account_already_exists_message.txt
 msgid "You can log in here:"
-msgstr ""
+msgstr "你可以在此登录："
 
 #: apps/accounts/templates/account/email/account_already_exists_message.txt
 msgid "If this was not you, you can ignore this email."
-msgstr ""
+msgstr "如果这不是你本人的操作，请忽略此邮件。"
 
 #: apps/accounts/templates/account/email/login_code_message.txt
 msgid "Open this link to sign in to Better Volunteer. It works once, for 15 minutes, on any device:"
-msgstr ""
+msgstr "打开此链接以登录 Better Volunteer。链接仅可使用一次，有效期 15 分钟，可在任何设备上打开："
 
 #: apps/accounts/templates/account/email/login_code_message.txt
 msgid "Or, if you started on this computer, enter this code in the window you left open:"
-msgstr ""
+msgstr "如果你是在这台电脑上开始登录的，也可以在你未关闭的窗口中输入此验证码："
 
 #: apps/accounts/templates/account/email/login_code_message.txt
 msgid "Your sign-in code is listed below. Please enter it in your open browser window."
-msgstr ""
+msgstr "你的登录验证码列在下方。请将其输入到你已打开的浏览器窗口中。"
 
 #: apps/accounts/templates/account/email/login_code_message.txt
 msgid "If you did not ask to sign in, you can ignore this email. Nobody can get into your account without it."
-msgstr ""
+msgstr "如果你没有请求登录，请忽略此邮件。没有此验证码，任何人都无法进入你的账户。"
 
 #: apps/accounts/templates/accounts/link_confirm.html
 msgid "Sign in"
-msgstr ""
+msgstr "登录"
 
 #: apps/accounts/templates/accounts/link_confirm.html
 msgid "Sign me in"
-msgstr ""
+msgstr "为我登录"
 
 #: apps/accounts/templates/accounts/link_confirm.html
 msgid "This link works once. If you did not ask for it, close this page."
-msgstr ""
+msgstr "此链接仅可使用一次。如果你没有请求此链接，请关闭此页面。"
 
 #: apps/accounts/templates/accounts/link_confirm.html
 msgid "Sign in to Better Volunteer as <strong>%(email)s</strong>?"
-msgstr ""
+msgstr "以 <strong>%(email)s</strong> 身份登录 Better Volunteer？"
 
 #: apps/accounts/templates/accounts/link_expired.html
 msgid "Sign-in link"
-msgstr ""
+msgstr "登录链接"
 
 #: apps/accounts/templates/accounts/link_expired.html
 msgid "This link no longer works"
-msgstr ""
+msgstr "此链接已失效"
 
 #: apps/accounts/templates/accounts/link_expired.html
 msgid "A sign-in link works once and only for 15 minutes. Ask for a new one and use the newest email."
-msgstr ""
+msgstr "登录链接仅可使用一次，且仅在 15 分钟内有效。请重新申请，并使用最新收到的邮件。"
 
 #: apps/accounts/templates/accounts/link_expired.html
 msgid "Get a new link"
-msgstr ""
+msgstr "获取新链接"
 
 #: apps/accounts/templates/accounts/login.html
 msgid "Enter your email address and we will email you a link that signs you in. There is no password to remember."
-msgstr ""
+msgstr "输入你的电子邮件地址，我们会向你发送一个登录链接。无需记住密码。"
 
 #: apps/accounts/templates/accounts/login.html
 msgid "Email me a sign-in link"
-msgstr ""
+msgstr "向我发送登录链接"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "With a passkey you can log in with your fingerprint, face or screen lock, without waiting for an email."
-msgstr ""
+msgstr "使用通行密钥，你可以通过指纹、面部识别或屏幕锁定登录，无需等待电子邮件。"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Authenticator app"
-msgstr ""
+msgstr "身份验证器应用"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "On. After your emailed link you enter a 6-digit code from your authenticator app."
-msgstr ""
+msgstr "已开启。在收到邮件链接后，请输入身份验证器应用中的 6 位数字代码。"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Recovery codes"
-msgstr ""
+msgstr "恢复代码"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Turn off"
-msgstr ""
+msgstr "关闭"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Add one more step for extra safety: after your emailed link you enter a 6-digit code from an app such as Google Authenticator."
-msgstr ""
+msgstr "为增强安全性，可再增加一步：在收到邮件链接后，输入 Google Authenticator 等应用中的 6 位数字代码。"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Set up an authenticator app"
-msgstr ""
+msgstr "设置身份验证器应用"
 
 #: apps/accounts/templates/mfa/authenticate.html
 msgid "One more step"
-msgstr ""
+msgstr "还需一步"
 
 #: apps/accounts/templates/mfa/authenticate.html
 msgid "Enter the 6-digit code from your authenticator app. If you lost your phone, enter one of your recovery codes."
-msgstr ""
+msgstr "请输入身份验证器应用中的 6 位数字代码。如果你丢失了手机，请输入一个恢复代码。"
 
 #: apps/accounts/templates/mfa/recovery_codes/generate.html
 msgid "Make new recovery codes?"
-msgstr ""
+msgstr "生成新的恢复代码？"
 
 #: apps/accounts/templates/mfa/recovery_codes/generate.html
 msgid "Your current codes will stop working."
-msgstr ""
+msgstr "你当前的代码将失效。"
 
 #: apps/accounts/templates/mfa/recovery_codes/generate.html
 msgid "You will get ten codes. Each works once."
-msgstr ""
+msgstr "你将获得十个代码，每个代码仅可使用一次。"
 
 #: apps/accounts/templates/mfa/recovery_codes/generate.html
 msgid "Make new codes"
-msgstr ""
+msgstr "生成新代码"
 
 #: apps/accounts/templates/mfa/recovery_codes/index.html
 msgid "If you lose your phone, type one of these codes instead of the app code. Each code works once. Keep them somewhere safe and private, such as a password manager or a printout."
-msgstr ""
+msgstr "如果你丢失了手机，请输入其中一个代码来代替应用中的验证码。每个代码仅可使用一次。请将它们妥善保管在安全私密的地方，例如密码管理器或纸质打印件中。"
 
 #: apps/accounts/templates/mfa/recovery_codes/index.html
 msgid "Download the codes"
-msgstr ""
+msgstr "下载代码"
 
 #: apps/accounts/templates/mfa/recovery_codes/index.html
 msgid "Codes left: %(unused)s of %(total)s."
-msgstr ""
+msgstr "剩余代码：%(unused)s / %(total)s。"
 
 #: apps/accounts/templates/mfa/totp/activate_form.html
 msgid "After you open your emailed link, the app gives you a 6-digit code as one more step. Anyone who only has your email cannot get in."
-msgstr ""
+msgstr "打开邮件中的链接后，应用会要求你输入一个 6 位数字代码作为额外一步。仅拥有你电子邮件的人无法登录。"
 
 #: apps/accounts/templates/mfa/totp/activate_form.html
 msgid "Install an authenticator app on your phone, such as Google Authenticator, Microsoft Authenticator, Authy or 1Password."
-msgstr ""
+msgstr "请在手机上安装身份验证器应用，例如 Google Authenticator、Microsoft Authenticator、Authy 或 1Password。"
 
 #: apps/accounts/templates/mfa/totp/activate_form.html
 msgid "In the app, add an account and scan this picture."
-msgstr ""
+msgstr "在应用中添加账户，然后扫描此图片。"
 
 #: apps/accounts/templates/mfa/totp/activate_form.html
 msgid "QR code for your authenticator app"
-msgstr ""
+msgstr "身份验证器应用的二维码"
 
 #: apps/accounts/templates/mfa/totp/activate_form.html
 msgid "Cannot scan? Type this key into the app instead:"
-msgstr ""
+msgstr "无法扫描？请改为在应用中手动输入此密钥："
 
 #: apps/accounts/templates/mfa/totp/activate_form.html
 msgid "Turn on the authenticator app"
-msgstr ""
+msgstr "开启身份验证器应用"
 
 #: apps/accounts/templates/mfa/totp/deactivate_form.html
 msgid "Turn off the authenticator app?"
-msgstr ""
+msgstr "关闭身份验证器应用？"
 
 #: apps/accounts/templates/mfa/totp/deactivate_form.html
 msgid "You will no longer be asked for a code after your emailed link. Your recovery codes stop working too."
-msgstr ""
+msgstr "收到邮件链接后，将不再要求你输入验证码。你的恢复代码也将同时失效。"
 
 #: apps/accounts/templates/mfa/totp/deactivate_form.html
 msgid "Turn it off"
-msgstr ""
+msgstr "关闭"
 
 #: apps/accounts/templates/mfa/totp/deactivate_form.html
 msgid "Keep it on"
-msgstr ""
+msgstr "保持开启"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Notices"
-msgstr ""
+msgstr "通知"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Choose which notices also reach your email. They always appear in the app."
-msgstr ""
+msgstr "选择哪些通知也发送到你的电子邮箱。通知始终会显示在应用中。"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Email choices"
-msgstr ""
+msgstr "电子邮件设置"
 
 #: apps/accounts/adapter.py
 msgid "Better Volunteer is open by invitation. Use the email address your invitation was sent to."
-msgstr ""
+msgstr "Better Volunteer 仅限受邀用户使用。请使用接收邀请的电子邮件地址。"
 
 #: apps/accounts/templates/accounts/join.html
 msgid "Join"
-msgstr ""
+msgstr "加入"
 
 #: apps/accounts/forms.py
 msgid "Your city (optional)"
-msgstr ""
+msgstr "你所在的城市（可选）"
 
 #: apps/accounts/forms.py
 msgid "Used only to show you volunteer days near you."
-msgstr ""
+msgstr "仅用于向你显示附近的志愿服务日。"

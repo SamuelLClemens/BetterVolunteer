@@ -7,213 +7,213 @@ msgstr ""
 
 #: apps/notify/builtin.py
 msgid "Your hours at %(org)s were verified"
-msgstr ""
+msgstr "你在 %(org)s 的小时数已核实"
 
 #: apps/notify/builtin.py
 msgid "%(length)s on %(day)s now count toward your verified hours."
-msgstr ""
+msgstr "%(day)s 的 %(length)s 现已计入你已核实的时长。"
 
 #: apps/notify/builtin.py
 msgid "Your hours at %(org)s were declined"
-msgstr ""
+msgstr "你在 %(org)s 的时长未获通过"
 
 #: apps/notify/builtin.py
 msgid "%(length)s on %(day)s were not verified. Open them to see why and what you can do."
-msgstr ""
+msgstr "%(day)s 的 %(length)s 未获核实。打开查看原因及你可以采取的措施。"
 
 #: apps/notify/builtin.py
 msgid "Your correction at %(org)s was verified"
-msgstr ""
+msgstr "你在 %(org)s 提交的更正已核实"
 
 #: apps/notify/builtin.py
 msgid "The corrected hours, %(length)s on %(day)s, now replace the entry they corrected."
-msgstr ""
+msgstr "更正后的时长（%(day)s 的 %(length)s）现已取代被更正的记录。"
 
 #: apps/notify/builtin.py
 msgid "Your correction at %(org)s was declined"
-msgstr ""
+msgstr "你在 %(org)s 提交的更正未获通过"
 
 #: apps/notify/builtin.py
 msgid "The hours you asked to correct stay as they were. Open the correction to see why."
-msgstr ""
+msgstr "你申请更正的时长保持不变。打开更正申请查看原因。"
 
 #: apps/notify/builtin.py
 msgid "Your noted hours went to %(org)s"
-msgstr ""
+msgstr "你记录的时长已转交 %(org)s"
 
 #: apps/notify/builtin.py
 msgid "%(org)s has joined Better Volunteer, so the hours you noted there went to its team to verify. Notes sent: %(count)s. Time in all: %(length)s."
-msgstr ""
+msgstr "%(org)s 已加入 Better Volunteer，因此你在该组织记录的时长已转交其团队核实。已发送记录：%(count)s。累计时长：%(length)s。"
 
 #: apps/notify/builtin.py
 msgid "Hours verified or declined"
-msgstr ""
+msgstr "时长已核实或未获通过"
 
 #: apps/notify/builtin.py
 msgid "When a nonprofit's team decides hours you logged."
-msgstr ""
+msgstr "非营利组织团队对你记录的时长作出决定时。"
 
 #: apps/notify/builtin.py
 msgid "Correction decided"
-msgstr ""
+msgstr "更正已处理"
 
 #: apps/notify/builtin.py
 msgid "When a nonprofit's team decides a correction you asked for."
-msgstr ""
+msgstr "非营利组织团队处理你申请的更正时。"
 
 #: apps/notify/builtin.py
 msgid "Noted hours sent"
-msgstr ""
+msgstr "已转交的记录时长"
 
 #: apps/notify/builtin.py
 msgid "When a nonprofit joins and the hours you noted there go to its team."
-msgstr ""
+msgstr "非营利组织加入、你在其中记录的时长转交其团队时。"
 
 #: apps/notify/services.py
 msgid "A notice"
-msgstr ""
+msgstr "一条通知"
 
 #: apps/notify/templates/notify/_notice.html
 msgid "New"
-msgstr ""
+msgstr "新"
 
 #: apps/notify/templates/notify/_notice.html
 msgid "Open"
-msgstr ""
+msgstr "开放中"
 
 #: apps/notify/templates/notify/_notice.html
 msgid "Mark as read"
-msgstr ""
+msgstr "标记为已读"
 
 #: apps/notify/templates/notify/email/notice.txt
 msgid "Open it:"
-msgstr ""
+msgstr "打开："
 
 #: apps/notify/templates/notify/email/notice.txt
 msgid "You get this email because you have a Better Volunteer account. Choose which notices reach your email (they always stay in the app):"
-msgstr ""
+msgstr "你收到这封邮件，是因为你拥有 Better Volunteer 账户。请选择哪些通知发送到你的邮箱（通知始终会显示在应用内）："
 
 #: apps/notify/templates/notify/list.html
 msgid "Notices"
-msgstr ""
+msgstr "通知"
 
 #: apps/notify/templates/notify/list.html
 msgid "Account"
-msgstr ""
+msgstr "账户"
 
 #: apps/notify/templates/notify/list.html
 msgid "What happened to your hours, in one place. Some also reach your email: you choose which."
-msgstr ""
+msgstr "你的时长相关动态汇集于此。部分通知也会发送到你的邮箱，由你选择。"
 
 #: apps/notify/templates/notify/list.html
 msgid "All read"
-msgstr ""
+msgstr "全部已读"
 
 #: apps/notify/templates/notify/list.html
 msgid "Mark all as read"
-msgstr ""
+msgstr "全部标记为已读"
 
 #: apps/notify/templates/notify/list.html
 msgid "Email choices"
-msgstr ""
+msgstr "电子邮件设置"
 
 #: apps/notify/templates/notify/list.html
 msgid "No notices yet"
-msgstr ""
+msgstr "暂无通知"
 
 #: apps/notify/templates/notify/list.html
 msgid "When a nonprofit verifies or declines your hours, it shows here."
-msgstr ""
+msgstr "非营利组织核实或拒绝你的时长后，将在此显示。"
 
 #: apps/notify/templates/notify/list.html
 msgid "Go to your hours"
-msgstr ""
+msgstr "前往我的时长"
 
 #: apps/notify/templates/notify/list.html
 msgid "Not read yet: %(count)s"
-msgstr ""
+msgstr "未读：%(count)s"
 
 #: apps/notify/templates/notify/list.html
 msgid "The newest %(count)s are listed. Every notice is in Download my data on your settings page."
-msgstr ""
+msgstr "下方列出最新的 %(count)s 条。全部通知可在设置页面的“下载我的数据”中查看。"
 
 #: apps/notify/templates/notify/preferences.html
 msgid "Settings"
-msgstr ""
+msgstr "设置"
 
 #: apps/notify/templates/notify/preferences.html
 msgid "Every notice appears in the app. Choose which ones also come to your email."
-msgstr ""
+msgstr "所有通知都会显示在应用内。请选择哪些通知同时发送到你的邮箱。"
 
 #: apps/notify/templates/notify/preferences.html
 msgid "Notices by email"
-msgstr ""
+msgstr "邮件通知"
 
 #: apps/notify/templates/notify/preferences.html
 msgid "Send me an email when"
-msgstr ""
+msgstr "在以下情况向我发送邮件"
 
 #: apps/notify/templates/notify/preferences.html
 msgid "An email holds the nonprofit's public name, the length and date of your hours and a link. It never holds anyone else's name or contact details, and never a note's text. Sign-in emails are separate and always sent."
-msgstr ""
+msgstr "邮件包含非营利组织的公开名称、你的时长及日期和一个链接。邮件绝不包含其他人的姓名或联系方式，也绝不包含记录的内容。登录邮件单独发送，始终会发出。"
 
 #: apps/notify/templates/notify/preferences.html
 msgid "Save"
-msgstr ""
+msgstr "保存"
 
 #: apps/notify/templates/notify/preferences.html
 msgid "Back to notices"
-msgstr ""
+msgstr "返回通知"
 
 #: apps/notify/views.py
 msgid "Saved. Notices still appear in the app whatever you choose."
-msgstr ""
+msgstr "已保存。无论你如何选择，通知仍会显示在应用内。"
 
 #: apps/notify/daykinds.py
 msgid "%(org)s wrote about %(title)s"
-msgstr ""
+msgstr "%(org)s 发布了关于 %(title)s 的消息"
 
 #: apps/notify/daykinds.py
 msgid "%(message)s (The day is on %(day)s at %(time)s.)"
-msgstr ""
+msgstr "%(message)s（活动日期为 %(day)s %(time)s。）"
 
 #: apps/notify/daykinds.py
 msgid "Tomorrow: %(title)s"
-msgstr ""
+msgstr "明天：%(title)s"
 
 #: apps/notify/daykinds.py
 msgid "%(org)s is expecting you on %(day)s at %(time)s. Open the day to see where, or to leave it if your plans changed."
-msgstr ""
+msgstr "%(org)s 将于 %(day)s %(time)s 恭候你的到来。打开活动日查看地点，若你的计划有变，也可在此取消报名。"
 
 #: apps/notify/daykinds.py
 msgid "A message about a day you joined"
-msgstr ""
+msgstr "关于你已报名的活动日的消息"
 
 #: apps/notify/daykinds.py
 msgid "When a nonprofit's team writes to the people signed up for a volunteer day."
-msgstr ""
+msgstr "非营利组织团队向报名某个志愿活动日的人发送消息时。"
 
 #: apps/notify/daykinds.py
 msgid "Reminder the day before"
-msgstr ""
+msgstr "活动前一天提醒"
 
 #: apps/notify/daykinds.py
 msgid "The day before a volunteer day you joined."
-msgstr ""
+msgstr "你已报名的志愿活动日的前一天。"
 
 #: apps/notify/daykinds.py
 msgid "Volunteer days are open near you"
-msgstr ""
+msgstr "你附近有志愿活动日开放报名"
 
 #: apps/notify/daykinds.py
 msgid "Days open near you"
-msgstr ""
+msgstr "附近开放的活动日"
 
 #: apps/notify/daykinds.py
 msgid "Once, when volunteer days first open in your city or country."
-msgstr ""
+msgstr "仅一次：当你所在城市或国家首次开放志愿活动日时。"
 
 #: apps/notify/daykinds.py
 msgid "%(count)s volunteer day is open in %(place)s. Pick one and check in when you arrive."
 msgid_plural "%(count)s volunteer days are open in %(place)s. Pick one and check in when you arrive."
-msgstr[0] ""
+msgstr[0] "%(count)s 个志愿活动日在%(place)s开放。选择一个，到达后签到。"
