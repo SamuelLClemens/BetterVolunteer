@@ -42,6 +42,26 @@ def text(value, limit, names=()):
     return plain
 
 
+# The goal every Israeli public-benefit company writes: no information about what it does.
+EMPTY_MISSIONS = (
+    "לעסוק בסוגי עיסוק שפורטו בתקנון",
+    "לעסוק בסוגי עיסוק שפורטו במסמכי היסוד",
+    "to engage in occupations listed in the articles",
+)
+
+
+def empty_mission(value):
+    """True for a stock goal that says nothing about the organization (a short text that only names the occupations listed in its articles)."""
+    plain = SPACE.sub(" ", value or "").strip().lower()
+    return any(phrase in plain and len(plain) <= len(phrase) + 12 for phrase in EMPTY_MISSIONS)
+
+
+def mission(value, limit, names=()):
+    """`text` for a mission, or '' when it is a stock goal that tells a visitor nothing."""
+    plain = text(value, limit, names)
+    return "" if empty_mission(plain) else plain
+
+
 def phone(value, country="US"):
     """A phone number as it is usually written, or ''. Ten digits in the United States become (202) 303-4498."""
     if not isinstance(value, str) or not PHONE.match(value.strip()):

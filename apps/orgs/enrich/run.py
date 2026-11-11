@@ -26,7 +26,7 @@ def _merge(row, found, names, country):
         if value and not getattr(row, field):
             setattr(row, field, value)
 
-    fill("mission", clean.text(found.get("mission", ""), 1000, names))
+    fill("mission", clean.mission(found.get("mission", ""), 1000, names))
     fill("address", clean.address(found.get("address", ""), names))
     fill("phone", clean.phone(found.get("phone", ""), country))
     fill("email", clean.email(found.get("email", "")))
