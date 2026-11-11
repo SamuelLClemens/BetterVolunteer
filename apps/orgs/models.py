@@ -266,3 +266,21 @@ class Enrichment(models.Model):
 
     def __str__(self):
         return f"{self.country} {self.identifier} · {self.state}"
+
+
+class RemovalRequest(models.Model):
+    """A visitor's request to withdraw the imported details of an unclaimed page (R3). Kept for staff, who hide the page's details in the admin; nothing is hidden by the request itself, so nobody can blank another nonprofit's page."""
+
+    country = models.CharField(max_length=2)
+    identifier = models.CharField(max_length=20)
+    note = models.CharField(max_length=500, blank=True)
+    email = models.EmailField(blank=True)  # optional, only to answer the sender
+    created_at = models.DateTimeField(auto_now_add=True)
+    handled = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [models.Index(fields=["country", "identifier"], name="removal_by_number")]
+
+    def __str__(self):
+        return f"{self.country} {self.identifier}"

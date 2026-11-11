@@ -59,6 +59,41 @@ def _listed(condition, gates):
     return getattr(gates, condition)
 
 
+def _register_pages():
+    """Unclaimed register pages that carry real imported content (R3), only while `index_unclaimed` is on: the same test the page itself uses to drop its noindex, minus the pages whose owner has claimed them (those redirect)."""
+    from apps.orgs.enrich import show  # noqa: PLC0415
+    from apps.orgs.enrich.config import settings as enrichment  # noqa: PLC0415
+    from apps.orgs.models import (  # noqa: PLC0415
+        Enrichment,
+        RegistryClaim,
+        RegistryEntry,
+        RegistryStatus,
+    )
+
+    if not enrichment().index_unclaimed:
+        return
+    claimed = set(
+        RegistryClaim.objects.filter(org__status="approved").values_list("country", "identifier")
+    )
+    active = set(
+        RegistryEntry.objects.filter(
+            identifier__in=Enrichment.objects.values("identifier"),
+            status=RegistryStatus.ACTIVE,
+        ).values_list("country", "identifier")
+    )
+    rows = (
+        Enrichment.objects.filter(hidden=False)
+        .exclude(state="empty")
+        .exclude(mission="")
+        .select_related("logo", "cover")
+        .order_by("pk")
+    )
+    for row in rows.iterator():
+        key = (row.country, row.identifier)
+        if key in active and key not in claimed and show.indexable(show.view(row)):
+            yield "orgs:listed", {"country": row.country, "number": row.identifier}
+
+
 def pages():
     """(URL name, arguments) of every page to list: the fixed pages, then the pages of approved organisations, then their open days that have not ended."""
     gates = launch.Gates(markets.DEFAULT_MARKET)
@@ -69,6 +104,7 @@ def pages():
         Organization.objects.filter(status="approved").order_by("pk").values_list("slug", flat=True)
     ):
         yield "orgs:page", {"org": slug}
+    yield from _register_pages()
     days = Event.objects.filter(
         org__status="approved", status="published", ends_at__gt=timezone.now()
     )

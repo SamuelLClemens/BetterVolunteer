@@ -36,6 +36,22 @@ DISALLOWED = (
     "/*/nonprofits/*/*/",
 )
 
+REGISTER_PAGES = "/*/nonprofits/*/*/"
+
+
+def disallowed():
+    """The robots lines in force. While `index_unclaimed` (data/enrichment.json) is off, every register page is disallowed; once it is on they are crawlable, so that a page with real content can be read and indexed and one without it is read as `noindex`, and only the browse pages the removal form and the hours form stay out."""
+    from apps.orgs.enrich.config import settings as enrichment  # noqa: PLC0415
+
+    if not enrichment().index_unclaimed:
+        return DISALLOWED
+    kept = tuple(rule for rule in DISALLOWED if rule != REGISTER_PAGES)
+    return kept + (
+        "/*/nonprofits/*/browse/",
+        "/*/nonprofits/*/*/removal/",
+        "/*/nonprofits/*/*/hours/",
+    )
+
 
 def origin(request):
     """The address every canonical link, link preview and the sitemap name: the main address where one is set (in production the passkey host, bettervolunteer.org), else the address the request came to."""

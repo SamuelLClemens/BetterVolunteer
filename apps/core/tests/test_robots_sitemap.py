@@ -46,7 +46,7 @@ def test_robots_answers_in_plain_text_and_names_the_sitemap(client):
     text = response.content.decode()
     assert text.startswith("User-agent: *\n")
     assert text.endswith("Sitemap: http://testserver/sitemap.xml\n")
-    assert [f"Disallow: {rule}" for rule in seo.DISALLOWED] == [
+    assert [f"Disallow: {rule}" for rule in seo.disallowed()] == [
         line for line in text.splitlines() if line.startswith("Disallow")
     ]
     assert client.post("/robots.txt").status_code == 405
@@ -73,13 +73,25 @@ def test_robots_names_the_main_address_where_one_is_set(client, settings):
         "/he/join/",
         "/en/o/riverside-pantry/manage/days/",
         "/en/nonprofits/find/?country=US&q=food",
-        "/en/nonprofits/US/530196605/",
-        "/he/nonprofits/IL/580000000/",
         "/en/nonprofits/US/530196605/hours/",
+        "/en/nonprofits/US/530196605/removal/",
+        "/en/nonprofits/US/browse/",
     ],
 )
 def test_robots_keeps_these_out(client, path):
     assert blocked(path, rules_of(client)), path
+
+
+@pytest.mark.parametrize("path", ["/en/nonprofits/US/530196605/", "/he/nonprofits/IL/580000000/"])
+def test_robots_lets_a_register_page_be_read_only_while_its_switch_is_on(client, path, monkeypatch):
+    from apps.orgs.enrich import config  # noqa: PLC0415
+
+    base = config.settings()
+    on = base.index_unclaimed
+    assert blocked(path, rules_of(client)) is not on
+    flipped = replace(base, index_unclaimed=not on)
+    monkeypatch.setattr(config, "settings", lambda: flipped)
+    assert blocked(path, rules_of(client)) is on
 
 
 @pytest.mark.parametrize(
