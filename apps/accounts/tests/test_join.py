@@ -75,7 +75,7 @@ def test_joining_by_email_code_signs_in_and_saves_the_door(client, invited, code
 @pytest.mark.django_db
 def test_a_member_lands_on_the_member_home(client, invited, code_sent):
     response = client.post(join(client, invited)["Location"], {"code": code_sent()})
-    assert response["Location"] == "/en/home/"
+    assert response["Location"] == "/en/home/first-day/"
 
 
 @pytest.mark.django_db

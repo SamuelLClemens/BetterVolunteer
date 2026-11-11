@@ -1,0 +1,22 @@
+{# Pick your first day: the first page after a member joins. Open days in their market (their city first), each a link to the day; with none, the promise to be told by notice and email. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Pick your first day" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block main_class %}home{% endblock %}
+{% block content %}
+<section class="card home-card" aria-labelledby="first-day-title">
+  <h1 id="first-day-title">{% translate "Pick your first day" %}</h1>
+  {% if days %}
+  <p>{% if city %}{% blocktranslate trimmed %}Open volunteer days, those in {{ city }} first. Join one and check in when you arrive: that is your first verified hour.{% endblocktranslate %}{% else %}{% translate "Open volunteer days. Join one and check in when you arrive: that is your first verified hour." %}{% endif %}</p>
+  <ul class="plain">
+    {% for day in days %}<li><a href="{% url 'events:detail' day.pk %}"><strong>{{ day.title }}</strong></a> · {{ day.org.name }} · {{ day.starts_at|date:"DATE_FORMAT" }}{% if day.city %} · {{ day.city }}{% endif %}</li>{% endfor %}
+  </ul>
+  <p><a class="btn btn-primary" href="{% url 'events:list' %}">{% translate "See all open days" %}</a></p>
+  {% else %}
+  <p>{% translate "No volunteer day is open for you yet. Nonprofits are adding days now, and we will tell you here and by email as soon as one opens near you." %}</p>
+  <p class="aside"><a href="{% url 'notify:preferences' %}">{% translate "Choose which emails you get" %}</a></p>
+  {% endif %}
+  <p class="aside"><a href="{% url 'home:index' %}">{% translate "Go to my home page" %}</a></p>
+</section>
+{% endblock %}

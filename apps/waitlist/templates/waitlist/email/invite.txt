@@ -1,0 +1,9 @@
+{% load i18n %}{% autoescape off %}{% translate "You asked to join the Better Volunteer waiting list, and there is now room for you." %}
+
+{% translate "Open this link to join. It is made for your address only:" %}
+{{ join_url }}
+
+{% blocktranslate trimmed %}The link works for {{ days }} days. After that you stay on the waiting list and can be invited again.{% endblocktranslate %}
+
+{% translate "Better Volunteer" %}
+{% endautoescape %}

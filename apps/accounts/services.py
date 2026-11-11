@@ -4,7 +4,9 @@ import time
 
 from django.conf import settings
 from django.contrib.auth import logout
+from django.db.models import Q
 from django.urls import NoReverseMatch, reverse
+from django.utils import timezone
 
 from .models import Invitation, User
 from .signals import SESSION_KEY
@@ -33,12 +35,41 @@ def may_join(email, door="member"):
     email = email.strip().lower()
     if not settings.INVITE_ONLY or nonprofit_door_open(door):
         return True
+    now = timezone.now()
     return (
-        Invitation.objects.filter(email=email).exists()
+        Invitation.objects.filter(email=email)
+        .filter(
+            Q(expires_at__isnull=True) | Q(expires_at__gt=now)
+        )  # L9: an expired link stops working, its row stays
+        .exists()
         or User.objects.filter(
             email__iexact=email
         ).exists()  # an existing account follows the normal flow
     )
+
+
+INVITED_KEY = (
+    "bv_invited_email"  # session: the address a waiting-list invitation link was sent to (L9)
+)
+
+
+def remember_invited(request, email):
+    request.session[INVITED_KEY] = email.strip().lower()
+
+
+def invited_email(request):
+    """The address from an invitation link opened in this session, while its invitation still works; else None."""
+    email = request.session.get(INVITED_KEY)
+    if not email:
+        return None
+    if (
+        Invitation.objects.filter(email=email)
+        .filter(Q(expires_at__isnull=True) | Q(expires_at__gt=timezone.now()))
+        .exists()
+    ):
+        return email
+    request.session.pop(INVITED_KEY, None)
+    return None
 
 
 def start_url(user):
@@ -52,11 +83,16 @@ def start_url(user):
 
 
 def after_join_url(user):
-    """First page after joining: organizations start by registering theirs, members at home."""
+    """First page after joining: organizations start by registering theirs, members at Pick your first day (a day, or the promise to be told: L9)."""
     if user is not None and user.start != "member":
         try:
             return f"{reverse('orgs:new')}?kind={user.start}"
         except NoReverseMatch:  # no organization pages installed
+            pass
+    if user is not None and user.is_authenticated and user.start == "member":
+        try:
+            return reverse("home:first_day")
+        except NoReverseMatch:  # no member home installed
             pass
     return start_url(user)
 
@@ -69,6 +105,8 @@ def export_data(user):
             "display_name": user.display_name,
             "joined": user.date_joined.isoformat(),
             "started_as": user.start,
+            "city": user.city,
+            "country": user.country,
             "confirmed_18_plus": user.adult_confirmed_at.isoformat()
             if user.adult_confirmed_at
             else None,

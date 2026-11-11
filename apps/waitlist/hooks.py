@@ -6,13 +6,14 @@ from django.dispatch import receiver
 from apps.accounts import services as accounts
 from apps.accounts.models import User
 
-from . import services
+from . import invites, services
 
 
 @receiver(post_save, sender=User, dispatch_uid="waitlist_mark_joined")
 def mark_joined(sender, instance, created, **kwargs):
     if created:
         services.joined(instance)
+        invites.claimed(instance.email)
 
 
 @accounts.exporter("waiting_list")

@@ -92,7 +92,7 @@ def test_login_then_join_in_the_same_browser_shows_the_form_and_a_fresh_join_wor
     assert client.get(LOGIN_CODE, follow=True).redirect_chain[-1][0] == LOGIN
     response = join(client, invited)
     assert response["Location"] == VERIFY
-    assert client.post(VERIFY, {"code": code_sent()})["Location"] == "/en/home/"
+    assert client.post(VERIFY, {"code": code_sent()})["Location"] == "/en/home/first-day/"
     assert User.objects.get(email=invited).start == "member"
 
 
@@ -115,7 +115,7 @@ def test_a_young_entry_of_the_same_door_stays_with_a_note_and_can_be_finished(
     assert shows_join(response)
     assert f'<a href="{VERIFY}">Finish entering your code</a>' in html
     assert client.get(VERIFY).status_code == 200  # the link opens the code page
-    assert client.post(VERIFY, {"code": code_sent()})["Location"] == "/en/home/"
+    assert client.post(VERIFY, {"code": code_sent()})["Location"] == "/en/home/first-day/"
 
 
 @pytest.mark.django_db

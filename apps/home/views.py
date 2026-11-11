@@ -9,7 +9,7 @@ from django.views.decorators.http import require_safe
 from apps.core import markets
 from apps.hours.forms import LogForm
 
-from . import services
+from . import firstday, services
 
 
 @require_safe
@@ -21,3 +21,12 @@ def index(request):
     del log_form.fields["description"]  # optional, and left out of the compact form on this page
     context = {"home": home, "standing": home.standing, "log_form": log_form}
     return render(request, "home/index.html", context)
+
+
+@require_safe
+@login_required
+@never_cache
+def first_day(request):
+    """The first page after joining as a member: pick a day near you, or the promise to be told when one opens."""
+    days = firstday.days_for(request.user, markets.of(request))
+    return render(request, "home/first_day.html", {"days": days, "city": request.user.city})
