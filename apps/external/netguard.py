@@ -79,7 +79,9 @@ class _Pinned(http.client.HTTPSConnection):
         self.sock = self._context.wrap_socket(sock, server_hostname=self.host)
 
 
-def request(host, ip, path, deadline, max_bytes):
+def request(
+    host, ip, path, deadline, max_bytes, accept="text/calendar, text/plain;q=0.5", agent=USER_AGENT
+):
     """One GET: (status, location, body). No cookies are kept or sent, the body is capped, the whole read has a deadline."""
     left = deadline - time.monotonic()
     if left <= 0:
@@ -90,8 +92,8 @@ def request(host, ip, path, deadline, max_bytes):
             "GET",
             path,
             headers={
-                "User-Agent": USER_AGENT,
-                "Accept": "text/calendar, text/plain;q=0.5",
+                "User-Agent": agent,
+                "Accept": accept,
                 "Accept-Encoding": "identity",  # no compressed bodies: nothing to inflate
                 "Connection": "close",
             },
@@ -130,4 +132,19 @@ def fetch(url):
             url = urljoin(f"https://{host}{path}", location)
             continue
         raise FetchError("not_found" if status in (404, 410) else "refused")
+    raise FetchError("redirects")
+
+
+def get(url, *, accept, agent, max_bytes, timeout, redirects=3):
+    """Another caller's fetch (R3 rich pages: a nonprofit's homepage and pictures) through the same guard: (final address, status, body). A 404 is returned, not raised, so the caller can read it as 'no such file'."""
+    deadline = time.monotonic() + timeout
+    for _hop in range(redirects + 1):
+        host, path = check_url(url)
+        status, location, body = request(
+            host, resolve(host), path, deadline, max_bytes, accept, agent
+        )
+        if location and status in (301, 302, 303, 307, 308):
+            url = urljoin(f"https://{host}{path}", location)
+            continue
+        return f"https://{host}{path}", status, body
     raise FetchError("redirects")

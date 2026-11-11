@@ -1,0 +1,17 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_note": "R3 rich nonprofit pages. Each switch is separate; see apps/orgs/enrich/README in apps/orgs/NOTES.md.",
+  "show": true,
+  "fetch_on_open": true,
+  "website_images": true,
+  "index_unclaimed": false,
+  "open_per_hour": 120,
+  "retry_days": 30,
+  "open_timeout_seconds": 4,
+  "site_timeout_seconds": 10,
+  "site_max_bytes": 500000,
+  "image_max_bytes": 4000000,
+  "logo_side": 512,
+  "cover_side": 1280,
+  "batch_ceiling_mb": 600
+}

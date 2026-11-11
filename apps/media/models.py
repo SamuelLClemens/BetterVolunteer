@@ -9,8 +9,8 @@ class Image(models.Model):
     """The file sits in the private `images` storage under `images/<key>.jpg`; the row is the record and stays after removal (the key is cleared once the file is deleted)."""
 
     owner = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="images"
-    )
+        settings.AUTH_USER_MODEL, null=True, on_delete=models.CASCADE, related_name="images"
+    )  # empty for a picture copied from a nonprofit's own website (R3), which no member owns
     kind = models.CharField(max_length=24)  # what it is for ("photo", "banner" from E1b)
     key = models.CharField(
         max_length=32, blank=True

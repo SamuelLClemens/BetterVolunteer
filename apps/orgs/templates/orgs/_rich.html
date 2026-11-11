@@ -1,0 +1,21 @@
+{# Imported details of a nonprofit (R3): cover and logo, mission, contact, programs, and where the pictures came from. `rich` is built by enrich/show.py; owner words come first on a claimed page. #}
+{% load i18n %}
+{% if rich %}
+<section class="rich" aria-label="{% translate 'About this nonprofit' %}">
+  {% if rich.cover %}<figure class="rich-cover"><img src="{{ rich.cover }}" alt="" width="1280" height="720" loading="lazy" decoding="async"></figure>{% endif %}
+  <div class="rich-main">
+    {% if rich.logo %}<img class="rich-logo" src="{{ rich.logo }}" alt="{% blocktranslate with name=name %}Logo of {{ name }}{% endblocktranslate %}" width="96" height="96" decoding="async">{% endif %}
+    <div class="rich-text">
+      {% if rich.mission %}<h2 class="rich-h">{% translate "Mission" %}</h2><p dir="auto">{{ rich.mission }}</p>{% endif %}
+      {% if rich.programs %}<h2 class="rich-h">{% translate "Programs and focus" %}</h2><ul class="rich-list">{% for line in rich.programs %}<li dir="auto">{{ line }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+  </div>
+  {% if rich.address or rich.phone or rich.email or rich.website %}<dl class="facts rich-facts">
+    {% if rich.address %}<div><dt>{% translate "Address" %}</dt><dd dir="auto">{{ rich.address }}</dd></div>{% endif %}
+    {% if rich.phone %}<div><dt>{% translate "Phone" %}</dt><dd dir="ltr"><a href="tel:{{ rich.phone }}">{{ rich.phone }}</a></dd></div>{% endif %}
+    {% if rich.email %}<div><dt>{% translate "Public contact" %}</dt><dd dir="ltr"><a href="mailto:{{ rich.email }}">{{ rich.email }}</a></dd></div>{% endif %}
+    {% if rich.website %}<div><dt>{% translate "Website" %}</dt><dd dir="ltr"><a href="{{ rich.website }}" rel="nofollow ugc noopener noreferrer">{{ rich.website }}</a></dd></div>{% endif %}
+  </dl>{% endif %}
+  <p class="rich-source">{% if rich.images_from %}{% blocktranslate with host=rich.images_from %}Pictures were taken from {{ host }}, the nonprofit’s own website.{% endblocktranslate %} {% endif %}{% translate "Details come from public sources and may be out of date." %}{% if claim_url %} {% translate "Do you work here? Claim this page to correct, replace or remove any of it." %}{% endif %}</p>
+</section>
+{% endif %}

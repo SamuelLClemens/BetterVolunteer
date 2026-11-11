@@ -21,5 +21,6 @@
   <p class="help">{% if org.city %}{{ org.city }}, {% endif %}{{ org.get_country_display }}</p>
 </section>
 {% endif %}
+{% if has_imported %}<p class="aside"><a href="{% url 'orgs:imported' org=org.slug %}">{% translate "Pictures and details copied from public sources" %}</a></p>{% endif %}
 <p class="aside"><a href="{% url 'orgs:page' org=org.slug %}">{% translate "View your public page" %}</a></p>
 {% endblock %}

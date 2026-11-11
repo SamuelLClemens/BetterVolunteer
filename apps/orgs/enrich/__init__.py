@@ -1,0 +1,1 @@
+"""Rich nonprofit pages (R3): copy what free public sources say about a register entry (address, mission, phone, public contact, website, programs, logo and cover from the nonprofit's own website) into one `Enrichment` row, on first open and in size-ordered batches, never as a bulk import."""

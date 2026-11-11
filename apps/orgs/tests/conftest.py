@@ -156,3 +156,21 @@ def il_registry(db):
             _entry("IL", AMUTA_STRUCK_OFF, 'עמותה ישנה (ע"ר)', "חיפה", RegistryStatus.INACTIVE, kind),
         ]
     )  # fmt: skip
+
+
+@pytest.fixture
+def switches(tmp_path, monkeypatch):
+    """Set the R3 switches and numbers for one test (a copy of data/enrichment.json in a temporary folder)."""
+    import json  # noqa: PLC0415
+
+    from apps.orgs.enrich import config  # noqa: PLC0415
+
+    def put(**changes):
+        data = json.loads(config.SOURCE.read_text(encoding="utf-8")) | changes
+        path = tmp_path / "enrichment.json"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        monkeypatch.setattr(config, "SOURCE", path)
+        config.settings.cache_clear()
+
+    yield put
+    config.settings.cache_clear()

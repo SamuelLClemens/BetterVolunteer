@@ -16,7 +16,9 @@ from apps.external import services as external
 from . import dashboard as overview
 from . import documents, door, services
 from .access import manage
+from .enrich import show
 from .forms import OrganizationForm, RegisterForm
+from .imported import claim_key
 from .models import COUNTRIES, KINDS, Organization
 from .registry import listing
 from .registry import services as registry
@@ -94,6 +96,9 @@ def page(request, org):
         "days": days.public_for_org(org) if org.is_approved else [],
         "registry_badge": registry.badge(org),
     }
+    key = claim_key(org) if org.is_approved else None
+    if key:
+        context["rich"] = show.view(show.row_for(*key, open_fetch=True, name=org.name), org=org)
     return render(request, "orgs/page.html", context)
 
 
@@ -131,4 +136,10 @@ def edit(request, org, mine):
             form.save()
             messages.success(request, _("Your page was saved."))
             return redirect("orgs:edit", org=org.slug)
-    return render(request, "orgs/edit.html", {"org": org, "form": form, "can_edit": can_edit})
+    context = {
+        "org": org,
+        "form": form,
+        "can_edit": can_edit,
+        "has_imported": claim_key(org) is not None,
+    }
+    return render(request, "orgs/edit.html", context)

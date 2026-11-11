@@ -2,9 +2,9 @@
 {% extends "core/base.html" %}
 {% load i18n static %}
 {% block title %}{{ match.name }} · {{ block.super }}{% endblock %}
-{% block description %}{% translate "This nonprofit is listed from the official register and has not joined Better Volunteer yet." %}{% endblock %}
-{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}">{% endblock %}
+{% block description %}{% if rich.mission %}{{ rich.mission|truncatechars:155 }}{% else %}{% translate "This nonprofit is listed from the official register and has not joined Better Volunteer yet." %}{% endif %}{% endblock %}
+{% block meta %}{% if noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}"><link rel="stylesheet" href="{% static 'orgs/rich.css' %}">{% endblock %}
 {% block content %}
 <section class="page-head for-nonprofits" aria-labelledby="page-title">
   <p class="eyebrow">{% translate "Nonprofit" %}</p>
@@ -14,6 +14,7 @@
   <div class="actions">{% if not waiting and not public %}<a class="btn btn-primary" href="{{ claim_url }}">{% translate "I work here" %}</a>{% endif %}<a class="btn btn-outline" href="{{ hours_url }}">{% translate "I volunteered here" %}</a></div>
 </section>
 
+{% include "orgs/_rich.html" with name=match.name %}
 <section class="section org-body" aria-labelledby="about-title">
   <h2 id="about-title">{% translate "About this page" %}</h2>
   {% if public %}<p>{% translate "This organization is listed from an official public list. It is not a member of Better Volunteer, so it has no volunteer days here and nobody can verify volunteer hours for it." %}</p>

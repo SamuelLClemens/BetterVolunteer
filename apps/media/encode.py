@@ -52,7 +52,7 @@ def sniff(head):
     return None
 
 
-def _decode(data, fmt):
+def _decode(data, fmt, side=MAX_SIDE):
     """The first frame as upright RGB pixels no longer than MAX_SIDE, built from pixel data alone (EXIF, GPS, colour profile, comments and extra frames are not copied). The picture is made small before anything is copied, so memory stays near the size of one decoded image."""
     with Image.open(io.BytesIO(data), formats=[fmt]) as source:  # reads the header only
         width, height = source.size
@@ -65,14 +65,12 @@ def _decode(data, fmt):
         ):
             raise ImageError(_("This image has too many pixels. Choose a smaller photo."))
         if fmt == "JPEG":
-            source.draft(
-                "RGB", (MAX_SIDE, MAX_SIDE)
-            )  # decode at 1/2, 1/4 or 1/8 size when that is enough
+            source.draft("RGB", (side, side))  # decode at 1/2, 1/4 or 1/8 size when that is enough
         source.load()  # the first frame only; an animated PNG or WebP is never stepped through
         see_through = source.mode in ("LA", "PA", "RGBA") or "transparency" in source.info
         wanted = "RGBA" if see_through else "RGB"
         picture = source if source.mode == wanted else source.convert(wanted)
-        picture.thumbnail((MAX_SIDE, MAX_SIDE), Image.Resampling.LANCZOS, reducing_gap=3.0)
+        picture.thumbnail((side, side), Image.Resampling.LANCZOS, reducing_gap=3.0)
         picture = ImageOps.exif_transpose(
             picture
         )  # now small: the orientation tag is applied, then dropped with the rest
@@ -83,14 +81,14 @@ def _decode(data, fmt):
     return Image.frombytes("RGB", picture.size, picture.tobytes())
 
 
-def reencode(data, crop=None):
+def reencode(data, crop=None, side=MAX_SIDE):
     """A fresh JPEG (at most MAX_SIDE on the long side) made from an upload's bytes, or `ImageError`. A `crop.Crop` (E1b) cuts the decoded pixels to a ratio inside the same lock, so the pixel and memory limits above hold for it too."""
     fmt = sniff(data[:12])
     if fmt is None:
         raise ImageError(_("Use a JPEG, PNG or WebP photo."))
     try:
         with _one_at_a_time:
-            clean = _decode(data, fmt)
+            clean = _decode(data, fmt, side)
             if crop is not None:
                 clean = crop.apply(clean)
         out = io.BytesIO()
