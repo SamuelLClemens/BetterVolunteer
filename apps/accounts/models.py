@@ -42,6 +42,10 @@ class User(AbstractBaseUser, PermissionsMixin):
     adult_confirmed_at = models.DateTimeField(
         null=True, blank=True
     )  # when they confirmed they are 18+
+    city = models.CharField(max_length=80, blank=True)  # L9: optional, asked at sign-up
+    country = models.CharField(
+        max_length=5, blank=True
+    )  # L9: the market (IL or US) they joined from; empty for older accounts
 
     objects = UserManager()
 
@@ -62,9 +66,22 @@ class Invitation(models.Model):
     email = models.EmailField(unique=True)
     note = models.CharField(max_length=200, blank=True)  # who it is for, e.g. the organisation
     created_at = models.DateTimeField(auto_now_add=True)
+    # L9: a waiting-list invitation carries a one-click link. Only a hash of its secret is kept; the row stays after
+    # the link expires or is used (a past `expires_at` stops the invitation working, `claimed_at` records the join).
+    token_hash = models.CharField(max_length=64, blank=True)
+    expires_at = models.DateTimeField(null=True, blank=True)  # empty: never expires (added by hand)
+    sent_at = models.DateTimeField(null=True, blank=True)
+    claimed_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         ordering = ["email"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["token_hash"],
+                condition=~models.Q(token_hash=""),
+                name="invitation_one_token",
+            )
+        ]
 
     def __str__(self):
         return self.email
@@ -72,6 +89,11 @@ class Invitation(models.Model):
     def save(self, *args, **kwargs):
         self.email = self.email.strip().lower()
         super().save(*args, **kwargs)
+
+    @property
+    def is_open(self):
+        """Usable: no expiry (added by hand) or an expiry still ahead."""
+        return self.expires_at is None or self.expires_at > timezone.now()
 
 
 class SignInLink(models.Model):

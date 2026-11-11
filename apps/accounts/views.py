@@ -68,7 +68,9 @@ class JoinMixin(PendingCodeMixin):
         return door if door in DOOR_CODES else "member"
 
     def get_initial(self):
-        return {**super().get_initial(), "door": self.door()}
+        initial = {**super().get_initial(), "door": self.door()}
+        invited = services.invited_email(self.request)  # L9: the one-click link carried the address
+        return {**initial, "email": invited} if invited else initial
 
     def get_context_data(self, **kwargs):
         ret = super().get_context_data(**kwargs)

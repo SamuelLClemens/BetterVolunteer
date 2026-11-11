@@ -79,17 +79,20 @@ def test_invite_selected_invites_only_confirmed_addresses_and_is_safe_to_repeat(
     client, staff, people
 ):
     client.force_login(staff)
+    mail.outbox.clear()
     response = act(client, "invite_selected", people.values())
     text = response.content.decode()
-    assert "Invited 2." in text and "not confirmed yet" in text
+    assert "Invited 2." in text and "not confirmed yet" in text and len(mail.outbox) == 2
     assert set(Invitation.objects.values_list("email", flat=True)) == {
         "ada@example.com",
         "ben@example.com",
     }
     assert Invitation.objects.get(email="ada@example.com").note == "Waiting list: Volunteer, IL"
+    mail.outbox.clear()
     assert Entry.objects.filter(invited_at__isnull=False).count() == 2
     again = act(client, "invite_selected", people.values()).content.decode()
     assert "Invited 0." in again and "already invited" in again and Invitation.objects.count() == 2
+    assert not mail.outbox
 
 
 @pytest.mark.django_db
@@ -110,10 +113,7 @@ def test_invite_selected_skips_an_address_that_already_has_an_account(
 ):
     django_user_model.objects.create_user("ada@example.com")
     client.force_login(staff)
-    assert (
-        "already have an account"
-        in act(client, "invite_selected", [people["ada"]]).content.decode()
-    )
+    assert "Skipped 1" in act(client, "invite_selected", [people["ada"]]).content.decode()
     assert not Invitation.objects.exists()
 
 

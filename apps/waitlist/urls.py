@@ -10,6 +10,7 @@ urlpatterns = [
     path("waitlist/partner/", views.partner, name="partner"),
     path("waitlist/thanks/", views.thanks, name="thanks"),
     path("waitlist/confirm/<str:token>/", views.confirm, name="confirm"),
+    path("waitlist/invited/<str:token>/", views.invited, name="invited"),
     path("waitlist/remove/", views.remove, name="remove"),
     path("waitlist/removed/", views.removed, name="removed"),
 ]

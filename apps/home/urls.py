@@ -5,4 +5,7 @@ from django.urls import path
 from . import views
 
 app_name = "home"
-urlpatterns = [path("home/", views.index, name="index")]
+urlpatterns = [
+    path("home/", views.index, name="index"),
+    path("home/first-day/", views.first_day, name="first_day"),
+]

@@ -1,0 +1,10 @@
+{# Staff: invite the next N confirmed addresses (by country, city and language) and see whether the markets have enough days to open sign-up. #}
+{% extends "admin/base_site.html" %}
+{% block content %}
+<p><strong>{{ eligible }}</strong> confirmed addresses can be invited now. Each gets one email with a one-click join link that works for {{ link_days }} days; the day's email ceiling applies and the rest wait for the next run.</p>
+<p>Upcoming volunteer days: {% for name, count in days.items %}<strong>{{ name }}</strong> {{ count }}{% if not forloop.last %} · {% endif %}{% endfor %}. Opening sign-up to everyone (<code>BV_INVITE_ONLY=0</code>) needs at least {{ need }} in each market and the legal pack: {% if ready %}the days are there.{% else %}not there yet.{% endif %}</p>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <input type="submit" class="default" value="Invite">
+</form>
+{% endblock %}

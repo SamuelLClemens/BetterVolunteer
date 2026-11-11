@@ -1,6 +1,6 @@
 {
   "_status": "DRAFT: founder to confirm",
-  "_about": "Numbers for the waiting list (slice L1, apps/waitlist; legal item 39). confirmations_per_day: the most waiting-list confirmation emails sent in one UTC day. They are counted in the notice email count of apps/notify (the same day row), so the list can never take the day's total past this number and the notice ceiling keeps its own share; sign-in emails never pass through either count. A new entry over the number waits as pending, and an admin action or the daily command sends it on a day with room. purge_unconfirmed_days: an entry nobody confirmed is deleted after this many days. public_count_from: the public count by door appears only once this many entries are confirmed. consent_version: raise it whenever the consent wording in forms.py changes (a test pins the wording to the version). client_tries and address_tries: how many sends one browser, and one address, may make in the window (seconds); a tripped honeypot counts as honeypot_weight tries. Every number is the founder's to confirm.",
+  "_about": "Numbers for the waiting list (slice L1, apps/waitlist; legal item 39). confirmations_per_day: the most waiting-list confirmation emails sent in one UTC day. They are counted in the notice email count of apps/notify (the same day row), so the list can never take the day's total past this number and the notice ceiling keeps its own share; sign-in emails never pass through either count. A new entry over the number waits as pending, and an admin action or the daily command sends it on a day with room. purge_unconfirmed_days: an entry nobody confirmed is deleted after this many days. public_count_from: the public count by door appears only once this many entries are confirmed. consent_version: raise it whenever the consent wording in forms.py changes (a test pins the wording to the version). client_tries and address_tries: how many sends one browser, and one address, may make in the window (seconds); a tripped honeypot counts as honeypot_weight tries. Every number is the founder's to confirm. invite_expires_days: how long an invitation link works (slice L9, DRAFT: 14 days); the invitation row stays after it expires. invite_batch_max: the most addresses one Invite next N run may take (the day's email ceiling still applies).",
   "confirmations_per_day": 30,
   "purge_unconfirmed_days": 30,
   "public_count_from": 25,
@@ -9,5 +9,7 @@
   "client_window": 600,
   "address_tries": 3,
   "address_window": 3600,
-  "honeypot_weight": 10
+  "honeypot_weight": 10,
+  "invite_expires_days": 14,
+  "invite_batch_max": 50
 }

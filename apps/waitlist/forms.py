@@ -96,3 +96,16 @@ class RemoveForm(forms.Form):
 
     def clean_email(self):
         return self.cleaned_data["email"].strip().lower()
+
+
+class InviteNextForm(forms.Form):
+    """Staff: how many of the next confirmed addresses to invite, optionally from one country, city or language (L9)."""
+
+    count = forms.IntegerField(min_value=1, label="How many to invite")
+    country = forms.ChoiceField(choices=[("", "Any country"), *COUNTRIES], required=False)
+    city = forms.CharField(
+        max_length=80, required=False, label="City (exact name, any letter case)"
+    )
+    language = forms.ChoiceField(
+        choices=[("", "Any language"), *settings.LANGUAGES], required=False
+    )

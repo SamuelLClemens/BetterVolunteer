@@ -15,3 +15,6 @@ Moved out of `docs/HANDOFF.md` on 2026-11-05 so that no session reads it at star
 - `apps/hours/NOTES.md`: H1 (member home's compact log form posts `org=<id>`).
 - `apps/orgs/NOTES.md`: the owner mock-ups and the dashboards.
 - `apps/levels/NOTES.md`: G2 ("N h to Active" on home).
+
+## L9
+- Carried from L9: `/home/first-day/` (`home:first_day`, `firstday.days_for`) is where `accounts.services.after_join_url` sends a new member: up to 3 open days with room in `User.country` (else the visitor's market), days in `User.city` first, each a link to the day; with none, the promise to be told (notice and email, `notify:preferences`). `events/openings.py` and `manage.py notify_openings` make the `days_open` notice (`notify/daykinds.py`, once per place per member, members who joined in the last 90 days with no day joined): the go-live session schedules the command daily. Strings are in English; Hebrew is filled for this page.

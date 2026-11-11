@@ -3,12 +3,12 @@
 from datetime import timedelta
 
 from django.db import transaction
-from django.db.models import Count
+from django.db.models import Count, Q
 from django.utils import timezone
 
 from apps.accounts.models import DOORS, Invitation, User
 
-from . import config, mail
+from . import config, invites, mail
 from .models import Entry
 
 
@@ -106,27 +106,19 @@ def counts():
         "confirmed": rows.filter(confirmed_at__isnull=False).count(),
         "invited": rows.filter(invited_at__isnull=False).count(),
         "joined": rows.filter(joined_at__isnull=False).count(),
+        "joined_verified": joined_with_verified_hour(),
+        "links_open": Invitation.objects.filter(token_hash__gt="", claimed_at__isnull=True)
+        .filter(Q(expires_at__isnull=True) | Q(expires_at__gt=timezone.now()))
+        .count(),
+        "links_expired": Invitation.objects.filter(
+            token_hash__gt="", claimed_at__isnull=True, expires_at__lte=timezone.now()
+        ).count(),
     }
 
 
 def invite(entries):
-    """Add confirmed addresses to the pilot invitation list and mark them invited. Unconfirmed addresses (nobody proved they read the mail) and addresses that already have an account are skipped. Returns the numbers."""
-    done = {"invited": 0, "already": 0, "unconfirmed": 0, "joined": 0}
-    for entry in entries:
-        if entry.confirmed_at is None:
-            done["unconfirmed"] += 1
-        elif entry.joined_at is not None:
-            done["joined"] += 1
-        elif entry.invited_at is not None:
-            done["already"] += 1
-        else:
-            Invitation.objects.get_or_create(
-                email=entry.email,
-                defaults={"note": f"Waiting list: {entry.get_door_display()}, {entry.country}"},
-            )
-            Entry.objects.filter(pk=entry.pk).update(invited_at=timezone.now())
-            done["invited"] += 1
-    return done
+    """Invite the selected entries (L9): each confirmed address with no account and no working invitation gets an emailed one-click link, within the day's ceiling. Returns the numbers (see `invites.invite_all`)."""
+    return invites.invite_all(list(entries))
 
 
 def pending():
@@ -153,3 +145,14 @@ def send_pending(entries=None):
 def confirmed_count(door):
     """How many addresses of one door confirmed their email: the real size of that part of the list, for pages that may show it above a floor."""
     return Entry.objects.filter(confirmed_at__isnull=False, door=door).count()
+
+
+def joined_with_verified_hour():
+    """Joined members with at least one verified hour: the measure of L9, counted from the hours the team verified (never a self-report)."""
+    from apps.hours.models import HourEntry
+
+    return (
+        Entry.objects.filter(joined_at__isnull=False, user__isnull=False)
+        .filter(user__in=HourEntry.objects.filter(status="verified").values("user"))
+        .count()
+    )

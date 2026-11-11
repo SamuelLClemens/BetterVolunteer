@@ -4,9 +4,9 @@ from datetime import date
 
 from django.utils.formats import date_format
 from django.utils.translation import gettext as _
-from django.utils.translation import gettext_lazy
+from django.utils.translation import gettext_lazy, ngettext
 
-from .kinds import DAY_MESSAGE, DAY_REMINDER, Kind, Written, register
+from .kinds import DAY_MESSAGE, DAY_REMINDER, DAYS_OPEN, Kind, Written, register
 
 
 def _when(facts):
@@ -37,6 +37,21 @@ def day_reminder(facts):
     )
 
 
+def days_open(facts):
+    """L9: the first time volunteer days are open where a member lives (their city, else their country)."""
+    words = {"place": facts["place"], "count": facts["count"]}
+    return Written(
+        _("Volunteer days are open near you"),
+        ngettext(
+            "%(count)s volunteer day is open in %(place)s. Pick one and check in when you arrive.",
+            "%(count)s volunteer days are open in %(place)s. Pick one and check in when you arrive.",
+            facts["count"],
+        )
+        % words,
+        ("events:list", {}),
+    )
+
+
 register(
     Kind(
         DAY_MESSAGE,
@@ -51,5 +66,13 @@ register(
         gettext_lazy("Reminder the day before"),
         gettext_lazy("The day before a volunteer day you joined."),
         day_reminder,
+    )
+)
+register(
+    Kind(
+        DAYS_OPEN,
+        gettext_lazy("Days open near you"),
+        gettext_lazy("Once, when volunteer days first open in your city or country."),
+        days_open,
     )
 )

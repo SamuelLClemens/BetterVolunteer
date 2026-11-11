@@ -124,6 +124,7 @@ def test_saving_the_choices_turns_the_unticked_kinds_off_and_the_notice_stays(cl
         "correction_decided",
         "day_message",
         "day_reminder",
+        "days_open",
         "notes_sent",
     }
     page = client.get(reverse("notify:preferences")).content.decode()
@@ -137,6 +138,7 @@ def test_saving_the_choices_turns_the_unticked_kinds_off_and_the_notice_stays(cl
                 "correction_decided",
                 "day_message",
                 "day_reminder",
+                "days_open",
             ]
         },
     )
@@ -149,7 +151,7 @@ def test_one_members_choices_never_change_another_members(client, volunteer, sec
     client.force_login(second_volunteer)
     client.post(reverse("notify:preferences"), {"email": []})
     assert not EmailOptOut.objects.filter(user=volunteer).exists()
-    assert EmailOptOut.objects.filter(user=second_volunteer).count() == 5
+    assert EmailOptOut.objects.filter(user=second_volunteer).count() == 6
 
 
 def test_a_notice_of_a_kind_that_no_longer_exists_is_listed_without_words(client, volunteer):

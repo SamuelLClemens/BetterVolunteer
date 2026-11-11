@@ -21,6 +21,8 @@ class Settings:
     address_tries: int  # sends for one address in `address_window` seconds
     address_window: int
     honeypot_weight: int  # a tripped honeypot counts as this many tries
+    invite_expires_days: int  # L9: how long an invitation link works
+    invite_batch_max: int  # L9: the most addresses one Invite-next-N run takes
 
 
 @cache

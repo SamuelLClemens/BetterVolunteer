@@ -2,12 +2,18 @@
 
 from django.contrib import admin, messages
 from django.db.models import Q
+from django.shortcuts import redirect
+from django.template.response import TemplateResponse
+from django.urls import path, reverse
 
+from apps.core import launch
+from apps.events import services as events
 from apps.notify.mail import today as utc_today
 from apps.notify.models import EmailDay
 
-from . import config, services
-from .models import Entry
+from . import config, invites, services
+from .forms import InviteNextForm
+from .models import COUNTRIES, Entry
 
 STATES = {
     "confirmed": Q(confirmed_at__isnull=False),
@@ -55,6 +61,51 @@ class EntryAdmin(admin.ModelAdmin):
     readonly_fields = [field.name for field in Entry._meta.fields]
     change_list_template = "admin/waitlist/entry/change_list.html"
 
+    def get_urls(self):
+        mine = [
+            path(
+                "invite-next/",
+                self.admin_site.admin_view(self.invite_next),
+                name="waitlist_entry_invite_next",
+            )
+        ]
+        return mine + super().get_urls()
+
+    def invite_next(self, request):
+        """Invite the next N confirmed addresses, by country, city and language (L9), and show whether sign-up may open."""
+        if not self.has_change_permission(request):
+            return redirect("admin:index")
+        form = InviteNextForm(request.POST or None)
+        if request.method == "POST" and form.is_valid():
+            data = form.cleaned_data
+            picked = invites.pick(data["count"], data["country"], data["city"], data["language"])
+            done = invites.invite_all(picked)
+            messages.success(
+                request,
+                f"Invited {done['invited']} (asked for {data['count']}, found {len(picked)}).",
+            )
+            if done["waiting"]:
+                messages.warning(
+                    request,
+                    f"{done['waiting']} still waiting: today's ceiling of {config.ceiling()} is used. Run this again tomorrow.",
+                )
+            if done["failed"]:
+                messages.error(request, f"{done['failed']} could not be sent; see the server log.")
+            return redirect(reverse("admin:waitlist_entry_changelist"))
+        need = launch.numbers().explore_min_days
+        days = {name: events.upcoming_count(code) for code, name in COUNTRIES[:2]}
+        context = {
+            **self.admin_site.each_context(request),
+            "title": "Invite next N",
+            "form": form,
+            "eligible": invites.eligible().count(),
+            "days": days,
+            "need": need,
+            "ready": all(count >= need for count in days.values()),
+            "link_days": config.settings().invite_expires_days,
+        }
+        return TemplateResponse(request, "admin/waitlist/entry/invite_next.html", context)
+
     def has_add_permission(self, request):
         return False  # an entry needs the person's own consent; staff cannot add one
 
@@ -78,23 +129,22 @@ class EntryAdmin(admin.ModelAdmin):
         }
         return super().changelist_view(request, extra_context=extra)
 
-    @admin.action(
-        description="Invite selected (adds the confirmed addresses to the invitation list)"
-    )
+    @admin.action(description="Invite selected (emails each confirmed address a one-click link)")
     def invite_selected(self, request, queryset):
         done = services.invite(queryset)
         messages.success(request, f"Invited {done['invited']}.")
-        skipped = [
-            f"{done[key]} {words}"
-            for key, words in (
-                ("already", "already invited"),
-                ("unconfirmed", "not confirmed yet"),
-                ("joined", "already have an account"),
+        if done["skipped"]:
+            messages.info(
+                request,
+                f"Skipped {done['skipped']}: not confirmed yet, already invited or already have an account.",
             )
-            if done[key]
-        ]
-        if skipped:
-            messages.info(request, "Skipped: " + ", ".join(skipped) + ".")
+        if done["waiting"]:
+            messages.warning(
+                request,
+                f"{done['waiting']} still waiting: today's ceiling of {config.ceiling()} is used.",
+            )
+        if done["failed"]:
+            messages.error(request, f"{done['failed']} could not be sent; see the server log.")
 
     @admin.action(description="Send the confirmations that are waiting (within the day's ceiling)")
     def send_confirmations(self, request, queryset):

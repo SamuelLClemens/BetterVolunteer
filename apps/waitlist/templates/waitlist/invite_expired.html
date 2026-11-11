@@ -1,0 +1,12 @@
+{# An invitation link that is unknown or past its days: one page for both. The person stays on the waiting list and is invited again when there is room. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Invitation link" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'waitlist/waitlist.css' %}">{% endblock %}
+{% block main_class %}auth waitlist{% endblock %}
+{% block content %}
+<h1>{% translate "This invitation link no longer works" %}</h1>
+<p class="auth-intro">{% translate "Invitation links work for a limited time. If you are still on the waiting list, you stay on it, and we will invite you again when there is room." %}</p>
+<div class="form-actions"><a class="btn btn-primary" href="{% url 'pages:home' %}">{% translate "Back to the home page" %}</a></div>
+{% endblock %}

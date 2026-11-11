@@ -7,9 +7,10 @@ from django.utils.translation import gettext_lazy as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_safe
 
+from apps.accounts import services as accounts
 from apps.accounts.models import DOORS
 
-from . import config, services, throttle
+from . import config, invites, services, throttle
 from .forms import JoinForm, PartnerForm, RemoveForm, partner_initial
 
 HONEYPOT = "wl_extra"  # a field people never see; a script that fills every field fills it
@@ -137,3 +138,16 @@ def remove(request):
 @never_cache
 def removed(request):
     return _noindex(render(request, "waitlist/removed.html"))
+
+
+@require_safe
+@never_cache
+def invited(request, token):
+    """The emailed invitation link (L9). Looking changes nothing (mail scanners open links): a working link remembers the address in this session and opens Join with it filled in; a used link goes to Log in; an unknown or expired one is one 410 page (the person stays on the waiting list)."""
+    row = invites.find(token)
+    if row is None or not row.is_open:
+        return _noindex(render(request, "waitlist/invite_expired.html", status=410))
+    if row.claimed_at:
+        return redirect("accounts:login")
+    accounts.remember_invited(request, row.email)
+    return redirect("accounts:join")
