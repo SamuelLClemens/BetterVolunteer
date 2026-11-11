@@ -12,12 +12,13 @@ from apps.core import markets
 from apps.orgs import services as org_services
 from apps.orgs.access import manage
 
-from . import config, places, services
+from . import config, kinds, places, services
 from . import search as lookup
 from .forms import CausesForm, SearchForm
 from .models import OrgCause
 
 KM_PER_MILE = 1.609344
+NEAREST, NEAREST_KM = 3, 1500  # the empty state's fallback: three nonprofits, however far
 
 
 def _distance(km, unit):
@@ -35,25 +36,38 @@ def _distance(km, unit):
 
 @require_safe
 def search(request):
-    """Nonprofits that fit a cause, nearest first when a city or ZIP is typed."""
+    """Nonprofits, volunteer days or Perks, nearest first when a city or ZIP is typed; nonprofits and days also filter by cause."""
     if not config.enabled():
         raise Http404
     market = markets.of(request)
     form = SearchForm(request.GET, market)
     cause, typed, radius = form.value("cause"), form.value("place").strip(), form.value("radius")
+    what = form.value("what")
     unit, miles = form.unit, int(radius)
     origin = places.locate(market, typed) if typed else None
-    if origin:
-        found = lookup.near(market, cause, origin, miles * (KM_PER_MILE if unit == "mi" else 1))
+    radius_km = miles * (KM_PER_MILE if unit == "mi" else 1)
+    if what == "days":
+        found = kinds.days(market, cause, origin, radius_km)
+    elif what == "perks":
+        found = kinds.perks(market, origin, radius_km)
+    elif origin:
+        found = lookup.near(market, cause, origin, radius_km)
     else:
         found = lookup.anywhere(market, cause)
     for card in found.cards:
         card.away = _distance(card.km, unit)
+    nearest = []
+    if origin and not found.cards:  # an empty list still shows the closest nonprofits, any distance
+        nearest = lookup.near(market, "", origin, NEAREST_KM, limit=NEAREST).cards
+        for card in nearest:
+            card.away = _distance(card.km, unit)
     context = {
         "form": form,
         "market": market,
         "unit": unit,
-        "radius_km": miles * (KM_PER_MILE if unit == "mi" else 1),
+        "radius_km": radius_km,
+        "what": what,
+        "nearest": nearest,
         "result": found,
         "typed": typed,
         "origin": origin,

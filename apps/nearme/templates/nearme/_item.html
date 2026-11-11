@@ -1,0 +1,11 @@
+{# One volunteer day or one pledged business in the near-me list: title, who, where, when or what, and how far away it is. #}
+{% load i18n %}
+<li class="near-card"{% if not origin %} data-lat="{{ card.lat|floatformat:"2u" }}" data-lng="{{ card.lng|floatformat:"2u" }}"{% endif %} data-near-card>
+  <span class="near-logo near-logo-blank" aria-hidden="true">{{ card.org|slice:":1" }}</span>
+  <div class="near-body">
+    <h3 class="near-name"><a href="{{ card.url }}">{{ card.title }}</a></h3>
+    {% if card.when %}<p class="near-meta"><bdi>{{ card.org }}</bdi></p><p class="near-meta"><bdi>{{ card.when|date:"DATETIME_FORMAT" }}</bdi></p>{% endif %}
+    <p class="near-meta">{% if card.place %}<bdi>{{ card.place }}</bdi>{% endif %}{% if card.away %}<span class="near-away">{% if card.place %} · {% endif %}{% blocktranslate with distance=card.away %}{{ distance }} away{% endblocktranslate %}</span>{% endif %}<span class="near-away" data-near-away hidden></span></p>
+    {% if card.note %}<p class="near-day"><bdi>{{ card.note }}</bdi></p>{% endif %}
+  </div>
+</li>
