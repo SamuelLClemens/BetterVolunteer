@@ -30,6 +30,7 @@ The script creates the project and links billing, enables the APIs, creates the 
 1. A pull request is merged to `main`; the `guards` workflow passes (it builds and smoke tests the image too).
 2. `deploy.yml` starts only if `DEPLOY_ENABLED` is `true`. GitHub proves its identity to Google (OIDC); Google issues credentials that expire within the hour.
 3. Build and push `bv-web:<commit>`; read which image `bv-web` serves now; back up the database with that image (job `bv-backup`, label `pre-migrate`; a failure stops the deploy here, before the database is touched); run the `bv-migrate` job with the new image (`migrate`, then `createcachetable`) and wait for it; deploy `bv-web`; run `scripts/smoke.py` against the live URL.
+3b. The same deploy creates or updates the two daily jobs (Daily jobs below).
 4. Manual run: Actions, deploy, Run workflow (from `main`). Stop all deploys: set `DEPLOY_ENABLED` to anything but `true`.
 
 ## Rollback and routine work
@@ -55,6 +56,14 @@ The script creates the project and links billing, enables the APIs, creates the 
 - Restore: make an empty Neon database or branch, point `DATABASE_URL` at it, run `python manage.py migrate`, `python manage.py createcachetable` and `python manage.py loaddata <file>.json.gz`, then compare row counts with the manifest. Practise without risk: `python manage.py restore_check gs://<bucket>/<label>/<file>` (scratch SQLite, never the live database).
 - Not in a copy: the imported nonprofit registers (`orgs.RegistryEntry`, about 1.25 million public rows nobody entered). With them the first run used more than 1 GiB and was killed (2026-10-30). After a restore, reload them: `PROJECT_ID=<id> bash scripts/load-registry.sh US`, then `IL`. Registry results saved for each organization (`RegistryClaim`) are in the copy.
 - Limits: a dump is read into memory; move to `pg_dump` when a file passes about 200 MB. Uploaded files are not in the database: claim documents live in the claim bucket (next section).
+
+## Daily jobs (reminders and "days open near you")
+- What: `manage.py remind_days` (L8b, the reminder the day before) and `manage.py notify_openings` (L9, the notice when days open where a member lives). Each person gets one notice per day or place (the notice key), so a second run the same day, or a retry, emails no one twice; the day's email ceiling (`data/notify.json`) still applies.
+- How: Cloud Run jobs `bv-remind-days` and `bv-notify-openings`, created or updated by every deploy from the new image with the service account `bv-runtime`, the service's pooled `DATABASE_URL`, `DJANGO_SECRET_KEY` and (when `EMAIL_ENABLED=1`) the Resend settings, memory 512Mi, no retries, 600 s. Cloud Scheduler stays off (its API is not enabled in `bettervolunteer-prod-4817`); `.github/workflows/daily-jobs.yml` starts them at 06:05 UTC every day, which is 08:05 in Israel in summer and 09:05 in winter, through the same OIDC login as the backup.
+- Which code runs: the image that is serving now. The workflow points both jobs at it before it executes them (as the backup does), so a job never queries tables a newer release added before `migrate`. The reminder runs first and the opening notices second; if the reminder fails the second still runs and the workflow ends red.
+- By hand: `gh workflow run daily-jobs --repo SamuelLClemens/BetterVolunteer`. Do not run `gcloud run jobs execute` on these jobs on their own (the image may be one release old). Logs: Cloud Run, Jobs, the job's executions.
+- Timing: a day is reminded when its date on the venue's own clock is tomorrow's, so one run a day covers every time zone; a GitHub cron can start late (minutes, sometimes an hour) and a late run still tells each person once. GitHub pauses scheduled workflows after 60 days without repository activity.
+- First scheduled run: report it (a green `daily-jobs` run, and the reminders and notices counts in the job log) once it has happened; it was not verified when the jobs were added.
 
 ## Claim documents bucket (retention settings)
 - `gs://bv-claim-documents-4817`, europe-west1, private (public access prevention, uniform access). Built for legal item 18 in `docs/PLAN.md` (Omer Hanegbi or Omri Siri decide): a proof letter may carry a name and address and is meant to be gone when its claim is decided.

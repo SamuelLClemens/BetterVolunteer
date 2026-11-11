@@ -14,3 +14,4 @@ Moved out of `docs/HANDOFF.md` on 2026-11-05 so that no session reads it at star
 
 ## L8b
 - L8b adds two kinds in `daykinds.py`: `day_message` and `day_reminder` (both email-capable, in-app always, a member's choice and the day's ceiling apply as for every kind). Three limit fields were added to `limits.py` with defaults. Callers: `apps/events/messaging.py`, `reminders.py`.
+- The digest still needs its own scheduled job; the two daily jobs (`remind_days`, `notify_openings`) are scheduled by `.github/workflows/daily-jobs.yml`, see `docs/OPS.md` "Daily jobs".
