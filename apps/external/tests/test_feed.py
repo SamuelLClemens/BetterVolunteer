@@ -250,3 +250,17 @@ def test_no_model_outside_the_app_points_at_a_listed_day():
                 model,
                 field,
             )
+
+
+def test_a_second_read_a_moment_later_does_not_duplicate_a_day(on, serve, owner, org, monkeypatch):
+    """The sample feed's times must not follow the clock: a day's id hashes its start, so a tick between two reads once made a third row in CI."""
+    from datetime import timedelta
+
+    from django.utils import timezone
+
+    source, _ = add(owner, org)
+    later = timezone.now() + timedelta(seconds=1)
+    monkeypatch.setattr(timezone, "now", lambda: later)
+    serve["text"] = feed_text(event("a", "Pantry shift (new room)"))
+    assert importer.refresh(source) == "ok"
+    assert ExternalDay.objects.count() == 1
