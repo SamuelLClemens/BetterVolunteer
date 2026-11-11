@@ -7,210 +7,210 @@ msgstr ""
 
 #: apps/nearme/forms.py
 msgid "Cause"
-msgstr ""
+msgstr "Causa"
 
 #: apps/nearme/forms.py
 msgid "Distance"
-msgstr ""
+msgstr "Distancia"
 
 #: apps/nearme/forms.py
 msgid "Any cause"
-msgstr ""
+msgstr "Cualquier causa"
 
 #: apps/nearme/forms.py
 msgid "%(n)d miles"
-msgstr ""
+msgstr "%(n)d millas"
 
 #: apps/nearme/forms.py
 msgid "%(n)d km"
-msgstr ""
+msgstr "%(n)d km"
 
 #: apps/nearme/forms.py
 msgid "ZIP code or city"
-msgstr ""
+msgstr "Código postal o ciudad"
 
 #: apps/nearme/forms.py
 msgid "City"
-msgstr ""
+msgstr "Ciudad"
 
 #: apps/nearme/forms.py
 msgid "Causes"
-msgstr ""
+msgstr "Causas"
 
 #: apps/nearme/forms.py
 msgid "Up to five. Volunteers searching by cause find you here."
-msgstr ""
+msgstr "Hasta cinco. Los voluntarios que buscan por causa te encuentran aquí."
 
 #: apps/nearme/services.py
 msgid "Only owners and admins can change this."
-msgstr ""
+msgstr "Solo los propietarios y administradores pueden cambiar esto."
 
 #: apps/nearme/services.py
 msgid "Choose at most %(n)d causes."
-msgstr ""
+msgstr "Elige como máximo %(n)d causas."
 
 #: apps/nearme/templates/nearme/_card.html
 msgid "Next volunteer day: %(title)s, %(when)s"
-msgstr ""
+msgstr "Próximo día de voluntariado: %(title)s, %(when)s"
 
 #: apps/nearme/templates/nearme/causes.html
 msgid "Your causes"
-msgstr ""
+msgstr "Tus causas"
 
 #: apps/nearme/templates/nearme/causes.html
 msgid "Choose the causes you serve. Volunteers who search by cause find you, near them."
-msgstr ""
+msgstr "Elige las causas a las que sirves. Los voluntarios que buscan por causa te encuentran cerca de ellos."
 
 #: apps/nearme/templates/nearme/causes.html
 msgid "Save"
-msgstr ""
+msgstr "Guardar"
 
 #: apps/nearme/templates/nearme/causes.html
 msgid "Only owners and admins can change this page."
-msgstr ""
+msgstr "Solo los propietarios y administradores pueden cambiar esta página."
 
 #: apps/nearme/templates/nearme/causes.html
 msgid "Back to your page"
-msgstr ""
+msgstr "Volver a tu página"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Find nonprofits that fit what you care about and are close to you. Type a city or ZIP code, or let your browser sort the list. Your location is never stored."
-msgstr ""
+msgstr "Encuentra organizaciones sin fines de lucro que se ajusten a lo que te importa y estén cerca de ti. Escribe una ciudad o un código postal, o deja que tu navegador ordene la lista. Tu ubicación nunca se guarda."
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Find nonprofits"
-msgstr ""
+msgstr "Buscar organizaciones sin fines de lucro"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Search"
-msgstr ""
+msgstr "Buscar"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Use my location"
-msgstr ""
+msgstr "Usar mi ubicación"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Finding your location…"
-msgstr ""
+msgstr "Buscando tu ubicación…"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Closest first. Your location stays in this browser; we never receive it."
-msgstr ""
+msgstr "Primero los más cercanos. Tu ubicación se queda en este navegador; nunca la recibimos."
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Location is blocked. Allow it in your browser, or type a city or ZIP code."
-msgstr ""
+msgstr "La ubicación está bloqueada. Permítela en tu navegador o escribe una ciudad o un código postal."
 
 #: apps/nearme/templates/nearme/search.html
 msgid "We could not find your location. Type a city or ZIP code instead."
-msgstr ""
+msgstr "No pudimos encontrar tu ubicación. Escribe una ciudad o un código postal."
 
 #: apps/nearme/templates/nearme/search.html
 msgid "{distance} from you"
-msgstr ""
+msgstr "a {distance} de ti"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "No nonprofits within {distance} of you. Try a wider distance."
-msgstr ""
+msgstr "No hay organizaciones sin fines de lucro a menos de {distance} de ti. Prueba una distancia mayor."
 
 #: apps/nearme/templates/nearme/search.html
 msgid "We could not find that place. Try a five-digit ZIP code, or a city such as Austin, TX."
-msgstr ""
+msgstr "No pudimos encontrar ese lugar. Prueba con un código postal de cinco cifras o una ciudad, como Austin, TX."
 
 #: apps/nearme/templates/nearme/search.html
 msgid "We could not find that city. Try its name in English or Hebrew."
-msgstr ""
+msgstr "No pudimos encontrar esa ciudad. Prueba con el nombre en inglés o en hebreo."
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Places: GeoNames, CC BY 4.0."
-msgstr ""
+msgstr "Lugares: GeoNames, CC BY 4.0."
 
 #: apps/nearme/templates/nearme/search.html
 msgid "%(count)s nonprofit"
 msgid_plural "%(count)s nonprofits"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s organización sin fines de lucro"
+msgstr[1] "%(count)s organizaciones sin fines de lucro"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Showing the nearest %(shown)s. Narrow the cause or the distance to see the rest."
-msgstr ""
+msgstr "Se muestran las %(shown)s más cercanas. Reduce la causa o la distancia para ver el resto."
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Showing the first %(shown)s by name. Choose a cause, or type a city or ZIP code, to narrow the list."
-msgstr ""
+msgstr "Se muestran las primeras %(shown)s por nombre. Elige una causa o escribe una ciudad o un código postal para reducir la lista."
 
 #: apps/nearme/views.py
 msgid "%(n)d mi"
-msgstr ""
+msgstr "%(n)d mi"
 
 #: apps/nearme/views.py
 msgid "Your causes are saved."
-msgstr ""
+msgstr "Tus causas se han guardado."
 
 #: apps/nearme/templates/nearme/_card.html
 msgid "%(distance)s away"
-msgstr ""
+msgstr "a %(distance)s"
 
 #: apps/nearme/views.py
 msgid "under 1 mi"
-msgstr ""
+msgstr "menos de 1 mi"
 
 #: apps/nearme/views.py
 msgid "under 1 km"
-msgstr ""
+msgstr "menos de 1 km"
 
 #: apps/nearme/forms.py
 msgid "Show"
-msgstr ""
+msgstr "Mostrar"
 
 #: apps/nearme/forms.py
 msgid "Nonprofits"
-msgstr ""
+msgstr "Organizaciones sin fines de lucro"
 
 #: apps/nearme/forms.py
 msgid "Volunteer days"
-msgstr ""
+msgstr "Días de voluntariado"
 
 #: apps/nearme/forms.py
 msgid "Perks"
-msgstr ""
+msgstr "Beneficios"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Near you"
-msgstr ""
+msgstr "Cerca de ti"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Find nonprofits, volunteer days and perks that fit what you care about and are close to you."
-msgstr ""
+msgstr "Encuentra organizaciones sin fines de lucro, días de voluntariado y beneficios que se ajusten a lo que te importa y estén cerca de ti."
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Nothing matches within that distance yet."
-msgstr ""
+msgstr "Todavía no hay coincidencias dentro de esa distancia."
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Nothing matches yet."
-msgstr ""
+msgstr "Todavía no hay coincidencias."
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Nonprofits are still adding their volunteer days."
-msgstr ""
+msgstr "Las organizaciones sin fines de lucro todavía están añadiendo sus días de voluntariado."
 
 #: apps/nearme/templates/nearme/search.html
 msgid "The closest nonprofits to you, however far:"
-msgstr ""
+msgstr "Las organizaciones sin fines de lucro más cercanas a ti, por lejanas que estén:"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Tell us when something opens near you"
-msgstr ""
+msgstr "Avísanos cuando se abra algo cerca de ti"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "%(count)s volunteer day"
 msgid_plural "%(count)s volunteer days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s día de voluntariado"
+msgstr[1] "%(count)s días de voluntariado"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "%(count)s perk"
 msgid_plural "%(count)s perks"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s beneficio"
+msgstr[1] "%(count)s beneficios"
