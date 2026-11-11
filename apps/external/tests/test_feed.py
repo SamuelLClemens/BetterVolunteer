@@ -7,34 +7,14 @@ from django.urls import reverse
 from apps.core import launch
 from apps.events import openings
 from apps.events import services as events
-from apps.external import importer, netguard, services
+from apps.external import importer, services
 from apps.external.models import ExternalDay, ExternalSource
 from apps.orgs.models import Organization
 from apps.orgs.services import RuleError
 
-from .conftest import feed_text, soon
+from .conftest import event, feed_text
 
 URL = "https://calendar.example.org/pantry.ics"
-
-
-def event(uid, title, days=5, **extra):
-    lines = [f"UID:{uid}", f"SUMMARY:{title}", f"DTSTART:{soon(days)}", f"DTEND:{soon(days, 3)}"]
-    return "\r\n".join(lines + [f"{k}:{v}" for k, v in extra.items()])
-
-
-@pytest.fixture
-def serve(monkeypatch):
-    """The network answers with `box['text']` (or raises `box['error']`); `box['asked']` lists the addresses fetched."""
-    box = {"text": feed_text(event("a", "Pantry shift")), "error": None, "asked": []}
-
-    def fetch(url):
-        box["asked"].append(url)
-        if box["error"]:
-            raise netguard.FetchError(box["error"])
-        return box["text"].encode()
-
-    monkeypatch.setattr(netguard, "fetch", fetch)
-    return box
 
 
 def add(owner, org, url=URL):

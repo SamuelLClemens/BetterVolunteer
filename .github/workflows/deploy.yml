@@ -139,7 +139,7 @@ jobs:
             --min-instances 0 --max-instances 2 \
             --set-secrets "$SM_REFS" \
             --set-env-vars "$ENVVARS"
-      # The two daily jobs (docs/OPS.md, Daily jobs) are made from the image that now serves, with the service's own secrets and
+      # The three daily jobs (docs/OPS.md, Daily jobs) are made from the image that now serves, with the service's own secrets and
       # email settings, so they send exactly as the site does. daily-jobs.yml points them at the serving image again before each run.
       # Cloud Scheduler stays off (its API is not enabled): GitHub's cron starts them.
       - name: Create or update the daily jobs
@@ -150,7 +150,7 @@ jobs:
             SM_REFS="${SM_REFS},DJANGO_EMAIL_PASSWORD=bv-resend-api-key:latest"
             ENVVARS="${ENVVARS}@DJANGO_EMAIL_HOST=smtp.resend.com@DJANGO_EMAIL_PORT=587@DJANGO_EMAIL_USER=resend"
           fi
-          for PAIR in "bv-notify-openings:notify_openings" "bv-remind-days:remind_days"; do
+          for PAIR in "bv-notify-openings:notify_openings" "bv-remind-days:remind_days" "bv-refresh-feeds:refresh_external_feeds"; do
             gcloud run jobs deploy "${PAIR%%:*}" --region "$REGION" --image "$IMAGE" \
               --service-account "bv-runtime@${PROJECT_ID}.iam.gserviceaccount.com" \
               --command python --args "manage.py,${PAIR##*:}" \
