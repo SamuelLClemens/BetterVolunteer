@@ -47,6 +47,22 @@ def accept(owner, upload, kind, crop=None):
             raise
 
 
+def accept_import(data, kind, side=1024):
+    """Keep a picture copied from a nonprofit's own website (R3): the same checks and re-encode as an upload (type from the bytes, pixel limit, EXIF and every other tag dropped), cut down to `side` pixels, owned by nobody. Raises `ImageError`."""
+    if not enabled():
+        raise Unavailable(_("Photos are not available yet."))
+    if not KIND.fullmatch(kind):
+        raise ValueError("an image kind is a short lower-case word")
+    out = encode.reencode(data, None, side)
+    key = store.new_key()
+    store.save(key, out)
+    try:
+        return Image.objects.create(owner=None, kind=kind, key=key, size=len(out))
+    except Exception:
+        store.delete(key)
+        raise
+
+
 def _check_limits(owner):
     """The member's caps (data/media.json): images kept at once, and images sent in 24 hours."""
     mine = Image.objects.filter(owner=owner)

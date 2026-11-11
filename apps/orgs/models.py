@@ -231,3 +231,38 @@ class RegistryClaim(models.Model):
 
     def __str__(self):
         return f"{self.org} · {self.country} {self.identifier} · {self.state}"
+
+
+class Enrichment(models.Model):
+    """What free public sources say about one register entry, copied in on demand (R3): mission, address, phone, public contact, website, programs, and the two pictures taken from the nonprofit's own website. A claiming owner's own words and pictures always win over this row; `hidden` withdraws all of it."""
+
+    country = models.CharField(max_length=2)
+    identifier = models.CharField(max_length=20)
+    fetched_at = models.DateTimeField()
+    state = models.CharField(max_length=5, default="ok")  # "ok" (something found) or "empty"
+    sources = models.CharField(max_length=60, blank=True)  # "propublica,irs990,website,datagov"
+    mission = models.CharField(max_length=1000, blank=True)
+    address = models.CharField(max_length=200, blank=True)
+    phone = models.CharField(max_length=30, blank=True)
+    email = models.CharField(
+        max_length=120, blank=True
+    )  # only an address the site itself publishes
+    website = models.CharField(max_length=200, blank=True)
+    programs = models.JSONField(default=list, blank=True)  # up to 6 short lines
+    revenue = models.BigIntegerField(null=True, blank=True)  # the size that orders a batch
+    logo = models.ForeignKey(
+        "media.Image", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    cover = models.ForeignKey(
+        "media.Image", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    images_from = models.CharField(max_length=120, blank=True)  # the host the pictures came from
+    hidden = models.BooleanField(default=False)  # an owner or staff withdrew everything imported
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["country", "identifier"], name="one_enrichment")
+        ]
+
+    def __str__(self):
+        return f"{self.country} {self.identifier} · {self.state}"

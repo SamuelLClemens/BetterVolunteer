@@ -9,6 +9,7 @@ from django.views.decorators.http import require_safe
 from apps.core import markets
 
 from . import door
+from .enrich import show
 from .models import COUNTRIES
 from .registry import listing
 
@@ -66,7 +67,10 @@ def listed(request, country, number):
     claimed, org = listing.state(country, identifier)
     if org is not None:
         return redirect(org)
+    rich = show.view(show.row_for(country, identifier, open_fetch=True, name=match.name))
     context = {
+        "rich": rich,
+        "noindex": not show.indexable(rich),
         "match": match,
         "adapter": adapter,
         "masked": adapter.mask(identifier),
@@ -75,4 +79,5 @@ def listed(request, country, number):
         "claim_url": claim_url(country, identifier),
         "hours_url": reverse("hours:self_report", args=[country, identifier]),
     }
-    return unlisted(render(request, "orgs/listed.html", context))
+    response = render(request, "orgs/listed.html", context)
+    return response if show.indexable(rich) else unlisted(response)
