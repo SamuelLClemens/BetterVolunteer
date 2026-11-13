@@ -17,10 +17,9 @@ from django.db.models.functions import ExtractHour, ExtractIsoWeekDay, TruncDate
 from django.db.models.lookups import GreaterThan, GreaterThanOrEqual, In, LessThan, LessThanOrEqual
 from django.utils import timezone
 
+from apps.core import country
 from apps.events.models import Event, EventCause, RoleSkill
 from apps.nearme import places
-
-from . import config
 
 KM_PER_DEGREE = 111.195
 HOURS = {"morning": (0, 12), "afternoon": (12, 17), "evening": (17, 24)}
@@ -89,6 +88,26 @@ def flat_distance(place):
     )
 
 
+def rest_time(scope, market):
+    """Opportunities that fall in Shabbat or on a day of rest (slice CS4), judged on the venue's clock from the start and from the end: the weekly rest day, each day of rest, and the evening before either from the hour in the country's file (data/countries/il/holidays.json)."""
+    rest = country.rest(market)
+    if rest is None:
+        return Q(pk__in=[])
+    eve = (rest.weekly - 2) % 7 + 1  # the weekday before the weekly rest
+
+    def make(tz):
+        found = Q()
+        for name in ("starts_at", "ends_at"):
+            weekday = ExtractIsoWeekDay(name, tzinfo=tz)
+            day = TruncDate(name, tzinfo=tz)
+            evening = Q(GreaterThanOrEqual(ExtractHour(name, tzinfo=tz), rest.from_hour))
+            found |= Q(In(weekday, [rest.weekly])) | Q(In(day, list(rest.days)))
+            found |= (Q(In(weekday, [eve])) | Q(In(day, list(rest.eves)))) & evening
+        return found
+
+    return scope.local(make)
+
+
 def value_q(find, scope, name, value):
     """The Q for one value of one filter."""
     if name == "cause":
@@ -131,7 +150,9 @@ def value_q(find, scope, name, value):
             )
         )
     if name == "dow":
-        weekend = list(config.settings().weekend.get(find.market, (6, 7)))
+        if value == "rest":  # an ongoing role has no day, so it is never in Shabbat
+            return ~rest_time(scope, find.market)
+        weekend = list(country.weekend(find.market))
         days = weekend if value == "weekend" else [d for d in range(1, 8) if d not in weekend]
         return scope.local(lambda tz: Q(In(ExtractIsoWeekDay("starts_at", tzinfo=tz), days)))
     if name in ("from", "to"):

@@ -1,4 +1,4 @@
-"""Markets (slice L5a): the two country versions of the site, Israel and the United States (docs/LAUNCH.md D1). The market is the visitor's explicit choice kept in a functional cookie, else a guess from the browser's language and region, else the default; it decides which languages the menu offers and the default country of search, registration, Log hours, Explore and Perks. The values are data/markets.json (DRAFT)."""
+"""Markets (slice L5a): the two country versions of the site, Israel and the United States (docs/LAUNCH.md D1). The market is the visitor's explicit choice kept in a functional cookie, else a guess from the browser's language and region, else the default; it decides which languages the menu offers and the default country of search, registration, Log hours, Explore and Perks. The values are data/markets.json and data/countries/<cc>/market.json (DRAFT)."""
 
 from functools import cache
 
@@ -16,7 +16,9 @@ AUTO = "auto"  # the switch's "use my browser's settings": the cookie is removed
 
 @cache
 def config():
-    return data.load("markets")
+    """The shared file (the default market, the cookie's lifetime, the markets in menu order) with each market's own entry from data/countries/<cc>/market.json (slice CS4). Both are read whichever country this deploy serves, so the two-market site and an instance see the same markets."""
+    shared = data.load("markets", "")
+    return {**shared, "markets": {code: data.load("market", code) for code in shared["markets"]}}
 
 
 MARKETS = tuple(config()["markets"])  # menu order: the default first

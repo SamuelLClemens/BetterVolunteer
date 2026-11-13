@@ -1,11 +1,7 @@
 {
   "_status": "DRAFT: founder to confirm",
-  "_about": "Near-me search (slice N1, apps/nearme): find registered nonprofits by cause and distance, inside the visitor's country only. enabled is the switch: false makes /near-me/ a 404 (a pull request flips it; the owner waived legal items 5 and 21 on 2026-11-11). max_results: nonprofits listed for a typed city or ZIP, nearest first. max_candidates: the most nonprofits looked at in one search, and the most a page holds when the browser's own position sorts the list. radius: the distances offered, in miles for the United States and kilometres for Israel. A visitor's position is read only in the open page, only after a tap, and is never sent, stored or logged.",
+  "_about": "Near-me search (slice N1, apps/nearme): find registered nonprofits by cause and distance, inside the visitor's country only. enabled is the switch: false makes /near-me/ a 404 (a pull request flips it; the owner waived legal items 5 and 21 on 2026-11-11). max_results: nonprofits listed for a typed city or ZIP, nearest first. max_candidates: the most nonprofits looked at in one search, and the most a page holds when the browser's own position sorts the list. The distances offered and their unit (miles or kilometres) are in data/countries/<cc>/country.json since slice CS4. A visitor's position is read only in the open page, only after a tap, and is never sent, stored or logged.",
   "enabled": true,
   "max_results": 30,
-  "max_candidates": 300,
-  "radius": {
-    "US": {"unit": "mi", "values": [5, 10, 25, 50], "default": 25},
-    "IL": {"unit": "km", "values": [5, 10, 25, 50], "default": 25}
-  }
+  "max_candidates": 300
 }

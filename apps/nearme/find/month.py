@@ -95,16 +95,16 @@ def context(request, find, scope):
         "mine": monthgrid.query(month, chosen, True, extra=extra),
         "clear": find.without(*find.values()),
     }
-    shown = monthgrid.weeks(month)
+    shown = monthgrid.weeks(month, market=find.market)
     found, on_chosen = _days(request.user, find, scope, shown[0][0], shown[-1][-1], mine, chosen)
-    rows = monthgrid.grid(month, found, today, chosen, mine, extra=extra)
+    rows = monthgrid.grid(month, found, today, chosen, mine, extra=extra, market=find.market)
     return {
         "view": "month",
         "first": date(*month, 1),
         "only_mine": mine,
         "selected": chosen,
         "nav": links,
-        "headings": monthgrid.headings(),
+        "headings": monthgrid.headings(market=find.market),
         "weeks": rows,
         "month_count": sum(cell.count for row in rows for cell in row if cell.in_month),
         "selected_days": on_chosen,

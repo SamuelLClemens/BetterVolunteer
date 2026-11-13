@@ -11,6 +11,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST, require_safe
 from django.views.defaults import page_not_found
 
+from . import countries as countries_page
 from . import markets, seo
 from . import sitemap as sitemap_pages
 from . import styleguide as guide
@@ -74,6 +75,13 @@ def not_found(request, exception, template_name="404.html"):
     """The branded 404 page (`handler404`). The request is marked so that the shell leaves out what depends on the missing address (language links, the way back after Log in): every refusal then looks the same and nothing of the address is echoed."""
     request._bv_not_found = True
     return page_not_found(request, exception, template_name)
+
+
+@require_safe
+def countries(request):
+    """The Countries page (slice CS4): the countries Better Volunteer runs in, each with its own site, and a way to ask for another."""
+    context = {"entries": countries_page.entries(request), "ask_url": countries_page.ask_url()}
+    return render(request, "core/countries.html", context)
 
 
 @require_safe

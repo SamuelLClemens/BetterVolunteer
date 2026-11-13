@@ -6,6 +6,8 @@ from dataclasses import dataclass, field
 from functools import cache
 from pathlib import Path
 
+from apps.core import country
+
 logger = logging.getLogger(__name__)
 SOURCE = Path(__file__).resolve().parent.parent.parent / "data" / "nearme.json"
 
@@ -16,11 +18,8 @@ class Settings:
     max_results: int = 30
     max_candidates: int = 300
     units: dict = field(
-        default_factory=lambda: {
-            "US": ("mi", (5, 10, 25, 50), 25),
-            "IL": ("km", (5, 10, 25, 50), 25),
-        }
-    )
+        default_factory=country.units
+    )  # {country: (unit, radii, default)}: data/countries/<cc>/country.json
 
 
 @cache
@@ -31,10 +30,6 @@ def settings():
             enabled=bool(data["enabled"]),
             max_results=max(1, min(int(data["max_results"]), 100)),
             max_candidates=max(1, min(int(data["max_candidates"]), 1000)),
-            units={
-                code: (row["unit"], tuple(int(v) for v in row["values"]), int(row["default"]))
-                for code, row in data["radius"].items()
-            },
         )
     except (OSError, ValueError, TypeError, KeyError, IndexError):
         logger.warning("data/nearme.json cannot be read: near-me stays off", exc_info=True)
