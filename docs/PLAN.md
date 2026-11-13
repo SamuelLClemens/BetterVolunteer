@@ -576,7 +576,49 @@ Notes on M1 and R1 (2026-11-10): R1a to R1c are the rows proposed in `docs/RESEA
 82. Who may post (J1): any approved nonprofit's owner, admin or coordinator may post, and approval is the platform's existing review. (a) Is that enough to list openings, or do paid openings need a stronger check of the nonprofit (for example a matched register entry)? Yes or no. (b) Do we need a rule that an opening must be a real, paid role and not a volunteer or unpaid-internship disguise (wage laws)? Yes or no.
 83. Pay and information shown (J1): an opening has no salary field; the nonprofit may write pay in the free text. (a) Some US states and Israel require pay information in listings: must we add a pay field or a statement? Yes or no. (b) Which states or rules apply to a listing we host but do not publish for the employer?
 84. Reports, hiding and retention (J1): a report keeps the reporter, the reason and the date (in "Download my data"); hiding is by staff in the admin with no notice to the nonprofit yet; an expired or closed opening stays in the database. (a) How long may reports and closed openings be kept? (b) Must the nonprofit be told that its opening was hidden, and given a way to answer? Yes or no.
-105. Background-check requirement (OP1, `apps/events`, switch `checks_enabled` in `data/skills.json`, OFF): a role may say "Background check (United States)" as the nonprofit's own requirement; we never ask for, hold or check the document or its result. (a) May we show that requirement on a public role without being a consumer reporting agency or part of the check (Fair Credit Reporting Act)? Yes or no. (b) Is a line saying that the nonprofit alone runs and decides the check enough? Yes or no.
+
+## Owner's request of 2026-11-13 (master plan; the plan is `docs/MASTER-PLAN.md`)
+Decisions (owner, 2026-11-13, the four forks of the master-plan interview): (1) the United States stays at
+bettervolunteer.org and Israel moves to il.bettervolunteer.org, each site with a Countries page; (2) one codebase with
+a separate deploy, database, image bucket, secrets, backups and daily jobs per country (this replaces "ONE site with a
+strict country switch" of 2026-11-10); (3) one account per country, a portable Passport later; (4) one launch metro per
+country first, proposed from data by SU1. X1 (owner-approved, applied 2026-11-13): `bv-deployer` holds
+`roles/secretmanager.viewer` on `bv-nps-api-key` only, so the deploy sees the secret and gives the key to
+`bv-refresh-feeds`. Slice rows: `docs/MASTER-PLAN.md` section 14. Legal numbering from here: lane 1 from 95, lane 2 from
+105.
+
+### Legal review, continued (2026-11-13, master plan; Omer Hanegbi or Omri Siri decide)
+85. Country split (CS3): Israeli members' rows move to a separate Israeli database (the same EU region as today) and
+their images to a separate bucket; US rows stay. (a) Must members be told before the move, and does each country need
+its own privacy notice and terms? Yes or no. (b) May the copies left in the US database be kept 30 days, and backups 90
+days after the purge? Yes or no. (c) Does Amendment 13 to Israel's Privacy Protection Law require anything new of us at
+this size (for example a privacy protection officer)? Yes or no.
+86. Minors (SO1, SO2, GM1): (a) May members aged 13 to 17 join crews, day chat (never with adults), kudos and recaps?
+Yes or no. (b) Is a parent's consent needed for any of these in either country? Yes or no. (c) Is anyone under 13
+excluded entirely (US COPPA)? Yes or no. (d) May members host their own community actions at all? Yes or no.
+87. Invitations to nonprofits (SU1): one claim invitation to a public contact address, with a line about local demand.
+(a) Is that allowed under Israel's Communications Law (section 30A) and the US CAN-SPAM Act? Yes or no. (b) May one
+reminder follow after 30 days? Yes or no. (c) Which sender details and opt-out wording are required?
+88. The character (TR2, TR3; extends item 20): the owner built the mascot from an image found online and changed its
+head. (a) May it be animated and used as the site's guide and in the About explainer? Yes or no. (b) Should it first be
+redrawn as original artwork with a written assignment of rights? Yes or no.
+89. Thank-you drops (not built): may businesses fund a random small perk for members with verified hours, or is that a
+lottery or sweepstakes in either country? Yes or no.
+90. Company volunteering (BZ2): (a) May an employer see an employee's volunteer hours on its team with the employee's
+consent? Yes or no. (b) Must that consent be revocable at any time, hiding the history from the employer afterwards?
+Yes or no.
+91. Get help (NP3): (a) Is "listed by the nonprofit or from its public sources, not checked by Better Volunteer"
+enough? Yes or no. (b) May we show crisis lines (988 in the US, ERAN 1201 in Israel) without further conditions? Yes or
+no.
+92. Role requirements (OP1): we show a nonprofit's requirement (a US background check, an Israeli police certificate
+for work with minors) and never store the result. Is that enough on our side? Yes or no.
+93. Sponsorship labels (BZ3, GM2): "Sponsored by <business>" on a goal, quest or day, and no sponsored item shown to
+members under 18. Is that enough under the FTC endorsement guides and Israeli consumer-protection rules? Yes or no.
+94. Recap photos (SO2): faces only with each pictured person's consent; no photos of beneficiaries unless the nonprofit
+confirms written consent; none of minors. Is that enough? Yes or no.
+
+### Legal review, OP1 (2026-11-13, build session; Omer Hanegbi or Omri Siri decide)
+105. Background-check requirement (OP1, detail of item 92; `apps/events`, switch `checks_enabled` in `data/skills.json`, OFF): a role may say "Background check (United States)" as the nonprofit's own requirement; we never ask for, hold or check the document or its result. (a) May we show that requirement on a public role without being a consumer reporting agency or part of the check (Fair Credit Reporting Act)? Yes or no. (b) Is a line saying that the nonprofit alone runs and decides the check enough? Yes or no.
 106. Police-certificate requirement (OP1, same switch, OFF): a role may say "Police certificate (Israel)" as the nonprofit's requirement; we hold nothing. (a) May we show it without breaching the Israeli rules on certificates of good conduct and on screening people who work with minors or the vulnerable? Yes or no. (b) Must the role state the legal basis for asking? Yes or no.
 107. Minimum age and minors (OP1): a role may state a minimum age (information only; accounts are 18 and over today, so no minor can sign up). (a) May a role state a minimum age below 18 on a public page? Yes or no. (b) Is the printed note "Accounts are for adults today" enough until a minors design is signed off? Yes or no.
 108. Private site (OP1, live, no switch; `Event.private_site`): the exact address, pin and map link of a private site show only to the nonprofit's team and to confirmed volunteers, never in the page, lists, calendar, search, calendar file or structured data; the city and venue name stay public. (a) Is it enough that the nonprofit chooses what the venue name says (we warn it not to put the address there)? Yes or no. (b) Must a volunteer accept a short safety note before the address appears? Yes or no.
