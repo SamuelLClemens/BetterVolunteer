@@ -3,5 +3,5 @@
   "_about": "The visit counter (slice: analytics, apps/core/analytics.py). enabled: false switches it off with no code change. endpoint: the GoatCounter site's address for the visit signal (the site code, bettervolunteer, is a public name, not a secret); it must be https. hosts: the only addresses the counter runs on, so development and the tests never send a visit; add a host only for a deliberate test. The counter appears on the fixed public pages named in apps/core/analytics.py and only for visitors who are not signed in; it never appears on sign-in, member-card, invitation, waiting-list confirm and remove, hours, settings, organisation or any signed-in page. Legal review is open (docs/PLAN.md, item 43). Every value is the founder's to confirm.",
   "enabled": true,
   "endpoint": "https://bettervolunteer.goatcounter.com/count",
-  "hosts": ["bettervolunteer.org"]
+  "hosts": ["bettervolunteer.org", "il.bettervolunteer.org"]
 }

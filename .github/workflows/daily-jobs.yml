@@ -1,26 +1,52 @@
-# Once a day: refresh the organisations' calendar feeds (refresh_external_feeds, R1b; a no-op while its switch is off), tell members when volunteer days open near them (notify_openings, L9) and remind the people signed up for tomorrow's days (remind_days, L8b). Also runnable by hand (docs/OPS.md, Daily jobs).
+# Once a day, for each country: refresh the organisations' calendar feeds (refresh_external_feeds, R1b; a no-op while its switch is off), tell members when volunteer days open near them (notify_openings, L9) and remind the people signed up for tomorrow's days (remind_days, L8b). Also runnable by hand (docs/OPS.md, Daily jobs).
 name: daily-jobs
 on:
   schedule:
     - cron: "5 6 * * *"
   workflow_dispatch:
-# No default token permissions; the job asks for exactly what it needs.
+# No default token permissions; each job asks for exactly what it needs.
 permissions: {}
 concurrency:
   group: daily-jobs
   cancel-in-progress: false
 jobs:
-  daily:
+  # Which countries this run covers (scripts/country_matrix.py): the United States alone unless the repository variable IL_ENABLED is 1.
+  plan:
     # Needs the deploy to have run once after this file merged, because that deploy creates the three jobs.
     if: vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Work out the countries
+        id: matrix
+        env:
+          IL_ENABLED: ${{ vars.IL_ENABLED }}
+        run: python3 scripts/country_matrix.py --github-output | tee -a "$GITHUB_STEP_SUMMARY"
+  # One leg per country, independent: fail-fast is off, so a failed Israeli leg never stops the United States leg (it shows the run red).
+  daily:
+    name: daily (${{ matrix.country }})
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: read
       id-token: write
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
       REGION: europe-west1
-      SERVICE: bv-web
+      SERVICE: ${{ matrix.service }}
+      NOTIFY_JOB: ${{ matrix.notify_job }}
+      REMIND_JOB: ${{ matrix.remind_job }}
+      FEEDS_JOB: ${{ matrix.feeds_job }}
     steps:
       # Keyless: GitHub's OIDC token is exchanged for short-lived Google credentials. No key is stored anywhere.
       - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
@@ -33,24 +59,24 @@ jobs:
         run: |
           LIVE_IMAGE="$(gcloud run services describe "$SERVICE" --region "$REGION" --format='value(spec.template.spec.containers[0].image)')"
           [ -n "$LIVE_IMAGE" ] || { echo "::error::The service has no image, so the jobs cannot be pointed at it."; exit 1; }
-          gcloud run jobs update bv-notify-openings --region "$REGION" --image "$LIVE_IMAGE"
-          gcloud run jobs update bv-remind-days --region "$REGION" --image "$LIVE_IMAGE"
-          gcloud run jobs update bv-refresh-feeds --region "$REGION" --image "$LIVE_IMAGE"
+          gcloud run jobs update "$NOTIFY_JOB" --region "$REGION" --image "$LIVE_IMAGE"
+          gcloud run jobs update "$REMIND_JOB" --region "$REGION" --image "$LIVE_IMAGE"
+          gcloud run jobs update "$FEEDS_JOB" --region "$REGION" --image "$LIVE_IMAGE"
       # Each command tells a person once (a notice key), so a second run the same day, or a retry after a failure, emails no one twice.
       # The reminder runs first: it is the time-sensitive one. If it fails the next step still runs and the job ends red.
       - name: Remind the people signed up for tomorrow's days
         id: remind
         continue-on-error: true
-        run: gcloud run jobs execute bv-remind-days --region "$REGION" --wait
+        run: gcloud run jobs execute "$REMIND_JOB" --region "$REGION" --wait
       - name: Tell members where volunteer days have opened
         id: notify
         continue-on-error: true
-        run: gcloud run jobs execute bv-notify-openings --region "$REGION" --wait
+        run: gcloud run jobs execute "$NOTIFY_JOB" --region "$REGION" --wait
       # Reads each due calendar feed once (20 hours apart at least, so a second run the same day asks no host again). Prints that it is off, and exits 0, while `enabled` is false in data/external_feeds.json.
       - name: Refresh the organisations' calendar feeds
         id: feeds
         continue-on-error: true
-        run: gcloud run jobs execute bv-refresh-feeds --region "$REGION" --wait
+        run: gcloud run jobs execute "$FEEDS_JOB" --region "$REGION" --wait
       - name: Fail the run if any job failed
         if: steps.remind.outcome == 'failure' || steps.notify.outcome == 'failure' || steps.feeds.outcome == 'failure'
         run: |

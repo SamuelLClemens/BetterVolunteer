@@ -1,27 +1,54 @@
-# Nightly copy of the database to the private backup bucket, proven to restore into a scratch database (docs/OPS.md, Backups). Also runnable by hand.
+# Nightly copy of each country's database to its private backup bucket, proven to restore into a scratch database (docs/OPS.md, Backups). Also runnable by hand.
 name: backup
 on:
   schedule:
     - cron: "17 2 * * *"
   workflow_dispatch:
-# No default token permissions; the job asks for exactly what it needs.
+# No default token permissions; each job asks for exactly what it needs.
 permissions: {}
 concurrency:
   group: backup
   cancel-in-progress: false
 jobs:
+  # Which countries this run covers (scripts/country_matrix.py --require backup_bucket): the United States while BACKUP_BUCKET is set, Israel while IL_ENABLED is 1.
+  plan:
+    if: vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      count: ${{ steps.matrix.outputs.count }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Work out the countries
+        id: matrix
+        env:
+          PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          BACKUP_BUCKET: ${{ vars.BACKUP_BUCKET }}
+          IL_ENABLED: ${{ vars.IL_ENABLED }}
+        run: python3 scripts/country_matrix.py --require backup_bucket --github-output | tee -a "$GITHUB_STEP_SUMMARY"
+  # One leg per country, independent: fail-fast is off, so a failed Israeli leg never stops the United States leg (it shows the run red).
   backup:
-    # Needs the deploy to have run once with BACKUP_BUCKET set, because that deploy creates the bv-backup job.
-    if: vars.DEPLOY_ENABLED == 'true' && vars.BACKUP_BUCKET != ''
+    name: backup (${{ matrix.country }})
+    # Needs the deploy to have run once with the backup bucket set, because that deploy creates the backup job.
+    if: needs.plan.outputs.count != '0'
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: read
       id-token: write
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
       REGION: europe-west1
-      SERVICE: bv-web
-      BACKUP_JOB: bv-backup
+      SERVICE: ${{ matrix.service }}
+      BACKUP_JOB: ${{ matrix.backup_job }}
     steps:
       # Keyless: GitHub's OIDC token is exchanged for short-lived Google credentials. No key is stored anywhere.
       - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0

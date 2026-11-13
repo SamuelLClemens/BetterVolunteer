@@ -30,6 +30,10 @@ SECURE_HSTS_SECONDS = 31536000
 SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
+# Cookies are host-only (slice CS2): never a Domain attribute, so a session or CSRF cookie made on one country's host is not sent to the other's.
+SESSION_COOKIE_DOMAIN = None
+CSRF_COOKIE_DOMAIN = None
+# One origin per host the deploy serves: each instance is given only its own hosts (deploy.yml), so the other country's host is not trusted here.
 CSRF_TRUSTED_ORIGINS = [f"https://{host}" for host in ALLOWED_HOSTS]
 # Passkeys belong to the main address; the temporary run.app address and www cannot use or create them.
 WEBAUTHN_RP_ID = os.environ.get("BV_WEBAUTHN_RP_ID", "bettervolunteer.org")
