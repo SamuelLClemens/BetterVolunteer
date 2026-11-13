@@ -28,5 +28,5 @@ Moved out of `docs/HANDOFF.md` on 2026-11-05 so that no session reads it at star
 - Not built: a provider's confirmation endpoint (webhook), refunds, receipts, tax, a sponsor's own dashboard, image creatives, per-sponsor reports, a rotation of more than one sponsor per slot, a scheduled reset of counts (none is needed: counts are per day).
 - Admin: `Sponsor` (staff create and change; the form checks https, known causes, dates and at least one placement for an active sponsor); `SponsorDay`, `AdFreeMembership` and `Payment` are read-only. The sponsor's count is never shown to the sponsor.
 - Switch on for a local check: set `ads_enabled` and `adfree_enabled` to true in `data/revenue.json`, then restart the server. Turn both back to false before any pull request.
-- Legal items for Omer Hanegbi or Omri Siri: 66 to 72 in `docs/PLAN.md`. Nothing is decided here.
+- Legal items for Omer Hanegbi or Omri Siri: 67 to 73 in `docs/PLAN.md`. Nothing is decided here.
 - Tests: `tests/test_revenue.py` (draw, counts, ad-free, admin rules, fee, adapter, donation row), `tests/test_revenue_page.py` (slots on the three pages, nothing while off, markup without script or tracking, ad-free page). Strings are English only; `i18n.py extract sponsors` after a change to the wording.

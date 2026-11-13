@@ -5,7 +5,7 @@ import json
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
-from . import documents
+from . import documents, profile
 from .models import COUNTRIES, DOCUMENT_KINDS, ROLES, Organization
 from .registry import ADAPTERS, InvalidIdentifier
 from .registry import services as registry
@@ -28,6 +28,30 @@ class OrganizationForm(forms.ModelForm):
             "website": _("Optional. Starts with https://"),
         }
         widgets = {"description": forms.Textarea(attrs={"rows": 6})}
+
+
+class ProfileForm(OrganizationForm):
+    """Editing the public page: the registration details, plus (NP1, while its switch is on) the team's own public contact."""
+
+    class Meta(OrganizationForm.Meta):
+        fields = [*OrganizationForm.Meta.fields, "contact_email", "contact_phone"]
+        labels = {
+            **OrganizationForm.Meta.labels,
+            "contact_email": _("Public contact email"),
+            "contact_phone": _("Public phone number"),
+        }
+        help_texts = {
+            **OrganizationForm.Meta.help_texts,
+            "contact_email": _(
+                "Optional. Shown to everyone on your public page, so use an address meant for the public."
+            ),
+            "contact_phone": _("Optional. Shown to everyone on your public page."),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if not profile.enabled():
+            del self.fields["contact_email"], self.fields["contact_phone"]
 
 
 class RegisterForm(OrganizationForm):

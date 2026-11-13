@@ -5,7 +5,7 @@ from typing import Protocol
 
 from django.core.exceptions import ImproperlyConfigured
 
-_registry = {}  # name -> provider; empty in production until a provider is chosen (legal items 67 and 69)
+_registry = {}  # name -> provider; empty in production until a provider is chosen (legal items 68 and 70)
 
 
 @dataclass(frozen=True)

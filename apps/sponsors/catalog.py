@@ -173,6 +173,6 @@ def get(key):
 
 
 def ad_free_fee():
-    """The ad-free fee from data/plans.json as a Price, or None while its price is null (legal items 8, 12 and 66 to 69)."""
+    """The ad-free fee from data/plans.json as a Price, or None while its price is null (legal items 8, 12 and 67 to 70)."""
     data = json.loads(SOURCE.read_text(encoding="utf-8"))
     return _price(data.get("ad_free", {}).get("price"), "ad_free")
