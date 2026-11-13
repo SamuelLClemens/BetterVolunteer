@@ -67,12 +67,18 @@ def test_a_dry_run_sends_and_writes_nothing_even_while_off():
 
 
 def test_the_command_needs_a_confirmed_metro_or_one_named_by_hand(capsys, monkeypatch):
-    on(monkeypatch)
+    on(monkeypatch, launch_metros={"US": (), "IL": ()})
     call_command("invite_supply")
     assert "no launch metro confirmed" in capsys.readouterr().out
     pantries(1)
     call_command("invite_supply", metro=["nyc"])
     assert len(mail.outbox) == 1 and "sent 1" in capsys.readouterr().out
+    on(
+        monkeypatch, launch_metros={"US": ("nyc", "bos"), "IL": ("tlv", "jer")}
+    )  # as the file confirms them
+    NonprofitInvite.objects.all().delete()
+    call_command("invite_supply", dry_run=True)
+    assert "would_send 1" in capsys.readouterr().out
 
 
 # --- the email -------------------------------------------------------------------------------
