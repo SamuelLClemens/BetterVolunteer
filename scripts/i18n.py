@@ -90,7 +90,7 @@ def strings_in(feature):
                 found.setdefault(
                     block_msgid(singular), (rel, block_msgid(plural[0]) if plural else None)
                 )
-            for match in PYTHON_CALL.finditer(text):  # _("Kind") in a tag's arguments: {% include ... with label=_("Kind") %}
+            for match in PYTHON_CALL.finditer(text):  # _("...") in a tag's arguments
                 found.setdefault(match.group(2), (rel, None))
         elif path.suffix == ".py" and not {"tests", "migrations"} & set(path.parts):
             text = path.read_text(encoding="utf-8")

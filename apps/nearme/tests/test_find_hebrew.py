@@ -14,7 +14,8 @@ ALLOWED = {"GeoNames"}  # the attribution names its source
 def words_of(html):
     body = html.split("<body", 1)[1].split(">", 1)[1]  # after the body tag's own attributes
     body = re.sub(r"<(script|svg|style)\b.*?</\1>", " ", body, flags=re.S)
-    body = re.sub(r"<a [^>]*hreflang=.*?</a>", " ", body, flags=re.S)  # the menu names each language in itself
+    # the menu names each language in itself, so its links are not counted
+    body = re.sub(r"<a [^>]*hreflang=.*?</a>", " ", body, flags=re.S)
     return LATIN.findall(re.sub(r"<[^>]+>", " ", body))
 
 

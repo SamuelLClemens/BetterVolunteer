@@ -36,7 +36,8 @@ def good_for():
 def languages():
     """(code, name) for every language the site is written in, each named in the language of the page (Django's own catalogue holds the names): the languages a nonprofit may say are spoken."""
     return [
-        (code, get_language_info(code)["name_translated"]) for code, _name in django_settings.LANGUAGES
+        (code, get_language_info(code)["name_translated"])
+        for code, _name in django_settings.LANGUAGES
     ]
 
 
