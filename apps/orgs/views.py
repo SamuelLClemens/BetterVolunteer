@@ -15,10 +15,10 @@ from apps.external import services as external
 from apps.jobs import services as jobs
 
 from . import dashboard as overview
-from . import documents, door, services
+from . import documents, door, profile, services
 from .access import manage
 from .enrich import show
-from .forms import OrganizationForm, RegisterForm
+from .forms import ProfileForm, RegisterForm
 from .imported import claim_key
 from .models import COUNTRIES, KINDS, Organization
 from .registry import listing
@@ -97,6 +97,7 @@ def page(request, org):
         "days": days.public_for_org(org) if org.is_approved else [],
         "jobs": jobs.public_for_org(org),  # [] while J1 is off
         "registry_badge": registry.badge(org),
+        "extras": profile.public(org),
     }
     key = claim_key(org) if org.is_approved else None
     if key:
@@ -130,7 +131,7 @@ def dashboard(request, org, mine):
 def edit(request, org, mine):
     """Edit the public page; other roles see the details but cannot change them."""
     can_edit = services.may_edit(mine.role)
-    form = OrganizationForm(request.POST or None, instance=org) if can_edit else None
+    form = ProfileForm(request.POST or None, instance=org) if can_edit else None
     if request.method == "POST":
         if not can_edit:
             raise PermissionDenied
@@ -143,5 +144,6 @@ def edit(request, org, mine):
         "form": form,
         "can_edit": can_edit,
         "has_imported": claim_key(org) is not None,
+        "banner_on": profile.enabled() and org.kind == "nonprofit",
     }
     return render(request, "orgs/edit.html", context)

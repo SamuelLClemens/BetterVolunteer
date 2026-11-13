@@ -35,6 +35,13 @@ class Organization(models.Model):
     country = models.CharField(max_length=5, choices=COUNTRIES, default="IL")
     city = models.CharField(max_length=80, blank=True)
     website = models.URLField(blank=True, validators=[URLValidator(schemes=["http", "https"])])
+    contact_email = models.EmailField(
+        blank=True
+    )  # NP1: the team's own public contact, shown only while data/org_profile.json is on
+    contact_phone = models.CharField(max_length=30, blank=True)
+    banner = models.ForeignKey(
+        "media.Image", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )  # NP1: the team's own wide picture (kind org_cover), shown only while data/org_profile.json is on
     status = models.CharField(max_length=10, choices=STATUSES, default="pending")
     status_note = models.CharField(
         max_length=300, blank=True

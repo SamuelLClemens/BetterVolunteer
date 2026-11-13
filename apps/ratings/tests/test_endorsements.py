@@ -110,3 +110,15 @@ def test_the_endorser_can_take_it_back_and_the_list_of_volunteers_shows_who_is_n
     assert endorse.withdraw(mine, volunteer) is True
     assert endorse.withdraw(mine, volunteer) is False
     assert endorse.given_by(mine) == {}
+
+
+def test_the_volunteer_is_told_in_the_app_and_not_by_email(org, volunteer, served, coordinator):
+    from apps.notify.models import Notice  # noqa: PLC0415
+
+    give(org, coordinator, volunteer, ("reliable",))
+    notice = Notice.objects.get(user=volunteer, kind="endorsement_offered")
+    assert notice.email == "none" and notice.facts == {"org": org.name}
+    give(org, coordinator, volunteer, ("reliable",))  # nothing changed: no second notice
+    assert Notice.objects.filter(kind="endorsement_offered").count() == 1
+    give(org, coordinator, volunteer, ("reliable",), "New words")  # a change asks again
+    assert Notice.objects.filter(kind="endorsement_offered").count() == 2

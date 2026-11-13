@@ -109,6 +109,14 @@ class DayForm(forms.ModelForm):
             "city": _("City"),
             "country": _("Country"),
         }
+        help_texts = {
+            "starts_at": _(
+                "On the venue's clock. Volunteers filter the calendar by time of day, read from this."
+            ),
+            "ends_at": _(
+                "On the venue's clock. Volunteers filter the calendar by length, read from the start and this end."
+            ),
+        }
         widgets = {
             "title": forms.TextInput(
                 attrs={"dir": "auto"}
