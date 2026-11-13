@@ -1,0 +1,16 @@
+{# The team's view of a day's roles: spots taken, people who asked or wait (approve or decline), add, change, and copy the day. #}
+{% load i18n skillpick %}
+<section class="panel" aria-labelledby="roles-title">
+  <h2 id="roles-title">{% translate "Roles" %}</h2>
+  {% if role_rows %}<ul class="roster">{% for role in role_rows %}
+    <li><strong>{{ role.name }}</strong>: {% if role.spots is None %}{% blocktranslate trimmed count count=role.taken_count %}{{ count }} confirmed{% plural %}{{ count }} confirmed{% endblocktranslate %}{% else %}{% blocktranslate trimmed with taken=role.taken_count total=role.spots %}{{ taken }} of {{ total }} spots taken{% endblocktranslate %}{% endif %}
+      {% if role.required or role.nice %}<br>{% for key in role.required %}{{ key|skill_label }}{% if not forloop.last or role.nice %}, {% endif %}{% endfor %}{% for key in role.nice %}{{ key|skill_label }} ({% translate "nice to have" %}){% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}
+      {% if can_run %}<br><a href="{% url 'events:role_edit' org=org.slug pk=event.pk rid=role.pk %}">{% translate "Change this role" %}</a>{% endif %}
+      {% for entry in role.entries.all %}<br>{{ entry.user.display_name|default:_("Volunteer") }}: {% if entry.kind == "pending" %}{% translate "asked to join" %}{% if can_run %}
+        <form class="inline-form" method="post" action="{% url 'events:decide' org=org.slug pk=event.pk eid=entry.pk answer='approve' %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Confirm" %}</button></form>
+        <form class="inline-form" method="post" action="{% url 'events:decide' org=org.slug pk=event.pk eid=entry.pk answer='decline' %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Decline" %}</button></form>{% endif %}{% else %}{% translate "on the waiting list" %}{% endif %}{% endfor %}
+    </li>{% endfor %}</ul>
+  {% else %}<p>{% translate "This day has no roles. Volunteers join the day as a whole." %}</p>{% endif %}
+  {% if can_run %}<p><a class="btn btn-outline" href="{% url 'events:role_new' org=org.slug pk=event.pk %}">{% translate "Add a role" %}</a></p>
+  <form method="post" action="{% url 'events:duplicate' org=org.slug pk=event.pk %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Copy this day, with its roles, a week later" %}</button></form>{% endif %}
+</section>

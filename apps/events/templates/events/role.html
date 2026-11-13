@@ -1,0 +1,17 @@
+{# Add a role to a day, or change one: spots, skills, and what a volunteer should know first. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% if role %}{{ role.name }}{% else %}{% translate "Add a role" %}{% endif %} · {{ event.title }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% if role %}{{ role.name }}{% else %}{% translate "Add a role" %}{% endif %}</h1>
+<p class="auth-intro">{{ event.title }}</p>
+<form class="form" method="post" action="{% if role %}{% url 'events:role_edit' org=org.slug pk=event.pk rid=role.pk %}{% else %}{% url 'events:role_new' org=org.slug pk=event.pk %}{% endif %}">
+  {% csrf_token %}
+  {% include "events/_roleform.html" %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Save the role" %}</button></div>
+</form>
+{% if role and not role.signups.exists %}<form method="post" action="{% url 'events:role_delete' org=org.slug pk=event.pk rid=role.pk %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Remove this role" %}</button></form>{% endif %}
+<p class="aside"><a href="{% url 'events:edit' org=org.slug pk=event.pk %}">{% translate "Back to the day" %}</a></p>
+{% endblock %}

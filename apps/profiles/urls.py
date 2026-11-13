@@ -8,6 +8,7 @@ app_name = "profiles"
 urlpatterns = [
     path("profile/", views.me, name="me"),
     path("profile/visibility/", views.visibility, name="visibility"),
+    path("profile/skills/", views.skills, name="skills"),
     path("profile/photo/", views.picture, {"kind": "photo"}, name="photo"),
     path("profile/banner/", views.picture, {"kind": "banner"}, name="banner"),
     path("profile/photo/remove/", views.remove_picture, {"kind": "photo"}, name="photo_remove"),

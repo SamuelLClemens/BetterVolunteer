@@ -14,7 +14,7 @@ from django.views.decorators.http import require_http_methods, require_POST, req
 
 from apps.media import encode
 
-from . import pictures, services
+from . import pictures, services, skilllist
 from .models import PUBLIC
 
 
@@ -75,6 +75,15 @@ def detail(request, handle):
     response = _render(request, profile, owner_view=False)
     response["X-Robots-Tag"] = "noindex, nofollow"  # shared by link, never listed by search engines
     return response
+
+
+@require_POST
+@login_required
+def skills(request):
+    """The owner declares their skills and chooses whether to be told about roles that ask for them."""
+    skilllist.save(request.user, request.POST.getlist("skills"), request.POST.get("alerts") == "1")
+    messages.success(request, _("Your skills were saved."))
+    return redirect("profiles:me")
 
 
 @require_POST

@@ -68,7 +68,9 @@ def _words(event):
         event.description,
         event.org.name,
         event.venue_name,
-        event.address,
+        ""
+        if event.private_site
+        else event.address,  # a private address cannot be found by typing it (OP1)
         event.city,
         *labels,
     )

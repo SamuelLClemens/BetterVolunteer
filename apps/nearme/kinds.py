@@ -66,6 +66,8 @@ def _day_rows(country, cause):
         country=country,
         org__status="approved",
         org__country=country,
+        private_site=False,  # a private site's pin never reaches a map (OP1)
+        remote=False,
     ).select_related("org")
     if cause:
         found = found.filter(

@@ -1,0 +1,17 @@
+{# Paste an announcement and get the posting form filled in from it (no AI, nothing is saved yet). #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Paste to draft" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Paste to draft" %}</h1>
+<p class="auth-intro">{% translate "Paste the text you already wrote for a newsletter, a message or a poster. We look for the date, the time, the address, how many people, the age, what to bring and the skills, and open the form filled in. You check everything before it is posted." %}</p>
+{% if empty %}<div class="form-error" role="alert">{% translate "Paste some text first." %}</div>{% endif %}
+<form class="form" method="post" action="{% url 'events:paste' org=org.slug %}">
+  {% csrf_token %}
+  <div class="field"><label for="paste-text">{% translate "Your announcement" %}</label><textarea id="paste-text" name="text" rows="10" maxlength="4000" dir="auto" required></textarea></div>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Fill in the form" %}</button></div>
+</form>
+<p class="aside"><a href="{% url 'events:new' org=org.slug %}">{% translate "Start from an empty form instead" %}</a></p>
+{% endblock %}

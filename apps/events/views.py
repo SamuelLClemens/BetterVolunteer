@@ -19,7 +19,8 @@ from apps.external import services as external
 from apps.orgs import services as orgs
 from apps.orgs.services import RuleError
 
-from . import calfilter, causes, ics, monthgrid, schema, search, services
+from . import calfilter, causes, ics, monthgrid, roles, schema, search, services
+from .models import Role
 
 
 def _day_or_404(request, pk):
@@ -60,7 +61,8 @@ def detail(request, pk):
     joined = services.signed_up(request.user, event)
     url = request.build_absolute_uri(event.get_absolute_url())
     org_url = request.build_absolute_uri(event.org.get_absolute_url())
-    posting = schema.job_posting(event, url, org_url) if event.org.is_approved else None
+    site = roles.site_visible(request.user, event)
+    posting = schema.job_posting(event, url, org_url, site) if event.org.is_approved else None
     here = event.get_absolute_url()
     context = {
         "event": event,
@@ -73,8 +75,16 @@ def detail(request, pk):
         "login_url": f"{reverse('accounts:login')}?{urlencode({'next': f'{here}?join=1'})}",
         "causes": [(slug, causes.label(slug)) for slug in event.cause_slugs if causes.valid(slug)],
         "posting": schema.as_script(posting) if posting else None,
+        "site": site,
+        "rows": roles.rows_for(request.user, event),
     }
     return render(request, "events/detail.html", context)
+
+
+def _role(request):
+    """The role the person chose, as an object with the key `pk` (a bad or missing choice is refused by the rule)."""
+    chosen = request.POST.get("role", "")
+    return Role(pk=int(chosen) if chosen.isdigit() else 0)
 
 
 @require_POST
@@ -86,13 +96,15 @@ def join(request, pk):
             f"{reverse('accounts:login')}?{urlencode({'next': event.get_absolute_url()})}"
         )
     try:
-        services.join(request.user, event)
+        if event.roles.exists():
+            result = roles.join_role(request.user, event, _role(request))
+        else:
+            services.join(request.user, event)
+            result = "joined"
     except RuleError as error:
         messages.error(request, str(error))
     else:
-        messages.success(
-            request, _("You are signed up. Add the day to your calendar so you do not miss it.")
-        )
+        messages.success(request, roles.JOIN_MESSAGES[result]())
     return redirect(event)
 
 
@@ -117,7 +129,8 @@ def ics_file(request, pk):
     """The day as a calendar file; open to everyone who can see the day (the same words as its page)."""
     event = _day_or_404(request, pk)
     url = request.build_absolute_uri(event.get_absolute_url())
-    body = ics.build(event, url, request.get_host().split(":")[0])
+    site = roles.site_visible(request.user, event)
+    body = ics.build(event, url, request.get_host().split(":")[0], site)
     response = HttpResponse(body, content_type="text/calendar; charset=utf-8")
     response["Content-Disposition"] = f'attachment; filename="volunteer-day-{event.pk}.ics"'
     return response

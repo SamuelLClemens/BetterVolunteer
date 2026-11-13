@@ -33,6 +33,16 @@ NEEDS = [
 ]  # what a day asks of volunteers; empty means the team did not say (calendar filter "Need")
 DEFAULT_TIMEZONE = {"IL": "Asia/Jerusalem", "US": "America/New_York"}
 MIN_RADIUS, MAX_RADIUS, DEFAULT_RADIUS = 25, 1000, 150  # metres around the venue pin
+MODES = [
+    ("instant", _("Instant: people are confirmed at once")),
+    ("approval", _("By approval: your team confirms each person")),
+]
+CHECKS = [
+    ("", _("None")),
+    ("background", _("Background check (United States)")),
+    ("police", _("Police certificate (Israel)")),
+]  # shown as the nonprofit's own requirement; we never ask for, hold or check the document (OP1)
+ENTRY_KINDS = [("pending", _("Waiting for approval")), ("waiting", _("On the waiting list"))]
 
 
 class Event(models.Model):
@@ -54,6 +64,18 @@ class Event(models.Model):
     longitude = models.DecimalField(max_digits=9, decimal_places=6)
     radius_m = models.PositiveIntegerField(default=DEFAULT_RADIUS)  # the geofence around the pin
     capacity = models.PositiveIntegerField(null=True, blank=True)  # None: no limit
+    ongoing = models.BooleanField(
+        default=False
+    )  # OP1: no fixed day; starts_at is the posting time, ends_at the date it stops being offered
+    remote = models.BooleanField(
+        default=False
+    )  # OP1: done online; the pin is 0, 0 and is never shown or used
+    private_site = models.BooleanField(
+        default=False
+    )  # OP1: the exact address shows only to confirmed volunteers and the team
+    schedule = models.CharField(
+        max_length=120, blank=True
+    )  # OP1: when an ongoing role needs people, in words
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+"
     )
@@ -116,6 +138,11 @@ class Event(models.Model):
         return f"https://www.openstreetmap.org/?mlat={lat}&mlon={lng}#map=17/{lat}/{lng}"
 
     @property
+    def pinnable(self):
+        """True when the card may carry the venue pin: not online, and not a private site."""
+        return not (self.remote or self.private_site)
+
+    @property
     def cause_slugs(self):
         return [item.cause for item in self.causes.all()]
 
@@ -141,6 +168,9 @@ class SignUp(models.Model):
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="signups"
     )
+    role = models.ForeignKey(
+        "events.Role", null=True, blank=True, on_delete=models.SET_NULL, related_name="signups"
+    )  # OP1: the role this person signed up for; empty for a day without roles
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -168,3 +198,85 @@ class DayMessage(models.Model):
 
     def __str__(self):
         return f"{self.event} · {self.created_at:%Y-%m-%d}"
+
+
+class Role(models.Model):
+    """One role on an opportunity (OP1): spots, the skills it asks for and what a volunteer should know before signing up."""
+
+    event = models.ForeignKey(Event, on_delete=models.CASCADE, related_name="roles")
+    name = models.CharField(max_length=80)
+    description = models.CharField(max_length=300, blank=True)
+    spots = models.PositiveIntegerField(null=True, blank=True)  # None: no limit
+    min_age = models.PositiveSmallIntegerField(null=True, blank=True)
+    mode = models.CharField(max_length=10, choices=MODES, default="instant")
+    training = models.CharField(max_length=200, blank=True)
+    screening = models.CharField(max_length=12, choices=CHECKS, blank=True, default="")
+    physical = models.CharField(max_length=200, blank=True)
+    accessibility = models.CharField(max_length=200, blank=True)
+    languages = models.CharField(max_length=120, blank=True)
+    bring = models.CharField(max_length=200, blank=True)
+    group_max = models.PositiveSmallIntegerField(
+        null=True, blank=True
+    )  # the most people one group may send
+    position = models.PositiveSmallIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["position", "id"]
+
+    def __str__(self):
+        return f"{self.event} · {self.name}"
+
+    @property
+    def taken_count(self):
+        taken = getattr(self, "taken", None)
+        return self.signups.count() if taken is None else taken
+
+    @property
+    def spots_left(self):
+        return None if self.spots is None else max(0, self.spots - self.taken_count)
+
+    @property
+    def is_full(self):
+        return self.spots is not None and self.taken_count >= self.spots
+
+    @property
+    def required(self):
+        return [item.skill for item in self.skills.all() if item.required]
+
+    @property
+    def nice(self):
+        return [item.skill for item in self.skills.all() if not item.required]
+
+
+class RoleSkill(models.Model):
+    """One skill (a key from data/skills.json) a role asks for: required, or nice to have."""
+
+    role = models.ForeignKey(Role, on_delete=models.CASCADE, related_name="skills")
+    skill = models.CharField(max_length=40)
+    required = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["-required", "id"]
+        constraints = [models.UniqueConstraint(fields=["role", "skill"], name="one_row_per_skill")]
+
+    def __str__(self):
+        return f"{self.role} · {self.skill}"
+
+
+class RoleEntry(models.Model):
+    """A person who asked for a role that needs approval, or who waits for a place in a full one (OP1). Not a sign-up: nothing counts (places, hours, check-in) until the person is confirmed and a SignUp exists."""
+
+    role = models.ForeignKey(Role, on_delete=models.CASCADE, related_name="entries")
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="role_entries"
+    )
+    kind = models.CharField(max_length=10, choices=ENTRY_KINDS)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["created_at", "id"]
+        constraints = [models.UniqueConstraint(fields=["role", "user"], name="one_entry_each")]
+
+    def __str__(self):
+        return f"{self.user} · {self.role} · {self.kind}"

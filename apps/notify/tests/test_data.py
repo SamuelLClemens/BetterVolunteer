@@ -24,6 +24,8 @@ def test_the_export_holds_every_notice_and_the_choices(volunteer):
         "day_reminder",
         "days_open",
         "notes_sent",
+        "role_skill",
+        "role_update",
     ]
     assert [(row["kind"], row["read"], row["facts"]["org"]) for row in part["notices"]] == [
         ("notes_sent", None, "Example Food Bank")
