@@ -36,18 +36,33 @@ def offered(market):
 
 
 def live_in(market):
-    """The market's languages that are live: the ones its menu shows."""
+    """The market's languages that are live."""
     return tuple(code for code in offered(market) if languages.is_live(code))
 
 
+def draft_default(market):
+    """True where the market's default language (the first it offers) stands in while it is a draft: only a deploy that serves this market alone (BV_COUNTRY) and whose entry in data/markets.json says `default_may_be_draft`. The Israeli site reads Hebrew first (owner, 2026-11-13). The two-market site never does, so a draft is never chosen there."""
+    return (
+        bool(instance())
+        and market == instance()
+        and bool(config()["markets"][market].get("default_may_be_draft"))
+    )
+
+
+def shown_in(market):
+    """The languages the market's menu lists, default first: the live ones it offers, and its default one even as a draft where that stands in."""
+    standing = offered(market)[:1] if draft_default(market) else ()
+    return tuple(code for code in offered(market) if languages.is_live(code) or code in standing)
+
+
 def default_language(market):
-    """The language a visitor of this market gets when nothing else says: the first live one it offers, English at worst."""
-    return next(iter(live_in(market)), languages.SOURCE_LANGUAGE)
+    """The language a visitor of this market gets when nothing else says: the first one its menu lists (the first live one it offers, or the default that stands in as a draft), English at worst."""
+    return next(iter(shown_in(market)), languages.SOURCE_LANGUAGE)
 
 
 def menu_languages(market, current):
-    """Menu order: the market's live languages, then the page's own language if that is live in another market only. A draft language never appears."""
-    shown = live_in(market)
+    """Menu order: the market's languages from `shown_in`, then the page's own language if that is live in another market only. A draft language appears only as the default that stands in."""
+    shown = shown_in(market)
     return shown + ((current,) if languages.is_live(current) and current not in shown else ())
 
 
@@ -106,6 +121,14 @@ def of(request):
         # An instance (CS1) is its country: the cookie and the browser's language decide nothing.
         request._bv_market = instance() or chosen(request) or guessed(request) or DEFAULT_MARKET
     return request._bv_market
+
+
+def bare_language(request):
+    """The language of an address that names none. Where the market's default stands in as a draft it is that default whatever the browser says (the Israeli site reads Hebrew, and the visitor picks English in the menu: owner, 2026-11-13); elsewhere the first live language of the browser's list, then the market's default."""
+    market = of(request)
+    if draft_default(market):
+        return default_language(market)
+    return languages.from_browser(request) or default_language(market)
 
 
 def cookie_settings():

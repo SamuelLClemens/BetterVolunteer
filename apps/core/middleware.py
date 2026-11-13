@@ -41,13 +41,11 @@ class RunAppRedirect:
 
 
 class LiveLocaleMiddleware(LocaleMiddleware):
-    """Django's language middleware, except that a language is never guessed for a visitor unless it is live (docs/LAUNCH.md D3). The address decides when it names a language (a draft language is reached that way); otherwise the first live language of the browser's list, then the market's default. Everything else, including the redirect from an address with no language, is Django's."""
+    """Django's language middleware, except that a language is never guessed for a visitor unless it is live (docs/LAUNCH.md D3). The address decides when it names a language (a draft language is reached that way); otherwise `markets.bare_language`: the first live language of the browser's list, then the market's default, except on a deploy whose market lets its default stand in as a draft (the Israeli site reads Hebrew first). Everything else, including the redirect from an address with no language, is Django's."""
 
     def process_request(self, request):
         code = translation.get_language_from_path(request.path_info)
-        translation.activate(
-            code or languages.from_browser(request) or markets.default_language(markets.of(request))
-        )
+        translation.activate(code or markets.bare_language(request))
         request.LANGUAGE_CODE = translation.get_language()
 
 

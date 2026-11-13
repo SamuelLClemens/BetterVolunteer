@@ -1,10 +1,10 @@
 {
   "_status": "DRAFT: founder to confirm",
-  "_about": "The two country versions of the site (slice L5a, apps/core/markets.py; docs/LAUNCH.md D1). A market names the languages it offers, the default one first; the menu shows only those that are live in data/languages.json, so a draft language is never offered. The visitor's market is the one they chose with the country switch (kept in the functional cookie bv_market for cookie_days, written only by that choice), otherwise the browser's language and region (he, or a region of IL, means Israel), otherwise default. It sets the default country of nonprofit search, registration, Log hours, Explore and Perks. Legal item 40 in docs/PLAN.md asks Omer Hanegbi or Omri Siri to confirm the cookie.",
+  "_about": "The two country versions of the site (slice L5a, apps/core/markets.py; docs/LAUNCH.md D1). A market names the languages it offers, the default one first; the menu shows only those that are live in data/languages.json, so a draft language is never offered. The visitor's market is the one they chose with the country switch (kept in the functional cookie bv_market for cookie_days, written only by that choice), otherwise the browser's language and region (he, or a region of IL, means Israel), otherwise default. It sets the default country of nonprofit search, registration, Log hours, Explore and Perks. Legal item 40 in docs/PLAN.md asks Omer Hanegbi or Omri Siri to confirm the cookie. default_may_be_draft (owner, 2026-11-13): on a deploy that serves this one market (BV_COUNTRY) the market's first language answers every address with no language and is in the menu even while it is a draft, whatever the browser's language says; the draft rules for search (noindex, no hreflang, no sitemap) stay, and the two-market site ignores the key. Remove it once that language is live.",
   "default": "US",
   "cookie_days": 180,
   "markets": {
     "US": { "languages": ["en", "es", "zh-hans"] },
-    "IL": { "languages": ["he", "en", "ru", "ar"] }
+    "IL": { "languages": ["he", "en", "ru", "ar"], "default_may_be_draft": true }
   }
 }
