@@ -53,6 +53,15 @@ def disallowed():
     )
 
 
+def allowed():
+    """Lines that keep the old Israeli register and browse pages crawlable on the United States host while they redirect (CS3), so a crawler can read the 301 and learn the new address; the sitemap no longer lists them. Longer than the rules that block them, so they win."""
+    from apps.countrysplit import redirects  # noqa: PLC0415
+
+    return tuple(f"/*/nonprofits/{c}/browse/" for c in redirects.hidden()) + tuple(
+        f"/*/nonprofits/{c}/*/" for c in redirects.hidden()
+    )
+
+
 def origin(request):
     """The address every canonical link, link preview and the sitemap name: the main address where one is set (in production the passkey host, bettervolunteer.org), else the address the request came to."""
     host = settings.SITE_HOST or settings.WEBAUTHN_RP_ID  # CS2: an instance names its own host

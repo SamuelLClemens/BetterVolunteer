@@ -1,0 +1,1 @@
+"""The Israeli data split (slice CS3, docs/MASTER-PLAN.md 6.5): tooling to copy one country's rows to its own database, verify them, copy their pictures, redirect old addresses and, much later, purge the hidden rows."""

@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     "apps.messaging",  # M2: messages between members, silent block (OFF: data/messaging.json)
     "apps.jobs",  # J1: job openings at nonprofits, applications link out (OFF: data/jobs.json)
     "apps.nearme",  # N1: find nonprofits by cause and distance (OFF: data/nearme.json)
+    "apps.countrysplit",  # CS3: the Israeli data split tooling and its redirect switch (OFF: data/countrysplit.json)
 ]
 
 MIDDLEWARE = [

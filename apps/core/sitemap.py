@@ -6,6 +6,7 @@ from django.utils import timezone
 from django.utils.html import escape
 from django.utils.translation import override
 
+from apps.countrysplit import redirects as split
 from apps.events.models import Event
 from apps.jobs import config as jobs_config
 from apps.jobs import services as jobs_services
@@ -42,6 +43,11 @@ PAGES = (
     ("rewards:perks", "pledges"),
     ("rewards:donate", "money"),
 )
+
+
+def _skipped():
+    """The countries this host does not list: every other country in instance mode (CS1), and the Israeli one on the United States host once its addresses redirect (CS3)."""
+    return markets.others() or split.hidden()
 
 
 def _listed(condition, gates):
@@ -88,7 +94,7 @@ def _register_pages():
     )
     rows = (
         Enrichment.objects.filter(hidden=False)
-        .exclude(country__in=markets.others())
+        .exclude(country__in=_skipped())
         .exclude(state="empty")
         .exclude(mission="")
         .select_related("logo", "cover")
@@ -108,7 +114,7 @@ def pages():
             yield name, None
     for slug in (
         Organization.objects.filter(status="approved")
-        .exclude(country__in=markets.others())  # CS1: an instance lists its own country only
+        .exclude(country__in=_skipped())  # CS1: an instance lists its own country only
         .order_by("pk")
         .values_list("slug", flat=True)
     ):
@@ -116,13 +122,13 @@ def pages():
     yield from _register_pages()
     days = Event.objects.filter(
         org__status="approved", status="published", ends_at__gt=timezone.now()
-    ).exclude(country__in=markets.others())
+    ).exclude(country__in=_skipped())
     for pk in days.order_by("pk").values_list("pk", flat=True):
         yield "events:detail", {"pk": pk}
     if jobs_config.enabled():  # J1: open openings of approved nonprofits
         for pk in (
             jobs_services.visible()
-            .exclude(country__in=markets.others())
+            .exclude(country__in=_skipped())
             .order_by("pk")
             .values_list("pk", flat=True)
         ):
