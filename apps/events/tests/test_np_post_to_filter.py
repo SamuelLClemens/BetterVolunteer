@@ -19,25 +19,23 @@ def test_a_posted_day_is_found_by_every_calendar_filter(client, org, coordinator
     )
     event = Event.objects.get()
     assert event.need == "physical" and event.cause_slugs == ["food"]
-    page = reverse("events:calendar")
-    month = {"month": day[:7], "view": "list"}
+    page = reverse("nearme:find")
+    month = {"tab": "opportunities"}
     for filters in (
         {"cause": "food"},
         {"need": "physical"},
         {"length": "half"},  # 10:00 to 13:00 is three hours
         {"part": "morning"},  # starts before 12:00 on the venue's clock
     ):
-        html = client.get(page, {**month, **filters}).content.decode()
-        assert "Pantry shift" in html, filters
+        cards = client.get(page, {**month, **filters}).context["page"].cards
+        assert [card.event.title for card in cards] == ["Pantry shift"], filters
     for filters in (
         {"cause": "animals"},
         {"need": "people"},
         {"length": "long"},
         {"part": "evening"},
     ):
-        assert "Pantry shift" not in client.get(page, {**month, **filters}).content.decode(), (
-            filters
-        )
+        assert client.get(page, {**month, **filters}).context["page"].cards == [], filters
 
 
 def test_the_form_says_where_length_and_time_of_day_come_from(client, org, coordinator):

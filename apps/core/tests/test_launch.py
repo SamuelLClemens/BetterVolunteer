@@ -125,7 +125,7 @@ def test_donate_is_hidden_from_visitors_until_money_works(client, monkeypatch):
 
 def test_a_member_keeps_the_member_menus_and_donate_benefits(client, volunteer):
     client.force_login(volunteer)
-    context = client.get("/en/calendar/").context
+    context = client.get("/en/find/").context
     assert labels(context["nav_bar"]) == ["Home", "Explore", "Calendar", "Rewards", "Profile"]
     assert "Donate" not in labels(context["nav_top"])
     assert "Donate benefits" in labels(context["account_menu"])

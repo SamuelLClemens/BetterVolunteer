@@ -37,7 +37,7 @@ def test_an_owner_adds_a_feed_and_its_days_show_labelled(client, on, serve, owne
     assert "Pantry shift" in page and "Listed from" in page and "has not checked this day" in page
     assert 'rel="noopener nofollow noreferrer"' in page
     assert reverse("events:calendar") in client.get(reverse("events:list")).content.decode()
-    calendar = client.get(reverse("events:calendar") + "?view=list").content.decode()
+    calendar = client.get(reverse("nearme:find")).content.decode()
     assert "Pantry shift" in calendar and "Listed from" in calendar
 
 
@@ -47,9 +47,7 @@ def test_the_days_follow_the_organisations_market_only(client, on, serve, owner,
     assert services.upcoming("IL") == [] and services.count("IL") == 0
     client.cookies["bv_market"] = "IL"
     assert "Pantry shift" not in client.get(reverse("events:list")).content.decode()
-    assert (
-        "Pantry shift" not in client.get(reverse("events:calendar") + "?view=list").content.decode()
-    )
+    assert "Pantry shift" not in client.get(reverse("nearme:find")).content.decode()
 
 
 def test_an_organisation_in_another_country_is_never_listed(on, serve, owner, org):

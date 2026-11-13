@@ -1,0 +1,15 @@
+{# "Tell me when one appears": save these filters as a search with a daily or weekly digest; a visitor is asked to log in first. #}
+{% load i18n %}
+{% if saved_on %}
+<section class="panel find-save" aria-labelledby="save-title">
+  <h2 id="save-title">{% translate "Tell me when one appears" %}</h2>
+  <p class="help">{% translate "We email you the new opportunities that match these filters, only when there is something new, and every email has a link that stops it." %}</p>
+  {% if user.is_authenticated %}
+  <form class="form" method="post" action="{% url 'nearme:find_save' %}">{% csrf_token %}
+    {% for name, one in find.pairs %}<input type="hidden" name="{{ name }}" value="{{ one }}">{% endfor %}
+    <div class="field"><label for="save-cadence">{% translate "How often" %}</label><select id="save-cadence" name="cadence"><option value="weekly">{% translate "Weekly" %}</option><option value="daily">{% translate "Daily" %}</option></select></div>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Save this search" %}</button> <a href="{% url 'nearme:find_mine' %}">{% translate "Your saved searches" %}</a></div>
+  </form>
+  {% else %}<p><a class="btn btn-primary" href="{% url 'accounts:login' %}?next={% url 'nearme:find' %}">{% translate "Log in to save this search" %}</a></p>{% endif %}
+</section>
+{% endif %}

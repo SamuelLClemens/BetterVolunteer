@@ -1,0 +1,6 @@
+{# One filter with several values as checkboxes, each with its count, folded away until it is used (the lists are long on a phone): name, legend, items [(value, label, count)] and chosen. Without JavaScript the folded list still opens and the values still travel in the form. #}
+{% load i18n %}
+<details class="find-group find-fold"{% if chosen %} open{% endif %}>
+  <summary>{{ legend }}{% if chosen %} <span class="badge">{{ chosen|length }}</span>{% endif %}</summary>
+  <ul class="find-checks">{% for value, label, count in items %}<li><label><input type="checkbox" name="{{ name }}" value="{{ value }}"{% if value in chosen %} checked{% endif %}> {{ label }} <span class="find-n">({{ count }})</span></label></li>{% endfor %}</ul>
+</details>

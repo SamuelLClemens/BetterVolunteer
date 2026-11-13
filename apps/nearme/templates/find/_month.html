@@ -1,0 +1,25 @@
+{# The Month view: the calendar's own bar, grid and day panel, with the Find filters above it. #}
+{% load i18n %}
+<div class="find-bar">
+  <h2 id="results-title" class="visually-hidden">{% translate "Calendar" %}</h2>
+</div>
+{% include "events/_calendar_bar.html" %}
+{% include "events/_calendar_grid.html" %}
+<section class="section day-panel" id="day-panel" aria-labelledby="day-title">
+  {% if selected_days %}
+  <h2 id="day-title">{{ selected|date:"l" }}, {{ selected|date:"DATE_FORMAT" }}</h2>
+  <ul class="days">{% for event in selected_days %}{% include "events/_day.html" %}{% endfor %}</ul>
+  {% elif selected or not month_count %}
+  <div class="empty" role="status">
+    <h2 id="day-title">{% if selected %}{% if only_mine %}{% translate "You have no volunteer days on this date" %}{% else %}{% translate "No volunteer days on this date" %}{% endif %}{% elif only_mine %}{% translate "You have no volunteer days this month" %}{% else %}{% translate "No volunteer days are listed this month" %}{% endif %}</h2>
+    {% if find.narrowing %}<p><a href="{{ nav.clear }}">{% translate "Clear all filters" %}</a></p>{% endif %}
+    <p>{% translate "Look at another date, or find an opportunity you can join." %}</p>
+    <p><a href="{{ nav.list_view }}">{% translate "See the list of opportunities" %}</a></p>
+    {% if organisation %}<p><a href="{% url 'events:new' org=organisation.slug %}">{% translate "Post a volunteer day" %}</a></p>
+    {% else %}<p>{% translate "Run a nonprofit?" %} <a href="{% url 'pages:nonprofits' %}">{% translate "See how to post a volunteer day" %}</a></p>{% endif %}
+  </div>
+  {% else %}
+  <h2 id="day-title">{% translate "Choose a date" %}</h2>
+  <p class="hint">{% blocktranslate trimmed count count=month_count %}{{ count }} volunteer day this month. Choose a date to see it.{% plural %}{{ count }} volunteer days this month. Choose a date to see them.{% endblocktranslate %}</p>
+  {% endif %}
+</section>

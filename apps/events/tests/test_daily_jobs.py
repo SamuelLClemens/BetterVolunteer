@@ -20,5 +20,5 @@ def test_remind_days_runs_on_an_empty_database_twice():
 
 
 def test_notify_openings_runs_on_an_empty_database_twice():
-    assert run("notify_openings") == "0 notices"
-    assert run("notify_openings") == "0 notices"
+    assert run("notify_openings") == "0 notices\n0 find digests"
+    assert run("notify_openings") == "0 notices\n0 find digests"

@@ -120,7 +120,7 @@ def test_perks_nearest_first_and_an_ended_pledge_is_gone(cities, django_user_mod
 def test_the_typed_place_works_with_no_location_and_no_javascript(client, days, on):
     client.cookies["bv_market"] = "US"
     page = client.get(
-        reverse("nearme:search"), {"what": "days", "place": "Austin", "radius": "50"}
+        reverse("nearme:find"), {"tab": "opportunities", "near": "Austin", "within": "50"}
     ).content.decode()
     assert page.index("Austin pantry") < page.index("Marcos shelter")
     assert "Dallas books" not in page and "Tel Aviv kitchen" not in page
@@ -132,8 +132,8 @@ def test_no_visitor_position_is_read_stored_or_cached(client, days, on):
     tables = (Event, models.OrgPlace, models.OrgCause)
     before = [model.objects.count() for model in tables]
     response = client.get(
-        reverse("nearme:search"),
-        {"what": "days", "lat": "30.123456", "lng": "-97.654321", "place": "Austin"},
+        reverse("nearme:find"),
+        {"tab": "opportunities", "lat": "30.123456", "lng": "-97.654321", "near": "Austin"},
     )
     assert [model.objects.count() for model in tables] == before
     assert "no-store" in response["Cache-Control"] and "private" in response["Cache-Control"]
@@ -146,7 +146,8 @@ def test_no_visitor_position_is_read_stored_or_cached(client, days, on):
 def test_an_empty_list_still_shows_the_nearest_nonprofits_and_the_waiting_list(client, cities, on):
     client.cookies["bv_market"] = "US"
     page = client.get(
-        reverse("nearme:search"), {"what": "days", "place": "Austin", "radius": "5"}
+        reverse("nearme:find"),
+        {"tab": "nonprofits", "cause": "health", "near": "Austin", "within": "5"},
     ).content.decode()
     assert "data-near-empty" in page
     assert (
@@ -161,7 +162,8 @@ def test_an_empty_list_still_shows_the_nearest_nonprofits_and_the_waiting_list(c
 def test_the_nearest_nonprofits_never_cross_the_border(client, cities, on):
     client.cookies["bv_market"] = "IL"
     page = client.get(
-        reverse("nearme:search"), {"what": "perks", "place": "Haifa"}
+        reverse("nearme:find"),
+        {"tab": "nonprofits", "cause": "health", "near": "Haifa", "within": "5"},
     ).content.decode()
     assert "Haifa Animals" in page and "Austin Pantry" not in page
 

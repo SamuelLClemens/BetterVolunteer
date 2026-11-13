@@ -6,4 +6,6 @@
 
 {% translate "You get this email because you have a Better Volunteer account. Choose which notices reach your email (they always stay in the app):" %}
 {{ choices_url }}
-{% endautoescape %}
+{% if stop_url %}
+{% translate "Stop these emails with one click:" %} {{ stop_url }}
+{% endif %}{% endautoescape %}

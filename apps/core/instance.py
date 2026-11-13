@@ -15,6 +15,7 @@ EVENT = (
     "checkin:reading",
 )
 JOB = ("jobs:detail", "jobs:report")
+SAVED = ("nearme:find_open", "nearme:find_stop")  # a saved Find search (FD1), named by its token
 MESSAGE = ("messaging:detail", "messaging:report", "messaging:block")
 HANDLE = ("profiles:detail", "safety:report_profile", "messaging:compose")
 PEOPLE = (
@@ -54,6 +55,12 @@ def _country_of(view_name, kwargs):
     if view_name == "checkin:qr":
         pk = _event_of_token(kwargs["token"])
         return first(Event.objects.filter(pk=pk).values_list("country", flat=True)) if pk else ""
+    if view_name in SAVED:
+        from apps.nearme.models import SavedSearch  # noqa: PLC0415
+
+        return first(
+            SavedSearch.objects.filter(token=kwargs["token"]).values_list("country", flat=True)
+        )
     if view_name in JOB:
         return first(JobOpening.objects.filter(pk=kwargs["pk"]).values_list("country", flat=True))
     if view_name in MESSAGE:

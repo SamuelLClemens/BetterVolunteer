@@ -1,0 +1,50 @@
+{# The filters as one GET form: where (a typed ZIP or city, a distance, online and, with JavaScript, the browser's position), then the other filters of the tab. The page's own place (view, month, date) travels in hidden fields. #}
+{% load i18n %}
+<form class="filters find-form" method="get" action="{% url 'nearme:find' %}" role="search" aria-label="{% translate 'Filter what you find' %}">
+  <input type="hidden" name="tab" value="{{ find.tab }}">
+  {% for name, value in kept %}{% if name != "tab" %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endif %}{% endfor %}
+  <fieldset class="find-group">
+    <legend>{% translate "Where" %}</legend>
+    <div class="filters-grid">
+      <div class="field"><label for="f-near">{% if market == "US" %}{% translate "ZIP code or city" %}{% else %}{% translate "City" %}{% endif %}</label><input id="f-near" type="text" name="near" value="{{ find.typed }}" maxlength="80" autocomplete="postal-code"></div>
+      <div class="field"><label for="f-within">{% translate "Distance" %}</label><select id="f-within" name="within">{% for value, label in find.radius_choices %}<option value="{{ value }}"{% if value == find.within|stringformat:"d" %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+    </div>
+    {% if find.tab == "opportunities" %}<p class="find-check"><label><input type="checkbox" name="online" value="1"{% if find.online %} checked{% endif %}> {% translate "Online only" %}{% if facets %} <span class="find-n">({{ facets.online }})</span>{% endif %}</label></p>{% endif %}
+    {% if find.unknown_place %}<p class="help" role="alert">{% if market == "US" %}{% translate "We could not find that place. Try a five-digit ZIP code, or a city such as Austin, TX." %}{% else %}{% translate "We could not find that city. Try its name in English or Hebrew." %}{% endif %}</p>{% endif %}
+    <div class="near-actions">
+      <button class="btn btn-primary" type="submit">{% translate "Show results" %}</button>
+      {% if not find.place %}<button class="btn btn-outline" type="button" data-near-button hidden>{% translate "Use my location" %}</button>{% endif %}
+    </div>
+    <p class="help" data-near-note role="status" data-locating="{% translate 'Finding your location…' %}" data-found="{% translate 'Closest first. Your location stays in this browser; we never receive it.' %}" data-denied="{% translate 'Location is blocked. Allow it in your browser, or type a city or ZIP code.' %}" data-failed="{% translate 'We could not find your location. Type a city or ZIP code instead.' %}" data-away="{% translate '{distance} from you' %}" data-none="{% translate 'Nothing within {distance} of you. Try a wider distance.' %}" data-unit="{{ unit }}" data-radius="{{ radius_km|floatformat:"2u" }}"></p>
+  </fieldset>
+  {% if find.tab == "opportunities" %}
+  <details class="find-more"{% if find.narrowing %} open{% endif %}>
+    <summary>{% translate "More filters" %}</summary>
+    {% include "find/_checks.html" with name="cause" legend=_("Interest") items=facets.cause chosen=find.cause %}
+    <fieldset class="find-group">
+      <legend>{% translate "When" %}</legend>
+      <div class="filters-grid">
+        {% if find.view != "month" %}<div class="field"><label for="f-from">{% translate "From" %}</label><input id="f-from" type="date" name="from" value="{{ find.date_from|date:'Y-m-d' }}"></div>
+        <div class="field"><label for="f-to">{% translate "Until" %}</label><input id="f-to" type="date" name="to" value="{{ find.date_to|date:'Y-m-d' }}"></div>{% endif %}
+        {% include "find/_select.html" with name="dow" label=_("Days") any=_("Any day") items=facets.dow current=find.dow %}
+        {% include "find/_select.html" with name="part" label=_("Time of day") any=_("Any time of day") items=facets.part current=find.part %}
+      </div>
+    </fieldset>
+    <fieldset class="find-group">
+      <legend>{% translate "Commitment" %}</legend>
+      <div class="filters-grid">
+        {% include "find/_select.html" with name="commit" label=_("Kind") any=_("Any kind") items=facets.commit current=find.commit %}
+        {% include "find/_select.html" with name="length" label=_("Length") any=_("Any length") items=facets.length current=find.length %}
+        {% include "find/_select.html" with name="need" label=_("What the day asks") any=_("Any need") items=facets.need current=find.need %}
+      </div>
+    </fieldset>
+    {% if facets.good %}{% include "find/_checks.html" with name="good" legend=_("Good for") items=facets.good chosen=find.good %}{% endif %}
+    {% if with_skills %}{% include "find/_checks.html" with name="skill" legend=_("Skills") items=facets.skill chosen=find.skill %}{% endif %}
+    {% include "find/_checks.html" with name="lang" legend=_("Language spoken") items=facets.lang chosen=find.lang %}
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Show results" %}</button></div>
+  </details>
+  {% elif find.tab == "nonprofits" %}
+  {% include "find/_checks.html" with name="cause" legend=_("Interest") items=cause_facet chosen=find.cause %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Show results" %}</button></div>
+  {% endif %}
+</form>

@@ -40,7 +40,7 @@ def test_a_visitor_is_not_shown_donate_while_money_cannot_be_given(client):
 
 def test_a_member_has_donate_benefits_in_the_account_menu_and_no_header_pill(member_with, client):
     member_with(0)
-    html = client.get("/en/calendar/").content.decode()
+    html = client.get("/en/find/").content.decode()
     assert 'class="is-emphasis"' not in html
     menu = html.split('class="account-list"')[1].split("</ul>")[0]
     assert 'href="/en/donate/"' in menu and "Donate benefits" in menu

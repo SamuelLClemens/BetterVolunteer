@@ -175,12 +175,12 @@ def test_the_waiting_list_leaves_the_sitemap_once_sign_up_is_open(client, settin
 def test_a_page_that_waits_for_its_gate_is_listed_once_the_gate_opens(
     client, org, pledged, monkeypatch
 ):
-    assert "/en/opportunities/" not in paths(client) and "/en/calendar/" not in paths(client)
+    assert "/en/opportunities/" not in paths(client) and "/en/find/" not in paths(client)
     assert "/en/perks/" in paths(client)  # the pledged business has opened it
     assert "/en/donate/" not in paths(client)
     for n in range(5):
         make_day(org, title=f"Day {n}")
-    assert {"/en/opportunities/", "/he/opportunities/", "/en/calendar/"} <= set(paths(client))
+    assert {"/en/opportunities/", "/he/opportunities/", "/en/find/"} <= set(paths(client))
     real = launch.numbers()
     monkeypatch.setattr(launch, "numbers", lambda: replace(real, money_donations_open=True))
     assert "/en/donate/" in paths(client)

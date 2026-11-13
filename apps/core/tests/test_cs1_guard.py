@@ -68,7 +68,7 @@ def p_organization(settings, mine, other):
     gone_and_open(client, mine, other, "orgs:page", lambda s: (s.org.slug,))
     sitemap = body(client.get("/sitemap.xml"))
     assert mine.org.slug in sitemap and other.org.slug not in sitemap
-    never(client, other, "pages:home", "orgs:find", "events:list", "events:calendar")
+    never(client, other, "pages:home", "orgs:find", "events:list", "nearme:find")
 
 
 def p_event(settings, mine, other):
@@ -140,11 +140,26 @@ def p_external(settings, mine, other, monkeypatch=None):
 
 
 def p_nearme(settings, mine, other):
+    """Near me is a redirect to Find; Find's Nonprofits tab lists one country only (FD1)."""
     client = asked(settings, mine.code)
-    page = body(sees(client, "nearme:search"))
+    assert sees(client, "nearme:search").status_code == 301
+    page = body(sees(client, "nearme:find", tab="nonprofits"))
     assert mine.name in page and other.name not in page
-    typed = body(sees(client, "nearme:search", place=other.org.city))
+    typed = body(sees(client, "nearme:find", tab="nonprofits", near=other.org.city))
     assert other.name not in typed
+
+
+def p_find(settings, mine, other):
+    """The Find page's opportunities, every filter's counts and the saved-search links stay inside the country (FD1)."""
+    client = asked(settings, mine.code)
+    for query in ({}, {"cause": "food"}, {"view": "month"}, {"near": other.org.city}):
+        page = body(sees(client, "nearme:find", **query))
+        assert other.name not in page, query
+    assert mine.name in body(sees(client, "nearme:find"))  # so the pass is not an empty page
+    for name in ("nearme:find_open", "nearme:find_stop"):
+        assert sees(client, name, other.search.token).status_code == 404, name
+    assert sees(client, "nearme:find_open", mine.search.token).status_code == 302
+    assert sees(client, "nearme:find_stop", mine.search.token).status_code == 200
 
 
 def p_waitlist(settings, mine, other):
@@ -171,6 +186,7 @@ PROBES = {
     "messaging.NonprofitInvite": p_register,
     "jobs.JobOpening": p_job,
     "nearme.OrgPlace": p_nearme,
+    "nearme.SavedSearch": p_find,
 }
 
 

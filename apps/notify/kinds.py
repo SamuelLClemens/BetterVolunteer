@@ -14,9 +14,12 @@ DAYS_OPEN = "days_open"
 ENDORSEMENT_OFFERED = "endorsement_offered"
 ROLE_UPDATE = "role_update"
 ROLE_SKILL = "role_skill"
+FIND_DIGEST = "find_digest"
 
 # `link` is (URL name, keyword arguments): the page the notice is about, built when the notice is shown.
-Written = namedtuple("Written", "title body link")
+# `stop` (optional, same shape) is a one-click page that ends what sends this kind (a saved search); the email then carries it
+# in the body and as the List-Unsubscribe header.
+Written = namedtuple("Written", "title body link stop", defaults=(None,))
 
 
 @dataclass(frozen=True)

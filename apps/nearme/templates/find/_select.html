@@ -1,0 +1,2 @@
+{# One filter with one value as a select, each option with its count: name, label, any, items [(value, label, count)] and current. #}
+<div class="field"><label for="f-{{ name }}">{{ label }}</label><select id="f-{{ name }}" name="{{ name }}"><option value="">{{ any }}</option>{% for value, text, count in items %}<option value="{{ value }}"{% if value == current %} selected{% endif %}>{{ text }} ({{ count }})</option>{% endfor %}</select></div>

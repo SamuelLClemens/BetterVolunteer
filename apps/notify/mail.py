@@ -59,10 +59,21 @@ def compose(notice, kind, address):
             "body": written.body,
             "url": base_url() + reverse(name, kwargs=kwargs),
             "choices_url": base_url() + reverse("notify:preferences"),
+            "stop_url": base_url() + reverse(written.stop[0], kwargs=written.stop[1])
+            if written.stop
+            else "",
         }
         text = render_to_string("notify/email/notice.txt", context).strip()
     subject = settings.ACCOUNT_EMAIL_SUBJECT_PREFIX + " ".join(str(written.title).split())
-    return EmailMessage(subject, text, settings.DEFAULT_FROM_EMAIL, [address])
+    headers = {}
+    if context[
+        "stop_url"
+    ]:  # one-click unsubscribe (RFC 8058): the page stops it with a POST and needs no sign-in
+        headers = {
+            "List-Unsubscribe": f"<{context['stop_url']}>",
+            "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+        }
+    return EmailMessage(subject, text, settings.DEFAULT_FROM_EMAIL, [address], headers=headers)
 
 
 def finish(notice, state):

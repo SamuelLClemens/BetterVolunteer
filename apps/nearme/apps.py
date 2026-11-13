@@ -9,3 +9,4 @@ class NearmeConfig(AppConfig):
 
     def ready(self):
         from . import signals  # noqa: F401  (connects the city point to saving an organization)
+        from .find import saved  # noqa: F401  (registers the saved searches in "Download my data")

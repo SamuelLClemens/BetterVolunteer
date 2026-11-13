@@ -230,14 +230,6 @@ msgid "%(taken)s of %(total)s places taken"
 msgstr "已占用%(taken)s/%(total)s个名额"
 
 #: apps/events/templates/events/calendar.html
-msgid "Calendar"
-msgstr "日历"
-
-#: apps/events/templates/events/calendar.html
-msgid "Volunteer days by date. Open one to join or add it to your calendar."
-msgstr "按日期查看志愿服务日。打开某一日即可报名，或将其添加到你的日历。"
-
-#: apps/events/templates/events/calendar.html
 msgid "Month"
 msgstr "月"
 
@@ -256,18 +248,6 @@ msgstr "全部日期"
 #: apps/events/templates/events/calendar.html
 msgid "Mine"
 msgstr "我的"
-
-#: apps/events/templates/events/calendar.html
-msgid "You have no volunteer days this month"
-msgstr "您本月没有志愿活动日。"
-
-#: apps/events/templates/events/calendar.html
-msgid "No volunteer days are listed this month"
-msgstr "本月没有列出志愿活动日。"
-
-#: apps/events/templates/events/calendar.html
-msgid "Find volunteer opportunities near you"
-msgstr "查找您附近的志愿服务机会"
 
 #: apps/events/templates/events/detail.html
 msgid "This volunteer day was cancelled."
@@ -645,33 +625,9 @@ msgstr "列表"
 msgid "Show"
 msgstr "显示"
 
-#: apps/events/templates/events/_calendar_empty.html
-msgid "Look at another date, or find a day you can join."
-msgstr "请查看其他日期，或找一个您可以参加的活动日。"
-
-#: apps/events/templates/events/_calendar_empty.html
-msgid "Run a nonprofit?"
-msgstr "您是否经营非营利组织？"
-
-#: apps/events/templates/events/_calendar_empty.html
-msgid "See how to post a volunteer day"
-msgstr "了解如何发布志愿活动日"
-
-#: apps/events/templates/events/_calendar_empty.html
-msgid "You have no volunteer days on %(weekday)s, %(when)s"
-msgstr "您在 %(weekday)s，%(when)s 没有志愿活动日"
-
-#: apps/events/templates/events/_calendar_empty.html
-msgid "No volunteer days on %(weekday)s, %(when)s"
-msgstr "%(weekday)s，%(when)s 没有志愿活动日"
-
 #: apps/events/templates/events/_calendar_grid.html
 msgid "+%(count)s more"
 msgstr "还有 %(count)s 个"
-
-#: apps/events/templates/events/calendar.html
-msgid "Choose a date"
-msgstr "选择日期"
 
 #: apps/events/templates/events/list.html
 msgid "No volunteer days are open yet"
@@ -699,11 +655,6 @@ msgstr[0] "剩余 %(count)s 个名额"
 msgid "%(count)s person signed up"
 msgid_plural "%(count)s people signed up"
 msgstr[0] "已有 %(count)s 人报名"
-
-#: apps/events/templates/events/calendar.html
-msgid "%(count)s volunteer day this month. Choose a date to see it."
-msgid_plural "%(count)s volunteer days this month. Choose a date to see them."
-msgstr[0] "本月有 %(count)s 个志愿活动日。请选择日期查看。"
 
 #: apps/events/templates/events/list.html
 msgid "%(count)s volunteer day matches"
@@ -854,54 +805,6 @@ msgstr ""
 
 #: apps/events/calfilter.py
 msgid "Evening (from 17:00)"
-msgstr ""
-
-#: apps/events/calfilter.py
-msgid "What the day asks"
-msgstr ""
-
-#: apps/events/calfilter.py
-msgid "Length"
-msgstr ""
-
-#: apps/events/calfilter.py
-msgid "Time of day"
-msgstr ""
-
-#: apps/events/calfilter.py
-msgid "%(n)d miles"
-msgstr ""
-
-#: apps/events/calfilter.py
-msgid "%(n)d km"
-msgstr ""
-
-#: apps/events/calfilter.py
-msgid "Any need"
-msgstr ""
-
-#: apps/events/calfilter.py
-msgid "ZIP code or city"
-msgstr ""
-
-#: apps/events/calfilter.py
-msgid "cause"
-msgstr ""
-
-#: apps/events/calfilter.py
-msgid "place"
-msgstr ""
-
-#: apps/events/calfilter.py
-msgid "what the day asks"
-msgstr ""
-
-#: apps/events/calfilter.py
-msgid "length"
-msgstr ""
-
-#: apps/events/calfilter.py
-msgid "time of day"
 msgstr ""
 
 #: apps/events/forms.py
@@ -1170,26 +1073,6 @@ msgstr ""
 
 #: apps/events/roleviews.py
 msgid "Volunteer"
-msgstr ""
-
-#: apps/events/templates/events/_calendar_empty.html
-msgid "No day matches all your filters. Try removing one: %(filters)s."
-msgstr ""
-
-#: apps/events/templates/events/_calendar_filters.html
-msgid "Filter volunteer days"
-msgstr ""
-
-#: apps/events/templates/events/_calendar_filters.html
-msgid "Filter days"
-msgstr ""
-
-#: apps/events/templates/events/_calendar_filters.html
-msgid "Show days"
-msgstr ""
-
-#: apps/events/templates/events/_calendar_filters.html
-msgid "We could not find \"%(place)s\", so days are not narrowed by place."
 msgstr ""
 
 #: apps/events/templates/events/_roles.html
@@ -1728,4 +1611,16 @@ msgstr ""
 
 #: data/skills.json
 msgid "Sports and coaching"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "Good for"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "Tick what suits this opportunity. People can filter the Find page by it."
+msgstr ""
+
+#: apps/events/postform.py
+msgid "People can filter the Find page by language."
 msgstr ""

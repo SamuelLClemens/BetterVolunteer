@@ -48,12 +48,15 @@ def _base(country, cause):
     found = OrgPlace.objects.filter(
         country=country, org__status="approved", org__kind="nonprofit", org__country=country
     )
-    if cause:
+    chosen = (
+        [cause] if cause and isinstance(cause, str) else list(cause or [])
+    )  # FD1: several causes mean any of them
+    if chosen:
         days = EventCause.objects.filter(
-            cause=cause, event__org=OuterRef("org_id"), event__in=_upcoming_days()
+            cause__in=chosen, event__org=OuterRef("org_id"), event__in=_upcoming_days()
         )
         found = found.filter(
-            Exists(OrgCause.objects.filter(org=OuterRef("org_id"), cause=cause)) | Exists(days)
+            Exists(OrgCause.objects.filter(org=OuterRef("org_id"), cause__in=chosen)) | Exists(days)
         )
     return found
 

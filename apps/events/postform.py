@@ -9,6 +9,8 @@ from django.utils.timezone import make_aware
 from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 
+from apps.nearme.find import options
+
 from . import skills
 from .forms import DayForm, parse_pin
 from .models import Event, Role
@@ -29,6 +31,19 @@ class OpportunityForm(DayForm):
         required=False,
         widget=forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
         help_text=_("The last date people can join an ongoing role. Leave empty for 90 days."),
+    )
+
+    good_for = forms.MultipleChoiceField(
+        label=_("Good for"),
+        required=False,
+        widget=forms.CheckboxSelectMultiple,
+        help_text=_("Tick what suits this opportunity. People can filter the Find page by it."),
+    )
+    spoken = forms.MultipleChoiceField(
+        label=_("Languages spoken here"),
+        required=False,
+        widget=forms.CheckboxSelectMultiple,
+        help_text=_("People can filter the Find page by language."),
     )
 
     class Meta(DayForm.Meta):
@@ -59,6 +74,12 @@ class OpportunityForm(DayForm):
             self.fields[
                 name
             ].required = False  # an ongoing or online opportunity needs none of them
+        self.fields["good_for"].choices = options.good_for()
+        self.fields["spoken"].choices = options.languages()
+        if not self.fields["good_for"].choices:
+            del self.fields["good_for"]
+        self.initial["good_for"] = options.unpack(self.instance.good_for)
+        self.initial["spoken"] = options.unpack(self.instance.spoken)
         self.ongoing = bool(self.instance.pk and self.instance.ongoing)
         if self.instance.pk:
             del self.fields["kind"]
@@ -133,6 +154,9 @@ class OpportunityForm(DayForm):
             data["ongoing"] = self.cleaned_data.get("kind") == "ongoing"
         for name in ("open_until", "kind"):
             data.pop(name, None)
+        if "good_for" in self.fields:  # only what the switches allow is kept
+            data["good_for"] = options.pack(self.cleaned_data.get("good_for") or [])
+        data["spoken"] = options.pack(self.cleaned_data.get("spoken") or [])
         return data
 
 

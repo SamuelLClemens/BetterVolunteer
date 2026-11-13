@@ -1,0 +1,19 @@
+{# The member's saved searches: open one, change its rhythm, switch it off or on, or remove it. #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Your saved searches" %} · {{ block.super }}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Your saved searches" %}</h1>
+{% if shown %}<ul class="find-saved">{% for row, url in shown %}<li class="panel">
+  <p><a href="{{ url }}">{% if row.query %}{{ row.query }}{% else %}{% translate "Every new opportunity" %}{% endif %}</a></p>
+  <p class="help">{% if row.active %}{% if row.cadence == "daily" %}{% translate "Emailed daily when something new matches" %}{% else %}{% translate "Emailed weekly when something new matches" %}{% endif %}{% else %}{% translate "Switched off" %}{% endif %}</p>
+  <form class="form" method="post" action="{% url 'nearme:find_mine' %}">{% csrf_token %}<input type="hidden" name="id" value="{{ row.pk }}">
+    <div class="field"><label for="c-{{ row.pk }}">{% translate "How often" %}</label><select id="c-{{ row.pk }}" name="cadence"><option value="weekly"{% if row.cadence == "weekly" %} selected{% endif %}>{% translate "Weekly" %}</option><option value="daily"{% if row.cadence == "daily" %} selected{% endif %}>{% translate "Daily" %}</option></select></div>
+    <div class="form-actions"><button class="btn btn-outline" type="submit" name="action" value="cadence">{% translate "Change" %}</button>
+    {% if row.active %}<button class="btn btn-outline" type="submit" name="action" value="off">{% translate "Switch off" %}</button>{% else %}<button class="btn btn-outline" type="submit" name="action" value="on">{% translate "Switch on" %}</button>{% endif %}
+    <button class="btn btn-danger" type="submit" name="action" value="remove">{% translate "Remove" %}</button></div>
+  </form></li>{% endfor %}</ul>
+{% else %}<p>{% translate "You have no saved searches. Search on the Find page, then choose Tell me when one appears." %}</p>{% endif %}
+<p class="aside"><a href="{% url 'nearme:find' %}">{% translate "Back to Find volunteering" %}</a></p>
+{% endblock %}
