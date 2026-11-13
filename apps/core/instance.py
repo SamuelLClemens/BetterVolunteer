@@ -2,6 +2,8 @@
 
 from django.http import Http404
 
+from apps.countrysplit import redirects as split
+
 from . import markets
 
 EVENT = (
@@ -84,6 +86,11 @@ class InstanceCountryMiddleware:
         return self.get_response(request)
 
     def process_view(self, request, view_func, view_args, view_kwargs):
+        moved = split.redirect_for(
+            request
+        )  # CS3: an old Israeli address goes to the Israeli site while that switch is on
+        if moved is not None:
+            return moved
         blocked = markets.others()
         if not blocked:
             return None
