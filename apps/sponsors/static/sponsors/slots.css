@@ -1,0 +1,31 @@
+/* Sponsored slots (S1): one labelled box per placement, text only; colours from the shared tokens, logical properties for Hebrew and Arabic. */
+.sponsor-slot {
+  margin-block: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text);
+}
+.sponsor-label {
+  margin: 0 0 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.sponsor-headline,
+.sponsor-line,
+.sponsor-by {
+  margin: 0;
+}
+.sponsor-headline a {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.sponsor-line,
+.sponsor-by {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
