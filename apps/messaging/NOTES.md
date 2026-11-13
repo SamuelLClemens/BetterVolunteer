@@ -12,3 +12,6 @@
 - Release goes to the nonprofit's owners and admins as ordinary messages (`Message.org_name` says it was written to the nonprofit). The silent block applies per team member; a team member who is the sender gets no copy. Each `QueuedMessage` is released once.
 - Invitation: only to a public contact address the nonprofit's own site published (`Enrichment.email`, not hidden, valid); the email holds the count and the claim link, never the sender, the text or the address; one per register entry, kept by `NonprofitInvite` (made before the send, removed when the send is refused or the day's notice ceiling is reached, so a later run retries). Public lists (schools, libraries, authorities) are not writable.
 - Switch: `enabled` in `data/messaging.json` was set true in this pull request on the owner's word of 2026-11-11.
+
+## SU1
+- Carried from SU1 (`outreach.py`, `demand.py`, `queue.deliver`, `invite_supply`; additive `messaging/0003`; switch `enabled` in `data/supply.json`, OFF): see `apps/orgs/NOTES.md` "SU1". `queue.invite` now also keys on the address (`address_used`) and `NonprofitInvite.kind` says "messages" or "outreach".

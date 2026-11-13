@@ -117,10 +117,21 @@ class NonprofitInvite(models.Model):
     identifier = models.CharField(max_length=40)
     state = models.CharField(max_length=10, default="sending")
     created_at = models.DateTimeField(auto_now_add=True)
+    kind = models.CharField(
+        max_length=10, default="messages"
+    )  # SU1: "messages" (someone wrote to it) or "outreach" (a shortlisted nonprofit); the daily cap counts outreach
+    address_key = models.CharField(
+        max_length=64, blank=True
+    )  # SU1: a keyed hash of the address written to (never the address), so one address is written to once whatever entries share it
 
     class Meta:
         constraints = [
-            models.UniqueConstraint(fields=["country", "identifier"], name="msg_invite_once")
+            models.UniqueConstraint(fields=["country", "identifier"], name="msg_invite_once"),
+            models.UniqueConstraint(
+                fields=["address_key"],
+                condition=~models.Q(address_key=""),
+                name="msg_invite_address_once",
+            ),
         ]
 
     def __str__(self):

@@ -7,13 +7,13 @@ from django.template.response import TemplateResponse
 from django.urls import path, reverse
 
 from apps.core import launch
-from apps.events import services as events
 from apps.notify.mail import today as utc_today
 from apps.notify.models import EmailDay
+from apps.orgs import supply
 
-from . import config, invites, services
+from . import config, invites, metro_report, services
 from .forms import InviteNextForm
-from .models import COUNTRIES, Entry
+from .models import Entry
 
 STATES = {
     "confirmed": Q(confirmed_at__isnull=False),
@@ -67,7 +67,12 @@ class EntryAdmin(admin.ModelAdmin):
                 "invite-next/",
                 self.admin_site.admin_view(self.invite_next),
                 name="waitlist_entry_invite_next",
-            )
+            ),
+            path(
+                "metros/",
+                self.admin_site.admin_view(self.metros),
+                name="waitlist_entry_metros",
+            ),
         ]
         return mine + super().get_urls()
 
@@ -92,19 +97,32 @@ class EntryAdmin(admin.ModelAdmin):
             if done["failed"]:
                 messages.error(request, f"{done['failed']} could not be sent; see the server log.")
             return redirect(reverse("admin:waitlist_entry_changelist"))
-        need = launch.numbers().explore_min_days
-        days = {name: events.upcoming_count(code) for code, name in COUNTRIES[:2]}
         context = {
             **self.admin_site.each_context(request),
             "title": "Invite next N",
             "form": form,
             "eligible": invites.eligible().count(),
-            "days": days,
-            "need": need,
-            "ready": all(count >= need for count in days.values()),
+            "gates": metro_report.gates(),
             "link_days": config.settings().invite_expires_days,
         }
         return TemplateResponse(request, "admin/waitlist/entry/invite_next.html", context)
+
+    def metros(self, request):
+        """Staff only: the metro report (SU1), counts without personal data, and each metro's gate."""
+        if not self.has_change_permission(request):
+            return redirect("admin:index")
+        context = {
+            **self.admin_site.each_context(request),
+            "title": "Metro report",
+            "tables": [(code, metro_report.report(code)) for code in metro_report.countries()],
+            "numbers": launch.numbers(),
+            "floor": supply.settings().count_floor,
+            "w": supply.settings().score_weights,
+            "enriched_cap": supply.settings().enriched_cap,
+            "outreach_on": supply.enabled(),
+            "cap": supply.settings().invites_per_day,
+        }
+        return TemplateResponse(request, "admin/waitlist/entry/metros.html", context)
 
     def has_add_permission(self, request):
         return False  # an entry needs the person's own consent; staff cannot add one
