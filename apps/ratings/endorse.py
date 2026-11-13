@@ -11,6 +11,8 @@ from django.utils.translation import gettext as _
 from apps.accounts import services as accounts
 from apps.hours.models import HourEntry
 from apps.hours.services import DECIDERS
+from apps.notify import services as notices
+from apps.notify.kinds import ENDORSEMENT_OFFERED
 from apps.orgs.services import RuleError
 
 from . import config
@@ -91,6 +93,12 @@ def endorse(mine, volunteer, skills, recommendation=""):
             "status": "pending",
             "decided_at": None,
         },
+    )
+    notices.send(
+        volunteer.pk,
+        ENDORSEMENT_OFFERED,
+        key=f"e{endorsement.pk}-{version_of(endorsement)}",
+        org=org.name,
     )
     return endorsement
 

@@ -1,0 +1,20 @@
+{# The banner picture of a nonprofit's public page: add, replace or remove (owners and admins). #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Banner picture" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}"><link rel="stylesheet" href="{% static 'orgs/rich.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Banner picture" %}</h1>
+<p class="auth-intro">{% translate "A wide picture at the top of your public page. Use a picture you own or have the right to show, with no faces of people who did not agree to it. Everyone who opens your page can see it once the page is approved." %}</p>
+{% if can_edit %}
+<form class="form rich-form" method="post" enctype="multipart/form-data" action="{% url 'orgs:banner' org=org.slug %}">
+  {% csrf_token %}
+  <label for="id_banner">{% translate "Picture (wide, at least 800 pixels)" %}</label>
+  <input id="id_banner" type="file" name="banner" accept="image/jpeg,image/png,image/webp" required>
+  <button class="btn btn-primary" type="submit">{% translate "Save the banner" %}</button>
+</form>
+{% if shown %}<form class="form rich-form" method="post" action="{% url 'orgs:banner' org=org.slug %}">{% csrf_token %}<button class="btn btn-outline" type="submit" name="action" value="remove">{% translate "Remove the banner" %}</button></form>{% endif %}
+{% else %}<p class="auth-intro">{% translate "Only owners and admins can change this." %}</p>{% endif %}
+<p class="aside"><a href="{% url 'orgs:edit' org=org.slug %}">{% translate "Back to your page settings" %}</a> · <a href="{% url 'orgs:page' org=org.slug %}">{% translate "See how your public page looks" %}</a></p>
+{% endblock %}

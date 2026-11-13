@@ -11,6 +11,7 @@ NOTES_SENT = "notes_sent"
 DAY_MESSAGE = "day_message"
 DAY_REMINDER = "day_reminder"
 DAYS_OPEN = "days_open"
+ENDORSEMENT_OFFERED = "endorsement_offered"
 
 # `link` is (URL name, keyword arguments): the page the notice is about, built when the notice is shown.
 Written = namedtuple("Written", "title body link")
