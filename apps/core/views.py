@@ -101,7 +101,11 @@ def market(request):
     )
     target = target if safe else reverse("pages:home")
     choice = request.POST.get("market", "")
-    if choice == markets.AUTO:
+    if (
+        markets.instance()
+    ):  # CS1: an instance is one country; the switch changes nothing and sets no cookie
+        response = redirect(target)
+    elif choice == markets.AUTO:
         response = redirect(target)
         response.delete_cookie(markets.COOKIE, samesite="Lax")
     elif choice in markets.MARKETS:

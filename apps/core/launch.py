@@ -1,11 +1,9 @@
 """Launch gates: what a visitor is offered depends on what exists in their market, so no tab opens an empty page (slice L3; the numbers are the founder's draft in data/launch.json)."""
 
-import json
 import logging
 import time
 from dataclasses import dataclass
 from functools import cache, cached_property
-from pathlib import Path
 
 from django.conf import settings
 
@@ -13,10 +11,9 @@ from apps.events import services as events
 from apps.external import services as external
 from apps.rewards import pledges
 
-from . import markets
+from . import data, markets
 
 logger = logging.getLogger(__name__)
-SOURCE = Path(__file__).resolve().parent.parent.parent / "data" / "launch.json"
 
 
 @dataclass(frozen=True)
@@ -33,8 +30,8 @@ class Numbers:
 
 @cache
 def numbers():
-    data = json.loads(SOURCE.read_text(encoding="utf-8"))
-    return Numbers(**{name: data[name] for name in Numbers.__dataclass_fields__})
+    values = data.load("launch")
+    return Numbers(**{name: values[name] for name in Numbers.__dataclass_fields__})
 
 
 _kept = {}  # (gate, market) -> (valid until, open?): what this server last read

@@ -88,6 +88,7 @@ def _register_pages():
     )
     rows = (
         Enrichment.objects.filter(hidden=False)
+        .exclude(country__in=markets.others())
         .exclude(state="empty")
         .exclude(mission="")
         .select_related("logo", "cover")
@@ -101,22 +102,30 @@ def _register_pages():
 
 def pages():
     """(URL name, arguments) of every page to list: the fixed pages, then the pages of approved organisations, then their open days that have not ended."""
-    gates = launch.Gates(markets.DEFAULT_MARKET)
+    gates = launch.Gates(markets.default_market())
     for name, condition in PAGES:
         if _listed(condition, gates):
             yield name, None
     for slug in (
-        Organization.objects.filter(status="approved").order_by("pk").values_list("slug", flat=True)
+        Organization.objects.filter(status="approved")
+        .exclude(country__in=markets.others())  # CS1: an instance lists its own country only
+        .order_by("pk")
+        .values_list("slug", flat=True)
     ):
         yield "orgs:page", {"org": slug}
     yield from _register_pages()
     days = Event.objects.filter(
         org__status="approved", status="published", ends_at__gt=timezone.now()
-    )
+    ).exclude(country__in=markets.others())
     for pk in days.order_by("pk").values_list("pk", flat=True):
         yield "events:detail", {"pk": pk}
     if jobs_config.enabled():  # J1: open openings of approved nonprofits
-        for pk in jobs_services.visible().order_by("pk").values_list("pk", flat=True):
+        for pk in (
+            jobs_services.visible()
+            .exclude(country__in=markets.others())
+            .order_by("pk")
+            .values_list("pk", flat=True)
+        ):
             yield "jobs:detail", {"pk": pk}
 
 

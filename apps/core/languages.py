@@ -1,22 +1,21 @@
 """Which languages are live (slice L5a): the ones menus, hreflang and the sitemap offer. data/languages.json is the only source; live means fully translated and reviewed (docs/LAUNCH.md D3). Every other language stays reachable by its address with noindex."""
 
-import json
 from functools import cache
-from pathlib import Path
 
 from django.conf import settings
 from django.utils.translation import get_language_from_path, get_supported_language_variant
 from django.utils.translation.trans_real import parse_accept_lang_header
 
-SOURCE = Path(__file__).resolve().parent.parent.parent / "data" / "languages.json"
+from . import data
+
 SOURCE_LANGUAGE = "en"  # the language the strings are written in; it needs no translation
 
 
 @cache
 def statuses():
     """Language code -> "live" or "draft", as data/languages.json says."""
-    data = json.loads(SOURCE.read_text(encoding="utf-8"))["languages"]
-    return {code: entry["status"] for code, entry in data.items()}
+    entries = data.load("languages")["languages"]
+    return {code: entry["status"] for code, entry in entries.items()}
 
 
 def live_languages():

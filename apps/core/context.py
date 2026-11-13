@@ -59,9 +59,9 @@ def shell(request):
     return {
         "alternates": alternates,
         "market": market,
-        "market_choices": [
+        "market_choices": [  # an instance (CS1) has no switch
             {"code": code, "name": markets.name(code), "current": code == market}
-            for code in markets.MARKETS
+            for code in (() if markets.instance() else markets.MARKETS)
         ],
         "market_chosen": markets.chosen(request) is not None,
         "market_next": path,
