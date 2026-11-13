@@ -28,6 +28,13 @@ def test_the_third_daily_job_is_created_and_run_by_the_workflows():
     root = Path(__file__).resolve().parents[3] / ".github" / "workflows"
     deploy = (root / "deploy.yml").read_text()
     daily = (root / "daily-jobs.yml").read_text()
-    assert '"bv-refresh-feeds:refresh_external_feeds"' in deploy
-    assert "gcloud run jobs update bv-refresh-feeds" in daily
-    assert "gcloud run jobs execute bv-refresh-feeds" in daily
+    # Since CS2 the job's name comes from the country matrix (scripts/country_matrix.py): bv-refresh-feeds for the United States, bv-il-refresh-feeds for Israel.
+    assert '"${FEEDS_JOB}:refresh_external_feeds"' in deploy
+    assert 'gcloud run jobs update "$FEEDS_JOB"' in daily
+    assert 'gcloud run jobs execute "$FEEDS_JOB"' in daily
+    assert (
+        "feeds_job: ${{ matrix.feeds_job }}" not in daily
+        and "FEEDS_JOB: ${{ matrix.feeds_job }}" in daily
+    )
+    matrix = (root.parent.parent / "scripts" / "country_matrix.py").read_text()
+    assert '"%s-refresh-feeds" % prefix' in matrix

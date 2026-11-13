@@ -1,4 +1,4 @@
-# Deploy to Cloud Run after the guards pass on main: build, push, migrate Neon, update the service, smoke test the live URL.
+# Deploy to Cloud Run after the guards pass on main: build once, then for each country (United States always, Israel while IL_ENABLED is 1) back up, migrate, deploy and smoke test its own service and database.
 name: deploy
 on:
   workflow_run:
@@ -6,19 +6,51 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
-# No default token permissions; the job asks for exactly what it needs.
+# No default token permissions; each job asks for exactly what it needs.
 permissions: {}
 # Deploys queue and never cancel each other: stopping one half-way would leave a half-migrated release.
 concurrency:
   group: deploy
   cancel-in-progress: false
 jobs:
-  deploy:
+  # Which countries this run covers (scripts/country_matrix.py). With IL_ENABLED unset the matrix is the United States alone: today's single deploy.
+  # No cloud access here. The other two jobs wait for this one, so this job's condition is the whole workflow's switch.
+  plan:
     # Opt-in. Set the repository variable DEPLOY_ENABLED to "true" after docs/OPS.md part 2 is done; set it to anything else to stop deploys.
     if: >-
       vars.DEPLOY_ENABLED == 'true' &&
       (github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+      - name: Work out the countries
+        id: matrix
+        env:
+          PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          CUSTOM_HOSTS: ${{ vars.CUSTOM_HOSTS }}
+          EMAIL_ENABLED: ${{ vars.EMAIL_ENABLED }}
+          CLAIM_BUCKET: ${{ vars.CLAIM_BUCKET }}
+          IMAGE_BUCKET: ${{ vars.IMAGE_BUCKET }}
+          NONPROFIT_OPEN: ${{ vars.NONPROFIT_OPEN }}
+          BACKUP_BUCKET: ${{ vars.BACKUP_BUCKET }}
+          # Optional repository variables of the Israeli instance (docs/OPS.md, Israeli instance). Unset, the Israeli leg is not run.
+          IL_ENABLED: ${{ vars.IL_ENABLED }}
+          IL_EMAIL_ENABLED: ${{ vars.IL_EMAIL_ENABLED }}
+          IL_NONPROFIT_OPEN: ${{ vars.IL_NONPROFIT_OPEN }}
+        run: |
+          python3 scripts/country_matrix.py --github-output | tee -a "$GITHUB_STEP_SUMMARY"
+  # One image for every country: the same bytes serve both instances, and BV_COUNTRY (set per service below) is the only difference.
+  build:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -26,28 +58,10 @@ jobs:
       id-token: write
     env:
       REGION: europe-west1
-      SERVICE: bv-web
-      MIGRATE_JOB: bv-migrate
+      IMAGE_NAME: bv-web
       REPOSITORY: bv
       PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
-      PROJECT_NUMBER: ${{ vars.GCP_PROJECT_NUMBER }}
       COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
-      # Optional repository variable (docs/GO-LIVE.md): comma-separated custom host names, for example bettervolunteer.org.
-      CUSTOM_HOSTS: ${{ vars.CUSTOM_HOSTS }}
-      # Optional repository variable (docs/GO-LIVE.md phase 7): set to 1 once secret bv-resend-api-key exists, to switch on sign-in emails.
-      EMAIL_ENABLED: ${{ vars.EMAIL_ENABLED }}
-      # Optional repository variable (docs/HANDOFF.md, go-live track): the private bucket for claim documents (slice G1c).
-      # Unset keeps the document step off. The deploy replaces every variable, so it must be set here and not by hand.
-      CLAIM_BUCKET: ${{ vars.CLAIM_BUCKET }}
-      # Optional repository variable (docs/OPS.md, Image bucket): the private bucket for profile photos and banners (slices E1, E1b).
-      # Unset keeps every image feature off (the pages answer 404); clearing it and deploying again is the rollback.
-      IMAGE_BUCKET: ${{ vars.IMAGE_BUCKET }}
-      # Optional repository variable (slice L8a, legal item 55): set to 1 to let nonprofits join ahead of volunteers (BV_NONPROFIT_OPEN).
-      # Unset keeps the nonprofit door by invitation like the rest; clearing it and deploying again is the rollback.
-      NONPROFIT_OPEN: ${{ vars.NONPROFIT_OPEN }}
-      # Optional repository variable (docs/OPS.md, Backups): the private bucket for database backups. Unset skips the backup before migrating.
-      BACKUP_JOB: bv-backup
-      BACKUP_BUCKET: ${{ vars.BACKUP_BUCKET }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -61,7 +75,7 @@ jobs:
       - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
       - name: Name the image and register the registry with Docker
         run: |
-          echo "IMAGE=${REGION}-docker.pkg.dev/${PROJECT_ID}/${REPOSITORY}/${SERVICE}:${COMMIT}" >> "$GITHUB_ENV"
+          echo "IMAGE=${REGION}-docker.pkg.dev/${PROJECT_ID}/${REPOSITORY}/${IMAGE_NAME}:${COMMIT}" >> "$GITHUB_ENV"
           gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - name: Build and push the image
@@ -73,6 +87,93 @@ jobs:
           tags: ${{ env.IMAGE }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+  # One leg per country, independent: fail-fast is off, so a failed Israeli leg never stops or rolls back the United States leg (it shows the run red).
+  deploy:
+    name: deploy (${{ matrix.country }})
+    needs: [plan, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      REGION: europe-west1
+      IMAGE_NAME: bv-web
+      REPOSITORY: bv
+      PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      PROJECT_NUMBER: ${{ vars.GCP_PROJECT_NUMBER }}
+      COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
+      # This country's names, from scripts/country_matrix.py: the United States leg is today's bv-web, bv-runtime, bv-* secrets and jobs.
+      COUNTRY: ${{ matrix.country }}
+      SERVICE: ${{ matrix.service }}
+      RUNTIME_SA: ${{ matrix.runtime_sa }}
+      MIGRATE_JOB: ${{ matrix.migrate_job }}
+      BACKUP_JOB: ${{ matrix.backup_job }}
+      NOTIFY_JOB: ${{ matrix.notify_job }}
+      REMIND_JOB: ${{ matrix.remind_job }}
+      FEEDS_JOB: ${{ matrix.feeds_job }}
+      SECRET_KEY_SECRET: ${{ matrix.django_key }}
+      DB_URL_SECRET: ${{ matrix.db_url }}
+      DB_URL_DIRECT_SECRET: ${{ matrix.db_url_direct }}
+      RESEND_SECRET: ${{ matrix.resend_secret }}
+      NPS_KEY_OPTIONAL: ${{ matrix.optional_nps_key }}
+      CHECK_SECRETS: ${{ matrix.check_secrets }}
+      ALLOW_PLACEHOLDER: ${{ matrix.allow_placeholder }}
+      INSTANCE_ENV: ${{ matrix.instance_env }}
+      SMOKE_ARGS: ${{ matrix.smoke_args }}
+      # Optional repository variable (docs/GO-LIVE.md): comma-separated custom host names, for example bettervolunteer.org. The Israeli leg is always il.bettervolunteer.org.
+      CUSTOM_HOSTS: ${{ matrix.custom_hosts }}
+      # Optional repository variable (docs/GO-LIVE.md phase 7): set to 1 once the country's Resend secret exists, to switch on sign-in emails (EMAIL_ENABLED; the Israeli leg reads IL_EMAIL_ENABLED).
+      EMAIL_ENABLED: ${{ matrix.email_enabled }}
+      # Optional repository variable (docs/HANDOFF.md, go-live track): the private bucket for claim documents (slice G1c).
+      # Unset keeps the document step off. The deploy replaces every variable, so it must be set here and not by hand. The Israeli leg has none.
+      CLAIM_BUCKET: ${{ matrix.claim_bucket }}
+      # Optional repository variable (docs/OPS.md, Image bucket): the private bucket for profile photos and banners (slices E1, E1b).
+      # Unset keeps every image feature off (the pages answer 404); clearing it and deploying again is the rollback. The Israeli leg always has bv-images-il-4817.
+      IMAGE_BUCKET: ${{ matrix.image_bucket }}
+      # Optional repository variable (slice L8a, legal item 55): set to 1 to let nonprofits join ahead of volunteers (BV_NONPROFIT_OPEN; IL_NONPROFIT_OPEN for Israel).
+      # Unset keeps the nonprofit door by invitation like the rest; clearing it and deploying again is the rollback.
+      NONPROFIT_OPEN: ${{ matrix.nonprofit_open }}
+      # Optional repository variable (docs/OPS.md, Backups): the private bucket for database backups. Unset skips the backup before migrating.
+      # Israel's is always <project>-bv-il-backups (made by scripts/setup-il-instance.sh).
+      BACKUP_BUCKET: ${{ matrix.backup_bucket }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+      # Keyless: GitHub's OIDC token is exchanged for short-lived Google credentials. No key is stored anywhere.
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: projects/${{ vars.GCP_PROJECT_NUMBER }}/locations/global/workloadIdentityPools/github/providers/bettervolunteer
+          service_account: bv-deployer@${{ vars.GCP_PROJECT_ID }}.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+      - name: Name the image
+        run: echo "IMAGE=${REGION}-docker.pkg.dev/${PROJECT_ID}/${REPOSITORY}/${IMAGE_NAME}:${COMMIT}" >> "$GITHUB_ENV"
+      # The deploy account holds roles/run.developer and nothing on Secret Manager except metadata viewer on the secrets scripts/setup-il-instance.sh
+      # grants it, so a probe of any other secret is denied, and a denial looks like "not found" unless the two are told apart. The Israeli leg
+      # names the secrets it needs here, before anything is touched, instead of failing later inside Cloud Run with a message about a different service.
+      - name: Check this country's secrets are there
+        if: env.CHECK_SECRETS == 'true'
+        run: |
+          NEED="${SECRET_KEY_SECRET} ${DB_URL_SECRET} ${DB_URL_DIRECT_SECRET}"
+          [ "${EMAIL_ENABLED}" != "1" ] || NEED="${NEED} ${RESEND_SECRET}"
+          FAILED=0
+          for SECRET in $NEED; do
+            if OUT="$(gcloud secrets describe "$SECRET" --format='value(name)' 2>&1)"; then
+              [ -n "$(gcloud secrets versions list "$SECRET" --filter='state=enabled' --limit=1 --format='value(name)')" ] \
+                || { echo "::error::Secret ${SECRET} has no enabled version. Store its value (docs/OPS.md, Israeli instance)."; FAILED=1; }
+            else
+              case "$OUT" in
+                *NOT_FOUND*|*"was not found"*) echo "::error::Secret ${SECRET} does not exist. Run scripts/setup-il-instance.sh (docs/OPS.md, Israeli instance)."; FAILED=1 ;;
+                *) echo "::error::The deploy account may not look at secret ${SECRET} (its metadata viewer role is missing: scripts/setup-il-instance.sh grants it)."; FAILED=1 ;;
+              esac
+            fi
+          done
+          [ "$FAILED" = 0 ]
       - name: Work out the allowed host names
         run: |
           URL="$(gcloud run services describe "$SERVICE" --region "$REGION" --format='value(status.url)')"
@@ -82,27 +183,37 @@ jobs:
       # The backup reads every table the code knows. The new release may add tables or columns that do not exist until migrate runs
       # (the G3 deploy of 2026-10-30 died here on rewards_pledge), so the copy is taken with the image that is serving now:
       # the service only moves to a new image after migrate has made the tables that image needs (docs/OPS.md, Backups).
+      # The one exception: a service still on the placeholder image that scripts/setup-il-instance.sh deploys (Israel's first deploy, an empty new database) has no tables to copy.
       - name: Find the release that is serving now
         if: env.BACKUP_BUCKET != ''
         run: |
           LIVE_IMAGE="$(gcloud run services describe "$SERVICE" --region "$REGION" --format='value(spec.template.spec.containers[0].image)')"
-          PREFIX="${REGION}-docker.pkg.dev/${PROJECT_ID}/${REPOSITORY}/${SERVICE}"
+          PREFIX="${REGION}-docker.pkg.dev/${PROJECT_ID}/${REPOSITORY}/${IMAGE_NAME}"
           case "$LIVE_IMAGE" in
             "${PREFIX}:"*|"${PREFIX}@"*) ;;
+            us-docker.pkg.dev/cloudrun/container/hello*)
+              if [ "${ALLOW_PLACEHOLDER}" = "true" ]; then
+                echo "FIRST_DEPLOY=1" >> "$GITHUB_ENV"
+                echo "::notice::First deploy of ${SERVICE}: it still runs the placeholder image and its database is new and empty, so there is nothing to back up."
+                exit 0
+              fi
+              echo "::error::The service runs the placeholder image, not an image this workflow built. Stopping before the database is touched."; exit 1 ;;
             *) echo "::error::The service runs '${LIVE_IMAGE}', not an image this workflow built, so there is nothing to back up with. Stopping before the database is touched."; exit 1 ;;
           esac
           echo "LIVE_IMAGE=${LIVE_IMAGE}" >> "$GITHUB_ENV"
-          echo "Backup before migrating: made by ${LIVE_IMAGE##*:} (serving now); migrating to ${COMMIT}." | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Backup before migrating (${COUNTRY}): made by ${LIVE_IMAGE##*:} (serving now); migrating to ${COMMIT}." | tee -a "$GITHUB_STEP_SUMMARY"
       # Before any migration runs, a full copy goes to the private backup bucket and is proven to restore into a scratch database.
       # If this step fails the deploy stops here and the database is untouched. Same direct connection as the migration.
       - name: Back up the database before migrating
-        if: env.BACKUP_BUCKET != ''
+        if: env.BACKUP_BUCKET != '' && env.FIRST_DEPLOY != '1'
         run: |
+          BACKUP_ENV="^@^DJANGO_ALLOWED_HOSTS=${HOSTS}@BV_BACKUP_BUCKET=${BACKUP_BUCKET}"
+          [ -z "${INSTANCE_ENV}" ] || BACKUP_ENV="${BACKUP_ENV}@${INSTANCE_ENV}"
           gcloud run jobs deploy "$BACKUP_JOB" --region "$REGION" --image "$LIVE_IMAGE" \
-            --service-account "bv-runtime@${PROJECT_ID}.iam.gserviceaccount.com" \
+            --service-account "${RUNTIME_SA}@${PROJECT_ID}.iam.gserviceaccount.com" \
             --command python --args manage.py,backup_data,--label,pre-migrate \
-            --set-secrets DATABASE_URL=bv-database-url-direct:latest,DJANGO_SECRET_KEY=bv-django-secret-key:latest \
-            --set-env-vars "^@^DJANGO_ALLOWED_HOSTS=${HOSTS}@BV_BACKUP_BUCKET=${BACKUP_BUCKET}" \
+            --set-secrets "DATABASE_URL=${DB_URL_DIRECT_SECRET}:latest,DJANGO_SECRET_KEY=${SECRET_KEY_SECRET}:latest" \
+            --set-env-vars "$BACKUP_ENV" \
             --memory 1Gi --max-retries 0 --task-timeout 900s
           gcloud run jobs execute "$BACKUP_JOB" --region "$REGION" --wait
       - name: Warn that no backup was taken
@@ -113,59 +224,87 @@ jobs:
       # and does nothing if the table exists. The service moves to the new image only after this job succeeds.
       - name: Migrate the database
         run: |
+          MIGRATE_ENV="^@^DJANGO_ALLOWED_HOSTS=${HOSTS}"
+          [ -z "${INSTANCE_ENV}" ] || MIGRATE_ENV="${MIGRATE_ENV}@${INSTANCE_ENV}"
           gcloud run jobs deploy "$MIGRATE_JOB" --region "$REGION" --image "$IMAGE" \
-            --service-account "bv-runtime@${PROJECT_ID}.iam.gserviceaccount.com" \
+            --service-account "${RUNTIME_SA}@${PROJECT_ID}.iam.gserviceaccount.com" \
             --command sh --args "^@^-c@python manage.py migrate --noinput && python manage.py createcachetable" \
-            --set-secrets DATABASE_URL=bv-database-url-direct:latest,DJANGO_SECRET_KEY=bv-django-secret-key:latest \
-            --set-env-vars "^@^DJANGO_ALLOWED_HOSTS=${HOSTS}" \
+            --set-secrets "DATABASE_URL=${DB_URL_DIRECT_SECRET}:latest,DJANGO_SECRET_KEY=${SECRET_KEY_SECRET}:latest" \
+            --set-env-vars "$MIGRATE_ENV" \
             --memory 512Mi --max-retries 0 --task-timeout 600s
           gcloud run jobs execute "$MIGRATE_JOB" --region "$REGION" --wait
       # No HTTP startup probe: Cloud Run's probe sends the instance IP as Host, which ALLOWED_HOSTS rejects. The default TCP probe is used.
       - name: Deploy the service
         run: |
-          SM_REFS="DATABASE_URL=bv-database-url:latest,DJANGO_SECRET_KEY=bv-django-secret-key:latest"
+          SM_REFS="DATABASE_URL=${DB_URL_SECRET}:latest,DJANGO_SECRET_KEY=${SECRET_KEY_SECRET}:latest"
           ENVVARS="^@^DJANGO_ALLOWED_HOSTS=${HOSTS}"
           # Resend's SMTP login is the fixed user "resend"; the password is the API key, read from Secret Manager.
           if [ "${EMAIL_ENABLED}" = "1" ]; then
-            SM_REFS="${SM_REFS},DJANGO_EMAIL_PASSWORD=bv-resend-api-key:latest"
+            SM_REFS="${SM_REFS},DJANGO_EMAIL_PASSWORD=${RESEND_SECRET}:latest"
             ENVVARS="${ENVVARS}@DJANGO_EMAIL_HOST=smtp.resend.com@DJANGO_EMAIL_PORT=587@DJANGO_EMAIL_USER=resend"
           fi
           [ -z "${CLAIM_BUCKET}" ] || ENVVARS="${ENVVARS}@BV_CLAIM_BUCKET=${CLAIM_BUCKET}"
           [ -z "${IMAGE_BUCKET}" ] || ENVVARS="${ENVVARS}@BV_IMAGE_BUCKET=${IMAGE_BUCKET}"
           [ "${NONPROFIT_OPEN}" != "1" ] || ENVVARS="${ENVVARS}@BV_NONPROFIT_OPEN=1"
+          [ -z "${INSTANCE_ENV}" ] || ENVVARS="${ENVVARS}@${INSTANCE_ENV}"
           gcloud run deploy "$SERVICE" --region "$REGION" --image "$IMAGE" \
-            --service-account "bv-runtime@${PROJECT_ID}.iam.gserviceaccount.com" \
+            --service-account "${RUNTIME_SA}@${PROJECT_ID}.iam.gserviceaccount.com" \
             --port 8080 --cpu 1 --memory 512Mi --cpu-boost --concurrency 8 --timeout 60s \
             --min-instances 0 --max-instances 2 \
             --set-secrets "$SM_REFS" \
             --set-env-vars "$ENVVARS"
+      # After a first deploy the backup job does not exist yet (the step above skipped it); make it now so the nightly backup has a job to start.
+      - name: Create the backup job after a first deploy
+        if: env.BACKUP_BUCKET != '' && env.FIRST_DEPLOY == '1'
+        run: |
+          BACKUP_ENV="^@^DJANGO_ALLOWED_HOSTS=${HOSTS}@BV_BACKUP_BUCKET=${BACKUP_BUCKET}"
+          [ -z "${INSTANCE_ENV}" ] || BACKUP_ENV="${BACKUP_ENV}@${INSTANCE_ENV}"
+          gcloud run jobs deploy "$BACKUP_JOB" --region "$REGION" --image "$IMAGE" \
+            --service-account "${RUNTIME_SA}@${PROJECT_ID}.iam.gserviceaccount.com" \
+            --command python --args manage.py,backup_data,--label,pre-migrate \
+            --set-secrets "DATABASE_URL=${DB_URL_DIRECT_SECRET}:latest,DJANGO_SECRET_KEY=${SECRET_KEY_SECRET}:latest" \
+            --set-env-vars "$BACKUP_ENV" \
+            --memory 1Gi --max-retries 0 --task-timeout 900s
       # The three daily jobs (docs/OPS.md, Daily jobs) are made from the image that now serves, with the service's own secrets and
       # email settings, so they send exactly as the site does. daily-jobs.yml points them at the serving image again before each run.
       # Cloud Scheduler stays off (its API is not enabled): GitHub's cron starts them.
       - name: Create or update the daily jobs
         run: |
-          SM_REFS="DATABASE_URL=bv-database-url:latest,DJANGO_SECRET_KEY=bv-django-secret-key:latest"
+          SM_REFS="DATABASE_URL=${DB_URL_SECRET}:latest,DJANGO_SECRET_KEY=${SECRET_KEY_SECRET}:latest"
           ENVVARS="^@^DJANGO_ALLOWED_HOSTS=${HOSTS}"
           if [ "${EMAIL_ENABLED}" = "1" ]; then
-            SM_REFS="${SM_REFS},DJANGO_EMAIL_PASSWORD=bv-resend-api-key:latest"
+            SM_REFS="${SM_REFS},DJANGO_EMAIL_PASSWORD=${RESEND_SECRET}:latest"
             ENVVARS="${ENVVARS}@DJANGO_EMAIL_HOST=smtp.resend.com@DJANGO_EMAIL_PORT=587@DJANGO_EMAIL_USER=resend"
           fi
-          for PAIR in "bv-notify-openings:notify_openings" "bv-remind-days:remind_days" "bv-refresh-feeds:refresh_external_feeds"; do
+          [ -z "${INSTANCE_ENV}" ] || ENVVARS="${ENVVARS}@${INSTANCE_ENV}"
+          # Whether a secret can be seen: present, absent or denied. The deploy account has metadata viewer on the optional NPS key only, so a
+          # denial (a missing grant) is told apart from a secret that is not there instead of both reading as "no key".
+          secret_state() {
+            if OUT="$(gcloud secrets describe "$1" --format='value(name)' 2>&1)"; then echo present; return; fi
+            case "$OUT" in *NOT_FOUND*|*"was not found"*) echo absent ;; *) echo denied ;; esac
+          }
+          for PAIR in "${NOTIFY_JOB}:notify_openings" "${REMIND_JOB}:remind_days" "${FEEDS_JOB}:refresh_external_feeds"; do
             JOB_REFS="$SM_REFS"
-            # The refresh job also gets the optional NPS key (scripts/store-nps-key.sh); without the secret it uses the public demo key.
-            if [ "${PAIR%%:*}" = "bv-refresh-feeds" ] && gcloud secrets describe bv-nps-api-key >/dev/null 2>&1; then
-              JOB_REFS="${SM_REFS},NPS_API_KEY=bv-nps-api-key:latest"
+            # The refresh job also gets the optional NPS key (scripts/store-nps-key.sh; the United States leg only); without the secret it uses the public demo key.
+            if [ "${PAIR##*:}" = "refresh_external_feeds" ] && [ "${NPS_KEY_OPTIONAL}" = "true" ]; then
+              case "$(secret_state bv-nps-api-key)" in
+                present) JOB_REFS="${SM_REFS},NPS_API_KEY=bv-nps-api-key:latest" ;;
+                denied) echo "::warning::The deploy account may not look at bv-nps-api-key, so the feeds job runs without it (the public demo key). Grant roles/secretmanager.viewer on it (docs/OPS.md)." ;;
+              esac
             fi
             gcloud run jobs deploy "${PAIR%%:*}" --region "$REGION" --image "$IMAGE" \
-              --service-account "bv-runtime@${PROJECT_ID}.iam.gserviceaccount.com" \
+              --service-account "${RUNTIME_SA}@${PROJECT_ID}.iam.gserviceaccount.com" \
               --command python --args "manage.py,${PAIR##*:}" \
               --set-secrets "$JOB_REFS" \
               --set-env-vars "$ENVVARS" \
               --memory 512Mi --max-retries 0 --task-timeout 600s
           done
+      # The Israeli leg adds --host and --country: the run.app address must redirect to il.bettervolunteer.org, whose pages name that host and refuse the United States' form.
       - name: Smoke test the live service
         run: |
           set -o pipefail
           URL="$(gcloud run services describe "$SERVICE" --region "$REGION" --format='value(status.url)')"
-          python3 scripts/smoke.py "$URL" | tee -a "$GITHUB_STEP_SUMMARY"
-          echo "Deployed ${COMMIT} to ${URL}" >> "$GITHUB_STEP_SUMMARY"
+          # SMOKE_ARGS is empty for the United States and two fixed options for Israel (scripts/country_matrix.py): it is split on purpose.
+          # shellcheck disable=SC2086
+          python3 scripts/smoke.py "$URL" $SMOKE_ARGS | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Deployed ${COMMIT} to ${URL} (${SERVICE})" >> "$GITHUB_STEP_SUMMARY"

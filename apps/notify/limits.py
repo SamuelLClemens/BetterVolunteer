@@ -37,5 +37,7 @@ def limits():
 
 def base_url():
     """Where emailed links point: the passkey host (bettervolunteer.org in production), else the local dev server."""
-    host = settings.WEBAUTHN_RP_ID
+    host = (
+        settings.SITE_HOST or settings.WEBAUTHN_RP_ID
+    )  # CS2: an instance emails links to its own host
     return f"https://{host}" if host else "http://127.0.0.1:8770"

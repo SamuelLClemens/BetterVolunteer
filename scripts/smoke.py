@@ -1,9 +1,12 @@
 """Smoke test for a running site: health check, home pages, translations, static files and security headers. A run.app address is tested through its redirect to the main address."""
-# Usage: python3 scripts/smoke.py BASE_URL [--forwarded-https]
+# Usage: python3 scripts/smoke.py BASE_URL [--forwarded-https] [--host HOST] [--country US|IL]
 #   --forwarded-https  send X-Forwarded-Proto: https, as Cloud Run does; use it against http://localhost.
+#   --host HOST        the instance's own host (slice CS2, for example il.bettervolunteer.org): a run.app address must redirect there and the home page's canonical link must name it.
+#   --country CC       the country this instance serves (BV_COUNTRY): it refuses the other country's form (404) and opens its own. Without these two options the checks are the same 8 (9 on a run.app address) as before.
 # Used by CI against the built image and by the deploy workflow against the run.app URL. That address answers every page except
 # /health with a 301 to the main address (slice L4), so the pages are tested where the redirect leads and the redirect is one more check.
 
+import argparse
 import re
 import sys
 import time
@@ -44,7 +47,7 @@ def wait_until_ready(base, forwarded, seconds):
         time.sleep(2)
 
 
-def follow_run_app_redirect(base, forwarded, check):
+def follow_run_app_redirect(base, forwarded, check, host=None):
     """A run.app address sends every page except /health to the main address: prove it, then give back the address to test the pages on (the main one when the redirect is right, else the one given). Any other address is tested as it is."""
     if not (urlsplit(base).hostname or "").endswith(".run.app"):
         return base
@@ -57,6 +60,7 @@ def follow_run_app_redirect(base, forwarded, check):
         and target.path == "/en/"
         and bool(target.hostname)
         and not target.hostname.endswith(".run.app")
+        and (host is None or target.hostname == host)
     )
     check(
         "run.app redirects to the main address",
@@ -66,7 +70,28 @@ def follow_run_app_redirect(base, forwarded, check):
     return "https://%s" % target.hostname if ok else base
 
 
-def run_checks(base, forwarded):
+def check_instance(base, forwarded, check, host, country):
+    """An instance's identity (slice CS2): the home page's canonical link names its own host, and BV_COUNTRY is the expected country (`?country=<other>` is a 404, its own country opens), so a deploy that serves the wrong database or the wrong settings is caught."""
+    if host:
+        _, _, home = fetch(base, "/en/", forwarded)
+        canonical = re.search(r'<link rel="canonical" href="([^"]+)"', home)
+        check(
+            "canonical link names the host",
+            bool(canonical) and canonical.group(1).startswith("https://%s/" % host),
+            canonical.group(1) if canonical else "no canonical link",
+        )
+    if country:
+        other = "IL" if country == "US" else "US"
+        refused, _, _ = fetch(base, "/en/?country=%s" % other, forwarded)
+        opened, _, _ = fetch(base, "/en/?country=%s" % country, forwarded)
+        check(
+            "serves only %s" % country,
+            refused == 404 and opened == 200,
+            "?country=%s: %s, ?country=%s: %s" % (other, refused, country, opened),
+        )
+
+
+def run_checks(base, forwarded, host=None, country=None):
     results = []
 
     def check(name, ok, measured):
@@ -79,7 +104,7 @@ def run_checks(base, forwarded):
         "status %s, body %r" % (status, body[:20]),
     )
 
-    base = follow_run_app_redirect(base, forwarded, check)
+    base = follow_run_app_redirect(base, forwarded, check, host)
     status, headers, home = fetch(base, "/en/", forwarded)
     check(
         "English home page",
@@ -123,20 +148,25 @@ def run_checks(base, forwarded):
         )
     else:
         check("hashed stylesheet served", False, "no stylesheet link on the home page")
+    check_instance(base, forwarded, check, host, country)
     return results
 
 
 def main(argv):
-    args = [a for a in argv[1:] if not a.startswith("--")]
-    forwarded = "--forwarded-https" in argv
-    if len(args) != 1:
-        print(__doc__.splitlines()[0] + "\nusage: smoke.py BASE_URL [--forwarded-https]")
-        return 2
-    base = args[0]
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("base")
+    parser.add_argument("--forwarded-https", action="store_true")
+    parser.add_argument("--host", help="the instance's own host name")
+    parser.add_argument("--country", choices=("US", "IL"), help="the country this instance serves")
+    try:
+        options = parser.parse_args(argv[1:])
+    except SystemExit as exit_request:
+        return exit_request.code
+    base, forwarded = options.base, options.forwarded_https
     if not wait_until_ready(base, forwarded, 90):
         print("FAIL  %s did not answer /health within 90 seconds" % base)
         return 1
-    results = run_checks(base, forwarded)
+    results = run_checks(base, forwarded, options.host, options.country)
     for name, ok, measured in results:
         print("%-5s %-36s %s" % ("ok" if ok else "FAIL", name, measured))
     failed = [name for name, ok, _ in results if not ok]

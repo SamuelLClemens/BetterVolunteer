@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Stores the Neon connection string you just copied (macOS clipboard) in Google Secret Manager without ever printing it, then empties the clipboard.
 # Run it yourself, never through a chat. Usage: PROJECT_ID=<id> bash scripts/store-db-secret.sh pooled|direct   (DRY_RUN=1 checks the clipboard and stores nothing)
+# The Israeli instance (slice CS2) has its own database and its own secrets: add SECRET_PREFIX=bv-il to store into bv-il-database-url and bv-il-database-url-direct. Unset, it is the United States', as before.
 set -euo pipefail
 
 die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
@@ -9,13 +10,16 @@ command -v pbpaste >/dev/null || die "This helper needs macOS (pbpaste)"
 command -v gcloud >/dev/null || die "gcloud is not on the PATH (try: export PATH=\"\$HOME/google-cloud-sdk/bin:\$PATH\")"
 : "${PROJECT_ID:?Set PROJECT_ID, for example bettervolunteer-prod-1234}"
 KIND="${1:-}"
+PREFIX="${SECRET_PREFIX:-bv}"
+case "$PREFIX" in bv) COUNTRY="United States" ;; bv-il) COUNTRY="Israel" ;; *) die "SECRET_PREFIX must be bv (United States) or bv-il (Israel)" ;; esac
 case "$KIND" in
-  pooled) SECRET=bv-database-url; WANT="the pooled address: the Connection pooling switch is ON and the host contains -pooler" ;;
-  direct) SECRET=bv-database-url-direct; WANT="the direct address: the Connection pooling switch is OFF and the host has no -pooler" ;;
+  pooled) SECRET="${PREFIX}-database-url"; WANT="the pooled address: the Connection pooling switch is ON and the host contains -pooler" ;;
+  direct) SECRET="${PREFIX}-database-url-direct"; WANT="the direct address: the Connection pooling switch is OFF and the host has no -pooler" ;;
   *) die "Say which one: pooled or direct" ;;
 esac
 
-printf '\nIn Neon, open your project, click Connect, and copy %s.\n' "$WANT"
+printf '\nThis stores the %s database address (secret %s).\n' "$COUNTRY" "$SECRET"
+printf 'In Neon, open the %s project, click Connect, and copy %s.\n' "$COUNTRY" "$WANT"
 printf 'When you have clicked the Copy button, come back here and press Enter. '
 read -r _ || true
 
@@ -34,6 +38,7 @@ esac
 if [ "${DRY_RUN:-0}" = 1 ]; then
   printf 'DRY RUN: the %s address looks right (host %s). Nothing was stored.\n' "$KIND" "$HOST"
 else
+  gcloud secrets describe "$SECRET" --project="$PROJECT_ID" >/dev/null 2>&1 || die "The secret $SECRET does not exist yet. Run scripts/setup-il-instance.sh first (docs/OPS.md, Israeli instance)."
   printf '%s' "$VALUE" | gcloud secrets versions add "$SECRET" --project="$PROJECT_ID" --data-file=- >/dev/null
   printf 'Stored the %s address in Secret Manager as %s (host %s).\n' "$KIND" "$SECRET" "$HOST"
 fi
