@@ -1,0 +1,41 @@
+{# The Countries page (CS4): a card for each country with its own site, what that site offers, and a way to ask for another country. While one deploy serves both countries each card is the country switch; on a country's own site the others are plain links to their addresses. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Countries" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Better Volunteer has a site for each country. Choose yours, or ask us to come to yours." %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'core/countries.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Countries" %}</p>
+  <h1 id="page-title">{% translate "One site for each country" %}</h1>
+  <p class="lead">{% translate "Each country has its own site, with its own volunteers, nonprofits and rewards, so what you see is near you." %}</p>
+</section>
+<div class="countries-body">
+  <ul class="countries">
+    {% for entry in entries %}
+    <li class="card country"{% if entry.current %} aria-current="true"{% endif %}>
+      <h2>{{ entry.name }}</h2>
+      <p class="country-brand"><span lang="{{ entry.brand_lang }}" dir="{{ entry.brand_dir }}">{{ entry.brand }}</span></p>
+      <p class="country-langs"><span class="country-langs-label">{% translate "Languages" %}</span> {% for lang in entry.languages %}<span lang="{{ lang.code }}" dir="{{ lang.dir }}">{{ lang.name }}</span>{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+      {% if entry.action == "home" or entry.current %}
+      <p class="country-here">{% translate "You are on this site." %}</p>
+      {% elif entry.action == "link" %}
+      <a class="btn btn-primary" href="{{ entry.url }}">{% blocktranslate trimmed with name=entry.name %}Go to the site for {{ name }}{% endblocktranslate %}</a>
+      {% else %}{% url 'market' as market_url %}{% if market_url %}
+      <form method="post" action="{{ market_url }}">
+        <input type="hidden" name="next" value="{{ entry.url }}">
+        <button class="btn btn-primary" type="submit" name="market" value="{{ entry.code }}">{% blocktranslate trimmed with name=entry.name %}Go to the site for {{ name }}{% endblocktranslate %}</button>
+      </form>
+      {% endif %}{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% if ask_url %}
+  <section class="card country-ask" aria-labelledby="ask-title">
+    <h2 id="ask-title">{% translate "Bring Better Volunteer to your country" %}</h2>
+    <p>{% translate "Better Volunteer starts in the United States and Israel. Tell us which country you would like next." %}</p>
+    <a class="btn btn-ghost" href="{{ ask_url }}">{% translate "Tell us your country" %}</a>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

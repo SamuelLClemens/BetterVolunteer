@@ -10,7 +10,7 @@ from django.views.decorators.cache import never_cache, patch_cache_control
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
-from apps.core import markets
+from apps.core import country, markets
 from apps.events import services as event_services
 from apps.external import services as external
 from apps.jobs import config as jobs_config
@@ -66,6 +66,7 @@ def index(request):
         "unit": find.unit,
         "radius_km": find.radius_km,
         "saved_on": saved.enabled(),
+        "rest_from": country.rest(market).from_hour if find.dow == "rest" else None,
     }
     if find.tab == "opportunities":
         done = _opportunities(request, find, context)

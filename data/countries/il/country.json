@@ -1,0 +1,7 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "What differs between countries besides language (slice CS4; apps/core/country.py; docs/MASTER-PLAN.md 6.2). distance: the unit distances are shown in (mi or km), the radii a search offers and the one chosen at first (they moved here from data/nearme.json and data/jobs.json). week: the day a calendar's week starts on and the days of the weekend, by name (they moved here from data/find.json). time_zones: the zones a nonprofit picks from when it posts a day, the first being the default; every day then shows in its own zone with the zone's abbreviation, wherever the reader is (the labels are in apps/events/models.py). The days of rest are in holidays.json beside this file.",
+  "distance": {"unit": "km", "radii": [5, 10, 25, 50], "default": 25},
+  "week": {"first_day": "sunday", "weekend": ["friday", "saturday"]},
+  "time_zones": ["Asia/Jerusalem"]
+}

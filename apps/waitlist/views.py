@@ -12,6 +12,7 @@ from apps.accounts.models import DOORS
 
 from . import config, invites, services, throttle
 from .forms import JoinForm, PartnerForm, RemoveForm, partner_initial
+from .models import COUNTRIES
 
 HONEYPOT = "wl_extra"  # a field people never see; a script that fills every field fills it
 DOOR_CODES = {code for code, _label in DOORS}
@@ -24,13 +25,14 @@ def _noindex(response):
 
 
 def _initial(request):
-    """What the form starts with: the door from `?as=` (a join page sends it), the page's language, Israel for Hebrew."""
+    """What the form starts with: the door from `?as=` (a join page sends it), the country from `?country=`, the page's language, Israel for Hebrew."""
     door = request.POST.get("door") or request.GET.get("as")
     language = get_language() or "en"
+    asked = request.GET.get("country")  # the Countries page sends "other" (CS4)
     return {
         "door": door if door in DOOR_CODES else "member",
         "language": language if language in dict(settings.LANGUAGES) else "en",
-        "country": "IL" if language == "he" else "",
+        "country": asked if asked in dict(COUNTRIES) else "IL" if language == "he" else "",
         "email": request.POST.get("email", ""),
     }
 

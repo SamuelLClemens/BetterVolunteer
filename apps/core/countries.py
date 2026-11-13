@@ -1,0 +1,59 @@
+"""The Countries page (slice CS4, docs/MASTER-PLAN.md 6.6): each country Better Volunteer runs in, the languages its site offers and where to go to reach it. On a country's own site (BV_COUNTRY) its card says so and the other cards lead to those countries' own addresses; while one deploy still serves both countries (BV_COUNTRY unset) each card is the country switch, so nobody is sent to an address that does not yet hold their data."""
+
+from django.urls import NoReverseMatch, reverse
+from django.utils.http import urlencode
+from django.utils.translation import get_language_info
+
+from . import languages, markets
+
+
+def offered(entry):
+    """The languages a country's site offers people now, its default first: the live ones, and its default one while it is a draft where the country's file says the site stands it in (Israel, Hebrew)."""
+    stands_in = bool(entry.get("default_may_be_draft"))
+    return [
+        code
+        for position, code in enumerate(entry["languages"])
+        if languages.is_live(code) or (position == 0 and stands_in)
+    ]
+
+
+def _direction(code):
+    return "rtl" if get_language_info(code)["bidi"] else "ltr"
+
+
+def entries(request):
+    """One card for each country in menu order: its name, its product name there, the languages its site offers, whether it is this site, and what the card does (`home`: this is the site; `link`: go to the country's own address; `switch`: the country switch, while this deploy serves both)."""
+    here, alone = markets.of(request), markets.instance()
+    cards = []
+    for code in markets.MARKETS:
+        entry = markets.config()["markets"][code]
+        action = "switch" if not alone else "home" if code == alone else "link"
+        cards.append(
+            {
+                "code": code,
+                "name": markets.name(code),
+                "brand": entry["brand"],
+                "brand_lang": entry["brand_lang"],
+                "brand_dir": _direction(entry["brand_lang"]),
+                "languages": [
+                    {
+                        "code": lang,
+                        "name": get_language_info(lang)["name_local"],
+                        "dir": _direction(lang),
+                    }
+                    for lang in offered(entry)
+                ],
+                "current": code == here,
+                "action": action,
+                "url": f"https://{entry['host']}/" if action == "link" else reverse("pages:home"),
+            }
+        )
+    return cards
+
+
+def ask_url():
+    """The waiting list with "Another country" chosen, or "" where the waiting list has no address."""
+    try:
+        return reverse("waitlist:join") + "?" + urlencode({"country": "other"})
+    except NoReverseMatch:
+        return ""

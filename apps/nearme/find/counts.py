@@ -56,7 +56,7 @@ def facets(find, scope, with_skills):
         ("length", [p for p in calfilter.LENGTHS if p[0]]),
         ("need", NEEDS),
         ("part", [p for p in calfilter.PARTS if p[0]]),
-        ("dow", options.DOWS),
+        ("dow", options.dows(find.market)),
         ("good", options.good_for()),
         ("lang", options.languages()),
     ]

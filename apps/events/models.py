@@ -9,6 +9,7 @@ from django.urls import reverse
 from django.utils.timezone import now
 from django.utils.translation import gettext_lazy as _
 
+from apps.core import country
 from apps.orgs.models import COUNTRIES, Organization
 
 STATUSES = [("published", _("Open")), ("cancelled", _("Cancelled"))]
@@ -31,7 +32,7 @@ NEEDS = [
     ("people", _("Working with people")),
     ("skills", _("A particular skill")),
 ]  # what a day asks of volunteers; empty means the team did not say (calendar filter "Need")
-DEFAULT_TIMEZONE = {"IL": "Asia/Jerusalem", "US": "America/New_York"}
+DEFAULT_TIMEZONE = {code: country.default_time_zone(code) for code in country.codes()}  # CS4
 MIN_RADIUS, MAX_RADIUS, DEFAULT_RADIUS = 25, 1000, 150  # metres around the venue pin
 MODES = [
     ("instant", _("Instant: people are confirmed at once")),

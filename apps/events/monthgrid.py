@@ -9,6 +9,8 @@ from django.utils import dateformat, dates
 from django.utils.http import urlencode
 from django.utils.translation import get_language, gettext, ngettext, pgettext
 
+from apps.core import country
+
 MONTHS_BACK = 12  # the calendar opens this many months before the current one ...
 MONTHS_FORWARD = 24  # ... and this many after it
 SUNDAY_FIRST = frozenset({"en", "he", "ar", "hi"})  # every other language starts its week on Monday
@@ -40,8 +42,10 @@ class Cell:
         return "date" if self.is_today else "true" if self.is_selected else ""
 
 
-def first_weekday(language=None):
-    """Python's weekday number (Monday 0 to Sunday 6) that starts the week in this language."""
+def first_weekday(language=None, market=None):
+    """Python's weekday number (Monday 0 to Sunday 6) that starts the week: the country's when a market is named (data/countries/<cc>/country.json, slice CS4), else this language's."""
+    if market:
+        return country.first_weekday(market)
     code = (language or get_language() or "en").lower()
     sunday = code in SUNDAY_FIRST or code.split("-")[0] in SUNDAY_FIRST
     return calendar.SUNDAY if sunday else calendar.MONDAY
@@ -95,9 +99,9 @@ def query(month, day=None, mine=False, view="month", extra=None):
     return f"?{urlencode(params, doseq=True)}"
 
 
-def headings(language=None):
+def headings(language=None, market=None):
     """[(full name, short name)] of the weekdays in the order the week runs, in the active language."""
-    start = first_weekday(language)
+    start = first_weekday(language, market)
     return [(dates.WEEKDAYS[d % 7], dates.WEEKDAYS_ABBR[d % 7]) for d in range(start, start + 7)]
 
 
@@ -112,19 +116,19 @@ def label(day, count):
     ) % {"date": when, "count": count}
 
 
-def weeks(month, language=None):
+def weeks(month, language=None, market=None):
     """The month as whole weeks of dates; the first and last weeks run into the neighbouring months."""
-    return calendar.Calendar(first_weekday(language)).monthdatescalendar(*month)
+    return calendar.Calendar(first_weekday(language, market)).monthdatescalendar(*month)
 
 
-def grid(month, found, today, selected, mine, language=None, extra=None):
+def grid(month, found, today, selected, mine, language=None, extra=None, market=None):
     """The month as whole weeks of cells; `found` is {date: [volunteer days]} for every date shown.
 
     A cancelled day does not count toward a cell (the day list still shows it as cancelled).
     """
     first, last = allowed(today)
     rows = []
-    for week in weeks(month, language):
+    for week in weeks(month, language, market):
         cells = []
         for day in week:
             open_days = [event for event in found.get(day, []) if not event.is_cancelled]

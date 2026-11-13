@@ -64,6 +64,16 @@
   gap: 0 var(--s-2);
 }
 
+.footer-market .countries-link {
+  display: flex;
+  justify-content: center;
+}
+
+.footer-market .countries-link a {
+  color: var(--text-muted);
+  text-decoration: underline;
+}
+
 .footer-market button {
   inline-size: auto;
   min-inline-size: 44px;

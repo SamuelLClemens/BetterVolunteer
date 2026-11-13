@@ -114,12 +114,14 @@ GOOD_MARKETS = {"default": "US", "markets": {"US": {"languages": ["en", "es"]}}}
 
 
 def run_guard(languages_data, pending, markets_data=GOOD_MARKETS):
-    files = ["data/languages.json", "data/markets.json"]
+    codes = list(markets_data["markets"])
     docs = {
         "data/languages.json": json.dumps({"languages": languages_data}),
-        "data/markets.json": json.dumps(markets_data),
+        "data/markets.json": json.dumps({"default": markets_data["default"], "markets": codes}),
     }
-    return load_guard().check_languages(docs.__getitem__, files, pending)
+    for code, entry in markets_data["markets"].items():  # CS4: one file for each market
+        docs[f"data/countries/{code.lower()}/market.json"] = json.dumps(entry)
+    return load_guard().check_languages(docs.__getitem__, list(docs), pending)
 
 
 def test_the_guard_fails_when_a_live_language_is_below_100_percent():
@@ -159,6 +161,7 @@ def test_the_guard_runs_on_the_real_catalogues_and_passes():
     guard = load_guard()
     files = [str(p.relative_to(ROOT)) for p in ROOT.glob("apps/*/locale/*/LC_MESSAGES/django.po")]
     files += ["data/languages.json", "data/markets.json"]
+    files += [f"data/countries/{code}/market.json" for code in ("us", "il")]
     errors, _note = guard.check_i18n(
         files, lambda rel: (ROOT / rel).read_text(encoding="utf-8"), False
     )

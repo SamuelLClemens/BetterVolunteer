@@ -175,7 +175,11 @@ def test_israel_uses_kilometres_hebrew_cities_and_a_friday_saturday_weekend(clie
     page = get(client, "IL")
     assert page.context["find"].unit == "km" and "25 km" in page.content.decode()
     assert set(titles(page)) == {"Tel Aviv kitchen", "Tel Aviv Sunday", "חיפה"}
-    assert counts(page, "dow") == {"weekday": 2, "weekend": 1}  # Friday counts, Sunday does not
+    assert counts(page, "dow") == {
+        "weekday": 2,
+        "weekend": 1,
+        "rest": 3,
+    }  # Friday counts, Sunday does not; none is in Shabbat (CS4)
     assert titles(get(client, "IL", dow="weekend")) == ["Tel Aviv kitchen"]
     hebrew = get(client, "IL", near="חיפה", within="10")
     assert titles(hebrew) == ["חיפה"] and "km" in hebrew.context["page"].cards[0].away

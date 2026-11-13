@@ -1,10 +1,9 @@
 {
   "_status": "DRAFT: founder to confirm",
-  "_about": "Numbers and switches of the Find page (slice FD1, apps/find). page_size: opportunities listed per page; max_pages: how far Next goes. skills_min_share: the Skills filter shows only once this share of the market's upcoming opportunities name a skill (the owner's 20 percent, 2026-11-13). weekend: ISO weekdays (1 Monday to 7 Sunday) that count as the weekend in each market. good_for: which Good for values may be set and filtered; families and teens are OFF (enabled false) until legal item 115 is answered, because they speak of children and young people while accounts are for adults. saved: the saved search and its digest email; max_per_member saved searches, at most digest_items opportunities in one digest, at most digests_per_member_per_day digests to one member in 24 hours, and enabled switches the whole feature (the daily email ceiling of data/notify.json still applies; legal item 116).",
+  "_about": "Numbers and switches of the Find page (slice FD1, apps/find). page_size: opportunities listed per page; max_pages: how far Next goes. skills_min_share: the Skills filter shows only once this share of the market's upcoming opportunities name a skill (the owner's 20 percent, 2026-11-13). The weekend of each country and the days of rest Find leaves out for \"Not on Shabbat or holidays\" are in data/countries/<cc>/ since slice CS4. good_for: which Good for values may be set and filtered; families and teens are OFF (enabled false) until legal item 115 is answered, because they speak of children and young people while accounts are for adults. saved: the saved search and its digest email; max_per_member saved searches, at most digest_items opportunities in one digest, at most digests_per_member_per_day digests to one member in 24 hours, and enabled switches the whole feature (the daily email ceiling of data/notify.json still applies; legal item 116).",
   "page_size": 20,
   "max_pages": 10,
   "skills_min_share": 0.2,
-  "weekend": {"US": [6, 7], "IL": [5, 6]},
   "good_for": {"groups": true, "access": true, "families": false, "teens": false},
   "saved": {"enabled": true, "max_per_member": 5, "digest_items": 5, "digests_per_member_per_day": 2}
 }

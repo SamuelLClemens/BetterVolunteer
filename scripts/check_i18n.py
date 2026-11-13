@@ -13,7 +13,7 @@ def locale_of(code):
 
 
 def check_languages(read, files, pending):
-    """Errors for data/languages.json and data/markets.json: a live language is 100% translated and reviewed; every market offers only known languages, its default first."""
+    """Errors for data/languages.json and data/markets.json (with each market's data/countries/<cc>/market.json): a live language is 100% translated and reviewed; every market offers only known languages, its default first."""
     if "data/languages.json" not in files or "data/markets.json" not in files:
         return ["data/languages.json and data/markets.json are required (slice L5a)"]
     try:
@@ -42,11 +42,18 @@ def check_languages(read, files, pending):
                 )
     if languages.get(SOURCE, {}).get("status") != "live":
         errors.append("languages.json: en is the source language and must be live")
-    if markets.get("default") not in markets.get("markets", {}):
+    codes = markets.get("markets", [])
+    if markets.get("default") not in codes:
         errors.append("markets.json: default must be one of the markets")
-    for code, market in markets.get("markets", {}).items():
-        offered = market.get("languages", [])
-        if not offered or any(lang not in languages for lang in offered):
+    for code in codes:  # each market's own entry is its country's market.json (slice CS4)
+        name = "data/countries/%s/market.json" % code.lower()
+        try:
+            offered = json.loads(read(name)).get("languages", []) if name in files else None
+        except ValueError:
+            offered = None
+        if offered is None:
+            errors.append("markets.json: %s needs a valid %s" % (code, name))
+        elif not offered or any(lang not in languages for lang in offered):
             errors.append(
                 "markets.json: %s offers a language that languages.json does not list" % code
             )
