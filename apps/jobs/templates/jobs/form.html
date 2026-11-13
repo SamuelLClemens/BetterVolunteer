@@ -1,0 +1,15 @@
+{# Post or change a job opening (the team of an approved nonprofit). #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% if job %}{{ job.title }}{% else %}{% translate "Post a job opening" %}{% endif %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% if job %}{% translate "Change a job opening" %}{% else %}{% translate "Post a job opening" %}{% endif %}</h1>
+<p class="auth-intro">{% translate "Applicants go to your own page or contact. Better Volunteer stores no application. The opening disappears by itself on its end date." %}</p>
+<form class="form" method="post" action="{% if job %}{% url 'jobs:edit' org=org.slug pk=job.pk %}{% else %}{% url 'jobs:new' org=org.slug %}{% endif %}">
+  {% csrf_token %}
+  {% include "accounts/_fields.html" %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Save" %}</button></div>
+</form>
+<p class="aside"><a href="{% url 'jobs:manage' org=org.slug %}">{% translate "Back to your job openings" %}</a></p>
+{% endblock %}

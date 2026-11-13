@@ -1,0 +1,15 @@
+{# A signed-in member reports a job opening: one reason from a fixed list. #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Report this opening" %} · {{ block.super }}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Report this opening" %}</h1>
+<p class="auth-intro">{% blocktranslate with title=job.title %}You are reporting “{{ title }}”. Our team looks at every report.{% endblocktranslate %}</p>
+<form class="form" method="post" action="{% url 'jobs:report' pk=job.pk %}">
+  {% csrf_token %}
+  {% include "accounts/_fields.html" %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Send report" %}</button></div>
+</form>
+<p class="aside"><a href="{{ job.get_absolute_url }}">{% translate "Back to the opening" %}</a></p>
+{% endblock %}
