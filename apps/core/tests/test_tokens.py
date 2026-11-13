@@ -1,4 +1,4 @@
-"""The design tokens are measured, not eyeballed: every oklch() colour is inside sRGB, every text pair reaches 7:1 (WCAG AAA) and every graphic pair 3:1 in both themes, the hex fallback matches the light theme, and no sheet uses an undefined token."""
+"""The design tokens are measured, not eyeballed: every oklch() colour is inside sRGB, every text pair reaches 7:1 (WCAG AAA) and every graphic pair 3:1 in both themes, the hex fallback matches the light theme, each of the three tracks (TR1) is measured in both themes, and no sheet uses an undefined token."""
 
 import re
 from pathlib import Path
@@ -31,6 +31,21 @@ def test_every_text_colour_reaches_seven_to_one_on_every_surface_it_sits_on(them
     assert len(rows) >= len(colour.TEXT_PAIRS) + len(colour.BAND_PAIRS)
     assert colour.READING_RATIO == 7.0
     assert [row[:2] for row in rows if row[2] < 7.0] == []
+
+
+@pytest.mark.parametrize("theme", THEMES)
+@pytest.mark.parametrize("track", colour.TRACKS)
+def test_each_track_is_measured_in_both_themes(theme, track):
+    """TR1: the ink on the track's fill, its text and bar colour on every surface, and its fill and text colour on a band's ink all reach 7:1."""
+    wanted = {
+        (f"--on-track-{track}", f"--track-{track}"),
+        *((f"--track-{track}-text", surface) for surface in colour.SURFACES),
+        (f"--track-{track} (dark, in a band)", "--c-ink"),
+        (f"--track-{track}-text (dark, in a band)", "--c-ink"),
+    }
+    rows = {row[:2]: row for row in colour.report(theme)}
+    assert wanted <= set(rows)
+    assert [pair for pair in sorted(wanted) if rows[pair][2] < colour.READING_RATIO] == []
 
 
 def test_every_oklch_colour_is_inside_srgb():

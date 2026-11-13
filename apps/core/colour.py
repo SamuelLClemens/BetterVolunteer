@@ -175,6 +175,9 @@ def gamut_errors(path=TOKENS_CSS):
     ]
 
 
+# The three track colour themes (TR1), in the order of the doors on the home page; the same names as `nav.TRACKS`.
+TRACKS = ("volunteer", "nonprofit", "business")
+SURFACES = ("--bg", "--surface", "--surface-2")
 # Pairs the design must keep readable, in both themes: text on its background (7:1, AAA), graphics and
 # field edges against the page (3:1). Teal is a fill, not a line, on the light page, so only its
 # dark-theme edge is measured (its ink on it is measured as text).
@@ -193,9 +196,9 @@ TEXT_PAIRS = [
     ("--link", "--surface-2"),
     ("--on-accent", "--accent"),
     ("--on-coral", "--c-coral"),
-    ("--on-role-volunteer", "--role-volunteer"),
-    ("--on-role-nonprofit", "--role-nonprofit"),
-    ("--on-role-business", "--role-business"),
+    # each track's ink on its fill, and its text and bar colour on every surface
+    *[(f"--on-track-{t}", f"--track-{t}") for t in TRACKS],
+    *[(f"--track-{t}-text", s) for t in TRACKS for s in SURFACES],
 ]
 # The page head, the closing band and the hero are dark in both themes: the text colours of the dark theme sit on the ink.
 BAND_PAIRS = [
@@ -205,17 +208,19 @@ BAND_PAIRS = [
     ("--accent-text", "--c-ink"),
     ("--text", "--duo-dark"),
     ("--text-muted", "--duo-dark"),
+    # a track's fill and text colour on the ink: a band's heading and glow
+    *[(f"--track-{t}{kind}", "--c-ink") for t in TRACKS for kind in ("", "-text")],
 ]
 EDGE_PAIRS = [
     ("--focus", "--bg"),
     ("--focus", "--surface"),
     ("--border-strong", "--bg"),
     ("--border-strong", "--surface"),
-    ("--role-nonprofit", "--bg"),
-    ("--role-business", "--bg"),
-    ("--role-volunteer", "--bg"),
+    ("--track-nonprofit", "--bg"),
+    ("--track-business", "--bg"),
+    ("--track-volunteer", "--bg"),
 ]
-EDGE_EXEMPT = {("light", "--role-volunteer", "--bg")}
+EDGE_EXEMPT = {("light", "--track-volunteer", "--bg")}
 
 
 def report(theme, path=TOKENS_CSS):

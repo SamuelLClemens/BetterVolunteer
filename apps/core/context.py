@@ -1,4 +1,4 @@
-"""Template context for the shell: navigation for this person's context, the launch gates and languages of their market, the country switch, this page's address in each language the menu offers and the tags search engines and link previews read (`seo`)."""
+"""Template context for the shell: navigation for this person's context, the launch gates and languages of their market, the country switch, the page's colour track, this page's address in each language the menu offers and the tags search engines and link previews read (`seo`)."""
 
 from django.conf import settings
 from django.urls import reverse, translate_url
@@ -6,7 +6,7 @@ from django.utils.translation import get_language, get_language_info
 
 from . import markets, seo
 from .launch import gates_for
-from .nav import ACCOUNT_MENU, context_of, current, existing, items_for, next_query
+from .nav import ACCOUNT_MENU, context_of, current, existing, items_for, next_query, track_of
 
 
 def shell(request):
@@ -70,6 +70,7 @@ def shell(request):
         "invite_only": settings.INVITE_ONLY,
         "nonprofit_open": settings.NONPROFIT_OPEN,  # nonprofits may join ahead of volunteers (L8a)
         "next_query": next_qs,
+        "track": track_of(request),  # the colour theme of this page (TR1): data-track on <body>
         "nav_top": [entry for entry in nav if entry["show"] != "bar"],
         "nav_bar": bar if len(bar) >= 2 else [],  # one tab is not navigation
         "lang_short": short,

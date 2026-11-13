@@ -88,6 +88,7 @@ def _register(request, form, result):
 def page(request, org):
     """The organization's public page: visible once approved; until then only its own team sees it."""
     org = get_object_or_404(Organization, slug=org)
+    request.track = org.kind  # the page wears its organisation's colours (TR1), whoever looks
     role = services.role_of(request.user, org)
     if not org.is_approved and role is None:
         raise Http404

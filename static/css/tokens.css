@@ -23,13 +23,16 @@
   --c-yellow: oklch(0.83 0.12 90);
   --c-orange: oklch(0.735 0.14 62);
   --c-red: oklch(0.445 0.155 31);
-  /* Roles: a volunteer is sky blue, a nonprofit brick red, a business dusk blue; text on each colour */
-  --role-volunteer: var(--c-sky);
-  --role-nonprofit: var(--c-cape);
-  --role-business: light-dark(var(--c-blue), var(--dark-business));
-  --on-role-volunteer: oklch(0.17 0.03 258);
-  --on-role-nonprofit: light-dark(oklch(1 0 0), var(--dark-on));
-  --on-role-business: light-dark(oklch(1 0 0), var(--dark-on));
+  /* Tracks (TR1): a volunteer is sky blue, a nonprofit brick red, a business dusk blue. Each has its fill, the ink on the fill and the colour for text and bars on the page (7:1 on every surface). A page takes one track through data-track (rules at the end of this file); visitors and members are volunteers, so these are the defaults. */
+  --track-volunteer: var(--c-sky);
+  --track-nonprofit: var(--c-cape);
+  --track-business: light-dark(var(--c-blue), var(--dark-business));
+  --on-track-volunteer: oklch(0.17 0.03 258);
+  --on-track-nonprofit: light-dark(oklch(1 0 0), var(--dark-on));
+  --on-track-business: light-dark(oklch(1 0 0), var(--dark-on));
+  --track-volunteer-text: light-dark(var(--c-sky-deep), var(--dark-link));
+  --track-nonprofit-text: var(--c-cape);
+  --track-business-text: light-dark(oklch(0.43 0.14 268), var(--dark-business));
 
   /* Hero photograph: it keeps its own colour and a deep blue wash is multiplied over it, dark enough that white text reads at 7:1 on the white clouds. Dark end (behind the photo while it loads), then the stops of the wash from the text outward */
   --duo-dark: oklch(0.26 0.1 262);
@@ -73,9 +76,9 @@
   --border: light-dark(oklch(0.9 0.01 90), var(--dark-border));
   --border-strong: light-dark(oklch(0.58 0.025 258), var(--dark-border-strong));
   --focus: light-dark(var(--c-sky-deep), var(--dark-link));
-  --accent: var(--c-sky);
-  --accent-text: light-dark(var(--c-sky-deep), var(--dark-link));
-  --on-accent: oklch(0.17 0.03 258);
+  --accent: var(--track-volunteer);
+  --accent-text: var(--track-volunteer-text);
+  --on-accent: var(--on-track-volunteer);
   --link: light-dark(oklch(0.42 0.134 252), var(--dark-link));
   --glass: var(--bg);
   --shadow-1: 0 1px 2px light-dark(oklch(0.25 0.03 258 / 0.1), oklch(0 0 0 / 0.4));
@@ -145,12 +148,15 @@
     --c-yellow: #e6c465;
     --c-orange: #e79340;
     --c-red: #972213;
-    --role-volunteer: #57aee8;
-    --role-nonprofit: #972213;
-    --role-business: #3852a7;
-    --on-role-volunteer: #07101c;
-    --on-role-nonprofit: #ffffff;
-    --on-role-business: #ffffff;
+    --track-volunteer: #57aee8;
+    --track-nonprofit: #972213;
+    --track-business: #3852a7;
+    --on-track-volunteer: #07101c;
+    --on-track-nonprofit: #ffffff;
+    --on-track-business: #ffffff;
+    --track-volunteer-text: #004e8f;
+    --track-nonprofit-text: #972213;
+    --track-business-text: #2f479b;
     --duo-dark: #061f53;
     --duo-core: #093da1;
     --duo-mid: #154aa0;
@@ -212,11 +218,14 @@
         --c-cape: var(--dark-cape);
         --c-pink: var(--dark-cape);
         --c-coral: var(--dark-cape);
-        --role-nonprofit: var(--dark-cape);
-        --role-business: var(--dark-business);
+        --track-nonprofit: var(--dark-cape);
+        --track-business: var(--dark-business);
+        --track-volunteer-text: var(--dark-link);
+        --track-nonprofit-text: var(--dark-cape);
+        --track-business-text: var(--dark-business);
         --on-coral: var(--dark-on);
-        --on-role-nonprofit: var(--dark-on);
-        --on-role-business: var(--dark-on);
+        --on-track-nonprofit: var(--dark-on);
+        --on-track-business: var(--dark-on);
         --plan-slate: #a3adbf;
         --plan-slate-ink: #141414;
         --plan-slate-mark: #a3adbf;
@@ -250,9 +259,33 @@
   --c-cape: var(--dark-cape);
   --c-pink: var(--dark-cape);
   --c-coral: var(--dark-cape);
-  --role-nonprofit: var(--dark-cape);
-  --role-business: var(--dark-business);
+  --track-nonprofit: var(--dark-cape);
+  --track-business: var(--dark-business);
+  --track-volunteer-text: var(--dark-link);
+  --track-nonprofit-text: var(--dark-cape);
+  --track-business-text: var(--dark-business);
   --on-coral: var(--dark-on);
-  --on-role-nonprofit: var(--dark-on);
-  --on-role-business: var(--dark-on);
+  --on-track-nonprofit: var(--dark-on);
+  --on-track-business: var(--dark-on);
+}
+
+/* One track per page (TR1): data-track picks the fill, ink and text colour that buttons, active tabs, chips and bars (--accent*) and page heads, bands and cards (--tone) already read; a volunteer page keeps the defaults above. The dark regions read the tokens again inside themselves, so a browser without light-dark() gets their plain dark values: name a new dark region in the rule above and in both rules below. The filled button's hover moves away from its ink: toward white on a volunteer, toward the page text on the other two. */
+[data-track="nonprofit"],
+[data-track="nonprofit"] :is(.page-head, .band, .hero) {
+  --accent: var(--track-nonprofit);
+  --on-accent: var(--on-track-nonprofit);
+  --accent-text: var(--track-nonprofit-text);
+  --tone: var(--track-nonprofit);
+  --on-tone: var(--on-track-nonprofit);
+  --hover-tint: var(--text);
+}
+
+[data-track="business"],
+[data-track="business"] :is(.page-head, .band, .hero) {
+  --accent: var(--track-business);
+  --on-accent: var(--on-track-business);
+  --accent-text: var(--track-business-text);
+  --tone: var(--track-business);
+  --on-tone: var(--on-track-business);
+  --hover-tint: var(--text);
 }

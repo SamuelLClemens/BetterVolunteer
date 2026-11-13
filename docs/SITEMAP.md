@@ -13,6 +13,8 @@ does not exist yet.
 - Navigation follows the context: visitor (signed out), member (signed in), and nonprofit or
   business (inside `/o/<org>/manage/`, where the organisation views set `request.org`, C2).
   The context comes from the URL, so links, bookmarks and the back button always work.
+- Colour: every page has one track (TR1): volunteer for visitors and members, nonprofit or business inside an
+  organisation's manage pages and on the doors' own pages (`PAGE_TRACK` in `apps/core/nav.py`).
 
 ## Fast paths (taps from the landing page)
 - Volunteer: door → opportunities near you (1) → a volunteer day (2) → Join. Looking needs no

@@ -128,7 +128,7 @@ section[id] {
 }
 
 .btn-primary:hover {
-  background: color-mix(in oklab, var(--accent) 86%, var(--c-white));
+  background: color-mix(in oklab, var(--accent) 86%, var(--hover-tint, var(--c-white)));
   box-shadow: var(--shadow-2);
 }
 

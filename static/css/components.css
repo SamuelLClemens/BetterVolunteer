@@ -1,17 +1,17 @@
-/* Shared page parts: audience tones, page header band, sections, cards, numbered steps, closing band, empty state, cross-links (surfaces and tones of design system v2). */
+/* Shared page parts: audience tones (the track colours; a page's own track is set by data-track), page header band, sections, cards, numbered steps, closing band, empty state, cross-links (surfaces and tones of design system v2). */
 .for-volunteers {
-  --tone: var(--role-volunteer);
-  --on-tone: var(--on-role-volunteer);
+  --tone: var(--track-volunteer);
+  --on-tone: var(--on-track-volunteer);
 }
 
 .for-nonprofits {
-  --tone: var(--role-nonprofit);
-  --on-tone: var(--on-role-nonprofit);
+  --tone: var(--track-nonprofit);
+  --on-tone: var(--on-track-nonprofit);
 }
 
 .for-businesses {
-  --tone: var(--role-business);
-  --on-tone: var(--on-role-business);
+  --tone: var(--track-business);
+  --on-tone: var(--on-track-business);
 }
 
 .page-head {
@@ -174,7 +174,7 @@ a.card:hover,
   padding: var(--s-8) var(--s-4);
   background-color: var(--c-ink);
   background:
-    radial-gradient(40rem 16rem at 50% 120%, color-mix(in oklab, var(--c-teal) 28%, transparent), transparent 70%),
+    radial-gradient(40rem 16rem at 50% 120%, color-mix(in oklab, var(--tone, var(--c-teal)) 28%, transparent), transparent 70%),
     var(--c-ink);
   color: var(--text);
   text-align: center;
@@ -182,7 +182,7 @@ a.card:hover,
 
 .band h2 {
   margin-block-start: 0;
-  color: var(--c-teal);
+  color: var(--tone, var(--c-teal));
   font-size: var(--fs-4);
 }
 

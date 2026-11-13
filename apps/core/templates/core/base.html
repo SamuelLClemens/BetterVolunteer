@@ -51,7 +51,7 @@
   <link rel="stylesheet" href="{% static 'css/forms.css' %}">
   {% block styles %}{% endblock %}
 </head>
-<body{% if nav_bar %} class="has-bar"{% endif %}>
+<body{% if nav_bar %} class="has-bar"{% endif %} data-track="{{ track }}">
   <a class="skip-link" href="#main">{% translate "Skip to content" %}</a>
   {% include "core/_header.html" %}
   {% include "core/_messages.html" %}
