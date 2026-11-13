@@ -55,7 +55,7 @@ class Find:
         self.online = data.get("online") == "1"
         self.date_from = _day(data.get("from", ""))
         self.date_to = _day(data.get("to", ""))
-        self.dow = _pick(data.get("dow", ""), dict(options.DOWS))
+        self.dow = _pick(data.get("dow", ""), dict(options.dows(market)))
         self.part = _pick(data.get("part", ""), {k for k, _x in calfilter.PARTS if k})
         self.commit = _pick(data.get("commit", ""), dict(options.COMMITS))
         self.length = _pick(data.get("length", ""), {k for k, _x in calfilter.LENGTHS if k})

@@ -1,6 +1,6 @@
 {
   "_status": "DRAFT: founder to confirm",
-  "_about": "Job openings at nonprofits (slice J1, apps/jobs). enabled is the switch: false makes every jobs page a 404 (a pull request flips it, after legal items 80 to 84). max_active_per_org: open postings one nonprofit may have at once. default_days and max_days: how long an opening runs before it disappears by itself. max_results: the most openings one list shows; max_scan: the most openings looked at for one search. reports_per_day: the most reports one member may send in a day. radius: the distances offered, in miles for the United States and kilometres for Israel. Applications always go to the nonprofit's own page or contact; Better Volunteer stores no applicant data.",
+  "_about": "Job openings at nonprofits (slice J1, apps/jobs). enabled is the switch: false makes every jobs page a 404 (a pull request flips it, after legal items 80 to 84). max_active_per_org: open postings one nonprofit may have at once. default_days and max_days: how long an opening runs before it disappears by itself. max_results: the most openings one list shows; max_scan: the most openings looked at for one search. reports_per_day: the most reports one member may send in a day. The distances offered and their unit (miles or kilometres) are in data/countries/<cc>/country.json since slice CS4. Applications always go to the nonprofit's own page or contact; Better Volunteer stores no applicant data.",
   "enabled": false,
   "max_active_per_org": 10,
   "default_days": 60,
@@ -8,10 +8,6 @@
   "max_results": 50,
   "max_scan": 500,
   "reports_per_day": 10,
-  "radius": {
-    "US": {"unit": "mi", "values": [5, 10, 25, 50], "default": 25},
-    "IL": {"unit": "km", "values": [5, 10, 25, 50], "default": 25}
-  },
   "reasons": [
     {"code": "scam", "label": "Looks like a scam or asks for money"},
     {"code": "discriminatory", "label": "Unfair or discriminatory wording"},

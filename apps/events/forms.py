@@ -9,8 +9,18 @@ from django.utils import timezone
 from django.utils.timezone import make_aware
 from django.utils.translation import gettext_lazy as _
 
+from apps.core import country
+
 from . import causes, recurrence
-from .models import DEFAULT_RADIUS, DEFAULT_TIMEZONE, MAX_RADIUS, MIN_RADIUS, NEEDS, Event
+from .models import (
+    DEFAULT_RADIUS,
+    DEFAULT_TIMEZONE,
+    MAX_RADIUS,
+    MIN_RADIUS,
+    NEEDS,
+    TIMEZONES,
+    Event,
+)
 
 PIN = re.compile(r"^\s*(-?\d{1,3}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*$")
 LOCAL = "%Y-%m-%dT%H:%M"  # what a datetime-local input sends and shows
@@ -24,6 +34,15 @@ def parse_pin(text):
         return None
     lat, lng = (Decimal(part).quantize(Decimal("0.000001")) for part in match.groups())
     return (lat, lng) if abs(lat) <= 90 and abs(lng) <= 180 else None
+
+
+def zone_choices(code):
+    """The time zones of a day form with the country's own first, in the order data/countries/<cc>/country.json gives them (the first is the default); a nonprofit may still pick another, for a day it holds elsewhere."""
+    own = country.time_zones(code)
+    named = dict(TIMEZONES)
+    return [(zone, named[zone]) for zone in own if zone in named] + [
+        pair for pair in TIMEZONES if pair[0] not in own
+    ]
 
 
 class DayForm(forms.ModelForm):
@@ -132,6 +151,7 @@ class DayForm(forms.ModelForm):
     def __init__(self, *args, org, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["causes"].choices = causes.choices()
+        self.fields["timezone"].choices = zone_choices(org.country)  # the country's own zones first
         self.times = []  # the days of a series (recurrence.occurrences); empty for a day that does not repeat
         event = self.instance
         if event.pk:

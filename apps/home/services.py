@@ -84,9 +84,12 @@ def split_today(joined, now):
 def month_calendar(user, today):
     """This month with a dot on each date the person joined a day; those dates link to the full calendar's "Mine" view."""
     month = (today.year, today.month)
-    shown = monthgrid.weeks(month)
+    market = (
+        user.country or None
+    )  # the week of the person's own country; none known: of their language
+    shown = monthgrid.weeks(month, market=market)
     found = days.days_between(user, shown[0][0], shown[-1][-1], only_mine=True, with_causes=False)
-    rows = monthgrid.grid(month, found, today, None, True)
+    rows = monthgrid.grid(month, found, today, None, True, market=market)
     base = reverse("events:calendar")
     for row in rows:
         for cell in row:
@@ -94,7 +97,7 @@ def month_calendar(user, today):
                 base + cell.url if cell.url and cell.count else None
             )  # the grid's links are relative to the calendar page
     link = base + monthgrid.query(month, mine=True)
-    return MiniMonth(date(*month, 1), monthgrid.headings(), rows, link)
+    return MiniMonth(date(*month, 1), monthgrid.headings(market=market), rows, link)
 
 
 def build(user, now=None, country=None):

@@ -6,6 +6,8 @@ from dataclasses import dataclass, field
 from functools import cache
 from pathlib import Path
 
+from apps.core import country
+
 logger = logging.getLogger(__name__)
 SOURCE = Path(__file__).resolve().parent.parent.parent / "data" / "jobs.json"
 
@@ -20,11 +22,8 @@ class Settings:
     max_scan: int = 500
     reports_per_day: int = 10
     units: dict = field(
-        default_factory=lambda: {
-            "US": ("mi", (5, 10, 25, 50), 25),
-            "IL": ("km", (5, 10, 25, 50), 25),
-        }
-    )
+        default_factory=country.units
+    )  # {country: (unit, radii, default)}: data/countries/<cc>/country.json
     reasons: tuple = (("other", "Something else"),)
 
 
@@ -40,10 +39,6 @@ def settings():
             max_results=max(1, min(int(data["max_results"]), 200)),
             max_scan=max(1, min(int(data["max_scan"]), 2000)),
             reports_per_day=max(1, int(data["reports_per_day"])),
-            units={
-                code: (row["unit"], tuple(int(v) for v in row["values"]), int(row["default"]))
-                for code, row in data["radius"].items()
-            },
             reasons=tuple((row["code"], row["label"]) for row in data["reasons"]),
         )
     except (OSError, ValueError, TypeError, KeyError, IndexError):

@@ -32,6 +32,7 @@ PAGES = (
     ("pages:levels", None),
     ("pages:plans", None),
     ("pages:privacy", None),
+    ("core:countries", None),  # CS4
     ("pages:about", "public:about"),
     ("pages:terms", "public:terms"),
     ("pages:accessibility", "public:accessibility"),

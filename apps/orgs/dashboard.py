@@ -103,7 +103,7 @@ def _causes(org):
 def month_calendar(org, today, link):
     """This month with a dot on each date the organization has a day; those dates lead to link (when there is one)."""
     month = (today.year, today.month)
-    shown = monthgrid.weeks(month)
+    shown = monthgrid.weeks(month, market=org.country)
     start, end = shown[0][0], shown[-1][-1]
     low = datetime.combine(start, time.min, tzinfo=UTC) - timedelta(days=1)  # a venue's clock runs
     high = datetime.combine(end, time.min, tzinfo=UTC) + timedelta(days=2)  # up to a day off UTC
@@ -112,11 +112,11 @@ def month_calendar(org, today, link):
         local = event.local_start.date()
         if start <= local <= end:
             found.setdefault(local, []).append(event)
-    rows = monthgrid.grid(month, found, today, None, False)
+    rows = monthgrid.grid(month, found, today, None, False, market=org.country)
     for row in rows:
         for cell in row:
             cell.url = link if cell.count and link else None
-    return MiniMonth(date(*month, 1), monthgrid.headings(), rows, link)
+    return MiniMonth(date(*month, 1), monthgrid.headings(market=org.country), rows, link)
 
 
 def build(org, now=None):

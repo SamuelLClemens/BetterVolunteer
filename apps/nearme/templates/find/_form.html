@@ -27,6 +27,7 @@
         {% if find.view != "month" %}<div class="field"><label for="f-from">{% translate "From" %}</label><input id="f-from" type="date" name="from" value="{{ find.date_from|date:'Y-m-d' }}"></div>
         <div class="field"><label for="f-to">{% translate "Until" %}</label><input id="f-to" type="date" name="to" value="{{ find.date_to|date:'Y-m-d' }}"></div>{% endif %}
         {% include "find/_select.html" with name="dow" label=_("Days") any=_("Any day") items=facets.dow current=find.dow %}
+        {% if rest_from is not None %}<p class="help">{% blocktranslate trimmed with hour=rest_from %}Leaves out Saturdays and holidays, and Fridays and the evenings before holidays from {{ hour }}:00.{% endblocktranslate %}</p>{% endif %}
         {% include "find/_select.html" with name="part" label=_("Time of day") any=_("Any time of day") items=facets.part current=find.part %}
       </div>
     </fieldset>

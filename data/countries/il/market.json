@@ -1,0 +1,9 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "The Israeli version of the site (slice CS4; apps/core/markets.py and countries.py; docs/MASTER-PLAN.md 6.2 and 6.6), read with data.load('market', 'IL'); data/markets.json names the markets and their order. languages: what this country's site offers, the default first; a menu lists only those that are live in data/languages.json. host: this country's own address, which the Countries page links to. brand: how the product is written there (shown as written, never translated). default_may_be_draft (owner, 2026-11-13): on a deploy that serves this one country (BV_COUNTRY=IL) the first language answers every address with no language and is in the menu even while it is a draft, whatever the browser's language says; the draft rules for search (noindex, no hreflang, no sitemap) stay, and the two-market site ignores the key. Remove it once Hebrew is live.",
+  "languages": ["he", "en", "ru", "ar"],
+  "default_may_be_draft": true,
+  "host": "il.bettervolunteer.org",
+  "brand": "עדיף להתנדב",
+  "brand_lang": "he"
+}

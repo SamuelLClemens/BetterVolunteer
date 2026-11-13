@@ -692,3 +692,11 @@ msgstr "כל דרישה"
 #: apps/nearme/templates/find/_form.html
 msgid "Language spoken"
 msgstr "שפה מדוברת"
+
+#: apps/nearme/find/options.py
+msgid "Not on Shabbat or holidays"
+msgstr "לא בשבת ובחגים"
+
+#: apps/nearme/templates/find/_form.html
+msgid "Leaves out Saturdays and holidays, and Fridays and the evenings before holidays from %(hour)s:00."
+msgstr "לא כולל שבתות וחגים, וימי שישי וערבי חג משעה %(hour)s:00."

@@ -266,24 +266,13 @@ def first_heading(html):
 
 
 @pytest.mark.parametrize(
-    ("code", "weekday"),
-    [
-        ("en", 6),
-        ("he", 6),
-        ("ar", 6),
-        ("hi", 6),
-        ("ru", 0),
-        ("es", 0),
-        ("fr", 0),
-        ("pt-br", 0),
-        ("de", 0),
-        ("zh-hans", 0),
-    ],
+    "code", ["en", "he", "ar", "hi", "ru", "es", "fr", "pt-br", "de", "zh-hans"]
 )
-def test_each_language_starts_its_week_on_its_own_day(client, db, code, weekday):
+def test_the_week_starts_on_the_countrys_day_whatever_the_language(client, db, code):
+    """CS4: the grid follows the country's week (data/countries/<cc>/country.json: Sunday in both), not the language's."""
     html = client.get(f"/{code}/find/", BASE).content.decode()
     with translation.override(code):
-        assert first_heading(html) == str(dates.WEEKDAYS[weekday])
+        assert first_heading(html) == str(dates.WEEKDAYS[6])
 
 
 @pytest.mark.parametrize("code", ["he", "ar"])
