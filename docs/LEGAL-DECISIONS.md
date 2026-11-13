@@ -1,4 +1,4 @@
-# Legal decision sheet for the project owner (2026-11-11)
+# Legal decision sheet for the project owner (2026-11-11; items 66 to 128 added 2026-11-13)
 
 Purpose: one place where each open legal item is stated as a question, with what it gates and what is live today. Source of every item: the "Legal review" sections of `docs/PLAN.md` (numbers as there). This sheet recommends no answer and states no legal conclusion.
 
@@ -15,7 +15,7 @@ Purpose: one place where each open legal item is stated as a question, with what
 - Gates: the switch, file or setting, with the steps from the NOTES files and `docs/OPS.md`. Every switch change goes through a branch and a pull request, never directly to `main`.
 - Live today: measured against `data/*.json`, `data/languages.json` and `.github/workflows/deploy.yml` at origin/main on 2026-11-11.
 - Facts: what bears on the question, with references.
-- Item 66 does not exist in `docs/PLAN.md`, `docs/RESEARCH.md` or any NOTES file (numbers 45 to 65 are the last defined). Items not on this sheet: 1 to 4, 7, 8, 10 to 12, 14, 15, 17 to 20, 22, 23, 25 to 32, 34, 35 (outside the scope given for this sheet; read them in `docs/PLAN.md`).
+- Items 66 to 128 were added on 2026-11-13 in Groups 10 to 14, copied word for word from `docs/PLAN.md`; numbers 74 to 79, 103, 104, 110 to 114 and 117 to 124 are not defined anywhere in the repository. Items not on this sheet: 1 to 4, 7, 8, 10 to 12, 14, 15, 17 to 20, 22, 23, 25 to 32, 34, 35 (outside the scope given for this sheet; read them in `docs/PLAN.md`).
 
 ## Group 1. Location
 
@@ -190,6 +190,191 @@ Purpose: one place where each open legal item is stated as a question, with what
 - Live today: live as built. No minor check exists beyond the 18+ self-confirmation; minors stay out until the owner says otherwise (`docs/HANDOFF.md` open decision 1).
 - Facts: `docs/PLAN.md` item 5 (full text); `apps/hours/NOTES.md`; `apps/levels/NOTES.md`; `apps/accounts/NOTES.md`. Related parts sit in items 21, 33, 36, 37, 39, 42, 43, 49 and 62 above.
 
+## Groups 10 to 14: items added on 2026-11-13
+
+Items 66 to 128 are copied word for word from the "Legal review" sections of `docs/PLAN.md`; if the two differ, the plan is right. Each heading keeps the plan's own parenthesis, which names the slice and its switch. "Live today" was read from `data/*.json` at origin/main `a272f9a` on 2026-11-13. "Gates" and "Facts" are in the NOTES file of the slice each heading names.
+
+## Group 10. Nonprofit tools and revenue (NP1, S1)
+
+### Item 66: Owner-written public contact and banner on a nonprofit's page (NP1, `data/org_profile.json` `enabled`, OFF; `apps/orgs/profile.py`; extends items 15, 36, 37 and 38)
+- Question: owners and admins could type a public contact email and phone number, shown to everyone on the approved page, and upload a wide banner picture served to anyone while the page is approved (the same image store, re-encoded, EXIF dropped, kind `org_cover`). (a) May a nonprofit's team publish a contact email and phone number on its page under the privacy notice, and must we warn that these are public? Yes or no. (b) May the banner be shown publicly with only the team's own statement that they hold the rights (the upload page says so), and is a report-and-hide path (item 37c) needed first, as for member photos? Yes or no. (c) Is a notice that names the nonprofit to the volunteer it endorses (in-app only, no email: slug `endorsement_offered`) acceptable, given item 16 keeps the nonprofit off the public profile? Yes or no. Conservative default built: the switch is OFF, the form shows no contact fields, the banner page answers 404 and the public page shows neither.
+- Live today: `data/org_profile.json` `enabled` is false (off).
+
+### Item 67: Ad disclosure (S1, Sponsored slots in `apps/sponsors`, switch `ads_enabled` in `data/revenue.json`, OFF; extends items 7 and 12)
+- Question: every slot says "Sponsored", names the sponsor and links to its own address marked sponsored. (a) Is that label enough disclosure in the United States and in Israel, or must the wording or placement change? Yes or no. (b) Must a slot also say that the site is paid for by sponsors and by the ad-free fee? Yes or no. (c) Must each sponsor agreement state the disclosure duty? Yes or no.
+- Live today: `data/revenue.json` `ads_enabled` is false (off).
+
+### Item 68: VAT, sales tax and the fee (S1, `data/plans.json` `ad_free`, switch `adfree_enabled`, OFF; extends items 8, 12 and 13)
+- Question: (a) Which tax applies to the ad-free fee and to sponsor fees in Israel (VAT) and in each United States state where the site sells (sales tax, economic nexus)? (b) Must the price shown to a member include tax? Yes or no. (c) Whose name and tax number appear on a receipt, and who issues receipts? Answer after the entity question (item 13).
+- Live today: `data/revenue.json` `adfree_enabled` is false (off).
+
+### Item 69: Donations and fundraising (S1, the `Payment` record of kind donation, no route built; extends items 8 and 32)
+- Question: (a) May Better Volunteer, not yet a registered charity, accept a donation in each market before registration, and what may the donate page say? (b) Which United States states require charitable-solicitation registration before any donation is taken? Name each state. (c) May a donation be shown as going to the Community Pool? Yes or no.
+- Live today: no `data/` switch; the plan records that no donation route is built.
+
+### Item 70: Refunds, cancellation and the provider (S1, `AdFreeMembership` and `Payment`; extends items 7 and 12)
+- Question: (a) Does Israeli or any United States state law require a refund for the ad-free fee within a set period? Name the period. (b) May membership end at the close of the paid period without a refund? Yes or no. (c) May a payment provider be used whose page takes the card and bank details, so that this site never stores them? Yes or no.
+- Live today: no switch of its own; it applies to ad-free membership: `data/revenue.json` `adfree_enabled` is false (off).
+
+### Item 71: Children under 18 and sponsors (S1; extends item 1, the age rule)
+- Question: (a) May Sponsored slots be shown to a person under 18, or must they be hidden for them? Answer for each market. (b) May a sponsor reach people only by market and cause, as built, with no age-based targeting? Yes or no. (c) May a minor buy the ad-free membership, and with whose consent? Name the rule.
+- Live today: applies to sponsored slots: `data/revenue.json` `ads_enabled` is false (off).
+
+### Item 72: Privacy of slots (S1; extends item 5 and the privacy promise)
+- Question: a slot stores only a daily count per sponsor, placement and day, sets no cookie, loads no third-party script and sends no visitor data to a sponsor; the sponsor's link carries no parameters. (a) Is a change to the privacy notice needed? Yes or no. (b) May a sponsor receive its own daily count, without any visitor detail? Yes or no. (c) Confirm that no third-party ad network or pixel will ever be added without a new decision. Yes or no.
+- Live today: applies to sponsored slots: `data/revenue.json` `ads_enabled` is false (off).
+
+### Item 73: Sponsor creatives and terms (S1, the `Sponsor` admin; extends item 7 and item 12(b))
+- Question: (a) Which content staff refuse (for example alcohol, gambling, political messages, a service that competes with a nonprofit), and who checks each headline and link before it goes live? (b) May a sponsor describe itself as thanking volunteers? Yes or no. (c) May a business sponsor appear on a nonprofit's page without that nonprofit's consent? Yes or no.
+- Live today: applies to sponsored slots: `data/revenue.json` `ads_enabled` is false (off).
+
+## Group 11. Job openings (J1)
+
+### Item 80: Employment-listing liability (J1, `apps/jobs`, switch `enabled` in `data/jobs.json`, OFF)
+- Question: nonprofits post paid openings that we display; applications go to the nonprofit's own page or contact and we store no applicant data. (a) Does listing third parties' paid openings make Better Volunteer responsible for their content or for hiring outcomes in the United States (for example under the Communications Decency Act section 230) and in Israel? Yes or no. (b) Is the line on every list and opening page ("Better Volunteer does not check openings or employers and is not part of any hiring. Never pay to apply.") enough, or is a clause in the terms also needed? Yes or no.
+- Live today: `data/jobs.json` `enabled` is false (off).
+
+### Item 81: Discrimination wording (J1)
+- Question: the posting form tells the nonprofit to describe the role, not the person, and not to state a preference based on age, sex, religion, nationality, disability or family status; members can report "Unfair or discriminatory wording" and staff hide an opening. (a) Is that wording enough in the United States (federal and state fair-employment rules) and in Israel (equal-opportunity-in-employment law)? Yes or no. (b) Must we screen openings before they appear, rather than hide after a report? Yes or no.
+- Live today: `data/jobs.json` `enabled` is false (off).
+
+### Item 82: Who may post (J1)
+- Question: any approved nonprofit's owner, admin or coordinator may post, and approval is the platform's existing review. (a) Is that enough to list openings, or do paid openings need a stronger check of the nonprofit (for example a matched register entry)? Yes or no. (b) Do we need a rule that an opening must be a real, paid role and not a volunteer or unpaid-internship disguise (wage laws)? Yes or no.
+- Live today: `data/jobs.json` `enabled` is false (off).
+
+### Item 83: Pay and information shown (J1)
+- Question: an opening has no salary field; the nonprofit may write pay in the free text. (a) Some US states and Israel require pay information in listings: must we add a pay field or a statement? Yes or no. (b) Which states or rules apply to a listing we host but do not publish for the employer?
+- Live today: `data/jobs.json` `enabled` is false (off).
+
+### Item 84: Reports, hiding and retention (J1)
+- Question: a report keeps the reporter, the reason and the date (in "Download my data"); hiding is by staff in the admin with no notice to the nonprofit yet; an expired or closed opening stays in the database. (a) How long may reports and closed openings be kept? (b) Must the nonprofit be told that its opening was hidden, and given a way to answer? Yes or no.
+- Live today: `data/jobs.json` `enabled` is false (off).
+
+## Group 12. The master plan (items 85 to 94)
+
+### Item 85: Country split (CS3)
+- Question: Israeli members' rows move to a separate Israeli database (the same EU region as today) and their images to a separate bucket; US rows stay. (a) Must members be told before the move, and does each country need its own privacy notice and terms? Yes or no. (b) May the copies left in the US database be kept 30 days, and backups 90 days after the purge? Yes or no. (c) Does Amendment 13 to Israel's Privacy Protection Law require anything new of us at this size (for example a privacy protection officer)? Yes or no.
+- Live today: as the plan's CS3 note at the head of Group 13.
+
+### Item 86: Minors (SO1, SO2, GM1)
+- Question: (a) May members aged 13 to 17 join crews, day chat (never with adults), kudos and recaps? Yes or no. (b) Is a parent's consent needed for any of these in either country? Yes or no. (c) Is anyone under 13 excluded entirely (US COPPA)? Yes or no. (d) May members host their own community actions at all? Yes or no.
+- Live today: not built; no pull request for SO1, SO2 or GM1 had merged on 2026-11-13.
+
+### Item 87: Invitations to nonprofits (SU1)
+- Question: one claim invitation to a public contact address, with a line about local demand. (a) Is that allowed under Israel's Communications Law (section 30A) and the US CAN-SPAM Act? Yes or no. (b) May one reminder follow after 30 days? Yes or no. (c) Which sender details and opt-out wording are required?
+- Live today: `data/supply.json` `enabled` is false (off).
+
+### Item 88: The character (TR2, TR3; extends item 20)
+- Question: the owner built the mascot from an image found online and changed its head. (a) May it be animated and used as the site's guide and in the About explainer? Yes or no. (b) Should it first be redrawn as original artwork with a written assignment of rights? Yes or no.
+- Live today: not built; no pull request for TR2 or TR3 had merged on 2026-11-13.
+
+### Item 89: Thank-you drops (not built)
+- Question: may businesses fund a random small perk for members with verified hours, or is that a lottery or sweepstakes in either country? Yes or no.
+- Live today: not built; no slice is planned for it.
+
+### Item 90: Company volunteering (BZ2)
+- Question: (a) May an employer see an employee's volunteer hours on its team with the employee's consent? Yes or no. (b) Must that consent be revocable at any time, hiding the history from the employer afterwards? Yes or no.
+- Live today: not built; no pull request for BZ2 had merged on 2026-11-13.
+
+### Item 91: Get help (NP3)
+- Question: (a) Is "listed by the nonprofit or from its public sources, not checked by Better Volunteer" enough? Yes or no. (b) May we show crisis lines (988 in the US, ERAN 1201 in Israel) without further conditions? Yes or no.
+- Live today: not built; no pull request for NP3 had merged on 2026-11-13.
+
+### Item 92: Role requirements (OP1)
+- Question: we show a nonprofit's requirement (a US background check, an Israeli police certificate for work with minors) and never store the result. Is that enough on our side? Yes or no.
+- Live today: `data/skills.json` `checks_enabled` is false (off).
+
+### Item 93: Sponsorship labels (BZ3, GM2)
+- Question: "Sponsored by <business>" on a goal, quest or day, and no sponsored item shown to members under 18. Is that enough under the FTC endorsement guides and Israeli consumer-protection rules? Yes or no.
+- Live today: not built; no pull request for BZ3 or GM2 had merged on 2026-11-13.
+
+### Item 94: Recap photos (SO2)
+- Question: faces only with each pictured person's consent; no photos of beneficiaries unless the nonprofit confirms written consent; none of minors. Is that enough? Yes or no.
+- Live today: not built; no pull request for SO2 had merged on 2026-11-13.
+
+## Group 13. Two countries (CS2, CS3)
+
+From the plan (CS2): Built and OFF until the owner sets the repository variable `IL_ENABLED` to 1 (`docs/OPS.md`, Israeli instance). Lane 1 numbers 100 to 104 stay free for CS3 and CS4.
+
+From the plan (CS3): Built and OFF: the copy, verify, purge and image commands run only when the owner and a helper start them, and the redirect switch `redirects_enabled` in `data/countrysplit.json` is false (`docs/OPS.md`, Country split). Lane 1 numbers 103 and 104 stay free for CS4. Item 85 (notice, 30-day hold, 90-day backups, Amendment 13) is the master plan's own and still open; the owner waived sign-off on 2026-11-11 for what they name, so none of these stops the steps.
+
+### Item 95: Israeli data location and processors (CS2)
+- Question: the Israeli instance keeps its database in its own Neon project in Frankfurt and its pictures and backups in Cloud Storage in Belgium (`europe-west1`), the same EU regions the United States instance uses today. (a) Is keeping Israeli members' data in the EU enough under Israel's Privacy Protection Law and its transfer rules? Yes or no. (b) Does the Israeli instance need its own written processor terms with Neon, Google and Resend, or do the existing ones cover it? Yes or no.
+- Live today: the Israeli instance runs only while the repository variable `IL_ENABLED` is 1; measured as 1.
+
+### Item 96: One sending domain, a country in the sender name (CS2)
+- Question: both instances send from `noreply@bettervolunteer.org`; the sender name says "Better Volunteer Israel" on the Israeli instance. Is one sending domain for both countries enough for sender identification under the US CAN-SPAM Act and Israel's Communications Law (section 30A)? Yes or no.
+- Live today: the Israeli instance runs only while the repository variable `IL_ENABLED` is 1; measured as 1.
+
+### Item 97: Visit counter on the Israeli host (CS2; extends item 43)
+- Question: `il.bettervolunteer.org` is now in `data/analytics.json` and counts the same fixed public pages for visitors who are not signed in, into the same GoatCounter site. Does the answer to item 43 cover the Israeli host unchanged? Yes or no.
+- Live today: the Israeli instance runs only while the repository variable `IL_ENABLED` is 1; measured as 1. `il.bettervolunteer.org` in `data/analytics.json` `hosts`: yes; `data/analytics.json` `enabled` is true (on).
+
+### Item 98: Claim documents in Israel (CS2; extends item 18)
+- Question: the Israeli instance has no claim-document bucket, so the document step is OFF there. (a) May an Israeli nonprofit's proof letter be stored in the existing bucket (`bv-claim-documents-4817`, Belgium) shared with the United States, or must Israel have its own bucket? Yes or no for "its own". (b) Until decided, is it enough that Israeli nonprofits are asked for no document? Yes or no.
+- Live today: the Israeli instance runs only while the repository variable `IL_ENABLED` is 1; measured as 1.
+
+### Item 99: Passkeys across both hosts (CS2)
+- Question: both instances use the relying-party ID `bettervolunteer.org`, so a passkey (a public key held by Better Volunteer, the private key stays on the member's device) made on one host is offered on the other; no account data is shared and each country has its own account. Is that acceptable under both privacy notices? Yes or no.
+- Live today: the Israeli instance runs only while the repository variable `IL_ENABLED` is 1; measured as 1.
+
+### Item 100: Telling members before the move (CS3, detail of item 85(a); text in `docs/OPS.md`)
+- Question: the owner emails every Israeli member from the owner's own mailbox, blind copy, at least 3 days before the move, in English and Hebrew (Hebrew by the native reviewer), saying the new address, that account, hours, profile and messages move and nothing is deleted, that a new sign-in code is needed once, the 30-day and 90-day retention, and how to ask to see, correct or delete their data. (a) Is that notice enough, without asking for a new consent? Yes or no. (b) Is 3 days enough? Yes or no. Conservative default built: the owner sends it and waits.
+- Live today: as the plan's CS3 note at the head of this group.
+
+### Item 101: Old Israeli addresses forward (CS3, switch `redirects_enabled`, OFF)
+- Question: once on, a request for an Israeli organization, volunteer day, member profile, browse page or nonprofit page on `bettervolunteer.org` answers 301 to the same path and query on `il.bettervolunteer.org`. A profile, a nonprofit or a day that answers 404 to a stranger today (a private profile, a nonprofit awaiting approval) is not forwarded to a stranger, so the forward never reveals that it exists; a signed-in owner or team member is forwarded. Is forwarding a public member's profile address, which carries the handle they chose, covered by their choice to make the profile public? Yes or no.
+- Live today: `data/countrysplit.json` `redirects_enabled` is false (off).
+
+### Item 102: Accounts on both sites (CS3)
+- Question: a member the Israeli rows touch gets a copy of their account (name, email, sign-in methods, profile, settings, their own Israeli history) in the Israeli database and keeps their United States account and history; a member active in both countries therefore has two accounts, each with its own history. This covers an Israeli member, a United States member who signed up for an Israeli day, and a United States reviewer who approved an Israeli nonprofit. (a) Is it lawful to copy a United States member's account to the Israeli database because they joined an Israeli day, under the privacy notice as it stands? Yes or no. (b) Is it lawful to copy a reviewer's account for the same reason? Yes or no. (c) The person who runs the copy briefly holds both sites' secret keys and the sign-in secrets in memory on their own computer, to seal each for the Israeli key; is that acceptable for a processor under the owner's control? Yes or no.
+- Live today: as the plan's CS3 note at the head of this group.
+
+## Group 14. Roles, Find and supply (OP1, FD1, SU1)
+
+### Item 105: Background-check requirement (OP1, detail of item 92; `apps/events`, switch `checks_enabled` in `data/skills.json`, OFF)
+- Question: a role may say "Background check (United States)" as the nonprofit's own requirement; we never ask for, hold or check the document or its result. (a) May we show that requirement on a public role without being a consumer reporting agency or part of the check (Fair Credit Reporting Act)? Yes or no. (b) Is a line saying that the nonprofit alone runs and decides the check enough? Yes or no.
+- Live today: `data/skills.json` `checks_enabled` is false (off).
+
+### Item 106: Police-certificate requirement (OP1, same switch, OFF)
+- Question: a role may say "Police certificate (Israel)" as the nonprofit's requirement; we hold nothing. (a) May we show it without breaching the Israeli rules on certificates of good conduct and on screening people who work with minors or the vulnerable? Yes or no. (b) Must the role state the legal basis for asking? Yes or no.
+- Live today: `data/skills.json` `checks_enabled` is false (off).
+
+### Item 107: Minimum age and minors (OP1)
+- Question: a role may state a minimum age (information only; accounts are 18 and over today, so no minor can sign up). (a) May a role state a minimum age below 18 on a public page? Yes or no. (b) Is the printed note "Accounts are for adults today" enough until a minors design is signed off? Yes or no.
+- Live today: no switch named in the plan; OP1 merged in PR 138.
+
+### Item 108: Private site (OP1, live, no switch; `Event.private_site`)
+- Question: the exact address, pin and map link of a private site show only to the nonprofit's team and to confirmed volunteers, never in the page, lists, calendar, search, calendar file or structured data; the city and venue name stay public. (a) Is it enough that the nonprofit chooses what the venue name says (we warn it not to put the address there)? Yes or no. (b) Must a volunteer accept a short safety note before the address appears? Yes or no.
+- Live today: live (the plan: no switch); OP1 merged in PR 138.
+
+### Item 109: Skill alerts and declared skills (OP1, live, member opt-in, default off)
+- Question: a member declares skills on their profile, may tick "tell me when a role near me asks for these", and then gets at most two notices a day (in the app, and by email unless that kind is turned off); declared skills show on a public profile only. (a) Is the unticked-by-default box plus the one-click email opt-out enough consent in the United States and Israel (the Israeli spam rule, Communications Law section 30A)? Yes or no. (b) May declared skills, shown to anyone with the link when the member makes the profile public, be personal data of a special kind? Yes or no.
+- Live today: live (the plan: member opt-in, default off); OP1 merged in PR 138.
+
+### Item 115: Good for families with children and for teens (FD1; `data/find.json`, `good_for.families` and `good_for.teens`, both OFF)
+- Question: a nonprofit may tick "Families with children" or "Teens" on an opportunity and the Find page may filter by it, while accounts are for adults only. Groups and Accessible are live. (a) May a nonprofit mark an opportunity as suited to families with children on a public page? Yes or no. (b) May a nonprofit mark an opportunity as suited to teens (13 to 17) on a public page, given that no minor can hold an account? Yes or no. (c) Is a printed note that an adult must bring and stay with any child needed beside the tag? Yes or no. Default built: both values OFF (not offered in the posting form, ignored in the address).
+- Live today: `data/find.json` `good_for.families` is false (off); `data/find.json` `good_for.teens` is false (off).
+
+### Item 116: Saved searches and their digest (FD1; `data/find.json`, `saved.enabled` true, LIVE; `nearme.SavedSearch`)
+- Question: a signed-in member saves the Find filters (which can hold a typed city or ZIP, never a browser position) and gets a daily or weekly email through notices, only when something new matches, at most 2 digests a day and 5 saved searches, with a one-click stop in every email (`List-Unsubscribe`, RFC 8058); the searches are in "Download my data" and go with the account when it is deleted. (a) Is a typed city or ZIP kept with a member's saved search personal data we may keep until they remove it or delete the account? Yes or no. (b) Is the digest, which the member asks for and can stop in one click, outside the stricter Israeli rule on advertising messages (Communications Law, section 30A) and the United States CAN-SPAM Act? Yes or no. (c) Is the wording "New volunteer opportunities match your saved search" enough, or must each email carry the sender's postal address? Yes or no. Default built: LIVE for members who save one; flip `saved.enabled` to false to switch the feature off (the page then offers the waiting list only).
+- Live today: `data/find.json` `saved.enabled` is true (on).
+
+### Item 125: Claim invitation to a shortlisted nonprofit (SU1, detail of item 87; `data/supply.json` `enabled`, OFF; `apps/messaging/outreach.py`)
+- Question: one email, once, to the public contact address the nonprofit's own website published, to a nonprofit that has not written to us. (a) May we send it in the United States under CAN-SPAM, and what must it hold (sender, a physical postal address)? (b) May we send it in Israel under section 30A of the Communications Law, or does an organisation's published contact address need prior consent? Yes or no each; the owner turns the switch on only after both answers.
+- Live today: `data/supply.json` `enabled` is false (off).
+
+### Item 126: Opt-out and the record of who was written to (SU1; `NonprofitInvite.address_key`)
+- Question: the email says it is the only one we send and links to Ask for removal on the nonprofit's page; we write once, so there is no unsubscribe list. We keep a keyed hash of each address written to (never the address) so one address is written to once. (a) Is that wording enough as the opt-out? Yes or no. (b) May we keep the hash, and for how long?
+- Live today: applies with the invitations: `data/supply.json` `enabled` is false (off).
+
+### Item 127: Counts of members near a nonprofit (SU1; `data/supply.json` `demand_floor` 10, `count_floor` 10)
+- Question: the email may say "N members near you follow <cause>", where N counts members whose own city (typed at sign-up) is in the nonprofit's metro and who follow the cause through a saved search; it names a number only at 10 or more, else a neutral line. The staff metro report counts members and waiting-list sign-ups by city and prints "fewer than 10" under 10. (a) Is that aggregate allowed under the privacy notice as written? Yes or no. (b) Is 10 enough? Yes or no.
+- Live today: `data/supply.json` `enabled` is false (off); `data/supply.json` `demand_floor` is 10; `data/supply.json` `count_floor` is 10.
+
+### Item 128: Frequency (SU1; `data/supply.json` `invites_per_day` 25 and the day's notice ceiling)
+- Question: invitations stay a trickle, one per nonprofit and one per address. (a) Is that rate acceptable? Yes or no. (b) May one reminder follow after 30 days (not built)? Yes or no.
+- Live today: `data/supply.json` `enabled` is false (off); `data/supply.json` `invites_per_day` is 25.
 ## Decisions
 
 Fill one row per item. Do not enter a decision here without the written confirmation noted at the top.
