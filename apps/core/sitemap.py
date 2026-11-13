@@ -7,6 +7,8 @@ from django.utils.html import escape
 from django.utils.translation import override
 
 from apps.events.models import Event
+from apps.jobs import config as jobs_config
+from apps.jobs import services as jobs_services
 from apps.orgs.models import Organization
 
 from . import launch, markets, seo
@@ -36,6 +38,7 @@ PAGES = (
     ("waitlist:join", "invite_only"),
     ("events:list", "days"),
     ("events:calendar", "days"),
+    ("jobs:list", "jobs"),
     ("rewards:perks", "pledges"),
     ("rewards:donate", "money"),
 )
@@ -56,6 +59,8 @@ def _listed(condition, gates):
         from apps.pages import public
 
         return public.is_open(condition.removeprefix("public:"))
+    if condition == "jobs":  # J1: only while the switch of data/jobs.json is on
+        return jobs_config.enabled()
     return getattr(gates, condition)
 
 
@@ -110,6 +115,9 @@ def pages():
     )
     for pk in days.order_by("pk").values_list("pk", flat=True):
         yield "events:detail", {"pk": pk}
+    if jobs_config.enabled():  # J1: open openings of approved nonprofits
+        for pk in jobs_services.visible().order_by("pk").values_list("pk", flat=True):
+            yield "jobs:detail", {"pk": pk}
 
 
 def render(base):
