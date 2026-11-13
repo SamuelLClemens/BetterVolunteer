@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     "apps.waitlist",
     "apps.external",  # R1b: days listed from organisations' own calendars (OFF: data/external_feeds.json)
     "apps.messaging",  # M2: messages between members, silent block (OFF: data/messaging.json)
+    "apps.jobs",  # J1: job openings at nonprofits, applications link out (OFF: data/jobs.json)
     "apps.nearme",  # N1: find nonprofits by cause and distance (OFF: data/nearme.json)
 ]
 

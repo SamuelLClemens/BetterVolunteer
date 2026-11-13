@@ -1,0 +1,28 @@
+{# The team's job openings: open, closed, expired or hidden, with the post, change and close actions. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Job openings" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'jobs/jobs.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-nonprofits" aria-labelledby="page-title">
+  <p class="eyebrow">{{ org.name }}</p>
+  <h1 id="page-title">{% translate "Job openings" %}</h1>
+  <p class="lead">{% translate "Post paid openings. Applicants go to your own page or contact." %}</p>
+  {% if can_post %}<div class="actions"><a class="btn btn-primary" href="{% url 'jobs:new' org=org.slug %}">{% translate "Post a job opening" %}</a></div>{% endif %}
+</section>
+{% if not org.is_approved %}<p class="job-notice" role="status">{% translate "You can post job openings once your organization is approved." %}</p>
+{% elif not can_post %}<p class="job-notice" role="status">{% translate "Only owners, admins and coordinators can post or change job openings." %}</p>{% endif %}
+<section class="section" aria-labelledby="rows-title">
+  <h2 id="rows-title">{% blocktranslate trimmed %}{{ active }} of {{ limit }} open{% endblocktranslate %}</h2>
+  {% if rows %}<ul class="job-rows">{% for job in rows %}<li class="job-card">
+    <h3><a href="{{ job.get_absolute_url }}">{{ job.title }}</a></h3>
+    <p class="job-meta">{{ job.get_kind_display }} · {% if job.status == "open" and job.expires_on < today %}{% translate "Expired" %}{% else %}{{ job.get_status_display }}{% endif %} · {% blocktranslate with date=job.expires_on|date:"DATE_FORMAT" %}until {{ date }}{% endblocktranslate %}</p>
+    {% if can_post and job.status == "open" %}<div class="job-actions">
+      <a class="btn btn-outline" href="{% url 'jobs:edit' org=org.slug pk=job.pk %}">{% translate "Change" %}</a>
+      <form method="post" action="{% url 'jobs:close' org=org.slug pk=job.pk %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Close" %}</button></form>
+    </div>{% endif %}
+  </li>{% endfor %}</ul>
+  {% else %}<div class="empty" role="status"><p>{% translate "You have not posted a job opening yet." %}</p></div>{% endif %}
+</section>
+<p class="aside"><a href="{% url 'orgs:dashboard' org=org.slug %}">{% translate "Back to the dashboard" %}</a></p>
+{% endblock %}

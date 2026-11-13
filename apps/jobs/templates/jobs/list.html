@@ -1,0 +1,31 @@
+{# Job openings at nonprofits in the visitor's country: filters by cause, type, place and remote; a plain GET form that works without JavaScript. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Jobs at nonprofits" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Find paid job openings at nonprofits near you. You apply on the nonprofit's own page; we never see or keep your application." %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'jobs/jobs.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <h1 id="page-title">{% translate "Jobs at nonprofits" %}</h1>
+  <p class="lead">{% translate "Paid openings posted by nonprofits on Better Volunteer. You apply on the nonprofit's own page." %}</p>
+</section>
+<section class="section" aria-labelledby="results-title">
+  <form class="filters" method="get" action="{% url 'jobs:list' %}" role="search" aria-label="{% translate 'Find jobs' %}">
+    <div class="filters-grid">
+      <div class="field"><label for="{{ form.cause.id_for_label }}">{{ form.cause.label }}</label>{{ form.cause }}</div>
+      <div class="field"><label for="{{ form.kind.id_for_label }}">{{ form.kind.label }}</label>{{ form.kind }}</div>
+      <div class="field"><label for="{{ form.place.id_for_label }}">{{ form.place.label }}</label>{{ form.place }}</div>
+      <div class="field"><label for="{{ form.radius.id_for_label }}">{{ form.radius.label }}</label>{{ form.radius }}</div>
+      <div class="field field-check">{{ form.remote }}<label for="{{ form.remote.id_for_label }}">{{ form.remote.label }}</label></div>
+    </div>
+    <div class="job-actions"><button class="btn btn-primary" type="submit">{% translate "Search" %}</button></div>
+  </form>
+  <h2 id="results-title">{% blocktranslate trimmed count count=result.jobs|length %}{{ count }} job opening{% plural %}{{ count }} job openings{% endblocktranslate %}</h2>
+  {% if origin %}<p class="help"><bdi>{{ origin.label }}</bdi> · {% translate "Remote openings follow the nearby ones." %}</p>{% endif %}
+  {% if not_found %}<p class="help" role="alert">{% if market == "US" %}{% translate "We could not find that place. Try a five-digit ZIP code, or a city such as Austin, TX." %}{% else %}{% translate "We could not find that city. Try its name in English or Hebrew." %}{% endif %}</p>{% endif %}
+  {% if result.capped %}<p class="help">{% translate "Showing the newest openings. Narrow the cause, type or distance to see the rest." %}</p>{% endif %}
+  {% if result.jobs %}<ul class="job-list">{% for job in result.jobs %}{% include "jobs/_card.html" %}{% endfor %}</ul>
+  {% else %}<div class="empty" role="status"><p>{% translate "No job openings match yet. Nonprofits are still posting openings." %}</p></div>{% endif %}
+  <p class="help">{% translate "Better Volunteer does not check openings or employers and is not part of any hiring. Never pay to apply." %}</p>
+</section>
+{% endblock %}

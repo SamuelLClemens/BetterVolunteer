@@ -1,6 +1,6 @@
 {# Edit the organization's public page (owners and admins); other roles see the details read-only. #}
 {% extends "core/base.html" %}
-{% load i18n %}
+{% load i18n jobs_tags %}
 {% block title %}{% translate "Your page" %} · {{ org.name }} · {{ block.super }}{% endblock %}
 {% block main_class %}auth{% endblock %}
 {% block content %}
@@ -24,6 +24,7 @@
 {% endif %}
 {% url 'nearme:causes' org=org.slug as causes_url %}{% if causes_url and org.kind == "nonprofit" %}<p class="aside"><a href="{{ causes_url }}">{% translate "Choose the causes you serve" %}</a></p>{% endif %}
 {% if banner_on %}<p class="aside"><a href="{% url 'orgs:banner' org=org.slug %}">{% translate "Add or change your banner picture" %}</a></p>{% endif %}
+{% jobs_manage_link org %}
 {% if has_imported %}<p class="aside"><a href="{% url 'orgs:imported' org=org.slug %}">{% translate "Pictures and details copied from public sources" %}</a></p>{% endif %}
 <p class="aside"><a href="{% url 'orgs:page' org=org.slug %}">{% translate "View your public page" %}</a></p>
 {% endblock %}

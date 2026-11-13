@@ -12,6 +12,7 @@ from django.views.decorators.http import require_http_methods, require_safe
 from apps.core import markets
 from apps.events import services as days
 from apps.external import services as external
+from apps.jobs import services as jobs
 
 from . import dashboard as overview
 from . import documents, door, profile, services
@@ -94,6 +95,7 @@ def page(request, org):
         "org": org,
         "role": role,
         "days": days.public_for_org(org) if org.is_approved else [],
+        "jobs": jobs.public_for_org(org),  # [] while J1 is off
         "registry_badge": registry.badge(org),
         "extras": profile.public(org),
     }
