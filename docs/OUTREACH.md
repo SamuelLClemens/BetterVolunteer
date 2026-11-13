@@ -44,7 +44,7 @@ Organizations that already run open volunteer days, as OneDay does, bring both s
 ## Phases (week 1 is the week of 16 November 2026)
 ### Phase 0, weeks 1 and 2: the kit, before the first message
 1. A mailbox on bettervolunteer.org that someone reads (`docs/LAUNCH.md` owner action 2; the repository records none yet).
-2. Claude drafts: a one-page sheet per audience in English and Hebrew, a ten-slide deck built on the sample screens (`scripts/sample_shots.py`, made-up data), the first messages below, and a two-minute demo script for the owner to record.
+2. Claude drafts: a one-page sheet per audience in English and Hebrew, a ten-slide deck built on the sample screens (`scripts/sample_shots.py`, made-up data), the first messages below, and a two-minute demo script for the owner to record. Built on 2026-11-13 in `../BV-outreach/kit/`, outside the repository; its README lists each item, its status and the owner's open decisions. The Hebrew is a machine draft until a native speaker reads it.
 3. The owner fixes the partner offer for organizers (free, listed first in their city, a co-branded launch day) and checks the company offer (the 5 percent pledge on `/businesses/`).
 4. Pilot partners join by staff invitation, because invitation-only stays on until legal item 55 opens the nonprofit door.
 
@@ -79,12 +79,14 @@ Organizations that already run open volunteer days, as OneDay does, bring both s
 ## First messages (English; Claude writes the Hebrew and builds each one from the sheet)
 Send each one person to person from the domain mailbox, never to a bought or scraped list. Israel's anti-spam rule (Communications Law, section 30A) is stricter than the US CAN-SPAM Act; legal item 87 covers bulk invitations, and counsel should also confirm these one-to-one messages.
 
+Message 2 does not say that a company can see its own team's hours: no company view of a team exists in the code (checked 2026-11-13; every use of "team" there means a nonprofit's own staff). Slice BZ2 (company volunteering, `docs/SPRINT.md`) is the planned work; add the clause only after it ships.
+
 1. Organizer of open volunteer days
    > Subject: More people at your volunteer days, every hour verified
    > Hello [name], I run Better Volunteer (עדיף להתנדב), a free site where people find volunteer days near them, check in with a QR code and keep a verified record of their hours. We are starting in [city] and would like your [weekly days] to be among the first on it, at no cost to you. Could we have twenty minutes next week to show you, and to plan one launch day together?
 2. Company
    > Subject: Your team's volunteering, verified, in [city]
-   > Hello [name], Better Volunteer lets employees join local volunteer days and keeps a verified record of the hours they give. Companies that join early thank active volunteers in [city] with a member benefit and see their own team's hours. May I show you how it works, and invite your team to our [city] launch day on [date]?
+   > Hello [name], Better Volunteer lets employees join local volunteer days and keeps a verified record of the hours they give. Companies that join early thank active volunteers in [city] with a member benefit. May I show you how it works, and invite your team to our [city] launch day on [date]?
 3. City unit, council or federation
    > Subject: One place to join volunteering in [city]
    > Hello [name], Better Volunteer brings the volunteer days of [city]'s nonprofits into one calendar, in Hebrew and English, with hours verified on the spot. Before we open to the public we would value your advice and, if it fits, your support for a launch day. Would a short meeting suit you?
@@ -102,4 +104,5 @@ Send each one person to person from the domain mailbox, never to a bought or scr
 - Rewards before businesses: Perks keeps saying that no business has listed a benefit until one has.
 - Members are 18 or over for now: programmes for people under 18 (National Honor Society, Key Club, youth movements) stay in Wave 3 until counsel answers. The Presidential Volunteer Service Award has been paused since 27 May 2025 (sheet row and source), so a verified-hours record may matter to adults and schools later.
 - OneDay is a relationship to protect: offer value first, ask for no exclusivity, and share every number with them.
+- The Israeli site at il.bettervolunteer.org is not live: slice CS2 lists two owner steps (a Neon project and the `il` DNS record, `docs/SPRINT.md`), and the address did not resolve on 2026-11-13. Confirm its date before promising OneDay or any Israeli partner a launch day on it.
 - Privacy: contacts' names and emails live only in the sheet, never in this repository.
