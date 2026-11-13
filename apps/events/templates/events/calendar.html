@@ -1,6 +1,6 @@
 {# The calendar: a month grid with every date (even with no volunteer days), the chosen date listed beneath it, a List view, Today, previous and next month and, when signed in, All or Mine. #}
 {% extends "core/base.html" %}
-{% load i18n static %}
+{% load i18n static sponsor_slots %}
 {% block title %}{% translate "Calendar" %} · {{ block.super }}{% endblock %}
 {% block description %}{% translate "Volunteer days by date. Open one to join or add it to your calendar." %}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'events/nearby.css' %}"><link rel="stylesheet" href="{% static 'events/calendar.css' %}">{% endblock %}
@@ -14,6 +14,7 @@
   {% include "events/_calendar_bar.html" %}
   {% include "events/_calendar_filters.html" %}
   {% if view == "list" %}
+  {% sponsor_slot "calendar" %}
   {% for day, events in dates %}
   <div class="date-group">
     <h3>{{ day|date:"l" }}, {{ day|date:"DATE_FORMAT" }}</h3>

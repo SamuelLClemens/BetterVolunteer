@@ -12,3 +12,4 @@
   - Page text → `templates/sponsors/plans.html`, then `uv run python scripts/i18n.py extract sponsors`.
 - Not built yet: payment and invoices, a plan change request flow, the manage page `sponsors:plan` (post quota and "Amplified by", D1 later parts), and the rotating logo placement.
 - Tests: `tests/` (`test_services.py` rules, `test_page.py` page and choose, `test_style.py` contrast, `test_catalog.py` data).
+- Revenue (S1, OFF): `data/revenue.json` holds `ads_enabled` and `adfree_enabled` (both false). `ads.py` draws the Sponsored slot (`sponsor_slot` tag on the landing, calendar list and nonprofit pages) and counts it per day only; `adfree.py` holds the ad-free membership and the fee; `payments.py` is the adapter (no provider built in); `models.py` has `Sponsor`, `SponsorDay`, `AdFreeMembership` and `Payment`. Details and the open legal items 67 to 73: `NOTES.md`, "S1".

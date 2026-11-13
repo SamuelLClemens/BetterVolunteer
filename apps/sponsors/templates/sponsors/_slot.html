@@ -1,0 +1,11 @@
+{# One Sponsored slot: a label, the sponsor's headline and line, and its name. Text only, no script and no tracking; the link carries no extra parameters. Renders nothing when no sponsor is due. #}
+{% load i18n static %}
+{% if sponsor %}
+<link rel="stylesheet" href="{% static 'sponsors/slots.css' %}">
+<aside class="sponsor-slot" aria-label="{% translate 'Sponsored' %}">
+  <p class="sponsor-label">{% translate "Sponsored" %}</p>
+  <p class="sponsor-headline"><a href="{{ sponsor.url }}" rel="sponsored noopener nofollow">{{ sponsor.headline }}</a></p>
+  {% if sponsor.line %}<p class="sponsor-line">{{ sponsor.line }}</p>{% endif %}
+  <p class="sponsor-by">{% blocktranslate trimmed with name=sponsor.name %}From {{ name }}{% endblocktranslate %}{% if adfree_offer %} · <a href="{% url 'sponsors:adfree' %}">{% translate "Go ad-free" %}</a>{% endif %}</p>
+</aside>
+{% endif %}

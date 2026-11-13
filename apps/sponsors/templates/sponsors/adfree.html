@@ -1,0 +1,32 @@
+{# The ad-free membership page: what it does, the fee when one is set, and a Continue button only when a payment provider is configured. Nothing is charged from here while the switch is off or no provider exists. #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Go ad-free" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Hide the Sponsored messages. Nothing else changes." %}{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <h1 id="page-title">{% translate "Go ad-free" %}</h1>
+  <p class="lead">{% translate "Hide the Sponsored messages. Nothing else changes." %}</p>
+</section>
+<section class="section">
+  <div class="card">
+  {% if active %}
+    <p>{% translate "You have the ad-free membership. No Sponsored message is shown to you." %}</p>
+  {% else %}
+    <p>{% translate "The ad-free membership hides every Sponsored message on the site for your account. Volunteer days, hours, levels and rewards do not change." %}</p>
+    {% if fee %}
+      <p>{{ fee_text }}</p>
+    {% else %}
+      <p>{% translate "The fee is not set yet, so nothing can be paid here." %}</p>
+    {% endif %}
+    {% if can_pay %}
+      <form method="post" action="{% url 'sponsors:adfree_start' %}">{% csrf_token %}
+        <button type="submit" class="button">{% translate "Continue to payment" %}</button>
+      </form>
+    {% else %}
+      <p class="help">{% translate "Payment is not available yet." %}</p>
+    {% endif %}
+  {% endif %}
+  </div>
+</section>
+{% endblock %}

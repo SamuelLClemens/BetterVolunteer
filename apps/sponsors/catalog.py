@@ -170,3 +170,9 @@ def prices_exist():
 def get(key):
     """The plan with this key, or None (a key that is not in the file, such as an old choice)."""
     return next((plan for plan in all_plans() if plan.key == key), None)
+
+
+def ad_free_fee():
+    """The ad-free fee from data/plans.json as a Price, or None while its price is null (legal items 8, 12 and 67 to 70)."""
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    return _price(data.get("ad_free", {}).get("price"), "ad_free")
