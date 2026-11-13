@@ -1,0 +1,71 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "Launch metros (slice SU1, apps/orgs/metros.py): which cities count as one metro area, so the metro report, the shortlist and the demand line group cities the way a person would. Each metro belongs to one country and is never mixed with another. A United States city is written 'City, ST' as the registers write it; an Israeli city is written in English or Hebrew as the registers do. 'cities' must all be found in data/places.json (a test checks it); 'aliases' are other spellings the registers or members use that places.json does not list (neighbourhood names, USPS place names). A bare city name typed by a member ('Brooklyn') matches a metro only when the name belongs to exactly one metro. The first city of each metro is its centre. The list is a draft for the owner to correct; the two metros that open first are chosen from the report, not from this file (data/supply.json launch_metros).",
+  "metros": [
+    {
+      "id": "nyc", "country": "US", "name": "New York City",
+      "cities": ["New York, NY", "Brooklyn, NY", "Queens, NY", "Staten Island, NY", "Yonkers, NY", "Mount Vernon, NY", "New Rochelle, NY", "White Plains, NY", "Newark, NJ", "Paterson, NJ", "Hempstead, NY", "Garden City, NY", "Great Neck, NY", "Valley Stream, NY", "Freeport, NY"],
+      "aliases": ["Bronx, NY", "Manhattan, NY", "Flushing, NY", "Jamaica, NY", "Astoria, NY", "Long Island City, NY", "Forest Hills, NY", "Jersey City, NJ", "Hoboken, NJ", "Bayonne, NJ", "Union City, NJ", "Elizabeth, NJ", "New York City, NY"]
+    },
+    {
+      "id": "phl", "country": "US", "name": "Philadelphia",
+      "cities": ["Philadelphia, PA", "Chester, PA", "Norristown, PA", "King of Prussia, PA", "Bensalem, PA", "Media, PA", "Conshohocken, PA", "Cheltenham, PA", "Abington, PA"],
+      "aliases": ["Camden, NJ", "Cherry Hill, NJ", "Upper Darby, PA", "Wilmington, DE"]
+    },
+    {
+      "id": "bos", "country": "US", "name": "Boston",
+      "cities": ["Boston, MA", "Cambridge, MA", "Somerville, MA", "Brookline, MA", "Newton, MA", "Quincy, MA", "Medford, MA", "Malden, MA", "Watertown, MA", "Waltham, MA", "Chelsea, MA", "Revere, MA", "Everett, MA", "Lynn, MA", "Needham, MA", "Wellesley, MA", "Lexington, MA", "Arlington, MA", "Dedham, MA", "Braintree, MA"],
+      "aliases": ["Dorchester, MA", "Roxbury, MA", "Jamaica Plain, MA", "Brighton, MA", "Allston, MA"]
+    },
+    {
+      "id": "chi", "country": "US", "name": "Chicago",
+      "cities": ["Chicago, IL", "Evanston, IL", "Oak Park, IL", "Skokie, IL", "Cicero, IL", "Naperville, IL", "Aurora, IL", "Joliet, IL", "Schaumburg, IL", "Arlington Heights, IL", "Des Plaines, IL"],
+      "aliases": []
+    },
+    {
+      "id": "lax", "country": "US", "name": "Los Angeles",
+      "cities": ["Los Angeles, CA", "Santa Monica, CA", "Pasadena, CA", "Glendale, CA", "Burbank, CA", "Long Beach, CA", "Inglewood, CA", "Culver City, CA", "Beverly Hills, CA", "West Hollywood, CA", "Van Nuys, CA", "Torrance, CA"],
+      "aliases": []
+    },
+    {
+      "id": "dc", "country": "US", "name": "Washington DC",
+      "cities": ["Washington, DC"],
+      "aliases": ["Arlington, VA", "Alexandria, VA", "Bethesda, MD", "Silver Spring, MD", "Rockville, MD", "Takoma Park, MD", "College Park, MD"]
+    },
+    {
+      "id": "atl", "country": "US", "name": "Atlanta",
+      "cities": ["Atlanta, GA", "Decatur, GA", "Marietta, GA", "Sandy Springs, GA", "Roswell, GA", "Alpharetta, GA", "Smyrna, GA", "Dunwoody, GA", "Brookhaven, GA"],
+      "aliases": []
+    },
+    {
+      "id": "sfo", "country": "US", "name": "San Francisco Bay Area",
+      "cities": ["San Francisco, CA", "Oakland, CA", "Berkeley, CA", "San Jose, CA", "Palo Alto, CA", "Fremont, CA", "Hayward, CA", "Daly City, CA", "Redwood City, CA", "Mountain View, CA", "Sunnyvale, CA", "San Mateo, CA", "Richmond, CA", "Alameda, CA"],
+      "aliases": []
+    },
+    {
+      "id": "mia", "country": "US", "name": "South Florida",
+      "cities": ["Miami, FL", "Miami Beach, FL", "Fort Lauderdale, FL", "Hollywood, FL", "Hialeah, FL", "Coral Gables, FL", "Boca Raton, FL", "Pompano Beach, FL", "Aventura, FL", "West Palm Beach, FL", "Doral, FL", "Homestead, FL", "Plantation, FL"],
+      "aliases": []
+    },
+    {
+      "id": "jer", "country": "IL", "name": "Jerusalem",
+      "cities": ["Jerusalem", "ירושלים", "מבשרת ציון", "בית שמש"],
+      "aliases": ["Mevaseret Zion", "Beit Shemesh"]
+    },
+    {
+      "id": "tlv", "country": "IL", "name": "Tel Aviv-Yafo",
+      "cities": ["Tel Aviv", "תל אביב-יפו", "Ramat Gan", "רמת גן", "Givatayim", "גבעתיים", "Bnei Brak", "בני ברק", "Holon", "חולון", "Bat Yam", "בת ים", "Herzliya", "הרצליה", "Kiryat Ono", "Or Yehuda", "אור יהודה", "Ramat HaSharon", "רמת השרון"],
+      "aliases": ["Tel Aviv-Yafo", "Tel Aviv Yafo", "תל אביב - יפו", "תל אביב יפו", "פתח תקווה", "Petah Tikva", "ראשון לציון", "Rishon LeZion", "קריית אונו", "קרית אונו"]
+    },
+    {
+      "id": "hfa", "country": "IL", "name": "Haifa",
+      "cities": ["Haifa", "חיפה", "Nesher", "נשר"],
+      "aliases": ["קרית אתא", "טירת כרמל", "Kiryat Ata", "Tirat Carmel"]
+    },
+    {
+      "id": "bsh", "country": "IL", "name": "Be'er Sheva",
+      "cities": ["באר שבע", "Meitar", "מיתר", "Lehavim", "להבים", "Dimona", "דימונה"],
+      "aliases": ["Beer Sheva", "Be'er Sheva", "Beersheba"]
+    }
+  ]
+}

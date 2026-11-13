@@ -1,5 +1,7 @@
 """Messages written to a nonprofit (slice M2 follow-up): write to a register entry, release the queue to the team once the nonprofit is claimed and approved, and invite an unclaimed nonprofit's public contact address to claim and read it. Message text is never logged or emailed."""
 
+import hashlib
+import hmac
 import logging
 
 from django.conf import settings
@@ -17,10 +19,12 @@ from django.utils.translation import ngettext
 from apps.notify import mail
 from apps.notify.limits import base_url
 from apps.orgs import services as orgs
+from apps.orgs import supply
 from apps.orgs.models import Enrichment, Membership, Organization, RegistryClaim
 from apps.orgs.registry import listing
 
 from . import services
+from .demand import line_for as demand_line
 from .models import Block, Message, NonprofitInvite, QueuedMessage
 
 logger = logging.getLogger(__name__)
@@ -83,7 +87,7 @@ def on_approved(sender, org, **kwargs):
 # --- The invitation ------------------------------------------------------------------------
 
 
-def _address(country, identifier):
+def address_of(country, identifier):
     """The public contact address a site itself published for this entry, or ''."""
     row = Enrichment.objects.filter(country=country, identifier=identifier, hidden=False).first()
     address = (row.email if row else "").strip()
@@ -109,9 +113,11 @@ def _compose(country, identifier, count, address):
             "%(count)s volunteers have written to %(name)s on Better Volunteer, a free site where volunteers log and verify their hours.",
             count,
         ) % {"count": count, "name": name}
+        demand = [demand_line(country, identifier)] if supply.enabled() else []
         text = "\n\n".join(
             [
                 body,
+                *demand,
                 _(
                     "To read the messages, claim your page. We check the official register and review every claim before the page is handed over."
                 ),
@@ -122,28 +128,32 @@ def _compose(country, identifier, count, address):
     return EmailMessage(subject, text, settings.DEFAULT_FROM_EMAIL, [address])
 
 
-def invite(country, identifier):
-    """Email the public contact address of one unclaimed nonprofit that has messages waiting. Returns "sent", or why not: "nothing" (no waiting message), "claimed", "no_address", "already" (invited before), "over_ceiling" (the day's email limit; a later run tries again) or "failed". Keyed on the register entry: a nonprofit is emailed once, however often this runs."""
-    waiting = QueuedMessage.objects.filter(
-        country=country, identifier=identifier, released_at__isnull=True
-    ).count()
-    if not waiting:
-        return "nothing"
-    if listing.state(country, identifier)[0] != "unclaimed":
-        return "claimed"
-    address = _address(country, identifier)
-    if not address:
-        return "no_address"
+def address_key(address):
+    """A keyed hash of an address, so "this address was written to" is kept without keeping the address (SU1)."""
+    return hmac.new(
+        settings.SECRET_KEY.encode(), address.strip().lower().encode(), hashlib.sha256
+    ).hexdigest()
+
+
+def deliver(country, identifier, address, make_message, kind):
+    """The send both invitations share, once per register entry AND once per address (a body that runs several nonprofits writes to one address once): returns "sent", "already" (this entry was invited), "address_used" (another entry already wrote to this address), "over_ceiling" (the day's email limit; a later run tries again) or "failed". The row is made before the send and removed when the send does not happen."""
+    key = address_key(address)
+    if NonprofitInvite.objects.filter(country=country, identifier=identifier).exists():
+        return "already"
+    if NonprofitInvite.objects.filter(address_key=key).exists():
+        return "address_used"
     try:
         with transaction.atomic():
-            invite_row = NonprofitInvite.objects.create(country=country, identifier=identifier)
-    except IntegrityError:  # the unique key: someone invited it already (or is doing so now)
+            invite_row = NonprofitInvite.objects.create(
+                country=country, identifier=identifier, kind=kind, address_key=key
+            )
+    except IntegrityError:  # the unique keys: someone invited it, or wrote to this address, already (or is doing so now)
         return "already"
     if not mail.reserve():
         invite_row.delete()
         return "over_ceiling"
     try:
-        _compose(country, identifier, waiting, address).send()
+        make_message().send()
     except Exception:
         mail.give_back()
         invite_row.delete()
@@ -151,6 +161,27 @@ def invite(country, identifier):
         return "failed"
     NonprofitInvite.objects.filter(pk=invite_row.pk).update(state="sent")
     return "sent"
+
+
+def invite(country, identifier):
+    """Email the public contact address of one unclaimed nonprofit that has messages waiting. Returns "sent", or why not: "nothing" (no waiting message), "claimed", "no_address", "already" (invited before), "address_used" (another entry already wrote to this address), "over_ceiling" (the day's email limit; a later run tries again) or "failed". Keyed on the register entry and on the address: a nonprofit is emailed once, however often this runs."""
+    waiting = QueuedMessage.objects.filter(
+        country=country, identifier=identifier, released_at__isnull=True
+    ).count()
+    if not waiting:
+        return "nothing"
+    if listing.state(country, identifier)[0] != "unclaimed":
+        return "claimed"
+    address = address_of(country, identifier)
+    if not address:
+        return "no_address"
+    return deliver(
+        country,
+        identifier,
+        address,
+        lambda: _compose(country, identifier, waiting, address),
+        "messages",
+    )
 
 
 def invite_all():

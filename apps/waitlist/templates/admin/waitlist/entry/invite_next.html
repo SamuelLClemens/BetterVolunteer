@@ -1,8 +1,12 @@
-{# Staff: invite the next N confirmed addresses (by country, city and language) and see whether the markets have enough days to open sign-up. #}
+{# Staff: invite the next N confirmed addresses (by country, city and language) and see which launch metros pass the invitation gate. #}
 {% extends "admin/base_site.html" %}
 {% block content %}
 <p><strong>{{ eligible }}</strong> confirmed addresses can be invited now. Each gets one email with a one-click join link that works for {{ link_days }} days; the day's email ceiling applies and the rest wait for the next run.</p>
-<p>Upcoming volunteer days: {% for name, count in days.items %}<strong>{{ name }}</strong> {{ count }}{% if not forloop.last %} · {% endif %}{% endfor %}. Opening sign-up to everyone (<code>BV_INVITE_ONLY=0</code>) needs at least {{ need }} in each market and the legal pack: {% if ready %}the days are there.{% else %}not there yet.{% endif %}</p>
+<p>Opening sign-up to everyone (<code>BV_INVITE_ONLY=0</code>) needs the legal pack and a launch metro that passes the gate:
+{% for country, confirmed, rows in gates %}<br><strong>{{ country }}</strong> ({% if confirmed %}the metros the owner confirmed{% else %}proposed by the report, none confirmed yet{% endif %}):
+  {% for row in rows %}{{ row.name }} <strong>{{ row.status.label }}</strong>{% if row.status.reasons %} ({{ row.status.reasons|join:"; " }}){% endif %}{% if not forloop.last %} · {% endif %}{% empty %}no metro has a score yet{% endfor %}.
+{% endfor %}
+Details: <a href="{% url 'admin:waitlist_entry_metros' %}">Metro report</a>.</p>
 <form method="post">{% csrf_token %}
   {{ form.as_p }}
   <input type="submit" class="default" value="Invite">

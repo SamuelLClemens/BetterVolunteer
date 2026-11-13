@@ -1,0 +1,41 @@
+{
+  "_status": "DRAFT: founder to confirm; the invitation needs legal items 125 to 128 (Omer Hanegbi or Omri Siri)",
+  "_about": "Filling one launch metro per country (slice SU1, docs/MASTER-PLAN.md section 12). enabled: the SWITCH for every email this slice can send (the claim invitation to a shortlisted nonprofit, and the 'N members near you follow <cause>' line in the existing messaging invitation); false (the default) sends nothing and adds no demand line, so the owner turns it on only after items 125 to 128. count_floor: a count of people below this is shown as 'fewer than N' in the metro report. demand_floor: the demand line names a number only when at least this many members follow the cause near the nonprofit (the larger of the two floors is used, so a person count under count_floor is never shown); under it a neutral line is used. shortlist_size: the most nonprofits listed per metro. invites_per_day: the most outreach invitations one UTC day may send (the day's notice ceiling of data/notify.json applies as well). propose_per_market: how many metros the report proposes per country. launch_metros: the metro ids the owner confirmed per country (the owner confirmed New York City and Boston, Tel Aviv-Yafo and Jerusalem in chat on 2026-11-13, taking the report's proposals; the invitation command uses these unless a metro is named by hand). score_weights: the metro score is the sum of weight times count for each count (a count of people below count_floor adds nothing). kinds: the register kinds a shortlist may hold (a church, a school, a library or an authority is never invited). cause_points: points a matched cause adds to a nonprofit's shortlist score (priority causes first); page_points, address_points: points for an enriched page and for a public contact address; revenue_points: points by yearly revenue in the local currency (tier floor, points). causes: the words that place a nonprofit under a cause of apps/events/data/causes.json, matched whole word on name, mission and programs; a trailing * matches the start of a word. Every number and word is the founder's to confirm.",
+  "enabled": false,
+  "count_floor": 10,
+  "demand_floor": 10,
+  "shortlist_size": 200,
+  "invites_per_day": 25,
+  "propose_per_market": 2,
+  "launch_metros": {"US": ["nyc", "bos"], "IL": ["tlv", "jer"]},
+  "score_weights": {
+    "approved_nonprofits": 10,
+    "pending_nonprofits": 4,
+    "enriched_unclaimed": 1,
+    "waiting_list": 1,
+    "members": 1,
+    "opportunities": 3
+  },
+  "enriched_cap": 200,
+  "kinds": ["public_charity", "association", "group_subordinate", "company", "endowment"],
+  "priority_causes": ["food", "animals", "environment", "older-adults", "children", "education", "health", "emergency"],
+  "cause_points": {"priority": 6, "other": 2, "extra_match": 1, "extra_matches_max": 2},
+  "page_points": 4,
+  "address_points": 4,
+  "revenue_points": [[100000, 2], [20000000, 1]],
+  "causes": {
+    "food": ["food*", "pantry", "pantries", "hunger", "meals", "kitchen", "feeding", "harvest", "gleaning", "מזון*", "ארוחות", "לחם", "רעב", "מטבח*"],
+    "housing": ["housing", "homeless*", "habitat", "shelter", "shelters", "דיור", "חסרי בית"],
+    "education": ["education*", "tutoring", "literacy", "school*", "scholar*", "library", "חינוך", "לימוד*", "הוראה", "ספרייה"],
+    "children": ["youth", "children*", "child", "kids", "teens", "boys", "girls", "mentoring", "ילדים", "נוער", "ילדי*", "בני נוער"],
+    "older-adults": ["seniors", "senior", "elderly", "older adults", "aging", "meals on wheels", "קשישים", "זקנים", "ותיקים", "גיל השלישי"],
+    "health": ["health*", "hospital*", "medical", "clinic*", "cancer", "hospice", "wellness", "בריאות", "בית חולים", "חולים", "רפואי*"],
+    "disability": ["disabilit*", "special needs", "autism", "blind", "deaf", "accessib*", "מוגבלות", "אוטיזם", "נכים"],
+    "newcomers": ["refugee*", "immigrant*", "newcomer*", "asylum", "resettlement", "עולים", "פליטים"],
+    "environment": ["environment*", "conservation", "park*", "garden*", "river*", "trees", "recycl*", "climate", "clean up", "cleanup", "sierra", "audubon", "land trust", "סביבה", "טבע", "ירוק*"],
+    "animals": ["animal*", "humane", "spca", "pets", "pet", "dog", "dogs", "cat", "cats", "wildlife", "paws", "rescue league", "בעלי חיים", "חיות*", "כלבים", "חתולים"],
+    "emergency": ["disaster*", "emergency", "red cross", "relief", "crisis", "first aid", "fire", "חירום", "הצלה", "מגן דוד", "סיוע*"],
+    "community": ["community*", "neighborhood*", "neighbourhood*", "civic", "volunteer*", "קהילה", "קהילתי*", "שכונת*", "התנדבות"],
+    "arts": ["arts", "art", "theater", "theatre", "museum", "music", "gallery", "אמנות", "תיאטרון", "מוזיאון", "מוזיקה"]
+  }
+}

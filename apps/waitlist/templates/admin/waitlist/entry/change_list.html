@@ -5,7 +5,7 @@
   <strong>{{ counts.all }}</strong> entries · <strong>{{ counts.confirmed }}</strong> confirmed ·
   <strong>{{ counts.waiting }}</strong> email sent, not confirmed · <strong>{{ counts.not_sent }}</strong> email not sent yet ·
   <strong>{{ counts.invited }}</strong> invited ({{ counts.links_open }} links open, {{ counts.links_expired }} expired) · <strong>{{ counts.joined }}</strong> joined, <strong>{{ counts.joined_verified }}</strong> of them with a verified hour.
-  <a href="{% url 'admin:waitlist_entry_invite_next' %}">Invite next N</a>.
+  <a href="{% url 'admin:waitlist_entry_invite_next' %}">Invite next N</a> · <a href="{% url 'admin:waitlist_entry_metros' %}">Metro report</a>.
   Emails today (notices and waiting list together): <strong>{{ emails_today }}</strong>, the list sends only while the day is under <strong>{{ ceiling }}</strong>.
 </p>
 {{ block.super }}

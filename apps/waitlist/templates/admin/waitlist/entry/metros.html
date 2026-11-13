@@ -1,0 +1,24 @@
+{# Staff: the metro report (SU1). Counts only; a count of people under the floor reads "fewer than N". #}
+{% extends "admin/base_site.html" %}
+{% block content %}
+<p>Counts only, never a name, an address or a member's city. A count of people under {{ floor }} reads "fewer than {{ floor }}" and adds nothing to the score. Each country is read on its own. Outreach emails are <strong>{% if outreach_on %}ON (at most {{ cap }} a day){% else %}OFF{% endif %}</strong> (<code>enabled</code> in <code>data/supply.json</code>).</p>
+<p><strong>Score</strong> = {{ w.approved_nonprofits }} per approved nonprofit + {{ w.pending_nonprofits }} per claim waiting + {{ w.opportunities }} per upcoming opportunity + {{ w.enriched_unclaimed }} per unclaimed nonprofit with an enriched page (at most {{ enriched_cap }}) + {{ w.waiting_list }} per waiting-list person and {{ w.members }} per member (each only when at least {{ floor }}). The two best metros of a country are proposed (the weights are in <code>data/supply.json</code>, a draft).
+<strong>Gate</strong>: ready once a metro has {{ numbers.metro_min_opportunities }} upcoming opportunities in the next {{ numbers.metro_window_days }} days from at least {{ numbers.metro_min_nonprofits }} nonprofits (<code>data/launch.json</code>, a draft); the report only says "ready" or "not yet" and changes no setting.</p>
+{% for country, rows in tables %}
+<h2>{{ country }}</h2>
+<div id="changelist"><div class="results">
+<table>
+  <thead><tr><th>#</th><th>Metro</th><th>Approved nonprofits</th><th>Claims waiting</th><th>Unclaimed with page</th><th>Waiting list</th><th>Members</th><th>Opportunities ({{ numbers.metro_window_days }} days)</th><th>Nonprofits behind them</th><th>Score</th><th>Gate</th></tr></thead>
+  <tbody>
+  {% for row in rows %}
+  <tr><td>{% if row.rank and row.score %}{{ row.rank }}{% endif %}</td>
+    <td>{{ row.name }}{% if row.proposed %} <strong>(proposed)</strong>{% endif %}{% if row.confirmed %} <strong>(confirmed)</strong>{% endif %}</td>
+    <td>{{ row.approved }}</td><td>{{ row.pending }}</td><td>{{ row.enriched }}</td><td>{{ row.waiting_text }}</td><td>{{ row.members_text }}</td><td>{{ row.opportunities }}</td><td>{{ row.nonprofits }}</td>
+    <td>{% if row.metro %}{{ row.score }}{% endif %}</td>
+    <td>{% if row.status %}<strong>{{ row.status.label }}</strong>{% if row.status.reasons %}: {{ row.status.reasons|join:"; " }}{% endif %}{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div></div>
+{% endfor %}
+{% endblock %}

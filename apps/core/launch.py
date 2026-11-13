@@ -26,12 +26,39 @@ class Numbers:
     money_donations_open: bool
     # Days listed from organisations' own calendars (R1b) count toward the gate of Explore and Calendar, and nowhere else.
     external_days_count_toward_gate: bool
+    # Metro gate (SU1): upcoming opportunities within `metro_window_days` days, from at least `metro_min_nonprofits` distinct nonprofits, make a launch metro ready for invitations.
+    metro_min_opportunities: int
+    metro_window_days: int
+    metro_min_nonprofits: int
 
 
 @cache
 def numbers():
     values = data.load("launch")
     return Numbers(**{name: values[name] for name in Numbers.__dataclass_fields__})
+
+
+@dataclass(frozen=True)
+class MetroStatus:
+    """Whether one launch metro may open invitations, and why not. It only says; nothing here changes a setting."""
+
+    ready: bool
+    reasons: tuple
+
+    @property
+    def label(self):
+        return "ready" if self.ready else "not yet"
+
+
+def metro_status(opportunities, nonprofits):
+    """The metro gate: `opportunities` upcoming in the window from `nonprofits` distinct nonprofits against the numbers of data/launch.json. Counts of opportunities and nonprofits, never of people."""
+    need = numbers()
+    reasons = []
+    if opportunities < need.metro_min_opportunities:
+        reasons.append(f"{opportunities} of {need.metro_min_opportunities} opportunities")
+    if nonprofits < need.metro_min_nonprofits:
+        reasons.append(f"{nonprofits} of {need.metro_min_nonprofits} nonprofits")
+    return MetroStatus(not reasons, tuple(reasons))
 
 
 _kept = {}  # (gate, market) -> (valid until, open?): what this server last read

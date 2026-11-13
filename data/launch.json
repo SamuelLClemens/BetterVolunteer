@@ -1,8 +1,11 @@
 {
   "_status": "DRAFT: founder to confirm",
-  "_about": "What a visitor is offered before the site has something behind each tab (slice L3, apps/core/launch.py; docs/LAUNCH.md). explore_min_days: a market (Israel or the United States) must have this many upcoming volunteer days before visitors see Explore and Calendar in the menus; until then the Volunteers door on the landing page leads to the waiting list. perks_min_businesses: pledged businesses a market needs before visitors see Perks. money_donations_open: true only when the site really takes money donations (slice G6); until then Donate is not shown to visitors, and members keep Donate benefits in their account menu. Members always keep their own menu. external_days_count_toward_gate: days listed from organisations' own calendars (R1b, data/external_feeds.json, OFF) count toward the Explore and Calendar gate only, never toward the L9 release rule or any number shown to businesses (owner, 2026-11-06). Every number is the founder's to confirm.",
+  "_about": "What a visitor is offered before the site has something behind each tab (slice L3, apps/core/launch.py; docs/LAUNCH.md). explore_min_days: a market (Israel or the United States) must have this many upcoming volunteer days before visitors see Explore and Calendar in the menus; until then the Volunteers door on the landing page leads to the waiting list. perks_min_businesses: pledged businesses a market needs before visitors see Perks. money_donations_open: true only when the site really takes money donations (slice G6); until then Donate is not shown to visitors, and members keep Donate benefits in their account menu. Members always keep their own menu. external_days_count_toward_gate: days listed from organisations' own calendars (R1b, data/external_feeds.json, OFF) count toward the Explore and Calendar gate only, never toward the L9 release rule or any number shown to businesses (owner, 2026-11-06). Metro gate (slice SU1, replaces \"5 upcoming days per market\" as the rule for opening invitations): a launch metro is ready for invitations (BV_INVITE_ONLY=0) once it has metro_min_opportunities upcoming opportunities in the next metro_window_days days from at least metro_min_nonprofits distinct nonprofits; the metro report and the waiting-list admin say \"ready\" or \"not yet\" and why, and nothing flips a setting. explore_min_days stays only the visitor gate of the Explore and Calendar tabs. Every number is the founder's to confirm.",
   "explore_min_days": 5,
   "perks_min_businesses": 1,
   "money_donations_open": false,
-  "external_days_count_toward_gate": true
+  "external_days_count_toward_gate": true,
+  "metro_min_opportunities": 30,
+  "metro_window_days": 30,
+  "metro_min_nonprofits": 10
 }
