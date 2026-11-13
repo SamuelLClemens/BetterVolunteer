@@ -284,8 +284,11 @@ LinkedIn and school portfolios; a credential from one country unlocks a visiting
 
 ## 14. Slice rows
 Two lanes run at once and never touch the same files; when two slices must, they are stacked. Lane 1 (countries): X1,
-CS1, CS2, CS3, CS4. Lane 2 (product): OP1, FD1, SU1, TR1, GM1, SO1, SO2, NP2, BZ1, SO3, BZ2, BZ3, GM2, NP3, then TR2
+CS1, CS2, CS3, CS4. Lane 2 (product): OP1, FD1, SU1, TR1, NP2, MS1, ME1, GM1, SO1, SO2, BZ1, SO3, BZ2, BZ3, GM2, NP3, then TR2
 and TR3 (after item 20), then PS1. The older queue in `docs/SPRINT.md` continues afterwards, minus what these absorb.
+The go-live track (its own session; it owns the workflows, `docs/OPS.md` and production settings) takes SR1 to SR3
+after GO-LIVE phase 8; SR3 and any lane 1 slice that edits `.github/workflows/deploy.yml` or `apps/core/` are stacked. MS1
+merges before `BV_INVITE_ONLY=0`.
 
 | ID | Goal | Absorbs | Done when |
 |---|---|---|---|
@@ -294,14 +297,19 @@ and TR3 (after item 20), then PS1. The older queue in `docs/SPRINT.md` continues
 | CS2 | Israeli instance infrastructure and the country matrix in the workflows | — | `il.bettervolunteer.org` serves an empty Israeli instance with smoke 8/8; backups and daily jobs run per country; the US deploy is unchanged |
 | CS3 | Data split, image copy, redirects (6.5) | — | per-table counts and checksums match; every Israeli member signs in on `il.` with their history; old Israeli paths answer 301; nothing is deleted |
 | CS4 | Countries page, per-country files, units, week, holidays, time zones; market switch removed | L5a switch | `/countries/` on both hosts; a US day shows its local time zone; Israel's Find offers "not on Shabbat or holidays" |
+| SR1 | Alerts: an uptime check on `/health` for each live host; alert policies for a 5xx rate and for failed Cloud Run jobs (`bv-backup`, `bv-remind-days`, `bv-notify-openings`, `bv-refresh-feeds`); email to an address the owner names; the price read from Google's page and recorded in `docs/OPS.md` before anything is created | — | a temporary check on a path that answers 404 and a temporary job that exits 1 each send one email within 10 minutes, then both are deleted; `docs/OPS.md` lists every check and policy with its monthly cost |
+| SR2 | Backups every 6 hours (inside Neon's restore window) and a timed restore drill on PostgreSQL: a copy restored into an empty Neon database by a Cloud Run job, so personal data never leaves Google Cloud and Neon | — | `backup.yml` runs every 6 hours; the drill's row counts match the copy's manifest; the restore time and the age of the newest copy are recorded in `docs/OPS.md` |
+| SR3 | Smoke before traffic: deploy each revision with no traffic under a tag, run `smoke.py` on the tagged address, then move traffic (migrations still run first; the additive rule keeps the serving revision working); the run.app redirect in `apps/core/` must let the tagged address answer | — | a test run whose smoke fails leaves traffic on the serving revision; a passing run moves all traffic in the same workflow; `docs/OPS.md` Rollback is updated |
 | OP1 | Roles and skills on opportunities, templates, paste-to-draft, profile skills, skill alerts | C13, C17 | a nonprofit posts a repeating role with two skills in under 3 minutes (scripted walkthrough plus one timed person); a member with that skill gets one alert |
 | FD1 | One Find page: filters with counts, saved searches and digests, "why shown" | Calendar and Near me become views | every filter works without JavaScript in English and Hebrew at 375 px; zero results always offer a next step; the 300 ms budget holds on synthetic data |
 | SU1 | Metro report, nonprofit list, invitation with a demand line, invitation gate per metro | — | the owner confirms two metros; invitations send within caps; the gate opens only at the DRAFT density |
 | TR1 | Track colour themes | — | each URL name maps to one track (a test); contrast passes for all three tracks in both themes |
+| NP2 | Volunteer list, reliability, waiting-list auto-fill, demand insight, widget and badge, structured data | G10 | a cancelled spot fills from the waiting list with no coordinator step; the widget renders on another origin |
+| MS1 | Messaging safety before invitations widen: a staff queue of reports with "hide this member's sending", and an email notice of new messages within the day's email ceiling | — | staff hide a reported member from the queue and that member's messages reach no one (a test); a member with new messages gets at most one notice email a day (a test); merged before `BV_INVITE_ONLY=0` |
+| ME1 | Measures for staff: the north star and the measures of section 13 for each launch metro, computed from rows already stored (no new tracking), each beside its DRAFT target | — | a staff-only page (path added to `docs/SITEMAP.md` first) shows every measure for each launch metro; a measure without the data to compute it says "not measured", never an estimate; no number under 10 is shown (a test) |
 | GM1 | Quests, cause passport, monthly rhythm, level-up moment | — | tests prove unverified hours never advance a quest or a stamp; a new member sees step one done |
 | SO1 | Crews and bring a buddy | — | a crew of three signs up together with held spots; the hold lapses after 24 hours |
 | SO2 | Recaps, kudos, day chat, follows | E2 (part) | a recap appears within 2 hours of check-out; chat closes on time; a minor never sees an adult's message (a test) |
-| NP2 | Volunteer list, reliability, waiting-list auto-fill, demand insight, widget and badge, structured data | G10 | a cancelled spot fills from the waiting list with no coordinator step; the widget renders on another origin |
 | BZ1 | Businesses that give back: directory, badge tiers, window sticker | — | a pledged business appears in its metro with its tier |
 | SO3 | After-good socials with partner businesses | — | a business hosts a social linked to a day and the recap invites the crew |
 | BZ2 | Company volunteering workspace | D5 | an employee joins by work domain, a nonprofit accepts a team day, the report hides cells under 10 |
