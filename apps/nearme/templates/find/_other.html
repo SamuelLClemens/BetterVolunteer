@@ -1,0 +1,17 @@
+{# The Nonprofits and Perks tabs: the near-me cards for the filters of the page, and an empty state that still gives a next step. #}
+{% load i18n %}
+<h2 id="results-title" class="near-count" data-near-count>{% if find.tab == "perks" %}{% blocktranslate trimmed count count=result.total %}{{ count }} perk{% plural %}{{ count }} perks{% endblocktranslate %}{% else %}{% blocktranslate trimmed count count=result.total %}{{ count }} nonprofit{% plural %}{{ count }} nonprofits{% endblocktranslate %}{% endif %}</h2>
+{% if origin %}<p class="help near-place"><bdi>{{ origin.label }}</bdi></p>{% endif %}
+{% if result.capped and origin %}<p class="help">{% blocktranslate trimmed with shown=result.cards|length %}Showing the nearest {{ shown }}. Narrow the interest or the distance to see the rest.{% endblocktranslate %}</p>{% endif %}
+{% if result.capped and not origin %}<p class="help" data-near-capped>{% blocktranslate trimmed with shown=result.cards|length %}Showing the first {{ shown }} by name. Choose an interest, or type a city or ZIP code, to narrow the list.{% endblocktranslate %}</p>{% endif %}
+{% if result.cards %}
+<ul class="near-list" data-near-list>{% for card in result.cards %}{% if find.tab == "nonprofits" %}{% include "nearme/_card.html" %}{% else %}{% include "nearme/_item.html" %}{% endif %}{% endfor %}</ul>
+{% else %}
+<div class="empty" data-near-empty>
+  <p>{% if origin %}{% translate "Nothing matches within that distance yet." %}{% else %}{% translate "Nothing matches yet." %}{% endif %}</p>
+  {% if nearest %}<p>{% translate "The closest nonprofits to you, however far:" %}</p>
+  <ul class="near-list">{% for card in nearest %}{% include "nearme/_card.html" %}{% endfor %}</ul>{% endif %}
+  <ul class="find-next"><li><a href="{{ find.query_tab_opportunities }}">{% translate "See volunteer opportunities instead" %}</a></li></ul>
+  <p><a class="btn btn-outline" href="{% url 'waitlist:join' %}">{% translate "Tell us when something opens near you" %}</a></p>
+</div>
+{% endif %}

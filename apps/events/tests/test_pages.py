@@ -132,7 +132,7 @@ def test_the_team_sees_a_link_to_manage_the_day(client, day, owner, volunteer):
 def test_day_pages_lay_out_right_to_left(client, org, day, code):
     for path in (
         f"/{code}/opportunities/{day.pk}/",
-        f"/{code}/calendar/",
+        f"/{code}/find/",
         f"/{code}/opportunities/",
     ):
         assert f'<html lang="{code}" dir="rtl">' in client.get(path).content.decode()

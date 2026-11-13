@@ -1,4 +1,4 @@
-"""M1 tests, strict Israel and United States separation on one domain: every list shows only the visitor's market and never the other country's rows, for both markets, while a direct link to the other country's day, organization, profile or browse page keeps opening (owner, 2026-11-10; Explore, Calendar and Perks are covered in apps/core/tests/test_market_defaults.py)."""
+"""M1 tests (the near-me checks run on the Find page's Nonprofits tab since FD1; FD1's own are in apps/nearme/tests/test_fd1_pages.py), strict Israel and United States separation on one domain: every list shows only the visitor's market and never the other country's rows, for both markets, while a direct link to the other country's day, organization, profile or browse page keeps opening (owner, 2026-11-10; Explore, Calendar and Perks are covered in apps/core/tests/test_market_defaults.py)."""
 
 import re
 from datetime import timedelta
@@ -130,7 +130,7 @@ def test_direct_links_to_the_other_country_keep_opening(
 
 
 @pytest.mark.parametrize(("market", "other"), MARKETS)
-def test_near_me_lists_only_the_markets_nonprofits(client, org, market, other, monkeypatch):
+def test_find_lists_only_the_markets_nonprofits(client, org, market, other, monkeypatch):
     from apps.nearme import config  # noqa: PLC0415
 
     monkeypatch.setattr(config, "settings", lambda: config.Settings(enabled=True))
@@ -141,7 +141,9 @@ def test_near_me_lists_only_the_markets_nonprofits(client, org, market, other, m
     there.save()
     services.review(there, "approved", None)
     client.cookies["bv_market"] = market
-    body = client.get(reverse("nearme:search")).content.decode()
+    body = client.get(reverse("nearme:find"), {"tab": "nonprofits"}).content.decode()
     assert org.name in body and "Far Away Hall" not in body
-    typed = client.get(reverse("nearme:search"), {"place": there.city}).content.decode()
+    typed = client.get(
+        reverse("nearme:find"), {"tab": "nonprofits", "near": there.city}
+    ).content.decode()
     assert "Far Away Hall" not in typed  # the other country's city is not even found

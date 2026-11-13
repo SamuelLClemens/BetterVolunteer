@@ -4,17 +4,15 @@ from django.contrib import messages
 from django.core.exceptions import PermissionDenied
 from django.http import Http404
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.utils.translation import gettext as _
-from django.views.decorators.cache import patch_cache_control
 from django.views.decorators.http import require_http_methods, require_safe
 
-from apps.core import markets
 from apps.orgs import services as org_services
 from apps.orgs.access import manage
 
-from . import config, kinds, places, services
-from . import search as lookup
-from .forms import CausesForm, SearchForm
+from . import config, services
+from .forms import CausesForm
 from .models import OrgCause
 
 KM_PER_MILE = 1.609344
@@ -34,49 +32,20 @@ def _distance(km, unit):
     return _("%(n)d km") % {"n": round(km)} if km >= 0.5 else _("under 1 km")
 
 
+TABS_OF = {"days": "opportunities", "nonprofits": "nonprofits", "perks": "perks"}
+
+
 @require_safe
 def search(request):
-    """Nonprofits, volunteer days or Perks, nearest first when a city or ZIP is typed; nonprofits and days also filter by cause."""
+    """The old Near me address (FD1): answers 301 to the Find page with the query kept (`what` becomes `tab`, `place` becomes `near`, `radius` becomes `within`). A 404 while the switch is off, as before."""
     if not config.enabled():
         raise Http404
-    market = markets.of(request)
-    form = SearchForm(request.GET, market)
-    cause, typed, radius = form.value("cause"), form.value("place").strip(), form.value("radius")
-    what = form.value("what")
-    unit, miles = form.unit, int(radius)
-    origin = places.locate(market, typed) if typed else None
-    radius_km = miles * (KM_PER_MILE if unit == "mi" else 1)
-    if what == "days":
-        found = kinds.days(market, cause, origin, radius_km)
-    elif what == "perks":
-        found = kinds.perks(market, origin, radius_km)
-    elif origin:
-        found = lookup.near(market, cause, origin, radius_km)
-    else:
-        found = lookup.anywhere(market, cause)
-    for card in found.cards:
-        card.away = _distance(card.km, unit)
-    nearest = []
-    if origin and not found.cards:  # an empty list still shows the closest nonprofits, any distance
-        nearest = lookup.near(market, "", origin, NEAREST_KM, limit=NEAREST).cards
-        for card in nearest:
-            card.away = _distance(card.km, unit)
-    context = {
-        "form": form,
-        "market": market,
-        "unit": unit,
-        "radius_km": radius_km,
-        "what": what,
-        "nearest": nearest,
-        "result": found,
-        "typed": typed,
-        "origin": origin,
-        "not_found": bool(typed) and origin is None,
-        "cause": cause,
-    }
-    response = render(request, "nearme/search.html", context)
-    patch_cache_control(response, private=True, no_store=True)
-    return response
+    query = request.GET.copy()
+    query["tab"] = TABS_OF.get(query.pop("what", ["nonprofits"])[-1], "nonprofits")
+    for old, new in (("place", "near"), ("radius", "within")):
+        if old in query:
+            query[new] = query.pop(old)[-1]
+    return redirect(f"{reverse('nearme:find')}?{query.urlencode()}", permanent=True)
 
 
 @require_http_methods(["GET", "POST"])

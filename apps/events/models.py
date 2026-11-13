@@ -76,6 +76,12 @@ class Event(models.Model):
     schedule = models.CharField(
         max_length=120, blank=True
     )  # OP1: when an ongoing role needs people, in words
+    good_for = models.CharField(
+        max_length=60, blank=True, default=""
+    )  # FD1: who it suits, as ",groups,access," (apps/find/options.py `pack`); filtered on the Find page
+    spoken = models.CharField(
+        max_length=80, blank=True, default=""
+    )  # FD1: language codes spoken there, as ",en,he,"; filtered on the Find page
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+"
     )
@@ -84,7 +90,12 @@ class Event(models.Model):
 
     class Meta:
         ordering = ["starts_at", "id"]
-        indexes = [models.Index(fields=["starts_at"])]
+        indexes = [
+            models.Index(fields=["starts_at"]),
+            models.Index(
+                fields=["org", "title"], name="event_org_title", condition=Q(status="published")
+            ),  # FD1: "repeating" asks whether the same nonprofit has another open day with this title
+        ]
         constraints = [
             models.CheckConstraint(
                 condition=Q(ends_at__gt=F("starts_at")), name="event_ends_after_it_starts"

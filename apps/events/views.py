@@ -1,7 +1,4 @@
-"""Volunteer days anyone can see: the opportunities list, a day's page with join and leave, its .ics file and the calendar."""
-
-from calendar import monthrange
-from datetime import date
+"""Volunteer days anyone can see: the opportunities list, a day's page with join and leave, its .ics file and the old calendar address (it redirects to Find)."""
 
 from django.conf import settings
 from django.contrib import messages
@@ -19,7 +16,7 @@ from apps.external import services as external
 from apps.orgs import services as orgs
 from apps.orgs.services import RuleError
 
-from . import calfilter, causes, ics, monthgrid, roles, schema, search, services
+from . import causes, ics, roles, schema, search, services
 from .models import Role
 
 
@@ -136,89 +133,13 @@ def ics_file(request, pk):
     return response
 
 
-def _calendar_links(month, chosen, mine, view, today, extra):
-    """The links around the grid: other months (None past the ends), today, the view and the filter; each keeps the calendar filters (`extra`)."""
-    first, last = monthgrid.allowed(today)
-    return {
-        "previous": monthgrid.query(monthgrid.shift(month, -1), None, mine, view, extra)
-        if month > first
-        else None,
-        "next": monthgrid.query(monthgrid.shift(month, 1), None, mine, view, extra)
-        if month < last
-        else None,
-        "today": monthgrid.query((today.year, today.month), None, mine, view, extra),
-        "month_view": monthgrid.query(month, chosen, mine, extra=extra),
-        "list_view": monthgrid.query(month, None, mine, "list", extra),
-        "all": monthgrid.query(month, chosen, False, view, extra),
-        "mine": monthgrid.query(month, chosen, True, view, extra),
-        "clear": monthgrid.query(month, chosen, mine, view),
-    }
-
-
 @require_safe
 def calendar(request):
-    """A month of volunteer days as a grid (`?month=2026-11`) with a chosen date (`&day=2026-11-03`) listed beneath,
-    or as a list (`&view=list`); signed-in people can switch to "Mine" (`&mine=1`)."""
-    today = timezone.localdate()
-    month = monthgrid.parse_month(request.GET.get("month", ""))
-    day = monthgrid.parse_day(request.GET.get("day", ""))
-    if month is None:
-        month = (day.year, day.month) if day else (today.year, today.month)
-    mine = request.GET.get("mine") == "1" and request.user.is_authenticated
-    view = "list" if request.GET.get("view") == "list" else "month"
-    market = markets.of(request)
-    filters = calfilter.CalendarFilters(request.GET, market)
-    extra = filters.query
-    fitted = monthgrid.clamp(month, today)
-    if fitted != month:  # outside the months the calendar opens: go to the nearest one
-        return redirect(
-            reverse("events:calendar") + monthgrid.query(fitted, None, mine, view, extra)
-        )
-    chosen = day if day and (day.year, day.month) == month else None
-    context = {
-        "view": view,
-        "first": date(*month, 1),
-        "only_mine": mine,
-        "selected": chosen,
-        "organisation": services.org_to_post_for(request.user),
-        "nav": _calendar_links(month, chosen, mine, view, today, extra),
-        "filters": filters,
-        "kept": [  # the page's own place in the query string, which the filter form sends back
-            ("month", f"{month[0]:04d}-{month[1]:02d}"),
-            *([("day", chosen.isoformat())] if chosen else []),
-            *([("view", "list")] if view == "list" else []),
-            *([("mine", "1")] if mine else []),
-        ],
-        "relax": filters.relax(),
-    }
-    # days listed from organisations' own calendars (R1b): this market only, never in "Mine" or under a filter
-    context["elsewhere"] = (
-        []
-        if mine or filters.narrowing
-        else external.in_month(market, *month, only_date=chosen if view == "month" else None)
-    )
-    if view == "list":
-        context["dates"] = sorted(
-            filters.apply(
-                services.days_between(
-                    request.user,
-                    date(*month, 1),
-                    date(*month, monthrange(*month)[1]),
-                    mine,
-                    country=market,
-                )
-            ).items()
-        )
+    """The old Calendar address (FD1): answers 301 to the Month view of the Find page, or to its list for `view=list`, with every other parameter kept."""
+    query = request.GET.copy()
+    query["tab"] = "opportunities"
+    if query.get("view") == "list":
+        query.pop("view")
     else:
-        shown = monthgrid.weeks(month)
-        found = filters.apply(
-            services.days_between(request.user, shown[0][0], shown[-1][-1], mine, country=market)
-        )
-        rows = monthgrid.grid(month, found, today, chosen, mine, extra=extra)
-        context |= {
-            "headings": monthgrid.headings(),
-            "weeks": rows,
-            "month_count": sum(cell.count for row in rows for cell in row if cell.in_month),
-            "selected_days": found.get(chosen, []),
-        }
-    return render(request, "events/calendar.html", context)
+        query["view"] = "month"
+    return redirect(f"{reverse('nearme:find')}?{query.urlencode()}", permanent=True)

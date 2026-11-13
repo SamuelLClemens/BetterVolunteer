@@ -40,15 +40,15 @@ def test_explore_lists_the_days_of_the_visitors_market(client, both_markets):
     assert page.known == 1  # "known" counts the market's days, so the empty state tells the truth
 
 
-def test_the_calendar_lists_the_markets_days_in_both_views(client, both_markets):
+def test_the_find_page_lists_the_markets_days_in_both_views(client, both_markets):
     month = timezone.localdate(timezone.now() + timedelta(days=3)).strftime("%Y-%m")
-    url = reverse("events:calendar") + f"?view=list&month={month}"
-    first = client.get(url).context["dates"]
-    assert [d.title for _date, days in first for d in days] == ["Austin pantry"]
+    url = reverse("nearme:find")
+    first = client.get(url).context["page"].cards
+    assert [card.event.title for card in first] == ["Austin pantry"]
     as_market(client, "IL")
-    assert [d.title for _date, days in client.get(url).context["dates"] for d in days] == [
-        "Haifa beach"
-    ]
+    assert [card.event.title for card in client.get(url).context["page"].cards] == ["Haifa beach"]
+    grid = client.get(url, {"view": "month", "month": month}).context
+    assert grid["month_count"] == 1  # the month view holds the market's day too
 
 
 def test_a_members_own_days_are_not_narrowed_to_the_market(client, org, volunteer):
@@ -56,10 +56,10 @@ def test_a_members_own_days_are_not_narrowed_to_the_market(client, org, voluntee
     services.join(volunteer, day)
     client.force_login(volunteer)
     month = timezone.localdate(day.starts_at).strftime("%Y-%m")
-    url = reverse("events:calendar") + f"?view=list&month={month}&mine=1"
-    assert [d.title for _date, days in client.get(url).context["dates"] for d in days] == [
-        "Haifa beach"
-    ]  # the market is the United States, the member's day is in Israel
+    url = reverse("nearme:find") + f"?view=month&month={month}&mine=1"
+    context = client.get(url).context
+    assert context["only_mine"] and context["month_count"] == 1
+    # the market is the United States, the member's day is in Israel: "Mine" still shows it
 
 
 def test_a_day_opens_in_any_market(client, org):

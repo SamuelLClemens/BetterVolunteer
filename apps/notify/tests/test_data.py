@@ -23,6 +23,7 @@ def test_the_export_holds_every_notice_and_the_choices(volunteer):
         "day_message",
         "day_reminder",
         "days_open",
+        "find_digest",
         "notes_sent",
         "role_skill",
         "role_update",

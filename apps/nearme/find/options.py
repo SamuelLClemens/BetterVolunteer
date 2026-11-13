@@ -1,0 +1,47 @@
+"""The choices Find offers: commitment, weekday or weekend, Good for (only the values the switches allow) and the language spoken at an opportunity."""
+
+from django.conf import settings as django_settings
+from django.utils.translation import gettext_lazy as _
+
+from apps.events.calfilter import LENGTHS, PARTS  # noqa: F401
+
+from . import config
+
+TABS = [
+    ("opportunities", _("Opportunities")),
+    ("nonprofits", _("Nonprofits")),
+    ("perks", _("Perks")),
+]
+COMMITS = [
+    ("one", _("One-off day")),
+    ("repeating", _("Repeating")),
+    ("ongoing", _("Ongoing role")),
+]
+DOWS = [("weekday", _("Weekdays")), ("weekend", _("Weekends"))]
+GOOD_FOR = [
+    ("groups", _("Groups")),
+    ("access", _("Accessible")),
+    ("families", _("Families with children")),
+    ("teens", _("Teens")),
+]
+
+
+def good_for():
+    """(key, label) for the Good for values that are switched on."""
+    allowed = config.settings().good_for
+    return [(key, label) for key, label in GOOD_FOR if allowed.get(key)]
+
+
+def languages():
+    """(code, name) for every language the site is written in: the languages a nonprofit may say are spoken."""
+    return list(django_settings.LANGUAGES)
+
+
+def pack(values):
+    """The stored form of a list of keys: ",a,b," (so a lookup for ",a," never matches a longer key), or "" for none."""
+    values = list(dict.fromkeys(values))
+    return f",{','.join(values)}," if values else ""
+
+
+def unpack(text):
+    return [part for part in text.split(",") if part]

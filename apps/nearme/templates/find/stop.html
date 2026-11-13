@@ -1,0 +1,14 @@
+{# One click stops a saved search: a GET asks, a POST stops. Needs no sign-in (the long link is the proof) and shows no filters or names. #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Stop these emails" %} · {{ block.super }}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% if done %}{% translate "Stopped" %}{% else %}{% translate "Stop these emails?" %}{% endif %}</h1>
+{% if done %}<p class="auth-intro">{% translate "We will not email you about this search again. You can switch it back on from your saved searches." %}</p>
+<p><a href="{% url 'nearme:find' %}">{% translate "Back to Find volunteering" %}</a></p>
+{% else %}
+<p class="auth-intro">{% translate "You will get no more emails about this saved search." %}</p>
+<form class="form" method="post" action="{% url 'nearme:find_stop' token=search.token %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% translate "Stop these emails" %}</button></form>
+{% endif %}
+{% endblock %}

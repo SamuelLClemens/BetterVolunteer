@@ -33,8 +33,8 @@ def test_with_nothing_listed_there_is_no_filter_map_or_script(client):
 def test_explore_is_marked_as_the_current_section(client, org):
     for n in range(5):  # a visitor's menu lists Explore once the market has 5 upcoming days
         make_day(org, title=f"Day {n}")
-    html = client.get("/en/opportunities/").content.decode()
-    assert 'href="/en/opportunities/" aria-current="page"' in html
+    html = client.get("/en/find/").content.decode()  # FD1: Explore leads to the Find page
+    assert 'href="/en/find/" aria-current="page"' in html
 
 
 @pytest.mark.parametrize("code", ["he", "ar"])

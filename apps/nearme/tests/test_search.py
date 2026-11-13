@@ -135,22 +135,28 @@ def test_the_page_is_off_while_the_switch_is_off(client, cities, monkeypatch):
 def test_the_page_follows_the_market_and_ignores_positions_in_the_address(client, cities, on):
     client.cookies["bv_market"] = "US"
     page = client.get(
-        reverse("nearme:search"), {"place": "Austin", "lat": "30.26", "lng": "-97.74"}
+        reverse("nearme:find"),
+        {"tab": "nonprofits", "near": "Austin", "lat": "30.26", "lng": "-97.74"},
     )
     body = page.content.decode()
     assert page.status_code == 200 and "Austin Pantry" in body and "Tel Aviv Kitchen" not in body
     assert 'name="lat"' not in body and 'name="lng"' not in body  # no field carries a position
     assert "no-store" in page["Cache-Control"]
     client.cookies["bv_market"] = "IL"
-    body = client.get(reverse("nearme:search"), {"place": "Austin"}).content.decode()
+    body = client.get(
+        reverse("nearme:find"), {"tab": "nonprofits", "near": "Austin"}
+    ).content.decode()
     assert "We could not find that city" in body and "Austin Pantry" not in body
-    body = client.get(reverse("nearme:search"), {"place": "תל אביב"}).content.decode()
+    body = client.get(
+        reverse("nearme:find"), {"tab": "nonprofits", "near": "תל אביב"}
+    ).content.decode()
     assert "Tel Aviv Kitchen" in body and "Austin Pantry" not in body
 
 
 def test_a_bad_cause_or_distance_is_ignored(client, cities, on):
     client.cookies["bv_market"] = "US"
     page = client.get(
-        reverse("nearme:search"), {"cause": "<script>", "radius": "99999", "place": ""}
+        reverse("nearme:find"),
+        {"tab": "nonprofits", "cause": "<script>", "within": "99999", "near": ""},
     )
     assert page.status_code == 200 and "Austin Pantry" in page.content.decode()

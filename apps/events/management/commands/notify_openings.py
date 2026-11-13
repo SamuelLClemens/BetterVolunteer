@@ -3,6 +3,7 @@
 from django.core.management.base import BaseCommand
 
 from apps.events import openings
+from apps.nearme.find import digest
 
 
 class Command(BaseCommand):
@@ -12,3 +13,6 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         self.stdout.write(f"{openings.notify()} notices")
+        self.stdout.write(
+            f"{digest.send_due()} find digests"
+        )  # FD1: saved searches ride on this daily job

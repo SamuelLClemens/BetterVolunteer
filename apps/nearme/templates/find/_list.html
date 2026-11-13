@@ -1,0 +1,19 @@
+{# The opportunities list view: a count, the view switch, the cards (each says why it shows), paging, and with no results the next steps and the save form. #}
+{% load i18n sponsor_slots %}
+<div class="find-bar">
+  <h2 id="results-title" class="near-count" data-near-count>{% blocktranslate trimmed count count=page.total %}{{ count }} opportunity{% plural %}{{ count }} opportunities{% endblocktranslate %}</h2>
+  <nav class="tabs" aria-label="{% translate 'View' %}"><a href="{{ find.query }}" aria-current="true">{% translate "List" %}</a><a href="{{ find.query_month }}">{% translate "Month" %}</a><a href="{% url 'events:list' %}">{% translate "Map" %}</a></nav>
+</div>
+{% if find.place %}<p class="help near-place"><bdi>{{ find.place.label }}</bdi></p>{% endif %}
+{% sponsor_slot "calendar" %}
+{% if page.cards %}
+<ul class="days find-list" data-near-list>{% for card in page.cards %}{% include "find/_card.html" %}{% endfor %}</ul>
+<nav class="find-pager" aria-label="{% translate 'Pages' %}">
+  {% if previous %}<a href="{{ previous }}" rel="prev">{% translate "Previous page" %}</a>{% endif %}
+  {% if page.pages > 1 %}<span>{% blocktranslate with n=page.page of=page.pages %}Page {{ n }} of {{ of }}{% endblocktranslate %}</span>{% endif %}
+  {% if next %}<a href="{{ next }}" rel="next">{% translate "Next page" %}</a>{% endif %}
+</nav>
+{% include "find/_save.html" %}
+{% else %}
+{% include "find/_empty.html" %}
+{% endif %}

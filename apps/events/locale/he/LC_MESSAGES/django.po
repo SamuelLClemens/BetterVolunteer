@@ -230,14 +230,6 @@ msgid "%(taken)s of %(total)s places taken"
 msgstr "תפוסים %(taken)s מתוך %(total)s מקומות"
 
 #: apps/events/templates/events/calendar.html
-msgid "Calendar"
-msgstr "לוח שנה"
-
-#: apps/events/templates/events/calendar.html
-msgid "Volunteer days by date. Open one to join or add it to your calendar."
-msgstr "ימי התנדבות לפי תאריך. פתחו יום כדי להצטרף אליו או להוסיף אותו ללוח השנה שלכם."
-
-#: apps/events/templates/events/calendar.html
 msgid "Month"
 msgstr "חודש"
 
@@ -256,18 +248,6 @@ msgstr "כל הימים"
 #: apps/events/templates/events/calendar.html
 msgid "Mine"
 msgstr "שלי"
-
-#: apps/events/templates/events/calendar.html
-msgid "You have no volunteer days this month"
-msgstr "אין לכם ימי התנדבות החודש"
-
-#: apps/events/templates/events/calendar.html
-msgid "No volunteer days are listed this month"
-msgstr "אין ימי התנדבות מפורסמים החודש"
-
-#: apps/events/templates/events/calendar.html
-msgid "Find volunteer opportunities near you"
-msgstr "מצאו הזדמנויות התנדבות קרובות אליכם"
 
 #: apps/events/templates/events/detail.html
 msgid "This volunteer day was cancelled."
@@ -645,33 +625,9 @@ msgstr "רשימה"
 msgid "Show"
 msgstr "הצגה"
 
-#: apps/events/templates/events/_calendar_empty.html
-msgid "Look at another date, or find a day you can join."
-msgstr "בדקו תאריך אחר, או מצאו יום התנדבות שאפשר להצטרף אליו."
-
-#: apps/events/templates/events/_calendar_empty.html
-msgid "Run a nonprofit?"
-msgstr "מנהלים עמותה?"
-
-#: apps/events/templates/events/_calendar_empty.html
-msgid "See how to post a volunteer day"
-msgstr "ראו איך מפרסמים יום התנדבות"
-
-#: apps/events/templates/events/_calendar_empty.html
-msgid "You have no volunteer days on %(weekday)s, %(when)s"
-msgstr "אין לכם ימי התנדבות ביום %(weekday)s, %(when)s"
-
-#: apps/events/templates/events/_calendar_empty.html
-msgid "No volunteer days on %(weekday)s, %(when)s"
-msgstr "אין ימי התנדבות ביום %(weekday)s, %(when)s"
-
 #: apps/events/templates/events/_calendar_grid.html
 msgid "+%(count)s more"
 msgstr "+%(count)s נוספים"
-
-#: apps/events/templates/events/calendar.html
-msgid "Choose a date"
-msgstr "בחירת תאריך"
 
 #: apps/events/templates/events/list.html
 msgid "No volunteer days are open yet"
@@ -705,13 +661,6 @@ msgid_plural "%(count)s people signed up"
 msgstr[0] "נרשם אדם אחד"
 msgstr[1] "נרשמו שני אנשים"
 msgstr[2] "נרשמו %(count)s אנשים"
-
-#: apps/events/templates/events/calendar.html
-msgid "%(count)s volunteer day this month. Choose a date to see it."
-msgid_plural "%(count)s volunteer days this month. Choose a date to see them."
-msgstr[0] "יום התנדבות אחד החודש. בחרו תאריך כדי לראות אותו."
-msgstr[1] "שני ימי התנדבות החודש. בחרו תאריך כדי לראות אותם."
-msgstr[2] "%(count)s ימי התנדבות החודש. בחרו תאריך כדי לראות אותם."
 
 #: apps/events/templates/events/list.html
 msgid "%(count)s volunteer day matches"
@@ -868,54 +817,6 @@ msgstr ""
 
 #: apps/events/calfilter.py
 msgid "Evening (from 17:00)"
-msgstr ""
-
-#: apps/events/calfilter.py
-msgid "What the day asks"
-msgstr ""
-
-#: apps/events/calfilter.py
-msgid "Length"
-msgstr ""
-
-#: apps/events/calfilter.py
-msgid "Time of day"
-msgstr ""
-
-#: apps/events/calfilter.py
-msgid "%(n)d miles"
-msgstr ""
-
-#: apps/events/calfilter.py
-msgid "%(n)d km"
-msgstr ""
-
-#: apps/events/calfilter.py
-msgid "Any need"
-msgstr ""
-
-#: apps/events/calfilter.py
-msgid "ZIP code or city"
-msgstr ""
-
-#: apps/events/calfilter.py
-msgid "cause"
-msgstr ""
-
-#: apps/events/calfilter.py
-msgid "place"
-msgstr ""
-
-#: apps/events/calfilter.py
-msgid "what the day asks"
-msgstr ""
-
-#: apps/events/calfilter.py
-msgid "length"
-msgstr ""
-
-#: apps/events/calfilter.py
-msgid "time of day"
 msgstr ""
 
 #: apps/events/forms.py
@@ -1184,26 +1085,6 @@ msgstr ""
 
 #: apps/events/roleviews.py
 msgid "Volunteer"
-msgstr ""
-
-#: apps/events/templates/events/_calendar_empty.html
-msgid "No day matches all your filters. Try removing one: %(filters)s."
-msgstr ""
-
-#: apps/events/templates/events/_calendar_filters.html
-msgid "Filter volunteer days"
-msgstr ""
-
-#: apps/events/templates/events/_calendar_filters.html
-msgid "Filter days"
-msgstr ""
-
-#: apps/events/templates/events/_calendar_filters.html
-msgid "Show days"
-msgstr ""
-
-#: apps/events/templates/events/_calendar_filters.html
-msgid "We could not find \"%(place)s\", so days are not narrowed by place."
 msgstr ""
 
 #: apps/events/templates/events/_roles.html
@@ -1746,4 +1627,16 @@ msgstr ""
 
 #: data/skills.json
 msgid "Sports and coaching"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "Good for"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "Tick what suits this opportunity. People can filter the Find page by it."
+msgstr ""
+
+#: apps/events/postform.py
+msgid "People can filter the Find page by language."
 msgstr ""

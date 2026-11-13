@@ -26,7 +26,7 @@ class NavItem:
 NAV = {
     "visitor": (
         NavItem(_("Home"), "pages:home", "home", "A1", show="bar"),
-        NavItem(_("Explore"), "events:list", "compass", "A3", gate="days"),
+        NavItem(_("Explore"), "nearme:find", "compass", "A3", gate="days"),
         NavItem(_("Calendar"), "events:calendar", "calendar", "C4", gate="days"),
         NavItem(_("Perks"), "rewards:perks", "store", "G3", show="header", gate="pledges"),
         NavItem(
@@ -52,7 +52,7 @@ NAV = {
     ),
     "member": (
         NavItem(_("Home"), "home:index", "home", "C1", show="bar"),
-        NavItem(_("Explore"), "events:list", "compass", "A3"),
+        NavItem(_("Explore"), "nearme:find", "compass", "A3"),
         NavItem(_("Calendar"), "events:calendar", "calendar", "C4"),
         NavItem(_("Rewards"), "rewards:mine", "gift", "D2"),
         NavItem(_("Profile"), "profiles:me", "user", "C10"),

@@ -10,7 +10,7 @@ from apps.accounts.models import User
 from apps.events.tests.conftest import make_day
 from apps.jobs.models import JobOpening
 from apps.messaging.models import Message, NonprofitInvite, QueuedMessage
-from apps.nearme.models import OrgPlace
+from apps.nearme.models import OrgPlace, SavedSearch
 from apps.orgs import services
 from apps.orgs.models import Enrichment, RegistryClaim, RemovalRequest
 from apps.orgs.tests.conftest import DETAILS
@@ -34,6 +34,7 @@ class Side:
     job: object = None
     message: object = None
     handle: str = ""
+    search: object = None  # FD1: the member's saved Find search
     name: str = ""  # a word that appears on this country's pages only
 
 
@@ -60,6 +61,7 @@ def build(code):
     other = User.objects.create_user(
         f"{code.lower()}.other@example.com", display_name="Other", country=code
     )
+    side.search = SavedSearch.objects.create(user=user, country=code, query="cause=food")
     side.message = Message.objects.create(
         sender=other, recipient=user, market=code, body=f"Hello {word}"
     )

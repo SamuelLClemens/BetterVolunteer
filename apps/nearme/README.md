@@ -6,3 +6,4 @@
 - Tables: `OrgPlace` (a nonprofit's city point, two decimals, kept by a save signal from `data/places.json`) and `OrgCause`. Nothing about a visitor is stored.
 - Browser position: `static/nearme/near.js` reorders the cards on the page; it is never sent, stored or logged.
 - Notes for the next slice: `NOTES.md`. Tests: `tests/`.
+- Find page (FD1): `find/` is a subpackage (filters, database query, counts, cards and reasons, zero-results offers, saved searches, digest, month view); `/near-me/` now redirects to `/find/` (301). Model `SavedSearch`. Numbers and switches: `data/find.json`. Notes: `apps/events/NOTES.md` ("FD1").

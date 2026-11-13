@@ -29,7 +29,7 @@ PUBLIC = [
     "pages:levels",
     "pages:plans",
     "events:list",
-    "events:calendar",
+    "nearme:find",
     "rewards:perks",
     "rewards:donate",
     "waitlist:join",

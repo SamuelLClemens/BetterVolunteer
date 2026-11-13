@@ -92,7 +92,7 @@ def query(month, day=None, mine=False, view="month", extra=None):
     if view == "list":
         params["view"] = "list"
     params.update(extra or {})
-    return f"?{urlencode(params)}"
+    return f"?{urlencode(params, doseq=True)}"
 
 
 def headings(language=None):

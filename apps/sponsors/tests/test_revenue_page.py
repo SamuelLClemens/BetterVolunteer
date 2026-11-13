@@ -59,7 +59,7 @@ def test_the_markup_has_no_script_inline_style_or_tracking(client, ads_on):
 def test_the_calendar_list_shows_a_sponsor_in_the_visitors_market(client, ads_on):
     make_sponsor(headline="US calendar sponsor")
     make_sponsor(headline="Israel only", market="IL")
-    response = client.get(reverse("events:calendar") + "?view=list")
+    response = client.get(reverse("nearme:find"))
     assert response.status_code == 200
     assert b"US calendar sponsor" in response.content
     assert b"Israel only" not in response.content

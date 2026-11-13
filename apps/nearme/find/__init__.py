@@ -1,0 +1,1 @@
+"""One Find page (FD1): opportunities, nonprofits and Perks with filters in the address. It lives inside the nearme app so that no setting changes (the lane boundary of docs/MASTER-PLAN.md); splitting it into an app of its own is one line in INSTALLED_APPS."""

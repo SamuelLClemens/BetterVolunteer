@@ -1,17 +1,18 @@
-"""Calendar filters: cause, place, need, length and time of day as GET parameters; the market only; kept across months; the empty state; the form works without JavaScript."""
+"""The calendar's filters on the Find page (FD1 took the calendar over): cause, place, need, length and time of day as GET parameters; the market only; kept across months in the Month view; the empty state; the form works without JavaScript."""
 
+import re
 from datetime import UTC, datetime
 from decimal import Decimal
 
 import pytest
 from django.utils import timezone
 
-from apps.events import calfilter, monthgrid
+from apps.events import calfilter
 from apps.events.models import EventCause
 
 from .conftest import make_day
 
-PAGE = "/en/calendar/"
+PAGE = "/en/find/"
 AUSTIN = {"latitude": Decimal("30.267200"), "longitude": Decimal("-97.743100")}
 DALLAS = {"latitude": Decimal("32.776700"), "longitude": Decimal("-96.797000"), "city": "Dallas"}
 
@@ -27,9 +28,9 @@ def start(hour, day=15):
 
 
 def titles(client, **params):
-    """The titles listed by the List view for these filters."""
-    html = client.get(PAGE, {"month": month_text(), "view": "list", **params}).content.decode()
-    return html, [t for t in ("Pantry", "River", "Night") if f">{t}<" in html]
+    """The page and the titles of its results (not the offers shown when there are none)."""
+    response = client.get(PAGE, {"tab": "opportunities", **params})
+    return response.content.decode(), [card.event.title for card in response.context["page"].cards]
 
 
 @pytest.fixture
@@ -100,7 +101,7 @@ def test_filters_combine(client, days):
 def test_an_unknown_place_is_said_and_does_not_hide_days(client, days):
     html, found = titles(client, near="Nowhereville")
     assert found == ["Pantry", "River", "Night"]
-    assert 'We could not find "Nowhereville"' in html
+    assert "We could not find that place" in html
 
 
 def test_a_value_that_is_not_offered_is_ignored(client, days):
@@ -122,13 +123,11 @@ def test_the_visitor_never_sees_the_other_country(client, org, days):
     )
     assert (
         ">Haifa<"
-        not in client.get(
-            PAGE, {"month": month_text(), "view": "list", "near": "Haifa"}
-        ).content.decode()
+        not in client.get(PAGE, {"tab": "opportunities", "near": "Haifa"}).content.decode()
     )
     israeli = client.get(
         PAGE,
-        {"month": month_text(), "view": "list", "near": "Austin"},
+        {"tab": "opportunities", "near": "Austin"},
         HTTP_ACCEPT_LANGUAGE="he-IL",
     ).content.decode()
     assert ">Pantry<" not in israeli  # an Israeli visitor's list holds no US day
@@ -142,6 +141,8 @@ def test_filters_persist_across_month_navigation_and_views(client, days):
     html = client.get(
         PAGE,
         {
+            "tab": "opportunities",
+            "view": "month",
             "month": month_text(),
             "cause": "food",
             "need": "general",
@@ -149,38 +150,38 @@ def test_filters_persist_across_month_navigation_and_views(client, days):
             "within": "10",
         },
     ).content.decode()
-    nxt = monthgrid.shift((timezone.localdate().year, timezone.localdate().month), 1)
-    link = f'href="?month={nxt[0]:04d}-{nxt[1]:02d}&amp;cause=food&amp;need=general&amp;near=Austin&amp;within=10"'
-    assert link in html and 'rel="next"' in html
-    assert "view=list&amp;cause=food" in html  # the List tab keeps them
+    link = re.search(r'<a href="([^"]*)" rel="next"', html).group(1)
+    for kept in ("cause=food", "need=general", "near=Austin", "within=10", "view=month"):
+        assert kept in link
     assert 'name="cause"' in html and 'name="month"' in html  # the form sends the month back
+    assert 'name="view" value="month"' in html
 
 
 def test_grid_counts_follow_the_filters(client, days):
-    html = client.get(PAGE, {"month": month_text(), "cause": "food"}).content.decode()
+    html = client.get(
+        PAGE, {"tab": "opportunities", "view": "month", "month": month_text(), "cause": "food"}
+    ).content.decode()
     assert "1 volunteer day this month" in html
 
 
 def test_an_empty_result_names_the_filters_to_relax(client, days):
     html, found = titles(client, cause="food", need="people")
     assert found == []
-    assert "No day matches all your filters" in html and "cause, what the day asks" in html
+    assert "No opportunity matches all your filters" in html
+    assert "Remove the filter: Interest" in html and "Remove the filter: What the day asks" in html
     assert "Clear all filters" in html
 
 
 def test_the_form_is_plain_html_with_no_script(client, days):
-    html = client.get(PAGE, {"month": month_text()}).content.decode()
-    form = html[
-        html.index('class="filters cal-filters"') : html.index(
-            "</form>", html.index('class="filters cal-filters"')
-        )
-    ]
-    assert 'method="get"' in html and "<script" not in form and "style=" not in form
+    html = client.get(PAGE, {"tab": "opportunities"}).content.decode()
+    start = html.index('class="filters find-form"')
+    form = html[start : html.index("</form>", start)]
+    assert 'method="get"' in form and "<script" not in form and "style=" not in form
 
 
 def test_hebrew_renders_right_to_left_with_the_filters(client, days):
-    html = client.get("/he/calendar/", {"month": month_text()}).content.decode()
-    assert 'dir="rtl"' in html and 'class="filters cal-filters"' in html
+    html = client.get("/he/find/", {"tab": "opportunities"}).content.decode()
+    assert 'dir="rtl"' in html and 'class="filters find-form"' in html
 
 
 def test_length_and_part_helpers(days):

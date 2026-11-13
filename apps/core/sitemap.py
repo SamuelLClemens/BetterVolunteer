@@ -37,7 +37,7 @@ PAGES = (
     ("pages:contact", "public:contact"),
     ("waitlist:join", "invite_only"),
     ("events:list", "days"),
-    ("events:calendar", "days"),
+    ("nearme:find", "days"),  # FD1: the Calendar address redirects to Find
     ("jobs:list", "jobs"),
     ("rewards:perks", "pledges"),
     ("rewards:donate", "money"),

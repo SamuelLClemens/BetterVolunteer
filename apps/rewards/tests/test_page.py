@@ -185,7 +185,7 @@ def test_the_page_uses_no_inline_style_or_script(member_with, client):
 
 def test_the_member_navigation_and_home_button_appear_by_themselves(member_with, client):
     member_with(40)
-    assert 'href="/en/rewards/"' in client.get("/en/calendar/").content.decode()
+    assert 'href="/en/rewards/"' in client.get("/en/find/").content.decode()
     home = client.get("/en/home/").content.decode()
     assert 'class="btn btn-yellow" href="/en/rewards/"' in home
 
