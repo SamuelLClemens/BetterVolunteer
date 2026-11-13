@@ -65,6 +65,7 @@ MIDDLEWARE = [
     "django.contrib.sessions.middleware.SessionMiddleware",
     "apps.core.middleware.LiveLocaleMiddleware",  # L5a: Django's, but a language is guessed only if it is live
     "apps.core.middleware.MarketMiddleware",  # L5a: Vary by market, noindex for a draft language
+    "apps.core.instance.InstanceCountryMiddleware",  # CS1: with BV_COUNTRY set, another country's objects answer 404
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
@@ -202,6 +203,10 @@ SECURITY_CHANGE_SIGN_IN_SECONDS = 900
 # allauth's own check on those pages (default five minutes) sends people to a password page nobody here can use.
 # Set just above ours, our check (log in again with a link) always comes first (apps/accounts/middleware.py).
 ACCOUNT_REAUTHENTICATION_TIMEOUT = SECURITY_CHANGE_SIGN_IN_SECONDS + 60
+# Instance mode (slice CS1, docs/MASTER-PLAN.md 6.1): "US" or "IL" makes this deploy one country's instance (apps/core/instance.py); unset keeps both markets. Not set in production until CS2.
+BV_COUNTRY = os.environ.get("BV_COUNTRY", "").strip().upper()
+if BV_COUNTRY not in ("", "US", "IL"):
+    raise ValueError("BV_COUNTRY must be empty, US or IL")
 # Pilot: only invited email addresses may join (apps/accounts/services.py). Set to 0 to open sign-up.
 INVITE_ONLY = os.environ.get("BV_INVITE_ONLY", "1") != "0"
 # Nonprofits may join ahead of volunteers (slice L8a, docs/LAUNCH.md D5; legal item 55). OFF unless this is exactly "1": the Join page of the nonprofit door
