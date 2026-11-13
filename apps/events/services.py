@@ -185,6 +185,8 @@ def join(user, event):
         raise RuleError(_("This volunteer day is no longer open."))
     if event.is_full:
         raise RuleError(_("This volunteer day is full."))
+    if event.roles.exists():
+        raise RuleError(_("Choose one of this day's roles."))
     open_signups = SignUp.objects.filter(user=user, event__ends_at__gt=timezone.now()).count()
     if open_signups >= MAX_UPCOMING_SIGNUPS:
         raise RuleError(
@@ -194,11 +196,18 @@ def join(user, event):
     SignUp.objects.create(user=user, event=event)
 
 
+@transaction.atomic
 def leave(user, event):
-    """Take this person off a day that has not started; a past sign-up is the record of the day."""
-    if event.starts_at <= timezone.now():
+    """Take this person off a day that has not started (an ongoing role, any time before it stops); a past sign-up is the record of the day. A freed role spot goes to the waiting list."""
+    from . import roles  # imported late: roles builds on this module
+
+    if event.starts_at <= timezone.now() and not event.ongoing:
         raise RuleError(_("You can only leave a day that has not started."))
+    role_id = (
+        SignUp.objects.filter(user=user, event=event).values_list("role_id", flat=True).first()
+    )
     SignUp.objects.filter(user=user, event=event).delete()
+    roles.after_leave(event, user, role_id)
 
 
 # --- The calendar --------------------------------------------------------------------------------

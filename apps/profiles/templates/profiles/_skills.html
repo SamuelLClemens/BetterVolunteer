@@ -1,0 +1,21 @@
+{# A member's skills three ways: declared, endorsed by nonprofits (accepted only) and used (verified days). The owner also sees the form to declare skills and choose alerts. #}
+{% load i18n %}{% if view.declared or view.endorsed or view.used or owner_view %}<section class="section profile-section" aria-labelledby="skills-title">
+  <h2 id="skills-title">{% translate "Skills" %}</h2>
+  <div class="card">
+    <h3>{% translate "Declared" %}</h3>
+    {% if view.declared %}<ul class="chips">{% for label in view.declared %}<li>{{ label }}</li>{% endfor %}</ul>{% else %}<p class="help">{% translate "No skills declared yet." %}</p>{% endif %}
+    <h3>{% translate "Endorsed by nonprofits" %}</h3>
+    {% if view.endorsed %}<ul class="chips">{% for label, count in view.endorsed %}<li>{{ label }} ({{ count }})</li>{% endfor %}</ul>{% else %}<p class="help">{% translate "Nothing endorsed yet." %}</p>{% endif %}
+    <h3>{% translate "Used on verified days" %}</h3>
+    {% if view.used %}<ul class="chips">{% for label, days in view.used %}<li>{% blocktranslate trimmed count count=days with label=label %}{{ label }}: {{ count }} day{% plural %}{{ label }}: {{ count }} days{% endblocktranslate %}</li>{% endfor %}</ul>{% else %}<p class="help">{% translate "Skills used on a verified day will show here." %}</p>{% endif %}
+  </div>
+  {% if owner_view %}<form class="card" method="post" action="{% url 'profiles:skills' %}">
+    {% csrf_token %}
+    <h3>{% translate "Declare your skills" %}</h3>
+    {% for key, name, items in view.groups %}<details{% for skey, label in items %}{% if skey in view.chosen %} open{% endif %}{% endfor %}><summary>{{ name }}</summary>
+      <ul class="pick-list">{% for skey, label in items %}<li><input type="checkbox" id="skill_{{ skey }}" name="skills" value="{{ skey }}"{% if skey in view.chosen %} checked{% endif %}><label for="skill_{{ skey }}">{{ label }}</label></li>{% endfor %}</ul></details>{% endfor %}
+    <p class="field field-check"><input type="checkbox" id="skill_alerts" name="alerts" value="1"{% if view.alerts %} checked{% endif %}><label for="skill_alerts">{% translate "Tell me when a role near me asks for one of these skills (at most two a day)" %}</label></p>
+    <p class="profile-fineprint">{% translate "Declared skills show on your public profile only when you make it public. Alerts go to your notices and email; you can turn them off here or in your notice settings." %}</p>
+    <button class="btn btn-primary" type="submit">{% translate "Save skills" %}</button>
+  </form>{% endif %}
+</section>{% endif %}

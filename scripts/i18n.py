@@ -107,6 +107,8 @@ def data_labels(feature):
     paths = sorted((APPS / feature / "data").glob("*.json")) + sorted(
         (ROOT / "data").glob(f"{feature}.json")
     )
+    if feature == "events":  # the skills of OP1 sit in the shared data folder but belong to events
+        paths.append(ROOT / "data" / "skills.json")
     for path in paths:
         for text in labels_in(json.loads(path.read_text(encoding="utf-8"))):
             found.setdefault(text, str(path.relative_to(ROOT)))

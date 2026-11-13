@@ -124,3 +124,62 @@
   margin: var(--s-3) 0 0;
   padding-inline-start: var(--s-5);
 }
+
+/* Roles and skills (OP1): the role cards, the skill picker and the posting helpers. */
+.roles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: var(--s-4);
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.role h3 {
+  max-inline-size: none;
+  margin-inline: 0;
+  overflow-wrap: anywhere;
+}
+
+.role-skills {
+  margin-block: var(--s-3) var(--s-1);
+}
+
+.skill-picker details {
+  margin-block-start: var(--s-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--s-2) var(--s-3);
+}
+
+.skill-picker summary {
+  min-block-size: 2.75rem;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.pick-list {
+  display: grid;
+  gap: var(--s-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pick-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-block-size: 2.75rem;
+}
+
+.starter-bar {
+  max-inline-size: 46rem;
+  margin-block-end: var(--s-4);
+}
+
+.inline-form {
+  display: inline;
+}

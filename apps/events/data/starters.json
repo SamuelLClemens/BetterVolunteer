@@ -1,0 +1,324 @@
+{
+ "_status": "DRAFT: founder to confirm",
+ "_about": "The ten starting points a nonprofit can pick when posting (slice OP1). Texts under label or name are translated: add or change one, then run: uv run python scripts/i18n.py extract events. causes are slugs of causes.json, need is one of general, physical, people, skills, skills are keys of data/skills.json.",
+ "starters": [
+  {
+   "key": "food-pantry",
+   "label": "Food pantry or food drive",
+   "causes": [
+    "food"
+   ],
+   "need": "physical",
+   "title": {
+    "label": "Pantry shift"
+   },
+   "about": {
+    "label": "Sort donated food, pack boxes and hand them out. We show you everything on arrival."
+   },
+   "roles": [
+    {
+     "name": "Sorter and packer",
+     "spots": 8,
+     "required": [
+      "reliable"
+     ],
+     "nice": [
+      "lifting"
+     ]
+    },
+    {
+     "name": "Distribution helper",
+     "spots": 4,
+     "required": [
+      "kindness"
+     ],
+     "nice": [
+      "communication"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "meal-service",
+   "label": "Community meal",
+   "causes": [
+    "food",
+    "community"
+   ],
+   "need": "people",
+   "title": {
+    "label": "Community meal"
+   },
+   "about": {
+    "label": "Prepare, serve and clear a hot meal for our neighbours."
+   },
+   "roles": [
+    {
+     "name": "Cook",
+     "spots": 3,
+     "required": [
+      "cooking-large"
+     ],
+     "nice": [
+      "food-safety"
+     ]
+    },
+    {
+     "name": "Server",
+     "spots": 6,
+     "required": [
+      "kindness"
+     ],
+     "nice": [
+      "teamwork"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "clean-up",
+   "label": "Park or beach clean-up",
+   "causes": [
+    "environment"
+   ],
+   "need": "physical",
+   "title": {
+    "label": "Clean-up morning"
+   },
+   "about": {
+    "label": "Pick up litter and sort recycling. Gloves and bags are provided."
+   },
+   "roles": [
+    {
+     "name": "Clean-up volunteer",
+     "spots": 20,
+     "required": [],
+     "nice": [
+      "teamwork"
+     ]
+    },
+    {
+     "name": "Team leader",
+     "spots": 2,
+     "required": [
+      "leadership"
+     ],
+     "nice": [
+      "first-aid"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "tutoring",
+   "label": "Tutoring and homework help",
+   "causes": [
+    "education",
+    "children"
+   ],
+   "need": "people",
+   "title": {
+    "label": "Homework help"
+   },
+   "about": {
+    "label": "Sit with a student and help with reading, maths or homework."
+   },
+   "roles": [
+    {
+     "name": "Tutor",
+     "spots": 6,
+     "required": [
+      "tutoring"
+     ],
+     "nice": [
+      "teaching",
+      "kindness"
+     ],
+     "min_age": 18
+    }
+   ]
+  },
+  {
+   "key": "older-adults",
+   "label": "Visiting older adults",
+   "causes": [
+    "older-adults"
+   ],
+   "need": "people",
+   "title": {
+    "label": "Friendly visits"
+   },
+   "about": {
+    "label": "Spend an hour with an older neighbour: talk, play a game or walk."
+   },
+   "roles": [
+    {
+     "name": "Visitor",
+     "spots": 5,
+     "required": [
+      "companionship"
+     ],
+     "nice": [
+      "listening",
+      "elder-care"
+     ],
+     "min_age": 18
+    }
+   ]
+  },
+  {
+   "key": "animal-shelter",
+   "label": "Animal shelter",
+   "causes": [
+    "animals"
+   ],
+   "need": "physical",
+   "title": {
+    "label": "Shelter morning"
+   },
+   "about": {
+    "label": "Walk dogs, clean kennels and socialise cats."
+   },
+   "roles": [
+    {
+     "name": "Animal helper",
+     "spots": 6,
+     "required": [
+      "animal-care"
+     ],
+     "nice": [
+      "cleaning"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "garden",
+   "label": "Community garden",
+   "causes": [
+    "environment",
+    "community"
+   ],
+   "need": "physical",
+   "title": {
+    "label": "Garden work day"
+   },
+   "about": {
+    "label": "Plant, weed, water and harvest."
+   },
+   "roles": [
+    {
+     "name": "Gardener",
+     "spots": 10,
+     "required": [
+      "gardening"
+     ],
+     "nice": [
+      "teamwork"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "relief-packing",
+   "label": "Relief supplies",
+   "causes": [
+    "emergency"
+   ],
+   "need": "physical",
+   "title": {
+    "label": "Packing relief supplies"
+   },
+   "about": {
+    "label": "Sort and pack supplies for families in need and load the vehicles."
+   },
+   "roles": [
+    {
+     "name": "Packer",
+     "spots": 15,
+     "required": [
+      "reliable"
+     ],
+     "nice": [
+      "warehouse",
+      "lifting"
+     ]
+    },
+    {
+     "name": "Driver",
+     "spots": 3,
+     "required": [
+      "driving"
+     ],
+     "nice": [
+      "problem-solving"
+     ],
+     "min_age": 21
+    }
+   ]
+  },
+  {
+   "key": "youth-sports",
+   "label": "Youth sports and play",
+   "causes": [
+    "children"
+   ],
+   "need": "people",
+   "title": {
+    "label": "Play and sports session"
+   },
+   "about": {
+    "label": "Help run games and sports for children and keep everyone safe and included."
+   },
+   "roles": [
+    {
+     "name": "Coach or helper",
+     "spots": 4,
+     "required": [
+      "sports"
+     ],
+     "nice": [
+      "childcare",
+      "first-aid"
+     ],
+     "min_age": 18
+    }
+   ]
+  },
+  {
+   "key": "newcomers",
+   "label": "Welcoming newcomers",
+   "causes": [
+    "newcomers"
+   ],
+   "need": "skills",
+   "title": {
+    "label": "Conversation and welcome hour"
+   },
+   "about": {
+    "label": "Practise the local language with newcomers and help with everyday questions."
+   },
+   "roles": [
+    {
+     "name": "Conversation partner",
+     "spots": 8,
+     "required": [
+      "communication"
+     ],
+     "nice": [
+      "translation",
+      "kindness"
+     ]
+    },
+    {
+     "name": "Interpreter",
+     "spots": 2,
+     "required": [
+      "translation"
+     ],
+     "nice": []
+    }
+   ]
+  }
+ ]
+}

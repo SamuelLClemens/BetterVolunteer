@@ -38,7 +38,9 @@ class Result:
 
 
 def _upcoming_days():
-    return Event.objects.filter(status="published", ends_at__gt=timezone.now())
+    return Event.objects.filter(
+        status="published", ends_at__gt=timezone.now(), private_site=False, remote=False
+    )
 
 
 def _base(country, cause):

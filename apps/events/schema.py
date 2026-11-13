@@ -5,20 +5,27 @@ import json
 from django.utils.safestring import mark_safe
 
 
-def job_posting(event, url, org_url):
+def job_posting(event, url, org_url, site=True):
     """The markup as a dict, or None for a day that is cancelled or over (it must not be advertised)."""
     if event.is_cancelled or event.has_ended:
         return None
-    address = {
-        "@type": "PostalAddress",
-        "streetAddress": event.address,
-        "addressCountry": event.country,
-    }
+    address = {"@type": "PostalAddress", "addressCountry": event.country}
+    if (
+        site
+    ):  # a private site shows no street and no pin to anyone but its volunteers and team (OP1)
+        address["streetAddress"] = event.address
     if event.city:
         address["addressLocality"] = event.city
     if event.country == "other":
         del address["addressCountry"]
-    return {
+    place = {"@type": "Place", "name": event.venue_name, "address": address}
+    if site and not event.remote:
+        place["geo"] = {
+            "@type": "GeoCoordinates",
+            "latitude": float(event.latitude),
+            "longitude": float(event.longitude),
+        }
+    posting = {
         "@context": "https://schema.org",
         "@type": "JobPosting",
         "title": event.title,
@@ -28,17 +35,12 @@ def job_posting(event, url, org_url):
         "validThrough": event.local_end.isoformat(),
         "url": url,
         "hiringOrganization": {"@type": "Organization", "name": event.org.name, "sameAs": org_url},
-        "jobLocation": {
-            "@type": "Place",
-            "name": event.venue_name,
-            "address": address,
-            "geo": {
-                "@type": "GeoCoordinates",
-                "latitude": float(event.latitude),
-                "longitude": float(event.longitude),
-            },
-        },
     }
+    if event.remote:
+        posting["jobLocationType"] = "TELECOMMUTE"  # Google's way to say the work is done online
+    else:
+        posting["jobLocation"] = place
+    return posting
 
 
 def as_script(data):

@@ -9,10 +9,22 @@
 {% if event and event.is_cancelled %}<p class="day-notice" role="status">{% translate "This volunteer day is cancelled. Its page stays up so people who joined can see why." %}</p>{% endif %}
 {% if form %}
 <p class="auth-intro">{% if event %}{% translate "Changes show on the day's page straight away. Volunteers are not notified yet, so tell people about big changes yourself." %}{% else %}{% translate "Tell volunteers what, when and where. They can join as soon as you post it." %}{% endif %}</p>
+{% if not event %}<div class="starter-bar">
+  <form class="form" method="get" action="{% url 'events:new' org=org.slug %}">
+    <div class="field"><label for="starter">{% translate "Start from a template" %}</label><select id="starter" name="starter"><option value="">{% translate "Empty form" %}</option>{% for key, name in starters %}<option value="{{ key }}"{% if key == starter %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></div>
+    <button class="btn btn-outline" type="submit">{% translate "Use this template" %}</button>
+  </form>
+  <p class="help"><a href="{% url 'events:paste' org=org.slug %}">{% translate "Or paste an announcement you already wrote" %}</a></p>
+</div>{% endif %}
+{% if found %}<p class="day-notice" role="status">{% translate "We filled in what we could read from your text. Check every field before you post." %}</p>{% endif %}
 <form class="form" method="post" action="{% if event %}{% url 'events:edit' org=org.slug pk=event.pk %}{% else %}{% url 'events:new' org=org.slug %}{% endif %}">
   {% csrf_token %}
   {% include "accounts/_fields.html" %}
   <p class="pin-tools" data-pin-tools hidden><button class="btn btn-outline" type="button" data-pin-button data-wait="{% translate 'Finding your location…' %}" data-done="{% translate 'Pin set. Check it is the venue, not where you are standing.' %}" data-denied="{% translate 'Location is blocked. Allow it in your browser, or paste the numbers instead.' %}" data-failed="{% translate 'We could not find your location. Paste the numbers instead.' %}">{% translate "Use my location" %}</button> <span data-pin-note role="status"></span></p>
+  {% if role_form %}<input type="hidden" name="starter" value="{{ starter }}">
+  <h2>{% translate "First role" %}</h2>
+  <p class="help">{% translate "Name a role and the skills it needs, so the right people see it. You can add more roles after posting. Leave the role name empty to post a day without roles." %}</p>
+  {% include "events/_roleform.html" %}{% endif %}
   <div class="form-actions"><button class="btn btn-primary" type="submit">{% if event %}{% translate "Save" %}{% else %}{% translate "Post this day" %}{% endif %}</button></div>
 </form>
 {% elif event %}
@@ -26,6 +38,7 @@
 {% endif %}
 
 {% if event %}
+{% include "events/_roles_panel.html" %}
 <section class="panel" aria-labelledby="people-title">
   <h2 id="people-title">{% translate "Signed up" %} <span class="badge">{{ people.count }}</span></h2>
   {% if people %}<ul class="roster">{% for signup in people %}<li>{{ signup.user.display_name|default:_("Volunteer") }}</li>{% endfor %}</ul>

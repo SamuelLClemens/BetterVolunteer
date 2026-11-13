@@ -837,3 +837,913 @@ msgstr "שליחה לכל הנרשמים"
 #: apps/events/templates/events/form.html
 msgid "Sent so far"
 msgstr "נשלחו עד כה"
+
+#: apps/events/calfilter.py
+msgid "Any length"
+msgstr ""
+
+#: apps/events/calfilter.py
+msgid "Up to 2 hours"
+msgstr ""
+
+#: apps/events/calfilter.py
+msgid "2 to 4 hours"
+msgstr ""
+
+#: apps/events/calfilter.py
+msgid "More than 4 hours"
+msgstr ""
+
+#: apps/events/calfilter.py
+msgid "Any time of day"
+msgstr ""
+
+#: apps/events/calfilter.py
+msgid "Morning (before 12:00)"
+msgstr ""
+
+#: apps/events/calfilter.py
+msgid "Afternoon (12:00 to 17:00)"
+msgstr ""
+
+#: apps/events/calfilter.py
+msgid "Evening (from 17:00)"
+msgstr ""
+
+#: apps/events/calfilter.py
+msgid "What the day asks"
+msgstr ""
+
+#: apps/events/calfilter.py
+msgid "Length"
+msgstr ""
+
+#: apps/events/calfilter.py
+msgid "Time of day"
+msgstr ""
+
+#: apps/events/calfilter.py
+msgid "%(n)d miles"
+msgstr ""
+
+#: apps/events/calfilter.py
+msgid "%(n)d km"
+msgstr ""
+
+#: apps/events/calfilter.py
+msgid "Any need"
+msgstr ""
+
+#: apps/events/calfilter.py
+msgid "ZIP code or city"
+msgstr ""
+
+#: apps/events/calfilter.py
+msgid "cause"
+msgstr ""
+
+#: apps/events/calfilter.py
+msgid "place"
+msgstr ""
+
+#: apps/events/calfilter.py
+msgid "what the day asks"
+msgstr ""
+
+#: apps/events/calfilter.py
+msgid "length"
+msgstr ""
+
+#: apps/events/calfilter.py
+msgid "time of day"
+msgstr ""
+
+#: apps/events/forms.py
+msgid "What the day asks of volunteers"
+msgstr ""
+
+#: apps/events/forms.py
+msgid "Not said"
+msgstr ""
+
+#: apps/events/forms.py
+msgid "Optional. Lets volunteers filter the calendar by what a day asks of them."
+msgstr ""
+
+#: apps/events/forms.py
+msgid "On the venue's clock. Volunteers filter the calendar by time of day, read from this."
+msgstr ""
+
+#: apps/events/forms.py
+msgid "On the venue's clock. Volunteers filter the calendar by length, read from the start and this end."
+msgstr ""
+
+#: apps/events/models.py
+msgid "No experience needed"
+msgstr ""
+
+#: apps/events/models.py
+msgid "Physical work"
+msgstr ""
+
+#: apps/events/models.py
+msgid "Working with people"
+msgstr ""
+
+#: apps/events/models.py
+msgid "A particular skill"
+msgstr ""
+
+#: apps/events/models.py
+msgid "Instant: people are confirmed at once"
+msgstr ""
+
+#: apps/events/models.py
+msgid "By approval: your team confirms each person"
+msgstr ""
+
+#: apps/events/models.py
+msgid "None"
+msgstr ""
+
+#: apps/events/models.py
+msgid "Background check (United States)"
+msgstr ""
+
+#: apps/events/models.py
+msgid "Police certificate (Israel)"
+msgstr ""
+
+#: apps/events/models.py
+msgid "Waiting for approval"
+msgstr ""
+
+#: apps/events/models.py
+msgid "On the waiting list"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "On a date (it can repeat)"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "Ongoing, no fixed day"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "Offered until (ongoing only)"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "The last date people can join an ongoing role. Leave empty for 90 days."
+msgstr ""
+
+#: apps/events/postform.py
+msgid "This is done online"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "Show the exact address only to confirmed volunteers"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "When help is needed (ongoing only)"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "For a home, a shelter or any place that should not be public. The city still shows. Do not put the address in the title, the description or the venue name."
+msgstr ""
+
+#: apps/events/postform.py
+msgid "For example: weekday mornings, or two hours a week."
+msgstr ""
+
+#: apps/events/postform.py
+msgid "Online"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "This field is required."
+msgstr ""
+
+#: apps/events/postform.py
+msgid "Choose a date after today."
+msgstr ""
+
+#: apps/events/postform.py
+msgid "An ongoing role can be offered for at most a year."
+msgstr ""
+
+#: apps/events/postform.py
+msgid "Skills needed"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "Nice to have"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "Role"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "Spots"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "How people join"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "Minimum age"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "What this role does"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "Training or briefing needed"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "Check the volunteer must have"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "Physical demands"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "Accessibility"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "Languages spoken here"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "What to bring"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "Largest group"
+msgstr ""
+
+#: apps/events/postform.py
+msgid "Leave empty for no limit. When a role is full, people join a waiting list."
+msgstr ""
+
+#: apps/events/postform.py
+msgid "Accounts are for adults today, so this is information for now."
+msgstr ""
+
+#: apps/events/postform.py
+msgid "Shown as your requirement. We never ask for, hold or check the document."
+msgstr ""
+
+#: apps/events/postform.py
+msgid "For example: stands for two hours, lifts up to 10 kg."
+msgstr ""
+
+#: apps/events/postform.py
+msgid "For example: step-free entrance, seating available."
+msgstr ""
+
+#: apps/events/postform.py
+msgid "The most people one group may send. Leave empty if groups are fine."
+msgstr ""
+
+#: apps/events/postform.py
+msgid "A skill is either needed or nice to have, not both."
+msgstr ""
+
+#: apps/events/postform.py
+msgid "Choose at most %(count)d skills for one role."
+msgstr ""
+
+#: apps/events/roles.py
+msgid "Your request was sent. The team will answer, and you will get a notice."
+msgstr ""
+
+#: apps/events/roles.py
+msgid "This role is full, so you are on its waiting list. You will get a notice if a place opens."
+msgstr ""
+
+#: apps/events/roles.py
+msgid "Choose skills from the list."
+msgstr ""
+
+#: apps/events/roles.py
+msgid "One opportunity can have at most %(count)d roles."
+msgstr ""
+
+#: apps/events/roles.py
+msgid "Spots cannot be fewer than the people already confirmed."
+msgstr ""
+
+#: apps/events/roles.py
+msgid "People are signed up for this role. Cancel the day or keep the role."
+msgstr ""
+
+#: apps/events/roles.py
+msgid "Choose one of this day's roles."
+msgstr ""
+
+#: apps/events/roles.py
+msgid "You are already signed up for another role on this day."
+msgstr ""
+
+#: apps/events/roles.py
+msgid "You already asked for another role on this day."
+msgstr ""
+
+#: apps/events/roles.py
+msgid "This person is on the waiting list, not waiting for approval."
+msgstr ""
+
+#: apps/events/roles.py
+msgid "This role is full. Add a spot first, or decline."
+msgstr ""
+
+#: apps/events/roleviews.py
+msgid "The role was saved."
+msgstr ""
+
+#: apps/events/roleviews.py
+msgid "The role was removed."
+msgstr ""
+
+#: apps/events/roleviews.py
+msgid "The person was told."
+msgstr ""
+
+#: apps/events/roleviews.py
+msgid "The day was copied a week later. Check the date and change anything."
+msgstr ""
+
+#: apps/events/roleviews.py
+msgid "Volunteer"
+msgstr ""
+
+#: apps/events/templates/events/_calendar_empty.html
+msgid "No day matches all your filters. Try removing one: %(filters)s."
+msgstr ""
+
+#: apps/events/templates/events/_calendar_filters.html
+msgid "Filter volunteer days"
+msgstr ""
+
+#: apps/events/templates/events/_calendar_filters.html
+msgid "Filter days"
+msgstr ""
+
+#: apps/events/templates/events/_calendar_filters.html
+msgid "Show days"
+msgstr ""
+
+#: apps/events/templates/events/_calendar_filters.html
+msgid "We could not find \"%(place)s\", so days are not narrowed by place."
+msgstr ""
+
+#: apps/events/templates/events/_roles.html
+msgid "Roles"
+msgstr ""
+
+#: apps/events/templates/events/_roles.html
+msgid "Full: join the waiting list"
+msgstr ""
+
+#: apps/events/templates/events/_roles.html
+msgid "Requirement"
+msgstr ""
+
+#: apps/events/templates/events/_roles.html
+msgid "Training"
+msgstr ""
+
+#: apps/events/templates/events/_roles.html
+msgid "Languages"
+msgstr ""
+
+#: apps/events/templates/events/_roles.html
+msgid "You are signed up for this role."
+msgstr ""
+
+#: apps/events/templates/events/_roles.html
+msgid "You asked for this role. The team will answer."
+msgstr ""
+
+#: apps/events/templates/events/_roles.html
+msgid "You are on the waiting list for this role."
+msgstr ""
+
+#: apps/events/templates/events/_roles.html
+msgid "Join the waiting list"
+msgstr ""
+
+#: apps/events/templates/events/_roles.html
+msgid "Ask to join this role"
+msgstr ""
+
+#: apps/events/templates/events/_roles.html
+msgid "Join this role"
+msgstr ""
+
+#: apps/events/templates/events/_roles.html
+msgid "%(count)s spot left"
+msgid_plural "%(count)s spots left"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "nice to have"
+msgstr ""
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Change this role"
+msgstr ""
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "asked to join"
+msgstr ""
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Confirm"
+msgstr ""
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Decline"
+msgstr ""
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "on the waiting list"
+msgstr ""
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "This day has no roles. Volunteers join the day as a whole."
+msgstr ""
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Add a role"
+msgstr ""
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Copy this day, with its roles, a week later"
+msgstr ""
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "%(count)s confirmed"
+msgid_plural "%(count)s confirmed"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "%(taken)s of %(total)s spots taken"
+msgstr ""
+
+#: apps/events/templates/events/_when.html
+msgid "Ongoing, offered until %(date)s"
+msgstr ""
+
+#: apps/events/templates/events/detail.html
+msgid "Choose a role"
+msgstr ""
+
+#: apps/events/templates/events/detail.html
+msgid "The exact address is shown to volunteers once they are confirmed."
+msgstr ""
+
+#: apps/events/templates/events/detail.html
+msgid "What it asks"
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "Start from a template"
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "Empty form"
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "Use this template"
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "Or paste an announcement you already wrote"
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "We filled in what we could read from your text. Check every field before you post."
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "First role"
+msgstr ""
+
+#: apps/events/templates/events/form.html
+msgid "Name a role and the skills it needs, so the right people see it. You can add more roles after posting. Leave the role name empty to post a day without roles."
+msgstr ""
+
+#: apps/events/templates/events/paste.html
+msgid "Paste to draft"
+msgstr ""
+
+#: apps/events/templates/events/paste.html
+msgid "Paste the text you already wrote for a newsletter, a message or a poster. We look for the date, the time, the address, how many people, the age, what to bring and the skills, and open the form filled in. You check everything before it is posted."
+msgstr ""
+
+#: apps/events/templates/events/paste.html
+msgid "Paste some text first."
+msgstr ""
+
+#: apps/events/templates/events/paste.html
+msgid "Your announcement"
+msgstr ""
+
+#: apps/events/templates/events/paste.html
+msgid "Fill in the form"
+msgstr ""
+
+#: apps/events/templates/events/paste.html
+msgid "Start from an empty form instead"
+msgstr ""
+
+#: apps/events/templates/events/role.html
+msgid "Save the role"
+msgstr ""
+
+#: apps/events/templates/events/role.html
+msgid "Remove this role"
+msgstr ""
+
+#: apps/events/templates/events/role.html
+msgid "Back to the day"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Food pantry or food drive"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Pantry shift"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Sort donated food, pack boxes and hand them out. We show you everything on arrival."
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Sorter and packer"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Distribution helper"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Community meal"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Prepare, serve and clear a hot meal for our neighbours."
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Cook"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Server"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Park or beach clean-up"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Clean-up morning"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Pick up litter and sort recycling. Gloves and bags are provided."
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Clean-up volunteer"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Team leader"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Tutoring and homework help"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Homework help"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Sit with a student and help with reading, maths or homework."
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Tutor"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Visiting older adults"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Friendly visits"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Spend an hour with an older neighbour: talk, play a game or walk."
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Visitor"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Animal shelter"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Shelter morning"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Walk dogs, clean kennels and socialise cats."
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Animal helper"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Community garden"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Garden work day"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Plant, weed, water and harvest."
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Gardener"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Relief supplies"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Packing relief supplies"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Sort and pack supplies for families in need and load the vehicles."
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Packer"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Driver"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Youth sports and play"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Play and sports session"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Help run games and sports for children and keep everyone safe and included."
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Coach or helper"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Welcoming newcomers"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Conversation and welcome hour"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Practise the local language with newcomers and help with everyday questions."
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Conversation partner"
+msgstr ""
+
+#: apps/events/data/starters.json
+msgid "Interpreter"
+msgstr ""
+
+#: data/skills.json
+msgid "Working together"
+msgstr ""
+
+#: data/skills.json
+msgid "Reliable"
+msgstr ""
+
+#: data/skills.json
+msgid "Teamwork"
+msgstr ""
+
+#: data/skills.json
+msgid "Leadership"
+msgstr ""
+
+#: data/skills.json
+msgid "Communication"
+msgstr ""
+
+#: data/skills.json
+msgid "Kindness"
+msgstr ""
+
+#: data/skills.json
+msgid "Problem solving"
+msgstr ""
+
+#: data/skills.json
+msgid "Teaching and languages"
+msgstr ""
+
+#: data/skills.json
+msgid "Teaching and mentoring"
+msgstr ""
+
+#: data/skills.json
+msgid "Tutoring a school subject"
+msgstr ""
+
+#: data/skills.json
+msgid "Looking after children"
+msgstr ""
+
+#: data/skills.json
+msgid "Translating or interpreting"
+msgstr ""
+
+#: data/skills.json
+msgid "Public speaking"
+msgstr ""
+
+#: data/skills.json
+msgid "Food and gardens"
+msgstr ""
+
+#: data/skills.json
+msgid "Cooking and serving"
+msgstr ""
+
+#: data/skills.json
+msgid "Cooking for large groups"
+msgstr ""
+
+#: data/skills.json
+msgid "Food safety"
+msgstr ""
+
+#: data/skills.json
+msgid "Gardening"
+msgstr ""
+
+#: data/skills.json
+msgid "Building and repairs"
+msgstr ""
+
+#: data/skills.json
+msgid "Painting"
+msgstr ""
+
+#: data/skills.json
+msgid "Carpentry"
+msgstr ""
+
+#: data/skills.json
+msgid "Electrical or plumbing work"
+msgstr ""
+
+#: data/skills.json
+msgid "Cleaning and tidying"
+msgstr ""
+
+#: data/skills.json
+msgid "Driving and moving"
+msgstr ""
+
+#: data/skills.json
+msgid "Driving and delivery"
+msgstr ""
+
+#: data/skills.json
+msgid "Warehouse and sorting"
+msgstr ""
+
+#: data/skills.json
+msgid "Lifting and carrying"
+msgstr ""
+
+#: data/skills.json
+msgid "Bicycle repair"
+msgstr ""
+
+#: data/skills.json
+msgid "Office and digital"
+msgstr ""
+
+#: data/skills.json
+msgid "Office and data work"
+msgstr ""
+
+#: data/skills.json
+msgid "Data entry"
+msgstr ""
+
+#: data/skills.json
+msgid "Websites and design"
+msgstr ""
+
+#: data/skills.json
+msgid "Photography and video"
+msgstr ""
+
+#: data/skills.json
+msgid "Social media"
+msgstr ""
+
+#: data/skills.json
+msgid "Writing and editing"
+msgstr ""
+
+#: data/skills.json
+msgid "Care and health"
+msgstr ""
+
+#: data/skills.json
+msgid "First aid"
+msgstr ""
+
+#: data/skills.json
+msgid "Caring for older adults"
+msgstr ""
+
+#: data/skills.json
+msgid "Caring for animals"
+msgstr ""
+
+#: data/skills.json
+msgid "Visiting and companionship"
+msgstr ""
+
+#: data/skills.json
+msgid "Listening to people in need"
+msgstr ""
+
+#: data/skills.json
+msgid "Events and fundraising"
+msgstr ""
+
+#: data/skills.json
+msgid "Event organising"
+msgstr ""
+
+#: data/skills.json
+msgid "Fundraising"
+msgstr ""
+
+#: data/skills.json
+msgid "Welcoming and registration"
+msgstr ""
+
+#: data/skills.json
+msgid "Music, art and performance"
+msgstr ""
+
+#: data/skills.json
+msgid "Sports and coaching"
+msgstr ""

@@ -24,9 +24,10 @@ def fold(line):
     return "\r\n ".join(out)
 
 
-def build(event, url, host):
+def build(event, url, host, site=True):
     """The calendar text for a day; times are UTC, so no time zone definition is needed."""
-    where = ", ".join(part for part in (event.venue_name, event.address, event.city) if part)
+    shown = (event.venue_name, event.address if site else "", event.city)
+    where = ", ".join(part for part in shown if part)
     lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
@@ -43,7 +44,7 @@ def build(event, url, host):
         f"SUMMARY:{escape(event.title)}",
         f"DESCRIPTION:{escape(f'{event.org.name}. {event.description}'.strip())}",
         f"LOCATION:{escape(where)}",
-        f"GEO:{event.latitude:.6f};{event.longitude:.6f}",
+        *([f"GEO:{event.latitude:.6f};{event.longitude:.6f}"] if site and not event.remote else []),
         f"URL:{url}",
         f"STATUS:{'CANCELLED' if event.is_cancelled else 'CONFIRMED'}",
         "END:VEVENT",

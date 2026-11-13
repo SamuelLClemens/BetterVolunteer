@@ -1,0 +1,65 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "Skills a nonprofit may ask for on a role (slice OP1) and a member may declare. Eight groups, 40 skills. A key is saved on roles, profiles and alerts, so never reuse one for a different skill; the endorsement skills of data/ratings.json are all here under the same keys (a test keeps them in step). Add or rename an entry, then run: uv run python scripts/i18n.py extract events. alerts_per_member_per_day caps the skill alerts one member gets in a UTC day; max_skills_per_role caps what one role may ask for. checks_enabled shows the background-check or police-certificate requirement on a role (OFF until legal items 105 and 106 are answered).",
+  "alerts_per_member_per_day": 2,
+  "max_skills_per_role": 8,
+  "checks_enabled": false,
+  "groups": [
+    {"key": "together", "label": "Working together", "skills": [
+      {"key": "reliable", "label": "Reliable"},
+      {"key": "teamwork", "label": "Teamwork"},
+      {"key": "leadership", "label": "Leadership"},
+      {"key": "communication", "label": "Communication"},
+      {"key": "kindness", "label": "Kindness"},
+      {"key": "problem-solving", "label": "Problem solving"}
+    ]},
+    {"key": "learning", "label": "Teaching and languages", "skills": [
+      {"key": "teaching", "label": "Teaching and mentoring"},
+      {"key": "tutoring", "label": "Tutoring a school subject"},
+      {"key": "childcare", "label": "Looking after children"},
+      {"key": "translation", "label": "Translating or interpreting"},
+      {"key": "public-speaking", "label": "Public speaking"}
+    ]},
+    {"key": "food", "label": "Food and gardens", "skills": [
+      {"key": "food", "label": "Cooking and serving"},
+      {"key": "cooking-large", "label": "Cooking for large groups"},
+      {"key": "food-safety", "label": "Food safety"},
+      {"key": "gardening", "label": "Gardening"}
+    ]},
+    {"key": "building", "label": "Building and repairs", "skills": [
+      {"key": "building", "label": "Building and repairs"},
+      {"key": "painting", "label": "Painting"},
+      {"key": "carpentry", "label": "Carpentry"},
+      {"key": "electrical-plumbing", "label": "Electrical or plumbing work"},
+      {"key": "cleaning", "label": "Cleaning and tidying"}
+    ]},
+    {"key": "moving", "label": "Driving and moving", "skills": [
+      {"key": "driving", "label": "Driving and delivery"},
+      {"key": "warehouse", "label": "Warehouse and sorting"},
+      {"key": "lifting", "label": "Lifting and carrying"},
+      {"key": "bike-repair", "label": "Bicycle repair"}
+    ]},
+    {"key": "digital", "label": "Office and digital", "skills": [
+      {"key": "office", "label": "Office and data work"},
+      {"key": "data-entry", "label": "Data entry"},
+      {"key": "web-design", "label": "Websites and design"},
+      {"key": "photography", "label": "Photography and video"},
+      {"key": "social-media", "label": "Social media"},
+      {"key": "writing", "label": "Writing and editing"}
+    ]},
+    {"key": "care", "label": "Care and health", "skills": [
+      {"key": "first-aid", "label": "First aid"},
+      {"key": "elder-care", "label": "Caring for older adults"},
+      {"key": "animal-care", "label": "Caring for animals"},
+      {"key": "companionship", "label": "Visiting and companionship"},
+      {"key": "listening", "label": "Listening to people in need"}
+    ]},
+    {"key": "events", "label": "Events and fundraising", "skills": [
+      {"key": "events", "label": "Event organising"},
+      {"key": "fundraising", "label": "Fundraising"},
+      {"key": "registration", "label": "Welcoming and registration"},
+      {"key": "music-arts", "label": "Music, art and performance"},
+      {"key": "sports", "label": "Sports and coaching"}
+    ]}
+  ]
+}
