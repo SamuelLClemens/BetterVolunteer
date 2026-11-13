@@ -28,6 +28,18 @@
     </div>
   </div>
 
+  <div class="sg-tracks">
+    {% for track, label in p.tracks %}<div class="sg-track" data-track="{{ track }}">
+      <div class="page-head"><p class="eyebrow">{{ label }}</p></div>
+      <div class="sg-row">
+        <a class="btn btn-primary" href="#sg-parts">{{ c.primary }}</a>
+        <span class="sg-tab" aria-current="page">{{ label }}</span>
+        <span class="chip">{{ label }}</span>
+      </div>
+      <progress class="progress" max="100" value="64" aria-label="{{ c.thermo }}">64%</progress>
+    </div>{% endfor %}
+  </div>
+
   <div class="bento"><div class="bento-grid">
     <div class="tile tile-wide for-volunteers"><h4>{% include "core/_icon.html" with name="calendar" %} {{ c.tiles.0 }}</h4><p>{{ c.tile_text }}</p></div>
     <div class="tile for-nonprofits"><h4>{{ c.tiles.1 }}</h4><p>{{ c.tile_text }}</p></div>

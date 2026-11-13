@@ -102,6 +102,37 @@ def context_of(request):
     return "member" if user is not None and user.is_authenticated else "visitor"
 
 
+# The three colour themes (TR1, docs/MASTER-PLAN.md section 11), named as the tokens `--track-<name>` in
+# static/css/tokens.css. A page has exactly one track, found in this order: the track its view names
+# (`request.track`: the public page of an organisation), the kind of the organisation whose manage pages these
+# are, the track of the door it belongs to (below), else the volunteer's, which is every visitor's and member's.
+TRACKS = ("volunteer", "nonprofit", "business")
+PAGE_TRACK = {
+    "pages:nonprofits": "nonprofit",  # the nonprofit door, finding a nonprofit in the register and claiming it
+    "orgs:find": "nonprofit",
+    "orgs:browse_start": "nonprofit",
+    "orgs:browse": "nonprofit",
+    "orgs:listed": "nonprofit",
+    "orgs:review_queue": "nonprofit",  # staff reading a claim
+    "orgs:review": "nonprofit",
+    "ratings:reviews": "nonprofit",  # the reviews of one nonprofit
+    "pages:businesses": "business",  # the business door, its plans and the founding-partner form
+    "pages:plans": "business",
+    "waitlist:partner": "business",
+    "card_check": "business",  # the member card checked at a business's counter
+    "card_verify": "business",
+}
+
+
+def track_of(request):
+    """The page's track, one of TRACKS: the `data-track` of its `<body>`, which tokens.css turns into its colours."""
+    named = getattr(request, "track", None) or getattr(getattr(request, "org", None), "kind", None)
+    if named in TRACKS:
+        return named
+    match = getattr(request, "resolver_match", None)
+    return PAGE_TRACK.get(match.view_name if match else "", "volunteer")
+
+
 def existing(items, kwargs=None):
     """(item, url) for every item whose page exists; organisation pages take the organisation's slug."""
     found = []

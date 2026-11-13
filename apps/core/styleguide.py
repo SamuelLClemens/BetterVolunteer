@@ -12,7 +12,10 @@ SWATCHES = {
         "--c-teal", "--c-teal-deep", "--c-pink", "--c-blue", "--c-sky", "--c-ink", "--c-coral",
         "--c-navy", "--c-sand", "--c-green", "--c-purple", "--c-yellow", "--c-orange", "--c-red",
     ],
-    "Roles": ["--role-volunteer", "--role-nonprofit", "--role-business"],
+    "Tracks": [
+        "--track-volunteer", "--track-nonprofit", "--track-business",
+        "--track-volunteer-text", "--track-nonprofit-text", "--track-business-text",
+    ],
     "Theme": [
         "--bg", "--surface", "--surface-2", "--border", "--border-strong", "--text",
         "--text-muted", "--accent", "--accent-text", "--link", "--focus",
@@ -90,6 +93,8 @@ def panels():
             "lang": "en" if direction == "ltr" else "he",
             "label": f"{scheme.title()}, {'left-to-right' if direction == 'ltr' else 'right-to-left'}",
             "copy": COPY[direction],
+            # TR1: each track's parts, labelled with the page's own words for volunteers, nonprofits, businesses
+            "tracks": list(zip(colour.TRACKS, COPY[direction]["roles"], strict=True)),
         }
         for direction in ("ltr", "rtl")
         for scheme in ("light", "dark")

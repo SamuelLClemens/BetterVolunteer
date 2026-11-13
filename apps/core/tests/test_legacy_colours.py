@@ -1,4 +1,4 @@
-"""Browsers that cannot evaluate light-dark() (Safari and Chrome before 2024, older phones) still read the page: the sRGB fallback holds both themes, and the page head, band and hero, which are dark in both, carry the dark theme's colours as plain values (dark ink on the ink was the 'both too dark' report)."""
+"""Browsers that cannot evaluate light-dark() (Safari and Chrome before 2024, older phones) still read the page: the sRGB fallback holds both themes, and the page head, band and hero, which are dark in both, carry the dark theme's colours as plain values (dark ink on the ink was the 'both too dark' report); each of the three tracks (TR1) reads in both."""
 
 import re
 from pathlib import Path
@@ -21,6 +21,30 @@ def test_a_browser_without_light_dark_still_reads_every_pair(theme):
     rows = colour.legacy_report(theme)
     assert len(rows) >= len(colour.TEXT_PAIRS) + len(colour.BAND_PAIRS)
     assert [row[:2] for row in rows if row[2] < row[3]] == []
+
+
+@pytest.mark.parametrize("theme", ("light", "dark"))
+@pytest.mark.parametrize("track", colour.TRACKS)
+def test_each_track_reads_without_light_dark_too(theme, track):
+    """TR1: its ink on its fill, its text colour on every surface and both on a band's ink, as a browser without light-dark() draws them."""
+    mine = [row for row in colour.legacy_report(theme) if f"-track-{track}" in row[0]]
+    assert len(mine) >= 3 + len(
+        colour.SURFACES
+    )  # ink, text on each surface, fill and text on the band's ink
+    assert [row[:2] for row in mine if row[2] < row[3]] == []
+
+
+@pytest.mark.parametrize("theme", ("light", "dark"))
+@pytest.mark.parametrize("track", colour.TRACKS)
+def test_a_tracks_colours_in_a_dark_region_are_the_dark_themes(theme, track):
+    """The page head, band and hero take the dark values of the track's fill, ink and text colour as plain values."""
+    region, dark = colour.legacy_colours(theme, region=True), colour.theme_colours("dark")
+    fill, ink, text = f"--track-{track}", f"--on-track-{track}", f"--track-{track}-text"
+    for token in (fill, ink, text):
+        assert abs(int(region[token][1:], 16) - int(dark[token][1:], 16)) < 0x030303, token
+    assert colour.contrast(region[ink], region[fill]) >= colour.READING_RATIO
+    for token in (fill, text):
+        assert colour.contrast(region[token], region["--c-ink"]) >= colour.READING_RATIO
 
 
 def test_without_the_shared_rule_the_old_failure_is_real():

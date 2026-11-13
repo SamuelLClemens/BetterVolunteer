@@ -59,9 +59,12 @@
 [data-sw="--c-yellow"] { background: var(--c-yellow); }
 [data-sw="--c-orange"] { background: var(--c-orange); }
 [data-sw="--c-red"] { background: var(--c-red); }
-[data-sw="--role-volunteer"] { background: var(--role-volunteer); }
-[data-sw="--role-nonprofit"] { background: var(--role-nonprofit); }
-[data-sw="--role-business"] { background: var(--role-business); }
+[data-sw="--track-volunteer"] { background: var(--track-volunteer); }
+[data-sw="--track-nonprofit"] { background: var(--track-nonprofit); }
+[data-sw="--track-business"] { background: var(--track-business); }
+[data-sw="--track-volunteer-text"] { background: var(--track-volunteer-text); }
+[data-sw="--track-nonprofit-text"] { background: var(--track-nonprofit-text); }
+[data-sw="--track-business-text"] { background: var(--track-business-text); }
 [data-sw="--bg"] { background: var(--bg); }
 [data-sw="--surface"] { background: var(--surface); }
 [data-sw="--surface-2"] { background: var(--surface-2); }
@@ -222,4 +225,31 @@
 
 .sg-panel h4 {
   margin: 0;
+}
+
+.sg-tracks {
+  display: grid;
+  gap: var(--s-3);
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}
+
+.sg-track {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.sg-track .page-head {
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--radius-sm);
+}
+
+.sg-tab {
+  padding: var(--s-2) var(--s-3);
+  border-block-start: 3px solid var(--accent-text);
+  color: var(--accent-text);
+  font-weight: var(--fw-strong);
 }
