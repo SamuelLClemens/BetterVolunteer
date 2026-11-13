@@ -81,7 +81,10 @@ def test_the_file_is_a_draft_with_a_public_https_address_and_names_only_the_main
     assert set(data) == {"_status", "_about", "enabled", "endpoint", "hosts"}
     assert urlsplit(data["endpoint"]).scheme == "https"
     assert urlsplit(data["endpoint"]).hostname.endswith(".goatcounter.com")
-    assert data["hosts"] == ["bettervolunteer.org"]  # never testserver, localhost or 127.0.0.1
+    assert data["hosts"] == [
+        "bettervolunteer.org",
+        "il.bettervolunteer.org",
+    ]  # never testserver, localhost or 127.0.0.1
 
 
 def test_the_real_file_counts_the_main_address_and_not_the_test_host(db, client, settings):

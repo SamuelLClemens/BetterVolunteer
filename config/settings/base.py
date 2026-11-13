@@ -194,6 +194,10 @@ MFA_SUPPORTED_TYPES = ["webauthn", "totp", "recovery_codes"]
 MFA_TOTP_ISSUER = "Better Volunteer"
 # WebAuthn relying party ID: passkeys belong to this name, whichever host served the page (None: the request's host, for development).
 WEBAUTHN_RP_ID = os.environ.get("BV_WEBAUTHN_RP_ID") or None
+# The instance's own host (slice CS2): the address of its canonical links, emailed links and run.app redirect. Unset, those follow WEBAUTHN_RP_ID,
+# which is bettervolunteer.org for the United States. The Israeli instance sets il.bettervolunteer.org here and keeps the passkey ID above,
+# so passkeys made on either host work on both (docs/MASTER-PLAN.md 6.4).
+SITE_HOST = os.environ.get("BV_SITE_HOST", "").strip().lower() or None
 MFA_PASSKEY_LOGIN_ENABLED = True
 MFA_PASSKEY_SIGNUP_ENABLED = True
 # Deleting an account needs a sign-in from the last few minutes (apps/accounts/services.py).
@@ -203,7 +207,7 @@ SECURITY_CHANGE_SIGN_IN_SECONDS = 900
 # allauth's own check on those pages (default five minutes) sends people to a password page nobody here can use.
 # Set just above ours, our check (log in again with a link) always comes first (apps/accounts/middleware.py).
 ACCOUNT_REAUTHENTICATION_TIMEOUT = SECURITY_CHANGE_SIGN_IN_SECONDS + 60
-# Instance mode (slice CS1, docs/MASTER-PLAN.md 6.1): "US" or "IL" makes this deploy one country's instance (apps/core/instance.py); unset keeps both markets. Not set in production until CS2.
+# Instance mode (slice CS1, docs/MASTER-PLAN.md 6.1): "US" or "IL" makes this deploy one country's instance (apps/core/instance.py); unset keeps both markets. The Israeli leg of deploy.yml sets IL (slice CS2); the United States leg leaves it unset until CS3 has copied the Israeli rows out.
 BV_COUNTRY = os.environ.get("BV_COUNTRY", "").strip().upper()
 if BV_COUNTRY not in ("", "US", "IL"):
     raise ValueError("BV_COUNTRY must be empty, US or IL")
@@ -222,6 +226,10 @@ REGISTRY_COUNTRIES = [
     for code in os.environ.get("BV_REGISTRY_COUNTRIES", "US,IL").split(",")
     if code.strip()
 ]
+# One sending domain; an instance's sender name names its country (slice CS2). Unset BV_COUNTRY keeps today's plain name.
+SENDER_NAME = {"US": "Better Volunteer US", "IL": "Better Volunteer Israel"}.get(
+    BV_COUNTRY, "Better Volunteer"
+)
 DEFAULT_FROM_EMAIL = os.environ.get(
-    "DJANGO_DEFAULT_FROM_EMAIL", "Better Volunteer <noreply@bettervolunteer.org>"
+    "DJANGO_DEFAULT_FROM_EMAIL", f"{SENDER_NAME} <noreply@bettervolunteer.org>"
 )

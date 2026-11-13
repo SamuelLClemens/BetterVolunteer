@@ -55,7 +55,7 @@ def disallowed():
 
 def origin(request):
     """The address every canonical link, link preview and the sitemap name: the main address where one is set (in production the passkey host, bettervolunteer.org), else the address the request came to."""
-    host = settings.WEBAUTHN_RP_ID
+    host = settings.SITE_HOST or settings.WEBAUTHN_RP_ID  # CS2: an instance names its own host
     return f"https://{host}" if host else f"{request.scheme}://{request.get_host()}"
 
 
