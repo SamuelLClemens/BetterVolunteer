@@ -1,0 +1,31 @@
+{# One job opening: what it is, where, how to apply on the nonprofit's own page (a new tab, no tracking) and a report link. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{{ job.title }} · {{ job.org.name }} · {{ block.super }}{% endblock %}
+{% block description %}{{ job.summary|truncatechars:150 }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'jobs/jobs.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <p class="eyebrow"><a href="{{ job.org.get_absolute_url }}">{{ job.org.name }}</a></p>
+  <h1 id="page-title">{{ job.title }}</h1>
+  <p class="lead">{{ job.get_kind_display }}{% if job.city %} · <bdi>{{ job.city }}</bdi>{% endif %}{% if job.remote %} · {% translate "Remote" %}{% endif %}</p>
+</section>
+{% if not live %}<p class="job-notice" role="status">{% if job.status == "hidden" %}{% translate "Our team hid this opening. Only your team can see it." %}{% elif job.status == "closed" %}{% translate "This opening is closed. Only your team can see it." %}{% else %}{% translate "This opening has expired. Only your team can see it." %}{% endif %}</p>{% endif %}
+<section class="section org-body" aria-labelledby="about-title">
+  <h2 id="about-title">{% translate "About the job" %}</h2>
+  {{ job.summary|linebreaks }}
+  <dl class="facts">
+    {% if job.cause_name %}<div><dt>{% translate "Cause" %}</dt><dd>{{ job.cause_name }}</dd></div>{% endif %}
+    <div><dt>{% translate "Posted" %}</dt><dd>{{ job.posted_on|date:"DATE_FORMAT" }}</dd></div>
+    <div><dt>{% translate "Open until" %}</dt><dd>{{ job.expires_on|date:"DATE_FORMAT" }}</dd></div>
+  </dl>
+</section>
+<section class="section org-body" aria-labelledby="apply-title">
+  <h2 id="apply-title">{% translate "How to apply" %}</h2>
+  {% if job.apply_url %}<p><a class="btn btn-primary" href="{{ job.apply_url }}" target="_blank" rel="noopener noreferrer">{% translate "Apply on the nonprofit's page" %}<span class="visually-hidden"> {% translate "(opens in a new tab)" %}</span></a></p>
+  <p class="help">{% translate "This link leaves Better Volunteer. We do not see or keep your application." %}</p>{% endif %}
+  {% if job.contact %}<p>{% translate "Contact:" %} <bdi>{{ job.contact }}</bdi></p>{% endif %}
+  <p class="help">{% translate "Better Volunteer does not check openings or employers and is not part of any hiring. Never pay to apply." %}</p>
+  {% if live %}<p><a href="{% url 'jobs:report' pk=job.pk %}">{% translate "Report this opening" %}</a></p>{% endif %}
+</section>
+{% endblock %}
