@@ -66,7 +66,7 @@ NAV = {
         NavItem(_("Dashboard"), "orgs:dashboard", "home", "C2"),
         NavItem(_("Events"), "events:manage", "calendar", "C4"),
         NavItem(_("Verify"), "hours:queue", "check", "C6"),
-        NavItem(_("Volunteers"), "ratings:volunteers", "people", "C8"),
+        NavItem(_("Volunteers"), "volunteers:list", "people", "NP2"),
         NavItem(_("Profile"), "orgs:edit", "pen", "C2"),
     ),
     "business": (

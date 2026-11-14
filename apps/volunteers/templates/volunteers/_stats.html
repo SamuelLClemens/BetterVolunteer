@@ -1,0 +1,9 @@
+{# One volunteer's numbers from this nonprofit's own days: signed up, came, did not come, and the share of past days they came to; the next or last day under them. #}
+{% load i18n %}
+<dl class="person-stats">
+  <div><dt>{% translate "Signed up" %}</dt><dd>{{ counts.days }}</dd></div>
+  <div><dt>{% translate "Came" %}</dt><dd>{{ counts.came }}</dd></div>
+  <div><dt>{% translate "Did not come" %}</dt><dd>{{ counts.missed }}</dd></div>
+  <div><dt>{% translate "Reliability" %}</dt><dd>{% if share is not None %}{{ share }}%{% else %}<span class="person-early">{% translate "Too early to say" %}</span>{% endif %}</dd></div>
+</dl>
+{% if counts.next_on %}<p class="person-when">{% translate "Next day" %}: <bdi>{{ counts.next_on|date:"DATE_FORMAT" }}</bdi></p>{% elif counts.last_on %}<p class="person-when">{% translate "Last came" %}: <bdi>{{ counts.last_on|date:"DATE_FORMAT" }}</bdi></p>{% endif %}

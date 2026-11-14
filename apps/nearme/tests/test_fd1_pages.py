@@ -184,8 +184,7 @@ def test_israel_uses_kilometres_hebrew_cities_and_a_friday_saturday_weekend(clie
     assert titles(get(client, "IL", dow="weekend")) == ["Tel Aviv kitchen"]
     hebrew = get(client, "IL", near="חיפה", within="10")
     assert titles(hebrew) == ["חיפה"] and "km" in hebrew.context["page"].cards[0].away
-    # Both stand at the same distance, so the order follows their dates; `at()` picks the next Friday and the next
-    # Sunday, and on a Saturday or Sunday the Sunday comes first. Sorted, the test no longer depends on the weekday.
+    # equal distance, so the order is by start, which depends on the weekday the test runs on
     assert sorted(titles(get(client, "IL", near="Tel Aviv", within="10"))) == [
         "Tel Aviv Sunday",
         "Tel Aviv kitchen",

@@ -1,0 +1,56 @@
+{# The nonprofit's volunteer list: everyone who signed up or has verified hours here, what they did, their tags and skills; private to the team. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Volunteer list" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'ratings/ratings.css' %}"><link rel="stylesheet" href="{% static 'volunteers/volunteers.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-nonprofits" aria-labelledby="page-title">
+  <p class="eyebrow">{{ org.name }}</p>
+  <h1 id="page-title">{% translate "Volunteer list" %}</h1>
+  <p class="lead">{% translate "Everyone who signed up for your days or has verified hours with you. Only your team can see this page; volunteers never see these numbers." %}</p>
+</section>
+{% include "ratings/_tabs.html" %}
+<section class="section" aria-labelledby="filter-title">
+  <h2 id="filter-title" class="visually-hidden">{% translate "Filter the list" %}</h2>
+  <form class="vol-filter" method="get" action="{% url 'volunteers:list' org=org.slug %}" role="search">
+    <div class="field"><label for="vol-q">{% translate "Name" %}</label><input id="vol-q" type="search" name="q" value="{{ query }}" maxlength="60" dir="auto"></div>
+    <div class="field"><label for="vol-who">{% translate "Show" %}</label><select id="vol-who" name="who">
+      <option value=""{% if not who %} selected{% endif %}>{% translate "Everyone" %}</option>
+      <option value="upcoming"{% if who == "upcoming" %} selected{% endif %}>{% translate "Coming up" %}</option>
+      <option value="missed"{% if who == "missed" %} selected{% endif %}>{% translate "Did not come to a day" %}</option>
+    </select></div>
+    {% if tags %}<div class="field"><label for="vol-tag">{% translate "Tag" %}</label><select id="vol-tag" name="tag"><option value="">{% translate "Any tag" %}</option>{% for name, count in tags.items %}<option value="{{ name }}"{% if tag == name %} selected{% endif %}>{{ name }} ({{ count }})</option>{% endfor %}</select></div>{% endif %}
+    <button class="btn btn-outline" type="submit">{% translate "Filter" %}</button>
+  </form>
+  <p class="vol-tools">
+    {% if can_write and total %}<a href="{% url 'volunteers:csv' org=org.slug %}{% if query_string %}?{{ query_string }}{% endif %}">{% translate "Download as CSV" %}</a>{% endif %}
+    {% if hours_report %}<a href="{% url 'hours:report' org=org.slug %}">{% translate "Hours report" %}</a>{% endif %}
+  </p>
+</section>
+<section class="section" aria-labelledby="list-title">
+  <h2 id="list-title" class="visually-hidden">{% translate "People" %}</h2>
+{% if total %}
+  <ul class="people">{% for person in page %}<li class="card person">
+    <h3><a href="{% url 'volunteers:detail' org=org.slug user_id=person.user.pk %}"><bdi>{{ person.user.display_name|default:_("Volunteer") }}</bdi></a></h3>
+    {% include "volunteers/_stats.html" with counts=person.counts share=person.share %}
+    {% if person.tags %}<ul class="vol-tags">{% for name in person.tags %}<li>{{ name }}</li>{% endfor %}</ul>{% endif %}
+    {% if person.skills %}<p class="person-skills">{% translate "Skills" %}: {% for name in person.skills %}<bdi>{{ name }}</bdi>{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+  </li>{% endfor %}</ul>
+  {% if page.has_other_pages %}<nav class="vol-pages" aria-label="{% translate 'Pages' %}">
+    {% if page.has_previous %}<a href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ page.previous_page_number }}" rel="prev">{% translate "Previous" %}</a>{% endif %}
+    <span>{% blocktranslate trimmed with number=page.number total=page.paginator.num_pages %}Page {{ number }} of {{ total }}{% endblocktranslate %}</span>
+    {% if page.has_next %}<a href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ page.next_page_number }}" rel="next">{% translate "Next" %}</a>{% endif %}
+  </nav>{% endif %}
+{% elif everyone %}<div class="empty" role="status">
+  {% include "core/_icon.html" with name="people" %}
+  <h2>{% translate "No one matches" %}</h2>
+  <p>{% translate "Change the filter to see more people." %}</p>
+  <a href="{% url 'volunteers:list' org=org.slug %}">{% translate "Show everyone" %}</a>
+</div>{% else %}<div class="empty" role="status">
+  {% include "core/_icon.html" with name="people" %}
+  <h2>{% translate "No volunteers yet" %}</h2>
+  <p>{% translate "People appear here when they sign up for one of your days or you verify their hours." %}</p>
+  <a href="{% url 'events:manage' org=org.slug %}">{% translate "Your volunteer days" %}</a>
+</div>{% endif %}
+</section>
+{% endblock %}

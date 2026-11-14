@@ -15,6 +15,9 @@ EVENT = (
     "checkin:out",
     "checkin:consent",
     "checkin:reading",
+    "volunteers:wait",  # NP2: the waiting list of a day and the one-tap "I cannot come" page name a day too
+    "volunteers:unwait",
+    "volunteers:cannot",
 )
 JOB = ("jobs:detail", "jobs:report")
 SAVED = ("nearme:find_open", "nearme:find_stop")  # a saved Find search (FD1), named by its token

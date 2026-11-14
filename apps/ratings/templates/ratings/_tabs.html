@@ -1,6 +1,7 @@
-{# Tabs between the nonprofit's two volunteer pages: the volunteers with their endorsements, and the reviews with the private ratings (`tab` names the current one). #}
+{# Tabs between the nonprofit's three volunteer pages: the volunteer list (NP2), the volunteers with their endorsements, and the reviews with the private ratings (`tab` names the current one). #}
 {% load i18n %}
 <nav class="tabs" aria-label="{% translate 'Volunteer pages' %}">
-  <a href="{% url 'ratings:volunteers' org=org.slug %}"{% if tab == "volunteers" %} aria-current="page"{% endif %}>{% translate "Volunteers" %}</a>
+  <a href="{% url 'volunteers:list' org=org.slug %}"{% if tab == "people" %} aria-current="page"{% endif %}>{% translate "Volunteer list" %}</a>
+  <a href="{% url 'ratings:volunteers' org=org.slug %}"{% if tab == "volunteers" %} aria-current="page"{% endif %}>{% translate "Endorsements" %}</a>
   <a href="{% url 'ratings:feedback' org=org.slug %}"{% if tab == "reviews" %} aria-current="page"{% endif %}>{% translate "Reviews and ratings" %}</a>
 </nav>

@@ -1,0 +1,42 @@
+{# One volunteer as the nonprofit sees them: numbers, the days with the nonprofit, skills, tags and the private note; only the team sees it. #}
+{% extends "core/base.html" %}
+{% load i18n static hours %}
+{% block title %}{{ person.display_name|default:_("Volunteer") }} · {% translate "Volunteer list" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'ratings/ratings.css' %}"><link rel="stylesheet" href="{% static 'volunteers/volunteers.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-nonprofits" aria-labelledby="page-title">
+  <p class="eyebrow"><a href="{% url 'volunteers:list' org=org.slug %}">{% translate "Volunteer list" %}</a> · {{ org.name }}</p>
+  <h1 id="page-title"><bdi>{{ person.display_name|default:_("Volunteer") }}</bdi></h1>
+  <p class="lead">{% translate "Only your team can see this page. The volunteer never sees these numbers, tags or notes." %}</p>
+  {% if message_url or can_endorse %}<div class="actions">
+    {% if message_url %}<a class="btn btn-primary" href="{{ message_url }}">{% translate "Send a message" %}</a>{% endif %}
+    {% if can_endorse %}<a class="btn btn-outline" href="{% url 'ratings:endorse' org=org.slug user_id=person.pk %}">{% translate "Endorse" %}</a>{% endif %}
+  </div>{% endif %}
+</section>
+<section class="section" aria-labelledby="numbers-title">
+  <h2 id="numbers-title">{% translate "With your nonprofit" %}</h2>
+  {% include "volunteers/_stats.html" %}
+  {% if counts.minutes %}<p class="person-when">{% translate "Verified hours" %}: <bdi>{{ counts.minutes|duration }}</bdi></p>{% endif %}
+  {% if skills %}<p class="person-skills">{% translate "Skills" %}: {% for name in skills %}<bdi>{{ name }}</bdi>{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+</section>
+<section class="section" aria-labelledby="keep-title">
+  <h2 id="keep-title">{% translate "Tags and notes" %}</h2>
+  {% if can_write %}<form class="form vol-form" method="post" action="{% url 'volunteers:detail' org=org.slug user_id=person.pk %}">
+    {% csrf_token %}{% include "accounts/_fields.html" %}
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Save" %}</button></div>
+  </form>
+  {% else %}{% if tags %}<ul class="vol-tags">{% for name in tags %}<li>{{ name }}</li>{% endfor %}</ul>{% else %}<p>{% translate "No tags yet." %}</p>{% endif %}
+  {% if note %}<p class="vol-note" dir="auto">{{ note|linebreaksbr }}</p>{% endif %}
+  <p class="help">{% translate "Only owners, admins and coordinators can change tags and notes." %}</p>{% endif %}
+</section>
+<section class="section" aria-labelledby="days-title">
+  <h2 id="days-title">{% translate "Days with you" %}</h2>
+{% if history %}
+  <ul class="day-history">{% for day, state in history %}<li>
+    <a href="{% url 'events:detail' pk=day.pk %}">{{ day.title }}</a>
+    <span class="history-when">{% include "events/_when.html" with event=day %}</span>
+    <span class="history-state is-{{ state }}">{% if state == "came" %}{% translate "Came" %}{% elif state == "missed" %}{% translate "Did not come" %}{% elif state == "coming" %}{% translate "Coming up" %}{% else %}{% translate "Day cancelled" %}{% endif %}</span>
+  </li>{% endfor %}</ul>
+{% else %}<p>{% translate "No sign-ups with you yet. Their verified hours are counted above." %}</p>{% endif %}
+</section>
+{% endblock %}

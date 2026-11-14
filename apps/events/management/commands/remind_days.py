@@ -3,6 +3,7 @@
 from django.core.management.base import BaseCommand
 
 from apps.events import reminders
+from apps.volunteers import confirm
 
 
 class Command(BaseCommand):
@@ -11,3 +12,5 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         days, made = reminders.remind()
         self.stdout.write(f"{days} days, {made} reminders")
+        days, made = confirm.send()  # NP2: the same job asks the people signed up two days ahead
+        self.stdout.write(f"{days} days, {made} confirmations")

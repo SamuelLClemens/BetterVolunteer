@@ -1,0 +1,148 @@
+/* The nonprofit's volunteer list and one volunteer's page, tags, the day history and the waiting-list notes (logical properties only; colours and sizes from tokens). */
+
+.vol-filter {
+  display: grid;
+  gap: var(--s-3);
+  align-items: end;
+  max-inline-size: var(--max-w);
+  margin-inline: auto;
+}
+
+@media (min-width: 40rem) {
+  .vol-filter {
+    grid-template-columns: 2fr 1fr 1fr auto;
+  }
+}
+
+.vol-filter .field {
+  margin: 0;
+}
+
+.vol-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  justify-content: center;
+  margin-block: var(--s-4) 0;
+  font-weight: var(--fw-strong);
+}
+
+.people {
+  display: grid;
+  gap: var(--s-4);
+  margin: var(--s-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 52rem) {
+  .people {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.person h3 a {
+  color: inherit;
+}
+
+.person-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+  margin: var(--s-3) 0 0;
+}
+
+@media (min-width: 30rem) {
+  .person-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.person-stats dt {
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+}
+
+.person-stats dd {
+  margin: 0;
+  font-size: var(--fs-3);
+  font-weight: var(--fw-strong);
+}
+
+.person-early {
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+  font-weight: normal;
+}
+
+.person-when,
+.person-skills {
+  margin: var(--s-3) 0 0;
+  color: var(--text-muted);
+  font-size: var(--fs-1);
+}
+
+.vol-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: var(--s-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vol-tags li {
+  padding: var(--s-1) var(--s-3);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: var(--fs-0);
+}
+
+.vol-note {
+  max-inline-size: 40rem;
+  margin: var(--s-3) auto 0;
+  padding: var(--s-3) var(--s-4);
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+}
+
+.vol-pages {
+  display: flex;
+  gap: var(--s-4);
+  align-items: center;
+  justify-content: center;
+  margin-block-start: var(--s-5);
+}
+
+.vol-form {
+  max-inline-size: 40rem;
+  margin-inline: auto;
+}
+
+.day-history {
+  display: grid;
+  gap: var(--s-3);
+  max-inline-size: 40rem;
+  margin: var(--s-4) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day-history li {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-3) var(--s-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.history-when {
+  color: var(--text-muted);
+  font-size: var(--fs-1);
+}
+
+.history-state {
+  font-weight: var(--fw-strong);
+}
