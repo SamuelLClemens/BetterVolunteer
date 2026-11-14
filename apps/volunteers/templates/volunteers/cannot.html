@@ -1,0 +1,34 @@
+{# The one-tap "I cannot come" page the confirmation notice opens: one button frees the place so the next person on the waiting list can have it. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "I cannot come" %} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'volunteers/volunteers.css' %}">{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+{% if state == "ask" %}
+<h1>{% translate "Cannot come?" %}</h1>
+<p class="auth-intro"><bdi>{{ event.title }}</bdi> · {% include "events/_when.html" %}</p>
+<p>{% translate "Tell us now and your place goes to the next person who is waiting. Nothing else changes, and you can join another day any time." %}</p>
+<form class="form" method="post" action="{% url 'volunteers:cannot' pk=event.pk token=token %}">
+  {% csrf_token %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "I cannot come" %}</button> <a class="btn btn-outline" href="{{ event.get_absolute_url }}">{% translate "I am still coming" %}</a></div>
+</form>
+{% elif state == "freed" %}
+<h1>{% translate "Thank you for telling us" %}</h1>
+<p class="auth-intro">{% translate "Your place is free now. We hope to see you at another day." %}</p>
+<p><a class="btn btn-primary" href="{% url 'nearme:find' %}">{% translate "Find another day" %}</a></p>
+{% elif state == "gone" %}
+<h1>{% translate "You are not signed up" %}</h1>
+<p class="auth-intro">{% translate "You have no place on this day, so there is nothing to give up." %}</p>
+<p><a class="btn btn-outline" href="{{ event.get_absolute_url }}">{% translate "See the day" %}</a></p>
+{% elif state == "started" %}
+<h1>{% translate "This day has started" %}</h1>
+<p class="auth-intro">{% translate "A day can be left only before it starts. Please tell the nonprofit directly if you cannot come." %}</p>
+<p><a class="btn btn-outline" href="{{ event.get_absolute_url }}">{% translate "See the day" %}</a></p>
+{% else %}
+<h1>{% translate "This link does not work" %}</h1>
+<p class="auth-intro">{% translate "The link is wrong or has expired. Open the day from your notices to leave it." %}</p>
+<p><a class="btn btn-outline" href="{% url 'notify:list' %}">{% translate "Open my notices" %}</a></p>
+{% endif %}
+{% endblock %}

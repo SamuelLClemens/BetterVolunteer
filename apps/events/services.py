@@ -153,6 +153,9 @@ def update(actor, event, data, causes):
         setattr(event, name, value)
     event.save()
     _set_causes(event, causes)
+    from apps.volunteers import waiting  # imported late: it builds on this module
+
+    waiting.fill(event)  # NP2: more places, so the waiting list moves up
     return event
 
 
@@ -198,8 +201,10 @@ def join(user, event):
 
 @transaction.atomic
 def leave(user, event):
-    """Take this person off a day that has not started (an ongoing role, any time before it stops); a past sign-up is the record of the day. A freed role spot goes to the waiting list."""
-    from . import roles  # imported late: roles builds on this module
+    """Take this person off a day that has not started (an ongoing role, any time before it stops); a past sign-up is the record of the day. A freed role spot goes to the role's waiting list, a freed place on a day without roles to the day's (NP2)."""
+    from apps.volunteers import waiting  # imported late, like roles: both build on this module
+
+    from . import roles
 
     if event.starts_at <= timezone.now() and not event.ongoing:
         raise RuleError(_("You can only leave a day that has not started."))
@@ -208,6 +213,7 @@ def leave(user, event):
     )
     SignUp.objects.filter(user=user, event=event).delete()
     roles.after_leave(event, user, role_id)
+    waiting.fill(event)
 
 
 # --- The calendar --------------------------------------------------------------------------------

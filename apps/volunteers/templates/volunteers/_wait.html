@@ -1,0 +1,13 @@
+{# The waiting list of a full day on its page. `part` "action" is the button in the page head (join the list, or log in to), "status" the section for someone already waiting. #}
+{% load i18n %}
+{% if part == "action" %}
+  {% if wait.on %}<p class="day-banner" role="status">{% blocktranslate trimmed with place=wait.place %}You are number {{ place }} on the waiting list.{% endblocktranslate %}</p>
+  {% elif wait.can and user.is_authenticated %}<form method="post" action="{% url 'volunteers:wait' pk=event.pk %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% translate "Join the waiting list" %}</button></form>
+  {% elif wait.can %}<a class="btn btn-primary" href="{{ login_url }}">{% translate "Log in to join the waiting list" %}</a>{% endif %}
+{% elif wait.on %}
+<section class="section day-body" aria-labelledby="wait-title">
+  <h2 id="wait-title">{% translate "Waiting list" %}</h2>
+  <p>{% translate "If a place opens you are signed up at once and told by notice and email. You can leave the list at any time." %}</p>
+  <form method="post" action="{% url 'volunteers:unwait' pk=event.pk %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Leave the waiting list" %}</button></form>
+</section>
+{% endif %}

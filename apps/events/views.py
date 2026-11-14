@@ -15,6 +15,7 @@ from apps.core import markets
 from apps.external import services as external
 from apps.orgs import services as orgs
 from apps.orgs.services import RuleError
+from apps.volunteers import waiting
 
 from . import causes, ics, roles, schema, search, services
 from .models import Role
@@ -74,6 +75,7 @@ def detail(request, pk):
         "posting": schema.as_script(posting) if posting else None,
         "site": site,
         "rows": roles.rows_for(request.user, event),
+        "wait": waiting.state(request.user, event),
     }
     return render(request, "events/detail.html", context)
 

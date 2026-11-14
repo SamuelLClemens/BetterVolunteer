@@ -236,7 +236,9 @@ def test_a_business_has_no_volunteer_pages(client, other_org, stranger):
 def test_the_nonprofit_navigation_gains_a_volunteers_item(client, org, coordinator):
     client.force_login(coordinator)
     page = client.get(reverse("orgs:dashboard", kwargs={"org": org.slug})).content.decode()
-    assert url("volunteers", org) in page
+    assert (
+        reverse("volunteers:list", kwargs={"org": org.slug}) in page
+    )  # NP2: the item opens the volunteer list
 
 
 def test_my_reviews_page_lists_where_i_can_review(client, org, volunteer, served):

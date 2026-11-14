@@ -11,7 +11,7 @@ urlpatterns = [
     path("o/<slug:org>/review/delete/", views.delete, name="delete"),
     path("o/<slug:org>/review/rate/", views.rate, name="rate"),
     path("o/<slug:org>/reviews/<int:pk>/report/", views.report, name="report"),
-    path("o/<slug:org>/manage/volunteers/", team.volunteers, name="volunteers"),
+    path("o/<slug:org>/manage/volunteers/endorsements/", team.volunteers, name="volunteers"),
     path("o/<slug:org>/manage/volunteers/reviews/", team.feedback, name="feedback"),
     path("o/<slug:org>/manage/volunteers/reviews/<int:pk>/reply/", team.reply, name="reply"),
     path(
