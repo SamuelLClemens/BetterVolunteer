@@ -14,19 +14,19 @@ from .models import Event
 LOOKAHEAD = timedelta(hours=50)  # wider than a day, so every time zone's "tomorrow" is inside it
 
 
-def due(now):
-    """Open days of approved nonprofits that have not started and whose date on their own clock is tomorrow's."""
+def due(now, ahead=1):
+    """Open days of approved nonprofits that have not started and whose date on their own clock is `ahead` days after today's there (1: tomorrow; NP2's confirmation asks for 2)."""
     days = Event.objects.select_related("org").filter(
         status="published",
         org__status="approved",
         starts_at__gt=now,
-        starts_at__lte=now + LOOKAHEAD,
+        starts_at__lte=now + LOOKAHEAD + timedelta(days=ahead - 1),
     )
     return [
         day
         for day in days
         if day.starts_at.astimezone(ZoneInfo(day.timezone)).date()
-        == now.astimezone(ZoneInfo(day.timezone)).date() + timedelta(days=1)
+        == now.astimezone(ZoneInfo(day.timezone)).date() + timedelta(days=ahead)
     ]
 
 
