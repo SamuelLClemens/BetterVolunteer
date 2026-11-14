@@ -25,7 +25,10 @@ def post_detail(client, user, org, person, **data):
     return client.post(team_url("detail", org, user_id=person.pk), data)
 
 
-def test_the_note_is_off_until_the_switch_is_on_but_tags_work(client, org, owner, volunteer):
+def test_the_note_is_off_until_the_switch_is_on_but_tags_work(
+    client, org, owner, volunteer, monkeypatch
+):
+    with_settings(monkeypatch, notes_enabled=False)  # this test checks the off state
     sign_up(volunteer, past_day(org), came=True)
     page = open_detail(client, owner, org, volunteer).content.decode()
     assert "Private note" not in page and 'name="tags"' in page
