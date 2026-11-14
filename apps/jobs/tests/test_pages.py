@@ -21,7 +21,7 @@ def get(client, market, name, *args, **query):
     return client.get(reverse(name, args=args), query)
 
 
-def test_every_page_is_404_while_off(org, users, client):
+def test_every_page_is_404_while_off(off, org, users, client):
     job = make_job(org)
     client.force_login(users["owner"])
     for name, args in (
@@ -38,11 +38,12 @@ def test_every_page_is_404_while_off(org, users, client):
         assert client.get(url).status_code == 404, name
 
 
-def test_the_shipped_file_is_off():
+def test_the_shipped_file_is_on():
+    """On since J2 (the owner's decision of 2026-11-14, docs/PLAN.md items 80 to 84); turning it off is a pull request that changes this test."""
     from apps.jobs import config  # noqa: PLC0415
 
     config.settings.cache_clear()
-    assert config.enabled() is False
+    assert config.enabled() is True
 
 
 def test_the_list_shows_one_country_only(on, org, users, client):
@@ -123,7 +124,7 @@ def test_the_nonprofits_page_lists_its_open_jobs(on, org, client):
     assert "Kitchen lead" in html and "Closed role" not in html
 
 
-def test_the_nonprofits_page_has_no_jobs_while_off(org, client):
+def test_the_nonprofits_page_has_no_jobs_while_off(off, org, client):
     make_job(org, "Kitchen lead")
     assert "Kitchen lead" not in client.get(org.get_absolute_url()).content.decode()
 
@@ -154,7 +155,7 @@ def test_staff_hide_removes_a_job_from_public_pages(on, org, django_user_model, 
     assert client.get(job.get_absolute_url()).status_code == 404
 
 
-def test_the_sitemap_lists_jobs_only_when_on(org, monkeypatch):
+def test_the_sitemap_lists_jobs_only_when_on(off, org, monkeypatch):
     job = make_job(org)
     names = [name for name, _kw in sitemap.pages()]
     assert "jobs:list" not in names and "jobs:detail" not in names

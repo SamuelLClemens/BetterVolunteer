@@ -15,8 +15,8 @@ BARE = "apps.core.tests.bare_urls"  # only the landing and audience pages
 
 @pytest.fixture
 def open_gates(monkeypatch):
-    """Every launch gate open, as once a market has days, a pledged business and money donations (closed gates: test_launch.py)."""
-    for name in ("days", "pledges", "money"):
+    """Every launch gate open, as once a market has days, a pledged business, money donations and the jobs switch (closed gates: test_launch.py)."""
+    for name in ("days", "pledges", "money", "jobs"):
         monkeypatch.setattr(launch.Gates, name, True)
 
 
@@ -38,11 +38,12 @@ def test_visitors_see_only_the_pages_that_exist_today(open_gates):
         "Explore",
         "Calendar",
         "Perks",
+        "Jobs",
         "For nonprofits",
         "For businesses",
         "Donate",
         "Log in",
-    ]  # Perks (G3)
+    ]  # Perks (G3), Jobs (J2: header only, so the bar is as before)
 
 
 @pytest.mark.urls(BARE)
@@ -54,7 +55,7 @@ def test_the_bar_is_hidden_until_it_has_two_items(open_gates):
 
 
 @pytest.mark.django_db
-def test_members_today_get_home_and_explore_and_an_account_menu(django_user_model):
+def test_members_today_get_home_and_explore_and_an_account_menu(django_user_model, open_gates):
     member = django_user_model(email="member@example.com")
     bar, top, context = nav("/en/home/", user=member)
     assert bar == [
@@ -71,10 +72,11 @@ def test_members_today_get_home_and_explore_and_an_account_menu(django_user_mode
         "Reviews",
         "Member card",
         "Perks near me",
+        "Jobs",
         "Donate benefits",
         "People",
         "Settings",
-    ]  # E4, M2, C6, C8, C9, G3, G6, C12
+    ]  # E4, M2, C6, C8, C9, G3, J2, G6, C12
 
 
 @pytest.mark.urls(FUTURE)

@@ -29,6 +29,8 @@ NAV = {
         NavItem(_("Explore"), "nearme:find", "compass", "A3", gate="days"),
         NavItem(_("Calendar"), "events:calendar", "calendar", "C4", gate="days"),
         NavItem(_("Perks"), "rewards:perks", "store", "G3", show="header", gate="pledges"),
+        # Header only: a fifth phone tab would clip "Nonprofits" and "Businesses" at 375 px (measured in J2).
+        NavItem(_("Jobs"), "jobs:list", "building-2", "J2", show="header", gate="jobs"),
         NavItem(
             _("For nonprofits"),
             "pages:nonprofits",
@@ -87,6 +89,7 @@ ACCOUNT_MENU = (
     NavItem(_("Reviews"), "ratings:mine", "star", "C8"),
     NavItem(_("Member card"), "levels:card", "user", "C9"),
     NavItem(_("Perks near me"), "rewards:perks", "store", "G3"),
+    NavItem(_("Jobs"), "jobs:list", "building-2", "J2", gate="jobs"),
     NavItem(_("Donate benefits"), "rewards:donate", "heart", "G6"),
     NavItem(_("People"), "social:people", "people", "C12"),
     NavItem(_("Settings"), "accounts:settings", "pen", "C1"),

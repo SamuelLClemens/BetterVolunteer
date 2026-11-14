@@ -1,4 +1,4 @@
-"""Fixtures for job tests: approved nonprofits in both countries, a team and the switch turned on."""
+"""Fixtures for job tests: approved nonprofits in both countries, a team and the switch turned on or off."""
 
 from dataclasses import replace
 from datetime import timedelta
@@ -21,8 +21,15 @@ def english():
 
 @pytest.fixture
 def on(monkeypatch):
-    """The switch ON (the file ships OFF until the owner flips it)."""
+    """The switch ON, whatever the shipped file says."""
     shipped = replace(config.settings(), enabled=True)
+    monkeypatch.setattr(config, "settings", lambda: shipped)
+
+
+@pytest.fixture
+def off(monkeypatch):
+    """The switch OFF, whatever the shipped file says (the file has been ON since J2)."""
+    shipped = replace(config.settings(), enabled=False)
     monkeypatch.setattr(config, "settings", lambda: shipped)
 
 

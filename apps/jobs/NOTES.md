@@ -1,7 +1,7 @@
 # apps/jobs notes: what J1 left for the next slice
 
 ## Shipped
-- J1 (branch `feat/jobs`; additive `jobs/0001`: `JobOpening`, `JobReport`). Default taken by the owner plan of 2026-11-12: applications link out and nothing about an applicant is stored. Legal items 80 to 84 in `docs/PLAN.md` (liability, discrimination wording, who may post, pay information, report retention) wait for Omri Siri or Omer Hanegbi before the switch is flipped.
+- J1 (branch `feat/jobs`; additive `jobs/0001`: `JobOpening`, `JobReport`). Default taken by the owner plan of 2026-11-12: applications link out and nothing about an applicant is stored. Legal items 80 to 84 in `docs/PLAN.md` (liability, discrimination wording, who may post, pay information, report retention) carry the owner's decision to go live (J2, below), not a legal answer; Omri Siri's written confirmation is still to come.
 
 ## Rules
 - `services.py`: only an approved nonprofit's owner, admin or coordinator posts, changes or closes (the same people as volunteer days); `max_active_per_org` from `data/jobs.json`; an end date no later than `max_days` ahead; a closed opening cannot be changed; a hidden one is only shown again by staff (admin action).
@@ -15,4 +15,12 @@
 
 ## Wiring
 - `config/settings/base.py`, `config/urls.py`, `apps/orgs/views.py` + `orgs/page.html` (openings on the nonprofit's page), `orgs/edit.html` (`{% jobs_manage_link org %}`, shown only while on), `apps/core/sitemap.py` (list and openings only while on).
-- Not added: a menu item (nav is the owner's call, `apps/core/nav.py`), a link from the dashboard, JobPosting structured data (waits for legal items 80 to 83), email alerts for new openings, a notice to the nonprofit when staff hide an opening (item 84), translations (English only; run `i18n.py extract jobs` when the switch is about to be flipped).
+- Not added in J1 (J2 added the menu item and the translations): a link from the dashboard, JobPosting structured data, email alerts for new openings, a notice to the nonprofit when staff hide an opening (item 84).
+
+## J2: live (branch `feat/jobs-live`, 2026-11-14)
+- The switch `enabled` in `data/jobs.json` is true, on the owner's decision of 2026-11-14 ("build it all as it is approved"). Legal items 80 to 84 carry that decision in `docs/PLAN.md`; it is not a legal answer: Omri Siri's written confirmation is to follow in the week of 2026-11-16 and the Decisions table of `docs/LEGAL-DECISIONS.md` is still empty. Nothing those items could require is built (terms clause, screening, a stronger check of the nonprofit, a pay field, a retention period, a notice when an opening is hidden).
+- To turn it off: set `enabled` false in a pull request and change `test_the_shipped_file_is_on`. Every jobs page is a 404 again; the menu items, the sitemap entries, the Find link and the openings on nonprofit pages go.
+- Menu: the launch gate `jobs` (`launch.Gates.jobs`) reads the switch only, no count. Visitors get a header item on wide screens only. There is no phone tab: a fifth tab clips "Nonprofits" and "Businesses" at 375 px (measured: 81 and 86 px needed, 75 available; the four-tab bar gave 94), so phone visitors reach Jobs from Find's Jobs link once Explore opens. Members get an account-menu entry at every width (account menu items now honour `gate`). Nonprofits keep their link on the edit page. The item does not wait for a first opening: an empty list says "No job openings match yet."
+- Hebrew: the 97 strings of J1 were translated by the 2026-11-13 sweep (`1190b38`), read in J2 and left as they were (no empty, fuzzy, English-copy or placeholder fault); the label "Jobs" in `core` is new. All are machine drafts (legal item 44); the other languages stay drafts.
+- Tests: an `off` fixture beside `on`; `test_nav.py` for the menu; the Find test forces the switch off before it expects no tab; `test_israel_uses_kilometres_hebrew_cities_and_a_friday_saturday_weekend` compares sorted titles (it failed on Saturdays and Sundays, with the switch off as well, because `at()` picks the next Friday and the next Sunday).
+- Not built (out of scope in the brief): JobPosting structured data, email alerts for new openings, a notice to a nonprofit when staff hide an opening (item 84(b)).

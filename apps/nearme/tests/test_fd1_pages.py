@@ -120,6 +120,7 @@ def test_the_nonprofits_and_perks_tabs_follow_the_filters_and_the_market(
 
 
 def test_jobs_appears_as_a_tab_only_while_its_switch_is_on(client, two_countries, monkeypatch):
+    monkeypatch.setattr(jobs_config, "enabled", lambda: False)
     assert "jobs" not in {key for key, *_ in get(client).context["tab_links"]}
     monkeypatch.setattr(jobs_config, "enabled", lambda: True)
     tabs = {key: url for key, _label, url, _cur in get(client, cause="food").context["tab_links"]}
@@ -183,9 +184,11 @@ def test_israel_uses_kilometres_hebrew_cities_and_a_friday_saturday_weekend(clie
     assert titles(get(client, "IL", dow="weekend")) == ["Tel Aviv kitchen"]
     hebrew = get(client, "IL", near="חיפה", within="10")
     assert titles(hebrew) == ["חיפה"] and "km" in hebrew.context["page"].cards[0].away
-    assert titles(get(client, "IL", near="Tel Aviv", within="10")) == [
-        "Tel Aviv kitchen",
+    # Both stand at the same distance, so the order follows their dates; `at()` picks the next Friday and the next
+    # Sunday, and on a Saturday or Sunday the Sunday comes first. Sorted, the test no longer depends on the weekday.
+    assert sorted(titles(get(client, "IL", near="Tel Aviv", within="10"))) == [
         "Tel Aviv Sunday",
+        "Tel Aviv kitchen",
     ]
     with translation.override("he"):
         assert get(client, "IL").status_code == 200
