@@ -19,8 +19,9 @@ pytestmark = pytest.mark.django_db
 
 
 @pytest.fixture(autouse=True)
-def fresh_gates():
-    """What one test reads must not be kept for the next."""
+def fresh_gates(monkeypatch):
+    """What one test reads must not be kept for the next; the jobs switch stands ON, as shipped (its own tests: apps/jobs/tests/test_nav.py)."""
+    monkeypatch.setattr(launch.Gates, "jobs", True)
     launch._kept.clear()
     yield
     launch._kept.clear()
@@ -43,13 +44,13 @@ def days(org, count, **fields):
 
 def test_an_empty_market_offers_a_visitor_only_pages_that_have_something(client):
     top, bar = menus(client)
-    assert top == ["For nonprofits", "For businesses", "Log in"]
+    assert top == ["Jobs", "For nonprofits", "For businesses", "Log in"]
     assert bar == [
         "Home",
         "For nonprofits",
         "For businesses",
         "Log in",
-    ]  # the audience pages fill the bar
+    ]  # the audience pages fill the bar; Jobs is header only
 
 
 def test_explore_and_calendar_appear_once_a_market_has_five_upcoming_days(client, org):
