@@ -1,7 +1,7 @@
 {
-  "_status": "DRAFT: founder to confirm",
-  "_about": "R1a (apps/pages/elsewhere.py, docs/RESEARCH.md 6.9): the volunteering platforms the page /other-opportunities/ names, with one line of our own words each and a link to the platform's own page. Nothing is copied but the name and the link. Each link was opened on 2026-11-10 and answered 200. SWITCH, OFF: `enabled` stays false until Omer Hanegbi or Omri Siri answer legal item 60 (naming and linking third-party platforms); while it is false the platform list is not shown, and with `enabled` false here and in data/national-days.json the page answers 404 and is in no menu and no sitemap. `text` keeps one entry per live language; the page falls back to English for a language without one, and a test fails when a live language has none. A build session edits this file in a pull request: no admin screen, no staff entry.",
-  "enabled": false,
+  "_status": "ON: founder decision of 2026-11-14 (docs/PLAN.md item 60); counsel's written answer to follow",
+  "_about": "R1a (apps/pages/elsewhere.py, docs/RESEARCH.md 6.9): the volunteering platforms the page /other-opportunities/ names, with one line of our own words each and a link to the platform's own page. Nothing is copied but the name and the link. Each link was opened on 2026-11-10 and answered 200. SWITCH, ON since 2026-11-14 by the founder's decision (legal item 60, docs/PLAN.md); counsel's written answer on naming and linking third-party platforms is still to follow; while it is false the platform list is not shown, and with `enabled` false here and in data/national-days.json the page answers 404 and is in no menu and no sitemap. `text` keeps one entry per live language; the page falls back to English for a language without one, and a test fails when a live language has none. A build session edits this file in a pull request: no admin screen, no staff entry.",
+  "enabled": true,
   "legal_item": 60,
   "markets": {
     "US": [

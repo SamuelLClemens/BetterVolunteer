@@ -1,4 +1,4 @@
-"""Other opportunities (R1a): both data files are valid, the two switches ship OFF and hide the page (404, no sitemap entry, no link), and with a switch on each market sees only its own platforms and national days, expired days drop out and every link opens the source's own page in a new tab."""
+"""Other opportunities (R1a): both data files are valid, the two switches ship ON by the owner's decision of 2026-11-14 and hide the page when both are off (404, no sitemap entry, no link), and with a switch on each market sees only its own platforms and national days, expired days drop out and every link opens the source's own page in a new tab."""
 
 import json
 from datetime import date
@@ -22,10 +22,10 @@ def switch(monkeypatch, links=None, days=None):
         monkeypatch.setattr(elsewhere, "_days", lambda: kept_days)
 
 
-def test_both_switches_ship_off_and_name_their_legal_item():
-    assert elsewhere._links()["enabled"] is False and elsewhere._links()["legal_item"] == 60
-    assert elsewhere._days()["enabled"] is False and elsewhere._days()["legal_item"] == 59
-    assert not elsewhere.is_open()
+def test_both_switches_ship_on_by_the_owners_decision_and_name_their_legal_item():
+    assert elsewhere._links()["enabled"] is True and elsewhere._links()["legal_item"] == 60
+    assert elsewhere._days()["enabled"] is True and elsewhere._days()["legal_item"] == 59
+    assert elsewhere.is_open()
 
 
 def test_every_entry_has_a_date_link_expiry_market_and_a_line_in_each_live_language():
@@ -55,7 +55,8 @@ def test_every_platform_has_a_name_link_and_a_line_in_each_live_language():
 
 
 @pytest.mark.django_db
-def test_the_page_is_hidden_while_both_switches_are_off(client):
+def test_the_page_is_hidden_while_both_switches_are_off(client, monkeypatch):
+    switch(monkeypatch, links=False, days=False)
     assert client.get("/en/other-opportunities/").status_code == 404
     assert "/other-opportunities/" not in client.get("/sitemap.xml").content.decode()
     for url in ("/en/", "/en/opportunities/"):
@@ -112,6 +113,7 @@ def test_a_day_leaves_the_list_after_its_expiry(monkeypatch):
 
 
 def test_a_switch_that_is_off_returns_nothing(monkeypatch):
+    switch(monkeypatch, links=False, days=False)
     assert elsewhere.platforms("US", "en") == [] and elsewhere.coming_up("US", "en", TODAY) == []
 
 
