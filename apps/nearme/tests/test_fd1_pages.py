@@ -183,10 +183,9 @@ def test_israel_uses_kilometres_hebrew_cities_and_a_friday_saturday_weekend(clie
     assert titles(get(client, "IL", dow="weekend")) == ["Tel Aviv kitchen"]
     hebrew = get(client, "IL", near="חיפה", within="10")
     assert titles(hebrew) == ["חיפה"] and "km" in hebrew.context["page"].cards[0].away
-    assert titles(get(client, "IL", near="Tel Aviv", within="10")) == [
-        "Tel Aviv kitchen",
-        "Tel Aviv Sunday",
-    ]
+    # one pin, so the order is by date, and `at` puts Friday after Sunday when the test runs on a weekend
+    nearby = sorted(titles(get(client, "IL", near="Tel Aviv", within="10")))
+    assert nearby == ["Tel Aviv Sunday", "Tel Aviv kitchen"]
     with translation.override("he"):
         assert get(client, "IL").status_code == 200
 
