@@ -1,7 +1,7 @@
 {
-  "_status": "DRAFT: counsel and founder to confirm (legal items 45, 47 to 49, 61 to 66 in docs/PLAN.md)",
+  "_status": "ON since 2026-11-14 by the founder's decision (items 45 to 50); counsel's written answers to follow (legal items 45, 47 to 49, 61 to 66 in docs/PLAN.md)",
   "_about": "Days listed from an organisation's own calendar address (slice R1b, apps/external). enabled is the switch: false hides everything (dashboard form, Calendar and Explore layer, the refresh command does nothing). nps_enabled is the separate switch for the National Park Service events feed (US, public data, apps/external/nps.py): false means no request is made and nothing from it is listed. The limits protect the site and the organisation's server; every number is a draft.",
-  "enabled": false,
+  "enabled": true,
   "nps_enabled": true,
   "max_bytes": 1000000,
   "timeout_seconds": 10,
