@@ -3,6 +3,7 @@
 {% load i18n static %}
 {% block title %}{% translate "I cannot come" %} · {{ block.super }}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'volunteers/volunteers.css' %}">{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
 {% block main_class %}auth{% endblock %}
 {% block content %}
 {% if state == "ask" %}

@@ -6,6 +6,7 @@ from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils.http import urlencode
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_http_methods, require_safe
@@ -91,8 +92,6 @@ def _message_url(user):
     handle = Profile.objects.filter(user=user).values_list("handle", flat=True).first()
     if not messaging.enabled() or not handle:
         return ""
-    from django.urls import reverse  # noqa: PLC0415
-
     return reverse("messaging:compose", kwargs={"handle": handle})
 
 
