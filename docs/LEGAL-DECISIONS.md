@@ -232,23 +232,23 @@ Items 66 to 128 are copied word for word from the "Legal review" sections of `do
 
 ### Item 80: Employment-listing liability (J1, `apps/jobs`, switch `enabled` in `data/jobs.json`, OFF)
 - Question: nonprofits post paid openings that we display; applications go to the nonprofit's own page or contact and we store no applicant data. (a) Does listing third parties' paid openings make Better Volunteer responsible for their content or for hiring outcomes in the United States (for example under the Communications Decency Act section 230) and in Israel? Yes or no. (b) Is the line on every list and opening page ("Better Volunteer does not check openings or employers and is not part of any hiring. Never pay to apply.") enough, or is a clause in the terms also needed? Yes or no.
-- Live today: `data/jobs.json` `enabled` is false (off).
+- Live today: `data/jobs.json` `enabled` is true (on since J2, 2026-11-14, on the owner's decision; no written confirmation is filed yet).
 
 ### Item 81: Discrimination wording (J1)
 - Question: the posting form tells the nonprofit to describe the role, not the person, and not to state a preference based on age, sex, religion, nationality, disability or family status; members can report "Unfair or discriminatory wording" and staff hide an opening. (a) Is that wording enough in the United States (federal and state fair-employment rules) and in Israel (equal-opportunity-in-employment law)? Yes or no. (b) Must we screen openings before they appear, rather than hide after a report? Yes or no.
-- Live today: `data/jobs.json` `enabled` is false (off).
+- Live today: `data/jobs.json` `enabled` is true (on since J2, 2026-11-14, on the owner's decision; no written confirmation is filed yet).
 
 ### Item 82: Who may post (J1)
 - Question: any approved nonprofit's owner, admin or coordinator may post, and approval is the platform's existing review. (a) Is that enough to list openings, or do paid openings need a stronger check of the nonprofit (for example a matched register entry)? Yes or no. (b) Do we need a rule that an opening must be a real, paid role and not a volunteer or unpaid-internship disguise (wage laws)? Yes or no.
-- Live today: `data/jobs.json` `enabled` is false (off).
+- Live today: `data/jobs.json` `enabled` is true (on since J2, 2026-11-14, on the owner's decision; no written confirmation is filed yet).
 
 ### Item 83: Pay and information shown (J1)
 - Question: an opening has no salary field; the nonprofit may write pay in the free text. (a) Some US states and Israel require pay information in listings: must we add a pay field or a statement? Yes or no. (b) Which states or rules apply to a listing we host but do not publish for the employer?
-- Live today: `data/jobs.json` `enabled` is false (off).
+- Live today: `data/jobs.json` `enabled` is true (on since J2, 2026-11-14, on the owner's decision; no written confirmation is filed yet).
 
 ### Item 84: Reports, hiding and retention (J1)
 - Question: a report keeps the reporter, the reason and the date (in "Download my data"); hiding is by staff in the admin with no notice to the nonprofit yet; an expired or closed opening stays in the database. (a) How long may reports and closed openings be kept? (b) Must the nonprofit be told that its opening was hidden, and given a way to answer? Yes or no.
-- Live today: `data/jobs.json` `enabled` is false (off).
+- Live today: `data/jobs.json` `enabled` is true (on since J2, 2026-11-14, on the owner's decision; no written confirmation is filed yet).
 
 ## Group 12. The master plan (items 85 to 94)
 

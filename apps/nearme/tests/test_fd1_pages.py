@@ -120,6 +120,7 @@ def test_the_nonprofits_and_perks_tabs_follow_the_filters_and_the_market(
 
 
 def test_jobs_appears_as_a_tab_only_while_its_switch_is_on(client, two_countries, monkeypatch):
+    monkeypatch.setattr(jobs_config, "enabled", lambda: False)
     assert "jobs" not in {key for key, *_ in get(client).context["tab_links"]}
     monkeypatch.setattr(jobs_config, "enabled", lambda: True)
     tabs = {key: url for key, _label, url, _cur in get(client, cause="food").context["tab_links"]}

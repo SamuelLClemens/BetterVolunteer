@@ -52,6 +52,7 @@ def shell(request):
         [
             {"label": item.label, "url": url, "url_name": item.url_name}
             for item, url in existing(ACCOUNT_MENU)
+            if not item.gate or getattr(gates, item.gate)
         ]
         if getattr(request, "user", None) is not None and request.user.is_authenticated
         else []

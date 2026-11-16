@@ -9,6 +9,7 @@ from django.conf import settings
 
 from apps.events import services as events
 from apps.external import services as external
+from apps.jobs import config as jobs_config
 from apps.rewards import pledges
 
 from . import data, markets
@@ -122,6 +123,11 @@ class Gates:
     def money(self):
         """Donate for visitors: money donations work."""
         return numbers().money_donations_open
+
+    @property
+    def jobs(self):
+        """Jobs: the switch of job openings (data/jobs.json) is on, so no menu item leads to a 404. It reads no count."""
+        return jobs_config.enabled()
 
 
 def gates_for(request):
