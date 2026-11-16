@@ -10,8 +10,8 @@
   <p class="lead">{% blocktranslate trimmed with floor=insight.floor %}Counts of members near you who follow your causes or hold the skills your roles need. A count appears only from {{ floor }} people, and no names are shown.{% endblocktranslate %}</p>
 </section>
 {% if insight.metro %}
-<p class="team-area">{% blocktranslate trimmed with name=insight.metro.name %}Area: {{ name }}{% endblocktranslate %}</p>
 <section class="section">
+  <p class="team-area">{% blocktranslate trimmed with name=insight.metro.name %}Area: {{ name }}{% endblocktranslate %}</p>
   <div class="team-cards">
     <article class="team-card">
       <h2>{% translate "Members who follow one of your causes" %}</h2>
