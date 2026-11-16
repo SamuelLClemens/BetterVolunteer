@@ -1,6 +1,6 @@
 # Switches: built, on, and held
 
-Status on 2026-11-16. The owner decided the switches on 2026-11-14. Pull requests 150, 151, 152 and 153 are merged; pull request 153 (background checks and the nonprofit contact and banner) was merged on 2026-11-16 as merge commit 03ef06b. No live page shows the switches of pull request 153 yet. The owner decides every switch. A build session changes a switch only on the owner's instruction.
+Status on 2026-11-16. The owner decided the switches on 2026-11-14. Pull requests 150 to 156 are merged. Pull request 153 (background checks and the nonprofit contact and banner) merged on 2026-11-16 as merge commit 03ef06b; pull request 154 (the record of the switches) as b31c80c; pull request 155 (MS1 messaging safety, no switch) as 60d4fb2; and pull request 156 (NP2 part 2, with its three new switches OFF) as ec27c32. No live page shows the switches of pull request 153 yet. The owner decides every switch. A build session changes a switch only on the owner's instruction.
 
 ## How to switch an item on
 
@@ -15,7 +15,7 @@ Status on 2026-11-16. The owner decided the switches on 2026-11-14. Pull request
 | Visit counter | `data/analytics.json` `enabled` | 43 | On. The processor question is open. |
 | Saved searches and digest | `data/find.json` `saved.enabled` | 116 | On. |
 | Nearby search | `data/nearme.json` `enabled` | none | On. Uses a typed place only, never a browser position. |
-| Messages | `data/messaging.json` `enabled` | none | On. The safety queue (MS1) is in progress in another session, not merged. |
+| Messages | `data/messaging.json` `enabled` | none | On. The safety queue (MS1) is merged in pull request 155 and adds no switch. |
 | National Park Service events feed | `data/external_feeds.json` `nps_enabled` | none | On. Its terms and attribution are not yet checked. |
 | Other opportunities: platform links | `data/external-links.json` `enabled` | 60 | On, merged in pull request 151. |
 | Other opportunities: national days | `data/national-days.json` `enabled` | 59 | On, merged in pull request 151. |
@@ -39,15 +39,14 @@ Status on 2026-11-16. The owner decided the switches on 2026-11-14. Pull request
 | About and Contact | `data/about.json` `about.enabled` and `contact.enabled` | 42 | The owner's content is missing: a mission, a named person and an address. |
 | Hours report | `BV_HOURS_REPORT` (environment) | 13 | The owner has not chosen. |
 | Nonprofit sign-up before volunteers | `NONPROFIT_OPEN` (repository variable) | 55 | The legal pack must clear first. |
-| Sign-up for everyone | `BV_INVITE_ONLY=0` (environment) | none | Invitation-only stays on until the messaging-safety slice (MS1) merges. MS1 is in progress in another session, not merged. |
+| Sign-up for everyone | `BV_INVITE_ONLY=0` (environment) | none | Invitation-only stays on. MS1 is merged in pull request 155; the owner has not decided to open sign-up. |
 | Widget, badge and share links (NP2 part 2) | `data/volunteers.json` `embed_enabled` | 135 | OFF. Lets other sites frame the nonprofit's card and badge, and shows its team the codes and share links. |
 | Demand insight (NP2 part 2) | `data/volunteers.json` `demand_enabled` | 136 | OFF. Counts of members near a nonprofit; no count under 10 people (DRAFT floor `demand_min_people`). |
 | Structured data for paid job openings (NP2 part 2) | `data/jobs.json` `structured_data` | 137 | OFF. Publishes a live opening as schema.org JobPosting data. Volunteer days carry Event data instead, with no switch. |
 
 ## Not built yet
 
-- NP2 part 2 is built and OFF. Not built yet: generated share images (share cards are links and a card preview; an image needs a dependency the lock file does not have).
-- MS1 (in progress in another session, branch `feat/ms1-safety`): messaging safety, required before invitations widen.
+- NP2 part 2 is merged in pull request 156 with its switches OFF. Not built yet: generated share images (share cards are links and a card preview; an image needs a dependency the lock file does not have).
 - ME1, GM1, GM2, SO1, SO2, SO3, BZ1, BZ2, BZ3, NP3, TR2, TR3 and PS1, in the order of `docs/MASTER-PLAN.md` section 14.
 - CS3b: `BV_COUNTRY=US` on the United States deploy, after the Israeli data move.
 
@@ -59,16 +58,21 @@ Verified on 2026-11-16:
 - The checks on the head passed before the merge: `guards` and `image`. On the merge commit, `image` passed at 20:39 UTC and `guards` at 20:44 UTC.
 - Smoke tests before the deploy of `03ef06b`: 8 of 8 on https://bettervolunteer.org, and 9 of 9 on https://il.bettervolunteer.org with `--country IL`.
 - The deploy of `03ef06b` completed with success for the United States and Israel at 20:48:01 UTC. Smoke tests after that deploy: 8 of 8 on https://bettervolunteer.org, and 9 of 9 on https://il.bettervolunteer.org with `--country IL`.
+- Pull request 154 merged as `b31c80c`. Its `guards` and `image` passed on the head `75447c3`. Its deploy completed with success, and the smoke tests after it passed at about 21:16 UTC: 8 of 8 on https://bettervolunteer.org, and 9 of 9 on https://il.bettervolunteer.org with `--country IL`.
+- Pull request 155 (MS1) merged as `60d4fb2` at 21:12:55 UTC. Its `guards` and `image` passed on the head `75e060d`. Its added lines name no switch, and no switch file changed. It adds migration `0004_ms1_safety`.
+- Pull request 156 (NP2 part 2) merged as `ec27c32` at 21:15:32 UTC. Its `image` check passed on the head `e901c00`, and its `guards` check was pending when read. Its three new switches are OFF: `embed_enabled` and `demand_enabled` in `data/volunteers.json`, and `structured_data` in `data/jobs.json`.
 
 Not verified yet:
 
 - No live page shows either switch of pull request 153. The opportunities page reads "No volunteer days are open yet", and the public nonprofit list links to no claimed page.
 - Calendar feeds have not been tried against a real calendar host. The private notes need a nonprofit team sign-in.
-- MS1 (`feat/ms1-safety`) and NP2 part 2 (`feat/np2-part2`) are in progress in other sessions and are not merged. The MS1 branch sits at `1dafdbd`, so it must merge `main` first.
+- The deploys for `60d4fb2` (pull request 155) and `ec27c32` (pull request 156) were not listed at 21:16 UTC, and the guards run for `ec27c32` was still running. Their smoke tests have not run. The `guards` check of pull request 156 was pending when read, so its result on main is not yet recorded.
 
 Open decisions for the owner, with the recommended option for each:
 
 - Counsel's written answers on items 105, 106 and 66. Both switches are on, and no written answer is on file. Recommended: request them now.
-- The next slice after MS1 and NP2 part 2. Recommended: the first unbuilt slice in `docs/MASTER-PLAN.md` section 14 that needs no legal answer.
+- The next slice after pull requests 155 and 156. Recommended: the first unbuilt slice in `docs/MASTER-PLAN.md` section 14 that needs no legal answer.
 - The held switches in the tables above. Recommended: keep each one held until its prerequisite is met.
 - The Israeli data move in `docs/OPS.md` (Country split). Recommended: run it before CS3b sets `BV_COUNTRY=US`, and announce nothing for Israel until item 44 is answered.
+- The merge rule in the build prompt of `docs/HANDOFF.md`, which says "merge only as the owner instructs". The owner's recorded Phase 0 rule allows a session to merge once `guards` and `image` are green and no gated part is switched on. Recommended: restore the recorded rule, or confirm the stricter one.
+- The host for the calendar feed test. Recommended: a public calendar, unless the owner names a nonprofit calendar.
