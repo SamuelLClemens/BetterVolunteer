@@ -55,10 +55,10 @@ Verified on 2026-11-16:
 - Pull request 153 merged as merge commit `03ef06b`. Its head, `c3d9648`, is an ancestor of `origin/main`, and its branch holds no later commits.
 - The checks on the head passed before the merge: `guards` and `image`. On the merge commit, `image` passed at 20:39 UTC and `guards` at 20:44 UTC.
 - Smoke tests before the deploy of `03ef06b`: 8 of 8 on https://bettervolunteer.org, and 9 of 9 on https://il.bettervolunteer.org with `--country IL`.
+- The deploy of `03ef06b` completed with success for the United States and Israel at 20:48:01 UTC. Smoke tests after that deploy: 8 of 8 on https://bettervolunteer.org, and 9 of 9 on https://il.bettervolunteer.org with `--country IL`.
 
 Not verified yet:
 
-- The deploy of `03ef06b` was in progress at 20:46 UTC. The smoke tests after that deploy have not run.
 - No live page shows either switch of pull request 153. The opportunities page reads "No volunteer days are open yet", and the public nonprofit list links to no claimed page.
 - Calendar feeds have not been tried against a real calendar host. The private notes need a nonprofit team sign-in.
 - MS1 (`feat/ms1-safety`) and NP2 part 2 (`feat/np2-part2`) are in progress in other sessions and are not merged. The MS1 branch sits at `1dafdbd`, so it must merge `main` first.
