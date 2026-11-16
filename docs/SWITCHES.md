@@ -74,5 +74,5 @@ Open decisions for the owner, with the recommended option for each:
 - The next slice after pull requests 155 and 156. Recommended: the first unbuilt slice in `docs/MASTER-PLAN.md` section 14 that needs no legal answer.
 - The held switches in the tables above. Recommended: keep each one held until its prerequisite is met.
 - The Israeli data move in `docs/OPS.md` (Country split). Recommended: run it before CS3b sets `BV_COUNTRY=US`, and announce nothing for Israel until item 44 is answered.
-- The merge rule in the build prompt of `docs/HANDOFF.md`, which says "merge only as the owner instructs". The owner's recorded Phase 0 rule allows a session to merge once `guards` and `image` are green and no gated part is switched on. Recommended: restore the recorded rule, or confirm the stricter one.
+- Decided on 2026-11-16: the build prompt in `docs/HANDOFF.md` again refers to the merge rule in Build track, the owner's recorded Phase 0 rule. It allows a session to merge once `guards` and `image` are green on its head and no gated part is switched on.
 - The host for the calendar feed test. Recommended: a public calendar, unless the owner names a nonprofit calendar.
