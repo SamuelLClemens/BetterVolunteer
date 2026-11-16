@@ -15,6 +15,7 @@ SOURCE = Path(__file__).resolve().parent.parent.parent / "data" / "jobs.json"
 @dataclass(frozen=True)
 class Settings:
     enabled: bool = False
+    structured_data: bool = False
     max_active_per_org: int = 10
     default_days: int = 60
     max_days: int = 180
@@ -33,6 +34,7 @@ def settings():
         data = json.loads(SOURCE.read_text(encoding="utf-8"))
         return Settings(
             enabled=bool(data["enabled"]),
+            structured_data=bool(data.get("structured_data", False)),
             max_active_per_org=max(1, min(int(data["max_active_per_org"]), 100)),
             default_days=max(1, int(data["default_days"])),
             max_days=max(1, min(int(data["max_days"]), 366)),

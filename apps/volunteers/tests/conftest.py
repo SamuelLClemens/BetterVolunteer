@@ -18,6 +18,7 @@ from apps.events.tests.conftest import (  # noqa: F401  (fixtures shared with th
     org,
     other_org,
     owner,
+    pending_org,
     rival,
     second_volunteer,
     staff_user,

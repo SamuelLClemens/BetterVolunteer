@@ -11,12 +11,13 @@ from django.views.decorators.cache import patch_cache_control
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from apps.core import markets
+from apps.events.schema import as_script
 from apps.nearme import places
 from apps.orgs import services as org_services
 from apps.orgs.access import manage as team_only
 from apps.orgs.services import RuleError
 
-from . import config, search, services
+from . import config, schema, search, services
 from .forms import FilterForm, JobForm, ReportForm
 from .models import JobOpening
 
@@ -87,7 +88,19 @@ def detail(request, pk):
     live = job.is_live and job.org.is_approved
     if not live and role is None:
         raise Http404
-    return render(request, "jobs/detail.html", {"job": job, "live": live, "role": role})
+    posting = None
+    if live and config.settings().structured_data:
+        org_url = request.build_absolute_uri(job.org.get_absolute_url())
+        posting = schema.job_posting(
+            job, request.build_absolute_uri(job.get_absolute_url()), org_url
+        )
+    context = {
+        "job": job,
+        "live": live,
+        "role": role,
+        "posting": as_script(posting) if posting else None,
+    }
+    return render(request, "jobs/detail.html", context)
 
 
 @require_http_methods(["GET", "POST"])

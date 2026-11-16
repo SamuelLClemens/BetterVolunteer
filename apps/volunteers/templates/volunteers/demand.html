@@ -1,0 +1,33 @@
+{# Demand insight: how many members near the nonprofit follow its causes or hold the skills its roles need; counts only, from the floor, private to the team. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "People near you" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'volunteers/team.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-nonprofits" aria-labelledby="page-title">
+  <p class="eyebrow">{{ org.name }}</p>
+  <h1 id="page-title">{% translate "People near you" %}</h1>
+  <p class="lead">{% blocktranslate trimmed with floor=insight.floor %}Counts of members near you who follow your causes or hold the skills your roles need. A count appears only from {{ floor }} people, and no names are shown.{% endblocktranslate %}</p>
+</section>
+{% if insight.metro %}
+<section class="section">
+  <p class="team-area">{% blocktranslate trimmed with name=insight.metro.name %}Area: {{ name }}{% endblocktranslate %}</p>
+  <div class="team-cards">
+    <article class="team-card">
+      <h2>{% translate "Members who follow one of your causes" %}</h2>
+      {% if not insight.causes %}<p><a href="{% url 'nearme:causes' org.slug %}">{% translate "Choose your causes" %}</a></p>
+      {% elif insight.followers is None %}<p>{% translate "Too few to show yet." %}</p>
+      {% else %}<p class="team-figure">{{ insight.followers }}</p>{% endif %}
+    </article>
+    <article class="team-card">
+      <h2>{% translate "Members who hold a skill your roles need" %}</h2>
+      {% if not insight.skills %}<p>{% translate "Your upcoming days ask for no skills yet." %}</p>
+      {% elif insight.skilled is None %}<p>{% translate "Too few to show yet." %}</p>
+      {% else %}<p class="team-figure">{{ insight.skilled }}</p>{% endif %}
+    </article>
+  </div>
+</section>
+{% else %}
+<p class="lead">{% translate "Your city is not in a launch area yet, so no count is made." %}</p>
+{% endif %}
+{% endblock %}

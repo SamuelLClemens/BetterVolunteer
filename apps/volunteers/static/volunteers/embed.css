@@ -1,0 +1,11 @@
+/* The widget and the badge a nonprofit shows on its own site: tokens and logical properties only, no script; a framed page has no header or footer. */
+html, body { margin: 0; }
+body { background: var(--surface); color: var(--text); font-family: var(--font-sans); font-size: var(--fs-1); line-height: var(--lh); }
+.embed { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s-2); min-block-size: 100vh; padding: var(--s-4); }
+.embed-kicker, .embed-city, .embed-label, .embed-foot { margin: 0; color: var(--text-muted); font-size: var(--fs-0); }
+.embed-name { margin: 0; font-size: var(--fs-3); line-height: 1.2; overflow-wrap: anywhere; }
+.embed-causes { margin: 0; padding-inline-start: var(--s-4); }
+.embed-action { align-self: flex-start; margin-block-start: auto; padding: var(--s-2) var(--s-3); border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font-weight: var(--fw-strong); text-decoration: none; }
+.embed-badge { box-sizing: border-box; display: flex; align-items: center; gap: var(--s-2); min-block-size: 100vh; padding: var(--s-2) var(--s-3); background: var(--accent); color: var(--on-accent); font-weight: var(--fw-strong); text-decoration: none; }
+.embed-action:focus-visible, .embed-badge:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.embed-logo { flex: none; inline-size: 36px; block-size: 36px; }

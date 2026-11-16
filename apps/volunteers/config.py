@@ -1,4 +1,4 @@
-"""The numbers and the switch of the volunteer lists, read from data/volunteers.json (DRAFT); a file that cannot be read gives the safe defaults (private notes off)."""
+"""The numbers and the switches of the volunteer lists, the widget and the demand insight, read from data/volunteers.json (DRAFT); a file that cannot be read gives the safe defaults (every switch off)."""
 
 import json
 import logging
@@ -20,6 +20,9 @@ class Settings:
     confirm_days_ahead: int = 2
     tags_max: int = 5
     tag_length: int = 20
+    embed_enabled: bool = False
+    demand_enabled: bool = False
+    demand_min_people: int = MIN_PEOPLE
 
 
 @cache
@@ -34,6 +37,9 @@ def settings():
             confirm_days_ahead=max(2, int(data["confirm_days_ahead"])),
             tags_max=max(1, int(data["tags_max"])),
             tag_length=max(3, min(int(data["tag_length"]), 30)),
+            embed_enabled=bool(data.get("embed_enabled", False)),
+            demand_enabled=bool(data.get("demand_enabled", False)),
+            demand_min_people=max(MIN_PEOPLE, int(data.get("demand_min_people", MIN_PEOPLE))),
         )
     except (OSError, ValueError, TypeError, KeyError):
         logger.warning("data/volunteers.json cannot be read: defaults, notes off", exc_info=True)

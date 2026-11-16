@@ -2,13 +2,14 @@
 {% extends "core/base.html" %}
 {% load i18n static %}
 {% block title %}{% translate "Volunteer list" %} · {{ org.name }} · {{ block.super }}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'ratings/ratings.css' %}"><link rel="stylesheet" href="{% static 'volunteers/volunteers.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'ratings/ratings.css' %}"><link rel="stylesheet" href="{% static 'volunteers/volunteers.css' %}"><link rel="stylesheet" href="{% static 'volunteers/team.css' %}">{% endblock %}
 {% block content %}
 <section class="page-head for-nonprofits" aria-labelledby="page-title">
   <p class="eyebrow">{{ org.name }}</p>
   <h1 id="page-title">{% translate "Volunteer list" %}</h1>
   <p class="lead">{% translate "Everyone who signed up for your days or has verified hours with you. Only your team can see this page; volunteers never see these numbers." %}</p>
 </section>
+{% if demand_on or widget_on %}<section class="section"><p class="team-links">{% if demand_on %}<a href="{% url 'volunteers:demand' org.slug %}">{% translate "People near you" %}</a>{% endif %}{% if widget_on %}<a href="{% url 'volunteers:snippet' org.slug %}">{% translate "Widget and badge" %}</a>{% endif %}</p></section>{% endif %}
 {% include "ratings/_tabs.html" %}
 <section class="section" aria-labelledby="filter-title">
   <h2 id="filter-title" class="visually-hidden">{% translate "Filter the list" %}</h2>

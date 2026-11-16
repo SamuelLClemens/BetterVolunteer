@@ -1,11 +1,14 @@
 {
   "_status": "ON since 2026-11-14 by the founder's decision (item 129); counsel's written answer to follow",
-  "_about": "Volunteer lists, the waiting list of a full day and the numbers shown to a nonprofit (slice NP2, apps/volunteers). notes_enabled is the switch for the private note a team keeps about a volunteer: false hides the note box, drops a note that is sent and shows none (legal item 129); tags need no switch. reliability_min_days: a share of days came is shown only once a volunteer has this many past days with the nonprofit (legal item 130). page_size: people on one page of the list. waiting_max: the most people on one day's waiting list. confirm_days_ahead: the confirmation goes to the people signed up for a day that starts this many days ahead on the venue's own clock (at least 2). tags_max and tag_length limit the tags kept for one person.",
+  "_about": "Volunteer lists, the waiting list of a full day and the numbers shown to a nonprofit (slice NP2, apps/volunteers). notes_enabled is the switch for the private note a team keeps about a volunteer: false hides the note box, drops a note that is sent and shows none (legal item 129); tags need no switch. reliability_min_days: a share of days came is shown only once a volunteer has this many past days with the nonprofit (legal item 130). page_size: people on one page of the list. waiting_max: the most people on one day's waiting list. confirm_days_ahead: the confirmation goes to the people signed up for a day that starts this many days ahead on the venue's own clock (at least 2). tags_max and tag_length limit the tags kept for one person. embed_enabled: the widget and the badge of an approved nonprofit may be framed by other sites, and its team sees their codes (OFF, legal item 135). demand_enabled: the team sees the demand insight, counts of members near it who follow its causes or hold the skills its roles need (OFF, legal item 136). demand_min_people: a count is shown only from this many people (DRAFT; never below 10).",
   "notes_enabled": true,
   "reliability_min_days": 3,
   "page_size": 50,
   "waiting_max": 50,
   "confirm_days_ahead": 2,
   "tags_max": 5,
-  "tag_length": 20
+  "tag_length": 20,
+  "embed_enabled": false,
+  "demand_enabled": false,
+  "demand_min_people": 10
 }

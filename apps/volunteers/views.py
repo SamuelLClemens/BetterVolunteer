@@ -20,7 +20,7 @@ from apps.orgs.services import RuleError
 from apps.profiles.models import Profile
 from apps.ratings import endorse
 
-from . import config, csvfile, services, stats
+from . import config, csvfile, embed, services, stats
 from .forms import VolunteerForm
 from .models import VolunteerNote
 
@@ -68,6 +68,8 @@ def listing(request, org, mine):
         **chosen,
         "can_write": services.may_write(mine.role),
         "hours_report": hours_report.is_open() and hours_rules.may_decide(mine.role),
+        "demand_on": config.settings().demand_enabled and org.kind == "nonprofit",
+        "widget_on": embed.embeddable(org),
         "query_string": urlencode({k: v for k, v in kept.items() if v}),
     }
     return render(request, "volunteers/list.html", context)

@@ -1,0 +1,12 @@
+/* The team's widget and demand pages: previews and code wrap at 375 px; cards from tokens, logical properties only. */
+.team-area { color: var(--text-muted); }
+.team-links { display: flex; flex-wrap: wrap; gap: var(--s-3); margin: 0; }
+.team-share { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.team-share a { display: inline-block; padding: var(--s-2) var(--s-3); border-radius: var(--radius); background: var(--surface-2); color: var(--link); }
+.team-preview { display: block; inline-size: 100%; max-inline-size: 320px; block-size: 300px; border: 1px solid var(--border); border-radius: var(--radius); }
+.team-preview-badge { block-size: 64px; max-inline-size: 240px; }
+.team-code { margin: var(--s-2) 0 0; padding: var(--s-3); overflow-x: auto; overflow-wrap: anywhere; white-space: pre-wrap; background: var(--surface-2); border-radius: var(--radius-sm); font-size: var(--fs-0); }
+.team-cards { display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.team-card { padding: var(--s-4); background: var(--surface-2); border-radius: var(--radius); }
+.team-card h2 { margin: 0 0 var(--s-2); font-size: var(--fs-1); }
+.team-figure { margin: 0; font-size: var(--fs-figure); font-weight: var(--fw-strong); line-height: 1; color: var(--text); }

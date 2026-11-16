@@ -1,0 +1,17 @@
+{# The widget a nonprofit shows on its own site: its name, city, the causes its team chose and a link to its volunteer days. Framed, so no script and no inline style. #}
+{% extends "volunteers/embed/_frame.html" %}
+{% load i18n %}
+{% block title %}{% translate "Volunteer with us on Better Volunteer" %}{% endblock %}
+{% block content %}
+<article class="embed embed-widget">
+  <p class="embed-kicker">{% translate "Volunteer with us on Better Volunteer" %}</p>
+  <h1 class="embed-name">{{ card.name }}</h1>
+  {% if card.city %}<p class="embed-city">{{ card.city }}</p>{% endif %}
+  {% if card.causes %}
+  <h2 class="embed-label">{% translate "Causes" %}</h2>
+  <ul class="embed-causes">{% for cause in card.causes %}<li>{{ cause }}</li>{% endfor %}</ul>
+  {% endif %}
+  <a class="embed-action" href="{{ link }}" target="_blank" rel="noopener">{% translate "See volunteer days" %}</a>
+  <p class="embed-foot">{% translate "Better Volunteer" %}</p>
+</article>
+{% endblock %}

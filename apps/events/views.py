@@ -60,7 +60,7 @@ def detail(request, pk):
     url = request.build_absolute_uri(event.get_absolute_url())
     org_url = request.build_absolute_uri(event.org.get_absolute_url())
     site = roles.site_visible(request.user, event)
-    posting = schema.job_posting(event, url, org_url, site) if event.org.is_approved else None
+    posting = schema.event_data(event, url, org_url, site) if event.org.is_approved else None
     here = event.get_absolute_url()
     context = {
         "event": event,

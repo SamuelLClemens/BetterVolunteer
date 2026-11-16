@@ -1,0 +1,17 @@
+{# The page every framed widget and badge shares: the site's strict policy, no script and no inline style, and the nonprofit track colours from the tokens. #}
+{% load i18n static %}{% get_current_language as LANG %}{% get_current_language_bidi as RTL %}
+<!doctype html>
+<html lang="{{ LANG }}" dir="{% if RTL %}rtl{% else %}ltr{% endif %}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{% block title %}{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+<link rel="stylesheet" href="{% static 'css/fonts.css' %}">
+<link rel="stylesheet" href="{% static 'volunteers/embed.css' %}">
+</head>
+<body data-track="nonprofit">
+{% block content %}{% endblock %}
+</body>
+</html>

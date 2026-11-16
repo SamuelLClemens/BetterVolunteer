@@ -83,7 +83,9 @@ def test_an_online_role_needs_no_address_and_has_no_pin(client, org, owner):
     assert client.post(manage_url("new", org), data).status_code == 302
     day = Event.objects.get()
     assert day.remote and day.venue_name == "Online" and not day.pinnable
-    assert "TELECOMMUTE" in client.get(detail_url(day)).content.decode()
+    html = client.get(detail_url(day)).content.decode()
+    assert "OnlineEventAttendanceMode" in html and "VirtualLocation" in html
+    assert "JobPosting" not in html
 
 
 def test_a_place_still_needs_its_address(client, org, owner):

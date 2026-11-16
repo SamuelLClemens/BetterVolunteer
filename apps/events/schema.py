@@ -1,46 +1,42 @@
-"""JobPosting structured data (schema.org JSON-LD) for an open volunteer day, so search engines can list it."""
+"""Event structured data (schema.org JSON-LD) for a volunteer day, so search engines can list it. A day is never marked up as a job posting: a volunteer day is not a job."""
 
 import json
 
 from django.utils.safestring import mark_safe
 
 
-def job_posting(event, url, org_url, site=True):
-    """The markup as a dict, or None for a day that is cancelled or over (it must not be advertised)."""
+def event_data(event, url, org_url, site=True):
+    """The markup as a dict, or None for a day that is cancelled or over (it must not be advertised). A private site gives no street to anyone but its volunteers and team (OP1)."""
     if event.is_cancelled or event.has_ended:
         return None
-    address = {"@type": "PostalAddress", "addressCountry": event.country}
-    if (
-        site
-    ):  # a private site shows no street and no pin to anyone but its volunteers and team (OP1)
-        address["streetAddress"] = event.address
-    if event.city:
-        address["addressLocality"] = event.city
-    if event.country == "other":
-        del address["addressCountry"]
-    place = {"@type": "Place", "name": event.venue_name, "address": address}
-    if site and not event.remote:
-        place["geo"] = {
-            "@type": "GeoCoordinates",
-            "latitude": float(event.latitude),
-            "longitude": float(event.longitude),
-        }
-    posting = {
-        "@context": "https://schema.org",
-        "@type": "JobPosting",
-        "title": event.title,
-        "description": event.description or event.title,
-        "employmentType": "VOLUNTEER",
-        "datePosted": event.created_at.date().isoformat(),
-        "validThrough": event.local_end.isoformat(),
-        "url": url,
-        "hiringOrganization": {"@type": "Organization", "name": event.org.name, "sameAs": org_url},
-    }
     if event.remote:
-        posting["jobLocationType"] = "TELECOMMUTE"  # Google's way to say the work is done online
+        location = {"@type": "VirtualLocation", "url": url}
+        mode = "https://schema.org/OnlineEventAttendanceMode"
     else:
-        posting["jobLocation"] = place
-    return posting
+        address = {"@type": "PostalAddress"}
+        if site:
+            address["streetAddress"] = event.address
+        if event.city:
+            address["addressLocality"] = event.city
+        if event.country != "other":
+            address["addressCountry"] = event.country
+        location = {"@type": "Place", "name": event.venue_name, "address": address}
+        mode = "https://schema.org/OfflineEventAttendanceMode"
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": event.title,
+        "startDate": event.local_start.isoformat(),
+        "endDate": event.local_end.isoformat(),
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": mode,
+        "location": location,
+        "organizer": {"@type": "Organization", "name": event.org.name, "url": org_url},
+        "url": url,
+    }
+    if event.description:
+        data["description"] = event.description
+    return data
 
 
 def as_script(data):
