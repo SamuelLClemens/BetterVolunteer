@@ -23,7 +23,7 @@ from apps.orgs import supply
 from apps.orgs.models import Enrichment, Membership, Organization, RegistryClaim
 from apps.orgs.registry import listing
 
-from . import services
+from . import hiding, notices, services
 from .demand import line_for as demand_line
 from .models import Block, Message, NonprofitInvite, QueuedMessage
 
@@ -53,9 +53,10 @@ def release(org):
         ).select_related("user")
     ]
     rows = list(
-        QueuedMessage.objects.select_for_update().filter(
-            country=claim.country, identifier=claim.identifier, released_at__isnull=True
-        )
+        QueuedMessage.objects.select_for_update()
+        .filter(country=claim.country, identifier=claim.identifier, released_at__isnull=True)
+        # MS1: a hidden member's messages wait and reach no one
+        .exclude(sender_id__in=hiding.hidden_ids())
     )
     now = timezone.now()
     for row in rows:
@@ -74,6 +75,8 @@ def release(org):
                 org_name=org.name[:200],
                 delivered=not blocked,
             )
+            if not blocked:
+                notices.tell_new_message(user)  # MS1
         row.released_at = now
         row.save(update_fields=["released_at"])
     return len(rows)
@@ -165,9 +168,14 @@ def deliver(country, identifier, address, make_message, kind):
 
 def invite(country, identifier):
     """Email the public contact address of one unclaimed nonprofit that has messages waiting. Returns "sent", or why not: "nothing" (no waiting message), "claimed", "no_address", "already" (invited before), "address_used" (another entry already wrote to this address), "over_ceiling" (the day's email limit; a later run tries again) or "failed". Keyed on the register entry and on the address: a nonprofit is emailed once, however often this runs."""
-    waiting = QueuedMessage.objects.filter(
-        country=country, identifier=identifier, released_at__isnull=True
-    ).count()
+    waiting = (
+        QueuedMessage.objects.filter(
+            country=country, identifier=identifier, released_at__isnull=True
+        )
+        # MS1: a hidden member's messages are not counted
+        .exclude(sender_id__in=hiding.hidden_ids())
+        .count()
+    )
     if not waiting:
         return "nothing"
     if listing.state(country, identifier)[0] != "unclaimed":

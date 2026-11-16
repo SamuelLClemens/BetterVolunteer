@@ -9,7 +9,7 @@ from django.utils.translation import gettext as _
 from apps.profiles import services as profiles
 from apps.safety import hide
 
-from . import config
+from . import config, hiding, notices
 from .models import Block, Draft, Message, MessageReport, QueuedMessage, SendDay
 
 
@@ -102,7 +102,7 @@ def recipient_for(sender, handle, market):
 
 
 def send(sender, handle, body, market):
-    """Send `body` to the member with `handle`. Returns the Message. Whether the recipient had blocked the sender changes only `delivered`: the return value, the time taken and what the sender sees are the same. On any refusal the words are kept as a draft."""
+    """Send `body` to the member with `handle`. Returns the Message. Whether the recipient had blocked the sender, or staff hid the sender's sending, changes only `delivered`: the return value, the time taken and what the sender sees are the same. On any refusal the words are kept as a draft."""
     target = member_target(handle)
     try:
         if not may_send(sender):
@@ -114,10 +114,13 @@ def send(sender, handle, body, market):
         save_draft(sender, target, body)
         raise
     blocked = Block.objects.filter(blocker=recipient, blocked=sender).exists()
+    delivered = not blocked and not hiding.is_hidden(sender)
     message = Message.objects.create(
-        sender=sender, recipient=recipient, market=market, body=body, delivered=not blocked
+        sender=sender, recipient=recipient, market=market, body=body, delivered=delivered
     )
     _discard(sender, target)
+    if delivered:
+        notices.tell_new_message(recipient)  # MS1: at most one email a day, through apps/notify
     return message
 
 

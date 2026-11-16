@@ -78,13 +78,13 @@ def test_the_inbox_item_and_its_unread_count(client, on, ann, bob):
     services.send(bob, handle(ann), "hello", "US")
     as_member(client, ann)
     html = client.get(reverse("events:list")).content.decode()
+    inbox = f'href="{reverse("messaging:inbox")}">Inbox <span class="chip account-count">1</span>'
     assert reverse("messaging:inbox") in html
-    assert '<span class="chip account-count">1</span>' in html
-    client.get(reverse("messaging:detail", kwargs={"pk": Message.objects.get().pk}))
     assert (
-        '<span class="chip account-count">1</span>'
-        not in client.get(reverse("events:list")).content.decode()
-    )
+        inbox in html
+    )  # the Inbox item carries its unread count; the notice count is another item
+    client.get(reverse("messaging:detail", kwargs={"pk": Message.objects.get().pk}))
+    assert inbox not in client.get(reverse("events:list")).content.decode()
 
 
 def test_no_inbox_item_while_off_or_for_an_unverified_address(

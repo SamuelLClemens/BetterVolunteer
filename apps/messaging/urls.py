@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import views
+from . import staff, views
 
 app_name = "messaging"
 urlpatterns = [
@@ -13,6 +13,10 @@ urlpatterns = [
     path("messages/<int:pk>/", views.detail, name="detail"),
     path("messages/<int:pk>/report/", views.report, name="report"),
     path("messages/<int:pk>/block/", views.block, name="block"),
+    path("messages/staff/", staff.queue, name="staff"),
+    path("messages/staff/report/<int:pk>/hide/", staff.hide_sending, name="staff_hide"),
+    path("messages/staff/report/<int:pk>/review/", staff.review_report, name="staff_review"),
+    path("messages/staff/member/<int:pk>/show/", staff.show_sending, name="staff_show"),
     path("u/<slug:handle>/message/", views.compose, name="compose"),
     path("o/<slug:org>/message/", views.compose_org, name="compose_org"),
     path(
