@@ -1,0 +1,29 @@
+{# The team's page with the code of the widget and of the badge for the nonprofit's own site, each with a preview; the whole team reads it. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Widget and badge" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'volunteers/team.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-nonprofits" aria-labelledby="page-title">
+  <p class="eyebrow">{{ org.name }}</p>
+  <h1 id="page-title">{% translate "Widget and badge" %}</h1>
+  <p class="lead">{% translate "Copy a code onto your own website. Each one opens your Better Volunteer page in a new tab and shows no member's name." %}</p>
+</section>
+<section class="section" aria-labelledby="widget-title">
+  <h2 id="widget-title">{% translate "Widget" %}</h2>
+  <p>{% translate "A card with your name, your city, the causes you chose and a link to your volunteer days." %}</p>
+  <iframe class="team-preview" src="{% url 'volunteers:embed_widget' org.slug %}" title="{% translate 'Preview of the widget' %}" loading="lazy"></iframe>
+  <pre class="team-code"><code>{{ codes.widget }}</code></pre>
+</section>
+<section class="section" aria-labelledby="badge-title">
+  <h2 id="badge-title">{% translate "Badge" %}</h2>
+  <p>{% translate "A small badge with the logo and a link to your volunteer days." %}</p>
+  <iframe class="team-preview team-preview-badge" src="{% url 'volunteers:embed_badge' org.slug %}" title="{% translate 'Preview of the badge' %}" loading="lazy"></iframe>
+  <pre class="team-code"><code>{{ codes.badge }}</code></pre>
+</section>
+<section class="section" aria-labelledby="share-title">
+  <h2 id="share-title">{% translate "Share" %}</h2>
+  <p>{% translate "Share your volunteer page. Each link opens the service's own share page with your name and your page address." %}</p>
+  <ul class="team-share">{% for label, href in share %}<li><a href="{{ href }}" target="_blank" rel="noopener">{{ label }}</a></li>{% endfor %}</ul>
+</section>
+{% endblock %}

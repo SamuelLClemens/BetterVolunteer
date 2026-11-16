@@ -1,7 +1,8 @@
 {
   "_status": "DRAFT: founder to confirm",
-  "_about": "Job openings at nonprofits (slice J1, apps/jobs). enabled is the switch: false makes every jobs page a 404 (ON since J2, 2026-11-14, on the owner's decision recorded under legal items 80 to 84 in docs/PLAN.md; a pull request turns it off again). max_active_per_org: open postings one nonprofit may have at once. default_days and max_days: how long an opening runs before it disappears by itself. max_results: the most openings one list shows; max_scan: the most openings looked at for one search. reports_per_day: the most reports one member may send in a day. The distances offered and their unit (miles or kilometres) are in data/countries/<cc>/country.json since slice CS4. Applications always go to the nonprofit's own page or contact; Better Volunteer stores no applicant data.",
+  "_about": "Job openings at nonprofits (slice J1, apps/jobs). enabled is the switch: false makes every jobs page a 404 (ON since J2, 2026-11-14, on the owner's decision recorded under legal items 80 to 84 in docs/PLAN.md; a pull request turns it off again). max_active_per_org: open postings one nonprofit may have at once. default_days and max_days: how long an opening runs before it disappears by itself. max_results: the most openings one list shows; max_scan: the most openings looked at for one search. reports_per_day: the most reports one member may send in a day. The distances offered and their unit (miles or kilometres) are in data/countries/<cc>/country.json since slice CS4. Applications always go to the nonprofit's own page or contact; Better Volunteer stores no applicant data. structured_data: the JobPosting markup (schema.org) of a live opening is written only while this is true (DRAFT, OFF, legal item 137); volunteer days never get it.",
   "enabled": true,
+  "structured_data": false,
   "max_active_per_org": 10,
   "default_days": 60,
   "max_days": 180,

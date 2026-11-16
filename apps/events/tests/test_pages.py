@@ -108,17 +108,19 @@ def test_days_of_an_unapproved_organization_are_hidden_from_everyone_but_its_tea
     assert client.get(detail_url(day)).status_code == 200
 
 
-def test_the_day_carries_job_posting_markup(client, org):
+def test_the_day_carries_event_markup_with_its_required_fields(client, org):
     day = make_day(org, title="Beach </script><b>clean-up", description="Bring gloves & a hat.")
     html = client.get(detail_url(day)).content.decode()
     block = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1)
     assert "</script" not in block and "<b>" not in block
     data = json.loads(block)
-    assert data["@type"] == "JobPosting" and data["employmentType"] == "VOLUNTEER"
-    assert data["title"] == day.title and data["hiringOrganization"]["name"] == "City Shelter"
-    assert data["jobLocation"]["geo"]["latitude"] == 30.2672
-    assert data["jobLocation"]["address"]["streetAddress"] == "1 Main Street"
-    assert data["validThrough"].endswith("+03:00") or data["validThrough"].endswith("+02:00")
+    assert data["@type"] == "Event" and "JobPosting" not in html
+    assert data["name"] == day.title and data["startDate"] and data["endDate"]
+    assert data["eventStatus"] == "https://schema.org/EventScheduled"
+    assert data["location"]["@type"] == "Place" and data["location"]["name"]
+    assert data["location"]["address"]["streetAddress"] == "1 Main Street"
+    assert data["organizer"]["name"] == "City Shelter"
+    assert data["endDate"].endswith("+03:00") or data["endDate"].endswith("+02:00")
 
 
 def test_the_team_sees_a_link_to_manage_the_day(client, day, owner, volunteer):

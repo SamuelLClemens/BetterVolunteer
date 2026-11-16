@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import views, waitviews
+from . import demandviews, embedviews, views, waitviews
 
 app_name = "volunteers"
 urlpatterns = [
@@ -12,4 +12,8 @@ urlpatterns = [
     path("opportunities/<int:pk>/wait/", waitviews.wait, name="wait"),
     path("opportunities/<int:pk>/unwait/", waitviews.unwait, name="unwait"),
     path("opportunities/<int:pk>/cannot-come/<str:token>/", waitviews.cannot, name="cannot"),
+    path("o/<slug:org>/widget/", embedviews.widget, name="embed_widget"),
+    path("o/<slug:org>/badge/", embedviews.badge, name="embed_badge"),
+    path("o/<slug:org>/manage/widget/", embedviews.snippet, name="snippet"),
+    path("o/<slug:org>/manage/volunteers/demand/", demandviews.page, name="demand"),
 ]

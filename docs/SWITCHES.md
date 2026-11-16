@@ -40,10 +40,13 @@ Status on 2026-11-14, after the owner's decisions that day. Pull requests 150, 1
 | Hours report | `BV_HOURS_REPORT` (environment) | 13 | The owner has not chosen. |
 | Nonprofit sign-up before volunteers | `NONPROFIT_OPEN` (repository variable) | 55 | The legal pack must clear first. |
 | Sign-up for everyone | `BV_INVITE_ONLY=0` (environment) | none | Invitation-only stays on until the messaging-safety slice (MS1) merges. MS1 is not built. |
+| Widget, badge and share links (NP2 part 2) | `data/volunteers.json` `embed_enabled` | 135 | OFF. Lets other sites frame the nonprofit's card and badge, and shows its team the codes and share links. |
+| Demand insight (NP2 part 2) | `data/volunteers.json` `demand_enabled` | 136 | OFF. Counts of members near a nonprofit; no count under 10 people (DRAFT floor `demand_min_people`). |
+| Structured data for paid job openings (NP2 part 2) | `data/jobs.json` `structured_data` | 137 | OFF. Publishes a live opening as schema.org JobPosting data. Volunteer days carry Event data instead, with no switch. |
 
 ## Not built yet
 
-- NP2 part 2: demand insight, the widget and badge, structured data, and share cards.
+- NP2 part 2 is built and OFF (the widget and badge, the demand insight, the structured data of openings); its share cards are links and a card preview, not generated images (a follow-up: an image needs a dependency the lock file does not have).
 - MS1: messaging safety, required before invitations widen.
 - ME1, GM1, GM2, SO1, SO2, SO3, BZ1, BZ2, BZ3, NP3, TR2, TR3 and PS1, in the order of `docs/MASTER-PLAN.md` section 14.
 - CS3b: `BV_COUNTRY=US` on the United States deploy, after the Israeli data move.

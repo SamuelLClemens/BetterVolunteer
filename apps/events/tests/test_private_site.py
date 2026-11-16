@@ -51,7 +51,7 @@ def test_the_structured_data_has_no_street_and_no_pin(client, private_day):
         '<script type="application/ld+json">'
     )
     data = json.loads(body[start : body.index("</script>", start)])
-    place = data["jobLocation"]
+    place = data["location"]
     assert "streetAddress" not in place["address"] and "geo" not in place
 
 

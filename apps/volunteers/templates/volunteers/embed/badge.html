@@ -1,0 +1,10 @@
+{# The badge a nonprofit shows on its own site: the logo and one line that links to its volunteer days. Framed, so no script and no inline style. #}
+{% extends "volunteers/embed/_frame.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Volunteer with us on Better Volunteer" %}{% endblock %}
+{% block content %}
+<a class="embed-badge" href="{{ link }}" target="_blank" rel="noopener">
+  <img class="embed-logo" src="{% static 'core/img/icon-192.png' %}" alt="" width="36" height="36">
+  <span>{% translate "Volunteer with us on Better Volunteer" %}</span>
+</a>
+{% endblock %}

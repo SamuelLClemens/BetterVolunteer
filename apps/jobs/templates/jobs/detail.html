@@ -28,4 +28,5 @@
   <p class="help">{% translate "Better Volunteer does not check openings or employers and is not part of any hiring. Never pay to apply." %}</p>
   {% if live %}<p><a href="{% url 'jobs:report' pk=job.pk %}">{% translate "Report this opening" %}</a></p>{% endif %}
 </section>
+{% if posting %}<script type="application/ld+json">{{ posting }}</script>{% endif %}
 {% endblock %}
