@@ -19,7 +19,7 @@ Status on 2026-11-16. The owner decided the switches on 2026-11-14. Pull request
 | National Park Service events feed | `data/external_feeds.json` `nps_enabled` | none | On. Its terms and attribution are not yet checked. |
 | Other opportunities: platform links | `data/external-links.json` `enabled` | 60 | On, merged in pull request 151. |
 | Other opportunities: national days | `data/national-days.json` `enabled` | 59 | On, merged in pull request 151. |
-| Calendar feeds | `data/external_feeds.json` `enabled` | 45 to 50 | On, merged in pull request 152. Not yet tried against a real calendar host. |
+| Calendar feeds | `data/external_feeds.json` `enabled` | 45 to 50 | On, merged in pull request 152. Tried on 2026-11-16 against two public Google calendars (US and Jewish holidays); a nonprofit's own calendar is not yet tested. |
 | Private volunteer notes | `data/volunteers.json` `notes_enabled` | 129 | On, merged in pull request 152. |
 | Background checks and police certificates | `data/skills.json` `checks_enabled` | 105, 106 | On, merged in pull request 153. Both options, as the switch is built. No live page shows it yet: no volunteer day is open. |
 | Nonprofit contact and banner | `data/org_profile.json` `enabled` | 66 | On, merged in pull request 153. Publishes contact details and images. No live page shows it yet: no nonprofit page is claimed. |
@@ -61,11 +61,12 @@ Verified on 2026-11-16:
 - Pull request 154 merged as `b31c80c`. Its `guards` and `image` passed on the head `75447c3`. Its deploy completed with success, and the smoke tests after it passed at about 21:16 UTC: 8 of 8 on https://bettervolunteer.org, and 9 of 9 on https://il.bettervolunteer.org with `--country IL`.
 - Pull request 155 (MS1) merged as `60d4fb2` at 21:12:55 UTC. Its `guards` and `image` passed on the head `75e060d`. Its added lines name no switch, and no switch file changed. It adds migration `0004_ms1_safety`.
 - Pull request 156 (NP2 part 2) merged as `ec27c32` at 21:15:32 UTC. Its `image` check passed on the head `e901c00`, and its `guards` check was pending when read. Its three new switches are OFF: `embed_enabled` and `demand_enabled` in `data/volunteers.json`, and `structured_data` in `data/jobs.json`.
+- Calendar feed test on 2026-11-16: the app's own fetch, decode and parse code ran against two public Google calendars, and nothing was stored. The US holiday feed gave 16 days in the 180-day horizon, from 120,685 bytes and 317 event lines, in 0.84 s. The Jewish holiday feed gave 76 days, from 522,474 bytes and 1,267 event lines, in 0.86 s. Nothing was dropped or truncated. Four inputs were refused as designed: a plain http address, an address literal (127.0.0.1), a private address literal (10.0.0.1), and a page that is not a calendar.
 
 Not verified yet:
 
 - No live page shows either switch of pull request 153. The opportunities page reads "No volunteer days are open yet", and the public nonprofit list links to no claimed page.
-- Calendar feeds have not been tried against a real calendar host. The private notes need a nonprofit team sign-in.
+- Calendar feeds have not been tried against a nonprofit's own calendar, and the feed job has not been checked on the live site. The private notes need a nonprofit team sign-in.
 - The deploys for `60d4fb2` (pull request 155) and `ec27c32` (pull request 156) were not listed at 21:16 UTC, and the guards run for `ec27c32` was still running. Their smoke tests have not run. The `guards` check of pull request 156 was pending when read, so its result on main is not yet recorded.
 
 Open decisions for the owner, with the recommended option for each:
@@ -75,4 +76,4 @@ Open decisions for the owner, with the recommended option for each:
 - The held switches in the tables above. Recommended: keep each one held until its prerequisite is met.
 - The Israeli data move in `docs/OPS.md` (Country split). Recommended: run it before CS3b sets `BV_COUNTRY=US`, and announce nothing for Israel until item 44 is answered.
 - Decided on 2026-11-16: the build prompt in `docs/HANDOFF.md` again refers to the merge rule in Build track, the owner's recorded Phase 0 rule. It allows a session to merge once `guards` and `image` are green on its head and no gated part is switched on.
-- The host for the calendar feed test. Recommended: a public calendar, unless the owner names a nonprofit calendar.
+- Decided on 2026-11-16: the calendar feed test uses public calendars, as the owner chose. A nonprofit's own calendar is still untested.
