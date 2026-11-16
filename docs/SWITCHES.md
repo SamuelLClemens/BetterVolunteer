@@ -47,3 +47,25 @@ Status on 2026-11-16. The owner decided the switches on 2026-11-14. Pull request
 - MS1 (in progress in another session, branch `feat/ms1-safety`): messaging safety, required before invitations widen.
 - ME1, GM1, GM2, SO1, SO2, SO3, BZ1, BZ2, BZ3, NP3, TR2, TR3 and PS1, in the order of `docs/MASTER-PLAN.md` section 14.
 - CS3b: `BV_COUNTRY=US` on the United States deploy, after the Israeli data move.
+
+## Status and open decisions on 2026-11-16
+
+Verified on 2026-11-16:
+
+- Pull request 153 merged as merge commit `03ef06b`. Its head, `c3d9648`, is an ancestor of `origin/main`, and its branch holds no later commits.
+- The checks on the head passed before the merge: `guards` and `image`. On the merge commit, `image` passed at 20:39 UTC and `guards` at 20:44 UTC.
+- Smoke tests before the deploy of `03ef06b`: 8 of 8 on https://bettervolunteer.org, and 9 of 9 on https://il.bettervolunteer.org with `--country IL`.
+
+Not verified yet:
+
+- The deploy of `03ef06b` was in progress at 20:46 UTC. The smoke tests after that deploy have not run.
+- No live page shows either switch of pull request 153. The opportunities page reads "No volunteer days are open yet", and the public nonprofit list links to no claimed page.
+- Calendar feeds have not been tried against a real calendar host. The private notes need a nonprofit team sign-in.
+- MS1 (`feat/ms1-safety`) and NP2 part 2 (`feat/np2-part2`) are in progress in other sessions and are not merged. The MS1 branch sits at `1dafdbd`, so it must merge `main` first.
+
+Open decisions for the owner, with the recommended option for each:
+
+- Counsel's written answers on items 105, 106 and 66. Both switches are on, and no written answer is on file. Recommended: request them now.
+- The next slice after MS1 and NP2 part 2. Recommended: the first unbuilt slice in `docs/MASTER-PLAN.md` section 14 that needs no legal answer.
+- The held switches in the tables above. Recommended: keep each one held until its prerequisite is met.
+- The Israeli data move in `docs/OPS.md` (Country split). Recommended: run it before CS3b sets `BV_COUNTRY=US`, and announce nothing for Israel until item 44 is answered.
