@@ -1,6 +1,6 @@
 # Switches: built, on, and held
 
-Status on 2026-11-14, after the owner's decisions that day. Pull requests 150, 151 and 152 are merged. Pull request 153 holds the background checks and the nonprofit contact and banner, and is not merged yet. The owner decides every switch. A build session changes a switch only on the owner's instruction.
+Status on 2026-11-16. The owner decided the switches on 2026-11-14. Pull requests 150, 151, 152 and 153 are merged; pull request 153 (background checks and the nonprofit contact and banner) was merged on 2026-11-16 as merge commit 03ef06b. No live page shows the switches of pull request 153 yet. The owner decides every switch. A build session changes a switch only on the owner's instruction.
 
 ## How to switch an item on
 
@@ -15,14 +15,14 @@ Status on 2026-11-14, after the owner's decisions that day. Pull requests 150, 1
 | Visit counter | `data/analytics.json` `enabled` | 43 | On. The processor question is open. |
 | Saved searches and digest | `data/find.json` `saved.enabled` | 116 | On. |
 | Nearby search | `data/nearme.json` `enabled` | none | On. Uses a typed place only, never a browser position. |
-| Messages | `data/messaging.json` `enabled` | none | On. The safety queue (MS1) is not built. |
+| Messages | `data/messaging.json` `enabled` | none | On. The safety queue (MS1) is in progress in another session, not merged. |
 | National Park Service events feed | `data/external_feeds.json` `nps_enabled` | none | On. Its terms and attribution are not yet checked. |
 | Other opportunities: platform links | `data/external-links.json` `enabled` | 60 | On, merged in pull request 151. |
 | Other opportunities: national days | `data/national-days.json` `enabled` | 59 | On, merged in pull request 151. |
 | Calendar feeds | `data/external_feeds.json` `enabled` | 45 to 50 | On, merged in pull request 152. Not yet tried against a real calendar host. |
 | Private volunteer notes | `data/volunteers.json` `notes_enabled` | 129 | On, merged in pull request 152. |
-| Background checks and police certificates | `data/skills.json` `checks_enabled` | 105, 106 | Ready in pull request 153, not merged. Both options, as the switch is built. |
-| Nonprofit contact and banner | `data/org_profile.json` `enabled` | 66 | Ready in pull request 153, not merged. Publishes contact details and images. |
+| Background checks and police certificates | `data/skills.json` `checks_enabled` | 105, 106 | On, merged in pull request 153. Both options, as the switch is built. No live page shows it yet: no volunteer day is open. |
+| Nonprofit contact and banner | `data/org_profile.json` `enabled` | 66 | On, merged in pull request 153. Publishes contact details and images. No live page shows it yet: no nonprofit page is claimed. |
 | Job openings | `data/jobs.json` `enabled` | 80 to 84 | On, merged in pull request 150 and deployed on 2026-11-14. |
 
 ## Built and held
@@ -39,11 +39,33 @@ Status on 2026-11-14, after the owner's decisions that day. Pull requests 150, 1
 | About and Contact | `data/about.json` `about.enabled` and `contact.enabled` | 42 | The owner's content is missing: a mission, a named person and an address. |
 | Hours report | `BV_HOURS_REPORT` (environment) | 13 | The owner has not chosen. |
 | Nonprofit sign-up before volunteers | `NONPROFIT_OPEN` (repository variable) | 55 | The legal pack must clear first. |
-| Sign-up for everyone | `BV_INVITE_ONLY=0` (environment) | none | Invitation-only stays on until the messaging-safety slice (MS1) merges. MS1 is not built. |
+| Sign-up for everyone | `BV_INVITE_ONLY=0` (environment) | none | Invitation-only stays on until the messaging-safety slice (MS1) merges. MS1 is in progress in another session, not merged. |
 
 ## Not built yet
 
-- NP2 part 2: demand insight, the widget and badge, structured data, and share cards.
-- MS1: messaging safety, required before invitations widen.
+- NP2 part 2 (in progress in another session, branch `feat/np2-part2`): demand insight, the widget and badge, structured data, and share cards.
+- MS1 (in progress in another session, branch `feat/ms1-safety`): messaging safety, required before invitations widen.
 - ME1, GM1, GM2, SO1, SO2, SO3, BZ1, BZ2, BZ3, NP3, TR2, TR3 and PS1, in the order of `docs/MASTER-PLAN.md` section 14.
 - CS3b: `BV_COUNTRY=US` on the United States deploy, after the Israeli data move.
+
+## Status and open decisions on 2026-11-16
+
+Verified on 2026-11-16:
+
+- Pull request 153 merged as merge commit `03ef06b`. Its head, `c3d9648`, is an ancestor of `origin/main`, and its branch holds no later commits.
+- The checks on the head passed before the merge: `guards` and `image`. On the merge commit, `image` passed at 20:39 UTC and `guards` at 20:44 UTC.
+- Smoke tests before the deploy of `03ef06b`: 8 of 8 on https://bettervolunteer.org, and 9 of 9 on https://il.bettervolunteer.org with `--country IL`.
+- The deploy of `03ef06b` completed with success for the United States and Israel at 20:48:01 UTC. Smoke tests after that deploy: 8 of 8 on https://bettervolunteer.org, and 9 of 9 on https://il.bettervolunteer.org with `--country IL`.
+
+Not verified yet:
+
+- No live page shows either switch of pull request 153. The opportunities page reads "No volunteer days are open yet", and the public nonprofit list links to no claimed page.
+- Calendar feeds have not been tried against a real calendar host. The private notes need a nonprofit team sign-in.
+- MS1 (`feat/ms1-safety`) and NP2 part 2 (`feat/np2-part2`) are in progress in other sessions and are not merged. The MS1 branch sits at `1dafdbd`, so it must merge `main` first.
+
+Open decisions for the owner, with the recommended option for each:
+
+- Counsel's written answers on items 105, 106 and 66. Both switches are on, and no written answer is on file. Recommended: request them now.
+- The next slice after MS1 and NP2 part 2. Recommended: the first unbuilt slice in `docs/MASTER-PLAN.md` section 14 that needs no legal answer.
+- The held switches in the tables above. Recommended: keep each one held until its prerequisite is met.
+- The Israeli data move in `docs/OPS.md` (Country split). Recommended: run it before CS3b sets `BV_COUNTRY=US`, and announce nothing for Israel until item 44 is answered.
