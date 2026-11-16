@@ -1,0 +1,43 @@
+{# Staff measures page (ME1): the north star and the section 13 measures for each launch metro, counted from stored rows; each figure beside its DRAFT target. Staff only (views.staff). #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Measures" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Staff only: the measures of Better Volunteer for each launch metro." %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'measures/measures.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <h1 id="page-title">{% translate "Measures" %}</h1>
+  <p class="lead">{% translate "The north star and the measures of section 13 for each launch metro, counted from rows already stored. Staff only." %}</p>
+  <p class="help">{% blocktranslate trimmed with day=as_of|date:"Y-m-d" %}Counted on {{ day }}. A count under ten reads "Fewer than 10"; a measure without stored data reads "Not measured". Each country is its own table.{% endblocktranslate %}</p>
+</section>
+{% for section in sections %}
+<section class="section" aria-labelledby="section-{{ section.code }}">
+  <h2 id="section-{{ section.code }}">{{ section.name }}</h2>
+  {% if section.metros %}
+  <table class="measures" aria-labelledby="section-{{ section.code }}">
+    <thead>
+      <tr><th scope="col">{% translate "Measure and DRAFT target" %}</th>{% for name in section.metros %}<th scope="col">{{ name }}</th>{% endfor %}</tr>
+    </thead>
+    <tbody>
+    {% for group in section.groups %}
+      <tr class="group"><th scope="rowgroup" colspan="{{ section.metros|length|add:1 }}">{{ group.title }}</th></tr>
+      {% for row in group.rows %}
+      <tr>
+        <th scope="row"><span class="m-label">{{ row.label }}</span><span class="m-target">{{ row.target }}</span><span class="m-basis">{{ row.basis }}</span></th>
+        {% for cell in row.cells %}<td class="cell-{{ cell.state }}">{{ cell.text }}</td>{% endfor %}
+      </tr>
+      {% endfor %}
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>{% translate "No launch metro is confirmed for this country yet (launch_metros in data/supply.json)." %}</p>
+  {% endif %}
+</section>
+{% endfor %}
+<section class="section" aria-labelledby="absent-title">
+  <h2 id="absent-title">{% translate "Measures not measured yet" %}</h2>
+  <p class="help">{% translate "No figure is estimated for these. Each one needs data the app does not store yet." %}</p>
+  <ul>{% for name in absent %}<li>{{ name }}</li>{% endfor %}</ul>
+</section>
+{% endblock %}

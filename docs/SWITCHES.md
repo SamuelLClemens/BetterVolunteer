@@ -43,11 +43,12 @@ Status on 2026-11-16. The owner decided the switches on 2026-11-14. Pull request
 | Widget, badge and share links (NP2 part 2) | `data/volunteers.json` `embed_enabled` | 135 | OFF. Lets other sites frame the nonprofit's card and badge, and shows its team the codes and share links. |
 | Demand insight (NP2 part 2) | `data/volunteers.json` `demand_enabled` | 136 | OFF. Counts of members near a nonprofit; no count under 10 people (DRAFT floor `demand_min_people`). |
 | Structured data for paid job openings (NP2 part 2) | `data/jobs.json` `structured_data` | 137 | OFF. Publishes a live opening as schema.org JobPosting data. Volunteer days carry Event data instead, with no switch. |
+| Staff measures page (ME1) | `data/measures.json` `enabled` | none; owner items 138 to 142 (`docs/PLAN.md`) | OFF. Staff only: everyone else, and staff too while it is OFF, get a 404. Shows the section 13 measures per launch metro, each with its DRAFT target, from rows already stored; nothing is sent or stored. The owner decides when staff see it. |
 
 ## Not built yet
 
 - NP2 part 2 is merged in pull request 156 with its switches OFF. Not built yet: generated share images (share cards are links and a card preview; an image needs a dependency the lock file does not have).
-- ME1, GM1, GM2, SO1, SO2, SO3, BZ1, BZ2, BZ3, NP3, TR2, TR3 and PS1, in the order of `docs/MASTER-PLAN.md` section 14.
+- GM1, GM2, SO1, SO2, SO3, BZ1, BZ2, BZ3, NP3, TR2, TR3 and PS1, in the order of `docs/MASTER-PLAN.md` section 14.
 - CS3b: `BV_COUNTRY=US` on the United States deploy, after the Israeli data move.
 
 ## Status and open decisions on 2026-11-16

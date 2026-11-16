@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     "apps.nearme",  # N1: find nonprofits by cause and distance (OFF: data/nearme.json)
     "apps.countrysplit",  # CS3: the Israeli data split tooling and its redirect switch (OFF: data/countrysplit.json)
     "apps.volunteers",  # NP2: the volunteer list, reliability, the waiting list of a full day (notes OFF: data/volunteers.json)
+    "apps.measures",  # ME1: the staff measures page, staff only (OFF: data/measures.json)
 ]
 
 MIDDLEWARE = [
