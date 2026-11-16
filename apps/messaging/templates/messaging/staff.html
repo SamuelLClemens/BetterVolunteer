@@ -1,0 +1,59 @@
+{# Staff queue of message reports (MS1): open reports, oldest first, each with its actions; the members whose sending is hidden, each with Show sending again. Staff only, noindex, never cached. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Message reports" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'messaging/messaging.css' %}">{% endblock %}
+{% block main_class %}msg-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Staff" %}</p>
+  <h1 id="page-title">{% translate "Message reports" %}</h1>
+  <p>{% translate "Open reports, oldest first. Hiding a member's sending holds every message they sent, from every recipient, the ones already sent and the ones to come. The sender sees no difference, and nothing is deleted." %}</p>
+</section>
+<section class="section" aria-labelledby="open-title">
+  <h2 id="open-title">{% translate "Open reports" %}</h2>
+  {% for row in rows %}
+  <article class="staff-report">
+    <h3>{{ row.reason }}</h3>
+    <dl class="staff-facts">
+      <dt>{% translate "Reported message" %}</dt>
+      <dd class="staff-text">{{ row.text|linebreaksbr }}</dd>
+      <dt>{% translate "Sender" %}</dt>
+      <dd>{% if row.sender %}{{ row.sender }}{% else %}{% translate "The account was deleted." %}{% endif %}</dd>
+      <dt>{% translate "Reported by" %}</dt>
+      <dd>{% if row.report.reporter %}{{ row.report.reporter }}{% else %}{% translate "The account was deleted." %}{% endif %}</dd>
+      <dt>{% translate "Reported on" %}</dt>
+      <dd>{{ row.report.created_at|date:"Y-m-d H:i" }}</dd>
+    </dl>
+    {% if row.sender_hidden %}<p class="staff-status">{% translate "Sending is hidden" %}</p>{% endif %}
+    <div class="staff-actions">
+      {% if row.sender and not row.sender_hidden %}
+      <form method="post" action="{% url 'messaging:staff_hide' row.report.pk %}">
+        {% csrf_token %}
+        <button class="btn btn-primary" type="submit">{% translate "Hide this member's sending" %}</button>
+      </form>
+      {% endif %}
+      <form method="post" action="{% url 'messaging:staff_review' row.report.pk %}">
+        {% csrf_token %}
+        <button class="btn btn-ghost" type="submit">{% translate "Reviewed, no action" %}</button>
+      </form>
+    </div>
+  </article>
+  {% empty %}
+  <p>{% translate "No open reports." %}</p>
+  {% endfor %}
+</section>
+<section class="section" aria-labelledby="hidden-title">
+  <h2 id="hidden-title">{% translate "Hidden members" %}</h2>
+  {% for member in hidden_members %}
+  <form method="post" action="{% url 'messaging:staff_show' member.pk %}" class="staff-actions">
+    {% csrf_token %}
+    <span>{{ member }}</span>
+    <button class="btn btn-ghost" type="submit">{% translate "Show sending again" %}</button>
+  </form>
+  {% empty %}
+  <p>{% translate "No member's sending is hidden." %}</p>
+  {% endfor %}
+</section>
+{% endblock %}

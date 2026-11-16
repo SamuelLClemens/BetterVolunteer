@@ -11,3 +11,4 @@ Switch: `enabled` in `data/messaging.json` (DRAFT, false): every page is a 404 a
 ## Change recipes
 - Limits or the switch: `data/messaging.json`. Report reasons: the same file.
 - Nonprofits (`queue.py`): `write` queues and, for a claimed and approved nonprofit, releases at once; `release(org)` runs on approval (`orgs.services.approved`) and hands each waiting message to the owners and admins once (`released_at`); `invite` emails the public contact address once per register entry (`NonprofitInvite`, the notify day ceiling); `manage.py invite_nonprofits` retries what the ceiling held back.
+- Staff queue of message reports and the email notice of a new message (MS1): `/messages/staff/`, the rules in `hiding.py`, the notice kind in `apps/notify/messagekinds.py`; notes: `NOTES.md`, "MS1".

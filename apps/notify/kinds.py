@@ -15,6 +15,7 @@ ENDORSEMENT_OFFERED = "endorsement_offered"
 ROLE_UPDATE = "role_update"
 ROLE_SKILL = "role_skill"
 FIND_DIGEST = "find_digest"
+MESSAGE_RECEIVED = "message_received"
 
 # `link` is (URL name, keyword arguments): the page the notice is about, built when the notice is shown.
 # `stop` (optional, same shape) is a one-click page that ends what sends this kind (a saved search); the email then carries it

@@ -66,6 +66,12 @@ class MessageReport(models.Model):
     message = models.ForeignKey(Message, on_delete=models.CASCADE, related_name="reports")
     reason = models.CharField(max_length=24)
     created_at = models.DateTimeField(auto_now_add=True)
+    # MS1: staff settled it, hidden or reviewed
+    settled_at = models.DateTimeField(null=True, blank=True)
+    outcome = models.CharField(max_length=12, blank=True)  # "hidden" or "reviewed", once settled
+    settled_by = models.ForeignKey(
+        USER, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
 
     class Meta:
         ordering = ["created_at", "id"]
@@ -136,3 +142,19 @@ class NonprofitInvite(models.Model):
 
     def __str__(self):
         return f"invitation {self.country} {self.identifier} · {self.state}"
+
+
+class SendingLine(models.Model):
+    """One line each time staff hide or show a member's sending (MS1). The newest line of a member says whether their sending is hidden now. Add-only: the app never edits or deletes a line; deleting the account removes its lines."""
+
+    member = models.ForeignKey(USER, on_delete=models.CASCADE, related_name="+")
+    hidden = models.BooleanField()
+    reason = models.CharField(max_length=24, blank=True)
+    by = models.ForeignKey(USER, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["member", "id"], name="msg_sending_by_member")]
+
+    def __str__(self):
+        return f"sending {'hidden' if self.hidden else 'shown'} for member {self.member_id}"
