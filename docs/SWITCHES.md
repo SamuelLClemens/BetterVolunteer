@@ -1,6 +1,6 @@
 # Switches: built, on, and held
 
-Status on 2026-11-14, after the owner's decisions that day. Pull requests 150 and 151 are merged. Pull request 152 holds the calendar feeds, private notes, background checks, and nonprofit contact and banner, and is not merged yet. The owner decides every switch. A build session changes a switch only on the owner's instruction.
+Status on 2026-11-14, after the owner's decisions that day. Pull requests 150, 151 and 152 are merged. Pull request 153 holds the background checks and the nonprofit contact and banner, and is not merged yet. The owner decides every switch. A build session changes a switch only on the owner's instruction.
 
 ## How to switch an item on
 
@@ -19,10 +19,10 @@ Status on 2026-11-14, after the owner's decisions that day. Pull requests 150 an
 | National Park Service events feed | `data/external_feeds.json` `nps_enabled` | none | On. Its terms and attribution are not yet checked. |
 | Other opportunities: platform links | `data/external-links.json` `enabled` | 60 | On, merged in pull request 151. |
 | Other opportunities: national days | `data/national-days.json` `enabled` | 59 | On, merged in pull request 151. |
-| Calendar feeds | `data/external_feeds.json` `enabled` | 45 to 50 | Ready in pull request 152, not merged. Not yet tried against a real calendar host. |
-| Private volunteer notes | `data/volunteers.json` `notes_enabled` | 129 | Ready in pull request 152, not merged. |
-| Background checks and police certificates | `data/skills.json` `checks_enabled` | 105, 106 | Ready in pull request 152, not merged. Both options, as the switch is built. |
-| Nonprofit contact and banner | `data/org_profile.json` `enabled` | 66 | Ready in pull request 152, not merged. Publishes contact details and images. |
+| Calendar feeds | `data/external_feeds.json` `enabled` | 45 to 50 | On, merged in pull request 152. Not yet tried against a real calendar host. |
+| Private volunteer notes | `data/volunteers.json` `notes_enabled` | 129 | On, merged in pull request 152. |
+| Background checks and police certificates | `data/skills.json` `checks_enabled` | 105, 106 | Ready in pull request 153, not merged. Both options, as the switch is built. |
+| Nonprofit contact and banner | `data/org_profile.json` `enabled` | 66 | Ready in pull request 153, not merged. Publishes contact details and images. |
 | Job openings | `data/jobs.json` `enabled` | 80 to 84 | On, merged in pull request 150 and deployed on 2026-11-14. |
 
 ## Built and held
