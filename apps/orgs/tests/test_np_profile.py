@@ -14,8 +14,8 @@ def switch(monkeypatch):
     monkeypatch.setattr(profile, "enabled", lambda: True)
 
 
-def test_everything_is_off_as_shipped(client, org, owner):
-    assert profile.enabled() is False
+def test_everything_is_off_when_the_switch_is_off(client, org, owner, monkeypatch):
+    monkeypatch.setattr(profile, "enabled", lambda: False)
     client.force_login(owner)
     html = client.get(url("edit", org)).content.decode()
     assert "Public contact email" not in html and "banner picture" not in html
@@ -23,6 +23,12 @@ def test_everything_is_off_as_shipped(client, org, owner):
     org.contact_email = "hello@example.com"
     org.save()
     assert "hello@example.com" not in client.get(org.get_absolute_url()).content.decode()
+
+
+def test_the_switch_ships_on_as_the_owner_decided():
+    assert (
+        profile.enabled() is True
+    )  # data/org_profile.json, legal item 66, owner decision 2026-11-14
 
 
 def test_the_edit_page_links_to_the_public_page_as_a_preview(client, org, owner):

@@ -63,11 +63,17 @@ def test_unknown_skills_and_too_many_skills_are_refused(runner, org):
         roles.add_role(runner, day, {"name": "X"}, skills.keys()[: skills.max_per_role() + 1], [])
 
 
-def test_the_background_check_is_dropped_while_its_switch_is_off(runner, org):
+def test_the_background_check_is_dropped_while_its_switch_is_off(runner, org, monkeypatch):
+    monkeypatch.setattr(skills, "checks_enabled", lambda: False)
+    role = roles.add_role(runner, make_day(org), {"name": "Tutor", "screening": "background"})
+    assert role.screening == ""
+
+
+def test_the_background_check_is_kept_while_its_switch_is_on(runner, org):
     role = roles.add_role(runner, make_day(org), {"name": "Tutor", "screening": "background"})
     assert (
-        role.screening == ""
-    )  # data/skills.json checks_enabled is false until legal items 105 and 106
+        role.screening == "background"
+    )  # data/skills.json checks_enabled, owner decision 2026-11-14
 
 
 def test_instant_roles_confirm_at_once_and_a_second_role_is_refused(runner, org, volunteer):
