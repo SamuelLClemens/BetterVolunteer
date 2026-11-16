@@ -1,0 +1,18 @@
+"""The staff measures page (ME1): the north star and the section 13 measures for each launch metro, counted from stored rows. Staff only: anyone else, and staff too while data/measures.json has the page off, gets the same 404 that a page which does not exist gets."""
+
+from django.http import Http404
+from django.shortcuts import render
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_safe
+
+from . import config, services
+
+
+@require_safe
+@never_cache
+def staff(request):
+    if not request.user.is_staff or not config.enabled():
+        raise Http404
+    response = render(request, "measures/staff.html", services.page())
+    response["X-Robots-Tag"] = "noindex"
+    return response

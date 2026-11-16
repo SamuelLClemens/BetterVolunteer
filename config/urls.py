@@ -57,4 +57,5 @@ urlpatterns += i18n_patterns(
     path("", include("apps.nearme.urls")),
     path("", include("apps.jobs.urls")),
     path("", include("apps.volunteers.urls")),
+    path("", include("apps.measures.urls")),
 )

@@ -1,0 +1,20 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "The staff measures page (slice ME1, docs/MASTER-PLAN.md section 13; code in apps/measures). enabled: the switch. false (the shipped value) answers every request with the same 404 that a page which does not exist gives, for staff too, so nobody learns that it exists. targets: the DRAFT targets of section 13 and the pilot measures of docs/VISION.md section 14, as the number the page prints (percent, hours, minutes, counts). A target that section 13 does not give is printed as 'no DRAFT target in section 13 yet'. The floor of 10 is fixed in code and cannot be lowered here.",
+  "enabled": false,
+  "targets": {
+    "show_up": 75,
+    "second_day": 40,
+    "belonging": 25,
+    "spots": 70,
+    "time_to_post_minutes": 3,
+    "pilot_nonprofits": 20,
+    "pilot_businesses": 50,
+    "pilot_members": 500,
+    "pilot_auto": 70,
+    "pilot_verify_hours": 24,
+    "pilot_benefit": 30,
+    "pilot_fraud": 2,
+    "pilot_interviews": 5
+  }
+}
