@@ -12,8 +12,9 @@ EXEMPT = ("--plan-", "--shadow")  # plan bands carry their own ink; shadows are 
 
 
 def sheets():
-    skip = {".venv", "vendor", ".shots", "node_modules", "staticfiles"}
-    return [path for path in ROOT.rglob("*.css") if not skip & set(path.parts)]
+    skip = {".venv", ".claude", "vendor", ".shots", "node_modules", "staticfiles"}
+    # Relative to ROOT: a session runs inside .claude/worktrees, and its siblings' copies must not count.
+    return [path for path in ROOT.rglob("*.css") if not skip & set(path.relative_to(ROOT).parts)]
 
 
 @pytest.mark.parametrize("theme", ("light", "dark"))
