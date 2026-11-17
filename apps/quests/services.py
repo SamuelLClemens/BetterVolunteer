@@ -66,7 +66,8 @@ def save_causes(user, slugs):
     MemberCause.objects.filter(user=user).exclude(cause__in=keep).delete()
     have = set(MemberCause.objects.filter(user=user).values_list("cause", flat=True))
     MemberCause.objects.bulk_create(
-        [MemberCause(user=user, cause=slug) for slug in sorted(keep - have)]
+        [MemberCause(user=user, cause=slug) for slug in sorted(keep - have)],
+        ignore_conflicts=True,  # a second tap of Save at the same moment adds nothing twice
     )
 
 
