@@ -1,0 +1,21 @@
+{# Choose the causes you follow: private to you, they finish a first step and are marked on your passport. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "My causes" %} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'quests/quests.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Quests" %}</p>
+  <h1 id="page-title">{% translate "Choose your causes" %}</h1>
+  <p class="lead">{% translate "Tick the causes you care about. Only you see this list, and you can change it at any time." %}</p>
+</section>
+<section class="section">
+  <form method="post" class="card quest-card">{% csrf_token %}
+    <fieldset class="quest-fieldset">
+      <legend class="quest-name">{% translate "Causes I care about" %}</legend>
+      <ul class="quest-checks">{% for choice in form.causes %}<li>{{ choice.tag }}<label for="{{ choice.id_for_label }}">{{ choice.choice_label }}</label></li>{% endfor %}</ul>
+    </fieldset>
+    <div class="quest-actions"><button class="btn btn-primary" type="submit">{% translate "Save my causes" %}</button><a class="btn btn-outline" href="{% url 'quests:index' %}">{% translate "Cancel" %}</a></div>
+  </form>
+</section>
+{% endblock %}

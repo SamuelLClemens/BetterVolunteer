@@ -1,0 +1,253 @@
+/* Quests, the cause passport, the monthly rhythm and the level-up moment (slice GM1): quest cards, step marks, stamps and the celebration (logical properties only; colours and sizes from the tokens). */
+.quest-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+}
+
+.quest-card > * {
+  margin-block: 0;
+}
+
+.quest-count {
+  font-weight: 800;
+}
+
+.quest-name {
+  margin-block: 0 var(--s-1);
+  font-size: var(--fs-1);
+  font-weight: 800;
+}
+
+.quest-text {
+  margin-block: 0;
+  color: var(--text-muted);
+}
+
+.quest-window {
+  margin-block: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+}
+
+.rhythm-figure {
+  margin-block: 0;
+  font-size: var(--fs-2);
+  font-weight: 800;
+}
+
+.quest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.quest-list,
+.quest-grid,
+.stamps,
+.quest-checks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quest-list {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.quest-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--s-3);
+  align-items: start;
+  padding: var(--s-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.quest-step > div > * {
+  margin-block: 0 var(--s-2);
+}
+
+.quest-step.is-done {
+  border-color: var(--accent);
+}
+
+.quest-mark {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+.is-done > .quest-mark {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.quest-mark .icon {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+}
+
+.quest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--s-3);
+}
+
+.quest-grid > .is-done {
+  border-color: var(--accent);
+}
+
+.quest-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.quest-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: var(--s-1) var(--s-4);
+}
+
+.quest-checks li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-block-size: 44px;
+}
+
+.quest-checks input {
+  flex: none;
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
+}
+
+.home-quests {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+
+.home-quests > * {
+  margin-block: 0;
+}
+
+.home-quests > .quest-celebrate {
+  align-self: stretch;
+}
+
+.quest-celebrate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3);
+  background: var(--surface-2);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+.quest-celebrate > div > * {
+  margin-block: 0;
+}
+
+.stamps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: var(--s-3);
+  margin-block: var(--s-4);
+}
+
+.stamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-1);
+  padding: var(--s-3);
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.stamp.is-earned {
+  background: var(--surface);
+  border-style: solid;
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.stamp-seal {
+  display: grid;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+.is-earned > .stamp-seal {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.stamp-seal .icon {
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
+}
+
+.stamp-name {
+  margin-block: 0;
+  font-weight: 800;
+}
+
+.stamp-meta {
+  margin-block: 0;
+  font-size: var(--fs-0);
+}
+
+.level-hero {
+  align-items: center;
+  text-align: center;
+}
+
+.level-hero-fruit {
+  font-size: var(--fs-hero);
+  line-height: 1;
+}
+
+.quest-share-text {
+  font-size: var(--fs-1);
+  font-weight: 800;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .level-hero-fruit {
+    animation: quest-pop 600ms var(--ease) both;
+  }
+}
+
+@keyframes quest-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

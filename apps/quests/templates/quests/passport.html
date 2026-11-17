@@ -1,0 +1,29 @@
+{# The cause passport: one stamp per cause, earned by a verified day spent on a volunteer day of that cause; Explorer at five causes. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Cause passport" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "One stamp for each cause you give a verified volunteer day to." %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'quests/quests.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Passport" %}</p>
+  <h1 id="page-title">{% translate "Your cause passport" %}</h1>
+  <p class="lead">{% translate "One stamp for each cause you give a verified volunteer day to. Hours logged by hand carry no cause, so they earn no stamp." %}</p>
+</section>
+
+<section class="section" aria-labelledby="stamps-title">
+  <h2 id="stamps-title">{% blocktranslate trimmed with earned=passport.earned total=passport.total %}{{ earned }} of {{ total }} causes stamped{% endblocktranslate %}</h2>
+  <p class="quest-text">{% if passport.explorer %}<span class="chip">{% include "core/_icon.html" with name="award" %}{% translate "Explorer" %}</span> {% blocktranslate trimmed with count=passport.explorer_at %}You have stamps in {{ count }} causes or more.{% endblocktranslate %}{% else %}{% blocktranslate trimmed with count=passport.to_explorer needed=passport.explorer_at %}{{ count }} more causes make you an Explorer: stamps in {{ needed }} causes.{% endblocktranslate %}{% endif %}</p>
+  <ul class="stamps">
+    {% for stamp in passport.stamps %}<li class="stamp{% if stamp.earned %} is-earned{% endif %}">
+      <span class="stamp-seal" aria-hidden="true">{% if stamp.earned %}{% include "core/_icon.html" with name="check" %}{% else %}{{ forloop.counter }}{% endif %}</span>
+      <p class="stamp-name">{{ stamp.label }}</p>
+      {% if stamp.earned %}<p class="stamp-meta">{% blocktranslate trimmed count counter=stamp.days %}{{ counter }} verified day{% plural %}{{ counter }} verified days{% endblocktranslate %}</p>
+      <p class="stamp-meta">{% blocktranslate trimmed with day=stamp.first_on|date:"j M Y" %}First on {{ day }}{% endblocktranslate %}</p>
+      {% else %}<p class="stamp-meta">{% translate "Not stamped yet" %}</p>{% endif %}
+      {% if stamp.followed %}<p class="stamp-meta">{% translate "You follow this cause" %}</p>{% endif %}
+    </li>{% endfor %}
+  </ul>
+  <div class="quest-actions"><a class="btn btn-outline" href="{% url 'quests:causes' %}">{% translate "Choose my causes" %}</a><a class="btn btn-outline" href="{% url 'quests:index' %}">{% translate "Back to quests" %}</a></div>
+</section>
+{% endblock %}

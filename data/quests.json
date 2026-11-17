@@ -1,0 +1,120 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "Quests, the cause passport, the monthly rhythm and the level-up moment (slice GM1, docs/MASTER-PLAN.md section 8; code in apps/quests). SWITCHES: enabled turns the whole feature on or off (off: every page answers 404 and the member home card is gone). minors_enabled is OFF until legal items 86 and 145 in docs/PLAN.md are answered: a member under 18 sees none of it while it is off (nobody under 18 can join today, so it changes nothing yet). share_enabled is OFF until legal item 144 is answered (items 143 and 146 cover the causes a member follows and the rhythm): the share card and links of the level-up page. Only VERIFIED hours move a seasonal quest, a skill quest, a stamp or the rhythm. The verified minutes of one person on one date count at most daily_cap_minutes toward them; the anomaly target is the share of verified hours that sit on a day above that cap (staff command quest_integrity, target anomaly_target_percent). Texts under label are translated: add or change one, then run: uv run python scripts/i18n.py extract quests. A window is one of: fixed (month, day), nth_weekday (month, weekday with Monday 0, n, optional plus_days), holiday (names from the country's holidays.json) or national_day (an id prefix of data/national-days.json); before_days and after_days widen it. A quest shows while its window is open or opens within show_ahead_days.",
+  "enabled": true,
+  "minors_enabled": false,
+  "share_enabled": false,
+  "daily_cap_minutes": 480,
+  "explorer_at": 5,
+  "level_up_days": 14,
+  "show_ahead_days": 30,
+  "anomaly_target_percent": 2,
+  "first_steps": [
+    {
+      "key": "profile",
+      "label": "Join and make your profile",
+      "text": {"label": "Your account and profile start when you join, so this step is already done."}
+    },
+    {
+      "key": "causes",
+      "label": "Choose your causes",
+      "text": {"label": "Tick the causes you care about. Only you see them."}
+    },
+    {
+      "key": "saved_search",
+      "label": "Save a search",
+      "text": {"label": "Save the search you use most and we tell you when a new day matches it."}
+    },
+    {
+      "key": "first_signup",
+      "label": "Sign up for a day",
+      "text": {"label": "Pick a volunteer day that suits you and join it."}
+    },
+    {
+      "key": "first_checkin",
+      "label": "Check in and get verified",
+      "text": {"label": "Check in on the day. Your first verified check-in finishes the first steps."}
+    }
+  ],
+  "seasonal": [
+    {
+      "id": "good-deeds-day",
+      "countries": ["IL"],
+      "label": "Good Deeds Day",
+      "text": {"label": "Give a verified volunteer day in the week of Good Deeds Day, Israel's national day of giving."},
+      "window": {"kind": "national_day", "id_prefix": "good-deeds-day", "before_days": 7, "after_days": 7},
+      "min_minutes": 60
+    },
+    {
+      "id": "holiday-food-drive",
+      "countries": ["IL"],
+      "label": "Holiday food drive",
+      "text": {"label": "Help at a food or hunger day in the two weeks before Rosh Hashanah or Pesach."},
+      "window": {"kind": "holiday", "names": ["Rosh Hashanah", "Pesach"], "before_days": 14, "after_days": 0},
+      "cause": "food",
+      "min_minutes": 60
+    },
+    {
+      "id": "mlk-day",
+      "countries": ["US"],
+      "label": "Martin Luther King Jr. Day of Service",
+      "text": {"label": "Give a verified volunteer day around the third Monday of January."},
+      "window": {"kind": "nth_weekday", "month": 1, "weekday": 0, "n": 3, "before_days": 2, "after_days": 1},
+      "min_minutes": 60
+    },
+    {
+      "id": "september-11",
+      "countries": ["US"],
+      "label": "9/11 Day of Service",
+      "text": {"label": "Give a verified volunteer day around 11 September."},
+      "window": {"kind": "fixed", "month": 9, "day": 11, "before_days": 2, "after_days": 1},
+      "min_minutes": 60
+    },
+    {
+      "id": "giving-tuesday",
+      "countries": ["US"],
+      "label": "GivingTuesday",
+      "text": {"label": "Give a verified volunteer day around GivingTuesday, the Tuesday after Thanksgiving."},
+      "window": {"kind": "nth_weekday", "month": 11, "weekday": 3, "n": 4, "plus_days": 5, "before_days": 2, "after_days": 2},
+      "min_minutes": 60
+    }
+  ],
+  "skills": [
+    {
+      "id": "teach",
+      "skill": "teaching",
+      "label": "Teach or mentor",
+      "text": {"label": "Do a verified volunteer day in a role that asks for teaching and mentoring."}
+    },
+    {
+      "id": "translate",
+      "skill": "translation",
+      "label": "Translate",
+      "text": {"label": "Do a verified volunteer day in a role that asks for translation."}
+    },
+    {
+      "id": "cook",
+      "skill": "cooking-large",
+      "label": "Cook for a crowd",
+      "text": {"label": "Do a verified volunteer day in a role that asks for cooking for many people."}
+    },
+    {
+      "id": "drive",
+      "skill": "driving",
+      "label": "Drive",
+      "text": {"label": "Do a verified volunteer day in a role that asks for driving."}
+    },
+    {
+      "id": "first-aid",
+      "skill": "first-aid",
+      "label": "First aid",
+      "text": {"label": "Do a verified volunteer day in a role that asks for first aid."}
+    },
+    {
+      "id": "photograph",
+      "skill": "photography",
+      "label": "Take photographs",
+      "text": {"label": "Do a verified volunteer day in a role that asks for photography."}
+    }
+  ]
+}
