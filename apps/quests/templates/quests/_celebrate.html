@@ -1,0 +1,9 @@
+{# The level-up banner, shown for a couple of weeks after a level is reached. Include with `level_up` (quests.levelup.LevelUp); the page loads levels/levels.css and quests/quests.css. #}
+{% load i18n %}
+<div class="quest-celebrate" role="status">
+  {% include "levels/_badge.html" with level=level_up.level locked=False %}
+  <div>
+    <p class="quest-name">{% blocktranslate trimmed with fruit=level_up.level.fruit_name %}You reached {{ fruit }} level{% endblocktranslate %}</p>
+    <a href="{% url 'quests:level_up' %}">{% translate "See what you unlocked" %}</a>
+  </div>
+</div>

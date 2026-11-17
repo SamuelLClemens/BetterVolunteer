@@ -50,6 +50,7 @@ def test_the_active_status_costs_no_extra_query(
     give_hours(volunteer, org, 12)
     client.force_login(volunteer)
     client.get(HOME)  # warm the caches
-    with django_assert_max_num_queries(15):
+    # 14 queries before GM1's quests card; the card adds two (the verified hours and the first steps); one to spare as before
+    with django_assert_max_num_queries(17):
         assert client.get(HOME).status_code == 200
     assert timezone.localdate()

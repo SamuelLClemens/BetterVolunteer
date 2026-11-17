@@ -88,6 +88,7 @@ ACCOUNT_MENU = (
     NavItem(_("Hours"), "hours:mine", "check", "C6"),
     NavItem(_("Reviews"), "ratings:mine", "star", "C8"),
     NavItem(_("Member card"), "levels:card", "user", "C9"),
+    NavItem(_("Quests"), "quests:index", "star", "GM1"),
     NavItem(_("Perks near me"), "rewards:perks", "store", "G3"),
     NavItem(_("Jobs"), "jobs:list", "building-2", "J2", gate="jobs"),
     NavItem(_("Donate benefits"), "rewards:donate", "heart", "G6"),

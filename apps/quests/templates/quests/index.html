@@ -1,0 +1,58 @@
+{# Quests: the first steps, seasonal and skill quests, the monthly rhythm and the way into the passport. Only verified volunteer hours move a quest; the first steps are a checklist that awards nothing. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Quests" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Small steps and seasonal days that add up to a habit of giving. Only verified volunteer hours move a quest." %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'quests/quests.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Quests" %}</p>
+  <h1 id="page-title">{% translate "Your quests" %}</h1>
+  <p class="lead">{% translate "Small steps and seasonal days that add up. Only verified volunteer hours move a quest, and nothing here asks you to come back every day." %}</p>
+</section>
+
+{% if journey.celebrating %}<section class="section" aria-label="{% translate 'Level up' %}">{% include "quests/_celebrate.html" with level_up=journey.celebrating %}</section>{% endif %}
+
+<section class="section" aria-labelledby="steps-title">
+  <h2 id="steps-title">{% translate "First steps" %}</h2>
+  <div class="card quest-card">
+    <p class="quest-count">{% blocktranslate trimmed with done=journey.steps_done total=journey.steps_total %}{{ done }} of {{ total }} done{% endblocktranslate %}</p>
+    <progress class="progress" max="{{ journey.steps_total }}" value="{{ journey.steps_done }}" aria-label="{% translate 'First steps done' %}">{{ journey.steps_done }}/{{ journey.steps_total }}</progress>
+    <ol class="quest-list">
+      {% for step in journey.steps %}<li class="quest-step{% if step.done %} is-done{% endif %}">
+        <span class="quest-mark" aria-hidden="true">{% if step.done %}{% include "core/_icon.html" with name="check" %}{% else %}{{ forloop.counter }}{% endif %}</span>
+        <div>
+          <p class="quest-name">{% translate step.label %}{% if step.done %} <span class="visually-hidden">({% translate "done" %})</span>{% endif %}</p>
+          <p class="quest-text">{% translate step.text %}</p>
+          {% if not step.done %}<a class="btn btn-outline" href="{% url step.url_name %}">{% translate "Do this step" %}</a>{% endif %}
+        </div>
+      </li>{% endfor %}
+    </ol>
+    {% if journey.steps_complete %}<p class="quest-text">{% translate "You finished the first steps. Welcome." %}</p>{% endif %}
+  </div>
+</section>
+
+{% if journey.seasonal %}<section class="section" aria-labelledby="season-title">
+  <h2 id="season-title">{% translate "Seasonal quests" %}</h2>
+  <ul class="quest-grid">{% for quest in journey.seasonal %}{% include "quests/_quest.html" %}{% endfor %}</ul>
+</section>{% endif %}
+
+<section class="section" aria-labelledby="skills-title">
+  <h2 id="skills-title">{% translate "Skill quests" %}</h2>
+  {% if journey.skills %}<ul class="quest-grid">{% for quest in journey.skills %}{% include "quests/_quest.html" %}{% endfor %}</ul>
+  {% else %}<div class="card quest-card"><p class="quest-text">{% translate "Add a skill to your profile and a quest for it appears here." %}</p><p><a class="btn btn-outline" href="{% url 'profiles:me' %}">{% translate "Open my profile" %}</a></p></div>{% endif %}
+</section>
+
+<section class="section" aria-labelledby="rhythm-title">
+  <h2 id="rhythm-title">{% translate "Your rhythm" %}</h2>
+  <div class="card quest-card">{% include "quests/_rhythm.html" with rhythm=journey.rhythm %}</div>
+</section>
+
+<section class="section" aria-labelledby="passport-title">
+  <h2 id="passport-title">{% translate "Cause passport" %}</h2>
+  <div class="card quest-card">
+    <p class="rhythm-figure">{% blocktranslate trimmed with earned=journey.passport.earned total=journey.passport.total %}{{ earned }} of {{ total }} causes stamped{% endblocktranslate %}{% if journey.passport.explorer %} <span class="chip">{% include "core/_icon.html" with name="award" %}{% translate "Explorer" %}</span>{% endif %}</p>
+    <div class="quest-actions"><a class="btn btn-outline" href="{% url 'quests:passport' %}">{% translate "Open my passport" %}</a><a class="btn btn-outline" href="{% url 'quests:causes' %}">{% translate "Choose my causes" %}</a></div>
+  </div>
+</section>
+{% endblock %}

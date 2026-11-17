@@ -8,6 +8,7 @@ from django.views.decorators.http import require_safe
 
 from apps.core import markets
 from apps.hours.forms import LogForm
+from apps.quests import services as quests
 
 from . import firstday, services
 
@@ -19,7 +20,8 @@ def index(request):
     home = services.build(request.user, country=markets.of(request))
     log_form = LogForm(initial={"worked_on": timezone.localdate()})
     del log_form.fields["description"]  # optional, and left out of the compact form on this page
-    context = {"home": home, "standing": home.standing, "log_form": log_form}
+    journey = quests.home_card(request.user, timezone.localdate())  # GM1: None while quests are off
+    context = {"home": home, "standing": home.standing, "log_form": log_form, "journey": journey}
     return render(request, "home/index.html", context)
 
 

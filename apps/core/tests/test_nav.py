@@ -71,12 +71,13 @@ def test_members_today_get_home_and_explore_and_an_account_menu(django_user_mode
         "Hours",
         "Reviews",
         "Member card",
+        "Quests",
         "Perks near me",
         "Jobs",
         "Donate benefits",
         "People",
         "Settings",
-    ]  # E4, M2, C6, C8, C9, G3, J2, G6, C12
+    ]  # E4, M2, C6, C8, C9, GM1, G3, J2, G6, C12
 
 
 @pytest.mark.urls(FUTURE)

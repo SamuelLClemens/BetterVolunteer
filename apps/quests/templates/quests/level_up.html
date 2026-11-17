@@ -1,0 +1,40 @@
+{# The level-up moment: a celebration for the level reached, the perk that level unlocked and, only while the share switch is on, a card and links to share it (no name, no hours). #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Level up" %} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'rewards/rewards.css' %}"><link rel="stylesheet" href="{% static 'quests/quests.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Level up" %}</p>
+  <h1 id="page-title">{% blocktranslate trimmed with fruit=level_up.level.fruit_name %}You reached {{ fruit }} level{% endblocktranslate %}</h1>
+  <p class="lead">{% blocktranslate trimmed with day=level_up.reached_on|date:"j F Y" %}Your verified volunteer hours lifted you here on {{ day }}. Thank you for showing up.{% endblocktranslate %}</p>
+</section>
+
+<section class="section" aria-labelledby="reached-title">
+  <h2 id="reached-title" class="visually-hidden">{% translate "Your new level" %}</h2>
+  <div class="card quest-card level-hero">
+    <p class="level-hero-fruit" aria-hidden="true">{{ level_up.level.emoji }}</p>
+    {% include "levels/_badge.html" with level=level_up.level locked=False %}
+  </div>
+</section>
+
+{% if level_up.tier %}<section class="section" aria-labelledby="perk-title">
+  <h2 id="perk-title">{% translate "The perk now unlocked" %}</h2>
+  <div class="card quest-card">
+    {% include "rewards/_benefits.html" with tier=level_up.tier %}
+    <p><a class="btn btn-primary" href="{% url 'rewards:mine' %}">{% translate "See my rewards" %}</a></p>
+  </div>
+</section>{% endif %}
+
+{% if share %}<section class="section" aria-labelledby="share-title">
+  <h2 id="share-title">{% translate "Share it" %}</h2>
+  <div class="card quest-card">
+    <p class="quest-share-text">{{ share.text }}</p>
+    <p class="quest-text">{% translate "Nothing is sent from here: you choose where it goes. The sentence has no name and no hours." %}</p>
+    <div class="quest-actions"><a class="btn btn-outline" href="{{ share.whatsapp }}" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="btn btn-outline" href="{{ share.email }}">{% translate "Email" %}</a></div>
+    <p class="quest-text">{% translate "The page the sentence links to:" %} <a href="{{ share.url }}">{{ share.url }}</a></p>
+  </div>
+</section>{% endif %}
+
+<section class="section"><div class="quest-actions"><a class="btn btn-outline" href="{% url 'quests:index' %}">{% translate "Back to quests" %}</a><a class="btn btn-outline" href="{% url 'pages:levels' %}">{% translate "See all 20 levels" %}</a></div></section>
+{% endblock %}
