@@ -20,7 +20,7 @@ FORMULA_STARTS = (
 
 
 def is_open():
-    """The switch BV_HOURS_REPORT (legal item 13: may a nonprofit download volunteers' display names with their hours). Off unless set to 1."""
+    """The switch BV_HOURS_REPORT (legal item 13: may a nonprofit download volunteers' display names with their hours). On by default; set BV_HOURS_REPORT to 0 to turn it off (the owner's decision of 2026-11-17)."""
     return settings.HOURS_REPORT_OPEN
 
 

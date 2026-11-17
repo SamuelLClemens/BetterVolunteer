@@ -24,13 +24,15 @@ Status on 2026-11-16. The owner decided the switches on 2026-11-14. Pull request
 | Background checks and police certificates | `data/skills.json` `checks_enabled` | 105, 106 | On, merged in pull request 153. Both options, as the switch is built. No live page shows it yet: no volunteer day is open. |
 | Nonprofit contact and banner | `data/org_profile.json` `enabled` | 66 | On, merged in pull request 153. Publishes contact details and images. No live page shows it yet: no nonprofit page is claimed. |
 | Job openings | `data/jobs.json` `enabled` | 80 to 84 | On, merged in pull request 150 and deployed on 2026-11-14. |
-| Quests, cause passport, monthly rhythm, level-up moment (GM1) | `data/quests.json` `enabled` | 143, 146 | On when pull request 162 is merged. Private pages for the signed-in member (`/quests/`, `/passport/`, `/level-up/`) and a card on the member home; nothing public and no ranking; only verified hours move any of it. Defaults built: the causes a member follows are stored privately, the rhythm is shown to the member only. Rollback: false in a pull request. |
+| Quests, cause passport, monthly rhythm, level-up moment (GM1) | `data/quests.json` `enabled` | 143, 146 | On since pull request 162 merged (the owner's decision of 2026-11-17, ahead of counsel's answer on items 143 and 146). Private pages for the signed-in member (`/quests/`, `/passport/`, `/level-up/`) and a card on the member home; nothing public and no ranking; only verified hours move any of it. Defaults built: the causes a member follows are stored privately, the rhythm is shown to the member only. Rollback: false in a pull request. |
+| Teen and family filters | `data/find.json` `good_for.families` and `good_for.teens` | 115 | On (the owner's decision of 2026-11-17, ahead of counsel's answer). Minors are involved. Rollback: false in a pull request. |
+| Hours report | `BV_HOURS_REPORT` (environment, defaults to on) | 13 | On (the owner's decision of 2026-11-17, ahead of counsel's answer). A nonprofit's team downloads volunteers' display names with their hours. Rollback: `BV_HOURS_REPORT=0` or the default in a pull request. |
+| Staff measures page (ME1) | `data/measures.json` `enabled` | none; owner items 138 to 142 (`docs/PLAN.md`) | On (the owner's decision of 2026-11-17, definitions as built). Staff only: everyone else gets a 404. Shows the section 13 measures per launch metro, each with its DRAFT target, from rows already stored; nothing is sent or stored. Rollback: false in a pull request. |
 
 ## Built and held
 
 | Item | Switch | Legal items | What holds it |
 | --- | --- | --- | --- |
-| Teen and family filters | `data/find.json` `good_for.families` and `good_for.teens` | 115 | The owner has not chosen. Minors are involved. |
 | Sponsor slots | `data/revenue.json` `ads_enabled` | 67, 71 to 73 | Money. No sponsor and no price yet. |
 | Ad-free membership | `data/revenue.json` `adfree_enabled` | 68, 70 | Money. No price and no payment provider set. |
 | Nonprofit invitations | `data/supply.json` `enabled` | 125 to 128 | Sends email to nonprofits. |
@@ -38,13 +40,11 @@ Status on 2026-11-16. The owner decided the switches on 2026-11-14. Pull request
 | Old Israeli address redirects | `data/countrysplit.json` `redirects_enabled` | 101 | The Israeli data must move first (`docs/OPS.md`, Country split). |
 | Privacy notice, terms, accessibility statement | `data/legal.json` `enabled` | 42 | Counsel's name and approval date must be recorded in the data. The code refuses without them. |
 | About and Contact | `data/about.json` `about.enabled` and `contact.enabled` | 42 | The owner's content is missing: a mission, a named person and an address. |
-| Hours report | `BV_HOURS_REPORT` (environment) | 13 | The owner has not chosen. |
-| Nonprofit sign-up before volunteers | `NONPROFIT_OPEN` (repository variable) | 55 | The legal pack must clear first. |
+| Nonprofit sign-up before volunteers | `NONPROFIT_OPEN` (repository variable) | 55 | The owner decided ON on 2026-11-17, ahead of counsel's answer. Not switched yet: set the variable (`IL_NONPROFIT_OPEN` for Israel, to be confirmed) and run the deploy workflow after the deploy of the pull request that records this. |
 | Sign-up for everyone | `BV_INVITE_ONLY=0` (environment) | none | Invitation-only stays on. MS1 is merged in pull request 155; the owner has not decided to open sign-up. |
 | Widget, badge and share links (NP2 part 2) | `data/volunteers.json` `embed_enabled` | 135 | OFF. Lets other sites frame the nonprofit's card and badge, and shows its team the codes and share links. |
 | Demand insight (NP2 part 2) | `data/volunteers.json` `demand_enabled` | 136 | OFF. Counts of members near a nonprofit; no count under 10 people (DRAFT floor `demand_min_people`). |
 | Structured data for paid job openings (NP2 part 2) | `data/jobs.json` `structured_data` | 137 | OFF. Publishes a live opening as schema.org JobPosting data. Volunteer days carry Event data instead, with no switch. |
-| Staff measures page (ME1) | `data/measures.json` `enabled` | none; owner items 138 to 142 (`docs/PLAN.md`) | OFF. Staff only: everyone else, and staff too while it is OFF, get a 404. Shows the section 13 measures per launch metro, each with its DRAFT target, from rows already stored; nothing is sent or stored. The owner decides when staff see it. |
 | Quests for members under 18 (GM1) | `data/quests.json` `minors_enabled` | 86, 145 | OFF. Nobody under 18 can join yet; `apps/quests/minors.py` is where an age band (SO1) plugs in. |
 | Share card and links of the level-up page (GM1) | `data/quests.json` `share_enabled` | 144 | OFF. One sentence, a WhatsApp link, an email link and the address of the public levels page; no name and no hours; never for a member under 18. |
 

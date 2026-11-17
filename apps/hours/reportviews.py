@@ -1,4 +1,4 @@
-"""The report pages of a nonprofit's team (L8b): choose a date range, see its total, download the CSV. Owners, admins and coordinators only; off until BV_HOURS_REPORT is 1."""
+"""The report pages of a nonprofit's team (L8b): choose a date range, see its total, download the CSV. Owners, admins and coordinators only; on by default; BV_HOURS_REPORT=0 turns it off."""
 
 from datetime import timedelta
 
