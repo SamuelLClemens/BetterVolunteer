@@ -3,7 +3,7 @@
 bettervolunteer.org (main address; bettervolunteer.com redirects to it): volunteers log hours (verified by location, QR or the organizer), climb 20 levels and earn rewards funded by businesses, inside a community. Hebrew name: עדיף להתנדב. Launch: Israel and the USA; global app in 10 languages.
 
 ## Session start (keeps token use low)
-1. Read this file and `docs/HANDOFF.md`. Run `uv run python scripts/map.py`, then grep `docs/MAP.md` (generated, never committed) and `docs/SITEMAP.md` for the folder or page the task names; never read either whole. Do not explore the repository.
+1. Read this file and `docs/HANDOFF.md` (capped at 15,000 characters; older notes are in `docs/HISTORY.md`: grep it, never read it whole). Run `uv run python scripts/map.py`, then grep `docs/MAP.md` (generated, never committed) and `docs/SITEMAP.md` for the folder or page the task names; never read either whole. Do not explore the repository.
 2. Open only the feature folder the task names; read its `README.md` and `NOTES.md` (what earlier slices left for the next one) first. Target: at most 4 files read per change.
 3. One slice per session (`docs/PLAN.md`), on a `feat/<slice>` branch. Sonnet builds; Haiku runs translation sweeps.
 
@@ -28,7 +28,7 @@ bettervolunteer.org (main address; bettervolunteer.com redirects to it): volunte
 - `scripts/` guards and tools · `docs/` PLAN, SITEMAP (page contract), HANDOFF, MAP (generated, not committed).
 
 ## Conventions (enforced by scripts/check.py)
-- Files: at most 300 lines (migrations, vendor and .po exempt); feature README at most 30; NOTES at most 300; this file at most 100; HANDOFF at most 40.
+- Files: at most 300 lines (migrations, vendor and .po exempt); feature README at most 30; NOTES at most 300; this file at most 100; HANDOFF at most 40 lines and 15,000 characters.
 - Line 1 of every .py, .html, .js and .css file states its purpose; `docs/MAP.md` is built from those lines.
 - CSS: colours and sizes from tokens; logical properties only (`margin-inline-start`, never `margin-left`) so Hebrew and Arabic lay out correctly; no inline styles or scripts (strict CSP).
 - Text: English in templates via `{% translate %}` or `{% blocktranslate trimmed %}`, and `gettext` in Python. Translations live in each feature's `locale/`; `.mo` files are generated and gitignored.
@@ -82,5 +82,5 @@ en (source), he and ar (right-to-left), ru, es, fr, pt-br, de, zh-hans, hi. Bran
 - allauth's templates are overridden by ours only because `apps.accounts` is listed before `allauth` in `INSTALLED_APPS`; keep that order. Sign-in codes print in the dev server log (console mailer).
 - Cloud Run's front end answers `/healthz` with its own 404 before the app: the health check is `/health`. The Python base image comes from `mirror.gcr.io` because public.ecr.aws returns 429 to GitHub's runners.
 - The admin has no password form: `/en/admin/login/` sends visitors to our Log in (`config/urls.py`), so staff sign in with the emailed link or a passkey. allauth's rate limits live in the `bv_cache` database table: run `manage.py createcachetable` after `migrate` on any new database (`dev.sh`, the deploy and the tests do). Behind Cloud Run `REMOTE_ADDR` is one proxy address for every visitor (measured), so the visitor is meant to be read from `X-Forwarded-For` by `ALLAUTH_TRUSTED_PROXY_COUNT` in `prod.py` (1 since PR 79, NOT yet shown to count the visitor: the live check of 2026-11-05 was inconclusive, a temporary diagnostic measures the header, `docs/OPS.md` "Client address"); never read `REMOTE_ADDR` for a per-visitor limit (call allauth's `get_ip`, see `apps/waitlist/throttle.py`) and add one to the number for each proxy put in front (`docs/OPS.md`).
-- polib's `untranslated_entries()` skips plural entries (it counts them as translated): count open strings with `i18n_forms.pending` (as `i18n.py` does; `check_i18n.py` has its own reader). A local `pytest` run fails `test_color_scheme_dark_is_declared_only_in_the_shared_rule` while `.claude/worktrees/` holds other branches' CSS; a clean checkout (CI) does not.
+- polib's `untranslated_entries()` skips plural entries (it counts them as translated): count open strings with `i18n_forms.pending` (as `i18n.py` does; `check_i18n.py` has its own reader).
 - Neon addresses go into Secret Manager only through `scripts/store-db-secret.sh` (clipboard, never printed). A secret pasted at a normal Terminal prompt runs as a command and lands in the shell history.

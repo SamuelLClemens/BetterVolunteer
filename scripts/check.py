@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MAX_LINES = 300
 LIMITS = {"CLAUDE.md": 100, "docs/HANDOFF.md": 40}
+CHAR_LIMITS = {"docs/HANDOFF.md": 15_000}  # the line limit alone let 38,220 characters pass (H0)
 README_MAX = 30
 FONT_BUDGET = 120_000  # bytes of font files per script
 SOURCE_EXT = (".py", ".html", ".js", ".css")
@@ -77,6 +78,12 @@ def exempt(rel):
 def check_size(files):
     errors = []
     for rel in files:
+        if rel in CHAR_LIMITS:
+            chars, cap = len(read(rel)), CHAR_LIMITS[rel]
+            if chars > cap:
+                errors.append(
+                    "%s: %d characters > %d; history goes to docs/HISTORY.md" % (rel, chars, cap)
+                )
         if rel in LIMITS:
             limit = LIMITS[rel]
         elif rel.startswith("apps/") and rel.endswith("/README.md"):
