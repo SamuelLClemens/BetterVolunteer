@@ -3,7 +3,7 @@
 bettervolunteer.org (main address; bettervolunteer.com redirects to it): volunteers log hours (verified by location, QR or the organizer), climb 20 levels and earn rewards funded by businesses, inside a community. Hebrew name: עדיף להתנדב. Launch: Israel and the USA; global app in 10 languages.
 
 ## Session start (keeps token use low)
-1. Read this file and `docs/HANDOFF.md`. Run `uv run python scripts/map.py`, then grep `docs/MAP.md` (generated, never committed) and `docs/SITEMAP.md` for the folder or page the task names; never read either whole. Do not explore the repository.
+1. Read this file and `docs/HANDOFF.md` (capped at 15,000 characters; older notes are in `docs/HISTORY.md`: grep it, never read it whole). Run `uv run python scripts/map.py`, then grep `docs/MAP.md` (generated, never committed) and `docs/SITEMAP.md` for the folder or page the task names; never read either whole. Do not explore the repository.
 2. Open only the feature folder the task names; read its `README.md` and `NOTES.md` (what earlier slices left for the next one) first. Target: at most 4 files read per change.
 3. One slice per session (`docs/PLAN.md`), on a `feat/<slice>` branch. Sonnet builds; Haiku runs translation sweeps.
 
@@ -28,7 +28,7 @@ bettervolunteer.org (main address; bettervolunteer.com redirects to it): volunte
 - `scripts/` guards and tools · `docs/` PLAN, SITEMAP (page contract), HANDOFF, MAP (generated, not committed).
 
 ## Conventions (enforced by scripts/check.py)
-- Files: at most 300 lines (migrations, vendor and .po exempt); feature README at most 30; NOTES at most 300; this file at most 100; HANDOFF at most 40.
+- Files: at most 300 lines (migrations, vendor and .po exempt); feature README at most 30; NOTES at most 300; this file at most 100; HANDOFF at most 40 lines and 15,000 characters.
 - Line 1 of every .py, .html, .js and .css file states its purpose; `docs/MAP.md` is built from those lines.
 - CSS: colours and sizes from tokens; logical properties only (`margin-inline-start`, never `margin-left`) so Hebrew and Arabic lay out correctly; no inline styles or scripts (strict CSP).
 - Text: English in templates via `{% translate %}` or `{% blocktranslate trimmed %}`, and `gettext` in Python. Translations live in each feature's `locale/`; `.mo` files are generated and gitignored.
