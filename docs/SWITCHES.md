@@ -24,6 +24,7 @@ Status on 2026-11-16. The owner decided the switches on 2026-11-14. Pull request
 | Background checks and police certificates | `data/skills.json` `checks_enabled` | 105, 106 | On, merged in pull request 153. Both options, as the switch is built. No live page shows it yet: no volunteer day is open. |
 | Nonprofit contact and banner | `data/org_profile.json` `enabled` | 66 | On, merged in pull request 153. Publishes contact details and images. No live page shows it yet: no nonprofit page is claimed. |
 | Job openings | `data/jobs.json` `enabled` | 80 to 84 | On, merged in pull request 150 and deployed on 2026-11-14. |
+| Quests, cause passport, monthly rhythm, level-up moment (GM1) | `data/quests.json` `enabled` | 143, 146 | On when pull request 162 is merged. Private pages for the signed-in member (`/quests/`, `/passport/`, `/level-up/`) and a card on the member home; nothing public and no ranking; only verified hours move any of it. Defaults built: the causes a member follows are stored privately, the rhythm is shown to the member only. Rollback: false in a pull request. |
 
 ## Built and held
 
@@ -44,11 +45,14 @@ Status on 2026-11-16. The owner decided the switches on 2026-11-14. Pull request
 | Demand insight (NP2 part 2) | `data/volunteers.json` `demand_enabled` | 136 | OFF. Counts of members near a nonprofit; no count under 10 people (DRAFT floor `demand_min_people`). |
 | Structured data for paid job openings (NP2 part 2) | `data/jobs.json` `structured_data` | 137 | OFF. Publishes a live opening as schema.org JobPosting data. Volunteer days carry Event data instead, with no switch. |
 | Staff measures page (ME1) | `data/measures.json` `enabled` | none; owner items 138 to 142 (`docs/PLAN.md`) | OFF. Staff only: everyone else, and staff too while it is OFF, get a 404. Shows the section 13 measures per launch metro, each with its DRAFT target, from rows already stored; nothing is sent or stored. The owner decides when staff see it. |
+| Quests for members under 18 (GM1) | `data/quests.json` `minors_enabled` | 86, 145 | OFF. Nobody under 18 can join yet; `apps/quests/minors.py` is where an age band (SO1) plugs in. |
+| Share card and links of the level-up page (GM1) | `data/quests.json` `share_enabled` | 144 | OFF. One sentence, a WhatsApp link, an email link and the address of the public levels page; no name and no hours; never for a member under 18. |
 
 ## Not built yet
 
 - NP2 part 2 is merged in pull request 156 with its switches OFF. Not built yet: generated share images (share cards are links and a card preview; an image needs a dependency the lock file does not have).
-- GM1, GM2, SO1, SO2, SO3, BZ1, BZ2, BZ3, NP3, TR2, TR3 and PS1, in the order of `docs/MASTER-PLAN.md` section 14.
+- GM1 is built in pull request 162. Not built from it: crew quests (SO1), the celebrating character (TR2), signed badges (PS1), a generated share image and an Explorer badge on the public profile.
+- GM2, SO1, SO2, SO3, BZ1, BZ2, BZ3, NP3, TR2, TR3 and PS1, in the order of `docs/MASTER-PLAN.md` section 14.
 - CS3b: `BV_COUNTRY=US` on the United States deploy, after the Israeli data move.
 
 ## Status and open decisions on 2026-11-16
