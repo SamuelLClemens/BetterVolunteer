@@ -98,7 +98,7 @@ US, [USPTO trademark search](https://tmsearch.uspto.gov/), field-tag mode, 2026-
 | `CM:bettergood OR CM:"better good"` | 17, of which live: 97906721 BETTERGOOD (registered, 42, Carr Engineering, Inc.); 99288204 BETTER GOOD (registered, 41, Beyond Creative, LLC). Dead: 13 BEST BETTER GOOD (UnionTools, Inc.), BURGERS FOR THE BETTER GOOD, MOREBETTERGOOD.COM |
 | plain word search `better volunteer` (any word) | top results are single-word VOLUNTEER marks in unrelated classes; also 97122349 VOLUNTEER HUB (live, registered, 42, Carr Engineering, Inc.) |
 
-Not run: a design-code search for the figure (flying person, cape, globe head). Counsel's searcher should run it.
+Design-code searches for the figure (flying person, cape, globe head): see the 2026-11-18 subsection at the end of this section. A first pass, not a clearance search; counsel's searcher repeats it.
 
 Israel, [Israel Patent Office trademark search](https://trademarks.justice.gov.il/), "contains the phrase", 2026-10-30.
 Multi-word queries match any word, so single words were searched.
@@ -109,6 +109,26 @@ Multi-word queries match any word, so single words were searched.
 | `התנדב` | 1: 386647 מועדון המתנדבים (owner מועדון המתנדבים בע"מ), registered (filed 2025-09-03, registered 2026-04-12, expires 2035-09-03), class 35 |
 | `עדיף` | 10: 115738 and 115741 I.C.C. ADIF כ.א.ל. עדיף (כרטיסי אשראי לישראל בע"מ, registered, classes 9 and 36, expire 2028-11-05); 373064 מאוחדת עדיף + (קופת חולים מאוחדת, registered, 44, expires 2034-04-09); closed: 106336 and 106360 ADIF עדיף, 106331 and 106355 VISA ADIF ויזה עדיף (כרטיסי אשראי לישראל), 279562 עדיף (מטרו-נת בע"מ, 35), 107659 עדיף בטלפון (בזק, 38), 210257 מאוחדת עדיף (44) |
 | `better` | 9 pages (about 225 marks); the first page holds no volunteering mark; the rest is not reviewed (counsel's searcher) |
+
+### Figure searches (2026-11-18; the interim logo; listed without conclusions)
+
+Reverse-image search, [TinEye](https://tineye.com/search/4738684a490a3dc2a85e79d38a5b0161a325b02b), by the live address of `logo-interim.png` (identical to the repository file): 226 matches. The closest matches are copies of one file, `super-hero-red-cape-hi.png` (600 by 401 pixels, 30.7 kB); several filenames contain clker.com. The oldest visible copy was crawled on 2010-11-20 (a blue variant on a blog); other copies are on clip-art sites (2017 to 2018), Pixabay and a Zazzle product page (2014) and an Alamy stock listing (crawled 2021). By eye the pose, outline and cape match the figure; the globe head and the BV monogram differ. The source of the Earth image was not found.
+
+Clker.com (operated by Rolera LLC, Illinois, per the owner and a search summary). Its [terms](https://www.clker.com/disclaimer.html), its [FAQ](https://www.clker.com/faq.html) and the figure's page (`https://www.clker.com/clipart-super-hero-red-cape.html`) were NOT opened: the browser pane refused clker.com, so what follows is a search summary to check on the live pages. Images count as public domain on declarations by uploaders or by the sources Clker collected from; Clker says it has no other information on their legal status; content is provided without warranty, and the user bears the cost if it proves not to be public domain; the figure's page is listed as shared by a user in May 2011. Unread: the prohibited-uses list (whether it names logos or trademarks), the certification wording, the terms' date and the uploader.
+
+US, USPTO trademark search, field-tag mode, design codes (01.07.06 is a globe forming part of a human body, 04.01.07 a superhero; both from the USPTO design code manual via a search summary, not opened):
+
+| Query | Results |
+|---|---|
+| `010706` | 373 marks, all statuses |
+| `010706 AND 040107` | 4, all dead: 72195582 and 72164690 MR. ATLAS, 76685716, 76516753 THE H.E.R.O. PROJECT |
+| `040107 AND (010701 OR 010702 OR 010705 OR 010706)` | 115, of which 25 live; none appears to be for volunteering or charity |
+| `DC:040107 AND (IC:009 OR IC:035 OR IC:036 OR IC:041 OR IC:042 OR IC:045)` | 2,791, all statuses; not reviewed one by one |
+| `DC:040107 AND GS:(volunteer OR volunteers OR volunteering OR charity OR charitable OR nonprofit)` | 77, all read; artwork of 15 live ones viewed, none a flying figure or a globe head. Closest in style, both class 36: 87124697 FLORENCE FORTH (Autoimmune Encephalitis Alliance, Inc.) and 88385947 PUT ON THE CAPE A FOUNDATION FOR HOPE, black caped figures running or standing. 87688436 THE SUPERHERO INITIATIVE (class 35, volunteer services) is dead |
+
+Artwork not viewed: the other live marks (among them 50122069, 97555489 and 99803409). Searches by `DD:` or by plain design words return nothing; `LD:LIVE` is not accepted.
+
+Israel, [trademarks.justice.gov.il](https://trademarks.justice.gov.il/), figure classification (Vienna, division level only; several codes combine as OR, not AND): `1.5` (Earth, globe, planets) 1,601 marks; `1.5` with `2.1` (men) 6,225; `1.5` in valid marks of classes 9, 35, 36, 41, 42 and 45, 19 pages of 25, artwork not reviewed (30-pixel thumbnails). A globe-plus-person or caped-figure search cannot be run precisely in this tool: counsel's searcher repeats it with finer codes.
 
 ## 5. Capacity prices (work item 10; the plan is in `docs/PLAN.md`)
 
