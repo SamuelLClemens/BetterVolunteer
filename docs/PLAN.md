@@ -346,6 +346,12 @@ free allowance. Each step is taken only when its trigger is measured.
     metadata, public only on a public profile and reportable; a removed image is deleted after a 7-day soft delete.
     Confirm retention, the report and hide process (E3), what a photo showing another person needs, and that
     the CC0 avatar parts need no attribution (we record it anyway).
+    Decision (owner, 2026-11-18): decided through items 36, 37 and 38, not as one answer: a notice and a tick box at
+    upload cover a photo that shows another person or a child (item 38); the report and hide process gets a contact
+    address as its reply path (item 37); records of reports have no end date, as built (item 37(d)). The attribution
+    part for the CC0 avatar parts (the site records it anyway) was not asked and stays as built. This is the owner's
+    decision, not a legal answer; counsel's written confirmation to follow (note after item 38). Nothing is built and no
+    switch changed. The single instructions that carry it out are under items 37 and 38.
 25. Status and outdated hours (S1, S2): the level counts current hours (decision 5); hours are never deleted and stay
     in history and export; benefits already granted are never taken back; notices come first. Confirm the wording
     ("outdated hours"), whether the terms of use (item 7) must describe the rule, and whether a level shown to a
@@ -481,6 +487,12 @@ Note on items 5 (C5 and C7), 21 and 33 (2026-11-17, legal interview, Group 1): t
     (kind, size in bytes, created, removed; no picture, no key) until the account is deleted, and "Download my data" lists those rows
     but not the picture (the member has it). Confirm that is enough. (d) Caps per member: 6 kept and 20 sent in 24 hours (DRAFT).
     (e) No virus scan: a file is never opened by us beyond re-encoding it and is never served as anything but image/jpeg.
+    Decision (owner, 2026-11-18): (a) is answered with item 38: the owner chose both a notice and a tick box at upload;
+    (c) the removal row stays until the account is deleted, as built (the owner's choice "No end date (as built)" on the
+    form for items 37(d) and 36(c)). Not asked, and as built: (b) the 7 days of soft delete and who may restore a file,
+    (d) the caps of 6 kept and 20 sent in 24 hours (DRAFT) and (e) no virus scan. This is the owner's decision, not a
+    legal answer; counsel's written confirmation to follow (note after item 38). Nothing to build for this item beyond
+    the instruction under item 38.
 37. Report and hide (E3a, `apps/safety`, `data/safety.json` DRAFT; extends items 15, 16 and 36; Omer Hanegbi or Omri Siri decide): (a) Who
     sees what: a signed-in member reports a public profile or an image they may see; the reported person is never told who reported;
     staff read the reporter's email in the admin. Confirm that, and whether a reporter must be told the outcome (they are not now). (b)
@@ -496,6 +508,21 @@ Note on items 5 (C5 and C7), 21 and 33 (2026-11-17, legal interview, Group 1): t
     only an image somebody reported; confirm who on staff may. (f) The daily limit is 10 sends per member, counted even for a send
     about something that is not there (DRAFT). (g) Hiding covers the profile page and its images; the member's name and fruit level
     still show on `/people/` to members who both opted in (item 29): confirm that is enough.
+    Decision (owner, 2026-11-18): (b) and (c) a contact address only: once info@bettervolunteer.org works, the owner's
+    hide notice and the report page name it as the way to write to the team; no appeal page and no new report reason are
+    built, and public photos stay on meanwhile (the owner did not choose to switch them off); (d) no end date, as built.
+    Owner's words in the legal interview: "Contact address only" and "No end date (as built)". Measured 2026-11-18: the
+    hide notice (`apps/safety/templates/safety/_hidden.html`) says that the item is hidden, the reason, that only the
+    owner can see it and that nothing was deleted, and names no contact path; the sentence "a way to reply is not built
+    yet" that this item and the E3a notes quote is not in that template, and a search of `apps/safety` and `apps/notify`
+    found none; no mailbox exists on the domain (no MX record). Whether a faster path or a named contact is required for
+    a child's picture or an illegal image (37(b)) is not answered: it is on `docs/COUNSEL-LIST.md`. Not asked, and as
+    built: (a) who sees what and whether a reporter is told the outcome (not told now), the reason list as it stands,
+    (e) which staff may view a reported image, (f) 10 sends per member per day and (g) `/people/`. This is the owner's
+    decision, not a legal answer; counsel's written confirmation to follow (note after item 38). Nothing is built and no
+    switch changed. The single instruction that carries it out: "Name info@bettervolunteer.org as the contact in the
+    owner's hide notice and on the report page and its thanks page (apps/safety/templates/safety/), once mail for
+    bettervolunteer.org exists (the item 116 instruction), with a test".
 38. Profile photo and banner (E1b, `apps/profiles`; extends items 15, 24, 36 and 37; Omer Hanegbi or Omri Siri decide): (a) The words on the
     crop page (what we keep and drop; removal; public only on a public profile; anyone can report it): the conservative text is built
     in `apps/profiles/templates/profiles/picture.html`; confirm it, and whether a tick box or a notice at the point of upload is
@@ -507,6 +534,28 @@ Note on items 5 (C5 and C7), 21 and 33 (2026-11-17, legal interview, Group 1): t
     text is the display name (which may be a real name), never an email. (e) The picture is stored at most 640 px (photo) or 1500 px
     (banner) wide, cut on our server from the member's own rectangle; nothing is analysed (no face detection, no filter). (f) Before
     the private bucket is switched on in production, the owner decides item 37's appeal question: nothing is built for it.
+    Decision (owner, 2026-11-18): (a) both the words and the tick box: keep the "What we keep" notice, add one line of
+    words about other people and children, and add a tick box before Save; (f) is answered by item 37: a contact address
+    only; (c) is not chosen among the three options put to the owner (the member's photo as built, always the logo, or
+    the member's own choice): the owner gave a design instead, so link previews stay as built until the owner chooses.
+    Owner's words in the legal interview (line breaks joined): to the tick box question "all of the above.  a notice a
+    check box anything that is easy to do and institute in the name of having everything legal is a good idea"; to the
+    link preview question "nonprofits and companies should have their logos as the profile picture and the background
+    image is editable  personal accounts can use any appropriate photo and it is editable always". As put to the owner:
+    the line of words says that photos of other people or of children need their agreement; the tick box reads "I may
+    share this photo; it shows no one who has not agreed and no child" and is stored with the date and the wording
+    version, like the location agreement. What a photo showing another person or a child needs (38(b)) is not answered:
+    it is on `docs/COUNSEL-LIST.md` beside the Minors rows, and the promise in the tick box is a row there too. Not
+    asked, and as built: (d) the alt text and (e) the sizes. This is the owner's decision, not a legal answer; counsel's
+    written confirmation to follow (note after item 38). Nothing is built and no switch changed. The single instruction
+    that carries it out: "Add one line of words and a tick box to the photo and banner upload pages (apps/profiles,
+    apps/media): the line says that photos of other people or of children need their agreement; the member ticks 'I may
+    share this photo; it shows no one who has not agreed and no child' before Save; store the tick with the date and the
+    wording version; keep the What we keep note". The owner's design for profile pictures is a build brief, not a legal
+    item: "Give a business organization a logo as its profile picture and an editable background image like a
+    nonprofit's (apps/orgs, NP1 and R3), with the team's own statement that it holds the rights; a member's own photo
+    and banner and a nonprofit's logo and banner already exist".
+Note on items 24, 36, 37 and 38 (2026-11-18, legal interview, Group 2): the owner decided these in an interview session. The group holds 22 lettered parts, so one form of four questions took the four that change what is built or kept. Each decision is recorded as the owner's decision, not as a legal answer: no answer to any yes-or-no part from Omer Hanegbi or Omri Siri is on file, and the Decisions table of `docs/LEGAL-DECISIONS.md` stays empty. What was decided: (1) the reply path is a contact address, info@bettervolunteer.org, named in the hide notice and on the report page once mail exists, with no appeal page and no urgent report reason, and photos stay on (items 37(b), 37(c), 38(f)); (2) the photo and banner upload pages get one line of words and a tick box (items 36(a), 38(a), 38(b), 24); (3) records of reports, and the removal row of an image, have no end date, as built (items 37(d), 36(c)); (4) link previews are not changed: the owner gave a design instead of choosing an option (organizations and companies use their logo as the profile picture with an editable background image; personal accounts any appropriate photo, always editable; item 38(c)). Measured 2026-11-18: the picture feature is on (`IMAGE_BUCKET` set 2026-11-04); `data/media.json` holds 6 kept and 20 sent per member; `data/safety.json` holds 10 reports a day, a note of 300 characters and 7 reasons; the upload page has the three-line "What we keep" note and no tick box; the hide notice names no contact path; no mailbox exists (no MX record); the hand-over of 2026-11-05 records that a report and a staff hide were not tried on the real site, and the bucket was last read empty on that day. The owner's design was checked against the code: a member's photo and banner can be added, replaced and removed at any time (`apps/profiles`, E1b); a nonprofit has a logo and a cover, copied from its own website when the enrichment batch has run (not run on production, `apps/orgs/NOTES.md`) and replaceable or removable by its team (`apps/orgs/imported.py`), and a banner the team uploads (`data/org_profile.json` `enabled` is true since 2026-11-14; `apps/orgs/profile.py` serves nonprofits only); a business has no logo, banner or contact page built, and its page (BZ1) is not built; a link preview shows a member's photo only on a public profile that has one, else the logo (`apps/profiles/views.py`). In the tick box answer the owner also stated a principle: "anything that is easy to do and institute in the name of having everything legal is a good idea". Later forms of this interview name the cheap safeguard where one exists, and each choice stays the owner's. Not asked, and as built: item 24's CC0 attribution, 36(b), (d) and (e), 37(a), (e), (f) and (g), 38(d) and (e). No switch changed and nothing is built: the live site is as before. The instructions that carry the decisions out are: (1) under item 37, the contact address, after mail for bettervolunteer.org exists; (2) under item 38, the words and the tick box; none for items 24 and 36 or for the link preview; the logo design is a build brief under item 38. Open for Omer Hanegbi or Omri Siri: the yes-or-no parts of items 24, 36, 37 and 38; the child questions and the promise in the tick box are rows of `docs/COUNSEL-LIST.md`.
 
 ## Owner's request of 2026-11-04 (launch readiness; the plan is `docs/LAUNCH.md`)
 The owner asked for a waiting list, every item of the audit of 2026-11-04 fixed, every volunteer organisation of Israel and the United States listed in its country's version of the site, Hebrew and English first, Russian and Arabic for Israel, Spanish, Chinese and other major languages for the United States, and a professional site to show businesses, with users and nonprofits easier to bring on. The words are verbatim in `docs/LAUNCH.md`. This work is Phase 0 in `docs/SPRINT.md` and comes before the queue below it; E1b and AV1 follow it.
