@@ -108,10 +108,11 @@ def test_families_and_teens_stay_off_while_the_switch_is_off(client, world, monk
     assert set(counts(response, "good")) == {"groups", "access"}
 
 
-def test_families_and_teens_are_on_in_the_shipped_data(client, world):
-    """The owner switched both on on 2026-11-17, ahead of legal item 115."""
+def test_families_on_and_teens_off_in_the_shipped_data(client, world):
+    """The owner switched families on on 2026-11-17 and teens off on 2026-11-19 (legal item 115)."""
     response = find(client, good=["teens", "families"])
-    assert set(response.context["find"].good) == {"teens", "families"}
+    assert set(response.context["find"].good) == {"families"}
+    assert set(counts(find(client), "good")) == {"groups", "access", "families"}
 
 
 def test_counts_show_what_choosing_a_value_adds(client, world):
