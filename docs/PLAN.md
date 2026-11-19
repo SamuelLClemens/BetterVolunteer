@@ -251,7 +251,7 @@ to 27 below). Nothing here is built yet.
    no paid source without the owner; paid jobs wait for item 4. Seats: data specialist, growth lead. Owner action: send
    the two inquiries, or ask a session to draft them. Question: item 26.
 8. The mascot and the names. Item 20 holds the facts and the questions; the trademark searches are in
-   `docs/RESEARCH.md` section 4, without conclusions. B1 (the vector redraw) waits for that answer, because a redraw of
+   `docs/RESEARCH.md` section 4, without conclusions. B1 (the vector redraw) waits for that answer unless the owner decides otherwise (item 20, 2026-11-19), because a redraw of
    a figure whose source image is not cleared carries the same question into the new files. Item 1 stays first.
    Owner action: find and keep the original image's address, the date it was found and the earliest files.
 9. Never lose anything through any update. Every row below carries a data-safety note; no slice deletes or rewrites
@@ -334,8 +334,9 @@ free allowance. Each step is taken only when its trigger is measured.
     need to get Omri and Omers permission It is mine to make"; this is the owner's decision, not a legal answer, and no
     yes-or-no part of this item has an answer on file. Decision (owner, 2026-11-19): keep the figure as the interim
     logo. The owner's words: "we all agree to keep the logo" (reported by the owner; not a legal answer; counsel's answer
-    is still open). B1, TR2 and TR3 stay held under the gates above until the owner records a decision to start them
-    ahead of counsel's answer.
+    is still open). B1 starts on the owner's decision of 2026-11-19, ahead of counsel's answer. The owner's words were
+    "as close to the original as possible", and the owner chose "Record and start". This is not a legal answer. TR2
+    and TR3 stay held under the gates above until the owner records a decision to start them ahead of counsel's answer.
 21. Location at intervals and missed check-out recovery (H4; extends item 5, C7): while checked in with the page open,
     the position is read every 10 minutes, compared with the venue and dropped; each check-in keeps only the counts of
     readings inside, outside and unavailable and the time of the last inside reading; a missed check-out may end at
