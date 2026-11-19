@@ -315,7 +315,7 @@ free allowance. Each step is taken only when its trigger is measured.
     Found, 2026-11-18 and 2026-11-19 (details in `docs/RESEARCH.md` section 4): the body and cape match a clip-art
     image on Clker.com. The closest match is the page `http://www.clker.com/clipart-super-hero-red-cape.html` and the
     file `http://www.clker.com/cliparts/g/z/S/G/M/E/super-hero-red-cape-hi.png`, found by a reverse-image search on
-    2026-11-18. It is shared by the user name HUNNYNUT and dated `05-10-2011` (10 May or 5 October 2011; the page does
+    2026-11-18. It is shared by a Clker user (name omitted) and dated `05-10-2011` (10 May or 5 October 2011; the page does
     not say which), labelled royalty free and public domain, with no author or source. Clker's terms (archive copy of
     2026-11-16) rest the public-domain label on the uploader's certification, give no warranty, and list four
     prohibited uses (demeaning, hateful, sexual and unlawful content) that name no logo or trademark. Clker's FAQ
