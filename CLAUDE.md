@@ -67,7 +67,7 @@ en (source), he and ar (right-to-left), ru, es, fr, pt-br, de, zh-hans, hi. Bran
 
 ## Brand non-negotiables
 - Logo: flying black figure, red cape, Earth head showing the Americas, BV monogram. Improve, never change.
-- The crowd hero (`apps/pages/static/pages/img/hero-crowd*.jpg`) and "Amplify Your Altruism" stay. The owner chose on 2026-10-19 to show the archived crowd publicly while its licence is unconfirmed (`docs/PLAN.md`, legal item 9): if a claim or a refusal arrives, replace the two files. Never use the watermarked 2018 "Join the revolution" band image.
+- The crowd hero (`apps/pages/static/pages/img/hero-crowd*.jpg`) and "Amplify Your Altruism" stay (the English source line; each language translates it: owner, 2026-11-17). The owner chose on 2026-10-19 to show the archived crowd publicly while its licence is unconfirmed (`docs/PLAN.md`, legal item 9): if a claim or a refusal arrives, replace the two files. Never use the watermarked 2018 "Join the revolution" band image.
 
 ## Git and security
 - `main` is the integration branch: work on `feat/<slice>`, open a pull request, delete the branch after merge.

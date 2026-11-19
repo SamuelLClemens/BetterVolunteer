@@ -20,8 +20,8 @@ def get(client, market="IL", **query):
     return client.get(reverse("nearme:find"), query)
 
 
-def make(org, title, weekday, hour, hours=3, **fields):
-    start = at(JERUSALEM, weekday, hour)
+def make(org, title, weekday, hour, hours=3, start=None, **fields):
+    start = start or at(JERUSALEM, weekday, hour)
     return day(
         org,
         title,
@@ -76,13 +76,17 @@ def test_the_united_states_does_not_get_the_choice(client, cities, on):
 
 def test_a_day_of_rest_and_the_evening_before_it_are_left_out(client, week, monkeypatch):
     made = week
-    holiday = at(JERUSALEM, WEDNESDAY, 10).astimezone(ZoneInfo(JERUSALEM)).date()
+    # The days around the holiday come from the holiday's own date: at() counts each weekday forward
+    # from today, so on a Wednesday "the Tuesday" would fall after the holiday instead of before it.
+    holiday_start = at(JERUSALEM, WEDNESDAY, 10).astimezone(ZoneInfo(JERUSALEM))
+    holiday = holiday_start.date()
+    eve = holiday_start - timedelta(days=1)
     rest = country.rest("IL")
     monkeypatch.setattr(country, "rest", lambda code: country.Rest(rest.weekly, 16, (holiday,)))
     make(made, "Holiday morning", WEDNESDAY, 10)
-    make(made, "Holiday eve morning", TUESDAY, 10)
-    make(made, "Holiday eve evening", TUESDAY, 17)
-    make(made, "Day after", WEDNESDAY + 1, 10)
+    make(made, "Holiday eve morning", TUESDAY, 10, start=eve)
+    make(made, "Holiday eve evening", TUESDAY, 17, start=eve.replace(hour=17))
+    make(made, "Day after", WEDNESDAY + 1, 10, start=holiday_start + timedelta(days=1))
     names = set(titles(get(client, dow="rest")))
     assert {"Holiday eve morning", "Day after", "Sunday morning"} <= names
     assert names.isdisjoint({"Holiday morning", "Holiday eve evening", "Saturday morning"})
