@@ -133,6 +133,7 @@ def test_the_csv_has_no_email_no_note_and_hours_only_while_the_report_is_open(
     services.save(
         Membership.objects.get(org=org, user=owner), volunteer, found, "driver", "private words"
     )
+    monkeypatch.setattr(report, "is_open", lambda: False)  # on by default since 2026-11-17
     assert (
         seen(client, staff_user, "csv", org).status_code == 403
     )  # staff read, they do not download
@@ -148,6 +149,7 @@ def test_the_hours_report_link_stays_off_until_the_switch_is(
     client, org, owner, volunteer, monkeypatch
 ):
     sign_up(volunteer, past_day(org), came=True)
+    monkeypatch.setattr(report, "is_open", lambda: False)  # on by default since 2026-11-17
     assert "Hours report" not in seen(client, owner, "list", org).content.decode()
     monkeypatch.setattr(report, "is_open", lambda: True)
     assert "Hours report" in seen(client, owner, "list", org).content.decode()

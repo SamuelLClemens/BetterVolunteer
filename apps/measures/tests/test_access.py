@@ -1,4 +1,4 @@
-"""Who may open the measures page: staff only. A visitor, a member and a member on another language's address get the same 404 a missing page gets, the shipped switch is OFF, and the page is in no sitemap or robots file."""
+"""Who may open the measures page: staff only. A visitor, a member and a member on another language's address get the same 404 a missing page gets, the shipped switch is ON (the owner's decision of 2026-11-17), and the page is in no sitemap or robots file."""
 
 from pathlib import Path
 
@@ -16,8 +16,8 @@ def test_the_url_is_the_one_in_the_site_map():
     assert "`/measures/`" in SITE_MAP.read_text(encoding="utf-8")
 
 
-def test_the_shipped_switch_is_off():
-    assert config.settings().enabled is False
+def test_the_shipped_switch_is_on():
+    assert config.settings().enabled is True
 
 
 def test_a_visitor_gets_the_404_a_missing_page_gets(client, on):

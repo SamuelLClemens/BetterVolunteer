@@ -99,10 +99,19 @@ def test_skills_show_once_a_fifth_of_the_opportunities_name_one(client, world, m
     assert titles(find(client, skill="tutoring")) == ["Ongoing website help"]
 
 
-def test_families_and_teens_stay_off_until_the_switch_is_on(client, world):
+def test_families_and_teens_stay_off_while_the_switch_is_off(client, world, monkeypatch):
+    from apps.nearme.find import config
+
+    monkeypatch.setattr(config, "settings", lambda: config.Settings())  # the code default: both off
     response = find(client, good=["teens", "families"])
     assert response.context["find"].good == [] and len(titles(response)) == 9
     assert set(counts(response, "good")) == {"groups", "access"}
+
+
+def test_families_and_teens_are_on_in_the_shipped_data(client, world):
+    """The owner switched both on on 2026-11-17, ahead of legal item 115."""
+    response = find(client, good=["teens", "families"])
+    assert set(response.context["find"].good) == {"teens", "families"}
 
 
 def test_counts_show_what_choosing_a_value_adds(client, world):
