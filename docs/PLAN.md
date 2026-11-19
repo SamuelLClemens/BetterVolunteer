@@ -313,17 +313,21 @@ free allowance. Each step is taken only when its trigger is measured.
     `apps/core/static/core/img/logo-interim.png` and `logo-interim-96.png` entered this repository on 2026-10-12
     (slice A1); the 2017 mock-ups show a logo in the header (`docs/MOCKUPS.md`), whether this figure is unknown.
     Found, 2026-11-18 and 2026-11-19 (details in `docs/RESEARCH.md` section 4): the body and cape match a clip-art
-    image on Clker.com, page `http://www.clker.com/clipart-super-hero-red-cape.html`, files
-    `http://www.clker.com/cliparts/g/z/S/G/M/E/super-hero-red-cape.svg` and `.../super-hero-red-cape-hi.png`, shared by
-    the user name HUNNYNUT on 10 May 2011, labelled royalty free and public domain, with no author or source given. A
-    reverse-image search found it on 2026-11-18; its oldest copy (2010-11-20) is older than that upload. Clker's terms
-    (Internet Archive copy of 2026-11-16) rest the public-domain label on the uploader's certification, give no
-    warranty, and list four prohibited uses (demeaning, hateful, sexual and unlawful content) that name no logo or
-    trademark. The earliest file on the owner's Mac is `BV LOGO 2022.png`, saved from Preview on 2022-02-03 and
-    byte-identical to the interim logo; it names no tool. Unknown (owner to supply): who changed the head, when, and
-    with which tool, including any designer, contractor or AI tool; where the Earth image came from; the date the owner
-    found the clip art; any written assignment; the first public use (the 2018 Facebook page is the earliest this
-    repository knows of). Searches: `docs/RESEARCH.md` section 4 (no "Better Volunteer" mark found in the US or Israel; similar marks
+    image on Clker.com. The closest match is the page `http://www.clker.com/clipart-super-hero-red-cape.html` and the
+    file `http://www.clker.com/cliparts/g/z/S/G/M/E/super-hero-red-cape-hi.png`, found by a reverse-image search on
+    2026-11-18. It is shared by the user name HUNNYNUT and dated `05-10-2011` (10 May or 5 October 2011; the page does
+    not say which), labelled royalty free and public domain, with no author or source. Clker's terms (archive copy of
+    2026-11-16) rest the public-domain label on the uploader's certification, give no warranty, and list four
+    prohibited uses (demeaning, hateful, sexual and unlawful content) that name no logo or trademark. Clker's FAQ
+    (archive copy of 2026-10-01) says anyone may use its images, including as a logo, and recommends building a new
+    logo on them that the user can claim and protect. TinEye's oldest copy (2010-11-20, a blue variant on a blog)
+    predates this upload. The earliest matching file found on the owner's Mac is `BV LOGO 2022.png` (file dated
+    2022-02-03), byte-identical to the interim logo, which names no tool.
+    Owner's answers, 2026-11-19: the owner does not remember the tool used for the head, where the Earth image came
+    from, or the date the clip art was found, so these stay unknown. The owner's statement of 2026-10-30 says the owner
+    made the change; whether a designer, contractor or AI tool took part was not stated. Unknown (owner to supply): any
+    written assignment; the first public use (the 2018 Facebook page is the earliest this repository knows of).
+    Searches: `docs/RESEARCH.md` section 4 (no "Better Volunteer" mark found in the US or Israel; similar marks
     listed). Questions: may the current figure be used and registered; if not, what an original figure keeping the
     concept (flying figure, red cape, Earth head, BV monogram) would need; what registering the names and a figure
     would take in the US and Israel, and in which classes. Item 1 stays first. Decision (owner, 2026-11-18): "we don't
