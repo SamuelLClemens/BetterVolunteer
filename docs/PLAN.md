@@ -312,13 +312,25 @@ free allowance. Each step is taken only when its trigger is measured.
     online and augmented it with a different (world head)". Known: the interim logo files
     `apps/core/static/core/img/logo-interim.png` and `logo-interim-96.png` entered this repository on 2026-10-12
     (slice A1); the 2017 mock-ups show a logo in the header (`docs/MOCKUPS.md`), whether this figure is unknown.
-    Unknown (owner to supply): the original image's address, author and licence; the date it was found; who changed
-    the head, when, and with which tool, including any designer, contractor or AI tool; where the Earth image came
-    from; any written assignment; the first public use (the 2018 Facebook page is the earliest this repository knows
-    of). Searches: `docs/RESEARCH.md` section 4 (no "Better Volunteer" mark found in the US or Israel; similar marks
+    Found, 2026-11-18 and 2026-11-19 (details in `docs/RESEARCH.md` section 4): the body and cape match a clip-art
+    image on Clker.com, page `http://www.clker.com/clipart-super-hero-red-cape.html`, files
+    `http://www.clker.com/cliparts/g/z/S/G/M/E/super-hero-red-cape.svg` and `.../super-hero-red-cape-hi.png`, shared by
+    the user name HUNNYNUT on 10 May 2011, labelled royalty free and public domain, with no author or source given. A
+    reverse-image search found it on 2026-11-18; its oldest copy (2010-11-20) is older than that upload. Clker's terms
+    (Internet Archive copy of 2026-11-16) rest the public-domain label on the uploader's certification, give no
+    warranty, and list four prohibited uses (demeaning, hateful, sexual and unlawful content) that name no logo or
+    trademark. The earliest file on the owner's Mac is `BV LOGO 2022.png`, saved from Preview on 2022-02-03 and
+    byte-identical to the interim logo; it names no tool. Unknown (owner to supply): who changed the head, when, and
+    with which tool, including any designer, contractor or AI tool; where the Earth image came from; the date the owner
+    found the clip art; any written assignment; the first public use (the 2018 Facebook page is the earliest this
+    repository knows of). Searches: `docs/RESEARCH.md` section 4 (no "Better Volunteer" mark found in the US or Israel; similar marks
     listed). Questions: may the current figure be used and registered; if not, what an original figure keeping the
     concept (flying figure, red cape, Earth head, BV monogram) would need; what registering the names and a figure
-    would take in the US and Israel, and in which classes. Item 1 stays first.
+    would take in the US and Israel, and in which classes. Item 1 stays first. Decision (owner, 2026-11-18): "we don't
+    need to get Omri and Omers permission It is mine to make"; this is the owner's decision, not a legal answer, and no
+    yes-or-no part of this item has an answer on file. The owner has not yet said which route to take (keep the figure
+    as the interim logo; start B1, TR2 and TR3 on it; or redraw it as original artwork first), so those slices stay
+    held until the owner says.
 21. Location at intervals and missed check-out recovery (H4; extends item 5, C7): while checked in with the page open,
     the position is read every 10 minutes, compared with the venue and dropped; each check-in keeps only the counts of
     readings inside, outside and unavailable and the time of the last inside reading; a missed check-out may end at
