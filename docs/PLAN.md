@@ -312,13 +312,30 @@ free allowance. Each step is taken only when its trigger is measured.
     online and augmented it with a different (world head)". Known: the interim logo files
     `apps/core/static/core/img/logo-interim.png` and `logo-interim-96.png` entered this repository on 2026-10-12
     (slice A1); the 2017 mock-ups show a logo in the header (`docs/MOCKUPS.md`), whether this figure is unknown.
-    Unknown (owner to supply): the original image's address, author and licence; the date it was found; who changed
-    the head, when, and with which tool, including any designer, contractor or AI tool; where the Earth image came
-    from; any written assignment; the first public use (the 2018 Facebook page is the earliest this repository knows
-    of). Searches: `docs/RESEARCH.md` section 4 (no "Better Volunteer" mark found in the US or Israel; similar marks
+    Found, 2026-11-18 and 2026-11-19 (details in `docs/RESEARCH.md` section 4): the body and cape match a clip-art
+    image on Clker.com. The closest match is the page `http://www.clker.com/clipart-super-hero-red-cape.html` and the
+    file `http://www.clker.com/cliparts/g/z/S/G/M/E/super-hero-red-cape-hi.png`, found by a reverse-image search on
+    2026-11-18. It is shared by a Clker user (name omitted) and dated `05-10-2011` (10 May or 5 October 2011; the page does
+    not say which), labelled royalty free and public domain, with no author or source. Clker's terms (archive copy of
+    2026-11-16) rest the public-domain label on the uploader's certification, give no warranty, and list four
+    prohibited uses (demeaning, hateful, sexual and unlawful content) that name no logo or trademark. Clker's FAQ
+    (archive copy of 2026-10-01) says anyone may use its images, including as a logo, and recommends building a new
+    logo on them that the user can claim and protect. TinEye's oldest copy (2010-11-20, a blue variant on a blog)
+    predates this upload. The earliest matching file found on the owner's Mac is `BV LOGO 2022.png` (file dated
+    2022-02-03), byte-identical to the interim logo, which names no tool.
+    Owner's answers, 2026-11-19: the owner does not remember the tool used for the head, where the Earth image came
+    from, or the date the clip art was found, so these stay unknown. The owner's statement of 2026-10-30 says the owner
+    made the change; whether a designer, contractor or AI tool took part was not stated. Unknown (owner to supply): any
+    written assignment; the first public use (the 2018 Facebook page is the earliest this repository knows of).
+    Searches: `docs/RESEARCH.md` section 4 (no "Better Volunteer" mark found in the US or Israel; similar marks
     listed). Questions: may the current figure be used and registered; if not, what an original figure keeping the
     concept (flying figure, red cape, Earth head, BV monogram) would need; what registering the names and a figure
-    would take in the US and Israel, and in which classes. Item 1 stays first.
+    would take in the US and Israel, and in which classes. Item 1 stays first. Decision (owner, 2026-11-18): "we don't
+    need to get Omri and Omers permission It is mine to make"; this is the owner's decision, not a legal answer, and no
+    yes-or-no part of this item has an answer on file. Decision (owner, 2026-11-19): keep the figure as the interim
+    logo. The owner's words: "we all agree to keep the logo" (reported by the owner; not a legal answer; counsel's answer
+    is still open). B1, TR2 and TR3 stay held under the gates above until the owner records a decision to start them
+    ahead of counsel's answer.
 21. Location at intervals and missed check-out recovery (H4; extends item 5, C7): while checked in with the page open,
     the position is read every 10 minutes, compared with the venue and dropped; each check-in keeps only the counts of
     readings inside, outside and unavailable and the time of the last inside reading; a missed check-out may end at
