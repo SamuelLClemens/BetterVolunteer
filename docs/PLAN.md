@@ -332,9 +332,10 @@ free allowance. Each step is taken only when its trigger is measured.
     concept (flying figure, red cape, Earth head, BV monogram) would need; what registering the names and a figure
     would take in the US and Israel, and in which classes. Item 1 stays first. Decision (owner, 2026-11-18): "we don't
     need to get Omri and Omers permission It is mine to make"; this is the owner's decision, not a legal answer, and no
-    yes-or-no part of this item has an answer on file. The owner has not yet said which route to take (keep the figure
-    as the interim logo; start B1, TR2 and TR3 on it; or redraw it as original artwork first), so those slices stay
-    held until the owner says.
+    yes-or-no part of this item has an answer on file. Decision (owner, 2026-11-19): keep the figure as the interim
+    logo. The owner's words: "we all agree to keep the logo" (reported by the owner; not a legal answer; counsel's answer
+    is still open). B1, TR2 and TR3 stay held under the gates above until the owner records a decision to start them
+    ahead of counsel's answer.
 21. Location at intervals and missed check-out recovery (H4; extends item 5, C7): while checked in with the page open,
     the position is read every 10 minutes, compared with the venue and dropped; each check-in keeps only the counts of
     readings inside, outside and unavailable and the time of the last inside reading; a missed check-out may end at
