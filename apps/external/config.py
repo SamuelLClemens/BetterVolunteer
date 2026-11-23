@@ -49,6 +49,11 @@ def provider_on(name):
 
 
 def providers_on():
+    """The public-data sources this deploy fetches. The Israeli deploy (BV_COUNTRY=IL) never fetches the United States National Park Service; a deploy serving the United States, or both markets, does as before."""
+    from apps.core import markets  # noqa: PLC0415  (apps.core.markets imports apps.orgs; a module-level import would couple config to the models)
+
+    if markets.instance() == "IL":
+        return []
     return [name for name in ("nps",) if provider_on(name)]
 
 
