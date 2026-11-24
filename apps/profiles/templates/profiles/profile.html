@@ -1,14 +1,14 @@
-{# The contributions profile: name, fruit badge, level and the wide thermometer, stat tiles from verified hours, badges, and (on the owner's own page) who may see it and the share card. A public page also carries Open Graph tags so a shared link previews (they replace the shell's default `social` block, so a private page carries none); every profile page is noindex. #}
+{# The contributions profile: name, fruit badge, level and the wide thermometer, stat tiles from verified hours, badges, skills and endorsements, each drawn only when the viewer may see its section (`shown`, PV1), and (on the owner's own page) who may see it and the share card. A page a visitor may open carries Open Graph tags from what a visitor sees (they replace the shell's default `social` block, so any other page carries none); every profile page is noindex. #}
 {% extends "core/base.html" %}
 {% load i18n static ratings safety messaging_tags skills_tags %}
-{% block title %}{% if owner_view %}{% translate "My profile" %} · {{ block.super }}{% else %}{{ og.title }}{% endif %}{% endblock %}
-{% block description %}{% if owner_view %}{{ block.super }}{% else %}{{ og.description }}{% endif %}{% endblock %}
+{% block title %}{% if owner_view %}{% translate "My profile" %} · {{ block.super }}{% else %}{{ title }}{% endif %}{% endblock %}
+{% block description %}{% if owner_view or not description %}{{ block.super }}{% else %}{{ description }}{% endif %}{% endblock %}
 {% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
-{% block social %}{% if profile.is_public and not owner_view %}<meta property="og:type" content="profile">
+{% block social %}{% if og and not owner_view %}<meta property="og:type" content="profile">
   <meta property="og:site_name" content="{% translate 'Better Volunteer' %}">
   <meta property="og:title" content="{{ og.title }}">
-  <meta property="og:description" content="{{ og.description }}">
-  <meta property="og:url" content="{{ share_url }}">
+  {% if og.description %}<meta property="og:description" content="{{ og.description }}">
+  {% endif %}  <meta property="og:url" content="{{ share_url }}">
   <meta property="og:image" content="{{ og.image }}">
   {% if og.size %}<meta property="og:image:width" content="{{ og.size }}">
   <meta property="og:image:height" content="{{ og.size }}">
@@ -17,15 +17,15 @@
 {% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'profiles/thermo.css' %}"><link rel="stylesheet" href="{% static 'profiles/profile.css' %}"><link rel="stylesheet" href="{% static 'ratings/ratings.css' %}"><link rel="stylesheet" href="{% static 'safety/safety.css' %}"><link rel="stylesheet" href="{% static 'profiles/pictures.css' %}"><link rel="stylesheet" href="{% static 'events/events.css' %}">{% endblock %}
 {% block main_class %}profile-page{% endblock %}
 {% block content %}
-{% if is_owner and not owner_view %}<div class="section profile-section"><p class="profile-note" role="note">{% if profile.is_public %}{% translate "This is how others see your profile." %}{% else %}{% translate "Only you can see this page, because your profile is private." %}{% endif %} <a href="{% url 'profiles:me' %}">{% translate "Back to my profile" %}</a></p></div>{% endif %}
+{% if is_owner and not owner_view %}<div class="section profile-section"><p class="profile-note" role="note">{% if visitors_see %}{% translate "This is how others see your profile." %}{% elif reach == "connections" %}{% translate "Only you and your connections can see this page." %}{% elif reach == "chosen" %}{% translate "Only you and the connections on your chosen lists can see this page." %}{% else %}{% translate "Only you can see this page, because your profile is private." %}{% endif %} <a href="{% url 'profiles:me' %}">{% translate "Back to my profile" %}</a></p></div>{% endif %}
 
 {% if is_owner %}{% hidden_notice user %}{% endif %}
 <article class="profile" aria-labelledby="page-title">
   {% include "profiles/_header.html" %}
   {% include "profiles/_tiles.html" %}
   {% include "profiles/_badges.html" %}
-  {% profile_skills profile.user owner_view %}
-  {% profile_endorsements profile.user owner_view %}
+  {% if "skills" in shown %}{% profile_skills profile.user owner_view %}{% endif %}
+  {% if "endorsements" in shown %}{% profile_endorsements profile.user owner_view %}{% endif %}
   {% if owner_view %}{% include "profiles/_pictures.html" %}{% include "profiles/_visibility.html" %}{% include "profiles/_share.html" %}
   {% elif not is_owner %}{% include "profiles/_join.html" %}{% message_member profile %}{% report_profile profile.handle %}{% include "profiles/_report_images.html" %}{% endif %}
 </article>

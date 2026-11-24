@@ -158,7 +158,7 @@ def page(user, invite_url):
             : limits().max_suggestions
         ]
         hidden = _hidden_by(user)
-        people = {person.pk: person for person in meet.cards(suggested + followed + hidden)}
+        people = {person.pk: person for person in meet.cards(suggested + followed + hidden, user)}
 
         def pick(ids):
             return [people[pk] for pk in ids if pk in people]
@@ -180,7 +180,7 @@ def page(user, invite_url):
 def home_card(user):
     """Member home's community card: the switch and up to four people met."""
     on = meet.is_discoverable(user)
-    return Community(on, meet.cards(meet.met_ids(user, limit=HOME_SHOWN)) if on else [])
+    return Community(on, meet.cards(meet.met_ids(user, limit=HOME_SHOWN), user) if on else [])
 
 
 @accounts.exporter("social")

@@ -2,6 +2,7 @@
 
 import pytest
 
+from apps.audience.tests.conftest import world  # noqa: F401  (the owner Iris and the eight viewers of PV1)
 from apps.levels.tests.conftest import (  # noqa: F401  (fixtures and helper shared with the levels tests)
     admin_user,
     climber,
@@ -31,3 +32,18 @@ def public_vera(request):
     vera = request.getfixturevalue("volunteer")
     services.set_visibility(vera, "public")
     return services.profile_for(vera)
+
+
+def share(scene, audience):
+    """Iris's whole profile for one audience of PV1: C10's choice for Only me and Public, every section for the two in between (lists: Family)."""
+    from apps.audience.models import CHOSEN, PUBLIC  # noqa: PLC0415
+    from apps.profiles import sections  # noqa: PLC0415
+
+    for key in sections.KEYS:
+        sections.set_section(scene.owner, key, None)
+    services.set_visibility(scene.owner, "public" if audience == PUBLIC else "private")
+    if audience not in ("only_me", PUBLIC):
+        lists = [scene.family.pk] if audience == CHOSEN else []
+        for key in sections.KEYS:
+            sections.set_section(scene.owner, key, audience, lists)
+    return services.profile_for(scene.owner)

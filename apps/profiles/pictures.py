@@ -1,4 +1,4 @@
-"""The photo (1:1) and banner (3:1) of a profile (E1b): add, replace and remove them, which of them a viewer sees, and the rule that lets a public profile's pictures be fetched. Storing, re-encoding and the crop itself are `apps.media`; the image is public only while its profile is."""
+"""The photo (1:1) and banner (3:1) of a profile (E1b): add, replace and remove them, which of them a viewer sees, and the rule that lets them be fetched. Storing, re-encoding and the crop itself are `apps.media`; each picture follows the audience of its section (photo or banner, PV1)."""
 
 from collections import namedtuple
 
@@ -9,7 +9,7 @@ from apps.media import crop
 from apps.media import services as media
 from apps.safety import hide
 
-from . import services
+from . import sections, services
 from .models import Profile
 
 SPECS = {
@@ -34,30 +34,27 @@ def _live(image):
     return image if image is not None and image.removed is None and image.key else None
 
 
-def shown(profile, viewer):
-    """The photo and banner this viewer may see on this profile's page. The owner sees both always (a hidden one comes with its notice); anyone else only while the profile is public and the image not hidden by our team. The caller has already checked that the viewer may open the page."""
+def shown(profile, viewer, visible=None):
+    """The photo and banner this viewer may see on this profile's page. The owner sees both always (a hidden one comes with its notice); anyone else only the ones whose section they may see (`visible`, from sections.visible, read here when not given) and never one our team hid."""
     if not enabled():
         return Shown(None, None)
-    owner = viewer.is_authenticated and viewer.pk == profile.user_id
+    owner = viewer is not None and viewer.is_authenticated and viewer.pk == profile.user_id
+    keys = sections.visible(viewer, profile) if visible is None and not owner else visible
     found = []
     for kind in KINDS:
         image = _live(getattr(profile, kind))
-        if (
-            image is not None
-            and not owner
-            and not (profile.is_public and not hide.is_hidden(image))
-        ):
+        if image is not None and not owner and (kind not in keys or hide.is_hidden(image)):
             image = None
         found.append(image)
     return Shown(*found)
 
 
 def can_fetch(image, viewer):
-    """The rule `apps.media` asks for kinds "photo" and "banner" (registered at start-up): the picture the owner's profile uses now, and only for those who may open that profile as it is for them (public, account active, not hidden). A picture no profile uses is nobody's but its owner's. Hidden pictures never get here (media checks that first)."""
+    """The rule `apps.media` asks for kinds "photo" and "banner" (registered at start-up): the picture the owner's profile uses now, for those who may see its section (sections.visible: the audience, the account active, the profile not hidden). A picture no profile uses is nobody's but its owner's. Hidden pictures never get here (media checks that first)."""
     profile = Profile.objects.select_related("user").filter(user_id=image.owner_id).first()
     if profile is None or getattr(profile, f"{image.kind}_id") != image.pk:
         return False
-    return services.can_view(viewer, profile)
+    return image.kind in sections.visible(viewer, profile)
 
 
 def set_picture(user, kind, upload, post):

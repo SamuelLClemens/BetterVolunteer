@@ -1,20 +1,20 @@
-"""Profile rules: who may see a profile (the owner always; everyone else only while the owner has made it public), the numbers on the page worked out from verified hours, and the badges they earn."""
+"""Profile rules: who may open a profile and see each section (the one rule of apps.audience, through sections.py), the profile's own audience, the numbers on the page worked out from verified hours, and the badges they earn."""
 
 import secrets
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from django.db import IntegrityError, transaction
 from django.db.models import Count, Sum
 from django.utils import timezone
 
 from apps.accounts import services as accounts
+from apps.audience import services as audience
 from apps.events.models import EventCause
 from apps.hours.models import HourEntry
 from apps.levels import services as levels
-from apps.safety import hide
 from apps.social import invite
 
-from . import badges, thermometer
+from . import badges, sections, thermometer
 from .models import PUBLIC, VISIBILITIES, Profile
 
 HANDLE_ALPHABET = (
@@ -53,17 +53,17 @@ def find(handle):
     )
 
 
-def can_view(viewer, profile):
-    """The owner always; anyone else (a visitor included, staff too) only while the profile is public, the account active and the page not hidden by our team (E3a)."""
-    if viewer is not None and viewer.is_authenticated and viewer.pk == profile.user_id:
-        return True
-    return profile.visibility == PUBLIC and profile.user.is_active and not hide.is_hidden(profile)
+def can_view(viewer, profile, found=None):
+    """Whether this viewer may open the profile page: the owner always; anyone else while they may see at least one section (sections.visible), so a profile they may see nothing of answers like an unknown handle. A closed account or a page our team hid (E3a) is the owner's alone; staff have no back door."""
+    return bool(sections.visible(viewer, profile, found))
 
 
 def set_visibility(user, visibility):
-    """The owner chooses who sees the profile; anything but the listed choices is refused."""
+    """The owner chooses who sees the profile, which every section without an audience of its own follows: only them, or anyone with the link (never for a minor: a minor's item is never Public). Anything else is refused (ValueError) and changes nothing."""
     if visibility not in dict(VISIBILITIES):
         raise ValueError(f"Unknown visibility: {visibility!r}")
+    if visibility == PUBLIC and PUBLIC not in dict(audience.choices_for(user)):
+        raise ValueError("A minor's profile is never public")
     profile = profile_for(user)
     if profile.visibility != visibility:
         profile.visibility = visibility
@@ -116,46 +116,70 @@ def stats_for(user):
 
 @dataclass(frozen=True)
 class ProfileView:
-    """What the profile page shows for one person."""
+    """What the profile page shows of one person to one viewer: a part the viewer may not see is empty or None."""
 
     profile: Profile
-    name: str  # "" when the person has not set a name
-    initials: str  # up to two letters for the round avatar
-    standing: levels.Standing
-    thermometer: thermometer.Thermometer
-    stats: Stats
+    name: str  # "" when the person has not set a name or the viewer may not see it
+    initials: str  # up to two letters for the round avatar; "" whenever the name is
+    standing: levels.Standing | None  # the level, None when hidden
+    thermometer: thermometer.Thermometer | None
+    stats: Stats | None  # the Contributions tiles, None when hidden
     earned: list
     goal: tuple | None  # (badge, tier, value) the member is working towards, or None
 
 
-def build(profile):
-    """Everything the page shows for this profile's owner, in five queries once the profile is loaded."""
+def build(profile, shown=sections.ALL):
+    """What the page shows of this profile to a viewer who may see the sections in `shown`, in at most five queries once the profile is loaded. A part outside `shown` is never computed, so no template can leak it."""
     user = profile.user
-    minutes_stats = stats_for(user)
-    standing = levels.standing_for(minutes_stats.minutes)
-    dates = _verified(user).values_list("worked_on", flat=True).distinct()
-    values = badges.values_for(dates)
-    values["people_invited"] = invite.people_joined(user)  # the Connector badge (C12)
+    name = user.display_name.strip() if sections.NAME in shown else ""
+    counted = stats_for(user) if {sections.LEVEL, sections.STATS} & set(shown) else None
+    standing = levels.standing_for(counted.minutes) if sections.LEVEL in shown else None
+    earned, goal = [], None
+    if sections.BADGES in shown:
+        dates = _verified(user).values_list("worked_on", flat=True).distinct()
+        values = badges.values_for(dates)
+        values["people_invited"] = invite.people_joined(user)  # the Connector badge (C12)
+        earned, goal = badges.earned(values), badges.next_goal(values)
     return ProfileView(
         profile=profile,
-        name=user.display_name.strip(),
-        initials="".join(word[0] for word in user.display_name.split()[:2]).upper(),
+        name=name,
+        initials="".join(word[0] for word in name.split()[:2]).upper(),
         standing=standing,
-        thermometer=thermometer.build(standing),
-        stats=minutes_stats,
-        earned=badges.earned(values),
-        goal=badges.next_goal(values),
+        thermometer=thermometer.build(standing) if standing else None,
+        stats=counted if sections.STATS in shown else None,
+        earned=earned,
+        goal=goal,
+    )
+
+
+def mask(view, shown):
+    """The same view with every part outside `shown` taken out (the link preview keeps only what a visitor may see)."""
+    named, level, badged = sections.NAME in shown, sections.LEVEL in shown, sections.BADGES in shown
+    return replace(
+        view,
+        name=view.name if named else "",
+        initials=view.initials if named else "",
+        standing=view.standing if level else None,
+        thermometer=view.thermometer if level else None,
+        stats=view.stats if sections.STATS in shown else None,
+        earned=view.earned if badged else [],
+        goal=view.goal if badged else None,
     )
 
 
 @accounts.exporter("profile")
 def export(user):
-    """Part of "Download my data": the handle and who can see the profile, if one was ever opened."""
+    """Part of "Download my data": the handle, who can see the profile and each section's own audience (with the names of the lists chosen), if a profile was ever opened."""
     profile = Profile.objects.filter(user=user).first()
     if profile is None:
         return None
+    rows = profile.sections.prefetch_related("lists").order_by("key")
     return {
         "handle": profile.handle,
         "visibility": profile.visibility,
+        "sections": {
+            row.key: {"audience": row.audience, "lists": sorted(n.name for n in row.lists.all())}
+            for row in rows
+        },
         "public_since": profile.public_since.isoformat() if profile.public_since else None,
     }

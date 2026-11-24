@@ -1,13 +1,27 @@
-"""A member's profile settings: a random public handle and who may see the page (private until the member chooses otherwise). The numbers on the page are computed from verified hours, never stored."""
+"""A member's profile settings: a random public handle, who may see the page (C10: private until the member chooses otherwise, which every section follows) and the audience of each section that has one of its own (PV1). The numbers on the page are computed from verified hours, never stored."""
 
 from django.conf import settings
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
-PRIVATE, PUBLIC = "private", "public"
+from apps.audience.models import ONLY_ME, PUBLIC, Shared
+
+PRIVATE = "private"  # C10's word for Only me; PUBLIC is the same word in C10 and in apps.audience
 VISIBILITIES = [
     (PRIVATE, _("Only me")),
     (PUBLIC, _("Anyone with the link")),
+]
+
+# The parts of a profile page, each with an audience (apps/profiles/sections.py decides who sees which).
+SECTIONS = [
+    ("name", _("Name")),
+    ("photo", _("Photo")),
+    ("banner", _("Banner")),
+    ("level", _("Level and thermometer")),
+    ("stats", _("Contributions")),
+    ("badges", _("Badges")),
+    ("skills", _("Skills")),
+    ("endorsements", _("Endorsements")),
 ]
 
 
@@ -18,6 +32,7 @@ class Profile(models.Model):
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="member_profile"
     )
     handle = models.CharField(max_length=20, unique=True)  # random, never the name or the email
+    # C10's choice, unchanged so the migration only adds: every section without an audience of its own follows it (PV1).
     visibility = models.CharField(max_length=10, choices=VISIBILITIES, default=PRIVATE)
     public_since = models.DateTimeField(
         null=True, blank=True
@@ -38,8 +53,24 @@ class Profile(models.Model):
         return self.handle
 
     @property
-    def is_public(self):
-        return self.visibility == PUBLIC
+    def audience(self):
+        """C10's choice as an audience of apps.audience: Public when public, Only me otherwise (anything unknown hides)."""
+        return PUBLIC if self.visibility == PUBLIC else ONLY_ME
+
+
+class ProfileSection(Shared):
+    """A section of the profile with an audience of its own (and, for Chosen connections, its lists). A section without a row follows the profile's audience."""
+
+    profile = models.ForeignKey(Profile, on_delete=models.CASCADE, related_name="sections")
+    key = models.CharField(max_length=16, choices=SECTIONS)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["profile", "key"], name="profiles_one_row_per_section")
+        ]
+
+    def __str__(self):
+        return f"{self.profile_id} · {self.key}: {self.audience}"
 
 
 class MemberSkill(models.Model):

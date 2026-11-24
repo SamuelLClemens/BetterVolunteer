@@ -10,7 +10,7 @@ from django.utils.translation import gettext as _
 from apps.accounts.models import User
 from apps.hours.models import HourEntry
 from apps.levels import services as levels
-from apps.profiles.models import PUBLIC, Profile
+from apps.profiles import sections
 
 from .limits import limits
 from .models import Hidden, Preference
@@ -25,7 +25,7 @@ class Person:
     name: str
     initials: str
     level: object  # a levels.ladder.Level
-    profile_handle: str  # "" unless that person made their profile public
+    profile_handle: str  # "" unless the viewer may open that person's profile (PV1)
 
 
 def is_discoverable(user):
@@ -83,8 +83,8 @@ def met_ids(user, window=True, limit=None):
     return [row["user_id"] for row in (grouped[:limit] if limit else grouped)]
 
 
-def cards(ids):
-    """Cards for these people in the order given, in three queries: only active accounts that opted in are drawn."""
+def cards(ids, viewer=None):
+    """Cards for these people in the order given, in a fixed number of queries: only active accounts that opted in are drawn, and a card links to a profile only when `viewer` may open it (one rule, apps.audience; no viewer reads as a visitor)."""
     ids = list(ids)
     if not ids:
         return []
@@ -100,11 +100,7 @@ def cards(ids):
         .annotate(total=Sum("minutes"))
         .values_list("user_id", "total")
     )
-    handles = dict(
-        Profile.objects.filter(user_id__in=list(users), visibility=PUBLIC).values_list(
-            "user_id", "handle"
-        )
-    )
+    handles = {pk: handle for pk, (handle, _keys) in sections.many(viewer, users).items()}
     people = []
     for pk in ids:
         user = users.get(pk)

@@ -115,6 +115,18 @@ def for_owner(user):
     return told
 
 
+def hidden_profile_ids(ids):
+    """Of these profile ids, the ones hidden now (their newest line says so), in one query: `is_hidden` for a list (PV1)."""
+    newest = (
+        HideLine.objects.filter(profile_id__in=ids)
+        .values("profile")
+        .annotate(newest=Max("id"))
+        .values("newest")
+    )
+    rows = HideLine.objects.filter(pk__in=newest, to_hidden=True)
+    return set(rows.values_list("profile_id", flat=True))
+
+
 def newest_line_ids():
     """The id of each item's newest line (the state of every item staff ever touched), for the admin's lists."""
     ids = []

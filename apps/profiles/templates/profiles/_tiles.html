@@ -1,5 +1,5 @@
-{# Stat tiles built only from records that exist today: verified hours, days volunteered, nonprofits and causes. Reviews, endorsements, people invited and benefits donated get tiles when their slices exist. #}
-{% load i18n %}<section class="section profile-section" aria-labelledby="tiles-title">
+{# Stat tiles built only from records that exist today: verified hours, days volunteered, nonprofits and causes; drawn only when the viewer may see the Contributions section. Reviews, endorsements, people invited and benefits donated get tiles when their slices exist. #}
+{% load i18n %}{% if view.stats %}<section class="section profile-section" aria-labelledby="tiles-title">
   <h2 id="tiles-title">{% translate "Contributions" %}</h2>
   <ul class="profile-tiles">
     <li class="tile"><div class="stat"><span class="stat-figure">{{ view.stats.hours }}</span><span class="stat-label">{% translate "Verified hours" %}</span></div></li>
@@ -12,4 +12,4 @@
     <p>{% translate "Only hours a nonprofit verifies count here." %} <a href="{% url 'hours:new' %}">{% translate "Log hours" %}</a> · <a href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a></p>
     {% else %}<h3>{% translate "No verified hours yet" %}</h3>{% endif %}
   </div>{% endif %}
-</section>
+</section>{% endif %}

@@ -14,6 +14,7 @@ Tools on every sandbox page: **Sign in as** (also a private link for each person
 3. Open Explore, then a volunteer day in Austin. Expected: the day shows its roles and places left; Nora is already signed up for "Sort and pack donations".
 4. Open Inbox. Expected: a welcome message from Gus Gardener.
 5. Open Quests. Expected: first steps listed, nothing completed.
+6. Open `/en/u/sam-seasoned/`. Expected: Sam's name and level, and his Contributions (Nora is his connection); no Skills and no Endorsements.
 
 ## Seasoned volunteer (Sam Seasoned)
 1. Sign in as Sam. Expected: member home with a high fruit level (level 16, 1,280 verified hours) and Active membership.
@@ -23,6 +24,9 @@ Tools on every sandbox page: **Sign in as** (also a private link for each person
 5. Open Profile. Expected: an endorsement from Cora Coordinator for Reliable and Teamwork.
 6. Open Quests and Passport. Expected: causes Food, Housing and Education followed; verified hours move the quests.
 7. Open Inbox. Expected: a thread with Cora about the Saturday crew.
+8. Open Profile. Expected: everything on your own page, Contributions, Skills and Endorsements included; under "Who can see your profile", Anyone with the link is chosen.
+9. Tap "Open the page as others see it". Expected: "This is how others see your profile." with the name and level, and no Contributions, Skills or Endorsements (what a visitor sees).
+10. Sign out and open `/en/u/sam-seasoned/`. Expected: the same as step 9, without the note.
 
 ## Teen volunteer, 16
 Not built yet: it arrives with slice PV1 (the age band). No lines until then.
@@ -34,18 +38,21 @@ Not built yet: it arrives with slice PV1 (the age band). No lines until then.
 4. Open Volunteers. Expected: Sam, Maya and Nora listed with their days; add a tag and a private note. Expected: both are saved.
 5. Open the organisation's reviews. Expected: Sam's review, with the reply already there.
 6. Open the Outbox after step 2. Expected: a notice email to Maya if she has email notices on.
+7. Open `/en/u/sam-seasoned/`. Expected: Sam's name, level, Contributions and Skills (Cora is his connection and on his list Food bank crew); no Endorsements. Then open Volunteers and Sam. Expected: Teamwork among his skills.
 
 ## Business owner (Bea Brewer, Sunrise Cafe)
 1. Sign in as Bea. Expected: the cafe's dashboard (a business).
 2. Open Offers. Expected: the pledge is live with the base discount.
 3. Open Scan. Expected: the scan page opens (a card from Sam's Member card is accepted once).
 4. Open Team. Expected: Bea is the only owner; invite an address and open the Outbox. Expected: the invitation email is in the Outbox.
+5. Open `/en/u/sam-seasoned/`. Expected: only Sam's name and level: running a business opens nothing more.
 
 ## Company lead (Leo Lead, Open Doors Careers)
 1. Sign in as Leo. Expected: the dashboard of Open Doors Careers.
 2. Open the organisation's job openings. Expected: three openings (full-time, internship, and a remote contract).
 3. Close one opening. Expected: it leaves the public Jobs page.
 4. Open `/en/jobs/` signed out. Expected: the remaining openings, each linking out to the organisation's own page.
+5. Sign in as Leo again and open `/en/u/sam-seasoned/`. Expected: only Sam's name and level: Leo asked Sam to connect, and a request is not a connection.
 
 ## Staff moderator (Sol Moderator)
 1. Sign in as Sol. Expected: member home; the admin at `/en/admin/` opens (staff).
@@ -53,6 +60,7 @@ Not built yet: it arrives with slice PV1 (the age band). No lines until then.
 3. Open the review queue for reports. Expected: a reported review (Maya's rude review of Riverside Garden Collective) and a reported message; hide the review. Expected: it leaves the public page.
 4. Open Registrations (claims review). Expected: no waiting registration (every made-up organisation is approved).
 5. Open `/en/admin/benefits/offer/` (benefit engine, G4a). Expected: three made-up offers: Sunrise Cafe's "Free coffee and a pastry" and קפה אביב's offer approved, and Sunrise Cafe's "20% off a catering order" waiting for staff. Tick the waiting one, choose "Approve the selected offers that wait for staff" and press Go. Expected: "Approved: 1"; the next Clock run also releases its first unit.
+6. Open `/en/u/sam-seasoned/`. Expected: only Sam's name and level: staff have no back door to a member's page.
 
 ## Hebrew and right to left
 1. Sign in as anyone at `/sandbox/`, then open `/he/`.
