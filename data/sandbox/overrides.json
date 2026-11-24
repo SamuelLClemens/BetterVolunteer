@@ -1,0 +1,47 @@
+{
+  "_about": "Slice SB1 (apps/sandbox/overrides.py): the held switches the sandbox forces ON, applied by the data loader only while config/settings/sandbox.py is the settings module (BV_SANDBOX). force_on maps a data file name to the switch paths (dots walk into nested objects) that are set to true. intentionally_excluded lists every other true/false value in data/*.json with the reason it stays as it is; apps/sandbox/tests/test_overrides.py fails for a value that is in neither list, so a later slice that adds a switch must place it here. environment holds the switches that are settings, read by config/settings/sandbox.py. Never force payment, sponsor ads or ad-free membership.",
+  "environment": {"INVITE_ONLY": false, "NONPROFIT_OPEN": true, "HOURS_REPORT_OPEN": true},
+  "force_on": {
+    "about": ["about.enabled", "contact.enabled"],
+    "enrichment": ["show", "fetch_on_open", "website_images", "index_unclaimed"],
+    "external-links": ["enabled"],
+    "external_feeds": ["enabled", "nps_enabled"],
+    "find": ["good_for.groups", "good_for.access", "good_for.families", "good_for.teens", "saved.enabled"],
+    "jobs": ["enabled", "structured_data"],
+    "measures": ["enabled"],
+    "messaging": ["enabled"],
+    "national-days": ["enabled"],
+    "nearme": ["enabled"],
+    "org_profile": ["enabled"],
+    "quests": ["enabled", "minors_enabled", "share_enabled"],
+    "registry_lists": ["lists.nces_schools.enabled", "lists.imls_libraries.enabled", "lists.il_authorities.enabled", "lists.il_schools.enabled"],
+    "skills": ["checks_enabled"],
+    "supply": ["enabled"],
+    "volunteers": ["notes_enabled", "embed_enabled", "demand_enabled"]
+  },
+  "intentionally_excluded": {
+    "analytics": {"enabled": "the sandbox must not count visits in the real counter"},
+    "countrysplit": {"redirects_enabled": "it would send sandbox visitors to the Israeli production address"},
+    "launch": {
+      "money_donations_open": "payment: never switched on in the sandbox",
+      "external_days_count_toward_gate": "a rule, not a held switch"
+    },
+    "legal": {
+      "terms.enabled": "the page shows only with counsel's name and date; a legal question",
+      "privacy.enabled": "the page shows only with counsel's name and date; a legal question",
+      "accessibility.enabled": "the page shows only with counsel's name and date; a legal question"
+    },
+    "plans": {
+      "launch_notice": "ad-free membership wording: payment",
+      "plans.0.free_backup": "a plan feature, not a switch",
+      "plans.1.free_backup": "a plan feature, not a switch",
+      "plans.2.free_backup": "a plan feature, not a switch",
+      "plans.3.free_backup": "a plan feature, not a switch"
+    },
+    "revenue": {
+      "ads_enabled": "sponsor slots: money, never ON in the sandbox",
+      "adfree_enabled": "ad-free membership: money, never ON in the sandbox"
+    },
+    "about": {"contact.form": "a form option, not a held switch"}
+  }
+}

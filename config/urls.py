@@ -1,6 +1,7 @@
 """Root URL map (with the branded 404 handler): the health check, the web app manifest, robots.txt, the sitemap, the country switch and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language); the admin signs in through the site's own sign-in."""
 
 from allauth.account.decorators import secure_admin_login
+from django.conf import settings
 from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
 from django.urls import include, path
@@ -60,3 +61,6 @@ urlpatterns += i18n_patterns(
     path("", include("apps.measures.urls")),
     path("", include("apps.quests.urls")),
 )
+# The sandbox tools exist only when config/settings/sandbox.py is the settings module (slice SB1); production never builds these addresses.
+if getattr(settings, "BV_SANDBOX", False):
+    urlpatterns.insert(0, path("sandbox/", include("apps.sandbox.urls")))

@@ -1,0 +1,63 @@
+/* The banner on every sandbox page and the layout of the sandbox tool pages. */
+.sandbox-banner {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1000;
+  padding-block: var(--s-1);
+  padding-inline: var(--s-4);
+  background: var(--c-yellow);
+  color: var(--c-ink);
+  font-weight: 700;
+  text-align: center;
+}
+
+.sb-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  padding-block: var(--s-2);
+  margin: 0;
+  list-style: none;
+}
+
+.sb-people {
+  display: grid;
+  gap: var(--s-4);
+  padding: 0;
+  list-style: none;
+}
+
+.sb-person {
+  padding: var(--s-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.sb-person h2 {
+  margin-block: 0 var(--s-1);
+}
+
+.sb-note,
+.sb-link {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.sb-mail {
+  padding: var(--s-4);
+  margin-block-end: var(--s-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.sb-mail pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sb-page {
+  padding-inline: var(--s-4);
+}

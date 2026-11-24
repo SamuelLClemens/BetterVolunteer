@@ -1,0 +1,14 @@
+{# Layout of the sandbox tool pages: the shell, a small tool menu and the content. The banner and noindex are added by the middleware. #}
+{% extends "core/base.html" %}
+{% block title %}{% block sandbox_title %}Sandbox{% endblock %} · Sandbox{% endblock %}
+{% block content %}
+<main id="main" class="wrap sb-page">
+  <ul class="sb-tools">
+    <li><a href="{% url 'sandbox:index' %}">Sign in as</a></li>
+    <li><a href="{% url 'sandbox:outbox' %}">Outbox</a></li>
+    <li><a href="{% url 'sandbox:clock' %}">Clock</a></li>
+    <li><a href="{% url 'sandbox:reset' %}">Reset</a></li>
+  </ul>
+  {% block sandbox_body %}{% endblock %}
+</main>
+{% endblock %}

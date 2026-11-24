@@ -15,6 +15,7 @@ SYSTEM = frozenset(
         "auth.group",
         "sessions.session",
         "admin.logentry",
+        "sandbox.sandboxemail",  # SB1: the sandbox Outbox exists only under the sandbox and test settings
     }
 )
 # Rows that belong to neither country: they stay where they are and are listed in every run.

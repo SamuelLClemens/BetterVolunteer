@@ -3,8 +3,12 @@
 import tempfile
 
 from .dev import *  # noqa: F403
-from .dev import STORAGES
+from .dev import INSTALLED_APPS, STORAGES
 
+INSTALLED_APPS = [
+    *INSTALLED_APPS,
+    "apps.sandbox",
+]  # SB1: its tests need the Outbox table; no sandbox address or middleware is added
 ALLOWED_HOSTS = ["testserver", "localhost"]
 LAUNCH_GATE_SECONDS = 0  # every test reads the gates afresh
 PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]

@@ -1,0 +1,63 @@
+# The owner's test list (the sandbox)
+
+Run the sandbox on this Mac with `bash scripts/sandbox.sh` and open http://localhost:8771/sandbox/ (the private test website of slice SB1b will use the same pages). Everyone in it is made up. Each section below is one test person: tap **Sign in as** on `/sandbox/`, then follow the numbered steps and compare with the expected result. A later slice adds its own lines at the end of the person it concerns (and a new person when it needs one), then checks them itself at 375 px with `scripts/shot.py`.
+
+Tools on every sandbox page: **Sign in as** (also a private link for each person), **Outbox** (every email the site would send; none leaves), **Clock** (run the daily jobs now), **Reset** (rebuild the made-up world; type the word reset). The yellow banner says "Test site: made-up people".
+
+## Before you start
+1. Open `/sandbox/`. Expected: six people, each with a button and a private link, and a grey note that the teen volunteer is not built yet (slice PV1).
+2. Open Reset, type `reset` and press the button. Expected: "The made-up world was rebuilt" and you are signed out.
+
+## New volunteer (Nora Newcomer)
+1. Sign in as Nora. Expected: member home; no fruit yet and no verified hours.
+2. Open Hours. Expected: one entry waiting for a nonprofit to verify (Weeding at Riverside Garden Collective).
+3. Open Explore, then a volunteer day in Austin. Expected: the day shows its roles and places left; Nora is already signed up for "Sort and pack donations".
+4. Open Inbox. Expected: a welcome message from Gus Gardener.
+5. Open Quests. Expected: first steps listed, nothing completed.
+
+## Seasoned volunteer (Sam Seasoned)
+1. Sign in as Sam. Expected: member home with a high fruit level (level 16, 1,280 verified hours) and Active membership.
+2. Open Member card. Expected: a card number and a QR code.
+3. Open Rewards (Perks). Expected: Sunrise Cafe shows a volunteer discount; one past redemption is listed.
+4. Open Reviews. Expected: Sam's five-star review of Harvest Table Food Bank with the food bank's reply.
+5. Open Profile. Expected: an endorsement from Cora Coordinator for Reliable and Teamwork.
+6. Open Quests and Passport. Expected: causes Food, Housing and Education followed; verified hours move the quests.
+7. Open Inbox. Expected: a thread with Cora about the Saturday crew.
+
+## Teen volunteer, 16
+Not built yet: it arrives with slice PV1 (the age band). No lines until then.
+
+## Nonprofit coordinator (Cora Coordinator, Harvest Table Food Bank)
+1. Sign in as Cora. Expected: the food bank's dashboard.
+2. Open Verify. Expected: Maya Park's pending entry (Serving lunch); verify it. Expected: it leaves the queue and counts for Maya.
+3. Open Events. Expected: two upcoming days with roles and one past day; add a role to "Serve lunch". Expected: the role appears on the public page of the day.
+4. Open Volunteers. Expected: Sam, Maya and Nora listed with their days; add a tag and a private note. Expected: both are saved.
+5. Open the organisation's reviews. Expected: Sam's review, with the reply already there.
+6. Open the Outbox after step 2. Expected: a notice email to Maya if she has email notices on.
+
+## Business owner (Bea Brewer, Sunrise Cafe)
+1. Sign in as Bea. Expected: the cafe's dashboard (a business).
+2. Open Offers. Expected: the pledge is live with the base discount.
+3. Open Scan. Expected: the scan page opens (a card from Sam's Member card is accepted once).
+4. Open Team. Expected: Bea is the only owner; invite an address and open the Outbox. Expected: the invitation email is in the Outbox.
+
+## Company lead (Leo Lead, Open Doors Careers)
+1. Sign in as Leo. Expected: the dashboard of Open Doors Careers.
+2. Open the organisation's job openings. Expected: three openings (full-time, internship, and a remote contract).
+3. Close one opening. Expected: it leaves the public Jobs page.
+4. Open `/en/jobs/` signed out. Expected: the remaining openings, each linking out to the organisation's own page.
+
+## Staff moderator (Sol Moderator)
+1. Sign in as Sol. Expected: member home; the admin at `/en/admin/` opens (staff).
+2. Open the measures page. Expected: the section 13 measures per launch metro.
+3. Open the review queue for reports. Expected: a reported review (Maya's rude review of Riverside Garden Collective) and a reported message; hide the review. Expected: it leaves the public page.
+4. Open Registrations (claims review). Expected: no waiting registration (every made-up organisation is approved).
+
+## Hebrew and right to left
+1. Sign in as anyone at `/sandbox/`, then open `/he/`.
+2. Open Explore in Hebrew. Expected: the Israeli days (the Tel Aviv food bank) laid out right to left; a string with no Hebrew translation yet shows in English.
+
+## The clock and the Outbox
+1. Open Clock and run `remind_days`. Expected: "N days, N reminders" and "N days, N confirmations"; open the Outbox. Expected: reminder emails for tomorrow's days, if any.
+2. Run `notify_openings`. Expected: "N notices" and "N find digests".
+3. Ask for a sign-in code at Log in with `new.volunteer@example.com`. Expected: the code email is in the Outbox, and no email reaches any real address.
