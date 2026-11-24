@@ -8,4 +8,5 @@ app_name = "core"
 urlpatterns = [
     path("countries/", views.countries, name="countries"),
     path("styleguide/", views.styleguide, name="styleguide"),
+    path("styleguide/directions/<slug:look>/", views.look_direction, name="look_direction"),
 ]

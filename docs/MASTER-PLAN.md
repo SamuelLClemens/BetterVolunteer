@@ -405,7 +405,7 @@ Interview held 2026-11-24 in a planning session (Opus); the owner chose each rec
    built OFF until item 147. This changes `docs/VISION.md` section 8 ("no employer search") for members who opt in;
    ratings, flags and reliability never reach an employer, and records are never sold.
 6. The redesign: one phone screen in each of the three looks of `docs/VISION.md` section 9 first (B6, trimmed); the owner
-   then picks one.
+   then picks one. Chosen 2026-11-24 after B6: look A, Bright community (the three screens: `/styleguide/directions/a|b|c/`).
 7. GitHub: trim CI and deploy once a day (CI1); the code stays private.
 8. Registration and tax status start now, alongside the build (owner-led; section 24). This replaces "when the build is
    done" in section 16.

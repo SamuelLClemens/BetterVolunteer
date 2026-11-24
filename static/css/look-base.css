@@ -1,0 +1,201 @@
+/* Shared layout of the three looks of the made-up member home (slice B6, staff-only pages /styleguide/directions/): structure only; each look sheet (look-a, look-b, look-c) sets the --lk-* custom properties and its own decoration. Logical properties only. */
+:root {
+  color-scheme: light;
+}
+.lk {
+  --lk-canvas: var(--bg);
+  --lk-card: var(--surface);
+  --lk-card-line: var(--border);
+  --lk-card-radius: var(--radius);
+  --lk-card-shadow: var(--shadow-1);
+  --lk-head-bg: var(--surface);
+  --lk-head-text: var(--text);
+  --lk-head-muted: var(--text-muted);
+  --lk-head-radius: var(--radius);
+  --lk-figure-size: var(--fs-figure);
+  --lk-tile-bg: var(--surface);
+  --lk-tile-text: var(--text);
+  --lk-tile-line: var(--border);
+  --lk-tile-radius: var(--radius-sm);
+  background: var(--lk-canvas);
+  color: var(--text);
+}
+
+.lk-page {
+  display: grid;
+  gap: var(--s-4);
+  max-inline-size: 30rem;
+  margin-inline: auto;
+  padding: var(--s-3) var(--s-4) var(--s-6);
+}
+
+.lk-switch {
+  display: flex;
+  gap: var(--s-2);
+  margin: 0;
+}
+
+.lk-switch a {
+  display: grid;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--text);
+  font-weight: var(--fw-strong);
+  text-decoration: none;
+}
+
+.lk-switch a[aria-current="page"] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.lk-head {
+  position: relative;
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  background: var(--lk-head-bg);
+  color: var(--lk-head-text);
+  border: 1px solid var(--lk-card-line);
+  border-radius: var(--lk-head-radius);
+  box-shadow: var(--lk-card-shadow);
+}
+
+.lk-head p,
+.lk-head h1 {
+  margin: 0;
+}
+
+.lk-figure {
+  display: none;
+}
+
+.lk-edit {
+  position: absolute;
+  inset-block-start: var(--s-2);
+  inset-inline-end: var(--s-2);
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  background: transparent;
+  color: var(--lk-head-muted);
+  border: 0;
+  border-radius: 999px;
+}
+
+.lk-edit .icon {
+  inline-size: 20px;
+  block-size: 20px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+}
+
+.lk-who {
+  display: flex;
+  gap: var(--s-3);
+  align-items: center;
+  padding-inline-end: var(--s-6);
+}
+
+.lk-photo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 64px;
+  block-size: 64px;
+  background: var(--lk-photo-bg, var(--c-sky-deep));
+  color: var(--lk-photo-text, var(--c-white));
+  border: 3px solid var(--lk-photo-ring, var(--surface));
+  border-radius: 50%;
+  font-size: var(--fs-2);
+  font-weight: 800;
+}
+
+.lk-name {
+  font-size: var(--fs-3);
+  line-height: 1.2;
+}
+
+.lk-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-block-start: var(--s-2) !important;
+}
+
+.lk-hours {
+  display: flex;
+  gap: var(--s-2);
+  align-items: baseline;
+  color: var(--lk-head-muted);
+}
+
+.lk-figure-num {
+  color: var(--lk-figure-colour, var(--lk-head-text));
+  font-size: var(--lk-figure-size);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.lk-togo {
+  color: var(--lk-head-muted);
+  font-weight: var(--fw-strong);
+}
+
+.lk-accents {
+  display: flex;
+  gap: var(--s-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lk-dot {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+}
+
+.lk-dot::before {
+  content: "";
+  inline-size: 24px;
+  block-size: 24px;
+  background: var(--dot);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--lk-head-bg), 0 0 0 3px var(--lk-head-muted);
+}
+
+.lk-dot[aria-pressed="true"]::before {
+  box-shadow: 0 0 0 2px var(--lk-head-bg), 0 0 0 4px var(--lk-head-text);
+}
+
+.lk-dot-teal {
+  --dot: var(--c-sky);
+}
+
+.lk-dot-coral {
+  --dot: var(--c-cape);
+}
+
+.lk-dot-navy {
+  --dot: var(--c-navy);
+}
+
+.lk-dot-green {
+  --dot: var(--c-green);
+}
+
+.lk-dot-purple {
+  --dot: var(--c-purple);
+}
