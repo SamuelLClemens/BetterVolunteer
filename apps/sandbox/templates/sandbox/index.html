@@ -1,0 +1,24 @@
+{# Sign in as: one tap per test person and a private link for each. #}
+{% extends "sandbox/base.html" %}
+{% block sandbox_title %}Sign in as{% endblock %}
+{% block sandbox_body %}
+<h1>Sign in as</h1>
+<p>Everyone here is made up. One tap signs you in; no email is needed.</p>
+<ul class="sb-people">
+  {% for row in rows %}
+  <li class="sb-person">
+    <h2>{{ row.person.label }}</h2>
+    <p>{{ row.person.name }}. {{ row.person.what }}</p>
+    <form method="post" action="{% url 'sandbox:sign_in' %}">
+      {% csrf_token %}
+      <input type="hidden" name="person" value="{{ row.person.key }}">
+      <button type="submit" class="btn">Sign in as {{ row.person.name }}</button>
+    </form>
+    <p class="sb-link">Private link for a friend: <a href="{{ row.link }}">{{ row.link }}</a></p>
+  </li>
+  {% endfor %}
+  {% for line in pending %}
+  <li class="sb-person"><p class="sb-note">Not built yet. {{ line }}</p></li>
+  {% endfor %}
+</ul>
+{% endblock %}

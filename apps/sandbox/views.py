@@ -1,0 +1,89 @@
+"""The sandbox tools: Sign in as, Outbox, Clock and Reset. Each answers 404 unless the sandbox setting is on and the host is named (guard.sandbox_only)."""
+
+from django.contrib import messages
+from django.contrib.auth import get_user_model, login
+from django.http import Http404
+from django.shortcuts import redirect, render
+from django.urls import reverse
+from django.utils import translation
+from django.views.decorators.http import require_POST
+
+from apps.accounts import services as accounts
+
+from . import clock, registry, seeding, signing
+from .guard import sandbox_only
+from .models import SandboxEmail
+from .people import BY_KEY, PEOPLE
+
+BACKEND = "django.contrib.auth.backends.ModelBackend"
+
+
+def _sign_in(request, key):
+    person = BY_KEY.get(key)
+    member = get_user_model().objects.filter(email=person.email).first() if person else None
+    if member is None:
+        raise Http404
+    login(request, member, backend=BACKEND)
+    with translation.override(person.language):
+        return redirect(accounts.start_url(member))
+
+
+@sandbox_only
+def index(request):
+    """Sign in as: one tap per test person, the private link of each, and the people who are not built yet."""
+    rows = [
+        {
+            "person": p,
+            "link": request.build_absolute_uri(
+                reverse("sandbox:link", kwargs={"token": signing.token(p.key)})
+            ),
+        }
+        for p in PEOPLE
+    ]
+    return render(
+        request, "sandbox/index.html", {"rows": rows, "pending": registry.PENDING_PEOPLE.values()}
+    )
+
+
+@sandbox_only
+@require_POST
+def sign_in(request):
+    return _sign_in(request, request.POST.get("person", ""))
+
+
+@sandbox_only
+def link(request, token):
+    key = signing.person_key(token)
+    if key is None:
+        raise Http404
+    return _sign_in(request, key)
+
+
+@sandbox_only
+def outbox(request):
+    return render(request, "sandbox/outbox.html", {"emails": SandboxEmail.objects.all()[:200]})
+
+
+@sandbox_only
+def clock_page(request):
+    ran = None
+    if request.method == "POST":
+        key = request.POST.get("job", "")
+        lines = clock.run(key)
+        if lines is None:
+            raise Http404
+        ran = {"key": key, "lines": lines or ["Nothing to do."]}
+    return render(request, "sandbox/clock.html", {"jobs": registry.jobs(), "ran": ran})
+
+
+@sandbox_only
+def reset(request):
+    """Rebuild the made-up world after a typed confirmation."""
+    done = None
+    if request.method == "POST":
+        if request.POST.get("confirm", "").strip().lower() != "reset":
+            messages.error(request, "Type the word reset to confirm.")
+        else:
+            done = seeding.reset()
+            request.session.flush()  # the people were rebuilt, so every session is gone
+    return render(request, "sandbox/reset.html", {"done": done})

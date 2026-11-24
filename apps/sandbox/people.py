@@ -1,0 +1,138 @@
+"""The made-up test people of docs/MASTER-PLAN.md 18.2 whose features exist today. Every address is at example.com; nobody is real. A later slice adds a person here (and a seed file that creates them)."""
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Person:
+    key: str
+    label: str  # the test person's role
+    what: str  # what they exercise (shown on the Sign in as page)
+    email: str
+    name: str
+    country: str
+    city: str
+    language: str = "en"
+    staff: bool = False
+    start: str = "member"  # the door they joined by
+
+
+PEOPLE = [
+    Person(
+        "new",
+        "New volunteer",
+        "First steps, Find, sign-up, check-in, the first fruit.",
+        "new.volunteer@example.com",
+        "Nora Newcomer",
+        "US",
+        "Austin",
+    ),
+    Person(
+        "seasoned",
+        "Seasoned volunteer",
+        "A high fruit level: perks, endorsements, quests, messages.",
+        "seasoned.volunteer@example.com",
+        "Sam Seasoned",
+        "US",
+        "Austin",
+    ),
+    Person(
+        "coordinator",
+        "Nonprofit coordinator",
+        "Runs a claimed food bank: days, roles, verifying hours, ratings.",
+        "coordinator@example.com",
+        "Cora Coordinator",
+        "US",
+        "Austin",
+        start="nonprofit",
+    ),
+    Person(
+        "business",
+        "Business owner",
+        "Runs a pledged cafe: the pledge, Perks, Scan, the report.",
+        "cafe.owner@example.com",
+        "Bea Brewer",
+        "US",
+        "Austin",
+        start="business",
+    ),
+    Person(
+        "lead",
+        "Company lead",
+        "Runs a nonprofit employer with job openings.",
+        "company.lead@example.com",
+        "Leo Lead",
+        "US",
+        "Austin",
+        start="nonprofit",
+    ),
+    Person(
+        "staff",
+        "Staff moderator",
+        "Reports and hiding, claims review, the measures page.",
+        "staff.moderator@example.com",
+        "Sol Moderator",
+        "US",
+        "Austin",
+        staff=True,
+    ),
+]
+
+# Supporting cast (also made up): volunteers and owners who fill the world around the six.
+EXTRAS = [
+    Person("maya", "Volunteer", "", "maya.park@example.com", "Maya Park", "US", "Austin"),
+    Person(
+        "gus",
+        "Garden owner",
+        "",
+        "gus.gardener@example.com",
+        "Gus Gardener",
+        "US",
+        "Austin",
+        start="nonprofit",
+    ),
+    Person(
+        "dana",
+        "Israeli volunteer",
+        "",
+        "dana.cohen@example.com",
+        "דנה כהן",
+        "IL",
+        "Tel Aviv",
+        language="he",
+    ),
+    Person(
+        "yael",
+        "Israeli nonprofit owner",
+        "",
+        "yael.levi@example.com",
+        "יעל לוי",
+        "IL",
+        "Tel Aviv",
+        language="he",
+        start="nonprofit",
+    ),
+    Person(
+        "noam",
+        "Israeli nonprofit owner",
+        "",
+        "noam.bendavid@example.com",
+        "Noam Ben-David",
+        "IL",
+        "Haifa",
+        start="nonprofit",
+    ),
+    Person(
+        "aviv",
+        "Israeli cafe owner",
+        "",
+        "aviv.cafe@example.com",
+        "אביב שמש",
+        "IL",
+        "Tel Aviv",
+        language="he",
+        start="business",
+    ),
+]
+
+BY_KEY = {p.key: p for p in [*PEOPLE, *EXTRAS]}

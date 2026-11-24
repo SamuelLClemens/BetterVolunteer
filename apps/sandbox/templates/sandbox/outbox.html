@@ -1,0 +1,15 @@
+{# Outbox: every email the site would have sent. #}
+{% extends "sandbox/base.html" %}
+{% block sandbox_title %}Outbox{% endblock %}
+{% block sandbox_body %}
+<h1>Outbox</h1>
+<p>Every email the site would send is kept here. Nothing leaves the sandbox.</p>
+{% for mail in emails %}
+<details class="sb-mail">
+  <summary><strong>{{ mail.subject }}</strong> to {{ mail.recipients }} <span class="sb-note">{{ mail.sent_at|date:"Y-m-d H:i" }} UTC</span></summary>
+  <pre>{{ mail.body }}</pre>
+</details>
+{% empty %}
+<p>No email yet. Ask for a sign-in code, or run a job on the Clock page.</p>
+{% endfor %}
+{% endblock %}

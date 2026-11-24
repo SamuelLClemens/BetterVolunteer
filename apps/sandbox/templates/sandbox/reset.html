@@ -1,0 +1,18 @@
+{# Reset: rebuild the made-up world after a typed confirmation. #}
+{% extends "sandbox/base.html" %}
+{% block sandbox_title %}Reset{% endblock %}
+{% block sandbox_body %}
+<h1>Reset</h1>
+{% if done %}
+<p>The made-up world was rebuilt. You are signed out.</p>
+<ul>{% for line in done %}<li>{{ line }}</li>{% endfor %}</ul>
+<p><a href="{% url 'sandbox:index' %}">Sign in as someone</a></p>
+{% else %}
+<p>This deletes everything in the sandbox, including every email in the Outbox, and builds the made-up world again.</p>
+<form method="post">
+  {% csrf_token %}
+  <label>Type <strong>reset</strong> to confirm <input name="confirm" autocomplete="off" required></label>
+  <button type="submit" class="btn">Rebuild the world</button>
+</form>
+{% endif %}
+{% endblock %}

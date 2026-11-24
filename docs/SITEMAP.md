@@ -186,3 +186,15 @@ Error pages (L3, `apps/core/templates/404.html` and `500.html`, translated like 
 - A link that needs an account goes to log in with `next`, then straight back to the action. Log in
   and Join in the header and bar carry `?next=<this page>` (`apps/core/nav.py:next_query`).
 - URL slugs are English in every language; the prefix carries the language.
+
+## Sandbox tools (SB1a; only under config/settings/sandbox.py, no language prefix, noindex, banner "Test site: made-up people")
+| Path | URL name | What it is |
+| --- | --- | --- |
+| `/sandbox/` | `sandbox:index` | Sign in as: one tap per test person and a private link for each |
+| `/sandbox/in/` | `sandbox:sign_in` | POST: signs in as a test person and opens their home |
+| `/sandbox/link/<token>/` | `sandbox:link` | A private signed link for one test person (friends who help test) |
+| `/sandbox/outbox/` | `sandbox:outbox` | Every email the site would have sent; none leaves |
+| `/sandbox/clock/` | `sandbox:clock` | Run the daily jobs now (`remind_days`, `notify_openings`; more by `@job`) |
+| `/sandbox/reset/` | `sandbox:reset` | Rebuild the made-up world after typing "reset" |
+
+Every tool answers 404 unless the sandbox setting is on and the host is in `SANDBOX_HOSTS`; production never builds these addresses.

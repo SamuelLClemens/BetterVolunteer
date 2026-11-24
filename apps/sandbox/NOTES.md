@@ -1,0 +1,18 @@
+# apps/sandbox notes: what earlier slices left for the next one
+
+## Shipped
+- SB1a (build, local): app, settings, guards, seed, Sign in as, Outbox, Clock, Reset, switch overrides, `docs/TESTING.md`, `scripts/sandbox.sh`. SB1b (the private test website on Cloud Run) is not built: it waits for CI1 and creates cloud resources, so the price goes into `docs/OPS.md` first. It sets `BV_SANDBOX_HOSTS` to the test site's host and `DATABASE_URL` to its own Neon project; nothing in the code names a host.
+
+## How a later slice adds to the sandbox
+1. Made-up data: one short file in `apps/sandbox/seeds/` (any name, found by itself) with `@seed("what it makes", order=N)` from `apps.sandbox.registry`. Orders in use: 10 world, 20 people, 40 activity; use 50 or more. It must be safe to run twice (`get_or_create` or `update_or_create`); the idempotent test fails when a second run adds rows. Use `apps.sandbox.helpers` (`user`, `org`, `at`). Run it with `seed_sandbox` (or Reset).
+2. A new test person: add a `Person` to `PEOPLE` in `people.py` and create them in your seed file with `helpers.user("<key>")`. The teen volunteer (16, an age band from slice PV1) is the open hook: `registry.PENDING_PEOPLE["teen"]`; delete that entry when PV1 creates the person.
+3. Test lines: append steps and expected results to `docs/TESTING.md` under the person concerned, then check them at 375 px with `scripts/shot.py`.
+4. A daily job for the Clock page: one file in `apps/sandbox/jobs/` with `@job("key", "label")` returning the lines it printed (`jobs/daily.py` has two).
+5. A new switch: add every new true/false value of a `data/*.json` file to `force_on` (ON in the sandbox) or `intentionally_excluded` (with a reason) in `data/sandbox/overrides.json`; `tests/test_overrides.py` fails until you do. A new environment switch goes under `environment` there and is read in `config/settings/sandbox.py`. Payment, sponsor ads and ad-free membership stay excluded.
+
+## Carried
+- The About and Contact switches are forced ON but the pages stay hidden: they need the owner's content (a mission, a named person, an address) in `data/about.json`. The Legal pages stay excluded for the same reason (counsel's name and date).
+- The company lead runs a nonprofit employer because job openings belong to nonprofits; team days, volunteer grants and talent search arrive with their slices.
+- The sandbox pages are English only and not translated on purpose (a test tool, never public).
+- The teen volunteer is not seeded (needs PV1's age band).
+- `sandbox.sqlite3` is gitignored. Reset flushes every table, so sessions and the Outbox go too.

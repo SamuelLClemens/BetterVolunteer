@@ -1,0 +1,20 @@
+{# Clock: run the daily jobs now. #}
+{% extends "sandbox/base.html" %}
+{% block sandbox_title %}Clock{% endblock %}
+{% block sandbox_body %}
+<h1>Clock</h1>
+<p>Run a daily job now instead of waiting for tomorrow.</p>
+{% for job in jobs %}
+<form method="post" class="sb-mail">
+  {% csrf_token %}
+  <input type="hidden" name="job" value="{{ job.key }}">
+  <p>{{ job.label }}</p>
+  <button type="submit" class="btn">Run {{ job.key }}</button>
+</form>
+{% endfor %}
+{% if ran %}
+<h2>Result of {{ ran.key }}</h2>
+<pre class="sb-mail">{% for line in ran.lines %}{{ line }}
+{% endfor %}</pre>
+{% endif %}
+{% endblock %}
