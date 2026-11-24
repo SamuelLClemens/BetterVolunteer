@@ -53,3 +53,39 @@
 .panel .list-row form {
   margin-block-start: var(--s-2);
 }
+
+.for-you-card .actions {
+  margin-block-start: var(--s-3);
+}
+
+.for-you-card .actions form {
+  margin-block-start: 0;
+}
+
+/* Community Pool (slice G6): the donor's counts and a nomination waiting for the member's answer, on the Rewards page. */
+.pool-card {
+  margin-block-start: var(--s-4);
+}
+
+.pool-card h3 {
+  margin-block: 0 var(--s-2);
+  overflow-wrap: anywhere;
+}
+
+.pool-card p,
+.pool-card ul {
+  margin-block: var(--s-1);
+}
+
+.pool-card ul {
+  padding-inline-start: var(--s-5);
+}
+
+.pool-card form {
+  margin-block-start: var(--s-3);
+}
+
+.sheet-donate {
+  margin-block: var(--s-2) 0;
+  color: var(--text-muted);
+}

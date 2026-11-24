@@ -1,8 +1,8 @@
-"""Template tags that put the benefit engine on other apps' pages (G4): For you on the member's Rewards page and Your offers on the business's Offers page. Both draw nothing while there is nothing to show."""
+"""Template tags that put the benefit engine on other apps' pages: For you on the member's Rewards page and Your offers on the business's Offers page (G4); the donor's counts, a nomination waiting for the member and the partner's link (G6). Each draws nothing while there is nothing to show."""
 
 from django import template
 
-from apps.benefits import config, inventory, wall
+from apps.benefits import config, inventory, pool, referral, wall
 from apps.core import markets
 
 register = template.Library()
@@ -27,6 +27,7 @@ def for_you(context):
     return {
         "section": section,
         "show": section is not None and (config.enabled() or bool(section.vouchers)),
+        "pool_on": config.pool_enabled(),
     }
 
 
@@ -42,3 +43,34 @@ def offers_panel(context, org):
         "can_list": show and inventory.may_list(user, org),
         "approved": org.status == "approved",
     }
+
+
+@register.simple_tag
+def pool_is_on():
+    """True while donating and the Community Pool are on."""
+    return config.pool_enabled()
+
+
+@register.inclusion_tag("benefits/_donations.html", takes_context=True)
+def donations(context):
+    """The donor's counts: units waiting in the Community Pool, given to a member, helped a member, went back to the business."""
+    user = _user(context)
+    summary = pool.donations(user) if user is not None and config.pool_enabled() else None
+    return {"d": summary, "show": summary is not None and summary.total > 0}
+
+
+@register.inclusion_tag("benefits/_nominations.html", takes_context=True)
+def nominations(context):
+    """The nominations waiting for the member's answer, and the ones they accepted."""
+    user = _user(context)
+    on = user is not None and config.pool_enabled()
+    waiting = referral.waiting_for(user) if on else []
+    active = referral.active_for(user) if on else []
+    return {"waiting": waiting, "active": active, "show": bool(waiting or active)}
+
+
+@register.inclusion_tag("benefits/_referral_link.html", takes_context=True)
+def referral_link(context, org):
+    """The link to the nomination page, for an owner or admin of a referral partner."""
+    user = _user(context)
+    return {"org": org, "show": user is not None and referral.may_nominate(user, org)}

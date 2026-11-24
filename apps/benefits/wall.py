@@ -192,6 +192,8 @@ def sentence(reason, offer=None):
         "none_left": _("Every unit of this offer has been claimed."),
         "expired": _("The time to claim the unit held for you has passed."),
         "not_yours": _("That unit is not held for you."),
+        "pool_off": _("Donating is closed at the moment."),
+        "own_donation": _("Every unit left was donated by you."),
     }
     return texts.get(reason) or _("Something stopped this claim. Nothing was claimed.")
 
@@ -213,3 +215,35 @@ def claimed(hold):
         "business": offer.business.name,
         "day": card(offer, hold).use_by,
     }
+
+
+def donated(hold):
+    """The notice after a Donate: which offer, and where the unit went."""
+    offer = hold.offer
+    return _(
+        "Donated: %(offer)s at %(business)s. It goes to the Community Pool for another member. Thank you."
+    ) % {"offer": offer.title, "business": offer.business.name}
+
+
+def donate_refusal(reason, offer):
+    """The notice after a refused Donate: which offer, then why."""
+    return _("We could not donate %(offer)s at %(business)s. %(why)s") % {
+        "offer": offer.title,
+        "business": offer.business.name,
+        "why": sentence(reason, offer),
+    }
+
+
+def nomination_notice(row, action):
+    """The notice after a member answers a nomination: what they now have and what the partner will do."""
+    day = date_format(row.expires_at, "DATE_FORMAT")
+    texts = {
+        "accept": _(
+            "Accepted. You have first access to the Community Pool until %(day)s. You can stop this here at any time."
+        ),
+        "decline": _("Declined. %(partner)s will not ask again."),
+        "stop": _(
+            "Stopped. You no longer have first access to the Community Pool, and %(partner)s will not ask again."
+        ),
+    }
+    return texts[action] % {"day": day, "partner": row.partner.name}

@@ -20,7 +20,10 @@ EVENT = (
     "volunteers:cannot",
 )
 JOB = ("jobs:detail", "jobs:report")
-OFFER = ("benefits:claim",)  # G4: an offer belongs to a business of one country
+OFFER = (
+    "benefits:claim",
+    "benefits:donate",
+)  # G4, G6: an offer belongs to a business of one country
 SAVED = ("nearme:find_open", "nearme:find_stop")  # a saved Find search (FD1), named by its token
 MESSAGE = ("messaging:detail", "messaging:report", "messaging:block")
 HANDLE = ("profiles:detail", "safety:report_profile", "messaging:compose")

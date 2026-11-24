@@ -123,7 +123,14 @@ def test_a_member_claims_only_a_unit_held_for_them(engine_on, make_offer, member
 def test_the_daily_run_releases_holds_and_is_safe_to_repeat(engine_on, make_offer, members):
     people = members(3)
     offer = make_offer(units=30)
-    assert engine.run(NOON) == {"on": True, "expired": 0, "returned": 0, "released": 3, "held": 3}
+    assert engine.run(NOON) == {
+        "on": True,
+        "expired": 0,
+        "returned": 0,
+        "released": 3,
+        "held": 3,
+        "pooled": 0,
+    }
     again = engine.run(NOON + timedelta(hours=2))
     assert (again["released"], again["held"]) == (0, 0)
     assert set(offer.reservations.values_list("member", flat=True)) == {p.pk for p in people}

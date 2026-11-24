@@ -1,4 +1,4 @@
-"""App configuration for the benefit engine (slices G4a and G5): offer inventory, allocation and the append-only ledger, OFF behind data/benefits.json."""
+"""App configuration for the benefit engine (slices G4a, G5 and G6): offer inventory, allocation, the append-only ledger and the Community Pool, OFF behind data/benefits.json."""
 
 from django.apps import AppConfig
 

@@ -458,3 +458,208 @@ msgstr ""
 #: apps/benefits/wall.py
 msgid "Offers are closed at the moment."
 msgstr ""
+
+#: apps/benefits/models.py
+msgid "Given to a member"
+msgstr ""
+
+#: apps/benefits/models.py
+msgid "Went back to the business"
+msgstr ""
+
+#: apps/benefits/partner.py
+msgid "Owners and admins nominate members. Ask one of them."
+msgstr ""
+
+#: apps/benefits/partner.py
+msgid "Request sent. If a member uses that address, they will see it on their Rewards page and choose whether to accept."
+msgstr ""
+
+#: apps/benefits/partner.py
+msgid "Owners and admins end a nomination."
+msgstr ""
+
+#: apps/benefits/partner.py
+msgid "Ended. This member no longer has first access through you."
+msgstr ""
+
+#: apps/benefits/pool_models.py
+msgid "Waiting for the member"
+msgstr ""
+
+#: apps/benefits/pool_models.py
+msgid "Accepted"
+msgstr ""
+
+#: apps/benefits/pool_models.py
+msgid "Declined by the member"
+msgstr ""
+
+#: apps/benefits/pool_models.py
+msgid "Ended by the partner"
+msgstr ""
+
+#: apps/benefits/pool_models.py
+msgid "Only a nonprofit can be a referral partner."
+msgstr ""
+
+#: apps/benefits/referral.py
+msgid "Type the member's email address, for example name@example.com."
+msgstr ""
+
+#: apps/benefits/referral.py
+msgid "You have many requests waiting for an answer. Wait for some to be answered."
+msgstr ""
+
+#: apps/benefits/referral.py
+msgid "That request is no longer waiting for an answer."
+msgstr ""
+
+#: apps/benefits/referral.py
+msgid "A member"
+msgstr ""
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Claim it for yourself, or donate it: a donated benefit goes to the Community Pool for another member."
+msgstr ""
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Donate"
+msgstr ""
+
+#: apps/benefits/templates/benefits/_donations.html
+msgid "Your donations"
+msgstr ""
+
+#: apps/benefits/templates/benefits/_donations.html
+msgid "Your donation helped a member."
+msgid_plural "Your donations helped %(counter)s members."
+msgstr[0] ""
+
+#: apps/benefits/templates/benefits/_donations.html
+msgid "%(counter)s donated benefit was given to a member who has not claimed it yet."
+msgid_plural "%(counter)s donated benefits were given to members who have not claimed them yet."
+msgstr[0] ""
+
+#: apps/benefits/templates/benefits/_donations.html
+msgid "%(counter)s donated benefit is waiting in the Community Pool."
+msgid_plural "%(counter)s donated benefits are waiting in the Community Pool."
+msgstr[0] ""
+
+#: apps/benefits/templates/benefits/_donations.html
+msgid "%(counter)s donated benefit was not used before its offer ended, so it went back to the business."
+msgid_plural "%(counter)s donated benefits were not used before their offers ended, so they went back to the businesses."
+msgstr[0] ""
+
+#: apps/benefits/templates/benefits/_nominations.html
+msgid "If you accept, you have first access to benefits donated to the Community Pool for about six months, before other members. We store only the nonprofit's name and the end date, never a reason. You can say no, or stop later, and the nonprofit will not ask again."
+msgstr ""
+
+#: apps/benefits/templates/benefits/_nominations.html
+msgid "Accept"
+msgstr ""
+
+#: apps/benefits/templates/benefits/_nominations.html
+msgid "No thanks"
+msgstr ""
+
+#: apps/benefits/templates/benefits/_nominations.html
+msgid "Stop this"
+msgstr ""
+
+#: apps/benefits/templates/benefits/_nominations.html
+msgid "%(name)s would like to nominate you"
+msgstr ""
+
+#: apps/benefits/templates/benefits/_nominations.html
+msgid "Please answer by %(day)s."
+msgstr ""
+
+#: apps/benefits/templates/benefits/_nominations.html
+msgid "Nominated by %(name)s"
+msgstr ""
+
+#: apps/benefits/templates/benefits/_nominations.html
+msgid "You have first access to the Community Pool until %(day)s."
+msgstr ""
+
+#: apps/benefits/templates/benefits/_referral_link.html
+msgid "Nominate members for the Community Pool"
+msgstr ""
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "Nominate members"
+msgstr ""
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "A member you nominate, and who accepts, has first access to benefits donated to the Community Pool for about six months. We store only your nonprofit, the member's name once they accept, and the end date. We never ask for a reason and never keep one."
+msgstr ""
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "Nominate a member"
+msgstr ""
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "The member's email address"
+msgstr ""
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "Only a member can accept, and only with their own consent. We do not tell you whether an address belongs to a member."
+msgstr ""
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "Send the request"
+msgstr ""
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "Members who accepted"
+msgstr ""
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "End"
+msgstr ""
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "No member has accepted a nomination from you yet."
+msgstr ""
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "Back to the volunteer list"
+msgstr ""
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "First access until %(day)s"
+msgstr ""
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "%(counter)s request is waiting for an answer."
+msgid_plural "%(counter)s requests are waiting for an answer."
+msgstr[0] ""
+
+#: apps/benefits/wall.py
+msgid "Donating is closed at the moment."
+msgstr ""
+
+#: apps/benefits/wall.py
+msgid "Every unit left was donated by you."
+msgstr ""
+
+#: apps/benefits/wall.py
+msgid "Donated: %(offer)s at %(business)s. It goes to the Community Pool for another member. Thank you."
+msgstr ""
+
+#: apps/benefits/wall.py
+msgid "We could not donate %(offer)s at %(business)s. %(why)s"
+msgstr ""
+
+#: apps/benefits/wall.py
+msgid "Accepted. You have first access to the Community Pool until %(day)s. You can stop this here at any time."
+msgstr ""
+
+#: apps/benefits/wall.py
+msgid "Declined. %(partner)s will not ask again."
+msgstr ""
+
+#: apps/benefits/wall.py
+msgid "Stopped. You no longer have first access to the Community Pool, and %(partner)s will not ask again."
+msgstr ""
