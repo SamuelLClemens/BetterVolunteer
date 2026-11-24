@@ -1,0 +1,43 @@
+{# The offers wall (G4): the units held for the member, then the offers they may claim now, as logo chips that open sheets with the terms and Claim; when nothing is open, one sentence says why. 404 while the benefit engine is off. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Offers for you" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Offers from businesses that thank Active members. Open one to see the terms, then claim it." %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'benefits/wall.css' %}"><link rel="stylesheet" href="{% static 'benefits/cards.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Rewards" %}</p>
+  <h1 id="page-title">{% translate "Offers for you" %}</h1>
+  <p class="lead">{% translate "Businesses give these to Active members. Open one to see the terms, then claim it." %}</p>
+</section>
+
+{% if wall.held %}<section class="section" aria-labelledby="held-title">
+  <h2 id="held-title">{% translate "Held for you" %}</h2>
+  <p class="wall-note">{% translate "These are kept for you. Claim one before the time shown, or it goes to someone else." %}</p>
+  <ul class="logo-chips">{% for card in wall.held %}{% include "benefits/_card.html" %}{% endfor %}</ul>
+</section>{% endif %}
+
+{% if wall.open %}<section class="section" aria-labelledby="open-title">
+  <h2 id="open-title">{% if wall.held %}{% translate "More offers for you" %}{% else %}{% translate "Open to you" %}{% endif %}</h2>
+  <ul class="logo-chips">{% for card in wall.open %}{% include "benefits/_card.html" %}{% endfor %}</ul>
+  {% if wall.hidden %}<p class="wall-note">{% blocktranslate trimmed with counter=wall.open|length %}Showing the {{ counter }} offers that suit you best.{% endblocktranslate %}</p>{% endif %}
+</section>{% endif %}
+
+{% if wall.empty %}<section class="section">
+  <div class="empty" role="status">
+    {% include "core/_icon.html" with name="gift" %}
+    {% if wall.empty == "not_active" %}<h2>{% translate "Offers open when you are Active" %}</h2>
+    <p>{% blocktranslate trimmed with hours=active_hours days=active_days %}Offers are for Active members: {{ hours }} verified volunteer hours in the last {{ days }} days. Every verified hour counts.{% endblocktranslate %}</p>
+    <a class="btn btn-primary" href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a>
+    {% elif wall.empty == "under_review" %}<h2>{% translate "Your hours are being checked" %}</h2>
+    <p>{% translate "Some of your hours are being checked. Offers wait until a person has looked at them." %}</p>
+    {% elif wall.empty == "monthly_cap" %}<h2>{% translate "You have used this month's claims" %}</h2>
+    <p>{% translate "You have claimed as many offers as your level allows this month. They start again on the 1st." %} {% translate "Higher levels can claim more each month." %}</p>
+    {% else %}<h2>{% translate "No offer fits you right now" %}</h2>
+    <p>{% translate "Businesses add offers all the time. New ones appear here, so look again soon." %}</p>
+    {% endif %}
+  </div>
+</section>{% endif %}
+
+<p class="wall-back"><a href="{% url 'rewards:mine' %}#for-you">{% translate "Back to Rewards" %}</a></p>
+{% endblock %}

@@ -3,7 +3,7 @@
 {% load i18n static hours %}
 {% block title %}{% translate "Rewards" %} · {{ block.super }}{% endblock %}
 {% block description %}{% translate "Every level opens one benefit from participating businesses. Claim it, or pass it on." %}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'rewards/rewards.css' %}"><link rel="stylesheet" href="{% static 'rewards/path.css' %}"><link rel="stylesheet" href="{% static 'rewards/choice.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'rewards/rewards.css' %}"><link rel="stylesheet" href="{% static 'rewards/path.css' %}"><link rel="stylesheet" href="{% static 'rewards/choice.css' %}"><link rel="stylesheet" href="{% static 'benefits/cards.css' %}">{% endblock %}
 {% block content %}
 {% url 'rewards:mine' as rewards_url %}
 <section class="page-head for-volunteers" aria-labelledby="page-title">
@@ -13,6 +13,7 @@
 </section>
 
 {% include "rewards/_donate.html" %}
+{% load benefits %}{% for_you %}
 
 <section class="section" aria-labelledby="summary-title">
   <h2 class="visually-hidden" id="summary-title">{% translate "Your level and your base discount" %}</h2>
