@@ -1,0 +1,19 @@
+{# A nonprofit's nomination for the member (G6), drawn by {% nominations %} on the Rewards page: a request waiting for the member's answer, with Accept and No thanks, and an accepted one with Stop. Only the nonprofit's name and the dates are shown, never a reason. Nothing is drawn while the Community Pool is off or the member has no nomination. #}
+{% load i18n %}
+{% if show %}<div id="nominations">
+  {% for row in waiting %}<article class="card pool-card">
+    <h3>{% blocktranslate trimmed with name=row.partner.name %}{{ name }} would like to nominate you{% endblocktranslate %}</h3>
+    <p>{% translate "If you accept, you have first access to benefits donated to the Community Pool for about six months, before other members. We store only the nonprofit's name and the end date, never a reason. You can say no, or stop later, and the nonprofit will not ask again." %}</p>
+    <p>{% blocktranslate trimmed with day=row.expires_at|date:"DATE_FORMAT" %}Please answer by {{ day }}.{% endblocktranslate %}</p>
+    <form method="post" action="{% url 'benefits:nomination' pk=row.pk %}">{% csrf_token %}
+      <div class="actions"><button class="btn btn-primary" type="submit" name="action" value="accept">{% translate "Accept" %}</button><button class="btn btn-outline" type="submit" name="action" value="decline">{% translate "No thanks" %}</button></div>
+    </form>
+  </article>{% endfor %}
+  {% for row in active %}<article class="card pool-card">
+    <h3>{% blocktranslate trimmed with name=row.partner.name %}Nominated by {{ name }}{% endblocktranslate %}</h3>
+    <p>{% blocktranslate trimmed with day=row.expires_at|date:"DATE_FORMAT" %}You have first access to the Community Pool until {{ day }}.{% endblocktranslate %}</p>
+    <form method="post" action="{% url 'benefits:nomination' pk=row.pk %}">{% csrf_token %}
+      <div class="actions"><button class="btn btn-outline" type="submit" name="action" value="stop">{% translate "Stop this" %}</button></div>
+    </form>
+  </article>{% endfor %}
+</div>{% endif %}

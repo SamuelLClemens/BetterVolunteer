@@ -1,4 +1,4 @@
-"""A member's saved choices for their benefits (owner's request of 2026-11-02): one switch, "Donate my benefits" (off until they turn it on), and for each level they have unlocked Claim or Donate. These are wishes only: nothing is handed over until the offers (G4, G5) and the Community Pool (G6) exist, and they will honour them. A choice is never deleted when the level is lost, and "Download my data" lists it."""
+"""A member's saved choices for their benefits (owner's request of 2026-11-02): one switch, "Donate my benefits" (off until they turn it on), and for each level they have unlocked Claim or Donate. While the Community Pool is on (G6) the daily run honours them: a unit it would hold for a member whose choice for their level is Donate (their own pick, else the switch) is donated at once (`apps/benefits/pool.py`); with it off they are wishes only. A choice is never deleted when the level is lost, and "Download my data" lists it."""
 
 from apps.accounts import services as accounts
 from apps.levels.ladder import get

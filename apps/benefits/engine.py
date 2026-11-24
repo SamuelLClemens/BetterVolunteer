@@ -12,7 +12,7 @@ from apps.hours.models import HourEntry
 from apps.levels import services as levels
 from apps.orgs import services as orgs
 
-from . import config, gate, ledger
+from . import config, gate, ledger, referral
 from .models import Offer, Preference, Reservation
 
 logger = logging.getLogger(__name__)
@@ -27,6 +27,12 @@ def _lock_member(user):
     """The member's own lock: one member's claims on different offers happen one after another, so their limits hold. Always taken before an offer's lock."""
     Preference.objects.get_or_create(user=user)
     Preference.objects.select_for_update().get(user=user)
+
+
+def _gift(offer, user):
+    """The donor's row of the oldest unit in the offer's Community Pool that this member did not donate themselves, locked; None when there is none."""
+    rows = Reservation.objects.select_for_update().filter(offer=offer, state="donated")
+    return rows.exclude(member=user).order_by("finished_at", "pk").first()
 
 
 def _last_day(offer):
@@ -50,8 +56,10 @@ def release(offer, now=None):
         return share
 
 
-def reserve(user, offer, now=None, actor=None):
-    """Hold one unit of the offer for this member: (reservation, "") or (None, the reason). Everything is checked again inside the locks, and the database refuses a pool below zero."""
+def reserve(user, offer, now=None, actor=None, source="pool"):
+    """Hold one unit of the offer for this member, from its free pool or, with source "donated", from the Community Pool (G6): (reservation, "") or (None, the reason). Everything is checked again inside the locks, and the database refuses a balance below zero."""
+    if source not in ("pool", "donated"):
+        raise ValueError(f"a unit is held from the pool or the Community Pool, not {source}")
     now = now or timezone.now()
     with transaction.atomic():
         _lock_member(user)
@@ -60,15 +68,21 @@ def reserve(user, offer, now=None, actor=None):
         why = gate.refusal(st, offer, now, cnt, gate.taken(user, offer))
         if why:
             return None, why
-        if offer.pool < 1:
+        if getattr(offer, source) < 1:
             return None, "none_left"
+        gift = _gift(offer, user) if source == "donated" else None
+        if source == "donated" and gift is None:
+            return None, "own_donation"  # every unit in it is the member's own gift
         until = min(now + timedelta(hours=config.settings().hold_hours), offer.ends_at)
         try:
             with transaction.atomic():
                 hold = Reservation.objects.create(
-                    offer=offer, member=user, held_at=now, expires_at=until
+                    offer=offer, member=user, held_at=now, expires_at=until, donor_unit=gift
                 )
-                ledger.move(offer, "reserved", 1, reservation=hold, actor=actor, at=now)
+                ledger.move(offer, "reserved", 1, source, reservation=hold, actor=actor, at=now)
+                if gift is not None:
+                    gift.state = "passed"  # the donor's unit now has another member's hold
+                    gift.save(update_fields=["state"])
         except ledger.Overdrawn:
             logger.warning("offer %s: the balance check refused a hold", offer.pk)
             return None, "none_left"
@@ -102,6 +116,12 @@ def claim(user, hold, now=None):
         return True, ""
 
 
+def _sources(user, offer, now):
+    """Where a Claim takes a unit from, in order: a member with first access to donated units tries the Community Pool first, everyone then the free pool."""
+    first = config.pool_enabled() and offer.donated > 0 and referral.is_priority(user, now)
+    return ("donated", "pool") if first else ("pool",)
+
+
 def claim_offer(user, offer, now=None):
     """The Claim button of an offer: claim the unit already held for this member, else hold one and claim it in the same step. (reservation, "") or (None, the reason)."""
     now = now or timezone.now()
@@ -110,7 +130,10 @@ def claim_offer(user, offer, now=None):
             offer_id=offer.pk, member=user, state="held", expires_at__gt=now
         ).first()
         if hold is None:
-            hold, why = reserve(user, offer, now, actor=user)
+            for source in _sources(user, offer, now):
+                hold, why = reserve(user, offer, now, actor=user, source=source)
+                if hold is not None or why not in ("none_left", "own_donation"):
+                    break
             if hold is None:
                 return None, why
         done, why = claim(user, hold, now)
@@ -153,24 +176,31 @@ def expire(now=None):
             if hold.state == "held" and hold.expires_at <= now:
                 hold.state, hold.finished_at = "expired", now
                 hold.save(update_fields=["state", "finished_at"])
-                ledger.move(offer, "expired", 1, reservation=hold, at=now)
+                back = "pool"
+                if hold.donor_unit_id:
+                    # a Community Pool unit goes back to it, as its donor's donated unit again
+                    back = "donated"
+                    Reservation.objects.filter(pk=hold.donor_unit_id).update(state="donated")
+                ledger.move(offer, "expired", 1, reservation=hold, target=back, at=now)
                 done += 1
     return done
 
 
 def close(now=None):
-    """Give back to each business what nobody will use (also while the engine is off): an ended or withdrawn offer's stock and pool, and claimed units past the use-by time. Better Volunteer keeps nothing. Returns the units returned."""
+    """Give back to each business what nobody will use (also while the engine is off): an ended or withdrawn offer's stock, pool and Community Pool, and claimed units past the use-by time. Better Volunteer keeps nothing. Returns the units returned."""
     now = now or timezone.now()
     done = 0
     over = Offer.objects.filter(Q(state="approved", ends_at__lte=now) | Q(state="withdrawn"))
-    for pk in list(over.filter(Q(stock__gt=0) | Q(pool__gt=0)).values_list("pk", flat=True)):
+    left = Q(stock__gt=0) | Q(pool__gt=0) | Q(donated__gt=0)
+    for pk in list(over.filter(left).values_list("pk", flat=True)):
         with transaction.atomic():
             offer = _locked(pk)
-            for bucket in ("stock", "pool"):
+            for bucket in ("stock", "pool", "donated"):
                 units = getattr(offer, bucket)
                 if units:
                     ledger.move(offer, "returned", units, source=bucket, at=now)
                     done += units
+            offer.reservations.filter(state="donated").update(state="lapsed")
     unused = Reservation.objects.filter(state="claimed", offer__use_by__lte=now)
     for pk, offer_id in list(unused.values_list("pk", "offer_id")):
         with transaction.atomic():
@@ -211,12 +241,16 @@ def allocate(offer, now=None, members=None):
             continue
         st, cnt = gate.standing(user, now), gate.counts(user, now)
         if not gate.refusal(st, offer, now, cnt, gate.taken(user, offer)):
-            ranked.append((gate.member_key(st, cnt, offer), user))
+            ranked.append((gate.member_key(st, cnt, offer), user, st))
+    from . import pool  # imported here because pool uses this module (G6)
+
     held = 0
-    for _key, user in sorted(ranked, key=lambda pair: pair[0]):
+    for _key, user, st in sorted(ranked, key=lambda row: row[0]):
         hold, why = reserve(user, offer, now)
         if hold is not None:
             held += 1
+            if pool.donates(user, st):  # the member's saved choice is Donate: the unit goes on
+                pool.donate(user, hold, now)
         elif why == "none_left":
             break
     return held
@@ -226,13 +260,16 @@ def run(now=None):
     """The daily job: expire held units and return what nobody will use, then, with the engine on, release each live offer's share for today and hold units for members (soonest-ending offer first). Safe to run more than once a day."""
     now = now or timezone.now()
     report = {"on": config.enabled(), "expired": expire(now), "returned": close(now)}
-    report.update(released=0, held=0)
+    report.update(released=0, held=0, pooled=0)
     if report["on"]:
+        from . import pool  # imported here because pool uses this module (G6)
+
         members = list(candidates(now))
         offers = Offer.objects.filter(
             state="approved", business__status="approved", starts_at__lte=now, ends_at__gt=now
         ).order_by("ends_at", "pk")
         for offer in offers:
             report["released"] += release(offer, now)
+            report["pooled"] += pool.allocate_pool(offer, now, members)
             report["held"] += allocate(offer, now, members)
     return report

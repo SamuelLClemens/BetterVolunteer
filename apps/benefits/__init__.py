@@ -1,1 +1,1 @@
-"""Benefit engine (slices G4a and G5): offer inventory, the allocation engine and its append-only ledger; built OFF behind `enabled` in data/benefits.json."""
+"""Benefit engine (slices G4a, G5 and G6): offer inventory, the allocation engine, its append-only ledger and the Community Pool; built OFF behind `enabled` and `pool_enabled` in data/benefits.json."""

@@ -1,0 +1,3 @@
+{# The referral partner's link on the nonprofit's volunteer list (G6), drawn by {% referral_link org %}: to the page where it nominates members for the Community Pool. Nothing is drawn for any other organisation or while the Community Pool is off. #}
+{% load i18n %}
+{% if show %}<section class="section"><p class="team-links"><a href="{% url 'benefits:referrals' org=org.slug %}">{% translate "Nominate members for the Community Pool" %}</a></p></section>{% endif %}

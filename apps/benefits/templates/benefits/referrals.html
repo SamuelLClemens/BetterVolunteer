@@ -1,0 +1,33 @@
+{# The referral partner's page (G6): nominate a member for first access to the Community Pool by email address, see who accepted and how many requests are waiting, and end a nomination. 404 for any other organisation and while the Community Pool is off. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Nominate members" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'benefits/cards.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-nonprofits" aria-labelledby="page-title">
+  <p class="eyebrow">{{ org.name }}</p>
+  <h1 id="page-title">{% translate "Nominate members for the Community Pool" %}</h1>
+  <p class="lead">{% translate "A member you nominate, and who accepts, has first access to benefits donated to the Community Pool for about six months. We store only your nonprofit, the member's name once they accept, and the end date. We never ask for a reason and never keep one." %}</p>
+</section>
+<section class="section" aria-labelledby="nominate-title">
+  <h2 id="nominate-title">{% translate "Nominate a member" %}</h2>
+  <form class="form" method="post" action="{% url 'benefits:referrals' org=org.slug %}">
+    {% csrf_token %}
+    <div class="field"><label for="nominee-email">{% translate "The member's email address" %}</label><input id="nominee-email" type="email" name="email" autocomplete="off" required maxlength="254" dir="ltr"></div>
+    <p class="help">{% translate "Only a member can accept, and only with their own consent. We do not tell you whether an address belongs to a member." %}</p>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Send the request" %}</button></div>
+  </form>
+</section>
+<section class="section" aria-labelledby="accepted-title">
+  <h2 id="accepted-title">{% translate "Members who accepted" %}</h2>
+  {% if view.active %}<ul class="list-rows">
+    {% for row in view.active %}<li class="list-row">
+      <span><strong>{{ row.name }}</strong></span>
+      <small>{% blocktranslate trimmed with day=row.until|date:"DATE_FORMAT" %}First access until {{ day }}{% endblocktranslate %}</small>
+      <form method="post" action="{% url 'benefits:referral_end' org=org.slug pk=row.pk %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "End" %}</button></form>
+    </li>{% endfor %}
+  </ul>{% else %}<p class="help">{% translate "No member has accepted a nomination from you yet." %}</p>{% endif %}
+  {% if view.waiting %}<p>{% blocktranslate trimmed count counter=view.waiting %}{{ counter }} request is waiting for an answer.{% plural %}{{ counter }} requests are waiting for an answer.{% endblocktranslate %}</p>{% endif %}
+</section>
+<p class="wall-back"><a href="{% url 'volunteers:list' org=org.slug %}">{% translate "Back to the volunteer list" %}</a></p>
+{% endblock %}

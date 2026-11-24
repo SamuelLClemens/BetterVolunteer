@@ -104,4 +104,8 @@ def test_download_my_data_lists_the_members_units_and_setting(engine_on, make_of
     assert [(u["offer"], u["business"], u["state"], u["value"]) for u in mine["units"]] == [
         ("Free coffee", "Corner Shop", "claimed", "5.00")
     ]
-    assert accounts.export_data(walt)["benefits"] == {"benefits_safe": False, "units": []}
+    assert accounts.export_data(walt)["benefits"] == {
+        "benefits_safe": False,
+        "nominations": [],
+        "units": [],
+    }

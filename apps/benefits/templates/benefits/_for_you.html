@@ -7,7 +7,10 @@
     <h3>{{ card.offer.title }}</h3>
     <p>{{ card.offer.business.name }}{% if card.value %} · <bdi>{{ card.value }}</bdi>{% endif %}</p>
     <p>{% blocktranslate trimmed with time=card.until %}Held for you until {{ time }}{% endblocktranslate %}</p>
-    <form method="post" action="{% url 'benefits:claim' pk=card.offer.pk %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% translate "Claim" %}</button></form>
+    <div class="actions">
+      <form method="post" action="{% url 'benefits:claim' pk=card.offer.pk %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% translate "Claim" %}</button></form>
+      {% if pool_on %}<form method="post" action="{% url 'benefits:donate' pk=card.offer.pk %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Donate" %}</button></form>{% endif %}
+    </div>
   </article>{% endfor %}
   {% for card in section.vouchers %}<article class="card for-you-card voucher">
     <p class="eyebrow">{% translate "Ready to use" %}</p>

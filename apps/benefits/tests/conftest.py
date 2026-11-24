@@ -7,12 +7,14 @@ from decimal import Decimal
 import pytest
 from django.utils import timezone
 
-from apps.benefits import config, inventory
+from apps.benefits import config, engine, inventory, pool
+from apps.benefits.models import Nomination, ReferralPartner
 from apps.events.tests.conftest import (  # noqa: F401  (people and a nonprofit shared with the organization tests)
     admin_user,
     coordinator,
     english,
     org,
+    other_org,
     owner,
     staff_user,
     stranger,
@@ -109,3 +111,42 @@ def make_offer(request, staff_member):
         return offer
 
     return build
+
+
+@pytest.fixture
+def pool_on(switch):
+    """The engine and the Community Pool on, gift cards capped (the file keeps both off)."""
+    switch(
+        enabled=True,
+        pool_enabled=True,
+        cash_yearly_cap={"USD": Decimal("100"), "ILS": Decimal("400")},
+    )
+
+
+@pytest.fixture
+def partner(org):  # noqa: F811  (the fixture argument names the imported fixture)
+    """City Shelter, an approved nonprofit, made a referral partner by staff."""
+    return ReferralPartner.objects.create(org=org)
+
+
+def released(offer, when=NOON):
+    """Release the offer's share for the day of `when` and read it again."""
+    engine.release(offer, when)
+    offer.refresh_from_db()
+    return offer
+
+
+def donated_unit(donor, offer, when=NOON):
+    """The donor holds a unit of the offer and donates it to the Community Pool; returns the donor's row."""
+    hold, why = engine.reserve(donor, offer, when)
+    assert hold is not None, why
+    assert pool.donate(donor, hold, when, actor=donor) == (True, "")
+    hold.refresh_from_db()
+    return hold
+
+
+def nominate(member, nonprofit, when=NOON, days=183):
+    """A nomination the member accepted, ending `days` after `when`."""
+    return Nomination.objects.create(
+        member=member, partner=nonprofit, state="active", expires_at=when + timedelta(days=days)
+    )

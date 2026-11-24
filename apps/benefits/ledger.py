@@ -15,16 +15,22 @@ class Overdrawn(Exception):
     """A balance would have gone below zero: the database refused the move and nothing changed."""
 
 
-def move(offer, kind, units, source=None, reservation=None, actor=None, day=None, at=None):
+def _pair(kind, source, target):
+    """The (source, target) a line of this kind moves between: the first allowed pair that fits what was named, so a caller that names nothing gets the kind's usual move."""
+    pairs = MOVES[kind]
+    for pair in pairs:
+        if source in (None, pair[0]) and target in (None, pair[1]):
+            return pair
+    raise ValueError(f"a {kind} line cannot move units out of {source} into {target}")
+
+
+def move(
+    offer, kind, units, source=None, reservation=None, actor=None, day=None, at=None, target=None
+):
     """Move `units` of an offer from one balance to another and write the line.
 
-    The caller holds the offer's row lock inside a transaction. `source` picks the balance for a return (stock, pool or claimed). A move that would leave a balance below zero raises Overdrawn: the database checks refuse it even when a caller forgot the lock."""
-    pairs = dict(MOVES[kind])
-    if source is None:
-        source = next(iter(pairs))
-    if source not in pairs:
-        raise ValueError(f"a {kind} line cannot move units out of {source}")
-    target = pairs[source]
+    The caller holds the offer's row lock inside a transaction. `source` picks the balance for a return (stock, pool, claimed or donated) or for a unit taken from the Community Pool, and `target` picks where an expired unit goes (the pool or the Community Pool). A move that would leave a balance below zero raises Overdrawn: the database checks refuse it even when a caller forgot the lock."""
+    source, target = _pair(kind, source, target)
     try:
         with transaction.atomic():
             Offer.objects.filter(pk=offer.pk).update(

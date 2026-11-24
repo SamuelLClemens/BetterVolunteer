@@ -95,6 +95,17 @@ Dana has 12 verified hours at the Tel Aviv food bank: Active, level 1, one claim
 3. Tap a chip. Expected: a sheet with the kind, the value, the use-by day in Hebrew and the terms, laid out right to left. Tap Claim. Expected: Rewards opens at For you with a "Ready to use" card.
 4. Open the wall again. Expected: no chip, and "You have used this month's claims" (level 1 allows one a month).
 
+## Community Pool (G6)
+Right after a Reset, with the Clock not yet run. Harvest Table Food Bank is a referral partner; Cora owns it.
+1. Sign in as Cora and open Volunteers. Expected: a link "Nominate members for the Community Pool". Open it. Expected: a page saying a member who accepts has first access to donated benefits for about six months, and that no reason is stored.
+2. Type `seasoned.volunteer@example.com` and press Send the request. Expected: "Request sent. If a member uses that address, they will see it on their Rewards page and choose whether to accept." Send `nobody@example.com`. Expected: the same sentence, and "1 request is waiting for an answer."
+3. Sign in as Sam and open Rewards. Expected: under the Donate card, "Harvest Table Food Bank would like to nominate you", the words "never a reason", and Accept and No thanks. Press Accept. Expected: "Accepted. You have first access to the Community Pool until" a date about six months away, and a card "Nominated by Harvest Table Food Bank" with Stop this.
+4. Open Clock and run `allocate_benefits`, then as Sam open the offers wall and tap a chip. Expected: the sheet shows Claim, Donate and Close, and a line saying a donated benefit goes to the Community Pool. Press Donate. Expected: Rewards opens at the Donate card with "Donated: ... Thank you." and, under it, "Your donations: 1 donated benefit is waiting in the Community Pool."
+5. Run `allocate_benefits` again. Expected: "Held 0 from the Community Pool." (Sam never gets a unit he gave; Maya Park, the only other Active member in the United States, already holds a unit of that offer, and Dana lives in Israel) and "Ledger replay matches every offer."
+6. As Cora open the nomination page again. Expected: under Members who accepted, "Sam Seasoned" with "First access until" and no email address. Press End. Expected: "Ended."; as Sam, Rewards no longer shows the card "Nominated by Harvest Table Food Bank".
+7. As Cora ask again for `seasoned.volunteer@example.com`, then as Sam press No thanks on the new card. Expected: "Declined. Harvest Table Food Bank will not ask again."; ask a third time as Cora. Expected: the same "Request sent" sentence, and Sam sees no new card.
+The hand-over of a donated unit to a nominated member, and the saved Donate my benefits choice, need a second member who can receive a unit: the sandbox has none, so `apps/benefits/tests/test_pool_priority.py` and `test_pool_donate.py` prove them.
+
 ## Hebrew and right to left
 1. Sign in as anyone at `/sandbox/`, then open `/he/`.
 2. Open Explore in Hebrew. Expected: the Israeli days (the Tel Aviv food bank) laid out right to left; a string with no Hebrew translation yet shows in English.

@@ -1,11 +1,15 @@
 {
   "_status": "DRAFT: founder to confirm",
-  "_about": "The benefit engine (slices G4a and G5, apps/benefits; docs/VISION.md section 4). enabled: the whole engine (each day an approved offer releases about its remaining units divided by its remaining days, free units are held for the best-ranked members who may receive one, members claim them, the For you lists); OFF until the owner decides (legal items 14 and 154 to 157 in docs/PLAN.md). While OFF, held units still expire and unused units still return to their business, and a claimed unit can still be used, so nothing a member already has is lost. hold_hours: how long a unit held for a member waits for Claim before it returns to the pool. recent_days: the window of the ranking (benefits received and verified hours in the last 90 days). max_units and max_days: the largest offer a business may list. cash_kinds: the kinds that count as cash equivalents (benefits-safe mode never shows them; the yearly cap counts them). cash_yearly_cap: per currency, the most cash-equivalent value one member may receive in a calendar year; null means none at all until counsel sets the cap (item 14).",
+  "_about": "The benefit engine (slices G4a and G5, apps/benefits; docs/VISION.md section 4). enabled: the whole engine (each day an approved offer releases about its remaining units divided by its remaining days, free units are held for the best-ranked members who may receive one, members claim them, the For you lists); OFF until the owner decides (legal items 14 and 154 to 157 in docs/PLAN.md). While OFF, held units still expire and unused units still return to their business, and a claimed unit can still be used, so nothing a member already has is lost. hold_hours: how long a unit held for a member waits for Claim before it returns to the pool. recent_days: the window of the ranking (benefits received and verified hours in the last 90 days). max_units and max_days: the largest offer a business may list. cash_kinds: the kinds that count as cash equivalents (benefits-safe mode never shows them; the yearly cap counts them). cash_yearly_cap: per currency, the most cash-equivalent value one member may receive in a calendar year; null means none at all until counsel sets the cap (item 14). pool_enabled (slice G6): a member may donate a held unit to the Community Pool, units in it go first to members a referral partner nominated and then by the normal ranking, and the member's saved Donate my benefits choices are honoured; needs enabled too; OFF until the owner decides (legal items 159 to 162 in docs/PLAN.md). While it is OFF a unit already in the pool still returns to its business at the end of the offer. offer_days: how long a nomination waits for the member to accept. nomination_days: how long an accepted nomination lasts (about six months). open_limit: the most unanswered nominations one partner may have at once.",
   "enabled": false,
   "hold_hours": 72,
   "recent_days": 90,
   "max_units": 100000,
   "max_days": 366,
   "cash_kinds": ["gift_card"],
-  "cash_yearly_cap": {"USD": null, "ILS": null}
+  "cash_yearly_cap": {"USD": null, "ILS": null},
+  "pool_enabled": false,
+  "offer_days": 30,
+  "nomination_days": 183,
+  "open_limit": 50
 }

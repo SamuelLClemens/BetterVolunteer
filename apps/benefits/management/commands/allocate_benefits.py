@@ -2,7 +2,7 @@
 
 from django.core.management.base import BaseCommand
 
-from apps.benefits import engine, ledger
+from apps.benefits import config, engine, ledger
 
 
 class Command(BaseCommand):
@@ -19,6 +19,8 @@ class Command(BaseCommand):
                 **report
             )
         )
+        if config.pool_enabled():
+            self.stdout.write("Held {pooled} from the Community Pool.".format(**report))
         problems = ledger.audit()
         if problems:
             self.stdout.write(f"LEDGER MISMATCH on {len(problems)} offer(s): {sorted(problems)}")

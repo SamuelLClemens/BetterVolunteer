@@ -1,4 +1,4 @@
-"""The benefit engine's switch and numbers, read once from data/benefits.json (DRAFT); a file that cannot be read keeps the engine off and allows no cash equivalent."""
+"""The benefit engine's switches and numbers, read once from data/benefits.json (DRAFT); a file that cannot be read keeps the engine and the Community Pool off and allows no cash equivalent."""
 
 import json
 import logging
@@ -23,6 +23,10 @@ class Settings:
     cash_yearly_cap: dict = field(
         default_factory=dict
     )  # currency: Decimal, or None for no cash equivalent at all
+    pool_enabled: bool = False  # donating a unit, the Community Pool and referral nominations (G6)
+    offer_days: int = 30  # a nomination waits this long for the member's answer
+    nomination_days: int = 183  # an accepted nomination lasts about six months
+    open_limit: int = 50  # the most unanswered nominations one partner may have at once
 
     def cash_cap(self, currency):
         """The most cash-equivalent value a member may receive in one calendar year, or None (none at all)."""
@@ -67,6 +71,10 @@ def settings():
             max_days=_count(data, "max_days"),
             cash_kinds=tuple(kinds),
             cash_yearly_cap=_caps(data),
+            pool_enabled=data["pool_enabled"] is True,
+            offer_days=_count(data, "offer_days"),
+            nomination_days=_count(data, "nomination_days"),
+            open_limit=_count(data, "open_limit"),
         )
     except (OSError, ValueError, TypeError, KeyError, AttributeError, InvalidOperation):
         logger.warning(
@@ -77,3 +85,8 @@ def settings():
 
 def enabled():
     return settings().enabled
+
+
+def pool_enabled():
+    """True while donating and the Community Pool are on: they need the whole engine on as well."""
+    return settings().enabled and settings().pool_enabled

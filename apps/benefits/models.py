@@ -42,9 +42,19 @@ HOLD_STATES = [
     ("redeemed", _("Used")),
     ("expired", _("Expired")),
     ("donated", _("Donated")),
+    ("passed", _("Given to a member")),  # a donated unit that now has another member's hold (G6)
+    ("lapsed", _("Went back to the business")),  # a donated unit nobody used before the offer ended
     ("returned", _("Returned to the business")),
 ]
-TAKEN = ("held", "claimed", "redeemed", "donated", "returned")  # count toward a member's limits
+TAKEN = (
+    "held",
+    "claimed",
+    "redeemed",
+    "donated",
+    "passed",
+    "lapsed",
+    "returned",
+)  # count toward a member's limits
 ENTRY_KINDS = [
     ("released", _("Released")),
     ("reserved", _("Held for a member")),
@@ -56,12 +66,17 @@ ENTRY_KINDS = [
 ]
 MOVES = {  # each kind of line and the balances it may move units between: (from, to)
     "released": (("stock", "pool"),),
-    "reserved": (("pool", "held"),),
+    "reserved": (("pool", "held"), ("donated", "held")),  # donated: a Community Pool unit (G6)
     "claimed": (("held", "claimed"),),
     "redeemed": (("claimed", "redeemed"),),
-    "expired": (("held", "pool"),),
+    "expired": (("held", "pool"), ("held", "donated")),  # a Community Pool unit goes back to it
     "donated": (("held", "donated"),),
-    "returned": (("stock", "returned"), ("pool", "returned"), ("claimed", "returned")),
+    "returned": (
+        ("stock", "returned"),
+        ("pool", "returned"),
+        ("claimed", "returned"),
+        ("donated", "returned"),
+    ),
 }
 User = settings.AUTH_USER_MODEL
 
@@ -144,6 +159,9 @@ class Reservation(models.Model):
         User, null=True, blank=True, on_delete=models.SET_NULL, related_name="benefit_holds"
     )  # cleared when the account is deleted; the unit stays accounted for
     state = models.CharField(max_length=10, choices=HOLD_STATES, default="held")
+    donor_unit = models.ForeignKey(
+        "self", null=True, blank=True, on_delete=models.SET_NULL, related_name="given_on"
+    )  # a hold made from the Community Pool: the donor's row whose unit this is (G6)
     held_at = models.DateTimeField()
     expires_at = models.DateTimeField()
     claimed_at = models.DateTimeField(null=True, blank=True)
@@ -245,3 +263,6 @@ class Preference(models.Model):
 
     def __str__(self):
         return f"benefits-safe {'on' if self.benefits_safe else 'off'}"
+
+
+from .pool_models import Nomination, ReferralPartner  # noqa: E402,F401  (the Community Pool's tables, G6)

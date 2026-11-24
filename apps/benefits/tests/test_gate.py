@@ -133,4 +133,11 @@ def test_with_the_engine_off_nothing_is_given_or_listed(switch, engine_on, make_
     assert engine.reserve(vera, offer, NOON) == (None, "off")
     assert gate.offers_for(vera, "US", NOON) == [] and gate.held_for(vera, NOON) == []
     assert gate.vouchers_for(vera, NOON) == [hold]  # a claimed unit stays the member's
-    assert engine.run(NOON) == {"on": False, "expired": 0, "returned": 0, "released": 0, "held": 0}
+    assert engine.run(NOON) == {
+        "on": False,
+        "expired": 0,
+        "returned": 0,
+        "released": 0,
+        "held": 0,
+        "pooled": 0,
+    }

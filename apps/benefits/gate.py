@@ -14,7 +14,7 @@ from apps.orgs import metros
 from apps.orgs.models import Membership
 from apps.rewards import catalog
 
-from . import config
+from . import config, referral
 from .models import TAKEN, Offer, Preference, Reservation
 
 
@@ -223,7 +223,10 @@ def offers_for(user, market, now=None):
         return []
     now = now or timezone.now()
     st, cnt = standing(user, now), counts(user, now)
-    offers = list(live_offers(market, now).filter(pool__gt=0))
+    free = Q(pool__gt=0)
+    if config.pool_enabled() and referral.is_priority(user, now):
+        free |= Q(donated__gt=0)  # first access to the Community Pool (G6)
+    offers = list(live_offers(market, now).filter(free))
     mine = dict(
         Reservation.objects.filter(member=user, offer__in=offers, state__in=TAKEN)
         .order_by()

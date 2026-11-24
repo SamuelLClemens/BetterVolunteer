@@ -1,11 +1,11 @@
-"""Admin for the benefit engine: staff read offers, held units and the ledger, and approve or decline the offers waiting for them (G4a). Nothing else is edited here; the ledger is read-only."""
+"""Admin for the benefit engine: staff read offers, held units and the ledger, and approve or decline the offers waiting for them (G4a); superusers make a nonprofit a referral partner (G6) and read nominations without the member. The ledger is read-only."""
 
 from django.contrib import admin, messages
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.utils.translation import gettext_lazy as _
 
 from . import inventory
-from .models import LedgerEntry, Offer, Reservation
+from .models import LedgerEntry, Nomination, Offer, ReferralPartner, Reservation
 
 
 class ReadOnly(admin.ModelAdmin):
@@ -93,3 +93,40 @@ class LedgerEntryAdmin(ReadOnly):
     list_display = ("at", "offer", "kind", "source", "target", "units", "value", "currency", "day")
     list_filter = ("kind",)
     list_select_related = ("offer",)
+
+
+@admin.register(ReferralPartner)
+class ReferralPartnerAdmin(admin.ModelAdmin):
+    """Only superusers make a nonprofit a referral partner or end the role (legal items 159 to 162): its owners and admins may then nominate members for the Community Pool."""
+
+    list_display = ("org", "since", "ended_at")
+    list_select_related = ("org",)
+    raw_id_fields = ("org",)
+    fields = ("org", "since", "ended_at")
+
+    def _super(self, request):
+        return request.user.is_active and request.user.is_superuser
+
+    def has_add_permission(self, request):
+        return self._super(request)
+
+    def has_change_permission(self, request, obj=None):
+        return self._super(request)
+
+    def has_delete_permission(self, request, obj=None):
+        return False  # end the role instead, so the nominations made through it stay explainable
+
+    def save_model(self, request, obj, form, change):
+        if not change:
+            obj.granted_by = request.user
+        super().save_model(request, obj, form, change)
+
+
+@admin.register(Nomination)
+class NominationAdmin(ReadOnly):
+    """Staff see that nominations exist, from which partner and until when. The member is left out on purpose: staff have no need to know who a nonprofit nominated, and no reason is stored."""
+
+    list_display = ("partner", "state", "expires_at")
+    list_filter = ("state",)
+    list_select_related = ("partner",)
+    fields = ("partner", "state", "expires_at")

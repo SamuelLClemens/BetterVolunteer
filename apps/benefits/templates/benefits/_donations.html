@@ -1,0 +1,11 @@
+{# What a donor reads on the Rewards page (G6), drawn by {% donations %}: how many of their donated benefits are waiting in the Community Pool, reached a member, were given to a member who has not claimed yet, or went back to the business. Counts only, never who. Nothing is drawn while the Community Pool is off or the member has donated nothing. #}
+{% load i18n %}
+{% if show %}<div class="card pool-card" id="donations">
+  <h3>{% translate "Your donations" %}</h3>
+  <ul>
+    {% if d.helped %}<li>{% blocktranslate trimmed count counter=d.helped %}Your donation helped a member.{% plural %}Your donations helped {{ counter }} members.{% endblocktranslate %}</li>{% endif %}
+    {% if d.given %}<li>{% blocktranslate trimmed count counter=d.given %}{{ counter }} donated benefit was given to a member who has not claimed it yet.{% plural %}{{ counter }} donated benefits were given to members who have not claimed them yet.{% endblocktranslate %}</li>{% endif %}
+    {% if d.waiting %}<li>{% blocktranslate trimmed count counter=d.waiting %}{{ counter }} donated benefit is waiting in the Community Pool.{% plural %}{{ counter }} donated benefits are waiting in the Community Pool.{% endblocktranslate %}</li>{% endif %}
+    {% if d.back %}<li>{% blocktranslate trimmed count counter=d.back %}{{ counter }} donated benefit was not used before its offer ended, so it went back to the business.{% plural %}{{ counter }} donated benefits were not used before their offers ended, so they went back to the businesses.{% endblocktranslate %}</li>{% endif %}
+  </ul>
+</div>{% endif %}

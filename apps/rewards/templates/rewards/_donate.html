@@ -24,8 +24,9 @@
       {% if overview.donating %}<input type="hidden" name="on" value="0"><button class="btn btn-outline" type="submit">{% translate "Turn off Donate my benefits" %}</button>
       {% else %}<input type="hidden" name="on" value="1"><button class="btn btn-primary" type="submit">{% translate "Turn on Donate my benefits" %}</button>{% endif %}
     </form>
-    <p class="donate-fine">{% benefits_on as benefits_open %}{% if benefits_open %}{% translate "Offers are open: see For you below. Donating a benefit does not work yet. Your choices are saved and will be used once it does." %}{% else %}{% translate "Businesses have not listed any benefits yet, so nothing can be claimed or donated today. Your choices are saved and will be used when they do." %}{% endif %}</p>
+    <p class="donate-fine">{% benefits_on as benefits_open %}{% pool_is_on as pool_open %}{% if pool_open %}{% translate "Offers are open: see For you below. Choose Donate on a benefit held for you to pass it to the Community Pool. Your saved choices apply to the benefits we hold for you from now on." %}{% elif benefits_open %}{% translate "Offers are open: see For you below. Donating a benefit does not work yet. Your choices are saved and will be used once it does." %}{% else %}{% translate "Businesses have not listed any benefits yet, so nothing can be claimed or donated today. Your choices are saved and will be used when they do." %}{% endif %}</p>
     <p class="donate-fine">{% translate "A benefit has no cash value, and donating one gives no tax receipt." %} <a href="{% url 'rewards:donate' %}">{% translate "More about donating" %}</a></p>
     </div>
   </div>
+  {% nominations %}{% donations %}
 </section>
