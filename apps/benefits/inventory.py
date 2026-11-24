@@ -1,5 +1,7 @@
 """Offer inventory (G4a): a business's owner or admin lists an offer and sends it to staff, and staff approve it before any unit is released; the business may withdraw it. Rules only: the pages and the offers wall wait for slice B7a."""
 
+from decimal import Decimal, InvalidOperation
+
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.utils import timezone
 
@@ -10,9 +12,24 @@ from apps.rewards import perkdata
 from apps.rewards.scan import CURRENCY
 
 from . import config
-from .models import KINDS, Offer
+from .models import KINDS, LedgerEntry, Offer
 
 MANAGERS = ("owner", "admin")
+CENT = Decimal("0.01")
+
+
+def _largest(model, name):
+    """The largest number a DecimalField holds: 10 digits with 2 after the point is 99999999.99."""
+    field = model._meta.get_field(name)
+    return Decimal(10) ** (field.max_digits - field.decimal_places) - CENT
+
+
+# What the database holds, so a refusal here is a message and never a failed save (PostgreSQL enforces every one).
+TITLE_MAX = Offer._meta.get_field("title").max_length
+TERMS_MAX = Offer._meta.get_field("terms").max_length
+VALUE_MAX = _largest(Offer, "value_per_unit")
+TOTAL_MAX = _largest(LedgerEntry, "value")  # a release writes units times the value of one unit
+SMALL_MAX = 32767  # the largest per-member limit the small-integer column holds
 FIELDS = (
     "kind",
     "title",
@@ -48,25 +65,48 @@ def problems(offer):
     found, limits = {}, config.settings()
     if offer.kind not in dict(KINDS):
         found["kind"] = "Pick one of the kinds."
+    if len(offer.title) > TITLE_MAX:
+        found["title"] = f"At most {TITLE_MAX} characters."
     if not offer.title.strip() or not offer.terms.strip():
         found["terms"] = "A title and terms are needed: every unit shows them."
+    elif len(offer.terms) > TERMS_MAX:
+        found["terms"] = f"Terms: at most {TERMS_MAX} characters."
     if not 1 <= offer.units <= limits.max_units:
         found["units"] = f"Between 1 and {limits.max_units} units."
-    if offer.value_per_unit is None or offer.value_per_unit < 0:
-        found["value_per_unit"] = "The value of one unit cannot be negative."
-    if not 1 <= offer.per_member_limit <= offer.units:
-        found["per_member_limit"] = "At least one, and no more than the units."
+    value = offer.value_per_unit
+    if not value.is_finite() or not 0 <= value <= VALUE_MAX or value != value.quantize(CENT):
+        found["value_per_unit"] = f"From 0 to {VALUE_MAX:,} with at most two decimals."
+    elif value * offer.units > TOTAL_MAX:
+        found["value_per_unit"] = f"Units times the value of one cannot pass {TOTAL_MAX:,}."
+    if not 1 <= offer.per_member_limit <= min(offer.units, SMALL_MAX):
+        found["per_member_limit"] = f"A whole number from 1 to {min(offer.units, SMALL_MAX)}."
     if not 0 <= offer.min_level <= len(all_levels()):
         found["min_level"] = "A level on the ladder."
     if offer.metro and metros.get(offer.metro, offer.business.country) is None:
         found["metro"] = "A metro in the business's own country."
-    if not isinstance(offer.categories, list) or not all(map(perkdata.valid, offer.categories)):
-        found["categories"] = "Only the shop categories."
+    kinds = offer.categories
+    if (
+        not isinstance(kinds, list)
+        or not all(isinstance(slug, str) and perkdata.valid(slug) for slug in kinds)
+        or len(set(kinds)) != len(kinds)
+    ):
+        found["categories"] = "Only the shop categories, each once."
     if offer.ends_at <= offer.starts_at or offer.use_by < offer.ends_at:
         found["ends_at"] = "It must end after it starts, and be usable at least until it ends."
     elif (offer.ends_at - offer.starts_at).days >= limits.max_days:
         found["ends_at"] = f"An offer runs for less than {limits.max_days} days."
     return found
+
+
+def _money(value):
+    """Money as a Decimal: whole numbers and text are accepted; NaN, infinity and anything else that is not a number is refused."""
+    try:
+        number = Decimal(str(value))
+    except InvalidOperation:
+        number = None
+    if number is None or not number.is_finite():
+        raise ValidationError({"value_per_unit": "A number."})
+    return number
 
 
 def create(user, business, **fields):
@@ -78,7 +118,7 @@ def create(user, business, **fields):
         raise TypeError(f"unknown offer fields: {sorted(unknown)}")
     offer = Offer(business=business, created_by=user, currency=CURRENCY[business.country])
     for name, value in fields.items():
-        setattr(offer, name, value)
+        setattr(offer, name, _money(value) if name == "value_per_unit" else value)
     if offer.use_by is None:
         offer.use_by = offer.ends_at
     found = problems(offer)
