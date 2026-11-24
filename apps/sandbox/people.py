@@ -28,6 +28,15 @@ PEOPLE = [
         "Austin",
     ),
     Person(
+        "fresh",
+        "Fresh volunteer",
+        "Nothing yet: the welcome card, the empty lists and the guide character (TR2).",
+        "fresh.volunteer@example.com",
+        "Finn Fresh",
+        "US",
+        "Austin",
+    ),
+    Person(
         "seasoned",
         "Seasoned volunteer",
         "A high fruit level: perks, endorsements, quests, messages.",

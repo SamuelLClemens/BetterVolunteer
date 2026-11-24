@@ -57,6 +57,7 @@ INSTALLED_APPS = [
     "apps.volunteers",  # NP2: the volunteer list, reliability, the waiting list of a full day (notes OFF: data/volunteers.json)
     "apps.measures",  # ME1: the staff measures page, staff only (OFF: data/measures.json)
     "apps.quests",  # GM1: quests, the cause passport, the monthly rhythm, the level-up moment (data/quests.json)
+    "apps.mascot",  # TR2: the guide character as a replaceable kit (static/brand/mascot/, data/mascot.json, {% mascot %})
     "apps.benefits",  # G4a, G5: offer inventory, allocation and the append-only ledger (OFF: data/benefits.json)
 ]
 

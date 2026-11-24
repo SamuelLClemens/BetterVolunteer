@@ -347,7 +347,7 @@ queue in `docs/SPRINT.md` continues after Stage 4 for any slice that no row here
 
 ## 15. Open owner decisions (asked at the slice that needs them, recommended option first)
 1. Launch metros (SU1).
-2. The character's name and the globe on the Israeli site (TR2).
+2. The character's name (decided 2026-11-24: Better Volunteer, the superhero every volunteer can be) and the globe on the Israeli site (TR2; the globe is still open).
 3. The explainer: in-house animation now (recommended) or a commissioned voiced video (needs a budget).
 4. Prices for sponsor slots and ad-free membership (S1, merged OFF).
 5. The DRAFT numbers in this file.
@@ -536,7 +536,7 @@ website (the go-live track's files: a workflow run by hand, a Cloud Run service 
 - Poses: the first ones are drawn from the B1 vector (wave, cheer, think, point), mirrored right to left, still under
   reduced motion; more follow, and an illustrator can later redraw them into the same kit.
 - It appears in welcome and first steps, empty states, the level-up moment, the 404 page and the About explainer (TR3).
-  The logo stays as B1 left it, and the brand rule in `CLAUDE.md` stands. Still open: its name (section 15, item 2).
+  The logo stays as B1 left it, and the brand rule in `CLAUDE.md` stands. Its name is Better Volunteer (the owner, 2026-11-24). Built in TR2 (`apps/mascot`, notes in its `NOTES.md`). Still open: the globe on the Israeli site (section 15, item 2).
 
 ## 23. Building economically: tokens and GitHub
 - Model per slice (decision 1); one slice per session and one session at a time; a session reads `CLAUDE.md`,

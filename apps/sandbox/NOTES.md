@@ -15,4 +15,5 @@
 - The company lead runs a nonprofit employer because job openings belong to nonprofits; team days, volunteer grants and talent search arrive with their slices.
 - The sandbox pages are English only and not translated on purpose (a test tool, never public).
 - The teen volunteer is not seeded (needs PV1's age band).
+- TR2 adds a test person, Finn Fresh (`fresh`): no hours and nothing joined, so the welcome card and the empty lists can be tested in one tap; `test_seed.py` checks he has no record. Sam's level-up banner comes from the existing seed (his hours are decided on the seed day, so it shows for 14 days after Reset).
 - `sandbox.sqlite3` is gitignored. Reset flushes every table, so sessions and the Outbox go too.

@@ -1,6 +1,6 @@
 {# A volunteer's hours: the verified total, days still waiting for hours, and every entry by what happened to it. #}
 {% extends "core/base.html" %}
-{% load i18n static hours %}
+{% load i18n static hours mascot %}
 {% block title %}{% translate "My hours" %} · {{ block.super }}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'hours/hours.css' %}"><link rel="stylesheet" href="{% static 'checkin/checkin.css' %}">{% endblock %}
 {% block content %}
@@ -55,7 +55,7 @@
 
 {% if not entries and not noted %}<section class="section">
   <div class="empty" role="status">
-    {% include "core/_icon.html" with name="check" %}
+    {% mascot "point" "sm" as guide %}{% if guide %}{{ guide }}{% else %}{% include "core/_icon.html" with name="check" %}{% endif %}
     <h2>{% translate "No hours yet" %}</h2>
     <p>{% translate "Log the hours you gave, or find a volunteer day to join. Verified hours start your climb through the levels." %}</p>
     <a href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a>

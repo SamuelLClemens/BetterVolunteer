@@ -1,0 +1,166 @@
+"""The kit is replaceable (TR2, docs/MASTER-PLAN.md section 22): new files and a new data file change every page that shows the character with no template edit; no template or style sheet names a kit file; every template that places a pose is listed here and proved; a kit that lacks a pose leaves its places empty without breaking a page."""
+
+import re
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+from django.test import Client
+from django.urls import reverse
+
+from apps.mascot import kit
+
+from .conftest import give_hours, replacement
+
+ROOT = Path(__file__).resolve().parents[3]
+TAG = re.compile(r"{%\s*mascot\s")
+POSE_NAMED = re.compile(r'{%\s*mascot\s+"([\w-]+)"')
+# Every template that places a pose, and the page that shows it (see `pages`). A slice that adds the tag to another template adds a line here.
+PLACED = {
+    "apps/core/templates/404.html": "the 404 page",
+    "apps/home/templates/home/_welcome.html": "the welcome card of a brand-new member",
+    "apps/quests/templates/quests/_celebrate.html": "the level-up banner on the member home",
+    "apps/quests/templates/quests/level_up.html": "the level-up page",
+    "apps/nearme/templates/find/_empty.html": "Find with no result",
+    "apps/hours/templates/hours/mine.html": "My hours before the first entry",
+    "apps/core/templates/core/_sg_parts.html": "the style guide",
+}
+
+
+def get(user, path):
+    browser = Client()
+    if user:
+        browser.force_login(user)
+    response = browser.get(path)
+    assert response.status_code in (200, 404), (path, response.status_code)
+    return response.content.decode()
+
+
+@pytest.fixture
+def people(volunteer, second_volunteer, org, style_staff):
+    give_hours(
+        second_volunteer, org, 9
+    )  # the first fruit level, reached today: the member home celebrates it
+    return SimpleNamespace(new=volunteer, leveled=second_volunteer, staff=style_staff)
+
+
+def pages(people):
+    """The page that shows each template of PLACED, as the visitor sees it."""
+    shown = {
+        "apps/core/templates/404.html": get(None, "/en/no-such-page/"),
+        "apps/home/templates/home/_welcome.html": get(people.new, "/en/home/"),
+        "apps/quests/templates/quests/_celebrate.html": get(people.leveled, "/en/home/"),
+        "apps/quests/templates/quests/level_up.html": get(
+            people.leveled, reverse("quests:level_up")
+        ),
+        "apps/nearme/templates/find/_empty.html": get(None, reverse("nearme:find")),
+        "apps/hours/templates/hours/mine.html": get(people.new, reverse("hours:mine")),
+        "apps/core/templates/core/_sg_parts.html": get(people.staff, reverse("core:styleguide")),
+    }
+    assert set(shown) == set(PLACED)
+    return shown
+
+
+def sources(*patterns):
+    """The files under the repository that match, leaving out vendored code, the virtual environment and other branches' worktrees (judged by the path inside the repository)."""
+    skip = ("/vendor/", "/node_modules/", "/.venv/", "/.claude/", "/staticfiles/")
+    return sorted(
+        path
+        for pattern in patterns
+        for path in ROOT.glob(pattern)
+        if path.is_file()
+        and not any(part in "/" + path.relative_to(ROOT).as_posix() for part in skip)
+    )
+
+
+def templates():
+    return sources("apps/**/templates/**/*.html", "templates/**/*.html")
+
+
+@pytest.mark.django_db
+def test_replacing_the_folder_and_the_data_file_changes_every_page_with_no_template_edit(
+    people, replace_kit
+):
+    for template, html in pages(people).items():
+        assert "/static/brand/mascot/" in html and "globe-headed superhero" in html, PLACED[
+            template
+        ]
+    replace_kit(replacement())
+    for template, html in pages(people).items():
+        assert "/static/brand/replacement/hero-" in html and "REPLACED Captain Test" in html, (
+            PLACED[template]
+        )
+        assert "/static/brand/mascot/" not in html and "globe-headed superhero" not in html, PLACED[
+            template
+        ]
+
+
+@pytest.mark.django_db
+def test_a_replacement_also_changes_the_right_to_left_pages(replace_kit, client):
+    replace_kit(replacement())
+    html = client.get("/he/no-such-page/").content.decode()
+    assert (
+        "hero-think.png" in html and "mascot--flip" in html and "/static/brand/mascot/" not in html
+    )
+
+
+@pytest.mark.django_db
+def test_a_kit_without_a_pose_leaves_its_places_empty_and_every_page_still_opens(
+    people, replace_kit
+):
+    replace_kit(replacement(poses=("wave",)))
+    for template, html in pages(people).items():
+        assert "globe-headed superhero" not in html, PLACED[template]
+    assert 'data-pose="wave"' in get(people.new, "/en/home/")
+
+
+@pytest.mark.django_db
+def test_with_the_switch_off_no_page_shows_the_character_and_the_empty_state_keeps_its_icon(
+    people, replace_kit
+):
+    replace_kit({**replacement(), "enabled": False})
+    shown = pages(people)
+    assert not [t for t, html in shown.items() if 'class="mascot ' in html]
+    assert 'class="icon"' in shown["apps/hours/templates/hours/mine.html"]
+
+
+def test_no_template_or_style_sheet_names_a_kit_file():
+    named = {
+        name
+        for entry in kit.settings()["poses"].values()
+        for name in (entry["file"], entry.get("rtl"))
+        if name
+    }
+    needles = named | {kit.FOLDER}
+    hits = [
+        f"{path.relative_to(ROOT)}: {needle}"
+        for path in sources(
+            "apps/**/templates/**/*.html",
+            "templates/**/*.html",
+            "static/**/*.css",
+            "apps/**/*.css",
+            "static/**/*.js",
+            "apps/**/*.js",
+        )
+        for needle in needles
+        if needle in path.read_text(encoding="utf-8", errors="replace")
+    ]
+    assert not hits, 'name a pose with {% mascot "wave" %}, never a file: ' + "; ".join(hits)
+
+
+def test_every_template_that_places_a_pose_is_listed_and_proved_here():
+    using = {
+        str(path.relative_to(ROOT))
+        for path in templates()
+        if TAG.search(path.read_text(encoding="utf-8"))
+    }
+    assert using == set(PLACED), "add the template and the page that shows it to PLACED and pages()"
+
+
+def test_every_pose_a_template_names_is_in_the_kit():
+    named = {
+        pose
+        for path in templates()
+        for pose in POSE_NAMED.findall(path.read_text(encoding="utf-8"))
+    }
+    assert named and named <= set(kit.settings()["poses"]), named - set(kit.settings()["poses"])

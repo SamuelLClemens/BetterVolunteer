@@ -1,6 +1,7 @@
 {# Zero results: always a next step. A wider distance that has results, the nearest options, online roles, removing a filter, and "Tell me when one appears". #}
-{% load i18n %}
+{% load i18n mascot %}
 <div class="empty find-empty" role="status">
+  {% mascot "point" "sm" %}
   <h2 id="results-title">{% if find.narrowing %}{% translate "No opportunity matches all your filters yet" %}{% else %}{% translate "No opportunities are listed yet" %}{% endif %}</h2>
   <ul class="find-next">
     {% for radius, count, url in rescue.wider %}<li><a href="{{ url }}">{% blocktranslate trimmed with n=count unit=find.unit radius=radius count count=count %}Widen to {{ radius }} {{ unit }}: {{ count }} opportunity{% plural %}Widen to {{ radius }} {{ unit }}: {{ count }} opportunities{% endblocktranslate %}</a></li>{% endfor %}

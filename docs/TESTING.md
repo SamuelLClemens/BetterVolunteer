@@ -5,7 +5,7 @@ Run the sandbox on this Mac with `bash scripts/sandbox.sh` and open http://local
 Tools on every sandbox page: **Sign in as** (also a private link for each person), **Outbox** (every email the site would send; none leaves), **Clock** (run the daily jobs now), **Reset** (rebuild the made-up world; type the word reset). The yellow banner says "Test site: made-up people".
 
 ## Before you start
-1. Open `/sandbox/`. Expected: six people, each with a button and a private link, and a grey note that the teen volunteer is not built yet (slice PV1).
+1. Open `/sandbox/`. Expected: the test people, each with a button and a private link, and a grey note that the teen volunteer is not built yet (slice PV1).
 2. Open Reset, type `reset` and press the button. Expected: "The made-up world was rebuilt" and you are signed out.
 
 ## New volunteer (Nora Newcomer)
@@ -15,6 +15,14 @@ Tools on every sandbox page: **Sign in as** (also a private link for each person
 4. Open Inbox. Expected: a welcome message from Gus Gardener.
 5. Open Quests. Expected: first steps listed, nothing completed.
 6. Open `/en/u/sam-seasoned/`. Expected: Sam's name and level, and his Contributions (Nora is his connection); no Skills and no Endorsements.
+
+## Fresh volunteer (Finn Fresh)
+Finn has nothing yet: no hours and no days joined. The guide (slice TR2) is the figure in a red cape with the Earth for a head; it is named Better Volunteer.
+1. Sign in as Finn. Expected: member home with the welcome card "Three steps to your first verified hour" and the guide waving beside its title; no fruit yet.
+2. Open Hours. Expected: "No hours yet", with the guide pointing, above a link to a volunteer day.
+3. Open `/en/find/?from=2031-01-01&to=2031-01-02` (no day matches). Expected: "No opportunity matches all your filters yet", with the guide pointing above it.
+4. The 404 page (the guide thinking, with a red question mark above "We cannot find that page") cannot be opened here: the local sandbox runs with `DEBUG` on and shows Django's own error page for `/en/no-such-page/`. `apps/mascot/tests/test_replaceable.py` proves it, and the private test website (SB1b) will show it.
+5. Turn on Reduce motion in the Mac's Accessibility settings (Display) and reload step 1. Expected: the guide stands still. With Reduce motion off it floats gently up and down.
 
 ## Seasoned volunteer (Sam Seasoned)
 1. Sign in as Sam. Expected: member home with a high fruit level (level 16, 1,280 verified hours) and Active membership.
@@ -27,6 +35,7 @@ Tools on every sandbox page: **Sign in as** (also a private link for each person
 8. Open Profile. Expected: everything on your own page, Contributions, Skills and Endorsements included; under "Who can see your profile", Anyone with the link is chosen.
 9. Tap "Open the page as others see it". Expected: "This is how others see your profile." with the name and level, and no Contributions, Skills or Endorsements (what a visitor sees).
 10. Sign out and open `/en/u/sam-seasoned/`. Expected: the same as step 9, without the note.
+11. Sign in as Sam again and open the member home. Expected: a banner "You reached Pear level" with the guide cheering (it shows for 14 days after Reset). Tap "See what you unlocked". Expected: the level-up page with a large cheering guide.
 
 ## Teen volunteer, 16
 Not built yet: it arrives with slice PV1 (the age band). No lines until then.
@@ -61,10 +70,12 @@ Not built yet: it arrives with slice PV1 (the age band). No lines until then.
 4. Open Registrations (claims review). Expected: no waiting registration (every made-up organisation is approved).
 5. Open `/en/admin/benefits/offer/` (benefit engine, G4a). Expected: three made-up offers: Sunrise Cafe's "Free coffee and a pastry" and קפה אביב's offer approved, and Sunrise Cafe's "20% off a catering order" waiting for staff. Tick the waiting one, choose "Approve the selected offers that wait for staff" and press Go. Expected: "Approved: 1"; the next Clock run also releases its first unit.
 6. Open `/en/u/sam-seasoned/`. Expected: only Sam's name and level: staff have no back door to a member's page.
+7. Open `/en/styleguide/`. Expected: each of the four panels has a row of the four guide poses (wave, cheer, think, point); in the two right-to-left panels they face left, with the Americas on the globe and the letters BV not mirrored.
 
 ## Hebrew and right to left
 1. Sign in as anyone at `/sandbox/`, then open `/he/`.
 2. Open Explore in Hebrew. Expected: the Israeli days (the Tel Aviv food bank) laid out right to left; a string with no Hebrew translation yet shows in English.
+3. Sign in as Finn Fresh and open `/he/home/`. Expected: the welcome card right to left with the guide on the right, facing left towards the text, the globe still showing the Americas the right way round and the letters BV reading normally.
 
 ## The clock and the Outbox
 1. Open Clock and run `remind_days`. Expected: "N days, N reminders" and "N days, N confirmations"; open the Outbox. Expected: reminder emails for tomorrow's days, if any.

@@ -44,7 +44,22 @@ def test_each_test_person_has_what_they_exercise(seeded):
     assert Pledge.objects.filter(org__memberships__user=user("business")).exists()
     assert JobOpening.objects.filter(org__memberships__user=user("lead")).count() == 3
     assert user("staff").is_staff
-    assert len(PEOPLE) == 6
+    assert {"new", "seasoned", "coordinator", "business", "lead", "staff"} <= {
+        p.key for p in PEOPLE
+    }
+
+
+def test_the_fresh_volunteer_has_no_record_of_any_kind(seeded):
+    """TR2: Finn Fresh is the brand-new member, so the welcome card and the empty lists can be tested in one tap."""
+    from apps.events.models import SignUp
+    from apps.hours.models import HourEntry
+
+    finn = get_user_model().objects.get(email=BY_KEY["fresh"].email)
+    assert (
+        not HourEntry.objects.filter(user=finn).exists()
+        and not SignUp.objects.filter(user=finn).exists()
+    )
+    assert levels.standing(finn).level.number == 0
 
 
 def test_both_countries_are_seeded(seeded):

@@ -28,6 +28,7 @@ Status on 2026-11-16. The owner decided the switches on 2026-11-14. Pull request
 | Teen and family filters | `data/find.json` `good_for.families` and `good_for.teens` | 115 | On (the owner's decision of 2026-11-17, ahead of counsel's answer). Minors are involved. Rollback: false in a pull request. |
 | Hours report | `BV_HOURS_REPORT` (environment, defaults to on) | 13 | On (the owner's decision of 2026-11-17, ahead of counsel's answer). A nonprofit's team downloads volunteers' display names with their hours. Rollback: `BV_HOURS_REPORT=0` or the default in a pull request. |
 | Staff measures page (ME1) | `data/measures.json` `enabled` | none; owner items 138 to 142 (`docs/PLAN.md`) | On (the owner's decision of 2026-11-17, definitions as built). Staff only: everyone else gets a 404. Shows the section 13 measures per launch metro, each with its DRAFT target, from rows already stored; nothing is sent or stored. Rollback: false in a pull request. |
+| Guide character (TR2) | `data/mascot.json` `enabled` | 20, 88 | On since TR2 (the owner's decision of 2026-11-24 on item 88, ahead of counsel's answer on items 20 and 88). The logo figure, named Better Volunteer, shows on the 404 page, the welcome card, the level-up moment and two empty states. Rollback: false in a pull request, or replace the folder `static/brand/mascot/` and the data file (no template change). |
 
 ## Built and held
 
