@@ -10,7 +10,7 @@ bettervolunteer.org (main address; bettervolunteer.com redirects to it): volunte
 
 ## Stack
 - Django 6 on Python 3.13 (uv). Server-rendered templates; htmx (self-hosted) only when a slice needs it. No Node, no build step.
-- SQLite locally; PostgreSQL in CI and production (Neon). Hosting: Cloud Run, europe-west1, project `bettervolunteer-prod-4817` (live since 2026-10-17; every merge to `main` deploys).
+- SQLite locally; PostgreSQL in CI and production (Neon). Hosting: Cloud Run, europe-west1, project `bettervolunteer-prod-4817` (live since 2026-10-17; every merge to `main` deploys, except one that touches only docs).
 
 ## Commands
 - Run: `bash scripts/dev.sh` → http://127.0.0.1:8770/
@@ -78,7 +78,7 @@ en (source), he and ar (right-to-left), ru, es, fr, pt-br, de, zh-hans, hi. Bran
 
 ## Gotchas
 - The in-app Browser pane cannot measure layout; use `scripts/shot.py` (headless Chrome) for screenshots.
-- No Docker on this Mac: the image is built and smoke tested by the `image` job in CI; gcloud lives in `~/google-cloud-sdk/bin` (not on PATH).
+- No Docker on this Mac: the image is built and smoke tested in CI by `image.yml` (only on a pull request that changes the image's files); gcloud lives in `~/google-cloud-sdk/bin` (not on PATH).
 - No GNU gettext on this Mac: `scripts/i18n.py` (polib) replaces makemessages and compilemessages.
 - allauth's templates are overridden by ours only because `apps.accounts` is listed before `allauth` in `INSTALLED_APPS`; keep that order. Sign-in codes print in the dev server log (console mailer).
 - Cloud Run's front end answers `/healthz` with its own 404 before the app: the health check is `/health`. The Python base image comes from `mirror.gcr.io` because public.ecr.aws returns 429 to GitHub's runners.

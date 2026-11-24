@@ -25,13 +25,25 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
+      actions: read # the docs-only check reads how the deploy run before this one ended
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
+      # "false" for a merge that touched only docs and follows a deploy that succeeded (scripts/docs_only.py --deploy): nothing to build or deploy.
+      # Empty, so "true", for a manual run and for any doubt.
+      deploy: ${{ steps.scope.outputs.deploy || 'true' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
+          fetch-depth: 2 # the head commit and its parents: scripts/docs_only.py compares the head with its first parent
+      # Every merge to main deploys except one that touches only docs (docs/**, **/NOTES.md, **/README.md). A manual run never reaches this step and always deploys.
+      - name: Is this merge docs only?
+        id: scope
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/docs_only.py --github-output --deploy
       - name: Work out the countries
         id: matrix
         env:
@@ -51,6 +63,8 @@ jobs:
   # One image for every country: the same bytes serve both instances, and BV_COUNTRY (set per service below) is the only difference.
   build:
     needs: plan
+    # Skipped for a docs-only merge; the deploy job below needs this one, so it is skipped too.
+    if: needs.plan.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
