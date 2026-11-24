@@ -19,6 +19,11 @@
     <span class="chip for-businesses">{% include "core/_icon.html" with name="store" %}{{ c.roles.2 }}</span>
   </div>
 
+  <div class="sg-row">
+    <span class="photo" role="img" aria-label="{{ c.title }}">{{ c.title|slice:":1" }}</span>
+  </div>
+  <p class="action-primary"><a class="btn btn-primary" href="#sg-parts">{% include "core/_icon.html" with name="search" %}{{ c.primary }}</a></p>
+
   <div class="sg-row sg-stats">
     <div class="stat"><span class="stat-figure">{{ c.figure }}</span><span class="stat-label">{{ c.figure_label }}</span></div>
     <div class="sg-thermos">
@@ -45,6 +50,15 @@
     <div class="tile for-nonprofits"><h4>{{ c.tiles.1 }}</h4><p>{{ c.tile_text }}</p></div>
     <div class="tile for-businesses"><h4>{{ c.tiles.2 }}</h4><p>{{ c.tile_text }}</p></div>
   </div></div>
+
+  <ul class="logo-chips">
+    {% for name in c.tiles %}<li><a class="logo-chip" href="#sg-parts"><span class="logo" aria-hidden="true">{{ name|slice:":1" }}</span><strong>{{ name }}</strong><small>{{ c.tile_text }}</small></a></li>{% endfor %}
+  </ul>
+
+  <ul class="list-rows">
+    {% for name in c.roles %}<li class="list-row"><span>{{ name }}</span><small>{{ c.tile_text }}</small></li>{% endfor %}
+  </ul>
+  <p class="caught-up">{% include "core/_icon.html" with name="check" %}{{ c.caught }}</p>
 
   <a class="card card-link for-nonprofits" href="#sg-parts"><h4>{{ c.card }}</h4><p>{{ c.card_text }}</p></a>
 

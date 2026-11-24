@@ -124,33 +124,51 @@ main.home {
 .home-profile {
   overflow: hidden;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-card);
 }
 
 .home-cover {
-  block-size: 6.5rem;
-  background: linear-gradient(
-    135deg,
-    var(--level, var(--c-teal)),
-    color-mix(in srgb, var(--level, var(--c-teal)) 55%, var(--c-navy))
-  );
+  block-size: 4.5rem;
+  background:
+    radial-gradient(12rem 6rem at 100% 100%, color-mix(in oklab, var(--c-orange) 75%, transparent), transparent),
+    var(--c-sky);
+}
+
+.home-action {
+  margin: 0;
+  padding: 0 var(--s-4) var(--s-4);
+}
+
+.home-action .btn {
+  inline-size: 100%;
+  min-block-size: 56px;
+  font-size: var(--fs-2);
+}
+
+.home-action .icon {
+  inline-size: 20px;
+  block-size: 20px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
 }
 
 .home-who {
   display: flex;
   align-items: flex-end;
   gap: var(--s-3);
-  margin-block-start: -2.75rem;
+  margin-block-start: -2.5rem;
   padding-inline: var(--s-4);
 }
 
 .avatar-lg {
-  inline-size: 5.5rem;
-  block-size: 5.5rem;
+  inline-size: 5rem;
+  block-size: 5rem;
   border: 4px solid var(--surface);
-  font-size: var(--fs-4);
+  box-shadow: var(--shadow-1);
+  font-size: var(--fs-3);
 }
 
 .home-who h1 {

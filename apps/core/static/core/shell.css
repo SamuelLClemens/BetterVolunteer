@@ -8,9 +8,10 @@
   gap: var(--s-4);
   block-size: var(--topbar-h);
   padding-inline: var(--s-4);
-  background: var(--glass);
+  background: color-mix(in oklab, var(--surface) 90%, transparent);
   color: var(--text);
-  border-block-end: 1px solid var(--border);
+  border-block-end: 1px solid transparent;
+  box-shadow: var(--shadow-card);
   -webkit-backdrop-filter: blur(18px) saturate(1.5);
   backdrop-filter: blur(18px) saturate(1.5);
   view-transition-name: topbar;
@@ -19,7 +20,7 @@
 @supports not (backdrop-filter: blur(1px)) {
   .topbar,
   .bottombar {
-    background: var(--bg);
+    background: var(--surface);
   }
 }
 
@@ -39,7 +40,7 @@
   block-size: 40px;
   padding: 2px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 50%;
   background: var(--c-white);
   object-fit: contain;
 }
@@ -147,8 +148,11 @@
   grid-auto-flow: column;
   block-size: calc(var(--bottombar-h) + env(safe-area-inset-bottom));
   padding-block-end: env(safe-area-inset-bottom);
-  background: var(--glass);
-  border-block-start: 1px solid var(--border);
+  background: color-mix(in oklab, var(--surface) 92%, transparent);
+  border-block-start: 1px solid transparent;
+  border-start-start-radius: var(--radius);
+  border-start-end-radius: var(--radius);
+  box-shadow: 0 -4px 14px -8px light-dark(oklch(0.25 0.03 258 / 0.3), oklch(0 0 0 / 0.6));
   -webkit-backdrop-filter: blur(18px) saturate(1.5);
   backdrop-filter: blur(18px) saturate(1.5);
   view-transition-name: bottombar;

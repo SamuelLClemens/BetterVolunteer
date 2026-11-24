@@ -1,9 +1,11 @@
 /* Site footer: name, mission line, the doors and the language links; every link is a tap target of at least 44 px (logical properties only). */
 .footer {
   padding: var(--s-7) var(--s-4);
-  background: var(--surface-2);
+  background: var(--surface);
   color: var(--text-muted);
-  border-block-start: 1px solid var(--border);
+  border-start-start-radius: var(--radius-lg);
+  border-start-end-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
   text-align: center;
 }
 

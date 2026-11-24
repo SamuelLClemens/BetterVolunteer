@@ -78,7 +78,7 @@ def test_the_fallback_matches_the_dark_theme_too():
 def test_the_shared_rule_covers_every_token_that_changes_with_the_theme():
     """A new light-dark() token (or an alias of one) must be named in the always-dark rule, or a region would take its light value."""
     selectors, declarations = colour.always_dark_rule()
-    assert selectors == [".page-head", ".band", ".hero"]
+    assert selectors == [".band", ".hero"]
     css = colour.TOKENS_CSS.read_text().split("@supports not", 1)[0]
     raw = dict(re.findall(r"(--[a-z0-9-]+):\s*([^;]+);", css))
     changing = {name for name, value in raw.items() if "light-dark(" in value}

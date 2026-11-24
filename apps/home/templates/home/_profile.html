@@ -13,6 +13,7 @@
     {% if standing.next_level %}{% thermo_bar standing %}
     {% else %}<p>{% translate "You have reached the top level. Thank you." %}</p>{% endif %}
   </div>
+  <p class="home-action"><a class="btn btn-primary" href="{% url 'events:list' %}">{% include "core/_icon.html" with name="search" %}{% translate "Find a volunteer day" %}</a></p>
   {% if home.organisations %}<nav class="home-orgs" aria-label="{% translate 'Your organisations' %}">
     <span class="home-orgs-label">{% translate "Your organisations" %}</span>
     {% for membership in home.organisations %}<a href="{% url 'orgs:dashboard' org=membership.org.slug %}">{{ membership.org.name }}</a>{% endfor %}

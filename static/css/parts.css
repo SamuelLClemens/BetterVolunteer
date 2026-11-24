@@ -109,10 +109,10 @@
   align-content: start;
   gap: var(--s-2);
   padding: var(--s-5);
-  background: linear-gradient(180deg, color-mix(in oklab, var(--tone, var(--c-teal)) 9%, var(--surface)), var(--surface) 5rem);
-  border: 1px solid var(--border);
+  background: var(--surface);
+  border: 1px solid transparent;
   border-radius: var(--radius);
-  box-shadow: var(--shadow-1);
+  box-shadow: var(--shadow-card);
 }
 
 .tile h2,
