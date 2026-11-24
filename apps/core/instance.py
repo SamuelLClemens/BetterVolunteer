@@ -20,6 +20,7 @@ EVENT = (
     "volunteers:cannot",
 )
 JOB = ("jobs:detail", "jobs:report")
+OFFER = ("benefits:claim",)  # G4: an offer belongs to a business of one country
 SAVED = ("nearme:find_open", "nearme:find_stop")  # a saved Find search (FD1), named by its token
 MESSAGE = ("messaging:detail", "messaging:report", "messaging:block")
 HANDLE = ("profiles:detail", "safety:report_profile", "messaging:compose")
@@ -41,6 +42,7 @@ def _event_of_token(token):
 def _country_of(view_name, kwargs):
     """The country of the object this address names, or "" when it names none (or one that does not exist: the view answers that itself)."""
     from apps.accounts.models import User  # noqa: PLC0415
+    from apps.benefits.models import Offer  # noqa: PLC0415
     from apps.events.models import Event  # noqa: PLC0415
     from apps.jobs.models import JobOpening  # noqa: PLC0415
     from apps.messaging.models import Message  # noqa: PLC0415
@@ -68,6 +70,10 @@ def _country_of(view_name, kwargs):
         )
     if view_name in JOB:
         return first(JobOpening.objects.filter(pk=kwargs["pk"]).values_list("country", flat=True))
+    if view_name in OFFER:
+        return first(
+            Offer.objects.filter(pk=kwargs["pk"]).values_list("business__country", flat=True)
+        )
     if view_name in MESSAGE:
         return first(Message.objects.filter(pk=kwargs["pk"]).values_list("market", flat=True))
     if view_name in HANDLE:

@@ -1,0 +1,19 @@
+{# List an offer (G4): the form an owner or admin of an approved business fills in; Send to staff makes the offer and sends it for approval in one step. 404 while the benefit engine is off. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "List an offer" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'benefits/cards.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "List an offer" %}</h1>
+<p class="auth-intro">{% translate "Give Active members something that thanks them for volunteering. Staff look at every offer before a single unit is released, and members see the terms exactly as you write them." %}</p>
+<section class="panel" aria-labelledby="offer-form-title">
+  <h2 id="offer-form-title">{% translate "The offer" %}</h2>
+  <form class="form" method="post" action="{% url 'benefits:new' org=org.slug %}">
+    {% csrf_token %}
+    {% include "accounts/_fields.html" %}
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Send to staff" %}</button> <a class="btn btn-ghost" href="{% url 'rewards:offers' org=org.slug %}">{% translate "Cancel" %}</a></div>
+  </form>
+</section>
+<p class="wall-back"><a href="{% url 'rewards:offers' org=org.slug %}">{% translate "Back to your offers" %}</a></p>
+{% endblock %}

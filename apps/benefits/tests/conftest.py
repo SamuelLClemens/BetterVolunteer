@@ -19,8 +19,9 @@ from apps.events.tests.conftest import (  # noqa: F401  (people and a nonprofit 
 )
 from apps.levels.tests.conftest import give_hours
 from apps.orgs.tests.conftest import make_user
-from apps.sponsors.tests.conftest import (  # noqa: F401  (Corner Shop, approved; New Deli, waiting)
+from apps.sponsors.tests.conftest import (  # noqa: F401  (Corner Shop and Corner Bakery, approved; New Deli, waiting)
     pending_shop,
+    second_shop,
     shop,
     shop_owner,
 )

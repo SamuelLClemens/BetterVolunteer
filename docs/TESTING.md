@@ -36,6 +36,10 @@ Finn has nothing yet: no hours and no days joined. The guide (slice TR2) is the 
 9. Tap "Open the page as others see it". Expected: "This is how others see your profile." with the name and level, and no Contributions, Skills or Endorsements (what a visitor sees).
 10. Sign out and open `/en/u/sam-seasoned/`. Expected: the same as step 9, without the note.
 11. Sign in as Sam again and open the member home. Expected: a banner "You reached Pear level" with the guide cheering (it shows for 14 days after Reset). Tap "See what you unlocked". Expected: the level-up page with a large cheering guide.
+12. Right after a Reset, before the Clock has run, open Rewards. Expected: under Donate my benefits, a For you section that says "4 offers are open to you", with a See the offers button (the seed released the first units of the new shops' offers; the cafes' older offers wait for the Clock). The Donate card now says "Offers are open: see For you below." instead of "Businesses have not listed any benefits yet".
+13. Press See the offers. Expected: the offers wall with four logo chips, two across on a phone: Corner Bookshop, Lakeside Inn, Riverbend Community Wholefoods and Bakery Cooperative (the long name wraps inside its chip) and Bike Fix. Each shows a round letter, the business's name, the offer and its value. It is a name, not a logo: businesses have no logo until slice BZ1. Not on the wall: the Spring tune-up (it starts in 40 days), the gift card (it waits for staff) and the Israeli offers.
+14. Tap Corner Bookshop. Expected: a sheet rises from the bottom with the kind (Item), the value ($12), the use-by day, the terms, Claim and Close. Tap Claim. Expected: Rewards opens at For you with "Claimed: A free paperback of your choice at Corner Bookshop. Show it at the counter by ...", and a "Ready to use" card with the terms. (There is no scan code yet: vouchers at the counter arrive with slice D3.)
+15. Open the wall again and claim the other three. Expected: each claim returns to Rewards with its card; after the fourth claim the wall says "You have used this month's claims" (level 16 allows four a month).
 
 ## Teen volunteer, 16
 Not built yet: it arrives with slice PV1 (the age band). No lines until then.
@@ -55,6 +59,9 @@ Not built yet: it arrives with slice PV1 (the age band). No lines until then.
 3. Open Scan. Expected: the scan page opens (a card from Sam's Member card is accepted once).
 4. Open Team. Expected: Bea is the only owner; invite an address and open the Outbox. Expected: the invitation email is in the Outbox.
 5. Open `/en/u/sam-seasoned/`. Expected: only Sam's name and level: running a business opens nothing more.
+6. Open Offers again and look below the pledge. Expected: Your offers lists the cafe's two offers, "Free coffee and a pastry" (Approved) and "20% off a catering order" (Waiting for staff), each with a Withdraw button, and a List an offer button. No number says how many members claimed (that report waits for slice G9).
+7. Press List an offer, fill in a made-up offer (a title, 10 units, a value, a last day two weeks away, terms) and press Send to staff. Expected: back on Offers with "Sent to staff: ...", and the new offer listed as Waiting for staff. Leave the last day empty or put it before the first day. Expected: the form shows the reason next to the field and makes no offer.
+8. Press Withdraw on the new offer. Expected: "Withdrawn: ...", the state is Withdrawn and the button is gone.
 
 ## Company lead (Leo Lead, Open Doors Careers)
 1. Sign in as Leo. Expected: the dashboard of Open Doors Careers.
@@ -68,9 +75,16 @@ Not built yet: it arrives with slice PV1 (the age band). No lines until then.
 2. Open the measures page. Expected: the section 13 measures per launch metro.
 3. Open the review queue for reports. Expected: a reported review (Maya's rude review of Riverside Garden Collective) and a reported message; hide the review. Expected: it leaves the public page.
 4. Open Registrations (claims review). Expected: no waiting registration (every made-up organisation is approved).
-5. Open `/en/admin/benefits/offer/` (benefit engine, G4a). Expected: three made-up offers: Sunrise Cafe's "Free coffee and a pastry" and קפה אביב's offer approved, and Sunrise Cafe's "20% off a catering order" waiting for staff. Tick the waiting one, choose "Approve the selected offers that wait for staff" and press Go. Expected: "Approved: 1"; the next Clock run also releases its first unit.
+5. Open `/en/admin/benefits/offer/` (benefit engine, G4a). Expected: eleven made-up offers (G4 added eight). Nine are approved; two wait for staff: Sunrise Cafe's "20% off a catering order" and Corner Bookshop's gift card. Tick the catering one, choose "Approve the selected offers that wait for staff" and press Go. Expected: "Approved: 1"; the next Clock run also releases its first unit. An offer Bea lists in her step 7 shows here too, and an approved one reaches the wall (Sam's step 13) once the Clock releases its units.
 6. Open `/en/u/sam-seasoned/`. Expected: only Sam's name and level: staff have no back door to a member's page.
 7. Open `/en/styleguide/`. Expected: each of the four panels has a row of the four guide poses (wave, cheer, think, point); in the two right-to-left panels they face left, with the Americas on the globe and the letters BV not mirrored.
+
+## Israeli volunteer (Dana Cohen)
+Dana has 12 verified hours at the Tel Aviv food bank: Active, level 1, one claim a month. Her pages are in Hebrew, right to left; a string with no Hebrew translation yet (every new offers string) shows in English.
+1. Sign in as Dana. Expected: member home in Hebrew, right to left.
+2. Press Israel (ישראל) in the footer's country switch, then open Rewards (הטבות) right after a Reset. Expected: under Donate my benefits, For you says two offers are open to you; press its button. Expected: the offers wall with two chips starting from the right, מאפיית הנמל and חנות הספרים של רוני, each with its first Hebrew letter in a round mark and its value in shekels (₪).
+3. Tap a chip. Expected: a sheet with the kind, the value, the use-by day in Hebrew and the terms, laid out right to left. Tap Claim. Expected: Rewards opens at For you with a "Ready to use" card.
+4. Open the wall again. Expected: no chip, and "You have used this month's claims" (level 1 allows one a month).
 
 ## Hebrew and right to left
 1. Sign in as anyone at `/sandbox/`, then open `/he/`.
@@ -81,4 +95,5 @@ Not built yet: it arrives with slice PV1 (the age band). No lines until then.
 1. Open Clock and run `remind_days`. Expected: "N days, N reminders" and "N days, N confirmations"; open the Outbox. Expected: reminder emails for tomorrow's days, if any.
 2. Run `notify_openings`. Expected: "N notices" and "N find digests".
 3. Ask for a sign-in code at Log in with `new.volunteer@example.com`. Expected: the code email is in the Outbox, and no email reaches any real address.
-4. Before approving the catering offer, run `allocate_benefits` (G5). Expected: "Expired 0, returned 0, released 4, held 2." and "Ledger replay matches every offer." Run it again. Expected: "released 0, held 0" (one release a day, one unit per member). As Sol, open `/en/admin/benefits/reservation/`. Expected: one unit held for Sam Seasoned and one for Maya Park at Sunrise Cafe, each expiring 72 hours after the run; the Israeli cafe holds none, because no Israeli test person is Active yet.
+4. Before approving the catering offer, run `allocate_benefits` (G5). Expected: "Expired 0, returned 0, released 4, held 6." and "Ledger replay matches every offer." Run it again. Expected: "released 0, held 0" (one release a day, one unit per member and offer). As Sol, open `/en/admin/benefits/reservation/`. Expected: six units held, each expiring 72 hours after the run: four for Sam Seasoned (Sunrise Cafe, Corner Bookshop, Lakeside Inn and Riverbend; his level allows four a month), one for Maya Park at Sunrise Cafe (level 1: one a month) and one for Dana Cohen at קפה אביב.
+5. After step 4, sign in as Sam and open Rewards. Expected: For you shows four "Held for you" cards, each with the time it is held until and a Claim button; the offers wall shows the same four first, as chips, and no more offers (all four of his monthly claims are held). Press Claim on one. Expected: it becomes a "Ready to use" card. Sign in as Dana, press Israel and open the wall. Expected: one held chip, קפה ומאפה חינם, and nothing else.

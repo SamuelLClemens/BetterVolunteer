@@ -76,6 +76,16 @@ PEOPLE = [
         start="nonprofit",
     ),
     Person(
+        "dana",
+        "Israeli volunteer",
+        "Hebrew pages, and the offers wall of the Israeli site.",
+        "dana.cohen@example.com",
+        "דנה כהן",
+        "IL",
+        "Tel Aviv",
+        language="he",
+    ),
+    Person(
         "staff",
         "Staff moderator",
         "Reports and hiding, claims review, the measures page.",
@@ -91,6 +101,16 @@ PEOPLE = [
 EXTRAS = [
     Person("maya", "Volunteer", "", "maya.park@example.com", "Maya Park", "US", "Austin"),
     Person(
+        "rita",
+        "Shop owner",
+        "",
+        "rita.retail@example.com",
+        "Rita Retail",
+        "US",
+        "Austin",
+        start="business",
+    ),
+    Person(
         "gus",
         "Garden owner",
         "",
@@ -99,16 +119,6 @@ EXTRAS = [
         "US",
         "Austin",
         start="nonprofit",
-    ),
-    Person(
-        "dana",
-        "Israeli volunteer",
-        "",
-        "dana.cohen@example.com",
-        "דנה כהן",
-        "IL",
-        "Tel Aviv",
-        language="he",
     ),
     Person(
         "yael",

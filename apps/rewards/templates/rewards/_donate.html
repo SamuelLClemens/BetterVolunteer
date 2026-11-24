@@ -1,5 +1,5 @@
 {# The first card of the Rewards page: Donate your benefits. A plain form turns the member's switch on or off (saved, off by default); no JavaScript. Include with `overview`. Wording: no cash value, no tax receipt, and nothing can be donated until businesses list benefits (G4 to G6). #}
-{% load i18n %}
+{% load i18n benefits %}
 <section class="section" id="donate" aria-labelledby="donate-title">
   <div class="card donate{% if overview.donating %} is-on{% endif %}">
     <div class="donate-main">
@@ -24,7 +24,7 @@
       {% if overview.donating %}<input type="hidden" name="on" value="0"><button class="btn btn-outline" type="submit">{% translate "Turn off Donate my benefits" %}</button>
       {% else %}<input type="hidden" name="on" value="1"><button class="btn btn-primary" type="submit">{% translate "Turn on Donate my benefits" %}</button>{% endif %}
     </form>
-    <p class="donate-fine">{% translate "Businesses have not listed any benefits yet, so nothing can be claimed or donated today. Your choices are saved and will be used when they do." %}</p>
+    <p class="donate-fine">{% benefits_on as benefits_open %}{% if benefits_open %}{% translate "Offers are open: see For you below. Donating a benefit does not work yet. Your choices are saved and will be used once it does." %}{% else %}{% translate "Businesses have not listed any benefits yet, so nothing can be claimed or donated today. Your choices are saved and will be used when they do." %}{% endif %}</p>
     <p class="donate-fine">{% translate "A benefit has no cash value, and donating one gives no tax receipt." %} <a href="{% url 'rewards:donate' %}">{% translate "More about donating" %}</a></p>
     </div>
   </div>

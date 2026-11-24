@@ -1,0 +1,124 @@
+/* The offers wall and its sheets (slice G4): a chip is a button that opens a sheet with the terms and Claim. Colours and sizes from tokens; logical properties only; no inline styles. */
+.wall-note {
+  max-inline-size: 46rem;
+  margin-block: var(--s-3) var(--s-4);
+  margin-inline: auto;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.section > .logo-chips {
+  margin-block-start: var(--s-4);
+}
+
+/* The logo chip of the v3 parts is drawn as a link; here it is a button, so the button defaults come off */
+button.logo-chip {
+  inline-size: 100%;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+button.logo-chip:hover {
+  border-color: var(--border-strong);
+}
+
+button.logo-chip:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.logo-chip .logo img {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.logo-chip strong,
+.logo-chip small,
+.sheet-issuer,
+.offer-sheet h2,
+.sheet-terms {
+  overflow-wrap: anywhere;
+}
+
+.logo-chip .chip-note {
+  color: var(--accent-text);
+  font-weight: var(--fw-strong);
+}
+
+@media (min-width: 640px) {
+  .logo-chips {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .logo-chips {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* The sheet: long terms scroll inside it instead of running off a phone */
+.offer-sheet[popover] {
+  max-block-size: 85dvh;
+  overflow-y: auto;
+}
+
+.sheet-issuer {
+  margin: 0;
+  color: var(--text-muted);
+  font-weight: var(--fw-strong);
+}
+
+.offer-sheet h2 {
+  margin-block: var(--s-1) var(--s-3);
+}
+
+.sheet-held {
+  margin-block: 0 var(--s-3);
+  padding: var(--s-3);
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  font-weight: var(--fw-strong);
+}
+
+.sheet-facts {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-3);
+}
+
+.sheet-facts div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  justify-content: space-between;
+  padding-block-end: var(--s-2);
+  border-block-end: 1px solid var(--border);
+}
+
+.sheet-facts dt {
+  color: var(--text-muted);
+}
+
+.sheet-facts dd {
+  margin: 0;
+  font-weight: var(--fw-strong);
+}
+
+.sheet-terms-title {
+  margin-block: var(--s-3) var(--s-1);
+  font-size: var(--fs-1);
+}
+
+.sheet-terms {
+  margin-block: 0 var(--s-4);
+}
+
+.sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
