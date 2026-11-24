@@ -1,4 +1,4 @@
-# Guards: project checks, lint, tests on SQLite and PostgreSQL, deploy checklist, dependency audit and secret scan.
+# Guards: project checks, lint, tests (PostgreSQL on every run, SQLite as well on a push to main), deploy checklist, dependency audit and secret scan. A change that touches only docs runs the project checks, the tests that read the docs and the secret scan (scripts/docs_only.py). The production image is built by image.yml. Why each rule: docs/OPS.md, Actions minutes.
 name: guards
 on:
   pull_request:
@@ -6,9 +6,15 @@ on:
     branches: [main]
 permissions:
   contents: read
+# A newer commit on a pull request replaces the run for the one before it, whose result nobody reads. Every push to main has a group of its own,
+# so it is never cancelled or queued behind another: a cancelled run on main would leave that merge without the guards result that the daily deploy needs.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('guards-pr-{0}', github.event.pull_request.number) || format('guards-run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   guards:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       pull-requests: read # gitleaks lists the pull request's commits to scan them
@@ -27,6 +33,10 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      # Docs only (docs/**, **/NOTES.md, **/README.md): the steps marked below are skipped. A failure here leaves the output empty, which runs everything.
+      - name: Is this change docs only?
+        id: scope
+        run: python3 scripts/docs_only.py --github-output
       - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
       - name: Install dependencies
         run: uv sync --locked
@@ -34,60 +44,42 @@ jobs:
         if: ${{ !cancelled() }}
         run: uv run python scripts/check.py
       - name: Lint
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.scope.outputs.docs_only != 'true' }}
         run: uv run ruff check . && uv run ruff format --check .
+      # SQLite is the local default and a few tests run only on it (apps/orgs/tests/test_registry_trigram.py, test_registry_sources.py);
+      # production runs PostgreSQL. A pull request runs the suite once, on PostgreSQL; a push to main runs it on both.
       - name: Tests (SQLite)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && github.event_name == 'push' && steps.scope.outputs.docs_only != 'true' }}
         run: uv run pytest
       - name: Tests (PostgreSQL)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.scope.outputs.docs_only != 'true' }}
         env:
           DATABASE_URL: postgres://bv:bv@localhost:5432/bv
         run: uv run pytest
+      # A docs-only change runs the tests that read a docs file instead of the suite (the list is DOCS_TESTS in scripts/docs_only.py).
+      - name: Tests that read the docs
+        if: ${{ !cancelled() && steps.scope.outputs.docs_only == 'true' }}
+        env:
+          DATABASE_URL: postgres://bv:bv@localhost:5432/bv
+        run: |
+          # shellcheck disable=SC2046
+          uv run pytest $(python3 scripts/docs_only.py --tests)
       - name: Migrations are complete
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.scope.outputs.docs_only != 'true' }}
         run: uv run python manage.py makemigrations --check --dry-run
       - name: Deploy checklist
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.scope.outputs.docs_only != 'true' }}
         env:
           DJANGO_SETTINGS_MODULE: config.settings.prod
           DJANGO_ALLOWED_HOSTS: bettervolunteer.org
           DATABASE_URL: sqlite:////tmp/deploy-check.sqlite3
         run: DJANGO_SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(50))')" uv run python manage.py check --deploy --fail-level WARNING
       - name: Dependency audit
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.scope.outputs.docs_only != 'true' }}
         run: uv export --format requirements-txt --no-hashes > "$RUNNER_TEMP/requirements.txt" && uvx pip-audit -r "$RUNNER_TEMP/requirements.txt"
+      # Always, docs-only changes too: a pasted secret is most likely to sit in a doc, and the scan costs seconds.
       - name: Secret scan (gitleaks)
         if: ${{ !cancelled() }}
         uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-  image:
-    # The production image: builds the Dockerfile, then runs it read-only as a non-root user and smoke tests it.
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build the image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          load: true
-          push: false
-          provenance: false
-          tags: bv-web:ci
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-      - name: Runs as a non-root user
-        run: test "$(docker run --rm bv-web:ci id -u)" = "10001"
-      - name: Smoke test the running container
-        run: |
-          docker run -d --name bv-web --read-only --tmpfs /tmp --cap-drop ALL \
-            --security-opt no-new-privileges -p 8080:8080 \
-            -e DJANGO_ALLOWED_HOSTS=localhost \
-            -e DATABASE_URL=sqlite:////tmp/ci.sqlite3 \
-            -e DJANGO_SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(50))')" \
-            bv-web:ci
-          python3 scripts/smoke.py http://localhost:8080 --forwarded-https || { docker logs bv-web; exit 1; }

@@ -81,7 +81,7 @@ Then run the setup script from step 2 again. It keeps what already exists and co
 Done when: the script ends with "Done" and a placeholder `run.app` address, and `gh variable list --repo SamuelLClemens/BetterVolunteer` shows `GCP_PROJECT_ID`, `GCP_PROJECT_NUMBER` and `DEPLOY_ENABLED`.
 
 ## Phase 3: first deploy [You click, Claude checks]
-1. [Claude] opens the pull request for this branch. Read it, then click **Merge pull request** on GitHub. Merging to `main` starts the deploy by itself. (Manual start: GitHub, **Actions**, **deploy**, **Run workflow**, branch `main`.)
+1. [Claude] opens the pull request for this branch. Read it, then click **Merge pull request** on GitHub. Merging to `main` does not start a deploy: the deploy runs by itself once a day at 04:23 UTC. To deploy now, start it by hand: GitHub, **Actions**, **deploy**, **Run workflow**, branch `main`, then the green **Run workflow** button.
 2. Open GitHub, **Actions**, **deploy**. The first run builds the image and takes about 5 to 10 minutes. A green tick means success. A red cross: copy the failing step's last lines (they hold no secrets) and give them to Claude.
 3. [Claude] reads the live address and tests it:
 ```bash

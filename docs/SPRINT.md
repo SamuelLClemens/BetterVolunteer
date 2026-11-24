@@ -95,8 +95,9 @@ PER SLICE
    docs/MAP.md is not committed, so there is nothing to regenerate.
 6. `git branch --show-current` and `git status`; stage named files only; commit; push; open the
    pull request with `gh pr create` (body: what, why, checks run with their measured results).
-   Wait for the `guards` run to pass, then `gh pr merge --merge --delete-branch`. Wait for the
-   `deploy` run, then `python3 scripts/smoke.py https://bettervolunteer.org` (expect 8/8).
+   Wait for the `guards` run to pass (and `image` where the pull request has it), then
+   `gh pr merge --merge --delete-branch`. A merge deploys nothing: after the daily `deploy` run
+   that carries it (04:23 UTC, docs/OPS.md), `python3 scripts/smoke.py https://bettervolunteer.org` (8/8).
 7. Update the build track of docs/HANDOFF.md in the next slice's pull request: the slice and
    its pull request number under Shipped, and Next. Put what the next session must know about
    the feature in a "Carried from <slice>" paragraph in apps/<feature>/NOTES.md, never in
