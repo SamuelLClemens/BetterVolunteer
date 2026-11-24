@@ -47,9 +47,11 @@ Status on 2026-11-16. The owner decided the switches on 2026-11-14. Pull request
 | Structured data for paid job openings (NP2 part 2) | `data/jobs.json` `structured_data` | 137 | OFF. Publishes a live opening as schema.org JobPosting data. Volunteer days carry Event data instead, with no switch. |
 | Quests for members under 18 (GM1) | `data/quests.json` `minors_enabled` | 86, 145 | OFF. Nobody under 18 can join yet; `apps/quests/minors.py` is where an age band (SO1) plugs in. |
 | Share card and links of the level-up page (GM1) | `data/quests.json` `share_enabled` | 144 | OFF. One sentence, a WhatsApp link, an email link and the address of the public levels page; no name and no hours; never for a member under 18. |
+| Benefit engine: offers, allocation and ledger (G4a, G5) | `data/benefits.json` `enabled` | 14, 154 to 157 | OFF. Backend only: no page until B7a. Businesses list offers and staff approve them; each day an offer releases its units divided by its days left; free units are held 72 hours for members in a fixed order and never given twice; the ledger replays to the balances. Gift cards also need `cash_yearly_cap` (empty: none). Before ON, schedule `manage.py allocate_benefits` once a day. ON in the sandbox. |
 
 ## Not built yet
 
+- G4a and G5 are built OFF (backend, `apps/benefits`). Not built from them: the offers wall with logo chips and the For you cards (B7a), the business's offer form (B7a), Donate and the Community Pool (G6), vouchers shown at the counter (D3) and the business report (G9).
 - NP2 part 2 is merged in pull request 156 with its switches OFF. Not built yet: generated share images (share cards are links and a card preview; an image needs a dependency the lock file does not have).
 - GM1 is built in pull request 162. Not built from it: crew quests (SO1), the celebrating character (TR2), signed badges (PS1), a generated share image and an Explorer badge on the public profile.
 - GM2, SO1, SO2, SO3, BZ1, BZ2, BZ3, NP3, TR2, TR3 and PS1, in the order of `docs/MASTER-PLAN.md` section 14.
