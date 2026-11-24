@@ -1,10 +1,11 @@
 {# The level-up moment: a celebration for the level reached, the perk that level unlocked and, only while the share switch is on, a card and links to share it (no name, no hours). #}
 {% extends "core/base.html" %}
-{% load i18n static %}
+{% load i18n static mascot %}
 {% block title %}{% translate "Level up" %} · {{ block.super }}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'rewards/rewards.css' %}"><link rel="stylesheet" href="{% static 'quests/quests.css' %}">{% endblock %}
 {% block content %}
 <section class="page-head for-volunteers" aria-labelledby="page-title">
+  {% mascot "cheer" "lg" %}
   <p class="eyebrow">{% translate "Level up" %}</p>
   <h1 id="page-title">{% blocktranslate trimmed with fruit=level_up.level.fruit_name %}You reached {{ fruit }} level{% endblocktranslate %}</h1>
   <p class="lead">{% blocktranslate trimmed with day=level_up.reached_on|date:"j F Y" %}Your verified volunteer hours lifted you here on {{ day }}. Thank you for showing up.{% endblocktranslate %}</p>

@@ -1,4 +1,5 @@
 {# One style-guide panel: every shared part once, in the scheme and direction of `p` (included for each of the four modes). #}
+{% load i18n mascot %}
 {% with c=p.copy %}
 <div class="sg-panel sg-{{ p.scheme }}" dir="{{ p.dir }}" lang="{{ p.lang }}">
   <h3 class="sg-mode">{{ p.label }}</h3>
@@ -72,6 +73,8 @@
   <div class="field"><label for="field-{{ p.id }}">{{ c.field }}</label><input id="field-{{ p.id }}" type="email" autocomplete="off"></div>
 
   <div class="empty">{% include "core/_icon.html" with name="compass" %}<h4>{{ c.empty }}</h4><p>{{ c.empty_text }}</p></div>
+
+  <div class="sg-row">{% language p.lang %}{% mascot_poses as poses %}{% for pose in poses %}{% mascot pose "sm" %}{% endfor %}{% endlanguage %}</div>
 
   <button class="btn btn-outline" type="button" popovertarget="sheet-{{ p.id }}">{{ c.sheet_open }}</button>
   <div id="sheet-{{ p.id }}" class="sheet" popover dir="{{ p.dir }}" lang="{{ p.lang }}">

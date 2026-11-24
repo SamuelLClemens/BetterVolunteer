@@ -1,4 +1,4 @@
-"""The sandbox pages: banner and noindex everywhere, robots.txt, Sign in as for six people with one tap and a private link, the Outbox, the Clock and Reset."""
+"""The sandbox pages: banner and noindex everywhere, robots.txt, Sign in as for every test person with one tap and a private link, the Outbox, the Clock and Reset."""
 
 import pytest
 from django.core import mail as django_mail

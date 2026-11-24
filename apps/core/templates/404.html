@@ -1,9 +1,10 @@
 {# The 404 page: branded, in the visitor's language, with the way back to the front door. The footer's language links lead to each language's home page, because this address leads nowhere. #}
 {% extends "core/base.html" %}
-{% load i18n %}
+{% load i18n mascot %}
 {% block title %}{% translate "Page not found" %} · {{ block.super }}{% endblock %}
 {% block content %}
 <section class="page-head" aria-labelledby="page-title">
+  {% mascot "think" "lg" %}
   <p class="eyebrow">404</p>
   <h1 id="page-title">{% translate "We cannot find that page" %}</h1>
   <p class="lead">{% translate "The address may have a mistake, or the page has moved." %}</p>
