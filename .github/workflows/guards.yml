@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 # A newer commit on a pull request replaces the run for the one before it, whose result nobody reads. Every push to main has a group of its own,
-# so it is never cancelled or queued behind another: a cancelled run on main would skip that merge's deploy.
+# so it is never cancelled or queued behind another: a cancelled run on main would leave that merge without the guards result that the daily deploy needs.
 concurrency:
   group: ${{ github.event_name == 'pull_request' && format('guards-pr-{0}', github.event.pull_request.number) || format('guards-run-{0}', github.run_id) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}

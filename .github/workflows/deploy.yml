@@ -1,11 +1,17 @@
-# Deploy to Cloud Run after the guards pass on main: build once, then for each country (United States always, Israel while IL_ENABLED is 1) back up, migrate, deploy and smoke test its own service and database.
+# Deploy to Cloud Run once a day, or by hand. A merge to main deploys nothing. When main differs from what each country serves by more than docs and its guards passed, build once, then for each country (United States always, Israel while IL_ENABLED is 1) back up, migrate, deploy and smoke test its own service and database. Why and how: docs/OPS.md, How a deploy works.
 name: deploy
 on:
-  workflow_run:
-    workflows: [guards]
-    types: [completed]
-    branches: [main]
+  # Once a day at a fixed hour, UTC: 04:23 is 06:23 in Israel in winter and 07:23 in summer, after the nightly backup (02:17, backup.yml) and before the daily jobs (06:05, daily-jobs.yml).
+  # The minute is off the hour on purpose: GitHub starts scheduled runs late when it is busy, most of all at the top of an hour. Only the copy of this file on main schedules.
+  schedule:
+    - cron: "23 4 * * *"
+  # A manual run always deploys: an urgent fix, or a changed repository variable (the deploy applies them). "Only if changed" makes it behave like the daily run.
   workflow_dispatch:
+    inputs:
+      only_if_changed:
+        description: Deploy only when main differs from what each country serves, as the daily run does. Leave off to deploy now.
+        type: boolean
+        default: false
 # No default token permissions; each job asks for exactly what it needs.
 permissions: {}
 # Deploys queue and never cancel each other: stopping one half-way would leave a half-migrated release.
@@ -13,37 +19,29 @@ concurrency:
   group: deploy
   cancel-in-progress: false
 jobs:
-  # Which countries this run covers (scripts/country_matrix.py). With IL_ENABLED unset the matrix is the United States alone: today's single deploy.
-  # No cloud access here. The other two jobs wait for this one, so this job's condition is the whole workflow's switch.
+  # Which countries this run covers (scripts/country_matrix.py) and whether there is anything to deploy (scripts/deploy_plan.py).
+  # The other two jobs wait for this one, so this job's condition is the whole workflow's switch. Nothing to deploy costs about one billed minute.
   plan:
-    # Opt-in. Set the repository variable DEPLOY_ENABLED to "true" after docs/OPS.md part 2 is done; set it to anything else to stop deploys.
-    if: >-
-      vars.DEPLOY_ENABLED == 'true' &&
-      (github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
+    # Opt-in. Set the repository variable DEPLOY_ENABLED to "true" after docs/OPS.md part 2 is done; set it to anything else to stop deploys (the daily run then does nothing).
+    if: vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: read
-      actions: read # the docs-only check reads how the deploy run before this one ended
+      actions: read # the guards result of the commit
+      id-token: write # keyless Google sign-in, used only to read what each country serves (the daily run and "only if changed")
+    env:
+      # The daily run and a manual run that asks for it look at what is serving; any other manual run deploys without looking.
+      CHECK_CHANGED: ${{ github.event_name == 'schedule' || inputs.only_if_changed }}
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
-      # "false" for a merge that touched only docs and follows a deploy that succeeded (scripts/docs_only.py --deploy): nothing to build or deploy.
-      # Empty, so "true", for a manual run and for any doubt.
-      deploy: ${{ steps.scope.outputs.deploy || 'true' }}
+      deploy: ${{ steps.decide.outputs.deploy }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
-          fetch-depth: 2 # the head commit and its parents: scripts/docs_only.py compares the head with its first parent
-      # Every merge to main deploys except one that touches only docs (docs/**, **/NOTES.md, **/README.md). A manual run never reaches this step and always deploys.
-      - name: Is this merge docs only?
-        id: scope
-        if: github.event_name == 'workflow_run'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/docs_only.py --github-output --deploy
+          fetch-depth: 0 # the whole history of main: scripts/deploy_plan.py compares the commit a country serves with the head
       - name: Work out the countries
         id: matrix
         env:
@@ -60,10 +58,26 @@ jobs:
           IL_NONPROFIT_OPEN: ${{ vars.IL_NONPROFIT_OPEN }}
         run: |
           python3 scripts/country_matrix.py --github-output | tee -a "$GITHUB_STEP_SUMMARY"
+      # Keyless sign-in as in the build job, only to read the image that each country's service runs now.
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        if: env.CHECK_CHANGED == 'true'
+        with:
+          workload_identity_provider: projects/${{ vars.GCP_PROJECT_NUMBER }}/locations/global/workloadIdentityPools/github/providers/bettervolunteer
+          service_account: bv-deployer@${{ vars.GCP_PROJECT_ID }}.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+        if: env.CHECK_CHANGED == 'true'
+      # The daily run deploys only when main differs from what each country serves by more than docs and the guards passed on it. A manual run deploys at once.
+      - name: Is there something to deploy?
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MATRIX: ${{ steps.matrix.outputs.matrix }}
+          REGION: europe-west1
+        run: python3 scripts/deploy_plan.py
   # One image for every country: the same bytes serve both instances, and BV_COUNTRY (set per service below) is the only difference.
   build:
     needs: plan
-    # Skipped for a docs-only merge; the deploy job below needs this one, so it is skipped too.
+    # Skipped when the plan finds nothing to deploy; the deploy job below needs this one, so it is skipped too.
     if: needs.plan.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -75,11 +89,11 @@ jobs:
       IMAGE_NAME: bv-web
       REPOSITORY: bv
       PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
-      COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
+      COMMIT: ${{ github.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       # Keyless: GitHub's OIDC token is exchanged for short-lived Google credentials. No key is stored anywhere.
       - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
@@ -119,7 +133,7 @@ jobs:
       REPOSITORY: bv
       PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
       PROJECT_NUMBER: ${{ vars.GCP_PROJECT_NUMBER }}
-      COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
+      COMMIT: ${{ github.sha }}
       # This country's names, from scripts/country_matrix.py: the United States leg is today's bv-web, bv-runtime, bv-* secrets and jobs.
       COUNTRY: ${{ matrix.country }}
       SERVICE: ${{ matrix.service }}
@@ -157,7 +171,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       # Keyless: GitHub's OIDC token is exchanged for short-lived Google credentials. No key is stored anywhere.
       - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0

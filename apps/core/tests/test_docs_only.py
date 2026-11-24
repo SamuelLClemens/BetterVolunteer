@@ -1,4 +1,4 @@
-"""The docs-only fast path (scripts/docs_only.py): which files count as docs, how a change is read from git, when a docs-only merge may skip the deploy, and that the docs-only test run holds every test that reads a docs file."""
+"""The docs-only fast path (scripts/docs_only.py): which files count as docs, how a change or a range of commits is read from git, and that the docs-only test run holds every test that reads a docs file."""
 
 import ast
 import importlib.util
@@ -129,11 +129,28 @@ def test_the_first_commit_has_no_parent_to_compare_with(repo):
         docs_only.changed_files(cwd=repo)
 
 
-def run_main(monkeypatch, capsys, args, files, runs=(), merge=True):
-    monkeypatch.setenv("GITHUB_RUN_ID", "106")
+def test_a_range_of_commits_is_read_from_its_base_to_the_head(repo):
+    base = git(repo, "rev-parse", "HEAD").stdout.strip()
+    commit(repo, "docs/OPS.md", "two\n")
+    commit(repo, "docs/NOTES.md", "three\n")
+    assert docs_only.docs_only(docs_only.changed_files(cwd=repo, base=base))
+    commit(repo, "apps/models.py", "x = 2\n")
+    files = docs_only.changed_files(
+        cwd=repo, base=base
+    )  # the whole range, not only the last commit
+    assert sorted(files) == ["apps/models.py", "docs/NOTES.md", "docs/OPS.md"]
+    assert not docs_only.docs_only(files)
+    assert docs_only.changed_files(cwd=repo, base="HEAD") == []  # the same commit: no change
+
+
+def test_a_base_that_the_checkout_does_not_have_cannot_be_read(repo):
+    with pytest.raises(subprocess.CalledProcessError):
+        docs_only.changed_files(cwd=repo, base="f" * 40)
+
+
+def run_main(monkeypatch, capsys, args, files, merge=True):
     monkeypatch.setattr(docs_only, "changed_files", lambda: files)
     monkeypatch.setattr(docs_only, "is_merge", lambda: merge)
-    monkeypatch.setattr(docs_only, "finished_deploy_runs", lambda: list(runs))
     assert docs_only.main(args) == 0
     return capsys.readouterr().out
 
@@ -157,53 +174,19 @@ def test_a_change_that_cannot_be_read_runs_every_check(monkeypatch, capsys):
 
 
 def test_a_docs_only_head_that_is_not_a_merge_commit_runs_everything(monkeypatch, capsys):
-    out = run_main(
-        monkeypatch,
-        capsys,
-        ["--deploy"],
-        ["docs/OPS.md"],
-        [{"id": 105, "conclusion": "success"}],
-        merge=False,
-    )
-    assert "docs_only=false" in out and "deploy=true" in out and "not a merge commit" in out
+    out = run_main(monkeypatch, capsys, [], ["docs/OPS.md"], merge=False)
+    assert "docs_only=false" in out and "not a merge commit" in out
 
 
-RUNS = [
-    {"id": 105, "conclusion": "success"},
-    {"id": 104, "conclusion": "cancelled"},  # a pending deploy that a newer run replaced
-    {"id": 103, "conclusion": "success"},
-]
+def test_a_docs_only_merge_commit_takes_the_fast_path(monkeypatch, capsys):
+    out = run_main(monkeypatch, capsys, [], ["docs/OPS.md", "apps/jobs/NOTES.md"])
+    assert "docs_only=true" in out and "Docs-only change (2 files)" in out
 
 
-def test_a_deploy_is_skipped_only_after_a_deploy_that_succeeded():
-    assert docs_only.previous_deploy_succeeded(RUNS, 106)
-    assert not docs_only.previous_deploy_succeeded(RUNS, 105)  # the run before is cancelled
-    assert docs_only.previous_deploy_succeeded(RUNS, 104)
-    assert not docs_only.previous_deploy_succeeded(RUNS, 103)  # nothing before it: a doubt
-    for conclusion in ("failure", "skipped", "cancelled", None):
-        assert not docs_only.previous_deploy_succeeded([{"id": 9, "conclusion": conclusion}], 10)
-
-
-def test_the_deploy_output_follows_the_change_and_the_deploy_before_it(monkeypatch, capsys):
-    docs, code = ["docs/OPS.md"], ["docs/OPS.md", "apps/jobs/models.py"]
-    run = lambda files, runs: run_main(monkeypatch, capsys, ["--deploy"], files, runs)  # noqa: E731
-    assert "deploy=false" in run(docs, RUNS[:1])
-    assert "deploy=true" in run(docs, RUNS[1:])  # the run before was cancelled: deploy the head
-    assert "deploy=true" in run(code, RUNS[:1])  # code always deploys
-    assert "deploy=true" in run(docs, [])  # no earlier run to rely on
-
-
-def test_a_deploy_list_that_cannot_be_read_deploys(monkeypatch, capsys):
-    def unreadable():
-        raise subprocess.CalledProcessError(1, "gh")
-
-    monkeypatch.setenv("GITHUB_RUN_ID", "106")
-    monkeypatch.setattr(docs_only, "changed_files", lambda: ["docs/OPS.md"])
-    monkeypatch.setattr(docs_only, "is_merge", lambda: True)
-    monkeypatch.setattr(docs_only, "finished_deploy_runs", unreadable)
-    assert docs_only.main(["--deploy"]) == 0
-    out = capsys.readouterr().out
-    assert "deploy=true" in out and "::warning::" in out
+def test_code_in_a_merge_commit_runs_everything_and_names_the_first_files(monkeypatch, capsys):
+    files = ["docs/OPS.md"] + [f"apps/x/m{n}.py" for n in range(7)]
+    out = run_main(monkeypatch, capsys, [], files)
+    assert "docs_only=false" in out and "m4.py and 2 more" in out
 
 
 def test_the_tests_option_prints_the_listed_files_and_they_exist(capsys):

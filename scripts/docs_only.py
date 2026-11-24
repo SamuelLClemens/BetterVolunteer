@@ -1,17 +1,14 @@
 #!/usr/bin/env python3
-"""Tells the CI workflows whether a change touched only docs: the fast path of guards.yml and the deploy skip of deploy.yml (docs/OPS.md, Actions minutes)."""
-# Usage: python3 scripts/docs_only.py [--github-output] [--deploy] [--tests]
+"""Tells the CI workflows whether a change touched only docs: the fast path of guards.yml, and the docs test of scripts/deploy_plan.py (docs/OPS.md, Actions minutes)."""
+# Usage: python3 scripts/docs_only.py [--github-output] [--tests]
 # Compares the checked-out commit with its first parent (a pull request's merge commit, or the merge commit that landed on main) and prints
 # docs_only=true when every changed file is docs: docs/**, **/NOTES.md or **/README.md. Everything else is code, data/*.json and apps/**
 # included, because those flip production switches. Any doubt prints docs_only=false, so the full checks run. A head that is not a merge
 # commit (a rebase, or a direct push of several commits) is a doubt: its first-parent diff is only the last commit.
 # --github-output  also writes the result to $GITHUB_OUTPUT.
-# --deploy         for deploy.yml: also prints deploy=false only when the change is docs-only AND the deploy run before this one succeeded.
-#                  GitHub keeps one pending run per concurrency group, so a docs-only merge cancels the pending run of the code merge
-#                  before it; skipping then would leave that code undeployed. Needs GH_TOKEN, GITHUB_REPOSITORY and GITHUB_RUN_ID.
 # --tests          prints the test files that read a docs file: guards.yml runs them when the change is docs-only.
+# scripts/deploy_plan.py imports is_doc, docs_only and changed_files: one definition of "docs" for the checks and for the daily deploy.
 
-import json
 import os
 import subprocess
 import sys
@@ -22,6 +19,8 @@ DOC_NAMES = ("NOTES.md", "README.md")
 # Every test that reads a docs file. apps/core/tests/test_docs_only.py fails when a test that does is missing here.
 DOCS_TESTS = (
     "apps/core/tests/test_analytics.py",
+    "apps/core/tests/test_ci_minutes.py",
+    "apps/core/tests/test_deploy_plan.py",
     "apps/measures/tests/test_access.py",
     "apps/orgs/tests/test_registry_public_lists.py",
 )
@@ -62,35 +61,6 @@ def is_merge(cwd=ROOT, head="HEAD"):
     return len(out.split()) > 2
 
 
-def previous_deploy_succeeded(runs, run_id):
-    """True when the newest finished deploy run before this one ended in success (runs: the API's workflow_runs)."""
-    earlier = sorted((r for r in runs if r["id"] < run_id), key=lambda r: r["id"], reverse=True)
-    return bool(earlier) and earlier[0]["conclusion"] == "success"
-
-
-def finished_deploy_runs():
-    out = subprocess.run(
-        [
-            "gh",
-            "api",
-            "-X",
-            "GET",
-            "repos/%s/actions/workflows/deploy.yml/runs" % os.environ["GITHUB_REPOSITORY"],
-            "-f",
-            "branch=main",
-            "-f",
-            "status=completed",
-            "-f",
-            "per_page=20",
-        ],
-        capture_output=True,
-        text=True,
-        check=True,
-        timeout=60,
-    ).stdout
-    return json.loads(out)["workflow_runs"]
-
-
 def emit(name, value, to_output):
     line = "%s=%s" % (name, "true" if value else "false")
     print(line)
@@ -122,20 +92,6 @@ def main(argv):
         more = " and %d more" % (len(code) - 5) if len(code) > 5 else ""
         print("::notice::Code in this change: %s%s" % (", ".join(code[:5]), more))
     emit("docs_only", only, to_output)
-    if "--deploy" in argv:
-        skip = only
-        if only:
-            try:
-                runs = finished_deploy_runs()
-                skip = previous_deploy_succeeded(runs, int(os.environ["GITHUB_RUN_ID"]))
-            except DOUBT as exc:
-                print("::warning::Could not read the deploy before this one (%s); deploying." % exc)
-                skip = False
-            if not skip:
-                print(
-                    "::notice::The deploy before this one did not succeed, so this run deploys the head."
-                )
-        emit("deploy", not skip, to_output)
     return 0
 
 

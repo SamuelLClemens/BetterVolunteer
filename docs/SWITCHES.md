@@ -6,7 +6,7 @@ Status on 2026-11-16. The owner decided the switches on 2026-11-14. Pull request
 
 1. Tell a build session the item name in the first column, for example "switch on background checks".
 2. The session makes one pull request that changes only the values listed, records the owner's decision under the legal item in `docs/PLAN.md`, and runs the checks.
-3. The owner merges the pull request. The session then verifies the live site.
+3. The owner merges the pull request. The session then verifies the live site after the next deploy (once a day at 04:23 UTC, or by hand: `docs/OPS.md`).
 
 ## On
 

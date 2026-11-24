@@ -1,4 +1,4 @@
-# The production image: builds the Dockerfile, then runs it read-only as a non-root user and smoke tests it. It runs only on a pull request that changes what the image is made of (the paths below) and never on a push to main, where the deploy workflow builds the same Dockerfile (docs/OPS.md, Actions minutes). A pull request outside these paths has no image check.
+# The production image: builds the Dockerfile, then runs it read-only as a non-root user and smoke tests it. It runs only on a pull request that changes what the image is built from (the paths below: the Dockerfile, the dependencies, the settings, and the static files and translation catalogues that the build hashes and compiles) and never on a push to main, where the daily deploy builds the same Dockerfile and a failed build costs a day (docs/OPS.md, Actions minutes). A pull request outside these paths has no image check.
 name: image
 on:
   pull_request:
@@ -9,6 +9,11 @@ on:
       - "uv.lock"
       - "config/**"
       - "scripts/smoke.py"
+      - "scripts/i18n.py"
+      - "scripts/i18n_forms.py"
+      - "static/**"
+      - "apps/**/static/**"
+      - "apps/**/locale/**"
       - ".github/workflows/image.yml"
 permissions:
   contents: read
