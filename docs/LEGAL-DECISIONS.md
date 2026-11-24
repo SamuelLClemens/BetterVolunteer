@@ -375,6 +375,37 @@ From the plan (CS3): Built and OFF: the copy, verify, purge and image commands r
 ### Item 128: Frequency (SU1; `data/supply.json` `invites_per_day` 25 and the day's notice ceiling)
 - Question: invitations stay a trickle, one per nonprofit and one per address. (a) Is that rate acceptable? Yes or no. (b) May one reminder follow after 30 days (not built)? Yes or no.
 - Live today: `data/supply.json` `enabled` is false (off); `data/supply.json` `invites_per_day` is 25.
+
+## Group 15. Plan v2 (items 147 to 153, added 2026-11-24)
+
+### Item 147: Employer search (TL1)
+- Question: members who turn on "Open to work" can be found by verified employers, who see only what the member shows them; ratings, flags and reliability never reach an employer. (a) Does this make Better Volunteer a consumer reporting agency (US FCRA) or bring a comparable Israeli duty? (b) Is leaving age, gender, religion, origin and disability out of the filters enough? (c) May employers message such members within a cap? (d) May a member under 18 ever be found? Full text: `docs/PLAN.md` item 147.
+- Live today: not built; it will ship OFF (`employer_search_enabled`).
+
+### Item 148: Nonprofit search (TL1)
+- Question: members who turn on "Open to nonprofit invitations" can be found by approved nonprofits by declared skill, cause and area and invited to a role. (a) Is the opt-in enough consent? (b) Are 3 invitations a week acceptable?
+- Live today: not built; it will ship OFF (`nonprofit_search_enabled`).
+
+### Item 149: Support large enough to live on (the owner's aim)
+- Question: (a) How far may benefits grow before a member counts as paid (US FLSA volunteer rules, Israeli law)? (b) Is there a lawful structure for larger support, such as a stipend model like the AmeriCorps living allowance or Israel's National Civic Service? (c) How are benefits taxed in each country, and what must the value ledger report? Full text: `docs/PLAN.md` item 149.
+- Live today: nothing beyond the guardrails of `docs/VISION.md` section 11 is planned until it is answered.
+
+### Item 150: Journal and photo memories (JR1)
+- Question: (a) Is the "Everyone shown agreed" tick enough consent for photos of other adults? (b) Must photos showing minors or the people a nonprofit serves stay Only me? (c) Are entries exported and deleted with the account, with nothing kept?
+- Live today: not built.
+
+### Item 151: Impact digest and view counts (IM1)
+- Question: (a) May views of a member's shared items be counted as daily totals with no viewer identity? (b) May the monthly digest go to every member with an opt-out, or does it need a separate opt-in (Israel's Communications Law section 30A, US CAN-SPAM)?
+- Live today: not built.
+
+### Item 152: Volunteer grants (BZ2)
+- Question: a company pledges an amount per verified employee hour to the nonprofit, paid outside the site. (a) May the site show the pledge and its totals? (b) Does that require commercial co-venturer or charitable-solicitation registration?
+- Live today: not built.
+
+### Item 153: Donations to Better Volunteer (DN1)
+- Question: once the entity exists, (a) may the page take donations? (b) Which receipt and tax wording must it show in each country?
+- Live today: not built; it will ship OFF (`donate_enabled`).
+
 ## Decisions
 
 Fill one row per item. Do not enter a decision here without the written confirmation noted at the top.

@@ -131,7 +131,8 @@ paced so the budget lasts, fair across members, and fully accounted for.
   material benefit.
 - Claim loops: a volunteer who logs hours at an unclaimed nonprofit invites its coordinator; a
   member asks a favourite shop to join with a ready message and a printable flyer page.
-- Feed with impact moments (E2); "Year in volunteering" (E6).
+- Feed with impact moments (E2); "Year in volunteering" (E6). Changed 2026-11-24: the feed is a calm
+  list that ends (`docs/MASTER-PLAN.md` section 20).
 
 ## 7. Contributions profile (Google Maps Local Guides pattern)
 - Header: name, fruit badge, level, Active status and a thermometer to the next fruit (a wide
@@ -152,6 +153,9 @@ paced so the budget lasts, fair across members, and fully accounted for.
   endorsements, accepted recommendations and a verifiable service record (C11, G11).
 - The member decides who sees it: a share link with an expiry. There is no employer search and
   records are never sold, which keeps Better Volunteer out of consumer-report territory.
+  Changed 2026-11-24 (owner: "the same way it works in linkedin"): members may opt in to be found by verified
+  employers (TL1, built OFF until item 147); ratings, flags and reliability never reach an employer, and records are
+  still never sold (`docs/MASTER-PLAN.md` section 21).
 - No criminal-history field, label or filter exists anywhere. Reentry, workforce and family
   service organisations join as ordinary nonprofits with an optional "referral partner" role:
   with the member's consent they may nominate the member for Community Pool priority for six
@@ -196,7 +200,8 @@ Design brief v3 (the owner's words of 2026-10-30; slices B6 and B7)
   Donate instead, no amounts until legal items 11 and 12); Diners Club, a card and status that feel premium (deep
   surfaces, fine lines, the fruit colour as the card's accent, calm motion).
 - The mascot is a guide in empty states, first steps and celebrations (motion off under `prefers-reduced-motion`).
-  Until legal item 20 is answered it appears only on staff-only mock-ups, in no new public place.
+  Until legal item 20 is answered it appears only on staff-only mock-ups, in no new public place. Changed 2026-11-24:
+  the owner chose to use it now as a replaceable kit (`docs/MASTER-PLAN.md` section 22).
 - Three directions (B6), the same five screens each (profile with banner and photo, member home with feed,
   opportunities, offers, member card) at 375 and 1280 px in light and dark:
   A. Bright community: white and warm-grey canvas, teal primary, coral accents, round photos, generous space, soft
@@ -314,4 +319,5 @@ each month; fraud flags under 2% of hours; at least five P1 and five P2 members 
 6. Entity type: for counsel (section 11, item 13).
 7. B6: which design direction (the owner picks from the screenshots at the end of B6).
 8. ID1: a budget for identity checks (Didit, about US$0.33 a check); until then the switch stays off (owner, 2026-10-30).
-9. B1 and the mascot: wait for legal item 20 (the owner's statement of 2026-10-30).
+9. B1 and the mascot: wait for legal item 20 (the owner's statement of 2026-10-30). Changed 2026-11-24: TR2 starts
+   now on the owner's decision (`docs/MASTER-PLAN.md` section 22).

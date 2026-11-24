@@ -6,6 +6,7 @@ bettervolunteer.org (main address; bettervolunteer.com redirects to it): volunte
 1. Read this file and `docs/HANDOFF.md` (capped at 15,000 characters; older notes are in `docs/HISTORY.md`: grep it, never read it whole). Run `uv run python scripts/map.py`, then grep `docs/MAP.md` (generated, never committed) and `docs/SITEMAP.md` for the folder or page the task names; never read either whole. Do not explore the repository.
 2. Open only the feature folder the task names; read its `README.md` and `NOTES.md` (what earlier slices left for the next one) first. Target: at most 4 files read per change.
 3. One slice per session (`docs/PLAN.md`), on a `feat/<slice>` branch. Sonnet builds; Haiku runs translation sweeps.
+4. Before any work, tell the owner which model the work needs (each slice row in `docs/MASTER-PLAN.md` section 14 names one) and wait for the owner's choice (owner, 2026-11-24).
 
 ## Stack
 - Django 6 on Python 3.13 (uv). Server-rendered templates; htmx (self-hosted) only when a slice needs it. No Node, no build step.
