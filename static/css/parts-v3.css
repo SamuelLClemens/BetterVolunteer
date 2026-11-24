@@ -1,0 +1,123 @@
+/* Parts added by design system v3, look A (slice B7a): the primary action, the logo chip (a thank-you from a business), list rows that end with "You are caught up", and the round photo. Colours and sizes from tokens; logical properties only. Shown at /styleguide/. */
+.action-primary {
+  display: flex;
+  margin: 0;
+}
+
+.action-primary .btn {
+  flex: 1;
+  min-block-size: 56px;
+  font-size: var(--fs-2);
+}
+
+.action-primary .icon,
+.logo-chip .icon {
+  inline-size: 20px;
+  block-size: 20px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+}
+
+.photo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 5rem;
+  block-size: 5rem;
+  overflow: hidden;
+  background: var(--c-cape);
+  color: var(--on-coral);
+  border: 4px solid var(--surface);
+  border-radius: 50%;
+  box-shadow: var(--shadow-1);
+  font-size: var(--fs-3);
+  font-weight: 800;
+}
+
+.photo img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.logo-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logo-chip {
+  display: grid;
+  gap: var(--s-2);
+  align-content: start;
+  block-size: 100%;
+  min-block-size: 44px;
+  padding: var(--s-3);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.logo-chip .logo {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  background: var(--tone, var(--c-sky-deep));
+  color: var(--on-tone, var(--c-white));
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+.logo-chip small {
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+}
+
+.list-rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list-row {
+  display: grid;
+  gap: var(--s-1);
+  min-block-size: 44px;
+  padding-block: var(--s-3);
+  border-block-end: 1px solid var(--border);
+}
+
+.list-row small {
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+}
+
+.caught-up {
+  display: flex;
+  gap: var(--s-2);
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  margin: 0;
+  color: var(--text-muted);
+  font-weight: var(--fw-strong);
+}
+
+.caught-up .icon {
+  inline-size: 20px;
+  block-size: 20px;
+  color: var(--c-green);
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 3;
+}

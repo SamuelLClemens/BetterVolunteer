@@ -16,16 +16,36 @@
 
 .page-head {
   padding: var(--s-7) var(--s-4) var(--s-6);
-  background-color: var(--c-ink);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--surface-2);
   background:
-    radial-gradient(
-      46rem 18rem at 85% -35%,
-      color-mix(in oklab, var(--tone, var(--c-teal)) 45%, transparent),
-      transparent 70%
-    ),
-    var(--c-ink);
+    radial-gradient(28rem 12rem at 100% 0, color-mix(in oklab, var(--c-orange) 30%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in oklab, var(--tone, var(--c-teal)) 24%, var(--surface)), var(--surface));
   color: var(--text);
-  border-block-end: 1px solid color-mix(in oklab, var(--tone, var(--c-teal)) 45%, transparent);
+  border-end-start-radius: var(--radius-lg);
+  border-end-end-radius: var(--radius-lg);
+}
+
+/* The world from the logo, rising behind the heading */
+.page-head::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block-start: -6rem;
+  inset-inline-end: -6rem;
+  inline-size: 13rem;
+  block-size: 13rem;
+  background:
+    radial-gradient(circle at 32% 28%, color-mix(in oklab, var(--c-white) 70%, transparent), transparent 38%),
+    radial-gradient(circle, color-mix(in oklab, var(--c-sky) 38%, transparent), color-mix(in oklab, var(--c-sky-deep) 16%, transparent));
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.page-head .eyebrow {
+  color: var(--accent-text);
 }
 
 .page-head > * {
@@ -110,15 +130,9 @@
 .steps li {
   padding: var(--s-5);
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
   border-radius: var(--radius);
-  box-shadow: var(--shadow-1);
-}
-
-.card {
-  background:
-    linear-gradient(180deg, color-mix(in oklab, var(--tone, var(--c-teal)) 11%, var(--surface)), var(--surface) 5rem),
-    var(--surface);
+  box-shadow: var(--shadow-card);
 }
 
 a.card,
@@ -174,6 +188,7 @@ a.card:hover,
   padding: var(--s-8) var(--s-4);
   background-color: var(--c-ink);
   background:
+    radial-gradient(40rem 16rem at 50% 130%, color-mix(in oklab, var(--c-orange) 42%, transparent), transparent 70%),
     radial-gradient(40rem 16rem at 50% 120%, color-mix(in oklab, var(--tone, var(--c-teal)) 28%, transparent), transparent 70%),
     var(--c-ink);
   color: var(--text);

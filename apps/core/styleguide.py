@@ -43,7 +43,7 @@ COPY = {
         "choices": ["Claim", "Donate instead"], "field": "Email address",
         "empty": "No volunteer days yet", "empty_text": "Find a day near you.",
         "sheet_open": "Open the sheet", "sheet_title": "Invite a friend",
-        "sheet_text": "A sheet rises from the bottom on phones.", "close": "Close",
+        "sheet_text": "A sheet rises from the bottom on phones.", "close": "Close", "caught": "You are caught up",
     },
     "rtl": {
         "title": "עדיף להתנדב",
@@ -57,7 +57,7 @@ COPY = {
         "choices": ["מימוש", "תרומה במקום"], "field": "כתובת דוא״ל",
         "empty": "אין עדיין ימי התנדבות", "empty_text": "מצאו יום קרוב אליכם.",
         "sheet_open": "פתיחת החלונית", "sheet_title": "הזמנת חבר",
-        "sheet_text": "בטלפון החלונית עולה מלמטה.", "close": "סגירה",
+        "sheet_text": "בטלפון החלונית עולה מלמטה.", "close": "סגירה", "caught": "אתם מעודכנים",
     },
 }  # fmt: skip
 

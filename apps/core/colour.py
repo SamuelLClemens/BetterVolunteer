@@ -220,7 +220,10 @@ EDGE_PAIRS = [
     ("--track-business", "--bg"),
     ("--track-volunteer", "--bg"),
 ]
-EDGE_EXEMPT = {("light", "--track-volunteer", "--bg")}
+EDGE_EXEMPT = {
+    ("light", "--track-volunteer", "--bg"),
+    ("light", "--track-business", "--bg"),
+}  # fills with ink on them; the tracks' text colours are measured as text
 
 
 def report(theme, path=TOKENS_CSS):
