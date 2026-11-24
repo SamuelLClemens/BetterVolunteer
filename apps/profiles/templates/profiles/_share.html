@@ -1,12 +1,12 @@
-{# The share card: what a shared link says about the member (name, level, compact thermometer, verified hours), and the link to copy. A private profile has no link to share, so it names the next step. #}
+{# The share card: what a shared link shows a visitor (`public_view`: name, level, compact thermometer, verified hours, each only if a visitor may see it), and the link to copy. A profile no visitor may open has no link to share, so it names the next step. #}
 {% load i18n profiles %}<section class="section profile-section" aria-labelledby="share-title">
   <h2 id="share-title">{% translate "Share your profile" %}</h2>
-  {% if profile.is_public %}<div class="share-card level-{{ view.standing.level.number }}">
+  {% if visitors_see %}<div class="share-card{% if public_view.standing %} level-{{ public_view.standing.level.number }}{% endif %}">
     <p class="share-brand">{% translate "Better Volunteer" %}</p>
-    <p class="share-name">{% if view.name %}{{ view.name }}{% else %}{% translate "A Better Volunteer" %}{% endif %}</p>
-    <p class="share-level">{{ view.standing.level.display_name }}</p>
-    {% thermo_bar view.standing %}
-    <p class="share-hours">{% blocktranslate trimmed with hours=view.stats.hours %}Verified volunteer hours: {{ hours }}{% endblocktranslate %}</p>
+    <p class="share-name">{% if public_view.name %}{{ public_view.name }}{% else %}{% translate "A Better Volunteer" %}{% endif %}</p>
+    {% if public_view.standing %}<p class="share-level">{{ public_view.standing.level.display_name }}</p>
+    {% thermo_bar public_view.standing %}{% endif %}
+    {% if public_view.stats %}<p class="share-hours">{% blocktranslate trimmed with hours=public_view.stats.hours %}Verified volunteer hours: {{ hours }}{% endblocktranslate %}</p>{% endif %}
   </div>
   <div class="card profile-link">
     <label for="share-link">{% translate "Your profile link" %}</label>

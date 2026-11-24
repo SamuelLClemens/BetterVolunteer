@@ -1,15 +1,15 @@
-{# Profile header: banner, round avatar with initials, the name (or "A Better Volunteer" when none is set), the fruit badge, the level's name, and the wide thermometer to the next fruit. #}
+{# Profile header: banner, round avatar with initials, the name (or "A Better Volunteer" when none is set or the viewer may not see it), the fruit badge, the level's name, and the wide thermometer to the next fruit. A part the viewer may not see is not in `view` (PV1), so nothing of it is drawn. #}
 {% load i18n profiles %}<header class="section profile-head">
   {% if pictures.banner %}<img class="profile-banner" src="{% url 'media:image' key=pictures.banner.key %}" width="1500" height="500" alt="" decoding="async" fetchpriority="high">{% endif %}
-  <div class="profile-card level-{{ view.standing.level.number }}">
+  <div class="profile-card{% if view.standing %} level-{{ view.standing.level.number }}{% endif %}">
   <div class="profile-id">
     {% if pictures.photo %}<img class="profile-avatar profile-photo" src="{% url 'media:image' key=pictures.photo.key %}" width="640" height="640" alt="{% if view.name %}{{ view.name }}{% else %}{% translate 'Profile photo' %}{% endif %}" decoding="async">{% else %}<span class="profile-avatar" aria-hidden="true">{% if view.initials %}{{ view.initials }}{% else %}{% include "core/_icon.html" with name="user" %}{% endif %}</span>{% endif %}
     <div>
       <h1 id="page-title">{% if view.name %}{{ view.name }}{% elif owner_view %}{% translate "Your profile" %}{% else %}{% translate "A Better Volunteer" %}{% endif %}</h1>
-      {% if view.standing.level.number %}{% include "levels/_badge.html" with level=view.standing.level locked=False %}{% endif %}
-      <p class="profile-level">{{ view.standing.level.display_name }}</p>
+      {% if view.standing %}{% if view.standing.level.number %}{% include "levels/_badge.html" with level=view.standing.level locked=False %}{% endif %}
+      <p class="profile-level">{{ view.standing.level.display_name }}</p>{% endif %}
     </div>
   </div>
-  {% thermo_wide view.standing %}
+  {% if view.standing %}{% thermo_wide view.standing %}{% endif %}
   {% if owner_view and not view.name %}<p class="profile-hint">{% translate "Add your name in Settings so others know who you are." %} <a href="{% url 'accounts:settings' %}">{% translate "Open Settings" %}</a></p>{% endif %}
 </div></header>

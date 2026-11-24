@@ -1,8 +1,9 @@
-"""Profile pages: the signed-in person's own profile with its visibility choice, the profile as others see it (404 unless the owner made it public), the POST that changes who sees it, and the pages that add, replace and remove the photo and the banner (E1b)."""
+"""Profile pages: the signed-in person's own profile with its audience choice, the profile as others see it (each section by its audience, 404 when the viewer may see none), the POST that changes who sees it, and the pages that add, replace and remove the photo and the banner (E1b)."""
 
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.models import AnonymousUser
 from django.http import Http404
 from django.shortcuts import redirect, render
 from django.templatetags.static import static
@@ -12,20 +13,37 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.csp import csp_override
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
+from apps.audience import services as audience
+from apps.audience.models import AUDIENCES, ONLY_ME
 from apps.media import encode
+from apps.quests import minors
 
-from . import pictures, services, skilllist
+from . import pictures, sections, services, skilllist
 from .models import PUBLIC
 
 
-def _og(request, view):
-    """Text and picture for a link preview: the name, the level and the verified hours, never an email or a place. The picture is the member's photo only while anyone could see it (a public profile, the photo not hidden); otherwise the logo."""
-    photo = pictures.public_photo(view.profile)
-    text = {
-        "title": _("%(name)s on Better Volunteer") % {"name": view.name or _("A Better Volunteer")},
-        "description": _("%(level)s. Verified volunteer hours: %(hours)s.")
-        % {"level": view.standing.level.display_name, "hours": view.stats.hours},
-    }
+def _summary(view):
+    """The page's title and description from what `view` holds: a part the viewer may not see is left out."""
+    title = _("%(name)s on Better Volunteer") % {"name": view.name or _("A Better Volunteer")}
+    if view.standing and view.stats:
+        description = _("%(level)s. Verified volunteer hours: %(hours)s.") % {
+            "level": view.standing.level.display_name,
+            "hours": view.stats.hours,
+        }
+    elif view.standing:
+        description = f"{view.standing.level.display_name}."
+    elif view.stats:
+        description = _("Verified volunteer hours: %(hours)s") % {"hours": view.stats.hours}
+    else:
+        description = ""
+    return title, description
+
+
+def _og(request, view, public):
+    """Text and picture for a link preview, from what a visitor may see (`view` is masked to `public`, the sections a visitor sees): never an email or a place. The picture is the member's photo only while a visitor may see it; otherwise the logo."""
+    photo = pictures.shown(view.profile, AnonymousUser(), public).photo
+    title, description = _summary(view)
+    text = {"title": title, "description": description}
     if photo is None:
         return text | {
             "image": request.build_absolute_uri(static("core/img/logo-interim.png")),
@@ -39,16 +57,37 @@ def _og(request, view):
     }
 
 
-def _render(request, profile, owner_view):
-    view = services.build(profile)
+def _render(request, profile, owner_view, found=None):
+    """The page for this viewer: only the sections they may see are built. On their own link the owner sees what a visitor sees when a visitor may open it, and everything otherwise."""
+    viewer = request.user
+    is_owner = viewer.is_authenticated and viewer.pk == profile.user_id
+    found = sections.items(profile) if found is None else found
+    public = sections.visible(AnonymousUser(), profile, found)
+    preview = is_owner and not owner_view and bool(public)
+    shown = public if preview else sections.visible(viewer, profile, found)
+    view = services.build(profile, shown)
+    public_view = services.mask(view, public)
+    title, description = _summary(view)
+    current = audience.audience_of(profile.audience, minors.is_minor(profile.user))
     context = {
         "view": view,
-        "og": _og(request, view),
+        "shown": shown,
+        "title": title,
+        "description": description,
+        "og": _og(request, public_view, public) if public else None,
+        "public_view": public_view,  # the share card: what the link shows a visitor
+        "visitors_see": bool(public),
+        "audience": current,  # the C10 choice as the rule reads it (a minor's Public is Connections)
+        "reach": sections.reach(
+            found
+        ),  # the widest section: who besides the owner may open the page
+        "audience_now": "" if current in (ONLY_ME, PUBLIC) else dict(AUDIENCES)[current],
+        "may_be_public": PUBLIC in dict(audience.choices_for(profile.user)),
         "profile": profile,
         "standing": view.standing,
         "owner_view": owner_view,
-        "is_owner": request.user.is_authenticated and request.user.pk == profile.user_id,
-        "pictures": pictures.shown(profile, request.user),
+        "is_owner": is_owner,
+        "pictures": pictures.shown(profile, AnonymousUser() if preview else viewer, shown),
         "pictures_on": pictures.enabled(),
         "share_url": request.build_absolute_uri(
             reverse("profiles:detail", kwargs={"handle": profile.handle})
@@ -70,9 +109,10 @@ def me(request):
 def detail(request, handle):
     """A profile as others see it. Private ones answer 404 to everyone but the owner, so a handle never reveals that a person exists."""
     profile = services.find(handle)
-    if profile is None or not services.can_view(request.user, profile):
+    found = sections.items(profile) if profile is not None else None
+    if profile is None or not services.can_view(request.user, profile, found):
         raise Http404
-    response = _render(request, profile, owner_view=False)
+    response = _render(request, profile, owner_view=False, found=found)
     response["X-Robots-Tag"] = "noindex, nofollow"  # shared by link, never listed by search engines
     return response
 
@@ -89,7 +129,7 @@ def skills(request):
 @require_POST
 @login_required
 def visibility(request):
-    """The owner chooses who sees the profile: only them, or anyone with the link."""
+    """The owner chooses who sees the profile: only them, or anyone with the link (sections with an audience of their own, connections and lists come with the editor of slice PV1b)."""
     try:
         profile = services.set_visibility(request.user, request.POST.get("visibility", ""))
     except ValueError:

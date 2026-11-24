@@ -11,7 +11,8 @@ from django.utils import timezone
 from apps.checkin.models import CheckIn
 from apps.events.models import RoleSkill, SignUp
 from apps.hours.models import HourEntry
-from apps.profiles.models import PUBLIC, MemberSkill, Profile
+from apps.profiles import sections
+from apps.profiles.models import MemberSkill
 
 
 @dataclass
@@ -94,11 +95,13 @@ def used_skills(org, ids, found):
     return result
 
 
-def declared_skills(ids):
-    """{user id: [skill keys]} that people declared on a public profile; a private profile shows none to a nonprofit."""
-    public = Profile.objects.filter(user_id__in=ids, visibility=PUBLIC).values("user_id")
+def declared_skills(ids, viewer=None):
+    """{user id: [skill keys]} that people declared, for those whose Skills section `viewer` may see (one rule, apps.audience; no viewer reads as a visitor). A nonprofit role opens nothing by itself."""
+    seen = [
+        pk for pk, (_handle, keys) in sections.many(viewer, ids).items() if sections.SKILLS in keys
+    ]
     result = defaultdict(list)
-    for user_id, skill in MemberSkill.objects.filter(user_id__in=public).values_list(
+    for user_id, skill in MemberSkill.objects.filter(user_id__in=seen).values_list(
         "user_id", "skill"
     ):
         result[user_id].append(skill)

@@ -54,7 +54,7 @@ def listing(request, org, mine):
     rows = services.everyone(org, found, **chosen)
     page = Paginator(rows, config.settings().page_size).get_page(request.GET.get("page"))
     ids = [person.user.pk for person in page]
-    used, declared = stats.used_skills(org, ids, found), stats.declared_skills(ids)
+    used, declared = stats.used_skills(org, ids, found), stats.declared_skills(ids, request.user)
     for person in page:
         person.skills = _skills_of(used, declared, person.user.pk)
     kept = {"who": chosen["who"], "tag": chosen["tag"], "q": chosen["query"]}
@@ -134,7 +134,9 @@ def detail(request, org, mine, user_id):
         "note": row.note if row and notes else "",
         "history": stats.history(org, user, found),
         "skills": _skills_of(
-            stats.used_skills(org, [user.pk], found), stats.declared_skills([user.pk]), user.pk
+            stats.used_skills(org, [user.pk], found),
+            stats.declared_skills([user.pk], request.user),
+            user.pk,
         ),
         "can_write": services.may_write(mine.role),
         "message_url": _message_url(user),
