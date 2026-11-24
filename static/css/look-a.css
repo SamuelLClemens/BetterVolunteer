@@ -1,0 +1,59 @@
+/* Look A, Bright community (slice B6): white and warm-grey canvas, teal primary, coral accents, round photos, soft cards; closest to Facebook and LinkedIn. Loaded only by the staff-only direction pages. */
+.lk {
+  --lk-canvas: oklch(0.96 0.008 75);
+  --lk-card-radius: 22px;
+  --lk-head-radius: 22px;
+  --lk-card-line: transparent;
+  --lk-card-shadow: 0 2px 10px -4px oklch(0.25 0.03 258 / 0.22);
+  --lk-tile-radius: 18px;
+  --lk-tile-line: transparent;
+  --lk-tile-bg: var(--surface);
+  --lk-photo-bg: var(--c-cape);
+  --lk-logo-radius: 50%;
+  --lk-h-colour: var(--text);
+  --lk-figure-colour: var(--c-sky-deep);
+  --accent: var(--c-sky);
+  --on-accent: var(--on-track-volunteer);
+}
+
+.lk-head {
+  padding-block-start: calc(var(--s-6) + var(--s-3));
+  background: linear-gradient(to bottom, var(--c-sky) 0, var(--c-sky) 4.5rem, var(--surface) 4.5rem);
+}
+
+.lk-photo {
+  inline-size: 80px;
+  block-size: 80px;
+  border-width: 4px;
+  box-shadow: var(--shadow-1);
+}
+
+.lk-edit {
+  color: var(--on-track-volunteer);
+}
+
+.lk-who {
+  margin-block-start: calc(var(--s-6) * -1);
+  align-items: flex-end;
+}
+
+.lk-name {
+  padding-block-end: var(--s-1);
+  color: var(--on-track-volunteer);
+}
+
+.lk-tile {
+  box-shadow: var(--lk-card-shadow);
+}
+
+.lk-quest .lk-h::before,
+.lk-memory .lk-h::before {
+  content: "";
+  display: inline-block;
+  inline-size: 8px;
+  block-size: 1em;
+  margin-inline-end: var(--s-2);
+  background: var(--c-cape);
+  border-radius: 4px;
+  vertical-align: text-bottom;
+}

@@ -12,7 +12,7 @@ from django.views.decorators.http import require_POST, require_safe
 from django.views.defaults import page_not_found
 
 from . import countries as countries_page
-from . import markets, seo
+from . import directions, markets, seo
 from . import sitemap as sitemap_pages
 from . import styleguide as guide
 
@@ -98,6 +98,17 @@ def styleguide(request):
         "panels": guide.panels(),
     }
     response = render(request, "core/styleguide.html", context)
+    response["X-Robots-Tag"] = "noindex"
+    return response
+
+
+@require_safe
+@never_cache
+def look_direction(request, look):
+    """One of the three looks of the member home (slice B6); staff only (anyone else, and any other look, gets a 404)."""
+    if not request.user.is_staff or look not in directions.LOOKS:
+        raise Http404
+    response = render(request, "core/directions.html", directions.context(look))
     response["X-Robots-Tag"] = "noindex"
     return response
 

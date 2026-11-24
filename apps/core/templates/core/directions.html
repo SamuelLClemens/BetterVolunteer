@@ -1,0 +1,87 @@
+{# One look of the made-up member home of a seasoned volunteer (slice B6, staff only): the same content in the same order in all three looks; only the style sheet differs. Invented names and example.com only. #}
+{% load static %}<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Look {{ meta.name }} · Better Volunteer</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light">
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'core/shell.css' %}">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}">
+  <link rel="stylesheet" href="{% static 'css/parts.css' %}">
+  <link rel="stylesheet" href="{% static 'levels/levels.css' %}">
+  <link rel="stylesheet" href="{% static 'css/look-base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/look-parts.css' %}">
+  <link rel="stylesheet" href="{% static meta.sheet %}">
+</head>
+<body class="has-bar lk" data-track="volunteer" data-look="{{ look }}">
+<main id="main" class="lk-page">
+  <p class="lk-switch" aria-label="Looks">{% for key, item in looks.items %}<a href="{% url 'core:look_direction' key %}"{% if key == look %} aria-current="page"{% endif %}>{{ key|upper }}</a>{% endfor %}</p>
+
+  <header class="lk-head">
+    <img class="lk-figure" src="{% static 'core/img/logo-interim-96.png' %}" alt="" width="64" height="64">
+    <button class="lk-edit" type="button" aria-label="Edit your profile (not yet active)">{% include "core/_icon.html" with name="pen" %}</button>
+    <div class="lk-who">
+      <span class="lk-photo" role="img" aria-label="Round photo of Maya Example">ME</span>
+      <div>
+        <h1 class="lk-name">Maya Example</h1>
+        <p class="lk-badges"><span class="level-badge level-9" role="img" aria-label="Level 9, Kiwi"><span class="level-fruit" aria-hidden="true">🥝</span><span class="level-text">Level 9 · Kiwi</span></span>
+          <span class="chip chip-active">{% include "core/_icon.html" with name="badge-check" %}Active</span></p>
+      </div>
+    </div>
+    <p class="lk-hours"><span class="lk-figure-num">312</span> <span>verified hours</span></p>
+    <progress class="thermo level-9" max="100" value="24" aria-label="68 hours to Lemon">24%</progress>
+    <p class="lk-togo">68 h to Lemon</p>
+    <ul class="lk-accents" aria-label="Accent colour (not yet active)">{% for name, key in accents %}<li><button class="lk-dot lk-dot-{{ key }}" type="button" aria-label="{{ name }}"{% if forloop.first %} aria-pressed="true"{% endif %}></button></li>{% endfor %}</ul>
+  </header>
+
+  <p class="lk-action"><a class="btn btn-primary" href="#">{% include "core/_icon.html" with name="search" %}Find a day</a></p>
+
+  <section class="lk-card lk-next" aria-labelledby="lk-next-h">
+    <h2 id="lk-next-h" class="lk-h">Your next volunteer day</h2>
+    <p class="lk-date"><strong>Sat 6 Dec</strong> · 9:00 to 12:00</p>
+    <p class="lk-line">Riverside Example Food Bank</p>
+    <p class="lk-meta">{% include "core/_icon.html" with name="map-pin" %}12 Example Street, Springfield</p>
+    <p><a class="btn btn-outline" href="#">{% include "core/_icon.html" with name="calendar" %}Add to calendar</a></p>
+  </section>
+
+  <section class="lk-offers" aria-labelledby="lk-off-h">
+    <h2 id="lk-off-h" class="lk-h">A thank-you near you</h2>
+    <ul class="lk-grid">
+      {% for name, mono, tone, benefit in thank_yous %}<li><a class="lk-tile lk-{{ tone }}" href="#"><span class="lk-logo" aria-hidden="true">{{ mono }}</span><span class="lk-tile-text"><strong>{{ name }}</strong><span>{{ benefit }}</span></span></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="lk-card lk-quest" aria-labelledby="lk-q-h">
+    <h2 id="lk-q-h" class="lk-h">First steps</h2>
+    <p class="lk-meta">2 of 3 done</p>
+    <ol class="lk-steps">{% for text, done in steps %}<li{% if done %} class="is-done"{% endif %}>{% include "core/_icon.html" with name="check" %}<span>{{ text }}</span></li>{% endfor %}</ol>
+  </section>
+
+  <section class="lk-card lk-memory" aria-labelledby="lk-m-h">
+    <h2 id="lk-m-h" class="lk-h">One year ago today</h2>
+    <p class="lk-line">You helped pack 120 meals at Riverside Example Food Bank. Sam Example was on your team.</p>
+    <p class="lk-meta">{% include "core/_icon.html" with name="sparkles" %}3 h verified</p>
+  </section>
+
+  <section class="lk-updates" aria-labelledby="lk-u-h">
+    <h2 id="lk-u-h" class="lk-h">Updates</h2>
+    <ul class="lk-list">{% for text, when in updates %}<li><span>{{ text }}</span><small>{{ when }}</small></li>{% endfor %}</ul>
+    <p class="lk-caught">{% include "core/_icon.html" with name="check" %}You are caught up</p>
+  </section>
+</main>
+
+<nav class="bottombar" aria-label="Quick links">
+  <a href="#" aria-current="page">{% include "core/_icon.html" with name="home" %}<span>Home</span></a>
+  <a href="#">{% include "core/_icon.html" with name="compass" %}<span>Explore</span></a>
+  <a href="#">{% include "core/_icon.html" with name="calendar" %}<span>Calendar</span></a>
+  <a href="#">{% include "core/_icon.html" with name="gift" %}<span>Rewards</span></a>
+  <a href="#">{% include "core/_icon.html" with name="user" %}<span>Profile</span></a>
+</nav>
+</body>
+</html>
