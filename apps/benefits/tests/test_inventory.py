@@ -66,12 +66,27 @@ def test_an_offer_outside_the_launch_countries_is_refused(shop_owner):
         ({"terms": " "}, "terms"),
         ({"value_per_unit": Decimal("-1")}, "value_per_unit"),
         ({"title": ""}, "title"),
+        ({"title": "x" * 121}, "title"),  # the column holds 120
+        ({"terms": "x" * 2001}, "terms"),
+        ({"value_per_unit": Decimal("100000000")}, "value_per_unit"),  # the column holds 8 digits
+        ({"value_per_unit": Decimal("1.239")}, "value_per_unit"),  # two decimals, never rounded
+        ({"value_per_unit": Decimal("NaN")}, "value_per_unit"),
+        ({"value_per_unit": "five"}, "value_per_unit"),
+        ({"value_per_unit": Decimal("99999999.99"), "units": 101}, "value_per_unit"),  # ledger
+        ({"per_member_limit": 32768, "units": 40000}, "per_member_limit"),  # a small integer
+        ({"categories": ["grocery", "grocery"]}, "categories"),
     ],
 )
 def test_numbers_dates_area_and_categories_are_checked(shop, shop_owner, change, field):
     with pytest.raises(ValidationError) as refused:
         inventory.create(shop_owner, shop, **{**FIELDS, **change})
     assert field in refused.value.message_dict
+
+
+def test_text_and_whole_numbers_are_accepted_as_values(shop, shop_owner):
+    for given in (5, "7.5", 7.5):
+        offer = inventory.create(shop_owner, shop, **{**FIELDS, "value_per_unit": given})
+        assert offer.value_per_unit == Decimal(str(given))
 
 
 def test_a_known_metro_and_categories_are_accepted(shop, shop_owner):

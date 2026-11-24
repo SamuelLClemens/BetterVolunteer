@@ -2,6 +2,7 @@
 
 import math
 from datetime import timedelta
+from decimal import Decimal
 
 import pytest
 from django.db import IntegrityError, transaction
@@ -62,6 +63,14 @@ def test_an_offer_of_ten_units_never_releases_an_eleventh(engine_on, make_offer)
         ledger.move(offer, "released", 1, day=days(40).date())
     offer.refresh_from_db()
     assert offer.pool == 10 and ledger.audit() == {}
+
+
+def test_the_largest_offer_the_checks_allow_releases_whole(engine_on, make_offer):
+    """99,999,999.99 a unit over 100 units is the most value the ledger's column holds: the release writes it."""
+    one_day = {"ends_at": DAY0 + timedelta(days=1), "use_by": DAY0 + timedelta(days=1)}
+    offer = make_offer(units=100, value_per_unit=Decimal("99999999.99"), **one_day)
+    assert engine.release(offer, days(0)) == 100
+    assert offer.ledger.get().value == Decimal("9999999999.00")
 
 
 def test_nothing_is_released_before_the_start_after_the_end_or_while_off(

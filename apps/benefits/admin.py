@@ -41,7 +41,13 @@ class OfferAdmin(ReadOnly):
     list_select_related = ("business",)
     actions = ("approve_selected", "decline_selected")
 
+    def has_approve_permission(self, request):
+        """Only superusers decide an offer. Django offers every action to anyone who can open the list unless the action names a permission, so a staff user who may only view offers would otherwise approve them."""
+        return request.user.is_active and request.user.is_superuser
+
     def _decide(self, request, queryset, decide, done):
+        if not self.has_approve_permission(request):
+            raise PermissionDenied  # also when an action method is called without the admin's own filter
         count = 0
         for offer in queryset.filter(state="pending").select_related("business"):
             try:
@@ -51,11 +57,15 @@ class OfferAdmin(ReadOnly):
                 self.message_user(request, f"{offer}: {error}", messages.WARNING)
         self.message_user(request, f"{done}: {count}")
 
-    @admin.action(description=_("Approve the selected offers that wait for staff"))
+    @admin.action(
+        permissions=["approve"], description=_("Approve the selected offers that wait for staff")
+    )
     def approve_selected(self, request, queryset):
         self._decide(request, queryset, inventory.approve, "Approved")
 
-    @admin.action(description=_("Decline the selected offers that wait for staff"))
+    @admin.action(
+        permissions=["approve"], description=_("Decline the selected offers that wait for staff")
+    )
     def decline_selected(self, request, queryset):
         def decline(staff, offer):
             inventory.reject(staff, offer, "Declined by staff in the admin.")
