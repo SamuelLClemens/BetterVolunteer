@@ -1,4 +1,4 @@
-"""Shared fixtures for messaging tests: synthetic members at example.com with verified addresses, the switch on, and a client in a market."""
+"""Shared fixtures for messaging tests: synthetic members at example.com with verified addresses and public profiles (messaging follows the profile rule since PV1b), the switch on, and a client in a market."""
 
 from dataclasses import replace
 
@@ -44,7 +44,9 @@ def member(django_user_model, name, country="US", verified=True):
     EmailAddress.objects.update_or_create(
         user=user, email=user.email, defaults={"verified": verified, "primary": True}
     )
-    profiles.profile_for(user)
+    profiles.set_visibility(
+        user, "public"
+    )  # since PV1b a member writes only to a profile they may open
     return user
 
 

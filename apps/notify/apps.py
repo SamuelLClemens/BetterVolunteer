@@ -13,4 +13,5 @@ class NotifyConfig(AppConfig):
 
         import_module(
             "apps.notify.findkinds"
-        )  # registered last, so the choices page lists it after the older kinds
+        )  # registered after the older kinds, so the choices page lists it after them
+        import_module("apps.notify.connectkinds")  # PV1b: connection requests, listed last

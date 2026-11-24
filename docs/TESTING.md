@@ -15,6 +15,8 @@ Tools on every sandbox page: **Sign in as** (also a private link for each person
 4. Open Inbox. Expected: a welcome message from Gus Gardener.
 5. Open Quests. Expected: first steps listed, nothing completed.
 6. Open `/en/u/sam-seasoned/`. Expected: Sam's name and level, and his Contributions (Nora is his connection); no Skills and no Endorsements.
+7. Open the account menu, then Connections. Expected: "Waiting for your answer" names Finn Fresh (a request shows the asker's name); Sam Seasoned is under Your connections.
+8. Tap Accept beside Finn. Expected: "You are now connected." Finn moves to Your connections as "A Better Volunteer": Finn has not chosen who sees his name.
 
 ## Fresh volunteer (Finn Fresh)
 Finn has nothing yet: no hours and no days joined. The guide (slice TR2) is the figure in a red cape with the Earth for a head; it is named Better Volunteer.
@@ -23,6 +25,9 @@ Finn has nothing yet: no hours and no days joined. The guide (slice TR2) is the 
 3. Open `/en/find/?from=2031-01-01&to=2031-01-02` (no day matches). Expected: "No opportunity matches all your filters yet", with the guide pointing above it.
 4. The 404 page (the guide thinking, with a red question mark above "We cannot find that page") cannot be opened here: the local sandbox runs with `DEBUG` on and shows Django's own error page for `/en/no-such-page/`. `apps/mascot/tests/test_replaceable.py` proves it, and the private test website (SB1b) will show it.
 5. Turn on Reduce motion in the Mac's Accessibility settings (Display) and reload step 1. Expected: the guide stands still. With Reduce motion off it floats gently up and down.
+6. Open Profile. Expected: on top, "Choose who sees your profile" with "Now: only you see your profile." Tap "Use the suggested setup". Expected: under "Who can see each part", Name, Photo and Level and thermometer read Connections and every other part Only me.
+7. Tap the pencil in the corner of the card. Expected: "Edit mode" and a chip on every part. Open the Contributions chip, choose Public and Save. Expected: you are back at Contributions and its chip reads Public. Tap Done.
+8. Open Settings, then Privacy settings. Expected: every part with its chip, "Every part at once", and Connections, Your lists, People you may have met (Off) and Messages. Without JavaScript (turn it off in the browser) the chips still open and save.
 
 ## Seasoned volunteer (Sam Seasoned)
 1. Sign in as Sam. Expected: member home with a high fruit level (level 16, 1,280 verified hours) and Active membership.
@@ -32,7 +37,7 @@ Finn has nothing yet: no hours and no days joined. The guide (slice TR2) is the 
 5. Open Profile. Expected: an endorsement from Cora Coordinator for Reliable and Teamwork.
 6. Open Quests and Passport. Expected: causes Food, Housing and Education followed; verified hours move the quests.
 7. Open Inbox. Expected: a thread with Cora about the Saturday crew.
-8. Open Profile. Expected: everything on your own page, Contributions, Skills and Endorsements included; under "Who can see your profile", Anyone with the link is chosen.
+8. Open Profile. Expected: everything on your own page, Contributions, Skills and Endorsements included; under "Who can see each part", Name, Photo, Banner, Level and thermometer and Badges read Public, Contributions Connections, Skills "Chosen: Food bank crew" and Endorsements Only me.
 9. Tap "Open the page as others see it". Expected: "This is how others see your profile." with the name and level, and no Contributions, Skills or Endorsements (what a visitor sees).
 10. Sign out and open `/en/u/sam-seasoned/`. Expected: the same as step 9, without the note.
 11. Sign in as Sam again and open the member home. Expected: a banner "You reached Pear level" with the guide cheering (it shows for 14 days after Reset). Tap "See what you unlocked". Expected: the level-up page with a large cheering guide.
@@ -40,6 +45,9 @@ Finn has nothing yet: no hours and no days joined. The guide (slice TR2) is the 
 13. Press See the offers. Expected: the offers wall with four logo chips, two across on a phone: Corner Bookshop, Lakeside Inn, Riverbend Community Wholefoods and Bakery Cooperative (the long name wraps inside its chip) and Bike Fix. Each shows a round letter, the business's name, the offer and its value. It is a name, not a logo: businesses have no logo until slice BZ1. Not on the wall: the Spring tune-up (it starts in 40 days), the gift card (it waits for staff) and the Israeli offers.
 14. Tap Corner Bookshop. Expected: a sheet rises from the bottom with the kind (Item), the value ($12), the use-by day, the terms, Claim and Close. Tap Claim. Expected: Rewards opens at For you with "Claimed: A free paperback of your choice at Corner Bookshop. Show it at the counter by ...", and a "Ready to use" card with the terms. (There is no scan code yet: vouchers at the counter arrive with slice D3.)
 15. Open the wall again and claim the other three. Expected: each claim returns to Rewards with its card; after the fourth claim the wall says "You have used this month's claims" (level 16 allows four a month).
+16. Open Connections. Expected: Leo Lead's request waits for your answer; under Your connections, Nora Newcomer and "A Better Volunteer" (Cora keeps her name to herself); the list Food bank crew holds 1 person.
+17. Open Food bank crew, tick Nora and tap "Save the list". Then sign in as Nora and open `/en/u/sam-seasoned/`. Expected: Skills now shows, because Sam shares it with Food bank crew.
+18. As Sam, open Profile, tap the pencil and open the Endorsements chip. Expected: Only me is chosen; Chosen connections (with a box for Food bank crew), Connections and Public are offered.
 
 ## Teen volunteer, 16
 Not built yet: it arrives with slice PV1 (the age band). No lines until then.
@@ -68,7 +76,8 @@ Not built yet: it arrives with slice PV1 (the age band). No lines until then.
 2. Open the organisation's job openings. Expected: three openings (full-time, internship, and a remote contract).
 3. Close one opening. Expected: it leaves the public Jobs page.
 4. Open `/en/jobs/` signed out. Expected: the remaining openings, each linking out to the organisation's own page.
-5. Sign in as Leo again and open `/en/u/sam-seasoned/`. Expected: only Sam's name and level: Leo asked Sam to connect, and a request is not a connection.
+5. Sign in as Leo again and open `/en/u/sam-seasoned/`. Expected: only Sam's name and level: Leo asked Sam to connect, and a request is not a connection. Where the Ask to connect button would be: "Asked to connect".
+6. Open Connections. Expected: under "Requests you sent", Sam Seasoned with Withdraw.
 
 ## Staff moderator (Sol Moderator)
 1. Sign in as Sol. Expected: member home; the admin at `/en/admin/` opens (staff).

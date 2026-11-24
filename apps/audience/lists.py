@@ -24,7 +24,8 @@ def _clean(name):
     return name
 
 
-def _own(owner, list_id):
+def own(owner, list_id):
+    """One of the member's lists, or RuleError when it is not theirs (or does not exist: the same answer)."""
     found = ConnectionList.objects.filter(owner=owner, pk=list_id).first()
     if found is None:
         raise RuleError(_("This list is not yours."))
@@ -48,7 +49,7 @@ def create(owner, name):
 
 @transaction.atomic
 def rename(owner, list_id, name):
-    named, name = _own(owner, list_id), _clean(name)
+    named, name = own(owner, list_id), _clean(name)
     if _name_taken(owner, name, but=named.pk):
         raise RuleError(_("You already have a list with this name."))
     named.name = name
@@ -65,7 +66,7 @@ def delete(owner, list_id):
 @transaction.atomic
 def add(owner, list_id, person):
     """Put a connection on one of the member's lists. RuleError: not their list, not a connection, or the list is full."""
-    named = _own(owner, list_id)
+    named = own(owner, list_id)
     if not services.relation(owner, person.pk).connected:
         raise RuleError(_("Only your connections can be on a list."))
     if named.entries.count() >= limits.limits().max_per_list:
@@ -84,6 +85,6 @@ def take_off(owner, list_id, person):
 
 def people_on(owner, list_id):
     """Who is on one of the member's lists, by name."""
-    named = _own(owner, list_id)
+    named = own(owner, list_id)
     entries = named.entries.select_related("person").order_by("person__display_name", "pk")
     return [entry.person for entry in entries]

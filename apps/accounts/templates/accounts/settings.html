@@ -1,4 +1,4 @@
-{# Settings: name, ways to sign in (passkeys, authenticator app), download or delete your data, and log out. Privacy and notification settings arrive with the features they control. #}
+{# Settings: name, ways to sign in (passkeys, authenticator app), Privacy (PV1b: who sees each part of the profile, connections and lists), notices, download or delete your data, and log out. #}
 {% extends "core/base.html" %}
 {% load i18n %}
 {% block title %}{% translate "Settings" %} · {{ block.super }}{% endblock %}
@@ -37,7 +37,13 @@
   {% endif %}
 </section>
 
-<section class="panel" aria-labelledby="notices-title">
+{% url 'profiles:privacy' as privacy_url %}{% if privacy_url %}<section class="panel" aria-labelledby="privacy-title">
+  <h2 id="privacy-title">{% translate "Privacy" %}</h2>
+  <p>{% translate "Who sees each part of your profile, your connections and your lists." %}</p>
+  <div class="form-actions"><a class="btn btn-outline" href="{{ privacy_url }}">{% translate "Privacy settings" %}</a></div>
+</section>
+
+{% endif %}<section class="panel" aria-labelledby="notices-title">
   <h2 id="notices-title">{% translate "Notices" %}</h2>
   <p>{% translate "Choose which notices also reach your email. They always appear in the app." %}</p>
   <div class="form-actions"><a class="btn btn-outline" href="{% url 'notify:preferences' %}">{% translate "Email choices" %}</a></div>

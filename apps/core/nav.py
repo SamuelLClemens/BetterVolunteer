@@ -93,6 +93,7 @@ ACCOUNT_MENU = (
     NavItem(_("Jobs"), "jobs:list", "building-2", "J2", gate="jobs"),
     NavItem(_("Donate benefits"), "rewards:donate", "heart", "G6"),
     NavItem(_("People"), "social:people", "people", "C12"),
+    NavItem(_("Connections"), "audience:connections", "handshake", "PV1b"),
     NavItem(_("Settings"), "accounts:settings", "pen", "C1"),
 )
 

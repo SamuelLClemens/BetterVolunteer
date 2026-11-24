@@ -1,0 +1,7 @@
+{# The choice of an audience as a plain fieldset (PV1b): one radio per audience the member may choose (`choices`: code, label, help; never Public for a minor), and under Chosen connections a box for each of their lists (`my_lists`); `chip` is the part's current reading, or None for every part at once. Used inside a form by the chip and by Settings > Privacy. #}
+{% load i18n %}<fieldset class="aud-choices">
+  <legend>{{ legend }}</legend>
+  {% for code, label, help in choices %}<label class="choice"><input type="radio" name="audience" value="{{ code }}"{% if chip and code == chip.audience %} checked{% endif %}{% if code == "chosen" and not my_lists %} disabled{% endif %} required> <span><strong>{{ label }}</strong><br><small>{{ help }}</small></span></label>
+  {% if code == "chosen" %}{% if my_lists %}<div class="aud-lists">{% for named in my_lists %}<label class="aud-list"><input type="checkbox" name="lists" value="{{ named.pk }}"{% if chip and named.pk in chip.lists %} checked{% endif %}> {{ named.name }}</label>{% endfor %}</div>
+  {% else %}<p class="help aud-lists">{% translate "You have no lists yet." %} <a href="{% url 'audience:lists' %}">{% translate "Make a list" %}</a></p>{% endif %}{% endif %}{% endfor %}
+</fieldset>

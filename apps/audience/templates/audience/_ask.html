@@ -1,0 +1,10 @@
+{# Ask to connect, on another member's profile (PV1b), for a signed-in member who is not its owner: the button, or where the two stand (connected, asked, or they asked you). Asking shows the asker's name to this member (the owner's decision of 2026-11-24). A plain POST form. #}
+{% load i18n %}<section class="section profile-section" aria-labelledby="connect-title">
+  <h2 id="connect-title" class="visually-hidden">{% translate "Connect" %}</h2>
+  {% if connect_state == "connected" %}<p><span class="chip">{% include "core/_icon.html" with name="handshake" %}{% translate "Connected" %}</span> <a href="{% url 'audience:connections' %}">{% translate "Your connections" %}</a></p>
+  {% elif connect_state == "asked" %}<p><span class="chip">{% translate "Asked to connect" %}</span> <a href="{% url 'audience:connections' %}">{% translate "Your requests" %}</a></p>
+  {% elif connect_state == "wants" %}<p>{% translate "This member asked to connect with you." %} <a class="btn btn-primary" href="{% url 'audience:connections' %}">{% translate "Answer" %}</a></p>
+  {% else %}<form method="post" action="{% url 'audience:ask' %}">{% csrf_token %}<input type="hidden" name="handle" value="{{ profile.handle }}"><input type="hidden" name="next" value="{{ request.path }}">
+    <button class="btn btn-outline" type="submit">{% include "core/_icon.html" with name="handshake" %}{% translate "Ask to connect" %}</button>
+    <p class="profile-fineprint">{% translate "Asking shows your name to this member. They choose whether to accept." %}</p></form>{% endif %}
+</section>

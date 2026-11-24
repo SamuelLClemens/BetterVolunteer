@@ -2,12 +2,17 @@
 
 from django.urls import path
 
-from . import views
+from . import editviews, views
 
 app_name = "profiles"
 urlpatterns = [
     path("profile/", views.me, name="me"),
     path("profile/visibility/", views.visibility, name="visibility"),
+    path("profile/edit/", editviews.edit, name="edit"),
+    path("profile/part/", editviews.part, name="part"),
+    path("profile/every-part/", editviews.every_part, name="every_part"),
+    path("profile/setup/", editviews.setup, name="setup"),
+    path("settings/privacy/", editviews.privacy, name="privacy"),
     path("profile/skills/", views.skills, name="skills"),
     path("profile/photo/", views.picture, {"kind": "photo"}, name="photo"),
     path("profile/banner/", views.picture, {"kind": "banner"}, name="banner"),

@@ -139,7 +139,10 @@ def test_a_minors_profile_never_opens_to_a_visitor_and_offers_no_public_choice(w
     with pytest.raises(ValueError):
         sections.set_section(world.owner, sections.NAME, PUBLIC)
     _status, html = html_for(world.owner, reverse("profiles:me"))
-    assert 'value="public"' not in html and "Now: Connections." in html
+    assert "Now: you and your connections see your profile." in html
+    for page in ("profiles:edit", "profiles:privacy"):
+        _status, html = html_for(world.owner, reverse(page))
+        assert 'value="public"' not in html and 'value="connections"' in html, page
 
 
 def test_a_profile_our_team_hid_opens_to_its_owner_alone(world):

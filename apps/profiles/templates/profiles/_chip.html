@@ -1,0 +1,9 @@
+{# One part's audience chip in the owner's editor (PV1b): the chip says who sees the part; opening it (a <details>, no JavaScript) shows the choice in place, and Save posts to profiles:part and comes back to this part. Include with `chip`, `back` (edit or privacy) and `named` to show the part's name on the chip. #}
+{% load i18n %}<details class="aud-chip" id="part-{{ chip.key }}">
+  <summary class="chip aud-{{ chip.audience }}">{% include "core/_icon.html" with name=chip.icon %}{% if named %}<span class="aud-part">{{ chip.label }}:</span> {% else %}<span class="visually-hidden">{% blocktranslate trimmed with part=chip.label %}Who sees {{ part }}:{% endblocktranslate %} </span>{% endif %}{{ chip.audience_label }}<span class="aud-pen">{% include "core/_icon.html" with name="pen" %}</span></summary>
+  <form class="card aud-form" method="post" action="{% url 'profiles:part' %}">
+    {% csrf_token %}<input type="hidden" name="key" value="{{ chip.key }}"><input type="hidden" name="back" value="{{ back }}">
+    {% blocktranslate trimmed with part=chip.label asvar legend %}Who sees {{ part }}{% endblocktranslate %}{% include "profiles/_audience_form.html" with legend=legend %}
+    <button class="btn btn-primary" type="submit">{% translate "Save" %}</button>
+  </form>
+</details>

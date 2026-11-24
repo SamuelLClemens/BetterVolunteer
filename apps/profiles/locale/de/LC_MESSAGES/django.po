@@ -118,10 +118,6 @@ msgid "Your profile is private"
 msgstr "Ihr Profil ist privat"
 
 #: apps/profiles/templates/profiles/_share.html
-msgid "Choose Anyone with the link above and save, and your link and share card appear here."
-msgstr "Wählen Sie oben Jeder mit dem Link und speichern Sie, dann erscheinen hier Ihr Link und Ihre Teilkarte."
-
-#: apps/profiles/templates/profiles/_share.html
 msgid "Verified volunteer hours: %(hours)s"
 msgstr "Bestätigte ehrenamtliche Stunden: %(hours)s"
 
@@ -180,22 +176,6 @@ msgstr "Stunden erfassen"
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "No verified hours yet"
 msgstr "Noch keine bestätigten Stunden"
-
-#: apps/profiles/templates/profiles/_visibility.html
-msgid "Who can see your profile"
-msgstr "Wer Ihr Profil sehen kann"
-
-#: apps/profiles/templates/profiles/_visibility.html
-msgid "Nobody else can open this page. This is the default."
-msgstr "Niemand sonst kann diese Seite öffnen. Dies ist die Standardeinstellung."
-
-#: apps/profiles/templates/profiles/_visibility.html
-msgid "Anyone who has your link can open it. Search engines are asked not to list it."
-msgstr "Jeder, der Ihren Link hat, kann sie öffnen. Suchmaschinen werden gebeten, sie nicht aufzuführen."
-
-#: apps/profiles/templates/profiles/_visibility.html
-msgid "A public page shows your name, level, verified hours, days, the number of nonprofits and causes, and your badges. It never shows your email address, which nonprofits, dates or places. You can go back to private at any time."
-msgstr "Eine öffentliche Seite zeigt Ihren Namen, Ihre Stufe, bestätigte Stunden, Tage, die Anzahl der Organisationen und Anliegen sowie Ihre Abzeichen. Sie zeigt nie Ihre E-Mail-Adresse, Organisationen, Daten oder Orte. Sie können jederzeit wieder auf privat umstellen."
 
 #: apps/profiles/templates/profiles/_visibility.html
 msgid "Save"
@@ -487,10 +467,6 @@ msgstr ""
 msgid "Endorsements"
 msgstr ""
 
-#: apps/profiles/templates/profiles/_visibility.html
-msgid "Now: %(audience)s. Choose one of the above to change it."
-msgstr ""
-
 #: apps/profiles/templates/profiles/profile.html
 msgid "Only you and your connections can see this page."
 msgstr ""
@@ -498,3 +474,225 @@ msgstr ""
 #: apps/profiles/templates/profiles/profile.html
 msgid "Only you and the connections on your chosen lists can see this page."
 msgstr ""
+
+#: apps/profiles/editor.py
+msgid "Nobody else."
+msgstr ""
+
+#: apps/profiles/editor.py
+msgid "Your connections on the lists you tick."
+msgstr ""
+
+#: apps/profiles/editor.py
+msgid "Everyone you are connected with."
+msgstr ""
+
+#: apps/profiles/editor.py
+msgid "Anyone with your link, signed in or not."
+msgstr ""
+
+#: apps/profiles/editor.py
+msgid "Chosen connections: no list, so only you"
+msgstr ""
+
+#: apps/profiles/editor.py
+msgid "Chosen: %(lists)s"
+msgstr ""
+
+#: apps/profiles/editor.py
+msgid "Tick one or more of your lists for Chosen connections."
+msgstr ""
+
+#: apps/profiles/editor.py
+msgid "Nothing of yours can be public while you are under 18."
+msgstr ""
+
+#: apps/profiles/editor.py
+msgid "Choose who can see this part."
+msgstr ""
+
+#: apps/profiles/editviews.py
+msgid "Saved. %(part)s: %(audience)s."
+msgstr ""
+
+#: apps/profiles/editviews.py
+msgid "Saved: every part of your profile has the same audience."
+msgstr ""
+
+#: apps/profiles/editviews.py
+msgid "Choose the suggested setup or keep it as it is."
+msgstr ""
+
+#: apps/profiles/editviews.py
+msgid "Saved. Change any part at any time with the pencil."
+msgstr ""
+
+#: apps/profiles/templates/profiles/_audience_form.html
+msgid "You have no lists yet."
+msgstr ""
+
+#: apps/profiles/templates/profiles/_audience_form.html
+msgid "Make a list"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_chip.html
+msgid "Who sees %(part)s:"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_chip.html
+msgid "Who sees %(part)s"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_editbar.html
+msgid "Edit mode: open a chip to choose who sees that part."
+msgstr ""
+
+#: apps/profiles/templates/profiles/_editbar.html
+msgid "Done"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_header.html
+msgid "Edit who sees each part"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_setup.html
+msgid "Choose who sees your profile"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_setup.html
+msgid "Suggested: your name, photo and level for your connections, and everything else for you alone. You can change any part later with the pencil."
+msgstr ""
+
+#: apps/profiles/templates/profiles/_setup.html
+msgid "Now: anyone with your link sees your profile."
+msgstr ""
+
+#: apps/profiles/templates/profiles/_setup.html
+msgid "Now: you and your connections see your profile."
+msgstr ""
+
+#: apps/profiles/templates/profiles/_setup.html
+msgid "Now: you and the connections on your lists see your profile."
+msgstr ""
+
+#: apps/profiles/templates/profiles/_setup.html
+msgid "Now: only you see your profile."
+msgstr ""
+
+#: apps/profiles/templates/profiles/_setup.html
+msgid "Use the suggested setup"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_setup.html
+msgid "Keep it as it is"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_setup.html
+msgid "Choose each part yourself"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_share.html
+msgid "Make a part Public with the pencil or in Privacy settings, and your link and share card appear here."
+msgstr ""
+
+#: apps/profiles/templates/profiles/_visibility.html
+msgid "Who can see each part"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_visibility.html
+msgid "Change who sees what"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_visibility.html
+msgid "Privacy settings"
+msgstr ""
+
+#: apps/profiles/templates/profiles/_visibility.html
+msgid "Your profile never shows your email address, which nonprofits, dates or places."
+msgstr ""
+
+#: apps/profiles/templates/profiles/_visibility.html
+msgid "Connections and lists"
+msgstr ""
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Privacy"
+msgstr ""
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Settings"
+msgstr ""
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Choose who sees each part of your profile. Nothing is public unless you choose it."
+msgstr ""
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Open my profile"
+msgstr ""
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Every part at once"
+msgstr ""
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Who sees every part"
+msgstr ""
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Give every part this audience"
+msgstr ""
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Connections, lists and messages"
+msgstr ""
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Connections"
+msgstr ""
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Your lists"
+msgstr ""
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "People you may have met"
+msgstr ""
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "On: people you volunteered beside who have it on too see your name and fruit level, whatever the parts above say."
+msgstr ""
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Off: nobody you volunteered beside sees you there."
+msgstr ""
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Messages"
+msgstr ""
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Only members who can open your profile can write to you, and you can block anyone from a message."
+msgstr ""
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Your profile never shows your email address, which nonprofits, dates or places. Our team does not see the parts you keep for yourself."
+msgstr ""
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "%(count)s connection"
+msgid_plural "%(count)s connections"
+msgstr[0] ""
+msgstr[1] ""
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "%(count)s request waits for your answer"
+msgid_plural "%(count)s requests wait for your answer"
+msgstr[0] ""
+msgstr[1] ""
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "%(count)s list. Only you see your lists."
+msgid_plural "%(count)s lists. Only you see your lists."
+msgstr[0] ""
+msgstr[1] ""
