@@ -52,6 +52,7 @@ Not built yet: it arrives with slice PV1 (the age band). No lines until then.
 2. Open the measures page. Expected: the section 13 measures per launch metro.
 3. Open the review queue for reports. Expected: a reported review (Maya's rude review of Riverside Garden Collective) and a reported message; hide the review. Expected: it leaves the public page.
 4. Open Registrations (claims review). Expected: no waiting registration (every made-up organisation is approved).
+5. Open `/en/admin/benefits/offer/` (benefit engine, G4a). Expected: three made-up offers: Sunrise Cafe's "Free coffee and a pastry" and קפה אביב's offer approved, and Sunrise Cafe's "20% off a catering order" waiting for staff. Tick the waiting one, choose "Approve the selected offers that wait for staff" and press Go. Expected: "Approved: 1"; the next Clock run also releases its first unit.
 
 ## Hebrew and right to left
 1. Sign in as anyone at `/sandbox/`, then open `/he/`.
@@ -61,3 +62,4 @@ Not built yet: it arrives with slice PV1 (the age band). No lines until then.
 1. Open Clock and run `remind_days`. Expected: "N days, N reminders" and "N days, N confirmations"; open the Outbox. Expected: reminder emails for tomorrow's days, if any.
 2. Run `notify_openings`. Expected: "N notices" and "N find digests".
 3. Ask for a sign-in code at Log in with `new.volunteer@example.com`. Expected: the code email is in the Outbox, and no email reaches any real address.
+4. Before approving the catering offer, run `allocate_benefits` (G5). Expected: "Expired 0, returned 0, released 4, held 2." and "Ledger replay matches every offer." Run it again. Expected: "released 0, held 0" (one release a day, one unit per member). As Sol, open `/en/admin/benefits/reservation/`. Expected: one unit held for Sam Seasoned and one for Maya Park at Sunrise Cafe, each expiring 72 hours after the run; the Israeli cafe holds none, because no Israeli test person is Active yet.

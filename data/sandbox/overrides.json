@@ -3,6 +3,7 @@
   "environment": {"INVITE_ONLY": false, "NONPROFIT_OPEN": true, "HOURS_REPORT_OPEN": true},
   "force_on": {
     "about": ["about.enabled", "contact.enabled"],
+    "benefits": ["enabled"],
     "enrichment": ["show", "fetch_on_open", "website_images", "index_unclaimed"],
     "external-links": ["enabled"],
     "external_feeds": ["enabled", "nps_enabled"],
