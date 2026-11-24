@@ -1,0 +1,85 @@
+"""Admin for the benefit engine: staff read offers, held units and the ledger, and approve or decline the offers waiting for them (G4a). Nothing else is edited here; the ledger is read-only."""
+
+from django.contrib import admin, messages
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.utils.translation import gettext_lazy as _
+
+from . import inventory
+from .models import LedgerEntry, Offer, Reservation
+
+
+class ReadOnly(admin.ModelAdmin):
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(Offer)
+class OfferAdmin(ReadOnly):
+    list_display = (
+        "title",
+        "business",
+        "kind",
+        "state",
+        "units",
+        "stock",
+        "pool",
+        "held",
+        "claimed",
+        "redeemed",
+        "returned",
+        "starts_at",
+        "ends_at",
+    )
+    list_filter = ("state", "kind")
+    search_fields = ("title", "business__name")
+    list_select_related = ("business",)
+    actions = ("approve_selected", "decline_selected")
+
+    def _decide(self, request, queryset, decide, done):
+        count = 0
+        for offer in queryset.filter(state="pending").select_related("business"):
+            try:
+                decide(request.user, offer)
+                count += 1
+            except (PermissionDenied, ValidationError) as error:
+                self.message_user(request, f"{offer}: {error}", messages.WARNING)
+        self.message_user(request, f"{done}: {count}")
+
+    @admin.action(description=_("Approve the selected offers that wait for staff"))
+    def approve_selected(self, request, queryset):
+        self._decide(request, queryset, inventory.approve, "Approved")
+
+    @admin.action(description=_("Decline the selected offers that wait for staff"))
+    def decline_selected(self, request, queryset):
+        def decline(staff, offer):
+            inventory.reject(staff, offer, "Declined by staff in the admin.")
+
+        self._decide(request, queryset, decline, "Declined")
+
+
+@admin.register(Reservation)
+class ReservationAdmin(ReadOnly):
+    list_display = (
+        "offer",
+        "member",
+        "state",
+        "held_at",
+        "expires_at",
+        "claimed_at",
+        "finished_at",
+    )
+    list_filter = ("state",)
+    list_select_related = ("offer", "member")
+
+
+@admin.register(LedgerEntry)
+class LedgerEntryAdmin(ReadOnly):
+    list_display = ("at", "offer", "kind", "source", "target", "units", "value", "currency", "day")
+    list_filter = ("kind",)
+    list_select_related = ("offer",)
