@@ -1,0 +1,28 @@
+{# One chip and its sheet (G4). Include with `card` (a wall.Card): the chip is a button that opens its sheet with the business, kind, value, terms, use-by day and Claim. A business with no logo shows the first letter of its name and its name (slice BZ1 adds logos); Donate waits for G6. #}
+{% load i18n %}
+{% with offer=card.offer business=card.offer.business %}
+<li class="wall-item" id="offer-{{ card.key }}">
+  <button class="logo-chip" type="button" popovertarget="sheet-{{ card.key }}">
+    <span class="logo">{% if card.logo %}<img src="{{ card.logo }}" alt="" width="44" height="44" loading="lazy">{% else %}<span aria-hidden="true">{{ card.initial }}</span>{% endif %}</span>
+    <strong>{{ business.name }}</strong>
+    <small>{{ offer.title }}</small>
+    {% if card.until %}<small class="chip-note">{% blocktranslate trimmed with time=card.until %}Held until {{ time }}{% endblocktranslate %}</small>{% elif card.value %}<small class="chip-note">{% blocktranslate trimmed with value=card.value %}Value <bdi>{{ value }}</bdi>{% endblocktranslate %}</small>{% endif %}
+  </button>
+  <div id="sheet-{{ card.key }}" class="sheet offer-sheet" popover aria-labelledby="sheet-{{ card.key }}-title">
+    <p class="sheet-issuer">{{ business.name }}</p>
+    <h2 id="sheet-{{ card.key }}-title">{{ offer.title }}</h2>
+    {% if card.until %}<p class="sheet-held" role="status">{% blocktranslate trimmed with time=card.until %}Held for you until {{ time }}{% endblocktranslate %}<br>{% translate "After that it goes back to the pool." %}</p>{% endif %}
+    <dl class="sheet-facts">
+      <div><dt>{% translate "Kind" %}</dt><dd>{{ offer.get_kind_display }}</dd></div>
+      {% if card.value %}<div><dt>{% translate "Value" %}</dt><dd><bdi>{{ card.value }}</bdi></dd></div>{% endif %}
+      <div><dt>{% translate "Use by" %}</dt><dd>{{ card.use_by }}</dd></div>
+    </dl>
+    <h3 class="sheet-terms-title">{% translate "Terms" %}</h3>
+    <p class="sheet-terms">{{ offer.terms|linebreaksbr }}</p>
+    <div class="sheet-actions">
+      <form method="post" action="{% url 'benefits:claim' pk=offer.pk %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% translate "Claim" %}</button></form>
+      <button class="btn btn-ghost" type="button" popovertarget="sheet-{{ card.key }}" popovertargetaction="hide">{% translate "Close" %}</button>
+    </div>
+  </div>
+</li>
+{% endwith %}

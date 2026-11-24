@@ -100,3 +100,371 @@ msgstr ""
 #: apps/benefits/models.py
 msgid "Released"
 msgstr ""
+
+#: apps/benefits/forms.py
+msgid "What kind of offer is it?"
+msgstr ""
+
+#: apps/benefits/forms.py
+msgid "Title"
+msgstr ""
+
+#: apps/benefits/forms.py
+msgid "What a member reads first, for example: Free coffee and a pastry."
+msgstr ""
+
+#: apps/benefits/forms.py
+msgid "How many units do you give?"
+msgstr ""
+
+#: apps/benefits/forms.py
+msgid "One unit goes to one member. Units are released a little each day, so they last the whole time."
+msgstr ""
+
+#: apps/benefits/forms.py
+msgid "Value of one unit"
+msgstr ""
+
+#: apps/benefits/forms.py
+msgid "What one unit is worth to a member, in your currency."
+msgstr ""
+
+#: apps/benefits/forms.py
+msgid "Where is it for?"
+msgstr ""
+
+#: apps/benefits/forms.py
+msgid "Who may claim it?"
+msgstr ""
+
+#: apps/benefits/forms.py
+msgid "What do you sell?"
+msgstr ""
+
+#: apps/benefits/forms.py
+msgid "Members who claimed offers like this one see it earlier."
+msgstr ""
+
+#: apps/benefits/forms.py
+msgid "First day"
+msgstr ""
+
+#: apps/benefits/forms.py
+msgid "Last day"
+msgstr ""
+
+#: apps/benefits/forms.py
+msgid "The offer ends at the end of this day."
+msgstr ""
+
+#: apps/benefits/forms.py
+msgid "Use by"
+msgstr ""
+
+#: apps/benefits/forms.py
+msgid "The last day a member can use a unit they claimed. Leave it empty to use the last day of the offer."
+msgstr ""
+
+#: apps/benefits/forms.py
+msgid "Most units for one member"
+msgstr ""
+
+#: apps/benefits/forms.py
+msgid "Terms"
+msgstr ""
+
+#: apps/benefits/forms.py
+msgid "Shown with every unit: what is included, what is not, and how to use it. Members see this exactly as you write it."
+msgstr ""
+
+#: apps/benefits/forms.py
+msgid "Anywhere in the country"
+msgstr ""
+
+#: apps/benefits/forms.py
+msgid "Every Active member"
+msgstr ""
+
+#: apps/benefits/forms.py
+msgid "Level %(number)s (%(fruit)s) and up"
+msgstr ""
+
+#: apps/benefits/team.py
+msgid "Owners and admins of an approved business list offers. Ask one of them, or wait until your business is approved."
+msgstr ""
+
+#: apps/benefits/team.py
+msgid "Sent to staff: %(title)s. It shows to members once staff approve it."
+msgstr ""
+
+#: apps/benefits/team.py
+msgid "Owners and admins take an offer back."
+msgstr ""
+
+#: apps/benefits/team.py
+msgid "Withdrawn: %(title)s. Nothing more is released; units already held or claimed stay valid."
+msgstr ""
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "After that it goes back to the pool."
+msgstr ""
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Kind"
+msgstr ""
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Value"
+msgstr ""
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Claim"
+msgstr ""
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Close"
+msgstr ""
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Held until %(time)s"
+msgstr ""
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Value <bdi>%(value)s</bdi>"
+msgstr ""
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Held for you until %(time)s"
+msgstr ""
+
+#: apps/benefits/templates/benefits/_for_you.html
+msgid "For you"
+msgstr ""
+
+#: apps/benefits/templates/benefits/_for_you.html
+msgid "Ready to use"
+msgstr ""
+
+#: apps/benefits/templates/benefits/_for_you.html
+msgid "See the offers"
+msgstr ""
+
+#: apps/benefits/templates/benefits/_for_you.html
+msgid "You are all caught up. New offers appear here as businesses add them."
+msgstr ""
+
+#: apps/benefits/templates/benefits/_for_you.html
+msgid "Show this at the counter by %(day)s."
+msgstr ""
+
+#: apps/benefits/templates/benefits/_for_you.html
+msgid "%(counter)s offer is open to you"
+msgid_plural "%(counter)s offers are open to you"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "Your offers"
+msgstr ""
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "Offers you give to Active members. Staff approve each one before any unit is released."
+msgstr ""
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "Withdraw"
+msgstr ""
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "You have not listed an offer yet."
+msgstr ""
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "List an offer"
+msgstr ""
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "You can list offers once we approve your business."
+msgstr ""
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "Owners and admins list offers. Ask one of them if you would like your business to give one."
+msgstr ""
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "%(counter)s unit"
+msgid_plural "%(counter)s units"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "Staff did not approve this offer: %(note)s"
+msgstr ""
+
+#: apps/benefits/templates/benefits/new.html
+msgid "Give Active members something that thanks them for volunteering. Staff look at every offer before a single unit is released, and members see the terms exactly as you write them."
+msgstr ""
+
+#: apps/benefits/templates/benefits/new.html
+msgid "The offer"
+msgstr ""
+
+#: apps/benefits/templates/benefits/new.html
+msgid "Send to staff"
+msgstr ""
+
+#: apps/benefits/templates/benefits/new.html
+msgid "Cancel"
+msgstr ""
+
+#: apps/benefits/templates/benefits/new.html
+msgid "Back to your offers"
+msgstr ""
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Offers for you"
+msgstr ""
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Offers from businesses that thank Active members. Open one to see the terms, then claim it."
+msgstr ""
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Rewards"
+msgstr ""
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Businesses give these to Active members. Open one to see the terms, then claim it."
+msgstr ""
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "These are kept for you. Claim one before the time shown, or it goes to someone else."
+msgstr ""
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "More offers for you"
+msgstr ""
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Open to you"
+msgstr ""
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Offers open when you are Active"
+msgstr ""
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Find a volunteer day"
+msgstr ""
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Your hours are being checked"
+msgstr ""
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Some of your hours are being checked. Offers wait until a person has looked at them."
+msgstr ""
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "You have used this month's claims"
+msgstr ""
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "You have claimed as many offers as your level allows this month. They start again on the 1st."
+msgstr ""
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Higher levels can claim more each month."
+msgstr ""
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "No offer fits you right now"
+msgstr ""
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Businesses add offers all the time. New ones appear here, so look again soon."
+msgstr ""
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Back to Rewards"
+msgstr ""
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Showing the %(counter)s offers that suit you best."
+msgstr ""
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Offers are for Active members: %(hours)s verified volunteer hours in the last %(days)s days. Every verified hour counts."
+msgstr ""
+
+#: apps/benefits/wall.py
+msgid "This offer has ended, or has not started yet."
+msgstr ""
+
+#: apps/benefits/wall.py
+msgid "Offers are for Active members: %(hours)s verified volunteer hours in the last %(days)s days."
+msgstr ""
+
+#: apps/benefits/wall.py
+msgid "This offer opens at level %(level)s."
+msgstr ""
+
+#: apps/benefits/wall.py
+msgid "This offer is for members in another area."
+msgstr ""
+
+#: apps/benefits/wall.py
+msgid "You work for this business, so its offers are not for you."
+msgstr ""
+
+#: apps/benefits/wall.py
+msgid "Benefits-safe mode is on, so gift cards are not offered to you."
+msgstr ""
+
+#: apps/benefits/wall.py
+msgid "This offer opens for your level a little later. Higher levels see new offers first."
+msgstr ""
+
+#: apps/benefits/wall.py
+msgid "You have already claimed as many of this offer as it allows."
+msgstr ""
+
+#: apps/benefits/wall.py
+msgid "You have reached this year's limit for gift cards."
+msgstr ""
+
+#: apps/benefits/wall.py
+msgid "Every unit of this offer has been claimed."
+msgstr ""
+
+#: apps/benefits/wall.py
+msgid "The time to claim the unit held for you has passed."
+msgstr ""
+
+#: apps/benefits/wall.py
+msgid "That unit is not held for you."
+msgstr ""
+
+#: apps/benefits/wall.py
+msgid "Something stopped this claim. Nothing was claimed."
+msgstr ""
+
+#: apps/benefits/wall.py
+msgid "We could not claim %(offer)s at %(business)s. %(why)s"
+msgstr ""
+
+#: apps/benefits/wall.py
+msgid "Claimed: %(offer)s at %(business)s. Show it at the counter by %(day)s."
+msgstr ""
+
+#: apps/benefits/wall.py
+msgid "Offers are closed at the moment."
+msgstr ""

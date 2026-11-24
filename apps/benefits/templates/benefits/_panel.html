@@ -1,0 +1,17 @@
+{# Your offers on the business's Offers page (G4), drawn by {% offers_panel org %}: each offer with its state, its days and its units, List an offer and Withdraw for owners and admins. No claim numbers: they wait for the business report (G9), which hides any cell under 10 members. #}
+{% load i18n %}
+{% if show %}<section class="panel" id="your-offers" aria-labelledby="offers-title">
+  <h2 id="offers-title">{% translate "Your offers" %}</h2>
+  <p>{% translate "Offers you give to Active members. Staff approve each one before any unit is released." %}</p>
+  {% if rows %}<ul class="list-rows">
+    {% for row in rows %}<li class="list-row">
+      <span><strong>{{ row.offer.title }}</strong> <span class="chip">{{ row.offer.get_state_display }}</span></span>
+      <small>{{ row.offer.get_kind_display }} · {% blocktranslate trimmed count counter=row.offer.units %}{{ counter }} unit{% plural %}{{ counter }} units{% endblocktranslate %} · {{ row.first|date:"DATE_FORMAT" }} – {{ row.last|date:"DATE_FORMAT" }}</small>
+      {% if row.offer.state == "rejected" and row.offer.state_note %}<small>{% blocktranslate trimmed with note=row.offer.state_note %}Staff did not approve this offer: {{ note }}{% endblocktranslate %}</small>{% endif %}
+      {% if can_list and row.offer.state != "withdrawn" %}<form method="post" action="{% url 'benefits:withdraw' org=org.slug pk=row.offer.pk %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Withdraw" %}</button></form>{% endif %}
+    </li>{% endfor %}
+  </ul>{% else %}<p class="help">{% translate "You have not listed an offer yet." %}</p>{% endif %}
+  {% if can_list %}<div class="actions"><a class="btn btn-primary" href="{% url 'benefits:new' org=org.slug %}">{% translate "List an offer" %}</a></div>
+  {% elif not approved %}<p class="help">{% translate "You can list offers once we approve your business." %}</p>
+  {% else %}<p class="help">{% translate "Owners and admins list offers. Ask one of them if you would like your business to give one." %}</p>{% endif %}
+</section>{% endif %}

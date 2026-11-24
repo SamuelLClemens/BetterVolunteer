@@ -1,0 +1,55 @@
+/* The benefit engine's cards on other pages (slice G4): For you on the Rewards page, Your offers on the business's Offers page, and the link back from the wall and the offer form. Colours and sizes from tokens; logical properties only. */
+.wall-back {
+  max-inline-size: 46rem;
+  margin-block: var(--s-5) var(--s-7);
+  margin-inline: auto;
+  padding-inline: var(--s-4);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.for-you > .for-you-card,
+.for-you > .caught-up,
+.for-you > .for-you-note,
+.for-you > .actions {
+  max-inline-size: 46rem;
+  margin-inline: auto;
+}
+
+.for-you-note {
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.for-you > .actions {
+  justify-content: center;
+}
+
+.for-you > h2 {
+  margin-block-end: var(--s-4);
+}
+
+.for-you-card {
+  margin-block-end: var(--s-4);
+}
+
+.for-you-card .eyebrow {
+  margin-block: 0 var(--s-1);
+}
+
+.for-you-card h3 {
+  margin-block: 0 var(--s-1);
+  overflow-wrap: anywhere;
+}
+
+.for-you-card p {
+  margin-block: var(--s-1);
+}
+
+.for-you-card form {
+  margin-block-start: var(--s-3);
+}
+
+.panel .list-row form {
+  margin-block-start: var(--s-2);
+}

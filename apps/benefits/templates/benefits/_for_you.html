@@ -1,0 +1,25 @@
+{# The For you section of the Rewards page (G4), drawn by {% for_you %}: the units held for the member with Claim, the units they claimed to show at the counter, and how many offers are open to them. Nothing is drawn while the engine is off and nothing is claimed. #}
+{% load i18n %}
+{% if show %}<section class="section for-you" id="for-you" aria-labelledby="for-you-title">
+  <h2 id="for-you-title">{% translate "For you" %}</h2>
+  {% for card in section.held %}<article class="card for-you-card">
+    <p class="eyebrow">{% translate "Held for you" %}</p>
+    <h3>{{ card.offer.title }}</h3>
+    <p>{{ card.offer.business.name }}{% if card.value %} · <bdi>{{ card.value }}</bdi>{% endif %}</p>
+    <p>{% blocktranslate trimmed with time=card.until %}Held for you until {{ time }}{% endblocktranslate %}</p>
+    <form method="post" action="{% url 'benefits:claim' pk=card.offer.pk %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% translate "Claim" %}</button></form>
+  </article>{% endfor %}
+  {% for card in section.vouchers %}<article class="card for-you-card voucher">
+    <p class="eyebrow">{% translate "Ready to use" %}</p>
+    <h3>{{ card.offer.title }}</h3>
+    <p>{{ card.offer.business.name }}{% if card.value %} · <bdi>{{ card.value }}</bdi>{% endif %}</p>
+    <p>{% blocktranslate trimmed with day=card.use_by %}Show this at the counter by {{ day }}.{% endblocktranslate %}</p>
+    <details class="disclosure"><summary>{% translate "Terms" %}</summary><p>{{ card.offer.terms|linebreaksbr }}</p></details>
+  </article>{% endfor %}
+  {% if section.open %}<div class="card for-you-card">
+    <h3>{% blocktranslate trimmed count counter=section.open %}{{ counter }} offer is open to you{% plural %}{{ counter }} offers are open to you{% endblocktranslate %}</h3>
+    <div class="actions"><a class="btn btn-primary" href="{% url 'benefits:wall' %}">{% translate "See the offers" %}</a></div>
+  </div>{% elif section.reason == "none" %}<p class="caught-up">{% include "core/_icon.html" with name="check" %}{% translate "You are all caught up. New offers appear here as businesses add them." %}</p>
+  {% elif section.reason %}<p class="for-you-note">{{ section.note }}</p>
+  {% if section.reason == "not_active" %}<div class="actions"><a class="btn btn-outline" href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a></div>{% endif %}{% endif %}
+</section>{% endif %}
