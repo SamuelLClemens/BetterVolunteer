@@ -1,0 +1,28 @@
+{# Your lists (PV1b): the member's named lists with how many people each holds, and the form that makes a new one. Only the owner ever sees a list, its name or who is on it. Signed in, noindex; plain forms. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Your lists" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'audience/audience.css' %}">{% endblock %}
+{% block main_class %}connections-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow"><a href="{% url 'audience:connections' %}">{% translate "Connections" %}</a></p>
+  <h1 id="page-title">{% translate "Your lists" %}</h1>
+  <p class="lead">{% translate "Only you see your lists, their names and who is on them. Share a part of your profile with a list as Chosen connections." %}</p>
+</section>
+<section class="section" aria-labelledby="have-title">
+  <h2 id="have-title" class="visually-hidden">{% translate "Your lists" %}</h2>
+  {% if lists %}<ul class="list-rows card conn-list">{% for named in lists %}<li class="list-row"><a href="{% url 'audience:list' named.pk %}">{{ named.name }}</a><small>{% blocktranslate trimmed count count=named.size %}{{ count }} person{% plural %}{{ count }} people{% endblocktranslate %}</small></li>{% endfor %}</ul>
+  {% else %}<div class="empty">{% include "core/_icon.html" with name="people" %}<h3>{% translate "No lists yet" %}</h3><p>{% translate "Make one below, then tick who is on it." %}</p></div>{% endif %}
+</section>
+<section class="section" aria-labelledby="new-title">
+  <h2 id="new-title">{% translate "Make a list" %}</h2>
+  <form class="card conn-form" method="post" action="{% url 'audience:list_create' %}">{% csrf_token %}
+    <label for="list-name">{% translate "Name of the list" %}</label>
+    <input id="list-name" name="name" type="text" maxlength="40" required autocomplete="off">
+    <p class="help">{% blocktranslate trimmed with lists=limits.max_lists people=limits.max_per_list %}Up to {{ lists }} lists of up to {{ people }} people each.{% endblocktranslate %}</p>
+    <button class="btn btn-primary" type="submit">{% translate "Make the list" %}</button>
+  </form>
+</section>
+{% endblock %}

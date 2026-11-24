@@ -13,12 +13,10 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.csp import csp_override
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
-from apps.audience import services as audience
-from apps.audience.models import AUDIENCES, ONLY_ME
+from apps.audience import connections
 from apps.media import encode
-from apps.quests import minors
 
-from . import pictures, sections, services, skilllist
+from . import editor, pictures, sections, services, skilllist
 from .models import PUBLIC
 
 
@@ -57,8 +55,8 @@ def _og(request, view, public):
     }
 
 
-def _render(request, profile, owner_view, found=None):
-    """The page for this viewer: only the sections they may see are built. On their own link the owner sees what a visitor sees when a visitor may open it, and everything otherwise."""
+def _render(request, profile, owner_view, found=None, extra=None):
+    """The page for this viewer: only the sections they may see are built. On their own link the owner sees what a visitor sees when a visitor may open it, and everything otherwise. `extra` (the editor's context, PV1b) turns on edit mode; the owner's plain page carries the same chips for its summary, and another member's carries how they stand to the owner (the Ask to connect button)."""
     viewer = request.user
     is_owner = viewer.is_authenticated and viewer.pk == profile.user_id
     found = sections.items(profile) if found is None else found
@@ -68,7 +66,6 @@ def _render(request, profile, owner_view, found=None):
     view = services.build(profile, shown)
     public_view = services.mask(view, public)
     title, description = _summary(view)
-    current = audience.audience_of(profile.audience, minors.is_minor(profile.user))
     context = {
         "view": view,
         "shown": shown,
@@ -77,12 +74,9 @@ def _render(request, profile, owner_view, found=None):
         "og": _og(request, public_view, public) if public else None,
         "public_view": public_view,  # the share card: what the link shows a visitor
         "visitors_see": bool(public),
-        "audience": current,  # the C10 choice as the rule reads it (a minor's Public is Connections)
         "reach": sections.reach(
             found
         ),  # the widest section: who besides the owner may open the page
-        "audience_now": "" if current in (ONLY_ME, PUBLIC) else dict(AUDIENCES)[current],
-        "may_be_public": PUBLIC in dict(audience.choices_for(profile.user)),
         "profile": profile,
         "standing": view.standing,
         "owner_view": owner_view,
@@ -93,6 +87,13 @@ def _render(request, profile, owner_view, found=None):
             reverse("profiles:detail", kwargs={"handle": profile.handle})
         ),
     }
+    if extra is not None:
+        context |= extra | {"editing": True}
+    elif owner_view:
+        context |= editor.context_for(viewer, profile)
+    elif viewer.is_authenticated and not is_owner:
+        context["connect_state"] = connections.standing(viewer, profile.user)
+        context["may_ask"] = True
     return render(request, "profiles/profile.html", context)
 
 
@@ -129,9 +130,11 @@ def skills(request):
 @require_POST
 @login_required
 def visibility(request):
-    """The owner chooses who sees the profile: only them, or anyone with the link (sections with an audience of their own, connections and lists come with the editor of slice PV1b)."""
+    """The owner chooses who sees the whole profile at once: only them, or anyone with the link (C10). Since PV1b this also gives every part that audience as its own, so a part set earlier follows the choice too; one part at a time is the editor (editviews)."""
     try:
-        profile = services.set_visibility(request.user, request.POST.get("visibility", ""))
+        chosen = request.POST.get("visibility", "")
+        profile = services.set_visibility(request.user, chosen)
+        editor.set_all(request.user, editor.PUBLIC if chosen == PUBLIC else editor.ONLY_ME)
     except ValueError:
         messages.error(request, _("Choose who can see your profile."))
         return redirect("profiles:me")

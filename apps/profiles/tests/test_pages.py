@@ -30,7 +30,8 @@ def test_a_new_member_sees_a_private_profile_that_names_the_next_step(client, vo
     html = client.get(ME).content.decode()
     assert "Your profile fills in as hours are verified" in html
     assert reverse("hours:new") in html and reverse("events:list") in html
-    assert re.search(r'value="private" checked', html) and 'value="public" checked' not in html
+    assert "Choose who sees your profile" in html and "Now: only you see your profile." in html
+    assert 'value="suggested"' in html and 'value="keep"' in html  # the first-run step (PV1b)
     assert "Your profile is private" in html and "share-card" not in html
     assert "noindex" in html and "og:title" not in html
     assert services.profile_for(volunteer).visibility == "private"
@@ -50,8 +51,11 @@ def test_the_header_shows_the_level_the_thermometer_and_the_tiles(client, climbe
 def test_leaving_out_what_is_not_built_yet(client, climber):
     client.force_login(climber)
     html = client.get(ME).content.decode()
-    for word in ("Reviews written", "Endorsements", "invited", "donated", "Estimated value"):
+    for word in ("Reviews written", "invited", "donated", "Estimated value"):
         assert word not in html
+    assert (
+        'aria-labelledby="endorse-title"' not in html
+    )  # the part is named in "Who can see each part" (PV1b), not drawn
 
 
 def test_no_inline_style_or_script_on_any_profile_page(client, climber, public_vera):
@@ -211,7 +215,7 @@ def test_the_owner_goes_public_and_gets_a_link_and_a_share_card(client, climber)
     handle = services.profile_for(climber).handle
     assert f'value="http://testserver/en/u/{handle}/"' in html and 'class="share-card' in html
     assert "Verified volunteer hours: 72" in html and "h to " in html
-    assert 'value="public" checked' in html
+    assert 'class="chip aud-public"' in html and 'class="chip aud-only_me"' not in html
 
 
 def test_the_owner_goes_back_to_private(client, volunteer, public_vera):

@@ -14,5 +14,5 @@
     <p><a href="{% url 'profiles:detail' handle=profile.handle %}">{% translate "Open the page as others see it" %}</a></p>
   </div>
   {% else %}<div class="empty">{% include "core/_icon.html" with name="user" %}<h3>{% translate "Your profile is private" %}</h3>
-    <p>{% translate "Choose Anyone with the link above and save, and your link and share card appear here." %}</p></div>{% endif %}
+    <p>{% translate "Make a part Public with the pencil or in Privacy settings, and your link and share card appear here." %}</p></div>{% endif %}
 </section>

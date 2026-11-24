@@ -76,8 +76,9 @@ def test_members_today_get_home_and_explore_and_an_account_menu(django_user_mode
         "Jobs",
         "Donate benefits",
         "People",
+        "Connections",
         "Settings",
-    ]  # E4, M2, C6, C8, C9, GM1, G3, J2, G6, C12
+    ]  # E4, M2, C6, C8, C9, GM1, G3, J2, G6, C12, PV1b
 
 
 @pytest.mark.urls(FUTURE)

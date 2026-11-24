@@ -8,5 +8,6 @@
 - Batch reads: `services.relations(viewer, owner_ids)` answers for many owners in three queries; pass a Relation to `can_see` to check many items without the database.
 - Shared items in later slices inherit `models.Shared` (an `audience` and `lists`) and build an `Item`. A profile's sections are `ProfileSection` rows (`apps/profiles`); a section without one follows C10's `Profile.visibility` (private is Only me, public is Public), so no stored row changed.
 - Export: "Download my data" gains `connections` (names, never an email). Deleting an account deletes its rows and lists.
-- Not built here: pages to ask, answer and manage lists, the audience chip and the edit pencil (PV1b after B7a), suggestions beyond people met (crews, SO1), the professional audiences Employers and Nonprofits (G11, TL1).
-- Tests: `tests/` (every audience for every viewer of section 19, connections, lists).
+- Pages (PV1b): `/connections/` (`views.py`: Ask, Accept, Decline, Withdraw, Remove on the member's own side of a row only) and `/connections/lists/` (`listviews.py`); who is named on them is `pages.py`. The editor of who sees each profile part is in `apps/profiles` (`editor.py`, `editviews.py`).
+- Not built here: customisation (PV1c), suggestions beyond people met (crews, SO1), the professional audiences Employers and Nonprofits (G11, TL1).
+- Tests: `tests/` (every audience for every viewer of section 19, connections, lists, their pages, and messaging by handle).

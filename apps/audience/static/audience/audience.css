@@ -1,0 +1,96 @@
+/* Connections and lists (PV1b): rows of people with round initials and their buttons, the boxes of a list and the second tap before Remove or Delete. Tokens and logical properties only; every target is at least 44px. */
+.list-rows.conn-list {
+  padding-block: 0;
+  padding-inline: var(--s-4);
+}
+
+.conn-list > .list-row:last-child {
+  border-block-end: 0;
+}
+
+.conn-row {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: var(--s-3);
+}
+
+.conn-row .conn-actions {
+  grid-column: 1 / -1;
+}
+
+.conn-avatar {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 50%;
+  font-weight: var(--fw-strong);
+}
+
+.conn-avatar .icon {
+  inline-size: 20px;
+  block-size: 20px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+}
+
+.conn-name {
+  margin: 0;
+  font-weight: var(--fw-strong);
+  overflow-wrap: anywhere;
+}
+
+.conn-actions,
+.conn-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  align-items: center;
+}
+
+.conn-actions form {
+  margin: 0;
+}
+
+.conn-remove > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.conn-remove > summary::-webkit-details-marker {
+  display: none;
+}
+
+.conn-remove form {
+  display: grid;
+  gap: var(--s-2);
+  margin-block-start: var(--s-2);
+}
+
+.conn-form {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.conn-boxes {
+  display: grid;
+  gap: var(--s-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.conn-box {
+  display: flex;
+  gap: var(--s-3);
+  align-items: center;
+  min-block-size: 44px;
+}
+
+.conn-box input {
+  inline-size: 24px;
+  block-size: 24px;
+}

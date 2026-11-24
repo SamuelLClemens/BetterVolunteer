@@ -99,8 +99,20 @@ def _ask(asker, other):
         raise RuleError(_("You reached today's limit of requests. Try again tomorrow."))
     state = DECLINED if silenced else ASKED
     if row is None:
-        return Connection.objects.create(asker=asker, asked=other, state=state)
-    return _set(row, state, asker=asker, asked=other)
+        row = Connection.objects.create(asker=asker, asked=other, state=state)
+    else:
+        row = _set(row, state, asker=asker, asked=other)
+    if state == ASKED:
+        _tell(other)
+    return row
+
+
+def _tell(other):
+    """A notice to the member asked, keyed by the UTC day: at most one a day, naming nobody. Never sent for a request kept as declined (a block), so the blocker never learns of it."""
+    from apps.notify import services as notify  # noqa: PLC0415  (notify reads nothing of this app)
+    from apps.notify.kinds import CONNECTION_ASKED  # noqa: PLC0415
+
+    notify.send(other.pk, CONNECTION_ASKED, key=timezone.now().date().isoformat())
 
 
 def _waiting(user, asker):
@@ -164,6 +176,18 @@ def end(a_id, b_id):
         state=ENDED, changed_at=timezone.now()
     )
     _off_lists(a_id, b_id)
+
+
+def standing(viewer, other):
+    """How `viewer` stands to `other`, for the button on a profile page: "connected"; "asked" when the viewer asked (a decline still reads so); "wants" when the other asked the viewer and waits; "" otherwise (nothing, ended, or a request the viewer declined)."""
+    row = between(viewer, other)
+    if row is None or row.state == ENDED:
+        return ""
+    if row.state == CONNECTED:
+        return "connected"
+    if row.asker_id == viewer.pk:
+        return "asked"
+    return "wants" if row.state == ASKED else ""
 
 
 def connections_of(user):

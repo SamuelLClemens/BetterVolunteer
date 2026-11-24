@@ -1,0 +1,146 @@
+/* The profile editor (PV1b): the edit pencil, audience chips that open their choice in place, the edit bar, the first-run card and the rows of Settings > Privacy. Tokens and logical properties only; every target is at least 44px. */
+.edit-pencil {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--s-3);
+  inset-inline-end: var(--s-3);
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 50%;
+  box-shadow: var(--shadow-card);
+}
+
+.edit-pencil .icon,
+.aud-pen .icon {
+  inline-size: 20px;
+  block-size: 20px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+}
+
+.aud-chip {
+  margin-block: var(--s-2) 0;
+}
+
+.aud-chip > summary {
+  min-block-size: 44px;
+  padding-inline: var(--s-3);
+  cursor: pointer;
+  list-style: none;
+}
+
+.aud-chip > summary::-webkit-details-marker {
+  display: none;
+}
+
+.aud-chip[open] > summary {
+  border-color: var(--text);
+}
+
+.aud-pen {
+  display: inline-grid;
+  margin-inline-start: var(--s-1);
+  color: var(--text-muted);
+}
+
+.aud-pen .icon {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.aud-part {
+  font-weight: 400;
+}
+
+.aud-form {
+  display: grid;
+  gap: var(--s-3);
+  margin-block-start: var(--s-2);
+}
+
+.aud-choices {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.aud-choices legend {
+  margin-block-end: var(--s-2);
+  font-weight: var(--fw-strong);
+}
+
+.aud-lists {
+  display: grid;
+  gap: var(--s-1);
+  margin: 0;
+  padding-inline-start: var(--s-6);
+}
+
+.aud-list {
+  display: flex;
+  gap: var(--s-2);
+  align-items: center;
+  min-block-size: 44px;
+}
+
+.aud-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.aud-head .aud-chip,
+.aud-alone .aud-chip {
+  flex: 1 1 100%;
+}
+
+.aud-summary .list-row {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.aud-actions,
+.setup-actions,
+.edit-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  align-items: center;
+}
+
+.edit-bar {
+  justify-content: space-between;
+  padding: var(--s-3) var(--s-4);
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+}
+
+.edit-bar p {
+  margin: 0;
+}
+
+.setup-card {
+  display: grid;
+  gap: var(--s-3);
+  margin-block-end: var(--s-5);
+}
+
+.list-rows.card {
+  padding-inline: var(--s-4);
+}
+
+.setup-card h2,
+.setup-card p {
+  margin: 0;
+}
+
+.aud-part-name {
+  font-weight: var(--fw-strong);
+}

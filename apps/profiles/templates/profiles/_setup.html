@@ -1,0 +1,11 @@
+{# The first-run step (PV1b): until the member gives any part an audience of their own, offer the suggested setup (name, photo and level for Connections, everything else Only me), keeping everything as it is, or choosing each part. A plain POST form. Include with `back` (me or privacy). #}
+{% load i18n %}<section class="section card setup-card" aria-labelledby="setup-title">
+  <h2 id="setup-title">{% translate "Choose who sees your profile" %}</h2>
+  <p>{% translate "Suggested: your name, photo and level for your connections, and everything else for you alone. You can change any part later with the pencil." %}</p>
+  <p class="profile-fineprint">{% if reach == "public" %}{% translate "Now: anyone with your link sees your profile." %}{% elif reach == "connections" %}{% translate "Now: you and your connections see your profile." %}{% elif reach == "chosen" %}{% translate "Now: you and the connections on your lists see your profile." %}{% else %}{% translate "Now: only you see your profile." %}{% endif %}</p>
+  <form class="setup-actions" method="post" action="{% url 'profiles:setup' %}">{% csrf_token %}<input type="hidden" name="back" value="{{ back }}">
+    <button class="btn btn-primary" type="submit" name="choice" value="suggested">{% translate "Use the suggested setup" %}</button>
+    <button class="btn btn-outline" type="submit" name="choice" value="keep">{% translate "Keep it as it is" %}</button>
+  </form>
+  {% if back != "privacy" %}<p><a href="{% url 'profiles:privacy' %}">{% translate "Choose each part yourself" %}</a></p>{% endif %}
+</section>

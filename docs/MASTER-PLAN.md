@@ -496,6 +496,9 @@ website (the go-live track's files: a workflow run by hand, a Cloud Run service 
 - Enforcement: one rule, `can_see(viewer, item)` in `services.py`, serves every page, list, search, email, sitemap and
   export, with a test for each audience and each viewer: visitor, member, connection, listed connection, employer,
   nonprofit, owner and staff.
+- Split (owner, 2026-11-24): PV1a built the rule, PV1b the pages (connections, lists, the pencil and chips, Settings,
+  Privacy, the first-run setup); customisation (accent colour, section order, show or hide, pinned highlight, mascot
+  avatar) is PV1c. Owner decisions of PV1b: `apps/audience/NOTES.md`.
 
 ## 20. Memories: the journal, photos and the calm list (JR1, SO2)
 - The journal: entries with text and photos, optionally tied to a verified day, a nonprofit or a crew; Only me by

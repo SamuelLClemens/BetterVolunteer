@@ -80,3 +80,235 @@ msgstr ""
 #: apps/audience/models.py
 msgid "Ended"
 msgstr ""
+
+#: apps/audience/listviews.py
+msgid "The list was made. Tick who is on it."
+msgstr ""
+
+#: apps/audience/listviews.py
+msgid "The list was saved."
+msgstr ""
+
+#: apps/audience/listviews.py
+msgid "The list was renamed."
+msgstr ""
+
+#: apps/audience/listviews.py
+msgid "The list was deleted. Anything you shared only with it is now seen by you alone."
+msgstr ""
+
+#: apps/audience/pages.py
+msgid "A Better Volunteer"
+msgstr ""
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Connect"
+msgstr ""
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Your connections"
+msgstr ""
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Asked to connect"
+msgstr ""
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Your requests"
+msgstr ""
+
+#: apps/audience/templates/audience/_ask.html
+msgid "This member asked to connect with you."
+msgstr ""
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Answer"
+msgstr ""
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Ask to connect"
+msgstr ""
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Asking shows your name to this member. They choose whether to accept."
+msgstr ""
+
+#: apps/audience/templates/audience/connections.html
+msgid "Community"
+msgstr ""
+
+#: apps/audience/templates/audience/connections.html
+msgid "People you know from volunteering. Connecting is mutual: one asks, the other accepts. You choose what your connections see."
+msgstr ""
+
+#: apps/audience/templates/audience/connections.html
+msgid "Waiting for your answer"
+msgstr ""
+
+#: apps/audience/templates/audience/connections.html
+msgid "Accept"
+msgstr ""
+
+#: apps/audience/templates/audience/connections.html
+msgid "Decline"
+msgstr ""
+
+#: apps/audience/templates/audience/connections.html
+msgid "A decline is never told: to them the request still reads as sent."
+msgstr ""
+
+#: apps/audience/templates/audience/connections.html
+msgid "View profile"
+msgstr ""
+
+#: apps/audience/templates/audience/connections.html
+msgid "Remove"
+msgstr ""
+
+#: apps/audience/templates/audience/connections.html
+msgid "Remove the connection"
+msgstr ""
+
+#: apps/audience/templates/audience/connections.html
+msgid "No connections yet"
+msgstr ""
+
+#: apps/audience/templates/audience/connections.html
+msgid "Ask people you volunteered beside, or open a member's profile and tap Ask to connect."
+msgstr ""
+
+#: apps/audience/templates/audience/connections.html
+msgid "People you may have met"
+msgstr ""
+
+#: apps/audience/templates/audience/connections.html
+msgid "Requests you sent"
+msgstr ""
+
+#: apps/audience/templates/audience/connections.html
+msgid "Withdraw"
+msgstr ""
+
+#: apps/audience/templates/audience/connections.html
+msgid "Your lists"
+msgstr ""
+
+#: apps/audience/templates/audience/connections.html
+msgid "A list such as Family or Food bank crew lets you share a part of your profile with some connections only. Only you see your lists."
+msgstr ""
+
+#: apps/audience/templates/audience/connections.html
+msgid "Manage your lists"
+msgstr ""
+
+#: apps/audience/templates/audience/connections.html
+msgid "Privacy settings"
+msgstr ""
+
+#: apps/audience/templates/audience/connections.html
+msgid "You leave each other's lists, and asking again waits %(days)s day."
+msgid_plural "You leave each other's lists, and asking again waits %(days)s days."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#: apps/audience/templates/audience/connections.html
+msgid "%(count)s person"
+msgid_plural "%(count)s people"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#: apps/audience/templates/audience/list.html
+msgid "Only you see this list. A part of your profile shared with it reaches the connections on it."
+msgstr ""
+
+#: apps/audience/templates/audience/list.html
+msgid "Who is on it"
+msgstr ""
+
+#: apps/audience/templates/audience/list.html
+msgid "Save the list"
+msgstr ""
+
+#: apps/audience/templates/audience/list.html
+msgid "Only connections can be on a list"
+msgstr ""
+
+#: apps/audience/templates/audience/list.html
+msgid "Rename or delete"
+msgstr ""
+
+#: apps/audience/templates/audience/list.html
+msgid "Name of the list"
+msgstr ""
+
+#: apps/audience/templates/audience/list.html
+msgid "Rename"
+msgstr ""
+
+#: apps/audience/templates/audience/list.html
+msgid "Delete this list"
+msgstr ""
+
+#: apps/audience/templates/audience/list.html
+msgid "Anything you shared only with this list is then seen by you alone. Nobody is told."
+msgstr ""
+
+#: apps/audience/templates/audience/list.html
+msgid "Delete the list"
+msgstr ""
+
+#: apps/audience/templates/audience/list.html
+msgid "Who is on %(name)s"
+msgstr ""
+
+#: apps/audience/templates/audience/lists.html
+msgid "Only you see your lists, their names and who is on them. Share a part of your profile with a list as Chosen connections."
+msgstr ""
+
+#: apps/audience/templates/audience/lists.html
+msgid "No lists yet"
+msgstr ""
+
+#: apps/audience/templates/audience/lists.html
+msgid "Make one below, then tick who is on it."
+msgstr ""
+
+#: apps/audience/templates/audience/lists.html
+msgid "Make a list"
+msgstr ""
+
+#: apps/audience/templates/audience/lists.html
+msgid "Make the list"
+msgstr ""
+
+#: apps/audience/templates/audience/lists.html
+msgid "Up to %(lists)s lists of up to %(people)s people each."
+msgstr ""
+
+#: apps/audience/views.py
+msgid "You are now connected."
+msgstr ""
+
+#: apps/audience/views.py
+msgid "Your request was sent."
+msgstr ""
+
+#: apps/audience/views.py
+msgid "Request declined. They are not told."
+msgstr ""
+
+#: apps/audience/views.py
+msgid "Your request was withdrawn."
+msgstr ""
+
+#: apps/audience/views.py
+msgid "The connection was removed."
+msgstr ""

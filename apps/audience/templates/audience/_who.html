@@ -1,0 +1,2 @@
+{# One person on the member's own connection pages (PV1b): round initials, or the person icon where the name is not shown, and the name the one rule allows. Never an email. #}
+<span class="conn-avatar" aria-hidden="true">{% if person.initials %}{{ person.initials }}{% else %}{% include "core/_icon.html" with name="user" %}{% endif %}</span><p class="conn-name">{{ person.name }}</p>

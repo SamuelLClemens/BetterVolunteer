@@ -1,6 +1,7 @@
 {# Badges earned, each at its highest tier. Owners with none see the nearest goal; others see nothing until a badge is earned. The goal sentence is written for the measure that exists today (weeks in a row); add one per measure as others are built. #}
 {% load i18n %}{% if view.earned or owner_view %}<section class="section profile-section" aria-labelledby="badges-title">
   <h2 id="badges-title">{% translate "Badges" %}</h2>
+  {% if editing %}{% include "profiles/_chip.html" with chip=chips.badges back="edit" %}{% endif %}
   {% if view.earned %}<ul class="profile-badges">
     {% for item in view.earned %}<li class="profile-badge"><strong>{{ item.badge.label }}</strong><span class="chip">{{ item.tier.label }}</span>
       {% if item.badge.measure == "weeks_in_a_row" %}<span class="profile-badge-note">{% blocktranslate trimmed with weeks=item.value %}Longest run: {{ weeks }} weeks in a row{% endblocktranslate %}</span>{% endif %}</li>{% endfor %}

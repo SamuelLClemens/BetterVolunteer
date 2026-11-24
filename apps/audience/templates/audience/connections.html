@@ -1,0 +1,45 @@
+{# Connections (PV1b): requests waiting for the member's answer (the asker named, Accept or Decline; a decline is never told), the member's connections (each named by the one rule, View profile where allowed, Remove behind a second tap), the requests they sent (Withdraw) and their lists. Signed in, the member's own, noindex; plain forms, no JavaScript. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Connections" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'audience/audience.css' %}">{% endblock %}
+{% block main_class %}connections-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Community" %}</p>
+  <h1 id="page-title">{% translate "Connections" %}</h1>
+  <p class="lead">{% translate "People you know from volunteering. Connecting is mutual: one asks, the other accepts. You choose what your connections see." %}</p>
+</section>
+{% if page.waiting %}<section class="section" aria-labelledby="waiting-title">
+  <h2 id="waiting-title">{% translate "Waiting for your answer" %}</h2>
+  <ul class="list-rows card conn-list">{% for person in page.waiting %}<li class="list-row conn-row">{% include "audience/_who.html" %}
+    <div class="conn-actions">
+      <form method="post" action="{% url 'audience:accept' person.row %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% translate "Accept" %}<span class="visually-hidden"> {{ person.name }}</span></button></form>
+      <form method="post" action="{% url 'audience:decline' person.row %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Decline" %}<span class="visually-hidden"> {{ person.name }}</span></button></form>
+    </div></li>{% endfor %}</ul>
+  <p class="help">{% translate "A decline is never told: to them the request still reads as sent." %}</p>
+</section>{% endif %}
+<section class="section" aria-labelledby="mine-title">
+  <h2 id="mine-title">{% translate "Your connections" %}</h2>
+  {% if page.connected %}<ul class="list-rows card conn-list">{% for person in page.connected %}<li class="list-row conn-row">{% include "audience/_who.html" %}
+    <div class="conn-actions">{% if person.handle %}<a class="btn btn-outline" href="{% url 'profiles:detail' handle=person.handle %}">{% translate "View profile" %}<span class="visually-hidden"> {{ person.name }}</span></a>{% endif %}
+      <details class="conn-remove"><summary class="btn btn-outline">{% translate "Remove" %}<span class="visually-hidden"> {{ person.name }}</span></summary>
+        <form method="post" action="{% url 'audience:remove' person.row %}">{% csrf_token %}<p class="help">{% blocktranslate trimmed count days=wait %}You leave each other's lists, and asking again waits {{ days }} day.{% plural %}You leave each other's lists, and asking again waits {{ days }} days.{% endblocktranslate %}</p><button class="btn btn-danger" type="submit">{% translate "Remove the connection" %}</button></form>
+      </details>
+    </div></li>{% endfor %}</ul>
+  {% else %}<div class="empty">{% include "core/_icon.html" with name="handshake" %}<h3>{% translate "No connections yet" %}</h3>
+    <p>{% translate "Ask people you volunteered beside, or open a member's profile and tap Ask to connect." %} <a href="{% url 'social:people' %}">{% translate "People you may have met" %}</a></p></div>{% endif %}
+</section>
+{% if page.sent %}<section class="section" aria-labelledby="sent-title">
+  <h2 id="sent-title">{% translate "Requests you sent" %}</h2>
+  <ul class="list-rows card conn-list">{% for person in page.sent %}<li class="list-row conn-row">{% include "audience/_who.html" %}
+    <div class="conn-actions"><form method="post" action="{% url 'audience:withdraw' person.row %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Withdraw" %}<span class="visually-hidden"> {{ person.name }}</span></button></form></div></li>{% endfor %}</ul>
+</section>{% endif %}
+<section class="section" aria-labelledby="lists-title">
+  <h2 id="lists-title">{% translate "Your lists" %}</h2>
+  <p>{% translate "A list such as Family or Food bank crew lets you share a part of your profile with some connections only. Only you see your lists." %}</p>
+  {% if page.lists %}<ul class="list-rows card conn-list">{% for named in page.lists %}<li class="list-row"><a href="{% url 'audience:list' named.pk %}">{{ named.name }}</a><small>{% blocktranslate trimmed count count=named.size %}{{ count }} person{% plural %}{{ count }} people{% endblocktranslate %}</small></li>{% endfor %}</ul>{% endif %}
+  <p class="conn-more"><a class="btn btn-outline" href="{% url 'audience:lists' %}">{% translate "Manage your lists" %}</a> <a href="{% url 'profiles:privacy' %}">{% translate "Privacy settings" %}</a></p>
+</section>
+{% endblock %}

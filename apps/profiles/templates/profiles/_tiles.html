@@ -1,6 +1,7 @@
 {# Stat tiles built only from records that exist today: verified hours, days volunteered, nonprofits and causes; drawn only when the viewer may see the Contributions section. Reviews, endorsements, people invited and benefits donated get tiles when their slices exist. #}
 {% load i18n %}{% if view.stats %}<section class="section profile-section" aria-labelledby="tiles-title">
   <h2 id="tiles-title">{% translate "Contributions" %}</h2>
+  {% if editing %}{% include "profiles/_chip.html" with chip=chips.stats back="edit" %}{% endif %}
   <ul class="profile-tiles">
     <li class="tile"><div class="stat"><span class="stat-figure">{{ view.stats.hours }}</span><span class="stat-label">{% translate "Verified hours" %}</span></div></li>
     <li class="tile"><div class="stat"><span class="stat-figure">{{ view.stats.days }}</span><span class="stat-label">{% translate "Days volunteered" %}</span></div></li>

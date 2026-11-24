@@ -1,0 +1,34 @@
+{# One of the member's lists (PV1b): a box for each connection, ticked when on the list (Save keeps exactly the ticked ones), rename, and delete behind a second tap. Only the owner reaches it; signed in, noindex; plain forms. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{{ named.name }} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'audience/audience.css' %}">{% endblock %}
+{% block main_class %}connections-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow"><a href="{% url 'audience:lists' %}">{% translate "Your lists" %}</a></p>
+  <h1 id="page-title">{{ named.name }}</h1>
+  <p class="lead">{% translate "Only you see this list. A part of your profile shared with it reaches the connections on it." %}</p>
+</section>
+<section class="section" aria-labelledby="who-title">
+  <h2 id="who-title">{% translate "Who is on it" %}</h2>
+  {% if people %}<form class="card conn-form" method="post" action="{% url 'audience:list_people' named.pk %}">{% csrf_token %}
+    <fieldset class="conn-boxes"><legend class="visually-hidden">{% blocktranslate trimmed with name=named.name %}Who is on {{ name }}{% endblocktranslate %}</legend>
+    {% for person, on in people %}<label class="conn-box"><input type="checkbox" name="people" value="{{ person.row }}"{% if on %} checked{% endif %}> {% include "audience/_who.html" %}</label>{% endfor %}</fieldset>
+    <button class="btn btn-primary" type="submit">{% translate "Save the list" %}</button>
+  </form>
+  {% else %}<div class="empty">{% include "core/_icon.html" with name="handshake" %}<h3>{% translate "Only connections can be on a list" %}</h3><p><a href="{% url 'audience:connections' %}">{% translate "Your connections" %}</a></p></div>{% endif %}
+</section>
+<section class="section" aria-labelledby="name-title">
+  <h2 id="name-title">{% translate "Rename or delete" %}</h2>
+  <form class="card conn-form" method="post" action="{% url 'audience:list_rename' named.pk %}">{% csrf_token %}
+    <label for="list-name">{% translate "Name of the list" %}</label>
+    <input id="list-name" name="name" type="text" maxlength="40" required value="{{ named.name }}" autocomplete="off">
+    <button class="btn btn-outline" type="submit">{% translate "Rename" %}</button>
+  </form>
+  <details class="conn-remove card"><summary class="btn btn-outline">{% translate "Delete this list" %}</summary>
+    <form method="post" action="{% url 'audience:list_delete' named.pk %}">{% csrf_token %}<p class="help">{% translate "Anything you shared only with this list is then seen by you alone. Nobody is told." %}</p><button class="btn btn-danger" type="submit">{% translate "Delete the list" %}</button></form>
+  </details>
+</section>
+{% endblock %}

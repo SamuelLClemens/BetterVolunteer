@@ -1,0 +1,37 @@
+{# Settings > Privacy (PV1b): every part of the profile with its audience in one place (each chip opens its choice in place), every part at once, the first-run step until the member has chosen, and where connections, lists, People you may have met and messages stand. Plain forms, no JavaScript; signed in, the member's own, noindex. Later item types (the journal, JR1) add their rows here. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Privacy" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'profiles/profile.css' %}"><link rel="stylesheet" href="{% static 'profiles/editor.css' %}">{% endblock %}
+{% block main_class %}privacy-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow"><a href="{% url 'accounts:settings' %}">{% translate "Settings" %}</a></p>
+  <h1 id="page-title">{% translate "Privacy" %}</h1>
+  <p class="lead">{% translate "Choose who sees each part of your profile. Nothing is public unless you choose it." %}</p>
+</section>
+{% if needs_setup %}{% include "profiles/_setup.html" with back="privacy" %}{% endif %}
+<section class="section profile-section" aria-labelledby="parts-title">
+  <h2 id="parts-title">{% translate "Your profile" %}</h2>
+  <ul class="list-rows aud-parts">{% for chip in chip_list %}<li class="list-row"><span class="aud-part-name">{{ chip.label }}</span>{% include "profiles/_chip.html" with chip=chip back="privacy" %}</li>{% endfor %}</ul>
+  <p><a href="{% url 'profiles:me' %}">{% translate "Open my profile" %}</a></p>
+</section>
+<section class="section profile-section" id="all" aria-labelledby="all-title">
+  <h2 id="all-title">{% translate "Every part at once" %}</h2>
+  <form class="card aud-form" method="post" action="{% url 'profiles:every_part' %}">{% csrf_token %}<input type="hidden" name="back" value="privacy">
+    {% translate "Who sees every part" as legend %}{% include "profiles/_audience_form.html" with chip=None legend=legend %}
+    <button class="btn btn-outline" type="submit">{% translate "Give every part this audience" %}</button>
+  </form>
+</section>
+<section class="section profile-section" aria-labelledby="people-title">
+  <h2 id="people-title">{% translate "Connections, lists and messages" %}</h2>
+  <ul class="list-rows card">
+    <li class="list-row"><a href="{% url 'audience:connections' %}">{% translate "Connections" %}</a><small>{% blocktranslate trimmed count count=connected %}{{ count }} connection{% plural %}{{ count }} connections{% endblocktranslate %}{% if waiting %} · {% blocktranslate trimmed count count=waiting %}{{ count }} request waits for your answer{% plural %}{{ count }} requests wait for your answer{% endblocktranslate %}{% endif %}</small></li>
+    <li class="list-row"><a href="{% url 'audience:lists' %}">{% translate "Your lists" %}</a><small>{% blocktranslate trimmed count count=my_lists|length %}{{ count }} list. Only you see your lists.{% plural %}{{ count }} lists. Only you see your lists.{% endblocktranslate %}</small></li>
+    <li class="list-row"><a href="{% url 'social:people' %}#optin">{% translate "People you may have met" %}</a><small>{% if findable %}{% translate "On: people you volunteered beside who have it on too see your name and fruit level, whatever the parts above say." %}{% else %}{% translate "Off: nobody you volunteered beside sees you there." %}{% endif %}</small></li>
+    <li class="list-row"><span>{% translate "Messages" %}</span><small>{% translate "Only members who can open your profile can write to you, and you can block anyone from a message." %}</small></li>
+  </ul>
+  <p class="profile-fineprint">{% translate "Your profile never shows your email address, which nonprofits, dates or places. Our team does not see the parts you keep for yourself." %}</p>
+</section>
+{% endblock %}

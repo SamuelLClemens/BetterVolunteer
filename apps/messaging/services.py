@@ -91,12 +91,14 @@ def _count(user):
 
 
 def recipient_for(sender, handle, market):
-    """The member with this profile handle, if `sender` may write to them in `market`; else NotFound. A member whose country is known and is not the market is never found."""
+    """The member with this profile handle, if `sender` may write to them in `market`; else NotFound. A member whose country is known and is not the market is never found, and nor is one whose profile the sender may not open (the one rule of PV1; the owner's decision of 2026-11-24), so a handle kept from a time the profile was public opens nothing."""
     profile = profiles.find(handle) if isinstance(handle, str) else None
     if profile is None or hide.is_hidden(profile):
         raise NotFound
     user = profile.user
     if not user.is_active or user.pk == sender.pk or (user.country and user.country != market):
+        raise NotFound
+    if not profiles.can_view(sender, profile):
         raise NotFound
     return user
 

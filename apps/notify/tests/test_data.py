@@ -19,6 +19,7 @@ def test_the_export_holds_every_notice_and_the_choices(volunteer):
     part = accounts.export_data(volunteer)["notices"]
     assert part["email_language"] == "he"
     assert part["email_off_for"] == [
+        "connection_asked",
         "correction_decided",
         "day_confirm",
         "day_message",
