@@ -1,4 +1,4 @@
-# Better Volunteer — master plan (owner's request of 2026-11-13)
+# Better Volunteer — master plan (owner's requests of 2026-11-13 and 2026-11-24)
 
 Status: plan, not built. A build session reads section 14 (slice rows) and the one section its slice names, never this
 whole file. Section 2 holds the owner's decisions; every number marked DRAFT is a starting value the owner confirms.
@@ -283,12 +283,19 @@ LinkedIn and school portfolios; a credential from one country unlocks a visiting
 - The pilot measures of `docs/VISION.md` section 14 stay.
 
 ## 14. Slice rows
-Two lanes run at once and never touch the same files; when two slices must, they are stacked. Lane 1 (countries): X1,
-CS1, CS2, CS3, CS4. Lane 2 (product): OP1, FD1, SU1, TR1, NP2, MS1, ME1, GM1, SO1, SO2, BZ1, SO3, BZ2, BZ3, GM2, NP3, then TR2
-and TR3 (after item 20), then PS1. The older queue in `docs/SPRINT.md` continues afterwards, minus what these absorb.
-The go-live track (its own session; it owns the workflows, `docs/OPS.md` and production settings) takes SR1 to SR3
-after GO-LIVE phase 8; SR3 and any lane 1 slice that edits `.github/workflows/deploy.yml` or `apps/core/` are stacked. MS1
-merges before `BV_INVITE_ONLY=0`.
+Order from 2026-11-24 (section 17): nothing opens to the public until everything is built, so the order follows
+dependencies, one session at a time. Model: Sonnet builds every row unless the row starts with "Opus"; Haiku runs
+translation sweeps; each session names its model first and waits for the owner's choice.
+- Stage 0, tools that make every later slice cheaper and testable: CI1, SB1, B6 (stop: the owner picks a look), B7a, TR2.
+- Stage 1, the privacy foundation: PV1.
+- Stage 2, business tools: BZ1, G4, G5, G6, BZ3, BZ2.
+- Stage 3, nonprofit tools: NP3, RT1.
+- Stage 4, volunteer life: SO1, SO2, JR1, G11, TL1, IM1, GM2, SO3, PS1, TR3, F1, B7b, DN1, T1.
+- Stage 5, launch: SR1 to SR3 (go-live track, any time before), RH1 (the owner's full test round), then section 24.
+Merged before this order: OP1, FD1, SU1, TR1, NP2, MS1, ME1, GM1. The countries lane goes on apart (the Israeli data
+move, then CS3b). The go-live track owns the workflows, `docs/OPS.md` and production settings: CI1 and the test website
+of SB1 use its files, and any two slices that edit `.github/workflows/deploy.yml` or `apps/core/` are stacked. The older
+queue in `docs/SPRINT.md` continues after Stage 4 for any slice that no row here absorbs.
 
 | ID | Goal | Absorbs | Done when |
 |---|---|---|---|
@@ -309,16 +316,34 @@ merges before `BV_INVITE_ONLY=0`.
 | ME1 | Measures for staff: the north star and the measures of section 13 for each launch metro, computed from rows already stored (no new tracking), each beside its DRAFT target | — | a staff-only page (path added to `docs/SITEMAP.md` first) shows every measure for each launch metro; a measure without the data to compute it says "not measured", never an estimate; no number under 10 is shown (a test) |
 | GM1 | Quests, cause passport, monthly rhythm, level-up moment | — | tests prove unverified hours never advance a quest or a stamp; a new member sees step one done |
 | SO1 | Crews and bring a buddy | — | a crew of three signs up together with held spots; the hold lapses after 24 hours |
-| SO2 | Recaps, kudos, day chat, follows | E2 (part) | a recap appears within 2 hours of check-out; chat closes on time; a minor never sees an adult's message (a test) |
-| BZ1 | Businesses that give back: directory, badge tiers, window sticker | — | a pledged business appears in its metro with its tier |
+| SO2 | Recaps, kudos, day chat, follows and the calm list (section 20) | E2 (part) | a recap appears within 2 hours of check-out; chat closes on time; a minor never sees an adult's message (a test); the list ends with "You are caught up" |
+| BZ1 | Businesses that give back: the business page (its logo as the picture, an editable banner and its contact; owner, 2026-11-18), directory, badge tiers, window sticker | — | a pledged business appears in its metro with its tier and logo |
 | SO3 | After-good socials with partner businesses | — | a business hosts a social linked to a day and the recap invites the crew |
-| BZ2 | Company volunteering workspace | D5 | an employee joins by work domain, a nonprofit accepts a team day, the report hides cells under 10 |
+| BZ2 | Company volunteering workspace and volunteer grants (a company's pledge per verified employee hour, paid outside the site; item 152) | D5 | an employee joins by work domain, a nonprofit accepts a team day, the report hides cells under 10; a grant pledge shows its total on the nonprofit's report |
 | BZ3 | Business analytics and sponsorship | G8, G9 | new and returning redemptions show with cells under 10 hidden; every sponsored item is labelled |
 | GM2 | Community goals and seasons | — | a metro thermometer resets monthly and names its sponsor when sponsored |
 | NP3 | Get help: services on pages and a search by need | — | the search works signed out, records no analytics and shows the country's crisis lines |
-| TR2 | Character companion | B1 (part) | starts after item 20 or an original redraw; eight poses in use; mirrored right to left |
+| TR2 | The character as a replaceable kit (section 22); starts now on the owner's decision of 2026-11-24 (item 88) | B1 (part) | replacing the folder and the data file changes every page with no template edit (a test); every pose has alt text; poses mirror right to left and stay still under reduced motion |
 | TR3 | About explainer | — | plays in English and Hebrew, captions are translatable, reduced motion shows stills, `scripts/budget.py` passes |
-| PS1 | Credentials and the Passport | C11, G11 | an Open Badges 3.0 credential verifies; a credential from one country unlocks the visiting tier in the other (test instances) |
+| PS1 | Credentials and the Passport | C11 | an Open Badges 3.0 credential verifies; a credential from one country unlocks the visiting tier in the other (test instances) |
+| CI1 | Trim GitHub minutes (section 23): reopen the prepared `ci/cut-minutes` change rebased on `main`, then one deploy a day at a fixed hour when `main` changed, plus a manual run; merges stop deploying (the go-live track's files) | — | a docs-only pull request runs no test job; a merge to `main` starts no deploy; the daily run deploys only when `main` changed; billed minutes before and after are in `docs/OPS.md` |
+| SB1 | The sandbox (section 18): the seed and the seven test people, Sign in as, Outbox, Clock, Reset, every held switch ON; local first, then the private test website | — | each test person signs in with one tap and reaches their home, locally and on the test website; no email leaves the sandbox (a test); every sandbox tool answers 404 in production settings (a test and a live smoke check); the price is in `docs/OPS.md` before anything is created |
+| B6 | Three looks (`docs/VISION.md` section 9, A to C), one screen each: the seasoned test person's member home at 375 px in light, on staff-only pages, with screenshots for the owner | B6 of `docs/SPRINT.md` (trimmed) | the owner picks a look or a mix, recorded in section 17 |
+| B7a | Design system v3 in the chosen look: tokens, shared parts, the shell (header, a bottom bar of five, sheets) and the member home; every later slice builds its pages in v3 | B7 of `docs/SPRINT.md` (first half) | the style guide shows every part in v3 in light and dark, left to right and right to left, at 375 and 1280 px; contrast passes for all three tracks; `scripts/budget.py` passes |
+| PV1 | Opus. Audiences, connections and their lists, the edit pencil and customisation (section 19) | — | a test for each audience and viewer proves who sees each section and item; a minor's item is never Public (a test); the editor works without JavaScript at 375 px |
+| G4 | Offer inventory (`docs/VISION.md` sections 4 and 13) and the offers wall: logo chips in a grid, as card issuers show offers; a chip opens a sheet with the issuer, value, terms and expiry, Claim and Donate instead; staff approval before release | — | an offer of 10 units never releases an 11th; an offer outside its dates never shows; the wall shows each business's logo chip at 375 px |
+| G5 | Opus. Allocation engine, ledger and the "For you" surfaces (`docs/VISION.md` section 4) | — | as row G5 of `docs/VISION.md` section 13 |
+| G6 | Donate and the Community Pool (`docs/VISION.md` sections 4 and 8) | D4 | as row G6 of `docs/VISION.md` section 13 |
+| RT1 | Ratings of volunteers and red flags (section 21), switch `volunteer_ratings_enabled` OFF (items 6 and 16) | — | tests prove no employer, business, member or visitor ever sees a rating or a flag; the volunteer sees each one and can reply; an expired flag disappears |
+| JR1 | Memories: the journal and photos (section 20) | E2 (part) | a new entry is Only me (a test); sharing follows PV1; a shared photo carries no location data; a "No photos" day refuses photos tied to it |
+| G11 | The professional side of the profile and the record link (section 21; `docs/VISION.md` sections 8 and 13) | — | an expired link shows nothing; a hidden recommendation never appears; each part follows its audience (PV1) |
+| TL1 | Opus. Talent search for employers and nonprofits (section 21), switches OFF (items 147 and 148) | — | a member who has not opted in is never found (a test); no rating, flag or reliability number reaches an employer (a test); a minor is never found (a test) |
+| IM1 | The impact digest, the Impact panel and "Year in volunteering" (section 21) | E6 | at most one digest a month inside the email ceiling, with an opt-out (a test); views store no viewer identity (a test); every number traces to stored rows (a test) |
+| F1 | Installable app: manifest, icons, an offline card for the next day, and the update rule of every project (an update check on return, a visible version line, redirects for old start addresses, a CI guard that fails when shipped files change without a new version) | F1 of `docs/SPRINT.md` | installed on an iPhone and on an Android phone, a new version arrives on return with nothing lost (an owner step on a real phone) |
+| B7b | Every remaining page in the v3 look | B7 of `docs/SPRINT.md` (rest) | no template uses a pre-v3 part (a test) |
+| DN1 | Impact and Donate page for donors: live totals (hours, days, nonprofits, members, benefits given and donated, value of time) from the staff measures with no number under 10, the story and the partners; the Donate button OFF until the entity and a payment review exist (`donate_enabled`, item 153) | — | every total matches the staff measures (a test); `scripts/budget.py` passes |
+| T1 | Translation sweep of every new string (Haiku) | T1 of `docs/SPRINT.md` | `i18n.py stats` shows 100% for Hebrew; the native review stays item 44 |
+| RH1 | The owner's full test round in the sandbox (`docs/TESTING.md`, all seven test people, phone and computer), the fixes, and a re-test of each fix | — | every line passed or carries the owner's accepted note; the owner signs off in `docs/TESTING.md` |
 
 ## 15. Open owner decisions (asked at the slice that needs them, recommended option first)
 1. Launch metros (SU1).
@@ -327,3 +352,211 @@ merges before `BV_INVITE_ONLY=0`.
 4. Prices for sponsor slots and ad-free membership (S1, merged OFF).
 5. The DRAFT numbers in this file.
 6. Member-hosted community actions: not planned until item 86 and a liability answer.
+7. The look, after B6 (section 17, decision 6).
+8. Which held switches go ON at launch, after RH1 and counsel's answers (`docs/SWITCHES.md`).
+9. Nonprofit sign-up has been open on both live sites since 2026-11-19 (`NONPROFIT_OPEN`). With nothing offered to the
+   public before launch (section 17, decision 2), it stays open and unpromoted (recommended) unless the owner closes it.
+
+## 16. The owner's request of 2026-11-24 (verbatim)
+> Better Volunteer.
+> You have a panel of experts in:
+> apps development
+> app design
+> coding
+> cyber security
+> psychology
+> behavior scientist
+> gamer
+> gamification
+> social media
+> non profit management
+> corporate giving
+> Layout and design
+> user experience
+>
+> build a plan, interview me with questions
+> make a prompt for me to give claude
+> always before anything tell me which model to choose for the work that is to come and let me choose the model before we start the work. We want to be as effecient as possible and not waist tokens, we also need to make sure we build the best and most useful and helpful site for users who want to volunteer, volunteers who need to get discounts and rewards to be able to afford volunteering, nonprofits looking to connect and get high class volunteers, business to get customer retention and acquisition and it is a jobs program and a way to help people connect and build a volunteer life. the same way that facebook helps friends connect and linkedin helps employeers and employees connect better volunteer should help volunteers connect and find volunteer opportunities. it is also a place for volunteers to get endursed for skills and abilities that would be helpful to a nonprofit or for a potential employer to see and also volunteers can rate volunteer coordinators and orgs and also they can rate the volunteer and then there is the layer of the rewards, which start as 5% discount for the low buy in of one day of service but then the more they volunteer the higher the fruit level and each level entitles the volunteer to more benefits in the way of gift cards and what ever else is donated to the org for it to use and distribute.
+> the distribution needs to also be organized and run smoothly with the user being able to choose from small chips with the logo of the company offer the benefit like the way the cc companies offer their users benefits and the same tax laws should be used for managing giving users benefits without running into tax liablities, but the same model is used that the credit card companies use to offer discounts and benefits to users. use the google maps contributor model as a model for gamification and user engagment to get them still involved. not sure if you know what I mean, but the email me to tell me how many people have seen the photos posted and how much it has helped, so same with bv and the users should get emails or posted on their profile page how much they are helping, how much their donated benefits are helping others or how much their volunteering is helping and also they get connected with people they met volunteering and start to build out more of a volunteer life and all the features and all the tools and searches and tools for searches and filters and all of the things we can offer all users we should and make this site the most useful tool out there for volunteer and as a jobs program to help people build the skills and get the endorsements they need to advance and also collect the rewards they need to help them get the things they need for life. The entire idea is to create a new sector where volunteers can get rewarded enough to get the things they need to live. a way around money so people could do good in their communities and get the goods and services they need to life without the money of it all.
+> there also needs to be a way to test everything we are building and make sure it works amazing so we need to build the outline and scaffolding and then we need to make a sandbox or seperete environment for me to test everything to make sure it works so that when the different parties sign up they are using a workable and amazing site that we have tested and I want to have at least 5 users for testing and we need to test all the aspects of it
+> THere is also a need to redo the design a bit and make it modern looking and make it user friendly and also make it inviting to use and the user should be able to easily customize it all.
+> the settings should have a way to toggle or edit things, but also on the page, there should be an icon that pressed takes the user to a place where they can edit the images in their profile and hide and show different elements of their profile with the public or only with connections or only with certain connections and the user should be able to document their involvements in photos and journal posts and all that should be kept only for them to remember and share if they want only with their connections or with the public and it should all work like facebook in all that way, but like linkedin with the jobs program side and then like groupon or a diners club card for the rewards
+> this should all be for the greater good and the site it to help people as much as possible so we need to make sure that is the top priority and we need to protect everyone involved and make sure they are never exposed or compromised in any way and there need to be safeties in place to make sure nothing bad only good comes from this site and we need to optomise for mobile but also for website but mostly for mobile
+> we should use the logo we have an use it as much as we want. It should be a mascot and in the future if we change it we should make it easy and build it in a way that we can easily replace it with another if we need but hopefully we can use the logo forever. I like it and think it is a good mascot.
+> I am interesting in suggestions and making this the best tool available to volunteers.
+> There is a previous plan, not sure where we are with that, but we should integrate the new and old plan and work very mothodially in doing each task and setting up the next. we don't want to waist any tokens and we dont want to waist money with github so lets work in a way that manages those items and costs. we should also add features and choices and infistructure that will make this easier to build, cheaper to continue building and improving on improve on the experience for users and allow users to get everything they need in an easy and clear way with minimal scrolling and clicking to get what they need. something that looks amazing and is also attractive for donors to want to donated to.
+>
+> When the build is done and the site is done we can continue the logisics and register the nonprofit and get the correct tax status for donations to get tax credits or returns for donor and when that is all done then marketing and promotion and getting businesses signed up and then nonprofits and then volunteers
+
+Answers the owner typed in the interview (verbatim): on the build order, "we will not offer this to any of the public
+until it is all built so no really perference"; on employers, "the same way it works in linkedin".
+
+## 17. Decisions (owner, 2026-11-24)
+Interview held 2026-11-24 in a planning session (Opus); the owner chose each recommended option unless noted.
+1. Model first: every session names the model its work needs before anything else and waits for the owner's choice;
+   each slice row names one (section 14). Opus plans and takes the hardest rows, Sonnet builds, Haiku sweeps
+   translations.
+2. Nothing is offered to the public until everything is built (the owner's words in section 16), so the build order
+   follows dependencies (section 14). The live sites stay as they are, and no outreach happens before launch (section 24).
+3. The sandbox is a private test website (section 18).
+4. Connections' updates: a calm list that ends when the member is caught up; no endless scroll and no ranking for
+   attention (section 20).
+5. Employers: "the same way it works in linkedin". Members opt in to be found and decide what employers see (section 21);
+   built OFF until item 147. This changes `docs/VISION.md` section 8 ("no employer search") for members who opt in;
+   ratings, flags and reliability never reach an employer, and records are never sold.
+6. The redesign: one phone screen in each of the three looks of `docs/VISION.md` section 9 first (B6, trimmed); the owner
+   then picks one.
+7. GitHub: trim CI and deploy once a day (CI1); the code stays private.
+8. Registration and tax status start now, alongside the build (owner-led; section 24). This replaces "when the build is
+   done" in section 16.
+9. Testing: one full round by the owner at the end (RH1), chosen over the recommended rounds as groups finish; until then
+   each session checks its own slice in the sandbox at 375 px with the test people (section 18).
+10. The mascot: the owner's words on item 88 (`docs/PLAN.md`, plan v2): use the logo figure as the mascot now, built so
+    another can replace it easily (section 22).
+11. The aim beyond perks: "a new sector where volunteers can get rewarded enough to get the things they need to live".
+    The benefit engine keeps the guardrails of `docs/VISION.md` section 11 until counsel answers item 149; the aim stays
+    on record.
+12. Not asked again, already decided: ratings and endorsements (2026-11-18), accounts 18 and over until counsel answers
+    item 86, the opening order businesses then nonprofits then volunteers (2026-11-18), one deploy per country
+    (2026-11-13), the base 5% and 20 fruit levels (2026-10-25).
+
+The room, second sitting (new calls only; section 5 stands):
+- QA lead (new seat): a seeded world with seven test people makes every slice checkable in minutes and keeps real people
+  out of testing; one full rehearsal before launch.
+- Security engineer: one audience rule for every page, list, search, email and export; sandbox tools impossible in
+  production through two separate guards and a test; photos re-encoded without location; employers never see ratings,
+  flags or reliability; identity checks for the people who run nonprofit and business accounts (ID1) once there is a
+  budget.
+- Psychologist: a private journal invites reflection, which supports well-being and coming back; recognition comes from
+  real impact, never from comparison with others.
+- Behavioural scientist: the Local Guides digest works because its numbers are specific, true and personal; one email a
+  month; celebrate fresh starts (a new month, season or year).
+- Social media lead: every share shows its audience before it posts; a calm list that ends; share cards are opt-in and
+  never for minors.
+- Gamer and gamification lead: the mascot is a companion with moments (welcome, level-up, empty states), not noise;
+  collections (passport, badges) over leaderboards; levels never punish.
+- Nonprofit manager: volunteer grants (a company gives per verified employee hour) and exportable hours for funders bring
+  nonprofits in; rating volunteers needs a fair process: the volunteer sees each rating, can reply and can appeal.
+- Corporate giving lead: logo chips sell an offer at a glance, and a report of new and returning customers keeps
+  businesses; employee volunteering with volunteer grants is the largest proven market in this field (`docs/VISION.md`
+  section 12).
+- UX and layout: a bottom bar of five, edit in place behind one pencil, one primary action per screen, anything common
+  within two taps at 375 px.
+- App developer: redesign before building the many new pages, so no page is built twice; seed-first testing; the
+  installable app with update delivery comes last (F1).
+- Legal seat: Omer Hanegbi and Omri Siri; the new questions are items 147 to 153 in `docs/PLAN.md`.
+
+## 18. The sandbox (SB1)
+18.1 What it is. The same code at its own private address, with its own small database and image bucket, holding only
+made-up people (example.com addresses made by a command, never a copy of production). Every page carries a "Test site:
+made-up people" banner. Every held switch is ON, so the owner can try what production keeps OFF. No email leaves it: an
+Outbox page shows each message the site would have sent. It is `noindex`, behind a shared password kept in Secret
+Manager, and deployed only when a test needs it. Its price is read from Google's and Neon's pages and recorded in
+`docs/OPS.md` before anything is created (expected $0 on the free tiers).
+
+18.2 The seven test people (made-up; the owner asked for at least five).
+
+| Test person | Who | What they exercise |
+|---|---|---|
+| New volunteer | adult, phone only, no hours yet | first steps, Find, sign-up, check-in, the first fruit |
+| Seasoned volunteer | high fruit level, crew leader | perks and Donate, endorsements, the journal, the impact digest, Open to work |
+| Teen volunteer, 16 | a minor (sandbox only) | every protection for minors: no adult messages, never public, never found by employers |
+| Nonprofit coordinator | runs a claimed food bank | posting roles, verifying hours, the waiting list, rating and endorsing volunteers, Get help |
+| Business owner | runs a café | the pledge, the business page, offers and the logo chip, Scan, the report |
+| Company lead and employer | runs employee volunteering | team days, volunteer grants, job openings, talent search |
+| Staff moderator | Better Volunteer staff | reports and hiding, claims review, the measures page |
+
+Around them: nonprofits, days, roles, hours, businesses, offers, crews, journal entries and messages in both countries.
+The sandbox runs with `BV_COUNTRY` unset, so Hebrew and right to left are tested in the same place.
+
+18.3 Tools (sandbox only). Sign in as (one tap per test person, and a private link per person for friends who help);
+Outbox; Clock (runs the daily jobs now: reminders, digests, recaps, expiries); Reset (rebuilds the made-up world). Each
+tool answers 404 unless both the sandbox setting and the sandbox host are present; a test and a smoke check on the live
+sites prove that production never serves them.
+
+18.4 How later slices use it. Each slice adds its made-up data to the seed and its lines (test person, steps, expected
+result) to `docs/TESTING.md`, then checks them itself at 375 px with `scripts/shot.py`. The owner runs the whole list
+once at RH1 (decision 9).
+
+18.5 Order. SB1 first builds the seed and the tools for local use (no cost, no GitHub minutes), then the private test
+website (the go-live track's files: a workflow run by hand, a Cloud Run service and its database).
+
+## 19. Profiles: audiences, the edit pencil and customisation (PV1)
+- Audiences on every profile section and every shared item: Only me; Chosen connections (named lists such as "Family" or
+  "Food bank crew"); Connections; Public. The professional side (section 21) adds Employers and Nonprofits.
+- Connections are mutual, by request and acceptance. Suggestions come only from shared verified days (people you met)
+  and crews; no contact-book upload; a silent block also ends the connection.
+- Private by default: a first-run step offers a suggested setup (name, photo and level for Connections) that the member
+  accepts or changes. A minor's item can never be Public, Employers or Nonprofits.
+- The edit pencil: on your own profile one pencil opens edit mode in place. Each section shows its audience chip, a show
+  or hide switch and move up or down; the photo and banner change in a sheet. Settings, Privacy lists every section and
+  item type with its audience in one place.
+- Customisation: banner, photo or a mascot avatar, an accent colour from a contrast-tested set, section order and one
+  pinned highlight (a badge, a memory or a recommendation).
+- Enforcement: one rule, `can_see(viewer, item)` in `services.py`, serves every page, list, search, email, sitemap and
+  export, with a test for each audience and each viewer: visitor, member, connection, listed connection, employer,
+  nonprofit, owner and staff.
+
+## 20. Memories: the journal, photos and the calm list (JR1, SO2)
+- The journal: entries with text and photos, optionally tied to a verified day, a nonprofit or a crew; Only me by
+  default; shared later to any audience; edited or deleted at any time; included in "Download my data" and deleted with
+  the account.
+- Photo safety: every file is re-encoded without location data (the existing media pipeline). Before a photo goes beyond
+  Only me the member ticks "Everyone shown agreed". An opportunity marked "No photos" (shelters, health care, children)
+  refuses photos tied to it. Report and staff hide apply (item 150).
+- Memories: "One year ago today" on the member home.
+- The calm list (decision 4): shared memories, recaps and nonprofit news from connections and followed nonprofits, newest
+  first, ending with "You are caught up"; no ranking and no endless scroll.
+
+## 21. Recognition, impact and the professional side (IM1, G11, TL1, RT1)
+- Impact digest, the Google Maps Local Guides pattern (IM1): a monthly email and an Impact panel on the profile with
+  verified hours this month and in all; the nonprofits' outcome lines for days attended ("you and 14 others packed 600
+  meals"); how often the member's shared photos, memories, reviews and recaps were viewed (counts only, never who); how
+  many members the benefits they donated reached; progress to the next fruit and quest; one suggested day. At most one
+  email a month, inside the day's email ceiling, with an opt-out; "Year in volunteering" (E6) each December. Views are
+  daily totals per item; no viewer identity is stored; the member's own views and bots are not counted (item 151).
+- The professional side, the LinkedIn pattern (G11, TL1): verified hours by skill and cause, endorsements, accepted
+  recommendations, badges, levels and certificates (PS1), each part with its audience, and a record link with an expiry
+  (G11). "Open to work" lets verified employers find the member; "Open to nonprofit invitations" lets approved
+  nonprofits invite the member to a role. Filters: skill, cause, verified hours and area, never age, gender, religion,
+  origin or disability. Results show only what that audience may see. Employers message within a daily cap, the silent
+  block applies, and minors are never found. Switches `employer_search_enabled` and `nonprofit_search_enabled` stay OFF
+  until items 147 and 148.
+- Ratings both ways: volunteers rate nonprofits and coordinators (live, C8). Nonprofits rate volunteers and may record red
+  flags (RT1, the owner's design of 2026-11-18, legal items 6 and 16), with the panel's fair process (DRAFT): the
+  volunteer sees each rating and flag and may reply, staff hear appeals, flags expire after 24 months, nothing is public
+  or reaches an employer or a business, and nothing is recorded about a minor. Switch `volunteer_ratings_enabled` OFF.
+
+## 22. The mascot as a replaceable kit (TR2)
+- The logo's flying figure becomes the guide (decision 10). Everything about it lives in one folder,
+  `static/brand/mascot/`, and one data file, `data/mascot.json`: the name, each pose's file, its alt text and its credit.
+  Pages place it only through one template tag (for example `{% mascot "cheer" %}`); a test fails when any template or
+  style sheet names a mascot file directly. Replacing the mascot means new files and a new data file, with no template
+  change.
+- Poses: the first ones are drawn from the B1 vector (wave, cheer, think, point), mirrored right to left, still under
+  reduced motion; more follow, and an illustrator can later redraw them into the same kit.
+- It appears in welcome and first steps, empty states, the level-up moment, the 404 page and the About explainer (TR3).
+  The logo stays as B1 left it, and the brand rule in `CLAUDE.md` stands. Still open: its name (section 15, item 2).
+
+## 23. Building economically: tokens and GitHub
+- Model per slice (decision 1); one slice per session and one session at a time; a session reads `CLAUDE.md`,
+  `docs/HANDOFF.md`, its row and the sections the row names, and at most 4 files per change.
+- CI1: docs-only pull requests run no tests; one test run per push instead of two; a newer push cancels the older run;
+  merges no longer deploy; one deploy a day at a fixed hour when `main` changed, plus a manual run for an urgent fix.
+  Measured before: 278 billed minutes from 19 to 24 November, 202 of them on `main` (`tools/actions_usage.py`, outside
+  the repository); CI1 records the after.
+- The test website deploys only for a test; checks run locally (`scripts/check.py`, pytest) before any push.
+- Seed-first: each slice adds its made-up data and test lines, so checking needs no manual set-up.
+- Build once: pages built after B7a use the v3 parts, so no page is redesigned twice; no new dependency without a need
+  the row names.
+- Free first (section 4): any new paid service needs the owner's budget first.
+
+## 24. After the build (owner-led; registration starts now)
+1. Registration and tax status (decision 8): the plan in `docs/ENTITY.md` and the filing pack beside the repository
+   (`BV-outreach/filing-pack/`); questions to Omri Siri. Once approved, apply for GitHub's nonprofit plan and Google for
+   Nonprofits.
+2. Counsel's answers for the held switches (`docs/SWITCHES.md`, `docs/LEGAL-DECISIONS.md`), then the owner's decision on
+   each.
+3. RH1: the owner's full test round in the sandbox, the fixes, and sign-off.
+4. Launch in the owner's order: businesses, then nonprofits, then volunteers (`docs/OUTREACH.md`; the outreach kit lives
+   beside the repository in `BV-outreach/`), one metro per country (SU1).
