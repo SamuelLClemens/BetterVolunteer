@@ -19,6 +19,9 @@ MESSAGE_RECEIVED = "message_received"
 CONNECTION_ASKED = "connection_asked"
 RECORD_ABOUT_YOU = "record_about_you"
 APPEAL_DECIDED = "appeal_decided"
+CREW_DAY_HELD = "crew_day_held"
+HOLD_LAPSED = "hold_lapsed"
+BUDDY_JOINED = "buddy_joined"
 
 # `link` is (URL name, keyword arguments): the page the notice is about, built when the notice is shown.
 # `stop` (optional, same shape) is a one-click page that ends what sends this kind (a saved search); the email then carries it

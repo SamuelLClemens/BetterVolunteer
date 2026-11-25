@@ -11,6 +11,7 @@ class NotifyConfig(AppConfig):
     def ready(self):
         from . import (  # noqa: F401  (registers the notice kinds; remembers each member's language)
             builtin,
+            crewkinds,
             daykinds,
             endorsekinds,
             messagekinds,

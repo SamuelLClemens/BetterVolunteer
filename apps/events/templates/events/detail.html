@@ -1,20 +1,21 @@
 {# A volunteer day: when and where, places left, one primary action (join, add to calendar, or log in to join), and JobPosting markup. #}
 {% extends "core/base.html" %}
-{% load i18n static checkin sponsored_items %}
+{% load i18n static checkin sponsored_items crew_parts %}
 {% block title %}{{ event.title }} · {{ event.org.name }} · {{ block.super }}{% endblock %}
 {% block description %}{{ event.org.name }}: {{ event.description|default:event.title|truncatechars:150 }}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'checkin/checkin.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'checkin/checkin.css' %}">{% crew_styles %}{% endblock %}
 {% block scripts %}{% if user.is_authenticated %}<script src="{% static 'checkin/checkin.js' %}" defer></script>{% endif %}{% endblock %}
 {% block content %}
 <section class="page-head for-volunteers" aria-labelledby="page-title">
   <p class="eyebrow"><a href="{{ event.org.get_absolute_url }}">{{ event.org.name }}</a></p>
   <h1 id="page-title">{{ event.title }}</h1>
   <p class="lead">{% include "events/_when.html" %}</p>
-  <div class="actions">{% checkin_state event as cs %}
+  <div class="actions">{% checkin_state event as cs %}{% crew_hold event as my_hold %}
     {% if cs.active and not event.remote %}{% checkin_panel event %}
     {% elif event.is_cancelled %}<p class="day-banner" role="status">{% translate "This volunteer day was cancelled." %}</p>
     {% elif event.has_ended %}<p class="day-banner" role="status">{% translate "This volunteer day has ended." %}</p>
     {% elif joined %}<a class="btn btn-primary" href="{% url 'events:ics' pk=event.pk %}">{% translate "Add to my calendar" %}</a>
+    {% elif my_hold %}<form method="post" action="{% url 'crews:confirm' event=event.pk %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% translate "Take my held place" %}</button></form>
     {% elif rows %}<a class="btn btn-primary" href="#roles">{% translate "Choose a role" %}</a>
     {% elif event.is_full %}<p class="day-banner" role="status">{% translate "This volunteer day is full." %}</p>{% include "volunteers/_wait.html" with part="action" %}
     {% elif user.is_authenticated %}<form method="post" action="{% url 'events:join' pk=event.pk %}">{% csrf_token %}<button class="btn btn-primary" type="submit"{% if ready_to_join %} autofocus{% endif %}>{% translate "Join this volunteer day" %}</button></form>
@@ -22,6 +23,7 @@
   </div>
 </section>
 {% sponsored_day event css="day-notice" %}
+{% crew_panel event %}
 {% if not event.org.is_approved %}<p class="day-notice" role="status">{% translate "Only your team can see this page until your organization is approved." %}</p>{% endif %}
 {% if ready_to_join and user.is_authenticated and open and not event.is_full %}<p class="day-notice" role="status">{% translate "You are signed in. Tap Join to take your place." %}</p>{% endif %}
 {% if joined and open %}<p class="day-notice" role="status">{% translate "You are signed up for this day." %}</p>{% endif %}

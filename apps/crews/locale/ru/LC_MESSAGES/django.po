@@ -1,0 +1,463 @@
+#
+msgid ""
+msgstr ""
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/crews/buddy.py
+msgid "This volunteer day is no longer open."
+msgstr ""
+
+#: apps/crews/buddy.py
+msgid "This day asks each person to choose a role, so a place cannot be held for a friend."
+msgstr ""
+
+#: apps/crews/buddy.py
+msgid "Sign up for this day first. Then you can hold a place for a friend."
+msgstr ""
+
+#: apps/crews/buddy.py
+msgid "You hold %(count)d places for friends already, the most at one time."
+msgstr ""
+
+#: apps/crews/buddy.py
+msgid "No place is free to hold for a friend on this day."
+msgstr ""
+
+#: apps/crews/buddy.py
+msgid "%(name)s saved you a place on %(title)s. Take it here: %(url)s"
+msgstr ""
+
+#: apps/crews/buddy.py
+msgid "A place on %(title)s"
+msgstr ""
+
+#: apps/crews/buddy.py
+msgid "This link does not work."
+msgstr ""
+
+#: apps/crews/buddy.py
+msgid "This place has already been taken."
+msgstr ""
+
+#: apps/crews/buddy.py
+msgid "This place was not taken in time and is free again. You can still join the day if a place is open."
+msgstr ""
+
+#: apps/crews/buddy.py
+msgid "This is your own link. Send it to a friend."
+msgstr ""
+
+#: apps/crews/buddy.py
+msgid "You are already signed up for this day."
+msgstr ""
+
+#: apps/crews/buddy.py
+msgid "A friend"
+msgstr ""
+
+#: apps/crews/buddy.py
+msgid "This place is no longer held."
+msgstr ""
+
+#: apps/crews/buddyviews.py
+msgid "The place is yours. You are signed up for this day."
+msgstr ""
+
+#: apps/crews/dayviews.py
+msgid "Your crew is signed up. A place is held for each of the others for up to %(hours)d hours."
+msgstr ""
+
+#: apps/crews/dayviews.py
+msgid "The place was given back."
+msgstr ""
+
+#: apps/crews/dayviews.py
+msgid "A place is held for your friend. Send them the link below."
+msgstr ""
+
+#: apps/crews/holds.py
+msgid "No place is held for you on this day, or its time has run out."
+msgstr ""
+
+#: apps/crews/holds.py
+msgid "No place is held for you on this day."
+msgstr ""
+
+#: apps/crews/pagedata.py
+msgid "A member"
+msgstr ""
+
+#: apps/crews/pagedata.py
+msgid "%(name)s invites you to join the crew %(crew)s on Better Volunteer: %(url)s"
+msgstr ""
+
+#: apps/crews/pagedata.py
+msgid "Join my crew on Better Volunteer"
+msgstr ""
+
+#: apps/crews/rules.py
+msgid "Log in to continue."
+msgstr ""
+
+#: apps/crews/rules.py
+msgid "Crews and buddies are for members aged 18 and over."
+msgstr ""
+
+#: apps/crews/rules.py
+msgid "Crews are switched off."
+msgstr ""
+
+#: apps/crews/rules.py
+msgid "Bringing a buddy is switched off."
+msgstr ""
+
+#: apps/crews/rules.py
+msgid "Give your crew a name."
+msgstr ""
+
+#: apps/crews/rules.py
+msgid "A crew name has at most %(count)d characters."
+msgstr ""
+
+#: apps/crews/rules.py
+msgid "You are in %(count)d crews already, the most one person can be in."
+msgstr ""
+
+#: apps/crews/rules.py
+msgid "This invitation link does not work. Ask the crew for a new one."
+msgstr ""
+
+#: apps/crews/rules.py
+msgid "This crew already has %(count)d members, the most a crew holds."
+msgstr ""
+
+#: apps/crews/rules.py
+msgid "Only the crew's leader can do this."
+msgstr ""
+
+#: apps/crews/rules.py
+msgid "This person is not in the crew."
+msgstr ""
+
+#: apps/crews/rules.py
+msgid "Use Leave to leave your own crew."
+msgstr ""
+
+#: apps/crews/signup.py
+msgid "You are not in this crew."
+msgstr ""
+
+#: apps/crews/signup.py
+msgid "This day asks each person to choose a role, so a crew cannot sign up together on it."
+msgstr ""
+
+#: apps/crews/signup.py
+msgid "Your crew is already signed up for this day."
+msgstr ""
+
+#: apps/crews/signup.py
+msgid "A crew signs up together from %(count)d members. Invite someone with the crew's link first."
+msgstr ""
+
+#: apps/crews/signup.py
+msgid "Your crew needs %(need)d places and only %(left)d are free on this day."
+msgstr ""
+
+#: apps/crews/templates/crews/_panel.html
+msgid "Crews and friends"
+msgstr ""
+
+#: apps/crews/templates/crews/_panel.html
+msgid "Take my held place"
+msgstr ""
+
+#: apps/crews/templates/crews/_panel.html
+msgid "Not this time"
+msgstr ""
+
+#: apps/crews/templates/crews/_panel.html
+msgid "Your crew is signed up for this day"
+msgstr ""
+
+#: apps/crews/templates/crews/_panel.html
+msgid "Sign up with a crew: you join now, and a place is held for each of the others so they can take it themselves."
+msgstr ""
+
+#: apps/crews/templates/crews/_panel.html
+msgid "The link to send"
+msgstr ""
+
+#: apps/crews/templates/crews/_panel.html
+msgid "WhatsApp"
+msgstr ""
+
+#: apps/crews/templates/crews/_panel.html
+msgid "Text message"
+msgstr ""
+
+#: apps/crews/templates/crews/_panel.html
+msgid "Email"
+msgstr ""
+
+#: apps/crews/templates/crews/_panel.html
+msgid "Give the place back"
+msgstr ""
+
+#: apps/crews/templates/crews/_panel.html
+msgid "Bring a buddy: hold one place on this day for a friend, then send them the link by WhatsApp, text message or email. Better Volunteer sends nothing and keeps no contact."
+msgstr ""
+
+#: apps/crews/templates/crews/_panel.html
+msgid "Hold a place for a friend"
+msgstr ""
+
+#: apps/crews/templates/crews/_panel.html
+msgid "%(total)s place on this day is held for a crew member or a friend until they take it."
+msgid_plural "%(total)s places on this day are held for crew members or friends until they take them."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: apps/crews/templates/crews/_panel.html
+msgid "A place is held for you until <bdi>%(until)s</bdi>. After that it goes back to everyone else."
+msgstr ""
+
+#: apps/crews/templates/crews/_panel.html
+msgid "Sign up with %(name)s (%(total)s member)"
+msgid_plural "Sign up with %(name)s (%(total)s members)"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: apps/crews/templates/crews/_panel.html
+msgid "A place is held for your friend until <bdi>%(until)s</bdi>. Send them this link."
+msgstr ""
+
+#: apps/crews/templates/crews/buddy.html
+msgid "A place is held for you"
+msgstr ""
+
+#: apps/crews/templates/crews/buddy.html
+msgid "A friend held a place on a volunteer day for you."
+msgstr ""
+
+#: apps/crews/templates/crews/buddy.html
+msgid "This link does not work"
+msgstr ""
+
+#: apps/crews/templates/crews/buddy.html
+msgid "The link is wrong, or the person who sent it took it back."
+msgstr ""
+
+#: apps/crews/templates/crews/buddy.html
+msgid "Take the place"
+msgstr ""
+
+#: apps/crews/templates/crews/buddy.html
+msgid "Log in to take the place"
+msgstr ""
+
+#: apps/crews/templates/crews/buddy.html
+msgid "You need a free Better Volunteer account. Logging in or signing up brings you back to this page."
+msgstr ""
+
+#: apps/crews/templates/crews/buddy.html
+msgid "This is your own link. Send it to a friend; only they can take the place."
+msgstr ""
+
+#: apps/crews/templates/crews/buddy.html
+msgid "Open the volunteer day"
+msgstr ""
+
+#: apps/crews/templates/crews/buddy.html
+msgid "A friend held a place on this volunteer day for you until <bdi>%(until)s</bdi>. After that it goes back to everyone else."
+msgstr ""
+
+#: apps/crews/templates/crews/join.html
+msgid "This invitation does not work"
+msgstr ""
+
+#: apps/crews/templates/crews/join.html
+msgid "Join a private crew that volunteers together."
+msgstr ""
+
+#: apps/crews/templates/crews/join.html
+msgid "Join the crew"
+msgstr ""
+
+#: apps/crews/templates/crews/join.html
+msgid "Your crews"
+msgstr ""
+
+#: apps/crews/templates/crews/join.html
+msgid "Join %(name)s"
+msgstr ""
+
+#: apps/crews/templates/crews/join.html
+msgid "This crew has %(count)s of %(max)s members. A crew is private: its members see each other's names and the days the crew signs up for, and nobody else sees it."
+msgstr ""
+
+#: apps/crews/templates/crews/mine.html
+msgid "Private groups of friends, family, coworkers or classmates who volunteer together."
+msgstr ""
+
+#: apps/crews/templates/crews/mine.html
+msgid "You are not in a crew yet. Start one below, or open the invitation link a friend sent you."
+msgstr ""
+
+#: apps/crews/templates/crews/mine.html
+msgid "Start a crew"
+msgstr ""
+
+#: apps/crews/templates/crews/mine.html
+msgid "Crew name"
+msgstr ""
+
+#: apps/crews/templates/crews/mine.html
+msgid "Start the crew"
+msgstr ""
+
+#: apps/crews/templates/crews/mine.html
+msgid "Find a volunteer day"
+msgstr ""
+
+#: apps/crews/templates/crews/mine.html
+msgid "A crew is a private group of %(min)s to %(max)s people who volunteer together: friends, family, coworkers or classmates. Only its members can see it. Start one, then send its invitation link to the people you want in it."
+msgstr ""
+
+#: apps/crews/templates/crews/mine.html
+msgid "%(total)s member"
+msgid_plural "%(total)s members"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: apps/crews/templates/crews/mine.html
+msgid "You can be in up to %(count)s crews."
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "Crew"
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "A private crew: its members, its level and the days it signed up for."
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "This crew is private: only its members can see this page, its members' names and the days it signed up for."
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "Only hours a nonprofit has verified count, and only on days the crew signed up for together. Nobody's own hours are shown here."
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "Leader"
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "(you)"
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "Remove"
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "Invite people"
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "The invitation link"
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "Anyone who has the link and logs in can join, so send it only to people you know. Better Volunteer sends nothing and keeps no contact."
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "Replace the link"
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "Days your crew signed up for"
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "signed up"
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "gave the place back"
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "the held place lapsed"
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "Leave the crew"
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "Leaving takes you out of the crew and gives back any place held for you. What you added to the crew's hours stays."
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "Back to your crews"
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "Crew level %(level)s"
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "Verified hours worked together on the crew's days: %(hours)s"
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "Verified hours still needed for level %(next)s: %(more)s"
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "Members (%(count)s of %(max)s)"
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "The crew has %(count)s members, the most a crew holds. Nobody else can join."
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "place held until <bdi>%(until)s</bdi>"
+msgstr ""
+
+#: apps/crews/templates/crews/page.html
+msgid "Nothing yet. A crew signs up together from %(count)s members: open a volunteer day and press Sign up with this crew."
+msgstr ""
+
+#: apps/crews/views.py
+msgid "Your crew is ready. Send its invitation link to the people you want in it."
+msgstr ""
+
+#: apps/crews/views.py
+msgid "You joined the crew."
+msgstr ""
+
+#: apps/crews/views.py
+msgid "You left the crew."
+msgstr ""
+
+#: apps/crews/views.py
+msgid "The old link no longer works. Send the new one."
+msgstr ""
+
+#: apps/crews/views.py
+msgid "The member was taken out of the crew."
+msgstr ""
+
+#: apps/crews/templates/crews/_panel.html
+msgid "Volunteer with friends: start a crew"
+msgstr ""

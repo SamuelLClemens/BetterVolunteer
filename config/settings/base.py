@@ -62,6 +62,7 @@ INSTALLED_APPS = [
     "apps.bizpage",  # BZ1: the business page, directory, badge tiers and window sticker (OFF: data/business_page.json)
     "apps.company",  # BZ2: company volunteering by work email domain, team days and volunteer grants (OFF: data/company.json)
     "apps.gethelp",  # NP3: the services a nonprofit lists and the Get help search by need (OFF: data/gethelp.json)
+    "apps.crews",  # SO1: crews that sign up for a day together with held places, and bring a buddy (OFF: data/crews.json)
 ]
 
 MIDDLEWARE = [

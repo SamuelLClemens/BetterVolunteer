@@ -1,0 +1,35 @@
+{# The crews part of a volunteer day's page (slice SO1): the places held for crews and friends, the member's own held place, signing a crew up and holding a place for a friend. Drawn by {% crew_panel event %}. #}
+{% load i18n tz %}{% if show and held or show and hold or show and crews or show and signed_crews or show and can_share or show and share or show and start_crew %}
+<section class="section day-body crew-panel" id="crew-held" aria-labelledby="crew-title">
+  <h2 id="crew-title">{% translate "Crews and friends" %}</h2>
+  {% if held %}<p class="crew-note">{% blocktranslate trimmed count total=held %}{{ total }} place on this day is held for a crew member or a friend until they take it.{% plural %}{{ total }} places on this day are held for crew members or friends until they take them.{% endblocktranslate %}</p>{% endif %}
+  {% if hold %}<div class="crew-card">
+    <p>{% timezone event.timezone %}{% blocktranslate trimmed with until=hold.expires_at|date:"j M, H:i" %}A place is held for you until <bdi>{{ until }}</bdi>. After that it goes back to everyone else.{% endblocktranslate %}{% endtimezone %}</p>
+    <div class="actions">
+      {% if not head_offers_hold %}<form method="post" action="{% url 'crews:confirm' event=event.pk %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% translate "Take my held place" %}</button></form>{% endif %}
+      <form method="post" action="{% url 'crews:release' event=event.pk %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Not this time" %}</button></form>
+    </div>
+  </div>{% endif %}
+  {% if start_crew %}<p class="crew-note"><a href="{% url 'crews:mine' %}">{% translate "Volunteer with friends: start a crew" %}</a></p>{% endif %}
+  {% for day in signed_crews %}<p class="crew-note">{% translate "Your crew is signed up for this day" %}: <a href="{% url 'crews:page' pk=day.crew.pk %}">{{ day.crew.name }}</a></p>{% endfor %}
+  {% if crews %}<div class="crew-card">
+    <p>{% translate "Sign up with a crew: you join now, and a place is held for each of the others so they can take it themselves." %}</p>
+    <div class="actions">{% for crew in crews %}
+      <form method="post" action="{% url 'crews:sign_up' pk=crew.pk event=event.pk %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% blocktranslate trimmed with name=crew.name count total=crew.size %}Sign up with {{ name }} ({{ total }} member){% plural %}Sign up with {{ name }} ({{ total }} members){% endblocktranslate %}</button></form>
+    {% endfor %}</div>
+  </div>{% endif %}
+  {% if share %}<div class="crew-card">
+    <p>{% timezone event.timezone %}{% blocktranslate trimmed with until=share.expires_at|date:"j M, H:i" %}A place is held for your friend until <bdi>{{ until }}</bdi>. Send them this link.{% endblocktranslate %}{% endtimezone %}</p>
+    <div class="field crew-link"><label for="buddy-link">{% translate "The link to send" %}</label><input id="buddy-link" type="text" readonly value="{{ share_url }}"></div>
+    <ul class="actions crew-share">
+      <li><a class="btn btn-primary" href="{{ share_links.whatsapp }}" rel="noopener noreferrer">{% translate "WhatsApp" %}</a></li>
+      <li><a class="btn btn-outline" href="{{ share_links.sms }}">{% translate "Text message" %}</a></li>
+      <li><a class="btn btn-outline" href="{{ share_links.email }}">{% translate "Email" %}</a></li>
+    </ul>
+    <form method="post" action="{% url 'crews:buddy_cancel' hold=share.pk %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Give the place back" %}</button></form>
+  </div>{% elif can_share %}<div class="crew-card">
+    <p>{% translate "Bring a buddy: hold one place on this day for a friend, then send them the link by WhatsApp, text message or email. Better Volunteer sends nothing and keeps no contact." %}</p>
+    <form method="post" action="{% url 'crews:buddy_share' event=event.pk %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Hold a place for a friend" %}</button></form>
+  </div>{% endif %}
+</section>
+{% endif %}

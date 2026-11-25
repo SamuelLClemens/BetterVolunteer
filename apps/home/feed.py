@@ -6,6 +6,7 @@ from datetime import datetime
 from django.db.models import Case, Count, IntegerField, Q, When
 from django.utils import timezone
 
+from apps.crews import holds
 from apps.events.models import Event, SignUp
 from apps.hours.models import HourEntry
 from apps.levels import ladder
@@ -92,7 +93,7 @@ def open_days(user, now, country=None):
     known = Q(org_id__in=joined.values("event__org_id")) | Q(
         org_id__in=HourEntry.objects.filter(user=user).values("org_id")
     )
-    days = (
+    days = holds.annotate_held(
         Event.objects.filter(org__status="approved", status="published", ends_at__gt=now)
         .filter(**({"country": country} if country else {}))
         .exclude(pk__in=joined.values("event_id"))
@@ -101,8 +102,8 @@ def open_days(user, now, country=None):
             known=Case(When(known, then=1), default=0, output_field=IntegerField()),
         )
         .select_related("org")
-        .order_by("-known", "starts_at", "id")[: DAYS_SHOWN * 2]
-    )
+        .order_by("-known", "starts_at", "id")
+    )[: DAYS_SHOWN * 2]
     return [day for day in days if not day.is_full]
 
 

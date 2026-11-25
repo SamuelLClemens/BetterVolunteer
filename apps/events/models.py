@@ -12,6 +12,8 @@ from django.utils.translation import gettext_lazy as _
 from apps.core import country
 from apps.orgs.models import COUNTRIES, Organization
 
+from .capacity import Capacity
+
 STATUSES = [("published", _("Open")), ("cancelled", _("Cancelled"))]
 TIMEZONES = [
     ("Asia/Jerusalem", _("Israel")),
@@ -46,7 +48,7 @@ CHECKS = [
 ENTRY_KINDS = [("pending", _("Waiting for approval")), ("waiting", _("On the waiting list"))]
 
 
-class Event(models.Model):
+class Event(Capacity, models.Model):
     """One volunteer day posted by a nonprofit. Public once its organization is approved."""
 
     org = models.ForeignKey(Organization, on_delete=models.CASCADE, related_name="events")
@@ -134,15 +136,6 @@ class Event(models.Model):
         """People signed up (the list views annotate `taken` to avoid one query per day)."""
         taken = getattr(self, "taken", None)
         return self.signups.count() if taken is None else taken
-
-    @property
-    def spots_left(self):
-        """Places still free, or None when the day has no limit."""
-        return None if self.capacity is None else max(0, self.capacity - self.taken_count)
-
-    @property
-    def is_full(self):
-        return self.capacity is not None and self.taken_count >= self.capacity
 
     @property
     def map_url(self):

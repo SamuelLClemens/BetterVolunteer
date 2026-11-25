@@ -1,0 +1,52 @@
+{# One crew's private page (slice SO1, items 197 to 201): its members, its level from shared verified hours, the invitation link and the days it signed up for. Only its members see it. #}
+{% extends "core/base.html" %}
+{% load i18n static tz %}
+{% block title %}{{ crew.name }} · {% translate "Crew" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "A private crew: its members, its level and the days it signed up for." %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'crews/crews.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{{ crew.name }}</h1>
+<p class="auth-intro">{% translate "This crew is private: only its members can see this page, its members' names and the days it signed up for." %}</p>
+<section class="panel crew-level" aria-labelledby="level-title">
+  <h2 id="level-title">{% blocktranslate trimmed with level=standing.level %}Crew level {{ level }}{% endblocktranslate %}</h2>
+  <p>{% blocktranslate trimmed with hours=hours|floatformat:"-1" %}Verified hours worked together on the crew's days: {{ hours }}{% endblocktranslate %}</p>
+  {% if standing.next_level %}<p class="help">{% blocktranslate trimmed with more=hours_to_next|floatformat:"-1" next=standing.next_level %}Verified hours still needed for level {{ next }}: {{ more }}{% endblocktranslate %}</p>{% endif %}
+  <p class="help">{% translate "Only hours a nonprofit has verified count, and only on days the crew signed up for together. Nobody's own hours are shown here." %}</p>
+</section>
+<section class="panel" aria-labelledby="members-title">
+  <h2 id="members-title">{% blocktranslate trimmed with count=size max=max_size %}Members ({{ count }} of {{ max }}){% endblocktranslate %}</h2>
+  <ul class="crew-list">{% for member in members %}
+    <li><span><bdi>{{ member.name }}</bdi>{% if member.leader %} <span class="chip">{% translate "Leader" %}</span>{% endif %}{% if member.me %} <span class="help">{% translate "(you)" %}</span>{% endif %}</span>
+    {% if is_leader and not member.me %}<form method="post" action="{% url 'crews:remove' pk=crew.pk user=member.user.pk %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Remove" %}</button></form>{% endif %}</li>
+  {% endfor %}</ul>
+</section>
+<section class="panel" aria-labelledby="invite-title">
+  <h2 id="invite-title">{% translate "Invite people" %}</h2>
+  {% if full %}<p>{% blocktranslate trimmed with count=max_size %}The crew has {{ count }} members, the most a crew holds. Nobody else can join.{% endblocktranslate %}</p>
+  {% else %}<div class="field crew-link"><label for="invite-link">{% translate "The invitation link" %}</label><input id="invite-link" type="text" readonly value="{{ invite_url }}"></div>
+  <ul class="actions crew-share">
+    <li><a class="btn btn-primary" href="{{ share.whatsapp }}" rel="noopener noreferrer">{% translate "WhatsApp" %}</a></li>
+    <li><a class="btn btn-outline" href="{{ share.sms }}">{% translate "Text message" %}</a></li>
+    <li><a class="btn btn-outline" href="{{ share.email }}">{% translate "Email" %}</a></li>
+  </ul>
+  <p class="help">{% translate "Anyone who has the link and logs in can join, so send it only to people you know. Better Volunteer sends nothing and keeps no contact." %}</p>{% endif %}
+  {% if is_leader %}<form method="post" action="{% url 'crews:link' pk=crew.pk %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Replace the link" %}</button></form>{% endif %}
+</section>
+<section class="panel" aria-labelledby="days-title">
+  <h2 id="days-title">{% translate "Days your crew signed up for" %}</h2>
+  {% if days %}<ul class="crew-days">{% for day in days %}
+    <li><a href="{{ day.event.get_absolute_url }}">{{ day.event.title }}</a> · {{ day.event.org.name }}<br><span class="help">{% include "events/_when.html" with event=day.event %}</span>
+      <ul class="crew-states">{% for person in day.people %}<li><bdi>{{ person.name }}</bdi>: {% if person.state == "joined" %}{% translate "signed up" %}{% elif person.state == "held" %}{% timezone day.event.timezone %}{% blocktranslate trimmed with until=person.until|date:"j M, H:i" %}place held until <bdi>{{ until }}</bdi>{% endblocktranslate %}{% endtimezone %}{% elif person.state == "gave_back" %}{% translate "gave the place back" %}{% else %}{% translate "the held place lapsed" %}{% endif %}</li>{% endfor %}</ul>
+    </li>
+  {% endfor %}</ul>
+  {% else %}<p>{% blocktranslate trimmed with count=min_size %}Nothing yet. A crew signs up together from {{ count }} members: open a volunteer day and press Sign up with this crew.{% endblocktranslate %}</p>{% endif %}
+  <p class="aside"><a href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a></p>
+</section>
+<section class="panel" aria-labelledby="leave-title">
+  <h2 id="leave-title">{% translate "Leave the crew" %}</h2>
+  <p class="help">{% translate "Leaving takes you out of the crew and gives back any place held for you. What you added to the crew's hours stays." %}</p>
+  <form method="post" action="{% url 'crews:leave' pk=crew.pk %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Leave the crew" %}</button></form>
+</section>
+<p class="aside"><a href="{% url 'crews:mine' %}">{% translate "Back to your crews" %}</a></p>
+{% endblock %}

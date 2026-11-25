@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from django.db.models import Count
 from django.utils.translation import gettext as _
 
+from apps.crews import holds
 from apps.events import causes, skills
 from apps.events.models import Event, RoleSkill
 from apps.nearme import places
@@ -67,10 +68,12 @@ def for_ids(ids, find, user):
     """The cards of these opportunities, in this order."""
     found = {
         event.pk: event
-        for event in Event.objects.filter(pk__in=ids)
-        .select_related("org")
-        .prefetch_related("causes")
-        .annotate(taken=Count("signups"))
+        for event in holds.annotate_held(
+            Event.objects.filter(pk__in=ids)
+            .select_related("org")
+            .prefetch_related("causes")
+            .annotate(taken=Count("signups"))
+        )
     }
     by_event = {}
     for event_id, key in RoleSkill.objects.filter(role__event_id__in=ids).values_list(

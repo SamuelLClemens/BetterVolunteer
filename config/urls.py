@@ -65,6 +65,7 @@ urlpatterns += i18n_patterns(
     path("", include("apps.bizpage.urls")),
     path("", include("apps.company.urls")),
     path("", include("apps.gethelp.urls")),
+    path("", include("apps.crews.urls")),
 )
 # The sandbox tools exist only when config/settings/sandbox.py is the settings module (slice SB1); production never builds these addresses.
 if getattr(settings, "BV_SANDBOX", False):

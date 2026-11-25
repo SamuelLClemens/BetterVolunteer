@@ -105,6 +105,15 @@ PEOPLE = [
         "Austin",
         staff=True,
     ),
+    Person(
+        "cleo",
+        "Crew volunteer",
+        "Crews and bring a buddy: a place held by her crew, a waiting list, the share links.",
+        "crew.volunteer@example.com",
+        "Cleo Crew",
+        "US",
+        "Brooklyn",
+    ),
 ]
 
 # Supporting cast (also made up): volunteers and owners who fill the world around the six.
@@ -196,6 +205,13 @@ EXTRAS += [
         "Brooklyn",
         start="nonprofit",
     )
+]
+
+# SO1: Cleo's crew mates and one more neighbour, in Brooklyn with no hours at all, so no benefit or level changes (apps/sandbox/seeds/s76_crews.py). They never sign in.
+EXTRAS += [
+    Person("priya", "Volunteer", "", "priya.patel@example.com", "Priya Patel", "US", "Brooklyn"),
+    Person("marco", "Volunteer", "", "marco.silva@example.com", "Marco Silva", "US", "Brooklyn"),
+    Person("tess", "Volunteer", "", "tess.tran@example.com", "Tess Tran", "US", "Brooklyn"),
 ]
 
 BY_KEY = {p.key: p for p in [*PEOPLE, *EXTRAS]}

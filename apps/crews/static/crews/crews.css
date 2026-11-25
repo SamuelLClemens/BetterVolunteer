@@ -1,0 +1,68 @@
+/* Crews and bring a buddy (slice SO1): the crew pages, the invitation and share links, and the panel on a volunteer day's page. Colours and sizes from tokens.css; logical properties only. */
+.crew-list,
+.crew-days,
+.crew-states {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0 0 var(--s-3);
+  padding: 0;
+  list-style: none;
+}
+
+.crew-list > li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-3);
+  align-items: center;
+  justify-content: space-between;
+  padding-block-end: var(--s-3);
+  border-block-end: 1px solid var(--border);
+}
+
+.crew-days > li {
+  padding-block-end: var(--s-3);
+  border-block-end: 1px solid var(--border);
+}
+
+.crew-states {
+  gap: var(--s-1);
+  margin-block: var(--s-2) 0;
+  padding-inline-start: var(--s-3);
+}
+
+.crew-note {
+  margin-block: var(--s-3);
+}
+
+.crew-card {
+  display: grid;
+  gap: var(--s-3);
+  margin-block: var(--s-3);
+  padding: var(--s-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.crew-link {
+  display: grid;
+  gap: var(--s-1);
+  margin: 0;
+}
+
+.crew-link input {
+  inline-size: 100%;
+  box-sizing: border-box;
+}
+
+.crew-share li {
+  list-style: none;
+}
+
+.crew-share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: var(--s-3) 0;
+  padding: 0;
+  list-style: none;
+}
