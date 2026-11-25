@@ -17,6 +17,14 @@ AUSTIN = {"latitude": Decimal("30.267200"), "longitude": Decimal("-97.743100")}
 DALLAS = {"latitude": Decimal("32.776700"), "longitude": Decimal("-96.797000"), "city": "Dallas"}
 
 
+@pytest.fixture(autouse=True)
+def early_in_the_month(monkeypatch):
+    """The `days` fixture puts its days on the 25th of the month, so on the real clock eight tests failed from the 25th to the end of every month (the days were already past). The clock stands on the 10th, noon UTC, of the real month instead."""
+    real = timezone.now()
+    now = real.replace(day=10, hour=12, minute=0, second=0, microsecond=0)
+    monkeypatch.setattr(timezone, "now", lambda: now)
+
+
 def month_text():
     today = timezone.localdate()
     return f"{today.year:04d}-{today.month:02d}"

@@ -1,0 +1,7 @@
+{# The services a nonprofit lists, on its public page (NP3; legal items 91 (a), 182 to 185), drawn by {% services_section org %}: each in the nonprofit's own words under the line that Better Volunteer did not check it. Nothing while the switch is off or the nonprofit lists none. #}
+{% load i18n %}{% if listings %}<section class="section org-body help-services" aria-labelledby="help-title">
+  <h2 id="help-title">{% translate "Services" %}</h2>
+  <p class="help-note">{% translate "This nonprofit lists these in its own words. Better Volunteer does not check them, so call before you go." %}</p>
+  <ul class="help-list">{% for listing in listings %}{% include "gethelp/_listing.html" %}{% endfor %}</ul>
+  {% if search_url %}<p class="help-note"><a href="{{ search_url }}">{% translate "Look for other help near you" %}</a></p>{% endif %}
+</section>{% endif %}

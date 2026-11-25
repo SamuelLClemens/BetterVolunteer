@@ -1,9 +1,9 @@
 {# An organization's public page: name, summary, about, where it is and its website; volunteer days and rewards fill in as their slices arrive. #}
 {% extends "core/base.html" %}
-{% load i18n static ratings messaging_tags sponsor_slots %}
+{% load i18n static ratings messaging_tags sponsor_slots gethelp %}
 {% block title %}{{ org.name }} · {{ block.super }}{% endblock %}
 {% block description %}{{ org.summary|default:org.name }}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}"><link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'ratings/ratings.css' %}"><link rel="stylesheet" href="{% static 'orgs/rich.css' %}">{% if org.kind == "business" %}<link rel="stylesheet" href="{% static 'bizpage/bizpage.css' %}"><link rel="stylesheet" href="{% static 'company/company.css' %}">{% endif %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}"><link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'ratings/ratings.css' %}"><link rel="stylesheet" href="{% static 'orgs/rich.css' %}">{% if org.kind == "business" %}<link rel="stylesheet" href="{% static 'bizpage/bizpage.css' %}"><link rel="stylesheet" href="{% static 'company/company.css' %}">{% endif %}{% help_styles org %}{% endblock %}
 {% block content %}
 <section class="page-head {% if org.kind == 'nonprofit' %}for-nonprofits{% else %}for-businesses{% endif %}" aria-labelledby="page-title">
   {% if extras and extras.logo %}<div class="org-mark"><img class="org-logo" src="{{ extras.logo }}" alt="" width="80" height="80" decoding="async"></div>{% endif %}
@@ -47,6 +47,7 @@
     <a href="{% url 'events:list' %}">{% translate "Find volunteer opportunities near you" %}</a>
   </div>
 </section>{% endif %}
+{% services_section org %}
 {% if extras and extras.sponsored %}{% include "bizpage/_sponsored.html" with sponsored=extras.sponsored %}{% endif %}
 {% if extras and extras.growth %}{% include "bizpage/_growth.html" with growth=extras.growth %}{% endif %}
 {% if extras and extras.company %}{% include "company/_sections.html" with company=extras.company %}{% endif %}

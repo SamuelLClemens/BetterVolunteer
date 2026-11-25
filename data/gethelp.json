@@ -1,0 +1,61 @@
+{
+  "_status": "DRAFT: founder to confirm (legal item 91 and items 182 to 188; both switches are OFF; the three lists and the crisis lines are drafts)",
+  "_about": "Get help (slice NP3, apps/gethelp). services_enabled: the owners and admins of an approved nonprofit list the services it offers (what, who may use it, languages, accessibility, how to reach it) and its page shows them, each under the line that the nonprofit listed it and Better Volunteer did not check it (items 91 (a), 182 to 185, 187). search_enabled: the Get help search by need, area, language and accessibility; it works signed out, sets no cookie, counts no visit, writes nothing and always shows the country's crisis lines (items 91 (b), 185, 186); it needs services_enabled too. needs, languages and access are the lists a service and the search use: a key is saved on every service, so never reuse a key for another meaning; to add or rename an entry edit its label and run: uv run python scripts/i18n.py extract gethelp. crisis lists each country's lines for the top of every search page: confirm every name and number before the search goes ON (item 186). max_services caps one nonprofit's list, max_results caps one results page, stale_days is how long a listing may stand unchanged before it says 'Not updated for a long time'.",
+  "services_enabled": false,
+  "search_enabled": false,
+  "max_services": 15,
+  "max_results": 60,
+  "stale_days": 365,
+  "needs": [
+    {"key": "food", "label": "Food"},
+    {"key": "housing", "label": "Housing and shelter"},
+    {"key": "health", "label": "Health care"},
+    {"key": "mental_health", "label": "Mental health and counselling"},
+    {"key": "legal", "label": "Legal help"},
+    {"key": "money", "label": "Money, bills and benefits"},
+    {"key": "work", "label": "Jobs and training"},
+    {"key": "family", "label": "Children and families"},
+    {"key": "older_adults", "label": "Older adults"},
+    {"key": "disability", "label": "Disability support"},
+    {"key": "newcomers", "label": "Newcomers and refugees"},
+    {"key": "safety", "label": "Safety and abuse"},
+    {"key": "learning", "label": "Learning and school help"},
+    {"key": "goods", "label": "Clothing and household items"}
+  ],
+  "languages": [
+    {"key": "en", "label": "English"},
+    {"key": "es", "label": "Spanish"},
+    {"key": "he", "label": "Hebrew"},
+    {"key": "ar", "label": "Arabic"},
+    {"key": "ru", "label": "Russian"},
+    {"key": "fr", "label": "French"},
+    {"key": "pt", "label": "Portuguese"},
+    {"key": "zh", "label": "Chinese"},
+    {"key": "hi", "label": "Hindi"},
+    {"key": "vi", "label": "Vietnamese"},
+    {"key": "ko", "label": "Korean"},
+    {"key": "tl", "label": "Tagalog"},
+    {"key": "ht", "label": "Haitian Creole"},
+    {"key": "am", "label": "Amharic"},
+    {"key": "uk", "label": "Ukrainian"},
+    {"key": "yi", "label": "Yiddish"}
+  ],
+  "access": [
+    {"key": "wheelchair", "label": "Wheelchair accessible"},
+    {"key": "sign_language", "label": "Sign language"},
+    {"key": "interpreter", "label": "Interpreter on request"},
+    {"key": "large_print", "label": "Large print or braille"},
+    {"key": "hearing_loop", "label": "Hearing loop"},
+    {"key": "quiet", "label": "Quiet or low-sensory space"},
+    {"key": "remote", "label": "By phone or online"},
+    {"key": "transit", "label": "Near public transport"}
+  ],
+  "crisis": {
+    "US": [
+      {"name": "988 Suicide & Crisis Lifeline", "number": "988", "what": {"label": "Call or text 988 for support in a crisis."}}
+    ],
+    "IL": [
+      {"name": "ERAN, emotional first aid", "number": "1201", "what": {"label": "Call 1201 for emotional support in a crisis."}}
+    ]
+  }
+}

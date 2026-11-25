@@ -1,0 +1,11 @@
+{# The country's crisis lines (NP3, legal item 91 (b)): at the top of every state of the Get help search, from data/gethelp.json (DRAFT). #}
+{% load i18n %}
+<aside class="section help-top" aria-labelledby="crisis-title">
+  <div class="help-crisis">
+    <h2 id="crisis-title">{% translate "In a crisis, talk to someone now" %}</h2>
+    <ul class="help-lines">
+      {% for line in crisis %}<li><span class="help-line-name">{{ line.name }}</span> <a class="help-number" href="tel:{{ line.tel }}" dir="ltr">{{ line.number }}</a><span class="help-line-what">{{ line.what }}</span></li>{% endfor %}
+    </ul>
+    <p class="help-note">{% translate "If someone is in immediate danger, call your local emergency number." %}</p>
+  </div>
+</aside>

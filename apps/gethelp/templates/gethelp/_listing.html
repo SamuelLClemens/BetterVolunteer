@@ -1,0 +1,20 @@
+{# One listing (NP3): the service, its nonprofit, who may use it, the languages, the accessibility, how to reach it, and the line that the nonprofit wrote it and Better Volunteer did not check it. `listing` is a listing.Listing; `with_org` adds the nonprofit's name. #}
+{% load i18n %}
+<li class="card help-card">
+  <h3>{{ listing.name }}</h3>
+  <p class="help-meta">{% if with_org %}<a href="{{ listing.org.get_absolute_url }}">{{ listing.org.name }}</a>{% if listing.org.city %} · <bdi>{{ listing.org.city }}</bdi>{% endif %} · {% endif %}<span class="chip">{{ listing.need }}</span></p>
+  <p>{{ listing.summary }}</p>
+  <dl class="help-facts">
+    {% if listing.eligibility %}<div><dt>{% translate "Who can use it" %}</dt><dd>{{ listing.eligibility }}</dd></div>{% endif %}
+    {% if listing.languages %}<div><dt>{% translate "Languages" %}</dt><dd>{{ listing.languages|join:", " }}</dd></div>{% endif %}
+    {% if listing.access %}<div><dt>{% translate "Accessibility" %}</dt><dd>{{ listing.access|join:", " }}</dd></div>{% endif %}
+    {% if listing.phone or listing.email or listing.website or listing.how_to_reach %}<div><dt>{% translate "How to reach them" %}</dt><dd>
+      {% if listing.phone %}<span class="help-way" dir="ltr"><a href="tel:{{ listing.phone_href }}">{{ listing.phone }}</a></span>{% endif %}
+      {% if listing.email %}<span class="help-way" dir="ltr"><a href="mailto:{{ listing.email }}">{{ listing.email }}</a></span>{% endif %}
+      {% if listing.website %}<span class="help-way" dir="ltr"><a href="{{ listing.website }}" rel="nofollow ugc noopener noreferrer">{{ listing.site }}</a></span>{% endif %}
+      {% if listing.how_to_reach %}<span class="help-way">{{ listing.how_to_reach }}</span>{% endif %}
+    </dd></div>{% endif %}
+  </dl>
+  <p class="help-source">{{ listing.marking }}{% if listing.source_url %} <a href="{{ listing.source_url }}" rel="nofollow ugc noopener noreferrer">{% translate "Source" %}</a>{% endif %}</p>
+  <p class="help-updated">{% blocktranslate trimmed with day=listing.updated_on|date:"j F Y" %}Last updated {{ day }}.{% endblocktranslate %}{% if listing.stale %} <strong>{{ listing.stale }}</strong>{% endif %}</p>
+</li>

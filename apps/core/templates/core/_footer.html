@@ -1,5 +1,5 @@
 {# Site footer: name, mission line, the doors and links to each live language version the visitor's market offers (for people and search engines) and the country switch. Volunteer opportunities shows to a visitor once their market has days. #}
-{% load i18n %}
+{% load i18n gethelp %}
 <footer class="footer">
   <p class="footer-brand">{% translate "Better Volunteer" %}</p>
   <p>{% translate "Made for volunteers everywhere." %}</p>
@@ -8,6 +8,7 @@
     <li><a href="{% url 'pages:levels' %}">{% translate "Levels" %}</a></li>
     <li><a href="{% url 'pages:nonprofits' %}">{% translate "For nonprofits" %}</a></li>
     <li><a href="{% url 'pages:businesses' %}">{% translate "For businesses" %}</a></li>
+    {% footer_link %}
     <li><a href="{% url 'pages:privacy' %}">{% translate "Privacy" %}</a></li>
     {% if "about" in open_pages %}<li><a href="{% url 'pages:about' %}">{% translate "About" %}</a></li>{% endif %}
     {% if "terms" in open_pages %}<li><a href="{% url 'pages:terms' %}">{% translate "Terms" %}</a></li>{% endif %}
