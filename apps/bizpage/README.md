@@ -10,5 +10,6 @@ What a business adds to its public page `/o/<org>/` and the pages that read it. 
 - Directory (`directory.py`, `views.give_back`): one country at a time (the market, M1), grouped by `apps/orgs/metros.py`, a higher tier first then the name; `?metro=` lists one metro in full.
 - Sticker (`sticker.py`, `views.window`): printable page; the QR code (`apps/checkin/rotating.svg`) holds the page's plain address and nothing else.
 - Growth (BZ3; `growth.py` counts, `report.py` applies the floor, `csvfile.py`, `_growth.html`): the team's figures from the card scans and the ledger over `growth_window_days`; every figure that rests on fewer than 10 different people is hidden, and `report.py` is the one place that is decided; a CSV at `/o/<org>/manage/growth.csv`.
+- Company volunteering (BZ2): `public.extras` adds `company` from `apps/company/page.py`; the sections are `apps/company/templates/company/_sections.html`; its switches are `data/company.json` (see `apps/company/README.md`).
 - Sponsored list (`_sponsored.html`): the days and quests the business sponsors, from `apps/sponsors/sponsored.py` `listing` (items 169 and 170; switches in `data/revenue.json`).
 - Tests: `tests/` (config, tiers, pictures, page, directory, sticker, growth, growth_report, growth_page) and `apps/benefits/tests/test_wall_logo.py`. Notes for the next slices: `NOTES.md`.

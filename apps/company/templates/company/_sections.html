@@ -1,0 +1,29 @@
+{# What company volunteering adds to a business's page (BZ2): the volunteer grant pledge, the team's volunteering as counts for anyone, the invitation to join and, for the team only, its own counts. Include with `company` (page.sections); `org` is the page's business. #}
+{% load i18n %}
+{% if company.grant %}<section class="section org-body biz-company" aria-labelledby="grant-title">
+  <h2 id="grant-title">{% translate "Volunteer grant" %}</h2>
+  <p>{% blocktranslate trimmed with rate=company.grant.rate %}This business pledges {{ rate }} for each verified hour its colleagues volunteer at a nonprofit in its country.{% endblocktranslate %}</p>
+  <p class="help">{% translate "The business pays the nonprofit directly. Better Volunteer does not handle the money." %}</p>
+</section>{% endif %}
+{% if company.public %}<section class="section org-body biz-company" aria-labelledby="team-public-title">
+  <h2 id="team-public-title">{% translate "Our team volunteers" %}</h2>
+  <p>{% blocktranslate trimmed with people=company.public.people hours=company.public.hours days=company.public.days %}In the last {{ days }} days, {{ people }} colleagues volunteered {{ hours }} verified hours.{% endblocktranslate %}</p>
+  <p>{% blocktranslate trimmed count total=company.public.nonprofits %}They helped {{ total }} nonprofit.{% plural %}They helped {{ total }} nonprofits.{% endblocktranslate %}</p>
+  <p class="help">{% translate "Counts only, from colleagues who chose to count their hours. No names are shown." %}</p>
+</section>{% endif %}
+{% if company.join %}<section class="section org-body biz-company" aria-labelledby="join-title">
+  <h2 id="join-title">{% blocktranslate trimmed with name=org.name %}Work at {{ name }}?{% endblocktranslate %}</h2>
+  {% if company.join.state == "joined" %}<p>{% translate "You are on this business's volunteering team." %}</p>
+  <p><a class="btn btn-outline" href="{% url 'company:mine' org=org.slug %}">{% translate "Open your team page" %}</a></p>
+  {% else %}<p>{% translate "Join your company's volunteering team with your work email address. Joining is your choice: your company sees counts only, never your name." %}</p>
+  <p><a class="btn btn-outline" href="{% url 'company:join' org=org.slug %}">{% if company.join.state == "visitor" %}{% translate "Log in to join the team" %}{% else %}{% translate "Join the team" %}{% endif %}</a></p>{% endif %}
+</section>{% endif %}
+{% if company.team %}<section class="section org-body biz-company biz-growth" aria-labelledby="company-title">
+  <h2 id="company-title">{% translate "Your company's volunteering" %}</h2>
+  <p class="help">{% blocktranslate trimmed with days=company.team.days start=company.team.start_text %}Only your team sees this. It covers the last {{ days }} days, from {{ start }}. It counts colleagues who chose to count their hours and never names them: a figure that rests on fewer than 10 people stays hidden.{% endblocktranslate %}</p>
+  {% for title, rows in company.team.groups %}<div class="card biz-figures">
+    <h3>{{ title }}</h3>
+    <dl class="facts">{% for row in rows %}<div><dt>{{ row.label }}</dt><dd{% if row.cell.state != "value" %} class="is-hidden"{% endif %}>{{ row.cell.text }}</dd></div>{% endfor %}</dl>
+  </div>{% endfor %}
+  <p class="biz-csv"><a class="btn btn-outline" href="{% url 'company:report_csv' org=org.slug %}">{% translate "Download these figures (CSV)" %}</a> <a class="btn btn-outline" href="{% url 'company:manage' org=org.slug %}">{% translate "Set up your team's volunteering" %}</a></p>
+</section>{% endif %}

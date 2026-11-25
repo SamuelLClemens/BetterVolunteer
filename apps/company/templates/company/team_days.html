@@ -1,0 +1,23 @@
+{# The nonprofit's team days (BZ2, item 177): the requests businesses made for its volunteer days, which its owners, admins and coordinators accept or decline, and the accepted days still to come. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Team days" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'company/company.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Team days" %}</h1>
+<p class="auth-intro">{% translate "Businesses can ask to bring their colleagues to one of your volunteer days. Accepting holds no places: their colleagues sign up on the day's page like anyone, and the day's capacity still applies." %}</p>
+{% if not can_decide %}<p class="notice" role="status">{% translate "Only owners, admins and coordinators can answer a request." %}</p>{% endif %}
+<section class="panel" aria-labelledby="waiting-title">
+  <h2 id="waiting-title">{% translate "Waiting for your answer" %}</h2>
+  {% if waiting %}<ul class="company-rows">{% for row in waiting %}<li class="company-row"><span>{% blocktranslate trimmed with name=row.business.name count total=row.expected %}{{ name }} hopes to bring {{ total }} colleague to{% plural %}{{ name }} hopes to bring {{ total }} colleagues to{% endblocktranslate %} <a href="{{ row.event.get_absolute_url }}">{{ row.event.title }}</a><br><span class="help"><bdi>{{ row.event.local_start|date:"j F Y, H:i" }}</bdi></span></span>
+    {% if can_decide %}<span class="company-actions"><form method="post">{% csrf_token %}<input type="hidden" name="pk" value="{{ row.pk }}"><button class="btn btn-primary" type="submit" name="action" value="accept">{% translate "Accept" %}</button> <button class="btn btn-outline" type="submit" name="action" value="decline">{% translate "Decline" %}</button></form></span>{% endif %}</li>{% endfor %}</ul>
+  {% else %}<p>{% translate "No request is waiting." %}</p>{% endif %}
+</section>
+<section class="panel" aria-labelledby="accepted-title">
+  <h2 id="accepted-title">{% translate "Accepted team days" %}</h2>
+  {% if accepted %}<ul class="company-rows">{% for row in accepted %}<li class="company-row"><span>{{ row.business.name }} · <a href="{{ row.event.get_absolute_url }}">{{ row.event.title }}</a><br><span class="help"><bdi>{{ row.event.local_start|date:"j F Y, H:i" }}</bdi></span></span></li>{% endfor %}</ul>
+  {% else %}<p>{% translate "No accepted team day is coming up." %}</p>{% endif %}
+</section>
+<p class="aside"><a href="{% url 'orgs:dashboard' org=org.slug %}">{% translate "Back to your dashboard" %}</a></p>
+{% endblock %}

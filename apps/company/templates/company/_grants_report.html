@@ -1,0 +1,15 @@
+{# The volunteer grants on a nonprofit's hours report (BZ2, items 152 and 178): one card for each pledging business whose counted colleagues' hours here rest on at least 10 people. Include with `lines` (grantlines.Line). #}
+{% load i18n %}
+<section class="panel" aria-labelledby="grants-title">
+  <h2 id="grants-title">{% translate "Company volunteer grants" %}</h2>
+  <p class="help">{% translate "Businesses pledge an amount for each verified hour their colleagues volunteer with you. A business appears here once at least 10 colleagues who chose to count their hours stand behind it, so no one can be picked out. Each business pays you directly: Better Volunteer does not handle the money." %}</p>
+  {% for line in lines %}<div class="card company-grant">
+    <h3><a href="{{ line.business.get_absolute_url }}">{{ line.business.name }}</a></h3>
+    <dl class="facts company-facts">
+      <div><dt>{% translate "Pledged for one verified hour" %}</dt><dd>{{ line.rate }}</dd></div>
+      <div><dt>{% translate "Colleagues" %}</dt><dd>{{ line.people }}</dd></div>
+      <div><dt>{% translate "Hours" %}</dt><dd>{{ line.hours }}</dd></div>
+      <div><dt>{% translate "Pledged amount" %}</dt><dd>{{ line.amount }}</dd></div>
+    </dl>
+  </div>{% endfor %}
+</section>

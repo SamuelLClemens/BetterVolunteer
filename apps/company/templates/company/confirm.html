@@ -1,0 +1,14 @@
+{# The page an emailed link opens (BZ2, item 174): opening it changes nothing, pressing the button joins the team. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Confirm your work address" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'company/company.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Confirm your work address" %} · {{ org.name }}</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>
+<p class="aside"><a href="{% url 'company:join' org=org.slug %}">{% translate "Ask for a new link" %}</a></p>
+{% else %}<p class="auth-intro">{% blocktranslate trimmed with name=org.name %}Press the button to join the volunteering team of {{ name }}. Nothing of yours is shared: your hours do not count until you choose that on your team page.{% endblocktranslate %}</p>
+<form class="form" method="post">{% csrf_token %}<div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Join the team" %}</button></div></form>
+{% endif %}
+{% endblock %}

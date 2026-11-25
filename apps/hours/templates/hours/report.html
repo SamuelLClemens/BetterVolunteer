@@ -2,7 +2,7 @@
 {% extends "core/base.html" %}
 {% load i18n static %}
 {% block title %}{% translate "Hours report" %} · {{ org.name }} · {{ block.super }}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'hours/hours.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'hours/hours.css' %}"><link rel="stylesheet" href="{% static 'company/company.css' %}">{% endblock %}
 {% block main_class %}auth{% endblock %}
 {% block content %}
 <h1>{% translate "Hours report" %} · {{ org.name }}</h1>
@@ -27,6 +27,7 @@
   {% if count %}<p>{% blocktranslate trimmed count count=count with length=length %}{{ count }} entry, {{ length }} in all.{% plural %}{{ count }} entries, {{ length }} in all.{% endblocktranslate %}</p>
   <p><a class="btn btn-primary" href="{% url 'hours:report_csv' org=org.slug %}?start={{ start }}&amp;end={{ end }}">{% translate "Download the file" %}</a></p>
   {% else %}<p>{% translate "No verified hours fall in these dates." %}</p>{% endif %}
-</section>{% endif %}
+</section>
+{% if grants %}{% include "company/_grants_report.html" with lines=grants %}{% endif %}{% endif %}
 <p class="aside"><a href="{% url 'hours:queue' org=org.slug %}">{% translate "Back to verifying hours" %}</a></p>
 {% endblock %}

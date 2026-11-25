@@ -1,0 +1,32 @@
+{
+  "_status": "DRAFT: founder to confirm (legal items 90, 152 and 174 to 178, owner questions 179 to 181; each switch below is one part and all are OFF)",
+  "_about": "Company volunteering and volunteer grants (slice BZ2, apps/company). join_enabled: a colleague may join a business's volunteering team with a work email address, opt-in only (item 174). team_enabled: the team of an approved business reads counts of the verified hours of colleagues who ticked Count my verified hours, its challenges, its paid volunteer time and a CSV; every figure that rests on fewer than 10 people is hidden, a number fixed in code (apps/measures/rules.py) that no file can lower (items 90 and 175). public_enabled: the business page shows anyone how many colleagues volunteered and for how many hours, only when at least 10 people stand behind it (item 176). team_days_enabled: a business proposes a team day to a nonprofit, which accepts or declines (item 177). grants_enabled: a business's volunteer grant pledge shows on its page and to its colleagues, and its total on the nonprofit's hours report; the site never holds or moves the money (items 152 and 178). window_days: how many days back the counts look (7 to 730). max_domains: work domains one business may claim. join_tries_per_day: links one member may ask for in a day. address_tries_per_day: links sent to one address in a day. link_valid_hours: how long an emailed link works. vto_max_hours: the most paid volunteer hours a year a business may state. live_challenges: challenges one business may run at once. team_day_max_expected: the most colleagues one team day may ask for. open_team_days: proposals one business may leave waiting. grant_max_per_hour: the most a pledge may be for one hour, in the smallest unit (cents or agorot). refused_domains: public email providers, shared suffixes and the reserved example names, which no business may claim. A file that cannot be read keeps every part off.",
+  "join_enabled": false,
+  "team_enabled": false,
+  "public_enabled": false,
+  "team_days_enabled": false,
+  "grants_enabled": false,
+  "window_days": 365,
+  "max_domains": 3,
+  "join_tries_per_day": 5,
+  "address_tries_per_day": 3,
+  "link_valid_hours": 24,
+  "vto_max_hours": 80,
+  "live_challenges": 3,
+  "team_day_max_expected": 200,
+  "open_team_days": 10,
+  "grant_max_per_hour": 50000,
+  "refused_domains": [
+    "example.com", "example.org", "example.net",
+    "gmail.com", "googlemail.com", "yahoo.com", "yahoo.co.uk", "yahoo.co.il", "ymail.com", "rocketmail.com",
+    "outlook.com", "hotmail.com", "hotmail.co.uk", "live.com", "msn.com", "passport.com",
+    "aol.com", "icloud.com", "me.com", "mac.com", "proton.me", "protonmail.com", "pm.me",
+    "gmx.com", "gmx.net", "gmx.de", "web.de", "mail.com", "zoho.com", "fastmail.com", "tutanota.com", "tuta.io", "hey.com",
+    "yandex.com", "yandex.ru", "mail.ru", "bk.ru", "inbox.ru", "list.ru", "qq.com", "163.com", "126.com", "sina.com",
+    "naver.com", "daum.net", "hanmail.net",
+    "walla.co.il", "walla.com", "012.net.il", "bezeqint.net", "netvision.net.il", "013.net", "013net.net", "barak.net.il",
+    "zahav.net.il", "actcom.co.il", "inter.net.il",
+    "co.il", "org.il", "ac.il", "gov.il", "muni.il", "net.il", "k12.il", "co.uk", "org.uk", "ac.uk", "gov.uk",
+    "com.au", "org.au", "co.nz", "com.br", "co.za", "co.in", "com.cn"
+  ]
+}

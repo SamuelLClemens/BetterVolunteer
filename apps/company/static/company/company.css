@@ -1,0 +1,82 @@
+/* Company volunteering (slice BZ2): the colleague's, the business team's and the nonprofit's pages and the grant cards on the hours report. Colours and sizes from tokens; logical properties only, so Hebrew lays out right to left. */
+.company-points {
+  margin-block: var(--s-3);
+  padding-inline-start: var(--s-5);
+}
+
+.company-points li {
+  margin-block-end: var(--s-2);
+}
+
+.company-rows {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0 0 var(--s-4);
+  padding: 0;
+  list-style: none;
+}
+
+.company-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-3);
+  align-items: center;
+  justify-content: space-between;
+  padding-block-end: var(--s-3);
+  border-block-end: 1px solid var(--border);
+}
+
+.company-row > span:first-child {
+  flex: 1 1 14rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.company-actions form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.company-grant {
+  margin-block-end: var(--s-3);
+}
+
+.company-grant h3 {
+  margin-block: 0 var(--s-2);
+  overflow-wrap: anywhere;
+}
+
+.biz-company .biz-csv {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.company-facts {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+}
+
+.company-facts > div {
+  display: grid;
+  gap: var(--s-1);
+}
+
+.company-facts dt {
+  color: var(--text-muted);
+  font-size: var(--fs-1);
+}
+
+.company-facts dd {
+  margin: 0;
+  font-size: var(--fs-3);
+  font-weight: var(--fw-strong);
+}
+
+.company-facts dd.is-hidden {
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+  font-weight: normal;
+}

@@ -1,0 +1,62 @@
+{# The business team's page for company volunteering (BZ2): work domains, paid volunteer time, challenges, the volunteer grant pledge and team days, each behind its own switch; owners and admins change, the rest read. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Company volunteering" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'company/company.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Company volunteering" %}</h1>
+<p class="auth-intro">{% translate "Your colleagues join your team by work email and choose for themselves whether their verified hours count. You see counts only, and only once at least 10 colleagues stand behind a figure. You never see a name." %}</p>
+{% if not can_edit %}<p class="notice" role="status">{% translate "Only owners and admins can change these." %}</p>{% endif %}
+{% if current.join_enabled %}<section class="panel" aria-labelledby="domains-title">
+  <h2 id="domains-title">{% translate "Work email domains" %}</h2>
+  <p class="help">{% translate "Colleagues whose work address ends in one of these can join your team. Staff check each domain first." %}</p>
+  {% if domains %}<ul class="company-rows">{% for row in domains %}<li class="company-row"><span dir="ltr">{{ row.domain }}</span> <span class="badge">{% if row.checked %}{% translate "Checked" %}{% else %}{% translate "Waiting for staff" %}{% endif %}</span>
+    {% if can_edit %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="domain_remove"><input type="hidden" name="pk" value="{{ row.pk }}"><button class="btn btn-outline" type="submit">{% translate "Remove" %}</button></form>{% endif %}</li>{% endfor %}</ul>
+  {% else %}<p>{% translate "No domain yet." %}</p>{% endif %}
+  {% if can_edit %}<form class="form" method="post">{% csrf_token %}<input type="hidden" name="action" value="domain_add">
+    <div class="field"><label for="domain">{% translate "Your company's domain" %}</label><input id="domain" type="text" name="domain" inputmode="url" autocapitalize="none" autocomplete="off" placeholder="acme.com" dir="ltr" required></div>
+    <button class="btn btn-primary" type="submit">{% translate "Add the domain" %}</button></form>{% endif %}
+</section>{% endif %}
+{% if current.team_enabled %}<section class="panel" aria-labelledby="vto-title">
+  <h2 id="vto-title">{% translate "Paid volunteer time" %}</h2>
+  <p class="help">{% translate "The paid hours a year you offer each colleague for volunteering. Colleagues see it next to their own verified hours, and you see the share the team used. We do not enforce it or record any pay. Type 0 to remove it." %}</p>
+  {% if can_edit %}<form class="form" method="post">{% csrf_token %}<input type="hidden" name="action" value="time_off">
+    <div class="field"><label for="hours">{% translate "Paid hours a year for each colleague" %}</label><input id="hours" type="number" name="hours" min="0" max="{{ most_hours }}" value="{{ hours }}" required></div>
+    <button class="btn btn-primary" type="submit">{% translate "Save" %}</button></form>
+  {% else %}<p>{{ hours }}</p>{% endif %}
+</section>
+<section class="panel" aria-labelledby="goals-title">
+  <h2 id="goals-title">{% translate "Team challenges" %}</h2>
+  <p class="help">{% translate "A goal of verified hours for your team between two days. Progress shows once at least 10 colleagues stand behind it." %}</p>
+  {% if challenges %}<ul class="company-rows">{% for row in challenges %}<li class="company-row"><span>{% blocktranslate trimmed with name=row.name count total=row.goal_hours %}{{ name }}: goal {{ total }} hour{% plural %}{{ name }}: goal {{ total }} hours{% endblocktranslate %}<br><span class="help"><bdi>{{ row.starts_on|date:"j M Y" }} – {{ row.ends_on|date:"j M Y" }}</bdi></span></span>
+    {% if can_edit %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="challenge_remove"><input type="hidden" name="pk" value="{{ row.pk }}"><button class="btn btn-outline" type="submit">{% translate "Remove" %}</button></form>{% endif %}</li>{% endfor %}</ul>{% endif %}
+  {% if can_edit %}<form class="form" method="post">{% csrf_token %}<input type="hidden" name="action" value="challenge_add">
+    <div class="field"><label for="challenge-name">{% translate "Name" %}</label><input id="challenge-name" type="text" name="name" maxlength="60" required></div>
+    <div class="field"><label for="challenge-goal">{% translate "Goal in verified hours" %}</label><input id="challenge-goal" type="number" name="goal" min="1" required></div>
+    <div class="field"><label for="challenge-first">{% translate "First day" %}</label><input id="challenge-first" type="date" name="starts_on" value="{{ today }}" required></div>
+    <div class="field"><label for="challenge-last">{% translate "Last day" %}</label><input id="challenge-last" type="date" name="ends_on" required></div>
+    <button class="btn btn-primary" type="submit">{% translate "Add the challenge" %}</button></form>{% endif %}
+</section>{% endif %}
+{% if current.grants_enabled %}<section class="panel" aria-labelledby="grant-title">
+  <h2 id="grant-title">{% translate "Volunteer grant" %}</h2>
+  <p class="help">{% translate "Pledge an amount for each verified hour your colleagues volunteer at a nonprofit in your country. You pay the nonprofits yourself: Better Volunteer shows the pledge and its total and never holds or moves money. Only hours of colleagues who chose to count them are included." %}</p>
+  {% if live %}<p>{% blocktranslate trimmed with rate=rate %}Your pledge: {{ rate }} for each verified hour.{% endblocktranslate %}</p>{% else %}<p>{% translate "No pledge yet." %}</p>{% endif %}
+  {% if can_edit %}<form class="form" method="post">{% csrf_token %}<input type="hidden" name="action" value="grant_set">
+    <div class="field"><label for="amount">{% translate "Amount for one verified hour" %}</label><input id="amount" type="text" name="amount" inputmode="decimal" autocomplete="off" placeholder="15" dir="ltr" required></div>
+    <button class="btn btn-primary" type="submit">{% if live %}{% translate "Change the pledge from today" %}{% else %}{% translate "Make the pledge" %}{% endif %}</button></form>
+  {% if live %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="grant_end"><button class="btn btn-outline" type="submit">{% translate "End the pledge" %}</button></form>{% endif %}{% endif %}
+</section>{% endif %}
+{% if current.team_days_enabled %}<section class="panel" aria-labelledby="days-title">
+  <h2 id="days-title">{% translate "Team days" %}</h2>
+  <p class="help">{% translate "Ask a nonprofit to take your colleagues on one of its volunteer days. Its team accepts or declines. Accepting holds no places: colleagues sign up on the day's page. Only the nonprofit and your colleagues see your name on it." %}</p>
+  {% if days %}<ul class="company-rows">{% for row in days %}<li class="company-row"><span><a href="{{ row.event.get_absolute_url }}">{{ row.event.title }}</a> · {{ row.event.org.name }}<br><span class="help"><bdi>{{ row.event.local_start|date:"j F Y, H:i" }}</bdi> · {{ row.get_state_display }} · {{ row.expected }}</span></span>
+    {% if can_edit and row.state == "proposed" or can_edit and row.state == "accepted" %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="day_withdraw"><input type="hidden" name="pk" value="{{ row.pk }}"><button class="btn btn-outline" type="submit">{% translate "Withdraw" %}</button></form>{% endif %}</li>{% endfor %}</ul>{% endif %}
+  {% if can_edit %}{% if choices %}<form class="form" method="post">{% csrf_token %}<input type="hidden" name="action" value="day_propose">
+    <div class="field"><label for="day-event">{% translate "Volunteer day" %}</label><select id="day-event" name="event" required>{% for day in choices %}<option value="{{ day.pk }}">{{ day.title }} · {{ day.org.name }} · {{ day.local_start|date:"j M Y" }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="day-expected">{% translate "How many colleagues you hope to bring" %}</label><input id="day-expected" type="number" name="expected" min="1" required></div>
+    <button class="btn btn-primary" type="submit">{% translate "Send the request" %}</button></form>
+  {% else %}<p>{% translate "There is no open volunteer day to ask about right now." %}</p>{% endif %}{% endif %}
+</section>{% endif %}
+<p class="aside"><a href="{% url 'orgs:page' org=org.slug %}">{% translate "See how your public page looks" %}</a></p>
+{% endblock %}

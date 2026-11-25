@@ -1,5 +1,5 @@
 {# Nonprofit centre: what happens next while the registration waits (L8a), a card asking a church or agency for its document while it waits, days of today and later with sign-up counts and the live check-in board, recently verified hours, and a card for the team. Every empty state names the next step. #}
-{% load i18n hours %}
+{% load i18n hours company %}
 {% if waiting %}{% include "orgs/_dash_waiting.html" %}{% endif %}
 {% if proof_asked %}<section class="home-centre card home-card" aria-labelledby="proof-title">
   <h2 id="proof-title">{% translate "Show us who you are" %}</h2>
@@ -33,4 +33,5 @@
   <h2 id="team-title">{% translate "Your team" %}</h2>
   <p>{% blocktranslate trimmed with count=people %}People on the team: {{ count }}{% endblocktranslate %}</p>
   <a class="home-link" href="{% url "orgs:team" org=org.slug %}">{% translate "See the team" %}</a>
+  {% company_links org %}
 </section>
