@@ -1,0 +1,186 @@
+/* Get help (slice NP3): the crisis lines, the need and area chips, the listing cards and the team's list. Colours and sizes from tokens; logical properties only. */
+.help-crisis {
+  padding: var(--s-4);
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+.help-top {
+  padding-block-end: 0;
+}
+
+.help-crisis h2 {
+  margin-block: 0 var(--s-3);
+  font-size: var(--fs-2);
+  text-align: start;
+}
+
+.help-needs,
+.help-areas,
+.help-more,
+.help-count {
+  padding-block: var(--s-5);
+}
+
+.help-needs > h2,
+.help-areas > h2 {
+  margin-block-end: var(--s-3);
+  font-size: var(--fs-2);
+  text-align: start;
+}
+
+.help-lines {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0 0 var(--s-3);
+  padding: 0;
+  list-style: none;
+}
+
+.help-lines li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-3);
+}
+
+.help-line-name {
+  font-weight: var(--fw-strong);
+}
+
+.help-number {
+  font-size: var(--fs-3);
+  font-weight: var(--fw-strong);
+}
+
+.help-line-what {
+  flex: 1 1 100%;
+  color: var(--text-muted);
+}
+
+.help-note {
+  color: var(--text-muted);
+}
+
+.help-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.help-chips a {
+  min-block-size: 2.75rem;
+  padding-inline: var(--s-4);
+  text-decoration: none;
+}
+
+.help-chips a[aria-current] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.help-more summary {
+  padding-block: var(--s-3);
+  font-weight: var(--fw-strong);
+  cursor: pointer;
+}
+
+.help-marks {
+  margin: 0 0 var(--s-4);
+  padding: 0;
+  border: 0;
+}
+
+.help-marks legend {
+  margin-block-end: var(--s-2);
+  font-weight: var(--fw-strong);
+}
+
+.help-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.help-card {
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+  min-inline-size: 0;
+}
+
+.help-card h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.help-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-2);
+  align-items: center;
+}
+
+.help-facts {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+}
+
+.help-facts dt {
+  color: var(--text);
+  font-weight: var(--fw-strong);
+}
+
+.help-facts dd {
+  margin: 0;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.help-way {
+  display: block;
+}
+
+.help-source,
+.help-updated {
+  font-size: var(--fs-0);
+}
+
+.help-rows {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0 0 var(--s-4);
+  padding: 0;
+  list-style: none;
+}
+
+.help-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-3);
+  align-items: center;
+  justify-content: space-between;
+  padding-block-end: var(--s-3);
+  border-block-end: 1px solid var(--border);
+}
+
+.help-row-text {
+  flex: 1 1 14rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.help-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}

@@ -1,0 +1,536 @@
+#
+msgid ""
+msgstr ""
+"Language: de\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/gethelp/forms.py
+msgid "What it helps with"
+msgstr ""
+
+#: apps/gethelp/forms.py
+msgid "Name of the service"
+msgstr ""
+
+#: apps/gethelp/forms.py
+msgid "For example: Weekly food pantry."
+msgstr ""
+
+#: apps/gethelp/forms.py
+msgid "What it offers"
+msgstr ""
+
+#: apps/gethelp/forms.py
+msgid "Two or three plain sentences."
+msgstr ""
+
+#: apps/gethelp/forms.py
+msgid "Who can use it"
+msgstr ""
+
+#: apps/gethelp/forms.py
+msgid "For example: Anyone who lives in the county."
+msgstr ""
+
+#: apps/gethelp/forms.py
+msgid "Languages the service is offered in"
+msgstr ""
+
+#: apps/gethelp/forms.py
+msgid "Accessibility"
+msgstr ""
+
+#: apps/gethelp/forms.py
+msgid "Phone number"
+msgstr ""
+
+#: apps/gethelp/forms.py
+msgid "With the area code."
+msgstr ""
+
+#: apps/gethelp/forms.py
+msgid "Email address"
+msgstr ""
+
+#: apps/gethelp/forms.py
+msgid "Web page of the service"
+msgstr ""
+
+#: apps/gethelp/forms.py
+msgid "Starts with https://"
+msgstr ""
+
+#: apps/gethelp/forms.py
+msgid "Hours and how to come"
+msgstr ""
+
+#: apps/gethelp/forms.py
+msgid "A few words, for example: Tuesdays 9 to 12, no appointment."
+msgstr ""
+
+#: apps/gethelp/forms.py
+msgid "Choose one"
+msgstr ""
+
+#: apps/gethelp/listing.py
+msgid "From the nonprofit's public sources, not checked by Better Volunteer."
+msgstr ""
+
+#: apps/gethelp/listing.py
+msgid "Listed by the nonprofit, not checked by Better Volunteer."
+msgstr ""
+
+#: apps/gethelp/listing.py
+msgid "Not updated for a long time. Check before you go."
+msgstr ""
+
+#: apps/gethelp/manageviews.py
+msgid "Your service is saved."
+msgstr ""
+
+#: apps/gethelp/manageviews.py
+msgid "The service was removed."
+msgstr ""
+
+#: apps/gethelp/models.py
+msgid "Listed by the nonprofit"
+msgstr ""
+
+#: apps/gethelp/models.py
+msgid "From its public sources"
+msgstr ""
+
+#: apps/gethelp/models.py
+msgid "Use a need from the list in data/gethelp.json."
+msgstr ""
+
+#: apps/gethelp/models.py
+msgid "Use only the language keys of data/gethelp.json."
+msgstr ""
+
+#: apps/gethelp/models.py
+msgid "Use only the accessibility keys of data/gethelp.json."
+msgstr ""
+
+#: apps/gethelp/models.py
+msgid "Add the address of the public source."
+msgstr ""
+
+#: apps/gethelp/services.py
+msgid "Use at most %(n)s characters."
+msgstr ""
+
+#: apps/gethelp/services.py
+msgid "Choose what the service helps with."
+msgstr ""
+
+#: apps/gethelp/services.py
+msgid "Give the service a name."
+msgstr ""
+
+#: apps/gethelp/services.py
+msgid "Say what the service offers."
+msgstr ""
+
+#: apps/gethelp/services.py
+msgid "Choose languages from the list."
+msgstr ""
+
+#: apps/gethelp/services.py
+msgid "Choose accessibility marks from the list."
+msgstr ""
+
+#: apps/gethelp/services.py
+msgid "Write a full phone number, with the area code."
+msgstr ""
+
+#: apps/gethelp/services.py
+msgid "Write an email address that a person reads."
+msgstr ""
+
+#: apps/gethelp/services.py
+msgid "Write the address of a web page, for example https://example.org/help"
+msgstr ""
+
+#: apps/gethelp/services.py
+msgid "Add at least one way to reach you: a phone number, an email address, a web page or a few words."
+msgstr ""
+
+#: apps/gethelp/services.py
+msgid "Services cannot be listed on this page."
+msgstr ""
+
+#: apps/gethelp/services.py
+msgid "You can list services once your nonprofit is approved."
+msgstr ""
+
+#: apps/gethelp/services.py
+msgid "Only an owner or an admin can change the services."
+msgstr ""
+
+#: apps/gethelp/services.py
+msgid "You already list a service with this name."
+msgstr ""
+
+#: apps/gethelp/services.py
+msgid "You can list up to %(n)s services. Remove one to add another."
+msgstr ""
+
+#: apps/gethelp/services.py
+msgid "That service is not on your list."
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/_crisis.html
+msgid "In a crisis, talk to someone now"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/_crisis.html
+msgid "If someone is in immediate danger, call your local emergency number."
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/_dash_link.html
+msgid "List your services"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/_dash_link.html
+msgid "Services you list: %(total)s"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/_footer_link.html
+msgid "Get help"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/_listing.html
+msgid "Languages"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/_listing.html
+msgid "How to reach them"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/_listing.html
+msgid "Source"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/_listing.html
+msgid "Last updated %(day)s."
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/_services.html
+msgid "Services"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/_services.html
+msgid "This nonprofit lists these in its own words. Better Volunteer does not check them, so call before you go."
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/_services.html
+msgid "Look for other help near you"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "Change a service"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "List a service"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "Back to your services"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "Write only what you want the public to read, in your own words. Never type a confidential address, such as a shelter's: say how people reach you instead."
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "Save"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Services you list"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Back to the dashboard"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "See how your public page looks"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "People read these on your public page. Write them in your own words: Better Volunteer does not check them and says so beside each one."
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "They also appear in the Get help search."
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Staff copied this from your public sources. Change it to make it your own words."
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Staff hid it: the public does not see it."
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Change"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Remove"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "No service is listed yet"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Say what your nonprofit offers, who can use it and how to reach you."
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Only owners and admins can change the services."
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "You can list up to %(limit)s services."
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Services that nonprofits list near you: food, housing, health care, legal help and more. Call before you go."
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Find services that nonprofits list near you. They write their own listings and Better Volunteer does not check them, so call before you go."
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "What do you need help with?"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Anything"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Where?"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "All areas"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Language and accessibility"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Language"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Any language"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Show services"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Other places"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "No service is listed for this yet"
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Try another need or area, or leave the language and accessibility open."
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Choose what you need to see the services nonprofits list near you."
+msgstr ""
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "%(total)s service is listed."
+msgid_plural "%(total)s services are listed."
+msgstr[0] ""
+msgstr[1] ""
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Showing the first %(shown)s. Choose a need, an area or a language to narrow the list."
+msgstr ""
+
+#: data/gethelp.json
+msgid "Food"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Housing and shelter"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Health care"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Mental health and counselling"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Legal help"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Money, bills and benefits"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Jobs and training"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Children and families"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Older adults"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Disability support"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Newcomers and refugees"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Safety and abuse"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Learning and school help"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Clothing and household items"
+msgstr ""
+
+#: data/gethelp.json
+msgid "English"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Spanish"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Hebrew"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Arabic"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Russian"
+msgstr ""
+
+#: data/gethelp.json
+msgid "French"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Portuguese"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Chinese"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Hindi"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Vietnamese"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Korean"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Tagalog"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Haitian Creole"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Amharic"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Ukrainian"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Yiddish"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Wheelchair accessible"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Sign language"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Interpreter on request"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Large print or braille"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Hearing loop"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Quiet or low-sensory space"
+msgstr ""
+
+#: data/gethelp.json
+msgid "By phone or online"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Near public transport"
+msgstr ""
+
+#: data/gethelp.json
+msgid "988 Suicide & Crisis Lifeline"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Call or text 988 for support in a crisis."
+msgstr ""
+
+#: data/gethelp.json
+msgid "ERAN, emotional first aid"
+msgstr ""
+
+#: data/gethelp.json
+msgid "Call 1201 for emotional support in a crisis."
+msgstr ""

@@ -1,0 +1,2 @@
+{# The team's link to its services, on a nonprofit's dashboard (NP3), drawn by {% help_link org %}; nothing while the switch is off. #}
+{% load i18n %}{% if url %}<p class="aside"><a href="{{ url }}">{% if count %}{% blocktranslate trimmed with total=count %}Services you list: {{ total }}{% endblocktranslate %}{% else %}{% translate "List your services" %}{% endif %}</a></p>{% endif %}

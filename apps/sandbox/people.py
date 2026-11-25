@@ -184,4 +184,18 @@ EXTRAS += [
     for n in range(1, COLLEAGUES + 1)
 ]
 
+# NP3: the owner of Brooklyn Neighbors Pantry, a made-up nonprofit in a listed launch metro (the other American ones are in Austin, which is in none), so the Get help search has an area to show (apps/sandbox/seeds/s72_gethelp.py). Rosa never signs in.
+EXTRAS += [
+    Person(
+        "rosa",
+        "Pantry owner",
+        "",
+        "rosa.pantry@example.com",
+        "Rosa Pantry",
+        "US",
+        "Brooklyn",
+        start="nonprofit",
+    )
+]
+
 BY_KEY = {p.key: p for p in [*PEOPLE, *EXTRAS]}

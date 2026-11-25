@@ -1,0 +1,15 @@
+{# One form to list or change a service (NP3, OFF): owners and admins only; the rules are in services.py. #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% if row %}{% translate "Change a service" %}{% else %}{% translate "List a service" %}{% endif %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% if row %}{% translate "Change a service" %}{% else %}{% translate "List a service" %}{% endif %}</h1>
+<p class="aside"><a href="{% url 'gethelp:manage' org=org.slug %}">{% translate "Back to your services" %}</a></p>
+<p class="auth-intro">{% translate "Write only what you want the public to read, in your own words. Never type a confidential address, such as a shelter's: say how people reach you instead." %}</p>
+<form class="form" method="post">
+  {% csrf_token %}
+  {% include "accounts/_fields.html" %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Save" %}</button></div>
+</form>
+{% endblock %}

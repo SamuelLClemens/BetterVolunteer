@@ -1,0 +1,60 @@
+{# Get help (NP3, OFF): the search by need. The country's crisis lines come first in every state; the need and the area are plain links, the language and accessibility one small form, the results are grouped by area. It works signed out, sets no cookie and stores or counts nothing about the search. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Get help" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Services that nonprofits list near you: food, housing, health care, legal help and more. Call before you go." %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'gethelp/gethelp.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <h1 id="page-title">{% translate "Get help" %}</h1>
+  <p class="lead">{% translate "Find services that nonprofits list near you. They write their own listings and Better Volunteer does not check them, so call before you go." %}</p>
+</section>
+
+{% include "gethelp/_crisis.html" %}
+
+<section class="section help-needs" aria-labelledby="need-title">
+  <h2 id="need-title">{% translate "What do you need help with?" %}</h2>
+  <ul class="help-chips">
+    <li><a class="chip" href="{{ any_need.href }}"{% if any_need.active %} aria-current="page"{% endif %}>{% translate "Anything" %}</a></li>
+    {% for need in needs %}<li><a class="chip" href="{{ need.href }}"{% if need.active %} aria-current="page"{% endif %}>{{ need.label }}</a></li>{% endfor %}
+  </ul>
+</section>
+
+{% if areas %}<nav class="section help-areas" aria-labelledby="where-title">
+  <h2 id="where-title">{% translate "Where?" %}</h2>
+  <ul class="help-chips">
+    <li><a class="chip" href="{{ all_areas }}"{% if not query.metro %} aria-current="page"{% endif %}>{% translate "All areas" %}</a></li>
+    {% for area in areas %}<li><a class="chip" href="{{ area.href }}"{% if area.active %} aria-current="page"{% endif %}>{{ area.name }} <bdi>({{ area.count }})</bdi></a></li>{% endfor %}
+  </ul>
+</nav>{% endif %}
+
+{% if searched %}<details class="section help-more"{% if more_open %} open{% endif %}>
+  <summary>{% translate "Language and accessibility" %}</summary>
+  <form class="form" method="get" action="{% url 'gethelp:search' %}">
+    <input type="hidden" name="need" value="{{ query.need }}">
+    {% if query.metro %}<input type="hidden" name="metro" value="{{ query.metro }}">{% endif %}
+    <div class="field">
+      <label for="help-language">{% translate "Language" %}</label>
+      <select id="help-language" name="language">
+        <option value="">{% translate "Any language" %}</option>
+        {% for item in languages %}<option value="{{ item.key }}"{% if item.selected %} selected{% endif %}>{{ item.label }}</option>{% endfor %}
+      </select>
+    </div>
+    <fieldset class="help-marks">
+      <legend>{% translate "Accessibility" %}</legend>
+      {% for item in marks %}<div class="field field-check"><input type="checkbox" id="help-access-{{ item.key }}" name="access" value="{{ item.key }}"{% if item.checked %} checked{% endif %}><label for="help-access-{{ item.key }}">{{ item.label }}</label></div>{% endfor %}
+    </fieldset>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Show services" %}</button></div>
+  </form>
+</details>
+
+{% if result.total %}<p class="section help-count help-note" role="status">{% blocktranslate trimmed count total=result.total %}{{ total }} service is listed.{% plural %}{{ total }} services are listed.{% endblocktranslate %}{% if result.total > result.shown %} {% blocktranslate trimmed with shown=result.shown %}Showing the first {{ shown }}. Choose a need, an area or a language to narrow the list.{% endblocktranslate %}{% endif %}</p>{% endif %}
+{% for group in result.groups %}<section class="section help-group" aria-labelledby="area-{{ group.key }}">
+  <h2 id="area-{{ group.key }}">{% if group.metro %}{{ group.metro.name }}{% else %}{% translate "Other places" %}{% endif %}</h2>
+  <ul class="help-list">{% for listing in group.listings %}{% include "gethelp/_listing.html" with with_org=True %}{% endfor %}</ul>
+</section>{% empty %}<section class="section"><div class="empty" role="status">
+  <h2>{% translate "No service is listed for this yet" %}</h2>
+  <p>{% translate "Try another need or area, or leave the language and accessibility open." %}</p>
+</div></section>{% endfor %}
+{% else %}<section class="section"><p class="help-note">{% translate "Choose what you need to see the services nonprofits list near you." %}</p></section>{% endif %}
+{% endblock %}

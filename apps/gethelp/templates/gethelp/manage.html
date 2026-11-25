@@ -1,0 +1,29 @@
+{# A nonprofit team's list of the services it lists (NP3, OFF): the whole team reads it, owners and admins change it. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Services you list" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'gethelp/gethelp.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Services you list" %}</h1>
+<p class="aside"><a href="{% url 'orgs:dashboard' org=org.slug %}">{% translate "Back to the dashboard" %}</a> · <a href="{% url 'orgs:page' org=org.slug %}">{% translate "See how your public page looks" %}</a></p>
+<p class="auth-intro">{% translate "People read these on your public page. Write them in your own words: Better Volunteer does not check them and says so beside each one." %}{% if search_on %} {% translate "They also appear in the Get help search." %}{% endif %}</p>
+{% if not org.is_approved %}<p class="notice" role="status">{% translate "You can list services once your nonprofit is approved." %}</p>{% endif %}
+{% if listings %}<ul class="help-rows">{% for listing in listings %}<li class="help-row">
+  <div class="help-row-text">
+    <strong>{{ listing.name }}</strong> <span class="chip">{{ listing.need }}</span>
+    <p class="help">{% blocktranslate trimmed with day=listing.updated_on|date:"j F Y" %}Last updated {{ day }}.{% endblocktranslate %}{% if listing.stale %} {{ listing.stale }}{% endif %}{% if listing.source == "public" %} {% translate "Staff copied this from your public sources. Change it to make it your own words." %}{% endif %}{% if listing.hidden %} {% translate "Staff hid it: the public does not see it." %}{% endif %}</p>
+  </div>
+  {% if can_change %}<div class="help-row-actions">
+    <a class="btn btn-ghost" href="{% url 'gethelp:edit' org=org.slug pk=listing.id %}">{% translate "Change" %}</a>
+    <form method="post" action="{% url 'gethelp:remove' org=org.slug pk=listing.id %}">{% csrf_token %}<button class="btn btn-ghost" type="submit">{% translate "Remove" %}</button></form>
+  </div>{% endif %}
+</li>{% endfor %}</ul>
+{% else %}<div class="empty" role="status">
+  <h2>{% translate "No service is listed yet" %}</h2>
+  <p>{% translate "Say what your nonprofit offers, who can use it and how to reach you." %}</p>
+</div>{% endif %}
+{% if can_change and org.is_approved %}<p><a class="btn btn-primary" href="{% url 'gethelp:new' org=org.slug %}">{% translate "List a service" %}</a></p>
+<p class="help">{% blocktranslate trimmed with limit=limit %}You can list up to {{ limit }} services.{% endblocktranslate %}</p>{% endif %}
+{% if not can_change %}<p class="help">{% translate "Only owners and admins can change the services." %}</p>{% endif %}
+{% endblock %}
