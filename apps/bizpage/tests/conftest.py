@@ -88,13 +88,13 @@ def used_by(django_user_model):
             who = django_user_model.objects.create_user(
                 f"member{start + i}@example.com", display_name=f"Member {start + i}"
             )
-            for token in range(uses):
+            for seq in range(uses):
                 Redemption.objects.create(
-                    pledge=pledge, user=who, token_issued=token + 1, discount_percent=5
+                    pledge=pledge, user=who, token_issued=seq + 1, discount_percent=5
                 )
-        for token in range(anonymous):
+        for seq in range(anonymous):
             Redemption.objects.create(
-                pledge=pledge, user=None, token_issued=9000 + token, discount_percent=5
+                pledge=pledge, user=None, token_issued=9000 + seq, discount_percent=5
             )
 
     return make
