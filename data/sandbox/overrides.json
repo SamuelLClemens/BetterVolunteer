@@ -1,5 +1,5 @@
 {
-  "_about": "Slice SB1 (apps/sandbox/overrides.py): the held switches the sandbox forces ON, applied by the data loader only while config/settings/sandbox.py is the settings module (BV_SANDBOX). force_on maps a data file name to the switch paths (dots walk into nested objects) that are set to true. intentionally_excluded lists every other true/false value in data/*.json with the reason it stays as it is; apps/sandbox/tests/test_overrides.py fails for a value that is in neither list, so a later slice that adds a switch must place it here. environment holds the switches that are settings, read by config/settings/sandbox.py. Never force payment, sponsor ads or ad-free membership.",
+  "_about": "Slice SB1 (apps/sandbox/overrides.py): the held switches the sandbox forces ON, applied by the data loader only while config/settings/sandbox.py is the settings module (BV_SANDBOX). force_on maps a data file name to the switch paths (dots walk into nested objects) that are set to true. intentionally_excluded lists every other true/false value in data/*.json with the reason it stays as it is; apps/sandbox/tests/test_overrides.py fails for a value that is in neither list, so a later slice that adds a switch must place it here. environment holds the switches that are settings, read by config/settings/sandbox.py. Never force payment, sponsor ads or ad-free membership. The two sponsored switches of revenue.json (days and quests, slice BZ3) are forced ON because the sandbox shows made-up sponsors only: apps/sponsors/sponsored.py waives ads_enabled under BV_SANDBOX, never on a live site.",
   "environment": {"INVITE_ONLY": false, "NONPROFIT_OPEN": true, "HOURS_REPORT_OPEN": true},
   "force_on": {
     "about": ["about.enabled", "contact.enabled"],
@@ -15,8 +15,9 @@
     "national-days": ["enabled"],
     "nearme": ["enabled"],
     "org_profile": ["enabled"],
-    "business_page": ["images_enabled", "contact_enabled", "directory_enabled", "tiers_enabled", "sticker_enabled"],
+    "business_page": ["images_enabled", "contact_enabled", "directory_enabled", "tiers_enabled", "sticker_enabled", "growth_enabled"],
     "quests": ["enabled", "minors_enabled", "share_enabled"],
+    "revenue": ["sponsored_days_enabled", "sponsored_quests_enabled"],
     "registry_lists": ["lists.nces_schools.enabled", "lists.imls_libraries.enabled", "lists.il_authorities.enabled", "lists.il_schools.enabled"],
     "skills": ["checks_enabled"],
     "supply": ["enabled"],

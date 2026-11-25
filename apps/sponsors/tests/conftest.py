@@ -1,6 +1,10 @@
 """Shared fixtures for sponsors tests: synthetic people at example.com, a business with an owner, an admin and a staff member, and a nonprofit and another business to prove the rules against."""
 
+from dataclasses import replace
+from datetime import timedelta
+
 import pytest
+from django.utils import timezone
 
 from apps.orgs import services as orgs
 from apps.orgs.models import Membership
@@ -47,3 +51,38 @@ def second_shop(shop_owner):
 def pending_shop(db, django_user_model):
     """A business still waiting for approval; its owner may already pick a plan."""
     return orgs.register(make_user(django_user_model, "pia"), {**BUSINESS, "name": "New Deli"})
+
+
+@pytest.fixture
+def sponsored_switch(monkeypatch):
+    """`sponsored_switch(ads_enabled=True, sponsored_days_enabled=True, ...)`: the revenue switches for one test (the rest off); the file stays untouched."""
+    from apps.sponsors import config
+
+    def set_to(**changes):
+        monkeypatch.setattr(config, "switches", lambda: replace(config.Switches(), **changes))
+
+    return set_to
+
+
+@pytest.fixture
+def both_on(sponsored_switch):
+    """Sponsored days and quests on, with the Sponsored slots switch they also need."""
+    sponsored_switch(ads_enabled=True, sponsored_days_enabled=True, sponsored_quests_enabled=True)
+
+
+def sponsor(business, kind="day", target=None, **fields):
+    """A live sponsored item written straight to the row: `target` is the day for a day, the quest id for a quest."""
+    from apps.sponsors.models import SponsoredItem
+
+    today = timezone.localdate()
+    values = {
+        "business": business,
+        "kind": kind,
+        "starts_on": today - timedelta(days=1),
+        "ends_on": today + timedelta(days=30),
+        "host_agreed": True,
+        "active": True,
+        "event": target if kind == "day" else None,
+        "quest": target if kind == "quest" else "",
+    }
+    return SponsoredItem.objects.create(**{**values, **fields})

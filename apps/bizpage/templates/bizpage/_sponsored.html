@@ -1,0 +1,11 @@
+{# What a business sponsors, on its page (BZ3, items 169 and 170): the volunteer days as the usual day cards (each draws its own Sponsored line) and the quests as small cards whose Sponsored line comes from the same tag. Include with `sponsored` (apps/sponsors/sponsored.py `listing`). #}
+{% load i18n sponsored_items %}
+<section class="section org-body biz-sponsored" aria-labelledby="sponsored-title">
+  <h2 id="sponsored-title">{% translate "Sponsored by this business" %}</h2>
+  {% if sponsored.days %}<ul class="days">{% for event in sponsored.days %}{% include "events/_day.html" %}{% endfor %}</ul>{% endif %}
+  {% if sponsored.quests %}<ul class="days">{% for key, label, text in sponsored.quests %}<li class="card day">
+    <h3>{% translate label %}</h3>
+    {% sponsored_quest key %}
+    <p>{% translate text %}</p>
+  </li>{% endfor %}</ul>{% endif %}
+</section>

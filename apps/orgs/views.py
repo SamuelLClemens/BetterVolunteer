@@ -99,7 +99,8 @@ def page(request, org):
         "days": days.public_for_org(org) if org.is_approved else [],
         "jobs": jobs.public_for_org(org),  # [] while J1 is off
         "registry_badge": registry.badge(org),
-        "extras": profile.public(org) or bizpage.extras(org),  # NP1 or BZ1
+        "extras": profile.public(org)
+        or bizpage.extras(org, role, request.user),  # NP1 or BZ1 and BZ3
     }
     key = claim_key(org) if org.is_approved else None
     if key:

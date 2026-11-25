@@ -1,0 +1,11 @@
+{# The growth numbers of a business's team (BZ3, item 168): counts only, each figure hidden until at least 10 people stand behind it. Include with `growth` (report.Report) for a viewer on the team; `org` is the page's business. #}
+{% load i18n %}
+<section class="section org-body biz-growth" aria-labelledby="growth-title">
+  <h2 id="growth-title">{% translate "Your growth numbers" %}</h2>
+  <p class="help">{% blocktranslate trimmed with days=growth.days start=growth.start_text %}Only your team sees this. It covers the last {{ days }} days, from {{ start }}. It counts people and never names them: a figure that rests on fewer than 10 people stays hidden.{% endblocktranslate %}</p>
+  {% for title, rows in growth.groups %}<div class="card biz-figures">
+    <h3>{{ title }}</h3>
+    <dl class="facts">{% for row in rows %}<div><dt>{{ row.label }}</dt><dd{% if row.cell.state != "value" %} class="is-hidden"{% endif %}>{{ row.cell.text }}</dd></div>{% endfor %}</dl>
+  </div>{% endfor %}
+  <p class="biz-csv"><a class="btn btn-outline" href="{% url 'bizpage:growth_csv' org=org.slug %}">{% translate "Download these figures (CSV)" %}</a></p>
+</section>

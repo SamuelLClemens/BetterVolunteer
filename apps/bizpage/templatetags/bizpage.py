@@ -10,7 +10,7 @@ register = template.Library()
 
 @register.inclusion_tag("bizpage/_links.html")
 def biz_links(org):
-    """The team's links for a business: Logo and banner while images are on, Window sticker while the sticker is on."""
+    """The team's links for a business: Logo and banner while images are on, Window sticker while the sticker is on, Growth numbers while they are on."""
     links = []
     if org.kind == "business":
         current = config.settings()
@@ -18,6 +18,8 @@ def biz_links(org):
             links.append((reverse("bizpage:look", args=[org.slug]), "look"))
         if current.sticker_enabled:
             links.append((reverse("bizpage:sticker", args=[org.slug]), "sticker"))
+        if current.growth_enabled and org.is_approved:
+            links.append((org.get_absolute_url() + "#growth-title", "growth"))
     return {"links": links}
 
 

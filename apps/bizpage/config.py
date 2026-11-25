@@ -1,4 +1,4 @@
-"""The business page's switches and tier rules, read once from data/business_page.json (DRAFT; legal items 163 to 167). A file that cannot be read keeps every part off and sets no tier."""
+"""The business page's switches, tier rules and growth window, read once from data/business_page.json (DRAFT; legal items 163 to 168). A file that cannot be read keeps every part off and sets no tier."""
 
 import json
 import logging
@@ -29,13 +29,19 @@ class Settings:
     directory_enabled: bool = False  # /give-back/ exists (item 165)
     tiers_enabled: bool = False  # the Supporter, Partner and Champion label shows (item 166)
     sticker_enabled: bool = False  # the team may print the window sticker (item 167)
+    growth_enabled: bool = (
+        False  # the team sees its growth numbers on the page and may download them (item 168)
+    )
+    growth_window_days: int = 90  # how far back the growth numbers look
     directory_limit: int = 60  # businesses one metro lists before "and more"
     tiers: tuple = ()  # Rule, lowest first
 
 
-def _whole(value, key, low=0):
+def _whole(value, key, low=0, high=None):
     if isinstance(value, bool) or not isinstance(value, int) or value < low:
         raise ValueError(f"{key} must be a whole number of {low} or more")
+    if high is not None and value > high:
+        raise ValueError(f"{key} must be at most {high}")
     return value
 
 
@@ -73,6 +79,8 @@ def settings():
             directory_enabled=data["directory_enabled"] is True,
             tiers_enabled=data["tiers_enabled"] is True,
             sticker_enabled=data["sticker_enabled"] is True,
+            growth_enabled=data["growth_enabled"] is True,
+            growth_window_days=_whole(data["growth_window_days"], "growth_window_days", 1, 730),
             directory_limit=_whole(data["directory_limit"], "directory_limit", 1),
             tiers=_rules(data["tiers"]),
         )

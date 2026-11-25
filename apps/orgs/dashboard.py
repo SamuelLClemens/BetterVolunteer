@@ -100,6 +100,13 @@ def _causes(org):
     return sorted(name for name in (str(cause_names.label(slug)) for slug in slugs) if name)
 
 
+def sponsored_days(org, low, high):
+    """The days a business sponsors in the window (BZ3), or none for a nonprofit or while apps.sponsors is absent."""
+    if org.kind != "business" or not django_apps.is_installed("apps.sponsors"):
+        return []
+    return import_module("apps.sponsors.sponsored").days_of(org, low, high)
+
+
 def month_calendar(org, today, link):
     """This month with a dot on each date the organization has a day; those dates lead to link (when there is one)."""
     month = (today.year, today.month)
@@ -108,7 +115,10 @@ def month_calendar(org, today, link):
     low = datetime.combine(start, time.min, tzinfo=UTC) - timedelta(days=1)  # a venue's clock runs
     high = datetime.combine(end, time.min, tzinfo=UTC) + timedelta(days=2)  # up to a day off UTC
     found = {}
-    for event in org.events.filter(starts_at__gte=low, starts_at__lt=high):
+    for event in [
+        *org.events.filter(starts_at__gte=low, starts_at__lt=high),
+        *sponsored_days(org, low, high),
+    ]:
         local = event.local_start.date()
         if start <= local <= end:
             found.setdefault(local, []).append(event)

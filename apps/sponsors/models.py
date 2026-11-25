@@ -1,4 +1,4 @@
-"""Sponsors: a business's chosen plan and its change log (D1); sponsor slots, their daily counts, ad-free memberships and payment records (S1, OFF in data/revenue.json)."""
+"""Sponsors: a business's chosen plan and its change log (D1); sponsor slots, their daily counts, ad-free memberships and payment records (S1, OFF in data/revenue.json); the volunteer days and quests a business sponsors (BZ3, OFF)."""
 
 from django.conf import settings
 from django.core.validators import URLValidator
@@ -146,3 +146,82 @@ class Payment(models.Model):
 
     def __str__(self):
         return f"{self.kind} {self.amount} {self.currency} · {self.status}"
+
+
+class SponsoredItem(models.Model):
+    """A business that sponsors one volunteer day or one quest (slice BZ3, G8), recorded by staff in the admin after the owner agreed the terms with it outside the site: no price or payment is stored here. It is drawn only through `sponsored.py`, always under the word Sponsored, inside its dates, and never to a signed-in minor or an ad-free member."""
+
+    DAY, QUEST = "day", "quest"
+    KINDS = ((DAY, "Volunteer day"), (QUEST, "Quest"))
+
+    business = models.ForeignKey(
+        "orgs.Organization", on_delete=models.CASCADE, related_name="sponsored_items"
+    )
+    kind = models.CharField(max_length=5, choices=KINDS)
+    event = models.ForeignKey(
+        "events.Event",
+        null=True,
+        blank=True,
+        on_delete=models.CASCADE,
+        related_name="sponsored_items",
+    )  # the day, for kind "day"
+    quest = models.CharField(
+        max_length=40, blank=True
+    )  # the quest's id in data/quests.json, for kind "quest"
+    starts_on = models.DateField()
+    ends_on = models.DateField()
+    host_agreed = models.BooleanField(
+        default=False
+    )  # a day: the nonprofit that holds it agreed to name this sponsor
+    active = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+
+    class Meta:
+        ordering = ["-starts_on", "id"]
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(ends_on__gte=models.F("starts_on")),
+                name="sponsored_item_ends_on_or_after_start",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    models.Q(kind="day", event__isnull=False, quest="")
+                    | (models.Q(kind="quest", event__isnull=True) & ~models.Q(quest=""))
+                ),
+                name="sponsored_item_names_one_target",
+            ),
+            models.UniqueConstraint(
+                fields=["event"],
+                condition=models.Q(kind="day", active=True),
+                name="one_active_sponsor_per_day",
+            ),
+            models.UniqueConstraint(
+                fields=["quest"],
+                condition=models.Q(kind="quest", active=True),
+                name="one_active_sponsor_per_quest",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.business}: {self.target_name}"
+
+    @property
+    def target_name(self):
+        return self.event.title if self.kind == self.DAY and self.event_id else self.quest
+
+    def clean(self):
+        """The rules staff meet in the admin form: a business (approved to be live), one target of the right kind in the business's country, and one live sponsor for each target."""
+        from django.core.exceptions import ValidationError
+
+        from . import sponsored
+
+        if self.kind == self.DAY:  # the other kind's target is dropped, so one form serves both
+            self.quest = ""
+        elif self.kind == self.QUEST:
+            self.event = None
+        problems = sponsored.problems(self)
+        if problems:
+            raise ValidationError(problems)

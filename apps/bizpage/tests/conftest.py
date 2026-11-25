@@ -8,9 +8,12 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.utils import timezone
 from django.utils.text import slugify
 
-from apps.benefits.tests.conftest import (  # noqa: F401  (an approved offer of Corner Shop for the Champion rule)
+from apps.benefits.tests.conftest import (  # noqa: F401  (an approved offer of Corner Shop, members and the engine for the growth numbers)
+    engine_on,
     make_offer,
+    members,
     staff_member,
+    switch,
 )
 from apps.bizpage import config
 from apps.orgs import services as orgs

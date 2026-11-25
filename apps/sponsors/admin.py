@@ -4,12 +4,14 @@ from django import forms
 from django.contrib import admin
 
 from apps.events import causes
+from apps.quests import config as quests
 
 from .models import (
     AdFreeMembership,
     Payment,
     Sponsor,
     SponsorDay,
+    SponsoredItem,
     SponsorshipChange,
     SponsorshipChoice,
 )
@@ -118,3 +120,60 @@ class AdFreeMembershipAdmin(ReadOnlyAdmin):
 class PaymentAdmin(ReadOnlyAdmin):
     list_display = ("kind", "amount", "currency", "status", "provider", "created_at", "paid_at")
     list_filter = ("kind", "status")
+
+
+def quest_choices():
+    """Every quest of data/quests.json by id; `SponsoredItem.clean` then checks the id exists in the business's country."""
+    now = quests.settings()
+    found = {item["id"]: item["label"] for item in (*now.seasonal, *now.skills)}
+    return [("", "---------")] + [(key, f"{key}: {label}") for key, label in found.items()]
+
+
+class SponsoredItemForm(forms.ModelForm):
+    quest = forms.ChoiceField(required=False, choices=())  # only for a quest; ignored for a day
+
+    class Meta:
+        model = SponsoredItem
+        fields = [
+            "business",
+            "kind",
+            "event",
+            "quest",
+            "starts_on",
+            "ends_on",
+            "host_agreed",
+            "active",
+        ]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["quest"].choices = quest_choices()
+
+
+@admin.register(SponsoredItem)
+class SponsoredItemAdmin(admin.ModelAdmin):
+    """Staff record the days and quests a business sponsors after the owner agreed the terms outside the site. No price is entered or kept; a sponsor shows only while `active`, inside its dates, and (for a day) once the nonprofit agreed."""
+
+    form = SponsoredItemForm
+    list_display = (
+        "business",
+        "kind",
+        "sponsors_what",
+        "starts_on",
+        "ends_on",
+        "host_agreed",
+        "active",
+    )
+    list_filter = ("kind", "active", "host_agreed")
+    list_select_related = ("business", "event")
+    raw_id_fields = ("business", "event")
+    search_fields = ("business__name", "event__title", "quest")
+
+    @admin.display(description="Sponsors")
+    def sponsors_what(self, obj):
+        return obj.target_name
+
+    def save_model(self, request, obj, form, change):
+        if not change:
+            obj.created_by = request.user
+        super().save_model(request, obj, form, change)
