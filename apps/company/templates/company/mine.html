@@ -1,0 +1,49 @@
+{# A colleague's own page on their company's volunteering team (BZ2, items 90 and 174): whether their verified hours count, their own figures, the team's days and challenges, and Leave. #}
+{% extends "core/base.html" %}
+{% load i18n static hours %}
+{% block title %}{% translate "Your volunteering team" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'company/company.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Your volunteering team" %} · {{ org.name }}</h1>
+<p class="auth-intro">{% blocktranslate trimmed with name=org.name %}You are on the volunteering team of {{ name }}. Your company sees counts only, never your name, your email address or your own hours.{% endblocktranslate %}</p>
+{% if show_count %}<section class="panel" aria-labelledby="count-title">
+  <h2 id="count-title">{% translate "Your hours" %}</h2>
+  <form class="form" method="post">
+    {% csrf_token %}<input type="hidden" name="action" value="count">
+    <label class="check"><input type="checkbox" name="counting"{% if place.counting_since %} checked{% endif %}> {% translate "Count my verified hours in my company's figures" %}</label>
+    <p class="help">{% translate "Only hours worked from the day you tick this count. If you stop, your hours leave every figure at once, and if you start again only the hours from that day count. A figure that rests on fewer than 10 colleagues is never shown." %}</p>
+    <button class="btn btn-primary" type="submit">{% translate "Save" %}</button>
+  </form>
+  {% if place.counting_since %}<p class="help">{% blocktranslate trimmed with day=place.counting_since|date:"j F Y" %}Counting since <bdi>{{ day }}</bdi>.{% endblocktranslate %}</p>{% endif %}
+</section>{% endif %}
+<section class="panel" aria-labelledby="own-title">
+  <h2 id="own-title">{% translate "Only you see this" %}</h2>
+  <dl class="facts company-facts">
+    <div><dt>{% translate "Your verified hours this year" %}</dt><dd>{{ mine.year_minutes|duration }}</dd></div>
+    {% if mine.vto_hours %}<div><dt>{% translate "Paid volunteer hours your company offers each year" %}</dt><dd>{{ mine.vto_hours }}</dd></div>{% endif %}
+    {% if place.counting_since %}<div><dt>{% translate "Hours counted for the team so far" %}</dt><dd>{{ mine.counted_minutes|duration }}</dd></div>{% endif %}
+    {% if mine.pledged %}<div><dt>{% translate "Pledged by your company for those hours" %}</dt><dd>{{ mine.pledged }}</dd></div>{% endif %}
+  </dl>
+</section>
+{% if live %}<section class="panel" aria-labelledby="grant-title">
+  <h2 id="grant-title">{% translate "Volunteer grant" %}</h2>
+  <p>{% blocktranslate trimmed with rate=rate name=org.name %}{{ name }} pledges {{ rate }} for each verified hour its colleagues volunteer at a nonprofit in its country, when their hours count.{% endblocktranslate %}</p>
+  <p class="help">{% translate "The company pays the nonprofit directly. Better Volunteer does not handle the money." %}</p>
+</section>{% endif %}
+{% if days %}<section class="panel" aria-labelledby="days-title">
+  <h2 id="days-title">{% translate "Team days" %}</h2>
+  <p class="help">{% translate "Your company asked these nonprofits to take colleagues on these days, and they accepted. Sign up on the day's page like anyone." %}</p>
+  <ul class="company-rows">{% for row in days %}<li class="company-row"><span><a href="{{ row.event.get_absolute_url }}">{{ row.event.title }}</a> · {{ row.event.org.name }}<br><span class="help"><bdi>{{ row.event.local_start|date:"j F Y, H:i" }}</bdi></span></span></li>{% endfor %}</ul>
+</section>{% endif %}
+{% if goals %}<section class="panel" aria-labelledby="goals-title">
+  <h2 id="goals-title">{% translate "Team challenges" %}</h2>
+  <dl class="facts company-facts">{% for row in goals %}<div><dt>{{ row.label }}</dt><dd{% if row.cell.state != "value" %} class="is-hidden"{% endif %}>{{ row.cell.text }}</dd></div>{% endfor %}</dl>
+</section>{% endif %}
+<section class="panel" aria-labelledby="leave-title">
+  <h2 id="leave-title">{% translate "Leave the team" %}</h2>
+  <p class="help">{% translate "Leaving deletes your place and your choice. Nothing about you is kept with the team." %}</p>
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="leave"><button class="btn btn-outline" type="submit">{% translate "Leave the team" %}</button></form>
+</section>
+<p class="aside"><a href="{% url 'orgs:page' org=org.slug %}">{% translate "Back to the business page" %}</a></p>
+{% endblock %}

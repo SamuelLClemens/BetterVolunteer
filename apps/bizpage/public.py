@@ -1,7 +1,8 @@
-"""What the page of an approved business adds to the organisation page (slices BZ1 and BZ3): its logo, banner, public contact, live pledge, tier and the links around them, the days and quests it sponsors, and for its own team the growth numbers. Each part shows only while its own switch is on; the page draws `None` for a nonprofit."""
+"""What the page of an approved business adds to the organisation page (slices BZ1, BZ2 and BZ3): its logo, banner, public contact, live pledge, tier and the links around them, the days and quests it sponsors, and for its own team the growth numbers, and company volunteering (`apps/company`). Each part shows only while its own switch is on; the page draws `None` for a nonprofit."""
 
 from django.urls import reverse
 
+from apps.company import page as company
 from apps.orgs import metros
 from apps.rewards import pledges
 from apps.sponsors import sponsored
@@ -46,4 +47,5 @@ def extras(business, role=None, user=None):
         "metro": metros.metro_of(business.country, business.city),
         "growth": growth_report(business) if role is not None else None,
         "sponsored": sponsored.listing(business, user),
+        "company": company.sections(business, role, user),
     }

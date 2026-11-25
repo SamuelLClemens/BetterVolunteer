@@ -1,0 +1,32 @@
+{# A colleague asks for a link to join a business's volunteering team (BZ2, item 174): what the company sees, what is kept, and the work address. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Join the volunteering team" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'company/company.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Join the volunteering team" %} · {{ org.name }}</h1>
+<p class="auth-intro">{% translate "Work here? Join your company's team to volunteer together. Joining is your choice and shares nothing by itself." %}</p>
+<section class="panel" aria-labelledby="sees-title">
+  <h2 id="sees-title">{% translate "What your company sees" %}</h2>
+  <ul class="company-points">
+    <li>{% translate "A count of the colleagues who joined, and totals of verified hours once at least 10 colleagues count theirs. Never your name, your email address or your own hours." %}</li>
+    <li>{% translate "You choose separately whether your verified hours count. You can stop at any time and your hours leave the figures at once." %}</li>
+    <li>{% translate "We do not keep your work email address." %}</li>
+  </ul>
+</section>
+{% if blocked %}<p class="notice" role="status">{{ blocked }}</p>
+{% elif sent %}<p class="notice" role="status">{% translate "A link is on its way to that address. Open it while you are signed in to this account. It works for a day." %}</p>
+<p class="aside"><a href="{% url 'company:join' org=org.slug %}">{% translate "Use a different address" %}</a></p>
+{% else %}<form class="form" method="post">
+  {% csrf_token %}
+  <div class="field">
+    <label for="work-address">{% translate "Your work email address" %}</label>
+    <input id="work-address" type="email" name="address" autocomplete="email" autocapitalize="none" required aria-describedby="work-hint{% if error %} work-error{% endif %}"{% if error %} aria-invalid="true"{% endif %}>
+    <p class="help" id="work-hint">{% translate "It must end in" %} {% for name in domains %}<bdi dir="ltr">@{{ name }}</bdi>{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+    {% if error %}<p class="error" id="work-error" role="alert">{{ error }}</p>{% endif %}
+  </div>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Send me a link" %}</button></div>
+</form>{% endif %}
+<p class="aside"><a href="{% url 'orgs:page' org=org.slug %}">{% translate "Back to the business page" %}</a></p>
+{% endblock %}

@@ -58,8 +58,8 @@ def total_minutes(rows):
     return sum(entry.minutes for entry in rows)
 
 
-def write(out, rows):
-    """Write the report to out (a response). UTF-8 with a byte order mark so a spreadsheet reads Hebrew and Arabic; a Total row ends it."""
+def write(out, rows, extra=()):
+    """Write the report to out (a response). UTF-8 with a byte order mark so a spreadsheet reads Hebrew and Arabic; a Total row ends it, and `extra` rows (the company volunteer grants, BZ2) follow it."""
     out.write("﻿")
     writer = csv.writer(out)
     writer.writerow([_("Date"), _("Volunteer"), _("Volunteer day"), _("Minutes"), _("Hours")])
@@ -75,3 +75,4 @@ def write(out, rows):
         )
     minutes = total_minutes(rows)
     writer.writerow([_("Total"), "", "", minutes, f"{minutes / 60:.2f}"])
+    writer.writerows(extra)

@@ -8,6 +8,7 @@ from django.shortcuts import render
 from django.utils import timezone
 from django.views.decorators.http import require_safe
 
+from apps.company import grantlines
 from apps.orgs.access import manage
 
 from . import report, services
@@ -43,6 +44,7 @@ def page(request, org, mine):
             "length": format_duration(report.total_minutes(rows)) if rows else "",
             "start": chosen[0].isoformat(),
             "end": chosen[1].isoformat(),
+            "grants": grantlines.lines(org, *chosen),  # BZ2: empty while the grant switch is off
         }
     return render(request, "hours/report.html", context)
 
@@ -59,5 +61,9 @@ def download(request, org, mine):
         f'attachment; filename="hours-{org.slug}-{chosen[0]}-{chosen[1]}.csv"'
     )
     response["Cache-Control"] = "no-store"
-    report.write(response, report.entries(org, *chosen))
+    report.write(
+        response,
+        report.entries(org, *chosen),
+        grantlines.csv_rows(grantlines.lines(org, *chosen)),
+    )
     return response

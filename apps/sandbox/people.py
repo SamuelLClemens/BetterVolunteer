@@ -56,6 +56,16 @@ PEOPLE = [
         start="nonprofit",
     ),
     Person(
+        "gus",
+        "Garden owner",
+        "Runs Riverside Garden Collective: answers team day requests, reads company volunteer grants on the hours report.",
+        "gus.gardener@example.com",
+        "Gus Gardener",
+        "US",
+        "Austin",
+        start="nonprofit",
+    ),
+    Person(
         "business",
         "Business owner",
         "Runs a pledged cafe: the pledge, Perks, Scan, the report.",
@@ -111,16 +121,6 @@ EXTRAS = [
         start="business",
     ),
     Person(
-        "gus",
-        "Garden owner",
-        "",
-        "gus.gardener@example.com",
-        "Gus Gardener",
-        "US",
-        "Austin",
-        start="nonprofit",
-    ),
-    Person(
         "yael",
         "Israeli nonprofit owner",
         "",
@@ -167,6 +167,21 @@ EXTRAS += [
         "Austin",
     )
     for n in range(1, NEIGHBOURS + 1)
+]
+
+# BZ2: the colleagues on Sunrise Cafe's volunteering team (they never sign in; apps/sandbox/seeds/s70_company.py joins them and gives them hours).
+COLLEAGUES = 14
+EXTRAS += [
+    Person(
+        f"colleague{n:02d}",
+        "Colleague",
+        "",
+        f"colleague{n:02d}@example.com",
+        f"Colleague {n:02d}",
+        "US",
+        "Austin",
+    )
+    for n in range(1, COLLEAGUES + 1)
 ]
 
 BY_KEY = {p.key: p for p in [*PEOPLE, *EXTRAS]}

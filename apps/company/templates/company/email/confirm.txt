@@ -1,0 +1,8 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate trimmed with name=business.name %}Someone asked to join {{ name }}'s volunteering team on Better Volunteer with this work address. If that was you, open the link below while you are signed in to your Better Volunteer account and press Join the team.{% endblocktranslate %}
+
+{{ link }}
+
+{% blocktranslate trimmed with hours=hours %}The link works for {{ hours }} hours and only for the account that asked. Joining shares nothing: your company sees a count of colleagues, never your name, and you choose separately whether your verified hours count. We do not keep this address.{% endblocktranslate %}
+
+{% translate "If you did not ask, ignore this message: nothing happens." %}
+{% endautoescape %}
