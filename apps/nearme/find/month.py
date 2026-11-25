@@ -7,6 +7,7 @@ from zoneinfo import ZoneInfo
 from django.db.models import Count
 from django.utils import timezone
 
+from apps.crews import holds
 from apps.events import monthgrid
 from apps.events.models import Event, SignUp
 
@@ -57,7 +58,7 @@ def _days(user, find, scope, start, end, mine, chosen):
             )
             if local.date() == chosen:
                 on_chosen.append(pk)
-    full = (
+    full = holds.annotate_held(
         Event.objects.filter(pk__in=on_chosen)
         .select_related("org")
         .prefetch_related("causes")

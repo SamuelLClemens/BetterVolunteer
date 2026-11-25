@@ -37,7 +37,9 @@ def may_run_days(role):
 
 def listed():
     """Days anyone may see: published or cancelled, from approved organizations."""
-    return (
+    from apps.crews import holds  # imported late: crews builds on this module
+
+    return holds.annotate_held(
         Event.objects.filter(org__status="approved")
         .select_related("org")
         .prefetch_related("causes")
@@ -60,13 +62,14 @@ def upcoming_count(country):
 
 def find(user, pk):
     """The day if this person may see it (everyone for a listed one; the team for its own), else None."""
-    event = (
+    from apps.crews import holds  # imported late: crews builds on this module
+
+    event = holds.annotate_held(
         Event.objects.filter(pk=pk)
         .select_related("org")
         .prefetch_related("causes")
         .annotate(taken=Count("signups"))
-        .first()
-    )
+    ).first()
     if event is None or (not event.org.is_approved and orgs.role_of(user, event.org) is None):
         return None
     return event
@@ -179,9 +182,17 @@ def roster(event):
 @transaction.atomic
 def join(user, event):
     """Sign this person up. Joining twice changes nothing; a full, cancelled or finished day refuses."""
+    from apps.crews import holds  # imported late: crews builds on this module
+
     event = Event.objects.select_for_update(of=("self",)).select_related("org").get(pk=event.pk)
     if not event.org.is_approved:
         raise RuleError(_("This volunteer day is not open."))
+    holds.settle(
+        event
+    )  # SO1: places held past their time are free again, and the waiting list is offered them
+    holds.convert_own(
+        user, event
+    )  # SO1: a place held for this person stops counting as it becomes their sign-up
     if SignUp.objects.filter(user=user, event=event).exists():
         return
     if event.is_cancelled or event.has_ended:

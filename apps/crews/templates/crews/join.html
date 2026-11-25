@@ -1,0 +1,16 @@
+{# The page a crew's invitation link opens (slice SO1, item 198): it names the crew and how many are in it; pressing the button joins. Never cached or indexed. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% if crew %}{% blocktranslate with name=crew.name %}Join {{ name }}{% endblocktranslate %}{% else %}{% translate "This invitation does not work" %}{% endif %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Join a private crew that volunteers together." %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'crews/crews.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+{% if crew %}<h1>{% blocktranslate with name=crew.name %}Join {{ name }}{% endblocktranslate %}</h1>
+<p class="auth-intro">{% blocktranslate trimmed with count=size max=max_size %}This crew has {{ count }} of {{ max }} members. A crew is private: its members see each other's names and the days the crew signs up for, and nobody else sees it.{% endblocktranslate %}</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form class="form" method="post">{% csrf_token %}<button class="btn btn-primary" type="submit">{% translate "Join the crew" %}</button></form>
+{% else %}<h1>{% translate "This invitation does not work" %}</h1>
+<p class="error" role="alert">{{ error }}</p>{% endif %}
+<p class="aside"><a href="{% url 'crews:mine' %}">{% translate "Your crews" %}</a></p>
+{% endblock %}

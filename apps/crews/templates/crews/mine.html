@@ -1,0 +1,29 @@
+{# A member's crews and the form that starts one (slice SO1, items 197 to 201): private groups of 2 to 12 people who sign up for volunteer days together. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Your crews" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Private groups of friends, family, coworkers or classmates who volunteer together." %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'crews/crews.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Your crews" %}</h1>
+<p class="auth-intro">{% blocktranslate trimmed with min=min_size max=max_size %}A crew is a private group of {{ min }} to {{ max }} people who volunteer together: friends, family, coworkers or classmates. Only its members can see it. Start one, then send its invitation link to the people you want in it.{% endblocktranslate %}</p>
+<section class="panel" aria-labelledby="mine-title">
+  <h2 id="mine-title">{% translate "Your crews" %}</h2>
+  {% if crews %}<ul class="crew-list">{% for crew in crews %}
+    <li><a href="{% url 'crews:page' pk=crew.pk %}">{{ crew.name }}</a> <span class="help">{% blocktranslate trimmed count total=crew.size %}{{ total }} member{% plural %}{{ total }} members{% endblocktranslate %}</span></li>
+  {% endfor %}</ul>
+  {% else %}<p>{% translate "You are not in a crew yet. Start one below, or open the invitation link a friend sent you." %}</p>{% endif %}
+</section>
+<section class="panel" aria-labelledby="new-title">
+  <h2 id="new-title">{% translate "Start a crew" %}</h2>
+  <form class="form" method="post" action="{% url 'crews:new' %}">
+    {% csrf_token %}
+    <div class="field"><label for="crew-name">{% translate "Crew name" %}</label>
+    <input id="crew-name" name="name" type="text" maxlength="{{ name_max }}" required></div>
+    <p class="help">{% blocktranslate trimmed with count=max_crews %}You can be in up to {{ count }} crews.{% endblocktranslate %}</p>
+    <button class="btn btn-primary" type="submit">{% translate "Start the crew" %}</button>
+  </form>
+</section>
+<p class="aside"><a href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a></p>
+{% endblock %}

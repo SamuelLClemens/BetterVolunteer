@@ -2,6 +2,8 @@
 
 from django.core.management.base import BaseCommand
 
+from apps.crews import config as crews
+from apps.crews import holds
 from apps.events import openings
 from apps.nearme.find import digest
 
@@ -16,3 +18,7 @@ class Command(BaseCommand):
         self.stdout.write(
             f"{digest.send_due()} find digests"
         )  # FD1: saved searches ride on this daily job
+        if (
+            crews.any_enabled()
+        ):  # SO1: places held for crews and buddies whose time has passed lapse here too
+            self.stdout.write(f"{holds.lapse_due()} held places lapsed")

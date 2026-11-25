@@ -1,0 +1,13 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "Slice SO1 (docs/PLAN.md items 197 to 203, owner questions 204 to 207): crews and bring a buddy. crews_enabled and buddy_enabled are the two switches (OFF): with both OFF there is no page, no write, no held place and no notice, and a day counts its places exactly as before. min_size and max_size: a crew signs up from 2 members and never holds more than 12. hold_hours: a crew sign-up or a buddy share holds places this long (24), never past the day's start. max_crews: crews one member may belong to. max_open_shares: buddy places one member may hold open at once. name_max_chars: the longest crew name. level_hours: the shared verified hours a crew needs for each crew level, from level 1 (DRAFT; item 205).",
+  "crews_enabled": false,
+  "buddy_enabled": false,
+  "min_size": 2,
+  "max_size": 12,
+  "hold_hours": 24,
+  "max_crews": 5,
+  "max_open_shares": 3,
+  "name_max_chars": 60,
+  "level_hours": [0, 8, 20, 40, 70, 110, 160, 220, 300, 400]
+}

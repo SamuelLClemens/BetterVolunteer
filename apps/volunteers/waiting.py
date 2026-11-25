@@ -37,9 +37,12 @@ def state(user, event):
 @transaction.atomic
 def wait(user, event):
     """Put this person on the day's waiting list; "joined" if they already hold a place."""
+    from apps.crews import holds  # imported late: crews builds on the day rules
+
     event = Event.objects.select_for_update(of=("self",)).select_related("org").get(pk=event.pk)
     if not event.org.is_approved or event.is_cancelled or event.has_ended:
         raise RuleError(_("This volunteer day is no longer open."))
+    holds.settle(event)  # SO1: a lapsed hold frees a place, so the day may no longer be full
     if event.roles.exists():
         raise RuleError(_("Choose one of this day's roles."))
     if SignUp.objects.filter(user=user, event=event).exists():
