@@ -9,7 +9,15 @@ class NotifyConfig(AppConfig):
     name = "apps.notify"
 
     def ready(self):
-        from . import builtin, daykinds, endorsekinds, messagekinds, rolekinds, signals  # noqa: F401  (registers the notice kinds; remembers each member's language)
+        from . import (  # noqa: F401  (registers the notice kinds; remembers each member's language)
+            builtin,
+            daykinds,
+            endorsekinds,
+            messagekinds,
+            ratingkinds,
+            rolekinds,
+            signals,
+        )
 
         import_module(
             "apps.notify.findkinds"

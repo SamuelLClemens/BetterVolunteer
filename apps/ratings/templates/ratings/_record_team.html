@@ -1,0 +1,28 @@
+{# One record on the nonprofit's team page (RT1): who it is about, what it says, the volunteer's answer, any review by staff, and what the team may do. Uses `r`, `can_change` and `org`. #}
+{% load i18n ratings %}
+<li class="card record" id="record-{{ r.pk }}">
+  <h3>{{ r.volunteer.display_name|default:_("Volunteer") }}</h3>
+  <p class="record-meta">
+    <span class="chip">{{ r.get_kind_display }}</span>
+    {% blocktranslate with date=r.created_at|date:"DATE_FORMAT" %}recorded {{ date }}{% endblocktranslate %}
+    {% if r.edited_at %}· {% blocktranslate with date=r.edited_at|date:"DATE_FORMAT" %}changed {{ date }}{% endblocktranslate %}{% endif %}
+    {% if r.author %}· {% blocktranslate with name=r.author|first_name %}by {{ name }}{% endblocktranslate %}{% endif %}
+  </p>
+  {% if r.is_flag %}
+    <p class="record-what">{{ r.reason|reason_name }}</p>
+    <p class="help">{% blocktranslate with date=r|ends_on|date:"DATE_FORMAT" %}It disappears on {{ date }}.{% endblocktranslate %}</p>
+  {% else %}
+    <p class="record-what">{% blocktranslate with overall=r.overall %}Overall {{ overall }} out of 5{% endblocktranslate %}</p>
+    <ul class="aspects">{% for name, mark in r|category_marks %}<li>{{ name }}: {{ mark }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if r.reply %}<div class="review-reply">
+    <p class="eyebrow">{% translate "The volunteer's answer" %}</p>
+    <p>{{ r.reply }}</p>
+  </div>{% endif %}
+  {% if r.appeal_state == "open" %}<p class="ratings-notice" role="status">{% translate "The volunteer asked Better Volunteer staff to review this. Staff will decide." %}</p>
+  {% elif r.appeal_state == "upheld" %}<p class="ratings-notice" role="status">{% translate "Staff reviewed this and kept it." %}</p>{% endif %}
+  {% if can_change %}<div class="review-actions">
+    {% if not r.appealed_at %}{% if r.is_flag %}<a class="btn btn-link" href="{% url 'ratings:edit_flag' org=org.slug pk=r.pk %}">{% translate "Change the reason" %}</a>{% else %}<a class="btn btn-link" href="{% url 'ratings:rate_volunteer' org=org.slug user_id=r.volunteer_id %}">{% translate "Change the rating" %}</a>{% endif %}{% endif %}
+    <form method="post" action="{% url 'ratings:withdraw_record' org=org.slug pk=r.pk %}">{% csrf_token %}<button class="btn btn-link" type="submit">{% translate "Take it back" %}</button></form>
+  </div>{% endif %}
+</li>

@@ -184,3 +184,53 @@
 #coordinators > h2 {
   text-align: start;
 }
+
+/* RT1: a nonprofit's ratings of volunteers and red flags */
+.record-meta {
+  margin: var(--s-1) 0 var(--s-3);
+  color: var(--text-muted);
+  font-size: var(--fs-1);
+}
+
+.record-what {
+  margin: 0 0 var(--s-2);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.notice-title {
+  margin: 0 0 var(--s-2);
+  font-size: var(--fs-2);
+}
+
+.legend {
+  display: grid;
+  gap: var(--s-1);
+  margin: var(--s-3) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend li {
+  padding-inline-start: var(--s-3);
+  border-inline-start: 4px solid var(--border-strong);
+}
+
+.record-answer {
+  margin-block-start: var(--s-4);
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.record-appeal {
+  margin-block-start: var(--s-3);
+}
+
+.ratings-notice .notes + p {
+  margin-block-start: var(--s-3);
+}
+
+.record-appeal .help {
+  margin-block-end: var(--s-2);
+}

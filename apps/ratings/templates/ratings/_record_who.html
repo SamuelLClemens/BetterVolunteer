@@ -1,0 +1,12 @@
+{# Who will see a rating or red flag, shown before anyone posts one (the owner's rule: say who sees a thing before it is posted). `kind` is "rating" or "flag"; `months` is how long a flag stands. #}
+{% load i18n %}
+<aside class="ratings-notice" role="note" aria-labelledby="who-title">
+  <h2 id="who-title" class="notice-title">{% translate "Who will see this" %}</h2>
+  <ul class="notes">
+    <li>{% translate "The volunteer. They read it first, may answer it, and may ask Better Volunteer staff to review it." %}</li>
+    <li>{% translate "The owners, admins and coordinators of your nonprofit." %}</li>
+    <li>{% translate "Better Volunteer staff, only if the volunteer asks them to review it." %}</li>
+  </ul>
+  <p>{% translate "Nobody else: not other nonprofits, not businesses or employers, not other members, and never the public." %}</p>
+  {% if kind == "flag" %}<p>{% blocktranslate count total=months %}A red flag disappears by itself {{ total }} month after it is posted.{% plural %}A red flag disappears by itself {{ total }} months after it is posted.{% endblocktranslate %}</p>{% endif %}
+</aside>

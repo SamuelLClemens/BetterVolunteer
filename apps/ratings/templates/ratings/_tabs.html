@@ -1,7 +1,9 @@
-{# Tabs between the nonprofit's three volunteer pages: the volunteer list (NP2), the volunteers with their endorsements, and the reviews with the private ratings (`tab` names the current one). #}
-{% load i18n %}
+{# Tabs between the nonprofit's three volunteer pages: the volunteer list (NP2), the volunteers with their endorsements, the reviews with the private ratings, and for owners, admins and coordinators the ratings of volunteers and red flags (RT1, only while its switch is on) (`tab` names the current one). #}
+{% load i18n ratings %}
+{% records_tab org as show_records %}
 <nav class="tabs" aria-label="{% translate 'Volunteer pages' %}">
   <a href="{% url 'volunteers:list' org=org.slug %}"{% if tab == "people" %} aria-current="page"{% endif %}>{% translate "Volunteer list" %}</a>
   <a href="{% url 'ratings:volunteers' org=org.slug %}"{% if tab == "volunteers" %} aria-current="page"{% endif %}>{% translate "Endorsements" %}</a>
   <a href="{% url 'ratings:feedback' org=org.slug %}"{% if tab == "reviews" %} aria-current="page"{% endif %}>{% translate "Reviews and ratings" %}</a>
+  {% if show_records %}<a href="{% url 'ratings:records' org=org.slug %}"{% if tab == "records" %} aria-current="page"{% endif %}>{% translate "Ratings and red flags" %}</a>{% endif %}
 </nav>

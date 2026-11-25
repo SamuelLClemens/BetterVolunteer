@@ -1,4 +1,6 @@
-"""Reviews of nonprofits and their reports, private ratings of coordinators, and endorsements that stay private until the volunteer accepts them (slice C8)."""
+"""Reviews of nonprofits and their reports, private ratings of coordinators, endorsements that stay private until the volunteer accepts them (slice C8), and a nonprofit's private ratings of volunteers and red flags (slice RT1)."""
+
+from decimal import ROUND_HALF_UP, Decimal
 
 from django.conf import settings
 from django.db import models
@@ -26,6 +28,8 @@ ENDORSEMENT_STATES = [
     ("accepted", _("Accepted")),
     ("declined", _("Declined")),
 ]
+RECORD_KINDS = [("rating", _("Rating")), ("flag", _("Red flag"))]
+DECISIONS = [("upheld", _("Staff kept it")), ("removed", _("Staff removed it"))]
 
 
 def _one_to_five(field):
@@ -169,3 +173,76 @@ class Endorsement(models.Model):
     @property
     def is_accepted(self):
         return self.status == "accepted"
+
+
+class VolunteerRecord(models.Model):
+    """A nonprofit's rating of a volunteer, or a red flag about one (slice RT1). Private: only the volunteer and the recording nonprofit's owners, admins and coordinators read it (`records.may_read`), and staff only once the volunteer asked them to review it. A flag's end and a rating's overall are worked out from these columns when read, never stored."""
+
+    org = models.ForeignKey(
+        Organization, on_delete=models.CASCADE, related_name="volunteer_records"
+    )
+    volunteer = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="records_about_me"
+    )
+    author = models.ForeignKey(  # the team member who wrote it; the nonprofit keeps the record if they leave
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    author_role = models.CharField(max_length=12, choices=ROLES)  # their role when they wrote it
+    kind = models.CharField(max_length=6, choices=RECORD_KINDS)
+    scores = models.JSONField(default=dict, blank=True)  # a rating: {category key: 1 to 5}
+    reason = models.CharField(max_length=30, blank=True)  # a flag: a key of `flag_reasons`
+    created_at = models.DateTimeField(auto_now_add=True)  # posted; a flag's months count from here
+    edited_at = models.DateTimeField(null=True, blank=True)  # the team's latest change
+    reply = models.TextField(max_length=600, blank=True)  # the volunteer's answer, read by the team
+    replied_at = models.DateTimeField(null=True, blank=True)
+    appealed_at = models.DateTimeField(null=True, blank=True)  # the volunteer asked staff to review
+    decision = models.CharField(max_length=8, blank=True, choices=DECISIONS)
+    decided_at = models.DateTimeField(null=True, blank=True)
+    decided_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    decision_note = models.TextField(max_length=300, blank=True)  # staff's words to the volunteer
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+        indexes = [
+            models.Index(fields=["volunteer", "kind"]),
+            models.Index(fields=["org", "kind"]),
+        ]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["org", "volunteer"],
+                condition=Q(kind="rating"),
+                name="one_volunteer_rating_each",
+            ),
+            models.CheckConstraint(
+                condition=Q(kind="rating", reason="") | Q(kind="flag", reason__gt=""),
+                name="record_kind_fits_its_fields",
+            ),
+            models.CheckConstraint(
+                condition=Q(decision="") | Q(appealed_at__isnull=False, decided_at__isnull=False),
+                name="record_decision_follows_an_appeal",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.org} -> {self.volunteer} · {self.kind}"
+
+    @property
+    def is_flag(self):
+        return self.kind == "flag"
+
+    @property
+    def appeal_state(self):
+        """ "none", "open" (waiting for staff), "upheld" or "removed"."""
+        if self.decision:
+            return self.decision
+        return "open" if self.appealed_at else "none"
+
+    @property
+    def overall(self):
+        """A rating's overall: the mean of the categories rated, to one decimal. None for a flag or an empty rating."""
+        marks = [int(mark) for mark in self.scores.values()] if self.kind == "rating" else []
+        if not marks:
+            return None
+        return (Decimal(sum(marks)) / len(marks)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)

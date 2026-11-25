@@ -1,0 +1,37 @@
+{# What nonprofits recorded about the signed-in person (RT1): each rating and red flag with the nonprofit's name, an answer box and a request for staff to review it; and the records staff removed. Only the person reads this page. #}
+{% extends "core/base.html" %}
+{% load i18n static ratings %}
+{% block title %}{% translate "From nonprofits" %} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'ratings/ratings.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <h1 id="page-title">{% translate "From nonprofits" %}</h1>
+  <p class="lead">{% translate "A nonprofit you volunteered with may rate you or record a red flag. Only you and that nonprofit's owners, admins and coordinators can read it. You can answer each one, and you can ask Better Volunteer staff to review it." %}</p>
+</section>
+
+<section class="section" aria-labelledby="records-title">
+  <h2 id="records-title">{% translate "What was recorded about you" %}</h2>
+  {% if rows %}
+  {% if has_rating %}<details class="report">
+    <summary>{% translate "What each mark means" %}</summary>
+    <ul class="legend">{% for stars, name, words in legend %}<li><strong>{{ stars }}</strong> · {{ words }}</li>{% endfor %}</ul>
+  </details>{% endif %}
+  <ul class="cards">{% for r in rows %}{% include "ratings/_record_mine.html" %}{% endfor %}</ul>
+  {% else %}<div class="empty" role="status">
+    {% include "core/_icon.html" with name="award" %}
+    <h3>{% translate "Nothing recorded about you" %}</h3>
+    <p>{% translate "If a nonprofit rates you or records a red flag, you read it here first, and you can answer it." %}</p>
+  </div>{% endif %}
+</section>
+
+{% if removed %}<section class="section" aria-labelledby="removed-title">
+  <h2 id="removed-title">{% translate "Removed after your request" %}</h2>
+  <p class="help ratings-note">{% translate "Staff removed these. Nobody can read them now." %}</p>
+  <ul class="cards">{% for r in removed %}<li class="card">
+    <h3>{{ r.org.name }}</h3>
+    <p class="record-meta">{% blocktranslate with date=r.decided_at|date:"DATE_FORMAT" %}removed {{ date }}{% endblocktranslate %}</p>
+    <p>{{ r.decision_note }}</p>
+  </li>{% endfor %}</ul>
+</section>{% endif %}
+<p class="aside"><a href="{% url 'ratings:mine' %}">{% translate "Back to reviews and endorsements" %}</a></p>
+{% endblock %}
