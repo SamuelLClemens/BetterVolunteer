@@ -660,3 +660,606 @@ msgstr ""
 #: apps/ratings/templates/ratings/_tabs.html
 msgid "Volunteer list"
 msgstr ""
+
+#: apps/ratings/aboutviews.py
+msgid "Keep your answer to %(count)d characters or fewer."
+msgstr ""
+
+#: apps/ratings/aboutviews.py
+msgid "Your answer is saved. The nonprofit's team can read it."
+msgstr ""
+
+#: apps/ratings/aboutviews.py
+msgid "Staff will review it and tell you what they decide."
+msgstr ""
+
+#: apps/ratings/answering.py
+msgid "This record cannot be changed."
+msgstr ""
+
+#: apps/ratings/answering.py
+msgid "You already asked staff to review this."
+msgstr ""
+
+#: apps/ratings/answering.py
+msgid "Ratings and red flags are switched off."
+msgstr ""
+
+#: apps/ratings/answering.py
+msgid "Only staff decide a request for a review."
+msgstr ""
+
+#: apps/ratings/answering.py
+msgid "The volunteer has not asked for a review."
+msgstr ""
+
+#: apps/ratings/answering.py
+msgid "This request was already decided."
+msgstr ""
+
+#: apps/ratings/answering.py
+msgid "Choose to keep the record or to remove it."
+msgstr ""
+
+#: apps/ratings/answering.py
+msgid "Write the reason the volunteer will read."
+msgstr ""
+
+#: apps/ratings/answering.py
+msgid "Keep the reason to %(count)d characters or fewer."
+msgstr ""
+
+#: apps/ratings/models.py
+msgid "Rating"
+msgstr ""
+
+#: apps/ratings/models.py
+msgid "Red flag"
+msgstr ""
+
+#: apps/ratings/models.py
+msgid "Staff kept it"
+msgstr ""
+
+#: apps/ratings/models.py
+msgid "Staff removed it"
+msgstr ""
+
+#: apps/ratings/recordforms.py
+msgid "Not applicable"
+msgstr ""
+
+#: apps/ratings/recordforms.py
+msgid "Reason"
+msgstr ""
+
+#: apps/ratings/recordforms.py
+msgid "Choose a reason"
+msgstr ""
+
+#: apps/ratings/recording.py
+msgid "Only owners, admins and coordinators of an approved nonprofit can do this."
+msgstr ""
+
+#: apps/ratings/recording.py
+msgid "You cannot rate or flag yourself."
+msgstr ""
+
+#: apps/ratings/recording.py
+msgid "Nothing can be recorded about this person."
+msgstr ""
+
+#: apps/ratings/recording.py
+msgid "Only the person who wrote this, or an owner or admin, can change or take it back."
+msgstr ""
+
+#: apps/ratings/recording.py
+msgid "The volunteer asked staff to review this, so it can no longer be changed. You can still take it back."
+msgstr ""
+
+#: apps/ratings/recording.py
+msgid "Rate the categories on the list."
+msgstr ""
+
+#: apps/ratings/recording.py
+msgid "Choose a mark from 1 to 5."
+msgstr ""
+
+#: apps/ratings/recording.py
+msgid "Rate at least %(count)d of the %(total)d categories."
+msgstr ""
+
+#: apps/ratings/recording.py
+msgid "You can rate people who have verified hours with your nonprofit."
+msgstr ""
+
+#: apps/ratings/recording.py
+msgid "This nonprofit already rated this volunteer. Open the rating to change it."
+msgstr ""
+
+#: apps/ratings/recording.py
+msgid "Choose a reason from the list."
+msgstr ""
+
+#: apps/ratings/recording.py
+msgid "You can raise a red flag about people on your volunteer list: those who signed up for one of your days or have verified hours with you."
+msgstr ""
+
+#: apps/ratings/recording.py
+msgid "Your nonprofit already has a red flag with this reason for this person. Change that one instead."
+msgstr ""
+
+#: apps/ratings/recordviews.py
+msgid "Saved. The volunteer is told and can read it and answer."
+msgstr ""
+
+#: apps/ratings/recordviews.py
+msgid "The volunteer asked staff to review this, so it can no longer be changed."
+msgstr ""
+
+#: apps/ratings/recordviews.py
+msgid "Saved. The volunteer is told."
+msgstr ""
+
+#: apps/ratings/recordviews.py
+msgid "It is taken back."
+msgstr ""
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Your answer"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Save my answer"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Think it is wrong or unfair? Better Volunteer staff can review it. They read the record and your answer, so write your answer first."
+msgstr ""
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Ask staff to review this"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Staff are reviewing this. You will get a notice when they decide."
+msgstr ""
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Staff reviewed this and kept it."
+msgstr ""
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "recorded %(date)s"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "changed %(date)s"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "This red flag disappears on %(date)s."
+msgstr ""
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Overall %(overall)s out of 5"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Up to %(limit)s characters. The owners, admins and coordinators of that nonprofit can read it. Leave it empty to remove your answer."
+msgstr ""
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "The volunteer's answer"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "The volunteer asked Better Volunteer staff to review this. Staff will decide."
+msgstr ""
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "Change the reason"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "Change the rating"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "Take it back"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "by %(name)s"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "It disappears on %(date)s."
+msgstr ""
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "Who will see this"
+msgstr ""
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "The volunteer. They read it first, may answer it, and may ask Better Volunteer staff to review it."
+msgstr ""
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "The owners, admins and coordinators of your nonprofit."
+msgstr ""
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "Better Volunteer staff, only if the volunteer asks them to review it."
+msgstr ""
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "Nobody else: not other nonprofits, not businesses or employers, not other members, and never the public."
+msgstr ""
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "A red flag disappears by itself %(total)s month after it is posted."
+msgid_plural "A red flag disappears by itself %(total)s months after it is posted."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: apps/ratings/templates/ratings/_tabs.html
+msgid "Ratings and red flags"
+msgstr ""
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "From nonprofits"
+msgstr ""
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "A nonprofit you volunteered with may rate you or record a red flag. Only you and that nonprofit's owners, admins and coordinators can read it. You can answer each one, and you can ask Better Volunteer staff to review it."
+msgstr ""
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "What was recorded about you"
+msgstr ""
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "What each mark means"
+msgstr ""
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "Nothing recorded about you"
+msgstr ""
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "If a nonprofit rates you or records a red flag, you read it here first, and you can answer it."
+msgstr ""
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "Removed after your request"
+msgstr ""
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "Staff removed these. Nobody can read them now."
+msgstr ""
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "Back to reviews and endorsements"
+msgstr ""
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "removed %(date)s"
+msgstr ""
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Nonprofits you volunteered with may rate you or record a red flag. Only you and that nonprofit's owners, admins and coordinators can see it."
+msgstr ""
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Read what they recorded and answer it"
+msgstr ""
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Choose the one reason that fits, from the fixed list. Nothing else is written down. The volunteer reads the reason, may answer it, and may ask Better Volunteer staff to review it."
+msgstr ""
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Save the change"
+msgstr ""
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Raise the red flag"
+msgstr ""
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Back to ratings and red flags"
+msgstr ""
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Change the red flag about %(name)s"
+msgstr ""
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Raise a red flag about %(name)s"
+msgstr ""
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Rate a volunteer"
+msgstr ""
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Save the rating"
+msgstr ""
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Rate %(name)s"
+msgstr ""
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Mark what you saw, from 1 to 5, for at least %(needed)s of the %(total)s categories. Leave a category as Not applicable if it did not apply, for example Safety in a remote role. Describe behaviour you saw, never a personal trait. The overall is worked out from your marks."
+msgstr ""
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Your rating now: %(overall)s out of 5."
+msgstr ""
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Rate a volunteer who has verified hours with you, or raise a red flag about someone on your volunteer list. The volunteer reads each one first and may answer it."
+msgstr ""
+
+#: apps/ratings/templates/ratings/records.html
+msgid "What your team recorded"
+msgstr ""
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Nothing recorded yet"
+msgstr ""
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Ratings and red flags your team records show here, with the volunteer's answer."
+msgstr ""
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Your volunteers"
+msgstr ""
+
+#: apps/ratings/templates/ratings/records.html
+msgid "People who signed up for one of your days or have verified hours with you. You can rate only people with verified hours."
+msgstr ""
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Open the rating"
+msgstr ""
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Rate"
+msgstr ""
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Raise a red flag"
+msgstr ""
+
+#: apps/ratings/templates/ratings/records.html
+msgid "People appear here once they sign up for a day or you verify their hours."
+msgstr ""
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Your rating: %(overall)s out of 5"
+msgstr ""
+
+#: data/ratings.json
+msgid "Outstanding, an example for others"
+msgstr ""
+
+#: data/ratings.json
+msgid "Good, above what the role needed"
+msgstr ""
+
+#: data/ratings.json
+msgid "Met what the role needed"
+msgstr ""
+
+#: data/ratings.json
+msgid "Below what the role needed; improvement is needed"
+msgstr ""
+
+#: data/ratings.json
+msgid "Well below what the role needed; a serious concern"
+msgstr ""
+
+#: data/ratings.json
+msgid "Reliability"
+msgstr ""
+
+#: data/ratings.json
+msgid "Came when expected and did what was agreed"
+msgstr ""
+
+#: data/ratings.json
+msgid "Punctuality"
+msgstr ""
+
+#: data/ratings.json
+msgid "Arrived on time and came back from breaks on time"
+msgstr ""
+
+#: data/ratings.json
+msgid "Following directions"
+msgstr ""
+
+#: data/ratings.json
+msgid "Followed the plan, the site rules and the coordinator's instructions"
+msgstr ""
+
+#: data/ratings.json
+msgid "Effort and care"
+msgstr ""
+
+#: data/ratings.json
+msgid "Worked with care and finished the tasks given"
+msgstr ""
+
+#: data/ratings.json
+msgid "Quality of work"
+msgstr ""
+
+#: data/ratings.json
+msgid "The result met the standard the task needed"
+msgstr ""
+
+#: data/ratings.json
+msgid "Worked well with other volunteers and staff"
+msgstr ""
+
+#: data/ratings.json
+msgid "Respect"
+msgstr ""
+
+#: data/ratings.json
+msgid "Treated staff, volunteers and the people served with respect"
+msgstr ""
+
+#: data/ratings.json
+msgid "Gave early notice of changes and answered messages"
+msgstr ""
+
+#: data/ratings.json
+msgid "Safety awareness"
+msgstr ""
+
+#: data/ratings.json
+msgid "Followed safety rules and reported risks"
+msgstr ""
+
+#: data/ratings.json
+msgid "Initiative and adaptability"
+msgstr ""
+
+#: data/ratings.json
+msgid "Offered help and coped with change"
+msgstr ""
+
+#: data/ratings.json
+msgid "Serious"
+msgstr ""
+
+#: data/ratings.json
+msgid "Conduct with people"
+msgstr ""
+
+#: data/ratings.json
+msgid "Breach of trust"
+msgstr ""
+
+#: data/ratings.json
+msgid "Coaching"
+msgstr ""
+
+#: data/ratings.json
+msgid "Child abuse or neglect"
+msgstr ""
+
+#: data/ratings.json
+msgid "Abuse of an older or vulnerable person"
+msgstr ""
+
+#: data/ratings.json
+msgid "Sexual abuse or sexual assault"
+msgstr ""
+
+#: data/ratings.json
+msgid "Rape"
+msgstr ""
+
+#: data/ratings.json
+msgid "Physical assault or a credible threat of violence"
+msgstr ""
+
+#: data/ratings.json
+msgid "Any other serious or illegal act"
+msgstr ""
+
+#: data/ratings.json
+msgid "Inappropriate behaviour with a child that is not abuse"
+msgstr ""
+
+#: data/ratings.json
+msgid "Harassment, bullying, discrimination or hateful conduct towards a person"
+msgstr ""
+
+#: data/ratings.json
+msgid "Dishonesty about hours, identity, credentials or skills"
+msgstr ""
+
+#: data/ratings.json
+msgid "Theft or misuse of a nonprofit's money, property or data"
+msgstr ""
+
+#: data/ratings.json
+msgid "Ignoring a safety rule so that others are at risk"
+msgstr ""
+
+#: data/ratings.json
+msgid "Working under the influence of alcohol or drugs"
+msgstr ""
+
+#: data/ratings.json
+msgid "Sharing private information or photos of the people served without permission"
+msgstr ""
+
+#: data/ratings.json
+msgid "Asking the people served for money, favours or contact"
+msgstr ""
+
+#: data/ratings.json
+msgid "Repeated lateness"
+msgstr ""
+
+#: data/ratings.json
+msgid "A no-show without notice"
+msgstr ""
+
+#: data/ratings.json
+msgid "Leaving early without telling anyone"
+msgstr ""
+
+#: data/ratings.json
+msgid "Not following a coordinator's reasonable instructions"
+msgstr ""
+
+#: data/ratings.json
+msgid "Low effort or lack of care for the task"
+msgstr ""
+
+#: data/ratings.json
+msgid "Discourteous or unprofessional communication that is not harassment"
+msgstr ""
+
+#: data/ratings.json
+msgid "If a reason in the Serious group applies and this may be a crime, report it to the police now. Better Volunteer does not report anything for you."
+msgstr ""
+
+#: data/ratings.json
+msgid "Outstanding"
+msgstr ""
+
+#: data/ratings.json
+msgid "Good"
+msgstr ""
+
+#: data/ratings.json
+msgid "Met the role"
+msgstr ""
+
+#: data/ratings.json
+msgid "Below the role"
+msgstr ""
+
+#: data/ratings.json
+msgid "Well below"
+msgstr ""
+
+#: apps/ratings/answering.py
+msgid "This record no longer exists."
+msgstr ""
+
+#: apps/ratings/recording.py
+msgid "You cannot change or take back a record about yourself."
+msgstr ""

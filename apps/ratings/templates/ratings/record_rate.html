@@ -1,0 +1,26 @@
+{# Rate one volunteer by category (RT1): a mark from 1 to 5 or Not applicable for each, what each mark means, and who will see it before anything is saved. The overall is worked out from the marks. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Rate a volunteer" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'ratings/ratings.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% blocktranslate with name=volunteer.display_name|default:_("this volunteer") %}Rate {{ name }}{% endblocktranslate %}</h1>
+<p class="auth-intro">{% blocktranslate with needed=needed total=total %}Mark what you saw, from 1 to 5, for at least {{ needed }} of the {{ total }} categories. Leave a category as Not applicable if it did not apply, for example Safety in a remote role. Describe behaviour you saw, never a personal trait. The overall is worked out from your marks.{% endblocktranslate %}</p>
+{% include "ratings/_record_who.html" with kind="rating" %}
+{% if earlier %}<p class="ratings-notice" role="status">{% blocktranslate with overall=earlier.overall %}Your rating now: {{ overall }} out of 5.{% endblocktranslate %}</p>{% endif %}
+{% if not has_hours %}<p class="ratings-notice" role="status">{% translate "You can rate people who have verified hours with your nonprofit." %}</p>
+{% elif locked %}<p class="ratings-notice" role="status">{{ locked }}</p>
+{% else %}
+<section aria-labelledby="legend-title">
+  <h2 id="legend-title" class="notice-title">{% translate "What each mark means" %}</h2>
+  <ul class="legend">{% for stars, name, words in legend %}<li><strong>{{ stars }}</strong> · {{ words }}</li>{% endfor %}</ul>
+</section>
+<form class="form" method="post" action="{% url 'ratings:rate_volunteer' org=org.slug user_id=volunteer.pk %}">
+  {% csrf_token %}
+  {% include "accounts/_fields.html" %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Save the rating" %}</button></div>
+</form>
+{% endif %}
+<p class="aside"><a href="{% url 'ratings:records' org=org.slug %}">{% translate "Back to ratings and red flags" %}</a></p>
+{% endblock %}

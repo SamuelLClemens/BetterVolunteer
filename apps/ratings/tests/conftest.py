@@ -1,6 +1,10 @@
-"""Shared fixtures for ratings tests: synthetic people at example.com, and volunteers whose hours a coordinator verified."""
+"""Shared fixtures for ratings tests: synthetic people at example.com, volunteers whose hours a coordinator verified, and for RT1 the switch, made-up wording, and a way to write and age a record."""
+
+import copy
+from datetime import timedelta
 
 import pytest
+from django.utils import timezone
 
 from apps.events.tests.conftest import (  # noqa: F401  (fixtures shared with the organization and hours tests)
     admin_user,
@@ -18,6 +22,21 @@ from apps.events.tests.conftest import (  # noqa: F401  (fixtures shared with th
 )
 from apps.hours import services as hours
 from apps.hours.tests.conftest import log_hours, member_of
+from apps.ratings import config
+from apps.ratings.models import VolunteerRecord
+
+MARK = "Zebra"  # every category and reason says this in the tests that look for leaks
+SENTENCE = (
+    "Zebra answer: the bus changed its route"  # a volunteer's answer, found by a plain search
+)
+GOOD = {  # six of the ten categories: the least a rating needs
+    "reliability": 5,
+    "punctuality": 4,
+    "directions": 5,
+    "effort": 4,
+    "quality": 5,
+    "teamwork": 4,
+}
 
 
 def verified(person, organization, by, minutes=60):
@@ -44,3 +63,42 @@ def many_volunteers(django_user_model, organization, by, count):
         verified(person, organization, by)
         people.append(person)
     return people
+
+
+@pytest.fixture
+def rt_on(monkeypatch):
+    """The RT1 switch on for one test (data/ratings.json keeps it off)."""
+    monkeypatch.setattr(config, "volunteer_ratings_enabled", lambda: True)
+
+
+@pytest.fixture
+def zebra(monkeypatch):
+    """Every category and reason made to say Zebra, so a plain search for the word finds any leak of what a record says."""
+    data = copy.deepcopy(config._data())
+    for row in data["categories"]:
+        row["name"], row["about"]["label"] = f"{MARK} {row['key']}", f"{MARK} meaning"
+    for row in data["flag_reasons"]:
+        row["name"] = f"{MARK} {row['key']}"
+    monkeypatch.setattr(config, "_data", lambda: data)
+
+
+def make_record(organization, volunteer_, author, kind="flag", reason="lateness", **fields):
+    """A record written straight to the table (the rules have their own tests)."""
+    flag = kind == "flag"
+    return VolunteerRecord.objects.create(
+        org=organization,
+        volunteer=volunteer_,
+        author=author,
+        author_role="owner",
+        kind=kind,
+        reason=reason if flag else "",
+        scores={} if flag else dict(GOOD),
+        **fields,
+    )
+
+
+def age(record, **delta):
+    """Move a record's day of posting back in time (it is stamped when saved)."""
+    when = timezone.now() - timedelta(**delta)
+    VolunteerRecord.objects.filter(pk=record.pk).update(created_at=when)
+    record.refresh_from_db()

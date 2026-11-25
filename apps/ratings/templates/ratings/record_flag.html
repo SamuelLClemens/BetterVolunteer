@@ -1,0 +1,19 @@
+{# Raise a red flag about a volunteer, or change the reason of one (RT1): one reason from the fixed list and nothing else, with who will see it shown before anything is saved. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Red flag" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'ratings/ratings.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% if record %}{% blocktranslate with name=volunteer.display_name|default:_("this volunteer") %}Change the red flag about {{ name }}{% endblocktranslate %}{% else %}{% blocktranslate with name=volunteer.display_name|default:_("this volunteer") %}Raise a red flag about {{ name }}{% endblocktranslate %}{% endif %}</h1>
+<p class="auth-intro">{% translate "Choose the one reason that fits, from the fixed list. Nothing else is written down. The volunteer reads the reason, may answer it, and may ask Better Volunteer staff to review it." %}</p>
+{% include "ratings/_record_who.html" with kind="flag" %}
+<p class="ratings-notice" role="note">{{ serious }}</p>
+{% if locked %}<p class="ratings-notice" role="status">{{ locked }}</p>
+{% else %}<form class="form" method="post" action="{% if record %}{% url 'ratings:edit_flag' org=org.slug pk=record.pk %}{% else %}{% url 'ratings:flag_volunteer' org=org.slug user_id=volunteer.pk %}{% endif %}">
+  {% csrf_token %}
+  {% include "accounts/_fields.html" %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% if record %}{% translate "Save the change" %}{% else %}{% translate "Raise the red flag" %}{% endif %}</button></div>
+</form>{% endif %}
+<p class="aside"><a href="{% url 'ratings:records' org=org.slug %}">{% translate "Back to ratings and red flags" %}</a></p>
+{% endblock %}

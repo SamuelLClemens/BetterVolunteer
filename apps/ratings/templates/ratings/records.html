@@ -1,0 +1,41 @@
+{# The nonprofit's team page for ratings of volunteers and red flags (RT1): what the team recorded, and the volunteers it may rate or flag. Owners, admins and coordinators only. #}
+{% extends "core/base.html" %}
+{% load i18n static ratings %}
+{% block title %}{% translate "Ratings and red flags" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'ratings/ratings.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-nonprofits" aria-labelledby="page-title">
+  <p class="eyebrow">{{ org.name }}</p>
+  <h1 id="page-title">{% translate "Ratings and red flags" %}</h1>
+  <p class="lead">{% translate "Rate a volunteer who has verified hours with you, or raise a red flag about someone on your volunteer list. The volunteer reads each one first and may answer it." %}</p>
+</section>
+{% include "ratings/_tabs.html" %}
+
+<section class="section" aria-labelledby="recorded-title">
+  <h2 id="recorded-title">{% translate "What your team recorded" %}</h2>
+  {% if recorded %}<ul class="cards">{% for r, can_change in recorded %}{% include "ratings/_record_team.html" %}{% endfor %}</ul>
+  {% else %}<div class="empty" role="status">
+    {% include "core/_icon.html" with name="award" %}
+    <h3>{% translate "Nothing recorded yet" %}</h3>
+    <p>{% translate "Ratings and red flags your team records show here, with the volunteer's answer." %}</p>
+  </div>{% endif %}
+</section>
+
+<section class="section" aria-labelledby="people-title">
+  <h2 id="people-title">{% translate "Your volunteers" %}</h2>
+  <p class="help ratings-note">{% translate "People who signed up for one of your days or have verified hours with you. You can rate only people with verified hours." %}</p>
+  {% if people %}<ul class="cards">{% for person, has_hours, rating in people %}<li class="card entry">
+    <h3>{{ person.display_name|default:_("Volunteer") }}</h3>
+    {% if rating %}<p class="record-meta">{% blocktranslate with overall=rating.overall %}Your rating: {{ overall }} out of 5{% endblocktranslate %}</p>{% endif %}
+    <div class="review-actions">
+      {% if has_hours %}<a class="btn btn-link" href="{% url 'ratings:rate_volunteer' org=org.slug user_id=person.pk %}">{% if rating %}{% translate "Open the rating" %}{% else %}{% translate "Rate" %}{% endif %}</a>{% endif %}
+      <a class="btn btn-link" href="{% url 'ratings:flag_volunteer' org=org.slug user_id=person.pk %}">{% translate "Raise a red flag" %}</a>
+    </div>
+  </li>{% endfor %}</ul>
+  {% else %}<div class="empty" role="status">
+    {% include "core/_icon.html" with name="people" %}
+    <h3>{% translate "No volunteers yet" %}</h3>
+    <p>{% translate "People appear here once they sign up for a day or you verify their hours." %}</p>
+  </div>{% endif %}
+</section>
+{% endblock %}

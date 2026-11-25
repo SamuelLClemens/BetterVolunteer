@@ -1,6 +1,7 @@
 {
   "_status": "DRAFT: founder to confirm",
   "_about": "Values the founder owns for reviews and endorsements (slice C8). min_public_ratings: the public approval share of a nonprofit's coordinators appears only from this many ratings (founder, 2026-10-27: 5; before that the ratings are private to the coordinator and the nonprofit's owners and admins). skills: what a coordinator may endorse a volunteer for; a volunteer accepts an endorsement before anyone else sees it.",
+  "_about_rt1": "Slice RT1 (docs/PLAN.md items 6, 16 and 189 to 196): a nonprofit's rating of a volunteer and its red flags. volunteer_ratings_enabled is the one switch (OFF); with it OFF nothing exists: no page, no write, no notice. flag_months: a red flag disappears this long after it was posted (the master plan says 24; the owner's interview of 2026-11-19 said 12 months after the last flag, item 194). min_categories: a rating needs at least this many of the categories. categories, rating_legend and flag_reasons are the build session's draft of docs/FLAGS-AND-RATINGS-DRAFT.md, not the owner's decision until confirmed (item 195). A reason's tier orders the list only; no consequence is built.",
   "min_public_ratings": 5,
   "max_skills_per_endorsement": 6,
   "skills": [
@@ -16,5 +17,58 @@
     {"key": "building", "name": "Building and repairs"},
     {"key": "driving", "name": "Driving and delivery"},
     {"key": "office", "name": "Office and data work"}
-  ]
+  ],
+  "volunteer_ratings_enabled": false,
+  "flag_months": 24,
+  "min_categories": 6,
+  "reply_max_chars": 600,
+  "decision_note_max_chars": 300,
+  "rating_legend": [
+    {"stars": 5, "name": "Outstanding", "label": "Outstanding, an example for others"},
+    {"stars": 4, "name": "Good", "label": "Good, above what the role needed"},
+    {"stars": 3, "name": "Met the role", "label": "Met what the role needed"},
+    {"stars": 2, "name": "Below the role", "label": "Below what the role needed; improvement is needed"},
+    {"stars": 1, "name": "Well below", "label": "Well below what the role needed; a serious concern"}
+  ],
+  "categories": [
+    {"key": "reliability", "name": "Reliability", "about": {"label": "Came when expected and did what was agreed"}},
+    {"key": "punctuality", "name": "Punctuality", "about": {"label": "Arrived on time and came back from breaks on time"}},
+    {"key": "directions", "name": "Following directions", "about": {"label": "Followed the plan, the site rules and the coordinator's instructions"}},
+    {"key": "effort", "name": "Effort and care", "about": {"label": "Worked with care and finished the tasks given"}},
+    {"key": "quality", "name": "Quality of work", "about": {"label": "The result met the standard the task needed"}},
+    {"key": "teamwork", "name": "Teamwork", "about": {"label": "Worked well with other volunteers and staff"}},
+    {"key": "respect", "name": "Respect", "about": {"label": "Treated staff, volunteers and the people served with respect"}},
+    {"key": "communication", "name": "Communication", "about": {"label": "Gave early notice of changes and answered messages"}},
+    {"key": "safety", "name": "Safety awareness", "about": {"label": "Followed safety rules and reported risks"}},
+    {"key": "initiative", "name": "Initiative and adaptability", "about": {"label": "Offered help and coped with change"}}
+  ],
+  "flag_tiers": [
+    {"tier": 1, "name": "Serious"},
+    {"tier": 2, "name": "Conduct with people"},
+    {"tier": 3, "name": "Breach of trust"},
+    {"tier": 4, "name": "Coaching"}
+  ],
+  "flag_reasons": [
+    {"key": "child_abuse", "tier": 1, "name": "Child abuse or neglect"},
+    {"key": "vulnerable_abuse", "tier": 1, "name": "Abuse of an older or vulnerable person"},
+    {"key": "sexual_abuse", "tier": 1, "name": "Sexual abuse or sexual assault"},
+    {"key": "rape", "tier": 1, "name": "Rape"},
+    {"key": "violence", "tier": 1, "name": "Physical assault or a credible threat of violence"},
+    {"key": "other_serious", "tier": 1, "name": "Any other serious or illegal act"},
+    {"key": "child_conduct", "tier": 2, "name": "Inappropriate behaviour with a child that is not abuse"},
+    {"key": "harassment", "tier": 2, "name": "Harassment, bullying, discrimination or hateful conduct towards a person"},
+    {"key": "dishonesty", "tier": 3, "name": "Dishonesty about hours, identity, credentials or skills"},
+    {"key": "theft", "tier": 3, "name": "Theft or misuse of a nonprofit's money, property or data"},
+    {"key": "safety_rule", "tier": 3, "name": "Ignoring a safety rule so that others are at risk"},
+    {"key": "impaired", "tier": 3, "name": "Working under the influence of alcohol or drugs"},
+    {"key": "privacy", "tier": 3, "name": "Sharing private information or photos of the people served without permission"},
+    {"key": "solicitation", "tier": 3, "name": "Asking the people served for money, favours or contact"},
+    {"key": "lateness", "tier": 4, "name": "Repeated lateness"},
+    {"key": "no_show", "tier": 4, "name": "A no-show without notice"},
+    {"key": "left_early", "tier": 4, "name": "Leaving early without telling anyone"},
+    {"key": "instructions", "tier": 4, "name": "Not following a coordinator's reasonable instructions"},
+    {"key": "low_effort", "tier": 4, "name": "Low effort or lack of care for the task"},
+    {"key": "courtesy", "tier": 4, "name": "Discourteous or unprofessional communication that is not harassment"}
+  ],
+  "serious_line": {"label": "If a reason in the Serious group applies and this may be a crime, report it to the police now. Better Volunteer does not report anything for you."}
 }

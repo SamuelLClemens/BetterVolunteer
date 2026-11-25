@@ -1,0 +1,33 @@
+{# One record on the volunteer's page (RT1): the nonprofit, what it says, when a red flag disappears, an answer box and the request for staff to review it. Uses `r` and `reply_max`. #}
+{% load i18n ratings %}
+<li class="card record" id="record-{{ r.pk }}">
+  <h3><a href="{% url 'orgs:page' org=r.org.slug %}">{{ r.org.name }}</a></h3>
+  <p class="record-meta">
+    <span class="chip">{{ r.get_kind_display }}</span>
+    {% blocktranslate with date=r.created_at|date:"DATE_FORMAT" %}recorded {{ date }}{% endblocktranslate %}
+    {% if r.edited_at %}· {% blocktranslate with date=r.edited_at|date:"DATE_FORMAT" %}changed {{ date }}{% endblocktranslate %}{% endif %}
+  </p>
+  {% if r.is_flag %}
+    <p class="record-what">{{ r.reason|reason_name }}</p>
+    <p class="help">{% blocktranslate with date=r|ends_on|date:"DATE_FORMAT" %}This red flag disappears on {{ date }}.{% endblocktranslate %}</p>
+  {% else %}
+    <p class="record-what">{% blocktranslate with overall=r.overall %}Overall {{ overall }} out of 5{% endblocktranslate %}</p>
+    <ul class="aspects">{% for name, mark in r|category_marks %}<li>{{ name }}: {{ mark }}</li>{% endfor %}</ul>
+  {% endif %}
+  <form class="form record-answer" method="post" action="{% url 'ratings:record_reply' pk=r.pk %}">
+    {% csrf_token %}
+    <div class="field">
+      <label for="answer-{{ r.pk }}">{% translate "Your answer" %}</label>
+      <textarea id="answer-{{ r.pk }}" name="reply" rows="4" maxlength="{{ reply_max }}">{{ r.reply }}</textarea>
+      <p class="help">{% blocktranslate with limit=reply_max %}Up to {{ limit }} characters. The owners, admins and coordinators of that nonprofit can read it. Leave it empty to remove your answer.{% endblocktranslate %}</p>
+    </div>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Save my answer" %}</button></div>
+  </form>
+  {% if r.appeal_state == "none" %}<form class="record-appeal" method="post" action="{% url 'ratings:record_appeal' pk=r.pk %}">
+    {% csrf_token %}
+    <p class="help">{% translate "Think it is wrong or unfair? Better Volunteer staff can review it. They read the record and your answer, so write your answer first." %}</p>
+    <button class="btn btn-ghost" type="submit">{% translate "Ask staff to review this" %}</button>
+  </form>
+  {% elif r.appeal_state == "open" %}<p class="ratings-notice" role="status">{% translate "Staff are reviewing this. You will get a notice when they decide." %}</p>
+  {% elif r.appeal_state == "upheld" %}<p class="ratings-notice" role="status">{% translate "Staff reviewed this and kept it." %} {{ r.decision_note }}</p>{% endif %}
+</li>
