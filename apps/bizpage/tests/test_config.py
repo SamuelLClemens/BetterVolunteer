@@ -1,4 +1,4 @@
-"""The switch file (BZ1): it ships with every part off, a file that cannot be read keeps everything off, and a tier rule that breaks a rule of the file turns the whole file off."""
+"""The switch file (BZ1, BZ3): it ships with every part off, a file that cannot be read keeps everything off, and a tier rule or a growth window that breaks a rule of the file turns the whole file off."""
 
 import json
 
@@ -39,8 +39,10 @@ def test_the_real_file_ships_with_every_part_off():
             now.directory_enabled,
             now.tiers_enabled,
             now.sticker_enabled,
+            now.growth_enabled,
         )
     )
+    assert now.growth_window_days == 90
     assert [(rule.id, rule.months, rule.people, rule.offers) for rule in now.tiers] == [
         (row["id"], row["months"], row["people"], row["offers"]) for row in RULES
     ]
@@ -82,3 +84,13 @@ def test_a_tier_rule_that_breaks_the_rules_turns_the_whole_file_off(source, tier
 
 def test_a_directory_limit_must_be_a_whole_number_of_one_or_more(source):
     assert source(images_enabled=True, directory_limit=0) == config.Settings()
+
+
+@pytest.mark.parametrize("days", [0, -5, 731, True, "90", 9.5])
+def test_a_growth_window_must_be_one_to_730_whole_days(source, days):
+    assert source(growth_enabled=True, growth_window_days=days) == config.Settings()
+
+
+def test_the_growth_window_is_read(source):
+    now = source(growth_enabled=True, growth_window_days=365)
+    assert now.growth_enabled and now.growth_window_days == 365

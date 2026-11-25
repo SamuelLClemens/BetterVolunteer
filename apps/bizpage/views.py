@@ -1,9 +1,10 @@
-"""The pages of slice BZ1: the directory of businesses that give back, the team's logo and banner page, and the printable window sticker. Each answers 404 while its own switch in data/business_page.json is off."""
+"""The pages of slices BZ1 and BZ3: the directory of businesses that give back, the team's logo and banner page, the printable window sticker and the growth numbers as a CSV. Each answers 404 while its own switch in data/business_page.json is off."""
 
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied
-from django.http import Http404
+from django.http import Http404, HttpResponse
 from django.shortcuts import redirect, render
+from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_http_methods, require_safe
 
@@ -12,7 +13,7 @@ from apps.media.services import ImageError
 from apps.orgs import services as orgs
 from apps.orgs.access import manage
 
-from . import config, directory, pictures, sticker
+from . import config, csvfile, directory, pictures, public, sticker
 
 ACTIONS = {  # the form button's value: the kind it changes and whether it removes
     "logo": (pictures.LOGO, False),
@@ -87,3 +88,16 @@ def window(request, org, mine):
     why = sticker.blocker(org)
     context = {"org": org, "why": why, "sticker": None if why else sticker.build(request, org)}
     return render(request, "bizpage/sticker.html", context)
+
+
+@require_safe
+@manage
+def growth_csv(request, org, mine):
+    """The growth numbers as a CSV for any team member of an approved business: the figures the page shows, each under the floor of 10 people."""
+    if org.kind != "business" or not org.is_approved or not config.settings().growth_enabled:
+        raise Http404
+    response = HttpResponse(content_type="text/csv; charset=utf-8")
+    name = f"growth-{org.slug}-{timezone.localdate().isoformat()}.csv"
+    response["Content-Disposition"] = f'attachment; filename="{name}"'
+    csvfile.write(response, org, public.growth_report(org))
+    return response

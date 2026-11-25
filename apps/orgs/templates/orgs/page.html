@@ -47,6 +47,8 @@
     <a href="{% url 'events:list' %}">{% translate "Find volunteer opportunities near you" %}</a>
   </div>
 </section>{% endif %}
+{% if extras and extras.sponsored %}{% include "bizpage/_sponsored.html" with sponsored=extras.sponsored %}{% endif %}
+{% if extras and extras.growth %}{% include "bizpage/_growth.html" with growth=extras.growth %}{% endif %}
 {% if jobs %}<section class="section org-body" aria-labelledby="jobs-title">
   <h2 id="jobs-title">{% translate "Job openings" %}</h2>
   <ul class="days">{% for job in jobs %}<li class="card day"><h3><a href="{{ job.get_absolute_url }}">{{ job.title }}</a></h3><p>{{ job.get_kind_display }}{% if job.city %} · <bdi>{{ job.city }}</bdi>{% endif %}{% if job.remote %} · {% translate "Remote" %}{% endif %}</p></li>{% endfor %}</ul>

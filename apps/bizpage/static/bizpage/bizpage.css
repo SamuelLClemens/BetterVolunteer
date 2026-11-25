@@ -193,6 +193,35 @@
   overflow-wrap: anywhere;
 }
 
+.biz-figures {
+  margin-block-start: var(--s-4);
+}
+
+.biz-csv {
+  margin-block-start: var(--s-4);
+}
+
+.biz-figures h3 {
+  margin: 0;
+  font-size: var(--fs-1);
+}
+
+.biz-figures .facts {
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+
+.biz-figures dd {
+  color: var(--text);
+  font-size: var(--fs-2);
+  font-weight: var(--fw-strong);
+}
+
+.biz-figures dd.is-hidden {
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+  font-weight: normal;
+}
+
 @media print {
   .topbar,
   .bottombar,
