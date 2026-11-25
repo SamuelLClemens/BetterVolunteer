@@ -1,0 +1,16 @@
+{# One picture's part of the logo and banner page (BZ1): what is shown now and, for owners and admins, the upload with its tick and Remove. Include with `name` (logo or banner), `title`, `hint`, `image` (the picture shown now, or empty) and `can_edit`; `org` comes from the page. #}
+{% load i18n %}
+<section class="panel biz-picture" aria-labelledby="pic-{{ name }}">
+  <h2 id="pic-{{ name }}">{{ title }}</h2>
+  {% if image %}<img class="biz-preview biz-preview-{{ name }}" src="{% url 'media:image' key=image.key %}" alt="" loading="lazy" decoding="async">{% else %}<p class="help">{% translate "No picture yet." %}</p>{% endif %}
+  {% if can_edit %}
+  <form class="form" method="post" enctype="multipart/form-data" action="{% url 'bizpage:look' org=org.slug %}">
+    {% csrf_token %}
+    <label for="id_{{ name }}">{{ hint }}</label>
+    <input id="id_{{ name }}" type="file" name="{{ name }}" accept="image/jpeg,image/png,image/webp" required>
+    <label class="check"><input type="checkbox" name="rights" required> {% translate "I have the right to show this picture." %}</label>
+    <button class="btn btn-primary" type="submit" name="action" value="{{ name }}">{% translate "Save the picture" %}</button>
+  </form>
+  {% if image %}<form class="form" method="post" action="{% url 'bizpage:look' org=org.slug %}">{% csrf_token %}<button class="btn btn-outline" type="submit" name="action" value="remove_{{ name }}">{% translate "Remove the picture" %}</button></form>{% endif %}
+  {% endif %}
+</section>

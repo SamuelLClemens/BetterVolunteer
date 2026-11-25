@@ -1,0 +1,38 @@
+"""What the public page of an approved business adds to the organisation page (slice BZ1): its logo, banner, public contact, live pledge, tier and the links around them. Each part shows only while its own switch is on; the page draws `None` for a nonprofit."""
+
+from django.urls import reverse
+
+from apps.orgs import metros
+from apps.rewards import pledges
+
+from . import config, pictures, tiers
+
+
+def directory_link(business):
+    """The directory's address for the business's metro, or "" while the directory is off."""
+    if not config.settings().directory_enabled:
+        return ""
+    metro = metros.metro_of(business.country, business.city)
+    return reverse("bizpage:directory") + (f"?metro={metro.id}" if metro else "")
+
+
+def extras(business):
+    """The parts of a business page that BZ1 adds, or None for a nonprofit or a page that is not approved yet (only its team sees that one, with none of these)."""
+    if business.kind != "business" or not business.is_approved:
+        return None
+    current = config.settings()
+    pledge = pledges.current(business)
+    live = pledge if pledge is not None and pledge.live else None
+    logo, banner = pictures.logo_address(business), pictures.banner_address(business)
+    return {
+        "logo": logo,
+        "banner": banner,
+        "logo_key": business.logo.key if logo else "",
+        "banner_key": business.banner.key if banner else "",
+        "email": business.contact_email if current.contact_enabled else "",
+        "phone": business.contact_phone if current.contact_enabled else "",
+        "pledge": live,
+        "tier": tiers.of(business) if live else None,
+        "directory": directory_link(business),
+        "metro": metros.metro_of(business.country, business.city),
+    }

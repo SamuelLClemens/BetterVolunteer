@@ -106,6 +106,18 @@ Right after a Reset, with the Clock not yet run. Harvest Table Food Bank is a re
 7. As Cora ask again for `seasoned.volunteer@example.com`, then as Sam press No thanks on the new card. Expected: "Declined. Harvest Table Food Bank will not ask again."; ask a third time as Cora. Expected: the same "Request sent" sentence, and Sam sees no new card.
 The hand-over of a donated unit to a nominated member, and the saved Donate my benefits choice, need a second member who can receive a unit: the sandbox has none, so `apps/benefits/tests/test_pool_priority.py` and `test_pool_donate.py` prove them.
 
+## Business page, directory and sticker (BZ1)
+Right after a Reset. Sunrise Cafe (Bea's) has a pledge and no picture. The wall's shops have pledges and made-up logos: Corner Bookshop is a Champion (a year old, 30 neighbours, an approved offer), Bike Fix and Brooklyn Bagel Works are Partners (10 neighbours each), the rest Supporters. Brooklyn Bagel Works, Harbor Books and Windy City Pizza stand in launch metros; the others are in Austin (no listed metro) or Tel Aviv.
+1. Sign in as Bea and open the dashboard. Expected: under About your business, the links "Logo and banner" and "Window sticker".
+2. Open Logo and banner. Choose a picture and press Save the picture without ticking the box. Expected: your browser asks you to tick it. Tick "I have the right to show this picture" and save. Expected: "Your picture is saved." and the picture shown. Add a wide picture as the banner the same way.
+3. Open Your page (page settings). Expected: "Public contact email" and "Public phone number". Fill them (`hello@example.com`, `+1 512 555 0100`) and press Save. Expected: "Your page was saved."
+4. Press "See how your public page looks". Expected: the logo above the word Business with the label Supporter, the banner, "How this business thanks volunteers" with the discount, Contact and Phone under Details, and "More businesses that give back" (Austin is in no listed metro, so it leads to all areas).
+5. Open Window sticker. Expected: a sticker with the Better Volunteer figure, "Sunrise Cafe" and its logo, Supporter, "We thank volunteers", the discount, a QR code and the page address. Open the browser's print preview. Expected: only the sticker prints, with no menu or footer.
+6. Sign out and open `/en/give-back/`. Expected: the chips "All areas", "New York City (2)" and "Chicago (1)"; the Brooklyn shops under New York City (Brooklyn Bagel Works with Partner first); under Other places, Corner Bookshop (Champion), Bike Fix (Partner), then the Supporters by name, Sunrise Cafe with Bea's logo among them; a shop with no logo shows a round letter. Press the New York City chip. Expected: only those two shops.
+7. Open Perks near me. Expected: a button "Businesses that give back" beside the member card button.
+8. Switch the country to Israel in the footer and open the directory. Expected: Tel Aviv-Yafo with the two Israeli shops, right to left, one with a logo and one with a round mark; no American shop.
+9. Sign in as Sam and open the offers wall. Expected: the chips of Corner Bookshop, Lakeside Inn and Bike Fix show their logos; the cooperative's chip shows a round "R".
+
 ## Hebrew and right to left
 1. Sign in as anyone at `/sandbox/`, then open `/he/`.
 2. Open Explore in Hebrew. Expected: the Israeli days (the Tel Aviv food bank) laid out right to left; a string with no Hebrew translation yet shows in English.

@@ -6,6 +6,7 @@ from django.utils import timezone
 from django.utils.html import escape
 from django.utils.translation import override
 
+from apps.bizpage import config as bizpage_config
 from apps.countrysplit import redirects as split
 from apps.events.models import Event
 from apps.jobs import config as jobs_config
@@ -42,6 +43,7 @@ PAGES = (
     ("nearme:find", "days"),  # FD1: the Calendar address redirects to Find
     ("jobs:list", "jobs"),
     ("rewards:perks", "pledges"),
+    ("bizpage:directory", "directory"),  # BZ1: while directory_enabled is on
     ("rewards:donate", "money"),
 )
 
@@ -68,6 +70,8 @@ def _listed(condition, gates):
         return public.is_open(condition.removeprefix("public:"))
     if condition == "jobs":  # J1: only while the switch of data/jobs.json is on
         return jobs_config.enabled()
+    if condition == "directory":  # BZ1: only while the switch of data/business_page.json is on
+        return bizpage_config.settings().directory_enabled
     return getattr(gates, condition)
 
 

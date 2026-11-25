@@ -35,6 +35,15 @@ def enabled():
         return False
 
 
+def contact_open(org):
+    """Whether the team may write public contact lines for this organisation: a nonprofit while NP1's switch is on, a business while BZ1's `contact_enabled` is (legal items 66 and 164)."""
+    if org.kind == "business":
+        from apps.bizpage import config  # noqa: PLC0415  (bizpage reads orgs: imported when a form is built)
+
+        return config.settings().contact_enabled
+    return enabled()
+
+
 def public(org):
     """What the public page shows from the extras: the contact lines and the banner address, or None while the switch is off or the page is not approved."""
     if not enabled() or not org.is_approved or org.kind != "nonprofit":

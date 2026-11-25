@@ -42,6 +42,9 @@ class Organization(models.Model):
     banner = models.ForeignKey(
         "media.Image", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
     )  # NP1: the team's own wide picture (kind org_cover), shown only while data/org_profile.json is on
+    logo = models.ForeignKey(
+        "media.Image", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )  # BZ1: a business's own logo (kind biz_logo); its banner is `banner` (kind biz_banner); both shown only while data/business_page.json images_enabled is on
     status = models.CharField(max_length=10, choices=STATUSES, default="pending")
     status_note = models.CharField(
         max_length=300, blank=True

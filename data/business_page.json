@@ -1,0 +1,15 @@
+{
+  "_status": "DRAFT: founder to confirm (legal items 163 to 167; each switch below is one item and all are OFF)",
+  "_about": "The business page, directory, badge tiers and window sticker (slice BZ1, apps/bizpage). images_enabled: a business's logo and banner are shown (item 163). contact_enabled: its public email and phone are shown (item 164). directory_enabled: the page /give-back/ exists (item 165). tiers_enabled: Better Volunteer's Supporter, Partner and Champion label shows (item 166). sticker_enabled: the team may print the window sticker (item 167). A file that cannot be read keeps every part off. tiers: lowest first; a business has the highest tier whose three numbers it reaches (months of a live pledge, different members who used the discount, approved offers); a members number is 0 or at least 10, never between, so no count under 10 decides anything. directory_limit: the most businesses one metro shows on the directory before 'and more'.",
+  "images_enabled": false,
+  "contact_enabled": false,
+  "directory_enabled": false,
+  "tiers_enabled": false,
+  "sticker_enabled": false,
+  "directory_limit": 60,
+  "tiers": [
+    {"id": "supporter", "months": 0, "people": 0, "offers": 0},
+    {"id": "partner", "months": 3, "people": 10, "offers": 0},
+    {"id": "champion", "months": 12, "people": 30, "offers": 1}
+  ]
+}

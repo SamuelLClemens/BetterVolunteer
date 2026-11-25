@@ -1,0 +1,16 @@
+{# The team's logo and banner page for a business (BZ1): add, replace or remove each picture (owners and admins; the rest of the team reads). #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Logo and banner" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}"><link rel="stylesheet" href="{% static 'bizpage/bizpage.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Logo and banner" %}</h1>
+<p class="auth-intro">{% translate "Your logo is the picture beside your business name. The banner is a wide picture at the top of your page. Everyone who opens your page can see both once it is approved. Use pictures you own or have the right to show, with no faces of people who did not agree to it." %}</p>
+{% translate "Logo" as logo_title %}{% translate "Banner" as banner_title %}
+{% translate "Picture (square is best, at least 200 pixels)" as logo_hint %}{% translate "Picture (wide, at least 800 pixels)" as banner_hint %}
+{% include "bizpage/_picture_form.html" with name="logo" title=logo_title hint=logo_hint image=seen.logo %}
+{% include "bizpage/_picture_form.html" with name="banner" title=banner_title hint=banner_hint image=seen.banner %}
+{% if not can_edit %}<p class="auth-intro">{% translate "Only owners and admins can change these." %}</p>{% endif %}
+<p class="aside"><a href="{% url 'orgs:edit' org=org.slug %}">{% translate "Back to your page settings" %}</a> · <a href="{% url 'orgs:page' org=org.slug %}">{% translate "See how your public page looks" %}</a></p>
+{% endblock %}

@@ -50,7 +50,7 @@ class ProfileForm(OrganizationForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        if not profile.enabled():
+        if not profile.contact_open(self.instance):  # a business has its own switch (BZ1)
             del self.fields["contact_email"], self.fields["contact_phone"]
 
 

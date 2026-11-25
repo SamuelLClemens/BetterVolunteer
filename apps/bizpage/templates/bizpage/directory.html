@@ -1,0 +1,28 @@
+{# The directory of businesses that give back (BZ1): the businesses of the visitor's country that took the pledge, grouped by metro, each with its logo and tier; ?metro= picks one metro. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Businesses that give back" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Local businesses that thank every Active volunteer with a discount. Look around, then show your member card at the till." %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'bizpage/bizpage.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <h1 id="page-title">{% translate "Businesses that give back" %}</h1>
+  <p class="lead">{% translate "Local businesses that thank every Active volunteer with a discount. Show your member card at the till and they do the rest." %}</p>
+  <div class="actions"><a class="btn btn-primary" href="{% url 'rewards:perks' %}">{% translate "Find perks on a map" %}</a></div>
+</section>
+
+{% if found.chips %}<nav class="section biz-metros" aria-label="{% translate 'Areas' %}"><ul class="biz-chips">
+  <li><a class="chip" href="{% url 'bizpage:directory' %}"{% if not found.chosen %} aria-current="page"{% endif %}>{% translate "All areas" %}</a></li>
+  {% for metro, count in found.chips %}<li><a class="chip" href="{% url 'bizpage:directory' %}?metro={{ metro.id }}"{% if found.chosen and found.chosen.id == metro.id %} aria-current="page"{% endif %}>{{ metro.name }} <bdi>({{ count }})</bdi></a></li>{% endfor %}
+</ul></nav>{% endif %}
+
+{% for group in found.groups %}<section class="section biz-group" aria-labelledby="area-{{ group.key }}">
+  <h2 id="area-{{ group.key }}">{% if group.metro %}{{ group.metro.name }}{% else %}{% translate "Other places" %}{% endif %}</h2>
+  {% if group.entries %}<ul class="biz-list">{% for entry in group.entries %}{% include "bizpage/_entry.html" %}{% endfor %}</ul>
+  {% if group.total > group.entries|length %}<p class="help">{% blocktranslate trimmed with shown=group.entries|length total=group.total %}Showing {{ shown }} of {{ total }}. Pick an area above to see them all.{% endblocktranslate %}</p>{% endif %}
+  {% else %}<div class="empty" role="status"><h3>{% translate "No business in this area has taken the pledge yet" %}</h3><p>{% translate "A business that takes the pledge shows up in its area at once." %}</p></div>{% endif %}
+</section>{% empty %}<section class="section"><div class="empty" role="status">
+  <h2>{% translate "No business in your country has taken the pledge yet" %}</h2>
+  <p>{% translate "A business that takes the pledge shows up here at once." %}</p>
+</div></section>{% endfor %}
+{% endblock %}
