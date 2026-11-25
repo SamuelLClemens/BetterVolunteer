@@ -16,4 +16,5 @@
 - The sandbox pages are English only and not translated on purpose (a test tool, never public).
 - The teen volunteer is not seeded (needs PV1's age band).
 - TR2 adds a test person, Finn Fresh (`fresh`): no hours and nothing joined, so the welcome card and the empty lists can be tested in one tap; `test_seed.py` checks he has no record. Sam's level-up banner comes from the existing seed (his hours are decided on the seed day, so it shows for 14 days after Reset).
+- BZ1 adds 30 neighbours (`NEIGHBOURS` in `people.py`, `neighbour01@example.com` and on): supporting cast who used a business's discount, so the badge tiers have members to count (seed `s66_bizpage.py`). They never sign in and are not on the Sign in as page. `test_seed.py` requires every user to be in `PEOPLE` or `EXTRAS`, so a seed that needs more made-up people adds them there.
 - `sandbox.sqlite3` is gitignored. Reset flushes every table, so sessions and the Outbox go too.

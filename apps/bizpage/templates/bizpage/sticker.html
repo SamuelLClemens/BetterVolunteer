@@ -1,0 +1,31 @@
+{# The printable window sticker of a business (BZ1): the Better Volunteer name and figure, the business's name, the discount and a QR code that opens its page; only the sticker prints. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Window sticker" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'bizpage/bizpage.css' %}">{% endblock %}
+{% block scripts %}<script src="{% static 'bizpage/sticker.js' %}" defer></script>{% endblock %}
+{% block main_class %}sticker-page{% endblock %}
+{% block content %}
+<section class="page-head for-businesses no-print" aria-labelledby="page-title">
+  <h1 id="page-title">{% translate "Window sticker" %}</h1>
+  <p class="lead">{% translate "Print this page and put the sticker in your window or by the till. Volunteers who scan the code see your page and how the discount works." %}</p>
+  {% if sticker %}<div class="actions"><button class="btn btn-primary" type="button" data-print hidden>{% translate "Print the sticker" %}</button></div>
+  <p class="help">{% translate "Or press Ctrl+P (⌘P on a Mac) and choose your printer." %}</p>{% endif %}
+</section>
+{% if why == "approval" %}<p class="notice no-print" role="status">{% translate "The sticker is ready once we approve your business. Until then the page its code opens is visible only to your team." %}</p>
+{% elif why == "pledge" %}<p class="notice no-print" role="status">{% translate "The sticker says volunteers get a discount, so it needs your pledge first." %} <a href="{% url 'rewards:offers' org=org.slug %}">{% translate "Take the pledge" %}</a></p>
+{% else %}
+<article class="sticker" aria-label="{% translate 'The window sticker' %}">
+  <img class="sticker-brand" src="{% static 'core/img/logo-interim.png' %}" alt="" width="96" height="96">
+  <p class="sticker-kicker">{% translate "Better Volunteer" %}</p>
+  {% if sticker.logo %}<img class="sticker-logo" src="{{ sticker.logo }}" alt="" width="96" height="96">{% endif %}
+  <h2 class="sticker-name">{{ org.name }}</h2>
+  {% if sticker.tier %}{% include "bizpage/_badge.html" with tier=sticker.tier %}{% endif %}
+  <p class="sticker-lead">{% translate "We thank volunteers" %}</p>
+  <p class="sticker-offer">{% blocktranslate trimmed with percent=sticker.pledge.discount_text %}{{ percent }} off for every Active volunteer{% endblocktranslate %}</p>
+  <div class="sticker-qr" role="img" aria-label="{% translate 'QR code that opens our page' %}">{{ sticker.qr }}</div>
+  <p class="sticker-scan">{% translate "Scan to see how it works" %}</p>
+  <p class="sticker-address" dir="ltr">{{ sticker.address }}</p>
+</article>
+{% endif %}
+{% endblock %}

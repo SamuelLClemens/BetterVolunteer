@@ -3,10 +3,11 @@
 {% load i18n static ratings messaging_tags sponsor_slots %}
 {% block title %}{{ org.name }} · {{ block.super }}{% endblock %}
 {% block description %}{{ org.summary|default:org.name }}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}"><link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'ratings/ratings.css' %}"><link rel="stylesheet" href="{% static 'orgs/rich.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}"><link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'ratings/ratings.css' %}"><link rel="stylesheet" href="{% static 'orgs/rich.css' %}">{% if org.kind == "business" %}<link rel="stylesheet" href="{% static 'bizpage/bizpage.css' %}">{% endif %}{% endblock %}
 {% block content %}
 <section class="page-head {% if org.kind == 'nonprofit' %}for-nonprofits{% else %}for-businesses{% endif %}" aria-labelledby="page-title">
-  <p class="eyebrow">{% if org.kind == "nonprofit" %}{% translate "Nonprofit" %}{% else %}{% translate "Business" %}{% endif %}</p>
+  {% if extras and extras.logo %}<div class="org-mark"><img class="org-logo" src="{{ extras.logo }}" alt="" width="80" height="80" decoding="async"></div>{% endif %}
+  <p class="eyebrow">{% if org.kind == "nonprofit" %}{% translate "Nonprofit" %}{% else %}{% translate "Business" %}{% endif %}{% if extras and extras.tier %} {% include "bizpage/_badge.html" with tier=extras.tier %}{% endif %}</p>
   <h1 id="page-title">{{ org.name }}</h1>
   {% if org.summary %}<p class="lead">{{ org.summary }}</p>{% endif %}
   {% if role %}<div class="actions"><a class="btn btn-primary" href="{% url 'orgs:dashboard' org=org.slug %}">{% translate "Open the dashboard" %}</a></div>{% else %}<div class="actions">{% message_org org %}</div>{% endif %}
@@ -31,7 +32,7 @@
   </dl>
 </section>
 
-{% if days %}<section class="section org-body" aria-labelledby="days-title">
+{% if extras and extras.pledge %}{% include "bizpage/_perks.html" with pledge=extras.pledge %}{% elif days %}<section class="section org-body" aria-labelledby="days-title">
   <h2 id="days-title">{% translate "Upcoming volunteer days" %}</h2>
   <ul class="days">{% for event in days %}{% include "events/_day.html" %}{% endfor %}</ul>
 </section>{% else %}<section class="section org-body" aria-labelledby="next-title">
@@ -50,6 +51,7 @@
   <h2 id="jobs-title">{% translate "Job openings" %}</h2>
   <ul class="days">{% for job in jobs %}<li class="card day"><h3><a href="{{ job.get_absolute_url }}">{{ job.title }}</a></h3><p>{{ job.get_kind_display }}{% if job.city %} · <bdi>{{ job.city }}</bdi>{% endif %}{% if job.remote %} · {% translate "Remote" %}{% endif %}</p></li>{% endfor %}</ul>
 </section>{% endif %}
+{% if org.kind == "business" and extras %}{% include "bizpage/_tail.html" %}{% endif %}
 {% org_reviews org %}
 {% if org.kind == "nonprofit" %}{% sponsor_slot "nonprofit" org=org %}{% endif %}
 {% endblock %}

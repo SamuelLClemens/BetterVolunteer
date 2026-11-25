@@ -1,0 +1,6 @@
+{# The foot of a business's public page (BZ1): the link to the directory of its area while the directory is on, and Report links for its logo and banner for a signed-in person. Include with `extras` (public.extras). #}
+{% load i18n %}
+{% if extras.directory or extras.logo_key or extras.banner_key %}<section class="section org-body biz-tail" aria-label="{% translate 'More about this page' %}">
+  {% if extras.directory %}<p><a href="{{ extras.directory }}">{% if extras.metro %}{% blocktranslate trimmed with area=extras.metro.name %}More businesses that give back around {{ area }}{% endblocktranslate %}{% else %}{% translate "More businesses that give back" %}{% endif %}</a></p>{% endif %}
+  {% if user.is_authenticated %}<p class="help">{% if extras.logo_key %}<a href="{% url 'safety:report_image' key=extras.logo_key %}">{% translate "Report this logo" %}</a>{% endif %}{% if extras.logo_key and extras.banner_key %} · {% endif %}{% if extras.banner_key %}<a href="{% url 'safety:report_image' key=extras.banner_key %}">{% translate "Report this banner" %}</a>{% endif %}</p>{% endif %}
+</section>{% endif %}

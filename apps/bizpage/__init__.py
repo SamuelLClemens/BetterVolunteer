@@ -1,0 +1,1 @@
+"""The business page, directory, badge tiers and window sticker (slice BZ1): a business's logo, banner and public contact, the list of businesses that give back for each metro, the Supporter, Partner and Champion label and the printable sticker. Every public part is OFF behind its own switch in data/business_page.json (legal items 163 to 167)."""

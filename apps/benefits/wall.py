@@ -8,6 +8,7 @@ from django.utils import timezone
 from django.utils.formats import date_format
 from django.utils.translation import gettext as _
 
+from apps.bizpage import pictures
 from apps.core import country
 from apps.levels import services as levels
 
@@ -39,8 +40,8 @@ def day_of(moment, business):
 
 
 def logo_url(business):
-    """The address of the business's logo, or "" when it has none. Businesses have no logo field yet (slice BZ1 adds it), so every chip shows the name; BZ1 returns the stored logo's address here and nothing else changes."""
-    return ""
+    """The address of the business's logo, or "" when it has none or its pictures are not shown yet (slice BZ1: `apps.bizpage.pictures` is the one reader). This is the one place the wall asks; a chip with no logo shows the first letter of the name."""
+    return pictures.logo_address(business)
 
 
 @dataclass(frozen=True)

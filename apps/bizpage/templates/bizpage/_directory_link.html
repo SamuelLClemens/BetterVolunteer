@@ -1,0 +1,2 @@
+{# A link to the directory of businesses that give back, drawn by {% biz_directory_link %} on Perks near me (BZ1); nothing while the directory is off. #}
+{% load i18n %}{% if on %}<a class="btn btn-outline" href="{% url 'bizpage:directory' %}">{% translate "Businesses that give back" %}</a>{% endif %}

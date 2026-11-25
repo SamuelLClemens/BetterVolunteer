@@ -1,0 +1,210 @@
+/* The business page, the directory, the tier labels and the window sticker (slice BZ1). Colours and sizes from tokens; logical properties only, so Hebrew lays out right to left. */
+.biz-logo {
+  flex: none;
+  inline-size: 4rem;
+  block-size: 4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--c-white);
+  object-fit: contain;
+}
+
+.biz-initial {
+  display: inline-grid;
+  place-items: center;
+  background: var(--surface-2);
+  color: var(--accent-text);
+  font-size: var(--fs-3);
+  font-weight: var(--fw-strong);
+}
+
+.org-logo {
+  display: block;
+  inline-size: 5rem;
+  block-size: 5rem;
+  margin-block-end: var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--c-white);
+  object-fit: contain;
+}
+
+.tier-supporter {
+  --tone: var(--c-teal);
+}
+
+.tier-partner {
+  --tone: var(--c-blue);
+}
+
+.tier-champion {
+  --tone: var(--c-orange);
+}
+
+.biz-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.biz-chips a {
+  text-decoration: none;
+}
+
+.biz-chips a[aria-current] {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+.biz-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.biz-entry {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.biz-entry-body {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.biz-entry-body h3,
+.biz-entry-body p {
+  margin-block: 0 var(--s-1);
+  overflow-wrap: anywhere;
+}
+
+.biz-entry-body .chip {
+  margin-block-end: var(--s-1);
+}
+
+.biz-pledge {
+  display: grid;
+  gap: var(--s-2);
+  max-inline-size: 36rem;
+}
+
+.biz-pledge-figure {
+  margin: 0;
+  color: var(--accent-text);
+  font-size: var(--fs-figure);
+  font-weight: 800;
+}
+
+.biz-preview {
+  display: block;
+  max-inline-size: 100%;
+  margin-block: var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--c-white);
+}
+
+.biz-preview-logo {
+  inline-size: 8rem;
+  block-size: 8rem;
+  object-fit: contain;
+}
+
+.biz-preview-banner {
+  inline-size: 100%;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+}
+
+.btn[hidden] {
+  display: none;
+}
+
+.sticker {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-3);
+  inline-size: min(24rem, calc(100% - 2 * var(--s-4)));
+  margin-block: var(--s-5);
+  margin-inline: auto;
+  padding: var(--s-6);
+  border: 3px solid var(--c-ink);
+  border-radius: var(--radius-lg);
+  background: var(--c-white);
+  color: var(--c-ink);
+  text-align: center;
+}
+
+.sticker > * {
+  margin: 0;
+}
+
+.sticker-brand,
+.sticker-logo {
+  inline-size: 6rem;
+  block-size: 6rem;
+  object-fit: contain;
+}
+
+.sticker-kicker {
+  font-size: var(--fs-1);
+  font-weight: var(--fw-strong);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sticker-name {
+  font-size: var(--fs-4);
+  overflow-wrap: anywhere;
+}
+
+.sticker-lead {
+  font-size: var(--fs-2);
+}
+
+.sticker-offer {
+  font-size: var(--fs-3);
+  font-weight: 800;
+}
+
+.sticker-qr {
+  inline-size: 12rem;
+}
+
+.sticker-qr svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.sticker-scan {
+  font-weight: var(--fw-strong);
+}
+
+.sticker-address {
+  font-size: var(--fs-0);
+  overflow-wrap: anywhere;
+}
+
+@media print {
+  .topbar,
+  .bottombar,
+  .footer,
+  .skip-link,
+  .no-print {
+    display: none !important;
+  }
+
+  .sticker {
+    inline-size: 16cm;
+    max-inline-size: none;
+    break-inside: avoid;
+  }
+}

@@ -154,4 +154,19 @@ EXTRAS = [
     ),
 ]
 
+# BZ1: the neighbours who used a business's discount, so the badge tiers have members to count (they never sign in; apps/sandbox/seeds/s66_bizpage.py gives each a use).
+NEIGHBOURS = 30
+EXTRAS += [
+    Person(
+        f"neighbour{n:02d}",
+        "Neighbour",
+        "",
+        f"neighbour{n:02d}@example.com",
+        f"Neighbour {n:02d}",
+        "US",
+        "Austin",
+    )
+    for n in range(1, NEIGHBOURS + 1)
+]
+
 BY_KEY = {p.key: p for p in [*PEOPLE, *EXTRAS]}

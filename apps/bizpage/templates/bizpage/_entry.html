@@ -1,0 +1,11 @@
+{# One business in the directory (BZ1): logo, name, what it sells and where, the discount, and its tier while tiers are on. Include with `entry` (a directory.Entry). #}
+{% load i18n %}
+<li class="card biz-entry">
+  {% include "bizpage/_logo.html" with org=entry.org logo=entry.logo %}
+  <div class="biz-entry-body">
+    <h3><a href="{{ entry.org.get_absolute_url }}">{{ entry.org.name }}</a></h3>
+    {% if entry.tier %}{% include "bizpage/_badge.html" with tier=entry.tier %}{% endif %}
+    <p class="help">{{ entry.pledge.category_label }}{% if entry.org.city %} · <bdi>{{ entry.org.city }}</bdi>{% endif %}</p>
+    <p>{% blocktranslate trimmed with percent=entry.pledge.discount_text %}{{ percent }} off for Active volunteers{% endblocktranslate %}</p>
+  </div>
+</li>

@@ -214,7 +214,7 @@ def live_offers(market, now):
         business__country=market,
         starts_at__lte=now,
         ends_at__gt=now,
-    ).select_related("business")
+    ).select_related("business__logo")  # the logo comes in the same query (BZ1)
 
 
 def offers_for(user, market, now=None):
@@ -244,7 +244,7 @@ def held_for(user, now=None):
     rows = Reservation.objects.filter(
         member=user, state="held", expires_at__gt=now or timezone.now()
     )
-    return list(rows.select_related("offer__business").order_by("expires_at", "pk"))
+    return list(rows.select_related("offer__business__logo").order_by("expires_at", "pk"))
 
 
 def vouchers_for(user, now=None):
@@ -252,7 +252,7 @@ def vouchers_for(user, now=None):
     rows = Reservation.objects.filter(
         Q(member=user, state="claimed") & Q(offer__use_by__gt=now or timezone.now())
     )
-    return list(rows.select_related("offer__business").order_by("offer__use_by", "pk"))
+    return list(rows.select_related("offer__business__logo").order_by("offer__use_by", "pk"))
 
 
 def set_benefits_safe(user, on):

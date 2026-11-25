@@ -1,0 +1,12 @@
+# bizpage: the business page, the directory, badge tiers and the window sticker (BZ1; OFF)
+
+What a business adds to its public page `/o/<org>/` and the pages that read it. Paths and names: `docs/SITEMAP.md`. Every public part has its own switch in `data/business_page.json` (DRAFT, all OFF; legal items 163 to 167 in `docs/PLAN.md`); the sandbox forces them ON (`data/sandbox/overrides.json`). A file that cannot be read keeps every part off.
+
+- Switches (`config.py`): `images_enabled` (item 163), `contact_enabled` (164), `directory_enabled` (165), `tiers_enabled` (166), `sticker_enabled` (167), `directory_limit`, and the DRAFT tier rules (checked on reading: known ids, lowest first, each tier asks at least as much as the one below, a members number is 0 or at least 10).
+- Pictures (`pictures.py`): kinds `biz_logo` and `biz_banner`, stored through `apps/media` in `Organization.logo` (migration `orgs/0009`) and `Organization.banner`. Public while the business is approved and the switch is on (`can_fetch`, registered in `apps.py`). `logo_address` is the one reader: `apps/benefits/wall.py` `logo_url`, the page, the directory and the sticker all call it. The team's page `/o/<org>/manage/look/` (`views.look`): owners and admins change, the rest read, a tick says the team may show the picture.
+- Contact: the existing `contact_email` and `contact_phone`, written on the page settings only while `contact_enabled` (`apps/orgs/profile.py` `contact_open`; the nonprofit switch of item 66 does not open them for a business).
+- Page (`public.py`): `extras(business)` feeds `orgs/page.html`: logo, banner, contact, the live pledge, the tier and the directory link; `None` for a nonprofit or a page not yet approved.
+- Tiers (`tiers.py`): Supporter, Partner, Champion from the pledge's age, the different members who used the discount and the approved offers; worked out on each draw and stored nowhere; `of_many` costs three queries; the switch is checked inside, so no caller can show a tier by mistake.
+- Directory (`directory.py`, `views.give_back`): one country at a time (the market, M1), grouped by `apps/orgs/metros.py`, a higher tier first then the name; `?metro=` lists one metro in full.
+- Sticker (`sticker.py`, `views.window`): printable page; the QR code (`apps/checkin/rotating.svg`) holds the page's plain address and nothing else.
+- Tests: `tests/` (config, tiers, pictures, page, directory, sticker) and `apps/benefits/tests/test_wall_logo.py`. Notes for the next slices: `NOTES.md`.

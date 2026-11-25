@@ -1,5 +1,5 @@
 {# Business centre: the profile facts as in the mock-up (company name, country, sponsorship plan, website and city when given) and the pledge card (G3). Industry is left out because organizations have no such field. #}
-{% load i18n rewards %}
+{% load i18n rewards bizpage %}
 <section class="home-centre card home-card" aria-labelledby="facts-title">
   <h2 id="facts-title">{% translate "About your business" %}</h2>
   <dl class="facts org-facts">
@@ -9,5 +9,6 @@
     <div><dt>{% translate "Sponsorship plan" %}</dt><dd>{% if dash.plan_name %}{{ dash.plan_name }}{% else %}{% translate "No plan yet" %}{% endif %}</dd></div>
     {% if org.website %}<div><dt>{% translate "Website" %}</dt><dd><a href="{{ org.website }}" rel="nofollow ugc noopener noreferrer">{{ org.website }}</a></dd></div>{% endif %}
   </dl>
+  {% biz_links org %}
 </section>
 {% pledge_card org %}

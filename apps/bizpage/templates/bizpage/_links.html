@@ -1,0 +1,2 @@
+{# The team's links for a business page (BZ1), drawn by {% biz_links org %} on the dashboard and the page editor: Logo and banner, Window sticker; nothing while both are off. #}
+{% load i18n %}{% if links %}<p class="aside">{% for url, name in links %}{% if not forloop.first %} · {% endif %}<a href="{{ url }}">{% if name == "look" %}{% translate "Logo and banner" %}{% else %}{% translate "Window sticker" %}{% endif %}</a>{% endfor %}</p>{% endif %}
