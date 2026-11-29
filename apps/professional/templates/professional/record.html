@@ -1,0 +1,17 @@
+{# A record link (G11): the parts the member ticked, until the day they set, and nothing else. No navigation to the member's profile, never indexed, no referrer sent. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Volunteer record" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'profiles/profile.css' %}"><link rel="stylesheet" href="{% static 'professional/professional.css' %}">{% endblock %}
+{% block main_class %}pro-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Volunteer record" %}</p>
+  <h1 id="page-title">{% if record.name %}{{ record.name }}{% else %}{% translate "A Better Volunteer" %}{% endif %}</h1>
+  <p class="lead">{% blocktranslate trimmed with when=link.expires_at|date:"DATE_FORMAT" %}Shared by this person with you. It is open until {{ when }}, or sooner if they end it.{% endblocktranslate %}</p>
+</section>
+{% if record.is_empty %}<p class="help">{% translate "Nothing to show yet." %}</p>{% endif %}
+{% include "professional/_record.html" %}
+<p class="profile-fineprint">{% translate "Hours were verified by each nonprofit's team. Better Volunteer shows no ratings or flags here." %}</p>
+{% endblock %}

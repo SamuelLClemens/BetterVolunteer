@@ -1,0 +1,265 @@
+#
+msgid ""
+msgstr ""
+"Language: he\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/professional/links.py
+msgid "Record links are not open yet."
+msgstr "קישורי רשומה עדיין אינם פתוחים."
+
+#: apps/professional/links.py
+msgid "A record link is never made for someone under 18."
+msgstr "קישור רשומה אינו נוצר לאדם מתחת לגיל 18."
+
+#: apps/professional/links.py
+msgid "Tick at least one part for the link to show."
+msgstr "סמנו לפחות חלק אחד שהקישור יציג."
+
+#: apps/professional/links.py
+msgid "Choose from 1 to %(days)s days."
+msgstr "בחרו מספר ימים בין 1 ל-%(days)s."
+
+#: apps/professional/links.py
+msgid "You have the most links allowed. Revoke one first."
+msgstr "הגעתם למספר הקישורים המרבי. בטלו קישור אחד קודם."
+
+#: apps/professional/parts.py
+msgid "Verified hours by skill and cause"
+msgstr "שעות מאומתות לפי מיומנות ולפי מטרה"
+
+#: apps/professional/parts.py
+msgid "Endorsed skills"
+msgstr "מיומנויות שקיבלו המלצה"
+
+#: apps/professional/parts.py
+msgid "Recommendations"
+msgstr "המלצות"
+
+#: apps/professional/parts.py
+msgid "Badges and level"
+msgstr "תגים ורמה"
+
+#: apps/professional/parts.py
+msgid "Hours a nonprofit's team verified, added up by skill and by cause. Never a rating, a flag or a reliability number."
+msgstr "שעות שצוות של עמותה אימת, מסוכמות לפי מיומנות ולפי מטרה. לעולם לא דירוג, סימון או מדד אמינות."
+
+#: apps/professional/parts.py
+msgid "Skills nonprofits endorsed, with how many endorsed each. You accepted each one."
+msgstr "מיומנויות שעמותות המליצו עליהן, עם מספר הממליצים לכל אחת. אישרתם כל אחת מהן."
+
+#: apps/professional/parts.py
+msgid "Recommendations you accepted: the words, the writer's first name and role. Never the nonprofit. One you hid never shows."
+msgstr "המלצות שאישרתם: הטקסט, השם הפרטי של הכותב.ת והתפקיד. לעולם לא שם העמותה. המלצה שהסתרתם לא תוצג לעולם."
+
+#: apps/professional/parts.py
+msgid "The badges you earned and your level."
+msgstr "התגים שצברתם והרמה שלכם."
+
+#: apps/professional/templates/professional/_chip.html
+msgid "Save"
+msgstr "שמירה"
+
+#: apps/professional/templates/professional/_chip.html
+msgid "Who sees %(part)s:"
+msgstr "מי רואה את %(part)s:"
+
+#: apps/professional/templates/professional/_chip.html
+msgid "Who sees %(part)s"
+msgstr "מי רואה את %(part)s"
+
+#: apps/professional/templates/professional/_privacy_row.html
+msgid "Your professional side"
+msgstr "הצד המקצועי שלכם"
+
+#: apps/professional/templates/professional/_privacy_row.html
+msgid "Verified hours, endorsements, recommendations and badges, each with an audience of its own. Every part starts as Only me."
+msgstr "שעות מאומתות, המלצות על מיומנויות, המלצות כתובות ותגים, לכל חלק קהל משלו. כל חלק מתחיל כ״רק אני״."
+
+#: apps/professional/templates/professional/_record.html
+msgid "No verified hours yet. Hours a nonprofit's team verified will show here."
+msgstr "עדיין אין שעות מאומתות. שעות שצוות עמותה יאמת יופיעו כאן."
+
+#: apps/professional/templates/professional/_record.html
+msgid "verified hours"
+msgstr "שעות מאומתות"
+
+#: apps/professional/templates/professional/_record.html
+msgid "days"
+msgstr "ימים"
+
+#: apps/professional/templates/professional/_record.html
+msgid "nonprofits"
+msgstr "עמותות"
+
+#: apps/professional/templates/professional/_record.html
+msgid "By skill"
+msgstr "לפי מיומנות"
+
+#: apps/professional/templates/professional/_record.html
+msgid "No hours here carry a skill yet."
+msgstr "עדיין אין כאן שעות שמשויכת להן מיומנות."
+
+#: apps/professional/templates/professional/_record.html
+msgid "By cause"
+msgstr "לפי מטרה"
+
+#: apps/professional/templates/professional/_record.html
+msgid "No hours here carry a cause yet."
+msgstr "עדיין אין כאן שעות שמשויכת להן מטרה."
+
+#: apps/professional/templates/professional/_record.html
+msgid "A day can carry more than one skill or cause, so these lines can add up to more than the total. Hours logged by hand carry neither."
+msgstr "יום יכול לשאת יותר ממיומנות או ממטרה אחת, ולכן סכום השורות עשוי לעלות על הסך הכול. שעות שנרשמו ידנית אינן נושאות אף אחת מהן."
+
+#: apps/professional/templates/professional/_record.html
+msgid "No endorsements accepted yet."
+msgstr "עדיין לא אושרו המלצות על מיומנויות."
+
+#: apps/professional/templates/professional/_record.html
+msgid "No recommendations accepted yet."
+msgstr "עדיין לא אושרו המלצות כתובות."
+
+#: apps/professional/templates/professional/_record.html
+msgid "No badges earned yet."
+msgstr "עדיין לא נצברו תגים."
+
+#: apps/professional/templates/professional/_record.html
+msgid "%(label)s: endorsed %(count)s time"
+msgid_plural "%(label)s: endorsed %(count)s times"
+msgstr[0] "%(label)s: קיבלה המלצה פעם אחת"
+msgstr[1] "%(label)s: קיבלה המלצה פעמיים"
+msgstr[2] "%(label)s: קיבלה המלצה %(count)s פעמים"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Privacy"
+msgstr "פרטיות"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Build what an employer or a school could read: verified hours, endorsements, recommendations and badges. Each part has its own audience, and every part starts as Only me."
+msgstr "בנו את מה שמעסיק או בית ספר יוכלו לקרוא: שעות מאומתות, המלצות על מיומנויות, המלצות כתובות ותגים. לכל חלק קהל משלו, וכל חלק מתחיל כ״רק אני״."
+
+#: apps/professional/templates/professional/manage.html
+msgid "Other members cannot open this page yet. Until then, a part you share can reach people only through a record link, once links open."
+msgstr "חברים אחרים עדיין אינם יכולים לפתוח עמוד זה. עד אז חלק ששיתפתם יגיע לאנשים רק דרך קישור רשומה, כשהקישורים ייפתחו."
+
+#: apps/professional/templates/professional/manage.html
+msgid "Your record link"
+msgstr "קישור הרשומה שלכם"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Record links"
+msgstr "קישורי רשומה"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Record links are for members aged 18 and over."
+msgstr "קישורי רשומה מיועדים לחברים בני 18 ומעלה."
+
+#: apps/professional/templates/professional/manage.html
+msgid "A link shows the parts you tick to anyone who holds it, until the day you choose. You can end it at any time."
+msgstr "קישור מציג את החלקים שסימנתם לכל מי שמחזיק בו, עד היום שתבחרו. אפשר לסיים אותו בכל עת."
+
+#: apps/professional/templates/professional/manage.html
+msgid "Parts the link shows"
+msgstr "החלקים שהקישור מציג"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Show my name on the link"
+msgstr "להציג את שמי בקישור"
+
+#: apps/professional/templates/professional/manage.html
+msgid "A label only you see (optional)"
+msgstr "תווית שרק אתם רואים (לא חובה)"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Make a record link"
+msgstr "יצירת קישור רשומה"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Links that work now"
+msgstr "קישורים שפעילים עכשיו"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Record link"
+msgstr "קישור רשומה"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Revoke"
+msgstr "ביטול"
+
+#: apps/professional/templates/professional/manage.html
+msgid "No links work right now."
+msgstr "אין כרגע קישורים פעילים."
+
+#: apps/professional/templates/professional/manage.html
+msgid "Copy it now. It is shown only once, and it works until %(when)s."
+msgstr "העתיקו אותו עכשיו. הוא מוצג פעם אחת בלבד, והוא פעיל עד %(when)s."
+
+#: apps/professional/templates/professional/manage.html
+msgid "Days the link works (1 to %(most)s)"
+msgstr "מספר הימים שהקישור פעיל (1 עד %(most)s)"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Works until %(when)s"
+msgstr "פעיל עד %(when)s"
+
+#: apps/professional/templates/professional/member.html
+msgid "Professional record"
+msgstr "רשומה מקצועית"
+
+#: apps/professional/templates/professional/member.html
+msgid "A Better Volunteer"
+msgstr "חלק מקהילת עדיף להתנדב"
+
+#: apps/professional/templates/professional/member.html
+msgid "Time a nonprofit's team verified, and what came of it. Only the parts this person shares with you show."
+msgstr "זמן שצוות עמותה אימת, ומה יצא ממנו. מוצגים רק החלקים שהאדם הזה משתף איתכם."
+
+#: apps/professional/templates/professional/member.html
+msgid "Open the profile"
+msgstr "פתיחת הפרופיל"
+
+#: apps/professional/templates/professional/record.html
+msgid "Volunteer record"
+msgstr "רשומת התנדבות"
+
+#: apps/professional/templates/professional/record.html
+msgid "Nothing to show yet."
+msgstr "עדיין אין מה להציג."
+
+#: apps/professional/templates/professional/record.html
+msgid "Hours were verified by each nonprofit's team. Better Volunteer shows no ratings or flags here."
+msgstr "השעות אומתו על ידי צוות כל עמותה. עדיף להתנדב אינה מציגה כאן דירוגים או סימונים."
+
+#: apps/professional/templates/professional/record.html
+msgid "Shared by this person with you. It is open until %(when)s, or sooner if they end it."
+msgstr "שותף איתכם על ידי האדם הזה. הוא פתוח עד %(when)s, או מוקדם יותר אם האדם יסיים אותו."
+
+#: apps/professional/templatetags/professional_tags.py
+msgid "%(hours)s h %(minutes)s min"
+msgstr "%(hours)s שע׳ %(minutes)s דק׳"
+
+#: apps/professional/templatetags/professional_tags.py
+msgid "%(hours)s h"
+msgstr "%(hours)s שע׳"
+
+#: apps/professional/templatetags/professional_tags.py
+msgid "%(minutes)s min"
+msgstr "%(minutes)s דק׳"
+
+#: apps/professional/views.py
+msgid "Choose who can see this part."
+msgstr "בחרו מי יכול לראות את החלק הזה."
+
+#: apps/professional/views.py
+msgid "That audience is not one you can choose for this part."
+msgstr "את הקהל הזה אי אפשר לבחור לחלק הזה."
+
+#: apps/professional/views.py
+msgid "Saved. Who sees %(part)s was updated."
+msgstr "נשמר. הקהל של %(part)s עודכן."
+
+#: apps/professional/views.py
+msgid "The link was revoked. It no longer opens."
+msgstr "הקישור בוטל. הוא כבר אינו נפתח."

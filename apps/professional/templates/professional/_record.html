@@ -1,0 +1,39 @@
+{# The professional record (G11): every part it is given (`record`; a part not given is None and is never drawn), in one fixed order. `chips` is the owner's page only: each part's audience chip. Used by the owner's page, a member's page and a record link, so the three read alike. No rating, flag or reliability number is ever drawn here (RT1). #}
+{% load i18n professional_tags %}{% if record.hours %}<section class="section pro-part" id="part-hours" aria-labelledby="hours-title">
+  <h2 id="hours-title">{% translate "Verified hours by skill and cause" %}</h2>
+  {% if chips %}{% include "professional/_chip.html" with chip=chips.hours %}{% endif %}
+  {% if record.hours.is_empty %}<p class="help">{% translate "No verified hours yet. Hours a nonprofit's team verified will show here." %}</p>
+  {% else %}<ul class="pro-tiles">
+    <li><strong>{{ record.hours.hours }}</strong><span>{% translate "verified hours" %}</span></li>
+    <li><strong>{{ record.hours.days }}</strong><span>{% translate "days" %}</span></li>
+    <li><strong>{{ record.hours.nonprofits }}</strong><span>{% translate "nonprofits" %}</span></li>
+  </ul>
+  <div class="card pro-split">
+    <h3>{% translate "By skill" %}</h3>
+    {% if record.hours.skills %}<ul class="pro-bars">{% for label, minutes in record.hours.skills %}<li><span>{{ label }}</span><span>{{ minutes|hm }}</span></li>{% endfor %}</ul>
+    {% else %}<p class="help">{% translate "No hours here carry a skill yet." %}</p>{% endif %}
+    <h3>{% translate "By cause" %}</h3>
+    {% if record.hours.causes %}<ul class="pro-bars">{% for label, minutes in record.hours.causes %}<li><span>{{ label }}</span><span>{{ minutes|hm }}</span></li>{% endfor %}</ul>
+    {% else %}<p class="help">{% translate "No hours here carry a cause yet." %}</p>{% endif %}
+    <p class="profile-fineprint">{% translate "A day can carry more than one skill or cause, so these lines can add up to more than the total. Hours logged by hand carry neither." %}</p>
+  </div>{% endif %}
+</section>{% endif %}
+{% if record.skills is not None %}<section class="section pro-part" id="part-endorsements" aria-labelledby="endorse-title">
+  <h2 id="endorse-title">{% translate "Endorsed skills" %}</h2>
+  {% if chips %}{% include "professional/_chip.html" with chip=chips.endorsements %}{% endif %}
+  {% if record.skills %}<ul class="chips">{% for label, count in record.skills %}<li>{% blocktranslate trimmed count count=count with label=label %}{{ label }}: endorsed {{ count }} time{% plural %}{{ label }}: endorsed {{ count }} times{% endblocktranslate %}</li>{% endfor %}</ul>
+  {% else %}<p class="help">{% translate "No endorsements accepted yet." %}</p>{% endif %}
+</section>{% endif %}
+{% if record.recommendations is not None %}<section class="section pro-part" id="part-recommendations" aria-labelledby="recs-title">
+  <h2 id="recs-title">{% translate "Recommendations" %}</h2>
+  {% if chips %}{% include "professional/_chip.html" with chip=chips.recommendations %}{% endif %}
+  {% for text, who, role in record.recommendations %}<blockquote class="card pro-quote"><p>{{ text }}</p><footer>{{ who }}, {{ role }}</footer></blockquote>
+  {% empty %}<p class="help">{% translate "No recommendations accepted yet." %}</p>{% endfor %}
+</section>{% endif %}
+{% if record.recognition %}<section class="section pro-part" id="part-recognition" aria-labelledby="recog-title">
+  <h2 id="recog-title">{% translate "Badges and level" %}</h2>
+  {% if chips %}{% include "professional/_chip.html" with chip=chips.recognition %}{% endif %}
+  <p class="pro-level"><strong>{{ record.recognition.level_name }}</strong></p>
+  {% if record.recognition.badges %}<ul class="profile-badges">{% for label, tier in record.recognition.badges %}<li class="profile-badge"><strong>{{ label }}</strong><span class="chip">{{ tier }}</span></li>{% endfor %}</ul>
+  {% else %}<p class="help">{% translate "No badges earned yet." %}</p>{% endif %}
+</section>{% endif %}
