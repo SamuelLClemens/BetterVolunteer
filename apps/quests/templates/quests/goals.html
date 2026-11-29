@@ -1,0 +1,32 @@
+{# Community goals (GM2): one thermometer of verified volunteer hours for each launch metro of the member's market, for the month so far. It starts again on the 1st. A total shows only from 10 hours and 10 volunteers; under that the bar is empty and no number is printed. A metro's sponsor is drawn only by the tag sponsored_goal, always under the word Sponsored. #}
+{% extends "core/base.html" %}
+{% load i18n static sponsored_items %}
+{% block title %}{% translate "Community goals" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Every verified volunteer hour in your metro this month fills one shared thermometer. It starts again on the 1st." %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'quests/quests.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Community goals" %}</p>
+  <h1 id="page-title">{% translate "Together this month" %}</h1>
+  <p class="lead">{% blocktranslate trimmed with month=month|date:"F Y" %}Every verified volunteer hour in {{ month }} fills one shared thermometer for its metro. It starts again on the 1st. Only verified hours count, and no person is named or ranked.{% endblocktranslate %}</p>
+</section>
+
+<section class="section" aria-labelledby="goals-title">
+  <h2 id="goals-title" class="visually-hidden">{% translate "Metro thermometers" %}</h2>
+  {% if thermometers %}<ul class="quest-grid">{% for t in thermometers %}
+    <li class="card quest-card goal-card">
+      <h3 class="quest-name">{{ t.metro.name }}</h3>
+      {% sponsored_goal t.metro.id %}
+      {% if t.hours is not None %}
+        <p class="goal-figure">{% blocktranslate trimmed with hours=t.hours goal=t.goal_hours %}{{ hours }} of {{ goal }} hours{% endblocktranslate %}{% if t.reached %} <span class="chip">{% include "core/_icon.html" with name="check" %}{% translate "Goal reached" %}</span>{% endif %}</p>
+      {% else %}
+        <p class="goal-figure">{% translate "Just getting started" %}</p>
+      {% endif %}
+      <progress class="progress" max="100" value="{{ t.percent }}" aria-label="{% blocktranslate trimmed with metro=t.metro.name %}{{ metro }} thermometer for this month{% endblocktranslate %}">{{ t.percent }}%</progress>
+      {% if t.hours is None %}<p class="quest-text">{% translate "A total appears once at least 10 volunteers have given at least 10 hours this month." %}</p>{% endif %}
+      <p class="quest-window">{% blocktranslate trimmed with day=t.resets_on|date:"j F" %}Starts again on {{ day }}{% endblocktranslate %}{% if t.last_hours is not None %} · {% blocktranslate trimmed with hours=t.last_hours %}Last month: {{ hours }} hours{% endblocktranslate %}{% endif %}</p>
+    </li>{% endfor %}</ul>
+  {% else %}<div class="card quest-card"><p class="quest-text">{% translate "A metro appears here once at least 10 volunteers have given at least 10 hours there in a month. Every verified hour counts towards it." %}</p></div>{% endif %}
+</section>
+<section class="section"><p><a class="btn btn-outline" href="{% url 'quests:index' %}">{% translate "Back to my quests" %}</a></p></section>
+{% endblock %}

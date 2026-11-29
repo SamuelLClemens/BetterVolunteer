@@ -8,6 +8,7 @@ app_name = "quests"
 urlpatterns = [
     path("quests/", views.index, name="index"),
     path("quests/causes/", views.causes, name="causes"),
+    path("goals/", views.community_goals, name="goals"),
     path("passport/", views.passport, name="passport"),
     path("level-up/", views.level_up, name="level_up"),
 ]

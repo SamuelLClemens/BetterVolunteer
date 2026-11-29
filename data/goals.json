@@ -1,0 +1,7 @@
+{
+  "_status": "DRAFT: founder to confirm; enabled is OFF until legal items 230, 232 and 233 in docs/PLAN.md are answered (owner questions 234 to 237 are the owner's)",
+  "_about": "Community goals (slice GM2, apps/quests/goals.py): a metro's thermometer of verified volunteer hours for the calendar month, on /goals/ for a signed-in member. It starts again at zero on the 1st (the month is the date the hours were worked on). A total is shown only when at least 10 hours from at least 10 volunteers are counted, never smaller (the floor is fixed in code, apps/measures/rules.py FLOOR, so no file can lower it). enabled: false makes the page a 404 and reads nothing. default_goal_hours: the month's goal for any metro; goal_hours: a number for one metro id of data/metros.json that replaces it. A business sponsoring a metro's thermometer is a separate switch, sponsored_goals_enabled in data/revenue.json (item 231).",
+  "enabled": false,
+  "default_goal_hours": 500,
+  "goal_hours": {}
+}

@@ -43,6 +43,11 @@
   {% else %}<div class="card quest-card"><p class="quest-text">{% translate "Add a skill to your profile and a quest for it appears here." %}</p><p><a class="btn btn-outline" href="{% url 'profiles:me' %}">{% translate "Open my profile" %}</a></p></div>{% endif %}
 </section>
 
+{% if goals_on %}<section class="section" aria-labelledby="goals-link-title">
+  <h2 id="goals-link-title">{% translate "Community goals" %}</h2>
+  <div class="card quest-card"><p class="quest-text">{% translate "Every verified hour this month fills one shared thermometer for your metro." %}</p><p><a class="btn btn-outline" href="{% url 'quests:goals' %}">{% translate "See the thermometer" %}</a></p></div>
+</section>{% endif %}
+
 <section class="section" aria-labelledby="rhythm-title">
   <h2 id="rhythm-title">{% translate "Your rhythm" %}</h2>
   <div class="card quest-card">{% include "quests/_rhythm.html" with rhythm=journey.rhythm %}</div>
