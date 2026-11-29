@@ -32,6 +32,7 @@ PUBLIC = [
     "nearme:find",
     "rewards:perks",
     "rewards:donate",
+    "measures:impact",
     "waitlist:join",
     "accounts:login",
     "accounts:join",

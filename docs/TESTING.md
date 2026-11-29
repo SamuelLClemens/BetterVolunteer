@@ -193,6 +193,15 @@ Right after a Reset. Cleo Crew (Brooklyn) is in the crew Brooklyn Pantry Pals wi
 9. As Cleo open Sunday soup prep. Expected: "Join this volunteer day" and the waiting list with "Leave the waiting list": the place held for Marco ran out, so a place is free, and nobody has offered it to the waiting list yet. Sign in as Sol, open Clock and run "Crews: lapse held places whose time has passed". Expected: "1 held places lapsed". Run it again. Expected: "0 held places lapsed". Sign in as Cleo. Expected: Sunday soup prep says "You are signed up for this day." and Notices holds "A place opened: you are in for Sunday soup prep". As Sol open `/en/admin/crews/hold/`. Expected: Marco's Sunday row is Lapsed, and no invitation or buddy secret is shown anywhere in the crews admin.
 Nothing here gives anyone an hour or touches an offer: run the Clock's `allocate_benefits` as in the clock section and the lines are as before. Not built (`docs/SWITCHES.md`, Not built yet): crews and buddies on a day with roles, a menu item for the crews, and any age rule.
 
+## Impact and Donate page (DN1)
+Right after a Reset. No one needs to be signed in: the page is public.
+1. Open `/en/impact/`. Expected: "What volunteers have done together", then seven tiles. "Verified volunteer hours" prints a number (Sam Seasoned's hours, about 1,300) with a line "N of them in the last full month" only when that number is 10 or more. "Volunteer days done" prints 10 (the ten made-up past days of Harvest Table Food Bank). "Nonprofits", "Active members", "Benefits members have used" and "Benefits donated to the Community Pool" read "Fewer than 10". "Value of the time given" reads "Coming soon" (no rate is set).
+2. Scroll down. Expected: How it works (three steps), Our partners (two cards; the businesses card reads "Fewer than 10" and lists no names), and a Donate card that says "Donating money is not open yet" with a "Donate benefits" button to `/donate/`. No card, bank or payment field anywhere.
+3. Press Israel in the footer's country switch and open `/en/impact/` again. Expected: "Totals in Israel", every tile "Fewer than 10" (Dana's two days are under 10), and no United States figure.
+4. Open `/he/impact/` at a phone width. Expected: the page reads right to left in Hebrew, the tiles sit two to a row and nothing scrolls sideways.
+5. Open the footer on any page. Expected: an Impact link between Levels and For nonprofits.
+The Donate button itself (switch on, https address) and the floor over random data are proved by `apps/measures/tests/test_impact.py`; the made-up days by `apps/sandbox/tests/test_seed_dn1.py`.
+
 ## Hebrew and right to left
 1. Sign in as anyone at `/sandbox/`, then open `/he/`.
 2. Open Explore in Hebrew. Expected: the Israeli days (the Tel Aviv food bank) laid out right to left; a string with no Hebrew translation yet shows in English.

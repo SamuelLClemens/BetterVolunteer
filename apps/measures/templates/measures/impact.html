@@ -1,0 +1,82 @@
+{# The public Impact and Donate page (DN1): the totals of the visitor's own country read through the staff measures (no number under ten), the story, the partners and the Donate button, which shows only while donate_enabled in data/impact.json is on and an https payment address is set (legal item 153). No payment, card or bank field exists on this page, and it makes no claim about tax status or receipts. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Impact" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "What volunteers have done together on Better Volunteer: verified hours, days, nonprofits and benefits shared." %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'measures/impact.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Impact" %}</p>
+  <h1 id="page-title">{% translate "What volunteers have done together" %}</h1>
+  <p class="lead">{% translate "Every hour here was given by a person and confirmed by a nonprofit's team. These are the totals so far." %}</p>
+</section>
+
+<section class="section" id="totals" aria-labelledby="totals-title">
+  <h2 id="totals-title">{% blocktranslate trimmed %}Totals in {{ country_name }}{% endblocktranslate %}</h2>
+  <ul class="cards impact-tiles">
+    {% for tile in tiles %}
+    <li class="card impact-tile impact-{{ tile.key }}">
+      <div class="stat">
+        <span class="stat-figure impact-{{ tile.cell.state }}">{{ tile.cell.text }}</span>
+        <span class="stat-label">{{ tile.label }}</span>
+      </div>
+      {% if tile.note %}<p class="help">{{ tile.note }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="help impact-fine">{% translate "Only verified hours count. A number under 10 is never printed, to protect the people behind it. Totals refresh about every ten minutes, and each country is counted on its own." %}</p>
+</section>
+
+<section class="section" aria-labelledby="story-title">
+  <h2 id="story-title">{% translate "How it works" %}</h2>
+  <ol class="steps">
+    <li>
+      <h3>{% translate "Volunteers give their time" %}</h3>
+      <p>{% translate "People find a day near them, show up and log their hours. A nonprofit's team confirms each one, by location, a QR code or in person." %}</p>
+    </li>
+    <li>
+      <h3>{% translate "Hours become levels" %}</h3>
+      <p>{% translate "Verified hours move a volunteer up 20 levels. Nothing else counts, so the numbers on this page can be trusted." %}</p>
+    </li>
+    <li>
+      <h3>{% translate "Businesses give back" %}</h3>
+      <p>{% translate "Local businesses offer benefits to active volunteers. A member can use a benefit or donate it to the Community Pool for another member." %}</p>
+    </li>
+  </ol>
+</section>
+
+<section class="section" aria-labelledby="partners-title">
+  <h2 id="partners-title">{% translate "Our partners" %}</h2>
+  <div class="cards impact-partners">
+    <div class="card">
+      <h3>{% translate "Nonprofits" %}</h3>
+      <p class="stat-figure impact-{{ partners.nonprofits.state }}">{{ partners.nonprofits.text }}</p>
+      <p>{% translate "Approved nonprofits whose teams verify volunteer hours." %}</p>
+    </div>
+    <div class="card">
+      <h3>{% translate "Businesses" %}</h3>
+      <p class="stat-figure impact-{{ partners.businesses.state }}">{{ partners.businesses.text }}</p>
+      <p>{% translate "Businesses that took the pledge and give benefits to volunteers." %}</p>
+      {% if partners.names %}
+      <ul class="impact-names">{% for name in partners.names %}<li>{{ name }}</li>{% endfor %}</ul>
+      <p><a href="{% url 'rewards:perks' %}">{% translate "See every business on Perks near me" %}</a></p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="donate" aria-labelledby="donate-title">
+  <h2 id="donate-title">{% translate "Donate" %}</h2>
+  <div class="card impact-donate">
+    {% if donate_open %}
+    <p>{% translate "Your gift supports Better Volunteer's work to connect volunteers with the nonprofits that need them. You will leave this site to give: it never sees a card or bank detail." %}</p>
+    <div class="actions"><a class="btn btn-primary" href="{{ donate_url }}" rel="noopener noreferrer">{% translate "Donate" %}</a></div>
+    {% else %}
+    <p class="chip">{% translate "Donating money is not open yet" %}</p>
+    <p>{% translate "We will open it once Better Volunteer is registered and the payment arrangements are reviewed. Members can already donate their benefits." %}</p>
+    <div class="actions"><a class="btn btn-outline" href="{% url 'rewards:donate' %}">{% translate "Donate benefits" %}</a></div>
+    {% endif %}
+    <p class="help">{% translate "Better Volunteer makes no promise about tax treatment. Benefits and donations of benefits are not tax receipts. If someone asks for money in our name anywhere but this page, it is not us." %}</p>
+  </div>
+</section>
+{% endblock %}
