@@ -1,4 +1,4 @@
-"""The switches and numbers of the journal, its photos, sharing and One year ago today (slice JR1), read once from data/memories.json (DRAFT; legal item 150, owner questions 310 to 316). A file that cannot be read keeps every switch off."""
+"""The switches and numbers of the journal, its photos, sharing and One year ago today (slice JR1), read once from data/memories.json (DRAFT; legal item 150, owner questions 330 to 336). A file that cannot be read keeps every switch off."""
 
 import json
 from functools import cache
@@ -48,7 +48,7 @@ def sharing_enabled():
 
 
 def year_ago_enabled():
-    """Switch 4 (OFF): "One year ago today" on the member home (item 313)."""
+    """Switch 4 (OFF): "One year ago today" on the member home (item 333)."""
     return _switch("year_ago_enabled")
 
 

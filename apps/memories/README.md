@@ -1,6 +1,6 @@
 # The journal and photos (slice JR1)
 
-A member's private journal of the days they volunteered. Every part is OFF (`data/memories.json`: four `*_enabled` switches and `minors_enabled`; legal item 150, owner and legal questions 310 to 316); the sandbox forces the first four ON.
+A member's private journal of the days they volunteered. Every part is OFF (`data/memories.json`: four `*_enabled` switches and `minors_enabled`; legal item 150, owner and legal questions 330 to 336); the sandbox forces the first four ON.
 
 - An entry is Only me when written. The member may tie it to a day or nonprofit where they have verified hours (`rules.py`, `services.py`).
 - Photos are re-encoded without location data by `apps.media`; a day marked No photos, or with a cause in `no_photo_causes`, refuses them.

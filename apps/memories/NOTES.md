@@ -11,7 +11,7 @@ Built 2026-11-30 by a build session (Sonnet, chosen by the owner). All parts shi
 ## Decisions
 - Sharing follows PV1. A new entry is Only me. The audience form is the PV1 one (`profiles/_audience_form.html`), so Only me, chosen lists, connections and everyone behave as elsewhere. A minor and an adult never see each other's entries (`access.same_class`).
 - Photos: `apps.media.accept` re-encodes to JPEG, so no location, camera or time data is stored. A photo is served to another member only when the entry is shared with them, the author ticked "Everyone shown agreed", the day does not refuse photos and the photos and sharing switches are on. Journal photos are capped additively in `data/media.json` (`journal_live_per_owner` 200).
-- "No photos": two sources, a DRAFT cause list (`no_photo_causes`: children, health, housing; item 310) and an admin-only `NoPhotos` mark that our team puts on a day. It is refused on every path: adding a photo, tying an entry that has photos to such a day, sharing an entry whose day refuses photos, and fetching the file.
+- "No photos": two sources, a DRAFT cause list (`no_photo_causes`: children, health, housing; item 330) and an admin-only `NoPhotos` mark that our team puts on a day. It is refused on every path: adding a photo, tying an entry that has photos to such a day, sharing an entry whose day refuses photos, and fetching the file.
 - Ties: only to a day or nonprofit where the member has verified hours (`HourEntry` status verified). This keeps strangers' days out of a journal.
 - Reporting: a reader reports the words of a shared entry with the reasons and the daily limit of `data/safety.json`; staff read it in the admin and hide the entry or mark it reviewed (`moderation.py`). A photo is reported through `safety:report_image`. The author is told nothing.
 - Hiding: a hidden entry shows only to its author, who sees a notice and may delete it. It is out of the calm list, the shared page and the photo rule.
@@ -36,4 +36,4 @@ Built 2026-11-30 by a build session (Sonnet, chosen by the owner). All parts shi
 
 ## Open
 - Hebrew gap outside this slice: the audience choice on an entry page draws strings of PV1 that have no Hebrew yet (`apps/audience` and `apps/profiles` catalogues: "Chosen connections", "Nobody else.", "Everyone you are connected with.", "Anyone with your link, signed in or not.", "You have no lists yet.", "Make a list"). Not filled here (other slices own those catalogues); a Hebrew reader should fill them.
-- Legal: item 150 (a) to (c) and 310 to 316 in docs/PLAN.md. The Hebrew words in `apps/memories/locale/he` need a Hebrew reader; other languages are untranslated (they fall back to English).
+- Legal: item 150 (a) to (c) and 330 to 336 in docs/PLAN.md. The Hebrew words in `apps/memories/locale/he` need a Hebrew reader; other languages are untranslated (they fall back to English).
