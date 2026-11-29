@@ -1,0 +1,13 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "Slice IM1 (apps/profiles: impact.py, viewcount.py, digest.py). panel_enabled: the Impact panel and the Year in volunteering page, which read only the member's own verified hours and other rows already stored (no legal item; ON). views_enabled: the site counts views of a member's profile page as daily totals, storing no viewer identity (OFF until legal item 151a is answered). reach_enabled: the Impact panel tells a donor how many members the benefits they gave reached (OFF until legal item 254; it also needs the Community Pool on). digest_enabled: the monthly impact email, one a month at most with an opt-out (OFF until legal item 151b is answered). digest_per_day: the most digest emails one daily run sends; keep_free_emails: how many of the day's notice emails the digest never uses (the ceiling is in data/notify.json); digest_gap_days: the least days between two digests to one member; active_days: a member is written to only if they have a verified day in this many days; views_keep_days: daily view totals older than this are deleted. Every number is the founder's to confirm (items 250 to 255 in docs/PLAN.md).",
+  "panel_enabled": true,
+  "views_enabled": false,
+  "reach_enabled": false,
+  "digest_enabled": false,
+  "digest_per_day": 20,
+  "keep_free_emails": 30,
+  "digest_gap_days": 25,
+  "active_days": 90,
+  "views_keep_days": 400
+}

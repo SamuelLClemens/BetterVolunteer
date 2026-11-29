@@ -47,3 +47,14 @@ def share(scene, audience):
         for key in sections.KEYS:
             sections.set_section(scene.owner, key, audience, lists)
     return services.profile_for(scene.owner)
+
+
+@pytest.fixture
+def impact_switch(monkeypatch):
+    """Set the IM1 switches and numbers for one test (`impact_switch(views_enabled=True)`); the data file stays untouched."""
+    from apps.profiles import impactconfig  # noqa: PLC0415
+
+    def set_to(**changes):
+        monkeypatch.setattr(impactconfig, "_data", lambda: {**impactconfig.DEFAULTS, **changes})
+
+    return set_to
