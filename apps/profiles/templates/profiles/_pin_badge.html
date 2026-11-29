@@ -1,0 +1,5 @@
+{# The pinned highlight of kind "badge" (PV1c): one earned badge at its tier above the page body, drawn only while the viewer may see the Badges section (look.pinned). #}
+{% load i18n %}<section class="section profile-section look-pin" aria-labelledby="pin-title">
+  <h2 id="pin-title">{% include "core/_icon.html" with name="star" %} {% translate "Pinned" %}</h2>
+  <p class="look-pin-body"><strong>{{ thing.badge.label }}</strong> <span class="chip">{{ thing.tier.label }}</span></p>
+</section>

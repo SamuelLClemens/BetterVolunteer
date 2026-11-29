@@ -1,0 +1,61 @@
+{# Lay out your profile (PV1c): the accent colour, the avatar (a guide pose placed only through the kit tag, or the photo or initials), the parts in order with up, down, hide and show, and one pinned highlight. Each control is its own plain form; signed in, the member's own, noindex. Who sees each part stays on the edit page (the chips). #}
+{% extends "core/base.html" %}
+{% load i18n static mascot %}
+{% block title %}{% translate "Lay out your profile" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'profiles/profile.css' %}"><link rel="stylesheet" href="{% static 'profiles/look.css' %}"><link rel="stylesheet" href="{% static 'profiles/accents.css' %}">{% endblock %}
+{% block main_class %}look-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow"><a href="{% url 'profiles:me' %}">{% translate "My profile" %}</a></p>
+  <h1 id="page-title">{% translate "Lay out your profile" %}</h1>
+  <p class="lead">{% translate "Choose a colour, an avatar, the order of the parts and one highlight. Who sees each part stays as you chose it." %} <a href="{% url 'profiles:edit' %}">{% translate "Who sees each part" %}</a></p>
+</section>
+
+<section class="section profile-section" id="accent" aria-labelledby="accent-title">
+  <h2 id="accent-title">{% translate "Colour" %}</h2>
+  <form class="card look-form" method="post" action="{% url 'profiles:look_save' %}">{% csrf_token %}<input type="hidden" name="do" value="accent">
+    <fieldset><legend>{% translate "The colour of your page" %}</legend>
+      <label class="look-choice"><input type="radio" name="accent" value=""{% if not accent %} checked{% endif %}><span class="look-swatch"></span>{% translate "The site's colour" %}</label>
+      {% for key, label in accents %}<label class="look-choice"><input type="radio" name="accent" value="{{ key }}"{% if accent == key %} checked{% endif %}><span class="look-swatch" data-accent="{{ key }}"></span>{{ label }}</label>{% endfor %}
+    </fieldset>
+    <button class="btn btn-primary" type="submit">{% translate "Save colour" %}</button>
+  </form>
+</section>
+
+{% if poses %}<section class="section profile-section" id="avatar" aria-labelledby="avatar-title">
+  <h2 id="avatar-title">{% translate "Avatar" %}</h2>
+  <form class="card look-form" method="post" action="{% url 'profiles:look_save' %}">{% csrf_token %}<input type="hidden" name="do" value="avatar">
+    <fieldset><legend>{% translate "Shown where your photo goes, to whoever may see your photo" %}</legend>
+      <label class="look-choice"><input type="radio" name="pose" value=""{% if not pose %} checked{% endif %}>{% translate "My photo, or my initials" %}</label>
+      {% for key in poses %}<label class="look-choice look-pose"><input type="radio" name="pose" value="{{ key }}"{% if pose == key %} checked{% endif %}>{% mascot key "sm" %}</label>{% endfor %}
+    </fieldset>
+    <button class="btn btn-primary" type="submit">{% translate "Save avatar" %}</button>
+  </form>
+</section>{% endif %}
+
+<section class="section profile-section" id="order" aria-labelledby="order-title">
+  <h2 id="order-title">{% translate "Parts of your page" %}</h2>
+  <p>{% translate "Move a part up or down. A hidden part is seen by nobody but you, whatever its audience; show it again and it keeps the audience it had." %}</p>
+  <ol class="list-rows look-blocks">{% for row in blocks %}<li class="list-row" id="block-{{ row.block.key }}">
+    <span class="look-block-name">{{ row.block.label }}{% if row.block.owner_only %} <span class="chip">{% translate "Only you" %}</span>{% elif row.hidden %} <span class="chip look-hidden-chip">{% translate "Hidden" %}</span>{% endif %}</span>
+    <form class="look-moves" method="post" action="{% url 'profiles:look_save' %}">{% csrf_token %}<input type="hidden" name="key" value="{{ row.block.key }}">
+      <button class="btn btn-ghost" type="submit" name="do" value="up"{% if row.first %} disabled{% endif %}>{% blocktranslate trimmed with part=row.block.label %}Move up<span class="visually-hidden">: {{ part }}</span>{% endblocktranslate %}</button>
+      <button class="btn btn-ghost" type="submit" name="do" value="down"{% if row.last %} disabled{% endif %}>{% blocktranslate trimmed with part=row.block.label %}Move down<span class="visually-hidden">: {{ part }}</span>{% endblocktranslate %}</button>
+      {% if not row.block.owner_only %}{% if row.hidden %}<button class="btn btn-ghost" type="submit" name="do" value="show">{% blocktranslate trimmed with part=row.block.label %}Show<span class="visually-hidden">: {{ part }}</span>{% endblocktranslate %}</button>{% else %}<button class="btn btn-ghost" type="submit" name="do" value="hide">{% blocktranslate trimmed with part=row.block.label %}Hide<span class="visually-hidden">: {{ part }}</span>{% endblocktranslate %}</button>{% endif %}{% endif %}
+    </form>
+  </li>{% endfor %}</ol>
+</section>
+
+<section class="section profile-section" id="pin" aria-labelledby="pin-title">
+  <h2 id="pin-title">{% translate "Pinned highlight" %}</h2>
+  <form class="card look-form" method="post" action="{% url 'profiles:look_save' %}">{% csrf_token %}<input type="hidden" name="do" value="pin">
+    <fieldset><legend>{% translate "One highlight above your page. It follows the audience of its part." %}</legend>
+      <label class="look-choice"><input type="radio" name="pin" value=""{% if not pinned %} checked{% endif %}>{% translate "No highlight" %}</label>
+      {% for pin, options in pins %}{% for ref, label in options %}<label class="look-choice"><input type="radio" name="pin" value="{{ pin.kind }}:{{ ref }}"{% if pinned == pin.kind|add:":"|add:ref %} checked{% endif %}>{{ pin.label }}: {{ label }}</label>{% endfor %}{% endfor %}
+    </fieldset>
+    {% if not pins.0.1 %}<p class="look-note">{% translate "Earn a badge to pin it here." %} <a href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a></p>{% endif %}
+    <button class="btn btn-primary" type="submit">{% translate "Save highlight" %}</button>
+  </form>
+</section>
+{% endblock %}

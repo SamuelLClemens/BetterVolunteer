@@ -739,7 +739,7 @@ msgstr ""
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Your impact"
-msgstr ""
+msgstr "ההשפעה שלך"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Only you see this. Every number comes from hours a nonprofit verified or from what the site already keeps; where nothing is kept it says Not measured."
@@ -887,3 +887,139 @@ msgstr ""
 #: apps/profiles/templates/profiles/year.html
 msgid "Level reached (began at %(start)s)"
 msgstr ""
+
+#: apps/profiles/look.py
+msgid "Green"
+msgstr "ירוק"
+
+#: apps/profiles/look.py
+msgid "Purple"
+msgstr "סגול"
+
+#: apps/profiles/look.py
+msgid "Red"
+msgstr "אדום"
+
+#: apps/profiles/look.py
+msgid "Teal"
+msgstr "טורקיז"
+
+#: apps/profiles/look.py
+msgid "A badge"
+msgstr "תג"
+
+#: apps/profiles/lookviews.py
+msgid "That choice is not on offer. Nothing was changed."
+msgstr "הבחירה הזו אינה זמינה. דבר לא השתנה."
+
+#: apps/profiles/lookviews.py
+msgid "Saved."
+msgstr "נשמר."
+
+#: apps/profiles/templates/profiles/_editbar.html
+msgid "Colour, order and highlight"
+msgstr "צבע, סדר והדגשה"
+
+#: apps/profiles/templates/profiles/_pin_badge.html
+msgid "Pinned"
+msgstr "מוצמד"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Lay out your profile"
+msgstr "עיצוב הפרופיל שלך"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Choose a colour, an avatar, the order of the parts and one highlight. Who sees each part stays as you chose it."
+msgstr "בחרו צבע, דמות, את סדר החלקים והדגשה אחת. מי שרואה כל חלק נשאר כפי שבחרתם."
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Who sees each part"
+msgstr "מי רואה כל חלק"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Colour"
+msgstr "צבע"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "The colour of your page"
+msgstr "הצבע של הדף שלך"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "The site's colour"
+msgstr "הצבע של האתר"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Save colour"
+msgstr "שמירת הצבע"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Avatar"
+msgstr "דמות"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Shown where your photo goes, to whoever may see your photo"
+msgstr "מוצגת במקום התמונה שלך, למי שרשאי לראות את התמונה שלך"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "My photo, or my initials"
+msgstr "התמונה שלי, או ראשי התיבות שלי"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Save avatar"
+msgstr "שמירת הדמות"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Parts of your page"
+msgstr "החלקים של הדף שלך"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Move a part up or down. A hidden part is seen by nobody but you, whatever its audience; show it again and it keeps the audience it had."
+msgstr "הזיזו חלק למעלה או למטה. חלק מוסתר אינו נראה לאף אחד מלבדכם, יהיה הקהל שלו אשר יהיה; כשתציגו אותו שוב הוא ישמור על הקהל שהיה לו."
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Only you"
+msgstr "רק את/ה"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Hidden"
+msgstr "מוסתר"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Pinned highlight"
+msgstr "הדגשה מוצמדת"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "One highlight above your page. It follows the audience of its part."
+msgstr "הדגשה אחת מעל הדף שלך. היא נראית לקהל של החלק שלה."
+
+#: apps/profiles/templates/profiles/look.html
+msgid "No highlight"
+msgstr "ללא הדגשה"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Earn a badge to pin it here."
+msgstr "זכו בתג כדי להצמיד אותו כאן."
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Save highlight"
+msgstr "שמירת ההדגשה"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Move up<span class=\"visually-hidden\">: %(part)s</span>"
+msgstr "למעלה<span class=\"visually-hidden\">: %(part)s</span>"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Move down<span class=\"visually-hidden\">: %(part)s</span>"
+msgstr "למטה<span class=\"visually-hidden\">: %(part)s</span>"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Show<span class=\"visually-hidden\">: %(part)s</span>"
+msgstr "הצגה<span class=\"visually-hidden\">: %(part)s</span>"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Hide<span class=\"visually-hidden\">: %(part)s</span>"
+msgstr "הסתרה<span class=\"visually-hidden\">: %(part)s</span>"
+
+#: apps/profiles/templates/profiles/profile.html
+msgid "%(part)s: hidden. Only you see this part."
+msgstr "%(part)s: מוסתר. רק את/ה רואה את החלק הזה."

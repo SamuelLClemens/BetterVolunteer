@@ -34,6 +34,7 @@ class Item:
     lists: frozenset = frozenset()  # ids of the owner's lists; read only for Chosen connections
     withdrawn: bool = False  # hidden by our team or the owner's account closed: the owner's alone
     minor: bool = False  # the owner is under 18: Public reads as Connections
+    hidden: bool = False  # the owner hid it from everyone else (PV1c), keeping its audience for when they show it again
 
 
 @dataclass(frozen=True)
@@ -119,7 +120,7 @@ def can_see(viewer, item, rel=None):
     """True when `viewer` may see `item` (an Item, or anything with the same attributes). Pass `rel`, the viewer's Relation to this item's owner, when checking many items of one owner or a list of owners; otherwise it is read only when the audience needs it."""
     if _signed_in(viewer) and viewer.pk == item.owner_id:
         return True
-    if item.withdrawn:
+    if item.withdrawn or getattr(item, "hidden", False):
         return False
     audience = audience_of(item.audience, item.minor)
     if audience == PUBLIC:

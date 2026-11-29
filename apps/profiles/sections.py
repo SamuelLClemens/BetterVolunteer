@@ -5,10 +5,11 @@ from collections import defaultdict
 from django.db import transaction
 
 from apps.audience import services as audience
-from apps.audience.models import CHOSEN, CONNECTIONS
+from apps.audience.models import CHOSEN, CONNECTIONS, ONLY_ME
 from apps.quests import minors
 from apps.safety import hide
 
+from . import look
 from .models import SECTIONS, Profile, ProfileSection
 
 KEYS = tuple(key for key, _label in SECTIONS)
@@ -16,12 +17,14 @@ ALL = frozenset(KEYS)
 NAME, PHOTO, BANNER, LEVEL, STATS, BADGES, SKILLS, ENDORSEMENTS = KEYS
 
 
-def _item(profile, row, withdrawn, minor):
-    """One section as the rule reads it: its own audience and lists, or the profile's C10 choice."""
+def _item(profile, row, withdrawn, minor, hidden=False):
+    """One section as the rule reads it: its own audience and lists, or the profile's C10 choice; `hidden` when the owner hid its block from everyone else (PV1c, look.py)."""
     if row is None:
-        return audience.Item(profile.user_id, profile.audience, frozenset(), withdrawn, minor)
+        return audience.Item(
+            profile.user_id, profile.audience, frozenset(), withdrawn, minor, hidden
+        )
     lists = frozenset(named.pk for named in row.lists.all())
-    return audience.Item(profile.user_id, row.audience, lists, withdrawn, minor)
+    return audience.Item(profile.user_id, row.audience, lists, withdrawn, minor, hidden)
 
 
 def items(profile):
@@ -29,13 +32,16 @@ def items(profile):
     rows = ProfileSection.objects.filter(profile=profile).prefetch_related("lists")
     own = {row.key: row for row in rows}
     withdrawn = not profile.user.is_active or hide.is_hidden(profile)
-    minor = minors.is_minor(profile.user)
-    return {key: _item(profile, own.get(key), withdrawn, minor) for key in KEYS}
+    minor, hidden = minors.is_minor(profile.user), look.hidden_sections(profile)
+    return {key: _item(profile, own.get(key), withdrawn, minor, key in hidden) for key in KEYS}
 
 
 def reach(found):
-    """The widest audience among these sections (from items): who besides the owner may open the page."""
-    widths = (audience.audience_of(item.audience, item.minor) for item in found.values())
+    """The widest audience among these sections (from items): who besides the owner may open the page (a hidden section reaches nobody)."""
+    widths = (
+        ONLY_ME if item.hidden else audience.audience_of(item.audience, item.minor)
+        for item in found.values()
+    )
     return max(widths, key=audience.WIDTH.__getitem__)
 
 
@@ -68,11 +74,13 @@ def many(viewer, user_ids):
     found = {}
     for profile in profiles:
         rel, minor = rels.get(profile.user_id, audience.NONE), minors.is_minor(profile.user)
-        withdrawn, rows = profile.pk in hidden, own[profile.pk]
+        withdrawn, rows, off = profile.pk in hidden, own[profile.pk], look.hidden_sections(profile)
         keys = frozenset(
             key
             for key in KEYS
-            if audience.can_see(viewer, _item(profile, rows.get(key), withdrawn, minor), rel)
+            if audience.can_see(
+                viewer, _item(profile, rows.get(key), withdrawn, minor, key in off), rel
+            )
         )
         if keys:
             found[profile.user_id] = (profile.handle, keys)

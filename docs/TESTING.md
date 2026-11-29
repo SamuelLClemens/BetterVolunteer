@@ -48,6 +48,11 @@ Finn has nothing yet: no hours and no days joined. The guide (slice TR2) is the 
 16. Open Connections. Expected: Leo Lead's request waits for your answer; under Your connections, Nora Newcomer and "A Better Volunteer" (Cora keeps her name to herself); the list Food bank crew holds 1 person.
 17. Open Food bank crew, tick Nora and tap "Save the list". Then sign in as Nora and open `/en/u/sam-seasoned/`. Expected: Skills now shows, because Sam shares it with Food bank crew.
 18. As Sam, open Profile, tap the pencil and open the Endorsements chip. Expected: Only me is chosen; Chosen connections (with a box for Food bank crew), Connections and Public are offered.
+19. As Sam, open Profile (PV1c). Expected: buttons and links in green; a "Pinned" card with his badge and its tier above the parts; Endorsements drawn above Skills, under the note "Endorsements: hidden. Only you see this part."
+20. Tap the pencil, then "Colour, order and highlight". Expected: Green is chosen; Parts of your page lists Contributions, Badges, Your impact ("Only you", no Hide), Endorsements ("Hidden", with Show) and Skills; Move up is greyed on the first part and Move down on the last; the badge is chosen under Pinned highlight. At 375 px nothing scrolls sideways.
+21. Under Avatar choose the waving guide and press Save avatar. Expected: "Saved." and the page returns to Avatar. Open Profile. Expected: the guide in the round avatar where the initials were. Press Move up on Skills. Expected: "Saved." and Skills now above Endorsements.
+22. Back on "Colour, order and highlight", choose Purple and press Save colour, then press Show on Endorsements. Expected: "Saved." each time; Profile is purple and the hidden note is gone, and the Endorsements chip still reads Only me (showing a part keeps its audience).
+23. Sign out and open `/en/u/sam-seasoned/`, then `/he/u/sam-seasoned/`, at 375 px. Expected: the purple page with the guide avatar and the Pinned badge, and still no Contributions, Skills or Endorsements; the Hebrew page reads right to left with no sideways scroll. (Reset the sandbox to return to the seeded layout.)
 
 ## Teen volunteer, 16
 Not built yet: it arrives with slice PV1 (the age band). No lines until then.

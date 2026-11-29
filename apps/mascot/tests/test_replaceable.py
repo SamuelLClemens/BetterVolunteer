@@ -11,6 +11,7 @@ from django.urls import reverse
 
 from apps.mascot import kit
 from apps.pages import explainer, public
+from apps.profiles import services as profiles
 
 from .conftest import give_hours, replacement
 
@@ -27,6 +28,8 @@ PLACED = {
     "apps/hours/templates/hours/mine.html": "My hours before the first entry",
     "apps/core/templates/core/_sg_parts.html": "the style guide",
     "apps/pages/templates/pages/_explainer.html": "the About explainer (TR3)",
+    "apps/profiles/templates/profiles/_header.html": "a profile whose owner chose a guide pose as the avatar (PV1c)",
+    "apps/profiles/templates/profiles/look.html": "the profile layout page's avatar choices (PV1c)",
 }
 
 
@@ -52,6 +55,9 @@ def people(volunteer, second_volunteer, org, style_staff, monkeypatch):
     give_hours(
         second_volunteer, org, 9
     )  # the first fruit level, reached today: the member home celebrates it
+    profile = profiles.profile_for(second_volunteer)
+    profile.avatar_pose = "wave"  # the guide stands in for the photo on their profile (PV1c)
+    profile.save(update_fields=["avatar_pose"])
     return SimpleNamespace(new=volunteer, leveled=second_volunteer, staff=style_staff)
 
 
@@ -76,6 +82,10 @@ def pages(people):
         "apps/hours/templates/hours/mine.html": get(people.new, reverse("hours:mine")),
         "apps/core/templates/core/_sg_parts.html": get(people.staff, reverse("core:styleguide")),
         "apps/pages/templates/pages/_explainer.html": about_page(),
+        "apps/profiles/templates/profiles/_header.html": get(
+            people.leveled, reverse("profiles:me")
+        ),
+        "apps/profiles/templates/profiles/look.html": get(people.new, reverse("profiles:look")),
     }
     assert set(shown) == set(PLACED)
     return shown
