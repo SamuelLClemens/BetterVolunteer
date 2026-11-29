@@ -10,8 +10,9 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_safe
 
 from apps.core import markets
+from apps.sponsors import sponsored
 
-from . import days, forms, levelup, minors, services, share
+from . import days, forms, goals, goalsconfig, levelup, minors, services, share
 
 
 def _gate(request):
@@ -25,7 +26,9 @@ def _gate(request):
 def index(request):
     _gate(request)
     journey = services.build(request.user, markets.of(request), timezone.localdate())
-    return render(request, "quests/index.html", {"journey": journey})
+    return render(
+        request, "quests/index.html", {"journey": journey, "goals_on": goalsconfig.enabled()}
+    )
 
 
 @require_safe
@@ -62,3 +65,23 @@ def level_up(request):
         return redirect("pages:levels")  # no fruit level yet: the public ladder shows the way
     card = share.card(request, held.level) if minors.may_share(request.user) else None
     return render(request, "quests/level_up.html", {"level_up": held, "share": card})
+
+
+@require_safe
+@login_required
+@never_cache
+def community_goals(request):
+    """GM2: the monthly thermometer of each launch metro of the member's market. A 404 while the switch is off."""
+    _gate(request)
+    if not goalsconfig.enabled():
+        raise Http404
+    today = timezone.localdate()
+    sponsors = (
+        sponsored.live(sponsored.GOAL, today)
+        if sponsored.may_show(request.user, sponsored.GOAL)
+        else {}
+    )
+    built = goals.build(markets.of(request), today, set(sponsors))
+    return render(
+        request, "quests/goals.html", {"thermometers": built, "month": today.replace(day=1)}
+    )

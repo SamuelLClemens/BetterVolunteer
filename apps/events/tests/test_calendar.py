@@ -66,7 +66,10 @@ def test_the_month_heading_and_the_controls(client, db):
 def test_today_is_marked_once_and_the_current_month_is_the_default(client, db):
     html = cal(client).content.decode()
     assert html.count("is-today") == 1 and html.count('aria-current="date"') == 1
-    other = cal(client, {"month": monthgrid.query(next_month())[7:]}).content.decode()
+    two_ahead = monthgrid.shift(
+        this_month(), 2
+    )  # next month's grid can show today's week (a Sunday start)
+    other = cal(client, {"month": monthgrid.query(two_ahead)[7:]}).content.decode()
     assert "is-today" not in other and 'aria-current="date"' not in other
 
 
