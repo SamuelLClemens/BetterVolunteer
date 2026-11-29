@@ -71,7 +71,7 @@ def both_on(sponsored_switch):
 
 
 def sponsor(business, kind="day", target=None, **fields):
-    """A live sponsored item written straight to the row: `target` is the day for a day, the quest id for a quest."""
+    """A live sponsored item written straight to the row: `target` is the day for a day, the quest id for a quest, the metro id for a goal."""
     from apps.sponsors.models import SponsoredItem
 
     today = timezone.localdate()
@@ -84,5 +84,6 @@ def sponsor(business, kind="day", target=None, **fields):
         "active": True,
         "event": target if kind == "day" else None,
         "quest": target if kind == "quest" else "",
+        "metro": target if kind == "goal" else "",
     }
     return SponsoredItem.objects.create(**{**values, **fields})

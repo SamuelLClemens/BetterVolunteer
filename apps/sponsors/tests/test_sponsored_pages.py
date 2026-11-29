@@ -18,12 +18,13 @@ from .conftest import sponsor
 pytestmark = pytest.mark.django_db
 LINE = '<span class="chip">Sponsored</span> <a href="/en/o/corner-shop/" rel="sponsored">by Corner Shop</a>'
 ROOT = Path(__file__).resolve().parents[3]
-TAG = re.compile(r"\{%\s*sponsored_(?:day|quest)\b")
+TAG = re.compile(r"\{%\s*sponsored_(?:day|quest|goal)\b")
 # Every template that asks for a sponsor line: a new surface fails the test below until it is listed here, on purpose.
 SURFACES = {
     "events/_day.html",
     "events/detail.html",
     "quests/_quest.html",
+    "quests/goals.html",
     "bizpage/_sponsored.html",
 }
 

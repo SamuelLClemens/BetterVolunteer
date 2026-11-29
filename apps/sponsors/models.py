@@ -149,15 +149,18 @@ class Payment(models.Model):
 
 
 class SponsoredItem(models.Model):
-    """A business that sponsors one volunteer day or one quest (slice BZ3, G8), recorded by staff in the admin after the owner agreed the terms with it outside the site: no price or payment is stored here. It is drawn only through `sponsored.py`, always under the word Sponsored, inside its dates, and never to a signed-in minor or an ad-free member."""
+    """A business that sponsors one volunteer day, one quest or one metro's monthly thermometer (slices BZ3, G8 and GM2), recorded by staff in the admin after the owner agreed the terms with it outside the site: no price or payment is stored here. It is drawn only through `sponsored.py`, always under the word Sponsored, inside its dates, and never to a signed-in minor or an ad-free member."""
 
-    DAY, QUEST = "day", "quest"
-    KINDS = ((DAY, "Volunteer day"), (QUEST, "Quest"))
+    DAY, QUEST, GOAL = "day", "quest", "goal"
+    KINDS = ((DAY, "Volunteer day"), (QUEST, "Quest"), (GOAL, "Community goal"))
 
     business = models.ForeignKey(
         "orgs.Organization", on_delete=models.CASCADE, related_name="sponsored_items"
     )
     kind = models.CharField(max_length=5, choices=KINDS)
+    metro = models.CharField(
+        max_length=20, blank=True
+    )  # the metro's id in data/metros.json, for kind "goal" (GM2: its monthly thermometer)
     event = models.ForeignKey(
         "events.Event",
         null=True,
@@ -188,8 +191,9 @@ class SponsoredItem(models.Model):
             ),
             models.CheckConstraint(
                 condition=(
-                    models.Q(kind="day", event__isnull=False, quest="")
-                    | (models.Q(kind="quest", event__isnull=True) & ~models.Q(quest=""))
+                    models.Q(kind="day", event__isnull=False, quest="", metro="")
+                    | (models.Q(kind="quest", event__isnull=True, metro="") & ~models.Q(quest=""))
+                    | (models.Q(kind="goal", event__isnull=True, quest="") & ~models.Q(metro=""))
                 ),
                 name="sponsored_item_names_one_target",
             ),
@@ -203,6 +207,11 @@ class SponsoredItem(models.Model):
                 condition=models.Q(kind="quest", active=True),
                 name="one_active_sponsor_per_quest",
             ),
+            models.UniqueConstraint(
+                fields=["metro"],
+                condition=models.Q(kind="goal", active=True),
+                name="one_active_sponsor_per_goal",
+            ),
         ]
 
     def __str__(self):
@@ -210,6 +219,8 @@ class SponsoredItem(models.Model):
 
     @property
     def target_name(self):
+        if self.kind == self.GOAL:
+            return self.metro
         return self.event.title if self.kind == self.DAY and self.event_id else self.quest
 
     def clean(self):
@@ -218,10 +229,12 @@ class SponsoredItem(models.Model):
 
         from . import sponsored
 
-        if self.kind == self.DAY:  # the other kind's target is dropped, so one form serves both
-            self.quest = ""
+        if self.kind == self.DAY:  # the other kinds' targets are dropped, so one form serves all
+            self.quest, self.metro = "", ""
         elif self.kind == self.QUEST:
-            self.event = None
+            self.event, self.metro = None, ""
+        elif self.kind == self.GOAL:
+            self.event, self.quest = None, ""
         problems = sponsored.problems(self)
         if problems:
             raise ValidationError(problems)
