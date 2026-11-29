@@ -19,6 +19,7 @@
     "company": ["join_enabled", "team_enabled", "public_enabled", "team_days_enabled", "grants_enabled"],
     "explainer": ["enabled"],
     "crews": ["crews_enabled", "buddy_enabled"],
+    "belonging": ["recaps_enabled", "kudos_enabled", "chat_enabled", "follows_enabled", "going_enabled", "calm_enabled"],
     "gethelp": ["services_enabled", "search_enabled"],
     "ratings": ["volunteer_ratings_enabled"],
     "business_page": ["images_enabled", "contact_enabled", "directory_enabled", "tiers_enabled", "sticker_enabled", "growth_enabled"],
@@ -54,6 +55,10 @@
       "ads_enabled": "sponsor slots: money, never ON in the sandbox",
       "adfree_enabled": "ad-free membership: money, never ON in the sandbox"
     },
-    "about": {"contact.form": "a form option, not a held switch"}
+    "about": {"contact.form": "a form option, not a held switch"},
+    "belonging": {
+      "minors_enabled": "item 208 (and 86): minors stay refused; no age band exists to try it on",
+      "chat_links_allowed": "a rule of the chat, not a held switch"
+    }
   }
 }

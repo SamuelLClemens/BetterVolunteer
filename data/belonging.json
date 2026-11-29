@@ -1,0 +1,41 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "Slice SO2 (docs/PLAN.md items 208 to 217, owner questions 218 to 222): recaps, kudos, day chat, follows and the calm list. The six *_enabled values are the switches (all OFF): with all of them OFF there is no page, no write, no notice and no query. minors_enabled (OFF, item 208): a member under 18 uses none of it until item 86 is answered; no age is stored yet, so nobody is a minor today. recap_window_minutes: a check-out makes a recap only when it is saved within this many minutes of the time it happened. kudos_kinds: the fixed positive list (no free text). chat_opens_hours_before and chat_read_only_hours_after: posting opens that long before a day starts and stops when the day ends (owner, 2026-11-29); the chat stays readable that long after the end and then closes. chat_keep_days: messages are deleted that long after the chat closes. calm_days and calm_max_items: the calm list shows what is newer than these days, at most this many items. outcome_label_max_chars and outcome_count_max: the limits of the number a nonprofit reports for a day.",
+  "recaps_enabled": false,
+  "kudos_enabled": false,
+  "chat_enabled": false,
+  "follows_enabled": false,
+  "going_enabled": false,
+  "calm_enabled": false,
+  "minors_enabled": false,
+  "recap_window_minutes": 120,
+  "recap_next_days": 3,
+  "outcome_label_max_chars": 60,
+  "outcome_count_max": 1000000,
+  "kudos_kinds": [
+    {"slug": "thanks", "label": "Thank you"},
+    {"slug": "teammate", "label": "Great teammate"},
+    {"slug": "welcoming", "label": "Kind and welcoming"},
+    {"slug": "hard_worker", "label": "Worked hard"},
+    {"slug": "fun", "label": "Made the day fun"},
+    {"slug": "taught_me", "label": "Showed me how"},
+    {"slug": "patient", "label": "Calm and patient"},
+    {"slug": "inspiring", "label": "Inspired me"}
+  ],
+  "chat_opens_hours_before": 48,
+  "chat_read_only_hours_after": 72,
+  "chat_message_max_chars": 500,
+  "chat_max_per_hour": 20,
+  "chat_show_last": 100,
+  "chat_links_allowed": false,
+  "chat_keep_days": 30,
+  "chat_reasons": [
+    {"slug": "unkind", "label": "Unkind or hurtful"},
+    {"slug": "unsafe", "label": "Makes me feel unsafe"},
+    {"slug": "personal", "label": "Asks for personal details"},
+    {"slug": "spam", "label": "Spam or advertising"},
+    {"slug": "other", "label": "Something else"}
+  ],
+  "calm_days": 14,
+  "calm_max_items": 60
+}

@@ -1,0 +1,52 @@
+{# One recap of a day (SO2): what the day came to, the people met with one-tap kudos, what to do next and who sees this recap. Only its own member opens it. #}
+{% extends "core/base.html" %}
+{% load i18n static tz %}
+{% block title %}{% translate "Your recap" %} · {{ event.title }} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'social/social.css' %}"><link rel="stylesheet" href="{% static 'belonging/belonging.css' %}">{% endblock %}
+{% block main_class %}bl-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow"><a href="{{ org.get_absolute_url }}">{{ org.name }}</a></p>
+  <h1 id="page-title">{% translate "Your recap" %}</h1>
+  <p class="lead">{{ event.title }} · {% timezone event.timezone %}<bdi>{{ event.starts_at|date:"j M Y" }}</bdi>{% endtimezone %}</p>
+</section>
+
+<section class="section bl-section" aria-labelledby="came-title">
+  <h2 id="came-title">{% translate "What the day came to" %}</h2>
+  <p>{% if others %}{% blocktranslate trimmed count total=others %}You were part of this day with {{ total }} other person.{% plural %}You were part of this day with {{ total }} other people.{% endblocktranslate %}{% else %}{% translate "You were part of this day." %}{% endif %}</p>
+  {% if outcome %}<p class="bl-outcome">{% blocktranslate trimmed with team=org.name number=outcome.count what=outcome.what %}The team at {{ team }} reports: {{ number }} {{ what }}.{% endblocktranslate %}</p>
+  {% else %}<p class="help">{% translate "The team has not added what the day came to yet." %}</p>{% endif %}
+  {% if received %}<p>{% translate "Kudos you received for this day" %}: <strong>{{ received|join:", " }}</strong></p>{% endif %}
+</section>
+
+<section class="section bl-section" aria-labelledby="met-title">
+  <h2 id="met-title">{% translate "People you met" %}</h2>
+  {% if persons %}<ul class="people-list">{% for person in persons %}{% include "belonging/_person.html" %}{% endfor %}</ul>
+  <p class="help">{% if kudos_on %}{% translate "Kudos come from a short list of kind words. The person sees which kind you sent, never who sent it." %}{% else %}{% translate "Only people who chose to be found by the people they volunteered beside appear here." %}{% endif %}</p>
+  {% elif findable %}<p>{% translate "Nobody you volunteered beside has had their hours verified for this day yet. Come back later: this page fills in." %}</p>
+  {% else %}<p>{% translate "Turn on People you may have met to see who you volunteered beside. They see you only if they turn it on too." %} <a href="{% url 'social:people' %}#optin">{% translate "Open People you may have met" %}</a></p>{% endif %}
+</section>
+
+<section class="section bl-section" aria-labelledby="next-title">
+  <h2 id="next-title">{% translate "What next?" %}</h2>
+  {% if next_days %}<ul class="bl-rows">{% for day in next_days %}<li><a href="{% url 'events:detail' pk=day.pk %}">{{ day.title }}</a><small>{{ day.org.name }} · {% timezone day.timezone %}{{ day.starts_at|date:"j M, H:i" }}{% endtimezone %}</small></li>{% endfor %}</ul>
+  {% else %}<p>{% translate "There is no open day to suggest right now." %} <a href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a></p>{% endif %}
+</section>
+
+<section class="section bl-section" aria-labelledby="share-title">
+  <h2 id="share-title">{% translate "Share this day" %}</h2>
+  <p>{% translate "Tell a friend with your own phone or email. Better Volunteer sends nothing and keeps no contact." %}</p>
+  <ul class="actions bl-share">
+    <li><a class="btn btn-primary" href="{{ share_links.whatsapp }}" rel="noopener noreferrer">{% translate "WhatsApp" %}</a></li>
+    <li><a class="btn btn-outline" href="{{ share_links.sms }}">{% translate "Text message" %}</a></li>
+    <li><a class="btn btn-outline" href="{{ share_links.email }}">{% translate "Email" %}</a></li>
+  </ul>
+  <h3>{% translate "Who sees this recap" %}</h3>
+  {% if shared == "connections" %}<p>{% translate "Your connections see it in their calm list: your name, the nonprofit and the day. Never your hours, and never who else came." %}</p>
+  <form method="post" action="{% url 'belonging:recap_share' event=event.pk %}">{% csrf_token %}<input type="hidden" name="audience" value="only_me"><button class="btn btn-outline" type="submit">{% translate "Keep it to me" %}</button></form>
+  {% else %}<p>{% translate "Only you. If you share it, your connections see it in their calm list: your name, the nonprofit and the day. Never your hours, and never who else came." %}</p>
+  <form method="post" action="{% url 'belonging:recap_share' event=event.pk %}">{% csrf_token %}<input type="hidden" name="audience" value="connections"><button class="btn btn-outline" type="submit">{% translate "Share with my connections" %}</button></form>{% endif %}
+</section>
+<p class="aside"><a href="{% url 'events:detail' pk=event.pk %}">{% translate "Back to the day" %}</a></p>
+{% endblock %}

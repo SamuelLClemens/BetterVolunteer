@@ -24,4 +24,5 @@ class NotifyConfig(AppConfig):
             "apps.notify.findkinds"
         )  # registered after the older kinds, so the choices page lists it after them
         import_module("apps.notify.connectkinds")  # PV1b: connection requests
+        import_module("apps.notify.belongingkinds")  # SO2: the recap of a day, in the app only
         import_module("apps.profiles.impactkind")  # IM1: the monthly impact email, listed last

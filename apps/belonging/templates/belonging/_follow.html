@@ -1,0 +1,7 @@
+{# Follow or stop following a nonprofit (SO2): a plain POST that comes back to the page it was pressed on. The nonprofit never sees who follows it. Include with `org`, `following`, `next` and `csrf_token`, or draw it with {% follow_button org %}. #}
+{% load i18n %}{% if show %}<div class="bl-follow">
+  {% if following %}<p class="bl-note-line">{% blocktranslate trimmed with name=org.name %}You follow {{ name }}.{% endblocktranslate %}</p>
+  <form method="post" action="{% url 'belonging:unfollow' org=org.slug %}">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}"><button class="btn btn-outline" type="submit">{% translate "Stop following" %}<span class="visually-hidden"> {{ org.name }}</span></button></form>
+  {% else %}<form method="post" action="{% url 'belonging:follow' org=org.slug %}">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}"><button class="btn btn-outline" type="submit">{% translate "Follow" %}<span class="visually-hidden"> {{ org.name }}</span></button></form>
+  <p class="help">{% translate "What this nonprofit shares appears in your calm list. It never sees who follows it." %}</p>{% endif %}
+</div>{% endif %}

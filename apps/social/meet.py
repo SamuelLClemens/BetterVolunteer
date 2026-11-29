@@ -83,6 +83,14 @@ def met_ids(user, window=True, limit=None):
     return [row["user_id"] for row in (grouped[:limit] if limit else grouped)]
 
 
+def met_ids_on(user, event):
+    """Ids of the people met on one volunteer day, by the same rule as `met_ids` (both opted in, neither hid the other, a crowded day counts for nothing); nobody unless this person opted in. The recap of a day (SO2) lists them."""
+    if not is_discoverable(user):
+        return []
+    rows = _shared(user, False).filter(event_id=event.pk).exclude(user_id__in=hidden_ids(user))
+    return sorted(set(rows.values_list("user_id", flat=True)))
+
+
 def cards(ids, viewer=None):
     """Cards for these people in the order given, in a fixed number of queries: only active accounts that opted in are drawn, and a card links to a profile only when `viewer` may open it (one rule, apps.audience; no viewer reads as a visitor)."""
     ids = list(ids)

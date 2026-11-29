@@ -1,0 +1,17 @@
+{# The part of a volunteer day's page that belongs to SO2: the member's recap once they checked out, how many connections are going, and following the nonprofit. Drawn by {% belonging_panel event %}. #}
+{% load i18n tz %}{% if show %}
+<section class="section day-body bl-panel" id="belonging" aria-labelledby="bl-title">
+  <h2 id="bl-title">{% translate "After the day, and with others" %}</h2>
+  {% if recap %}<div class="bl-card">
+    <p>{% translate "Your recap of this day is ready." %}</p>
+    <a class="btn btn-primary" href="{% url 'belonging:recap' event=event.pk %}">{% translate "Open my recap" %}</a>
+  </div>{% endif %}
+  {% if chat %}<div class="bl-card">{% timezone event.timezone %}
+    {% if chat.state == "early" %}<p>{% blocktranslate trimmed with when=chat.opens_at|date:"j M, H:i" %}The chat for this day opens on <bdi>{{ when }}</bdi>.{% endblocktranslate %}</p>
+    {% else %}<p>{% if chat.state == "open" %}{% translate "The chat for this day is open to the people signed up." %}{% else %}{% translate "The chat for this day is read only now." %}{% endif %}</p>
+    <a class="btn btn-outline" href="{% url 'belonging:chat' event=event.pk %}">{% if chat.state == "open" %}{% translate "Open the day chat" %}{% else %}{% translate "Read the day chat" %}{% endif %}</a>{% endif %}
+  {% endtimezone %}</div>{% endif %}
+  {% if going %}<p class="bl-note-line">{% blocktranslate trimmed count total=going %}{{ total }} of your connections is going to this day.{% plural %}{{ total }} of your connections are going to this day.{% endblocktranslate %}</p>{% endif %}
+  {% if follow_org %}{% include "belonging/_follow.html" with show=True org=follow_org %}{% endif %}
+</section>
+{% endif %}

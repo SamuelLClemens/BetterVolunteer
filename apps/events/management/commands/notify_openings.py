@@ -2,6 +2,8 @@
 
 from django.core.management.base import BaseCommand
 
+from apps.belonging import chat as day_chat
+from apps.belonging import config as belonging
 from apps.crews import config as crews
 from apps.crews import holds
 from apps.events import openings
@@ -27,3 +29,7 @@ class Command(BaseCommand):
             crews.any_enabled()
         ):  # SO1: places held for crews and buddies whose time has passed lapse here too
             self.stdout.write(f"{holds.lapse_due()} held places lapsed")
+        if belonging.chat_enabled():  # SO2: chats that closed long ago lose their messages here too
+            deleted = day_chat.purge()
+            if deleted:
+                self.stdout.write(f"{deleted} chat messages deleted")

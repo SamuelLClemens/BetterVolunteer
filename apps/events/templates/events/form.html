@@ -1,6 +1,6 @@
 {# Post or edit a volunteer day; editing also shows who signed up and the cancel button. Staff see the day without changing it. #}
 {% extends "core/base.html" %}
-{% load i18n static %}
+{% load i18n static belonging_parts %}
 {% block title %}{% if event %}{{ event.title }}{% else %}{% translate "Post a volunteer day" %}{% endif %} · {{ org.name }} · {{ block.super }}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}">{% endblock %}
 {% block main_class %}auth{% endblock %}
@@ -63,6 +63,7 @@
   <form method="post" action="{% url 'events:cancel' org=org.slug pk=event.pk %}">{% csrf_token %}<button class="btn btn-danger" type="submit">{% translate "Cancel this volunteer day" %}</button></form>
 </section>{% endif %}
 {% endif %}
+{% if event %}{% outcome_link event org %}{% endif %}
 <p class="aside"><a href="{% url 'events:manage' org=org.slug %}">{% translate "Back to volunteer days" %}</a></p>
 {% endblock %}
 {% block scripts %}{% if form %}<script src="{% static 'events/pin.js' %}" defer></script>{% endif %}{% endblock %}
