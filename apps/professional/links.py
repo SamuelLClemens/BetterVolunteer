@@ -35,7 +35,7 @@ def live(user, now=None):
 def create(user, wanted, days, show_name=False, note=""):
     """(link, token) for the parts ticked, working for `days` days from now. The token is returned once and never stored. Refused: the switch off, a minor (a link is open to anyone holding it, wider than a minor's profile ever is), no part ticked, a part that may not show, days outside 1 to the maximum, or too many live links."""
     if not config.record_link_enabled():
-        raise Refused(_("Record links are not open yet."))
+        raise Refused(_("Record links are switched off."))
     if minors.is_minor(user):
         raise Refused(_("A record link is never made for someone under 18."))
     chosen = [key for key in parts.available() if key in set(wanted)]

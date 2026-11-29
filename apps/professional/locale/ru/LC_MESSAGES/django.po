@@ -6,10 +6,6 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: apps/professional/links.py
-msgid "Record links are not open yet."
-msgstr ""
-
-#: apps/professional/links.py
 msgid "A record link is never made for someone under 18."
 msgstr ""
 
@@ -262,4 +258,8 @@ msgstr ""
 
 #: apps/professional/views.py
 msgid "The link was revoked. It no longer opens."
+msgstr ""
+
+#: apps/professional/links.py
+msgid "Record links are switched off."
 msgstr ""

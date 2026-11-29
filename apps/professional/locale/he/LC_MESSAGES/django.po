@@ -6,10 +6,6 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
 
 #: apps/professional/links.py
-msgid "Record links are not open yet."
-msgstr "קישורי רשומה עדיין אינם פתוחים."
-
-#: apps/professional/links.py
 msgid "A record link is never made for someone under 18."
 msgstr "קישור רשומה אינו נוצר לאדם מתחת לגיל 18."
 
@@ -263,3 +259,7 @@ msgstr "נשמר. הקהל של %(part)s עודכן."
 #: apps/professional/views.py
 msgid "The link was revoked. It no longer opens."
 msgstr "הקישור בוטל. הוא כבר אינו נפתח."
+
+#: apps/professional/links.py
+msgid "Record links are switched off."
+msgstr "קישורי רשומה כבויים כרגע."
