@@ -1,0 +1,76 @@
+/* The professional side (G11): the hours tiles and splits, recommendation quotes and the record link, readable at 375px and in print. Tokens and logical properties only. */
+.pro-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-2);
+  margin-block: var(--s-3);
+  padding: 0;
+  list-style: none;
+}
+
+.pro-tiles li {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-3);
+  text-align: center;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.pro-tiles strong {
+  font-size: 1.5rem;
+}
+
+.pro-bars {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-3);
+  padding: 0;
+  list-style: none;
+}
+
+.pro-bars li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-3);
+  justify-content: space-between;
+}
+
+.pro-quote {
+  margin-inline: 0;
+}
+
+.pro-quote footer {
+  color: var(--text-muted, inherit);
+}
+
+.pro-form .field {
+  margin-block: var(--s-3);
+}
+
+.pro-form input[type="number"],
+.pro-form input[type="text"],
+.pro-address {
+  inline-size: 100%;
+  min-block-size: 44px;
+}
+
+.pro-address {
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+}
+
+@media print {
+  .pro-page .aud-chip,
+  .pro-page .eyebrow a {
+    display: none;
+  }
+
+  .pro-tiles li {
+    box-shadow: none;
+    border: 1px solid currentcolor;
+  }
+}
+.pro-split h3 + * { margin-block-start: var(--s-2); }
+.pro-split h3:not(:first-child) { margin-block-start: var(--s-5); }

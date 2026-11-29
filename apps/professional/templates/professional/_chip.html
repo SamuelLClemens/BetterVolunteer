@@ -1,0 +1,9 @@
+{# One professional part's audience chip (G11): the same chip and choice as the profile's, posting to professional:part. Include with `chip`; needs `choices` and `my_lists` from the page. #}
+{% load i18n %}<details class="aud-chip" id="chip-{{ chip.key }}">
+  <summary class="chip aud-{{ chip.audience }}">{% include "core/_icon.html" with name=chip.icon %}<span class="visually-hidden">{% blocktranslate trimmed with part=chip.label %}Who sees {{ part }}:{% endblocktranslate %} </span>{{ chip.audience_label }}<span class="aud-pen">{% include "core/_icon.html" with name="pen" %}</span></summary>
+  <form class="card aud-form" method="post" action="{% url 'professional:part' %}">
+    {% csrf_token %}<input type="hidden" name="key" value="{{ chip.key }}">
+    {% blocktranslate trimmed with part=chip.label asvar legend %}Who sees {{ part }}{% endblocktranslate %}{% include "profiles/_audience_form.html" with legend=legend %}
+    <button class="btn btn-primary" type="submit">{% translate "Save" %}</button>
+  </form>
+</details>

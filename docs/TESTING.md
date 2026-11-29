@@ -257,3 +257,15 @@ The explainer shows only on the About page, which stays hidden until `data/about
 4. Turn on "Reduce motion" in the Mac's Accessibility settings and reload. Expected: no moving scene and no pause button; six still cards, one per scene, each with its picture and caption.
 5. Open `/he/about/` (and again at 375 px). Expected: Hebrew captions and chips, the guide on the right facing left, the globe and the letters BV unflipped, the guide flying in from the right, and no sideways scroll.
 6. Set `enabled` to false in `data/explainer.json` and reload. Expected: the About page without the box.
+
+## The professional side and the record link (G11)
+Sign in as Sam Seasoned. Test at 375 px. Sam shares his hours with Public and his endorsements and recommendations with Connections; one recommendation of his is hidden (declined), and two record links exist: one live, one expired.
+1. Open Settings > Privacy and find the row "Professional side". Expected: a link to `/en/professional/`.
+2. Open `/en/professional/`. Expected: tiles with Sam's verified hours, bars by skill and cause (days without a role under "No skill recorded"), Endorsed skills, one recommendation ("Always on time and kind to everyone." with a first name and role, never a nonprofit), Badges and level; each part has an audience chip. No rating, flag or reliability number anywhere. The hidden recommendation is absent.
+3. Press the chip of Hours and choose Only me, then Save. Expected: the chip reads Only me. Sign in as Maya Park (not Sam's connection) and open `/en/u/sam-seasoned/professional/`. Expected: 404 page. Put Hours back to Public. Expected: Maya sees the hours part only (not the endorsements or the recommendations).
+4. As Sam, under Record links, tick Hours and Recommendations, set 7 days, label "Test", leave "Show my name" off, and press Make link. Expected: the address appears once with a Copy field; reload the page and the address no longer shows, but the link is listed with its end date and label.
+5. Open the address in a private window (signed out). Expected: only Hours and Recommendations, no name, no email. Open `/en/record/sandbox-record-link-expired/`. Expected: the same 404 page as `/en/record/nonsense/`.
+6. Press Revoke on the link from step 4 and reload the private window. Expected: 404 page.
+7. Try 500 days. Expected: a message "Choose from 1 to 90 days" and no new link.
+8. Open `/he/professional/` (and again at 375 px). Expected: Hebrew text, right to left, tiles and bars reading from the right, chips and the Copy field aligned to the start.
+9. Set `record_link_enabled` to false in `data/professional.json` and reload. Expected: no Record links section; the old addresses show the 404 page. Put it back to true.

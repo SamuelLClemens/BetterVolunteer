@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "apps.levels",
     "apps.audience",  # PV1: who sees what (one rule, can_see), connections and their named lists
     "apps.profiles",
+    "apps.professional",
     "apps.ratings",
     "apps.rewards",
     "apps.sponsors",

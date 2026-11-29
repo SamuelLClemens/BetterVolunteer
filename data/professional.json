@@ -1,0 +1,11 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "Slice G11 (apps/professional). page_enabled: the member's own page that builds the professional side of the profile (verified hours by skill and cause, endorsed skills, accepted recommendations, badges and level), each part with its own audience, read by nobody but the owner while the next switch is off (no legal item; ON). view_enabled: other people may open a member's professional page by its address when the part's audience lets them (OFF until legal item 350 is answered). recommendations_enabled: accepted recommendations (a first name and role, never the nonprofit) appear on the professional side, on the page and on a record link (OFF until legal item 351). record_link_enabled: a member may make a record link with an expiry they set and revoke it (OFF until legal items 352 to 354). link_max_days: the longest a record link may work; link_default_days: the number the form starts with; links_per_member: how many live links one member may hold. Every number is the founder's to confirm (item 355 in docs/PLAN.md).",
+  "page_enabled": true,
+  "view_enabled": false,
+  "recommendations_enabled": false,
+  "record_link_enabled": false,
+  "link_max_days": 90,
+  "link_default_days": 30,
+  "links_per_member": 5
+}
