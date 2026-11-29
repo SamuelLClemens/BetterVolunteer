@@ -1,0 +1,82 @@
+{# The About explainer (TR3): six scenes of about 12 seconds, 70 seconds in all, in SVG and CSS. Captions are real text; the pictures are hidden from screen readers because the captions say it all. Without motion the scenes are six still cards (static/pages/explainer.css). The character comes only from the mascot kit. #}
+{% load i18n mascot %}
+<section class="explainer" aria-labelledby="explainer-title">
+  <h2 id="explainer-title">{% translate "How Better Volunteer works, in about a minute" %}</h2>
+  <input type="checkbox" id="explainer-pause" class="explainer__toggle">
+  <label for="explainer-pause" class="explainer__control"><span class="explainer__pause">{% translate "Pause the story" %}</span><span class="explainer__play">{% translate "Play the story" %}</span></label>
+  <ol class="explainer__stage">
+    <li class="scene scene--1">
+      <div class="scene__art" aria-hidden="true">
+        <div class="globe-wrap">
+          <svg class="globe" viewBox="0 0 120 120" focusable="false"><circle class="globe__sea" cx="60" cy="60" r="52"/><ellipse class="globe__line globe__line--a" cx="60" cy="60" rx="52" ry="52"/><ellipse class="globe__line globe__line--b" cx="60" cy="60" rx="26" ry="52"/><path class="globe__line" d="M10 60h100M18 36h84M18 84h84"/></svg>
+          <svg class="pin" viewBox="0 0 24 32" focusable="false"><path class="pin__body" d="M12 1C6 1 2 5.5 2 11c0 7 10 20 10 20s10-13 10-20C22 5.5 18 1 12 1z"/><circle class="pin__dot" cx="12" cy="11" r="4"/></svg>
+        </div>
+        <div class="fly">{% mascot "wave" "md" %}</div>
+        <span class="pill pill--late">{% translate "Close to home" %}</span>
+      </div>
+      <p class="scene__cap"><span class="scene__step">{% translate "Meet" %}</span> <span class="scene__line">{% translate "Hi! I help people find good to do, close to home." %}</span></p>
+    </li>
+    <li class="scene scene--2">
+      <div class="scene__art" aria-hidden="true">
+        <div class="fly">{% mascot "think" "md" %}</div>
+        <div class="mock">
+          <div class="chips"><span class="chip chip--1">{% translate "Near me" %}</span><span class="chip chip--2">{% translate "Animals" %}</span><span class="chip chip--3">{% translate "Cooking" %}</span></div>
+          <div class="row row--1"><strong>{% translate "Dog walking at the shelter" %}</strong><small>{% translate "Saturday, 2 km" %}</small></div>
+          <div class="row row--2"><strong>{% translate "Cooking for neighbours" %}</strong><small>{% translate "Sunday, 1 km" %}</small></div>
+        </div>
+      </div>
+      <p class="scene__cap"><span class="scene__step">{% translate "Find" %}</span> <span class="scene__line">{% translate "Tell me what you care about. I find it near you." %}</span></p>
+    </li>
+    <li class="scene scene--3">
+      <div class="scene__art" aria-hidden="true">
+        <div class="fly">{% mascot "point" "md" %}</div>
+        <div class="mock">
+          <div class="row row--1"><strong>{% translate "Join" %}</strong><small>{% translate "You are in" %}</small></div>
+          <div class="row row--2"><strong>{% translate "Reminder" %}</strong><small>{% translate "Tomorrow at 9:00" %}</small></div>
+          <div class="row row--3"><svg class="tick" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="11"/><path d="M6.5 12.5l4 4 7-8"/></svg><strong>{% translate "Checked in" %}</strong></div>
+        </div>
+      </div>
+      <p class="scene__cap"><span class="scene__step">{% translate "Show up" %}</span> <span class="scene__line">{% translate "One tap to join. Check in when you arrive." %}</span></p>
+    </li>
+    <li class="scene scene--4">
+      <div class="scene__art" aria-hidden="true">
+        <div class="fly">{% mascot "cheer" "md" %}</div>
+        <div class="mock">
+          <small>{% translate "Verified hours" %}</small>
+          <div class="bar"><span class="bar__fill"></span></div>
+          <div class="prizes">
+            <span class="fruit"><svg viewBox="0 0 32 32" focusable="false"><path class="fruit__leaf" d="M16 7c0-4 3-6 7-6 0 4-3 6-7 6z"/><circle class="fruit__body" cx="16" cy="19" r="11"/></svg><small>{% translate "Next fruit" %}</small></span>
+            <span class="stamp">{% translate "Verified" %}</span>
+          </div>
+        </div>
+      </div>
+      <p class="scene__cap"><span class="scene__step">{% translate "Grow" %}</span> <span class="scene__line">{% translate "Every verified hour counts." %}</span></p>
+    </li>
+    <li class="scene scene--5">
+      <div class="scene__art" aria-hidden="true">
+        <div class="fly">{% mascot "wave" "md" %}</div>
+        <div class="mock">
+          <div class="chips"><span class="chip chip--1 initials">AB</span><span class="chip chip--2 initials">CD</span><span class="chip chip--3 initials">EF</span><span class="chip chip--4 initials">GH</span></div>
+          <div class="row row--1"><strong>{% translate "Crew" %}</strong><small>{% translate "Together on Saturday" %}</small></div>
+          <div class="row row--2"><strong>{% translate "Kudos" %}</strong><small>{% translate "Thanks for coming" %}</small></div>
+        </div>
+      </div>
+      <p class="scene__cap"><span class="scene__step">{% translate "Belong" %}</span> <span class="scene__line">{% translate "Meet people who care like you do. Bring your friends." %}</span></p>
+    </li>
+    <li class="scene scene--6">
+      <div class="scene__art" aria-hidden="true">
+        <div class="fly">{% mascot "point" "md" %}</div>
+        <div class="mock">
+          <div class="row row--1"><strong>{% translate "A thank-you from a local business" %}</strong><small>{% translate "Perks for people who show up" %}</small></div>
+          <div class="doors"><span class="door-pill door-pill--1" data-track="volunteer">{% translate "Volunteer" %}</span><span class="door-pill door-pill--2" data-track="nonprofit">{% translate "Nonprofit" %}</span><span class="door-pill door-pill--3" data-track="business">{% translate "Business" %}</span></div>
+        </div>
+      </div>
+      <p class="scene__cap"><span class="scene__step">{% translate "Thanks" %}</span> <span class="scene__line">{% translate "Where do you start?" %}</span></p>
+    </li>
+  </ol>
+  <nav class="explainer__doors" aria-label="{% translate 'Where do you start?' %}">
+    <a class="explainer__door" data-track="volunteer" href="{% url 'events:list' %}">{% translate "Volunteer" %}</a>
+    <a class="explainer__door" data-track="nonprofit" href="{% url 'pages:nonprofits' %}">{% translate "Nonprofit" %}</a>
+    <a class="explainer__door" data-track="business" href="{% url 'pages:businesses' %}">{% translate "Business" %}</a>
+  </nav>
+</section>
