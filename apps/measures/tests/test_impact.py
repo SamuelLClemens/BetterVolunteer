@@ -193,7 +193,7 @@ def test_the_value_of_time_is_hours_times_the_rate_and_only_when_the_hours_print
 def test_no_rate_means_no_value_of_time(client, django_user_model, launch):
     nonprofit = make_org(None, "Food Bank", "New York")
     hours(people(django_user_model, 20), nonprofit, 60, 3)
-    assert figures_of(page_of(client))[6] == ("absent", "Coming soon")
+    assert figures_of(page_of(client))[6] == ("absent", "No rate set yet")
 
 
 def test_each_visitor_sees_only_their_own_country(client, django_user_model, launch):
@@ -235,7 +235,7 @@ def test_a_sweep_of_random_states_never_prints_a_number_under_ten(
             if state == "value":
                 assert int(text.replace(",", "").lstrip("$")) >= rules.FLOOR
             else:
-                assert text in ("Fewer than 10", "Coming soon")
+                assert text in ("Fewer than 10", "No rate set yet")
     assert "hidden" in seen
 
 
@@ -249,7 +249,7 @@ def test_partners_show_counts_under_the_floor_and_never_names(client, db, launch
 
 def test_the_donate_button_is_off_by_default_and_the_page_holds_no_payment_field(client):
     html = page_of(client).content.decode()
-    assert "Donating money is not open yet" in html
+    assert "Donating money is not available yet" in html
     assert impact_config.donate_open() is False
     assert "<form" not in html.split('id="donate"')[1].split("</section>")[0]
     assert 'rel="noopener noreferrer"' not in html

@@ -270,10 +270,6 @@ msgid "Not stored: no record says who came to a day together, and crews (SO1) ar
 msgstr "לא נשמר: אין רישום של מי הגיע לאותו יום יחד; צוותים (SO1) עוד יבואו."
 
 #: apps/measures/impact.py
-msgid "Coming soon"
-msgstr "בקרוב"
-
-#: apps/measures/impact.py
 msgid "Verified volunteer hours"
 msgstr "שעות התנדבות מאומתות"
 
@@ -374,10 +370,6 @@ msgid "Your gift supports Better Volunteer's work to connect volunteers with the
 msgstr "התרומה שלכם תומכת בעבודת \"עדיף להתנדב\" לחבר בין מתנדבים לעמותות שזקוקות להם. כדי לתרום תעברו לאתר אחר: האתר הזה לעולם אינו רואה פרטי כרטיס או חשבון בנק."
 
 #: apps/measures/templates/measures/impact.html
-msgid "Donating money is not open yet"
-msgstr "תרומת כסף עדיין לא נפתחה"
-
-#: apps/measures/templates/measures/impact.html
 msgid "We will open it once Better Volunteer is registered and the payment arrangements are reviewed. Members can already donate their benefits."
 msgstr "נפתח אותה לאחר ש\"עדיף להתנדב\" תירשם ותשלומי התרומות ייבדקו. חברים כבר יכולים לתרום את ההטבות שלהם."
 
@@ -400,3 +392,11 @@ msgstr "תרומות כסף מתקבלות רק דרך כפתור התרומה �
 #: apps/measures/templates/measures/impact.html
 msgid "Better Volunteer does not take money yet. If someone asks for money in our name, it is not us."
 msgstr "\"עדיף להתנדב\" עדיין אינה מקבלת כסף. אם מישהו מבקש כסף בשמנו, זה לא אנחנו."
+
+#: apps/measures/impact.py
+msgid "No rate set yet"
+msgstr "טרם נקבע ערך"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Donating money is not available yet"
+msgstr "תרומת כסף עדיין אינה זמינה"

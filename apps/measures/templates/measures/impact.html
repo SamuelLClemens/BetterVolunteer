@@ -68,7 +68,7 @@
     <p>{% translate "Your gift supports Better Volunteer's work to connect volunteers with the nonprofits that need them. You will leave this site to give: it never sees a card or bank detail." %}</p>
     <div class="actions"><a class="btn btn-primary" href="{{ donate_url }}" rel="noopener noreferrer">{% translate "Donate" %}</a></div>
     {% else %}
-    <p class="chip">{% translate "Donating money is not open yet" %}</p>
+    <p class="chip">{% translate "Donating money is not available yet" %}</p>
     <p>{% translate "We will open it once Better Volunteer is registered and the payment arrangements are reviewed. Members can already donate their benefits." %}</p>
     <div class="actions"><a class="btn btn-outline" href="{% url 'rewards:donate' %}">{% translate "Donate benefits" %}</a></div>
     {% endif %}

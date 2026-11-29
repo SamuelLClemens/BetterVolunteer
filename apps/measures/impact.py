@@ -8,7 +8,7 @@ from django.utils.translation import gettext_lazy as _
 
 from . import impact_config, rules, services, totals, windows
 
-COMING = _("Coming soon")
+NOT_SET = _("No rate set yet")
 
 
 @dataclass(frozen=True)
@@ -35,7 +35,7 @@ def value_cell(count, country):
     """The value of the verified time: hours times the owner's rate for this country, printed only when the hours are (a printed value must never let a reader work back to hidden hours)."""
     rate = impact_config.rate(country)
     if rate is None:
-        return rules.Cell(COMING, "absent")
+        return rules.Cell(NOT_SET, "absent")
     whole_hours = count.minutes // 60
     if whole_hours < rules.FLOOR:
         return rules.Cell(rules.HIDDEN, "hidden")
