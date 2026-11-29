@@ -16,13 +16,15 @@
     "nearme": ["enabled"],
     "org_profile": ["enabled"],
     "company": ["join_enabled", "team_enabled", "public_enabled", "team_days_enabled", "grants_enabled"],
+    "explainer": ["enabled"],
     "crews": ["crews_enabled", "buddy_enabled"],
     "belonging": ["recaps_enabled", "kudos_enabled", "chat_enabled", "follows_enabled", "going_enabled", "calm_enabled"],
     "gethelp": ["services_enabled", "search_enabled"],
     "ratings": ["volunteer_ratings_enabled"],
     "business_page": ["images_enabled", "contact_enabled", "directory_enabled", "tiers_enabled", "sticker_enabled", "growth_enabled"],
     "quests": ["enabled", "minors_enabled", "share_enabled"],
-    "revenue": ["sponsored_days_enabled", "sponsored_quests_enabled"],
+    "goals": ["enabled"],
+    "revenue": ["sponsored_days_enabled", "sponsored_quests_enabled", "sponsored_goals_enabled"],
     "registry_lists": ["lists.nces_schools.enabled", "lists.imls_libraries.enabled", "lists.il_authorities.enabled", "lists.il_schools.enabled"],
     "skills": ["checks_enabled"],
     "supply": ["enabled"],
@@ -31,6 +33,7 @@
   "intentionally_excluded": {
     "analytics": {"enabled": "the sandbox must not count visits in the real counter"},
     "countrysplit": {"redirects_enabled": "it would send sandbox visitors to the Israeli production address"},
+    "impact": {"donate_enabled": "payment: never switched on in the sandbox, and nothing is behind the button until the entity and a payment review exist (item 153)"},
     "launch": {
       "money_donations_open": "payment: never switched on in the sandbox",
       "external_days_count_toward_gate": "a rule, not a held switch"

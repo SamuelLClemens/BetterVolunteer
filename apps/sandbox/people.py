@@ -229,4 +229,18 @@ EXTRAS += [
     Person("omar", "Volunteer", "", "omar.haddad@example.com", "Omar Haddad", "US", "Brooklyn"),
 ]
 
+# GM2: twelve neighbours in Brooklyn whose verified hours fill the New York thermometer (apps/sandbox/seeds/s79_goals.py). They never sign in.
+EXTRAS += [
+    Person(
+        f"goalwalker{n:02d}",
+        "Volunteer",
+        "",
+        f"goal.walker{n:02d}@example.com",
+        f"Goal Walker {n:02d}",
+        "US",
+        "Brooklyn",
+    )
+    for n in range(1, 13)
+]
+
 BY_KEY = {p.key: p for p in [*PEOPLE, *EXTRAS]}

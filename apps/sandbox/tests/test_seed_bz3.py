@@ -55,13 +55,13 @@ def test_the_cafe_is_still_only_a_supporter_so_the_earlier_test_lines_hold(cafe,
 
 
 def test_the_seed_made_two_live_sponsors_and_one_draft(seeded):
-    live = SponsoredItem.objects.filter(active=True)
+    live = SponsoredItem.objects.filter(active=True, kind__in=("day", "quest"))  # GM2 adds a goal
     assert {(item.business.name, item.kind) for item in live} == {
         ("Corner Bookshop", "day"),
         ("Corner Bookshop", "quest"),
     }
     assert all(item.host_agreed for item in live.filter(kind="day"))
-    draft = SponsoredItem.objects.get(active=False)
+    draft = SponsoredItem.objects.get(active=False, kind="day")
     assert (draft.business.name, draft.event.title, draft.host_agreed) == (
         "Lakeside Inn",
         "Serve lunch",

@@ -5,13 +5,14 @@ from django.utils import timezone
 
 from apps.events import services as days
 from apps.events.models import Event
+from apps.orgs import metros
 from apps.quests import config as quests
 from apps.quests import minors
 
 from . import adfree, config
 from .models import SponsoredItem
 
-DAY, QUEST = SponsoredItem.DAY, SponsoredItem.QUEST
+DAY, QUEST, GOAL = SponsoredItem.DAY, SponsoredItem.QUEST, SponsoredItem.GOAL
 LIVE_CAP = 500  # the most live sponsored items read for one request
 LIST_CAP = 12  # the most days, and the most quests, a business page lists
 
@@ -29,7 +30,12 @@ def known_quests(country):
 def may_show(user, kind):
     """May a sponsor of this kind be drawn for this viewer (`user` may be None or anonymous)? Its own switch must be on and so must the Sponsored slots switch of S1 (only the sandbox waives that: it keeps ads off and still shows its made-up sponsors); a signed-in minor and an ad-free member are never shown one."""
     now = config.switches()
-    if not (now.sponsored_days_enabled if kind == DAY else now.sponsored_quests_enabled):
+    own = {
+        DAY: now.sponsored_days_enabled,
+        QUEST: now.sponsored_quests_enabled,
+        GOAL: now.sponsored_goals_enabled,
+    }
+    if not own.get(kind, False):
         return False
     if not (now.ads_enabled or getattr(settings, "BV_SANDBOX", False)):
         return False
@@ -38,8 +44,13 @@ def may_show(user, kind):
     return True
 
 
+def _key(row):
+    """What a sponsored item sponsors: a day's event id, a quest's id or a metro's id."""
+    return {DAY: row.event_id, QUEST: row.quest, GOAL: row.metro}[row.kind]
+
+
 def live(kind, today):
-    """{target key: SponsoredItem} that are live on `today` (a day's event id, or a quest's id), the earliest start first; a target has at most one live sponsor."""
+    """{target key: SponsoredItem} that are live on `today` (a day's event id, a quest's id or a metro's id), the earliest start first; a target has at most one live sponsor."""
     rows = SponsoredItem.objects.filter(
         kind=kind,
         active=True,
@@ -51,7 +62,7 @@ def live(kind, today):
         rows = rows.filter(host_agreed=True)
     found = {}
     for row in rows.order_by("starts_on", "pk")[:LIVE_CAP]:
-        found.setdefault(row.event_id if kind == DAY else row.quest, row)
+        found.setdefault(_key(row), row)
     return found
 
 
@@ -74,6 +85,11 @@ def for_day(request, event_id):
 def for_quest(request, key):
     """The live sponsor of this quest for this viewer, or None."""
     return _live(request, QUEST).get(key)
+
+
+def for_goal(request, metro_id):
+    """The live sponsor of this metro's monthly thermometer for this viewer, or None."""
+    return _live(request, GOAL).get(metro_id)
 
 
 def listing(business, user):
@@ -134,8 +150,11 @@ def problems(item):
     elif item.kind == QUEST:
         if item.quest not in known_quests(business.country):
             found["quest"] = "Choose a quest that exists in the business's country."
+    elif item.kind == GOAL:
+        if metros.get(item.metro, business.country) is None:
+            found["metro"] = "Choose a metro of the business's country (data/metros.json)."
     else:
-        found["kind"] = "Choose a volunteer day or a quest."
+        found["kind"] = "Choose a volunteer day, a quest or a community goal."
     if item.active and not found:
         found.update(_not_live(item, business))
     return found
@@ -150,10 +169,12 @@ def _not_live(item, business):
             "host_agreed": "Tick this once the nonprofit that holds the day has agreed to name the sponsor."
         }
     others = SponsoredItem.objects.filter(kind=item.kind, active=True).exclude(pk=item.pk)
-    others = (
-        others.filter(event_id=item.event_id)
-        if item.kind == DAY
-        else others.filter(quest=item.quest)
+    others = others.filter(
+        **{
+            DAY: {"event_id": item.event_id},
+            QUEST: {"quest": item.quest},
+            GOAL: {"metro": item.metro},
+        }[item.kind]
     )
     if others.exists():
         return {"active": "This already has a live sponsor: end that one first."}

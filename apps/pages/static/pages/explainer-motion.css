@@ -1,0 +1,192 @@
+/* The About explainer's motion (TR3): only for a visitor who has not asked for less. One 70 second cycle: six scenes of about 11.7 seconds. Every animation lasts 70 seconds and shows its part in the first 16.7 percent, then stays hidden until the cycle comes round, so the scene it sits in starts clean each time. A delay (--at for the scene, --d for the part) places it. Fly-ins read --dir, which is -1 on a right-to-left page. */
+@media (prefers-reduced-motion: no-preference) {
+  .explainer {
+    --dir: 1;
+  }
+
+  [dir="rtl"] .explainer {
+    --dir: -1;
+  }
+
+  .explainer__control {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    margin-block-end: var(--s-3);
+    padding: var(--s-1) var(--s-4);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: var(--fs-0);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .explainer__toggle:focus-visible + .explainer__control {
+    outline: 3px solid var(--accent-text);
+    outline-offset: 2px;
+  }
+
+  .explainer__play,
+  .explainer__toggle:checked + .explainer__control .explainer__pause {
+    display: none;
+  }
+
+  .explainer__toggle:checked + .explainer__control .explainer__play {
+    display: inline;
+  }
+
+  .explainer__stage {
+    display: block;
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    animation: scene 70s linear infinite backwards;
+    animation-delay: var(--at);
+  }
+
+  .scene--1 { --at: 0s; }
+  .scene--2 { --at: 11.667s; }
+  .scene--3 { --at: 23.333s; }
+  .scene--4 { --at: 35s; }
+  .scene--5 { --at: 46.667s; }
+  .scene--6 { --at: 58.333s; }
+
+  .scene__art {
+    min-block-size: 0;
+  }
+
+  .scene__cap {
+    padding-block-start: var(--s-3);
+    border-block-start: 1px solid var(--border);
+  }
+
+  .explainer__toggle:checked ~ .explainer__stage * {
+    animation-play-state: paused;
+  }
+
+  .fly,
+  .row,
+  .chip,
+  .pill,
+  .bar,
+  .bar__fill,
+  .fruit,
+  .stamp,
+  .door-pill,
+  .pin,
+  .globe__line--b {
+    animation-duration: 70s;
+    animation-iteration-count: infinite;
+    animation-fill-mode: backwards;
+    animation-timing-function: var(--ease);
+    animation-delay: calc(var(--at) + var(--d, 0s));
+  }
+
+  .fly { animation-name: enter; }
+  .row, .bar, .fruit, .door-pill { animation-name: rise; }
+  .pill, .initials, .pin { animation-name: pop; }
+  .chip { animation-name: choose; }
+  .initials { animation-name: pop; }
+  .stamp { animation-name: slam; }
+  .bar__fill { animation-name: fill; }
+  .globe__line--b { animation-name: turn; animation-duration: 4s; animation-timing-function: linear; animation-delay: 0s; }
+
+  .row--1, .bar { --d: 1.4s; }
+  .row--2 { --d: 3.4s; }
+  .row--3 { --d: 5.4s; }
+  .chip--1 { --d: 0.8s; }
+  .chip--2 { --d: 1.6s; }
+  .chip--3 { --d: 2.4s; }
+  .chip--4 { --d: 3.2s; }
+  .scene--2 .row--1 { --d: 4s; }
+  .scene--2 .row--2 { --d: 5.4s; }
+  .scene--5 .row--1 { --d: 4.6s; }
+  .scene--5 .row--2 { --d: 6.4s; }
+  .pin { --d: 3s; }
+  .pill { --d: 6s; }
+  .bar__fill { --d: 1.8s; }
+  .fruit { --d: 6.8s; }
+  .stamp { --d: 8.4s; }
+  .door-pill--1 { --d: 3s; }
+  .door-pill--2 { --d: 3.8s; }
+  .door-pill--3 { --d: 4.6s; }
+
+  @media (min-width: 48rem) {
+    .explainer__stage {
+      aspect-ratio: 16 / 10;
+    }
+
+    .explainer .mascot {
+      --mascot-size: 9rem;
+    }
+
+    .scene__art {
+      flex-direction: row;
+      gap: var(--s-6);
+    }
+
+    .scene__cap {
+      font-size: var(--fs-2);
+    }
+  }
+}
+
+@keyframes scene {
+  0% { opacity: 0; }
+  0.7%, 16.1% { opacity: 1; }
+  16.7%, 100% { opacity: 0; }
+}
+
+@keyframes enter {
+  0% { opacity: 0; translate: calc(var(--dir) * -8rem) 0; }
+  1.4%, 16.5% { opacity: 1; translate: 0 0; }
+  16.7%, 100% { opacity: 0; translate: 0 0; }
+}
+
+@keyframes rise {
+  0% { opacity: 0; translate: 0 1rem; }
+  0.9%, 16.5% { opacity: 1; translate: 0 0; }
+  16.7%, 100% { opacity: 0; translate: 0 0; }
+}
+
+@keyframes pop {
+  0% { opacity: 0; scale: 0.6; }
+  0.9%, 16.5% { opacity: 1; scale: 1; }
+  16.7%, 100% { opacity: 0; scale: 1; }
+}
+
+@keyframes choose {
+  0%, 1% { background: var(--surface-2); color: var(--text); }
+  2.5%, 16.5% { background: var(--accent); color: var(--on-accent); }
+  16.7%, 100% { background: var(--surface-2); color: var(--text); }
+}
+
+@keyframes slam {
+  0% { opacity: 0; scale: 2; }
+  1.2%, 16.5% { opacity: 1; scale: 1; }
+  16.7%, 100% { opacity: 0; scale: 1; }
+}
+
+@keyframes fill {
+  0%, 100% { inline-size: 0; }
+  7%, 16.5% { inline-size: 72%; }
+  16.7% { inline-size: 0; }
+}
+
+@keyframes turn {
+  0%, 100% { scale: 1 1; }
+  50% { scale: 0.08 1; }
+}

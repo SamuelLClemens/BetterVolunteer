@@ -19,7 +19,7 @@
 
 ## Open
 - The globe on the Israeli site (`docs/MASTER-PLAN.md` section 15, item 2): the kit can carry it without code: `data/countries/il/mascot.json` and files in the same folder (`apps/core/data.py` reads the country file first).
-- More poses and places: only two of the 35 empty states show the guide, the About explainer is TR3, the first steps page (`/quests/`) has none yet. A shared empty-state include would put the guide in all of them at once.
+- More poses and places: only two of the 35 empty states show the guide, the About explainer (TR3, built OFF in `apps/pages/NOTES.md`) uses all four poses, the first steps page (`/quests/`) has none yet. A shared empty-state include would put the guide in all of them at once.
 - An illustrator can redraw the four poses into the same kit; the credit lines in the data say where the first drawings came from (legal item 20 in `docs/PLAN.md` is about that figure and stays with counsel).
 - The sandbox runs with `DEBUG` on, so `/en/no-such-page/` shows Django's technical 404 there; the branded page is proved by tests and was seen at 375 px on a second sandbox server with `DEBUG` off (a settings module that imports `config.settings.sandbox` and sets `DEBUG = False`, served with `runserver --insecure`).
 

@@ -4,6 +4,7 @@ from django import forms
 from django.contrib import admin
 
 from apps.events import causes
+from apps.orgs import metros
 from apps.quests import config as quests
 
 from .models import (
@@ -131,6 +132,7 @@ def quest_choices():
 
 class SponsoredItemForm(forms.ModelForm):
     quest = forms.ChoiceField(required=False, choices=())  # only for a quest; ignored for a day
+    metro = forms.ChoiceField(required=False, choices=())  # only for a community goal
 
     class Meta:
         model = SponsoredItem
@@ -139,6 +141,7 @@ class SponsoredItemForm(forms.ModelForm):
             "kind",
             "event",
             "quest",
+            "metro",
             "starts_on",
             "ends_on",
             "host_agreed",
@@ -148,6 +151,9 @@ class SponsoredItemForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["quest"].choices = quest_choices()
+        self.fields["metro"].choices = [("", "---------")] + [
+            (metro.id, f"{metro.name} ({metro.country})") for metro in metros.all_metros()
+        ]
 
 
 @admin.register(SponsoredItem)
@@ -167,7 +173,7 @@ class SponsoredItemAdmin(admin.ModelAdmin):
     list_filter = ("kind", "active", "host_agreed")
     list_select_related = ("business", "event")
     raw_id_fields = ("business", "event")
-    search_fields = ("business__name", "event__title", "quest")
+    search_fields = ("business__name", "event__title", "quest", "metro")
 
     @admin.display(description="Sponsors")
     def sponsors_what(self, obj):
