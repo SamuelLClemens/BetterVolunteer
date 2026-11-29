@@ -7,3 +7,4 @@
 - Metro rules: `places.py`, by the SU1 city rules of `apps/orgs/metros.py`; the metros are `launch_metros` in `data/supply.json`.
 - Change recipes: a target or the switch, edit `data/measures.json`. A new measure, add a `Measure` in `catalogue.py`, a function in `hours.py`, `days.py` or `people.py`, and its key in `figures.py`; then a test in `tests/`. New wording, `scripts/i18n.py extract measures`, then `todo`, `fill` (never with `*`) and `compile`.
 - Notes and the definitions in use: `NOTES.md`. Tests: `tests/` (access, coverage, the floor over a sweep, and the figures against seeded rows).
+- Impact and Donate (DN1): `/<lang>/impact/` (`measures:impact`), public; totals of the visitor's country from `totals.py` (the staff functions summed), shaped by `impact.py` (floor, value of time, partners), the Donate button behind `donate_enabled` in `data/impact.json` (OFF; `impact_config.py`); notes: `NOTES.md`.

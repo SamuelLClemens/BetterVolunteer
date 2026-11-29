@@ -45,6 +45,7 @@ PAGES = (
     ("rewards:perks", "pledges"),
     ("bizpage:directory", "directory"),  # BZ1: while directory_enabled is on
     ("rewards:donate", "money"),
+    ("measures:impact", None),  # DN1
 )
 
 

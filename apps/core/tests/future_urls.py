@@ -25,6 +25,7 @@ urlpatterns += i18n_patterns(
     path("", include("apps.home.urls")),
     path("", include("apps.pages.urls")),
     app("events", ("opportunities/", "list"), ("calendar/", "calendar")),
+    app("measures", ("impact/", "impact")),  # DN1: the footer links the Impact page
     app("nearme", ("find/", "find")),  # FD1: Explore leads to the Find page
     app(
         "orgs",
