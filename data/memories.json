@@ -1,0 +1,15 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "Slice JR1 (docs/PLAN.md items 150 and 310 to 316): the journal, photos in it, sharing a memory, and One year ago today. The five *_enabled values are the switches (all OFF): with all of them OFF there is no page, no write, no notice, no home card and no query. journal_enabled (OFF, item 150 (c)): a member writes, edits and deletes private entries, tied if they like to one of their verified days or a nonprofit. photos_enabled (OFF, item 150 (a) and (b)): photos in an entry; needs the private image storage as well. sharing_enabled (OFF, item 150): an entry may be shared beyond Only me and shared memories join the calm list. year_ago_enabled (OFF, item 313): the card on the member home. minors_enabled (OFF, item 150 (b) and 86): a member under 18 uses none of it; no age is stored yet, so nobody is a minor today. no_photo_causes: an opportunity that serves one of these causes (data/causes.json) refuses photos tied to it, as does any opportunity our team marks No photos in the admin. entry_max_chars: the longest entry. entries_per_day: the most entries one member writes in a UTC day. photos_per_entry: the most photos in one entry. calm_snippet_chars: how much of a shared entry the calm list shows. year_ago_max_items: the most entries on the home card.",
+  "journal_enabled": false,
+  "photos_enabled": false,
+  "sharing_enabled": false,
+  "year_ago_enabled": false,
+  "minors_enabled": false,
+  "no_photo_causes": ["children", "health", "housing"],
+  "entry_max_chars": 5000,
+  "entries_per_day": 20,
+  "photos_per_entry": 6,
+  "calm_snippet_chars": 100,
+  "year_ago_max_items": 3
+}

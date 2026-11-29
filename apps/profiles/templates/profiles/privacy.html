@@ -1,6 +1,6 @@
 {# Settings > Privacy (PV1b): every part of the profile with its audience in one place (each chip opens its choice in place), every part at once, the first-run step until the member has chosen, and where connections, lists, People you may have met and messages stand. Plain forms, no JavaScript; signed in, the member's own, noindex. Later item types (the journal, JR1) add their rows here. #}
 {% extends "core/base.html" %}
-{% load i18n static belonging_parts professional_tags %}
+{% load i18n static belonging_parts professional_tags memories_parts %}
 {% block title %}{% translate "Privacy" %} · {{ block.super }}{% endblock %}
 {% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'profiles/profile.css' %}"><link rel="stylesheet" href="{% static 'profiles/editor.css' %}">{% endblock %}
@@ -33,6 +33,7 @@
     <li class="list-row"><span>{% translate "Messages" %}</span><small>{% translate "Only members who can open your profile can write to you, and you can block anyone from a message." %}</small></li>
     {% privacy_row %}
     {% professional_row %}
+    {% memories_privacy_row %}
   </ul>
   <p class="profile-fineprint">{% translate "Your profile never shows your email address, which nonprofits, dates or places. Our team does not see the parts you keep for yourself." %}</p>
 </section>

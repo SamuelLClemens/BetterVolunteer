@@ -11,6 +11,9 @@ from apps.audience import connections
 from apps.audience import services as audience
 from apps.audience.models import CONNECTIONS
 from apps.events.models import Event
+from apps.memories import config as memories_config
+from apps.memories import rules as memories_rules
+from apps.memories.models import Entry as Memory
 from apps.quests import minors
 
 from . import access, config, follows
@@ -87,6 +90,40 @@ def _connections_recaps(user, market, since):
     return found
 
 
+def _connections_memories(user, market, since):
+    """Journal entries connections shared (JR1): read through the journal's own rule, so Only me, hidden entries, a minor and a chosen list that leaves the viewer out never show. An entry tied to a day or nonprofit shows in that day's market; one tied to neither shows everywhere."""
+    if not memories_config.sharing_enabled():
+        return []
+    people = {person.pk: person for person in connections.connections_of(user)}
+    if not people:
+        return []
+    rows = (
+        Memory.objects.filter(user_id__in=list(people), created_at__gte=since, hidden_at__isnull=True)
+        .exclude(audience="only_me")
+        .select_related("day", "org")
+    )
+    related = audience.relations(user, list(people))
+    found = []
+    for row in rows:
+        place = row.day.country if row.day else (row.org.country if row.org else market)
+        if place != market:
+            continue
+        if not memories_rules.may_view(user, row, related.get(row.user_id, audience.NONE)):
+            continue
+        snippet = row.body[: memories_config.calm_snippet_chars()]
+        found.append(
+            Entry(
+                row.created_at,
+                _("A connection's memory"),
+                _("%(name)s shared a memory: %(snippet)s")
+                % {"name": people[row.user_id].display_name or _("A connection"), "snippet": snippet},
+                reverse("memories:detail", kwargs={"pk": row.pk}),
+                row.pk,
+            )
+        )
+    return found
+
+
 def _outcomes(followed, market, since):
     rows = DayOutcome.objects.filter(
         event__org_id__in=followed, recorded_at__gte=since, event__country=market
@@ -137,6 +174,7 @@ def build(user, market, now=None):
     found = []
     if config.recaps_enabled():
         found += _own_recaps(user, market, since) + _connections_recaps(user, market, since)
+    found += _connections_memories(user, market, since)
     if access.may_follow(user):
         followed = follows.followed_ids(user)
         if followed:

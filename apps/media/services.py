@@ -14,6 +14,7 @@ from .limits import limits
 from .models import Image
 
 KIND = re.compile(r"[a-z][a-z_]{1,23}")
+JOURNAL = "journal"  # the kind of a photo in a member's journal (JR1): its own cap, `journal_live_per_owner`
 
 
 class Unavailable(ImageError):
@@ -37,7 +38,7 @@ def accept(owner, upload, kind, crop=None):
         get_user_model().objects.select_for_update().get(
             pk=owner.pk
         )  # one member's uploads in turn
-        _check_limits(owner)
+        _check_limits(owner, kind)
         key = store.new_key()
         store.save(key, data)
         try:
@@ -63,10 +64,15 @@ def accept_import(data, kind, side=1024):
         raise
 
 
-def _check_limits(owner):
-    """The member's caps (data/media.json): images kept at once, and images sent in 24 hours."""
+def _check_limits(owner, kind):
+    """The member's caps (data/media.json): images kept at once (journal photos are counted apart, JR1), and images sent in 24 hours."""
     mine = Image.objects.filter(owner=owner)
-    if mine.filter(removed__isnull=True).count() >= limits().live_per_owner:
+    live = mine.filter(removed__isnull=True)
+    if kind == JOURNAL:
+        full = live.filter(kind=JOURNAL).count() >= limits().journal_live_per_owner
+    else:
+        full = live.exclude(kind=JOURNAL).count() >= limits().live_per_owner
+    if full:
         raise ImageError(_("You keep the most images we allow. Remove one to add another."))
     if (
         mine.filter(created__gte=timezone.now() - timedelta(days=1)).count()
