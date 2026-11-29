@@ -214,7 +214,7 @@ EXTRAS += [
     Person("tess", "Volunteer", "", "tess.tran@example.com", "Tess Tran", "US", "Brooklyn"),
 ]
 
-# GM2: twelve neighbours in Brooklyn whose verified hours fill the New York thermometer (apps/sandbox/seeds/s78_goals.py). They never sign in.
+# GM2: twelve neighbours in Brooklyn whose verified hours fill the New York thermometer (apps/sandbox/seeds/s79_goals.py). They never sign in.
 EXTRAS += [
     Person(
         f"goalwalker{n:02d}",

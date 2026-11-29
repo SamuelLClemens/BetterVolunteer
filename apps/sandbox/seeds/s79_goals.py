@@ -45,7 +45,7 @@ def _sponsors():
     )
 
 
-@seed("community goals: a metro thermometer and its sponsor", order=78)
+@seed("community goals: a metro thermometer and its sponsor", order=79)
 def community_goals():
     pantry = Organization.objects.get(name=PANTRY, kind="nonprofit")
     first = month_start(timezone.localdate())

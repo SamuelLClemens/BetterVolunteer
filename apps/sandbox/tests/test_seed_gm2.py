@@ -43,5 +43,5 @@ def test_the_seed_is_safe_to_run_twice(seeded):
     from apps.hours.models import HourEntry
 
     before = (HourEntry.objects.count(), SponsoredItem.objects.count())
-    next(s for s in SEEDS if s.order == 78).run()
+    next(s for s in SEEDS if s.name.startswith("community goals")).run()
     assert (HourEntry.objects.count(), SponsoredItem.objects.count()) == before
