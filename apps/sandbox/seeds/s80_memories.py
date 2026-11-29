@@ -1,10 +1,11 @@
-"""Seed: the journal (JR1). Remy Recap (a test person) has three entries about "Evening coat sort" at Austin Neighbors Closet (a made-up nonprofit in Austin, in no launch metro): one Only me, one shared with connections (Ines Ortiz, connected to Remy, sees it in her calm list) and one written a year ago today (the "One year ago today" card). A second day, "Quiet room tidy", carries a No photos mark and one verified hour for Ada Closet (the closet's owner, so the three new people keep their exact three hours), so photos tied to it are refused; her hours stay under the 8 that make a member Active. No photo is seeded: add one in the sandbox to try the tick "Everyone shown agreed" (docs/TESTING.md)."""
+"""Seed: the journal (JR1). Remy Recap (a test person) has three entries about "Evening coat sort" at Austin Neighbors Closet (a made-up nonprofit in Austin, in no launch metro): one Only me, one shared with connections (Ines Ortiz and Cleo Crew, both connected to Remy, see it; only Cleo can sign in) and one written a year ago today (the "One year ago today" card). A second day, "Quiet room tidy", carries a No photos mark and one verified hour for Ada Closet (the closet's owner, so the three new people keep their exact three hours), so photos tied to it are refused; her hours stay under the 8 that make a member Active. No photo is seeded: add one in the sandbox to try the tick "Everyone shown agreed" (docs/TESTING.md)."""
 
 from datetime import timedelta
 from zoneinfo import ZoneInfo
 
 from django.utils import timezone
 
+from apps.audience.models import CONNECTED, Connection
 from apps.events.models import Event, SignUp
 from apps.hours.models import HourEntry
 from apps.memories.models import Entry, NoPhotos
@@ -34,7 +35,7 @@ def memories():
         "Austin",
         "A made-up clothing closet for testing recaps and the day chat.",
     )
-    ada, remy = helpers.user("ada"), helpers.user("remy")
+    ada, remy, cleo = helpers.user("ada"), helpers.user("remy"), helpers.user("cleo")
     now = timezone.now()
     coat = Event.objects.filter(org=closet, title="Evening coat sort").first()
     if coat is None:  # the belonging seed runs first; without it there is nothing to tie entries to
@@ -77,6 +78,8 @@ def memories():
             "decided_at": quiet.ends_at,
         },
     )
+    # Cleo Crew can sign in (Ines cannot), so a connection can open the shared entry from the Sign in as page.
+    Connection.objects.get_or_create(asker=remy, asked=cleo, defaults={"state": CONNECTED})
     _entry(
         remy,
         "Sorted coats by size tonight. My hands are tired and I am glad I came.",

@@ -24,7 +24,7 @@ Built 2026-11-30 by a build session (Sonnet, chosen by the owner). All parts shi
 - Not built: photos in a recap (the recap stays words), a public page for an entry, comments or likes, a menu item.
 
 ## The seed (`apps/sandbox/seeds/s80_memories.py`)
-- Remy Recap: three entries on "Evening coat sort" (Only me, connections, a year ago). Ines Ortiz is Remy's connection and sees the connections entry in `/calm/`.
+- Remy Recap: three entries on "Evening coat sort" (Only me, connections, a year ago). Ines Ortiz and Cleo Crew are Remy's connections and see the connections entry in `/calm/`; only Cleo can sign in (Ines is in `EXTRAS`, and an SO2 test says she is not in `PEOPLE`).
 - "Quiet room tidy": a second day with a `NoPhotos` mark. Its verified hour and sign-up belong to Ada Closet, not Remy, because the SO2 seed test needs Remy, Ines and Omar to hold exactly 180 verified minutes and nobody else to hold hours on "Evening coat sort" and "Closet open house".
 
 ## The calm list
@@ -35,4 +35,5 @@ Built 2026-11-30 by a build session (Sonnet, chosen by the owner). All parts shi
 - The JR1 row's test: a new entry is Only me; sharing follows PV1; a shared photo carries no location data (the stored bytes are checked for EXIF); a No-photos day refuses photos on every path.
 
 ## Open
+- Hebrew gap outside this slice: the audience choice on an entry page draws strings of PV1 that have no Hebrew yet (`apps/audience` and `apps/profiles` catalogues: "Chosen connections", "Nobody else.", "Everyone you are connected with.", "Anyone with your link, signed in or not.", "You have no lists yet.", "Make a list"). Not filled here (other slices own those catalogues); a Hebrew reader should fill them.
 - Legal: item 150 (a) to (c) and 310 to 316 in docs/PLAN.md. The Hebrew words in `apps/memories/locale/he` need a Hebrew reader; other languages are untranslated (they fall back to English).
