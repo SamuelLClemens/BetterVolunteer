@@ -1,0 +1,18 @@
+{# An entry another member shared with the viewer (JR1): the words, the day and nonprofit, and its photos when the author ticked that everyone shown agreed. Report is offered; nothing shows the viewer's audience choice. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "A memory" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'memories/memories.css' %}">{% endblock %}
+{% block main_class %}jr-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <h1 id="page-title">{% blocktranslate trimmed with name=author.display_name|default:_("A member") %}A memory from {{ name }}{% endblocktranslate %}</h1>
+  <p class="jr-meta"><time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|date:"j M Y" }}</time>{% if entry.org %}<span>{{ entry.org.name }}</span>{% endif %}</p>
+</section>
+<section class="section" aria-label="{% translate 'The entry' %}">
+  <p class="jr-body" dir="auto">{{ entry.body }}</p>
+  {% if photos %}<ul class="jr-photos">{% for photo in photos %}<li class="jr-photo"><img src="{% url 'media:image' key=photo.image.key %}" alt="{% translate 'A photo from this memory' %}" loading="lazy"></li>{% endfor %}</ul>{% endif %}
+  <p class="help"><a href="{% url 'memories:report' pk=entry.pk %}">{% translate "Report this entry" %}</a></p>
+</section>
+{% endblock %}

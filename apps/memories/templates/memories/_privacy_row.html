@@ -1,0 +1,2 @@
+{# The row of Settings > Privacy about the journal (JR1). Drawn by {% privacy_row %}. #}
+{% load i18n %}{% if show %}<li class="list-row"><a href="{% url 'memories:list' %}">{% translate "Memories" %}</a><small>{% translate "Every entry is yours alone until you choose who sees it. A photo is shared only when you tick that everyone shown agreed, and it is saved without its location. Our team does not read your entries unless someone reports one you shared." %}</small></li>{% endif %}

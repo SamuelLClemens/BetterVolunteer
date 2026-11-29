@@ -1,0 +1,27 @@
+{# Write or change one entry (JR1): the words, and optionally the day or nonprofit it is about (only ones the member has verified hours for). A plain form, no JavaScript. #}
+{% extends "core/base.html" %}
+{% load i18n static tz %}
+{% block title %}{% if entry %}{% translate "Edit entry" %}{% else %}{% translate "Write an entry" %}{% endif %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'memories/memories.css' %}">{% endblock %}
+{% block main_class %}jr-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <h1 id="page-title">{% if entry %}{% translate "Edit entry" %}{% else %}{% translate "Write an entry" %}{% endif %}</h1>
+  <p class="lead">{% translate "Only you can see this entry until you choose to share it." %}</p>
+</section>
+<section class="section" aria-labelledby="page-title">
+  <form class="form" method="post" action="{% if entry %}{% url 'memories:edit' pk=entry.pk %}{% else %}{% url 'memories:new' %}{% endif %}">{% csrf_token %}
+    <div class="field"><label for="jr-body">{% translate "Your entry" %}</label>
+    <textarea id="jr-body" name="body" rows="8" maxlength="{{ max_chars }}" dir="auto" required>{{ body }}</textarea></div>
+    <div class="field"><label for="jr-day">{% translate "A day it is about (optional)" %}</label>
+    <select id="jr-day" name="day"><option value="">{% translate "No day" %}</option>{% for day in days %}<option value="{{ day.pk }}"{% if day.pk|stringformat:"s" == day_id|stringformat:"s" %} selected{% endif %}>{% timezone day.timezone %}{{ day.starts_at|date:"j M Y" }}{% endtimezone %} · {{ day.title }}</option>{% endfor %}</select>
+    <p class="help">{% translate "Only days you have verified hours for are listed." %}</p></div>
+    <div class="field"><label for="jr-org">{% translate "A nonprofit it is about (optional)" %}</label>
+    <select id="jr-org" name="org"><option value="">{% translate "No nonprofit" %}</option>{% for org in orgs %}<option value="{{ org.pk }}"{% if org.pk|stringformat:"s" == org_id|stringformat:"s" %} selected{% endif %}>{{ org.name }}</option>{% endfor %}</select>
+    <p class="help">{% translate "A day you choose brings its nonprofit." %}</p></div>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Save" %}</button>
+    <a class="btn btn-outline" href="{% if entry %}{% url 'memories:detail' pk=entry.pk %}{% else %}{% url 'memories:list' %}{% endif %}">{% translate "Cancel" %}</a></div>
+  </form>
+</section>
+{% endblock %}

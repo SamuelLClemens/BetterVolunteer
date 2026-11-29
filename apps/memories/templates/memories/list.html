@@ -1,0 +1,23 @@
+{# The member's journal (JR1): their own entries, newest first, each with who sees it. Only the member opens it. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Memories" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'memories/memories.css' %}">{% endblock %}
+{% block main_class %}jr-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <h1 id="page-title">{% translate "Memories" %}</h1>
+  <p class="lead">{% translate "A private journal of the days you volunteered. Every entry is only yours until you choose to share it." %}</p>
+  <p><a class="btn btn-primary" href="{% url 'memories:new' %}">{% translate "Write an entry" %}</a></p>
+</section>
+<section class="section" aria-labelledby="list-title">
+  <h2 id="list-title" class="visually-hidden">{% translate "Your entries" %}</h2>
+  {% if entries %}<ol class="jr-list">{% for entry in entries %}<li class="card jr-entry">
+    <p class="jr-meta"><time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|date:"j M Y" }}</time>{% if entry.org %}<span>{{ entry.org.name }}</span>{% endif %}<span class="chip">{{ entry.get_audience_display }}</span></p>
+    <p class="jr-body" dir="auto">{{ entry.body|truncatechars:240 }}</p>
+    <p><a href="{% url 'memories:detail' pk=entry.pk %}">{% translate "Open" %}<span class="visually-hidden">: {{ entry.created_at|date:"j M Y" }}</span></a></p>
+  </li>{% endfor %}</ol>
+  {% else %}<p>{% translate "You have not written an entry yet." %}</p>{% endif %}
+</section>
+{% endblock %}

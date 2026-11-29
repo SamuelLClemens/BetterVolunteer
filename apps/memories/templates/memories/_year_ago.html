@@ -1,0 +1,5 @@
+{# "One year ago today" on the home page (JR1): the member's own entries from this day last year, never shown to anyone else. #}
+{% load i18n %}{% if show %}<section class="home-centre card home-card jr-year" aria-labelledby="year-title">
+  <h2 id="year-title">{% translate "One year ago today" %}</h2>
+  {% for entry in entries %}<p dir="auto">{{ entry.body|truncatechars:140 }} <a href="{% url 'memories:detail' pk=entry.pk %}">{% translate "Open" %}</a></p>{% endfor %}
+</section>{% endif %}

@@ -20,6 +20,7 @@
     "explainer": ["enabled"],
     "crews": ["crews_enabled", "buddy_enabled"],
     "belonging": ["recaps_enabled", "kudos_enabled", "chat_enabled", "follows_enabled", "going_enabled", "calm_enabled"],
+    "memories": ["journal_enabled", "photos_enabled", "sharing_enabled", "year_ago_enabled"],
     "gethelp": ["services_enabled", "search_enabled"],
     "ratings": ["volunteer_ratings_enabled"],
     "professional": ["page_enabled", "view_enabled", "recommendations_enabled", "record_link_enabled"],
@@ -60,6 +61,9 @@
     "belonging": {
       "minors_enabled": "item 208 (and 86): minors stay refused; no age band exists to try it on",
       "chat_links_allowed": "a rule of the chat, not a held switch"
+    },
+    "memories": {
+      "minors_enabled": "item 150 (b) (and 86): minors stay refused; no age band exists to try it on"
     }
   }
 }

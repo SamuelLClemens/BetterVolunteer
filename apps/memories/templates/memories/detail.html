@@ -1,0 +1,51 @@
+{# One of the member's own entries (JR1): the words, the photos, and the tools: edit, delete, add or remove photos, and who sees it. Only the author opens it. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Memory" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'profiles/editor.css' %}"><link rel="stylesheet" href="{% static 'memories/memories.css' %}">{% endblock %}
+{% block main_class %}jr-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow"><a href="{% url 'memories:list' %}">{% translate "Memories" %}</a></p>
+  <h1 id="page-title">{{ entry.created_at|date:"j M Y" }}</h1>
+  <p class="jr-meta"><span class="chip">{{ entry.get_audience_display }}</span>{% if entry.org %}<span>{{ entry.org.name }}</span>{% endif %}{% if entry.hidden %}<span>{% translate "Our team has hidden this entry from everyone but you." %}</span>{% endif %}</p>
+</section>
+<section class="section" aria-label="{% translate 'The entry' %}">
+  <p class="jr-body" dir="auto">{{ entry.body }}</p>
+  {% if photos %}<ul class="jr-photos">{% for photo in photos %}<li class="jr-photo"><img src="{% url 'media:image' key=photo.image.key %}" alt="{% translate 'A photo from this memory' %}" loading="lazy">
+    <form method="post" action="{% url 'memories:photo_remove' pk=entry.pk photo=photo.pk %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Remove photo" %}</button></form></li>{% endfor %}</ul>{% endif %}
+  <p><a class="btn btn-outline" href="{% url 'memories:edit' pk=entry.pk %}">{% translate "Edit" %}</a></p>
+</section>
+
+{% if can_photos %}<section class="section" aria-labelledby="photos-title">
+  <h2 id="photos-title">{% translate "Photos" %}</h2>
+  {% if no_photos %}<p class="day-notice" role="status">{% translate "This day takes no photos, so none can be added to this entry." %}</p>
+  {% else %}<form class="form" method="post" enctype="multipart/form-data" action="{% url 'memories:photo_add' pk=entry.pk %}">{% csrf_token %}
+    <div class="field"><label for="jr-photo">{% translate "Add a photo" %}</label><input id="jr-photo" type="file" name="photo" accept="image/*" required>
+    <p class="help">{% blocktranslate trimmed with count=photo_max %}At most {{ count }} photos. The photo is saved without its location or camera details.{% endblocktranslate %}</p></div>
+    {% if entry.audience != "only_me" %}<div class="field"><label class="choice"><input type="checkbox" name="agreed"{% if entry.photos_agreed %} checked{% endif %}> <span>{% translate "Everyone shown in the photos agreed to it." %}</span></label></div>{% endif %}
+    <button class="btn btn-outline" type="submit">{% translate "Add photo" %}</button>
+  </form>{% endif %}
+</section>{% endif %}
+
+{% if can_share %}<section class="section" aria-labelledby="share-title">
+  <h2 id="share-title">{% translate "Who sees this entry" %}</h2>
+  <p class="help">{% translate "A new entry is only yours. Your connections and others see only what you choose here. A photo is shared only when you tick that everyone shown in it agreed." %}</p>
+  {% if not photos_may_leave and photos %}<p class="day-notice" role="status">{% translate "Photos stay only yours for now. Remove them to share the words." %}</p>{% endif %}
+  <form class="form" method="post" action="{% url 'memories:share' pk=entry.pk %}">{% csrf_token %}
+    {% include "profiles/_audience_form.html" %}
+    {% if photos %}<div class="field"><label class="choice"><input type="checkbox" name="agreed"{% if entry.photos_agreed %} checked{% endif %}> <span>{% translate "Everyone shown in the photos agreed to it." %}</span></label></div>{% endif %}
+    <button class="btn btn-primary" type="submit">{% translate "Save who sees this" %}</button>
+  </form>
+</section>{% endif %}
+
+<section class="section" aria-labelledby="delete-title">
+  <details class="jr-tools"><summary id="delete-title">{% translate "Delete this entry" %}</summary>
+    <form method="post" action="{% url 'memories:delete' pk=entry.pk %}">{% csrf_token %}
+      <p class="help">{% translate "The entry and its photos are deleted for good. This cannot be undone." %}</p>
+      <button class="btn btn-outline" type="submit">{% translate "Delete the entry and its photos" %}</button>
+    </form>
+  </details>
+</section>
+{% endblock %}

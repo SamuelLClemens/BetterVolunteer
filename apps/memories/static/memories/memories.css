@@ -1,0 +1,85 @@
+/* The journal (slice JR1): the list of entries, the entry form, one entry with its photos and who sees it. Colours and sizes from the tokens; logical properties only, so it mirrors in Hebrew and Arabic. */
+.jr-list {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jr-entry {
+  display: grid;
+  gap: var(--s-2);
+  justify-items: start;
+  padding: var(--s-4);
+}
+
+.jr-entry > p {
+  margin: 0;
+}
+
+.jr-body {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.jr-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-3);
+  align-items: baseline;
+  color: var(--text-muted);
+}
+
+.jr-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jr-photo {
+  display: grid;
+  gap: var(--s-1);
+  justify-items: start;
+}
+
+.jr-photo img {
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--radius);
+}
+
+.jr-tools {
+  display: grid;
+  gap: var(--s-3);
+  margin-block: var(--s-4);
+}
+
+.jr-tools form {
+  display: grid;
+  gap: var(--s-2);
+  justify-items: start;
+}
+
+.jr-tools > summary,
+.jr-more > summary {
+  cursor: pointer;
+  color: var(--link);
+}
+
+.jr-more {
+  margin-block: var(--s-3);
+}
+
+.jr-year {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.jr-year > h2,
+.jr-year > p {
+  margin: 0;
+}
