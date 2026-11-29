@@ -1,15 +1,16 @@
-{# About (L6b): the mission, the named people and the entity, from data/about.json; a 404 until its switch is on and the data is complete. #}
+{# About (L6b, with the explainer of TR3): the mission, the named people and the entity, from data/about.json; a 404 until its switch is on and the data is complete. #}
 {% extends "core/base.html" %}
 {% load i18n static %}
 {% block title %}{% translate "About" %} · {{ block.super }}{% endblock %}
 {% block description %}{{ mission }}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'pages/privacy.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'pages/privacy.css' %}">{% if explainer %}<link rel="stylesheet" href="{% static 'pages/explainer.css' %}"><link rel="stylesheet" href="{% static 'pages/explainer-motion.css' %}">{% endif %}{% endblock %}
 {% block content %}
 <section class="page-head" aria-labelledby="page-title">
   <p class="eyebrow">{% translate "About" %}</p>
   <h1 id="page-title">{% translate "About Better Volunteer" %}</h1>
   <p class="lead">{{ mission }}</p>
 </section>
+{% if explainer %}{% include "pages/_explainer.html" %}{% endif %}
 <article class="privacy" aria-labelledby="people-title">
   <h2 id="people-title">{% translate "The people behind it" %}</h2>
   <ul class="people">{% for person in people %}<li><strong>{{ person.name }}</strong> · {{ person.role }}</li>{% endfor %}</ul>

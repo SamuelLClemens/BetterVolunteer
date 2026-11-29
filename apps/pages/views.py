@@ -16,7 +16,7 @@ from apps.waitlist import throttle
 from apps.waitlist.forms import PartnerForm, partner_initial
 from apps.waitlist.views import HONEYPOT, TOO_MANY
 
-from . import elsewhere, offer, public
+from . import elsewhere, explainer, offer, public
 from .forms import ContactForm
 from .models import ContactMessage
 
@@ -85,7 +85,11 @@ def _must_be_open(name):
 def about(request):
     """About (L6b): the mission, the named people and the entity, from data/about.json. A 404 until its switch is on and the data is complete."""
     _must_be_open("about")
-    return render(request, "pages/about.html", public.about(get_language() or "en"))
+    return render(
+        request,
+        "pages/about.html",
+        {**public.about(get_language() or "en"), "explainer": explainer.enabled()},
+    )
 
 
 def _legal_page(name, template):

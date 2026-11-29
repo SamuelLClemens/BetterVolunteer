@@ -1,5 +1,6 @@
 """The kit is replaceable (TR2, docs/MASTER-PLAN.md section 22): new files and a new data file change every page that shows the character with no template edit; no template or style sheet names a kit file; every template that places a pose is listed here and proved; a kit that lacks a pose leaves its places empty without breaking a page."""
 
+import copy
 import re
 from pathlib import Path
 from types import SimpleNamespace
@@ -9,6 +10,7 @@ from django.test import Client
 from django.urls import reverse
 
 from apps.mascot import kit
+from apps.pages import explainer, public
 
 from .conftest import give_hours, replacement
 
@@ -24,6 +26,7 @@ PLACED = {
     "apps/nearme/templates/find/_empty.html": "Find with no result",
     "apps/hours/templates/hours/mine.html": "My hours before the first entry",
     "apps/core/templates/core/_sg_parts.html": "the style guide",
+    "apps/pages/templates/pages/_explainer.html": "the About explainer (TR3)",
 }
 
 
@@ -37,11 +40,27 @@ def get(user, path):
 
 
 @pytest.fixture
-def people(volunteer, second_volunteer, org, style_staff):
+def people(volunteer, second_volunteer, org, style_staff, monkeypatch):
+    about = copy.deepcopy(public._about())
+    about["about"].update(
+        enabled=True,
+        mission={"en": "We thank volunteers."},
+        people=[{"name": "Sample Person", "role": {"en": "Founder"}}],
+    )
+    monkeypatch.setattr(public, "_about", lambda: about)  # About open, as the owner will have it
+    monkeypatch.setattr(explainer, "enabled", lambda: True)
     give_hours(
         second_volunteer, org, 9
     )  # the first fruit level, reached today: the member home celebrates it
     return SimpleNamespace(new=volunteer, leveled=second_volunteer, staff=style_staff)
+
+
+def about_page():
+    """The About page with the explainer; a 404 here would show the 404 page's guide and prove nothing."""
+    browser = Client()
+    response = browser.get("/en/about/")
+    assert response.status_code == 200
+    return response.content.decode()
 
 
 def pages(people):
@@ -56,6 +75,7 @@ def pages(people):
         "apps/nearme/templates/find/_empty.html": get(None, reverse("nearme:find")),
         "apps/hours/templates/hours/mine.html": get(people.new, reverse("hours:mine")),
         "apps/core/templates/core/_sg_parts.html": get(people.staff, reverse("core:styleguide")),
+        "apps/pages/templates/pages/_explainer.html": about_page(),
     }
     assert set(shown) == set(PLACED)
     return shown
