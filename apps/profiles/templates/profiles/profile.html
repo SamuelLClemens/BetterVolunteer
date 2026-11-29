@@ -1,6 +1,6 @@
 {# The contributions profile: name, fruit badge, level and the wide thermometer, stat tiles from verified hours, badges, skills and endorsements, each drawn only when the viewer may see its section (`shown`, PV1), and (on the owner's own page) the first-run step, the pencil, who sees each part and the share card; in edit mode (`editing`, PV1b) an audience chip on every part; on another member's page Ask to connect. A page a visitor may open carries Open Graph tags from what a visitor sees (they replace the shell's default `social` block, so any other page carries none); every profile page is noindex. #}
 {% extends "core/base.html" %}
-{% load i18n static ratings safety messaging_tags skills_tags %}
+{% load i18n static ratings safety messaging_tags skills_tags impact_tags %}
 {% block title %}{% if owner_view %}{% translate "My profile" %} · {{ block.super }}{% else %}{{ title }}{% endif %}{% endblock %}
 {% block description %}{% if owner_view or not description %}{{ block.super }}{% else %}{{ description }}{% endif %}{% endblock %}
 {% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
@@ -14,7 +14,7 @@
   <meta property="og:image:height" content="{{ og.size }}">
   {% endif %}<meta property="og:image:alt" content="{{ og.alt }}">
   <meta name="twitter:card" content="summary">{% endif %}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'profiles/thermo.css' %}"><link rel="stylesheet" href="{% static 'profiles/profile.css' %}"><link rel="stylesheet" href="{% static 'ratings/ratings.css' %}"><link rel="stylesheet" href="{% static 'safety/safety.css' %}"><link rel="stylesheet" href="{% static 'profiles/pictures.css' %}"><link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'profiles/editor.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'profiles/thermo.css' %}"><link rel="stylesheet" href="{% static 'profiles/profile.css' %}"><link rel="stylesheet" href="{% static 'ratings/ratings.css' %}"><link rel="stylesheet" href="{% static 'safety/safety.css' %}"><link rel="stylesheet" href="{% static 'profiles/pictures.css' %}"><link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'profiles/editor.css' %}"><link rel="stylesheet" href="{% static 'profiles/impact.css' %}">{% endblock %}
 {% block main_class %}profile-page{% endblock %}
 {% block content %}
 {% if is_owner and not owner_view %}<div class="section profile-section"><p class="profile-note" role="note">{% if visitors_see %}{% translate "This is how others see your profile." %}{% elif reach == "connections" %}{% translate "Only you and your connections can see this page." %}{% elif reach == "chosen" %}{% translate "Only you and the connections on your chosen lists can see this page." %}{% else %}{% translate "Only you can see this page, because your profile is private." %}{% endif %} <a href="{% url 'profiles:me' %}">{% translate "Back to my profile" %}</a></p></div>{% endif %}
@@ -25,6 +25,7 @@
   {% include "profiles/_header.html" %}
   {% include "profiles/_tiles.html" %}
   {% include "profiles/_badges.html" %}
+  {% if owner_view and not editing %}{% impact_panel %}{% endif %}
   {% if editing %}<div class="section aud-alone">{% include "profiles/_chip.html" with chip=chips.skills back="edit" named=True %}</div>{% endif %}
   {% if "skills" in shown %}{% profile_skills profile.user owner_view %}{% endif %}
   {% if editing %}<div class="section aud-alone">{% include "profiles/_chip.html" with chip=chips.endorsements back="edit" named=True %}</div>{% endif %}

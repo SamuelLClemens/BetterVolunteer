@@ -133,6 +133,7 @@ def test_saving_the_choices_turns_the_unticked_kinds_off_and_the_notice_stays(cl
         "notes_sent",
         "message_received",
         "connection_asked",
+        "impact_digest",
     }
     page = client.get(reverse("notify:preferences")).content.decode()
     assert 'value="hours_decided" checked' in page and 'value="notes_sent" checked' not in page
@@ -153,6 +154,7 @@ def test_saving_the_choices_turns_the_unticked_kinds_off_and_the_notice_stays(cl
                 "day_confirm",
                 "message_received",
                 "connection_asked",
+                "impact_digest",
             ]
         },
     )
@@ -166,8 +168,8 @@ def test_one_members_choices_never_change_another_members(client, volunteer, sec
     client.post(reverse("notify:preferences"), {"email": []})
     assert not EmailOptOut.objects.filter(user=volunteer).exists()
     assert (
-        EmailOptOut.objects.filter(user=second_volunteer).count() == 13
-    )  # PV1b added connection_asked
+        EmailOptOut.objects.filter(user=second_volunteer).count() == 14
+    )  # PV1b added connection_asked, IM1 impact_digest
 
 
 def test_a_notice_of_a_kind_that_no_longer_exists_is_listed_without_words(client, volunteer):

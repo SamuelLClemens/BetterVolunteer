@@ -1,0 +1,44 @@
+{# Year in volunteering (IM1): one calendar year of the member's verified hours month by month, with days, nonprofits, causes and the level at both ends. Own page, signed in only, noindex. #}
+{% extends "core/base.html" %}
+{% load i18n static hours %}
+{% block title %}{% blocktranslate with year=year.year %}Year in volunteering {{ year }}{% endblocktranslate %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Your verified volunteering, month by month." %}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'profiles/profile.css' %}"><link rel="stylesheet" href="{% static 'profiles/impact.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Year in volunteering" %}</p>
+  <h1 id="page-title"><bdi>{{ year.year }}</bdi></h1>
+  <p class="lead">{% if so_far %}{% translate "Your year so far. Only hours a nonprofit verified count." %}{% else %}{% translate "Your year in verified hours." %}{% endif %}</p>
+</section>
+<section class="section profile-section impact" aria-labelledby="year-title">
+  <h2 id="year-title">{% translate "The year in numbers" %}</h2>
+  {% if year.is_empty %}<div class="empty">{% include "core/_icon.html" with name="check" %}
+    <h3>{% translate "No verified hours this year yet" %}</h3>
+    <p>{% translate "Only hours a nonprofit verifies count here." %} <a href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a></p>
+  </div>{% else %}
+  <ul class="profile-tiles">
+    <li class="tile"><div class="stat"><span class="stat-figure stat-time">{{ year.minutes|duration }}</span><span class="stat-label">{% translate "Verified time" %}</span></div></li>
+    <li class="tile"><div class="stat"><span class="stat-figure">{{ year.days }}</span><span class="stat-label">{% translate "Days volunteered" %}</span></div></li>
+    <li class="tile"><div class="stat"><span class="stat-figure">{{ year.nonprofits }}</span><span class="stat-label">{% translate "Nonprofits" %}</span></div></li>
+    <li class="tile"><div class="stat"><span class="stat-figure">{{ year.level_end }}</span><span class="stat-label">{% blocktranslate trimmed with start=year.level_start %}Level reached (began at {{ start }}){% endblocktranslate %}</span></div></li>
+  </ul>
+  <h3 class="impact-sub">{% translate "Month by month" %}</h3>
+  <table class="impact-months">
+    <caption class="visually-hidden">{% translate "Verified time in each month" %}</caption>
+    <thead class="visually-hidden"><tr><th scope="col">{% translate "Month" %}</th><th scope="col">{% translate "Hours" %}</th><th scope="col">{% translate "Time" %}</th></tr></thead>
+    <tbody>{% for first, minutes, hours, top in year.month_rows %}<tr>
+      <th scope="row">{{ first|date:"F" }}</th>
+      <td><meter min="0" max="{{ top }}" value="{{ hours }}">{{ hours }}</meter></td>
+      <td class="impact-time">{{ minutes|duration }}</td>
+    </tr>{% endfor %}</tbody>
+  </table>
+  {% if year.top_causes %}<h3 class="impact-sub">{% translate "Where the hours went" %}</h3>
+  <ol class="impact-causes">{% for label, minutes in year.top_causes %}<li>{{ label }} <span class="impact-time">{{ minutes|duration }}</span></li>{% endfor %}</ol>
+  <p class="impact-note">{% translate "Causes come from the volunteer days your hours were logged against; hours logged by hand carry none." %}</p>{% endif %}
+  {% endif %}
+  {% if other_years %}<h3 class="impact-sub">{% translate "Other years" %}</h3>
+  <ul class="impact-years">{% for other in other_years %}<li><a href="{% url 'profiles:year_of' other %}"><bdi>{{ other }}</bdi></a></li>{% endfor %}</ul>{% endif %}
+  <p><a class="btn btn-outline" href="{% url 'profiles:impact' %}">{% translate "Back to my impact" %}</a></p>
+</section>
+{% endblock %}
