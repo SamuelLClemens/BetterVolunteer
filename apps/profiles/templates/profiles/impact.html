@@ -1,0 +1,15 @@
+{# The Impact page (IM1): the Impact panel on a page of its own, where the monthly email leads. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Your impact" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Your verified hours and what they add up to." %}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'profiles/thermo.css' %}"><link rel="stylesheet" href="{% static 'profiles/profile.css' %}"><link rel="stylesheet" href="{% static 'profiles/impact.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Impact" %}</p>
+  <h1 id="page-title">{% translate "Your impact" %}</h1>
+  <p class="lead">{% translate "What your verified hours add up to, in numbers you can check." %}</p>
+</section>
+{% include "profiles/_impact.html" %}
+{% endblock %}

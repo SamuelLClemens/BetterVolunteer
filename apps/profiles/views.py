@@ -16,7 +16,7 @@ from django.views.decorators.http import require_http_methods, require_POST, req
 from apps.audience import connections
 from apps.media import encode
 
-from . import editor, pictures, sections, services, skilllist
+from . import editor, pictures, sections, services, skilllist, viewcount
 from .models import PUBLIC
 
 
@@ -114,6 +114,9 @@ def detail(request, handle):
     if profile is None or not services.can_view(request.user, profile, found):
         raise Http404
     response = _render(request, profile, owner_view=False, found=found)
+    viewcount.record(
+        request, profile.user_id
+    )  # IM1: a daily total, no viewer kept; OFF until legal item 151a
     response["X-Robots-Tag"] = "noindex, nofollow"  # shared by link, never listed by search engines
     return response
 

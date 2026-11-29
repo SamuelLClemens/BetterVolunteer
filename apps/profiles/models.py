@@ -90,3 +90,28 @@ class MemberSkill(models.Model):
 
     def __str__(self):
         return f"{self.user_id} · {self.skill}"
+
+
+class ViewDay(models.Model):
+    """How many times one item of a member was viewed on one UTC day (IM1, legal item 151a). A total and nothing else: no viewer, address, session or time of day is stored, so nobody can be traced from it. `owner` is whose item it is; deleting the account deletes the totals."""
+
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    kind = models.CharField(
+        max_length=20
+    )  # "profile" today; photos, memories, reviews and recaps when built
+    item = models.PositiveIntegerField(
+        default=0
+    )  # the item's own number; 0 for the profile page as a whole
+    day = models.DateField()
+    count = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["owner", "kind", "item", "day"], name="profiles_one_total_a_day"
+            )
+        ]
+        indexes = [models.Index(fields=["day"], name="profiles_viewday_day")]
+
+    def __str__(self):
+        return f"{self.kind} {self.item} on {self.day}: {self.count}"

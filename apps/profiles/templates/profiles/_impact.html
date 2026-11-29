@@ -1,0 +1,31 @@
+{# The Impact panel (IM1): this month's and all verified hours, progress to the next fruit and quest, how often the member's profile was viewed (a count, never who), how many members their donated benefits reached, and one suggested day. Every figure is read from stored rows (`impact.py`); one that nothing stores says "Not measured". Draw it with `{% impact_panel %}` or include it with `impact`; the page loads levels/levels.css, profiles/thermo.css and profiles/impact.css. Only the member sees it. #}
+{% load i18n hours %}{% if impact %}<section class="section profile-section impact" aria-labelledby="impact-title">
+  <h2 id="impact-title">{% translate "Your impact" %}</h2>
+  <p class="impact-note">{% translate "Only you see this. Every number comes from hours a nonprofit verified or from what the site already keeps; where nothing is kept it says Not measured." %}</p>
+  <ul class="profile-tiles">
+    <li class="tile"><div class="stat"><span class="stat-figure stat-time">{{ impact.month_minutes|duration }}</span><span class="stat-label">{% translate "Verified this month" %}</span></div></li>
+    <li class="tile"><div class="stat"><span class="stat-figure">{{ impact.hours }}</span><span class="stat-label">{% translate "Verified hours in all" %}</span></div></li>
+    <li class="tile"><div class="stat"><span class="stat-figure">{{ impact.days }}</span><span class="stat-label">{% translate "Days volunteered" %}</span></div></li>
+    <li class="tile"><div class="stat"><span class="stat-figure">{{ impact.nonprofits }}</span><span class="stat-label">{% translate "Nonprofits" %}</span></div></li>
+  </ul>
+  {% if impact.is_empty %}<div class="empty">{% include "core/_icon.html" with name="check" %}
+    <h3>{% translate "Your impact fills in as hours are verified" %}</h3>
+    <p>{% translate "Only hours a nonprofit verifies count here." %} <a href="{% url 'hours:new' %}">{% translate "Log hours" %}</a> · <a href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a></p>
+  </div>{% else %}
+  {% include "profiles/_thermo_wide.html" with t=impact.thermometer %}{% endif %}
+  <dl class="impact-lines">
+    {% if impact.journey %}<div><dt>{% translate "Quests" %}</dt>
+      <dd>{% if impact.journey.next_step %}{% blocktranslate trimmed with done=impact.journey.steps_done total=impact.journey.steps_total %}First steps: {{ done }} of {{ total }} done.{% endblocktranslate %} <a href="{% url impact.journey.next_step.url_name %}">{% translate impact.journey.next_step.label %}</a>
+      {% else %}{% blocktranslate trimmed count months=impact.journey.rhythm.months %}{{ months }} month in a row with a verified day.{% plural %}{{ months }} months in a row with a verified day.{% endblocktranslate %}{% endif %}
+      <a href="{% url 'quests:index' %}">{% translate "All my quests" %}</a></dd></div>{% endif %}
+    <div><dt>{% translate "Views of your profile" %}</dt>
+      <dd>{% if impact.profile_views %}{% blocktranslate trimmed with month=impact.profile_views.0 total=impact.profile_views.1 %}{{ month }} this month, {{ total }} in all. A count only: the site does not keep who looked.{% endblocktranslate %}{% else %}{% translate "Not measured" %}{% endif %}</dd></div>
+    <div><dt>{% translate "Views of your shared memories, reviews and recaps" %}</dt><dd>{% translate "Not measured" %}</dd></div>
+    <div><dt>{% translate "Members reached by benefits you gave" %}</dt>
+      <dd>{% if impact.reached is None %}{% translate "Not measured" %}{% else %}{{ impact.reached }}{% endif %}</dd></div>
+    <div><dt>{% translate "What the days you joined achieved" %}</dt><dd>{% translate "Not measured" %}</dd></div>
+  </dl>
+  {% if impact.suggestion %}<p class="impact-day"><strong>{% translate "A day for you" %}</strong>
+    <a href="{% url 'events:detail' impact.suggestion.pk %}">{{ impact.suggestion.title }}</a>, {{ impact.suggestion.org.name }} · {{ impact.suggestion.starts_at|date:"DATE_FORMAT" }}</p>{% endif %}
+  <p><a class="btn btn-outline" href="{% url 'profiles:year' %}">{% translate "Year in volunteering" %}</a></p>
+</section>{% endif %}

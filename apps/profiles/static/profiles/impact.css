@@ -1,0 +1,97 @@
+/* The Impact panel and Year in volunteering (IM1): lines of "what / figure", the month table with a meter, and the year links; logical properties only, tokens for every colour and size. */
+.impact-note {
+  margin-block: var(--s-2) 0;
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+}
+
+/* A figure that is a length of time ("112 h 30 min") is long: smaller than a count, and never cut. */
+.impact .stat-time {
+  font-size: var(--fs-3);
+  overflow-wrap: anywhere;
+}
+
+.impact-lines {
+  display: grid;
+  gap: var(--s-3);
+  margin: var(--s-4) 0 0;
+}
+
+.impact-lines > div {
+  display: grid;
+  gap: var(--s-1);
+  padding-block-end: var(--s-3);
+  border-block-end: 1px solid var(--border);
+}
+
+.impact-lines dt {
+  font-weight: var(--fw-strong);
+}
+
+.impact-lines dd {
+  margin: 0;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.impact-day {
+  margin-block: var(--s-4) 0;
+  overflow-wrap: anywhere;
+}
+
+.impact-sub {
+  margin-block: var(--s-5) var(--s-2);
+  font-size: var(--fs-2);
+}
+
+.impact-months {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.impact-months th,
+.impact-months td {
+  padding-block: var(--s-1);
+  padding-inline: var(--s-2);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.impact-months th {
+  font-weight: var(--fw-strong);
+  white-space: nowrap;
+}
+
+.impact-months td:nth-child(2) {
+  inline-size: 100%;
+}
+
+.impact-months meter {
+  inline-size: 100%;
+  block-size: var(--s-3);
+}
+
+.impact-time {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.impact-causes {
+  margin: 0;
+  padding-inline-start: var(--s-5);
+}
+
+.impact-causes li {
+  display: list-item;
+  padding-block: var(--s-1);
+}
+
+.impact-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

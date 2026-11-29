@@ -9,7 +9,7 @@ class ProfilesConfig(AppConfig):
     def ready(self):
         from apps.media import visibility  # noqa: PLC0415  (models must be loaded first)
 
-        from . import pictures  # noqa: PLC0415
+        from . import impactexport, pictures  # noqa: PLC0415, F401  (the export part registers itself; the digest's notice kind is registered by apps.notify, so it is listed last)
 
         # A public profile's photo and banner may be fetched by anyone it shows them to (E1b).
         for kind in pictures.KINDS:
