@@ -239,13 +239,12 @@ def test_a_sweep_of_random_states_never_prints_a_number_under_ten(
     assert "hidden" in seen
 
 
-def test_partner_names_appear_only_from_ten_businesses(client, db, django_user_model, launch):
-    for i in range(9):
+def test_partners_show_counts_under_the_floor_and_never_names(client, db, launch):
+    for i in range(10):
         pledge(make_org(None, f"Shop {i}", "New York", kind="business"))
-    assert "Shop 0" not in page_of(client).content.decode()
-    cache.clear()
-    pledge(make_org(None, "Shop 9", "New York", kind="business"))
-    assert "Shop 0" in page_of(client).content.decode()
+    html = page_of(client).content.decode()
+    assert "Shop 0" not in html  # a short list of names would show the number
+    assert re.search(r'impact-value">10</p>', html)  # the ten businesses print as a count
 
 
 def test_the_donate_button_is_off_by_default_and_the_page_holds_no_payment_field(client):
@@ -254,6 +253,7 @@ def test_the_donate_button_is_off_by_default_and_the_page_holds_no_payment_field
     assert impact_config.donate_open() is False
     assert "<form" not in html.split('id="donate"')[1].split("</section>")[0]
     assert 'rel="noopener noreferrer"' not in html
+    assert "Better Volunteer does not take money yet" in html
 
 
 @pytest.mark.parametrize(
@@ -270,6 +270,7 @@ def test_the_button_needs_the_switch_and_an_https_address(client, monkeypatch, e
     html = page_of(client).content.decode()
     assert impact_config.donate_open() is open_
     assert (f'href="{url}"' in html) is open_
+    assert ("Gifts of money are taken only through the Donate button" in html) is open_
 
 
 def test_the_shipped_file_has_the_switch_off_and_a_file_that_cannot_be_read_means_off(

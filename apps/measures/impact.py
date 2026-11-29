@@ -1,4 +1,4 @@
-"""What the public Impact and Donate page prints for one country (DN1): each total as a figure or "Fewer than 10", the value of time, the partners and the Donate button's state. The floor is the staff page's (rules.py): no number under ten is printed, and a value worked out from hours is printed only when its hours are."""
+"""What the public Impact and Donate page prints for one country (DN1): each total as a figure or "Fewer than 10", the value of time, the partner counts and the Donate button's state. The floor is the staff page's (rules.py): no number under ten is printed, and a value worked out from hours is printed only when its hours are."""
 
 from dataclasses import asdict, dataclass
 from decimal import Decimal
@@ -6,12 +6,9 @@ from decimal import Decimal
 from django.core.cache import cache
 from django.utils.translation import gettext_lazy as _
 
-from apps.rewards import pledges
-
 from . import impact_config, rules, services, totals, windows
 
 COMING = _("Coming soon")
-NAMES_SHOWN = 12
 
 
 @dataclass(frozen=True)
@@ -71,16 +68,11 @@ def tiles(count, country):
     )
 
 
-def partners(count, country):
-    """The businesses that gave benefits: a number, and their names only once there are ten (a short list would show the number)."""
-    names = ()
-    if count.businesses >= rules.FLOOR:
-        found = pledges.listed().filter(org__country=country).order_by("org__name")
-        names = tuple(row.org.name for row in found[:NAMES_SHOWN])
+def partners(count):
+    """The partners' counts, each under the same floor: nonprofits that verify hours and businesses that gave benefits. No names are printed (a short list would show the number)."""
     return {
         "businesses": rules.count(count.businesses),
         "nonprofits": rules.count(count.nonprofits),
-        "names": names,
     }
 
 
@@ -90,7 +82,7 @@ def page(country):
     return {
         "country_name": services.NAMES.get(country, country),
         "tiles": tiles(count, country),
-        "partners": partners(count, country),
+        "partners": partners(count),
         "donate_open": impact_config.donate_open(),
         "donate_url": impact_config.settings().donate_url,
     }

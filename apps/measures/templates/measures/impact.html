@@ -57,10 +57,6 @@
       <h3>{% translate "Businesses" %}</h3>
       <p class="stat-figure impact-{{ partners.businesses.state }}">{{ partners.businesses.text }}</p>
       <p>{% translate "Businesses that took the pledge and give benefits to volunteers." %}</p>
-      {% if partners.names %}
-      <ul class="impact-names">{% for name in partners.names %}<li>{{ name }}</li>{% endfor %}</ul>
-      <p><a href="{% url 'rewards:perks' %}">{% translate "See every business on Perks near me" %}</a></p>
-      {% endif %}
     </div>
   </div>
 </section>
@@ -76,7 +72,7 @@
     <p>{% translate "We will open it once Better Volunteer is registered and the payment arrangements are reviewed. Members can already donate their benefits." %}</p>
     <div class="actions"><a class="btn btn-outline" href="{% url 'rewards:donate' %}">{% translate "Donate benefits" %}</a></div>
     {% endif %}
-    <p class="help">{% translate "Better Volunteer makes no promise about tax treatment. Benefits and donations of benefits are not tax receipts. If someone asks for money in our name anywhere but this page, it is not us." %}</p>
+    <p class="help">{% translate "Better Volunteer makes no promise about tax treatment. Benefits and donations of benefits are not tax receipts." %} {% if donate_open %}{% translate "Gifts of money are taken only through the Donate button on this page." %}{% else %}{% translate "Better Volunteer does not take money yet. If someone asks for money in our name, it is not us." %}{% endif %}</p>
   </div>
 </section>
 {% endblock %}

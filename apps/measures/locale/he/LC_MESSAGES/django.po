@@ -366,10 +366,6 @@ msgid "Businesses that took the pledge and give benefits to volunteers."
 msgstr "עסקים שחתמו על ההתחייבות ונותנים הטבות למתנדבים."
 
 #: apps/measures/templates/measures/impact.html
-msgid "See every business on Perks near me"
-msgstr "כל העסקים בדף ההטבות לידי"
-
-#: apps/measures/templates/measures/impact.html
 msgid "Donate"
 msgstr "לתרום"
 
@@ -390,9 +386,17 @@ msgid "Donate benefits"
 msgstr "לתרום הטבות"
 
 #: apps/measures/templates/measures/impact.html
-msgid "Better Volunteer makes no promise about tax treatment. Benefits and donations of benefits are not tax receipts. If someone asks for money in our name anywhere but this page, it is not us."
-msgstr "\"עדיף להתנדב\" אינה מתחייבת לגבי יחס מס. הטבות ותרומות של הטבות אינן קבלות לצורכי מס. אם מישהו מבקש כסף בשמנו בכל מקום מלבד דף זה, זה לא אנחנו."
-
-#: apps/measures/templates/measures/impact.html
 msgid "Totals in %(country_name)s"
 msgstr "סכומים ב%(country_name)s"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Better Volunteer makes no promise about tax treatment. Benefits and donations of benefits are not tax receipts."
+msgstr "\"עדיף להתנדב\" אינה מתחייבת לגבי יחס מס. הטבות ותרומות של הטבות אינן קבלות לצורכי מס."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Gifts of money are taken only through the Donate button on this page."
+msgstr "תרומות כסף מתקבלות רק דרך כפתור התרומה בדף הזה."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Better Volunteer does not take money yet. If someone asks for money in our name, it is not us."
+msgstr "\"עדיף להתנדב\" עדיין אינה מקבלת כסף. אם מישהו מבקש כסף בשמנו, זה לא אנחנו."
