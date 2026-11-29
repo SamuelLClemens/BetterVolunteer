@@ -53,7 +53,7 @@ def _tie(user, day_id, org_id):
 def create(user, body, day_id=None, org_id=None):
     """A new entry, Only me."""
     if not access.may_journal(user):
-        raise JournalError(_("The journal is not open yet."))
+        raise JournalError(_("The journal is not available."))
     text = _clean_body(body)
     today = timezone.now().date()
     if Entry.objects.filter(user=user, created_at__date=today).count() >= config.entries_per_day():
@@ -66,7 +66,7 @@ def create(user, body, day_id=None, org_id=None):
 def update(entry, body, day_id=None, org_id=None):
     """Change the words and what the entry is tied to. An entry that has photos cannot be tied to a day that refuses photos."""
     if not access.may_journal(entry.user):
-        raise JournalError(_("The journal is not open yet."))
+        raise JournalError(_("The journal is not available."))
     text = _clean_body(body)
     day, org = _tie(entry.user, day_id, org_id)
     if rules.no_photos(day) and entry.photos.exists():
@@ -92,7 +92,7 @@ def delete(entry):
 def add_photo(entry, upload, agreed=False):
     """Add one photo (re-encoded without location data). On an entry that is shared the tick "Everyone shown agreed" must be in place, now or from before."""
     if not access.may_photos(entry.user):
-        raise JournalError(_("Photos are not open yet."))
+        raise JournalError(_("Photos are not available."))
     if rules.no_photos(entry.day):
         raise JournalError(_("This day takes no photos."))
     if entry.photos.count() >= config.photos_per_entry():
@@ -136,9 +136,9 @@ def share(entry, chosen, list_ids=(), agreed=False):
     """Choose who sees the entry. Only me is always allowed; a wider audience needs the sharing switch and a choice PV1 allows. When the entry has photos, the member's tick "Everyone shown agreed" is needed, the day must take photos and a minor's photos stay Only me. Going back to Only me clears the tick."""
     owner = entry.user
     if not access.may_journal(owner):
-        raise JournalError(_("The journal is not open yet."))
+        raise JournalError(_("The journal is not available."))
     if chosen != ONLY_ME and not access.may_share(owner):
-        raise JournalError(_("Sharing is not open yet."))
+        raise JournalError(_("Sharing is not available."))
     try:
         stored, lists = audience.check(owner, chosen, list_ids)
     except ValueError:
