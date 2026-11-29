@@ -1,0 +1,41 @@
+{# The member's own professional page (G11): everything they could show, each part with the audience that decides who sees it, and the record links they made. Signed in, the member's own, never indexed. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Your professional side" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'profiles/profile.css' %}"><link rel="stylesheet" href="{% static 'profiles/editor.css' %}"><link rel="stylesheet" href="{% static 'professional/professional.css' %}">{% endblock %}
+{% block main_class %}pro-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow"><a href="{% url 'profiles:privacy' %}">{% translate "Privacy" %}</a></p>
+  <h1 id="page-title">{% translate "Your professional side" %}</h1>
+  <p class="lead">{% translate "Build what an employer or a school could read: verified hours, endorsements, recommendations and badges. Each part has its own audience, and every part starts as Only me." %}</p>
+  {% if not viewing_on %}<p class="help">{% translate "Other members cannot open this page yet. Until then, a part you share can reach people only through a record link, once links open." %}</p>{% endif %}
+</section>
+{% if address %}<section class="section card pro-made" aria-labelledby="made-title">
+  <h2 id="made-title">{% translate "Your record link" %}</h2>
+  <p>{% blocktranslate trimmed with when=made.expires_at|date:"DATE_FORMAT" %}Copy it now. It is shown only once, and it works until {{ when }}.{% endblocktranslate %}</p>
+  <p><input class="pro-address" type="text" readonly value="{{ address }}" aria-label="{% translate 'Your record link' %}"></p>
+</section>{% endif %}
+{% include "professional/_record.html" with chips=chips %}
+{% if links_on %}<section class="section" id="links" aria-labelledby="links-title">
+  <h2 id="links-title">{% translate "Record links" %}</h2>
+  {% if is_minor %}<p class="help">{% translate "Record links are for members aged 18 and over." %}</p>
+  {% else %}
+  <p class="lead">{% translate "A link shows the parts you tick to anyone who holds it, until the day you choose. You can end it at any time." %}</p>
+  <form class="card pro-form" method="post" action="{% url 'professional:new_link' %}">{% csrf_token %}
+    <fieldset class="aud-choices"><legend>{% translate "Parts the link shows" %}</legend>
+      {% for key, label, help in parts %}<label class="choice"><input type="checkbox" name="parts" value="{{ key }}"{% if forloop.first %} checked{% endif %}> <span><strong>{{ label }}</strong><br><small>{{ help }}</small></span></label>{% endfor %}
+    </fieldset>
+    <p class="field field-check"><input type="checkbox" id="link_name" name="show_name" value="1"><label for="link_name">{% translate "Show my name on the link" %}</label></p>
+    <p class="field"><label for="link_days">{% blocktranslate trimmed with most=max_days %}Days the link works (1 to {{ most }}){% endblocktranslate %}</label><input id="link_days" name="days" type="number" inputmode="numeric" min="1" max="{{ max_days }}" value="{{ default_days }}" required></p>
+    <p class="field"><label for="link_note">{% translate "A label only you see (optional)" %}</label><input id="link_note" name="note" type="text" maxlength="40"></p>
+    <button class="btn btn-primary" type="submit">{% translate "Make a record link" %}</button>
+  </form>
+  <h3>{% translate "Links that work now" %}</h3>
+  <ul class="list-rows card">{% for link in live_links %}<li class="list-row"><span>{% if link.note %}{{ link.note }}{% else %}{% translate "Record link" %}{% endif %}<br><small>{% blocktranslate trimmed with when=link.expires_at|date:"DATE_FORMAT" %}Works until {{ when }}{% endblocktranslate %}</small></span>
+    <form method="post" action="{% url 'professional:revoke_link' link.pk %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Revoke" %}</button></form></li>
+  {% empty %}<li class="list-row"><span class="help">{% translate "No links work right now." %}</span></li>{% endfor %}</ul>
+  {% endif %}
+</section>{% endif %}
+{% endblock %}

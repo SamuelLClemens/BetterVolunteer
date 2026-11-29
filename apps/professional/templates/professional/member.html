@@ -1,0 +1,16 @@
+{# A member's professional page as the viewer may read it (G11): only the parts whose audience reaches them. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Professional record" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow, noarchive">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'profiles/profile.css' %}"><link rel="stylesheet" href="{% static 'professional/professional.css' %}">{% endblock %}
+{% block main_class %}pro-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Professional record" %}</p>
+  <h1 id="page-title">{% if record.name %}{{ record.name }}{% else %}{% translate "A Better Volunteer" %}{% endif %}</h1>
+  <p class="lead">{% translate "Time a nonprofit's team verified, and what came of it. Only the parts this person shares with you show." %}</p>
+</section>
+{% include "professional/_record.html" %}
+<p><a href="{% url 'profiles:detail' handle=handle %}">{% translate "Open the profile" %}</a></p>
+{% endblock %}
