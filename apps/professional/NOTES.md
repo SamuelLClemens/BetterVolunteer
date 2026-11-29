@@ -14,12 +14,12 @@
 
 ## Switches (`data/professional.json`, DRAFT)
 - `page_enabled` ON. `view_enabled`, `recommendations_enabled`, `record_link_enabled` OFF; all three are ON in the sandbox (`data/sandbox/overrides.json`).
-- Legal items 330 to 334, owner items 335 to 337 in docs/PLAN.md.
+- Legal items 350 to 354, owner items 355 to 357 in docs/PLAN.md.
 
 ## Choices and limits
-- A volunteer day counts toward every skill its role asks for, so the skill lines may exceed the total (owner item 336).
+- A volunteer day counts toward every skill its role asks for, so the skill lines may exceed the total (owner item 356).
 - Hours by skill come from the role's required skills; a day without a role counts only toward the total.
-- Not built: talent search (TL1), a company's view, certificates and credentials (PS1), a count of who opened a link (item 333 (b)).
+- Not built: talent search (TL1), a company's view, certificates and credentials (PS1), a count of who opened a link (item 353 (b)).
 - `is_minor` is False for everyone today, so the minor rules are tested with a patch.
 
 ## Tests

@@ -10,6 +10,6 @@ The professional side of a member's profile and the record link.
 - `config.py`, `data/professional.json`: the DRAFT switches and numbers.
 
 Switches (docs/SWITCHES.md): `page_enabled` is ON; `view_enabled`,
-`recommendations_enabled` and `record_link_enabled` are OFF (legal items 330 to 334).
+`recommendations_enabled` and `record_link_enabled` are OFF (legal items 350 to 354).
 
 Tests: `uv run pytest apps/professional`. Slice notes: `NOTES.md`.
