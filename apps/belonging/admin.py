@@ -1,9 +1,9 @@
-"""Staff tools for this slice (SO2): the reports of chat messages with the reported text (the only chat text staff see), and three actions on them (hide the message, hide the author's sending everywhere, mark reviewed). Everything else is shown read only: nothing here is added, edited or deleted."""
+"""Staff tools for this slice (SO2): the reports of chat messages with the reported text (the only chat text staff see), and three actions on them (hide the message, hide the author's sending everywhere, mark reviewed), and the number a team reports for a day (a public claim, read only). A member's recaps, kudos, follows and going choice are private (items 210, 212, 215, 216): they are not in the admin at all, because Settings > Privacy tells members that our team does not see what they keep for themselves."""
 
 from django.contrib import admin, messages
 
 from . import moderation
-from .models import ChatReport, DayOutcome, Kudos, OrgFollow, Recap
+from .models import ChatReport, DayOutcome
 
 
 class ReadOnly(admin.ModelAdmin):
@@ -62,25 +62,7 @@ class ChatReportAdmin(admin.ModelAdmin):
         self.message_user(request, "Marked reviewed.", messages.SUCCESS)
 
 
-@admin.register(Recap)
-class RecapAdmin(ReadOnly):
-    list_display = ("checked_out_at", "event", "shared_with")
-    list_select_related = ("event",)
-
-
 @admin.register(DayOutcome)
 class DayOutcomeAdmin(ReadOnly):
     list_display = ("recorded_at", "event", "count", "what")
     list_select_related = ("event",)
-
-
-@admin.register(Kudos)
-class KudosAdmin(ReadOnly):
-    list_display = ("created_at", "event", "kind")
-    list_select_related = ("event",)
-
-
-@admin.register(OrgFollow)
-class OrgFollowAdmin(ReadOnly):
-    list_display = ("created_at", "org")
-    list_select_related = ("org",)

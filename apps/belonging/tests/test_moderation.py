@@ -1,4 +1,4 @@
-"""Staff and the data of this slice (SO2): the three decisions about a reported chat message (hide it, hide its author's sending everywhere, mark it reviewed) settle the open reports they cover and delete nothing; the admin offers them as actions with the reported text; the rest of the slice's tables are read only in the admin; and "Download my data" holds the member's own part and no other person's name."""
+"""Staff and the data of this slice (SO2): the three decisions about a reported chat message (hide it, hide its author's sending everywhere, mark it reviewed) settle the open reports they cover and delete nothing; the admin offers them as actions with the reported text; a member's recaps, kudos, follows and going choice are not in the admin at all (Settings > Privacy promises our team does not see them); and "Download my data" holds the member's own part and no other person's name."""
 
 import json
 
@@ -85,7 +85,7 @@ def test_the_admin_lists_the_reports_with_the_text_and_takes_the_three_actions(
 
 def test_nothing_in_the_admin_can_be_added_or_deleted(client, django_user_model, reported):
     admin_client = staff_client(client, django_user_model)
-    for name in ("chatreport", "recap", "dayoutcome", "kudos", "orgfollow"):
+    for name in ("chatreport", "dayoutcome"):
         assert admin_client.get(reverse(f"admin:belonging_{name}_add")).status_code == 403
     report = ChatReport.objects.first()
     assert (
@@ -94,25 +94,23 @@ def test_nothing_in_the_admin_can_be_added_or_deleted(client, django_user_model,
     )
 
 
-def test_the_other_tables_are_read_only(
+def test_a_members_private_tables_are_not_in_the_admin(
     client, django_user_model, recaps_on, clock, day, volunteer, org
 ):
-    admin_client = staff_client(client, django_user_model)
+    from django.contrib import admin  # noqa: PLC0415
+
+    from apps.belonging.models import ChatMessage, Kudos, OrgFollow, Preference  # noqa: PLC0415
+
     finish(volunteer, day)
-    recap = Recap.objects.get()
-    assert admin_client.get(reverse("admin:belonging_recap_changelist")).status_code == 200
-    assert (
-        admin_client.get(reverse("admin:belonging_recap_change", args=[recap.pk])).status_code
-        == 200
-    )
-    posted = admin_client.post(
-        reverse("admin:belonging_recap_change", args=[recap.pk]), {"shared_with": "connections"}
-    )
-    assert posted.status_code in (200, 403)
-    recap.refresh_from_db()
-    assert recap.shared_with == "only_me"
     OrgFollow.objects.create(user=volunteer, org=org)
-    assert admin_client.get(reverse("admin:belonging_orgfollow_changelist")).status_code == 200
+    for model in (Recap, Kudos, OrgFollow, Preference, ChatMessage):
+        assert not admin.site.is_registered(model), model.__name__
+    staff = staff_client(client, django_user_model)
+    for name in ("recap", "kudos", "orgfollow", "preference", "chatmessage"):
+        assert staff.get(f"/en/admin/belonging/{name}/").status_code == 404, name
+    assert (
+        staff.get(reverse("admin:belonging_dayoutcome_changelist")).status_code == 200
+    )  # the team's public claim
 
 
 def test_download_my_data_holds_the_members_own_part_and_no_other_persons_name(

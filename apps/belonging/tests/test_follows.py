@@ -174,3 +174,45 @@ def test_the_going_choice_is_changed_only_by_its_own_post(client, going_on, volu
     client.post(reverse("belonging:going"), {"show": "0"})
     assert not follows.shows_going(volunteer)
     assert client.get(reverse("belonging:going")).status_code == 405
+
+
+# --- The market (M1) and an instance that serves one country (CS1) --------------------------------
+
+
+@pytest.fixture
+def israeli(db, django_user_model):
+    """An approved nonprofit in Israel, beside the American one of the `org` fixture."""
+    from apps.orgs import services as orgs  # noqa: PLC0415
+    from apps.orgs.tests.conftest import DETAILS, make_user  # noqa: PLC0415
+
+    made = orgs.register(
+        make_user(django_user_model, "noam"),
+        {**DETAILS, "name": "Haifa Food Bank", "country": "IL"},
+    )
+    orgs.review(made, "approved", None)
+    return made
+
+
+def test_the_following_page_lists_only_the_markets_nonprofits(
+    client, follows_on, volunteer, org, israeli
+):
+    OrgFollow.objects.create(user=volunteer, org=org)
+    OrgFollow.objects.create(user=volunteer, org=israeli)
+    client.force_login(volunteer)
+    client.cookies["bv_market"] = "US"
+    us = client.get(reverse("belonging:following")).content.decode()
+    assert org.name in us and israeli.name not in us
+    client.cookies["bv_market"] = "IL"
+    il = client.get(reverse("belonging:following")).content.decode()
+    assert israeli.name in il and org.name not in il
+
+
+def test_a_deploy_that_serves_one_country_cannot_follow_the_other_countrys_nonprofit(
+    client, follows_on, volunteer, org, israeli, settings
+):
+    settings.BV_COUNTRY = "US"
+    client.force_login(volunteer)
+    assert client.post(reverse("belonging:follow", kwargs={"org": israeli.slug})).status_code == 404
+    assert not OrgFollow.objects.exists()
+    assert client.post(reverse("belonging:follow", kwargs={"org": org.slug})).status_code == 302
+    assert OrgFollow.objects.filter(user=volunteer, org=org).exists()

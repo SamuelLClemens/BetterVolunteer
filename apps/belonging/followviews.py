@@ -58,7 +58,7 @@ def following(request):
     if not (access.may_follow(user) or access.may_going(user)):
         raise Http404
     context = {
-        "orgs": follows.followed(user) if access.may_follow(user) else [],
+        "orgs": follows.followed(user, markets.of(request)) if access.may_follow(user) else [],
         "follow_on": access.may_follow(user),
         "going_on": access.may_going(user),
         "shows_going": follows.shows_going(user),

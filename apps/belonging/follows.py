@@ -4,6 +4,7 @@ from django.utils.translation import gettext as _
 
 from apps.accounts.models import User
 from apps.audience import services as audience
+from apps.core import markets
 from apps.events.models import SignUp
 from apps.orgs.models import Organization
 from apps.orgs.services import RuleError
@@ -13,8 +14,12 @@ from .models import OrgFollow, Preference
 
 
 def followable(slug):
-    """The approved nonprofit with this slug, or None: anything else looks like no such page."""
-    return Organization.objects.filter(slug=slug, status="approved", kind="nonprofit").first()
+    """The approved nonprofit with this slug, or None: anything else, and (CS1) another country's nonprofit on a deploy that serves one country, looks like no such page."""
+    found = Organization.objects.filter(slug=slug, status="approved", kind="nonprofit").first()
+    here = markets.instance()
+    if found is not None and here and found.country != here:
+        return None
+    return found
 
 
 def follow(user, org):
@@ -34,11 +39,12 @@ def is_following(user, org):
     return user.is_authenticated and OrgFollow.objects.filter(user=user, org=org).exists()
 
 
-def followed(user):
-    """The approved nonprofits the member follows, by name."""
-    return Organization.objects.filter(
-        followers__user=user, status="approved", kind="nonprofit"
-    ).order_by("name", "pk")
+def followed(user, market=None):
+    """The approved nonprofits the member follows, by name; with a market (M1) only that country's."""
+    rows = Organization.objects.filter(followers__user=user, status="approved", kind="nonprofit")
+    if market:
+        rows = rows.filter(country=market)
+    return rows.order_by("name", "pk")
 
 
 def followed_ids(user):
