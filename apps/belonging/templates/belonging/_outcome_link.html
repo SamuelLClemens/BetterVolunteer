@@ -1,0 +1,2 @@
+{# The team's link on a finished day to report what it came to (SO2). Drawn by {% outcome_link event org %}. #}
+{% load i18n %}{% if show %}<p class="aside"><a href="{% url 'belonging:outcome' org=org.slug pk=event.pk %}">{% translate "Report what the day came to" %}</a></p>{% endif %}

@@ -1,0 +1,26 @@
+{# The calm list (SO2): recaps and news from connections and followed nonprofits, newest first, with no ranking and an end: "You are caught up". #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Your calm list" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'belonging/belonging.css' %}">{% endblock %}
+{% block main_class %}bl-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <h1 id="page-title">{% translate "Your calm list" %}</h1>
+  <p class="lead">{% blocktranslate trimmed with days=days %}What is new from your connections and the nonprofits you follow, from the last {{ days }} days, newest first. There is no ranking, and the list ends.{% endblocktranslate %}</p>
+</section>
+<section class="section" aria-labelledby="list-title">
+  <h2 id="list-title" class="visually-hidden">{% translate "What is new" %}</h2>
+  <ol class="bl-calm">
+    {% for entry in entries %}<li class="card bl-entry">
+      <p class="chip bl-tag">{{ entry.tag }}</p>
+      <p>{{ entry.text }}</p>
+      <p class="help"><time datetime="{{ entry.when|date:'c' }}">{{ entry.when|date:"j M" }}</time> · <a href="{{ entry.url }}">{% translate "Open" %}<span class="visually-hidden">: {{ entry.tag }}</span></a></p>
+    </li>{% endfor %}
+    {% if capped %}<li class="bl-note help">{% translate "Older items from these days are not shown." %}</li>{% endif %}
+    <li class="bl-end bl-caught-up">{% translate "You are caught up" %}</li>
+  </ol>
+</section>
+{% if follow_on %}<p class="aside"><a href="{% url 'belonging:following' %}">{% translate "Choose the nonprofits you follow" %}</a></p>{% endif %}
+{% endblock %}

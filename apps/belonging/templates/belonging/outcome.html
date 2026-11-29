@@ -1,0 +1,26 @@
+{# The number a nonprofit's team reports for a finished day (SO2): what the day came to, shown in each volunteer's recap and in the calm list of people who follow the nonprofit. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "What the day came to" %} · {{ event.title }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'belonging/belonging.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "What the day came to" %}</h1>
+<p class="auth-intro">{% blocktranslate trimmed with title=event.title %}{{ title }}: add one number and what it counts, for example 600 and "meals packed". Volunteers who checked out see it in their recap, and people who follow your nonprofit see it in their calm list. Better Volunteer does not check it and says that your team reports it.{% endblocktranslate %}</p>
+{% if not ended %}<p class="day-notice" role="status">{% translate "You can add this once the day has ended." %}</p>
+{% elif can_edit %}<section class="panel" aria-labelledby="outcome-title">
+  <h2 id="outcome-title">{% translate "The number" %}</h2>
+  <form class="form" method="post" action="{% url 'belonging:outcome' org=org.slug pk=event.pk %}">
+    {% csrf_token %}
+    <div class="field"><label for="outcome-count">{% translate "Number" %}</label>
+    <input id="outcome-count" name="count" type="number" inputmode="numeric" min="1" max="{{ count_max }}" value="{{ outcome.count|default_if_none:'' }}" required></div>
+    <div class="field"><label for="outcome-what">{% translate "What it counts" %}</label>
+    <input id="outcome-what" name="what" type="text" maxlength="{{ label_max }}" value="{{ outcome.what|default:'' }}" required>
+    <p class="help">{% translate "Words only, for example: meals packed." %}</p></div>
+    <button class="btn btn-primary" type="submit">{% translate "Save" %}</button>
+  </form>
+  {% if outcome %}<form class="form" method="post" action="{% url 'belonging:outcome' org=org.slug pk=event.pk %}">{% csrf_token %}<button class="btn btn-outline" type="submit" name="remove" value="1">{% translate "Take the number away" %}</button></form>{% endif %}
+</section>
+{% else %}<p>{% if outcome %}{% blocktranslate trimmed with number=outcome.count what=outcome.what %}Reported: {{ number }} {{ what }}.{% endblocktranslate %}{% else %}{% translate "Nothing has been reported for this day yet." %}{% endif %} {% translate "Only your owners, admins and coordinators can change it." %}</p>{% endif %}
+<p class="aside"><a href="{% url 'events:edit' org=org.slug pk=event.pk %}">{% translate "Back to the day" %}</a></p>
+{% endblock %}

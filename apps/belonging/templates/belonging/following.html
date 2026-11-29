@@ -1,0 +1,26 @@
+{# Following and going (SO2): the nonprofits a member follows, and whether connections who chose the same can see which days they are going to. Always the member's own page. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Following" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'belonging/belonging.css' %}">{% endblock %}
+{% block main_class %}bl-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <h1 id="page-title">{% translate "Following" %}</h1>
+  <p class="lead">{% translate "The nonprofits you follow and who sees which days you are going to. Only you see this page." %}</p>
+</section>
+{% if follow_on %}<section class="section" aria-labelledby="orgs-title">
+  <h2 id="orgs-title">{% translate "Nonprofits you follow" %}</h2>
+  {% if orgs %}<ul class="bl-rows">{% for org in orgs %}<li><a href="{{ org.get_absolute_url }}">{{ org.name }}</a>
+    <form method="post" action="{% url 'belonging:unfollow' org=org.slug %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'belonging:following' %}"><button class="btn btn-outline" type="submit">{% translate "Stop following" %}<span class="visually-hidden"> {{ org.name }}</span></button></form></li>{% endfor %}</ul>
+  {% else %}<p>{% translate "You do not follow a nonprofit yet. Open a nonprofit's page and press Follow." %}</p>{% endif %}
+  <p class="help">{% translate "A nonprofit never sees who follows it, and never how many." %}</p>
+</section>{% endif %}
+{% if going_on %}<section class="section" aria-labelledby="going-title">
+  <h2 id="going-title">{% translate "Going to a day" %}</h2>
+  <p>{% if shows_going %}{% translate "On: connections who also turned this on can see how many of their connections are going to a day. They never see names." %}{% else %}{% translate "Off: nobody sees which days you are going to. Turn it on to see how many of your connections are going to a day, and to let them see it about you." %}{% endif %}</p>
+  <form method="post" action="{% url 'belonging:going' %}">{% csrf_token %}<input type="hidden" name="show" value="{% if shows_going %}0{% else %}1{% endif %}"><button class="btn btn-outline" type="submit">{% if shows_going %}{% translate "Turn it off" %}{% else %}{% translate "Turn it on" %}{% endif %}</button></form>
+</section>{% endif %}
+{% if calm_on %}<p class="aside"><a href="{% url 'belonging:calm' %}">{% translate "Open your calm list" %}</a></p>{% endif %}
+{% endblock %}

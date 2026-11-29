@@ -1,0 +1,47 @@
+{# The chat of one volunteer day (SO2): only for the people signed up for it, open from 48 hours before the day until it ends, then readable for 72 hours. Report and a silent block on every message of someone else. Plain forms, no JavaScript. #}
+{% extends "core/base.html" %}
+{% load i18n static tz %}
+{% block title %}{% translate "Day chat" %} · {{ event.title }} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'belonging/belonging.css' %}">{% endblock %}
+{% block main_class %}bl-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow"><a href="{% url 'events:detail' pk=event.pk %}">{{ event.title }}</a></p>
+  <h1 id="page-title">{% translate "Day chat" %}</h1>
+  <p class="lead">{% blocktranslate trimmed with hours=opens %}Only the people signed up for this day can read and write here. It opens {{ hours }} hours before the day and is for the day only.{% endblocktranslate %}</p>
+</section>
+<section class="section bl-section" aria-labelledby="room-title">
+  <h2 id="room-title" class="visually-hidden">{% translate "Messages" %}</h2>
+  {% timezone event.timezone %}
+  {% if win.state == "early" %}<p class="day-notice" role="status">{% blocktranslate trimmed with when=win.opens_at|date:"j M, H:i" %}The chat opens on <bdi>{{ when }}</bdi>.{% endblocktranslate %}</p>
+  {% elif win.state == "closed" %}<p class="day-notice" role="status">{% translate "This chat has closed." %}</p>
+  {% else %}
+  {% if win.state == "read_only" %}<p class="day-notice" role="status">{% blocktranslate trimmed with when=win.closes_at|date:"j M, H:i" %}The day has ended, so you can read but not write. The chat closes on <bdi>{{ when }}</bdi>.{% endblocktranslate %}</p>{% endif %}
+  {% if chat %}<ol class="bl-chat">{% for msg in chat %}<li class="card bl-msg{% if msg.mine %} bl-mine{% endif %}">
+    <p class="bl-msg-head"><strong>{{ msg.name }}</strong> <time datetime="{{ msg.when|date:'c' }}">{{ msg.when|date:"j M, H:i" }}</time></p>
+    <p class="bl-msg-body">{{ msg.body }}</p>
+    {% if not msg.mine %}<details class="bl-tools"><summary>{% translate "Report or block" %}<span class="visually-hidden"> {{ msg.name }}</span></summary>
+      <form class="form" method="post" action="{% url 'belonging:chat_report' event=event.pk message=msg.pk %}">{% csrf_token %}
+        <div class="field"><label for="why-{{ msg.pk }}">{% translate "Why do you report it?" %}</label>
+        <select id="why-{{ msg.pk }}" name="reason" required>{% for slug, label in reasons %}<option value="{{ slug }}">{{ label }}</option>{% endfor %}</select></div>
+        <button class="btn btn-outline" type="submit">{% translate "Report this message" %}</button>
+      </form>
+      <form method="post" action="{% url 'belonging:chat_block' event=event.pk message=msg.pk %}">{% csrf_token %}
+        <p class="help">{% translate "Blocking is private: this person is not told, and their messages stop appearing for you." %}</p>
+        <button class="btn btn-outline" type="submit">{% translate "Block this person" %}</button>
+      </form>
+    </details>{% endif %}
+  </li>{% endfor %}</ol>
+  {% else %}<p>{% translate "No messages yet." %}</p>{% endif %}
+  {% if can_write %}<form class="form bl-write" method="post" action="{% url 'belonging:chat' event=event.pk %}">{% csrf_token %}
+    <div class="field"><label for="chat-body">{% translate "Your message" %}</label>
+    <textarea id="chat-body" name="body" rows="3" maxlength="{{ max_chars }}" required>{{ draft }}</textarea>
+    <p class="help">{% translate "Be kind. No links, and never share a phone number or an address. Everyone signed up for this day can read it." %}</p></div>
+    <button class="btn btn-primary" type="submit">{% translate "Send" %}</button>
+  </form>{% endif %}
+  {% endif %}
+  {% endtimezone %}
+</section>
+<p class="aside"><a href="{% url 'events:detail' pk=event.pk %}">{% translate "Back to the day" %}</a></p>
+{% endblock %}

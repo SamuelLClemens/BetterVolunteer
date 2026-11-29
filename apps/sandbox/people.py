@@ -114,6 +114,15 @@ PEOPLE = [
         "US",
         "Brooklyn",
     ),
+    Person(
+        "remy",
+        "Volunteer after a day",
+        "Recaps, kudos, day chat, following and the calm list: a recap with people met, a chat that is open and one that is read only.",
+        "remy.recap@example.com",
+        "Remy Recap",
+        "US",
+        "Brooklyn",
+    ),
 ]
 
 # Supporting cast (also made up): volunteers and owners who fill the world around the six.
@@ -212,6 +221,12 @@ EXTRAS += [
     Person("priya", "Volunteer", "", "priya.patel@example.com", "Priya Patel", "US", "Brooklyn"),
     Person("marco", "Volunteer", "", "marco.silva@example.com", "Marco Silva", "US", "Brooklyn"),
     Person("tess", "Volunteer", "", "tess.tran@example.com", "Tess Tran", "US", "Brooklyn"),
+]
+
+# SO2: Remy's two fellow volunteers at Brooklyn Neighbors Pantry; each has three hours verified on one made-up day, under the eight that make a member Active (apps/sandbox/seeds/s78_belonging.py).
+EXTRAS += [
+    Person("ines", "Volunteer", "", "ines.ortiz@example.com", "Ines Ortiz", "US", "Brooklyn"),
+    Person("omar", "Volunteer", "", "omar.haddad@example.com", "Omar Haddad", "US", "Brooklyn"),
 ]
 
 BY_KEY = {p.key: p for p in [*PEOPLE, *EXTRAS]}

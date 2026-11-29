@@ -1,0 +1,14 @@
+{# One person met on a day, with one-tap kudos (SO2). The card is the one of People you may have met: a name and a fruit level, shown only because the person opted in. Include with `person` ({card, sent}), `event`, `kudos_on` and `kinds`. #}
+{% load i18n %}<li class="card person{% if person.card.level.number %} level-{{ person.card.level.number }}{% endif %}">
+  <span class="person-avatar" aria-hidden="true">{% if person.card.initials %}{{ person.card.initials }}{% else %}{% include "core/_icon.html" with name="user" %}{% endif %}</span>
+  <div class="person-who">
+    <p class="person-name">{{ person.card.name }}</p>
+    {% if person.card.level.number %}{% include "levels/_badge.html" with level=person.card.level locked=False %}{% endif %}
+  </div>
+  <div class="person-actions">
+    {% if person.sent %}<p class="chip">{% blocktranslate trimmed with kind=person.sent %}Kudos sent: {{ kind }}{% endblocktranslate %}</p>
+    {% elif kudos_on %}<details class="bl-kudos"><summary class="btn btn-outline">{% translate "Send kudos" %}<span class="visually-hidden"> {{ person.card.name }}</span></summary>
+      <form class="bl-kinds" method="post" action="{% url 'belonging:kudos' event=event.pk code=person.card.code %}">{% csrf_token %}{% for slug, label in kinds %}<button class="btn btn-outline" type="submit" name="kind" value="{{ slug }}">{{ label }}</button>{% endfor %}</form>
+    </details>{% endif %}
+  </div>
+</li>

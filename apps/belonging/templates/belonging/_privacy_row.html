@@ -1,0 +1,2 @@
+{# The row of Settings > Privacy about recaps, following and going (SO2). Drawn by {% privacy_row %}. #}
+{% load i18n %}{% if show %}<li class="list-row">{% if link %}<a href="{% url 'belonging:following' %}">{% translate "Recaps, following and going" %}</a>{% else %}<span>{% translate "Recaps" %}</span>{% endif %}<small>{% translate "A recap is yours alone unless you share it with your connections. Nobody sees which days you are going to unless you turn it on. A nonprofit never sees who follows it." %}</small></li>{% endif %}

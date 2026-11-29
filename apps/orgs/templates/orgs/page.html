@@ -1,16 +1,16 @@
 {# An organization's public page: name, summary, about, where it is and its website; volunteer days and rewards fill in as their slices arrive. #}
 {% extends "core/base.html" %}
-{% load i18n static ratings messaging_tags sponsor_slots gethelp %}
+{% load i18n static ratings messaging_tags sponsor_slots gethelp belonging_parts %}
 {% block title %}{{ org.name }} · {{ block.super }}{% endblock %}
 {% block description %}{{ org.summary|default:org.name }}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}"><link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'ratings/ratings.css' %}"><link rel="stylesheet" href="{% static 'orgs/rich.css' %}">{% if org.kind == "business" %}<link rel="stylesheet" href="{% static 'bizpage/bizpage.css' %}"><link rel="stylesheet" href="{% static 'company/company.css' %}">{% endif %}{% help_styles org %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}"><link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'ratings/ratings.css' %}"><link rel="stylesheet" href="{% static 'orgs/rich.css' %}">{% if org.kind == "business" %}<link rel="stylesheet" href="{% static 'bizpage/bizpage.css' %}"><link rel="stylesheet" href="{% static 'company/company.css' %}">{% endif %}{% help_styles org %}{% belonging_styles %}{% endblock %}
 {% block content %}
 <section class="page-head {% if org.kind == 'nonprofit' %}for-nonprofits{% else %}for-businesses{% endif %}" aria-labelledby="page-title">
   {% if extras and extras.logo %}<div class="org-mark"><img class="org-logo" src="{{ extras.logo }}" alt="" width="80" height="80" decoding="async"></div>{% endif %}
   <p class="eyebrow">{% if org.kind == "nonprofit" %}{% translate "Nonprofit" %}{% else %}{% translate "Business" %}{% endif %}{% if extras and extras.tier %} {% include "bizpage/_badge.html" with tier=extras.tier %}{% endif %}</p>
   <h1 id="page-title">{{ org.name }}</h1>
   {% if org.summary %}<p class="lead">{{ org.summary }}</p>{% endif %}
-  {% if role %}<div class="actions"><a class="btn btn-primary" href="{% url 'orgs:dashboard' org=org.slug %}">{% translate "Open the dashboard" %}</a></div>{% else %}<div class="actions">{% message_org org %}</div>{% endif %}
+  {% if role %}<div class="actions"><a class="btn btn-primary" href="{% url 'orgs:dashboard' org=org.slug %}">{% translate "Open the dashboard" %}</a></div>{% else %}<div class="actions">{% message_org org %}</div>{% follow_button org %}{% endif %}
 </section>
 {% if not org.is_approved %}<p class="notice" role="status">{% translate "Only your team can see this page until it is approved." %}</p>{% endif %}
 
