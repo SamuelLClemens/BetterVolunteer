@@ -32,12 +32,13 @@ Built 2026-11-29 by a build session (Sonnet, chosen by the owner through AskUser
 - An inclusion tag used by a partial must return every name the partial reads (`follow_button` first returned `follow_org` only: `NoReverseMatch` with an empty slug).
 - A boolean in a new `data/*.json` must be in `data/sandbox/overrides.json`, forced ON or excluded with a reason (`minors_enabled`, `chat_links_allowed`).
 - `HourEntry` has one active entry per person and day, so the seeded finished day is 30 hours back: Remy's live check-out today is on another calendar day.
-- The brief's first-run clock: today (a Sunday near a month's end) one existing test failed on a clean `origin/main` (`test_calendar.py::test_today_is_marked_once_and_the_current_month_is_the_default`), not related to SO2.
+- Seeded verified hours at a nonprofit in a launch metro move GM2's monthly thermometer (its test asserts 24 hours for New York) and depend on the calendar month: the first version hosted the days at Brooklyn Neighbors Pantry and made it 33. The days are at a new nonprofit in Austin, which is in no metro. Another slice's seed tests are found only by a whole-suite run after merging main.
+- The first-run clock: on 2026-11-29 (a Sunday near a month's end) one existing test failed on a clean `origin/main` (`test_calendar.py::test_today_is_marked_once_and_the_current_month_is_the_default`); main made it date-proof afterwards.
 
 ## Sandbox
-- Remy Recap (a test person, Brooklyn) and Ines Ortiz and Omar Haddad (supporting cast) have 3 verified hours each on "Evening coat sort" at Brooklyn Neighbors Pantry, which ended 27 hours before the Reset; "Pantry open house" runs from 1 hour before to 11 hours after the Reset (`apps/sandbox/seeds/s78_belonging.py`). Nobody who existed before got an hour, and a test proves the Clock's "released 4, held 6" and the ledger replay are unchanged.
+- Remy Recap (a test person, Austin) and Ines Ortiz and Omar Haddad (supporting cast) have 3 verified hours each on "Evening coat sort" at Austin Neighbors Closet (a new made-up nonprofit owned by Ada Closet, in no launch metro), which ended 27 hours before the Reset; "Closet open house" runs from 1 hour before to 11 hours after the Reset (`apps/sandbox/seeds/s78_belonging.py`). Nobody who existed before got an hour, and a test proves the Clock's "released 4, held 6" and the ledger replay are unchanged.
 - Remy checked in without location 40 minutes before the Reset, so pressing Check out on the running day (over 15 minutes) makes a recap and its notice; a check-out under 15 minutes records no hours and makes no recap.
-- "Pantry open house" is one more open day in the United States: Explore, Find and some members' suggested days count one more (pages compared before and after the seed; the measures page and the team's pages are unchanged).
+- "Closet open house" is one more open day in the United States: Explore, Find and some members' suggested days count one more, and the Log hours form lists the closet (pages compared between a control database without the seed and one with it; the measures page, Cora's pages and the nonprofit list are unchanged).
 - Kudos from Ines and Omar to Remy are seeded so the receiving side can be seen (they never sign in).
 
 ## Numbers

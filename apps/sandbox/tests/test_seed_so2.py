@@ -20,7 +20,7 @@ from apps.sandbox.people import BY_KEY, PEOPLE
 
 pytestmark = pytest.mark.django_db
 NEW = ("remy", "ines", "omar")
-DAYS = ("Evening coat sort", "Pantry open house")
+DAYS = ("Evening coat sort", "Closet open house")
 
 
 @pytest.fixture
@@ -69,7 +69,7 @@ def test_the_finished_day_holds_the_recap_the_number_and_a_read_only_chat(forced
 
 
 def test_the_running_day_has_an_open_chat_and_the_three_signed_up(forced, seeded):
-    running = day("Pantry open house")
+    running = day("Closet open house")
     assert chat.window(running).state == chat.OPEN
     assert ChatMessage.objects.filter(event=running).count() == 2
     assert {row.user.email for row in running.signups.select_related("user")} == {
@@ -85,16 +85,16 @@ def test_the_running_day_has_an_open_chat_and_the_three_signed_up(forced, seeded
     )
 
 
-def test_remy_met_the_others_and_follows_the_pantry(forced, seeded):
+def test_remy_met_the_others_and_follows_the_closet(forced, seeded):
     cards = people.met_on(person("remy"), day("Evening coat sort"))
     assert sorted(card.name for card in cards) == ["Ines Ortiz", "Omar Haddad"]
     assert OrgFollow.objects.filter(
-        user=person("remy"), org__name="Brooklyn Neighbors Pantry"
+        user=person("remy"), org__name="Austin Neighbors Closet"
     ).exists()
 
 
 def test_going_shows_after_remy_chooses_it(forced, seeded):
-    running = day("Pantry open house")
+    running = day("Closet open house")
     assert follows.going_count(person("remy"), running) == 0
     follows.set_going(person("remy"), True)
     assert follows.going_count(person("remy"), running) == 2
@@ -105,9 +105,9 @@ def test_the_calm_list_of_remy_holds_each_kind_of_item_and_ends(forced, seeded, 
     text = " ".join(entry.text for entry in page.entries)
     for words in (
         "Evening coat sort",
-        "Ines Ortiz volunteered with Brooklyn Neighbors Pantry",
+        "Ines Ortiz volunteered with Austin Neighbors Closet",
         "reports: 46 coats sorted",
-        "posted a volunteer day: Pantry open house",
+        "posted a volunteer day: Closet open house",
     ):
         assert words in text
     web.force_login(person("remy"))

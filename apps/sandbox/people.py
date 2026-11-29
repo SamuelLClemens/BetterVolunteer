@@ -121,7 +121,7 @@ PEOPLE = [
         "remy.recap@example.com",
         "Remy Recap",
         "US",
-        "Brooklyn",
+        "Austin",
     ),
 ]
 
@@ -223,10 +223,20 @@ EXTRAS += [
     Person("tess", "Volunteer", "", "tess.tran@example.com", "Tess Tran", "US", "Brooklyn"),
 ]
 
-# SO2: Remy's two fellow volunteers at Brooklyn Neighbors Pantry; each has three hours verified on one made-up day, under the eight that make a member Active (apps/sandbox/seeds/s78_belonging.py).
+# SO2: Remy's two fellow volunteers and the owner of Austin Neighbors Closet, a made-up nonprofit in Austin (in no launch metro, so no thermometer or metro number moves); each volunteer has three hours verified on one made-up day, under the eight that make a member Active (apps/sandbox/seeds/s78_belonging.py).
 EXTRAS += [
-    Person("ines", "Volunteer", "", "ines.ortiz@example.com", "Ines Ortiz", "US", "Brooklyn"),
-    Person("omar", "Volunteer", "", "omar.haddad@example.com", "Omar Haddad", "US", "Brooklyn"),
+    Person("ines", "Volunteer", "", "ines.ortiz@example.com", "Ines Ortiz", "US", "Austin"),
+    Person("omar", "Volunteer", "", "omar.haddad@example.com", "Omar Haddad", "US", "Austin"),
+    Person(
+        "ada",
+        "Closet owner",
+        "",
+        "ada.closet@example.com",
+        "Ada Closet",
+        "US",
+        "Austin",
+        start="nonprofit",
+    ),
 ]
 
 # GM2: twelve neighbours in Brooklyn whose verified hours fill the New York thermometer (apps/sandbox/seeds/s79_goals.py). They never sign in.

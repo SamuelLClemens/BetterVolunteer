@@ -1,4 +1,4 @@
-"""Seed: recaps, kudos, day chat, following and the calm list (SO2). Remy Recap (a test person) worked "Evening coat sort" at Brooklyn Neighbors Pantry, which ended 27 hours ago, with Ines Ortiz and Omar Haddad (supporting cast, they never sign in): each has three hours verified, a check-out and a recap, the three chose People you may have met, the team reported 46 coats sorted, Ines shared her recap with her connections, Ines and Omar sent Remy kudos and the day's chat is read only. "Pantry open house" is running now: the three are signed up, its chat is open with two messages, and Remy checked in 40 minutes ago, so pressing Check out meets a recap made at check-out. Remy is connected to Ines and Omar, who show that they are going, and follows the pantry. Nobody who existed before gets an hour and each new person has 3 hours, under the 8 that make a member Active, so the Clock's lines do not change."""
+"""Seed: recaps, kudos, day chat, following and the calm list (SO2). Remy Recap (a test person) worked "Evening coat sort" at Austin Neighbors Closet (a made-up nonprofit in Austin, which is in no launch metro, so no thermometer or metro number moves), which ended 27 hours ago, with Ines Ortiz and Omar Haddad (supporting cast, they never sign in): each has three hours verified, a check-out and a recap, the three chose People you may have met, the team reported 46 coats sorted, Ines shared her recap with her connections, Ines and Omar sent Remy kudos and the day's chat is read only. "Closet open house" is running now: the three are signed up, its chat is open with two messages, and Remy checked in 40 minutes ago, so pressing Check out meets a recap made at check-out. Remy is connected to Ines and Omar, who show that they are going, and follows the closet. Nobody who existed before gets an hour and each new person has 3 hours, under the 8 that make a member Active, so the Clock's lines do not change."""
 
 from datetime import timedelta
 from zoneinfo import ZoneInfo
@@ -11,13 +11,12 @@ from apps.belonging.models import Preference as GoingChoice
 from apps.checkin.models import CheckIn
 from apps.events.models import Event, SignUp
 from apps.hours.models import HourEntry
-from apps.orgs.models import Organization
 from apps.sandbox import helpers
 from apps.sandbox.registry import seed
 from apps.social import services as social
 
-PANTRY = "Brooklyn Neighbors Pantry"
-ZONE = "America/New_York"
+CLOSET = "Austin Neighbors Closet"
+ZONE = "America/Chicago"
 MINUTES = 180  # three hours each
 
 
@@ -31,12 +30,12 @@ def _day(org, title, start, end, places):
             "starts_at": start,
             "ends_at": end,
             "timezone": ZONE,
-            "venue_name": f"{PANTRY} hall",
+            "venue_name": f"{CLOSET} hall",
             "address": "1 Test Street",
-            "city": "Brooklyn",
+            "city": "Austin",
             "country": "US",
-            "latitude": 40.6782,
-            "longitude": -73.9442,
+            "latitude": 30.2672,
+            "longitude": -97.7431,
             "capacity": places,
             "status": "published",
             "created_by": org.memberships.first().user,
@@ -45,20 +44,20 @@ def _day(org, title, start, end, places):
     return found
 
 
-def _worked(person, day, pantry, rosa, shared="only_me"):
+def _worked(person, day, closet, ada, shared="only_me"):
     """The person signed up, worked the day, checked out, had three hours verified and has a recap of it."""
     SignUp.objects.get_or_create(event=day, user=person)
     entry, _made = HourEntry.objects.get_or_create(
         user=person,
         event=day,
         defaults={
-            "org": pantry,
+            "org": closet,
             "worked_on": day.starts_at.astimezone(ZoneInfo(ZONE)).date(),
             "minutes": MINUTES,
             "description": "Sorted coats",
             "source": "manual",
             "status": "verified",
-            "decided_by": rosa,
+            "decided_by": ada,
             "decided_at": day.ends_at,
         },
     )
@@ -91,27 +90,34 @@ def _say(day, author, body, when):
 
 @seed("Recaps, kudos, day chat, following and the calm list (SO2)", order=78)
 def belonging():
-    pantry = Organization.objects.get(name=PANTRY, kind="nonprofit")
-    rosa = pantry.memberships.first().user
+    closet = helpers.org(
+        "ada",
+        "nonprofit",
+        CLOSET,
+        "US",
+        "Austin",
+        "A made-up clothing closet for testing recaps and the day chat.",
+    )
+    ada = helpers.user("ada")
     remy, ines, omar = (helpers.user(key) for key in ("remy", "ines", "omar"))
     now = timezone.now()
     done = _day(
-        pantry, "Evening coat sort", now - timedelta(hours=30), now - timedelta(hours=27), 12
+        closet, "Evening coat sort", now - timedelta(hours=30), now - timedelta(hours=27), 12
     )
     running = _day(
-        pantry, "Pantry open house", now - timedelta(hours=1), now + timedelta(hours=11), 20
+        closet, "Closet open house", now - timedelta(hours=1), now + timedelta(hours=11), 20
     )
     for person in (remy, ines, omar):
         social.set_discoverable(person, True)
-    _worked(remy, done, pantry, rosa)
-    _worked(ines, done, pantry, rosa, shared="connections")
-    _worked(omar, done, pantry, rosa)
+    _worked(remy, done, closet, ada)
+    _worked(ines, done, closet, ada, shared="connections")
+    _worked(omar, done, closet, ada)
     Kudos.objects.get_or_create(
         giver=ines, receiver=remy, event=done, defaults={"kind": "teammate"}
     )
     Kudos.objects.get_or_create(giver=omar, receiver=remy, event=done, defaults={"kind": "thanks"})
     DayOutcome.objects.get_or_create(
-        event=done, defaults={"count": 46, "what": "coats sorted", "recorded_by": rosa}
+        event=done, defaults={"count": 46, "what": "coats sorted", "recorded_by": ada}
     )
     _say(
         done,
@@ -138,4 +144,4 @@ def belonging():
     for friend in (ines, omar):
         Connection.objects.get_or_create(asker=remy, asked=friend, defaults={"state": CONNECTED})
         GoingChoice.objects.update_or_create(user=friend, defaults={"show_going": True})
-    OrgFollow.objects.get_or_create(user=remy, org=pantry)
+    OrgFollow.objects.get_or_create(user=remy, org=closet)
