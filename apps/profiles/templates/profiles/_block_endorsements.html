@@ -1,0 +1,3 @@
+{# Profile block "endorsements" (PV1c registry): the audience chip in edit mode, then the endorsements while the viewer may see the Endorsements section. #}
+{% load ratings %}{% if editing %}<div class="section aud-alone">{% include "profiles/_chip.html" with chip=chips.endorsements back="edit" named=True %}</div>{% endif %}
+{% if "endorsements" in shown %}{% profile_endorsements profile.user owner_view %}{% endif %}

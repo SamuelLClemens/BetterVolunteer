@@ -48,6 +48,25 @@ class Profile(models.Model):
     banner = models.ForeignKey(
         "media.Image", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
     )
+    # How the member lays out their page (PV1c, apps/profiles/look.py): each an addition with a default that keeps today's page.
+    accent = models.CharField(
+        max_length=16, blank=True, default=""
+    )  # a key of look.ACCENTS; "" is the track's colour
+    avatar_pose = models.CharField(
+        max_length=20, blank=True, default=""
+    )  # a pose of the guide kit; "" is the photo or initials
+    block_order = models.JSONField(
+        default=list, blank=True
+    )  # block keys in the member's order; the rest follow in their own
+    hidden_blocks = models.JSONField(
+        default=list, blank=True
+    )  # block keys nobody else sees, whatever their audience
+    pin_kind = models.CharField(
+        max_length=16, blank=True, default=""
+    )  # a kind of look.PINS; "" is no highlight
+    pin_ref = models.CharField(
+        max_length=60, blank=True, default=""
+    )  # which one of that kind (a badge key)
 
     def __str__(self):
         return self.handle

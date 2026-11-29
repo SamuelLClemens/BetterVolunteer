@@ -1,0 +1,107 @@
+/* The accent colours a member may give their profile (PV1c, apps/profiles/look.py ACCENTS): data-accent on the profile, or on a swatch, sets the fill, the ink on it and the text colour that parts read (--accent*), as plain values so every browser draws them. Light values first; the dark ones follow the system's dark mode unless the page chose light, and the page's own dark choice. apps/profiles/tests/test_accents.py measures each pair in both themes (7:1 text, 3:1 edge). */
+[data-accent="leaf"] {
+  --accent: #175a2d;
+  --accent-text: #175a2d;
+  --on-accent: #ffffff;
+  --hover-tint: #000000;
+}
+
+[data-accent="plum"] {
+  --accent: #6a368b;
+  --accent-text: #6a368b;
+  --on-accent: #ffffff;
+  --hover-tint: #000000;
+}
+
+[data-accent="brick"] {
+  --accent: #90291e;
+  --accent-text: #90291e;
+  --on-accent: #ffffff;
+  --hover-tint: #000000;
+}
+
+[data-accent="teal"] {
+  --accent: #1a5656;
+  --accent-text: #1a5656;
+  --on-accent: #ffffff;
+  --hover-tint: #000000;
+}
+
+[data-accent="gold"] {
+  --accent: #684712;
+  --accent-text: #684712;
+  --on-accent: #ffffff;
+  --hover-tint: #000000;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-accent="leaf"] {
+    --accent: #68ca80;
+    --accent-text: #68ca80;
+    --on-accent: #07101c;
+    --hover-tint: #ffffff;
+  }
+
+  :root:not([data-theme="light"]) [data-accent="plum"] {
+    --accent: #d6a0fd;
+    --accent-text: #d6a0fd;
+    --on-accent: #07101c;
+    --hover-tint: #ffffff;
+  }
+
+  :root:not([data-theme="light"]) [data-accent="brick"] {
+    --accent: #fc9b8b;
+    --accent-text: #fc9b8b;
+    --on-accent: #07101c;
+    --hover-tint: #ffffff;
+  }
+
+  :root:not([data-theme="light"]) [data-accent="teal"] {
+    --accent: #00dede;
+    --accent-text: #00dede;
+    --on-accent: #07101c;
+    --hover-tint: #ffffff;
+  }
+
+  :root:not([data-theme="light"]) [data-accent="gold"] {
+    --accent: #eba941;
+    --accent-text: #eba941;
+    --on-accent: #07101c;
+    --hover-tint: #ffffff;
+  }
+}
+
+:root[data-theme="dark"] [data-accent="leaf"] {
+  --accent: #68ca80;
+  --accent-text: #68ca80;
+  --on-accent: #07101c;
+  --hover-tint: #ffffff;
+}
+
+:root[data-theme="dark"] [data-accent="plum"] {
+  --accent: #d6a0fd;
+  --accent-text: #d6a0fd;
+  --on-accent: #07101c;
+  --hover-tint: #ffffff;
+}
+
+:root[data-theme="dark"] [data-accent="brick"] {
+  --accent: #fc9b8b;
+  --accent-text: #fc9b8b;
+  --on-accent: #07101c;
+  --hover-tint: #ffffff;
+}
+
+:root[data-theme="dark"] [data-accent="teal"] {
+  --accent: #00dede;
+  --accent-text: #00dede;
+  --on-accent: #07101c;
+  --hover-tint: #ffffff;
+}
+
+:root[data-theme="dark"] [data-accent="gold"] {
+  --accent: #eba941;
+  --accent-text: #eba941;
+  --on-accent: #07101c;
+  --hover-tint: #ffffff;
+}

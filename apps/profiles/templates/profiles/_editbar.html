@@ -1,5 +1,6 @@
-{# The bar on top of edit mode (PV1b): what the chips do, and Done back to the plain page. #}
+{# The bar on top of edit mode (PV1b): what the chips do, the page that lays out the profile (PV1c), and Done back to the plain page. #}
 {% load i18n %}<div class="section edit-bar" role="note">
   <p>{% translate "Edit mode: open a chip to choose who sees that part." %}</p>
+  <a class="btn btn-ghost" href="{% url 'profiles:look' %}">{% translate "Colour, order and highlight" %}</a>
   <a class="btn btn-primary" href="{% url 'profiles:me' %}">{% translate "Done" %}</a>
 </div>

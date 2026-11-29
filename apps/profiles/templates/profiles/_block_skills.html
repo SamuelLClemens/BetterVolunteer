@@ -1,0 +1,3 @@
+{# Profile block "skills" (PV1c registry): the audience chip in edit mode, then the skills list while the viewer may see the Skills section. #}
+{% load skills_tags %}{% if editing %}<div class="section aud-alone">{% include "profiles/_chip.html" with chip=chips.skills back="edit" named=True %}</div>{% endif %}
+{% if "skills" in shown %}{% profile_skills profile.user owner_view %}{% endif %}

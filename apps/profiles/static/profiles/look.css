@@ -1,0 +1,110 @@
+/* Lay out your profile (PV1c): the choices of /profile/look/ (swatches, poses, the parts with their buttons), the guide pose in the avatar circle, the pinned highlight and the owner's note over a hidden part. Logical properties only. */
+.look-form fieldset {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-3);
+  padding: 0;
+  border: 0;
+}
+
+.look-form legend {
+  margin-block-end: var(--s-2);
+  font-weight: 700;
+}
+
+.look-choice {
+  display: flex;
+  gap: var(--s-2);
+  align-items: center;
+  min-block-size: 44px; /* a thumb-sized row at 375 px */
+}
+
+.look-swatch {
+  flex: none;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.look-pose .mascot {
+  --mascot-size: 4rem;
+}
+
+.look-blocks .list-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.look-block-name {
+  font-weight: 700;
+}
+
+.look-moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+}
+
+.look-moves .btn {
+  min-block-size: 44px;
+}
+
+.look-moves .btn:disabled {
+  opacity: 0.45;
+}
+
+.look-hidden-chip,
+.look-hidden-note {
+  color: var(--text-muted);
+}
+
+.look-hidden-note {
+  display: flex;
+  gap: var(--s-2);
+  align-items: center;
+  margin-block-end: 0;
+  font-size: var(--fs-0);
+}
+
+.look-hidden-note .icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+}
+
+.look-note {
+  color: var(--text-muted);
+}
+
+.profile-mascot {
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.profile-mascot .mascot {
+  --mascot-size: 3.5rem;
+}
+
+.look-pin-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  align-items: center;
+  margin: 0;
+}
+
+.look-pin h2 .icon {
+  inline-size: 1.1em;
+  block-size: 1.1em;
+  fill: none;
+  stroke: var(--accent-text);
+  stroke-width: 2;
+  vertical-align: -0.15em;
+}

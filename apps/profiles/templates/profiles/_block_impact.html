@@ -1,0 +1,2 @@
+{# Profile block "impact" (PV1c registry): the member's own Impact panel (IM1), on their plain page only; nobody else ever sees it, so it cannot be hidden. #}
+{% load impact_tags %}{% if owner_view and not editing %}{% impact_panel %}{% endif %}

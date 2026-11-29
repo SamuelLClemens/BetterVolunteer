@@ -16,7 +16,7 @@ from django.views.decorators.http import require_http_methods, require_POST, req
 from apps.audience import connections
 from apps.media import encode
 
-from . import editor, pictures, sections, services, skilllist, viewcount
+from . import editor, look, pictures, sections, services, skilllist, viewcount
 from .models import PUBLIC
 
 
@@ -78,6 +78,11 @@ def _render(request, profile, owner_view, found=None, extra=None):
             found
         ),  # the widest section: who besides the owner may open the page
         "profile": profile,
+        # PV1c: the body in the member's order (each block only while its section is shown; the owner sees hidden ones marked), their colour, avatar pose and highlight
+        "blocks": look.page_blocks(profile, shown, is_owner and not preview),
+        "accent": look.accent_of(profile),
+        "avatar": look.avatar_of(profile, shown),
+        "pinned": look.pinned(profile, view, shown),
         "standing": view.standing,
         "owner_view": owner_view,
         "is_owner": is_owner,

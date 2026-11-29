@@ -101,6 +101,8 @@ def test_color_scheme_dark_is_declared_only_in_the_shared_rule():
     found = [
         str(path.relative_to(ROOT))
         for path in sheets()
-        if path.name not in allowed and re.search(r"color-scheme:\s*dark", path.read_text())
+        # the declaration only: the media feature prefers-color-scheme sets no scheme (accents.css reads it for plain dark values)
+        if path.name not in allowed
+        and re.search(r"(?<!prefers-)color-scheme:\s*dark", path.read_text())
     ]
     assert found == []
