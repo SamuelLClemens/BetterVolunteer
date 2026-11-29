@@ -98,7 +98,9 @@ def _connections_memories(user, market, since):
     if not people:
         return []
     rows = (
-        Memory.objects.filter(user_id__in=list(people), created_at__gte=since, hidden_at__isnull=True)
+        Memory.objects.filter(
+            user_id__in=list(people), created_at__gte=since, hidden_at__isnull=True
+        )
         .exclude(audience="only_me")
         .select_related("day", "org")
     )
@@ -116,7 +118,10 @@ def _connections_memories(user, market, since):
                 row.created_at,
                 _("A connection's memory"),
                 _("%(name)s shared a memory: %(snippet)s")
-                % {"name": people[row.user_id].display_name or _("A connection"), "snippet": snippet},
+                % {
+                    "name": people[row.user_id].display_name or _("A connection"),
+                    "snippet": snippet,
+                },
                 reverse("memories:detail", kwargs={"pk": row.pk}),
                 row.pk,
             )

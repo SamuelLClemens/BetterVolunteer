@@ -237,6 +237,23 @@ Right after a Reset. Sam Seasoned has 1,280 verified hours over 160 days and mad
 8. Sign in as Sam, open Notices. Expected: the same notice. Open the notice choices (`/en/settings/notices/`). Expected: "Your monthly impact" is ticked. Untick it and Save. Expected: no digest is made for him again (proved by `apps/profiles/tests/test_im1_digest.py`); the notice already made stays.
 The email keeps inside the day's ceiling (`data/notify.json`): the digest has its own daily number (20) and never uses the last 30 of the 60 emails, so it is proved by `apps/profiles/tests/test_im1_digest.py` with a ceiling of 3. The sandbox has no minor and the staff are never written to: `apps/profiles/tests/test_im1_digest.py` proves who is skipped.
 
+## The journal and photos (JR1)
+Right after a Reset. Remy Recap (Austin) has three entries about "Evening coat sort" at Austin Neighbors Closet: one Only me, one shared with connections (Ines Ortiz, Remy's connection, sees it) and one written a year ago today. Ada Closet, who runs the closet, has a second day, "Quiet room tidy", marked No photos by our team, with one verified hour. The four journal switches are forced ON in the sandbox and the minors switch is not. No photo is stored; the steps below add one. Use any small made-up picture, never a real person's.
+1. Sign in as Remy and open `/en/home/`. Expected: a card "One year ago today" with the words "A year ago I first signed up." and Open.
+2. Open `/en/memories/`. Expected: "Memories" with Write an entry and three entries newest first, each with the date, "Austin Neighbors Closet" and a chip "Only me" or "My connections" (the year-ago one is Only me).
+3. Press "Write an entry", write "Test words for step three", leave the day empty and save. Expected: the new entry opens with the chip "Only me"; a new entry is never shared by default.
+4. On that entry press "Add a photo", choose a picture and press "Add photo". Expected: the photo shows under the words. Download it (right-click, save) and look at its details: no place, camera or time data is in the file.
+5. Under "Who sees this entry" choose "My connections" without ticking "Everyone shown in the photos agreed to it." and save. Expected: refused with "Tick that everyone shown agreed before sharing photos." Tick it and save. Expected: the chip changes to "My connections".
+6. Sign in as Ines Ortiz and open `/en/calm/`. Expected: a card "A connection's memory" with "Remy Recap shared a memory: Test words for step three" or the earlier shared entry's words, and Open. Open it. Expected: "A memory from Remy Recap", the words, the photo when step 5 shared it, and "Report this entry". Nothing shows Ines's own audience choice.
+7. Press "Report this entry", choose a reason and send. Expected: the thank-you page. Sign in as Remy and open the entry. Expected: it is still shown with no change (our team decides in the admin: Entry reports).
+8. Sign in as Nora Newcomer (not a connection of Remy) and open the address of Remy's shared entry. Expected: the "We cannot find that page" error, the same as for an entry that does not exist.
+9. Sign in as Remy, open the Only me entry and set Who sees this entry back to "Only me". Expected: the chip returns to "Only me" and the tick for photos is cleared. In Settings > Privacy a row "Memories" leads to the journal.
+10. Sign in as Ada Closet and write an entry; tie it to "Quiet room tidy" (the day with the No photos mark). Open it. Expected: no form to add a photo, and the note "This day takes no photos, so none can be added to this entry."
+11. As Ada, write a second entry with no day, add a photo to it, then press Edit and choose the day "Quiet room tidy". Expected: refused with "This day takes no photos. Remove the photos from the entry before tying it to this day."
+12. Open a Remy entry, press "Delete this entry", then "Delete the entry and its photos". Expected: back to the list, the entry and its photo gone, the others unchanged.
+13. Open `/he/memories/` (and again at 375 px). Expected: Hebrew words, the page right to left, the date and chips on the right, a photo and buttons within the screen, and no sideways scroll.
+14. Remove "journal_enabled" from the "memories" list in `data/sandbox/overrides.json`, restart the sandbox and reload. Expected: `/en/memories/` is the "We cannot find that page" error and the home card and the Settings row are gone.
+
 ## Hebrew and right to left
 1. Sign in as anyone at `/sandbox/`, then open `/he/`.
 2. Open Explore in Hebrew. Expected: the Israeli days (the Tel Aviv food bank) laid out right to left; a string with no Hebrew translation yet shows in English.
