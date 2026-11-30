@@ -79,6 +79,30 @@ def test_the_card_number_or_scan_names_the_person(volunteer):
         team.volunteer_for("nonsense")
 
 
+def test_the_address_a_camera_reads_from_the_card_names_the_person(volunteer):
+    """The card's QR holds an address, and the table screen's camera fills it in as read."""
+    card = services.card_for(volunteer)
+    link = reverse("card_print_check", args=[printcard.make_token(card)])
+    for scanned in (
+        f"https://example.org{link}",
+        f"http://localhost:8771{link}?x=1#top",
+        f"  https://example.org{link}/  ",
+        link,
+    ):
+        assert team.volunteer_for(scanned) == volunteer
+
+
+def test_an_address_with_a_forged_or_replaced_card_is_not_accepted(volunteer):
+    card = services.card_for(volunteer)
+    token = printcard.make_token(card)
+    with pytest.raises(RuleError):
+        team.volunteer_for(f"https://example.org/p/{token}x")
+    with pytest.raises(RuleError):
+        team.volunteer_for("https://example.org/p/")
+    with pytest.raises(RuleError):
+        team.volunteer_for("https://example.org/p/" + "a" * 400)
+
+
 def test_the_switch_off_refuses(monkeypatch, org, coordinator, volunteer):
     monkeypatch.setattr(paper, "settings", lambda: paper.Settings())
     day = running_day_for(org, volunteer)

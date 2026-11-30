@@ -15,6 +15,7 @@ from .models import Card, CardReissue
 
 SIGNING_PURPOSE = "levels.card.print.v1"  # not the salt of the 10-minute business token
 MAX_TOKEN_LENGTH = 100
+MAX_SCAN_LENGTH = 300  # a scanned card address: the site's address, a language prefix and the token
 
 
 @dataclass(frozen=True)
@@ -54,9 +55,19 @@ def team_sees(viewer, holder):
     )
 
 
-def card_of(text):
-    """The card a token or a typed number names, with its status: (card, "valid"|"replaced") or (None, "invalid")."""
+def token_in(text):
+    """The card token inside what a camera read from the card's QR (the address `.../p/<token>`, with a query or a closing slash) or the bare token; text without `/p/` comes back as it is."""
     text = (text or "").strip()
+    if len(text) > MAX_SCAN_LENGTH:
+        return ""
+    if "/p/" in text:
+        text = text.rsplit("/p/", 1)[1].split("?", 1)[0].split("#", 1)[0].rstrip("/")
+    return text
+
+
+def card_of(text):
+    """The card a token, a scanned card address or a typed number names, with its status: (card, "valid"|"replaced") or (None, "invalid")."""
+    text = token_in(text)
     if not text or len(text) > MAX_TOKEN_LENGTH:
         return None, "invalid"
     try:
