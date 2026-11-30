@@ -1,6 +1,6 @@
 {# Member home, laid out like the owner's Member mock-up: three columns on wide screens; on phones one column in the order profile header, Now and Next, Log hours, feed, calendar. #}
 {% extends "core/base.html" %}
-{% load i18n static memories_parts %}
+{% load i18n static memories_parts wa_invite %}
 {% block title %}{% translate "Home" %} · {{ block.super }}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'profiles/avatar.css' %}"><link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'levels/ladder.css' %}"><link rel="stylesheet" href="{% static 'profiles/thermo.css' %}"><link rel="stylesheet" href="{% static 'checkin/checkin.css' %}"><link rel="stylesheet" href="{% static 'home/home.css' %}"><link rel="stylesheet" href="{% static 'home/side.css' %}"><link rel="stylesheet" href="{% static 'home/feed.css' %}">{% if journey %}<link rel="stylesheet" href="{% static 'quests/quests.css' %}">{% endif %}{% memories_styles %}{% endblock %}
 {% block scripts %}<script src="{% static 'checkin/checkin.js' %}" defer></script>{% endblock %}
@@ -8,6 +8,7 @@
 {% block content %}
 {% include "home/_profile.html" %}
 {% include "home/_invites.html" %}
+{% wa_invite_site %}
 {% if home.is_new %}{% include "home/_welcome.html" %}{% endif %}
 {% include "home/_now_next.html" %}
 {% if journey %}{% include "quests/_home_card.html" %}{% endif %}
