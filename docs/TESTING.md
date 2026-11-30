@@ -291,3 +291,14 @@ Sign in as Sam Seasoned. Test at 375 px. Sam shares his hours with Public and hi
 7. Try 500 days. Expected: a message "Choose from 1 to 90 days" and no new link.
 8. Open `/he/professional/` (and again at 375 px). Expected: Hebrew text, right to left, tiles and bars reading from the right, chips and the Copy field aligned to the start.
 9. Set `record_link_enabled` to false in `data/professional.json` and reload. Expected: no Record links section; the old addresses show the 404 page. Put it back to true.
+
+## Talent search for businesses and nonprofits (TL1)
+Both switches are ON in the sandbox. Sam Seasoned is open to work and to nonprofit invitations and shows his hours, endorsements and badges with his name; the sandbox also holds a rating and a red flag about Sam (RT1). Maya Park has not opted in. Test at 375 px.
+1. Sign in as Bea Brewer (Sunrise Cafe) and open `/en/talent/find/sunrise-cafe/`. Expected: "Find people open to work", four filters (Skill, Cause, Verified hours at least, Area) and Sam Seasoned with his verified hours, skills and causes, endorsed skills and level. Maya Park is not listed. No rating, red flag, reliability score or note anywhere on the page, and no download button.
+2. Set "Verified hours, at least" to 100000 and press Search. Expected: "No member matches yet." Clear it.
+3. Under Sam, open "Send a message", write "We are hiring baristas." and press Send. Expected: "Sent." Sign in as Sam and open `/en/talent/`. Expected: the message from Sunrise Cafe under what reached him.
+4. As Sam, untick "Open to work" and press Save. Sign in as Bea again and reload the search. Expected: Sam is gone. Sign in as Sam and turn it back on.
+5. Sign in as Gus Gardener and open `/en/talent/find/riverside-garden-collective/`. Expected: "Find volunteers to invite", Sam listed with his declared skills too, and an "Invite to a role" form that asks for a role. Send four invitations to Sam with any role. Expected: the fourth says this member has had this week's invitations.
+6. As Maya Park (no organization), open `/en/talent/find/sunrise-cafe/`. Expected: 404 page.
+7. Open `/he/talent/` and `/he/talent/find/sunrise-cafe/` as Sam and as Bea (and again at 375 px). Expected: Hebrew text, right to left, filters and cards aligned to the start, no sideways scroll.
+8. Set `employer_search_enabled` to false in `data/talent.json` and restart. Expected: Bea's search is a 404 page and Sam's page shows no "Open to work" choice. Put it back to true.

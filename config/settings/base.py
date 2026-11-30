@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "apps.audience",  # PV1: who sees what (one rule, can_see), connections and their named lists
     "apps.profiles",
     "apps.professional",
+    "apps.talent",  # TL1: talent search for employers and nonprofits (both switches OFF)
     "apps.ratings",
     "apps.rewards",
     "apps.sponsors",

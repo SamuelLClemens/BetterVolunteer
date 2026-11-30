@@ -1,0 +1,29 @@
+{# An organization's talent search (TL1): the four filters (skill, cause, verified hours, area; never age, gender, religion, origin or disability), one page of members who opted in, and a message or invitation form under each. No download of any kind. Never indexed. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% if is_employer %}{% translate "Find people open to work" %}{% else %}{% translate "Find volunteers to invite" %}{% endif %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'professional/professional.css' %}"><link rel="stylesheet" href="{% static 'talent/talent.css' %}">{% endblock %}
+{% block main_class %}talent-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow">{{ org.name }}</p>
+  <h1 id="page-title">{% if is_employer %}{% translate "Find people open to work" %}{% else %}{% translate "Find volunteers to invite" %}{% endif %}</h1>
+  <p class="lead">{% translate "Only members who chose to be found appear here, and you see only what each chose to show. Ratings, red flags and reliability are never shown. Records cannot be downloaded, sold or passed on." %}</p>
+</section>
+<form class="card talent-filters" method="get" action="">
+  <p class="field"><label for="f_skill">{% translate "Skill" %}</label><select id="f_skill" name="skill"><option value="">{% translate "Any" %}</option>{% for gkey, glabel, items in skills %}<optgroup label="{{ glabel }}">{% for key, label in items %}<option value="{{ key }}"{% if key == filters.skill %} selected{% endif %}>{{ label }}</option>{% endfor %}</optgroup>{% endfor %}</select></p>
+  <p class="field"><label for="f_cause">{% translate "Cause" %}</label><select id="f_cause" name="cause"><option value="">{% translate "Any" %}</option>{% for key, label in causes %}<option value="{{ key }}"{% if key == filters.cause %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></p>
+  <p class="field"><label for="f_hours">{% translate "Verified hours, at least" %}</label><input id="f_hours" name="hours" type="number" inputmode="numeric" min="0" value="{% if filters.hours %}{{ filters.hours }}{% endif %}"></p>
+  <p class="field"><label for="f_area">{% translate "Area" %}</label><select id="f_area" name="area"><option value="">{% translate "Any" %}</option>{% for metro in areas %}<option value="{{ metro.id }}"{% if metro.id == filters.area %} selected{% endif %}>{{ metro.name }}</option>{% endfor %}</select></p>
+  <button class="btn btn-primary" type="submit">{% translate "Search" %}</button>
+</form>
+<section class="section" aria-labelledby="results-title">
+  <h2 id="results-title">{% translate "Members" %}</h2>
+  {% if not may_write %}<p class="help">{% translate "Prove your email address to send messages." %}</p>{% endif %}
+  <ul class="talent-results">{% for result in results %}{% include "talent/_result.html" %}
+  {% empty %}<li class="card help">{% translate "No member matches yet." %}</li>{% endfor %}</ul>
+  {% if next_query %}<p><a class="btn btn-outline" href="?{{ next_query }}">{% translate "More" %}</a></p>{% endif %}
+  <p class="profile-fineprint">{% if is_employer %}{% blocktranslate trimmed count most=most %}Your organization may send {{ most }} message a day.{% plural %}Your organization may send {{ most }} messages a day.{% endblocktranslate %}{% else %}{% blocktranslate trimmed count most=most %}A member receives {{ most }} invitation a week at most.{% plural %}A member receives {{ most }} invitations a week at most.{% endblocktranslate %}{% endif %}</p>
+</section>
+{% endblock %}
