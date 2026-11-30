@@ -1,9 +1,9 @@
 {# A volunteer day: when and where, places left, one primary action (join, add to calendar, or log in to join), and JobPosting markup. #}
 {% extends "core/base.html" %}
-{% load i18n static checkin sponsored_items crew_parts belonging_parts %}
+{% load i18n static checkin sponsored_items crew_parts belonging_parts socials_parts %}
 {% block title %}{{ event.title }} · {{ event.org.name }} · {{ block.super }}{% endblock %}
 {% block description %}{{ event.org.name }}: {{ event.description|default:event.title|truncatechars:150 }}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'checkin/checkin.css' %}">{% crew_styles %}{% belonging_styles %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'checkin/checkin.css' %}">{% crew_styles %}{% belonging_styles %}{% socials_styles %}{% endblock %}
 {% block scripts %}{% if user.is_authenticated %}<script src="{% static 'checkin/checkin.js' %}" defer></script>{% endif %}{% endblock %}
 {% block content %}
 <section class="page-head for-volunteers" aria-labelledby="page-title">
@@ -25,6 +25,7 @@
 {% sponsored_day event css="day-notice" %}
 {% crew_panel event %}
 {% belonging_panel event %}
+{% social_panel event %}
 {% if not event.org.is_approved %}<p class="day-notice" role="status">{% translate "Only your team can see this page until your organization is approved." %}</p>{% endif %}
 {% if ready_to_join and user.is_authenticated and open and not event.is_full %}<p class="day-notice" role="status">{% translate "You are signed in. Tap Join to take your place." %}</p>{% endif %}
 {% if joined and open %}<p class="day-notice" role="status">{% translate "You are signed up for this day." %}</p>{% endif %}

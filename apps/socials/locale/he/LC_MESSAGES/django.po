@@ -1,0 +1,269 @@
+#
+msgid ""
+msgstr ""
+"Language: he\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/socials/hosting.py
+msgid "%(what)s is too long (at most %(limit)d characters)."
+msgstr "%(what)s ארוך מדי (עד %(limit)d תווים)."
+
+#: apps/socials/hosting.py
+msgid "%(what)s may not contain a web address or an email address."
+msgstr "%(what)s לא יכול להכיל כתובת אתר או כתובת דוא״ל."
+
+#: apps/socials/hosting.py
+msgid "Only an owner or admin of a business with the pledge can host a social."
+msgstr "רק בעלים או מנהל של עסק שהתחייב להטבה יכולים לארח מפגש."
+
+#: apps/socials/hosting.py
+msgid "Pick one of the days in the list."
+msgstr "בחרו אחד מהימים שברשימה."
+
+#: apps/socials/hosting.py
+msgid "The social must start after the day ends and within %(hours)d hours of it, and not too soon."
+msgstr "המפגש חייב להתחיל אחרי סיום היום, בתוך %(hours)d שעות ממנו, ולא מוקדם מדי."
+
+#: apps/socials/hosting.py
+msgid "The place"
+msgstr "המקום"
+
+#: apps/socials/hosting.py
+msgid "Say where the social is."
+msgstr "כתבו היכן המפגש."
+
+#: apps/socials/hosting.py
+msgid "The size of a social is between %(low)d and %(high)d people."
+msgstr "גודל המפגש הוא בין %(low)d ל־%(high)d אנשים."
+
+#: apps/socials/hosting.py
+msgid "The offer"
+msgstr "ההצעה"
+
+#: apps/socials/hosting.py
+msgid "Offers are switched off."
+msgstr "הצעות כבויות."
+
+#: apps/socials/hosting.py
+msgid "Socials that serve alcohol are switched off."
+msgstr "מפגשים שמגישים בהם אלכוהול כבויים."
+
+#: apps/socials/hosting.py
+msgid "Your business already has a social for this day."
+msgstr "לעסק שלכם כבר יש מפגש ליום הזה."
+
+#: apps/socials/hosting.py
+msgid "That social is not yours to cancel."
+msgstr "המפגש הזה אינו שלכם לביטול."
+
+#: apps/socials/hosting.py
+msgid "That social is not yours to decide."
+msgstr "ההחלטה על המפגש הזה אינה שלכם."
+
+#: apps/socials/hosting.py
+msgid "This social was already decided."
+msgstr "כבר הוחלט על המפגש הזה."
+
+#: apps/socials/hosting.py
+msgid "This social has already started."
+msgstr "המפגש הזה כבר התחיל."
+
+#: apps/socials/invites.py
+msgid "This social is not available."
+msgstr "המפגש הזה אינו זמין."
+
+#: apps/socials/invites.py
+msgid "Only a crew that signed up for this day can be asked."
+msgstr "אפשר להזמין רק חבורה שנרשמה ליום הזה."
+
+#: apps/socials/manageviews.py
+msgid "Enter the date and time of the social."
+msgstr "הזינו את התאריך והשעה של המפגש."
+
+#: apps/socials/manageviews.py
+msgid "Pick a day and give the size of the social."
+msgstr "בחרו יום וציינו את גודל המפגש."
+
+#: apps/socials/manageviews.py
+msgid "Sent to the nonprofit. It shows to the people of the day once they accept."
+msgstr "נשלח לעמותה. הוא יוצג לאנשי היום לאחר שהיא תאשר."
+
+#: apps/socials/manageviews.py
+msgid "Nothing to do."
+msgstr "אין מה לעשות."
+
+#: apps/socials/manageviews.py
+msgid "The social is cancelled."
+msgstr "המפגש בוטל."
+
+#: apps/socials/manageviews.py
+msgid "Accepted. It shows to the people of the day."
+msgstr "אושר. הוא מוצג לאנשי היום."
+
+#: apps/socials/manageviews.py
+msgid "Declined."
+msgstr "נדחה."
+
+#: apps/socials/replies.py
+msgid "Choose going or not for me."
+msgstr "בחרו ״אבוא״ או ״לא בשבילי״."
+
+#: apps/socials/replies.py
+msgid "This social is full."
+msgstr "המפגש הזה מלא."
+
+#: apps/socials/templates/socials/_member.html
+msgid "After the day: a social"
+msgstr "אחרי היום: מפגש"
+
+#: apps/socials/templates/socials/_member.html
+msgid "Alcohol is served. Members of any age are never asked to drink."
+msgstr "מוגש אלכוהול. אף אחד, בכל גיל, אינו נדרש לשתות."
+
+#: apps/socials/templates/socials/_member.html
+msgid "Sponsored"
+msgstr "בחסות"
+
+#: apps/socials/templates/socials/_member.html
+msgid "You are going."
+msgstr "אתם מגיעים."
+
+#: apps/socials/templates/socials/_member.html
+msgid "I will come"
+msgstr "אבוא"
+
+#: apps/socials/templates/socials/_member.html
+msgid "Not for me"
+msgstr "לא בשבילי"
+
+#: apps/socials/templates/socials/_member.html
+msgid "Hosted by <strong>%(name)s</strong>"
+msgstr "מארח: <strong>%(name)s</strong>"
+
+#: apps/socials/templates/socials/_member.html
+msgid "Room for %(total)s person."
+msgid_plural "Room for %(total)s people."
+msgstr[0] "יש מקום לאדם אחד."
+msgstr[1] "יש מקום לשני אנשים."
+msgstr[2] "יש מקום ל־%(total)s אנשים."
+
+#: apps/socials/templates/socials/_member.html
+msgid "Ask my crew: %(name)s"
+msgstr "להזמין את החבורה שלי: %(name)s"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Socials"
+msgstr "מפגשים"
+
+#: apps/socials/templates/socials/manage.html
+msgid "After-good socials"
+msgstr "מפגשים אחרי המעשה הטוב"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Socials after your days"
+msgstr "מפגשים אחרי הימים שלכם"
+
+#: apps/socials/templates/socials/manage.html
+msgid "A social is a gathering you host after a volunteer day, for the people who were on that day. A nonprofit has to accept it first. Only people of that day see it, on the day's page and in their recap. You see how many are coming, never who: a number under 10 reads Fewer than 10."
+msgstr "מפגש הוא התכנסות שאתם מארחים אחרי יום התנדבות, לאנשים שהיו באותו יום. עמותה צריכה לאשר אותו קודם. רק אנשי היום רואים אותו, בדף היום ובסיכום שלהם. אתם רואים כמה מגיעים, אף פעם לא מי: מספר מתחת ל־10 מוצג כ״פחות מ־10״."
+
+#: apps/socials/templates/socials/manage.html
+msgid "Only a business with the pledge can host a social."
+msgstr "רק עסק שהתחייב להטבה יכול לארח מפגש."
+
+#: apps/socials/templates/socials/manage.html
+msgid "Day"
+msgstr "יום"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Starts (after the day ends)"
+msgstr "מתחיל (אחרי סיום היום)"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Where"
+msgstr "היכן"
+
+#: apps/socials/templates/socials/manage.html
+msgid "One line you offer (optional, plain words, no web address)"
+msgstr "שורה אחת שאתם מציעים (לא חובה, במילים פשוטות, בלי כתובת אתר)"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Alcohol is served"
+msgstr "מוגש אלכוהול"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Send to the nonprofit"
+msgstr "שליחה לעמותה"
+
+#: apps/socials/templates/socials/manage.html
+msgid "No day can host a social right now."
+msgstr "אף יום אינו יכול לארח מפגש כרגע."
+
+#: apps/socials/templates/socials/manage.html
+msgid "Only owners and admins can host a social."
+msgstr "רק בעלים ומנהלים יכולים לארח מפגש."
+
+#: apps/socials/templates/socials/manage.html
+msgid "Your socials"
+msgstr "המפגשים שלכם"
+
+#: apps/socials/templates/socials/manage.html
+msgid "People coming:"
+msgstr "מגיעים:"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Cancel"
+msgstr "ביטול"
+
+#: apps/socials/templates/socials/manage.html
+msgid "No socials yet."
+msgstr "עדיין אין מפגשים."
+
+#: apps/socials/templates/socials/manage.html
+msgid "Partner businesses may ask to host a social after one of your days. It shows to the people of that day only once you accept."
+msgstr "עסקים שותפים יכולים לבקש לארח מפגש אחרי אחד מהימים שלכם. הוא יוצג לאנשי היום רק לאחר שתאשרו."
+
+#: apps/socials/templates/socials/manage.html
+msgid "Offer:"
+msgstr "הצעה:"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Accept"
+msgstr "אישור"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Decline"
+msgstr "דחייה"
+
+#: apps/socials/templates/socials/manage.html
+msgid "No proposals yet."
+msgstr "עדיין אין הצעות."
+
+#: apps/socials/templates/socials/manage.html
+msgid "Back to your page settings"
+msgstr "חזרה להגדרות הדף שלכם"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Room for how many people (%(low)s to %(high)s)?"
+msgstr "מקום לכמה אנשים (%(low)s עד %(high)s)?"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Room for %(room)s"
+msgstr "מקום ל־%(room)s"
+
+#: apps/socials/templatetags/socials_parts.py
+msgid "Socials hosted after your days"
+msgstr "מפגשים שמתארחים אחרי הימים שלכם"
+
+#: apps/socials/views.py
+msgid "You are going. See you there."
+msgstr "אתם מגיעים. נתראה שם."
+
+#: apps/socials/views.py
+msgid "Done. This social will not show to you again."
+msgstr "בוצע. המפגש הזה לא יוצג לכם שוב."
+
+#: apps/socials/views.py
+msgid "Your crew is asked. They see it on the day's page."
+msgstr "החבורה שלכם הוזמנה. היא תראה זאת בדף היום."

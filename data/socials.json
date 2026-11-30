@@ -1,0 +1,17 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "Slice SO3 (docs/PLAN.md items 358 to 369): after-good socials a partner business hosts for the people of one volunteer day. Four switches, all OFF. socials_enabled: a business hosts a social and members see it (with it OFF there is no page, no write, no notice and no query). alcohol_enabled (item 360): a social may say alcohol is served; with it OFF a social with alcohol cannot be made and one that exists is not shown. sponsored_enabled (item 361): the one line a business offers (a perk) is shown, under the word Sponsored, to adults who have not bought ad-free. minors_enabled (item 362, and 86): a member under 18 uses none of it; no age is stored yet, so nobody is a minor today. capacity_min and capacity_max: the size limit a host may set. window_hours_after_day: a social starts after its day ends and at most this long after (a past day can host a social that has not started). lead_hours: a social must start at least this far from now. pick_days_ahead and pick_max: the days a business may pick. perk_max_chars and place_max_chars: the length of the one line and of the place. reply_keep_days: replies are deleted this many days after the social starts. A business is shown only counts of people, never fewer than 10 (apps/measures/rules.py FLOOR).",
+  "socials_enabled": false,
+  "alcohol_enabled": false,
+  "sponsored_enabled": false,
+  "minors_enabled": false,
+  "capacity_min": 4,
+  "capacity_max": 40,
+  "window_hours_after_day": 72,
+  "lead_hours": 2,
+  "pick_days_ahead": 60,
+  "pick_max": 40,
+  "perk_max_chars": 80,
+  "place_max_chars": 80,
+  "reply_keep_days": 30
+}

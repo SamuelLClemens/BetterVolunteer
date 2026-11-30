@@ -259,6 +259,19 @@ Right after a Reset. Remy Recap (Austin) has three entries about "Evening coat s
 13. Open `/he/memories/` (and again at 375 px). Expected: Hebrew words, the page right to left, the date and chips on the right, a photo and buttons within the screen, and no sideways scroll.
 14. Remove "journal_enabled" from the "memories" list in `data/sandbox/overrides.json`, restart the sandbox and reload. Expected: `/en/memories/` is Django's "Page not found (404)" page and the home card and the Settings row are gone.
 
+## After-good socials (SO3)
+Sign in as Rita (owner of Corner Bookshop, a partner business). The sandbox has one accepted social, after "Evening coat sort" of Austin Neighbors Closet, starting about 20 hours from now. Test at 375 px.
+1. Open `/en/o/corner-bookshop/manage/socials/` (find the slug under Rita's organization). Expected: a form to propose a social (the day, a start, a place, a size limit, one line, and an alcohol box only if `alcohol_enabled` is on); below, the accepted social with the number going shown as "Fewer than 10".
+2. Propose a social for another day with a start before that day ends. Expected: a message saying the social must start after the day ends, and nothing saved. Then propose a valid one (size 12). Expected: it lists as "Waiting for the nonprofit".
+3. Press Cancel on that proposal. Expected: it lists as "Cancelled by the business".
+4. Sign in as Ada (Austin Neighbors Closet). Open its team page `/en/o/austin-neighbors-closet/manage/socials/`. Expected: the proposals for its days, Accept and Decline buttons, and no names of any member.
+5. Sign in as Remy (was on the day, adult). Open the day page of "Evening coat sort". Expected: a card "After the day: a social" with the host, place, time, "Room for 10 people" and the buttons "I will come" and "Not for me". Press "I will come". Expected: "You are going." Sign in as Omar, press "Not for me" and reload. Expected: the card is gone for Omar and shows nowhere else.
+6. As Remy, open the recap of the day. Expected: the same social, and a button "Ask my crew: Closet regulars". Press it. Expected: "Your crew is asked. They see it on the day's page." Sign in as Ines and open Notices. Expected: one notice linking to the day; ask again as Remy and Ines still has one notice.
+7. As Maya Park (not on the day), open the same day page. Expected: no social and no hint of one.
+8. Set `sponsored_enabled` to true in `data/socials.json` and reload as Remy. Expected: the one line under the word "Sponsored". Put it back to false and reload. Expected: no line.
+9. Open `/he/` versions of the day page and the manage page (and again at 375 px). Expected: Hebrew text, right to left, buttons and fields aligned to the start, no sideways scroll.
+10. Set `socials_enabled` to false in `data/socials.json` and reload. Expected: no card, no recap line, and the manage page answers 404. Put it back to true.
+
 ## Hebrew and right to left
 1. Sign in as anyone at `/sandbox/`, then open `/he/`.
 2. Open Explore in Hebrew. Expected: the Israeli days (the Tel Aviv food bank) laid out right to left; a string with no Hebrew translation yet shows in English.

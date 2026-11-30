@@ -10,6 +10,8 @@ from apps.events import openings
 from apps.nearme.find import digest
 from apps.profiles import digest as impact_digest
 from apps.profiles import impactconfig, viewcount
+from apps.socials import config as socials
+from apps.socials import purge as socials_purge
 
 
 class Command(BaseCommand):
@@ -33,3 +35,7 @@ class Command(BaseCommand):
             deleted = day_chat.purge()
             if deleted:
                 self.stdout.write(f"{deleted} chat messages deleted")
+        if socials.socials_enabled():  # SO3: replies to socials that started long ago go here too
+            gone = socials_purge.run()
+            if gone:
+                self.stdout.write(f"{gone} socials replies deleted")
