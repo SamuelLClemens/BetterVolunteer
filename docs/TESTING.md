@@ -338,3 +338,13 @@ Both switches are ON in the sandbox. Sam Seasoned is open to work and to nonprof
 6. As Maya Park (no organization), open `/en/talent/find/sunrise-cafe/`. Expected: 404 page.
 7. Open `/he/talent/` and `/he/talent/find/sunrise-cafe/` as Sam and as Bea (and again at 375 px). Expected: Hebrew text, right to left, filters and cards aligned to the start, no sideways scroll.
 8. Set `employer_search_enabled` to false in `data/talent.json` and restart. Expected: Bea's search is a 404 page and Sam's page shows no "Open to work" choice. Put it back to true.
+
+## Every remaining page in the v3 look (B7b)
+Run the guard first: `uv run pytest apps/core/tests/test_b7b_parts.py`. Expected: 4 passed. Then look at each page at 375 and 1280 px, in light and dark, and again under `/he/`.
+1. Sign in as Sam Seasoned and open `/en/`. Expected: the feed is a short list of rows (picture and name, then the text and time), not speech bubbles; three rows show, "Show earlier updates" opens the rest, and the list ends with "You are caught up". The page is clearly shorter than before on a phone.
+2. On the same page, find the Log hours and Rewards buttons in the cards on the side. Expected: outlined buttons with no yellow, green or blue fill.
+3. Sign in as Cora Coordinator and open `/en/o/harvest-table-food-bank/manage/`. Expected: "Add a volunteer day" is the one filled button; "Pending logged hours" and the other actions are outlined; the pending count is a small round chip.
+4. Sign in as Bea Brewer and open `/en/o/sunrise-cafe/manage/`. Expected: "Sponsorship options" is the one filled button; the others are outlined.
+5. Open `/he/` and both dashboards under `/he/`. Expected: Hebrew text right to left, rows and chips aligned to the start, no sideways scroll.
+6. Open `/en/styleguide/directions/a/` as staff. Expected: a 404 page (the three look pages are gone).
+

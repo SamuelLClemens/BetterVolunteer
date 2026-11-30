@@ -60,7 +60,7 @@ def busy(org, django_user_model):
 def test_a_new_nonprofit_shows_zero_and_names_the_next_step(client, org, owner):
     html = page(client, owner, org)
     assert 'class="home-figure">0<' in html and "Total Better Volunteer hours registered" in html
-    assert "Pending logged hours" in html and 'class="btn-count">0<' in html
+    assert "Pending logged hours" in html and 'class="chip">0<' in html
     assert "You have overdue entries" not in html and "Categories" not in html
     assert "No volunteer day today." in html and "Post your first volunteer day" in html
     assert "Verified hours appear here" in html and "Your team" in html
@@ -70,7 +70,7 @@ def test_a_new_nonprofit_shows_zero_and_names_the_next_step(client, org, owner):
 def test_a_busy_nonprofit_shows_its_hours_days_and_causes(client, org, owner, busy):
     html = page(client, owner, org)
     assert 'class="home-figure">4<' in html  # 90 + 150 minutes
-    assert 'class="btn-count">2<' in html and "Overdue: 1" in html
+    assert 'class="chip">2<' in html and "Overdue: 1" in html
     assert "You have overdue entries" in html and "View overdue" in html
     assert "Pantry now" in html and "Signed up: 3" in html
     assert "Open the live check-in board" in html and "Park cleanup" in html

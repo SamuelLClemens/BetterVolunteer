@@ -6,6 +6,6 @@
   <form method="post" action="{% url 'hours:new' %}">
     {% csrf_token %}
     {% include "accounts/_fields.html" with form=log_form %}
-    <button class="btn btn-green" type="submit">{% translate "Log these hours" %}</button>
+    <button class="btn btn-outline" type="submit">{% translate "Log these hours" %}</button>
   </form>
 </details>

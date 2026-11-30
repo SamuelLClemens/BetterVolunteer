@@ -151,14 +151,14 @@ def test_verified_hours_update_member_home_and_the_dashboard(
     assert 'class="home-figure">0<' in client.get(reverse("home:index")).content.decode()
     client.force_login(owner)
     board = client.get(reverse("orgs:dashboard", kwargs={"org": org.slug})).content.decode()
-    assert 'class="btn-count">1<' in board
+    assert 'class="chip">1<' in board
     services.decide(member_of(org, coordinator), entry, "verified")
     client.force_login(volunteer)
     assert "2 h 15 min</bdi> verified" in client.get(reverse("home:index")).content.decode()
     client.force_login(owner)
     board = client.get(reverse("orgs:dashboard", kwargs={"org": org.slug})).content.decode()
     assert 'class="home-figure">2.25<' in board and "2 h 15 min</bdi> ·" in board
-    assert 'class="btn-count">0<' in board
+    assert 'class="chip">0<' in board
 
 
 @pytest.mark.parametrize("path", ["/he/hours/", "/he/hours/new/"])

@@ -6,8 +6,8 @@
     <p class="plan-name{% if not dash.plan_name %} is-none{% endif %}">{% if dash.plan_name %}{{ dash.plan_name }}{% else %}{% translate "No plan yet" %}{% endif %}</p>
   </div>
   <div class="home-tables">
-    {% if dash.plans_url %}<a class="btn btn-orange" href="{{ dash.plans_url }}">{% translate "Sponsorship options" %}</a>{% endif %}
-    {% if can_edit %}<a class="btn btn-blue" href="{% url "orgs:edit" org=org.slug %}">{% translate "Business profile" %}</a>{% endif %}
-    <a class="btn btn-blue" href="{% url "orgs:team" org=org.slug %}">{% translate "Team" %}</a>
+    {% if dash.plans_url %}<a class="btn btn-primary" href="{{ dash.plans_url }}">{% translate "Sponsorship options" %}</a>{% endif %}
+    {% if can_edit %}<a class="btn btn-outline" href="{% url "orgs:edit" org=org.slug %}">{% translate "Business profile" %}</a>{% endif %}
+    <a class="btn btn-outline" href="{% url "orgs:team" org=org.slug %}">{% translate "Team" %}</a>
   </div>
 </section>

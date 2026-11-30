@@ -187,7 +187,7 @@ def test_the_member_navigation_and_home_button_appear_by_themselves(member_with,
     member_with(40)
     assert 'href="/en/rewards/"' in client.get("/en/find/").content.decode()
     home = client.get("/en/home/").content.decode()
-    assert 'class="btn btn-yellow" href="/en/rewards/"' in home
+    assert 'class="btn btn-outline" href="/en/rewards/"' in home
 
 
 def test_the_hebrew_page_renders_right_to_left(member_with, client):
