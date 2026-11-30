@@ -19,6 +19,12 @@ def benefits_on():
     return config.enabled()
 
 
+@register.simple_tag
+def vouchers_are_on():
+    """True while the voucher pages are on: the Scan page points a cashier to the redeem page only then."""
+    return config.vouchers_enabled()
+
+
 @register.inclusion_tag("benefits/_for_you.html", takes_context=True)
 def for_you(context):
     """The member's units held for them, their claimed units to show at the counter and how many offers are open. While the engine is off only claimed units show, so nothing a member claimed is lost."""
@@ -28,6 +34,7 @@ def for_you(context):
         "section": section,
         "show": section is not None and (config.enabled() or bool(section.vouchers)),
         "pool_on": config.pool_enabled(),
+        "vouchers_on": config.vouchers_enabled(),
     }
 
 
@@ -42,6 +49,7 @@ def offers_panel(context, org):
         "rows": wall.rows(org) if show else [],
         "can_list": show and inventory.may_list(user, org),
         "approved": org.status == "approved",
+        "vouchers_on": config.vouchers_enabled(),
     }
 
 
