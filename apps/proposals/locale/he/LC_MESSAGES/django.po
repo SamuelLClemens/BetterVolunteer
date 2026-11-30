@@ -1,0 +1,246 @@
+#
+msgid ""
+msgstr ""
+"Language: he\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/proposals/forms.py
+msgid "Nonprofit that would host the day"
+msgstr "העמותה שתארח את היום"
+
+#: apps/proposals/forms.py
+msgid "Propose as"
+msgstr "הצעה בתור"
+
+#: apps/proposals/forms.py
+msgid "Myself"
+msgstr "אני עצמי"
+
+#: apps/proposals/forms.py
+msgid "Title"
+msgstr "כותרת"
+
+#: apps/proposals/forms.py
+msgid "What volunteers will do"
+msgstr "מה יעשו המתנדבים"
+
+#: apps/proposals/forms.py
+msgid "Time zone of the venue"
+msgstr "אזור הזמן של המקום"
+
+#: apps/proposals/forms.py
+msgid "Starts"
+msgstr "מתחיל"
+
+#: apps/proposals/forms.py
+msgid "Ends"
+msgstr "מסתיים"
+
+#: apps/proposals/forms.py
+msgid "Venue name"
+msgstr "שם המקום"
+
+#: apps/proposals/forms.py
+msgid "Street address"
+msgstr "כתובת"
+
+#: apps/proposals/forms.py
+msgid "City"
+msgstr "עיר"
+
+#: apps/proposals/forms.py
+msgid "Venue pin (latitude, longitude)"
+msgstr "סימון המקום (קו רוחב, קו אורך)"
+
+#: apps/proposals/forms.py
+msgid "In a maps app, press and hold the venue, then copy the two numbers."
+msgstr "באפליקציית מפות, לחצו לחיצה ארוכה על המקום והעתיקו את שני המספרים."
+
+#: apps/proposals/forms.py
+msgid "Check-in distance (metres)"
+msgstr "מרחק לכניסה (במטרים)"
+
+#: apps/proposals/forms.py
+msgid "Places"
+msgstr "מקומות"
+
+#: apps/proposals/forms.py
+msgid "The place is public and open to anyone (a park, a street, a hall with open doors)."
+msgstr "המקום ציבורי ופתוח לכל אדם (פארק, רחוב, אולם עם דלתות פתוחות)."
+
+#: apps/proposals/forms.py
+msgid "Your full name"
+msgstr "שמכם המלא"
+
+#: apps/proposals/forms.py
+msgid "Typing your name accepts the host statement above. It is saved with its version."
+msgstr "הקלדת שמכם מהווה קבלה של הצהרת המארח שלמעלה. היא נשמרת יחד עם גרסתה."
+
+#: apps/proposals/forms.py
+msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
+msgstr "הזינו שני מספרים כמו 32.0853, 34.7818 (קו רוחב ואחריו קו אורך)."
+
+#: apps/proposals/forms.py
+msgid "The day must end after it starts."
+msgstr "היום חייב להסתיים אחרי תחילתו."
+
+#: apps/proposals/forms.py
+msgid "A volunteer day lasts at most 24 hours."
+msgstr "יום התנדבות נמשך 24 שעות לכל היותר."
+
+#: apps/proposals/forms.py
+msgid "The day must start in the future."
+msgstr "היום חייב להתחיל בעתיד."
+
+#: apps/proposals/rules.py
+msgid "Confirm that you are 18 or older before you take part in this."
+msgstr "אשרו שאתם בני 18 ומעלה לפני שתשתתפו בזה."
+
+#: apps/proposals/rules.py
+msgid "You cannot propose a day for this business."
+msgstr "אי אפשר להציע יום עבור העסק הזה."
+
+#: apps/proposals/rules.py
+msgid "Proposing a day opens once you are an Active member."
+msgstr "הצעת יום נפתחת לאחר שתהיו חברים פעילים."
+
+#: apps/proposals/rules.py
+msgid "You already have %(count)d proposals waiting. Withdraw one or wait for an answer."
+msgstr "יש לכם כבר %(count)d הצעות שממתינות. משכו אחת או המתינו לתשובה."
+
+#: apps/proposals/rules.py
+msgid "Read and tick the risk statement before you join this day."
+msgstr "קראו וסמנו את הצהרת הסיכון לפני ההצטרפות ליום הזה."
+
+#: apps/proposals/services.py
+msgid "Only a claimed nonprofit can host a proposed day."
+msgstr "רק עמותה מאומתת יכולה לארח יום מוצע."
+
+#: apps/proposals/services.py
+msgid "Type your full name to accept the host statement."
+msgstr "הקלידו את שמכם המלא כדי לקבל את הצהרת המארח."
+
+#: apps/proposals/services.py
+msgid "The place must be in the host's country."
+msgstr "המקום חייב להיות במדינת המארח."
+
+#: apps/proposals/services.py
+msgid "Propose a day that starts later, so the host has time to answer."
+msgstr "הציעו יום שמתחיל מאוחר יותר, כדי שלמארח יהיה זמן להשיב."
+
+#: apps/proposals/services.py
+msgid "This proposal cannot be withdrawn."
+msgstr "אי אפשר למשוך את ההצעה הזו."
+
+#: apps/proposals/services.py
+msgid "This proposal is not waiting for you."
+msgstr "ההצעה הזו אינה ממתינה לכם."
+
+#: apps/proposals/services.py
+msgid "Your role cannot change volunteer days."
+msgstr "התפקיד שלכם אינו מאפשר לשנות ימי התנדבות."
+
+#: apps/proposals/services.py
+msgid "This day does not ask for a risk statement."
+msgstr "היום הזה אינו דורש הצהרת סיכון."
+
+#: apps/proposals/services.py
+msgid "This day cannot be reported here."
+msgstr "אי אפשר לדווח על היום הזה כאן."
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "You accepted this statement."
+msgstr "קיבלתם את ההצהרה הזו."
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "I am 18 or older and I take part at my own risk."
+msgstr "אני בן או בת 18 ומעלה ואני משתתף או משתתפת על אחריותי."
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "Accept and join"
+msgstr "קבלה והצטרפות"
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "Something wrong with this day? Tell staff (optional)"
+msgstr "משהו לא בסדר ביום הזה? ספרו לצוות (לא חובה)"
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "Report this day"
+msgstr "דיווח על היום הזה"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "My proposals"
+msgstr "ההצעות שלי"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "Propose a volunteer day"
+msgstr "הצעת יום התנדבות"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "Open the day"
+msgstr "פתיחת היום"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "Withdraw"
+msgstr "משיכה"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "You have not proposed a day yet."
+msgstr "עוד לא הצעתם יום."
+
+#: apps/proposals/templates/proposals/propose.html
+msgid "A claimed nonprofit reads your proposal. If it accepts, the day is posted under its name, with its check-in code and its team to verify the hours. You must be 18 or older, and the place must be public."
+msgstr "עמותה מאומתת קוראת את ההצעה שלכם. אם היא מקבלת, היום מתפרסם בשמה, עם קוד הכניסה שלו וצוות שמאמת את השעות. עליכם להיות בני 18 ומעלה, והמקום חייב להיות ציבורי."
+
+#: apps/proposals/templates/proposals/propose.html
+msgid "Send the proposal"
+msgstr "שליחת ההצעה"
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "Proposed days"
+msgstr "ימים מוצעים"
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "Accept and host"
+msgstr "קבלה ואירוח"
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "Decline"
+msgstr "דחייה"
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "No proposals are waiting."
+msgstr "אין הצעות שממתינות."
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "Answered"
+msgstr "נענו"
+
+#: apps/proposals/texts.py
+msgid "Host statement (placeholder)"
+msgstr "הצהרת מארח (טקסט זמני)"
+
+#: apps/proposals/texts.py
+msgid "PLACEHOLDER, pending legal review. I propose this volunteer day as its host. I confirm that the place is public, that I am 18 or older, and that I am responsible for what I describe. Better Volunteer is a marketplace and network that connects people; it does not run, supervise or insure this day."
+msgstr "טקסט זמני, ממתין לבדיקה משפטית. אני מציע או מציעה את יום ההתנדבות הזה בתור מארח או מארחת. אני מאשר או מאשרת שהמקום ציבורי, שאני בן או בת 18 ומעלה ושאני אחראי או אחראית למה שאני מתאר או מתארת. Better Volunteer היא שוק ורשת שמחברים בין אנשים; היא אינה מפעילה, מפקחת או מבטחת את היום הזה."
+
+#: apps/proposals/texts.py
+msgid "Taking part (placeholder)"
+msgstr "השתתפות (טקסט זמני)"
+
+#: apps/proposals/texts.py
+msgid "PLACEHOLDER, pending legal review. I am 18 or older. I take part in this volunteer day at my own risk. Better Volunteer connects people and does not run, supervise or insure the day."
+msgstr "טקסט זמני, ממתין לבדיקה משפטית. אני בן או בת 18 ומעלה. אני משתתף או משתתפת ביום ההתנדבות הזה על אחריותי. Better Volunteer מחברת בין אנשים ואינה מפעילה, מפקחת או מבטחת את היום."
+
+#: apps/proposals/views.py
+msgid "Your proposal was sent to the nonprofit."
+msgstr "ההצעה שלכם נשלחה לעמותה."
+
+#: apps/proposals/views.py
+msgid "You are signed up."
+msgstr "נרשמתם."
+
+#: apps/proposals/views.py
+msgid "Thank you. This day is hidden while staff look at it."
+msgstr "תודה. היום הזה מוסתר בזמן שהצוות בודק אותו."

@@ -1,0 +1,9 @@
+{
+  "_status": "DRAFT: founder to confirm. Held OFF until counsel (Omer Hanegbi or Omri Siri) answers the EV1 legal items in docs/PLAN.md; the waiver and risk wording is a placeholder.",
+  "_about": "Slice EV1 (apps/proposals): a signed-in Active adult volunteer or a listed business proposes a volunteer day; a claimed nonprofit accepts it and hosts it, so it becomes an ordinary day with the existing geofence, rotating code and coordinator verification. enabled is the switch (OFF): while it is off no page answers, nothing is asked at joining and no proposal can be made. max_open_per_person is how many proposals one person may have waiting at once. title_max_chars and description_max_chars bound the text. min_notice_days is the least time between a proposal and the day it asks for, so the host can answer. No value here is ever a price or a reward: hours never convert into money.",
+  "enabled": false,
+  "max_open_per_person": 3,
+  "title_max_chars": 120,
+  "description_max_chars": 2000,
+  "min_notice_days": 3
+}

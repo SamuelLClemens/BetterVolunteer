@@ -1,0 +1,14 @@
+{# The risk statement and the report button on a proposed day's page (slice EV1). #}
+{% load i18n %}{% if show %}<section class="panel proposal-panel" aria-labelledby="risk-title">
+  <h2 id="risk-title">{{ risk_title }}</h2>
+  <p>{{ risk_body }}</p>
+  {% if done %}<p class="day-notice" role="status">{% translate "You accepted this statement." %}</p>
+  {% else %}<form class="form" method="post" action="{% url 'proposals:accept_risk' pk=event.pk %}">{% csrf_token %}
+    <div class="field"><label><input type="checkbox" name="risk" required> {% translate "I am 18 or older and I take part at my own risk." %}</label></div>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Accept and join" %}</button></div>
+  </form>{% endif %}
+  <form class="form" method="post" action="{% url 'proposals:report' pk=event.pk %}">{% csrf_token %}
+    <div class="field"><label for="report-note">{% translate "Something wrong with this day? Tell staff (optional)" %}</label><input id="report-note" name="note" maxlength="300"></div>
+    <div class="form-actions"><button class="btn" type="submit">{% translate "Report this day" %}</button></div>
+  </form>
+</section>{% endif %}

@@ -1,0 +1,16 @@
+{# The host nonprofit's proposals: accept or decline each (slice EV1). #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Proposed days" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block content %}
+<h1>{% translate "Proposed days" %}</h1>
+{% for row in waiting %}<section class="panel"><h2>{{ row.title }}</h2>
+  <p>{{ row.proposer.display_name }}{% if row.business %} · {{ row.business.name }}{% endif %}</p>
+  <p>{{ row.starts_at|date:"DATETIME_FORMAT" }} · {{ row.venue_name }}, {{ row.city }}</p>
+  <p>{{ row.description|linebreaksbr }}</p>
+  {% if can_answer %}<form method="post" action="{% url 'proposals:decide' org=org.slug pk=row.pk %}">{% csrf_token %}
+    <button class="btn btn-primary" name="action" value="accept" type="submit">{% translate "Accept and host" %}</button>
+    <button class="btn" name="action" value="decline" type="submit">{% translate "Decline" %}</button></form>{% endif %}
+</section>{% empty %}<p class="aside">{% translate "No proposals are waiting." %}</p>{% endfor %}
+{% if answered %}<h2>{% translate "Answered" %}</h2><ul>{% for row in answered %}<li>{{ row.title }} · {{ row.get_status_display }}{% if row.event %} · <a href="{{ row.event.get_absolute_url }}">{% translate "Open the day" %}</a>{% endif %}</li>{% endfor %}</ul>{% endif %}
+{% endblock %}
