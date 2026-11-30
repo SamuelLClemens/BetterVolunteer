@@ -8,3 +8,4 @@
 - Member home shows up to four people met and a link here (`services.home_card`). "Download my data" gains a `social` part; deleting the account deletes the switch, follows and hides.
 - Not built: email invites, Web Share, notifications of a new follower (E4), a feed of followed people (E2), blocking beyond Not now. Strings stay English outside T1.
 - Tests: `tests/` (rules for a visitor, a member who did not opt in, another organisation's volunteers and the owner; pages; invite and badge).
+- WhatsApp invitations (WA1, OFF: `data/whatsapp_invites.json`, legal item 600): `wa.py` builds the `wa.me` address of an invitation to the site (member home) and to one open day (day page), drawn by `{% wa_invite_site %}` and `{% wa_invite_day event %}` (`templatetags/wa_invite.py`). Public address only, no code or name, nothing sent or stored; never for a minor.

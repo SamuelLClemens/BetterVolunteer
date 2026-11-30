@@ -1,0 +1,6 @@
+{# Invite via WhatsApp: one button that opens the person's own WhatsApp with the message filled in. Nothing is sent from our server and no contact is read; the message holds only the public address. #}
+{% load i18n %}{% if invite %}<section class="section wa-invite" aria-labelledby="wa-invite-{{ kind }}">
+  <h2 id="wa-invite-{{ kind }}">{% if kind == "day" %}{% translate "Invite a friend to this day" %}{% else %}{% translate "Invite a friend to Better Volunteer" %}{% endif %}</h2>
+  <p class="aside">{% translate "This opens your own WhatsApp with a message ready to send. We never read your contacts or send anything for you." %}</p>
+  <p class="actions"><a class="btn btn-outline" href="{{ invite.whatsapp }}" rel="noopener noreferrer">{% translate "Invite via WhatsApp" %}</a></p>
+</section>{% endif %}
