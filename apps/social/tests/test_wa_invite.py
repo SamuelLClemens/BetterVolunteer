@@ -63,7 +63,7 @@ def test_day_invite_names_the_public_day_only(rf, org, volunteer):
 
 
 def test_long_title_is_shortened(rf, org):
-    day = make_day(org, title="x" * 200)
+    day = make_day(org, title="x" * 110)
     request = rf.get("/")
     request.user = type("Anon", (), {"is_authenticated": False})()
     assert "x" * 81 not in text_of(day_invite(request, day)["whatsapp"])
