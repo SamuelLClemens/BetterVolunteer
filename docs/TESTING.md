@@ -291,3 +291,26 @@ Sign in as Sam Seasoned. Test at 375 px. Sam shares his hours with Public and hi
 7. Try 500 days. Expected: a message "Choose from 1 to 90 days" and no new link.
 8. Open `/he/professional/` (and again at 375 px). Expected: Hebrew text, right to left, tiles and bars reading from the right, chips and the Copy field aligned to the start.
 9. Set `record_link_enabled` to false in `data/professional.json` and reload. Expected: no Record links section; the old addresses show the 404 page. Put it back to true.
+
+## The installed app and the update rule (F1)
+Two parts: the checks on this Mac (the sandbox) and the checks on real phones, which a session cannot do and which stay open until you tick them. Everything here shows the same Version code in the footer; write the code down at step 1 of each part.
+
+### On this Mac (sandbox, 375 px)
+1. Sign in as Sam and scroll to the footer. Expected: a line "Version" and ten letters and digits (the release). Open `/version.json`. Expected: `{"release": ...}` with the same ten characters.
+2. Open `/manifest.webmanifest`. Expected: the name Better Volunteer, `display` standalone, `start_url` `/`, three icons including one marked maskable.
+3. Join a volunteer day that starts in the future, open the member home, wait five seconds, then stop the sandbox server (Ctrl-C in Terminal) and reload the page. Expected: the page "You are offline" and, under "Your next volunteer day", the title, nonprofit, time and address of that day. Start the sandbox again and press Try again. Expected: the normal page.
+4. Sign out, stop the server and reload. Expected: "You are offline" with no day under it. Sign in as someone else, and the first person's day never shows for them.
+5. Type a few words in any form field (do not send). Change any file under `apps/core/static/core/`, restart the server and return to the tab (switch tabs and back). Expected: a bar "A new version of Better Volunteer is ready." with the button Update. Your typed words are still in the field. Press Update. Expected: a question "You have text you have not sent. Update now and lose it?"; choose Cancel and the words stay. Undo the file change.
+6. Open `/he/offline/` and the Hebrew home at 375 px. Expected: Hebrew text, right to left, the Update bar and the offline page aligned to the right.
+7. Set `offline_card_enabled` to false in `data/app.json`. Expected: step 3 shows "You are offline" with no day; the browser's storage holds no `bv-member-` entry. Put it back to true.
+
+### On real phones (the owner; not done by a session)
+Use the live address after the next deploy. The same steps check both the install and the update rule.
+1. iPhone, Safari: open the site, tap Share, Add to Home Screen, Add. Expected: an icon with the logo named Better Volunteer. Open it. Expected: no Safari bars. Note the Version code in the footer.
+2. iPhone: join a volunteer day while signed in, open the home screen app, wait ten seconds, then turn on Airplane Mode and reopen the app. Expected: the page "You are offline" and, only if item 390 is switched on, your next day.
+3. Android, Chrome: open the site, open the menu, choose Install app (or Add to Home screen). Expected: an icon with the logo, round or square without clipping the figure. Open it and note the Version code.
+4. Android: repeat step 2 with Airplane Mode.
+5. After the next deploy, open each installed app. Expected: within a few seconds of returning to it, the bar "A new version of Better Volunteer is ready." Press Update. Expected: the Version code in the footer changes to the new one.
+6. Before pressing Update, type a sentence into the sign-in or message box. Expected: the sentence is still there until you press Update, and the question appears before anything is lost.
+7. Sign out in the installed app, then go offline. Expected: no volunteer day on the offline page.
+8. A copy saved before this slice (any old Home Screen shortcut): open it. Expected: it opens the site normally and receives the bar of step 5 on its next return.
