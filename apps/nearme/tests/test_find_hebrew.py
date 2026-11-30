@@ -16,6 +16,9 @@ def words_of(html):
     body = re.sub(r"<(script|svg|style)\b.*?</\1>", " ", body, flags=re.S)
     # the menu names each language in itself, so its links are not counted
     body = re.sub(r"<a [^>]*hreflang=.*?</a>", " ", body, flags=re.S)
+    # the footer's version line ends in the release, ten hex digits: a build identifier, not a word, and a run of
+    # three letters in it (for example "aace") is a matter of which files shipped
+    body = re.sub(r'(<p class="footer-version">[^<]*?)[0-9a-f]{10}', r"\1", body)
     return LATIN.findall(re.sub(r"<[^>]+>", " ", body))
 
 
