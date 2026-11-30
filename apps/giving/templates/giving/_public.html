@@ -1,0 +1,11 @@
+{# What a business has pledged to members, on its page (BZ4): approved pledges only, the words as the business wrote them. Include with `pledges` (apps/giving/public.py `listing`). #}
+{% load i18n %}
+<section class="section org-body giving-pledges" aria-labelledby="giving-title">
+  <h2 id="giving-title">{% translate "What this business gives members" %}</h2>
+  <ul class="days">{% for pledge in pledges %}<li class="card day">
+    <h3>{{ pledge.title }}</h3>
+    <p>{% if pledge.audience == "all" %}{% translate "For all members" %}{% elif pledge.audience == "level_exact" %}{% blocktranslate with level=pledge.level %}For members at level {{ level }}{% endblocktranslate %}{% else %}{% blocktranslate with level=pledge.level %}For members at level {{ level }} and above{% endblocktranslate %}{% endif %}</p>
+    <p>{{ pledge.terms|linebreaksbr }}</p>
+    <p><small>{% translate "Stated by the business" %}</small></p>
+  </li>{% endfor %}</ul>
+</section>

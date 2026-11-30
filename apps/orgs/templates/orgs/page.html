@@ -51,6 +51,7 @@
 {% services_section org %}
 {% if extras and extras.sponsored %}{% include "bizpage/_sponsored.html" with sponsored=extras.sponsored %}{% endif %}
 {% if extras and extras.growth %}{% include "bizpage/_growth.html" with growth=extras.growth %}{% endif %}
+{% if extras and extras.giving %}{% include "giving/_public.html" with pledges=extras.giving %}{% endif %}
 {% if extras and extras.company %}{% include "company/_sections.html" with company=extras.company %}{% endif %}
 {% if jobs %}<section class="section org-body" aria-labelledby="jobs-title">
   <h2 id="jobs-title">{% translate "Job openings" %}</h2>

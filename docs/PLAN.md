@@ -1109,6 +1109,7 @@ Owner decision of the same day (C10b notes, lightly shortened; recorded as the o
 - Audience and visibility: an approved pledge's text is public on the business's page (BZ1) and in the directory; who may claim follows rule 4; a draft is seen only by the business's team and staff.
 - Abuse and fraud: a business states a false total or face value (unverifiable: always labelled stated, staff may ask for proof, item 155(b)); text that promises cash or points (the kind list is closed: no cash, no crypto, no points); impersonating another business (only an approved business's owner or admin may draft); editing an approved pledge after approval to something larger (a change returns it to pending); a pledge with an hours-based amount (the guard test).
 - Depends on: BZ1 business page, G4 offers wall (OFF); items 560, 561, 574, 575; owner questions 576, 577, 580.
+- Status (2026-11-30): built, OFF. `apps/giving` (record `GivingPledge`, add-only `PledgeLine` log, rules in `services.py`, text screen in `screen.py`, pages, admin approve and decline); `benefits.Offer` gains `level_rule` (up or exact, enforced in `gate.level_fails`) and `claim_mode` (paced or open; nothing reads it before BZ5); guards `apps/giving/tests/test_no_hours_to_money.py` (rules 1 and 8). Open for Omer Hanegbi or Omri Siri, not decided here: items 560, 561, 574, 575; owner questions 576, 577, 580.
 
 #### BZ5: A free item or service for every member at a level (the shirt; Sonnet)
 

@@ -178,7 +178,12 @@ def sentence(reason, offer=None):
         "under_review": _(
             "Some of your hours are being checked. Offers wait until a person has looked at them."
         ),
-        "level": _("This offer opens at level %(level)s.") % {"level": level},
+        "level": (
+            _("This offer is for members at level %(level)s.")
+            if offer is not None and offer.level_rule == "exact"
+            else _("This offer opens at level %(level)s.")
+        )
+        % {"level": level},
         "area": _("This offer is for members in another area."),
         "own_business": _("You work for this business, so its offers are not for you."),
         "benefits_safe": _("Benefits-safe mode is on, so gift cards are not offered to you."),
