@@ -99,6 +99,17 @@ def test_the_suite_runs_once_on_a_pull_request_and_a_docs_only_change_skips_it()
     assert "docs_only == 'true'" in text  # the tests that read the docs run instead
 
 
+def test_both_suites_spread_over_the_runner_cpus_inside_the_one_job():
+    text = workflow("guards.yml")
+    for name in ("Tests (SQLite)", "Tests (PostgreSQL)"):
+        step = text.split(f"name: {name}", 1)[1].split("- name:", 1)[0]
+        assert "run: uv run pytest -n auto" in step, name  # xdist: more CPUs, not more jobs
+    assert (
+        len(re.findall(r"^  \w[\w-]*:$", text.split("\njobs:\n", 1)[1], re.M)) == 1
+    )  # a job bills in whole minutes
+    assert "pytest-xdist" in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+
+
 def test_the_image_check_runs_only_on_a_pull_request_that_changes_what_the_image_is_made_of():
     assert trigger_names("image.yml") == ["pull_request"]
     block = triggers("image.yml")
