@@ -42,6 +42,7 @@ def listed():
 
     return holds.annotate_held(
         Event.objects.filter(org__status="approved")
+        .exclude(proposal__hidden=True)  # EV1: a reported proposed day stays off every list
         .select_related("org")
         .prefetch_related("causes")
         .annotate(taken=Count("signups"))
@@ -64,6 +65,7 @@ def upcoming_count(country):
 def find(user, pk):
     """The day if this person may see it (everyone for a listed one; the team for its own), else None."""
     from apps.crews import holds  # imported late: crews builds on this module
+    from apps.proposals import services as proposals  # imported late, like holds
 
     event = holds.annotate_held(
         Event.objects.filter(pk=pk)
@@ -73,7 +75,9 @@ def find(user, pk):
     ).first()
     if event is None or (not event.org.is_approved and orgs.role_of(user, event.org) is None):
         return None
-    return event
+    return (
+        event if proposals.visible(user, event) else None
+    )  # EV1: a reported day shows to its team only
 
 
 def for_org(org, soon=False):
@@ -184,6 +188,7 @@ def roster(event):
 def join(user, event):
     """Sign this person up. Joining twice changes nothing; a full, cancelled or finished day refuses."""
     from apps.crews import holds  # imported late: crews builds on this module
+    from apps.proposals import rules as proposals  # imported late, like holds
 
     event = Event.objects.select_for_update(of=("self",)).select_related("org").get(pk=event.pk)
     if not event.org.is_approved:
@@ -203,6 +208,7 @@ def join(user, event):
     if event.roles.exists():
         raise RuleError(_("Choose one of this day's roles."))
     waivers.check(user, event)  # C14: a day that requires a waiver is joined after accepting it
+    proposals.check_join(user, event)  # EV1: a proposed day asks for 18+ and a risk tick
     open_signups = SignUp.objects.filter(user=user, event__ends_at__gt=timezone.now()).count()
     if open_signups >= MAX_UPCOMING_SIGNUPS:
         raise RuleError(

@@ -1,0 +1,13 @@
+{# A person's own proposals and the answer to each (slice EV1). #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "My proposals" %} · {{ block.super }}{% endblock %}
+{% block content %}
+<h1>{% translate "My proposals" %}</h1>
+<p><a class="btn" href="{% url 'proposals:propose' %}">{% translate "Propose a volunteer day" %}</a></p>
+{% for row in rows %}<section class="panel"><h2>{{ row.title }}</h2>
+  <p>{{ row.host.name }} · {{ row.get_status_display }}</p>
+  {% if row.event %}<p><a href="{{ row.event.get_absolute_url }}">{% translate "Open the day" %}</a></p>{% endif %}
+  {% if row.status == "pending" %}<form method="post" action="{% url 'proposals:withdraw' pk=row.pk %}">{% csrf_token %}<button class="btn" type="submit">{% translate "Withdraw" %}</button></form>{% endif %}
+</section>{% empty %}<p class="aside">{% translate "You have not proposed a day yet." %}</p>{% endfor %}
+{% endblock %}

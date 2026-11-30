@@ -1,0 +1,18 @@
+{# The form where a volunteer or a business proposes a day to a claimed nonprofit (slice EV1). #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Propose a volunteer day" %} · {{ block.super }}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Propose a volunteer day" %}</h1>
+<p class="auth-intro">{% translate "A claimed nonprofit reads your proposal. If it accepts, the day is posted under its name, with its check-in code and its team to verify the hours. You must be 18 or older, and the place must be public." %}</p>
+<section class="panel" aria-labelledby="host-text"><h2 id="host-text">{{ host_title }}</h2><p>{{ host_body }}</p></section>
+<form class="form" method="post" novalidate>{% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for field in form %}{% if field.name != "business" or has_business %}
+  <div class="field">{% if field.field.widget.input_type == "checkbox" %}<label>{{ field }} {{ field.label }}</label>{% else %}<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% endif %}
+    {% if field.help_text %}<p class="aside">{{ field.help_text }}</p>{% endif %}{{ field.errors }}</div>
+  {% endif %}{% endfor %}
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Send the proposal" %}</button></div>
+</form>
+{% endblock %}
