@@ -11,3 +11,4 @@
 
 ## Change recipes
 - A reason or the daily limit: `data/safety.json`, then `i18n.py extract`. A new kind of item: a nullable foreign key on `Report` and `HideLine`, `hide._kind`, `reports._find`, the notice words.
+- Posting limit (E3b): `restrictions.py`, staff page Posting limits, switch `restrictions_enabled` in `data/safety.json` (OFF); block from a profile and queue counts: `NOTES.md`.

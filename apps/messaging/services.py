@@ -7,7 +7,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from apps.profiles import services as profiles
-from apps.safety import hide
+from apps.safety import hide, restrictions
 
 from . import config, hiding, notices
 from .models import Block, Draft, Message, MessageReport, QueuedMessage, SendDay
@@ -116,7 +116,7 @@ def send(sender, handle, body, market):
         save_draft(sender, target, body)
         raise
     blocked = Block.objects.filter(blocker=recipient, blocked=sender).exists()
-    delivered = not blocked and not hiding.is_hidden(sender)
+    delivered = not blocked and not hiding.is_hidden(sender) and not restrictions.is_limited(sender)
     message = Message.objects.create(
         sender=sender, recipient=recipient, market=market, body=body, delivered=delivered
     )
@@ -206,6 +206,13 @@ def block_sender(user, pk):
     if message.sender_id is None or message.sender_id == user.pk:
         return False
     _row, created = Block.objects.get_or_create(blocker=user, blocked=message.sender)
+    return created
+
+
+def block_member(user, handle, market):
+    """Block the member behind a public profile you can open and may write to (the same rule as sending): their sends are kept but never reach you, and they are told nothing. Raises NotFound otherwise."""
+    other = recipient_for(user, handle, market)
+    _row, created = Block.objects.get_or_create(blocker=user, blocked=other)
     return created
 
 

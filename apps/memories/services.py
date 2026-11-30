@@ -8,6 +8,7 @@ from apps.audience import services as audience
 from apps.audience.models import ONLY_ME
 from apps.media import services as media
 from apps.media.encode import ImageError
+from apps.safety import restrictions
 
 from . import access, config, rules
 from .models import Entry
@@ -54,6 +55,8 @@ def create(user, body, day_id=None, org_id=None):
     """A new entry, Only me."""
     if not access.may_journal(user):
         raise JournalError(_("The journal is not available."))
+    if restrictions.is_limited(user):
+        raise JournalError(restrictions.refusal())
     text = _clean_body(body)
     today = timezone.now().date()
     if Entry.objects.filter(user=user, created_at__date=today).count() >= config.entries_per_day():
