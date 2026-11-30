@@ -1,0 +1,24 @@
+{# A nonprofit team's waiver page: versions, a new version, and which upcoming days require the current one (slice C14). #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Waiver" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Waiver" %} · {{ org.name }}</h1>
+<p class="auth-intro">{% translate "Write a waiver and choose the days that need it. A volunteer accepts the current version, with a typed full name and date, before joining. A new version asks everyone again. Earlier versions and their acceptances are kept." %}</p>
+{% if can_edit %}<section class="panel" aria-labelledby="new-title"><h2 id="new-title">{% translate "Publish a new version" %}</h2>
+<form class="form" method="post">{% csrf_token %}
+  <div class="field"><label for="w-title">{% translate "Title" %}</label><input id="w-title" name="title" maxlength="120" value="{{ typed.title }}" required></div>
+  <div class="field"><label for="w-body">{% translate "Text" %}</label><textarea id="w-body" name="body" rows="10" maxlength="{{ max_body }}" required>{{ typed.body }}</textarea></div>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Publish" %}</button></div>
+</form></section>{% else %}<p class="aside">{% translate "Only an owner or an admin can change the waiver." %}</p>{% endif %}
+<section class="panel" aria-labelledby="versions-title"><h2 id="versions-title">{% translate "Versions" %}</h2>
+{% for version in versions %}<p>{% blocktranslate trimmed with number=version.number title=version.title when=version.created_at|date:"SHORT_DATE_FORMAT" count=version.acceptances.count %}Version {{ number }}: {{ title }} ({{ when }}), accepted by {{ count }}.{% endblocktranslate %}{% if forloop.first %} <strong>{% translate "Current" %}</strong>{% endif %}</p>
+{% empty %}<p>{% translate "No waiver yet." %}</p>{% endfor %}</section>
+<section class="panel" aria-labelledby="days-title"><h2 id="days-title">{% translate "Upcoming days" %}</h2>
+{% for day, on in days %}<form method="post" action="{% url 'waivers:day' org=org.slug event=day.pk %}">{% csrf_token %}<p>{{ day.title }} · {{ day.starts_at|date:"SHORT_DATETIME_FORMAT" }}
+  {% if on %}<strong>{% translate "Needs the waiver" %}</strong>{% if can_edit %} <button class="btn" type="submit" name="required" value="0">{% translate "Stop requiring" %}</button>{% endif %}
+  {% elif can_edit %}<button class="btn" type="submit" name="required" value="1">{% translate "Require the waiver" %}</button>{% endif %}</p></form>
+{% empty %}<p>{% translate "No upcoming days." %}</p>{% endfor %}</section>
+<p class="aside"><a href="{% url 'orgs:dashboard' org=org.slug %}">{% translate "Back to the dashboard" %}</a></p>
+{% endblock %}

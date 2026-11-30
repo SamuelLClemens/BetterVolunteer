@@ -11,6 +11,7 @@ from django.utils.translation import gettext as _
 from apps.accounts import services as accounts
 from apps.orgs import services as orgs
 from apps.orgs.services import RuleError
+from apps.waivers import rules as waivers
 
 from .models import Event, EventCause, SignUp
 
@@ -201,6 +202,7 @@ def join(user, event):
         raise RuleError(_("This volunteer day is full."))
     if event.roles.exists():
         raise RuleError(_("Choose one of this day's roles."))
+    waivers.check(user, event)  # C14: a day that requires a waiver is joined after accepting it
     open_signups = SignUp.objects.filter(user=user, event__ends_at__gt=timezone.now()).count()
     if open_signups >= MAX_UPCOMING_SIGNUPS:
         raise RuleError(

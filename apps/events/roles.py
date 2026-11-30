@@ -12,6 +12,7 @@ from apps.notify import services as notices
 from apps.notify.kinds import ROLE_UPDATE
 from apps.orgs import services as orgs
 from apps.orgs.services import RuleError
+from apps.waivers import rules as waivers
 
 from . import services, skills
 from .models import Event, Role, RoleEntry, RoleSkill, SignUp
@@ -166,6 +167,7 @@ def join_role(user, event, role):
         raise RuleError(_("You already asked for another role on this day."))
     if event.capacity is not None and event.is_full:
         raise RuleError(_("This volunteer day is full."))
+    waivers.check(user, event)  # C14
     open_signups = SignUp.objects.filter(user=user, event__ends_at__gt=timezone.now()).count()
     if open_signups >= services.MAX_UPCOMING_SIGNUPS:
         raise RuleError(

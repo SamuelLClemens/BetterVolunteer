@@ -1,0 +1,3 @@
+{# The waiver notice on a volunteer day's page (slice C14). #}
+{% load i18n %}{% if show %}{% if done %}<p class="day-notice" role="status">{% translate "You accepted this day's waiver." %}</p>
+{% else %}<p class="day-notice" role="status">{% translate "This day asks you to read and accept a waiver before you join." %} <a href="{% url 'waivers:accept' pk=event.pk %}">{% translate "Read and accept the waiver" %}</a></p>{% endif %}{% endif %}
