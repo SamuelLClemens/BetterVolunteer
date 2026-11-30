@@ -55,6 +55,9 @@ class Profile(models.Model):
     avatar_pose = models.CharField(
         max_length=20, blank=True, default=""
     )  # a pose of the guide kit; "" is the photo or initials
+    avatar = models.JSONField(
+        default=dict, blank=True
+    )  # AV1 (apps/profiles/avatar.py): part names for skin, hair, face, accessories and background; {} is no built avatar
     block_order = models.JSONField(
         default=list, blank=True
     )  # block keys in the member's order; the rest follow in their own

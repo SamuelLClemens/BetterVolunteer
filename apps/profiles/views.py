@@ -114,6 +114,7 @@ def _render(request, profile, owner_view, found=None, extra=None):
         "blocks": look.page_blocks(profile, shown, is_owner and not preview),
         "accent": look.accent_of(profile),
         "avatar": look.avatar_of(profile, shown),
+        "built": look.built_of(profile, shown),
         "pinned": look.pinned(profile, view, shown),
         "standing": view.standing,
         "owner_view": owner_view,

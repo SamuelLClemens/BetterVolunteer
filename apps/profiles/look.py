@@ -7,6 +7,7 @@ from django.utils.translation import gettext_lazy as _
 from apps.accounts import services as accounts
 from apps.mascot import kit
 
+from . import avatar
 from .models import Profile
 
 # The accent set (static/profiles/accents.css holds the colours; apps/profiles/tests/test_accents.py measures each in both themes). "" keeps the page's track colour.
@@ -161,6 +162,26 @@ def set_avatar(user, pose):
     return _save(user, avatar_pose=pose)
 
 
+def built_of(profile, shown):
+    """The built avatar (AV1) as SVG to draw where the photo goes, while the viewer may see the photo section and five valid choices are stored; else ""."""
+    from .sections import PHOTO  # noqa: PLC0415  (sections reads this module)
+
+    return avatar.render(profile.avatar) if PHOTO in shown else ""
+
+
+def built_for(user):
+    """The member's own built avatar as SVG, for their home page: one read, and no profile is made just to look (a member with none has none)."""
+    return avatar.render(Profile.objects.filter(user=user).values_list("avatar", flat=True).first())
+
+
+def set_built(user, raw):
+    """Store the five choices of the avatar builder (`raw`: a mapping such as request.POST). ValueError: any choice not in the manifest, and nothing is stored."""
+    picked = avatar.clean(raw)
+    if picked is None:
+        raise ValueError("Unknown avatar part")
+    return _save(user, avatar=picked)
+
+
 def set_pin(user, kind, ref, view):
     """Pin one highlight the member may choose today (from `view`, their own page's build), or clear it with kind "". ValueError: a kind or ref not on offer."""
     if not kind:
@@ -180,6 +201,7 @@ def export(user):
     return {
         "accent": profile.accent,
         "avatar_pose": profile.avatar_pose,
+        "avatar": profile.avatar,
         "block_order": profile.block_order,
         "hidden_blocks": profile.hidden_blocks,
         "pinned": {"kind": profile.pin_kind, "ref": profile.pin_ref} if profile.pin_kind else None,

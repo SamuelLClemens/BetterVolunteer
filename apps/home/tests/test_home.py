@@ -224,6 +224,6 @@ def test_the_page_stays_within_a_bounded_number_of_queries(
     TeamInvite.objects.create(org=org, email=busy.email, role="staff", invited_by=owner)
     client.force_login(busy)
     with django_assert_max_num_queries(
-        20
-    ):  # one more since H4 (has this person agreed to location checks), one since E4 (the unread count in the header) and three since M2 (a verified address, unread messages, the sum in the menu)
+        21
+    ):  # one more since AV1 (the member's built avatar), one since H4 (has this person agreed to location checks), one since E4 (the unread count in the header) and three since M2 (a verified address, unread messages, the sum in the menu)
         assert client.get("/en/home/").status_code == 200
