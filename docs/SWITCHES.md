@@ -104,6 +104,9 @@ Status on 2026-11-16. The owner decided the switches on 2026-11-14. Pull request
 | Members reached by benefits you gave (IM1) | `data/impact_panel.json` `reach_enabled` (it needs the Community Pool, `pool_enabled`, on too) | 254, 159 to 162 | OFF. The Impact panel tells a donor how many members hold, claimed or used a unit from a benefit they gave to the pool (a count; never a name; a count of 1 shows). While off the line says "Not measured". ON in the sandbox. |
 | Monthly impact email (IM1) | `data/impact_panel.json` `digest_enabled` (and `digest_per_day` 20, `keep_free_emails` 30, `digest_gap_days` 25, `active_days` 90, DRAFT) | 151 (b), 250, 252, 255 to 258 | OFF. One notice and email a month at most to a member with a verified day lately (December: the Year in volunteering), with its own daily number (20 in all, however many runs) that never takes the last 30 emails of the ceiling; a member who turns "Your monthly impact" off at `/settings/notices/` gets none at all. Rides on the daily job `notify_openings` ("N impact digests"). ON in the sandbox. |
 | Next volunteer day kept on the device (F1) | `data/app.json` `offline_card_enabled` | 390, 391 | OFF. The offline page shows the member's next volunteer day from a per-member cache on the phone that no release clears. ON in the sandbox. The offline page itself, the version line and the update button have no switch (items 392, 393). |
+| Printed card with a team check page (P1) | `data/paper.json` `card_print_enabled` | 490 | OFF. The print page, the `/p/<token>` check page and reissue; a card's QR does not expire. |
+| Team scan at the table screen (P2) | `data/paper.json` `team_scan_enabled` | 491 | OFF. The table screen, team check-in and check-out with hours verified by the team member. |
+| Assisted members (P2) | `data/paper.json` `assisted_enabled` | 492, 493 | OFF. A team member signs up a person with no email at the table screen. |
 
 ## Not built yet
 

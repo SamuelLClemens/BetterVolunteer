@@ -32,7 +32,9 @@ def page(request):
     mine = services.card_for(request.user)
     current = services.standing(request.user)
     layout = request.GET.get("layout")
-    link = request.build_absolute_uri(reverse("card_print_check", args=[printcard.make_token(mine)]))
+    link = request.build_absolute_uri(
+        reverse("card_print_check", args=[printcard.make_token(mine)])
+    )
     context = {
         "layout": layout if layout in LAYOUTS else "card",
         "standing": current,
@@ -50,7 +52,9 @@ def reissue(request):
     """A lost card: raise the version so the old paper stops working at once, then show the new one."""
     _on()
     printcard.reissue(services.card_for(request.user), request.user)
-    messages.success(request, _("Your card was replaced. Print the new one; the old one no longer works."))
+    messages.success(
+        request, _("Your card was replaced. Print the new one; the old one no longer works.")
+    )
     return redirect("levels:card_print")
 
 

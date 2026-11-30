@@ -13,3 +13,7 @@ Moved out of `docs/HANDOFF.md` on 2026-11-05 so that no session reads it at star
 ## See also
 - `apps/rewards/NOTES.md`: G3 (Scan refuses a card that is Not active) and the rewards page.
 - `apps/home/NOTES.md`: member home ("N h to Active").
+
+## Printed card (P1; `data/paper.json` `card_print_enabled`, OFF, item 490)
+- `printcard.py`: the print token (salt `levels.card.print.v1`, `NUMBER.VERSION`, no expiry) is separate from the business token; `Card.version` rises on each reissue (`CardReissue`, add-only) and the old print link then reads Replaced. `check` gives a team member the name and Active only through `team_sees` (a joined day or hours with a nonprofit the viewer belongs to).
+- Pages: `printviews.py`, `print.html`, `_printface.html`, `cardprint.css` (named `@page bvcard`, 85.6 by 54 mm), `/p/<token>` in `config/urls.py` (noindex).

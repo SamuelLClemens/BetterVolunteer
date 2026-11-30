@@ -1,0 +1,29 @@
+{# The printable sheet of a volunteer day: names, blank rows, Start and End columns and the day page as a QR code. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Paper sheet" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'checkin/sheet.css' %}">{% endblock %}
+{% block content %}
+<section class="section sheet" aria-labelledby="page-title">
+  <div class="sheet-head">
+    <div>
+      <p class="eyebrow">{{ org.name }}</p>
+      <h1 id="page-title"><bdi>{{ event.title }}</bdi></h1>
+      <p class="lead">{% include "events/_when.html" %}</p>
+    </div>
+    <div class="sheet-qr" role="img" aria-label="{% translate 'QR code of this volunteer day' %}">{{ svg }}</div>
+  </div>
+  <p class="sheet-actions">
+    <button class="btn btn-primary" type="button" id="sheet-print">{% translate "Print the sheet" %}</button>
+    <a class="btn btn-outline" href="{% url 'checkin:sheet_enter' org=org.slug pk=event.pk %}">{% translate "Type in the times" %}</a>
+  </p>
+  <table class="sheet-table">
+    <thead><tr><th scope="col">{% translate "Name" %}</th><th scope="col">{% translate "Start" %}</th><th scope="col">{% translate "End" %}</th></tr></thead>
+    <tbody>
+      {% for name in names %}<tr><td><bdi>{{ name }}</bdi></td><td></td><td></td></tr>{% endfor %}
+      {% for _row in blank %}<tr><td></td><td></td><td></td></tr>{% endfor %}
+    </tbody>
+  </table>
+</section>
+<script src="{% static 'checkin/sheet.js' %}" defer></script>
+{% endblock %}

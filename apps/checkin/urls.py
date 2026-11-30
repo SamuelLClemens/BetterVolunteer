@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import organizer, views
+from . import kiosk, organizer, sheet, views
 
 app_name = "checkin"
 urlpatterns = [
@@ -12,4 +12,8 @@ urlpatterns = [
     path("opportunities/<int:pk>/reading/", views.position_reading, name="reading"),
     path("c/<str:token>", views.qr, name="qr"),
     path("o/<slug:org>/manage/days/<int:pk>/code/", organizer.code, name="code"),
+    path("o/<slug:org>/manage/days/<int:pk>/sheet/", sheet.sheet, name="sheet"),
+    path("o/<slug:org>/manage/days/<int:pk>/sheet/enter/", sheet.enter, name="sheet_enter"),
+    path("o/<slug:org>/manage/days/<int:pk>/kiosk/", kiosk.screen, name="kiosk"),
+    path("o/<slug:org>/manage/days/<int:pk>/kiosk/leave/", kiosk.leave, name="kiosk_leave"),
 ]

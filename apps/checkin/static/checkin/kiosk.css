@@ -1,0 +1,61 @@
+/* The table screen: large touch targets, one column on a phone (logical properties only). */
+.kiosk {
+  display: grid;
+  gap: var(--s-4);
+  max-inline-size: 40rem;
+}
+
+.kiosk h2 {
+  margin: 0;
+}
+
+.kiosk-list {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kiosk-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--s-3);
+  align-items: center;
+  padding-block: var(--s-2);
+  border-block-end: 1px solid var(--c-line);
+}
+
+.kiosk-name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.kiosk-state {
+  font-size: var(--fs-1);
+}
+
+.kiosk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.kiosk-video {
+  inline-size: 100%;
+  max-block-size: 20rem;
+}
+
+.kiosk .btn {
+  min-block-size: 3rem;
+}
+
+@media (max-width: 30rem) {
+  .kiosk-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .kiosk-state {
+    grid-column: 1;
+  }
+}

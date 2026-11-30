@@ -23,3 +23,6 @@ Moved out of `docs/HANDOFF.md` on 2026-11-05 so that no session reads it at star
 
 ## L8b
 - L8b (hours report, PR open): `report.py`, `reportviews.py`, pages `hours:report` and `hours:report_csv` under `/o/<org>/manage/verify/`. Verified entries only, by `worked_on`, at most 366 days; columns Date, Volunteer (display name), Volunteer day, Minutes, Hours and a Total row; UTF-8 with a byte order mark; a text cell starting with `=`, `+`, `-`, `@`, tab or return gets a leading quote; no emails, no descriptions. Owners, admins and coordinators only. OFF behind `BV_HOURS_REPORT=1` (`settings.HOURS_REPORT_OPEN`) until legal item 13 answers whether display names may be downloaded; the deploy does not pass the variable yet. Reads only, writes nothing.
+
+## Team entry (P2, P3)
+- `teamentry.enter` records hours a team member typed or scanned for a person who joined the day: verified at once, `decided_by` and the audit actor are the team member, sources "team" and "sheet" (`models.SOURCES`). Nothing here widens `services.log`; every limit applies.

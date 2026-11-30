@@ -101,4 +101,3 @@ def reissue(card, actor):
     card.version += 1
     card.save(update_fields=["version"])
     return card
-

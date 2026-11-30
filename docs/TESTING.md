@@ -364,3 +364,9 @@ Run the guard first: `uv run pytest apps/core/tests/test_b7b_parts.py`. Expected
 5. Open `/he/` and both dashboards under `/he/`. Expected: Hebrew text right to left, rows and chips aligned to the start, no sideways scroll.
 6. Open `/en/styleguide/directions/a/` as staff. Expected: a 404 page (the three look pages are gone).
 
+## Paper and table tools (P1 to P3)
+These three switches are forced ON in the sandbox only (`data/paper.json`; OFF everywhere else).
+1. Sign in as Sam, open Member card and tap Print my card. Expected: one card face with a dashed cut line and a QR code; choose the sheet layout for four copies. Open Replace my card and confirm. Expected: the old card's address now reads Replaced and shows nothing else.
+2. Sign in as Cora (coordinator), open a day of the Food bank crew and its Table screen. Expected: the day's volunteers by display name only, never an email address; typing a card number and tapping Check in shows "is checked in".
+3. On the Table screen sign up a person with the consent box ticked. Expected: the person appears on the list and is checked in; no email is shown anywhere. Open another page. Expected: you are signed out and sent to Log in.
+4. Open the day's paper sheet. Expected: names, ten blank rows, Start and End columns and a QR code; Print hides the menus. Open Type in the times, type a name with 09:00 and 12:00. Expected: "Saved the hours" and the hours show as verified by Cora.

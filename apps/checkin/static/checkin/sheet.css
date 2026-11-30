@@ -1,0 +1,67 @@
+/* The paper sheet and its typing page (logical properties only; the print rules hide the page chrome). */
+.sheet-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  justify-content: space-between;
+  align-items: start;
+}
+
+.sheet-qr {
+  inline-size: 7rem;
+  block-size: 7rem;
+}
+
+.sheet-qr svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.sheet-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.sheet-table th,
+.sheet-table td {
+  padding: var(--s-2);
+  border: 1px solid var(--c-line);
+  text-align: start;
+}
+
+.sheet-table tbody td {
+  block-size: 2.4rem;
+}
+
+.sheet-table td:nth-child(n + 2) {
+  inline-size: 7rem;
+}
+
+.sheet-enter input {
+  inline-size: 100%;
+  min-block-size: 2.5rem;
+}
+
+.sheet-error input {
+  border-color: var(--c-danger, currentcolor);
+}
+
+@media print {
+  header,
+  footer,
+  nav,
+  .sheet-actions,
+  .skip-link {
+    display: none;
+  }
+
+  .sheet-table td {
+    block-size: 2.6rem;
+  }
+}

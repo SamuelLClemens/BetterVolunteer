@@ -11,3 +11,10 @@ Moved out of `docs/HANDOFF.md` on 2026-11-05 so that no session reads it at star
 
 ## See also
 - `apps/hours/NOTES.md`: C6 and C7 (the limits for hours and for check-in), H2 (a check-in entry stores its window) and H3.
+
+## Paper and table tools (P1 to P3; switches in `data/paper.json`, all OFF, items 490 to 494)
+- Table screen (`kiosk.py`, `kiosk.html`, `kiosk.js`; `/o/<org>/manage/days/<id>/kiosk/`): display names only (never an address; the tests assert no `@`), team check-in and check-out (`team.py`: deciding roles only, never for oneself, `CheckIn.in_method` "team" and `checked_in_by`), a card field that works without JavaScript (the camera button appears only where `BarcodeDetector` exists). `camera=(self)` is set on this one response; the global policy stays `camera=()`.
+- `KioskLockMiddleware`: a session that opened the screen (session key `kiosk`) is signed out and sent to Log in on any other page; "Leave the table screen" clears the flag and keeps the sign-in. Static, media and /health are exempt.
+- Hours from a team scan or a typed sheet line go through `apps/hours/teamentry.py`: verified by the team member (`decided_by` and the audit actor), sources "team" and "sheet", every limit of `services.log` applies.
+- Paper sheet (`sheet.py`; `/sheet/` and `/sheet/enter/`; no switch): ten typed lines, a name or a card number, Start and End; a line with a problem stays on the page with its reason, the others are saved.
+- Not built: a team reissue button on the table screen; a family or carer helper role (owner, 2026-10-30); offline typing.

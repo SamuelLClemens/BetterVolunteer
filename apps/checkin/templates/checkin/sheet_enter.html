@@ -1,0 +1,31 @@
+{# Type the Start and End times from the paper sheet: ten lines on one screen, keyboard only. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Type in the times" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'checkin/sheet.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-nonprofits" aria-labelledby="page-title">
+  <p class="eyebrow">{{ org.name }}</p>
+  <h1 id="page-title">{% translate "Type in the times" %}</h1>
+  <p class="lead"><bdi>{{ event.title }}</bdi> · {% include "events/_when.html" %}</p>
+</section>
+<section class="section" aria-labelledby="lines-title">
+  <h2 id="lines-title" class="visually-hidden">{% translate "Lines from the sheet" %}</h2>
+  <p class="help">{% translate "Type the name as printed, or the card number. Times look like 09:30. The hours are saved as verified by you." %}</p>
+  <form method="post" class="sheet-enter">
+    {% csrf_token %}
+    <table class="sheet-table">
+      <thead><tr><th scope="col">{% translate "Name or card number" %}</th><th scope="col">{% translate "Start" %}</th><th scope="col">{% translate "End" %}</th></tr></thead>
+      <tbody>
+        {% for row in rows %}<tr{% if row.error %} class="sheet-error"{% endif %}>
+          <td><input name="who{{ forloop.counter0 }}" value="{{ row.who }}" maxlength="120" aria-label="{% translate 'Name or card number' %} {{ forloop.counter }}" autocomplete="off"{% if forloop.first %} autofocus{% endif %}></td>
+          <td><input name="start{{ forloop.counter0 }}" value="{{ row.start }}" inputmode="numeric" placeholder="09:00" maxlength="5" aria-label="{% translate 'Start' %} {{ forloop.counter }}" autocomplete="off"></td>
+          <td><input name="end{{ forloop.counter0 }}" value="{{ row.end }}" inputmode="numeric" placeholder="12:00" maxlength="5" aria-label="{% translate 'End' %} {{ forloop.counter }}" autocomplete="off"></td>
+        </tr>{% endfor %}
+      </tbody>
+    </table>
+    <button class="btn btn-primary" type="submit">{% translate "Save the lines" %}</button>
+    <a class="btn btn-outline" href="{% url 'checkin:sheet' org=org.slug pk=event.pk %}">{% translate "Back to the sheet" %}</a>
+  </form>
+</section>
+{% endblock %}
