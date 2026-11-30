@@ -24,7 +24,7 @@ def test_an_anonymous_visitor_sees_the_form_without_scripts_or_inline_styles(cli
         "wl_extra",
     ):
         assert f'name="{name}"' in html, name
-    assert "<script" not in html and 'style="' not in html
+    assert "<script" not in html.replace("<script src=", "") and 'style="' not in html
     assert "No IP address is stored" in html
 
 

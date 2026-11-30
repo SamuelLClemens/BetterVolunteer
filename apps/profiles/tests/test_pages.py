@@ -63,7 +63,9 @@ def test_no_inline_style_or_script_on_any_profile_page(client, climber, public_v
     own = client.get(ME).content.decode()
     other = client.get(profile_url(public_vera)).content.decode()
     for html in (own, other):
-        assert "style=" not in html.replace("<style", "") and "<script" not in html
+        assert "style=" not in html.replace("<style", "") and "<script" not in html.replace(
+            "<script src=", ""
+        )
 
 
 def test_the_badge_goal_names_the_next_step_for_the_owner_only(client, climber, walt):

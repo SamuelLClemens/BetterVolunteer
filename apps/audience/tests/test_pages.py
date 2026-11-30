@@ -56,7 +56,11 @@ def test_the_page_lists_only_the_members_own_people(world):
     html = page(world.owner)
     assert "Cody" not in html and "Lisa" not in html  # names that are Only me read as below
     assert '<p class="conn-name">A Better Volunteer</p>' in html and "Family" in html
-    assert "Mona" not in html and "example.com" not in html and "<script" not in html
+    assert (
+        "Mona" not in html
+        and "example.com" not in html
+        and "<script" not in html.replace("<script src=", "")
+    )
 
 
 def test_a_connections_name_shows_where_the_name_reaches_the_member(world):

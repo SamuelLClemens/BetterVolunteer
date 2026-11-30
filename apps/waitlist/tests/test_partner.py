@@ -42,7 +42,7 @@ def test_the_partner_page_has_the_form_without_scripts_or_inline_styles(client):
     ):
         assert f'name="{name}"' in html, name
     assert 'name="door"' not in html  # a business is not asked who it is
-    assert "<script" not in html and 'style="' not in html
+    assert "<script" not in html.replace("<script src=", "") and 'style="' not in html
     assert response["X-Robots-Tag"] == "noindex" and "No IP address is stored" in html
 
 

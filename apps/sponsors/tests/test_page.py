@@ -65,7 +65,11 @@ def test_the_hebrew_page_is_right_to_left_and_has_no_inline_code(client):
     assert response.status_code == 200 and 'dir="rtl"' in html and 'lang="he"' in html
     assert "<bdi>25%</bdi>" in html  # the percent sign cannot split from its number
     assert "<bdi>1,000,000</bdi>" in html  # grouped, though Django leaves Hebrew ungrouped
-    assert " style=" not in html and "<script" not in html and " onclick=" not in html
+    assert (
+        " style=" not in html
+        and "<script" not in html.replace("<script src=", "")
+        and " onclick=" not in html
+    )
 
 
 def test_a_nonprofit_owner_is_told_to_register_a_business(client, org, owner):

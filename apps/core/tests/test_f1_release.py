@@ -181,3 +181,10 @@ def test_the_card_switch_is_off_in_the_data_file_and_the_page_script_has_no_inli
     )
     html = (release.BASE / "apps/core/templates/core/_update.html").read_text("utf-8")
     assert "<script" not in html and "onclick" not in html
+
+
+def test_the_only_script_every_page_adds_is_the_external_app_file(client):
+    html = client.get("/en/").content.decode()
+    tags = re.findall(r"<script[^>]*>", html)
+    assert tags and all(" src=" in tag for tag in tags)  # strict CSP: no inline script
+    assert "<script>" not in html
