@@ -1,0 +1,15 @@
+{
+  "_status": "DRAFT: founder to confirm (decision 5, legal item 550)",
+  "_about": "Status reminders (slice S2, apps/levels/reminders.py). reminders_enabled: the switch, OFF until the owner decides (items 550 to 553) and until S1 (current and outdated hours) is live, because the notices describe that rule. active_hours and active_window_days repeat the Active rule of apps/levels/services.py (8 verified hours in 365 days) and a test checks they agree. apple_grace_months: after Active ends a member at Apple keeps it this long. hold_years: after Active ends a member above Apple keeps the full level this long, then current hours fall evenly over fade_years, oldest first, to none. effective_from: nothing outdates, and no notice describes a step before it; it must be at least six months after the first notice is sent. active_lead_days: the notice before Active ends. fade_leads_months: the notices before the fade starts. stepdown_lead_days: the notice before each step down. min_days_between: at most one status notice to a member in this many days.",
+  "reminders_enabled": false,
+  "active_hours": 8,
+  "active_window_days": 365,
+  "apple_grace_months": 6,
+  "hold_years": 2,
+  "fade_years": 2,
+  "effective_from": "2027-07-01",
+  "active_lead_days": 30,
+  "fade_leads_months": [6, 1],
+  "stepdown_lead_days": 30,
+  "min_days_between": 30
+}

@@ -1,0 +1,20 @@
+{# A nonprofit team's page for a check made in person (slice ID1): who may record, a short form and the recent checks. #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Identity checks in person" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Identity checks in person" %}</h1>
+<p class="auth-intro">{% translate "Look at the volunteer's document with them in front of you. Do not copy, photograph or write down anything from it. This page keeps the kind of document, the result and your name." %}</p>
+{% if can_record %}<form class="form" method="post">{% csrf_token %}
+  <div class="field"><label for="idc-person">{% translate "Volunteer" %}</label><select id="idc-person" name="person" required>{% for pk, name in people %}<option value="{{ pk }}">{{ name }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="idc-doc">{% translate "Kind of document you saw" %}</label><select id="idc-doc" name="document_type" required>{% for kind, label in documents %}<option value="{{ kind }}">{{ label }}</option>{% endfor %}</select></div>
+  <fieldset class="field"><legend>{% translate "Result" %}</legend>
+    <label><input type="radio" name="outcome" value="verified" checked> {% translate "The person is who they say, and the document is genuine" %}</label>
+    <label><input type="radio" name="outcome" value="declined"> {% translate "I could not confirm it" %}</label></fieldset>
+  <div class="field"><label><input type="checkbox" name="over_18" value="1"> {% translate "The document shows the person is 18 or older" %}</label></div>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Record the check" %}</button></div>
+</form>{% else %}<p class="aside">{% translate "Only owners, admins and coordinators record checks." %}</p>{% endif %}
+<section class="panel" aria-labelledby="idc-done"><h2 id="idc-done">{% translate "Recent checks" %}</h2>
+{% for row in done %}<p>{{ row.user.display_name|default:_("Volunteer") }} · {{ row.get_state_display }} · {{ row.checked_on|date:"Y-m-d" }}</p>{% empty %}<p class="aside">{% translate "No checks yet." %}</p>{% endfor %}</section>
+{% endblock %}
