@@ -41,7 +41,9 @@ def template_classes():
 def css_classes():
     found = {}
     for path in files("*.css"):
-        for token in re.findall(r"(?<![\w-])\.([a-z][\w-]*)", re.sub(r"/\*.*?\*/", "", path.read_text(), flags=re.S)):
+        for token in re.findall(
+            r"(?<![\w-])\.([a-z][\w-]*)", re.sub(r"/\*.*?\*/", "", path.read_text(), flags=re.S)
+        ):
             found.setdefault(token, set()).add(str(path.relative_to(ROOT)))
     return found
 
@@ -61,8 +63,14 @@ def test_no_style_sheet_still_styles_a_pre_v3_part():
 
 
 def test_every_button_is_one_of_the_v3_buttons():
-    templates = {t: sorted(p) for t, p in template_classes().items() if t.startswith("btn-") and t not in BUTTONS}
-    sheets = {t: sorted(p) for t, p in css_classes().items() if t.startswith("btn-") and t not in BUTTONS}
+    templates = {
+        t: sorted(p)
+        for t, p in template_classes().items()
+        if t.startswith("btn-") and t not in BUTTONS
+    }
+    sheets = {
+        t: sorted(p) for t, p in css_classes().items() if t.startswith("btn-") and t not in BUTTONS
+    }
     assert templates == {} and sheets == {}
 
 
