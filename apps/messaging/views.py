@@ -214,6 +214,19 @@ def block(request, pk):
     return redirect("messaging:inbox")
 
 
+@require_POST
+@_page
+def block_profile(request, handle):
+    """Block a member from their public profile (E3b); the same rule and words as blocking from a message."""
+    _guard(request)
+    try:
+        services.block_member(request.user, handle, markets.of(request))
+    except services.NotFound:
+        raise Http404 from None
+    messages.success(request, _("Done. You will not receive messages from this member again."))
+    return redirect("messaging:blocked")
+
+
 @require_safe
 @_page
 def blocked(request):
