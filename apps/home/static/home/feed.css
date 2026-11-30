@@ -1,37 +1,20 @@
-/* Member home feed: speech-bubble cards with a small round avatar and name; member bubbles blue, nonprofit bubbles purple, level-ups in the level colour (logical properties only, so the tails mirror in right-to-left languages). */
+/* Member home feed in design system v3: list rows (part `.list-rows`) with a small round avatar and a short text; a nonprofit's avatar wears the nonprofit track colour and a level-up the level colour (logical properties only, so the rows mirror in right-to-left languages). */
 .home-feed > h2 {
-  margin-block-end: var(--s-3);
+  margin-block-end: var(--s-2);
 }
 
-.feed {
-  display: grid;
-  gap: var(--s-5);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.feed-item {
-  --bubble: var(--c-blue);
-
-  display: grid;
-  grid-template-columns: 1fr;
-  row-gap: var(--s-2);
-}
-
-.feed-item.is-nonprofit {
-  --bubble: var(--c-purple);
-}
-
-.feed-item.is-levelup {
-  --bubble: var(--level);
+.feed-row {
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--s-3);
 }
 
 .feed-who {
-  display: flex;
-  align-items: center;
-  gap: var(--s-2);
+  display: grid;
+  justify-items: center;
+  gap: var(--s-1);
   min-inline-size: 0;
+  text-align: center;
 }
 
 .feed-name {
@@ -42,104 +25,31 @@
   overflow-wrap: anywhere;
 }
 
-a.feed-name {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 44px;
-}
-
-.is-nonprofit .avatar {
-  background: var(--c-purple);
-  color: var(--c-white);
-}
-
-.is-levelup .avatar {
-  background: var(--level);
-  color: var(--level-ink);
-}
-
-.bubble {
-  position: relative;
-  padding: var(--s-3) var(--s-4);
-  background: color-mix(in srgb, var(--bubble) 12%, var(--surface));
-  border: 2px solid color-mix(in srgb, var(--bubble) 55%, var(--surface));
-  border-radius: var(--radius);
-  color: var(--text);
-}
-
-.bubble p {
-  margin-block: 0 var(--s-2);
-}
-
-.bubble > :last-child {
-  margin-block-end: 0;
-}
-
-.bubble-when {
-  color: var(--text-muted);
-  font-size: var(--fs-0);
-}
-
-.bubble-link {
+a.feed-name,
+.feed-link {
   display: inline-flex;
   align-items: center;
   min-block-size: 44px;
   font-weight: 700;
 }
 
-.bubble .level-badge {
+.is-nonprofit .avatar {
+  background: var(--track-nonprofit);
+  color: var(--on-track-nonprofit);
+}
+
+.feed-body p {
+  margin-block: 0 var(--s-1);
+}
+
+.feed-body small {
+  display: block;
+}
+
+.feed-body .level-badge {
   margin-block: var(--s-1) var(--s-2);
 }
 
-/* The tail points up to the avatar on phones */
-.bubble::before {
-  content: "";
-  position: absolute;
-  inset-block-start: -12px;
-  inset-inline-start: var(--s-4);
-  inline-size: 0;
-  block-size: 0;
-  border-inline: 9px solid transparent;
-  border-block-end: 10px solid color-mix(in srgb, var(--bubble) 55%, var(--surface));
-}
-
-@media (min-width: 640px) {
-  .feed-item {
-    grid-template-columns: 6rem minmax(0, 1fr);
-    column-gap: var(--s-4);
-    align-items: start;
-  }
-
-  .feed-item.is-nonprofit {
-    grid-template-columns: minmax(0, 1fr) 6rem;
-  }
-
-  .feed-who {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .is-nonprofit .feed-who {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .is-nonprofit .bubble {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .bubble::before {
-    inset-block-start: var(--s-4);
-    inset-inline-start: -14px;
-    border-inline: 0;
-    border-block: 9px solid transparent;
-    border-inline-end: 12px solid color-mix(in srgb, var(--bubble) 55%, var(--surface));
-  }
-
-  .is-nonprofit .bubble::before {
-    inset-inline: auto -14px;
-    border-inline-end: 0;
-    border-inline-start: 12px solid color-mix(in srgb, var(--bubble) 55%, var(--surface));
-  }
+.feed-more > .feed {
+  padding-block-start: var(--s-2);
 }

@@ -90,7 +90,7 @@ def test_the_left_column_has_the_level_the_hours_and_the_links(client, busy):
     assert f'href="{reverse("hours:mine")}#verified-title"' in html
     assert f'href="{reverse("hours:mine")}">Logged hours' in html
     assert (
-        '<a class="btn btn-yellow" href="/en/rewards/">Rewards</a>' in html
+        '<a class="btn btn-outline" href="/en/rewards/">Rewards</a>' in html
     )  # its page exists since D2
 
 
@@ -101,7 +101,7 @@ def test_the_hours_figure_keeps_quarter_hours(client, member, org):
 
 def test_the_rewards_button_appears_once_that_page_exists(client, busy, monkeypatch):
     monkeypatch.setattr(services, "url_if_exists", lambda name, **kwargs: "/en/rewards/")
-    assert '<a class="btn btn-yellow" href="/en/rewards/">Rewards</a>' in page(client, busy)
+    assert '<a class="btn btn-outline" href="/en/rewards/">Rewards</a>' in page(client, busy)
 
 
 def test_progress_toward_the_next_level_is_shown(client, busy):
@@ -160,9 +160,9 @@ def test_next_lists_the_day_joined_for_later(client, busy):
 def test_the_feed_shows_each_kind_of_bubble(client, busy, org):
     make_day(org, title="Beach clean-up")
     html = page(client, busy)
-    assert "feed-item is-member" in html and "verified with City Shelter in 23 entries." in html
-    assert "feed-item is-nonprofit" in html and "Volunteers wanted: Beach clean-up" in html
-    assert "feed-item is-levelup level-8" in html and "You reached level 8: Green apple." in html
+    assert "feed-row is-member" in html and "verified with City Shelter in 23 entries." in html
+    assert "feed-row is-nonprofit" in html and "Volunteers wanted: Beach clean-up" in html
+    assert "feed-row is-levelup level-8" in html and "You reached level 8: Green apple." in html
     assert "coming soon" not in html and "Sharing with your community" not in html
 
 

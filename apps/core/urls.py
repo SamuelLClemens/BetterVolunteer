@@ -14,5 +14,4 @@ urlpatterns = [
         "app/card/", app_views.card, name="card"
     ),  # the member's next volunteer day, for their own device
     path("styleguide/", views.styleguide, name="styleguide"),
-    path("styleguide/directions/<slug:look>/", views.look_direction, name="look_direction"),
 ]

@@ -72,7 +72,7 @@
   gap: var(--s-2) var(--s-4);
 }
 
-/* Buttons in the side columns: the orange and red roles of the mock-ups, and the waiting count */
+/* Buttons in the side columns: full width, in the shared button parts; the waiting count is a chip */
 .org-dash .home-left .btn,
 .org-dash .home-right > .btn {
   inline-size: 100%;
@@ -81,24 +81,8 @@
   text-align: center;
 }
 
-.btn-orange {
-  background: var(--c-orange);
-  color: var(--c-ink);
-}
-
-.btn-red {
-  background: var(--c-red);
-  color: var(--c-white);
-}
-
-.btn-count {
-  min-inline-size: 1.75rem;
+.org-dash .home-left .btn .chip {
   margin-inline-start: var(--s-2);
-  padding-inline: var(--s-2);
-  background: var(--c-white);
-  border-radius: 999px;
-  color: var(--c-blue);
-  text-align: center;
 }
 
 /* Overdue entries: a red block under the figure */

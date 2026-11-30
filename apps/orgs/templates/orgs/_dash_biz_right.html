@@ -3,5 +3,5 @@
 <section class="home-right" aria-label="{% translate 'Calendar' %}">
   {% translate "Days your business hosts or sponsors show a dot here." as hint %}
   {% include "orgs/_dash_calendar.html" with hint=hint %}
-  {% if can_invite %}<a class="btn btn-blue" href="{% url "orgs:team" org=org.slug %}#invite-title">{% translate "Invite staff to join us" %}</a>{% endif %}
+  {% if can_invite %}<a class="btn btn-outline" href="{% url "orgs:team" org=org.slug %}#invite-title">{% translate "Invite staff to join us" %}</a>{% endif %}
 </section>
