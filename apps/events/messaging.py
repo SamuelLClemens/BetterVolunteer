@@ -70,4 +70,7 @@ def send(mine, event, body):
     facts = facts_of(event)
     for user_id in people:
         notices.send(user_id, DAY_MESSAGE, key=f"m{message.pk}", message=body, **facts)
+    from apps.responses import services as responses  # late: N1 listens to this module
+
+    responses.answered_day(event, by=mine.user)
     return len(people)

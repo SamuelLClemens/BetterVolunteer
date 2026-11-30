@@ -1,6 +1,6 @@
 {# An organization's public page: name, summary, about, where it is and its website; volunteer days and rewards fill in as their slices arrive. #}
 {% extends "core/base.html" %}
-{% load i18n static ratings messaging_tags sponsor_slots gethelp belonging_parts %}
+{% load i18n static ratings messaging_tags sponsor_slots gethelp belonging_parts reply_badge %}
 {% block title %}{{ org.name }} · {{ block.super }}{% endblock %}
 {% block description %}{{ org.summary|default:org.name }}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'orgs/orgs.css' %}"><link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'ratings/ratings.css' %}"><link rel="stylesheet" href="{% static 'orgs/rich.css' %}">{% if org.kind == "business" %}<link rel="stylesheet" href="{% static 'bizpage/bizpage.css' %}"><link rel="stylesheet" href="{% static 'company/company.css' %}">{% endif %}{% help_styles org %}{% belonging_styles %}{% endblock %}
@@ -28,6 +28,7 @@
     {% if registry_badge %}<div><dt>{% translate "Registry" %}</dt><dd>{{ registry_badge.text }}<span class="registry-source">{% blocktranslate with source=registry_badge.source %}Source: {{ source }}{% endblocktranslate %}</span></dd></div>{% endif %}
     {% if extras and extras.email %}<div><dt>{% translate "Contact" %}</dt><dd dir="ltr"><a href="mailto:{{ extras.email }}">{{ extras.email }}</a></dd></div>{% endif %}
     {% if extras and extras.phone %}<div><dt>{% translate "Phone" %}</dt><dd dir="ltr"><a href="tel:{{ extras.phone }}">{{ extras.phone }}</a></dd></div>{% endif %}
+    {% reply_badge org %}
     {% if org.website %}<div><dt>{% translate "Website" %}</dt><dd><a href="{{ org.website }}" rel="nofollow ugc noopener noreferrer">{{ org.website }}</a></dd></div>{% endif %}
   </dl>
 </section>
