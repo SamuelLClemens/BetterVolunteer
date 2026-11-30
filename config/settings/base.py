@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     "apps.profiles",
     "apps.professional",
     "apps.credentials",  # PS1: signed Open Badges 3.0 credentials, per country (all OFF: data/credentials.json)
+    "apps.talent",  # TL1: talent search for employers and nonprofits (both switches OFF)
     "apps.ratings",
     "apps.rewards",
     "apps.sponsors",
