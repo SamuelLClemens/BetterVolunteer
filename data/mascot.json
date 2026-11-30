@@ -2,11 +2,20 @@
   "_status": "Owner decision 2026-11-24 (docs/PLAN.md item 88, docs/MASTER-PLAN.md section 17 decision 10): the logo figure is the guide and its name is Better Volunteer. The four poses are first drawings an illustrator can redraw into the same kit.",
   "_about": "The guide character as a replaceable kit (slice TR2, docs/MASTER-PLAN.md section 22; code in apps/mascot). Its pictures are in static/brand/mascot/. A page places a pose only through the template tag mascot (for example, mascot \"wave\"), and a test fails when a template or style sheet names a file. To replace the character: put the new pictures in that folder and rewrite this file. Per pose: file (the picture facing right), rtl (optional: the picture drawn facing left for right-to-left pages; without it the right-facing file is mirrored by the style sheet), width and height (optional, 200 by default), alt (the words for the picture; %(name)s stands for the name) and credit. SWITCH: enabled false hides the character on every page (the rollback). The name and each alt label are translated.",
   "enabled": true,
+  "il_globe": {
+    "_about": "SWITCH (OFF as shipped; docs/PLAN.md item 440, docs/SWITCHES.md): enabled true shows an Earth head turned to Europe, Africa and the Middle East (no borders, no text) instead of the Americas on the Israeli instance only (BV_COUNTRY=IL, never the US); every pose below names its picture in il, and mark is the header logo mark (small B1 logo, globe replaced). Drawn by scripts/make_il_globe.py from Natural Earth 1:50m land (public domain). The alt text is the same words.",
+    "enabled": false,
+    "mark": "mark-il.svg"
+  },
   "name": "Better Volunteer",
   "poses": {
     "wave": {
       "file": "wave.svg",
       "rtl": "wave-rtl.svg",
+      "il": {
+        "file": "wave-il.svg",
+        "rtl": "wave-il-rtl.svg"
+      },
       "alt": {
         "label": "%(name)s, the globe-headed superhero, waves hello."
       },
@@ -15,6 +24,10 @@
     "cheer": {
       "file": "cheer.svg",
       "rtl": "cheer-rtl.svg",
+      "il": {
+        "file": "cheer-il.svg",
+        "rtl": "cheer-il-rtl.svg"
+      },
       "alt": {
         "label": "%(name)s, the globe-headed superhero, cheers with both arms raised."
       },
@@ -23,6 +36,10 @@
     "think": {
       "file": "think.svg",
       "rtl": "think-rtl.svg",
+      "il": {
+        "file": "think-il.svg",
+        "rtl": "think-il-rtl.svg"
+      },
       "alt": {
         "label": "%(name)s, the globe-headed superhero, thinks with a hand on the chin."
       },
@@ -31,6 +48,10 @@
     "point": {
       "file": "point.svg",
       "rtl": "point-rtl.svg",
+      "il": {
+        "file": "point-il.svg",
+        "rtl": "point-il-rtl.svg"
+      },
       "alt": {
         "label": "%(name)s, the globe-headed superhero, points the way."
       },

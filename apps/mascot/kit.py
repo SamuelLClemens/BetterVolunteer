@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 
+from django.conf import settings as conf
 from django.templatetags.static import static
 from django.utils.translation import get_language_bidi, gettext
 
@@ -28,6 +29,11 @@ def settings():
 
 def enabled():
     return bool(settings().get("enabled"))
+
+
+def il_globe():
+    """True only on the Israeli instance (BV_COUNTRY=IL) while the switch `il_globe.enabled` of the data file is on (OFF as shipped): the head shows Europe, Africa and the Middle East instead of the Americas."""
+    return conf.BV_COUNTRY == "IL" and bool(settings().get("il_globe", {}).get("enabled"))
 
 
 def keys():
@@ -66,6 +72,12 @@ def pose(key):
     entry = settings().get("poses", {}).get(key) if enabled() else None
     if not entry or not entry.get("file"):
         return None
+    if il_globe() and entry.get("il", {}).get("file"):
+        entry = {
+            **entry,
+            "file": entry["il"]["file"],
+            "rtl": entry["il"].get("rtl"),
+        }  # the same pose with the Israel-facing globe
     right_to_left = get_language_bidi()
     drawn = bool(right_to_left and entry.get("rtl"))  # a picture drawn facing left needs no mirror
     try:
@@ -80,3 +92,14 @@ def pose(key):
         _size(entry, "height"),
         right_to_left and not drawn,
     )
+
+
+def mark(default):
+    """The header logo mark's address: `default` (the logo the page already names) unless the Israel-facing globe is on and the data file names a mark for it."""
+    file = settings().get("il_globe", {}).get("mark") if il_globe() else None
+    if not file:
+        return default
+    try:
+        return static(f"{FOLDER}/{file}")
+    except ValueError:
+        return default  # a manifest without the file keeps today's logo

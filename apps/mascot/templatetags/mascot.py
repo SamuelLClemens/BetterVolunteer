@@ -1,4 +1,4 @@
-"""Template tags of the guide character (TR2): `{% mascot "wave" %}` draws one pose and is the only way a page places it; `{% mascot_poses as names %}` lists the poses for the style guide."""
+"""Template tags of the guide character (TR2): `{% mascot "wave" %}` draws one pose and is the only way a page places it; `{% mascot_poses as names %}` lists the poses for the style guide; `{% brand_mark default %}` gives the header logo mark's address (the default one unless the Israel-facing globe is on)."""
 
 from django import template
 from django.utils.html import format_html
@@ -24,6 +24,12 @@ def mascot(pose, size="md"):
         found.height,
         found.key,
     )
+
+
+@register.simple_tag
+def brand_mark(default):
+    """The header logo mark's address: `default` itself unless the Israel-facing globe is on (the Israeli instance only, OFF as shipped)."""
+    return kit.mark(default)
 
 
 @register.simple_tag
