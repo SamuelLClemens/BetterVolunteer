@@ -56,6 +56,7 @@
   "intentionally_excluded": {
     "analytics": {"enabled": "the sandbox must not count visits in the real counter"},
     "countrysplit": {"redirects_enabled": "it would send sandbox visitors to the Israeli production address"},
+    "giving": {"donation_pay_enabled": "payment: never switched on in the sandbox; tests force it on against the fake provider with the pay_on fixture (BZ8b)"},
     "impact": {"donate_enabled": "payment: never switched on in the sandbox, and nothing is behind the button until the entity and a payment review exist (item 153)"},
     "launch": {
       "money_donations_open": "payment: never switched on in the sandbox",

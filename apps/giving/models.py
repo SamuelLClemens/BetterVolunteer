@@ -127,3 +127,28 @@ class PledgeLine(models.Model):
 
     def __str__(self):
         return f"{self.get_kind_display()} ({self.pledge_id})"
+
+
+class Donation(models.Model):
+    """The site's record of one gift of money to Better Volunteer (BZ8b scaffold, OFF). The money itself is the `sponsors.Payment` row the provider's answer writes; this row holds who gave, the country, an optional pledge it settles and which receipt wording applied. No card, bank or wallet detail is ever stored. A gift buys nothing: no field here is read by offers, ranking, tiers or support (rule 8)."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )  # dropped, not the row, when an account is deleted
+    country = models.CharField(max_length=5)  # the instance's market when the gift began (CS1)
+    pledge = models.ForeignKey(
+        GivingPledge, null=True, blank=True, on_delete=models.SET_NULL, related_name="donations"
+    )  # a yearly donation pledge may be settled by several gifts
+    payment = models.OneToOneField(
+        "sponsors.Payment", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    receipt_wording = models.CharField(
+        max_length=20, default="placeholder"
+    )  # which wording applies; only "placeholder" exists until counsel answers items 567 and 587
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at", "-pk"]
+
+    def __str__(self):
+        return f"Donation {self.pk} ({self.country})"

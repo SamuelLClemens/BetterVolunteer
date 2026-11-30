@@ -192,6 +192,27 @@ def p_giving(settings, mine, other):
         assert sees(client, "giving:manage", mine.org.slug).status_code == 200
 
 
+def p_donation(settings, mine, other):
+    """A donation record is never listed on a page and is read only by its own donor: the other country's reference does not finish through this country's member (BZ8b)."""
+    from django.core.exceptions import PermissionDenied  # noqa: PLC0415
+
+    from apps.giving import donations  # noqa: PLC0415
+    from apps.giving.models import Donation  # noqa: PLC0415
+    from apps.sponsors.models import Payment  # noqa: PLC0415
+
+    for side in (mine, other):
+        payment = Payment.objects.create(
+            kind=Payment.DONATION, user=side.user, amount=500,
+            currency="USD" if side.code == "US" else "ILS",
+            provider="fake", reference=f"cs1-{side.code}",
+        )  # fmt: skip
+        Donation.objects.create(user=side.user, country=side.code, payment=payment)
+    with pytest.raises(PermissionDenied):
+        donations.finish_wallet(mine.user, f"cs1-{other.code}", {})
+    page = body(sees(asked(settings, mine.code, mine.user), "orgs:page", mine.org.slug))
+    assert f"cs1-{other.code}" not in page
+
+
 PROBES = {
     "accounts.User": p_user,
     "events.Event": p_event,
@@ -211,6 +232,7 @@ PROBES = {
     "nearme.OrgPlace": p_nearme,
     "nearme.SavedSearch": p_find,
     "giving.GivingPledge": p_giving,
+    "giving.Donation": p_donation,
 }
 
 

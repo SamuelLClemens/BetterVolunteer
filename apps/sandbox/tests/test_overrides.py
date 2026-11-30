@@ -14,6 +14,7 @@ NEVER_ON = {
     ("revenue", "ads_enabled"),
     ("revenue", "adfree_enabled"),
     ("launch", "money_donations_open"),
+    ("giving", "donation_pay_enabled"),
 }
 
 

@@ -4,7 +4,7 @@ from django.contrib import admin, messages
 from django.core.exceptions import PermissionDenied, ValidationError
 
 from . import services
-from .models import GivingPledge, PledgeLine
+from .models import Donation, GivingPledge, PledgeLine
 
 
 class LineInline(admin.TabularInline):
@@ -69,3 +69,21 @@ class GivingPledgeAdmin(admin.ModelAdmin):
             lambda staff, pledge: services.reject(staff, pledge, "Declined by staff in the admin."),
             "Declined",
         )
+
+
+@admin.register(Donation)
+class DonationAdmin(admin.ModelAdmin):
+    """Staff read donation records (BZ8b scaffold); nothing is added, changed or deleted here."""
+
+    list_display = ("created_at", "country", "payment", "receipt_wording")
+    list_filter = ("country", "receipt_wording")
+    list_select_related = ("payment",)
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False

@@ -7,3 +7,4 @@
 - An audience of all members stores level 0; "level_up" and "level_exact" need a level from 1 to the top of the ladder.
 - Approval is superuser-only in the admin (like offers); editing an approved pledge sends it back to waiting.
 - Open for Omer Hanegbi or Omri Siri: items 560, 561, 574, 575. Owner questions 576, 577, 580 (limits `max_units`, `max_open_pledges` are DRAFT).
+- BZ8b scaffold: `donation_pay_enabled` needs `money_donations_open`, `donate_enabled` and a registered provider too; the fake provider lives in test code only. Open for Omer Hanegbi or Omri Siri: items 587, 588, 589. Never ON in the sandbox.
