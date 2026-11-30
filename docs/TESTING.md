@@ -328,6 +328,22 @@ Use the live address after the next deploy. The same steps check both the instal
 7. Sign out in the installed app, then go offline. Expected: no volunteer day on the offline page.
 8. A copy saved before this slice (any old Home Screen shortcut): open it. Expected: it opens the site normally and receives the bar of step 5 on its next return.
 
+## Credentials and the Passport (PS1)
+Sign in as Sam Seasoned (United States, level 16). Test at 375 px. All four switches (`issue_enabled`, `recognition_enabled`, `verify_enabled`, `minors_enabled`) are forced ON in the sandbox; the sandbox keeps a made-up signing key per country in the git-ignored file `sandbox.credkey-<country>`. The made-up credentials mean nothing outside the sandbox.
+1. Open Settings > Privacy and find the row "Your credentials", or open `/en/credentials/`. Expected: the page "Your credentials" listing Sam's levels and badges, each with a "Get this credential" button, and the section "Visiting from the other country".
+2. Press "Get this credential" on one level. Expected: the row shows a green "Valid" chip, "Open its address", "The signed text" and the audience chip reading Only me.
+3. Open "Open its address". Expected: the page "This credential is valid" with the achievement name, "Issued by Better Volunteer (United States)", the issue and expiry dates; no name and no email.
+4. Open "The signed text". Expected: a long text of three parts separated by dots (a signed credential). Copy it for step 9.
+5. Press the audience chip, choose Public, and press "Save who sees it". Sign out and open the address from step 3. Expected: the credential check page again, still without a name or email. Sign in as Maya Park (a stranger) and open it. Expected: the same page.
+6. Put the chip back to Only me and save. Sign out and open the address. Expected: a not-found page (Django's own error page, because the sandbox runs with `DEBUG` on). Sign in as Maya Park and open it. Expected: the same.
+7. Press "Sign it again". Expected: the row stays valid and the address does not change.
+8. Open `/credentials/issuer/US/` (no language in the address). Expected: a JSON text with the issuer name and a public key (`jwks`), and no private part. `/credentials/issuer/XX/` is refused (the sandbox runs with `DEBUG` on and shows Django's own error page, as in step 4 of the shell section).
+9. Sign in as Dana Cohen (Israel). Under "Visiting from the other country", paste the text from step 4 and press "Recognise it". Expected: a refusal that the credential was issued to someone else, and nothing is recorded. Paste "junk". Expected: a refusal that the text is not a credential.
+10. As Dana, press "Get this credential" and open `/he/credentials/` at 375 px. Expected: Hebrew text, right to left; the cards, chips and the paste field aligned to the start; no horizontal scroll.
+11. Remove `issue_enabled` from the `credentials` list in `data/sandbox/overrides.json`, restart the sandbox and sign in as Sam. Expected: no "Your credentials" row in Settings > Privacy, and `/en/credentials/` is refused (Django's error page under `DEBUG`). Restore the file with `git checkout data/sandbox/overrides.json`.
+12. The positive path (a credential issued by one country unlocking the visiting tier in the other) cannot be run by hand: one sandbox database cannot hold the same email under two accounts. It is proved by the two-instance test in `apps/credentials/tests/test_recognition.py`.
+
+
 ## Talent search for businesses and nonprofits (TL1)
 Both switches are ON in the sandbox. Sam Seasoned is open to work and to nonprofit invitations and shows his hours, endorsements and badges with his name; the sandbox also holds a rating and a red flag about Sam (RT1). Maya Park has not opted in. Test at 375 px.
 1. Sign in as Bea Brewer (Sunrise Cafe) and open `/en/talent/find/sunrise-cafe/`. Expected: "Find people open to work", four filters (Skill, Cause, Verified hours at least, Area) and Sam Seasoned with his verified hours, skills and causes, endorsed skills and level. Maya Park is not listed. No rating, red flag, reliability score or note anywhere on the page, and no download button.

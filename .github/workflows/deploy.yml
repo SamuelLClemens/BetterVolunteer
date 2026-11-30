@@ -1,4 +1,4 @@
-# Deploy to Cloud Run once a day, or by hand. A merge to main deploys nothing. When main differs from what each country serves by more than docs and its guards passed, build once, then for each country (United States always, Israel while IL_ENABLED is 1) back up, migrate, deploy and smoke test its own service and database. Why and how: docs/OPS.md, How a deploy works.
+# Deploy to Cloud Run once a day, or by hand. A merge to main deploys nothing. When main differs from what each country serves by more than docs and its guards passed, build once, then for each country (United States always, Israel while IL_ENABLED is 1) back up, migrate, deploy with no traffic, smoke test the new revision at its tagged address, then move traffic and smoke test the live address. Why and how: docs/OPS.md, How a deploy works.
 name: deploy
 on:
   # Once a day at a fixed hour, UTC: 04:23 is 06:23 in Israel in winter and 07:23 in summer, after the nightly backup (02:17, backup.yml) and before the daily jobs (06:05, daily-jobs.yml).
@@ -261,11 +261,22 @@ jobs:
             --set-env-vars "$MIGRATE_ENV" \
             --memory 512Mi --max-retries 0 --task-timeout 600s
           gcloud run jobs execute "$MIGRATE_JOB" --region "$REGION" --wait
+      # SR3, smoke before traffic. The new revision is deployed with no traffic under a tag and tested at its own tagged address (smoke.py, the same checks the
+      # live address gets) before any visitor reaches it. Migrations have already run, and they only add, so the revision that serves now keeps working
+      # against the migrated database. A failed test leaves all traffic on the serving revision and the run red (docs/OPS.md, Rollback).
+      # Cloud Run's tagged address is <tag>---<service address>; it must be in the revision's allowed hosts (the tag is fixed here, so both forms are known),
+      # and apps/core/middleware.py lets a tagged address answer instead of redirecting it to the main address.
       # No HTTP startup probe: Cloud Run's probe sends the instance IP as Host, which ALLOWED_HOSTS rejects. The default TCP probe is used.
-      - name: Deploy the service
+      - name: Deploy the service with no traffic
         run: |
+          TAG="smoke-${COMMIT:0:7}"
+          echo "SMOKE_TAG=${TAG}" >> "$GITHUB_ENV"
+          # Marks that the tag may exist, so the clean-up step below removes it even when this step fails half-way.
+          echo "TAG_MADE=1" >> "$GITHUB_ENV"
+          SERVICE_URL="$(gcloud run services describe "$SERVICE" --region "$REGION" --format='value(status.url)')"
+          TAG_HOSTS="${TAG}---${SERVICE_URL#https://},${TAG}---${SERVICE}-${PROJECT_NUMBER}.${REGION}.run.app"
           SM_REFS="DATABASE_URL=${DB_URL_SECRET}:latest,DJANGO_SECRET_KEY=${SECRET_KEY_SECRET}:latest"
-          ENVVARS="^@^DJANGO_ALLOWED_HOSTS=${HOSTS}"
+          ENVVARS="^@^DJANGO_ALLOWED_HOSTS=${HOSTS},${TAG_HOSTS}"
           # Resend's SMTP login is the fixed user "resend"; the password is the API key, read from Secret Manager.
           if [ "${EMAIL_ENABLED}" = "1" ]; then
             SM_REFS="${SM_REFS},DJANGO_EMAIL_PASSWORD=${RESEND_SECRET}:latest"
@@ -276,11 +287,38 @@ jobs:
           [ "${NONPROFIT_OPEN}" != "1" ] || ENVVARS="${ENVVARS}@BV_NONPROFIT_OPEN=1"
           [ -z "${INSTANCE_ENV}" ] || ENVVARS="${ENVVARS}@${INSTANCE_ENV}"
           gcloud run deploy "$SERVICE" --region "$REGION" --image "$IMAGE" \
+            --no-traffic --tag "$TAG" \
             --service-account "${RUNTIME_SA}@${PROJECT_ID}.iam.gserviceaccount.com" \
             --port 8080 --cpu 1 --memory 512Mi --cpu-boost --concurrency 8 --timeout 60s \
             --min-instances 0 --max-instances 2 \
             --set-secrets "$SM_REFS" \
             --set-env-vars "$ENVVARS"
+          # The address and revision of the tag, read from the service itself (a missing tag fails here, before any test).
+          gcloud run services describe "$SERVICE" --region "$REGION" --format=json \
+            | python3 -I scripts/tagged_revision.py url "$TAG" > tagged.txt
+          read -r TAG_URL NEW_REVISION < tagged.txt
+          echo "TAG_URL=${TAG_URL}" >> "$GITHUB_ENV"
+          echo "NEW_REVISION=${NEW_REVISION}" >> "$GITHUB_ENV"
+          echo "Deployed ${COMMIT} as ${NEW_REVISION} with no traffic, tested next at ${TAG_URL} (${SERVICE})." | tee -a "$GITHUB_STEP_SUMMARY"
+      # Same checks and same options as the live smoke test below, on the new revision alone. The run.app redirect check becomes "tagged revision answers its own pages".
+      - name: Smoke test the new revision before it takes traffic
+        run: |
+          set -o pipefail
+          # SMOKE_ARGS is empty for the United States and two fixed options for Israel (scripts/country_matrix.py): it is split on purpose.
+          # shellcheck disable=SC2086
+          python3 scripts/smoke.py "$TAG_URL" $SMOKE_ARGS | tee -a "$GITHUB_STEP_SUMMARY"
+      # Only a passing test gets here. All traffic goes to the newest revision, which is the tested one (concurrency allows one deploy at a time); the next command proves it.
+      - name: Move all traffic to the new revision
+        run: |
+          gcloud run services update-traffic "$SERVICE" --region "$REGION" --to-latest
+          gcloud run services describe "$SERVICE" --region "$REGION" --format=json \
+            | python3 -I scripts/tagged_revision.py serving "$NEW_REVISION"
+      # Always, pass or fail: the tagged address is public, so it goes as soon as it has served its purpose. A tag that is already gone is not an error.
+      - name: Remove the tag
+        if: always() && env.TAG_MADE == '1'
+        run: |
+          gcloud run services update-traffic "$SERVICE" --region "$REGION" --remove-tags "$SMOKE_TAG" \
+            || echo "::warning::The tag ${SMOKE_TAG} could not be removed (it may not exist). Check: gcloud run services describe ${SERVICE} --region ${REGION}"
       # After a first deploy the backup job does not exist yet (the step above skipped it); make it now so the nightly backup has a job to start.
       - name: Create the backup job after a first deploy
         if: env.BACKUP_BUCKET != '' && env.FIRST_DEPLOY == '1'
@@ -295,7 +333,7 @@ jobs:
             --memory 1Gi --max-retries 0 --task-timeout 900s
       # The three daily jobs (docs/OPS.md, Daily jobs) are made from the image that now serves, with the service's own secrets and
       # email settings, so they send exactly as the site does. daily-jobs.yml points them at the serving image again before each run.
-      # Cloud Scheduler stays off (its API is not enabled): GitHub's cron starts them.
+      # Cloud Scheduler stays off (its API is not enabled): GitHub's cron starts them. They come after the traffic move (SR3), so a revision that failed its test never gets the daily jobs.
       - name: Create or update the daily jobs
         run: |
           SM_REFS="DATABASE_URL=${DB_URL_SECRET}:latest,DJANGO_SECRET_KEY=${SECRET_KEY_SECRET}:latest"
