@@ -50,4 +50,6 @@ jobs:
             -e DATABASE_URL=sqlite:////tmp/ci.sqlite3 \
             -e DJANGO_SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(50))')" \
             bv-web:ci
+          # The smoke test reads one database page (/en/find/), so the throwaway SQLite file needs its tables first.
+          docker exec bv-web python manage.py migrate --noinput
           python3 scripts/smoke.py http://localhost:8080 --forwarded-https || { docker logs bv-web; exit 1; }
