@@ -12,6 +12,7 @@ from apps.media.tests.conftest import (  # noqa: F401  (fixtures shared with the
     storage,
     stored,
 )
+from apps.messaging.tests.conftest import ann, bob, on  # noqa: F401  (members and the switch for the E3b tests)
 from apps.profiles import services as profiles
 from apps.safety import hide
 

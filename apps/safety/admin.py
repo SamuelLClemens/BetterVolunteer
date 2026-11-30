@@ -269,3 +269,6 @@ class HideLineAdmin(admin.ModelAdmin):
         )
         obj.__dict__.update({k: v for k, v in vars(line).items() if k != "_state"})
         obj._state.adding = False
+
+
+from . import limitadmin  # noqa: E402,F401  (registers the posting limits page)

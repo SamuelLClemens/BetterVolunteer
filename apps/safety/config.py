@@ -17,6 +17,7 @@ class Settings:
     note_max_length: int  # characters in a reporter's or staff member's optional note
     reasons: dict  # code -> English label: why a profile or image is reported or hidden
     restore_reasons: dict  # code -> English label: why staff show an item again
+    restrictions_enabled: bool  # E3b switch (OFF): whether a member's posting limit is enforced
 
 
 @cache
@@ -27,6 +28,7 @@ def settings():
         note_max_length=min(data["note_max_length"], NOTE_COLUMN),
         reasons={row["code"]: row["label"] for row in data["reasons"]},
         restore_reasons={row["code"]: row["label"] for row in data["restore_reasons"]},
+        restrictions_enabled=bool(data.get("restrictions_enabled", False)),
     )
 
 

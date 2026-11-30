@@ -11,3 +11,9 @@ Moved out of `docs/HANDOFF.md` on 2026-11-05 so that no session reads it at star
 ## See also
 - `apps/profiles/NOTES.md`: E1b (photo and banner) and `profiles.can_view` (a hidden profile).
 - `apps/media/NOTES.md`: E1 (`media.visibility`).
+
+## E3b: posting limit, block from a profile, queue counts (2026-11-30)
+- Posting limit: `restrictions.set_limit(member, restricted, reason, by, note)` adds a `RestrictionLine` (add-only; the newest line is the state; a repeat of the state adds nothing; staff cannot limit themselves). Staff use Posting limits in the admin (`limitadmin.py`, member by account email). `is_limited` is true only while `restrictions_enabled` in `data/safety.json` is true (OFF, legal items 530 to 534). Where it bites: `memories.services.create` and `ratings.services.save_review` refuse with `restrictions.refusal()`; `messaging.services.send` sets `delivered` False (the sender sees no difference). Journal edits and replies are not covered.
+- Block from a profile: POST `/u/<handle>/block/` (`messaging:block_profile`, button "Block this member" in the messaging section of a public profile) uses `messaging.services.block_member`, which applies the sending rule (`recipient_for`), so a handle you cannot open is a 404. It creates the same `Block` row as blocking from a message.
+- Queue counts: `uv run python manage.py safety_queue` prints open reports by kind (`queue.open_counts`); review reports have no settle step so all are counted.
+- Not built: a shared queue page, a limit that ends by itself, an appeal path, posting limits for entry edits, replies and crew or event text.

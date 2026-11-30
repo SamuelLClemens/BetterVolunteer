@@ -30,6 +30,9 @@ def message_member(context, profile):
         "show": show,
         "url": reverse("messaging:compose", kwargs={"handle": profile.handle}) if show else "",
         "label": "member",
+        "block_url": reverse("messaging:block_profile", kwargs={"handle": profile.handle})
+        if show and request.user.is_authenticated
+        else "",
         "next_query": context.get("next_query", ""),
     }
 

@@ -17,6 +17,7 @@ urlpatterns = [
     path("messages/staff/report/<int:pk>/hide/", staff.hide_sending, name="staff_hide"),
     path("messages/staff/report/<int:pk>/review/", staff.review_report, name="staff_review"),
     path("messages/staff/member/<int:pk>/show/", staff.show_sending, name="staff_show"),
+    path("u/<slug:handle>/block/", views.block_profile, name="block_profile"),
     path("u/<slug:handle>/message/", views.compose, name="compose"),
     path("o/<slug:org>/message/", views.compose_org, name="compose_org"),
     path(
