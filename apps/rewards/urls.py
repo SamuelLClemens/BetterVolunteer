@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import team, views
+from . import team, views, walletviews
 
 app_name = "rewards"
 urlpatterns = [
@@ -11,6 +11,7 @@ urlpatterns = [
     path("rewards/choose/<int:level>/", views.choose, name="choose"),
     path("donate/", views.donate, name="donate"),
     path("perks/", views.perks, name="perks"),
+    path("wallet/google/", walletviews.google, name="wallet_google"),
     path("o/<slug:org>/manage/offers/", team.offers, name="offers"),
     path("o/<slug:org>/manage/scan/", team.scan_page, name="scan"),
 ]

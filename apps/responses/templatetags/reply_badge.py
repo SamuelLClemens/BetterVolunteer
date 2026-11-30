@@ -1,4 +1,4 @@
-"""The public "usually replies within" line for a nonprofit's page (slice N1): empty while `badge_enabled` is off (legal item 583)."""
+"""The public "usually replies within" line for a nonprofit's page (slice N1): empty while `badge_enabled` is off (legal item 601)."""
 
 from django import template
 

@@ -2,7 +2,7 @@
 
 from django import template
 
-from apps.rewards import pledges, scan
+from apps.rewards import pledges, scan, wallet
 from apps.rewards.catalog import base
 
 register = template.Library()
@@ -31,3 +31,12 @@ def scan_links(context, token):
     """After a camera scan opens the card check: a Record button for each pledged business the signed-in person works for."""
     user = _user(context)
     return {"shops": scan.shops_for(user) if user else [], "token": token}
+
+
+@register.inclusion_tag("rewards/_wallet.html", takes_context=True)
+def wallet_buttons(context):
+    """The Add to Wallet buttons for the member card; an empty result while the switch is off."""
+    return {
+        "providers": [{"label": p.label, "url": wallet.url_of(p)} for p in wallet.available()],
+        "csrf_token": context.get("csrf_token"),
+    }

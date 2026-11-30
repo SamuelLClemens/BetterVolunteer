@@ -1,0 +1,10 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "Wallet pass for the member card (slice D6; code in apps/rewards, owner steps in docs/WALLET.md). google_enabled is the one switch: OFF until the owner has made the Google Wallet issuer account and set BV_WALLET_ISSUER_ID, BV_WALLET_SA_EMAIL and BV_WALLET_SA_KEY in the environment (never in this file or the repository) and legal items 583 to 586 in docs/PLAN.md are answered. Even when ON the button shows only while those three values are set and the printed card switch (data/paper.json card_print_enabled) is on, because the pass carries the long-lived printed card link as its QR code. class_suffix: the last part of the pass class id (issuer id, a dot, this). program_name: the name Google shows on the pass. background_color: a hex colour. origins: the https addresses that may start the save. The pass shows only the member's own name and card number, never a level or an Active status (they would go stale on the phone). apple_enabled is reserved: no Apple Wallet code exists yet (it needs a paid Apple developer account, which the owner has not opened).",
+  "google_enabled": false,
+  "apple_enabled": false,
+  "class_suffix": "bv_member_card",
+  "program_name": "Better Volunteer member card",
+  "background_color": "#1b4965",
+  "origins": ["https://bettervolunteer.org"]
+}

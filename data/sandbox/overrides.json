@@ -73,7 +73,7 @@
       "plans.3.free_backup": "a plan feature, not a switch"
     },
     "responses": {
-      "badge_enabled": "the public reply-time line shows an organisation's reply time: OFF until counsel answers legal item 583 and the owner decides"
+      "badge_enabled": "the public reply-time line shows an organisation's reply time: OFF until counsel answers legal item 601 and the owner decides"
     },
     "revenue": {
       "ads_enabled": "sponsor slots: money, never ON in the sandbox",
@@ -88,6 +88,10 @@
     },
     "memories": {
       "minors_enabled": "item 150 (b) (and 86): minors stay refused; no age band exists to try it on"
+    },
+    "wallet": {
+      "google_enabled": "it needs the owner's Google Wallet issuer and a service account key from the environment, which the sandbox never has (docs/WALLET.md)",
+      "apple_enabled": "reserved: no Apple Wallet code exists (item 586)"
     }
   }
 }

@@ -14,7 +14,7 @@
 
 ## Not verified
 - No screenshot of the inbox at 375 px; no run against PostgreSQL (CI does that).
-- Legal item 583 is open; the badge stays OFF until the owner and counsel answer.
+- Legal item 601 is open; the badge stays OFF until the owner and counsel answer.
 
 ## Follow-ups
 - Job openings link out and store nothing, so they are not counted.
