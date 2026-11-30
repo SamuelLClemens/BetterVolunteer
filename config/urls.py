@@ -47,6 +47,7 @@ urlpatterns += i18n_patterns(
     path("", include("apps.levels.urls")),
     path("", include("apps.profiles.urls")),
     path("", include("apps.professional.urls")),
+    path("", include("apps.talent.urls")),
     path("", include("apps.audience.urls")),
     path("", include("apps.ratings.urls")),
     path("", include("apps.rewards.urls")),

@@ -1,0 +1,39 @@
+{# The member's own talent page (TL1): whether businesses or nonprofits may find them, which professional parts each side sees, the area and the name, and what reached them. Signed in, the member's own, never indexed. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Open to work" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'profiles/editor.css' %}"><link rel="stylesheet" href="{% static 'talent/talent.css' %}">{% endblock %}
+{% block main_class %}talent-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow"><a href="{% url 'professional:manage' %}">{% translate "Your professional side" %}</a></p>
+  <h1 id="page-title">{% translate "Open to work" %}</h1>
+  <p class="lead">{% translate "Choose who may find you. Nobody finds you until you turn a choice on, and they see only the parts you tick. Ratings, red flags and reliability are never shown, and your record is never sold or handed over as a file." %}</p>
+</section>
+{% if is_minor %}<p class="card help">{% translate "Being found by businesses and nonprofits is for members aged 18 and over." %}</p>
+{% else %}
+<form class="card talent-form" method="post" action="{% url 'talent:save' %}">{% csrf_token %}
+  {% if employer_on %}<fieldset class="aud-choices" id="employers">
+    <legend>{% translate "Businesses" %}</legend>
+    <p class="field field-check"><input type="checkbox" id="open_to_work" name="open_to_work" value="1"{% if row.open_to_work %} checked{% endif %}><label for="open_to_work">{% translate "Open to work: approved businesses may find me and send me a message" %}</label></p>
+    <p class="help">{% translate "What businesses see" %}</p>
+    {% for key, label, help in parts %}<label class="choice"><input type="checkbox" name="employer_parts" value="{{ key }}"{% if key in row.employer_parts %} checked{% endif %}> <span><strong>{{ label }}</strong><br><small>{{ help }}</small></span></label>{% endfor %}
+  </fieldset>{% endif %}
+  {% if nonprofit_on %}<fieldset class="aud-choices" id="nonprofits">
+    <legend>{% translate "Nonprofits" %}</legend>
+    <p class="field field-check"><input type="checkbox" id="open_to_nonprofits" name="open_to_nonprofits" value="1"{% if row.open_to_nonprofits %} checked{% endif %}><label for="open_to_nonprofits">{% translate "Open to nonprofit invitations: approved nonprofits may find me and invite me to a role" %}</label></p>
+    <p class="help">{% translate "What nonprofits see, beside the skills you declared" %}</p>
+    {% for key, label, help in parts %}<label class="choice"><input type="checkbox" name="nonprofit_parts" value="{{ key }}"{% if key in row.nonprofit_parts %} checked{% endif %}> <span><strong>{{ label }}</strong><br><small>{{ help }}</small></span></label>{% endfor %}
+  </fieldset>{% endif %}
+  <p class="field field-check"><input type="checkbox" id="share_area" name="share_area" value="1"{% if row.share_area %} checked{% endif %}><label for="share_area">{% translate "Show my area (the metro area of my city, never the city itself)" %}</label></p>
+  <p class="field field-check"><input type="checkbox" id="show_name" name="show_name" value="1"{% if row.show_name %} checked{% endif %}><label for="show_name">{% translate "Show my name" %}</label></p>
+  <button class="btn btn-primary" type="submit">{% translate "Save" %}</button>
+</form>
+{% endif %}
+<section class="section" aria-labelledby="received-title">
+  <h2 id="received-title">{% translate "Messages and invitations" %}</h2>
+  <ul class="list-rows card">{% for item in received %}<li class="list-row talent-received"><span><strong>{{ item.org_name }}</strong>{% if item.role %} · {{ item.role }}{% endif %}<br><small>{% if item.kind == "invitation" %}{% translate "Invitation" %}{% else %}{% translate "Message" %}{% endif %} · {{ item.created_at|date:"DATE_FORMAT" }}</small></span><p class="talent-body">{{ item.body|linebreaksbr }}</p></li>
+  {% empty %}<li class="list-row"><span class="help">{% translate "Nothing yet." %}</span></li>{% endfor %}</ul>
+</section>
+{% endblock %}

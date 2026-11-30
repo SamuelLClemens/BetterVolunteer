@@ -1,0 +1,18 @@
+{# One talent search result (TL1): only the parts the member chose for this side (G11's record; a part not given is None and never drawn), the area and name only when shared, declared skills for nonprofits only, and the form that writes to the member by their reference. No rating, flag or reliability number is ever drawn here (RT1). #}
+{% load i18n professional_tags %}<li class="card talent-result">
+  <h3>{% if result.name %}{{ result.name }}{% else %}{% translate "A member" %}{% endif %}</h3>
+  {% if result.area %}<p class="help">{{ result.area }}</p>{% endif %}
+  {% if result.record.hours %}<p class="talent-line"><strong>{% blocktranslate trimmed count hours=result.record.hours.hours %}{{ hours }} verified hour{% plural %}{{ hours }} verified hours{% endblocktranslate %}</strong> · {% blocktranslate trimmed count n=result.record.hours.nonprofits %}{{ n }} nonprofit{% plural %}{{ n }} nonprofits{% endblocktranslate %}</p>
+  {% if result.record.hours.skills %}<ul class="talent-chips" aria-label="{% translate 'Verified hours by skill' %}">{% for label, minutes in result.record.hours.skills %}<li class="chip">{{ label }} · {{ minutes|hm }}</li>{% endfor %}</ul>{% endif %}
+  {% if result.record.hours.causes %}<ul class="talent-chips" aria-label="{% translate 'Verified hours by cause' %}">{% for label, minutes in result.record.hours.causes %}<li class="chip">{{ label }} · {{ minutes|hm }}</li>{% endfor %}</ul>{% endif %}{% endif %}
+  {% if result.record.skills %}<p class="talent-line">{% translate "Endorsed skills" %}</p><ul class="talent-chips">{% for label, count in result.record.skills %}<li class="chip">{{ label }} · {{ count }}</li>{% endfor %}</ul>{% endif %}
+  {% if result.declared %}<p class="talent-line">{% translate "Declared skills" %}</p><ul class="talent-chips">{% for label in result.declared %}<li class="chip">{{ label }}</li>{% endfor %}</ul>{% endif %}
+  {% for text, who, role in result.record.recommendations %}<blockquote class="pro-quote"><p>{{ text }}</p><footer>{{ who }}, {{ role }}</footer></blockquote>{% endfor %}
+  {% if result.record.recognition %}<p class="talent-line"><strong>{{ result.record.recognition.level_name }}</strong>{% for label, tier in result.record.recognition.badges %} · {{ label }} ({{ tier }}){% endfor %}</p>{% endif %}
+  {% if may_write %}<details class="talent-write"><summary>{% if is_employer %}{% translate "Send a message" %}{% else %}{% translate "Invite to a role" %}{% endif %}</summary>
+    <form method="post" action="{% url 'talent:write' org.slug %}">{% csrf_token %}<input type="hidden" name="ref" value="{{ result.ref }}">
+      {% if not is_employer %}<p class="field"><label for="role-{{ forloop.counter }}">{% translate "Role" %}</label><input id="role-{{ forloop.counter }}" name="role" type="text" maxlength="120" required></p>{% endif %}
+      <p class="field"><label for="body-{{ forloop.counter }}">{% translate "Message" %}</label><textarea id="body-{{ forloop.counter }}" name="body" rows="4" maxlength="2000" required></textarea></p>
+      <button class="btn btn-primary" type="submit">{% translate "Send" %}</button>
+    </form></details>{% endif %}
+</li>
