@@ -43,6 +43,7 @@
     "registry_lists": ["lists.nces_schools.enabled", "lists.imls_libraries.enabled", "lists.il_authorities.enabled", "lists.il_schools.enabled"],
     "skills": ["checks_enabled"],
     "socials": ["socials_enabled", "alcohol_enabled", "sponsored_enabled"],
+    "identity": ["in_person_enabled"],
     "supply": ["enabled"],
     "volunteers": ["notes_enabled", "embed_enabled", "demand_enabled"],
     "waivers": ["enabled"]
@@ -71,6 +72,7 @@
       "ads_enabled": "sponsor slots: money, never ON in the sandbox",
       "adfree_enabled": "ad-free membership: money, never ON in the sandbox"
     },
+    "identity": {"moments.cash_benefit": "item 513: each moment waits for the slice that asks for a check; none exists yet", "moments.public_photo": "item 513: same", "moments.team_role": "item 513: same", "moments.after_report": "item 513: same"},
     "socials": {"minors_enabled": "item 362: minors stay refused; no age band exists to try it on"},
     "about": {"contact.form": "a form option, not a held switch"},
     "belonging": {

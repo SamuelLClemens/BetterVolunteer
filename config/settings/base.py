@@ -69,6 +69,7 @@ INSTALLED_APPS = [
     "apps.socials",  # SO3: after-good socials a partner business hosts for the people of a day (OFF: data/socials.json)
     "apps.belonging",  # SO2: recaps, kudos, day chat, follows and the calm list (OFF: data/belonging.json)
     "apps.waivers",  # C14: a nonprofit's waiver versions that a day can require (OFF: data/waivers.json)
+    "apps.identity",  # ID1: identity and age checks through a provider or in person (OFF: BV_IDENTITY_PROVIDER unset, data/identity.json)
     "apps.memories",  # JR1: the journal and photos (OFF: data/memories.json)
 ]
 

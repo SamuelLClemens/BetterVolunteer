@@ -1,0 +1,14 @@
+{
+  "_about": "DRAFT (slice ID1, legal items 510 to 518). Identity and age checks through a provider (Didit) and in person. Nothing here switches the provider on: that needs the environment variable BV_IDENTITY_PROVIDER=didit (plus its key, workflow and webhook secret in Secret Manager) and the owner's budget (decision 4 of docs/PLAN.md). Each moment asks for a check only while the provider is on and its flag is true.",
+  "in_person_enabled": false,
+  "moments": {
+    "cash_benefit": false,
+    "public_photo": false,
+    "team_role": false,
+    "after_report": false
+  },
+  "provider_host": "https://verification.didit.me",
+  "webhook_tolerance_seconds": 300,
+  "request_timeout_seconds": 10,
+  "document_types": ["identity_card", "passport", "driving_licence", "other"]
+}

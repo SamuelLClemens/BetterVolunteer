@@ -1,0 +1,18 @@
+{# A member's identity page (slice ID1): what is kept, where the check stands and the start button while the provider is on. #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Identity check" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Check who you are once, so the people who rely on you can trust you. We keep only the result." %}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Identity check" %}</h1>
+<p class="auth-intro">{% translate "A trusted service looks at your ID and a selfie once. We keep only the result: checked or not, over 18 or not, the date and which service did it. We never keep an image, a document number or the name on the document, and the service deletes its copy right after." %}</p>
+{% if returned %}<p class="day-notice" role="status">{% translate "Thank you. We are waiting for the result and will show it here." %}</p>{% endif %}
+{% if verified %}<p class="day-notice" role="status">{% translate "Your identity is checked." %}</p>
+{% elif latest and latest.state == "declined" %}<p class="error" role="alert">{% translate "The last check did not pass. You can try again or ask a nonprofit team to check you in person." %}</p>
+{% elif latest and latest.state == "pending" %}<p class="aside">{% translate "A check is waiting for its result." %}</p>{% endif %}
+{% if can_start %}<form class="form" method="post" action="{% url 'identity:start' %}">{% csrf_token %}
+  <p class="aside">{% translate "By starting you agree that the service reads your ID and compares a selfie with it. You can stop at any time. Nothing else on this site needs it." %}</p>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Start the check" %}</button></div>
+</form>{% endif %}
+{% endblock %}
