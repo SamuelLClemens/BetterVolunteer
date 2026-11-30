@@ -57,6 +57,7 @@ INSTALLED_APPS = [
     "apps.jobs",  # J1: job openings at nonprofits, applications link out (OFF: data/jobs.json)
     "apps.nearme",  # N1: find nonprofits by cause and distance (OFF: data/nearme.json)
     "apps.countrysplit",  # CS3: the Israeli data split tooling and its redirect switch (OFF: data/countrysplit.json)
+    "apps.responses",  # N1: inbox of unanswered sign-ups, the nudge and the reply-time median (public badge OFF: data/responses.json)
     "apps.volunteers",  # NP2: the volunteer list, reliability, the waiting list of a full day (notes OFF: data/volunteers.json)
     "apps.measures",  # ME1: the staff measures page, staff only (OFF: data/measures.json)
     "apps.quests",  # GM1: quests, the cause passport, the monthly rhythm, the level-up moment (data/quests.json)

@@ -169,6 +169,8 @@ does not exist yet.
 | `/o/<org>/manage/volunteers/<user>/endorse/` | `ratings:endorse` | endorse a volunteer: skills and a recommendation (owners, admins, coordinators); the volunteer decides whether it shows | C8 |
 | `/o/<org>/manage/volunteers/reviews/` | `ratings:feedback` | reviews of the nonprofit with one public reply each (owners, admins), and the private coordinator ratings (owners and admins read all, a coordinator only their own, staff none) | C8 |
 | `/o/<org>/manage/volunteers/reviews/<id>/reply/` | `ratings:reply` | answer a review once, in public (POST only) | C8 |
+| `/o/<org>/manage/inbox/` | `responses:inbox` | N1 (a 404 while `inbox_enabled` is off, for a non-nonprofit and for anyone but the team): new sign-ups and role requests not yet answered, oldest first, and the team's median reply time | N1 |
+| `/o/<org>/manage/inbox/<id>/seen/` | `responses:seen` | N1: mark a sign-up as seen (POST only; owners, admins and coordinators) | N1 |
 | `/o/<org>/manage/volunteers/records/` | `ratings:records` | RT1 (a 404 while the switch is off and for anyone but an owner, admin or coordinator): what the team recorded about volunteers, and the volunteers it may rate or flag (a tab of the volunteer pages) | RT1 |
 | `/o/<org>/manage/volunteers/<user>/rate/` | `ratings:rate_volunteer` | RT1: rate a volunteer with verified hours (a mark for at least 6 of 10 categories) or change the rating; who will see it is shown first | RT1 |
 | `/o/<org>/manage/volunteers/<user>/flag/` | `ratings:flag_volunteer` | RT1: raise a red flag about a person on the volunteer list, one reason from a fixed list; who will see it is shown first | RT1 |

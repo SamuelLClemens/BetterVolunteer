@@ -1,0 +1,34 @@
+{# The team's inbox: sign-ups and role requests that no one has answered yet, how long each has waited, and the team's median reply time; private to the team. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Inbox" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'volunteers/volunteers.css' %}"><link rel="stylesheet" href="{% static 'volunteers/team.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-nonprofits" aria-labelledby="page-title">
+  <p class="eyebrow">{{ org.name }}</p>
+  <h1 id="page-title">{% translate "Inbox" %}</h1>
+  <p class="lead">{% blocktranslate trimmed with days=nudge_days %}New sign-ups and role requests that no one has answered. After {{ days }} days the team's owners, admins and coordinators get a reminder. Only your team can see this page.{% endblocktranslate %}</p>
+</section>
+<section class="section" aria-labelledby="median-title">
+  <h2 id="median-title">{% translate "Your reply time" %}</h2>
+  {% if median %}<p>{% blocktranslate trimmed with time=median count=answers days=days %}Typical wait for an answer: {{ time }} (the middle of {{ count }} answers in the last {{ days }} days).{% endblocktranslate %}</p>
+  {% else %}<p>{% blocktranslate trimmed with min=min_answers days=days %}Shown from {{ min }} answers in the last {{ days }} days. Answers so far: {{ answers }}.{% endblocktranslate %}</p>{% endif %}
+  {% if badge_line %}<p>{% blocktranslate trimmed with line=badge_line %}Visitors see: {{ line }}{% endblocktranslate %}</p>{% endif %}
+</section>
+<section class="section" aria-labelledby="open-title">
+  <h2 id="open-title">{% translate "Waiting for an answer" %}</h2>
+{% if rows %}
+  <ul class="people">{% for row in rows %}<li class="card person">
+    <h3><a href="{% url 'volunteers:detail' org=org.slug user_id=row.user.pk %}"><bdi>{{ row.user.display_name|default:_("Volunteer") }}</bdi></a></h3>
+    <p>{% if row.kind == "role_request" %}{% translate "Asked for a role on" %}{% else %}{% translate "Signed up for" %}{% endif %} <bdi>{{ row.event.title }}</bdi></p>
+    <p>{% blocktranslate trimmed with time=row.waited %}Waiting {{ time }}{% endblocktranslate %}{% if row.is_old %} · <strong>{% translate "Overdue" %}</strong>{% endif %}</p>
+    {% if can_answer %}{% if row.kind == "role_request" %}<a class="btn btn-outline" href="{% url 'events:edit' org=org.slug pk=row.event_id %}">{% translate "Approve or decline" %}</a>
+    {% else %}<form method="post" action="{% url 'responses:seen' org=org.slug pk=row.pk %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Mark as seen" %}</button></form>{% endif %}{% endif %}
+  </li>{% endfor %}</ul>
+{% else %}<div class="empty" role="status">
+  {% include "core/_icon.html" with name="check" %}
+  <h2>{% translate "Nothing is waiting" %}</h2>
+  <p>{% translate "Every sign-up and request has an answer. New ones appear here." %}</p>
+</div>{% endif %}
+</section>
+{% endblock %}

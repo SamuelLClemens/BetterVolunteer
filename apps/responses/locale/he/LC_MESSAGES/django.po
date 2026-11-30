@@ -1,0 +1,134 @@
+#
+msgid ""
+msgstr ""
+"Language: he\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/responses/kinds.py
+msgid "Volunteers waiting for an answer"
+msgstr "מתנדבים שממתינים למענה"
+
+#: apps/responses/kinds.py
+msgid "For a nonprofit's owners, admins and coordinators: when a sign-up or role request has waited several days with no answer."
+msgstr "לבעלים, למנהלים ולרכזים של עמותה: כשהרשמה או בקשה לתפקיד ממתינות כמה ימים ללא מענה."
+
+#: apps/responses/kinds.py
+msgid "%(count)d volunteer is waiting for an answer from %(org)s"
+msgid_plural "%(count)d volunteers are waiting for an answer from %(org)s"
+msgstr[0] "מתנדב אחד ממתין למענה מ%(org)s"
+msgstr[1] "%(count)d מתנדבים ממתינים למענה מ%(org)s"
+msgstr[2] "%(count)d מתנדבים ממתינים למענה מ%(org)s"
+
+#: apps/responses/kinds.py
+msgid "One request has waited %(days)d days or more. Open the inbox to approve, decline or mark it seen."
+msgid_plural "%(count)d requests have waited %(days)d days or more. Open the inbox to approve, decline or mark them seen."
+msgstr[0] "בקשה אחת ממתינה %(days)d ימים או יותר. פתחו את תיבת הפניות כדי לאשר, לדחות או לסמן כנצפתה."
+msgstr[1] "%(count)d בקשות ממתינות %(days)d ימים או יותר. פתחו את תיבת הפניות כדי לאשר, לדחות או לסמן כנצפו."
+msgstr[2] "%(count)d בקשות ממתינות %(days)d ימים או יותר. פתחו את תיבת הפניות כדי לאשר, לדחות או לסמן כנצפו."
+
+#: apps/responses/services.py
+msgid "Your role cannot answer requests."
+msgstr "התפקיד שלכם אינו יכול לענות על בקשות."
+
+#: apps/responses/services.py
+msgid "Approve or decline a role request on the day's page."
+msgstr "אשרו או דחו בקשה לתפקיד בדף היום."
+
+#: apps/responses/services.py
+msgid "less than an hour"
+msgstr "פחות משעה"
+
+#: apps/responses/services.py
+msgid "Usually replies within %(time)s"
+msgstr "בדרך כלל עונים תוך %(time)s"
+
+#: apps/responses/services.py
+msgid "Usually replies in more than %(time)s"
+msgstr "בדרך כלל עונים אחרי יותר מ-%(time)s"
+
+#: apps/responses/services.py
+msgid "%(count)d hour"
+msgid_plural "%(count)d hours"
+msgstr[0] "שעה אחת"
+msgstr[1] "שעתיים"
+msgstr[2] "%(count)d שעות"
+
+#: apps/responses/services.py
+msgid "%(count)d day"
+msgid_plural "%(count)d days"
+msgstr[0] "יום אחד"
+msgstr[1] "יומיים"
+msgstr[2] "%(count)d ימים"
+
+#: apps/responses/templates/responses/_badge.html
+msgid "Replies"
+msgstr "מענה"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Inbox"
+msgstr "תיבת פניות"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Your reply time"
+msgstr "זמן המענה שלכם"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Waiting for an answer"
+msgstr "ממתינים למענה"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Asked for a role on"
+msgstr "ביקש תפקיד ב"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Signed up for"
+msgstr "נרשם ל"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Overdue"
+msgstr "באיחור"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Approve or decline"
+msgstr "אישור או דחייה"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Mark as seen"
+msgstr "סימון כנצפה"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Nothing is waiting"
+msgstr "שום דבר לא ממתין"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Every sign-up and request has an answer. New ones appear here."
+msgstr "לכל הרשמה ובקשה יש מענה. חדשות יופיעו כאן."
+
+#: apps/responses/templates/responses/inbox.html
+msgid "New sign-ups and role requests that no one has answered. After %(days)s days the team's owners, admins and coordinators get a reminder. Only your team can see this page."
+msgstr "הרשמות ובקשות לתפקיד שאיש לא ענה עליהן. אחרי %(days)s ימים הבעלים, המנהלים והרכזים של הצוות מקבלים תזכורת. רק הצוות שלכם רואה את הדף הזה."
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Typical wait for an answer: %(time)s (the middle of %(count)s answers in the last %(days)s days)."
+msgstr "המתנה טיפוסית למענה: %(time)s (החציון של %(count)s מענים ב-%(days)s הימים האחרונים)."
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Shown from %(min)s answers in the last %(days)s days. Answers so far: %(answers)s."
+msgstr "מוצג מ-%(min)s מענים ב-%(days)s הימים האחרונים. מענים עד כה: %(answers)s."
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Visitors see: %(line)s"
+msgstr "מבקרים רואים: %(line)s"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Waiting %(time)s"
+msgstr "ממתין %(time)s"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Volunteer"
+msgstr "מתנדב"
+
+#: apps/responses/views.py
+msgid "Marked as seen."
+msgstr "סומן כנצפה."

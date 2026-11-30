@@ -15,8 +15,14 @@ def run(name):
 
 
 def test_remind_days_runs_on_an_empty_database_twice():
-    assert run("remind_days") == "0 days, 0 reminders\n0 days, 0 confirmations"
-    assert run("remind_days") == "0 days, 0 reminders\n0 days, 0 confirmations"
+    assert (
+        run("remind_days")
+        == "0 days, 0 reminders\n0 days, 0 confirmations\n0 nonprofits, 0 response nudges"
+    )
+    assert (
+        run("remind_days")
+        == "0 days, 0 reminders\n0 days, 0 confirmations\n0 nonprofits, 0 response nudges"
+    )
 
 
 def test_notify_openings_runs_on_an_empty_database_twice():

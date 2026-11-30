@@ -30,6 +30,7 @@ Status on 2026-11-16. The owner decided the switches on 2026-11-14. Pull request
 | Staff measures page (ME1) | `data/measures.json` `enabled` | none; owner items 138 to 142 (`docs/PLAN.md`) | On (the owner's decision of 2026-11-17, definitions as built). Staff only: everyone else gets a 404. Shows the section 13 measures per launch metro, each with its DRAFT target, from rows already stored; nothing is sent or stored. Rollback: false in a pull request. |
 | Guide character (TR2) | `data/mascot.json` `enabled` | 20, 88 | On since TR2 (the owner's decision of 2026-11-24 on item 88, ahead of counsel's answer on items 20 and 88). The logo figure, named Better Volunteer, shows on the 404 page, the welcome card, the level-up moment and two empty states. Rollback: false in a pull request, or replace the folder `static/brand/mascot/` and the data file (no template change). |
 | About explainer (TR3) | `data/explainer.json` `enabled` | 290 to 293 (and 42 for the About page, 20 and 88 for the character) | OFF. The 70 second animated scenes on the About page (`apps/pages/templates/pages/_explainer.html`); the page itself still waits for `data/about.json` (a mission, a named person, an address) and the character for `data/mascot.json`. Reason: the scenes describe crews, kudos, perks and rewards that are off or not built. ON in the sandbox. Rollback: false in a pull request. |
+| Response inbox and nudge (N1) | `data/responses.json` `inbox_enabled`, `nudge_enabled` (and `nudge_after_days` 3, `window_days` 90, `team_min_responses` 3, DRAFT) | none (internal team tool; no new data collected) | On. A nonprofit team sees new sign-ups and role requests it has not answered at `/o/<org>/manage/inbox/`, with its own median reply time from 3 answers; after 3 days without an answer the owners, admins and coordinators get one notice (job `remind_days`). |
 
 ## Built and held
 
@@ -113,6 +114,7 @@ Status on 2026-11-16. The owner decided the switches on 2026-11-14. Pull request
 | Printed card with a team check page (P1) | `data/paper.json` `card_print_enabled` | 490 | OFF. The print page, the `/p/<token>` check page and reissue; a card's QR does not expire. |
 | Team scan at the table screen (P2) | `data/paper.json` `team_scan_enabled` | 491 | OFF. The table screen, team check-in and check-out with hours verified by the team member. |
 | Assisted members (P2) | `data/paper.json` `assisted_enabled` | 492, 493 | OFF. A team member signs up a person with no email at the table screen. |
+| Public reply-time line (N1) | `data/responses.json` `badge_enabled` (and `badge_min_responses` 10, never lower; `badge_buckets` DRAFT) | 583 | OFF. A nonprofit's page shows "Usually replies within" a rounded-up time, only from 10 answers in 90 days. Before ON: item 583 and the owner's decision. |
 
 ## Not built yet
 

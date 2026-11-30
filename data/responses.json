@@ -1,0 +1,12 @@
+{
+  "_status": "DRAFT. Inbox and nudge ON (an internal team tool, no new data collected: every time is already stored). The public badge is OFF until the owner decides and counsel answers legal item 583.",
+  "_about": "Response accountability (slice N1, apps/responses). inbox_enabled: a nonprofit team sees new sign-ups and role requests it has not answered. nudge_enabled: after nudge_after_days without a response the team's owners, admins and coordinators get one notice (once per request). window_days: only answers from this many past days enter the median. team_min_responses: the team sees its median from this many answers. badge_enabled: a public 'usually replies within' line on a nonprofit's page (OFF; legal item 583, owner decision). badge_min_responses: the least answers before the badge may show (DRAFT, never under 10). badge_buckets: the hours the badge rounds up to; a median beyond the last bucket reads 'more than' the last.",
+  "inbox_enabled": true,
+  "nudge_enabled": true,
+  "nudge_after_days": 3,
+  "window_days": 90,
+  "team_min_responses": 3,
+  "badge_enabled": false,
+  "badge_min_responses": 10,
+  "badge_buckets": [24, 48, 72, 168]
+}

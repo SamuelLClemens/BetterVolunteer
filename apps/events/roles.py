@@ -209,6 +209,15 @@ def decide(actor, entry, approve):
         raise RuleError(_("This person is on the waiting list, not waiting for approval."))
     if approve and Role.objects.get(pk=entry.role_id).is_full:
         raise RuleError(_("This role is full. Add a spot first, or decline."))
+    from apps.responses import services as responses  # late: N1 listens to this module
+
+    responses.answered(
+        entry.user,
+        entry.role.event,
+        "approved" if approve else "declined",
+        by=actor.user,
+        kinds=("role_request",),
+    )
     _confirm(entry, "confirmed" if approve else "declined")
 
 
