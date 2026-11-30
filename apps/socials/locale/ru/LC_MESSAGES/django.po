@@ -7,263 +7,263 @@ msgstr ""
 
 #: apps/socials/hosting.py
 msgid "%(what)s is too long (at most %(limit)d characters)."
-msgstr ""
+msgstr "%(what)s слишком длинное (не более %(limit)d символов)."
 
 #: apps/socials/hosting.py
 msgid "%(what)s may not contain a web address or an email address."
-msgstr ""
+msgstr "%(what)s не может содержать веб-адрес или адрес электронной почты."
 
 #: apps/socials/hosting.py
 msgid "Only an owner or admin of a business with the pledge can host a social."
-msgstr ""
+msgstr "Проводить неформальную встречу могут только владелец или администратор компании, взявшей на себя обязательство."
 
 #: apps/socials/hosting.py
 msgid "Pick one of the days in the list."
-msgstr ""
+msgstr "Выберите один из дней в списке."
 
 #: apps/socials/hosting.py
 msgid "The social must start after the day ends and within %(hours)d hours of it, and not too soon."
-msgstr ""
+msgstr "Встреча должна начинаться после окончания дня, не позднее %(hours)d ч после него и не слишком рано."
 
 #: apps/socials/hosting.py
 msgid "The place"
-msgstr ""
+msgstr "Место"
 
 #: apps/socials/hosting.py
 msgid "Say where the social is."
-msgstr ""
+msgstr "Укажите, где пройдёт встреча."
 
 #: apps/socials/hosting.py
 msgid "The size of a social is between %(low)d and %(high)d people."
-msgstr ""
+msgstr "Количество участников встречи — от %(low)d до %(high)d человек."
 
 #: apps/socials/hosting.py
 msgid "The offer"
-msgstr ""
+msgstr "Предложение"
 
 #: apps/socials/hosting.py
 msgid "Offers are switched off."
-msgstr ""
+msgstr "Предложения отключены."
 
 #: apps/socials/hosting.py
 msgid "Socials that serve alcohol are switched off."
-msgstr ""
+msgstr "Встречи с подачей алкоголя отключены."
 
 #: apps/socials/hosting.py
 msgid "Your business already has a social for this day."
-msgstr ""
+msgstr "У вашей компании уже есть встреча на этот день."
 
 #: apps/socials/hosting.py
 msgid "That social is not yours to cancel."
-msgstr ""
+msgstr "Эту встречу не вам отменять."
 
 #: apps/socials/hosting.py
 msgid "That social is not yours to decide."
-msgstr ""
+msgstr "Решать по этой встрече не вам."
 
 #: apps/socials/hosting.py
 msgid "This social was already decided."
-msgstr ""
+msgstr "По этой встрече решение уже принято."
 
 #: apps/socials/hosting.py
 msgid "This social has already started."
-msgstr ""
+msgstr "Эта встреча уже началась."
 
 #: apps/socials/invites.py
 msgid "This social is not available."
-msgstr ""
+msgstr "Эта встреча недоступна."
 
 #: apps/socials/invites.py
 msgid "Only a crew that signed up for this day can be asked."
-msgstr ""
+msgstr "Пригласить можно только группу, записавшуюся на этот день."
 
 #: apps/socials/manageviews.py
 msgid "Enter the date and time of the social."
-msgstr ""
+msgstr "Укажите дату и время встречи."
 
 #: apps/socials/manageviews.py
 msgid "Pick a day and give the size of the social."
-msgstr ""
+msgstr "Выберите день и укажите количество участников встречи."
 
 #: apps/socials/manageviews.py
 msgid "Sent to the nonprofit. It shows to the people of the day once they accept."
-msgstr ""
+msgstr "Отправлено некоммерческой организации. Встреча появится у участников дня после её принятия."
 
 #: apps/socials/manageviews.py
 msgid "Nothing to do."
-msgstr ""
+msgstr "Делать нечего."
 
 #: apps/socials/manageviews.py
 msgid "The social is cancelled."
-msgstr ""
+msgstr "Встреча отменена."
 
 #: apps/socials/manageviews.py
 msgid "Accepted. It shows to the people of the day."
-msgstr ""
+msgstr "Принято. Встреча показывается участникам дня."
 
 #: apps/socials/manageviews.py
 msgid "Declined."
-msgstr ""
+msgstr "Отклонено."
 
 #: apps/socials/replies.py
 msgid "Choose going or not for me."
-msgstr ""
+msgstr "Выберите, иду ли я."
 
 #: apps/socials/replies.py
 msgid "This social is full."
-msgstr ""
+msgstr "На эту встречу мест нет."
 
 #: apps/socials/templates/socials/_member.html
 msgid "After the day: a social"
-msgstr ""
+msgstr "После дня: неформальная встреча"
 
 #: apps/socials/templates/socials/_member.html
 msgid "Alcohol is served. Members of any age are never asked to drink."
-msgstr ""
+msgstr "Подаётся алкоголь. Участников любого возраста никогда не просят пить."
 
 #: apps/socials/templates/socials/_member.html
 msgid "Sponsored"
-msgstr ""
+msgstr "Спонсируется"
 
 #: apps/socials/templates/socials/_member.html
 msgid "You are going."
-msgstr ""
+msgstr "Вы идёте."
 
 #: apps/socials/templates/socials/_member.html
 msgid "I will come"
-msgstr ""
+msgstr "Я приду"
 
 #: apps/socials/templates/socials/_member.html
 msgid "Not for me"
-msgstr ""
+msgstr "Не пойду"
 
 #: apps/socials/templates/socials/_member.html
 msgid "Hosted by <strong>%(name)s</strong>"
-msgstr ""
+msgstr "Проводит <strong>%(name)s</strong>"
 
 #: apps/socials/templates/socials/_member.html
 msgid "Room for %(total)s person."
 msgid_plural "Room for %(total)s people."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Место для %(total)s человека."
+msgstr[1] "Места для %(total)s человек."
+msgstr[2] "Мест для %(total)s человек."
 
 #: apps/socials/templates/socials/_member.html
 msgid "Ask my crew: %(name)s"
-msgstr ""
+msgstr "Пригласить мою группу: %(name)s"
 
 #: apps/socials/templates/socials/manage.html
 msgid "Socials"
-msgstr ""
+msgstr "Неформальные встречи"
 
 #: apps/socials/templates/socials/manage.html
 msgid "After-good socials"
-msgstr ""
+msgstr "Встречи после добрых дел"
 
 #: apps/socials/templates/socials/manage.html
 msgid "Socials after your days"
-msgstr ""
+msgstr "Встречи после ваших дней"
 
 #: apps/socials/templates/socials/manage.html
 msgid "A social is a gathering you host after a volunteer day, for the people who were on that day. A nonprofit has to accept it first. Only people of that day see it, on the day's page and in their recap. You see how many are coming, never who: a number under 10 reads Fewer than 10."
-msgstr ""
+msgstr "Неформальная встреча — это встреча, которую вы проводите после дня волонтёрства, для тех, кто участвовал в этом дне. Сначала её должна принять некоммерческая организация. Видят её только участники этого дня, на странице дня и в его итогах. Вы видите, сколько человек придёт, но никогда не кто: число меньше 10 отображается как «Менее 10»."
 
 #: apps/socials/templates/socials/manage.html
 msgid "Only a business with the pledge can host a social."
-msgstr ""
+msgstr "Проводить неформальные встречи может только компания, взявшая на себя обязательство."
 
 #: apps/socials/templates/socials/manage.html
 msgid "Day"
-msgstr ""
+msgstr "День"
 
 #: apps/socials/templates/socials/manage.html
 msgid "Starts (after the day ends)"
-msgstr ""
+msgstr "Начало (после окончания дня)"
 
 #: apps/socials/templates/socials/manage.html
 msgid "Where"
-msgstr ""
+msgstr "Где"
 
 #: apps/socials/templates/socials/manage.html
 msgid "One line you offer (optional, plain words, no web address)"
-msgstr ""
+msgstr "Одна строка предложения (необязательно, простыми словами, без веб-адреса)"
 
 #: apps/socials/templates/socials/manage.html
 msgid "Alcohol is served"
-msgstr ""
+msgstr "Подаётся алкоголь"
 
 #: apps/socials/templates/socials/manage.html
 msgid "Send to the nonprofit"
-msgstr ""
+msgstr "Отправить некоммерческой организации"
 
 #: apps/socials/templates/socials/manage.html
 msgid "No day can host a social right now."
-msgstr ""
+msgstr "Сейчас ни один день не может принять неформальную встречу."
 
 #: apps/socials/templates/socials/manage.html
 msgid "Only owners and admins can host a social."
-msgstr ""
+msgstr "Проводить неформальную встречу могут только владельцы и администраторы."
 
 #: apps/socials/templates/socials/manage.html
 msgid "Your socials"
-msgstr ""
+msgstr "Ваши встречи"
 
 #: apps/socials/templates/socials/manage.html
 msgid "People coming:"
-msgstr ""
+msgstr "Придут:"
 
 #: apps/socials/templates/socials/manage.html
 msgid "Cancel"
-msgstr ""
+msgstr "Отменить"
 
 #: apps/socials/templates/socials/manage.html
 msgid "No socials yet."
-msgstr ""
+msgstr "Встреч пока нет."
 
 #: apps/socials/templates/socials/manage.html
 msgid "Partner businesses may ask to host a social after one of your days. It shows to the people of that day only once you accept."
-msgstr ""
+msgstr "Компании-партнёры могут предложить провести встречу после одного из ваших дней. Встреча показывается участникам этого дня, только когда вы её примете."
 
 #: apps/socials/templates/socials/manage.html
 msgid "Offer:"
-msgstr ""
+msgstr "Предложение:"
 
 #: apps/socials/templates/socials/manage.html
 msgid "Accept"
-msgstr ""
+msgstr "Принять"
 
 #: apps/socials/templates/socials/manage.html
 msgid "Decline"
-msgstr ""
+msgstr "Отклонить"
 
 #: apps/socials/templates/socials/manage.html
 msgid "No proposals yet."
-msgstr ""
+msgstr "Предложений пока нет."
 
 #: apps/socials/templates/socials/manage.html
 msgid "Back to your page settings"
-msgstr ""
+msgstr "Назад к настройкам страницы"
 
 #: apps/socials/templates/socials/manage.html
 msgid "Room for how many people (%(low)s to %(high)s)?"
-msgstr ""
+msgstr "На сколько человек рассчитано (от %(low)s до %(high)s)?"
 
 #: apps/socials/templates/socials/manage.html
 msgid "Room for %(room)s"
-msgstr ""
+msgstr "Мест: %(room)s"
 
 #: apps/socials/templatetags/socials_parts.py
 msgid "Socials hosted after your days"
-msgstr ""
+msgstr "Встречи после ваших дней"
 
 #: apps/socials/views.py
 msgid "You are going. See you there."
-msgstr ""
+msgstr "Вы идёте. До встречи!"
 
 #: apps/socials/views.py
 msgid "Done. This social will not show to you again."
-msgstr ""
+msgstr "Готово. Эта встреча больше не будет показываться вам."
 
 #: apps/socials/views.py
 msgid "Your crew is asked. They see it on the day's page."
-msgstr ""
+msgstr "Группу пригласили. Участники увидят приглашение на странице дня."

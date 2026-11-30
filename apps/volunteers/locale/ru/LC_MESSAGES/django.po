@@ -7,448 +7,448 @@ msgstr ""
 
 #: apps/volunteers/csvfile.py
 msgid "Volunteer"
-msgstr ""
+msgstr "Волонтёр"
 
 #: apps/volunteers/csvfile.py
 msgid "Signed up"
-msgstr ""
+msgstr "Записались"
 
 #: apps/volunteers/csvfile.py
 msgid "Came"
-msgstr ""
+msgstr "Пришли"
 
 #: apps/volunteers/csvfile.py
 msgid "Did not come"
-msgstr ""
+msgstr "Не пришли"
 
 #: apps/volunteers/csvfile.py
 msgid "Next day"
-msgstr ""
+msgstr "Следующий день"
 
 #: apps/volunteers/csvfile.py
 msgid "Last came"
-msgstr ""
+msgstr "Последний приход"
 
 #: apps/volunteers/csvfile.py
 msgid "Tags"
-msgstr ""
+msgstr "Метки"
 
 #: apps/volunteers/csvfile.py
 msgid "Verified minutes"
-msgstr ""
+msgstr "Подтверждённые минуты"
 
 #: apps/volunteers/forms.py
 msgid "Short words separated by commas, for example driver, kitchen, speaks Hebrew. Only your team sees them."
-msgstr ""
+msgstr "Короткие слова через запятую, например: водитель, кухня, говорит на иврите. Их видит только ваша команда."
 
 #: apps/volunteers/forms.py
 msgid "Private note"
-msgstr ""
+msgstr "Личная заметка"
 
 #: apps/volunteers/forms.py
 msgid "Only your team can read this. Write only what helps you plan: never health, religion, politics or details about a child."
-msgstr ""
+msgstr "Это может прочитать только ваша команда. Записывайте только то, что помогает планировать: никогда не записывайте сведения о здоровье, религии, политике или о ребёнке."
 
 #: apps/volunteers/kinds.py
 msgid "A place opened: you are in for %(title)s"
-msgstr ""
+msgstr "Освободилось место: вы записаны на «%(title)s»"
 
 #: apps/volunteers/kinds.py
 msgid "%(org)s had a place free, so you moved up from the waiting list. The day is on %(day)s at %(time)s. If you cannot come, leave the day so the next person can have the place."
-msgstr ""
+msgstr "В %(org)s освободилось место, поэтому вы перешли из листа ожидания. День — %(day)s в %(time)s. Если не сможете прийти, откажитесь от записи, чтобы место досталось следующему человеку."
 
 #: apps/volunteers/kinds.py
 msgid "Coming up on %(day)s: %(title)s. Still coming?"
-msgstr ""
+msgstr "Скоро, %(day)s: %(title)s. Вы всё ещё придёте?"
 
 #: apps/volunteers/kinds.py
 msgid "%(org)s is expecting you at %(time)s. If you can still come, you need do nothing. If you cannot, open this notice and tap I cannot come, so your place can go to someone else."
-msgstr ""
+msgstr "%(org)s ждёт вас в %(time)s. Если вы всё ещё можете прийти, ничего делать не нужно. Если не можете, откройте это уведомление и нажмите «Я не смогу прийти», чтобы место досталось другому человеку."
 
 #: apps/volunteers/kinds.py
 msgid "A place opened for you"
-msgstr ""
+msgstr "Для вас освободилось место"
 
 #: apps/volunteers/kinds.py
 msgid "When you wait for a full day and a place frees up: you are signed up at once."
-msgstr ""
+msgstr "Если вы ждёте полный день и освобождается место: вы сразу записываетесь."
 
 #: apps/volunteers/kinds.py
 msgid "Still coming? Two days before"
-msgstr ""
+msgstr "Вы всё ещё придёте? За два дня"
 
 #: apps/volunteers/kinds.py
 msgid "Two days before a volunteer day you joined, with one tap to say you cannot come."
-msgstr ""
+msgstr "За два дня до дня волонтёрства, на который вы записались, с возможностью одним нажатием сообщить, что не сможете прийти."
 
 #: apps/volunteers/services.py
 msgid "Only owners, admins and coordinators can change tags and notes."
-msgstr ""
+msgstr "Метки и заметки могут менять только владельцы, администраторы и координаторы."
 
 #: apps/volunteers/services.py
 msgid "This person has not signed up for your days."
-msgstr ""
+msgstr "Этот человек не записывался на ваши дни."
 
 #: apps/volunteers/templates/volunteers/_stats.html
 msgid "Reliability"
-msgstr ""
+msgstr "Надёжность"
 
 #: apps/volunteers/templates/volunteers/_stats.html
 msgid "Too early to say"
-msgstr ""
+msgstr "Пока рано судить"
 
 #: apps/volunteers/templates/volunteers/_wait.html
 msgid "Join the waiting list"
-msgstr ""
+msgstr "Встать в лист ожидания"
 
 #: apps/volunteers/templates/volunteers/_wait.html
 msgid "Log in to join the waiting list"
-msgstr ""
+msgstr "Войдите, чтобы встать в лист ожидания"
 
 #: apps/volunteers/templates/volunteers/_wait.html
 msgid "Waiting list"
-msgstr ""
+msgstr "Лист ожидания"
 
 #: apps/volunteers/templates/volunteers/_wait.html
 msgid "If a place opens you are signed up at once and told by notice and email. You can leave the list at any time."
-msgstr ""
+msgstr "Если освободится место, вы сразу будете записаны, и вам сообщат уведомлением и по эл. почте. Покинуть лист можно в любое время."
 
 #: apps/volunteers/templates/volunteers/_wait.html
 msgid "Leave the waiting list"
-msgstr ""
+msgstr "Покинуть лист ожидания"
 
 #: apps/volunteers/templates/volunteers/_wait.html
 msgid "You are number %(place)s on the waiting list."
-msgstr ""
+msgstr "Вы под номером %(place)s в листе ожидания."
 
 #: apps/volunteers/templates/volunteers/cannot.html
 msgid "I cannot come"
-msgstr ""
+msgstr "Я не смогу прийти"
 
 #: apps/volunteers/templates/volunteers/cannot.html
 msgid "Cannot come?"
-msgstr ""
+msgstr "Не сможете прийти?"
 
 #: apps/volunteers/templates/volunteers/cannot.html
 msgid "Tell us now and your place goes to the next person who is waiting. Nothing else changes, and you can join another day any time."
-msgstr ""
+msgstr "Сообщите нам сейчас, и ваше место достанется следующему человеку из листа ожидания. Ничего другого не меняется, и вы можете записаться на другой день в любое время."
 
 #: apps/volunteers/templates/volunteers/cannot.html
 msgid "I am still coming"
-msgstr ""
+msgstr "Я всё ещё приду"
 
 #: apps/volunteers/templates/volunteers/cannot.html
 msgid "Thank you for telling us"
-msgstr ""
+msgstr "Спасибо, что сообщили"
 
 #: apps/volunteers/templates/volunteers/cannot.html
 msgid "Your place is free now. We hope to see you at another day."
-msgstr ""
+msgstr "Ваше место теперь свободно. Надеемся увидеть вас в другой день."
 
 #: apps/volunteers/templates/volunteers/cannot.html
 msgid "Find another day"
-msgstr ""
+msgstr "Найти другой день"
 
 #: apps/volunteers/templates/volunteers/cannot.html
 msgid "You are not signed up"
-msgstr ""
+msgstr "Вы не записаны"
 
 #: apps/volunteers/templates/volunteers/cannot.html
 msgid "You have no place on this day, so there is nothing to give up."
-msgstr ""
+msgstr "На этот день у вас нет места, поэтому отказываться не от чего."
 
 #: apps/volunteers/templates/volunteers/cannot.html
 msgid "See the day"
-msgstr ""
+msgstr "Открыть день"
 
 #: apps/volunteers/templates/volunteers/cannot.html
 msgid "This day has started"
-msgstr ""
+msgstr "День уже начался"
 
 #: apps/volunteers/templates/volunteers/cannot.html
 msgid "A day can be left only before it starts. Please tell the nonprofit directly if you cannot come."
-msgstr ""
+msgstr "Отказаться от дня можно только до его начала. Если не сможете прийти, сообщите об этом напрямую некоммерческой организации."
 
 #: apps/volunteers/templates/volunteers/cannot.html
 msgid "This link does not work"
-msgstr ""
+msgstr "Эта ссылка не работает"
 
 #: apps/volunteers/templates/volunteers/cannot.html
 msgid "The link is wrong or has expired. Open the day from your notices to leave it."
-msgstr ""
+msgstr "Ссылка неверна или устарела. Откройте день из своих уведомлений, чтобы отказаться от него."
 
 #: apps/volunteers/templates/volunteers/cannot.html
 msgid "Open my notices"
-msgstr ""
+msgstr "Открыть мои уведомления"
 
 #: apps/volunteers/templates/volunteers/detail.html
 msgid "Volunteer list"
-msgstr ""
+msgstr "Список волонтёров"
 
 #: apps/volunteers/templates/volunteers/detail.html
 msgid "Only your team can see this page. The volunteer never sees these numbers, tags or notes."
-msgstr ""
+msgstr "Эту страницу видит только ваша команда. Волонтёр никогда не видит эти цифры, метки и заметки."
 
 #: apps/volunteers/templates/volunteers/detail.html
 msgid "Send a message"
-msgstr ""
+msgstr "Отправить сообщение"
 
 #: apps/volunteers/templates/volunteers/detail.html
 msgid "Endorse"
-msgstr ""
+msgstr "Рекомендовать"
 
 #: apps/volunteers/templates/volunteers/detail.html
 msgid "With your nonprofit"
-msgstr ""
+msgstr "С вашей некоммерческой организацией"
 
 #: apps/volunteers/templates/volunteers/detail.html
 msgid "Verified hours"
-msgstr ""
+msgstr "Подтверждённые часы"
 
 #: apps/volunteers/templates/volunteers/detail.html
 msgid "Skills"
-msgstr ""
+msgstr "Навыки"
 
 #: apps/volunteers/templates/volunteers/detail.html
 msgid "Tags and notes"
-msgstr ""
+msgstr "Метки и заметки"
 
 #: apps/volunteers/templates/volunteers/detail.html
 msgid "Save"
-msgstr ""
+msgstr "Сохранить"
 
 #: apps/volunteers/templates/volunteers/detail.html
 msgid "No tags yet."
-msgstr ""
+msgstr "Меток пока нет."
 
 #: apps/volunteers/templates/volunteers/detail.html
 msgid "Days with you"
-msgstr ""
+msgstr "Дни с вами"
 
 #: apps/volunteers/templates/volunteers/detail.html
 msgid "Coming up"
-msgstr ""
+msgstr "Предстоящие"
 
 #: apps/volunteers/templates/volunteers/detail.html
 msgid "Day cancelled"
-msgstr ""
+msgstr "День отменён"
 
 #: apps/volunteers/templates/volunteers/detail.html
 msgid "No sign-ups with you yet. Their verified hours are counted above."
-msgstr ""
+msgstr "Записей к вам пока нет. Их подтверждённые часы учтены выше."
 
 #: apps/volunteers/templates/volunteers/list.html
 msgid "Everyone who signed up for your days or has verified hours with you. Only your team can see this page; volunteers never see these numbers."
-msgstr ""
+msgstr "Все, кто записался на ваши дни или имеет с вами подтверждённые часы. Эту страницу видит только ваша команда; волонтёры никогда не видят эти цифры."
 
 #: apps/volunteers/templates/volunteers/list.html
 msgid "Filter the list"
-msgstr ""
+msgstr "Фильтровать список"
 
 #: apps/volunteers/templates/volunteers/list.html
 msgid "Name"
-msgstr ""
+msgstr "Имя"
 
 #: apps/volunteers/templates/volunteers/list.html
 msgid "Show"
-msgstr ""
+msgstr "Показать"
 
 #: apps/volunteers/templates/volunteers/list.html
 msgid "Everyone"
-msgstr ""
+msgstr "Все"
 
 #: apps/volunteers/templates/volunteers/list.html
 msgid "Did not come to a day"
-msgstr ""
+msgstr "Не пришёл на день"
 
 #: apps/volunteers/templates/volunteers/list.html
 msgid "Tag"
-msgstr ""
+msgstr "Метка"
 
 #: apps/volunteers/templates/volunteers/list.html
 msgid "Any tag"
-msgstr ""
+msgstr "Любая метка"
 
 #: apps/volunteers/templates/volunteers/list.html
 msgid "Filter"
-msgstr ""
+msgstr "Фильтровать"
 
 #: apps/volunteers/templates/volunteers/list.html
 msgid "Download as CSV"
-msgstr ""
+msgstr "Скачать в CSV"
 
 #: apps/volunteers/templates/volunteers/list.html
 msgid "Hours report"
-msgstr ""
+msgstr "Отчёт о часах"
 
 #: apps/volunteers/templates/volunteers/list.html
 msgid "People"
-msgstr ""
+msgstr "Люди"
 
 #: apps/volunteers/templates/volunteers/list.html
 msgid "Pages"
-msgstr ""
+msgstr "Страницы"
 
 #: apps/volunteers/templates/volunteers/list.html
 msgid "Previous"
-msgstr ""
+msgstr "Назад"
 
 #: apps/volunteers/templates/volunteers/list.html
 msgid "Next"
-msgstr ""
+msgstr "Далее"
 
 #: apps/volunteers/templates/volunteers/list.html
 msgid "No one matches"
-msgstr ""
+msgstr "Никто не подходит"
 
 #: apps/volunteers/templates/volunteers/list.html
 msgid "Change the filter to see more people."
-msgstr ""
+msgstr "Измените фильтр, чтобы увидеть больше людей."
 
 #: apps/volunteers/templates/volunteers/list.html
 msgid "Show everyone"
-msgstr ""
+msgstr "Показать всех"
 
 #: apps/volunteers/templates/volunteers/list.html
 msgid "No volunteers yet"
-msgstr ""
+msgstr "Волонтёров пока нет"
 
 #: apps/volunteers/templates/volunteers/list.html
 msgid "People appear here when they sign up for one of your days or you verify their hours."
-msgstr ""
+msgstr "Люди появляются здесь, когда записываются на один из ваших дней или когда вы подтверждаете их часы."
 
 #: apps/volunteers/templates/volunteers/list.html
 msgid "Your volunteer days"
-msgstr ""
+msgstr "Ваши дни волонтёрства"
 
 #: apps/volunteers/templates/volunteers/list.html
 msgid "Page %(number)s of %(total)s"
-msgstr ""
+msgstr "Страница %(number)s из %(total)s"
 
 #: apps/volunteers/views.py
 msgid "Saved."
-msgstr ""
+msgstr "Сохранено."
 
 #: apps/volunteers/waiting.py
 msgid "This volunteer day is no longer open."
-msgstr ""
+msgstr "Этот день волонтёрства больше не открыт для записи."
 
 #: apps/volunteers/waiting.py
 msgid "Choose one of this day's roles."
-msgstr ""
+msgstr "Выберите одну из ролей этого дня."
 
 #: apps/volunteers/waiting.py
 msgid "There is a place free. Join the day instead."
-msgstr ""
+msgstr "Есть свободное место. Запишитесь на день."
 
 #: apps/volunteers/waiting.py
 msgid "The waiting list for this day is full."
-msgstr ""
+msgstr "Лист ожидания на этот день заполнен."
 
 #: apps/volunteers/waitviews.py
 msgid "This day is full, so you are on its waiting list. If a place opens you are signed up at once and told."
-msgstr ""
+msgstr "На этот день все места заняты, поэтому вы в листе ожидания. Если место освободится, вы сразу будете записаны и получите уведомление."
 
 #: apps/volunteers/waitviews.py
 msgid "You are already signed up for this day."
-msgstr ""
+msgstr "Вы уже записаны на этот день."
 
 #: apps/volunteers/waitviews.py
 msgid "You left the waiting list."
-msgstr ""
+msgstr "Вы покинули лист ожидания."
 
 #: apps/volunteers/embed.py
 msgid "Volunteer with us on Better Volunteer"
-msgstr ""
+msgstr "Волонтёрьте с нами на Better Volunteer"
 
 #: apps/volunteers/embed.py
 msgid "Email"
-msgstr ""
+msgstr "Эл. почта"
 
 #: apps/volunteers/templates/volunteers/demand.html
 msgid "People near you"
-msgstr ""
+msgstr "Люди рядом с вами"
 
 #: apps/volunteers/templates/volunteers/demand.html
 msgid "Members who follow one of your causes"
-msgstr ""
+msgstr "Участники, которые следят за одной из ваших тем"
 
 #: apps/volunteers/templates/volunteers/demand.html
 msgid "Choose your causes"
-msgstr ""
+msgstr "Выберите ваши темы"
 
 #: apps/volunteers/templates/volunteers/demand.html
 msgid "Too few to show yet."
-msgstr ""
+msgstr "Пока слишком мало, чтобы показать."
 
 #: apps/volunteers/templates/volunteers/demand.html
 msgid "Members who hold a skill your roles need"
-msgstr ""
+msgstr "Участники, которые владеют навыком, нужным вашим ролям"
 
 #: apps/volunteers/templates/volunteers/demand.html
 msgid "Your upcoming days ask for no skills yet."
-msgstr ""
+msgstr "Ваши предстоящие дни пока не требуют навыков."
 
 #: apps/volunteers/templates/volunteers/demand.html
 msgid "Your city is not in a launch area yet, so no count is made."
-msgstr ""
+msgstr "Ваш город пока не входит в зону запуска, поэтому подсчёт не ведётся."
 
 #: apps/volunteers/templates/volunteers/demand.html
 msgid "Counts of members near you who follow your causes or hold the skills your roles need. A count appears only from %(floor)s people, and no names are shown."
-msgstr ""
+msgstr "Подсчёт участников рядом с вами, которые следят за вашими темами или владеют навыками, нужными вашим ролям. Цифра появляется только от %(floor)s человек, имена не показываются."
 
 #: apps/volunteers/templates/volunteers/demand.html
 msgid "Area: %(name)s"
-msgstr ""
+msgstr "Район: %(name)s"
 
 #: apps/volunteers/templates/volunteers/embed/widget.html
 msgid "Causes"
-msgstr ""
+msgstr "Темы"
 
 #: apps/volunteers/templates/volunteers/embed/widget.html
 msgid "See volunteer days"
-msgstr ""
+msgstr "Посмотреть дни волонтёрства"
 
 #: apps/volunteers/templates/volunteers/embed/widget.html
 msgid "Better Volunteer"
-msgstr ""
+msgstr "Better Volunteer"
 
 #: apps/volunteers/templates/volunteers/list.html
 msgid "Widget and badge"
-msgstr ""
+msgstr "Виджет и значок"
 
 #: apps/volunteers/templates/volunteers/snippet.html
 msgid "Copy a code onto your own website. Each one opens your Better Volunteer page in a new tab and shows no member's name."
-msgstr ""
+msgstr "Скопируйте код на свой сайт. Каждый открывает вашу страницу Better Volunteer в новой вкладке и не показывает имя участника."
 
 #: apps/volunteers/templates/volunteers/snippet.html
 msgid "Widget"
-msgstr ""
+msgstr "Виджет"
 
 #: apps/volunteers/templates/volunteers/snippet.html
 msgid "A card with your name, your city, the causes you chose and a link to your volunteer days."
-msgstr ""
+msgstr "Карточка с вашим именем, городом, выбранными темами и ссылкой на ваши дни волонтёрства."
 
 #: apps/volunteers/templates/volunteers/snippet.html
 msgid "Preview of the widget"
-msgstr ""
+msgstr "Предпросмотр виджета"
 
 #: apps/volunteers/templates/volunteers/snippet.html
 msgid "Badge"
-msgstr ""
+msgstr "Значок"
 
 #: apps/volunteers/templates/volunteers/snippet.html
 msgid "A small badge with the logo and a link to your volunteer days."
-msgstr ""
+msgstr "Небольшой значок с логотипом и ссылкой на ваши дни волонтёрства."
 
 #: apps/volunteers/templates/volunteers/snippet.html
 msgid "Preview of the badge"
-msgstr ""
+msgstr "Предпросмотр значка"
 
 #: apps/volunteers/templates/volunteers/snippet.html
 msgid "Share"
-msgstr ""
+msgstr "Поделиться"
 
 #: apps/volunteers/templates/volunteers/snippet.html
 msgid "Share your volunteer page. Each link opens the service's own share page with your name and your page address."
-msgstr ""
+msgstr "Поделитесь страницей волонтёра. Каждая ссылка открывает собственную страницу публикации сервиса с вашим именем и адресом вашей страницы."
