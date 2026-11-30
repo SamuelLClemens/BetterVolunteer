@@ -381,3 +381,13 @@ These three switches are forced ON in the sandbox only (`data/paper.json`; OFF e
 2. Sign in as Cora (coordinator), open a day of the Food bank crew and its Table screen. Expected: the day's volunteers by display name only, never an email address; typing a card number and tapping Check in shows "is checked in".
 3. On the Table screen sign up a person with the consent box ticked. Expected: the person appears on the list and is checked in; no email is shown anywhere. Open another page. Expected: you are signed out and sent to Log in.
 4. Open the day's paper sheet. Expected: names, ten blank rows, Start and End columns and a QR code; Print hides the menus. Open Type in the times, type a name with 09:00 and 12:00. Expected: "Saved the hours" and the hours show as verified by Cora.
+
+## Posting limit and block (E3b)
+Right after a Reset. `restrictions_enabled` is forced ON in the sandbox only (`data/safety.json`; OFF everywhere else, legal items 530 to 534). Sol (staff) limited Nora Newcomer for spam; Sam blocked Maya Park. The message each of them sent Sam is kept but was never delivered. Nothing is deleted and nobody is told.
+1. Sign in as Sam and open Messages. Expected: neither "Hi Sam, join my group..." nor "Sam, one more time..." appears in the inbox.
+2. Open Maya's public profile. Expected: under Messages, "Send a message" and "Block this member" (at 375 px both fit, no sideways scroll). Press Block this member. Expected: she stays blocked and nothing tells her.
+3. Sign in as Sol and open `/en/admin/safety/restrictionline/`. Expected: one line, Nora, limited, reason spam. Add a line for Maya with "Limit" and a reason from the list. Expected: saved; add one for Sol himself. Expected: "Staff cannot limit themselves."
+4. Sign in as Nora and write a memory entry or send a message. Expected: "You cannot post right now." with no reason named. As Sam, the message still does not arrive.
+5. As Sol add a newer line for Nora with "Restore" and a reason. Expected: Nora can post again (the newest line is the state; the older lines stay as the history).
+6. Run `manage.py safety_queue`. Expected: counts of open reports; nothing is changed.
+
