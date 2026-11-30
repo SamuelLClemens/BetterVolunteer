@@ -89,6 +89,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "allauth.account.middleware.AccountMiddleware",
+    "apps.checkin.kiosk.KioskLockMiddleware",  # P2: a table screen's session may use only the table screen
     "apps.accounts.middleware.RecentSignInMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]

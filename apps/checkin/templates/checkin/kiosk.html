@@ -1,0 +1,52 @@
+{# The table screen: the day's volunteers by display name, check-in and check-out buttons, a card field that works without JavaScript, and sign-up for a person without a phone. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Table screen" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'checkin/kiosk.css' %}">{% endblock %}
+{% block scripts %}<script src="{% static 'checkin/kiosk.js' %}" defer></script>{% endblock %}
+{% block content %}
+<section class="page-head for-nonprofits" aria-labelledby="page-title">
+  <p class="eyebrow">{{ org.name }}</p>
+  <h1 id="page-title">{% translate "Table screen" %}</h1>
+  <p class="lead"><bdi>{{ event.title }}</bdi> · {% include "events/_when.html" %}</p>
+</section>
+<section class="section kiosk" aria-labelledby="card-title">
+  {% if not open %}<p class="kiosk-note" role="status">{% translate "Check-in is not open for this day." %}</p>{% endif %}
+  <h2 id="card-title">{% translate "Card number or scanned card" %}</h2>
+  <form method="post" class="kiosk-card" id="kiosk-card" autocomplete="off">
+    {% csrf_token %}
+    <div class="field">
+      <label for="card">{% translate "Card number, or the address printed on the card" %}</label>
+      <input id="card" name="card" type="text" inputmode="text" autocapitalize="off" spellcheck="false" maxlength="120" required>
+    </div>
+    <div class="kiosk-actions">
+      <button class="btn btn-primary" type="submit" name="action" value="in_card">{% translate "Check in" %}</button>
+      <button class="btn btn-outline" type="submit" name="action" value="out_card">{% translate "Check out" %}</button>
+      <button class="btn btn-outline" type="button" id="kiosk-scan" hidden>{% translate "Scan a card with the camera" %}</button>
+    </div>
+    <video id="kiosk-video" class="kiosk-video" hidden playsinline muted></video>
+  </form>
+  <h2>{% translate "Volunteers on this day" %}</h2>
+  {% if rows %}<ul class="kiosk-list">
+    {% for row in rows %}<li class="kiosk-row">
+      <span class="kiosk-name"><bdi>{{ row.name }}</bdi></span>
+      <span class="kiosk-state">{% if row.state == "here" %}{% translate "Here now" %}{% elif row.state == "left" %}{% translate "Left" %}{% else %}{% translate "Not here yet" %}{% endif %}</span>
+      <form method="post">{% csrf_token %}<input type="hidden" name="signup" value="{{ row.signup.pk }}">
+        {% if row.state == "new" %}<button class="btn btn-primary" type="submit" name="action" value="in">{% translate "Check in" %}</button>
+        {% elif row.state == "here" %}<button class="btn btn-outline" type="submit" name="action" value="out">{% translate "Check out" %}</button>{% endif %}
+      </form>
+    </li>{% endfor %}
+  </ul>{% else %}<p>{% translate "Nobody has joined this day yet." %}</p>{% endif %}
+  {% if assisted_on %}<h2>{% translate "Sign up a person at the table" %}</h2>
+  <form method="post" class="kiosk-add">
+    {% csrf_token %}
+    <div class="field"><label for="name">{% translate "First name" %}</label><input id="name" name="name" type="text" maxlength="80" required></div>
+    <p class="help">{{ consent }}</p>
+    <div class="field"><label><input type="checkbox" name="consent" value="yes" required> {% translate "I read this aloud and the person agreed." %}</label></div>
+    <button class="btn btn-primary" type="submit" name="action" value="add">{% translate "Sign up and check in" %}</button>
+  </form>{% endif %}
+  <form method="post" action="{% url 'checkin:kiosk_leave' org=org.slug pk=event.pk %}">{% csrf_token %}
+    <button class="btn btn-outline" type="submit">{% translate "Leave the table screen" %}</button>
+  </form>
+</section>
+{% endblock %}

@@ -8,6 +8,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
 from apps.checkin import rotating
+from apps.core import paper
 
 from . import services
 
@@ -45,6 +46,7 @@ def card(request):
         "link": link,
         "qr": rotating.svg(link),  # the same QR renderer as the venue check-in code (C7)
         "expires_at": services.token_expires_at(now),
+        "print_enabled": paper.settings().card_print_enabled,  # P1: the link to the printable card
     }
     return render(request, "levels/card.html", context)
 

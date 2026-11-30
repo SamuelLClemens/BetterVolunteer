@@ -12,7 +12,7 @@ from django.urls import reverse
 from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 
-from . import crypto, links, services
+from . import assisted, crypto, links, services
 
 # allauth's stages, swapped for ours (stages.py): the code and verification stages never redirect Log in or Join,
 # and the second step asks for the authenticator app only (a passkey is a way in, never a step after the link).
@@ -48,6 +48,8 @@ class AccountAdapter(DefaultAccountAdapter):
         return services.after_join_url(request.user if request.user.is_authenticated else None)
 
     def send_mail(self, template_prefix, email, context):
+        if assisted.is_assisted_address(email):
+            return  # P2: an assisted member has no real address
         if template_prefix == "account/email/login_code":
             context = {**context, "link_url": self.sign_in_link(email)}
         super().send_mail(template_prefix, email, context)

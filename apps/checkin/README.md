@@ -20,3 +20,4 @@
 - A new flag → code and label in `models.py`, the rule in `risk.py`, raise it in `services.check_in` or `check_out`, a test in `tests/test_risk.py`.
 - A new limit (window, accuracy, speed) → the named constant at the top of `services.py` or `risk.py`.
 - A new verifying rule → `hours.models.AUTO_RULES`, then choose it in `services._settle`.
+- P1 to P3 (paper and table tools, switches in `data/paper.json`): `kiosk.py`, `team.py`, `sheet.py`; notes in NOTES.md.

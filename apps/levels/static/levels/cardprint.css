@@ -1,0 +1,144 @@
+/* The printable card (P1): credit-card faces at 85.6 by 54 mm, one alone or four on a sheet with cut marks that fits A4 and Letter; large type; logical properties so Hebrew and Arabic mirror. */
+.print-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.print-grid {
+  display: grid;
+  gap: var(--s-4);
+  justify-content: center;
+}
+
+.print-sheet .print-grid {
+  grid-template-columns: repeat(auto-fit, minmax(0, 85.6mm));
+  max-inline-size: 190mm;
+  margin-inline: auto;
+}
+
+.print-face {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "brand qr" "level qr" "number number" "note note";
+  align-items: start;
+  gap: 1mm 3mm;
+  inline-size: 85.6mm;
+  max-inline-size: 100%;
+  min-block-size: 54mm;
+  padding: 4mm;
+  box-sizing: border-box;
+  background: #fff;
+  color: #000;
+  border: 1px dashed #666;
+  border-block-start: 3mm solid var(--level, #666);
+  break-inside: avoid;
+}
+
+.print-face.level-0 {
+  --level: #666;
+}
+
+.print-face p {
+  margin: 0;
+}
+
+.face-brand {
+  grid-area: brand;
+  font-size: 11pt;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.face-level {
+  grid-area: level;
+  font-size: 13pt;
+  font-weight: 700;
+}
+
+.face-qr {
+  grid-area: qr;
+  inline-size: 28mm;
+  block-size: 28mm;
+}
+
+.face-qr svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.face-number {
+  grid-area: number;
+  font-family: ui-monospace, monospace;
+  font-size: 16pt;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  overflow-wrap: anywhere;
+}
+
+.face-note {
+  grid-area: note;
+  font-size: 8pt;
+}
+
+/* Cut marks: short ticks outside each corner of the dashed outline. */
+.print-sheet .print-face::before,
+.print-sheet .print-face::after {
+  content: "";
+  position: absolute;
+  inline-size: 3mm;
+  block-size: 3mm;
+  border: 0 solid #000;
+}
+
+.print-sheet .print-face::before {
+  inset-block-start: -4mm;
+  inset-inline-start: -4mm;
+  border-inline-end-width: 1px;
+  border-block-end-width: 1px;
+}
+
+.print-sheet .print-face::after {
+  inset-block-end: -4mm;
+  inset-inline-end: -4mm;
+  border-inline-start-width: 1px;
+  border-block-start-width: 1px;
+}
+
+.print-card .print-grid {
+  justify-items: center;
+}
+
+@page bvcard {
+  size: 85.6mm 54mm;
+  margin: 0;
+}
+
+@page {
+  margin: 10mm;
+}
+
+@media print {
+  .print-hide,
+  header,
+  footer,
+  nav {
+    display: none !important;
+  }
+
+  .print-card {
+    page: bvcard;
+  }
+
+  .print-area {
+    margin: 0;
+    padding: 0;
+  }
+
+  .print-grid {
+    gap: 8mm;
+  }
+}

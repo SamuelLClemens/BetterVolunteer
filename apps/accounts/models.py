@@ -108,3 +108,20 @@ class SignInLink(models.Model):
 
     def __str__(self):
         return f"{self.email} ({'used' if self.used_at else 'open'})"
+
+
+class AssistedMember(models.Model):
+    """A volunteer a nonprofit's team signed up at its own table (P2): no email, no password, only a display name, the nonprofit that did it and the version of the consent wording read aloud. Add-only; the person may claim the account later by an address (item 492)."""
+
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="assisted")
+    org = models.ForeignKey(
+        "orgs.Organization", on_delete=models.CASCADE, related_name="assisted_members"
+    )
+    created_by = models.ForeignKey(
+        User, null=True, on_delete=models.SET_NULL, related_name="+"
+    )  # the team member at the table; empty once that person deletes their account
+    consent_version = models.CharField(max_length=20)
+    consented_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.user.display_name} · {self.org_id}"

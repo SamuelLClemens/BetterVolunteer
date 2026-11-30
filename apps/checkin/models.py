@@ -15,6 +15,7 @@ METHODS = [
         "recovered",
         _("Last reading inside the venue"),
     ),  # a missed check-out ended by hand at the last reading (H4)
+    ("team", _("Checked in by the team")),  # P2: a team member scanned the card
 ]
 OUTCOMES = [
     ("open", _("Here now")),
@@ -68,6 +69,9 @@ class CheckIn(models.Model):
     flags = models.JSONField(default=list, blank=True)  # codes from FLAG_LABELS
     outcome = models.CharField(max_length=10, choices=OUTCOMES, default="open")
     note = models.CharField(max_length=300, blank=True)  # why no hours followed
+    checked_in_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )  # P2: the team member who scanned the card; empty for a person's own check-in
     entry = models.OneToOneField(
         HourEntry, null=True, blank=True, on_delete=models.SET_NULL, related_name="checkin"
     )

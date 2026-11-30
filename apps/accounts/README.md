@@ -20,3 +20,4 @@
 - Where people land after logging in → `services.start_url`; after joining → `services.after_join_url`.
 - Email wording → `templates/account/email/*.txt` (the base greeting is `base_message.txt`; the link email is `login_code_message.txt`).
 - Production email → `MAILERS` in `config/settings/prod.py` reads `DJANGO_EMAIL_HOST`, `_PORT`, `_USER`, `_PASSWORD` (slice A2 supplies them).
+- Assisted members (P2): `assisted.py`, `mailguard.py`; notes in NOTES.md.

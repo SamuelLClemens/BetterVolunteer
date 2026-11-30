@@ -436,3 +436,171 @@ msgstr "لم يُسجَّل المغادرة؛ أنهى الشخص هذه الس
 #: apps/checkin/templates/checkin/_board.html
 msgid "Volunteer"
 msgstr "المتطوع"
+
+#: apps/checkin/kiosk.py
+msgid "Read the consent aloud and tick the box before signing a person up."
+msgstr ""
+
+#: apps/checkin/kiosk.py
+msgid "%(name)s is signed up and checked in."
+msgstr ""
+
+#: apps/checkin/kiosk.py
+msgid "Choose what to do."
+msgstr ""
+
+#: apps/checkin/kiosk.py
+msgid "%(name)s is checked in."
+msgstr ""
+
+#: apps/checkin/kiosk.py
+msgid "%(name)s is checked out."
+msgstr ""
+
+#: apps/checkin/models.py
+msgid "Checked in by the team"
+msgstr ""
+
+#: apps/checkin/sheet.py
+msgid "Several volunteers are named “%(name)s”. Type the card number."
+msgstr ""
+
+#: apps/checkin/sheet.py
+msgid "“%(name)s” did not join this day. Type the card number."
+msgstr ""
+
+#: apps/checkin/sheet.py
+msgid "Type times as hours and minutes, such as 09:30."
+msgstr ""
+
+#: apps/checkin/sheet.py
+msgid "Saved the hours of %(name)s."
+msgstr ""
+
+#: apps/checkin/team.py
+msgid "That card was not recognised. Check the number or use the roster."
+msgstr ""
+
+#: apps/checkin/team.py
+msgid "This volunteer day is not open."
+msgstr ""
+
+#: apps/checkin/team.py
+msgid "Check-in is not open for this day."
+msgstr ""
+
+#: apps/checkin/team.py
+msgid "This person is already checked in."
+msgstr ""
+
+#: apps/checkin/team.py
+msgid "This person is not checked in."
+msgstr ""
+
+#: apps/checkin/team.py
+msgid "Less than %(time)s, so no hours were recorded."
+msgstr ""
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Table screen"
+msgstr ""
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Card number or scanned card"
+msgstr ""
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Card number, or the address printed on the card"
+msgstr ""
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Scan a card with the camera"
+msgstr ""
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Volunteers on this day"
+msgstr ""
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Left"
+msgstr ""
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Not here yet"
+msgstr ""
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Nobody has joined this day yet."
+msgstr ""
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Sign up a person at the table"
+msgstr ""
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "First name"
+msgstr ""
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "I read this aloud and the person agreed."
+msgstr ""
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Sign up and check in"
+msgstr ""
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Leave the table screen"
+msgstr ""
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Paper sheet"
+msgstr ""
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "QR code of this volunteer day"
+msgstr ""
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Print the sheet"
+msgstr ""
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Type in the times"
+msgstr ""
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Name"
+msgstr ""
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Start"
+msgstr ""
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "End"
+msgstr ""
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Lines from the sheet"
+msgstr ""
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Type the name as printed, or the card number. Times look like 09:30. The hours are saved as verified by you."
+msgstr ""
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Name or card number"
+msgstr ""
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Save the lines"
+msgstr ""
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Back to the sheet"
+msgstr ""
+
+#: apps/checkin/team.py
+msgid "Scanning cards at the table is switched off."
+msgstr ""

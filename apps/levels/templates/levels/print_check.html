@@ -1,0 +1,33 @@
+{# What a scan of a printed card shows (P1): valid or replaced and the level for everyone; the display name and Active only to a signed-in team member of the holder's organisation. Never hours, never an email address. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Member card" %} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'levels/ladder.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Better Volunteer" %}</p>
+  <h1 id="page-title">{% translate "Member card" %}</h1>
+</section>
+<section class="section verify" aria-live="polite">
+  {% if check.valid %}
+  <div class="card verdict verdict-valid">
+    <p class="verdict-note">{% translate "Valid card" %}</p>
+    {% if check.team_view %}<p class="verdict-state">{{ check.name|default:_("Member") }}</p>{% endif %}
+    {% if check.level.number %}{% include "levels/_badge.html" with level=check.level locked=False %}{% endif %}
+    <p class="verdict-level">{{ check.level.display_name }}</p>
+    {% if check.team_view %}<p class="verdict-note">{% if check.active %}{% translate "Active" %}{% else %}{% translate "Not active" %}{% endif %}</p>
+    <p class="verdict-note">{% translate "Shown to you because you are on the team of a nonprofit this member has volunteered with." %}</p>{% endif %}
+  </div>
+  {% elif check.status == "replaced" %}
+  <div class="card verdict verdict-bad" role="alert">
+    <p class="verdict-state">{% translate "This card was replaced" %}</p>
+    <p>{% translate "The member has a newer card. Ask them to show it or to print it again." %}</p>
+  </div>
+  {% else %}
+  <div class="card verdict verdict-bad" role="alert">
+    <p class="verdict-state">{% translate "Not a valid card" %}</p>
+    <p>{% translate "This code was not recognised." %}</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

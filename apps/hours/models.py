@@ -30,6 +30,8 @@ SOURCES = [
     ("manual", _("Logged by hand")),
     ("location", _("Checked in by location")),  # C7 writes these two
     ("qr", _("Checked in by QR code")),
+    ("team", _("Checked in by the team")),  # P2: a team member scanned the volunteer's card
+    ("sheet", _("Entered from the paper sheet")),  # P3
 ]
 AUTO_RULES = [  # the rule that verified an entry without a person: named on the entry and in its trail
     ("geofence", _("Inside the venue radius at check-in and at check-out")),

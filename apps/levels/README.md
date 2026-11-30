@@ -11,3 +11,4 @@
 - The card shows the link as a QR image too (`apps.checkin.rotating.svg`, segno, inline SVG, dark on white); the link and the code stay as text for a business without a scanner.
 - Not yet: the offline card (F1), the Wallet pass (D6), redemption by scan (D2).
 - Tests: `tests/` (data and palette, rules, pages; `test_active.py` and `test_active_pages.py` for Active).
+- Printed card (P1): `printcard.py`, `printviews.py`; notes in NOTES.md.

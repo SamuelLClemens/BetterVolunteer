@@ -1,0 +1,39 @@
+{# The printable member card (P1): credit-card size or a sheet of four with cut marks, large type, right to left in Hebrew and Arabic. The QR holds a long-lived signed token that identifies the member only to a signed-in team member; it never signs anyone in. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Print my card" %} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'levels/cardprint.css' %}">{% endblock %}
+{% block scripts %}<script src="{% static 'levels/cardprint.js' %}" defer></script>{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers print-hide" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Member card" %}</p>
+  <h1 id="page-title">{% translate "Print my card" %}</h1>
+  <p class="lead">{% translate "A paper card for when you have no phone. A team member of a nonprofit you have volunteered with can scan it to see your name. Anyone else sees only that it is valid and your level." %}</p>
+</section>
+
+<section class="section print-hide" aria-labelledby="print-options">
+  <h2 id="print-options" class="visually-hidden">{% translate "Print options" %}</h2>
+  <p class="print-choice">
+    <a class="btn {% if layout == 'card' %}btn-primary{% else %}btn-outline{% endif %}" href="?layout=card" {% if layout == 'card' %}aria-current="page"{% endif %}>{% translate "Credit-card size" %}</a>
+    <a class="btn {% if layout == 'sheet' %}btn-primary{% else %}btn-outline{% endif %}" href="?layout=sheet" {% if layout == 'sheet' %}aria-current="page"{% endif %}>{% translate "Sheet of four (A4 or Letter)" %}</a>
+    <button class="btn btn-primary" type="button" data-print>{% translate "Print" %}</button>
+  </p>
+  <p class="member-active-note">{% translate "The card never signs anyone in and never shows your hours. If you lose it, replace it below: the old card stops working at once." %}</p>
+</section>
+
+<section class="section print-area print-{{ layout }}" aria-labelledby="card-face-title">
+  <h2 id="card-face-title" class="visually-hidden">{% translate "Card to print" %}</h2>
+  <div class="print-grid">
+    {% if layout == "sheet" %}{% for _copy in copies %}{% include "levels/_printface.html" %}{% endfor %}{% else %}{% include "levels/_printface.html" %}{% endif %}
+  </div>
+</section>
+
+<section class="section print-hide" aria-labelledby="replace-title">
+  <h2 id="replace-title">{% translate "Lost your card?" %}</h2>
+  <p class="member-active-note">{% blocktranslate trimmed with version=version %}This is card version {{ version }}. Replacing it makes a new QR code; the card number stays the same.{% endblocktranslate %}</p>
+  <form method="post" action="{% url 'levels:card_reissue' %}">{% csrf_token %}
+    <button class="btn btn-outline" type="submit">{% translate "Replace my card" %}</button>
+  </form>
+  <p class="member-active-note"><a href="{% url 'levels:card' %}">{% translate "Back to my card" %}</a></p>
+</section>
+{% endblock %}
