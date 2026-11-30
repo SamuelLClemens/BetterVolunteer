@@ -1,4 +1,4 @@
-"""Smoke test for a running site: health check, home pages, translations, static files and security headers. A run.app address is tested through its redirect to the main address."""
+"""Smoke test for a running site: health check, home pages, translations, static files and security headers. A run.app address is tested through its redirect to the main address; the address of a tagged revision (`<tag>---<service>.run.app`, used by the deploy before traffic moves) is tested as it is."""
 # Usage: python3 scripts/smoke.py BASE_URL [--forwarded-https] [--host HOST] [--country US|IL]
 #   --forwarded-https  send X-Forwarded-Proto: https, as Cloud Run does; use it against http://localhost.
 #   --host HOST        the instance's own host (slice CS2, for example il.bettervolunteer.org): a run.app address must redirect there and the home page's canonical link must name it.
@@ -47,9 +47,20 @@ def wait_until_ready(base, forwarded, seconds):
         time.sleep(2)
 
 
+def is_tagged(hostname):
+    """Cloud Run names a tagged revision `<tag>---<service address>`; apps/core/middleware.py (RunAppRedirect) lets that address answer."""
+    return "---" in hostname.partition(".")[0]
+
+
 def follow_run_app_redirect(base, forwarded, check, host=None):
     """A run.app address sends every page except /health to the main address: prove it, then give back the address to test the pages on (the main one when the redirect is right, else the one given). Any other address is tested as it is."""
-    if not (urlsplit(base).hostname or "").endswith(".run.app"):
+    hostname = urlsplit(base).hostname or ""
+    if not hostname.endswith(".run.app"):
+        return base
+    if is_tagged(hostname):
+        # SR3: a tagged revision answers its own pages. A redirect here would send the test to the revision that serves now and prove nothing about the new one.
+        status, _, _ = fetch(base, "/en/", forwarded)
+        check("tagged revision answers its own pages", status == 200, "status %s" % status)
         return base
     status, headers, _ = fetch(base, "/en/", forwarded)
     location = headers.get("Location", "")
