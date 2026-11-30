@@ -398,8 +398,8 @@ Four public lists of institutions, built into the register loader and OFF: `enab
 - This section extends section 6 (2026-11-06: Idealist, Points of Light Engage, JustServe, volunteer.gov, NPS, NYC Open Data, Habitat, Red Cross, Feeding America, KAB, SignUpGenius, Galaxy, HandsOn, Eventbrite, Meetup, Craigslist); those rows are not repeated.
 
 ### 8.1 Short answer
-1. **Claim pages already exist.** Every active US register entry (IRS EO BMF, 1,975,975 records, with Pub78) has a page at `/nonprofits/us/<EIN>/` with the "I work here" claim (G1, L8a). Nothing is missing on this half of the request.
-2. **The chosen site-map rule is already live.** `index_unclaimed` is true in `data/enrichment.json`; `apps/core/sitemap.py` `_register_pages()` lists an unclaimed page only once it carries imported mission text. Few pages qualify today because no live enrichment batch has run (8.5).
+1. **Claim pages already exist.** Every active US register entry (IRS EO BMF, 1,975,975 records, with Pub78) has a page at `/<lang>/nonprofits/us/<EIN>/` (URL name `orgs:listed`) with the "I work here" claim (G1, L8a). Nothing is missing on this half of the request.
+2. **The chosen site-map rule is already live.** `index_unclaimed` is true in `data/enrichment.json`; `apps/core/sitemap.py` `_register_pages()` lists an unclaimed page only once it carries imported mission text, and `pages()` lists the own page (`orgs:page`) of every approved organization, which is where a claimed register page redirects. Few pages qualify today because no live enrichment batch has run (8.5).
 3. **No open feed of US volunteer days exists.** Of roughly 60 sources across sections 6 and 8, none publishes volunteer shifts under a licence that permits republishing. The large catalogues (Idealist, which absorbed VolunteerMatch in 2025; Points of Light; JustServe) are partner-only or forbid copying; the management tools (Golden, VolunteerLocal, Civic Champs, Track It Forward, Better Impact, Rosterfy) give each organization an embed or a key, never a public feed. "All the volunteer opportunities on the internet" is reachable only by three lawful routes: link out, the organization's own consent, and a signed partner agreement. Scraping stays excluded (section 6.5).
 4. **The single largest unlock is the partner inquiry** to Idealist and Points of Light (section 6.11), on free terms only (owner, 2026-11-30).
 5. **Jobs:** USAJOBS is the one job source whose own terms permit republishing; it lists federal jobs only. Every nonprofit job board checked restricts copying or automated collection.
@@ -462,10 +462,11 @@ Four public lists of institutions, built into the register loader and OFF: `enab
 
 ### 8.4 Every source by route
 - **Link out** (a curated card in `data/external-links.json`, R1a, ON): the skills-based, online, federal and state sources above; the job boards (a "More nonprofit jobs" card group).
-- **Organization consent** (R1b, section 6.9): a nonprofit that uses Golden, VolunteerLocal, Civic Champs, Track It Forward, Better Impact, Rosterfy or SignUpGenius gives us its own public feed, widget address or key after claiming its page. This is the only route that brings real shifts at scale without a partner, and it grows with claims.
+- **Organization consent** (R1b, section 6.9): a nonprofit that uses Golden, VolunteerLocal, Civic Champs, Track It Forward, Better Impact, or Rosterfy gives us its own public feed, widget address or key after claiming its page. This is the only route that brings real shifts at scale without a partner, and it grows with claims. SignUpGenius is not on this route: section 6 found no widget or public feed, and its API returns only the account owner's own data on paid plans (item 45 asks whether an organization may republish it).
 - **Partner API, free tier only** (R1c): Idealist, Points of Light Engage, JustServe, Benevity, Golden private APIs. Gated by the inquiry and by counsel.
 - **Open import**: USAJOBS (federal jobs), IRS 990 XML (already used), Every.org (pending terms). Feed America's HSDS is open but out of scope.
 - **None**: Goodera, Indeed, LinkedIn, Handshake, Charity Navigator.
+- **Where a volunteer searches them:** listings that arrive by organization consent (R1b) or a partner API (R1c) are stored as days and can enter `/find/` (FD1) beside the days nonprofits post here, so one search covers them. Link-out cards are never searchable listings: they stay on the other-opportunities page (R1a), because we hold no copy of the listings behind them. One search over "all" opportunities therefore grows only with claims and partner agreements.
 
 ### 8.5 Claim pages and the site map, measured from the code (origin/main, 2026-11-30)
 - `_register_pages()` returns at once when `index_unclaimed` is false; it is true. It yields `orgs:listed` for `Enrichment` rows that are not hidden, not empty, carry a mission, belong to an active and unclaimed entry, and pass `show.indexable`.
@@ -473,7 +474,7 @@ Four public lists of institutions, built into the register loader and OFF: `enab
 - `MAX_ENTRIES = 50_000` in one sitemap file and no sitemap index exists: once enriched pages pass 50,000, entries are cut. A sitemap index split into files of at most 50,000 URLs is needed before a large batch.
 
 ### 8.6 Owner's answers (2026-11-30)
-- Site map: index enriched pages only (unclaimed pages enter `sitemap.xml` once they carry imported mission text; every claimed page is listed). Already live.
+- Site map: index enriched pages only (unclaimed pages enter `sitemap.xml` once they carry imported mission text; a claimed page is listed through its approved organization's own page). Already live.
 - Partners: free access only; send the section 6.11 inquiry anyway.
 
 ### 8.7 Proposed slices (in order)
