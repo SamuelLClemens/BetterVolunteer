@@ -5,9 +5,12 @@ import pkgutil
 from collections.abc import Callable
 from dataclasses import dataclass
 
-# HOOK (slice PV1): the teen volunteer, 16, needs an age band that does not exist yet. When PV1 adds it, a seed file creates that
-# person with `people.PEOPLE` (add the entry, key "teen") and this line is deleted. Until then no minor account is faked.
-PENDING_PEOPLE = {"teen": "Teen volunteer, 16: arrives with slice PV1 (the age band)."}
+# HOOK: the teen volunteer, 16, needs an age band, and no slice stores an age yet (`apps/quests/minors.py`: `is_minor` is False for
+# everyone; legal items 86, 150 (b), 208, 362). When a slice adds the age band, a seed file creates that person with `people.PEOPLE`
+# (add the entry, key "teen") and this line is deleted. Until then no minor account is faked.
+PENDING_PEOPLE = {
+    "teen": "Teen volunteer, 16: no slice stores an age yet, so nobody counts as a minor (legal item 86). It arrives with the age band."
+}
 
 
 @dataclass(frozen=True)

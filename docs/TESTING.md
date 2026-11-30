@@ -5,7 +5,7 @@ Run the sandbox on this Mac with `bash scripts/sandbox.sh` and open http://local
 Tools on every sandbox page: **Sign in as** (also a private link for each person), **Outbox** (every email the site would send; none leaves), **Clock** (run the daily jobs now), **Reset** (rebuild the made-up world; type the word reset). The yellow banner says "Test site: made-up people".
 
 ## Before you start
-1. Open `/sandbox/`. Expected: the test people, each with a button and a private link, and a grey note that the teen volunteer is not built yet (slice PV1).
+1. Open `/sandbox/`. Expected: the test people, each with a button and a private link, then the supporting people some lines name (Maya, Ada, Rita, Omar and Ines), and a grey note that the teen volunteer is not built yet.
 2. Open Reset, type `reset` and press the button. Expected: "The made-up world was rebuilt" and you are signed out.
 
 ## New volunteer (Nora Newcomer)
@@ -55,7 +55,7 @@ Finn has nothing yet: no hours and no days joined. The guide (slice TR2) is the 
 23. Sign out and open `/en/u/sam-seasoned/`, then `/he/u/sam-seasoned/`, at 375 px. Expected: the purple page with the guide avatar and the Pinned badge, and still no Contributions, Skills or Endorsements; the Hebrew page reads right to left with no sideways scroll. (Reset the sandbox to return to the seeded layout.)
 
 ## Teen volunteer, 16
-Not built yet: it arrives with slice PV1 (the age band). No lines until then.
+Not built yet: no slice stores an age, so nobody counts as a minor and there is nothing to try (legal item 86). No lines until an age band exists.
 
 ## Nonprofit coordinator (Cora Coordinator, Harvest Table Food Bank)
 1. Sign in as Cora. Expected: the food bank's dashboard.
@@ -285,7 +285,7 @@ Sign in as Rita (owner of Corner Bookshop, a partner business). The sandbox has 
 5. After step 4, sign in as Sam and open Rewards. Expected: For you shows four "Held for you" cards, each with the time it is held until and a Claim button; the offers wall shows the same four first, as chips, and no more offers (all four of his monthly claims are held). Press Claim on one. Expected: it becomes a "Ready to use" card. Sign in as Dana, press Israel and open the wall. Expected: one held chip, קפה ומאפה חינם, and nothing else.
 
 ## The About explainer (TR3)
-The explainer shows only on the About page, which stays hidden until `data/about.json` holds a mission, a named person and an address (item 42). In the sandbox both the page and the explainer switch are forced ON, but the sandbox has no mission or person, so open About with made-up lines first: in a copy of `data/about.json` put `{"en": "We thank volunteers."}` as the mission and one person named Sample Person with the role Founder, restart the sandbox, then undo the edit.
+The explainer shows only on the About page, which stays hidden on the real site until `data/about.json` holds a mission and a named person (item 42). In the sandbox the page, the explainer switch, a made-up mission and one made-up person (Sample Person, Founder) are all supplied for you, so no file needs editing: open `/en/about/` and begin.
 1. Open `/en/about/`. Expected: under "About Better Volunteer" a box titled "How Better Volunteer works, in about a minute" that plays six scenes of about 12 seconds each and starts again after 70 seconds: Meet (the guide waves, the globe and a pin, "Close to home"), Find (three chips fill in, two day cards), Show up (Join, a reminder, Checked in), Grow (a bar fills, a fruit, a Verified stamp), Belong (four initials, Crew, Kudos), Thanks (a local business's thank-you and three coloured doors). Each scene has a numbered caption in real text.
 2. Press "Pause the story". Expected: everything stops and the button reads "Play the story"; press again and it goes on. With the keyboard: Tab to the button, a ring shows, Space presses it.
 3. Below the box, press each of the three doors. Expected: Volunteer, Nonprofit and Business in sky blue, brick red and gold, each going to its own page.

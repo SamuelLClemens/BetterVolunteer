@@ -65,6 +65,20 @@ def test_force_sets_the_listed_paths_to_true():
     assert out == {"lists": {"a": {"enabled": True}}, "x": False}
 
 
+def test_fill_sets_sample_content_and_the_about_page_opens_under_it():
+    value = {"about": {"mission": {}, "people": []}}
+    out = overrides.fill(
+        "about", value, {"about": {"about.mission": {"en": "Hi"}, "about.people": [1]}}
+    )
+    assert out == {"about": {"mission": {"en": "Hi"}, "people": [1]}}
+    sample = SPEC["set"]["about"]
+    assert sample["about.mission"]["en"] and all(
+        p["name"] and p["role"]["en"] for p in sample["about.people"]
+    )
+    assert "example" not in json.dumps(sample), "no address, no real person: a name and a role only"
+    assert not set(SPEC["set"]) - set(SPEC["force_on"]), "a sample for a file the sandbox forces ON"
+
+
 def test_the_environment_switches_are_on_under_the_sandbox_settings():
     import config.settings.sandbox as sb
 
@@ -72,25 +86,38 @@ def test_the_environment_switches_are_on_under_the_sandbox_settings():
 
 
 def test_the_loader_forces_switches_only_under_the_sandbox_settings():
-    code = (
-        "import django; django.setup();"
-        "from apps.core import data; from apps.jobs import config as j; from apps.quests import config as q;"
-        "import json;"
-        "print(json.dumps([data.load('find')['good_for']['teens'], data.load('revenue')['ads_enabled'],"
-        " data.load('supply')['enabled']]))"
+    assert run_code("config.settings.dev") == [False, False, False]
+    assert run_code("config.settings.sandbox") == [True, False, True]
+
+
+def test_the_about_page_has_its_sample_content_only_under_the_sandbox_settings():
+    assert run_code("config.settings.dev", ABOUT) == [False, False]
+    assert run_code("config.settings.sandbox", ABOUT) == [True, True]
+
+
+ABOUT = (
+    "from apps.pages import public;"
+    "print(json.dumps([public.complete('about'), public.is_open('about')]))"
+)
+CODE = (
+    "import django; django.setup();"
+    "from apps.core import data; from apps.jobs import config as j; from apps.quests import config as q;"
+    "import json;"
+    "print(json.dumps([data.load('find')['good_for']['teens'], data.load('revenue')['ads_enabled'],"
+    " data.load('supply')['enabled']]))"
+)
+
+
+def run_code(settings_module, code=None):
+    """The JSON a short script prints when run under the named settings module in a fresh interpreter."""
+    code = CODE if code is None else "import django; django.setup(); import json;" + code
+    env = {**os.environ, "DJANGO_SETTINGS_MODULE": settings_module}
+    out = subprocess.run(  # noqa: S603
+        [sys.executable, "-I", "-c", f"import sys; sys.path.insert(0, {str(ROOT)!r});" + code],
+        capture_output=True,
+        text=True,
+        env=env,
+        cwd=ROOT,
+        check=True,
     )
-
-    def run(settings_module):
-        env = {**os.environ, "DJANGO_SETTINGS_MODULE": settings_module}
-        out = subprocess.run(  # noqa: S603
-            [sys.executable, "-I", "-c", f"import sys; sys.path.insert(0, {str(ROOT)!r});" + code],
-            capture_output=True,
-            text=True,
-            env=env,
-            cwd=ROOT,
-            check=True,
-        )
-        return json.loads(out.stdout.strip().splitlines()[-1])
-
-    assert run("config.settings.dev") == [False, False, False]
-    assert run("config.settings.sandbox") == [True, False, True]
+    return json.loads(out.stdout.strip().splitlines()[-1])

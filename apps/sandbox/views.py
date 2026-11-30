@@ -1,5 +1,7 @@
 """The sandbox tools: Sign in as, Outbox, Clock and Reset. Each answers 404 unless the sandbox setting is on and the host is named (guard.sandbox_only)."""
 
+from dataclasses import replace
+
 from django.contrib import messages
 from django.contrib.auth import get_user_model, login
 from django.http import Http404
@@ -13,6 +15,7 @@ from apps.accounts import services as accounts
 from . import clock, registry, seeding, signing
 from .guard import sandbox_only
 from .models import SandboxEmail
+from .named import NAMED
 from .people import BY_KEY, PEOPLE
 
 BACKEND = "django.contrib.auth.backends.ModelBackend"
@@ -28,17 +31,18 @@ def _sign_in(request, key):
         return redirect(accounts.start_url(member))
 
 
+def _row(request, person, **extra):
+    url = reverse("sandbox:link", kwargs={"token": signing.token(person.key)})
+    return {"person": person, "link": request.build_absolute_uri(url), **extra}
+
+
 @sandbox_only
 def index(request):
-    """Sign in as: one tap per test person, the private link of each, and the people who are not built yet."""
-    rows = [
-        {
-            "person": p,
-            "link": request.build_absolute_uri(
-                reverse("sandbox:link", kwargs={"token": signing.token(p.key)})
-            ),
-        }
-        for p in PEOPLE
+    """Sign in as: one tap per test person and the private link of each, then the supporting people some lines name, and the people who are not built yet."""
+    rows = [_row(request, p) for p in PEOPLE]
+    rows += [
+        _row(request, replace(BY_KEY[key], what=what), also=n == 0)
+        for n, (key, what) in enumerate(NAMED.items())
     ]
     return render(
         request, "sandbox/index.html", {"rows": rows, "pending": registry.PENDING_PEOPLE.values()}

@@ -6,6 +6,7 @@
 <p>Everyone here is made up. One tap signs you in; no email is needed.</p>
 <ul class="sb-people">
   {% for row in rows %}
+  {% if row.also %}<li class="sb-person"><p class="sb-note">Supporting people: some lines of the test list name them. Each has a button and a private link like the people above.</p></li>{% endif %}
   <li class="sb-person">
     <h2>{{ row.person.label }}</h2>
     <p>{{ row.person.name }}. {{ row.person.what }}</p>

@@ -88,7 +88,7 @@ PEOPLE = [
     Person(
         "dana",
         "Israeli volunteer",
-        "Hebrew pages, and the offers wall of the Israeli site.",
+        "Dana Cohen (her name is in Hebrew letters): Hebrew pages, and the offers wall of the Israeli site.",
         "dana.cohen@example.com",
         "דנה כהן",
         "IL",
