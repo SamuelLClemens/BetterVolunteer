@@ -7,762 +7,762 @@ msgstr ""
 
 #: apps/company/dayviews.py
 msgid "Accepted. Their colleagues sign up on the day's page like anyone."
-msgstr ""
+msgstr "تمت الموافقة. يسجّل زملاؤهم في صفحة اليوم كغيرهم."
 
 #: apps/company/dayviews.py
 msgid "Declined."
-msgstr ""
+msgstr "تم الرفض."
 
 #: apps/company/domains.py
 msgid "Only an owner or admin of an approved business can claim a domain."
-msgstr ""
+msgstr "لا يمكن إضافة نطاق إلا من قِبل مالك الشركة المعتمدة أو مسؤولها."
 
 #: apps/company/domains.py
 msgid "Type your company's domain, for example acme.com."
-msgstr ""
+msgstr "اكتب نطاق شركتك، على سبيل المثال acme.com."
 
 #: apps/company/domains.py
 msgid "That is an email provider or a shared name, not one company's domain. Type your company's own domain."
-msgstr ""
+msgstr "هذا مزود بريد إلكتروني أو اسم مشترك، وليس نطاق شركة واحدة. اكتب النطاق الخاص بشركتك."
 
 #: apps/company/domains.py
 msgid "A business may claim at most %(count)d domains. Remove one first."
-msgstr ""
+msgstr "يمكن للشركة أن تضيف ما لا يزيد عن %(count)d نطاقات. أزل نطاقًا واحدًا أولًا."
 
 #: apps/company/domains.py
 msgid "That domain is already claimed by a business."
-msgstr ""
+msgstr "هذا النطاق مُسجَّل بالفعل لدى شركة أخرى."
 
 #: apps/company/domains.py
 msgid "Only an owner or admin of an approved business can remove a domain."
-msgstr ""
+msgstr "لا يمكن إزالة نطاق إلا من قِبل مالك الشركة المعتمدة أو مسؤولها."
 
 #: apps/company/goals.py
 msgid "Only an owner or admin of an approved business can change this."
-msgstr ""
+msgstr "لا يمكن إجراء هذا التغيير إلا من قِبل مالك الشركة المعتمدة أو مسؤولها."
 
 #: apps/company/goals.py
 msgid "Type a whole number of hours from 0 to %(most)d."
-msgstr ""
+msgstr "اكتب عددًا صحيحًا من الساعات من 0 إلى %(most)d."
 
 #: apps/company/goals.py
 msgid "Only an owner or admin of an approved business can set a challenge."
-msgstr ""
+msgstr "لا يمكن تحديد تحدٍّ إلا من قِبل مالك الشركة المعتمدة أو مسؤولها."
 
 #: apps/company/goals.py
 msgid "Give the challenge a name of 3 to %(most)d letters."
-msgstr ""
+msgstr "أعطِ التحدي اسمًا من 3 إلى %(most)d حرفًا."
 
 #: apps/company/goals.py
 msgid "Type the goal as a whole number of hours."
-msgstr ""
+msgstr "اكتب الهدف عددًا صحيحًا من الساعات."
 
 #: apps/company/goals.py
 msgid "Choose a first and a last date."
-msgstr ""
+msgstr "اختر تاريخ البداية وتاريخ النهاية."
 
 #: apps/company/goals.py
 msgid "The last date comes before the first."
-msgstr ""
+msgstr "تاريخ النهاية يسبق تاريخ البداية."
 
 #: apps/company/goals.py
 msgid "A challenge lasts at most %(days)d days."
-msgstr ""
+msgstr "يستمر التحدي %(days)d يومًا كحد أقصى."
 
 #: apps/company/goals.py
 msgid "Remove or wait out a running challenge before starting another."
-msgstr ""
+msgstr "أزل التحدي الجاري أو انتظر انتهاءه قبل بدء تحدٍّ آخر."
 
 #: apps/company/goals.py
 msgid "Only an owner or admin of an approved business can remove a challenge."
-msgstr ""
+msgstr "لا يمكن إزالة التحدي إلا من قِبل مالك الشركة المعتمدة أو مسؤولها."
 
 #: apps/company/grantlines.py
 msgid "Company volunteer grants"
-msgstr ""
+msgstr "منح التطوع للشركات"
 
 #: apps/company/grantlines.py
 msgid "Company"
-msgstr ""
+msgstr "الشركة"
 
 #: apps/company/grantlines.py
 msgid "Pledged for one verified hour"
-msgstr ""
+msgstr "متعهَّد به عن ساعة واحدة موثّقة"
 
 #: apps/company/grantlines.py
 msgid "Colleagues"
-msgstr ""
+msgstr "الزملاء"
 
 #: apps/company/grantlines.py
 msgid "Hours"
-msgstr ""
+msgstr "الساعات"
 
 #: apps/company/grantlines.py
 msgid "Pledged amount"
-msgstr ""
+msgstr "المبلغ المتعهَّد به"
 
 #: apps/company/grants.py
 msgid "Only an owner or admin of an approved business can pledge a grant."
-msgstr ""
+msgstr "لا يمكن التعهد بمنحة إلا من قِبل مالك الشركة المعتمدة أو مسؤولها."
 
 #: apps/company/grants.py
 msgid "Volunteer grants are not available for your country yet."
-msgstr ""
+msgstr "منح التطوع غير متاحة لبلدك حتى الآن."
 
 #: apps/company/grants.py
 msgid "Type an amount for one hour, for example 15 or 7.50."
-msgstr ""
+msgstr "اكتب مبلغًا عن ساعة واحدة، على سبيل المثال 15 أو 7.50."
 
 #: apps/company/grants.py
 msgid "The amount for one hour must be more than nothing and at most %(most)s."
-msgstr ""
+msgstr "يجب أن يكون المبلغ عن الساعة الواحدة أكبر من الصفر وألّا يتجاوز %(most)s."
 
 #: apps/company/grants.py
 msgid "The pledge was changed at the same moment. Reload and look."
-msgstr ""
+msgstr "تغيّر التعهد في اللحظة نفسها. أعد تحميل الصفحة وتحقق."
 
 #: apps/company/grants.py
 msgid "Only an owner or admin of an approved business can end a pledge."
-msgstr ""
+msgstr "لا يمكن إنهاء التعهد إلا من قِبل مالك الشركة المعتمدة أو مسؤولها."
 
 #: apps/company/join.py
 msgid "You are already on another business's volunteering team. Leave it first."
-msgstr ""
+msgstr "أنت عضو بالفعل في فريق تطوع تابع لشركة أخرى. غادره أولًا."
 
 #: apps/company/join.py
 msgid "This business has no work email domain that staff have checked yet."
-msgstr ""
+msgstr "لم يتحقق الفريق بعد من أي نطاق بريد إلكتروني للعمل لهذه الشركة."
 
 #: apps/company/join.py
 msgid "Confirm your work address for %(name)s's volunteering team"
-msgstr ""
+msgstr "أكِّد عنوان بريدك الإلكتروني للعمل لفريق التطوع في %(name)s"
 
 #: apps/company/join.py
 msgid "Type your work email address, for example name@acme.com."
-msgstr ""
+msgstr "اكتب عنوان بريدك الإلكتروني للعمل، على سبيل المثال name@acme.com."
 
 #: apps/company/join.py
 msgid "Use your work address: it must end in one of %(domains)s."
-msgstr ""
+msgstr "استخدم عنوان عملك: يجب أن ينتهي بأحد النطاقات التالية: %(domains)s."
 
 #: apps/company/join.py
 msgid "Too many links were asked for today. Try again tomorrow."
-msgstr ""
+msgstr "طُلبت روابط كثيرة اليوم. حاول مرة أخرى غدًا."
 
 #: apps/company/join.py
 msgid "The email could not be sent. Try again in a little while."
-msgstr ""
+msgstr "تعذر إرسال الرسالة الإلكترونية. حاول مرة أخرى بعد قليل."
 
 #: apps/company/join.py
 msgid "This link has expired or is not valid. Ask for a new one."
-msgstr ""
+msgstr "انتهت صلاحية هذا الرابط أو أنه غير صالح. اطلب رابطًا جديدًا."
 
 #: apps/company/join.py
 msgid "This link was made for another account. Sign in to the account that asked for it."
-msgstr ""
+msgstr "أُنشئ هذا الرابط لحساب آخر. سجّل الدخول إلى الحساب الذي طلبه."
 
 #: apps/company/join.py
 msgid "This business no longer accepts joins by that domain."
-msgstr ""
+msgstr "لم تعد هذه الشركة تقبل الانضمام عبر هذا النطاق."
 
 #: apps/company/joinviews.py
 msgid "You joined the team. Nothing is shared yet: choose below whether your verified hours count."
-msgstr ""
+msgstr "انضممت إلى الفريق. لم تتم مشاركة أي شيء بعد: اختر أدناه ما إذا كانت ساعاتك الموثّقة تُحتسب."
 
 #: apps/company/joinviews.py
 msgid "You left the team. Nothing about you is kept with it."
-msgstr ""
+msgstr "غادرت الفريق. لا يُحتفظ بأي معلومة عنك لديه."
 
 #: apps/company/joinviews.py
 msgid "Your hours now count in the team's figures."
-msgstr ""
+msgstr "تُحتسب ساعاتك الآن ضمن أرقام الفريق."
 
 #: apps/company/joinviews.py
 msgid "Your hours no longer count. Nothing of yours shows in the team's figures."
-msgstr ""
+msgstr "لم تعد ساعاتك تُحتسب. لا يظهر أي شيء يخصك ضمن أرقام الفريق."
 
 #: apps/company/manageviews.py
 msgid "The domain was added. Staff check it before colleagues can join by it."
-msgstr ""
+msgstr "أُضيف النطاق. يتحقق الفريق منه قبل أن يتمكن الزملاء من الانضمام عبره."
 
 #: apps/company/manageviews.py
 msgid "The domain was removed."
-msgstr ""
+msgstr "تمت إزالة النطاق."
 
 #: apps/company/manageviews.py
 msgid "Your paid volunteer hours are saved."
-msgstr ""
+msgstr "تم حفظ ساعات التطوع المدفوعة الخاصة بك."
 
 #: apps/company/manageviews.py
 msgid "The challenge was added."
-msgstr ""
+msgstr "تمت إضافة التحدي."
 
 #: apps/company/manageviews.py
 msgid "The challenge was removed."
-msgstr ""
+msgstr "تمت إزالة التحدي."
 
 #: apps/company/manageviews.py
 msgid "Your pledge is saved. You pay the nonprofits yourself: the site moves no money."
-msgstr ""
+msgstr "تم حفظ تعهدك. أنت تدفع للمنظمات غير الربحية بنفسك: لا ينقل الموقع أي أموال."
 
 #: apps/company/manageviews.py
 msgid "Your pledge has ended. Hours worked from tomorrow are not covered."
-msgstr ""
+msgstr "انتهى تعهدك. لا تشمل التغطية الساعات التي تُعمل ابتداءً من الغد."
 
 #: apps/company/manageviews.py
 msgid "Your request was sent to the nonprofit."
-msgstr ""
+msgstr "أُرسل طلبك إلى المنظمة غير الربحية."
 
 #: apps/company/manageviews.py
 msgid "The request was withdrawn."
-msgstr ""
+msgstr "تم سحب الطلب."
 
 #: apps/company/manageviews.py
 msgid "Choose what to change first."
-msgstr ""
+msgstr "اختر ما تريد تغييره أولًا."
 
 #: apps/company/manageviews.py
 msgid "Company volunteering"
-msgstr ""
+msgstr "التطوع في الشركة"
 
 #: apps/company/manageviews.py
 msgid "From"
-msgstr ""
+msgstr "من"
 
 #: apps/company/manageviews.py
 msgid "To"
-msgstr ""
+msgstr "إلى"
 
 #: apps/company/manageviews.py
 msgid "Figure"
-msgstr ""
+msgstr "الرقم"
 
 #: apps/company/manageviews.py
 msgid "Value"
-msgstr ""
+msgstr "القيمة"
 
 #: apps/company/models.py
 msgid "Waiting for the nonprofit"
-msgstr ""
+msgstr "في انتظار المنظمة غير الربحية"
 
 #: apps/company/models.py
 msgid "Accepted"
-msgstr ""
+msgstr "مقبول"
 
 #: apps/company/models.py
 msgid "Declined"
-msgstr ""
+msgstr "مرفوض"
 
 #: apps/company/models.py
 msgid "Withdrawn by the business"
-msgstr ""
+msgstr "مسحوب من الشركة"
 
 #: apps/company/report.py
 msgid "Colleagues on the team"
-msgstr ""
+msgstr "الزملاء في الفريق"
 
 #: apps/company/report.py
 msgid "Colleagues whose hours count"
-msgstr ""
+msgstr "الزملاء الذين تُحتسب ساعاتهم"
 
 #: apps/company/report.py
 msgid "Colleagues who volunteered"
-msgstr ""
+msgstr "الزملاء المتطوعون"
 
 #: apps/company/report.py
 msgid "Verified hours"
-msgstr ""
+msgstr "الساعات الموثّقة"
 
 #: apps/company/report.py
 msgid "Nonprofits helped"
-msgstr ""
+msgstr "المنظمات غير الربحية التي جرى دعمها"
 
 #: apps/company/report.py
 msgid "Colleagues at team days"
-msgstr ""
+msgstr "الزملاء في أيام الفريق"
 
 #: apps/company/report.py
 msgid "Volunteer grant pledged"
-msgstr ""
+msgstr "منحة التطوع المتعهَّد بها"
 
 #: apps/company/report.py
 msgid "Paid volunteer hours offered each year"
-msgstr ""
+msgstr "ساعات التطوع المدفوعة المعروضة سنويًا"
 
 #: apps/company/report.py
 msgid "Share of them used this year"
-msgstr ""
+msgstr "نسبة ما استُخدم منها هذا العام"
 
 #: apps/company/report.py
 msgid "%(hours)s hours"
-msgstr ""
+msgstr "%(hours)s ساعة"
 
 #: apps/company/report.py
 msgid "Volunteering"
-msgstr ""
+msgstr "التطوع"
 
 #: apps/company/report.py
 msgid "Paid volunteer time"
-msgstr ""
+msgstr "وقت التطوع المدفوع"
 
 #: apps/company/report.py
 msgid "Team challenges"
-msgstr ""
+msgstr "تحديات الفريق"
 
 #: apps/company/teamdays.py
 msgid "Only an owner or admin of an approved business can ask for a team day."
-msgstr ""
+msgstr "لا يمكن طلب يوم للفريق إلا من قِبل مالك الشركة المعتمدة أو مسؤولها."
 
 #: apps/company/teamdays.py
 msgid "Say how many colleagues you hope to bring, from 1 to %(most)d."
-msgstr ""
+msgstr "حدِّد عدد الزملاء الذين تأمل في إحضارهم، من 1 إلى %(most)d."
 
 #: apps/company/teamdays.py
 msgid "Choose one of the open volunteer days in the list."
-msgstr ""
+msgstr "اختر أحد أيام التطوع المتاحة في القائمة."
 
 #: apps/company/teamdays.py
 msgid "Only %(left)d places are left on that day."
-msgstr ""
+msgstr "لم يتبقَّ في ذلك اليوم سوى %(left)d مكانًا."
 
 #: apps/company/teamdays.py
 msgid "Wait for some of your requests to be answered first."
-msgstr ""
+msgstr "انتظر حتى يتم الرد على بعض طلباتك أولًا."
 
 #: apps/company/teamdays.py
 msgid "Only an owner or admin of an approved business can withdraw a team day."
-msgstr ""
+msgstr "لا يمكن سحب يوم الفريق إلا من قِبل مالك الشركة المعتمدة أو مسؤولها."
 
 #: apps/company/teamdays.py
 msgid "Only an owner, admin or coordinator can answer a team day."
-msgstr ""
+msgstr "لا يمكن الرد على يوم الفريق إلا من قِبل المالك أو المسؤول أو المنسق."
 
 #: apps/company/teamdays.py
 msgid "That request is no longer waiting for an answer."
-msgstr ""
+msgstr "لم يعد هذا الطلب في انتظار الرد."
 
 #: apps/company/templates/company/_dash_links.html
 msgid "Team days"
-msgstr ""
+msgstr "أيام الفريق"
 
 #: apps/company/templates/company/_dash_links.html
 msgid "Team days: %(total)s request waiting"
 msgid_plural "Team days: %(total)s requests waiting"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "أيام الفريق: %(total)s طلب في الانتظار"
+msgstr[1] "أيام الفريق: %(total)s طلب في الانتظار"
+msgstr[2] "أيام الفريق: %(total)s طلبان في الانتظار"
+msgstr[3] "أيام الفريق: %(total)s طلبات في الانتظار"
+msgstr[4] "أيام الفريق: %(total)s طلبًا في الانتظار"
+msgstr[5] "أيام الفريق: %(total)s طلبٍ في الانتظار"
 
 #: apps/company/templates/company/_grants_report.html
 msgid "Businesses pledge an amount for each verified hour their colleagues volunteer with you. A business appears here once at least 10 colleagues who chose to count their hours stand behind it, so no one can be picked out. Each business pays you directly: Better Volunteer does not handle the money."
-msgstr ""
+msgstr "تتعهد الشركات بمبلغ عن كل ساعة موثّقة يتطوع بها زملاؤها معكم. تظهر الشركة هنا بعد أن يقف خلفها 10 زملاء على الأقل اختاروا احتساب ساعاتهم، حتى لا يمكن تمييز أحد. تدفع كل شركة لكم مباشرةً: لا يتعامل Better Volunteer مع الأموال."
 
 #: apps/company/templates/company/_sections.html
 msgid "Volunteer grant"
-msgstr ""
+msgstr "منحة التطوع"
 
 #: apps/company/templates/company/_sections.html
 msgid "The business pays the nonprofit directly. Better Volunteer does not handle the money."
-msgstr ""
+msgstr "تدفع الشركة المنظمة غير الربحية مباشرةً. لا يتعامل Better Volunteer مع الأموال."
 
 #: apps/company/templates/company/_sections.html
 msgid "Our team volunteers"
-msgstr ""
+msgstr "متطوعو فريقنا"
 
 #: apps/company/templates/company/_sections.html
 msgid "Counts only, from colleagues who chose to count their hours. No names are shown."
-msgstr ""
+msgstr "الأرقام فقط، من الزملاء الذين اختاروا احتساب ساعاتهم. لا تُعرض أي أسماء."
 
 #: apps/company/templates/company/_sections.html
 msgid "You are on this business's volunteering team."
-msgstr ""
+msgstr "أنت عضو في فريق التطوع التابع لهذه الشركة."
 
 #: apps/company/templates/company/_sections.html
 msgid "Open your team page"
-msgstr ""
+msgstr "افتح صفحة فريقك"
 
 #: apps/company/templates/company/_sections.html
 msgid "Join your company's volunteering team with your work email address. Joining is your choice: your company sees counts only, never your name."
-msgstr ""
+msgstr "انضم إلى فريق التطوع في شركتك بعنوان بريدك الإلكتروني للعمل. الانضمام اختياري: تطّلع الشركة على الأرقام فقط، ولا تطّلع أبدًا على اسمك."
 
 #: apps/company/templates/company/_sections.html
 msgid "Log in to join the team"
-msgstr ""
+msgstr "سجّل الدخول للانضمام إلى الفريق"
 
 #: apps/company/templates/company/_sections.html
 msgid "Join the team"
-msgstr ""
+msgstr "الانضمام إلى الفريق"
 
 #: apps/company/templates/company/_sections.html
 msgid "Your company's volunteering"
-msgstr ""
+msgstr "التطوع في شركتك"
 
 #: apps/company/templates/company/_sections.html
 msgid "Download these figures (CSV)"
-msgstr ""
+msgstr "تنزيل هذه الأرقام (CSV)"
 
 #: apps/company/templates/company/_sections.html
 msgid "Set up your team's volunteering"
-msgstr ""
+msgstr "إعداد تطوع فريقك"
 
 #: apps/company/templates/company/_sections.html
 msgid "This business pledges %(rate)s for each verified hour its colleagues volunteer at a nonprofit in its country."
-msgstr ""
+msgstr "تتعهد هذه الشركة بمبلغ %(rate)s عن كل ساعة موثّقة يتطوع بها زملاؤها لدى منظمة غير ربحية في بلدها."
 
 #: apps/company/templates/company/_sections.html
 msgid "In the last %(days)s days, %(people)s colleagues volunteered %(hours)s verified hours."
-msgstr ""
+msgstr "خلال آخر %(days)s يومًا، تطوع %(people)s من الزملاء بـ %(hours)s ساعة موثّقة."
 
 #: apps/company/templates/company/_sections.html
 msgid "They helped %(total)s nonprofit."
 msgid_plural "They helped %(total)s nonprofits."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "ساعدت %(total)s منظمة غير ربحية."
+msgstr[1] "ساعدت %(total)s منظمة غير ربحية."
+msgstr[2] "ساعدت %(total)s منظمتين غير ربحيتين."
+msgstr[3] "ساعدت %(total)s منظمات غير ربحية."
+msgstr[4] "ساعدت %(total)s منظمةً غير ربحية."
+msgstr[5] "ساعدت %(total)s منظمةٍ غير ربحية."
 
 #: apps/company/templates/company/_sections.html
 msgid "Work at %(name)s?"
-msgstr ""
+msgstr "هل تعمل في %(name)s؟"
 
 #: apps/company/templates/company/_sections.html
 msgid "Only your team sees this. It covers the last %(days)s days, from %(start)s. It counts colleagues who chose to count their hours and never names them: a figure that rests on fewer than 10 people stays hidden."
-msgstr ""
+msgstr "لا يرى هذا إلا فريقك. يغطي آخر %(days)s يومًا، ابتداءً من %(start)s. يحتسب الزملاء الذين اختاروا احتساب ساعاتهم، ولا يُذكر أحد بالاسم: يبقى الرقم المعتمد على أقل من 10 أشخاص مخفيًا."
 
 #: apps/company/templates/company/confirm.html
 msgid "Confirm your work address"
-msgstr ""
+msgstr "أكِّد عنوان عملك"
 
 #: apps/company/templates/company/confirm.html
 msgid "Ask for a new link"
-msgstr ""
+msgstr "اطلب رابطًا جديدًا"
 
 #: apps/company/templates/company/confirm.html
 msgid "Press the button to join the volunteering team of %(name)s. Nothing of yours is shared: your hours do not count until you choose that on your team page."
-msgstr ""
+msgstr "اضغط الزر للانضمام إلى فريق التطوع في %(name)s. لا تُشارَك أي معلومة تخصك: لا تُحتسب ساعاتك إلا إذا اخترت ذلك في صفحة فريقك."
 
 #: apps/company/templates/company/email/confirm.txt
 msgid "If you did not ask, ignore this message: nothing happens."
-msgstr ""
+msgstr "إذا لم تطلب ذلك، فتجاهل هذه الرسالة: لن يحدث أي شيء."
 
 #: apps/company/templates/company/email/confirm.txt
 msgid "Someone asked to join %(name)s's volunteering team on Better Volunteer with this work address. If that was you, open the link below while you are signed in to your Better Volunteer account and press Join the team."
-msgstr ""
+msgstr "طلب شخص الانضمام إلى فريق التطوع في %(name)s على Better Volunteer بعنوان العمل هذا. إذا كنت أنت، فافتح الرابط أدناه وأنت مسجل الدخول إلى حسابك في Better Volunteer، ثم اضغط الانضمام إلى الفريق."
 
 #: apps/company/templates/company/email/confirm.txt
 msgid "The link works for %(hours)s hours and only for the account that asked. Joining shares nothing: your company sees a count of colleagues, never your name, and you choose separately whether your verified hours count. We do not keep this address."
-msgstr ""
+msgstr "يعمل الرابط لمدة %(hours)s ساعة، وللحساب الذي طلبه فقط. لا يشارك الانضمام أي معلومة: تطّلع الشركة على عدد الزملاء فقط، ولا تطّلع أبدًا على اسمك، وتختار أنت بشكل منفصل ما إذا كانت ساعاتك الموثّقة تُحتسب. لا نحتفظ بهذا العنوان."
 
 #: apps/company/templates/company/join.html
 msgid "Join the volunteering team"
-msgstr ""
+msgstr "الانضمام إلى فريق التطوع"
 
 #: apps/company/templates/company/join.html
 msgid "Work here? Join your company's team to volunteer together. Joining is your choice and shares nothing by itself."
-msgstr ""
+msgstr "تعمل هنا؟ انضم إلى فريق شركتك لتتطوعوا معًا. الانضمام اختياري ولا يشارك أي معلومة بذاته."
 
 #: apps/company/templates/company/join.html
 msgid "What your company sees"
-msgstr ""
+msgstr "ما تطّلع عليه شركتك"
 
 #: apps/company/templates/company/join.html
 msgid "A count of the colleagues who joined, and totals of verified hours once at least 10 colleagues count theirs. Never your name, your email address or your own hours."
-msgstr ""
+msgstr "عدد الزملاء المنضمين، ومجموع الساعات الموثّقة متى احتسب 10 زملاء ساعاتهم على الأقل. لا يُعرض اسمك ولا بريدك الإلكتروني ولا ساعاتك الخاصة أبدًا."
 
 #: apps/company/templates/company/join.html
 msgid "You choose separately whether your verified hours count. You can stop at any time and your hours leave the figures at once."
-msgstr ""
+msgstr "تختار بشكل منفصل ما إذا كانت ساعاتك الموثّقة تُحتسب. يمكنك التوقف في أي وقت، وتخرج ساعاتك من الأرقام فورًا."
 
 #: apps/company/templates/company/join.html
 msgid "We do not keep your work email address."
-msgstr ""
+msgstr "لا نحتفظ بعنوان بريدك الإلكتروني للعمل."
 
 #: apps/company/templates/company/join.html
 msgid "A link is on its way to that address. Open it while you are signed in to this account. It works for a day."
-msgstr ""
+msgstr "رابط في طريقه إلى ذلك العنوان. افتحه وأنت مسجل الدخول إلى هذا الحساب. يعمل لمدة يوم واحد."
 
 #: apps/company/templates/company/join.html
 msgid "Use a different address"
-msgstr ""
+msgstr "استخدم عنوانًا مختلفًا"
 
 #: apps/company/templates/company/join.html
 msgid "Your work email address"
-msgstr ""
+msgstr "عنوان بريدك الإلكتروني للعمل"
 
 #: apps/company/templates/company/join.html
 msgid "It must end in"
-msgstr ""
+msgstr "يجب أن ينتهي بـ"
 
 #: apps/company/templates/company/join.html
 msgid "Send me a link"
-msgstr ""
+msgstr "أرسل لي رابطًا"
 
 #: apps/company/templates/company/join.html
 msgid "Back to the business page"
-msgstr ""
+msgstr "العودة إلى صفحة الشركة"
 
 #: apps/company/templates/company/manage.html
 msgid "Your colleagues join your team by work email and choose for themselves whether their verified hours count. You see counts only, and only once at least 10 colleagues stand behind a figure. You never see a name."
-msgstr ""
+msgstr "ينضم زملاؤك إلى فريقك بالبريد الإلكتروني للعمل، ويختارون بأنفسهم ما إذا كانت ساعاتهم الموثّقة تُحتسب. تطّلع على الأرقام فقط، ولا تُعرض إلا متى وقف 10 زملاء على الأقل خلف الرقم. لا تطّلع أبدًا على أي اسم."
 
 #: apps/company/templates/company/manage.html
 msgid "Only owners and admins can change these."
-msgstr ""
+msgstr "لا يمكن تغيير هذه الإعدادات إلا من قِبل المالكين والمسؤولين."
 
 #: apps/company/templates/company/manage.html
 msgid "Work email domains"
-msgstr ""
+msgstr "نطاقات البريد الإلكتروني للعمل"
 
 #: apps/company/templates/company/manage.html
 msgid "Colleagues whose work address ends in one of these can join your team. Staff check each domain first."
-msgstr ""
+msgstr "يمكن للزملاء الذين ينتهي عنوان عملهم بأحد هذه النطاقات الانضمام إلى فريقك. يتحقق الفريق من كل نطاق أولًا."
 
 #: apps/company/templates/company/manage.html
 msgid "Checked"
-msgstr ""
+msgstr "تم التحقق"
 
 #: apps/company/templates/company/manage.html
 msgid "Waiting for staff"
-msgstr ""
+msgstr "في انتظار الفريق المختص"
 
 #: apps/company/templates/company/manage.html
 msgid "Remove"
-msgstr ""
+msgstr "إزالة"
 
 #: apps/company/templates/company/manage.html
 msgid "No domain yet."
-msgstr ""
+msgstr "لا يوجد نطاق حتى الآن."
 
 #: apps/company/templates/company/manage.html
 msgid "Your company's domain"
-msgstr ""
+msgstr "نطاق شركتك"
 
 #: apps/company/templates/company/manage.html
 msgid "Add the domain"
-msgstr ""
+msgstr "إضافة النطاق"
 
 #: apps/company/templates/company/manage.html
 msgid "The paid hours a year you offer each colleague for volunteering. Colleagues see it next to their own verified hours, and you see the share the team used. We do not enforce it or record any pay. Type 0 to remove it."
-msgstr ""
+msgstr "عدد ساعات التطوع المدفوعة في السنة التي تعرضها على كل زميل للتطوع. يراها الزملاء بجانب ساعاتهم الموثّقة، وتطّلع أنت على نسبة ما استخدمه الفريق. لا نفرض ذلك ولا نسجل أي أجر. اكتب 0 لإزالته."
 
 #: apps/company/templates/company/manage.html
 msgid "Paid hours a year for each colleague"
-msgstr ""
+msgstr "ساعات مدفوعة في السنة لكل زميل"
 
 #: apps/company/templates/company/manage.html
 msgid "Save"
-msgstr ""
+msgstr "حفظ"
 
 #: apps/company/templates/company/manage.html
 msgid "A goal of verified hours for your team between two days. Progress shows once at least 10 colleagues stand behind it."
-msgstr ""
+msgstr "هدف من الساعات الموثّقة لفريقك بين يومين محددين. يظهر التقدم متى وقف 10 زملاء على الأقل خلفه."
 
 #: apps/company/templates/company/manage.html
 msgid "Name"
-msgstr ""
+msgstr "الاسم"
 
 #: apps/company/templates/company/manage.html
 msgid "Goal in verified hours"
-msgstr ""
+msgstr "الهدف بالساعات الموثّقة"
 
 #: apps/company/templates/company/manage.html
 msgid "First day"
-msgstr ""
+msgstr "اليوم الأول"
 
 #: apps/company/templates/company/manage.html
 msgid "Last day"
-msgstr ""
+msgstr "اليوم الأخير"
 
 #: apps/company/templates/company/manage.html
 msgid "Add the challenge"
-msgstr ""
+msgstr "إضافة التحدي"
 
 #: apps/company/templates/company/manage.html
 msgid "Pledge an amount for each verified hour your colleagues volunteer at a nonprofit in your country. You pay the nonprofits yourself: Better Volunteer shows the pledge and its total and never holds or moves money. Only hours of colleagues who chose to count them are included."
-msgstr ""
+msgstr "تعهَّد بمبلغ عن كل ساعة موثّقة يتطوع بها زملاؤك لدى منظمة غير ربحية في بلدك. تدفع للمنظمات بنفسك: يعرض Better Volunteer التعهد ومجموعه، ولا يحتفظ بالأموال ولا ينقلها أبدًا. تُدرج فقط ساعات الزملاء الذين اختاروا احتسابها."
 
 #: apps/company/templates/company/manage.html
 msgid "No pledge yet."
-msgstr ""
+msgstr "لا يوجد تعهد حتى الآن."
 
 #: apps/company/templates/company/manage.html
 msgid "Amount for one verified hour"
-msgstr ""
+msgstr "المبلغ عن ساعة موثّقة واحدة"
 
 #: apps/company/templates/company/manage.html
 msgid "Change the pledge from today"
-msgstr ""
+msgstr "تعديل التعهد ابتداءً من اليوم"
 
 #: apps/company/templates/company/manage.html
 msgid "Make the pledge"
-msgstr ""
+msgstr "تقديم التعهد"
 
 #: apps/company/templates/company/manage.html
 msgid "End the pledge"
-msgstr ""
+msgstr "إنهاء التعهد"
 
 #: apps/company/templates/company/manage.html
 msgid "Ask a nonprofit to take your colleagues on one of its volunteer days. Its team accepts or declines. Accepting holds no places: colleagues sign up on the day's page. Only the nonprofit and your colleagues see your name on it."
-msgstr ""
+msgstr "اطلب من منظمة غير ربحية أن تستقبل زملاءك في أحد أيام التطوع لديها. يقبل فريقها الطلب أو يرفضه. لا يحجز القبول أي أماكن: يسجّل الزملاء في صفحة اليوم. لا يرى اسمك فيه سوى المنظمة غير الربحية وزملائك."
 
 #: apps/company/templates/company/manage.html
 msgid "Withdraw"
-msgstr ""
+msgstr "سحب"
 
 #: apps/company/templates/company/manage.html
 msgid "Volunteer day"
-msgstr ""
+msgstr "يوم التطوع"
 
 #: apps/company/templates/company/manage.html
 msgid "How many colleagues you hope to bring"
-msgstr ""
+msgstr "عدد الزملاء الذين تأمل في إحضارهم"
 
 #: apps/company/templates/company/manage.html
 msgid "Send the request"
-msgstr ""
+msgstr "إرسال الطلب"
 
 #: apps/company/templates/company/manage.html
 msgid "There is no open volunteer day to ask about right now."
-msgstr ""
+msgstr "لا يوجد يوم تطوع متاح للاستفسار عنه الآن."
 
 #: apps/company/templates/company/manage.html
 msgid "See how your public page looks"
-msgstr ""
+msgstr "اطّلع على شكل صفحتك العامة"
 
 #: apps/company/templates/company/manage.html
 msgid "Your pledge: %(rate)s for each verified hour."
-msgstr ""
+msgstr "تعهدك: %(rate)s عن كل ساعة موثّقة."
 
 #: apps/company/templates/company/mine.html
 msgid "Your volunteering team"
-msgstr ""
+msgstr "فريق التطوع الخاص بك"
 
 #: apps/company/templates/company/mine.html
 msgid "Your hours"
-msgstr ""
+msgstr "ساعاتك"
 
 #: apps/company/templates/company/mine.html
 msgid "Count my verified hours in my company's figures"
-msgstr ""
+msgstr "احسب ساعاتي الموثّقة ضمن أرقام شركتي"
 
 #: apps/company/templates/company/mine.html
 msgid "Only hours worked from the day you tick this count. If you stop, your hours leave every figure at once, and if you start again only the hours from that day count. A figure that rests on fewer than 10 colleagues is never shown."
-msgstr ""
+msgstr "تُحتسب فقط الساعات المنجزة من اليوم الذي تحدد فيه هذا الخيار. إذا توقفت، تخرج ساعاتك من كل الأرقام فورًا، وإذا عدت فلن تُحتسب إلا الساعات من ذلك اليوم. لا يُعرض أي رقم يعتمد على أقل من 10 زملاء أبدًا."
 
 #: apps/company/templates/company/mine.html
 msgid "Only you see this"
-msgstr ""
+msgstr "لا يراه إلا أنت"
 
 #: apps/company/templates/company/mine.html
 msgid "Your verified hours this year"
-msgstr ""
+msgstr "ساعاتك الموثّقة هذا العام"
 
 #: apps/company/templates/company/mine.html
 msgid "Paid volunteer hours your company offers each year"
-msgstr ""
+msgstr "ساعات التطوع المدفوعة التي تعرضها شركتك سنويًا"
 
 #: apps/company/templates/company/mine.html
 msgid "Hours counted for the team so far"
-msgstr ""
+msgstr "الساعات المحتسبة للفريق حتى الآن"
 
 #: apps/company/templates/company/mine.html
 msgid "Pledged by your company for those hours"
-msgstr ""
+msgstr "المبلغ الذي تعهدت به شركتك عن تلك الساعات"
 
 #: apps/company/templates/company/mine.html
 msgid "The company pays the nonprofit directly. Better Volunteer does not handle the money."
-msgstr ""
+msgstr "تدفع الشركة المنظمة غير الربحية مباشرةً. لا يتعامل Better Volunteer مع الأموال."
 
 #: apps/company/templates/company/mine.html
 msgid "Your company asked these nonprofits to take colleagues on these days, and they accepted. Sign up on the day's page like anyone."
-msgstr ""
+msgstr "طلبت شركتك من هذه المنظمات غير الربحية استقبال الزملاء في هذه الأيام، وقد وافقت. سجّل في صفحة اليوم كغيرك."
 
 #: apps/company/templates/company/mine.html
 msgid "Leave the team"
-msgstr ""
+msgstr "مغادرة الفريق"
 
 #: apps/company/templates/company/mine.html
 msgid "Leaving deletes your place and your choice. Nothing about you is kept with the team."
-msgstr ""
+msgstr "تؤدي المغادرة إلى حذف مكانك واختيارك. لا يُحتفظ لدى الفريق بأي معلومة عنك."
 
 #: apps/company/templates/company/mine.html
 msgid "You are on the volunteering team of %(name)s. Your company sees counts only, never your name, your email address or your own hours."
-msgstr ""
+msgstr "أنت عضو في فريق التطوع في %(name)s. لا تطّلع شركتك إلا على الأرقام، ولا تطّلع أبدًا على اسمك أو بريدك الإلكتروني أو ساعاتك الخاصة."
 
 #: apps/company/templates/company/mine.html
 msgid "Counting since <bdi>%(day)s</bdi>."
-msgstr ""
+msgstr "يُحتسب منذ <bdi>%(day)s</bdi>."
 
 #: apps/company/templates/company/mine.html
 msgid "%(name)s pledges %(rate)s for each verified hour its colleagues volunteer at a nonprofit in its country, when their hours count."
-msgstr ""
+msgstr "تتعهد %(name)s بمبلغ %(rate)s عن كل ساعة موثّقة يتطوع بها زملاؤها لدى منظمة غير ربحية في بلدها، متى احتُسبت ساعاتهم."
 
 #: apps/company/templates/company/team_days.html
 msgid "Businesses can ask to bring their colleagues to one of your volunteer days. Accepting holds no places: their colleagues sign up on the day's page like anyone, and the day's capacity still applies."
-msgstr ""
+msgstr "يمكن للشركات أن تطلب استقبال زملائها في أحد أيام التطوع لديكم. لا يحجز القبول أي أماكن: يسجّل زملاؤهم في صفحة اليوم كغيرهم، ويظل الحد الأقصى للمكان ساريًا."
 
 #: apps/company/templates/company/team_days.html
 msgid "Only owners, admins and coordinators can answer a request."
-msgstr ""
+msgstr "لا يمكن الرد على الطلب إلا من قِبل المالكين والمسؤولين والمنسقين."
 
 #: apps/company/templates/company/team_days.html
 msgid "Waiting for your answer"
-msgstr ""
+msgstr "في انتظار ردك"
 
 #: apps/company/templates/company/team_days.html
 msgid "Accept"
-msgstr ""
+msgstr "قبول"
 
 #: apps/company/templates/company/team_days.html
 msgid "Decline"
-msgstr ""
+msgstr "رفض"
 
 #: apps/company/templates/company/team_days.html
 msgid "No request is waiting."
-msgstr ""
+msgstr "لا يوجد طلب في الانتظار."
 
 #: apps/company/templates/company/team_days.html
 msgid "Accepted team days"
-msgstr ""
+msgstr "أيام الفريق المقبولة"
 
 #: apps/company/templates/company/team_days.html
 msgid "No accepted team day is coming up."
-msgstr ""
+msgstr "لا يوجد يوم مقبول للفريق قادم."
 
 #: apps/company/templates/company/team_days.html
 msgid "Back to your dashboard"
-msgstr ""
+msgstr "العودة إلى لوحة التحكم"
 
 #: apps/company/templates/company/team_days.html
 msgid "%(name)s hopes to bring %(total)s colleague to"
 msgid_plural "%(name)s hopes to bring %(total)s colleagues to"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "%(name)s يأمل في إحضار %(total)s زميل إلى"
+msgstr[1] "%(name)s يأمل في إحضار %(total)s زميل إلى"
+msgstr[2] "%(name)s يأمل في إحضار %(total)s زميلين إلى"
+msgstr[3] "%(name)s يأمل في إحضار %(total)s زملاء إلى"
+msgstr[4] "%(name)s يأمل في إحضار %(total)s زميلًا إلى"
+msgstr[5] "%(name)s يأمل في إحضار %(total)s زميلٍ إلى"
 
 #: apps/company/report.py
 msgid "%(name)s: goal %(goal)d hour"
 msgid_plural "%(name)s: goal %(goal)d hours"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "%(name)s: الهدف %(goal)d ساعة"
+msgstr[1] "%(name)s: الهدف %(goal)d ساعة"
+msgstr[2] "%(name)s: الهدف %(goal)d ساعتان"
+msgstr[3] "%(name)s: الهدف %(goal)d ساعات"
+msgstr[4] "%(name)s: الهدف %(goal)d ساعةً"
+msgstr[5] "%(name)s: الهدف %(goal)d ساعةٍ"
 
 #: apps/company/templates/company/manage.html
 msgid "%(name)s: goal %(total)s hour"
 msgid_plural "%(name)s: goal %(total)s hours"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "%(name)s: الهدف %(total)s ساعة"
+msgstr[1] "%(name)s: الهدف %(total)s ساعة"
+msgstr[2] "%(name)s: الهدف %(total)s ساعتان"
+msgstr[3] "%(name)s: الهدف %(total)s ساعات"
+msgstr[4] "%(name)s: الهدف %(total)s ساعةً"
+msgstr[5] "%(name)s: الهدف %(total)s ساعةٍ"
