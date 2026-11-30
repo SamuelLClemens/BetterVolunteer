@@ -11,6 +11,7 @@ from apps.hours.models import HourEntry
 from apps.hours.services import DECIDERS
 from apps.orgs.models import Organization
 from apps.orgs.services import MANAGERS, RuleError, role_of
+from apps.safety import restrictions
 
 from . import config
 from .models import ASPECTS, REPORT_REASONS, CoordinatorRating, Review, ReviewReport
@@ -65,6 +66,8 @@ def save_review(user, org, stars, body="", aspects=None):
     block = standing_block(user, org)
     if block:
         raise RuleError(block)
+    if restrictions.is_limited(user):
+        raise RuleError(restrictions.refusal())
     marks = aspects or {}
     fields = {"stars": stars, "body": body.strip()[:MAX_BODY]}
     fields.update({name: marks.get(name) for name, _label in ASPECTS})

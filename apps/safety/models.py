@@ -104,3 +104,24 @@ class ReportDay(models.Model):
 
     def __str__(self):
         return f"{self.user_id} · {self.day} · {self.count}"
+
+
+class RestrictionLine(models.Model):
+    """One change of a member's posting limit (E3b): who, when, on or off, and why. The newest line of a member is their state; older lines are the audit trail. A limit stops new entries, reviews and delivered messages; it deletes nothing and the member is told nothing."""
+
+    member = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    restricted = models.BooleanField()
+    reason = models.CharField(max_length=24)
+    note = models.CharField(
+        max_length=300, blank=True
+    )  # staff's own words; never shown to the member
+    by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-id"]
+
+    def __str__(self):
+        return f"{self.member_id} {'limited' if self.restricted else 'free'} · {self.at:%Y-%m-%d}"
