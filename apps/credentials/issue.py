@@ -23,6 +23,7 @@ class Offer:
     code: str
     name: str  # English, as signed
     description: str
+    label: str = ""  # the same name in the reader's language, for the member's own page
 
 
 def country_of(user):
@@ -49,6 +50,7 @@ def offers(user):
                 str(level.number),
                 f"{level.fruit} level Better Volunteer",
                 f"Reached level {level.number} ({level.fruit}) of Better Volunteer through verified volunteer hours.",
+                level.display_name,
             )
         )
     for item in view.earned:
@@ -58,6 +60,7 @@ def offers(user):
                 f"{item.badge.slug}:{item.tier.name.lower()}",
                 f"{item.badge.name}, {item.tier.name}",
                 f"Earned the {item.badge.name} badge at {item.tier.name} tier through verified volunteer hours.",
+                f"{item.badge.label}, {item.tier.label}",
             )
         )
     return found

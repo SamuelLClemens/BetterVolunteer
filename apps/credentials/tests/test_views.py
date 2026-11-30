@@ -5,6 +5,7 @@ from dataclasses import replace
 
 import pytest
 from django.urls import reverse
+from django.utils import translation
 
 from apps.audience.models import PUBLIC
 from apps.credentials import config, issue, jws
@@ -160,3 +161,12 @@ def test_settings_privacy_links_to_credentials_only_while_issuing_is_on(
     base = config.settings()
     monkeypatch.setattr(config, "settings", lambda: replace(base, issue_enabled=False))
     assert link not in client.get(reverse("profiles:privacy")).content.decode()
+
+
+def test_the_member_page_shows_the_name_in_the_readers_language(client, on, us_member, row):
+    client.force_login(us_member)
+    with translation.override("he"):
+        hebrew = issue.offers(us_member)[-1].label
+    assert hebrew != issue.offers(us_member)[-1].name
+    body = client.get("/he/credentials/").content.decode()
+    assert hebrew in body and "level Better Volunteer" not in body

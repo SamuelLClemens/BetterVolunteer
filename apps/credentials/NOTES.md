@@ -32,4 +32,5 @@ Status on 2026-11-30. Built on `feat/ps1`; every switch is OFF in `data/credenti
 - Claiming benefits by the visiting tier (`apps/rewards` is untouched, so no tier is shown that cannot be claimed).
 - Withdrawing a recognised credential when its issuer withdraws it (only the signature and expiry are read).
 - A link from G11's professional page (`/professional/`, G11's item 357) and a printable certificate.
+- Names: the signed credential and its public address carry the English name (`Offer.name`, `Credential.name`) on purpose: a signed text must not change with the reader's language. The member's own page shows the translated `Offer.label` (from `levels` and `profiles.badges`). The public address and the other country's recognised list show the English signed name; translating them is a follow-up.
 - Strings are English plus Hebrew (`i18n.py extract credentials`); the other locales stay untranslated by the project's rule.
