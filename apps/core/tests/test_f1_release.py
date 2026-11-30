@@ -188,3 +188,22 @@ def test_the_only_script_every_page_adds_is_the_external_app_file(client):
     tags = re.findall(r"<script[^>]*>", html)
     assert tags and all(" src=" in tag for tag in tags)  # strict CSP: no inline script
     assert "<script>" not in html
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("country", ["", "US", "IL"])
+def test_every_precached_page_answers_directly_in_every_instance(client, settings, country):
+    settings.BV_COUNTRY = country
+    # cache.addAll fails the whole install on one 404 or redirect, so no copy would ever update.
+    pages = [a for a in installable.precache() if not a.startswith("/static/")]
+    assert len(pages) == len(settings.LANGUAGES)
+    for address in pages:
+        response = client.get(address)
+        assert response.status_code == 200, (country, address, response.status_code)
+
+
+def test_every_precached_file_exists_in_the_static_folders():
+    from django.contrib.staticfiles import finders  # noqa: PLC0415
+
+    for name in installable.ASSETS:
+        assert finders.find(name), name
