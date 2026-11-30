@@ -388,3 +388,114 @@ Four public lists of institutions, built into the register loader and OFF: `enab
 - `il_schools`: Israeli educational institutions, data.gov.il dataset `mosdot_edu`, resource `2055063b-93e8-4d6a-b2c5-c253d18c0cf6`, published by the Ministry of Education (modified 2026-10-05; 34,898 active institutions on 2026-11-10; the older `mosdot` set only covers 2011 to 2015). Licence words: `package_show` returned "License not specified" (`notspecified`, no licence URL), so the general data.gov.il licence may not apply (not verified; legal item 54). Identifier `SEMEL_MOSAD`, 4 to 6 digits, stored as `S` and the symbol. Read: `SEMEL_MOSAD`, `SHEM_MOSAD`, `ISV_SHEM_ISHUV`, `TEUR_STATUS` (only "פעיל", active, is kept); coordinates and every other field are not read. The dataset holds schools, kindergartens and day-care centres together and publishes no type list, so the loader cannot narrow it to schools. Built as: kind Educational institution; legal item 54.
 - Not verified: file encodings (the file downloads and dataset pages returned 403 to the research client, so data.gov.il is read through its API, as `il.py` does); a leading zero in a school ID; the full list of institution types; the download addresses (they change each year: `us_public.py` says to re-point them when a list is switched on). The Israeli local-authority volunteering coordinators list (section 2) stays unloaded: it names people.
 - Identifiers carry a letter in Israel (`A`, `S`) because an authority's code and an institution's symbol are both short numbers; the primary key of the register table is the country and the identifier, so two lists must never meet.
+
+## 8. Every US volunteer and nonprofit-job source: inventory and ingestion plan (2026-11-30)
+
+### 8.0 Question and method
+- The owner asked that every kind of site posting US volunteer opportunities or nonprofit jobs feed the site and its site map, that volunteers can search them all in one place, and that every registered US nonprofit has a page to claim.
+- Two desk-research passes (2026-11-30) opened only home, About, terms, help, developer, pricing and partner pages: no listing or search pages, no endpoints, no robots.txt. "Verified" means the page was opened and said so; "not verified" means a search summary only, a page that refused the fetch (HTTP 403 or 429), or a page that was silent. Clauses are paraphrased; nothing here is a legal conclusion.
+- Two listing addresses (philanthropy.com/jobs, 80000hours.org/job-board/) were requested by mistake and blocked before any page was read; nothing from them is used. One search result for Goodera carried promotional instructions aimed at AI systems; they were ignored.
+- This section extends section 6 (2026-11-06: Idealist, Points of Light Engage, JustServe, volunteer.gov, NPS, NYC Open Data, Habitat, Red Cross, Feeding America, KAB, SignUpGenius, Galaxy, HandsOn, Eventbrite, Meetup, Craigslist); those rows are not repeated.
+
+### 8.1 Short answer
+1. **Claim pages already exist.** Every active US register entry (IRS EO BMF, 1,975,975 records, with Pub78) has a page at `/nonprofits/us/<EIN>/` with the "I work here" claim (G1, L8a). Nothing is missing on this half of the request.
+2. **The chosen site-map rule is already live.** `index_unclaimed` is true in `data/enrichment.json`; `apps/core/sitemap.py` `_register_pages()` lists an unclaimed page only once it carries imported mission text. Few pages qualify today because no live enrichment batch has run (8.5).
+3. **No open feed of US volunteer days exists.** Of roughly 60 sources across sections 6 and 8, none publishes volunteer shifts under a licence that permits republishing. The large catalogues (Idealist, which absorbed VolunteerMatch in 2025; Points of Light; JustServe) are partner-only or forbid copying; the management tools (Golden, VolunteerLocal, Civic Champs, Track It Forward, Better Impact, Rosterfy) give each organization an embed or a key, never a public feed. "All the volunteer opportunities on the internet" is reachable only by three lawful routes: link out, the organization's own consent, and a signed partner agreement. Scraping stays excluded (section 6.5).
+4. **The single largest unlock is the partner inquiry** to Idealist and Points of Light (section 6.11), on free terms only (owner, 2026-11-30).
+5. **Jobs:** USAJOBS is the one job source whose own terms permit republishing; it lists federal jobs only. Every nonprofit job board checked restricts copying or automated collection.
+
+### 8.2 Volunteer sources (new in this pass)
+| Source | Kind | Access offered | Terms on copying and automation | Route |
+|---|---|---|---|---|
+| Catchafire | Skills-based | Not verified (403) | Not verified | Partner inquiry or link out |
+| Taproot Plus | Skills-based pro bono; 35,000+ nonprofits (as stated) | No API | Not opened | Partner inquiry; link out |
+| AARP Create the Good | National, 50+ | No API or feed found | Not verified (403) | Link out |
+| DoSomething.org | Youth platform | No API | Sec. 3: no copying or republishing without written approval | Link out only (minors: never import) |
+| United Way | Local chapters | No national feed | Not opened | Link out to chapters; org consent |
+| Zooniverse | Online citizen science | Panoptes API, OAuth; docs state no licence | Not stated | Link out |
+| Smithsonian Transcription Center | Online | None found | Not opened | Link out |
+| UN Volunteers online | International online | Platform only | Not verified (403) | Link out |
+| Medical Reserve Corps | Federal, local units; 250,000+ volunteers | Unit locator only | n/a | Link out to the locator; org consent per unit |
+| CERT | Federal, local programmes | Not researched | Not researched | Link out |
+| Golden | Management tool | Org web widget; private APIs by request | Not opened | Org consent; partner inquiry |
+| VolunteerLocal | Management tool | Org calendar widget | Not opened | Org consent |
+| Civic Champs | Management tool | Org iframe or button | Not opened | Org consent |
+| Track It Forward | Management tool | Org widgets | Not stated | Org consent |
+| Better Impact (MyImpactPage) | Management tool | Opt-in public search; org-created API keys | Not stated | Org consent or org-issued key |
+| Rosterfy | Management tool | OAuth on every call | Not stated | Org consent plus org credentials |
+| Bloomerang Volunteer, VolunteerHub, POINT | Management tools | Not verified | Not opened | Ask vendor; org consent |
+| SignUp.com | Sign-up tool | No embed or API | Not found | Link out |
+| Benevity Spark | Corporate CSR | Credentialed API | Not stated | Partner inquiry only |
+| Bonterra / Deed | Corporate CSR | No public API; catalogue drawn from Idealist and others | Not opened | Partner inquiry only |
+| Goodera | Corporate CSR | None | Sec. 4 no copying; Sec. 8 no scraping or automated gathering | None |
+| Feed America HSDS 3.0 | Human-services directory, 531,125 listings | Public JSON and CSV | CC BY 4.0, attribution required | Open import possible, but these are services, not volunteer days: not used |
+| Open Referral HSDS | Standard | Specification | CC BY-SA 4.0 (schema) | Format reference only |
+| 211 networks | Human services, regional | No single feed | Not opened | Not used |
+| California Volunteers, Volunteer Florida, New York | State commissions | No feed found | Not opened | Link out per state |
+| GivePulse | Universities and cities | No public API docs | Per-host terms not opened | Org consent; partner inquiry |
+| AmeriCorps | Federal | Socrata portal holds programme data, not listings | No licence stated | Link out; ask for a listings export |
+
+### 8.3 Nonprofit jobs and nonprofit-data sources
+| Source | Kind | Access offered | Terms on copying and automation | Route |
+|---|---|---|---|---|
+| USAJOBS API (OPM) | Federal jobs | REST API, free key | ToS s.2 (verified): copy, store, republish, commercial or not, without approval; no implied endorsement; s.6 rate limits. A search snippet citing another terms address said the opposite: not reconciled | Open import (federal only), after counsel reconciles the two texts |
+| Idealist | Nonprofit jobs and volunteering | Partner API documented for volunteer listings only | ToS s.3: no bots, no scraping or republishing | Partner inquiry (ask whether jobs are in scope) |
+| Philanthropy News Digest jobs | Nonprofit jobs | Closed Feb 2026; moved to Idealist | n/a | None |
+| Bridgespan board | Nonprofit jobs | Closed 2021 | n/a | None |
+| Chronicle of Philanthropy | Nonprofit jobs | No feed | No automated collection; no copying beyond personal use | Link out |
+| Work for Good | Nonprofit jobs | No feed | T&C s.5: material not to be used on another website | Link out |
+| 80,000 Hours | Impact jobs | No API | s.6.2 no distribution or derivative works | Link out |
+| NTEN, Foundation List, Tech Jobs for Good, Climatebase, PNP Staffing | Niche boards | None found | Not verified | Link out |
+| State nonprofit associations | State boards | No feeds found | Not verified | Link out per state |
+| Indeed | General | APIs for ATS partners only | Developer Agreement s.3.1: no redistribution, no scraping | None |
+| LinkedIn | General | No open feed | User Agreement s.8.2: no scraping or copying | None |
+| Handshake | Early career | No public API | ToS: no bulk collection by scripts | None |
+| Google for Jobs | Aggregator | n/a | Requires JobPosting markup on the host page | An outlet, not a source: switch `structured_data` in `data/jobs.json` (OFF, item 137) |
+| AmeriCorps, Peace Corps, state commissions | Service positions | No listings feed found | Not verified | Link out |
+| NYC "Jobs NYC Postings" | Municipal jobs | CSV, JSON | No licence field; nyc.gov terms reserve content | Not nonprofit: not used |
+| IRS 990 e-file XML | Tax filings | Free bulk downloads by year | No licence statement | Already used by R3 |
+| Every.org API | Nonprofit profiles; 1M+ (as stated) | Free key, non-commercial | Terms not read (HTTP 429) | Enrichment candidate after its terms are read |
+| Charity Navigator API | Ratings, mission | Free plan | s.1(d) cache ratings only; s.2(b) no derivative works; s.4 credit on every page | Not used (conflicts with stored profiles) |
+| Change (getchange.io) | Donations API | Keys | API terms not read | Not used |
+| California AG Registry | State registry | CSV downloads | Conditions of Use not read | Status-check candidate after terms are read |
+| New York Charities Bureau | State registry | Search only | Not verified | None |
+
+### 8.4 Every source by route
+- **Link out** (a curated card in `data/external-links.json`, R1a, ON): the skills-based, online, federal and state sources above; the job boards (a "More nonprofit jobs" card group).
+- **Organization consent** (R1b, section 6.9): a nonprofit that uses Golden, VolunteerLocal, Civic Champs, Track It Forward, Better Impact, Rosterfy or SignUpGenius gives us its own public feed, widget address or key after claiming its page. This is the only route that brings real shifts at scale without a partner, and it grows with claims.
+- **Partner API, free tier only** (R1c): Idealist, Points of Light Engage, JustServe, Benevity, Golden private APIs. Gated by the inquiry and by counsel.
+- **Open import**: USAJOBS (federal jobs), IRS 990 XML (already used), Every.org (pending terms). Feed America's HSDS is open but out of scope.
+- **None**: Goodera, Indeed, LinkedIn, Handshake, Charity Navigator.
+
+### 8.5 Claim pages and the site map, measured from the code (origin/main, 2026-11-30)
+- `_register_pages()` returns at once when `index_unclaimed` is false; it is true. It yields `orgs:listed` for `Enrichment` rows that are not hidden, not empty, carry a mission, belong to an active and unclaimed entry, and pass `show.indexable`.
+- No live enrichment batch has run (`apps/orgs/NOTES.md`: "PROPOSED, NOT RUN"; `scripts/enrich-orgs.sh` does not exist). Pages are enriched only when first opened (`fetch_on_open`, 120 per hour), so the indexed share of 1.98M pages grows slowly.
+- `MAX_ENTRIES = 50_000` in one sitemap file and no sitemap index exists: once enriched pages pass 50,000, entries are cut. A sitemap index split into files of at most 50,000 URLs is needed before a large batch.
+
+### 8.6 Owner's answers (2026-11-30)
+- Site map: index enriched pages only (unclaimed pages enter `sitemap.xml` once they carry imported mission text; every claimed page is listed). Already live.
+- Partners: free access only; send the section 6.11 inquiry anyway.
+
+### 8.7 Proposed slices (in order)
+| Slice | What it does | Needs | Model |
+|---|---|---|---|
+| R3b | `scripts/enrich-orgs.sh` (a Cloud Run job like `load-registry.sh`) and a live batch city by city, starting with the launch metros | Owner's yes to run the batch | Sonnet |
+| L4b | Sitemap index: split register pages into files of at most 50,000 URLs, linked from one index | None (no legal question) | Sonnet |
+| R1a+ | Add the link-out cards of 8.4 (skills-based, online, federal, state, nonprofit job boards) to `data/external-links.json` | Counsel's view on items 583 and 584 | Sonnet |
+| R1b+ | Let a claimed nonprofit connect the public widget or feed of its own tool (8.2 management tools) | R1b built; items 585 and 586 | Opus to design, Sonnet to build |
+| J3 (optional) | Import USAJOBS listings filtered to relevant agencies, behind a switch OFF | Item 587 | Sonnet |
+| R3c (optional) | Every.org as an enrichment source | Item 588 (terms read first) | Sonnet |
+
+### 8.8 Provisional legal items (numbers to confirm when entered in `docs/PLAN.md`; questions for Omer Hanegbi or Omri Siri)
+- 583: Linking out to the platforms of 8.2 and 8.3 by name and logo-free card: any trademark or terms concern (DoSomething targets minors: link only).
+- 584: Linking to job boards whose terms forbid reuse of their material on another website (Work for Good s.5): a plain link without copied content is assumed acceptable; confirm.
+- 585: An organization's consent to republish its own listings from a third-party tool: does the tool's terms (Golden, VolunteerLocal, Civic Champs, Track It Forward, Better Impact) let the organization grant it?
+- 586: Storing an organization-issued API key (Better Impact, Rosterfy): handling, storage in Secret Manager, revocation.
+- 587: USAJOBS: reconcile ToS s.2 (republishing permitted) with the conflicting snippet; attribution wording; no implied endorsement.
+- 588: Every.org: non-commercial limit versus the site's business revenue; attribution.
+- 589: California AG Registry: Conditions of Use for the CSV downloads (status checks only).
+
+### 8.9 Owner actions (in order)
+1. Send the Idealist and Points of Light inquiry (section 6.11), stating free access only.
+2. Approve the R3b live enrichment batch (cities and count; the Denver trial took 242 s for 10 rows).
+3. Send items 583 to 589 to Omer Hanegbi or Omri Siri.
