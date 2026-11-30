@@ -182,11 +182,15 @@ def test_the_image_is_built_once_and_every_country_leg_waits_for_it():
             "Find the release that is serving now",
             "Back up the database before migrating",
             "Migrate the database",
-            "Deploy the service",
+            "Deploy the service with no traffic",
+            "Smoke test the new revision before it takes traffic",
+            "Move all traffic to the new revision",
             "Smoke test the live service",
         )
     ]
-    assert order == sorted(order)  # back up with the serving image, migrate, deploy, smoke
+    assert order == sorted(
+        order
+    )  # back up with the serving image, migrate, deploy, smoke, move traffic, smoke
 
 
 def test_the_backup_workflow_is_skipped_when_no_country_has_a_bucket():
