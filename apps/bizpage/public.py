@@ -3,6 +3,7 @@
 from django.urls import reverse
 
 from apps.company import page as company
+from apps.giving import public as giving
 from apps.orgs import metros
 from apps.rewards import pledges
 from apps.sponsors import sponsored
@@ -48,4 +49,5 @@ def extras(business, role=None, user=None):
         "growth": growth_report(business) if role is not None else None,
         "sponsored": sponsored.listing(business, user),
         "company": company.sections(business, role, user),
+        "giving": giving.listing(business),
     }

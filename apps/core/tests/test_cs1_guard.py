@@ -169,6 +169,29 @@ def p_waitlist(settings, mine, other):
         assert f"{other.code.lower()}.wait@example.com" not in sees(client, name).content.decode()
 
 
+def p_giving(settings, mine, other):
+    """A business's pledges show on its own page and its manage pages; the other country's address answers 404, so its pledge words never reach this instance (BZ4)."""
+    from unittest import mock  # noqa: PLC0415
+
+    from apps.giving import config as giving_config  # noqa: PLC0415
+    from apps.giving.models import GivingPledge  # noqa: PLC0415
+
+    for side in (mine, other):
+        side.org.kind = "business"
+        side.org.save(update_fields=["kind"])
+        GivingPledge.objects.create(
+            organization=side.org, country=side.code, kind="item", title=f"Pledge {side.name}",
+            terms="Made-up terms.", units=3, state="approved",
+        )  # fmt: skip
+    with mock.patch.object(giving_config, "enabled", lambda: True):
+        client = asked(settings, mine.code, mine.user)
+        page = body(client.get(f"/en/o/{mine.org.slug}/"))
+        assert f"Pledge {mine.name}" in page and f"Pledge {other.name}" not in page
+        assert sees(client, "orgs:page", other.org.slug).status_code == 404
+        assert sees(client, "giving:manage", other.org.slug).status_code == 404
+        assert sees(client, "giving:manage", mine.org.slug).status_code == 200
+
+
 PROBES = {
     "accounts.User": p_user,
     "events.Event": p_event,
@@ -187,6 +210,7 @@ PROBES = {
     "jobs.JobOpening": p_job,
     "nearme.OrgPlace": p_nearme,
     "nearme.SavedSearch": p_find,
+    "giving.GivingPledge": p_giving,
 }
 
 

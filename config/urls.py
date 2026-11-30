@@ -88,6 +88,7 @@ urlpatterns += i18n_patterns(
     path("", include("apps.measures.urls")),
     path("", include("apps.quests.urls")),
     path("", include("apps.bizpage.urls")),
+    path("", include("apps.giving.urls")),
     path("", include("apps.company.urls")),
     path("", include("apps.gethelp.urls")),
     path("", include("apps.crews.urls")),
