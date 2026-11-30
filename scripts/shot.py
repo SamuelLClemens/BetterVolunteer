@@ -18,6 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+# A lazy image far below the fold is never fetched, so WAIT_JS would wait for it for ever: fetch them all first.
+EAGER_JS = "document.querySelectorAll('img[loading=lazy]').forEach(i => { i.loading = 'eager'; })"
 WAIT_JS = (
     "Promise.all([document.fonts.ready, ...[...document.images].map(i => i.complete ? 1 :"
     " new Promise(r => { i.onload = i.onerror = r; }))]).then(() => 1)"
@@ -180,6 +182,7 @@ def shoot(cdp, url, width, theme, out_dir, ready_js=None):
         if cdp.value(ready):
             break
         time.sleep(0.1)
+    cdp.value(EAGER_JS)
     cdp.value(WAIT_JS, wait=True)
     for _ in range(200 if ready_js else 0):  # pages that finish drawing late (the map)
         if cdp.value(ready_js):
