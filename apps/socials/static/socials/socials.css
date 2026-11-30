@@ -1,0 +1,61 @@
+/* After-good socials (slice SO3): the social on a day's page and recap, and the team's page. Colours and sizes from tokens.css; logical properties only. */
+.so-panel {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.so-card {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.so-card > p,
+.so-list p {
+  margin: 0;
+}
+
+.so-note {
+  color: var(--text-muted);
+}
+
+.so-tag {
+  display: inline-block;
+  padding-inline: var(--s-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.85em;
+}
+
+.so-going {
+  font-weight: 600;
+}
+
+.so-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.so-form {
+  display: grid;
+  gap: var(--s-2);
+  margin-block-end: var(--s-4);
+}
+
+.so-list {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.so-list > li {
+  display: grid;
+  gap: var(--s-1);
+  padding-block-end: var(--s-3);
+  border-block-end: 1px solid var(--border);
+}
