@@ -3,6 +3,7 @@
 Open this file when a slice changes the shell, the navigation or the error pages, and add the notes for a new slice here, never to `docs/HANDOFF.md`. Contract and recipes: `README.md`.
 
 ## Shipped
+- T1 Hebrew translation sweep: he 1,301 untranslated, 3,322 of 4,623 done (71%) before; 0 untranslated, 4,623 of 4,623 done (100%) after; Hebrew stays a draft until the native review (legal item 44); the pull request number is in `docs/HANDOFF.md`
 - B7b every remaining page in the v3 look (this file; the pull request number is in `docs/HANDOFF.md`)
 - B6 three looks of the member home (this file; the pull request number is in `docs/HANDOFF.md`)
 - TR1 track colour themes (this file; the pull request number is in `docs/HANDOFF.md`)
