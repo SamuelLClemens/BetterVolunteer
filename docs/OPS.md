@@ -211,6 +211,22 @@ Send in English now and add a Hebrew version from the native reviewer (the Hebre
 - Measured 2026-11-11 (temporary diagnostic of PRs 82 and 88, read with a script over 7 days, about 3,000 lines, numbers only): the number of distinct values at place 1 from the end of `X-Forwarded-For` equalled Cloud Run's own visitor count for the same instance and door in every line, and places 2 and 3 held none: one proxy hop, so `ALLAUTH_TRUSTED_PROXY_COUNT = 1` is right. The diagnostic (`apps/core/xff_diagnostic.py`, `scripts/xff_counts.py`, the `bv.xffdiag` logger) was removed on 2026-11-11 (branch `feat/live-checkup`); it stays in git history. To re-measure, use the request log counts method of `scripts/client_counts.py`.
 - Raise the number by one for each proxy put in front: a load balancer (planned before the public launch, see HANDOFF) or Cloudflare's orange cloud on the main name; change it in the same pull request as that move. Too high lets a visitor choose their own address; 0 is today's single counter. Too high a number with a short header makes allauth refuse the request.
 
+## Private test website: its price, for the owner's decision (slice SB1b; read 2026-11-30; nothing is built or created)
+Docs/MASTER-PLAN.md section 18 describes a private copy of the site (made-up people only, `noindex`, behind a shared password, deployed when a test needs it). The slice may not create anything until the owner has accepted the price below. Figures come from the rendered pricing pages of Google Cloud (Cloud Run, Secret Manager, Artifact Registry, Cloud Storage) and Neon, read on 2026-11-30; the Google figures are the Tier 1 list prices in US dollars (europe-west1 is a Tier 1 region), without discounts.
+
+| Part | Price while it sits idle | Price while testers use it |
+|---|---|---|
+| Cloud Run service, minimum instances 0 | US$0 (an idle instance that is not a minimum instance is not charged) | free allowance first (2 million requests, 180,000 vCPU-seconds, 360,000 GiB-seconds per month, shared by the whole billing account, so production uses the same allowance); beyond it US$0.000024 per vCPU-second, US$0.0000025 per GiB-second and US$0.40 per million requests. One hour of continuous work at 1 vCPU and 0.5 GiB is about US$0.09 |
+| Neon, a separate project with its own database | US$0 on the Free plan (1 GB storage and 100 CU-hours per project per month, 100 projects, compute suspends after 5 minutes) | US$0 inside those limits; over them the Launch plan is pay as you go at US$0.106 per CU-hour and US$0.35 per GB-month |
+| Secret Manager: database address, Django key, shared password (3 active versions) | about US$0.18 per month: the first 6 versions are free per billing account and production is expected to use them, so each added version costs US$0.06 per month | the same; access operations stay far under the free 10,000 per month |
+| Artifact Registry | US$0: the test site runs the same image as production, so it adds no storage (beyond 0.5 GiB per billing account the rate is about US$0.10 per GiB-month) | US$0 |
+| Image bucket for the made-up photos | cents at most: the Always Free storage covers only the three US regions, so a europe-west1 bucket is billed from the first byte; the Standard rate for europe-west1 was not readable on the page (the US list rate shown is about US$0.02 per GiB-month); a bucket of made-up photos stays far under 1 GiB | the same |
+| GitHub Actions minutes for the manual deploy | inside the monthly allowance (see "Actions minutes" below) | inside the allowance |
+
+- Expected total: about US$0.18 to US$0.20 per month while idle, and a few cents per hour of testing once the free Cloud Run allowance is used. Free-tier use of Neon needs a project separate from production, so production's 100 CU-hours are untouched.
+- Unconfirmed: whether one Neon project may hold several databases (the plan page states no limit), and the exact Standard storage rate in europe-west1. Neither changes the total by more than cents.
+- Owner decision (not yet taken): accept this price, or decline, in which case the test website is not built and the sandbox stays local (`bash scripts/sandbox.sh`). The slice then lists each resource with its command and price here before creating it, as the steps above do.
+
 ## Limits and costs (read 2026-10-12)
 | Item | Free allowance | Our use |
 |---|---|---|

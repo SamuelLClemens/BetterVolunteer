@@ -289,3 +289,13 @@ def test_ops_records_the_price_every_job_and_every_owner_step():
     ):
         assert needle in ops, needle
     assert not re.search(r"empty Neon database or branch", ops)
+
+
+def test_ops_records_the_private_test_website_price_as_an_open_owner_decision():
+    """SB1b: the price is written down before anything is created, and the decision stays the owner's."""
+    ops = (ROOT / "docs" / "OPS.md").read_text()
+    section = ops.split("## Private test website: its price", 1)[1].split("\n## ", 1)[0]
+    for part in ("Cloud Run", "Neon", "Secret Manager", "Artifact Registry", "Image bucket"):
+        assert part in section
+    assert "Owner decision (not yet taken)" in section
+    assert "nothing is built or created" in ops
