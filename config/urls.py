@@ -8,6 +8,7 @@ from django.urls import include, path
 
 from apps.accounts.urls import allauth_urlpatterns
 from apps.core.views import health, manifest, market, robots, sitemap
+from apps.credentials import views as credentials
 from apps.levels import views as levels
 
 # Staff reach /<language>/admin/ only through the normal sign-in (emailed link or code, passkey, authenticator app, allauth's limits):
@@ -31,6 +32,10 @@ urlpatterns = [
         "v/", levels.lookup, name="card_check"
     ),  # short links for a card check: no language prefix
     path("v/<str:token>", levels.verify, name="card_verify"),
+    path(
+        "credentials/c/<str:token>/", credentials.check, name="credentials_check"
+    ),  # a credential's public address: no language prefix
+    path("credentials/issuer/<str:code>/", credentials.issuer, name="credentials_issuer"),
     path("", include("apps.media.urls")),  # stored images: /images/<key>/, no language prefix
 ]
 urlpatterns += i18n_patterns(
@@ -68,6 +73,7 @@ urlpatterns += i18n_patterns(
     path("", include("apps.gethelp.urls")),
     path("", include("apps.crews.urls")),
     path("", include("apps.belonging.urls")),
+    path("", include("apps.credentials.urls")),
     path("", include("apps.memories.urls")),
 )
 # The sandbox tools exist only when config/settings/sandbox.py is the settings module (slice SB1); production never builds these addresses.

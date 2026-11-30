@@ -291,3 +291,18 @@ Sign in as Sam Seasoned. Test at 375 px. Sam shares his hours with Public and hi
 7. Try 500 days. Expected: a message "Choose from 1 to 90 days" and no new link.
 8. Open `/he/professional/` (and again at 375 px). Expected: Hebrew text, right to left, tiles and bars reading from the right, chips and the Copy field aligned to the start.
 9. Set `record_link_enabled` to false in `data/professional.json` and reload. Expected: no Record links section; the old addresses show the 404 page. Put it back to true.
+
+## Credentials and the Passport (PS1)
+Sign in as Sam Seasoned (United States, level 16). Test at 375 px. All four switches (`issue_enabled`, `recognition_enabled`, `verify_enabled`, `minors_enabled`) are forced ON in the sandbox; the sandbox keeps a made-up signing key per country in the git-ignored file `sandbox.credkey-<country>`. The made-up credentials mean nothing outside the sandbox.
+1. Open Settings > Privacy and find the row "Your credentials", or open `/en/credentials/`. Expected: the page "Your credentials" listing Sam's levels and badges, each with a "Get this credential" button, and the section "Visiting from the other country".
+2. Press "Get this credential" on one level. Expected: the row shows a green "Valid" chip, "Open its address", "The signed text" and the audience chip reading Only me.
+3. Open "Open its address". Expected: the page "This credential is valid" with the achievement name, "Issued by Better Volunteer (United States)", the issue and expiry dates; no name and no email.
+4. Open "The signed text". Expected: a long text of three parts separated by dots (a signed credential). Copy it for step 9.
+5. Press the audience chip, choose Public, and press "Save who sees it". Sign out and open the address from step 3. Expected: the credential check page again, still without a name or email. Sign in as Maya Park (a stranger) and open it. Expected: the same page.
+6. Put the chip back to Only me and save. Sign out and open the address. Expected: 404 page. Sign in as Maya Park and open it. Expected: 404 page.
+7. Press "Sign it again". Expected: the row stays valid and the address does not change.
+8. Open `/en/credentials/issuer/US/` and `/en/credentials/issuer/IL/`. Expected: the public key of that country only, and no private text. An unknown country (`/en/credentials/issuer/XX/`) shows the 404 page.
+9. Sign in as Dana Cohen (Israel). Under "Visiting from the other country", paste the text from step 4 and press "Recognise it". Expected: a refusal that the credential was issued to someone else, and nothing is recorded. Paste "junk". Expected: a refusal that the text is not a credential.
+10. As Dana, press "Get this credential" and open `/he/credentials/` at 375 px. Expected: Hebrew text, right to left; the cards, chips and the paste field aligned to the start; no horizontal scroll.
+11. Set `issue_enabled` to false in `data/credentials.json` and reload as Sam. Expected: the row disappears from Settings > Privacy and `/en/credentials/` shows the 404 page. Put it back to true. (The sandbox forces it on from the overrides file, so check the whole list with `recognition_enabled` and `verify_enabled` too.)
+12. The positive path (a credential issued by one country unlocking the visiting tier in the other) cannot be run by hand: one sandbox database cannot hold the same email under two accounts. It is proved by the two-instance test in `apps/credentials/tests/test_recognition.py`.
