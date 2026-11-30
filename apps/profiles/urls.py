@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import editviews, impactviews, lookviews, views
+from . import cardviews, editviews, impactviews, lookviews, views
 
 app_name = "profiles"
 urlpatterns = [
@@ -24,4 +24,5 @@ urlpatterns = [
     path("profile/impact/year/", impactviews.year, name="year"),
     path("profile/impact/year/<int:year>/", impactviews.year, name="year_of"),
     path("u/<slug:handle>/", views.detail, name="detail"),
+    path("u/<slug:handle>/card.png", cardviews.image, name="card"),
 ]

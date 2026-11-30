@@ -58,3 +58,14 @@ def impact_switch(monkeypatch):
         monkeypatch.setattr(impactconfig, "_data", lambda: {**impactconfig.DEFAULTS, **changes})
 
     return set_to
+
+
+@pytest.fixture
+def share_switch(monkeypatch):
+    """Set the C10b switches, rates and LinkedIn words for one test (`share_switch(value_enabled=True)`); the data file stays untouched."""
+    from apps.profiles import shareconfig  # noqa: PLC0415
+
+    def set_to(**changes):
+        monkeypatch.setattr(shareconfig, "_data", lambda: {**shareconfig.DEFAULTS, **changes})
+
+    return set_to

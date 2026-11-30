@@ -1,4 +1,4 @@
-{# The share card: what a shared link shows a visitor (`public_view`: name, level, compact thermometer, verified hours, each only if a visitor may see it), and the link to copy. A profile no visitor may open has no link to share, so it names the next step. #}
+{# The share card: what a shared link shows a visitor (`public_view`: name, level, compact thermometer, verified hours, each only if a visitor may see it), the picture a link preview shows (`card_preview`, C10b), the link to copy and the Add to LinkedIn profile link (`linkedin_url`, C10b). A profile no visitor may open has no link to share, so it names the next step. #}
 {% load i18n profiles %}<section class="section profile-section" aria-labelledby="share-title">
   <h2 id="share-title">{% translate "Share your profile" %}</h2>
   {% if visitors_see %}<div class="share-card{% if public_view.standing %} level-{{ public_view.standing.level.number }}{% endif %}">
@@ -8,11 +8,19 @@
     {% thermo_bar public_view.standing %}{% endif %}
     {% if public_view.stats %}<p class="share-hours">{% blocktranslate trimmed with hours=public_view.stats.hours %}Verified volunteer hours: {{ hours }}{% endblocktranslate %}</p>{% endif %}
   </div>
-  <div class="card profile-link">
+  {% if card_preview %}<figure class="share-picture">
+    <img src="{{ card_preview }}" width="1200" height="630" alt="{% translate 'Preview of the picture a shared link shows' %}" loading="lazy">
+    <figcaption>{% translate "This picture appears when your link is shared. It shows only your level and verified hours, never your name or photo." %}</figcaption>
+  </figure>
+  {% endif %}<div class="card profile-link">
     <label for="share-link">{% translate "Your profile link" %}</label>
     <input id="share-link" type="text" readonly value="{{ share_url }}" dir="ltr">
     <p><a href="{% url 'profiles:detail' handle=profile.handle %}">{% translate "Open the page as others see it" %}</a></p>
   </div>
-  {% else %}<div class="empty">{% include "core/_icon.html" with name="user" %}<h3>{% translate "Your profile is private" %}</h3>
+  {% if linkedin_url %}<div class="share-linkedin">
+    <a class="btn btn-ghost" href="{{ linkedin_url }}" target="_blank" rel="noopener noreferrer">{% translate "Add to your LinkedIn profile" %}<span class="visually-hidden"> {% translate "(opens in a new tab)" %}</span></a>
+    <p>{% translate "Opens LinkedIn with the form filled in: the Better Volunteer service record, issued by Better Volunteer this month, linking to your public page. LinkedIn receives that title, the month and your page's link, which anyone can already open. You decide there whether to save it." %}</p>
+  </div>
+  {% endif %}  {% else %}<div class="empty">{% include "core/_icon.html" with name="user" %}<h3>{% translate "Your profile is private" %}</h3>
     <p>{% translate "Make a part Public with the pencil or in Privacy settings, and your link and share card appear here." %}</p></div>{% endif %}
 </section>

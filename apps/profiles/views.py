@@ -16,7 +16,17 @@ from django.views.decorators.http import require_http_methods, require_POST, req
 from apps.audience import connections
 from apps.media import encode
 
-from . import editor, look, pictures, sections, services, skilllist, viewcount
+from . import (
+    editor,
+    linkedin,
+    look,
+    pictures,
+    sections,
+    services,
+    shareconfig,
+    skilllist,
+    viewcount,
+)
 from .models import PUBLIC
 
 
@@ -38,21 +48,39 @@ def _summary(view):
 
 
 def _og(request, view, public):
-    """Text and picture for a link preview, from what a visitor may see (`view` is masked to `public`, the sections a visitor sees): never an email or a place. The picture is the member's photo only while a visitor may see it; otherwise the logo."""
+    """Text and picture for a link preview, from what a visitor may see (`view` is masked to `public`, the sections a visitor sees): never an email or a place. The picture is the generated card (C10b, while its switch is on and a visitor may see the level or the hours), else the member's photo while a visitor may see it, else the logo."""
     photo = pictures.shown(view.profile, AnonymousUser(), public).photo
     title, description = _summary(view)
-    text = {"title": title, "description": description}
+    text = {"title": title, "description": description, "twitter": "summary"}
+    if shareconfig.card_enabled() and public & {sections.LEVEL, sections.STATS}:
+        card = reverse("profiles:card", kwargs={"handle": view.profile.handle})
+        return text | {
+            "image": request.build_absolute_uri(card),
+            "width": 1200,
+            "height": 630,
+            "twitter": "summary_large_image",
+            "alt": _("Better Volunteer: a level and verified volunteer hours"),
+        }
     if photo is None:
         return text | {
             "image": request.build_absolute_uri(static("core/img/logo-interim.png")),
-            "size": 200,  # the logo's size; the photo's is not stored, so none is claimed
+            "width": 200,  # the logo's size; the photo's is not stored, so none is claimed
+            "height": 200,
             "alt": _("Better Volunteer logo"),
         }
     return text | {
         "image": request.build_absolute_uri(reverse("media:image", kwargs={"key": photo.key})),
-        "size": None,
+        "width": None,
+        "height": None,
         "alt": view.name or _("Profile photo"),
     }
+
+
+def _card_preview(profile, public):
+    """The address of the generated link-preview picture, or None while its switch is off or a visitor may see neither level nor hours (then the link shows the site's own picture)."""
+    if shareconfig.card_enabled() and public & {sections.LEVEL, sections.STATS}:
+        return reverse("profiles:card", kwargs={"handle": profile.handle})
+    return None
 
 
 def _render(request, profile, owner_view, found=None, extra=None):
@@ -66,6 +94,9 @@ def _render(request, profile, owner_view, found=None, extra=None):
     view = services.build(profile, shown)
     public_view = services.mask(view, public)
     title, description = _summary(view)
+    share_url = request.build_absolute_uri(
+        reverse("profiles:detail", kwargs={"handle": profile.handle})
+    )
     context = {
         "view": view,
         "shown": shown,
@@ -73,6 +104,7 @@ def _render(request, profile, owner_view, found=None, extra=None):
         "description": description,
         "og": _og(request, public_view, public) if public else None,
         "public_view": public_view,  # the share card: what the link shows a visitor
+        "card_preview": _card_preview(profile, public),
         "visitors_see": bool(public),
         "reach": sections.reach(
             found
@@ -88,9 +120,9 @@ def _render(request, profile, owner_view, found=None, extra=None):
         "is_owner": is_owner,
         "pictures": pictures.shown(profile, AnonymousUser() if preview else viewer, shown),
         "pictures_on": pictures.enabled(),
-        "share_url": request.build_absolute_uri(
-            reverse("profiles:detail", kwargs={"handle": profile.handle})
-        ),
+        "share_url": share_url,
+        # C10b: the owner's Add to LinkedIn profile link, only for a page a visitor may open
+        "linkedin_url": linkedin.add_to_profile(viewer, share_url) if is_owner and public else None,
     }
     if extra is not None:
         context |= extra | {"editing": True}

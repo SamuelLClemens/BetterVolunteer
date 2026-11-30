@@ -117,6 +117,16 @@
   margin-block-start: var(--s-4);
 }
 
+/* The estimated value of time (C10b): one tile under the four, its note in small print */
+.profile-value {
+  margin-block-start: var(--s-3);
+  padding: var(--s-4);
+}
+
+.profile-value .profile-fineprint {
+  margin-block-start: var(--s-2);
+}
+
 @container section (min-width: 40rem) {
   .profile-tiles {
     grid-template-columns: repeat(4, minmax(0, 1fr));
