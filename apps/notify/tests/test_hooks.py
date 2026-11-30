@@ -74,6 +74,7 @@ def test_turning_one_kind_off_leaves_the_others_on(volunteer):
         "message_received",
         "role_update",
         "role_skill",
+        "response_nudge",
         "find_digest",
         "connection_asked",
         "spot_opened",
@@ -97,6 +98,7 @@ def test_turning_one_kind_off_leaves_the_others_on(volunteer):
         ("status_active", False),
         ("status_fruit", False),
         ("impact_digest", False),
+        ("response_nudge", False),
         ("spot_opened", False),
         ("day_confirm", False),
     ]

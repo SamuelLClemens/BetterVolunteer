@@ -127,6 +127,7 @@ def test_saving_the_choices_turns_the_unticked_kinds_off_and_the_notice_stays(cl
         "days_open",
         "role_update",
         "role_skill",
+        "response_nudge",
         "find_digest",
         "spot_opened",
         "day_confirm",
@@ -151,6 +152,7 @@ def test_saving_the_choices_turns_the_unticked_kinds_off_and_the_notice_stays(cl
                 "days_open",
                 "role_update",
                 "role_skill",
+                "response_nudge",
                 "find_digest",
                 "spot_opened",
                 "day_confirm",
@@ -172,7 +174,7 @@ def test_one_members_choices_never_change_another_members(client, volunteer, sec
     client.post(reverse("notify:preferences"), {"email": []})
     assert not EmailOptOut.objects.filter(user=volunteer).exists()
     assert (
-        EmailOptOut.objects.filter(user=second_volunteer).count() == 16
+        EmailOptOut.objects.filter(user=second_volunteer).count() == 17
     )  # PV1b added connection_asked, IM1 impact_digest, S2 two status kinds
 
 

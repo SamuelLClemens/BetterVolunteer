@@ -29,6 +29,7 @@ def test_the_export_holds_every_notice_and_the_choices(volunteer):
         "impact_digest",
         "message_received",
         "notes_sent",
+        "response_nudge",
         "role_skill",
         "role_update",
         "spot_opened",
