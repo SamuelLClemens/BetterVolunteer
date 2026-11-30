@@ -27,6 +27,9 @@ class Settings:
     offer_days: int = 30  # a nomination waits this long for the member's answer
     nomination_days: int = 183  # an accepted nomination lasts about six months
     open_limit: int = 50  # the most unanswered nominations one partner may have at once
+    vouchers_enabled: bool = (
+        False  # the voucher page with its code and the cashier's redeem page (D3)
+    )
 
     def cash_cap(self, currency):
         """The most cash-equivalent value a member may receive in one calendar year, or None (none at all)."""
@@ -75,6 +78,7 @@ def settings():
             offer_days=_count(data, "offer_days"),
             nomination_days=_count(data, "nomination_days"),
             open_limit=_count(data, "open_limit"),
+            vouchers_enabled=data["vouchers_enabled"] is True,
         )
     except (OSError, ValueError, TypeError, KeyError, AttributeError, InvalidOperation):
         logger.warning(
@@ -90,3 +94,8 @@ def enabled():
 def pool_enabled():
     """True while donating and the Community Pool are on: they need the whole engine on as well."""
     return settings().enabled and settings().pool_enabled
+
+
+def vouchers_enabled():
+    """True while the voucher page and the redeem page are on. It does not need the engine: a unit claimed earlier stays usable even if the engine is switched off."""
+    return settings().vouchers_enabled

@@ -272,6 +272,16 @@ Sign in as Rita (owner of Corner Bookshop, a partner business). The sandbox has 
 9. Open `/he/` versions of the day page and the manage page (and again at 375 px). Expected: Hebrew text, right to left, buttons and fields aligned to the start, no sideways scroll.
 10. Set `socials_enabled` to false in `data/socials.json` and reload. Expected: no card, no recap line, and the manage page answers 404. Put it back to true.
 
+## Vouchers (D3)
+Right after a Reset. Sunrise Cafe (Bea's) has "Free coffee and a pastry" approved. The switch `vouchers_enabled` is ON in the sandbox and OFF everywhere else.
+1. Open Clock and run `allocate_benefits`. Sign in as Sam, open Rewards and press Claim on a held card of Sunrise Cafe. Expected: a "Ready to use" card with a Show the voucher button.
+2. Press Show the voucher. Expected: the offer's name and value, a QR code, the line "Show this at the counter by ...", Terms and "Show the code instead". Open that part and copy the code. At 375 px nothing scrolls sideways.
+3. Sign in as Bea and open Offers. Expected: under Your offers, "A member shows a voucher at your counter. Record a voucher". Press it, paste the code and press Check the voucher. Expected: "Valid voucher", the offer and Record as used, and no name or email address of the member.
+4. Press Record as used. Expected: "Recorded as used: ...". Paste the same code again. Expected: "Already used" and "This voucher was already used. Nothing was recorded."
+5. As Sam open the voucher again. Expected: "Used", no QR code and no code. As Cora (a nonprofit) open `/en/rewards/redeem/` with the code. Expected: a page not found for the offer, and nothing recorded.
+6. Change one letter of a code and paste it as Bea. Expected: "Not a valid voucher".
+The camera path (the QR code carries the link `/en/rewards/redeem/<code>/`, which asks a signed-out cashier to sign in) is proven by `apps/benefits/tests/test_voucher.py`; a real phone camera is not tried here.
+
 ## Hebrew and right to left
 1. Sign in as anyone at `/sandbox/`, then open `/he/`.
 2. Open Explore in Hebrew. Expected: the Israeli days (the Tel Aviv food bank) laid out right to left; a string with no Hebrew translation yet shows in English.

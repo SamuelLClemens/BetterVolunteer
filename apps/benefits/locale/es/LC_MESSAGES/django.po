@@ -670,3 +670,119 @@ msgstr "Rechazada. %(partner)s no volverá a preguntar."
 #: apps/benefits/wall.py
 msgid "Stopped. You no longer have first access to the Community Pool, and %(partner)s will not ask again."
 msgstr "Detenido. Ya no tiene acceso prioritario al Fondo comunitario, y %(partner)s no volverá a preguntar."
+
+#: apps/benefits/templates/benefits/_for_you.html
+msgid "Show the voucher"
+msgstr ""
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "A member shows a voucher at your counter."
+msgstr ""
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "Record a voucher"
+msgstr ""
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Vouchers"
+msgstr ""
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Not a valid voucher"
+msgstr ""
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "This code was not recognised. Check that the whole link or code was copied, or ask the member to open their voucher again."
+msgstr ""
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Valid voucher"
+msgstr ""
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Record as used"
+msgstr ""
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Your own voucher"
+msgstr ""
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "You cannot record your own voucher."
+msgstr ""
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Already used"
+msgstr ""
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "This voucher was already used. Nothing was recorded."
+msgstr ""
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Ended"
+msgstr ""
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "This voucher is past its use-by time. Nothing was recorded."
+msgstr ""
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Voucher code or link"
+msgstr ""
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Or open the member's QR code with your phone's camera while you are signed in here."
+msgstr ""
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Check the voucher"
+msgstr ""
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Give this to the member, then record it. Valid until %(day)s."
+msgstr ""
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "Voucher"
+msgstr ""
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "Show this voucher at the counter."
+msgstr ""
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "QR code of the voucher"
+msgstr ""
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "Show the code instead"
+msgstr ""
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "The cashier can paste this code on the redeem page."
+msgstr ""
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "This voucher was recorded as used. It cannot be used again."
+msgstr ""
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "This voucher is past its use-by time, so it went back to the business."
+msgstr ""
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "Show this at the counter by %(day)s. It works once: the business records it and it cannot be used again."
+msgstr ""
+
+#: apps/benefits/voucher.py
+msgid "Only people on the team of the business that gave this voucher can record it."
+msgstr ""
+
+#: apps/benefits/voucher.py
+msgid "This voucher is not valid. Nothing was recorded."
+msgstr ""
+
+#: apps/benefits/voucherviews.py
+msgid "Recorded as used: %(title)s."
+msgstr ""
