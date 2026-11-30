@@ -1,0 +1,174 @@
+#
+msgid ""
+msgstr ""
+"Language: he\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/giving/forms.py
+msgid "What do you give?"
+msgstr "מה אתם נותנים?"
+
+#: apps/giving/forms.py
+msgid "Title"
+msgstr "כותרת"
+
+#: apps/giving/forms.py
+msgid "What a member reads first, for example: A free shirt."
+msgstr "מה חבר רואה קודם, לדוגמה: חולצה חינם."
+
+#: apps/giving/forms.py
+msgid "Terms"
+msgstr "תנאים"
+
+#: apps/giving/forms.py
+msgid "The page prints this exactly as you write it, under the words Stated by the business."
+msgstr "הדף מציג זאת בדיוק כפי שכתבתם, תחת המילים מוצהר על ידי העסק."
+
+#: apps/giving/forms.py
+msgid "How many items or services?"
+msgstr "כמה פריטים או שירותים?"
+
+#: apps/giving/forms.py
+msgid "Value of one gift card"
+msgstr "ערך כרטיס מתנה אחד"
+
+#: apps/giving/forms.py
+msgid "Total you state"
+msgstr "סך מוצהר"
+
+#: apps/giving/forms.py
+msgid "For gift cards, discounts and donations. The site does not check it and moves no money."
+msgstr "לכרטיסי מתנה, הנחות ותרומות. האתר אינו בודק זאת ואינו מעביר כסף."
+
+#: apps/giving/forms.py
+msgid "Who may claim it?"
+msgstr "מי רשאי לקבל זאת?"
+
+#: apps/giving/forms.py
+msgid "Level"
+msgstr "רמה"
+
+#: apps/giving/forms.py
+msgid "A level is a number of verified volunteer hours that decides who may claim. It is never a price."
+msgstr "רמה היא מספר שעות התנדבות מאומתות שקובע מי רשאי לקבל. היא לעולם אינה מחיר."
+
+#: apps/giving/forms.py
+msgid "Where is it for?"
+msgstr "למתי זה מיועד?"
+
+#: apps/giving/forms.py
+msgid "First day"
+msgstr "יום ראשון"
+
+#: apps/giving/forms.py
+msgid "Last day"
+msgstr "יום אחרון"
+
+#: apps/giving/forms.py
+msgid "Anywhere in the country"
+msgstr "בכל רחבי הארץ"
+
+#: apps/giving/forms.py
+msgid "Not needed (all members)"
+msgstr "לא נדרש (כל החברים)"
+
+#: apps/giving/templates/giving/_public.html
+msgid "What this business gives members"
+msgstr "מה העסק הזה מעניק לחברים"
+
+#: apps/giving/templates/giving/_public.html
+msgid "For all members"
+msgstr "לכל החברים"
+
+#: apps/giving/templates/giving/_public.html
+msgid "Stated by the business"
+msgstr "מוצהר על ידי העסק"
+
+#: apps/giving/templates/giving/_public.html
+msgid "For members at level %(level)s"
+msgstr "לחברים ברמה %(level)s"
+
+#: apps/giving/templates/giving/_public.html
+msgid "For members at level %(level)s and above"
+msgstr "לחברים ברמה %(level)s ומעלה"
+
+#: apps/giving/templates/giving/form.html
+msgid "Make a pledge"
+msgstr "הגשת התחייבות"
+
+#: apps/giving/templates/giving/form.html
+msgid "Change a pledge"
+msgstr "שינוי התחייבות"
+
+#: apps/giving/templates/giving/form.html
+msgid "Staff approved this pledge. A change sends it back to them, and it leaves your page until they approve it again."
+msgstr "הצוות אישר את ההתחייבות הזו. שינוי ישלח אותה חזרה לצוות, והיא תיעלם מהדף שלכם עד לאישור מחדש."
+
+#: apps/giving/templates/giving/form.html
+msgid "The pledge"
+msgstr "ההתחייבות"
+
+#: apps/giving/templates/giving/form.html
+msgid "Save"
+msgstr "שמירה"
+
+#: apps/giving/templates/giving/form.html
+msgid "Cancel"
+msgstr "ביטול"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Giving pledges"
+msgstr "התחייבויות מתנה"
+
+#: apps/giving/templates/giving/manage.html
+msgid "State what your business gives members, in your own words. Staff read every pledge before it shows on your page, and the page says Stated by the business. Better Volunteer holds no money, no gift card code and no member's contact details: you deliver what you pledge."
+msgstr "פרטו במילים שלכם מה העסק מעניק לחברים. הצוות קורא כל התחייבות לפני שהיא מופיעה בדף שלכם, והדף אומר מוצהר על ידי העסק. עדיף להתנדב אינו מחזיק כסף, קודי כרטיסי מתנה או פרטי קשר של חברים: אתם מספקים את מה שהתחייבתם לו."
+
+#: apps/giving/templates/giving/manage.html
+msgid "All members"
+msgstr "כל החברים"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Change"
+msgstr "שינוי"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Send to staff"
+msgstr "שליחה לצוות"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Withdraw"
+msgstr "משיכה"
+
+#: apps/giving/templates/giving/manage.html
+msgid "No pledges yet."
+msgstr "אין עדיין התחייבויות."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Level %(level)s only"
+msgstr "רק רמה %(level)s"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Level %(level)s and above"
+msgstr "רמה %(level)s ומעלה"
+
+#: apps/giving/views.py
+msgid "Owners and admins of an approved business make pledges."
+msgstr "בעלים ומנהלים של עסק מאושר מבצעים התחייבויות."
+
+#: apps/giving/views.py
+msgid "Saved: %(title)s."
+msgstr "נשמר: %(title)s."
+
+#: apps/giving/views.py
+msgid "Owners and admins of an approved business do this."
+msgstr "בעלים ומנהלים של עסק מאושר עושים זאת."
+
+#: apps/giving/views.py
+msgid "Sent to staff: %(title)s. It shows on your page once they approve it."
+msgstr "נשלח לצוות: %(title)s. הוא יופיע בדף לאחר שהצוות יאשר אותו."
+
+#: apps/giving/views.py
+msgid "Withdrawn: %(title)s."
+msgstr "נמשך: %(title)s."

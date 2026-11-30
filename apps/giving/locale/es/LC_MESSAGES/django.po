@@ -1,0 +1,174 @@
+#
+msgid ""
+msgstr ""
+"Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/giving/forms.py
+msgid "What do you give?"
+msgstr "¿Qué ofreces?"
+
+#: apps/giving/forms.py
+msgid "Title"
+msgstr "Título"
+
+#: apps/giving/forms.py
+msgid "What a member reads first, for example: A free shirt."
+msgstr "Lo primero que lee un miembro, por ejemplo: Una camiseta gratis."
+
+#: apps/giving/forms.py
+msgid "Terms"
+msgstr "Condiciones"
+
+#: apps/giving/forms.py
+msgid "The page prints this exactly as you write it, under the words Stated by the business."
+msgstr "La página muestra esto exactamente como lo escribes, bajo las palabras Declarado por el negocio."
+
+#: apps/giving/forms.py
+msgid "How many items or services?"
+msgstr "¿Cuántos artículos o servicios?"
+
+#: apps/giving/forms.py
+msgid "Value of one gift card"
+msgstr "Valor de una tarjeta regalo"
+
+#: apps/giving/forms.py
+msgid "Total you state"
+msgstr "Total que declaras"
+
+#: apps/giving/forms.py
+msgid "For gift cards, discounts and donations. The site does not check it and moves no money."
+msgstr "Para tarjetas regalo, descuentos y donaciones. El sitio no lo comprueba y no mueve dinero."
+
+#: apps/giving/forms.py
+msgid "Who may claim it?"
+msgstr "¿Quién puede reclamarlo?"
+
+#: apps/giving/forms.py
+msgid "Level"
+msgstr "Nivel"
+
+#: apps/giving/forms.py
+msgid "A level is a number of verified volunteer hours that decides who may claim. It is never a price."
+msgstr "El nivel es un número de horas de voluntariado verificadas que decide quién puede reclamarlo. Nunca es un precio."
+
+#: apps/giving/forms.py
+msgid "Where is it for?"
+msgstr "¿Para cuándo es?"
+
+#: apps/giving/forms.py
+msgid "First day"
+msgstr "Primer día"
+
+#: apps/giving/forms.py
+msgid "Last day"
+msgstr "Último día"
+
+#: apps/giving/forms.py
+msgid "Anywhere in the country"
+msgstr "En todo el país"
+
+#: apps/giving/forms.py
+msgid "Not needed (all members)"
+msgstr "No hace falta (todos los miembros)"
+
+#: apps/giving/templates/giving/_public.html
+msgid "What this business gives members"
+msgstr "Lo que este negocio ofrece a los miembros"
+
+#: apps/giving/templates/giving/_public.html
+msgid "For all members"
+msgstr "Para todos los miembros"
+
+#: apps/giving/templates/giving/_public.html
+msgid "Stated by the business"
+msgstr "Declarado por el negocio"
+
+#: apps/giving/templates/giving/_public.html
+msgid "For members at level %(level)s"
+msgstr "Para miembros de nivel %(level)s"
+
+#: apps/giving/templates/giving/_public.html
+msgid "For members at level %(level)s and above"
+msgstr "Para miembros de nivel %(level)s y superiores"
+
+#: apps/giving/templates/giving/form.html
+msgid "Make a pledge"
+msgstr "Haz un compromiso"
+
+#: apps/giving/templates/giving/form.html
+msgid "Change a pledge"
+msgstr "Cambia un compromiso"
+
+#: apps/giving/templates/giving/form.html
+msgid "Staff approved this pledge. A change sends it back to them, and it leaves your page until they approve it again."
+msgstr "El personal aprobó este compromiso. Un cambio lo devuelve al personal, y sale de tu página hasta que lo vuelvan a aprobar."
+
+#: apps/giving/templates/giving/form.html
+msgid "The pledge"
+msgstr "El compromiso"
+
+#: apps/giving/templates/giving/form.html
+msgid "Save"
+msgstr "Guardar"
+
+#: apps/giving/templates/giving/form.html
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Giving pledges"
+msgstr "Compromisos de regalo"
+
+#: apps/giving/templates/giving/manage.html
+msgid "State what your business gives members, in your own words. Staff read every pledge before it shows on your page, and the page says Stated by the business. Better Volunteer holds no money, no gift card code and no member's contact details: you deliver what you pledge."
+msgstr "Declara con tus propias palabras lo que tu negocio ofrece a los miembros. El personal lee cada compromiso antes de que aparezca en tu página, y la página dice Declarado por el negocio. Better Volunteer no guarda dinero, códigos de tarjetas regalo ni datos de contacto de los miembros: tú entregas lo que comprometas."
+
+#: apps/giving/templates/giving/manage.html
+msgid "All members"
+msgstr "Todos los miembros"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Change"
+msgstr "Cambiar"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Send to staff"
+msgstr "Enviar al personal"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Withdraw"
+msgstr "Retirar"
+
+#: apps/giving/templates/giving/manage.html
+msgid "No pledges yet."
+msgstr "Todavía no hay compromisos."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Level %(level)s only"
+msgstr "Solo nivel %(level)s"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Level %(level)s and above"
+msgstr "Nivel %(level)s y superiores"
+
+#: apps/giving/views.py
+msgid "Owners and admins of an approved business make pledges."
+msgstr "Los propietarios y administradores de un negocio aprobado hacen compromisos."
+
+#: apps/giving/views.py
+msgid "Saved: %(title)s."
+msgstr "Guardado: %(title)s."
+
+#: apps/giving/views.py
+msgid "Owners and admins of an approved business do this."
+msgstr "Lo hacen los propietarios y administradores de un negocio aprobado."
+
+#: apps/giving/views.py
+msgid "Sent to staff: %(title)s. It shows on your page once they approve it."
+msgstr "Enviado al personal: %(title)s. Aparece en tu página cuando lo aprueben."
+
+#: apps/giving/views.py
+msgid "Withdrawn: %(title)s."
+msgstr "Retirado: %(title)s."

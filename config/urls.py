@@ -4,11 +4,11 @@ from allauth.account.decorators import secure_admin_login
 from django.conf import settings
 from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
-from django.urls import include, path
+from django.urls import include, path, re_path
 
 from apps.accounts.urls import allauth_urlpatterns
 from apps.core.app_views import service_worker, version
-from apps.core.views import health, manifest, market, robots, sitemap
+from apps.core.views import health, manifest, market, robots, sitemap, sitemap_file
 from apps.credentials import views as credentials
 from apps.identity import views as identity
 from apps.levels import printviews as levels_print
@@ -32,6 +32,11 @@ urlpatterns = [
     path("version.json", version, name="version"),  # the release this server runs
     path("robots.txt", robots, name="robots"),  # what search engines may not read, and the sitemap
     path("sitemap.xml", sitemap, name="sitemap"),  # the public pages in the live languages
+    re_path(
+        r"^sitemap-(?P<family>pages|register)-(?P<number>[1-9][0-9]*)\.xml$",
+        sitemap_file,
+        name="sitemap_file",
+    ),  # the numbered files the index names (L4b); a number has one address
     path(
         "market/", market, name="market"
     ),  # the country switch (POST only): sets the functional cookie
@@ -83,6 +88,7 @@ urlpatterns += i18n_patterns(
     path("", include("apps.measures.urls")),
     path("", include("apps.quests.urls")),
     path("", include("apps.bizpage.urls")),
+    path("", include("apps.giving.urls")),
     path("", include("apps.company.urls")),
     path("", include("apps.gethelp.urls")),
     path("", include("apps.crews.urls")),
