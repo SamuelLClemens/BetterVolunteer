@@ -29,3 +29,15 @@ def switched(view):
         return view(request, *args, **kwargs)
 
     return wrapper
+
+
+def vouchers(view):
+    """Wrap a view: 404 before anything else (sign-in included) while the voucher pages are off (`vouchers_enabled`)."""
+
+    @wraps(view)
+    def wrapper(request, *args, **kwargs):
+        if not config.vouchers_enabled():
+            raise Http404
+        return view(request, *args, **kwargs)
+
+    return wrapper
