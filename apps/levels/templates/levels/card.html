@@ -21,7 +21,7 @@
     <p class="member-number"><span>{% translate "Card number" %}</span> <bdi dir="ltr">{{ number }}</bdi></p>
   </div>
   <p class="member-active-note">{% if membership.active %}{% blocktranslate trimmed with hours=membership.hours_needed days=membership.window_days %}You are Active: you have at least {{ hours }} verified hours in the last {{ days }} days. A business sees that your card is Active, never your name.{% endblocktranslate %}{% else %}{% blocktranslate trimmed with time=membership.minutes_to_active|duration days=membership.window_days %}You are not Active yet. {{ time }} more of verified volunteering in the last {{ days }} days makes you Active. A business sees that your card is not Active, never your name.{% endblocktranslate %} <a href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a>{% endif %}</p>
-  {% if print_enabled %}<p class="member-active-note"><a class="btn btn-secondary" href="{% url 'levels:card_print' %}">{% translate "Print my card" %}</a></p>{% endif %}
+  {% if print_enabled %}<p class="member-active-note"><a class="btn btn-outline" href="{% url 'levels:card_print' %}">{% translate "Print my card" %}</a></p>{% endif %}
 </section>
 
 <section class="section" aria-labelledby="check-title">

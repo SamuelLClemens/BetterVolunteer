@@ -14,8 +14,8 @@
 <section class="section print-hide" aria-labelledby="print-options">
   <h2 id="print-options" class="visually-hidden">{% translate "Print options" %}</h2>
   <p class="print-choice">
-    <a class="btn {% if layout == 'card' %}btn-primary{% else %}btn-secondary{% endif %}" href="?layout=card" {% if layout == 'card' %}aria-current="page"{% endif %}>{% translate "Credit-card size" %}</a>
-    <a class="btn {% if layout == 'sheet' %}btn-primary{% else %}btn-secondary{% endif %}" href="?layout=sheet" {% if layout == 'sheet' %}aria-current="page"{% endif %}>{% translate "Sheet of four (A4 or Letter)" %}</a>
+    <a class="btn {% if layout == 'card' %}btn-primary{% else %}btn-outline{% endif %}" href="?layout=card" {% if layout == 'card' %}aria-current="page"{% endif %}>{% translate "Credit-card size" %}</a>
+    <a class="btn {% if layout == 'sheet' %}btn-primary{% else %}btn-outline{% endif %}" href="?layout=sheet" {% if layout == 'sheet' %}aria-current="page"{% endif %}>{% translate "Sheet of four (A4 or Letter)" %}</a>
     <button class="btn btn-primary" type="button" data-print>{% translate "Print" %}</button>
   </p>
   <p class="member-active-note">{% translate "The card never signs anyone in and never shows your hours. If you lose it, replace it below: the old card stops working at once." %}</p>
@@ -32,7 +32,7 @@
   <h2 id="replace-title">{% translate "Lost your card?" %}</h2>
   <p class="member-active-note">{% blocktranslate trimmed with version=version %}This is card version {{ version }}. Replacing it makes a new QR code; the card number stays the same.{% endblocktranslate %}</p>
   <form method="post" action="{% url 'levels:card_reissue' %}">{% csrf_token %}
-    <button class="btn btn-secondary" type="submit">{% translate "Replace my card" %}</button>
+    <button class="btn btn-outline" type="submit">{% translate "Replace my card" %}</button>
   </form>
   <p class="member-active-note"><a href="{% url 'levels:card' %}">{% translate "Back to my card" %}</a></p>
 </section>

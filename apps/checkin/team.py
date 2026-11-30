@@ -15,7 +15,7 @@ from .models import CheckIn
 
 def _on():
     if not paper.settings().team_scan_enabled:
-        raise RuleError(_("Scanning cards at the table is not open yet."))
+        raise RuleError(_("Scanning cards at the table is switched off."))
 
 
 def volunteer_for(text):

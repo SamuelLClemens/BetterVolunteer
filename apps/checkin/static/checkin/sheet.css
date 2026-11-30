@@ -31,7 +31,7 @@
 .sheet-table th,
 .sheet-table td {
   padding: var(--s-2);
-  border: 1px solid var(--c-line);
+  border: 1px solid var(--border);
   text-align: start;
 }
 
@@ -49,7 +49,7 @@
 }
 
 .sheet-error input {
-  border-color: var(--c-danger, currentcolor);
+  border-color: var(--c-cape);
 }
 
 @media print {

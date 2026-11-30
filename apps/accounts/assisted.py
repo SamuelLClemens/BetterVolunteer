@@ -33,7 +33,7 @@ def is_assisted_address(email):
 def create(actor, event, name):
     """A new assisted member on `event`, made by `actor` (a Membership of the day's nonprofit)."""
     if not paper.settings().assisted_enabled:
-        raise RuleError(_("Signing people up at the table is not open yet."))
+        raise RuleError(_("Signing people up at the table is switched off."))
     if actor.org_id != event.org_id or not may_decide(actor.role):
         raise RuleError(_("Only owners, admins and coordinators can sign people up at the table."))
     name = " ".join(name.split())[:MAX_NAME]
