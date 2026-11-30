@@ -75,10 +75,20 @@ def robots(request):
 @require_safe
 @cache_control(public=True, max_age=3600)
 def sitemap(request):
-    """Every public page in the live languages, with its other-language versions (`sitemap.py`)."""
+    """Every public page in the live languages, with its other-language versions: one file while they fit in one, else the index of the numbered files (`sitemap.py`, slice L4b)."""
     return HttpResponse(
         sitemap_pages.render(seo.origin(request)), content_type="application/xml; charset=utf-8"
     )
+
+
+@require_safe
+@cache_control(public=True, max_age=3600)
+def sitemap_file(request, family, number):
+    """One numbered file of the sitemap (`/sitemap-pages-N.xml`, `/sitemap-register-N.xml`); a number with nothing to list answers 404."""
+    body = sitemap_pages.render_child(seo.origin(request), family, int(number))
+    if body is None:
+        raise Http404
+    return HttpResponse(body, content_type="application/xml; charset=utf-8")
 
 
 def not_found(request, exception, template_name="404.html"):

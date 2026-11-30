@@ -1,0 +1,20 @@
+{# The team's list of giving pledges (BZ4): each with its state, audience and words; owners and admins make, change, send and withdraw. 404 while pledges_enabled is false. #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Giving pledges" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Giving pledges" %}</h1>
+<p class="auth-intro">{% translate "State what your business gives members, in your own words. Staff read every pledge before it shows on your page, and the page says Stated by the business. Better Volunteer holds no money, no gift card code and no member's contact details: you deliver what you pledge." %}</p>
+{% if can_edit %}<p><a class="btn btn-primary" href="{% url 'giving:new' org=org.slug %}">{% translate "Make a pledge" %}</a></p>{% endif %}
+{% for pledge in pledges %}<section class="panel" aria-labelledby="pledge-{{ pledge.pk }}">
+  <h2 id="pledge-{{ pledge.pk }}">{{ pledge.title }}</h2>
+  <p>{{ pledge.get_kind_display }} · {{ pledge.get_state_display }} · {% if pledge.audience == "all" %}{% translate "All members" %}{% elif pledge.audience == "level_exact" %}{% blocktranslate with level=pledge.level %}Level {{ level }} only{% endblocktranslate %}{% else %}{% blocktranslate with level=pledge.level %}Level {{ level }} and above{% endblocktranslate %}{% endif %}</p>
+  {% if pledge.state == "rejected" and pledge.state_note %}<p role="status">{{ pledge.state_note }}</p>{% endif %}
+  {% if can_edit and pledge.state != "withdrawn" and pledge.state != "ended" %}<div class="form-actions">
+    <a class="btn btn-ghost" href="{% url 'giving:edit' org=org.slug pk=pledge.pk %}">{% translate "Change" %}</a>
+    {% if pledge.state == "draft" or pledge.state == "rejected" %}<form method="post" action="{% url 'giving:submit' org=org.slug pk=pledge.pk %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% translate "Send to staff" %}</button></form>{% endif %}
+    <form method="post" action="{% url 'giving:withdraw' org=org.slug pk=pledge.pk %}">{% csrf_token %}<button class="btn btn-ghost" type="submit">{% translate "Withdraw" %}</button></form>
+  </div>{% endif %}
+</section>{% empty %}<p>{% translate "No pledges yet." %}</p>{% endfor %}
+{% endblock %}

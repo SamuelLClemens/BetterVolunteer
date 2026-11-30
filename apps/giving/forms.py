@@ -1,0 +1,123 @@
+"""The pledge form (BZ4): the fields of `services.create` and `change`. Amounts are typed in whole money units and kept in cents or agorot; no field takes hours. What the rules refuse comes back next to the field it names."""
+
+from decimal import Decimal
+
+from django import forms
+from django.utils.translation import gettext
+from django.utils.translation import gettext_lazy as _
+
+from apps.levels.ladder import all_levels
+from apps.orgs import metros
+
+from .models import AUDIENCES, KINDS
+
+MONEY = {"face_value": "face_value_minor", "total": "total_minor"}
+
+
+def _minor(value):
+    return None if value is None else int((value * 100).to_integral_value())
+
+
+class PledgeForm(forms.Form):
+    kind = forms.ChoiceField(label=_("What do you give?"), choices=KINDS)
+    title = forms.CharField(
+        label=_("Title"),
+        max_length=120,
+        help_text=_("What a member reads first, for example: A free shirt."),
+    )
+    terms = forms.CharField(
+        label=_("Terms"),
+        max_length=2000,
+        widget=forms.Textarea(attrs={"rows": 5}),
+        help_text=_(
+            "The page prints this exactly as you write it, under the words Stated by the business."
+        ),
+    )
+    units = forms.IntegerField(label=_("How many items or services?"), required=False, min_value=1)
+    face_value = forms.DecimalField(
+        label=_("Value of one gift card"),
+        required=False,
+        min_value=Decimal(0),
+        max_digits=12,
+        decimal_places=2,
+    )
+    total = forms.DecimalField(
+        label=_("Total you state"),
+        required=False,
+        min_value=Decimal(0),
+        max_digits=12,
+        decimal_places=2,
+        help_text=_(
+            "For gift cards, discounts and donations. The site does not check it and moves no money."
+        ),
+    )
+    audience = forms.ChoiceField(label=_("Who may claim it?"), choices=AUDIENCES, initial="all")
+    level = forms.TypedChoiceField(
+        label=_("Level"),
+        coerce=int,
+        choices=[],
+        initial=0,
+        help_text=_(
+            "A level is a number of verified volunteer hours that decides who may claim. It is never a price."
+        ),
+    )
+    metro = forms.ChoiceField(label=_("Where is it for?"), required=False, choices=[])
+    starts_on = forms.DateField(
+        label=_("First day"),
+        required=False,
+        widget=forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+    )
+    ends_on = forms.DateField(
+        label=_("Last day"),
+        required=False,
+        widget=forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+    )
+
+    def __init__(self, *args, business, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["metro"].choices = [
+            ("", gettext("Anywhere in the country")),
+            *((m.id, m.name) for m in metros.for_country(business.country)),
+        ]
+        self.fields["level"].choices = [
+            (0, gettext("Not needed (all members)")),
+            *((lv.number, f"{lv.number} ({lv.fruit_name})") for lv in all_levels()),
+        ]
+
+    def pledge_fields(self):
+        data = self.cleaned_data
+        return {
+            "kind": data["kind"],
+            "title": data["title"].strip(),
+            "terms": data["terms"].strip(),
+            "units": data["units"],
+            "face_value_minor": _minor(data["face_value"]),
+            "total_minor": _minor(data["total"]),
+            "audience": data["audience"],
+            "level": data["level"],
+            "metro": data["metro"],
+            "starts_on": data["starts_on"],
+            "ends_on": data["ends_on"],
+        }
+
+    def add_service_errors(self, error):
+        names = {v: k for k, v in MONEY.items()}
+        if hasattr(error, "error_dict"):
+            for name, errors in error.message_dict.items():
+                field = names.get(name, name)
+                for text in errors:
+                    self.add_error(field if field in self.fields else None, gettext(text))
+        else:
+            for text in error.messages:
+                self.add_error(None, gettext(text))
+
+
+def initial_of(pledge):
+    """The form's starting values for a pledge being changed."""
+    return {
+        "kind": pledge.kind, "title": pledge.title, "terms": pledge.terms, "units": pledge.units,
+        "face_value": None if pledge.face_value_minor is None else Decimal(pledge.face_value_minor) / 100,
+        "total": None if pledge.total_minor is None else Decimal(pledge.total_minor) / 100,
+        "audience": pledge.audience, "level": pledge.level, "metro": pledge.metro,
+        "starts_on": pledge.starts_on, "ends_on": pledge.ends_on,
+    }  # fmt: skip

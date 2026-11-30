@@ -13,3 +13,4 @@ What a business adds to its public page `/o/<org>/` and the pages that read it. 
 - Company volunteering (BZ2): `public.extras` adds `company` from `apps/company/page.py`; the sections are `apps/company/templates/company/_sections.html`; its switches are `data/company.json` (see `apps/company/README.md`).
 - Sponsored list (`_sponsored.html`): the days and quests the business sponsors, from `apps/sponsors/sponsored.py` `listing` (items 169 and 170; switches in `data/revenue.json`).
 - Tests: `tests/` (config, tiers, pictures, page, directory, sticker, growth, growth_report, growth_page) and `apps/benefits/tests/test_wall_logo.py`. Notes for the next slices: `NOTES.md`.
+- Giving (BZ4): `public.extras` adds `giving` from `apps/giving/public.py` (approved pledges, "Stated by the business"); see `apps/giving/README.md`.

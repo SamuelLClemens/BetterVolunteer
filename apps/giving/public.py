@@ -1,0 +1,18 @@
+"""What a business's page shows of its approved pledges (BZ4): the words as the business wrote them, under "Stated by the business". Nothing of a draft, a waiting, a rejected, a withdrawn or an ended pledge, and nothing at all while the switch is off."""
+
+from django.utils import timezone
+
+from . import config
+from .models import GivingPledge
+
+
+def listing(business, today=None):
+    """The approved pledges of an approved business that have not run out, newest first; an empty list while the switch is off or for a nonprofit."""
+    if not config.enabled() or business.kind != "business" or not business.is_approved:
+        return []
+    today = today or timezone.localdate()
+    return [
+        pledge
+        for pledge in GivingPledge.objects.filter(organization=business, state="approved")
+        if pledge.ends_on is None or pledge.ends_on >= today
+    ]

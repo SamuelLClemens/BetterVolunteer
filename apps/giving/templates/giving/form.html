@@ -1,0 +1,17 @@
+{# Make or change a giving pledge (BZ4). A change to an approved pledge sends it back to staff. 404 while pledges_enabled is false. #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Make a pledge" %} · {{ org.name }} · {{ block.super }}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% if pledge %}{% translate "Change a pledge" %}{% else %}{% translate "Make a pledge" %}{% endif %}</h1>
+{% if pledge.state == "approved" %}<p role="status">{% translate "Staff approved this pledge. A change sends it back to them, and it leaves your page until they approve it again." %}</p>{% endif %}
+<section class="panel" aria-labelledby="pledge-form-title">
+  <h2 id="pledge-form-title">{% translate "The pledge" %}</h2>
+  <form class="form" method="post">
+    {% csrf_token %}
+    {% include "accounts/_fields.html" %}
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Save" %}</button> <a class="btn btn-ghost" href="{% url 'giving:manage' org=org.slug %}">{% translate "Cancel" %}</a></div>
+  </form>
+</section>
+{% endblock %}

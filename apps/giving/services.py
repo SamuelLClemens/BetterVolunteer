@@ -1,0 +1,181 @@
+"""Rules of a giving pledge (BZ4): an owner or admin of an approved business drafts, changes, sends and withdraws it; staff approve or reject it; every step is a line of the add-only log. A change to a pledge staff already approved sends it back to them. No rule here reads hours or turns them into an amount."""
+
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import transaction
+from django.utils import timezone
+
+from apps.levels.ladder import all_levels
+from apps.orgs import metros
+from apps.orgs import services as orgs
+from apps.rewards.scan import CURRENCY
+
+from . import config, screen
+from .models import KINDS, GivingPledge, PledgeLine
+
+MANAGERS = ("owner", "admin")
+OPEN = ("draft", "pending", "approved")
+AMOUNT_KINDS = ("gift_card", "discount_total", "donation")
+FIELDS = (
+    "kind", "title", "terms", "face_value_minor", "total_minor", "units", "audience", "level",
+    "metro", "starts_on", "ends_on",
+)  # fmt: skip
+BIG = 10**12  # the most a stated amount holds, in cents or agorot
+
+
+def may_give(user, business):
+    """An owner or admin of an approved business in a launch country; nobody else (a draft is seen only by that team and staff)."""
+    return (
+        business.kind == "business"
+        and business.is_approved
+        and business.country in CURRENCY
+        and orgs.role_of(user, business) in MANAGERS
+    )
+
+
+def log(pledge, kind, actor=None, note=""):
+    return PledgeLine.objects.create(pledge=pledge, kind=kind, actor=actor, note=note[:300])
+
+
+def _amount(value, name, found):
+    if not isinstance(value, int) or isinstance(value, bool) or not 1 <= value <= BIG:
+        found[name] = "A whole amount of 1 or more."
+
+
+def problems(pledge):
+    """{field: message} for everything the pledge may not state; empty when it may be sent to staff."""
+    found, limits = {}, config.settings()
+    if pledge.kind not in dict(KINDS):
+        return {"kind": "Pick one of the kinds."}
+    if not pledge.title.strip() or not pledge.terms.strip():
+        found["terms"] = "A title and terms are needed: the page prints them."
+    said = screen.refusal(pledge.title, pledge.terms)
+    if said:
+        found["terms"] = said
+    if pledge.kind in ("item", "service"):
+        if not pledge.units or not 1 <= pledge.units <= limits.max_units:
+            found["units"] = f"Between 1 and {limits.max_units} units."
+        if pledge.face_value_minor or pledge.total_minor:
+            found["total_minor"] = "A free item or service states no amount."
+    elif pledge.kind == "gift_card":
+        _amount(pledge.face_value_minor, "face_value_minor", found)
+        _amount(pledge.total_minor, "total_minor", found)
+        if not found and pledge.total_minor < pledge.face_value_minor:
+            found["total_minor"] = "The total cannot be less than one card."
+        elif not found and pledge.total_minor // pledge.face_value_minor > limits.max_units:
+            found["total_minor"] = f"At most {limits.max_units} cards."
+    else:
+        _amount(pledge.total_minor, "total_minor", found)
+        if pledge.face_value_minor or pledge.units:
+            found["total_minor"] = "A total only: no card value and no count."
+    if pledge.audience not in ("all", "level_up", "level_exact"):
+        found["audience"] = "All members, one level, or a level and above."
+    elif pledge.audience == "all":
+        if pledge.level:
+            found["level"] = "A pledge for all members names no level."
+    elif not 1 <= pledge.level <= len(all_levels()):
+        found["level"] = "A level on the ladder."
+    if pledge.metro and metros.get(pledge.metro, pledge.organization.country) is None:
+        found["metro"] = "A metro in the business's own country."
+    if pledge.starts_on and pledge.ends_on and pledge.ends_on < pledge.starts_on:
+        found["ends_on"] = "It cannot end before it starts."
+    return found
+
+
+def _fill(pledge, fields):
+    unknown = set(fields) - set(FIELDS)
+    if unknown:
+        raise TypeError(f"unknown pledge fields: {sorted(unknown)}")
+    for name, value in fields.items():
+        setattr(pledge, name, value)
+    if pledge.audience == "all":
+        pledge.level = 0
+    pledge.currency = CURRENCY[pledge.organization.country] if pledge.kind in AMOUNT_KINDS else ""
+    if pledge.kind == "gift_card" and pledge.face_value_minor and pledge.total_minor:
+        pledge.units = pledge.total_minor // pledge.face_value_minor  # worked out, never typed
+    found = problems(pledge)
+    if found:
+        raise ValidationError(found)
+
+
+@transaction.atomic
+def create(user, business, **fields):
+    """A new draft; its country and currency follow the business."""
+    if not may_give(user, business):
+        raise PermissionDenied
+    if business.giving_pledges.filter(state__in=OPEN).count() >= config.settings().max_open_pledges:
+        raise ValidationError("This business has as many open pledges as it may keep.")
+    pledge = GivingPledge(organization=business, country=business.country)
+    _fill(pledge, fields)
+    pledge.save()
+    log(pledge, "created", user)
+    return pledge
+
+
+@transaction.atomic
+def change(user, pledge, **fields):
+    """Change a pledge. One staff already approved (or are reading) goes back to waiting: the public text is never what staff did not see."""
+    if not may_give(user, pledge.organization):
+        raise PermissionDenied
+    if pledge.state not in ("draft", "pending", "approved", "rejected"):
+        raise ValidationError("This pledge can no longer be changed.")
+    was = pledge.state
+    _fill(pledge, fields)
+    if was in ("approved", "pending"):
+        pledge.state, pledge.reviewed_by, pledge.reviewed_at = "pending", None, None
+    pledge.save()
+    log(pledge, "changed", user, "sent back to staff" if was == "approved" else "")
+    return pledge
+
+
+@transaction.atomic
+def submit(user, pledge):
+    if not may_give(user, pledge.organization):
+        raise PermissionDenied
+    if pledge.state not in ("draft", "rejected"):
+        raise ValidationError("Only a draft can be sent to staff.")
+    found = problems(pledge)
+    if found:
+        raise ValidationError(found)
+    pledge.state, pledge.state_note, pledge.submitted_by = "pending", "", user
+    pledge.save(update_fields=["state", "state_note", "submitted_by"])
+    log(pledge, "submitted", user)
+    return pledge
+
+
+def _decide(staff, pledge, state, note, now):
+    if not getattr(staff, "is_staff", False):
+        raise PermissionDenied
+    if pledge.state != "pending":
+        raise ValidationError("Only a pledge waiting for staff can be decided.")
+    pledge.state, pledge.state_note = state, note[:300]
+    pledge.reviewed_by, pledge.reviewed_at = staff, now or timezone.now()
+    pledge.save(update_fields=["state", "state_note", "reviewed_by", "reviewed_at"])
+    log(pledge, state, staff, note)
+    return pledge
+
+
+@transaction.atomic
+def approve(staff, pledge, now=None):
+    """Staff approve a pledge: its words show on the business's page as Stated by the business (while the switch is on)."""
+    if not pledge.organization.is_approved:
+        raise ValidationError("This pledge's business is not approved.")
+    return _decide(staff, pledge, "approved", "", now)
+
+
+@transaction.atomic
+def reject(staff, pledge, note, now=None):
+    if not note.strip():
+        raise ValidationError("Say why, so the business can fix it.")
+    return _decide(staff, pledge, "rejected", note, now)
+
+
+@transaction.atomic
+def withdraw(user, pledge):
+    if not may_give(user, pledge.organization):
+        raise PermissionDenied
+    if pledge.state in ("withdrawn", "ended"):
+        return pledge
+    pledge.state = "withdrawn"
+    pledge.save(update_fields=["state"])
+    log(pledge, "withdrawn", user)
+    return pledge
