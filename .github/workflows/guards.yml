@@ -51,12 +51,12 @@ jobs:
       # -n auto (pytest-xdist) spreads the tests over the runner's CPUs inside this one job: no extra job, so no extra billed minutes.
       - name: Tests (SQLite)
         if: ${{ !cancelled() && github.event_name == 'push' && steps.scope.outputs.docs_only != 'true' }}
-        run: uv run pytest -n auto
+        run: uv run pytest -n auto --dist worksteal --durations=25
       - name: Tests (PostgreSQL)
         if: ${{ !cancelled() && steps.scope.outputs.docs_only != 'true' }}
         env:
           DATABASE_URL: postgres://bv:bv@localhost:5432/bv
-        run: uv run pytest -n auto
+        run: uv run pytest -n auto --dist worksteal --durations=25
       # A docs-only change runs the tests that read a docs file instead of the suite (the list is DOCS_TESTS in scripts/docs_only.py).
       - name: Tests that read the docs
         if: ${{ !cancelled() && steps.scope.outputs.docs_only == 'true' }}
