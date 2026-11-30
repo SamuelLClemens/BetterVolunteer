@@ -36,6 +36,7 @@ Status on 2026-11-16. The owner decided the switches on 2026-11-14. Pull request
 | Item | Switch | Legal items | What holds it |
 | --- | --- | --- | --- |
 | Sponsor slots | `data/revenue.json` `ads_enabled` | 67, 71 to 73 | Money. No sponsor and no price yet. |
+| Status reminders | `data/status.json` `reminders_enabled` | 550 to 553 | Built (S2). OFF until the owner decides and until S1 (current and outdated hours) is live, since the notices describe that rule. The job `manage.py remind_status` is scheduled by the go-live session, only once this is on. |
 | Ad-free membership | `data/revenue.json` `adfree_enabled` | 68, 70 | Money. No price and no payment provider set. |
 | Nonprofit invitations | `data/supply.json` `enabled` | 125 to 128 | Sends email to nonprofits. |
 | Israel-facing globe (IL globe) | `data/mascot.json` `il_globe.enabled` | none; owner item 440 (`docs/PLAN.md`) | The owner's yes. Changes only the Israeli instance (`BV_COUNTRY=IL`): the guide's Earth head and the header logo mark show Europe, Africa and the Middle East instead of the Americas. The US site never changes. ON in the sandbox (visible only when the sandbox runs as the Israeli instance). Rollback: false in a pull request. |

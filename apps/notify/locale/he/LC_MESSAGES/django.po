@@ -445,3 +445,61 @@ msgstr "מפגש שהחבורה שלכם הוזמנה אליו"
 #: apps/notify/socialkinds.py
 msgid "When someone in a crew you are in asks the crew to a social after a day you were on."
 msgstr "כשמישהו מהחבורה שלכם מזמין את החבורה למפגש אחרי יום שהייתם בו."
+
+#: apps/notify/statuskinds.py
+msgid "Your recent hours already keep you Active. Thank you."
+msgstr "השעות האחרונות שלך כבר שומרות על מעמד הפעיל שלך. תודה."
+
+#: apps/notify/statuskinds.py
+msgid "Your Active membership runs until %(day)s"
+msgstr "מעמד הפעיל שלך תקף עד %(day)s"
+
+#: apps/notify/statuskinds.py
+msgid "Your Active membership ended today"
+msgstr "מעמד הפעיל שלך הסתיים היום"
+
+#: apps/notify/statuskinds.py
+msgid "Your %(fruit)s is safe until %(day)s. Eight verified hours bring Active back and keep it. Your hours stay in your history."
+msgstr "רמת %(fruit)s שלך שמורה עד %(day)s. שמונה שעות מאומתות מחזירות את מעמד הפעיל ושומרות עליו. השעות שלך נשארות בהיסטוריה שלך."
+
+#: apps/notify/statuskinds.py
+msgid "Your %(fruit)s is safe until %(day)s"
+msgstr "רמת %(fruit)s שלך שמורה עד %(day)s"
+
+#: apps/notify/statuskinds.py
+msgid "Your %(fruit)s changes on %(day)s"
+msgstr "רמת %(fruit)s שלך משתנה ב-%(day)s"
+
+#: apps/notify/statuskinds.py
+msgid "Your hours stay in your history either way."
+msgstr "השעות שלך נשארות בהיסטוריה שלך בכל מקרה."
+
+#: apps/notify/statuskinds.py
+msgid "Your Active membership"
+msgstr "מעמד הפעיל שלך"
+
+#: apps/notify/statuskinds.py
+msgid "A month before Active ends, and on the day it ends."
+msgstr "חודש לפני סיום מעמד הפעיל, וביום שבו הוא מסתיים."
+
+#: apps/notify/statuskinds.py
+msgid "Your fruit level"
+msgstr "רמת הפרי שלך"
+
+#: apps/notify/statuskinds.py
+msgid "Six months and one month before your fruit starts to fade, and before each step."
+msgstr "שישה חודשים וחודש לפני שהפרי שלך מתחיל לדהות, ולפני כל שלב."
+
+#: apps/notify/statuskinds.py
+msgid "%(count)s hour before %(day)s keeps your %(fruit)s."
+msgid_plural "%(count)s hours before %(day)s keeps your %(fruit)s."
+msgstr[0] "%(count)s שעה לפני %(day)s תשמור על רמת %(fruit)s שלך."
+msgstr[1] "%(count)s שעות לפני %(day)s ישמרו על רמת %(fruit)s שלך."
+msgstr[2] "%(count)s שעות לפני %(day)s ישמרו על רמת %(fruit)s שלך."
+
+#: apps/notify/statuskinds.py
+msgid "%(count)s more verified hour before %(day)s keeps you Active. Your hours and your fruit stay yours either way."
+msgid_plural "%(count)s more verified hours before %(day)s keep you Active. Your hours and your fruit stay yours either way."
+msgstr[0] "עוד %(count)s שעה מאומתת לפני %(day)s תשמור עליך פעיל. השעות והפרי שלך נשארים שלך בכל מקרה."
+msgstr[1] "עוד %(count)s שעות מאומתות לפני %(day)s ישמרו עליך פעיל. השעות והפרי שלך נשארים שלך בכל מקרה."
+msgstr[2] "עוד %(count)s שעות מאומתות לפני %(day)s ישמרו עליך פעיל. השעות והפרי שלך נשארים שלך בכל מקרה."

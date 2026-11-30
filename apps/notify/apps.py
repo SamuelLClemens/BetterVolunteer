@@ -28,4 +28,5 @@ class NotifyConfig(AppConfig):
         import_module(
             "apps.notify.socialkinds"
         )  # SO3: a crew is asked to a social, in the app only
+        import_module("apps.notify.statuskinds")  # S2: status reminders
         import_module("apps.profiles.impactkind")  # IM1: the monthly impact email, listed last
