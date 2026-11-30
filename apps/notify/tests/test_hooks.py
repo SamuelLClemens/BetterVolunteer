@@ -79,6 +79,8 @@ def test_turning_one_kind_off_leaves_the_others_on(volunteer):
         "spot_opened",
         "day_confirm",
         "impact_digest",
+        "status_active",
+        "status_fruit",
     }
     assert [(kind.slug, on) for kind, on in notices.choices(volunteer)] == [
         ("hours_decided", True),
@@ -92,6 +94,8 @@ def test_turning_one_kind_off_leaves_the_others_on(volunteer):
         ("role_skill", False),
         ("find_digest", False),
         ("connection_asked", False),
+        ("status_active", False),
+        ("status_fruit", False),
         ("impact_digest", False),
         ("spot_opened", False),
         ("day_confirm", False),
