@@ -41,7 +41,8 @@
     "skills": ["checks_enabled"],
     "socials": ["socials_enabled", "alcohol_enabled", "sponsored_enabled"],
     "supply": ["enabled"],
-    "volunteers": ["notes_enabled", "embed_enabled", "demand_enabled"]
+    "volunteers": ["notes_enabled", "embed_enabled", "demand_enabled"],
+    "waivers": ["enabled"]
   },
   "intentionally_excluded": {
     "analytics": {"enabled": "the sandbox must not count visits in the real counter"},
