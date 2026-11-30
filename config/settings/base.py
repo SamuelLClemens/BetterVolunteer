@@ -63,6 +63,7 @@ INSTALLED_APPS = [
     "apps.mascot",  # TR2: the guide character as a replaceable kit (static/brand/mascot/, data/mascot.json, {% mascot %})
     "apps.benefits",  # G4a, G5: offer inventory, allocation and the append-only ledger (OFF: data/benefits.json)
     "apps.bizpage",  # BZ1: the business page, directory, badge tiers and window sticker (OFF: data/business_page.json)
+    "apps.giving",  # BZ4: business giving pledges, the audience rule and staff approval (OFF: data/giving.json)
     "apps.company",  # BZ2: company volunteering by work email domain, team days and volunteer grants (OFF: data/company.json)
     "apps.gethelp",  # NP3: the services a nonprofit lists and the Get help search by need (OFF: data/gethelp.json)
     "apps.crews",  # SO1: crews that sign up for a day together with held places, and bring a buddy (OFF: data/crews.json)

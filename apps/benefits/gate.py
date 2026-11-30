@@ -155,6 +155,11 @@ def on_team(user, business):
     return Membership.objects.filter(user=user, org=business).exists()
 
 
+def level_fails(level, offer):
+    """True when the member's level is outside the offer's rule (BZ4): below the level, or, for "exact", not that level. A threshold on verified hours, never a price."""
+    return level < offer.min_level or (offer.level_rule == "exact" and level != offer.min_level)
+
+
 def refusal(st, offer, now, cnt, units_taken):
     """Why this member may not receive a unit of this offer now, or "" when they may (checked in this order; a check runs only when the ones before it passed)."""
     settings = config.settings()
@@ -164,7 +169,7 @@ def refusal(st, offer, now, cnt, units_taken):
         ("not_live", lambda: not live(offer, now)),
         ("not_active", lambda: not st.active),
         ("under_review", lambda: st.under_review),
-        ("level", lambda: st.level < offer.min_level),
+        ("level", lambda: level_fails(st.level, offer)),
         ("area", lambda: not in_area(st, offer)),
         ("own_business", lambda: on_team(st.user, offer.business)),
         ("benefits_safe", lambda: cash and st.safe),

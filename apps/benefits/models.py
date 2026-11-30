@@ -26,6 +26,8 @@ STATES = [
     ("rejected", _("Not approved")),
     ("withdrawn", _("Withdrawn")),
 ]
+LEVEL_RULES = [("up", "This level and above"), ("exact", "This level only")]
+CLAIM_MODES = [("paced", "Paced"), ("open", "Open")]
 BUCKETS = ("stock", "pool", "held", "claimed", "redeemed", "donated", "returned")
 BUCKET_CHOICES = [
     ("stock", _("Not released yet")),
@@ -99,6 +101,12 @@ class Offer(models.Model):
         max_length=20, blank=True
     )  # a metro of data/metros.json in the business's country; "" is the whole country
     min_level = models.PositiveSmallIntegerField(default=0)
+    level_rule = models.CharField(
+        max_length=5, choices=LEVEL_RULES, default="up"
+    )  # BZ4: "up" is this level and above, "exact" is this level only; a level is a threshold on verified hours, never a price
+    claim_mode = models.CharField(
+        max_length=6, choices=CLAIM_MODES, default="paced"
+    )  # BZ4: "open" (every unit claimable by any member who passes the gate) is read from slice BZ5 on; nothing reads it yet
     categories = models.JSONField(default=list, blank=True)  # slugs of apps/rewards/data/perks.json
     starts_at = models.DateTimeField()
     ends_at = models.DateTimeField()  # nothing is released or held from this moment
