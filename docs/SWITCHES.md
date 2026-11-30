@@ -36,6 +36,7 @@ Status on 2026-11-16. The owner decided the switches on 2026-11-14. Pull request
 | Item | Switch | Legal items | What holds it |
 | --- | --- | --- | --- |
 | Sponsor slots | `data/revenue.json` `ads_enabled` | 67, 71 to 73 | Money. No sponsor and no price yet. |
+| Google Wallet pass (D6) | `data/wallet.json` `google_enabled` | 583 to 586 | Built OFF. Needs the owner's Google Wallet issuer and three environment values (`docs/WALLET.md`), and the printed card switch. Apple Wallet is not built. |
 | Status reminders | `data/status.json` `reminders_enabled` | 550 to 553 | Built (S2). OFF until the owner decides and until S1 (current and outdated hours) is live, since the notices describe that rule. The job `manage.py remind_status` is scheduled by the go-live session, only once this is on. |
 | Ad-free membership | `data/revenue.json` `adfree_enabled` | 68, 70 | Money. No price and no payment provider set. |
 | Nonprofit invitations | `data/supply.json` `enabled` | 125 to 128 | Sends email to nonprofits. |

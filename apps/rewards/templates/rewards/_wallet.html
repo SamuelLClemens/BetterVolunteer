@@ -1,0 +1,10 @@
+{# The Add to Wallet buttons on the member card: one plain form for each wallet that is ready; nothing at all while every switch is off (D6). #}
+{% load i18n %}
+{% if providers %}
+<div class="wallet-add">
+  {% for p in providers %}
+  <form method="post" action="{{ p.url }}">{% csrf_token %}<button type="submit" class="btn btn-outline">{% translate "Add to Google Wallet" %}</button></form>
+  {% endfor %}
+  <p class="member-active-note">{% translate "The pass holds your name and card number and the same code as your printed card. It does not show your level or hours." %}</p>
+</div>
+{% endif %}
