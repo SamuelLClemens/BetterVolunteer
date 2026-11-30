@@ -1,14 +1,11 @@
-"""What the public Impact and Donate page prints for one country (DN1): each total as a figure or "Fewer than 10", the value of time, the partner counts and the Donate button's state. The floor is the staff page's (rules.py): no number under ten is printed, and a value worked out from hours is printed only when its hours are."""
+"""What the public Impact and Donate page prints for one country (DN1): each total as a figure or "Fewer than 10", the partner counts and the Donate button's state. The floor is the staff page's (rules.py): no number under ten is printed. No hour is given a money value here or anywhere (the owner's ruling of 2026-11-30; legal item 554)."""
 
 from dataclasses import asdict, dataclass
-from decimal import Decimal
 
 from django.core.cache import cache
 from django.utils.translation import gettext_lazy as _
 
 from . import impact_config, rules, services, totals, windows
-
-NOT_SET = _("No rate set yet")
 
 
 @dataclass(frozen=True)
@@ -31,18 +28,6 @@ def _counted(country):
     return totals.Totals(**found)
 
 
-def value_cell(count, country):
-    """The value of the verified time: hours times the owner's rate for this country, printed only when the hours are (a printed value must never let a reader work back to hidden hours)."""
-    rate = impact_config.rate(country)
-    if rate is None:
-        return rules.Cell(NOT_SET, "absent")
-    whole_hours = count.minutes // 60
-    if whole_hours < rules.FLOOR:
-        return rules.Cell(rules.HIDDEN, "hidden")
-    amount = int(Decimal(whole_hours) * rate)
-    return rules.Cell(f"{impact_config.SYMBOLS.get(country, '')}{amount:,}", "value")
-
-
 def tiles(count, country):
     month = rules.hours(count.month_minutes)
     return (
@@ -59,12 +44,6 @@ def tiles(count, country):
         Tile("members", _("Active members"), rules.count(count.members)),
         Tile("given", _("Benefits members have used"), rules.count(count.given)),
         Tile("donated", _("Benefits donated to the Community Pool"), rules.count(count.donated)),
-        Tile(
-            "value",
-            _("Value of the time given"),
-            value_cell(count, country),
-            _("Verified hours times a standard value of one volunteer hour."),
-        ),
     )
 
 

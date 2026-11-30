@@ -138,8 +138,8 @@ paced so the budget lasts, fair across members, and fully accounted for.
 - Header: name, fruit badge, level, Active status and a thermometer to the next fruit (a wide
   horizontal bar on the profile, a compact bar on home and the card) with "N h to <next fruit>".
 - Stat tiles: verified hours, volunteer days, nonprofits, causes, reviews written, endorsements,
-  people invited, benefits donated; in the US also the estimated value of the time (Independent
-  Sector rate, `docs/PLAN.md` data sources).
+  people invited, benefits donated. No tile gives an hour a money value (guardrail 3; owner's
+  ruling of 2026-11-30, `docs/PLAN.md` item 554).
 - Badges per contribution type in tiers (data file `data/badges.json`, DRAFT): regular (four
   weeks in a row), first responder (disaster days), mentor, connector (invites), giver
   (donated benefits), reviewer.
