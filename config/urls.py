@@ -10,6 +10,7 @@ from apps.accounts.urls import allauth_urlpatterns
 from apps.core.app_views import service_worker, version
 from apps.core.views import health, manifest, market, robots, sitemap
 from apps.credentials import views as credentials
+from apps.identity import views as identity
 from apps.levels import printviews as levels_print
 from apps.levels import views as levels
 
@@ -45,6 +46,9 @@ urlpatterns = [
         "credentials/c/<str:token>/", credentials.check, name="credentials_check"
     ),  # a credential's public address: no language prefix
     path("credentials/issuer/<str:code>/", credentials.issuer, name="credentials_issuer"),
+    path(
+        "identity/webhook/", identity.webhook, name="identity_webhook"
+    ),  # the identity provider's signed call (ID1): no language prefix
     path("", include("apps.media.urls")),  # stored images: /images/<key>/, no language prefix
 ]
 urlpatterns += i18n_patterns(
@@ -87,6 +91,7 @@ urlpatterns += i18n_patterns(
     path("", include("apps.belonging.urls")),
     path("", include("apps.credentials.urls")),
     path("", include("apps.memories.urls")),
+    path("", include("apps.identity.urls")),
 )
 # The sandbox tools exist only when config/settings/sandbox.py is the settings module (slice SB1); production never builds these addresses.
 if getattr(settings, "BV_SANDBOX", False):
