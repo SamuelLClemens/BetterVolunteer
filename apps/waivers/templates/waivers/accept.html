@@ -1,0 +1,19 @@
+{# The page where a volunteer reads the current waiver and accepts it with a typed full name and date (slice C14). #}
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{{ waiver.title }} · {{ event.org.name }} · {{ block.super }}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{{ waiver.title }}</h1>
+<p class="auth-intro">{% blocktranslate trimmed with name=event.org.name number=waiver.number %}{{ name }} asks every volunteer to accept this waiver (version {{ number }}) before joining {{ event.title }}.{% endblocktranslate %}</p>
+<section class="panel" aria-labelledby="waiver-text"><h2 id="waiver-text" class="visually-hidden">{% translate "Waiver text" %}</h2>{{ waiver.body|linebreaks }}</section>
+{% if done %}<p class="day-notice" role="status">{% translate "You accepted this version." %}</p>
+{% else %}<form class="form" method="post">{% csrf_token %}
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <div class="field"><label for="waiver-name">{% translate "Your full name" %}</label><input id="waiver-name" name="full_name" maxlength="120" autocomplete="name" value="{{ typed.name }}" required></div>
+  <div class="field"><label for="waiver-date">{% translate "Today's date" %}</label><input id="waiver-date" type="date" name="typed_date" value="{{ typed.date|default:today }}" required></div>
+  <p class="aside">{% translate "Typing your name and the date is your signature. It is saved with this version of the waiver and appears in your data download." %}</p>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "I accept this waiver" %}</button></div>
+</form>{% endif %}
+<p class="aside"><a href="{{ event.get_absolute_url }}">{% translate "Back to the volunteer day" %}</a></p>
+{% endblock %}

@@ -19,6 +19,7 @@
     <li class="card"><h3>{% translate "Waiting for verification" %}</h3><p class="figure">{{ totals.pending|duration }}</p>
       <p>{% translate "These count once a team member verifies them." %}</p></li>
   </ul>
+  {% if totals.verified %}<p><a href="{% url 'hours:download' %}">{% translate "Download my verified hours (spreadsheet file)" %}</a></p>{% endif %}
 </section>
 
 {% if to_log %}<section class="section" aria-labelledby="days-title">

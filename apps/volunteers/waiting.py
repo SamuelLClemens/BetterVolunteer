@@ -9,6 +9,7 @@ from apps.events.messaging import facts_of
 from apps.events.models import Event, SignUp
 from apps.notify import services as notices
 from apps.orgs.services import RuleError
+from apps.waivers import rules as waivers
 
 from . import config
 from .kinds import SPOT_OPENED
@@ -72,6 +73,8 @@ def fill(event):
         if event.is_full:
             break
         user = waiter.user
+        if not waivers.accepted(user, event):
+            continue  # C14: stays on the list until the waiver is accepted
         open_days = SignUp.objects.filter(user=user, event__ends_at__gt=timezone.now()).count()
         if user.is_active and open_days < services.MAX_UPCOMING_SIGNUPS:
             _signup, made = SignUp.objects.get_or_create(user=user, event=event)

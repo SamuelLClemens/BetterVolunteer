@@ -68,6 +68,7 @@ INSTALLED_APPS = [
     "apps.crews",  # SO1: crews that sign up for a day together with held places, and bring a buddy (OFF: data/crews.json)
     "apps.socials",  # SO3: after-good socials a partner business hosts for the people of a day (OFF: data/socials.json)
     "apps.belonging",  # SO2: recaps, kudos, day chat, follows and the calm list (OFF: data/belonging.json)
+    "apps.waivers",  # C14: a nonprofit's waiver versions that a day can require (OFF: data/waivers.json)
     "apps.memories",  # JR1: the journal and photos (OFF: data/memories.json)
 ]
 

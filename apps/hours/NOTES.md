@@ -26,3 +26,5 @@ Moved out of `docs/HANDOFF.md` on 2026-11-05 so that no session reads it at star
 
 ## Team entry (P2, P3)
 - `teamentry.enter` records hours a team member typed or scanned for a person who joined the day: verified at once, `decided_by` and the audit actor are the team member, sources "team" and "sheet" (`models.SOURCES`). Nothing here widens `services.log`; every limit applies.
+## C16
+- C16 (volunteer's own hours file, with C14 waivers; `mydownload.py`, `hours:download`, link on `/hours/`, no switch: own data). The team's file was built earlier as L8b; legal item 479 asks about the nonprofit name and day title in the file.

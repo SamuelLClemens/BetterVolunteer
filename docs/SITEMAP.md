@@ -143,7 +143,10 @@ does not exist yet.
 | `/o/<org>/manage/days/<id>/sheet/` | `checkin:sheet` | the printable paper sheet of a day (names, blank rows, Start and End, QR of the day page) | P3 |
 | `/o/<org>/manage/days/<id>/sheet/enter/` | `checkin:sheet_enter` | type the Start and End times from the sheet, ten lines on one screen | P3 |
 | `/o/<org>/manage/verify/` | `hours:queue` | verification queue | C6 |
+| `/hours/download.csv` | `hours:download` | C16: my verified hours as a UTF-8 spreadsheet file (`?start=&end=` for a range; login first; never cached) | C16 |
 | `/o/<org>/manage/verify/report/`, `…/report.csv` | `hours:report`, `hours:report_csv` | hours report for a date range and its CSV (owner, admin, coordinator; 404 until `BV_HOURS_REPORT=1`); with `grants_enabled` it also lists each business that pledges a volunteer grant and has 10 or more ticked colleagues' hours at this nonprofit, with its rate, hours and pledged amount (BZ2, items 152 and 178) | L8b, BZ2 |
+| `/opportunities/<id>/waiver/` | `waivers:accept` | C14 (404 while `enabled` in `data/waivers.json` is false, and for a day that asks for no waiver; login first): read the nonprofit's current waiver and accept with a typed full name and date | C14 |
+| `/o/<org>/manage/waivers/`, `…/days/<event>/` | `waivers:manage`, `waivers:day` | C14 (404 while off or for another team): the waiver's versions, a form for the next version and a switch for each upcoming day (owners and admins; the rest of the team only reads) | C14 |
 | `/o/<org>/manage/days/<id>/message/` | `events:message` | POST: write to the people signed up for a day | L8b |
 | `/o/<org>/reviews/` | `ratings:reviews` | the public reviews of an approved nonprofit: average, aspect marks, the approval share once 5 coordinator ratings exist, each review with the nonprofit's one reply and a report form | C8 |
 | `/o/<org>/review/` | `ratings:write` | write, change or withdraw your review (needs verified hours there; not for its own team) and privately rate the coordinators who verified your hours | C8 |
