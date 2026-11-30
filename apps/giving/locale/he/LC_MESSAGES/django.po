@@ -172,3 +172,67 @@ msgstr "נשלח לצוות: %(title)s. הוא יופיע בדף לאחר שהצ
 #: apps/giving/views.py
 msgid "Withdrawn: %(title)s."
 msgstr "נמשך: %(title)s."
+
+#: apps/giving/donations.py
+msgid "Enter an amount such as 10 or 10.50."
+msgstr "יש להזין סכום כגון 10 או 10.50."
+
+#: apps/giving/donations.py
+msgid "Enter the amount as a whole number of cents or agorot."
+msgstr "יש להזין את הסכום כמספר שלם של סנטים או אגורות."
+
+#: apps/giving/donations.py
+msgid "That amount is outside what this page takes."
+msgstr "הסכום הזה מחוץ לטווח שהעמוד הזה מקבל."
+
+#: apps/giving/donations.py
+msgid "Donation to Better Volunteer"
+msgstr "תרומה ל-Better Volunteer"
+
+#: apps/giving/donations.py
+msgid "The payment page could not be opened. Nothing was charged."
+msgstr "לא ניתן היה לפתוח את עמוד התשלום. לא בוצע חיוב."
+
+#: apps/giving/receipt.py
+msgid "Thank you. This page does not issue a tax receipt, and Better Volunteer makes no statement about tax treatment. Receipt wording is still being reviewed."
+msgstr "תודה. עמוד זה אינו מפיק קבלה לצורכי מס, ו-Better Volunteer אינה מצהירה דבר על הטיפול במס. נוסח הקבלה עדיין נבדק."
+
+#: apps/giving/templates/giving/donate.html
+msgid "Give a donation"
+msgstr "תרומה"
+
+#: apps/giving/templates/giving/donate.html
+msgid "Your gift"
+msgstr "התרומה שלך"
+
+#: apps/giving/templates/giving/donate.html
+msgid "A donation buys nothing. It does not change your level, your badges or what you can use, and it is not tied to any volunteer activity."
+msgstr "תרומה אינה קונה דבר. היא אינה משנה את הדרגה שלך, את התגים שלך או את מה שאפשר להשתמש בו, והיא אינה קשורה לפעילות התנדבותית כלשהי."
+
+#: apps/giving/templates/giving/donate.html
+msgid "Continue to payment"
+msgstr "המשך לתשלום"
+
+#: apps/giving/templates/giving/donate.html
+msgid "Better Volunteer donation"
+msgstr "תרומה ל-Better Volunteer"
+
+#: apps/giving/templates/giving/donate.html
+msgid "Thank you. Your gift went through."
+msgstr "תודה. התרומה שלך הועברה."
+
+#: apps/giving/templates/giving/donate.html
+msgid "The payment did not go through. Nothing was charged."
+msgstr "התשלום לא הושלם. לא בוצע חיוב."
+
+#: apps/giving/templates/giving/donate.html
+msgid "Pay with Apple Pay or Google Pay"
+msgstr "תשלום באמצעות Apple Pay או Google Pay"
+
+#: apps/giving/templates/giving/donate.html
+msgid "Amount in %(currency)s"
+msgstr "סכום ב-%(currency)s"
+
+#: apps/giving/templates/giving/donate.html
+msgid "From %(min_amount)s to %(max_amount)s %(currency)s."
+msgstr "מ-%(min_amount)s עד %(max_amount)s %(currency)s."
