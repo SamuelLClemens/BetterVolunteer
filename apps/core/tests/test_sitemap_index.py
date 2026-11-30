@@ -201,3 +201,15 @@ def test_robots_names_the_index_only(client):
     text = client.get("/robots.txt").content.decode()
     assert text.count("Sitemap:") == 1 and text.endswith("Sitemap: http://testserver/sitemap.xml\n")
     assert "sitemap-" not in text
+
+
+def test_a_pending_claim_still_lists_the_page_and_a_skipped_country_does_not(
+    client, pending_org, register_on, monkeypatch
+):
+    number = entry(1)
+    RegistryClaim.objects.create(org=pending_org, country="US", identifier=number, state="pending")
+    entry(2)
+    assert "/nonprofits/US/990000001/" in "".join(locs(client.get("/sitemap-register-1.xml")))
+    monkeypatch.setattr(sitemap, "_skipped", lambda: ["US"])
+    assert client.get("/sitemap-register-1.xml").status_code == 404
+    assert sitemap_register.ranges(["US"], 5) == []
