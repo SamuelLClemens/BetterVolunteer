@@ -1,9 +1,8 @@
-"""Tests for the Cloud Scheduler definitions, the drill setup and the serving-image reader (slice SR2): names, schedules, offline dry runs, a recording gcloud, the workflows' switch and the price in docs/OPS.md."""
+"""Tests for the Cloud Scheduler definitions, the drill setup and the serving-image reader (slice SR2): names, schedules, offline dry runs, a recording gcloud and the workflows' switch (the price in docs/OPS.md: test_sr2_ops.py)."""
 # ruff: noqa: S603, S607
 
 import importlib.util
 import json
-import re
 import stat
 import subprocess
 import sys
@@ -270,32 +269,3 @@ def test_the_fallback_jobs_are_pointed_at_the_serving_image_not_the_template(nam
     assert 'python3 -I scripts/serving_image.py "$SERVICE" "$REGION"' in code
     assert "spec.template.spec.containers" not in code
     assert text.index("actions/checkout") < text.index("serving_image.py")
-
-
-def test_ops_records_the_price_every_job_and_every_owner_step():
-    ops = (ROOT / "docs" / "OPS.md").read_text()
-    for job in scheduler.jobs(il=True):
-        assert f"`{job['name']}`" in ops, job["name"]
-    for needle in (
-        "US$0.10",
-        "US$0.20",
-        "US$0.70",
-        "scripts/scheduler-setup.sh",
-        "scripts/drill-setup.sh",
-        "store-db-secret.sh drill",
-        "SCHEDULER_ENABLED",
-        "bv_drill",
-        "restore_drill",
-    ):
-        assert needle in ops, needle
-    assert not re.search(r"empty Neon database or branch", ops)
-
-
-def test_ops_records_the_private_test_website_price_as_an_open_owner_decision():
-    """SB1b: the price is written down before anything is created, and the decision stays the owner's."""
-    ops = (ROOT / "docs" / "OPS.md").read_text()
-    section = ops.split("## Private test website: its price", 1)[1].split("\n## ", 1)[0]
-    for part in ("Cloud Run", "Neon", "Secret Manager", "Artifact Registry", "Image bucket"):
-        assert part in section
-    assert "Owner decision (not yet taken)" in section
-    assert "nothing is built or created" in ops

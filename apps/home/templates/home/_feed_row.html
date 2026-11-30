@@ -1,0 +1,26 @@
+{# One row of the member home feed (design system v3 list row): the member's verified hours, an open volunteer day from a nonprofit, or a level-up. Include with `item`. #}
+{% load i18n home hours %}
+<li class="list-row feed-row is-{{ item.kind }}{% if item.level %} level-{{ item.level.number }}{% endif %}">
+  {% if item.kind == "member" %}
+  <div class="feed-who"><span class="avatar" aria-hidden="true">{% with letters=user.display_name|initials %}{% if letters %}{{ letters }}{% else %}{% include "core/_icon.html" with name="user" %}{% endif %}{% endwith %}</span><span class="feed-name">{% if user.display_name %}{{ user.display_name }}{% else %}{% translate "You" %}{% endif %}</span></div>
+  <div class="feed-body">
+    <p>{% if item.entries > 1 %}{% blocktranslate trimmed with time=item.minutes|duration org=item.org_name count=item.entries %}{{ time }} verified with {{ org }} in {{ count }} entries.{% endblocktranslate %}{% else %}{% blocktranslate trimmed with time=item.minutes|duration org=item.org_name %}{{ time }} verified with {{ org }}.{% endblocktranslate %}{% endif %}</p>
+    <small><time datetime="{{ item.when|date:'c' }}">{{ item.when|date:"DATE_FORMAT" }}</time></small>
+  </div>
+  {% elif item.kind == "nonprofit" %}
+  <div class="feed-who"><span class="avatar" aria-hidden="true">{{ item.org_name|initials }}</span><a class="feed-name" href="{{ item.event.org.get_absolute_url }}">{{ item.org_name }}</a></div>
+  <div class="feed-body">
+    <p>{% blocktranslate trimmed with title=item.event.title %}Volunteers wanted: {{ title }}{% endblocktranslate %}</p>
+    <small>{% include "events/_when.html" with event=item.event %}</small>
+    {% if item.more %}<small>{% blocktranslate trimmed with count=item.more %}More days from this nonprofit: {{ count }}{% endblocktranslate %}</small>{% endif %}
+    <a class="feed-link" href="{{ item.event.get_absolute_url }}">{% translate "See the volunteer day" %}</a>
+  </div>
+  {% else %}
+  <div class="feed-who"><span class="avatar" aria-hidden="true">BV</span><span class="feed-name">{% translate "Better Volunteer" %}</span></div>
+  <div class="feed-body">
+    <p>{% blocktranslate trimmed with number=item.level.number fruit=item.level.fruit_name %}You reached level {{ number }}: {{ fruit }}. Congratulations!{% endblocktranslate %}</p>
+    {% include "levels/_badge.html" with level=item.level locked=False %}
+    <small><time datetime="{{ item.when|date:'c' }}">{{ item.when|date:"DATE_FORMAT" }}</time></small>
+  </div>
+  {% endif %}
+</li>

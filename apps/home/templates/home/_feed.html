@@ -1,33 +1,16 @@
-{# The feed as speech bubbles with a small round avatar and name: the member's verified hours (blue; entries in a row with one nonprofit share a bubble), open volunteer days from nonprofits (purple; one bubble per nonprofit) and level-ups (celebratory). #}
-{% load i18n home hours %}
+{# The member home feed as v3 list rows with a small round avatar and name: the member's verified hours (entries in a row with one nonprofit share a row), open volunteer days from nonprofits (one row per nonprofit) and level-ups. The first three rows show; the rest sit behind "Show earlier updates"; the list ends with "You are caught up". #}
+{% load i18n %}
 <section class="home-centre home-feed" aria-labelledby="feed-title">
   <h2 id="feed-title">{% translate "Your community" %}</h2>
-  {% if home.feed %}<ol class="feed">
-    {% for item in home.feed %}<li class="feed-item is-{{ item.kind }}{% if item.level %} level-{{ item.level.number }}{% endif %}">
-      {% if item.kind == "member" %}
-      <div class="feed-who"><span class="avatar" aria-hidden="true">{% with letters=user.display_name|initials %}{% if letters %}{{ letters }}{% else %}{% include "core/_icon.html" with name="user" %}{% endif %}{% endwith %}</span><span class="feed-name">{% if user.display_name %}{{ user.display_name }}{% else %}{% translate "You" %}{% endif %}</span></div>
-      <div class="bubble">
-        <p>{% if item.entries > 1 %}{% blocktranslate trimmed with time=item.minutes|duration org=item.org_name count=item.entries %}{{ time }} verified with {{ org }} in {{ count }} entries.{% endblocktranslate %}{% else %}{% blocktranslate trimmed with time=item.minutes|duration org=item.org_name %}{{ time }} verified with {{ org }}.{% endblocktranslate %}{% endif %}</p>
-        <p class="bubble-when"><time datetime="{{ item.when|date:'c' }}">{{ item.when|date:"DATE_FORMAT" }}</time></p>
-      </div>
-      {% elif item.kind == "nonprofit" %}
-      <div class="feed-who"><span class="avatar avatar-org" aria-hidden="true">{{ item.org_name|initials }}</span><a class="feed-name" href="{{ item.event.org.get_absolute_url }}">{{ item.org_name }}</a></div>
-      <div class="bubble">
-        <p>{% blocktranslate trimmed with title=item.event.title %}Volunteers wanted: {{ title }}{% endblocktranslate %}</p>
-        <p class="bubble-when">{% include "events/_when.html" with event=item.event %}</p>
-        {% if item.more %}<p class="bubble-when">{% blocktranslate trimmed with count=item.more %}More days from this nonprofit: {{ count }}{% endblocktranslate %}</p>{% endif %}
-        <a class="bubble-link" href="{{ item.event.get_absolute_url }}">{% translate "See the volunteer day" %}</a>
-      </div>
-      {% else %}
-      <div class="feed-who"><span class="avatar avatar-bv" aria-hidden="true">BV</span><span class="feed-name">{% translate "Better Volunteer" %}</span></div>
-      <div class="bubble">
-        <p>{% blocktranslate trimmed with number=item.level.number fruit=item.level.fruit_name %}You reached level {{ number }}: {{ fruit }}. Congratulations!{% endblocktranslate %}</p>
-        {% include "levels/_badge.html" with level=item.level locked=False %}
-        <p class="bubble-when"><time datetime="{{ item.when|date:'c' }}">{{ item.when|date:"DATE_FORMAT" }}</time></p>
-      </div>
-      {% endif %}
-    </li>{% endfor %}
-  </ol>{% else %}<div class="empty" role="status">
+  {% if home.feed %}<ol class="list-rows feed">
+    {% for item in home.feed|slice:":3" %}{% include "home/_feed_row.html" %}{% endfor %}
+  </ol>
+  {% if home.feed|length > 3 %}<details class="disclosure feed-more"><summary>{% translate "Show earlier updates" %}</summary>
+    <ol class="list-rows feed">
+      {% for item in home.feed|slice:"3:" %}{% include "home/_feed_row.html" %}{% endfor %}
+    </ol>
+  </details>{% endif %}
+  <p class="caught-up">{% include "core/_icon.html" with name="check" %}{% translate "You are caught up" %}</p>{% else %}<div class="empty" role="status">
     {% include "core/_icon.html" with name="people" %}
     <h3>{% translate "Nothing here yet" %}</h3>
     <p>{% translate "Join a volunteer day. Your verified hours, level-ups and open days from nonprofits appear here." %}</p>
