@@ -1,0 +1,154 @@
+#
+msgid ""
+msgstr ""
+"Language: hi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/waivers/rules.py
+msgid "Read and accept this day's waiver before you join."
+msgstr ""
+
+#: apps/waivers/rules.py
+msgid "Only an owner or an admin can change the waiver."
+msgstr ""
+
+#: apps/waivers/rules.py
+msgid "Write a title and the waiver text."
+msgstr ""
+
+#: apps/waivers/rules.py
+msgid "The title or the text is too long."
+msgstr ""
+
+#: apps/waivers/rules.py
+msgid "Publish a waiver before a day can require it."
+msgstr ""
+
+#: apps/waivers/rules.py
+msgid "The waiver changed. Read the new version and accept it."
+msgstr ""
+
+#: apps/waivers/rules.py
+msgid "Type your full name."
+msgstr ""
+
+#: apps/waivers/rules.py
+msgid "Type today's date."
+msgstr ""
+
+#: apps/waivers/teamviews.py
+msgid "Version %(number)d is now the current waiver."
+msgstr ""
+
+#: apps/waivers/templates/waivers/_panel.html
+msgid "You accepted this day's waiver."
+msgstr ""
+
+#: apps/waivers/templates/waivers/_panel.html
+msgid "This day asks you to read and accept a waiver before you join."
+msgstr ""
+
+#: apps/waivers/templates/waivers/_panel.html
+msgid "Read and accept the waiver"
+msgstr ""
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Waiver text"
+msgstr ""
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "You accepted this version."
+msgstr ""
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Your full name"
+msgstr ""
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Today's date"
+msgstr ""
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Typing your name and the date is your signature. It is saved with this version of the waiver and appears in your data download."
+msgstr ""
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "I accept this waiver"
+msgstr ""
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Back to the volunteer day"
+msgstr ""
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "%(name)s asks every volunteer to accept this waiver (version %(number)s) before joining {{ event.title }}."
+msgstr ""
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Waiver"
+msgstr ""
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Write a waiver and choose the days that need it. A volunteer accepts the current version, with a typed full name and date, before joining. A new version asks everyone again. Earlier versions and their acceptances are kept."
+msgstr ""
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Publish a new version"
+msgstr ""
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Title"
+msgstr ""
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Text"
+msgstr ""
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Publish"
+msgstr ""
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Versions"
+msgstr ""
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Current"
+msgstr ""
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "No waiver yet."
+msgstr ""
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Upcoming days"
+msgstr ""
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Needs the waiver"
+msgstr ""
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Stop requiring"
+msgstr ""
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Require the waiver"
+msgstr ""
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "No upcoming days."
+msgstr ""
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Back to the dashboard"
+msgstr ""
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Version %(number)s: %(title)s (%(when)s), accepted by %(count)s."
+msgstr ""
+
+#: apps/waivers/views.py
+msgid "Thank you. You accepted the waiver. Tap Join to take your place."
+msgstr ""

@@ -1,6 +1,6 @@
 {# A volunteer day: when and where, places left, one primary action (join, add to calendar, or log in to join), and JobPosting markup. #}
 {% extends "core/base.html" %}
-{% load i18n static checkin sponsored_items crew_parts belonging_parts socials_parts %}
+{% load i18n static checkin sponsored_items crew_parts belonging_parts socials_parts waiver_parts %}
 {% block title %}{{ event.title }} · {{ event.org.name }} · {{ block.super }}{% endblock %}
 {% block description %}{{ event.org.name }}: {{ event.description|default:event.title|truncatechars:150 }}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'checkin/checkin.css' %}">{% crew_styles %}{% belonging_styles %}{% socials_styles %}{% endblock %}
@@ -24,6 +24,7 @@
 </section>
 {% sponsored_day event css="day-notice" %}
 {% crew_panel event %}
+{% waiver_panel event %}
 {% belonging_panel event %}
 {% social_panel event %}
 {% if not event.org.is_approved %}<p class="day-notice" role="status">{% translate "Only your team can see this page until your organization is approved." %}</p>{% endif %}

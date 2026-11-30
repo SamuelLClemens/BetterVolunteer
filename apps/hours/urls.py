@@ -2,11 +2,12 @@
 
 from django.urls import path
 
-from . import history, reportviews, unclaimed, verify, views
+from . import history, mydownload, reportviews, unclaimed, verify, views
 
 app_name = "hours"
 urlpatterns = [
     path("hours/", views.mine, name="mine"),
+    path("hours/download.csv", mydownload.download, name="download"),
     path("hours/new/", views.new, name="new"),
     path("hours/<int:pk>/", history.detail, name="detail"),
     path("hours/<int:pk>/edit/", history.edit, name="edit"),
