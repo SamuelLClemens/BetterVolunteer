@@ -79,7 +79,7 @@ Organizations that already run open volunteer days, as OneDay does, bring both s
 ## First messages (English; Claude writes the Hebrew and builds each one from the sheet)
 Send each one person to person from the domain mailbox, never to a bought or scraped list. Israel's anti-spam rule (Communications Law, section 30A) is stricter than the US CAN-SPAM Act; legal item 87 covers bulk invitations, and counsel should also confirm these one-to-one messages.
 
-Message 2 does not say that a company can see its own team's hours: no company view of a team exists in the code (checked 2026-11-13; every use of "team" there means a nonprofit's own staff). Slice BZ2 (company volunteering, `docs/SPRINT.md`) is the planned work; add the clause only after it ships.
+Message 2 does not say that a company can see its own team's hours. On 2026-11-13 no company view of a team existed in the code (every use of "team" there meant a nonprofit's own staff). Slice BZ2 (company volunteering) merged on 2026-11-25 (pull request 191), but its five switches in `data/company.json` are all OFF, so the clause stays out. Add it only once company team numbers (`team_enabled`) and joining by work email (`join_enabled`) are both ON and the items their rows name in `docs/SWITCHES.md` are settled; word it to match what that view shows: counts only, never a name, and "Fewer than 10" for any figure under 10 people.
 
 1. Organizer of open volunteer days
    > Subject: More people at your volunteer days, every hour verified
