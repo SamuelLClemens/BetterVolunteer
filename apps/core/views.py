@@ -1,4 +1,4 @@
-"""Core views: the health check used by hosting and uptime monitors, the web app manifest (home-screen name and icons), robots.txt and the sitemap, the country switch, the branded 404 handler and the staff-only style guide."""
+"""Core views: the health check used by hosting and uptime monitors, the web app manifest (home-screen name, identity and icons), robots.txt and the sitemap, the country switch, the branded 404 handler and the staff-only style guide."""
 
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
@@ -30,6 +30,8 @@ def manifest(request):
         "name": "Better Volunteer",
         "short_name": "Better Volunteer",
         "description": "A network of volunteers, nonprofits and businesses empowering community service",
+        "id": "/",  # the identity of every copy saved before this key existed (its start address was always "/"): never change it
+        "lang": "en",
         "start_url": "/",
         "scope": "/",
         "display": "standalone",
@@ -42,6 +44,14 @@ def manifest(request):
                 "type": "image/png",
             }
             for size in (192, 512)
+        ]
+        + [  # a full-bleed version for the round and squircle masks of Android (the logo sits inside the safe middle)
+            {
+                "src": static("core/img/icon-maskable-512.png"),
+                "sizes": "512x512",
+                "type": "image/png",
+                "purpose": "maskable",
+            }
         ],
     }
     return JsonResponse(

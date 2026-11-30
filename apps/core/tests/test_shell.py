@@ -62,4 +62,4 @@ def test_security_headers(client):
 def test_pages_carry_no_inline_styles_or_scripts(client):
     html = client.get("/en/").content.decode()
     assert " style=" not in html
-    assert "<script" not in html
+    assert "<script" not in html.replace("<script src=", "")

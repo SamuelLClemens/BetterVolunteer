@@ -82,3 +82,39 @@
   color: var(--text-muted);
   text-align: center;
 }
+
+.footer-version {
+  color: var(--text-muted, var(--text));
+  font-size: var(--fs-0, 0.8125rem);
+}
+
+/* The update button (slice F1): above the phone bar, never covering a form; hidden until app.js finds a new release. */
+.update-banner {
+  position: fixed;
+  inset-inline: var(--s-3);
+  inset-block-end: calc(var(--bottombar-h, 0px) + env(safe-area-inset-bottom) + var(--s-3));
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 6px 20px -8px light-dark(oklch(0.25 0.03 258 / 0.4), oklch(0 0 0 / 0.7));
+}
+
+.update-banner[hidden] {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .update-banner {
+    inset-block-end: var(--s-4);
+    inset-inline: auto var(--s-4);
+    max-inline-size: 24rem;
+  }
+}
