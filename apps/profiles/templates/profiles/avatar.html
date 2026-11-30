@@ -1,0 +1,24 @@
+{# Build your avatar (AV1): five choices (skin tone, hair, face, accessories, background) in one plain form with no JavaScript; the picture above is the one saved now, drawn on the server from our own CC0 parts. Signed in, the member's own, noindex. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Build your avatar" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'profiles/profile.css' %}"><link rel="stylesheet" href="{% static 'profiles/look.css' %}"><link rel="stylesheet" href="{% static 'profiles/avatar.css' %}">{% endblock %}
+{% block main_class %}look-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow"><a href="{% url 'profiles:look' %}#avatar">{% translate "Lay out your profile" %}</a></p>
+  <h1 id="page-title">{% translate "Build your avatar" %}</h1>
+  <p class="lead">{% translate "Pick a skin tone, hair, a face, accessories and a background. The drawing is made here from open parts; no photo and no upload is needed." %}</p>
+</section>
+<section class="section profile-section" aria-labelledby="avatar-build-title">
+  <h2 id="avatar-build-title">{% translate "Your avatar" %}</h2>
+  <form class="card look-form avatar-form" method="post" action="{% url 'profiles:avatar_save' %}">{% csrf_token %}
+    <div class="avatar-preview" role="img" aria-label="{% if has_avatar %}{% translate 'Your saved avatar' %}{% else %}{% translate 'You have not saved an avatar yet' %}{% endif %}">{% if built %}{{ built }}{% endif %}</div>
+    {% for row in rows %}<p class="avatar-field"><label for="av-{{ row.key }}">{{ row.title }}</label>
+      <select id="av-{{ row.key }}" name="{{ row.key }}">{% for name, label, on in row.choices %}<option value="{{ name }}"{% if on %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></p>{% endfor %}
+    <button class="btn btn-primary" type="submit">{% translate "Save avatar" %}</button>
+  </form>
+  <p class="help">{% translate "It shows where your photo goes, to whoever may see your photo. The guide pose, when you choose one, comes first." %} <a href="{% url 'profiles:look' %}#avatar">{% translate "Back to the layout" %}</a></p>
+</section>
+{% endblock %}

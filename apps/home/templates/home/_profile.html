@@ -3,7 +3,7 @@
 <section class="home-centre home-profile{% if standing.level.number %} level-{{ standing.level.number }}{% endif %}" aria-labelledby="page-title">
   <div class="home-cover" aria-hidden="true"></div>
   <div class="home-who">
-    <span class="avatar avatar-lg" aria-hidden="true">{% with letters=user.display_name|initials %}{% if letters %}{{ letters }}{% else %}{% include "core/_icon.html" with name="user" %}{% endif %}{% endwith %}</span>
+    <span class="avatar avatar-lg" aria-hidden="true">{% if built %}{% include "profiles/_built.html" %}{% else %}{% with letters=user.display_name|initials %}{% if letters %}{{ letters }}{% else %}{% include "core/_icon.html" with name="user" %}{% endif %}{% endwith %}{% endif %}</span>
     <h1 id="page-title">{% if user.display_name %}{{ user.display_name }}{% else %}{% translate "Welcome to Better Volunteer" %}{% endif %}</h1>
     <a class="home-gear" href="{% url 'accounts:settings' %}" aria-label="{% translate 'Settings' %}">{% include "core/_icon.html" with name="gear" %}</a>
   </div>
