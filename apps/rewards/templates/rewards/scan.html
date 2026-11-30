@@ -1,6 +1,6 @@
 {# Scan: paste or open a member's card, see Active or not, and record the discount with an optional purchase total. An expired, unknown or Not active card is refused. Every team member may scan; the page lists what was recorded, never who. #}
 {% extends "core/base.html" %}
-{% load i18n static %}
+{% load i18n static benefits %}
 {% block title %}{% translate "Scan a member card" %} · {{ org.name }} · {{ block.super }}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'levels/ladder.css' %}"><link rel="stylesheet" href="{% static 'rewards/perks.css' %}">{% endblock %}
 {% block content %}
@@ -50,6 +50,7 @@
   {% endif %}
 </section>
 
+{% vouchers_are_on as vouchers_on %}{% if vouchers_on %}<p class="help">{% translate "A member with a voucher from one of your offers?" %} <a href="{% url 'benefits:redeem' %}">{% translate "Record a voucher" %}</a></p>{% endif %}
 <section class="section" aria-labelledby="recent-title">
   <h2 id="recent-title" class="recent-title">{% translate "Recorded lately" %}</h2>
   {% if recent %}

@@ -18,6 +18,7 @@
     <p>{{ card.offer.business.name }}{% if card.value %} · <bdi>{{ card.value }}</bdi>{% endif %}</p>
     <p>{% blocktranslate trimmed with day=card.use_by %}Show this at the counter by {{ day }}.{% endblocktranslate %}</p>
     <details class="disclosure"><summary>{% translate "Terms" %}</summary><p>{{ card.offer.terms|linebreaksbr }}</p></details>
+    {% if vouchers_on %}<div class="actions"><a class="btn btn-primary" href="{% url 'benefits:voucher' pk=card.hold.pk %}">{% translate "Show the voucher" %}</a></div>{% endif %}
   </article>{% endfor %}
   {% if section.open %}<div class="card for-you-card">
     <h3>{% blocktranslate trimmed count counter=section.open %}{{ counter }} offer is open to you{% plural %}{{ counter }} offers are open to you{% endblocktranslate %}</h3>

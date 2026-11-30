@@ -1,0 +1,40 @@
+{# Redeem a voucher (D3): a team member of the business pastes a code or opens a QR link, sees the offer and records it as used, once. Never shows who the member is. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Record a voucher" %} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'levels/ladder.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head for-businesses" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Vouchers" %}</p>
+  <h1 id="page-title">{% translate "Record a voucher" %}</h1>
+</section>
+
+<section class="section verify" aria-live="polite">
+  {% if bad %}<div class="card verdict verdict-bad" role="alert"><p class="verdict-state">{% translate "Not a valid voucher" %}</p><p>{% translate "This code was not recognised. Check that the whole link or code was copied, or ask the member to open their voucher again." %}</p></div>{% endif %}
+  {% if hold %}
+  {% if state == "ready" and not own %}
+  <div class="card verdict verdict-valid">
+    <p class="verdict-note">{% translate "Valid voucher" %}</p>
+    <p class="verdict-state">{{ offer.title }}</p>
+    <p>{{ offer.business.name }}{% if card.value %} · <bdi>{{ card.value }}</bdi>{% endif %}</p>
+    <p class="verdict-note">{% blocktranslate trimmed with day=card.use_by %}Give this to the member, then record it. Valid until {{ day }}.{% endblocktranslate %}</p>
+    <details class="disclosure"><summary>{% translate "Terms" %}</summary><p>{{ offer.terms|linebreaksbr }}</p></details>
+    <form class="form" method="post" action="{% url 'benefits:redeem_unit' token=token %}">{% csrf_token %}<div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Record as used" %}</button></div></form>
+  </div>
+  {% elif own %}
+  <div class="card verdict verdict-bad" role="alert"><p class="verdict-state">{% translate "Your own voucher" %}</p><p>{% translate "You cannot record your own voucher." %}</p></div>
+  {% elif state == "used" %}
+  <div class="card verdict verdict-bad" role="alert"><p class="verdict-state">{% translate "Already used" %}</p><p>{% translate "This voucher was already used. Nothing was recorded." %}</p></div>
+  {% else %}
+  <div class="card verdict verdict-bad" role="alert"><p class="verdict-state">{% translate "Ended" %}</p><p>{% translate "This voucher is past its use-by time. Nothing was recorded." %}</p></div>
+  {% endif %}
+  {% endif %}
+  {% if not hold or state != "ready" or own %}
+  <form class="form verify-form" method="get" action="{% url 'benefits:redeem' %}">
+    <div class="field"><label for="code">{% translate "Voucher code or link" %}</label><input id="code" name="code" type="text" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" required></div>
+    <p class="help">{% translate "Or open the member's QR code with your phone's camera while you are signed in here." %}</p>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Check the voucher" %}</button></div>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}
