@@ -1,0 +1,29 @@
+/* The link-preview picture and the LinkedIn link on the owner's share section (C10b): the generated picture shown at the size a visitor's chat or feed shows it, with what it holds written beneath, then the Add to profile link and its fine print (logical properties only). */
+.share-picture {
+  display: grid;
+  gap: var(--s-2);
+  max-inline-size: 26rem;
+  margin: var(--s-4) auto 0;
+}
+
+.share-picture img {
+  inline-size: 100%;
+  block-size: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.share-picture figcaption,
+.share-linkedin p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-1);
+}
+
+.share-linkedin {
+  display: grid;
+  gap: var(--s-2);
+  justify-items: start;
+  max-inline-size: 26rem;
+  margin: var(--s-4) auto 0;
+}
