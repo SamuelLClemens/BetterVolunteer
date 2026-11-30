@@ -1,4 +1,4 @@
-"""Guard (owner's ruling of 2026-11-30, legal item 554): no volunteer hour is ever given a money value, on a profile, on the Impact page or in the data files."""
+"""Guard (owner's ruling of 2026-11-30, legal item 554): the site gives no volunteer hour a money value of its own on a profile, on the Impact page or in the data files (a business's own pledge per hour, BZ2, is item 555 and stays separate)."""
 
 import json
 from pathlib import Path

@@ -1,4 +1,4 @@
-"""What the public Impact and Donate page prints for one country (DN1): each total as a figure or "Fewer than 10", the partner counts and the Donate button's state. The floor is the staff page's (rules.py): no number under ten is printed. No hour is given a money value here or anywhere (the owner's ruling of 2026-11-30; legal item 554)."""
+"""What the public Impact and Donate page prints for one country (DN1): each total as a figure or "Fewer than 10", the partner counts and the Donate button's state. The floor is the staff page's (rules.py): no number under ten is printed. No hour is given a money value here (the owner's ruling of 2026-11-30; legal item 554; a business's own pledge per hour is separate, item 555)."""
 
 from dataclasses import asdict, dataclass
 
