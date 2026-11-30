@@ -1,12 +1,16 @@
 """The sandbox pages: banner and noindex everywhere, robots.txt, Sign in as for every test person with one tap and a private link, the Outbox, the Clock and Reset."""
 
+import re
+from pathlib import Path
+
 import pytest
 from django.core import mail as django_mail
 from django.core.management import call_command
 
 from apps.sandbox import signing
 from apps.sandbox.models import SandboxEmail
-from apps.sandbox.people import PEOPLE
+from apps.sandbox.named import NAMED
+from apps.sandbox.people import BY_KEY, PEOPLE
 
 pytestmark = pytest.mark.django_db
 
@@ -43,7 +47,31 @@ def test_a_private_link_signs_in_and_a_forged_one_is_404(seeded, web):
 def test_the_page_lists_every_person_and_the_waiting_teen(seeded, web):
     html = web.get("/sandbox/").content.decode()
     assert all(p.name in html for p in PEOPLE)
-    assert "Teen volunteer, 16" in html and "PV1" in html
+    assert "Teen volunteer, 16" in html and "no slice stores an age" in html
+
+
+def test_the_page_lists_the_supporting_people_the_test_lines_name(seeded, web):
+    html = web.get("/sandbox/").content.decode()
+    assert all(BY_KEY[key].name in html for key in NAMED)
+    assert html.count("Supporting people:") == 1
+
+
+@pytest.mark.parametrize("key", list(NAMED))
+def test_one_tap_signs_in_each_supporting_person(seeded, web, key):
+    response = web.post("/sandbox/in/", {"person": key}, follow=True)
+    assert response.status_code == 200
+    assert response.context["user"].email == BY_KEY[key].email
+
+
+def test_every_name_the_test_list_signs_in_as_is_on_the_page(seeded, web):
+    """docs/TESTING.md says "Sign in as <Name>": each first name must be a person the page offers (Dana's own name is in Hebrew letters)."""
+    text = (Path(__file__).resolve().parents[3] / "docs" / "TESTING.md").read_text()
+    names = set(re.findall(r"Sign in as ([A-Z][a-z]+)", text))
+    html = web.get("/sandbox/").content.decode()
+    offered = {p.name.split()[0] for p in PEOPLE} | {BY_KEY[k].name.split()[0] for k in NAMED}
+    offered.add("Dana")
+    assert not names - offered, f"in docs/TESTING.md, not on the page: {sorted(names - offered)}"
+    assert "Dana Cohen" in html
 
 
 def test_no_email_leaves_the_sandbox(seeded, web, monkeypatch):

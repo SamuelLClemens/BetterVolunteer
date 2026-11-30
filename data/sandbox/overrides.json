@@ -1,6 +1,12 @@
 {
-  "_about": "Slice SB1 (apps/sandbox/overrides.py): the held switches the sandbox forces ON, applied by the data loader only while config/settings/sandbox.py is the settings module (BV_SANDBOX). force_on maps a data file name to the switch paths (dots walk into nested objects) that are set to true. intentionally_excluded lists every other true/false value in data/*.json with the reason it stays as it is; apps/sandbox/tests/test_overrides.py fails for a value that is in neither list, so a later slice that adds a switch must place it here. environment holds the switches that are settings, read by config/settings/sandbox.py. Never force payment, sponsor ads or ad-free membership. The two sponsored switches of revenue.json (days and quests, slice BZ3) are forced ON because the sandbox shows made-up sponsors only: apps/sponsors/sponsored.py waives ads_enabled under BV_SANDBOX, never on a live site.",
+  "_about": "Slice SB1 (apps/sandbox/overrides.py): `set` holds made-up sample content for a page that stays hidden without it (RH1: the About page, so the explainer of TR3 can be tried; Contact stays hidden, it needs an address). the held switches the sandbox forces ON, applied by the data loader only while config/settings/sandbox.py is the settings module (BV_SANDBOX). force_on maps a data file name to the switch paths (dots walk into nested objects) that are set to true. intentionally_excluded lists every other true/false value in data/*.json with the reason it stays as it is; apps/sandbox/tests/test_overrides.py fails for a value that is in neither list, so a later slice that adds a switch must place it here. environment holds the switches that are settings, read by config/settings/sandbox.py. Never force payment, sponsor ads or ad-free membership. The two sponsored switches of revenue.json (days and quests, slice BZ3) are forced ON because the sandbox shows made-up sponsors only: apps/sponsors/sponsored.py waives ads_enabled under BV_SANDBOX, never on a live site.",
   "environment": {"INVITE_ONLY": false, "NONPROFIT_OPEN": true, "HOURS_REPORT_OPEN": true},
+  "set": {
+    "about": {
+      "about.mission": {"en": "We help neighbours find a place to give their time, and we thank them for it."},
+      "about.people": [{"name": "Sample Person", "role": {"en": "Founder"}}]
+    }
+  },
   "force_on": {
     "about": ["about.enabled", "contact.enabled"],
     "app": ["offline_card_enabled"],
