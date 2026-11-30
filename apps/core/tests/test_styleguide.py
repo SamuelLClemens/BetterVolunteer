@@ -49,7 +49,7 @@ def test_staff_see_every_mode_and_the_page_is_not_indexed(client, staff, url):
 
 def test_the_page_has_no_inline_styles_or_scripts(client, staff, url):
     html = client.get(url).content.decode()
-    assert " style=" not in html and "<script" not in html
+    assert " style=" not in html and "<script" not in html.replace("<script src=", "")
 
 
 def test_every_swatch_token_is_painted_and_has_both_themes():

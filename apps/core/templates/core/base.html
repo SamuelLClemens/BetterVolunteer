@@ -1,4 +1,4 @@
-{# Page skeleton: language and text direction, the title and description (written once, reused by the preview tags), the canonical link and the live-language versions (a draft language says noindex instead), Open Graph and Twitter tags (a page may replace the `social` block), the icon and app name for a saved home-screen shortcut, a meta block for pages that add tags, shell, messages, the content block and page scripts. #}
+{# Page skeleton: language and text direction, the title and description (written once, reused by the preview tags), the canonical link and the live-language versions (a draft language says noindex instead), Open Graph and Twitter tags (a page may replace the `social` block), the icon and app name for a saved home-screen shortcut, a meta block for pages that add tags, shell, messages, the content block, the update button and app script (slice F1) and page scripts. #}
 {% load static i18n capture %}{% get_current_language as LANG %}{% get_current_language_bidi as RTL %}
 <!doctype html>
 <html lang="{{ LANG }}" dir="{% if RTL %}rtl{% else %}ltr{% endif %}">
@@ -53,13 +53,15 @@
   <link rel="stylesheet" href="{% static 'css/forms.css' %}">
   {% block styles %}{% endblock %}
 </head>
-<body{% if nav_bar %} class="has-bar"{% endif %} data-track="{{ track }}">
+<body{% if nav_bar %} class="has-bar"{% endif %} data-track="{{ track }}" data-release="{{ release }}" data-card-member="{{ card_member }}" data-card-url="{{ card_url }}">
   <a class="skip-link" href="#main">{% translate "Skip to content" %}</a>
   {% include "core/_header.html" %}
   {% include "core/_messages.html" %}
   <main id="main" tabindex="-1" class="{% block main_class %}{% endblock %}">{% block content %}{% endblock %}</main>
   {% include "core/_footer.html" %}
   {% include "core/_bottombar.html" %}
+  {% include "core/_update.html" %}
+  <script src="{% static 'core/app.js' %}" defer></script>
   {% block scripts %}{% endblock %}
   {% include "core/_counter.html" %}
 </body>

@@ -7,6 +7,7 @@ from django.contrib import admin
 from django.urls import include, path
 
 from apps.accounts.urls import allauth_urlpatterns
+from apps.core.app_views import service_worker, version
 from apps.core.views import health, manifest, market, robots, sitemap
 from apps.credentials import views as credentials
 from apps.levels import views as levels
@@ -23,6 +24,10 @@ urlpatterns = [
     path(
         "manifest.webmanifest", manifest, name="manifest"
     ),  # the saved home-screen name and icons: no language prefix
+    path(
+        "sw.js", service_worker, name="service_worker"
+    ),  # the service worker: site root so its scope is the whole site
+    path("version.json", version, name="version"),  # the release this server runs
     path("robots.txt", robots, name="robots"),  # what search engines may not read, and the sitemap
     path("sitemap.xml", sitemap, name="sitemap"),  # the public pages in the live languages
     path(
