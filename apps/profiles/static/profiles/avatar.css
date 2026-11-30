@@ -1,0 +1,48 @@
+/* The built avatar (AV1): the round frame the drawing sits in on the profile and member home, the five backgrounds (tokens, light and dark) and the builder page (logical properties only). */
+
+.avatar-built {
+  display: block;
+  flex: none;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.avatar-art {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.av-bg-sky { fill: color-mix(in oklch, var(--c-sky) 45%, var(--surface)); }
+.av-bg-sage { fill: color-mix(in oklch, var(--c-green) 35%, var(--surface)); }
+.av-bg-sand { fill: color-mix(in oklch, var(--c-sand) 60%, var(--surface)); }
+.av-bg-rose { fill: color-mix(in oklch, var(--c-cape) 30%, var(--surface)); }
+.av-bg-lilac { fill: color-mix(in oklch, var(--c-purple) 30%, var(--surface)); }
+.av-bg-slate { fill: color-mix(in oklch, var(--c-navy) 35%, var(--surface)); }
+
+.avatar-preview {
+  inline-size: 9rem;
+  block-size: 9rem;
+  margin-block-end: var(--s-3);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-2);
+}
+
+.avatar-field {
+  display: grid;
+  gap: var(--s-1);
+  max-inline-size: 22rem;
+}
+
+.avatar-field select {
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--s-2);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
