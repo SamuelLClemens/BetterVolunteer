@@ -1,0 +1,27 @@
+{# The money donation page (BZ8b scaffold). It exists only while every layer of the gate in giving/pay.py is open; otherwise the address answers 404. No card or bank field here: the provider's page or the browser wallet sheet takes them. The wallet button ships hidden and wallet.js shows it only when the browser can pay. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Give a donation" %} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'giving/donate.css' %}">{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Give a donation" %}</h1>
+<section class="panel" aria-labelledby="donate-title">
+  <h2 id="donate-title">{% translate "Your gift" %}</h2>
+  <p>{% translate "A donation buys nothing. It does not change your level, your badges or what you can use, and it is not tied to any volunteer activity." %}</p>
+  {% if errors %}<ul class="errorlist" role="alert">{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+  <form class="form" method="post" action="{% url 'giving:donate_checkout' %}">
+    {% csrf_token %}
+    <label for="donate-amount">{% blocktranslate %}Amount in {{ currency }}{% endblocktranslate %}</label>
+    <input id="donate-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" required aria-describedby="donate-limits">
+    <p id="donate-limits" class="muted">{% blocktranslate %}From {{ min_amount }} to {{ max_amount }} {{ currency }}.{% endblocktranslate %}</p>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">{% translate "Continue to payment" %}</button>
+      {% if wallet %}<button class="btn wallet-pay" type="button" id="wallet-pay" data-methods="{{ methods }}" data-currency="{{ currency }}" data-start="{% url 'giving:wallet_start' %}" data-finish="{% url 'giving:wallet_finish' %}" data-label="{% translate 'Better Volunteer donation' %}" data-thanks="{% translate 'Thank you. Your gift went through.' %}" data-failed="{% translate 'The payment did not go through. Nothing was charged.' %}" hidden>{% translate "Pay with Apple Pay or Google Pay" %}</button>{% endif %}
+    </div>
+    <p id="wallet-status" role="status" class="muted"></p>
+  </form>
+  <p class="muted">{{ receipt_text }}</p>
+</section>
+{% endblock %}
+{% block scripts %}{% if wallet %}<script src="{% static 'giving/wallet.js' %}" defer></script>{% endif %}{% endblock %}

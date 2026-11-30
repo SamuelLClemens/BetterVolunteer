@@ -9,4 +9,5 @@ One record for every promise a business makes, staff approval, the level rule an
 - Page part (`public.py`, `_public.html`): approved, unexpired pledges under "Stated by the business", drawn by `apps/bizpage/public.py` `extras`.
 - Engine: `benefits.Offer.level_rule` (up or exact, `gate.level_fails`) and `claim_mode` (paced or open, unread until BZ5).
 - Guards: `tests/test_no_hours_to_money.py` (rule 1: no hours field or per-hour wording; rule 8: the engine, gate, ranking and tiers never read a pledge).
+- Money donations (BZ8b, OFF, no provider): `pay.py`, `donations.py`, `payviews.py`, `receipt.py`, `Donation`; steps in `docs/DONATE.md`.
 - Notes for the next slices: `NOTES.md`.

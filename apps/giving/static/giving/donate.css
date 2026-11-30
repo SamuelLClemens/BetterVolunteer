@@ -1,0 +1,4 @@
+/* The donate page (BZ8b scaffold): the wallet button stays out of sight until wallet.js proves the browser can pay. */
+.wallet-pay[hidden] { display: none; }
+.wallet-pay { max-inline-size: 100%; }
+#donate-amount { inline-size: 100%; max-inline-size: 16rem; }
