@@ -1,0 +1,5 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "Slice WA1 (apps/social: waconfig.py, wa.py, templatetags/wa_invite.py). enabled: an Invite via WhatsApp button on the member home (invite a friend to join the site) and on an open volunteer day's page (invite a friend to that day). Each button is a plain https://wa.me/?text= address that opens the person's own WhatsApp with a translatable message that holds only the public page address (and, for a day, its public title); the person sends it from their own phone. No WhatsApp Business API, no sending from the site, no phone number or contact list read or stored, nothing billable, no code or name in the address. OFF until legal item 600 in docs/PLAN.md is answered (the sandbox forces it ON).",
+  "enabled": false
+}

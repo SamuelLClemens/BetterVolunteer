@@ -29,6 +29,7 @@
     "explainer": ["enabled"],
     "credentials": ["issue_enabled", "recognition_enabled", "verify_enabled", "minors_enabled"],
     "crews": ["crews_enabled", "buddy_enabled"],
+    "whatsapp_invites": ["enabled"],
     "belonging": ["recaps_enabled", "kudos_enabled", "chat_enabled", "follows_enabled", "going_enabled", "calm_enabled"],
     "memories": ["journal_enabled", "photos_enabled", "sharing_enabled", "year_ago_enabled"],
     "gethelp": ["services_enabled", "search_enabled"],
@@ -42,6 +43,7 @@
     "status": ["reminders_enabled"],
     "goals": ["enabled"],
     "revenue": ["sponsored_days_enabled", "sponsored_quests_enabled", "sponsored_goals_enabled"],
+    "responses": ["inbox_enabled", "nudge_enabled"],
     "registry_lists": ["lists.nces_schools.enabled", "lists.imls_libraries.enabled", "lists.il_authorities.enabled", "lists.il_schools.enabled"],
     "skills": ["checks_enabled"],
     "socials": ["socials_enabled", "alcohol_enabled", "sponsored_enabled"],
@@ -69,6 +71,9 @@
       "plans.1.free_backup": "a plan feature, not a switch",
       "plans.2.free_backup": "a plan feature, not a switch",
       "plans.3.free_backup": "a plan feature, not a switch"
+    },
+    "responses": {
+      "badge_enabled": "the public reply-time line shows an organisation's reply time: OFF until counsel answers legal item 583 and the owner decides"
     },
     "revenue": {
       "ads_enabled": "sponsor slots: money, never ON in the sandbox",
