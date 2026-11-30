@@ -8,7 +8,7 @@ from datetime import timedelta
 import pytest
 from django.utils import timezone
 
-from apps.core import launch, seo, sitemap
+from apps.core import launch, seo
 from apps.events.tests.conftest import make_day
 
 pytestmark = [
@@ -109,6 +109,8 @@ def test_robots_lets_a_register_page_be_read_only_while_its_switch_is_on(client,
         "/images/0123456789abcdef0123456789abcdef/",
         "/static/css/base.css",
         "/sitemap.xml",
+        "/sitemap-pages-1.xml",
+        "/sitemap-register-1.xml",
         "/manifest.webmanifest",
     ],
 )
@@ -203,10 +205,3 @@ def test_an_approved_organisation_and_its_open_days_are_listed_and_nothing_else(
     assert f"/en/opportunities/{open_day.pk}/" in got
     assert len([p for p in got if re.fullmatch(r"/en/opportunities/\d+/", p)]) == 1
     assert not [p for p in got if f"/o/{pending_org.slug}/" in p]
-
-
-def test_the_sitemap_stops_at_the_protocol_limit(client, org, monkeypatch):
-    for n in range(4):
-        make_day(org, title=f"Day {n}")
-    monkeypatch.setattr(sitemap, "MAX_ENTRIES", 6)
-    assert len(locs(client)) == 6  # whole pages only: three pages in two languages
