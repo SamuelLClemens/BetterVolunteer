@@ -118,6 +118,6 @@ def test_the_image_check_runs_only_on_a_pull_request_that_changes_what_the_image
         assert f'- "{path}"' in block, path
 
 
-@pytest.mark.parametrize("name", ["guards.yml", "image.yml"])
-def test_a_check_that_hangs_is_stopped(name):
-    assert "timeout-minutes: 15" in workflow(name)
+@pytest.mark.parametrize(("name", "minutes"), [("guards.yml", 25), ("image.yml", 15)])
+def test_a_check_that_hangs_is_stopped(name, minutes):
+    assert f"timeout-minutes: {minutes}" in workflow(name)
