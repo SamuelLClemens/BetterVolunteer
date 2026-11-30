@@ -19,7 +19,7 @@
   </div>
   {% if linkedin_url %}<div class="share-linkedin">
     <a class="btn btn-ghost" href="{{ linkedin_url }}" target="_blank" rel="noopener noreferrer">{% translate "Add to your LinkedIn profile" %}<span class="visually-hidden"> {% translate "(opens in a new tab)" %}</span></a>
-    <p dir="auto">{% translate "Opens LinkedIn with the form filled in: the Better Volunteer service record, issued by Better Volunteer this month, linking to your public page. LinkedIn receives that title, the month and your page's link, which anyone can already open. You decide there whether to save it." %}</p>
+    <p dir="auto">{% translate "Opens LinkedIn's form for adding a certification. LinkedIn may not fill it in, so you may need to type the details yourself: the Better Volunteer service record, issued by Better Volunteer, linking to your public page. The link carries that title, the month and your page's link, which anyone can already open. You decide there whether to save it." %}</p>
   </div>
   {% endif %}  {% else %}<div class="empty">{% include "core/_icon.html" with name="user" %}<h3>{% translate "Your profile is private" %}</h3>
     <p>{% translate "Make a part Public with the pencil or in Privacy settings, and your link and share card appear here." %}</p></div>{% endif %}
