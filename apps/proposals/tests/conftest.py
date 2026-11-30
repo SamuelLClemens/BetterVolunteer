@@ -36,7 +36,7 @@ def switch_on(monkeypatch):
 
 
 @pytest.fixture
-def adult(volunteer, org):
+def adult(volunteer, org):  # noqa: F811
     """Vera: 18 or older, with 10 verified hours (Active needs 8 in a year)."""
     volunteer.adult_confirmed_at = timezone.now()
     volunteer.save()
@@ -45,7 +45,7 @@ def adult(volunteer, org):
 
 
 @pytest.fixture
-def business(stranger):
+def business(stranger):  # noqa: F811
     shop = orgs.register(stranger, {**DETAILS, "name": "Corner Shop", "kind": "business"})
     orgs.review(shop, "approved", None)
     stranger.adult_confirmed_at = timezone.now()
@@ -84,7 +84,7 @@ def accepted(user, host, mine):
 
 
 @pytest.fixture
-def volunteer_two(second_volunteer):
+def volunteer_two(second_volunteer):  # noqa: F811
     """Walt: an adult who is not the proposer."""
     second_volunteer.adult_confirmed_at = timezone.now()
     second_volunteer.save()

@@ -1,0 +1,246 @@
+#
+msgid ""
+msgstr ""
+"Language: hi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/proposals/forms.py
+msgid "Nonprofit that would host the day"
+msgstr ""
+
+#: apps/proposals/forms.py
+msgid "Propose as"
+msgstr ""
+
+#: apps/proposals/forms.py
+msgid "Myself"
+msgstr ""
+
+#: apps/proposals/forms.py
+msgid "Title"
+msgstr ""
+
+#: apps/proposals/forms.py
+msgid "What volunteers will do"
+msgstr ""
+
+#: apps/proposals/forms.py
+msgid "Time zone of the venue"
+msgstr ""
+
+#: apps/proposals/forms.py
+msgid "Starts"
+msgstr ""
+
+#: apps/proposals/forms.py
+msgid "Ends"
+msgstr ""
+
+#: apps/proposals/forms.py
+msgid "Venue name"
+msgstr ""
+
+#: apps/proposals/forms.py
+msgid "Street address"
+msgstr ""
+
+#: apps/proposals/forms.py
+msgid "City"
+msgstr ""
+
+#: apps/proposals/forms.py
+msgid "Venue pin (latitude, longitude)"
+msgstr ""
+
+#: apps/proposals/forms.py
+msgid "In a maps app, press and hold the venue, then copy the two numbers."
+msgstr ""
+
+#: apps/proposals/forms.py
+msgid "Check-in distance (metres)"
+msgstr ""
+
+#: apps/proposals/forms.py
+msgid "Places"
+msgstr ""
+
+#: apps/proposals/forms.py
+msgid "The place is public and open to anyone (a park, a street, a hall with open doors)."
+msgstr ""
+
+#: apps/proposals/forms.py
+msgid "Your full name"
+msgstr ""
+
+#: apps/proposals/forms.py
+msgid "Typing your name accepts the host statement above. It is saved with its version."
+msgstr ""
+
+#: apps/proposals/forms.py
+msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
+msgstr ""
+
+#: apps/proposals/forms.py
+msgid "The day must end after it starts."
+msgstr ""
+
+#: apps/proposals/forms.py
+msgid "A volunteer day lasts at most 24 hours."
+msgstr ""
+
+#: apps/proposals/forms.py
+msgid "The day must start in the future."
+msgstr ""
+
+#: apps/proposals/rules.py
+msgid "Confirm that you are 18 or older before you take part in this."
+msgstr ""
+
+#: apps/proposals/rules.py
+msgid "You cannot propose a day for this business."
+msgstr ""
+
+#: apps/proposals/rules.py
+msgid "Proposing a day opens once you are an Active member."
+msgstr ""
+
+#: apps/proposals/rules.py
+msgid "You already have %(count)d proposals waiting. Withdraw one or wait for an answer."
+msgstr ""
+
+#: apps/proposals/rules.py
+msgid "Read and tick the risk statement before you join this day."
+msgstr ""
+
+#: apps/proposals/services.py
+msgid "Only a claimed nonprofit can host a proposed day."
+msgstr ""
+
+#: apps/proposals/services.py
+msgid "Type your full name to accept the host statement."
+msgstr ""
+
+#: apps/proposals/services.py
+msgid "The place must be in the host's country."
+msgstr ""
+
+#: apps/proposals/services.py
+msgid "Propose a day that starts later, so the host has time to answer."
+msgstr ""
+
+#: apps/proposals/services.py
+msgid "This proposal cannot be withdrawn."
+msgstr ""
+
+#: apps/proposals/services.py
+msgid "This proposal is not waiting for you."
+msgstr ""
+
+#: apps/proposals/services.py
+msgid "Your role cannot change volunteer days."
+msgstr ""
+
+#: apps/proposals/services.py
+msgid "This day does not ask for a risk statement."
+msgstr ""
+
+#: apps/proposals/services.py
+msgid "This day cannot be reported here."
+msgstr ""
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "You accepted this statement."
+msgstr ""
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "I am 18 or older and I take part at my own risk."
+msgstr ""
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "Accept and join"
+msgstr ""
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "Something wrong with this day? Tell staff (optional)"
+msgstr ""
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "Report this day"
+msgstr ""
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "My proposals"
+msgstr ""
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "Propose a volunteer day"
+msgstr ""
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "Open the day"
+msgstr ""
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "Withdraw"
+msgstr ""
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "You have not proposed a day yet."
+msgstr ""
+
+#: apps/proposals/templates/proposals/propose.html
+msgid "A claimed nonprofit reads your proposal. If it accepts, the day is posted under its name, with its check-in code and its team to verify the hours. You must be 18 or older, and the place must be public."
+msgstr ""
+
+#: apps/proposals/templates/proposals/propose.html
+msgid "Send the proposal"
+msgstr ""
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "Proposed days"
+msgstr ""
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "Accept and host"
+msgstr ""
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "Decline"
+msgstr ""
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "No proposals are waiting."
+msgstr ""
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "Answered"
+msgstr ""
+
+#: apps/proposals/texts.py
+msgid "Host statement (placeholder)"
+msgstr ""
+
+#: apps/proposals/texts.py
+msgid "PLACEHOLDER, pending legal review. I propose this volunteer day as its host. I confirm that the place is public, that I am 18 or older, and that I am responsible for what I describe. Better Volunteer is a marketplace and network that connects people; it does not run, supervise or insure this day."
+msgstr ""
+
+#: apps/proposals/texts.py
+msgid "Taking part (placeholder)"
+msgstr ""
+
+#: apps/proposals/texts.py
+msgid "PLACEHOLDER, pending legal review. I am 18 or older. I take part in this volunteer day at my own risk. Better Volunteer connects people and does not run, supervise or insure the day."
+msgstr ""
+
+#: apps/proposals/views.py
+msgid "Your proposal was sent to the nonprofit."
+msgstr ""
+
+#: apps/proposals/views.py
+msgid "You are signed up."
+msgstr ""
+
+#: apps/proposals/views.py
+msgid "Thank you. This day is hidden while staff look at it."
+msgstr ""

@@ -27,7 +27,7 @@ msgstr "לא חובה. בחרו את התחום שבו היום הזה עוזר.
 
 #: apps/events/forms.py
 msgid "Venue pin (latitude, longitude)"
-msgstr "סימון המקום במפה (קו רוחב, קו אורך)"
+msgstr "סימון המקום (קו רוחב, קו אורך)"
 
 #: apps/events/forms.py
 msgid "In a maps app, press and hold the venue, then copy the two numbers. Or stand at the venue and tap Use my location."
@@ -35,7 +35,7 @@ msgstr "באפליקציית מפות, לחצו לחיצה ארוכה על המ�
 
 #: apps/events/forms.py
 msgid "Check-in distance (metres)"
-msgstr "מרחק צ'ק-אין (במטרים)"
+msgstr "מרחק לכניסה (במטרים)"
 
 #: apps/events/forms.py
 msgid "How close volunteers must be to the pin to check in."
@@ -55,7 +55,7 @@ msgstr "כותרת"
 
 #: apps/events/forms.py
 msgid "What volunteers will do"
-msgstr "מה המתנדבים יעשו"
+msgstr "מה יעשו המתנדבים"
 
 #: apps/events/forms.py
 msgid "Time zone of the venue"
@@ -63,11 +63,11 @@ msgstr "אזור הזמן של המקום"
 
 #: apps/events/forms.py
 msgid "Starts"
-msgstr "התחלה"
+msgstr "מתחיל"
 
 #: apps/events/forms.py
 msgid "Ends"
-msgstr "סיום"
+msgstr "מסתיים"
 
 #: apps/events/forms.py
 msgid "Venue name"
@@ -75,7 +75,7 @@ msgstr "שם המקום"
 
 #: apps/events/forms.py
 msgid "Street address"
-msgstr "כתובת רחוב"
+msgstr "כתובת"
 
 #: apps/events/forms.py
 msgid "City"
@@ -87,15 +87,15 @@ msgstr "מדינה"
 
 #: apps/events/forms.py
 msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
-msgstr "הזינו שני מספרים, לדוגמה 32.0853, 34.7818 (קו רוחב, לאחר מכן קו אורך)."
+msgstr "הזינו שני מספרים כמו 32.0853, 34.7818 (קו רוחב ואחריו קו אורך)."
 
 #: apps/events/forms.py
 msgid "The day must end after it starts."
-msgstr "יום ההתנדבות חייב להסתיים אחרי תחילתו."
+msgstr "היום חייב להסתיים אחרי תחילתו."
 
 #: apps/events/forms.py
 msgid "A volunteer day lasts at most 24 hours."
-msgstr "יום התנדבות נמשך עד 24 שעות לכל היותר."
+msgstr "יום התנדבות נמשך 24 שעות לכל היותר."
 
 #: apps/events/forms.py
 msgid "The day must end in the future."
@@ -103,7 +103,7 @@ msgstr "יום ההתנדבות חייב להסתיים בעתיד."
 
 #: apps/events/forms.py
 msgid "The day must start in the future."
-msgstr "יום ההתנדבות חייב להתחיל בעתיד."
+msgstr "היום חייב להתחיל בעתיד."
 
 #: apps/events/models.py
 msgid "Open"

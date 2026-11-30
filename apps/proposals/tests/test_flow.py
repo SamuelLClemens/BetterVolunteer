@@ -119,10 +119,11 @@ def test_the_path_from_proposal_to_verified_hours(switch_on, adult, org, coordin
 
 
 def test_a_flagged_proposed_day_goes_to_the_coordinator_queue(switch_on, adult, org, coordinator):
-    from apps.checkin.tests.conftest import OUTSIDE
     from datetime import timedelta
 
     from django.utils import timezone
+
+    from apps.checkin.tests.conftest import OUTSIDE
 
     day = accepted(adult, org, member_of(org, coordinator))
     start = timezone.now() - timedelta(hours=2)
