@@ -1,9 +1,9 @@
 {# One recap of a day (SO2): what the day came to, the people met with one-tap kudos, what to do next and who sees this recap. Only its own member opens it. #}
 {% extends "core/base.html" %}
-{% load i18n static tz %}
+{% load i18n static tz socials_parts %}
 {% block title %}{% translate "Your recap" %} · {{ event.title }} · {{ block.super }}{% endblock %}
 {% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'social/social.css' %}"><link rel="stylesheet" href="{% static 'belonging/belonging.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'social/social.css' %}"><link rel="stylesheet" href="{% static 'belonging/belonging.css' %}">{% socials_styles %}{% endblock %}
 {% block main_class %}bl-page{% endblock %}
 {% block content %}
 <section class="page-head" aria-labelledby="page-title">
@@ -27,6 +27,8 @@
   {% elif findable %}<p>{% translate "Nobody you volunteered beside has had their hours verified for this day yet. Come back later: this page fills in." %}</p>
   {% else %}<p>{% translate "Turn on People you may have met to see who you volunteered beside. They see you only if they turn it on too." %} <a href="{% url 'social:people' %}#optin">{% translate "Open People you may have met" %}</a></p>{% endif %}
 </section>
+
+{% social_recap event %}
 
 <section class="section bl-section" aria-labelledby="next-title">
   <h2 id="next-title">{% translate "What next?" %}</h2>
