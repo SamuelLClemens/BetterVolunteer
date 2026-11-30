@@ -1,0 +1,32 @@
+{
+  "displayName": "bv-alert-uptime",
+  "documentation": {
+    "mimeType": "text/markdown",
+    "content": "An uptime check of Better Volunteer has failed from at least two of its three regions for two minutes. Open the site's /health page first. Then read docs/OPS.md, section Monitoring and alerts (SR1)."
+  },
+  "userLabels": {"managed-by": "bv-alerts"},
+  "combiner": "OR",
+  "enabled": true,
+  "notificationChannels": ["__CHANNEL__"],
+  "alertStrategy": {"autoClose": "3600s"},
+  "conditions": [
+    {
+      "displayName": "An uptime check fails from two or more regions",
+      "conditionThreshold": {
+        "filter": "metric.type=\"monitoring.googleapis.com/uptime_check/check_passed\" AND resource.type=\"uptime_url\"",
+        "aggregations": [
+          {
+            "alignmentPeriod": "60s",
+            "perSeriesAligner": "ALIGN_NEXT_OLDER",
+            "crossSeriesReducer": "REDUCE_COUNT_FALSE",
+            "groupByFields": ["resource.label.host", "metric.label.check_id"]
+          }
+        ],
+        "comparison": "COMPARISON_GT",
+        "thresholdValue": 1,
+        "duration": "120s",
+        "trigger": {"count": 1}
+      }
+    }
+  ]
+}
