@@ -17,7 +17,7 @@
 ## Switches (`data/talent.json`, DRAFT)
 - `employer_search_enabled` and `nonprofit_search_enabled` OFF; both ON in the sandbox (`data/sandbox/overrides.json`).
 - DRAFT numbers: `employer_messages_per_day` 10, `invitations_per_week` 3, `results_per_page` 20, `scan_limit` 500. A number that is not a whole number of at least 1 falls back to the default.
-- Questions: items 147 and 148 (wording unchanged), new items 430 to 438 in docs/PLAN.md.
+- Questions: items 147 and 148 (wording unchanged), new items 430 to 439 in docs/PLAN.md.
 
 ## Choices and limits
 - A search builds the record of up to `scan_limit` members (newest choice first) and stops once it has one page plus one; a member beyond that limit is not found (item 433).
@@ -26,7 +26,7 @@
 - Certificates are slice PS1 and are not built, so no result shows one (item 438).
 - No menu item or entry link yet; the pages are OFF. `is_minor` is False for everyone today, so the minor rules are tested with a patch.
 - Sandbox: Sam Seasoned is open to both sides (`apps/sandbox/seeds/s82_talent.py`, no hours added); Maya Park is not.
-- "Reliable" is a skill name (`apps.events.skills`), so an endorsed or declared skill may read "Reliable · 1" on a card. It is the member's endorsement, not RT1's reliability number, which never reaches this app (`tests/test_leaks.py`).
+- "Reliable" is a skill name (`apps.events.skills`), so an endorsed or declared skill may read "Reliable · 1" on a card. It is the member's endorsement, not RT1's reliability number, which never reaches this app (`tests/test_leaks.py` endorses it and sweeps the whole results section; item 439 asks the owner whether it may show).
 - Result lists use `talent-chips` with the shared `.chip` part. `.chips` is styled only in `events.css`, so G11's `_record.html` lists show as plain bullets on the record page (a follow-up for G11, not changed here).
 - Measured 2026-11-30 on the sandbox (switches ON): `/en/` and `/he/` search and member pages at 375 px, no sideways scroll; `scripts/budget.py` LCP 1348 to 1592 ms, CLS 0, page JS 0 KB.
 

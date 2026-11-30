@@ -13,10 +13,12 @@ from apps.ratings.models import CoordinatorRating, VolunteerRecord
 from apps.talent import search
 from apps.talent.search import Filters
 
-from .conftest import opt_in, verified_day
+from .conftest import endorsement, opt_in, verified_day
 
 SECRETS = ("ZEBRAREPLY", "ZEBRADECISION", "ZEBRANOTE")
-WORDS = ("rating", "flag", "reliab")
+# RT1's words: its kinds, its score names and a flag reason. "reliability" is the score; "Reliable" is a skill a member may be
+# endorsed for and choose to show (PLAN item 439), so the tests endorse it and prove the score still never travels.
+WORDS = ("rating", "flag", "reliability", "punctuality", "lateness")
 TALENT = Path(__file__).resolve().parents[1]
 
 
@@ -42,7 +44,8 @@ def rated(org, member, author):
 def results_part(response):
     page = response.content.decode()
     start = page.index('class="talent-results"')
-    return re.sub(r"<[^>]+>", " ", page[start : page.index("</ul>", start)]).lower()
+    end = page.index("</section>", start)  # the whole results section, past every nested list
+    return re.sub(r"<[^>]+>", " ", page[start:end]).lower()
 
 
 def test_no_rating_flag_or_reliability_reaches_a_searcher(
@@ -50,6 +53,7 @@ def test_no_rating_flag_or_reliability_reaches_a_searcher(
 ):
     verified_day(org, member, minutes=600, skill="teaching", causes=("food",))
     rated(org, member, owner)
+    endorsement(org, owner, member, skills=("reliable", "teamwork"))
     opt_in(member, work=True, nonprofits=True, parts=parts.KEYS, area=True, name=True)
     for viewer, organization in ((employer, other_org), (recruiter, org)):
         client.force_login(viewer)
@@ -59,6 +63,7 @@ def test_no_rating_flag_or_reliability_reaches_a_searcher(
         assert all(secret not in page for secret in SECRETS)
         shown = results_part(response)
         assert member.display_name.lower() in shown  # the sweep looked at a real result
+        assert "reliable" in shown  # the endorsed skill the member chose to show (item 439)
         assert all(word not in shown for word in WORDS)
 
 
@@ -67,6 +72,7 @@ def test_a_result_holds_only_the_record_and_never_a_score(
 ):
     verified_day(org, member, minutes=600, skill="teaching")
     rated(org, member, owner)
+    endorsement(org, owner, member, skills=("reliable",))
     opt_in(member, work=True, parts=parts.KEYS)
     results, _more = search.find(other_org, "employer", employer, Filters())
     assert len(results) == 1

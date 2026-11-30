@@ -11,6 +11,6 @@ Members who opt in are found by approved businesses and nonprofits.
 - `config.py`, `data/talent.json`: the two switches and the DRAFT numbers.
 
 Switches (docs/SWITCHES.md): `employer_search_enabled` and `nonprofit_search_enabled` are OFF
-(legal items 147 and 148, owner and legal items 430 to 438).
+(legal items 147 and 148, owner and legal items 430 to 439).
 
 Tests: `uv run pytest apps/talent`. Slice notes: `NOTES.md`.
