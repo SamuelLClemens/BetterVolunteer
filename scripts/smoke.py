@@ -1,8 +1,8 @@
-"""Smoke test for a running site: health check, home pages, translations, static files and security headers. A run.app address is tested through its redirect to the main address; the address of a tagged revision (`<tag>---<service>.run.app`, used by the deploy before traffic moves) is tested as it is."""
+"""Smoke test for a running site: health check, home pages, one page that reads the database, translations, static files and security headers. A run.app address is tested through its redirect to the main address; the address of a tagged revision (`<tag>---<service>.run.app`, used by the deploy before traffic moves) is tested as it is."""
 # Usage: python3 scripts/smoke.py BASE_URL [--forwarded-https] [--host HOST] [--country US|IL]
 #   --forwarded-https  send X-Forwarded-Proto: https, as Cloud Run does; use it against http://localhost.
 #   --host HOST        the instance's own host (slice CS2, for example il.bettervolunteer.org): a run.app address must redirect there and the home page's canonical link must name it.
-#   --country CC       the country this instance serves (BV_COUNTRY): it refuses the other country's form (404) and opens its own. Without these two options the checks are the same 8 (9 on a run.app address) as before.
+#   --country CC       the country this instance serves (BV_COUNTRY): it refuses the other country's form (404) and opens its own. Without these two options there are 9 checks (10 on a run.app address): the 8 of before and the database page below.
 # Used by CI against the built image and by the deploy workflow against the run.app URL. That address answers every page except
 # /health with a 301 to the main address (slice L4), so the pages are tested where the redirect leads and the redirect is one more check.
 
@@ -147,6 +147,10 @@ def run_checks(base, forwarded, host=None, country=None):
         status == 200 and 'dir="rtl"' in hebrew and "עדיף להתנדב" in hebrew,
         "status %s" % status,
     )
+
+    # /health never touches the database, so a database that refuses connections (a Neon quota, 2026-11-26) passed every check above while /en/find/ answered 500.
+    status, _, _ = fetch(base, "/en/find/", forwarded)
+    check("database-backed page (Find)", status == 200, "status %s" % status)
 
     match = re.search(r'href="(/static/[^"]+\.css)"', home)
     if match:

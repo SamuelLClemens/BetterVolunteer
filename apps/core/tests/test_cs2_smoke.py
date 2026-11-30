@@ -49,11 +49,11 @@ def run(monkeypatch, fetch, base, **options):
     return smoke.run_checks(base, False, **options)
 
 
-def test_without_the_options_a_run_app_address_has_the_same_nine_checks_as_before(monkeypatch):
+def test_without_the_options_a_run_app_address_has_ten_checks_and_nine_otherwise(monkeypatch):
     results = run(monkeypatch, site("bettervolunteer.org", ""), RUN_APP)
-    assert len(results) == 9 and all(ok for _, ok, _ in results)
+    assert len(results) == 10 and all(ok for _, ok, _ in results)
     results = run(monkeypatch, site("bettervolunteer.org", ""), "https://bettervolunteer.org")
-    assert len(results) == 8 and all(ok for _, ok, _ in results)
+    assert len(results) == 9 and all(ok for _, ok, _ in results)
 
 
 def test_an_israeli_instance_passes_with_its_host_and_country(monkeypatch):
