@@ -1,0 +1,33 @@
+{# The offline page (slice F1): a stand-alone page the service worker shows when the network fails. It reads no account and uses no shell, so the copy kept on every device is the same; the member's card is filled in from their own device by core/offline.js. #}
+{% load static i18n %}{% get_current_language as LANG %}{% get_current_language_bidi as RTL %}
+<!doctype html>
+<html lang="{{ LANG }}" dir="{% if RTL %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% translate "You are offline" %} · {% translate "Better Volunteer" %}</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'core/offline.css' %}">
+</head>
+<body>
+  <main class="offline" id="main">
+    <p class="offline-brand"><img src="{% static 'core/img/logo-interim-96.png' %}" alt="" width="40" height="40"> {% translate "Better Volunteer" %}</p>
+    <h1>{% translate "You are offline" %}</h1>
+    <p>{% translate "This page needs a connection. Your next volunteer day is shown below if this device has kept it." %}</p>
+    <section class="offline-card" id="card" hidden aria-labelledby="card-heading">
+      <h2 id="card-heading">{% translate "Your next volunteer day" %}</h2>
+      <p><strong id="card-title"></strong></p>
+      <p id="card-org"></p>
+      <p id="card-when"></p>
+      <p id="card-address"></p>
+      <p><a id="card-link" href="/">{% translate "Open the day when you are back online" %}</a></p>
+    </section>
+    <p class="offline-actions"><button type="button" id="again" class="btn">{% translate "Try again" %}</button></p>
+  </main>
+  <script src="{% static 'core/offline.js' %}" defer></script>
+</body>
+</html>

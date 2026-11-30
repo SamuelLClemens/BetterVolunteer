@@ -4,7 +4,7 @@ from django.conf import settings
 from django.urls import reverse, translate_url
 from django.utils.translation import get_language, get_language_info
 
-from . import markets, seo
+from . import installable, markets, release, seo
 from .launch import gates_for
 from .nav import ACCOUNT_MENU, context_of, current, existing, items_for, next_query, track_of
 
@@ -57,7 +57,14 @@ def shell(request):
         if getattr(request, "user", None) is not None and request.user.is_authenticated
         else []
     )
+    # F1: this device keeps a member's card only while the switch is on; otherwise the page asks the app script to delete any kept one.
+    member = (
+        installable.member_key(getattr(request, "user", None)) if installable.card_enabled() else ""
+    )
     return {
+        "release": release.version(),
+        "card_member": member,
+        "card_url": reverse("core:card") if member else "",
         "alternates": alternates,
         "market": market,
         "market_choices": [  # an instance (CS1) has no switch

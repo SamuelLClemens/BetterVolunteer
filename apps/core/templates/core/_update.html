@@ -1,0 +1,6 @@
+{# The update button (slice F1): hidden until app.js finds a new release. Tapping it is the only thing that installs the update, so nothing a person is typing is lost. #}
+{% load i18n %}
+<div id="update-banner" class="update-banner" role="status" hidden data-confirm="{% translate 'You have text you have not sent. Update now and lose it?' %}">
+  <span>{% translate "A new version of Better Volunteer is ready." %}</span>
+  <button type="button" class="btn">{% translate "Update" %}</button>
+</div>

@@ -48,8 +48,11 @@ def test_manifest_names_the_app_and_lists_both_icons(client):
     assert data["display"] == "standalone"
     assert data["start_url"] == "/"
     assert data["theme_color"].startswith("#")
-    sizes = {icon["sizes"]: icon for icon in data["icons"]}
+    plain = [icon for icon in data["icons"] if icon.get("purpose") != "maskable"]
+    sizes = {icon["sizes"]: icon for icon in plain}
     assert set(sizes) == {"192x192", "512x512"}
+    maskable = [icon for icon in data["icons"] if icon.get("purpose") == "maskable"]
+    assert [icon["sizes"] for icon in maskable] == ["512x512"]
     for size, icon in sizes.items():
         assert re.fullmatch(
             rf"/static/core/img/icon-{size.split('x')[0]}(\.[0-9a-f]+)?\.png", icon["src"]
