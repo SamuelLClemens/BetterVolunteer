@@ -10,6 +10,7 @@ from apps.accounts.urls import allauth_urlpatterns
 from apps.core.app_views import service_worker, version
 from apps.core.views import health, manifest, market, robots, sitemap
 from apps.credentials import views as credentials
+from apps.levels import printviews as levels_print
 from apps.levels import views as levels
 
 # Staff reach /<language>/admin/ only through the normal sign-in (emailed link or code, passkey, authenticator app, allauth's limits):
@@ -37,6 +38,9 @@ urlpatterns = [
         "v/", levels.lookup, name="card_check"
     ),  # short links for a card check: no language prefix
     path("v/<str:token>", levels.verify, name="card_verify"),
+    path(
+        "p/<str:token>", levels_print.check, name="card_print_check"
+    ),  # a printed card's QR (P1): no language prefix, shows the name only to a team member
     path(
         "credentials/c/<str:token>/", credentials.check, name="credentials_check"
     ),  # a credential's public address: no language prefix

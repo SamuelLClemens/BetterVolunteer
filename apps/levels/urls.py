@@ -2,9 +2,11 @@
 
 from django.urls import path
 
-from . import views
+from . import printviews, views
 
 app_name = "levels"
 urlpatterns = [
     path("card/", views.card, name="card"),
+    path("card/print/", printviews.page, name="card_print"),
+    path("card/print/reissue/", printviews.reissue, name="card_reissue"),
 ]

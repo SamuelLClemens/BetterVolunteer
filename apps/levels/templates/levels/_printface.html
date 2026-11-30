@@ -1,0 +1,9 @@
+{# One printed card face (P1): brand, large card number, level in words, QR and a short line for the scanner. No name and no hours are printed. #}
+{% load i18n %}
+<article class="print-face level-{{ standing.level.number }}">
+  <p class="face-brand">{% translate "Better Volunteer" %}</p>
+  <p class="face-level">{{ standing.level.display_name }}</p>
+  <div class="face-qr" role="img" aria-label="{% translate 'QR code of the card' %}">{{ qr }}</div>
+  <p class="face-number"><bdi dir="ltr">{{ number }}</bdi></p>
+  <p class="face-note">{% translate "Scan with the camera of a team member signed in to Better Volunteer." %}</p>
+</article>

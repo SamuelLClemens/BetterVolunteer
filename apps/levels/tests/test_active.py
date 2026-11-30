@@ -120,7 +120,7 @@ def test_status_is_read_again_each_time_and_one_read_serves_the_level_too(
 
 def test_the_level_and_the_status_are_never_stored(volunteer, org):
     names = {field.name for field in Card._meta.get_fields()}
-    assert names == {"id", "user", "number", "created_at"}
+    assert names == {"id", "user", "number", "created_at", "version", "reissues"}
     user_fields = {field.name for field in type(volunteer)._meta.get_fields()}
     assert not {"level", "active_member", "is_active_member", "membership"} & user_fields
     give_hours(volunteer, org, 40)
