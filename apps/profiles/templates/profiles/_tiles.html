@@ -8,8 +8,6 @@
     <li class="tile"><div class="stat"><span class="stat-figure">{{ view.stats.nonprofits }}</span><span class="stat-label">{% translate "Nonprofits" %}</span></div></li>
     <li class="tile"><div class="stat"><span class="stat-figure">{{ view.stats.causes }}</span><span class="stat-label">{% translate "Causes" %}</span></div></li>
   </ul>
-  {% if view.value %}<div class="tile profile-value"><div class="stat"><span class="stat-figure">{{ view.value.figure }}</span><span class="stat-label" dir="auto">{{ view.value.label }}</span></div>
-    <p class="profile-fineprint" dir="auto">{{ view.value.note }}</p></div>{% endif %}
   {% if view.stats.is_empty %}<div class="empty">{% include "core/_icon.html" with name="check" %}
     {% if owner_view %}<h3>{% translate "Your profile fills in as hours are verified" %}</h3>
     <p>{% translate "Only hours a nonprofit verifies count here." %} <a href="{% url 'hours:new' %}">{% translate "Log hours" %}</a> · <a href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a></p>

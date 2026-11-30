@@ -15,7 +15,6 @@ from apps.levels import services as levels
 from apps.social import invite
 
 from . import badges, sections, thermometer
-from . import value as time_value
 from .models import PUBLIC, VISIBILITIES, Profile
 
 HANDLE_ALPHABET = (
@@ -125,7 +124,6 @@ class ProfileView:
     standing: levels.Standing | None  # the level, None when hidden
     thermometer: thermometer.Thermometer | None
     stats: Stats | None  # the Contributions tiles, None when hidden
-    value: time_value.Estimate | None  # C10b: estimated value of the time, or None
     earned: list
     goal: tuple | None  # (badge, tier, value) the member is working towards, or None
 
@@ -149,7 +147,6 @@ def build(profile, shown=sections.ALL):
         standing=standing,
         thermometer=thermometer.build(standing) if standing else None,
         stats=counted if sections.STATS in shown else None,
-        value=time_value.estimate(user, counted) if sections.STATS in shown else None,
         earned=earned,
         goal=goal,
     )
@@ -165,7 +162,6 @@ def mask(view, shown):
         standing=view.standing if level else None,
         thermometer=view.thermometer if level else None,
         stats=view.stats if sections.STATS in shown else None,
-        value=view.value if sections.STATS in shown else None,
         earned=view.earned if badged else [],
         goal=view.goal if badged else None,
     )

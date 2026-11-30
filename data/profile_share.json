@@ -1,23 +1,8 @@
 {
   "_status": "DRAFT: founder to confirm",
-  "_about": "Slice C10b (apps/profiles: shareconfig.py, value.py, card.py, linkedin.py). card_enabled: a public profile's link preview is a generated picture with its level, bar and verified hours (no name, no photo, nothing stored). linkedin_enabled: the owner's own page offers an Add to LinkedIn profile link whose address carries the service record (LinkedIn may leave its form empty). value_enabled: the Contributions part shows an estimate of the value of the verified time for a member of a market that has a rate below. All three are OFF until the legal items 537 to 541 in docs/PLAN.md are answered (the sandbox forces them ON). value_of_time: one entry per market (US only); rate is a decimal string in the market's currency, read from the source page on read_on and not yet confirmed by the owner; preliminary says the source has not published its final figure; label, note and preliminary_note are the words shown (English here, translated at display; the note takes %(rate)s, %(source)s and %(year)s). The rate on /impact/ (data/impact.json hourly_value, owner item 270) is separate and unchanged: the owner answers items 270 and 538 together so the two never differ. linkedin: the fixed title and issuer name carried in the LinkedIn link; no name, hours or date of the member goes in it except the current year and month.",
+  "_about": "Slice C10b (apps/profiles: shareconfig.py, card.py, linkedin.py). card_enabled: a public profile's link preview is a generated picture with its level, bar and verified hours (no name, no photo, nothing stored). linkedin_enabled: the owner's own page offers an Add to LinkedIn profile link whose address carries the service record (LinkedIn may leave its form empty). Both are OFF until the legal items 537 to 541 in docs/PLAN.md are answered (the sandbox forces them ON). No value of a volunteer hour is kept or printed here or on the Impact page (the owner's ruling of 2026-11-30; legal item 554): the former value_enabled switch and value_of_time rate were removed. linkedin: the fixed title and issuer name carried in the LinkedIn link; no name, hours or date of the member goes in it except the current year and month.",
   "card_enabled": false,
   "linkedin_enabled": false,
-  "value_enabled": false,
-  "value_of_time": {
-    "US": {
-      "rate": "36.14",
-      "symbol": "$",
-      "year": 2025,
-      "preliminary": true,
-      "source": "Independent Sector",
-      "source_url": "https://independentsector.org/research/value-of-volunteer-time/",
-      "read_on": "2026-11-30",
-      "label": "Estimated value of time",
-      "note": "Verified hours times %(rate)s, the %(source)s estimate of the value of one volunteer hour for %(year)s. An estimate, not a payment, a donation or a tax figure.",
-      "preliminary_note": "The %(year)s figure is preliminary."
-    }
-  },
   "linkedin": {
     "certification_name": "Better Volunteer service record",
     "organization_name": "Better Volunteer"

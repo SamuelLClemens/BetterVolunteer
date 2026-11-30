@@ -177,23 +177,15 @@ def test_a_total_under_ten_prints_fewer_than_10_and_ten_prints(client, django_us
     assert figures_of(page_of(client))[0] == ("value", "10")
 
 
-def test_the_value_of_time_is_hours_times_the_rate_and_only_when_the_hours_print(
-    client, django_user_model, launch, monkeypatch
-):
+def test_no_hour_is_given_a_money_value(client, django_user_model, launch):
+    """The owner's ruling of 2026-11-30 (legal item 554): the page prints counts of people, days, nonprofits and benefits, never a sum of money for hours, with or without hours."""
     nonprofit = make_org(None, "Food Bank", "New York")
-    set_settings(monkeypatch, hourly_value={"US": Decimal("30")})
-    hours(people(django_user_model, 9), nonprofit, 60, 3)  # 9 hours: the value would be 270
-    value = dict(enumerate(figures_of(page_of(client))))[6]
-    assert value == ("hidden", "Fewer than 10")
-    cache.clear()
-    hours(people(django_user_model, 3, "w"), nonprofit, 60, 3)  # 12 hours
-    assert figures_of(page_of(client))[6] == ("value", "$360")
-
-
-def test_no_rate_means_no_value_of_time(client, django_user_model, launch):
-    nonprofit = make_org(None, "Food Bank", "New York")
-    hours(people(django_user_model, 20), nonprofit, 60, 3)
-    assert figures_of(page_of(client))[6] == ("absent", "No rate set yet")
+    hours(people(django_user_model, 20), nonprofit, 60, 3)  # 60 hours
+    html = page_of(client).content.decode()
+    assert "Value of the time" not in html and "value of one volunteer hour" not in html
+    assert "No rate set yet" not in html
+    assert len(figures_of(page_of(client))) == 6  # hours, days, nonprofits, members, used, donated
+    assert not any(text.startswith(("$", "₪")) for _state, text in figures_of(page_of(client)))
 
 
 def test_each_visitor_sees_only_their_own_country(client, django_user_model, launch):
@@ -233,9 +225,9 @@ def test_a_sweep_of_random_states_never_prints_a_number_under_ten(
         for state, text in figures_of(page_of(client)):
             seen.add(state)
             if state == "value":
-                assert int(text.replace(",", "").lstrip("$")) >= rules.FLOOR
+                assert int(text.replace(",", "")) >= rules.FLOOR
             else:
-                assert text in ("Fewer than 10", "No rate set yet")
+                assert text == "Fewer than 10"
     assert "hidden" in seen
 
 
@@ -279,7 +271,7 @@ def test_the_shipped_file_has_the_switch_off_and_a_file_that_cannot_be_read_mean
     monkeypatch.undo()  # the shipped reader, not this file's default
     impact_config.settings.cache_clear()
     shipped = impact_config.settings()
-    assert shipped.donate_enabled is False and shipped.hourly_value == {}
+    assert shipped.donate_enabled is False and not hasattr(shipped, "hourly_value")
     for text in (None, "{not json", '{"donate_enabled": true}'):
         broken = tmp_path / "impact.json"
         if text is not None:
