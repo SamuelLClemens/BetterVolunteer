@@ -1,8 +1,8 @@
 {# Top bar: logo and name, this context's navigation on wide screens, Log in (phones only; wide screens list it in the navigation) and the one way in for visitors (Request an invitation while sign-up is by invitation, otherwise Join) or the account menu for members, and the language menu. #}
-{% load i18n static %}
+{% load i18n static mascot %}
 <header class="topbar">
   <a class="brand" href="{% url 'pages:home' %}" aria-label="{% translate 'Better Volunteer home' %}">
-    <img class="brand-logo" src="{% static 'core/img/logo-interim-96.png' %}" alt="" width="40" height="40">
+    <img class="brand-logo" src="{% static 'core/img/logo-interim-96.png' as interim_logo %}{% brand_mark interim_logo %}" alt="" width="40" height="40">
     <span class="brand-name">{% translate "Better Volunteer" %}</span>
   </a>
   <nav class="topnav" aria-label="{% translate 'Main navigation' %}">

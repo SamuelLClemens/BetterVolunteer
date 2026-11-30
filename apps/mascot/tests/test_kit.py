@@ -51,6 +51,13 @@ def test_the_folder_holds_only_what_the_data_file_names():
     named = {
         name for entry in poses().values() for name in (entry["file"], entry.get("rtl")) if name
     }
+    named |= {  # the Israel-facing globe's pictures (switch OFF as shipped) and its header mark
+        name
+        for entry in poses().values()
+        for name in (entry.get("il", {}).get("file"), entry.get("il", {}).get("rtl"))
+        if name
+    }
+    named.add(kit.settings()["il_globe"]["mark"])
     assert {p.name for p in FOLDER.iterdir() if not p.name.startswith(".")} == named
 
 

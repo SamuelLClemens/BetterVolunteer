@@ -38,6 +38,7 @@ Status on 2026-11-16. The owner decided the switches on 2026-11-14. Pull request
 | Sponsor slots | `data/revenue.json` `ads_enabled` | 67, 71 to 73 | Money. No sponsor and no price yet. |
 | Ad-free membership | `data/revenue.json` `adfree_enabled` | 68, 70 | Money. No price and no payment provider set. |
 | Nonprofit invitations | `data/supply.json` `enabled` | 125 to 128 | Sends email to nonprofits. |
+| Israel-facing globe (IL globe) | `data/mascot.json` `il_globe.enabled` | none; owner item 440 (`docs/PLAN.md`) | The owner's yes. Changes only the Israeli instance (`BV_COUNTRY=IL`): the guide's Earth head and the header logo mark show Europe, Africa and the Middle East instead of the Americas. The US site never changes. Rollback: false in a pull request. |
 | Registry lists (four) | `data/registry_lists.json`, each `lists.<name>.enabled` | 51 to 54 | Each list needs its licence line in `docs/RESEARCH.md` section 7 first. |
 | Old Israeli address redirects | `data/countrysplit.json` `redirects_enabled` | 101 | The Israeli data must move first (`docs/OPS.md`, Country split). |
 | Privacy notice, terms, accessibility statement | `data/legal.json` `enabled` | 42 | Counsel's name and approval date must be recorded in the data. The code refuses without them. |
