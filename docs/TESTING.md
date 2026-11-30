@@ -259,6 +259,19 @@ Right after a Reset. Remy Recap (Austin) has three entries about "Evening coat s
 13. Open `/he/memories/` (and again at 375 px). Expected: Hebrew words, the page right to left, the date and chips on the right, a photo and buttons within the screen, and no sideways scroll.
 14. Remove "journal_enabled" from the "memories" list in `data/sandbox/overrides.json`, restart the sandbox and reload. Expected: `/en/memories/` is Django's "Page not found (404)" page and the home card and the Settings row are gone.
 
+## After-good socials (SO3)
+Sign in as Rita (owner of Corner Bookshop, a partner business). The sandbox has one accepted social, after "Evening coat sort" of Austin Neighbors Closet, starting about 20 hours from now. Test at 375 px.
+1. Open `/en/o/corner-bookshop/manage/socials/` (find the slug under Rita's organization). Expected: a form to propose a social (the day, a start, a place, a size limit, one line, and an alcohol box only if `alcohol_enabled` is on); below, the accepted social with the number going shown as "Fewer than 10".
+2. Propose a social for another day with a start before that day ends. Expected: a message saying the social must start after the day ends, and nothing saved. Then propose a valid one (size 12). Expected: it lists as "Waiting for the nonprofit".
+3. Press Cancel on that proposal. Expected: it lists as "Cancelled by the business".
+4. Sign in as Ada (Austin Neighbors Closet). Open its team page `/en/o/austin-neighbors-closet/manage/socials/`. Expected: the proposals for its days, Accept and Decline buttons, and no names of any member.
+5. Sign in as Remy (was on the day, adult). Open the day page of "Evening coat sort". Expected: a card "After the day: a social" with the host, place, time, "Room for 10 people" and the buttons "I will come" and "Not for me". Press "I will come". Expected: "You are going." Sign in as Omar, press "Not for me" and reload. Expected: the card is gone for Omar and shows nowhere else.
+6. As Remy, open the recap of the day. Expected: the same social, and a button "Ask my crew: Closet regulars". Press it. Expected: "Your crew is asked. They see it on the day's page." Sign in as Ines and open Notices. Expected: one notice linking to the day; ask again as Remy and Ines still has one notice.
+7. As Maya Park (not on the day), open the same day page. Expected: no social and no hint of one.
+8. Set `sponsored_enabled` to true in `data/socials.json` and reload as Remy. Expected: the one line under the word "Sponsored". Put it back to false and reload. Expected: no line.
+9. Open `/he/` versions of the day page and the manage page (and again at 375 px). Expected: Hebrew text, right to left, buttons and fields aligned to the start, no sideways scroll.
+10. Set `socials_enabled` to false in `data/socials.json` and reload. Expected: no card, no recap line, and the manage page answers 404. Put it back to true.
+
 ## Hebrew and right to left
 1. Sign in as anyone at `/sandbox/`, then open `/he/`.
 2. Open Explore in Hebrew. Expected: the Israeli days (the Tel Aviv food bank) laid out right to left; a string with no Hebrew translation yet shows in English.
@@ -314,3 +327,14 @@ Use the live address after the next deploy. The same steps check both the instal
 6. Before pressing Update, type a sentence into the sign-in or message box. Expected: the sentence is still there until you press Update, and the question appears before anything is lost.
 7. Sign out in the installed app, then go offline. Expected: no volunteer day on the offline page.
 8. A copy saved before this slice (any old Home Screen shortcut): open it. Expected: it opens the site normally and receives the bar of step 5 on its next return.
+
+## Talent search for businesses and nonprofits (TL1)
+Both switches are ON in the sandbox. Sam Seasoned is open to work and to nonprofit invitations and shows his hours, endorsements and badges with his name; the sandbox also holds a rating and a red flag about Sam (RT1). Maya Park has not opted in. Test at 375 px.
+1. Sign in as Bea Brewer (Sunrise Cafe) and open `/en/talent/find/sunrise-cafe/`. Expected: "Find people open to work", four filters (Skill, Cause, Verified hours at least, Area) and Sam Seasoned with his verified hours, skills and causes, endorsed skills and level. Maya Park is not listed. No rating, red flag, reliability score or note anywhere on the page, and no download button.
+2. Set "Verified hours, at least" to 100000 and press Search. Expected: "No member matches yet." Clear it.
+3. Under Sam, open "Send a message", write "We are hiring baristas." and press Send. Expected: "Sent." Sign in as Sam and open `/en/talent/`. Expected: the message from Sunrise Cafe under what reached him.
+4. As Sam, untick "Open to work" and press Save. Sign in as Bea again and reload the search. Expected: Sam is gone. Sign in as Sam and turn it back on.
+5. Sign in as Gus Gardener and open `/en/talent/find/riverside-garden-collective/`. Expected: "Find volunteers to invite", Sam listed with his declared skills too, and an "Invite to a role" form that asks for a role. Send four invitations to Sam with any role. Expected: the fourth says this member has had this week's invitations.
+6. As Maya Park (no organization), open `/en/talent/find/sunrise-cafe/`. Expected: 404 page.
+7. Open `/he/talent/` and `/he/talent/find/sunrise-cafe/` as Sam and as Bea (and again at 375 px). Expected: Hebrew text, right to left, filters and cards aligned to the start, no sideways scroll.
+8. Set `employer_search_enabled` to false in `data/talent.json` and restart. Expected: Bea's search is a 404 page and Sam's page shows no "Open to work" choice. Put it back to true.

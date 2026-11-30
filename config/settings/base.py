@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "apps.audience",  # PV1: who sees what (one rule, can_see), connections and their named lists
     "apps.profiles",
     "apps.professional",
+    "apps.talent",  # TL1: talent search for employers and nonprofits (both switches OFF)
     "apps.ratings",
     "apps.rewards",
     "apps.sponsors",
@@ -64,6 +65,7 @@ INSTALLED_APPS = [
     "apps.company",  # BZ2: company volunteering by work email domain, team days and volunteer grants (OFF: data/company.json)
     "apps.gethelp",  # NP3: the services a nonprofit lists and the Get help search by need (OFF: data/gethelp.json)
     "apps.crews",  # SO1: crews that sign up for a day together with held places, and bring a buddy (OFF: data/crews.json)
+    "apps.socials",  # SO3: after-good socials a partner business hosts for the people of a day (OFF: data/socials.json)
     "apps.belonging",  # SO2: recaps, kudos, day chat, follows and the calm list (OFF: data/belonging.json)
     "apps.memories",  # JR1: the journal and photos (OFF: data/memories.json)
 ]

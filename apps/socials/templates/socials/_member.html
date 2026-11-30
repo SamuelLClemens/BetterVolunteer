@@ -1,0 +1,20 @@
+{# The socials of a volunteer day for a member who was there (SO3), drawn by {% social_panel event %} on the day and {% social_recap event %} on the recap. Nothing is drawn when there is none. #}
+{% load i18n tz %}{% if socials %}
+<section class="section {% if recap %}bl-section {% endif %}so-panel" id="socials" aria-labelledby="so-title">
+  <h2 id="so-title">{% translate "After the day: a social" %}</h2>
+  {% for social in socials %}<div class="so-card">
+    <p class="so-host">{% blocktranslate trimmed with name=social.org.name %}Hosted by <strong>{{ name }}</strong>{% endblocktranslate %}</p>
+    <p>{% timezone event.timezone %}<bdi>{{ social.starts_at|date:"j M, H:i" }}</bdi>{% endtimezone %} · {{ social.place }}</p>
+    {% if social.alcohol %}<p class="so-note">{% translate "Alcohol is served. Members of any age are never asked to drink." %}</p>{% endif %}
+    {% if perk_on and social.perk %}<p class="so-perk"><span class="so-tag">{% translate "Sponsored" %}</span> {{ social.perk }}</p>{% endif %}
+    <p class="so-note">{% blocktranslate trimmed count total=social.capacity %}Room for {{ total }} person.{% plural %}Room for {{ total }} people.{% endblocktranslate %}</p>
+    {% if social.mine == "going" %}<p class="so-going" role="status">{% translate "You are going." %}</p>
+    {% elif social.full %}<p class="so-note" role="status">{% translate "This social is full." %}</p>{% endif %}
+    <div class="so-actions">
+      {% if social.mine != "going" and not social.full %}<form method="post" action="{% url 'socials:reply' pk=social.pk %}">{% csrf_token %}<input type="hidden" name="answer" value="going"><input type="hidden" name="next" value="{{ next }}"><button class="btn btn-primary" type="submit">{% translate "I will come" %}</button></form>{% endif %}
+      <form method="post" action="{% url 'socials:reply' pk=social.pk %}">{% csrf_token %}<input type="hidden" name="answer" value="no"><input type="hidden" name="next" value="{{ next }}"><button class="btn btn-outline" type="submit">{% translate "Not for me" %}</button></form>
+    </div>
+    {% if recap and crews %}{% for crew in crews %}<form method="post" action="{% url 'socials:ask_crew' pk=social.pk crew=crew.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}"><button class="btn btn-outline" type="submit">{% blocktranslate with name=crew.name %}Ask my crew: {{ name }}{% endblocktranslate %}</button></form>{% endfor %}{% endif %}
+  </div>{% endfor %}
+</section>
+{% endif %}

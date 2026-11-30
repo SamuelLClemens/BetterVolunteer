@@ -1,0 +1,46 @@
+/* Talent search pages (TL1): the member's choices, the filters and the result cards. Tokens and logical properties only, so right to left and 375 px work. */
+.talent-form,
+.talent-filters {
+  display: grid;
+  gap: var(--s-3);
+}
+.talent-filters select,
+.talent-filters input {
+  inline-size: 100%;
+  max-inline-size: 100%;
+}
+.talent-results {
+  display: grid;
+  gap: var(--s-3);
+  padding-inline-start: 0;
+  list-style: none;
+}
+.talent-result h3 {
+  margin-block: 0 var(--s-2);
+}
+.talent-line {
+  margin-block: var(--s-2) var(--s-1);
+}
+.talent-write {
+  margin-block-start: var(--s-3);
+}
+.talent-write textarea,
+.talent-write input[type="text"] {
+  inline-size: 100%;
+}
+.talent-received {
+  flex-wrap: wrap;
+}
+.talent-body {
+  flex-basis: 100%;
+  margin-block: var(--s-2) 0;
+  overflow-wrap: anywhere;
+}
+.talent-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  margin-block: 0 var(--s-2);
+  padding-inline-start: 0;
+  list-style: none;
+}

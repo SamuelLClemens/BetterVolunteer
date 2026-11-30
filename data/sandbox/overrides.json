@@ -25,12 +25,14 @@
     "gethelp": ["services_enabled", "search_enabled"],
     "ratings": ["volunteer_ratings_enabled"],
     "professional": ["page_enabled", "view_enabled", "recommendations_enabled", "record_link_enabled"],
+    "talent": ["employer_search_enabled", "nonprofit_search_enabled"],
     "business_page": ["images_enabled", "contact_enabled", "directory_enabled", "tiers_enabled", "sticker_enabled", "growth_enabled"],
     "quests": ["enabled", "minors_enabled", "share_enabled"],
     "goals": ["enabled"],
     "revenue": ["sponsored_days_enabled", "sponsored_quests_enabled", "sponsored_goals_enabled"],
     "registry_lists": ["lists.nces_schools.enabled", "lists.imls_libraries.enabled", "lists.il_authorities.enabled", "lists.il_schools.enabled"],
     "skills": ["checks_enabled"],
+    "socials": ["socials_enabled", "alcohol_enabled", "sponsored_enabled"],
     "supply": ["enabled"],
     "volunteers": ["notes_enabled", "embed_enabled", "demand_enabled"]
   },
@@ -58,6 +60,7 @@
       "ads_enabled": "sponsor slots: money, never ON in the sandbox",
       "adfree_enabled": "ad-free membership: money, never ON in the sandbox"
     },
+    "socials": {"minors_enabled": "item 362: minors stay refused; no age band exists to try it on"},
     "about": {"contact.form": "a form option, not a held switch"},
     "belonging": {
       "minors_enabled": "item 208 (and 86): minors stay refused; no age band exists to try it on",
