@@ -13,7 +13,8 @@ jobs:
   # Which countries this run covers (scripts/country_matrix.py): the United States alone unless the repository variable IL_ENABLED is 1.
   plan:
     # Needs the deploy to have run once after this file merged, because that deploy creates the three jobs.
-    if: vars.DEPLOY_ENABLED == 'true'
+    # Once the repository variable SCHEDULER_ENABLED is 1, Cloud Scheduler starts the three jobs (docs/OPS.md, Scheduled jobs and the restore drill) and this daily run is skipped; a run by hand still works.
+    if: vars.DEPLOY_ENABLED == 'true' && !(github.event_name == 'schedule' && vars.SCHEDULER_ENABLED == '1')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -49,6 +50,9 @@ jobs:
       FEEDS_JOB: ${{ matrix.feeds_job }}
     steps:
       # Keyless: GitHub's OIDC token is exchanged for short-lived Google credentials. No key is stored anywhere.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
         with:
           workload_identity_provider: projects/${{ vars.GCP_PROJECT_NUMBER }}/locations/global/workloadIdentityPools/github/providers/bettervolunteer
@@ -57,8 +61,9 @@ jobs:
       # A job left on a newer image than the serving one would query tables that do not exist yet (the backup job's lesson), so each is pointed at the release that serves now.
       - name: Point the three jobs at the release that is serving now
         run: |
-          LIVE_IMAGE="$(gcloud run services describe "$SERVICE" --region "$REGION" --format='value(spec.template.spec.containers[0].image)')"
-          [ -n "$LIVE_IMAGE" ] || { echo "::error::The service has no image, so the jobs cannot be pointed at it."; exit 1; }
+          # The image of the revision that holds the traffic, not the service template (scripts/serving_image.py).
+          LIVE_IMAGE="$(python3 -I scripts/serving_image.py "$SERVICE" "$REGION")"
+          [ -n "$LIVE_IMAGE" ] || { echo "::error::The service has no serving image, so the jobs cannot be pointed at it."; exit 1; }
           gcloud run jobs update "$NOTIFY_JOB" --region "$REGION" --image "$LIVE_IMAGE"
           gcloud run jobs update "$REMIND_JOB" --region "$REGION" --image "$LIVE_IMAGE"
           gcloud run jobs update "$FEEDS_JOB" --region "$REGION" --image "$LIVE_IMAGE"
