@@ -2,11 +2,19 @@
 
 Run the sandbox on this Mac with `bash scripts/sandbox.sh` and open http://localhost:8771/sandbox/ (the private test website of slice SB1b will use the same pages). Everyone in it is made up. Each section below is one test person: tap **Sign in as** on `/sandbox/`, then follow the numbered steps and compare with the expected result. A later slice adds its own lines at the end of the person it concerns (and a new person when it needs one), then checks them itself at 375 px with `scripts/shot.py`.
 
-Tools on every sandbox page: **Sign in as** (also a private link for each person), **Outbox** (every email the site would send; none leaves), **Clock** (run the daily jobs now), **Reset** (rebuild the made-up world; type the word reset). The yellow banner says "Test site: made-up people".
+Tools on every sandbox page: **Sign in as** (also a private link for each person), **Outbox** (every email the site would send; none leaves), **Clock** (run the daily jobs now), **Reset** (rebuild the made-up world; type the word reset). The yellow banner says "Test site: made-up people", who you are now, and **Switch person**: from any page, one tap becomes any test person (grouped as Volunteers, Nonprofits, Businesses and Staff), a signed-out visitor, or opens a tool; staff also see **Admin**.
 
 ## Before you start
 1. Open `/sandbox/`. Expected: the test people, each with a button and a private link, then the supporting people some lines name (Maya, Ada, Rita, Omar and Ines), and a grey note that the teen volunteer is not built yet.
 2. Open Reset, type `reset` and press the button. Expected: "The made-up world was rebuilt" and you are signed out.
+
+## Switch person (the master key)
+1. Open http://localhost:8771/en/ signed out. Expected: the banner says "You are: a signed-out visitor" and shows a Switch person button.
+2. Tap Switch person, then Cora Coordinator. Expected: Cora's home; the banner says "You are: Cora Coordinator (Nonprofit coordinator)".
+3. On any page, tap Switch person, then Bea Brewer. Expected: Bea's home; the banner names Bea. No Admin link in the panel.
+4. Tap Switch person, then Sol Moderator. Expected: the panel now ends with Admin; tap it. Expected: the admin opens, where Sol can see and change every record.
+5. Tap Switch person, then Be a signed-out visitor. Expected: the home page as a visitor sees it, and the banner says "a signed-out visitor".
+6. At 375 px (a phone), open the panel. Expected: it lists everyone and scrolls inside itself; the page does not scroll sideways.
 
 ## New volunteer (Nora Newcomer)
 1. Sign in as Nora. Expected: member home; no fruit yet and no verified hours.

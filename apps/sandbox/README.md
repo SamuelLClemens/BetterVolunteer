@@ -4,6 +4,7 @@ A second settings module (`config/settings/sandbox.py`, the only place that sets
 
 - Two guards: the setting, and a host named in `SANDBOX_HOSTS` (`guard.py`). A tool answers 404 unless both hold; `seed_sandbox` also refuses unless every allowed host is a sandbox host. Under the production settings the addresses are never built.
 - Tools: Sign in as (`/sandbox/`, one tap or a private signed link per person), Outbox (`mail.OutboxBackend` stores each message in `SandboxEmail`), Clock (`registry.job`), Reset (flush then seed, after typing the word).
+- Master key: the banner on every page says who you are and opens Switch person (every test person by track, a signed-out visitor, the tools, Admin for staff): `switcher.py`.
 - Banner, `X-Robots-Tag: noindex` and a disallow-all `robots.txt` on every page: `middleware.SandboxMiddleware`.
 - Held switches: `data/sandbox/overrides.json` through `overrides.py` (forces the listed values to true whichever module reads them).
 - Seed: `uv run python manage.py seed_sandbox` (idempotent). People: `people.py`.

@@ -9,6 +9,7 @@ urlpatterns = [
     path("", views.index, name="index"),
     path("in/", views.sign_in, name="sign_in"),
     path("link/<str:token>/", views.link, name="link"),
+    path("out/", views.sign_out, name="sign_out"),
     path("outbox/", views.outbox, name="outbox"),
     path("clock/", views.clock_page, name="clock"),
     path("reset/", views.reset, name="reset"),
