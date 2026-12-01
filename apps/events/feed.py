@@ -55,7 +55,7 @@ def _day(event, url, host, stamp):
 
 def public_days(code):
     """The country's upcoming public days: published, of an approved nonprofit, not a reported proposal, at most MAX_DAYS."""
-    rows = query.base(code).exclude(proposal__hidden=True).select_related("org")
+    rows = query.base(code).select_related("org")
     return rows.order_by("starts_at", "id")[:MAX_DAYS]
 
 
