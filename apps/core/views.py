@@ -1,5 +1,7 @@
 """Core views: the health check used by hosting and uptime monitors, the web app manifest (home-screen name, identity and icons), robots.txt and the sitemap, the country switch, the branded 404 handler and the staff-only style guide."""
 
+from functools import wraps
+
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.templatetags.static import static
@@ -11,8 +13,8 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST, require_safe
 from django.views.defaults import page_not_found
 
+from . import bridge, crawlers, markets, seo
 from . import countries as countries_page
-from . import crawlers, markets, seo
 from . import sitemap as sitemap_pages
 from . import styleguide as guide
 
@@ -102,7 +104,12 @@ def not_found(request, exception, template_name="404.html"):
 @require_safe
 def countries(request):
     """The Countries page (slice CS4): the countries Better Volunteer runs in, each with its own site, and a way to ask for another."""
-    context = {"entries": countries_page.entries(request), "ask_url": countries_page.ask_url()}
+    entries = countries_page.entries(request)
+    context = {
+        "entries": entries,
+        "ask_url": countries_page.ask_url(),
+        "world": countries_page.world(entries),
+    }
     return render(request, "core/countries.html", context)
 
 
@@ -124,6 +131,19 @@ def styleguide(request):
     return response
 
 
+def _gone_with_door_only(view):
+    """Package E: once door_only is on the switch is gone, so its address answers 404 to every method (a read-only check can see it). The URL map is built at start-up, so a data switch cannot remove the entry itself."""
+
+    @wraps(view)
+    def wrapper(request, *args, **kwargs):
+        if bridge.door_only():
+            raise Http404
+        return view(request, *args, **kwargs)
+
+    return wrapper
+
+
+@_gone_with_door_only
 @csrf_exempt  # A preference, not an account action: nothing here can be forged for gain, and a token would put a second cookie on every visitor's first page.
 @require_POST
 @never_cache

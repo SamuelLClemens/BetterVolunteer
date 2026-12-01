@@ -3,7 +3,7 @@
 {% load i18n static %}
 {% block title %}{% translate "Countries" %} · {{ block.super }}{% endblock %}
 {% block description %}{% translate "Better Volunteer has a site for each country. Choose yours, or ask us to come to yours." %}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'core/countries.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'core/countries.css' %}">{% if world %}<link rel="stylesheet" href="{% static 'core/worldmap.css' %}">{% endif %}{% endblock %}
 {% block content %}
 <section class="page-head" aria-labelledby="page-title">
   <p class="eyebrow">{% translate "Countries" %}</p>
@@ -11,6 +11,7 @@
   <p class="lead">{% translate "Each country has its own site, with its own volunteers, nonprofits and rewards, so what you see is near you." %}</p>
 </section>
 <div class="countries-body">
+  {% if world %}{% include "core/_world_map.html" %}{% endif %}
   <ul class="countries">
     {% for entry in entries %}
     <li class="card country"{% if entry.current %} aria-current="true"{% endif %}>

@@ -4,7 +4,7 @@ from django.urls import NoReverseMatch, reverse
 from django.utils.http import urlencode
 from django.utils.translation import get_language_info
 
-from . import languages, markets
+from . import bridge, languages, markets
 
 
 def offered(entry):
@@ -24,6 +24,9 @@ def _direction(code):
 def entries(request):
     """One card for each country in menu order: its name, its product name there, the languages its site offers, whether it is this site, and what the card does (`home`: this is the site; `link`: go to the country's own address; `switch`: the country switch, while this deploy serves both)."""
     here, alone = markets.of(request), markets.instance()
+    if not alone and bridge.door_only():
+        # Package E: with the switch gone, this site is the default country's and every other card is a plain link to its own host.
+        alone = here
     cards = []
     for code in markets.MARKETS:
         entry = markets.config()["markets"][code]
@@ -45,10 +48,46 @@ def entries(request):
                 ],
                 "current": code == here,
                 "action": action,
-                "url": f"https://{entry['host']}/" if action == "link" else reverse("pages:home"),
+                "url": _link(code) if action == "link" else reverse("pages:home"),
             }
         )
     return cards
+
+
+def _link(code):
+    """The country's own home page from the static table (data/countries/<cc>/market.json), or "" for a host that is not a plain host name."""
+    target = bridge.host(code)
+    return f"https://{target}/" if target else ""
+
+
+def world(cards):
+    """The map door (package E) while its switch is on, else None: the drawing's size and a ring for each live country that has a place in data/bridge.json, linking where its card does (this site's home, else the country's own host)."""
+    if not bridge.map_on():
+        return None
+    sites = []
+    for card in cards:
+        place = bridge.settings().sites.get(card["code"])
+        url = card["url"] if card["action"] in ("home", "link") else _link(card["code"])
+        if place is None or not url:
+            continue
+        x, y = bridge.point(*place)
+        sites.append(
+            {
+                "code": card["code"],
+                "name": card["name"],
+                "url": url,
+                "x": x,
+                "y": y,
+                "label_x": x + 16,
+                "label_y": y + 7,
+            }
+        )
+    return {
+        "width": bridge.WIDTH,
+        "height": bridge.HEIGHT,
+        "sites": sites,
+        "names": ", ".join(str(card["name"]) for card in cards),
+    }
 
 
 def ask_url():
