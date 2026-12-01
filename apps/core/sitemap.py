@@ -59,8 +59,12 @@ PAGES = (
 
 
 def _skipped():
-    """The countries this host does not list: every other country in instance mode (CS1), and the Israeli one on the United States host once its addresses redirect (CS3)."""
-    return markets.others() or split.hidden()
+    """The countries this host does not list: every other country in instance mode (CS1), the Israeli one on the United States host once its addresses redirect (CS3), and in two-market mode every country but the default market, because a crawler has no cookie and the sites are separate (M1)."""
+    return (
+        markets.others()
+        or split.hidden()
+        or tuple(code for code in markets.MARKETS if code != markets.default_market())
+    )
 
 
 def _listed(condition, gates):

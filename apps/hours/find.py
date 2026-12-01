@@ -2,6 +2,7 @@
 
 from django.db.models import Max
 
+from apps.core import markets
 from apps.orgs.models import COUNTRIES, Organization
 from apps.orgs.registry import listing
 
@@ -13,9 +14,7 @@ RECENT = 5  # nonprofits offered as one tap before anything is typed
 
 def recent(user, country=None):
     """The nonprofits (still taking hours) this person logged hours with, the latest first; with `country` (their market, M1) only that country's and the ones in no country of ours."""
-    open_orgs = services.open_orgs()
-    if country:
-        open_orgs = open_orgs.filter(country__in=(country, "other"))
+    open_orgs = services.open_orgs(country or markets.default_market())  # never both (M1)
     last = (
         HourEntry.objects.filter(user=user, org__in=open_orgs)
         .values("org")
