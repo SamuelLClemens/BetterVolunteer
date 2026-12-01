@@ -73,7 +73,11 @@ def test_the_page_prints_not_measured_for_each_figure_nothing_stores(client, row
         assert guess not in html
 
 
-def test_the_page_prints_the_stored_counts(client, rows):
+def test_the_page_prints_the_stored_counts(client, rows, monkeypatch):
+    from django.utils import timezone  # noqa: PLC0415
+
+    # "This month" must be November 2026, as the rows are: the real date failed from 2026-12-01.
+    monkeypatch.setattr(timezone, "now", lambda: NOW)
     client.force_login(rows)
     html = client.get(reverse("profiles:impact")).content.decode()
     assert "2 h 30 min" in html  # this month
