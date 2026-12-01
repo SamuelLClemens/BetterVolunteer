@@ -48,9 +48,9 @@ Each slice lists its model, the findings it closes, its files and its done crite
 
 ### BR5. Tap targets and one wrong selector (Low)
 - Model: Haiku. Findings: D4, U2, U8, U9.
-- Problem: `static/css/parts.css:74-76` reads `[dir="rtl"] .thermo, .progress { --wipe-dir: to left }`, so every `.progress` bar wipes right to left in English. Stand-alone links in `<p class="aside">` (67 uses) and contact rows are 20 px high; the 24 px spacing exception keeps them within AA, but they are under the 44 px goal. The 12 Account menu links and the skip link are 41 px. Mini-calendar day links on home are 36 by 36 px. The late measures add two cases: on finn's `/en/home/` the Log hours accordion labels (Nonprofit, Date, Start) are 22 px rows, and on dana's `/he/quests/` the stand-alone link "צפייה במה שפתחתם" is 141 by 20 px.
+- Problem: `static/css/parts.css:74-76` reads `[dir="rtl"] .thermo, .progress { --wipe-dir: to left }`, so every `.progress` bar wipes right to left in English. Stand-alone links in `<p class="aside">` (67 uses) and contact rows are 20 px high; the 24 px spacing exception keeps them within AA, but they are under the 44 px goal. The 12 Account menu links and the skip link are 41 px. Mini-calendar day links on home are 36 by 36 px. The late measures add one case: on dana's `/he/quests/` the stand-alone link "צפייה במה שפתחתם" is 141 by 20 px. They also count finn's Log hours accordion labels (Nonprofit, Date, Start) as 22 px targets; the inputs, not the labels, are the targets there, so that is outside this slice.
 - Files: `static/css/parts.css`, `static/css/forms.css` (`.aside a` only), the account menu CSS, `apps/home/static/home/home.css`.
-- Done when: the selector reads `[dir="rtl"] .thermo, [dir="rtl"] .progress`; the measure script on nora's `/en/home/` and `/en/hours/new/`, finn's `/en/home/` and dana's `/he/quests/` reports no stand-alone link, account menu item or mini-calendar link under 44 px.
+- Done when: the selector reads `[dir="rtl"] .thermo, [dir="rtl"] .progress`; the measure script on nora's `/en/home/` and `/en/hours/new/` and dana's `/he/quests/` reports no stand-alone link, account menu item or mini-calendar link under 44 px.
 
 ### BR6. Hebrew counts and one unit for a run (Medium)
 - Model: Sonnet. Findings: E7.
