@@ -7,6 +7,7 @@ from django.db.models import Q
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from apps.core import markets
 from apps.orgs import services as orgs
 
 from . import perkdata
@@ -98,8 +99,7 @@ class Perks:
 def search(params, country=None):
     """Filter the listed pledges by `category` and `place` (a city or part of the address); a bad value is ignored. With `country`, only that market's businesses are listed (slice L5a), and "known" means one of them is."""
     found = listed()
-    if country:
-        found = found.filter(org__country=country)
+    found = found.filter(org__country=country or markets.default_market())  # never both (M1)
     known = found.exists()
     category = params.get("category", "")
     place = params.get("place", "").strip()[:80]

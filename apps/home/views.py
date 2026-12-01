@@ -19,7 +19,7 @@ from . import firstday, services
 @never_cache
 def index(request):
     home = services.build(request.user, country=markets.of(request))
-    log_form = LogForm(initial={"worked_on": timezone.localdate()})
+    log_form = LogForm(initial={"worked_on": timezone.localdate()}, country=markets.of(request))
     del log_form.fields["description"]  # optional, and left out of the compact form on this page
     journey = quests.home_card(request.user, timezone.localdate())  # GM1: None while quests are off
     context = {
