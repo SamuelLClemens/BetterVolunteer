@@ -1070,16 +1070,8 @@ msgid "Saved."
 msgstr "נשמר."
 
 #: apps/orgs/templates/orgs/_rich.html
-msgid "About this nonprofit"
-msgstr "על העמותה"
-
-#: apps/orgs/templates/orgs/_rich.html
 msgid "Mission"
 msgstr "מטרה"
-
-#: apps/orgs/templates/orgs/_rich.html
-msgid "Programs and focus"
-msgstr "תוכניות ותחומי פעילות"
 
 #: apps/orgs/templates/orgs/_rich.html
 msgid "Address"
@@ -1284,3 +1276,39 @@ msgstr "מתנדב/ת"
 #: apps/orgs/forms.py
 msgid "A nonprofit can give its registration number to speed up the review. Leave it empty if your country has none."
 msgstr "עמותה יכולה למסור את מספר הרישום שלה כדי להאיץ את הבדיקה. אפשר להשאיר ריק אם אין מספר כזה במדינה שלכם."
+
+#: apps/orgs/enrich/show.py
+msgid "ProPublica Nonprofit Explorer"
+msgstr "ProPublica Nonprofit Explorer"
+
+#: apps/orgs/enrich/show.py
+msgid "IRS Form 990 filings"
+msgstr "דוחות טופס 990 של רשות המסים האמריקאית (IRS)"
+
+#: apps/orgs/enrich/show.py
+msgid "Registrar of Amutot on data.gov.il"
+msgstr "רשם העמותות באתר data.gov.il"
+
+#: apps/orgs/enrich/show.py
+msgid "the nonprofit’s own website"
+msgstr "האתר של הארגון עצמו"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "From public records"
+msgstr "ממאגרים ציבוריים"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Sources:"
+msgstr "מקורות:"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Field of work"
+msgstr "תחום פעילות"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Programs"
+msgstr "תוכניות"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Checked on %(date)s."
+msgstr "נבדק ב-%(date)s."
