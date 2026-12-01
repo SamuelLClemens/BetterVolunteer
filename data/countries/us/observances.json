@@ -1,0 +1,648 @@
+{
+  "_status": "DRAFT: dates come from the rules below and are computed when a page asks; the owner reviews the list.",
+  "_about": "United States only: never read for Israel. English text. Rules: fixed {month, day}; nth_weekday {month, weekday Monday 0, n (-1 last), plus_days}; month {month}; hebrew {month from Nisan 1, day, move}; dates [ISO days]; days is the length. An entry without three agreeing free sources has estimated.reason, shown on the page.",
+  "entries": [
+    {
+      "id": "new-years-day",
+      "kind": "public_holiday",
+      "rule": {
+        "kind": "fixed",
+        "month": 1,
+        "day": 1
+      },
+      "text": {
+        "en": {
+          "title": "New Year's Day",
+          "summary": "Federal holiday."
+        }
+      },
+      "link": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+      "sources": [
+        "https://www.law.cornell.edu/uscode/text/5/6103",
+        "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+        "https://www.usa.gov/holidays",
+        "https://en.wikipedia.org/wiki/Federal_holidays_in_the_United_States"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "mlk-day",
+      "kind": "public_holiday",
+      "rule": {
+        "kind": "nth_weekday",
+        "month": 1,
+        "weekday": 0,
+        "n": 3
+      },
+      "text": {
+        "en": {
+          "title": "Martin Luther King Jr. Day",
+          "summary": "Federal holiday and the national day of service, led by AmeriCorps."
+        }
+      },
+      "link": "https://americorps.gov/mlkday",
+      "sources": [
+        "https://www.law.cornell.edu/uscode/text/5/6103",
+        "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+        "https://americorps.gov/mlkday"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "presidents-day",
+      "kind": "public_holiday",
+      "rule": {
+        "kind": "nth_weekday",
+        "month": 2,
+        "weekday": 0,
+        "n": 3
+      },
+      "text": {
+        "en": {
+          "title": "Washington's Birthday (Presidents' Day)",
+          "summary": "Federal holiday."
+        }
+      },
+      "link": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+      "sources": [
+        "https://www.law.cornell.edu/uscode/text/5/6103",
+        "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+        "https://www.usa.gov/holidays",
+        "https://en.wikipedia.org/wiki/Federal_holidays_in_the_United_States"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "random-acts-of-kindness-day",
+      "kind": "volunteering",
+      "rule": {
+        "kind": "fixed",
+        "month": 2,
+        "day": 17
+      },
+      "text": {
+        "en": {
+          "title": "Random Acts of Kindness Day",
+          "summary": "A day for small acts of kindness, promoted by the Random Acts of Kindness Foundation."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/Random_Acts_of_Kindness_Day",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Random_Acts_of_Kindness_Day"
+      ],
+      "estimated": {
+        "reason": "Only one free source could be read."
+      }
+    },
+    {
+      "id": "global-volunteer-month",
+      "kind": "volunteering",
+      "rule": {
+        "kind": "month",
+        "month": 4
+      },
+      "text": {
+        "en": {
+          "title": "Global Volunteer Month",
+          "summary": "April is a month to volunteer and to thank volunteers."
+        }
+      },
+      "link": "https://www.pointsoflight.org/national-volunteer-week/",
+      "sources": [
+        "https://www.pointsoflight.org/national-volunteer-week/",
+        "https://www.awarenessdays.com/awareness-days-calendar/global-volunteer-month/"
+      ],
+      "estimated": {
+        "reason": "Named in passing by one organiser; no rule is published."
+      }
+    },
+    {
+      "id": "national-volunteer-week",
+      "kind": "volunteering",
+      "rule": {
+        "kind": "nth_weekday",
+        "month": 4,
+        "weekday": 6,
+        "n": 3,
+        "days": 7
+      },
+      "text": {
+        "en": {
+          "title": "National Volunteer Week",
+          "summary": "A week to volunteer and to thank volunteers, led by Points of Light."
+        }
+      },
+      "link": "https://www.pointsoflight.org/national-volunteer-week/",
+      "sources": [
+        "https://www.pointsoflight.org/national-volunteer-week/",
+        "https://nationaltoday.com/national-volunteer-week/",
+        "https://www.awarenessdays.com/awareness-days-calendar/national-volunteer-week/"
+      ],
+      "estimated": {
+        "reason": "The organiser announces the week each year; the third full week of April is how recent years fell, not a published rule."
+      }
+    },
+    {
+      "id": "memorial-day",
+      "kind": "public_holiday",
+      "rule": {
+        "kind": "nth_weekday",
+        "month": 5,
+        "weekday": 0,
+        "n": -1
+      },
+      "text": {
+        "en": {
+          "title": "Memorial Day",
+          "summary": "Federal holiday."
+        }
+      },
+      "link": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+      "sources": [
+        "https://www.law.cornell.edu/uscode/text/5/6103",
+        "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+        "https://www.usa.gov/holidays",
+        "https://en.wikipedia.org/wiki/Federal_holidays_in_the_United_States"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "juneteenth",
+      "kind": "public_holiday",
+      "rule": {
+        "kind": "fixed",
+        "month": 6,
+        "day": 19
+      },
+      "text": {
+        "en": {
+          "title": "Juneteenth National Independence Day",
+          "summary": "Federal holiday."
+        }
+      },
+      "link": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+      "sources": [
+        "https://www.law.cornell.edu/uscode/text/5/6103",
+        "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+        "https://www.usa.gov/holidays",
+        "https://en.wikipedia.org/wiki/Federal_holidays_in_the_United_States"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "independence-day",
+      "kind": "public_holiday",
+      "rule": {
+        "kind": "fixed",
+        "month": 7,
+        "day": 4
+      },
+      "text": {
+        "en": {
+          "title": "Independence Day",
+          "summary": "Federal holiday."
+        }
+      },
+      "link": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+      "sources": [
+        "https://www.law.cornell.edu/uscode/text/5/6103",
+        "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+        "https://www.usa.gov/holidays",
+        "https://en.wikipedia.org/wiki/Federal_holidays_in_the_United_States"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "labor-day",
+      "kind": "public_holiday",
+      "rule": {
+        "kind": "nth_weekday",
+        "month": 9,
+        "weekday": 0,
+        "n": 1
+      },
+      "text": {
+        "en": {
+          "title": "Labor Day",
+          "summary": "Federal holiday."
+        }
+      },
+      "link": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+      "sources": [
+        "https://www.law.cornell.edu/uscode/text/5/6103",
+        "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+        "https://www.usa.gov/holidays",
+        "https://en.wikipedia.org/wiki/Federal_holidays_in_the_United_States"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "september-11-day",
+      "kind": "volunteering",
+      "rule": {
+        "kind": "fixed",
+        "month": 9,
+        "day": 11
+      },
+      "text": {
+        "en": {
+          "title": "September 11 National Day of Service and Remembrance",
+          "summary": "A day of service and remembrance set by the Serve America Act of 2009; also Patriot Day."
+        }
+      },
+      "link": "https://americorps.gov/serve/volunteer/911-day/911-day-resources",
+      "sources": [
+        "https://www.govinfo.gov/features/patriot-day",
+        "https://americorps.gov/serve/volunteer/911-day/911-day-resources",
+        "https://www.congress.gov/bill/111th-congress/house-bill/1388"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "national-public-lands-day",
+      "kind": "volunteering",
+      "rule": {
+        "kind": "nth_weekday",
+        "month": 9,
+        "weekday": 5,
+        "n": 4
+      },
+      "text": {
+        "en": {
+          "title": "National Public Lands Day",
+          "summary": "A day of volunteering on public lands."
+        }
+      },
+      "link": "https://www.timeanddate.com/holidays/us/national-public-lands-day",
+      "sources": [
+        "https://www.timeanddate.com/holidays/us/national-public-lands-day"
+      ],
+      "estimated": {
+        "reason": "Only one free source could be read, and it did not name the organiser."
+      }
+    },
+    {
+      "id": "columbus-day",
+      "kind": "public_holiday",
+      "rule": {
+        "kind": "nth_weekday",
+        "month": 10,
+        "weekday": 0,
+        "n": 2
+      },
+      "text": {
+        "en": {
+          "title": "Columbus Day",
+          "summary": "Federal holiday."
+        }
+      },
+      "link": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+      "sources": [
+        "https://www.law.cornell.edu/uscode/text/5/6103",
+        "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+        "https://www.usa.gov/holidays",
+        "https://en.wikipedia.org/wiki/Federal_holidays_in_the_United_States"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "make-a-difference-day",
+      "kind": "volunteering",
+      "rule": {
+        "kind": "nth_weekday",
+        "month": 10,
+        "weekday": 5,
+        "n": 4
+      },
+      "text": {
+        "en": {
+          "title": "Make a Difference Day",
+          "summary": "A national day of community service begun in 1992; local groups still use the date."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/Make_a_Difference_Day",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Make_a_Difference_Day",
+        "https://nationaltoday.com/make-a-difference-day/",
+        "https://nationaldaycalendar.com/national-make-a-difference-day-fourth-saturday-in-october/"
+      ],
+      "estimated": {
+        "reason": "Its founding publisher closed in 2014 and no current national organiser was found."
+      }
+    },
+    {
+      "id": "veterans-day",
+      "kind": "public_holiday",
+      "rule": {
+        "kind": "fixed",
+        "month": 11,
+        "day": 11
+      },
+      "text": {
+        "en": {
+          "title": "Veterans Day",
+          "summary": "Federal holiday."
+        }
+      },
+      "link": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+      "sources": [
+        "https://www.law.cornell.edu/uscode/text/5/6103",
+        "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+        "https://www.usa.gov/holidays",
+        "https://en.wikipedia.org/wiki/Federal_holidays_in_the_United_States"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "thanksgiving",
+      "kind": "public_holiday",
+      "rule": {
+        "kind": "nth_weekday",
+        "month": 11,
+        "weekday": 3,
+        "n": 4
+      },
+      "text": {
+        "en": {
+          "title": "Thanksgiving Day",
+          "summary": "Federal holiday."
+        }
+      },
+      "link": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+      "sources": [
+        "https://www.law.cornell.edu/uscode/text/5/6103",
+        "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+        "https://www.usa.gov/holidays",
+        "https://en.wikipedia.org/wiki/Federal_holidays_in_the_United_States"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "giving-tuesday",
+      "kind": "volunteering",
+      "rule": {
+        "kind": "nth_weekday",
+        "month": 11,
+        "weekday": 3,
+        "n": 4,
+        "plus_days": 5
+      },
+      "text": {
+        "en": {
+          "title": "GivingTuesday",
+          "summary": "A worldwide day of giving on the Tuesday after Thanksgiving."
+        }
+      },
+      "link": "https://www.givingtuesday.org/about/",
+      "sources": [
+        "https://www.givingtuesday.org/about/",
+        "https://en.wikipedia.org/wiki/GivingTuesday",
+        "https://www.timeanddate.com/holidays/us/giving-tuesday"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "christmas",
+      "kind": "public_holiday",
+      "rule": {
+        "kind": "fixed",
+        "month": 12,
+        "day": 25
+      },
+      "text": {
+        "en": {
+          "title": "Christmas Day",
+          "summary": "Federal holiday."
+        }
+      },
+      "link": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+      "sources": [
+        "https://www.law.cornell.edu/uscode/text/5/6103",
+        "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+        "https://www.usa.gov/holidays",
+        "https://en.wikipedia.org/wiki/Federal_holidays_in_the_United_States"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "world-day-of-social-justice",
+      "kind": "worldwide",
+      "rule": {
+        "kind": "fixed",
+        "month": 2,
+        "day": 20
+      },
+      "text": {
+        "en": {
+          "title": "World Day of Social Justice",
+          "summary": "A United Nations day for fair work, social protection and inclusion."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/World_Day_of_Social_Justice",
+      "sources": [
+        "https://en.wikipedia.org/wiki/World_Day_of_Social_Justice"
+      ],
+      "estimated": {
+        "reason": "Only one free source could be read (Wikipedia); the United Nations list of international days refused automated reading. The date is the same every year."
+      }
+    },
+    {
+      "id": "world-water-day",
+      "kind": "worldwide",
+      "rule": {
+        "kind": "fixed",
+        "month": 3,
+        "day": 22
+      },
+      "text": {
+        "en": {
+          "title": "World Water Day",
+          "summary": "A United Nations day for clean water and sanitation for everyone."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/World_Water_Day",
+      "sources": [
+        "https://en.wikipedia.org/wiki/World_Water_Day"
+      ],
+      "estimated": {
+        "reason": "Only one free source could be read (Wikipedia); the United Nations list of international days refused automated reading. The date is the same every year."
+      }
+    },
+    {
+      "id": "earth-day",
+      "kind": "worldwide",
+      "rule": {
+        "kind": "fixed",
+        "month": 4,
+        "day": 22
+      },
+      "text": {
+        "en": {
+          "title": "Earth Day",
+          "summary": "A worldwide day of action for the environment."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/Earth_Day",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Earth_Day"
+      ],
+      "estimated": {
+        "reason": "Only one free source could be read (Wikipedia); the United Nations list of international days refused automated reading. The date is the same every year."
+      }
+    },
+    {
+      "id": "world-environment-day",
+      "kind": "worldwide",
+      "rule": {
+        "kind": "fixed",
+        "month": 6,
+        "day": 5
+      },
+      "text": {
+        "en": {
+          "title": "World Environment Day",
+          "summary": "The United Nations day for protecting the environment."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/World_Environment_Day",
+      "sources": [
+        "https://en.wikipedia.org/wiki/World_Environment_Day"
+      ],
+      "estimated": {
+        "reason": "Only one free source could be read (Wikipedia); the United Nations list of international days refused automated reading. The date is the same every year."
+      }
+    },
+    {
+      "id": "nelson-mandela-day",
+      "kind": "worldwide",
+      "rule": {
+        "kind": "fixed",
+        "month": 7,
+        "day": 18
+      },
+      "text": {
+        "en": {
+          "title": "Nelson Mandela International Day",
+          "summary": "A day to give time to others, in Nelson Mandela's memory."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/Nelson_Mandela_International_Day",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Nelson_Mandela_International_Day"
+      ],
+      "estimated": {
+        "reason": "Only one free source could be read (Wikipedia); the United Nations list of international days refused automated reading. The date is the same every year."
+      }
+    },
+    {
+      "id": "world-humanitarian-day",
+      "kind": "worldwide",
+      "rule": {
+        "kind": "fixed",
+        "month": 8,
+        "day": 19
+      },
+      "text": {
+        "en": {
+          "title": "World Humanitarian Day",
+          "summary": "A United Nations day honouring humanitarian aid workers."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/World_Humanitarian_Day",
+      "sources": [
+        "https://en.wikipedia.org/wiki/World_Humanitarian_Day"
+      ],
+      "estimated": {
+        "reason": "Only one free source could be read (Wikipedia); the United Nations list of international days refused automated reading. The date is the same every year."
+      }
+    },
+    {
+      "id": "international-day-of-charity",
+      "kind": "worldwide",
+      "rule": {
+        "kind": "fixed",
+        "month": 9,
+        "day": 5
+      },
+      "text": {
+        "en": {
+          "title": "International Day of Charity",
+          "summary": "A United Nations day for giving and volunteering."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/International_Day_of_Charity",
+      "sources": [
+        "https://en.wikipedia.org/wiki/International_Day_of_Charity"
+      ],
+      "estimated": {
+        "reason": "Only one free source could be read (Wikipedia); the United Nations list of international days refused automated reading. The date is the same every year."
+      }
+    },
+    {
+      "id": "world-food-day",
+      "kind": "worldwide",
+      "rule": {
+        "kind": "fixed",
+        "month": 10,
+        "day": 16
+      },
+      "text": {
+        "en": {
+          "title": "World Food Day",
+          "summary": "A day of action against hunger."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/World_Food_Day",
+      "sources": [
+        "https://en.wikipedia.org/wiki/World_Food_Day"
+      ],
+      "estimated": {
+        "reason": "Only one free source could be read (Wikipedia); the United Nations list of international days refused automated reading. The date is the same every year."
+      }
+    },
+    {
+      "id": "world-kindness-day",
+      "kind": "worldwide",
+      "rule": {
+        "kind": "fixed",
+        "month": 11,
+        "day": 13
+      },
+      "text": {
+        "en": {
+          "title": "World Kindness Day",
+          "summary": "A day for small acts of kindness, started by the World Kindness Movement."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/World_Kindness_Day",
+      "sources": [
+        "https://en.wikipedia.org/wiki/World_Kindness_Day"
+      ],
+      "estimated": {
+        "reason": "Only one free source could be read (Wikipedia); the United Nations list of international days refused automated reading. The date is the same every year."
+      }
+    },
+    {
+      "id": "international-volunteer-day",
+      "kind": "worldwide",
+      "rule": {
+        "kind": "fixed",
+        "month": 12,
+        "day": 5
+      },
+      "text": {
+        "en": {
+          "title": "International Volunteer Day",
+          "summary": "The United Nations day that thanks volunteers everywhere."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/International_Volunteer_Day",
+      "sources": [
+        "https://en.wikipedia.org/wiki/International_Volunteer_Day"
+      ],
+      "estimated": {
+        "reason": "Only one free source could be read (Wikipedia); the United Nations list of international days refused automated reading. The date is the same every year."
+      }
+    }
+  ]
+}

@@ -1,0 +1,793 @@
+{
+  "_status": "DRAFT: dates come from the rules below and are computed when a page asks; the owner reviews the list.",
+  "_about": "Israel only: never read for the United States. Hebrew and English text; the Hebrew awaits a native review. Rules: fixed {month, day}; nth_weekday {month, weekday Monday 0, n (-1 last), plus_days}; month {month}; hebrew {month from Nisan 1, day, move}; dates [ISO days]; days is the length. An entry without three agreeing free sources has estimated.reason, shown on the page.",
+  "entries": [
+    {
+      "id": "international-holocaust-remembrance-day",
+      "kind": "worldwide",
+      "rule": {
+        "kind": "fixed",
+        "month": 1,
+        "day": 27
+      },
+      "text": {
+        "en": {
+          "title": "International Holocaust Remembrance Day",
+          "summary": "The United Nations day of remembrance for the victims of the Holocaust."
+        },
+        "he": {
+          "title": "היום הבין־לאומי לזכר השואה",
+          "summary": "יום האומות המאוחדות לזכר קורבנות השואה."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/International_Holocaust_Remembrance_Day",
+      "sources": [
+        "https://en.wikipedia.org/wiki/International_Holocaust_Remembrance_Day"
+      ],
+      "estimated": {
+        "reason": "Only one free source could be read (Wikipedia); the United Nations list of international days refused automated reading. The date is the same every year."
+      }
+    },
+    {
+      "id": "hanukkah",
+      "kind": "national_day",
+      "rule": {
+        "kind": "hebrew",
+        "month": 9,
+        "day": 25,
+        "days": 8
+      },
+      "text": {
+        "en": {
+          "title": "Hanukkah",
+          "summary": "The festival of lights: eight days from 25 Kislev."
+        },
+        "he": {
+          "title": "חנוכה",
+          "summary": "חג האורים: שמונה ימים מכ״ה בכסלו."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/Public_holidays_in_Israel",
+      "sources": [
+        "https://www.hebcal.com/holidays/2027",
+        "https://www.hebcal.com/holidays/2028",
+        "https://www.timeanddate.com/holidays/israel/2027",
+        "https://en.wikipedia.org/wiki/Public_holidays_in_Israel"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "tu-bishvat",
+      "kind": "national_day",
+      "rule": {
+        "kind": "hebrew",
+        "month": 11,
+        "day": 15
+      },
+      "text": {
+        "en": {
+          "title": "Tu BiShvat",
+          "summary": "The new year of the trees; a day of planting."
+        },
+        "he": {
+          "title": "ט״ו בשבט",
+          "summary": "ראש השנה לאילנות; יום של נטיעות."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/Public_holidays_in_Israel",
+      "sources": [
+        "https://www.hebcal.com/holidays/2027",
+        "https://en.wikipedia.org/wiki/Public_holidays_in_Israel"
+      ],
+      "estimated": {
+        "reason": "Two free sources agree, not three."
+      }
+    },
+    {
+      "id": "family-day",
+      "kind": "national_day",
+      "rule": {
+        "kind": "hebrew",
+        "month": 11,
+        "day": 30
+      },
+      "text": {
+        "en": {
+          "title": "Family Day",
+          "summary": "A day for families, held on 30 Shevat."
+        },
+        "he": {
+          "title": "יום המשפחה",
+          "summary": "יום למשפחה, ביום ל׳ בשבט."
+        }
+      },
+      "link": "https://www.hebcal.com/holidays/2027",
+      "sources": [
+        "https://www.hebcal.com/holidays/2027",
+        "https://www.hebcal.com/holidays/2028"
+      ],
+      "estimated": {
+        "reason": "Listed by one calendar; no source found for its official status."
+      }
+    },
+    {
+      "id": "purim",
+      "kind": "national_day",
+      "rule": {
+        "kind": "hebrew",
+        "month": 12,
+        "day": 14
+      },
+      "text": {
+        "en": {
+          "title": "Purim",
+          "summary": "A festival of gifts to friends and to people in need (14 Adar; Adar II in a leap year)."
+        },
+        "he": {
+          "title": "פורים",
+          "summary": "חג של משלוח מנות ומתנות לאביונים (י״ד באדר; אדר ב׳ בשנה מעוברת)."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/Public_holidays_in_Israel",
+      "sources": [
+        "https://www.hebcal.com/holidays/2027",
+        "https://www.hebcal.com/holidays/2028",
+        "https://www.timeanddate.com/holidays/israel/2027",
+        "https://en.wikipedia.org/wiki/Public_holidays_in_Israel"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "pesach",
+      "kind": "public_holiday",
+      "rule": {
+        "kind": "hebrew",
+        "month": 1,
+        "day": 15,
+        "days": 7
+      },
+      "text": {
+        "en": {
+          "title": "Pesach",
+          "summary": "Passover: seven days in Israel; the first and the seventh are days of rest."
+        },
+        "he": {
+          "title": "פסח",
+          "summary": "שבעה ימים בישראל; הראשון והשביעי ימי מנוחה."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/Public_holidays_in_Israel",
+      "sources": [
+        "https://www.hebcal.com/holidays/2027",
+        "https://www.hebcal.com/holidays/2028",
+        "https://www.timeanddate.com/holidays/israel/2027",
+        "https://en.wikipedia.org/wiki/Public_holidays_in_Israel"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "yom-hashoah",
+      "kind": "national_day",
+      "rule": {
+        "kind": "hebrew",
+        "month": 1,
+        "day": 27,
+        "move": "shoah"
+      },
+      "text": {
+        "en": {
+          "title": "Holocaust Remembrance Day",
+          "summary": "Yom HaShoah: 27 Nisan, moved to Thursday from a Friday and to Monday from a Sunday."
+        },
+        "he": {
+          "title": "יום הזיכרון לשואה ולגבורה",
+          "summary": "כ״ז בניסן; מוקדם ליום חמישי כשהוא חל ביום שישי, ונדחה ליום שני כשהוא חל ביום ראשון."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/Yom_HaShoah",
+      "sources": [
+        "https://www.hebcal.com/holidays/2027",
+        "https://www.hebcal.com/holidays/2028",
+        "https://www.timeanddate.com/holidays/israel/2027",
+        "https://en.wikipedia.org/wiki/Yom_HaShoah"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "yom-hazikaron",
+      "kind": "national_day",
+      "rule": {
+        "kind": "hebrew",
+        "month": 2,
+        "day": 4,
+        "move": "memorial"
+      },
+      "text": {
+        "en": {
+          "title": "Memorial Day for Israel's Fallen",
+          "summary": "Yom HaZikaron: the day before Independence Day."
+        },
+        "he": {
+          "title": "יום הזיכרון לחללי מערכות ישראל ונפגעי פעולות האיבה",
+          "summary": "יום הזיכרון, ביום שלפני יום העצמאות."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/Independence_Day_(Israel)",
+      "sources": [
+        "https://www.hebcal.com/holidays/2027",
+        "https://www.hebcal.com/holidays/2028",
+        "https://www.timeanddate.com/holidays/israel/2027",
+        "https://en.wikipedia.org/wiki/Independence_Day_(Israel)"
+      ],
+      "estimated": {
+        "reason": "Calendars show it on the day before the moved Independence Day; the text of the law was not read."
+      }
+    },
+    {
+      "id": "independence-day",
+      "kind": "public_holiday",
+      "rule": {
+        "kind": "hebrew",
+        "month": 2,
+        "day": 5,
+        "move": "independence"
+      },
+      "text": {
+        "en": {
+          "title": "Independence Day",
+          "summary": "Yom HaAtzmaut: 5 Iyar, moved to Thursday from a Friday or Saturday and to Tuesday from a Monday."
+        },
+        "he": {
+          "title": "יום העצמאות",
+          "summary": "ה׳ באייר; מוקדם ליום חמישי כשהוא חל בשישי או בשבת, ונדחה ליום שלישי כשהוא חל ביום שני."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/Independence_Day_(Israel)",
+      "sources": [
+        "https://www.hebcal.com/holidays/2027",
+        "https://www.hebcal.com/holidays/2028",
+        "https://www.timeanddate.com/holidays/israel/2027",
+        "https://en.wikipedia.org/wiki/Independence_Day_(Israel)"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "lag-baomer",
+      "kind": "national_day",
+      "rule": {
+        "kind": "hebrew",
+        "month": 2,
+        "day": 18
+      },
+      "text": {
+        "en": {
+          "title": "Lag BaOmer",
+          "summary": "18 Iyar; a day of bonfires and outings."
+        },
+        "he": {
+          "title": "ל״ג בעומר",
+          "summary": "י״ח באייר; יום של מדורות וטיולים."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/Public_holidays_in_Israel",
+      "sources": [
+        "https://www.hebcal.com/holidays/2027",
+        "https://www.hebcal.com/holidays/2028",
+        "https://www.timeanddate.com/holidays/israel/2027",
+        "https://en.wikipedia.org/wiki/Public_holidays_in_Israel"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "shavuot",
+      "kind": "public_holiday",
+      "rule": {
+        "kind": "hebrew",
+        "month": 3,
+        "day": 6
+      },
+      "text": {
+        "en": {
+          "title": "Shavuot",
+          "summary": "6 Sivan, one day in Israel; a day of rest."
+        },
+        "he": {
+          "title": "שבועות",
+          "summary": "ו׳ בסיוון, יום אחד בישראל; יום מנוחה."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/Public_holidays_in_Israel",
+      "sources": [
+        "https://www.hebcal.com/holidays/2027",
+        "https://www.hebcal.com/holidays/2028",
+        "https://www.timeanddate.com/holidays/israel/2027",
+        "https://en.wikipedia.org/wiki/Shavuot"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "tisha-bav",
+      "kind": "national_day",
+      "rule": {
+        "kind": "hebrew",
+        "month": 5,
+        "day": 9,
+        "move": "av9"
+      },
+      "text": {
+        "en": {
+          "title": "Tisha B'Av",
+          "summary": "A fast day of mourning; moved to Sunday when 9 Av falls on Shabbat."
+        },
+        "he": {
+          "title": "תשעה באב",
+          "summary": "יום צום ואבל; נדחה ליום ראשון כשט׳ באב חל בשבת."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/Tisha_B%27Av",
+      "sources": [
+        "https://www.hebcal.com/holidays/2027",
+        "https://www.hebcal.com/holidays/2028",
+        "https://www.timeanddate.com/holidays/israel/2027",
+        "https://en.wikipedia.org/wiki/Tisha_B%27Av"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "rosh-hashanah",
+      "kind": "public_holiday",
+      "rule": {
+        "kind": "hebrew",
+        "month": 7,
+        "day": 1,
+        "days": 2
+      },
+      "text": {
+        "en": {
+          "title": "Rosh Hashanah",
+          "summary": "The Jewish new year: two days of rest."
+        },
+        "he": {
+          "title": "ראש השנה",
+          "summary": "השנה החדשה: שני ימי מנוחה."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/Public_holidays_in_Israel",
+      "sources": [
+        "https://www.hebcal.com/holidays/2027",
+        "https://www.hebcal.com/holidays/2028",
+        "https://www.timeanddate.com/holidays/israel/2027",
+        "https://en.wikipedia.org/wiki/Public_holidays_in_Israel"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "yom-kippur",
+      "kind": "public_holiday",
+      "rule": {
+        "kind": "hebrew",
+        "month": 7,
+        "day": 10
+      },
+      "text": {
+        "en": {
+          "title": "Yom Kippur",
+          "summary": "The Day of Atonement; a day of rest and fasting."
+        },
+        "he": {
+          "title": "יום כיפור",
+          "summary": "יום הכיפורים; יום מנוחה וצום."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/Public_holidays_in_Israel",
+      "sources": [
+        "https://www.hebcal.com/holidays/2027",
+        "https://www.hebcal.com/holidays/2028",
+        "https://www.timeanddate.com/holidays/israel/2027",
+        "https://en.wikipedia.org/wiki/Public_holidays_in_Israel"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "sukkot",
+      "kind": "public_holiday",
+      "rule": {
+        "kind": "hebrew",
+        "month": 7,
+        "day": 15,
+        "days": 7
+      },
+      "text": {
+        "en": {
+          "title": "Sukkot",
+          "summary": "Seven days; the first is a day of rest."
+        },
+        "he": {
+          "title": "סוכות",
+          "summary": "שבעה ימים; הראשון יום מנוחה."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/Public_holidays_in_Israel",
+      "sources": [
+        "https://www.hebcal.com/holidays/2027",
+        "https://www.hebcal.com/holidays/2028",
+        "https://www.timeanddate.com/holidays/israel/2027",
+        "https://en.wikipedia.org/wiki/Public_holidays_in_Israel"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "shemini-atzeret",
+      "kind": "public_holiday",
+      "rule": {
+        "kind": "hebrew",
+        "month": 7,
+        "day": 22
+      },
+      "text": {
+        "en": {
+          "title": "Shemini Atzeret and Simchat Torah",
+          "summary": "One day in Israel; a day of rest."
+        },
+        "he": {
+          "title": "שמיני עצרת ושמחת תורה",
+          "summary": "יום אחד בישראל; יום מנוחה."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/Public_holidays_in_Israel",
+      "sources": [
+        "https://www.hebcal.com/holidays/2027",
+        "https://www.hebcal.com/holidays/2028",
+        "https://www.timeanddate.com/holidays/israel/2027",
+        "https://en.wikipedia.org/wiki/Public_holidays_in_Israel"
+      ],
+      "estimated": false
+    },
+    {
+      "id": "sigd",
+      "kind": "national_day",
+      "rule": {
+        "kind": "hebrew",
+        "month": 8,
+        "day": 29,
+        "move": "sigd"
+      },
+      "text": {
+        "en": {
+          "title": "Sigd",
+          "summary": "The holiday of Ethiopian Jews, a national day by law since 2008; moved to Thursday when it falls on Shabbat."
+        },
+        "he": {
+          "title": "סיגד",
+          "summary": "חג יהודי אתיופיה, יום לאומי בחוק מאז 2008; מוקדם ליום חמישי כשהוא חל בשבת."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/Sigd",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sigd",
+        "https://www.jewishvirtuallibrary.org/ethiopian-sigd-holiday",
+        "https://www.hebcal.com/holidays/2028"
+      ],
+      "estimated": {
+        "reason": "Sources disagree on whether it is a public holiday; the date rule is agreed."
+      }
+    },
+    {
+      "id": "good-deeds-day",
+      "kind": "volunteering",
+      "rule": {
+        "kind": "dates",
+        "dates": [
+          "2027-04-11"
+        ]
+      },
+      "text": {
+        "en": {
+          "title": "Good Deeds Day",
+          "summary": "A worldwide day of volunteering that began in Israel; the organiser sets the date each year."
+        },
+        "he": {
+          "title": "יום המעשים הטובים",
+          "summary": "יום התנדבות עולמי שנולד בישראל; המארגנים קובעים את התאריך בכל שנה."
+        }
+      },
+      "link": "https://www.good-deeds-day.org/",
+      "sources": [
+        "https://www.good-deeds-day.org/",
+        "https://nationaltoday.com/good-deeds-day/"
+      ],
+      "estimated": {
+        "reason": "The organiser sets the date each year and the sources disagree; the organiser's own date is used, and later years are added when announced."
+      }
+    },
+    {
+      "id": "giving-tuesday",
+      "kind": "volunteering",
+      "rule": {
+        "kind": "nth_weekday",
+        "month": 11,
+        "weekday": 3,
+        "n": 4,
+        "plus_days": 5
+      },
+      "text": {
+        "en": {
+          "title": "GivingTuesday",
+          "summary": "A worldwide day of giving; Israel's national movement takes part."
+        },
+        "he": {
+          "title": "GivingTuesday, יום הנתינה",
+          "summary": "יום נתינה עולמי; גם התנועה הישראלית משתתפת בו."
+        }
+      },
+      "link": "https://www.givingtuesday.org/global",
+      "sources": [
+        "https://www.givingtuesday.org/global",
+        "https://en.wikipedia.org/wiki/GivingTuesday"
+      ],
+      "estimated": {
+        "reason": "That Israel marks the same Tuesday as the worldwide day is inferred, not stated."
+      }
+    },
+    {
+      "id": "world-day-of-social-justice",
+      "kind": "worldwide",
+      "rule": {
+        "kind": "fixed",
+        "month": 2,
+        "day": 20
+      },
+      "text": {
+        "en": {
+          "title": "World Day of Social Justice",
+          "summary": "A United Nations day for fair work, social protection and inclusion."
+        },
+        "he": {
+          "title": "היום העולמי לצדק חברתי",
+          "summary": "יום של האומות המאוחדות לעבודה הוגנת, להגנה חברתית ולהכלה."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/World_Day_of_Social_Justice",
+      "sources": [
+        "https://en.wikipedia.org/wiki/World_Day_of_Social_Justice"
+      ],
+      "estimated": {
+        "reason": "Only one free source could be read (Wikipedia); the United Nations list of international days refused automated reading. The date is the same every year."
+      }
+    },
+    {
+      "id": "world-water-day",
+      "kind": "worldwide",
+      "rule": {
+        "kind": "fixed",
+        "month": 3,
+        "day": 22
+      },
+      "text": {
+        "en": {
+          "title": "World Water Day",
+          "summary": "A United Nations day for clean water and sanitation for everyone."
+        },
+        "he": {
+          "title": "יום המים העולמי",
+          "summary": "יום של האומות המאוחדות למים נקיים ולתברואה לכל אדם."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/World_Water_Day",
+      "sources": [
+        "https://en.wikipedia.org/wiki/World_Water_Day"
+      ],
+      "estimated": {
+        "reason": "Only one free source could be read (Wikipedia); the United Nations list of international days refused automated reading. The date is the same every year."
+      }
+    },
+    {
+      "id": "earth-day",
+      "kind": "worldwide",
+      "rule": {
+        "kind": "fixed",
+        "month": 4,
+        "day": 22
+      },
+      "text": {
+        "en": {
+          "title": "Earth Day",
+          "summary": "A worldwide day of action for the environment."
+        },
+        "he": {
+          "title": "יום כדור הארץ",
+          "summary": "יום עולמי של עשייה למען הסביבה."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/Earth_Day",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Earth_Day"
+      ],
+      "estimated": {
+        "reason": "Only one free source could be read (Wikipedia); the United Nations list of international days refused automated reading. The date is the same every year."
+      }
+    },
+    {
+      "id": "world-environment-day",
+      "kind": "worldwide",
+      "rule": {
+        "kind": "fixed",
+        "month": 6,
+        "day": 5
+      },
+      "text": {
+        "en": {
+          "title": "World Environment Day",
+          "summary": "The United Nations day for protecting the environment."
+        },
+        "he": {
+          "title": "יום הסביבה העולמי",
+          "summary": "יום האומות המאוחדות לשמירה על הסביבה."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/World_Environment_Day",
+      "sources": [
+        "https://en.wikipedia.org/wiki/World_Environment_Day"
+      ],
+      "estimated": {
+        "reason": "Only one free source could be read (Wikipedia); the United Nations list of international days refused automated reading. The date is the same every year."
+      }
+    },
+    {
+      "id": "nelson-mandela-day",
+      "kind": "worldwide",
+      "rule": {
+        "kind": "fixed",
+        "month": 7,
+        "day": 18
+      },
+      "text": {
+        "en": {
+          "title": "Nelson Mandela International Day",
+          "summary": "A day to give time to others, in Nelson Mandela's memory."
+        },
+        "he": {
+          "title": "יום נלסון מנדלה הבין־לאומי",
+          "summary": "יום שבו נותנים מזמננו לאחרים, לזכרו של נלסון מנדלה."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/Nelson_Mandela_International_Day",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Nelson_Mandela_International_Day"
+      ],
+      "estimated": {
+        "reason": "Only one free source could be read (Wikipedia); the United Nations list of international days refused automated reading. The date is the same every year."
+      }
+    },
+    {
+      "id": "world-humanitarian-day",
+      "kind": "worldwide",
+      "rule": {
+        "kind": "fixed",
+        "month": 8,
+        "day": 19
+      },
+      "text": {
+        "en": {
+          "title": "World Humanitarian Day",
+          "summary": "A United Nations day honouring humanitarian aid workers."
+        },
+        "he": {
+          "title": "היום ההומניטרי העולמי",
+          "summary": "יום של האומות המאוחדות לכבוד עובדי הסיוע ההומניטרי."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/World_Humanitarian_Day",
+      "sources": [
+        "https://en.wikipedia.org/wiki/World_Humanitarian_Day"
+      ],
+      "estimated": {
+        "reason": "Only one free source could be read (Wikipedia); the United Nations list of international days refused automated reading. The date is the same every year."
+      }
+    },
+    {
+      "id": "international-day-of-charity",
+      "kind": "worldwide",
+      "rule": {
+        "kind": "fixed",
+        "month": 9,
+        "day": 5
+      },
+      "text": {
+        "en": {
+          "title": "International Day of Charity",
+          "summary": "A United Nations day for giving and volunteering."
+        },
+        "he": {
+          "title": "היום הבין־לאומי לצדקה",
+          "summary": "יום של האומות המאוחדות לנתינה ולהתנדבות."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/International_Day_of_Charity",
+      "sources": [
+        "https://en.wikipedia.org/wiki/International_Day_of_Charity"
+      ],
+      "estimated": {
+        "reason": "Only one free source could be read (Wikipedia); the United Nations list of international days refused automated reading. The date is the same every year."
+      }
+    },
+    {
+      "id": "world-food-day",
+      "kind": "worldwide",
+      "rule": {
+        "kind": "fixed",
+        "month": 10,
+        "day": 16
+      },
+      "text": {
+        "en": {
+          "title": "World Food Day",
+          "summary": "A day of action against hunger."
+        },
+        "he": {
+          "title": "יום המזון העולמי",
+          "summary": "יום של עשייה נגד רעב."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/World_Food_Day",
+      "sources": [
+        "https://en.wikipedia.org/wiki/World_Food_Day"
+      ],
+      "estimated": {
+        "reason": "Only one free source could be read (Wikipedia); the United Nations list of international days refused automated reading. The date is the same every year."
+      }
+    },
+    {
+      "id": "world-kindness-day",
+      "kind": "worldwide",
+      "rule": {
+        "kind": "fixed",
+        "month": 11,
+        "day": 13
+      },
+      "text": {
+        "en": {
+          "title": "World Kindness Day",
+          "summary": "A day for small acts of kindness, started by the World Kindness Movement."
+        },
+        "he": {
+          "title": "יום החסד העולמי",
+          "summary": "יום של מעשי חסד קטנים, ביוזמת תנועת החסד העולמית."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/World_Kindness_Day",
+      "sources": [
+        "https://en.wikipedia.org/wiki/World_Kindness_Day"
+      ],
+      "estimated": {
+        "reason": "Only one free source could be read (Wikipedia); the United Nations list of international days refused automated reading. The date is the same every year."
+      }
+    },
+    {
+      "id": "international-volunteer-day",
+      "kind": "worldwide",
+      "rule": {
+        "kind": "fixed",
+        "month": 12,
+        "day": 5
+      },
+      "text": {
+        "en": {
+          "title": "International Volunteer Day",
+          "summary": "The United Nations day that thanks volunteers everywhere."
+        },
+        "he": {
+          "title": "יום ההתנדבות הבין־לאומי",
+          "summary": "יום האומות המאוחדות שמודה למתנדבים בכל מקום."
+        }
+      },
+      "link": "https://en.wikipedia.org/wiki/International_Volunteer_Day",
+      "sources": [
+        "https://en.wikipedia.org/wiki/International_Volunteer_Day"
+      ],
+      "estimated": {
+        "reason": "Only one free source could be read (Wikipedia); the United Nations list of international days refused automated reading. The date is the same every year."
+      }
+    }
+  ]
+}

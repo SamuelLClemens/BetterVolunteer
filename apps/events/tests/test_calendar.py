@@ -48,7 +48,10 @@ def test_an_empty_month_still_shows_every_date_under_weekday_headings(client, db
     assert html.count('<th scope="col">') == 7 and "<table" in html
     last = (date(month[0] + month[1] // 12, month[1] % 12 + 1, 1) - timedelta(days=1)).day
     for number in range(1, last + 1):
-        assert f'aria-label="{monthgrid.label(date(*month, number), 0)}"' in html
+        spoken = f'aria-label="{monthgrid.label(date(*month, number), 0)}'
+        assert (
+            f'{spoken}"' in html or f"{spoken}. " in html
+        )  # a holiday's name may follow (package D)
     assert len(cells(html)) % 7 == 0 and len(cells(html)) >= last
     assert "No volunteer days are listed this month" in panel(html)
     assert "See the list of opportunities" in html and "Post a volunteer day" not in html

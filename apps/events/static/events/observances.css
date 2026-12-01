@@ -1,0 +1,106 @@
+/* Observances on the month page (package D): a mark under the date on phones, the name on wide screens, and the "This month" list under the grid (logical properties only). */
+.cal-obs {
+  display: block;
+  inline-size: 70%;
+  block-size: 0.25rem;
+  border-radius: 999px;
+  background: var(--c-orange);
+}
+
+.cal-obs-name {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .cal-link {
+    grid-template-areas:
+      "num count"
+      "obs obs"
+      "titles titles";
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .cal-obs {
+    grid-area: obs;
+    inline-size: auto;
+    block-size: auto;
+    min-inline-size: 0;
+    padding-inline: var(--s-2);
+    background: color-mix(in srgb, var(--c-orange) 22%, var(--surface));
+    border-inline-start: 3px solid var(--c-orange);
+    border-radius: var(--s-1);
+  }
+
+  .cal-obs-name {
+    display: block;
+    overflow: hidden;
+    color: var(--text);
+    font-size: var(--fs-00);
+    line-height: 1.5;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.observances {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.observance {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--c-orange);
+  border-radius: var(--radius-sm);
+}
+
+.observance h3 {
+  margin: 0;
+  font-size: var(--fs-1, 1rem);
+}
+
+.observance p {
+  margin: 0;
+}
+
+.observance-when {
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+}
+
+.observance-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+}
+
+.observance-marks .chip {
+  --tone: var(--c-orange);
+}
+
+.observance-marks .is-estimated {
+  --tone: var(--c-sand);
+}
+
+.observance-reason,
+.observance-source {
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+  overflow-wrap: anywhere;
+}
+
+.observance-feed {
+  margin-block-start: var(--s-3);
+}
+
+.obs-panel > h2 {
+  margin-block: 0 var(--s-3);
+  font-size: var(--fs-3);
+  text-align: start;
+}

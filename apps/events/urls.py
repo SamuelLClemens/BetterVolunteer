@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import messageview, organizer, roleviews, views
+from . import feed, messageview, organizer, roleviews, views
 
 app_name = "events"
 urlpatterns = [
@@ -12,6 +12,7 @@ urlpatterns = [
     path("opportunities/<int:pk>/leave/", views.leave, name="leave"),
     path("opportunities/<int:pk>/day.ics", views.ics_file, name="ics"),
     path("calendar/", views.calendar, name="calendar"),
+    path("calendar/<slug:code>.ics", feed.feed, name="feed"),
     path("o/<slug:org>/manage/days/", organizer.days, name="manage"),
     path("o/<slug:org>/manage/days/new/", organizer.new, name="new"),
     path("o/<slug:org>/manage/days/paste/", roleviews.paste_draft, name="paste"),

@@ -9,6 +9,15 @@ from .launch import gates_for
 from .nav import ACCOUNT_MENU, context_of, current, existing, items_for, next_query, track_of
 
 
+def _show(item, gates):
+    """Where a menu item shows: while a launch gate is closed its tabs are missing, so the pages a visitor can open take their places in the phone bar. Calendar opens on the market's observances (package D) before Explore opens; until Explore does, it keeps to the header so the bar keeps four tabs (J2 measured a fifth clipping labels at 375 px)."""
+    if item.fills and not getattr(gates, item.fills):
+        return "all"
+    if item.gate == "calendar" and not gates.days:
+        return "header"
+    return item.show
+
+
 def shell(request):
     # An address that leads nowhere (the 404 page) has no versions in other languages: each language's link goes to its home page.
     path = (
@@ -39,8 +48,7 @@ def shell(request):
             "bar_label": item.short or item.label,
             "url": url + next_qs if item.url_name == "accounts:login" else url,
             "icon": item.icon,
-            # While a launch gate is closed its tabs are missing, so the pages a visitor can open take their places in the phone bar.
-            "show": "all" if item.fills and not getattr(gates, item.fills) else item.show,
+            "show": _show(item, gates),
             "emphasis": item.emphasis,
             "current": url == here,
         }

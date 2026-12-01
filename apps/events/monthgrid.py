@@ -31,6 +31,9 @@ class Cell:
     count: int = 0
     titles: list = field(default_factory=list)
     more: int = 0
+    observances: list = field(
+        default_factory=list
+    )  # the country's observances on this date (package D); never counted
 
     @property
     def dots(self):
@@ -121,11 +124,14 @@ def weeks(month, language=None, market=None):
     return calendar.Calendar(first_weekday(language, market)).monthdatescalendar(*month)
 
 
-def grid(month, found, today, selected, mine, language=None, extra=None, market=None):
-    """The month as whole weeks of cells; `found` is {date: [volunteer days]} for every date shown.
+def grid(
+    month, found, today, selected, mine, language=None, extra=None, market=None, observed=None
+):
+    """The month as whole weeks of cells; `found` is {date: [volunteer days]} for every date shown, `observed` is {date: [observances]} (optional).
 
-    A cancelled day does not count toward a cell (the day list still shows it as cancelled).
+    A cancelled day does not count toward a cell (the day list still shows it as cancelled); an observance never counts.
     """
+    observed = observed or {}
     first, last = allowed(today)
     rows = []
     for week in weeks(month, language, market):
@@ -138,17 +144,22 @@ def grid(month, found, today, selected, mine, language=None, extra=None, market=
                 if reachable
                 else None
             )
+            marked = observed.get(day, [])
+            spoken = label(day, len(open_days))
+            if marked:
+                spoken = ". ".join([spoken, *(item.title for item in marked)])
             cells.append(
                 Cell(
                     day=day,
                     in_month=(day.year, day.month) == month,
                     is_today=day == today,
                     is_selected=day == selected,
-                    label=label(day, len(open_days)),
+                    label=spoken,
                     url=link,
                     count=len(open_days),
                     titles=[event.title for event in open_days[:TITLES_MAX]],
                     more=max(len(open_days) - TITLES_MAX, 0),
+                    observances=marked,
                 )
             )
         rows.append(cells)

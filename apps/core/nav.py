@@ -27,7 +27,7 @@ NAV = {
     "visitor": (
         NavItem(_("Home"), "pages:home", "home", "A1", show="bar"),
         NavItem(_("Explore"), "nearme:find", "compass", "A3", gate="days"),
-        NavItem(_("Calendar"), "events:calendar", "calendar", "C4", gate="days"),
+        NavItem(_("Calendar"), "events:calendar", "calendar", "C4", gate="calendar"),
         NavItem(_("Perks"), "rewards:perks", "store", "G3", show="header", gate="pledges"),
         # Header only: a fifth phone tab would clip "Nonprofits" and "Businesses" at 375 px (measured in J2).
         NavItem(_("Jobs"), "jobs:list", "building-2", "J2", show="header", gate="jobs"),

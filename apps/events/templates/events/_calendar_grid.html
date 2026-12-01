@@ -1,4 +1,4 @@
-{# The month as a real table: weekday column headers and every date as a link that chooses it; counts show as dots on phones and as titles on wide screens. #}
+{# The month as a real table: weekday column headers and every date as a link that chooses it; counts show as dots on phones and as titles on wide screens; an observance (package D) is a mark on phones and its name on wide screens, and is read out in the date's label. #}
 {% load i18n %}
 <table class="cal">
   <caption class="visually-hidden">{{ first|date:"YEAR_MONTH_FORMAT" }}</caption>
@@ -8,6 +8,7 @@
       {% for cell in week %}<td class="cal-cell{% if not cell.in_month %} is-outside{% endif %}{% if cell.is_today %} is-today{% endif %}{% if cell.is_selected %} is-selected{% endif %}">
         {% if cell.url %}<a class="cal-link" href="{{ cell.url }}" aria-label="{{ cell.label }}"{% if cell.current %} aria-current="{{ cell.current }}"{% endif %}>{% else %}<span class="cal-link"><span class="visually-hidden">{{ cell.label }}</span>{% endif %}
           <span class="cal-num" aria-hidden="true">{{ cell.day.day }}</span>
+          {% if cell.observances %}<span class="cal-obs" aria-hidden="true"><span class="cal-obs-name">{{ cell.observances.0.title }}</span></span>{% endif %}
           {% if cell.count %}<span class="cal-count" aria-hidden="true">{{ cell.count }}</span>
           <span class="cal-dots" aria-hidden="true">{% for dot in cell.dots %}<span class="cal-dot"></span>{% endfor %}</span>
           <span class="cal-titles" aria-hidden="true">{% for title in cell.titles %}<span class="cal-title">{{ title }}</span>{% endfor %}{% if cell.more %}<span class="cal-more">{% blocktranslate trimmed with count=cell.more %}+{{ count }} more{% endblocktranslate %}</span>{% endif %}</span>{% endif %}
