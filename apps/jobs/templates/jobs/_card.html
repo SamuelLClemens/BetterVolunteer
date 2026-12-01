@@ -1,7 +1,7 @@
 {# One job opening in a list: title, nonprofit, where, type and (with a typed place) how far away it is. #}
 {% load i18n %}
 <li class="job-card">
-  <h3><a href="{{ job.get_absolute_url }}">{{ job.title }}</a></h3>
-  <p class="job-meta"><a href="{{ job.org.get_absolute_url }}">{{ job.org.name }}</a> · {% if job.city %}<bdi>{{ job.city }}</bdi>{% endif %}{% if job.remote %}{% if job.city %} · {% endif %}{% translate "Remote" %}{% endif %}{% if job.away %} · {% blocktranslate with distance=job.away %}{{ distance }} away{% endblocktranslate %}{% endif %}</p>
+  <h3><a href="{{ job.get_absolute_url }}"><bdi>{{ job.title }}</bdi></a></h3>
+  <p class="job-meta"><a href="{{ job.org.get_absolute_url }}"><bdi>{{ job.org.name }}</bdi></a> · {% if job.city %}<bdi>{{ job.city }}</bdi>{% endif %}{% if job.remote %}{% if job.city %} · {% endif %}{% translate "Remote" %}{% endif %}{% if job.away %} · {% blocktranslate with distance=job.away %}{{ distance }} away{% endblocktranslate %}{% endif %}</p>
   <ul class="job-chips"><li class="chip">{{ job.get_kind_display }}</li>{% if job.cause_name %}<li class="chip">{{ job.cause_name }}</li>{% endif %}</ul>
 </li>

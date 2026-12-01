@@ -3,8 +3,8 @@
 <li class="near-card"{% if card.lat != None and not origin %} data-lat="{{ card.lat|floatformat:"2u" }}" data-lng="{{ card.lng|floatformat:"2u" }}"{% endif %} data-near-card>
   {% if card.logo %}<img class="near-logo" src="{{ card.logo }}" alt="" width="56" height="56" loading="lazy" decoding="async">{% else %}<span class="near-logo near-logo-blank" aria-hidden="true">{{ card.org.name|slice:":1" }}</span>{% endif %}
   <div class="near-body">
-    <h3 class="near-name"><a href="{{ card.org.get_absolute_url }}">{{ card.org.name }}</a></h3>
-    <p class="near-meta">{% if card.org.city %}{{ card.org.city }}{% endif %}{% if card.away %}<span class="near-away">{% if card.org.city %} · {% endif %}{% blocktranslate with distance=card.away %}{{ distance }} away{% endblocktranslate %}</span>{% endif %}<span class="near-away" data-near-away hidden></span></p>
+    <h3 class="near-name"><a href="{{ card.org.get_absolute_url }}"><bdi>{{ card.org.name }}</bdi></a></h3>
+    <p class="near-meta">{% if card.org.city %}<bdi>{{ card.org.city }}</bdi>{% endif %}{% if card.away %}<span class="near-away">{% if card.org.city %} · {% endif %}{% blocktranslate with distance=card.away %}{{ distance }} away{% endblocktranslate %}</span>{% endif %}<span class="near-away" data-near-away hidden></span></p>
     {% if card.causes %}<ul class="near-chips">{% for name in card.causes %}<li class="chip">{{ name }}</li>{% endfor %}</ul>{% endif %}
     {% if card.day %}<p class="near-day"><a href="{{ card.day.get_absolute_url }}">{% blocktranslate with title=card.day.title when=card.day.local_start|date:"DATETIME_FORMAT" %}Next volunteer day: {{ title }}, {{ when }}{% endblocktranslate %}</a></p>{% endif %}
   </div>

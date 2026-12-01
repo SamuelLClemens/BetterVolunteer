@@ -2,7 +2,7 @@
 {% load i18n l10n %}
 <li class="card day find-card" data-near-card{% if card.event.pinnable and not find.place %} data-lat="{{ card.event.latitude|floatformat:"2u" }}" data-lng="{{ card.event.longitude|floatformat:"2u" }}"{% endif %}>
   {% with event=card.event %}
-  <h3><a href="{{ event.get_absolute_url }}">{{ event.title }}</a></h3>
+  <h3><a href="{{ event.get_absolute_url }}"><bdi>{{ event.title }}</bdi></a></h3>
   <p class="day-org"><bdi>{{ event.org.name }}</bdi></p>
   <p class="day-when">{% if event.ongoing %}{% blocktranslate with until=event.local_end|date:"DATE_FORMAT" %}Ongoing role, offered until {{ until }}{% endblocktranslate %}{% else %}{% include "events/_when.html" %}{% endif %}</p>
   <p class="near-meta">{% if event.remote %}{% translate "Online" %}{% else %}<bdi>{{ event.venue_name }}</bdi>{% if event.city %}, <bdi>{{ event.city }}</bdi>{% endif %}{% endif %}<span class="near-away" data-near-away hidden></span></p>

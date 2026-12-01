@@ -49,7 +49,7 @@ def browse(country="US", **query):
 
 def link(html, text):
     """The address of the first link whose visible text starts with `text`."""
-    found = re.search(rf'href="([^"]+)"[^>]*>(?:<span>)?{re.escape(text)}', html)
+    found = re.search(rf'href="([^"]+)"[^>]*>(?:<span>|<bdi>)?{re.escape(text)}', html)
     assert found, f"no link to {text!r}"
     return found.group(1).replace("&amp;", "&")
 

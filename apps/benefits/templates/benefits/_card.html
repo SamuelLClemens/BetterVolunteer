@@ -4,13 +4,13 @@
 <li class="wall-item" id="offer-{{ card.key }}">
   <button class="logo-chip" type="button" popovertarget="sheet-{{ card.key }}">
     <span class="logo">{% if card.logo %}<img src="{{ card.logo }}" alt="" width="44" height="44" loading="lazy">{% else %}<span aria-hidden="true">{{ card.initial }}</span>{% endif %}</span>
-    <strong>{{ business.name }}</strong>
-    <small>{{ offer.title }}</small>
+    <strong><bdi>{{ business.name }}</bdi></strong>
+    <small><bdi>{{ offer.title }}</bdi></small>
     {% if card.until %}<small class="chip-note">{% blocktranslate trimmed with time=card.until %}Held until {{ time }}{% endblocktranslate %}</small>{% elif card.value %}<small class="chip-note">{% blocktranslate trimmed with value=card.value %}Value <bdi>{{ value }}</bdi>{% endblocktranslate %}</small>{% endif %}
   </button>
   <div id="sheet-{{ card.key }}" class="sheet offer-sheet" popover aria-labelledby="sheet-{{ card.key }}-title">
-    <p class="sheet-issuer">{{ business.name }}</p>
-    <h2 id="sheet-{{ card.key }}-title">{{ offer.title }}</h2>
+    <p class="sheet-issuer"><bdi>{{ business.name }}</bdi></p>
+    <h2 id="sheet-{{ card.key }}-title"><bdi>{{ offer.title }}</bdi></h2>
     {% if card.until %}<p class="sheet-held" role="status">{% blocktranslate trimmed with time=card.until %}Held for you until {{ time }}{% endblocktranslate %}<br>{% translate "After that it goes back to the pool." %}</p>{% endif %}
     <dl class="sheet-facts">
       <div><dt>{% translate "Kind" %}</dt><dd>{{ offer.get_kind_display }}</dd></div>

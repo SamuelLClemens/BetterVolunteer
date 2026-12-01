@@ -62,7 +62,7 @@ def test_the_welcome_goes_away_once_the_member_has_started(client, member, org):
     give_hours(member, org, 9)
     html = page(client, member)
     assert "Three steps to your first verified hour" not in html
-    assert "Apple level Better Volunteer member" in html
+    assert "Better Volunteer member" in html and "level Better Volunteer member" not in html
 
 
 def test_the_page_greets_by_name_with_initials_and_a_settings_gear(client, member):
@@ -85,7 +85,11 @@ def busy(member, org):
 
 def test_the_left_column_has_the_level_the_hours_and_the_links(client, busy):
     html = page(client, busy)
-    assert "Level 8, Green apple" in html and "Green apple level Better Volunteer member" in html
+    assert (
+        "Level 8, Green apple" in html
+        and "Better Volunteer member" in html
+        and "level Better Volunteer member" not in html
+    )
     assert 'class="home-figure">270<' in html
     assert f'href="{reverse("hours:mine")}#verified-title"' in html
     assert f'href="{reverse("hours:mine")}">Logged hours' in html

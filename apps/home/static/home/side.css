@@ -224,3 +224,8 @@ a.minical-link:hover {
     min-block-size: 36px;
   }
 }
+
+/* A shared .section centres itself with auto margins and is a size container, so as a flex item it shrank to its padding (32px) and the invite card broke into one word per line. */
+main.home > .section {
+  inline-size: 100%;
+}

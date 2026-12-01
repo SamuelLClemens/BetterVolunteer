@@ -40,7 +40,7 @@
   <p class="help" role="status">{% blocktranslate with first=first|intcomma last=last|intcomma count=count|intcomma %}Showing {{ first }} to {{ last }} of {{ count }}.{% endblocktranslate %}</p>
   <ul class="browse-orgs">{% for entry in entries %}
     <li>
-      <h3><a href="{% url 'orgs:listed' country=entry.country number=entry.identifier %}">{{ entry.name }}</a></h3>
+      <h3><a href="{% url 'orgs:listed' country=entry.country number=entry.identifier %}"><bdi>{{ entry.name }}</bdi></a></h3>
       {% if entry.name_alt %}<p>{{ entry.name_alt }}</p>{% endif %}
       <p class="find-meta">{{ entry.get_kind_display }}</p>
     </li>{% endfor %}

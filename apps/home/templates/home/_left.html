@@ -3,7 +3,7 @@
 <section class="home-left" aria-label="{% translate 'Your hours' %}">
   <div class="card home-stats">
     {% if standing.level.number %}{% include "levels/_badge.html" with level=standing.level locked=False %}{% endif %}
-    <p class="home-label">{% blocktranslate trimmed with level=standing.level.display_name %}{{ level }} member{% endblocktranslate %}</p>
+    <p class="home-label">{% translate "Better Volunteer member" %}</p>
     <p class="home-figure">{{ home.verified_hours|floatformat:"-2" }}</p>
     <p class="home-figure-label">{% translate "Total verified hours" %}</p>
     {% if home.rewards_url %}<a class="btn btn-outline" href="{{ home.rewards_url }}">{% translate "Rewards" %}</a>{% endif %}

@@ -1,8 +1,8 @@
 {# One volunteer day as a card: title, organization, when, where and its state (cancelled, full or places left); with `pin` set, the card also carries its venue pin for the map and the "Closest to me" order. #}
 {% load i18n l10n sponsored_items %}
 <li class="card day{% if event.is_cancelled %} is-cancelled{% endif %}"{% if pin and event.pinnable %} data-day data-lat="{{ event.latitude|unlocalize }}" data-lng="{{ event.longitude|unlocalize }}"{% endif %}>
-  <h3><a href="{{ event.get_absolute_url }}">{{ event.title }}</a></h3>
-  <p class="day-org">{{ event.org.name }}</p>
+  <h3><a href="{{ event.get_absolute_url }}"><bdi>{{ event.title }}</bdi></a></h3>
+  <p class="day-org"><bdi>{{ event.org.name }}</bdi></p>
   {% sponsored_day event %}
   <p class="day-when">{% include "events/_when.html" %}</p>
   <p>{% if event.remote %}{% translate "Online" %}{% else %}<bdi>{{ event.venue_name }}</bdi>{% if event.city %}, <bdi>{{ event.city }}</bdi>{% endif %}{% endif %}</p>
