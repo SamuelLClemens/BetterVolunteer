@@ -13,7 +13,9 @@ def test_every_switch_ships_off_and_each_live_country_has_a_place():
     assert (shipped.map_enabled, shipped.door_only, shipped.mirror_enabled) == (False, False, False)
     raw = json.loads((data.ROOT / "bridge.json").read_text(encoding="utf-8"))
     assert raw["_status"].startswith("DRAFT")
-    assert set(shipped.sites) == set(json.loads((data.ROOT / "markets.json").read_text())["markets"])
+    assert set(shipped.sites) == set(
+        json.loads((data.ROOT / "markets.json").read_text())["markets"]
+    )
 
 
 def test_a_broken_file_means_off(monkeypatch, tmp_path):
@@ -34,7 +36,11 @@ def test_a_switch_is_on_only_for_the_value_true(monkeypatch, tmp_path):
     bridge.settings.cache_clear()
     try:
         current = bridge.settings()
-        assert (current.map_enabled, current.door_only, current.mirror_enabled) == (False, False, True)
+        assert (current.map_enabled, current.door_only, current.mirror_enabled) == (
+            False,
+            False,
+            True,
+        )
     finally:
         monkeypatch.undo()
         bridge.settings.cache_clear()
@@ -48,12 +54,21 @@ def test_hosts_come_from_the_static_table():
 
 @pytest.mark.parametrize(
     "value",
-    ["evil.example.com/x", "evil.example.com:8000", "user@evil.example.com", "https://x.org", "x", ""],
+    [
+        "evil.example.com/x",
+        "evil.example.com:8000",
+        "user@evil.example.com",
+        "https://x.org",
+        "x",
+        "",
+    ],
 )
 def test_a_host_that_is_not_a_plain_name_is_refused(monkeypatch, value):
     real = data.load
     monkeypatch.setattr(
-        data, "load", lambda name, country=None: {"host": value} if name == "market" else real(name, country)
+        data,
+        "load",
+        lambda name, country=None: {"host": value} if name == "market" else real(name, country),
     )
     assert bridge.host("IL") == ""
     assert bridge.address("IL", "/en/") == ""
@@ -61,7 +76,15 @@ def test_a_host_that_is_not_a_plain_name_is_refused(monkeypatch, value):
 
 @pytest.mark.parametrize(
     "path",
-    ["//evil.example.com/", "/\\evil.example.com", "/en/\nLocation: x", "/en/ x", "en/", "", "/en/\x7f"],
+    [
+        "//evil.example.com/",
+        "/\\evil.example.com",
+        "/en/\nLocation: x",
+        "/en/ x",
+        "en/",
+        "",
+        "/en/\x7f",
+    ],
 )
 def test_the_address_refuses_an_unsafe_path(path):
     assert bridge.address("IL", path) == ""
