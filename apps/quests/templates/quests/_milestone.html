@@ -1,0 +1,10 @@
+{# The milestone banner (V1), shown for a couple of weeks after a milestone between level 5 and level 10 is crossed; each milestone brings its own pose of the guide. Include with `reached` (quests.milestones.Reached); the page loads quests/quests.css. #}
+{% load i18n mascot %}
+<div class="quest-celebrate" role="status">
+  {% mascot reached.milestone.pose "sm" %}
+  <div>
+    <p class="quest-name">{% translate reached.milestone.label %}</p>
+    <p class="quest-text">{% translate reached.milestone.text %}</p>
+    <a href="{% url 'quests:index' %}#road-title">{% translate "See the road to level 10" %}</a>
+  </div>
+</div>

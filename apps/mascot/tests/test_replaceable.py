@@ -2,14 +2,18 @@
 
 import copy
 import re
+from datetime import timedelta
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 from django.test import Client
 from django.urls import reverse
+from django.utils import timezone
 
+from apps.hours.models import HourEntry
 from apps.mascot import kit
+from apps.orgs.tests.conftest import make_user
 from apps.pages import explainer, public
 from apps.profiles import services as profiles
 
@@ -24,6 +28,7 @@ PLACED = {
     "apps/home/templates/home/_welcome.html": "the welcome card of a brand-new member",
     "apps/quests/templates/quests/_celebrate.html": "the level-up banner on the member home",
     "apps/quests/templates/quests/level_up.html": "the level-up page",
+    "apps/quests/templates/quests/_milestone.html": "the milestone banner on the member home (V1)",
     "apps/nearme/templates/find/_empty.html": "Find with no result",
     "apps/hours/templates/hours/mine.html": "My hours before the first entry",
     "apps/core/templates/core/_sg_parts.html": "the style guide",
@@ -43,7 +48,7 @@ def get(user, path):
 
 
 @pytest.fixture
-def people(volunteer, second_volunteer, org, style_staff, monkeypatch):
+def people(volunteer, second_volunteer, org, style_staff, monkeypatch, django_user_model):
     about = copy.deepcopy(public._about())
     about["about"].update(
         enabled=True,
@@ -58,7 +63,13 @@ def people(volunteer, second_volunteer, org, style_staff, monkeypatch):
     profile = profiles.profile_for(second_volunteer)
     profile.avatar_pose = "wave"  # the guide stands in for the photo on their profile (PV1c)
     profile.save(update_fields=["avatar_pose"])
-    return SimpleNamespace(new=volunteer, leveled=second_volunteer, staff=style_staff)
+    steady = make_user(django_user_model, "steady")
+    give_hours(steady, org, 90)  # level 5, reached long ago ...
+    HourEntry.objects.filter(user=steady).update(decided_at=timezone.now() - timedelta(days=60))
+    give_hours(steady, org, 12, first_day=20)  # ... and the 100 hours milestone today (V1)
+    return SimpleNamespace(
+        new=volunteer, leveled=second_volunteer, staff=style_staff, milestone=steady
+    )
 
 
 def about_page():
@@ -78,6 +89,7 @@ def pages(people):
         "apps/quests/templates/quests/level_up.html": get(
             people.leveled, reverse("quests:level_up")
         ),
+        "apps/quests/templates/quests/_milestone.html": get(people.milestone, "/en/home/"),
         "apps/nearme/templates/find/_empty.html": get(None, reverse("nearme:find")),
         "apps/hours/templates/hours/mine.html": get(people.new, reverse("hours:mine")),
         "apps/core/templates/core/_sg_parts.html": get(people.staff, reverse("core:styleguide")),

@@ -58,9 +58,12 @@ def test_skill_quests_name_real_skills_once():
 
 def test_every_text_is_where_the_translation_tool_finds_it():
     assert len(list(labels(DATA))) == 2 * (
-        len(DATA["first_steps"]) + len(DATA["seasonal"]) + len(DATA["skills"])
+        len(DATA["first_steps"])
+        + len(DATA["seasonal"])
+        + len(DATA["skills"])
+        + len(DATA["milestones"])
     )
-    for section in ("first_steps", "seasonal", "skills"):
+    for section in ("first_steps", "seasonal", "skills", "milestones"):
         for item in DATA[section]:
             assert item["label"] and item["text"]["label"]
 

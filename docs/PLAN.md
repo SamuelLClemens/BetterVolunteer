@@ -1225,6 +1225,10 @@ Owner decision of the same day (C10b notes, lightly shortened; recorded as the o
 607. Money and entity (EV1): nothing in the slice holds, moves or prices money. Confirm that no entity registration is needed for this slice.
 608. Privacy and age (EV1): the slice stores check-in position and QR records as before, plus the proposer's signed name and the risk tick with its time. (a) Does the privacy notice need a line for these? (b) Is the 18+ rule (the existing adult confirmation) enough for proposers and for people joining a proposed day? Under-18 members cannot propose or join one in v1.
 
+## Legal item of the next-day email (V2, `feat/v1-milestones`)
+
+620. The "your next day" email (V2, switch `next_day_enabled`, OFF): after a verified hour the member gets one email naming their next joined day or one open day of their country. (a) Is this a service message or marketing under CAN-SPAM in the United States and under section 30A of the Israeli Communications Law, and does it need prior consent in Israel rather than the opt-out at `/settings/notices/`? (b) Is naming a nonprofit's open day in it advertising for that nonprofit? (c) Is the gap of 14 days and one email per verified hour acceptable? Route to Omer Hanegbi or Omri Siri.
+
 ## Owner's request of 2026-12-01 (audit and fix packages; the report is `docs/AUDIT-2026-12-01.md`, the plan is `docs/MASTER-PLAN.md` section 25)
 Owner decisions: the switch leaves the menus and one world map page is the only door between country sites; a link to the other country's nonprofit, day or profile forwards to the same page there; base camp means these plan files; launch parties are volunteers, nonprofits, businesses, employers and cities; schools and youth wait; fix order A, B, C, D, E; a worldwide day may appear on both sites from each site's own data file; separate accounts per site and the shared passkey identity ends with package E.
 

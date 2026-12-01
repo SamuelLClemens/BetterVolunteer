@@ -135,6 +135,7 @@ def test_saving_the_choices_turns_the_unticked_kinds_off_and_the_notice_stays(cl
         "message_received",
         "connection_asked",
         "impact_digest",
+        "next_day",
         "status_active",
         "status_fruit",
     }
@@ -159,6 +160,7 @@ def test_saving_the_choices_turns_the_unticked_kinds_off_and_the_notice_stays(cl
                 "message_received",
                 "connection_asked",
                 "impact_digest",
+                "next_day",
                 "status_active",
                 "status_fruit",
             ]
@@ -174,8 +176,8 @@ def test_one_members_choices_never_change_another_members(client, volunteer, sec
     client.post(reverse("notify:preferences"), {"email": []})
     assert not EmailOptOut.objects.filter(user=volunteer).exists()
     assert (
-        EmailOptOut.objects.filter(user=second_volunteer).count() == 17
-    )  # PV1b added connection_asked, IM1 impact_digest, S2 two status kinds
+        EmailOptOut.objects.filter(user=second_volunteer).count() == 18
+    )  # PV1b added connection_asked, IM1 impact_digest, S2 two status kinds, V2 next_day
 
 
 def test_a_notice_of_a_kind_that_no_longer_exists_is_listed_without_words(client, volunteer):

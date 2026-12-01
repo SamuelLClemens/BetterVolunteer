@@ -10,6 +10,8 @@ from apps.events import openings
 from apps.nearme.find import digest
 from apps.profiles import digest as impact_digest
 from apps.profiles import impactconfig, viewcount
+from apps.quests import config as quests
+from apps.quests import nextday
 from apps.socials import config as socials
 from apps.socials import purge as socials_purge
 
@@ -22,6 +24,10 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         if impactconfig.digest_enabled():  # IM1 (legal item 151b): first, while the day's emails are not yet spent; it keeps its own budget and the last emails of the day free
             self.stdout.write(f"{impact_digest.send_due()} impact digests")
+        if (
+            quests.settings().next_day_enabled
+        ):  # V2 (legal item 620): its own budget, the last emails of the day kept free
+            self.stdout.write(f"{nextday.send_due()} next-day emails")
         viewcount.prune()  # IM1: daily view totals older than `views_keep_days` go, whether or not the email is on
         self.stdout.write(f"{openings.notify()} notices")
         self.stdout.write(
