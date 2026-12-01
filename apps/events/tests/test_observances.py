@@ -75,6 +75,8 @@ def test_every_entry_is_complete(code, clear):
         assert all(url.startswith("https://") for url in entry["sources"]), entry["id"]
         if entry["estimated"]:
             assert entry["estimated"]["reason"], entry["id"]
+            if code == "IL":
+                assert entry["estimated"]["reason_he"], entry["id"]  # the reason in Hebrew too
         else:
             assert len(entry["sources"]) >= 3, entry["id"]  # three agreeing sources, or estimated
 
@@ -142,6 +144,21 @@ def test_text_follows_the_language_and_falls_back_to_english(clear):
     assert hebrew == ["יום כיפור"] and english == ["Yom Kippur"]
     us = observances.between("US", date(2027, 11, 25), date(2027, 11, 25), "he")
     assert [i.title for i in us if i.id == "thanksgiving"] == ["Thanksgiving Day"]
+
+
+def test_the_estimated_reason_follows_the_language(clear):
+    span = (date(2027, 12, 5), date(2027, 12, 5))
+    hebrew = [
+        i.estimated
+        for i in observances.between("IL", *span, "he")
+        if i.id == "international-volunteer-day"
+    ]
+    english = [
+        i.estimated
+        for i in observances.between("IL", *span, "en")
+        if i.id == "international-volunteer-day"
+    ]
+    assert hebrew[0].startswith("רק מקור") and english[0].startswith("Only one free source")
 
 
 def test_a_span_is_listed_on_each_of_its_days(clear):
