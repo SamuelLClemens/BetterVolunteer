@@ -2,7 +2,7 @@
 .rich {
   max-inline-size: 60rem;
   margin-block: var(--s-4);
-  margin-inline: auto;
+  margin-inline: max(var(--s-4), (100% - 60rem) / 2);
   overflow-wrap: anywhere;
 }
 
