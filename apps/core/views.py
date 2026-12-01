@@ -12,7 +12,7 @@ from django.views.decorators.http import require_POST, require_safe
 from django.views.defaults import page_not_found
 
 from . import countries as countries_page
-from . import markets, seo
+from . import crawlers, markets, seo
 from . import sitemap as sitemap_pages
 from . import styleguide as guide
 
@@ -62,12 +62,14 @@ def manifest(request):
 @require_safe
 @cache_control(public=True, max_age=3600)
 def robots(request):
-    """What search engines may not read (the lines are in `seo.disallowed()`) and where the sitemap is. Everything else is open."""
+    """What search engines may not read (the lines are in `seo.disallowed()`), the crawlers kept out of everything (`crawlers.BLOCKED_AGENTS`, which the middleware also turns away) and where the sitemap is. Everything else is open."""
     lines = [
         "User-agent: *",
         *(f"Allow: {path}" for path in seo.allowed()),
         *(f"Disallow: {path}" for path in seo.disallowed()),
     ]
+    for agent in crawlers.BLOCKED_AGENTS:
+        lines += ["", f"User-agent: {agent}", "Disallow: /"]
     lines += ["", f"Sitemap: {seo.origin(request)}/sitemap.xml"]
     return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; charset=utf-8")
 

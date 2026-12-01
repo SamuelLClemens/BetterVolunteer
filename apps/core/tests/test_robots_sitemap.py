@@ -26,8 +26,13 @@ def blocked(path, rules):
     )
 
 
+def everyone_group(text):
+    """The `User-agent: *` group, the first one; the groups for blocked crawlers (`Disallow: /`) follow it."""
+    return text.split("\n\n")[0]
+
+
 def rules_of(client):
-    text = client.get("/robots.txt").content.decode()
+    text = everyone_group(client.get("/robots.txt").content.decode())
     return [line.split(": ", 1)[1] for line in text.splitlines() if line.startswith("Disallow: ")]
 
 
@@ -47,7 +52,7 @@ def test_robots_answers_in_plain_text_and_names_the_sitemap(client):
     assert text.startswith("User-agent: *\n")
     assert text.endswith("Sitemap: http://testserver/sitemap.xml\n")
     assert [f"Disallow: {rule}" for rule in seo.disallowed()] == [
-        line for line in text.splitlines() if line.startswith("Disallow")
+        line for line in everyone_group(text).splitlines() if line.startswith("Disallow")
     ]
     assert client.post("/robots.txt").status_code == 405
 
