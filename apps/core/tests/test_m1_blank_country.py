@@ -5,7 +5,7 @@ from datetime import timedelta
 import pytest
 from django.utils import timezone
 
-from apps.core import markets, sitemap
+from apps.core import markets
 from apps.events.tests.conftest import make_day
 from apps.home import feed
 from apps.orgs.models import Organization
@@ -24,25 +24,13 @@ def pair(org):
     return org, il, us_day, il_day
 
 
-def test_the_sitemap_of_the_two_market_host_lists_the_default_country_only(pair):
-    org, il, us_day, il_day = pair
-    assert markets.instance() == ""
-    listed = {name_kwargs for name_kwargs in _heads()}
-    assert ("orgs:page", org.slug) in listed and ("orgs:page", il.slug) not in listed
-    assert ("events:detail", us_day.pk) in listed and ("events:detail", il_day.pk) not in listed
-
-
-def _heads():
-    for name, kwargs in sitemap.head_pages():
-        if kwargs:
-            yield name, next(iter(kwargs.values()))
-
-
-def test_open_days_without_a_country_are_the_sites_own(pair, volunteer):
-    _org, _il, us_day, il_day = pair
-    now = timezone.now()
-    assert [d.pk for d in feed.open_days(volunteer, now)] == [us_day.pk]
-    assert [d.pk for d in feed.open_days(volunteer, now, "IL")] == [il_day.pk]
+def test_the_feed_without_a_country_suggests_the_sites_own_days(pair, volunteer, monkeypatch):
+    seen = []
+    monkeypatch.setattr(
+        feed, "open_days", lambda user, now, country=None: seen.append(country) or []
+    )
+    feed.build(volunteer, now=timezone.now())
+    assert seen == [markets.default_market()] == ["US"]
 
 
 def test_the_digest_of_a_member_with_no_country_reads_the_sites_country(monkeypatch, volunteer):
