@@ -1,9 +1,9 @@
-"""The sandbox tools: Sign in as, Outbox, Clock and Reset. Each answers 404 unless the sandbox setting is on and the host is named (guard.sandbox_only)."""
+"""The sandbox tools: Sign in as, Be a signed-out visitor, Outbox, Clock and Reset. Each answers 404 unless the sandbox setting is on and the host is named (guard.sandbox_only)."""
 
 from dataclasses import replace
 
 from django.contrib import messages
-from django.contrib.auth import get_user_model, login
+from django.contrib.auth import get_user_model, login, logout
 from django.http import Http404
 from django.shortcuts import redirect, render
 from django.urls import reverse
@@ -61,6 +61,13 @@ def link(request, token):
     if key is None:
         raise Http404
     return _sign_in(request, key)
+
+
+@sandbox_only
+def sign_out(request):
+    """The banner's "Be a signed-out visitor": a plain link (sandbox only), then the home page as a visitor sees it."""
+    logout(request)
+    return redirect("/")
 
 
 @sandbox_only

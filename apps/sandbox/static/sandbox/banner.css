@@ -9,6 +9,69 @@
   color: var(--c-ink);
   font-weight: 700;
   text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1) var(--s-3);
+}
+
+/* The master key: who you are and the Switch person panel (a details element, no script). */
+.sb-switch-you {
+  font-weight: 400;
+}
+
+.sb-switch > summary {
+  cursor: pointer;
+  padding-block: var(--s-1);
+  padding-inline: var(--s-2);
+  border: 1px solid currentcolor;
+  border-radius: var(--radius-sm);
+}
+
+.sb-switch-panel {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  max-block-size: 70vh;
+  overflow-y: auto;
+  padding: var(--s-4);
+  background: var(--surface);
+  color: var(--text);
+  border-block-end: 1px solid var(--border);
+  box-shadow: var(--shadow-2);
+  font-weight: 400;
+  text-align: start;
+}
+
+.sb-switch-group {
+  margin-block: var(--s-3) var(--s-1);
+  font-weight: 700;
+}
+
+.sb-switch-group:first-child {
+  margin-block-start: 0;
+}
+
+.sb-switch-list,
+.sb-switch-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: var(--s-1) var(--s-3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.sb-switch-list a,
+.sb-switch-tools a {
+  display: block;
+  padding-block: var(--s-1);
+}
+
+.sb-switch-role {
+  color: var(--text-muted);
+  font-size: 0.875rem;
 }
 
 .sb-tools {
