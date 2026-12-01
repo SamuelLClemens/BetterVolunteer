@@ -4,6 +4,7 @@ from datetime import UTC, date, datetime, timedelta
 
 import pytest
 from django.urls import reverse
+from django.utils import timezone
 
 from apps.benefits.tests.conftest import (  # noqa: F401  (an approved offer of Corner Shop for the reach test)
     make_offer,
@@ -73,7 +74,9 @@ def test_the_page_prints_not_measured_for_each_figure_nothing_stores(client, row
         assert guess not in html
 
 
-def test_the_page_prints_the_stored_counts(client, rows):
+def test_the_page_prints_the_stored_counts(client, rows, monkeypatch):
+    # "this month" is November 2026, whatever day the suite runs
+    monkeypatch.setattr(timezone, "now", lambda: NOW)
     client.force_login(rows)
     html = client.get(reverse("profiles:impact")).content.decode()
     assert "2 h 30 min" in html  # this month
