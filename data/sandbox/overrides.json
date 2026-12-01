@@ -38,6 +38,7 @@
     "profile_share": ["card_enabled", "linkedin_enabled"],
     "talent": ["employer_search_enabled", "nonprofit_search_enabled"],
     "business_page": ["images_enabled", "contact_enabled", "directory_enabled", "tiers_enabled", "sticker_enabled", "growth_enabled"],
+    "bridge": ["map_enabled"],
     "quests": ["enabled", "minors_enabled", "share_enabled"],
     "safety": ["restrictions_enabled"],
     "status": ["reminders_enabled"],
@@ -56,6 +57,7 @@
   "intentionally_excluded": {
     "analytics": {"enabled": "the sandbox must not count visits in the real counter"},
     "countrysplit": {"redirects_enabled": "it would send sandbox visitors to the Israeli production address"},
+    "bridge": {"door_only": "it would hide the Israeli half of the made-up world, which the sandbox serves in two-market mode", "mirror_enabled": "it would send sandbox visitors to the production hosts of the two countries"},
     "giving": {"donation_pay_enabled": "payment: never switched on in the sandbox; tests force it on against the fake provider with the pay_on fixture (BZ8b)"},
     "impact": {"donate_enabled": "payment: never switched on in the sandbox, and nothing is behind the button until the entity and a payment review exist (item 153)"},
     "launch": {

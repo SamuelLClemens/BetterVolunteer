@@ -4,7 +4,7 @@ from django.http import Http404
 
 from apps.countrysplit import redirects as split
 
-from . import markets
+from . import bridge, markets, mirror
 
 EVENT = (
     "events:detail",
@@ -95,7 +95,11 @@ class InstanceCountryMiddleware:
         self.get_response = get_response
 
     def __call__(self, request):
-        return self.get_response(request)
+        response = self.get_response(request)
+        if bridge.door_only() and markets.COOKIE in request.COOKIES:
+            # Package E: with the switch gone nothing reads the market cookie; a kept one is deleted.
+            response.delete_cookie(markets.COOKIE, samesite="Lax")
+        return response
 
     def process_view(self, request, view_func, view_args, view_kwargs):
         moved = split.redirect_for(
@@ -106,11 +110,16 @@ class InstanceCountryMiddleware:
         blocked = markets.others()
         if not blocked:
             return None
+        match = request.resolver_match
+        country = _country_of(match.view_name, view_kwargs) if match is not None else ""
+        if country in blocked:
+            # Package E: the other country's nonprofit, day or profile goes to that country's site while the mirror switch is on.
+            forwarded = mirror.forward(request, match.view_name, view_kwargs, country)
+            if forwarded is not None:
+                return forwarded
+            raise Http404
         if (
             request.GET.get("country") in blocked
         ):  # a link that asks for the other country's form or list
-            raise Http404
-        match = request.resolver_match
-        if match is not None and _country_of(match.view_name, view_kwargs) in blocked:
             raise Http404
         return None

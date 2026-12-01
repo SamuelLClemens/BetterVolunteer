@@ -7,7 +7,7 @@ from django.utils.translation.trans_real import parse_accept_lang_header
 
 from apps.orgs.models import COUNTRIES
 
-from . import data, languages
+from . import bridge, data, languages
 
 # Written only by the country switch (views.market), after an explicit choice: it holds "IL" or "US" and nothing else (legal item 40).
 COOKIE = "bv_market"
@@ -100,7 +100,7 @@ def others():
 
 def chosen(request):
     """The market the visitor chose with the switch, or None; an instance has no choice to make."""
-    if instance():
+    if instance() or bridge.door_only():  # package E: with the switch gone nobody chooses here
         return None
     value = request.COOKIES.get(COOKIE, "")
     return value if value in MARKETS else None
@@ -121,7 +121,9 @@ def of(request):
     """The visitor's market, worked out once per request (the menus, the launch gates and the page share it)."""
     if not hasattr(request, "_bv_market"):
         # An instance (CS1) is its country: the cookie and the browser's language decide nothing.
-        request._bv_market = instance() or chosen(request) or guessed(request) or DEFAULT_MARKET
+        # Package E (door_only): the browser's language no longer picks the country either; the map door is the way to the other site.
+        guess = None if bridge.door_only() else guessed(request)
+        request._bv_market = instance() or chosen(request) or guess or DEFAULT_MARKET
     return request._bv_market
 
 

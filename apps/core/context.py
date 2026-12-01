@@ -4,7 +4,7 @@ from django.conf import settings
 from django.urls import reverse, translate_url
 from django.utils.translation import get_language, get_language_info
 
-from . import installable, markets, release, seo
+from . import bridge, installable, markets, release, seo
 from .launch import gates_for
 from .nav import ACCOUNT_MENU, context_of, current, existing, items_for, next_query, track_of
 
@@ -67,9 +67,9 @@ def shell(request):
         "card_url": reverse("core:card") if member else "",
         "alternates": alternates,
         "market": market,
-        "market_choices": [  # an instance (CS1) has no switch
+        "market_choices": [  # an instance (CS1) has no switch, nor any site once door_only is on (package E)
             {"code": code, "name": markets.name(code), "current": code == market}
-            for code in (() if markets.instance() else markets.MARKETS)
+            for code in (() if markets.instance() or bridge.door_only() else markets.MARKETS)
         ],
         "market_chosen": markets.chosen(request) is not None,
         "market_next": path,

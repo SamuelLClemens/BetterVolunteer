@@ -1,0 +1,21 @@
+{# The map door (package E): the land as dots, each live country a ring that links to its own site, every other country Not yet. A picture only: the cards below are the keyboard and screen-reader path. Geography never mirrors, so the drawing is left to right on every page. #}
+{% load i18n %}
+<figure class="world-map" aria-labelledby="world-map-caption">
+  <div class="world-map-frame" dir="ltr">
+    <svg class="world-map-svg" viewBox="0 0 {{ world.width }} {{ world.height }}" role="presentation" aria-hidden="true" focusable="false">
+      {% include "core/_world_land.html" %}
+      {% for site in world.sites %}
+      <a href="{{ site.url }}" tabindex="-1" class="wm-site">
+        <circle class="wm-ring" cx="{{ site.x }}" cy="{{ site.y }}" r="11"/>
+        <circle class="wm-core" cx="{{ site.x }}" cy="{{ site.y }}" r="4"/>
+        <text class="wm-label" x="{{ site.label_x }}" y="{{ site.label_y }}">{{ site.name }}</text>
+      </a>
+      {% endfor %}
+    </svg>
+  </div>
+  <figcaption id="world-map-caption" class="world-map-legend">
+    <span class="wm-key wm-key-live">{% translate "Better Volunteer has a site here" %}</span>
+    <span class="wm-key wm-key-rest">{% translate "Not yet" %}</span>
+    <span class="world-map-note">{% blocktranslate trimmed with names=world.names %}Live now: {{ names }}. Every other country: not yet.{% endblocktranslate %}</span>
+  </figcaption>
+</figure>
