@@ -147,3 +147,14 @@ def test_an_owner_banner_replaces_the_imported_cover(owned, on):
         row(cover=cover, programs=["Food pantry"]), org=owned, extras={"banner": "/images/x/"}
     )
     assert shown["cover"] == "" and show.view(Enrichment.objects.get(), org=owned)["cover"]
+
+
+def test_the_unclaimed_page_shows_the_address_once(client, us_registry, on):
+    row(mission="We feed people.", address="12 Main Street, Austin, TX")
+    html = page(client)
+    assert html.count("<dt>Address</dt>") == 1 and "<dt>Location</dt>" not in html
+
+
+def test_the_register_location_stays_when_no_address_is_imported(client, us_registry, on):
+    row(mission="We feed people.")
+    assert "<dt>Location</dt>" in page(client)

@@ -167,3 +167,26 @@ def test_first_open_asks_the_sources_once_and_never_fails_the_page(
     monkeypatch.setattr(run, "enrich", lambda *a, **k: 1 / 0)
     Enrichment.objects.all().delete()
     assert show.row_for("US", EIN, open_fetch=True) is None
+
+
+def test_a_later_batch_replaces_a_lone_category_line_with_real_program_names(monkeypatch):
+    monkeypatch.setattr(sources, "propublica", lambda ein, timeout=4: dict(BASE))
+    row = run.enrich("US", EIN, "Example Food Bank")
+    assert row.programs == ["Human services"]
+    row = run.enrich("US", EIN, "Example Food Bank", irs=IRS)
+    assert row.programs == ["Food pantry"]
+    assert show.field_of_work(row, row.programs) is False
+
+
+def test_a_category_line_is_kept_when_the_batch_gives_no_real_program(monkeypatch):
+    monkeypatch.setattr(sources, "propublica", lambda ein, timeout=4: dict(BASE))
+    run.enrich("US", EIN, "Example Food Bank")
+    row = run.enrich("US", EIN, "Example Food Bank", irs={"programs": ["Human services"]})
+    assert row.programs == ["Human services"]
+
+
+def test_real_program_lines_are_never_replaced(monkeypatch):
+    monkeypatch.setattr(sources, "propublica", lambda ein, timeout=4: dict(BASE))
+    run.enrich("US", EIN, "Example Food Bank", irs=IRS)
+    row = run.enrich("US", EIN, "Example Food Bank", irs={"programs": ["Other work"]})
+    assert row.programs == ["Food pantry"]
