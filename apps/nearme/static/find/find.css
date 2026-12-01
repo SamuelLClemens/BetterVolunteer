@@ -64,6 +64,12 @@
   list-style: none;
 }
 
+/* Cards below the first screen are laid out and painted only when they come near it (a page lists up to 20; the first three stay ordinary so nothing above the fold waits). */
+.find-card:nth-child(n + 4) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 11rem;
+}
+
 .find-card[hidden],
 .find-card .near-away[hidden] {
   display: none;
