@@ -15,6 +15,7 @@ from apps.messaging import config as messaging_config
 from apps.nearme import config as nearme_config
 from apps.orgs.tests.conftest import il_registry, us_registry  # noqa: F401
 
+from . import cs1_probes_more as more
 from .test_cs1_world import COUNTRIES, NUMBER, build
 
 pytestmark = pytest.mark.django_db
@@ -233,16 +234,20 @@ PROBES = {
     "nearme.SavedSearch": p_find,
     "giving.GivingPledge": p_giving,
     "giving.Donation": p_donation,
+    "proposals.Proposal": more.p_proposal,
+    "credentials.Credential": more.p_credential,
+    "credentials.Recognised": more.p_recognised,
 }
 
 
 def country_models():
-    """Every model with a column named country or market."""
+    """Every model with a column named country, market or ending in _country."""
     return {
         model._meta.label
         for model in apps.get_models()
         if any(
-            getattr(f, "column", None) and f.name in ("country", "market")
+            getattr(f, "column", None)
+            and (f.name in ("country", "market") or f.name.endswith("_country"))
             for f in model._meta.get_fields()
         )
     }

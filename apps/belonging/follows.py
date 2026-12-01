@@ -42,8 +42,7 @@ def is_following(user, org):
 def followed(user, market=None):
     """The approved nonprofits the member follows, by name; with a market (M1) only that country's."""
     rows = Organization.objects.filter(followers__user=user, status="approved", kind="nonprofit")
-    if market:
-        rows = rows.filter(country=market)
+    rows = rows.filter(country=market or markets.default_market())  # never both (M1)
     return rows.order_by("name", "pk")
 
 

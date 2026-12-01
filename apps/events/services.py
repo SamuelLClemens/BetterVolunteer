@@ -9,6 +9,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from apps.accounts import services as accounts
+from apps.core import markets
 from apps.orgs import services as orgs
 from apps.orgs.services import RuleError
 from apps.waivers import rules as waivers
@@ -240,9 +241,7 @@ def leave(user, event):
 
 def days_between(user, start, end, only_mine=False, with_causes=True, country=None):
     """{local date: [days]} for the dates start to end (both included), each day on its venue's clock.
-
-    `with_causes=False` skips loading each day's causes, for a page that only counts and titles days.
-    `country` keeps one market's days (slice L5a); a member's own days, whatever the country, are never narrowed."""
+    `with_causes=False` skips loading each day's causes. `country` keeps one market's days (L5a, a blank one is the site's own); a member's own days are never narrowed."""
     low = datetime.combine(start, time.min, tzinfo=UTC) - timedelta(days=1)  # a venue's clock runs
     high = datetime.combine(end, time.min, tzinfo=UTC) + timedelta(days=2)  # up to a day off UTC
     days = listed().filter(starts_at__gte=low, starts_at__lt=high)
@@ -250,8 +249,8 @@ def days_between(user, start, end, only_mine=False, with_causes=True, country=No
         days = days.prefetch_related(None)
     if only_mine and user.is_authenticated:
         days = days.filter(pk__in=_joined(user))
-    elif country:
-        days = days.filter(country=country)
+    else:
+        days = days.filter(country=country or markets.default_market())  # never both (M1)
     grouped = {}
     for event in days:
         local = event.local_start.date()
