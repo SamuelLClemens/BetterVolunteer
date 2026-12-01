@@ -78,8 +78,10 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "apps.core.middleware.RunAppRedirect",  # L4: the temporary run.app address sends visitors to the main address
+    "apps.core.crawlers.BlockedCrawlerMiddleware",  # a crawler that ignores robots.txt answers 403 before any database use
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
+    "apps.core.compress.GuardedGZipMiddleware",  # package C: public pages for visitors with no session only
     "django.middleware.csp.ContentSecurityPolicyMiddleware",
     "apps.core.middleware.PermissionsPolicyMiddleware",
     "apps.core.analytics.CounterMiddleware",  # the visit counter: fixed public pages only, one more address in their policy

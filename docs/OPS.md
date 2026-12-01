@@ -60,6 +60,7 @@ The script creates the project and links billing, enables the APIs, creates the 
 - Set up once (owner): `bash scripts/backup-setup.sh`, then the two commands it prints (`gh variable set BACKUP_BUCKET`, `gh workflow run deploy`). The deploy creates the `bv-backup` job and takes the first copy.
 - Restore: make an empty Neon database (a Neon branch is not empty: it starts as a copy of its parent, so it is no place to practise a restore), point `DATABASE_URL` at it, run `python manage.py migrate`, `python manage.py createcachetable` and `python manage.py loaddata <file>.json.gz`, then compare row counts with the manifest. Practise without risk: `python manage.py restore_check gs://<bucket>/<label>/<file>` (scratch SQLite, never the live database).
 - Not in a copy: the imported nonprofit registers (`orgs.RegistryEntry`, about 1.25 million public rows nobody entered). With them the first run used more than 1 GiB and was killed (2026-10-30). After a restore, reload them: `PROJECT_ID=<id> bash scripts/load-registry.sh US`, then `IL`. Registry results saved for each organization (`RegistryClaim`) are in the copy.
+- If the backup stops the deploy with "The execution failed": read the job log first. A Neon quota refusal is the incident of 2026-11-26 to 2026-12-01 (`docs/INCIDENT-2026-11-NEON-QUOTA.md`: cause, recovery, proof, blind spots).
 - Limits: a dump is read into memory; move to `pg_dump` when a file passes about 200 MB. Uploaded files are not in the database: claim documents live in the claim bucket (next section).
 
 ## Daily jobs (reminders, "days open near you" and calendar feeds)
@@ -233,7 +234,7 @@ Docs/MASTER-PLAN.md section 18 describes a private copy of the site (made-up peo
 | Cloud Run requests (per billing account, per month) | 2 million requests, 180,000 vCPU-seconds, 360,000 GiB-seconds | unknown until measured; whether europe-west1 qualifies is not confirmed, so the budget alert is the guard |
 | Secret Manager | first 6 active secret versions, then US$0.06 per version per month | 3 versions |
 | Artifact Registry | first 0.5 GiB per month, then about US$0.10 per GiB-month; same-location transfer is free | 3 images, size not yet measured |
-| Neon Free | 100 CU-hours per project per month, 1 GB storage per project, compute suspends after 5 minutes idle (cannot be turned off) | first request after idle wakes the database; wake time not yet measured |
+| Neon Free | 100 CU-hours per project per month, 1 GB storage per project, compute suspends after 5 minutes idle (cannot be turned off) | first request after idle wakes the database; wake time not yet measured. Production passed the 100 CU-hours on 2026-11-26 and was paused until the 1 Dec reset (`docs/INCIDENT-2026-11-NEON-QUOTA.md`) |
 
 Sources: Google Cloud free tier, Cloud Run, Secret Manager and Artifact Registry pricing pages (as summarised by search on 2026-10-12; the pricing tables did not render, so confirm before quoting to a client); Neon plans page (neon.com/docs/introduction/plans) and regions page (neon.com/docs/introduction/regions).
 

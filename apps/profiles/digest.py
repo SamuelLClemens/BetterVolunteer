@@ -65,7 +65,9 @@ def candidates(now):
 def facts_for(user, now):
     """The few values the email is written from: all read through the Impact reader, so each is a stored figure."""
     today = now.date()
-    found = impact.build(user, today=today, now=now, country=user.country or markets.instance())
+    found = impact.build(
+        user, today=today, now=now, country=user.country or markets.default_market()
+    )
     last_month = (today.replace(day=1) - timedelta(days=1)).strftime("%Y-%m")
     facts = {"month": last_month}
     if today.month == 12:  # December: the year, the same one email of the month

@@ -1,6 +1,6 @@
 {
   "_status": "DRAFT: founder to confirm",
-  "_about": "Quests, the cause passport, the monthly rhythm and the level-up moment (slice GM1, docs/MASTER-PLAN.md section 8; code in apps/quests). SWITCHES: enabled turns the whole feature on or off (off: every page answers 404 and the member home card is gone). minors_enabled is OFF until legal items 86 and 145 in docs/PLAN.md are answered: a member under 18 sees none of it while it is off (nobody under 18 can join today, so it changes nothing yet). share_enabled is OFF until legal item 144 is answered (items 143 and 146 cover the causes a member follows and the rhythm): the share card and links of the level-up page. Only VERIFIED hours move a seasonal quest, a skill quest, a stamp or the rhythm. The verified minutes of one person on one date count at most daily_cap_minutes toward them; the anomaly target is the share of verified hours that sit on a day above that cap (staff command quest_integrity, target anomaly_target_percent). Texts under label are translated: add or change one, then run: uv run python scripts/i18n.py extract quests. A window is one of: fixed (month, day), nth_weekday (month, weekday with Monday 0, n, optional plus_days), holiday (names from the country's holidays.json) or national_day (an id prefix of data/national-days.json); before_days and after_days widen it. A quest shows while its window is open or opens within show_ahead_days.",
+  "_about": "Quests, the cause passport, the monthly rhythm and the level-up moment (slice GM1, docs/MASTER-PLAN.md section 8; code in apps/quests). SWITCHES: enabled turns the whole feature on or off (off: every page answers 404 and the member home card is gone). minors_enabled is OFF until legal items 86 and 145 in docs/PLAN.md are answered: a member under 18 sees none of it while it is off (nobody under 18 can join today, so it changes nothing yet). share_enabled is OFF until legal item 144 is answered (items 143 and 146 cover the causes a member follows and the rhythm): the share card and links of the level-up page. Only VERIFIED hours move a seasonal quest, a skill quest, a stamp or the rhythm. The verified minutes of one person on one date count at most daily_cap_minutes toward them; the anomaly target is the share of verified hours that sit on a day above that cap (staff command quest_integrity, target anomaly_target_percent). Texts under label are translated: add or change one, then run: uv run python scripts/i18n.py extract quests. A window is one of: fixed (month, day), nth_weekday (month, weekday with Monday 0, n, optional plus_days), holiday (names from the country's holidays.json) or national_day (an id prefix of data/national-days.json); before_days and after_days widen it. A quest shows while its window is open or opens within show_ahead_days. Milestones (V1) fill the long road from level 5 to level 10: an hours milestone (kind hours, at = verified hours, strictly between two level thresholds of data/levels.json) or a months milestone (kind months, at = different calendar months with a verified day). One counts only when the verified hour that crosses it leaves the member between level 5 and level 10; the member home shows it for level_up_days days (a level-up the same days wins), /quests/ lists them. pose is one of the guide character's poses. A broken milestone hides itself and nothing else. next_day_enabled is OFF until legal item 620 in docs/PLAN.md is answered: the \"your next day\" email (V2, apps/quests/nextday.py). After a verified hour decided within next_day_after_days days it tells the member their next joined day, else one open day of their country; at most one every next_day_gap_days days, at most next_day_per_day a day, never the last next_day_keep_free_emails of the daily email ceiling, never to a minor, and none at all once the member turns it off at /settings/notices/.",
   "enabled": true,
   "minors_enabled": false,
   "share_enabled": false,
@@ -9,6 +9,11 @@
   "level_up_days": 14,
   "show_ahead_days": 30,
   "anomaly_target_percent": 2,
+  "next_day_enabled": false,
+  "next_day_per_day": 20,
+  "next_day_keep_free_emails": 30,
+  "next_day_gap_days": 14,
+  "next_day_after_days": 3,
   "first_steps": [
     {
       "key": "profile",
@@ -115,6 +120,144 @@
       "skill": "photography",
       "label": "Take photographs",
       "text": {"label": "Do a verified volunteer day in a role that asks for photography."}
+    }
+  ],
+  "milestones": [
+    {
+      "id": "hours-100",
+      "kind": "hours",
+      "at": 100,
+      "pose": "point",
+      "label": "100 verified hours",
+      "text": {"label": "You have given 100 verified hours. The next level keeps getting closer."}
+    },
+    {
+      "id": "hours-140",
+      "kind": "hours",
+      "at": 140,
+      "pose": "think",
+      "label": "140 verified hours",
+      "text": {"label": "You have given 140 verified hours. The next level keeps getting closer."}
+    },
+    {
+      "id": "hours-190",
+      "kind": "hours",
+      "at": 190,
+      "pose": "wave",
+      "label": "190 verified hours",
+      "text": {"label": "You have given 190 verified hours. The next level keeps getting closer."}
+    },
+    {
+      "id": "hours-255",
+      "kind": "hours",
+      "at": 255,
+      "pose": "point",
+      "label": "255 verified hours",
+      "text": {"label": "You have given 255 verified hours. The next level keeps getting closer."}
+    },
+    {
+      "id": "hours-335",
+      "kind": "hours",
+      "at": 335,
+      "pose": "cheer",
+      "label": "335 verified hours",
+      "text": {"label": "You have given 335 verified hours. The next level keeps getting closer."}
+    },
+    {
+      "id": "months-24",
+      "kind": "months",
+      "at": 24,
+      "pose": "wave",
+      "label": "24 months with a verified day",
+      "text": {"label": "You have given a verified volunteer day in 24 different months."}
+    },
+    {
+      "id": "months-30",
+      "kind": "months",
+      "at": 30,
+      "pose": "think",
+      "label": "30 months with a verified day",
+      "text": {"label": "You have given a verified volunteer day in 30 different months."}
+    },
+    {
+      "id": "months-36",
+      "kind": "months",
+      "at": 36,
+      "pose": "cheer",
+      "label": "36 months with a verified day",
+      "text": {"label": "You have given a verified volunteer day in 36 different months."}
+    },
+    {
+      "id": "months-42",
+      "kind": "months",
+      "at": 42,
+      "pose": "point",
+      "label": "42 months with a verified day",
+      "text": {"label": "You have given a verified volunteer day in 42 different months."}
+    },
+    {
+      "id": "months-48",
+      "kind": "months",
+      "at": 48,
+      "pose": "wave",
+      "label": "48 months with a verified day",
+      "text": {"label": "You have given a verified volunteer day in 48 different months."}
+    },
+    {
+      "id": "months-54",
+      "kind": "months",
+      "at": 54,
+      "pose": "think",
+      "label": "54 months with a verified day",
+      "text": {"label": "You have given a verified volunteer day in 54 different months."}
+    },
+    {
+      "id": "months-60",
+      "kind": "months",
+      "at": 60,
+      "pose": "cheer",
+      "label": "60 months with a verified day",
+      "text": {"label": "You have given a verified volunteer day in 60 different months."}
+    },
+    {
+      "id": "months-66",
+      "kind": "months",
+      "at": 66,
+      "pose": "point",
+      "label": "66 months with a verified day",
+      "text": {"label": "You have given a verified volunteer day in 66 different months."}
+    },
+    {
+      "id": "months-72",
+      "kind": "months",
+      "at": 72,
+      "pose": "wave",
+      "label": "72 months with a verified day",
+      "text": {"label": "You have given a verified volunteer day in 72 different months."}
+    },
+    {
+      "id": "months-78",
+      "kind": "months",
+      "at": 78,
+      "pose": "think",
+      "label": "78 months with a verified day",
+      "text": {"label": "You have given a verified volunteer day in 78 different months."}
+    },
+    {
+      "id": "months-84",
+      "kind": "months",
+      "at": 84,
+      "pose": "cheer",
+      "label": "84 months with a verified day",
+      "text": {"label": "You have given a verified volunteer day in 84 different months."}
+    },
+    {
+      "id": "months-90",
+      "kind": "months",
+      "at": 90,
+      "pose": "point",
+      "label": "90 months with a verified day",
+      "text": {"label": "You have given a verified volunteer day in 90 different months."}
     }
   ]
 }

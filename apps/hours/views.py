@@ -48,7 +48,7 @@ def mine(request):
 
 def chosen_org(request):
     """The nonprofit that has joined and that the search chose (`?org=<slug>`) or the form carries (`org=<id>`), or None."""
-    open_orgs = services.open_orgs()
+    open_orgs = services.open_orgs(markets.of(request))  # M1: never the other country's
     slug, pk = request.GET.get("org"), request.POST.get("org", "")
     if slug:
         return open_orgs.filter(slug=slug).first()
@@ -73,7 +73,13 @@ def new(request):
         recover.offer(request.user, event) if event else None
     )  # a missed check-out's last reading (H4)
     initial = {"start": recovery.start, "end": recovery.end} if recovery else None
-    form = LogForm(request.POST or None, event=event, org=chosen, initial=initial)
+    form = LogForm(
+        request.POST or None,
+        event=event,
+        org=chosen,
+        initial=initial,
+        country=markets.of(request),
+    )
     if request.method == "POST" and form.is_valid():
         try:
             with transaction.atomic():

@@ -33,11 +33,11 @@ class _DayForm(forms.Form):
         widget=forms.Textarea(attrs={"rows": 3}),
     )
 
-    def __init__(self, *args, event=None, org=None, today=None, **kwargs):
+    def __init__(self, *args, event=None, org=None, today=None, country=None, **kwargs):
         super().__init__(*args, **kwargs)
         self.event = event
         self.today = today  # the day the 60 days run from; an edit counts from the day the entry was written (H3)
-        self.fields["org"].queryset = services.open_orgs()
+        self.fields["org"].queryset = services.open_orgs(country)  # the visitor's country only (M1)
         if org is not None:
             self.fields["org"].widget = forms.HiddenInput()
             self.initial["org"] = org.pk

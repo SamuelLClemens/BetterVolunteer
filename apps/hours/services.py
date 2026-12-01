@@ -52,9 +52,10 @@ def may_decide(role):
     return role in DECIDERS
 
 
-def open_orgs():
-    """The nonprofits a volunteer may log hours with."""
-    return Organization.objects.filter(kind="nonprofit", status="approved")
+def open_orgs(country=None):
+    """The nonprofits a volunteer may log hours with; with `country` (the visitor's market, M1) only that country's and the ones in no country of ours."""
+    found = Organization.objects.filter(kind="nonprofit", status="approved")
+    return found.filter(country__in=(country, "other")) if country else found
 
 
 # --- Checks shared by the form and the rules -----------------------------------------------------

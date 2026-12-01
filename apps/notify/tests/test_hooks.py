@@ -80,6 +80,7 @@ def test_turning_one_kind_off_leaves_the_others_on(volunteer):
         "spot_opened",
         "day_confirm",
         "impact_digest",
+        "next_day",
         "status_active",
         "status_fruit",
     }
@@ -98,6 +99,7 @@ def test_turning_one_kind_off_leaves_the_others_on(volunteer):
         ("status_active", False),
         ("status_fruit", False),
         ("impact_digest", False),
+        ("next_day", False),
         ("response_nudge", False),
         ("spot_opened", False),
         ("day_confirm", False),
