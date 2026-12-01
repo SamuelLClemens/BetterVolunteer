@@ -7,6 +7,7 @@ from functools import cache, cached_property
 
 from django.conf import settings
 
+from apps.events import observances
 from apps.events import services as events
 from apps.external import services as external
 from apps.jobs import config as jobs_config
@@ -109,6 +110,11 @@ class Gates:
             self.market,
             lambda: self._days_in_market() >= numbers().explore_min_days,
         )
+
+    @property
+    def calendar(self):
+        """Calendar (package D): the market has observances in its own file (data/countries/<cc>/observances.json), so the month is never empty; otherwise the same rule as Explore. It reads no count while the file has entries."""
+        return bool(observances.entries(self.market)) or self.days
 
     @cached_property
     def pledges(self):

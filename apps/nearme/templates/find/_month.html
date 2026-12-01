@@ -1,4 +1,4 @@
-{# The Month view: the calendar's own bar, grid and day panel, with the Find filters above it. #}
+{# The Month view: the calendar's own bar, grid and day panel, with the Find filters above it, then the country's observances this month and its subscribe feed (package D). #}
 {% load i18n %}
 <div class="find-bar">
   <h2 id="results-title" class="visually-hidden">{% translate "Calendar" %}</h2>
@@ -23,3 +23,20 @@
   <p class="hint">{% blocktranslate trimmed count count=month_count %}{{ count }} volunteer day this month. Choose a date to see it.{% plural %}{{ count }} volunteer days this month. Choose a date to see them.{% endblocktranslate %}</p>
   {% endif %}
 </section>
+{% if observances or feed_code %}
+<section class="section obs-panel" aria-labelledby="observances-title">
+  <h2 id="observances-title">{% translate "This month" %}</h2>
+  {% if observances %}<ul class="observances">{% for item, near in observances %}
+    <li class="observance">
+      <h3>{{ item.title }}</h3>
+      <p class="observance-when">{% if item.days == 1 %}{{ item.start|date:"DATE_FORMAT" }}{% else %}{% blocktranslate trimmed with start=item.start|date:"DATE_FORMAT" end=item.end|date:"DATE_FORMAT" %}{{ start }} to {{ end }}{% endblocktranslate %}{% endif %}</p>
+      <p class="observance-marks"><span class="chip">{{ item.kind_label }}</span>{% if item.estimated %}<span class="chip is-estimated">{% translate "Estimated date" %}</span>{% endif %}</p>
+      {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+      {% if item.estimated %}<p class="observance-reason">{% translate "Why estimated:" %} {{ item.estimated }}</p>{% endif %}
+      {% if item.link %}<p class="observance-source">{% translate "Source:" %} <a href="{{ item.link }}" rel="noopener"><bdi>{{ item.link }}</bdi></a></p>{% endif %}
+      {% if near %}<p><a href="{{ near }}">{% translate "Days near this date" %}</a></p>{% endif %}
+    </li>{% endfor %}
+  </ul>{% else %}<p class="hint">{% translate "No holidays or observances this month." %}</p>{% endif %}
+  {% if feed_code %}<p class="observance-feed"><a href="{% url 'events:feed' code=feed_code %}">{% translate "Subscribe to this calendar" %}</a> <span class="hint">{% translate "(holidays, observances and public volunteer days; no personal data)" %}</span></p>{% endif %}
+</section>
+{% endif %}

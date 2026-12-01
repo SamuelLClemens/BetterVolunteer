@@ -1,4 +1,4 @@
-"""Launch gates (L3): no tab opens an empty page. A visitor sees Explore and Calendar once their market has five upcoming days, Perks once one business has pledged, Donate only when money works; members keep their own menus; the market is the chosen country, else the United States."""
+"""Launch gates (L3): no tab opens an empty page. A visitor sees Calendar once their market has its own observances (package D) and Explore once it has five upcoming days, Perks once one business has pledged, Donate only when money works; members keep their own menus; the market is the chosen country, else the United States."""
 
 import re
 from dataclasses import replace
@@ -44,13 +44,13 @@ def days(org, count, **fields):
 
 def test_an_empty_market_offers_a_visitor_only_pages_that_have_something(client):
     top, bar = menus(client)
-    assert top == ["Jobs", "For nonprofits", "For businesses", "Log in"]
+    assert top == ["Calendar", "Jobs", "For nonprofits", "For businesses", "Log in"]
     assert bar == [
         "Home",
         "For nonprofits",
         "For businesses",
         "Log in",
-    ]  # the audience pages fill the bar; Jobs is header only
+    ]  # the audience pages fill the bar; Jobs, and Calendar until Explore opens, are header only
 
 
 def test_explore_and_calendar_appear_once_a_market_has_five_upcoming_days(client, org):
@@ -80,7 +80,10 @@ def test_a_market_counts_only_its_own_days_and_the_default_is_the_united_states(
 
 
 def test_perks_appears_once_a_business_in_the_market_has_pledged(client, pledged):
-    assert menus(client)[0][0] == "Perks"
+    assert menus(client)[0][:2] == [
+        "Calendar",
+        "Perks",
+    ]  # Calendar opens on observances (package D)
     pledged.country = "IL"
     pledged.save()
     assert "Perks" not in menus(client)[0]

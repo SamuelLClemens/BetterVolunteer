@@ -140,7 +140,12 @@ def test_day_pages_lay_out_right_to_left(client, org, day, code):
         assert f'<html lang="{code}" dir="rtl">' in client.get(path).content.decode()
 
 
-def test_the_calendar_is_in_the_visitor_navigation_once_the_market_has_days(client, org):
+def test_the_calendar_is_in_the_visitor_navigation_once_the_market_has_days(
+    client, org, monkeypatch
+):
+    """Package D opens it on the market's observances; without any, five upcoming days still open it."""
+    assert 'href="/en/calendar/"' in client.get("/en/").content.decode()
+    monkeypatch.setattr("apps.events.observances.entries", lambda code: [])
     assert 'href="/en/calendar/"' not in client.get("/en/").content.decode()
     for n in range(5):
         make_day(org, title=f"Day {n}")

@@ -1,4 +1,4 @@
-"""Market defaults (L5a): a visitor's market sets the default country of Explore, Calendar, Perks, nonprofit search, registration and Log hours; an explicit `?country=` and a member's own days always win (docs/LAUNCH.md D1)."""
+"""Market defaults (L5a): a visitor's market sets the default country of Explore, Calendar, Perks, nonprofit search, registration and Log hours; an explicit `?country=` wins; a member's own days follow the market too (package D, the two sites share nothing)."""
 
 from datetime import timedelta
 from types import SimpleNamespace
@@ -51,15 +51,24 @@ def test_the_find_page_lists_the_markets_days_in_both_views(client, both_markets
     assert grid["month_count"] == 1  # the month view holds the market's day too
 
 
-def test_a_members_own_days_are_not_narrowed_to_the_market(client, org, volunteer):
-    day = make_day(org, title="Haifa beach", country="IL")
-    services.join(volunteer, day)
+def test_a_members_own_days_follow_the_market(client, org, volunteer):
+    """Package D: the two sites share nothing, so "Mine" on the US site never shows an Israeli day (this replaced docs/LAUNCH.md D1's "own days always win")."""
+    haifa = make_day(org, title="Haifa beach", country="IL")
+    austin = make_day(org, title="Austin pantry", country="US", starts_at=haifa.starts_at)
+    services.join(volunteer, haifa)
+    services.join(volunteer, austin)
     client.force_login(volunteer)
-    month = timezone.localdate(day.starts_at).strftime("%Y-%m")
+    month = timezone.localdate(haifa.starts_at).strftime("%Y-%m")
     url = reverse("nearme:find") + f"?view=month&month={month}&mine=1"
     context = client.get(url).context
-    assert context["only_mine"] and context["month_count"] == 1
-    # the market is the United States, the member's day is in Israel: "Mine" still shows it
+    assert context["only_mine"] and context["month_count"] == 1  # the US day only
+    titles_shown = [t for row in context["weeks"] for cell in row for t in cell.titles]
+    assert titles_shown == ["Austin pantry"]
+    as_market(client, "IL")
+    titles_shown = [
+        t for row in client.get(url).context["weeks"] for cell in row for t in cell.titles
+    ]
+    assert titles_shown == ["Haifa beach"]
 
 
 def test_a_day_opens_in_any_market(client, org):
