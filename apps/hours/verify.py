@@ -14,6 +14,9 @@ from . import report, services
 from .models import HourEntry
 
 VERDICTS = {"verify": "verified", "decline": "declined"}
+FIRST_SCREEN = (
+    8  # rows each list shows before "Show all"; a longer list keeps the first screen short
+)
 
 
 def _nonprofit(org):
@@ -28,14 +31,21 @@ def queue(request, org, mine):
     """Waiting hours (overdue first), then the latest decisions with who made each one."""
     _nonprofit(org)
     overdue, waiting = services.queue(org)
+    decided = list(services.recently_decided(org))
+    show_all = request.GET.get("all") == "1"
+    shown = None if show_all else FIRST_SCREEN
+    more = not show_all and any(len(rows) > FIRST_SCREEN for rows in (overdue, waiting, decided))
     context = {
         "org": org,
         "can_decide": services.may_decide(mine.role),
         "report_open": report.is_open(),
         "me": request.user,
-        "overdue": overdue,
-        "waiting": waiting,
-        "decided": services.recently_decided(org),
+        "overdue": overdue[:shown],
+        "waiting": waiting[:shown],
+        "decided": decided[:shown],
+        "overdue_total": len(overdue),
+        "waiting_total": len(waiting),
+        "show_more": more,
         "totals": services.totals_for_org(org),
     }
     return render(request, "hours/queue.html", context)

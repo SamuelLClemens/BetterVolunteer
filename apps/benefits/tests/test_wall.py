@@ -73,7 +73,10 @@ def test_each_business_shows_as_a_chip_with_its_name_not_a_logo(
     client.force_login(member)
     html = client.get(WALL).content.decode()
     assert chips(html) == 2
-    assert "<strong>Corner Shop</strong>" in html and "<strong>Corner Bakery</strong>" in html
+    assert (
+        "<strong><bdi>Corner Shop</bdi></strong>" in html
+        and "<strong><bdi>Corner Bakery</bdi></strong>" in html
+    )
     assert html.count('<span class="logo"><span aria-hidden="true">C</span></span>') == 2
     assert not any("<img" in chip for chip in chip_buttons(html))
 

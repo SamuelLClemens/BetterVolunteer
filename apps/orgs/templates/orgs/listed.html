@@ -8,7 +8,7 @@
 {% block content %}
 <section class="page-head for-nonprofits" aria-labelledby="page-title">
   <p class="eyebrow">{% translate "Nonprofit" %}</p>
-  <h1 id="page-title">{{ match.name }}</h1>
+  <h1 id="page-title"><bdi>{{ match.name }}</bdi></h1>
   {% if match.name_alt %}<p class="lead">{{ match.name_alt }}</p>{% endif %}
   <p><span class="chip">{% if waiting %}{% translate "A claim is waiting for review" %}{% else %}{% translate "Unclaimed" %}{% endif %}</span></p>
   <div class="actions">{% if not waiting and not public %}<a class="btn btn-primary" href="{{ claim_url }}">{% translate "I work here" %}</a>{% endif %}<a class="btn btn-outline" href="{{ hours_url }}">{% translate "I volunteered here" %}</a>{% if not public %}{% message_listed adapter.country match.identifier %}{% endif %}</div>
@@ -27,7 +27,7 @@
 <section class="section org-body" aria-labelledby="details-title">
   <h2 id="details-title">{% translate "Details" %}</h2>
   <dl class="facts">
-    {% if match.city %}<div><dt>{% translate "Location" %}</dt><dd>{{ match.city }}</dd></div>{% endif %}
+    {% if match.city %}<div><dt>{% translate "Location" %}</dt><dd><bdi>{{ match.city }}</bdi></dd></div>{% endif %}
     <div><dt>{% translate "Registry" %}</dt><dd>{% blocktranslate with kind=match.kind name=match.identifier_name last=masked %}{{ kind }} ({{ name }} ending {{ last }}){% endblocktranslate %}<span class="registry-source">{% blocktranslate with source=match.source %}Source: {{ source }}{% endblocktranslate %}</span></dd></div>
   </dl>
   <p><a href="{% url 'orgs:find' %}">{% translate "Search for another nonprofit" %}</a></p>

@@ -181,12 +181,13 @@
   color: var(--accent-text);
 }
 
+/* A label never loses letters: it keeps the whole word, and a long one wraps to a second line instead of ending in an ellipsis (five tabs at 375 px leave 75 px each). */
 .bottombar span {
   max-inline-size: 100%;
-  padding-inline: var(--s-1);
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  padding-inline: 2px;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 @media (min-width: 768px) {

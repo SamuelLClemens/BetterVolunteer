@@ -14,13 +14,13 @@
 {% if not can_decide %}<p class="hours-notice" role="status">{% translate "Only owners, admins and coordinators can verify hours." %}</p>{% endif %}
 
 {% if overdue %}<section class="section" aria-labelledby="overdue-title">
-  <h2 id="overdue-title">{% translate "Overdue" %} <span class="badge">{{ overdue|length }}</span></h2>
+  <h2 id="overdue-title">{% translate "Overdue" %} <span class="badge">{{ overdue_total }}</span></h2>
   <p class="help section-note">{% translate "These have waited more than a week. Please decide them first." %}</p>
   <ul class="cards">{% for entry in overdue %}{% include "hours/_queue_entry.html" with overdue_list=True %}{% endfor %}</ul>
 </section>{% endif %}
 
 <section class="section" aria-labelledby="waiting-title">
-  <h2 id="waiting-title">{% translate "Waiting" %} <span class="badge">{{ waiting|length }}</span></h2>
+  <h2 id="waiting-title">{% translate "Waiting" %} <span class="badge">{{ waiting_total }}</span></h2>
   {% if waiting %}<ul class="cards">{% for entry in waiting %}{% include "hours/_queue_entry.html" %}{% endfor %}</ul>
   {% elif not overdue %}<div class="empty" role="status">
     {% include "core/_icon.html" with name="check" %}
@@ -39,4 +39,5 @@
     {% if entry.is_automatic %}<p>{{ entry.get_auto_rule_display }}</p>{% endif %}
   </li>{% endfor %}</ul>
 </section>{% endif %}
+{% if show_more %}<p class="show-more"><a class="btn btn-outline" href="?all=1">{% translate "Show all" %}</a></p>{% endif %}
 {% endblock %}

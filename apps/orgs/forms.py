@@ -62,7 +62,7 @@ class RegisterForm(OrganizationForm):
         max_length=40,
         label=_("Registry number (optional)"),
         help_text=_(
-            "Nonprofits in the United States and Israel can give their EIN or amuta number to speed up the review. Leave it empty in another country."
+            "A nonprofit can give its registration number to speed up the review. Leave it empty if your country has none."
         ),
     )
     field_order = [
@@ -82,6 +82,10 @@ class RegisterForm(OrganizationForm):
 
     def __init__(self, *args, market=None, **kwargs):
         super().__init__(*args, **kwargs)
+        if market and not self.is_bound and "country" not in (kwargs.get("initial") or {}):
+            self.initial["country"] = (
+                market  # the model's own default (Israel) must not name another site's number
+            )
         if market:  # M1: the country choice offers the visitor's market, "another country", and the country the address or the form already named (a shared claim link keeps working)
             keep = {market, "other", str(self["country"].value() or "")}
             self.fields["country"].choices = [pair for pair in COUNTRIES if pair[0] in keep]
@@ -90,7 +94,7 @@ class RegisterForm(OrganizationForm):
             for code in ADAPTERS
             if (a := registry.adapter(code))
         }
-        country = self["country"].value()
+        country = self["country"].value() or market
         if country in self.hints:  # the box already says which number this country wants
             self.fields["identifier"].label = self.hints[country]["label"]
             self.fields["identifier"].help_text = self.hints[country]["help"]

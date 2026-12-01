@@ -341,10 +341,6 @@ msgstr "Valider des heures"
 msgid "Registry number (optional)"
 msgstr "Numéro d'enregistrement (facultatif)"
 
-#: apps/orgs/forms.py
-msgid "Nonprofits in the United States and Israel can give their EIN or amuta number to speed up the review. Leave it empty in another country."
-msgstr "Les organisations des États-Unis et d'Israël peuvent indiquer leur numéro EIN ou leur numéro d'amuta pour accélérer l'examen. Laissez ce champ vide dans un autre pays."
-
 #: apps/orgs/models.py
 msgid "Active"
 msgstr "Actif"
@@ -1284,3 +1280,7 @@ msgstr ""
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "Volunteer"
 msgstr ""
+
+#: apps/orgs/forms.py
+msgid "A nonprofit can give its registration number to speed up the review. Leave it empty if your country has none."
+msgstr "Une association peut indiquer son numéro d'enregistrement pour accélérer la vérification. Laissez vide si votre pays n'en a pas."
