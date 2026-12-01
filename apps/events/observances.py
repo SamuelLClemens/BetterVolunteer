@@ -143,7 +143,8 @@ def between(code, first, last, language=None):
                         summary=text.get("summary", ""),
                         link=entry.get("link", ""),
                         sources=tuple(entry.get("sources", ())),
-                        estimated=estimated.get("reason", "") if estimated else "",
+                        estimated=estimated.get(f"reason_{language}")
+                        or estimated.get("reason", ""),
                     )
                 )
     return sorted(found, key=lambda item: (item.start, item.end, item.id))
