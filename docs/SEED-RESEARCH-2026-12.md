@@ -4,15 +4,15 @@ Status: DRAFT research. Nothing was imported into `data/`, no organization was c
 
 ## 0. Summary
 
-- No import path exists for third-party opportunities or business partners, and no public source holds the fields a business offer needs (units, value, terms, last day of use, per-member limit). Only the business can supply them. Business partners can therefore be seeded only by outreach.
-- Opportunities: every terms page that stated a reuse rule (rows marked "bars copying" or similar in section 2) forbids copying or commercial reuse without written consent, and no terms page read granted a reuse licence; for many rows no terms were read (marked unknown). `docs/RESEARCH.md` section 6 reached the same conclusion for 13 other platforms. The recommended route is the organization's own posting or its own calendar feed after a claim, plus the National Park Service feed.
+- No code path creates a volunteer day (`Event`) or an offer (`Offer`) from outside data. The only outside path is the "Listed from" feed, which stores third-party days as `ExternalDay` rows that are shown but not created as days. No public source holds the fields a business offer needs (units, value, terms, last day of use, per-member limit). Only the business can supply them. Business partners can therefore be seeded only by outreach.
+- Opportunities: every terms page that stated a reuse rule (rows marked "bars copying" or similar in section 2) forbids copying or commercial reuse without written consent, and no terms page read granted a reuse licence; for many rows no terms were read (marked unknown). `docs/RESEARCH.md` section 6.1 reached the same conclusion from 13 terms pages (platforms and public bodies; some overlap with the hosts below): 12 reserve copying and republishing without written permission. The recommended route is the organization's own posting or its own calendar feed after a claim, plus the National Park Service feed.
 - The one measured lever for supply today is the National Park Service feed: 51 "Listed from" days live on `/en/calendar/` against 172 days in 23 parks found in the trial (`docs/MASTER-PLAN.md` section on supply, 2026-11-10 counts), and defect X1 (the key never reaches `bv-refresh-feeds`). Israel has 0 listed days and no free source.
 - Candidate list: 30 United States organizations and 29 Israeli organizations (20 and 19 volunteer hosts, 10 businesses each). By rating, the United States rows are 7 H, 20 M and 3 L, and the Israeli rows are 10 H, 10 M and 9 L. Only 13 of the 20 United States hosts and 2 of the 19 Israeli hosts publish a dated or recurring in-person schedule on their own site.
 - Two public business lists were read and not used: the B Lab directory and the Maala ranking both bar robots and copying and need written approval for commercial use.
 
 ## 1. The exact data shape needed
 
-Source: the models and data files of the repository at `origin/main` (commit `4a88172d`). There is no `data/*.json` file for opportunities or partners: the files in `data/` hold switches, limits and wording (for example `rewards.json`, `business_offer.json`, `benefits.json`, `external_feeds.json`). The management commands that exist (`load_registry`, `enrich_orgs`, `metro_shortlist`, `invite_nonprofits`, `invite_supply`, `refresh_external_feeds`, `notify_openings`) load registers, fetch feeds or send invitations; none loads days or offers. The sandbox seeds (`apps/sandbox/seeds/`, for example `s62_wall.py`) hold made-up data only and must never hold a real organization.
+Source: the models and data files of the repository at `origin/main` (commit `4a88172d`). There is no `data/*.json` file for opportunities or partners: the files in `data/` hold switches, limits and wording (for example `rewards.json`, `business_offer.json`, `benefits.json`, `external_feeds.json`). The management commands that exist (`load_registry`, `enrich_orgs`, `metro_shortlist`, `invite_nonprofits`, `invite_supply`, `refresh_external_feeds`, `notify_openings`) load registers, fetch feeds or send invitations; none creates days or offers; only `refresh_external_feeds` writes third-party days, as `ExternalDay` rows. The sandbox seeds (`apps/sandbox/seeds/`, for example `s62_wall.py`) hold made-up data only and must never hold a real organization.
 
 ### 1.1 A volunteer opportunity ("day"): `apps/events/models.py` `Event`
 
@@ -176,7 +176,7 @@ Ranked. The first three act on opportunities; the fourth covers businesses.
 
 ## 4. Items for Omer Hanegbi or Omri Siri
 
-Per the organization rule, legal, terms and contract questions go to Omer Hanegbi or Omri Siri. The owner's standing instruction of 2026-11-13 (`docs/LEGAL-DECISIONS.md`) is that the owner batches them first. No answer is given here. Existing numbers are in `docs/PLAN.md`; new questions carry the prefix SR.
+Per the organization rule, legal, terms and contract questions go to Omer Hanegbi or Omri Siri. The owner's instruction of 2026-11-13 (recorded in the project's session notes, not in `docs/LEGAL-DECISIONS.md`, which records only the owner's statement on delegated sign-off authority) is that questions go to the owner first, batched, and that the owner decides what reaches counsel. No answer is given here. Existing numbers are in `docs/PLAN.md`; new questions carry the prefix SR.
 
 | No. | Question | Existing items |
 |---|---|---|
