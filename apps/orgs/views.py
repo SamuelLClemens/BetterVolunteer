@@ -104,7 +104,9 @@ def page(request, org):
     }
     key = claim_key(org) if org.is_approved else None
     if key:
-        context["rich"] = show.view(show.row_for(*key, open_fetch=True, name=org.name), org=org)
+        context["rich"] = show.view(
+            show.row_for(*key, open_fetch=True, name=org.name), org=org, extras=context["extras"]
+        )
     return render(request, "orgs/page.html", context)
 
 

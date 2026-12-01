@@ -32,6 +32,29 @@ Moved out of `docs/HANDOFF.md` on 2026-11-05 so that no session reads it at star
 - `registry/size.py`: `read_bytes()` is the query and `read()` rounds it to 0.1 MB, so a register table under 0.05 MB (6 pages of 8 KB) reads 0.0. After a one-row load it is about 4 pages (32 KB, from the page layout, not measured: no local PostgreSQL), and what earlier tests left in it decided whether it reached 7. A test asserts on the bytes, never on `read()` (the PostgreSQL pass of `guards` failed once on this, PR 85, 2026-11-06).
 - Carried from M1 (2026-11-10, strict country separation): `registry/browse.summary(market)` counts one country; `browse.start` has no fallback to the other country (404 when the market's list is not loaded) and a browse page links to no other country (its search link shows only on the market's own page); `listed.find` and `door.places` offer the market's register only and ignore `?country=`; `RegisterForm(market=...)` offers the market, Another country and any country the address or form already names; `listing.find_all(text, country)` and `listing.joined(text, country)` search one country (a nonprofit in no country of ours, `other`, stays findable). A direct address of the other country (a browse page, an unclaimed profile, an organization page, a day) still opens. No switch and no legal item. Tests: `tests/test_m1_separation.py`. Left: `il.bettervolunteer.org` pinning the market by hostname (needs the owner's DNS record); the waiting list form's country select (data entry, not a list) was left as it was.
 
+## N1 nonprofit page display (2026-12-01, branch `feat/n1-np-display`)
+One layout for imported details on both the unclaimed page (`listed.html`) and the claimed page (`page.html`): `_rich.html` is now one card headed "From public records" that names its sources with links (`show.SOURCE_NAMES`: ProPublica Nonprofit Explorer, IRS Form 990 filings, Registrar of Amutot on data.gov.il, and the website host for a website visit) and "Checked on <fetched_at>", then a 3:1 cover, logo, Mission, Programs or Field of work, and a contact list (two columns from 52rem). Every empty part is left out; a row that is empty, hidden or missing shows no card. No migration, no new switch. Tests: `tests/test_n1_display.py` (full, partial and empty in both markets, owner values winning).
+
+Measured before the change (sources: the trial fill rates of 2026-11-11 already in this file, four live GETs on 2026-12-01 at about 05:30 UTC, and a local seed of synthetic rows; no production table was queried; opening an unclaimed live page may itself start a first-open fetch, so those GETs may have written `Enrichment` rows):
+
+| Field | Stored (IL Jerusalem 20 / US Denver 10) | Unclaimed page | Claimed page | Change in N1 |
+|---|---|---|---|---|
+| mission | 14/20, 9/10 | shown | hidden when the owner wrote About | unchanged rule |
+| address | 20/20, 10/10 | shown, apart from the register's Location | shown | unchanged |
+| phone | 0/20, 9/10 | shown | shown beside the NP1 phone (duplicate) | owner's phone wins |
+| email | 0/20, 3/10 | shown | shown beside the NP1 email (duplicate) | owner's email wins |
+| website | 0/20, 8/10 | shown | hidden when the org has its own | unchanged |
+| programs | 20/20, 10/10 | "Programs and focus" for every row | same | "Programs" or "Field of work" |
+| logo, cover | 0/20, 3/10 | shown, cover 16:9 | shown beside the NP1 banner (two covers) | cover 3:1; owner banner wins |
+| sources | always | only "public sources" | same | named with links |
+| fetched_at | always | never | never | "Checked on <date>" |
+| revenue | 20/20, 10/10 | never | never | still not shown (owner question) |
+
+Live findings: US 530196605 and 131623829 showed only the NTEE category under "Programs and focus" and an address (no mission: a first open asks ProPublica only). IL 580030104 on bettervolunteer.org/en showed mission, programs and address. `il.bettervolunteer.org/he/nonprofits/il/580030104/` answered 404 (the Israeli register is not loaded in the Israeli instance; not fixed here).
+
+Owner question: show "Reported yearly income" (`revenue`, stored for every row)? If yes, it goes behind a new switch in `data/enrichment.json`, default off.
+Follow-ups (not in N1): a 990 batch never replaces a stored NTEE category line with real program lines (`run._merge` fills empty slots only), so `show.field_of_work` decides the label from the data, not from `sources`; per-field provenance needs a migration (`sources` is one list for the whole row); on the unclaimed page the imported Address and the register's Location both show.
+
 ## See also
 - `apps/hours/NOTES.md`: G1b and H1 (noted hours sent when a claim is approved; the Log hours search over joined nonprofits and both registers).
 - `apps/sponsors/NOTES.md`: the plans page and the notice that no business has joined yet.

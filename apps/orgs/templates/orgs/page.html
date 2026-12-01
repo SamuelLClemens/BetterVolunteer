@@ -15,11 +15,11 @@
 {% if not org.is_approved %}<p class="notice" role="status">{% translate "Only your team can see this page until it is approved." %}</p>{% endif %}
 
 {% if extras and extras.banner %}<figure class="rich-cover"><img src="{{ extras.banner }}" alt="" width="1280" height="427" loading="lazy" decoding="async"></figure>{% endif %}
-{% include "orgs/_rich.html" with name=org.name %}
 {% if org.description %}<section class="section org-body" aria-labelledby="about-title">
   <h2 id="about-title">{% translate "About" %}</h2>
   {{ org.description|linebreaks }}
 </section>{% endif %}
+{% include "orgs/_rich.html" with name=org.name %}
 
 <section class="section org-body" aria-labelledby="details-title">
   <h2 id="details-title">{% translate "Details" %}</h2>
