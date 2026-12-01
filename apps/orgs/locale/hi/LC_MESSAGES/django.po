@@ -341,10 +341,6 @@ msgstr "घंटे सत्यापित करें"
 msgid "Registry number (optional)"
 msgstr "पंजीकरण संख्या (वैकल्पिक)"
 
-#: apps/orgs/forms.py
-msgid "Nonprofits in the United States and Israel can give their EIN or amuta number to speed up the review. Leave it empty in another country."
-msgstr "संयुक्त राज्य अमेरिका और इज़राइल की गैर-लाभकारी संस्थाएं समीक्षा तेज़ करने के लिए अपना EIN या amuta नंबर दे सकती हैं। किसी अन्य देश में इसे खाली छोड़ें।"
-
 #: apps/orgs/models.py
 msgid "Active"
 msgstr "सक्रिय"
@@ -1284,3 +1280,7 @@ msgstr ""
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "Volunteer"
 msgstr ""
+
+#: apps/orgs/forms.py
+msgid "A nonprofit can give its registration number to speed up the review. Leave it empty if your country has none."
+msgstr "गैर-लाभकारी संस्था समीक्षा तेज़ करने के लिए अपना पंजीकरण नंबर दे सकती है। यदि आपके देश में ऐसा कोई नंबर नहीं है तो इसे खाली छोड़ें."

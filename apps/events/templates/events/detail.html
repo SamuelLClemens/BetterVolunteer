@@ -7,8 +7,8 @@
 {% block scripts %}{% if user.is_authenticated %}<script src="{% static 'checkin/checkin.js' %}" defer></script>{% endif %}{% endblock %}
 {% block content %}
 <section class="page-head for-volunteers" aria-labelledby="page-title">
-  <p class="eyebrow"><a href="{{ event.org.get_absolute_url }}">{{ event.org.name }}</a></p>
-  <h1 id="page-title">{{ event.title }}</h1>
+  <p class="eyebrow"><a href="{{ event.org.get_absolute_url }}"><bdi>{{ event.org.name }}</bdi></a></p>
+  <h1 id="page-title"><bdi>{{ event.title }}</bdi></h1>
   <p class="lead">{% include "events/_when.html" %}</p>
   <div class="actions">{% checkin_state event as cs %}{% crew_hold event as my_hold %}
     {% if cs.active and not event.remote %}{% checkin_panel event %}

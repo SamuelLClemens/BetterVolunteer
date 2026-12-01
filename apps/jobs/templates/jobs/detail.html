@@ -6,8 +6,8 @@
 {% block styles %}<link rel="stylesheet" href="{% static 'jobs/jobs.css' %}">{% endblock %}
 {% block content %}
 <section class="page-head for-volunteers" aria-labelledby="page-title">
-  <p class="eyebrow"><a href="{{ job.org.get_absolute_url }}">{{ job.org.name }}</a></p>
-  <h1 id="page-title">{{ job.title }}</h1>
+  <p class="eyebrow"><a href="{{ job.org.get_absolute_url }}"><bdi>{{ job.org.name }}</bdi></a></p>
+  <h1 id="page-title"><bdi>{{ job.title }}</bdi></h1>
   <p class="lead">{{ job.get_kind_display }}{% if job.city %} · <bdi>{{ job.city }}</bdi>{% endif %}{% if job.remote %} · {% translate "Remote" %}{% endif %}</p>
 </section>
 {% if not live %}<p class="job-notice" role="status">{% if job.status == "hidden" %}{% translate "Our team hid this opening. Only your team can see it." %}{% elif job.status == "closed" %}{% translate "This opening is closed. Only your team can see it." %}{% else %}{% translate "This opening has expired. Only your team can see it." %}{% endif %}</p>{% endif %}

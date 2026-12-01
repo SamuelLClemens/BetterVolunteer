@@ -341,10 +341,6 @@ msgstr "核实时长"
 msgid "Registry number (optional)"
 msgstr "登记编号（可选）"
 
-#: apps/orgs/forms.py
-msgid "Nonprofits in the United States and Israel can give their EIN or amuta number to speed up the review. Leave it empty in another country."
-msgstr "美国和以色列的非营利组织可填写其 EIN 或 amuta 编号，以加快审核。其他国家请留空。"
-
 #: apps/orgs/models.py
 msgid "Active"
 msgstr "活跃"
@@ -1284,3 +1280,7 @@ msgstr ""
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "Volunteer"
 msgstr ""
+
+#: apps/orgs/forms.py
+msgid "A nonprofit can give its registration number to speed up the review. Leave it empty if your country has none."
+msgstr "非营利组织可以提供注册号码以加快审核。如果您所在的国家没有注册号码，请留空。"

@@ -1,9 +1,9 @@
 {# One listing (NP3): the service, its nonprofit, who may use it, the languages, the accessibility, how to reach it, and the line that the nonprofit wrote it and Better Volunteer did not check it. `listing` is a listing.Listing; `with_org` adds the nonprofit's name. #}
 {% load i18n %}
 <li class="card help-card">
-  <h3>{{ listing.name }}</h3>
-  <p class="help-meta">{% if with_org %}<a href="{{ listing.org.get_absolute_url }}">{{ listing.org.name }}</a>{% if listing.org.city %} · <bdi>{{ listing.org.city }}</bdi>{% endif %} · {% endif %}<span class="chip">{{ listing.need }}</span></p>
-  <p>{{ listing.summary }}</p>
+  <h3><bdi>{{ listing.name }}</bdi></h3>
+  <p class="help-meta">{% if with_org %}<a href="{{ listing.org.get_absolute_url }}"><bdi>{{ listing.org.name }}</bdi></a>{% if listing.org.city %} · <bdi>{{ listing.org.city }}</bdi>{% endif %} · {% endif %}<span class="chip">{{ listing.need }}</span></p>
+  <p><bdi>{{ listing.summary }}</bdi></p>
   <dl class="help-facts">
     {% if listing.eligibility %}<div><dt>{% translate "Who can use it" %}</dt><dd>{{ listing.eligibility }}</dd></div>{% endif %}
     {% if listing.languages %}<div><dt>{% translate "Languages" %}</dt><dd>{{ listing.languages|join:", " }}</dd></div>{% endif %}

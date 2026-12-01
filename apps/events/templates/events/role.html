@@ -5,8 +5,8 @@
 {% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}">{% endblock %}
 {% block main_class %}auth{% endblock %}
 {% block content %}
-<h1>{% if role %}{{ role.name }}{% else %}{% translate "Add a role" %}{% endif %}</h1>
-<p class="auth-intro">{{ event.title }}</p>
+<h1>{% if role %}<bdi>{{ role.name }}</bdi>{% else %}{% translate "Add a role" %}{% endif %}</h1>
+<p class="auth-intro"><bdi>{{ event.title }}</bdi></p>
 <form class="form" method="post" action="{% if role %}{% url 'events:role_edit' org=org.slug pk=event.pk rid=role.pk %}{% else %}{% url 'events:role_new' org=org.slug pk=event.pk %}{% endif %}">
   {% csrf_token %}
   {% include "events/_roleform.html" %}

@@ -11,7 +11,11 @@ def test_an_approved_page_is_visible_without_an_account(client, org):
     response = client.get(url("page", org))
     html = response.content.decode()
     assert response.status_code == 200
-    assert "City Shelter" in html and "Beds and meals" in html and "Austin, United States" in html
+    assert (
+        "City Shelter" in html
+        and "Beds and meals" in html
+        and "<bdi>Austin</bdi>, United States" in html
+    )
     assert "Open the dashboard" not in html
     assert "for-nonprofits" in html
 
