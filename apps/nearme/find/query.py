@@ -33,7 +33,9 @@ LENGTH_LIMITS = {
 def base(market, upcoming=True, cancelled=False):
     """Published, upcoming days of approved nonprofits of one country: the whole of what the list may show. The Month view also shows past days and cancelled ones (a cancelled day stays on its date, marked, so people who joined see it)."""
     # the venue's country, as Explore and the old calendar read it (an organisation of one country may post a day in another)
-    rows = Event.objects.filter(country=market, org__status="approved")
+    rows = Event.objects.filter(country=market, org__status="approved").exclude(
+        proposal__hidden=True
+    )  # EV1: a reported proposed day stays off every list until staff restore it
     if upcoming:
         rows = rows.filter(ends_at__gt=timezone.now())
     return rows if cancelled else rows.filter(status="published")
