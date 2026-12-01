@@ -27,7 +27,7 @@
 <section class="section org-body" aria-labelledby="details-title">
   <h2 id="details-title">{% translate "Details" %}</h2>
   <dl class="facts">
-    {% if match.city %}<div><dt>{% translate "Location" %}</dt><dd><bdi>{{ match.city }}</bdi></dd></div>{% endif %}
+    {% if match.city and not rich.address %}<div><dt>{% translate "Location" %}</dt><dd><bdi>{{ match.city }}</bdi></dd></div>{% endif %}
     <div><dt>{% translate "Registry" %}</dt><dd>{% blocktranslate with kind=match.kind name=match.identifier_name last=masked %}{{ kind }} ({{ name }} ending {{ last }}){% endblocktranslate %}<span class="registry-source">{% blocktranslate with source=match.source %}Source: {{ source }}{% endblocktranslate %}</span></dd></div>
   </dl>
   <p><a href="{% url 'orgs:find' %}">{% translate "Search for another nonprofit" %}</a></p>

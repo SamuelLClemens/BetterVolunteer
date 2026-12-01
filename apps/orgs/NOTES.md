@@ -55,6 +55,8 @@ Live findings: US 530196605 and 131623829 showed only the NTEE category under "P
 Owner question: show "Reported yearly income" (`revenue`, stored for every row)? If yes, it goes behind a new switch in `data/enrichment.json`, default off.
 Follow-ups (not in N1): a 990 batch never replaces a stored NTEE category line with real program lines (`run._merge` fills empty slots only), so `show.field_of_work` decides the label from the data, not from `sources`; per-field provenance needs a migration (`sources` is one list for the whole row); on the unclaimed page the imported Address and the register's Location both show.
 
+N1b (branch `feat/n1b-np-followups`, no migration, no switch): `run._merge` now replaces a lone NTEE category line in `programs` with real program names from a later batch (real lines are never replaced; a batch with only a category keeps the stored one), so `show.field_of_work` turns false for that row. The unclaimed page drops the register's Location row when the card shows an imported address, so Address appears once. Tests: `test_enrich_run.py`, `test_n1_display.py`. Still open: per-field provenance, revenue display.
+
 ## See also
 - `apps/hours/NOTES.md`: G1b and H1 (noted hours sent when a claim is approved; the Log hours search over joined nonprofits and both registers).
 - `apps/sponsors/NOTES.md`: the plans page and the notice that no business has joined yet.

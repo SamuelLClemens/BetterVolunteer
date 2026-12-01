@@ -20,7 +20,7 @@ KEPT = "-"  # `images_from` of a row whose owner removed the copied pictures: th
 
 
 def _merge(row, found, names, country):
-    """Put cleaned values into empty slots only (a value already there, from an earlier source or from a batch, stays)."""
+    """Put cleaned values into empty slots only (a value already there, from an earlier source or from a batch, stays). The one exception: a lone NTEE category line in `programs` is replaced by real program names from a later batch."""
 
     def fill(field, value):
         if value and not getattr(row, field):
@@ -31,8 +31,13 @@ def _merge(row, found, names, country):
     fill("phone", clean.phone(found.get("phone", ""), country))
     fill("email", clean.email(found.get("email", "")))
     fill("website", clean.website(found.get("website", "")))
-    if found.get("programs") and not row.programs:
-        row.programs = [clean.text(p, 140, names) for p in found["programs"] if p][:6]
+    if found.get("programs"):
+        lone_category = len(row.programs) == 1 and row.programs[0] in sources.NTEE.values()
+        lines = [clean.text(p, 140, names) for p in found["programs"] if p]
+        lines = [p for p in lines if p][:6]
+        real = [p for p in lines if p not in sources.NTEE.values()]
+        if not row.programs or (lone_category and real):
+            row.programs = lines if not row.programs else real
     if found.get("revenue") and not row.revenue:
         row.revenue = int(found["revenue"])
 
