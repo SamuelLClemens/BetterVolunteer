@@ -129,7 +129,7 @@ def check(request, token):
     if not config.settings().issue_enabled:
         raise Http404
     row = verify.find(token)
-    if row is None or not _may_open(request, row):
+    if row is None or row.issuer_country in markets.others() or not _may_open(request, row):
         raise Http404
     result = verify.check(row)
     if request.GET.get("format") == "jwt" and result.status == verify.VALID:

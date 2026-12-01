@@ -6,6 +6,7 @@ from datetime import datetime
 from django.db.models import Case, Count, IntegerField, Q, When
 from django.utils import timezone
 
+from apps.core import markets
 from apps.crews import holds
 from apps.events.models import Event, SignUp
 from apps.hours.models import HourEntry
@@ -88,7 +89,7 @@ def open_days(user, now, country=None):
     """Open days with room, from nonprofits the person joined or logged hours with first, then the soonest (a few more than the feed shows, so that collapsing a nonprofit's days still leaves several nonprofits).
 
     Nothing records where a member lives yet, so "nearby" has no meaning until a home area exists;
-    days the person already joined are left out (they appear under Now and Next). With `country` (the visitor's market, M1) only that country's days are suggested."""
+    days the person already joined are left out (they appear under Now and Next). With `country` (the visitor's market, M1) only that country's days are suggested; a caller with no market resolves it first (`build` does)."""
     joined = SignUp.objects.filter(user=user)
     known = Q(org_id__in=joined.values("event__org_id")) | Q(
         org_id__in=HourEntry.objects.filter(user=user).values("org_id")
@@ -113,6 +114,6 @@ def build(user, entries=None, now=None, country=None):
     entries = verified_entries(user) if entries is None else entries
     items = collapse_hours(entries)[-HOURS_SHOWN:]
     items += level_ups(entries)[-LEVEL_UPS_SHOWN:]
-    items += collapse_days(open_days(user, now, country))[:DAYS_SHOWN]
+    items += collapse_days(open_days(user, now, country or markets.default_market()))[:DAYS_SHOWN]
     items.sort(key=lambda item: item.when, reverse=True)
     return items[:FEED_SHOWN]
