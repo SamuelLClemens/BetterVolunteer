@@ -44,7 +44,8 @@ class SandboxMiddleware:
         # The switch appears only on a named sandbox host, where its addresses answer; elsewhere the plain banner.
         inner = switcher.bar(request) if guard.host_named(request) else BANNER
         banner = format_html(
-            '<div class="sandbox-banner" role="region" aria-label="Test site">{}</div>', inner
+            '<div class="sandbox-banner" dir="ltr" lang="en" role="region" aria-label="Test site">{}</div>',
+            inner,
         ).encode()
         html = response.content.replace(b"</head>", head + b"</head>", 1)
         html = _BODY.sub(lambda m: m.group(0) + banner, html, count=1)
