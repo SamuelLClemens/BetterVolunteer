@@ -1,9 +1,9 @@
-/* Imported details on a nonprofit's page (R3): cover, logo, mission, contact, programs (logical properties only). */
+/* Imported details on a nonprofit's page (R3, N1): one card with its sources, cover, logo, mission, programs and contact (logical properties only). */
 .rich {
-  max-inline-size: 46rem;
+  max-inline-size: 60rem;
   margin-block: var(--s-4);
-  margin-inline: auto;
-  padding-inline: var(--s-4);
+  margin-inline: max(var(--s-4), (100% - 60rem) / 2);
+  overflow-wrap: anywhere;
 }
 
 .rich-cover {
@@ -13,39 +13,66 @@
   background: color-mix(in srgb, var(--c-sand) 30%, var(--surface));
 }
 
+.rich > .rich-cover {
+  margin: calc(var(--s-5) * -1) calc(var(--s-5) * -1) var(--s-4);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
 .rich-cover img {
   display: block;
   inline-size: 100%;
   block-size: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 1;
   object-fit: cover;
 }
 
-.rich-main {
+.rich-head {
   display: flex;
-  gap: var(--s-4);
-  align-items: flex-start;
+  gap: var(--s-3);
+  align-items: center;
+  margin-block-end: var(--s-4);
 }
 
 .rich-logo {
-  flex: none;
-  inline-size: 4.5rem;
-  block-size: 4.5rem;
-  object-fit: contain;
+  inline-size: 4rem;
+  block-size: 4rem;
   background: var(--surface);
   border: 1px solid color-mix(in srgb, currentcolor 18%, transparent);
-  border-radius: var(--radius-sm);
+}
+
+.rich-logo img {
+  object-fit: contain;
+}
+
+.rich-title {
+  margin: 0;
+  font-size: var(--fs-3);
+  text-align: start;
+}
+
+.card .rich-from {
+  margin-block: var(--s-1) 0;
+  font-size: var(--fs-0);
+}
+
+.rich-body {
+  display: grid;
+  gap: var(--s-4);
 }
 
 .rich-text {
   min-inline-size: 0;
-  overflow-wrap: anywhere;
 }
 
 .rich-h {
   margin-block: 0 var(--s-2);
-  font-size: var(--fs-3);
+  font-size: var(--fs-2);
   text-align: start;
+}
+
+.card .rich-text p {
+  margin-block: 0 var(--s-4);
+  color: var(--text);
 }
 
 .rich-list {
@@ -54,13 +81,15 @@
 }
 
 .rich-facts {
-  overflow-wrap: anywhere;
+  align-self: start;
+  margin: 0;
 }
 
-.rich-source {
+.card .rich-source {
   margin-block: var(--s-3) 0;
+  padding-block-start: var(--s-3);
+  border-block-start: 1px solid color-mix(in srgb, currentcolor 14%, transparent);
   font-size: var(--fs-0);
-  opacity: 0.8;
 }
 
 .rich-form {
@@ -68,4 +97,10 @@
   gap: var(--s-3);
   max-inline-size: 30rem;
   margin-block: var(--s-4);
+}
+
+@media (min-width: 52rem) {
+  .rich-two {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
 }

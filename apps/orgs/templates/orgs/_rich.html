@@ -1,21 +1,27 @@
-{# Imported details of a nonprofit (R3): cover and logo, mission, contact, programs, and where the pictures came from. `rich` is built by enrich/show.py; owner words come first on a claimed page. #}
+{# Imported details of a nonprofit (R3, N1): one card that names its public sources and the date they were read, then cover, logo, mission, programs or field of work, and contact; every empty part is left out. `rich` is built by enrich/show.py; on a claimed page the owner's words and pictures win. #}
 {% load i18n %}
 {% if rich %}
-<section class="rich" aria-label="{% translate 'About this nonprofit' %}">
-  {% if rich.cover %}<figure class="rich-cover"><img src="{{ rich.cover }}" alt="" width="1280" height="720" loading="lazy" decoding="async"></figure>{% endif %}
-  <div class="rich-main">
-    {% if rich.logo %}<img class="rich-logo" src="{{ rich.logo }}" alt="{% blocktranslate with name=name %}Logo of {{ name }}{% endblocktranslate %}" width="96" height="96" decoding="async">{% endif %}
-    <div class="rich-text">
-      {% if rich.mission %}<h2 class="rich-h">{% translate "Mission" %}</h2><p dir="auto">{{ rich.mission }}</p>{% endif %}
-      {% if rich.programs %}<h2 class="rich-h">{% translate "Programs and focus" %}</h2><ul class="rich-list">{% for line in rich.programs %}<li dir="auto">{{ line }}</li>{% endfor %}</ul>{% endif %}
+<section class="rich card" aria-labelledby="rich-title">
+  {% if rich.cover %}<figure class="rich-cover"><img src="{{ rich.cover }}" alt="" width="1280" height="427" loading="lazy" decoding="async"></figure>{% endif %}
+  <header class="rich-head">
+    {% if rich.logo %}<span class="photo rich-logo"><img src="{{ rich.logo }}" alt="{% blocktranslate with name=name %}Logo of {{ name }}{% endblocktranslate %}" width="96" height="96" decoding="async"></span>{% endif %}
+    <div>
+      <h2 id="rich-title" class="rich-title">{% translate "From public records" %}</h2>
+      <p class="rich-from">{% translate "Sources:" %} {% for source in rich.named %}{% if source.url %}<a href="{{ source.url }}" rel="nofollow noopener noreferrer">{{ source.name }}</a>{% else %}<bdi>{{ source.name }}</bdi>{% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}.{% if rich.checked %} {% blocktranslate with date=rich.checked|date:"DATE_FORMAT" %}Checked on {{ date }}.{% endblocktranslate %}{% endif %}</p>
     </div>
+  </header>
+  <div class="rich-body{% if rich.contact %} rich-two{% endif %}">
+    {% if rich.mission or rich.programs %}<div class="rich-text">
+      {% if rich.mission %}<h3 class="rich-h">{% translate "Mission" %}</h3><p dir="auto">{{ rich.mission }}</p>{% endif %}
+      {% if rich.programs %}<h3 class="rich-h">{% if rich.field %}{% translate "Field of work" %}{% else %}{% translate "Programs" %}{% endif %}</h3><ul class="rich-list">{% for line in rich.programs %}<li dir="auto">{{ line }}</li>{% endfor %}</ul>{% endif %}
+    </div>{% endif %}
+    {% if rich.contact %}<dl class="facts rich-facts">
+      {% if rich.address %}<div><dt>{% translate "Address" %}</dt><dd dir="auto">{{ rich.address }}</dd></div>{% endif %}
+      {% if rich.phone %}<div><dt>{% translate "Phone" %}</dt><dd dir="ltr"><a href="tel:{{ rich.phone }}">{{ rich.phone }}</a></dd></div>{% endif %}
+      {% if rich.email %}<div><dt>{% translate "Public contact" %}</dt><dd dir="ltr"><a href="mailto:{{ rich.email }}">{{ rich.email }}</a></dd></div>{% endif %}
+      {% if rich.website %}<div><dt>{% translate "Website" %}</dt><dd dir="ltr"><a href="{{ rich.website }}" rel="nofollow ugc noopener noreferrer">{{ rich.website }}</a></dd></div>{% endif %}
+    </dl>{% endif %}
   </div>
-  {% if rich.address or rich.phone or rich.email or rich.website %}<dl class="facts rich-facts">
-    {% if rich.address %}<div><dt>{% translate "Address" %}</dt><dd dir="auto">{{ rich.address }}</dd></div>{% endif %}
-    {% if rich.phone %}<div><dt>{% translate "Phone" %}</dt><dd dir="ltr"><a href="tel:{{ rich.phone }}">{{ rich.phone }}</a></dd></div>{% endif %}
-    {% if rich.email %}<div><dt>{% translate "Public contact" %}</dt><dd dir="ltr"><a href="mailto:{{ rich.email }}">{{ rich.email }}</a></dd></div>{% endif %}
-    {% if rich.website %}<div><dt>{% translate "Website" %}</dt><dd dir="ltr"><a href="{{ rich.website }}" rel="nofollow ugc noopener noreferrer">{{ rich.website }}</a></dd></div>{% endif %}
-  </dl>{% endif %}
   <p class="rich-source">{% if rich.images_from %}{% blocktranslate with host=rich.images_from %}Pictures were taken from {{ host }}, the nonprofit’s own website.{% endblocktranslate %} {% endif %}{% translate "Details come from public sources and may be out of date." %}{% if claim_url %} {% translate "Do you work here? Claim this page to correct, replace or remove any of it." %}{% endif %}{% if removal_url %} <a href="{{ removal_url }}" rel="nofollow">{% translate "Ask for removal" %}</a>{% endif %}</p>
 </section>
 {% endif %}
