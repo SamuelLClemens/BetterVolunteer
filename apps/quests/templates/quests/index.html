@@ -1,4 +1,4 @@
-{# Quests: the first steps, seasonal and skill quests, the monthly rhythm and the way into the passport. Only verified volunteer hours move a quest; the first steps are a checklist that awards nothing. #}
+{# Quests: the level-up or milestone moment, the road from level 5 to level 10, the first steps, seasonal and skill quests, the monthly rhythm and the way into the passport. Only verified volunteer hours move a quest; the first steps are a checklist that awards nothing. #}
 {% extends "core/base.html" %}
 {% load i18n static %}
 {% block title %}{% translate "Quests" %} · {{ block.super }}{% endblock %}
@@ -12,6 +12,12 @@
 </section>
 
 {% if journey.celebrating %}<section class="section" aria-label="{% translate 'Level up' %}">{% include "quests/_celebrate.html" with level_up=journey.celebrating %}</section>{% endif %}
+{% if journey.milestone_moment %}<section class="section" aria-label="{% translate 'Milestone' %}">{% include "quests/_milestone.html" with reached=journey.milestone_moment %}</section>{% endif %}
+
+{% if journey.road %}<section class="section" aria-labelledby="road-title">
+  <h2 id="road-title">{% translate "On the road to level 10" %}</h2>
+  {% include "quests/_road.html" with road=journey.road %}
+</section>{% endif %}
 
 <section class="section" aria-labelledby="steps-title">
   <h2 id="steps-title">{% translate "First steps" %}</h2>

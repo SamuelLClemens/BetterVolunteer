@@ -7,13 +7,13 @@ from django.db import transaction
 from apps.accounts import services as accounts
 from apps.events import causes as cause_list
 
-from . import days, levelup, minors, passport, rhythm, seasonal, skillquests, steps
+from . import days, levelup, milestones, minors, passport, rhythm, seasonal, skillquests, steps
 from .models import MemberCause
 
 
 @dataclass(frozen=True)
 class Journey:
-    """Everything one member sees; the member home card fills only the first three fields."""
+    """Everything one member sees; the member home card fills only the first three fields and the road."""
 
     steps: tuple
     rhythm: object  # rhythm.Rhythm
@@ -22,6 +22,7 @@ class Journey:
     skills: tuple = ()
     passport: object = None  # passport.Passport
     followed: tuple = ()
+    road: object = None  # milestones.Road while the member holds level 5 to 9, else None
 
     @property
     def steps_done(self):
@@ -43,6 +44,13 @@ class Journey:
     def celebrating(self):
         """The level-up while it is recent, else None."""
         return self.level_up if self.level_up and self.level_up.recent else None
+
+    @property
+    def milestone_moment(self):
+        """The milestone just crossed while it is recent and no level-up is being celebrated, else None."""
+        if self.celebrating or self.road is None:
+            return None
+        return self.road.celebrating
 
 
 @accounts.exporter("followed_causes")
@@ -84,6 +92,7 @@ def build(user, country, today):
         skills=skillquests.skill_quests(user),
         passport=passport.build(verified, mine),
         followed=mine,
+        road=milestones.road(entries, today),
     )
 
 
@@ -102,4 +111,5 @@ def home_card(user, today):
         steps=steps.first_steps(user),
         rhythm=rhythm.build(days.verified_days(entries), today),
         level_up=levelup.current(entries, today),
+        road=milestones.road(entries, today),
     )

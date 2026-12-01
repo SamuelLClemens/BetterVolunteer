@@ -1,8 +1,8 @@
-{# Member home card (GM1): the level just reached for a couple of weeks, the next of the first steps until they are done, and the monthly rhythm, with the way into all quests. Include with `journey` (quests.services.Journey from home_card); the home page loads quests/quests.css. #}
+{# Member home card (GM1): the level or milestone just reached for a couple of weeks, the next of the first steps until they are done, and the monthly rhythm, with the way into all quests. Include with `journey` (quests.services.Journey from home_card); the home page loads quests/quests.css. #}
 {% load i18n %}
 <section class="home-centre card home-card home-quests" aria-labelledby="home-quests-title">
   <h2 id="home-quests-title">{% translate "Your quests" %}</h2>
-  {% if journey.celebrating %}{% include "quests/_celebrate.html" with level_up=journey.celebrating %}{% endif %}
+  {% if journey.celebrating %}{% include "quests/_celebrate.html" with level_up=journey.celebrating %}{% elif journey.milestone_moment %}{% include "quests/_milestone.html" with reached=journey.milestone_moment %}{% endif %}
   {% if journey.next_step %}<p class="quest-text">{% blocktranslate trimmed with done=journey.steps_done total=journey.steps_total %}First steps: {{ done }} of {{ total }} done.{% endblocktranslate %} <a href="{% url journey.next_step.url_name %}">{% translate journey.next_step.label %}</a></p>{% endif %}
   {% include "quests/_rhythm.html" with rhythm=journey.rhythm %}
   <a class="btn btn-outline" href="{% url 'quests:index' %}">{% translate "All my quests" %}</a>

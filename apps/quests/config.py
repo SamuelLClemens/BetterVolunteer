@@ -23,6 +23,25 @@ class Settings:
     first_steps: tuple = ()
     seasonal: tuple = ()
     skills: tuple = ()
+    next_day_enabled: bool = False  # V2: the "your next day" email (legal item 620)
+    next_day_per_day: int = 20  # next-day emails made in one day, however many runs
+    next_day_keep_free_emails: int = 30  # the last emails of the daily ceiling it never takes
+    next_day_gap_days: int = 14  # at least this long between two next-day emails to a member
+    next_day_after_days: int = 3  # a verified hour decided this recently brings one
+    milestones: tuple = ()  # between level 5 and level 10 (V1); milestones.py checks each one
+
+
+def _items(data, key):
+    """An optional list; a missing or malformed one is empty, so it never turns the feature off."""
+    value = data.get(key, ())
+    return (
+        tuple(item for item in value if isinstance(item, dict)) if isinstance(value, list) else ()
+    )
+
+
+def _optional(data, key):
+    """A number added after GM1: missing means the default; a malformed one turns the feature off like any other."""
+    return _count(data, key) if key in data else getattr(Settings, key)
 
 
 def _count(data, key):
@@ -48,6 +67,12 @@ def settings():
             first_steps=tuple(data["first_steps"]),
             seasonal=tuple(data["seasonal"]),
             skills=tuple(data["skills"]),
+            next_day_enabled=data.get("next_day_enabled") is True,
+            next_day_per_day=_optional(data, "next_day_per_day"),
+            next_day_keep_free_emails=_optional(data, "next_day_keep_free_emails"),
+            next_day_gap_days=_optional(data, "next_day_gap_days"),
+            next_day_after_days=_optional(data, "next_day_after_days"),
+            milestones=_items(data, "milestones"),
         )
     except (OSError, ValueError, TypeError, KeyError, AttributeError):
         logger.warning("data/quests.json cannot be read: quests stay off", exc_info=True)
