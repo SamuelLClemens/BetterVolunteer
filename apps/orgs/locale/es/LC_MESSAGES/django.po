@@ -1070,16 +1070,8 @@ msgid "Saved."
 msgstr "Guardado."
 
 #: apps/orgs/templates/orgs/_rich.html
-msgid "About this nonprofit"
-msgstr "Sobre esta organización sin fines de lucro"
-
-#: apps/orgs/templates/orgs/_rich.html
 msgid "Mission"
 msgstr "Misión"
-
-#: apps/orgs/templates/orgs/_rich.html
-msgid "Programs and focus"
-msgstr "Programas y enfoque"
 
 #: apps/orgs/templates/orgs/_rich.html
 msgid "Address"
@@ -1284,3 +1276,39 @@ msgstr "Persona voluntaria"
 #: apps/orgs/forms.py
 msgid "A nonprofit can give its registration number to speed up the review. Leave it empty if your country has none."
 msgstr "Una organización sin fines de lucro puede indicar su número de registro para agilizar la revisión. Déjalo vacío si tu país no tiene ninguno."
+
+#: apps/orgs/enrich/show.py
+msgid "ProPublica Nonprofit Explorer"
+msgstr "ProPublica Nonprofit Explorer"
+
+#: apps/orgs/enrich/show.py
+msgid "IRS Form 990 filings"
+msgstr "Declaraciones del Formulario 990 del IRS"
+
+#: apps/orgs/enrich/show.py
+msgid "Registrar of Amutot on data.gov.il"
+msgstr "Registro de Amutot en data.gov.il"
+
+#: apps/orgs/enrich/show.py
+msgid "the nonprofit’s own website"
+msgstr "el sitio web de la propia organización"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "From public records"
+msgstr "De registros públicos"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Sources:"
+msgstr "Fuentes:"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Field of work"
+msgstr "Área de trabajo"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Programs"
+msgstr "Programas"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Checked on %(date)s."
+msgstr "Consultado el %(date)s."
