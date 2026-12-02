@@ -11,7 +11,7 @@ from django.views.decorators.http import require_http_methods, require_POST, req
 
 from apps.orgs.access import manage
 
-from . import config, services
+from . import config, discount, services
 from .forms import PledgeForm, initial_of
 from .models import GivingPledge
 
@@ -42,9 +42,13 @@ def _back(org):
 @manage
 def overview(request, org, mine):
     _business(org)
+    pledges = list(org.giving_pledges.all())
+    for pledge in pledges:
+        live = pledge.state == "approved" and discount.shown(pledge)
+        pledge.team_view = discount.team_view(pledge) if live else None
     context = {
         "org": org,
-        "pledges": org.giving_pledges.all(),
+        "pledges": pledges,
         "can_edit": services.may_give(request.user, org),
     }
     return render(request, "giving/manage.html", context)

@@ -17,3 +17,10 @@
 - Benefits reads only `claim_mode` (rule 8): `gate.refusal` adds the minor check for open offers (no minor claims a free item); the generic `benefits:claim` refuses open offers (`use_form`) so the size is always picked on `/rewards/free/`. Giving draws the Claim form on the wall through `{% grant_claim offer %}`.
 - A member whose level moved past an exact level keeps the unit already claimed but sees no Claim. Counts of claims a business sees go through `grant.claimed_cell` (floor of 10).
 - Dates: a pledge with no last day stays open `grant_days` (90, DRAFT) and a claimed unit is usable `grant_use_by_days` (30, DRAFT) after it ends; the founder confirms both.
+
+## BZ7: a discount total (discount_totals_enabled; items 565, 578)
+
+- New optional pledge fields (additive migration 0004): `extra_percent` (1 to 100, the business's own percent beyond the base discount; the form never names a rate) and `member_limit_minor` (stated only, never counted per member). Only kind discount_total may set them.
+- The Scan amount (G3 `Redemption.purchase_cents`) is the bill before the discount, so "recorded so far" = bills in the pledge's currency and dates x `extra_percent` / 100: extra discounts only, the base is not counted (item 578 default). Worked out on each read in `discount.py`, stored nowhere; a scan with no amount adds nothing; with no percent stated the figure is Not measured.
+- The team sees it only from 10 members (distinct members, `rules.FLOOR`), else the floor's words; never a figure per member. The public sees the stated total, percent, limit, last day and Open or Fully used, never the recorded figure. At the cap the team page asks them to raise the total (Change: it goes back to staff), end it (Withdraw) or keep giving members the base discount.
+- Off: the words show as BZ4 had them and nothing else; no page of its own exists, so there is no 404 to add. Open: items 565, 578; owner question 576.

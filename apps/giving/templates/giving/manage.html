@@ -10,6 +10,8 @@
 {% for pledge in pledges %}<section class="panel" aria-labelledby="pledge-{{ pledge.pk }}">
   <h2 id="pledge-{{ pledge.pk }}">{{ pledge.title }}</h2>
   <p>{{ pledge.get_kind_display }} · {{ pledge.get_state_display }} · {% if pledge.audience == "all" %}{% translate "All members" %}{% elif pledge.audience == "level_exact" %}{% blocktranslate with level=pledge.level %}Level {{ level }} only{% endblocktranslate %}{% else %}{% blocktranslate with level=pledge.level %}Level {{ level }} and above{% endblocktranslate %}{% endif %}</p>
+  {% with view=pledge.team_view %}{% if view %}<p>{% blocktranslate with total=view.total %}Stated total: {{ total }}.{% endblocktranslate %} {% translate "Recorded so far" %}: <bdi>{{ view.recorded.text }}</bdi>. <small>{% translate "Worked out from the amounts your cashiers typed at Scan and your extra percent. Recorded by you, not checked by the site." %}</small></p>
+  {% if view.cap_reached %}<p role="status">{% translate "The recorded figure has reached your stated total. Raise the total, end the pledge, or keep giving members the base discount." %}</p>{% endif %}{% endif %}{% endwith %}
   {% if pledge.state == "rejected" and pledge.state_note %}<p role="status">{{ pledge.state_note }}</p>{% endif %}
   {% if can_edit and pledge.state != "withdrawn" and pledge.state != "ended" %}<div class="form-actions">
     <a class="btn btn-ghost" href="{% url 'giving:edit' org=org.slug pk=pledge.pk %}">{% translate "Change" %}</a>

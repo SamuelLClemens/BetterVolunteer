@@ -11,7 +11,11 @@ from apps.orgs import metros
 
 from .models import AUDIENCES, KINDS
 
-MONEY = {"face_value": "face_value_minor", "total": "total_minor"}
+MONEY = {
+    "face_value": "face_value_minor",
+    "total": "total_minor",
+    "member_limit": "member_limit_minor",
+}
 
 
 def _minor(value):
@@ -49,6 +53,25 @@ class PledgeForm(forms.Form):
         decimal_places=2,
         help_text=_(
             "For gift cards, discounts and donations. The site does not check it and moves no money."
+        ),
+    )
+    extra_percent = forms.IntegerField(
+        label=_("Extra discount (percent, optional)"),
+        required=False,
+        min_value=1,
+        max_value=100,
+        help_text=_(
+            "For a discount total only: the percent you take off beyond the base discount every Active member already gets. Your team sees a figure worked out from it."
+        ),
+    )
+    member_limit = forms.DecimalField(
+        label=_("Most for one member (optional)"),
+        required=False,
+        min_value=Decimal(0),
+        max_digits=12,
+        decimal_places=2,
+        help_text=_(
+            "For a discount total only. Stated on the page; the site does not count it per member."
         ),
     )
     options = forms.CharField(
@@ -118,6 +141,8 @@ class PledgeForm(forms.Form):
             "units": data["units"],
             "face_value_minor": _minor(data["face_value"]),
             "total_minor": _minor(data["total"]),
+            "extra_percent": data["extra_percent"],
+            "member_limit_minor": _minor(data["member_limit"]),
             "options": data["options"],
             "audience": data["audience"],
             "level": data["level"],
@@ -144,6 +169,8 @@ def initial_of(pledge):
         "kind": pledge.kind, "title": pledge.title, "terms": pledge.terms, "units": pledge.units,
         "face_value": None if pledge.face_value_minor is None else Decimal(pledge.face_value_minor) / 100,
         "total": None if pledge.total_minor is None else Decimal(pledge.total_minor) / 100,
+        "extra_percent": pledge.extra_percent,
+        "member_limit": None if pledge.member_limit_minor is None else Decimal(pledge.member_limit_minor) / 100,
         "options": "\n".join(f"{o.label}: {o.units}" for o in pledge.options.all()) if pledge.pk else "",
         "audience": pledge.audience, "level": pledge.level, "metro": pledge.metro,
         "starts_on": pledge.starts_on, "ends_on": pledge.ends_on,

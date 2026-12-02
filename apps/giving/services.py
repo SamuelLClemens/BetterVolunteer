@@ -17,7 +17,7 @@ OPEN = ("draft", "pending", "approved")
 AMOUNT_KINDS = ("gift_card", "discount_total", "donation")
 FIELDS = (
     "kind", "title", "terms", "face_value_minor", "total_minor", "units", "audience", "level",
-    "metro", "starts_on", "ends_on",
+    "metro", "starts_on", "ends_on", "extra_percent", "member_limit_minor",
 )  # fmt: skip
 BIG = 10**12  # the most a stated amount holds, in cents or agorot
 
@@ -39,6 +39,21 @@ def log(pledge, kind, actor=None, note=""):
 def _amount(value, name, found):
     if not isinstance(value, int) or isinstance(value, bool) or not 1 <= value <= BIG:
         found[name] = "A whole amount of 1 or more."
+
+
+def _discount_terms(pledge, found):
+    """BZ7: only a discount total names an extra percent and a limit per member; both are optional and stated, never checked against a member."""
+    if pledge.kind != "discount_total":
+        if pledge.extra_percent is not None or pledge.member_limit_minor is not None:
+            found["extra_percent"] = "Only a discount total states a percent or a limit per member."
+        return
+    if pledge.extra_percent is not None and not 1 <= pledge.extra_percent <= 100:
+        found["extra_percent"] = "A percent from 1 to 100, beyond the base discount."
+    limit = pledge.member_limit_minor
+    if limit is not None:
+        _amount(limit, "member_limit_minor", found)
+        if "member_limit_minor" not in found and pledge.total_minor and limit > pledge.total_minor:
+            found["member_limit_minor"] = "A limit per member cannot be more than the total."
 
 
 def problems(pledge):
@@ -71,6 +86,7 @@ def problems(pledge):
         _amount(pledge.total_minor, "total_minor", found)
         if pledge.face_value_minor or pledge.units:
             found["total_minor"] = "A total only: no card value and no count."
+    _discount_terms(pledge, found)
     if pledge.audience not in ("all", "level_up", "level_exact"):
         found["audience"] = "All members, one level, or a level and above."
     elif pledge.audience == "all":
