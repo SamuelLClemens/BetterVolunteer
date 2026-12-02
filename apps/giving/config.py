@@ -19,6 +19,7 @@ class Settings:
         False  # BZ5: an approved item or service pledge becomes an open offer (items 562, 573, 575)
     )
     discount_totals_enabled: bool = False  # BZ7: a discount total shows its terms, "recorded so far" and Open or Fully used (items 565, 578)
+    donation_pledges_enabled: bool = False  # BZ8a: a donation pledge records once or yearly, staff mark it received outside (items 566, 579)
     grant_days: int = 90  # how long a pledge with no last day stays open (DRAFT)
     grant_use_by_days: int = 30  # days a claimed unit may be used after the offer ends (DRAFT)
     max_units: int = 500  # the most units one pledge may state (owner question 580)
@@ -46,6 +47,7 @@ def settings():
             pledges_enabled=data["pledges_enabled"] is True,
             grants_enabled=data["grants_enabled"] is True,
             discount_totals_enabled=data["discount_totals_enabled"] is True,
+            donation_pledges_enabled=data["donation_pledges_enabled"] is True,
             grant_days=_whole(data["grant_days"], "grant_days"),
             grant_use_by_days=_whole(data["grant_use_by_days"], "grant_use_by_days"),
             max_units=_whole(data["max_units"], "max_units"),
@@ -71,6 +73,11 @@ def grants_enabled():
 def discount_enabled():
     """BZ7 needs the pledge switch too: with either off, a discount total shows only the words as before."""
     return settings().pledges_enabled and settings().discount_totals_enabled
+
+
+def donation_pledges_enabled():
+    """BZ8a needs the pledge switch too. It moves no money and never opens the payment gate (`pay.is_open`)."""
+    return settings().pledges_enabled and settings().donation_pledges_enabled
 
 
 def pay_switch():

@@ -14,8 +14,24 @@ def listing(business, today=None):
     found = [
         pledge
         for pledge in GivingPledge.objects.filter(organization=business, state="approved")
-        if pledge.ends_on is None or pledge.ends_on >= today
+        if (pledge.ends_on is None or pledge.ends_on >= today)
+        and not (config.donation_pledges_enabled() and pledge.kind == "donation")
     ]
     for pledge in found:
         pledge.terms_view = discount.public_view(pledge) if discount.shown(pledge) else None
     return found
+
+
+def supports(business):
+    """True when this business may be named as a supporter of Better Volunteer (BZ8a): its donation pledge is approved, it opted in to showing its name and staff have marked money received outside the site. Never an amount, never a pledge that was only promised."""
+    if not config.donation_pledges_enabled() or business.kind != "business":
+        return False
+    if not business.is_approved:
+        return False
+    return GivingPledge.objects.filter(
+        organization=business,
+        kind="donation",
+        state="approved",
+        show_name=True,
+        lines__kind="paid_outside",
+    ).exists()
