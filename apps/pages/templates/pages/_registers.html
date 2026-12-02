@@ -5,7 +5,7 @@
   <h2 id="register-total-title">{% translate "Listed from the official registers" %}</h2>
   <p class="register-count">{{ registers.total|intcomma }}</p>
   <p class="register-by">{% for place in registers.countries %}{{ place.label }} {{ place.count|intcomma }}{% if not forloop.last %} · {% endif %}{% endfor %}</p>
-  <p>{% blocktranslate with country=registers.countries.0.label %}Every organization in the official register ({{ country }}) already has a page here. Better Volunteer has not checked these entries. Find yours, or browse by state or city.{% endblocktranslate %}</p>
+  <p>{% blocktranslate with country=registers.countries.0.label %}Every organization in the official register ({{ country }}) already has a page here. We show each entry as the register lists it and have not checked it ourselves. Find yours, or browse by state or city.{% endblocktranslate %}</p>
   <p class="actions">{% url 'orgs:browse_start' as browse_url %}{% if browse_url %}<a class="btn btn-outline" href="{{ browse_url }}">{% translate "Browse the list" %}</a>{% endif %}
     {% url 'orgs:find' as find_url %}{% if find_url and not hide_find %}<a class="btn btn-ghost" href="{{ find_url }}">{% translate "Find your nonprofit" %}</a>{% endif %}</p>
 </section>

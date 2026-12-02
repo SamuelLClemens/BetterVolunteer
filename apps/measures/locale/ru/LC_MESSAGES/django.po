@@ -306,14 +306,6 @@ msgid "What volunteers have done together"
 msgstr "Что сделали волонтёры вместе"
 
 #: apps/measures/templates/measures/impact.html
-msgid "Every hour here was given by a person and confirmed by a nonprofit's team. These are the totals so far."
-msgstr "Каждый час здесь отдан человеком и подтверждён командой некоммерческой организации. Это итоги на данный момент."
-
-#: apps/measures/templates/measures/impact.html
-msgid "Only verified hours count. A number under 10 is never printed, to protect the people behind it. Totals refresh about every ten minutes, and each country is counted on its own."
-msgstr "Учитываются только подтверждённые часы. Число меньше 10 никогда не выводится, чтобы защитить стоящих за ним людей. Итоги обновляются примерно каждые десять минут, и каждая страна считается отдельно."
-
-#: apps/measures/templates/measures/impact.html
 msgid "How it works"
 msgstr "Как это работает"
 
@@ -322,24 +314,12 @@ msgid "Volunteers give their time"
 msgstr "Волонтёры отдают время"
 
 #: apps/measures/templates/measures/impact.html
-msgid "People find a day near them, show up and log their hours. A nonprofit's team confirms each one, by location, a QR code or in person."
-msgstr "Люди находят день рядом, приходят и записывают свои часы. Команда некоммерческой организации подтверждает каждую запись: по местоположению, по QR-коду или лично."
-
-#: apps/measures/templates/measures/impact.html
 msgid "Hours become levels"
 msgstr "Часы превращаются в уровни"
 
 #: apps/measures/templates/measures/impact.html
-msgid "Verified hours move a volunteer up 20 levels. Nothing else counts, so the numbers on this page can be trusted."
-msgstr "Подтверждённые часы продвигают волонтёра по 20 уровням. Ничто другое не учитывается, поэтому цифрам на этой странице можно доверять."
-
-#: apps/measures/templates/measures/impact.html
 msgid "Businesses give back"
 msgstr "Компании отдают обратно"
-
-#: apps/measures/templates/measures/impact.html
-msgid "Local businesses offer benefits to active volunteers. A member can use a benefit or donate it to the Community Pool for another member."
-msgstr "Местные компании предлагают льготы активным волонтёрам. Участник может воспользоваться льготой или передать её в Общий фонд сообщества для другого участника."
 
 #: apps/measures/templates/measures/impact.html
 msgid "Our partners"
@@ -350,16 +330,8 @@ msgid "Approved nonprofits whose teams verify volunteer hours."
 msgstr "Одобренные некоммерческие организации, команды которых подтверждают часы волонтёрства."
 
 #: apps/measures/templates/measures/impact.html
-msgid "Businesses that took the pledge and give benefits to volunteers."
-msgstr "Компании, которые присоединились к обязательству и предоставляют льготы волонтёрам."
-
-#: apps/measures/templates/measures/impact.html
 msgid "Donate"
 msgstr "Пожертвовать"
-
-#: apps/measures/templates/measures/impact.html
-msgid "Your gift supports Better Volunteer's work to connect volunteers with the nonprofits that need them. You will leave this site to give: it never sees a card or bank detail."
-msgstr "Ваш вклад поддерживает работу Better Volunteer по связыванию волонтёров с нуждающимися в них некоммерческими организациями. Чтобы сделать пожертвование, вы покинете этот сайт: он никогда не видит данных карты или банковских реквизитов."
 
 #: apps/measures/templates/measures/impact.html
 msgid "Totals in %(country_name)s"
@@ -378,5 +350,33 @@ msgid "Be among the first volunteers"
 msgstr ""
 
 #: apps/measures/templates/measures/impact.html
-msgid "Better Volunteer is just starting here. The totals appear once enough verified hours are in to print them without pointing at anyone."
+msgid "Every hour on this page was given by a real person and confirmed by a nonprofit's team. Here is what it adds up to so far."
+msgstr ""
+
+#: apps/measures/templates/measures/impact.html
+msgid "Better Volunteer is just starting here. Totals appear once there are enough verified hours to show them without pointing at anyone."
+msgstr ""
+
+#: apps/measures/templates/measures/impact.html
+msgid "Only verified hours count. We never show a number under 10, to protect the people behind it. Totals refresh about every ten minutes, and each country is counted separately."
+msgstr ""
+
+#: apps/measures/templates/measures/impact.html
+msgid "People find a day near them, show up and log their hours. The nonprofit's team confirms each one by location, QR code or in person."
+msgstr ""
+
+#: apps/measures/templates/measures/impact.html
+msgid "Verified hours carry a volunteer up 20 levels. Nothing else counts, so you can trust the numbers on this page."
+msgstr ""
+
+#: apps/measures/templates/measures/impact.html
+msgid "Local businesses thank active volunteers with a discount at the counter."
+msgstr ""
+
+#: apps/measures/templates/measures/impact.html
+msgid "Businesses that took the pledge and thank volunteers with a discount."
+msgstr ""
+
+#: apps/measures/templates/measures/impact.html
+msgid "Your gift helps us connect volunteers with the nonprofits that need them. You give on a separate payment page, so this site never sees your card or bank details."
 msgstr ""

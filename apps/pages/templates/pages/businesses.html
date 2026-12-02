@@ -2,13 +2,13 @@
 {% extends "core/base.html" %}
 {% load i18n static %}
 {% block title %}{% translate "For businesses" %} · {{ block.super }}{% endblock %}
-{% block description %}{% translate "Reward volunteers in your community and be seen doing it." %}{% endblock %}
+{% block description %}{% translate "Thank the volunteers in your community with a discount, and let them find you." %}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'pages/business.css' %}">{% if form %}<link rel="stylesheet" href="{% static 'waitlist/waitlist.css' %}">{% endif %}{% endblock %}
 {% block content %}
 <section class="page-head for-businesses" aria-labelledby="page-title">
   <p class="eyebrow">{% translate "For businesses" %}</p>
   <h1 id="page-title">{% blocktranslate trimmed with percent=percent %}Give volunteers {{ percent }} off and be seen doing it{% endblocktranslate %}</h1>
-  <p class="lead">{% translate "Active members show a member card at your counter. You take the discount, and they find you on Perks near me." %}</p>
+  <p class="lead">{% translate "Active volunteers show their member card at your counter and get the discount. In return, they find you on Perks near me." %}</p>
   <div class="actions">
     {% if form %}<a class="btn btn-primary" href="#partner">{% translate "Become a founding partner" %}</a>
     {% else %}{% translate "Register your business" as register_label %}{% include "pages/_ask.html" with kind="business" label=register_label %}{% endif %}
@@ -27,7 +27,7 @@
     {% if counts.nonprofits %}<li><span>{% translate "Nonprofits listed" %}</span> <strong>{{ counts.nonprofits }}</strong></li>{% endif %}
     {% if counts.people %}<li><span>{% translate "People on the waiting list" %}</span> <strong>{{ counts.people }}</strong></li>{% endif %}
   </ul>
-  <p class="counts-note">{% translate "Counted on the live site. A person on the list has asked to be invited; it is not a promise to visit any business." %}</p>
+  <p class="counts-note">{% translate "Live numbers from the site. Someone on the list has asked for an invitation. That is not a promise to visit any business." %}</p>
 </section>{% endif %}
 
 <section class="section for-businesses" aria-labelledby="look-title">
@@ -63,13 +63,13 @@
 
 {% if form %}<section id="partner" class="section for-businesses partner" aria-labelledby="partner-title">
   <h2 id="partner-title">{% translate "Become a founding partner" %}</h2>
-  <p>{% translate "Tell us about your business. We will invite you when there is room for you." %}</p>
+  <p>{% translate "Tell us about your business, and we will invite you as soon as there is room." %}</p>
   {% include "waitlist/_partner_form.html" %}
   {% include "waitlist/_keep.html" %}
 </section>
 {% else %}<section id="join" class="band" aria-labelledby="join-title">
   <h2 id="join-title">{% translate "Become one of the first local partners" %}</h2>
-  <p>{% translate "Tell us about your business and we will email you when your place is ready." %}</p>
+  <p>{% translate "Tell us about your business, and we will email you when your spot is ready." %}</p>
   <div class="actions">{% include "pages/_ask.html" with kind="business" label=register_label %}
     {% url 'accounts:login' as login_url %}{% if login_url %}<a class="btn btn-ghost" href="{{ login_url }}">{% translate "Log in" %}</a>{% endif %}</div>
 </section>{% endif %}

@@ -2,13 +2,13 @@
 {% extends "core/base.html" %}
 {% load i18n static hours %}
 {% block title %}{% translate "Levels" %} · {{ block.super }}{% endblock %}
-{% block description %}{% translate "Twenty levels, each with its own colour and fruit. Every verified volunteer hour moves you up." %}{% endblock %}
+{% block description %}{% translate "Twenty levels, each with its own color and fruit. Your verified volunteer hours carry you up." %}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'levels/ladder.css' %}">{% endblock %}
 {% block content %}
 <section class="page-head for-volunteers" aria-labelledby="page-title">
   <p class="eyebrow">{% translate "Levels" %}</p>
   <h1 id="page-title">{% translate "20 levels, one verified hour at a time" %}</h1>
-  <p class="lead">{% translate "Every level has its own colour and fruit. Verified volunteer hours add up across every nonprofit and unlock the next one." %}</p>
+  <p class="lead">{% translate "Every level has its own color and fruit. Verified hours from every nonprofit you help count toward the next one." %}</p>
   <div class="actions">
     {% if standing %}<a class="btn btn-primary" href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a>
     {% else %}{% translate "Join and become a Better Volunteer" as join_label %}{% include "core/_enter.html" with label=join_label suffix=next_query %}
@@ -30,7 +30,7 @@
 
 <section class="section" aria-labelledby="ladder-title">
   <h2 id="ladder-title">{% translate "Level by level" %}</h2>
-  {% with first=steps.0.level %}{% if not standing or not standing.level.number %}<p class="ladder-note">{% blocktranslate trimmed with time=first.minutes|duration fruit=first.fruit_name %}Everyone who joins is a Better Volunteer. Your first {{ time }} of verified volunteering unlock level 1, {{ fruit }}. A level shows a lock until you reach it.{% endblocktranslate %}</p>{% endif %}{% endwith %}
+  {% with first=steps.0.level %}{% if not standing or not standing.level.number %}<p class="ladder-note">{% blocktranslate trimmed with time=first.minutes|duration fruit=first.fruit_name %}Everyone who joins is a Better Volunteer. Your first {{ time }} of verified volunteering unlocks level 1, {{ fruit }}. Levels you have not reached yet show a lock.{% endblocktranslate %}</p>{% endif %}{% endwith %}
   <ol class="path">
     {% for step in steps %}<li class="path-step level-{{ step.level.number }} is-{{ step.state }} reveal"{% if step.state == "current" %} aria-current="true"{% endif %}>
       <div class="path-top"><span class="path-num" aria-hidden="true">{{ forloop.counter }} / {{ steps|length }}</span>

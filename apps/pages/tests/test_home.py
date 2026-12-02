@@ -9,7 +9,7 @@ def test_english_landing_shows_the_slogan_the_outcome_line_and_the_doors(client)
     for text in (
         "Better Volunteer",
         "Amplify Your Altruism",
-        "Volunteer near you. Get thanked by local businesses.",
+        "Volunteer near you. Local businesses say thank you.",
         "Volunteers",
         "Nonprofits",
         "Businesses",

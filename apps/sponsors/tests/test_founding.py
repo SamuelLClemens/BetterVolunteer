@@ -21,7 +21,7 @@ def test_the_data_has_no_price_so_the_page_shows_the_offer_not_the_plans(client)
     assert catalog.prices_exist() is False and len(catalog.all_plans()) == 4  # the file stays
     assert "Be one of the first businesses on Better Volunteer" in html
     assert '<ul class="plans' not in html and "plan-band" not in html and "Starter" not in html
-    assert "<bdi>5%</bdi>" in html and "No fee, no app and no contract" in html
+    assert "<bdi>5%</bdi>" in html and "No fee, no app, no contract" in html
 
 
 def test_the_offer_says_nothing_about_prices_or_customers(client):
