@@ -1,4 +1,4 @@
-# Better Volunteer — plan
+# Better Volunteer - plan
 
 ## Interview answers (verbatim, 2026-10-12)
 - Market: "hebrew and english and many other languages but the app is for the world but for israel and the usa to start"
@@ -70,7 +70,7 @@ One slice per session. Done = observable on screen at 375 px and 1280 px, plus t
 | B2 | Design system v1: measured fonts for every script, components, styleguide | static/css, apps/core | all scripts render; contrast reported |
 | B3 | Public pages: cleared hero, polish of the A3 audience pages, levels, plans, story, team, Stay in touch | apps/pages, apps/contact | founder approves the hero; confirmation email arrives |
 | B4 | Domain cutover: bettervolunteer.org main (Cloud Run domain mapping, Preview, accepted for the invitation-only pilot; load balancer before public launch), .com and www redirect to it with Cloudflare rules; .com MX and SPF untouched | docs/GO-LIVE.md, docs/OPS.md | HTTPS 200 with headers; MX unchanged |
-| — | Private pilot: 2–3 nonprofits and 2–3 businesses per country | — | real hours verified by location |
+| - | Private pilot: 2–3 nonprofits and 2–3 businesses per country | - | real hours verified by location |
 | D1 | Sponsorship plans, business dashboard, post quotas, "Amplified by" rotation | apps/sponsors, data/plans.json | plan chosen; logo rotates |
 | D2 | Rewards page: donating your benefits back into the system is its first option (founder, 2026-10-24; built 2026-11-02 as a switch and a Claim or Donate choice on each level's benefit, saved only); discounts by level, redemption by card scan, business stats | apps/rewards | the redemption is counted |
 | D3 | Vouchers for levels 6–20: claim, show, redeem once, expiry | apps/rewards | a second redemption is rejected |

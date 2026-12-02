@@ -117,7 +117,7 @@ def enter(request, org, mine, pk):
                 messages.success(request, _("Saved the hours of %(name)s.") % {"name": name})
                 rows.append({"who": "", "start": "", "end": ""})
             except RuleError as error:
-                messages.error(request, f"{row['who'] or '—'}: {error}")
+                messages.error(request, f"{row['who'] or '-'}: {error}")
                 rows.append({**row, "error": True})
         if not any(r.get("error") for r in rows):
             return redirect(request.path)
