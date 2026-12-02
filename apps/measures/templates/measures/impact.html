@@ -1,4 +1,4 @@
-{# The public Impact and Donate page (DN1): the totals of the visitor's own country read through the staff measures (no number under ten), the story, the partners and the Donate button, which shows only while donate_enabled in data/impact.json is on and an https payment address is set (legal item 153). No payment, card or bank field exists on this page, and it makes no claim about tax status or receipts. #}
+{# The public Impact and Donate page (DN1): the totals of the visitor's own country read through the staff measures (no number under ten; one "just starting" line while every total is under the floor), the story, the partners and the Donate button, which shows only while donate_enabled in data/impact.json is on and an https payment address is set (legal item 153). No payment, card or bank field exists on this page, and it makes no claim about tax status or receipts. #}
 {% extends "core/base.html" %}
 {% load i18n static %}
 {% block title %}{% translate "Impact" %} · {{ block.super }}{% endblock %}
@@ -13,6 +13,12 @@
 
 <section class="section" id="totals" aria-labelledby="totals-title">
   <h2 id="totals-title">{% blocktranslate trimmed %}Totals in {{ country_name }}{% endblocktranslate %}</h2>
+  {% if starting %}
+  <div class="card impact-starting">
+    <p>{% translate "Better Volunteer is just starting here. The totals appear once enough verified hours are in to print them without pointing at anyone." %}</p>
+    {% url 'waitlist:join' as waitlist_url %}{% if waitlist_url %}<div class="actions"><a class="btn btn-primary" href="{{ waitlist_url }}?as=member">{% translate "Be among the first volunteers" %}</a></div>{% endif %}
+  </div>
+  {% else %}
   <ul class="cards impact-tiles">
     {% for tile in tiles %}
     <li class="card impact-tile impact-{{ tile.key }}">
@@ -24,6 +30,7 @@
     </li>
     {% endfor %}
   </ul>
+  {% endif %}
   <p class="help impact-fine">{% translate "Only verified hours count. A number under 10 is never printed, to protect the people behind it. Totals refresh about every ten minutes, and each country is counted on its own." %}</p>
 </section>
 
@@ -45,7 +52,7 @@
   </ol>
 </section>
 
-<section class="section" aria-labelledby="partners-title">
+{% if not starting %}<section class="section" aria-labelledby="partners-title">
   <h2 id="partners-title">{% translate "Our partners" %}</h2>
   <div class="cards impact-partners">
     <div class="card">
@@ -60,19 +67,14 @@
     </div>
   </div>
 </section>
+{% endif %}
 
-<section class="section" id="donate" aria-labelledby="donate-title">
+{% if donate_open %}<section class="section" id="donate" aria-labelledby="donate-title">
   <h2 id="donate-title">{% translate "Donate" %}</h2>
   <div class="card impact-donate">
-    {% if donate_open %}
     <p>{% translate "Your gift supports Better Volunteer's work to connect volunteers with the nonprofits that need them. You will leave this site to give: it never sees a card or bank detail." %}</p>
     <div class="actions"><a class="btn btn-primary" href="{{ donate_url }}" rel="noopener noreferrer">{% translate "Donate" %}</a></div>
-    {% else %}
-    <p class="chip">{% translate "Donating money is not available yet" %}</p>
-    <p>{% translate "We will open it once Better Volunteer is registered and the payment arrangements are reviewed. Members can already donate their benefits." %}</p>
-    <div class="actions"><a class="btn btn-outline" href="{% url 'rewards:donate' %}">{% translate "Donate benefits" %}</a></div>
-    {% endif %}
-    <p class="help">{% translate "Better Volunteer makes no promise about tax treatment. Benefits and donations of benefits are not tax receipts." %} {% if donate_open %}{% translate "Gifts of money are taken only through the Donate button on this page." %}{% else %}{% translate "Better Volunteer does not take money yet. If someone asks for money in our name, it is not us." %}{% endif %}</p>
+    <p class="help">{% translate "Better Volunteer makes no promise about tax treatment. Benefits and donations of benefits are not tax receipts." %} {% translate "Gifts of money are taken only through the Donate button on this page." %}</p>
   </div>
-</section>
+</section>{% endif %}
 {% endblock %}

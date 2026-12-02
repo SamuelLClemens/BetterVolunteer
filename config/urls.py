@@ -1,4 +1,4 @@
-"""Root URL map (with the branded 404 handler): the health check, the web app manifest, robots.txt, the sitemap, the country switch and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language); the admin signs in through the site's own sign-in."""
+"""Root URL map (with the branded 404 handler): the health check, /favicon.ico, the web app manifest, robots.txt, the sitemap, the country switch and the card-check short links sit outside language prefixes; every page lives under /<language>/ (a /c/<code> link without one is sent to the visitor's language); the admin signs in through the site's own sign-in."""
 
 from allauth.account.decorators import secure_admin_login
 from django.conf import settings
@@ -8,7 +8,7 @@ from django.urls import include, path, re_path
 
 from apps.accounts.urls import allauth_urlpatterns
 from apps.core.app_views import service_worker, version
-from apps.core.views import health, manifest, market, robots, sitemap, sitemap_file
+from apps.core.views import favicon, health, manifest, market, robots, sitemap, sitemap_file
 from apps.credentials import views as credentials
 from apps.identity import views as identity
 from apps.levels import printviews as levels_print
@@ -23,6 +23,9 @@ handler404 = "apps.core.views.not_found"  # the branded 404 page (apps/core/temp
 
 urlpatterns = [
     path("health", health, name="health"),
+    path(
+        "favicon.ico", favicon, name="favicon"
+    ),  # the browser's default icon address: no language prefix
     path(
         "manifest.webmanifest", manifest, name="manifest"
     ),  # the saved home-screen name and icons: no language prefix

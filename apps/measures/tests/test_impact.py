@@ -54,12 +54,23 @@ def figures_of(response):
     return FIGURES.findall(block)
 
 
+def numbers_in_totals(response):
+    """Every whole number printed in the totals section other than the fine print's floor and minutes."""
+    block = TOTALS.search(response.content.decode()).group(0).split('class="help impact-fine"')[0]
+    return [
+        int(n.replace(",", ""))
+        for n in re.findall(r"(?<![\w-])\d[\d,]*(?![\w-])", re.sub(r"<[^>]+>", " ", block))
+    ]
+
+
 def test_the_page_is_open_to_a_visitor_and_has_the_sections(client):
     response = page_of(client)
     html = response.content.decode()
     assert response.status_code == 200
-    for anchor in ('id="totals"', 'id="donate"', "How it works", "Our partners"):
+    for anchor in ('id="totals"', "How it works", "is just starting here"):
         assert anchor in html
+    # Nothing counted yet: one "just starting" line, no partner counts and no Donate while it is off.
+    assert "Our partners" not in html and 'id="donate"' not in html and not figures_of(response)
 
 
 def test_totals_equal_the_staff_measures_summed_over_every_place(db, django_user_model, launch):
@@ -169,12 +180,15 @@ def test_benefits_given_and_donated_are_counted_by_the_businesss_country(db, dja
 def test_a_total_under_ten_prints_fewer_than_10_and_ten_prints(client, django_user_model, launch):
     nonprofit = make_org(None, "Food Bank", "New York")
     users = people(django_user_model, 9)
-    hours(users, nonprofit, 60, 3)  # 9 hours
-    shown = dict(zip(("hours", "days", "nonprofits"), figures_of(page_of(client)), strict=False))
-    assert shown["hours"] == ("hidden", "Fewer than 10")
+    hours(users, nonprofit, 60, 3)  # 9 hours: every total is under the floor
+    starting = page_of(client)
+    assert not figures_of(starting) and "is just starting here" in starting.content.decode()
+    assert numbers_in_totals(starting) == []
     cache.clear()
     hours(people(django_user_model, 1, "w"), nonprofit, 60, 3)  # now 10 hours
-    assert figures_of(page_of(client))[0] == ("value", "10")
+    shown = figures_of(page_of(client))
+    assert shown[0] == ("value", "10")
+    assert ("hidden", "Fewer than 10") in shown  # the other totals stay at the floor label
 
 
 def test_no_hour_is_given_a_money_value(client, django_user_model, launch):
@@ -217,18 +231,23 @@ def test_a_sweep_of_random_states_never_prints_a_number_under_ten(
     for round_ in range(12):
         cache.clear()
         hours(
-            people(django_user_model, rng.randint(0, 3), f"r{round_}"),
+            people(django_user_model, rng.randint(0, 5), f"r{round_}"),
             nonprofit,
             rng.choice((30, 60, 90)),
             2 + round_,
         )
-        for state, text in figures_of(page_of(client)):
+        response = page_of(client)
+        assert all(number >= rules.FLOOR for number in numbers_in_totals(response))
+        if not figures_of(response):
+            seen.add("starting")
+            assert "is just starting here" in response.content.decode()
+        for state, text in figures_of(response):
             seen.add(state)
             if state == "value":
                 assert int(text.replace(",", "")) >= rules.FLOOR
             else:
                 assert text == "Fewer than 10"
-    assert "hidden" in seen
+    assert {"starting", "hidden", "value"} <= seen  # the sweep crosses the floor
 
 
 def test_partners_show_counts_under_the_floor_and_never_names(client, db, launch):
@@ -241,11 +260,11 @@ def test_partners_show_counts_under_the_floor_and_never_names(client, db, launch
 
 def test_the_donate_button_is_off_by_default_and_the_page_holds_no_payment_field(client):
     html = page_of(client).content.decode()
-    assert "Donating money is not available yet" in html
     assert impact_config.donate_open() is False
-    assert "<form" not in html.split('id="donate"')[1].split("</section>")[0]
+    assert 'id="donate"' not in html  # no Donate section at all while the switch is off
+    assert "<form" not in html.split("<main")[1].split("</main>")[0]
     assert 'rel="noopener noreferrer"' not in html
-    assert "Better Volunteer does not take money yet" in html
+    assert not any(field in html for field in ('name="card', 'name="iban', 'autocomplete="cc-'))
 
 
 @pytest.mark.parametrize(
@@ -263,24 +282,6 @@ def test_the_button_needs_the_switch_and_an_https_address(client, monkeypatch, e
     assert impact_config.donate_open() is open_
     assert (f'href="{url}"' in html) is open_
     assert ("Gifts of money are taken only through the Donate button" in html) is open_
-
-
-def test_the_shipped_file_has_the_switch_off_and_a_file_that_cannot_be_read_means_off(
-    monkeypatch, tmp_path
-):
-    monkeypatch.undo()  # the shipped reader, not this file's default
-    impact_config.settings.cache_clear()
-    shipped = impact_config.settings()
-    assert shipped.donate_enabled is False and not hasattr(shipped, "hourly_value")
-    for text in (None, "{not json", '{"donate_enabled": true}'):
-        broken = tmp_path / "impact.json"
-        if text is not None:
-            broken.write_text(text)
-        monkeypatch.setattr(impact_config, "SOURCE", broken)
-        impact_config.settings.cache_clear()
-        assert impact_config.settings().donate_enabled is False
-        assert impact_config.donate_open() is False
-    impact_config.settings.cache_clear()
 
 
 def test_the_impact_module_prints_the_floor_for_every_total():

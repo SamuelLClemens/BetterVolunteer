@@ -2,7 +2,7 @@
 {% extends "core/base.html" %}
 {% load i18n static sponsor_slots %}
 {% block title %}{% translate "Better Volunteer" %} · {% translate "Amplify Your Altruism" %}{% endblock %}
-{% block description %}{% translate "Volunteer near you. Get thanked by local businesses." %}{% endblock %}
+{% block description %}{% translate "Volunteer at a local nonprofit, get your hours verified, climb 20 levels and earn thanks from local businesses. Opening by invitation in Israel and the United States." %}{% endblock %}
 {% block styles %}<link rel="preload" as="image" fetchpriority="high" imagesrcset="{% static 'pages/img/hero-crowd-640.jpg' %} 640w, {% static 'pages/img/hero-crowd-960.jpg' %} 960w, {% static 'pages/img/hero-crowd.jpg' %} 1920w" imagesizes="(max-width: 767px) 80vw, 100vw">
 <link rel="stylesheet" href="{% static 'pages/home.css' %}"><link rel="stylesheet" href="{% static 'pages/register.css' %}">{% endblock %}
 {% block content %}
@@ -12,6 +12,7 @@
     <p class="hero-brand">{% translate "Better Volunteer" %}</p>
     <h1 id="hero-title" class="hero-title">{% translate "Amplify Your Altruism" %}</h1>
     <p class="hero-tagline">{% translate "Volunteer near you. Get thanked by local businesses." %}</p>
+    <p class="hero-sub">{% translate "Every verified hour moves you up 20 levels and unlocks rewards from businesses near you." %}</p>
     <ul class="doors">
       <li>{% url 'waitlist:join' as waitlist_url %}{% if gates.days or not waitlist_url %}<a class="door for-volunteers" href="{% url 'events:list' %}">{% else %}<a class="door for-volunteers" href="{{ waitlist_url }}?as=member">{% endif %}
         <span class="door-icon">{% include "core/_icon.html" with name="heart" %}</span>
@@ -28,15 +29,16 @@
     </ul>
   </div>
 </section>
-{% if other_opportunities_open %}<nav class="section cross" aria-label="{% translate 'Other ways to take part' %}"><a href="{% url 'pages:other_opportunities' %}">{% translate "Want to volunteer now? See other places to look" %}</a></nav>{% endif %}
+{% include "pages/_how.html" %}
+
+{% if other_opportunities_open %}<nav class="section cross home-cross" aria-label="{% translate 'Other ways to take part' %}"><a href="{% url 'pages:other_opportunities' %}">{% translate "Want to volunteer now? See other places to look" %}</a></nav>{% endif %}
 
 {% include "pages/_registers.html" %}
 
-{% include "pages/_how.html" %}
-
 <section id="join" class="band" aria-labelledby="join-title">
   {% url 'waitlist:join' as waitlist_url %}{% url 'accounts:join' as join_url %}{% url 'accounts:login' as login_url %}
-  <h2 id="join-title">{% if invite_only and waitlist_url %}{% translate "Opening in Israel and the United States" %}{% else %}{% translate "Join the revolution" %}{% endif %}</h2>
+  <h2 id="join-title">{% if invite_only and waitlist_url %}{% translate "Be among the first volunteers" %}{% else %}{% translate "Join the revolution" %}{% endif %}</h2>
+  {% if invite_only and waitlist_url %}<p>{% translate "Better Volunteer opens by invitation in Israel and the United States while the first nonprofits and businesses join. Ask now and we will email you when your place is ready." %}</p>{% endif %}
   <div class="actions">
     {% if invite_only and waitlist_url %}<a class="btn btn-primary" href="{{ waitlist_url }}?as=member">{% translate "Request an invitation" %}</a>{% elif join_url %}<a class="btn btn-primary" href="{{ join_url }}">{% translate "Join" %}</a>{% endif %}
     {% if login_url %}<a class="btn btn-ghost" href="{{ login_url }}">{% translate "Log in" %}</a>{% endif %}

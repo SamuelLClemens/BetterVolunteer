@@ -45,7 +45,7 @@
 </section>
 
 <section id="join" class="band" aria-labelledby="join-title">
-  <h2 id="join-title">{% translate "Opening in Israel and the United States" %}</h2>
+  <h2 id="join-title">{% translate "Bring your nonprofit in early" %}</h2>
   <p>{% if nonprofit_open %}{% translate "Create your account, then register your nonprofit. We review every new organization before its page is public." %}{% else %}{% translate "Tell us about your nonprofit and we will email you when your place is ready." %}{% endif %}</p>
   <div class="actions">{% include "pages/_ask.html" with kind="nonprofit" label=register_label %}
     {% url 'accounts:login' as login_url %}{% if login_url %}<a class="btn btn-ghost" href="{{ login_url }}">{% translate "Log in" %}</a>{% endif %}</div>

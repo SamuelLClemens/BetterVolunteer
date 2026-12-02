@@ -26,6 +26,13 @@ def health(request):
 
 @require_safe
 @cache_control(public=True, max_age=86400)
+def favicon(request):
+    """/favicon.ico, which browsers and crawlers ask for without reading the page: sent on to the hashed logo the page head names."""
+    return redirect(static("core/img/logo-interim-96.png"))
+
+
+@require_safe
+@cache_control(public=True, max_age=86400)
 def manifest(request):
     """What a saved home-screen shortcut is called and shows, whichever page was open when it was saved. The icon addresses are the hashed static files, so a new logo reaches phones."""
     data = {
