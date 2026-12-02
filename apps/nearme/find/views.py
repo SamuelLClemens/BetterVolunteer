@@ -102,6 +102,10 @@ def _opportunities(request, find, context):
         context["page"] = page
         context["kept"] = [("tab", "opportunities")]
         context["elsewhere"] = [] if find.narrowing else external.upcoming(find.market)
+        # Nothing posted here yet but real days listed elsewhere: those lead, so the page does not open on "0".
+        context["elsewhere_first"] = (
+            bool(context["elsewhere"]) and not page.total and not find.place
+        )
         if page.page < page.pages:
             context["next"] = find.query(page=str(page.page + 1))
         if page.page > 1:
