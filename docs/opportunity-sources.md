@@ -45,6 +45,7 @@ On 2026-12-02 the owner decided that entries from public-data sources go live un
 | Ruach Tova and Good Deeds Day | search page | terms forbid robots and reuse without written approval (RESEARCH.md 6.3) | Israel's largest nonprofit database; Good Deeds Day 2027-04-11 | PARTNER (ask for a feed and the Good Deeds Day list) |
 | Magen David Adom blood drives | website | a bot challenge; not bypassed | daily blood stations | PARTNER (ask for the station schedule) |
 | Leket Israel | website, news RSS | terms bar reuse | field days | NO for scraping; PARTNER for a field schedule |
+| oneday (עמותת יום אחד תיקון עולם), oneday.org.il | website; a WordPress REST list of its own days (`/wp-json/wp/v2/volunteering-events`) | robots.txt allows all (`Disallow:` empty); the terms of use (oneday.org.il/terms-of-use, October 2025) sections 2.2, 2.3 and 3.2 forbid copying, distributing or using site content without prior written approval | 4 dated days ever (1 September to 21 October 2026, possibly sample entries), 0 upcoming on 2026-12-02; it runs its own group days for young people and families, not a directory | PARTNER (ask for written approval; email 8 in "Partner request emails"; contact address in section 9 of its terms) |
 | Tel Aviv-Yafo open data | open data portal | open | no event dataset | NO (no dataset) |
 | Jerusalem municipality | website | answered 403 | unknown | NO (refused) |
 | gov.il | website | terms reserve copying | no volunteer calendar | NO |
@@ -77,3 +78,4 @@ For the owner (partner inquiries, free tier only):
 7. Magen David Adom: the blood station schedule.
 8. Leket Israel: the field day schedule.
 9. Defect X1: put the NPS key into the `bv-refresh-feeds` job (owner action, `docs/OPS.md`).
+10. oneday: written approval to list its open days (title, date, time, city, link), under sections 2.2 and 3.2 of its terms; worth sending only once it lists upcoming days.
