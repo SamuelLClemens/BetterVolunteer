@@ -168,6 +168,21 @@ Sign in as **Bea** (Sunrise Cafe). Do **Reset** first.
 | F.2 | Open **Outbox** | Reminder emails, if any. None leaves the Mac | ☐ | ☐ |
 | F.3 | Sign out, ask for a sign-in code at Log in with `new.volunteer@example.com` | The code email is in the Outbox | ☐ | ☐ |
 
+## Section H. Free items and a discount total (10 minutes)
+
+Do **Reset** first. Both features are switched on in the sandbox only. The full steps are in `docs/TESTING.md` under "Free items and services (BZ5)" and "A discount total (BZ7)".
+
+| # | Do this | You should see | Pass | Fail |
+| --- | --- | --- | --- | --- |
+| H.1 | As **Bea**, dashboard, **Giving pledges**, **Make a pledge**. Choose Item, title "Free tote bag", 12 units, sizes Small 5 and Large 7, then Save and **Send to staff** | The pledge listed, first as a draft, then waiting for staff | ☐ | ☐ |
+| H.2 | As **Sol**, open `/en/admin/giving/givingpledge/`, select the pledge, run the approve action | "Approved" | ☐ | ☐ |
+| H.3 | As **Sam**, open `/en/rewards/free/`, choose Large, press **Claim** | "Free tote bag" with a Size list; after Claim, the voucher under **Rewards** shows "Large" | ☐ | ☐ |
+| H.4 | Open `/en/rewards/free/` again | "You claimed this" | ☐ | ☐ |
+| H.5 | As **Bea**, make a pledge of kind "A discount total": total 5000, extra discount 10, most for one member 50. Save, **Send to staff**; as **Sol** approve it | The cafe's public page says "Up to $5,000 in member discounts" and "Stated by the business". No recorded figure | ☐ | ☐ |
+| H.6 | As **Bea**, open **Giving pledges** | "Recorded so far: Fewer than 10" (the sandbox has fewer than 10 scanning members) | ☐ | ☐ |
+
+Not built yet: the teen volunteer (age 16). No slice stores an age, so `/sandbox/` shows a grey note instead of a person. Skip it; it is not a defect.
+
 ## Section G. The 375 pixel phone pass (15 minutes)
 
 Most volunteers use a phone. Test the narrow screen once, on the pages that matter most.
@@ -194,6 +209,7 @@ For every page below, check the same three things: nothing scrolls sideways, tex
 | G.9 | `/en/give-back/` (signed out) | ☐ | ☐ |
 | G.10 | `/he/home/` right to left (**Finn**) | ☐ | ☐ |
 | G.11 | Sign in as **Sam**: bottom bar and language menu | ☐ | ☐ |
+| G.12 | `/en/rewards/free/` after the Section H steps (**Sam**) | ☐ | ☐ |
 
 Optional, for a developer: `uv run python scripts/shot.py --base http://localhost:8771 --cookie sessionid=<value> --widths 375 <paths>` prints "sideways scroll: no" for each page.
 
@@ -219,6 +235,7 @@ Optional, for a developer: `uv run python scripts/shot.py --base http://localhos
 | D Company and staff |  |  |
 | E Israel and Hebrew |  |  |
 | F Email and jobs |  |  |
+| H Free items and discount total |  |  |
 | G Phone pass (375 px) |  |  |
 
 - ☐ I ran every section and listed every Fail above.
