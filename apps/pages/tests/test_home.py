@@ -41,7 +41,8 @@ def test_the_closing_band_is_one_action_and_log_in(client):
     html = client.get("/en/").content.decode()
     band = html.split('id="join"')[1].split("</section>")[0]
     assert band.count("btn btn-primary") == 1 and "Request an invitation" in band
-    assert 'href="/en/login/"' in band and "<p" not in band
+    assert 'href="/en/login/"' in band and band.count("<p") == 1
+    assert "Be among the first volunteers" in band and "opens by invitation" in band
 
 
 @pytest.mark.django_db

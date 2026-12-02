@@ -75,6 +75,32 @@
   text-shadow: 0 1px 3px color-mix(in oklab, var(--c-ink) 60%, transparent);
 }
 
+/* The mechanism in one line under the tagline: verified hours, levels, rewards. */
+.hero-tagline:has(+ .hero-sub) {
+  margin-block-end: var(--s-2);
+}
+
+.hero-sub {
+  max-inline-size: 38rem;
+  margin: 0 auto var(--s-5);
+  color: color-mix(in oklab, var(--c-teal) 10%, var(--c-white));
+  font-size: clamp(1rem, 2.6vw, 1.15rem);
+  line-height: 1.45;
+  text-shadow: 0 1px 3px color-mix(in oklab, var(--c-ink) 60%, transparent);
+}
+
+/* The one "other places to look" link sits centred under How it works. */
+.cross.home-cross {
+  justify-items: center;
+}
+
+@media (min-width: 900px) {
+  .cross.home-cross {
+    grid-template-columns: minmax(0, 36rem);
+    justify-content: center;
+  }
+}
+
 .doors {
   display: grid;
   gap: var(--s-3);

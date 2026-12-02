@@ -17,6 +17,6 @@
 <p class="or"><span>{% translate "or" %}</span></p>
 <div class="form-actions"><button class="btn btn-outline" id="passkey_login" type="submit" form="mfa_login">{% translate "Log in with a passkey" %}</button></div>
 {% endif %}
-<p class="aside">{% translate "New here?" %} <a href="{% url 'accounts:join' %}{% if redirect_field_value %}?next={{ redirect_field_value|urlencode }}{% endif %}">{% translate "Join Better Volunteer" %}</a></p>
+<p class="aside">{% translate "New here?" %} {% url 'waitlist:join' as waitlist_url %}{% if invite_only and waitlist_url %}<a href="{{ waitlist_url }}?as=member">{% translate "Request an invitation" %}</a>{% else %}<a href="{% url 'accounts:join' %}{% if redirect_field_value %}?next={{ redirect_field_value|urlencode }}{% endif %}">{% translate "Join Better Volunteer" %}</a>{% endif %}</p>
 {% endblock %}
 {% block scripts %}{% if PASSKEY_LOGIN_ENABLED %}{% include "mfa/webauthn/snippets/login_script.html" %}{% endif %}{% endblock %}

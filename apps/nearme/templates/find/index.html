@@ -12,7 +12,7 @@
 </section>
 <section class="section find" aria-labelledby="results-title">
   <nav class="tabs find-tabs" aria-label="{% translate 'What to find' %}">{% for key, label, url, current in tab_links %}<a href="{{ url }}"{% if current %} aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}</nav>
-  {% include "find/_form.html" %}
+  {% if find.tab == "opportunities" and find.view != "month" and not find.narrowing and not find.place and page and not page.total %}{# Nothing listed in the visitor's country yet: no filter panel of zero counts, the next steps come first. #}{% else %}{% include "find/_form.html" %}{% endif %}
   {% if find.narrowing and find.tab == "opportunities" %}{% include "find/_chips.html" %}{% endif %}
   {% if find.tab == "opportunities" %}
     {% if find.view == "month" %}{% include "find/_month.html" %}{% else %}{% include "find/_list.html" %}{% endif %}

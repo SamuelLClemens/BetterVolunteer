@@ -18,7 +18,8 @@ def test_login_page_offers_an_emailed_link_a_passkey_and_join(client):
     assert "Email me a sign-in link" in html
     assert 'id="passkey_login"' in html
     assert 'action="/en/accounts/2fa/webauthn/login/"' in html
-    assert 'href="/en/join/"' in html
+    # Joining is by invitation while invite_only is on: the log-in page points to the waiting list, not open sign-up.
+    assert 'href="/en/waitlist/?as=member"' in html and "Request an invitation" in html
 
 
 @pytest.mark.django_db

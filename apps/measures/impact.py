@@ -58,10 +58,14 @@ def partners(count):
 def page(country):
     """The page's context: one country alone, as the market chooses it."""
     count = _counted(country)
+    shown, given = tiles(count, country), partners(count)
+    cells = [tile.cell for tile in shown] + list(given.values())
     return {
         "country_name": services.NAMES.get(country, country),
-        "tiles": tiles(count, country),
-        "partners": partners(count),
+        "tiles": shown,
+        "partners": given,
+        # Every total still under the floor: one "just starting" line instead of a wall of floor labels. It prints no number.
+        "starting": not any(cell.state == "value" for cell in cells),
         "donate_open": impact_config.donate_open(),
         "donate_url": impact_config.settings().donate_url,
     }

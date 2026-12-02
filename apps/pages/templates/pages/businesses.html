@@ -68,7 +68,7 @@
   {% include "waitlist/_keep.html" %}
 </section>
 {% else %}<section id="join" class="band" aria-labelledby="join-title">
-  <h2 id="join-title">{% translate "Opening in Israel and the United States" %}</h2>
+  <h2 id="join-title">{% translate "Become one of the first local partners" %}</h2>
   <p>{% translate "Tell us about your business and we will email you when your place is ready." %}</p>
   <div class="actions">{% include "pages/_ask.html" with kind="business" label=register_label %}
     {% url 'accounts:login' as login_url %}{% if login_url %}<a class="btn btn-ghost" href="{{ login_url }}">{% translate "Log in" %}</a>{% endif %}</div>

@@ -31,7 +31,8 @@ def test_the_seeded_days_print_and_the_small_totals_stay_hidden(seeded, web):
     assert shown["days"][0] == "value"
     assert shown["given"] == ("hidden", "Fewer than 10")
     assert shown["donated"] == ("hidden", "Fewer than 10")
-    assert 'id="donate"' in html and "Donating money is not available yet" in html
+    # No Donate section while its switch is OFF (site audit 2026-12-02).
+    assert 'id="donate"' not in html
 
 
 def test_the_seed_is_safe_to_run_twice(seeded):
