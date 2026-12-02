@@ -1,8 +1,9 @@
-"""The two independent guards: the sandbox setting (set only by config/settings/sandbox.py) and a host named in SANDBOX_HOSTS. A sandbox page answers 404 unless both hold; the seed command refuses unless the setting is on and every allowed host is a sandbox host."""
+"""The two independent guards: the sandbox setting (set only by the sandbox settings modules) and a host named in SANDBOX_HOSTS. A sandbox page answers 404 unless both hold; the seed command and Reset refuse unless the setting is on, every allowed host is a sandbox host and every account in the database is made up (an address at example.com), so a wrong database address can never flush real people."""
 
 from functools import wraps
 
 from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.core.management.base import CommandError
 from django.http import Http404
 
@@ -44,3 +45,12 @@ def require_for_command():
         raise CommandError("Refused: this is not the sandbox (BV_SANDBOX is off).")
     if not only_sandbox_hosts():
         raise CommandError("Refused: a host that is not in SANDBOX_HOSTS may reach this site.")
+    if real_people():
+        raise CommandError(
+            "Refused: this database holds an account outside example.com, so it is not the sandbox's."
+        )
+
+
+def real_people():
+    """True when any account's address is not at example.com: the database is not made up (SB1b)."""
+    return get_user_model().objects.exclude(email__iendswith="@example.com").exists()

@@ -226,7 +226,31 @@ Docs/MASTER-PLAN.md section 18 describes a private copy of the site (made-up peo
 
 - Expected total: about US$0.18 to US$0.20 per month while idle, and a few cents per hour of testing once the free Cloud Run allowance is used. Free-tier use of Neon needs a project separate from production, so production's 100 CU-hours are untouched.
 - Unconfirmed: whether one Neon project may hold several databases (the plan page states no limit), and the exact Standard storage rate in europe-west1. Neither changes the total by more than cents.
-- Owner decision (not yet taken): accept this price, or decline, in which case the test website is not built and the sandbox stays local (`bash scripts/sandbox.sh`). The slice then lists each resource with its command and price here before creating it, as the steps above do.
+- Owner decision (taken 2026-12-02: accepted, see below): accept this price, or decline, in which case the test website is not built and the sandbox stays local (`bash scripts/sandbox.sh`). The slice then lists each resource with its command and price here before creating it, as the steps above do.
+
+### Cost gate, measured 2026-12-01 (read only, nothing created)
+- Billing account: one, holding two projects (`bettervolunteer-prod-4817` and an unnamed project with no Secret Manager in use).
+- Secret Manager, ENABLED versions in production: 8 (one each in the eight `bv-*` secrets); no DISABLED versions. Automatic replication counts once. This settles the contradiction above: production uses 8, not 3 and not 6.
+- Price (cloud.google.com/secret-manager/pricing, 2026-12-01): 6 active versions free per billing account, then about US$0.06 per version per month; enabled and disabled versions both count. Production already pays about US$0.12 per month.
+- Result: the test site adds about US$0.18 per month (3 secrets). Everything else stays US$0: Cloud Run minimum instances 0, a separate Neon Free project, a made-up photo bucket in us-east1, the same image as production.
+- Owner decision 2026-12-02: accepted, three secrets, about US$0.18 per month.
+
+### Private test website: setup, each command and its price (SB1b)
+`bash scripts/sandbox-online.sh <step>` prints every command and creates nothing; add `--apply` to run it. Nothing below runs before the owner says yes to it. The site needs an image that holds `config/settings/sandbox_web.py` (any production image deployed after pull request 270), and stays at one place for both countries: europe-west1, service `bv-sandbox`.
+
+| Order | What is created | Command | Price |
+|---|---|---|---|
+| 1 | Secrets `bv-sandbox-database-url`, `bv-sandbox-django-key`, `bv-sandbox-password` (one location, europe-west1); the key and the password are generated inside the script, stored, never printed; the password goes to the clipboard | `bash scripts/sandbox-online.sh setup --apply` | about US$0.18 per month (3 active versions) |
+| 1 | Service account `bv-sandbox-runtime`, allowed to read only those three secrets (it reads nothing of production's) | the same step | US$0 |
+| 2 | A Neon project on the Free plan, separate from production's, made by the owner in the Neon console (region AWS Frankfurt); its direct address goes into the secret by `PROJECT_ID=bettervolunteer-prod-4817 bash scripts/store-db-secret.sh sandbox`, which refuses any production host | by hand | US$0 |
+| 3 | Cloud Run job `bv-sandbox-seed` (migrate, createcachetable, seed_sandbox; the seed refuses a database with any account outside example.com) | `bash scripts/sandbox-online.sh seed --apply` | US$0: a few minutes inside the free allowance |
+| 4 | Cloud Run service `bv-sandbox` (minimum instances 0, maximum 1, public address behind the shared password, debug off, email to the Outbox) | `bash scripts/sandbox-online.sh deploy --apply` | US$0 while idle; see the table above while in use |
+| - | Image bucket | not created: photos stay off (`BV_IMAGE_BUCKET` unset) | US$0 |
+
+- Addresses: both forms Cloud Run gives a service are allowed (`bv-sandbox-536378759014.europe-west1.run.app` and the older `bv-sandbox-rxerhqbh6a-ew.a.run.app`, the same hash as `bv-web`); the script derives them. After the first deploy, compare with `gcloud run services describe bv-sandbox --region europe-west1 --format='value(status.url,metadata.annotations)'`.
+- New code on the test site: run `deploy` again; it takes the image `bv-web` serves now (`scripts/serving_image.py`). Run `seed` again only to rebuild the made-up world (the Reset tool does the same from the site).
+- The password again, on the clipboard and never shown: `bash scripts/sandbox-online.sh copy-password`. A new password: add a version to `bv-sandbox-password` and deploy again.
+- Turn it off: `gcloud run services delete bv-sandbox --region europe-west1` (the secrets and the Neon project can stay; they cost the US$0.18 above).
 
 ## Limits and costs (read 2026-10-12)
 | Item | Free allowance | Our use |
