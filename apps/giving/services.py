@@ -9,8 +9,8 @@ from apps.orgs import metros
 from apps.orgs import services as orgs
 from apps.rewards.scan import CURRENCY
 
-from . import config, screen
-from .models import KINDS, GivingPledge, PledgeLine
+from . import config, grant, screen
+from .models import KINDS, GivingPledge, PledgeLine, PledgeOption
 
 MANAGERS = ("owner", "admin")
 OPEN = ("draft", "pending", "approved")
@@ -56,6 +56,10 @@ def problems(pledge):
             found["units"] = f"Between 1 and {limits.max_units} units."
         if pledge.face_value_minor or pledge.total_minor:
             found["total_minor"] = "A free item or service states no amount."
+        if pledge.pk and pledge.units and not found.get("units"):
+            shown = sum(pledge.options.values_list("units", flat=True))
+            if shown and shown != pledge.units:
+                found["units"] = "The sizes must add up to the number of items."
     elif pledge.kind == "gift_card":
         _amount(pledge.face_value_minor, "face_value_minor", found)
         _amount(pledge.total_minor, "total_minor", found)
@@ -81,6 +85,24 @@ def problems(pledge):
     return found
 
 
+def _set_options(pledge, options):
+    """Replace the pledge's sizes (a list of (label, units)); only an item or a service has them, and they add up to its units."""
+    if not options:
+        pledge.options.all().delete()
+        return
+    labels = [label for label, _units in options]
+    if pledge.kind not in ("item", "service") or len(set(labels)) != len(labels):
+        raise ValidationError(
+            {"options": ["Sizes belong to an item or a service, each named once."]}
+        )
+    if sum(units for _label, units in options) != pledge.units:
+        raise ValidationError({"options": ["The sizes must add up to the number of items."]})
+    pledge.options.all().delete()
+    PledgeOption.objects.bulk_create(
+        PledgeOption(pledge=pledge, label=label, units=units) for label, units in options
+    )
+
+
 def _fill(pledge, fields):
     unknown = set(fields) - set(FIELDS)
     if unknown:
@@ -104,9 +126,11 @@ def create(user, business, **fields):
         raise PermissionDenied
     if business.giving_pledges.filter(state__in=OPEN).count() >= config.settings().max_open_pledges:
         raise ValidationError("This business has as many open pledges as it may keep.")
+    options = fields.pop("options", None)
     pledge = GivingPledge(organization=business, country=business.country)
     _fill(pledge, fields)
     pledge.save()
+    _set_options(pledge, options)
     log(pledge, "created", user)
     return pledge
 
@@ -119,10 +143,15 @@ def change(user, pledge, **fields):
     if pledge.state not in ("draft", "pending", "approved", "rejected"):
         raise ValidationError("This pledge can no longer be changed.")
     was = pledge.state
+    options = fields.pop("options", None)
+    grant.refuse_rule_change(pledge, fields, options)
     _fill(pledge, fields)
+    if options is not None:
+        _set_options(pledge, options)
     if was in ("approved", "pending"):
         pledge.state, pledge.reviewed_by, pledge.reviewed_at = "pending", None, None
     pledge.save()
+    grant.pause(pledge)  # its offer leaves the wall until staff approve the new words
     log(pledge, "changed", user, "sent back to staff" if was == "approved" else "")
     return pledge
 
@@ -159,14 +188,18 @@ def approve(staff, pledge, now=None):
     """Staff approve a pledge: its words show on the business's page as Stated by the business (while the switch is on)."""
     if not pledge.organization.is_approved:
         raise ValidationError("This pledge's business is not approved.")
-    return _decide(staff, pledge, "approved", "", now)
+    pledge = _decide(staff, pledge, "approved", "", now)
+    grant.make_offer(pledge, staff, now)
+    return pledge
 
 
 @transaction.atomic
 def reject(staff, pledge, note, now=None):
     if not note.strip():
         raise ValidationError("Say why, so the business can fix it.")
-    return _decide(staff, pledge, "rejected", note, now)
+    pledge = _decide(staff, pledge, "rejected", note, now)
+    grant.stop(pledge)
+    return pledge
 
 
 @transaction.atomic
@@ -177,5 +210,6 @@ def withdraw(user, pledge):
         return pledge
     pledge.state = "withdrawn"
     pledge.save(update_fields=["state"])
+    grant.stop(pledge)  # unclaimed units go back to the business; claimed vouchers stay good
     log(pledge, "withdrawn", user)
     return pledge

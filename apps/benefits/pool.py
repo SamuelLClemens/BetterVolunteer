@@ -73,7 +73,7 @@ def allocate_pool(offer, now=None, members=None):
     """Hold the Community Pool's units of one live offer: members with first access to donated units come first, then the others in the usual order, one unit each per run; a member never gets a unit they donated, and one who let a held unit of this offer expire is not offered another. Returns how many units were held."""
     now = now or timezone.now()
     offer = Offer.objects.select_related("business").get(pk=offer.pk)
-    if offer.donated < 1 or not config.pool_enabled():
+    if offer.donated < 1 or offer.claim_mode == "open" or not config.pool_enabled():
         return 0
     first = referral.priority_ids(now)
     lapsed = set(offer.reservations.filter(state="expired").values_list("member", flat=True))

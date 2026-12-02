@@ -1,6 +1,6 @@
 {# The offers wall (G4): the units held for the member, then the offers they may claim now, as logo chips that open sheets with the terms and Claim; when nothing is open, one sentence says why. 404 while the benefit engine is off. #}
 {% extends "core/base.html" %}
-{% load i18n static %}
+{% load i18n static grant_parts %}
 {% block title %}{% translate "Offers for you" %} · {{ block.super }}{% endblock %}
 {% block description %}{% translate "Offers from businesses that thank Active members. Open one to see the terms, then claim it." %}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'benefits/wall.css' %}"><link rel="stylesheet" href="{% static 'benefits/cards.css' %}">{% endblock %}
@@ -22,6 +22,8 @@
   <ul class="logo-chips">{% for card in wall.open %}{% include "benefits/_card.html" %}{% endfor %}</ul>
   {% if wall.hidden %}<p class="wall-note">{% blocktranslate trimmed with counter=wall.open|length %}Showing the {{ counter }} offers that suit you best.{% endblocktranslate %}</p>{% endif %}
 </section>{% endif %}
+
+{% grants_link %}
 
 {% if wall.empty %}<section class="section">
   <div class="empty" role="status">

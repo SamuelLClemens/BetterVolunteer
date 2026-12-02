@@ -111,6 +111,24 @@ class GivingPledge(models.Model):
         return self.state == "approved"
 
 
+class PledgeOption(models.Model):
+    """One size or choice of an item pledge (BZ5), such as "M" with 40 units. The business picks the labels; a member only chooses among them and never types one. The labels add up to the pledge's units."""
+
+    pledge = models.ForeignKey(GivingPledge, on_delete=models.CASCADE, related_name="options")
+    label = models.CharField(max_length=30)
+    units = models.PositiveIntegerField()
+
+    class Meta:
+        ordering = ["pk"]
+        constraints = [
+            models.UniqueConstraint(fields=["pledge", "label"], name="giving_option_label_once"),
+            models.CheckConstraint(condition=Q(units__gte=1), name="giving_option_has_units"),
+        ]
+
+    def __str__(self):
+        return f"{self.label} ({self.units})"
+
+
 class PledgeLine(models.Model):
     """One entry of a pledge's add-only log. The note never holds personal data; the actor is dropped, not the line, when an account is deleted."""
 

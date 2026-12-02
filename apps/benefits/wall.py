@@ -196,6 +196,8 @@ def sentence(reason, offer=None):
         ),
         "cash_cap": _("You have reached this year's limit for gift cards."),
         "none_left": _("Every unit of this offer has been claimed."),
+        "minor": _("This offer is not open to members under 18."),
+        "use_form": _("Claim this one from its own page, where you pick the size."),
         "expired": _("The time to claim the unit held for you has passed."),
         "not_yours": _("That unit is not held for you."),
         "pool_off": _("Donating is closed at the moment."),

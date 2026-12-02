@@ -399,3 +399,13 @@ Right after a Reset. `restrictions_enabled` is forced ON in the sandbox only (`d
 5. As Sol add a newer line for Nora with "Restore" and a reason. Expected: Nora can post again (the newest line is the state; the older lines stay as the history).
 6. Run `manage.py safety_queue`. Expected: counts of open reports; nothing is changed.
 
+
+## Free items and services (BZ5)
+After a Reset, in the sandbox where `grants_enabled` is forced on. No pledge is seeded: make one in the first steps.
+1. Sign in as Bea (owner of Sunrise Cafe), open the dashboard and press Giving pledges, then Make a pledge. Choose Item, title "Free tote bag", 12 units, audience "Level 1 and above", sizes "Small: 5" and "Large: 7", and press Save. Expected: the pledge appears as a draft. Press Send to staff.
+2. Sign in as Sol (staff), open `/en/admin/giving/givingpledge/`, select the pledge, run the approve action. Expected: approved. Sign in as Bea again and open Giving pledges. Expected: the pledge shows no amount; the claimed count reads "Fewer than 10".
+3. Sign in as Sam (level 1 or above) and open `/en/rewards/free/`. Expected: "Free tote bag" with a Size list (Small, Large) and Claim. Choose Large and press Claim. Expected: a message that the item is claimed and the voucher under Rewards shows "Large".
+4. Open `/en/rewards/free/` again. Expected: "You claimed this". Open the offers wall. Expected: a link "Free items and services".
+5. Sign in as a member below level 1. Expected: the item shows one sentence saying why it is not open to them, and no Claim button.
+6. Sign in as Bea, change the title of the approved pledge and save. Expected: it is waiting for staff again and the item leaves `/en/rewards/free/` until approved. Try to change the number of units. Expected: refused, with the message to withdraw and make a new pledge.
+7. Open `/en/rewards/free/` at 375 px width. Expected: one column, no sideways scroll.

@@ -1,0 +1,2 @@
+{# A link to the list of free items and services (BZ5), drawn while the switch is on. #}
+{% load i18n %}{% if on %}<p class="wall-more"><a href="{% url 'giving:grants' %}">{% translate "Free items and services" %}</a></p>{% endif %}

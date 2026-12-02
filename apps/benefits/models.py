@@ -106,7 +106,7 @@ class Offer(models.Model):
     )  # BZ4: "up" is this level and above, "exact" is this level only; a level is a threshold on verified hours, never a price
     claim_mode = models.CharField(
         max_length=6, choices=CLAIM_MODES, default="paced"
-    )  # BZ4: "open" (every unit claimable by any member who passes the gate) is read from slice BZ5 on; nothing reads it yet
+    )  # BZ4: "open" (the whole stock is claimable at once by any member who passes the gate, first come first served; BZ5)
     categories = models.JSONField(default=list, blank=True)  # slugs of apps/rewards/data/perks.json
     starts_at = models.DateTimeField()
     ends_at = models.DateTimeField()  # nothing is released or held from this moment
@@ -170,6 +170,9 @@ class Reservation(models.Model):
     donor_unit = models.ForeignKey(
         "self", null=True, blank=True, on_delete=models.SET_NULL, related_name="given_on"
     )  # a hold made from the Community Pool: the donor's row whose unit this is (G6)
+    option_label = models.CharField(
+        max_length=30, blank=True
+    )  # BZ5: the size or choice the member picked for an item; "" for an offer with none
     held_at = models.DateTimeField()
     expires_at = models.DateTimeField()
     claimed_at = models.DateTimeField(null=True, blank=True)

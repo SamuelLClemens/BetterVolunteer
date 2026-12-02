@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import payviews, views
+from . import grantviews, payviews, views
 
 app_name = "giving"
 urlpatterns = [
@@ -11,6 +11,8 @@ urlpatterns = [
     path("o/<slug:org>/manage/giving/<int:pk>/", views.edit, name="edit"),
     path("o/<slug:org>/manage/giving/<int:pk>/submit/", views.submit, name="submit"),
     path("o/<slug:org>/manage/giving/<int:pk>/withdraw/", views.withdraw, name="withdraw"),
+    path("rewards/free/", grantviews.grants, name="grants"),
+    path("rewards/free/<int:pk>/claim/", grantviews.claim, name="grant_claim"),
     path("donate/money/", payviews.donate, name="donate_money"),
     path("donate/money/checkout/", payviews.checkout, name="donate_checkout"),
     path("donate/money/wallet/start/", payviews.wallet_start, name="wallet_start"),

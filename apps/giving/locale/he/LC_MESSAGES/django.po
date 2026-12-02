@@ -236,3 +236,63 @@ msgstr "סכום ב-%(currency)s"
 #: apps/giving/templates/giving/donate.html
 msgid "From %(min_amount)s to %(max_amount)s %(currency)s."
 msgstr "מ-%(min_amount)s עד %(max_amount)s %(currency)s."
+
+#: apps/giving/forms.py
+msgid "Sizes or choices (optional)"
+msgstr ""
+
+#: apps/giving/forms.py
+msgid "One per line, with how many of each, for example S: 20. They must add up to the number above. A member picks one and cannot type their own."
+msgstr ""
+
+#: apps/giving/forms.py
+msgid "Each line is a name and a number, such as M: 40, and each name once."
+msgstr ""
+
+#: apps/giving/forms.py
+msgid "Each size needs at least one."
+msgstr ""
+
+#: apps/giving/grantviews.py
+msgid "Pick a size first."
+msgstr ""
+
+#: apps/giving/grantviews.py
+msgid "That size has all been claimed. Pick another."
+msgstr ""
+
+#: apps/giving/templates/giving/_claim.html
+msgid "Size"
+msgstr ""
+
+#: apps/giving/templates/giving/_claim.html
+msgid "all claimed"
+msgstr ""
+
+#: apps/giving/templates/giving/_claim.html
+msgid "Claim"
+msgstr ""
+
+#: apps/giving/templates/giving/_link.html
+msgid "Free items and services"
+msgstr ""
+
+#: apps/giving/templates/giving/grants.html
+msgid "Items and services that businesses give to members at a level, while stock lasts."
+msgstr ""
+
+#: apps/giving/templates/giving/grants.html
+msgid "Each business states what it gives, up to a stock it sets, while it lasts. One per member, first come first served. You show your voucher at the business."
+msgstr ""
+
+#: apps/giving/templates/giving/grants.html
+msgid "You claimed this. Your voucher is under Rewards."
+msgstr ""
+
+#: apps/giving/templates/giving/grants.html
+msgid "Fully claimed"
+msgstr ""
+
+#: apps/giving/templates/giving/grants.html
+msgid "No free items or services right now."
+msgstr ""

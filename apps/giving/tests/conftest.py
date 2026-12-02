@@ -4,7 +4,12 @@ from dataclasses import replace
 
 import pytest
 
-from apps.benefits.tests.conftest import staff_member  # noqa: F401
+from apps.benefits.tests.conftest import (  # noqa: F401  (fixtures shared with the benefit tests)
+    engine_on,
+    members,
+    staff_member,
+    switch,
+)
 from apps.giving import config, services
 from apps.sponsors.tests.conftest import (  # noqa: F401  (fixtures shared with the sponsors tests)
     admin_user,

@@ -12,6 +12,7 @@ from apps.hours.models import HourAudit, HourEntry
 from apps.levels import services as levels
 from apps.orgs import metros
 from apps.orgs.models import Membership
+from apps.quests import minors
 from apps.rewards import catalog
 
 from . import config, referral
@@ -169,11 +170,12 @@ def refusal(st, offer, now, cnt, units_taken):
         ("not_live", lambda: not live(offer, now)),
         ("not_active", lambda: not st.active),
         ("under_review", lambda: st.under_review),
+        ("minor", lambda: offer.claim_mode == "open" and minors.is_minor(st.user)),
         ("level", lambda: level_fails(st.level, offer)),
         ("area", lambda: not in_area(st, offer)),
         ("own_business", lambda: on_team(st.user, offer.business)),
         ("benefits_safe", lambda: cash and st.safe),
-        ("early_access", lambda: now < opens_for(st, offer)),
+        ("early_access", lambda: offer.claim_mode != "open" and now < opens_for(st, offer)),
         ("offer_limit", lambda: units_taken >= offer.per_member_limit),
         ("monthly_cap", lambda: cnt.month >= st.monthly_claims),
         ("cash_cap", lambda: cash and not cash_room(cnt, offer)),

@@ -1,5 +1,5 @@
 {# One chip and its sheet (G4). Include with `card` (a wall.Card): the chip is a button that opens its sheet with the business, kind, value, terms, use-by day and Claim. A business with no logo shows the first letter of its name and its name (slice BZ1 adds logos); Donate (G6) shows while the Community Pool is on, as `pool_on`, for a held unit or an offer with a free unit (an offer listed only for its donated units has nothing to donate from). #}
-{% load i18n %}
+{% load i18n grant_parts %}
 {% with offer=card.offer business=card.offer.business %}
 <li class="wall-item" id="offer-{{ card.key }}">
   <button class="logo-chip" type="button" popovertarget="sheet-{{ card.key }}">
@@ -21,7 +21,7 @@
     <h3 class="sheet-terms-title">{% translate "Terms" %}</h3>
     <p class="sheet-terms">{{ offer.terms|linebreaksbr }}</p>
     <div class="sheet-actions">
-      <form method="post" action="{% url 'benefits:claim' pk=offer.pk %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% translate "Claim" %}</button></form>
+      {% if offer.claim_mode == "open" %}{% grant_claim offer %}{% else %}<form method="post" action="{% url 'benefits:claim' pk=offer.pk %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% translate "Claim" %}</button></form>{% endif %}
       {% if pool_on and card.hold or pool_on and offer.pool %}<form method="post" action="{% url 'benefits:donate' pk=offer.pk %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Donate" %}</button></form>{% endif %}
       <button class="btn btn-ghost" type="button" popovertarget="sheet-{{ card.key }}" popovertargetaction="hide">{% translate "Close" %}</button>
     </div>
