@@ -417,3 +417,12 @@ After a Reset, in the sandbox where `discount_totals_enabled` is forced on. The 
 3. Sign in as Bea and open Giving pledges. Expected: "Stated total: $5,000" and "Recorded so far: Fewer than 10" with the note that the figure comes from the amounts the cashiers typed and is not checked by the site.
 4. Make a discount total with no extra percent. Expected: "Recorded so far: Not measured".
 5. Open the cafe page at 375 px width. Expected: one column, no sideways scroll.
+
+## The owner's full test round and sign-off (RH1)
+After a Reset. This section only points to the fast script; it adds no new behaviour. Run it yourself: nobody else can judge it for you.
+1. Open `docs/RH1-OWNER-TEST.md` and work through Sections 0 to H in order, one row at a time, ticking Pass or Fail. Expected: every row matches its "You should see" column.
+2. For every Fail, write one line in the Defects table (step number, person, what you saw, how bad). Expected: nothing is fixed during the round.
+3. Do Section G at 375 px (Chrome developer tools, device toolbar, width 375). Expected: on every page nothing scrolls sideways, no text is cut off and every button can be tapped with a thumb.
+4. The teen volunteer (16) is not built yet: skip that line; it is not a defect.
+5. For lines of a slice that the fast script does not cover (Community goals, Crews, Recaps, Journal, Credentials, Paper cards), use that slice's own section above.
+6. When no defect of level 1 remains open, record here the date and "RH1 signed off" with your initials. Expected: this line is the sign-off that `docs/MASTER-PLAN.md` asks for. Until you write it, RH1 is not signed off.
