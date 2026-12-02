@@ -27,6 +27,20 @@ def test_the_seed_command_refuses_when_another_host_may_reach_the_site(db, sandb
         call_command("seed_sandbox")
 
 
+def test_the_seed_and_reset_refuse_a_database_with_a_real_person(db, sandbox):
+    # A wrong database address in the test site's secret must never flush real people (SB1b).
+    from django.contrib.auth import get_user_model
+
+    from apps.sandbox import seeding
+
+    get_user_model().objects.create_user(email="someone@real-domain.test")
+    with pytest.raises(CommandError, match="example.com"):
+        call_command("seed_sandbox")
+    with pytest.raises(CommandError, match="example.com"):
+        seeding.reset()
+    assert get_user_model().objects.filter(email="someone@real-domain.test").exists()
+
+
 def test_a_wrong_host_gets_404_on_every_tool(sandbox, client, settings):
     settings.ALLOWED_HOSTS = [
         "sandbox.test",

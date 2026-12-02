@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Stores the Neon connection string you just copied (macOS clipboard) in Google Secret Manager without ever printing it, then empties the clipboard.
-# Run it yourself, never through a chat. Usage: PROJECT_ID=<id> bash scripts/store-db-secret.sh pooled|direct|drill   (DRY_RUN=1 checks the clipboard and stores nothing)
+# Run it yourself, never through a chat. Usage: PROJECT_ID=<id> bash scripts/store-db-secret.sh pooled|direct|drill|sandbox   (DRY_RUN=1 checks the clipboard and stores nothing)
+# sandbox (SB1b): the direct address of the private test website's own Neon project, into bv-sandbox-database-url; refused when its host is one of production's.
 # The Israeli instance (slice CS2) has its own database and its own secrets: add SECRET_PREFIX=bv-il to store into bv-il-database-url and bv-il-database-url-direct. Unset, it is the United States', as before.
 set -euo pipefail
 
@@ -15,8 +16,9 @@ case "$PREFIX" in bv) COUNTRY="United States" ;; bv-il) COUNTRY="Israel" ;; *) d
 case "$KIND" in
   pooled) SECRET="${PREFIX}-database-url"; WANT="the pooled address: the Connection pooling switch is ON and the host contains -pooler" ;;
   direct) SECRET="${PREFIX}-database-url-direct"; WANT="the direct address: the Connection pooling switch is OFF and the host has no -pooler" ;;
+  sandbox) SECRET="bv-sandbox-database-url"; COUNTRY="private test website"; WANT="the direct address of the separate test project (Connection pooling OFF, no -pooler in the host), never the production project" ;;
   drill) SECRET="${PREFIX}-drill-database-url"; WANT="the direct address of the empty drill database (Connection pooling OFF, no -pooler in the host, and the database name in the address contains drill; slice SR2)" ;;
-  *) die "Say which one: pooled, direct or drill" ;;
+  *) die "Say which one: pooled, direct, drill or sandbox" ;;
 esac
 
 printf '\nThis stores the %s database address (secret %s).\n' "$COUNTRY" "$SECRET"
@@ -36,6 +38,16 @@ if [ "$KIND" = drill ]; then
   DBNAME="${VALUE#*@}"; DBNAME="${DBNAME#*/}"; DBNAME="${DBNAME%%[?]*}"
   case "$DBNAME" in *drill*) ;; *) die "The database name in that address does not contain 'drill'. Make an empty database called bv_drill in the drill project and copy its address." ;; esac
   case "$HOST" in *-pooler*) die "That is the pooled address (host has -pooler). The drill runs migrate: switch Connection pooling OFF and copy again." ;; esac
+fi
+# The test website's Reset empties every table: its address must never be production's (compared host to host, nothing printed).
+if [ "$KIND" = sandbox ]; then
+  case "$HOST" in *-pooler*) die "That is the pooled address (host has -pooler). The test site runs migrate: switch Connection pooling OFF and copy again." ;; esac
+  for LIVE in bv-database-url bv-database-url-direct bv-il-database-url bv-il-database-url-direct; do
+    OTHER="$(gcloud secrets versions access latest --secret="$LIVE" --project="$PROJECT_ID" 2>/dev/null || true)"
+    OTHER="${OTHER#*@}"; OTHER="${OTHER%%[/?]*}"; OTHER="${OTHER/-pooler/}"
+    [ -n "$OTHER" ] && [ "$OTHER" = "$HOST" ] && die "That address is the production database ($LIVE). Copy it from the separate test project in Neon."
+  done
+  unset OTHER
 fi
 case "$KIND:$HOST" in
   pooled:*-pooler*|direct:*-pooler*) [ "$KIND" = pooled ] || die "That is the pooled address (host has -pooler). Switch Connection pooling OFF and copy again." ;;
