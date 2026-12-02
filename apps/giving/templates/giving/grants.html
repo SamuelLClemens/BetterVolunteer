@@ -1,0 +1,19 @@
+{# Free items and services for members at a level (BZ5): each shows Claim with a size list, Claimed, Fully claimed, or one plain sentence why not. 404 while grants_enabled is false. #}
+{% extends "core/base.html" %}
+{% load i18n grant_parts %}
+{% block title %}{% translate "Free items and services" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Items and services that businesses give to members at a level, while stock lasts." %}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Free items and services" %}</h1>
+<p class="auth-intro">{% translate "Each business states what it gives, up to a stock it sets, while it lasts. One per member, first come first served. You show your voucher at the business." %}</p>
+{% for row in rows %}<section class="panel" aria-labelledby="grant-{{ row.offer.pk }}">
+  <h2 id="grant-{{ row.offer.pk }}"><bdi>{{ row.offer.title }}</bdi></h2>
+  <p><bdi>{{ row.offer.business.name }}</bdi> · {% translate "Stated by the business" %}</p>
+  <p>{{ row.offer.terms|linebreaksbr }}</p>
+  {% if row.kind == "claim" %}{% grant_claim row.offer %}
+  {% elif row.kind == "mine" %}<p role="status">{% translate "You claimed this. Your voucher is under Rewards." %}</p>
+  {% elif row.kind == "full" %}<p role="status">{% translate "Fully claimed" %}</p>
+  {% else %}<p role="status">{{ row.why }}</p>{% endif %}
+</section>{% empty %}<p>{% translate "No free items or services right now." %}</p>{% endfor %}
+{% endblock %}

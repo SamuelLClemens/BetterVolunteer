@@ -51,6 +51,14 @@ class PledgeForm(forms.Form):
             "For gift cards, discounts and donations. The site does not check it and moves no money."
         ),
     )
+    options = forms.CharField(
+        label=_("Sizes or choices (optional)"),
+        required=False,
+        widget=forms.Textarea(attrs={"rows": 4}),
+        help_text=_(
+            "One per line, with how many of each, for example S: 20. They must add up to the number above. A member picks one and cannot type their own."
+        ),
+    )
     audience = forms.ChoiceField(label=_("Who may claim it?"), choices=AUDIENCES, initial="all")
     level = forms.TypedChoiceField(
         label=_("Level"),
@@ -84,6 +92,23 @@ class PledgeForm(forms.Form):
             *((lv.number, f"{lv.number} ({lv.fruit_name})") for lv in all_levels()),
         ]
 
+    def clean_options(self):
+        found, seen = [], set()
+        for line in self.cleaned_data["options"].splitlines():
+            if not line.strip():
+                continue
+            label, _sep, count = line.replace(",", ":").rpartition(":")
+            label = label.strip()
+            if not label or len(label) > 30 or label in seen or not count.strip().isdigit():
+                raise forms.ValidationError(
+                    gettext("Each line is a name and a number, such as M: 40, and each name once.")
+                )
+            if int(count) < 1:
+                raise forms.ValidationError(gettext("Each size needs at least one."))
+            seen.add(label)
+            found.append((label, int(count)))
+        return found
+
     def pledge_fields(self):
         data = self.cleaned_data
         return {
@@ -93,6 +118,7 @@ class PledgeForm(forms.Form):
             "units": data["units"],
             "face_value_minor": _minor(data["face_value"]),
             "total_minor": _minor(data["total"]),
+            "options": data["options"],
             "audience": data["audience"],
             "level": data["level"],
             "metro": data["metro"],
@@ -118,6 +144,7 @@ def initial_of(pledge):
         "kind": pledge.kind, "title": pledge.title, "terms": pledge.terms, "units": pledge.units,
         "face_value": None if pledge.face_value_minor is None else Decimal(pledge.face_value_minor) / 100,
         "total": None if pledge.total_minor is None else Decimal(pledge.total_minor) / 100,
+        "options": "\n".join(f"{o.label}: {o.units}" for o in pledge.options.all()) if pledge.pk else "",
         "audience": pledge.audience, "level": pledge.level, "metro": pledge.metro,
         "starts_on": pledge.starts_on, "ends_on": pledge.ends_on,
     }  # fmt: skip

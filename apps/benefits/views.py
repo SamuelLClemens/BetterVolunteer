@@ -37,6 +37,9 @@ def offers_wall(request):
 def claim(request, pk):
     """Claim one unit: the unit already held for the member, else one is held and claimed in the same step. An offer that is not approved is not found unless the member holds a unit of it (a withdrawn offer's held unit stays theirs)."""
     offer = _offer_of(request, pk)
+    if offer.claim_mode == "open":  # an open offer is claimed through its own form (the size, BZ5)
+        messages.error(request, wall.refusal("use_form", offer))
+        return redirect("benefits:wall")
     unit, why = engine.claim_offer(request.user, offer)
     if unit is None:
         messages.error(request, wall.refusal(why, offer))

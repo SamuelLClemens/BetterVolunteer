@@ -1,6 +1,6 @@
 # giving: notes for the next slices (BZ5 to BZ9)
 
-- A pledge becomes an offer only in a later slice: `GivingPledge.offer` (one to one, empty now) is where BZ5 links the `benefits.Offer` it creates. `claim_mode` "open" is read from BZ5 on; today every offer is paced.
+- `GivingPledge.offer` (one to one) links the `benefits.Offer` made for an item or service (BZ5, below); `claim_mode` "open" is read from BZ5 on.
 - Rule 1 (item 561): no hours field, rate or "per hour" anywhere in this app; `tests/test_no_hours_to_money.py` scans its models, forms and templates. A new field named for hours or a rate fails the build.
 - Rule 8: the engine, gate, ranking and tiers never read a pledge or a donation. Keep new code in `apps/benefits` and `apps/bizpage/tiers.py` free of `apps.giving`.
 - Amounts are stated by the business and never checked or moved by the site; a gift card's units are worked out from total and face value.
@@ -8,3 +8,12 @@
 - Approval is superuser-only in the admin (like offers); editing an approved pledge sends it back to waiting.
 - Open for Omer Hanegbi or Omri Siri: items 560, 561, 574, 575. Owner questions 576, 577, 580 (limits `max_units`, `max_open_pledges` are DRAFT).
 - BZ8b scaffold: `donation_pay_enabled` needs `money_donations_open`, `donate_enabled` and a registered provider too; the fake provider lives in test code only. Open for Omer Hanegbi or Omri Siri: items 587, 588, 589. Never ON in the sandbox.
+
+## BZ5: free items and services (grants_enabled; items 562, 573, 575)
+
+- Approval of an item or service pledge makes one `benefits.Offer` (`grant.make_offer`): state approved at once (staff just approved the pledge), `claim_mode` "open", `value_per_unit` 0 (no amount is stated for these kinds), one per member, all stock released at once. Switch off or another kind: no offer.
+- Once the offer exists, the number, level, place, dates, kind and sizes cannot change (members claimed under them); a change of title or terms pauses the offer (pending) until staff approve again; withdraw or reject ends it (the daily `close` returns unclaimed units, claimed vouchers stay good).
+- Sizes: `PledgeOption` rows (label, units) must add up to the pledge's units. The claim picks one; `Reservation.option_label` keeps it (additive). A size is counted under the member lock then the offer row lock, so the last unit of a size is never given twice.
+- Benefits reads only `claim_mode` (rule 8): `gate.refusal` adds the minor check for open offers (no minor claims a free item); the generic `benefits:claim` refuses open offers (`use_form`) so the size is always picked on `/rewards/free/`. Giving draws the Claim form on the wall through `{% grant_claim offer %}`.
+- A member whose level moved past an exact level keeps the unit already claimed but sees no Claim. Counts of claims a business sees go through `grant.claimed_cell` (floor of 10).
+- Dates: a pledge with no last day stays open `grant_days` (90, DRAFT) and a claimed unit is usable `grant_use_by_days` (30, DRAFT) after it ends; the founder confirms both.

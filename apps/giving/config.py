@@ -15,6 +15,11 @@ class Settings:
     pledges_enabled: bool = (
         False  # a business drafts pledges, staff approve, the page shows them (items 560, 561)
     )
+    grants_enabled: bool = (
+        False  # BZ5: an approved item or service pledge becomes an open offer (items 562, 573, 575)
+    )
+    grant_days: int = 90  # how long a pledge with no last day stays open (DRAFT)
+    grant_use_by_days: int = 30  # days a claimed unit may be used after the offer ends (DRAFT)
     max_units: int = 500  # the most units one pledge may state (owner question 580)
     max_open_pledges: int = 20  # pledges one business may keep drafted, waiting or approved
     donation_pay_enabled: bool = (
@@ -38,6 +43,9 @@ def settings():
         data = json.loads(SOURCE.read_text(encoding="utf-8"))
         return Settings(
             pledges_enabled=data["pledges_enabled"] is True,
+            grants_enabled=data["grants_enabled"] is True,
+            grant_days=_whole(data["grant_days"], "grant_days"),
+            grant_use_by_days=_whole(data["grant_use_by_days"], "grant_use_by_days"),
             max_units=_whole(data["max_units"], "max_units"),
             max_open_pledges=_whole(data["max_open_pledges"], "max_open_pledges"),
             donation_pay_enabled=data["donation_pay_enabled"] is True,
@@ -51,6 +59,11 @@ def settings():
 
 def enabled():
     return settings().pledges_enabled
+
+
+def grants_enabled():
+    """BZ5 needs the pledge switch too: with either off, no offer is made and no page exists."""
+    return settings().pledges_enabled and settings().grants_enabled
 
 
 def pay_switch():

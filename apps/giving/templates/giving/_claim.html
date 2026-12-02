@@ -1,0 +1,9 @@
+{# The Claim form of an open offer (BZ5): the sizes the business listed, then Claim. A size with none left cannot be picked. #}
+{% load i18n %}
+<form method="post" action="{% url 'giving:grant_claim' pk=offer.pk %}">{% csrf_token %}
+  {% if sizes %}<label for="option-{{ offer.pk }}">{% translate "Size" %}</label>
+  <select id="option-{{ offer.pk }}" name="option" required>
+    {% for label, left in sizes %}<option value="{{ label }}"{% if not left %} disabled{% endif %}>{{ label }}{% if not left %} ({% translate "all claimed" %}){% endif %}</option>{% endfor %}
+  </select>{% endif %}
+  <button class="btn btn-primary" type="submit">{% translate "Claim" %}</button>
+</form>

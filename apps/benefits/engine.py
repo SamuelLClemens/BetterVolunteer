@@ -51,7 +51,8 @@ def release(offer, now=None):
             return 0
         if offer.ledger.filter(kind="released", day=today).exists():
             return 0
-        share = -(-offer.stock // ((_last_day(offer) - today).days + 1))
+        days = 1 if offer.claim_mode == "open" else (_last_day(offer) - today).days + 1
+        share = -(-offer.stock // days)  # an open offer releases all of its stock at once (BZ5)
         ledger.move(offer, "released", share, day=today, at=now)
         return share
 
@@ -232,8 +233,8 @@ def allocate(offer, now=None, members=None):
     """Hold the free units of one live offer for the best-ranked members who may receive one, one unit each per run; a member who let a held unit of this offer expire is not offered it again. Returns how many units were held."""
     now = now or timezone.now()
     offer = Offer.objects.select_related("business").get(pk=offer.pk)
-    if offer.pool < 1 or not config.enabled():
-        return 0
+    if offer.pool < 1 or offer.claim_mode == "open" or not config.enabled():
+        return 0  # an open offer is first come first served: no unit is held for anyone (BZ5)
     lapsed = set(offer.reservations.filter(state="expired").values_list("member", flat=True))
     ranked = []
     for user in candidates(now) if members is None else members:
