@@ -16,7 +16,8 @@ case "$PREFIX" in bv) COUNTRY="United States" ;; bv-il) COUNTRY="Israel" ;; *) d
 case "$KIND" in
   pooled) SECRET="${PREFIX}-database-url"; WANT="the pooled address: the Connection pooling switch is ON and the host contains -pooler" ;;
   direct) SECRET="${PREFIX}-database-url-direct"; WANT="the direct address: the Connection pooling switch is OFF and the host has no -pooler" ;;
-  sandbox) SECRET="bv-sandbox-database-url"; COUNTRY="private test website"; WANT="the direct address of the separate test project (Connection pooling OFF, no -pooler in the host), never the production project" ;;
+  sandbox) SECRET="${PREFIX%%-*}-sandbox-database-url";  # always bv-sandbox-database-url (one test site for both countries)
+    COUNTRY="private test website"; WANT="the direct address of the separate test project (Connection pooling OFF, no -pooler in the host), never the production project" ;;
   drill) SECRET="${PREFIX}-drill-database-url"; WANT="the direct address of the empty drill database (Connection pooling OFF, no -pooler in the host, and the database name in the address contains drill; slice SR2)" ;;
   *) die "Say which one: pooled, direct, drill or sandbox" ;;
 esac
