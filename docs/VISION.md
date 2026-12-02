@@ -1,4 +1,4 @@
-# Better Volunteer — vision and product spec (founder's direction of 2026-10-25)
+# Better Volunteer - vision and product spec (founder's direction of 2026-10-25)
 
 Read only the section a slice names. Where this file changes an earlier draft, it says so. Legal
 answers come from Omer Hanegbi or Omri Siri (`docs/PLAN.md`, Legal review); this file records the

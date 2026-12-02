@@ -1,4 +1,4 @@
-# Handoff — 2026-12-02 (clean base: main 357ad053, PRs up to 268; audit packages A to E merged; gated parts OFF)
+# Handoff - 2026-12-02 (clean base: main 357ad053, PRs up to 268; audit packages A to E merged; gated parts OFF)
 
 Two tracks run in separate sessions. Each edits only its own section below.
 
