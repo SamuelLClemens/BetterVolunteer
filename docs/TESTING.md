@@ -417,3 +417,11 @@ After a Reset, in the sandbox where `discount_totals_enabled` is forced on. The 
 3. Sign in as Bea and open Giving pledges. Expected: "Stated total: $5,000" and "Recorded so far: Fewer than 10" with the note that the figure comes from the amounts the cashiers typed and is not checked by the site.
 4. Make a discount total with no extra percent. Expected: "Recorded so far: Not measured".
 5. Open the cafe page at 375 px width. Expected: one column, no sideways scroll.
+
+## A donation pledge (BZ8a)
+After a Reset, in the sandbox where `donation_pledges_enabled` is forced on. Nothing is paid through the site.
+1. Sign in as Bea, press Giving pledges, then Make a pledge. Choose "A donation", a title, a total, "Every year", tick "Show our name", press Save, then Send to staff.
+2. Sign in as Sol (staff, superuser), approve it in `/en/admin/giving/givingpledge/`. Open the cafe's public page. Expected: no "Supports Better Volunteer" yet and no donation words.
+3. Sign in as Bea and open Giving pledges. Expected: "Pledged: nothing has been received yet" and "A donation buys nothing"; no Pay control.
+4. As Sol, choose the pledge and the action "Mark received outside the site". Open the cafe page. Expected: the chip "Supports Better Volunteer", no amount.
+5. Repeat with "Show our name" unticked. Expected: never named.

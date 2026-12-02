@@ -22,12 +22,15 @@ class LineInline(admin.TabularInline):
 
 @admin.register(GivingPledge)
 class GivingPledgeAdmin(admin.ModelAdmin):
-    list_display = ("title", "organization", "kind", "audience", "level", "state", "created_at")
+    list_display = (
+        "title", "organization", "kind", "cadence", "show_name", "audience", "level", "state",
+        "received", "created_at",
+    )  # fmt: skip
     list_filter = ("state", "kind", "country")
     search_fields = ("title", "organization__name")
     list_select_related = ("organization",)
     inlines = [LineInline]
-    actions = ("approve_selected", "decline_selected")
+    actions = ("approve_selected", "decline_selected", "mark_received")
 
     def has_add_permission(self, request):
         return False
@@ -37,6 +40,26 @@ class GivingPledgeAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         return False
+
+    @admin.display(boolean=True, description="Received outside the site")
+    def received(self, obj):
+        return services.received(obj) if obj.kind == "donation" else None
+
+    @admin.action(
+        permissions=["approve"],
+        description="Mark the selected approved donation pledges received outside the site",
+    )
+    def mark_received(self, request, queryset):
+        if not self.has_approve_permission(request):
+            raise PermissionDenied
+        count = 0
+        for pledge in queryset.filter(kind="donation", state="approved"):
+            try:
+                services.mark_paid(request.user, pledge, "Received outside the site.")
+                count += 1
+            except (PermissionDenied, ValidationError) as error:
+                self.message_user(request, f"{pledge}: {error}", messages.WARNING)
+        self.message_user(request, f"Marked received: {count}")
 
     def has_approve_permission(self, request):
         return request.user.is_active and request.user.is_superuser

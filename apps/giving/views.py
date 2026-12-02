@@ -46,6 +46,11 @@ def overview(request, org, mine):
     for pledge in pledges:
         live = pledge.state == "approved" and discount.shown(pledge)
         pledge.team_view = discount.team_view(pledge) if live else None
+        pledge.received = (
+            pledge.kind == "donation"
+            and config.donation_pledges_enabled()
+            and services.received(pledge)
+        )
     context = {
         "org": org,
         "pledges": pledges,

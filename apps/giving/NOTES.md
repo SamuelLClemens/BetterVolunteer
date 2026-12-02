@@ -24,3 +24,9 @@
 - The Scan amount (G3 `Redemption.purchase_cents`) is the bill before the discount, so "recorded so far" = bills in the pledge's currency and dates x `extra_percent` / 100: extra discounts only, the base is not counted (item 578 default). Worked out on each read in `discount.py`, stored nowhere; a scan with no amount adds nothing; with no percent stated the figure is Not measured.
 - The team sees it only from 10 members (distinct members, `rules.FLOOR`), else the floor's words; never a figure per member. The public sees the stated total, percent, limit, last day and Open or Fully used, never the recorded figure. At the cap the team page asks them to raise the total (Change: it goes back to staff), end it (Withdraw) or keep giving members the base discount.
 - Off: the words show as BZ4 had them and nothing else; no page of its own exists, so there is no 404 to add. Open: items 565, 578; owner question 576.
+
+## BZ8a: a donation pledge (donation_pledges_enabled; items 566 to 568)
+
+- Additive migration 0005: `cadence` (once or yearly; required for a donation while the switch is on) and `show_name` (opt in to being named). Only kind donation may set them. The amount stays the stated total; no field takes a payment.
+- Private: `public.listing` leaves donation pledges out while the switch is on. `public.supports` is true only for an approved donation pledge with `show_name` and a `paid_outside` line, which only a superuser adds (`services.mark_paid`, admin action). It never shows an amount or the cadence.
+- The team page says "Pledged: nothing has been received yet" until then. No Pay control; `pay.is_open` and `money_donations_open` are untouched. Open: items 566 to 568; owner question 579.

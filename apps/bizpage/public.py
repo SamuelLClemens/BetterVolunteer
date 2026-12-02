@@ -50,4 +50,5 @@ def extras(business, role=None, user=None):
         "sponsored": sponsored.listing(business, user),
         "company": company.sections(business, role, user),
         "giving": giving.listing(business),
+        "supports": giving.supports(business),
     }
