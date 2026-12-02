@@ -61,7 +61,8 @@ def test_only_volunteer_events_become_days():
     assert (
         day.all_day and str(day.local_date) == "2030-03-10" and day.time_note.startswith("09:00 AM")
     )
-    assert day.summary == "Bring gloves." and day.url == "https://www.nps.gov/exam/trail.htm"
+    assert day.summary == "" and day.org_name == "Example National Park"
+    assert day.url == "https://www.nps.gov/exam/trail.htm"
 
 
 def test_defensive_parsing():
@@ -133,16 +134,19 @@ def test_rerun_is_idempotent_and_withdraws_dropped_days(nps_on, api, monkeypatch
     from django.utils import timezone
 
     monkeypatch.setattr(timezone, "now", lambda: NOW)
-    api["body"] = page(ev(dates=["2030-03-05", "2030-03-06"]))
+    api["body"] = page(ev(dates=["2030-03-10", "2030-03-11"]))
     importer.run_all(NOW)
     first = list(ExternalDay.objects.order_by("id").values_list("id", "external_id", "status"))
+    asked = len(api["asked"])
     importer.run_all(NOW + timedelta(hours=21))
+    assert len(api["asked"]) == asked  # a public source is read about once a week
+    importer.run_all(NOW + timedelta(hours=157), force=True)  # by hand (--now) it is read again
     assert (
         list(ExternalDay.objects.order_by("id").values_list("id", "external_id", "status")) == first
     )
     assert len(first) == 2 and ExternalSource.objects.count() == 1
-    api["body"] = page(ev(dates=["2030-03-05"]))
-    importer.run_all(NOW + timedelta(hours=42))
+    api["body"] = page(ev(dates=["2030-03-10"]))
+    importer.run_all(NOW + timedelta(hours=157 + 21), force=True)
     assert sorted(ExternalDay.objects.values_list("status", flat=True)) == ["active", "withdrawn"]
 
 
@@ -150,11 +154,15 @@ def test_rerun_is_idempotent_and_withdraws_dropped_days(nps_on, api, monkeypatch
 def test_failed_read_keeps_days_and_stores_only_a_code(nps_on, api):
     importer.run_all(NOW)
     api["status"] = 503
-    importer.run_all(NOW + timedelta(hours=21))
+    importer.run_all(NOW + timedelta(hours=157))  # the weekly read fails
     source = ExternalSource.objects.get(provider="nps")
     assert (
         source.last_error == "refused" and source.failures == 1 and ExternalDay.objects.count() == 1
     )
+    asked = len(api["asked"])
+    # a failed weekly read is tried again the next day
+    importer.run_all(NOW + timedelta(hours=157 + 21))
+    assert len(api["asked"]) > asked
 
 
 @pytest.mark.django_db

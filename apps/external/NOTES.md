@@ -21,3 +21,13 @@
 - Key: `NPS_API_KEY` environment variable if set (free key from api.data.gov, owner action: store it in Secret Manager and pass it to the job; not done), else `DEMO_KEY`. The key is never stored, logged or shown. A failed read keeps old rows, which expire 7 days after the last sighting.
 - Not done: Hebrew strings for the card unchanged (same wording); the list heading still reads "organisations' own calendars"; no month-grid dots.
 
+
+## Opportunity feed (2026-12-02, branch `feat/opportunity-feed`, additive `external/0003`)
+- Owner decision of 2026-12-02: public-data entries are live under legal item 60 (names, dates, places, links and our own one line; never a copied description). Recorded in the pull request, not in `docs/PLAN.md`.
+- Sources: every source checked and its verdict is in `docs/opportunity-sources.md`. US: NPS (live) and NYC Parks on NYC Open Data (Socrata `w3wp-dpdi`, new; data.cityofnewyork.us robots allows `/resource/`; nycgovparks.org itself is not read). Israel: none permitted, 0 entries; the partner questions are listed there.
+- NYC Parks covers only 14 days ahead (the dataset's window), about 100 to 120 volunteer events a month; the request names only the kept columns (`nycparks.COLUMNS`), never the description, phone or registration form. Licence conflict (FAQ "no restrictions" against nyc.gov "all rights reserved") is a question for Omer Hanegbi or Omri Siri.
+- Model (0003): `org_name`, `organization` (exact folded match, one approved nonprofit, same country; `related_name="+"`), `city`, `blurb` (our own line); source `home`. 0003 blanks provider summaries already stored (`# data-safe:`).
+- Weekly: `provider_refresh_hours` (156) on the daily job; a failed read retries the next day; `--now` forces a read. Upsert key stays `(source, external_id)`: one source page covers many dates, so the URL is not unique.
+- Shown on Find (`elsewhere`), under the month grid (`in_month`; `month.py` not edited, no grid dots yet) and in the `.ics` feed (`apps/events/feed.py`, at most 200, UID `listed-<pk>@host`).
+- Card: "From <source>", link out, the matched nonprofit's page, Log hours (`?org=` when matched, else `?q=`), unverified until the organization confirms.
+- Not done: defect X1 (the NPS key never reaches `bv-refresh-feeds`, owner action); Hebrew strings for the new card lines await the sweep.

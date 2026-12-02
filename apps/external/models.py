@@ -43,6 +43,16 @@ class ExternalSource(models.Model):
         """The market this source's days belong to (M1)."""
         return self.org.country if self.org_id else self.market
 
+    @property
+    def home(self):
+        """Where a reader goes when an entry names no page of its own: the organisation's site, or the public source's home page."""
+        from .providers import get  # noqa: PLC0415
+
+        if self.org_id:
+            return self.org.website or self.org.get_absolute_url()
+        provider = get(self.provider)
+        return provider.home if provider else ""
+
 
 class ExternalDay(models.Model):
     """One dated opportunity read from a source. No organiser data, no raw payload; reloadable from the source."""
@@ -71,6 +81,18 @@ class ExternalDay(models.Model):
     original_url = models.URLField(
         max_length=500, blank=True
     )  # the day's own page when the feed names one
+    org_name = models.CharField(
+        max_length=120, blank=True
+    )  # the organiser a public-data source names (an organisation, never a person)
+    organization = models.ForeignKey(
+        "orgs.Organization",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+    )  # the registered nonprofit of that exact name in the same country, when there is one
+    city = models.CharField(max_length=80, blank=True)  # city level only
+    blurb = models.CharField(max_length=160, blank=True)  # one line in our own words
     first_seen_at = models.DateTimeField(auto_now_add=True)
     last_seen_at = models.DateTimeField()
     expires_at = models.DateTimeField()
@@ -86,3 +108,13 @@ class ExternalDay(models.Model):
 
     def __str__(self):
         return self.title
+
+    @property
+    def country(self):
+        """The market this entry belongs to: its source's (M1)."""
+        return self.source.country
+
+    @property
+    def link(self):
+        """The outbound address a reader follows: the entry's own page, else its source's home."""
+        return self.original_url or self.source.home

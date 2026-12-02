@@ -1,0 +1,79 @@
+# Sources of dated volunteer opportunities (checked 2026-12-02)
+
+Every source checked for the weekly feed of dated volunteer days (`apps/external/providers.py`), with its terms, its robots.txt, its access and the verdict. Earlier reading of platform terms is in `docs/RESEARCH.md` section 6 and `docs/SEED-RESEARCH-2026-12.md` section 2.4; this file adds the public-data check of 2026-12-02 and does not repeat those rows in full.
+
+## Verdicts
+
+- **PERMITTED**: a public API or open dataset whose robots.txt allows the path we read and whose terms do not forbid reuse. Built, behind its own switch.
+- **PARTNER**: usable only by agreement or a key the owner must ask for. Not built; an owner question below.
+- **NO**: terms or robots.txt forbid it, the data is stale or undated, it holds personal data, or the volume is negligible. Not built.
+
+## Owner decision
+
+On 2026-12-02 the owner decided that entries from public-data sources go live under legal item 60. The decision covers names, dates, places, links and our own one-line words. It does not cover copied descriptions, so no description from a source is stored or shown. It is an owner decision, not a legal answer; the open questions below go to Omer Hanegbi or Omri Siri.
+
+## United States
+
+| Source | Access | Terms and robots.txt | Volume (measured 2026-12-02) | Verdict |
+|---|---|---|---|---|
+| National Park Service events API (`developer.nps.gov/api/v1/events`) | key (`NPS_API_KEY`) | no licence or limit stated (legal item 47, SR-7); already live since R1b | 51 days listed live and 172 in the trial (2026-11-10); the key never reaches the refresh job (defect X1) | PERMITTED, built earlier (`nps.py`, `nps_enabled`) |
+| NYC Parks "Public Events - Upcoming 14 Days" (NYC Open Data, Socrata `w3wp-dpdi`) | open JSON API, no key | data.cityofnewyork.us robots.txt allows `/resource/`; the NYC Open Data FAQ states no restrictions on the use of Open Data; the nyc.gov terms of use say all rights reserved (conflict, see questions) | about 57 volunteer events in the 14-day window, roughly 100 to 120 a month; only 14 days ahead | PERMITTED, built (`nycparks.py`, `nycparks_enabled`) |
+| nycgovparks.org XML feeds (`/xml/`) | XML | robots.txt disallows `/xml/` | same events | NO (robots); the Socrata copy is used instead |
+| NYC Service opportunities (Socrata `bquu-z2ht`) | open API | open data | last rows 2018 | NO (stale) |
+| NYC volunteer opportunities (Socrata `shpd-5q9m`) | open API | open data | last update 2019, no dates | NO (stale, undated) |
+| NYC volunteer directory (Socrata `cjw9-h5zw`) | open API | open data | a directory of organizations with contact people | NO (personal data, not dated) |
+| Montgomery County MD volunteer listings (Socrata `rrpb-g5ks`) | open API | open data | stale | NO (stale) |
+| Mesa AZ volunteer data (Socrata `bqyi-hmms`) and other Socrata search hits | open API | open data | hours logs or undated roles, not dated days | NO (not dated opportunities) |
+| AmeriCorps open data (data.americorps.gov) | open API | open data | grants and members, no dated days | NO (no opportunities) |
+| Recreation.gov RIDB | key | federal | facilities and campsites, no volunteer days | NO (no opportunities) |
+| volunteer.gov (Department of the Interior) | search page only | robots.txt allows; no API, no feed, no reuse statement found | federal land volunteer roles, many ongoing | PARTNER (ask DOI for a feed) |
+| Idealist (VolunteerMatch merged in, 2025) | Listings API by key from support@idealist.org | terms forbid bots and republishing; API by agreement, credit mandatory (RESEARCH.md 6.2) | 80,000 to 100,000 claimed | PARTNER (inquiry, free tier only) |
+| Points of Light Engage | partner search API | terms bar automated access without written permission | unknown | PARTNER (ask with Idealist) |
+| JustServe | search page; no public API | no reuse grant; its page source exposes a client secret, which was not used or recorded | large, US-wide | PARTNER (ask for a feed) |
+| American Red Cross | search page | robots.txt and terms bar automated access | blood drives and roles | NO (robots and terms) |
+| Feeding America and food banks | each food bank's own site | fragmented; only one bank (GCFB) has a Tribe REST endpoint | negligible per source | NO (fragmented, negligible) |
+| Habitat for Humanity | search page | terms reserve copying | builds by affiliate | NO (terms) |
+| serve.gov, mlkday.gov, 9/11 Day | search or campaign pages | no feed or API found | one or two national days | NO (no feed); the national days are already linked through R1a |
+
+## Israel
+
+| Source | Access | Terms and robots.txt | Volume | Verdict |
+|---|---|---|---|---|
+| data.gov.il | CKAN API | robots.txt `Disallow: /api/`; the volunteering datasets are coordinator contact lists or unrelated | no dated volunteer days | NO (robots, personal data) |
+| ivolunteer.org.il (the Israeli Volunteering Council) | blog RSS only | no event feed | articles, not days | NO (no dated days) |
+| goodds.org | website | an unrelated site; Good Deeds Day is run by Ruach Tova | none | NO (unrelated) |
+| Ruach Tova and Good Deeds Day | search page | terms forbid robots and reuse without written approval (RESEARCH.md 6.3) | Israel's largest nonprofit database; Good Deeds Day 2027-04-11 | PARTNER (ask for a feed and the Good Deeds Day list) |
+| Magen David Adom blood drives | website | a bot challenge; not bypassed | daily blood stations | PARTNER (ask for the station schedule) |
+| Leket Israel | website, news RSS | terms bar reuse | field days | NO for scraping; PARTNER for a field schedule |
+| Tel Aviv-Yafo open data | open data portal | open | no event dataset | NO (no dataset) |
+| Jerusalem municipality | website | answered 403 | unknown | NO (refused) |
+| gov.il | website | terms reserve copying | no volunteer calendar | NO |
+| Latet, Pitchon Lev, KKL-JNF | websites | no feed or API; terms reserve content | roles and campaigns | NO (no feed) |
+| Tel Aviv-Yafo and Haifa municipal volunteer centres, Ezrat Achim, Meah Achuz | not checked | not checked | unknown | not checked |
+
+**Israel result:** no source is both permitted and dated, so the Israeli site shows 0 entries from public sources. The days in Israel come from nonprofits posting on Better Volunteer (L8a) and from organizations' own calendar addresses (R1b).
+
+## What the build keeps (both PERMITTED sources)
+
+- Stored: title, start and end, time zone, place, borough or city, the organizer's name, the link to the source's own page, and our own one line ("A volunteer day with NYC Parks in Bronx.").
+- Never requested or stored: the source's description, contact names, emails, phone numbers, registration forms or images. NYC Parks is asked only for the columns in `nycparks.COLUMNS`; `matching.scrub` removes emails and phone numbers from every text field as a second line.
+- Each card says "From <source>", links out, and offers Log hours, which stay unverified until the organization confirms them.
+- An organizer is linked to its page here only on an exact folded name match with one approved nonprofit in the same country (`matching.directory`).
+- Each source is read once a week (`provider_refresh_hours`, 156) by the daily job `bv-refresh-feeds`; a failed read retries the next day; a day stops showing when it ends.
+
+## Questions
+
+For Omer Hanegbi or Omri Siri (legal):
+
+1. NYC Open Data: the FAQ says there are no restrictions on the use of Open Data, while the nyc.gov terms of use say all rights are reserved. Which governs the NYC Parks events dataset as we use it (names, dates, places, links)?
+2. NPS (legal item 47, SR-7): does listing park event names, dates and links need a written reply from NPS?
+
+For the owner (partner inquiries, free tier only):
+
+3. Idealist Listings API (support@idealist.org).
+4. JustServe and Points of Light Engage feeds.
+5. volunteer.gov (Department of the Interior) feed.
+6. Ruach Tova: a feed of dated days and the Good Deeds Day project list.
+7. Magen David Adom: the blood station schedule.
+8. Leket Israel: the field day schedule.
+9. Defect X1: put the NPS key into the `bv-refresh-feeds` job (owner action, `docs/OPS.md`).

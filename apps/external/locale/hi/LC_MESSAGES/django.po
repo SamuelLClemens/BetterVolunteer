@@ -45,14 +45,6 @@ msgstr "उनके कैलेंडर पर देखें"
 msgid "Listed from %(name)s’s own calendar. Better Volunteer has not checked this day, and hours here are not verified by us."
 msgstr "%(name)s के अपने कैलेंडर से सूचीबद्ध। Better Volunteer ने इस दिन की जांच नहीं की है, और यहां के घंटे हमारे द्वारा सत्यापित नहीं हैं।"
 
-#: apps/external/templates/external/_section.html
-msgid "Listed from organisations’ own calendars"
-msgstr "संगठनों के अपने कैलेंडरों से सूचीबद्ध"
-
-#: apps/external/templates/external/_section.html
-msgid "These days are not posted on Better Volunteer. You sign up with the organisation, and the hours are not verified here."
-msgstr "ये दिन Better Volunteer पर प्रकाशित नहीं होते। आप संगठन के साथ पंजीकरण करते हैं, और घंटे यहां सत्यापित नहीं होते।"
-
 #: apps/external/templates/external/feed.html
 msgid "Your calendar"
 msgstr "आपका कैलेंडर"
@@ -130,3 +122,23 @@ msgstr "आपका कैलेंडर पढ़ लिया गया। �
 #: apps/external/views.py
 msgid "Your calendar is no longer listed."
 msgstr "आपका कैलेंडर अब सूचीबद्ध नहीं है।"
+
+#: apps/external/templates/external/_card.html
+msgid "Log hours (not verified until the organization confirms them)"
+msgstr ""
+
+#: apps/external/templates/external/_card.html
+msgid "From %(name)s. Better Volunteer has not checked this day; you sign up on their page."
+msgstr ""
+
+#: apps/external/templates/external/_card.html
+msgid "See it on %(name)s"
+msgstr ""
+
+#: apps/external/templates/external/_section.html
+msgid "Listed elsewhere"
+msgstr ""
+
+#: apps/external/templates/external/_section.html
+msgid "These days come from organisations’ own calendars and from public sources such as the National Park Service. They are not posted on Better Volunteer: you sign up with the organiser, and hours you log for them wait for the organisation to verify them."
+msgstr ""

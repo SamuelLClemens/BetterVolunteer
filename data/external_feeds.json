@@ -1,8 +1,9 @@
 {
   "_status": "ON since 2026-11-14 by the founder's decision (items 45 to 50); counsel's written answers to follow (legal items 45, 47 to 49, 61 to 66 in docs/PLAN.md)",
-  "_about": "Days listed from an organisation's own calendar address (slice R1b, apps/external). enabled is the switch: false hides everything (dashboard form, Calendar and Explore layer, the refresh command does nothing). nps_enabled is the separate switch for the National Park Service events feed (US, public data, apps/external/nps.py): false means no request is made and nothing from it is listed. The limits protect the site and the organisation's server; every number is a draft.",
+  "_about": "Days listed from an organisation's own calendar address (slice R1b, apps/external) and dated volunteer opportunities from public-data sources (apps/external/providers.py; sources and verdicts in docs/opportunity-sources.md). enabled is the switch: false hides everything (dashboard form, Calendar, Find and the calendar feed; the refresh command does nothing). nps_enabled (National Park Service events API) and nycparks_enabled (NYC Parks events on NYC Open Data) are the separate switches of the US public-data sources: false means no request is made and nothing from that source is listed. A public-data source is read once every provider_refresh_hours (about weekly) by the daily refresh job. Entries from public-data sources go live under legal item 60 by the owner's decision of 2026-12-02 (names, dates, places, links and our own one-line words; never a copied description). The limits protect the site and the source's server; every number is a draft.",
   "enabled": true,
   "nps_enabled": true,
+  "nycparks_enabled": true,
   "max_bytes": 1000000,
   "timeout_seconds": 10,
   "max_redirects": 3,
@@ -11,6 +12,7 @@
   "max_instances_per_event": 60,
   "horizon_days": 180,
   "refresh_hours": 20,
+  "provider_refresh_hours": 156,
   "manual_refresh_minutes": 15,
   "add_tries_per_hour": 5,
   "delete_after_days": 30,
