@@ -78,4 +78,4 @@ For the owner (partner inquiries, free tier only):
 7. Magen David Adom: the blood station schedule.
 8. Leket Israel: the field day schedule.
 9. Defect X1: put the NPS key into the `bv-refresh-feeds` job (owner action, `docs/OPS.md`).
-10. oneday: written approval to list its open days (title, date, time, city, link), under sections 2.2 and 3.2 of its terms; worth sending only once it lists upcoming days.
+10. oneday: written approval to list its open days (title, date, time, city, link), under sections 2.2 and 3.2 of its terms. Owner decision: send now, or wait until it lists upcoming days (recommended).
