@@ -434,3 +434,10 @@ After a Reset, in the sandbox where `donation_pledges_enabled` is forced on. Not
 3. Sign in as Bea and open Giving pledges. Expected: "Pledged: nothing has been received yet" and "A donation buys nothing"; no Pay control.
 4. As Sol, choose the pledge and the action "Mark received outside the site". Open the cafe page. Expected: the chip "Supports Better Volunteer", no amount.
 5. Repeat with "Show our name" unticked. Expected: never named.
+
+## A gift card amount (BZ6)
+In the sandbox, where `gift_amounts_enabled` is forced on and a made-up cap of 100 a year applies. Production keeps no cap, so no card reaches anyone there.
+1. Sign in as Bea, press Giving pledges, Make a pledge, choose "Gift cards", a face value of 25 and a total of 2010, then Save and Send to staff. Expected: the list says 80 cards and 10 left over.
+2. As Sol (staff), approve it in `/en/admin/giving/givingpledge/`. Expected: an offer of kind gift card appears in the Offers admin with 80 units.
+3. Sign in as a member with a level that fits, open Rewards after the daily job (or Reset). Expected: at most a few cards held at a time, never two for one member, and no card for an account under 18 or in benefits-safe mode.
+4. As Bea, press Change and edit the total. Expected: refused, "withdraw it and make a new pledge"; editing only the title sends it back to staff.

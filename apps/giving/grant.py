@@ -1,6 +1,7 @@
 """A free item or service for every member at a level (BZ5): an approved item or service pledge becomes one open `benefits.Offer` (the whole stock claimable at once, first come first served, one per member, a size picked from the business's own list). The pledge is read here and only here: the engine, gate and wall never read it (rule 8). No amount, rate or hour is stored or read."""
 
 from datetime import datetime, time, timedelta
+from decimal import Decimal
 
 from django.core.exceptions import ValidationError
 from django.db import transaction
@@ -15,8 +16,12 @@ from apps.rewards.scan import CURRENCY
 from . import config
 
 KINDS = ("item", "service")
+GIFT = "gift_card"  # BZ6: paced, the cards counted from a total and a face value
 COUNTED = ("held", "claimed", "redeemed")  # units of a size that are gone from its stock
-LOCKED = ("kind", "units", "audience", "level", "metro", "starts_on", "ends_on")
+LOCKED = (
+    "kind", "units", "audience", "level", "metro", "starts_on", "ends_on",
+    "face_value_minor", "total_minor",
+)  # fmt: skip
 
 
 def _day_start(day):
@@ -40,7 +45,8 @@ def refuse_rule_change(pledge, fields, options):
 
 def make_offer(pledge, staff, now=None):
     """On approval: make the offer (state approved: staff just approved the pledge), or, for a pledge changed and approved again, put its words back and bring the offer back. Returns the offer, or None while the switch is off or for another kind."""
-    if not config.grants_enabled() or pledge.kind not in KINDS:
+    gift = pledge.kind == GIFT
+    if not (config.gift_enabled() if gift else config.grants_enabled() and pledge.kind in KINDS):
         return None
     now = now or timezone.now()
     if pledge.offer_id:
@@ -64,16 +70,19 @@ def make_offer(pledge, staff, now=None):
         raise ValidationError("The last day has passed.")
     offer = Offer.objects.create(
         business=pledge.organization, kind=pledge.kind, title=pledge.title, terms=pledge.terms,
-        units=pledge.units, stock=pledge.units, value_per_unit=0,
+        units=pledge.units, stock=pledge.units,
+        value_per_unit=Decimal(pledge.face_value_minor) / 100 if gift else 0,
         currency=CURRENCY[pledge.organization.country], metro=pledge.metro,
         min_level=pledge.level, level_rule="exact" if pledge.audience == "level_exact" else "up",
-        claim_mode="open", starts_at=starts, ends_at=ends,
+        claim_mode="paced" if gift else "open", starts_at=starts, ends_at=ends,
         use_by=ends + timedelta(days=limits.grant_use_by_days), per_member_limit=1,
         state="approved", created_by=pledge.submitted_by, decided_by=staff, decided_at=now,
     )  # fmt: skip
     pledge.offer = offer
     pledge.save(update_fields=["offer"])
-    engine.release(offer, now)  # all of it is claimable at once; a no-op while the engine is off
+    engine.release(
+        offer, now
+    )  # an open offer is all claimable at once; a paced one starts its daily share; a no-op while the engine is off
     return offer
 
 

@@ -13,3 +13,4 @@ One record for every promise a business makes, staff approval, the level rule an
 - Money donations (BZ8b, OFF, no provider): `pay.py`, `donations.py`, `payviews.py`, `receipt.py`, `Donation`; steps in `docs/DONATE.md`.
 - Notes for the next slices: `NOTES.md`.
 - Donation pledge (BZ8a, OFF): `cadence`, `show_name`, `services.mark_paid` (superuser, outside the site), `public.supports`; switch `donation_pledges_enabled`.
+- Gift card amount (BZ6, OFF): `gift.py` works out the cards and the remainder; `grant.make_offer` makes a paced `gift_card` offer; switch `gift_amounts_enabled`; the cap stays null in production.

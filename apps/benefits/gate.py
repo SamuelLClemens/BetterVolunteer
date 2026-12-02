@@ -139,8 +139,10 @@ def in_area(st, offer):
     return country in (st.home[0], st.last[0])
 
 
-def opens_for(st, offer):
-    """When this member may first receive a unit: higher levels earlier (early_hours of data/rewards.json), counted from the start; the wait is at most half the offer's span, so every level gets a turn."""
+def opens_for(st, offer, cash=False):
+    """When this member may first receive a unit: higher levels earlier (early_hours of data/rewards.json), counted from the start; the wait is at most half the offer's span, so every level gets a turn. A cash-equivalent kind has no early window: hours wait on item 561(c) (BZ6)."""
+    if cash:
+        return offer.starts_at
     wait = timedelta(hours=widest_early_hours() - st.early_hours)
     return offer.starts_at + min(wait, (offer.ends_at - offer.starts_at) / 2)
 
@@ -170,12 +172,12 @@ def refusal(st, offer, now, cnt, units_taken):
         ("not_live", lambda: not live(offer, now)),
         ("not_active", lambda: not st.active),
         ("under_review", lambda: st.under_review),
-        ("minor", lambda: offer.claim_mode == "open" and minors.is_minor(st.user)),
+        ("minor", lambda: (offer.claim_mode == "open" or cash) and minors.is_minor(st.user)),
         ("level", lambda: level_fails(st.level, offer)),
         ("area", lambda: not in_area(st, offer)),
         ("own_business", lambda: on_team(st.user, offer.business)),
         ("benefits_safe", lambda: cash and st.safe),
-        ("early_access", lambda: offer.claim_mode != "open" and now < opens_for(st, offer)),
+        ("early_access", lambda: offer.claim_mode != "open" and now < opens_for(st, offer, cash)),
         ("offer_limit", lambda: units_taken >= offer.per_member_limit),
         ("monthly_cap", lambda: cnt.month >= st.monthly_claims),
         ("cash_cap", lambda: cash and not cash_room(cnt, offer)),
@@ -197,7 +199,12 @@ def interest(cnt, offer):
 
 
 def member_key(st, cnt, offer):
-    """The allocation order, fixed and never random (docs/VISION.md 11.4): fewer benefits received in the window first, then more verified minutes in it, then the higher level, then home area before last volunteer area, then more past claims in the offer's categories, then the earlier account."""
+    """The allocation order, fixed and never random (docs/VISION.md 11.4): fewer benefits received in the window first (a cash kind stops there and takes the earlier account), then more verified minutes in it, then the higher level, then home area before last volunteer area, then more past claims in the offer's categories, then the earlier account."""
+    if offer.kind in config.settings().cash_kinds:
+        return (
+            cnt.recent,
+            st.user.pk,
+        )  # BZ6: no hours in a cash kind's order until item 561(c) is answered
     return (
         cnt.recent,
         -st.recent_minutes,

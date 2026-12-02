@@ -51,7 +51,7 @@ msgstr "Уровень"
 
 #: apps/giving/forms.py
 msgid "A level is a number of verified volunteer hours that decides who may claim. It is never a price."
-msgstr "Уровень — это число подтверждённых часов волонтёрства, которое определяет, кто может получить. Это никогда не цена."
+msgstr "Уровень - это число подтверждённых часов волонтёрства, которое определяет, кто может получить. Это никогда не цена."
 
 #: apps/giving/forms.py
 msgid "Where is it for?"
@@ -383,4 +383,16 @@ msgstr ""
 
 #: apps/giving/templates/giving/manage.html
 msgid "A donation buys nothing: no offer, rank or support changes with it."
+msgstr ""
+
+#: apps/giving/templates/giving/manage.html
+msgid "You hand each card over yourself, from your own cards or a named card list. Better Volunteer stores no card number or code, and no card reaches a member until the owner sets a yearly cap."
+msgstr ""
+
+#: apps/giving/templates/giving/manage.html
+msgid "%(total)s in gift cards of %(face)s: %(cards)s cards."
+msgstr ""
+
+#: apps/giving/templates/giving/manage.html
+msgid "%(rest)s is left over and buys no whole card."
 msgstr ""
