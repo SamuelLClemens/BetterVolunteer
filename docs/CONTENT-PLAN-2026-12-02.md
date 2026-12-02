@@ -24,8 +24,8 @@ So every listing a visitor will trust starts with one approved nonprofit. Nothin
 
 ## Who to ask first
 
-- Cities: the launch metros the owner confirmed on 2026-11-13 (`data/supply.json` `launch_metros`): New York City and Boston; Tel Aviv-Yafo and Jerusalem.
-- Candidates: the volunteer hosts in `docs/SEED-RESEARCH-2026-12.md` sections 2.2 (United States) and 2.3 (Israel). Start with those that publish a dated or recurring schedule (13 of 20 in the United States, 2 of 19 in Israel, as measured there), because they can post a real day in their first session.
+- Cities: the launch metros in `data/supply.json` (`launch_metros`): New York City and Boston; Tel Aviv-Yafo and Jerusalem.
+- Candidates: the volunteer hosts in `docs/SEED-RESEARCH-2026-12.md` sections 2.2 (United States) and 2.3 (Israel). Start with those that publish a dated or recurring schedule (13 of 20 in the United States and 2 of 19 in-person in Israel, by the tallies there), because they can post a real day in their first session.
 - The staff shortlist (`manage.py metro_shortlist`, `apps/orgs/shortlist.py`) ranks registered nonprofits in a metro and sends nothing; it can add names beyond the research list.
 
 ## Owner decisions to check before the first message
