@@ -29,9 +29,30 @@
   gap: 0 var(--s-4);
 }
 
+/* A hairline sets the language and country choices apart from the page links. */
 .footer-langs {
   gap: 0 var(--s-2);
-  margin-block-start: var(--s-3);
+  max-inline-size: 36rem;
+  margin: var(--s-5) auto 0;
+  padding-block-start: var(--s-3);
+  border-block-start: 1px solid var(--border);
+}
+
+.footer-links a,
+.footer-langs a,
+.footer-market .countries-link a {
+  text-decoration: none;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible,
+.footer-langs a:hover,
+.footer-langs a:focus-visible,
+.footer-market .countries-link a:hover,
+.footer-market .countries-link a:focus-visible {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .footer-links a,
@@ -73,7 +94,6 @@
 
 .footer-market .countries-link a {
   color: var(--text-muted);
-  text-decoration: underline;
 }
 
 .footer-market button {

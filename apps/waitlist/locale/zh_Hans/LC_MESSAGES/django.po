@@ -134,10 +134,6 @@ msgid "The entry was removed, or it was not confirmed in time and was deleted. Y
 msgstr "该条目已被移除，或未能及时确认而被删除。你可以重新加入候补名单。"
 
 #: apps/waitlist/templates/waitlist/join.html
-msgid "Better Volunteer is opening in Israel and the United States, a few places at a time. Leave your address and we will invite you when there is room for you."
-msgstr "Better Volunteer 正在以色列和美国开放，每次开放少量名额。留下你的地址，待有名额时我们会邀请你。"
-
-#: apps/waitlist/templates/waitlist/join.html
 msgid "Leave this field empty"
 msgstr "请将此字段留空"
 
@@ -202,14 +198,6 @@ msgid "Check your email"
 msgstr "查看你的电子邮件"
 
 #: apps/waitlist/templates/waitlist/thanks.html
-msgid "Thank you. We are sending one email with a link; your place on the list counts once you open it and press the button. It usually arrives within minutes, and on busy days it can take a few days. Look in your spam folder too."
-msgstr "感谢你。我们正在发送一封含有链接的电子邮件；你打开并按下按钮后，名额才算生效。通常几分钟内即可送达，繁忙时可能需要几天。也请查看你的垃圾邮件文件夹。"
-
-#: apps/waitlist/templates/waitlist/thanks.html
-msgid "If you typed the address wrongly, or the email never comes, you can remove the address and join again."
-msgstr "如果你输错了地址，或始终未收到邮件，可以删除该地址后重新加入。"
-
-#: apps/waitlist/templates/waitlist/thanks.html
 msgid "Remove an address"
 msgstr "删除一个地址"
 
@@ -272,3 +260,15 @@ msgstr "此邀请链接已失效"
 #: apps/waitlist/templates/waitlist/invite_expired.html
 msgid "Invitation links work for a limited time. If you are still on the waiting list, you stay on it, and we will invite you again when there is room."
 msgstr "邀请链接的有效期有限。如果你仍在候补名单上，你将保留在名单上，待有名额时我们会再次邀请你。"
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "We are opening in Israel and the United States a few spots at a time. Leave your email, and we will invite you as soon as there is room."
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Thanks! We just sent you one email with a link. Open it and press the button to hold your spot on the list. It usually arrives within minutes, but on busy days it can take a few days. Check your spam folder too."
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Typed the wrong address, or the email never came? Remove the address and join again."
+msgstr ""

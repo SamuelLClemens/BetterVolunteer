@@ -38,24 +38,12 @@ msgid "Get verified"
 msgstr "Seja verificado"
 
 #: apps/pages/templates/pages/home.html
-msgid "Your location and the organizer confirm your hours."
-msgstr "Sua localização e o organizador confirmam suas horas."
-
-#: apps/pages/templates/pages/home.html
-msgid "Get rewarded"
-msgstr "Seja recompensado"
-
-#: apps/pages/templates/pages/home.html
 msgid "Join the revolution"
 msgstr "Junte-se à revolução"
 
 #: apps/pages/templates/pages/businesses.html
 msgid "For businesses"
 msgstr "Para empresas"
-
-#: apps/pages/templates/pages/businesses.html
-msgid "Reward volunteers in your community and be seen doing it."
-msgstr "Recompense os voluntários da sua comunidade e seja reconhecido por isso."
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Register your business"
@@ -94,28 +82,12 @@ msgid "What your nonprofit gets"
 msgstr "O que sua organização ganha"
 
 #: apps/pages/templates/pages/nonprofits.html
-msgid "Fuller volunteer days"
-msgstr "Dias de voluntariado mais cheios"
-
-#: apps/pages/templates/pages/nonprofits.html
-msgid "People nearby find your volunteer days on the map and the calendar and join in one tap."
-msgstr "Pessoas próximas encontram seus dias de voluntariado no mapa e no calendário e participam com um toque."
-
-#: apps/pages/templates/pages/nonprofits.html
 msgid "Hours verified for you"
 msgstr "Horas verificadas por você"
 
 #: apps/pages/templates/pages/nonprofits.html
-msgid "Volunteers check in by location or QR code, so hours arrive filled in and you confirm them in one tap."
-msgstr "Os voluntários registram presença por localização ou código QR, então as horas chegam preenchidas e você as confirma com um toque."
-
-#: apps/pages/templates/pages/nonprofits.html
 msgid "Volunteers who come back"
 msgstr "Voluntários que voltam"
-
-#: apps/pages/templates/pages/nonprofits.html
-msgid "Every verified hour raises their level and unlocks rewards from local businesses."
-msgstr "Cada hora verificada eleva o nível deles e desbloqueia recompensas de empresas locais."
 
 #: apps/pages/templates/pages/nonprofits.html
 msgid "Post a volunteer day"
@@ -124,10 +96,6 @@ msgstr "Publique um dia de voluntariado"
 #: apps/pages/templates/pages/nonprofits.html
 msgid "Verify and thank"
 msgstr "Verifique e agradeça"
-
-#: apps/pages/templates/pages/nonprofits.html
-msgid "Confirm hours, rate privately and endorse your best volunteers."
-msgstr "Confirme as horas, avalie em particular e recomende seus melhores voluntários."
 
 #: apps/pages/templates/pages/nonprofits.html
 msgid "Running a business? See what businesses get"
@@ -237,25 +205,9 @@ msgstr "Até você excluir sua conta, assim como o restante do seu registro de h
 msgid "Request an invitation"
 msgstr "Solicitar um convite"
 
-#: apps/pages/templates/pages/_how.html
-msgid "Join a day near you and check in."
-msgstr "Participe de um dia perto de você e faça check-in."
-
-#: apps/pages/templates/pages/_how.html
-msgid "Every verified hour levels you up and unlocks rewards."
-msgstr "Cada hora verificada faz você subir de nível e desbloqueia recompensas."
-
 #: apps/pages/templates/pages/_volunteer_link.html
 msgid "Looking to volunteer? Tell me when days open near me"
 msgstr "Quer fazer voluntariado? Avise-me quando houver dias abertos perto de mim"
-
-#: apps/pages/templates/pages/businesses.html
-msgid "Tell us about your business and we will email you when your place is ready."
-msgstr "Conte-nos sobre a sua empresa e enviaremos um e-mail quando a sua vaga estiver pronta."
-
-#: apps/pages/templates/pages/home.html
-msgid "Volunteer near you. Get thanked by local businesses."
-msgstr "Faça voluntariado perto de você. Seja agradecido por empresas locais."
 
 #: apps/pages/templates/pages/home.html
 msgid "Find a volunteer day near you"
@@ -264,18 +216,6 @@ msgstr "Encontre um dia de voluntariado perto de você"
 #: apps/pages/templates/pages/home.html
 msgid "Tell me when days open near me"
 msgstr "Avise-me quando houver dias abertos perto de mim"
-
-#: apps/pages/templates/pages/home.html
-msgid "Post days. Verify hours."
-msgstr "Publique dias. Verifique horas."
-
-#: apps/pages/templates/pages/home.html
-msgid "Thank local volunteers with rewards."
-msgstr "Agradeça voluntários locais com recompensas."
-
-#: apps/pages/templates/pages/nonprofits.html
-msgid "Tell us about your nonprofit and we will email you when your place is ready."
-msgstr "Conte-nos sobre a sua organização e enviaremos um e-mail quando a sua vaga estiver pronta."
 
 #: apps/pages/templates/pages/privacy.html
 msgid "This page says what we do with your phone's location and how we count visits. The other parts of our privacy notice are still being reviewed and will be added here."
@@ -294,28 +234,8 @@ msgid "off for every Active member, every time they pay"
 msgstr "de desconto para cada membro Ativo, em cada pagamento"
 
 #: apps/pages/templates/pages/_offer.html
-msgid "Your cashier scans the member's card with a phone, or types its code, and records the discount. Typing the purchase total is optional."
-msgstr "Seu caixa escaneia o cartão do membro com um celular, ou digita o código, e registra o desconto. Digitar o total da compra é opcional."
-
-#: apps/pages/templates/pages/_offer.html
-msgid "You show on Perks near me, with your address on a map, once we approve your business."
-msgstr "Você aparece em Benefícios perto de mim, com seu endereço em um mapa, depois que aprovarmos sua empresa."
-
-#: apps/pages/templates/pages/_offer.html
-msgid "The discount is your own price reduction at the till. Better Volunteer takes no part in the sale and no share of it."
-msgstr "O desconto é a sua própria redução de preço no caixa. O Better Volunteer não participa da venda nem recebe qualquer parte dela."
-
-#: apps/pages/templates/pages/_offer.html
-msgid "No fee, no app and no contract. You may end the pledge at any time, and the discounts already recorded stay in your history."
-msgstr "Sem taxa, sem app e sem contrato. Você pode encerrar o compromisso a qualquer momento, e os descontos já registrados permanecem no seu histórico."
-
-#: apps/pages/templates/pages/_offer.html
 msgid "Active means %(hours)s verified volunteer hours in the last %(days)s days. You see a member's level and whether they are Active, never a name."
 msgstr "Ativo significa %(hours)s horas de voluntariado verificadas nos últimos %(days)s dias. Você vê o nível de um membro e se ele está Ativo, nunca o nome."
-
-#: apps/pages/templates/pages/businesses.html
-msgid "Active members show a member card at your counter. You take the discount, and they find you on Perks near me."
-msgstr "Membros Ativos mostram um cartão de membro no seu balcão. Você concede o desconto, e eles encontram você em Benefícios perto de mim."
 
 #: apps/pages/templates/pages/businesses.html
 msgid "Become a founding partner"
@@ -336,10 +256,6 @@ msgstr "Organizações listadas"
 #: apps/pages/templates/pages/businesses.html
 msgid "People on the waiting list"
 msgstr "Pessoas na lista de espera"
-
-#: apps/pages/templates/pages/businesses.html
-msgid "Counted on the live site. A person on the list has asked to be invited; it is not a promise to visit any business."
-msgstr "Contado no site ao vivo. Uma pessoa na lista pediu para ser convidada; não é uma promessa de visitar nenhuma empresa."
 
 #: apps/pages/templates/pages/businesses.html
 msgid "How it looks"
@@ -414,10 +330,6 @@ msgid "A member shows their card at the counter and your cashier records the dis
 msgstr "Um membro mostra o cartão no balcão e seu caixa registra o desconto."
 
 #: apps/pages/templates/pages/businesses.html
-msgid "Tell us about your business. We will invite you when there is room for you."
-msgstr "Conte-nos sobre a sua empresa. Convidaremos você quando houver vaga."
-
-#: apps/pages/templates/pages/businesses.html
 msgid "Give volunteers %(percent)s off and be seen doing it"
 msgstr "Dê %(percent)s de desconto aos voluntários e seja visto fazendo isso"
 
@@ -434,52 +346,12 @@ msgid "Find your nonprofit"
 msgstr "Encontrar sua organização"
 
 #: apps/pages/templates/pages/nonprofits.html
-msgid "Find your nonprofit in the official register, claim its page and post volunteer days."
-msgstr "Encontre sua organização no registro oficial, reivindique a página e publique dias de voluntariado."
-
-#: apps/pages/templates/pages/nonprofits.html
-msgid "Every nonprofit in the official registers is already listed. Find yours, claim its page and post volunteer days."
-msgstr "Todas as organizações dos registros oficiais já estão listadas. Encontre a sua, reivindique a página e publique dias de voluntariado."
-
-#: apps/pages/templates/pages/nonprofits.html
 msgid "Search"
 msgstr "Buscar"
 
 #: apps/pages/templates/pages/nonprofits.html
-msgid "Search the official register of your country. Your nonprofit is probably already listed."
-msgstr "Pesquise no registro oficial do seu país. Sua organização provavelmente já está listada."
-
-#: apps/pages/templates/pages/nonprofits.html
 msgid "Claim it"
 msgstr "Reivindicar"
-
-#: apps/pages/templates/pages/nonprofits.html
-msgid "Add your nonprofit by hand. We review every new organization before its page is public."
-msgstr "Adicione sua organização manualmente. Analisamos cada nova organização antes que a página seja pública."
-
-#: apps/pages/templates/pages/nonprofits.html
-msgid "Set the place, the time and how many volunteers you need. Repeat it every week or month if you like."
-msgstr "Defina o local, o horário e quantos voluntários você precisa. Repita toda semana ou todo mês, se quiser."
-
-#: apps/pages/templates/pages/nonprofits.html
-msgid "Not in a register? A nonprofit that is not listed can still register by hand."
-msgstr "Não está em um registro? Uma organização que não está listada ainda pode se cadastrar manualmente."
-
-#: apps/pages/templates/pages/nonprofits.html
-msgid "Create your account, then register your nonprofit. We review every new organization before its page is public."
-msgstr "Crie sua conta e depois cadastre sua organização. Analisamos cada nova organização antes que a página seja pública."
-
-#: apps/pages/templates/pages/nonprofits.html
-msgid "Choose “I work here”. The register fills in your name, city and %(number)s. We review every claim before the page is handed to you."
-msgstr "Escolha “Trabalho aqui”. O registro preenche seu nome, cidade e %(number)s. Analisamos cada solicitação antes de entregar a página a você."
-
-#: apps/pages/templates/pages/_registers.html
-msgid "Every organization in the official register (%(country)s) already has a page here. Better Volunteer has not checked these entries. Find yours, or browse by state or city."
-msgstr "Cada organização do registro oficial (%(country)s) já tem uma página aqui. O Better Volunteer não verificou estes registros. Encontre a sua ou navegue por estado ou cidade."
-
-#: apps/pages/templates/pages/home.html
-msgid "Want to volunteer now? See other places to look"
-msgstr "Quer fazer voluntariado agora? Veja outros lugares para procurar"
 
 #: apps/pages/templates/pages/other_opportunities.html
 msgid "Other volunteer opportunities"
@@ -608,10 +480,6 @@ msgstr "Mensagem recebida"
 #: apps/pages/templates/pages/contact_thanks.html
 msgid "Thank you"
 msgstr "Obrigado"
-
-#: apps/pages/templates/pages/contact_thanks.html
-msgid "We have your message and will answer by email."
-msgstr "Recebemos sua mensagem e responderemos por e-mail."
 
 #: apps/pages/templates/pages/contact_thanks.html
 msgid "Back to the home page"
@@ -786,21 +654,153 @@ msgid "Become one of the first local partners"
 msgstr ""
 
 #: apps/pages/templates/pages/home.html
-msgid "Volunteer at a local nonprofit, get your hours verified, climb 20 levels and earn thanks from local businesses. Opening by invitation in Israel and the United States."
-msgstr ""
-
-#: apps/pages/templates/pages/home.html
-msgid "Every verified hour moves you up 20 levels and unlocks rewards from businesses near you."
-msgstr ""
-
-#: apps/pages/templates/pages/home.html
 msgid "Be among the first volunteers"
-msgstr ""
-
-#: apps/pages/templates/pages/home.html
-msgid "Better Volunteer opens by invitation in Israel and the United States while the first nonprofits and businesses join. Ask now and we will email you when your place is ready."
 msgstr ""
 
 #: apps/pages/templates/pages/nonprofits.html
 msgid "Bring your nonprofit in early"
+msgstr ""
+
+#: apps/pages/templates/pages/_how.html
+msgid "Pick a day near you, show up and check in."
+msgstr ""
+
+#: apps/pages/templates/pages/_how.html
+msgid "Your check-in and the organizer confirm your hours."
+msgstr ""
+
+#: apps/pages/templates/pages/_how.html
+msgid "Level up"
+msgstr ""
+
+#: apps/pages/templates/pages/_how.html
+msgid "Your hours carry you up the levels, and local businesses say thank you."
+msgstr ""
+
+#: apps/pages/templates/pages/_offer.html
+msgid "Your cashier scans the card with any phone, or types its code, and records the discount. Adding the purchase total is optional."
+msgstr ""
+
+#: apps/pages/templates/pages/_offer.html
+msgid "Once we approve your business, you appear on Perks near me, with your address on the map."
+msgstr ""
+
+#: apps/pages/templates/pages/_offer.html
+msgid "The discount comes off your own price at the register. Better Volunteer takes no part in the sale and no share of it."
+msgstr ""
+
+#: apps/pages/templates/pages/_offer.html
+msgid "No fee, no app, no contract. Stop whenever you like. Discounts you already recorded stay in your history."
+msgstr ""
+
+#: apps/pages/templates/pages/_registers.html
+msgid "Every organization in the official register (%(country)s) already has a page here. We show each entry as the register lists it and have not checked it ourselves. Find yours, or browse by state or city."
+msgstr ""
+
+#: apps/pages/templates/pages/businesses.html
+msgid "Thank the volunteers in your community with a discount, and let them find you."
+msgstr ""
+
+#: apps/pages/templates/pages/businesses.html
+msgid "Active volunteers show their member card at your counter and get the discount. In return, they find you on Perks near me."
+msgstr ""
+
+#: apps/pages/templates/pages/businesses.html
+msgid "Live numbers from the site. Someone on the list has asked for an invitation. That is not a promise to visit any business."
+msgstr ""
+
+#: apps/pages/templates/pages/businesses.html
+msgid "Tell us about your business, and we will invite you as soon as there is room."
+msgstr ""
+
+#: apps/pages/templates/pages/businesses.html
+msgid "Tell us about your business, and we will email you when your spot is ready."
+msgstr ""
+
+#: apps/pages/templates/pages/contact_thanks.html
+msgid "We got your message and will reply by email."
+msgstr ""
+
+#: apps/pages/templates/pages/home.html
+msgid "Volunteer near you, get your hours verified and climb 20 levels. Local businesses thank the people who show up. Opening by invitation in Israel and the United States."
+msgstr ""
+
+#: apps/pages/templates/pages/home.html
+msgid "Volunteer near you. Local businesses say thank you."
+msgstr ""
+
+#: apps/pages/templates/pages/home.html
+msgid "Your verified hours carry you up 20 levels, and businesses near you thank the volunteers who keep showing up."
+msgstr ""
+
+#: apps/pages/templates/pages/home.html
+msgid "Post volunteer days and confirm hours"
+msgstr ""
+
+#: apps/pages/templates/pages/home.html
+msgid "Thank the volunteers in your neighborhood"
+msgstr ""
+
+#: apps/pages/templates/pages/home.html
+msgid "Want to volunteer today? Here are other places to look"
+msgstr ""
+
+#: apps/pages/templates/pages/home.html
+msgid "Better Volunteer opens by invitation in Israel and the United States while our first nonprofits and businesses come on board. Ask now, and we will email you when your spot is ready."
+msgstr ""
+
+#: apps/pages/templates/pages/nonprofits.html
+msgid "Your nonprofit is probably already listed. Claim its page, post volunteer days and confirm hours in one tap."
+msgstr ""
+
+#: apps/pages/templates/pages/nonprofits.html
+msgid "Your nonprofit is probably already here. Find it, claim the page and start posting volunteer days."
+msgstr ""
+
+#: apps/pages/templates/pages/nonprofits.html
+msgid "Search your country's official register by name or number."
+msgstr ""
+
+#: apps/pages/templates/pages/nonprofits.html
+msgid "Add your nonprofit by hand. We check every new organization before its page goes live."
+msgstr ""
+
+#: apps/pages/templates/pages/nonprofits.html
+msgid "Set the place, the time and how many people you need. Repeat it weekly or monthly if you like."
+msgstr ""
+
+#: apps/pages/templates/pages/nonprofits.html
+msgid "Confirm hours in one tap and endorse the volunteers who stand out."
+msgstr ""
+
+#: apps/pages/templates/pages/nonprofits.html
+msgid "Not in the register? You can still add your nonprofit by hand."
+msgstr ""
+
+#: apps/pages/templates/pages/nonprofits.html
+msgid "More hands on your days"
+msgstr ""
+
+#: apps/pages/templates/pages/nonprofits.html
+msgid "People nearby find your volunteer days and sign up in one tap."
+msgstr ""
+
+#: apps/pages/templates/pages/nonprofits.html
+msgid "Volunteers check in by location or QR code, so their hours arrive filled in. You confirm them in one tap."
+msgstr ""
+
+#: apps/pages/templates/pages/nonprofits.html
+msgid "Levels and thank-yous from local businesses give people a reason to come back."
+msgstr ""
+
+#: apps/pages/templates/pages/nonprofits.html
+msgid "Create your account, then register your nonprofit. We check every new organization before its page goes live."
+msgstr ""
+
+#: apps/pages/templates/pages/nonprofits.html
+msgid "Tell us about your nonprofit, and we will email you when your spot is ready."
+msgstr ""
+
+#: apps/pages/templates/pages/nonprofits.html
+msgid "Tap “I work here”. The register fills in your name, city and %(number)s. We check every claim before we hand you the page."
 msgstr ""

@@ -7,7 +7,7 @@
 {% block main_class %}auth waitlist{% endblock %}
 {% block content %}
 <h1>{% translate "Check your email" %}</h1>
-<p class="auth-intro">{% translate "Thank you. We are sending one email with a link; your place on the list counts once you open it and press the button. It usually arrives within minutes, and on busy days it can take a few days. Look in your spam folder too." %}</p>
-<p>{% translate "If you typed the address wrongly, or the email never comes, you can remove the address and join again." %}</p>
+<p class="auth-intro">{% translate "Thanks! We just sent you one email with a link. Open it and press the button to hold your spot on the list. It usually arrives within minutes, but on busy days it can take a few days. Check your spam folder too." %}</p>
+<p>{% translate "Typed the wrong address, or the email never came? Remove the address and join again." %}</p>
 <div class="actions"><a class="btn btn-outline" href="{% url 'waitlist:remove' %}">{% translate "Remove an address" %}</a><a class="btn btn-ghost" href="{% url 'pages:home' %}">{% translate "Back to the home page" %}</a></div>
 {% endblock %}

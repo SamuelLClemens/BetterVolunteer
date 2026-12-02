@@ -134,10 +134,6 @@ msgid "The entry was removed, or it was not confirmed in time and was deleted. Y
 msgstr "تمت إزالة الإدخال، أو لم يُؤكَّد في الوقت المحدد فحُذف. يمكنك الانضمام إلى قائمة الانتظار مجدداً."
 
 #: apps/waitlist/templates/waitlist/join.html
-msgid "Better Volunteer is opening in Israel and the United States, a few places at a time. Leave your address and we will invite you when there is room for you."
-msgstr "يفتح Better Volunteer أبوابه في إسرائيل والولايات المتحدة، بعدد محدود من الأماكن في كل مرة. اترك عنوانك وسندعوك عندما يتوفر مكان لك."
-
-#: apps/waitlist/templates/waitlist/join.html
 msgid "Leave this field empty"
 msgstr "اتركوا هذا الحقل فارغاً"
 
@@ -202,14 +198,6 @@ msgid "Check your email"
 msgstr "تحقّق من بريدك الإلكتروني"
 
 #: apps/waitlist/templates/waitlist/thanks.html
-msgid "Thank you. We are sending one email with a link; your place on the list counts once you open it and press the button. It usually arrives within minutes, and on busy days it can take a few days. Look in your spam folder too."
-msgstr "شكراً لك. نرسل رسالة واحدة تحتوي على رابط؛ ولا يُحتسب مكانك في القائمة إلا بعد فتحه والضغط على الزر. تصل الرسالة عادةً خلال دقائق، وقد تستغرق بضعة أيام في الأيام المزدحمة. تحقّق من مجلد الرسائل غير المرغوب فيها أيضاً."
-
-#: apps/waitlist/templates/waitlist/thanks.html
-msgid "If you typed the address wrongly, or the email never comes, you can remove the address and join again."
-msgstr "إذا كتبت العنوان بشكل خاطئ، أو لم تصل الرسالة أبداً، يمكنك حذف العنوان والانضمام مجدداً."
-
-#: apps/waitlist/templates/waitlist/thanks.html
 msgid "Remove an address"
 msgstr "حذف عنوان"
 
@@ -272,3 +260,15 @@ msgstr "لم يعد رابط الدعوة هذا يعمل"
 #: apps/waitlist/templates/waitlist/invite_expired.html
 msgid "Invitation links work for a limited time. If you are still on the waiting list, you stay on it, and we will invite you again when there is room."
 msgstr "روابط الدعوة صالحة لمدة محدودة. إذا كنت ما زلت في قائمة الانتظار، فستبقى فيها، وسندعوك مجدداً عندما يتوفر مكان."
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "We are opening in Israel and the United States a few spots at a time. Leave your email, and we will invite you as soon as there is room."
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Thanks! We just sent you one email with a link. Open it and press the button to hold your spot on the list. It usually arrives within minutes, but on busy days it can take a few days. Check your spam folder too."
+msgstr ""
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Typed the wrong address, or the email never came? Remove the address and join again."
+msgstr ""

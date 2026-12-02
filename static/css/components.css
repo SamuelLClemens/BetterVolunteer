@@ -21,14 +21,14 @@
   overflow: hidden;
   background-color: var(--surface-2);
   background:
-    radial-gradient(28rem 12rem at 100% 0, color-mix(in oklab, var(--c-orange) 30%, transparent), transparent 70%),
+    radial-gradient(28rem 12rem at 100% 0, color-mix(in oklab, var(--tone, var(--c-orange)) 30%, transparent), transparent 70%),
     linear-gradient(180deg, color-mix(in oklab, var(--tone, var(--c-teal)) 24%, var(--surface)), var(--surface));
   color: var(--text);
   border-end-start-radius: var(--radius-lg);
   border-end-end-radius: var(--radius-lg);
 }
 
-/* The world from the logo, rising behind the heading */
+/* The world from the logo, rising behind the heading, tinted with the page's own track colour */
 .page-head::after {
   content: "";
   position: absolute;
@@ -39,7 +39,7 @@
   block-size: 13rem;
   background:
     radial-gradient(circle at 32% 28%, color-mix(in oklab, var(--c-white) 70%, transparent), transparent 38%),
-    radial-gradient(circle, color-mix(in oklab, var(--c-sky) 38%, transparent), color-mix(in oklab, var(--c-sky-deep) 16%, transparent));
+    radial-gradient(circle, color-mix(in oklab, var(--tone, var(--c-sky)) 42%, transparent), color-mix(in oklab, var(--tone, var(--c-sky-deep)) 18%, transparent));
   border-radius: 50%;
   pointer-events: none;
 }
