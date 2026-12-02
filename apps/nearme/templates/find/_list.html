@@ -1,7 +1,7 @@
 {# The opportunities list view: a count, the view switch, the cards (each says why it shows), paging, and with no results the next steps and the save form. #}
 {% load i18n sponsor_slots %}
 <div class="find-bar">
-  <h2 id="results-title" class="near-count" data-near-count>{% blocktranslate trimmed count count=page.total %}{{ count }} opportunity{% plural %}{{ count }} opportunities{% endblocktranslate %}</h2>
+  <h2 id="results-title" class="near-count" data-near-count>{% if elsewhere_first %}{% translate "Posted on Better Volunteer" %}{% else %}{% blocktranslate trimmed count count=page.total %}{{ count }} opportunity{% plural %}{{ count }} opportunities{% endblocktranslate %}{% endif %}</h2>
   <nav class="tabs" aria-label="{% translate 'View' %}"><a href="{{ find.query }}" aria-current="true">{% translate "List" %}</a><a href="{{ find.query_month }}">{% translate "Month" %}</a><a href="{% url 'events:list' %}">{% translate "Map" %}</a></nav>
 </div>
 {% if find.place %}<p class="help near-place"><bdi>{{ find.place.label }}</bdi></p>{% endif %}
