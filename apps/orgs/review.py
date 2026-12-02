@@ -79,10 +79,10 @@ def rows(org):
         Row(
             "Name",
             org.name,
-            official or "—",
+            official or "-",
             "open" if not found else ("differs" if registry.names_differ(org.name, claim) else "same"),
         ),
-        Row("City", org.city or "—", claim.official_city or "—", _city_verdict(org.city, claim.official_city)),
+        Row("City", org.city or "-", claim.official_city or "-", _city_verdict(org.city, claim.official_city)),
         Row(
             "Country",
             str(names.get(org.country, org.country)),
@@ -90,7 +90,7 @@ def rows(org):
             "same" if org.country == claim.country else "differs",
         ),
         Row(number, claim.identifier, claim.identifier if found else "Not found", "same" if found else "differs"),
-        Row("Register status", "—", standing[claim.state], "same" if claim.state == "matched" else "differs"),
+        Row("Register status", "-", standing[claim.state], "same" if claim.state == "matched" else "differs"),
     ]  # fmt: skip
 
 

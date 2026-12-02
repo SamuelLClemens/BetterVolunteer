@@ -53,7 +53,7 @@ class ClaimDocumentInline(admin.TabularInline):
     def download(self, doc):
         """A link to the staff-only download (the file is never shown inline); gone once the claim is decided."""
         if not doc.stored_as:
-            return f"Deleted {doc.purged_at:%Y-%m-%d}" if doc.purged_at else "—"
+            return f"Deleted {doc.purged_at:%Y-%m-%d}" if doc.purged_at else "-"
         return format_html('<a href="{}">Download</a>', reverse("orgs:proof_file", args=[doc.pk]))
 
 
@@ -105,7 +105,7 @@ class OrganizationAdmin(admin.ModelAdmin):
     def review(self, org):
         """The way into the side-by-side review (L8a): the registration beside what the register says, with Approve and Not approved."""
         if not org.pk:
-            return "—"
+            return "-"
         return format_html(
             '<a href="{}">Open the review screen</a>', reverse("orgs:review", args=[org.pk])
         )
@@ -139,7 +139,7 @@ class OrganizationAdmin(admin.ModelAdmin):
     def registry_match(self, org):
         """The register's verdict at registration, with the flags a reviewer looks for first."""
         return (
-            " · ".join(str(flag) for flag in registry.flags(org, conflict=org.has_conflict)) or "—"
+            " · ".join(str(flag) for flag in registry.flags(org, conflict=org.has_conflict)) or "-"
         )
 
     def save_model(self, request, obj, form, change):

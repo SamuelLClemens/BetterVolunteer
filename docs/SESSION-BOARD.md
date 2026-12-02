@@ -1,4 +1,4 @@
-# Session board — Better Volunteer (master session, 2026-12-02)
+# Session board - Better Volunteer (master session, 2026-12-02)
 
 Kept by the master session for this project. Source: the sidebar inventory of 2026-12-02 (67 candidate sessions) checked against `git` (origin/main 419b142e) and `gh`. Status words: finished (merged or answered, nothing left), unresolved (no PR, outcome not verified here), active (open PR or running). Session names are the sidebar titles; ids are in the inventory report, not here. One sub-session, "Better Volunteer: outstanding work", works the non-owner items; no other session starts without the owner.
 

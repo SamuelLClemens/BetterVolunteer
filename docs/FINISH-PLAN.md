@@ -1,4 +1,4 @@
-# Finish plan — 2026-12-01 (what is left before Better Volunteer is finished and polished)
+# Finish plan - 2026-12-01 (what is left before Better Volunteer is finished and polished)
 
 Owner's request (2026-12-01): merge every build once it is complete; list what is left and build as much as possible with close attention to code and data quality; nonprofit pages show as much information as possible in the best display; volunteers stay engaged and enjoy using the site; a standing board of experts reviews design and user experience. The legal review and the nonprofit tax-status plan are set aside for this round (owner, 2026-12-01); they stay with Omer Hanegbi or Omri Siri and `docs/ENTITY.md`.
 
@@ -7,7 +7,7 @@ Owner's request (2026-12-01): merge every build once it is complete; list what i
 - PR 250 (Neon quota: the crawler that ignores robots.txt kept off the database) merged 2026-12-01 as 3358dddd; it ships with the next daily deploy at 04:23 UTC.
 - The expert audit of 2026-12-01 found five requirements not or only partly met and split the fixes into packages A to E. Its report is `docs/AUDIT-2026-12-01.md` on the branch `claude/docs-audit-base-camp-6f1409` (not yet committed when this plan was written).
 
-## Wave 1 — in flight (sessions started by the audit session; merge order A, B, C, D, E)
+## Wave 1 - in flight (sessions started by the audit session; merge order A, B, C, D, E)
 | Package | Branch | State at 02:20 UTC |
 |---|---|---|
 | Docs: audit report and base camp | `claude/docs-audit-base-camp-6f1409` | edits uncommitted, session idle |
@@ -24,7 +24,7 @@ Merge rule for this wave (every package touches `apps/core/`, so they are stacke
 4. Package E is built behind switches; its deploy and data steps are the owner's, and legal item 85 stays with Omer Hanegbi or Omri Siri.
 5. The project ignores a merge permission relayed between sessions: the owner tells the merging session directly (the audit session is the natural merge captain).
 
-## Wave 2 — next builds (start after wave 1 is merged; at most three sessions at once; Sonnet unless marked Opus)
+## Wave 2 - next builds (start after wave 1 is merged; at most three sessions at once; Sonnet unless marked Opus)
 Volunteer engagement ("fun to use all the time"):
 - V1. Reachable milestones between level 5 and level 10, each with its own moment and the guide character.
 - V2. A "your next day" email inside the daily email ceiling, with an opt-out.
@@ -46,14 +46,14 @@ Code and data hygiene:
 - H2. `docs/SWITCHES.md` lags the data files: regenerate its table from `data/*.json` and add a guard that fails when they disagree.
 - H3. Data cleanliness sweep: duplicate nonprofits, broken links, empty required fields and mixed-script names in the registers, as a staff report first, fixes second.
 
-## Wave 3 — the design and user-experience board (standing, after wave 2's first slices)
+## Wave 3 - the design and user-experience board (standing, after wave 2's first slices)
 Four seats, chosen by the owner on 2026-12-01: user experience and accessibility; visual design; volunteer engagement; nonprofit content. Each round:
 1. Screens at 375 and 1280 px in light and dark, both markets, made with `scripts/shot.py` from the sandbox's seven test people.
 2. Each seat writes findings with a measured value (contrast ratio, tap-target size, steps to complete a task, fields shown versus available) and a severity.
 3. The main session checks the evidence, merges duplicates and turns the result into numbered fix slices.
 4. One round per week until RH1, then one per release.
 
-## Wave 4 — launch (owner-led)
+## Wave 4 - launch (owner-led)
 - B7b follow-up and T1: a translation sweep of every new string (Haiku); Hebrew goes live only after the native review (legal item 44).
 - RH1: the owner's full test round in the sandbox (`docs/TESTING.md`, seven test people, phone and computer), the fixes, and a re-test of each fix.
 - SB1b: the private test website, once the owner approves its cost.

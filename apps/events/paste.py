@@ -52,7 +52,7 @@ MONTH_FIRST = re.compile(
 )
 SLASH = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
 TIME = r"(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)?"
-RANGE = re.compile(rf"\b{TIME}\s*(?:-|–|—|to|until)\s*{TIME}(?!\d)", re.I)
+RANGE = re.compile(rf"\b{TIME}\s*(?:-|–|\u2014|to|until)\s*{TIME}(?!\d)", re.I)
 SPOTS = re.compile(
     r"\b(?:need(?:ed)?|up to|looking for|seeking|(?:we have )?room for)\s+(\d{1,3})\b|\b(\d{1,3})\s+(?:volunteers?|people|helpers?|spots?|places?)\b",
     re.I,
