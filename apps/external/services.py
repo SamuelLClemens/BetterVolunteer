@@ -121,7 +121,7 @@ def listed(market):
             allowed, status="active", expires_at__gt=now, source__enabled=True
         )
         .filter(Q(ends_at__gt=now) | Q(ends_at__isnull=True, starts_at__gt=now - timedelta(days=1)))
-        .select_related("source__org")
+        .select_related("source__org", "organization")
         .order_by("starts_at", "id")
     )
 

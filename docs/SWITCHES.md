@@ -16,7 +16,8 @@ Status refreshed on 2026-12-01 against `data/*.json` and `config/settings/base.p
 | Saved searches and digest | `data/find.json` `saved.enabled` | 116 | On. |
 | Nearby search | `data/nearme.json` `enabled` | none | On. Uses a typed place only, never a browser position. |
 | Messages | `data/messaging.json` `enabled` | none | On. The safety queue (MS1) is merged in pull request 155 and adds no switch. |
-| National Park Service events feed | `data/external_feeds.json` `nps_enabled` | none | On. Its terms and attribution are not yet checked. |
+| National Park Service events feed | `data/external_feeds.json` `nps_enabled` | 47, 60 | On. Live under item 60 by the owner's decision of 2026-12-02; no licence stated (`docs/opportunity-sources.md`). |
+| NYC Parks volunteer events | `data/external_feeds.json` `nycparks_enabled` | 60 | On (pull request for `feat/opportunity-feed`), owner's decision of 2026-12-02; licence question open (`docs/opportunity-sources.md`). |
 | Other opportunities: platform links | `data/external-links.json` `enabled` | 60 | On, merged in pull request 151. |
 | Other opportunities: national days | `data/national-days.json` `enabled` | 59 | On, merged in pull request 151. |
 | Calendar feeds | `data/external_feeds.json` `enabled` | 45 to 50 | On, merged in pull request 152. Tried on 2026-11-16 against two public Google calendars (US and Jewish holidays); a nonprofit's own calendar is not yet tested. |

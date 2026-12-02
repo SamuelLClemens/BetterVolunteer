@@ -14,6 +14,8 @@ SOURCE = Path(__file__).resolve().parent.parent.parent / "data" / "external_feed
 class Settings:
     enabled: bool = False
     nps_enabled: bool = False
+    nycparks_enabled: bool = False
+    provider_refresh_hours: int = 156  # a public-data source is read about once a week (6.5 days, so a daily run lands on day 7)
     max_bytes: int = 1_000_000
     timeout_seconds: int = 10
     max_redirects: int = 3
@@ -49,12 +51,17 @@ def provider_on(name):
 
 
 def providers_on():
-    """The public-data sources this deploy fetches. The Israeli deploy (BV_COUNTRY=IL) never fetches the United States National Park Service; a deploy serving the United States, or both markets, does as before."""
+    """The public-data sources this deploy fetches: those whose switch is on and whose market the deploy serves. A one-country deploy (BV_COUNTRY) never fetches the other country's sources; a deploy serving both markets fetches all."""
     from apps.core import markets  # noqa: PLC0415  (apps.core.markets imports apps.orgs; a module-level import would couple config to the models)
 
-    if markets.instance() == "IL":
-        return []
-    return [name for name in ("nps",) if provider_on(name)]
+    from .providers import PROVIDERS  # noqa: PLC0415
+
+    instance = markets.instance()
+    return [
+        name
+        for name, p in PROVIDERS.items()
+        if provider_on(name) and (not instance or p.market == instance)
+    ]
 
 
 def anything_on():

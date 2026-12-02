@@ -45,14 +45,6 @@ msgstr "在其日历中查看"
 msgid "Listed from %(name)s’s own calendar. Better Volunteer has not checked this day, and hours here are not verified by us."
 msgstr "信息来自 %(name)s 自己的日历。Better Volunteer 未核实这一天，我们也未核实此处的时长。"
 
-#: apps/external/templates/external/_section.html
-msgid "Listed from organisations’ own calendars"
-msgstr "信息来自各组织自己的日历"
-
-#: apps/external/templates/external/_section.html
-msgid "These days are not posted on Better Volunteer. You sign up with the organisation, and the hours are not verified here."
-msgstr "这些日子并非发布在 Better Volunteer 上。您需直接向该组织报名，此处不核实时长。"
-
 #: apps/external/templates/external/feed.html
 msgid "Your calendar"
 msgstr "您的日历"
@@ -129,3 +121,23 @@ msgstr "日历已读取。其即将到来的日子已列出。"
 #: apps/external/views.py
 msgid "Your calendar is no longer listed."
 msgstr "您的日历已不再列出。"
+
+#: apps/external/templates/external/_card.html
+msgid "Log hours (not verified until the organization confirms them)"
+msgstr ""
+
+#: apps/external/templates/external/_card.html
+msgid "From %(name)s. Better Volunteer has not checked this day; you sign up on their page."
+msgstr ""
+
+#: apps/external/templates/external/_card.html
+msgid "See it on %(name)s"
+msgstr ""
+
+#: apps/external/templates/external/_section.html
+msgid "Listed elsewhere"
+msgstr ""
+
+#: apps/external/templates/external/_section.html
+msgid "These days come from organisations’ own calendars and from public sources such as the National Park Service. They are not posted on Better Volunteer: you sign up with the organiser, and hours you log for them wait for the organisation to verify them."
+msgstr ""

@@ -3,7 +3,6 @@
 import hashlib
 import json
 import os
-import re
 from collections import Counter
 from datetime import UTC, date, datetime, timedelta
 from urllib.parse import urlencode
@@ -79,7 +78,6 @@ def parse(text, now, *, horizon_days, max_events, max_instances):
         park = clean(event.get("parkfullname"), 80)
         where = clean(event.get("location"), 100)
         place = ", ".join(p for p in (park, where) if p)[:150]
-        summary = re.sub(r"\s+([.,;:!?])", r"\1", clean(event.get("description"), 300))
         site = str(event.get("sitecode") or "").lower()
         url = safe_url(event.get("infourl")) or safe_url(event.get("regresurl"))
         url = url or (f"{HOME}{site}/" if site.isalnum() else HOME)
@@ -90,7 +88,7 @@ def parse(text, now, *, horizon_days, max_events, max_instances):
                 Day(
                     external_id=hashlib.sha256(f"{uid}|{day}".encode()).hexdigest()[:40],
                     title=title,
-                    summary=summary,
+                    summary="",  # the Service's own description is not kept (our own line is made from the facts)
                     place=place,
                     starts_at=start,
                     ends_at=start + timedelta(days=1),
@@ -98,9 +96,10 @@ def parse(text, now, *, horizon_days, max_events, max_instances):
                     all_day=True,
                     local_date=day,
                     url=url,
+                    org_name=park or LABEL,
+                    time_note=note,
                 )
             )
-            days[-1].time_note = note
     result = Result(days=sorted(days, key=lambda d: (d.starts_at, d.external_id)), dropped=dropped)
     result.seen = len(events)
     return result

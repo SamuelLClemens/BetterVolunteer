@@ -30,10 +30,14 @@ class Day:
     all_day: bool
     local_date: date
     url: str
+    org_name: str = ""  # the organiser a public-data source names (never a person)
+    city: str = ""  # city level only
+    time_note: str = ""  # a start time given without a zone, shown as text
 
     def content(self):
         """What the importer compares to see whether a stored day changed."""
         parts = (self.title, self.summary, self.place, self.starts_at, self.ends_at, self.url)
+        parts += (self.org_name, self.city, self.time_note)
         return hashlib.sha256("|".join(map(str, parts)).encode()).hexdigest()
 
 

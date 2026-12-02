@@ -6,11 +6,30 @@ from datetime import timedelta
 from django.db import transaction
 from django.utils import timezone
 
-from . import config, icsparse, netguard, nps
+from . import config, icsparse, matching, netguard, providers
 from .models import ExternalDay, ExternalSource
 
 logger = logging.getLogger(__name__)
 KEEP_AFTER_LAST_SEEN = timedelta(days=7)
+GRACE = timedelta(days=3)  # a public-data entry outlives one late or failed weekly read
+
+
+def keep_after_last_seen(source):
+    """How long an entry stays once its source stops confirming it: a week for a daily calendar, the read interval plus a grace for a weekly public source."""
+    if source.provider:
+        return timedelta(hours=config.settings().provider_refresh_hours) + GRACE
+    return KEEP_AFTER_LAST_SEEN
+
+
+def blurb(org_name, city, label):
+    """One line in our own words, made only from the entry's facts (never the source's description)."""
+    if org_name and city:
+        line = f"A volunteer day with {org_name} in {city}."
+    elif org_name:
+        line = f"A volunteer day with {org_name}."
+    else:
+        line = f"A volunteer day listed by {label}."
+    return line if len(line) <= 160 else line[:159].rstrip() + "…"
 
 
 def _decode(body):
@@ -23,21 +42,28 @@ def _decode(body):
 def _store(source, parsed, now):
     """Upsert the parsed days (soonest first, up to the cap) and withdraw the active days the source no longer lists."""
     s = config.settings()
+    public = bool(source.provider)
+    names = matching.directory(source.country) if public else {}
+    keep = keep_after_last_seen(source)
     seen = set()
     for day in parsed.days[: s.max_active_days]:
         seen.add(day.external_id)
-        expires = min(
-            (day.ends_at or day.starts_at) + timedelta(days=1), now + KEEP_AFTER_LAST_SEEN
-        )
+        expires = min((day.ends_at or day.starts_at) + timedelta(days=1), now + keep)
+        org_name = matching.scrub(day.org_name)[:120] if public else ""
+        city = matching.scrub(day.city)[:80]
         fields = {
-            "title": day.title,
-            "summary": day.summary,
-            "place": day.place,
+            "title": matching.scrub(day.title)[:120] or "Volunteer day",
+            "summary": "" if public else day.summary,  # a public source's own text is never kept
+            "place": matching.scrub(day.place)[:150],
+            "org_name": org_name,
+            "organization_id": names.get(matching.fold(org_name)) if org_name else None,
+            "city": city,
+            "blurb": blurb(org_name, city, source.display_name) if public else "",
             "starts_at": day.starts_at,
             "ends_at": day.ends_at,
             "timezone": day.timezone,
             "all_day": day.all_day,
-            "time_note": getattr(day, "time_note", ""),
+            "time_note": day.time_note,
             "local_date": day.local_date,
             "original_url": day.url,
             "content_hash": day.content(),
@@ -72,10 +98,11 @@ def refresh(source, now=None):
                 "no_market"
             )  # the site has two markets: another country is never listed
         s = config.settings()
-        if source.provider == "nps":
-            if market != nps.MARKET:
+        if source.provider:
+            provider = providers.get(source.provider)
+            if provider is None or market != provider.market:
                 raise netguard.FetchError("no_market")
-            parsed = nps.fetch_days(now, s)
+            parsed = provider.fetch_days(now, s)
         else:
             parsed = icsparse.parse(
                 _decode(netguard.fetch(source.url)),
@@ -101,28 +128,43 @@ def refresh(source, now=None):
 
 
 def provider_sources():
-    """The public-data sources whose switch is on, made on first use (one row each: US National Park Service)."""
+    """The public-data sources whose switch is on and whose market this deploy serves, made on first use (one row each; apps/external/providers.py)."""
     rows = []
     for name in config.providers_on():
+        p = providers.get(name)
         row, _ = ExternalSource.objects.get_or_create(
-            provider=name,
-            defaults={"url": nps.API, "market": nps.MARKET, "label": nps.LABEL},
+            provider=name, defaults={"url": p.api, "market": p.market, "label": p.label}
         )
         rows.append(row)
     return rows
 
 
-def due(now=None):
-    """Sources to refresh in the daily run: enabled and not tried within the refresh interval; an organisation's calendar only while R1b is on and the organisation is approved, a public-data source only while its own switch is on."""
+def _due(source, now, cutoff, weekly):
+    """A calendar is due after the refresh interval; a public source after a week since its last good read, retried daily after a failure."""
+    if not source.enabled:
+        return False
+    if source.last_try_at is not None and source.last_try_at > cutoff:
+        return False
+    return not source.provider or source.last_ok_at is None or source.last_ok_at <= weekly
+
+
+def due(now=None, force=False):
+    """Sources to refresh in the daily run: enabled and not tried within the refresh interval (a public source: about once a week); an organisation's calendar only while R1b is on and the organisation is approved, a public-data source only while its own switch is on. `force` reads every public source now (by hand, for a check)."""
     now = now or timezone.now()
-    cutoff = now - timedelta(hours=config.settings().refresh_hours)
+    s = config.settings()
+    cutoff = now - timedelta(hours=s.refresh_hours)
+    weekly = now - timedelta(hours=s.provider_refresh_hours)
     sources = provider_sources()
     if config.enabled():
         sources += ExternalSource.objects.filter(
             enabled=True, provider="", org__status="approved"
         ).select_related("org")
     return sorted(
-        (s for s in sources if s.enabled and (s.last_try_at is None or s.last_try_at <= cutoff)),
+        (
+            x
+            for x in sources
+            if (force and x.provider and x.enabled) or _due(x, now, cutoff, weekly)
+        ),
         key=lambda s: (s.last_try_at is not None, s.last_try_at or now, s.id),
     )
 
@@ -134,10 +176,10 @@ def clean_up(now=None):
     return ExternalDay.objects.filter(expires_at__lt=gone).delete()[0]
 
 
-def run_all(now=None):
+def run_all(now=None, force=False):
     """The daily run: refresh each due source, then clean up. Returns {code: count}."""
     results = {}
-    for source in due(now):
+    for source in due(now, force):
         code = refresh(source, now)
         results[code] = results.get(code, 0) + 1
     results["deleted"] = clean_up(now)
