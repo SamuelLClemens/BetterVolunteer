@@ -159,6 +159,8 @@ def test_failed_read_keeps_days_and_stores_only_a_code(nps_on, api):
     assert (
         source.last_error == "refused" and source.failures == 1 and ExternalDay.objects.count() == 1
     )
+    # still listed through the retry: the grace outlives one failed weekly read
+    assert ExternalDay.objects.get().expires_at > NOW + timedelta(hours=157 + 21 + 24)
     asked = len(api["asked"])
     # a failed weekly read is tried again the next day
     importer.run_all(NOW + timedelta(hours=157 + 21))
