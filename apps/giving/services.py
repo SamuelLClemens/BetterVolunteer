@@ -92,7 +92,9 @@ def _set_options(pledge, options):
         return
     labels = [label for label, _units in options]
     if pledge.kind not in ("item", "service") or len(set(labels)) != len(labels):
-        raise ValidationError({"options": ["Sizes belong to an item or a service, each named once."]})
+        raise ValidationError(
+            {"options": ["Sizes belong to an item or a service, each named once."]}
+        )
     if sum(units for _label, units in options) != pledge.units:
         raise ValidationError({"options": ["The sizes must add up to the number of items."]})
     pledge.options.all().delete()

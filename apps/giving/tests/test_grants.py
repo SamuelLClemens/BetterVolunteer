@@ -45,9 +45,7 @@ def test_a_gift_card_makes_no_offer(grants_on, make_pledge, staff_member):  # no
 
 
 def test_member_claims_once_with_a_size(grants_on, make_pledge, staff_member, members):  # noqa: F811
-    pledge = approved(
-        make_pledge, staff_member, options=[("S", 10), ("M", 30)]
-    )
+    pledge = approved(make_pledge, staff_member, options=[("S", 10), ("M", 30)])
     (member,) = members(1)
     unit, why = grant.claim(member, pledge.offer, "M")
     assert why == "" and unit.option_label == "M"
@@ -58,7 +56,10 @@ def test_member_claims_once_with_a_size(grants_on, make_pledge, staff_member, me
 
 
 def test_a_size_must_be_picked_and_a_gone_size_is_refused(
-    grants_on, make_pledge, staff_member, members  # noqa: F811
+    grants_on,
+    make_pledge,
+    staff_member,
+    members,  # noqa: F811
 ):
     pledge = approved(make_pledge, staff_member, units=2, options=[("S", 1), ("M", 1)])
     first, second, third = members(3)
@@ -70,7 +71,11 @@ def test_a_size_must_be_picked_and_a_gone_size_is_refused(
 
 
 def test_exact_level_loses_the_claim_after_moving_past(
-    grants_on, make_pledge, staff_member, members, org  # noqa: F811
+    grants_on,
+    make_pledge,
+    staff_member,
+    members,
+    org,  # noqa: F811
 ):
     pledge = approved(make_pledge, staff_member, audience="level_exact", level=1)
     (member,) = members(1)
@@ -90,7 +95,10 @@ def test_a_member_below_the_level_is_refused(grants_on, make_pledge, staff_membe
 
 
 def test_changing_the_number_after_approval_is_refused(
-    grants_on, make_pledge, staff_member, shop_owner  # noqa: F811
+    grants_on,
+    make_pledge,
+    staff_member,
+    shop_owner,  # noqa: F811
 ):
     pledge = approved(make_pledge, staff_member)
     with pytest.raises(ValidationError):

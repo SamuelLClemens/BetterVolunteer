@@ -45,7 +45,12 @@ def make_offer(pledge, staff, now=None):
     now = now or timezone.now()
     if pledge.offer_id:
         offer = pledge.offer
-        offer.title, offer.terms, offer.state, offer.state_note = pledge.title, pledge.terms, "approved", ""
+        offer.title, offer.terms, offer.state, offer.state_note = (
+            pledge.title,
+            pledge.terms,
+            "approved",
+            "",
+        )
         offer.save(update_fields=["title", "terms", "state", "state_note"])
         return offer
     limits = config.settings()
@@ -125,7 +130,9 @@ def listed(market, now=None):
     """Live open offers of one market that came from a pledge, soonest ending first. Shown while the engine is on."""
     now = now or timezone.now()
     return list(
-        gate.live_offers(market, now).filter(claim_mode="open", pledge__isnull=False).order_by("ends_at", "pk")
+        gate.live_offers(market, now)
+        .filter(claim_mode="open", pledge__isnull=False)
+        .order_by("ends_at", "pk")
     )
 
 

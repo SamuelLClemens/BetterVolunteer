@@ -12,7 +12,11 @@ register = template.Library()
 @register.inclusion_tag("giving/_claim.html", takes_context=True)
 def grant_claim(context, offer):
     """Claim for an open offer: a size list (the business's own labels) when it has sizes."""
-    return {"offer": offer, "sizes": grant.sizes_left(offer), "csrf_token": context.get("csrf_token")}
+    return {
+        "offer": offer,
+        "sizes": grant.sizes_left(offer),
+        "csrf_token": context.get("csrf_token"),
+    }
 
 
 @register.inclusion_tag("giving/_link.html")
