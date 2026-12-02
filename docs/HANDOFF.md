@@ -21,7 +21,7 @@ Two tracks run in separate sessions. Each edits only its own section below.
 - Notes by feature live in `apps/<name>/NOTES.md`: open the one for the feature you change and add a slice's notes there, never here; `grep -n '<slice id>' apps/*/NOTES.md` finds a slice.
 
 ## Session board (master session, 2026-12-02; full board: `docs/SESSION-BOARD.md`)
-- origin/main 419b142e; open PR: 271 opportunity feed (green, US only; Israel has no permitted source). Outstanding order for the sub-session "Better Volunteer: outstanding work": PR 271, BZ5 then BZ7, BZ8a, BZ6 (Sonnet), BZ9 (Opus), SB1b site (cost accepted 2026-12-02), RH1 prep. Only the master edits this board.
+- Merged 2026-12-02: PR 271 opportunity feed (US only), BZ5 (273), BZ7 (274), RH1 test lines (276), BZ8a (277); all OFF. Next for the sub-session "Better Volunteer: outstanding work": BZ6 (sandbox cap, OFF), then BZ9 (Opus, owner's choice); SB1b cloud steps need the owner (account, roles, Neon owner; `bash scripts/sandbox-online.sh setup` is the dry run).
 - Owner only: Hebrew live (item 44), country split deploy (item 85), legal items to Omri Siri, entity filing, Compute Engine editor role, load balancer with proxy count +1, email send proof, plan v2 questions, staff passkey. Branches kept or listed for deletion: see the board file.
 
 
