@@ -20,6 +20,16 @@ def test_scrub_removes_emails_and_phone_numbers_but_keeps_dates():
     assert matching.scrub(text) == "Trail day 2030-03-10, call or , mail"
 
 
+def test_em_dashes_in_imported_text_become_commas():
+    dash = chr(0x2014)
+    spaced = "Open house " + dash + " free " + dash + " all ages"
+    tight = "most extensive" + dash + "and most secret" + dash + "fortification"
+    assert matching.plain(spaced) == "Open house, free, all ages"
+    assert matching.plain(tight) == "most extensive, and most secret, fortification"
+    assert matching.scrub(spaced) == "Open house, free, all ages"
+    assert dash not in matching.plain(None) and matching.plain(None) == ""
+
+
 def test_fold_ignores_case_accents_and_punctuation():
     assert matching.fold("The Food Bank, Inc.") == matching.fold("the  food bank inc")
     assert matching.fold("Café Olé") == "cafe ole"

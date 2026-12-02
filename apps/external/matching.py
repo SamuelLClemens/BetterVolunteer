@@ -7,6 +7,9 @@ _EMAIL = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")
 _PHONE = re.compile(r"(?<![\w])[(+]?\+?\d[\d\s().-]{6,}\d(?![\w])")
 _SPACE = re.compile(r"\s+")
 _PUNCT = re.compile(r"[^\w\s]")
+_EM_DASH = re.compile(
+    r"\s*" + chr(0x2014) + r"\s*"
+)  # the character built from its code, so no source file holds it
 
 
 def _phone(match):
@@ -14,9 +17,14 @@ def _phone(match):
     return " " if sum(c.isdigit() for c in match.group()) >= 9 else match.group()
 
 
+def plain(text):
+    """The text with each em dash turned into a comma (this site never shows one), spaces folded."""
+    return _SPACE.sub(" ", _EM_DASH.sub(", ", text or "")).strip()
+
+
 def scrub(text):
-    """The text without email addresses or phone-like digit runs; spaces folded again."""
-    text = _PHONE.sub(_phone, _EMAIL.sub(" ", text or ""))
+    """The text without email addresses or phone-like digit runs or em dashes; spaces folded again."""
+    text = _PHONE.sub(_phone, _EMAIL.sub(" ", plain(text)))
     return _SPACE.sub(" ", text).strip(" ,;:-")
 
 

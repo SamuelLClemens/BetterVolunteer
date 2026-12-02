@@ -53,7 +53,9 @@ def _store(source, parsed, now):
         city = matching.scrub(day.city)[:80]
         fields = {
             "title": matching.scrub(day.title)[:120] or "Volunteer day",
-            "summary": "" if public else day.summary,  # a public source's own text is never kept
+            "summary": ""
+            if public
+            else matching.plain(day.summary),  # a public source's own text is never kept
             "place": matching.scrub(day.place)[:150],
             "org_name": org_name,
             "organization_id": names.get(matching.fold(org_name)) if org_name else None,
