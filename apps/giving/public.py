@@ -2,7 +2,7 @@
 
 from django.utils import timezone
 
-from . import config
+from . import config, discount
 from .models import GivingPledge
 
 
@@ -11,8 +11,11 @@ def listing(business, today=None):
     if not config.enabled() or business.kind != "business" or not business.is_approved:
         return []
     today = today or timezone.localdate()
-    return [
+    found = [
         pledge
         for pledge in GivingPledge.objects.filter(organization=business, state="approved")
         if pledge.ends_on is None or pledge.ends_on >= today
     ]
+    for pledge in found:
+        pledge.terms_view = discount.public_view(pledge) if discount.shown(pledge) else None
+    return found

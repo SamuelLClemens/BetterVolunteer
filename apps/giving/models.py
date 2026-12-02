@@ -58,6 +58,12 @@ class GivingPledge(models.Model):
     total_minor = models.PositiveBigIntegerField(
         null=True, blank=True
     )  # a stated total, in cents or agorot
+    extra_percent = models.PositiveSmallIntegerField(
+        null=True, blank=True
+    )  # BZ7: a discount total's own percent beyond the base discount, 1 to 100
+    member_limit_minor = models.PositiveBigIntegerField(
+        null=True, blank=True
+    )  # BZ7: the most one member may be given, stated only, never counted per member
     units = models.PositiveIntegerField(
         null=True, blank=True
     )  # items, services or cards, never a count of hours

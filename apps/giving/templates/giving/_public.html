@@ -5,6 +5,8 @@
   <ul class="days">{% for pledge in pledges %}<li class="card day">
     <h3>{{ pledge.title }}</h3>
     <p>{% if pledge.audience == "all" %}{% translate "For all members" %}{% elif pledge.audience == "level_exact" %}{% blocktranslate with level=pledge.level %}For members at level {{ level }}{% endblocktranslate %}{% else %}{% blocktranslate with level=pledge.level %}For members at level {{ level }} and above{% endblocktranslate %}{% endif %}</p>
+    {% with view=pledge.terms_view %}{% if view %}<p><strong>{% blocktranslate with total=view.total %}Up to {{ total }} in member discounts{% endblocktranslate %}</strong>{% if view.extra_percent %} · {% blocktranslate with percent=view.extra_percent %}{{ percent }}% beyond the base discount{% endblocktranslate %}{% endif %}{% if view.member_limit %} · {% blocktranslate with limit=view.member_limit %}Up to {{ limit }} for one member{% endblocktranslate %}{% endif %}{% if view.ends_on %} · {% blocktranslate with day=view.ends_on|date:"DATE_FORMAT" %}Until {{ day }}{% endblocktranslate %}{% endif %}</p>
+    <p><span class="chip">{% if view.used_up %}{% translate "Fully used" %}{% else %}{% translate "Open" %}{% endif %}</span></p>{% endif %}{% endwith %}
     <p>{{ pledge.terms|linebreaksbr }}</p>
     <p><small>{% translate "Stated by the business" %}</small></p>
   </li>{% endfor %}</ul>

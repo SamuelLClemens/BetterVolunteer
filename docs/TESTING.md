@@ -409,3 +409,11 @@ After a Reset, in the sandbox where `grants_enabled` is forced on. No pledge is 
 5. Sign in as a member below level 1. Expected: the item shows one sentence saying why it is not open to them, and no Claim button.
 6. Sign in as Bea, change the title of the approved pledge and save. Expected: it is waiting for staff again and the item leaves `/en/rewards/free/` until approved. Try to change the number of units. Expected: refused, with the message to withdraw and make a new pledge.
 7. Open `/en/rewards/free/` at 375 px width. Expected: one column, no sideways scroll.
+
+## A discount total (BZ7)
+After a Reset, in the sandbox where `discount_totals_enabled` is forced on. The recorded figure needs scans from 10 different members, so the steps check the words and the floor.
+1. Sign in as Bea (owner of Sunrise Cafe), press Giving pledges, then Make a pledge. Choose "A discount total", title "Member discounts", total 5000, extra discount 10, most for one member 50, audience "All members", a last day next month, and press Save. Expected: the pledge appears as a draft. Press Send to staff.
+2. Sign in as Sol (staff), open `/en/admin/giving/givingpledge/`, approve the pledge. Open the cafe's public page. Expected: "Up to $5,000 in member discounts", "10% beyond the base discount", "Up to $50 for one member", the last day, the chip "Open" and "Stated by the business"; no recorded figure anywhere.
+3. Sign in as Bea and open Giving pledges. Expected: "Stated total: $5,000" and "Recorded so far: Fewer than 10" with the note that the figure comes from the amounts the cashiers typed and is not checked by the site.
+4. Make a discount total with no extra percent. Expected: "Recorded so far: Not measured".
+5. Open the cafe page at 375 px width. Expected: one column, no sideways scroll.
