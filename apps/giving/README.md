@@ -12,3 +12,4 @@ One record for every promise a business makes, staff approval, the level rule an
 - Discount total (BZ7, OFF): `discount.py` shows the stated terms and Open or Fully used to the public and "recorded so far" (floor of 10, never per member) to the team; switch `discount_totals_enabled`.
 - Money donations (BZ8b, OFF, no provider): `pay.py`, `donations.py`, `payviews.py`, `receipt.py`, `Donation`; steps in `docs/DONATE.md`.
 - Notes for the next slices: `NOTES.md`.
+- Donation pledge (BZ8a, OFF): `cadence`, `show_name`, `services.mark_paid` (superuser, outside the site), `public.supports`; switch `donation_pledges_enabled`.

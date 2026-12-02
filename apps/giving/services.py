@@ -17,7 +17,7 @@ OPEN = ("draft", "pending", "approved")
 AMOUNT_KINDS = ("gift_card", "discount_total", "donation")
 FIELDS = (
     "kind", "title", "terms", "face_value_minor", "total_minor", "units", "audience", "level",
-    "metro", "starts_on", "ends_on", "extra_percent", "member_limit_minor",
+    "metro", "starts_on", "ends_on", "extra_percent", "member_limit_minor", "cadence", "show_name",
 )  # fmt: skip
 BIG = 10**12  # the most a stated amount holds, in cents or agorot
 
@@ -56,6 +56,17 @@ def _discount_terms(pledge, found):
             found["member_limit_minor"] = "A limit per member cannot be more than the total."
 
 
+def _donation_terms(pledge, found):
+    """BZ8a: only a donation is once or yearly and may opt in to showing its name; with the switch on, the way it recurs must be said."""
+    if pledge.kind != "donation":
+        if pledge.cadence or pledge.show_name:
+            found["cadence"] = "Only a donation is once or yearly or shows a name."
+    elif pledge.cadence not in ("", "once", "yearly"):
+        found["cadence"] = "Once or every year."
+    elif not pledge.cadence and config.donation_pledges_enabled():
+        found["cadence"] = "Say whether it is once or every year."
+
+
 def problems(pledge):
     """{field: message} for everything the pledge may not state; empty when it may be sent to staff."""
     found, limits = {}, config.settings()
@@ -87,6 +98,7 @@ def problems(pledge):
         if pledge.face_value_minor or pledge.units:
             found["total_minor"] = "A total only: no card value and no count."
     _discount_terms(pledge, found)
+    _donation_terms(pledge, found)
     if pledge.audience not in ("all", "level_up", "level_exact"):
         found["audience"] = "All members, one level, or a level and above."
     elif pledge.audience == "all":
@@ -229,3 +241,18 @@ def withdraw(user, pledge):
     grant.stop(pledge)  # unclaimed units go back to the business; claimed vouchers stay good
     log(pledge, "withdrawn", user)
     return pledge
+
+
+@transaction.atomic
+def mark_paid(staff, pledge, note="", now=None):
+    """Staff record that the money arrived outside the site (BZ8a): one add-only line per arrival (a yearly pledge gets one each year). The site moves no money and stores no payment detail; the note is for staff and holds no personal data."""
+    if not getattr(staff, "is_superuser", False):
+        raise PermissionDenied
+    if pledge.kind != "donation" or pledge.state != "approved":
+        raise ValidationError("Only an approved donation pledge can be marked received.")
+    return log(pledge, "paid_outside", staff, note)
+
+
+def received(pledge):
+    """True once staff have marked any money of this pledge received outside the site."""
+    return pledge.lines.filter(kind="paid_outside").exists()

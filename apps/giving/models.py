@@ -27,6 +27,7 @@ STATES = [
     ("withdrawn", "Withdrawn"),
     ("ended", "Ended"),
 ]
+CADENCES = [("once", "Once"), ("yearly", "Every year")]
 LINE_KINDS = [
     ("created", "Created"),
     ("submitted", "Sent to staff"),
@@ -64,6 +65,12 @@ class GivingPledge(models.Model):
     member_limit_minor = models.PositiveBigIntegerField(
         null=True, blank=True
     )  # BZ7: the most one member may be given, stated only, never counted per member
+    cadence = models.CharField(
+        max_length=6, blank=True, choices=CADENCES
+    )  # BZ8a: a donation is given once or yearly
+    show_name = models.BooleanField(
+        default=False
+    )  # BZ8a: the business opts in to "Supports Better Volunteer" after staff mark it received
     units = models.PositiveIntegerField(
         null=True, blank=True
     )  # items, services or cards, never a count of hours

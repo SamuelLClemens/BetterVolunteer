@@ -426,3 +426,11 @@ After a Reset. This section only points to the fast script; it adds no new behav
 4. The teen volunteer (16) is not built yet: skip that line; it is not a defect.
 5. For lines of a slice that the fast script does not cover (Community goals, Crews, Recaps, Journal, Credentials, Paper cards), use that slice's own section above.
 6. When no defect of level 1 remains open, record here the date and "RH1 signed off" with your initials. Expected: this line is the sign-off that `docs/MASTER-PLAN.md` asks for. Until you write it, RH1 is not signed off.
+
+## A donation pledge (BZ8a)
+After a Reset, in the sandbox where `donation_pledges_enabled` is forced on. Nothing is paid through the site.
+1. Sign in as Bea, press Giving pledges, then Make a pledge. Choose "A donation", a title, a total, "Every year", tick "Show our name", press Save, then Send to staff.
+2. Sign in as Sol (staff, superuser), approve it in `/en/admin/giving/givingpledge/`. Open the cafe's public page. Expected: no "Supports Better Volunteer" yet and no donation words.
+3. Sign in as Bea and open Giving pledges. Expected: "Pledged: nothing has been received yet" and "A donation buys nothing"; no Pay control.
+4. As Sol, choose the pledge and the action "Mark received outside the site". Open the cafe page. Expected: the chip "Supports Better Volunteer", no amount.
+5. Repeat with "Show our name" unticked. Expected: never named.
