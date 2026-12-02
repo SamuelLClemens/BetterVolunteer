@@ -50,7 +50,7 @@ def test_only_the_sandbox_settings_file_turns_the_setting_on():
             text = file.read_text(encoding="utf-8")
             if "BV_SANDBOX = True" in text and "tests" not in file.parts:
                 hits.append(file.relative_to(ROOT).as_posix())
-    assert hits == ["config/settings/sandbox.py"]
+    assert sorted(hits) == ["config/settings/sandbox.py", "config/settings/sandbox_web.py"]
 
 
 def test_the_sandbox_settings_keep_mail_in_the_outbox_and_the_world_closed():

@@ -226,7 +226,14 @@ Docs/MASTER-PLAN.md section 18 describes a private copy of the site (made-up peo
 
 - Expected total: about US$0.18 to US$0.20 per month while idle, and a few cents per hour of testing once the free Cloud Run allowance is used. Free-tier use of Neon needs a project separate from production, so production's 100 CU-hours are untouched.
 - Unconfirmed: whether one Neon project may hold several databases (the plan page states no limit), and the exact Standard storage rate in europe-west1. Neither changes the total by more than cents.
-- Owner decision (not yet taken): accept this price, or decline, in which case the test website is not built and the sandbox stays local (`bash scripts/sandbox.sh`). The slice then lists each resource with its command and price here before creating it, as the steps above do.
+- Owner decision (taken 2026-12-02: accepted, see below): accept this price, or decline, in which case the test website is not built and the sandbox stays local (`bash scripts/sandbox.sh`). The slice then lists each resource with its command and price here before creating it, as the steps above do.
+
+### Cost gate, measured 2026-12-01 (read only, nothing created)
+- Billing account: one, holding two projects (`bettervolunteer-prod-4817` and an unnamed project with no Secret Manager in use).
+- Secret Manager, ENABLED versions in production: 8 (one each in the eight `bv-*` secrets); no DISABLED versions. Automatic replication counts once. This settles the contradiction above: production uses 8, not 3 and not 6.
+- Price (cloud.google.com/secret-manager/pricing, 2026-12-01): 6 active versions free per billing account, then about US$0.06 per version per month; enabled and disabled versions both count. Production already pays about US$0.12 per month.
+- Result: the test site adds about US$0.18 per month (3 secrets). Everything else stays US$0: Cloud Run minimum instances 0, a separate Neon Free project, a made-up photo bucket in us-east1, the same image as production.
+- Owner decision 2026-12-02: accepted, three secrets, about US$0.18 per month.
 
 ## Limits and costs (read 2026-10-12)
 | Item | Free allowance | Our use |

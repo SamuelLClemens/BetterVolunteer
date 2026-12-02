@@ -117,11 +117,12 @@ def _pledge(business, spec):
 
 def _dress(business, logo, banner, colour):
     letter = business.name.strip()[:1]
-    if logo and business.logo_id is None:
+    pictures = media.enabled()  # off on the online test site until it has an image bucket (SB1b)
+    if pictures and logo and business.logo_id is None:
         business.logo = media.accept_import(
             _picture(letter, COLOURS[colour], (400, 400)), "biz_logo", 512
         )
-    if banner and business.banner_id is None:
+    if pictures and banner and business.banner_id is None:
         business.banner = media.accept_import(
             _picture(letter, COLOURS[colour], (1600, 533)), "biz_banner", 1600
         )
