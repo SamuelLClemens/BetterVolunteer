@@ -11,7 +11,7 @@ from django.views.decorators.http import require_http_methods, require_POST, req
 
 from apps.orgs.access import manage
 
-from . import config, discount, services
+from . import config, discount, gift, services
 from .forms import PledgeForm, initial_of
 from .models import GivingPledge
 
@@ -46,6 +46,7 @@ def overview(request, org, mine):
     for pledge in pledges:
         live = pledge.state == "approved" and discount.shown(pledge)
         pledge.team_view = discount.team_view(pledge) if live else None
+        pledge.gift_view = gift.team_view(pledge)
         pledge.received = (
             pledge.kind == "donation"
             and config.donation_pledges_enabled()

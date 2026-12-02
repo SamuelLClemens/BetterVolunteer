@@ -30,3 +30,11 @@
 - Additive migration 0005: `cadence` (once or yearly; required for a donation while the switch is on) and `show_name` (opt in to being named). Only kind donation may set them. The amount stays the stated total; no field takes a payment.
 - Private: `public.listing` leaves donation pledges out while the switch is on. `public.supports` is true only for an approved donation pledge with `show_name` and a `paid_outside` line, which only a superuser adds (`services.mark_paid`, admin action). It never shows an amount or the cadence.
 - The team page says "Pledged: nothing has been received yet" until then. No Pay control; `pay.is_open` and `money_donations_open` are untouched. Open: items 566 to 568; owner question 579.
+
+## BZ6: a gift card amount (gift_amounts_enabled; items 563, 564, 580, 582)
+
+- Approval of a gift card pledge makes one paced `gift_card` Offer (`grant.make_offer`): units = total // face value (worked out in `services._fill`), `value_per_unit` = the face value in whole money, one per member, the engine's daily release. The total and the face value lock once an offer exists (`grant.LOCKED`); withdraw and make a new pledge.
+- The gate treats every cash kind alike, without reading any pledge: the order is fewest benefits in the window, then the earlier account (no hours, owner question 582), no early window for higher levels (`gate.opens_for(..., cash)`), never a minor, never in benefits-safe mode, and always inside `cash_yearly_cap` (null = nobody, in production).
+- The sandbox forces the switch and sets a made-up cap (100 USD, 400 ILS a year) through `set.benefits` in `data/sandbox/overrides.json`; `data/benefits.json` stays null. Setting the real cap is the owner's decision (item 155).
+- The team page (`gift.team_view`) shows the cards and the remainder after saving; the form has no live preview (no inline script). No card code or number is stored anywhere: the business hands over a card it issues itself against the D3 voucher.
+- Open: items 563, 564, 580; owner question 582.
