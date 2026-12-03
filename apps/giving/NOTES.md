@@ -38,3 +38,14 @@
 - The sandbox forces the switch and sets a made-up cap (100 USD, 400 ILS a year) through `set.benefits` in `data/sandbox/overrides.json`; `data/benefits.json` stays null. Setting the real cap is the owner's decision (item 155).
 - The team page (`gift.team_view`) shows the cards and the remainder after saving; the form has no live preview (no inline script). No card code or number is stored anywhere: the business hands over a card it issues itself against the D3 voucher.
 - Open: items 563, 564, 580; owner question 582.
+
+## BZ9: prize draws (individual winners; OFF)
+- A draw pledge (`GivingPledge.draw`) gives exactly one item, service or gift card (`services._draw_terms`). Approval makes no offer: `grant.make_offer` opens the `Draw` instead (`draw.open_for`), with a seed from `secrets` and its SHA-256 commitment shown from the start; `grant.stop` cancels an open draw.
+- One entry per member (`DrawEntry`, unique), and the row holds nothing else: no hours, level, claims or donations, so nothing can weigh it. Entry checks (`draw.entry_refusal`) are the gate's own: active, not under review, the level and area rule, never staff, the business's own team or a minor, and for a gift card never benefits-safe mode and inside the yearly cap.
+- At the close (`draw.run`, from `run_due` in `notify_openings`) the list is frozen in entry order and its count and SHA-256 fingerprint recorded; round N picks `HMAC-SHA256(seed, "draw:N:fingerprint") mod remaining` from the list minus earlier rounds' members. The seed is shown only after the draw (page and admin), so anyone with the list can repeat it.
+- The member drawn has `draw_accept_days` to answer. Decline or no answer passes to the next round, up to `draw_rounds`; then the draw is unclaimed. Accepting makes a one-unit open offer and claims it for the member in the same transaction (`draw._prize`, `engine.claim_offer`); a refusal by the full gate rolls it back and leaves the answer open. The offer has no pledge link, so it is on no list (`grant.listed`, the wall).
+- The team page shows the state, the count only from 10 (`rules.count`) and the winner's chosen name only after acceptance (`draw.team_view`).
+- Entry lists are deleted `draw_keep_days` after the close once the draw is finished (`draw.purge`); the count and fingerprint stay. `_draw_numbers` refuses a keep period shorter than the accept days times the rounds.
+- Sandbox: `apps/sandbox/seeds/s90_draws.py` (one open draw with 12 neighbours, one drawn for Sam; the made-up seed is searched so the published method lands on Sam).
+- Open: items 570 to 572, 581, 621, 622. Not built: more than one winner (`winners_count` is fixed at 1 by a check constraint), the identity check at entry (item 581 b).
+

@@ -4,7 +4,7 @@ from django.contrib import admin, messages
 from django.core.exceptions import PermissionDenied, ValidationError
 
 from . import services
-from .models import Donation, GivingPledge, PledgeLine
+from .models import Donation, Draw, DrawResult, GivingPledge, PledgeLine
 
 
 class LineInline(admin.TabularInline):
@@ -101,6 +101,47 @@ class DonationAdmin(admin.ModelAdmin):
     list_display = ("created_at", "country", "payment", "receipt_wording")
     list_filter = ("country", "receipt_wording")
     list_select_related = ("payment",)
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+class ResultInline(admin.TabularInline):
+    model = DrawResult
+    extra = 0
+    can_delete = False
+    readonly_fields = ("round", "member", "state", "offered_at", "expires_at", "answered_at")
+    exclude = ("reservation",)
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(Draw)
+class DrawAdmin(admin.ModelAdmin):
+    """BZ9: read only. Staff never pick or change a winner; the seed stays hidden until the draw has run."""
+
+    list_display = ("pledge", "state", "opens_at", "closes_at", "drawn_at", "entries_count")
+    list_filter = ("state",)
+    readonly_fields = (
+        "pledge", "opens_at", "closes_at", "method", "seed_commit", "shown_seed", "state",
+        "drawn_at", "winners_count", "entries_count", "entries_digest", "entries_deleted_at",
+    )  # fmt: skip
+    exclude = ("seed",)
+    inlines = [ResultInline]
+
+    @admin.display(description="Seed")
+    def shown_seed(self, obj):
+        return obj.seed if obj.drawn_at else "(shown after the draw)"
 
     def has_add_permission(self, request):
         return False

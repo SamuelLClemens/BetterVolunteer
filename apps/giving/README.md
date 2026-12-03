@@ -14,3 +14,4 @@ One record for every promise a business makes, staff approval, the level rule an
 - Notes for the next slices: `NOTES.md`.
 - Donation pledge (BZ8a, OFF): `cadence`, `show_name`, `services.mark_paid` (superuser, outside the site), `public.supports`; switch `donation_pledges_enabled`.
 - Gift card amount (BZ6, OFF): `gift.py` works out the cards and the remainder; `grant.make_offer` makes a paced `gift_card` offer; switch `gift_amounts_enabled`; the cap stays null in production.
+- Prize draws (BZ9, OFF): `draw.py` (rules and the published method), `draw_models.py` (`Draw`, `DrawEntry`, `DrawResult`), `drawviews.py` at `/rewards/draws/`; the daily step rides on `notify_openings`; switch `winners_enabled`.

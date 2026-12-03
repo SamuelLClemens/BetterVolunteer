@@ -1,0 +1,45 @@
+{# Prize draws (BZ9): a prize drawn for the member with Accept and Decline, open draws with Enter or Leave, finished draws with their seed, and the published method. 404 while winners_enabled is false. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block styles %}<link rel="stylesheet" href="{% static 'giving/draws.css' %}">{% endblock %}
+{% block title %}{% translate "Prize draws" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "One prize, drawn by chance among members who enter. One equal entry each." %}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<h1>{% translate "Prize draws" %}</h1>
+<p class="auth-intro">{% translate "A business gives one prize. Members at its level enter during the window, each with one entry, the same for everyone: hours, level, past claims and donations add nothing. On the last day one entry is drawn by chance." %}</p>
+{% for result in offered %}<section class="panel" aria-labelledby="won-{{ result.pk }}">
+  <h2 id="won-{{ result.pk }}">{% translate "You were drawn" %}: <bdi>{{ result.draw.pledge.title }}</bdi></h2>
+  <p><bdi>{{ result.draw.pledge.organization.name }}</bdi> · {% translate "Stated by the business" %}</p>
+  <p>{{ result.draw.pledge.terms|linebreaksbr }}</p>
+  <p role="status">{% blocktranslate with until=result.expires_at|date:"DATETIME_FORMAT" %}Accept by {{ until }}, or it passes to the next member drawn. The business sees your name only after you accept.{% endblocktranslate %}</p>
+  <div class="form-actions">
+    <form method="post" action="{% url 'giving:draw_answer' pk=result.pk %}">{% csrf_token %}<input type="hidden" name="answer" value="accept"><button class="btn btn-primary" type="submit">{% translate "Accept" %}</button></form>
+    <form method="post" action="{% url 'giving:draw_answer' pk=result.pk %}">{% csrf_token %}<input type="hidden" name="answer" value="decline"><button class="btn btn-ghost" type="submit">{% translate "Decline" %}</button></form>
+  </div>
+</section>{% endfor %}
+<h2>{% translate "Open draws" %}</h2>
+{% for row in rows %}<section class="panel" aria-labelledby="draw-{{ row.draw.pk }}">
+  <h3 id="draw-{{ row.draw.pk }}"><bdi>{{ row.draw.pledge.title }}</bdi></h3>
+  <p><bdi>{{ row.draw.pledge.organization.name }}</bdi> · {% translate "Stated by the business" %}</p>
+  <p>{{ row.draw.pledge.terms|linebreaksbr }}</p>
+  <p>{% blocktranslate with closes=row.draw.closes_at|date:"DATETIME_FORMAT" %}Drawn at {{ closes }}{% endblocktranslate %}{% if row.count.state == "value" %} · {% blocktranslate with n=row.count.text %}Entries so far: {{ n }}.{% endblocktranslate %}{% endif %}</p>
+  {% if row.entered %}<p role="status">{% translate "You are in this draw." %}</p>
+  <form method="post" action="{% url 'giving:draw_leave' pk=row.draw.pk %}">{% csrf_token %}<button class="btn btn-ghost" type="submit">{% translate "Leave the draw" %}</button></form>
+  {% elif row.why %}<p role="status">{{ row.why }}</p>
+  {% else %}<form method="post" action="{% url 'giving:draw_enter' pk=row.draw.pk %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% translate "Enter the draw" %}</button></form>{% endif %}
+  <p><small>{% translate "Seed commitment, fixed before entries opened" %}: <code class="draw-code">{{ row.draw.seed_commit }}</code></small></p>
+</section>{% empty %}<p>{% translate "No open draws right now." %}</p>{% endfor %}
+{% if done %}<h2>{% translate "Finished draws" %}</h2>
+{% for item in done %}<section class="panel" aria-labelledby="done-{{ item.pk }}">
+  <h3 id="done-{{ item.pk }}"><bdi>{{ item.pledge.title }}</bdi></h3>
+  <p>{{ item.get_state_display }} · {% blocktranslate with at=item.drawn_at|date:"DATETIME_FORMAT" %}Drawn at {{ at }}{% endblocktranslate %}</p>
+  <p><small>{% translate "Seed" %}: <code class="draw-code">{{ item.seed }}</code><br>{% translate "Seed commitment" %}: <code class="draw-code">{{ item.seed_commit }}</code><br>{% translate "Entry list fingerprint" %}: <code class="draw-code">{{ item.entries_digest }}</code></small></p>
+</section>{% endfor %}{% endif %}
+<section class="panel" aria-labelledby="draw-method">
+  <h2 id="draw-method">{% translate "How the draw works" %}</h2>
+  <p>{% blocktranslate trimmed %}Before entries open, the site makes a secret random seed and publishes its SHA-256 fingerprint here. At the close, the entries are put in the order they were made and the list's fingerprint is recorded. The member drawn is entry number HMAC-SHA256(seed, "draw number:round:list fingerprint") divided by the number of entries, keeping the remainder. After the draw the seed is published, so anyone with the list can repeat it. The business has no part in it.{% endblocktranslate %}</p>
+  <p>{% blocktranslate trimmed with days=accept_days %}The member drawn has {{ days }} days to accept. A prize declined or not answered in time passes to a second draw by the same method, with the next round number and without the members already drawn. Entry lists are deleted some weeks after the close; the count and fingerprint stay.{% endblocktranslate %}</p>
+  <p><small>{% translate "Method" %}: <code>{{ method }}</code></small></p>
+</section>
+{% endblock %}

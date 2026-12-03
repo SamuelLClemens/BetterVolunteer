@@ -1,2 +1,2 @@
-{# A link to the list of free items and services (BZ5), drawn while the switch is on. #}
-{% load i18n %}{% if on %}<p class="wall-more"><a href="{% url 'giving:grants' %}">{% translate "Free items and services" %}</a></p>{% endif %}
+{# Links to the list of free items and services (BZ5) and to the prize draws (BZ9), each drawn while its switch is on; a prize drawn for the member shows first as a notice on Rewards. #}
+{% load i18n %}{% if won %}<p class="wall-more" role="status"><strong>{% translate "You were drawn for a prize" %}:</strong> <bdi>{{ won.draw.pledge.title }}</bdi>. <a href="{% url 'giving:draws' %}">{% translate "Accept or decline it" %}</a></p>{% endif %}{% if on %}<p class="wall-more"><a href="{% url 'giving:grants' %}">{% translate "Free items and services" %}</a></p>{% endif %}{% if draws_on %}<p class="wall-more"><a href="{% url 'giving:draws' %}">{% translate "Prize draws" %}</a></p>{% endif %}

@@ -1,9 +1,12 @@
 """Rules of a giving pledge (BZ4): an owner or admin of an approved business drafts, changes, sends and withdraws it; staff approve or reject it; every step is a line of the add-only log. A change to a pledge staff already approved sends it back to them. No rule here reads hours or turns them into an amount."""
 
+from decimal import Decimal
+
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.utils import timezone
 
+from apps.benefits import config as benefits_config
 from apps.levels.ladder import all_levels
 from apps.orgs import metros
 from apps.orgs import services as orgs
@@ -18,6 +21,7 @@ AMOUNT_KINDS = ("gift_card", "discount_total", "donation")
 FIELDS = (
     "kind", "title", "terms", "face_value_minor", "total_minor", "units", "audience", "level",
     "metro", "starts_on", "ends_on", "extra_percent", "member_limit_minor", "cadence", "show_name",
+    "draw",
 )  # fmt: skip
 BIG = 10**12  # the most a stated amount holds, in cents or agorot
 
@@ -110,7 +114,33 @@ def problems(pledge):
         found["metro"] = "A metro in the business's own country."
     if pledge.starts_on and pledge.ends_on and pledge.ends_on < pledge.starts_on:
         found["ends_on"] = "It cannot end before it starts."
+    if pledge.draw:
+        _draw_terms(pledge, found)
     return found
+
+
+def _draw_terms(pledge, found):
+    """BZ9: a draw gives exactly one item, service or gift card, has a last day at least draw_min_days after it opens, and only while its switches are on."""
+    if not config.draw_kind_open(pledge.kind):
+        found["draw"] = "A draw is not open for this kind of pledge."
+        return
+    one = (
+        pledge.total_minor == pledge.face_value_minor
+        if pledge.kind == "gift_card"
+        else pledge.units == 1
+    )
+    if not one:
+        found["draw"] = "A draw gives exactly one prize: one item, one service or one gift card."
+    cap = (
+        benefits_config.settings().cash_cap(pledge.currency or "")
+        if pledge.kind == "gift_card"
+        else None
+    )
+    if cap is not None and pledge.face_value_minor and Decimal(pledge.face_value_minor) / 100 > cap:
+        found["draw"] = "A drawn gift card cannot be more than a member's yearly cap."
+    opens = pledge.starts_on or timezone.localdate()
+    if not pledge.ends_on or (pledge.ends_on - opens).days + 1 < config.settings().draw_min_days:
+        found["ends_on"] = "A draw needs a last day, far enough ahead for members to enter."
 
 
 def _set_options(pledge, options):

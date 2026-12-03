@@ -83,6 +83,7 @@ class GivingPledge(models.Model):
     )  # a metro of data/metros.json; "" is the whole country
     starts_on = models.DateField(null=True, blank=True)
     ends_on = models.DateField(null=True, blank=True)
+    draw = models.BooleanField(default=False)  # BZ9: one prize drawn at the close, not first come
     state = models.CharField(max_length=10, choices=STATES, default="draft")
     state_note = models.CharField(max_length=300, blank=True)  # why staff did not approve
     offer = models.OneToOneField(
@@ -183,3 +184,6 @@ class Donation(models.Model):
 
     def __str__(self):
         return f"Donation {self.pk} ({self.country})"
+
+
+from .draw_models import Draw, DrawEntry, DrawResult  # noqa: E402,F401  (a prize draw's tables, BZ9)

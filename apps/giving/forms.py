@@ -9,6 +9,7 @@ from django.utils.translation import gettext_lazy as _
 from apps.levels.ladder import all_levels
 from apps.orgs import metros
 
+from . import config
 from .models import AUDIENCES, CADENCES, KINDS
 
 MONEY = {
@@ -97,6 +98,13 @@ class PledgeForm(forms.Form):
             "One per line, with how many of each, for example S: 20. They must add up to the number above. A member picks one and cannot type their own."
         ),
     )
+    draw = forms.BooleanField(
+        label=_("Give it by a draw"),
+        required=False,
+        help_text=_(
+            "For one item, one service or one gift card. Members at the level enter, each with one equal entry, and one is drawn by chance on the last day. You see the name only after they accept."
+        ),
+    )
     audience = forms.ChoiceField(label=_("Who may claim it?"), choices=AUDIENCES, initial="all")
     level = forms.TypedChoiceField(
         label=_("Level"),
@@ -129,6 +137,8 @@ class PledgeForm(forms.Form):
             (0, gettext("Not needed (all members)")),
             *((lv.number, f"{lv.number} ({lv.fruit_name})") for lv in all_levels()),
         ]
+        if not config.winners_enabled():
+            del self.fields["draw"]  # BZ9 is off: the form is as it was
 
     def clean_options(self):
         found, seen = [], set()
@@ -166,6 +176,7 @@ class PledgeForm(forms.Form):
             "metro": data["metro"],
             "starts_on": data["starts_on"],
             "ends_on": data["ends_on"],
+            **({"draw": data["draw"]} if "draw" in data else {}),
         }
 
     def add_service_errors(self, error):
@@ -191,5 +202,5 @@ def initial_of(pledge):
         "member_limit": None if pledge.member_limit_minor is None else Decimal(pledge.member_limit_minor) / 100,
         "options": "\n".join(f"{o.label}: {o.units}" for o in pledge.options.all()) if pledge.pk else "",
         "audience": pledge.audience, "level": pledge.level, "metro": pledge.metro,
-        "starts_on": pledge.starts_on, "ends_on": pledge.ends_on,
+        "starts_on": pledge.starts_on, "ends_on": pledge.ends_on, "draw": pledge.draw,
     }  # fmt: skip

@@ -1,4 +1,4 @@
-"""The giving switches and numbers, read once from data/giving.json (DRAFT; legal items 560, 561, 574, 575 and 587 to 589). A file that cannot be read keeps every feature off."""
+"""The giving switches and numbers, read once from data/giving.json (DRAFT; legal items 560, 561, 570 to 575, 587 to 589, 621 and 622). A file that cannot be read keeps every feature off."""
 
 import json
 import logging
@@ -32,12 +32,39 @@ class Settings:
     donation_max_minor: int = (
         100_000  # the largest gift through the site, in cents or agorot (DRAFT)
     )
+    winners_enabled: bool = (
+        False  # BZ9: one prize drawn among members who opt in (items 570 to 572, 581, 621, 622)
+    )
+    draw_accept_days: int = (
+        7  # days a drawn member has to accept before the prize passes on (DRAFT)
+    )
+    draw_rounds: int = (
+        3  # the most times one prize is drawn: the first draw and the second draws (DRAFT)
+    )
+    draw_min_days: int = 7  # the shortest entry window a draw may have (DRAFT)
+    draw_keep_days: int = (
+        30  # days after the close that the entry list is kept, then deleted (DRAFT)
+    )
 
 
 def _whole(value, key):
     if isinstance(value, bool) or not isinstance(value, int) or value < 1:
         raise ValueError(f"{key} must be a whole number of 1 or more")
     return value
+
+
+def _draw_numbers(data):
+    """BZ9: the switch and its DRAFT numbers. The entry list is kept past the last possible second draw, so a second draw always has it."""
+    found = {
+        "winners_enabled": data["winners_enabled"] is True,
+        "draw_accept_days": _whole(data["draw_accept_days"], "draw_accept_days"),
+        "draw_rounds": _whole(data["draw_rounds"], "draw_rounds"),
+        "draw_min_days": _whole(data["draw_min_days"], "draw_min_days"),
+        "draw_keep_days": _whole(data["draw_keep_days"], "draw_keep_days"),
+    }
+    if found["draw_keep_days"] <= found["draw_accept_days"] * found["draw_rounds"]:
+        raise ValueError("draw_keep_days must outlast every second draw")
+    return found
 
 
 @cache
@@ -57,6 +84,7 @@ def settings():
             donation_pay_enabled=data["donation_pay_enabled"] is True,
             donation_min_minor=_whole(data["donation_min_minor"], "donation_min_minor"),
             donation_max_minor=_whole(data["donation_max_minor"], "donation_max_minor"),
+            **_draw_numbers(data),
         )
     except (OSError, ValueError, KeyError, TypeError) as error:
         logger.warning("data/giving.json cannot be read, giving pledges stay off: %s", error)
@@ -90,3 +118,17 @@ def donation_pledges_enabled():
 def pay_switch():
     """The BZ8b switch alone; the whole gate (this, the launch gate, Donate and a wallet provider) is `pay.is_open`."""
     return settings().donation_pay_enabled
+
+
+def winners_enabled():
+    """BZ9 needs the pledge switch too; a draw of an item or service also needs BZ5's switch and one of gift cards BZ6's (`draw_kind_open`)."""
+    return settings().pledges_enabled and settings().winners_enabled
+
+
+def draw_kind_open(kind):
+    """True when a prize of this kind may be drawn now: the draw switch and the switch of the kind awarded."""
+    if not winners_enabled():
+        return False
+    return (
+        gift_enabled() if kind == "gift_card" else kind in ("item", "service") and grants_enabled()
+    )

@@ -441,3 +441,14 @@ In the sandbox, where `gift_amounts_enabled` is forced on and a made-up cap of 1
 2. As Sol (staff), approve it in `/en/admin/giving/givingpledge/`. Expected: an offer of kind gift card appears in the Offers admin with 80 units.
 3. Sign in as a member with a level that fits, open Rewards after the daily job (or Reset). Expected: at most a few cards held at a time, never two for one member, and no card for an account under 18 or in benefits-safe mode.
 4. As Bea, press Change and edit the total. Expected: refused, "withdraw it and make a new pledge"; editing only the title sends it back to staff.
+
+## Prize draws (BZ9)
+In the sandbox, where `winners_enabled` is forced on. Corner Bookshop (Rita) has two made-up draws.
+1. Sign in as Sam (seasoned), open Rewards. Expected: a notice "You were drawn for a prize: A year of free coffee refills" and a Prize draws link.
+2. Open Prize draws (`/en/rewards/draws/`). Expected: "A year of free coffee refills" under "You were drawn" with Accept and Decline; "A signed first edition" under Open draws with "Entries so far: 12", an Enter button and the seed commitment; the method text at the end.
+3. Press Enter on the open draw, then Leave the draw. Expected: "You are in this draw", then the Enter button again. Each member has one entry, whatever their hours.
+4. Press Accept on the coffee prize. Expected: Rewards opens at For you with one voucher for it; the draw moves to Finished draws with its seed, commitment and list fingerprint.
+5. Sign in as Rita, open Giving pledges for Corner Bookshop. Expected: each draw shows its state and entry count; Sam's name appears only after step 4.
+6. As Rita, Make a pledge with "Give it by a draw" ticked and 3 units. Expected: refused, "A draw gives exactly one prize". With 1 unit and no last day: refused, "A draw needs a last day".
+7. Reset the sandbox, sign in as Sam and press Decline. Expected: the prize passes to a second draw (a neighbour, who never signs in) and Sam's notice is gone.
+

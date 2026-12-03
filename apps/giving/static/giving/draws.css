@@ -1,0 +1,6 @@
+/* Prize draws (BZ9): the long seed and fingerprint codes wrap inside the panel at 375 px. */
+.draw-code {
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  font-size: var(--fs-0);
+}
