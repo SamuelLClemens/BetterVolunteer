@@ -7,6 +7,8 @@ from apps.belonging import config as belonging
 from apps.crews import config as crews
 from apps.crews import holds
 from apps.events import openings
+from apps.giving import config as giving
+from apps.giving import draw as prize_draw
 from apps.nearme.find import digest
 from apps.profiles import digest as impact_digest
 from apps.profiles import impactconfig, viewcount
@@ -37,6 +39,10 @@ class Command(BaseCommand):
             crews.any_enabled()
         ):  # SO1: places held for crews and buddies whose time has passed lapse here too
             self.stdout.write(f"{holds.lapse_due()} held places lapsed")
+        if (
+            giving.winners_enabled()
+        ):  # BZ9: closed draws are drawn, unanswered prizes pass on, old entry lists go
+            self.stdout.write(f"{prize_draw.run_due()} draws and second draws made")
         if belonging.chat_enabled():  # SO2: chats that closed long ago lose their messages here too
             deleted = day_chat.purge()
             if deleted:

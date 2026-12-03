@@ -13,14 +13,14 @@ from apps.benefits.models import TAKEN, Offer, Reservation
 from apps.measures import rules
 from apps.rewards.scan import CURRENCY
 
-from . import config
+from . import config, draw
 
 KINDS = ("item", "service")
 GIFT = "gift_card"  # BZ6: paced, the cards counted from a total and a face value
 COUNTED = ("held", "claimed", "redeemed")  # units of a size that are gone from its stock
 LOCKED = (
     "kind", "units", "audience", "level", "metro", "starts_on", "ends_on",
-    "face_value_minor", "total_minor",
+    "face_value_minor", "total_minor", "draw",
 )  # fmt: skip
 
 
@@ -30,7 +30,7 @@ def _day_start(day):
 
 def refuse_rule_change(pledge, fields, options):
     """Once an offer exists, the rules members claimed under stay as they are: the number, the level, the place, the dates and the sizes. Withdraw and make a new pledge for those."""
-    if not pledge.offer_id:
+    if not pledge.offer_id and not hasattr(pledge, "prize_draw"):
         return
     moved = [name for name in LOCKED if name in fields and fields[name] != getattr(pledge, name)]
     now = sorted((o.label, o.units) for o in pledge.options.all())
@@ -45,6 +45,10 @@ def refuse_rule_change(pledge, fields, options):
 
 def make_offer(pledge, staff, now=None):
     """On approval: make the offer (state approved: staff just approved the pledge), or, for a pledge changed and approved again, put its words back and bring the offer back. Returns the offer, or None while the switch is off or for another kind."""
+    if pledge.draw:  # BZ9: a draw, never an offer; the prize becomes an offer only when accepted
+        if config.draw_kind_open(pledge.kind):
+            draw.open_for(pledge, now)
+        return None
     gift = pledge.kind == GIFT
     if not (config.gift_enabled() if gift else config.grants_enabled() and pledge.kind in KINDS):
         return None
@@ -96,6 +100,7 @@ def stop(pledge):
     """A withdrawn or rejected pledge ends its offer: units nobody claimed go back to the business (the daily job); claimed vouchers stay good."""
     if pledge.offer_id:
         Offer.objects.filter(pk=pledge.offer_id).update(state="withdrawn")
+    draw.cancel(pledge)
 
 
 def sizes_left(offer):
