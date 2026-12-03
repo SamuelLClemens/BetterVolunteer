@@ -1,12 +1,12 @@
-# Session board - Better Volunteer (master session, 2026-12-02)
+# Session board - Better Volunteer (refreshed 2026-12-03)
 
-Kept by the master session for this project. Source: the sidebar inventory of 2026-12-02 (67 candidate sessions) checked against `git` (origin/main 419b142e) and `gh`. Status words: finished (merged or answered, nothing left), unresolved (no PR, outcome not verified here), active (open PR or running). Session names are the sidebar titles; ids are in the inventory report, not here. One sub-session, "Better Volunteer: outstanding work", works the non-owner items; no other session starts without the owner.
+Kept by the master session for this project. Source: the sidebar inventory of 2026-12-02 (67 candidate sessions), refreshed on 2026-12-03 against `git` (origin/main 3d5e0d86, no pull request open) and `gh`. Session rows were not re-inventoried; only the priority list and the Active line changed. Status words: finished (merged or answered, nothing left), unresolved (no PR, outcome not verified here), active (open PR or running). Session names are the sidebar titles; ids are in the inventory report, not here. One sub-session, "Better Volunteer: outstanding work", works the non-owner items; no other session starts without the owner.
 
 ## Priority-ordered outstanding list
 Build track (the sub-session, in this order; each names its model; a gated part ships OFF; merge rule in HANDOFF):
 1. DONE 2026-12-02 (merged, all OFF): PR 271 opportunity feed (US only), BZ5 (273), BZ7 (274), RH1 test lines (276), BZ8a (277). PR 271 merged on green checks without the review this board asked for.
-2. BZ6 gift card amount (Sonnet; built with a made-up cap in the sandbox, OFF; the owner sets the real `cash_yearly_cap` before switching on; legal items 560 to 589).
-3. BZ9 individual winners (Opus).
+2. DONE 2026-12-02 (PR 282, OFF): BZ6 gift card amount (made-up cap in the sandbox; the owner sets the real `cash_yearly_cap` before switching on; legal items 560 to 589). Also merged since: site audit fixes (275), Find lead-with-listed-days (278), the public copy pass (284) and its changed strings in eight languages (286; the languages stay incomplete), the em dash sweep and CI guard (281, 285, 287).
+3. BZ9 individual winners (Opus): the next build slice; the owner names the model first.
 4. SB1b price test and site: cost accepted by the owner on 2026-12-02 (`docs/OPS.md`, "Cost gate"); PR 270 (setup script, price of each cloud step) is merged; creating cloud resources is a step the owner runs or approves one by one.
 5. RH1 owner test round (`docs/RH1-OWNER-TEST.md`, `docs/TESTING.md`): the owner's; the sub-session only prepares the sandbox.
 6. Later: CS3b and the Israeli data move (legal hold item 85), BZ8b (gate closed), Haiku translation sweeps (wait for native review, item 44).
@@ -26,7 +26,7 @@ Owner only (no session does these):
 ## Sessions by cluster
 Build slices (finished, merged): package A separation leaks (253), C speed (254), D calendars (265), E world map (259), N1 display (258), N1 responses (242), N1b program names (266), V1 milestones (255), EV1 events (247), donations scaffold (248), D6 perks and wallet (241), WhatsApp invitations (240), BZ4 groundwork (243), translate new strings (244), QR verify test (245), E3 (229), S2 (227), ID1 (83), D3 vouchers (223), P1-P3 (225), C14/C16 (224), SO2 (82), value-of-time rework (236), SB1b test site (270), clean-up to build-ready base (269), merge captain (unresolved row, work landed), docs base camp (251), design and UX board (256), completion plan (252), full remaining plan (238).
 Build slices (unresolved rows, no PR in the inventory; code is on `main` per HANDOFF/SWITCHES, so treat as finished unless the owner says otherwise): SO1 crews and buddy, RT1 ratings, NP3 get help, BZ2, BZ3, C10, G6 task setup, C1 prompt handoff, volunteer orchestrator wave, design memo user events.
-Active: BZ6; this master session; the outstanding-work sub-session.
+Active: none known on 2026-12-03 (no open pull request); BZ6 is merged. Whether the outstanding-work sub-session is still running was not checked.
 Audit and planning (finished or answered): BV site audit and feature roadmap, remaining work plan, plan remaining tasks (84), launch plan and model, progress and roadmap, status, status update and chart plan, next steps, GitHub usage limits and cost planning.
 Legal: legal interview sittings 2, 3, 4, 6, decisions interview with full facts, logo licensing and ownership. Outcomes recorded in `docs/PLAN.md` and `docs/LEGAL-DECISIONS.md`; follow-up is the owner's (counsel list above).
 Strategy and research: competitive landscape, competitor research and its gap closing, volunteer app strategy and features, near-me search by interest, volunteer opportunities platform, funding brief and budget, first outreach messages for anchor partners (`docs/OUTREACH.md`).
