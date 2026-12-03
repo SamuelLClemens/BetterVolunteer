@@ -23,7 +23,7 @@
   <h3 id="draw-{{ row.draw.pk }}"><bdi>{{ row.draw.pledge.title }}</bdi></h3>
   <p><bdi>{{ row.draw.pledge.organization.name }}</bdi> · {% translate "Stated by the business" %}</p>
   <p>{{ row.draw.pledge.terms|linebreaksbr }}</p>
-  <p>{% blocktranslate with closes=row.draw.closes_at|date:"DATETIME_FORMAT" %}Drawn at {{ closes }}{% endblocktranslate %}{% if row.count.state == "value" %} · {% blocktranslate with n=row.count.text %}Entries so far: {{ n }}.{% endblocktranslate %}{% endif %}</p>
+  <p>{% blocktranslate with closes=row.draw.closes_at|date:"DATETIME_FORMAT" %}Closes and is drawn at {{ closes }}{% endblocktranslate %}{% if row.count.state == "value" %} · {% blocktranslate with n=row.count.text %}Entries so far: {{ n }}.{% endblocktranslate %}{% endif %}</p>
   {% if row.entered %}<p role="status">{% translate "You are in this draw." %}</p>
   <form method="post" action="{% url 'giving:draw_leave' pk=row.draw.pk %}">{% csrf_token %}<button class="btn btn-ghost" type="submit">{% translate "Leave the draw" %}</button></form>
   {% elif row.why %}<p role="status">{{ row.why }}</p>
