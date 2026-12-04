@@ -1,0 +1,14 @@
+{# The cause filter (a plain GET form; the colour next to each cause is the colour on the calendar), the filters in use, the link to the full Find filters and the subscribe address for exactly these filters. No personal data in any of it. #}
+{% load i18n %}
+<section class="cv-filters" aria-labelledby="cv-filters-title">
+  <h3 id="cv-filters-title">{% translate "Causes" %}</h3>
+  {% if chips %}<ul class="cv-chips-on">{% for label, url in chips %}<li><a class="chip" href="{{ url }}">{{ label }}<span class="visually-hidden"> {% translate "(remove)" %}</span></a></li>{% endfor %}</ul>{% endif %}
+  <form method="get" action="{% url 'events:calendar' %}">
+    {% for name, value in p.hidden_pairs %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+    <ul class="cv-legend">{% for slug, label, checked in causes_all %}<li><label class="cv-cause-{{ slug }}"><input type="checkbox" name="cause" value="{{ slug }}"{% if checked %} checked{% endif %}><span class="cv-swatch" aria-hidden="true"></span><span>{{ label }}</span></label></li>{% endfor %}</ul>
+    <button class="btn btn-outline" type="submit">{% translate "Show these causes" %}</button>
+  </form>
+  <p class="cv-legend-note hint"><span class="cv-swatch cv-kind-listed" aria-hidden="true"></span> {% translate "Listed elsewhere" %} · <span class="cv-swatch cv-kind-obs" aria-hidden="true"></span> {% translate "Holiday or observance" %}</p>
+  <p><a href="{{ more_filters }}">{% translate "More filters on the Find page" %}</a></p>
+  {% if feed %}<p class="cv-feed"><a href="{{ feed }}">{% translate "Subscribe to this calendar" %}</a> <span class="hint">{% if find.narrowing %}{% translate "(only days that match your filters; no personal data)" %}{% else %}{% translate "(holidays, observances and public volunteer days; no personal data)" %}{% endif %}</span></p>{% endif %}
+</section>

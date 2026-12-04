@@ -18,6 +18,7 @@ from apps.orgs.services import RuleError
 from apps.volunteers import waiting
 
 from . import causes, ics, roles, schema, search, services
+from .calview import views as calview
 from .models import Role
 
 
@@ -137,7 +138,9 @@ def ics_file(request, pk):
 
 @require_safe
 def calendar(request):
-    """The old Calendar address (FD1): answers 301 to the Month view of the Find page, or to its list for `view=list`, with every other parameter kept."""
+    """The calendar (CG1): Month, Week, Day and Agenda at this address. `view=list` keeps its old answer (FD1): 301 to the list of the Find page, with every other parameter kept."""
+    if request.GET.get("view") != "list":
+        return calview.page(request)
     query = request.GET.copy()
     query["tab"] = "opportunities"
     if query.get("view") == "list":

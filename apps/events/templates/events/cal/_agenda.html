@@ -1,0 +1,8 @@
+{# The Agenda view: the next 30 days that hold something, a heading for each date and the items under it. #}
+{% load i18n %}
+{% for day, rows, url in groups %}
+<section class="cv-agenda-day" aria-labelledby="ag-{{ day.isoformat }}">
+  <h3 id="ag-{{ day.isoformat }}"><a href="{{ url }}">{{ day|date:"l" }}, {{ day|date:"DATE_FORMAT" }}</a></h3>
+  <ul class="cv-list">{% for i in rows %}<li>{% include "events/cal/_entry.html" %}</li>{% endfor %}</ul>
+</section>
+{% endfor %}

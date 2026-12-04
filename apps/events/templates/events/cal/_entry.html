@@ -1,0 +1,8 @@
+{# One item of the calendar as a link (or plain text when it has no page): when, title, who and what, and its marks (Joined, Cancelled, From a source). The caller sets `i`. #}
+{% load i18n %}
+<{% if i.url %}a href="{{ i.url }}"{% if i.external %} rel="noopener noreferrer"{% endif %}{% else %}span{% endif %} class="cv-entry cv-kind-{{ i.kind }}{% if i.cause %} cv-cause-{{ i.cause }}{% endif %}{% if i.mine %} is-mine{% endif %}{% if i.cancelled %} is-cancelled{% endif %}">
+  {% if i.start_time %}<span class="cv-time">{% if i.end_time %}{% blocktranslate trimmed with start=i.start_time|time:"TIME_FORMAT" end=i.end_time|time:"TIME_FORMAT" %}{{ start }} to {{ end }}{% endblocktranslate %}{% else %}{{ i.start_time|time:"TIME_FORMAT" }}{% endif %}</span>{% endif %}
+  <span class="cv-name"><bdi>{{ i.title }}</bdi></span>
+  <span class="cv-meta">{% if i.place %}<bdi>{{ i.place }}</bdi>{% endif %}{% if i.cause_label %} <span class="cv-cause">{{ i.cause_label }}</span>{% endif %}</span>
+  <span class="cv-marks">{% if i.mine %}<span class="cv-mark">{% translate "Joined" %}</span>{% endif %}{% if i.cancelled %}<span class="cv-mark">{% translate "Cancelled" %}</span>{% endif %}{% if i.source %}<span class="cv-mark">{% blocktranslate trimmed with source=i.source %}From {{ source }}{% endblocktranslate %}</span>{% endif %}</span>
+</{% if i.url %}a{% else %}span{% endif %}>

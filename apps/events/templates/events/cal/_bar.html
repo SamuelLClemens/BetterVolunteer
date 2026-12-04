@@ -1,0 +1,18 @@
+{# The toolbar: Today, Previous and Next around the title of the range, the four views (each with its keyboard letter) and, signed in, All days or Mine. #}
+{% load i18n %}
+<div class="cv-bar">
+  <h2 id="cv-title" class="cv-heading">{% if view == "month" %}{{ anchor|date:"YEAR_MONTH_FORMAT" }}{% elif view == "day" %}{{ anchor|date:"l" }}, {{ anchor|date:"DATE_FORMAT" }}{% else %}{% blocktranslate trimmed with start=first|date:"DATE_FORMAT" end=last|date:"DATE_FORMAT" %}{{ start }} to {{ end }}{% endblocktranslate %}{% endif %}</h2>
+  <nav class="cv-steps" aria-label="{% translate 'Move' %}">
+    <a class="cv-btn" href="{{ nav.today }}" data-key="t" aria-keyshortcuts="t">{% translate "Today" %}</a>
+    {% with url=nav.previous.0 name=nav.previous.1 %}{% if url %}<a class="cv-btn" href="{{ url }}" rel="prev" aria-label="{{ name }}" data-key="k" aria-keyshortcuts="k">{% translate "Previous" %}</a>{% else %}<span class="cv-btn is-off" aria-label="{{ name }}">{% translate "Previous" %}</span>{% endif %}{% endwith %}
+    {% with url=nav.next.0 name=nav.next.1 %}{% if url %}<a class="cv-btn" href="{{ url }}" rel="next" aria-label="{{ name }}" data-key="j" aria-keyshortcuts="j">{% translate "Next" %}</a>{% else %}<span class="cv-btn is-off" aria-label="{{ name }}">{% translate "Next" %}</span>{% endif %}{% endwith %}
+  </nav>
+  <nav class="cv-views" aria-label="{% translate 'View' %}">
+    {% for v, label, url, key, current in views %}<a class="cv-btn" href="{{ url }}" data-key="{{ key }}" aria-keyshortcuts="{{ key }}"{% if current %} aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}
+  </nav>
+  {% if user.is_authenticated %}<nav class="cv-views" aria-label="{% translate 'Show' %}">
+    <a class="cv-btn" href="{{ p.all_link }}"{% if not p.mine %} aria-current="true"{% endif %}>{% translate "All days" %}</a>
+    <a class="cv-btn" href="{{ p.mine_link }}"{% if p.mine %} aria-current="true"{% endif %}>{% translate "Mine" %}</a>
+  </nav>{% endif %}
+</div>
+<p class="cv-keys hint">{% translate "Keys: M month, W week, D day, A agenda, T today, K previous, J next." %}</p>

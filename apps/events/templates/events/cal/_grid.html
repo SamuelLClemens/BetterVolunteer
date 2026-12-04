@@ -1,0 +1,11 @@
+{# The Week and Day views: a column for each date with an all-day row and half-hour rows. A timed item sits in its start row and spans its length (CSS classes, no inline style). On a phone a week stacks its dates as a list. #}
+{% load i18n %}
+<div class="cv-grid cv-cols-{{ grid.columns|length }} cv-rows-{{ grid.rows }}">
+  {% for col in grid.columns %}<section class="cv-day{% if col.is_today %} is-today{% endif %}" aria-labelledby="col-{{ col.day.isoformat }}">
+    <h3 id="col-{{ col.day.isoformat }}" class="cv-head cv-c-{{ col.number }}"><a href="{{ col.url }}"{% if col.is_today %} aria-current="date"{% endif %}><span class="cv-dow">{{ col.day|date:"D" }}</span> <span class="cv-dom">{{ col.day|date:"j" }}</span></a></h3>
+    <ul class="cv-allday cv-c-{{ col.number }}">{% for i in col.all_day %}<li>{% include "events/cal/_entry.html" %}</li>{% endfor %}</ul>
+    <ol class="cv-col cv-c-{{ col.number }} cv-lanes-{{ col.lanes }}">{% for one in col.timed %}<li class="cv-rs-{{ one.row }} cv-sp-{{ one.span }} cv-ln-{{ one.lane }}">{% with i=one.item %}{% include "events/cal/_entry.html" %}{% endwith %}</li>{% endfor %}</ol>
+    {% if not col.all_day and not col.timed %}<p class="cv-none">{% translate "Nothing this day" %}</p>{% endif %}
+  </section>{% endfor %}
+  <ol class="cv-axis" aria-hidden="true">{% for row, at in grid.hours %}<li class="cv-rs-{{ row }}">{{ at|time:"TIME_FORMAT" }}</li>{% endfor %}</ol>
+</div>

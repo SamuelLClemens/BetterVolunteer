@@ -49,20 +49,16 @@ def two_countries(cities, on):
     day(cities["haifa"], "חיפה", ["animals"], country="IL", city="חיפה", timezone=JERUSALEM, pin=(Decimal("32.794000"), Decimal("34.989600")), starts_at=at(JERUSALEM, 3, 18))  # fmt: skip
 
 
-def test_the_old_calendar_address_redirects_with_the_query_kept(client):
+def test_the_calendar_address_opens_the_calendar_and_the_list_view_redirects(client):
+    """CG1: /calendar/ is the calendar page itself (the old month, day and mine links still open it); only `view=list` keeps its 301 to Find."""
     got = client.get(
         reverse("events:calendar"),
         {"month": "2026-12", "day": "2026-12-03", "cause": "food", "mine": "1"},
     )
-    assert got.status_code == 301
-    target = got["Location"]
-    assert (
-        target.startswith(reverse("nearme:find"))
-        and "view=month" in target
-        and "tab=opportunities" in target
-    )
-    for kept in ("month=2026-12", "day=2026-12-03", "cause=food", "mine=1"):
-        assert kept in target
+    assert got.status_code in (
+        200,
+        302,
+    )  # a month outside the calendar's window is sent to the nearest
     listed = client.get(
         reverse("events:calendar"), {"view": "list", "near": "78701", "within": "10"}
     )

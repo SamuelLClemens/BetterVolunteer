@@ -1664,3 +1664,177 @@ msgstr "התנדבות ונתינה"
 #: apps/events/observances.py
 msgid "Worldwide day"
 msgstr "יום בין־לאומי"
+
+#: apps/events/calview/items.py
+msgid "Holiday or observance"
+msgstr "חג או יום מיוחד"
+
+#: apps/events/calview/params.py
+msgid "Previous week"
+msgstr "השבוע הקודם"
+
+#: apps/events/calview/params.py
+msgid "Next week"
+msgstr "השבוע הבא"
+
+#: apps/events/calview/params.py
+msgid "Previous day"
+msgstr "היום הקודם"
+
+#: apps/events/calview/params.py
+msgid "Next day"
+msgstr "היום הבא"
+
+#: apps/events/calview/params.py
+msgid "Previous 30 days"
+msgstr "30 הימים הקודמים"
+
+#: apps/events/calview/params.py
+msgid "Week"
+msgstr "שבוע"
+
+#: apps/events/calview/params.py
+msgid "Day"
+msgstr "יום"
+
+#: apps/events/calview/params.py
+msgid "Agenda"
+msgstr "סדר יום"
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "Move"
+msgstr "ניווט"
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "Previous"
+msgstr "הקודם"
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "Next"
+msgstr "הבא"
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "Keys: M month, W week, D day, A agenda, T today, K previous, J next."
+msgstr "מקשים: M חודש, W שבוע, D יום, A סדר יום, T היום, K הקודם, J הבא."
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "%(start)s to %(end)s"
+msgstr "%(start)s עד %(end)s"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "You have no volunteer days in this range"
+msgstr "אין לך ימי התנדבות בטווח הזה"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "No volunteer days in this range"
+msgstr "אין ימי התנדבות בטווח הזה"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "Look at another date, or find an opportunity you can join."
+msgstr "אפשר לעיין בתאריך אחר, או למצוא הזדמנות שאפשר להצטרף אליה."
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "Find an opportunity"
+msgstr "מצאו הזדמנות"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "Run a nonprofit?"
+msgstr "מנהלים עמותה?"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "See how to post a volunteer day"
+msgstr "כך מפרסמים יום התנדבות"
+
+#: apps/events/templates/events/cal/_entry.html
+msgid "Joined"
+msgstr "נרשמת"
+
+#: apps/events/templates/events/cal/_entry.html
+msgid "From %(source)s"
+msgstr "מתוך %(source)s"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "(remove)"
+msgstr "(הסרה)"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "Show these causes"
+msgstr "הצגת התחומים האלה"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "Listed elsewhere"
+msgstr "מופיע במקום אחר"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "More filters on the Find page"
+msgstr "עוד מסננים בדף החיפוש"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "Subscribe to this calendar"
+msgstr "הרשמה ללוח השנה הזה"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "(only days that match your filters; no personal data)"
+msgstr "(רק ימים שמתאימים למסננים שלכם; ללא מידע אישי)"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "(holidays, observances and public volunteer days; no personal data)"
+msgstr "(חגים, ימים מיוחדים וימי התנדבות פתוחים לציבור; ללא מידע אישי)"
+
+#: apps/events/templates/events/cal/_grid.html
+msgid "Nothing this day"
+msgstr "אין דבר ביום הזה"
+
+#: apps/events/templates/events/cal/_mini.html
+msgid "%(count)s volunteer day"
+msgid_plural "%(count)s volunteer days"
+msgstr[0] "יום התנדבות אחד"
+msgstr[1] "יומיים של התנדבות"
+msgstr[2] "%(count)s ימי התנדבות"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "You have no volunteer days on this date"
+msgstr "אין לך ימי התנדבות בתאריך הזה"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "No volunteer days on this date"
+msgstr "אין ימי התנדבות בתאריך הזה"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "Open this day"
+msgstr "פתיחת היום הזה"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "Choose a date"
+msgstr "בחרו תאריך"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "You have no volunteer days this month"
+msgstr "אין לך ימי התנדבות החודש"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "No volunteer days are listed this month"
+msgstr "אין ימי התנדבות ברשימה החודש"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "%(count)s volunteer day this month. Choose a date to see it."
+msgid_plural "%(count)s volunteer days this month. Choose a date to see them."
+msgstr[0] "יום התנדבות אחד החודש. בחרו תאריך כדי לראות אותו."
+msgstr[1] "יומיים של התנדבות החודש. בחרו תאריך כדי לראות אותם."
+msgstr[2] "%(count)s ימי התנדבות החודש. בחרו תאריך כדי לראות אותם."
+
+#: apps/events/templates/events/cal/page.html
+msgid "Calendar"
+msgstr "לוח שנה"
+
+#: apps/events/templates/events/cal/page.html
+msgid "Every volunteer day in your country on a calendar: month, week, day and agenda views, holidays and days listed by other organisations."
+msgstr "כל ימי ההתנדבות במדינה שלכם בלוח שנה: תצוגת חודש, שבוע, יום וסדר יום, חגים וימים שארגונים אחרים מפרסמים."
+
+#: apps/events/templates/events/cal/page.html
+msgid "Volunteer days, holidays and days listed elsewhere, in the view you like."
+msgstr "ימי התנדבות, חגים וימים שמפורסמים במקום אחר, בתצוגה שנוחה לכם."
+
+#: apps/events/templates/events/cal/page.html
+msgid "Calendar tools"
+msgstr "כלי לוח השנה"

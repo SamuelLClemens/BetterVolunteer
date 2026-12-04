@@ -1,0 +1,151 @@
+/* Calendar views (CG1): the Week and Day grids (columns of half-hour rows; a Week is a list on a phone). Row, lane and column classes are in calgrid.css, loaded first. */
+.cv-day {
+  display: block;
+  margin-block-end: var(--s-4);
+}
+
+.cv-head {
+  margin: 0 0 var(--s-2);
+  font-size: var(--fs-1);
+}
+
+.cv-head a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.cv-dom {
+  font-weight: 700;
+}
+
+.is-today .cv-dom {
+  padding-inline: var(--s-2);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.cv-allday {
+  display: grid;
+  gap: var(--s-1);
+  margin-block-end: var(--s-2);
+}
+
+.cv-col {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.cv-axis {
+  display: none;
+}
+
+.cv-none {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+}
+
+.cv-grid .cv-head {
+  grid-row: 1;
+}
+
+.cv-grid .cv-allday {
+  grid-row: 2;
+}
+
+.cv-grid .cv-axis,
+.cv-grid .cv-col {
+  grid-row: 3;
+}
+
+.cv-grid .cv-axis {
+  grid-column: 1;
+}
+
+.cv-axis li {
+  grid-row-end: span 2;
+  color: var(--text-muted);
+  font-size: var(--fs-00);
+}
+
+.cv-col > li {
+  min-inline-size: 0;
+}
+
+.cv-col .cv-entry {
+  block-size: 100%;
+  overflow: hidden;
+}
+
+.cv-cols-7 .cv-col .cv-entry {
+  padding: 2px var(--s-1);
+}
+
+.cv-cols-7 .cv-col .cv-name {
+  overflow-wrap: normal;
+  font-size: var(--fs-00);
+}
+
+/* In list form (a Week on a phone) the grid classes of calgrid.css must not place anything. */
+@media (max-width: 1099px) {
+  .cv-cols-7 .cv-col {
+    grid-template-rows: none;
+    grid-template-columns: none;
+  }
+
+  .cv-cols-7 .cv-col > li {
+    grid-row: auto;
+    grid-column: auto;
+  }
+}
+
+.cv-cols-1 {
+  display: grid;
+  column-gap: 2px;
+}
+
+.cv-cols-1 .cv-day {
+  display: contents;
+}
+
+.cv-cols-1 .cv-axis {
+  display: grid;
+}
+
+.cv-cols-1 .cv-none {
+  display: none;
+}
+
+.cv-cols-1 .cv-col {
+  gap: 0;
+}
+
+@media (min-width: 1100px) {
+  .cv-cols-7 {
+    display: grid;
+    column-gap: 2px;
+  }
+
+  .cv-cols-7 .cv-day {
+    display: contents;
+  }
+
+  .cv-cols-7 .cv-axis {
+    display: grid;
+  }
+
+  .cv-cols-7 .cv-none,
+  .cv-cols-7 .cv-meta,
+  .cv-cols-7 .cv-col .cv-time {
+    display: none;
+  }
+
+  .cv-cols-7 .cv-col {
+    gap: 0;
+  }
+}
+
+.cv-empty {
+  margin-block-start: var(--s-4);
+}
