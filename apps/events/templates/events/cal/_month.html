@@ -1,0 +1,25 @@
+{# The Month view: a real table, weekday headings and every date; a date's number chooses it (its days list below), a wide screen names the first days in the cell and a phone shows one dot per day, coloured by cause. #}
+{% load i18n %}
+<table class="cv-month">
+  <caption class="visually-hidden">{{ anchor|date:"YEAR_MONTH_FORMAT" }}</caption>
+  <thead><tr>{% for full, short in headings %}<th scope="col"><span aria-hidden="true">{{ short }}</span><span class="visually-hidden">{{ full }}</span></th>{% endfor %}</tr></thead>
+  <tbody>{% for week in weeks %}<tr>
+    {% for cell in week %}<td class="cv-cell{% if not cell.in_month %} is-outside{% endif %}{% if cell.is_today %} is-today{% endif %}{% if cell.is_selected %} is-selected{% endif %}">
+      <a class="cv-num" href="{{ cell.url }}" aria-label="{{ cell.label }}"{% if cell.is_today %} aria-current="date"{% endif %}>{{ cell.day.day }}</a>
+      {% if cell.items %}<ul class="cv-chips">{% for i in cell.items %}<li>{% include "events/cal/_chip.html" %}</li>{% endfor %}{% if cell.more %}<li class="cv-more">{% blocktranslate trimmed with count=cell.more %}+{{ count }} more{% endblocktranslate %}</li>{% endif %}</ul>
+      <span class="cv-dots" aria-hidden="true">{% for i in cell.dots %}<span class="cv-dot cv-kind-{{ i.kind }}{% if i.cause %} cv-cause-{{ i.cause }}{% endif %}"></span>{% endfor %}</span>{% endif %}
+    </td>{% endfor %}
+  </tr>{% endfor %}</tbody>
+</table>
+<section class="cv-panel" id="day-panel" aria-labelledby="day-title">
+  {% if selected %}
+  <h2 id="day-title">{{ selected|date:"l" }}, {{ selected|date:"DATE_FORMAT" }}</h2>
+  {% if panel %}<ul class="cv-list">{% for i in panel %}<li>{% include "events/cal/_entry.html" %}</li>{% endfor %}</ul>
+  {% else %}<p class="hint">{% if p.mine %}{% translate "You have no volunteer days on this date" %}{% else %}{% translate "No volunteer days on this date" %}{% endif %}</p>{% endif %}
+  <p><a href="{{ selected_url }}">{% translate "Open this day" %}</a></p>
+  {% else %}
+  <h2 id="day-title">{% translate "Choose a date" %}</h2>
+  <p class="hint">{% if month_count %}{% blocktranslate trimmed count count=month_count %}{{ count }} volunteer day this month. Choose a date to see it.{% plural %}{{ count }} volunteer days this month. Choose a date to see them.{% endblocktranslate %}{% else %}{% if p.mine %}{% translate "You have no volunteer days this month" %}{% else %}{% translate "No volunteer days are listed this month" %}{% endif %}{% endif %}</p>
+  {% if not month_count %}{% include "events/cal/_empty.html" %}{% endif %}
+  {% endif %}
+</section>

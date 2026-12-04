@@ -1,0 +1,28 @@
+{# The calendar page (CG1): a toolbar (Today, Previous, Next, the views, All days or Mine), then the chosen view beside the mini-month, the filters and the subscribe link. A plain GET page; the keyboard keys are an extra (calkeys.js). #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Calendar" %} · {{ block.super }}{% endblock %}
+{% block description %}{% translate "Every volunteer day in your country on a calendar: month, week, day and agenda views, holidays and days listed by other organisations." %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'events/calgrid.css' %}"><link rel="stylesheet" href="{% static 'events/calviews.css' %}"><link rel="stylesheet" href="{% static 'events/calmonth.css' %}"><link rel="stylesheet" href="{% static 'events/calweek.css' %}"><link rel="stylesheet" href="{% static 'events/calside.css' %}">{% endblock %}
+{% block scripts %}<script src="{% static 'events/calkeys.js' %}" defer></script>{% endblock %}
+{% block content %}
+<section class="page-head for-volunteers" aria-labelledby="page-title">
+  <h1 id="page-title">{% translate "Calendar" %}</h1>
+  <p class="lead">{% translate "Volunteer days, holidays and days listed elsewhere, in the view you like." %}</p>
+</section>
+<section class="section cv" aria-labelledby="cv-title">
+  {% include "events/cal/_bar.html" %}
+  <div class="cv-body">
+    <div class="cv-main">
+      {% if view == "month" %}{% include "events/cal/_month.html" %}
+      {% elif view == "agenda" %}{% include "events/cal/_agenda.html" %}
+      {% else %}{% include "events/cal/_grid.html" %}{% endif %}
+      {% if empty and view != "month" %}{% include "events/cal/_empty.html" %}{% endif %}
+    </div>
+    <aside class="cv-side" aria-label="{% translate 'Calendar tools' %}">
+      {% if view != "month" %}{% include "events/cal/_mini.html" %}{% endif %}
+      {% include "events/cal/_filters.html" %}
+    </aside>
+  </div>
+</section>
+{% endblock %}

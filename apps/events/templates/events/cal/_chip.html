@@ -1,0 +1,2 @@
+{# One item as a small coloured line in a Month cell. The caller sets `i`. #}
+{% if i.url %}<a class="cv-chip cv-kind-{{ i.kind }}{% if i.cause %} cv-cause-{{ i.cause }}{% endif %}{% if i.mine %} is-mine{% endif %}{% if i.cancelled %} is-cancelled{% endif %}" href="{{ i.url }}"{% if i.external %} rel="noopener noreferrer"{% endif %}><bdi>{{ i.title }}</bdi></a>{% else %}<span class="cv-chip cv-kind-{{ i.kind }}"><bdi>{{ i.title }}</bdi></span>{% endif %}

@@ -1,0 +1,78 @@
+/* Calendar views (CG1): the side column, the mini-month and the cause filter. */
+/* Side: mini-month and filters */
+.cv-side {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.cv-mini h3,
+.cv-filters h3 {
+  margin-block: 0 var(--s-2);
+  font-size: var(--fs-1);
+}
+
+.cv-mini table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+}
+
+.cv-mini a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  color: var(--text);
+  font-size: var(--fs-0);
+  text-decoration: none;
+}
+
+.cv-mini .is-outside a {
+  color: var(--text-muted);
+}
+
+.cv-mini .is-today a {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.cv-pip {
+  inline-size: 0.3rem;
+  block-size: 0.3rem;
+  border-radius: 50%;
+  background: var(--accent-text);
+}
+
+.cv-legend {
+  display: grid;
+  gap: var(--s-1);
+  margin: 0 0 var(--s-3);
+  padding: 0;
+  list-style: none;
+}
+
+.cv-legend label {
+  display: flex;
+  gap: var(--s-2);
+  align-items: center;
+  min-block-size: 44px;
+}
+
+.cv-swatch {
+  flex: none;
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
+  border-radius: 3px;
+  background: oklch(0.5 var(--cv-c) var(--h));
+}
+
+.cv-chips-on {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-3);
+  padding: 0;
+  list-style: none;
+}

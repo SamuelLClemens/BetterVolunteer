@@ -10,6 +10,7 @@ from django.views.decorators.http import require_safe
 from apps.core import markets
 from apps.external import services as elsewhere
 from apps.nearme.find import query
+from apps.nearme.find.filters import Find
 
 from . import observances
 from .ics import STAMP, escape, fold
@@ -80,14 +81,17 @@ def _listed(day, host, stamp):
     ]
 
 
-def public_days(code):
-    """The country's upcoming public days: published, of an approved nonprofit, not a reported proposal, at most MAX_DAYS."""
+def public_days(code, find=None):
+    """The country's upcoming public days: published, of an approved nonprofit, not a reported proposal, at most MAX_DAYS; narrowed by the Find filters when `find` names any (CG1)."""
     rows = query.base(code).select_related("org")
+    if find is not None and find.narrowing:
+        rows = query.apply(rows, find, query.Scope(code))
     return rows.order_by("starts_at", "id")[:MAX_DAYS]
 
 
-def build(code, host, absolute, language=None):
-    """The calendar text for a country; `absolute` turns a path into a full address."""
+def build(code, host, absolute, language=None, find=None):
+    """The calendar text for a country; `absolute` turns a path into a full address. With filters (`find`, CG1) only the public days that match are listed: observances and days listed elsewhere have no cause, place or time to match, so they are left out, as on the calendar page."""
+    narrowed = find is not None and find.narrowing
     stamp = timezone.now().strftime(STAMP)
     today = timezone.localdate()
     lines = [
@@ -99,12 +103,14 @@ def build(code, host, absolute, language=None):
         "X-WR-CALNAME:Better Volunteer",
         "REFRESH-INTERVAL;VALUE=DURATION:P1D",
     ]
-    for item in observances.between(code, today, today + timedelta(days=AHEAD), language):
-        lines += _observance(item, host, stamp)
-    for event in public_days(code):
+    if not narrowed:
+        for item in observances.between(code, today, today + timedelta(days=AHEAD), language):
+            lines += _observance(item, host, stamp)
+    for event in public_days(code, find):
         lines += _day(event, absolute(event.get_absolute_url()), host, stamp)
-    for day in elsewhere.listed(code)[:MAX_LISTED]:  # M1: only this country's
-        lines += _listed(day, host, stamp)
+    if not narrowed:
+        for day in elsewhere.listed(code)[:MAX_LISTED]:  # M1: only this country's
+            lines += _listed(day, host, stamp)
     lines.append("END:VCALENDAR")
     return "\r\n".join(fold(line) for line in lines) + "\r\n"
 
@@ -116,7 +122,10 @@ def feed(request, code):
     code = code.upper()
     if code not in markets.MARKETS or (markets.instance() and code != markets.instance()):
         raise Http404
-    body = build(code, request.get_host().split(":")[0], request.build_absolute_uri)
+    find = Find(
+        request.GET, code
+    )  # CG1: the same filters as the calendar page; never Mine, never anything about the person
+    body = build(code, request.get_host().split(":")[0], request.build_absolute_uri, find=find)
     response = HttpResponse(body, content_type="text/calendar; charset=utf-8")
     response["Content-Disposition"] = f'inline; filename="better-volunteer-{code.lower()}.ics"'
     return response
