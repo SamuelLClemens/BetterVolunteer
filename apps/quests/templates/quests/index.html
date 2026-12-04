@@ -19,7 +19,7 @@
   {% include "quests/_road.html" with road=journey.road %}
 </section>{% endif %}
 
-<section class="section" aria-labelledby="steps-title">
+{% if journey.show_steps %}<section class="section" aria-labelledby="steps-title">
   <h2 id="steps-title">{% translate "First steps" %}</h2>
   <div class="card quest-card">
     <p class="quest-count">{% blocktranslate trimmed with done=journey.steps_done total=journey.steps_total %}{{ done }} of {{ total }} done{% endblocktranslate %}</p>
@@ -30,13 +30,13 @@
         <div>
           <p class="quest-name">{% translate step.label %}{% if step.done %} <span class="visually-hidden">({% translate "done" %})</span>{% endif %}</p>
           <p class="quest-text">{% translate step.text %}</p>
-          {% if not step.done %}<a class="btn btn-outline" href="{% url step.url_name %}">{% translate "Do this step" %}</a>{% endif %}
+          {% if not step.done %}<a class="btn btn-outline" href="{{ step.url }}">{% translate step.button %}</a>{% endif %}
         </div>
       </li>{% endfor %}
     </ol>
     {% if journey.steps_complete %}<p class="quest-text">{% translate "You finished the first steps. Welcome." %}</p>{% endif %}
   </div>
-</section>
+</section>{% endif %}
 
 {% if journey.seasonal %}<section class="section" aria-labelledby="season-title">
   <h2 id="season-title">{% translate "Seasonal quests" %}</h2>

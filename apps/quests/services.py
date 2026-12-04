@@ -38,7 +38,13 @@ class Journey:
 
     @property
     def next_step(self):
+        if steps.established(self.steps):
+            return None  # an established volunteer no longer sees the first steps
         return next((step for step in self.steps if not step.done), None)
+
+    @property
+    def show_steps(self):
+        return not steps.established(self.steps)
 
     @property
     def celebrating(self):
