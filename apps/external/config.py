@@ -47,6 +47,11 @@ def enabled():
 
 def provider_on(name):
     """True when a public-data source (a provider with its own switch in the file) is on."""
+    from .providers import get  # noqa: PLC0415
+
+    provider = get(name)
+    if provider is not None and provider.verdict != "PERMITTED":
+        return False  # OF1: a source whose terms are PARTNER, COUNSEL or NO never runs, whatever the file says
     return bool(getattr(settings(), f"{name}_enabled", False))
 
 

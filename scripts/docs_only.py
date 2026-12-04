@@ -25,6 +25,7 @@ DOCS_TESTS = (
     "apps/core/tests/test_sr2_ops.py",
     "apps/core/tests/test_sr2_scheduler.py",
     "apps/core/tests/test_sr3_smoke_before_traffic.py",
+    "apps/external/tests/test_of1_register.py",
     "apps/measures/tests/test_access.py",
     "apps/orgs/tests/test_registry_public_lists.py",
     "apps/sandbox/tests/test_pages.py",

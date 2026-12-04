@@ -31,3 +31,7 @@
 - Shown on Find (`elsewhere`), under the month grid (`in_month`; `month.py` not edited, no grid dots yet) and in the `.ics` feed (`apps/events/feed.py`, at most 200, UID `listed-<pk>@host`).
 - Card: "From <source>", link out, the matched nonprofit's page, Log hours (`?org=` when matched, else `?q=`), unverified until the organization confirms.
 - Not done: defect X1 (the NPS key never reaches `bv-refresh-feeds`, owner action); Hebrew strings for the new card lines await the sweep.
+
+## OF1 (2026-12-04, branch `feat/of1-source-register`, no migration, no new switch)
+- `Provider.verdict` (default PERMITTED) is the source row's verdict in `docs/opportunity-sources.md`; `config.provider_on` is False for any other verdict, whatever `data/external_feeds.json` says. A new source is a `Provider` entry, a `<name>_enabled` field in `config.Settings` and in the data file, and a table row naming `<name>_enabled` with its verdict; `tests/test_of1_register.py` fails if any of the three is missing.
+- `manage.py refresh_external_feeds --dry-run <source>` reads one source now and prints counts and the first three titles. It writes nothing and ignores the switch, so the owner can look before switching one on.
