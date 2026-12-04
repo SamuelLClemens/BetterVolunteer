@@ -4,22 +4,22 @@
 {% block title %}{% translate "Verify hours" %} · {{ org.name }} · {{ block.super }}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'hours/hours.css' %}"><link rel="stylesheet" href="{% static 'checkin/checkin.css' %}">{% endblock %}
 {% block content %}
-<section class="page-head for-nonprofits" aria-labelledby="page-title">
+<section class="page-head queue-head for-nonprofits" aria-labelledby="page-title">
   <p class="eyebrow">{{ org.name }}</p>
   <h1 id="page-title">{% translate "Verify hours" %}</h1>
   <p class="lead">{% translate "Confirm the hours people gave your organization. Verified hours count toward their totals and levels, and each one names the person or rule that verified it." %}</p>
 </section>
-{% if report_open and can_decide %}<p class="aside"><a href="{% url 'hours:report' org=org.slug %}">{% translate "Hours report for a funder" %}</a></p>{% endif %}
+{% if report_open and can_decide %}<p class="aside queue-tool"><a href="{% url 'hours:report' org=org.slug %}">{% translate "Hours report for a funder" %}</a></p>{% endif %}
 {% if not org.is_approved %}<p class="hours-notice" role="status">{% translate "You can verify hours once your organization is approved." %}</p>{% endif %}
 {% if not can_decide %}<p class="hours-notice" role="status">{% translate "Only owners, admins and coordinators can verify hours." %}</p>{% endif %}
 
-{% if overdue %}<section class="section" aria-labelledby="overdue-title">
+{% if overdue %}<section class="section queue-section" aria-labelledby="overdue-title">
   <h2 id="overdue-title">{% translate "Overdue" %} <span class="badge">{{ overdue_total }}</span></h2>
   <p class="help section-note">{% translate "These have waited more than a week. Please decide them first." %}</p>
   <ul class="cards">{% for entry in overdue %}{% include "hours/_queue_entry.html" with overdue_list=True %}{% endfor %}</ul>
 </section>{% endif %}
 
-<section class="section" aria-labelledby="waiting-title">
+<section class="section queue-section" aria-labelledby="waiting-title">
   <h2 id="waiting-title">{% translate "Waiting" %} <span class="badge">{{ waiting_total }}</span></h2>
   {% if waiting %}<ul class="cards">{% for entry in waiting %}{% include "hours/_queue_entry.html" %}{% endfor %}</ul>
   {% elif not overdue %}<div class="empty" role="status">
@@ -30,7 +30,7 @@
   </div>{% endif %}
 </section>
 
-{% if decided %}<section class="section" aria-labelledby="decided-title">
+{% if decided %}<section class="section queue-section" aria-labelledby="decided-title">
   <h2 id="decided-title">{% translate "Recently decided" %}</h2>
   <ul class="cards">{% for entry in decided %}<li class="card entry status-{{ entry.status }}">
     <h3><a href="{% url 'hours:review' org=org.slug pk=entry.pk %}">{{ entry.user.display_name|default:_("Volunteer") }}</a></h3>

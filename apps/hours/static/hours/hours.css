@@ -250,3 +250,33 @@ main.auth .hours-notice {
     font-weight: var(--fw-strong);
   }
 }
+
+/* Verify queue (BR4): the funder link sits in the page gutter, headings start where the cards start, and the first card clears the bottom bar */
+.queue-tool {
+  max-inline-size: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--s-4);
+}
+
+.queue-section > h2,
+.queue-section .section-note {
+  margin-inline: 0;
+  text-align: start;
+}
+
+.queue-head {
+  padding-block: var(--s-5) var(--s-4);
+}
+
+.queue-head .lead {
+  margin-block-start: var(--s-2);
+  font-size: var(--fs-1);
+}
+
+.queue-tool {
+  margin-block-start: var(--s-3);
+}
+
+.queue-section {
+  padding-block-start: var(--s-4);
+}
