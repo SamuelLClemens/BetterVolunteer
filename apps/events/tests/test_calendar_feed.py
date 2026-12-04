@@ -9,7 +9,7 @@ from django.utils import timezone
 from apps.core import launch, nav
 from apps.events.tests.conftest import make_day
 
-pytestmark = pytest.mark.django_db
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("noon")]
 
 
 def as_market(client, code):

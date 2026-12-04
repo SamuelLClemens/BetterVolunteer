@@ -13,6 +13,8 @@ from .conftest import make_day
 PAGE = "/en/find/"
 BASE = {"tab": "opportunities", "view": "month"}
 
+pytestmark = pytest.mark.usefixtures("noon")
+
 
 def cal(client, params=None, **extra):
     """The Month view of Find with these parameters."""

@@ -49,8 +49,11 @@ class Item:
     def end_time(self):
         if self.end is None:
             return None
-        end = min(self.end, 1439)
-        return time(end // 60, end % 60)
+        if (
+            self.end >= 1440
+        ):  # ends at midnight, or is cut there: the clock reads 00:00, never 23:59
+            return time(0, 0)
+        return time(self.end // 60, self.end % 60)
 
     @property
     def sort(self):

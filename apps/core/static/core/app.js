@@ -16,11 +16,11 @@
 
   function quiet() {}
 
-  // Anything typed into a form and not yet sent: the update button asks before it reloads over it.
+  // Anything typed and not yet sent, in a form or in a field that stands alone: the update button asks before it reloads over it.
   document.addEventListener(
     "input",
     function (event) {
-      if (event.target && event.target.form) dirty = true;
+      if (event.target) dirty = true;
     },
     true
   );

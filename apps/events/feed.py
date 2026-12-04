@@ -13,7 +13,7 @@ from apps.nearme.find import query
 from apps.nearme.find.filters import Find
 
 from . import observances
-from .ics import STAMP, escape, fold
+from .ics import STAMP, escape, fold, link
 
 DAY = "%Y%m%d"
 MAX_DAYS = 200  # public volunteer days in one feed
@@ -34,7 +34,7 @@ def _observance(item, host, stamp):
         f"DTEND;VALUE=DATE:{item.end + timedelta(days=1):{DAY}}",
         f"SUMMARY:{escape(item.title)}",
         *([f"DESCRIPTION:{escape(note)}"] if note else []),
-        *([f"URL:{item.link}"] if item.link else []),
+        *([f"URL:{link(item.link)}"] if item.link else []),
         "TRANSP:TRANSPARENT",
         "END:VEVENT",
     ]
@@ -76,7 +76,7 @@ def _listed(day, host, stamp):
         f"SUMMARY:{escape(day.title)}",
         f"DESCRIPTION:{escape(note)}",
         *([f"LOCATION:{escape(place)}"] if place else []),
-        f"URL:{day.link}",
+        f"URL:{link(day.link)}",
         "END:VEVENT",
     ]
 
@@ -93,7 +93,7 @@ def build(code, host, absolute, language=None, find=None):
     """The calendar text for a country; `absolute` turns a path into a full address. With filters (`find`, CG1) only the public days that match are listed: observances and days listed elsewhere have no cause, place or time to match, so they are left out, as on the calendar page."""
     narrowed = find is not None and find.narrowing
     stamp = timezone.now().strftime(STAMP)
-    today = timezone.localdate()
+    today = markets.today(code)
     lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",

@@ -5,7 +5,6 @@ from datetime import timedelta
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse
-from django.utils import timezone
 from django.views.decorators.cache import patch_cache_control
 
 from apps.core import markets
@@ -44,7 +43,7 @@ def _filters(params):
 def page(request):
     """The calendar in the view the address names (Month by default)."""
     market = markets.of(request)
-    today = timezone.localdate()
+    today = markets.today(market)
     params = Params(request, market, today)
     if params.outside:
         return HttpResponseRedirect(reverse("events:calendar") + params.link(day=params.anchor))

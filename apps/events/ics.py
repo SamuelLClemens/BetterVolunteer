@@ -1,14 +1,22 @@
 """An iCalendar (.ics) file for one volunteer day, so it can be added to any calendar app (RFC 5545)."""
 
+import re
+
 from django.utils.timezone import now
 
 STAMP = "%Y%m%dT%H%M%SZ"
+_NOT_IN_A_LINK = re.compile(r"[\x00-\x20\x7f]")
 
 
 def escape(text):
     """Text values: backslash, semicolon, comma and line breaks are escaped."""
     text = (text or "").replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,")
     return text.replace("\r\n", "\\n").replace("\n", "\\n").replace("\r", "\\n")
+
+
+def link(address):
+    """A URI value: it is not escaped as text is, so anything that could end the line or start a new one (control characters, spaces) is removed; an address from another site is never trusted to be clean."""
+    return _NOT_IN_A_LINK.sub("", address or "")
 
 
 def fold(line):

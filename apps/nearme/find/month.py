@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 from django.db.models import Count
 from django.utils import timezone
 
+from apps.core import markets
 from apps.crews import holds
 from apps.events import monthgrid, observances
 from apps.events.models import Event, SignUp
@@ -95,7 +96,7 @@ def _this_month(find, month, found, mine):
 
 def context(request, find, scope):
     """What the month template draws, or the address to go to when the month is outside the months the calendar opens."""
-    today = timezone.localdate()
+    today = markets.today(scope.market)
     month = monthgrid.parse_month(request.GET.get("month", ""))
     day = monthgrid.parse_day(request.GET.get("day", ""))
     if month is None:

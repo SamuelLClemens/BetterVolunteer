@@ -79,6 +79,13 @@
   white-space: nowrap;
 }
 
+/* A title in the other direction (English on a Hebrew page) starts at its own beginning and is cut at its end. */
+.cv-chip bdi {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .cv-more {
   color: var(--text-muted);
   font-size: var(--fs-00);
@@ -97,6 +104,7 @@
 
   .cv-chips {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2px;
     padding-inline: var(--s-1);
   }
@@ -122,4 +130,10 @@
 .cv-agenda-day h3 {
   margin-block: 0 var(--s-2);
   font-size: var(--fs-1);
+}
+
+.cv-agenda-day h3 a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
 }

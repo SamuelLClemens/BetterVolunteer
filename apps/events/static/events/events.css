@@ -175,6 +175,13 @@
   min-block-size: 2.75rem;
 }
 
+/* The name is the tap target: it fills the height of its row */
+.pick-list label {
+  display: inline-flex;
+  align-items: center;
+  align-self: stretch;
+}
+
 .starter-bar {
   max-inline-size: 46rem;
   margin-block-end: var(--s-4);

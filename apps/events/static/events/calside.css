@@ -77,6 +77,10 @@
   list-style: none;
 }
 
+.cv-chips-on .chip {
+  min-block-size: 44px;
+}
+
 /* Search (CG2): above the calendar, one row of fields from 700 px, one column on a phone */
 .cv-search {
   margin-block-end: var(--s-4);
@@ -110,6 +114,20 @@
 
 .cv-search .cv-skills {
   grid-column: 1 / -1;
+}
+
+/* A finger-sized row for each control that is not a field: the tick box, the Skills opener and the two links that stand alone under the causes */
+.cv-search .cv-check label,
+.cv-filters p > a {
+  display: inline-flex;
+  gap: var(--s-2);
+  align-items: center;
+  min-block-size: 44px;
+}
+
+.cv-skills summary {
+  padding-block: var(--s-3);
+  cursor: pointer;
 }
 
 @media (min-width: 700px) {
