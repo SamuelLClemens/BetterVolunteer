@@ -76,3 +76,44 @@
   padding: 0;
   list-style: none;
 }
+
+/* Search (CG2): above the calendar, one row of fields from 700 px, one column on a phone */
+.cv-search {
+  margin-block-end: var(--s-4);
+}
+
+.cv-search h3 {
+  margin-block: 0 var(--s-2);
+  font-size: var(--fs-1);
+}
+
+.cv-search form {
+  display: grid;
+  gap: var(--s-3);
+  align-items: end;
+}
+
+.cv-search form p {
+  margin: 0;
+}
+
+.cv-search label,
+.cv-search input[type="text"],
+.cv-search select {
+  display: block;
+}
+
+.cv-search input[type="text"],
+.cv-search select {
+  inline-size: 100%;
+}
+
+.cv-search .cv-skills {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 700px) {
+  .cv-search form {
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  }
+}

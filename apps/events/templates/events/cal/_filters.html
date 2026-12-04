@@ -1,24 +1,5 @@
 {# The cause filter (a plain GET form; the colour next to each cause is the colour on the calendar), the filters in use, the link to the full Find filters and the subscribe address for exactly these filters. No personal data in any of it. #}
 {% load i18n %}
-<section class="cv-search" aria-labelledby="cv-search-title">
-  <h3 id="cv-search-title">{% translate "Search volunteer days" %}</h3>
-  <form method="get" action="{% url 'events:calendar' %}">
-    {% for name, value in search_hidden %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
-    <p><label for="cv-near">{% translate "Near (city or ZIP code)" %}</label>
-    <input id="cv-near" name="near" type="text" maxlength="80" value="{{ find.typed }}" autocomplete="off"></p>
-    {% if find.unknown_place %}<p class="hint" role="status">{% translate "We could not find that place. Try a city name or a postcode." %}</p>{% endif %}
-    <p><label for="cv-within">{% translate "Distance" %}</label>
-    <select id="cv-within" name="within">{% for value, label in radii %}<option value="{{ value }}"{% if value == find.within|stringformat:"s" %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></p>
-    <p><label for="cv-part">{% translate "Time of day" %}</label>
-    <select id="cv-part" name="part">{% for value, label in parts %}<option value="{{ value }}"{% if value == find.part %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></p>
-    <p><label for="cv-length">{% translate "Length" %}</label>
-    <select id="cv-length" name="length">{% for value, label in lengths %}<option value="{{ value }}"{% if value == find.length %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></p>
-    <p><label><input type="checkbox" name="online" value="1"{% if find.online %} checked{% endif %}> {% translate "Online only" %}</label></p>
-    {% if skills_all %}<details class="cv-skills"{% if find.skill %} open{% endif %}><summary>{% translate "Skills" %}</summary><fieldset><legend class="visually-hidden">{% translate "Skills" %}</legend>
-    <ul class="cv-legend">{% for key, label, checked in skills_all %}<li><label><input type="checkbox" name="skill" value="{{ key }}"{% if checked %} checked{% endif %}> {{ label }}</label></li>{% endfor %}</ul></fieldset></details>{% endif %}
-    <button class="btn" type="submit">{% translate "Search" %}</button>
-  </form>
-</section>
 <section class="cv-filters" aria-labelledby="cv-filters-title">
   <h3 id="cv-filters-title">{% translate "Interests (causes)" %}</h3>
   {% if chips %}<ul class="cv-chips-on">{% for label, url in chips %}<li><a class="chip" href="{{ url }}">{{ label }}<span class="visually-hidden"> {% translate "(remove)" %}</span></a></li>{% endfor %}</ul>{% endif %}
