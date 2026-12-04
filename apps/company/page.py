@@ -1,5 +1,7 @@
 """What company volunteering adds to a business's public page (slice BZ2): a card that invites colleagues to join, the volunteer grant pledge, what the business's team volunteered as counts for anyone (only at 10 people or more), and for its own team the counts, challenges and paid volunteer time. Each part shows only while its own switch is on; the page draws `None` for no part."""
 
+from apps.orgs import services as orgs
+
 from . import config, counts, domains, grants, report, team
 
 
@@ -23,7 +25,9 @@ def sections(business, role, user):
         return None
     found = {}
     numbers = None
-    if current.team_enabled and role is not None:
+    if current.team_enabled and orgs.may_edit(
+        role
+    ):  # owner and admin only (items 173b and 179b, owner 2026-12-04)
         numbers = counts.collect(business)
         found["team"] = report.build(numbers)
     if current.public_enabled:

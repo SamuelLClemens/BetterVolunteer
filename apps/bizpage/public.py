@@ -5,6 +5,7 @@ from django.urls import reverse
 from apps.company import page as company
 from apps.giving import public as giving
 from apps.orgs import metros
+from apps.orgs import services as orgs
 from apps.rewards import pledges
 from apps.sponsors import sponsored
 
@@ -46,7 +47,9 @@ def extras(business, role=None, user=None):
         "tier": tiers.of(business) if live else None,
         "directory": directory_link(business),
         "metro": metros.metro_of(business.country, business.city),
-        "growth": growth_report(business) if role is not None else None,
+        "growth": growth_report(business)
+        if orgs.may_edit(role)
+        else None,  # items 173b and 179b: owner and admin only (owner, 2026-12-04)
         "sponsored": sponsored.listing(business, user),
         "company": company.sections(business, role, user),
         "giving": giving.listing(business),
