@@ -44,10 +44,16 @@ def test_the_team_reads_the_growth_numbers_on_its_page(client, busy, shop_owner)
     assert reverse("bizpage:growth_csv", args=[busy.slug]) in html
 
 
-@pytest.mark.parametrize("who", ["admin_user", "staff_user", "shop_owner"])
-def test_every_role_of_the_team_reads_it(client, busy, request, who):
+@pytest.mark.parametrize("who", ["admin_user", "shop_owner"])
+def test_an_owner_or_admin_reads_it(client, busy, request, who):
     client.force_login(request.getfixturevalue(who))
     assert "growth-title" in page(client, busy)
+
+
+def test_other_team_members_do_not(client, busy, staff_user):
+    client.force_login(staff_user)
+    assert "growth-title" not in page(client, busy)
+    assert client.get(reverse("bizpage:growth_csv", args=[busy.slug])).status_code == 403
 
 
 def test_nobody_else_reads_it(client, busy, stranger, make_business):

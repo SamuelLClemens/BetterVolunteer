@@ -93,9 +93,11 @@ def window(request, org, mine):
 @require_safe
 @manage
 def growth_csv(request, org, mine):
-    """The growth numbers as a CSV for any team member of an approved business: the figures the page shows, each under the floor of 10 people."""
+    """The growth numbers as a CSV for an owner or admin of an approved business: the figures the page shows, each under the floor of 10 people."""
     if org.kind != "business" or not org.is_approved or not config.settings().growth_enabled:
         raise Http404
+    if not orgs.may_edit(mine.role):
+        raise PermissionDenied  # owner and admin only (items 173b and 179b, owner 2026-12-04)
     response = HttpResponse(content_type="text/csv; charset=utf-8")
     name = f"growth-{org.slug}-{timezone.localdate().isoformat()}.csv"
     response["Content-Disposition"] = f'attachment; filename="{name}"'

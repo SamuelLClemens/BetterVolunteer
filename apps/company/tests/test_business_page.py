@@ -109,12 +109,18 @@ def test_the_team_reads_its_counts_and_nobody_else_does(
     company_switch(team_enabled=True)
     for who in colleagues(shop, 10):
         put_hours(who, org, 120)
-    for reader in (shop_owner, staff_user):  # the owner and a member of staff
-        html = page_of(client, shop, reader)
-        assert "Your company's volunteering" in html and "Only your team sees this" in html
-        assert "Download these figures (CSV)" in html and "Set up your team" in html
+    html = page_of(
+        client, shop, shop_owner
+    )  # the owner (items 173b and 179b: owner and admin only)
+    assert "Your company's volunteering" in html and "Only your team sees this" in html
+    assert "Download these figures (CSV)" in html and "Set up your team" in html
     client.logout()
-    for outsider in (None, stranger, colleagues(shop, 1)[0]):  # a visitor, a stranger, a colleague
+    for outsider in (
+        None,
+        stranger,
+        colleagues(shop, 1)[0],
+        staff_user,
+    ):  # a visitor, a stranger, a colleague, staff
         assert "Your company's volunteering" not in page_of(client, shop, outsider)
 
 
