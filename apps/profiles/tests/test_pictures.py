@@ -1,5 +1,7 @@
 """E1b acceptance, the owner's side: add, crop, replace and remove the photo and the banner on the crop pages; refusals with a plain message and no change; hostile rectangles; the policy of the crop page alone; and everything off where image storage is off. Test images are generated, never real photos."""
 
+import re
+
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 from PIL import Image as Pil
@@ -129,7 +131,10 @@ def test_a_file_we_refuse_says_why_and_changes_nothing(client, member, data, wor
     response = send(client, PHOTO, upload(data, "x.jpg", "image/jpeg"))
     assert response.status_code == 400 and words in response.content.decode()
     assert services.profile_for(member).photo == kept and live(member, "photo").count() == 1
-    assert "xff" not in response.content.decode()  # the file is never quoted
+    page = re.sub(r'name="csrfmiddlewaretoken" value="[^"]*"', "", response.content.decode())
+    assert (
+        "xff" not in page
+    )  # the file is never quoted (a random CSRF token may hold "xff", so it is cut first)
 
 
 def test_no_file_at_all_asks_for_one(client, member):
