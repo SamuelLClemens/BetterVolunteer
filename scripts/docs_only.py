@@ -21,6 +21,7 @@ DOCS_TESTS = (
     "apps/core/tests/test_analytics.py",
     "apps/core/tests/test_ci_minutes.py",
     "apps/core/tests/test_deploy_plan.py",
+    "apps/core/tests/test_integrations_guard.py",
     "apps/core/tests/test_sr1_alerts.py",
     "apps/core/tests/test_sr2_ops.py",
     "apps/core/tests/test_sr2_scheduler.py",
