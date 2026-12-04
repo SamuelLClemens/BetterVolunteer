@@ -9,7 +9,7 @@ from django.utils import timezone
 from django.views.decorators.cache import patch_cache_control
 
 from apps.core import markets
-from apps.events import causes, monthgrid
+from apps.events import calfilter, causes, monthgrid, skills
 from apps.events import services as event_services
 from apps.nearme.find import query
 
@@ -30,6 +30,11 @@ def _filters(params):
     if feed and find.narrowing:
         feed += "?" + find.canonical()
     return {
+        "search_hidden": params.hidden("near", "within", "skill", "part", "length", "online"),
+        "skills_all": [(k, skills.label(k), k in find.skill) for k in skills.keys()],
+        "radii": find.radius_choices(),
+        "parts": [(k, v) for k, v in calfilter.PARTS],
+        "lengths": [(k, v) for k, v in calfilter.LENGTHS],
         "chips": chips,
         "feed": feed,
         "more_filters": reverse("nearme:find") + find.query(view=None, tab="opportunities"),
