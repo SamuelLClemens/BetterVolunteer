@@ -62,9 +62,36 @@ def test_a_verified_check_in_finishes_the_last_step(volunteer, org, source):
     assert "first_checkin" in done_keys(volunteer)
 
 
-def test_hours_logged_by_hand_do_not_count_as_a_check_in(volunteer, org):
+def test_verified_hours_logged_by_hand_finish_the_last_step_and_end_the_steps(
+    client, volunteer, org
+):
     hour(volunteer, org, ago(1), source="manual")
-    assert "first_checkin" not in done_keys(volunteer)
+    assert "first_checkin" in done_keys(volunteer)
+    assert steps.established(steps.first_steps(volunteer))
+    journey = services.build(volunteer, "US", TODAY)
+    assert journey.next_step is None and not journey.show_steps
+    client.force_login(volunteer)
+    for name in ("home:index", "quests:index"):
+        assert "First steps" not in client.get(reverse(name)).content.decode()
+
+
+def test_hand_logged_hours_still_waiting_do_not_end_the_steps(volunteer, org):
+    hour(volunteer, org, ago(1), status="pending", source="manual")
+    assert not steps.established(steps.first_steps(volunteer))
+
+
+def test_each_step_has_its_own_button_and_the_check_in_step_follows_the_next_day(
+    client, volunteer, org
+):
+    client.force_login(volunteer)
+    page = client.get(reverse("quests:index")).content.decode()
+    for label in ("Choose causes", "Save a search", "Find a day", "Open your next day"):
+        assert label in page
+    assert "Do this step" not in page
+    assert steps.first_steps(volunteer)[4].url == reverse("nearme:find")
+    day = day_of(org, "food")
+    SignUp.objects.create(event=day, user=volunteer)
+    assert steps.first_steps(volunteer)[4].url == reverse("events:detail", args=[day.pk])
 
 
 def test_a_waiting_check_in_does_not_count_yet(volunteer, org):
