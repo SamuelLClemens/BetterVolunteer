@@ -1,6 +1,23 @@
 /* The Find page: tabs, filter groups with counts, chips, cards with their reasons and the next steps (logical properties only). */
 .find-tabs {
+  flex-wrap: wrap;
   margin-block-end: var(--s-4);
+}
+
+.find-checks label,
+.find-check label {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-block-size: 44px;
+}
+
+.find-checks input[type="checkbox"],
+.find-check input[type="checkbox"] {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  margin: 0;
 }
 
 .find-group {
