@@ -81,3 +81,10 @@ def detail_url(day):
 
 def manage_url(name, organization, **kwargs):
     return reverse(f"events:{name}", kwargs={"org": organization.slug, **kwargs})
+
+
+@pytest.fixture
+def noon(monkeypatch):
+    """The clock stands at noon UTC of the real day, the same date in Israel and in the United States: a test that reads "today" on the server's clock then agrees with a page that reads it on the country's own (`markets.today`), at whatever hour the suite runs."""
+    now = timezone.now().replace(hour=12, minute=0, second=0, microsecond=0)
+    monkeypatch.setattr(timezone, "now", lambda: now)

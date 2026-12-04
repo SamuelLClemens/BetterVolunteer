@@ -17,7 +17,7 @@ from apps.events.tests.conftest import make_day
 from apps.external import config
 from apps.external.models import ExternalDay, ExternalSource
 
-pytestmark = pytest.mark.django_db
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("noon")]
 PAGE = "/en/calendar/"
 CSS = Path(__file__).resolve().parents[1] / "static" / "events" / "calgrid.css"
 

@@ -1,8 +1,10 @@
 """Markets (slice L5a): the two country versions of the site, Israel and the United States (docs/LAUNCH.md D1). The market is the visitor's explicit choice kept in a functional cookie, else a guess from the browser's language and region, else the default; it decides which languages the menu offers and the default country of search, registration, Log hours, Explore and Perks. The values are data/markets.json and data/countries/<cc>/market.json (DRAFT)."""
 
 from functools import cache
+from zoneinfo import ZoneInfo
 
 from django.conf import settings
+from django.utils import timezone
 from django.utils.translation.trans_real import parse_accept_lang_header
 
 from apps.orgs.models import COUNTRIES
@@ -12,6 +14,8 @@ from . import bridge, data, languages
 # Written only by the country switch (views.market), after an explicit choice: it holds "IL" or "US" and nothing else (legal item 40).
 COOKIE = "bv_market"
 AUTO = "auto"  # the switch's "use my browser's settings": the cookie is removed
+# The clock a country's "today" is read on (the United States by its Eastern clock); the server itself runs on UTC.
+ZONES = {"IL": "Asia/Jerusalem", "US": "America/New_York"}
 
 
 @cache
@@ -25,6 +29,11 @@ MARKETS = tuple(config()["markets"])  # menu order: the default first
 DEFAULT_MARKET = config()[
     "default"
 ]  # nothing says where the visitor is: the United States (owner, 2026-11-06)
+
+
+def today(market):
+    """Today's date in the market's own country: on UTC an American evening is already tomorrow, so a calendar would mark the wrong day."""
+    return timezone.now().astimezone(ZoneInfo(ZONES.get(market, "UTC"))).date()
 
 
 def name(market):
