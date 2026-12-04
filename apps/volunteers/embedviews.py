@@ -1,5 +1,7 @@
 """Pages of the widget and the badge (NP2 part 2): the framable widget and badge of an approved nonprofit, which any site may frame, and the team's page with the codes to copy. A framed page keeps the site's strict policy (no script, no inline style); only frame-ancestors opens up, and only for these two pages."""
 
+from functools import wraps
+
 from django.conf import settings
 from django.http import Http404
 from django.shortcuts import render
@@ -25,12 +27,25 @@ def _public(slug):
     return nonprofit
 
 
+def _framed_page(view):
+    """A framed page must load on other sites, so it opts out of the site-wide Cross-Origin-Resource-Policy: same-origin."""
+
+    @wraps(view)
+    def wrapper(request, *args, **kwargs):
+        response = view(request, *args, **kwargs)
+        response["Cross-Origin-Resource-Policy"] = "cross-origin"
+        return response
+
+    return wrapper
+
+
 def _framed(request, nonprofit):
     link = seo.origin(request) + reverse("orgs:page", args=[nonprofit.slug])
     return {"card": embed.card(nonprofit), "link": link}
 
 
 @require_safe
+@_framed_page
 @xframe_options_exempt
 @csp_override(FRAMABLE)
 def widget(request, org):
@@ -39,6 +54,7 @@ def widget(request, org):
 
 
 @require_safe
+@_framed_page
 @xframe_options_exempt
 @csp_override(FRAMABLE)
 def badge(request, org):

@@ -1,4 +1,4 @@
-"""Small pieces of middleware: the Permissions-Policy header Django does not set itself (location for this site only; no camera or microphone), the permanent redirect from the temporary run.app address to the main address (slice L4), and the language and market pieces of slice L5a: a visitor with no language in the address is sent to a live language only, pages vary by the market's cookie and the browser's language, and a draft language answers noindex."""
+"""Small pieces of middleware: the Permissions-Policy and Cross-Origin-Resource-Policy headers Django does not set itself (location for this site only; no camera or microphone), the permanent redirect from the temporary run.app address to the main address (slice L4), and the language and market pieces of slice L5a: a visitor with no language in the address is sent to a live language only, pages vary by the market's cookie and the browser's language, and a draft language answers noindex."""
 
 from django.conf import settings
 from django.http import HttpResponsePermanentRedirect
@@ -16,6 +16,8 @@ class PermissionsPolicyMiddleware:
     def __call__(self, request):
         response = self.get_response(request)
         response.setdefault("Permissions-Policy", settings.PERMISSIONS_POLICY)
+        # Other sites may not load our pages or files as subresources; a view that is meant to be framed or embedded sets its own value first.
+        response.setdefault("Cross-Origin-Resource-Policy", settings.CROSS_ORIGIN_RESOURCE_POLICY)
         return response
 
 

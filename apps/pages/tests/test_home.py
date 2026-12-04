@@ -67,6 +67,6 @@ def test_tagline_is_translated(client, code, tagline):
 @pytest.mark.django_db
 def test_home_shows_the_crowd_hero_from_static_files(client):
     html = client.get("/en/").content.decode()
-    assert "pages/img/hero-crowd.jpg" in html
-    assert "pages/img/hero-crowd-960.jpg" in html
+    assert "pages/img/hero-crowd.webp" in html
+    assert "pages/img/hero-crowd-960.webp" in html
     assert "local/hero.jpg" not in html
