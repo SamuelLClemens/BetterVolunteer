@@ -45,6 +45,9 @@ class _DayForm(forms.Form):
         if event is not None:
             del self.fields["org"]
             self.initial.setdefault("worked_on", event.local_start.date())
+        self.initial.setdefault(
+            "worked_on", timezone.now().date()
+        )  # BR1: today unless the day or an edit sets it
 
     def clean_worked_on(self):
         worked_on = self.cleaned_data["worked_on"]

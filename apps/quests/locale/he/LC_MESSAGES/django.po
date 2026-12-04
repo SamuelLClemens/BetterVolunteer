@@ -137,10 +137,6 @@ msgid "done"
 msgstr "הושלם"
 
 #: apps/quests/templates/quests/index.html
-msgid "Do this step"
-msgstr "ביצוע הצעד הזה"
-
-#: apps/quests/templates/quests/index.html
 msgid "You finished the first steps. Welcome."
 msgstr "סיימתם את הצעדים הראשונים. ברוכים הבאים."
 
@@ -654,3 +650,15 @@ msgstr ""
 #: data/quests.json
 msgid "You have given a verified volunteer day in 90 different months."
 msgstr ""
+
+#: apps/quests/steps.py
+msgid "Choose causes"
+msgstr "בחירת תחומי עניין"
+
+#: apps/quests/steps.py
+msgid "Find a day"
+msgstr "מציאת יום התנדבות"
+
+#: apps/quests/steps.py
+msgid "Open your next day"
+msgstr "פתיחת היום הבא שלך"

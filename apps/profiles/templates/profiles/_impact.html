@@ -15,7 +15,7 @@
   {% include "profiles/_thermo_wide.html" with t=impact.thermometer %}{% endif %}
   <dl class="impact-lines">
     {% if impact.journey %}<div><dt>{% translate "Quests" %}</dt>
-      <dd>{% if impact.journey.next_step %}{% blocktranslate trimmed with done=impact.journey.steps_done total=impact.journey.steps_total %}First steps: {{ done }} of {{ total }} done.{% endblocktranslate %} <a href="{% url impact.journey.next_step.url_name %}">{% translate impact.journey.next_step.label %}</a>
+      <dd>{% if impact.journey.next_step %}{% blocktranslate trimmed with done=impact.journey.steps_done total=impact.journey.steps_total %}First steps: {{ done }} of {{ total }} done.{% endblocktranslate %} <a href="{{ impact.journey.next_step.url }}">{% translate impact.journey.next_step.label %}</a>
       {% else %}{% blocktranslate trimmed count months=impact.journey.rhythm.months %}{{ months }} month in a row with a verified day.{% plural %}{{ months }} months in a row with a verified day.{% endblocktranslate %}{% endif %}
       <a href="{% url 'quests:index' %}">{% translate "All my quests" %}</a></dd></div>{% endif %}
     <div><dt>{% translate "Views of your profile" %}</dt>
