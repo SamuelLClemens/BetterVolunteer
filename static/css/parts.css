@@ -7,7 +7,7 @@
   background: color-mix(in oklab, var(--tone, var(--c-teal)) 16%, var(--surface));
   color: var(--text);
   border: 1px solid color-mix(in oklab, var(--tone, var(--c-teal)) 40%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: var(--fs-0);
   font-weight: var(--fw-strong);
   line-height: 1.4;
@@ -64,7 +64,7 @@
   overflow: hidden;
   background: var(--surface-2);
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   box-shadow: inset 0 0 0 1px var(--border);
   color: var(--level, var(--accent-text));
   mask-image: linear-gradient(var(--wipe-dir), #000 var(--wipe), transparent var(--wipe));
@@ -72,7 +72,7 @@
 }
 
 [dir="rtl"] .thermo,
-.progress {
+[dir="rtl"] .progress {
   --wipe-dir: to left;
 }
 
@@ -84,13 +84,19 @@
 .thermo::-webkit-progress-value,
 .progress::-webkit-progress-value {
   background: linear-gradient(90deg, color-mix(in oklab, currentColor 70%, var(--c-white)), currentColor);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .thermo::-moz-progress-bar,
 .progress::-moz-progress-bar {
   background: linear-gradient(90deg, color-mix(in oklab, currentColor 70%, var(--c-white)), currentColor);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
+}
+
+.quest-celebrate a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
 }
 
 /* Bento grid: tiles reflow by the width of their own container, not the window */

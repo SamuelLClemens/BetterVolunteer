@@ -145,7 +145,7 @@
   min-block-size: 44px;
   padding-inline: var(--s-3);
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-weight: var(--fw-strong);
   list-style: none;
   cursor: pointer;
@@ -191,7 +191,9 @@
 
 .account-list a,
 .account-list button {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
   inline-size: 100%;
   padding: var(--s-2) var(--s-3);
   border: 0;

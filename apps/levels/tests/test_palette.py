@@ -8,7 +8,7 @@ import pytest
 from apps.core import colour
 from apps.levels import ladder
 
-LEVELS_CSS = (Path(ladder.__file__).parent / "static" / "levels" / "levels.css").read_text()
+LEVELS_CSS = (Path(ladder.__file__).parents[2] / "static" / "css" / "palette.css").read_text()
 FILLS = dict(re.findall(r"^\s*(--level-\d+):\s*(#[0-9a-f]{6});", LEVELS_CSS, re.M))
 INK = colour.theme_colours("light")["--c-ink"]
 TEXT_RATIO, EDGE_RATIO = colour.TEXT_RATIO, colour.EDGE_RATIO

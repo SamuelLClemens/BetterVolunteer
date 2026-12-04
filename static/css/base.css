@@ -86,6 +86,9 @@ section[id] {
   inset-inline-start: var(--s-4);
   inset-block-start: -100px;
   z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
   padding: var(--s-2) var(--s-4);
   background: var(--accent);
   color: var(--on-accent);
@@ -104,7 +107,7 @@ section[id] {
   gap: var(--s-2);
   min-block-size: 48px;
   padding-inline: var(--s-5);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-weight: var(--fw-strong);
   line-height: 1.2;
   text-align: center;

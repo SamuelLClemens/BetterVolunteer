@@ -160,7 +160,7 @@
   background: var(--c-teal-deep);
   border: 3px solid var(--c-white);
   border-radius: 50%;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.45);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--c-ink) 45%, transparent);
   color: var(--c-white);
   font-size: var(--fs-0);
   font-weight: 800;
@@ -187,7 +187,7 @@
   background: var(--c-blue);
   border: 3px solid var(--c-white);
   border-radius: 50%;
-  box-shadow: 0 0 0 3px rgb(42 120 202 / 0.35);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-blue) 35%, transparent);
 }
 
 /* Popups stay light in both themes because the map tiles do. */

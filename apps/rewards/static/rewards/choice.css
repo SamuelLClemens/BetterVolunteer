@@ -24,7 +24,7 @@
   padding: var(--s-1) var(--s-3);
   background: var(--level);
   color: var(--level-ink);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .reward-state.is-open .icon {
@@ -37,7 +37,7 @@
   overflow: hidden;
   background: var(--border);
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   appearance: none;
 }
 

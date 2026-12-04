@@ -9,7 +9,7 @@ import pytest
 
 from apps.levels import ladder
 
-CSS = Path(ladder.__file__).parent / "static" / "levels" / "levels.css"
+CSS = Path(ladder.__file__).parents[2] / "static" / "css" / "palette.css"
 
 
 def test_the_data_file_is_marked_draft_first():

@@ -120,7 +120,7 @@
 .chip,
 .pill {
   padding: var(--s-1) var(--s-3);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--accent);
   color: var(--on-accent);
   font-size: var(--fs-0);
@@ -137,7 +137,7 @@
 
 .bar {
   block-size: 1rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--surface-2);
   overflow: hidden;
 }
@@ -146,7 +146,7 @@
   display: block;
   inline-size: 72%;
   block-size: 100%;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--accent);
 }
 
@@ -183,7 +183,7 @@
   justify-content: center;
   min-block-size: 2.75rem;
   padding: var(--s-1) var(--s-4);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--accent);
   color: var(--on-accent);
   font-size: var(--fs-0);
