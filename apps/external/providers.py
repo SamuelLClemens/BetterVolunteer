@@ -12,6 +12,7 @@ class Provider:
     api: str  # the address we read (kept on the source row)
     home: str  # the fallback link when an entry names no page of its own
     module: str  # a module with `fetch_days(now, settings)` returning an icsparse.Result
+    verdict: str = "PERMITTED"  # the row's verdict in docs/opportunity-sources.md; only PERMITTED can be switched on (OF1)
 
     def fetch_days(self, now, settings):
         return import_module(self.module).fetch_days(now, settings)
