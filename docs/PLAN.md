@@ -1252,3 +1252,10 @@ Next features by party (plan entries, none started; effort S, M, L from the audi
 - Later session: the roundtable-of-experts skill.
 
 Still open for the owner: Hebrew from draft to live (`/he/` is `noindex` until then; `docs/LAUNCH.md` D3); the country split deploy steps (`data/countrysplit.json` `redirects_enabled`, then `BV_COUNTRY=US`; legal hold item 85). Corrections to `docs/SWITCHES.md` on this date: teens filter measured OFF (was listed ON); Apple Wallet row added; the legal switch names corrected; the IM1 panel row moved to On; the ID1 rows moved into the table.
+
+## Slices tracked outside this file (index added 2026-12-04; nothing new is planned here)
+- SB1 and SB1b private online test site, sandbox seed and cost gate: `docs/MASTER-PLAN.md`, `docs/OPS.md` ("Cost gate"); PR 270 merged, cloud steps are the owner's.
+- B7a and B7b design system v3 and looks: `docs/SESSION-BOARD.md` (look A chosen, B6); the unfinished look-and-feel files are kept as local branch `wip/b7a-design-v3-recovered`.
+- CI1 CI speed: `docs/HANDOFF.md`, `docs/OPS.md` (daily deploy, Actions minutes); `ci/cut-minutes` is an unmerged local branch.
+- SR1 to SR3 alerts, backups and smoke before traffic: `docs/OPS.md`, `docs/HANDOFF.md` (SR3 live; SR1 and SR2 are files only).
+- RH1 owner test round: `docs/RH1-OWNER-TEST.md`. Seed research: `docs/SEED-RESEARCH-2026-12.md`. Opportunity feed (PR 271) and Israeli sources: `apps/events/NOTES.md`, `docs/HANDOFF.md`.
