@@ -33,8 +33,10 @@ def giving_on(monkeypatch):
 
     def set_to(**changes):
         monkeypatch.setattr(
-            config, "settings", lambda: replace(base, pledges_enabled=True, **changes)
-        )
+            config,
+            "settings",
+            lambda: replace(base, pledges_enabled=True, **{"winners_enabled": False, **changes}),
+        )  # winners_enabled is ON in the data file (owner, 2026-12-04), so a test starts with it off unless it asks
 
     set_to()
     return set_to
