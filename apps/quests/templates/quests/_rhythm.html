@@ -1,6 +1,6 @@
 {# The monthly rhythm in words: N months in a row, or how it starts, this month and the pause month. Include with `rhythm` (quests.rhythm.Rhythm). A rhythm, not a streak: nothing daily or weekly, nothing public. #}
 {% load i18n %}
-{% if rhythm.months %}<p class="rhythm-figure">{% blocktranslate trimmed count counter=rhythm.months %}{{ counter }} month in a row{% plural %}{{ counter }} months in a row{% endblocktranslate %}</p>
+{% if rhythm.months %}<p class="rhythm-figure">{% blocktranslate trimmed count counter=rhythm.months %}Monthly rhythm: {{ counter }} month in a row{% plural %}Monthly rhythm: {{ counter }} months in a row{% endblocktranslate %}</p>
 {% else %}<p class="rhythm-figure">{% translate "Your rhythm starts with one verified volunteer day in a month." %}</p>{% endif %}
 <p class="quest-text">{% if rhythm.this_month %}{% translate "This month is covered. Thank you." %}{% else %}{% translate "One verified day this month keeps it going. A quiet month is fine." %}{% endif %}</p>
 {% if rhythm.months %}<p class="quest-text">{% if rhythm.pause_free %}{% translate "You have one pause month this year: if you miss a month, your rhythm keeps going." %}{% else %}{% translate "Your pause month for this year is used." %}{% endif %}</p>{% endif %}

@@ -1,12 +1,12 @@
-{# Badges earned, each at its highest tier. Owners with none see the nearest goal; others see nothing until a badge is earned. The goal sentence is written for the measure that exists today (weeks in a row); add one per measure as others are built. #}
+{# Badges earned, each at its highest tier. Owners with none see the nearest goal; others see nothing until a badge is earned. The goal sentence is written for the measure that exists today (the longest run of weeks, a different measure from the monthly rhythm on Quests); add one per measure as others are built. #}
 {% load i18n %}{% if view.earned or owner_view %}<section class="section profile-section" aria-labelledby="badges-title">
   <h2 id="badges-title">{% translate "Badges" %}</h2>
   {% if editing %}{% include "profiles/_chip.html" with chip=chips.badges back="edit" %}{% endif %}
   {% if view.earned %}<ul class="profile-badges">
     {% for item in view.earned %}<li class="profile-badge"><strong>{{ item.badge.label }}</strong><span class="chip">{{ item.tier.label }}</span>
-      {% if item.badge.measure == "weeks_in_a_row" %}<span class="profile-badge-note">{% blocktranslate trimmed with weeks=item.value %}Longest run: {{ weeks }} weeks in a row{% endblocktranslate %}</span>{% endif %}</li>{% endfor %}
+      {% if item.badge.measure == "weeks_in_a_row" %}<span class="profile-badge-note">{% blocktranslate trimmed count weeks=item.value %}Longest weekly run: {{ weeks }} week in a row{% plural %}Longest weekly run: {{ weeks }} weeks in a row{% endblocktranslate %}</span>{% endif %}</li>{% endfor %}
   </ul>
   {% else %}<div class="empty">{% include "core/_icon.html" with name="check" %}<h3>{% translate "No badges yet" %}</h3>
-    {% if view.goal %}<p>{% blocktranslate trimmed with weeks=view.goal.1.at badge=view.goal.0.label tier=view.goal.1.label %}Volunteer in {{ weeks }} weeks in a row to earn {{ badge }}, {{ tier }}.{% endblocktranslate %} <a href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a></p>{% endif %}
+    {% if view.goal %}<p>{% blocktranslate trimmed count weeks=view.goal.1.at with badge=view.goal.0.label tier=view.goal.1.label %}Volunteer in {{ weeks }} week in a row to earn {{ badge }}, {{ tier }}.{% plural %}Volunteer in {{ weeks }} weeks in a row to earn {{ badge }}, {{ tier }}.{% endblocktranslate %} <a href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a></p>{% endif %}
   </div>{% endif %}
 </section>{% endif %}

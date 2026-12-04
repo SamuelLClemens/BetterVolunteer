@@ -43,7 +43,7 @@ def test_the_header_shows_the_level_the_thermometer_and_the_tiles(client, climbe
     assert "Blueberry level Better Volunteer" in html and "Level 4, Blueberry" in html
     assert "h to " in html and 'class="thermo-wide level-5"' in html
     assert '<progress class="thermo"' in html
-    for label in ("Verified hours", "Days volunteered", "Nonprofits", "Causes"):
+    for label in ("Verified hours", "Days volunteered", ">Nonprofit<", "Cause"):
         assert label in html
     assert '<span class="stat-figure">72</span>' in html
 
@@ -100,7 +100,7 @@ def test_a_consecutive_run_earns_a_badge_shown_on_the_page(client, volunteer, or
         )
     client.force_login(volunteer)
     html = client.get(ME).content.decode()
-    assert "Regular" in html and "Bronze" in html and "Longest run: 5 weeks in a row" in html
+    assert "Regular" in html and "Bronze" in html and "Longest weekly run: 5 weeks in a row" in html
 
 
 # --- Who may open /u/<handle>/ ---------------------------------------------------------------------

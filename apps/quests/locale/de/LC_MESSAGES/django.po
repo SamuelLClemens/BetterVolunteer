@@ -77,12 +77,6 @@ msgstr ""
 msgid "Your pause month for this year is used."
 msgstr ""
 
-#: apps/quests/templates/quests/_rhythm.html
-msgid "%(counter)s month in a row"
-msgid_plural "%(counter)s months in a row"
-msgstr[0] ""
-msgstr[1] ""
-
 #: apps/quests/templates/quests/causes.html
 msgid "My causes"
 msgstr ""
@@ -660,3 +654,9 @@ msgstr ""
 #: apps/quests/steps.py
 msgid "Open your next day"
 msgstr ""
+
+#: apps/quests/templates/quests/_rhythm.html
+msgid "Monthly rhythm: %(counter)s month in a row"
+msgid_plural "Monthly rhythm: %(counter)s months in a row"
+msgstr[0] ""
+msgstr[1] ""

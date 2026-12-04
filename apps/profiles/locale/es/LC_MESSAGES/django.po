@@ -61,14 +61,6 @@ msgstr "Aún no hay insignias"
 msgid "Find a volunteer day"
 msgstr "Encontrar un día de voluntariado"
 
-#: apps/profiles/templates/profiles/_badges.html
-msgid "Longest run: %(weeks)s weeks in a row"
-msgstr "Racha más larga: %(weeks)s semanas seguidas"
-
-#: apps/profiles/templates/profiles/_badges.html
-msgid "Volunteer in %(weeks)s weeks in a row to earn %(badge)s, %(tier)s."
-msgstr "Vuélvete voluntario durante %(weeks)s semanas seguidas para ganar %(badge)s, %(tier)s."
-
 #: apps/profiles/templates/profiles/_header.html
 msgid "Your profile"
 msgstr "Tu perfil"
@@ -144,18 +136,6 @@ msgstr "Siguiente: nivel %(number)s"
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "Contributions"
 msgstr "Contribuciones"
-
-#: apps/profiles/templates/profiles/_tiles.html
-msgid "Verified hours"
-msgstr "Horas verificadas"
-
-#: apps/profiles/templates/profiles/_tiles.html
-msgid "Days volunteered"
-msgstr "Días de voluntariado"
-
-#: apps/profiles/templates/profiles/_tiles.html
-msgid "Nonprofits"
-msgstr "Organizaciones sin fines de lucro"
 
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "Your profile fills in as hours are verified"
@@ -742,10 +722,6 @@ msgid "Verified this month"
 msgstr "Verificadas este mes"
 
 #: apps/profiles/templates/profiles/_impact.html
-msgid "Verified hours in all"
-msgstr "Horas verificadas en total"
-
-#: apps/profiles/templates/profiles/_impact.html
 msgid "Your impact fills in as hours are verified"
 msgstr "Su impacto se completa a medida que se verifican las horas"
 
@@ -1091,6 +1067,44 @@ msgstr "Volver al diseño"
 msgid "Build your own avatar from skin, hair, face, accessories and background"
 msgstr "Crea tu propio avatar con piel, pelo, cara, accesorios y fondo"
 
+#: apps/profiles/templates/profiles/_badges.html
+msgid "Longest weekly run: %(weeks)s week in a row"
+msgid_plural "Longest weekly run: %(weeks)s weeks in a row"
+msgstr[0] "Racha semanal más larga: %(weeks)s semana seguida"
+msgstr[1] "Racha semanal más larga: %(weeks)s semanas seguidas"
+
+#: apps/profiles/templates/profiles/_badges.html
+msgid "Volunteer in %(weeks)s week in a row to earn %(badge)s, %(tier)s."
+msgid_plural "Volunteer in %(weeks)s weeks in a row to earn %(badge)s, %(tier)s."
+msgstr[0] "Vuélvete voluntario durante %(weeks)s semana seguida para ganar %(badge)s, %(tier)s."
+msgstr[1] "Vuélvete voluntario durante %(weeks)s semanas seguidas para ganar %(badge)s, %(tier)s."
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Verified hour in all"
+msgid_plural "Verified hours in all"
+msgstr[0] "Hora verificada en total"
+msgstr[1] "Horas verificadas en total"
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Day volunteered"
+msgid_plural "Days volunteered"
+msgstr[0] "Día de voluntariado"
+msgstr[1] "Días de voluntariado"
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Nonprofit"
+msgid_plural "Nonprofits"
+msgstr[0] "Organización sin fines de lucro"
+msgstr[1] "Organizaciones sin fines de lucro"
+
 #: apps/profiles/templates/profiles/_tiles.html
-msgid "Causes stamped"
-msgstr ""
+msgid "Verified hour"
+msgid_plural "Verified hours"
+msgstr[0] "Hora verificada"
+msgstr[1] "Horas verificadas"
+
+#: apps/profiles/templates/profiles/_tiles.html
+msgid "Cause stamped"
+msgid_plural "Causes stamped"
+msgstr[0] ""
+msgstr[1] ""

@@ -61,14 +61,6 @@ msgstr "暂无徽章"
 msgid "Find a volunteer day"
 msgstr "查找志愿服务日"
 
-#: apps/profiles/templates/profiles/_badges.html
-msgid "Longest run: %(weeks)s weeks in a row"
-msgstr "最长连续记录：%(weeks)s 周"
-
-#: apps/profiles/templates/profiles/_badges.html
-msgid "Volunteer in %(weeks)s weeks in a row to earn %(badge)s, %(tier)s."
-msgstr "连续 %(weeks)s 周参与志愿服务，即可获得 %(badge)s（%(tier)s）。"
-
 #: apps/profiles/templates/profiles/_header.html
 msgid "Your profile"
 msgstr "您的个人资料"
@@ -144,18 +136,6 @@ msgstr "下一等级：第 %(number)s 级"
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "Contributions"
 msgstr "贡献"
-
-#: apps/profiles/templates/profiles/_tiles.html
-msgid "Verified hours"
-msgstr "已核实时长"
-
-#: apps/profiles/templates/profiles/_tiles.html
-msgid "Days volunteered"
-msgstr "志愿服务天数"
-
-#: apps/profiles/templates/profiles/_tiles.html
-msgid "Nonprofits"
-msgstr "非营利组织"
 
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "Your profile fills in as hours are verified"
@@ -738,10 +718,6 @@ msgid "Verified this month"
 msgstr ""
 
 #: apps/profiles/templates/profiles/_impact.html
-msgid "Verified hours in all"
-msgstr ""
-
-#: apps/profiles/templates/profiles/_impact.html
 msgid "Your impact fills in as hours are verified"
 msgstr ""
 
@@ -1086,6 +1062,37 @@ msgstr ""
 msgid "Build your own avatar from skin, hair, face, accessories and background"
 msgstr ""
 
+#: apps/profiles/templates/profiles/_badges.html
+msgid "Longest weekly run: %(weeks)s week in a row"
+msgid_plural "Longest weekly run: %(weeks)s weeks in a row"
+msgstr[0] ""
+
+#: apps/profiles/templates/profiles/_badges.html
+msgid "Volunteer in %(weeks)s week in a row to earn %(badge)s, %(tier)s."
+msgid_plural "Volunteer in %(weeks)s weeks in a row to earn %(badge)s, %(tier)s."
+msgstr[0] ""
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Verified hour in all"
+msgid_plural "Verified hours in all"
+msgstr[0] ""
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Day volunteered"
+msgid_plural "Days volunteered"
+msgstr[0] ""
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Nonprofit"
+msgid_plural "Nonprofits"
+msgstr[0] ""
+
 #: apps/profiles/templates/profiles/_tiles.html
-msgid "Causes stamped"
-msgstr ""
+msgid "Verified hour"
+msgid_plural "Verified hours"
+msgstr[0] ""
+
+#: apps/profiles/templates/profiles/_tiles.html
+msgid "Cause stamped"
+msgid_plural "Causes stamped"
+msgstr[0] ""

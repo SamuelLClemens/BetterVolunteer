@@ -61,14 +61,6 @@ msgstr "لا توجد شارات بعد"
 msgid "Find a volunteer day"
 msgstr "ابحث عن يوم تطوع"
 
-#: apps/profiles/templates/profiles/_badges.html
-msgid "Longest run: %(weeks)s weeks in a row"
-msgstr "أطول فترة متواصلة: %(weeks)s أسبوعاً"
-
-#: apps/profiles/templates/profiles/_badges.html
-msgid "Volunteer in %(weeks)s weeks in a row to earn %(badge)s, %(tier)s."
-msgstr "شاركوا في التطوع %(weeks)s أسبوعاً متتالياً للحصول على شارة %(badge)s، فئة %(tier)s."
-
 #: apps/profiles/templates/profiles/_header.html
 msgid "Your profile"
 msgstr "ملفكم الشخصي"
@@ -144,18 +136,6 @@ msgstr "التالي: المستوى %(number)s"
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "Contributions"
 msgstr "المساهمات"
-
-#: apps/profiles/templates/profiles/_tiles.html
-msgid "Verified hours"
-msgstr "الساعات المعتمدة"
-
-#: apps/profiles/templates/profiles/_tiles.html
-msgid "Days volunteered"
-msgstr "أيام التطوع"
-
-#: apps/profiles/templates/profiles/_tiles.html
-msgid "Nonprofits"
-msgstr "المنظمات غير الربحية"
 
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "Your profile fills in as hours are verified"
@@ -758,10 +738,6 @@ msgid "Verified this month"
 msgstr "موثّقة هذا الشهر"
 
 #: apps/profiles/templates/profiles/_impact.html
-msgid "Verified hours in all"
-msgstr "إجمالي الساعات الموثّقة"
-
-#: apps/profiles/templates/profiles/_impact.html
 msgid "Your impact fills in as hours are verified"
 msgstr "يكتمل أثرك تدريجيًا كلما وُثّقت الساعات"
 
@@ -1111,6 +1087,72 @@ msgstr "الرجوع إلى التخطيط"
 msgid "Build your own avatar from skin, hair, face, accessories and background"
 msgstr "أنشئوا صورتكم الرمزية من لون البشرة والشعر والوجه والإكسسوارات والخلفية"
 
+#: apps/profiles/templates/profiles/_badges.html
+msgid "Longest weekly run: %(weeks)s week in a row"
+msgid_plural "Longest weekly run: %(weeks)s weeks in a row"
+msgstr[0] "أطول فترة أسبوعية متواصلة: %(weeks)s أسبوع"
+msgstr[1] "أطول فترة أسبوعية متواصلة: %(weeks)s أسبوع"
+msgstr[2] "أطول فترة أسبوعية متواصلة: %(weeks)s أسبوعان"
+msgstr[3] "أطول فترة أسبوعية متواصلة: %(weeks)s أسابيع"
+msgstr[4] "أطول فترة أسبوعية متواصلة: %(weeks)s أسبوعاً"
+msgstr[5] "أطول فترة أسبوعية متواصلة: %(weeks)s أسبوع"
+
+#: apps/profiles/templates/profiles/_badges.html
+msgid "Volunteer in %(weeks)s week in a row to earn %(badge)s, %(tier)s."
+msgid_plural "Volunteer in %(weeks)s weeks in a row to earn %(badge)s, %(tier)s."
+msgstr[0] "شاركوا في التطوع %(weeks)s أسبوع متتالٍ للحصول على شارة %(badge)s، فئة %(tier)s."
+msgstr[1] "شاركوا في التطوع %(weeks)s أسبوع متتالٍ للحصول على شارة %(badge)s، فئة %(tier)s."
+msgstr[2] "شاركوا في التطوع %(weeks)s أسبوعين متتاليين للحصول على شارة %(badge)s، فئة %(tier)s."
+msgstr[3] "شاركوا في التطوع %(weeks)s أسابيع متتالية للحصول على شارة %(badge)s، فئة %(tier)s."
+msgstr[4] "شاركوا في التطوع %(weeks)s أسبوعاً متتالياً للحصول على شارة %(badge)s، فئة %(tier)s."
+msgstr[5] "شاركوا في التطوع %(weeks)s أسبوع متتالٍ للحصول على شارة %(badge)s، فئة %(tier)s."
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Verified hour in all"
+msgid_plural "Verified hours in all"
+msgstr[0] "إجمالي الساعات الموثّقة"
+msgstr[1] "إجمالي الساعات الموثّقة"
+msgstr[2] "إجمالي الساعات الموثّقة"
+msgstr[3] "إجمالي الساعات الموثّقة"
+msgstr[4] "إجمالي الساعات الموثّقة"
+msgstr[5] "إجمالي الساعات الموثّقة"
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Day volunteered"
+msgid_plural "Days volunteered"
+msgstr[0] "أيام تطوع"
+msgstr[1] "يوم تطوع"
+msgstr[2] "يوما تطوع"
+msgstr[3] "أيام تطوع"
+msgstr[4] "يوم تطوع"
+msgstr[5] "يوم تطوع"
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Nonprofit"
+msgid_plural "Nonprofits"
+msgstr[0] "منظمات غير ربحية"
+msgstr[1] "منظمة غير ربحية"
+msgstr[2] "منظمتان غير ربحيتان"
+msgstr[3] "منظمات غير ربحية"
+msgstr[4] "منظمة غير ربحية"
+msgstr[5] "منظمة غير ربحية"
+
 #: apps/profiles/templates/profiles/_tiles.html
-msgid "Causes stamped"
-msgstr ""
+msgid "Verified hour"
+msgid_plural "Verified hours"
+msgstr[0] "ساعات معتمدة"
+msgstr[1] "ساعة معتمدة"
+msgstr[2] "ساعتان معتمدتان"
+msgstr[3] "ساعات معتمدة"
+msgstr[4] "ساعة معتمدة"
+msgstr[5] "ساعة معتمدة"
+
+#: apps/profiles/templates/profiles/_tiles.html
+msgid "Cause stamped"
+msgid_plural "Causes stamped"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
