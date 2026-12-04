@@ -19,8 +19,8 @@
   </div>{% else %}
   <ul class="profile-tiles">
     <li class="tile"><div class="stat"><span class="stat-figure stat-time">{{ year.minutes|duration }}</span><span class="stat-label">{% translate "Verified time" %}</span></div></li>
-    <li class="tile"><div class="stat"><span class="stat-figure">{{ year.days }}</span><span class="stat-label">{% translate "Days volunteered" %}</span></div></li>
-    <li class="tile"><div class="stat"><span class="stat-figure">{{ year.nonprofits }}</span><span class="stat-label">{% translate "Nonprofits" %}</span></div></li>
+    <li class="tile"><div class="stat"><span class="stat-figure">{{ year.days }}</span><span class="stat-label">{% blocktranslate trimmed count n=year.days %}Day volunteered{% plural %}Days volunteered{% endblocktranslate %}</span></div></li>
+    <li class="tile"><div class="stat"><span class="stat-figure">{{ year.nonprofits }}</span><span class="stat-label">{% blocktranslate trimmed count n=year.nonprofits %}Nonprofit{% plural %}Nonprofits{% endblocktranslate %}</span></div></li>
     <li class="tile"><div class="stat"><span class="stat-figure">{{ year.level_end }}</span><span class="stat-label">{% blocktranslate trimmed with start=year.level_start %}Level reached (began at {{ start }}){% endblocktranslate %}</span></div></li>
   </ul>
   <h3 class="impact-sub">{% translate "Month by month" %}</h3>

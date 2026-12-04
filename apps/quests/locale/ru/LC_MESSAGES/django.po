@@ -77,13 +77,6 @@ msgstr "У вас есть один месяц передышки в этом г
 msgid "Your pause month for this year is used."
 msgstr "Месяц передышки на этот год использован."
 
-#: apps/quests/templates/quests/_rhythm.html
-msgid "%(counter)s month in a row"
-msgid_plural "%(counter)s months in a row"
-msgstr[0] "%(counter)s месяц подряд"
-msgstr[1] "%(counter)s месяца подряд"
-msgstr[2] "%(counter)s месяцев подряд"
-
 #: apps/quests/templates/quests/causes.html
 msgid "My causes"
 msgstr "Мои темы"
@@ -662,3 +655,10 @@ msgstr ""
 #: apps/quests/steps.py
 msgid "Open your next day"
 msgstr ""
+
+#: apps/quests/templates/quests/_rhythm.html
+msgid "Monthly rhythm: %(counter)s month in a row"
+msgid_plural "Monthly rhythm: %(counter)s months in a row"
+msgstr[0] "Ежемесячный ритм: %(counter)s месяц подряд"
+msgstr[1] "Ежемесячный ритм: %(counter)s месяца подряд"
+msgstr[2] "Ежемесячный ритм: %(counter)s месяцев подряд"

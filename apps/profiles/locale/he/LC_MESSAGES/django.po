@@ -61,14 +61,6 @@ msgstr "עדיין אין תגים"
 msgid "Find a volunteer day"
 msgstr "מצאו יום התנדבות"
 
-#: apps/profiles/templates/profiles/_badges.html
-msgid "Longest run: %(weeks)s weeks in a row"
-msgstr "הרצף הארוך ביותר: %(weeks)s שבועות ברצף"
-
-#: apps/profiles/templates/profiles/_badges.html
-msgid "Volunteer in %(weeks)s weeks in a row to earn %(badge)s, %(tier)s."
-msgstr "התנדבו %(weeks)s שבועות ברצף כדי לזכות ב%(badge)s, %(tier)s."
-
 #: apps/profiles/templates/profiles/_header.html
 msgid "Your profile"
 msgstr "הפרופיל שלכם"
@@ -144,18 +136,6 @@ msgstr "הבאה: רמה %(number)s"
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "Contributions"
 msgstr "תרומות"
-
-#: apps/profiles/templates/profiles/_tiles.html
-msgid "Verified hours"
-msgstr "שעות מאומתות"
-
-#: apps/profiles/templates/profiles/_tiles.html
-msgid "Days volunteered"
-msgstr "ימי התנדבות"
-
-#: apps/profiles/templates/profiles/_tiles.html
-msgid "Nonprofits"
-msgstr "עמותות"
 
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "Your profile fills in as hours are verified"
@@ -746,10 +726,6 @@ msgid "Verified this month"
 msgstr "מאומת החודש"
 
 #: apps/profiles/templates/profiles/_impact.html
-msgid "Verified hours in all"
-msgstr "שעות מאומתות בסך הכול"
-
-#: apps/profiles/templates/profiles/_impact.html
 msgid "Your impact fills in as hours are verified"
 msgstr "ההשפעה שלכם מתמלאת ככל שהשעות מאומתות"
 
@@ -796,9 +772,9 @@ msgstr "צעדים ראשונים: הושלמו %(done)s מתוך %(total)s."
 #: apps/profiles/templates/profiles/_impact.html
 msgid "%(months)s month in a row with a verified day."
 msgid_plural "%(months)s months in a row with a verified day."
-msgstr[0] "%(months)s חודש ברציפות עם יום מאומת."
-msgstr[1] "%(months)s חודשים ברציפות עם יום מאומת."
-msgstr[2] "%(months)s חודשים ברציפות עם יום מאומת."
+msgstr[0] "חודש %(months)s ברצף עם יום מאומת."
+msgstr[1] "%(months)s חודשים ברצף עם יום מאומת."
+msgstr[2] "%(months)s חודשים ברצף עם יום מאומת."
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "%(month)s this month, %(total)s in all. A count only: the site does not keep who looked."
@@ -1096,6 +1072,51 @@ msgstr "חזרה לעיצוב"
 msgid "Build your own avatar from skin, hair, face, accessories and background"
 msgstr "בנו אווטאר משלכם מגוון עור, שיער, פנים, אביזרים ורקע"
 
+#: apps/profiles/templates/profiles/_badges.html
+msgid "Longest weekly run: %(weeks)s week in a row"
+msgid_plural "Longest weekly run: %(weeks)s weeks in a row"
+msgstr[0] "הרצף השבועי הארוך ביותר: שבוע %(weeks)s ברצף"
+msgstr[1] "הרצף השבועי הארוך ביותר: %(weeks)s שבועות ברצף"
+msgstr[2] "הרצף השבועי הארוך ביותר: %(weeks)s שבועות ברצף"
+
+#: apps/profiles/templates/profiles/_badges.html
+msgid "Volunteer in %(weeks)s week in a row to earn %(badge)s, %(tier)s."
+msgid_plural "Volunteer in %(weeks)s weeks in a row to earn %(badge)s, %(tier)s."
+msgstr[0] "התנדבו שבוע %(weeks)s ברצף כדי לזכות ב%(badge)s, %(tier)s."
+msgstr[1] "התנדבו %(weeks)s שבועות ברצף כדי לזכות ב%(badge)s, %(tier)s."
+msgstr[2] "התנדבו %(weeks)s שבועות ברצף כדי לזכות ב%(badge)s, %(tier)s."
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Verified hour in all"
+msgid_plural "Verified hours in all"
+msgstr[0] "שעה מאומתת בסך הכול"
+msgstr[1] "שעות מאומתות בסך הכול"
+msgstr[2] "שעות מאומתות בסך הכול"
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Day volunteered"
+msgid_plural "Days volunteered"
+msgstr[0] "יום התנדבות"
+msgstr[1] "ימי התנדבות"
+msgstr[2] "ימי התנדבות"
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Nonprofit"
+msgid_plural "Nonprofits"
+msgstr[0] "עמותה"
+msgstr[1] "עמותות"
+msgstr[2] "עמותות"
+
 #: apps/profiles/templates/profiles/_tiles.html
-msgid "Causes stamped"
-msgstr "תחומי פעילות שנחתמו"
+msgid "Verified hour"
+msgid_plural "Verified hours"
+msgstr[0] "שעה מאומתת"
+msgstr[1] "שעות מאומתות"
+msgstr[2] "שעות מאומתות"
+
+#: apps/profiles/templates/profiles/_tiles.html
+msgid "Cause stamped"
+msgid_plural "Causes stamped"
+msgstr[0] "תחום פעילות שנחתם"
+msgstr[1] "תחומי פעילות שנחתמו"
+msgstr[2] "תחומי פעילות שנחתמו"

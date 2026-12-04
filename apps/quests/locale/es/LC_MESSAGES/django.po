@@ -77,12 +77,6 @@ msgstr "Tiene un mes de pausa este año: si se salta un mes, su ritmo sigue."
 msgid "Your pause month for this year is used."
 msgstr "Ya ha usado su mes de pausa de este año."
 
-#: apps/quests/templates/quests/_rhythm.html
-msgid "%(counter)s month in a row"
-msgid_plural "%(counter)s months in a row"
-msgstr[0] "%(counter)s mes seguido"
-msgstr[1] "%(counter)s meses seguidos"
-
 #: apps/quests/templates/quests/causes.html
 msgid "My causes"
 msgstr "Mis causas"
@@ -660,3 +654,9 @@ msgstr ""
 #: apps/quests/steps.py
 msgid "Open your next day"
 msgstr ""
+
+#: apps/quests/templates/quests/_rhythm.html
+msgid "Monthly rhythm: %(counter)s month in a row"
+msgid_plural "Monthly rhythm: %(counter)s months in a row"
+msgstr[0] "Ritmo mensual: %(counter)s mes seguido"
+msgstr[1] "Ritmo mensual: %(counter)s meses seguidos"

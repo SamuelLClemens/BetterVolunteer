@@ -3,10 +3,10 @@
   <h2 id="tiles-title">{% translate "Contributions" %}</h2>
   {% if editing %}{% include "profiles/_chip.html" with chip=chips.stats back="edit" %}{% endif %}
   <ul class="profile-tiles">
-    <li class="tile"><div class="stat"><span class="stat-figure">{{ view.stats.hours }}</span><span class="stat-label">{% translate "Verified hours" %}</span></div></li>
-    <li class="tile"><div class="stat"><span class="stat-figure">{{ view.stats.days }}</span><span class="stat-label">{% translate "Days volunteered" %}</span></div></li>
-    <li class="tile"><div class="stat"><span class="stat-figure">{{ view.stats.nonprofits }}</span><span class="stat-label">{% translate "Nonprofits" %}</span></div></li>
-    <li class="tile"><div class="stat"><span class="stat-figure">{{ view.stats.causes }}</span><span class="stat-label">{% if owner_view %}<a href="{% url 'quests:passport' %}">{% translate "Causes stamped" %}</a>{% else %}{% translate "Causes stamped" %}{% endif %}</span></div></li>
+    <li class="tile"><div class="stat"><span class="stat-figure">{{ view.stats.hours }}</span><span class="stat-label">{% blocktranslate trimmed count n=view.stats.hours %}Verified hour{% plural %}Verified hours{% endblocktranslate %}</span></div></li>
+    <li class="tile"><div class="stat"><span class="stat-figure">{{ view.stats.days }}</span><span class="stat-label">{% blocktranslate trimmed count n=view.stats.days %}Day volunteered{% plural %}Days volunteered{% endblocktranslate %}</span></div></li>
+    <li class="tile"><div class="stat"><span class="stat-figure">{{ view.stats.nonprofits }}</span><span class="stat-label">{% blocktranslate trimmed count n=view.stats.nonprofits %}Nonprofit{% plural %}Nonprofits{% endblocktranslate %}</span></div></li>
+    <li class="tile"><div class="stat"><span class="stat-figure">{{ view.stats.causes }}</span><span class="stat-label">{% if owner_view %}<a href="{% url 'quests:passport' %}">{% blocktranslate trimmed count n=view.stats.causes %}Cause stamped{% plural %}Causes stamped{% endblocktranslate %}</a>{% else %}{% blocktranslate trimmed count n=view.stats.causes %}Cause stamped{% plural %}Causes stamped{% endblocktranslate %}{% endif %}</span></div></li>
   </ul>
   {% if view.stats.is_empty %}<div class="empty">{% include "core/_icon.html" with name="check" %}
     {% if owner_view %}<h3>{% translate "Your profile fills in as hours are verified" %}</h3>

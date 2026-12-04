@@ -77,13 +77,6 @@ msgstr "יש לכם חודש הפסקה אחד בשנה: אם תפספסו חו�
 msgid "Your pause month for this year is used."
 msgstr "חודש ההפסקה שלכם לשנה זו נוצל."
 
-#: apps/quests/templates/quests/_rhythm.html
-msgid "%(counter)s month in a row"
-msgid_plural "%(counter)s months in a row"
-msgstr[0] "%(counter)s חודש ברציפות"
-msgstr[1] "%(counter)s חודשים ברציפות"
-msgstr[2] "%(counter)s חודשים ברציפות"
-
 #: apps/quests/templates/quests/causes.html
 msgid "My causes"
 msgstr "המטרות שלי"
@@ -662,3 +655,10 @@ msgstr "מציאת יום התנדבות"
 #: apps/quests/steps.py
 msgid "Open your next day"
 msgstr "פתיחת היום הבא שלך"
+
+#: apps/quests/templates/quests/_rhythm.html
+msgid "Monthly rhythm: %(counter)s month in a row"
+msgid_plural "Monthly rhythm: %(counter)s months in a row"
+msgstr[0] "הקצב החודשי: חודש %(counter)s ברצף"
+msgstr[1] "הקצב החודשי: %(counter)s חודשים ברצף"
+msgstr[2] "הקצב החודשי: %(counter)s חודשים ברצף"

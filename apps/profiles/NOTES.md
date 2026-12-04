@@ -52,3 +52,8 @@ SAFE: `parts.json` is the allowlist. `avatar.clean` refuses the whole save for a
 SHOWN: `look.built_of(profile, shown)` for the profile header (after the guide pose, before the photo; only while the viewer may see the photo section) and `look.built_for(user)` on member home (one read, no profile made). Download my data carries `avatar` in `profile_look`. Home's query budget went from 20 to 21.
 TESTS: `tests/test_avatar.py` (allowlist, sanitiser, empty default, every part clean, LICENSE lists every style and part, both pages, the form).
 NOT BUILT: upload, a face photo, an AI service, a colour of hair or clothing.
+
+## BR6 (2026-12-04): counts and the two runs
+BUILT: the stat tiles (`_tiles.html`, `_impact.html`, `year.html`) take their label by the number (`blocktranslate count`): "1 Nonprofit", "2 Nonprofits"; Hebrew has its three forms. The badge sentence reads "Longest weekly run: N weeks in a row" (`badges.weeks_in_a_row`: the longest run of calendar weeks ever) and Quests reads "Monthly rhythm: N months in a row" (`quests.rhythm`: months in a row now, with one pause month). They are two measures, so each is named; neither was changed.
+FOR NATIVE REVIEW (item 44; machine drafts): the nine plural strings of this slice in `profiles` and `quests` (he, ar, ru, es) and eight calendar search strings in `events` (he). Hebrew uses "ברצף" for both runs now. Open point for the reviewer: a cause is "תחומי פעילות" on the tile and "מטרות" in the passport line.
+TESTS: `tests/test_br6_counts.py`.

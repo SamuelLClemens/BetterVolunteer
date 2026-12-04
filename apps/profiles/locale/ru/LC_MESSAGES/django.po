@@ -61,14 +61,6 @@ msgstr "Значков пока нет"
 msgid "Find a volunteer day"
 msgstr "Найти день волонтёрства"
 
-#: apps/profiles/templates/profiles/_badges.html
-msgid "Longest run: %(weeks)s weeks in a row"
-msgstr "Самая длинная серия: %(weeks)s нед. подряд"
-
-#: apps/profiles/templates/profiles/_badges.html
-msgid "Volunteer in %(weeks)s weeks in a row to earn %(badge)s, %(tier)s."
-msgstr "Участвуйте в волонтёрстве %(weeks)s нед. подряд, чтобы получить значок «%(badge)s», уровень «%(tier)s»."
-
 #: apps/profiles/templates/profiles/_header.html
 msgid "Your profile"
 msgstr "Ваш профиль"
@@ -144,18 +136,6 @@ msgstr "Далее: уровень %(number)s"
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "Contributions"
 msgstr "Вклад"
-
-#: apps/profiles/templates/profiles/_tiles.html
-msgid "Verified hours"
-msgstr "Подтверждённые часы"
-
-#: apps/profiles/templates/profiles/_tiles.html
-msgid "Days volunteered"
-msgstr "Дней волонтёрства"
-
-#: apps/profiles/templates/profiles/_tiles.html
-msgid "Nonprofits"
-msgstr "Некоммерческие организации"
 
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "Your profile fills in as hours are verified"
@@ -746,10 +726,6 @@ msgid "Verified this month"
 msgstr "Подтверждено в этом месяце"
 
 #: apps/profiles/templates/profiles/_impact.html
-msgid "Verified hours in all"
-msgstr "Всего подтверждённых часов"
-
-#: apps/profiles/templates/profiles/_impact.html
 msgid "Your impact fills in as hours are verified"
 msgstr "Ваше влияние заполняется по мере подтверждения часов"
 
@@ -1096,6 +1072,51 @@ msgstr "Назад к макету"
 msgid "Build your own avatar from skin, hair, face, accessories and background"
 msgstr "Создайте свой аватар из цвета кожи, волос, лица, аксессуаров и фона"
 
+#: apps/profiles/templates/profiles/_badges.html
+msgid "Longest weekly run: %(weeks)s week in a row"
+msgid_plural "Longest weekly run: %(weeks)s weeks in a row"
+msgstr[0] "Самая длинная недельная серия: %(weeks)s неделя подряд"
+msgstr[1] "Самая длинная недельная серия: %(weeks)s недели подряд"
+msgstr[2] "Самая длинная недельная серия: %(weeks)s недель подряд"
+
+#: apps/profiles/templates/profiles/_badges.html
+msgid "Volunteer in %(weeks)s week in a row to earn %(badge)s, %(tier)s."
+msgid_plural "Volunteer in %(weeks)s weeks in a row to earn %(badge)s, %(tier)s."
+msgstr[0] "Участвуйте в волонтёрстве %(weeks)s неделю подряд, чтобы получить значок «%(badge)s», уровень «%(tier)s»."
+msgstr[1] "Участвуйте в волонтёрстве %(weeks)s недели подряд, чтобы получить значок «%(badge)s», уровень «%(tier)s»."
+msgstr[2] "Участвуйте в волонтёрстве %(weeks)s недель подряд, чтобы получить значок «%(badge)s», уровень «%(tier)s»."
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Verified hour in all"
+msgid_plural "Verified hours in all"
+msgstr[0] "Подтверждённый час всего"
+msgstr[1] "Подтверждённых часа всего"
+msgstr[2] "Подтверждённых часов всего"
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Day volunteered"
+msgid_plural "Days volunteered"
+msgstr[0] "День волонтёрства"
+msgstr[1] "Дня волонтёрства"
+msgstr[2] "Дней волонтёрства"
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Nonprofit"
+msgid_plural "Nonprofits"
+msgstr[0] "Некоммерческая организация"
+msgstr[1] "Некоммерческие организации"
+msgstr[2] "Некоммерческих организаций"
+
 #: apps/profiles/templates/profiles/_tiles.html
-msgid "Causes stamped"
-msgstr ""
+msgid "Verified hour"
+msgid_plural "Verified hours"
+msgstr[0] "Подтверждённый час"
+msgstr[1] "Подтверждённых часа"
+msgstr[2] "Подтверждённых часов"
+
+#: apps/profiles/templates/profiles/_tiles.html
+msgid "Cause stamped"
+msgid_plural "Causes stamped"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""

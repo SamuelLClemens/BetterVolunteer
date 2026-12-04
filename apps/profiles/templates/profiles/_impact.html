@@ -4,9 +4,9 @@
   <p class="impact-note">{% translate "Only you see this. Every number comes from hours a nonprofit verified or from what the site already keeps; where nothing is kept it says Not measured." %}</p>
   <ul class="profile-tiles">
     <li class="tile"><div class="stat"><span class="stat-figure stat-time">{{ impact.month_minutes|duration }}</span><span class="stat-label">{% translate "Verified this month" %}</span></div></li>
-    <li class="tile"><div class="stat"><span class="stat-figure">{{ impact.hours }}</span><span class="stat-label">{% translate "Verified hours in all" %}</span></div></li>
-    <li class="tile"><div class="stat"><span class="stat-figure">{{ impact.days }}</span><span class="stat-label">{% translate "Days volunteered" %}</span></div></li>
-    <li class="tile"><div class="stat"><span class="stat-figure">{{ impact.nonprofits }}</span><span class="stat-label">{% translate "Nonprofits" %}</span></div></li>
+    <li class="tile"><div class="stat"><span class="stat-figure">{{ impact.hours }}</span><span class="stat-label">{% blocktranslate trimmed count n=impact.hours %}Verified hour in all{% plural %}Verified hours in all{% endblocktranslate %}</span></div></li>
+    <li class="tile"><div class="stat"><span class="stat-figure">{{ impact.days }}</span><span class="stat-label">{% blocktranslate trimmed count n=impact.days %}Day volunteered{% plural %}Days volunteered{% endblocktranslate %}</span></div></li>
+    <li class="tile"><div class="stat"><span class="stat-figure">{{ impact.nonprofits }}</span><span class="stat-label">{% blocktranslate trimmed count n=impact.nonprofits %}Nonprofit{% plural %}Nonprofits{% endblocktranslate %}</span></div></li>
   </ul>
   {% if impact.is_empty %}<div class="empty">{% include "core/_icon.html" with name="check" %}
     <h3>{% translate "Your impact fills in as hours are verified" %}</h3>

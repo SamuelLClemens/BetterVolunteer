@@ -77,16 +77,6 @@ msgstr "لديك شهر توقف واحد في هذا العام: إذا فات�
 msgid "Your pause month for this year is used."
 msgstr "تم استخدام شهر التوقف لهذا العام."
 
-#: apps/quests/templates/quests/_rhythm.html
-msgid "%(counter)s month in a row"
-msgid_plural "%(counter)s months in a row"
-msgstr[0] "%(counter)s شهر متتالٍ"
-msgstr[1] "%(counter)s شهر متتالٍ"
-msgstr[2] "%(counter)s شهران متتاليان"
-msgstr[3] "%(counter)s أشهر متتالية"
-msgstr[4] "%(counter)s شهرًا متتاليًا"
-msgstr[5] "%(counter)s شهرٍ متتالٍ"
-
 #: apps/quests/templates/quests/causes.html
 msgid "My causes"
 msgstr "قضاياي"
@@ -668,3 +658,13 @@ msgstr ""
 #: apps/quests/steps.py
 msgid "Open your next day"
 msgstr ""
+
+#: apps/quests/templates/quests/_rhythm.html
+msgid "Monthly rhythm: %(counter)s month in a row"
+msgid_plural "Monthly rhythm: %(counter)s months in a row"
+msgstr[0] "الإيقاع الشهري: %(counter)s شهر متتالٍ"
+msgstr[1] "الإيقاع الشهري: %(counter)s شهر متتالٍ"
+msgstr[2] "الإيقاع الشهري: %(counter)s شهران متتاليان"
+msgstr[3] "الإيقاع الشهري: %(counter)s أشهر متتالية"
+msgstr[4] "الإيقاع الشهري: %(counter)s شهرًا متتاليًا"
+msgstr[5] "الإيقاع الشهري: %(counter)s شهرٍ متتالٍ"
