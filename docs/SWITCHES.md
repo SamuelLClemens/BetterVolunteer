@@ -2,6 +2,8 @@
 
 Status refreshed on 2026-12-01 against `data/*.json` and `config/settings/base.py` (the narrative below dates from 2026-11-16). The owner decided the switches on 2026-11-14. Pull requests 150 to 156 are merged. Pull request 153 (background checks and the nonprofit contact and banner) merged on 2026-11-16 as merge commit 03ef06b; pull request 154 (the record of the switches) as b31c80c; pull request 155 (MS1 messaging safety, no switch) as 60d4fb2; and pull request 156 (NP2 part 2, with its three new switches OFF) as ec27c32. No live page shows the switches of pull request 153 yet. The owner decides every switch. A build session changes a switch only on the owner's instruction.
 
+Every outside connection (keys, buckets, providers, feeds) is listed with its state, flag and owner step in `docs/INTEGRATIONS.md`; `scripts/check_integrations.py` keeps it true.
+
 ## How to switch an item on
 
 1. Tell a build session the item name in the first column, for example "switch on background checks".
