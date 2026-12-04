@@ -1,4 +1,26 @@
-/* The accent colours a member may give their profile (PV1c, apps/profiles/look.py ACCENTS): data-accent on the profile, or on a swatch, sets the fill, the ink on it and the text colour that parts read (--accent*), as plain values so every browser draws them. Light values first; the dark ones follow the system's dark mode unless the page chose light, and the page's own dark choice. apps/profiles/tests/test_accents.py measures each pair in both themes (7:1 text, 3:1 edge). */
+/* Palette tokens, a sibling of tokens.css (that file is at the 300-line limit): the 20 level colours and the five profile accent colours, the only hex values outside tokens.css besides the print card and the mask. Level colours are one value that passes in both themes (apps/levels/tests/test_palette.py); the accents are light then dark pairs as plain values so every browser draws them (apps/profiles/tests/test_accents.py). */
+:root {
+  --level-1: #de5f5a;
+  --level-2: #d76821;
+  --level-3: #cb7100;
+  --level-4: #ae8012;
+  --level-5: #a1860e;
+  --level-6: #81900b;
+  --level-7: #679506;
+  --level-8: #089c4e;
+  --level-9: #0a9b6c;
+  --level-10: #10988d;
+  --level-11: #18979a;
+  --level-12: #1094b3;
+  --level-13: #0792c4;
+  --level-14: #3b89e6;
+  --level-15: #5d83ea;
+  --level-16: #8c77e5;
+  --level-17: #9e72dd;
+  --level-18: #bc68c4;
+  --level-19: #c863b3;
+  --level-20: #d85e8d;
+}
 [data-accent="leaf"] {
   --accent: #175a2d;
   --accent-text: #175a2d;

@@ -176,6 +176,12 @@ main.auth h2 {
   color: var(--text-muted);
 }
 
+.aside > a:only-child {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+
 .pilot-note {
   padding: var(--s-3) var(--s-4);
   background: color-mix(in srgb, var(--c-sand) 28%, var(--surface));
@@ -226,7 +232,7 @@ main.auth h2 {
   margin-inline-start: var(--s-2);
   padding: 0 var(--s-2);
   background: color-mix(in srgb, var(--c-teal) 28%, var(--surface));
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: var(--fs-0);
   font-weight: 700;
   vertical-align: middle;

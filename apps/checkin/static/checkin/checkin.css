@@ -97,7 +97,7 @@
 .flags li {
   padding: var(--s-1) var(--s-3);
   background: color-mix(in srgb, var(--c-coral) 24%, var(--surface));
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--text);
   font-size: var(--fs-0);
   font-weight: 600;

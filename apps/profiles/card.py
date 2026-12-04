@@ -15,7 +15,7 @@ from . import thermometer
 ROOT = Path(__file__).resolve().parent.parent.parent
 FONT = ROOT / "static" / "fonts" / "inter-latin.woff2"
 SITE_CARD = ROOT / "apps" / "core" / "static" / "core" / "img" / "og-card.png"
-LEVELS_CSS = ROOT / "apps" / "levels" / "static" / "levels" / "levels.css"
+LEVELS_CSS = ROOT / "static" / "css" / "palette.css"
 SIZE = (1200, 630)  # the size Facebook, LinkedIn, X and chat apps show large
 SKY, DEEP, INK, MUTED, TRACK, WHITE = (
     "#57aee8",

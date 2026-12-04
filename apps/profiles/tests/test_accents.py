@@ -8,7 +8,7 @@ import pytest
 from apps.core import colour
 from apps.profiles import look
 
-SHEET = Path(__file__).resolve().parents[1] / "static" / "profiles" / "accents.css"
+SHEET = Path(__file__).resolve().parents[3] / "static" / "css" / "palette.css"
 RULE = re.compile(r"([^{}]+)\{([^{}]*)\}")
 ACCENT = re.compile(r'\[data-accent="([\w-]+)"\]')
 VALUE = re.compile(r"(--[a-z-]+)\s*:\s*(#[0-9a-fA-F]{6})\s*;")
