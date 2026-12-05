@@ -77,4 +77,6 @@ def test_static_files_carry_the_resource_policy():
 def test_whitenoise_is_wired_to_the_header_function():
     from django.conf import settings
 
-    assert settings.WHITENOISE_ADD_HEADERS_FUNCTION == "apps.core.staticheaders.add_headers"
+    from apps.core import staticheaders
+
+    assert settings.WHITENOISE_ADD_HEADERS_FUNCTION is staticheaders.add_headers
