@@ -1,4 +1,4 @@
-# Handoff - 2026-12-04 (main 08b72006, no pull request open; BZ5 to BZ9 merged; gated parts OFF)
+# Handoff - 2026-12-05 (main b2dc4805; PR 310 BR8 open; gated parts OFF)
 
 Two tracks run in separate sessions. Each edits only its own section below.
 
@@ -22,7 +22,7 @@ Two tracks run in separate sessions. Each edits only its own section below.
 - Notes by feature live in `apps/<name>/NOTES.md`: open the one for the feature you change and add a slice's notes there, never here; `grep -n '<slice id>' apps/*/NOTES.md` finds a slice.
 
 ## Session board (refreshed 2026-12-03; full board: `docs/SESSION-BOARD.md`)
-- Merged 2026-12-02/03: see Shipped above; all gated parts OFF; BZ6 is merged. Next build: the owner names the slice (BZ9 is merged); SB1b cloud steps need the owner (account, roles, Neon owner; `bash scripts/sandbox-online.sh setup` is the dry run). Nothing live was re-checked in this refresh (smoke tests after the next deploy).
+- 2026-12-05 master BV: PR 309 merged (CORP header on static files via WhiteNoise callable; test run waits past midnight UTC, LH2). PR 308 (Lighthouse) was NOT yet deployed at 07:00 UTC: live re-measure (`reports/scores-2026-12-05`) waits for the 04:23 UTC deploy. PR 310 BR8 open. Left: OF2, OF3, JB2, OF4, S13 dash copy, S14 (Calendar 301 and WebP hero already done; naming drift and 13 stylesheets left), S15; `docs/SUBSESSIONS.md` status column is stale. Owner: Hebrew review, About/Contact/Terms text, cloud steps, legal items.
 - Owner only: Hebrew live (item 44), country split deploy (item 85), legal items to Omri Siri, entity filing, Compute Engine editor role, load balancer with proxy count +1, email send proof, plan v2 questions, staff passkey. Branches kept or listed for deletion: see the board file.
 
 
