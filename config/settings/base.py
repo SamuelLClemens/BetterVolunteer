@@ -6,6 +6,8 @@ from pathlib import Path
 import dj_database_url
 from django.utils.csp import CSP
 
+from apps.core.staticheaders import add_headers as add_static_headers
+
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")
@@ -193,6 +195,7 @@ X_FRAME_OPTIONS = "DENY"
 SECURE_REFERRER_POLICY = "same-origin"
 SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin"
 CROSS_ORIGIN_RESOURCE_POLICY = "same-origin"  # set by PermissionsPolicyMiddleware; the framed widget and badge send cross-origin
+WHITENOISE_ADD_HEADERS_FUNCTION = add_static_headers  # the same value on static files, which WhiteNoise serves ahead of that middleware
 
 # Accounts (slice C1): no passwords; people sign in with a passkey or an emailed link or code (django-allauth).
 LOGIN_URL = "accounts:login"
