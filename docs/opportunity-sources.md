@@ -93,3 +93,19 @@ For the owner (partner inquiries, free tier only):
 11. Chicago Park District dataset `tn7v-6rnw`: does the licence "see terms of use" allow names, dates, places and links? (Volume is one event, so low priority.)
 12. City Parks Foundation (NYC) public iCal: no terms found; may the weekly stewardship days be listed with a link back? (Ask the foundation; overlaps NYC Parks.)
 13. North Carolina DNCR Localist feed: terms not found; recheck volume in spring, and ask for the certificate chain to be completed.
+
+## Job openings (JB2 sweep of 2026-12-05)
+
+Sources of jobs related to volunteering and nonprofits, for the jobs section (`apps/jobs`). Each finding rests on one reading by one agent, not three sources: re-read before relying on a row. No source is built; the jobs section keeps its own postings by approved nonprofits.
+
+| Source | Access | Terms and robots.txt | Fit | Verdict |
+|---|---|---|---|---|
+| USAJOBS Search API (`data.usajobs.gov/api/Search`) | key by request (who may apply and the cost not stated on the pages read) | developer terms: public data may be copied and redistributed, "Prior OPM approval is not required"; but `data.usajobs.gov/robots.txt` reads `Disallow: /` | federal agency jobs only, no nonprofit employers, no volunteer filter (keyword only); count not verifiable without a key | COUNSEL (robots against terms) and a weak fit; not built |
+| NYC Jobs (Socrata `kpav-sd4t`) | open JSON API, no key | robots allows `/resource/` (crawl-delay 1); the NYC terms text could not be read; no licence field set; attribution DCAS | New York City agencies only; about 299 rows mention community or volunteer; never a nonprofit | COUNSEL (terms unread) and a weak fit; not built |
+| Be'er Sheva municipal jobs (data.gov.il `jobs-br7`) | CKAN dataset, licence "Other (Open)" | `data.gov.il/robots.txt` reads `Disallow: /api/`; download not readable | one municipality, not a nonprofit | COUNSEL (robots) and a weak fit; not built |
+| NYC Workforce1 job listing (Socrata `ay9k-vznm`) | open API | open data | last updated 2020 | NO (stale) |
+| AmeriCorps open data (`data.americorps.gov`), ServiceYear | Socrata; ServiceYear has no documented feed | open data | research, awards and survey datasets, no open positions | NO (no postings feed) |
+| Idealist jobs | no public API; API only by separate agreement | terms refer to that agreement | the real match, by partnership only | PARTNER (same inquiry as the Listings API, item 3 above) |
+| Peace Corps, Indeed, LinkedIn, NonprofitJobs.org, AllJobs, Drushim, Israel Employment Service | no official feed or API found, or terms and robots bar automated use | various | | NO |
+
+Questions for Omer Hanegbi or Omri Siri (legal): 14. USAJOBS: does `Disallow: /` on the API host bear on use of a keyed API that its terms invite for job boards? 15. NYC Open Data terms text (attribution and reuse; needs a browser, nyc.gov refuses automated readers). For the owner: 16. Whether government jobs belong in a volunteer and nonprofit product at all; neither feed holds nonprofit employers.
