@@ -48,14 +48,14 @@ def test_the_same_day_from_two_sources_shows_once_the_earlier_row_stays(on):
     second = twin(first, "nycparks", title="TRAIL DAY!")
     shown = list(services.listed("US"))
     assert shown == [first] and second.pk not in [d.pk for d in shown]
-    assert services.count("US") == 1
+    assert len(services.upcoming("US")) == 1
 
 
 @pytest.mark.django_db
 def test_a_different_place_or_date_is_not_a_duplicate(on):
     first = put("US", "nps", "Trail day")
     twin(first, "nycparks", place="Other gate")
-    assert services.count("US") == 2
+    assert len(services.upcoming("US")) == 2
 
 
 @pytest.mark.django_db
@@ -65,9 +65,9 @@ def test_a_day_the_nonprofit_also_posted_here_is_left_out(on, org):
     listed.starts_at = timezone.now() + timedelta(days=3)
     listed.local_date = listed.starts_at.date()
     listed.save()
-    assert services.count("US") == 1
+    assert len(services.upcoming("US")) == 1
     make_day(org, title="pantry shift", starts_at=listed.starts_at, timezone="UTC")
-    assert services.count("US") == 0
+    assert len(services.upcoming("US")) == 0
 
 
 @pytest.mark.django_db

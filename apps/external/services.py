@@ -105,7 +105,7 @@ def remove(user, org):
     ExternalSource.objects.filter(org=org).delete()
 
 
-def listed(market):
+def listed(market, dedupe=True):
     """Days that people may see in this market: active, not expired, source on; from an organisation's calendar only while R1b is on, its organisation approved and in this country; from a public-data source only while its switch is on and its market is this one (M1: never the other country)."""
     if market not in FALLBACK_ZONES or not config.anything_on():
         return ExternalDay.objects.none()
@@ -121,7 +121,7 @@ def listed(market):
         allowed, status="active", expires_at__gt=now, source__enabled=True
     ).filter(Q(ends_at__gt=now) | Q(ends_at__isnull=True, starts_at__gt=now - timedelta(days=1)))
     return (
-        days.exclude(pk__in=duplicates(days))
+        (days.exclude(pk__in=duplicates(days)) if dedupe else days)
         .select_related("source__org", "organization")
         .order_by("starts_at", "id")
     )
@@ -177,4 +177,6 @@ def in_month(market, year, month, only_date=None):
 
 def count(market):
     """How many days a market has from feeds: used by the launch gate only (apps/core/launch.py)."""
-    return listed(market).count()
+    return listed(
+        market, dedupe=False
+    ).count()  # no duplicate pass here: the gate runs on every page, so it stays one query
