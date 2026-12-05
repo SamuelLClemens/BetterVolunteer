@@ -4,17 +4,18 @@
 }
 
 .feed-row {
-  grid-template-columns: 5.5rem minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  column-gap: var(--s-3);
+  row-gap: var(--s-1);
 }
 
+/* BR8: the name sits on its own line beside the avatar, not squeezed under it in a 5.5rem column. */
 .feed-who {
   display: grid;
-  justify-items: center;
-  gap: var(--s-1);
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--s-2);
   min-inline-size: 0;
-  text-align: center;
 }
 
 .feed-name {

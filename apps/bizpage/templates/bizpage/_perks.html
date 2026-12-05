@@ -4,7 +4,7 @@
   <h2 id="perks-title">{% translate "How this business thanks volunteers" %}</h2>
   <div class="card biz-pledge">
     <p class="biz-pledge-figure">{{ pledge.discount_text }}</p>
-    <p>{% blocktranslate trimmed with percent=pledge.discount_text %}Every Active volunteer gets {{ percent }} off here. Open your member card at the till and they do the rest.{% endblocktranslate %}</p>
+    <p>{% url 'pages:levels' as levels_url %}{% blocktranslate trimmed with percent=pledge.discount_text %}Every <a href="{{ levels_url }}">Active</a> volunteer gets {{ percent }} off here. Open your member card at the till and they do the rest.{% endblocktranslate %}</p>
     <dl class="facts">
       <div><dt>{% translate "What they sell" %}</dt><dd>{{ pledge.category_label }}</dd></div>
       <div><dt>{% translate "Where" %}</dt><dd>{{ pledge.address }}</dd></div>
