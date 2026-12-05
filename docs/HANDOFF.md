@@ -1,4 +1,4 @@
-# Handoff - 2026-12-05 (main b2dc4805; PR 310 BR8 open; gated parts OFF)
+# Handoff - 2026-12-05 (main 9ae57a73; no pull request open; gated parts OFF)
 
 Two tracks run in separate sessions. Each edits only its own section below.
 
@@ -22,7 +22,7 @@ Two tracks run in separate sessions. Each edits only its own section below.
 - Notes by feature live in `apps/<name>/NOTES.md`: open the one for the feature you change and add a slice's notes there, never here; `grep -n '<slice id>' apps/*/NOTES.md` finds a slice.
 
 ## Session board (refreshed 2026-12-03; full board: `docs/SESSION-BOARD.md`)
-- 2026-12-05 master BV: PR 309 merged (CORP header on static files via WhiteNoise callable; test run waits past midnight UTC, LH2). PR 308 (Lighthouse) was NOT yet deployed at 07:00 UTC: live re-measure (`reports/scores-2026-12-05`) waits for the 04:23 UTC deploy. PR 310 BR8 open. Left: OF2, OF3, JB2, OF4, S13 dash copy, S14 (Calendar 301 and WebP hero already done; naming drift and 13 stylesheets left), S15; `docs/SUBSESSIONS.md` status column is stale. Owner: Hebrew review, About/Contact/Terms text, cloud steps, legal items.
+- 2026-12-05 master BV merged: #309 (CORP header on static files, test run waits past midnight UTC), #310 BR8, #312 OF2 and #315 JB2 (source sweeps: no permitted source, rows and counsel questions in `docs/opportunity-sources.md`), #313 OF3 (Israel partner slot `partner_il`, PARTNER, never runs; `docs/partner-feed.md`), #314 OF4 (duplicates hidden, report button, staff counts). PR 308 NOT deployed as of 09:30 UTC (the 04:23 deploy did not run; no manual deploy): live Lighthouse and CORP re-measure waits. Left: S13 dashboard copy pass, S14 (naming drift = owner decision; 13 stylesheets), S15 board round 2. Owner: Hebrew review, About/Contact/Terms text, cloud steps, legal items incl. 11 to 16 in the sources file.
 - Owner only: Hebrew live (item 44), country split deploy (item 85), legal items to Omri Siri, entity filing, Compute Engine editor role, load balancer with proxy count +1, email send proof, plan v2 questions, staff passkey. Branches kept or listed for deletion: see the board file.
 
 
