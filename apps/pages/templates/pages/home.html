@@ -3,11 +3,11 @@
 {% load i18n static sponsor_slots %}
 {% block title %}{% translate "Better Volunteer" %} · {% translate "Amplify Your Altruism" %}{% endblock %}
 {% block description %}{% translate "Volunteer near you, get your hours verified and climb 20 levels. Local businesses thank the people who show up. Opening by invitation in Israel and the United States." %}{% endblock %}
-{% block styles %}<link rel="preload" as="image" fetchpriority="high" imagesrcset="{% static 'pages/img/hero-crowd-640.jpg' %} 640w, {% static 'pages/img/hero-crowd-960.jpg' %} 960w, {% static 'pages/img/hero-crowd.jpg' %} 1920w" imagesizes="(max-width: 767px) 80vw, 100vw">
+{% block styles %}<link rel="preload" as="image" fetchpriority="high" imagesrcset="{% static 'pages/img/hero-crowd-640.webp' %} 640w, {% static 'pages/img/hero-crowd-960.webp' %} 960w, {% static 'pages/img/hero-crowd-1440.webp' %} 1440w, {% static 'pages/img/hero-crowd.webp' %} 1920w" imagesizes="(max-width: 767px) 80vw, 100vw">
 <link rel="stylesheet" href="{% static 'pages/home.css' %}"><link rel="stylesheet" href="{% static 'pages/register.css' %}">{% endblock %}
 {% block content %}
 <section class="hero" aria-labelledby="hero-title">
-  <img class="hero-img" src="{% static 'pages/img/hero-crowd.jpg' %}" srcset="{% static 'pages/img/hero-crowd-640.jpg' %} 640w, {% static 'pages/img/hero-crowd-960.jpg' %} 960w, {% static 'pages/img/hero-crowd.jpg' %} 1920w" sizes="(max-width: 767px) 80vw, 100vw" alt="" width="1920" height="1080" fetchpriority="high">
+  <img class="hero-img" src="{% static 'pages/img/hero-crowd-960.webp' %}" srcset="{% static 'pages/img/hero-crowd-640.webp' %} 640w, {% static 'pages/img/hero-crowd-960.webp' %} 960w, {% static 'pages/img/hero-crowd-1440.webp' %} 1440w, {% static 'pages/img/hero-crowd.webp' %} 1920w" sizes="(max-width: 767px) 80vw, 100vw" alt="" width="1920" height="1080" fetchpriority="high">
   <div class="hero-inner">
     <p class="hero-brand">{% translate "Better Volunteer" %}</p>
     <h1 id="hero-title" class="hero-title">{% translate "Amplify Your Altruism" %}</h1>

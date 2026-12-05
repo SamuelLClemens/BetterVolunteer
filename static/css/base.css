@@ -151,15 +151,14 @@ section[id] {
   animation-timing-function: var(--ease);
 }
 
-/* Cards and sections rise into view as they are scrolled to (where the browser can drive it by scroll) */
+/* Cards and sections rise into view as they are scrolled to (where the browser can drive it by scroll). They move but never fade:
+   text caught part-way through a fade measured 1.75:1 and 1.95:1 on the dark page (Lighthouse color-contrast, 2026-12-05). */
 @keyframes rise {
   from {
-    opacity: 0;
     transform: translateY(1.25rem);
   }
 
   to {
-    opacity: 1;
     transform: none;
   }
 }

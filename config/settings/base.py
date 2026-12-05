@@ -192,6 +192,7 @@ MAP_STYLE_URL = f"{MAP_TILES_ORIGIN}/styles/liberty"
 X_FRAME_OPTIONS = "DENY"
 SECURE_REFERRER_POLICY = "same-origin"
 SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin"
+CROSS_ORIGIN_RESOURCE_POLICY = "same-origin"  # set by PermissionsPolicyMiddleware; the framed widget and badge send cross-origin
 
 # Accounts (slice C1): no passwords; people sign in with a passkey or an emailed link or code (django-allauth).
 LOGIN_URL = "accounts:login"

@@ -47,6 +47,7 @@ def test_the_framed_pages_keep_the_strict_policy_and_may_be_framed_anywhere(clie
         policy = response["Content-Security-Policy"]
         assert "frame-ancestors *" in policy and "script-src 'self'" in policy
         assert "unsafe-inline" not in policy and not response.has_header("X-Frame-Options")
+        assert response["Cross-Origin-Resource-Policy"] == "cross-origin"
         html = response.content.decode()
         assert "<script" not in html and "style=" not in html
 

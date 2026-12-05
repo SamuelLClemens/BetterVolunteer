@@ -52,6 +52,7 @@ def test_security_headers(client):
     assert response["X-Frame-Options"] == "DENY"
     assert response["X-Content-Type-Options"] == "nosniff"
     assert response["Referrer-Policy"] == "same-origin"
+    assert response["Cross-Origin-Resource-Policy"] == "same-origin"
     assert "geolocation=(self)" in response["Permissions-Policy"]
     csp = response["Content-Security-Policy"]
     assert "default-src 'self'" in csp
