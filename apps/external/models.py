@@ -98,6 +98,9 @@ class ExternalDay(models.Model):
     expires_at = models.DateTimeField()
     status = models.CharField(max_length=20, choices=STATUSES, default="active")
     content_hash = models.CharField(max_length=64)
+    report_count = models.PositiveSmallIntegerField(
+        default=0
+    )  # OF4: how many times readers reported this day (a count only, never who or why); staff read it in the admin
 
     class Meta:
         constraints = [

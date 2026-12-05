@@ -17,4 +17,5 @@
   <p class="day-state">{% blocktranslate trimmed with name=day.source.display_name %}Listed from {{ name }}’s own calendar. Better Volunteer has not checked this day, and hours here are not verified by us.{% endblocktranslate %}</p>
   <p><a href="{{ day.link }}" target="_blank" rel="noopener nofollow noreferrer">{% translate "See it on their calendar" %}</a></p>
   {% endif %}
+  <form class="report-day" method="post" action="{% url 'external:report' day.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button type="submit" class="btn btn-link">{% translate "Report a problem with this listing" %}</button></form>
 </li>

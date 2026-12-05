@@ -38,3 +38,6 @@
 
 ## OF3 (2026-12-05, no migration)
 - `partner_il`: Israel slot that reads a partner's JSON feed (`partnerfeed.py`, `docs/partner-feed.md`). Verdict PARTNER, so `config.provider_on` is False whatever the file says; to switch a partner on see the last section of `docs/partner-feed.md`. No source is named.
+
+## OF4 (2026-12-05, additive `external/0004`)
+- `services.duplicates`: same folded title, date and place from another source (earliest row stays), or same title and date as a published `Event` of the matched nonprofit; read-time only, nothing deleted. `report_count` goes up by the report button (`views.report`, five an hour per browser); staff read it and the active days per source in the admin.
