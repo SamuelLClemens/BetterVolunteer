@@ -64,3 +64,17 @@ def test_pages_carry_no_inline_styles_or_scripts(client):
     html = client.get("/en/").content.decode()
     assert " style=" not in html
     assert "<script" not in html.replace("<script src=", "")
+
+
+def test_static_files_carry_the_resource_policy():
+    from apps.core import staticheaders
+
+    headers = {}
+    staticheaders.add_headers(headers, "css/tokens.css", "/static/css/tokens.css")
+    assert headers["Cross-Origin-Resource-Policy"] == "same-origin"
+
+
+def test_whitenoise_is_wired_to_the_header_function():
+    from django.conf import settings
+
+    assert settings.WHITENOISE_ADD_HEADERS_FUNCTION == "apps.core.staticheaders.add_headers"
