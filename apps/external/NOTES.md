@@ -35,3 +35,6 @@
 ## OF1 (2026-12-04, branch `feat/of1-source-register`, no migration, no new switch)
 - `Provider.verdict` (default PERMITTED) is the source row's verdict in `docs/opportunity-sources.md`; `config.provider_on` is False for any other verdict, whatever `data/external_feeds.json` says. A new source is a `Provider` entry, a `<name>_enabled` field in `config.Settings` and in the data file, and a table row naming `<name>_enabled` with its verdict; `tests/test_of1_register.py` fails if any of the three is missing.
 - `manage.py refresh_external_feeds --dry-run <source>` reads one source now and prints counts and the first three titles. It writes nothing and ignores the switch, so the owner can look before switching one on.
+
+## OF3 (2026-12-05, no migration)
+- `partner_il`: Israel slot that reads a partner's JSON feed (`partnerfeed.py`, `docs/partner-feed.md`). Verdict PARTNER, so `config.provider_on` is False whatever the file says; to switch a partner on see the last section of `docs/partner-feed.md`. No source is named.

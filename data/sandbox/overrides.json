@@ -60,6 +60,7 @@
     "waivers": ["enabled"]
   },
   "intentionally_excluded": {
+    "external_feeds": {"partner_il_enabled": "the Israel partner slot needs a partner's written approval and a feed address; it never runs on its own (OF3)"},
     "analytics": {"enabled": "the sandbox must not count visits in the real counter"},
     "countrysplit": {"redirects_enabled": "it would send sandbox visitors to the Israeli production address"},
     "bridge": {"door_only": "it would hide the Israeli half of the made-up world, which the sandbox serves in two-market mode", "mirror_enabled": "it would send sandbox visitors to the production hosts of the two countries"},
