@@ -1,4 +1,4 @@
-# Sources of dated volunteer opportunities (checked 2026-12-02)
+# Sources of dated volunteer opportunities (checked 2026-12-02; US sweep for OF2 on 2026-12-05)
 
 Every source checked for the weekly feed of dated volunteer days (`apps/external/providers.py`), with its terms, its robots.txt, its access and the verdict. Earlier reading of platform terms is in `docs/RESEARCH.md` section 6 and `docs/SEED-RESEARCH-2026-12.md` section 2.4; this file adds the public-data check of 2026-12-02 and does not repeat those rows in full.
 
@@ -30,6 +30,17 @@ On 2026-12-02 the owner decided that entries from public-data sources go live un
 | Idealist (VolunteerMatch merged in, 2025) | Listings API by key from support@idealist.org | terms forbid bots and republishing; API by agreement, credit mandatory (RESEARCH.md 6.2) | 80,000 to 100,000 claimed | PARTNER (inquiry, free tier only) |
 | Points of Light Engage | partner search API | terms bar automated access without written permission | unknown | PARTNER (ask with Idealist) |
 | JustServe | search page; no public API | no reuse grant; its page source exposes a client secret, which was not used or recorded | large, US-wide | PARTNER (ask for a feed) |
+| Chicago Park District Activities (City of Chicago Socrata `tn7v-6rnw`) | open JSON API, no key | data.cityofchicago.org robots.txt: crawl-delay 1, `/resource/` not disallowed; the dataset's licence reads "see terms of use" (attribution: Chicago Park District), the terms page was not read | 1 upcoming volunteer event on 2026-12-05 (category "Volunteer Workdays, Night Out in the Parks") | COUNSEL (licence text unread) and negligible volume; not built |
+| City Parks Foundation "It's My Park" (NYC, public iCal per month, `cityparksfoundation.org/calendar/month/YYYY-MM/?ical=1`) | iCal, no key | robots.txt names only one crawler group and allows all; no terms page found (`/terms-of-use/` answered 404); a private nonprofit, not a government source | 30 events in the 2026-12 file (dates not filtered) | COUNSEL (no reuse terms) and the same area as NYC Parks; not built |
+| North Carolina DNCR events (Localist API `events.dncr.nc.gov/api/2/events`) | open JSON API, no key | robots.txt has no rule on `/api`; no terms found; the host's certificate chain is incomplete, so a verifying client fails | 0 volunteer events on 2026-12-05 (State Parks days are seasonal) | COUNSEL (terms not found); recheck in spring; not built |
+| Boston city events RSS (`boston.gov/rss/events`) | RSS | robots.txt allows | 25 dated items, none about volunteering | NO (not volunteer days) |
+| Hawaii DLNR State Parks volunteer calendar (iCal) | iCal | answers a bot challenge (403) | unknown | NO (bot challenge, not bypassed) |
+| Austin, Los Angeles city event datasets | open API | open data | convention centre and council calendars, no volunteer days | NO (no volunteer days) |
+| Chicago Park District website, Portland, Seattle, Three Rivers Parks | HTML pages | no feed or API found | not read | NO (no feed) |
+| Philadelphia, Denver, Texas, Washington State Parks | no feed found (404) | not read | unknown | NO (no feed) |
+| Michigan DNR, USFWS, US Army Corps, Colorado Parks and Wildlife, US Forest Service, California State Parks, SF Rec and Park, LA Parks, Oregon State Parks | websites | refused automated access (403 or a challenge) or the connection failed on 2026-12-05 | unknown | NO (refused or unreachable; not verified) |
+| BLM events | HTML page | not read | no feed found | NO (no feed) |
+| About 30 city, county and state Socrata domains (catalogue search "volunteer", "events calendar") | open API | open data | only historical, survey or hours-log datasets (for example Oakland 2015, Pierce County hours) | NO (stale or not dated days) |
 | American Red Cross | search page | robots.txt and terms bar automated access | blood drives and roles | NO (robots and terms) |
 | Feeding America and food banks | each food bank's own site | fragmented; only one bank (GCFB) has a Tribe REST endpoint | negligible per source | NO (fragmented, negligible) |
 | Habitat for Humanity | search page | terms reserve copying | builds by affiliate | NO (terms) |
@@ -79,3 +90,6 @@ For the owner (partner inquiries, free tier only):
 8. Leket Israel: the field day schedule.
 9. Defect X1: put the NPS key into the `bv-refresh-feeds` job (owner action, `docs/OPS.md`).
 10. oneday: written approval to list its open days (title, date, time, city, link), under sections 2.2 and 3.2 of its terms. Owner decision: send now, or wait until it lists upcoming days (recommended).
+11. Chicago Park District dataset `tn7v-6rnw`: does the licence "see terms of use" allow names, dates, places and links? (Volume is one event, so low priority.)
+12. City Parks Foundation (NYC) public iCal: no terms found; may the weekly stewardship days be listed with a link back? (Ask the foundation; overlaps NYC Parks.)
+13. North Carolina DNCR Localist feed: terms not found; recheck volume in spring, and ask for the certificate chain to be completed.
