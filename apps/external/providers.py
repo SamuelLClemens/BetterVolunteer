@@ -35,6 +35,16 @@ PROVIDERS = {
         home="https://www.nycgovparks.org/events/volunteer",
         module="apps.external.nycparks",
     ),
+    # OF3: the Israel slot. PARTNER means it never runs; it becomes PERMITTED only in a pull request that cites the partner's written approval (docs/opportunity-sources.md) and sets the address in data/external_feeds.json.
+    "partner_il": Provider(
+        name="partner_il",
+        label="Partner organisation",
+        market="IL",
+        api="",
+        home="https://bettervolunteer.org/",
+        module="apps.external.partnerfeed",
+        verdict="PARTNER",
+    ),
 }
 
 

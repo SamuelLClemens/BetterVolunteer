@@ -1,4 +1,4 @@
-"""OF1: every source in the code has a PERMITTED row in docs/opportunity-sources.md, a switch in the code and in the data file, and a source that is not PERMITTED cannot be switched on."""
+"""OF1: every source in the code has a row with its verdict (PERMITTED for a live source) in docs/opportunity-sources.md, a switch in the code and in the data file, and a source that is not PERMITTED cannot be switched on."""
 
 import json
 from collections import Counter
@@ -17,7 +17,10 @@ DOC = (ROOT / "docs" / "opportunity-sources.md").read_text()
 @pytest.mark.parametrize("name", sorted(providers.PROVIDERS))
 def test_each_source_has_a_permitted_row_and_a_switch(name):
     rows = [line for line in DOC.splitlines() if f"`{name}_enabled`" in line]
-    assert rows and all("PERMITTED" in row for row in rows)
+    verdict = providers.PROVIDERS[
+        name
+    ].verdict  # OF3: a PARTNER slot is listed too, with its own verdict
+    assert rows and all(verdict in row for row in rows)
     assert hasattr(config.Settings(), f"{name}_enabled")
     assert f"{name}_enabled" in json.loads((ROOT / "data" / "external_feeds.json").read_text())
 

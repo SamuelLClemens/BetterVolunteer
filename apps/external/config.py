@@ -15,6 +15,12 @@ class Settings:
     enabled: bool = False
     nps_enabled: bool = False
     nycparks_enabled: bool = False
+    partner_il_enabled: bool = (
+        False  # OF3: the Israel partner slot; also needs a PERMITTED verdict and an address
+    )
+    partner_il_url: str = (
+        ""  # the partner's feed address named in the written agreement; empty means nothing is read
+    )
     provider_refresh_hours: int = 156  # a public-data source is read about once a week (6.5 days, so a daily run lands on day 7)
     max_bytes: int = 1_000_000
     timeout_seconds: int = 10
