@@ -1,8 +1,9 @@
 """Rules for calendar feeds (slice R1b): who may add one, what is listed to visitors, and what is counted. Days from a feed reach the launch gate of Explore and Calendar only; hours, levels, sign-ups, reminders, the L9 release rule and every business number read `events.Event` and never this module."""
 
 from datetime import timedelta
+from zoneinfo import ZoneInfo
 
-from django.db.models import Q
+from django.db.models import F, Q
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
@@ -11,7 +12,7 @@ from apps.orgs import services as orgs
 from apps.orgs.services import RuleError
 from apps.waitlist import throttle
 
-from . import config, importer, netguard
+from . import config, importer, matching, netguard
 from .icsparse import FALLBACK_ZONES
 from .models import ExternalDay, ExternalSource
 
@@ -116,13 +117,48 @@ def listed(market):
         )
     if config.providers_on():
         allowed |= Q(source__provider__in=config.providers_on(), source__market=market)
+    days = ExternalDay.objects.filter(
+        allowed, status="active", expires_at__gt=now, source__enabled=True
+    ).filter(Q(ends_at__gt=now) | Q(ends_at__isnull=True, starts_at__gt=now - timedelta(days=1)))
     return (
-        ExternalDay.objects.filter(
-            allowed, status="active", expires_at__gt=now, source__enabled=True
-        )
-        .filter(Q(ends_at__gt=now) | Q(ends_at__isnull=True, starts_at__gt=now - timedelta(days=1)))
+        days.exclude(pk__in=duplicates(days))
         .select_related("source__org", "organization")
         .order_by("starts_at", "id")
+    )
+
+
+def duplicates(days):
+    """OF4: the ids of days that repeat another one: the same title on the same date and place from another source (the earliest row stays), or the same title on the same date from the nonprofit that also posted it here. Titles and places are compared folded (case, accents and punctuation ignored)."""
+    from apps.events.models import Event  # noqa: PLC0415  (no model import at load, as in matching)
+
+    rows = list(
+        days.values_list("pk", "source_id", "title", "place", "local_date", "organization_id")
+    )
+    posted = set()
+    wanted = {r[5] for r in rows if r[5]}
+    if wanted:
+        for org_id, title, starts_at, zone in Event.objects.filter(
+            org_id__in=wanted, status="published"
+        ).values_list("org_id", "title", "starts_at", "timezone"):
+            posted.add((org_id, matching.fold(title), starts_at.astimezone(ZoneInfo(zone)).date()))
+    first, drop = {}, set()
+    for pk, source_id, title, place, local_date, org_id in sorted(rows):
+        key = (matching.fold(title), local_date, matching.fold(place))
+        if key in first and first[key] != source_id:
+            drop.add(pk)
+        else:
+            first.setdefault(key, source_id)
+        if org_id and (org_id, matching.fold(title), local_date) in posted:
+            drop.add(pk)
+    return drop
+
+
+def report(pk):
+    """A reader reports an imported day: only a count goes up, for staff to see (nothing about the reader or the reason is kept). Returns False when no such day is listed."""
+    return bool(
+        ExternalDay.objects.filter(pk=pk, status="active").update(
+            report_count=F("report_count") + 1
+        )
     )
 
 

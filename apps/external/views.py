@@ -2,14 +2,16 @@
 
 from django import forms
 from django.contrib import messages
-from django.http import Http404
+from django.http import Http404, HttpResponseRedirect
 from django.shortcuts import redirect, render
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 from django.views.decorators.http import require_http_methods
 
 from apps.orgs.access import manage
 from apps.orgs.services import RuleError
+from apps.waitlist import throttle
 
 from . import config, services
 
@@ -65,3 +67,21 @@ def feed(request, org, mine):
         return redirect("external:feed", org=org.slug)
     context = {"org": org, "form": form, "can": can, "source": source}
     return render(request, "external/feed.html", context)
+
+
+@require_http_methods(["POST"])
+def report(request, pk):
+    """OF4: "Report a problem" on a day listed elsewhere. Open to anyone (the layer is public), one button, a count only; five a hour from one browser. Back to the page it came from."""
+    if not (
+        config.anything_on() and throttle.hit("listed-report", throttle.client_of(request), 5, 3600)
+    ):
+        messages.error(request, _("Too many reports. Please try again later."))
+    elif services.report(pk):
+        messages.success(request, _("Thank you. We will look at this day."))
+    else:
+        raise Http404
+    back = request.POST.get("next", "")
+    ok = url_has_allowed_host_and_scheme(
+        back, allowed_hosts={request.get_host()}, require_https=request.is_secure()
+    )
+    return HttpResponseRedirect(back if ok else "/")
