@@ -33,10 +33,6 @@ msgstr "Что предлагается"
 msgid "Where"
 msgstr "Где"
 
-#: apps/bizpage/templates/bizpage/_perks.html
-msgid "Every Active volunteer gets %(percent)s off here. Open your member card at the till and they do the rest."
-msgstr "Каждый активный волонтёр получает здесь скидку %(percent)s. Откройте карточку участника на кассе, остальное сделают сотрудники."
-
 #: apps/bizpage/templates/bizpage/_picture_form.html
 msgid "No picture yet."
 msgstr "Изображения пока нет."
@@ -328,3 +324,7 @@ msgstr "Это видит только ваша команда. Данные о�
 #: apps/bizpage/templates/bizpage/_sponsored.html
 msgid "Sponsored by this business"
 msgstr "Спонсировано этой компанией"
+
+#: apps/bizpage/templates/bizpage/_perks.html
+msgid "Every <a href=\"%(levels_url)s\">Active</a> volunteer gets %(percent)s off here. Open your member card at the till and they do the rest."
+msgstr ""

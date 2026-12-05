@@ -75,6 +75,9 @@ def test_the_cashier_records_it_once_and_a_second_recording_is_rejected(
     client, unit, vouchers_on, staff_user
 ):
     client.force_login(staff_user)
+    # A name like "M1" can occur inside a file hash on the page, so the member gets one that cannot.
+    unit.member.display_name = "Zelda Quillfeather"
+    unit.member.save(update_fields=["display_name"])
     page = client.get(redeem_page(unit))
     assert page.status_code == 200 and "Record as used" in page.content.decode()
     assert unit.member.display_name not in page.content.decode()

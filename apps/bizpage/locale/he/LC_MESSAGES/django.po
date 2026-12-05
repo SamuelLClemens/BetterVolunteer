@@ -33,10 +33,6 @@ msgstr "מה העסק מוכר"
 msgid "Where"
 msgstr "איפה"
 
-#: apps/bizpage/templates/bizpage/_perks.html
-msgid "Every Active volunteer gets %(percent)s off here. Open your member card at the till and they do the rest."
-msgstr "כל מתנדב/ת פעיל/ה מקבל/ת כאן %(percent)s הנחה. הציגו את כרטיס החבר/ה בקופה, והשאר ייעשה מאליו."
-
 #: apps/bizpage/templates/bizpage/_picture_form.html
 msgid "No picture yet."
 msgstr "עדיין אין תמונה."
@@ -328,3 +324,7 @@ msgstr "רק הצוות שלכם רואה זאת. זה מכסה את %(days)s ה
 #: apps/bizpage/templates/bizpage/_sponsored.html
 msgid "Sponsored by this business"
 msgstr "בחסות עסק זה"
+
+#: apps/bizpage/templates/bizpage/_perks.html
+msgid "Every <a href=\"%(levels_url)s\">Active</a> volunteer gets %(percent)s off here. Open your member card at the till and they do the rest."
+msgstr ""

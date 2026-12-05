@@ -33,10 +33,6 @@ msgstr ""
 msgid "Where"
 msgstr ""
 
-#: apps/bizpage/templates/bizpage/_perks.html
-msgid "Every Active volunteer gets %(percent)s off here. Open your member card at the till and they do the rest."
-msgstr ""
-
 #: apps/bizpage/templates/bizpage/_picture_form.html
 msgid "No picture yet."
 msgstr ""
@@ -327,4 +323,8 @@ msgstr ""
 
 #: apps/bizpage/templates/bizpage/_sponsored.html
 msgid "Sponsored by this business"
+msgstr ""
+
+#: apps/bizpage/templates/bizpage/_perks.html
+msgid "Every <a href=\"%(levels_url)s\">Active</a> volunteer gets %(percent)s off here. Open your member card at the till and they do the rest."
 msgstr ""
