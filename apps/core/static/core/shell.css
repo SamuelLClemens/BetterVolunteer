@@ -185,6 +185,7 @@
 .bottombar span {
   max-inline-size: 100%;
   padding-inline: 2px;
+  font-size: clamp(0.6875rem, 3.1vw, var(--fs-0)); /* BR9 N1: five tabs at 375 px leave 75 px each, so the label shrinks a little before a word such as "Volunteers" has to break */
   line-height: 1.15;
   text-align: center;
   overflow-wrap: anywhere;
