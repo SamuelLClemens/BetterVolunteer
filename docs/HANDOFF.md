@@ -38,3 +38,9 @@ Two tracks run in separate sessions. Each edits only its own section below.
 
 ## Next session prompt (go-live)
 > Go-live: Read CLAUDE.md, docs/HANDOFF.md and docs/GO-LIVE.md. Continue at the first unfinished go-live step above. The owner is new to this: one small step per message with reply buttons, plain words, the macOS Terminal app, never ask them to paste a secret; check each step yourself with `dig`, `curl` and `gcloud`. Done when `python3 scripts/smoke.py https://bettervolunteer.org` passes 8/8 and .com redirects with a 301.
+
+## Translation track (BV-P7, 2026-12-08; PR 327 merged as 18b8a903)
+- Shipped: ar, ru and es catalogues translated with `scripts/i18n.py`. Each went from 4875 of 5213 (93%) to 5205 of 5213 (99%).
+- Verified: guards and image CI green on PR 327; `check_i18n.py` exits 0; `apps/core` tests pass; Arabic RTL checked at 375 px and 1280 px.
+- Not done: 8 legal and age-rule strings stay in English (same as BV-P6) until counsel gives wording (Omer Hanegbi or Omri Siri). Native review of ar, ru and es is needed before any goes live.
+- Next session prompt: Model: Sonnet, effort medium. Open in the BetterVolunteer repo. Read CLAUDE.md and this section. Done when: native review notes recorded for ar, ru and es, or the 8 legal strings translated once counsel answers. Out of scope: changing live language status.
