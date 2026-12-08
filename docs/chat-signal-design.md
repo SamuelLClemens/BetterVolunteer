@@ -1,6 +1,6 @@
-# The chat, modelled on Signal (BV-CHAT, design only, 2026-12-08)
+# The chat, modelled on Signal (BV-CHAT design 2026-12-08, updated 2026-12-09 by BV-CHAT2)
 
-Design document. Nothing here is built, and no switch changes. Slice BV-CHAT of the week of 2026-12-08 (Opus, high).
+Design document. Nothing here is built, and no switch changes. Slices BV-CHAT (2026-12-08) and BV-CHAT2 (2026-12-09, Opus, high). Section 6b and section 7 are the plan since the owner's decisions of 2026-12-09; sections 1 to 6 are the study they rest on.
 
 - The owner's words (2026-12-08): "in any of the sites when a chat exists like in better volunteer and with best practices model this all after signal chat the app".
 - The week master's reading, which is an interpretation and not the owner's words: the Signal app is the leader to follow, for the chat's privacy and security practice and for how the chat feels to use. Which Signal features are in scope is not decided; section 6 and the owner desk ask.
@@ -232,23 +232,65 @@ Questions the owner answers (owner desk entry of 2026-12-08), each a decision of
 3. Whether members under 18 may send or receive member messages at all, and on what terms.
 4. Whether a report may carry the reported message alone or also the messages just before it, and how many.
 
-## 7. Build plan in slices
+## 6b. Decision of 2026-12-09 and the option it selects (BV-CHAT2)
 
-Every slice is also written at the end of `docs/PLAN.md` (section "BV-CHAT"). Slices that change the database schema wait until the data move between the two databases (CS3) is finished. Slices that change what members are told about their data wait for the owner's wording (legal items 623 to 627). None starts before the owner answers section 6, except CH3 and CH4, which help under every option.
+Owner decisions of 2026-12-09 (Form 21; not reviewed by a lawyer; counsel is Omer Hanegbi or Omri Siri): 623 "model after signal chat. very private and not saved"; 624 "follow the signal model"; 625 "follow the signal model" (under 18, unclear: still OPEN, 6b.4); 626 "No words (Signal way)": a report carries no words, only the sender's id and a one-time message number. Owner correction: Signal is the privacy model for every site; Facebook and LinkedIn only for the social parts of Better Volunteer. This section is a proposal for the owner to confirm; it is not legal advice.
 
-| Slice | What | Schema | Waits for | Model | Done when |
-|---|---|---|---|---|---|
-| CH1 | Honest wording: a "Messages" part on the Privacy page (or in the BV-L1 privacy draft) and one line beside the report button, saying what is kept, how long, who reads it, and the backup time | No | Owner's wording (item 627) | Sonnet | The page and the report form state the measured facts of section 1, a test pins them, shown at 375 px |
-| CH2 | Keeping time for member messages: a purge job like the day chat's, the number of days in `data/messaging.json` (OFF until the owner names it), open reports kept until settled | No | Owner's choice of days (item 624) | Sonnet | Messages older than the set days are deleted by `manage.py`, reported ones kept, tests for both, switch ships OFF |
-| CH3 | Conversation screen: one page per other member, both directions oldest to newest, a reply box at the bottom, logical properties so Hebrew and Arabic mirror | No (threads come from sender and recipient pairs) | Nothing | Sonnet | `/messages/with/<member>/` shows both directions and sends a reply, block rules still apply, screenshots at 375 and 1280 px in English and Hebrew |
-| CH4 | New messages without a reload on the conversation screen (self-hosted htmx, already allowed by the CSP) | No | CH3 | Sonnet | A message sent in one browser appears in the other within the polling time, no inline script, CSP unchanged |
-| CH5 | Message requests: the first message from a member you have never written to waits under Requests with Accept, Delete and Block; the sender sees nothing until accepted | Yes | CS3 | Sonnet | Requests tab works, a stranger's message never reaches the Inbox before Accept, tests for the four paths |
-| CH6 | Disappearing timer per conversation and a default for new ones, with the screenshot line | Yes | CS3, owner's days (item 624) | Sonnet | A timer set by either member deletes messages after the time, both see the change, switch ships OFF |
-| CH7 | Delivered and read marks for the sender, and one account switch for read receipts that works both ways | Yes (the switch) | CS3 | Sonnet | The sender sees read only when both have the switch on, tests both ways |
-| CH8 | Age rule for member messages | Depends on the age slice | The age slice (birth date), owner's answer (item 625) | Sonnet | The owner's chosen rule holds in send, reply and requests, tested with an adult and a member under 18 |
-| CH9 | Encryption study, only if the owner picks option C, D, E or F: a working proof in a branch (key in the browser, recovery key, two devices, CSP change), measured on Safari and Chrome; no merge to main | Yes, later | Owner's choice (item 623), CS3 | Opus | A written result with measured numbers and the list of what stops working, for the owner to decide whether to build |
+### 6b.1 The option: F, built on C
+- Chosen: F (no words in a report) on top of C (end-to-end encrypted, the reporter's device holds the words). Why: 623 says "very private and not saved" and 626 says no words, which is Signal's line (S18). D (franking) exists to prove reported words are genuine; with no words in a report it has nothing to prove, so it is dropped (not built, and no unfinished cryptography to maintain). A and B are plain text on the server, which 623 rules out. E (minors stay plain text) would let staff read minors' messages and cut against "no words" and the owner's correction, so it is not proposed; minors are handled by the rule in 6b.4.
+- What F costs, in the owner's own terms: staff can never read what was written. They act on who was reported by how many different members (section 6b.5). This is what Signal does (S18, ESTIMATED).
+- Plain statement of the gap: today's staff reading of a reported message (section 1.5) ends for member messages when encryption ships.
 
-The same order applies to the day chat (SO2, OFF) and to business messages (TL1, OFF) when they are turned on: CH1 and CH2 cover them in the same slice.
+### 6b.2 What the server holds (proposal; numbers are the owner's)
+| Item | Held | For how long |
+|---|---|---|
+| A message, locked in the sender's browser | Only the locked bytes, addressed to the recipient's device, until that device fetches it | Deleted at delivery. If never fetched: deleted after an expiry the owner names (proposal 14 days; Signal's own period was not read, so this is not claimed as Signal's) |
+| Public keys of each member's browser | Yes (needed to lock messages for them) | While the device is linked |
+| Who wrote to whom, and when it was sent | Yes while the message waits (the server must route it). Sealed sender (S6) is not proposed | Removed with the message |
+| A one-time message number with the sender's id, for reports | Yes, a short ledger of random numbers (no words, no recipient text) | Proposal: 30 days, then deleted. Without it a report with no words cannot name a sender. Owner decision |
+| Blocks, request state (Accept, Delete, Block), send counts | Yes, as today, because the server enforces them | As today |
+| Words, drafts on the server, read marks | No. Drafts and history live in the member's browser | Not applicable |
+| Backups of the database | Hold the same few rows above, never words | Today's 90 days plus 7 (`docs/OPS.md`), so "not saved" is true for words, not for the routing rows |
+Not claimed: that the site keeps no metadata. It keeps who wrote to whom while a message waits and the report ledger. Signal's published position is similar in spirit and smaller (S4: created and last connected only; ESTIMATED for message routing, S5).
+
+### 6b.3 What a website cannot honestly promise, and a lost browser
+- Cannot promise "not even we can read it": the server sends the program on every visit (W1); a forced or taken-over server could send changed code to one member. The texts say "locked on your device, we do not keep your messages", never more.
+- Cannot promise history on a lost device. History is in the browser only (W3, W4). A cleared browser, a new phone, or Safari's 7 days without a visit (unless the site is on the Home Screen) loses it. Mitigations, each a slice: a recovery key shown once, like Signal's backup key that Signal never sees (S26), and linking a second browser by a code, like Signal's linked devices (S24). Without them a member starts again with an empty chat; messages that were delivered to the lost browser are gone for good, since the server deleted them.
+- Several browsers: each holds its own key and each message is locked once per browser. Until linking exists only one browser at a time.
+- Existing plain messages: today's messages are plain text and cannot be locked afterwards. The owner decides (desk question): offer a download, then delete them from the server (proposal), or leave them. Backups keep a deleted row up to about 97 days.
+- Messages to an unclaimed nonprofit (QueuedMessage) cannot be locked for a nonprofit that has no key: proposal, the sender is told to try again after it is claimed, and nothing is queued. The day chat (SO2) and business messages (TL1) stay OFF; each needs its own design (a group key for a day chat). Nothing here switches them on.
+- Site checks on the words (link rule, length) cannot run on the server; the sender's browser applies them, and the server only caps counts and byte size.
+
+### 6b.4 Members under 18 (OPEN owner decision, 625)
+Signal's practice (S10; the support page was seen in search results only, the Wikipedia-weak and parenting pages are secondary, so ESTIMATED): one minimum age (13, higher where a country's law asks), no age check, no parental tools, no separate message rule for teens; protection is the message request, block and report. The site's own minimum is 16 and a birth date is coming (L2). Options for 16 and 17 year olds, none chosen:
+1. Signal exactly: the same as adults, with the request step. Least data; no adult-to-minor limit.
+2. Signal plus one limit (proposal): the same as adults, and an adult who is not already a connection or a fellow member of a day cannot start a conversation with a minor; a minor can always accept, delete or block. Needs the birth date.
+3. No member messages for under 18 until the owner opens it.
+Whatever is chosen, a report with no words means staff cannot read what an adult wrote to a minor. Whether that is acceptable, and what a duty of care requires, is for counsel (Omer Hanegbi or Omri Siri) and goes to the owner desk. This design gives no legal advice.
+
+### 6b.5 What staff see and do with a report that has no words
+The report screen sends the sender's id and the one-time number only (S18). Staff see a list of senders with the number of different members who reported them in a window. Proposal for the owner: from 3 different reporters in 30 days a sender lands on a review list; staff may "hide this member's sending" (exists today as `SendingLine`) and nothing else. The numbers are DRAFT. One member reporting again and again counts once. The risk is false reports by a group; that is the cost of not reading words, and it is stated, not hidden.
+
+## 7. Build plan in slices (rewritten 2026-12-09; each is also in `docs/PLAN.md`, section "BV-CHAT")
+
+The data move between the two databases (CS3) ran (#329), so schema slices are no longer held by it. Slices that tell members about their data wait for the owner's wording (item 627). Order, with what waits on what:
+
+| Order | Slice | What | Schema | Waits for | Model, effort | Done when |
+|---|---|---|---|---|---|---|
+| 1 | CH3 | Conversation screen: `/messages/with/<member>/`, both directions oldest to newest, reply box at the bottom, logical properties; the page reads messages through one function so a later slice can swap the source | No | Nothing | Sonnet, medium | Both directions show, a reply sends, block rules hold, screenshots at 375 and 1280 px in English and Hebrew |
+| 2 | CH4 | New messages without a reload (self-hosted htmx polling) | No | CH3 | Sonnet, medium | A message sent in one browser appears in the other within the polling time, no inline script, CSP unchanged. Note: under encryption the browser, not the server, draws the words, so the polling part is replaced by CH11; the layout, the block rules and the screens stay |
+| 3 | CH9 | Encryption study: working proof in a branch, never merged (browser key, recovery key, two browsers, CSP change for libsignal or Web Crypto, Safari and Chrome, 375 px) | No | Owner confirms option F on C (item 623) | Opus, high | Written result with measured numbers and the list of what stops working |
+| 4 | CH5 | Message requests: first message from a member you never wrote to waits under Requests with Accept, Delete and Block; the sender sees nothing until accepted | Yes | CH3 | Sonnet, medium | A stranger's message never reaches the Inbox before Accept; the four paths are tested |
+| 5 | CH10 | Report with no words: sender id and one-time number only, the ledger and its purge, the staff list of 6b.5; plain-text report reading stays until CH11 ships | Yes | CH5, item 626 confirmed | Sonnet, high | A report stores no words, staff see counts by sender, the ledger is purged on time, tests for repeat reporters |
+| 6 | CH11 | Locked messages: key in the browser, locking in the sender's browser, the server mailbox that holds only undelivered bytes with expiry, no words stored | Yes | CH9 result and the owner's go, CH5, CH10 | Opus, high | A message crosses two browsers, the server row holds no readable words and is gone after delivery, expiry job tested, security review passed |
+| 7 | CH12 | Recovery key and second browser by code; the empty-history screen after a loss | Yes | CH11 | Opus, high | Restore on a fresh browser proven; a lost key shows the plain message |
+| 8 | CH2 | Retire the plain path: owner's choice for old messages (download then delete), purge job, backups note, QueuedMessage closed | Yes | CH11, owner's choice on old messages | Sonnet, high | No plain member message rows remain; tests; the OPS backup note updated |
+| 9 | CH6 | Disappearing timer per conversation, kept on the devices; default for new chats; the screenshot line | Yes | CH11, owner's days (624) | Sonnet, medium | Both browsers delete at the time; ships OFF |
+| 10 | CH7 | Delivered and read marks with one two-way switch | Yes | CH11 | Sonnet, medium | Read shows only when both have the switch on |
+| 11 | CH8 | Age rule (6b.4) | Depends on the age slice | Birth-date slice, item 625, counsel's answer | Sonnet, high | The chosen rule holds in request, send and reply, tested with an adult and a 16 year old |
+| 12 | CH1 | Honest wording on the Privacy page and beside the report button, using 6b.2 and 6b.3 | No | Item 627, all of the above | Sonnet, medium | The words match the measured facts, a test pins them, shown at 375 px |
+
+CH3 and CH4 stay first because they change no data and help whichever way the owner decides. Opening the chat to members (a switch) waits for CH11, CH12, CH8 and CH1 together.
 
 ## 8. Note for the other projects
 
@@ -258,7 +300,8 @@ For any of the owner's sites that gains a chat (the owner's words of 2026-12-08:
 2. Tell people, on the privacy page and next to the report button, what is kept, for how long and who can read it. Never promise "not even we can read it" from a website (section 5).
 3. Copy Signal's shape for strangers: a message request with Accept, Delete and Block, and a silent block.
 4. Decide how reports work before building encryption: staff reading the words and full end-to-end encryption cannot both hold (section 6). It is the owner's decision, marked as a legal item, never answered by Claude.
-5. If the site admits minors, set the age rule for private messages before the chat opens.
+5. Signal is the privacy model for every site (owner, 2026-12-09); Facebook and LinkedIn are models only for Better Volunteer's social parts.
+5b. If the site admits minors, set the age rule for private messages before the chat opens.
 6. A conversation screen (one thread per person, reply at the bottom) is what makes it feel like Signal; it needs no encryption.
 
 ## 9. Sources
@@ -325,5 +368,7 @@ All read on 2026-12-08 by two research passes. Pages marked (Signal) count toget
 58. iTnews: https://www.itnews.com.au/news/apple-cops-flak-for-deleting-local-browser-storage-after-7-days-539833
 59. Matrix Rust SDK: https://matrix-org.github.io/matrix-rust-sdk/matrix_sdk/encryption/recovery/struct.Recovery.html
 60. Element: https://github.com/element-hq/element-web/issues/15416
+
+Added 2026-12-09 (search summaries only, the pages were not opened, so no row was upgraded): Signal's age line also appears at https://support.signal.org/hc/en-us/articles/360007059412, https://www.internetmatters.org/advice/apps-and-platforms/social-media/signal/ and https://www.esafety.gov.au/key-topics/esafety-guide/signal; the report's two data items at https://www.securityweek.com/signal-working-improving-anti-spam-capabilities/ . Signal's expiry period for an undelivered message was not found: it is not claimed.
 
 To strengthen the ESTIMATED rows: read Signal's help pages (support.signal.org) by another route, WhatsApp's report help page, and a third independent page for S5, S11, S15 to S18.
