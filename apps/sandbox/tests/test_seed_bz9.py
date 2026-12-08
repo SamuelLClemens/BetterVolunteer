@@ -9,8 +9,20 @@ from apps.giving import config, draw
 from apps.giving.draw_models import Draw, DrawResult
 from apps.sandbox import helpers
 from apps.sandbox.seeds.s90_draws import DONE, OPEN
+from apps.sandbox.tests.world import seeded_world
 
 pytestmark = pytest.mark.django_db
+
+
+@pytest.fixture(scope="module")
+def _seeded_world(django_db_setup, django_db_blocker):
+    """The world for this file is built with the giving switches forced on, as `forced` does for each test."""
+    base = config.settings()
+    on = {"pledges_enabled": True, "grants_enabled": True, "winners_enabled": True}
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(config, "settings", lambda: replace(base, **on))
+        with seeded_world(django_db_blocker):
+            yield
 
 
 @pytest.fixture
