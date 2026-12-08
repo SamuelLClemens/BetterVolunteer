@@ -1,2 +1,2 @@
 {# Icon by name from the sprite (core/img/icons.svg, Lucide); decorative: the visible text label carries the meaning. Names: the sprite's symbol ids without "i-". #}
-{% load static %}<svg class="icon" aria-hidden="true" focusable="false"><use href="{% static 'core/img/icons.svg' %}#i-{{ name }}"/></svg>
+{% load static %}<svg class="icon" aria-hidden="true" focusable="false">{% static 'core/img/icons.svg' as sprite %}<use href="{{ sprite }}#i-{{ name }}" xlink:href="{{ sprite }}#i-{{ name }}"/></svg>
