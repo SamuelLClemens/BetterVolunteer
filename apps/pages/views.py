@@ -16,7 +16,7 @@ from apps.waitlist import throttle
 from apps.waitlist.forms import PartnerForm, partner_initial
 from apps.waitlist.views import HONEYPOT, TOO_MANY
 
-from . import elsewhere, explainer, offer, public
+from . import drafts, elsewhere, explainer, offer, public
 from .forms import ContactForm
 from .models import ContactMessage
 
@@ -111,6 +111,26 @@ def privacy(request):
     """Privacy: the location part that is live, then (L6b) the approved full notice once its switch is on."""
     extra = public.legal("privacy", get_language() or "en") if public.is_open("privacy") else None
     return render(request, "pages/privacy.html", {"notice": extra})
+
+
+def _draft(name):
+    @require_safe
+    @never_cache
+    def view(request):
+        draft = drafts.page(name)
+        if draft is None or (get_language() or "en") != "en":
+            raise Http404("No draft here")
+        response = render(request, "pages/draft.html", {"draft": draft})
+        response["X-Robots-Tag"] = "noindex, nofollow"
+        return response
+
+    view.__doc__ = f"Hidden DRAFT of the {name} page (BV-L1): a 404 while `enabled` in data/drafts.json is false, and in any language but English."
+    return view
+
+
+draft_about = _draft("about")
+draft_terms = _draft("terms")
+draft_privacy = _draft("privacy")
 
 
 @require_http_methods(["GET", "POST"])

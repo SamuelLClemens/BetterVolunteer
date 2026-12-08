@@ -1,0 +1,19 @@
+{# A hidden DRAFT of About, Terms or Privacy (BV-L1): English only, from data/drafts.json; a 404 while the switch is off. #}
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}DRAFT · {{ draft.title }} · {{ block.super }}{% endblock %}
+{% block description %}Draft, not signed. {{ draft.lead }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'pages/privacy.css' %}">{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow">DRAFT</p>
+  <h1 id="page-title">{{ draft.title }}</h1>
+  <p class="lead"><strong>DRAFT, not signed.</strong> This page is a working draft for the owner to edit. It is not the approved text and nobody has reviewed it as legal advice. Owner decision, not reviewed by a lawyer.</p>
+  <p class="lead">{{ draft.lead }}</p>
+</section>
+{% for section in draft.sections %}<article class="privacy" aria-labelledby="draft-{{ forloop.counter }}">
+  <h2 id="draft-{{ forloop.counter }}">{{ section.heading }}</h2>
+  {% for paragraph in section.body %}<p>{{ paragraph }}</p>{% endfor %}
+</article>
+{% endfor %}
+{% endblock %}

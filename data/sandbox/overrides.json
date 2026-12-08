@@ -60,6 +60,7 @@
     "waivers": ["enabled"]
   },
   "intentionally_excluded": {
+    "drafts": {"enabled": "hidden DRAFT legal wording that the owner has not signed (BV-L1); it is never shown, not even in the sandbox"},
     "external_feeds": {"partner_il_enabled": "the Israel partner slot needs a partner's written approval and a feed address; it never runs on its own (OF3)"},
     "analytics": {"enabled": "the sandbox must not count visits in the real counter"},
     "countrysplit": {"redirects_enabled": "it would send sandbox visitors to the Israeli production address"},
