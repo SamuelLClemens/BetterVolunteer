@@ -3,6 +3,7 @@
 from allauth.account.models import EmailAddress
 from django.contrib.auth import get_user_model
 from django.db import IntegrityError, transaction
+from django.db.models import Q
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
@@ -160,6 +161,30 @@ def sent(user, market):
 
 def unread_count(user, market):
     return inbox(user, market).filter(read_at__isnull=True).count()
+
+
+THREAD_LIMIT = 100
+
+
+def thread(user, other, market):
+    """The conversation between `user` and `other` in `market`, oldest to newest, the newest THREAD_LIMIT of it. The one function the conversation page reads through, so a later slice can swap the source. What `user` sent shows always (a send the other's block kept from them looks like any other); what `other` sent shows only when delivered, so a block of `other` by `user` hides their words."""
+    rows = (
+        Message.objects.filter(market=market)
+        .filter(Q(sender=user, recipient=other) | Q(sender=other, recipient=user, delivered=True))
+        .order_by("-created_at", "-id")[:THREAD_LIMIT]
+    )
+    return list(reversed(rows))
+
+
+def mark_thread_read(user, other, market):
+    """The recipient has now seen what `other` sent them in this conversation."""
+    Message.objects.filter(
+        sender=other, recipient=user, delivered=True, market=market, read_at__isnull=True
+    ).update(read_at=timezone.now())
+
+
+def has_blocked(user, other):
+    return Block.objects.filter(blocker=user, blocked=other).exists()
 
 
 def open_message(user, pk):

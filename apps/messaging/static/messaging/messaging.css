@@ -105,3 +105,35 @@
   margin: 0;
   font-weight: 700;
 }
+
+/* Conversation (CH3): one thread, oldest first, mine at the end edge and theirs at the start edge; the reply box follows. Logical properties only, so it mirrors in Hebrew and Arabic. */
+.msg-thread {
+  list-style: none;
+  margin: 0 0 var(--s-4);
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+
+.msg-bubble {
+  display: grid;
+  gap: var(--s-1);
+  max-inline-size: 85%;
+  padding: var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+
+.msg-mine {
+  justify-self: end;
+  background: var(--surface-2);
+}
+
+.msg-theirs {
+  justify-self: start;
+}
+
+.msg-text {
+  margin: 0;
+}
