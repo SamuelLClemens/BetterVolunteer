@@ -15,6 +15,7 @@ from apps.orgs.registry import listing
 
 from . import config, queue, services
 from .forms import MessageForm, ReasonForm
+from .views_thread import thread_handle
 
 
 def _guard(request):
@@ -180,7 +181,13 @@ def detail(request, pk):
     mine = message.sender_id == request.user.pk
     if message.market != markets.of(request):
         raise Http404
-    context = {"message": message, "mine": mine, "form": None if mine else ReasonForm()}
+    other = message.recipient if mine else message.sender
+    context = {
+        "message": message,
+        "mine": mine,
+        "form": None if mine else ReasonForm(),
+        "thread_handle": thread_handle(request.user, other, message.market),
+    }
     return render(request, "messaging/detail.html", context)
 
 

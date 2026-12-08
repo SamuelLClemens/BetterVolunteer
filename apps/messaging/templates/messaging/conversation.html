@@ -1,0 +1,35 @@
+{# One conversation with one member: both directions, oldest to newest, a reply box at the bottom (CH3). Every word is auto-escaped plain text; no script. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Conversation" %} · {{ block.super }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'messaging/messaging.css' %}">{% endblock %}
+{% block main_class %}msg-page{% endblock %}
+{% block content %}
+<section class="page-head" aria-labelledby="page-title">
+  <p class="eyebrow">{% translate "Messages" %}</p>
+  <h1 id="page-title">{% blocktranslate trimmed with name=other.display_name|default:_("A member") %}Conversation with {{ name }}{% endblocktranslate %}</h1>
+</section>
+<section class="section msg-convo">
+  {% if rows %}<ol class="msg-thread" aria-label="{% translate 'Messages in this conversation' %}">
+    {% for m in rows %}<li class="msg-bubble {% if m.sender_id == request.user.pk %}msg-mine{% else %}msg-theirs{% endif %}">
+      <p class="msg-text">{{ m.body|linebreaksbr }}</p>
+      <time class="msg-when" datetime="{{ m.created_at|date:'c' }}">{{ m.created_at|date:"SHORT_DATETIME_FORMAT" }}</time>
+    </li>{% endfor %}
+  </ol>{% else %}<p class="empty">{% translate "No messages yet. Write the first one below." %}</p>{% endif %}
+  {% if i_blocked %}
+  <p class="help">{% translate "You blocked this member, so you cannot write to them here." %} <a href="{% url 'messaging:blocked' %}">{% translate "Blocked members" %}</a></p>
+  {% else %}
+  <form class="form msg-form msg-reply" method="post" action="{{ action }}">{% csrf_token %}
+    {% if form.non_field_errors %}<ul class="errorlist" role="alert"><li>{{ form.non_field_errors.0 }}</li></ul>{% endif %}
+    <div class="field">
+      <label for="body">{% translate "Your reply" %}</label>
+      <textarea name="body" id="body" rows="3" maxlength="{{ max_length }}">{{ form.body.value|default_if_none:"" }}</textarea>
+      <p class="help">{% blocktranslate trimmed with count=max_length %}Plain text, at most {{ count }} characters. Do not add anyone's contact details.{% endblocktranslate %}</p>
+    </div>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Send" %}</button></div>
+  </form>
+  {% endif %}
+  <p class="msg-back"><a href="{% url 'messaging:inbox' %}">{% translate "Back to messages" %}</a></p>
+</section>
+{% endblock %}

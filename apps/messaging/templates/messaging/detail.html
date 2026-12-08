@@ -14,6 +14,7 @@
   {% if message.org_name %}<p class="msg-about">{% blocktranslate trimmed with name=message.org_name %}Written to {{ name }}{% endblocktranslate %}</p>{% endif %}
   <p class="msg-when"><time datetime="{{ message.created_at|date:'c' }}">{{ message.created_at|date:"DATETIME_FORMAT" }}</time></p>
   <p class="msg-body">{{ message.body|linebreaksbr }}</p>
+  {% if thread_handle %}<p><a class="btn btn-primary" href="{% url 'messaging:conversation' handle=thread_handle %}">{% translate "Open the conversation" %}</a></p>{% endif %}
   {% if not mine %}
   <details class="report">
     <summary>{% translate "Report this message" %}</summary>
