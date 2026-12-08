@@ -28,6 +28,10 @@ ASSETS = (
     "core/offline.css",
     "core/offline.js",
     "core/img/logo-interim-96.png",
+    "core/img/logo-interim-68.png",
+    "core/img/logo-interim-34.webp",
+    "core/img/logo-interim-68.webp",
+    "core/img/logo-interim-102.webp",
     *FONTS,
 )
 

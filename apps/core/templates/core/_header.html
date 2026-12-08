@@ -2,7 +2,7 @@
 {% load i18n static mascot %}
 <header class="topbar">
   <a class="brand" href="{% url 'pages:home' %}" aria-label="{% translate 'Better Volunteer home' %}">
-    <img class="brand-logo" src="{% static 'core/img/logo-interim-96.png' as interim_logo %}{% brand_mark interim_logo %}" alt="" width="40" height="40">
+    {% static 'core/img/logo-interim-96.png' as interim_logo %}{% brand_mark interim_logo as brand_src %}{% if brand_src == interim_logo %}<picture><source type="image/webp" srcset="{% static 'core/img/logo-interim-34.webp' %} 1x, {% static 'core/img/logo-interim-68.webp' %} 2x, {% static 'core/img/logo-interim-102.webp' %} 3x"><img class="brand-logo" src="{% static 'core/img/logo-interim-68.png' %}" alt="" width="40" height="40"></picture>{% else %}<img class="brand-logo" src="{{ brand_src }}" alt="" width="40" height="40">{% endif %}
     <span class="brand-name">{% translate "Better Volunteer" %}</span>
   </a>
   <nav class="topnav" aria-label="{% translate 'Main navigation' %}">
