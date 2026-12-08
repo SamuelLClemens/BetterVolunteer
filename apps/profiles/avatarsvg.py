@@ -4,7 +4,9 @@ import re
 from xml.etree import ElementTree as ET
 
 SVG_NS = "http://www.w3.org/2000/svg"
-ET.register_namespace("", SVG_NS)
+# The output never relies on ElementTree's global prefix registry: another library (qrcode, drawn by
+# the authenticator page) registers "svg" for this namespace, which would turn the root into <svg:svg>.
+# Tags are written plain and the root carries its xmlns as an ordinary attribute instead.
 
 TAGS = {"svg", "g", "path", "circle", "ellipse", "rect", "line", "polyline", "polygon"}
 ATTRS = {
@@ -23,6 +25,8 @@ def _local(tag):
 
 
 def _clean(element):
+    # plain name, so the output is the same whatever prefixes are registered
+    element.tag = _local(element.tag)
     kept = []
     for child in list(element):
         if _local(child.tag) not in TAGS:
@@ -57,6 +61,7 @@ def sanitise(text, view_box):
         raise ValueError("the root is not <svg>")
     _clean(root)
     root.attrib.clear()
+    root.set("xmlns", SVG_NS)
     root.set("viewBox", view_box)
     return ET.tostring(root, encoding="unicode")
 
