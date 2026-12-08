@@ -16,6 +16,10 @@ urlpatterns = [
     path("privacy/", views.privacy, name="privacy"),
     path("about/", views.about, name="about"),
     path("terms/", views.terms, name="terms"),
+    # hidden drafts (BV-L1): 404 while data/drafts.json is off
+    path("draft/about/", views.draft_about, name="draft_about"),
+    path("draft/terms/", views.draft_terms, name="draft_terms"),
+    path("draft/privacy/", views.draft_privacy, name="draft_privacy"),
     path("accessibility/", views.accessibility, name="accessibility"),
     path("contact/", views.contact, name="contact"),
     path("contact/thanks/", views.contact_thanks, name="contact_thanks"),

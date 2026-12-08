@@ -51,6 +51,7 @@ Every outside connection (keys, buckets, providers, feeds) is listed with its st
 | Registry lists (four) | `data/registry_lists.json`, each `lists.<name>.enabled` | 51 to 54 | Each list needs its licence line in `docs/RESEARCH.md` section 7 first. |
 | Old Israeli address redirects | `data/countrysplit.json` `redirects_enabled` | 101 | The Israeli data must move first (`docs/OPS.md`, Country split). |
 | Privacy notice, terms, accessibility statement | `data/legal.json` `terms.enabled`, `privacy.enabled`, `accessibility.enabled` | 42 | Counsel's name and approval date must be recorded in the data. The code refuses without them. |
+| Draft About, Terms and Privacy (BV-L1) | `data/drafts.json` `enabled` | 42 | OFF. Hidden DRAFT pages at `/en/draft/...` for the owner to edit and sign; owner decision, not reviewed by a lawyer. |
 | About and Contact | `data/about.json` `about.enabled` and `contact.enabled` | 42 | The owner's content is missing: a mission, a named person and an address. |
 | Nonprofit sign-up before volunteers | `NONPROFIT_OPEN` (repository variable) | 55 | The owner decided ON on 2026-11-17, ahead of counsel's answer. Not switched yet: set the variable (`IL_NONPROFIT_OPEN` for Israel, to be confirmed) and run the deploy workflow after the deploy of the pull request that records this. |
 | Sign-up for everyone | `BV_INVITE_ONLY=0` (environment) | none | Invitation-only stays on. MS1 is merged in pull request 155; the owner has not decided to open sign-up. |
