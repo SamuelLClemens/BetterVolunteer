@@ -1,0 +1,12 @@
+# Handoff archive
+
+Older handoff entries moved out of docs/HANDOFF.md (2026-12-08) to keep the file within the guard limits. Text is unchanged; the full history stays in git and docs/HISTORY.md.
+
+## Build track, earlier entries (moved from HANDOFF)
+- Site audit of 2026-12-02 (`docs/AUDIT-2026-12-02-SITE.md`, rated 5.9 of 10; merged as PR 275): home offer line and closing band, Find and Impact empty states, Donate hidden while OFF, `/favicon.ico`, site-wide JSON-LD built OFF (`data/seo.json`). Still open: About, Contact, Terms and security.txt (owner content), Jobs and opportunities content (owner: "we need to get this all populated"), naming drift, Calendar 301, AVIF hero, stylesheet count.
+- Copy and design polish (PR 284, 2026-12-02): public pages rewritten in the owner's voice (warm, short, direct; no claims for OFF features, no pay-per-hour framing), Hebrew for every changed front-door string, page-head glow and globe follow `--tone`, calmer footer. PR 286 filled the changed strings in the other 8 languages (machine translation, native review waits, item 44); the languages are not complete (`check_i18n.py` on 2026-12-03: he 97, ar, ru, es 232, fr, pt_BR, de, zh_Hans, hi 2916 untranslated). Not done: member and nonprofit dashboards had no copy pass.
+
+## Session board (refreshed 2026-12-03; full board: `docs/SESSION-BOARD.md`)
+- 2026-12-05 master BV merged #309 to #318: CORP header on static files and the midnight wait (LH2); BR8; source sweeps OF2 and JB2 (no permitted source, counsel questions 11 to 16 in `docs/opportunity-sources.md`); OF3 Israel slot `partner_il` (PARTNER, never runs); OF4 quality; S15 `docs/BOARD-2026-12-round2.md`; S14 decision record and BR9 backlog (`docs/PLAN.md`); bottom bar labels (BR9 N1). PR 308 and 309 NOT deployed as of 09:30 UTC: no scheduled workflow ran on 2026-12-05 (backup, deploy and daily-jobs all missing), so GitHub skipped the schedules; live Lighthouse and CORP re-measure waits for the next deploy (no manual deploy). Left: BR9 N3, N4, N5 and the 999px radii. Owner: Hebrew review, About/Contact/Terms, cloud steps, legal items, naming drift.
+- Owner only: Hebrew live (item 44), country split deploy (item 85), legal items to Omri Siri, entity filing, Compute Engine editor role, load balancer with proxy count +1, email send proof, plan v2 questions, staff passkey. Branches kept or listed for deletion: see the board file.
+
