@@ -1,4 +1,4 @@
-# Handoff - 2026-12-05 (main 9ae57a73; no pull request open; gated parts OFF)
+# Handoff - 2026-12-05 (main after #318; no pull request open; gated parts OFF)
 
 Two tracks run in separate sessions. Each edits only its own section below.
 
@@ -22,7 +22,7 @@ Two tracks run in separate sessions. Each edits only its own section below.
 - Notes by feature live in `apps/<name>/NOTES.md`: open the one for the feature you change and add a slice's notes there, never here; `grep -n '<slice id>' apps/*/NOTES.md` finds a slice.
 
 ## Session board (refreshed 2026-12-03; full board: `docs/SESSION-BOARD.md`)
-- 2026-12-05 master BV merged: #309 (CORP header on static files, test run waits past midnight UTC), #310 BR8, #312 OF2 and #315 JB2 (source sweeps: no permitted source, rows and counsel questions in `docs/opportunity-sources.md`), #313 OF3 (Israel partner slot `partner_il`, PARTNER, never runs; `docs/partner-feed.md`), #314 OF4 (duplicates hidden, report button, staff counts). PR 308 NOT deployed as of 09:30 UTC (the 04:23 deploy did not run; no manual deploy): live Lighthouse and CORP re-measure waits. Left: S13 dashboard copy pass, S14 (naming drift = owner decision; 13 stylesheets), S15 board round 2. Owner: Hebrew review, About/Contact/Terms text, cloud steps, legal items incl. 11 to 16 in the sources file.
+- 2026-12-05 master BV merged #309 to #318: CORP header on static files and the midnight wait (LH2); BR8; source sweeps OF2 and JB2 (no permitted source, counsel questions 11 to 16 in `docs/opportunity-sources.md`); OF3 Israel slot `partner_il` (PARTNER, never runs); OF4 quality; S15 `docs/BOARD-2026-12-round2.md`; S14 decision record and BR9 backlog (`docs/PLAN.md`); bottom bar labels (BR9 N1). PR 308 and 309 NOT deployed as of 09:30 UTC: no scheduled workflow ran on 2026-12-05 (backup, deploy and daily-jobs all missing), so GitHub skipped the schedules; live Lighthouse and CORP re-measure waits for the next deploy (no manual deploy). Left: BR9 N3, N4, N5 and the 999px radii. Owner: Hebrew review, About/Contact/Terms, cloud steps, legal items, naming drift.
 - Owner only: Hebrew live (item 44), country split deploy (item 85), legal items to Omri Siri, entity filing, Compute Engine editor role, load balancer with proxy count +1, email send proof, plan v2 questions, staff passkey. Branches kept or listed for deletion: see the board file.
 
 
