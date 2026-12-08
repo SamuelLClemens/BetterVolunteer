@@ -1,7 +1,7 @@
 {
   "_status": "DRAFT: founder to confirm",
   "_about": "The Israeli data split (slice CS3, apps/countrysplit). redirects_enabled is the switch: false (today) changes nothing; true makes the United States site answer 301 for an Israeli organization, day, profile, browse or nonprofit page, to the same path and query on target_host, and drops Israeli pages from its sitemap. Turn it on only after the copy and verify of docs/OPS.md section Country split (a pull request flips it; rollback: set it false again, nothing is deleted). hold_days: how long the Israeli rows stay in the United States database, hidden, before the purge command may run (legal item 85). record_max_age_days: how old a verify record or a backup record may be when a copy or a purge starts. buckets: the picture buckets of the two sites (names, never keys).",
-  "redirects_enabled": false,
+  "redirects_enabled": true,
   "country": "IL",
   "target_host": "il.bettervolunteer.org",
   "hold_days": 30,

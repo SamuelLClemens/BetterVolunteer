@@ -19,7 +19,7 @@ Written 2026-12-04 from `data/*.json`, `config/settings/`, `.github/workflows/de
 | Database (Neon PostgreSQL) | ENV | `env:DATABASE_URL` | The address in Secret Manager, stored by `scripts/store-db-secret.sh` from the clipboard. | Rotation only: run the same script; never paste the address at a prompt. |
 | Passkeys (WebAuthn) | ENV | `env:BV_WEBAUTHN_RP_ID` | Defaults to the main address; set per instance. | None for the United States. Israel sets it in its own deploy. |
 | Instance country (one country per deploy) | ENV | `env:BV_COUNTRY` `var:IL_ENABLED` | The Israeli instance and its data move (`docs/OPS.md`, Country split). | Owner and counsel only (legal item 85). Not changed by a build session. |
-| Old Israeli address redirects | OFF | `data/countrysplit.json:redirects_enabled` | The Israeli data move first. | After the data move, a pull request sets it true. |
+| Old Israeli address redirects | ON | `data/countrysplit.json:redirects_enabled` | The Israeli data move first (ran and verified on 2026-12-08). | Rollback: a pull request sets it false, then a deploy. |
 
 ## Analytics, data feeds and keys
 

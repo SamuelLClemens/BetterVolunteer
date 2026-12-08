@@ -15,6 +15,7 @@ Every outside connection (keys, buckets, providers, feeds) is listed with its st
 | Item | Switch | Legal items | Status |
 | --- | --- | --- | --- |
 | Visit counter | `data/analytics.json` `enabled` | 43 | On. The processor question is open. |
+| Old Israeli address redirects | `data/countrysplit.json` `redirects_enabled` | 101 | On since 2026-12-08, after the Israeli data move ran and was verified (owner's decision of 2026-12-08). Rollback: false in a pull request, then a deploy; nothing is deleted. |
 | Saved searches and digest | `data/find.json` `saved.enabled` | 116 | On. |
 | Nearby search | `data/nearme.json` `enabled` | none | On. Uses a typed place only, never a browser position. |
 | Messages | `data/messaging.json` `enabled` | none | On. The safety queue (MS1) is merged in pull request 155 and adds no switch. |
@@ -49,7 +50,6 @@ Every outside connection (keys, buckets, providers, feeds) is listed with its st
 | Nonprofit invitations | `data/supply.json` `enabled` | 125 to 128 | Sends email to nonprofits. |
 | Israel-facing globe (IL globe) | `data/mascot.json` `il_globe.enabled` | none; owner item 440 (`docs/PLAN.md`) | The owner's yes. Changes only the Israeli instance (`BV_COUNTRY=IL`): the guide's Earth head and the header logo mark show Europe, Africa and the Middle East instead of the Americas. The US site never changes. ON in the sandbox (visible only when the sandbox runs as the Israeli instance). Rollback: false in a pull request. |
 | Registry lists (four) | `data/registry_lists.json`, each `lists.<name>.enabled` | 51 to 54 | Each list needs its licence line in `docs/RESEARCH.md` section 7 first. |
-| Old Israeli address redirects | `data/countrysplit.json` `redirects_enabled` | 101 | The Israeli data must move first (`docs/OPS.md`, Country split). |
 | Privacy notice, terms, accessibility statement | `data/legal.json` `terms.enabled`, `privacy.enabled`, `accessibility.enabled` | 42 | Counsel's name and approval date must be recorded in the data. The code refuses without them. |
 | Draft About, Terms and Privacy (BV-L1) | `data/drafts.json` `enabled` | 42 | OFF. Hidden DRAFT pages at `/en/draft/...` for the owner to edit and sign; owner decision, not reviewed by a lawyer. |
 | About and Contact | `data/about.json` `about.enabled` and `contact.enabled` | 42 | The owner's content is missing: a mission, a named person and an address. |
