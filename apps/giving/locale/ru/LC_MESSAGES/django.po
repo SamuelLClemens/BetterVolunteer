@@ -175,187 +175,187 @@ msgstr "Отозвано: %(title)s."
 
 #: apps/giving/donations.py
 msgid "Enter an amount such as 10 or 10.50."
-msgstr ""
+msgstr "Введите сумму, например 10 или 10,50."
 
 #: apps/giving/donations.py
 msgid "Enter the amount as a whole number of cents or agorot."
-msgstr ""
+msgstr "Введите сумму целым числом копеек или агорот."
 
 #: apps/giving/donations.py
 msgid "That amount is outside what this page takes."
-msgstr ""
+msgstr "Эта сумма выходит за пределы того, что принимает эта страница."
 
 #: apps/giving/donations.py
 msgid "Donation to Better Volunteer"
-msgstr ""
+msgstr "Пожертвование Better Volunteer"
 
 #: apps/giving/donations.py
 msgid "The payment page could not be opened. Nothing was charged."
-msgstr ""
+msgstr "Не удалось открыть страницу оплаты. Деньги не списаны."
 
 #: apps/giving/receipt.py
 msgid "Thank you. This page does not issue a tax receipt, and Better Volunteer makes no statement about tax treatment. Receipt wording is still being reviewed."
-msgstr ""
+msgstr "Спасибо. Эта страница не выдаёт налоговую квитанцию, и Better Volunteer не делает никаких заявлений о налоговом режиме. Текст квитанции ещё проверяется."
 
 #: apps/giving/templates/giving/donate.html
 msgid "Give a donation"
-msgstr ""
+msgstr "Сделать пожертвование"
 
 #: apps/giving/templates/giving/donate.html
 msgid "Your gift"
-msgstr ""
+msgstr "Ваш подарок"
 
 #: apps/giving/templates/giving/donate.html
 msgid "A donation buys nothing. It does not change your level, your badges or what you can use, and it is not tied to any volunteer activity."
-msgstr ""
+msgstr "Пожертвование ничего не покупает. Оно не меняет ваш уровень, значки или то, чем вы можете пользоваться, и не связано ни с какой волонтёрской деятельностью."
 
 #: apps/giving/templates/giving/donate.html
 msgid "Continue to payment"
-msgstr ""
+msgstr "Перейти к оплате"
 
 #: apps/giving/templates/giving/donate.html
 msgid "Better Volunteer donation"
-msgstr ""
+msgstr "Пожертвование Better Volunteer"
 
 #: apps/giving/templates/giving/donate.html
 msgid "Thank you. Your gift went through."
-msgstr ""
+msgstr "Спасибо. Ваш подарок принят."
 
 #: apps/giving/templates/giving/donate.html
 msgid "The payment did not go through. Nothing was charged."
-msgstr ""
+msgstr "Оплата не прошла. Деньги не списаны."
 
 #: apps/giving/templates/giving/donate.html
 msgid "Pay with Apple Pay or Google Pay"
-msgstr ""
+msgstr "Оплатить через Apple Pay или Google Pay"
 
 #: apps/giving/templates/giving/donate.html
 msgid "Amount in %(currency)s"
-msgstr ""
+msgstr "Сумма в %(currency)s"
 
 #: apps/giving/templates/giving/donate.html
 msgid "From %(min_amount)s to %(max_amount)s %(currency)s."
-msgstr ""
+msgstr "От %(min_amount)s до %(max_amount)s %(currency)s."
 
 #: apps/giving/forms.py
 msgid "Sizes or choices (optional)"
-msgstr ""
+msgstr "Размеры или варианты (необязательно)"
 
 #: apps/giving/forms.py
 msgid "One per line, with how many of each, for example S: 20. They must add up to the number above. A member picks one and cannot type their own."
-msgstr ""
+msgstr "По одному в строке, с количеством каждого, например S: 20. Они должны в сумме давать число выше. Участник выбирает один вариант и не может ввести свой."
 
 #: apps/giving/forms.py
 msgid "Each line is a name and a number, such as M: 40, and each name once."
-msgstr ""
+msgstr "Каждая строка: название и число, например M: 40, и каждое название только один раз."
 
 #: apps/giving/forms.py
 msgid "Each size needs at least one."
-msgstr ""
+msgstr "Каждому размеру нужен хотя бы один."
 
 #: apps/giving/grantviews.py
 msgid "Pick a size first."
-msgstr ""
+msgstr "Сначала выберите размер."
 
 #: apps/giving/grantviews.py
 msgid "That size has all been claimed. Pick another."
-msgstr ""
+msgstr "Этот размер уже полностью разобран. Выберите другой."
 
 #: apps/giving/templates/giving/_claim.html
 msgid "Size"
-msgstr ""
+msgstr "Размер"
 
 #: apps/giving/templates/giving/_claim.html
 msgid "all claimed"
-msgstr ""
+msgstr "всё разобрано"
 
 #: apps/giving/templates/giving/_claim.html
 msgid "Claim"
-msgstr ""
+msgstr "Забрать"
 
 #: apps/giving/templates/giving/_link.html
 msgid "Free items and services"
-msgstr ""
+msgstr "Бесплатные товары и услуги"
 
 #: apps/giving/templates/giving/grants.html
 msgid "Items and services that businesses give to members at a level, while stock lasts."
-msgstr ""
+msgstr "Товары и услуги, которые компании дают участникам определённого уровня, пока есть запас."
 
 #: apps/giving/templates/giving/grants.html
 msgid "Each business states what it gives, up to a stock it sets, while it lasts. One per member, first come first served. You show your voucher at the business."
-msgstr ""
+msgstr "Каждая компания указывает, что даёт, в пределах запаса, который она задаёт, пока он есть. Один на участника, кто первый, тот и получает. Ваучер вы показываете в компании."
 
 #: apps/giving/templates/giving/grants.html
 msgid "You claimed this. Your voucher is under Rewards."
-msgstr ""
+msgstr "Вы уже забрали это. Ваш ваучер находится в разделе «Награды»."
 
 #: apps/giving/templates/giving/grants.html
 msgid "Fully claimed"
-msgstr ""
+msgstr "Полностью разобрано"
 
 #: apps/giving/templates/giving/grants.html
 msgid "No free items or services right now."
-msgstr ""
+msgstr "Сейчас нет бесплатных товаров и услуг."
 
 #: apps/giving/forms.py
 msgid "Extra discount (percent, optional)"
-msgstr ""
+msgstr "Дополнительная скидка (проценты, необязательно)"
 
 #: apps/giving/forms.py
 msgid "For a discount total only: the percent you take off beyond the base discount every Active member already gets. Your team sees a figure worked out from it."
-msgstr ""
+msgstr "Только для общей суммы скидок: процент, который вы даёте сверх базовой скидки, которую уже получает каждый активный участник. Ваша команда видит цифру, посчитанную по нему."
 
 #: apps/giving/forms.py
 msgid "Most for one member (optional)"
-msgstr ""
+msgstr "Максимум на одного участника (необязательно)"
 
 #: apps/giving/forms.py
 msgid "For a discount total only. Stated on the page; the site does not count it per member."
-msgstr ""
+msgstr "Только для общей суммы скидок. Указывается на странице; сайт не считает это по каждому участнику."
 
 #: apps/giving/templates/giving/_public.html
 msgid "Fully used"
-msgstr ""
+msgstr "Полностью использовано"
 
 #: apps/giving/templates/giving/_public.html
 msgid "Open"
-msgstr ""
+msgstr "Открыто"
 
 #: apps/giving/templates/giving/_public.html
 msgid "Up to %(total)s in member discounts"
-msgstr ""
+msgstr "До %(total)s скидок для участников"
 
 #: apps/giving/templates/giving/_public.html
 msgid "%(percent)s%% beyond the base discount"
-msgstr ""
+msgstr "%(percent)s%% сверх базовой скидки"
 
 #: apps/giving/templates/giving/_public.html
 msgid "Up to %(limit)s for one member"
-msgstr ""
+msgstr "До %(limit)s на одного участника"
 
 #: apps/giving/templates/giving/_public.html
 msgid "Until %(day)s"
-msgstr ""
+msgstr "До %(day)s"
 
 #: apps/giving/templates/giving/manage.html
 msgid "Recorded so far"
-msgstr ""
+msgstr "Учтено на данный момент"
 
 #: apps/giving/templates/giving/manage.html
 msgid "Worked out from the amounts your cashiers typed at Scan and your extra percent. Recorded by you, not checked by the site."
-msgstr ""
+msgstr "Рассчитано по суммам, которые кассиры ввели при сканировании, и вашему дополнительному проценту. Учитываете вы сами; сайт это не проверяет."
 
 #: apps/giving/templates/giving/manage.html
 msgid "The recorded figure has reached your stated total. Raise the total, end the pledge, or keep giving members the base discount."
-msgstr ""
+msgstr "Учтённая сумма достигла заявленного итога. Повысьте итог, завершите обязательство или продолжайте давать участникам только базовую скидку."
 
 #: apps/giving/templates/giving/manage.html
 msgid "Stated total: %(total)s."
-msgstr ""
+msgstr "Заявленный итог: %(total)s."
 
 #: apps/giving/forms.py
 msgid "How often (a donation only)"
-msgstr ""
+msgstr "Как часто (только для пожертвования)"
 
 #: apps/giving/forms.py
 msgid "A donation to Better Volunteer's running costs is a promise recorded here: nothing is paid through the site and a donation buys nothing."
@@ -363,7 +363,7 @@ msgstr ""
 
 #: apps/giving/forms.py
 msgid "Show our name as a supporter (a donation only)"
-msgstr ""
+msgstr "Показывать наше название как спонсора (только для пожертвования)"
 
 #: apps/giving/forms.py
 msgid "Only after Better Volunteer has received it outside the site. The page says Supports Better Volunteer and never an amount."
@@ -371,19 +371,19 @@ msgstr ""
 
 #: apps/giving/templates/giving/_supports.html
 msgid "Supports Better Volunteer"
-msgstr ""
+msgstr "Поддерживает Better Volunteer"
 
 #: apps/giving/templates/giving/manage.html
 msgid "Better Volunteer has marked this received outside the site."
-msgstr ""
+msgstr "Better Volunteer отметил, что это получено вне сайта."
 
 #: apps/giving/templates/giving/manage.html
 msgid "Pledged: nothing has been received yet. The owner of Better Volunteer will agree with you how to pay, outside this site."
-msgstr ""
+msgstr "Обещано: пока ничего не получено. Владелец Better Volunteer согласует с вами способ оплаты вне этого сайта."
 
 #: apps/giving/templates/giving/manage.html
 msgid "A donation buys nothing: no offer, rank or support changes with it."
-msgstr ""
+msgstr "Пожертвование ничего не покупает: никакие предложения, ранги или поддержка от него не меняются."
 
 #: apps/giving/templates/giving/manage.html
 msgid "You hand each card over yourself, from your own cards or a named card list. Better Volunteer stores no card number or code, and no card reaches a member until the owner sets a yearly cap."
@@ -391,19 +391,19 @@ msgstr ""
 
 #: apps/giving/templates/giving/manage.html
 msgid "%(total)s in gift cards of %(face)s: %(cards)s cards."
-msgstr ""
+msgstr "%(total)s в подарочных картах номиналом %(face)s: %(cards)s карт."
 
 #: apps/giving/templates/giving/manage.html
 msgid "%(rest)s is left over and buys no whole card."
-msgstr ""
+msgstr "Остаток %(rest)s, его не хватает на целую карту."
 
 #: apps/giving/drawviews.py
 msgid "This draw is not taking entries."
-msgstr ""
+msgstr "Этот розыгрыш сейчас не принимает участников."
 
 #: apps/giving/drawviews.py
 msgid "Better Volunteer staff do not enter draws."
-msgstr ""
+msgstr "Сотрудники Better Volunteer не участвуют в розыгрышах."
 
 #: apps/giving/drawviews.py
 msgid "Draws are not open to members under 18."
@@ -411,135 +411,135 @@ msgstr ""
 
 #: apps/giving/drawviews.py
 msgid "Draws open to members from the first fruit level."
-msgstr ""
+msgstr "Розыгрыши открыты для участников, начиная с уровня «Первый плод»."
 
 #: apps/giving/drawviews.py
 msgid "This gift card is more than a member's yearly limit for gift cards."
-msgstr ""
+msgstr "Эта подарочная карта превышает годовой лимит подарочных карт для одного участника."
 
 #: apps/giving/drawviews.py
 msgid "The time to answer has passed."
-msgstr ""
+msgstr "Время для ответа истекло."
 
 #: apps/giving/drawviews.py
 msgid "This prize was not drawn for you."
-msgstr ""
+msgstr "Этот приз вам не выпал."
 
 #: apps/giving/drawviews.py
 msgid "Draws are closed at the moment."
-msgstr ""
+msgstr "Розыгрыши сейчас закрыты."
 
 #: apps/giving/drawviews.py
 msgid "You are in the draw. One entry each, the same for everyone."
-msgstr ""
+msgstr "Вы участвуете в розыгрыше. Одна заявка на каждого, одинаковая для всех."
 
 #: apps/giving/drawviews.py
 msgid "You left the draw."
-msgstr ""
+msgstr "Вы вышли из розыгрыша."
 
 #: apps/giving/drawviews.py
 msgid "You declined the prize. It passes to the next member drawn."
-msgstr ""
+msgstr "Вы отказались от приза. Он переходит следующему участнику, которого выберут."
 
 #: apps/giving/drawviews.py
 msgid "You accepted the prize. Your voucher is under Rewards."
-msgstr ""
+msgstr "Вы приняли приз. Ваш ваучер находится в разделе «Награды»."
 
 #: apps/giving/forms.py
 msgid "Give it by a draw"
-msgstr ""
+msgstr "Разыграть по жребию"
 
 #: apps/giving/forms.py
 msgid "For one item, one service or one gift card. Members at the level enter, each with one equal entry, and one is drawn by chance on the last day. You see the name only after they accept."
-msgstr ""
+msgstr "За один товар, одну услугу или одну подарочную карту. Участники уровня подают заявки, каждый с одной равной заявкой, и в последний день один выбирается наугад. Имя вы увидите только после того, как они примут приз."
 
 #: apps/giving/templates/giving/_link.html
 msgid "You were drawn for a prize"
-msgstr ""
+msgstr "Вам выпал приз"
 
 #: apps/giving/templates/giving/_link.html
 msgid "Accept or decline it"
-msgstr ""
+msgstr "Примите или откажитесь"
 
 #: apps/giving/templates/giving/_link.html
 msgid "Prize draws"
-msgstr ""
+msgstr "Розыгрыши призов"
 
 #: apps/giving/templates/giving/draws.html
 msgid "One prize, drawn by chance among members who enter. One equal entry each."
-msgstr ""
+msgstr "Один приз, выбранный наугад среди участников, которые подали заявки. Одна равная заявка на каждого."
 
 #: apps/giving/templates/giving/draws.html
 msgid "A business gives one prize. Members at its level enter during the window, each with one entry, the same for everyone: hours, level, past claims and donations add nothing. On the last day one entry is drawn by chance."
-msgstr ""
+msgstr "Компания разыгрывает один приз. Участники её уровня подают заявки в течение срока, каждый с одной заявкой, одинаковой для всех: часы, уровень, прошлые получения и пожертвования ничего не добавляют. В последний день одна заявка выбирается наугад."
 
 #: apps/giving/templates/giving/draws.html
 msgid "You were drawn"
-msgstr ""
+msgstr "Вам выпал приз"
 
 #: apps/giving/templates/giving/draws.html
 msgid "Accept"
-msgstr ""
+msgstr "Принять"
 
 #: apps/giving/templates/giving/draws.html
 msgid "Decline"
-msgstr ""
+msgstr "Отказать"
 
 #: apps/giving/templates/giving/draws.html
 msgid "Open draws"
-msgstr ""
+msgstr "Открытые розыгрыши"
 
 #: apps/giving/templates/giving/draws.html
 msgid "You are in this draw."
-msgstr ""
+msgstr "Вы участвуете в этом розыгрыше."
 
 #: apps/giving/templates/giving/draws.html
 msgid "Leave the draw"
-msgstr ""
+msgstr "Выйти из розыгрыша"
 
 #: apps/giving/templates/giving/draws.html
 msgid "Enter the draw"
-msgstr ""
+msgstr "Участвовать в розыгрыше"
 
 #: apps/giving/templates/giving/draws.html
 msgid "Seed commitment, fixed before entries opened"
-msgstr ""
+msgstr "Обязательство по зерну, зафиксировано до открытия заявок"
 
 #: apps/giving/templates/giving/draws.html
 msgid "No open draws right now."
-msgstr ""
+msgstr "Сейчас нет открытых розыгрышей."
 
 #: apps/giving/templates/giving/draws.html
 msgid "Finished draws"
-msgstr ""
+msgstr "Завершённые розыгрыши"
 
 #: apps/giving/templates/giving/draws.html
 msgid "Seed"
-msgstr ""
+msgstr "Зерно"
 
 #: apps/giving/templates/giving/draws.html
 msgid "Seed commitment"
-msgstr ""
+msgstr "Обязательство по зерну"
 
 #: apps/giving/templates/giving/draws.html
 msgid "Entry list fingerprint"
-msgstr ""
+msgstr "Отпечаток списка участников"
 
 #: apps/giving/templates/giving/draws.html
 msgid "How the draw works"
-msgstr ""
+msgstr "Как работает розыгрыш"
 
 #: apps/giving/templates/giving/draws.html
 msgid "Method"
-msgstr ""
+msgstr "Метод"
 
 #: apps/giving/templates/giving/draws.html
 msgid "Accept by %(until)s, or it passes to the next member drawn. The business sees your name only after you accept."
-msgstr ""
+msgstr "Примите до %(until)s, иначе приз переходит следующему выбранному участнику. Компания увидит ваше имя только после того, как вы примете приз."
 
 #: apps/giving/templates/giving/draws.html
 msgid "Entries so far: %(n)s."
-msgstr ""
+msgstr "Заявок на данный момент: %(n)s."
 
 #: apps/giving/templates/giving/draws.html
 msgid "Before entries open, the site makes a secret random seed and publishes its SHA-256 fingerprint here. At the close, the entries are put in the order they were made and the list's fingerprint is recorded. The member drawn is entry number HMAC-SHA256(seed, \"draw number:round:list fingerprint\") divided by the number of entries, keeping the remainder. After the draw the seed is published, so anyone with the list can repeat it. The business has no part in it."
@@ -551,35 +551,35 @@ msgstr ""
 
 #: apps/giving/templates/giving/manage.html
 msgid "Prize draw"
-msgstr ""
+msgstr "Розыгрыш приза"
 
 #: apps/giving/templates/giving/manage.html
 msgid "Accepted by"
-msgstr ""
+msgstr "Принял"
 
 #: apps/giving/templates/giving/manage.html
 msgid "The site draws the winner by chance; you have no part in it and see a name only after the winner accepts."
-msgstr ""
+msgstr "Победителя выбирает сайт по жребию; вы в этом не участвуете, и имя вы видите только после того, как победитель примет приз."
 
 #: apps/giving/templates/giving/manage.html
 msgid "Prize draw: it opens when staff approve the pledge."
-msgstr ""
+msgstr "Розыгрыш приза: откроется, когда сотрудники одобрят обязательство."
 
 #: apps/giving/templates/giving/manage.html
 msgid "Entries: %(n)s."
-msgstr ""
+msgstr "Заявок: %(n)s."
 
 #: apps/giving/templates/giving/manage.html
 msgid "a member who chose no name"
-msgstr ""
+msgstr "участник, который не выбрал имя"
 
 #: apps/giving/templates/giving/draws.html
 msgid "Drawn at %(at)s"
-msgstr ""
+msgstr "Разыграно %(at)s"
 
 #: apps/giving/templates/giving/draws.html
 msgid "Closes and is drawn at %(closes)s"
-msgstr ""
+msgstr "Закрывается и разыгрывается %(closes)s"
 
 #: apps/giving/templates/giving/draws.html
 msgid "Notice: entering is free. Rules for prize draws differ by country and state; this page is general information, not legal advice. The draw is set up by the site owner and has not been reviewed by a lawyer."
