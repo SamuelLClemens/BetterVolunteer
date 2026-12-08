@@ -57,7 +57,7 @@ def test_on_the_page_shows_the_draft_mark_and_stays_out_of_search(client, on, pa
     assert "DRAFT, not signed" in html
     assert "not reviewed by a lawyer" in html
     assert "noindex" in response["X-Robots-Tag"]
-    assert "—" not in html
+    assert chr(0x2014) not in html
 
 
 @pytest.mark.django_db
