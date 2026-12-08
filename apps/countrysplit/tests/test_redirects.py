@@ -15,6 +15,7 @@ from apps.orgs.tests.conftest import DETAILS
 from apps.profiles.models import Profile
 
 HOST = "il.bettervolunteer.org"
+FILE = config.settings  # the reader of the shipped file (the root conftest pins the switch off)
 QUERY = "?page=2&q=caf%C3%A9"
 
 
@@ -45,9 +46,9 @@ def families(side, code):
     }
 
 
-def test_the_shipped_switch_is_off_and_the_file_names_the_israeli_host():
-    shipped = config.settings()
-    assert shipped.redirects_enabled is False
+def test_the_shipped_switch_is_on_and_the_file_names_the_israeli_host():
+    shipped = FILE()
+    assert shipped.redirects_enabled is True
     assert shipped.target_host == HOST and shipped.country == "IL" and shipped.hold_days == 30
 
 
@@ -144,12 +145,13 @@ def test_a_broken_file_means_off(tmp_path, monkeypatch):
     bad = tmp_path / "countrysplit.json"
     bad.write_text('{"redirects_enabled": true, "target_host": "bad host/x"}')
     monkeypatch.setattr(config, "SOURCE", bad)
-    config.settings.cache_clear()
+    FILE.cache_clear()
     try:
-        assert config.settings().redirects_enabled is False
+        assert FILE().redirects_enabled is False
+        monkeypatch.setattr(config, "settings", FILE)
         assert redirects.hidden() == ()
     finally:
-        config.settings.cache_clear()
+        FILE.cache_clear()
 
 
 def sitemap(client):
@@ -184,4 +186,6 @@ def test_robots_keeps_israeli_register_pages_crawlable_only_while_they_redirect(
     assert "Allow: /*/nonprofits/IL/browse/" in text and "Allow: /*/nonprofits/IL/*/" in text
     assert "Sitemap:" in text
     monkeypatch.undo()
+    shipped = config.settings()
+    monkeypatch.setattr(config, "settings", lambda: replace(shipped, redirects_enabled=False))
     assert "Allow:" not in Client().get("/robots.txt").content.decode()

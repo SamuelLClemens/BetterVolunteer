@@ -1,4 +1,4 @@
-"""Test setup: compile translation catalogues before any test renders a page; the `he_live` fixture marks Hebrew live for the tests that need two live languages."""
+"""Test setup: compile translation catalogues before any test renders a page; the `he_live` fixture marks Hebrew live for the tests that need two live languages; the CS3 redirect switch is off in every test unless it asks."""
 
 import importlib.util
 from pathlib import Path
@@ -26,6 +26,17 @@ def pytest_configure(config):
     wait = (midnight - now).total_seconds()
     if wait <= 10 * 60:
         time.sleep(wait)
+
+
+@pytest.fixture(autouse=True)
+def _country_split_redirects_off(monkeypatch):
+    """CS3: the redirect switch is ON in data/countrysplit.json since the Israeli data move of 2026-12-08, so the shared site would send every Israeli page to il.bettervolunteer.org. Tests keep it off, as before the move; a test that needs it asks for the `on` fixture of its file, and `apps/countrysplit/tests/test_redirects.py` checks the shipped value."""
+    from dataclasses import replace
+
+    from apps.countrysplit import config
+
+    shipped = config.settings()
+    monkeypatch.setattr(config, "settings", lambda: replace(shipped, redirects_enabled=False))
 
 
 @pytest.fixture
