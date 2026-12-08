@@ -75,10 +75,6 @@ def test_a_backup_stops_and_delivers_nothing_when_a_table_is_missing(people, tmp
             editor.create_model(Redemption)
 
 
-def test_the_restore_drill_passes_for_a_good_dump(dump):
-    assert backup.restore_check(dump[0]) == {}
-
-
 def test_the_comparison_reports_rows_that_did_not_come_back():
     assert backup.compare({"a.x": 3, "a.y": 1}, {"a.x": 3, "a.y": 0, "a.z": 2}) == {
         "a.y": (1, 0),
@@ -104,7 +100,10 @@ def test_a_file_that_counts_fine_but_will_not_load_is_a_failed_restore(tmp_path)
         backup.restore_check(bad)
 
 
-def test_the_drill_never_uses_the_real_database(dump, monkeypatch):
+def test_the_restore_drill_passes_for_a_good_dump_and_never_uses_the_real_database(
+    dump, monkeypatch
+):
+    """One restore proves both (each restore takes about 19 s, so two tests were two restores)."""
     seen = {}
     real = backup.subprocess.run
     monkeypatch.setattr(

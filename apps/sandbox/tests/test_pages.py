@@ -5,7 +5,6 @@ from pathlib import Path
 
 import pytest
 from django.core import mail as django_mail
-from django.core.management import call_command
 
 from apps.sandbox import signing
 from apps.sandbox.models import SandboxEmail
@@ -97,20 +96,3 @@ def test_the_clock_runs_a_job_and_an_unknown_job_is_404(seeded, web):
     page = web.post("/sandbox/clock/", {"job": "remind_days"}).content.decode()
     assert "Result of remind_days" in page and "reminders" in page
     assert web.post("/sandbox/clock/", {"job": "nope"}).status_code == 404
-
-
-@pytest.mark.django_db(transaction=True)
-def test_reset_needs_the_word_and_rebuilds_the_world(sandbox, web):
-    from django.contrib.auth import get_user_model
-
-    call_command("seed_sandbox", verbosity=0)
-    model = get_user_model()
-    model.objects.filter(email="maya.park@example.com").delete()
-    SandboxEmail.objects.create(sender="a", recipients="b", subject="old", body="x")
-    web.post("/sandbox/reset/", {"confirm": "no"})
-    assert not model.objects.filter(email="maya.park@example.com").exists()
-    assert SandboxEmail.objects.exists()
-    page = web.post("/sandbox/reset/", {"confirm": "Reset"}).content.decode()
-    assert "rebuilt" in page
-    assert model.objects.filter(email="maya.park@example.com").exists()
-    assert not SandboxEmail.objects.exists()

@@ -1,11 +1,11 @@
-"""Fixtures for the sandbox tests: `sandbox` turns the sandbox on for one test (setting, host, address map, middleware, Outbox mail) and `seeded` also builds the made-up world."""
+"""Fixtures for the sandbox tests: `sandbox` turns the sandbox on for one test (setting, host, address map, middleware, Outbox mail) and `seeded` also gives the made-up world.
+
+The world is built once per test file, not once per test (it took 4 to 9 s each time and was the biggest part of the guards minutes, docs/OPS.md, Actions minutes): `_seeded_world` opens one transaction, seeds inside it and rolls it back when the file is done, the way Django's `setUpTestData` does. Each test runs in a savepoint inside it, so a test that changes the world cannot change what the next test sees. A file with a `transaction=True` test must keep that test in a file of its own, because that kind of test cannot run inside an open transaction."""
 
 import pytest
-from django.core.management import call_command
 
 import config.urls  # noqa: F401  (read once under the test settings, so a test that turns the sandbox on cannot leak its address into the production map)
-
-HOST = "sandbox.test"
+from apps.sandbox.tests.world import HOST, seeded_world
 
 
 @pytest.fixture
@@ -19,9 +19,15 @@ def sandbox(settings):
     settings.LAUNCH_GATE_SECONDS = 0
 
 
+@pytest.fixture(scope="module")
+def _seeded_world(django_db_setup, django_db_blocker):
+    with seeded_world(django_db_blocker):
+        yield
+
+
 @pytest.fixture
-def seeded(db, sandbox):
-    call_command("seed_sandbox", verbosity=0)
+def seeded(_seeded_world, db, sandbox):
+    """The made-up world, built once per test file; `sandbox` and `db` still apply per test."""
 
 
 @pytest.fixture
