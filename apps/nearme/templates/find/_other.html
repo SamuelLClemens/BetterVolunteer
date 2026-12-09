@@ -11,7 +11,7 @@
   <p>{% if origin %}{% translate "Nothing matches within that distance yet." %}{% else %}{% translate "Nothing matches yet." %}{% endif %}</p>
   {% if nearest %}<p>{% translate "The closest nonprofits to you, however far:" %}</p>
   <ul class="near-list">{% for card in nearest %}{% include "nearme/_card.html" %}{% endfor %}</ul>{% endif %}
-  <ul class="find-next"><li><a href="{{ find.query_tab_opportunities }}">{% translate "See volunteer opportunities instead" %}</a></li></ul>
+  <ul class="find-next"><li><a class="tap" href="{{ find.query_tab_opportunities }}">{% translate "See volunteer opportunities instead" %}</a></li></ul>
   <p><a class="btn btn-outline" href="{% url 'waitlist:join' %}">{% translate "Tell us when something opens near you" %}</a></p>
 </div>
 {% endif %}

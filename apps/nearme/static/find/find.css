@@ -51,6 +51,9 @@
 .find-fold > summary,
 .find-more > summary {
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
   font-weight: 700;
   margin-block-end: var(--s-3);
 }

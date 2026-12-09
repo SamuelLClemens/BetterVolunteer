@@ -4,7 +4,7 @@
   <h2>{% if p.mine %}{% translate "You have no volunteer days in this range" %}{% else %}{% translate "No volunteer days in this range" %}{% endif %}</h2>
   {% if find.narrowing %}<p><a href="{{ p.clear_link }}">{% translate "Clear all filters" %}</a></p>{% endif %}
   <p>{% translate "Look at another date, or find an opportunity you can join." %}</p>
-  <p><a href="{% url 'nearme:find' %}">{% translate "Find an opportunity" %}</a></p>
+  <p><a class="tap" href="{% url 'nearme:find' %}">{% translate "Find an opportunity" %}</a></p>
   {% if organisation %}<p><a href="{% url 'events:new' org=organisation.slug %}">{% translate "Post a volunteer day" %}</a></p>
   {% else %}<p>{% translate "Run a nonprofit?" %} <a href="{% url 'pages:nonprofits' %}">{% translate "See how to post a volunteer day" %}</a></p>{% endif %}
 </div>

@@ -40,7 +40,7 @@
   <h2 id="offer-title">{% translate "The offer" %}</h2>
   {% if launch_notice %}<p class="counts-note">{% translate "No business has joined yet, so nothing can be redeemed today." %}</p>{% endif %}
   {% include "pages/_offer.html" %}
-  <p class="counts-note"><a href="{% url 'pages:businesses' %}">{% translate "See how it looks and how it works" %}</a></p>
+  <p class="counts-note"><a class="tap" href="{% url 'pages:businesses' %}">{% translate "See how it looks and how it works" %}</a></p>
 </section>
 {% endif %}
 {% endblock %}
