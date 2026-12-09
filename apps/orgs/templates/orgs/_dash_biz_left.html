@@ -7,7 +7,7 @@
     <p class="plan-note">{% translate "A plan is a paid sponsorship of Better Volunteer." %}</p>
   </div>
   <div class="home-tables">
-    {% if dash.plans_url %}<a class="btn btn-primary" href="{{ dash.plans_url }}">{% translate "Sponsorship options" %}</a>{% endif %}
+    {% if dash.plans_url %}<a class="btn btn-outline" href="{{ dash.plans_url }}">{% translate "Sponsorship options" %}</a>{% endif %}
     {% if can_edit %}<a class="btn btn-outline" href="{% url "orgs:edit" org=org.slug %}">{% translate "Business profile" %}</a>{% endif %}
     <a class="btn btn-outline" href="{% url "orgs:team" org=org.slug %}">{% translate "Team" %}</a>
   </div>

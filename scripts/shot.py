@@ -1,5 +1,5 @@
 """Screenshots with headless Chrome over CDP (stdlib only): real layout at phone and desktop widths, saved as PNG files."""
-# Usage: uv run python scripts/shot.py [--serve] [--cookie sessionid=<value>] [--ready '<js>'] [--widths 375,1280] [--themes light,dark] /en/ /he/
+# Usage: uv run python scripts/shot.py [--serve] [--cookie sessionid=<value>] [--ready '<js>'] [--widths 375,1280] [--insets] [--themes light,dark] /en/ /he/
 # Prints one line per screenshot: the file path, size, theme and whether the page scrolls sideways.
 
 import argparse
@@ -163,8 +163,10 @@ def start_chrome():
     return chrome, profile, CDP(target["webSocketDebuggerUrl"])
 
 
-def shoot(cdp, url, width, theme, out_dir, ready_js=None):
+def shoot(cdp, url, width, theme, out_dir, ready_js=None, insets=False):
     mobile = width < 768
+    if insets and mobile:  # iPhone Home Screen: status bar 47 px, home indicator 34 px
+        cdp.call("Emulation.setSafeAreaInsetsOverride", insets={"top": 47, "bottom": 34})
     cdp.call(
         "Emulation.setDeviceMetricsOverride",
         width=width,
@@ -188,7 +190,8 @@ def shoot(cdp, url, width, theme, out_dir, ready_js=None):
         if cdp.value(ready_js):
             break
         time.sleep(0.1)
-    sideways = cdp.value("document.documentElement.scrollWidth > window.innerWidth")
+    overflow = cdp.value("document.documentElement.scrollWidth - window.innerWidth")
+    sideways = overflow > 0
     slug = url.split("://", 1)[1].split("/", 1)[1].strip("/").replace("/", "-") or "root"
     stem = out_dir / f"{slug}-{width}-{theme}"
     capture(cdp, width, 812 if mobile else 900, Path(f"{stem}-fold.png"))  # first screen, as seen
@@ -205,7 +208,7 @@ def shoot(cdp, url, width, theme, out_dir, ready_js=None):
         )
     path = Path(f"{stem}.png")
     capture(cdp, width, height, path)
-    return path, height, sideways
+    return path, height, sideways, overflow
 
 
 def capture(cdp, width, height, path):
@@ -229,6 +232,11 @@ def main():
     parser.add_argument(
         "--ready", help="JavaScript that is true once the page has finished drawing"
     )
+    parser.add_argument(
+        "--insets",
+        action="store_true",
+        help="emulate iPhone safe-area insets (47 top, 34 bottom) at phone widths",
+    )
     parser.add_argument("--base", default="http://127.0.0.1:8770")
     parser.add_argument("--widths", default="375,1280")
     parser.add_argument("--themes", default="light")
@@ -248,11 +256,11 @@ def main():
         for path in args.paths:
             for width in (int(w) for w in args.widths.split(",")):
                 for theme in args.themes.split(","):
-                    file, height, sideways = shoot(
-                        cdp, base + path, width, theme, out_dir, args.ready
+                    file, height, sideways, overflow = shoot(
+                        cdp, base + path, width, theme, out_dir, args.ready, args.insets
                     )
                     print(
-                        f"{file}  ({width}x{height}, {theme}, sideways scroll: {'YES' if sideways else 'no'})"
+                        f"{file}  ({width}x{height}, {theme}, sideways scroll: {'YES' if sideways else 'no'}, overflow {overflow} px)"
                     )
     finally:
         chrome.terminate()
