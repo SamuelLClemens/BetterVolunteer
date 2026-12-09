@@ -8,6 +8,7 @@ from django.urls import include, path, re_path
 
 from apps.accounts.urls import allauth_urlpatterns
 from apps.core.app_views import service_worker, version
+from apps.core.securitytxt import security_txt
 from apps.core.views import favicon, health, manifest, market, robots, sitemap, sitemap_file
 from apps.credentials import views as credentials
 from apps.identity import views as identity
@@ -34,6 +35,9 @@ urlpatterns = [
     ),  # the service worker: site root so its scope is the whole site
     path("version.json", version, name="version"),  # the release this server runs
     path("robots.txt", robots, name="robots"),  # what search engines may not read, and the sitemap
+    path(
+        ".well-known/security.txt", security_txt, name="security_txt"
+    ),  # where to report a vulnerability (RFC 9116)
     path("sitemap.xml", sitemap, name="sitemap"),  # the public pages in the live languages
     re_path(
         r"^sitemap-(?P<family>pages|register)-(?P<number>[1-9][0-9]*)\.xml$",
