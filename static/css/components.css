@@ -269,3 +269,16 @@ a.card:hover,
 .cross a:hover {
   border-color: var(--accent-text);
 }
+
+/* A link that stands alone on its line is a tap target: at least 44 px tall (BVA-04, scripts/tap_audit.py). */
+.tap {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+
+.field-check label {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
