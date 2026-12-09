@@ -1314,3 +1314,6 @@ Legal items of BV-CHAT (owner decision, not reviewed by a lawyer; no advice give
 - 625 OPEN: members under 18, "follow the signal model", unclear. Design 6b.4 lists three options; counsel to be asked.
 - 626 DECIDED 2026-12-09: "No words (Signal way)": a report carries the sender's id and a one-time message number only.
 - 627 OPEN: wording to members about messages; the owner signs the sentences.
+
+## Audit loop of 2026-12-09 (BV-AUD-A; scores and 20 slices BVA-01 to BVA-20 are in `docs/AUDIT-2026-12-09.md`; ideas harvested into `docs/IDEAS.md`; nothing here is started)
+- Score 1 average 7.2. Lowest: launch readiness (3.5), content (5), privacy (5.5). Phase B starts the slices that are safe in parallel; phase C writes Score 2.
