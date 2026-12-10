@@ -285,6 +285,7 @@ def main():
         ("release", lambda fs: load_script("check_release").check_release(fs, read)),
         ("no-em-dash", lambda fs: load_script("check_dashes").check_dashes(fs, read)),
         ("integrations", lambda fs: load_script("check_integrations").check_integrations(fs, read)),
+        ("data-sources", lambda fs: load_script("check_data_sources").check_data_sources(fs, read)),
     )
     failed = sum(report(name, check(files)) for name, check in checks)
     errors, note = load_script("check_i18n").check_i18n(files, read, "--release" in sys.argv)
