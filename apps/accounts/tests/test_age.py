@@ -133,7 +133,7 @@ def test_the_passkey_sign_up_refuses_under_18_too(client, invited):
 def test_an_adult_still_needs_the_tick(client, invited):
     response = post(client, invited, years_ago(30), tick=False)
     assert response.status_code == 200
-    assert "Better Volunteer is for people aged 18 and over." in errors_of(response)
+    assert errors_of(response).count("Better Volunteer is for people aged 18 and over.") == 1
     assert not User.objects.filter(email=invited).exists()
 
 
@@ -208,7 +208,7 @@ def test_with_the_switch_on_under_16_is_still_refused_in_words_that_name_the_age
 @pytest.mark.django_db
 def test_with_the_switch_on_an_adult_still_needs_the_tick(client, invited, teens_on):
     response = post(client, invited, years_ago(30), tick=False)
-    assert "Better Volunteer is for people aged 18 and over." in errors_of(response)
+    assert errors_of(response).count("Better Volunteer is for people aged 18 and over.") == 1
     assert not User.objects.filter(email=invited).exists()
 
 

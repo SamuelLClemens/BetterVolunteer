@@ -42,7 +42,8 @@ class JoinFields(forms.Form):
     def clean(self):
         cleaned = super().clean()
         born = cleaned.get("birth_date")
-        if born is not None and not cleaned.get("confirm_age"):
+        # With the switch OFF the field's own `required` has already said so, once: nothing more is added then.
+        if age.teens_enabled() and born is not None and not cleaned.get("confirm_age"):
             if age.needs_tick(born, age.today_here()):
                 self.add_error("confirm_age", self.fields["confirm_age"].error_messages["required"])
         return cleaned
