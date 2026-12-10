@@ -40,14 +40,65 @@
     if (banner) banner.hidden = false;
   }
 
+  var WAIT_MS = 20 * 1000; // a new worker that has not installed by then no longer holds the person back
+
+  function say(text) {
+    var label = banner && banner.querySelector("span");
+    if (label && text) label.textContent = text;
+  }
+
+  // Hand over to a worker that is waiting: it takes control, and controllerchange reloads the page.
+  function takeOver(worker) {
+    tapped = true;
+    worker.postMessage({ type: "skip-waiting" });
+  }
+
+  // The tap came before the new worker finished installing (the release was seen through /version.json): wait for it, then take over. No new worker, or none within WAIT_MS: a plain reload.
+  function updateWhenReady(done) {
+    var finished = false;
+    function finish(worker) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      done(worker);
+    }
+    var timer = setTimeout(function () {
+      finish(null);
+    }, WAIT_MS);
+    function watch(worker) {
+      if (worker.state === "installed") return finish(worker);
+      if (worker.state === "redundant") return finish(null);
+      worker.addEventListener("statechange", function () {
+        if (worker.state === "installed") finish(worker);
+        else if (worker.state === "redundant") finish(null);
+      });
+    }
+    function look() {
+      if (registration.waiting) return finish(registration.waiting);
+      if (registration.installing) return watch(registration.installing);
+      finish(null);
+    }
+    registration.update().then(look, look);
+  }
+
   if (banner) {
     var button = banner.querySelector("button");
     if (button) {
       button.addEventListener("click", function () {
         if (dirty && !window.confirm(banner.getAttribute("data-confirm") || "")) return;
         if (waiting) {
-          tapped = true;
-          waiting.postMessage({ type: "skip-waiting" });
+          takeOver(waiting);
+        } else if (registration && navigator.serviceWorker.controller) {
+          button.disabled = true;
+          say(banner.getAttribute("data-working"));
+          updateWhenReady(function (worker) {
+            if (worker) {
+              takeOver(worker);
+              return;
+            }
+            say(banner.getAttribute("data-reloading"));
+            window.location.reload();
+          });
         } else {
           window.location.reload();
         }
