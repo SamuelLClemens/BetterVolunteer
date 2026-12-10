@@ -107,7 +107,7 @@ msgstr "Para um membro"
 
 #: apps/messaging/templates/messaging/list.html
 msgid "No messages yet."
-msgstr "Nenhuma mensagem ainda."
+msgstr "Ainda não há mensagens."
 
 #: apps/messaging/templates/messaging/list.html
 msgid "You have not sent a message yet."
@@ -155,7 +155,7 @@ msgstr "Spam ou publicidade"
 
 #: data/messaging.json
 msgid "Something else"
-msgstr "Outra coisa"
+msgstr "Outro motivo"
 
 #: apps/messaging/queue.py
 msgid "People are writing to %(name)s on Better Volunteer"
@@ -209,130 +209,130 @@ msgstr "Sua mensagem foi enviada à equipe desta organização."
 
 #: apps/messaging/demand.py
 msgid "Volunteers use it to find nonprofits near them that need help."
-msgstr ""
+msgstr "Voluntários usam para encontrar organizações sem fins lucrativos perto deles que precisam de ajuda."
 
 #: apps/messaging/demand.py
 msgid "%(count)s member near you follows %(cause)s."
 msgid_plural "%(count)s members near you follow %(cause)s."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s membro perto de você segue %(cause)s."
+msgstr[1] "%(count)s membros perto de você seguem %(cause)s."
 
 #: apps/messaging/outreach.py
 msgid "Volunteers can find %(name)s on Better Volunteer"
-msgstr ""
+msgstr "Voluntários podem encontrar %(name)s na Better Volunteer"
 
 #: apps/messaging/outreach.py
 msgid "Better Volunteer is a free site where volunteers find local volunteer days and keep a record of their hours, verified by location, a QR code or the organizer."
-msgstr ""
+msgstr "A Better Volunteer é um site gratuito em que voluntários encontram dias de voluntariado locais e mantêm um registro de suas horas, verificadas por localização, código QR ou pelo organizador."
 
 #: apps/messaging/outreach.py
 msgid "%(name)s already has a page there, built from the public register, waiting to be claimed."
-msgstr ""
+msgstr "%(name)s já tem uma página lá, criada a partir do cadastro público, aguardando reivindicação."
 
 #: apps/messaging/outreach.py
 msgid "To claim your page and post a first volunteer day, follow this link. We check the official register and review every claim before the page is handed over."
-msgstr ""
+msgstr "Para reivindicar sua página e publicar o primeiro dia de voluntariado, siga este link. Verificamos o cadastro oficial e analisamos cada reivindicação antes de entregar a página."
 
 #: apps/messaging/outreach.py
 msgid "This is the only email we send you, and you do not need to reply. If you would rather not have a page about %(name)s on Better Volunteer, ask for its removal here:"
-msgstr ""
+msgstr "Este é o único e-mail que enviamos a você, e não é preciso responder. Se preferir que não haja uma página sobre %(name)s na Better Volunteer, peça a remoção aqui:"
 
 #: apps/messaging/templates/messaging/blocked.html
 msgid "A member"
-msgstr ""
+msgstr "Um membro"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Message reports"
-msgstr ""
+msgstr "Denúncias de mensagens"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Staff"
-msgstr ""
+msgstr "Equipe"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Open reports, oldest first. Hiding a member's sending holds every message they sent, from every recipient, the ones already sent and the ones to come. The sender sees no difference, and nothing is deleted."
-msgstr ""
+msgstr "Denúncias abertas, da mais antiga para a mais recente. Ocultar o envio de um membro retém todas as mensagens que ele enviou, para todos os destinatários, as já enviadas e as futuras. O remetente não percebe diferença, e nada é apagado."
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Open reports"
-msgstr ""
+msgstr "Denúncias abertas"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Reported message"
-msgstr ""
+msgstr "Mensagem denunciada"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Sender"
-msgstr ""
+msgstr "Remetente"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "The account was deleted."
-msgstr ""
+msgstr "A conta foi excluída."
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Reported by"
-msgstr ""
+msgstr "Denunciada por"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Reported on"
-msgstr ""
+msgstr "Denunciada em"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Sending is hidden"
-msgstr ""
+msgstr "Envio oculto"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Hide this member's sending"
-msgstr ""
+msgstr "Ocultar o envio deste membro"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Reviewed, no action"
-msgstr ""
+msgstr "Revisada, sem ação"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "No open reports."
-msgstr ""
+msgstr "Nenhuma denúncia aberta."
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Hidden members"
-msgstr ""
+msgstr "Membros ocultos"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Show sending again"
-msgstr ""
+msgstr "Reexibir o envio"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "No member's sending is hidden."
-msgstr ""
+msgstr "Nenhum envio de membro está oculto."
 
 #: apps/messaging/templates/messaging/conversation.html
 msgid "Conversation"
-msgstr ""
+msgstr "Conversa"
 
 #: apps/messaging/templates/messaging/conversation.html
 msgid "Messages in this conversation"
-msgstr ""
+msgstr "Mensagens desta conversa"
 
 #: apps/messaging/templates/messaging/conversation.html
 msgid "No messages yet. Write the first one below."
-msgstr ""
+msgstr "Nenhuma mensagem ainda. Escreva a primeira abaixo."
 
 #: apps/messaging/templates/messaging/conversation.html
 msgid "You blocked this member, so you cannot write to them here."
-msgstr ""
+msgstr "Você bloqueou este membro, por isso não pode escrever para ele aqui."
 
 #: apps/messaging/templates/messaging/conversation.html
 msgid "Your reply"
-msgstr ""
+msgstr "Sua resposta"
 
 #: apps/messaging/templates/messaging/conversation.html
 msgid "Send"
-msgstr ""
+msgstr "Enviar"
 
 #: apps/messaging/templates/messaging/conversation.html
 msgid "Conversation with %(name)s"
-msgstr ""
+msgstr "Conversa com %(name)s"
 
 #: apps/messaging/templates/messaging/detail.html
 msgid "Open the conversation"
-msgstr ""
+msgstr "Abrir a conversa"
