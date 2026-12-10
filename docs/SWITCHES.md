@@ -14,7 +14,7 @@ Every outside connection (keys, buckets, providers, feeds) is listed with its st
 
 Read this table first. Each row is one switch that is OFF in the code today. Nothing here is decided or recommended: the table names the open decision and who takes it. This is information only, not legal, tax or financial advice; a legal, consent, tax or contract point goes to Omer Hanegbi or Omri Siri, and the owner signs off.
 
-**Count (read from the code, not from the tables below):** 104 switches in `data/*.json` are `false`, plus 3 environment switches that default to OFF, so **107 rows**. Both numbers match the rows of the table. How it was counted:
+**Count (read from the code, not from the tables below):** 105 switches in `data/*.json` are `false` (104 on 2026-12-10, plus `age.json` of BVA-16), plus 3 environment switches that default to OFF, so **108 rows**. Both numbers match the rows of the table. How it was counted:
 
 ```bash
 python3 - <<'PY'
@@ -151,6 +151,7 @@ Who decides: **Owner** = the owner alone. **Counsel; owner signs off** = Omer Ha
 | 105 | `BV_NONPROFIT_OPEN` (environment) | Nonprofit sign-up before volunteers (L8a) | `0` (OFF) | Legal item 55; owner set the repository variable and deploy | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Default `0` (read in `config/settings/base.py`). Owner decided ON on 2026-11-17; not yet set. |
 | 106 | `BV_INVITE_ONLY` (environment) | Sign-up for everyone (set to 0) | `1` (invitation only) | Owner decision; metro readiness report; no legal item recorded | Owner | Default `1` (invitation only), read in `config/settings/base.py`; OFF means sign-up stays invitation only. |
 | 107 | `BV_IDENTITY_PROVIDER` (environment) | Identity check through the provider (ID1) | unset (OFF) | Legal items 19, 510 to 518; provider account and three secrets | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Default unset (`apps/identity/config.py`); with it unset no request leaves. |
+| 108 | `data/age.json` `teens_enabled` | Accounts for people aged 16 and 17, without the 18+ tick (BVA-16) | `false` | Legal item 623 and the minors items 86, 107, 115; the rules of each feature for minors | Counsel (Omer Hanegbi or Omri Siri) for the legal part; the owner signs (owner, 2026-12-08: 16 and 17 stay 18+ until signed) | While OFF only people aged 18 and over join, as before. ON admits 16 and 17 and marks them as minors where an age is read; it does not open any minors switch. Added after the count below was taken (appended as the last row, not in file order). |
 
 ## On
 
