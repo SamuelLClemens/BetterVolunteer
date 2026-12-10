@@ -129,7 +129,7 @@ Item 13 decisions (Group 8, 2026-11-19, sitting 6; the owner's decisions, not le
 ## Owner decisions of 2026-10-25 (the owner's own answers; the build sessions do not judge legality, Omer Hanegbi or Omri Siri do)
 - Stance: the owner prefers to build what is needed and to avoid a formal briefing, as long as it is legal in the countries it is built for (the United States and Israel). Every item above stays open here until Omer Hanegbi or Omri Siri answer; if a briefing is ever wanted, it goes to Omri Siri first, as a Word document.
 - Before public sign-up opens (the pilot is invitation-only until then) these reviews must be finished: privacy notice and location data (item 5), terms of use and sponsor terms (item 7), the age rule, trademark clearance (item 1).
-- Age: keep the self-confirmed 18+ box, collect no date of birth; a date of birth only if the reviewers ask for it. Changed by the owner on 2026-12-08: sign-up asks a date of birth and keeps the 18+ tick; the rules for 16 and 17 year olds stay 18+ until the owner signs (built as BVA-16, switch `teens_enabled` OFF, item 623).
+- Age: keep the self-confirmed 18+ box, collect no date of birth; a date of birth only if the reviewers ask for it. Changed by the owner on 2026-12-08: sign-up asks a date of birth and keeps the 18+ tick; the rules for 16 and 17 year olds stay 18+ until the owner signs (built as BVA-16, PR 346, switch `teens_enabled` OFF, item 623).
 - Map tiles (item 5, C5): keep OpenFreeMap and name it in the privacy notice; proxying or self-hosting only if the reviewers ask.
 - Card check at `/v/` (item 5, C9): level only, no name (built in the pull request that records this).
 - Rewards page (item 11): keep the draft tiers with the existing note that no business has joined yet.
