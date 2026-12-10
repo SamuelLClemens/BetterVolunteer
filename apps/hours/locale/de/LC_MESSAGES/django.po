@@ -7,7 +7,7 @@ msgstr ""
 
 #: apps/hours/forms.py
 msgid "Nonprofit"
-msgstr "Non-Profit-Organisation"
+msgstr "Gemeinnützige Organisation"
 
 #: apps/hours/forms.py
 msgid "Choose a nonprofit"
@@ -323,7 +323,7 @@ msgstr "Ablehnen"
 
 #: apps/hours/templates/hours/review.html
 msgid "Reason"
-msgstr "Begründung"
+msgstr "Grund"
 
 #: apps/hours/templates/hours/review.html
 msgid "The volunteer sees this, so say what to fix."
@@ -651,7 +651,7 @@ msgstr "Beginn"
 
 #: apps/hours/forms.py
 msgid "End"
-msgstr "Ende"
+msgstr "Beenden"
 
 #: apps/hours/forms.py
 msgid "An end at or before the start counts as the next day. One entry is 15 minutes to 12 hours."
@@ -663,7 +663,7 @@ msgstr "Die Uhrzeiten beziehen sich auf die Zeit der Organisation (%(zone)s)."
 
 #: apps/hours/templates/hours/review.html
 msgid "Time"
-msgstr "Uhrzeit"
+msgstr "Zeit"
 
 #: apps/hours/templatetags/hours.py
 msgid "%(span)s (next day)"
@@ -893,7 +893,7 @@ msgstr "Ein Bericht umfasst höchstens ein Jahr."
 
 #: apps/hours/report.py
 msgid "Volunteer"
-msgstr "Freiwillige Person"
+msgstr "Freiwillige(r)"
 
 #: apps/hours/report.py
 msgid "Minutes"
@@ -951,35 +951,35 @@ msgstr[1] "%(count)s Einträge, %(length)s insgesamt."
 
 #: apps/hours/templates/hours/mine.html
 msgid "Download my verified hours (spreadsheet file)"
-msgstr ""
+msgstr "Meine bestätigten Stunden herunterladen (Tabellendatei)"
 
 #: apps/hours/models.py
 msgid "Checked in by the team"
-msgstr ""
+msgstr "Vom Team eingecheckt"
 
 #: apps/hours/models.py
 msgid "Entered from the paper sheet"
-msgstr ""
+msgstr "Vom Papierformular erfasst"
 
 #: apps/hours/teamentry.py
 msgid "a team member"
-msgstr ""
+msgstr "ein Teammitglied"
 
 #: apps/hours/teamentry.py
 msgid "Entered from the paper sheet by %(name)s."
-msgstr ""
+msgstr "Von %(name)s vom Papierformular erfasst."
 
 #: apps/hours/teamentry.py
 msgid "Entered at the team's check-in screen by %(name)s."
-msgstr ""
+msgstr "Von %(name)s am Check-in-Bildschirm des Teams erfasst."
 
 #: apps/hours/teamentry.py
 msgid "This volunteer day belongs to another organization."
-msgstr ""
+msgstr "Dieser Einsatztag gehört zu einer anderen Organisation."
 
 #: apps/hours/teamentry.py
 msgid "This person did not join the volunteer day."
-msgstr ""
+msgstr "Diese Person hat sich nicht für den Einsatztag eingetragen."
 
 #: apps/hours/templates/hours/queue.html
 msgid "Show all"

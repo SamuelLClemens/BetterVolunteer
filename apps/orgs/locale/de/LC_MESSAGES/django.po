@@ -51,7 +51,7 @@ msgstr "Rolle"
 
 #: apps/orgs/models.py
 msgid "Nonprofit"
-msgstr "Non-Profit-Organisation"
+msgstr "Gemeinnützige Organisation"
 
 #: apps/orgs/models.py
 msgid "Business"
@@ -87,7 +87,7 @@ msgstr "Koordinator"
 
 #: apps/orgs/models.py
 msgid "Staff"
-msgstr "Mitarbeitende"
+msgstr "Team"
 
 #: apps/orgs/models.py
 msgid "Israel"
@@ -287,7 +287,7 @@ msgstr "Rolle ändern"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Leave the team"
-msgstr "Team verlassen"
+msgstr "Das Team verlassen"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Remove"
@@ -1055,7 +1055,7 @@ msgstr "Tage aus Ihrem eigenen Kalender auflisten"
 
 #: apps/orgs/imported.py
 msgid "Choose a picture first."
-msgstr "Wählen Sie zuerst ein Bild."
+msgstr "Wählen Sie zuerst ein Bild aus."
 
 #: apps/orgs/imported.py
 msgid "Your picture is saved."
@@ -1203,75 +1203,75 @@ msgstr "Die Angaben auf der Seite von %(name)s wurden aus öffentlichen Quellen 
 
 #: apps/orgs/forms.py
 msgid "Public contact email"
-msgstr ""
+msgstr "Öffentliche Kontakt-E-Mail-Adresse"
 
 #: apps/orgs/forms.py
 msgid "Public phone number"
-msgstr ""
+msgstr "Öffentliche Telefonnummer"
 
 #: apps/orgs/forms.py
 msgid "Optional. Shown to everyone on your public page, so use an address meant for the public."
-msgstr ""
+msgstr "Optional. Wird allen auf Ihrer öffentlichen Seite angezeigt, daher verwenden Sie bitte eine Adresse, die für die Öffentlichkeit bestimmt ist."
 
 #: apps/orgs/forms.py
 msgid "Optional. Shown to everyone on your public page."
-msgstr ""
+msgstr "Optional. Wird allen auf Ihrer öffentlichen Seite angezeigt."
 
 #: apps/orgs/profile.py
 msgid "The banner was removed."
-msgstr ""
+msgstr "Das Banner wurde entfernt."
 
 #: apps/orgs/profile.py
 msgid "Your banner is saved."
-msgstr ""
+msgstr "Ihr Banner wurde gespeichert."
 
 #: apps/orgs/templates/orgs/banner.html
 msgid "Banner picture"
-msgstr ""
+msgstr "Banner-Bild"
 
 #: apps/orgs/templates/orgs/banner.html
 msgid "A wide picture at the top of your public page. Use a picture you own or have the right to show, with no faces of people who did not agree to it. Everyone who opens your page can see it once the page is approved."
-msgstr ""
+msgstr "Ein breites Bild oben auf Ihrer öffentlichen Seite. Verwenden Sie ein Bild, das Ihnen gehört oder das Sie zeigen dürfen, ohne Gesichter von Personen, die dem nicht zugestimmt haben. Jede Person, die Ihre Seite öffnet, kann es sehen, sobald die Seite freigegeben ist."
 
 #: apps/orgs/templates/orgs/banner.html
 msgid "Picture (wide, at least 800 pixels)"
-msgstr ""
+msgstr "Bild (breit, mindestens 800 Pixel)"
 
 #: apps/orgs/templates/orgs/banner.html
 msgid "Save the banner"
-msgstr ""
+msgstr "Banner speichern"
 
 #: apps/orgs/templates/orgs/banner.html
 msgid "Remove the banner"
-msgstr ""
+msgstr "Banner entfernen"
 
 #: apps/orgs/templates/orgs/banner.html
 msgid "See how your public page looks"
-msgstr ""
+msgstr "Ansehen, wie Ihre öffentliche Seite aussieht"
 
 #: apps/orgs/templates/orgs/edit.html
 msgid "(until it is approved, only your team sees it)"
-msgstr ""
+msgstr "(bis zur Freigabe sieht nur Ihr Team es)"
 
 #: apps/orgs/templates/orgs/edit.html
 msgid "Add or change your banner picture"
-msgstr ""
+msgstr "Banner-Bild hinzufügen oder ändern"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Contact"
-msgstr ""
+msgstr "Kontakt"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Job openings"
-msgstr ""
+msgstr "Stellen"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Remote"
-msgstr ""
+msgstr "Aus der Ferne"
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "Volunteer"
-msgstr ""
+msgstr "Freiwillige(r)"
 
 #: apps/orgs/forms.py
 msgid "A nonprofit can give its registration number to speed up the review. Leave it empty if your country has none."
@@ -1279,40 +1279,40 @@ msgstr "Eine gemeinnützige Organisation kann ihre Registernummer angeben, um di
 
 #: apps/orgs/enrich/show.py
 msgid "ProPublica Nonprofit Explorer"
-msgstr ""
+msgstr "ProPublica Nonprofit Explorer"
 
 #: apps/orgs/enrich/show.py
 msgid "IRS Form 990 filings"
-msgstr ""
+msgstr "IRS-Formular-990-Meldungen"
 
 #: apps/orgs/enrich/show.py
 msgid "Registrar of Amutot on data.gov.il"
-msgstr ""
+msgstr "Register der Amutot auf data.gov.il"
 
 #: apps/orgs/enrich/show.py
 msgid "the nonprofit’s own website"
-msgstr ""
+msgstr "die eigene Website der gemeinnützigen Organisation"
 
 #: apps/orgs/templates/orgs/_rich.html
 msgid "From public records"
-msgstr ""
+msgstr "Aus öffentlichen Registern"
 
 #: apps/orgs/templates/orgs/_rich.html
 msgid "Sources:"
-msgstr ""
+msgstr "Quellen:"
 
 #: apps/orgs/templates/orgs/_rich.html
 msgid "Field of work"
-msgstr ""
+msgstr "Tätigkeitsfeld"
 
 #: apps/orgs/templates/orgs/_rich.html
 msgid "Programs"
-msgstr ""
+msgstr "Programme"
 
 #: apps/orgs/templates/orgs/_rich.html
 msgid "Checked on %(date)s."
-msgstr ""
+msgstr "Geprüft am %(date)s."
 
 #: apps/orgs/templates/orgs/_dash_biz_left.html
 msgid "A plan is a paid sponsorship of Better Volunteer."
-msgstr ""
+msgstr "Ein Tarif ist eine bezahlte Förderung von Better Volunteer."
