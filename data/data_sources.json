@@ -1,0 +1,644 @@
+{
+ "_about": "Where every number in a data file still marked DRAFT comes from (slice BVA-13). basis OWNER_SET: a product choice, no outside fact. FACTS: outside facts with 3 sources on 3 different sites or an ESTIMATED label with its reason (estimated.reason). PER_ENTRY: each entry of the file carries its own label. Read by scripts/check_data_sources.py (run by scripts/check.py), which also rebuilds docs/DATA-SOURCES.md. A new DRAFT data file needs an entry here.",
+ "files": {
+  "about.json": {
+   "basis": "OWNER_SET",
+   "reason": "Holds no numbers: the About and contact switches and slots the owner fills. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "analytics.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact."
+  },
+  "app.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact."
+  },
+  "audience.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact."
+  },
+  "badges.json": {
+   "basis": "OWNER_SET",
+   "reason": "Badge tier thresholds: the owner's game design."
+  },
+  "belonging.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact."
+  },
+  "benefits.json": {
+   "basis": "OWNER_SET",
+   "reason": "Hold hours, offer days and caps of the benefit engine: the owner's commercial rules. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "bridge.json": {
+   "basis": "OWNER_SET",
+   "reason": "Map point coordinates for the two country rings on the Countries page: drawing positions of the owner's design, not a surveyed fact."
+  },
+  "business_offer.json": {
+   "basis": "OWNER_SET",
+   "reason": "Counts at which the business page may show a number: floors the owner sets to avoid showing small numbers. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "business_page.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "checkin.json": {
+   "basis": "OWNER_SET",
+   "reason": "How often a position is read while checked in: the owner's number of 2026-10-30."
+  },
+  "company.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "countries/il/country.json": {
+   "basis": "FACTS",
+   "facts": [
+    {
+     "id": "il-week",
+     "claim": "Israel's week starts on Sunday and the weekend is Friday and Saturday; Saturday is the weekly rest day of Jewish employees (the law gives others their own day).",
+     "paths": [
+      "week.first_day",
+      "week.weekend"
+     ],
+     "shows": "Calendar week and weekend filters (Israeli site)",
+     "read_on": "2026-12-10",
+     "sources": [
+      "https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/supplementalData.xml",
+      "https://en.wikipedia.org/wiki/Workweek_and_weekend",
+      "https://www.legal500.com/intelligence/israel/employment-and-hr/israeli-labour-law-the-essentials",
+      "https://chambers.com/practice-guides/guides/employment-2026/israel/law-and-practice"
+     ]
+    },
+    {
+     "id": "il-km",
+     "claim": "Israeli everyday distances are in kilometres.",
+     "paths": [
+      "distance.unit"
+     ],
+     "shows": "Distances in Find and near me (Israeli site)",
+     "read_on": "2026-12-10",
+     "estimated": {
+      "reason": "Pages read show kilometres per hour for speed limits (Globes, Wikipedia Road signs in Israel) but none states route distances; two sites at most. Israel is a metric country, so the risk is low."
+     }
+    },
+    {
+     "id": "il-time-zone",
+     "claim": "Israel is one zone, Asia/Jerusalem (UTC+2, daylight time UTC+3).",
+     "paths": [
+      "time_zones"
+     ],
+     "shows": "Time zone of every Israeli day",
+     "read_on": "2026-12-10",
+     "sources": [
+      "https://raw.githubusercontent.com/eggert/tz/main/zone.tab",
+      "https://www.timeanddate.com/time/zone/israel",
+      "https://en.wikipedia.org/wiki/Time_in_Israel",
+      "https://time.is/Jerusalem"
+     ]
+    }
+   ]
+  },
+  "countries/il/holidays.json": {
+   "basis": "FACTS",
+   "facts": [
+    {
+     "id": "il-rest-days-2026-2030",
+     "claim": "The Gregorian dates of the Israeli days of rest (Pesach days 1 and 7, Independence Day, Shavuot, Rosh Hashanah days 1 and 2, Yom Kippur, Sukkot day 1, Shemini Atzeret) for 2026 to 2030. All 45 dates match every source read.",
+     "paths": [
+      "days"
+     ],
+     "shows": "Find's 'Not on Shabbat or holidays' filter and the Israeli calendar",
+     "read_on": "2026-12-10",
+     "sources": [
+      "https://www.hebcal.com/",
+      "https://www.timeanddate.com/holidays/israel/2028",
+      "https://www.chabad.org/holidays/default_cdo/year/2028/jewish/holidays-2028.htm",
+      "https://bod.org.uk/jewish-festival-dates/"
+     ]
+    },
+    {
+     "id": "il-rest-days-2031",
+     "claim": "The same days for 2031, except Rosh Hashanah day 2 (see next row). All dates match every source read.",
+     "paths": [
+      "days"
+     ],
+     "shows": "Same",
+     "read_on": "2026-12-10",
+     "sources": [
+      "https://www.hebcal.com/",
+      "https://www.timeanddate.com/holidays/israel/2031",
+      "https://www.calendardate.com/il_year2031_holidays.php"
+     ]
+    },
+    {
+     "id": "il-rosh-hashanah-2031-day2",
+     "claim": "Rosh Hashanah day 2 of 2031 is 2031-09-19.",
+     "paths": [
+      "days"
+     ],
+     "shows": "Same",
+     "read_on": "2026-12-10",
+     "estimated": {
+      "reason": "Two sites agree (Hebcal, timeanddate); the third table lists only day 1 (2031-09-18) and the Chabad 2031 page failed. It follows directly from day 1."
+     }
+    },
+    {
+     "id": "il-weekly-rest",
+     "claim": "The weekly rest day is Saturday (Shabbat).",
+     "paths": [
+      "weekly_rest"
+     ],
+     "shows": "Same",
+     "read_on": "2026-12-10",
+     "sources": [
+      "https://en.wikipedia.org/wiki/Israeli_labor_law",
+      "https://www.legal500.com/intelligence/israel/employment-and-hr/israeli-labour-law-the-essentials",
+      "https://chambers.com/practice-guides/guides/employment-2026/israel/law-and-practice"
+     ]
+    },
+    {
+     "id": "il-candle-lighting",
+     "claim": "Friday candle-lighting is about 15:55 to 16:20 on the shortest days (early December) and about 19:00 to 19:30 from June to early July, by city; the file's 16:00 rest hour is a cautious owner choice inside that range.",
+     "paths": [
+      "rest_from_hour"
+     ],
+     "shows": "The evening before Shabbat counts as rest from this hour",
+     "read_on": "2026-12-10",
+     "sources": [
+      "https://www.hebcal.com/",
+      "https://www.newsru.co.il/jtradition/4dec2026/candles.html",
+      "https://www.ynetnews.com/jewish-world/article/bkmh3l2j7g"
+     ]
+    }
+   ]
+  },
+  "countries/il/market.json": {
+   "basis": "OWNER_SET",
+   "reason": "Languages, host and brand of the Israeli site: the owner's choices."
+  },
+  "countries/il/observances.json": {
+   "basis": "PER_ENTRY",
+   "reason": "Each entry carries its own sources, or an estimated reason (and a Hebrew one for Israel) that the page shows. The guard checks every entry."
+  },
+  "countries/us/country.json": {
+   "basis": "FACTS",
+   "facts": [
+    {
+     "id": "us-week-start",
+     "claim": "The US calendar week starts on Sunday.",
+     "paths": [
+      "week.first_day"
+     ],
+     "shows": "Calendar week in Find and the calendar (US site)",
+     "read_on": "2026-12-10",
+     "sources": [
+      "https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/supplementalData.xml",
+      "https://en.wikipedia.org/wiki/Week",
+      "https://www.timeanddate.com/calendar/days/saturday.html"
+     ]
+    },
+    {
+     "id": "us-weekend",
+     "claim": "The US weekend is Saturday and Sunday.",
+     "paths": [
+      "week.weekend"
+     ],
+     "shows": "Weekend filters (US site)",
+     "read_on": "2026-12-10",
+     "estimated": {
+      "reason": "Two sites read (Unicode CLDR week data, Wikipedia Workweek and weekend). A BLS release speaks of weekend work on Saturday and Sunday only in passing, and a government page naming the weekend was not reached."
+     }
+    },
+    {
+     "id": "us-miles",
+     "claim": "US everyday distances are in miles.",
+     "paths": [
+      "distance.unit"
+     ],
+     "shows": "Distances in Find and near me (US site)",
+     "read_on": "2026-12-10",
+     "estimated": {
+      "reason": "Only two sites read (the federal sign manual MUTCD part 2D and Wikipedia, Metrication in the United States), no third page reached. Certain in practice, but the rule needs 3."
+     }
+    },
+    {
+     "id": "us-time-zones",
+     "claim": "The seven US zones listed are the standard IANA zones for Eastern, Central, Mountain, Arizona (no daylight saving), Pacific, Alaska and Hawaii.",
+     "paths": [
+      "time_zones"
+     ],
+     "shows": "Time zone pick when a nonprofit posts a day (US)",
+     "read_on": "2026-12-10",
+     "sources": [
+      "https://raw.githubusercontent.com/eggert/tz/main/zone1970.tab",
+      "https://en.wikipedia.org/wiki/Time_in_the_United_States",
+      "https://www.timeanddate.com/time/zone/usa"
+     ]
+    }
+   ]
+  },
+  "countries/us/market.json": {
+   "basis": "OWNER_SET",
+   "reason": "Languages, host and brand of the United States site: the owner's choices."
+  },
+  "countries/us/observances.json": {
+   "basis": "PER_ENTRY",
+   "reason": "Each entry carries its own sources, or an estimated reason (and a Hebrew one for Israel) that the page shows. The guard checks every entry."
+  },
+  "countrysplit.json": {
+   "basis": "OWNER_SET",
+   "reason": "Redirect hold days and bucket names of the Israel instance: operations settings. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "credentials.json": {
+   "basis": "OWNER_SET",
+   "reason": "Credential validity days and levels: the owner's rules. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "crews.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact."
+  },
+  "drafts.json": {
+   "basis": "OWNER_SET",
+   "reason": "Draft page texts and the owner's pending choices: wording and ages are legal questions for counsel, not facts to source."
+  },
+  "enrichment.json": {
+   "basis": "OWNER_SET",
+   "reason": "Fetch limits and image sizes for imported nonprofit pages: engineering limits the owner confirms."
+  },
+  "explainer.json": {
+   "basis": "OWNER_SET",
+   "reason": "Holds no numbers beyond legal item ids: the explainer switch."
+  },
+  "find.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "gethelp.json": {
+   "basis": "FACTS",
+   "facts": [
+    {
+     "id": "crisis-us-988",
+     "claim": "The US crisis line is 988 (call or text, free, 24 hours).",
+     "paths": [
+      "crisis.US"
+     ],
+     "shows": "Get help search (OFF until the owner switches it on)",
+     "read_on": "2026-12-10",
+     "sources": [
+      "https://988lifeline.org/",
+      "https://www.cdc.gov/howrightnow/get-help",
+      "https://www.nimh.nih.gov/health/find-help",
+      "https://afsp.org/"
+     ]
+    },
+    {
+     "id": "crisis-il-1201",
+     "claim": "The Israeli emotional first aid line (ERAN) is 1201, around the clock.",
+     "paths": [
+      "crisis.IL"
+     ],
+     "shows": "Get help search (OFF)",
+     "read_on": "2026-12-10",
+     "sources": [
+      "https://en.eran.org.il/emotional-first-aid/",
+      "https://childhelplineinternational.org/israel-eran-emotional-first-aid-in-israel/"
+     ],
+     "estimated": {
+      "reason": "Two sites read in full (ERAN itself, Child Helpline International). A Jerusalem Post article also gave 1201 but its link was not kept, and a hotline directory gave conflicting readings. Confirm before the Get help switch goes ON."
+     }
+    }
+   ]
+  },
+  "giving.json": {
+   "basis": "OWNER_SET",
+   "reason": "Pledge limits and donation minimums and maximums (in minor currency units): the owner's rules. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "goals.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "identity.json": {
+   "basis": "OWNER_SET",
+   "reason": "Identity check timeouts and document kinds: the owner's integration choices. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "impact.json": {
+   "basis": "OWNER_SET",
+   "reason": "Cache seconds of the Impact page and its Donate switch; no outside fact. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "impact_panel.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "jobs.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "languages.json": {
+   "basis": "OWNER_SET",
+   "reason": "Which languages are live: the owner's choice, ruled by the 100 percent and native review rule."
+  },
+  "launch.json": {
+   "basis": "OWNER_SET",
+   "reason": "Launch gates (how many days or nonprofits before a tab opens): the owner's rollout choices."
+  },
+  "legal.json": {
+   "basis": "OWNER_SET",
+   "reason": "Holds no numbers: empty legal text slots that counsel (Omer Hanegbi or Omri Siri) fills."
+  },
+  "levels.json": {
+   "basis": "OWNER_SET",
+   "reason": "The 20 level hour thresholds and fruit names are the owner's game design (8 hours is one volunteering day by the owner's rule); they are not a measured fact."
+  },
+  "markets.json": {
+   "basis": "OWNER_SET",
+   "reason": "Which markets exist and how long the choice cookie lasts: the owner's choices. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "measures.json": {
+   "basis": "OWNER_SET",
+   "reason": "Staff targets (show-up, second day, pilot sizes): goals the owner sets, not measurements of the world; the page shows them beside the real counts."
+  },
+  "media.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact."
+  },
+  "memories.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact."
+  },
+  "messaging.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact."
+  },
+  "metros.json": {
+   "basis": "OWNER_SET",
+   "reason": "Which cities the product groups as one launch metro: a product grouping the way a person would draw it, not a statistical-area claim; a test checks each city exists in places.json."
+  },
+  "national-days.json": {
+   "basis": "FACTS",
+   "facts": [
+    {
+     "id": "day-volunteer-day",
+     "claim": "International Volunteer Day is 5 December (UN General Assembly resolution 40/212).",
+     "paths": [
+      "days"
+     ],
+     "shows": "Other opportunities page, Coming up",
+     "read_on": "2026-12-10",
+     "sources": [
+      "https://www.gdrc.org/doyourbit/intl-volunteer-day.html",
+      "https://www.gov.za/news/events/commemorative-events/international-volunteers-day",
+      "https://en.wikipedia.org/wiki/International_Volunteer_Day"
+     ]
+    },
+    {
+     "id": "day-giving-tuesday-2026",
+     "claim": "GivingTuesday 2026 is 1 December 2026.",
+     "paths": [
+      "days"
+     ],
+     "shows": "Same",
+     "read_on": "2026-12-10",
+     "sources": [
+      "https://www.givingtuesday.org/blog/gt-myths/",
+      "https://www.visaverge.com/news/givingtuesday-2026-date-charitable-giving-guide/",
+      "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
+     ]
+    },
+    {
+     "id": "day-global-volunteer-month",
+     "claim": "Global Volunteer Month is all of April.",
+     "paths": [
+      "days"
+     ],
+     "shows": "Same",
+     "read_on": "2026-12-10",
+     "estimated": {
+      "reason": "Two sites read (Points of Light, Independent Sector). Neither states the 2027 dates, only 'every April'."
+     }
+    },
+    {
+     "id": "day-good-deeds-2027",
+     "claim": "Good Deeds Day 2027 is 11 April 2027 (the worldwide day).",
+     "paths": [
+      "days"
+     ],
+     "shows": "Same, listed for both markets",
+     "read_on": "2026-12-10",
+     "estimated": {
+      "reason": "One site (good-deeds-day.org). The Israeli site good-deeds-day.org.il gives 16 March 2027 for Israel, one source and no second; the file lists 11 April for the Israeli market too. The date is announced each year and has no published rule. Value not changed: sources do not agree; the owner decides (OWNER DESK)."
+     }
+    },
+    {
+     "id": "day-public-lands-2027",
+     "claim": "National Public Lands Day 2027 is Saturday 25 September 2027 (fourth Saturday of September).",
+     "paths": [
+      "days"
+     ],
+     "shows": "Same",
+     "read_on": "2026-12-10",
+     "estimated": {
+      "reason": "Two organisations read (NEEF, National Park Service); a third page was read but not named by the research tool. 25 September 2027 is the fourth Saturday by the calendar."
+     }
+    }
+   ]
+  },
+  "nearme.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "nonprofit_door.json": {
+   "basis": "FACTS",
+   "facts": [
+    {
+     "id": "door-weekend-il",
+     "claim": "The weekend used to count working days in Israel is Friday and Saturday (weekday numbers 4 and 5).",
+     "paths": [
+      "weekend.IL"
+     ],
+     "shows": "Target day a waiting nonprofit is told",
+     "read_on": "2026-12-10",
+     "sources": [
+      "https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/supplementalData.xml",
+      "https://en.wikipedia.org/wiki/Workweek_and_weekend",
+      "https://www.legal500.com/intelligence/israel/employment-and-hr/israeli-labour-law-the-essentials",
+      "https://chambers.com/practice-guides/guides/employment-2026/israel/law-and-practice"
+     ]
+    },
+    {
+     "id": "door-weekend-us",
+     "claim": "The weekend used to count working days in the US is Saturday and Sunday (weekday numbers 5 and 6).",
+     "paths": [
+      "weekend.US"
+     ],
+     "shows": "Target day a waiting nonprofit is told",
+     "read_on": "2026-12-10",
+     "estimated": {
+      "reason": "Same two sites as the US weekend row of countries/us/country.json; no third."
+     }
+    }
+   ]
+  },
+  "notify.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "paper.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "places.json": {
+   "basis": "FACTS",
+   "facts": [
+    {
+     "id": "places-points",
+     "claim": "Each US ZIP or city and Israeli city point (rounded to 2 decimals) is where GeoNames puts it.",
+     "paths": [
+      "US",
+      "IL"
+     ],
+     "shows": "Near-me search",
+     "read_on": "2026-12-10",
+     "estimated": {
+      "reason": "One origin (GeoNames, CC BY 4.0). Tens of thousands of points cannot each have 3 sources; spot-checks against the Census gazetteer were not made in this slice."
+     }
+    }
+   ]
+  },
+  "plans.json": {
+   "basis": "OWNER_SET",
+   "reason": "Sponsorship plan sizes and null prices: the owner's commercial terms. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "professional.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "profile_share.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "proposals.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "quests.json": {
+   "basis": "FACTS",
+   "facts": [
+    {
+     "id": "quest-mlk",
+     "claim": "Martin Luther King Jr. Day is the third Monday of January, a federal holiday and a national day of service.",
+     "paths": [
+      "seasonal"
+     ],
+     "shows": "Seasonal quest window (US)",
+     "read_on": "2026-12-10",
+     "sources": [
+      "https://www.law.cornell.edu/uscode/text/5/6103",
+      "https://www.govinfo.gov/features/MLK-Day-2026",
+      "https://blogs.loc.gov/law/2023/01/martin-luther-king-jr-and-his-national-day-of-service/",
+      "https://www.hiv.gov/blog/martin-luther-king-jr-national-day-of-service"
+     ]
+    },
+    {
+     "id": "quest-9-11",
+     "claim": "The September 11 National Day of Service and Remembrance falls on 11 September.",
+     "paths": [
+      "seasonal"
+     ],
+     "shows": "Seasonal quest window (US)",
+     "read_on": "2026-12-10",
+     "sources": [
+      "https://americorps.gov/911-day",
+      "https://www.nps.gov/subjects/npscelebrates/september-11.htm",
+      "https://bja.ojp.gov/news/national-day-service-and-remembrance"
+     ]
+    },
+    {
+     "id": "quest-giving-tuesday",
+     "claim": "GivingTuesday is the Tuesday after Thanksgiving, which is the fourth Thursday of November (the quest rule: fourth Thursday plus 5 days).",
+     "paths": [
+      "seasonal"
+     ],
+     "shows": "Seasonal quest window (US)",
+     "read_on": "2026-12-10",
+     "sources": [
+      "https://www.givingtuesday.org/blog/gt-myths/",
+      "https://www.visaverge.com/news/givingtuesday-2026-date-charitable-giving-guide/",
+      "https://www.law.cornell.edu/uscode/text/5/6103",
+      "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
+     ]
+    },
+    {
+     "id": "quest-israel-windows",
+     "claim": "The Israeli windows follow the Good Deeds Day date (see national-days.json, ESTIMATED) and the dates of Rosh Hashanah and Pesach (see holidays.json).",
+     "paths": [
+      "seasonal"
+     ],
+     "shows": "Seasonal quest window (Israel)",
+     "read_on": "2026-12-10",
+     "estimated": {
+      "reason": "The Good Deeds Day window rests on a date that has fewer than 3 sources (see its row for national-days.json); the holiday part is verified in holidays.json."
+     }
+    }
+   ]
+  },
+  "ratings.json": {
+   "basis": "OWNER_SET",
+   "reason": "Rating counts, flag months and reasons: the owner's rules; the retention months are a legal question for counsel."
+  },
+  "registry_lists.json": {
+   "basis": "OWNER_SET",
+   "reason": "Which open lists may be loaded and their switches: the owner's choices; each list's licence is a legal item."
+  },
+  "responses.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "revenue.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "rewards.json": {
+   "basis": "OWNER_SET",
+   "reason": "Discount sizes and level benefit rules: the owner's commercial terms."
+  },
+  "safety.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "social.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact."
+  },
+  "socials.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact."
+  },
+  "status.json": {
+   "basis": "OWNER_SET",
+   "reason": "Hours, grace months and reminder leads of the status rule: the owner's rule. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "supply.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "talent.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "waitlist.json": {
+   "basis": "OWNER_SET",
+   "reason": "Rate limits and retention days of the waiting list: the owner's rules; retention is a legal question for counsel."
+  },
+  "waivers.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact."
+  },
+  "wallet.json": {
+   "basis": "OWNER_SET",
+   "reason": "Wallet pass names and colour: the owner's design. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  },
+  "whatsapp_invites.json": {
+   "basis": "OWNER_SET",
+   "reason": "Limits, caps, switches and wording the owner chose for this feature; it states no outside fact. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here."
+  }
+ }
+}
