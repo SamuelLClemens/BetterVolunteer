@@ -7,602 +7,602 @@ msgstr ""
 
 #: apps/belonging/kudos.py
 msgid "You cannot send kudos to this person for this day."
-msgstr ""
+msgstr "您无法就此活动日向此人发送点赞。"
 
 #: apps/belonging/kudos.py
 msgid "Kudos are switched off."
-msgstr ""
+msgstr "点赞功能已关闭。"
 
 #: apps/belonging/kudos.py
 msgid "Choose one kind of kudos from the list."
-msgstr ""
+msgstr "请从列表中选择一种点赞。"
 
 #: apps/belonging/kudos.py
 msgid "You already sent kudos to this person for this day."
-msgstr ""
+msgstr "您已就此活动日向此人发送过点赞。"
 
 #: apps/belonging/outcomes.py
 msgid "Recaps are switched off."
-msgstr ""
+msgstr "回顾功能已关闭。"
 
 #: apps/belonging/outcomes.py
 msgid "Only the owners, admins and coordinators of the nonprofit can do this."
-msgstr ""
+msgstr "只有非营利组织的所有者、管理员和协调员可以执行此操作。"
 
 #: apps/belonging/outcomes.py
 msgid "You can add what a day came to once the day has ended."
-msgstr ""
+msgstr "活动日结束后，您可以记录该日的成果。"
 
 #: apps/belonging/outcomes.py
 msgid "Say what the number counts, for example: meals packed."
-msgstr ""
+msgstr "请说明该数值统计的内容，例如：已打包餐食。"
 
 #: apps/belonging/outcomes.py
 msgid "What the number counts has at most %(count)d characters."
-msgstr ""
+msgstr "统计内容最多 %(count)d 个字符。"
 
 #: apps/belonging/outcomes.py
 msgid "Write words only: a web address cannot go here."
-msgstr ""
+msgstr "请仅填写文字，此处不能填写网址。"
 
 #: apps/belonging/outcomes.py
 msgid "Enter the number with digits only."
-msgstr ""
+msgstr "请仅使用数字输入该数值。"
 
 #: apps/belonging/outcomes.py
 msgid "The number is between 1 and %(max)d."
-msgstr ""
+msgstr "该数值须介于 1 至 %(max)d 之间。"
 
 #: apps/belonging/recappage.py
 msgid "I volunteered with %(org)s: %(day)s. Join me: %(link)s"
-msgstr ""
+msgstr "我曾在 %(org)s 参与志愿服务：%(day)s。欢迎加入：%(link)s"
 
 #: apps/belonging/recappage.py
 msgid "A volunteer day I joined"
-msgstr ""
+msgstr "我参加过的一个志愿服务日"
 
 #: apps/belonging/recapviews.py
 msgid "Choose who sees this recap."
-msgstr ""
+msgstr "请选择谁可以看到此回顾。"
 
 #: apps/belonging/recapviews.py
 msgid "Your connections can now see this recap."
-msgstr ""
+msgstr "您的联系人现在可以看到此回顾。"
 
 #: apps/belonging/recapviews.py
 msgid "Only you can see this recap."
-msgstr ""
+msgstr "只有您可以看到此回顾。"
 
 #: apps/belonging/recapviews.py
 msgid "Kudos sent. They see the kind of kudos, not who sent it."
-msgstr ""
+msgstr "点赞已发送。对方只会看到点赞的类型，看不到发送者。"
 
 #: apps/belonging/teamviews.py
 msgid "The number was taken away."
-msgstr ""
+msgstr "该数值已删除。"
 
 #: apps/belonging/teamviews.py
 msgid "Saved. Volunteers see it in their recap."
-msgstr ""
+msgstr "已保存。志愿者可在其回顾中看到该数值。"
 
 #: apps/belonging/templates/belonging/_person.html
 msgid "Send kudos"
-msgstr ""
+msgstr "发送点赞"
 
 #: apps/belonging/templates/belonging/_person.html
 msgid "Kudos sent: %(kind)s"
-msgstr ""
+msgstr "已发送点赞：%(kind)s"
 
 #: apps/belonging/templates/belonging/outcome.html
 msgid "What the day came to"
-msgstr ""
+msgstr "活动日成果"
 
 #: apps/belonging/templates/belonging/outcome.html
 msgid "You can add this once the day has ended."
-msgstr ""
+msgstr "活动日结束后，您可以添加此内容。"
 
 #: apps/belonging/templates/belonging/outcome.html
 msgid "The number"
-msgstr ""
+msgstr "数值"
 
 #: apps/belonging/templates/belonging/outcome.html
 msgid "Number"
-msgstr ""
+msgstr "数值"
 
 #: apps/belonging/templates/belonging/outcome.html
 msgid "What it counts"
-msgstr ""
+msgstr "统计内容"
 
 #: apps/belonging/templates/belonging/outcome.html
 msgid "Words only, for example: meals packed."
-msgstr ""
+msgstr "仅限文字，例如：已打包餐食。"
 
 #: apps/belonging/templates/belonging/outcome.html
 msgid "Save"
-msgstr ""
+msgstr "保存"
 
 #: apps/belonging/templates/belonging/outcome.html
 msgid "Take the number away"
-msgstr ""
+msgstr "删除该数值"
 
 #: apps/belonging/templates/belonging/outcome.html
 msgid "Nothing has been reported for this day yet."
-msgstr ""
+msgstr "该活动日尚未报告任何成果。"
 
 #: apps/belonging/templates/belonging/outcome.html
 msgid "Only your owners, admins and coordinators can change it."
-msgstr ""
+msgstr "只有您所在组织的所有者、管理员和协调员可以更改。"
 
 #: apps/belonging/templates/belonging/outcome.html
 msgid "Back to the day"
-msgstr ""
+msgstr "返回活动日"
 
 #: apps/belonging/templates/belonging/outcome.html
 msgid "%(title)s: add one number and what it counts, for example 600 and \"meals packed\". Volunteers who checked out see it in their recap, and people who follow your nonprofit see it in their calm list. Better Volunteer does not check it and says that your team reports it."
-msgstr ""
+msgstr "%(title)s：请添加一个数值及其统计内容，例如 600 和“已打包餐食”。已签退的志愿者可在其回顾中看到该数值，关注您非营利组织的人士可在其平静列表中看到。Better Volunteer 不核实该数值，并注明由您的团队报告。"
 
 #: apps/belonging/templates/belonging/outcome.html
 msgid "Reported: %(number)s %(what)s."
-msgstr ""
+msgstr "已报告：%(number)s %(what)s。"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "Your recap"
-msgstr ""
+msgstr "您的回顾"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "You were part of this day."
-msgstr ""
+msgstr "您参与了此活动日。"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "The team has not added what the day came to yet."
-msgstr ""
+msgstr "团队尚未添加该活动日的成果。"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "Kudos you received for this day"
-msgstr ""
+msgstr "您就此活动日收到的点赞"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "People you met"
-msgstr ""
+msgstr "您认识的人"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "Kudos come from a short list of kind words. The person sees which kind you sent, never who sent it."
-msgstr ""
+msgstr "点赞来自一份简短的友善用语列表。对方只会看到您发送的类型，绝不会看到发送者。"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "Only people who chose to be found by the people they volunteered beside appear here."
-msgstr ""
+msgstr "此处仅显示选择让与其共同参与志愿服务的人士找到自己的人。"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "Nobody you volunteered beside has had their hours verified for this day yet. Come back later: this page fills in."
-msgstr ""
+msgstr "与您共同参与志愿服务的人士中，尚无人在此活动日的时长获得核实。请稍后再来：此页面将逐步更新。"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "Turn on People you may have met to see who you volunteered beside. They see you only if they turn it on too."
-msgstr ""
+msgstr "请开启“您可能认识的人”，以查看与您共同参与志愿服务的人士。只有对方也开启此功能，对方才能看到您。"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "Open People you may have met"
-msgstr ""
+msgstr "打开“您可能认识的人”"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "What next?"
-msgstr ""
+msgstr "接下来做什么？"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "There is no open day to suggest right now."
-msgstr ""
+msgstr "目前没有可推荐的开放活动日。"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "Find a volunteer day"
-msgstr ""
+msgstr "查找志愿服务日"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "Share this day"
-msgstr ""
+msgstr "分享此活动日"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "Tell a friend with your own phone or email. Better Volunteer sends nothing and keeps no contact."
-msgstr ""
+msgstr "请使用您自己的电话或电子邮件告诉朋友。Better Volunteer 不会代为发送任何内容，也不保留任何联系方式。"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "WhatsApp"
-msgstr ""
+msgstr "WhatsApp"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "Text message"
-msgstr ""
+msgstr "短信"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "Email"
-msgstr ""
+msgstr "电子邮件"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "Who sees this recap"
-msgstr ""
+msgstr "谁可以看到此回顾"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "Your connections see it in their calm list: your name, the nonprofit and the day. Never your hours, and never who else came."
-msgstr ""
+msgstr "您的联系人会在其平静列表中看到此回顾：您的姓名、非营利组织及活动日。绝不包括您的时长，也绝不显示还有哪些人参加。"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "Keep it to me"
-msgstr ""
+msgstr "仅自己可见"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "Only you. If you share it, your connections see it in their calm list: your name, the nonprofit and the day. Never your hours, and never who else came."
-msgstr ""
+msgstr "仅您本人可见。如果您分享此回顾，您的联系人会在其平静列表中看到：您的姓名、非营利组织及活动日。绝不包括您的时长，也绝不显示还有哪些人参加。"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "Share with my connections"
-msgstr ""
+msgstr "与我的联系人分享"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "You were part of this day with %(total)s other person."
 msgid_plural "You were part of this day with %(total)s other people."
-msgstr[0] ""
+msgstr[0] "您与 %(total)s 位其他人士一同参与了此活动日。"
 
 #: apps/belonging/templates/belonging/recap.html
 msgid "The team at %(team)s reports: %(number)s %(what)s."
-msgstr ""
+msgstr "%(team)s 团队报告：%(number)s %(what)s。"
 
 #: data/belonging.json
 msgid "Thank you"
-msgstr ""
+msgstr "感谢您"
 
 #: data/belonging.json
 msgid "Great teammate"
-msgstr ""
+msgstr "优秀的队友"
 
 #: data/belonging.json
 msgid "Kind and welcoming"
-msgstr ""
+msgstr "友善热情"
 
 #: data/belonging.json
 msgid "Worked hard"
-msgstr ""
+msgstr "工作努力"
 
 #: data/belonging.json
 msgid "Made the day fun"
-msgstr ""
+msgstr "让活动日充满乐趣"
 
 #: data/belonging.json
 msgid "Showed me how"
-msgstr ""
+msgstr "耐心指导我"
 
 #: data/belonging.json
 msgid "Calm and patient"
-msgstr ""
+msgstr "沉稳耐心"
 
 #: data/belonging.json
 msgid "Inspired me"
-msgstr ""
+msgstr "激励了我"
 
 #: data/belonging.json
 msgid "Unkind or hurtful"
-msgstr ""
+msgstr "不友善或伤人"
 
 #: data/belonging.json
 msgid "Makes me feel unsafe"
-msgstr ""
+msgstr "让我感到不安全"
 
 #: data/belonging.json
 msgid "Asks for personal details"
-msgstr ""
+msgstr "索要个人信息"
 
 #: data/belonging.json
 msgid "Spam or advertising"
-msgstr ""
+msgstr "垃圾信息或广告"
 
 #: data/belonging.json
 msgid "Something else"
-msgstr ""
+msgstr "其他"
 
 #: apps/belonging/calm.py
 msgid "You volunteered with %(org)s: %(day)s."
-msgstr ""
+msgstr "您曾在 %(org)s 参与志愿服务：%(day)s。"
 
 #: apps/belonging/calm.py
 msgid "A connection's recap"
-msgstr ""
+msgstr "一位联系人的回顾"
 
 #: apps/belonging/calm.py
 msgid "%(name)s volunteered with %(org)s: %(day)s."
-msgstr ""
+msgstr "%(name)s 曾在 %(org)s 参与志愿服务：%(day)s。"
 
 #: apps/belonging/calm.py
 msgid "A connection"
-msgstr ""
+msgstr "一位联系人"
 
 #: apps/belonging/calm.py
 msgid "News"
-msgstr ""
+msgstr "动态"
 
 #: apps/belonging/calm.py
 msgid "The team at %(org)s reports: %(number)d %(what)s (%(day)s)."
-msgstr ""
+msgstr "%(org)s 团队报告：%(number)d %(what)s（%(day)s）。"
 
 #: apps/belonging/calm.py
 msgid "%(org)s posted a volunteer day: %(day)s."
-msgstr ""
+msgstr "%(org)s 发布了一个志愿服务日：%(day)s。"
 
 #: apps/belonging/follows.py
 msgid "Following is switched off."
-msgstr ""
+msgstr "关注功能已关闭。"
 
 #: apps/belonging/follows.py
 msgid "This nonprofit cannot be followed."
-msgstr ""
+msgstr "此非营利组织无法被关注。"
 
 #: apps/belonging/followviews.py
 msgid "You follow %(name)s. What it shares shows in your calm list."
-msgstr ""
+msgstr "您已关注 %(name)s。其分享的内容将显示在您的平静列表中。"
 
 #: apps/belonging/followviews.py
 msgid "You stopped following %(name)s."
-msgstr ""
+msgstr "您已取消关注 %(name)s。"
 
 #: apps/belonging/followviews.py
 msgid "Done. Connections who chose the same can see how many connections are going to a day."
-msgstr ""
+msgstr "已完成。选择相同设置的联系人可以看到有多少联系人将参加某个活动日。"
 
 #: apps/belonging/followviews.py
 msgid "Done. Nobody sees which days you are going to."
-msgstr ""
+msgstr "已完成。没有人能看到您将参加哪些活动日。"
 
 #: apps/belonging/templates/belonging/_follow.html
 msgid "Stop following"
-msgstr ""
+msgstr "取消关注"
 
 #: apps/belonging/templates/belonging/_follow.html
 msgid "Follow"
-msgstr ""
+msgstr "关注"
 
 #: apps/belonging/templates/belonging/_follow.html
 msgid "What this nonprofit shares appears in your calm list. It never sees who follows it."
-msgstr ""
+msgstr "此非营利组织分享的内容将显示在您的平静列表中。该组织永远看不到谁关注了它。"
 
 #: apps/belonging/templates/belonging/_follow.html
 msgid "You follow %(name)s."
-msgstr ""
+msgstr "您已关注 %(name)s。"
 
 #: apps/belonging/templates/belonging/_outcome_link.html
 msgid "Report what the day came to"
-msgstr ""
+msgstr "报告活动日成果"
 
 #: apps/belonging/templates/belonging/_panel.html
 msgid "After the day, and with others"
-msgstr ""
+msgstr "活动结束后，与他人共享"
 
 #: apps/belonging/templates/belonging/_panel.html
 msgid "Your recap of this day is ready."
-msgstr ""
+msgstr "您的此活动日回顾已准备好。"
 
 #: apps/belonging/templates/belonging/_panel.html
 msgid "Open my recap"
-msgstr ""
+msgstr "打开我的回顾"
 
 #: apps/belonging/templates/belonging/_panel.html
 msgid "%(total)s of your connections is going to this day."
 msgid_plural "%(total)s of your connections are going to this day."
-msgstr[0] ""
+msgstr[0] "%(total)s 位您的联系人将参加此活动日。"
 
 #: apps/belonging/templates/belonging/_privacy_row.html
 msgid "Recaps, following and going"
-msgstr ""
+msgstr "回顾、关注与参加"
 
 #: apps/belonging/templates/belonging/_privacy_row.html
 msgid "Recaps"
-msgstr ""
+msgstr "回顾"
 
 #: apps/belonging/templates/belonging/_privacy_row.html
 msgid "A recap is yours alone unless you share it with your connections. Nobody sees which days you are going to unless you turn it on. A nonprofit never sees who follows it."
-msgstr ""
+msgstr "除非您与联系人分享，否则回顾仅属于您。除非您开启此功能，否则没有人能看到您将参加哪些活动日。非营利组织永远看不到谁关注了它。"
 
 #: apps/belonging/templates/belonging/calm.html
 msgid "Your calm list"
-msgstr ""
+msgstr "您的平静列表"
 
 #: apps/belonging/templates/belonging/calm.html
 msgid "What is new"
-msgstr ""
+msgstr "最新动态"
 
 #: apps/belonging/templates/belonging/calm.html
 msgid "Open"
-msgstr ""
+msgstr "打开"
 
 #: apps/belonging/templates/belonging/calm.html
 msgid "Older items from these days are not shown."
-msgstr ""
+msgstr "不显示这些活动日的较早内容。"
 
 #: apps/belonging/templates/belonging/calm.html
 msgid "You are caught up"
-msgstr ""
+msgstr "您已看完所有内容"
 
 #: apps/belonging/templates/belonging/calm.html
 msgid "Choose the nonprofits you follow"
-msgstr ""
+msgstr "选择您关注的非营利组织"
 
 #: apps/belonging/templates/belonging/calm.html
 msgid "What is new from your connections and the nonprofits you follow, from the last %(days)s days, newest first. There is no ranking, and the list ends."
-msgstr ""
+msgstr "显示您的联系人及您关注的非营利组织在过去 %(days)s 天内的最新动态，最新的在前。列表不做排序，到此结束。"
 
 #: apps/belonging/templates/belonging/following.html
 msgid "Following"
-msgstr ""
+msgstr "关注"
 
 #: apps/belonging/templates/belonging/following.html
 msgid "The nonprofits you follow and who sees which days you are going to. Only you see this page."
-msgstr ""
+msgstr "您关注的非营利组织，以及谁可以看到您将参加哪些活动日。只有您能看到此页面。"
 
 #: apps/belonging/templates/belonging/following.html
 msgid "Nonprofits you follow"
-msgstr ""
+msgstr "您关注的非营利组织"
 
 #: apps/belonging/templates/belonging/following.html
 msgid "You do not follow a nonprofit yet. Open a nonprofit's page and press Follow."
-msgstr ""
+msgstr "您尚未关注任何非营利组织。请打开某非营利组织的页面并点击“关注”。"
 
 #: apps/belonging/templates/belonging/following.html
 msgid "A nonprofit never sees who follows it, and never how many."
-msgstr ""
+msgstr "非营利组织永远看不到谁关注了它，也看不到关注人数。"
 
 #: apps/belonging/templates/belonging/following.html
 msgid "Going to a day"
-msgstr ""
+msgstr "参加活动日"
 
 #: apps/belonging/templates/belonging/following.html
 msgid "On: connections who also turned this on can see how many of their connections are going to a day. They never see names."
-msgstr ""
+msgstr "已开启：同样开启此功能的联系人可以看到其联系人中有多少人将参加某活动日，但绝不会看到姓名。"
 
 #: apps/belonging/templates/belonging/following.html
 msgid "Off: nobody sees which days you are going to. Turn it on to see how many of your connections are going to a day, and to let them see it about you."
-msgstr ""
+msgstr "已关闭：没有人能看到您将参加哪些活动日。开启后，您可以看到有多少位联系人将参加某活动日，并让他们看到与您相关的信息。"
 
 #: apps/belonging/templates/belonging/following.html
 msgid "Turn it off"
-msgstr ""
+msgstr "关闭"
 
 #: apps/belonging/templates/belonging/following.html
 msgid "Turn it on"
-msgstr ""
+msgstr "开启"
 
 #: apps/belonging/templates/belonging/following.html
 msgid "Open your calm list"
-msgstr ""
+msgstr "打开您的平静列表"
 
 #: apps/belonging/chat.py
 msgid "This chat is not available to you."
-msgstr ""
+msgstr "您无法使用此聊天。"
 
 #: apps/belonging/chat.py
 msgid "The chat has not opened yet."
-msgstr ""
+msgstr "聊天尚未开放。"
 
 #: apps/belonging/chat.py
 msgid "This chat has closed."
-msgstr ""
+msgstr "此聊天已关闭。"
 
 #: apps/belonging/chat.py
 msgid "The day has ended, so the chat is read only."
-msgstr ""
+msgstr "活动日已结束，聊天仅供阅读。"
 
 #: apps/belonging/chat.py
 msgid "Write a message first."
-msgstr ""
+msgstr "请先输入消息。"
 
 #: apps/belonging/chat.py
 msgid "A message has at most %(count)d characters."
-msgstr ""
+msgstr "每条消息最多 %(count)d 个字符。"
 
 #: apps/belonging/chat.py
 msgid "Links cannot be posted here. Ask the nonprofit to share them."
-msgstr ""
+msgstr "此处不能发布链接。请让非营利组织分享链接。"
 
 #: apps/belonging/chat.py
 msgid "You have written a lot in the last hour. Try again in a while."
-msgstr ""
+msgstr "您在过去一小时内发送了大量消息。请稍后再试。"
 
 #: apps/belonging/chat.py
 msgid "You cannot do this for that message."
-msgstr ""
+msgstr "您无法对该消息执行此操作。"
 
 #: apps/belonging/chat.py
 msgid "Choose a reason."
-msgstr ""
+msgstr "请选择原因。"
 
 #: apps/belonging/chatviews.py
 msgid "A member"
-msgstr ""
+msgstr "一名成员"
 
 #: apps/belonging/chatviews.py
 msgid "Thank you. Our team will look at it."
-msgstr ""
+msgstr "感谢您。我们的团队将会审核。"
 
 #: apps/belonging/chatviews.py
 msgid "Done. You will not see their messages, and they are not told."
-msgstr ""
+msgstr "已完成。您将不再看到其消息，对方也不会收到通知。"
 
 #: apps/belonging/templates/belonging/_panel.html
 msgid "The chat for this day is open to the people signed up."
-msgstr ""
+msgstr "此活动日的聊天仅对已报名的人士开放。"
 
 #: apps/belonging/templates/belonging/_panel.html
 msgid "The chat for this day is read only now."
-msgstr ""
+msgstr "此活动日的聊天目前仅供阅读。"
 
 #: apps/belonging/templates/belonging/_panel.html
 msgid "Open the day chat"
-msgstr ""
+msgstr "打开活动日聊天"
 
 #: apps/belonging/templates/belonging/_panel.html
 msgid "Read the day chat"
-msgstr ""
+msgstr "阅读活动日聊天"
 
 #: apps/belonging/templates/belonging/_panel.html
 msgid "The chat for this day opens on <bdi>%(when)s</bdi>."
-msgstr ""
+msgstr "此活动日的聊天将于 <bdi>%(when)s</bdi> 开放。"
 
 #: apps/belonging/templates/belonging/chat.html
 msgid "Day chat"
-msgstr ""
+msgstr "活动日聊天"
 
 #: apps/belonging/templates/belonging/chat.html
 msgid "Messages"
-msgstr ""
+msgstr "消息"
 
 #: apps/belonging/templates/belonging/chat.html
 msgid "Report or block"
-msgstr ""
+msgstr "举报或屏蔽"
 
 #: apps/belonging/templates/belonging/chat.html
 msgid "Why do you report it?"
-msgstr ""
+msgstr "您为何举报？"
 
 #: apps/belonging/templates/belonging/chat.html
 msgid "Report this message"
-msgstr ""
+msgstr "举报此消息"
 
 #: apps/belonging/templates/belonging/chat.html
 msgid "Blocking is private: this person is not told, and their messages stop appearing for you."
-msgstr ""
+msgstr "屏蔽是私密的：对方不会收到通知，其消息将不再对您显示。"
 
 #: apps/belonging/templates/belonging/chat.html
 msgid "Block this person"
-msgstr ""
+msgstr "屏蔽此人"
 
 #: apps/belonging/templates/belonging/chat.html
 msgid "No messages yet."
-msgstr ""
+msgstr "尚无消息。"
 
 #: apps/belonging/templates/belonging/chat.html
 msgid "Your message"
-msgstr ""
+msgstr "您的消息"
 
 #: apps/belonging/templates/belonging/chat.html
 msgid "Be kind. No links, and never share a phone number or an address. Everyone signed up for this day can read it."
-msgstr ""
+msgstr "请保持友善。不要发布链接，切勿分享电话号码或地址。此活动日的所有报名人员均可阅读。"
 
 #: apps/belonging/templates/belonging/chat.html
 msgid "Send"
-msgstr ""
+msgstr "发送"
 
 #: apps/belonging/templates/belonging/chat.html
 msgid "Only the people signed up for this day can read and write here. It opens %(hours)s hours before the day and is for the day only."
-msgstr ""
+msgstr "只有已报名此活动日的人士可以在此阅读和发言。聊天将于活动日开始前 %(hours)s 小时开放，且仅限活动日当天使用。"
 
 #: apps/belonging/templates/belonging/chat.html
 msgid "The chat opens on <bdi>%(when)s</bdi>."
-msgstr ""
+msgstr "聊天将于 <bdi>%(when)s</bdi> 开放。"
 
 #: apps/belonging/templates/belonging/chat.html
 msgid "The day has ended, so you can read but not write. The chat closes on <bdi>%(when)s</bdi>."
-msgstr ""
+msgstr "活动日已结束，您只能阅读，无法发言。聊天将于 <bdi>%(when)s</bdi> 关闭。"
 
 #: apps/belonging/calm.py
 msgid "A connection's memory"
-msgstr ""
+msgstr "一位联系人的回忆"
 
 #: apps/belonging/calm.py
 msgid "%(name)s shared a memory: %(snippet)s"
-msgstr ""
+msgstr "%(name)s 分享了一段回忆：%(snippet)s"

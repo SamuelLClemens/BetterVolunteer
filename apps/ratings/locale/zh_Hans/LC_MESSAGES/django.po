@@ -155,7 +155,7 @@ msgstr "已发布"
 
 #: apps/ratings/models.py
 msgid "Hidden by our team"
-msgstr "已被我们的团队隐藏"
+msgstr "已由我们的团队隐藏"
 
 #: apps/ratings/models.py
 msgid "It is not accurate"
@@ -171,7 +171,7 @@ msgstr "泄露隐私信息"
 
 #: apps/ratings/models.py
 msgid "Something else"
-msgstr "其他原因"
+msgstr "其他"
 
 #: apps/ratings/models.py
 msgid "Waiting for the volunteer"
@@ -291,7 +291,7 @@ msgstr "只有在此完成经核实服务时长的人员才能评价该组织。
 
 #: apps/ratings/templates/ratings/_profile_endorsements.html
 msgid "Endorsements"
-msgstr "认可"
+msgstr "推荐"
 
 #: apps/ratings/templates/ratings/_profile_endorsements.html
 msgid "Endorsements are waiting for you to accept or hide them."
@@ -335,7 +335,7 @@ msgstr "评价与评分"
 
 #: apps/ratings/templates/ratings/endorse.html
 msgid "Endorse"
-msgstr "认可"
+msgstr "推荐"
 
 #: apps/ratings/templates/ratings/endorse.html
 msgid "Say what you saw them do well. It shows on their profile only if they accept it, and if you change it later they are asked again."
@@ -515,7 +515,7 @@ msgstr "修改或撤回我的认可"
 
 #: apps/ratings/templates/ratings/volunteers.html
 msgid "No volunteers yet"
-msgstr "暂无志愿者"
+msgstr "尚无志愿者"
 
 #: apps/ratings/templates/ratings/volunteers.html
 msgid "People appear here once you verify their hours."
@@ -615,7 +615,7 @@ msgstr "沟通能力"
 
 #: data/ratings.json
 msgid "Kindness"
-msgstr "友善"
+msgstr "善良"
 
 #: data/ratings.json
 msgid "Problem solving"
@@ -631,7 +631,7 @@ msgstr "活动组织"
 
 #: data/ratings.json
 msgid "Cooking and serving"
-msgstr "烹饪与服务"
+msgstr "烹饪与供餐"
 
 #: data/ratings.json
 msgid "Building and repairs"
@@ -647,617 +647,617 @@ msgstr "办公与数据工作"
 
 #: apps/ratings/templates/ratings/endorse.html
 msgid "this volunteer"
-msgstr ""
+msgstr "该志愿者"
 
 #: apps/ratings/templates/ratings/feedback.html
 msgid "A team member"
-msgstr ""
+msgstr "一位团队成员"
 
 #: apps/ratings/templates/ratings/volunteers.html
 msgid "Volunteer"
-msgstr ""
+msgstr "志愿者"
 
 #: apps/ratings/templates/ratings/_tabs.html
 msgid "Volunteer list"
-msgstr ""
+msgstr "志愿者名单"
 
 #: apps/ratings/aboutviews.py
 msgid "Keep your answer to %(count)d characters or fewer."
-msgstr ""
+msgstr "您的回复请控制在 %(count)d 个字符以内。"
 
 #: apps/ratings/aboutviews.py
 msgid "Your answer is saved. The nonprofit's team can read it."
-msgstr ""
+msgstr "您的回复已保存。该非营利组织的团队可以阅读。"
 
 #: apps/ratings/aboutviews.py
 msgid "Staff will review it and tell you what they decide."
-msgstr ""
+msgstr "工作人员将审核此事，并告知您其决定。"
 
 #: apps/ratings/answering.py
 msgid "This record cannot be changed."
-msgstr ""
+msgstr "此记录无法更改。"
 
 #: apps/ratings/answering.py
 msgid "You already asked staff to review this."
-msgstr ""
+msgstr "您已请求工作人员审核此事。"
 
 #: apps/ratings/answering.py
 msgid "Ratings and red flags are switched off."
-msgstr ""
+msgstr "评分和举报标记已关闭。"
 
 #: apps/ratings/answering.py
 msgid "Only staff decide a request for a review."
-msgstr ""
+msgstr "只有工作人员可以决定审核请求。"
 
 #: apps/ratings/answering.py
 msgid "The volunteer has not asked for a review."
-msgstr ""
+msgstr "该志愿者尚未请求审核。"
 
 #: apps/ratings/answering.py
 msgid "This request was already decided."
-msgstr ""
+msgstr "此请求已作出决定。"
 
 #: apps/ratings/answering.py
 msgid "Choose to keep the record or to remove it."
-msgstr ""
+msgstr "请选择保留或删除该记录。"
 
 #: apps/ratings/answering.py
 msgid "Write the reason the volunteer will read."
-msgstr ""
+msgstr "请填写志愿者将会阅读的理由。"
 
 #: apps/ratings/answering.py
 msgid "Keep the reason to %(count)d characters or fewer."
-msgstr ""
+msgstr "理由请控制在 %(count)d 个字符以内。"
 
 #: apps/ratings/models.py
 msgid "Rating"
-msgstr ""
+msgstr "评分"
 
 #: apps/ratings/models.py
 msgid "Red flag"
-msgstr ""
+msgstr "举报标记"
 
 #: apps/ratings/models.py
 msgid "Staff kept it"
-msgstr ""
+msgstr "工作人员已保留"
 
 #: apps/ratings/models.py
 msgid "Staff removed it"
-msgstr ""
+msgstr "工作人员已删除"
 
 #: apps/ratings/recordforms.py
 msgid "Not applicable"
-msgstr ""
+msgstr "不适用"
 
 #: apps/ratings/recordforms.py
 msgid "Reason"
-msgstr ""
+msgstr "理由"
 
 #: apps/ratings/recordforms.py
 msgid "Choose a reason"
-msgstr ""
+msgstr "请选择理由"
 
 #: apps/ratings/recording.py
 msgid "Only owners, admins and coordinators of an approved nonprofit can do this."
-msgstr ""
+msgstr "只有已获批的非营利组织的所有者、管理员和协调员可以执行此操作。"
 
 #: apps/ratings/recording.py
 msgid "You cannot rate or flag yourself."
-msgstr ""
+msgstr "您无法为自己评分或设置举报标记。"
 
 #: apps/ratings/recording.py
 msgid "Nothing can be recorded about this person."
-msgstr ""
+msgstr "无法对此人作出任何记录。"
 
 #: apps/ratings/recording.py
 msgid "Only the person who wrote this, or an owner or admin, can change or take it back."
-msgstr ""
+msgstr "只有撰写者本人，或所有者或管理员，才能更改或撤回此内容。"
 
 #: apps/ratings/recording.py
 msgid "The volunteer asked staff to review this, so it can no longer be changed. You can still take it back."
-msgstr ""
+msgstr "志愿者已请求工作人员审核此内容，因此无法再更改。您仍可撤回。"
 
 #: apps/ratings/recording.py
 msgid "Rate the categories on the list."
-msgstr ""
+msgstr "请为列表中的类别评分。"
 
 #: apps/ratings/recording.py
 msgid "Choose a mark from 1 to 5."
-msgstr ""
+msgstr "请选择 1 至 5 分。"
 
 #: apps/ratings/recording.py
 msgid "Rate at least %(count)d of the %(total)d categories."
-msgstr ""
+msgstr "请至少为 %(total)d 个类别中的 %(count)d 个类别评分。"
 
 #: apps/ratings/recording.py
 msgid "You can rate people who have verified hours with your nonprofit."
-msgstr ""
+msgstr "您只能为在贵非营利组织有已核实小时数的人员评分。"
 
 #: apps/ratings/recording.py
 msgid "This nonprofit already rated this volunteer. Open the rating to change it."
-msgstr ""
+msgstr "该非营利组织已为此志愿者评分。请打开该评分进行更改。"
 
 #: apps/ratings/recording.py
 msgid "Choose a reason from the list."
-msgstr ""
+msgstr "请从列表中选择理由。"
 
 #: apps/ratings/recording.py
 msgid "You can raise a red flag about people on your volunteer list: those who signed up for one of your days or have verified hours with you."
-msgstr ""
+msgstr "您可以对志愿者名单上的人员设置举报标记：即报名参加贵方活动日或在贵方有已核实小时数的人员。"
 
 #: apps/ratings/recording.py
 msgid "Your nonprofit already has a red flag with this reason for this person. Change that one instead."
-msgstr ""
+msgstr "贵非营利组织已对此人设置了同一理由的举报标记。请改为更改该标记。"
 
 #: apps/ratings/recordviews.py
 msgid "Saved. The volunteer is told and can read it and answer."
-msgstr ""
+msgstr "已保存。已通知该志愿者，其可以阅读并回复。"
 
 #: apps/ratings/recordviews.py
 msgid "The volunteer asked staff to review this, so it can no longer be changed."
-msgstr ""
+msgstr "志愿者已请求工作人员审核此内容，因此无法再更改。"
 
 #: apps/ratings/recordviews.py
 msgid "Saved. The volunteer is told."
-msgstr ""
+msgstr "已保存。已通知该志愿者。"
 
 #: apps/ratings/recordviews.py
 msgid "It is taken back."
-msgstr ""
+msgstr "已撤回。"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "Your answer"
-msgstr ""
+msgstr "您的回复"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "Save my answer"
-msgstr ""
+msgstr "保存我的回复"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "Think it is wrong or unfair? Better Volunteer staff can review it. They read the record and your answer, so write your answer first."
-msgstr ""
+msgstr "认为此内容有误或不公平？Better Volunteer 工作人员可以审核。他们会阅读记录和您的回复，因此请先填写您的回复。"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "Ask staff to review this"
-msgstr ""
+msgstr "请求工作人员审核此内容"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "Staff are reviewing this. You will get a notice when they decide."
-msgstr ""
+msgstr "工作人员正在审核此内容。作出决定后，您将收到通知。"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "Staff reviewed this and kept it."
-msgstr ""
+msgstr "工作人员已审核此内容并予以保留。"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "recorded %(date)s"
-msgstr ""
+msgstr "记录于%(date)s"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "changed %(date)s"
-msgstr ""
+msgstr "更改于%(date)s"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "This red flag disappears on %(date)s."
-msgstr ""
+msgstr "此举报标记将于%(date)s消失。"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "Overall %(overall)s out of 5"
-msgstr ""
+msgstr "综合评分：%(overall)s/5"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "Up to %(limit)s characters. The owners, admins and coordinators of that nonprofit can read it. Leave it empty to remove your answer."
-msgstr ""
+msgstr "最多 %(limit)s 个字符。该非营利组织的所有者、管理员和协调员可以阅读。如需删除您的回复，请留空。"
 
 #: apps/ratings/templates/ratings/_record_team.html
 msgid "The volunteer's answer"
-msgstr ""
+msgstr "志愿者的回复"
 
 #: apps/ratings/templates/ratings/_record_team.html
 msgid "The volunteer asked Better Volunteer staff to review this. Staff will decide."
-msgstr ""
+msgstr "志愿者已请求 Better Volunteer 工作人员审核此内容。由工作人员作出决定。"
 
 #: apps/ratings/templates/ratings/_record_team.html
 msgid "Change the reason"
-msgstr ""
+msgstr "更改理由"
 
 #: apps/ratings/templates/ratings/_record_team.html
 msgid "Change the rating"
-msgstr ""
+msgstr "更改评分"
 
 #: apps/ratings/templates/ratings/_record_team.html
 msgid "Take it back"
-msgstr ""
+msgstr "撤回"
 
 #: apps/ratings/templates/ratings/_record_team.html
 msgid "by %(name)s"
-msgstr ""
+msgstr "由%(name)s记录"
 
 #: apps/ratings/templates/ratings/_record_team.html
 msgid "It disappears on %(date)s."
-msgstr ""
+msgstr "将于%(date)s消失。"
 
 #: apps/ratings/templates/ratings/_record_who.html
 msgid "Who will see this"
-msgstr ""
+msgstr "谁可以看到此内容"
 
 #: apps/ratings/templates/ratings/_record_who.html
 msgid "The volunteer. They read it first, may answer it, and may ask Better Volunteer staff to review it."
-msgstr ""
+msgstr "志愿者本人。其将先行阅读，可以回复，也可以请求 Better Volunteer 工作人员审核。"
 
 #: apps/ratings/templates/ratings/_record_who.html
 msgid "The owners, admins and coordinators of your nonprofit."
-msgstr ""
+msgstr "贵非营利组织的所有者、管理员和协调员。"
 
 #: apps/ratings/templates/ratings/_record_who.html
 msgid "Better Volunteer staff, only if the volunteer asks them to review it."
-msgstr ""
+msgstr "Better Volunteer 工作人员，仅在志愿者请求审核时可以查看。"
 
 #: apps/ratings/templates/ratings/_record_who.html
 msgid "Nobody else: not other nonprofits, not businesses or employers, not other members, and never the public."
-msgstr ""
+msgstr "其他任何人均不可查看：包括其他非营利组织、企业或雇主、其他成员，且绝不对公众开放。"
 
 #: apps/ratings/templates/ratings/_record_who.html
 msgid "A red flag disappears by itself %(total)s month after it is posted."
 msgid_plural "A red flag disappears by itself %(total)s months after it is posted."
-msgstr[0] ""
+msgstr[0] "举报标记发布后，将于%(total)s个月后自动消失。"
 
 #: apps/ratings/templates/ratings/_tabs.html
 msgid "Ratings and red flags"
-msgstr ""
+msgstr "评分和举报标记"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "From nonprofits"
-msgstr ""
+msgstr "来自非营利组织"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "A nonprofit you volunteered with may rate you or record a red flag. Only you and that nonprofit's owners, admins and coordinators can read it. You can answer each one, and you can ask Better Volunteer staff to review it."
-msgstr ""
+msgstr "您曾参与志愿服务的非营利组织可能会对您评分或设置举报标记。仅您本人以及该非营利组织的所有者、管理员和协调员可以阅读。您可以逐条回复，也可以请求 Better Volunteer 工作人员审核。"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "What was recorded about you"
-msgstr ""
+msgstr "关于您的记录"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "What each mark means"
-msgstr ""
+msgstr "各项评分的含义"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "Nothing recorded about you"
-msgstr ""
+msgstr "没有关于您的记录"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "If a nonprofit rates you or records a red flag, you read it here first, and you can answer it."
-msgstr ""
+msgstr "若非营利组织对您评分或设置举报标记，您将在此处率先阅读，并可以回复。"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "Removed after your request"
-msgstr ""
+msgstr "应您的请求已删除"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "Staff removed these. Nobody can read them now."
-msgstr ""
+msgstr "工作人员已删除这些记录。现在任何人都无法阅读。"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "Back to reviews and endorsements"
-msgstr ""
+msgstr "返回评价和推荐"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "removed %(date)s"
-msgstr ""
+msgstr "删除于%(date)s"
 
 #: apps/ratings/templates/ratings/mine.html
 msgid "Nonprofits you volunteered with may rate you or record a red flag. Only you and that nonprofit's owners, admins and coordinators can see it."
-msgstr ""
+msgstr "您曾参与志愿服务的非营利组织可能会对您评分或设置举报标记。仅您本人以及该非营利组织的所有者、管理员和协调员可以看到。"
 
 #: apps/ratings/templates/ratings/mine.html
 msgid "Read what they recorded and answer it"
-msgstr ""
+msgstr "阅读其记录并作出回复"
 
 #: apps/ratings/templates/ratings/record_flag.html
 msgid "Choose the one reason that fits, from the fixed list. Nothing else is written down. The volunteer reads the reason, may answer it, and may ask Better Volunteer staff to review it."
-msgstr ""
+msgstr "请从固定列表中选择最符合的一个理由。除此之外不记录任何其他内容。志愿者将阅读该理由，可以回复，也可以请求 Better Volunteer 工作人员审核。"
 
 #: apps/ratings/templates/ratings/record_flag.html
 msgid "Save the change"
-msgstr ""
+msgstr "保存更改"
 
 #: apps/ratings/templates/ratings/record_flag.html
 msgid "Raise the red flag"
-msgstr ""
+msgstr "设置举报标记"
 
 #: apps/ratings/templates/ratings/record_flag.html
 msgid "Back to ratings and red flags"
-msgstr ""
+msgstr "返回评分和举报标记"
 
 #: apps/ratings/templates/ratings/record_flag.html
 msgid "Change the red flag about %(name)s"
-msgstr ""
+msgstr "更改关于%(name)s的举报标记"
 
 #: apps/ratings/templates/ratings/record_flag.html
 msgid "Raise a red flag about %(name)s"
-msgstr ""
+msgstr "对%(name)s设置举报标记"
 
 #: apps/ratings/templates/ratings/record_rate.html
 msgid "Rate a volunteer"
-msgstr ""
+msgstr "为志愿者评分"
 
 #: apps/ratings/templates/ratings/record_rate.html
 msgid "Save the rating"
-msgstr ""
+msgstr "保存评分"
 
 #: apps/ratings/templates/ratings/record_rate.html
 msgid "Rate %(name)s"
-msgstr ""
+msgstr "为%(name)s评分"
 
 #: apps/ratings/templates/ratings/record_rate.html
 msgid "Mark what you saw, from 1 to 5, for at least %(needed)s of the %(total)s categories. Leave a category as Not applicable if it did not apply, for example Safety in a remote role. Describe behaviour you saw, never a personal trait. The overall is worked out from your marks."
-msgstr ""
+msgstr "请就所见情况，从 1 至 5 分为 %(total)s 个类别中的至少 %(needed)s 个类别评分。若某类别不适用（例如远程角色中的安全），请选择“不适用”。请描述您所见的行为，切勿评价个人特质。综合评分根据您的评分计算。"
 
 #: apps/ratings/templates/ratings/record_rate.html
 msgid "Your rating now: %(overall)s out of 5."
-msgstr ""
+msgstr "您当前的评分：%(overall)s/5。"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "Rate a volunteer who has verified hours with you, or raise a red flag about someone on your volunteer list. The volunteer reads each one first and may answer it."
-msgstr ""
+msgstr "为在贵方有已核实小时数的志愿者评分，或对志愿者名单中的人员设置举报标记。志愿者将先阅读每一条记录，并可以回复。"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "What your team recorded"
-msgstr ""
+msgstr "贵团队的记录"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "Nothing recorded yet"
-msgstr ""
+msgstr "尚无任何记录"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "Ratings and red flags your team records show here, with the volunteer's answer."
-msgstr ""
+msgstr "贵团队记录的评分和举报标记将显示在此处，并附有志愿者的回复。"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "Your volunteers"
-msgstr ""
+msgstr "您的志愿者"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "People who signed up for one of your days or have verified hours with you. You can rate only people with verified hours."
-msgstr ""
+msgstr "报名参加贵方活动日或在贵方有已核实小时数的人员。您只能为有已核实小时数的人员评分。"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "Open the rating"
-msgstr ""
+msgstr "打开评分"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "Rate"
-msgstr ""
+msgstr "评分"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "Raise a red flag"
-msgstr ""
+msgstr "设置举报标记"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "People appear here once they sign up for a day or you verify their hours."
-msgstr ""
+msgstr "人员在报名参加活动日或您核实其小时数后，将显示在此处。"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "Your rating: %(overall)s out of 5"
-msgstr ""
+msgstr "您的评分：%(overall)s/5"
 
 #: data/ratings.json
 msgid "Outstanding, an example for others"
-msgstr ""
+msgstr "表现卓越，足为他人表率"
 
 #: data/ratings.json
 msgid "Good, above what the role needed"
-msgstr ""
+msgstr "表现良好，超出角色的要求"
 
 #: data/ratings.json
 msgid "Met what the role needed"
-msgstr ""
+msgstr "达到角色的要求"
 
 #: data/ratings.json
 msgid "Below what the role needed; improvement is needed"
-msgstr ""
+msgstr "低于角色的要求，需要改进"
 
 #: data/ratings.json
 msgid "Well below what the role needed; a serious concern"
-msgstr ""
+msgstr "远低于角色的要求，存在严重问题"
 
 #: data/ratings.json
 msgid "Reliability"
-msgstr ""
+msgstr "可靠性"
 
 #: data/ratings.json
 msgid "Came when expected and did what was agreed"
-msgstr ""
+msgstr "按时到场，并履行约定事项"
 
 #: data/ratings.json
 msgid "Punctuality"
-msgstr ""
+msgstr "守时"
 
 #: data/ratings.json
 msgid "Arrived on time and came back from breaks on time"
-msgstr ""
+msgstr "准时到达，并准时结束休息返回工作"
 
 #: data/ratings.json
 msgid "Following directions"
-msgstr ""
+msgstr "遵循指示"
 
 #: data/ratings.json
 msgid "Followed the plan, the site rules and the coordinator's instructions"
-msgstr ""
+msgstr "遵守计划、现场规则和协调员的指示"
 
 #: data/ratings.json
 msgid "Effort and care"
-msgstr ""
+msgstr "投入与用心"
 
 #: data/ratings.json
 msgid "Worked with care and finished the tasks given"
-msgstr ""
+msgstr "用心工作，完成所分配的任务"
 
 #: data/ratings.json
 msgid "Quality of work"
-msgstr ""
+msgstr "工作质量"
 
 #: data/ratings.json
 msgid "The result met the standard the task needed"
-msgstr ""
+msgstr "成果达到任务所需的标准"
 
 #: data/ratings.json
 msgid "Worked well with other volunteers and staff"
-msgstr ""
+msgstr "与其他志愿者和工作人员合作良好"
 
 #: data/ratings.json
 msgid "Respect"
-msgstr ""
+msgstr "尊重"
 
 #: data/ratings.json
 msgid "Treated staff, volunteers and the people served with respect"
-msgstr ""
+msgstr "尊重工作人员、志愿者及受服务的人"
 
 #: data/ratings.json
 msgid "Gave early notice of changes and answered messages"
-msgstr ""
+msgstr "提前告知变动，并及时回复消息"
 
 #: data/ratings.json
 msgid "Safety awareness"
-msgstr ""
+msgstr "安全意识"
 
 #: data/ratings.json
 msgid "Followed safety rules and reported risks"
-msgstr ""
+msgstr "遵守安全规定，并报告风险"
 
 #: data/ratings.json
 msgid "Initiative and adaptability"
-msgstr ""
+msgstr "主动性与适应能力"
 
 #: data/ratings.json
 msgid "Offered help and coped with change"
-msgstr ""
+msgstr "主动提供帮助，并能应对变化"
 
 #: data/ratings.json
 msgid "Serious"
-msgstr ""
+msgstr "严重"
 
 #: data/ratings.json
 msgid "Conduct with people"
-msgstr ""
+msgstr "与人相处的行为"
 
 #: data/ratings.json
 msgid "Breach of trust"
-msgstr ""
+msgstr "违背信任"
 
 #: data/ratings.json
 msgid "Coaching"
-msgstr ""
+msgstr "辅导"
 
 #: data/ratings.json
 msgid "Child abuse or neglect"
-msgstr ""
+msgstr "虐待或忽视儿童"
 
 #: data/ratings.json
 msgid "Abuse of an older or vulnerable person"
-msgstr ""
+msgstr "虐待年长者或弱势群体"
 
 #: data/ratings.json
 msgid "Sexual abuse or sexual assault"
-msgstr ""
+msgstr "性虐待或性侵害"
 
 #: data/ratings.json
 msgid "Rape"
-msgstr ""
+msgstr "强奸"
 
 #: data/ratings.json
 msgid "Physical assault or a credible threat of violence"
-msgstr ""
+msgstr "人身攻击或可信的暴力威胁"
 
 #: data/ratings.json
 msgid "Any other serious or illegal act"
-msgstr ""
+msgstr "其他任何严重或违法行为"
 
 #: data/ratings.json
 msgid "Inappropriate behaviour with a child that is not abuse"
-msgstr ""
+msgstr "与儿童的不当行为（未构成虐待）"
 
 #: data/ratings.json
 msgid "Harassment, bullying, discrimination or hateful conduct towards a person"
-msgstr ""
+msgstr "对他人的骚扰、霸凌、歧视或仇恨行为"
 
 #: data/ratings.json
 msgid "Dishonesty about hours, identity, credentials or skills"
-msgstr ""
+msgstr "在小时数、身份、资质或技能方面弄虚作假"
 
 #: data/ratings.json
 msgid "Theft or misuse of a nonprofit's money, property or data"
-msgstr ""
+msgstr "盗窃或滥用非营利组织的资金、财产或数据"
 
 #: data/ratings.json
 msgid "Ignoring a safety rule so that others are at risk"
-msgstr ""
+msgstr "无视安全规定，致使他人面临风险"
 
 #: data/ratings.json
 msgid "Working under the influence of alcohol or drugs"
-msgstr ""
+msgstr "在酒精或药物影响下工作"
 
 #: data/ratings.json
 msgid "Sharing private information or photos of the people served without permission"
-msgstr ""
+msgstr "未经许可分享受服务者的私人信息或照片"
 
 #: data/ratings.json
 msgid "Asking the people served for money, favours or contact"
-msgstr ""
+msgstr "向受服务者索取金钱、好处或联系方式"
 
 #: data/ratings.json
 msgid "Repeated lateness"
-msgstr ""
+msgstr "屡次迟到"
 
 #: data/ratings.json
 msgid "A no-show without notice"
-msgstr ""
+msgstr "未通知而缺席"
 
 #: data/ratings.json
 msgid "Leaving early without telling anyone"
-msgstr ""
+msgstr "未告知任何人便提前离开"
 
 #: data/ratings.json
 msgid "Not following a coordinator's reasonable instructions"
-msgstr ""
+msgstr "未遵守协调员的合理指示"
 
 #: data/ratings.json
 msgid "Low effort or lack of care for the task"
-msgstr ""
+msgstr "对任务投入不足或不够用心"
 
 #: data/ratings.json
 msgid "Discourteous or unprofessional communication that is not harassment"
-msgstr ""
+msgstr "不礼貌或不专业的沟通（未构成骚扰）"
 
 #: data/ratings.json
 msgid "If a reason in the Serious group applies and this may be a crime, report it to the police now. Better Volunteer does not report anything for you."
-msgstr ""
+msgstr "若适用“严重”类别中的理由，且可能构成犯罪，请立即向警方报案。Better Volunteer 不会代您进行任何报告。"
 
 #: data/ratings.json
 msgid "Outstanding"
-msgstr ""
+msgstr "表现卓越"
 
 #: data/ratings.json
 msgid "Good"
-msgstr ""
+msgstr "表现良好"
 
 #: data/ratings.json
 msgid "Met the role"
-msgstr ""
+msgstr "达到角色要求"
 
 #: data/ratings.json
 msgid "Below the role"
-msgstr ""
+msgstr "低于角色要求"
 
 #: data/ratings.json
 msgid "Well below"
-msgstr ""
+msgstr "远低于要求"
 
 #: apps/ratings/answering.py
 msgid "This record no longer exists."
-msgstr ""
+msgstr "此记录已不存在。"
 
 #: apps/ratings/recording.py
 msgid "You cannot change or take back a record about yourself."
-msgstr ""
+msgstr "您无法更改或撤回关于您本人的记录。"

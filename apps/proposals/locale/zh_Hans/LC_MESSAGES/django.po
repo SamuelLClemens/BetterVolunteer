@@ -7,240 +7,240 @@ msgstr ""
 
 #: apps/proposals/forms.py
 msgid "Nonprofit that would host the day"
-msgstr ""
+msgstr "将举办该活动日的非营利组织"
 
 #: apps/proposals/forms.py
 msgid "Propose as"
-msgstr ""
+msgstr "提议身份"
 
 #: apps/proposals/forms.py
 msgid "Myself"
-msgstr ""
+msgstr "我本人"
 
 #: apps/proposals/forms.py
 msgid "Title"
-msgstr ""
+msgstr "标题"
 
 #: apps/proposals/forms.py
 msgid "What volunteers will do"
-msgstr ""
+msgstr "志愿者将要做的工作"
 
 #: apps/proposals/forms.py
 msgid "Time zone of the venue"
-msgstr ""
+msgstr "活动地点的时区"
 
 #: apps/proposals/forms.py
 msgid "Starts"
-msgstr ""
+msgstr "开始时间"
 
 #: apps/proposals/forms.py
 msgid "Ends"
-msgstr ""
+msgstr "结束时间"
 
 #: apps/proposals/forms.py
 msgid "Venue name"
-msgstr ""
+msgstr "场地名称"
 
 #: apps/proposals/forms.py
 msgid "Street address"
-msgstr ""
+msgstr "街道地址"
 
 #: apps/proposals/forms.py
 msgid "City"
-msgstr ""
+msgstr "城市"
 
 #: apps/proposals/forms.py
 msgid "Venue pin (latitude, longitude)"
-msgstr ""
+msgstr "场地位置坐标（纬度，经度）"
 
 #: apps/proposals/forms.py
 msgid "In a maps app, press and hold the venue, then copy the two numbers."
-msgstr ""
+msgstr "在地图应用中，长按场地位置，然后复制这两个数字。"
 
 #: apps/proposals/forms.py
 msgid "Check-in distance (metres)"
-msgstr ""
+msgstr "签到距离（米）"
 
 #: apps/proposals/forms.py
 msgid "Places"
-msgstr ""
+msgstr "地点"
 
 #: apps/proposals/forms.py
 msgid "The place is public and open to anyone (a park, a street, a hall with open doors)."
-msgstr ""
+msgstr "该地点为公共场所，对所有人开放（例如公园、街道或敞开大门的礼堂）。"
 
 #: apps/proposals/forms.py
 msgid "Your full name"
-msgstr ""
+msgstr "您的全名"
 
 #: apps/proposals/forms.py
 msgid "Typing your name accepts the host statement above. It is saved with its version."
-msgstr ""
+msgstr "输入您的姓名即表示接受上述主办方声明。该声明将连同其版本一并保存。"
 
 #: apps/proposals/forms.py
 msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
-msgstr ""
+msgstr "请输入两个数字，例如 32.0853, 34.7818（先纬度，后经度）。"
 
 #: apps/proposals/forms.py
 msgid "The day must end after it starts."
-msgstr ""
+msgstr "活动日的结束时间必须晚于开始时间。"
 
 #: apps/proposals/forms.py
 msgid "A volunteer day lasts at most 24 hours."
-msgstr ""
+msgstr "一个志愿服务活动日最长为 24 小时。"
 
 #: apps/proposals/forms.py
 msgid "The day must start in the future."
-msgstr ""
+msgstr "活动日的开始时间必须晚于当前时间。"
 
 #: apps/proposals/rules.py
 msgid "Confirm that you are 18 or older before you take part in this."
-msgstr ""
+msgstr "参与前，请确认您已年满 18 岁。"
 
 #: apps/proposals/rules.py
 msgid "You cannot propose a day for this business."
-msgstr ""
+msgstr "您无法为该企业提议活动日。"
 
 #: apps/proposals/rules.py
 msgid "Proposing a day opens once you are an Active member."
-msgstr ""
+msgstr "成为活跃成员后，即可提议活动日。"
 
 #: apps/proposals/rules.py
 msgid "You already have %(count)d proposals waiting. Withdraw one or wait for an answer."
-msgstr ""
+msgstr "您已有%(count)d项提议等待处理。请撤回一项，或等待答复。"
 
 #: apps/proposals/rules.py
 msgid "Read and tick the risk statement before you join this day."
-msgstr ""
+msgstr "参加该活动日前，请阅读并勾选风险声明。"
 
 #: apps/proposals/services.py
 msgid "Only a claimed nonprofit can host a proposed day."
-msgstr ""
+msgstr "只有已认领的非营利组织才能举办提议的活动日。"
 
 #: apps/proposals/services.py
 msgid "Type your full name to accept the host statement."
-msgstr ""
+msgstr "请输入您的全名，以接受主办方声明。"
 
 #: apps/proposals/services.py
 msgid "The place must be in the host's country."
-msgstr ""
+msgstr "该地点必须位于主办方所在国家。"
 
 #: apps/proposals/services.py
 msgid "Propose a day that starts later, so the host has time to answer."
-msgstr ""
+msgstr "请提议一个较晚开始的活动日，以便主办方有时间答复。"
 
 #: apps/proposals/services.py
 msgid "This proposal cannot be withdrawn."
-msgstr ""
+msgstr "此提议无法撤回。"
 
 #: apps/proposals/services.py
 msgid "This proposal is not waiting for you."
-msgstr ""
+msgstr "此提议无需您处理。"
 
 #: apps/proposals/services.py
 msgid "Your role cannot change volunteer days."
-msgstr ""
+msgstr "您的角色无权更改志愿服务活动日。"
 
 #: apps/proposals/services.py
 msgid "This day does not ask for a risk statement."
-msgstr ""
+msgstr "该活动日无需风险声明。"
 
 #: apps/proposals/services.py
 msgid "This day cannot be reported here."
-msgstr ""
+msgstr "此活动日无法在此处举报。"
 
 #: apps/proposals/templates/proposals/_panel.html
 msgid "You accepted this statement."
-msgstr ""
+msgstr "您已接受此声明。"
 
 #: apps/proposals/templates/proposals/_panel.html
 msgid "I am 18 or older and I take part at my own risk."
-msgstr ""
+msgstr "我已年满 18 岁，并自担风险参与。"
 
 #: apps/proposals/templates/proposals/_panel.html
 msgid "Accept and join"
-msgstr ""
+msgstr "接受并参加"
 
 #: apps/proposals/templates/proposals/_panel.html
 msgid "Something wrong with this day? Tell staff (optional)"
-msgstr ""
+msgstr "此活动日是否有问题？告知工作人员（选填）"
 
 #: apps/proposals/templates/proposals/_panel.html
 msgid "Report this day"
-msgstr ""
+msgstr "举报此活动日"
 
 #: apps/proposals/templates/proposals/mine.html
 msgid "My proposals"
-msgstr ""
+msgstr "我的提议"
 
 #: apps/proposals/templates/proposals/mine.html
 msgid "Propose a volunteer day"
-msgstr ""
+msgstr "提议一个志愿服务活动日"
 
 #: apps/proposals/templates/proposals/mine.html
 msgid "Open the day"
-msgstr ""
+msgstr "打开活动日"
 
 #: apps/proposals/templates/proposals/mine.html
 msgid "Withdraw"
-msgstr ""
+msgstr "撤回"
 
 #: apps/proposals/templates/proposals/mine.html
 msgid "You have not proposed a day yet."
-msgstr ""
+msgstr "您尚未提议任何活动日。"
 
 #: apps/proposals/templates/proposals/propose.html
 msgid "A claimed nonprofit reads your proposal. If it accepts, the day is posted under its name, with its check-in code and its team to verify the hours. You must be 18 or older, and the place must be public."
-msgstr ""
+msgstr "已认领的非营利组织将审阅您的提议。若其接受，该活动日将以其名义发布，并附有签到码及负责核实小时数的团队。您必须年满 18 岁，且地点必须为公共场所。"
 
 #: apps/proposals/templates/proposals/propose.html
 msgid "Send the proposal"
-msgstr ""
+msgstr "发送提议"
 
 #: apps/proposals/templates/proposals/queue.html
 msgid "Proposed days"
-msgstr ""
+msgstr "提议的活动日"
 
 #: apps/proposals/templates/proposals/queue.html
 msgid "Accept and host"
-msgstr ""
+msgstr "接受并举办"
 
 #: apps/proposals/templates/proposals/queue.html
 msgid "Decline"
-msgstr ""
+msgstr "拒绝"
 
 #: apps/proposals/templates/proposals/queue.html
 msgid "No proposals are waiting."
-msgstr ""
+msgstr "目前没有等待处理的提议。"
 
 #: apps/proposals/templates/proposals/queue.html
 msgid "Answered"
-msgstr ""
+msgstr "已答复"
 
 #: apps/proposals/texts.py
 msgid "Host statement (placeholder)"
-msgstr ""
+msgstr "主办方声明（占位文本）"
 
 #: apps/proposals/texts.py
 msgid "PLACEHOLDER, pending legal review. I propose this volunteer day as its host. I confirm that the place is public, that I am 18 or older, and that I am responsible for what I describe. Better Volunteer is a marketplace and network that connects people; it does not run, supervise or insure this day."
-msgstr ""
+msgstr "占位文本，待法律审核。我提议以主办方身份举办此志愿服务活动日。我确认该地点为公共场所，本人已年满 18 岁，并对所述内容负责。Better Volunteer 是连接人与人的平台和网络，不组织、不监督、也不为此活动日投保。"
 
 #: apps/proposals/texts.py
 msgid "Taking part (placeholder)"
-msgstr ""
+msgstr "参与声明（占位文本）"
 
 #: apps/proposals/texts.py
 msgid "PLACEHOLDER, pending legal review. I am 18 or older. I take part in this volunteer day at my own risk. Better Volunteer connects people and does not run, supervise or insure the day."
-msgstr ""
+msgstr "占位文本，待法律审核。我已年满 18 岁。我自担风险参与此志愿服务活动日。Better Volunteer 连接人与人，不组织、不监督、也不为该活动日投保。"
 
 #: apps/proposals/views.py
 msgid "Your proposal was sent to the nonprofit."
-msgstr ""
+msgstr "您的提议已发送给非营利组织。"
 
 #: apps/proposals/views.py
 msgid "You are signed up."
-msgstr ""
+msgstr "您已报名。"
 
 #: apps/proposals/views.py
 msgid "Thank you. This day is hidden while staff look at it."
-msgstr ""
+msgstr "谢谢您。工作人员审核期间，此活动日将被隐藏。"

@@ -7,120 +7,120 @@ msgstr ""
 
 #: apps/responses/kinds.py
 msgid "Volunteers waiting for an answer"
-msgstr ""
+msgstr "等待答复的志愿者"
 
 #: apps/responses/kinds.py
 msgid "For a nonprofit's owners, admins and coordinators: when a sign-up or role request has waited several days with no answer."
-msgstr ""
+msgstr "面向非营利组织的所有者、管理员和协调员：报名或角色申请已等待数日仍未获答复时发出提醒。"
 
 #: apps/responses/kinds.py
 msgid "%(count)d volunteer is waiting for an answer from %(org)s"
 msgid_plural "%(count)d volunteers are waiting for an answer from %(org)s"
-msgstr[0] ""
+msgstr[0] "有%(count)d位志愿者正在等待%(org)s的答复"
 
 #: apps/responses/kinds.py
 msgid "One request has waited %(days)d days or more. Open the inbox to approve, decline or mark it seen."
 msgid_plural "%(count)d requests have waited %(days)d days or more. Open the inbox to approve, decline or mark them seen."
-msgstr[0] ""
+msgstr[0] "有一项申请已等待%(days)d天或更久。请打开收件箱进行批准、拒绝或标记为已查看。"
 
 #: apps/responses/services.py
 msgid "Your role cannot answer requests."
-msgstr ""
+msgstr "您的角色无权答复申请。"
 
 #: apps/responses/services.py
 msgid "Approve or decline a role request on the day's page."
-msgstr ""
+msgstr "请在活动日页面批准或拒绝角色申请。"
 
 #: apps/responses/services.py
 msgid "less than an hour"
-msgstr ""
+msgstr "不到一小时"
 
 #: apps/responses/services.py
 msgid "Usually replies within %(time)s"
-msgstr ""
+msgstr "通常在%(time)s内答复"
 
 #: apps/responses/services.py
 msgid "Usually replies in more than %(time)s"
-msgstr ""
+msgstr "通常在%(time)s以上答复"
 
 #: apps/responses/services.py
 msgid "%(count)d hour"
 msgid_plural "%(count)d hours"
-msgstr[0] ""
+msgstr[0] "%(count)d小时"
 
 #: apps/responses/services.py
 msgid "%(count)d day"
 msgid_plural "%(count)d days"
-msgstr[0] ""
+msgstr[0] "%(count)d天"
 
 #: apps/responses/templates/responses/_badge.html
 msgid "Replies"
-msgstr ""
+msgstr "答复"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Inbox"
-msgstr ""
+msgstr "收件箱"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Your reply time"
-msgstr ""
+msgstr "您的答复时间"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Waiting for an answer"
-msgstr ""
+msgstr "等待答复"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Asked for a role on"
-msgstr ""
+msgstr "申请角色的日期"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Signed up for"
-msgstr ""
+msgstr "报名参加"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Overdue"
-msgstr ""
+msgstr "已逾期"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Approve or decline"
-msgstr ""
+msgstr "批准或拒绝"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Mark as seen"
-msgstr ""
+msgstr "标记为已查看"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Nothing is waiting"
-msgstr ""
+msgstr "暂无待处理事项"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Every sign-up and request has an answer. New ones appear here."
-msgstr ""
+msgstr "每项报名和申请均已获得答复。新的事项将显示在此处。"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "New sign-ups and role requests that no one has answered. After %(days)s days the team's owners, admins and coordinators get a reminder. Only your team can see this page."
-msgstr ""
+msgstr "尚未获得答复的新报名和角色申请。%(days)s天后，团队的所有者、管理员和协调员将收到提醒。仅您的团队可以查看此页面。"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Typical wait for an answer: %(time)s (the middle of %(count)s answers in the last %(days)s days)."
-msgstr ""
+msgstr "通常的答复等待时间：%(time)s（过去%(days)s天内%(count)s次答复的中位数）。"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Shown from %(min)s answers in the last %(days)s days. Answers so far: %(answers)s."
-msgstr ""
+msgstr "过去%(days)s天内达到%(min)s次答复后显示。目前的答复次数：%(answers)s。"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Visitors see: %(line)s"
-msgstr ""
+msgstr "访客看到：%(line)s"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Waiting %(time)s"
-msgstr ""
+msgstr "已等待%(time)s"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Volunteer"
-msgstr ""
+msgstr "志愿者"
 
 #: apps/responses/views.py
 msgid "Marked as seen."
-msgstr ""
+msgstr "已标记为已查看。"

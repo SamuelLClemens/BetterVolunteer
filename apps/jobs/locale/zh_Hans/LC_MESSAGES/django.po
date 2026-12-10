@@ -7,389 +7,389 @@ msgstr ""
 
 #: apps/jobs/forms.py
 msgid "Job title"
-msgstr ""
+msgstr "职位名称"
 
 #: apps/jobs/forms.py
 msgid "About the job"
-msgstr ""
+msgstr "职位详情"
 
 #: apps/jobs/forms.py
 msgid "Describe the work and what it needs. Describe the role, not the person: do not state a preference based on age, sex, religion, nationality, disability or family status."
-msgstr ""
+msgstr "请描述工作内容及其要求。请描述职位本身，而非对个人的偏好：请勿基于年龄、性别、宗教、国籍、残障或家庭状况表达偏好。"
 
 #: apps/jobs/forms.py
 msgid "Type"
-msgstr ""
+msgstr "类型"
 
 #: apps/jobs/forms.py
 msgid "Cause"
-msgstr ""
+msgstr "公益领域"
 
 #: apps/jobs/forms.py
 msgid "City"
-msgstr ""
+msgstr "城市"
 
 #: apps/jobs/forms.py
 msgid "This job can be done remotely"
-msgstr ""
+msgstr "此职位可远程完成"
 
 #: apps/jobs/forms.py
 msgid "Link to apply"
-msgstr ""
+msgstr "申请链接"
 
 #: apps/jobs/forms.py
 msgid "An https address on your own site. Applicants go there; we store nothing about them."
-msgstr ""
+msgstr "贵机构网站上的 https 地址。申请人将前往该地址申请；我们不保存任何与其相关的信息。"
 
 #: apps/jobs/forms.py
 msgid "Or how to contact you"
-msgstr ""
+msgstr "或联系方式"
 
 #: apps/jobs/forms.py
 msgid "For example an email address or a phone number of your team. Shown to everyone."
-msgstr ""
+msgstr "例如贵团队的电子邮件地址或电话号码。将向所有人显示。"
 
 #: apps/jobs/forms.py
 msgid "Show until"
-msgstr ""
+msgstr "显示至"
 
 #: apps/jobs/forms.py
 msgid "No cause"
-msgstr ""
+msgstr "不限公益领域"
 
 #: apps/jobs/forms.py
 msgid "Use an https address without a user name or password."
-msgstr ""
+msgstr "请使用不含用户名或密码的 https 地址。"
 
 #: apps/jobs/forms.py
 msgid "Give a link to apply or a way to contact you."
-msgstr ""
+msgstr "请提供申请链接或联系方式。"
 
 #: apps/jobs/forms.py
 msgid "Give a city, or tick that the job can be done remotely."
-msgstr ""
+msgstr "请填写城市，或勾选此职位可远程完成。"
 
 #: apps/jobs/forms.py
 msgid "Distance"
-msgstr ""
+msgstr "距离"
 
 #: apps/jobs/forms.py
 msgid "Remote only"
-msgstr ""
+msgstr "仅限远程"
 
 #: apps/jobs/forms.py
 msgid "Any cause"
-msgstr ""
+msgstr "任何公益领域"
 
 #: apps/jobs/forms.py
 msgid "Any type"
-msgstr ""
+msgstr "任何类型"
 
 #: apps/jobs/forms.py
 msgid "%(n)d miles"
-msgstr ""
+msgstr "%(n)d 英里"
 
 #: apps/jobs/forms.py
 msgid "%(n)d km"
-msgstr ""
+msgstr "%(n)d 公里"
 
 #: apps/jobs/forms.py
 msgid "ZIP code or city"
-msgstr ""
+msgstr "邮政编码或城市"
 
 #: apps/jobs/forms.py
 msgid "Why are you reporting this?"
-msgstr ""
+msgstr "您举报此内容的原因是什么？"
 
 #: apps/jobs/models.py
 msgid "Full-time"
-msgstr ""
+msgstr "全职"
 
 #: apps/jobs/models.py
 msgid "Part-time"
-msgstr ""
+msgstr "兼职"
 
 #: apps/jobs/models.py
 msgid "Internship"
-msgstr ""
+msgstr "实习"
 
 #: apps/jobs/models.py
 msgid "Contract"
-msgstr ""
+msgstr "合同工"
 
 #: apps/jobs/models.py
 msgid "Open"
-msgstr ""
+msgstr "打开"
 
 #: apps/jobs/models.py
 msgid "Closed"
-msgstr ""
+msgstr "已关闭"
 
 #: apps/jobs/models.py
 msgid "Hidden by our team"
-msgstr ""
+msgstr "已由我们的团队隐藏"
 
 #: apps/jobs/services.py
 msgid "Only approved nonprofits can post job openings."
-msgstr ""
+msgstr "只有已获批准的非营利组织可以发布职位空缺。"
 
 #: apps/jobs/services.py
 msgid "Only owners, admins and coordinators can change job openings."
-msgstr ""
+msgstr "只有负责人、管理员和协调员可以更改职位空缺。"
 
 #: apps/jobs/services.py
 msgid "The end date cannot be in the past."
-msgstr ""
+msgstr "结束日期不能早于今天。"
 
 #: apps/jobs/services.py
 msgid "An opening can run for at most %(n)d days."
-msgstr ""
+msgstr "职位空缺最长可发布 %(n)d 天。"
 
 #: apps/jobs/services.py
 msgid "You already have %(n)d open job openings. Close one first."
-msgstr ""
+msgstr "您已有 %(n)d 个进行中的职位空缺。请先关闭其中一个。"
 
 #: apps/jobs/services.py
 msgid "Only an open job opening can be changed."
-msgstr ""
+msgstr "只能更改进行中的职位空缺。"
 
 #: apps/jobs/services.py
 msgid "Choose a reason."
-msgstr ""
+msgstr "请选择原因。"
 
 #: apps/jobs/services.py
 msgid "You have sent many reports today. Please try again tomorrow."
-msgstr ""
+msgstr "您今天已发送大量举报。请明天再试。"
 
 #: apps/jobs/services.py
 msgid "You cannot report your own nonprofit's opening."
-msgstr ""
+msgstr "您不能举报自己非营利组织的职位空缺。"
 
 #: apps/jobs/templates/jobs/_card.html
 msgid "Remote"
-msgstr ""
+msgstr "远程"
 
 #: apps/jobs/templates/jobs/_card.html
 msgid "%(distance)s away"
-msgstr ""
+msgstr "距您 %(distance)s"
 
 #: apps/jobs/templates/jobs/detail.html
 msgid "Our team hid this opening. Only your team can see it."
-msgstr ""
+msgstr "我们的团队已隐藏此职位空缺。仅贵团队可以看到。"
 
 #: apps/jobs/templates/jobs/detail.html
 msgid "This opening is closed. Only your team can see it."
-msgstr ""
+msgstr "此职位空缺已关闭。仅贵团队可以看到。"
 
 #: apps/jobs/templates/jobs/detail.html
 msgid "This opening has expired. Only your team can see it."
-msgstr ""
+msgstr "此职位空缺已过期。仅贵团队可以看到。"
 
 #: apps/jobs/templates/jobs/detail.html
 msgid "Posted"
-msgstr ""
+msgstr "发布于"
 
 #: apps/jobs/templates/jobs/detail.html
 msgid "Open until"
-msgstr ""
+msgstr "开放至"
 
 #: apps/jobs/templates/jobs/detail.html
 msgid "How to apply"
-msgstr ""
+msgstr "如何申请"
 
 #: apps/jobs/templates/jobs/detail.html
 msgid "Apply on the nonprofit's page"
-msgstr ""
+msgstr "在非营利组织的页面上申请"
 
 #: apps/jobs/templates/jobs/detail.html
 msgid "(opens in a new tab)"
-msgstr ""
+msgstr "（在新标签页中打开）"
 
 #: apps/jobs/templates/jobs/detail.html
 msgid "This link leaves Better Volunteer. We do not see or keep your application."
-msgstr ""
+msgstr "此链接将离开 Better Volunteer。我们不会看到或保存您的申请。"
 
 #: apps/jobs/templates/jobs/detail.html
 msgid "Contact:"
-msgstr ""
+msgstr "联系方式："
 
 #: apps/jobs/templates/jobs/detail.html
 msgid "Better Volunteer does not check openings or employers and is not part of any hiring. Never pay to apply."
-msgstr ""
+msgstr "Better Volunteer 不核查职位空缺或雇主，也不参与任何招聘。请勿支付任何费用以申请。"
 
 #: apps/jobs/templates/jobs/detail.html
 msgid "Report this opening"
-msgstr ""
+msgstr "举报此职位空缺"
 
 #: apps/jobs/templates/jobs/form.html
 msgid "Post a job opening"
-msgstr ""
+msgstr "发布职位空缺"
 
 #: apps/jobs/templates/jobs/form.html
 msgid "Change a job opening"
-msgstr ""
+msgstr "更改职位空缺"
 
 #: apps/jobs/templates/jobs/form.html
 msgid "Applicants go to your own page or contact. Better Volunteer stores no application. The opening disappears by itself on its end date."
-msgstr ""
+msgstr "申请人将前往贵机构自己的页面或联系方式申请。Better Volunteer 不保存任何申请。职位空缺将于结束日期自动下架。"
 
 #: apps/jobs/templates/jobs/form.html
 msgid "Save"
-msgstr ""
+msgstr "保存"
 
 #: apps/jobs/templates/jobs/form.html
 msgid "Back to your job openings"
-msgstr ""
+msgstr "返回您的职位空缺"
 
 #: apps/jobs/templates/jobs/list.html
 msgid "Jobs at nonprofits"
-msgstr ""
+msgstr "非营利组织的职位"
 
 #: apps/jobs/templates/jobs/list.html
 msgid "Find paid job openings at nonprofits near you. You apply on the nonprofit's own page; we never see or keep your application."
-msgstr ""
+msgstr "查找您附近非营利组织的有薪职位空缺。您须在非营利组织自己的页面上申请；我们从不会看到或保存您的申请。"
 
 #: apps/jobs/templates/jobs/list.html
 msgid "Paid openings posted by nonprofits on Better Volunteer. You apply on the nonprofit's own page."
-msgstr ""
+msgstr "非营利组织在 Better Volunteer 上发布的有薪职位空缺。您须在非营利组织自己的页面上申请。"
 
 #: apps/jobs/templates/jobs/list.html
 msgid "Find jobs"
-msgstr ""
+msgstr "查找职位"
 
 #: apps/jobs/templates/jobs/list.html
 msgid "Search"
-msgstr ""
+msgstr "搜索"
 
 #: apps/jobs/templates/jobs/list.html
 msgid "Remote openings follow the nearby ones."
-msgstr ""
+msgstr "远程职位空缺排在附近职位之后。"
 
 #: apps/jobs/templates/jobs/list.html
 msgid "We could not find that place. Try a five-digit ZIP code, or a city such as Austin, TX."
-msgstr ""
+msgstr "找不到该地点。请尝试输入五位数的邮政编码，或城市名称，例如 Austin, TX。"
 
 #: apps/jobs/templates/jobs/list.html
 msgid "We could not find that city. Try its name in English or Hebrew."
-msgstr ""
+msgstr "找不到该城市。请使用英文或希伯来文名称。"
 
 #: apps/jobs/templates/jobs/list.html
 msgid "Showing the newest openings. Narrow the cause, type or distance to see the rest."
-msgstr ""
+msgstr "显示最新的职位空缺。请缩小公益领域、类型或距离范围以查看其余职位。"
 
 #: apps/jobs/templates/jobs/list.html
 msgid "No job openings match yet. Nonprofits are still posting openings."
-msgstr ""
+msgstr "目前没有符合条件的职位空缺。非营利组织仍在发布职位空缺。"
 
 #: apps/jobs/templates/jobs/list.html
 msgid "%(count)s job opening"
 msgid_plural "%(count)s job openings"
-msgstr[0] ""
+msgstr[0] "%(count)s 个职位空缺"
 
 #: apps/jobs/templates/jobs/manage.html
 msgid "Job openings"
-msgstr ""
+msgstr "职位空缺"
 
 #: apps/jobs/templates/jobs/manage.html
 msgid "Post paid openings. Applicants go to your own page or contact."
-msgstr ""
+msgstr "发布有薪职位空缺。申请人将前往贵机构自己的页面或联系方式。"
 
 #: apps/jobs/templates/jobs/manage.html
 msgid "You can post job openings once your organization is approved."
-msgstr ""
+msgstr "贵机构获批后，即可发布职位空缺。"
 
 #: apps/jobs/templates/jobs/manage.html
 msgid "Only owners, admins and coordinators can post or change job openings."
-msgstr ""
+msgstr "只有负责人、管理员和协调员可以发布或更改职位空缺。"
 
 #: apps/jobs/templates/jobs/manage.html
 msgid "Expired"
-msgstr ""
+msgstr "已过期"
 
 #: apps/jobs/templates/jobs/manage.html
 msgid "Change"
-msgstr ""
+msgstr "更改"
 
 #: apps/jobs/templates/jobs/manage.html
 msgid "Close"
-msgstr ""
+msgstr "关闭"
 
 #: apps/jobs/templates/jobs/manage.html
 msgid "You have not posted a job opening yet."
-msgstr ""
+msgstr "您尚未发布任何职位空缺。"
 
 #: apps/jobs/templates/jobs/manage.html
 msgid "Back to the dashboard"
-msgstr ""
+msgstr "返回仪表板"
 
 #: apps/jobs/templates/jobs/manage.html
 msgid "%(active)s of %(limit)s open"
-msgstr ""
+msgstr "进行中 %(active)s 个，上限 %(limit)s 个"
 
 #: apps/jobs/templates/jobs/manage.html
 msgid "until %(date)s"
-msgstr ""
+msgstr "截至 %(date)s"
 
 #: apps/jobs/templates/jobs/report.html
 msgid "Send report"
-msgstr ""
+msgstr "提交举报"
 
 #: apps/jobs/templates/jobs/report.html
 msgid "Back to the opening"
-msgstr ""
+msgstr "返回职位空缺"
 
 #: apps/jobs/templates/jobs/report.html
 msgid "You are reporting “%(title)s”. Our team looks at every report."
-msgstr ""
+msgstr "您正在举报“%(title)s”。我们的团队会审阅每一份举报。"
 
 #: apps/jobs/templatetags/jobs_tags.py
 msgid "Post job openings"
-msgstr ""
+msgstr "发布职位空缺"
 
 #: apps/jobs/views.py
 msgid "%(n)d mi"
-msgstr ""
+msgstr "%(n)d 英里"
 
 #: apps/jobs/views.py
 msgid "under 1 mi"
-msgstr ""
+msgstr "不足 1 英里"
 
 #: apps/jobs/views.py
 msgid "under 1 km"
-msgstr ""
+msgstr "不足 1 公里"
 
 #: apps/jobs/views.py
 msgid "Thank you. Our team will look at this report."
-msgstr ""
+msgstr "谢谢您。我们的团队将审阅此举报。"
 
 #: apps/jobs/views.py
 msgid "Your job opening is saved."
-msgstr ""
+msgstr "您的职位空缺已保存。"
 
 #: apps/jobs/views.py
 msgid "The job opening is closed."
-msgstr ""
+msgstr "该职位空缺已关闭。"
 
 #: data/jobs.json
 msgid "Looks like a scam or asks for money"
-msgstr ""
+msgstr "看似诈骗或索要钱款"
 
 #: data/jobs.json
 msgid "Unfair or discriminatory wording"
-msgstr ""
+msgstr "措辞不公平或具有歧视性"
 
 #: data/jobs.json
 msgid "Not a real nonprofit job"
-msgstr ""
+msgstr "并非真实的非营利组织职位"
 
 #: data/jobs.json
 msgid "The link or contact does not work"
-msgstr ""
+msgstr "链接或联系方式无法使用"
 
 #: data/jobs.json
 msgid "Spam or advertising"
-msgstr ""
+msgstr "垃圾信息或广告"
 
 #: data/jobs.json
 msgid "Something else"
-msgstr ""
+msgstr "其他"

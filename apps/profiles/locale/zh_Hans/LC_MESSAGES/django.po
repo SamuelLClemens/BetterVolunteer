@@ -43,7 +43,7 @@ msgstr "黄金"
 
 #: apps/profiles/models.py
 msgid "Only me"
-msgstr "仅自己"
+msgstr "仅本人"
 
 #: apps/profiles/models.py
 msgid "Anyone with the link"
@@ -67,7 +67,7 @@ msgstr "您的个人资料"
 
 #: apps/profiles/templates/profiles/_header.html
 msgid "A Better Volunteer"
-msgstr "Better Volunteer 志愿者"
+msgstr "一名 Better Volunteer 成员"
 
 #: apps/profiles/templates/profiles/_header.html
 msgid "Add your name in Settings so others know who you are."
@@ -371,728 +371,728 @@ msgstr "图片已删除。"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Skills"
-msgstr ""
+msgstr "技能"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Declared"
-msgstr ""
+msgstr "已声明"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "No skills declared yet."
-msgstr ""
+msgstr "尚未声明任何技能。"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Endorsed by nonprofits"
-msgstr ""
+msgstr "获非营利组织推荐"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Nothing endorsed yet."
-msgstr ""
+msgstr "尚无推荐。"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Used on verified days"
-msgstr ""
+msgstr "已在核实的活动日中使用"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Skills used on a verified day will show here."
-msgstr ""
+msgstr "在已核实活动日中使用的技能将显示在此处。"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Declare your skills"
-msgstr ""
+msgstr "声明您的技能"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Tell me when a role near me asks for one of these skills (at most two a day)"
-msgstr ""
+msgstr "当附近的角色需要这些技能之一时通知我（每天最多两条）"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Declared skills show on your public profile only when you make it public. Alerts go to your notices and email; you can turn them off here or in your notice settings."
-msgstr ""
+msgstr "声明的技能仅在您将个人资料设为公开时显示在公开个人资料中。提醒将发送至您的通知和电子邮件；您可以在此处或通知设置中将其关闭。"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Save skills"
-msgstr ""
+msgstr "保存技能"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "%(label)s: %(count)s day"
 msgid_plural "%(label)s: %(count)s days"
-msgstr[0] ""
+msgstr[0] "%(label)s：%(count)s天"
 
 #: apps/profiles/views.py
 msgid "Your skills were saved."
-msgstr ""
+msgstr "您的技能已保存。"
 
 #: apps/profiles/models.py
 msgid "Name"
-msgstr ""
+msgstr "姓名"
 
 #: apps/profiles/models.py
 msgid "Photo"
-msgstr ""
+msgstr "照片"
 
 #: apps/profiles/models.py
 msgid "Banner"
-msgstr ""
+msgstr "横幅"
 
 #: apps/profiles/models.py
 msgid "Level and thermometer"
-msgstr ""
+msgstr "等级和进度计"
 
 #: apps/profiles/models.py
 msgid "Endorsements"
-msgstr ""
+msgstr "推荐"
 
 #: apps/profiles/templates/profiles/profile.html
 msgid "Only you and your connections can see this page."
-msgstr ""
+msgstr "仅您和您的联系人可以查看此页面。"
 
 #: apps/profiles/templates/profiles/profile.html
 msgid "Only you and the connections on your chosen lists can see this page."
-msgstr ""
+msgstr "仅您和您所选列表中的联系人可以查看此页面。"
 
 #: apps/profiles/editor.py
 msgid "Nobody else."
-msgstr ""
+msgstr "其他人均不可见。"
 
 #: apps/profiles/editor.py
 msgid "Your connections on the lists you tick."
-msgstr ""
+msgstr "您所勾选列表中的联系人。"
 
 #: apps/profiles/editor.py
 msgid "Everyone you are connected with."
-msgstr ""
+msgstr "您所有的联系人。"
 
 #: apps/profiles/editor.py
 msgid "Anyone with your link, signed in or not."
-msgstr ""
+msgstr "持有您链接的任何人，无论是否已登录。"
 
 #: apps/profiles/editor.py
 msgid "Chosen connections: no list, so only you"
-msgstr ""
+msgstr "指定联系人：未选择列表，因此仅您可见"
 
 #: apps/profiles/editor.py
 msgid "Chosen: %(lists)s"
-msgstr ""
+msgstr "指定：%(lists)s"
 
 #: apps/profiles/editor.py
 msgid "Tick one or more of your lists for Chosen connections."
-msgstr ""
+msgstr "请为指定联系人勾选一个或多个列表。"
 
 #: apps/profiles/editor.py
 msgid "Nothing of yours can be public while you are under 18."
-msgstr ""
+msgstr "未满 18 岁时，您的任何内容都无法公开。"
 
 #: apps/profiles/editor.py
 msgid "Choose who can see this part."
-msgstr ""
+msgstr "请选择谁可以查看此内容。"
 
 #: apps/profiles/editviews.py
 msgid "Saved. %(part)s: %(audience)s."
-msgstr ""
+msgstr "已保存。%(part)s：%(audience)s。"
 
 #: apps/profiles/editviews.py
 msgid "Saved: every part of your profile has the same audience."
-msgstr ""
+msgstr "已保存：您个人资料的所有内容均使用相同的查看对象。"
 
 #: apps/profiles/editviews.py
 msgid "Choose the suggested setup or keep it as it is."
-msgstr ""
+msgstr "请选择建议的设置，或保持现有设置不变。"
 
 #: apps/profiles/editviews.py
 msgid "Saved. Change any part at any time with the pencil."
-msgstr ""
+msgstr "已保存。您可随时点击铅笔图标更改任何内容。"
 
 #: apps/profiles/templates/profiles/_audience_form.html
 msgid "You have no lists yet."
-msgstr ""
+msgstr "您尚无列表。"
 
 #: apps/profiles/templates/profiles/_audience_form.html
 msgid "Make a list"
-msgstr ""
+msgstr "创建列表"
 
 #: apps/profiles/templates/profiles/_chip.html
 msgid "Who sees %(part)s:"
-msgstr ""
+msgstr "谁可以查看%(part)s："
 
 #: apps/profiles/templates/profiles/_chip.html
 msgid "Who sees %(part)s"
-msgstr ""
+msgstr "谁可以查看%(part)s"
 
 #: apps/profiles/templates/profiles/_editbar.html
 msgid "Edit mode: open a chip to choose who sees that part."
-msgstr ""
+msgstr "编辑模式：点击标签，选择谁可以查看该内容。"
 
 #: apps/profiles/templates/profiles/_editbar.html
 msgid "Done"
-msgstr ""
+msgstr "完成"
 
 #: apps/profiles/templates/profiles/_header.html
 msgid "Edit who sees each part"
-msgstr ""
+msgstr "编辑每项内容的查看对象"
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Choose who sees your profile"
-msgstr ""
+msgstr "选择谁可以查看您的个人资料"
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Suggested: your name, photo and level for your connections, and everything else for you alone. You can change any part later with the pencil."
-msgstr ""
+msgstr "建议设置：您的姓名、照片和等级对您的联系人可见，其他内容仅您本人可见。您可以稍后点击铅笔图标更改任何内容。"
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Now: anyone with your link sees your profile."
-msgstr ""
+msgstr "当前设置：持有您链接的任何人都可以查看您的个人资料。"
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Now: you and your connections see your profile."
-msgstr ""
+msgstr "当前设置：您和您的联系人可以查看您的个人资料。"
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Now: you and the connections on your lists see your profile."
-msgstr ""
+msgstr "当前设置：您和您列表中的联系人可以查看您的个人资料。"
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Now: only you see your profile."
-msgstr ""
+msgstr "当前设置：仅您可以查看您的个人资料。"
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Use the suggested setup"
-msgstr ""
+msgstr "使用建议的设置"
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Keep it as it is"
-msgstr ""
+msgstr "保持不变"
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Choose each part yourself"
-msgstr ""
+msgstr "由我自行选择每项内容"
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "Make a part Public with the pencil or in Privacy settings, and your link and share card appear here."
-msgstr ""
+msgstr "通过铅笔图标或在隐私设置中将某项内容设为公开，您的链接和分享卡片将显示在此处。"
 
 #: apps/profiles/templates/profiles/_visibility.html
 msgid "Who can see each part"
-msgstr ""
+msgstr "谁可以查看每项内容"
 
 #: apps/profiles/templates/profiles/_visibility.html
 msgid "Change who sees what"
-msgstr ""
+msgstr "更改查看对象"
 
 #: apps/profiles/templates/profiles/_visibility.html
 msgid "Privacy settings"
-msgstr ""
+msgstr "隐私设置"
 
 #: apps/profiles/templates/profiles/_visibility.html
 msgid "Your profile never shows your email address, which nonprofits, dates or places."
-msgstr ""
+msgstr "您的个人资料绝不显示您的电子邮件地址、非营利组织、日期或地点。"
 
 #: apps/profiles/templates/profiles/_visibility.html
 msgid "Connections and lists"
-msgstr ""
+msgstr "联系人和列表"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Privacy"
-msgstr ""
+msgstr "隐私"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Settings"
-msgstr ""
+msgstr "设置"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Choose who sees each part of your profile. Nothing is public unless you choose it."
-msgstr ""
+msgstr "请选择谁可以查看您个人资料的每项内容。除非您选择，否则没有任何内容公开。"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Open my profile"
-msgstr ""
+msgstr "打开我的个人资料"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Every part at once"
-msgstr ""
+msgstr "一次性设置所有内容"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Who sees every part"
-msgstr ""
+msgstr "谁可以查看所有内容"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Give every part this audience"
-msgstr ""
+msgstr "将所有内容设为此查看对象"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Connections, lists and messages"
-msgstr ""
+msgstr "联系人、列表和消息"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Connections"
-msgstr ""
+msgstr "联系人"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Your lists"
-msgstr ""
+msgstr "您的列表"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "People you may have met"
-msgstr ""
+msgstr "您可能认识的人"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "On: people you volunteered beside who have it on too see your name and fruit level, whatever the parts above say."
-msgstr ""
+msgstr "开启：无论上述内容如何设置，与您一同志愿服务且同样开启此功能的人都可以看到您的姓名和果实等级。"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Off: nobody you volunteered beside sees you there."
-msgstr ""
+msgstr "关闭：与您一同志愿服务的人均无法在此看到您。"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Messages"
-msgstr ""
+msgstr "消息"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Only members who can open your profile can write to you, and you can block anyone from a message."
-msgstr ""
+msgstr "只有能够打开您个人资料的成员才能给您发消息，您也可以屏蔽任何发来消息的人。"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Your profile never shows your email address, which nonprofits, dates or places. Our team does not see the parts you keep for yourself."
-msgstr ""
+msgstr "您的个人资料绝不显示您的电子邮件地址、非营利组织、日期或地点。我们的团队看不到您保留为私密的内容。"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "%(count)s connection"
 msgid_plural "%(count)s connections"
-msgstr[0] ""
+msgstr[0] "%(count)s位联系人"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "%(count)s request waits for your answer"
 msgid_plural "%(count)s requests wait for your answer"
-msgstr[0] ""
+msgstr[0] "%(count)s条请求等待您的回复"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "%(count)s list. Only you see your lists."
 msgid_plural "%(count)s lists. Only you see your lists."
-msgstr[0] ""
+msgstr[0] "%(count)s个列表。仅您可以查看您的列表。"
 
 #: apps/profiles/impactkind.py
 msgid "Your year in volunteering %(year)s"
-msgstr ""
+msgstr "您%(year)s年的志愿服务"
 
 #: apps/profiles/impactkind.py
 msgid "%(time)s verified in the year."
-msgstr ""
+msgstr "全年已核实%(time)s。"
 
 #: apps/profiles/impactkind.py
 msgid "Your impact in %(month)s: %(time)s verified"
-msgstr ""
+msgstr "您在%(month)s的影响力：已核实%(time)s"
 
 #: apps/profiles/impactkind.py
 msgid "%(hours)s h to %(fruit)s."
-msgstr ""
+msgstr "距离%(fruit)s还需%(hours)s小时。"
 
 #: apps/profiles/impactkind.py
 msgid "Your profile was viewed %(count)s times in that month (a count only)."
-msgstr ""
+msgstr "该月您的个人资料被查看%(count)s次（仅统计次数）。"
 
 #: apps/profiles/impactkind.py
 msgid "Your donated benefits reached %(count)s members."
-msgstr ""
+msgstr "您捐赠的福利惠及%(count)s位成员。"
 
 #: apps/profiles/impactkind.py
 msgid "A day for you: %(title)s."
-msgstr ""
+msgstr "为您推荐的活动日：%(title)s。"
 
 #: apps/profiles/impactkind.py
 msgid "Your monthly impact"
-msgstr ""
+msgstr "您的月度影响力"
 
 #: apps/profiles/impactkind.py
 msgid "At most one email a month with your verified hours, how close you are to the next fruit and one day that suits you; in December it is your Year in volunteering. Turn it off here and none is made."
-msgstr ""
+msgstr "每月最多一封电子邮件，内容包括您已核实的小时数、距离下一个果实还有多远，以及一个适合您的活动日；十二月则为您的年度志愿服务回顾。在此关闭后，将不再发送。"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Your impact"
-msgstr ""
+msgstr "您的影响力"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Only you see this. Every number comes from hours a nonprofit verified or from what the site already keeps; where nothing is kept it says Not measured."
-msgstr ""
+msgstr "仅您可以看到此内容。所有数字均来自非营利组织核实的小时数或本站已保存的数据；未保存数据的项目将显示“未测量”。"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Verified this month"
-msgstr ""
+msgstr "本月已核实"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Your impact fills in as hours are verified"
-msgstr ""
+msgstr "随着小时数获得核实，您的影响力数据将逐步完整"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Quests"
-msgstr ""
+msgstr "任务"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "All my quests"
-msgstr ""
+msgstr "我的全部任务"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Views of your profile"
-msgstr ""
+msgstr "个人资料查看次数"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Not measured"
-msgstr ""
+msgstr "未计量"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Views of your shared memories, reviews and recaps"
-msgstr ""
+msgstr "您分享的回忆、评价和回顾的查看次数"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Members reached by benefits you gave"
-msgstr ""
+msgstr "您所提供福利惠及的成员"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "What the days you joined achieved"
-msgstr ""
+msgstr "您参与的活动日所取得的成果"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "A day for you"
-msgstr ""
+msgstr "为您推荐的活动日"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Year in volunteering"
-msgstr ""
+msgstr "年度志愿服务"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "First steps: %(done)s of %(total)s done."
-msgstr ""
+msgstr "入门步骤：已完成%(done)s/%(total)s。"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "%(months)s month in a row with a verified day."
 msgid_plural "%(months)s months in a row with a verified day."
-msgstr[0] ""
+msgstr[0] "连续%(months)s个月有已核实的活动日。"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "%(month)s this month, %(total)s in all. A count only: the site does not keep who looked."
-msgstr ""
+msgstr "本月%(month)s，累计%(total)s。仅统计次数：本站不记录查看者身份。"
 
 #: apps/profiles/templates/profiles/impact.html
 msgid "Your verified hours and what they add up to."
-msgstr ""
+msgstr "您已核实的小时数及其合计。"
 
 #: apps/profiles/templates/profiles/impact.html
 msgid "Impact"
-msgstr ""
+msgstr "影响力"
 
 #: apps/profiles/templates/profiles/impact.html
 msgid "What your verified hours add up to, in numbers you can check."
-msgstr ""
+msgstr "您已核实的小时数合计多少，以可核对的数字呈现。"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Your verified volunteering, month by month."
-msgstr ""
+msgstr "您已核实的志愿服务，按月列出。"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Your year so far. Only hours a nonprofit verified count."
-msgstr ""
+msgstr "您今年迄今的情况。仅计入非营利组织核实的小时数。"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Your year in verified hours."
-msgstr ""
+msgstr "您今年已核实的小时数。"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "The year in numbers"
-msgstr ""
+msgstr "年度数据概览"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "No verified hours this year yet"
-msgstr ""
+msgstr "今年尚无已核实的小时数"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Verified time"
-msgstr ""
+msgstr "已核实时长"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Month by month"
-msgstr ""
+msgstr "按月统计"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Verified time in each month"
-msgstr ""
+msgstr "每月已核实时长"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Month"
-msgstr ""
+msgstr "月"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Hours"
-msgstr ""
+msgstr "小时数"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Time"
-msgstr ""
+msgstr "时长"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Where the hours went"
-msgstr ""
+msgstr "小时数的去向"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Causes come from the volunteer days your hours were logged against; hours logged by hand carry none."
-msgstr ""
+msgstr "公益领域取自记录您小时数所对应的志愿服务活动日；手动记录的小时数不带公益领域。"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Other years"
-msgstr ""
+msgstr "其他年份"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Back to my impact"
-msgstr ""
+msgstr "返回我的影响力"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Year in volunteering %(year)s"
-msgstr ""
+msgstr "%(year)s年的志愿服务"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Level reached (began at %(start)s)"
-msgstr ""
+msgstr "已达到的等级（始于%(start)s）"
 
 #: apps/profiles/look.py
 msgid "Green"
-msgstr ""
+msgstr "绿色"
 
 #: apps/profiles/look.py
 msgid "Purple"
-msgstr ""
+msgstr "紫色"
 
 #: apps/profiles/look.py
 msgid "Red"
-msgstr ""
+msgstr "红色"
 
 #: apps/profiles/look.py
 msgid "Teal"
-msgstr ""
+msgstr "蓝绿色"
 
 #: apps/profiles/look.py
 msgid "A badge"
-msgstr ""
+msgstr "一枚徽章"
 
 #: apps/profiles/lookviews.py
 msgid "That choice is not on offer. Nothing was changed."
-msgstr ""
+msgstr "该选项不可用。未作任何更改。"
 
 #: apps/profiles/lookviews.py
 msgid "Saved."
-msgstr ""
+msgstr "已保存。"
 
 #: apps/profiles/templates/profiles/_editbar.html
 msgid "Colour, order and highlight"
-msgstr ""
+msgstr "颜色、顺序和重点展示"
 
 #: apps/profiles/templates/profiles/_pin_badge.html
 msgid "Pinned"
-msgstr ""
+msgstr "已置顶"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Lay out your profile"
-msgstr ""
+msgstr "排列您的个人资料"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Choose a colour, an avatar, the order of the parts and one highlight. Who sees each part stays as you chose it."
-msgstr ""
+msgstr "请选择颜色、头像、各项内容的顺序和一个重点展示。每项内容的查看对象保持您所选择的设置。"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Who sees each part"
-msgstr ""
+msgstr "谁可以查看每项内容"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Colour"
-msgstr ""
+msgstr "颜色"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "The colour of your page"
-msgstr ""
+msgstr "页面颜色"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "The site's colour"
-msgstr ""
+msgstr "本站颜色"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Save colour"
-msgstr ""
+msgstr "保存颜色"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Avatar"
-msgstr ""
+msgstr "头像"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Shown where your photo goes, to whoever may see your photo"
-msgstr ""
+msgstr "显示在照片位置，仅对可以查看您照片的人显示"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "My photo, or my initials"
-msgstr ""
+msgstr "我的照片或姓名首字母"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Save avatar"
-msgstr ""
+msgstr "保存头像"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Parts of your page"
-msgstr ""
+msgstr "页面内容"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Move a part up or down. A hidden part is seen by nobody but you, whatever its audience; show it again and it keeps the audience it had."
-msgstr ""
+msgstr "上下移动某项内容。无论其查看对象为何，隐藏的内容仅您本人可见；重新显示后，它将保留原有的查看对象。"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Only you"
-msgstr ""
+msgstr "仅我"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Hidden"
-msgstr ""
+msgstr "已隐藏"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Pinned highlight"
-msgstr ""
+msgstr "置顶的重点展示"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "One highlight above your page. It follows the audience of its part."
-msgstr ""
+msgstr "页面顶部的一个重点展示。它遵循所属内容的查看对象。"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "No highlight"
-msgstr ""
+msgstr "无重点展示"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Earn a badge to pin it here."
-msgstr ""
+msgstr "获得徽章后，即可在此处置顶。"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Save highlight"
-msgstr ""
+msgstr "保存重点展示"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Move up<span class=\"visually-hidden\">: %(part)s</span>"
-msgstr ""
+msgstr "上移<span class=\"visually-hidden\">：%(part)s</span>"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Move down<span class=\"visually-hidden\">: %(part)s</span>"
-msgstr ""
+msgstr "下移<span class=\"visually-hidden\">：%(part)s</span>"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Show<span class=\"visually-hidden\">: %(part)s</span>"
-msgstr ""
+msgstr "显示<span class=\"visually-hidden\">：%(part)s</span>"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Hide<span class=\"visually-hidden\">: %(part)s</span>"
-msgstr ""
+msgstr "隐藏<span class=\"visually-hidden\">：%(part)s</span>"
 
 #: apps/profiles/templates/profiles/profile.html
 msgid "%(part)s: hidden. Only you see this part."
-msgstr ""
+msgstr "%(part)s：已隐藏。仅您可以看到此内容。"
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "Preview of the picture a shared link shows"
-msgstr ""
+msgstr "分享链接所显示图片的预览"
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "This picture appears when your link is shared. It shows only your level and verified hours, never your name or photo."
-msgstr ""
+msgstr "分享您的链接时将显示此图片。图片仅显示您的等级和已核实的小时数，绝不显示您的姓名或照片。"
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "Add to your LinkedIn profile"
-msgstr ""
+msgstr "添加到您的 LinkedIn 个人资料"
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "(opens in a new tab)"
-msgstr ""
+msgstr "（在新标签页中打开）"
 
 #: apps/profiles/views.py
 msgid "Better Volunteer: a level and verified volunteer hours"
-msgstr ""
+msgstr "Better Volunteer：等级和已核实的志愿服务小时数"
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "Opens LinkedIn's form for adding a certification. LinkedIn may not fill it in, so you may need to type the details yourself: the Better Volunteer service record, issued by Better Volunteer, linking to your public page. The link carries that title, the month and your page's link, which anyone can already open. You decide there whether to save it."
-msgstr ""
+msgstr "打开 LinkedIn 的证书添加表单。LinkedIn 可能不会自动填写，因此您可能需要自行输入详细信息：即由 Better Volunteer 出具、链接至您公开页面的 Better Volunteer 服务记录。该链接包含此标题、月份以及您页面的链接，任何人本就可以打开该页面。是否保存，由您在该表单中自行决定。"
 
 #: apps/profiles/avatarviews.py
 msgid "Skin tone"
-msgstr ""
+msgstr "肤色"
 
 #: apps/profiles/avatarviews.py
 msgid "Hair"
-msgstr ""
+msgstr "发型"
 
 #: apps/profiles/avatarviews.py
 msgid "Face"
-msgstr ""
+msgstr "面部"
 
 #: apps/profiles/avatarviews.py
 msgid "Accessories"
-msgstr ""
+msgstr "配饰"
 
 #: apps/profiles/avatarviews.py
 msgid "Background"
-msgstr ""
+msgstr "背景"
 
 #: apps/profiles/templates/profiles/avatar.html
 msgid "Build your avatar"
-msgstr ""
+msgstr "设计您的头像"
 
 #: apps/profiles/templates/profiles/avatar.html
 msgid "Pick a skin tone, hair, a face, accessories and a background. The drawing is made here from open parts; no photo and no upload is needed."
-msgstr ""
+msgstr "请选择肤色、发型、面部、配饰和背景。图像由此处的开放组件绘制而成，无需照片，也无需上传。"
 
 #: apps/profiles/templates/profiles/avatar.html
 msgid "Your avatar"
-msgstr ""
+msgstr "您的头像"
 
 #: apps/profiles/templates/profiles/avatar.html
 msgid "Your saved avatar"
-msgstr ""
+msgstr "您已保存的头像"
 
 #: apps/profiles/templates/profiles/avatar.html
 msgid "You have not saved an avatar yet"
-msgstr ""
+msgstr "您尚未保存头像"
 
 #: apps/profiles/templates/profiles/avatar.html
 msgid "It shows where your photo goes, to whoever may see your photo. The guide pose, when you choose one, comes first."
-msgstr ""
+msgstr "头像显示在照片位置，对可以查看您照片的人显示。若您选择了向导姿势，则优先显示该姿势。"
 
 #: apps/profiles/templates/profiles/avatar.html
 msgid "Back to the layout"
-msgstr ""
+msgstr "返回排版"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Build your own avatar from skin, hair, face, accessories and background"
-msgstr ""
+msgstr "从肤色、发型、面部、配饰和背景设计您自己的头像"
 
 #: apps/profiles/templates/profiles/_badges.html
 msgid "Longest weekly run: %(weeks)s week in a row"
 msgid_plural "Longest weekly run: %(weeks)s weeks in a row"
-msgstr[0] ""
+msgstr[0] "最长连续周数：连续%(weeks)s周"
 
 #: apps/profiles/templates/profiles/_badges.html
 msgid "Volunteer in %(weeks)s week in a row to earn %(badge)s, %(tier)s."
 msgid_plural "Volunteer in %(weeks)s weeks in a row to earn %(badge)s, %(tier)s."
-msgstr[0] ""
+msgstr[0] "连续%(weeks)s周参与志愿服务，即可获得%(badge)s（%(tier)s）。"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Verified hour in all"
 msgid_plural "Verified hours in all"
-msgstr[0] ""
+msgstr[0] "累计已核实小时数"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Day volunteered"
 msgid_plural "Days volunteered"
-msgstr[0] ""
+msgstr[0] "已参与的活动日"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Nonprofit"
 msgid_plural "Nonprofits"
-msgstr[0] ""
+msgstr[0] "非营利组织"
 
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "Verified hour"
 msgid_plural "Verified hours"
-msgstr[0] ""
+msgstr[0] "已核实小时"
 
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "Cause stamped"
 msgid_plural "Causes stamped"
-msgstr[0] ""
+msgstr[0] "已标记的公益领域"

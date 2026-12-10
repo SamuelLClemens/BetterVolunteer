@@ -187,7 +187,7 @@ msgstr "我的时长"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Hours"
-msgstr "时长"
+msgstr "小时数"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Hours count toward your totals once the nonprofit you helped verifies them."
@@ -203,7 +203,7 @@ msgstr "总计"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Verified hours"
-msgstr "已核实时长"
+msgstr "已核实的时长"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Waiting for verification"
@@ -267,7 +267,7 @@ msgstr "这些已等待超过一周，请优先处理。"
 
 #: apps/hours/templates/hours/queue.html
 msgid "Nothing is waiting"
-msgstr "暂无待处理项"
+msgstr "暂无待处理事项"
 
 #: apps/hours/templates/hours/queue.html
 msgid "When volunteers log hours with you, they appear here for you to verify. People can log hours for any volunteer day they joined."
@@ -323,7 +323,7 @@ msgstr "拒绝"
 
 #: apps/hours/templates/hours/review.html
 msgid "Reason"
-msgstr "原因"
+msgstr "理由"
 
 #: apps/hours/templates/hours/review.html
 msgid "The volunteer sees this, so say what to fix."
@@ -399,7 +399,7 @@ msgstr "自动核对"
 
 #: apps/hours/templates/hours/review.html
 msgid "A team member"
-msgstr "团队成员"
+msgstr "一位团队成员"
 
 #: apps/hours/models.py
 msgid "Self-reported"
@@ -647,7 +647,7 @@ msgstr "这些时长与你已于 %(date)s 在 %(org)s 登记的时长重叠。"
 
 #: apps/hours/forms.py
 msgid "Start"
-msgstr "开始"
+msgstr "开始时间"
 
 #: apps/hours/forms.py
 msgid "End"
@@ -663,7 +663,7 @@ msgstr "时间以该非营利组织所在时区为准（%(zone)s）。"
 
 #: apps/hours/templates/hours/review.html
 msgid "Time"
-msgstr "时间"
+msgstr "时长"
 
 #: apps/hours/templatetags/hours.py
 msgid "%(span)s (next day)"
@@ -908,7 +908,7 @@ msgstr "供资助方查阅的小时报告"
 
 #: apps/hours/templates/hours/report.html
 msgid "Hours report"
-msgstr "小时报告"
+msgstr "小时数报告"
 
 #: apps/hours/templates/hours/report.html
 msgid "Verified hours for a range of dates, as a file a spreadsheet opens. It lists display names, never email addresses, and changes nothing."
@@ -949,35 +949,35 @@ msgstr[0] "%(count)s 条记录，共 %(length)s。"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Download my verified hours (spreadsheet file)"
-msgstr ""
+msgstr "下载我已核实的时长（电子表格文件）"
 
 #: apps/hours/models.py
 msgid "Checked in by the team"
-msgstr ""
+msgstr "由团队签到"
 
 #: apps/hours/models.py
 msgid "Entered from the paper sheet"
-msgstr ""
+msgstr "由纸质表格录入"
 
 #: apps/hours/teamentry.py
 msgid "a team member"
-msgstr ""
+msgstr "团队成员"
 
 #: apps/hours/teamentry.py
 msgid "Entered from the paper sheet by %(name)s."
-msgstr ""
+msgstr "由 %(name)s 从纸质表格录入。"
 
 #: apps/hours/teamentry.py
 msgid "Entered at the team's check-in screen by %(name)s."
-msgstr ""
+msgstr "由 %(name)s 在团队签到屏幕录入。"
 
 #: apps/hours/teamentry.py
 msgid "This volunteer day belongs to another organization."
-msgstr ""
+msgstr "该志愿者活动日属于另一家组织。"
 
 #: apps/hours/teamentry.py
 msgid "This person did not join the volunteer day."
-msgstr ""
+msgstr "此人未报名该志愿者活动日。"
 
 #: apps/hours/templates/hours/queue.html
 msgid "Show all"
