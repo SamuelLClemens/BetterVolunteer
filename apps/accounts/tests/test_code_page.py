@@ -6,6 +6,8 @@ import pytest
 from django.core import mail
 from django.test import Client
 
+from apps.accounts.tests.conftest import BORN
+
 LOGIN, JOIN = "/en/login/", "/en/join/"
 VERIFY = "/en/accounts/confirm-email/"
 CANCEL = "/en/accounts/code/cancel/"
@@ -13,7 +15,9 @@ STASH, CODE_KEY = "account_login", "account_email_verification_code"
 
 
 def join(client, email, **extra):
-    return client.post(JOIN, {"email": email, "door": "member", "confirm_age": "on", **extra})
+    return client.post(
+        JOIN, {"email": email, "door": "member", "confirm_age": "on", **BORN, **extra}
+    )
 
 
 def request_login_code(client, email):

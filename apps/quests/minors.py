@@ -1,11 +1,13 @@
-"""Who may use quests (slice GM1): a member under 18 sees none of it, and never a share link, until legal items 86 and 145 are answered (the switch minors_enabled in data/quests.json). Today no age is stored and sign-up needs a self-confirmed 18+, so nobody is a minor; is_minor is the one place a later age band (SO1) plugs in."""
+"""Who may use quests (slice GM1): a member under 18 sees none of it, and never a share link, until legal items 86 and 145 are answered (the switch minors_enabled in data/quests.json). Sign-up asks a date of birth (BVA-16) and admits under 18 only while the switch in data/age.json is ON (OFF), so today nobody is a minor; is_minor reads that date through apps/accounts/age.py."""
+
+from apps.accounts import age
 
 from . import config
 
 
 def is_minor(user):
-    """True for a member aged 13 to 17. Nothing records an age yet, so this is False for everyone until SO1 stores an age band."""
-    return False
+    """True for a member whose stored date of birth (BVA-16) makes them under 18. Accounts with no date are adults by their 18+ tick; the date can be under 18 only while `teens_enabled` in data/age.json is ON."""
+    return age.is_minor(user)
 
 
 def may_use(user):

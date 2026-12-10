@@ -1,0 +1,34 @@
+/* The date-of-birth boxes on Join, in one row: day and month are short, the year a little wider; every box is at least 48 px tall and wide.
+   The selectors name the fieldset because forms.css lays out any fieldset's child as a grid with tall labels. */
+fieldset.field > .birthdate {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.birthdate-part {
+  display: grid;
+  gap: var(--s-1);
+}
+
+fieldset.field .birthdate-part label {
+  display: block;
+  min-block-size: 0;
+  font-weight: 600;
+  font-size: var(--fs-1);
+}
+
+.field .birthdate-part input {
+  inline-size: 4.5rem;
+  min-block-size: 48px;
+  min-inline-size: 48px;
+  text-align: center;
+}
+
+.field .birthdate-part:last-child input {
+  inline-size: 6.5rem;
+}
+
+.field.has-error .birthdate-part input {
+  border-color: var(--c-coral);
+}

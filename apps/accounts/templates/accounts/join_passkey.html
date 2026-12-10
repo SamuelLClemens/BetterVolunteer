@@ -1,7 +1,8 @@
 {# Join with a passkey: the same email and 18+ confirmation, an emailed code that confirms the address, then the browser creates the passkey. #}
 {% extends "core/base.html" %}
-{% load i18n %}
+{% load i18n static %}
 {% block title %}{% translate "Join with a passkey" %} · {{ block.super }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'accounts/birthdate.css' %}">{% endblock %}
 {% block main_class %}auth{% endblock %}
 {% block content %}
 <h1>{% translate "Join with a passkey" %}</h1>

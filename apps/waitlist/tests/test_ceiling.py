@@ -5,6 +5,7 @@ from django.core import mail
 from django.core.mail import EmailMessage
 from django.core.management import call_command
 
+from apps.accounts.tests.conftest import BORN
 from apps.notify import mail as notices
 from apps.notify.models import EmailDay
 from apps.waitlist import config, services
@@ -103,5 +104,5 @@ def test_a_sign_up_code_for_an_invited_address_is_never_delayed(
     sign_up(client, "a@example.com")
     sign_up(client, "b@example.com")
     mail.outbox.clear()
-    client.post("/en/join/", {"email": invited, "door": "member", "confirm_age": "on"})
+    client.post("/en/join/", {"email": invited, "door": "member", "confirm_age": "on", **BORN})
     assert len(mail.outbox) == 1 and code_sent()

@@ -9,6 +9,9 @@ from django.core.cache import cache
 
 from apps.accounts.models import Invitation, User
 
+# The three date-of-birth boxes of an adult, for posting the Join form (a made-up date).
+BORN = {"birth_date_day": "1", "birth_date_month": "1", "birth_date_year": "1990"}
+
 
 @pytest.fixture(autouse=True)
 def _fresh_rate_limits(db):

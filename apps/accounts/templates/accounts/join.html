@@ -1,8 +1,9 @@
 {# Join: email, the 18+ confirmation and the door the person came through (volunteer, nonprofit or business), with an optional passkey. #}
 {% extends "core/base.html" %}
-{% load i18n %}
+{% load i18n static %}
 {% block title %}{% translate "Join" %} · {{ block.super }}{% endblock %}
 {% block description %}{% translate "Join a volunteer day, check in when you arrive and build your service record." %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'accounts/birthdate.css' %}">{% endblock %}
 {% block main_class %}auth{% endblock %}
 {% block content %}
 <h1>{% translate "Join Better Volunteer" %}</h1>

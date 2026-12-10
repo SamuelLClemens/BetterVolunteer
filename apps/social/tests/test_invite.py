@@ -8,6 +8,7 @@ import pytest
 from django.urls import reverse
 
 from apps.accounts.models import User
+from apps.accounts.tests.conftest import BORN
 from apps.profiles import badges
 from apps.profiles import services as profiles
 from apps.social import invite, services
@@ -22,7 +23,7 @@ def landing(code):
 
 def join(client, email="newcomer@example.com"):
     return client.post(
-        reverse("accounts:join"), {"email": email, "door": "member", "confirm_age": "on"}
+        reverse("accounts:join"), {"email": email, "door": "member", "confirm_age": "on", **BORN}
     )
 
 

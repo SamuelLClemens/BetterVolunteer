@@ -5,6 +5,7 @@ from django.core import mail
 
 from apps.accounts import services as accounts
 from apps.accounts.models import Invitation
+from apps.accounts.tests.conftest import BORN
 from apps.notify.models import EmailDay
 from apps.waitlist.models import Entry
 
@@ -103,7 +104,9 @@ def test_an_invited_address_can_join(client, staff, people, code_sent):
     client.logout()
     assert accounts.may_join("ada@example.com")
     mail.outbox.clear()
-    client.post("/en/join/", {"email": "ada@example.com", "door": "member", "confirm_age": "on"})
+    client.post(
+        "/en/join/", {"email": "ada@example.com", "door": "member", "confirm_age": "on", **BORN}
+    )
     assert code_sent()
 
 

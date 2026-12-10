@@ -42,6 +42,9 @@ class User(AbstractBaseUser, PermissionsMixin):
     adult_confirmed_at = models.DateTimeField(
         null=True, blank=True
     )  # when they confirmed they are 18+
+    birth_date = models.DateField(
+        null=True, blank=True
+    )  # BVA-16: asked at sign-up; empty for older accounts. Personal data: read only through apps/accounts/age.py and the person's own export, never shown to others
     city = models.CharField(max_length=80, blank=True)  # L9: optional, asked at sign-up
     country = models.CharField(
         max_length=5, blank=True
