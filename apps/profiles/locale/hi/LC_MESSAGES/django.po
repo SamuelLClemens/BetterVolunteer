@@ -59,7 +59,7 @@ msgstr "अभी कोई बैज नहीं"
 
 #: apps/profiles/templates/profiles/_badges.html
 msgid "Find a volunteer day"
-msgstr "स्वयंसेवा दिवस खोजें"
+msgstr "स्वयंसेवा दिन खोजें"
 
 #: apps/profiles/templates/profiles/_header.html
 msgid "Your profile"
@@ -259,7 +259,7 @@ msgstr "बैनर जोड़ें"
 
 #: apps/profiles/templates/profiles/_pictures.html
 msgid "Remove the banner"
-msgstr "बैनर हटाएं"
+msgstr "बैनर हटाएँ"
 
 #: apps/profiles/templates/profiles/_pictures.html
 msgid "Your photo and banner show to others only while your profile is public, and anyone who can see them can report them. Removing one deletes it."
@@ -359,7 +359,7 @@ msgstr "JPEG, PNG या WebP, %(mb)s MB तक।"
 
 #: apps/profiles/views.py
 msgid "Choose a picture first."
-msgstr "पहले एक तस्वीर चुनें।"
+msgstr "पहले एक चित्र चुनें।"
 
 #: apps/profiles/views.py
 msgid "Your picture was saved."
@@ -371,740 +371,740 @@ msgstr "आपकी तस्वीर हटा दी गई है।"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Skills"
-msgstr ""
+msgstr "कौशल"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Declared"
-msgstr ""
+msgstr "घोषित"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "No skills declared yet."
-msgstr ""
+msgstr "अभी कोई कौशल घोषित नहीं किया गया।"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Endorsed by nonprofits"
-msgstr ""
+msgstr "गैर-लाभकारी संगठनों द्वारा अनुमोदित"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Nothing endorsed yet."
-msgstr ""
+msgstr "अभी कुछ अनुमोदित नहीं।"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Used on verified days"
-msgstr ""
+msgstr "सत्यापित दिनों पर उपयोग किया गया"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Skills used on a verified day will show here."
-msgstr ""
+msgstr "सत्यापित दिन पर उपयोग किए गए कौशल यहाँ दिखेंगे।"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Declare your skills"
-msgstr ""
+msgstr "अपने कौशल घोषित करें"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Tell me when a role near me asks for one of these skills (at most two a day)"
-msgstr ""
+msgstr "जब मेरे पास की कोई भूमिका इन कौशलों में से किसी को माँगे तो मुझे बताएँ (दिन में अधिकतम दो)"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Declared skills show on your public profile only when you make it public. Alerts go to your notices and email; you can turn them off here or in your notice settings."
-msgstr ""
+msgstr "घोषित कौशल आपके सार्वजनिक प्रोफ़ाइल पर तभी दिखते हैं जब आप उसे सार्वजनिक करें। सूचनाएँ आपकी सूचनाओं और ईमेल पर जाती हैं; आप इन्हें यहाँ या अपनी सूचना सेटिंग्स में बंद कर सकते हैं।"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Save skills"
-msgstr ""
+msgstr "कौशल सहेजें"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "%(label)s: %(count)s day"
 msgid_plural "%(label)s: %(count)s days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(label)s: %(count)s दिन"
+msgstr[1] "%(label)s: %(count)s दिन"
 
 #: apps/profiles/views.py
 msgid "Your skills were saved."
-msgstr ""
+msgstr "आपके कौशल सहेजे गए।"
 
 #: apps/profiles/models.py
 msgid "Name"
-msgstr ""
+msgstr "नाम"
 
 #: apps/profiles/models.py
 msgid "Photo"
-msgstr ""
+msgstr "फ़ोटो"
 
 #: apps/profiles/models.py
 msgid "Banner"
-msgstr ""
+msgstr "बैनर"
 
 #: apps/profiles/models.py
 msgid "Level and thermometer"
-msgstr ""
+msgstr "स्तर और थर्मामीटर"
 
 #: apps/profiles/models.py
 msgid "Endorsements"
-msgstr ""
+msgstr "अनुमोदन"
 
 #: apps/profiles/templates/profiles/profile.html
 msgid "Only you and your connections can see this page."
-msgstr ""
+msgstr "इस पेज को केवल आप और आपके संपर्क देख सकते हैं।"
 
 #: apps/profiles/templates/profiles/profile.html
 msgid "Only you and the connections on your chosen lists can see this page."
-msgstr ""
+msgstr "इस पेज को केवल आप और आपकी चुनी हुई सूचियों के संपर्क देख सकते हैं।"
 
 #: apps/profiles/editor.py
 msgid "Nobody else."
-msgstr ""
+msgstr "कोई और नहीं।"
 
 #: apps/profiles/editor.py
 msgid "Your connections on the lists you tick."
-msgstr ""
+msgstr "आपकी चुनी हुई सूचियों पर आपके संपर्क।"
 
 #: apps/profiles/editor.py
 msgid "Everyone you are connected with."
-msgstr ""
+msgstr "आपके सभी संपर्क।"
 
 #: apps/profiles/editor.py
 msgid "Anyone with your link, signed in or not."
-msgstr ""
+msgstr "आपका लिंक रखने वाला कोई भी व्यक्ति, साइन इन हो या न हो।"
 
 #: apps/profiles/editor.py
 msgid "Chosen connections: no list, so only you"
-msgstr ""
+msgstr "चुने हुए संपर्क: कोई सूची नहीं, इसलिए केवल आप"
 
 #: apps/profiles/editor.py
 msgid "Chosen: %(lists)s"
-msgstr ""
+msgstr "चुने हुए: %(lists)s"
 
 #: apps/profiles/editor.py
 msgid "Tick one or more of your lists for Chosen connections."
-msgstr ""
+msgstr "चुने हुए संपर्कों के लिए अपनी एक या अधिक सूचियाँ चुनें।"
 
 #: apps/profiles/editor.py
 msgid "Nothing of yours can be public while you are under 18."
-msgstr ""
+msgstr "18 वर्ष से कम आयु में आपकी कोई भी चीज़ सार्वजनिक नहीं हो सकती।"
 
 #: apps/profiles/editor.py
 msgid "Choose who can see this part."
-msgstr ""
+msgstr "चुनें कि यह भाग कौन देख सकता है।"
 
 #: apps/profiles/editviews.py
 msgid "Saved. %(part)s: %(audience)s."
-msgstr ""
+msgstr "सहेजा गया। %(part)s: %(audience)s।"
 
 #: apps/profiles/editviews.py
 msgid "Saved: every part of your profile has the same audience."
-msgstr ""
+msgstr "सहेजा गया: आपकी प्रोफ़ाइल के हर भाग का एक ही दर्शक वर्ग है।"
 
 #: apps/profiles/editviews.py
 msgid "Choose the suggested setup or keep it as it is."
-msgstr ""
+msgstr "सुझाई गई सेटअप चुनें या उसे जैसा है वैसा रखें।"
 
 #: apps/profiles/editviews.py
 msgid "Saved. Change any part at any time with the pencil."
-msgstr ""
+msgstr "सहेजा गया। पेंसिल से किसी भी भाग को कभी भी बदलें।"
 
 #: apps/profiles/templates/profiles/_audience_form.html
 msgid "You have no lists yet."
-msgstr ""
+msgstr "आपकी अभी कोई सूची नहीं है।"
 
 #: apps/profiles/templates/profiles/_audience_form.html
 msgid "Make a list"
-msgstr ""
+msgstr "सूची बनाएँ"
 
 #: apps/profiles/templates/profiles/_chip.html
 msgid "Who sees %(part)s:"
-msgstr ""
+msgstr "%(part)s कौन देखता है:"
 
 #: apps/profiles/templates/profiles/_chip.html
 msgid "Who sees %(part)s"
-msgstr ""
+msgstr "%(part)s कौन देखता है"
 
 #: apps/profiles/templates/profiles/_editbar.html
 msgid "Edit mode: open a chip to choose who sees that part."
-msgstr ""
+msgstr "संपादन मोड: यह चुनने के लिए कि वह भाग कौन देखता है, कोई चिप खोलें।"
 
 #: apps/profiles/templates/profiles/_editbar.html
 msgid "Done"
-msgstr ""
+msgstr "हो गया"
 
 #: apps/profiles/templates/profiles/_header.html
 msgid "Edit who sees each part"
-msgstr ""
+msgstr "हर भाग को कौन देखता है, संपादित करें"
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Choose who sees your profile"
-msgstr ""
+msgstr "चुनें कि आपकी प्रोफ़ाइल कौन देखे"
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Suggested: your name, photo and level for your connections, and everything else for you alone. You can change any part later with the pencil."
-msgstr ""
+msgstr "सुझाया गया: आपका नाम, फ़ोटो और स्तर आपके संपर्कों के लिए, और बाकी सब केवल आपके लिए। आप बाद में पेंसिल से किसी भी भाग को बदल सकते हैं।"
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Now: anyone with your link sees your profile."
-msgstr ""
+msgstr "अभी: आपके लिंक वाला कोई भी व्यक्ति आपकी प्रोफ़ाइल देखता है।"
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Now: you and your connections see your profile."
-msgstr ""
+msgstr "अभी: आप और आपके संपर्क आपकी प्रोफ़ाइल देखते हैं।"
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Now: you and the connections on your lists see your profile."
-msgstr ""
+msgstr "अभी: आप और आपकी सूचियों के संपर्क आपकी प्रोफ़ाइल देखते हैं।"
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Now: only you see your profile."
-msgstr ""
+msgstr "अभी: केवल आप अपनी प्रोफ़ाइल देखते हैं।"
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Use the suggested setup"
-msgstr ""
+msgstr "सुझाई गई सेटअप का उपयोग करें"
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Keep it as it is"
-msgstr ""
+msgstr "जैसा है वैसा रखें"
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Choose each part yourself"
-msgstr ""
+msgstr "हर भाग स्वयं चुनें"
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "Make a part Public with the pencil or in Privacy settings, and your link and share card appear here."
-msgstr ""
+msgstr "पेंसिल से या गोपनीयता सेटिंग्स में किसी भाग को सार्वजनिक करें, और आपका लिंक और शेयर कार्ड यहाँ दिखेंगे।"
 
 #: apps/profiles/templates/profiles/_visibility.html
 msgid "Who can see each part"
-msgstr ""
+msgstr "हर भाग को कौन देख सकता है"
 
 #: apps/profiles/templates/profiles/_visibility.html
 msgid "Change who sees what"
-msgstr ""
+msgstr "बदलें कि कौन क्या देखता है"
 
 #: apps/profiles/templates/profiles/_visibility.html
 msgid "Privacy settings"
-msgstr ""
+msgstr "गोपनीयता सेटिंग्स"
 
 #: apps/profiles/templates/profiles/_visibility.html
 msgid "Your profile never shows your email address, which nonprofits, dates or places."
-msgstr ""
+msgstr "आपकी प्रोफ़ाइल कभी आपका ईमेल पता नहीं दिखाती, न गैर-लाभकारी संगठन, न तारीखें और न स्थान।"
 
 #: apps/profiles/templates/profiles/_visibility.html
 msgid "Connections and lists"
-msgstr ""
+msgstr "संपर्क और सूचियाँ"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Privacy"
-msgstr ""
+msgstr "गोपनीयता"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Settings"
-msgstr ""
+msgstr "सेटिंग्स"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Choose who sees each part of your profile. Nothing is public unless you choose it."
-msgstr ""
+msgstr "चुनें कि आपकी प्रोफ़ाइल का हर भाग कौन देखे। जब तक आप न चुनें, कुछ भी सार्वजनिक नहीं है।"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Open my profile"
-msgstr ""
+msgstr "मेरी प्रोफ़ाइल खोलें"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Every part at once"
-msgstr ""
+msgstr "सभी भाग एक साथ"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Who sees every part"
-msgstr ""
+msgstr "हर भाग को कौन देखता है"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Give every part this audience"
-msgstr ""
+msgstr "हर भाग को यह दर्शक वर्ग दें"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Connections, lists and messages"
-msgstr ""
+msgstr "संपर्क, सूचियाँ और संदेश"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Connections"
-msgstr ""
+msgstr "संपर्क"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Your lists"
-msgstr ""
+msgstr "आपकी सूचियाँ"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "People you may have met"
-msgstr ""
+msgstr "वे लोग जिनसे आप मिले होंगे"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "On: people you volunteered beside who have it on too see your name and fruit level, whatever the parts above say."
-msgstr ""
+msgstr "चालू: जिन लोगों के साथ आपने स्वयंसेवा की और जिन्होंने भी यह चालू रखा है, वे आपका नाम और फ़ल स्तर देखते हैं, चाहे ऊपर के भाग कुछ भी कहें।"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Off: nobody you volunteered beside sees you there."
-msgstr ""
+msgstr "बंद: जिनके साथ आपने स्वयंसेवा की, उनमें से कोई भी आपको वहाँ नहीं देखता।"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Messages"
-msgstr ""
+msgstr "संदेश"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Only members who can open your profile can write to you, and you can block anyone from a message."
-msgstr ""
+msgstr "केवल वे सदस्य जो आपकी प्रोफ़ाइल खोल सकते हैं, आपको संदेश लिख सकते हैं, और आप किसी को भी संदेश से अवरुद्ध कर सकते हैं।"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Your profile never shows your email address, which nonprofits, dates or places. Our team does not see the parts you keep for yourself."
-msgstr ""
+msgstr "आपकी प्रोफ़ाइल कभी आपका ईमेल पता नहीं दिखाती, न गैर-लाभकारी संगठन, न तारीखें और न स्थान। हमारी टीम वे भाग नहीं देखती जो आप अपने पास रखते हैं।"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "%(count)s connection"
 msgid_plural "%(count)s connections"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s संपर्क"
+msgstr[1] "%(count)s संपर्क"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "%(count)s request waits for your answer"
 msgid_plural "%(count)s requests wait for your answer"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s अनुरोध आपके उत्तर की प्रतीक्षा में है"
+msgstr[1] "%(count)s अनुरोध आपके उत्तर की प्रतीक्षा में हैं"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "%(count)s list. Only you see your lists."
 msgid_plural "%(count)s lists. Only you see your lists."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s सूची। केवल आप अपनी सूचियाँ देखते हैं।"
+msgstr[1] "%(count)s सूचियाँ। केवल आप अपनी सूचियाँ देखते हैं।"
 
 #: apps/profiles/impactkind.py
 msgid "Your year in volunteering %(year)s"
-msgstr ""
+msgstr "वर्ष %(year)s में आपका स्वयंसेवा वर्ष"
 
 #: apps/profiles/impactkind.py
 msgid "%(time)s verified in the year."
-msgstr ""
+msgstr "वर्ष में सत्यापित %(time)s।"
 
 #: apps/profiles/impactkind.py
 msgid "Your impact in %(month)s: %(time)s verified"
-msgstr ""
+msgstr "%(month)s में आपका प्रभाव: %(time)s सत्यापित"
 
 #: apps/profiles/impactkind.py
 msgid "%(hours)s h to %(fruit)s."
-msgstr ""
+msgstr "%(fruit)s तक %(hours)s घंटे।"
 
 #: apps/profiles/impactkind.py
 msgid "Your profile was viewed %(count)s times in that month (a count only)."
-msgstr ""
+msgstr "उस महीने आपकी प्रोफ़ाइल %(count)s बार देखी गई (केवल एक गिनती)।"
 
 #: apps/profiles/impactkind.py
 msgid "Your donated benefits reached %(count)s members."
-msgstr ""
+msgstr "आपके दिए गए लाभ %(count)s सदस्यों तक पहुँचे।"
 
 #: apps/profiles/impactkind.py
 msgid "A day for you: %(title)s."
-msgstr ""
+msgstr "आपके लिए एक दिन: %(title)s।"
 
 #: apps/profiles/impactkind.py
 msgid "Your monthly impact"
-msgstr ""
+msgstr "आपका मासिक प्रभाव"
 
 #: apps/profiles/impactkind.py
 msgid "At most one email a month with your verified hours, how close you are to the next fruit and one day that suits you; in December it is your Year in volunteering. Turn it off here and none is made."
-msgstr ""
+msgstr "हर महीने अधिकतम एक ईमेल, जिसमें आपके सत्यापित घंटे, अगले फ़ल से आप कितनी दूर हैं और आपके लिए उपयुक्त एक दिन होगा; दिसंबर में यह आपका स्वयंसेवा वर्ष होता है। इसे यहाँ बंद करें और कोई ईमेल नहीं भेजा जाएगा।"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Your impact"
-msgstr ""
+msgstr "आपका प्रभाव"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Only you see this. Every number comes from hours a nonprofit verified or from what the site already keeps; where nothing is kept it says Not measured."
-msgstr ""
+msgstr "यह केवल आप देखते हैं। हर संख्या उन घंटों से आती है जो किसी गैर-लाभकारी संगठन ने सत्यापित किए, या जो साइट पहले से रखती है; जहाँ कुछ नहीं रखा जाता, वहाँ लिखा है: मापा नहीं गया।"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Verified this month"
-msgstr ""
+msgstr "इस महीने सत्यापित"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Your impact fills in as hours are verified"
-msgstr ""
+msgstr "जैसे-जैसे घंटे सत्यापित होंगे, आपका प्रभाव भरता जाएगा"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Quests"
-msgstr ""
+msgstr "मिशन"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "All my quests"
-msgstr ""
+msgstr "मेरे सभी मिशन"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Views of your profile"
-msgstr ""
+msgstr "आपकी प्रोफ़ाइल के दृश्य"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Not measured"
-msgstr ""
+msgstr "मापा नहीं गया"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Views of your shared memories, reviews and recaps"
-msgstr ""
+msgstr "आपकी साझा की गई यादों, समीक्षाओं और सारांशों के दृश्य"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Members reached by benefits you gave"
-msgstr ""
+msgstr "आपके दिए लाभों से पहुँचे सदस्य"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "What the days you joined achieved"
-msgstr ""
+msgstr "जिन दिनों में आप शामिल हुए, उनसे जो हासिल हुआ"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "A day for you"
-msgstr ""
+msgstr "आपके लिए एक दिन"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Year in volunteering"
-msgstr ""
+msgstr "स्वयंसेवा वर्ष"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "First steps: %(done)s of %(total)s done."
-msgstr ""
+msgstr "प्रारंभिक चरण: %(total)s में से %(done)s पूरे।"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "%(months)s month in a row with a verified day."
 msgid_plural "%(months)s months in a row with a verified day."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "सत्यापित दिन के साथ लगातार %(months)s महीना।"
+msgstr[1] "सत्यापित दिन के साथ लगातार %(months)s महीने।"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "%(month)s this month, %(total)s in all. A count only: the site does not keep who looked."
-msgstr ""
+msgstr "इस महीने %(month)s, कुल मिलाकर %(total)s। केवल एक गिनती: साइट यह नहीं रखती कि किसने देखा।"
 
 #: apps/profiles/templates/profiles/impact.html
 msgid "Your verified hours and what they add up to."
-msgstr ""
+msgstr "आपके सत्यापित घंटे और उनका कुल योग।"
 
 #: apps/profiles/templates/profiles/impact.html
 msgid "Impact"
-msgstr ""
+msgstr "प्रभाव"
 
 #: apps/profiles/templates/profiles/impact.html
 msgid "What your verified hours add up to, in numbers you can check."
-msgstr ""
+msgstr "आपके सत्यापित घंटों का कुल योग, ऐसी संख्याओं में जिन्हें आप जाँच सकते हैं।"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Your verified volunteering, month by month."
-msgstr ""
+msgstr "आपकी सत्यापित स्वयंसेवा, महीने-दर-महीने।"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Your year so far. Only hours a nonprofit verified count."
-msgstr ""
+msgstr "आपका अब तक का वर्ष। केवल वे घंटे गिने जाते हैं जिन्हें किसी गैर-लाभकारी संगठन ने सत्यापित किया।"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Your year in verified hours."
-msgstr ""
+msgstr "सत्यापित घंटों में आपका वर्ष।"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "The year in numbers"
-msgstr ""
+msgstr "संख्याओं में वर्ष"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "No verified hours this year yet"
-msgstr ""
+msgstr "इस वर्ष अभी कोई सत्यापित घंटे नहीं"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Verified time"
-msgstr ""
+msgstr "सत्यापित समय"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Month by month"
-msgstr ""
+msgstr "महीने-दर-महीने"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Verified time in each month"
-msgstr ""
+msgstr "हर महीने का सत्यापित समय"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Month"
-msgstr ""
+msgstr "महीना"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Hours"
-msgstr ""
+msgstr "घंटे"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Time"
-msgstr ""
+msgstr "समय"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Where the hours went"
-msgstr ""
+msgstr "घंटे कहाँ गए"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Causes come from the volunteer days your hours were logged against; hours logged by hand carry none."
-msgstr ""
+msgstr "उद्देश्य उन स्वयंसेवी दिनों से आते हैं जिन पर आपके घंटे दर्ज किए गए थे; हाथ से दर्ज किए गए घंटों में कोई नहीं होता।"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Other years"
-msgstr ""
+msgstr "अन्य वर्ष"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Back to my impact"
-msgstr ""
+msgstr "मेरे प्रभाव पर वापस जाएँ"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Year in volunteering %(year)s"
-msgstr ""
+msgstr "वर्ष %(year)s में स्वयंसेवा"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Level reached (began at %(start)s)"
-msgstr ""
+msgstr "पहुँचा हुआ स्तर (%(start)s से शुरू)"
 
 #: apps/profiles/look.py
 msgid "Green"
-msgstr ""
+msgstr "हरा"
 
 #: apps/profiles/look.py
 msgid "Purple"
-msgstr ""
+msgstr "बैंगनी"
 
 #: apps/profiles/look.py
 msgid "Red"
-msgstr ""
+msgstr "लाल"
 
 #: apps/profiles/look.py
 msgid "Teal"
-msgstr ""
+msgstr "नीलहरा"
 
 #: apps/profiles/look.py
 msgid "A badge"
-msgstr ""
+msgstr "एक बैज"
 
 #: apps/profiles/lookviews.py
 msgid "That choice is not on offer. Nothing was changed."
-msgstr ""
+msgstr "वह विकल्प उपलब्ध नहीं है। कुछ भी नहीं बदला गया।"
 
 #: apps/profiles/lookviews.py
 msgid "Saved."
-msgstr ""
+msgstr "सहेज दिया गया।"
 
 #: apps/profiles/templates/profiles/_editbar.html
 msgid "Colour, order and highlight"
-msgstr ""
+msgstr "रंग, क्रम और हाइलाइट"
 
 #: apps/profiles/templates/profiles/_pin_badge.html
 msgid "Pinned"
-msgstr ""
+msgstr "पिन किया गया"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Lay out your profile"
-msgstr ""
+msgstr "अपनी प्रोफ़ाइल का लेआउट बनाएँ"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Choose a colour, an avatar, the order of the parts and one highlight. Who sees each part stays as you chose it."
-msgstr ""
+msgstr "रंग, अवतार, भागों का क्रम और एक हाइलाइट चुनें। हर भाग को कौन देखता है, वह वैसा ही रहता है जैसा आपने चुना है।"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Who sees each part"
-msgstr ""
+msgstr "हर भाग को कौन देखता है"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Colour"
-msgstr ""
+msgstr "रंग"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "The colour of your page"
-msgstr ""
+msgstr "आपके पेज का रंग"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "The site's colour"
-msgstr ""
+msgstr "साइट का रंग"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Save colour"
-msgstr ""
+msgstr "रंग सहेजें"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Avatar"
-msgstr ""
+msgstr "अवतार"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Shown where your photo goes, to whoever may see your photo"
-msgstr ""
+msgstr "वहाँ दिखाया जाता है जहाँ आपकी फ़ोटो जाती है, उन्हें जो आपकी फ़ोटो देख सकते हैं"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "My photo, or my initials"
-msgstr ""
+msgstr "मेरी फ़ोटो, या मेरे प्रारंभिक अक्षर"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Save avatar"
-msgstr ""
+msgstr "अवतार सहेजें"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Parts of your page"
-msgstr ""
+msgstr "आपके पेज के भाग"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Move a part up or down. A hidden part is seen by nobody but you, whatever its audience; show it again and it keeps the audience it had."
-msgstr ""
+msgstr "किसी भाग को ऊपर या नीचे ले जाएँ। छिपे हुए भाग को आपके अलावा कोई नहीं देखता, चाहे उसका दर्शक वर्ग कुछ भी हो; उसे फिर से दिखाएँ तो उसका पुराना दर्शक वर्ग वैसा ही रहता है।"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Only you"
-msgstr ""
+msgstr "केवल आप"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Hidden"
-msgstr ""
+msgstr "छिपा हुआ"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Pinned highlight"
-msgstr ""
+msgstr "पिन की गई हाइलाइट"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "One highlight above your page. It follows the audience of its part."
-msgstr ""
+msgstr "आपके पेज के ऊपर एक हाइलाइट। यह अपने भाग के दर्शक वर्ग का पालन करता है।"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "No highlight"
-msgstr ""
+msgstr "कोई हाइलाइट नहीं"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Earn a badge to pin it here."
-msgstr ""
+msgstr "इसे यहाँ पिन करने के लिए एक बैज अर्जित करें।"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Save highlight"
-msgstr ""
+msgstr "हाइलाइट सहेजें"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Move up<span class=\"visually-hidden\">: %(part)s</span>"
-msgstr ""
+msgstr "ऊपर ले जाएँ<span class=\"visually-hidden\">: %(part)s</span>"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Move down<span class=\"visually-hidden\">: %(part)s</span>"
-msgstr ""
+msgstr "नीचे ले जाएँ<span class=\"visually-hidden\">: %(part)s</span>"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Show<span class=\"visually-hidden\">: %(part)s</span>"
-msgstr ""
+msgstr "दिखाएँ<span class=\"visually-hidden\">: %(part)s</span>"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Hide<span class=\"visually-hidden\">: %(part)s</span>"
-msgstr ""
+msgstr "छिपाएँ<span class=\"visually-hidden\">: %(part)s</span>"
 
 #: apps/profiles/templates/profiles/profile.html
 msgid "%(part)s: hidden. Only you see this part."
-msgstr ""
+msgstr "%(part)s: छिपा हुआ। यह भाग केवल आप देखते हैं।"
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "Preview of the picture a shared link shows"
-msgstr ""
+msgstr "साझा लिंक जिस चित्र को दिखाता है, उसका पूर्वावलोकन"
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "This picture appears when your link is shared. It shows only your level and verified hours, never your name or photo."
-msgstr ""
+msgstr "यह चित्र तब दिखता है जब आपका लिंक साझा होता है। यह केवल आपका स्तर और सत्यापित स्वयंसेवा घंटे दिखाता है, कभी आपका नाम या फ़ोटो नहीं।"
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "Add to your LinkedIn profile"
-msgstr ""
+msgstr "अपनी LinkedIn प्रोफ़ाइल में जोड़ें"
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "(opens in a new tab)"
-msgstr ""
+msgstr "(नए टैब में खुलता है)"
 
 #: apps/profiles/views.py
 msgid "Better Volunteer: a level and verified volunteer hours"
-msgstr ""
+msgstr "Better Volunteer: एक स्तर और सत्यापित स्वयंसेवा घंटे"
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "Opens LinkedIn's form for adding a certification. LinkedIn may not fill it in, so you may need to type the details yourself: the Better Volunteer service record, issued by Better Volunteer, linking to your public page. The link carries that title, the month and your page's link, which anyone can already open. You decide there whether to save it."
-msgstr ""
+msgstr "LinkedIn का प्रमाणपत्र जोड़ने का फ़ॉर्म खुलता है। LinkedIn उसे अपने आप नहीं भर सकता, इसलिए विवरण आपको स्वयं लिखने पड़ सकते हैं: Better Volunteer सेवा रिकॉर्ड, जिसे Better Volunteer ने जारी किया, और जो आपके सार्वजनिक पेज से जुड़ता है। लिंक में वह शीर्षक, महीना और आपके पेज का लिंक होता है, जिसे कोई भी पहले से खोल सकता है। वहाँ आप तय करते हैं कि इसे सहेजना है या नहीं।"
 
 #: apps/profiles/avatarviews.py
 msgid "Skin tone"
-msgstr ""
+msgstr "त्वचा का रंग"
 
 #: apps/profiles/avatarviews.py
 msgid "Hair"
-msgstr ""
+msgstr "बाल"
 
 #: apps/profiles/avatarviews.py
 msgid "Face"
-msgstr ""
+msgstr "चेहरा"
 
 #: apps/profiles/avatarviews.py
 msgid "Accessories"
-msgstr ""
+msgstr "सहायक सामान"
 
 #: apps/profiles/avatarviews.py
 msgid "Background"
-msgstr ""
+msgstr "पृष्ठभूमि"
 
 #: apps/profiles/templates/profiles/avatar.html
 msgid "Build your avatar"
-msgstr ""
+msgstr "अपना अवतार बनाएँ"
 
 #: apps/profiles/templates/profiles/avatar.html
 msgid "Pick a skin tone, hair, a face, accessories and a background. The drawing is made here from open parts; no photo and no upload is needed."
-msgstr ""
+msgstr "त्वचा का रंग, बाल, चेहरा, सहायक सामान और पृष्ठभूमि चुनें। चित्र यहीं खुले भागों से बनता है; कोई फ़ोटो या अपलोड नहीं चाहिए।"
 
 #: apps/profiles/templates/profiles/avatar.html
 msgid "Your avatar"
-msgstr ""
+msgstr "आपका अवतार"
 
 #: apps/profiles/templates/profiles/avatar.html
 msgid "Your saved avatar"
-msgstr ""
+msgstr "आपका सहेजा गया अवतार"
 
 #: apps/profiles/templates/profiles/avatar.html
 msgid "You have not saved an avatar yet"
-msgstr ""
+msgstr "आपने अभी तक कोई अवतार नहीं सहेजा है"
 
 #: apps/profiles/templates/profiles/avatar.html
 msgid "It shows where your photo goes, to whoever may see your photo. The guide pose, when you choose one, comes first."
-msgstr ""
+msgstr "यह दिखाता है कि आपकी फ़ोटो कहाँ जाती है, उन्हें जो आपकी फ़ोटो देख सकते हैं। मार्गदर्शक मुद्रा, यदि आप चुनें, तो पहले आती है।"
 
 #: apps/profiles/templates/profiles/avatar.html
 msgid "Back to the layout"
-msgstr ""
+msgstr "लेआउट पर वापस जाएँ"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Build your own avatar from skin, hair, face, accessories and background"
-msgstr ""
+msgstr "त्वचा, बाल, चेहरे, सहायक सामान और पृष्ठभूमि से अपना अवतार बनाएँ"
 
 #: apps/profiles/templates/profiles/_badges.html
 msgid "Longest weekly run: %(weeks)s week in a row"
 msgid_plural "Longest weekly run: %(weeks)s weeks in a row"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "सबसे लंबा साप्ताहिक क्रम: लगातार %(weeks)s सप्ताह"
+msgstr[1] "सबसे लंबा साप्ताहिक क्रम: लगातार %(weeks)s सप्ताह"
 
 #: apps/profiles/templates/profiles/_badges.html
 msgid "Volunteer in %(weeks)s week in a row to earn %(badge)s, %(tier)s."
 msgid_plural "Volunteer in %(weeks)s weeks in a row to earn %(badge)s, %(tier)s."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(badge)s, %(tier)s पाने के लिए लगातार %(weeks)s सप्ताह स्वयंसेवा करें।"
+msgstr[1] "%(badge)s, %(tier)s पाने के लिए लगातार %(weeks)s सप्ताह स्वयंसेवा करें।"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Verified hour in all"
 msgid_plural "Verified hours in all"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "कुल मिलाकर सत्यापित घंटा"
+msgstr[1] "कुल मिलाकर सत्यापित घंटे"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Day volunteered"
 msgid_plural "Days volunteered"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "स्वयंसेवा का दिन"
+msgstr[1] "स्वयंसेवा के दिन"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Nonprofit"
 msgid_plural "Nonprofits"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "गैर-लाभकारी संगठन"
+msgstr[1] "गैर-लाभकारी संगठन"
 
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "Verified hour"
 msgid_plural "Verified hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "सत्यापित घंटा"
+msgstr[1] "सत्यापित घंटे"
 
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "Cause stamped"
 msgid_plural "Causes stamped"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "चिह्नित उद्देश्य"
+msgstr[1] "चिह्नित उद्देश्य"

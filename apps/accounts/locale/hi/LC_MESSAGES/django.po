@@ -31,7 +31,7 @@ msgstr "स्वयंसेवक"
 
 #: apps/accounts/models.py
 msgid "Nonprofit"
-msgstr "गैर-लाभकारी संस्था"
+msgstr "गैर-लाभकारी संगठन"
 
 #: apps/accounts/models.py
 msgid "Business"
@@ -459,7 +459,7 @@ msgstr "ईमेल वाले लिंक के बाद अब आपस
 
 #: apps/accounts/templates/mfa/totp/deactivate_form.html
 msgid "Turn it off"
-msgstr "बंद करें"
+msgstr "इसे बंद करें"
 
 #: apps/accounts/templates/mfa/totp/deactivate_form.html
 msgid "Keep it on"
@@ -495,64 +495,64 @@ msgstr "इसका उपयोग केवल आपके पास के 
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Privacy"
-msgstr ""
+msgstr "गोपनीयता"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Who sees each part of your profile, your connections and your lists."
-msgstr ""
+msgstr "आपकी प्रोफ़ाइल के हर हिस्से, आपके संपर्कों और आपकी सूचियों को कौन देखता है।"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Privacy settings"
-msgstr ""
+msgstr "गोपनीयता सेटिंग्स"
 
 #: apps/accounts/assisted.py
 msgid "Only owners, admins and coordinators can sign people up at the table."
-msgstr ""
+msgstr "केवल मालिक, एडमिन और समन्वयक ही मेज़ पर लोगों का साइन अप कर सकते हैं।"
 
 #: apps/accounts/assisted.py
 msgid "Type the volunteer's name."
-msgstr ""
+msgstr "स्वयंसेवक का नाम लिखें।"
 
 #: apps/accounts/assisted.py
 msgid "Signing people up at the table is switched off."
-msgstr ""
+msgstr "मेज़ पर लोगों का साइन अप बंद है।"
 
 #: apps/accounts/templates/accounts/login.html
 msgid "Request an invitation"
-msgstr ""
+msgstr "आमंत्रण का अनुरोध करें"
 
 #: apps/accounts/birthdate.py
 msgid "Day"
-msgstr ""
+msgstr "दिन"
 
 #: apps/accounts/birthdate.py
 msgid "Month"
-msgstr ""
+msgstr "महीना"
 
 #: apps/accounts/birthdate.py
 msgid "Year"
-msgstr ""
+msgstr "वर्ष"
 
 #: apps/accounts/birthdate.py
 msgid "Enter your date of birth."
-msgstr ""
+msgstr "अपनी जन्म तिथि लिखें।"
 
 #: apps/accounts/birthdate.py
 msgid "Enter a real date: the day, the month and a four digit year."
-msgstr ""
+msgstr "सही तिथि लिखें: दिन, महीना और चार अंकों का वर्ष।"
 
 #: apps/accounts/birthdate.py
 msgid "A date of birth cannot be in the future."
-msgstr ""
+msgstr "जन्म तिथि भविष्य की नहीं हो सकती।"
 
 #: apps/accounts/birthdate.py
 msgid "Better Volunteer is for people aged %(min)s and over."
-msgstr ""
+msgstr "Better Volunteer उन लोगों के लिए है जिनकी आयु %(min)s वर्ष या उससे अधिक है।"
 
 #: apps/accounts/forms.py
 msgid "Date of birth"
-msgstr ""
+msgstr "जन्म तिथि"
 
 #: apps/accounts/forms.py
 msgid "We use it only to check that you are old enough. It is never shown to other people."
-msgstr ""
+msgstr "इसका उपयोग केवल यह जाँचने के लिए होता है कि आप की आयु पर्याप्त है। इसे कभी दूसरे लोगों को नहीं दिखाया जाता।"

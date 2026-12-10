@@ -7,7 +7,7 @@ msgstr ""
 
 #: apps/hours/forms.py
 msgid "Nonprofit"
-msgstr "गैर-लाभकारी संस्था"
+msgstr "गैर-लाभकारी संगठन"
 
 #: apps/hours/forms.py
 msgid "Choose a nonprofit"
@@ -43,7 +43,7 @@ msgstr "अस्वीकृत"
 
 #: apps/hours/models.py
 msgid "Withdrawn"
-msgstr "वापस ली गईं"
+msgstr "वापस लिया गया"
 
 #: apps/hours/models.py
 msgid "Logged by hand"
@@ -235,7 +235,7 @@ msgstr "जो घंटे आपने दिए हैं उन्हें 
 
 #: apps/hours/templates/hours/mine.html
 msgid "Find a volunteer day"
-msgstr "स्वयंसेवा दिवस खोजें"
+msgstr "स्वयंसेवा दिन खोजें"
 
 #: apps/hours/templates/hours/new.html
 msgid "Your hours wait for a team member of the nonprofit to verify them. Verified hours count toward your totals."
@@ -259,7 +259,7 @@ msgstr "आपके संगठन की स्वीकृति के ब�
 
 #: apps/hours/templates/hours/queue.html
 msgid "Overdue"
-msgstr "अतिदेय"
+msgstr "अवधि से अधिक"
 
 #: apps/hours/templates/hours/queue.html
 msgid "These have waited more than a week. Please decide them first."
@@ -295,7 +295,7 @@ msgstr "अवधि"
 
 #: apps/hours/templates/hours/review.html
 msgid "Volunteer day"
-msgstr "स्वयंसेवा दिवस"
+msgstr "स्वयंसेवा दिन"
 
 #: apps/hours/templates/hours/review.html
 msgid "What they did"
@@ -399,7 +399,7 @@ msgstr "स्वचालित जांच"
 
 #: apps/hours/templates/hours/review.html
 msgid "A team member"
-msgstr "टीम का एक सदस्य"
+msgstr "एक टीम सदस्य"
 
 #: apps/hours/models.py
 msgid "Self-reported"
@@ -651,7 +651,7 @@ msgstr "शुरू"
 
 #: apps/hours/forms.py
 msgid "End"
-msgstr "समाप्ति"
+msgstr "समाप्त करें"
 
 #: apps/hours/forms.py
 msgid "An end at or before the start counts as the next day. One entry is 15 minutes to 12 hours."
@@ -881,11 +881,11 @@ msgstr[1] "%(count)s संस्थाओं के साथ"
 
 #: apps/hours/report.py
 msgid "Choose a first and a last date."
-msgstr "एक पहली और एक अंतिम तारीख चुनें।"
+msgstr "पहली और अंतिम तिथि चुनें।"
 
 #: apps/hours/report.py
 msgid "The last date comes before the first."
-msgstr "अंतिम तारीख पहली से पहले है।"
+msgstr "अंतिम तिथि पहली तिथि से पहले है।"
 
 #: apps/hours/report.py
 msgid "A report covers at most a year."
@@ -951,35 +951,35 @@ msgstr[1] "%(count)s प्रविष्टियां, कुल %(length)s�
 
 #: apps/hours/templates/hours/mine.html
 msgid "Download my verified hours (spreadsheet file)"
-msgstr ""
+msgstr "मेरे सत्यापित घंटे डाउनलोड करें (स्प्रेडशीट फ़ाइल)"
 
 #: apps/hours/models.py
 msgid "Checked in by the team"
-msgstr ""
+msgstr "टीम द्वारा चेक-इन किया गया"
 
 #: apps/hours/models.py
 msgid "Entered from the paper sheet"
-msgstr ""
+msgstr "कागज़ी शीट से दर्ज"
 
 #: apps/hours/teamentry.py
 msgid "a team member"
-msgstr ""
+msgstr "एक टीम सदस्य"
 
 #: apps/hours/teamentry.py
 msgid "Entered from the paper sheet by %(name)s."
-msgstr ""
+msgstr "%(name)s द्वारा कागज़ी शीट से दर्ज।"
 
 #: apps/hours/teamentry.py
 msgid "Entered at the team's check-in screen by %(name)s."
-msgstr ""
+msgstr "%(name)s द्वारा टीम की चेक-इन स्क्रीन पर दर्ज।"
 
 #: apps/hours/teamentry.py
 msgid "This volunteer day belongs to another organization."
-msgstr ""
+msgstr "यह स्वयंसेवा दिन किसी अन्य संगठन का है।"
 
 #: apps/hours/teamentry.py
 msgid "This person did not join the volunteer day."
-msgstr ""
+msgstr "इस व्यक्ति ने इस स्वयंसेवा दिन में भाग नहीं लिया।"
 
 #: apps/hours/templates/hours/queue.html
 msgid "Show all"

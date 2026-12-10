@@ -23,7 +23,7 @@ msgstr "यह संदेश बहुत लंबा है।"
 
 #: apps/messaging/services.py
 msgid "Choose a reason."
-msgstr "कोई कारण चुनें।"
+msgstr "कारण चुनें।"
 
 #: apps/messaging/templates/messaging/_tabs.html
 msgid "Messages"
@@ -87,7 +87,7 @@ msgstr "इस संदेश की शिकायत करें"
 
 #: apps/messaging/templates/messaging/detail.html
 msgid "Send report"
-msgstr "शिकायत भेजें"
+msgstr "रिपोर्ट भेजें"
 
 #: apps/messaging/templates/messaging/detail.html
 msgid "Blocking is private: this member is not told, and their messages simply stop reaching you."
@@ -181,7 +181,7 @@ msgstr "इस संस्था को संदेश भेजें"
 
 #: apps/messaging/templates/messaging/_link.html
 msgid "Send a message"
-msgstr "एक संदेश भेजें"
+msgstr "संदेश भेजें"
 
 #: apps/messaging/templates/messaging/compose.html
 msgid "Be kind and keep it about volunteering. If this nonprofit has not joined Better Volunteer yet, your message waits until it does, and we invite its public contact to read it. Its team can report a message or block you, and you will not be told if they do."
@@ -209,130 +209,130 @@ msgstr "आपका संदेश इस संस्था की टीम 
 
 #: apps/messaging/demand.py
 msgid "Volunteers use it to find nonprofits near them that need help."
-msgstr ""
+msgstr "स्वयंसेवक इसका उपयोग अपने निकट उन गैर-लाभकारी संगठनों को खोजने के लिए करते हैं जिन्हें सहायता चाहिए।"
 
 #: apps/messaging/demand.py
 msgid "%(count)s member near you follows %(cause)s."
 msgid_plural "%(count)s members near you follow %(cause)s."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "आपके निकट %(count)s सदस्य %(cause)s का अनुसरण करता है।"
+msgstr[1] "आपके निकट %(count)s सदस्य %(cause)s का अनुसरण करते हैं।"
 
 #: apps/messaging/outreach.py
 msgid "Volunteers can find %(name)s on Better Volunteer"
-msgstr ""
+msgstr "स्वयंसेवक Better Volunteer पर %(name)s को खोज सकते हैं"
 
 #: apps/messaging/outreach.py
 msgid "Better Volunteer is a free site where volunteers find local volunteer days and keep a record of their hours, verified by location, a QR code or the organizer."
-msgstr ""
+msgstr "Better Volunteer एक निःशुल्क साइट है, जहाँ स्वयंसेवक स्थानीय स्वयंसेवा दिन खोजते हैं और अपने घंटों का रिकॉर्ड रखते हैं, जिनकी पुष्टि स्थान, QR कोड या आयोजक द्वारा होती है।"
 
 #: apps/messaging/outreach.py
 msgid "%(name)s already has a page there, built from the public register, waiting to be claimed."
-msgstr ""
+msgstr "%(name)s का वहाँ पहले से एक पृष्ठ है, जो सार्वजनिक पंजीकरण से बना है और दावे की प्रतीक्षा में है।"
 
 #: apps/messaging/outreach.py
 msgid "To claim your page and post a first volunteer day, follow this link. We check the official register and review every claim before the page is handed over."
-msgstr ""
+msgstr "अपना पृष्ठ दावा करने और पहला स्वयंसेवा दिन पोस्ट करने के लिए यह लिंक खोलें। पृष्ठ सौंपे जाने से पहले हम आधिकारिक पंजीकरण की जाँच करते हैं और हर दावे की समीक्षा करते हैं।"
 
 #: apps/messaging/outreach.py
 msgid "This is the only email we send you, and you do not need to reply. If you would rather not have a page about %(name)s on Better Volunteer, ask for its removal here:"
-msgstr ""
+msgstr "यह केवल वह ईमेल है जो हम आपको भेजते हैं, और आपको उत्तर देने की आवश्यकता नहीं है। यदि आप नहीं चाहते कि Better Volunteer पर %(name)s के बारे में कोई पृष्ठ हो, तो इसे हटाने का अनुरोध यहाँ करें:"
 
 #: apps/messaging/templates/messaging/blocked.html
 msgid "A member"
-msgstr ""
+msgstr "एक सदस्य"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Message reports"
-msgstr ""
+msgstr "संदेश रिपोर्टें"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Staff"
-msgstr ""
+msgstr "स्टाफ़"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Open reports, oldest first. Hiding a member's sending holds every message they sent, from every recipient, the ones already sent and the ones to come. The sender sees no difference, and nothing is deleted."
-msgstr ""
+msgstr "खुली रिपोर्टें, सबसे पुरानी पहले। किसी सदस्य का भेजना छिपाने से उनके भेजे गए हर संदेश को, हर प्राप्तकर्ता के लिए, रोक दिया जाता है: जो पहले भेजे जा चुके हैं और जो आगे भेजे जाएँगे। भेजने वाले को कोई अंतर नहीं दिखता, और कुछ भी हटाया नहीं जाता।"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Open reports"
-msgstr ""
+msgstr "खुली रिपोर्टें"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Reported message"
-msgstr ""
+msgstr "रिपोर्ट किया गया संदेश"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Sender"
-msgstr ""
+msgstr "प्रेषक"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "The account was deleted."
-msgstr ""
+msgstr "खाता हटा दिया गया था।"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Reported by"
-msgstr ""
+msgstr "रिपोर्ट करने वाला"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Reported on"
-msgstr ""
+msgstr "रिपोर्ट की तारीख़"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Sending is hidden"
-msgstr ""
+msgstr "भेजना छिपा है"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Hide this member's sending"
-msgstr ""
+msgstr "इस सदस्य का भेजना छिपाएँ"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Reviewed, no action"
-msgstr ""
+msgstr "समीक्षा की गई, कोई कार्रवाई नहीं"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "No open reports."
-msgstr ""
+msgstr "कोई खुली रिपोर्ट नहीं।"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Hidden members"
-msgstr ""
+msgstr "छिपे हुए सदस्य"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Show sending again"
-msgstr ""
+msgstr "भेजना फिर से दिखाएँ"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "No member's sending is hidden."
-msgstr ""
+msgstr "किसी सदस्य का भेजना छिपा नहीं है।"
 
 #: apps/messaging/templates/messaging/conversation.html
 msgid "Conversation"
-msgstr ""
+msgstr "बातचीत"
 
 #: apps/messaging/templates/messaging/conversation.html
 msgid "Messages in this conversation"
-msgstr ""
+msgstr "इस बातचीत के संदेश"
 
 #: apps/messaging/templates/messaging/conversation.html
 msgid "No messages yet. Write the first one below."
-msgstr ""
+msgstr "अभी कोई संदेश नहीं। नीचे पहला संदेश लिखें।"
 
 #: apps/messaging/templates/messaging/conversation.html
 msgid "You blocked this member, so you cannot write to them here."
-msgstr ""
+msgstr "आपने इस सदस्य को अवरुद्ध किया है, इसलिए आप यहाँ उन्हें नहीं लिख सकते।"
 
 #: apps/messaging/templates/messaging/conversation.html
 msgid "Your reply"
-msgstr ""
+msgstr "आपका उत्तर"
 
 #: apps/messaging/templates/messaging/conversation.html
 msgid "Send"
-msgstr ""
+msgstr "भेजें"
 
 #: apps/messaging/templates/messaging/conversation.html
 msgid "Conversation with %(name)s"
-msgstr ""
+msgstr "%(name)s के साथ बातचीत"
 
 #: apps/messaging/templates/messaging/detail.html
 msgid "Open the conversation"
-msgstr ""
+msgstr "बातचीत खोलें"
