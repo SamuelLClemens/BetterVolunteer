@@ -8,6 +8,7 @@ from django.core import mail
 from django.db import IntegrityError
 
 from apps.accounts.models import User
+from apps.accounts.tests.conftest import BORN
 
 LOGIN, JOIN = "/en/login/", "/en/join/"
 VERIFY = "/en/accounts/confirm-email/"
@@ -53,7 +54,7 @@ def test_the_login_code_page_posts_only_to_the_login_code_url_and_cancel(client,
 def test_the_email_verification_page_posts_only_to_the_confirm_email_url_and_cancel(
     client, invited
 ):
-    response = client.post(JOIN, {"email": invited, "door": "member", "confirm_age": "on"})
+    response = client.post(JOIN, {"email": invited, "door": "member", "confirm_age": "on", **BORN})
     page = client.get(response["Location"])
     assert form_targets(page)[0] == {VERIFY, CANCEL}
     assert LOGIN_CODE not in page.content.decode()

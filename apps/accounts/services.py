@@ -107,6 +107,7 @@ def export_data(user):
             "started_as": user.start,
             "city": user.city,
             "country": user.country,
+            "date_of_birth": user.birth_date.isoformat() if user.birth_date else None,
             "confirmed_18_plus": user.adult_confirmed_at.isoformat()
             if user.adult_confirmed_at
             else None,

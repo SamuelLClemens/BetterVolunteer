@@ -12,3 +12,12 @@ Moved out of `docs/HANDOFF.md` on 2026-11-05 so that no session reads it at star
 ## Assisted members (P2; `data/paper.json` `assisted_enabled`, OFF, items 492 and 493)
 - `assisted.create` (a team member at the table screen): `AssistedMember` (add-only), a user with an unusable password and an address `m-<random>@assisted.bettervolunteer.invalid`, a card and a sign-up. The consent wording and its version (`CONSENT_VERSION`) are in `assisted.py`; change the text only with a new version.
 - `mailguard.py` is installed in `AccountsConfig.ready`: every mail backend drops `.invalid` recipients, so no sender can mail an assisted member; the allauth adapter also returns early for such an address. Test: `apps/checkin/tests/test_p2.py`.
+
+## Date of birth (BVA-16; `data/age.json` `teens_enabled`, OFF, item 623)
+- Sign-up asks a date (`birthdate.BirthDateField`: three labelled boxes, `bday-day`, `bday-month`, `bday-year`, number keypad) and keeps the 18+ tick. Required, in `forms.JoinFields`, so the passkey sign-up has it too. Errors: missing, not a real date (31 February, two digit year, before 120 years ago), in the future, under the limit. The date is never put into an error text.
+- Stored: `User.birth_date`, one nullable date (migration 0006 only adds it; accounts from before have none and stay adults by their tick). Read by `age.is_minor` (and `quests.minors.is_minor`, which the other minors checks call), by the person's own export (`services.export_data`, `date_of_birth`) and nowhere else: not the admin, no page, no log, no address. Deleting the account deletes it. A test scans the templates and modules for any other reader.
+- Today is the visitor's market day (`age.today_here`), not UTC. Age counts whole years; a leap day counts from 1 March.
+- Switch OFF (shipped): only 18 and over join, the tick is required (also by the browser), exactly as before. Switch ON (not for a session): from `teen_min_age` (16) a person joins without the tick, `adult_confirmed_at` stays empty, and `is_minor` is true; nothing else about a minor is decided here (each feature keeps its own minors switch and item). The date of someone under the limit is refused either way.
+- Open for the owner and counsel (item 623): full date or only the year, how long to keep it, 16 and 17 in the US and Israel, the wording of the help line under the boxes. Nothing asks existing accounts for a date (a later slice, if wanted).
+- The migration is proved on PostgreSQL in CI by `tests/test_age_migration.py` (apply and reverse with an old account in place).
+

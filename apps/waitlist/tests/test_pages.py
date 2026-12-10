@@ -5,6 +5,7 @@ import re
 import pytest
 from django.test import override_settings
 
+from apps.accounts.tests.conftest import BORN
 from apps.waitlist.models import Entry
 
 JOIN, LIST = "/en/join/", "/en/waitlist/"
@@ -21,7 +22,7 @@ def test_the_join_page_offers_the_list_with_the_door(client, door):
 @pytest.mark.django_db
 def test_a_turned_away_address_can_be_carried_to_the_list_in_a_post_and_never_in_a_url(client):
     page = client.post(
-        JOIN, {"email": "stranger@example.com", "door": "business", "confirm_age": "on"}
+        JOIN, {"email": "stranger@example.com", "door": "business", "confirm_age": "on", **BORN}
     )
     html = page.content.decode()
     assert "open by invitation" in html and "Join the waiting list with this address" in html

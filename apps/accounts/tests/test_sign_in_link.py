@@ -10,6 +10,7 @@ from django.utils import timezone
 
 from apps.accounts import links
 from apps.accounts.models import SignInLink, User
+from apps.accounts.tests.conftest import BORN
 
 LOGIN, JOIN = "/en/login/", "/en/join/"
 
@@ -101,7 +102,9 @@ def test_join_with_an_existing_address_sends_a_way_in_not_a_missing_code(client,
     from apps.accounts.models import Invitation
 
     Invitation.objects.create(email=member_email)
-    response = client.post(JOIN, {"email": member_email, "door": "member", "confirm_age": "on"})
+    response = client.post(
+        JOIN, {"email": member_email, "door": "member", "confirm_age": "on", **BORN}
+    )
     assert response.status_code == 302
     assert len(mail.outbox) == 1
     path = link_in(mail.outbox[0])

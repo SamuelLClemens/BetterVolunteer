@@ -47,6 +47,7 @@ Every number in a data file still marked DRAFT is one of: an OWNER_SET product c
 | File | Why no source applies |
 |---|---|
 | `about.json` | Holds no numbers: the About and contact switches and slots the owner fills. Items tied to law are legal questions for counsel (Omer Hanegbi or Omri Siri), not sourced here. |
+| `age.json` | The teen switch (OFF) and the youngest age for it are the owner's product choices of 2026-12-08; they state no outside fact. What age a person may join at, and with whose consent, is a legal question for counsel (Omer Hanegbi or Omri Siri), not sourced here. |
 | `analytics.json` | Limits, caps, switches and wording the owner chose for this feature; it states no outside fact. |
 | `app.json` | Limits, caps, switches and wording the owner chose for this feature; it states no outside fact. |
 | `audience.json` | Limits, caps, switches and wording the owner chose for this feature; it states no outside fact. |

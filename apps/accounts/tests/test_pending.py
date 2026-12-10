@@ -4,6 +4,7 @@ import pytest
 from django.core import mail
 
 from apps.accounts.models import User
+from apps.accounts.tests.conftest import BORN
 
 LOGIN, JOIN = "/en/login/", "/en/join/"
 VERIFY = "/en/accounts/confirm-email/"
@@ -13,7 +14,9 @@ EXPIRED = 601  # the code lives 600 seconds
 
 
 def join(client, email, **extra):
-    return client.post(JOIN, {"email": email, "door": "member", "confirm_age": "on", **extra})
+    return client.post(
+        JOIN, {"email": email, "door": "member", "confirm_age": "on", **BORN, **extra}
+    )
 
 
 def request_login_code(client, email):
@@ -263,7 +266,8 @@ def test_joining_with_a_passkey_still_reaches_the_passkey_step_after_the_code(
     client, invited, code_sent
 ):
     response = client.post(
-        "/en/accounts/signup/passkey/", {"email": invited, "door": "member", "confirm_age": "on"}
+        "/en/accounts/signup/passkey/",
+        {"email": invited, "door": "member", "confirm_age": "on", **BORN},
     )
     assert response["Location"] == VERIFY
     response = client.post(VERIFY, {"code": code_sent()})

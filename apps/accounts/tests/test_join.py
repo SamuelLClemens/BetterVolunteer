@@ -4,12 +4,13 @@ import pytest
 from django.core import mail
 
 from apps.accounts.models import User
+from apps.accounts.tests.conftest import BORN
 
 JOIN = "/en/join/"
 
 
 def join(client, email="ada@example.com", door="member", age=True, **extra):
-    data = {"email": email, "door": door, **extra}
+    data = {"email": email, "door": door, **BORN, **extra}
     if age:
         data["confirm_age"] = "on"
     return client.post(JOIN, data)
@@ -82,7 +83,13 @@ def test_a_member_lands_on_the_member_home(client, invited, code_sent):
 def test_next_returns_to_the_page_that_asked(client, invited, code_sent):
     response = client.post(
         JOIN,
-        {"email": invited, "door": "member", "confirm_age": "on", "next": "/en/opportunities/"},
+        {
+            "email": invited,
+            "door": "member",
+            "confirm_age": "on",
+            **BORN,
+            "next": "/en/opportunities/",
+        },
     )
     response = client.post(response["Location"], {"code": code_sent()})
     assert response["Location"] == "/en/opportunities/"

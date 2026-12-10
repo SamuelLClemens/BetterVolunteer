@@ -1,0 +1,6 @@
+{
+  "_status": "DRAFT: founder to confirm",
+  "_about": "Slice BVA-16 (owner decision of 2026-12-08: sign-up asks a date of birth and keeps the 18+ tick; the rules for 16 and 17 year olds stay 18+ until the owner signs). teens_enabled is the switch (OFF): with it OFF sign-up admits only people aged 18 and over and behaves exactly as before the date was asked. With it ON a person aged teen_min_age to 17 may also join, without the 18+ tick, and is a minor everywhere an age is read (apps/accounts/age.py). Do not switch ON before the owner signs and every feature that has a minors switch has its answer (docs/PLAN.md items 86, 145, 362). Questions about the age of consent, a parent's consent and how long the date is kept go to Omer Hanegbi or Omri Siri (docs/COUNSEL-LIST.md).",
+  "teens_enabled": false,
+  "teen_min_age": 16
+}

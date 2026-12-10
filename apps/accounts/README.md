@@ -21,3 +21,4 @@
 - Email wording → `templates/account/email/*.txt` (the base greeting is `base_message.txt`; the link email is `login_code_message.txt`).
 - Production email → `MAILERS` in `config/settings/prod.py` reads `DJANGO_EMAIL_HOST`, `_PORT`, `_USER`, `_PASSWORD` (slice A2 supplies them).
 - Assisted members (P2): `assisted.py`, `mailguard.py`; notes in NOTES.md.
+- Date of birth (BVA-16): Join asks day, month and year (`birthdate.py`, `User.birth_date`, empty for older accounts) beside the 18+ tick; `age.py` holds the rule and the OFF switch `teens_enabled` (`data/age.json`) for 16 and 17; notes: NOTES.md "Date of birth".

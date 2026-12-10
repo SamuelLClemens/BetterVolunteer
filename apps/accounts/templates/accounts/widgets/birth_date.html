@@ -1,0 +1,2 @@
+{# The date-of-birth boxes: day, month, year, each with its own visible label; the group's legend is drawn by accounts/_fields.html. #}
+<div class="birthdate">{% for sub in widget.subwidgets %}<div class="birthdate-part"><label for="{{ sub.attrs.id }}">{{ sub.label }}</label>{% include sub.template_name with widget=sub %}</div>{% endfor %}</div>
