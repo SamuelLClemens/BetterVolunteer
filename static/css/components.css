@@ -238,7 +238,7 @@ a.card:hover,
   color: var(--text-muted);
 }
 
-.empty a {
+.empty a:not(.btn) {
   color: var(--link);
   font-weight: 700;
 }

@@ -100,3 +100,17 @@ def test_no_button_on_an_ended_day(client, org, wa_on):
     day = make_day(org, starts_at=timezone.now() - timedelta(days=5))
     body = client.get(reverse("events:detail", kwargs={"pk": day.pk})).content.decode()
     assert "wa.me" not in body
+
+
+def test_the_day_button_comes_after_the_facts_and_the_roles(client, org, wa_on):
+    """BVA-06: a visitor deciding whether to join reads the details first; the invitation to a friend follows them, in the day's own column."""
+    day = make_day(org)
+    body = client.get(reverse("events:detail", kwargs={"pk": day.pk})).content.decode()
+    assert body.index('id="details-title"') < body.index("wa-invite-day")
+    assert 'class="section wa-invite day-body"' in body
+
+
+def test_the_home_button_comes_after_now_and_next(client, volunteer, wa_on):
+    client.force_login(volunteer)
+    body = client.get(reverse("home:index")).content.decode()
+    assert body.index("Invite via WhatsApp") > body.index("Now")

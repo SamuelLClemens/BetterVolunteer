@@ -5,7 +5,7 @@
   {% for name, value in kept %}{% if name != "tab" %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endif %}{% endfor %}
   <fieldset class="find-group">
     <legend>{% translate "Where" %}</legend>
-    <div class="filters-grid">
+    <div class="filters-grid find-where">
       <div class="field"><label for="f-near">{% if market == "US" %}{% translate "ZIP code or city" %}{% else %}{% translate "City" %}{% endif %}</label><input id="f-near" type="text" name="near" value="{{ find.typed }}" maxlength="80" autocomplete="postal-code"></div>
       <div class="field"><label for="f-within">{% translate "Distance" %}</label><select id="f-within" name="within">{% for value, label in find.radius_choices %}<option value="{{ value }}"{% if value == find.within|stringformat:"d" %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
     </div>

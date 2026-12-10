@@ -37,6 +37,12 @@
   color: var(--text-muted);
 }
 
+/* A volunteer is asked for five answers, not seven: the organisation's name and register number show only when the person joins as a nonprofit or a business. A browser without :has() shows both, as before. */
+.waitlist form:has(#id_door option[value="member"]:checked) .field:has(#id_org_name),
+.waitlist form:has(#id_door option[value="member"]:checked) .field:has(#id_org_number) {
+  display: none;
+}
+
 .wl-keep h2 {
   font-size: var(--fs-1);
 }
