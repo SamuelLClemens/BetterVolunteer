@@ -10,6 +10,148 @@ Every outside connection (keys, buckets, providers, feeds) is listed with its st
 2. The session makes one pull request that changes only the values listed, records the owner's decision under the legal item in `docs/PLAN.md`, and runs the checks.
 3. The owner merges the pull request. The session then verifies the live site after the next deploy (once a day at 04:23 UTC, or by hand: `docs/OPS.md`).
 
+## Decision pack: every OFF switch and what unblocks it (BVA-19, counted 2026-12-10)
+
+Read this table first. Each row is one switch that is OFF in the code today. Nothing here is decided or recommended: the table names the open decision and who takes it. This is information only, not legal, tax or financial advice; a legal, consent, tax or contract point goes to Omer Hanegbi or Omri Siri, and the owner signs off.
+
+**Count (read from the code, not from the tables below):** 104 switches in `data/*.json` are `false`, plus 3 environment switches that default to OFF, so **107 rows**. Both numbers match the rows of the table. How it was counted:
+
+```bash
+python3 - <<'PY'
+import json, glob
+def walk(o, p=""):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            yield from walk(v, p + ("." if p else "") + k)
+    else:
+        yield p, o
+n = 0
+for f in sorted(glob.glob("data/*.json")):
+    for p, v in walk(json.load(open(f))):
+        l = p.split(".")[-1]
+        if v is False and (l.endswith("enabled") or l in ("structured_data", "money_donations_open") or p == "good_for.teens" or p.startswith("moments.")):
+            n += 1
+print(n)
+PY
+```
+
+- Not counted: settings that are not switches (`chat_links_allowed`, `door_only`, `contact.form`, the `enrichment.json` flags that are `true`).
+- The "Built and held" table further down has 93 rows (some cover several switches, one is an environment value). Three code switches were missing from them and are flagged here: `bridge.json` `map_enabled`, `bridge.json` `mirror_enabled` and `external_feeds.json` `partner_il_enabled`. Rows that are `true` in the code stay in the "On" table and are not in this one.
+- Each "unblocks" cell names the numbered items in `docs/PLAN.md` (legal items and owner questions). Where no item exists the cell says so; no blocker was guessed.
+- Pending: the age slice (BVA-16) adds one more switch row. It is not in this table yet; add it here when it lands.
+
+Who decides: **Owner** = the owner alone. **Counsel; owner signs off** = Omer Hanegbi or Omri Siri answer the legal point, the owner signs off. **Owner; legal part** = both, in that order.
+
+| # | Switch | Turns on | Default in code | One decision that unblocks it | Who decides | Neutral note |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | `data/about.json` `about.enabled` | The About page | `false` | Owner supplies a mission, a named person and an address; legal item 42 | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Page text waits on the owner's content. |
+| 2 | `data/about.json` `contact.enabled` | The Contact page | `false` | Same content as About; legal item 42 | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Shares the `data/about.json` content gap. |
+| 3 | `data/app.json` `offline_card_enabled` | Offline page shows the member's next volunteer day from a cache on the phone | `false` | Legal items 390 and 391 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | The cache is per member and no release clears it. |
+| 4 | `data/belonging.json` `recaps_enabled` | A private recap after each check-out (SO2) | `false` | Legal items 208 to 211; owner answers 218 to 222 | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Kudos and the calm list read it. |
+| 5 | `data/belonging.json` `kudos_enabled` | Fixed-list kind words between two people met on a day (SO2) | `false` | Legal items 208 and 212; owner answer 219 | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Needs `recaps_enabled`. |
+| 6 | `data/belonging.json` `chat_enabled` | Chat for the people signed up to one day (SO2) | `false` | Legal items 208, 213 and 214; owner answer 218 | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Messages are deleted after 30 days. |
+| 7 | `data/belonging.json` `follows_enabled` | Follow a nonprofit (SO2) | `false` | Legal item 215; owner answers 220 and 221 | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | The nonprofit sees no follower and no count. |
+| 8 | `data/belonging.json` `going_enabled` | Show connections which days a member is going to (SO2) | `false` | Legal item 216 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Shows a number, never names. |
+| 9 | `data/belonging.json` `calm_enabled` | A calm list of what is new in 14 days (SO2) | `false` | Legal items 210, 211, 215 and 217; owner answer 220 | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Reads the other SO2 switches; with them off their items are missing. |
+| 10 | `data/belonging.json` `minors_enabled` | Lets members under 18 use SO2 parts | `false` | Legal item 86 (a); no age band exists yet | Counsel (Omer Hanegbi or Omri Siri); owner signs off | `is_minor` says nobody is a minor today. |
+| 11 | `data/benefits.json` `enabled` | Benefit engine: offers wall, claim, allocation, ledger (G4, G4a, G5) | `false` | Legal items 14 and 154 to 158; daily `allocate_benefits` job; voucher counter (D3) | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Needs `vouchers_enabled` with it, or claimed units go back unused. |
+| 12 | `data/benefits.json` `pool_enabled` | Donate and the Community Pool (G6) | `false` | Legal items 159 to 162; needs `enabled` | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | A unit already in the pool still returns to its business while OFF. |
+| 13 | `data/benefits.json` `vouchers_enabled` | Show a claimed unit and record it once (D3) | `false` | Legal items 450 to 454 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Does not need `enabled`. |
+| 14 | `data/bridge.json` `map_enabled` | World map door on the Countries page | `false` | Owner decision; no legal item recorded; `docs/map-door-design.md` | Owner | A pull request turns it on; false is the rollback. |
+| 15 | `data/bridge.json` `mirror_enabled` | A one-country site redirects to the other country's host for its objects | `false` | Owner decision; the other country's host must be live; no legal item recorded | Owner | Only on a `BV_COUNTRY` site. |
+| 16 | `data/business_page.json` `images_enabled` | Business logo and banner (BZ1) | `false` | Legal item 163 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Staff may hide a picture. |
+| 17 | `data/business_page.json` `contact_enabled` | Business public email and phone (BZ1) | `false` | Legal item 164 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Fields appear only while ON. |
+| 18 | `data/business_page.json` `directory_enabled` | Directory of businesses that give back (BZ1) | `false` | Legal item 165; owner decides on a menu item | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Menu item is not built. |
+| 19 | `data/business_page.json` `tiers_enabled` | Supporter, Partner, Champion labels (BZ1) | `false` | Legal item 166; owner sets the DRAFT numbers | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Shows the word only, never a count. |
+| 20 | `data/business_page.json` `sticker_enabled` | Printable window sticker (BZ1) | `false` | Legal item 167 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Carries a QR code of the business page. |
+| 21 | `data/business_page.json` `growth_enabled` | Growth numbers for a business team (BZ3) | `false` | Legal items 168 and 173 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Figures under 10 people read "Fewer than 10". |
+| 22 | `data/company.json` `join_enabled` | Join a company team by work email (BZ2) | `false` | Legal items 174 and 181; staff check each domain | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | The address is never kept. |
+| 23 | `data/company.json` `team_enabled` | Company team numbers (BZ2) | `false` | Legal items 90, 175 and 179 | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Counts only; under 10 hidden. |
+| 24 | `data/company.json` `public_enabled` | Public team volunteering on the business page (BZ2) | `false` | Legal item 176 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Shows only from 10 colleagues. |
+| 25 | `data/company.json` `team_days_enabled` | Team days: a business asks a nonprofit to take colleagues (BZ2) | `false` | Legal item 177 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Accepting holds no places. |
+| 26 | `data/company.json` `grants_enabled` | Volunteer grants pledged per verified hour (BZ2) | `false` | Legal items 152, 178 and 180 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | The site never holds or moves money. |
+| 27 | `data/credentials.json` `issue_enabled` | Signed Open Badges credentials (PS1) | `false` | Legal items 370, 374 to 376; country private key in the environment | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Nothing is issued without the key. |
+| 28 | `data/credentials.json` `recognition_enabled` | Recognise the other country's credential (PS1) | `false` | Legal items 371 and 375 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Benefits by tier are not built. |
+| 29 | `data/credentials.json` `verify_enabled` | People who are not members open a Public credential address (PS1) | `false` | Legal item 372 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Member and audience choice still apply. |
+| 30 | `data/credentials.json` `minors_enabled` | Credentials for members under 18 (PS1) | `false` | Legal items 373 and 86; no age band exists | Counsel (Omer Hanegbi or Omri Siri); owner signs off | `is_minor` says nobody is a minor today. |
+| 31 | `data/crews.json` `crews_enabled` | Crews of 2 to 12 members (SO1) | `false` | Legal items 86 (a), 192, 197 to 201, 203; owner answers 204 to 207 | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | No menu item or home card is built. |
+| 32 | `data/crews.json` `buddy_enabled` | Bring a buddy: hold one place for a friend (SO1) | `false` | Legal items 197, 200, 202, 203; owner answers 204 to 207 | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Does not need `crews_enabled`. |
+| 33 | `data/drafts.json` `enabled` | Hidden DRAFT About, Terms and Privacy pages (BV-L1) | `false` | Owner edits and signs the drafts; legal item 42 | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Not reviewed by a lawyer. |
+| 34 | `data/explainer.json` `enabled` | 70 second animated scenes on the About page (TR3) | `false` | Legal items 290 to 293; About content and the guide character | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | The scenes describe parts that are OFF or not built. |
+| 35 | `data/external_feeds.json` `partner_il_enabled` | Israel partner events feed slot (OF3) | `false` | A partner's written approval and its feed address (`docs/partner-feed.md`) | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | The address is empty; the provider never runs. |
+| 36 | `data/find.json` `good_for.teens` | Teen filter on Find | `false` | Legal item 115 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Owner set it OFF on 2026-11-19. |
+| 37 | `data/gethelp.json` `services_enabled` | Services listed on a nonprofit's page (NP3) | `false` | Legal items 91 (a), 182 to 185, 187 | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Listings carry "not checked by Better Volunteer". |
+| 38 | `data/gethelp.json` `search_enabled` | Get help search (NP3) | `false` | Items 91 (b), 184 to 186, 188; confirm both crisis lines | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Needs `services_enabled` too. |
+| 39 | `data/giving.json` `pledges_enabled` | Business giving pledges (BZ4) | `false` | Legal items 560, 561, 574, 575; owner answers 576, 577, 580 | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Other giving switches need it. |
+| 40 | `data/giving.json` `grants_enabled` | Free items and services offers (BZ5) | `false` | Legal items 562, 573, 575; founder confirms `grant_days` | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Needs `pledges_enabled` and the benefit engine. |
+| 41 | `data/giving.json` `discount_totals_enabled` | Discount total pledges (BZ7) | `false` | Legal items 565 and 578; owner answer 576 | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Needs `pledges_enabled`. Stated, never verified. |
+| 42 | `data/giving.json` `donation_pledges_enabled` | Donation pledge record (BZ8a) | `false` | Legal items 566 to 568; owner answer 579 | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Nothing is paid through the site. |
+| 43 | `data/giving.json` `gift_amounts_enabled` | Gift card amount (BZ6) | `false` | Legal items 563, 564, 580; owner sets `cash_yearly_cap` | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Cap is null, so nothing reaches a member. |
+| 44 | `data/giving.json` `donation_pay_enabled` | Paying a donation (BZ8b) | `false` | Legal items 569, 587 to 589; a registered payment provider; `docs/DONATE.md` | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | No provider is registered in the code. |
+| 45 | `data/goals.json` `enabled` | Community goals thermometer (GM2) | `false` | Legal items 230, 232 and 233 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Starts again on the 1st of each month. |
+| 46 | `data/identity.json` `in_person_enabled` | In-person identity check by a team member (ID1) | `false` | Legal items 19, 510 to 518, item 514 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Records the team member's name, no number or image. |
+| 47 | `data/identity.json` `moments.cash_benefit` | Identity check required before a cash benefit (ID1) | `false` | Legal items 510 to 518; a slice that asks for the check | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | No slice asks yet. |
+| 48 | `data/identity.json` `moments.public_photo` | Identity check required before a public photo (ID1) | `false` | Legal items 510 to 518; a slice that asks for the check | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | No slice asks yet. |
+| 49 | `data/identity.json` `moments.team_role` | Identity check required for a team role (ID1) | `false` | Legal items 510 to 518; a slice that asks for the check | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | No slice asks yet. |
+| 50 | `data/identity.json` `moments.after_report` | Identity check required after a report (ID1) | `false` | Legal items 510 to 518; a slice that asks for the check | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | No slice asks yet. |
+| 51 | `data/impact.json` `donate_enabled` | Donate button on the Impact page (DN1) | `false` | Legal item 153: entity registered, payment review, an https `donate_url` | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Owner ruled no hour has a money value (item 554). |
+| 52 | `data/impact_panel.json` `views_enabled` | Profile view totals (IM1) | `false` | Legal items 151 (a), 251 to 253 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | No viewer, address or cookie is stored. |
+| 53 | `data/impact_panel.json` `reach_enabled` | Members reached by benefits a donor gave (IM1) | `false` | Legal items 254 and 159 to 162; needs `pool_enabled` | Counsel (Omer Hanegbi or Omri Siri); owner signs off | A count of 1 shows. |
+| 54 | `data/impact_panel.json` `digest_enabled` | Monthly impact email (IM1) | `false` | Legal items 151 (b), 250, 252, 255 to 258 | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Rides on the daily job `notify_openings`. |
+| 55 | `data/jobs.json` `structured_data` | JobPosting structured data for paid job openings | `false` | Legal item 137 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Volunteer days carry Event data with no switch. |
+| 56 | `data/legal.json` `terms.enabled` | Terms page | `false` | Counsel's name and approval date recorded in the data; legal item 42 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | The code refuses without them. |
+| 57 | `data/legal.json` `privacy.enabled` | Privacy notice page | `false` | Counsel's name and approval date recorded in the data; legal item 42 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | The code refuses without them. |
+| 58 | `data/legal.json` `accessibility.enabled` | Accessibility statement page | `false` | Counsel's name and approval date recorded in the data; legal item 42 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | The code refuses without them. |
+| 59 | `data/launch.json` `money_donations_open` | The site takes money donations; Donate shows to visitors (G6) | `false` | Entity registered and a payment review; legal items 153 and 569 | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | One of four layers of the pay gate (`docs/DONATE.md`). |
+| 60 | `data/mascot.json` `il_globe.enabled` | Europe, Africa and Middle East globe for the Israeli instance | `false` | Owner item 440 | Owner | The US site never changes. |
+| 61 | `data/memories.json` `journal_enabled` | Private journal at `/memories/` (JR1) | `false` | Legal items 150 (c) and 334 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Entries are in Download my data. |
+| 62 | `data/memories.json` `photos_enabled` | Photos in the journal (JR1) | `false` | Legal items 150 (a), 150 (b), 330; private image storage | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Photos are re-encoded with no location data. |
+| 63 | `data/memories.json` `sharing_enabled` | Sharing a journal entry with chosen audiences (JR1) | `false` | Legal items 331, 332, 335, 336 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | A shared entry carries a Report link. |
+| 64 | `data/memories.json` `year_ago_enabled` | Home card "one year ago today" (JR1) | `false` | Legal item 333 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Shown only to the member. |
+| 65 | `data/memories.json` `minors_enabled` | Journal for members under 18 (JR1) | `false` | Legal items 150 (b) and 86; no age band exists | Counsel (Omer Hanegbi or Omri Siri); owner signs off | `is_minor` says nobody is a minor today. |
+| 66 | `data/paper.json` `card_print_enabled` | Printed card with a team check page (P1) | `false` | Legal item 490 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | The wallet pass needs this switch too. |
+| 67 | `data/paper.json` `team_scan_enabled` | Team scan at the table screen (P2) | `false` | Legal item 491 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Team member verifies the hours. |
+| 68 | `data/paper.json` `assisted_enabled` | Team signs up a person with no email (P2) | `false` | Legal items 492 and 493 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Works at the table screen. |
+| 69 | `data/professional.json` `view_enabled` | Others may open a member's professional page (G11) | `false` | Legal item 350 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | The member's own page is always ON. |
+| 70 | `data/professional.json` `recommendations_enabled` | Recommendations on the professional side (G11) | `false` | Legal item 351 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Words, first name and role; never the nonprofit. |
+| 71 | `data/professional.json` `record_link_enabled` | Member-made record link (G11) | `false` | Legal items 352 to 355 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | The link expires and can be revoked. |
+| 72 | `data/profile_share.json` `card_enabled` | Generated link-preview picture for a public profile (C10b) | `false` | Legal items 537 and 540 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | No name or photo on the card. |
+| 73 | `data/profile_share.json` `linkedin_enabled` | LinkedIn Add to profile link (C10b) | `false` | Legal items 539 and 541; owner tests the link signed in | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | LinkedIn documents no parameter names. |
+| 74 | `data/proposals.json` `enabled` | Day proposals (EV1) | `false` | Legal items 602 to 608; host and risk statements are placeholders | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Needs a claimed nonprofit to host. |
+| 75 | `data/quests.json` `minors_enabled` | Quests for members under 18 (GM1) | `false` | Legal items 86 and 145; no age band exists | Counsel (Omer Hanegbi or Omri Siri); owner signs off | `is_minor` says nobody is a minor today. |
+| 76 | `data/quests.json` `share_enabled` | Share card and links on the level-up page (GM1) | `false` | Legal item 144 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Never for a member under 18. |
+| 77 | `data/quests.json` `next_day_enabled` | "Your next day" email (V2) | `false` | Legal item 620 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Rides on the daily job `notify_openings`. |
+| 78 | `data/ratings.json` `volunteer_ratings_enabled` | Ratings of volunteers and red flags (RT1) | `false` | Legal items 6, 16, 109, 189 to 193; owner answers 194 to 196; `purge_ratings` job; an age band | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Flags end after 24 months. |
+| 79 | `data/registry_lists.json` `lists.nces_schools.enabled` | US schools register list | `false` | Licence line in `docs/RESEARCH.md` section 7; legal items 51 to 54 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | One of four lists. |
+| 80 | `data/registry_lists.json` `lists.imls_libraries.enabled` | US libraries register list | `false` | Licence line in `docs/RESEARCH.md` section 7; legal items 51 to 54 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | One of four lists. |
+| 81 | `data/registry_lists.json` `lists.il_authorities.enabled` | Israeli authorities register list | `false` | Licence line in `docs/RESEARCH.md` section 7; legal items 51 to 54 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | One of four lists. |
+| 82 | `data/registry_lists.json` `lists.il_schools.enabled` | Israeli schools register list | `false` | Licence line in `docs/RESEARCH.md` section 7; legal items 51 to 54 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | One of four lists. |
+| 83 | `data/responses.json` `badge_enabled` | Public "Usually replies within" line (N1) | `false` | Legal item 601 and the owner's decision | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Shows only from 10 answers in 90 days. |
+| 84 | `data/revenue.json` `ads_enabled` | Sponsor slots | `false` | Legal items 67 and 71 to 73; a sponsor and a price | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | No sponsor and no price yet. |
+| 85 | `data/revenue.json` `adfree_enabled` | Ad-free membership | `false` | Legal items 68 and 70; a price and a payment provider | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | No price and no provider set. |
+| 86 | `data/revenue.json` `sponsored_days_enabled` | Sponsored volunteer days (BZ3) | `false` | Legal items 169 and 171; each nonprofit's agreement | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Needs `ads_enabled`. |
+| 87 | `data/revenue.json` `sponsored_quests_enabled` | Sponsored quests (BZ3) | `false` | Legal items 170 and 171 | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Needs `ads_enabled`. |
+| 88 | `data/revenue.json` `sponsored_goals_enabled` | Sponsored community goals (GM2) | `false` | Legal items 231 and 171 | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Needs `goals.enabled` and `ads_enabled`. |
+| 89 | `data/safety.json` `restrictions_enabled` | Posting limit on a member (E3b) | `false` | Legal items 530 to 534 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | While ON a limited member's entries are refused. |
+| 90 | `data/seo.json` `structured_data` | Site-wide Organization and WebSite structured data | `false` | Owner decision; ask counsel if in doubt; no legal item recorded | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | No person, street, email or social account. |
+| 91 | `data/socials.json` `socials_enabled` | After-good socials (SO3) | `false` | Legal items 358, 359, 363 to 367, 369 | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Two rows below depend on it. |
+| 92 | `data/socials.json` `alcohol_enabled` | Socials that serve alcohol (SO3) | `false` | Legal item 360 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Needs `socials_enabled`. |
+| 93 | `data/socials.json` `sponsored_enabled` | A sponsored line on a social (SO3) | `false` | Legal items 361 and 368 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Never shown to a minor. |
+| 94 | `data/socials.json` `minors_enabled` | Socials for members under 18 (SO3) | `false` | Legal items 86, 192, 197, 362; no age band exists | Counsel (Omer Hanegbi or Omri Siri); owner signs off | `is_minor` says nobody is a minor today. |
+| 95 | `data/status.json` `reminders_enabled` | Status reminders (S2) | `false` | Legal items 550 to 553; S1 (current and outdated hours) live first | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Job `remind_status` is scheduled only once ON. |
+| 96 | `data/supply.json` `enabled` | Invitations to nonprofits by email (SU1) | `false` | Legal items 125 to 128 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Sends email to nonprofits. |
+| 97 | `data/talent.json` `employer_search_enabled` | Employers find members who are open to work (TL1) | `false` | Legal items 147, 430, 432 to 438 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Never ratings, flags or reliability. |
+| 98 | `data/talent.json` `nonprofit_search_enabled` | Nonprofits find and invite members (TL1) | `false` | Legal items 148, 431 to 438 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Invitations are capped per week. |
+| 99 | `data/volunteers.json` `embed_enabled` | Widget, badge and share links (NP2) | `false` | Legal item 135 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Lets other sites frame the card. |
+| 100 | `data/volunteers.json` `demand_enabled` | Demand insight: members near a nonprofit (NP2) | `false` | Legal item 136 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | Counts under 10 people never show. |
+| 101 | `data/waivers.json` `enabled` | Nonprofit waivers accepted before joining (C14) | `false` | Legal items 470 to 478 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | No guardian acceptance is built. |
+| 102 | `data/wallet.json` `google_enabled` | Google Wallet pass for the member card (D6) | `false` | Legal items 583 to 586; issuer account and three environment values; printed card switch | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Information pack in `docs/WALLET.md`. |
+| 103 | `data/wallet.json` `apple_enabled` | Apple Wallet pass (D6) | `false` | Legal item 586; a paid Apple developer account; code not written | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Reserved: no code exists. |
+| 104 | `data/whatsapp_invites.json` `enabled` | Free WhatsApp invitation links (WA1) | `false` | Legal item 600 | Counsel (Omer Hanegbi or Omri Siri); owner signs off | No phone number or contact is read or stored. |
+| 105 | `BV_NONPROFIT_OPEN` (environment) | Nonprofit sign-up before volunteers (L8a) | `0` (OFF) | Legal item 55; owner set the repository variable and deploy | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Default `0` (read in `config/settings/base.py`). Owner decided ON on 2026-11-17; not yet set. |
+| 106 | `BV_INVITE_ONLY` (environment) | Sign-up for everyone (set to 0) | `1` (invitation only) | Owner decision; metro readiness report; no legal item recorded | Owner | Default `1` (invitation only), read in `config/settings/base.py`; OFF means sign-up stays invitation only. |
+| 107 | `BV_IDENTITY_PROVIDER` (environment) | Identity check through the provider (ID1) | unset (OFF) | Legal items 19, 510 to 518; provider account and three secrets | Owner; legal part: counsel (Omer Hanegbi or Omri Siri), owner signs off | Default unset (`apps/identity/config.py`); with it unset no request leaves. |
+
 ## On
 
 | Item | Switch | Legal items | Status |
