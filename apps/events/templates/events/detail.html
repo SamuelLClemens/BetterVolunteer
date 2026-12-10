@@ -28,7 +28,6 @@
 {% proposal_panel event %}
 {% belonging_panel event %}
 {% social_panel event %}
-{% wa_invite_day event %}
 {% if not event.org.is_approved %}<p class="day-notice" role="status">{% translate "Only your team can see this page until your organization is approved." %}</p>{% endif %}
 {% if ready_to_join and user.is_authenticated and open and not event.is_full %}<p class="day-notice" role="status">{% translate "You are signed in. Tap Join to take your place." %}</p>{% endif %}
 {% if joined and open %}<p class="day-notice" role="status">{% translate "You are signed up for this day." %}</p>{% endif %}
@@ -51,6 +50,8 @@
 </section>{% endif %}
 
 {% if rows %}{% include "events/_roles.html" %}{% endif %}
+
+{% wa_invite_day event %}
 
 {% if can_leave %}<section class="section day-body" aria-labelledby="leave-title">
   <h2 id="leave-title">{% translate "Your sign-up" %}</h2>

@@ -137,3 +137,21 @@
 .find-save {
   margin-block-start: var(--s-5);
 }
+
+/* On a phone the first screen is the search: place and distance share a row, and the two buttons share the next, so the first result starts higher. */
+@media (max-width: 640px) {
+  .find-where {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .find-form .near-actions {
+    flex-wrap: nowrap;
+  }
+
+  .find-form .near-actions .btn {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    padding-inline: var(--s-3);
+    white-space: nowrap;
+  }
+}

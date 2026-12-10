@@ -8,9 +8,9 @@
 {% block content %}
 {% include "home/_profile.html" %}
 {% include "home/_invites.html" %}
-{% wa_invite_site %}
 {% if home.is_new %}{% include "home/_welcome.html" %}{% endif %}
 {% include "home/_now_next.html" %}
+{% wa_invite_site %}
 {% if journey %}{% include "quests/_home_card.html" %}{% endif %}
 {% year_ago_card %}
 {% include "home/_left.html" %}
