@@ -79,7 +79,7 @@ msgstr "नया"
 
 #: apps/notify/templates/notify/_notice.html
 msgid "Open"
-msgstr "खुला"
+msgstr "खोलें"
 
 #: apps/notify/templates/notify/_notice.html
 msgid "Mark as read"
@@ -221,280 +221,280 @@ msgstr[1] "%(place)s में %(count)s स्वयंसेवा दिव�
 
 #: apps/notify/endorsekinds.py
 msgid "%(org)s offered you an endorsement"
-msgstr ""
+msgstr "%(org)s ने आपको एक अनुशंसा प्रस्तावित की है"
 
 #: apps/notify/endorsekinds.py
 msgid "Read it, then accept it to show it on your public profile, or hide it. Nothing is shown unless you accept."
-msgstr ""
+msgstr "इसे पढ़ें, फिर अपनी सार्वजनिक प्रोफ़ाइल पर दिखाने के लिए स्वीकार करें, या छिपाएँ। आपके स्वीकार किए बिना कुछ नहीं दिखाया जाता।"
 
 #: apps/notify/endorsekinds.py
 msgid "An endorsement offered to you"
-msgstr ""
+msgstr "आपको प्रस्तावित एक अनुशंसा"
 
 #: apps/notify/endorsekinds.py
 msgid "When a nonprofit you volunteered with offers or changes an endorsement."
-msgstr ""
+msgstr "जब कोई गैर-लाभकारी संगठन, जिसके लिए आपने स्वयंसेवा की है, अनुशंसा प्रस्तावित या बदलता है।"
 
 #: apps/notify/rolekinds.py
 msgid "You are confirmed as %(role)s for %(title)s"
-msgstr ""
+msgstr "आपकी %(title)s के लिए %(role)s के रूप में पुष्टि हो गई है"
 
 #: apps/notify/rolekinds.py
 msgid "%(org)s has a place for you. Open the day to see where and when, or to leave it if your plans changed."
-msgstr ""
+msgstr "%(org)s के पास आपके लिए स्थान है। कहाँ और कब, यह देखने के लिए दिन खोलें, या यदि आपकी योजना बदल गई हो तो इसे छोड़ें।"
 
 #: apps/notify/rolekinds.py
 msgid "%(org)s could not take you as %(role)s this time"
-msgstr ""
+msgstr "%(org)s इस बार आपको %(role)s के रूप में नहीं ले सका"
 
 #: apps/notify/rolekinds.py
 msgid "Other days and roles are open. You can look for another one."
-msgstr ""
+msgstr "अन्य दिन और भूमिकाएँ खुली हैं। आप कोई और खोज सकते हैं।"
 
 #: apps/notify/rolekinds.py
 msgid "%(role)s needs your skills"
-msgstr ""
+msgstr "%(role)s को आपके कौशल की आवश्यकता है"
 
 #: apps/notify/rolekinds.py
 msgid "%(org)s asks for: %(skills)s. Open the day to read about the role and join it."
-msgstr ""
+msgstr "%(org)s माँगता है: %(skills)s। भूमिका के बारे में पढ़ने और उसमें शामिल होने के लिए दिन खोलें।"
 
 #: apps/notify/rolekinds.py
 msgid "An answer about a role you asked for"
-msgstr ""
+msgstr "आपके माँगे गए भूमिका का उत्तर"
 
 #: apps/notify/rolekinds.py
 msgid "When a nonprofit confirms or declines you, or a place opens on a waiting list."
-msgstr ""
+msgstr "जब कोई गैर-लाभकारी संगठन आपकी पुष्टि करता है या अस्वीकार करता है, या प्रतीक्षा सूची में कोई स्थान खुलता है।"
 
 #: apps/notify/rolekinds.py
 msgid "A role that needs your skills"
-msgstr ""
+msgstr "आपके कौशल की आवश्यकता वाली भूमिका"
 
 #: apps/notify/rolekinds.py
 msgid "When a nonprofit near you adds a role asking for a skill you declared. At most two a day, and only if you turned skill alerts on in your profile."
-msgstr ""
+msgstr "जब आपके निकट कोई गैर-लाभकारी संगठन ऐसी भूमिका जोड़ता है जो आपके घोषित कौशल को माँगती है। प्रतिदिन अधिकतम दो, और केवल तब जब आपने अपनी प्रोफ़ाइल में कौशल सूचनाएँ चालू की हों।"
 
 #: apps/notify/findkinds.py
 msgid "New: %(titles)s."
-msgstr ""
+msgstr "नया: %(titles)s।"
 
 #: apps/notify/findkinds.py
 msgid "New opportunities that match a search you saved"
-msgstr ""
+msgstr "आपकी सहेजी गई खोज से मेल खाने वाले नए अवसर"
 
 #: apps/notify/findkinds.py
 msgid "A daily or weekly digest for each search you saved on the Find page, only when something new matches, and at most two a day in all. Every email has a link that stops that search at once."
-msgstr ""
+msgstr "खोज पृष्ठ पर आपकी सहेजी गई हर खोज के लिए दैनिक या साप्ताहिक सारांश, केवल तब जब कुछ नया मेल खाए, और कुल मिलाकर प्रतिदिन अधिकतम दो। हर ईमेल में उस खोज को तुरंत रोकने का लिंक होता है।"
 
 #: apps/notify/findkinds.py
 msgid "%(count)d new volunteer opportunity matches your saved search"
 msgid_plural "%(count)d new volunteer opportunities match your saved search"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "आपकी सहेजी गई खोज से %(count)d नया स्वयंसेवा अवसर मेल खाता है"
+msgstr[1] "आपकी सहेजी गई खोज से %(count)d नए स्वयंसेवा अवसर मेल खाते हैं"
 
 #: apps/notify/findkinds.py
 msgid "And %(n)d more."
 msgid_plural "And %(n)d more."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "और %(n)d अधिक।"
+msgstr[1] "और %(n)d अधिक।"
 
 #: apps/notify/templates/notify/email/notice.txt
 msgid "Stop these emails with one click:"
-msgstr ""
+msgstr "एक क्लिक से ये ईमेल बंद करें:"
 
 #: apps/notify/messagekinds.py
 msgid "New message"
-msgstr ""
+msgstr "नया संदेश"
 
 #: apps/notify/messagekinds.py
 msgid "Someone wrote to you on Better Volunteer. Sign in to read the message."
-msgstr ""
+msgstr "किसी ने Better Volunteer पर आपको लिखा है। संदेश पढ़ने के लिए साइन इन करें।"
 
 #: apps/notify/messagekinds.py
 msgid "New messages"
-msgstr ""
+msgstr "नए संदेश"
 
 #: apps/notify/messagekinds.py
 msgid "When someone writes to you: at most one email a day."
-msgstr ""
+msgstr "जब कोई आपको लिखता है: प्रतिदिन अधिकतम एक ईमेल।"
 
 #: apps/notify/connectkinds.py
 msgid "Someone asked to connect"
-msgstr ""
+msgstr "किसी ने जुड़ने का अनुरोध किया"
 
 #: apps/notify/connectkinds.py
 msgid "A member asked to connect with you on Better Volunteer. Sign in to answer."
-msgstr ""
+msgstr "एक सदस्य ने Better Volunteer पर आपसे जुड़ने का अनुरोध किया है। उत्तर देने के लिए साइन इन करें।"
 
 #: apps/notify/connectkinds.py
 msgid "Connection requests"
-msgstr ""
+msgstr "संपर्क अनुरोध"
 
 #: apps/notify/connectkinds.py
 msgid "When someone asks to connect with you: at most one email a day."
-msgstr ""
+msgstr "जब कोई आपसे जुड़ने का अनुरोध करता है: प्रतिदिन अधिकतम एक ईमेल।"
 
 #: apps/notify/ratingkinds.py
 msgid "A nonprofit recorded something about you"
-msgstr ""
+msgstr "एक गैर-लाभकारी संगठन ने आपके बारे में कुछ दर्ज किया है"
 
 #: apps/notify/ratingkinds.py
 msgid "Open it to read it and answer it, or to ask Better Volunteer staff to review it. Nobody else can see it."
-msgstr ""
+msgstr "इसे पढ़ने और उत्तर देने के लिए खोलें, या Better Volunteer के स्टाफ़ से इसकी समीक्षा का अनुरोध करने के लिए। कोई और इसे नहीं देख सकता।"
 
 #: apps/notify/ratingkinds.py
 msgid "Staff decided your request for a review"
-msgstr ""
+msgstr "स्टाफ़ ने समीक्षा के लिए आपके अनुरोध पर निर्णय लिया है"
 
 #: apps/notify/ratingkinds.py
 msgid "Open it to read what they decided and why."
-msgstr ""
+msgstr "उन्होंने क्या और क्यों तय किया, यह पढ़ने के लिए इसे खोलें।"
 
 #: apps/notify/ratingkinds.py
 msgid "A record about you"
-msgstr ""
+msgstr "आपके बारे में एक रिकॉर्ड"
 
 #: apps/notify/ratingkinds.py
 msgid "When a nonprofit records or changes a rating or red flag about you."
-msgstr ""
+msgstr "जब कोई गैर-लाभकारी संगठन आपके बारे में कोई रेटिंग या रेड फ़्लैग दर्ज या बदलता है।"
 
 #: apps/notify/ratingkinds.py
 msgid "A decision on your request for a review"
-msgstr ""
+msgstr "समीक्षा के लिए आपके अनुरोध पर एक निर्णय"
 
 #: apps/notify/ratingkinds.py
 msgid "When staff decide your request to review a record."
-msgstr ""
+msgstr "जब स्टाफ़ किसी रिकॉर्ड की समीक्षा के आपके अनुरोध पर निर्णय लेता है।"
 
 #: apps/notify/crewkinds.py
 msgid "Your crew signed up for a day"
-msgstr ""
+msgstr "आपके दल ने एक दिन के लिए साइन अप किया"
 
 #: apps/notify/crewkinds.py
 msgid "%(crew)s signed up for %(title)s. A place is held for you for up to %(hours)s hours: open the day to take it. If you do nothing, the place goes back to everyone else."
-msgstr ""
+msgstr "%(crew)s ने %(title)s के लिए साइन अप किया है। आपके लिए %(hours)s घंटे तक एक स्थान रोका गया है: इसे लेने के लिए दिन खोलें। यदि आप कुछ नहीं करते, तो स्थान सभी के लिए फिर से उपलब्ध हो जाएगा।"
 
 #: apps/notify/crewkinds.py
 msgid "The place you held for a friend on %(title)s was not taken in time and is free again."
-msgstr ""
+msgstr "%(title)s पर एक मित्र के लिए आपके रोके गए स्थान को समय पर नहीं लिया गया और वह फिर से खाली है।"
 
 #: apps/notify/crewkinds.py
 msgid "The place held for you on %(title)s was not taken in time and is free again."
-msgstr ""
+msgstr "%(title)s पर आपके लिए रोका गया स्थान समय पर नहीं लिया गया और वह फिर से खाली है।"
 
 #: apps/notify/crewkinds.py
 msgid "A held place lapsed"
-msgstr ""
+msgstr "रोका गया स्थान समाप्त हो गया"
 
 #: apps/notify/crewkinds.py
 msgid "Your friend took the place"
-msgstr ""
+msgstr "आपके मित्र ने स्थान ले लिया"
 
 #: apps/notify/crewkinds.py
 msgid "%(name)s took the place you held on %(title)s."
-msgstr ""
+msgstr "%(name)s ने %(title)s पर आपके रोके गए स्थान को ले लिया है।"
 
 #: apps/notify/crewkinds.py
 msgid "A place held by your crew"
-msgstr ""
+msgstr "आपके दल द्वारा रोका गया स्थान"
 
 #: apps/notify/crewkinds.py
 msgid "When a crew you are in signs up for a day and holds a place for you."
-msgstr ""
+msgstr "जब वह दल, जिसमें आप हैं, एक दिन के लिए साइन अप करता है और आपके लिए स्थान रोकता है।"
 
 #: apps/notify/crewkinds.py
 msgid "When a place held for you, or one you held for a friend, was not taken in time."
-msgstr ""
+msgstr "जब आपके लिए रोका गया स्थान, या मित्र के लिए आपके द्वारा रोका गया स्थान, समय पर नहीं लिया गया।"
 
 #: apps/notify/crewkinds.py
 msgid "When a friend takes the place you held for them."
-msgstr ""
+msgstr "जब कोई मित्र उनके लिए आपके रोके गए स्थान को लेता है।"
 
 #: apps/notify/belongingkinds.py
 msgid "Your recap is ready"
-msgstr ""
+msgstr "आपका सारांश तैयार है"
 
 #: apps/notify/belongingkinds.py
 msgid "You checked out of %(title)s. See what the day came to."
-msgstr ""
+msgstr "आपने %(title)s से चेक-आउट किया है। देखें कि दिन कितना रहा।"
 
 #: apps/notify/belongingkinds.py
 msgid "Your recap of a day"
-msgstr ""
+msgstr "एक दिन का आपका सारांश"
 
 #: apps/notify/belongingkinds.py
 msgid "When you check out of a volunteer day and its recap is ready."
-msgstr ""
+msgstr "जब आप किसी स्वयंसेवा दिन से चेक-आउट करते हैं और उसका सारांश तैयार हो जाता है।"
 
 #: apps/notify/socialkinds.py
 msgid "Your crew is asked to a social"
-msgstr ""
+msgstr "आपके दल को एक सामाजिक मिलन के लिए आमंत्रित किया गया है"
 
 #: apps/notify/socialkinds.py
 msgid "%(business)s hosts a social after %(title)s. %(crew)s is asked: open the day to see when and where, and to answer."
-msgstr ""
+msgstr "%(business)s, %(title)s के बाद एक सामाजिक मिलन की मेज़बानी करता है। %(crew)s को आमंत्रित किया गया है: कब और कहाँ, यह देखने और उत्तर देने के लिए दिन खोलें।"
 
 #: apps/notify/socialkinds.py
 msgid "A social your crew is asked to"
-msgstr ""
+msgstr "एक सामाजिक मिलन जिसके लिए आपके दल को आमंत्रित किया गया है"
 
 #: apps/notify/socialkinds.py
 msgid "When someone in a crew you are in asks the crew to a social after a day you were on."
-msgstr ""
+msgstr "जब उस दल में से कोई, जिसमें आप हैं, किसी दिन के बाद दल को एक सामाजिक मिलन के लिए आमंत्रित करता है, जिसमें आप शामिल थे।"
 
 #: apps/notify/statuskinds.py
 msgid "Your recent hours already keep you Active. Thank you."
-msgstr ""
+msgstr "आपके हाल के घंटे आपको पहले से सक्रिय रखते हैं। धन्यवाद।"
 
 #: apps/notify/statuskinds.py
 msgid "Your Active membership runs until %(day)s"
-msgstr ""
+msgstr "आपकी सक्रिय सदस्यता %(day)s तक चलती है"
 
 #: apps/notify/statuskinds.py
 msgid "Your Active membership ended today"
-msgstr ""
+msgstr "आपकी सक्रिय सदस्यता आज समाप्त हो गई"
 
 #: apps/notify/statuskinds.py
 msgid "Your %(fruit)s is safe until %(day)s. Eight verified hours bring Active back and keep it. Your hours stay in your history."
-msgstr ""
+msgstr "आपका %(fruit)s %(day)s तक सुरक्षित है। आठ सत्यापित घंटे सक्रिय स्थिति वापस लाते हैं और उसे बनाए रखते हैं। आपके घंटे आपके इतिहास में बने रहते हैं।"
 
 #: apps/notify/statuskinds.py
 msgid "Your %(fruit)s is safe until %(day)s"
-msgstr ""
+msgstr "आपका %(fruit)s %(day)s तक सुरक्षित है"
 
 #: apps/notify/statuskinds.py
 msgid "Your %(fruit)s changes on %(day)s"
-msgstr ""
+msgstr "आपका %(fruit)s %(day)s को बदलेगा"
 
 #: apps/notify/statuskinds.py
 msgid "Your hours stay in your history either way."
-msgstr ""
+msgstr "किसी भी स्थिति में आपके घंटे आपके इतिहास में बने रहते हैं।"
 
 #: apps/notify/statuskinds.py
 msgid "Your Active membership"
-msgstr ""
+msgstr "आपकी सक्रिय सदस्यता"
 
 #: apps/notify/statuskinds.py
 msgid "A month before Active ends, and on the day it ends."
-msgstr ""
+msgstr "सक्रिय सदस्यता समाप्त होने से एक महीने पहले, और जिस दिन यह समाप्त होती है उस दिन।"
 
 #: apps/notify/statuskinds.py
 msgid "Your fruit level"
-msgstr ""
+msgstr "आपका फ़ल स्तर"
 
 #: apps/notify/statuskinds.py
 msgid "Six months and one month before your fruit starts to fade, and before each step."
-msgstr ""
+msgstr "आपका फ़ल मुरझाने लगने से छह महीने और एक महीने पहले, और हर चरण से पहले।"
 
 #: apps/notify/statuskinds.py
 msgid "%(count)s hour before %(day)s keeps your %(fruit)s."
 msgid_plural "%(count)s hours before %(day)s keeps your %(fruit)s."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s घंटा, %(day)s से पहले आपका %(fruit)s सुरक्षित रखता है।"
+msgstr[1] "%(count)s घंटे, %(day)s से पहले आपका %(fruit)s सुरक्षित रखते हैं।"
 
 #: apps/notify/statuskinds.py
 msgid "%(count)s more verified hour before %(day)s keeps you Active. Your hours and your fruit stay yours either way."
 msgid_plural "%(count)s more verified hours before %(day)s keep you Active. Your hours and your fruit stay yours either way."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s और सत्यापित घंटा %(day)s से पहले आपको सक्रिय रखेगा। किसी भी स्थिति में आपके घंटे और आपका फ़ल आपके ही रहते हैं।"
+msgstr[1] "%(count)s और सत्यापित घंटे %(day)s से पहले आपको सक्रिय रखेंगे। किसी भी स्थिति में आपके घंटे और आपका फ़ल आपके ही रहते हैं।"

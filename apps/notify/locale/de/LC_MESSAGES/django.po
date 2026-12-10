@@ -79,7 +79,7 @@ msgstr "Neu"
 
 #: apps/notify/templates/notify/_notice.html
 msgid "Open"
-msgstr "Offen"
+msgstr "Öffnen"
 
 #: apps/notify/templates/notify/_notice.html
 msgid "Mark as read"
@@ -221,280 +221,280 @@ msgstr[1] "%(count)s Einsatztage sind in %(place)s offen. Wählen Sie einen aus 
 
 #: apps/notify/endorsekinds.py
 msgid "%(org)s offered you an endorsement"
-msgstr ""
+msgstr "%(org)s hat Ihnen eine Empfehlung angeboten"
 
 #: apps/notify/endorsekinds.py
 msgid "Read it, then accept it to show it on your public profile, or hide it. Nothing is shown unless you accept."
-msgstr ""
+msgstr "Lesen Sie sie und nehmen Sie sie an, um sie auf Ihrem öffentlichen Profil anzuzeigen, oder blenden Sie sie aus. Nichts wird angezeigt, solange Sie nicht annehmen."
 
 #: apps/notify/endorsekinds.py
 msgid "An endorsement offered to you"
-msgstr ""
+msgstr "Eine Ihnen angebotene Empfehlung"
 
 #: apps/notify/endorsekinds.py
 msgid "When a nonprofit you volunteered with offers or changes an endorsement."
-msgstr ""
+msgstr "Wenn eine gemeinnützige Organisation, bei der Sie sich engagiert haben, eine Empfehlung anbietet oder ändert."
 
 #: apps/notify/rolekinds.py
 msgid "You are confirmed as %(role)s for %(title)s"
-msgstr ""
+msgstr "Sie sind als %(role)s für %(title)s bestätigt"
 
 #: apps/notify/rolekinds.py
 msgid "%(org)s has a place for you. Open the day to see where and when, or to leave it if your plans changed."
-msgstr ""
+msgstr "%(org)s hat einen Platz für Sie. Öffnen Sie den Tag, um Ort und Zeit zu sehen, oder verlassen Sie ihn, wenn sich Ihre Pläne geändert haben."
 
 #: apps/notify/rolekinds.py
 msgid "%(org)s could not take you as %(role)s this time"
-msgstr ""
+msgstr "%(org)s konnte Sie diesmal nicht als %(role)s aufnehmen"
 
 #: apps/notify/rolekinds.py
 msgid "Other days and roles are open. You can look for another one."
-msgstr ""
+msgstr "Andere Tage und Rollen sind offen. Sie können nach einer anderen suchen."
 
 #: apps/notify/rolekinds.py
 msgid "%(role)s needs your skills"
-msgstr ""
+msgstr "%(role)s benötigt Ihre Fähigkeiten"
 
 #: apps/notify/rolekinds.py
 msgid "%(org)s asks for: %(skills)s. Open the day to read about the role and join it."
-msgstr ""
+msgstr "%(org)s sucht: %(skills)s. Öffnen Sie den Tag, um mehr über die Rolle zu lesen und ihr beizutreten."
 
 #: apps/notify/rolekinds.py
 msgid "An answer about a role you asked for"
-msgstr ""
+msgstr "Eine Antwort zu einer Rolle, die Sie angefragt haben"
 
 #: apps/notify/rolekinds.py
 msgid "When a nonprofit confirms or declines you, or a place opens on a waiting list."
-msgstr ""
+msgstr "Wenn eine gemeinnützige Organisation Sie bestätigt oder ablehnt oder ein Platz auf einer Warteliste frei wird."
 
 #: apps/notify/rolekinds.py
 msgid "A role that needs your skills"
-msgstr ""
+msgstr "Eine Rolle, die Ihre Fähigkeiten benötigt"
 
 #: apps/notify/rolekinds.py
 msgid "When a nonprofit near you adds a role asking for a skill you declared. At most two a day, and only if you turned skill alerts on in your profile."
-msgstr ""
+msgstr "Wenn eine gemeinnützige Organisation in Ihrer Nähe eine Rolle hinzufügt, die eine von Ihnen angegebene Fähigkeit sucht. Höchstens zwei am Tag, und nur wenn Sie Fähigkeitshinweise in Ihrem Profil eingeschaltet haben."
 
 #: apps/notify/findkinds.py
 msgid "New: %(titles)s."
-msgstr ""
+msgstr "Neu: %(titles)s."
 
 #: apps/notify/findkinds.py
 msgid "New opportunities that match a search you saved"
-msgstr ""
+msgstr "Neue Gelegenheiten, die zu einer gespeicherten Suche passen"
 
 #: apps/notify/findkinds.py
 msgid "A daily or weekly digest for each search you saved on the Find page, only when something new matches, and at most two a day in all. Every email has a link that stops that search at once."
-msgstr ""
+msgstr "Eine tägliche oder wöchentliche Übersicht zu jeder Suche, die Sie auf der Seite Finden gespeichert haben, nur wenn etwas Neues passt, und insgesamt höchstens zwei am Tag. Jede E-Mail enthält einen Link, der diese Suche sofort beendet."
 
 #: apps/notify/findkinds.py
 msgid "%(count)d new volunteer opportunity matches your saved search"
 msgid_plural "%(count)d new volunteer opportunities match your saved search"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)d neue Freiwilligen-Gelegenheit passt zu Ihrer gespeicherten Suche"
+msgstr[1] "%(count)d neue Freiwilligen-Gelegenheiten passen zu Ihrer gespeicherten Suche"
 
 #: apps/notify/findkinds.py
 msgid "And %(n)d more."
 msgid_plural "And %(n)d more."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Und %(n)d weitere."
+msgstr[1] "Und %(n)d weitere."
 
 #: apps/notify/templates/notify/email/notice.txt
 msgid "Stop these emails with one click:"
-msgstr ""
+msgstr "Diese E-Mails mit einem Klick beenden:"
 
 #: apps/notify/messagekinds.py
 msgid "New message"
-msgstr ""
+msgstr "Neue Nachricht"
 
 #: apps/notify/messagekinds.py
 msgid "Someone wrote to you on Better Volunteer. Sign in to read the message."
-msgstr ""
+msgstr "Jemand hat Ihnen auf Better Volunteer geschrieben. Melden Sie sich an, um die Nachricht zu lesen."
 
 #: apps/notify/messagekinds.py
 msgid "New messages"
-msgstr ""
+msgstr "Neue Nachrichten"
 
 #: apps/notify/messagekinds.py
 msgid "When someone writes to you: at most one email a day."
-msgstr ""
+msgstr "Wenn Ihnen jemand schreibt: höchstens eine E-Mail am Tag."
 
 #: apps/notify/connectkinds.py
 msgid "Someone asked to connect"
-msgstr ""
+msgstr "Jemand möchte sich verbinden"
 
 #: apps/notify/connectkinds.py
 msgid "A member asked to connect with you on Better Volunteer. Sign in to answer."
-msgstr ""
+msgstr "Ein Mitglied möchte sich auf Better Volunteer mit Ihnen verbinden. Melden Sie sich an, um zu antworten."
 
 #: apps/notify/connectkinds.py
 msgid "Connection requests"
-msgstr ""
+msgstr "Verbindungsanfragen"
 
 #: apps/notify/connectkinds.py
 msgid "When someone asks to connect with you: at most one email a day."
-msgstr ""
+msgstr "Wenn jemand sich mit Ihnen verbinden möchte: höchstens eine E-Mail am Tag."
 
 #: apps/notify/ratingkinds.py
 msgid "A nonprofit recorded something about you"
-msgstr ""
+msgstr "Eine gemeinnützige Organisation hat etwas über Sie erfasst"
 
 #: apps/notify/ratingkinds.py
 msgid "Open it to read it and answer it, or to ask Better Volunteer staff to review it. Nobody else can see it."
-msgstr ""
+msgstr "Öffnen Sie es, um es zu lesen und zu beantworten, oder um das Team von Better Volunteer um eine Prüfung zu bitten. Niemand sonst kann es sehen."
 
 #: apps/notify/ratingkinds.py
 msgid "Staff decided your request for a review"
-msgstr ""
+msgstr "Das Team hat über Ihren Antrag auf Prüfung entschieden"
 
 #: apps/notify/ratingkinds.py
 msgid "Open it to read what they decided and why."
-msgstr ""
+msgstr "Öffnen Sie es, um zu lesen, was entschieden wurde und warum."
 
 #: apps/notify/ratingkinds.py
 msgid "A record about you"
-msgstr ""
+msgstr "Ein Eintrag über Sie"
 
 #: apps/notify/ratingkinds.py
 msgid "When a nonprofit records or changes a rating or red flag about you."
-msgstr ""
+msgstr "Wenn eine gemeinnützige Organisation eine Bewertung oder einen Warnhinweis über Sie erfasst oder ändert."
 
 #: apps/notify/ratingkinds.py
 msgid "A decision on your request for a review"
-msgstr ""
+msgstr "Eine Entscheidung zu Ihrem Antrag auf Prüfung"
 
 #: apps/notify/ratingkinds.py
 msgid "When staff decide your request to review a record."
-msgstr ""
+msgstr "Wenn das Team über Ihren Antrag auf Prüfung eines Eintrags entscheidet."
 
 #: apps/notify/crewkinds.py
 msgid "Your crew signed up for a day"
-msgstr ""
+msgstr "Ihre Crew hat sich für einen Tag eingetragen"
 
 #: apps/notify/crewkinds.py
 msgid "%(crew)s signed up for %(title)s. A place is held for you for up to %(hours)s hours: open the day to take it. If you do nothing, the place goes back to everyone else."
-msgstr ""
+msgstr "%(crew)s hat sich für %(title)s eingetragen. Ein Platz wird für Sie bis zu %(hours)s Stunden reserviert: Öffnen Sie den Tag, um ihn zu übernehmen. Wenn Sie nichts tun, geht der Platz zurück an alle anderen."
 
 #: apps/notify/crewkinds.py
 msgid "The place you held for a friend on %(title)s was not taken in time and is free again."
-msgstr ""
+msgstr "Der Platz, den Sie für eine Freundin oder einen Freund bei %(title)s reserviert hatten, wurde nicht rechtzeitig übernommen und ist wieder frei."
 
 #: apps/notify/crewkinds.py
 msgid "The place held for you on %(title)s was not taken in time and is free again."
-msgstr ""
+msgstr "Der für Sie bei %(title)s reservierte Platz wurde nicht rechtzeitig übernommen und ist wieder frei."
 
 #: apps/notify/crewkinds.py
 msgid "A held place lapsed"
-msgstr ""
+msgstr "Ein reservierter Platz ist verfallen"
 
 #: apps/notify/crewkinds.py
 msgid "Your friend took the place"
-msgstr ""
+msgstr "Ihre Freundin oder Ihr Freund hat den Platz übernommen"
 
 #: apps/notify/crewkinds.py
 msgid "%(name)s took the place you held on %(title)s."
-msgstr ""
+msgstr "%(name)s hat den Platz übernommen, den Sie bei %(title)s reserviert hatten."
 
 #: apps/notify/crewkinds.py
 msgid "A place held by your crew"
-msgstr ""
+msgstr "Ein Platz, der von Ihrer Crew reserviert wurde"
 
 #: apps/notify/crewkinds.py
 msgid "When a crew you are in signs up for a day and holds a place for you."
-msgstr ""
+msgstr "Wenn sich eine Crew, in der Sie sind, für einen Tag einträgt und einen Platz für Sie reserviert."
 
 #: apps/notify/crewkinds.py
 msgid "When a place held for you, or one you held for a friend, was not taken in time."
-msgstr ""
+msgstr "Wenn ein für Sie reservierter Platz oder einer, den Sie für eine Freundin oder einen Freund reserviert hatten, nicht rechtzeitig übernommen wurde."
 
 #: apps/notify/crewkinds.py
 msgid "When a friend takes the place you held for them."
-msgstr ""
+msgstr "Wenn eine Freundin oder ein Freund den Platz übernimmt, den Sie für sie oder ihn reserviert hatten."
 
 #: apps/notify/belongingkinds.py
 msgid "Your recap is ready"
-msgstr ""
+msgstr "Ihr Rückblick ist fertig"
 
 #: apps/notify/belongingkinds.py
 msgid "You checked out of %(title)s. See what the day came to."
-msgstr ""
+msgstr "Sie haben sich bei %(title)s ausgecheckt. Sehen Sie, was der Tag gebracht hat."
 
 #: apps/notify/belongingkinds.py
 msgid "Your recap of a day"
-msgstr ""
+msgstr "Ihr Rückblick auf einen Tag"
 
 #: apps/notify/belongingkinds.py
 msgid "When you check out of a volunteer day and its recap is ready."
-msgstr ""
+msgstr "Wenn Sie sich von einem Einsatztag abmelden und dessen Rückblick fertig ist."
 
 #: apps/notify/socialkinds.py
 msgid "Your crew is asked to a social"
-msgstr ""
+msgstr "Ihre Crew ist zu einer Zusammenkunft eingeladen"
 
 #: apps/notify/socialkinds.py
 msgid "%(business)s hosts a social after %(title)s. %(crew)s is asked: open the day to see when and where, and to answer."
-msgstr ""
+msgstr "%(business)s veranstaltet nach %(title)s eine Zusammenkunft. %(crew)s ist eingeladen: Öffnen Sie den Tag, um Zeit und Ort zu sehen, und antworten Sie."
 
 #: apps/notify/socialkinds.py
 msgid "A social your crew is asked to"
-msgstr ""
+msgstr "Eine Zusammenkunft, zu der Ihre Crew eingeladen ist"
 
 #: apps/notify/socialkinds.py
 msgid "When someone in a crew you are in asks the crew to a social after a day you were on."
-msgstr ""
+msgstr "Wenn jemand in einer Crew, in der Sie sind, die Crew nach einem Tag, an dem Sie teilgenommen haben, zu einer Zusammenkunft einlädt."
 
 #: apps/notify/statuskinds.py
 msgid "Your recent hours already keep you Active. Thank you."
-msgstr ""
+msgstr "Ihre jüngsten Stunden halten Sie bereits aktiv. Vielen Dank."
 
 #: apps/notify/statuskinds.py
 msgid "Your Active membership runs until %(day)s"
-msgstr ""
+msgstr "Ihre aktive Mitgliedschaft läuft bis %(day)s"
 
 #: apps/notify/statuskinds.py
 msgid "Your Active membership ended today"
-msgstr ""
+msgstr "Ihre aktive Mitgliedschaft ist heute beendet"
 
 #: apps/notify/statuskinds.py
 msgid "Your %(fruit)s is safe until %(day)s. Eight verified hours bring Active back and keep it. Your hours stay in your history."
-msgstr ""
+msgstr "Ihr %(fruit)s ist bis %(day)s sicher. Acht bestätigte Stunden bringen Ihren aktiven Status zurück und halten ihn. Ihre Stunden bleiben in Ihrem Verlauf erhalten."
 
 #: apps/notify/statuskinds.py
 msgid "Your %(fruit)s is safe until %(day)s"
-msgstr ""
+msgstr "Ihre %(fruit)s ist bis %(day)s sicher"
 
 #: apps/notify/statuskinds.py
 msgid "Your %(fruit)s changes on %(day)s"
-msgstr ""
+msgstr "Ihre %(fruit)s ändert sich am %(day)s"
 
 #: apps/notify/statuskinds.py
 msgid "Your hours stay in your history either way."
-msgstr ""
+msgstr "Ihre Stunden bleiben in jedem Fall in Ihrem Verlauf erhalten."
 
 #: apps/notify/statuskinds.py
 msgid "Your Active membership"
-msgstr ""
+msgstr "Ihre aktive Mitgliedschaft"
 
 #: apps/notify/statuskinds.py
 msgid "A month before Active ends, and on the day it ends."
-msgstr ""
+msgstr "Einen Monat, bevor die aktive Mitgliedschaft endet, und am Tag des Endes."
 
 #: apps/notify/statuskinds.py
 msgid "Your fruit level"
-msgstr ""
+msgstr "Ihre Fruchtstufe"
 
 #: apps/notify/statuskinds.py
 msgid "Six months and one month before your fruit starts to fade, and before each step."
-msgstr ""
+msgstr "Sechs Monate und einen Monat, bevor Ihre Frucht zu verblassen beginnt, sowie vor jeder Stufe."
 
 #: apps/notify/statuskinds.py
 msgid "%(count)s hour before %(day)s keeps your %(fruit)s."
 msgid_plural "%(count)s hours before %(day)s keeps your %(fruit)s."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s Stunde vor %(day)s erhält Ihre %(fruit)s."
+msgstr[1] "%(count)s Stunden vor %(day)s erhalten Ihre %(fruit)s."
 
 #: apps/notify/statuskinds.py
 msgid "%(count)s more verified hour before %(day)s keeps you Active. Your hours and your fruit stay yours either way."
 msgid_plural "%(count)s more verified hours before %(day)s keep you Active. Your hours and your fruit stay yours either way."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Noch %(count)s bestätigte Stunde vor %(day)s hält Sie aktiv. Ihre Stunden und Ihre Frucht bleiben in jedem Fall Ihnen erhalten."
+msgstr[1] "Noch %(count)s bestätigte Stunden vor %(day)s halten Sie aktiv. Ihre Stunden und Ihre Frucht bleiben in jedem Fall Ihnen erhalten."

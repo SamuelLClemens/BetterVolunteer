@@ -131,7 +131,7 @@ msgstr "我接受上述 5% 承诺条款。"
 
 #: apps/rewards/forms.py
 msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
-msgstr "请输入两个数字，如 32.0853, 34.7818（纬度在前，经度在后）。"
+msgstr "请输入两个数字，例如 32.0853, 34.7818（先纬度，后经度）。"
 
 #: apps/rewards/forms.py
 msgid "Tick the box to take the pledge."
@@ -223,7 +223,7 @@ msgstr "扫描会员卡"
 
 #: apps/rewards/templates/rewards/_pledge_card.html
 msgid "Take the pledge"
-msgstr "签署承诺"
+msgstr "做出承诺"
 
 #: apps/rewards/templates/rewards/_pledge_card.html
 msgid "Owners and admins take the pledge."
@@ -283,7 +283,7 @@ msgstr "待我们审批你的商家后"
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "The pledge"
-msgstr "承诺"
+msgstr "承诺内容"
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "Your cashier scans the member's card with a phone, or types its code, and records the discount. Typing the purchase total is optional."
@@ -335,7 +335,7 @@ msgstr "保存"
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "End the pledge"
-msgstr "终止承诺"
+msgstr "结束承诺"
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "You leave Perks near me and Scan stops. Discounts already recorded stay in your history, and you can take the pledge again later."
@@ -347,7 +347,7 @@ msgstr "所有者和管理员作出承诺。如你希望你的商家加入，请
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "Back to your dashboard"
-msgstr "返回您的控制台"
+msgstr "返回您的仪表板"
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "Every Active member gets %(percent)s off at your business, every time they pay."
@@ -375,11 +375,11 @@ msgstr "查找优惠"
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "What they sell"
-msgstr "所售商品"
+msgstr "销售商品"
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "Anything"
-msgstr "不限"
+msgstr "任何方面"
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "City or street"
@@ -391,7 +391,7 @@ msgstr "搜索"
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "Clear all filters"
-msgstr "清除所有筛选"
+msgstr "清除所有筛选条件"
 
 #: apps/rewards/templates/rewards/perks.html
 msgid "Closest first. Your location stays in this browser; we never receive it."
@@ -575,7 +575,7 @@ msgstr "文化与娱乐"
 
 #: apps/rewards/data/perks.json
 msgid "Something else"
-msgstr "其他原因"
+msgstr "其他"
 
 #: apps/rewards/templates/rewards/offers.html
 msgid "Give every Active member %(percent)s off at %(name)s. No fee, no app and no contract."
@@ -727,7 +727,7 @@ msgstr "登录"
 
 #: apps/rewards/templates/rewards/donate.html
 msgid "Better Volunteer makes no promise about tax treatment. Benefits and donations of benefits are not tax receipts."
-msgstr "Better Volunteer 不对税务处理作出任何承诺。权益及权益捐赠均不构成税务收据。"
+msgstr "Better Volunteer 不就税务处理作任何承诺。福利及福利捐赠均不是税务收据。"
 
 #: apps/rewards/templates/rewards/donate.html
 msgid "Are you a business? Offer a benefit"
@@ -830,24 +830,24 @@ msgstr[0] "%(count)s 家商家提供此折扣"
 
 #: apps/rewards/templates/rewards/_donate.html
 msgid "Offers are open: see For you below. Donating a benefit does not work yet. Your choices are saved and will be used once it does."
-msgstr ""
+msgstr "优惠已开放：请见下方“为您推荐”。福利捐赠功能暂未开通。您的选择已保存，待该功能开通后将予以使用。"
 
 #: apps/rewards/templates/rewards/_donate.html
 msgid "Offers are open: see For you below. Choose Donate on a benefit held for you to pass it to the Community Pool. Your saved choices apply to the benefits we hold for you from now on."
-msgstr ""
+msgstr "优惠已开放：请见下方“为您推荐”。在为您保留的福利上选择“捐赠”，即可将其转入社区资金池。您保存的选择将从现在起适用于我们为您保留的福利。"
 
 #: apps/rewards/templates/rewards/scan.html
 msgid "A member with a voucher from one of your offers?"
-msgstr ""
+msgstr "有成员持有您优惠的兑换券？"
 
 #: apps/rewards/templates/rewards/scan.html
 msgid "Record a voucher"
-msgstr ""
+msgstr "登记兑换券"
 
 #: apps/rewards/templates/rewards/_wallet.html
 msgid "Add to Google Wallet"
-msgstr ""
+msgstr "添加到 Google 钱包"
 
 #: apps/rewards/templates/rewards/_wallet.html
 msgid "The pass holds your name and card number and the same code as your printed card. It does not show your level or hours."
-msgstr ""
+msgstr "此卡包含您的姓名、卡号以及与您的实体卡相同的代码。不显示您的等级或小时数。"

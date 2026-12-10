@@ -291,7 +291,7 @@ msgstr "Nur Personen mit bestätigten Stunden hier können diese Organisation be
 
 #: apps/ratings/templates/ratings/_profile_endorsements.html
 msgid "Endorsements"
-msgstr "Empfehlungen"
+msgstr "Bestätigungen"
 
 #: apps/ratings/templates/ratings/_profile_endorsements.html
 msgid "Endorsements are waiting for you to accept or hide them."
@@ -335,7 +335,7 @@ msgstr "Rezensionen und Bewertungen"
 
 #: apps/ratings/templates/ratings/endorse.html
 msgid "Endorse"
-msgstr "Empfehlen"
+msgstr "Bestätigen"
 
 #: apps/ratings/templates/ratings/endorse.html
 msgid "Say what you saw them do well. It shows on their profile only if they accept it, and if you change it later they are asked again."
@@ -607,7 +607,7 @@ msgstr "Teamarbeit"
 
 #: data/ratings.json
 msgid "Leadership"
-msgstr "Führungsstärke"
+msgstr "Führung"
 
 #: data/ratings.json
 msgid "Communication"
@@ -635,11 +635,11 @@ msgstr "Kochen und Servieren"
 
 #: data/ratings.json
 msgid "Building and repairs"
-msgstr "Bauen und Reparieren"
+msgstr "Bauen und Reparaturen"
 
 #: data/ratings.json
 msgid "Driving and delivery"
-msgstr "Fahren und Zustellung"
+msgstr "Fahren und Lieferung"
 
 #: data/ratings.json
 msgid "Office and data work"
@@ -647,618 +647,618 @@ msgstr "Büro- und Datenarbeit"
 
 #: apps/ratings/templates/ratings/endorse.html
 msgid "this volunteer"
-msgstr ""
+msgstr "diese freiwillige Person"
 
 #: apps/ratings/templates/ratings/feedback.html
 msgid "A team member"
-msgstr ""
+msgstr "Ein Teammitglied"
 
 #: apps/ratings/templates/ratings/volunteers.html
 msgid "Volunteer"
-msgstr ""
+msgstr "Freiwillige(r)"
 
 #: apps/ratings/templates/ratings/_tabs.html
 msgid "Volunteer list"
-msgstr ""
+msgstr "Freiwilligenliste"
 
 #: apps/ratings/aboutviews.py
 msgid "Keep your answer to %(count)d characters or fewer."
-msgstr ""
+msgstr "Halten Sie Ihre Antwort auf höchstens %(count)d Zeichen."
 
 #: apps/ratings/aboutviews.py
 msgid "Your answer is saved. The nonprofit's team can read it."
-msgstr ""
+msgstr "Ihre Antwort wurde gespeichert. Das Team der gemeinnützigen Organisation kann sie lesen."
 
 #: apps/ratings/aboutviews.py
 msgid "Staff will review it and tell you what they decide."
-msgstr ""
+msgstr "Das Team prüft es und teilt Ihnen seine Entscheidung mit."
 
 #: apps/ratings/answering.py
 msgid "This record cannot be changed."
-msgstr ""
+msgstr "Dieser Eintrag kann nicht geändert werden."
 
 #: apps/ratings/answering.py
 msgid "You already asked staff to review this."
-msgstr ""
+msgstr "Sie haben das Team bereits gebeten, dies zu prüfen."
 
 #: apps/ratings/answering.py
 msgid "Ratings and red flags are switched off."
-msgstr ""
+msgstr "Bewertungen und Meldungen sind ausgeschaltet."
 
 #: apps/ratings/answering.py
 msgid "Only staff decide a request for a review."
-msgstr ""
+msgstr "Nur das Team entscheidet über eine Prüfungsanfrage."
 
 #: apps/ratings/answering.py
 msgid "The volunteer has not asked for a review."
-msgstr ""
+msgstr "Die freiwillige Person hat um keine Prüfung gebeten."
 
 #: apps/ratings/answering.py
 msgid "This request was already decided."
-msgstr ""
+msgstr "Über diese Anfrage wurde bereits entschieden."
 
 #: apps/ratings/answering.py
 msgid "Choose to keep the record or to remove it."
-msgstr ""
+msgstr "Wählen Sie, ob der Eintrag bleiben oder entfernt werden soll."
 
 #: apps/ratings/answering.py
 msgid "Write the reason the volunteer will read."
-msgstr ""
+msgstr "Schreiben Sie den Grund, den die freiwillige Person lesen wird."
 
 #: apps/ratings/answering.py
 msgid "Keep the reason to %(count)d characters or fewer."
-msgstr ""
+msgstr "Halten Sie den Grund auf höchstens %(count)d Zeichen."
 
 #: apps/ratings/models.py
 msgid "Rating"
-msgstr ""
+msgstr "Bewertung"
 
 #: apps/ratings/models.py
 msgid "Red flag"
-msgstr ""
+msgstr "Meldung"
 
 #: apps/ratings/models.py
 msgid "Staff kept it"
-msgstr ""
+msgstr "Das Team hat ihn beibehalten"
 
 #: apps/ratings/models.py
 msgid "Staff removed it"
-msgstr ""
+msgstr "Das Team hat ihn entfernt"
 
 #: apps/ratings/recordforms.py
 msgid "Not applicable"
-msgstr ""
+msgstr "Nicht zutreffend"
 
 #: apps/ratings/recordforms.py
 msgid "Reason"
-msgstr ""
+msgstr "Grund"
 
 #: apps/ratings/recordforms.py
 msgid "Choose a reason"
-msgstr ""
+msgstr "Einen Grund wählen"
 
 #: apps/ratings/recording.py
 msgid "Only owners, admins and coordinators of an approved nonprofit can do this."
-msgstr ""
+msgstr "Dies können nur Inhaber, Administratoren und Koordinationen einer freigegebenen gemeinnützigen Organisation tun."
 
 #: apps/ratings/recording.py
 msgid "You cannot rate or flag yourself."
-msgstr ""
+msgstr "Sie können sich nicht selbst bewerten oder melden."
 
 #: apps/ratings/recording.py
 msgid "Nothing can be recorded about this person."
-msgstr ""
+msgstr "Über diese Person kann nichts erfasst werden."
 
 #: apps/ratings/recording.py
 msgid "Only the person who wrote this, or an owner or admin, can change or take it back."
-msgstr ""
+msgstr "Nur die Person, die dies verfasst hat, oder eine Inhaberin bzw. ein Inhaber oder eine Administration kann dies ändern oder zurücknehmen."
 
 #: apps/ratings/recording.py
 msgid "The volunteer asked staff to review this, so it can no longer be changed. You can still take it back."
-msgstr ""
+msgstr "Die freiwillige Person hat das Team gebeten, dies zu prüfen, daher kann es nicht mehr geändert werden. Sie können es weiterhin zurücknehmen."
 
 #: apps/ratings/recording.py
 msgid "Rate the categories on the list."
-msgstr ""
+msgstr "Bewerten Sie die Kategorien auf der Liste."
 
 #: apps/ratings/recording.py
 msgid "Choose a mark from 1 to 5."
-msgstr ""
+msgstr "Wählen Sie eine Note von 1 bis 5."
 
 #: apps/ratings/recording.py
 msgid "Rate at least %(count)d of the %(total)d categories."
-msgstr ""
+msgstr "Bewerten Sie mindestens %(count)d der %(total)d Kategorien."
 
 #: apps/ratings/recording.py
 msgid "You can rate people who have verified hours with your nonprofit."
-msgstr ""
+msgstr "Sie können Personen bewerten, die bei Ihrer gemeinnützigen Organisation bestätigte Stunden haben."
 
 #: apps/ratings/recording.py
 msgid "This nonprofit already rated this volunteer. Open the rating to change it."
-msgstr ""
+msgstr "Diese gemeinnützige Organisation hat diese freiwillige Person bereits bewertet. Öffnen Sie die Bewertung, um sie zu ändern."
 
 #: apps/ratings/recording.py
 msgid "Choose a reason from the list."
-msgstr ""
+msgstr "Wählen Sie einen Grund aus der Liste."
 
 #: apps/ratings/recording.py
 msgid "You can raise a red flag about people on your volunteer list: those who signed up for one of your days or have verified hours with you."
-msgstr ""
+msgstr "Sie können eine Meldung zu Personen auf Ihrer Freiwilligenliste erstellen: zu denen, die sich für einen Ihrer Tage angemeldet haben oder bei Ihnen bestätigte Stunden haben."
 
 #: apps/ratings/recording.py
 msgid "Your nonprofit already has a red flag with this reason for this person. Change that one instead."
-msgstr ""
+msgstr "Ihre gemeinnützige Organisation hat für diese Person bereits eine Meldung mit diesem Grund. Ändern Sie stattdessen diese."
 
 #: apps/ratings/recordviews.py
 msgid "Saved. The volunteer is told and can read it and answer."
-msgstr ""
+msgstr "Gespeichert. Die freiwillige Person wird informiert und kann es lesen und beantworten."
 
 #: apps/ratings/recordviews.py
 msgid "The volunteer asked staff to review this, so it can no longer be changed."
-msgstr ""
+msgstr "Die freiwillige Person hat das Team gebeten, dies zu prüfen, daher kann es nicht mehr geändert werden."
 
 #: apps/ratings/recordviews.py
 msgid "Saved. The volunteer is told."
-msgstr ""
+msgstr "Gespeichert. Die freiwillige Person wird informiert."
 
 #: apps/ratings/recordviews.py
 msgid "It is taken back."
-msgstr ""
+msgstr "Es wurde zurückgenommen."
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "Your answer"
-msgstr ""
+msgstr "Ihre Antwort"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "Save my answer"
-msgstr ""
+msgstr "Meine Antwort speichern"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "Think it is wrong or unfair? Better Volunteer staff can review it. They read the record and your answer, so write your answer first."
-msgstr ""
+msgstr "Halten Sie es für falsch oder unfair? Das Team von Better Volunteer kann es prüfen. Es liest den Eintrag und Ihre Antwort, schreiben Sie daher zuerst Ihre Antwort."
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "Ask staff to review this"
-msgstr ""
+msgstr "Das Team bitten, dies zu prüfen"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "Staff are reviewing this. You will get a notice when they decide."
-msgstr ""
+msgstr "Das Team prüft dies. Sie erhalten eine Mitteilung, sobald es entschieden hat."
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "Staff reviewed this and kept it."
-msgstr ""
+msgstr "Das Team hat dies geprüft und beibehalten."
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "recorded %(date)s"
-msgstr ""
+msgstr "erfasst am %(date)s"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "changed %(date)s"
-msgstr ""
+msgstr "geändert am %(date)s"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "This red flag disappears on %(date)s."
-msgstr ""
+msgstr "Diese Meldung verschwindet am %(date)s."
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "Overall %(overall)s out of 5"
-msgstr ""
+msgstr "Gesamt %(overall)s von 5"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "Up to %(limit)s characters. The owners, admins and coordinators of that nonprofit can read it. Leave it empty to remove your answer."
-msgstr ""
+msgstr "Bis zu %(limit)s Zeichen. Die Inhaber, Administrationen und Koordinationen dieser gemeinnützigen Organisation können sie lesen. Lassen Sie das Feld leer, um Ihre Antwort zu entfernen."
 
 #: apps/ratings/templates/ratings/_record_team.html
 msgid "The volunteer's answer"
-msgstr ""
+msgstr "Die Antwort der freiwilligen Person"
 
 #: apps/ratings/templates/ratings/_record_team.html
 msgid "The volunteer asked Better Volunteer staff to review this. Staff will decide."
-msgstr ""
+msgstr "Die freiwillige Person hat das Team von Better Volunteer gebeten, dies zu prüfen. Das Team wird entscheiden."
 
 #: apps/ratings/templates/ratings/_record_team.html
 msgid "Change the reason"
-msgstr ""
+msgstr "Grund ändern"
 
 #: apps/ratings/templates/ratings/_record_team.html
 msgid "Change the rating"
-msgstr ""
+msgstr "Bewertung ändern"
 
 #: apps/ratings/templates/ratings/_record_team.html
 msgid "Take it back"
-msgstr ""
+msgstr "Zurücknehmen"
 
 #: apps/ratings/templates/ratings/_record_team.html
 msgid "by %(name)s"
-msgstr ""
+msgstr "von %(name)s"
 
 #: apps/ratings/templates/ratings/_record_team.html
 msgid "It disappears on %(date)s."
-msgstr ""
+msgstr "Es verschwindet am %(date)s."
 
 #: apps/ratings/templates/ratings/_record_who.html
 msgid "Who will see this"
-msgstr ""
+msgstr "Wer dies sieht"
 
 #: apps/ratings/templates/ratings/_record_who.html
 msgid "The volunteer. They read it first, may answer it, and may ask Better Volunteer staff to review it."
-msgstr ""
+msgstr "Die freiwillige Person. Sie liest es zuerst, kann es beantworten und das Team von Better Volunteer um eine Prüfung bitten."
 
 #: apps/ratings/templates/ratings/_record_who.html
 msgid "The owners, admins and coordinators of your nonprofit."
-msgstr ""
+msgstr "Die Inhaber, Administrationen und Koordinationen Ihrer gemeinnützigen Organisation."
 
 #: apps/ratings/templates/ratings/_record_who.html
 msgid "Better Volunteer staff, only if the volunteer asks them to review it."
-msgstr ""
+msgstr "Das Team von Better Volunteer, nur wenn die freiwillige Person um eine Prüfung bittet."
 
 #: apps/ratings/templates/ratings/_record_who.html
 msgid "Nobody else: not other nonprofits, not businesses or employers, not other members, and never the public."
-msgstr ""
+msgstr "Sonst niemand: keine anderen gemeinnützigen Organisationen, keine Unternehmen oder Arbeitgebenden, keine anderen Mitglieder und niemals die Öffentlichkeit."
 
 #: apps/ratings/templates/ratings/_record_who.html
 msgid "A red flag disappears by itself %(total)s month after it is posted."
 msgid_plural "A red flag disappears by itself %(total)s months after it is posted."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Eine Meldung verschwindet nach %(total)s Monat von selbst, nachdem sie veröffentlicht wurde."
+msgstr[1] "Eine Meldung verschwindet nach %(total)s Monaten von selbst, nachdem sie veröffentlicht wurde."
 
 #: apps/ratings/templates/ratings/_tabs.html
 msgid "Ratings and red flags"
-msgstr ""
+msgstr "Bewertungen und Meldungen"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "From nonprofits"
-msgstr ""
+msgstr "Von gemeinnützigen Organisationen"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "A nonprofit you volunteered with may rate you or record a red flag. Only you and that nonprofit's owners, admins and coordinators can read it. You can answer each one, and you can ask Better Volunteer staff to review it."
-msgstr ""
+msgstr "Eine gemeinnützige Organisation, bei der Sie sich engagiert haben, kann Sie bewerten oder eine Meldung erfassen. Nur Sie und die Inhaber, Administrationen und Koordinationen dieser gemeinnützigen Organisation können sie lesen. Sie können jede einzelne beantworten und das Team von Better Volunteer um eine Prüfung bitten."
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "What was recorded about you"
-msgstr ""
+msgstr "Was über Sie erfasst wurde"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "What each mark means"
-msgstr ""
+msgstr "Was jede Note bedeutet"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "Nothing recorded about you"
-msgstr ""
+msgstr "Über Sie wurde nichts erfasst"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "If a nonprofit rates you or records a red flag, you read it here first, and you can answer it."
-msgstr ""
+msgstr "Wenn eine gemeinnützige Organisation Sie bewertet oder eine Meldung erfasst, lesen Sie es zuerst hier und können es beantworten."
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "Removed after your request"
-msgstr ""
+msgstr "Auf Ihre Anfrage entfernt"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "Staff removed these. Nobody can read them now."
-msgstr ""
+msgstr "Das Team hat diese entfernt. Sie kann nun niemand mehr lesen."
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "Back to reviews and endorsements"
-msgstr ""
+msgstr "Zurück zu Prüfungen und Bestätigungen"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "removed %(date)s"
-msgstr ""
+msgstr "entfernt am %(date)s"
 
 #: apps/ratings/templates/ratings/mine.html
 msgid "Nonprofits you volunteered with may rate you or record a red flag. Only you and that nonprofit's owners, admins and coordinators can see it."
-msgstr ""
+msgstr "Gemeinnützige Organisationen, bei denen Sie sich engagiert haben, können Sie bewerten oder eine Meldung erfassen. Nur Sie und die Inhaber, Administrationen und Koordinationen dieser gemeinnützigen Organisation können sie sehen."
 
 #: apps/ratings/templates/ratings/mine.html
 msgid "Read what they recorded and answer it"
-msgstr ""
+msgstr "Lesen Sie, was erfasst wurde, und beantworten Sie es"
 
 #: apps/ratings/templates/ratings/record_flag.html
 msgid "Choose the one reason that fits, from the fixed list. Nothing else is written down. The volunteer reads the reason, may answer it, and may ask Better Volunteer staff to review it."
-msgstr ""
+msgstr "Wählen Sie den einen passenden Grund aus der festen Liste. Nichts anderes wird festgehalten. Die freiwillige Person liest den Grund, kann ihn beantworten und das Team von Better Volunteer um eine Prüfung bitten."
 
 #: apps/ratings/templates/ratings/record_flag.html
 msgid "Save the change"
-msgstr ""
+msgstr "Änderung speichern"
 
 #: apps/ratings/templates/ratings/record_flag.html
 msgid "Raise the red flag"
-msgstr ""
+msgstr "Meldung erstellen"
 
 #: apps/ratings/templates/ratings/record_flag.html
 msgid "Back to ratings and red flags"
-msgstr ""
+msgstr "Zurück zu Bewertungen und Meldungen"
 
 #: apps/ratings/templates/ratings/record_flag.html
 msgid "Change the red flag about %(name)s"
-msgstr ""
+msgstr "Meldung zu %(name)s ändern"
 
 #: apps/ratings/templates/ratings/record_flag.html
 msgid "Raise a red flag about %(name)s"
-msgstr ""
+msgstr "Eine Meldung zu %(name)s erstellen"
 
 #: apps/ratings/templates/ratings/record_rate.html
 msgid "Rate a volunteer"
-msgstr ""
+msgstr "Eine freiwillige Person bewerten"
 
 #: apps/ratings/templates/ratings/record_rate.html
 msgid "Save the rating"
-msgstr ""
+msgstr "Bewertung speichern"
 
 #: apps/ratings/templates/ratings/record_rate.html
 msgid "Rate %(name)s"
-msgstr ""
+msgstr "%(name)s bewerten"
 
 #: apps/ratings/templates/ratings/record_rate.html
 msgid "Mark what you saw, from 1 to 5, for at least %(needed)s of the %(total)s categories. Leave a category as Not applicable if it did not apply, for example Safety in a remote role. Describe behaviour you saw, never a personal trait. The overall is worked out from your marks."
-msgstr ""
+msgstr "Bewerten Sie, was Sie beobachtet haben, von 1 bis 5, für mindestens %(needed)s der %(total)s Kategorien. Wählen Sie „Nicht zutreffend“, wenn eine Kategorie nicht zutraf, zum Beispiel Sicherheit in einer Rolle aus der Ferne. Beschreiben Sie beobachtetes Verhalten, niemals eine persönliche Eigenschaft. Die Gesamtnote ergibt sich aus Ihren Bewertungen."
 
 #: apps/ratings/templates/ratings/record_rate.html
 msgid "Your rating now: %(overall)s out of 5."
-msgstr ""
+msgstr "Ihre Bewertung jetzt: %(overall)s von 5."
 
 #: apps/ratings/templates/ratings/records.html
 msgid "Rate a volunteer who has verified hours with you, or raise a red flag about someone on your volunteer list. The volunteer reads each one first and may answer it."
-msgstr ""
+msgstr "Bewerten Sie eine freiwillige Person, die bei Ihnen bestätigte Stunden hat, oder erstellen Sie eine Meldung zu einer Person auf Ihrer Freiwilligenliste. Die freiwillige Person liest jede Angabe zuerst und kann sie beantworten."
 
 #: apps/ratings/templates/ratings/records.html
 msgid "What your team recorded"
-msgstr ""
+msgstr "Was Ihr Team erfasst hat"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "Nothing recorded yet"
-msgstr ""
+msgstr "Bisher nichts erfasst"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "Ratings and red flags your team records show here, with the volunteer's answer."
-msgstr ""
+msgstr "Bewertungen und Meldungen, die Ihr Team erfasst, werden hier mit der Antwort der freiwilligen Person angezeigt."
 
 #: apps/ratings/templates/ratings/records.html
 msgid "Your volunteers"
-msgstr ""
+msgstr "Ihre Freiwilligen"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "People who signed up for one of your days or have verified hours with you. You can rate only people with verified hours."
-msgstr ""
+msgstr "Personen, die sich für einen Ihrer Tage angemeldet haben oder bei Ihnen bestätigte Stunden haben. Sie können nur Personen mit bestätigten Stunden bewerten."
 
 #: apps/ratings/templates/ratings/records.html
 msgid "Open the rating"
-msgstr ""
+msgstr "Bewertung öffnen"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "Rate"
-msgstr ""
+msgstr "Bewerten"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "Raise a red flag"
-msgstr ""
+msgstr "Meldung erstellen"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "People appear here once they sign up for a day or you verify their hours."
-msgstr ""
+msgstr "Personen erscheinen hier, sobald sie sich für einen Tag anmelden oder Sie ihre Stunden bestätigen."
 
 #: apps/ratings/templates/ratings/records.html
 msgid "Your rating: %(overall)s out of 5"
-msgstr ""
+msgstr "Ihre Bewertung: %(overall)s von 5"
 
 #: data/ratings.json
 msgid "Outstanding, an example for others"
-msgstr ""
+msgstr "Herausragend, ein Vorbild für andere"
 
 #: data/ratings.json
 msgid "Good, above what the role needed"
-msgstr ""
+msgstr "Gut, über das hinaus, was die Rolle verlangte"
 
 #: data/ratings.json
 msgid "Met what the role needed"
-msgstr ""
+msgstr "Erfüllte, was die Rolle verlangte"
 
 #: data/ratings.json
 msgid "Below what the role needed; improvement is needed"
-msgstr ""
+msgstr "Unter dem, was die Rolle verlangte; Verbesserung ist nötig"
 
 #: data/ratings.json
 msgid "Well below what the role needed; a serious concern"
-msgstr ""
+msgstr "Weit unter dem, was die Rolle verlangte; ein ernstes Anliegen"
 
 #: data/ratings.json
 msgid "Reliability"
-msgstr ""
+msgstr "Verlässlichkeit"
 
 #: data/ratings.json
 msgid "Came when expected and did what was agreed"
-msgstr ""
+msgstr "Erschien wie erwartet und tat, was vereinbart war"
 
 #: data/ratings.json
 msgid "Punctuality"
-msgstr ""
+msgstr "Pünktlichkeit"
 
 #: data/ratings.json
 msgid "Arrived on time and came back from breaks on time"
-msgstr ""
+msgstr "Kam pünktlich an und kehrte pünktlich aus den Pausen zurück"
 
 #: data/ratings.json
 msgid "Following directions"
-msgstr ""
+msgstr "Anweisungen befolgen"
 
 #: data/ratings.json
 msgid "Followed the plan, the site rules and the coordinator's instructions"
-msgstr ""
+msgstr "Hielt sich an den Plan, die Regeln vor Ort und die Anweisungen der Koordination"
 
 #: data/ratings.json
 msgid "Effort and care"
-msgstr ""
+msgstr "Einsatz und Sorgfalt"
 
 #: data/ratings.json
 msgid "Worked with care and finished the tasks given"
-msgstr ""
+msgstr "Arbeitete sorgfältig und erledigte die übertragenen Aufgaben"
 
 #: data/ratings.json
 msgid "Quality of work"
-msgstr ""
+msgstr "Arbeitsqualität"
 
 #: data/ratings.json
 msgid "The result met the standard the task needed"
-msgstr ""
+msgstr "Das Ergebnis entsprach dem Standard, den die Aufgabe verlangte"
 
 #: data/ratings.json
 msgid "Worked well with other volunteers and staff"
-msgstr ""
+msgstr "Arbeitete gut mit anderen Freiwilligen und dem Team zusammen"
 
 #: data/ratings.json
 msgid "Respect"
-msgstr ""
+msgstr "Respekt"
 
 #: data/ratings.json
 msgid "Treated staff, volunteers and the people served with respect"
-msgstr ""
+msgstr "Behandelte Team, Freiwillige und betreute Personen mit Respekt"
 
 #: data/ratings.json
 msgid "Gave early notice of changes and answered messages"
-msgstr ""
+msgstr "Meldete Änderungen frühzeitig und beantwortete Nachrichten"
 
 #: data/ratings.json
 msgid "Safety awareness"
-msgstr ""
+msgstr "Sicherheitsbewusstsein"
 
 #: data/ratings.json
 msgid "Followed safety rules and reported risks"
-msgstr ""
+msgstr "Hielt Sicherheitsregeln ein und meldete Risiken"
 
 #: data/ratings.json
 msgid "Initiative and adaptability"
-msgstr ""
+msgstr "Eigeninitiative und Anpassungsfähigkeit"
 
 #: data/ratings.json
 msgid "Offered help and coped with change"
-msgstr ""
+msgstr "Bot Hilfe an und kam mit Veränderungen zurecht"
 
 #: data/ratings.json
 msgid "Serious"
-msgstr ""
+msgstr "Schwerwiegend"
 
 #: data/ratings.json
 msgid "Conduct with people"
-msgstr ""
+msgstr "Verhalten gegenüber Menschen"
 
 #: data/ratings.json
 msgid "Breach of trust"
-msgstr ""
+msgstr "Vertrauensbruch"
 
 #: data/ratings.json
 msgid "Coaching"
-msgstr ""
+msgstr "Coaching"
 
 #: data/ratings.json
 msgid "Child abuse or neglect"
-msgstr ""
+msgstr "Kindesmissbrauch oder Vernachlässigung"
 
 #: data/ratings.json
 msgid "Abuse of an older or vulnerable person"
-msgstr ""
+msgstr "Misshandlung einer älteren oder schutzbedürftigen Person"
 
 #: data/ratings.json
 msgid "Sexual abuse or sexual assault"
-msgstr ""
+msgstr "Sexueller Missbrauch oder sexuelle Übergriffe"
 
 #: data/ratings.json
 msgid "Rape"
-msgstr ""
+msgstr "Vergewaltigung"
 
 #: data/ratings.json
 msgid "Physical assault or a credible threat of violence"
-msgstr ""
+msgstr "Körperlicher Angriff oder eine glaubwürdige Gewaltandrohung"
 
 #: data/ratings.json
 msgid "Any other serious or illegal act"
-msgstr ""
+msgstr "Jede andere schwerwiegende oder rechtswidrige Handlung"
 
 #: data/ratings.json
 msgid "Inappropriate behaviour with a child that is not abuse"
-msgstr ""
+msgstr "Unangemessenes Verhalten gegenüber einem Kind, das kein Missbrauch ist"
 
 #: data/ratings.json
 msgid "Harassment, bullying, discrimination or hateful conduct towards a person"
-msgstr ""
+msgstr "Belästigung, Mobbing, Diskriminierung oder hasserfülltes Verhalten gegenüber einer Person"
 
 #: data/ratings.json
 msgid "Dishonesty about hours, identity, credentials or skills"
-msgstr ""
+msgstr "Unehrlichkeit bei Stunden, Identität, Nachweisen oder Fähigkeiten"
 
 #: data/ratings.json
 msgid "Theft or misuse of a nonprofit's money, property or data"
-msgstr ""
+msgstr "Diebstahl oder Missbrauch von Geld, Eigentum oder Daten einer gemeinnützigen Organisation"
 
 #: data/ratings.json
 msgid "Ignoring a safety rule so that others are at risk"
-msgstr ""
+msgstr "Missachtung einer Sicherheitsregel, sodass andere gefährdet werden"
 
 #: data/ratings.json
 msgid "Working under the influence of alcohol or drugs"
-msgstr ""
+msgstr "Arbeiten unter dem Einfluss von Alkohol oder Drogen"
 
 #: data/ratings.json
 msgid "Sharing private information or photos of the people served without permission"
-msgstr ""
+msgstr "Private Informationen oder Fotos der betreuten Personen ohne Erlaubnis weitergeben"
 
 #: data/ratings.json
 msgid "Asking the people served for money, favours or contact"
-msgstr ""
+msgstr "Die betreuten Personen um Geld, Gefälligkeiten oder Kontakt bitten"
 
 #: data/ratings.json
 msgid "Repeated lateness"
-msgstr ""
+msgstr "Wiederholte Verspätung"
 
 #: data/ratings.json
 msgid "A no-show without notice"
-msgstr ""
+msgstr "Nichterscheinen ohne Mitteilung"
 
 #: data/ratings.json
 msgid "Leaving early without telling anyone"
-msgstr ""
+msgstr "Vorzeitiges Gehen ohne Mitteilung"
 
 #: data/ratings.json
 msgid "Not following a coordinator's reasonable instructions"
-msgstr ""
+msgstr "Nichtbefolgen angemessener Anweisungen einer Koordination"
 
 #: data/ratings.json
 msgid "Low effort or lack of care for the task"
-msgstr ""
+msgstr "Geringer Einsatz oder mangelnde Sorgfalt bei der Aufgabe"
 
 #: data/ratings.json
 msgid "Discourteous or unprofessional communication that is not harassment"
-msgstr ""
+msgstr "Unhöfliche oder unprofessionelle Kommunikation, die keine Belästigung ist"
 
 #: data/ratings.json
 msgid "If a reason in the Serious group applies and this may be a crime, report it to the police now. Better Volunteer does not report anything for you."
-msgstr ""
+msgstr "Wenn ein Grund aus der Gruppe „Schwerwiegend“ zutrifft und es sich um eine Straftat handeln könnte, melden Sie dies jetzt der Polizei. Better Volunteer meldet nichts in Ihrem Namen."
 
 #: data/ratings.json
 msgid "Outstanding"
-msgstr ""
+msgstr "Herausragend"
 
 #: data/ratings.json
 msgid "Good"
-msgstr ""
+msgstr "Gut"
 
 #: data/ratings.json
 msgid "Met the role"
-msgstr ""
+msgstr "Erfüllt die Rolle"
 
 #: data/ratings.json
 msgid "Below the role"
-msgstr ""
+msgstr "Unter der Rolle"
 
 #: data/ratings.json
 msgid "Well below"
-msgstr ""
+msgstr "Weit darunter"
 
 #: apps/ratings/answering.py
 msgid "This record no longer exists."
-msgstr ""
+msgstr "Dieser Eintrag existiert nicht mehr."
 
 #: apps/ratings/recording.py
 msgid "You cannot change or take back a record about yourself."
-msgstr ""
+msgstr "Sie können einen Eintrag über sich selbst nicht ändern oder zurücknehmen."

@@ -7,124 +7,124 @@ msgstr ""
 
 #: apps/responses/kinds.py
 msgid "Volunteers waiting for an answer"
-msgstr ""
+msgstr "Bénévoles en attente d'une réponse"
 
 #: apps/responses/kinds.py
 msgid "For a nonprofit's owners, admins and coordinators: when a sign-up or role request has waited several days with no answer."
-msgstr ""
+msgstr "Pour les propriétaires, administrateurs et coordinateurs d'une association : lorsqu'une inscription ou une demande de rôle est restée plusieurs jours sans réponse."
 
 #: apps/responses/kinds.py
 msgid "%(count)d volunteer is waiting for an answer from %(org)s"
 msgid_plural "%(count)d volunteers are waiting for an answer from %(org)s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)d bénévole attend une réponse de %(org)s"
+msgstr[1] "%(count)d bénévoles attendent une réponse de %(org)s"
 
 #: apps/responses/kinds.py
 msgid "One request has waited %(days)d days or more. Open the inbox to approve, decline or mark it seen."
 msgid_plural "%(count)d requests have waited %(days)d days or more. Open the inbox to approve, decline or mark them seen."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Une demande attend depuis %(days)d jours ou plus. Ouvrez la boîte de réception pour l'approuver, la refuser ou la marquer comme vue."
+msgstr[1] "%(count)d demandes attendent depuis %(days)d jours ou plus. Ouvrez la boîte de réception pour les approuver, les refuser ou les marquer comme vues."
 
 #: apps/responses/services.py
 msgid "Your role cannot answer requests."
-msgstr ""
+msgstr "Votre rôle ne permet pas de répondre aux demandes."
 
 #: apps/responses/services.py
 msgid "Approve or decline a role request on the day's page."
-msgstr ""
+msgstr "Approuvez ou refusez une demande de rôle sur la page de la journée."
 
 #: apps/responses/services.py
 msgid "less than an hour"
-msgstr ""
+msgstr "moins d'une heure"
 
 #: apps/responses/services.py
 msgid "Usually replies within %(time)s"
-msgstr ""
+msgstr "Répond généralement en %(time)s"
 
 #: apps/responses/services.py
 msgid "Usually replies in more than %(time)s"
-msgstr ""
+msgstr "Répond généralement en plus de %(time)s"
 
 #: apps/responses/services.py
 msgid "%(count)d hour"
 msgid_plural "%(count)d hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)d heure"
+msgstr[1] "%(count)d heures"
 
 #: apps/responses/services.py
 msgid "%(count)d day"
 msgid_plural "%(count)d days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)d jour"
+msgstr[1] "%(count)d jours"
 
 #: apps/responses/templates/responses/_badge.html
 msgid "Replies"
-msgstr ""
+msgstr "Réponses"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Inbox"
-msgstr ""
+msgstr "Boîte de réception"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Your reply time"
-msgstr ""
+msgstr "Votre délai de réponse"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Waiting for an answer"
-msgstr ""
+msgstr "En attente d'une réponse"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Asked for a role on"
-msgstr ""
+msgstr "Demande de rôle le"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Signed up for"
-msgstr ""
+msgstr "Inscrit à"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Overdue"
-msgstr ""
+msgstr "En retard"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Approve or decline"
-msgstr ""
+msgstr "Approuver ou refuser"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Mark as seen"
-msgstr ""
+msgstr "Marquer comme vue"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Nothing is waiting"
-msgstr ""
+msgstr "Rien n'attend"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Every sign-up and request has an answer. New ones appear here."
-msgstr ""
+msgstr "Chaque inscription et chaque demande a une réponse. Les nouvelles apparaissent ici."
 
 #: apps/responses/templates/responses/inbox.html
 msgid "New sign-ups and role requests that no one has answered. After %(days)s days the team's owners, admins and coordinators get a reminder. Only your team can see this page."
-msgstr ""
+msgstr "Nouvelles inscriptions et demandes de rôle auxquelles personne n'a répondu. Après %(days)s jours, les propriétaires, administrateurs et coordinateurs de l'équipe reçoivent un rappel. Seule votre équipe peut voir cette page."
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Typical wait for an answer: %(time)s (the middle of %(count)s answers in the last %(days)s days)."
-msgstr ""
+msgstr "Délai de réponse habituel : %(time)s (médiane de %(count)s réponses au cours des %(days)s derniers jours)."
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Shown from %(min)s answers in the last %(days)s days. Answers so far: %(answers)s."
-msgstr ""
+msgstr "Affiché à partir de %(min)s réponses au cours des %(days)s derniers jours. Réponses jusqu'ici : %(answers)s."
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Visitors see: %(line)s"
-msgstr ""
+msgstr "Ce que voient les visiteurs : %(line)s"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Waiting %(time)s"
-msgstr ""
+msgstr "Attente %(time)s"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Volunteer"
-msgstr ""
+msgstr "Bénévole"
 
 #: apps/responses/views.py
 msgid "Marked as seen."
-msgstr ""
+msgstr "Marquée comme vue."

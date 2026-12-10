@@ -7,7 +7,7 @@ msgstr ""
 
 #: apps/nearme/forms.py
 msgid "Cause"
-msgstr "कारण"
+msgstr "उद्देश्य"
 
 #: apps/nearme/forms.py
 msgid "Distance"
@@ -15,7 +15,7 @@ msgstr "दूरी"
 
 #: apps/nearme/forms.py
 msgid "Any cause"
-msgstr "कोई भी कारण"
+msgstr "कोई भी उद्देश्य"
 
 #: apps/nearme/forms.py
 msgid "%(n)d miles"
@@ -27,7 +27,7 @@ msgstr "%(n)d किमी"
 
 #: apps/nearme/forms.py
 msgid "ZIP code or city"
-msgstr "ZIP कोड या शहर"
+msgstr "पिन कोड या शहर"
 
 #: apps/nearme/forms.py
 msgid "City"
@@ -35,7 +35,7 @@ msgstr "शहर"
 
 #: apps/nearme/forms.py
 msgid "Causes"
-msgstr "कारण"
+msgstr "उद्देश्य"
 
 #: apps/nearme/forms.py
 msgid "Up to five. Volunteers searching by cause find you here."
@@ -115,11 +115,11 @@ msgstr "आपसे {distance} के भीतर कोई संस्था
 
 #: apps/nearme/templates/nearme/search.html
 msgid "We could not find that place. Try a five-digit ZIP code, or a city such as Austin, TX."
-msgstr "हमें वह स्थान नहीं मिला। पांच अंकों का ZIP कोड, या Austin, TX जैसा शहर आज़माएं।"
+msgstr "हम वह स्थान नहीं ढूँढ सके। पाँच अंकों का ZIP कोड, या Austin, TX जैसा कोई शहर आज़माएँ।"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "We could not find that city. Try its name in English or Hebrew."
-msgstr "हमें वह शहर नहीं मिला। उसका नाम अंग्रेज़ी या हिब्रू में आज़माएं।"
+msgstr "हम वह शहर नहीं ढूँढ सके। उसका नाम अंग्रेज़ी या हिब्रू में आज़माएँ।"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "Places: GeoNames, CC BY 4.0."
@@ -141,11 +141,11 @@ msgstr "नाम के अनुसार पहली %(shown)s दिखा�
 
 #: apps/nearme/views.py
 msgid "%(n)d mi"
-msgstr "%(n)d मी"
+msgstr "%(n)d मील"
 
 #: apps/nearme/views.py
 msgid "Your causes are saved."
-msgstr "आपके कारण सहेज लिए गए हैं।"
+msgstr "आपके उद्देश्य सहेजे गए हैं।"
 
 #: apps/nearme/templates/nearme/_card.html
 msgid "%(distance)s away"
@@ -153,7 +153,7 @@ msgstr "%(distance)s दूर"
 
 #: apps/nearme/views.py
 msgid "under 1 mi"
-msgstr "1 मी से कम"
+msgstr "1 मील से कम"
 
 #: apps/nearme/views.py
 msgid "under 1 km"
@@ -161,11 +161,11 @@ msgstr "1 किमी से कम"
 
 #: apps/nearme/forms.py
 msgid "Show"
-msgstr "दिखाएं"
+msgstr "दिखाएँ"
 
 #: apps/nearme/forms.py
 msgid "Nonprofits"
-msgstr "गैर-लाभकारी संस्थाएं"
+msgstr "गैर-लाभकारी संगठन"
 
 #: apps/nearme/forms.py
 msgid "Volunteer days"
@@ -206,8 +206,8 @@ msgstr "जब आपके पास कुछ खुले, तो हमे�
 #: apps/nearme/templates/nearme/search.html
 msgid "%(count)s volunteer day"
 msgid_plural "%(count)s volunteer days"
-msgstr[0] "%(count)s स्वयंसेवा दिवस"
-msgstr[1] "%(count)s स्वयंसेवा दिवस"
+msgstr[0] "%(count)s स्वयंसेवा दिन"
+msgstr[1] "%(count)s स्वयंसेवा दिन"
 
 #: apps/nearme/templates/nearme/search.html
 msgid "%(count)s perk"
@@ -217,522 +217,522 @@ msgstr[1] "%(count)s लाभ"
 
 #: apps/nearme/find/cards.py
 msgid "%(distance)s from %(place)s"
-msgstr ""
+msgstr "%(place)s से %(distance)s"
 
 #: apps/nearme/find/cards.py
 msgid "Online, from anywhere"
-msgstr ""
+msgstr "ऑनलाइन, कहीं से भी"
 
 #: apps/nearme/find/cards.py
 msgid "Your cause: %(cause)s"
-msgstr ""
+msgstr "आपका उद्देश्य: %(cause)s"
 
 #: apps/nearme/find/cards.py
 msgid "Needs your skill: %(skill)s"
-msgstr ""
+msgstr "आपके कौशल की आवश्यकता: %(skill)s"
 
 #: apps/nearme/find/cards.py
 msgid "Coming up soon"
-msgstr ""
+msgstr "जल्द आने वाला"
 
 #: apps/nearme/find/cards.py
 msgid "Open for you to join any time"
-msgstr ""
+msgstr "आप कभी भी शामिल हो सकते हैं"
 
 #: apps/nearme/find/filters.py
 msgid "Interest"
-msgstr ""
+msgstr "रुचि"
 
 #: apps/nearme/find/filters.py
 msgid "Place"
-msgstr ""
+msgstr "स्थान"
 
 #: apps/nearme/find/filters.py
 msgid "Online"
-msgstr ""
+msgstr "ऑनलाइन"
 
 #: apps/nearme/find/filters.py
 msgid "From"
-msgstr ""
+msgstr "से"
 
 #: apps/nearme/find/filters.py
 msgid "Until"
-msgstr ""
+msgstr "तक"
 
 #: apps/nearme/find/filters.py
 msgid "Days"
-msgstr ""
+msgstr "दिन"
 
 #: apps/nearme/find/filters.py
 msgid "Time of day"
-msgstr ""
+msgstr "दिन का समय"
 
 #: apps/nearme/find/filters.py
 msgid "Commitment"
-msgstr ""
+msgstr "प्रतिबद्धता"
 
 #: apps/nearme/find/filters.py
 msgid "Length"
-msgstr ""
+msgstr "अवधि"
 
 #: apps/nearme/find/filters.py
 msgid "What the day asks"
-msgstr ""
+msgstr "दिन में क्या अपेक्षित है"
 
 #: apps/nearme/find/filters.py
 msgid "Good for"
-msgstr ""
+msgstr "किसके लिए उपयुक्त"
 
 #: apps/nearme/find/filters.py
 msgid "Skills"
-msgstr ""
+msgstr "कौशल"
 
 #: apps/nearme/find/filters.py
 msgid "Language"
-msgstr ""
+msgstr "भाषा"
 
 #: apps/nearme/find/options.py
 msgid "Opportunities"
-msgstr ""
+msgstr "अवसर"
 
 #: apps/nearme/find/options.py
 msgid "One-off day"
-msgstr ""
+msgstr "एक बार का दिन"
 
 #: apps/nearme/find/options.py
 msgid "Repeating"
-msgstr ""
+msgstr "दोहराने वाला"
 
 #: apps/nearme/find/options.py
 msgid "Ongoing role"
-msgstr ""
+msgstr "निरंतर भूमिका"
 
 #: apps/nearme/find/options.py
 msgid "Weekdays"
-msgstr ""
+msgstr "सप्ताह के दिन"
 
 #: apps/nearme/find/options.py
 msgid "Weekends"
-msgstr ""
+msgstr "सप्ताहांत"
 
 #: apps/nearme/find/options.py
 msgid "Groups"
-msgstr ""
+msgstr "समूह"
 
 #: apps/nearme/find/options.py
 msgid "Accessible"
-msgstr ""
+msgstr "सुलभ"
 
 #: apps/nearme/find/options.py
 msgid "Families with children"
-msgstr ""
+msgstr "बच्चों वाले परिवार"
 
 #: apps/nearme/find/options.py
 msgid "Teens"
-msgstr ""
+msgstr "किशोर"
 
 #: apps/nearme/find/saved.py
 msgid "Saved searches are not available yet."
-msgstr ""
+msgstr "सहेजी गई खोजें अभी उपलब्ध नहीं हैं।"
 
 #: apps/nearme/find/saved.py
 msgid "Log in to save a search."
-msgstr ""
+msgstr "खोज सहेजने के लिए लॉग इन करें।"
 
 #: apps/nearme/find/saved.py
 msgid "You can keep %(most)d saved searches. Remove one to save another."
-msgstr ""
+msgstr "आप अधिकतम %(most)d सहेजी गई खोजें रख सकते हैं। नई सहेजने के लिए एक हटाएँ।"
 
 #: apps/nearme/find/views.py
 msgid "Jobs"
-msgstr ""
+msgstr "नौकरियाँ"
 
 #: apps/nearme/find/views.py
 msgid "Saved. We will email you when something new matches."
-msgstr ""
+msgstr "सहेजा गया। जब कुछ नया मेल खाएगा, तब हम आपको ईमेल करेंगे।"
 
 #: apps/nearme/templates/find/_card.html
 msgid "Full"
-msgstr ""
+msgstr "भरा हुआ"
 
 #: apps/nearme/templates/find/_card.html
 msgid "Why you see this"
-msgstr ""
+msgstr "आप यह क्यों देख रहे हैं"
 
 #: apps/nearme/templates/find/_card.html
 msgid "Ongoing role, offered until %(until)s"
-msgstr ""
+msgstr "निरंतर भूमिका, %(until)s तक उपलब्ध"
 
 #: apps/nearme/templates/find/_card.html
 msgid "%(count)s place left"
 msgid_plural "%(count)s places left"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s स्थान शेष"
+msgstr[1] "%(count)s स्थान शेष"
 
 #: apps/nearme/templates/find/_card.html
 msgid "Skills: %(skills)s"
-msgstr ""
+msgstr "कौशल: %(skills)s"
 
 #: apps/nearme/templates/find/_chips.html
 msgid "Filters in use"
-msgstr ""
+msgstr "उपयोग में फ़िल्टर"
 
 #: apps/nearme/templates/find/_chips.html
 msgid "Remove this filter"
-msgstr ""
+msgstr "यह फ़िल्टर हटाएँ"
 
 #: apps/nearme/templates/find/_chips.html
 msgid "Clear all filters"
-msgstr ""
+msgstr "सभी फ़िल्टर साफ़ करें"
 
 #: apps/nearme/templates/find/_empty.html
 msgid "No opportunity matches all your filters yet"
-msgstr ""
+msgstr "अभी कोई अवसर आपके सभी फ़िल्टर से मेल नहीं खाता"
 
 #: apps/nearme/templates/find/_empty.html
 msgid "No opportunities are listed yet"
-msgstr ""
+msgstr "अभी कोई अवसर सूचीबद्ध नहीं है"
 
 #: apps/nearme/templates/find/_empty.html
 msgid "The closest opportunities, whatever your other filters"
-msgstr ""
+msgstr "आपके अन्य फ़िल्टर जो भी हों, सबसे निकटतम अवसर"
 
 #: apps/nearme/templates/find/_empty.html
 msgid "The soonest opportunities"
-msgstr ""
+msgstr "सबसे जल्द वाले अवसर"
 
 #: apps/nearme/templates/find/_empty.html
 msgid "Tell us when more opens near you"
-msgstr ""
+msgstr "जब आपके निकट और अवसर खुलें, तो हमें बताएँ"
 
 #: apps/nearme/templates/find/_empty.html
 msgid "Post a volunteer day"
-msgstr ""
+msgstr "स्वयंसेवा दिन पोस्ट करें"
 
 #: apps/nearme/templates/find/_empty.html
 msgid "Run a nonprofit?"
-msgstr ""
+msgstr "गैर-लाभकारी संगठन चलाते हैं?"
 
 #: apps/nearme/templates/find/_empty.html
 msgid "See how to post a volunteer day"
-msgstr ""
+msgstr "जानें कि स्वयंसेवा दिन कैसे पोस्ट करें"
 
 #: apps/nearme/templates/find/_empty.html
 msgid "Widen to %(radius)s %(unit)s: %(count)s opportunity"
 msgid_plural "Widen to %(radius)s %(unit)s: %(count)s opportunities"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(radius)s %(unit)s तक बढ़ाएँ: %(count)s अवसर"
+msgstr[1] "%(radius)s %(unit)s तक बढ़ाएँ: %(count)s अवसर"
 
 #: apps/nearme/templates/find/_empty.html
 msgid "See %(count)s online role"
 msgid_plural "See %(count)s online roles"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s ऑनलाइन भूमिका देखें"
+msgstr[1] "%(count)s ऑनलाइन भूमिकाएँ देखें"
 
 #: apps/nearme/templates/find/_empty.html
 msgid "Remove the filter: %(name)s"
-msgstr ""
+msgstr "फ़िल्टर हटाएँ: %(name)s"
 
 #: apps/nearme/templates/find/_form.html
 msgid "Filter what you find"
-msgstr ""
+msgstr "आप जो पाते हैं उसे फ़िल्टर करें"
 
 #: apps/nearme/templates/find/_form.html
 msgid "Where"
-msgstr ""
+msgstr "कहाँ"
 
 #: apps/nearme/templates/find/_form.html
 msgid "Online only"
-msgstr ""
+msgstr "केवल ऑनलाइन"
 
 #: apps/nearme/templates/find/_form.html
 msgid "Show results"
-msgstr ""
+msgstr "परिणाम दिखाएँ"
 
 #: apps/nearme/templates/find/_form.html
 msgid "Nothing within {distance} of you. Try a wider distance."
-msgstr ""
+msgstr "आपसे {distance} के भीतर कुछ नहीं है। अधिक दूरी आज़माएँ।"
 
 #: apps/nearme/templates/find/_form.html
 msgid "More filters"
-msgstr ""
+msgstr "और फ़िल्टर"
 
 #: apps/nearme/templates/find/_form.html
 msgid "When"
-msgstr ""
+msgstr "कब"
 
 #: apps/nearme/templates/find/_list.html
 msgid "View"
-msgstr ""
+msgstr "दृश्य"
 
 #: apps/nearme/templates/find/_list.html
 msgid "List"
-msgstr ""
+msgstr "सूची"
 
 #: apps/nearme/templates/find/_list.html
 msgid "Month"
-msgstr ""
+msgstr "महीना"
 
 #: apps/nearme/templates/find/_list.html
 msgid "Map"
-msgstr ""
+msgstr "मानचित्र"
 
 #: apps/nearme/templates/find/_list.html
 msgid "Pages"
-msgstr ""
+msgstr "पृष्ठ"
 
 #: apps/nearme/templates/find/_list.html
 msgid "Previous page"
-msgstr ""
+msgstr "पिछला पृष्ठ"
 
 #: apps/nearme/templates/find/_list.html
 msgid "Next page"
-msgstr ""
+msgstr "अगला पृष्ठ"
 
 #: apps/nearme/templates/find/_list.html
 msgid "%(count)s opportunity"
 msgid_plural "%(count)s opportunities"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s अवसर"
+msgstr[1] "%(count)s अवसर"
 
 #: apps/nearme/templates/find/_list.html
 msgid "Page %(n)s of %(of)s"
-msgstr ""
+msgstr "पृष्ठ %(of)s में से %(n)s"
 
 #: apps/nearme/templates/find/_month.html
 msgid "Calendar"
-msgstr ""
+msgstr "कैलेंडर"
 
 #: apps/nearme/templates/find/_month.html
 msgid "You have no volunteer days on this date"
-msgstr ""
+msgstr "इस तारीख़ को आपका कोई स्वयंसेवा दिन नहीं है"
 
 #: apps/nearme/templates/find/_month.html
 msgid "No volunteer days on this date"
-msgstr ""
+msgstr "इस तारीख़ को कोई स्वयंसेवा दिन नहीं है"
 
 #: apps/nearme/templates/find/_month.html
 msgid "You have no volunteer days this month"
-msgstr ""
+msgstr "इस महीने आपका कोई स्वयंसेवा दिन नहीं है"
 
 #: apps/nearme/templates/find/_month.html
 msgid "No volunteer days are listed this month"
-msgstr ""
+msgstr "इस महीने कोई स्वयंसेवा दिन सूचीबद्ध नहीं है"
 
 #: apps/nearme/templates/find/_month.html
 msgid "Look at another date, or find an opportunity you can join."
-msgstr ""
+msgstr "कोई और तारीख़ देखें, या ऐसा अवसर खोजें जिसमें आप शामिल हो सकें।"
 
 #: apps/nearme/templates/find/_month.html
 msgid "See the list of opportunities"
-msgstr ""
+msgstr "अवसरों की सूची देखें"
 
 #: apps/nearme/templates/find/_month.html
 msgid "Choose a date"
-msgstr ""
+msgstr "एक तारीख़ चुनें"
 
 #: apps/nearme/templates/find/_month.html
 msgid "%(count)s volunteer day this month. Choose a date to see it."
 msgid_plural "%(count)s volunteer days this month. Choose a date to see them."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "इस महीने %(count)s स्वयंसेवा दिन है। इसे देखने के लिए एक तारीख़ चुनें।"
+msgstr[1] "इस महीने %(count)s स्वयंसेवा दिन हैं। इन्हें देखने के लिए एक तारीख़ चुनें।"
 
 #: apps/nearme/templates/find/_other.html
 msgid "See volunteer opportunities instead"
-msgstr ""
+msgstr "इसके बजाय स्वयंसेवा के अवसर देखें"
 
 #: apps/nearme/templates/find/_other.html
 msgid "Showing the nearest %(shown)s. Narrow the interest or the distance to see the rest."
-msgstr ""
+msgstr "निकटतम %(shown)s दिखाए जा रहे हैं। बाकी देखने के लिए रुचि या दूरी को सीमित करें।"
 
 #: apps/nearme/templates/find/_other.html
 msgid "Showing the first %(shown)s by name. Choose an interest, or type a city or ZIP code, to narrow the list."
-msgstr ""
+msgstr "नाम के अनुसार पहले %(shown)s दिखाए जा रहे हैं। सूची को सीमित करने के लिए कोई रुचि चुनें, या शहर या ZIP कोड लिखें।"
 
 #: apps/nearme/templates/find/_save.html
 msgid "Tell me when one appears"
-msgstr ""
+msgstr "जब कोई आए, तो मुझे बताएँ"
 
 #: apps/nearme/templates/find/_save.html
 msgid "We email you the new opportunities that match these filters, only when there is something new, and every email has a link that stops it."
-msgstr ""
+msgstr "हम आपको इन फ़िल्टर से मेल खाने वाले नए अवसर ईमेल करते हैं, केवल तब जब कुछ नया हो, और हर ईमेल में इसे रोकने का लिंक होता है।"
 
 #: apps/nearme/templates/find/_save.html
 msgid "How often"
-msgstr ""
+msgstr "कितनी बार"
 
 #: apps/nearme/templates/find/_save.html
 msgid "Weekly"
-msgstr ""
+msgstr "साप्ताहिक"
 
 #: apps/nearme/templates/find/_save.html
 msgid "Daily"
-msgstr ""
+msgstr "दैनिक"
 
 #: apps/nearme/templates/find/_save.html
 msgid "Save this search"
-msgstr ""
+msgstr "यह खोज सहेजें"
 
 #: apps/nearme/templates/find/_save.html
 msgid "Your saved searches"
-msgstr ""
+msgstr "आपकी सहेजी गई खोजें"
 
 #: apps/nearme/templates/find/_save.html
 msgid "Log in to save this search"
-msgstr ""
+msgstr "यह खोज सहेजने के लिए लॉग इन करें"
 
 #: apps/nearme/templates/find/index.html
 msgid "Find volunteering"
-msgstr ""
+msgstr "स्वयंसेवा खोजें"
 
 #: apps/nearme/templates/find/index.html
 msgid "Find volunteer opportunities, nonprofits and perks near you. Filter by place, cause, date, time, commitment and skills. Your location is never stored."
-msgstr ""
+msgstr "अपने निकट स्वयंसेवा के अवसर, गैर-लाभकारी संगठन और लाभ खोजें। स्थान, उद्देश्य, तारीख़, समय, प्रतिबद्धता और कौशल से फ़िल्टर करें। आपका स्थान कभी संग्रहित नहीं होता।"
 
 #: apps/nearme/templates/find/index.html
 msgid "Opportunities, nonprofits and perks that fit what you care about and are close to you."
-msgstr ""
+msgstr "वे अवसर, गैर-लाभकारी संगठन और लाभ जो आपकी रुचि के अनुरूप हैं और आपके निकट हैं।"
 
 #: apps/nearme/templates/find/index.html
 msgid "What to find"
-msgstr ""
+msgstr "क्या खोजें"
 
 #: apps/nearme/templates/find/searches.html
 msgid "Every new opportunity"
-msgstr ""
+msgstr "हर नया अवसर"
 
 #: apps/nearme/templates/find/searches.html
 msgid "Emailed daily when something new matches"
-msgstr ""
+msgstr "जब कुछ नया मेल खाए, तब प्रतिदिन ईमेल किया जाता है"
 
 #: apps/nearme/templates/find/searches.html
 msgid "Emailed weekly when something new matches"
-msgstr ""
+msgstr "जब कुछ नया मेल खाए, तब साप्ताहिक ईमेल किया जाता है"
 
 #: apps/nearme/templates/find/searches.html
 msgid "Switched off"
-msgstr ""
+msgstr "बंद"
 
 #: apps/nearme/templates/find/searches.html
 msgid "Change"
-msgstr ""
+msgstr "बदलें"
 
 #: apps/nearme/templates/find/searches.html
 msgid "Switch off"
-msgstr ""
+msgstr "बंद करें"
 
 #: apps/nearme/templates/find/searches.html
 msgid "Switch on"
-msgstr ""
+msgstr "चालू करें"
 
 #: apps/nearme/templates/find/searches.html
 msgid "Remove"
-msgstr ""
+msgstr "हटाएँ"
 
 #: apps/nearme/templates/find/searches.html
 msgid "You have no saved searches. Search on the Find page, then choose Tell me when one appears."
-msgstr ""
+msgstr "आपकी कोई सहेजी गई खोज नहीं है। खोज पृष्ठ पर खोजें, फिर जब कोई आए तो मुझे बताएँ चुनें।"
 
 #: apps/nearme/templates/find/searches.html
 msgid "Back to Find volunteering"
-msgstr ""
+msgstr "स्वयंसेवा खोजने पर वापस जाएँ"
 
 #: apps/nearme/templates/find/stop.html
 msgid "Stop these emails"
-msgstr ""
+msgstr "ये ईमेल बंद करें"
 
 #: apps/nearme/templates/find/stop.html
 msgid "Stopped"
-msgstr ""
+msgstr "बंद किया गया"
 
 #: apps/nearme/templates/find/stop.html
 msgid "Stop these emails?"
-msgstr ""
+msgstr "ये ईमेल बंद करें?"
 
 #: apps/nearme/templates/find/stop.html
 msgid "We will not email you about this search again. You can switch it back on from your saved searches."
-msgstr ""
+msgstr "हम इस खोज के बारे में आपको फिर ईमेल नहीं करेंगे। आप इसे अपनी सहेजी गई खोजों से फिर चालू कर सकते हैं।"
 
 #: apps/nearme/templates/find/stop.html
 msgid "You will get no more emails about this saved search."
-msgstr ""
+msgstr "आपको इस सहेजी गई खोज के बारे में और ईमेल नहीं मिलेंगे।"
 
 #: apps/nearme/templates/find/_form.html
 msgid "Any day"
-msgstr ""
+msgstr "कोई भी दिन"
 
 #: apps/nearme/templates/find/_form.html
 msgid "Any time of day"
-msgstr ""
+msgstr "दिन का कोई भी समय"
 
 #: apps/nearme/templates/find/_form.html
 msgid "Kind"
-msgstr ""
+msgstr "प्रकार"
 
 #: apps/nearme/templates/find/_form.html
 msgid "Any kind"
-msgstr ""
+msgstr "कोई भी प्रकार"
 
 #: apps/nearme/templates/find/_form.html
 msgid "Any length"
-msgstr ""
+msgstr "कोई भी अवधि"
 
 #: apps/nearme/templates/find/_form.html
 msgid "Any need"
-msgstr ""
+msgstr "कोई भी आवश्यकता"
 
 #: apps/nearme/templates/find/_form.html
 msgid "Language spoken"
-msgstr ""
+msgstr "बोली जाने वाली भाषा"
 
 #: apps/nearme/find/options.py
 msgid "Not on Shabbat or holidays"
-msgstr ""
+msgstr "शब्बात या अवकाश पर नहीं"
 
 #: apps/nearme/templates/find/_form.html
 msgid "Leaves out Saturdays and holidays, and Fridays and the evenings before holidays from %(hour)s:00."
-msgstr ""
+msgstr "शनिवार और अवकाश छोड़ दिए जाते हैं, और %(hour)s:00 बजे से शुक्रवार और अवकाश से पहले की शामें भी।"
 
 #: apps/nearme/templates/find/_month.html
 msgid "This month"
-msgstr ""
+msgstr "इस महीने"
 
 #: apps/nearme/templates/find/_month.html
 msgid "Estimated date"
-msgstr ""
+msgstr "अनुमानित तारीख़"
 
 #: apps/nearme/templates/find/_month.html
 msgid "Why estimated:"
-msgstr ""
+msgstr "अनुमान का कारण:"
 
 #: apps/nearme/templates/find/_month.html
 msgid "Source:"
-msgstr ""
+msgstr "स्रोत:"
 
 #: apps/nearme/templates/find/_month.html
 msgid "Days near this date"
-msgstr ""
+msgstr "इस तारीख़ के निकट के दिन"
 
 #: apps/nearme/templates/find/_month.html
 msgid "No holidays or observances this month."
-msgstr ""
+msgstr "इस महीने कोई अवकाश या अनुष्ठान दिवस नहीं है।"
 
 #: apps/nearme/templates/find/_month.html
 msgid "Subscribe to this calendar"
-msgstr ""
+msgstr "इस कैलेंडर की सदस्यता लें"
 
 #: apps/nearme/templates/find/_month.html
 msgid "(holidays, observances and public volunteer days; no personal data)"
-msgstr ""
+msgstr "(अवकाश, अनुष्ठान दिवस और सार्वजनिक स्वयंसेवा दिन; कोई व्यक्तिगत डेटा नहीं)"
 
 #: apps/nearme/templates/find/_month.html
 msgid "%(start)s to %(end)s"
-msgstr ""
+msgstr "%(start)s से %(end)s"
 
 #: apps/nearme/templates/find/_empty.html
 msgid "No days are posted on Better Volunteer yet"
-msgstr ""
+msgstr "Better Volunteer पर अभी कोई दिन पोस्ट नहीं किया गया है"
 
 #: apps/nearme/templates/find/_list.html
 msgid "Posted on Better Volunteer"
-msgstr ""
+msgstr "Better Volunteer पर पोस्ट किया गया"

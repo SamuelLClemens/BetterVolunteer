@@ -51,7 +51,7 @@ msgstr "भूमिका"
 
 #: apps/orgs/models.py
 msgid "Nonprofit"
-msgstr "गैर-लाभकारी संस्था"
+msgstr "गैर-लाभकारी संगठन"
 
 #: apps/orgs/models.py
 msgid "Business"
@@ -59,7 +59,7 @@ msgstr "व्यवसाय"
 
 #: apps/orgs/models.py
 msgid "Waiting for approval"
-msgstr "स्वीकृति की प्रतीक्षा"
+msgstr "स्वीकृति की प्रतीक्षा है"
 
 #: apps/orgs/models.py
 msgid "Approved"
@@ -87,7 +87,7 @@ msgstr "समन्वयक"
 
 #: apps/orgs/models.py
 msgid "Staff"
-msgstr "कर्मचारी"
+msgstr "स्टाफ़"
 
 #: apps/orgs/models.py
 msgid "Israel"
@@ -291,7 +291,7 @@ msgstr "टीम छोड़ें"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Remove"
-msgstr "हटाएं"
+msgstr "हटाएँ"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Invite someone"
@@ -327,7 +327,7 @@ msgstr "आपका पेज सहेज लिया गया है।"
 
 #: apps/orgs/templates/orgs/dashboard.html
 msgid "Coming up"
-msgstr "आने वाले"
+msgstr "आगे आने वाला"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Upcoming volunteer days"
@@ -803,7 +803,7 @@ msgstr "ऊपर एक जोड़ें, फिर हम उसके स�
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Back to your dashboard"
-msgstr "अपने डैशबोर्ड पर वापस जाएं"
+msgstr "अपने डैशबोर्ड पर वापस जाएँ"
 
 #: apps/orgs/models.py
 msgid "Tax authority letter"
@@ -963,7 +963,7 @@ msgstr "वह पेज लोड होने में बहुत समय
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Pages"
-msgstr "पेज"
+msgstr "पृष्ठ"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Previous"
@@ -1055,11 +1055,11 @@ msgstr "अपने कैलेंडर से दिन सूचीबद�
 
 #: apps/orgs/imported.py
 msgid "Choose a picture first."
-msgstr "पहले एक तस्वीर चुनें।"
+msgstr "पहले एक चित्र चुनें।"
 
 #: apps/orgs/imported.py
 msgid "Your picture is saved."
-msgstr "आपकी तस्वीर सहेज ली गई है।"
+msgstr "आपका चित्र सहेज दिया गया।"
 
 #: apps/orgs/imported.py
 msgid "The pictures were removed."
@@ -1067,7 +1067,7 @@ msgstr "तस्वीरें हटा दी गई हैं।"
 
 #: apps/orgs/imported.py
 msgid "Saved."
-msgstr "सहेजा गया।"
+msgstr "सहेज दिया गया।"
 
 #: apps/orgs/templates/orgs/_rich.html
 msgid "Mission"
@@ -1159,7 +1159,7 @@ msgstr "इसे केवल मालिक और प्रशासक ब�
 
 #: apps/orgs/templates/orgs/imported.html
 msgid "Back to your page settings"
-msgstr "अपने पेज सेटिंग्स पर वापस जाएं"
+msgstr "अपनी पृष्ठ सेटिंग्स पर वापस जाएँ"
 
 #: apps/orgs/templates/orgs/edit.html
 msgid "Choose the causes you serve"
@@ -1203,75 +1203,75 @@ msgstr "%(name)s के पेज के विवरण सार्वजन�
 
 #: apps/orgs/forms.py
 msgid "Public contact email"
-msgstr ""
+msgstr "सार्वजनिक संपर्क ईमेल"
 
 #: apps/orgs/forms.py
 msgid "Public phone number"
-msgstr ""
+msgstr "सार्वजनिक फ़ोन नंबर"
 
 #: apps/orgs/forms.py
 msgid "Optional. Shown to everyone on your public page, so use an address meant for the public."
-msgstr ""
+msgstr "वैकल्पिक। आपके सार्वजनिक पेज पर सभी को दिखेगा, इसलिए सार्वजनिक उपयोग के लिए बना पता दें।"
 
 #: apps/orgs/forms.py
 msgid "Optional. Shown to everyone on your public page."
-msgstr ""
+msgstr "वैकल्पिक। आपके सार्वजनिक पेज पर सभी को दिखेगा।"
 
 #: apps/orgs/profile.py
 msgid "The banner was removed."
-msgstr ""
+msgstr "बैनर हटा दिया गया।"
 
 #: apps/orgs/profile.py
 msgid "Your banner is saved."
-msgstr ""
+msgstr "आपका बैनर सहेजा गया है।"
 
 #: apps/orgs/templates/orgs/banner.html
 msgid "Banner picture"
-msgstr ""
+msgstr "बैनर चित्र"
 
 #: apps/orgs/templates/orgs/banner.html
 msgid "A wide picture at the top of your public page. Use a picture you own or have the right to show, with no faces of people who did not agree to it. Everyone who opens your page can see it once the page is approved."
-msgstr ""
+msgstr "आपके सार्वजनिक पेज के ऊपर एक चौड़ा चित्र। ऐसा चित्र दें जो आपका हो या जिसे दिखाने का अधिकार आपके पास हो, और जिसमें ऐसे लोगों के चेहरे न हों जिन्होंने सहमति नहीं दी। पेज स्वीकृत होने के बाद, इसे पेज खोलने वाला हर व्यक्ति देख सकेगा।"
 
 #: apps/orgs/templates/orgs/banner.html
 msgid "Picture (wide, at least 800 pixels)"
-msgstr ""
+msgstr "चित्र (चौड़ा, कम से कम 800 पिक्सेल)"
 
 #: apps/orgs/templates/orgs/banner.html
 msgid "Save the banner"
-msgstr ""
+msgstr "बैनर सहेजें"
 
 #: apps/orgs/templates/orgs/banner.html
 msgid "Remove the banner"
-msgstr ""
+msgstr "बैनर हटाएँ"
 
 #: apps/orgs/templates/orgs/banner.html
 msgid "See how your public page looks"
-msgstr ""
+msgstr "देखें कि आपका सार्वजनिक पृष्ठ कैसा दिखता है"
 
 #: apps/orgs/templates/orgs/edit.html
 msgid "(until it is approved, only your team sees it)"
-msgstr ""
+msgstr "(स्वीकृत होने तक केवल आपकी टीम इसे देखती है)"
 
 #: apps/orgs/templates/orgs/edit.html
 msgid "Add or change your banner picture"
-msgstr ""
+msgstr "अपना बैनर चित्र जोड़ें या बदलें"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Contact"
-msgstr ""
+msgstr "संपर्क"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Job openings"
-msgstr ""
+msgstr "नौकरी रिक्तियाँ"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Remote"
-msgstr ""
+msgstr "दूर से"
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "Volunteer"
-msgstr ""
+msgstr "स्वयंसेवक"
 
 #: apps/orgs/forms.py
 msgid "A nonprofit can give its registration number to speed up the review. Leave it empty if your country has none."
@@ -1279,40 +1279,40 @@ msgstr "गैर-लाभकारी संस्था समीक्षा
 
 #: apps/orgs/enrich/show.py
 msgid "ProPublica Nonprofit Explorer"
-msgstr ""
+msgstr "ProPublica Nonprofit Explorer"
 
 #: apps/orgs/enrich/show.py
 msgid "IRS Form 990 filings"
-msgstr ""
+msgstr "IRS Form 990 फ़ाइलिंग"
 
 #: apps/orgs/enrich/show.py
 msgid "Registrar of Amutot on data.gov.il"
-msgstr ""
+msgstr "data.gov.il पर अमुतोत का रजिस्ट्रार"
 
 #: apps/orgs/enrich/show.py
 msgid "the nonprofit’s own website"
-msgstr ""
+msgstr "गैर-लाभकारी संगठन की अपनी वेबसाइट"
 
 #: apps/orgs/templates/orgs/_rich.html
 msgid "From public records"
-msgstr ""
+msgstr "सार्वजनिक रिकॉर्ड से"
 
 #: apps/orgs/templates/orgs/_rich.html
 msgid "Sources:"
-msgstr ""
+msgstr "स्रोत:"
 
 #: apps/orgs/templates/orgs/_rich.html
 msgid "Field of work"
-msgstr ""
+msgstr "कार्य का क्षेत्र"
 
 #: apps/orgs/templates/orgs/_rich.html
 msgid "Programs"
-msgstr ""
+msgstr "कार्यक्रम"
 
 #: apps/orgs/templates/orgs/_rich.html
 msgid "Checked on %(date)s."
-msgstr ""
+msgstr "%(date)s को जाँचा गया।"
 
 #: apps/orgs/templates/orgs/_dash_biz_left.html
 msgid "A plan is a paid sponsorship of Better Volunteer."
-msgstr ""
+msgstr "योजना Better Volunteer की भुगतान वाली प्रायोजकता है।"

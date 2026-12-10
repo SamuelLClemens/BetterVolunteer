@@ -179,7 +179,7 @@ msgstr "स्वयंसेवक की प्रतीक्षा"
 
 #: apps/ratings/models.py
 msgid "Accepted"
-msgstr "स्वीकृत"
+msgstr "स्वीकार किया गया"
 
 #: apps/ratings/models.py
 msgid "Declined"
@@ -211,7 +211,7 @@ msgstr "यह समीक्षा नहीं दिखाई जाती�
 
 #: apps/ratings/services.py
 msgid "Choose a reason."
-msgstr "कोई कारण चुनें।"
+msgstr "कारण चुनें।"
 
 #: apps/ratings/services.py
 msgid "This review belongs to another organization."
@@ -291,7 +291,7 @@ msgstr "इस संस्था की समीक्षा केवल व�
 
 #: apps/ratings/templates/ratings/_profile_endorsements.html
 msgid "Endorsements"
-msgstr "अनुशंसाएं"
+msgstr "अनुमोदन"
 
 #: apps/ratings/templates/ratings/_profile_endorsements.html
 msgid "Endorsements are waiting for you to accept or hide them."
@@ -311,7 +311,7 @@ msgstr "इस समीक्षा की शिकायत करें"
 
 #: apps/ratings/templates/ratings/_review.html
 msgid "Send report"
-msgstr "शिकायत भेजें"
+msgstr "रिपोर्ट भेजें"
 
 #: apps/ratings/templates/ratings/_review.html
 msgid "Reply from %(name)s"
@@ -335,7 +335,7 @@ msgstr "समीक्षाएं और रेटिंग"
 
 #: apps/ratings/templates/ratings/endorse.html
 msgid "Endorse"
-msgstr "अनुशंसा करें"
+msgstr "समर्थन करें"
 
 #: apps/ratings/templates/ratings/endorse.html
 msgid "Say what you saw them do well. It shows on their profile only if they accept it, and if you change it later they are asked again."
@@ -459,7 +459,7 @@ msgstr "मेरी प्रोफ़ाइल"
 
 #: apps/ratings/templates/ratings/mine.html
 msgid "Hidden"
-msgstr "छिपाए गए"
+msgstr "छिपा हुआ"
 
 #: apps/ratings/templates/ratings/mine.html
 msgid "You hid these. Nobody else sees them."
@@ -599,11 +599,11 @@ msgstr "यह छिपी हुई है। और कोई इसे न�
 
 #: data/ratings.json
 msgid "Reliable"
-msgstr "विश्वसनीय"
+msgstr "भरोसेमंद"
 
 #: data/ratings.json
 msgid "Teamwork"
-msgstr "टीमवर्क"
+msgstr "टीम वर्क"
 
 #: data/ratings.json
 msgid "Leadership"
@@ -611,7 +611,7 @@ msgstr "नेतृत्व"
 
 #: data/ratings.json
 msgid "Communication"
-msgstr "संवाद"
+msgstr "संचार"
 
 #: data/ratings.json
 msgid "Kindness"
@@ -627,7 +627,7 @@ msgstr "शिक्षण और मार्गदर्शन"
 
 #: data/ratings.json
 msgid "Event organising"
-msgstr "कार्यक्रम आयोजन"
+msgstr "आयोजन का संगठन"
 
 #: data/ratings.json
 msgid "Cooking and serving"
@@ -647,618 +647,618 @@ msgstr "कार्यालय और डेटा कार्य"
 
 #: apps/ratings/templates/ratings/endorse.html
 msgid "this volunteer"
-msgstr ""
+msgstr "यह स्वयंसेवक"
 
 #: apps/ratings/templates/ratings/feedback.html
 msgid "A team member"
-msgstr ""
+msgstr "एक टीम सदस्य"
 
 #: apps/ratings/templates/ratings/volunteers.html
 msgid "Volunteer"
-msgstr ""
+msgstr "स्वयंसेवक"
 
 #: apps/ratings/templates/ratings/_tabs.html
 msgid "Volunteer list"
-msgstr ""
+msgstr "स्वयंसेवक सूची"
 
 #: apps/ratings/aboutviews.py
 msgid "Keep your answer to %(count)d characters or fewer."
-msgstr ""
+msgstr "अपना उत्तर %(count)d अक्षरों या उससे कम में रखें।"
 
 #: apps/ratings/aboutviews.py
 msgid "Your answer is saved. The nonprofit's team can read it."
-msgstr ""
+msgstr "आपका उत्तर सहेजा गया है। गैर-लाभकारी संगठन की टीम इसे पढ़ सकती है।"
 
 #: apps/ratings/aboutviews.py
 msgid "Staff will review it and tell you what they decide."
-msgstr ""
+msgstr "स्टाफ़ इसकी समीक्षा करेगा और बताएगा कि वह क्या तय करता है।"
 
 #: apps/ratings/answering.py
 msgid "This record cannot be changed."
-msgstr ""
+msgstr "यह रिकॉर्ड बदला नहीं जा सकता।"
 
 #: apps/ratings/answering.py
 msgid "You already asked staff to review this."
-msgstr ""
+msgstr "आपने स्टाफ़ से इसकी समीक्षा पहले ही माँगी है।"
 
 #: apps/ratings/answering.py
 msgid "Ratings and red flags are switched off."
-msgstr ""
+msgstr "रेटिंग और लाल झंडे बंद हैं।"
 
 #: apps/ratings/answering.py
 msgid "Only staff decide a request for a review."
-msgstr ""
+msgstr "समीक्षा के अनुरोध का निर्णय केवल स्टाफ़ करता है।"
 
 #: apps/ratings/answering.py
 msgid "The volunteer has not asked for a review."
-msgstr ""
+msgstr "स्वयंसेवक ने समीक्षा नहीं माँगी है।"
 
 #: apps/ratings/answering.py
 msgid "This request was already decided."
-msgstr ""
+msgstr "इस अनुरोध का निर्णय पहले ही हो चुका है।"
 
 #: apps/ratings/answering.py
 msgid "Choose to keep the record or to remove it."
-msgstr ""
+msgstr "चुनें कि रिकॉर्ड रखा जाए या हटाया जाए।"
 
 #: apps/ratings/answering.py
 msgid "Write the reason the volunteer will read."
-msgstr ""
+msgstr "वह कारण लिखें जो स्वयंसेवक पढ़ेगा।"
 
 #: apps/ratings/answering.py
 msgid "Keep the reason to %(count)d characters or fewer."
-msgstr ""
+msgstr "कारण %(count)d अक्षरों या उससे कम में रखें।"
 
 #: apps/ratings/models.py
 msgid "Rating"
-msgstr ""
+msgstr "रेटिंग"
 
 #: apps/ratings/models.py
 msgid "Red flag"
-msgstr ""
+msgstr "लाल झंडा"
 
 #: apps/ratings/models.py
 msgid "Staff kept it"
-msgstr ""
+msgstr "स्टाफ़ ने इसे रखा"
 
 #: apps/ratings/models.py
 msgid "Staff removed it"
-msgstr ""
+msgstr "स्टाफ़ ने इसे हटाया"
 
 #: apps/ratings/recordforms.py
 msgid "Not applicable"
-msgstr ""
+msgstr "लागू नहीं"
 
 #: apps/ratings/recordforms.py
 msgid "Reason"
-msgstr ""
+msgstr "कारण"
 
 #: apps/ratings/recordforms.py
 msgid "Choose a reason"
-msgstr ""
+msgstr "कारण चुनें"
 
 #: apps/ratings/recording.py
 msgid "Only owners, admins and coordinators of an approved nonprofit can do this."
-msgstr ""
+msgstr "यह केवल स्वीकृत गैर-लाभकारी संगठन के मालिक, व्यवस्थापक और समन्वयक ही कर सकते हैं।"
 
 #: apps/ratings/recording.py
 msgid "You cannot rate or flag yourself."
-msgstr ""
+msgstr "आप स्वयं को रेटिंग या लाल झंडा नहीं दे सकते।"
 
 #: apps/ratings/recording.py
 msgid "Nothing can be recorded about this person."
-msgstr ""
+msgstr "इस व्यक्ति के बारे में कुछ भी दर्ज नहीं किया जा सकता।"
 
 #: apps/ratings/recording.py
 msgid "Only the person who wrote this, or an owner or admin, can change or take it back."
-msgstr ""
+msgstr "इसे केवल लिखने वाला व्यक्ति, या कोई मालिक या व्यवस्थापक ही बदल या वापस ले सकता है।"
 
 #: apps/ratings/recording.py
 msgid "The volunteer asked staff to review this, so it can no longer be changed. You can still take it back."
-msgstr ""
+msgstr "स्वयंसेवक ने इसकी समीक्षा के लिए स्टाफ़ से कहा है, इसलिए अब इसे बदला नहीं जा सकता। आप अब भी इसे वापस ले सकते हैं।"
 
 #: apps/ratings/recording.py
 msgid "Rate the categories on the list."
-msgstr ""
+msgstr "सूची की श्रेणियों को रेट करें।"
 
 #: apps/ratings/recording.py
 msgid "Choose a mark from 1 to 5."
-msgstr ""
+msgstr "1 से 5 तक का अंक चुनें।"
 
 #: apps/ratings/recording.py
 msgid "Rate at least %(count)d of the %(total)d categories."
-msgstr ""
+msgstr "%(total)d श्रेणियों में से कम से कम %(count)d को रेट करें।"
 
 #: apps/ratings/recording.py
 msgid "You can rate people who have verified hours with your nonprofit."
-msgstr ""
+msgstr "आप उन लोगों को रेट कर सकते हैं जिनके आपके गैर-लाभकारी संगठन के साथ सत्यापित घंटे हैं।"
 
 #: apps/ratings/recording.py
 msgid "This nonprofit already rated this volunteer. Open the rating to change it."
-msgstr ""
+msgstr "इस गैर-लाभकारी संगठन ने इस स्वयंसेवक को पहले ही रेट किया है। इसे बदलने के लिए रेटिंग खोलें।"
 
 #: apps/ratings/recording.py
 msgid "Choose a reason from the list."
-msgstr ""
+msgstr "सूची में से एक कारण चुनें।"
 
 #: apps/ratings/recording.py
 msgid "You can raise a red flag about people on your volunteer list: those who signed up for one of your days or have verified hours with you."
-msgstr ""
+msgstr "आप अपनी स्वयंसेवक सूची के लोगों के बारे में लाल झंडा उठा सकते हैं: वे जो आपके किसी दिन के लिए पंजीकृत हुए या जिनके आपके साथ सत्यापित घंटे हैं।"
 
 #: apps/ratings/recording.py
 msgid "Your nonprofit already has a red flag with this reason for this person. Change that one instead."
-msgstr ""
+msgstr "आपके गैर-लाभकारी संगठन ने इस व्यक्ति के लिए इस कारण से पहले ही लाल झंडा लगाया है। इसके बजाय वही बदलें।"
 
 #: apps/ratings/recordviews.py
 msgid "Saved. The volunteer is told and can read it and answer."
-msgstr ""
+msgstr "सहेजा गया। स्वयंसेवक को सूचित किया जाता है और वह इसे पढ़कर उत्तर दे सकता है।"
 
 #: apps/ratings/recordviews.py
 msgid "The volunteer asked staff to review this, so it can no longer be changed."
-msgstr ""
+msgstr "स्वयंसेवक ने इसकी समीक्षा के लिए स्टाफ़ से कहा है, इसलिए अब इसे बदला नहीं जा सकता।"
 
 #: apps/ratings/recordviews.py
 msgid "Saved. The volunteer is told."
-msgstr ""
+msgstr "सहेजा गया। स्वयंसेवक को सूचित किया जाता है।"
 
 #: apps/ratings/recordviews.py
 msgid "It is taken back."
-msgstr ""
+msgstr "इसे वापस ले लिया गया है।"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "Your answer"
-msgstr ""
+msgstr "आपका उत्तर"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "Save my answer"
-msgstr ""
+msgstr "मेरा उत्तर सहेजें"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "Think it is wrong or unfair? Better Volunteer staff can review it. They read the record and your answer, so write your answer first."
-msgstr ""
+msgstr "क्या लगता है कि यह गलत या अनुचित है? Better Volunteer का स्टाफ़ इसकी समीक्षा कर सकता है। वे रिकॉर्ड और आपका उत्तर पढ़ते हैं, इसलिए पहले अपना उत्तर लिखें।"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "Ask staff to review this"
-msgstr ""
+msgstr "स्टाफ़ से इसकी समीक्षा करने को कहें"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "Staff are reviewing this. You will get a notice when they decide."
-msgstr ""
+msgstr "स्टाफ़ इसकी समीक्षा कर रहा है। निर्णय होने पर आपको सूचना मिलेगी।"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "Staff reviewed this and kept it."
-msgstr ""
+msgstr "स्टाफ़ ने इसकी समीक्षा की और इसे रखा।"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "recorded %(date)s"
-msgstr ""
+msgstr "%(date)s को दर्ज किया गया"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "changed %(date)s"
-msgstr ""
+msgstr "%(date)s को बदला गया"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "This red flag disappears on %(date)s."
-msgstr ""
+msgstr "यह लाल झंडा %(date)s को हट जाएगा।"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "Overall %(overall)s out of 5"
-msgstr ""
+msgstr "5 में से कुल अंक: %(overall)s"
 
 #: apps/ratings/templates/ratings/_record_mine.html
 msgid "Up to %(limit)s characters. The owners, admins and coordinators of that nonprofit can read it. Leave it empty to remove your answer."
-msgstr ""
+msgstr "%(limit)s अक्षरों तक। उस गैर-लाभकारी संगठन के मालिक, व्यवस्थापक और समन्वयक इसे पढ़ सकते हैं। अपना उत्तर हटाने के लिए इसे खाली छोड़ें।"
 
 #: apps/ratings/templates/ratings/_record_team.html
 msgid "The volunteer's answer"
-msgstr ""
+msgstr "स्वयंसेवक का उत्तर"
 
 #: apps/ratings/templates/ratings/_record_team.html
 msgid "The volunteer asked Better Volunteer staff to review this. Staff will decide."
-msgstr ""
+msgstr "स्वयंसेवक ने Better Volunteer स्टाफ़ से इसकी समीक्षा माँगी है। निर्णय स्टाफ़ करेगा।"
 
 #: apps/ratings/templates/ratings/_record_team.html
 msgid "Change the reason"
-msgstr ""
+msgstr "कारण बदलें"
 
 #: apps/ratings/templates/ratings/_record_team.html
 msgid "Change the rating"
-msgstr ""
+msgstr "रेटिंग बदलें"
 
 #: apps/ratings/templates/ratings/_record_team.html
 msgid "Take it back"
-msgstr ""
+msgstr "वापस लें"
 
 #: apps/ratings/templates/ratings/_record_team.html
 msgid "by %(name)s"
-msgstr ""
+msgstr "%(name)s द्वारा"
 
 #: apps/ratings/templates/ratings/_record_team.html
 msgid "It disappears on %(date)s."
-msgstr ""
+msgstr "यह %(date)s को हट जाएगा।"
 
 #: apps/ratings/templates/ratings/_record_who.html
 msgid "Who will see this"
-msgstr ""
+msgstr "इसे कौन देखेगा"
 
 #: apps/ratings/templates/ratings/_record_who.html
 msgid "The volunteer. They read it first, may answer it, and may ask Better Volunteer staff to review it."
-msgstr ""
+msgstr "स्वयंसेवक। वे इसे पहले पढ़ते हैं, उत्तर दे सकते हैं, और Better Volunteer स्टाफ़ से इसकी समीक्षा माँग सकते हैं।"
 
 #: apps/ratings/templates/ratings/_record_who.html
 msgid "The owners, admins and coordinators of your nonprofit."
-msgstr ""
+msgstr "आपके गैर-लाभकारी संगठन के मालिक, व्यवस्थापक और समन्वयक।"
 
 #: apps/ratings/templates/ratings/_record_who.html
 msgid "Better Volunteer staff, only if the volunteer asks them to review it."
-msgstr ""
+msgstr "Better Volunteer स्टाफ़, केवल तब जब स्वयंसेवक उनसे इसकी समीक्षा करने को कहे।"
 
 #: apps/ratings/templates/ratings/_record_who.html
 msgid "Nobody else: not other nonprofits, not businesses or employers, not other members, and never the public."
-msgstr ""
+msgstr "कोई और नहीं: न अन्य गैर-लाभकारी संगठन, न व्यवसाय या नियोक्ता, न अन्य सदस्य, और कभी जनता नहीं।"
 
 #: apps/ratings/templates/ratings/_record_who.html
 msgid "A red flag disappears by itself %(total)s month after it is posted."
 msgid_plural "A red flag disappears by itself %(total)s months after it is posted."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "लाल झंडा पोस्ट होने के %(total)s महीने बाद अपने आप हट जाता है।"
+msgstr[1] "लाल झंडा पोस्ट होने के %(total)s महीने बाद अपने आप हट जाता है।"
 
 #: apps/ratings/templates/ratings/_tabs.html
 msgid "Ratings and red flags"
-msgstr ""
+msgstr "रेटिंग और लाल झंडे"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "From nonprofits"
-msgstr ""
+msgstr "गैर-लाभकारी संगठनों की ओर से"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "A nonprofit you volunteered with may rate you or record a red flag. Only you and that nonprofit's owners, admins and coordinators can read it. You can answer each one, and you can ask Better Volunteer staff to review it."
-msgstr ""
+msgstr "जिस गैर-लाभकारी संगठन के साथ आपने स्वयंसेवा की, वह आपको रेट कर सकता है या लाल झंडा दर्ज कर सकता है। इसे केवल आप और उस गैर-लाभकारी संगठन के मालिक, व्यवस्थापक और समन्वयक पढ़ सकते हैं। आप हर एक का उत्तर दे सकते हैं, और Better Volunteer स्टाफ़ से इसकी समीक्षा माँग सकते हैं।"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "What was recorded about you"
-msgstr ""
+msgstr "आपके बारे में क्या दर्ज किया गया"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "What each mark means"
-msgstr ""
+msgstr "हर चिह्न का क्या अर्थ है"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "Nothing recorded about you"
-msgstr ""
+msgstr "आपके बारे में कुछ दर्ज नहीं है"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "If a nonprofit rates you or records a red flag, you read it here first, and you can answer it."
-msgstr ""
+msgstr "यदि कोई गैर-लाभकारी संगठन आपको रेट करता है या लाल झंडा दर्ज करता है, तो आप इसे पहले यहाँ पढ़ते हैं, और इसका उत्तर दे सकते हैं।"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "Removed after your request"
-msgstr ""
+msgstr "आपके अनुरोध पर हटाया गया"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "Staff removed these. Nobody can read them now."
-msgstr ""
+msgstr "स्टाफ़ ने ये हटा दिए हैं। अब इन्हें कोई नहीं पढ़ सकता।"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "Back to reviews and endorsements"
-msgstr ""
+msgstr "समीक्षाओं और समर्थनों पर वापस जाएँ"
 
 #: apps/ratings/templates/ratings/about_me.html
 msgid "removed %(date)s"
-msgstr ""
+msgstr "%(date)s को हटाया गया"
 
 #: apps/ratings/templates/ratings/mine.html
 msgid "Nonprofits you volunteered with may rate you or record a red flag. Only you and that nonprofit's owners, admins and coordinators can see it."
-msgstr ""
+msgstr "जिन गैर-लाभकारी संगठनों के साथ आपने स्वयंसेवा की, वे आपको रेट कर सकते हैं या लाल झंडा दर्ज कर सकते हैं। इसे केवल आप और उस गैर-लाभकारी संगठन के मालिक, व्यवस्थापक और समन्वयक देख सकते हैं।"
 
 #: apps/ratings/templates/ratings/mine.html
 msgid "Read what they recorded and answer it"
-msgstr ""
+msgstr "उन्होंने जो दर्ज किया है वह पढ़ें और उसका उत्तर दें"
 
 #: apps/ratings/templates/ratings/record_flag.html
 msgid "Choose the one reason that fits, from the fixed list. Nothing else is written down. The volunteer reads the reason, may answer it, and may ask Better Volunteer staff to review it."
-msgstr ""
+msgstr "स्थिर सूची से वह एक कारण चुनें जो उपयुक्त हो। और कुछ भी लिखा नहीं जाता। स्वयंसेवक कारण पढ़ता है, उसका उत्तर दे सकता है, और Better Volunteer स्टाफ़ से इसकी समीक्षा माँग सकता है।"
 
 #: apps/ratings/templates/ratings/record_flag.html
 msgid "Save the change"
-msgstr ""
+msgstr "बदलाव सहेजें"
 
 #: apps/ratings/templates/ratings/record_flag.html
 msgid "Raise the red flag"
-msgstr ""
+msgstr "लाल झंडा उठाएँ"
 
 #: apps/ratings/templates/ratings/record_flag.html
 msgid "Back to ratings and red flags"
-msgstr ""
+msgstr "रेटिंग और लाल झंडों पर वापस जाएँ"
 
 #: apps/ratings/templates/ratings/record_flag.html
 msgid "Change the red flag about %(name)s"
-msgstr ""
+msgstr "%(name)s के बारे में लाल झंडा बदलें"
 
 #: apps/ratings/templates/ratings/record_flag.html
 msgid "Raise a red flag about %(name)s"
-msgstr ""
+msgstr "%(name)s के बारे में लाल झंडा उठाएँ"
 
 #: apps/ratings/templates/ratings/record_rate.html
 msgid "Rate a volunteer"
-msgstr ""
+msgstr "एक स्वयंसेवक को रेट करें"
 
 #: apps/ratings/templates/ratings/record_rate.html
 msgid "Save the rating"
-msgstr ""
+msgstr "रेटिंग सहेजें"
 
 #: apps/ratings/templates/ratings/record_rate.html
 msgid "Rate %(name)s"
-msgstr ""
+msgstr "%(name)s को रेट करें"
 
 #: apps/ratings/templates/ratings/record_rate.html
 msgid "Mark what you saw, from 1 to 5, for at least %(needed)s of the %(total)s categories. Leave a category as Not applicable if it did not apply, for example Safety in a remote role. Describe behaviour you saw, never a personal trait. The overall is worked out from your marks."
-msgstr ""
+msgstr "जो आपने देखा उसे 1 से 5 तक चिह्नित करें, कम से कम %(needed)s में से %(total)s श्रेणियों के लिए। यदि कोई श्रेणी लागू नहीं हुई, जैसे दूरस्थ भूमिका में सुरक्षा, तो उसे लागू नहीं छोड़ दें। जो व्यवहार आपने देखा उसका वर्णन करें, कभी व्यक्तिगत गुण का नहीं। कुल अंक आपके चिह्नों से निकाला जाता है।"
 
 #: apps/ratings/templates/ratings/record_rate.html
 msgid "Your rating now: %(overall)s out of 5."
-msgstr ""
+msgstr "आपकी अभी की रेटिंग: 5 में से %(overall)s।"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "Rate a volunteer who has verified hours with you, or raise a red flag about someone on your volunteer list. The volunteer reads each one first and may answer it."
-msgstr ""
+msgstr "उस स्वयंसेवक को रेट करें जिसके आपके साथ सत्यापित घंटे हैं, या अपनी स्वयंसेवक सूची के किसी व्यक्ति के बारे में लाल झंडा उठाएँ। स्वयंसेवक हर एक को पहले पढ़ता है और उसका उत्तर दे सकता है।"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "What your team recorded"
-msgstr ""
+msgstr "आपकी टीम ने जो दर्ज किया"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "Nothing recorded yet"
-msgstr ""
+msgstr "अभी कुछ दर्ज नहीं है"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "Ratings and red flags your team records show here, with the volunteer's answer."
-msgstr ""
+msgstr "आपकी टीम द्वारा दर्ज की गई रेटिंग और लाल झंडे, स्वयंसेवक के उत्तर सहित, यहाँ दिखते हैं।"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "Your volunteers"
-msgstr ""
+msgstr "आपके स्वयंसेवक"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "People who signed up for one of your days or have verified hours with you. You can rate only people with verified hours."
-msgstr ""
+msgstr "वे लोग जो आपके किसी दिन के लिए पंजीकृत हुए या जिनके आपके साथ सत्यापित घंटे हैं। आप केवल सत्यापित घंटों वाले लोगों को रेट कर सकते हैं।"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "Open the rating"
-msgstr ""
+msgstr "रेटिंग खोलें"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "Rate"
-msgstr ""
+msgstr "रेट करें"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "Raise a red flag"
-msgstr ""
+msgstr "लाल झंडा उठाएँ"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "People appear here once they sign up for a day or you verify their hours."
-msgstr ""
+msgstr "लोग यहाँ तब दिखते हैं जब वे किसी दिन के लिए पंजीकृत होते हैं या आप उनके घंटे सत्यापित करते हैं।"
 
 #: apps/ratings/templates/ratings/records.html
 msgid "Your rating: %(overall)s out of 5"
-msgstr ""
+msgstr "आपकी रेटिंग: 5 में से %(overall)s"
 
 #: data/ratings.json
 msgid "Outstanding, an example for others"
-msgstr ""
+msgstr "उत्कृष्ट, दूसरों के लिए एक उदाहरण"
 
 #: data/ratings.json
 msgid "Good, above what the role needed"
-msgstr ""
+msgstr "अच्छा, भूमिका की आवश्यकता से अधिक"
 
 #: data/ratings.json
 msgid "Met what the role needed"
-msgstr ""
+msgstr "भूमिका की आवश्यकता पूरी की"
 
 #: data/ratings.json
 msgid "Below what the role needed; improvement is needed"
-msgstr ""
+msgstr "भूमिका की आवश्यकता से नीचे; सुधार ज़रूरी है"
 
 #: data/ratings.json
 msgid "Well below what the role needed; a serious concern"
-msgstr ""
+msgstr "भूमिका की आवश्यकता से बहुत नीचे; एक गंभीर चिंता"
 
 #: data/ratings.json
 msgid "Reliability"
-msgstr ""
+msgstr "विश्वसनीयता"
 
 #: data/ratings.json
 msgid "Came when expected and did what was agreed"
-msgstr ""
+msgstr "समय पर आए और जो तय हुआ था वह किया"
 
 #: data/ratings.json
 msgid "Punctuality"
-msgstr ""
+msgstr "समय की पाबंदी"
 
 #: data/ratings.json
 msgid "Arrived on time and came back from breaks on time"
-msgstr ""
+msgstr "समय पर पहुँचे और ब्रेक के बाद समय पर लौटे"
 
 #: data/ratings.json
 msgid "Following directions"
-msgstr ""
+msgstr "निर्देशों का पालन"
 
 #: data/ratings.json
 msgid "Followed the plan, the site rules and the coordinator's instructions"
-msgstr ""
+msgstr "योजना, साइट के नियमों और समन्वयक के निर्देशों का पालन किया"
 
 #: data/ratings.json
 msgid "Effort and care"
-msgstr ""
+msgstr "प्रयास और देखभाल"
 
 #: data/ratings.json
 msgid "Worked with care and finished the tasks given"
-msgstr ""
+msgstr "देखभाल से काम किया और दिए गए कार्य पूरे किए"
 
 #: data/ratings.json
 msgid "Quality of work"
-msgstr ""
+msgstr "काम की गुणवत्ता"
 
 #: data/ratings.json
 msgid "The result met the standard the task needed"
-msgstr ""
+msgstr "परिणाम उस मानक पर खरा उतरा जो कार्य को चाहिए था"
 
 #: data/ratings.json
 msgid "Worked well with other volunteers and staff"
-msgstr ""
+msgstr "अन्य स्वयंसेवकों और स्टाफ़ के साथ अच्छा सहयोग किया"
 
 #: data/ratings.json
 msgid "Respect"
-msgstr ""
+msgstr "सम्मान"
 
 #: data/ratings.json
 msgid "Treated staff, volunteers and the people served with respect"
-msgstr ""
+msgstr "स्टाफ़, स्वयंसेवकों और सेवा पाने वाले लोगों के साथ सम्मान से व्यवहार किया"
 
 #: data/ratings.json
 msgid "Gave early notice of changes and answered messages"
-msgstr ""
+msgstr "बदलावों की पहले सूचना दी और संदेशों का उत्तर दिया"
 
 #: data/ratings.json
 msgid "Safety awareness"
-msgstr ""
+msgstr "सुरक्षा के प्रति जागरूकता"
 
 #: data/ratings.json
 msgid "Followed safety rules and reported risks"
-msgstr ""
+msgstr "सुरक्षा नियमों का पालन किया और जोखिमों की सूचना दी"
 
 #: data/ratings.json
 msgid "Initiative and adaptability"
-msgstr ""
+msgstr "पहल और अनुकूलनशीलता"
 
 #: data/ratings.json
 msgid "Offered help and coped with change"
-msgstr ""
+msgstr "मदद की पेशकश की और बदलाव के साथ तालमेल बिठाया"
 
 #: data/ratings.json
 msgid "Serious"
-msgstr ""
+msgstr "गंभीर"
 
 #: data/ratings.json
 msgid "Conduct with people"
-msgstr ""
+msgstr "लोगों के साथ आचरण"
 
 #: data/ratings.json
 msgid "Breach of trust"
-msgstr ""
+msgstr "विश्वास का उल्लंघन"
 
 #: data/ratings.json
 msgid "Coaching"
-msgstr ""
+msgstr "मार्गदर्शन"
 
 #: data/ratings.json
 msgid "Child abuse or neglect"
-msgstr ""
+msgstr "बच्चे के साथ दुर्व्यवहार या उपेक्षा"
 
 #: data/ratings.json
 msgid "Abuse of an older or vulnerable person"
-msgstr ""
+msgstr "किसी वृद्ध या असुरक्षित व्यक्ति के साथ दुर्व्यवहार"
 
 #: data/ratings.json
 msgid "Sexual abuse or sexual assault"
-msgstr ""
+msgstr "यौन दुर्व्यवहार या यौन हमला"
 
 #: data/ratings.json
 msgid "Rape"
-msgstr ""
+msgstr "बलात्कार"
 
 #: data/ratings.json
 msgid "Physical assault or a credible threat of violence"
-msgstr ""
+msgstr "शारीरिक हमला या हिंसा की विश्वसनीय धमकी"
 
 #: data/ratings.json
 msgid "Any other serious or illegal act"
-msgstr ""
+msgstr "कोई अन्य गंभीर या अवैध कार्य"
 
 #: data/ratings.json
 msgid "Inappropriate behaviour with a child that is not abuse"
-msgstr ""
+msgstr "बच्चे के साथ अनुचित व्यवहार जो दुर्व्यवहार नहीं है"
 
 #: data/ratings.json
 msgid "Harassment, bullying, discrimination or hateful conduct towards a person"
-msgstr ""
+msgstr "किसी व्यक्ति के प्रति उत्पीड़न, धमकाना, भेदभाव या घृणास्पद आचरण"
 
 #: data/ratings.json
 msgid "Dishonesty about hours, identity, credentials or skills"
-msgstr ""
+msgstr "घंटों, पहचान, प्रमाणपत्रों या कौशल के बारे में बेईमानी"
 
 #: data/ratings.json
 msgid "Theft or misuse of a nonprofit's money, property or data"
-msgstr ""
+msgstr "गैर-लाभकारी संगठन के धन, संपत्ति या डेटा की चोरी या दुरुपयोग"
 
 #: data/ratings.json
 msgid "Ignoring a safety rule so that others are at risk"
-msgstr ""
+msgstr "किसी सुरक्षा नियम को अनदेखा करना, जिससे दूसरे जोखिम में पड़ें"
 
 #: data/ratings.json
 msgid "Working under the influence of alcohol or drugs"
-msgstr ""
+msgstr "शराब या नशे की हालत में काम करना"
 
 #: data/ratings.json
 msgid "Sharing private information or photos of the people served without permission"
-msgstr ""
+msgstr "सेवा पाने वाले लोगों की निजी जानकारी या तस्वीरें बिना अनुमति साझा करना"
 
 #: data/ratings.json
 msgid "Asking the people served for money, favours or contact"
-msgstr ""
+msgstr "सेवा पाने वाले लोगों से पैसे, एहसान या संपर्क माँगना"
 
 #: data/ratings.json
 msgid "Repeated lateness"
-msgstr ""
+msgstr "बार-बार देर से आना"
 
 #: data/ratings.json
 msgid "A no-show without notice"
-msgstr ""
+msgstr "बिना सूचना दिए न आना"
 
 #: data/ratings.json
 msgid "Leaving early without telling anyone"
-msgstr ""
+msgstr "बिना किसी को बताए जल्दी चले जाना"
 
 #: data/ratings.json
 msgid "Not following a coordinator's reasonable instructions"
-msgstr ""
+msgstr "समन्वयक के उचित निर्देशों का पालन न करना"
 
 #: data/ratings.json
 msgid "Low effort or lack of care for the task"
-msgstr ""
+msgstr "कार्य के लिए कम प्रयास या देखभाल की कमी"
 
 #: data/ratings.json
 msgid "Discourteous or unprofessional communication that is not harassment"
-msgstr ""
+msgstr "असभ्य या अनुचित संवाद जो उत्पीड़न नहीं है"
 
 #: data/ratings.json
 msgid "If a reason in the Serious group applies and this may be a crime, report it to the police now. Better Volunteer does not report anything for you."
-msgstr ""
+msgstr "यदि गंभीर समूह का कोई कारण लागू होता है और यह अपराध हो सकता है, तो अभी पुलिस को सूचित करें। Better Volunteer आपकी ओर से कुछ भी रिपोर्ट नहीं करता।"
 
 #: data/ratings.json
 msgid "Outstanding"
-msgstr ""
+msgstr "उत्कृष्ट"
 
 #: data/ratings.json
 msgid "Good"
-msgstr ""
+msgstr "अच्छा"
 
 #: data/ratings.json
 msgid "Met the role"
-msgstr ""
+msgstr "भूमिका के अनुरूप"
 
 #: data/ratings.json
 msgid "Below the role"
-msgstr ""
+msgstr "भूमिका से नीचे"
 
 #: data/ratings.json
 msgid "Well below"
-msgstr ""
+msgstr "भूमिका से बहुत नीचे"
 
 #: apps/ratings/answering.py
 msgid "This record no longer exists."
-msgstr ""
+msgstr "यह रिकॉर्ड अब मौजूद नहीं है।"
 
 #: apps/ratings/recording.py
 msgid "You cannot change or take back a record about yourself."
-msgstr ""
+msgstr "अपने बारे में किसी रिकॉर्ड को बदला या वापस नहीं लिया जा सकता।"

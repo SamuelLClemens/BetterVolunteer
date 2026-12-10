@@ -143,7 +143,7 @@ msgstr "%(time)s पर चला गया"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "Checked in"
-msgstr "चेक इन किया"
+msgstr "चेक-इन हो गया"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "position not shared or too vague"
@@ -423,7 +423,7 @@ msgstr "स्थान की अनुमति दें और चेक इ
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "Back to the volunteer day"
-msgstr "स्वयंसेवा दिवस पर वापस जाएं"
+msgstr "स्वयंसेवी दिन पर वापस जाएँ"
 
 #: apps/checkin/templates/checkin/_facts.html
 msgid "Ended"
@@ -435,172 +435,172 @@ msgstr "कभी चेक आउट नहीं किया; व्यक्
 
 #: apps/checkin/templates/checkin/_board.html
 msgid "Volunteer"
-msgstr ""
+msgstr "स्वयंसेवक"
 
 #: apps/checkin/kiosk.py
 msgid "Read the consent aloud and tick the box before signing a person up."
-msgstr ""
+msgstr "किसी व्यक्ति का साइन अप करने से पहले सहमति ऊँची आवाज़ में पढ़ें और बॉक्स चिह्नित करें।"
 
 #: apps/checkin/kiosk.py
 msgid "%(name)s is signed up and checked in."
-msgstr ""
+msgstr "%(name)s का साइन अप हो गया है और चेक-इन कर लिया गया है।"
 
 #: apps/checkin/kiosk.py
 msgid "Choose what to do."
-msgstr ""
+msgstr "चुनें कि क्या करना है।"
 
 #: apps/checkin/kiosk.py
 msgid "%(name)s is checked in."
-msgstr ""
+msgstr "%(name)s का चेक-इन हो गया है।"
 
 #: apps/checkin/kiosk.py
 msgid "%(name)s is checked out."
-msgstr ""
+msgstr "%(name)s का चेक-आउट हो गया है।"
 
 #: apps/checkin/models.py
 msgid "Checked in by the team"
-msgstr ""
+msgstr "टीम द्वारा चेक-इन किया गया"
 
 #: apps/checkin/sheet.py
 msgid "Several volunteers are named “%(name)s”. Type the card number."
-msgstr ""
+msgstr "कई स्वयंसेवकों का नाम “%(name)s” है। कार्ड नंबर लिखें।"
 
 #: apps/checkin/sheet.py
 msgid "“%(name)s” did not join this day. Type the card number."
-msgstr ""
+msgstr "“%(name)s” इस दिन शामिल नहीं हुए। कार्ड नंबर लिखें।"
 
 #: apps/checkin/sheet.py
 msgid "Type times as hours and minutes, such as 09:30."
-msgstr ""
+msgstr "समय घंटे और मिनट में लिखें, जैसे 09:30।"
 
 #: apps/checkin/sheet.py
 msgid "Saved the hours of %(name)s."
-msgstr ""
+msgstr "%(name)s के घंटे सहेज दिए गए।"
 
 #: apps/checkin/team.py
 msgid "That card was not recognised. Check the number or use the roster."
-msgstr ""
+msgstr "वह कार्ड पहचाना नहीं गया। नंबर जाँचें या सूची का उपयोग करें।"
 
 #: apps/checkin/team.py
 msgid "This volunteer day is not open."
-msgstr ""
+msgstr "यह स्वयंसेवा दिन खुला नहीं है।"
 
 #: apps/checkin/team.py
 msgid "Check-in is not open for this day."
-msgstr ""
+msgstr "इस दिन के लिए चेक-इन खुला नहीं है।"
 
 #: apps/checkin/team.py
 msgid "This person is already checked in."
-msgstr ""
+msgstr "इस व्यक्ति का चेक-इन पहले ही हो चुका है।"
 
 #: apps/checkin/team.py
 msgid "This person is not checked in."
-msgstr ""
+msgstr "इस व्यक्ति का चेक-इन नहीं हुआ है।"
 
 #: apps/checkin/team.py
 msgid "Less than %(time)s, so no hours were recorded."
-msgstr ""
+msgstr "%(time)s से कम, इसलिए कोई घंटे दर्ज नहीं किए गए।"
 
 #: apps/checkin/templates/checkin/kiosk.html
 msgid "Table screen"
-msgstr ""
+msgstr "मेज़ की स्क्रीन"
 
 #: apps/checkin/templates/checkin/kiosk.html
 msgid "Card number or scanned card"
-msgstr ""
+msgstr "कार्ड नंबर या स्कैन किया गया कार्ड"
 
 #: apps/checkin/templates/checkin/kiosk.html
 msgid "Card number, or the address printed on the card"
-msgstr ""
+msgstr "कार्ड नंबर, या कार्ड पर छपा पता"
 
 #: apps/checkin/templates/checkin/kiosk.html
 msgid "Scan a card with the camera"
-msgstr ""
+msgstr "कैमरे से कार्ड स्कैन करें"
 
 #: apps/checkin/templates/checkin/kiosk.html
 msgid "Volunteers on this day"
-msgstr ""
+msgstr "इस दिन के स्वयंसेवक"
 
 #: apps/checkin/templates/checkin/kiosk.html
 msgid "Left"
-msgstr ""
+msgstr "चले गए"
 
 #: apps/checkin/templates/checkin/kiosk.html
 msgid "Not here yet"
-msgstr ""
+msgstr "अभी यहाँ नहीं"
 
 #: apps/checkin/templates/checkin/kiosk.html
 msgid "Nobody has joined this day yet."
-msgstr ""
+msgstr "अभी तक इस दिन किसी ने शामिल नहीं हुआ है।"
 
 #: apps/checkin/templates/checkin/kiosk.html
 msgid "Sign up a person at the table"
-msgstr ""
+msgstr "मेज़ पर एक व्यक्ति का साइन अप करें"
 
 #: apps/checkin/templates/checkin/kiosk.html
 msgid "First name"
-msgstr ""
+msgstr "पहला नाम"
 
 #: apps/checkin/templates/checkin/kiosk.html
 msgid "I read this aloud and the person agreed."
-msgstr ""
+msgstr "मैंने यह ऊँची आवाज़ में पढ़ा और व्यक्ति सहमत हुआ।"
 
 #: apps/checkin/templates/checkin/kiosk.html
 msgid "Sign up and check in"
-msgstr ""
+msgstr "साइन अप करें और चेक-इन करें"
 
 #: apps/checkin/templates/checkin/kiosk.html
 msgid "Leave the table screen"
-msgstr ""
+msgstr "मेज़ की स्क्रीन से बाहर निकलें"
 
 #: apps/checkin/templates/checkin/sheet.html
 msgid "Paper sheet"
-msgstr ""
+msgstr "कागज़ की शीट"
 
 #: apps/checkin/templates/checkin/sheet.html
 msgid "QR code of this volunteer day"
-msgstr ""
+msgstr "इस स्वयंसेवा दिन का QR कोड"
 
 #: apps/checkin/templates/checkin/sheet.html
 msgid "Print the sheet"
-msgstr ""
+msgstr "शीट प्रिंट करें"
 
 #: apps/checkin/templates/checkin/sheet.html
 msgid "Type in the times"
-msgstr ""
+msgstr "समय लिखें"
 
 #: apps/checkin/templates/checkin/sheet.html
 msgid "Name"
-msgstr ""
+msgstr "नाम"
 
 #: apps/checkin/templates/checkin/sheet.html
 msgid "Start"
-msgstr ""
+msgstr "शुरू"
 
 #: apps/checkin/templates/checkin/sheet.html
 msgid "End"
-msgstr ""
+msgstr "समाप्त करें"
 
 #: apps/checkin/templates/checkin/sheet_enter.html
 msgid "Lines from the sheet"
-msgstr ""
+msgstr "शीट की पंक्तियाँ"
 
 #: apps/checkin/templates/checkin/sheet_enter.html
 msgid "Type the name as printed, or the card number. Times look like 09:30. The hours are saved as verified by you."
-msgstr ""
+msgstr "नाम जैसा छपा है वैसा लिखें, या कार्ड नंबर। समय 09:30 जैसा दिखता है। घंटे आपके द्वारा सत्यापित के रूप में सहेजे जाते हैं।"
 
 #: apps/checkin/templates/checkin/sheet_enter.html
 msgid "Name or card number"
-msgstr ""
+msgstr "नाम या कार्ड नंबर"
 
 #: apps/checkin/templates/checkin/sheet_enter.html
 msgid "Save the lines"
-msgstr ""
+msgstr "पंक्तियाँ सहेजें"
 
 #: apps/checkin/templates/checkin/sheet_enter.html
 msgid "Back to the sheet"
-msgstr ""
+msgstr "शीट पर वापस जाएँ"
 
 #: apps/checkin/team.py
 msgid "Scanning cards at the table is switched off."
-msgstr ""
+msgstr "मेज़ पर कार्ड स्कैन करना बंद है।"

@@ -7,124 +7,124 @@ msgstr ""
 
 #: apps/responses/kinds.py
 msgid "Volunteers waiting for an answer"
-msgstr ""
+msgstr "उत्तर की प्रतीक्षा करने वाले स्वयंसेवक"
 
 #: apps/responses/kinds.py
 msgid "For a nonprofit's owners, admins and coordinators: when a sign-up or role request has waited several days with no answer."
-msgstr ""
+msgstr "गैर-लाभकारी संगठन के मालिकों, व्यवस्थापकों और समन्वयकों के लिए: जब कोई पंजीकरण या भूमिका का अनुरोध कई दिनों से बिना उत्तर के पड़ा हो।"
 
 #: apps/responses/kinds.py
 msgid "%(count)d volunteer is waiting for an answer from %(org)s"
 msgid_plural "%(count)d volunteers are waiting for an answer from %(org)s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(org)s की ओर से उत्तर की प्रतीक्षा कर रहा %(count)d स्वयंसेवक"
+msgstr[1] "%(org)s की ओर से उत्तर की प्रतीक्षा कर रहे %(count)d स्वयंसेवक"
 
 #: apps/responses/kinds.py
 msgid "One request has waited %(days)d days or more. Open the inbox to approve, decline or mark it seen."
 msgid_plural "%(count)d requests have waited %(days)d days or more. Open the inbox to approve, decline or mark them seen."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "एक अनुरोध %(days)d दिन या उससे अधिक से प्रतीक्षा में है। स्वीकार, अस्वीकार या देखा हुआ चिह्नित करने के लिए इनबॉक्स खोलें।"
+msgstr[1] "%(count)d अनुरोध %(days)d दिन या उससे अधिक से प्रतीक्षा में हैं। स्वीकार, अस्वीकार या देखा हुआ चिह्नित करने के लिए इनबॉक्स खोलें।"
 
 #: apps/responses/services.py
 msgid "Your role cannot answer requests."
-msgstr ""
+msgstr "आपकी भूमिका अनुरोधों का उत्तर नहीं दे सकती।"
 
 #: apps/responses/services.py
 msgid "Approve or decline a role request on the day's page."
-msgstr ""
+msgstr "दिन के पेज पर भूमिका का अनुरोध स्वीकार या अस्वीकार करें।"
 
 #: apps/responses/services.py
 msgid "less than an hour"
-msgstr ""
+msgstr "एक घंटे से कम"
 
 #: apps/responses/services.py
 msgid "Usually replies within %(time)s"
-msgstr ""
+msgstr "आमतौर पर %(time)s के भीतर उत्तर देते हैं"
 
 #: apps/responses/services.py
 msgid "Usually replies in more than %(time)s"
-msgstr ""
+msgstr "आमतौर पर %(time)s से अधिक समय में उत्तर देते हैं"
 
 #: apps/responses/services.py
 msgid "%(count)d hour"
 msgid_plural "%(count)d hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)d घंटा"
+msgstr[1] "%(count)d घंटे"
 
 #: apps/responses/services.py
 msgid "%(count)d day"
 msgid_plural "%(count)d days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)d दिन"
+msgstr[1] "%(count)d दिन"
 
 #: apps/responses/templates/responses/_badge.html
 msgid "Replies"
-msgstr ""
+msgstr "उत्तर"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Inbox"
-msgstr ""
+msgstr "इनबॉक्स"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Your reply time"
-msgstr ""
+msgstr "आपका उत्तर समय"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Waiting for an answer"
-msgstr ""
+msgstr "उत्तर की प्रतीक्षा में"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Asked for a role on"
-msgstr ""
+msgstr "भूमिका के लिए अनुरोध किया गया"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Signed up for"
-msgstr ""
+msgstr "पंजीकरण किया"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Overdue"
-msgstr ""
+msgstr "अवधि से अधिक"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Approve or decline"
-msgstr ""
+msgstr "स्वीकार या अस्वीकार करें"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Mark as seen"
-msgstr ""
+msgstr "देखा हुआ चिह्नित करें"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Nothing is waiting"
-msgstr ""
+msgstr "कुछ भी प्रतीक्षा में नहीं है"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Every sign-up and request has an answer. New ones appear here."
-msgstr ""
+msgstr "हर पंजीकरण और अनुरोध का उत्तर है। नए यहाँ दिखेंगे।"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "New sign-ups and role requests that no one has answered. After %(days)s days the team's owners, admins and coordinators get a reminder. Only your team can see this page."
-msgstr ""
+msgstr "नए पंजीकरण और भूमिका अनुरोध जिनका किसी ने उत्तर नहीं दिया। %(days)s दिन बाद टीम के मालिकों, व्यवस्थापकों और समन्वयकों को अनुस्मारक मिलता है। यह पेज केवल आपकी टीम देख सकती है।"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Typical wait for an answer: %(time)s (the middle of %(count)s answers in the last %(days)s days)."
-msgstr ""
+msgstr "उत्तर की सामान्य प्रतीक्षा: %(time)s (पिछले %(days)s दिनों के %(count)s उत्तरों का मध्य मान)।"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Shown from %(min)s answers in the last %(days)s days. Answers so far: %(answers)s."
-msgstr ""
+msgstr "पिछले %(days)s दिनों के %(min)s उत्तरों से दिखाया जाता है। अब तक के उत्तर: %(answers)s।"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Visitors see: %(line)s"
-msgstr ""
+msgstr "आगंतुकों को दिखता है: %(line)s"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Waiting %(time)s"
-msgstr ""
+msgstr "%(time)s से प्रतीक्षा"
 
 #: apps/responses/templates/responses/inbox.html
 msgid "Volunteer"
-msgstr ""
+msgstr "स्वयंसेवक"
 
 #: apps/responses/views.py
 msgid "Marked as seen."
-msgstr ""
+msgstr "देखा हुआ चिह्नित किया गया।"

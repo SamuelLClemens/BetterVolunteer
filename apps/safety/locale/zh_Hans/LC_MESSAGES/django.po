@@ -11,7 +11,7 @@ msgstr "出了什么问题？"
 
 #: apps/safety/forms.py
 msgid "Choose a reason"
-msgstr "请选择原因"
+msgstr "请选择理由"
 
 #: apps/safety/forms.py
 msgid "More detail (optional)"
@@ -35,7 +35,7 @@ msgstr "你的图片"
 
 #: apps/safety/hide.py
 msgid "Choose a reason from the list."
-msgstr "请从列表中选择一个原因。"
+msgstr "请从列表中选择理由。"
 
 #: apps/safety/hide.py
 msgid "That item no longer exists."
@@ -155,7 +155,7 @@ msgstr "返回首页"
 
 #: apps/safety/views.py
 msgid "You have sent the most reports we take in one day. Please try again tomorrow."
-msgstr "你今天提交的举报已达到我们单日可受理的上限。请明天再试。"
+msgstr "您今天发送的举报已达到我们一日可受理的上限。请明天再试。"
 
 #: apps/safety/views.py
 msgid "Report this image"
@@ -187,7 +187,7 @@ msgstr "垃圾信息或广告"
 
 #: data/safety.json
 msgid "Something else"
-msgstr "其他原因"
+msgstr "其他"
 
 #: data/safety.json
 msgid "It was hidden by mistake"
@@ -203,7 +203,7 @@ msgstr "我们的团队重新审核后，确认内容没有问题"
 
 #: apps/safety/templates/safety/_hidden.html
 msgid "Hidden by our team"
-msgstr "已被我们的团队隐藏"
+msgstr "已由我们的团队隐藏"
 
 #: apps/safety/templates/safety/_hidden.html
 msgid "You can change what it shows, or make your profile private."
@@ -211,8 +211,8 @@ msgstr "你可以更改显示的内容，或将你的个人资料设为私密。
 
 #: apps/safety/restrictions.py
 msgid "You cannot post right now."
-msgstr ""
+msgstr "您目前无法发布内容。"
 
 #: apps/safety/restrictions.py
 msgid "Staff cannot limit themselves."
-msgstr ""
+msgstr "工作人员无法限制自身。"

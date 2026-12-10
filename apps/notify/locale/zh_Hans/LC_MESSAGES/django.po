@@ -79,7 +79,7 @@ msgstr "新"
 
 #: apps/notify/templates/notify/_notice.html
 msgid "Open"
-msgstr "开放中"
+msgstr "打开"
 
 #: apps/notify/templates/notify/_notice.html
 msgid "Mark as read"
@@ -220,276 +220,276 @@ msgstr[0] "%(count)s 个志愿活动日在%(place)s开放。选择一个，到�
 
 #: apps/notify/endorsekinds.py
 msgid "%(org)s offered you an endorsement"
-msgstr ""
+msgstr "%(org)s 向您提供了一份推荐"
 
 #: apps/notify/endorsekinds.py
 msgid "Read it, then accept it to show it on your public profile, or hide it. Nothing is shown unless you accept."
-msgstr ""
+msgstr "请阅读后选择接受以在您的公开个人资料中显示，或选择隐藏。未经您接受，不会显示任何内容。"
 
 #: apps/notify/endorsekinds.py
 msgid "An endorsement offered to you"
-msgstr ""
+msgstr "向您提供的一份推荐"
 
 #: apps/notify/endorsekinds.py
 msgid "When a nonprofit you volunteered with offers or changes an endorsement."
-msgstr ""
+msgstr "当您曾参与志愿服务的非营利组织提供或更改推荐时。"
 
 #: apps/notify/rolekinds.py
 msgid "You are confirmed as %(role)s for %(title)s"
-msgstr ""
+msgstr "您已获确认担任 %(title)s 的 %(role)s"
 
 #: apps/notify/rolekinds.py
 msgid "%(org)s has a place for you. Open the day to see where and when, or to leave it if your plans changed."
-msgstr ""
+msgstr "%(org)s 为您保留了一个名额。请打开活动日查看时间和地点；如您的安排有变，也可在此退出。"
 
 #: apps/notify/rolekinds.py
 msgid "%(org)s could not take you as %(role)s this time"
-msgstr ""
+msgstr "这次 %(org)s 无法接受您担任 %(role)s"
 
 #: apps/notify/rolekinds.py
 msgid "Other days and roles are open. You can look for another one."
-msgstr ""
+msgstr "其他活动日和角色仍然开放，您可以另行查找。"
 
 #: apps/notify/rolekinds.py
 msgid "%(role)s needs your skills"
-msgstr ""
+msgstr "%(role)s 需要您的技能"
 
 #: apps/notify/rolekinds.py
 msgid "%(org)s asks for: %(skills)s. Open the day to read about the role and join it."
-msgstr ""
+msgstr "%(org)s 需要：%(skills)s。请打开活动日阅读此角色的详情并报名参加。"
 
 #: apps/notify/rolekinds.py
 msgid "An answer about a role you asked for"
-msgstr ""
+msgstr "关于您申请角色的答复"
 
 #: apps/notify/rolekinds.py
 msgid "When a nonprofit confirms or declines you, or a place opens on a waiting list."
-msgstr ""
+msgstr "当非营利组织确认或拒绝您，或候补名单中出现空缺时。"
 
 #: apps/notify/rolekinds.py
 msgid "A role that needs your skills"
-msgstr ""
+msgstr "需要您技能的角色"
 
 #: apps/notify/rolekinds.py
 msgid "When a nonprofit near you adds a role asking for a skill you declared. At most two a day, and only if you turned skill alerts on in your profile."
-msgstr ""
+msgstr "当您附近的非营利组织新增需要您在个人资料中声明的技能的角色时。每天最多两封，且仅在您于个人资料中开启技能提醒时发送。"
 
 #: apps/notify/findkinds.py
 msgid "New: %(titles)s."
-msgstr ""
+msgstr "新内容：%(titles)s。"
 
 #: apps/notify/findkinds.py
 msgid "New opportunities that match a search you saved"
-msgstr ""
+msgstr "符合您已保存搜索的新机会"
 
 #: apps/notify/findkinds.py
 msgid "A daily or weekly digest for each search you saved on the Find page, only when something new matches, and at most two a day in all. Every email has a link that stops that search at once."
-msgstr ""
+msgstr "针对您在查找页面保存的每项搜索，仅在有符合条件的新内容时，发送每日或每周摘要；每日合计最多两封。每封电子邮件均附有可立即停止该搜索的链接。"
 
 #: apps/notify/findkinds.py
 msgid "%(count)d new volunteer opportunity matches your saved search"
 msgid_plural "%(count)d new volunteer opportunities match your saved search"
-msgstr[0] ""
+msgstr[0] "%(count)d 个新的志愿者机会符合您保存的搜索"
 
 #: apps/notify/findkinds.py
 msgid "And %(n)d more."
 msgid_plural "And %(n)d more."
-msgstr[0] ""
+msgstr[0] "还有 %(n)d 个。"
 
 #: apps/notify/templates/notify/email/notice.txt
 msgid "Stop these emails with one click:"
-msgstr ""
+msgstr "一键停止这些电子邮件："
 
 #: apps/notify/messagekinds.py
 msgid "New message"
-msgstr ""
+msgstr "新消息"
 
 #: apps/notify/messagekinds.py
 msgid "Someone wrote to you on Better Volunteer. Sign in to read the message."
-msgstr ""
+msgstr "有人在 Better Volunteer 上给您写了信息。请登录以阅读。"
 
 #: apps/notify/messagekinds.py
 msgid "New messages"
-msgstr ""
+msgstr "新消息"
 
 #: apps/notify/messagekinds.py
 msgid "When someone writes to you: at most one email a day."
-msgstr ""
+msgstr "当有人给您写信息时：每日最多一封电子邮件。"
 
 #: apps/notify/connectkinds.py
 msgid "Someone asked to connect"
-msgstr ""
+msgstr "有人请求建立联系"
 
 #: apps/notify/connectkinds.py
 msgid "A member asked to connect with you on Better Volunteer. Sign in to answer."
-msgstr ""
+msgstr "一位会员在 Better Volunteer 上请求与您建立联系。请登录以作答。"
 
 #: apps/notify/connectkinds.py
 msgid "Connection requests"
-msgstr ""
+msgstr "联系请求"
 
 #: apps/notify/connectkinds.py
 msgid "When someone asks to connect with you: at most one email a day."
-msgstr ""
+msgstr "当有人请求与您建立联系时：每日最多一封电子邮件。"
 
 #: apps/notify/ratingkinds.py
 msgid "A nonprofit recorded something about you"
-msgstr ""
+msgstr "一家非营利组织记录了关于您的内容"
 
 #: apps/notify/ratingkinds.py
 msgid "Open it to read it and answer it, or to ask Better Volunteer staff to review it. Nobody else can see it."
-msgstr ""
+msgstr "打开即可阅读并作答，或请 Better Volunteer 工作人员审核。其他人均无法看到。"
 
 #: apps/notify/ratingkinds.py
 msgid "Staff decided your request for a review"
-msgstr ""
+msgstr "工作人员已对您的审核请求作出决定"
 
 #: apps/notify/ratingkinds.py
 msgid "Open it to read what they decided and why."
-msgstr ""
+msgstr "打开即可阅读其决定及理由。"
 
 #: apps/notify/ratingkinds.py
 msgid "A record about you"
-msgstr ""
+msgstr "一条关于您的记录"
 
 #: apps/notify/ratingkinds.py
 msgid "When a nonprofit records or changes a rating or red flag about you."
-msgstr ""
+msgstr "当非营利组织记录或更改关于您的评分或风险标记时。"
 
 #: apps/notify/ratingkinds.py
 msgid "A decision on your request for a review"
-msgstr ""
+msgstr "对您审核请求的决定"
 
 #: apps/notify/ratingkinds.py
 msgid "When staff decide your request to review a record."
-msgstr ""
+msgstr "当工作人员就您查阅记录的请求作出决定时。"
 
 #: apps/notify/crewkinds.py
 msgid "Your crew signed up for a day"
-msgstr ""
+msgstr "您的小队已报名一个活动日"
 
 #: apps/notify/crewkinds.py
 msgid "%(crew)s signed up for %(title)s. A place is held for you for up to %(hours)s hours: open the day to take it. If you do nothing, the place goes back to everyone else."
-msgstr ""
+msgstr "%(crew)s 已报名 %(title)s。已为您保留一个名额，最长 %(hours)s 小时：请打开活动日确认。如您不作任何操作，该名额将释放给其他人。"
 
 #: apps/notify/crewkinds.py
 msgid "The place you held for a friend on %(title)s was not taken in time and is free again."
-msgstr ""
+msgstr "您为朋友在 %(title)s 保留的名额未能及时确认，现已重新开放。"
 
 #: apps/notify/crewkinds.py
 msgid "The place held for you on %(title)s was not taken in time and is free again."
-msgstr ""
+msgstr "为您在 %(title)s 保留的名额未能及时确认，现已重新开放。"
 
 #: apps/notify/crewkinds.py
 msgid "A held place lapsed"
-msgstr ""
+msgstr "保留名额已失效"
 
 #: apps/notify/crewkinds.py
 msgid "Your friend took the place"
-msgstr ""
+msgstr "您的朋友已占用该名额"
 
 #: apps/notify/crewkinds.py
 msgid "%(name)s took the place you held on %(title)s."
-msgstr ""
+msgstr "%(name)s 已占用您在 %(title)s 保留的名额。"
 
 #: apps/notify/crewkinds.py
 msgid "A place held by your crew"
-msgstr ""
+msgstr "您的小队保留的名额"
 
 #: apps/notify/crewkinds.py
 msgid "When a crew you are in signs up for a day and holds a place for you."
-msgstr ""
+msgstr "当您所在的小队报名一个活动日并为您保留名额时。"
 
 #: apps/notify/crewkinds.py
 msgid "When a place held for you, or one you held for a friend, was not taken in time."
-msgstr ""
+msgstr "当为您保留的名额，或您为朋友保留的名额未能及时确认时。"
 
 #: apps/notify/crewkinds.py
 msgid "When a friend takes the place you held for them."
-msgstr ""
+msgstr "当朋友占用您为其保留的名额时。"
 
 #: apps/notify/belongingkinds.py
 msgid "Your recap is ready"
-msgstr ""
+msgstr "您的回顾已就绪"
 
 #: apps/notify/belongingkinds.py
 msgid "You checked out of %(title)s. See what the day came to."
-msgstr ""
+msgstr "您已在 %(title)s 办理签退。查看当天的成果。"
 
 #: apps/notify/belongingkinds.py
 msgid "Your recap of a day"
-msgstr ""
+msgstr "您的活动日回顾"
 
 #: apps/notify/belongingkinds.py
 msgid "When you check out of a volunteer day and its recap is ready."
-msgstr ""
+msgstr "当您为志愿者活动日签退且回顾已就绪时。"
 
 #: apps/notify/socialkinds.py
 msgid "Your crew is asked to a social"
-msgstr ""
+msgstr "邀请您的小队参加聚会"
 
 #: apps/notify/socialkinds.py
 msgid "%(business)s hosts a social after %(title)s. %(crew)s is asked: open the day to see when and where, and to answer."
-msgstr ""
+msgstr "%(business)s 将在 %(title)s 之后举办聚会。已邀请 %(crew)s：请打开活动日查看时间和地点，并予以答复。"
 
 #: apps/notify/socialkinds.py
 msgid "A social your crew is asked to"
-msgstr ""
+msgstr "邀请您的小队参加的聚会"
 
 #: apps/notify/socialkinds.py
 msgid "When someone in a crew you are in asks the crew to a social after a day you were on."
-msgstr ""
+msgstr "当您所在小队中的某人在您参与的活动日之后邀请小队参加聚会时。"
 
 #: apps/notify/statuskinds.py
 msgid "Your recent hours already keep you Active. Thank you."
-msgstr ""
+msgstr "您近期的时长已使您保持活跃状态。感谢您。"
 
 #: apps/notify/statuskinds.py
 msgid "Your Active membership runs until %(day)s"
-msgstr ""
+msgstr "您的活跃会员资格有效期至 %(day)s"
 
 #: apps/notify/statuskinds.py
 msgid "Your Active membership ended today"
-msgstr ""
+msgstr "您的活跃会员资格今日到期"
 
 #: apps/notify/statuskinds.py
 msgid "Your %(fruit)s is safe until %(day)s. Eight verified hours bring Active back and keep it. Your hours stay in your history."
-msgstr ""
+msgstr "您的 %(fruit)s 将保留至 %(day)s。累计八小时已核实时长即可恢复并保持活跃状态。您的时长记录将保留在您的历史中。"
 
 #: apps/notify/statuskinds.py
 msgid "Your %(fruit)s is safe until %(day)s"
-msgstr ""
+msgstr "您的%(fruit)s在%(day)s之前安全无虞"
 
 #: apps/notify/statuskinds.py
 msgid "Your %(fruit)s changes on %(day)s"
-msgstr ""
+msgstr "您的%(fruit)s将于%(day)s变化"
 
 #: apps/notify/statuskinds.py
 msgid "Your hours stay in your history either way."
-msgstr ""
+msgstr "无论如何，您的小时数都会保留在您的记录中。"
 
 #: apps/notify/statuskinds.py
 msgid "Your Active membership"
-msgstr ""
+msgstr "您的活跃成员资格"
 
 #: apps/notify/statuskinds.py
 msgid "A month before Active ends, and on the day it ends."
-msgstr ""
+msgstr "活跃成员资格结束前一个月，以及结束当天。"
 
 #: apps/notify/statuskinds.py
 msgid "Your fruit level"
-msgstr ""
+msgstr "您的果实等级"
 
 #: apps/notify/statuskinds.py
 msgid "Six months and one month before your fruit starts to fade, and before each step."
-msgstr ""
+msgstr "在您的果实开始褪色前六个月和一个月，以及每个阶段之前。"
 
 #: apps/notify/statuskinds.py
 msgid "%(count)s hour before %(day)s keeps your %(fruit)s."
 msgid_plural "%(count)s hours before %(day)s keeps your %(fruit)s."
-msgstr[0] ""
+msgstr[0] "%(count)s小时，在%(day)s之前即可保住您的%(fruit)s。"
 
 #: apps/notify/statuskinds.py
 msgid "%(count)s more verified hour before %(day)s keeps you Active. Your hours and your fruit stay yours either way."
 msgid_plural "%(count)s more verified hours before %(day)s keep you Active. Your hours and your fruit stay yours either way."
-msgstr[0] ""
+msgstr[0] "在%(day)s之前再核实%(count)s小时，即可保持您的活跃状态。无论如何，您的小时数和果实都归您所有。"

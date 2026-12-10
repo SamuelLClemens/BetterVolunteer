@@ -7,7 +7,7 @@ msgstr ""
 
 #: apps/messaging/forms.py
 msgid "Your message"
-msgstr "你的消息"
+msgstr "您的消息"
 
 #: apps/messaging/forms.py
 msgid "What is wrong?"
@@ -15,7 +15,7 @@ msgstr "出了什么问题？"
 
 #: apps/messaging/services.py
 msgid "Write a message first."
-msgstr "请先写一条消息。"
+msgstr "请先输入消息。"
 
 #: apps/messaging/services.py
 msgid "That message is too long."
@@ -23,7 +23,7 @@ msgstr "这条消息太长了。"
 
 #: apps/messaging/services.py
 msgid "Choose a reason."
-msgstr "请选择一个原因。"
+msgstr "请选择原因。"
 
 #: apps/messaging/templates/messaging/_tabs.html
 msgid "Messages"
@@ -107,7 +107,7 @@ msgstr "发给成员"
 
 #: apps/messaging/templates/messaging/list.html
 msgid "No messages yet."
-msgstr "暂时还没有消息。"
+msgstr "尚无消息。"
 
 #: apps/messaging/templates/messaging/list.html
 msgid "You have not sent a message yet."
@@ -208,129 +208,129 @@ msgstr "您的消息已发送给该非营利组织的团队。"
 
 #: apps/messaging/demand.py
 msgid "Volunteers use it to find nonprofits near them that need help."
-msgstr ""
+msgstr "志愿者借此查找附近需要帮助的非营利组织。"
 
 #: apps/messaging/demand.py
 msgid "%(count)s member near you follows %(cause)s."
 msgid_plural "%(count)s members near you follow %(cause)s."
-msgstr[0] ""
+msgstr[0] "附近有 %(count)s 位会员关注 %(cause)s。"
 
 #: apps/messaging/outreach.py
 msgid "Volunteers can find %(name)s on Better Volunteer"
-msgstr ""
+msgstr "志愿者可在 Better Volunteer 上找到 %(name)s"
 
 #: apps/messaging/outreach.py
 msgid "Better Volunteer is a free site where volunteers find local volunteer days and keep a record of their hours, verified by location, a QR code or the organizer."
-msgstr ""
+msgstr "Better Volunteer 是一个免费网站，志愿者可在此查找本地的志愿者活动日，并记录其时长；时长可通过位置、二维码或组织者进行核实。"
 
 #: apps/messaging/outreach.py
 msgid "%(name)s already has a page there, built from the public register, waiting to be claimed."
-msgstr ""
+msgstr "%(name)s 已在该处有一个页面，由公开登记册生成，等待认领。"
 
 #: apps/messaging/outreach.py
 msgid "To claim your page and post a first volunteer day, follow this link. We check the official register and review every claim before the page is handed over."
-msgstr ""
+msgstr "如需认领您的页面并发布第一个志愿者活动日，请点击此链接。我们会核对官方登记册，并在移交页面前审核每项认领。"
 
 #: apps/messaging/outreach.py
 msgid "This is the only email we send you, and you do not need to reply. If you would rather not have a page about %(name)s on Better Volunteer, ask for its removal here:"
-msgstr ""
+msgstr "这是我们发送给您的唯一一封电子邮件，您无需回复。如果您不希望 Better Volunteer 上存在关于 %(name)s 的页面，请在此处申请删除："
 
 #: apps/messaging/templates/messaging/blocked.html
 msgid "A member"
-msgstr ""
+msgstr "一名成员"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Message reports"
-msgstr ""
+msgstr "消息举报"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Staff"
-msgstr ""
+msgstr "工作人员"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Open reports, oldest first. Hiding a member's sending holds every message they sent, from every recipient, the ones already sent and the ones to come. The sender sees no difference, and nothing is deleted."
-msgstr ""
+msgstr "未处理的举报按时间先后排列。隐藏某位会员的发送功能，将拦截其发出的全部消息（无论收件人为谁，包括已发出的消息及今后发出的消息）。发送者不会察觉任何差异，也不会删除任何内容。"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Open reports"
-msgstr ""
+msgstr "未处理的举报"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Reported message"
-msgstr ""
+msgstr "被举报的消息"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Sender"
-msgstr ""
+msgstr "发送者"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "The account was deleted."
-msgstr ""
+msgstr "该账户已删除。"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Reported by"
-msgstr ""
+msgstr "举报人"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Reported on"
-msgstr ""
+msgstr "举报日期"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Sending is hidden"
-msgstr ""
+msgstr "发送功能已隐藏"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Hide this member's sending"
-msgstr ""
+msgstr "隐藏此会员的发送功能"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Reviewed, no action"
-msgstr ""
+msgstr "已审阅，无需处理"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "No open reports."
-msgstr ""
+msgstr "没有未处理的举报。"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Hidden members"
-msgstr ""
+msgstr "已隐藏的会员"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "Show sending again"
-msgstr ""
+msgstr "恢复发送功能"
 
 #: apps/messaging/templates/messaging/staff.html
 msgid "No member's sending is hidden."
-msgstr ""
+msgstr "目前没有被隐藏发送功能的会员。"
 
 #: apps/messaging/templates/messaging/conversation.html
 msgid "Conversation"
-msgstr ""
+msgstr "对话"
 
 #: apps/messaging/templates/messaging/conversation.html
 msgid "Messages in this conversation"
-msgstr ""
+msgstr "此对话中的消息"
 
 #: apps/messaging/templates/messaging/conversation.html
 msgid "No messages yet. Write the first one below."
-msgstr ""
+msgstr "尚无消息。请在下方撰写第一条消息。"
 
 #: apps/messaging/templates/messaging/conversation.html
 msgid "You blocked this member, so you cannot write to them here."
-msgstr ""
+msgstr "您已屏蔽此会员，因此无法在此向其发送消息。"
 
 #: apps/messaging/templates/messaging/conversation.html
 msgid "Your reply"
-msgstr ""
+msgstr "您的回复"
 
 #: apps/messaging/templates/messaging/conversation.html
 msgid "Send"
-msgstr ""
+msgstr "发送"
 
 #: apps/messaging/templates/messaging/conversation.html
 msgid "Conversation with %(name)s"
-msgstr ""
+msgstr "与 %(name)s 的对话"
 
 #: apps/messaging/templates/messaging/detail.html
 msgid "Open the conversation"
-msgstr ""
+msgstr "打开对话"

@@ -43,7 +43,7 @@ msgstr "Or"
 
 #: apps/profiles/models.py
 msgid "Only me"
-msgstr "Moi uniquement"
+msgstr "Moi seul"
 
 #: apps/profiles/models.py
 msgid "Anyone with the link"
@@ -67,7 +67,7 @@ msgstr "Votre profil"
 
 #: apps/profiles/templates/profiles/_header.html
 msgid "A Better Volunteer"
-msgstr "Un bénévole Better Volunteer"
+msgstr "Un bénévole de Better Volunteer"
 
 #: apps/profiles/templates/profiles/_header.html
 msgid "Add your name in Settings so others know who you are."
@@ -371,740 +371,740 @@ msgstr "Votre image a été supprimée."
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Skills"
-msgstr ""
+msgstr "Compétences"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Declared"
-msgstr ""
+msgstr "Déclarées"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "No skills declared yet."
-msgstr ""
+msgstr "Aucune compétence déclarée pour l'instant."
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Endorsed by nonprofits"
-msgstr ""
+msgstr "Recommandées par des associations"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Nothing endorsed yet."
-msgstr ""
+msgstr "Aucune recommandation pour l'instant."
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Used on verified days"
-msgstr ""
+msgstr "Utilisées lors de journées vérifiées"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Skills used on a verified day will show here."
-msgstr ""
+msgstr "Les compétences utilisées lors d'une journée vérifiée apparaîtront ici."
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Declare your skills"
-msgstr ""
+msgstr "Déclarer vos compétences"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Tell me when a role near me asks for one of these skills (at most two a day)"
-msgstr ""
+msgstr "Prévenez-moi quand une mission près de chez moi demande une de ces compétences (deux au maximum par jour)"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Declared skills show on your public profile only when you make it public. Alerts go to your notices and email; you can turn them off here or in your notice settings."
-msgstr ""
+msgstr "Les compétences déclarées n'apparaissent sur votre profil public que si vous le rendez public. Les alertes vont à vos notifications et par e-mail ; vous pouvez les désactiver ici ou dans vos paramètres de notification."
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "Save skills"
-msgstr ""
+msgstr "Enregistrer les compétences"
 
 #: apps/profiles/templates/profiles/_skills.html
 msgid "%(label)s: %(count)s day"
 msgid_plural "%(label)s: %(count)s days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(label)s : %(count)s jour"
+msgstr[1] "%(label)s : %(count)s jours"
 
 #: apps/profiles/views.py
 msgid "Your skills were saved."
-msgstr ""
+msgstr "Vos compétences ont été enregistrées."
 
 #: apps/profiles/models.py
 msgid "Name"
-msgstr ""
+msgstr "Nom"
 
 #: apps/profiles/models.py
 msgid "Photo"
-msgstr ""
+msgstr "Photo"
 
 #: apps/profiles/models.py
 msgid "Banner"
-msgstr ""
+msgstr "Bannière"
 
 #: apps/profiles/models.py
 msgid "Level and thermometer"
-msgstr ""
+msgstr "Niveau et thermomètre"
 
 #: apps/profiles/models.py
 msgid "Endorsements"
-msgstr ""
+msgstr "Recommandations de compétences"
 
 #: apps/profiles/templates/profiles/profile.html
 msgid "Only you and your connections can see this page."
-msgstr ""
+msgstr "Seuls vous et vos relations pouvez voir cette page."
 
 #: apps/profiles/templates/profiles/profile.html
 msgid "Only you and the connections on your chosen lists can see this page."
-msgstr ""
+msgstr "Seuls vous et les relations figurant dans les listes que vous cochez pouvez voir cette page."
 
 #: apps/profiles/editor.py
 msgid "Nobody else."
-msgstr ""
+msgstr "Personne d'autre."
 
 #: apps/profiles/editor.py
 msgid "Your connections on the lists you tick."
-msgstr ""
+msgstr "Vos relations figurant dans les listes que vous cochez."
 
 #: apps/profiles/editor.py
 msgid "Everyone you are connected with."
-msgstr ""
+msgstr "Toutes les personnes avec lesquelles vous êtes en relation."
 
 #: apps/profiles/editor.py
 msgid "Anyone with your link, signed in or not."
-msgstr ""
+msgstr "Toute personne disposant de votre lien, connectée ou non."
 
 #: apps/profiles/editor.py
 msgid "Chosen connections: no list, so only you"
-msgstr ""
+msgstr "Relations choisies : aucune liste, donc vous seul"
 
 #: apps/profiles/editor.py
 msgid "Chosen: %(lists)s"
-msgstr ""
+msgstr "Choisies : %(lists)s"
 
 #: apps/profiles/editor.py
 msgid "Tick one or more of your lists for Chosen connections."
-msgstr ""
+msgstr "Cochez une ou plusieurs de vos listes pour les relations choisies."
 
 #: apps/profiles/editor.py
 msgid "Nothing of yours can be public while you are under 18."
-msgstr ""
+msgstr "Rien de ce qui vous concerne ne peut être public tant que vous avez moins de 18 ans."
 
 #: apps/profiles/editor.py
 msgid "Choose who can see this part."
-msgstr ""
+msgstr "Choisissez qui peut voir cette partie."
 
 #: apps/profiles/editviews.py
 msgid "Saved. %(part)s: %(audience)s."
-msgstr ""
+msgstr "Enregistré. %(part)s : %(audience)s."
 
 #: apps/profiles/editviews.py
 msgid "Saved: every part of your profile has the same audience."
-msgstr ""
+msgstr "Enregistré : chaque partie de votre profil a le même public."
 
 #: apps/profiles/editviews.py
 msgid "Choose the suggested setup or keep it as it is."
-msgstr ""
+msgstr "Choisissez la configuration suggérée ou gardez celle-ci telle quelle."
 
 #: apps/profiles/editviews.py
 msgid "Saved. Change any part at any time with the pencil."
-msgstr ""
+msgstr "Enregistré. Modifiez n'importe quelle partie à tout moment avec le crayon."
 
 #: apps/profiles/templates/profiles/_audience_form.html
 msgid "You have no lists yet."
-msgstr ""
+msgstr "Vous n'avez pas encore de liste."
 
 #: apps/profiles/templates/profiles/_audience_form.html
 msgid "Make a list"
-msgstr ""
+msgstr "Créer une liste"
 
 #: apps/profiles/templates/profiles/_chip.html
 msgid "Who sees %(part)s:"
-msgstr ""
+msgstr "Qui voit %(part)s :"
 
 #: apps/profiles/templates/profiles/_chip.html
 msgid "Who sees %(part)s"
-msgstr ""
+msgstr "Qui voit %(part)s"
 
 #: apps/profiles/templates/profiles/_editbar.html
 msgid "Edit mode: open a chip to choose who sees that part."
-msgstr ""
+msgstr "Mode modification : ouvrez une pastille pour choisir qui voit cette partie."
 
 #: apps/profiles/templates/profiles/_editbar.html
 msgid "Done"
-msgstr ""
+msgstr "Terminé"
 
 #: apps/profiles/templates/profiles/_header.html
 msgid "Edit who sees each part"
-msgstr ""
+msgstr "Modifier qui voit chaque partie"
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Choose who sees your profile"
-msgstr ""
+msgstr "Choisissez qui voit votre profil"
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Suggested: your name, photo and level for your connections, and everything else for you alone. You can change any part later with the pencil."
-msgstr ""
+msgstr "Suggestion : votre nom, votre photo et votre niveau pour vos relations, et tout le reste pour vous seul. Vous pouvez modifier n'importe quelle partie plus tard avec le crayon."
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Now: anyone with your link sees your profile."
-msgstr ""
+msgstr "Actuellement : toute personne disposant de votre lien voit votre profil."
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Now: you and your connections see your profile."
-msgstr ""
+msgstr "Actuellement : vous et vos relations voyez votre profil."
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Now: you and the connections on your lists see your profile."
-msgstr ""
+msgstr "Actuellement : vous et les relations figurant dans vos listes voyez votre profil."
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Now: only you see your profile."
-msgstr ""
+msgstr "Actuellement : vous seul voyez votre profil."
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Use the suggested setup"
-msgstr ""
+msgstr "Utiliser la configuration suggérée"
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Keep it as it is"
-msgstr ""
+msgstr "Garder telle quelle"
 
 #: apps/profiles/templates/profiles/_setup.html
 msgid "Choose each part yourself"
-msgstr ""
+msgstr "Choisir chaque partie moi-même"
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "Make a part Public with the pencil or in Privacy settings, and your link and share card appear here."
-msgstr ""
+msgstr "Rendez une partie Publique avec le crayon ou dans les paramètres de confidentialité, et votre lien et votre carte de partage apparaîtront ici."
 
 #: apps/profiles/templates/profiles/_visibility.html
 msgid "Who can see each part"
-msgstr ""
+msgstr "Qui voit chaque partie"
 
 #: apps/profiles/templates/profiles/_visibility.html
 msgid "Change who sees what"
-msgstr ""
+msgstr "Modifier qui voit quoi"
 
 #: apps/profiles/templates/profiles/_visibility.html
 msgid "Privacy settings"
-msgstr ""
+msgstr "Paramètres de confidentialité"
 
 #: apps/profiles/templates/profiles/_visibility.html
 msgid "Your profile never shows your email address, which nonprofits, dates or places."
-msgstr ""
+msgstr "Votre profil n'affiche jamais votre adresse e-mail, ni vos associations, dates ou lieux."
 
 #: apps/profiles/templates/profiles/_visibility.html
 msgid "Connections and lists"
-msgstr ""
+msgstr "Relations et listes"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Privacy"
-msgstr ""
+msgstr "Confidentialité"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Settings"
-msgstr ""
+msgstr "Paramètres"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Choose who sees each part of your profile. Nothing is public unless you choose it."
-msgstr ""
+msgstr "Choisissez qui voit chaque partie de votre profil. Rien n'est public, sauf si vous le choisissez."
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Open my profile"
-msgstr ""
+msgstr "Ouvrir mon profil"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Every part at once"
-msgstr ""
+msgstr "Chaque partie à la fois"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Who sees every part"
-msgstr ""
+msgstr "Qui voit chaque partie"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Give every part this audience"
-msgstr ""
+msgstr "Donner ce public à chaque partie"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Connections, lists and messages"
-msgstr ""
+msgstr "Relations, listes et messages"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Connections"
-msgstr ""
+msgstr "Relations"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Your lists"
-msgstr ""
+msgstr "Vos listes"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "People you may have met"
-msgstr ""
+msgstr "Personnes que vous avez peut-être rencontrées"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "On: people you volunteered beside who have it on too see your name and fruit level, whatever the parts above say."
-msgstr ""
+msgstr "Activé : les personnes avec lesquelles vous avez été bénévole, qui l'ont aussi activé, voient votre nom et votre niveau de fruit, quels que soient les réglages des parties ci-dessus."
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Off: nobody you volunteered beside sees you there."
-msgstr ""
+msgstr "Désactivé : aucune personne avec laquelle vous avez été bénévole ne vous y voit."
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Messages"
-msgstr ""
+msgstr "Messages"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Only members who can open your profile can write to you, and you can block anyone from a message."
-msgstr ""
+msgstr "Seuls les membres pouvant ouvrir votre profil peuvent vous écrire, et vous pouvez bloquer n'importe qui depuis un message."
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "Your profile never shows your email address, which nonprofits, dates or places. Our team does not see the parts you keep for yourself."
-msgstr ""
+msgstr "Votre profil n'affiche jamais votre adresse e-mail, ni vos associations, dates ou lieux. Notre équipe ne voit pas les parties que vous gardez pour vous."
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "%(count)s connection"
 msgid_plural "%(count)s connections"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s relation"
+msgstr[1] "%(count)s relations"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "%(count)s request waits for your answer"
 msgid_plural "%(count)s requests wait for your answer"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s demande attend votre réponse"
+msgstr[1] "%(count)s demandes attendent votre réponse"
 
 #: apps/profiles/templates/profiles/privacy.html
 msgid "%(count)s list. Only you see your lists."
 msgid_plural "%(count)s lists. Only you see your lists."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s liste. Vous seul voyez vos listes."
+msgstr[1] "%(count)s listes. Vous seul voyez vos listes."
 
 #: apps/profiles/impactkind.py
 msgid "Your year in volunteering %(year)s"
-msgstr ""
+msgstr "Votre année de bénévolat %(year)s"
 
 #: apps/profiles/impactkind.py
 msgid "%(time)s verified in the year."
-msgstr ""
+msgstr "%(time)s vérifiées dans l'année."
 
 #: apps/profiles/impactkind.py
 msgid "Your impact in %(month)s: %(time)s verified"
-msgstr ""
+msgstr "Votre impact en %(month)s : %(time)s vérifiées"
 
 #: apps/profiles/impactkind.py
 msgid "%(hours)s h to %(fruit)s."
-msgstr ""
+msgstr "%(hours)s h jusqu'au %(fruit)s."
 
 #: apps/profiles/impactkind.py
 msgid "Your profile was viewed %(count)s times in that month (a count only)."
-msgstr ""
+msgstr "Votre profil a été consulté %(count)s fois ce mois-là (un simple compte)."
 
 #: apps/profiles/impactkind.py
 msgid "Your donated benefits reached %(count)s members."
-msgstr ""
+msgstr "Les avantages que vous avez donnés ont atteint %(count)s membres."
 
 #: apps/profiles/impactkind.py
 msgid "A day for you: %(title)s."
-msgstr ""
+msgstr "Une journée pour vous : %(title)s."
 
 #: apps/profiles/impactkind.py
 msgid "Your monthly impact"
-msgstr ""
+msgstr "Votre impact mensuel"
 
 #: apps/profiles/impactkind.py
 msgid "At most one email a month with your verified hours, how close you are to the next fruit and one day that suits you; in December it is your Year in volunteering. Turn it off here and none is made."
-msgstr ""
+msgstr "Au plus un e-mail par mois avec vos heures vérifiées, votre progression vers le prochain fruit et une journée qui vous convient ; en décembre, il s'agit de votre année de bénévolat. Désactivez-le ici et aucun n'est envoyé."
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Your impact"
-msgstr ""
+msgstr "Votre impact"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Only you see this. Every number comes from hours a nonprofit verified or from what the site already keeps; where nothing is kept it says Not measured."
-msgstr ""
+msgstr "Vous seul voyez ceci. Chaque chiffre provient d'heures vérifiées par une association ou de ce que le site conserve déjà ; lorsque rien n'est conservé, il indique Non mesuré."
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Verified this month"
-msgstr ""
+msgstr "Vérifié ce mois-ci"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Your impact fills in as hours are verified"
-msgstr ""
+msgstr "Votre impact se complète au fur et à mesure des heures vérifiées"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Quests"
-msgstr ""
+msgstr "Quêtes"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "All my quests"
-msgstr ""
+msgstr "Toutes mes quêtes"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Views of your profile"
-msgstr ""
+msgstr "Consultations de votre profil"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Not measured"
-msgstr ""
+msgstr "Non mesuré"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Views of your shared memories, reviews and recaps"
-msgstr ""
+msgstr "Consultations de vos souvenirs, avis et bilans partagés"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Members reached by benefits you gave"
-msgstr ""
+msgstr "Membres atteints par les avantages que vous avez donnés"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "What the days you joined achieved"
-msgstr ""
+msgstr "Résultats des journées auxquelles vous vous êtes inscrit"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "A day for you"
-msgstr ""
+msgstr "Une journée pour vous"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Year in volunteering"
-msgstr ""
+msgstr "Année de bénévolat"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "First steps: %(done)s of %(total)s done."
-msgstr ""
+msgstr "Premiers pas : %(done)s sur %(total)s accomplis."
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "%(months)s month in a row with a verified day."
 msgid_plural "%(months)s months in a row with a verified day."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(months)s mois d'affilée avec une journée vérifiée."
+msgstr[1] "%(months)s mois d'affilée avec une journée vérifiée."
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "%(month)s this month, %(total)s in all. A count only: the site does not keep who looked."
-msgstr ""
+msgstr "%(month)s ce mois-ci, %(total)s au total. Un simple compte : le site ne conserve pas l'identité des personnes qui ont consulté."
 
 #: apps/profiles/templates/profiles/impact.html
 msgid "Your verified hours and what they add up to."
-msgstr ""
+msgstr "Vos heures vérifiées et leur total."
 
 #: apps/profiles/templates/profiles/impact.html
 msgid "Impact"
-msgstr ""
+msgstr "Impact"
 
 #: apps/profiles/templates/profiles/impact.html
 msgid "What your verified hours add up to, in numbers you can check."
-msgstr ""
+msgstr "Le total de vos heures vérifiées, en chiffres que vous pouvez vérifier."
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Your verified volunteering, month by month."
-msgstr ""
+msgstr "Votre bénévolat vérifié, mois par mois."
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Your year so far. Only hours a nonprofit verified count."
-msgstr ""
+msgstr "Votre année jusqu'ici. Seules les heures vérifiées par une association sont comptées."
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Your year in verified hours."
-msgstr ""
+msgstr "Votre année en heures vérifiées."
 
 #: apps/profiles/templates/profiles/year.html
 msgid "The year in numbers"
-msgstr ""
+msgstr "L'année en chiffres"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "No verified hours this year yet"
-msgstr ""
+msgstr "Aucune heure vérifiée cette année pour l'instant"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Verified time"
-msgstr ""
+msgstr "Temps vérifié"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Month by month"
-msgstr ""
+msgstr "Mois par mois"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Verified time in each month"
-msgstr ""
+msgstr "Temps vérifié de chaque mois"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Month"
-msgstr ""
+msgstr "Mois"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Hours"
-msgstr ""
+msgstr "Heures"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Time"
-msgstr ""
+msgstr "Temps"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Where the hours went"
-msgstr ""
+msgstr "Où sont passées les heures"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Causes come from the volunteer days your hours were logged against; hours logged by hand carry none."
-msgstr ""
+msgstr "Les causes proviennent des journées de bénévolat auxquelles vos heures ont été rattachées ; les heures saisies à la main n'en portent aucune."
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Other years"
-msgstr ""
+msgstr "Autres années"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Back to my impact"
-msgstr ""
+msgstr "Retour à mon impact"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Year in volunteering %(year)s"
-msgstr ""
+msgstr "Année de bénévolat %(year)s"
 
 #: apps/profiles/templates/profiles/year.html
 msgid "Level reached (began at %(start)s)"
-msgstr ""
+msgstr "Niveau atteint (commencé au %(start)s)"
 
 #: apps/profiles/look.py
 msgid "Green"
-msgstr ""
+msgstr "Vert"
 
 #: apps/profiles/look.py
 msgid "Purple"
-msgstr ""
+msgstr "Violet"
 
 #: apps/profiles/look.py
 msgid "Red"
-msgstr ""
+msgstr "Rouge"
 
 #: apps/profiles/look.py
 msgid "Teal"
-msgstr ""
+msgstr "Sarcelle"
 
 #: apps/profiles/look.py
 msgid "A badge"
-msgstr ""
+msgstr "Un badge"
 
 #: apps/profiles/lookviews.py
 msgid "That choice is not on offer. Nothing was changed."
-msgstr ""
+msgstr "Ce choix n'est pas proposé. Rien n'a été modifié."
 
 #: apps/profiles/lookviews.py
 msgid "Saved."
-msgstr ""
+msgstr "Enregistré."
 
 #: apps/profiles/templates/profiles/_editbar.html
 msgid "Colour, order and highlight"
-msgstr ""
+msgstr "Couleur, ordre et mise en avant"
 
 #: apps/profiles/templates/profiles/_pin_badge.html
 msgid "Pinned"
-msgstr ""
+msgstr "Épinglé"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Lay out your profile"
-msgstr ""
+msgstr "Mettre en forme votre profil"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Choose a colour, an avatar, the order of the parts and one highlight. Who sees each part stays as you chose it."
-msgstr ""
+msgstr "Choisissez une couleur, un avatar, l'ordre des parties et une mise en avant. Qui voit chaque partie reste tel que vous l'avez choisi."
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Who sees each part"
-msgstr ""
+msgstr "Qui voit chaque partie"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Colour"
-msgstr ""
+msgstr "Couleur"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "The colour of your page"
-msgstr ""
+msgstr "La couleur de votre page"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "The site's colour"
-msgstr ""
+msgstr "La couleur du site"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Save colour"
-msgstr ""
+msgstr "Enregistrer la couleur"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Avatar"
-msgstr ""
+msgstr "Avatar"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Shown where your photo goes, to whoever may see your photo"
-msgstr ""
+msgstr "Affiché à la place de votre photo, à toute personne pouvant voir votre photo"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "My photo, or my initials"
-msgstr ""
+msgstr "Ma photo ou mes initiales"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Save avatar"
-msgstr ""
+msgstr "Enregistrer l'avatar"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Parts of your page"
-msgstr ""
+msgstr "Parties de votre page"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Move a part up or down. A hidden part is seen by nobody but you, whatever its audience; show it again and it keeps the audience it had."
-msgstr ""
+msgstr "Déplacez une partie vers le haut ou vers le bas. Une partie masquée n'est vue que par vous, quel que soit son public ; si vous l'affichez à nouveau, elle conserve le public qu'elle avait."
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Only you"
-msgstr ""
+msgstr "Vous seul"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Hidden"
-msgstr ""
+msgstr "Masqué"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Pinned highlight"
-msgstr ""
+msgstr "Mise en avant épinglée"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "One highlight above your page. It follows the audience of its part."
-msgstr ""
+msgstr "Une mise en avant au-dessus de votre page. Elle suit le public de sa partie."
 
 #: apps/profiles/templates/profiles/look.html
 msgid "No highlight"
-msgstr ""
+msgstr "Aucune mise en avant"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Earn a badge to pin it here."
-msgstr ""
+msgstr "Obtenez un badge pour l'épingler ici."
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Save highlight"
-msgstr ""
+msgstr "Enregistrer la mise en avant"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Move up<span class=\"visually-hidden\">: %(part)s</span>"
-msgstr ""
+msgstr "Monter<span class=\"visually-hidden\"> : %(part)s</span>"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Move down<span class=\"visually-hidden\">: %(part)s</span>"
-msgstr ""
+msgstr "Descendre<span class=\"visually-hidden\"> : %(part)s</span>"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Show<span class=\"visually-hidden\">: %(part)s</span>"
-msgstr ""
+msgstr "Afficher<span class=\"visually-hidden\"> : %(part)s</span>"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Hide<span class=\"visually-hidden\">: %(part)s</span>"
-msgstr ""
+msgstr "Masquer<span class=\"visually-hidden\"> : %(part)s</span>"
 
 #: apps/profiles/templates/profiles/profile.html
 msgid "%(part)s: hidden. Only you see this part."
-msgstr ""
+msgstr "%(part)s : masqué. Vous seul voyez cette partie."
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "Preview of the picture a shared link shows"
-msgstr ""
+msgstr "Aperçu de l'image affichée par un lien partagé"
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "This picture appears when your link is shared. It shows only your level and verified hours, never your name or photo."
-msgstr ""
+msgstr "Cette image apparaît lorsque votre lien est partagé. Elle n'affiche que votre niveau et vos heures vérifiées, jamais votre nom ni votre photo."
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "Add to your LinkedIn profile"
-msgstr ""
+msgstr "Ajouter à votre profil LinkedIn"
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "(opens in a new tab)"
-msgstr ""
+msgstr "(s'ouvre dans un nouvel onglet)"
 
 #: apps/profiles/views.py
 msgid "Better Volunteer: a level and verified volunteer hours"
-msgstr ""
+msgstr "Better Volunteer : un niveau et des heures de bénévolat vérifiées"
 
 #: apps/profiles/templates/profiles/_share.html
 msgid "Opens LinkedIn's form for adding a certification. LinkedIn may not fill it in, so you may need to type the details yourself: the Better Volunteer service record, issued by Better Volunteer, linking to your public page. The link carries that title, the month and your page's link, which anyone can already open. You decide there whether to save it."
-msgstr ""
+msgstr "Ouvre le formulaire LinkedIn d'ajout d'une certification. LinkedIn peut ne pas le remplir, il se peut donc que vous deviez saisir vous-même les informations : le relevé de service Better Volunteer, délivré par Better Volunteer, avec un lien vers votre page publique. Le lien comporte ce titre, le mois et le lien de votre page, que toute personne peut déjà ouvrir. Vous décidez vous-même là-bas de l'enregistrer ou non."
 
 #: apps/profiles/avatarviews.py
 msgid "Skin tone"
-msgstr ""
+msgstr "Teint de peau"
 
 #: apps/profiles/avatarviews.py
 msgid "Hair"
-msgstr ""
+msgstr "Cheveux"
 
 #: apps/profiles/avatarviews.py
 msgid "Face"
-msgstr ""
+msgstr "Visage"
 
 #: apps/profiles/avatarviews.py
 msgid "Accessories"
-msgstr ""
+msgstr "Accessoires"
 
 #: apps/profiles/avatarviews.py
 msgid "Background"
-msgstr ""
+msgstr "Arrière-plan"
 
 #: apps/profiles/templates/profiles/avatar.html
 msgid "Build your avatar"
-msgstr ""
+msgstr "Créer votre avatar"
 
 #: apps/profiles/templates/profiles/avatar.html
 msgid "Pick a skin tone, hair, a face, accessories and a background. The drawing is made here from open parts; no photo and no upload is needed."
-msgstr ""
+msgstr "Choisissez un teint, des cheveux, un visage, des accessoires et un arrière-plan. Le dessin est réalisé ici à partir d'éléments libres ; aucune photo ni aucun envoi n'est nécessaire."
 
 #: apps/profiles/templates/profiles/avatar.html
 msgid "Your avatar"
-msgstr ""
+msgstr "Votre avatar"
 
 #: apps/profiles/templates/profiles/avatar.html
 msgid "Your saved avatar"
-msgstr ""
+msgstr "Votre avatar enregistré"
 
 #: apps/profiles/templates/profiles/avatar.html
 msgid "You have not saved an avatar yet"
-msgstr ""
+msgstr "Vous n'avez pas encore enregistré d'avatar"
 
 #: apps/profiles/templates/profiles/avatar.html
 msgid "It shows where your photo goes, to whoever may see your photo. The guide pose, when you choose one, comes first."
-msgstr ""
+msgstr "Il s'affiche à la place de votre photo, pour toute personne pouvant voir votre photo. La pose du guide, lorsque vous en choisissez une, passe en premier."
 
 #: apps/profiles/templates/profiles/avatar.html
 msgid "Back to the layout"
-msgstr ""
+msgstr "Retour à la mise en forme"
 
 #: apps/profiles/templates/profiles/look.html
 msgid "Build your own avatar from skin, hair, face, accessories and background"
-msgstr ""
+msgstr "Créez votre propre avatar à partir du teint, des cheveux, du visage, des accessoires et de l'arrière-plan"
 
 #: apps/profiles/templates/profiles/_badges.html
 msgid "Longest weekly run: %(weeks)s week in a row"
 msgid_plural "Longest weekly run: %(weeks)s weeks in a row"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Plus longue série hebdomadaire : %(weeks)s semaine d'affilée"
+msgstr[1] "Plus longue série hebdomadaire : %(weeks)s semaines d'affilée"
 
 #: apps/profiles/templates/profiles/_badges.html
 msgid "Volunteer in %(weeks)s week in a row to earn %(badge)s, %(tier)s."
 msgid_plural "Volunteer in %(weeks)s weeks in a row to earn %(badge)s, %(tier)s."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Soyez bénévole %(weeks)s semaine d'affilée pour obtenir %(badge)s, %(tier)s."
+msgstr[1] "Soyez bénévole %(weeks)s semaines d'affilée pour obtenir %(badge)s, %(tier)s."
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Verified hour in all"
 msgid_plural "Verified hours in all"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Heure vérifiée au total"
+msgstr[1] "Heures vérifiées au total"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Day volunteered"
 msgid_plural "Days volunteered"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Jour de bénévolat"
+msgstr[1] "Jours de bénévolat"
 
 #: apps/profiles/templates/profiles/_impact.html
 msgid "Nonprofit"
 msgid_plural "Nonprofits"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Association"
+msgstr[1] "Associations"
 
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "Verified hour"
 msgid_plural "Verified hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Heure vérifiée"
+msgstr[1] "Heures vérifiées"
 
 #: apps/profiles/templates/profiles/_tiles.html
 msgid "Cause stamped"
 msgid_plural "Causes stamped"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Cause renseignée"
+msgstr[1] "Causes renseignées"

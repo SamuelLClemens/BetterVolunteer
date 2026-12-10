@@ -27,7 +27,7 @@ msgstr "可选。请选择此志愿服务日的帮助领域。"
 
 #: apps/events/forms.py
 msgid "Venue pin (latitude, longitude)"
-msgstr "场地标记点（纬度，经度）"
+msgstr "场地位置坐标（纬度，经度）"
 
 #: apps/events/forms.py
 msgid "In a maps app, press and hold the venue, then copy the two numbers. Or stand at the venue and tap Use my location."
@@ -43,7 +43,7 @@ msgstr "志愿者须距离标记点多近才能签到。"
 
 #: apps/events/forms.py
 msgid "Places"
-msgstr "名额"
+msgstr "地点"
 
 #: apps/events/forms.py
 msgid "Optional. Leave empty for no limit."
@@ -55,11 +55,11 @@ msgstr "标题"
 
 #: apps/events/forms.py
 msgid "What volunteers will do"
-msgstr "志愿者将做什么"
+msgstr "志愿者将要做的工作"
 
 #: apps/events/forms.py
 msgid "Time zone of the venue"
-msgstr "场地所在时区"
+msgstr "活动地点的时区"
 
 #: apps/events/forms.py
 msgid "Starts"
@@ -87,15 +87,15 @@ msgstr "国家/地区"
 
 #: apps/events/forms.py
 msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
-msgstr "请输入两个数字，如 32.0853, 34.7818（纬度在前，经度在后）。"
+msgstr "请输入两个数字，例如 32.0853, 34.7818（先纬度，后经度）。"
 
 #: apps/events/forms.py
 msgid "The day must end after it starts."
-msgstr "结束时间必须晚于开始时间。"
+msgstr "活动日的结束时间必须晚于开始时间。"
 
 #: apps/events/forms.py
 msgid "A volunteer day lasts at most 24 hours."
-msgstr "志愿服务日最长为24小时。"
+msgstr "一个志愿服务活动日最长为 24 小时。"
 
 #: apps/events/forms.py
 msgid "The day must end in the future."
@@ -103,11 +103,11 @@ msgstr "结束时间必须在未来。"
 
 #: apps/events/forms.py
 msgid "The day must start in the future."
-msgstr "开始时间必须在未来。"
+msgstr "活动日的开始时间必须晚于当前时间。"
 
 #: apps/events/models.py
 msgid "Open"
-msgstr "开放中"
+msgstr "打开"
 
 #: apps/events/models.py
 msgid "Cancelled"
@@ -171,11 +171,11 @@ msgstr "该志愿服务日已取消。已报名的人将在其页面上看到此
 
 #: apps/events/services.py
 msgid "Your role cannot change volunteer days."
-msgstr "你的角色无权修改志愿服务日。"
+msgstr "您的角色无权更改志愿服务活动日。"
 
 #: apps/events/services.py
 msgid "This volunteer day belongs to another organization."
-msgstr "此志愿服务日属于另一家机构。"
+msgstr "该志愿者活动日属于另一家组织。"
 
 #: apps/events/services.py
 msgid "You can post volunteer days once your organization is approved."
@@ -319,7 +319,7 @@ msgstr "管理此志愿活动日"
 
 #: apps/events/templates/events/form.html
 msgid "Post a volunteer day"
-msgstr "发布志愿活动日"
+msgstr "发布志愿者活动日"
 
 #: apps/events/templates/events/form.html
 msgid "This volunteer day is cancelled. Its page stays up so people who joined can see why."
@@ -499,7 +499,7 @@ msgstr "搜索"
 
 #: apps/events/search.py
 msgid "Cause"
-msgstr "类别"
+msgstr "公益领域"
 
 #: apps/events/search.py
 msgid "Any date"
@@ -523,7 +523,7 @@ msgstr "仅显示仍有名额的日期"
 
 #: apps/events/search.py
 msgid "Any cause"
-msgstr "任何类别"
+msgstr "任何公益领域"
 
 #: apps/events/search.py
 msgid "Any city"
@@ -539,11 +539,11 @@ msgstr "查找志愿活动日"
 
 #: apps/events/templates/events/_filters.html
 msgid "More filters"
-msgstr "更多筛选"
+msgstr "更多筛选条件"
 
 #: apps/events/templates/events/_filters.html
 msgid "Clear all filters"
-msgstr "清除所有筛选"
+msgstr "清除所有筛选条件"
 
 #: apps/events/templates/events/_filters.html
 msgid "Closest first. Your location stays in this browser; we never receive it."
@@ -615,7 +615,7 @@ msgstr "%(date)s，暂无志愿活动日"
 
 #: apps/events/templates/events/_calendar_bar.html
 msgid "View"
-msgstr "视图"
+msgstr "查看"
 
 #: apps/events/templates/events/_calendar_bar.html
 msgid "List"
@@ -777,1076 +777,1076 @@ msgstr "迄今已发送"
 
 #: apps/events/calfilter.py
 msgid "Any length"
-msgstr ""
+msgstr "不限时长"
 
 #: apps/events/calfilter.py
 msgid "Up to 2 hours"
-msgstr ""
+msgstr "最多 2 小时"
 
 #: apps/events/calfilter.py
 msgid "2 to 4 hours"
-msgstr ""
+msgstr "2 至 4 小时"
 
 #: apps/events/calfilter.py
 msgid "More than 4 hours"
-msgstr ""
+msgstr "超过 4 小时"
 
 #: apps/events/calfilter.py
 msgid "Any time of day"
-msgstr ""
+msgstr "全天任意时段"
 
 #: apps/events/calfilter.py
 msgid "Morning (before 12:00)"
-msgstr ""
+msgstr "上午（12:00 之前）"
 
 #: apps/events/calfilter.py
 msgid "Afternoon (12:00 to 17:00)"
-msgstr ""
+msgstr "下午（12:00 至 17:00）"
 
 #: apps/events/calfilter.py
 msgid "Evening (from 17:00)"
-msgstr ""
+msgstr "晚上（17:00 起）"
 
 #: apps/events/forms.py
 msgid "What the day asks of volunteers"
-msgstr ""
+msgstr "活动日对志愿者的要求"
 
 #: apps/events/forms.py
 msgid "Not said"
-msgstr ""
+msgstr "未说明"
 
 #: apps/events/forms.py
 msgid "Optional. Lets volunteers filter the calendar by what a day asks of them."
-msgstr ""
+msgstr "可选。志愿者可按活动日的要求筛选日历。"
 
 #: apps/events/forms.py
 msgid "On the venue's clock. Volunteers filter the calendar by time of day, read from this."
-msgstr ""
+msgstr "以活动场地的时间为准。志愿者按时段筛选日历，即以此为依据。"
 
 #: apps/events/forms.py
 msgid "On the venue's clock. Volunteers filter the calendar by length, read from the start and this end."
-msgstr ""
+msgstr "以活动场地的时间为准。志愿者按时长筛选日历，根据开始时间和此结束时间计算。"
 
 #: apps/events/models.py
 msgid "No experience needed"
-msgstr ""
+msgstr "无需经验"
 
 #: apps/events/models.py
 msgid "Physical work"
-msgstr ""
+msgstr "体力劳动"
 
 #: apps/events/models.py
 msgid "Working with people"
-msgstr ""
+msgstr "与人打交道"
 
 #: apps/events/models.py
 msgid "A particular skill"
-msgstr ""
+msgstr "特定技能"
 
 #: apps/events/models.py
 msgid "Instant: people are confirmed at once"
-msgstr ""
+msgstr "即时：立即确认报名者"
 
 #: apps/events/models.py
 msgid "By approval: your team confirms each person"
-msgstr ""
+msgstr "须审批：由您的团队逐一确认每位报名者"
 
 #: apps/events/models.py
 msgid "None"
-msgstr ""
+msgstr "无"
 
 #: apps/events/models.py
 msgid "Background check (United States)"
-msgstr ""
+msgstr "背景调查（美国）"
 
 #: apps/events/models.py
 msgid "Police certificate (Israel)"
-msgstr ""
+msgstr "无犯罪记录证明（以色列）"
 
 #: apps/events/models.py
 msgid "Waiting for approval"
-msgstr ""
+msgstr "等待审批"
 
 #: apps/events/models.py
 msgid "On the waiting list"
-msgstr ""
+msgstr "在候补名单中"
 
 #: apps/events/postform.py
 msgid "On a date (it can repeat)"
-msgstr ""
+msgstr "指定日期（可重复）"
 
 #: apps/events/postform.py
 msgid "Ongoing, no fixed day"
-msgstr ""
+msgstr "持续进行，无固定日期"
 
 #: apps/events/postform.py
 msgid "Offered until (ongoing only)"
-msgstr ""
+msgstr "开放报名截止日期（仅限持续进行的活动）"
 
 #: apps/events/postform.py
 msgid "The last date people can join an ongoing role. Leave empty for 90 days."
-msgstr ""
+msgstr "志愿者可加入持续进行职位的最后日期。留空则为 90 天。"
 
 #: apps/events/postform.py
 msgid "This is done online"
-msgstr ""
+msgstr "此为线上活动"
 
 #: apps/events/postform.py
 msgid "Show the exact address only to confirmed volunteers"
-msgstr ""
+msgstr "仅向已确认的志愿者显示确切地址"
 
 #: apps/events/postform.py
 msgid "When help is needed (ongoing only)"
-msgstr ""
+msgstr "需要帮助的时间（仅限持续进行的活动）"
 
 #: apps/events/postform.py
 msgid "For a home, a shelter or any place that should not be public. The city still shows. Do not put the address in the title, the description or the venue name."
-msgstr ""
+msgstr "适用于住家、庇护所或任何不应公开的场所。仅显示城市。请勿在标题、说明或场地名称中填写地址。"
 
 #: apps/events/postform.py
 msgid "For example: weekday mornings, or two hours a week."
-msgstr ""
+msgstr "例如：工作日上午，或每周两小时。"
 
 #: apps/events/postform.py
 msgid "Online"
-msgstr ""
+msgstr "线上"
 
 #: apps/events/postform.py
 msgid "This field is required."
-msgstr ""
+msgstr "此字段为必填项。"
 
 #: apps/events/postform.py
 msgid "Choose a date after today."
-msgstr ""
+msgstr "请选择今天之后的日期。"
 
 #: apps/events/postform.py
 msgid "An ongoing role can be offered for at most a year."
-msgstr ""
+msgstr "持续进行的职位最多可开放一年。"
 
 #: apps/events/postform.py
 msgid "Skills needed"
-msgstr ""
+msgstr "所需技能"
 
 #: apps/events/postform.py
 msgid "Nice to have"
-msgstr ""
+msgstr "最好具备"
 
 #: apps/events/postform.py
 msgid "Role"
-msgstr ""
+msgstr "角色"
 
 #: apps/events/postform.py
 msgid "Spots"
-msgstr ""
+msgstr "名额"
 
 #: apps/events/postform.py
 msgid "How people join"
-msgstr ""
+msgstr "报名方式"
 
 #: apps/events/postform.py
 msgid "Minimum age"
-msgstr ""
+msgstr "最低年龄"
 
 #: apps/events/postform.py
 msgid "What this role does"
-msgstr ""
+msgstr "此角色的工作内容"
 
 #: apps/events/postform.py
 msgid "Training or briefing needed"
-msgstr ""
+msgstr "所需培训或简报"
 
 #: apps/events/postform.py
 msgid "Check the volunteer must have"
-msgstr ""
+msgstr "志愿者必须具备的核查项"
 
 #: apps/events/postform.py
 msgid "Physical demands"
-msgstr ""
+msgstr "体力要求"
 
 #: apps/events/postform.py
 msgid "Accessibility"
-msgstr ""
+msgstr "无障碍设施"
 
 #: apps/events/postform.py
 msgid "Languages spoken here"
-msgstr ""
+msgstr "此处使用的语言"
 
 #: apps/events/postform.py
 msgid "What to bring"
-msgstr ""
+msgstr "需自备物品"
 
 #: apps/events/postform.py
 msgid "Largest group"
-msgstr ""
+msgstr "最大团体人数"
 
 #: apps/events/postform.py
 msgid "Leave empty for no limit. When a role is full, people join a waiting list."
-msgstr ""
+msgstr "留空表示不设上限。角色名额已满时，报名者将进入候补名单。"
 
 #: apps/events/postform.py
 msgid "Accounts are for adults today, so this is information for now."
-msgstr ""
+msgstr "目前账户仅面向成年人，因此此处暂作说明之用。"
 
 #: apps/events/postform.py
 msgid "Shown as your requirement. We never ask for, hold or check the document."
-msgstr ""
+msgstr "作为您的要求予以显示。我们从不索取、保管或核查该证件。"
 
 #: apps/events/postform.py
 msgid "For example: stands for two hours, lifts up to 10 kg."
-msgstr ""
+msgstr "例如：需站立两小时，可搬运最重 10 公斤的物品。"
 
 #: apps/events/postform.py
 msgid "For example: step-free entrance, seating available."
-msgstr ""
+msgstr "例如：无台阶入口，提供座位。"
 
 #: apps/events/postform.py
 msgid "The most people one group may send. Leave empty if groups are fine."
-msgstr ""
+msgstr "一个团体最多可派出的人数。若团体人数不限，请留空。"
 
 #: apps/events/postform.py
 msgid "A skill is either needed or nice to have, not both."
-msgstr ""
+msgstr "某项技能只能是所需或最好具备，二者不可兼有。"
 
 #: apps/events/postform.py
 msgid "Choose at most %(count)d skills for one role."
-msgstr ""
+msgstr "一个角色最多可选择 %(count)d 项技能。"
 
 #: apps/events/roles.py
 msgid "Your request was sent. The team will answer, and you will get a notice."
-msgstr ""
+msgstr "您的请求已发送。团队将予以答复，您会收到通知。"
 
 #: apps/events/roles.py
 msgid "This role is full, so you are on its waiting list. You will get a notice if a place opens."
-msgstr ""
+msgstr "该角色名额已满，您已进入其候补名单。若有名额空出，您会收到通知。"
 
 #: apps/events/roles.py
 msgid "Choose skills from the list."
-msgstr ""
+msgstr "请从列表中选择技能。"
 
 #: apps/events/roles.py
 msgid "One opportunity can have at most %(count)d roles."
-msgstr ""
+msgstr "一个机会最多可设 %(count)d 个角色。"
 
 #: apps/events/roles.py
 msgid "Spots cannot be fewer than the people already confirmed."
-msgstr ""
+msgstr "名额数不能少于已确认的人数。"
 
 #: apps/events/roles.py
 msgid "People are signed up for this role. Cancel the day or keep the role."
-msgstr ""
+msgstr "已有人报名此角色。请取消该活动日或保留此角色。"
 
 #: apps/events/roles.py
 msgid "Choose one of this day's roles."
-msgstr ""
+msgstr "请选择此活动日的一个角色。"
 
 #: apps/events/roles.py
 msgid "You are already signed up for another role on this day."
-msgstr ""
+msgstr "您已报名此活动日的另一个角色。"
 
 #: apps/events/roles.py
 msgid "You already asked for another role on this day."
-msgstr ""
+msgstr "您已申请此活动日的另一个角色。"
 
 #: apps/events/roles.py
 msgid "This person is on the waiting list, not waiting for approval."
-msgstr ""
+msgstr "此人在候补名单中，而非等待审批。"
 
 #: apps/events/roles.py
 msgid "This role is full. Add a spot first, or decline."
-msgstr ""
+msgstr "该角色名额已满。请先增加名额，或予以拒绝。"
 
 #: apps/events/roleviews.py
 msgid "The role was saved."
-msgstr ""
+msgstr "角色已保存。"
 
 #: apps/events/roleviews.py
 msgid "The role was removed."
-msgstr ""
+msgstr "角色已删除。"
 
 #: apps/events/roleviews.py
 msgid "The person was told."
-msgstr ""
+msgstr "已通知该人员。"
 
 #: apps/events/roleviews.py
 msgid "The day was copied a week later. Check the date and change anything."
-msgstr ""
+msgstr "活动日已复制到一周后。请核对日期并修改任何内容。"
 
 #: apps/events/roleviews.py
 msgid "Volunteer"
-msgstr ""
+msgstr "志愿者"
 
 #: apps/events/templates/events/_roles.html
 msgid "Roles"
-msgstr ""
+msgstr "角色"
 
 #: apps/events/templates/events/_roles.html
 msgid "Full: join the waiting list"
-msgstr ""
+msgstr "已满：加入候补名单"
 
 #: apps/events/templates/events/_roles.html
 msgid "Requirement"
-msgstr ""
+msgstr "要求"
 
 #: apps/events/templates/events/_roles.html
 msgid "Training"
-msgstr ""
+msgstr "培训"
 
 #: apps/events/templates/events/_roles.html
 msgid "Languages"
-msgstr ""
+msgstr "语言"
 
 #: apps/events/templates/events/_roles.html
 msgid "You are signed up for this role."
-msgstr ""
+msgstr "您已报名此角色。"
 
 #: apps/events/templates/events/_roles.html
 msgid "You asked for this role. The team will answer."
-msgstr ""
+msgstr "您已申请此角色。团队将予以答复。"
 
 #: apps/events/templates/events/_roles.html
 msgid "You are on the waiting list for this role."
-msgstr ""
+msgstr "您在此角色的候补名单中。"
 
 #: apps/events/templates/events/_roles.html
 msgid "Join the waiting list"
-msgstr ""
+msgstr "加入候补名单"
 
 #: apps/events/templates/events/_roles.html
 msgid "Ask to join this role"
-msgstr ""
+msgstr "申请加入此角色"
 
 #: apps/events/templates/events/_roles.html
 msgid "Join this role"
-msgstr ""
+msgstr "加入此角色"
 
 #: apps/events/templates/events/_roles.html
 msgid "%(count)s spot left"
 msgid_plural "%(count)s spots left"
-msgstr[0] ""
+msgstr[0] "剩余 %(count)s 个名额"
 
 #: apps/events/templates/events/_roles_panel.html
 msgid "nice to have"
-msgstr ""
+msgstr "最好具备"
 
 #: apps/events/templates/events/_roles_panel.html
 msgid "Change this role"
-msgstr ""
+msgstr "修改此角色"
 
 #: apps/events/templates/events/_roles_panel.html
 msgid "asked to join"
-msgstr ""
+msgstr "已申请加入"
 
 #: apps/events/templates/events/_roles_panel.html
 msgid "Confirm"
-msgstr ""
+msgstr "确认"
 
 #: apps/events/templates/events/_roles_panel.html
 msgid "Decline"
-msgstr ""
+msgstr "拒绝"
 
 #: apps/events/templates/events/_roles_panel.html
 msgid "on the waiting list"
-msgstr ""
+msgstr "在候补名单中"
 
 #: apps/events/templates/events/_roles_panel.html
 msgid "This day has no roles. Volunteers join the day as a whole."
-msgstr ""
+msgstr "此活动日没有角色。志愿者以整体形式报名该活动日。"
 
 #: apps/events/templates/events/_roles_panel.html
 msgid "Add a role"
-msgstr ""
+msgstr "添加角色"
 
 #: apps/events/templates/events/_roles_panel.html
 msgid "Copy this day, with its roles, a week later"
-msgstr ""
+msgstr "将此活动日（连同其角色）复制到一周后"
 
 #: apps/events/templates/events/_roles_panel.html
 msgid "%(count)s confirmed"
 msgid_plural "%(count)s confirmed"
-msgstr[0] ""
+msgstr[0] "已确认 %(count)s 人"
 
 #: apps/events/templates/events/_roles_panel.html
 msgid "%(taken)s of %(total)s spots taken"
-msgstr ""
+msgstr "已占用 %(taken)s / %(total)s 个名额"
 
 #: apps/events/templates/events/_when.html
 msgid "Ongoing, offered until %(date)s"
-msgstr ""
+msgstr "持续进行，开放至 %(date)s"
 
 #: apps/events/templates/events/detail.html
 msgid "Choose a role"
-msgstr ""
+msgstr "选择角色"
 
 #: apps/events/templates/events/detail.html
 msgid "The exact address is shown to volunteers once they are confirmed."
-msgstr ""
+msgstr "志愿者获确认后，将可看到确切地址。"
 
 #: apps/events/templates/events/detail.html
 msgid "What it asks"
-msgstr ""
+msgstr "活动要求"
 
 #: apps/events/templates/events/form.html
 msgid "Start from a template"
-msgstr ""
+msgstr "从模板开始"
 
 #: apps/events/templates/events/form.html
 msgid "Empty form"
-msgstr ""
+msgstr "空白表单"
 
 #: apps/events/templates/events/form.html
 msgid "Use this template"
-msgstr ""
+msgstr "使用此模板"
 
 #: apps/events/templates/events/form.html
 msgid "Or paste an announcement you already wrote"
-msgstr ""
+msgstr "或粘贴您已撰写的通知"
 
 #: apps/events/templates/events/form.html
 msgid "We filled in what we could read from your text. Check every field before you post."
-msgstr ""
+msgstr "我们已根据您的文本填入能识别的内容。发布前请核对每个字段。"
 
 #: apps/events/templates/events/form.html
 msgid "First role"
-msgstr ""
+msgstr "第一个角色"
 
 #: apps/events/templates/events/form.html
 msgid "Name a role and the skills it needs, so the right people see it. You can add more roles after posting. Leave the role name empty to post a day without roles."
-msgstr ""
+msgstr "请为角色命名并填写所需技能，以便合适的人看到。发布后可添加更多角色。若角色名称留空，则发布不含角色的活动日。"
 
 #: apps/events/templates/events/paste.html
 msgid "Paste to draft"
-msgstr ""
+msgstr "粘贴以生成草稿"
 
 #: apps/events/templates/events/paste.html
 msgid "Paste the text you already wrote for a newsletter, a message or a poster. We look for the date, the time, the address, how many people, the age, what to bring and the skills, and open the form filled in. You check everything before it is posted."
-msgstr ""
+msgstr "请粘贴您已为通讯、消息或海报撰写的文本。我们会查找日期、时间、地址、人数、年龄、需自备物品和所需技能，并打开已填好的表单。发布前请您逐项核对。"
 
 #: apps/events/templates/events/paste.html
 msgid "Paste some text first."
-msgstr ""
+msgstr "请先粘贴一些文本。"
 
 #: apps/events/templates/events/paste.html
 msgid "Your announcement"
-msgstr ""
+msgstr "您的通知"
 
 #: apps/events/templates/events/paste.html
 msgid "Fill in the form"
-msgstr ""
+msgstr "填写表单"
 
 #: apps/events/templates/events/paste.html
 msgid "Start from an empty form instead"
-msgstr ""
+msgstr "改为从空白表单开始"
 
 #: apps/events/templates/events/role.html
 msgid "Save the role"
-msgstr ""
+msgstr "保存角色"
 
 #: apps/events/templates/events/role.html
 msgid "Remove this role"
-msgstr ""
+msgstr "删除此角色"
 
 #: apps/events/templates/events/role.html
 msgid "Back to the day"
-msgstr ""
+msgstr "返回活动日"
 
 #: apps/events/data/starters.json
 msgid "Food pantry or food drive"
-msgstr ""
+msgstr "食品储藏室或食品募集"
 
 #: apps/events/data/starters.json
 msgid "Pantry shift"
-msgstr ""
+msgstr "储藏室轮班"
 
 #: apps/events/data/starters.json
 msgid "Sort donated food, pack boxes and hand them out. We show you everything on arrival."
-msgstr ""
+msgstr "分拣捐赠食品，装箱并发放。抵达后我们会向您说明全部事项。"
 
 #: apps/events/data/starters.json
 msgid "Sorter and packer"
-msgstr ""
+msgstr "分拣与装箱员"
 
 #: apps/events/data/starters.json
 msgid "Distribution helper"
-msgstr ""
+msgstr "发放协助员"
 
 #: apps/events/data/starters.json
 msgid "Community meal"
-msgstr ""
+msgstr "社区聚餐"
 
 #: apps/events/data/starters.json
 msgid "Prepare, serve and clear a hot meal for our neighbours."
-msgstr ""
+msgstr "为我们的邻里准备、供应热餐并收拾餐具。"
 
 #: apps/events/data/starters.json
 msgid "Cook"
-msgstr ""
+msgstr "厨师"
 
 #: apps/events/data/starters.json
 msgid "Server"
-msgstr ""
+msgstr "服务员"
 
 #: apps/events/data/starters.json
 msgid "Park or beach clean-up"
-msgstr ""
+msgstr "公园或海滩清洁"
 
 #: apps/events/data/starters.json
 msgid "Clean-up morning"
-msgstr ""
+msgstr "清洁早班"
 
 #: apps/events/data/starters.json
 msgid "Pick up litter and sort recycling. Gloves and bags are provided."
-msgstr ""
+msgstr "捡拾垃圾并分类回收。提供手套和袋子。"
 
 #: apps/events/data/starters.json
 msgid "Clean-up volunteer"
-msgstr ""
+msgstr "清洁志愿者"
 
 #: apps/events/data/starters.json
 msgid "Team leader"
-msgstr ""
+msgstr "队长"
 
 #: apps/events/data/starters.json
 msgid "Tutoring and homework help"
-msgstr ""
+msgstr "辅导与作业帮助"
 
 #: apps/events/data/starters.json
 msgid "Homework help"
-msgstr ""
+msgstr "作业辅导"
 
 #: apps/events/data/starters.json
 msgid "Sit with a student and help with reading, maths or homework."
-msgstr ""
+msgstr "陪伴学生，协助阅读、数学或作业。"
 
 #: apps/events/data/starters.json
 msgid "Tutor"
-msgstr ""
+msgstr "辅导员"
 
 #: apps/events/data/starters.json
 msgid "Visiting older adults"
-msgstr ""
+msgstr "探访老年人"
 
 #: apps/events/data/starters.json
 msgid "Friendly visits"
-msgstr ""
+msgstr "友好探访"
 
 #: apps/events/data/starters.json
 msgid "Spend an hour with an older neighbour: talk, play a game or walk."
-msgstr ""
+msgstr "陪伴一位老年邻居一小时：交谈、下棋或散步。"
 
 #: apps/events/data/starters.json
 msgid "Visitor"
-msgstr ""
+msgstr "探访者"
 
 #: apps/events/data/starters.json
 msgid "Animal shelter"
-msgstr ""
+msgstr "动物收容所"
 
 #: apps/events/data/starters.json
 msgid "Shelter morning"
-msgstr ""
+msgstr "收容所早班"
 
 #: apps/events/data/starters.json
 msgid "Walk dogs, clean kennels and socialise cats."
-msgstr ""
+msgstr "遛狗、清理犬舍并陪猫社交。"
 
 #: apps/events/data/starters.json
 msgid "Animal helper"
-msgstr ""
+msgstr "动物护理员"
 
 #: apps/events/data/starters.json
 msgid "Community garden"
-msgstr ""
+msgstr "社区花园"
 
 #: apps/events/data/starters.json
 msgid "Garden work day"
-msgstr ""
+msgstr "花园劳动日"
 
 #: apps/events/data/starters.json
 msgid "Plant, weed, water and harvest."
-msgstr ""
+msgstr "种植、除草、浇水和收获。"
 
 #: apps/events/data/starters.json
 msgid "Gardener"
-msgstr ""
+msgstr "园丁"
 
 #: apps/events/data/starters.json
 msgid "Relief supplies"
-msgstr ""
+msgstr "救援物资"
 
 #: apps/events/data/starters.json
 msgid "Packing relief supplies"
-msgstr ""
+msgstr "打包救援物资"
 
 #: apps/events/data/starters.json
 msgid "Sort and pack supplies for families in need and load the vehicles."
-msgstr ""
+msgstr "为有需要的家庭分拣并打包物资，并装运车辆。"
 
 #: apps/events/data/starters.json
 msgid "Packer"
-msgstr ""
+msgstr "打包员"
 
 #: apps/events/data/starters.json
 msgid "Driver"
-msgstr ""
+msgstr "司机"
 
 #: apps/events/data/starters.json
 msgid "Youth sports and play"
-msgstr ""
+msgstr "青少年体育与游戏"
 
 #: apps/events/data/starters.json
 msgid "Play and sports session"
-msgstr ""
+msgstr "游戏与体育活动"
 
 #: apps/events/data/starters.json
 msgid "Help run games and sports for children and keep everyone safe and included."
-msgstr ""
+msgstr "协助为儿童组织游戏和体育活动，确保每位儿童的安全并让所有人都能参与。"
 
 #: apps/events/data/starters.json
 msgid "Coach or helper"
-msgstr ""
+msgstr "教练或协助员"
 
 #: apps/events/data/starters.json
 msgid "Welcoming newcomers"
-msgstr ""
+msgstr "欢迎新来者"
 
 #: apps/events/data/starters.json
 msgid "Conversation and welcome hour"
-msgstr ""
+msgstr "交流与欢迎时间"
 
 #: apps/events/data/starters.json
 msgid "Practise the local language with newcomers and help with everyday questions."
-msgstr ""
+msgstr "与新来者练习当地语言，并协助解答日常问题。"
 
 #: apps/events/data/starters.json
 msgid "Conversation partner"
-msgstr ""
+msgstr "交流伙伴"
 
 #: apps/events/data/starters.json
 msgid "Interpreter"
-msgstr ""
+msgstr "口译员"
 
 #: data/skills.json
 msgid "Working together"
-msgstr ""
+msgstr "协作"
 
 #: data/skills.json
 msgid "Reliable"
-msgstr ""
+msgstr "可靠"
 
 #: data/skills.json
 msgid "Teamwork"
-msgstr ""
+msgstr "团队合作"
 
 #: data/skills.json
 msgid "Leadership"
-msgstr ""
+msgstr "领导力"
 
 #: data/skills.json
 msgid "Communication"
-msgstr ""
+msgstr "沟通能力"
 
 #: data/skills.json
 msgid "Kindness"
-msgstr ""
+msgstr "善良"
 
 #: data/skills.json
 msgid "Problem solving"
-msgstr ""
+msgstr "解决问题"
 
 #: data/skills.json
 msgid "Teaching and languages"
-msgstr ""
+msgstr "教学与语言"
 
 #: data/skills.json
 msgid "Teaching and mentoring"
-msgstr ""
+msgstr "教学与指导"
 
 #: data/skills.json
 msgid "Tutoring a school subject"
-msgstr ""
+msgstr "学科辅导"
 
 #: data/skills.json
 msgid "Looking after children"
-msgstr ""
+msgstr "照顾儿童"
 
 #: data/skills.json
 msgid "Translating or interpreting"
-msgstr ""
+msgstr "笔译或口译"
 
 #: data/skills.json
 msgid "Public speaking"
-msgstr ""
+msgstr "公开演讲"
 
 #: data/skills.json
 msgid "Food and gardens"
-msgstr ""
+msgstr "食物与园艺"
 
 #: data/skills.json
 msgid "Cooking and serving"
-msgstr ""
+msgstr "烹饪与供餐"
 
 #: data/skills.json
 msgid "Cooking for large groups"
-msgstr ""
+msgstr "大规模烹饪"
 
 #: data/skills.json
 msgid "Food safety"
-msgstr ""
+msgstr "食品安全"
 
 #: data/skills.json
 msgid "Gardening"
-msgstr ""
+msgstr "园艺"
 
 #: data/skills.json
 msgid "Building and repairs"
-msgstr ""
+msgstr "建造与维修"
 
 #: data/skills.json
 msgid "Painting"
-msgstr ""
+msgstr "油漆粉刷"
 
 #: data/skills.json
 msgid "Carpentry"
-msgstr ""
+msgstr "木工"
 
 #: data/skills.json
 msgid "Electrical or plumbing work"
-msgstr ""
+msgstr "电工或水暖工作"
 
 #: data/skills.json
 msgid "Cleaning and tidying"
-msgstr ""
+msgstr "清洁与整理"
 
 #: data/skills.json
 msgid "Driving and moving"
-msgstr ""
+msgstr "驾驶与搬运"
 
 #: data/skills.json
 msgid "Driving and delivery"
-msgstr ""
+msgstr "驾驶与配送"
 
 #: data/skills.json
 msgid "Warehouse and sorting"
-msgstr ""
+msgstr "仓库与分拣"
 
 #: data/skills.json
 msgid "Lifting and carrying"
-msgstr ""
+msgstr "搬运与负重"
 
 #: data/skills.json
 msgid "Bicycle repair"
-msgstr ""
+msgstr "自行车维修"
 
 #: data/skills.json
 msgid "Office and digital"
-msgstr ""
+msgstr "办公与数字工作"
 
 #: data/skills.json
 msgid "Office and data work"
-msgstr ""
+msgstr "办公与数据工作"
 
 #: data/skills.json
 msgid "Data entry"
-msgstr ""
+msgstr "数据录入"
 
 #: data/skills.json
 msgid "Websites and design"
-msgstr ""
+msgstr "网站与设计"
 
 #: data/skills.json
 msgid "Photography and video"
-msgstr ""
+msgstr "摄影与视频"
 
 #: data/skills.json
 msgid "Social media"
-msgstr ""
+msgstr "社交媒体"
 
 #: data/skills.json
 msgid "Writing and editing"
-msgstr ""
+msgstr "写作与编辑"
 
 #: data/skills.json
 msgid "Care and health"
-msgstr ""
+msgstr "护理与健康"
 
 #: data/skills.json
 msgid "First aid"
-msgstr ""
+msgstr "急救"
 
 #: data/skills.json
 msgid "Caring for older adults"
-msgstr ""
+msgstr "照护老年人"
 
 #: data/skills.json
 msgid "Caring for animals"
-msgstr ""
+msgstr "照护动物"
 
 #: data/skills.json
 msgid "Visiting and companionship"
-msgstr ""
+msgstr "探访与陪伴"
 
 #: data/skills.json
 msgid "Listening to people in need"
-msgstr ""
+msgstr "倾听需要帮助的人"
 
 #: data/skills.json
 msgid "Events and fundraising"
-msgstr ""
+msgstr "活动与筹款"
 
 #: data/skills.json
 msgid "Event organising"
-msgstr ""
+msgstr "活动组织"
 
 #: data/skills.json
 msgid "Fundraising"
-msgstr ""
+msgstr "筹款"
 
 #: data/skills.json
 msgid "Welcoming and registration"
-msgstr ""
+msgstr "迎宾与登记"
 
 #: data/skills.json
 msgid "Music, art and performance"
-msgstr ""
+msgstr "音乐、艺术与表演"
 
 #: data/skills.json
 msgid "Sports and coaching"
-msgstr ""
+msgstr "体育与指导"
 
 #: apps/events/postform.py
 msgid "Good for"
-msgstr ""
+msgstr "适合人群"
 
 #: apps/events/postform.py
 msgid "Tick what suits this opportunity. People can filter the Find page by it."
-msgstr ""
+msgstr "勾选符合此机会的项目。志愿者可据此在查找页面进行筛选。"
 
 #: apps/events/postform.py
 msgid "People can filter the Find page by language."
-msgstr ""
+msgstr "志愿者可在查找页面按语言进行筛选。"
 
 #: apps/events/templates/events/detail.html
 msgid "People are waiting for a place. If you cannot come, leaving lets the next one in."
-msgstr ""
+msgstr "有人正在等待名额。若您无法前往，请退出，以便下一位候补者入选。"
 
 #: apps/events/templates/events/detail.html
 msgid "Take my held place"
-msgstr ""
+msgstr "领取为我保留的名额"
 
 #: apps/events/observances.py
 msgid "Public holiday"
-msgstr ""
+msgstr "公共假日"
 
 #: apps/events/observances.py
 msgid "National day"
-msgstr ""
+msgstr "国家纪念日"
 
 #: apps/events/observances.py
 msgid "Volunteering and giving"
-msgstr ""
+msgstr "志愿服务与捐助"
 
 #: apps/events/observances.py
 msgid "Worldwide day"
-msgstr ""
+msgstr "全球纪念日"
 
 #: apps/events/calview/items.py
 msgid "Holiday or observance"
-msgstr ""
+msgstr "假日或纪念日"
 
 #: apps/events/calview/params.py
 msgid "Previous week"
-msgstr ""
+msgstr "上一周"
 
 #: apps/events/calview/params.py
 msgid "Next week"
-msgstr ""
+msgstr "下一周"
 
 #: apps/events/calview/params.py
 msgid "Previous day"
-msgstr ""
+msgstr "前一天"
 
 #: apps/events/calview/params.py
 msgid "Next day"
-msgstr ""
+msgstr "后一天"
 
 #: apps/events/calview/params.py
 msgid "Previous 30 days"
-msgstr ""
+msgstr "前 30 天"
 
 #: apps/events/calview/params.py
 msgid "Week"
-msgstr ""
+msgstr "周"
 
 #: apps/events/calview/params.py
 msgid "Day"
-msgstr ""
+msgstr "日"
 
 #: apps/events/calview/params.py
 msgid "Agenda"
-msgstr ""
+msgstr "议程"
 
 #: apps/events/templates/events/cal/_bar.html
 msgid "Move"
-msgstr ""
+msgstr "移动"
 
 #: apps/events/templates/events/cal/_bar.html
 msgid "Previous"
-msgstr ""
+msgstr "上一个"
 
 #: apps/events/templates/events/cal/_bar.html
 msgid "Next"
-msgstr ""
+msgstr "下一个"
 
 #: apps/events/templates/events/cal/_bar.html
 msgid "Keys: M month, W week, D day, A agenda, T today, K previous, J next."
-msgstr ""
+msgstr "快捷键：M 月、W 周、D 日、A 议程、T 今天、K 上一个、J 下一个。"
 
 #: apps/events/templates/events/cal/_bar.html
 msgid "%(start)s to %(end)s"
-msgstr ""
+msgstr "%(start)s 至 %(end)s"
 
 #: apps/events/templates/events/cal/_empty.html
 msgid "You have no volunteer days in this range"
-msgstr ""
+msgstr "此时间范围内没有您的志愿者活动日"
 
 #: apps/events/templates/events/cal/_empty.html
 msgid "No volunteer days in this range"
-msgstr ""
+msgstr "此时间范围内没有志愿者活动日"
 
 #: apps/events/templates/events/cal/_empty.html
 msgid "Look at another date, or find an opportunity you can join."
-msgstr ""
+msgstr "请查看其他日期，或查找您可以参加的机会。"
 
 #: apps/events/templates/events/cal/_empty.html
 msgid "Find an opportunity"
-msgstr ""
+msgstr "查找机会"
 
 #: apps/events/templates/events/cal/_empty.html
 msgid "Run a nonprofit?"
-msgstr ""
+msgstr "您是非营利组织负责人？"
 
 #: apps/events/templates/events/cal/_empty.html
 msgid "See how to post a volunteer day"
-msgstr ""
+msgstr "了解如何发布志愿者活动日"
 
 #: apps/events/templates/events/cal/_entry.html
 msgid "Joined"
-msgstr ""
+msgstr "已报名"
 
 #: apps/events/templates/events/cal/_entry.html
 msgid "From %(source)s"
-msgstr ""
+msgstr "来源：%(source)s"
 
 #: apps/events/templates/events/cal/_filters.html
 msgid "(remove)"
-msgstr ""
+msgstr "（移除）"
 
 #: apps/events/templates/events/cal/_filters.html
 msgid "Show these causes"
-msgstr ""
+msgstr "显示这些公益领域"
 
 #: apps/events/templates/events/cal/_filters.html
 msgid "Listed elsewhere"
-msgstr ""
+msgstr "其他地方列出"
 
 #: apps/events/templates/events/cal/_filters.html
 msgid "More filters on the Find page"
-msgstr ""
+msgstr "查找页面上的更多筛选条件"
 
 #: apps/events/templates/events/cal/_filters.html
 msgid "Subscribe to this calendar"
-msgstr ""
+msgstr "订阅此日历"
 
 #: apps/events/templates/events/cal/_filters.html
 msgid "(only days that match your filters; no personal data)"
-msgstr ""
+msgstr "（仅显示符合您筛选条件的活动日；不含个人数据）"
 
 #: apps/events/templates/events/cal/_filters.html
 msgid "(holidays, observances and public volunteer days; no personal data)"
-msgstr ""
+msgstr "（节假日、纪念日和公开志愿者活动日；不含个人数据）"
 
 #: apps/events/templates/events/cal/_grid.html
 msgid "Nothing this day"
-msgstr ""
+msgstr "当日无活动"
 
 #: apps/events/templates/events/cal/_mini.html
 msgid "%(count)s volunteer day"
 msgid_plural "%(count)s volunteer days"
-msgstr[0] ""
+msgstr[0] "%(count)s 个志愿者活动日"
 
 #: apps/events/templates/events/cal/_month.html
 msgid "You have no volunteer days on this date"
-msgstr ""
+msgstr "此日期没有您的志愿者活动日"
 
 #: apps/events/templates/events/cal/_month.html
 msgid "No volunteer days on this date"
-msgstr ""
+msgstr "此日期没有志愿者活动日"
 
 #: apps/events/templates/events/cal/_month.html
 msgid "Open this day"
-msgstr ""
+msgstr "打开此活动日"
 
 #: apps/events/templates/events/cal/_month.html
 msgid "Choose a date"
-msgstr ""
+msgstr "选择日期"
 
 #: apps/events/templates/events/cal/_month.html
 msgid "You have no volunteer days this month"
-msgstr ""
+msgstr "本月没有您的志愿者活动日"
 
 #: apps/events/templates/events/cal/_month.html
 msgid "No volunteer days are listed this month"
-msgstr ""
+msgstr "本月暂无列出的志愿者活动日"
 
 #: apps/events/templates/events/cal/_month.html
 msgid "%(count)s volunteer day this month. Choose a date to see it."
 msgid_plural "%(count)s volunteer days this month. Choose a date to see them."
-msgstr[0] ""
+msgstr[0] "本月有 %(count)s 个志愿者活动日。请选择日期查看。"
 
 #: apps/events/templates/events/cal/page.html
 msgid "Calendar"
-msgstr ""
+msgstr "日历"
 
 #: apps/events/templates/events/cal/page.html
 msgid "Every volunteer day in your country on a calendar: month, week, day and agenda views, holidays and days listed by other organisations."
-msgstr ""
+msgstr "在日历上查看您所在国家的每个志愿者活动日：月视图、周视图、日视图和议程视图，以及节假日和其他组织列出的活动日。"
 
 #: apps/events/templates/events/cal/page.html
 msgid "Volunteer days, holidays and days listed elsewhere, in the view you like."
-msgstr ""
+msgstr "志愿者活动日、节假日以及其他地方列出的活动日，以您喜欢的视图查看。"
 
 #: apps/events/templates/events/cal/page.html
 msgid "Calendar tools"
-msgstr ""
+msgstr "日历工具"
 
 #: apps/events/templates/events/cal/_filters.html
 msgid "Search volunteer days"
-msgstr ""
+msgstr "搜索志愿者活动日"
 
 #: apps/events/templates/events/cal/_filters.html
 msgid "Near (city or ZIP code)"
-msgstr ""
+msgstr "附近（城市或邮政编码）"
 
 #: apps/events/templates/events/cal/_filters.html
 msgid "We could not find that place. Try a city name or a postcode."
-msgstr ""
+msgstr "找不到该地点。请尝试输入城市名称或邮政编码。"
 
 #: apps/events/templates/events/cal/_filters.html
 msgid "Time of day"
-msgstr ""
+msgstr "时段"
 
 #: apps/events/templates/events/cal/_filters.html
 msgid "Length"
-msgstr ""
+msgstr "时长"
 
 #: apps/events/templates/events/cal/_filters.html
 msgid "Online only"
-msgstr ""
+msgstr "仅限线上"
 
 #: apps/events/templates/events/cal/_filters.html
 msgid "Skills"
-msgstr ""
+msgstr "技能"
 
 #: apps/events/templates/events/cal/_filters.html
 msgid "Interests (causes)"
-msgstr ""
+msgstr "兴趣（公益领域）"

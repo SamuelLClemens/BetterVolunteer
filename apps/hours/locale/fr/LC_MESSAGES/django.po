@@ -7,7 +7,7 @@ msgstr ""
 
 #: apps/hours/forms.py
 msgid "Nonprofit"
-msgstr "Organisation à but non lucratif"
+msgstr "Association"
 
 #: apps/hours/forms.py
 msgid "Choose a nonprofit"
@@ -39,11 +39,11 @@ msgstr "Vérifié"
 
 #: apps/hours/models.py
 msgid "Declined"
-msgstr "Refusées"
+msgstr "Refusée"
 
 #: apps/hours/models.py
 msgid "Withdrawn"
-msgstr "Retirées"
+msgstr "Retirée"
 
 #: apps/hours/models.py
 msgid "Logged by hand"
@@ -203,7 +203,7 @@ msgstr "Totaux"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Verified hours"
-msgstr "Heures validées"
+msgstr "Heures vérifiées"
 
 #: apps/hours/templates/hours/mine.html
 msgid "Waiting for verification"
@@ -267,7 +267,7 @@ msgstr "Elles attendent depuis plus d'une semaine. Veuillez les traiter en prior
 
 #: apps/hours/templates/hours/queue.html
 msgid "Nothing is waiting"
-msgstr "Rien n'est en attente"
+msgstr "Rien n'attend"
 
 #: apps/hours/templates/hours/queue.html
 msgid "When volunteers log hours with you, they appear here for you to verify. People can log hours for any volunteer day they joined."
@@ -651,7 +651,7 @@ msgstr "Début"
 
 #: apps/hours/forms.py
 msgid "End"
-msgstr "Fin"
+msgstr "Mettre fin"
 
 #: apps/hours/forms.py
 msgid "An end at or before the start counts as the next day. One entry is 15 minutes to 12 hours."
@@ -663,7 +663,7 @@ msgstr "Les heures sont données à l'heure de l'organisation (%(zone)s)."
 
 #: apps/hours/templates/hours/review.html
 msgid "Time"
-msgstr "Heure"
+msgstr "Temps"
 
 #: apps/hours/templatetags/hours.py
 msgid "%(span)s (next day)"
@@ -881,11 +881,11 @@ msgstr[1] "Avec %(count)s organisations"
 
 #: apps/hours/report.py
 msgid "Choose a first and a last date."
-msgstr "Choisissez une première et une dernière date."
+msgstr "Choisissez une date de début et une date de fin."
 
 #: apps/hours/report.py
 msgid "The last date comes before the first."
-msgstr "La dernière date précède la première."
+msgstr "La date de fin précède la date de début."
 
 #: apps/hours/report.py
 msgid "A report covers at most a year."
@@ -951,35 +951,35 @@ msgstr[1] "%(count)s saisies, %(length)s au total."
 
 #: apps/hours/templates/hours/mine.html
 msgid "Download my verified hours (spreadsheet file)"
-msgstr ""
+msgstr "Télécharger mes heures vérifiées (fichier tableur)"
 
 #: apps/hours/models.py
 msgid "Checked in by the team"
-msgstr ""
+msgstr "Pointé par l'équipe"
 
 #: apps/hours/models.py
 msgid "Entered from the paper sheet"
-msgstr ""
+msgstr "Saisi depuis la feuille papier"
 
 #: apps/hours/teamentry.py
 msgid "a team member"
-msgstr ""
+msgstr "un membre de l'équipe"
 
 #: apps/hours/teamentry.py
 msgid "Entered from the paper sheet by %(name)s."
-msgstr ""
+msgstr "Saisi depuis la feuille papier par %(name)s."
 
 #: apps/hours/teamentry.py
 msgid "Entered at the team's check-in screen by %(name)s."
-msgstr ""
+msgstr "Saisi sur l'écran de pointage de l'équipe par %(name)s."
 
 #: apps/hours/teamentry.py
 msgid "This volunteer day belongs to another organization."
-msgstr ""
+msgstr "Cette journée de bénévolat appartient à une autre organisation."
 
 #: apps/hours/teamentry.py
 msgid "This person did not join the volunteer day."
-msgstr ""
+msgstr "Cette personne ne s'est pas inscrite à cette journée de bénévolat."
 
 #: apps/hours/templates/hours/queue.html
 msgid "Show all"

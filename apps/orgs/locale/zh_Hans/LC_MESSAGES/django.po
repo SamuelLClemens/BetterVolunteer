@@ -7,7 +7,7 @@ msgstr ""
 
 #: apps/orgs/forms.py
 msgid "Name"
-msgstr "名称"
+msgstr "姓名"
 
 #: apps/orgs/forms.py
 msgid "One-line summary"
@@ -43,7 +43,7 @@ msgstr "注册身份"
 
 #: apps/orgs/forms.py
 msgid "Email address"
-msgstr "电子邮箱"
+msgstr "电子邮件地址"
 
 #: apps/orgs/forms.py
 msgid "Role"
@@ -59,15 +59,15 @@ msgstr "企业"
 
 #: apps/orgs/models.py
 msgid "Waiting for approval"
-msgstr "等待审核"
+msgstr "等待审批"
 
 #: apps/orgs/models.py
 msgid "Approved"
-msgstr "已通过"
+msgstr "已批准"
 
 #: apps/orgs/models.py
 msgid "Not approved"
-msgstr "未通过"
+msgstr "未批准"
 
 #: apps/orgs/models.py
 msgid "Closed"
@@ -275,7 +275,7 @@ msgstr "管理本组织的成员。所有者和管理员负责管理团队。"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "People"
-msgstr "成员"
+msgstr "人员"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "You"
@@ -287,7 +287,7 @@ msgstr "更改角色"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Leave the team"
-msgstr "离开团队"
+msgstr "退出团队"
 
 #: apps/orgs/templates/orgs/team.html
 msgid "Remove"
@@ -555,7 +555,7 @@ msgstr "您的团队"
 
 #: apps/orgs/templates/orgs/_dash_np_left.html
 msgid "Your hours"
-msgstr "你的时长"
+msgstr "您的时长"
 
 #: apps/orgs/templates/orgs/_dash_np_left.html
 msgid "Total Better Volunteer hours registered"
@@ -791,7 +791,7 @@ msgstr "待审核文件"
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Take it back"
-msgstr "移除"
+msgstr "撤回"
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Nothing added yet."
@@ -803,7 +803,7 @@ msgstr "请在上方添加一份文件，我们将据此审核您的登记。"
 
 #: apps/orgs/templates/orgs/proof.html
 msgid "Back to your dashboard"
-msgstr "返回您的控制台"
+msgstr "返回您的仪表板"
 
 #: apps/orgs/models.py
 msgid "Tax authority letter"
@@ -963,15 +963,15 @@ msgstr "该页面加载时间过长。请稍后再试。"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Pages"
-msgstr "页面"
+msgstr "页"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Previous"
-msgstr "上一页"
+msgstr "上一个"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Next"
-msgstr "下一页"
+msgstr "下一个"
 
 #: apps/orgs/templates/orgs/browse.html
 msgid "Rather search by name or register number?"
@@ -1203,75 +1203,75 @@ msgstr "%(name)s 页面上的详细信息取自公开来源。请告诉我们哪
 
 #: apps/orgs/forms.py
 msgid "Public contact email"
-msgstr ""
+msgstr "公开联系电子邮件"
 
 #: apps/orgs/forms.py
 msgid "Public phone number"
-msgstr ""
+msgstr "公开电话号码"
 
 #: apps/orgs/forms.py
 msgid "Optional. Shown to everyone on your public page, so use an address meant for the public."
-msgstr ""
+msgstr "选填。将显示在您的公开页面上，供所有人查看，因此请使用适合公开的地址。"
 
 #: apps/orgs/forms.py
 msgid "Optional. Shown to everyone on your public page."
-msgstr ""
+msgstr "选填。将显示在您的公开页面上，供所有人查看。"
 
 #: apps/orgs/profile.py
 msgid "The banner was removed."
-msgstr ""
+msgstr "横幅已删除。"
 
 #: apps/orgs/profile.py
 msgid "Your banner is saved."
-msgstr ""
+msgstr "您的横幅已保存。"
 
 #: apps/orgs/templates/orgs/banner.html
 msgid "Banner picture"
-msgstr ""
+msgstr "横幅图片"
 
 #: apps/orgs/templates/orgs/banner.html
 msgid "A wide picture at the top of your public page. Use a picture you own or have the right to show, with no faces of people who did not agree to it. Everyone who opens your page can see it once the page is approved."
-msgstr ""
+msgstr "公开页面顶部的宽幅图片。请使用您拥有或有权展示的图片，图中不得包含未同意的人物面部。页面获批后，所有打开您页面的人都可以看到该图片。"
 
 #: apps/orgs/templates/orgs/banner.html
 msgid "Picture (wide, at least 800 pixels)"
-msgstr ""
+msgstr "图片（宽幅，至少 800 像素）"
 
 #: apps/orgs/templates/orgs/banner.html
 msgid "Save the banner"
-msgstr ""
+msgstr "保存横幅"
 
 #: apps/orgs/templates/orgs/banner.html
 msgid "Remove the banner"
-msgstr ""
+msgstr "删除横幅"
 
 #: apps/orgs/templates/orgs/banner.html
 msgid "See how your public page looks"
-msgstr ""
+msgstr "查看您的公开页面效果"
 
 #: apps/orgs/templates/orgs/edit.html
 msgid "(until it is approved, only your team sees it)"
-msgstr ""
+msgstr "（获批前，仅您的团队可以看到）"
 
 #: apps/orgs/templates/orgs/edit.html
 msgid "Add or change your banner picture"
-msgstr ""
+msgstr "添加或更换您的横幅图片"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Contact"
-msgstr ""
+msgstr "联系方式"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Job openings"
-msgstr ""
+msgstr "职位空缺"
 
 #: apps/orgs/templates/orgs/page.html
 msgid "Remote"
-msgstr ""
+msgstr "远程"
 
 #: apps/orgs/templates/orgs/_dash_np_centre.html
 msgid "Volunteer"
-msgstr ""
+msgstr "志愿者"
 
 #: apps/orgs/forms.py
 msgid "A nonprofit can give its registration number to speed up the review. Leave it empty if your country has none."
@@ -1279,40 +1279,40 @@ msgstr "非营利组织可以提供注册号码以加快审核。如果您所在
 
 #: apps/orgs/enrich/show.py
 msgid "ProPublica Nonprofit Explorer"
-msgstr ""
+msgstr "ProPublica Nonprofit Explorer"
 
 #: apps/orgs/enrich/show.py
 msgid "IRS Form 990 filings"
-msgstr ""
+msgstr "IRS Form 990 申报文件"
 
 #: apps/orgs/enrich/show.py
 msgid "Registrar of Amutot on data.gov.il"
-msgstr ""
+msgstr "data.gov.il 上的 Amutot 登记处"
 
 #: apps/orgs/enrich/show.py
 msgid "the nonprofit’s own website"
-msgstr ""
+msgstr "该非营利组织自己的网站"
 
 #: apps/orgs/templates/orgs/_rich.html
 msgid "From public records"
-msgstr ""
+msgstr "来自公开记录"
 
 #: apps/orgs/templates/orgs/_rich.html
 msgid "Sources:"
-msgstr ""
+msgstr "来源："
 
 #: apps/orgs/templates/orgs/_rich.html
 msgid "Field of work"
-msgstr ""
+msgstr "工作领域"
 
 #: apps/orgs/templates/orgs/_rich.html
 msgid "Programs"
-msgstr ""
+msgstr "项目"
 
 #: apps/orgs/templates/orgs/_rich.html
 msgid "Checked on %(date)s."
-msgstr ""
+msgstr "核实日期：%(date)s。"
 
 #: apps/orgs/templates/orgs/_dash_biz_left.html
 msgid "A plan is a paid sponsorship of Better Volunteer."
-msgstr ""
+msgstr "方案是对 Better Volunteer 的付费赞助。"
