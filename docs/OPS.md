@@ -314,6 +314,23 @@ Status (2026-11-30): built as files, nothing created. The owner decided "build, 
   5. Remove everything the script made: `bash scripts/alerts-setup.sh remove --apply` (the channel stays; delete it in Monitoring, Alerting, Edit notification channels).
 - Not yet proven: the policy files were checked by tests for shape, names and filters, not against Cloud Monitoring (nothing may be created), so the first `apply` can still reject a field: it prints the error, and a repeat run finishes the rest, because each item is found by name and updated, never duplicated. The done criterion of SR1 is open until step 3 is recorded.
 
+## Sign-in and rate-limit proof (slice BVA-10; measured 2026-12-10, test database only)
+
+Run: `uv run python scripts/e2e_signin.py` (a throwaway test database, the in-memory mail outbox, a made-up member at `e2e.member@example.test`; it refuses any settings other than test or sandbox and any database that is not local). The same steps run as tests in CI on PostgreSQL: `uv run pytest apps/accounts/tests/test_e2e_signin.py apps/waitlist/tests/test_e2e_limits.py`. The seed is `apps/accounts/tests/e2e_flow.py` (reused by BVA-11 and BVA-16). Never run against production.
+
+| Limit | Set count | Measured answer |
+|---|---|---|
+| Sign in with the emailed code | 1 code, 1 confirm | 302 to the code page, then 302 to `/en/home/`; the member page opens and the session names the member; after log out the page answers 302 |
+| Code request, one address | 3 a minute | tries 1 to 3: 302; try 4: 200 with allauth's "Too many" message, no email sent (3 emails in all) |
+| Code request, one visitor | 20 a minute | tries 1 to 20: 302; tries 21 and 22: 200 with "Too many" (allauth shows a form error, not a 429) |
+| Guessing the code | 3 wrong guesses | guesses 1 and 2: 200; guess 3: 302 (the pending sign-in is cancelled); the right code then no longer signs in |
+| Passkey start (options request) | none | 40 tries, all 200: allauth sets no limit on this request, which holds no account data. A gap for the owner (owner desk) |
+| Waiting list, one browser | 20 tries (`client_tries`) | tries 1 to 20: 302; try 21: 429, nothing stored |
+| Waiting list, one address | 3 tries (`address_tries`) | tries 1 to 3: 302; try 4: 429 |
+| Join form, one visitor (existing test) | 20 a minute | try 21: 429 (`test_pending.py`) |
+
+CI: the "Tests (PostgreSQL)" step of `guards.yml` already runs every test on PostgreSQL 17, so these tests run there; no step was added. The script itself was run on SQLite on this machine (no PostgreSQL here); its PostgreSQL run is the CI log.
+
 ## Update-delivery check (slice BVA-14; measured 2026-12-09, local server only)
 
 - What: `scripts/update_flow_check.py` drives a real headless Chrome at 375 px through six cases, each in a fresh profile, against the local dev server behind a small proxy that can pretend to be a newer release (new `/version.json`, new `data-release`, and for the worker cases a changed `/sw.js` and cache name). Cases: 1 first visit installs the worker and shows no banner; 2 a new release shows the banner inside the 375 px screen and the page does not reload by itself; 3 typed text survives the banner and a declined confirm; 4 a clean page updates on tap, reloads once and only the new release cache remains; 5 a release seen only through `/version.json` reloads to the new page on tap; 6 a tap while the new worker is still installing ends with the new worker in control.
