@@ -1,0 +1,6 @@
+{# The country control above a map (BV-HDR1): a labelled row with the same switch as Settings; a plain form and links, so it needs no script. #}
+{% load i18n %}{% if market_choices or country_links %}<div class="map-country" role="group" aria-label="{% translate 'Country' %}">
+  <p class="map-country-label">{% translate "Volunteer days for:" %}</p>
+  {% include "core/_market_switch.html" %}
+  {% include "core/_country_links.html" %}
+</div>{% endif %}

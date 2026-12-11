@@ -218,10 +218,6 @@ msgid "The Better Volunteer logo: a flying figure in a red cape with the Earth f
 msgstr "Better Volunteer 标志：一个身披红色披风、头部为地球的飞翔人物"
 
 #: apps/core/templates/core/_lang_switcher.html
-msgid "Language and country"
-msgstr "语言和国家/地区"
-
-#: apps/core/templates/core/_lang_switcher.html
 msgid "Country"
 msgstr "国家/地区"
 
@@ -380,3 +376,11 @@ msgstr "正在更新，请稍候。"
 #: apps/core/templates/core/_update.html
 msgid "Updating the page now."
 msgstr "正在更新页面。"
+
+#: apps/core/templates/core/_country_links.html
+msgid "Go to the %(name)s site"
+msgstr "前往%(name)s网站"
+
+#: apps/core/templates/core/_map_country.html
+msgid "Volunteer days for:"
+msgstr "志愿活动所在国家："

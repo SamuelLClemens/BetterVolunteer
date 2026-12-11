@@ -37,7 +37,12 @@
 }
 
 @supports (anchor-name: --lang) {
-  #lang-menu {
+  .settings-tool .tool-btn {
+    anchor-name: --lang;
+  }
+
+  #lang-menu,
+  #settings-menu {
     position-anchor: --lang;
     inset-block-start: calc(anchor(bottom) + var(--s-1));
     inset-inline-end: anchor(end);

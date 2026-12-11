@@ -4,7 +4,7 @@ from django.conf import settings
 from django.urls import reverse, translate_url
 from django.utils.translation import get_language, get_language_info
 
-from . import bridge, installable, markets, release, seo
+from . import bridge, flags, installable, markets, release, seo
 from .launch import gates_for
 from .nav import ACCOUNT_MENU, context_of, current, existing, items_for, next_query, track_of
 
@@ -16,6 +16,17 @@ def _show(item, gates):
     if item.gate == "calendar" and not gates.days:
         return "header"
     return item.show
+
+
+def _country_links():
+    """On a one-country site (CS1): the other live countries' own sites, from the static host table; none otherwise or once door_only has removed the switch."""
+    if not markets.instance() or bridge.door_only():
+        return []
+    return [
+        {"code": code, "name": markets.name(code), "url": f"https://{host}/"}
+        for code in markets.MARKETS
+        if code != markets.instance() and (host := bridge.host(code))
+    ]
 
 
 def shell(request):
@@ -36,6 +47,7 @@ def shell(request):
                 "name": info["name_local"],
                 "dir": "rtl" if info["bidi"] else "ltr",
                 "url": translate_url(path, code),
+                "flag": flags.flag_for(code),
             }
         )
     gates = gates_for(request)
@@ -79,6 +91,8 @@ def shell(request):
             {"code": code, "name": markets.name(code), "current": code == market}
             for code in (() if markets.instance() or bridge.door_only() else markets.MARKETS)
         ],
+        "country_links": _country_links(),
+        "flag": flags.flag_for(get_language() or "en"),
         "market_chosen": markets.chosen(request) is not None,
         "market_next": path,
         "account_menu": account_menu,

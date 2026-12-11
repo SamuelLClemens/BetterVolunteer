@@ -218,10 +218,6 @@ msgid "The Better Volunteer logo: a flying figure in a red cape with the Earth f
 msgstr "Better Volunteer का लोगो: लाल केप पहने एक उड़ती हुई आकृति, जिसका सिर पृथ्वी है"
 
 #: apps/core/templates/core/_lang_switcher.html
-msgid "Language and country"
-msgstr "भाषा और देश"
-
-#: apps/core/templates/core/_lang_switcher.html
 msgid "Country"
 msgstr "देश"
 
@@ -380,3 +376,11 @@ msgstr "अपडेट हो रहा है, एक क्षण।"
 #: apps/core/templates/core/_update.html
 msgid "Updating the page now."
 msgstr "अभी पृष्ठ अपडेट हो रहा है।"
+
+#: apps/core/templates/core/_country_links.html
+msgid "Go to the %(name)s site"
+msgstr "%(name)s की साइट पर जाएँ"
+
+#: apps/core/templates/core/_map_country.html
+msgid "Volunteer days for:"
+msgstr "इनके लिए स्वयंसेवी दिन:"

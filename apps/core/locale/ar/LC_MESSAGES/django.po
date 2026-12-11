@@ -218,10 +218,6 @@ msgid "The Better Volunteer logo: a flying figure in a red cape with the Earth f
 msgstr "شعار Better Volunteer: شخصية طائرة بعباءة حمراء والأرض مكان الرأس"
 
 #: apps/core/templates/core/_lang_switcher.html
-msgid "Language and country"
-msgstr "اللغة والدولة"
-
-#: apps/core/templates/core/_lang_switcher.html
 msgid "Country"
 msgstr "الدولة"
 
@@ -380,3 +376,11 @@ msgstr ""
 #: apps/core/templates/core/_update.html
 msgid "Updating the page now."
 msgstr ""
+
+#: apps/core/templates/core/_country_links.html
+msgid "Go to the %(name)s site"
+msgstr "الانتقال إلى موقع %(name)s"
+
+#: apps/core/templates/core/_map_country.html
+msgid "Volunteer days for:"
+msgstr "أيام التطوع في:"
