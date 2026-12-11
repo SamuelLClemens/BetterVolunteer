@@ -42,7 +42,7 @@ PAGES = (
     ("pages:levels", None),
     ("pages:plans", None),
     ("pages:privacy", None),
-    ("core:countries", None),  # CS4
+    ("core:countries", "two_country_site"),  # CS4: an instance redirects it to Settings (BV-CTRY1)
     ("pages:about", "public:about"),
     ("pages:terms", "public:terms"),
     ("pages:accessibility", "public:accessibility"),
@@ -78,6 +78,8 @@ def _listed(condition, gates):
         from apps.pages import public
 
         return public.is_open(condition.removeprefix("public:"))
+    if condition == "two_country_site":  # BV-CTRY1: an instance has no Countries page
+        return not markets.instance()
     if condition == "jobs":  # J1: only while the switch of data/jobs.json is on
         return jobs_config.enabled()
     if condition == "directory":  # BZ1: only while the switch of data/business_page.json is on

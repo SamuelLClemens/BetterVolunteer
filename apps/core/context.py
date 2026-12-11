@@ -18,17 +18,6 @@ def _show(item, gates):
     return item.show
 
 
-def _country_links():
-    """On a one-country site (CS1): the other live countries' own sites, from the static host table; none otherwise or once door_only has removed the switch."""
-    if not markets.instance() or bridge.door_only():
-        return []
-    return [
-        {"code": code, "name": markets.name(code), "url": f"https://{host}/"}
-        for code in markets.MARKETS
-        if code != markets.instance() and (host := bridge.host(code))
-    ]
-
-
 def shell(request):
     # An address that leads nowhere (the 404 page) has no versions in other languages: each language's link goes to its home page.
     path = (
@@ -91,7 +80,6 @@ def shell(request):
             {"code": code, "name": markets.name(code), "current": code == market}
             for code in (() if markets.instance() or bridge.door_only() else markets.MARKETS)
         ],
-        "country_links": _country_links(),
         "flag": flags.flag_for(get_language() or "en"),
         "market_chosen": markets.chosen(request) is not None,
         "market_next": path,

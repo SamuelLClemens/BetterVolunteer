@@ -16,7 +16,6 @@
 <section class="section nearby" aria-labelledby="results-title">
   {% if search.known %}
   {% include "events/_filters.html" %}
-  {% if search.days %}{% include "core/_map_country.html" %}{% endif %}
   <div class="nearby-layout">
     {% if search.days %}<div class="nearby-map" data-map hidden role="region" aria-label="{% translate 'Map of these volunteer days' %}" data-style="{{ map_style_url }}" data-worker="{% static 'events/vendor/maplibre/maplibre-gl-csp-worker.js' %}" data-help-touch="{% translate 'Use two fingers to move the map' %}" data-help-ctrl="{% translate 'Use Ctrl + scroll to zoom the map' %}" data-help-cmd="{% translate 'Use ⌘ + scroll to zoom the map' %}"></div>{% endif %}
     <div class="nearby-list">

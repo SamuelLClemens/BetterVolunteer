@@ -1,0 +1,11 @@
+{# The country map (BV-CTRY1): the LAST block of Settings and the only place a one-country site shows the other country. The drawing is a picture; the list under it is the way in for the keyboard and screen readers and its links are 44 px high. No script. On a deploy that serves both countries (no country_map) the country switch stands here instead. #}
+{% load i18n %}<section class="panel settings-map" aria-labelledby="country-title">
+  <h2 id="country-title">{% translate "Countries" %}</h2>
+  {% if country_map %}
+  {% if country_map.world %}{% include "core/_world_map.html" with world=country_map.world %}{% endif %}
+  <ul class="settings-map-list">
+    {% for row in country_map.rows %}<li>{% if row.here %}<span class="settings-map-here"><strong>{{ row.name }}</strong> {% translate "You are on this site." %}</span>{% else %}<a class="btn btn-outline" href="{{ row.url }}" rel="noopener">{% blocktranslate trimmed with name=row.name %}Go to the {{ name }} site{% endblocktranslate %}</a>{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% else %}{% include "core/_market_switch.html" %}{% endif %}
+</section>

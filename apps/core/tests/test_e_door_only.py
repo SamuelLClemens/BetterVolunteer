@@ -30,7 +30,7 @@ def home(client=None, **extra):
 
 def test_off_the_switch_and_its_address_stay_as_they_were():
     html = home().content.decode()
-    assert html.count('class="market"') == 2 and "/market/" in html
+    assert html.count('class="market"') == 1 and "/market/" in html  # the footer's
     assert Client().get("/market/").status_code == 405  # POST only, as before
     response = Client().post("/market/", {"market": "IL", "next": "/en/"})
     assert response.status_code == 302 and response.cookies[markets.COOKIE].value == "IL"
@@ -48,7 +48,7 @@ def test_off_an_old_choice_and_the_browsers_language_still_count():
 def test_on_the_menus_and_footer_have_no_switch(on):
     html = home().content.decode()
     assert html.count("/market/") == 0 and 'class="market"' not in html
-    assert html.count('class="countries-link"') == 2  # the way to the map door stays
+    assert 'class="countries-link"' not in html  # BV-CTRY1: the map in Settings is the way across
 
 
 @pytest.mark.parametrize("method", ["get", "head", "post", "put", "delete"])

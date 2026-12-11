@@ -7,5 +7,5 @@
     {% endfor %}{% if market_chosen %}<li><button type="submit" name="market" value="auto" class="market-auto">{% translate "Use my browser's settings" %}</button></li>{% endif %}
   </ul>
 </form>
-{% endif %}{% if countries_url %}<p class="countries-link"><a href="{{ countries_url }}">{% translate "All countries" %}</a></p>
+{% endif %}{% if countries_url and market_choices %}<p class="countries-link"><a href="{{ countries_url }}">{% translate "All countries" %}</a></p>
 {% endif %}

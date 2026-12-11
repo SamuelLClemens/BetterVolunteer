@@ -1,11 +1,10 @@
-"""BV-HDR1: the header's language button (a flag and the code) and Settings button; the country switch lives in Settings and above the map, not in the language menu; one-country sites link to the other country's own site."""
+"""BV-HDR1: the header's language button (a flag and the code) and Settings button; the country switch is not in the language menu and the other country is shown only by the map at the bottom of Settings (BV-CTRY1, tests in test_ctry1_country_map.py)."""
 
 import re
 
 import pytest
 
 from apps.core import flags
-from apps.events.tests.conftest import make_day
 
 pytestmark = pytest.mark.django_db
 
@@ -19,9 +18,8 @@ def test_a_visitor_sees_both_buttons_with_names_and_the_language_code(client):
     html = client.get("/en/").content.decode()
     assert re.search(r'class="lang-btn"[^>]*aria-label="EN, Language"', html)
     assert 'class="flag"' in html
-    assert re.search(
-        r'class="tool-btn"[^>]*popovertarget="settings-menu"[^>]*aria-label="Settings"', html
-    )
+    assert re.search(r'<a class="tool-btn" href="/en/settings/" aria-label="Settings"', html)
+    assert 'popovertarget="settings-menu"' not in html
 
 
 def test_a_signed_in_person_sees_both_buttons_and_keeps_the_account_menu(client, volunteer):
@@ -40,36 +38,11 @@ def test_the_language_menu_lists_languages_only(client):
     assert "<form" not in menu and "market" not in menu and "Country" not in menu
 
 
-def test_settings_holds_the_country_switch_for_a_visitor(client):
-    menu = _menu(client.get("/en/").content.decode(), "settings-menu")
-    assert 'action="/market/"' in menu or 'name="market"' in menu
-    assert 'value="US"' in menu and 'value="IL"' in menu
-
-
-def test_the_settings_page_holds_the_country_switch(client, volunteer):
-    client.force_login(volunteer)
-    html = client.get("/en/settings/").content.decode()
-    assert 'id="country-title"' in html and 'name="market" value="IL"' in html
-
-
-def test_the_map_view_holds_the_country_control(client, org):
-    make_day(org, title="Pantry shift")
-    html = client.get("/en/opportunities/").content.decode()
-    assert 'class="map-country"' in html and 'name="market" value="IL"' in html
-    assert html.index('class="map-country"') < html.index('class="nearby-map"')
-
-
 def test_hebrew_header_keeps_the_same_controls(client, he_live):
     html = client.get("/he/").content.decode()
-    assert re.search(r'class="lang-btn"[^>]*aria-label="HE, ', html) and "settings-menu" in html
-
-
-@pytest.mark.parametrize(("code", "other"), [("IL", "United States"), ("US", "Israel")])
-def test_a_one_country_site_links_to_the_other_countrys_site(client, settings, code, other):
-    settings.BV_COUNTRY = code
-    menu = _menu(client.get("/en/").content.decode(), "settings-menu")
-    assert "<form" not in menu and f"Go to the {other} site" in menu
-    assert re.search(r'href="https://[a-z.]*bettervolunteer\.org/"', menu)
+    assert (
+        re.search(r'class="lang-btn"[^>]*aria-label="HE, ', html) and 'href="/he/settings/"' in html
+    )
 
 
 def test_the_flag_follows_the_language_not_the_country(client, settings, he_live):

@@ -54,7 +54,9 @@ def test_the_two_country_site_draws_a_ring_for_each_live_country(on, settings):
 def test_on_a_countrys_own_site_its_ring_is_the_home_page(on, settings, code):
     settings.BV_COUNTRY = code
     other = "IL" if code == "US" else "US"
-    assert sorted(rings(page())) == sorted(["/en/", SITES[other]])
+    assert sorted(rings(page("/en/settings/"))) == sorted(
+        ["/en/", SITES[other]]
+    )  # BV-CTRY1: Settings holds it
 
 
 def test_the_map_is_a_picture_with_no_script_style_or_request_of_its_own(on):
@@ -71,7 +73,7 @@ def test_the_map_is_a_picture_with_no_script_style_or_request_of_its_own(on):
 
 def test_the_hebrew_page_keeps_the_drawing_left_to_right(on, settings):
     settings.BV_COUNTRY = "IL"
-    html = page("/he/countries/")
+    html = page("/he/settings/")
     assert '<html lang="he" dir="rtl"' in html
     assert '<div class="world-map-frame" dir="ltr">' in the_map(html)
 
@@ -79,13 +81,14 @@ def test_the_hebrew_page_keeps_the_drawing_left_to_right(on, settings):
 def test_the_map_reads_nothing_from_the_database(settings, monkeypatch):
     settings.BV_COUNTRY = "US"
     client = Client()
-    client.get("/en/countries/")
-    with CaptureQueriesContext(connection) as without:
-        client.get("/en/countries/")
     shipped = bridge.settings()
-    monkeypatch.setattr(bridge, "settings", lambda: replace(shipped, map_enabled=True))
+    monkeypatch.setattr(bridge, "settings", lambda: replace(shipped, sites={}))
+    client.get("/en/settings/")
+    with CaptureQueriesContext(connection) as without:
+        client.get("/en/settings/")
+    monkeypatch.setattr(bridge, "settings", lambda: shipped)
     with CaptureQueriesContext(connection) as with_map:
-        assert 'class="world-map"' in client.get("/en/countries/").content.decode()
+        assert "wm-ring" in client.get("/en/settings/").content.decode()
     assert len(with_map) == len(without)
 
 
@@ -101,7 +104,7 @@ def test_a_bad_host_in_the_table_draws_no_ring_for_it(on, settings, monkeypatch)
             else real(name, country)
         ),
     )
-    assert rings(page()) == ["/en/"]
+    assert rings(page("/en/settings/")) == ["/en/"]
 
 
 def test_the_land_file_is_what_the_script_writes(tmp_path, monkeypatch):
