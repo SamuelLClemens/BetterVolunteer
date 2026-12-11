@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock: Find (design study, sample data)</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/parts.css">
+<link rel="stylesheet" href="css/parts-2.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/pages-2.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="home.htm"><img src="../../../apps/core/static/core/img/logo-interim-68.webp" alt="" width="40" height="40"><span class="brand-name">Better Volunteer</span><span class="visually-hidden">Better Volunteer, home</span></a>
+    <nav class="topnav" aria-label="Main"><a href="find.htm" aria-current="page">Find</a><a href="find.htm">Calendar</a><a href="org.htm">For nonprofits</a><a href="org.htm">For businesses</a></nav>
+    <a class="btn btn-secondary btn-sm" href="join.htm">Log in</a><a class="btn btn-quiet btn-sm" href="join.htm">Join</a>
+    <button class="tool" type="button" aria-label="Language: English"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#b22234"/><path d="M0 2.3H30M0 5.4H30M0 8.5H30M0 11.5H30M0 14.6H30M0 17.7H30" stroke="#fff" stroke-width="1.5"/><rect width="12" height="10.8" fill="#3c3b6e"/></svg>EN</button>
+    <a class="tool" href="settings.htm" aria-label="Settings"><svg class="icon" aria-hidden="true"><use href="../../../apps/core/static/core/img/icons.svg#i-gear"/></svg></a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="find-head">
+    <h1>Find a volunteer day</h1>
+    <form class="search" action="find.htm" role="search">
+      <label class="visually-hidden" for="q">City or ZIP code</label>
+      <div class="input-icon"><svg class="icon" aria-hidden="true"><use href="../../../apps/core/static/core/img/icons.svg#i-map-pin"/></svg><input class="input" id="q" name="q" value="Springfield"></div>
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+  </div>
+  <nav class="tabs" aria-label="What to find"><a href="find.htm" aria-current="page">Days</a><a href="org.htm">Nonprofits</a><a href="find.htm">Perks</a><a href="find.htm">Jobs</a></nav>
+  <div class="chips" role="group" aria-label="Filters"><button class="chip" type="button" aria-pressed="true">This week</button><button class="chip" type="button" aria-pressed="false">Weekend</button><button class="chip" type="button" aria-pressed="false">Within 10 mi</button><button class="chip" type="button" aria-pressed="false">Good for groups</button><button class="chip" type="button" aria-pressed="false">Online</button></div>
+  <div class="map-country" role="group" aria-label="Country"><p>Volunteer days for:</p><a class="chip" href="find.htm" aria-current="true"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#b22234"/><path d="M0 2.3H30M0 5.4H30M0 8.5H30M0 11.5H30M0 14.6H30M0 17.7H30" stroke="#fff" stroke-width="1.5"/><rect width="12" height="10.8" fill="#3c3b6e"/></svg>United States</a><a class="chip" href="find.htm"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="2.5" width="30" height="2.5" fill="#0038b8"/><rect y="15" width="30" height="2.5" fill="#0038b8"/><path d="M15 5.8 18.64 12.1H11.36ZM15 14.2 11.36 7.9H18.64Z" fill="none" stroke="#0038b8" stroke-width="0.9"/><rect x=".5" y=".5" width="29" height="19" fill="none" stroke="#666"/></svg>Israel</a></div>
+  <div class="find-grid">
+    <div>
+      <div class="results-bar"><p><b>5 days</b> <span class="muted">near Springfield</span></p>
+        <div class="seg"><a href="find.htm" aria-current="true"><svg class="icon" aria-hidden="true"><use href="../../../apps/core/static/core/img/icons.svg#i-layout-dashboard"/></svg>List</a><a href="find.htm"><svg class="icon" aria-hidden="true"><use href="../../../apps/core/static/core/img/icons.svg#i-map-pin"/></svg>Map</a></div></div>
+      <ul class="list plain" role="list">
+<li><a class="card day" href="day.htm"><div class="date">Sun<b>14</b>Dec</div><div><h3>Sunday soup prep</h3><div class="day-meta"><span><svg class="icon" aria-hidden="true"><use href="../../../apps/core/static/core/img/icons.svg#i-heart-handshake"/></svg>Harvest Table Food Bank</span><span><svg class="icon" aria-hidden="true"><use href="../../../apps/core/static/core/img/icons.svg#i-clock"/></svg>9:00 - 12:00</span><span><svg class="icon" aria-hidden="true"><use href="../../../apps/core/static/core/img/icons.svg#i-map-pin"/></svg>Springfield, 2.1 mi</span></div><div class="day-foot"><span class="mark mark-good">6 places left</span><span class="mark">No experience needed</span></div></div></a></li>
+<li><a class="card day" href="day.htm"><div class="date">Sat<b>20</b>Dec</div><div><h3>Saturday shelf stocking</h3><div class="day-meta"><span><svg class="icon" aria-hidden="true"><use href="../../../apps/core/static/core/img/icons.svg#i-heart-handshake"/></svg>Harvest Table Food Bank</span><span><svg class="icon" aria-hidden="true"><use href="../../../apps/core/static/core/img/icons.svg#i-clock"/></svg>10:00 - 13:00</span><span><svg class="icon" aria-hidden="true"><use href="../../../apps/core/static/core/img/icons.svg#i-map-pin"/></svg>Springfield, 2.1 mi</span></div><div class="day-foot"><span class="mark mark-warn">2 places left</span></div></div></a></li>
+<li><a class="card day" href="day.htm"><div class="date">Tue<b>23</b>Dec</div><div><h3>Coat sorting</h3><div class="day-meta"><span><svg class="icon" aria-hidden="true"><use href="../../../apps/core/static/core/img/icons.svg#i-heart-handshake"/></svg>Riverside Garden Collective</span><span><svg class="icon" aria-hidden="true"><use href="../../../apps/core/static/core/img/icons.svg#i-clock"/></svg>17:00 - 19:00</span><span><svg class="icon" aria-hidden="true"><use href="../../../apps/core/static/core/img/icons.svg#i-map-pin"/></svg>Riverside, 4.8 mi</span></div><div class="day-foot"><span class="mark mark-good">12 places left</span><span class="mark">Good for groups</span></div></div></a></li>
+<li><a class="card day" href="day.htm"><div class="date">Sat<b>27</b>Dec</div><div><h3>Community garden winter cleanup</h3><div class="day-meta"><span><svg class="icon" aria-hidden="true"><use href="../../../apps/core/static/core/img/icons.svg#i-heart-handshake"/></svg>Riverside Garden Collective</span><span><svg class="icon" aria-hidden="true"><use href="../../../apps/core/static/core/img/icons.svg#i-clock"/></svg>9:30 - 12:30</span><span><svg class="icon" aria-hidden="true"><use href="../../../apps/core/static/core/img/icons.svg#i-map-pin"/></svg>Riverside, 4.8 mi</span></div><div class="day-foot"><span class="mark mark-good">9 places left</span><span class="mark">Outdoors</span></div></div></a></li>
+<li><a class="card day" href="day.htm"><div class="date">Mon<b>29</b>Dec</div><div><h3>Resume help evening</h3><div class="day-meta"><span><svg class="icon" aria-hidden="true"><use href="../../../apps/core/static/core/img/icons.svg#i-heart-handshake"/></svg>Open Doors Careers</span><span><svg class="icon" aria-hidden="true"><use href="../../../apps/core/static/core/img/icons.svg#i-clock"/></svg>18:00 - 20:00</span><span><svg class="icon" aria-hidden="true"><use href="../../../apps/core/static/core/img/icons.svg#i-map-pin"/></svg>Online</span></div><div class="day-foot"><span class="mark mark-good">4 places left</span><span class="mark">Online</span></div></div></a></li>
+      </ul>
+    </div>
+    <div class="map"><svg viewBox="0 0 440 320" role="img" aria-label="Map of the days on this list"><rect width="440" height="320" fill="oklch(0.94 0.02 140)"/><path d="M0 230 C120 200 200 260 440 210 L440 320 L0 320Z" fill="oklch(0.86 0.05 235)"/><path d="M40 0 L80 320 M0 110 L440 140 M220 0 L250 320 M0 60 L440 40" stroke="#fff" stroke-width="6" fill="none"/><g><circle cx="120" cy="90" r="15" fill="oklch(0.47 0.14 250)" stroke="#fff" stroke-width="3"/><text x="120" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">1</text></g><g><circle cx="150" cy="120" r="15" fill="oklch(0.47 0.14 250)" stroke="#fff" stroke-width="3"/><text x="150" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">2</text></g><g><circle cx="300" cy="150" r="15" fill="oklch(0.47 0.14 250)" stroke="#fff" stroke-width="3"/><text x="300" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">3</text></g><g><circle cx="330" cy="200" r="15" fill="oklch(0.47 0.14 250)" stroke="#fff" stroke-width="3"/><text x="330" y="205" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">4</text></g></svg></div>
+  </div>
+  <div class="empty section"><svg class="icon" aria-hidden="true"><use href="../../../apps/core/static/core/img/icons.svg#i-bell"/></svg><p><b>That is everything for this week.</b></p><p class="muted">Save this search and we will email you when a new day is posted.</p><a class="btn btn-secondary" href="find.htm">Save this search</a></div>
+</main>
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="stack"><p><b>Better Volunteer</b></p><p class="muted">Made for volunteers everywhere.</p></div>
+    <nav class="footer-links" aria-label="Footer"><a href="find.htm">Find a day</a><a href="member.htm">Levels</a><a href="home.htm">Impact</a><a href="org.htm">For nonprofits</a><a href="org.htm">For businesses</a><a href="home.htm">Get help</a><a href="settings.htm">Privacy</a><a href="home.htm">About</a></nav>
+    <div class="footer-meta"><a href="he/find.htm" lang="he">עברית</a><a href="settings.htm">Country: United States</a><span>Design study, sample data</span></div>
+  </div>
+</footer>
+<nav class="bottombar" aria-label="Phone"><a href="home.htm"><svg class="icon" aria-hidden="true"><use href="../../../apps/core/static/core/img/icons.svg#i-home"/></svg>Home</a><a href="find.htm" aria-current="page"><svg class="icon" aria-hidden="true"><use href="../../../apps/core/static/core/img/icons.svg#i-search"/></svg>Find</a><a href="find.htm"><svg class="icon" aria-hidden="true"><use href="../../../apps/core/static/core/img/icons.svg#i-calendar"/></svg>Calendar</a><a href="join.htm"><svg class="icon" aria-hidden="true"><use href="../../../apps/core/static/core/img/icons.svg#i-user"/></svg>Log in</a></nav>
+</body>
+</html>

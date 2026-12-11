@@ -1,0 +1,210 @@
+/* Design study BV-DESIGN1: more shared parts of the mock pages (fact rows, settings rows, segmented control, empty state, stat, meter, tabs, back link). */
+/* Fact rows (day page, organisation page): icon, label, value */
+.facts {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.fact {
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+
+.fact .icon {
+  margin-block-start: 2px;
+  color: var(--accent-text);
+}
+
+.fact dt {
+  font-size: var(--t-1);
+  font-weight: var(--w-bold);
+}
+
+.fact dd {
+  color: var(--text-2);
+}
+
+/* List rows (Settings): a label, its value and a chevron, each row 56 px */
+.rows {
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.rows > li + li {
+  border-block-start: 1px solid var(--line);
+}
+
+.rows a,
+.rows .rowx {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-block-size: 56px;
+  padding-inline: var(--s-4);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.rows .grow {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.rows .value {
+  color: var(--text-2);
+  font-size: var(--t-1);
+}
+
+.rows .chev {
+  color: var(--text-2);
+}
+
+.rows .danger {
+  color: var(--warn);
+  font-weight: var(--w-bold);
+}
+
+:dir(rtl) .chev {
+  transform: scaleX(-1);
+}
+
+/* Segmented control (List or Map) */
+.seg {
+  display: inline-grid;
+  grid-auto-flow: column;
+  padding: 3px;
+  border-radius: var(--r-2);
+  background: var(--surface-2);
+}
+
+.seg a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-block-size: 44px;
+  padding-inline: var(--s-4);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: var(--t-1);
+  font-weight: var(--w-bold);
+  text-decoration: none;
+}
+
+.seg a[aria-current="true"] {
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+/* Empty state: icon, one sentence, one way forward */
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-2);
+  padding: var(--s-5);
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--r-3);
+  text-align: center;
+}
+
+.empty .icon {
+  inline-size: 32px;
+  block-size: 32px;
+  color: var(--accent-text);
+}
+
+/* Stat: a big number and its words */
+.stat b {
+  display: block;
+  font-size: var(--t-6);
+  font-weight: var(--w-heavy);
+  line-height: 1.1;
+}
+
+.stat span {
+  color: var(--text-2);
+  font-size: var(--t-1);
+}
+
+.meter {
+  block-size: 8px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.meter i {
+  display: block;
+  inline-size: 62%;
+  block-size: 100%;
+  background: var(--primary);
+}
+
+/* Tabs: the kind of result on Find (days, nonprofits, perks) */
+.tabs {
+  display: flex;
+  gap: var(--s-1);
+  border-block-end: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  padding-inline: var(--s-3);
+  border-block-end: 3px solid transparent;
+  color: var(--text-2);
+  font-weight: var(--w-bold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tabs a[aria-current="page"] {
+  border-block-end-color: var(--primary);
+  color: var(--text);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-block-size: var(--tap);
+  color: var(--text);
+  font-weight: var(--w-bold);
+  text-decoration: none;
+}
+
+:dir(rtl) .back .icon {
+  transform: scaleX(-1);
+}
+
+.meter-50 i {
+  inline-size: 50%;
+}
+
+.meter-60 i {
+  inline-size: 60%;
+}
+
+.plain-fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  margin-block-start: var(--s-3);
+  padding: 0;
+  border: 0;
+}
+
+.plain-fieldset legend {
+  margin-block-end: var(--s-2);
+}
+
+.split > .btn {
+  flex: 1 1 12rem;
+}
+
+.split-short {
+  max-inline-size: 28rem;
+}

@@ -1,0 +1,188 @@
+/* Design study BV-DESIGN1: the shell of the mock pages (top bar with the flag and Settings buttons, footer, phone bottom bar). */
+/* Top bar: logo, wide-screen links, Log in, Join (quiet: the page's own action is the one filled button), flag and Settings */
+.topbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  background: var(--surface);
+  border-block-end: 1px solid var(--line);
+}
+
+.topbar-in {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  block-size: var(--bar-h);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-inline-size: var(--tap);
+  min-block-size: var(--tap);
+  margin-inline-end: auto;
+  color: var(--text);
+  font-weight: var(--w-heavy);
+  text-decoration: none;
+}
+
+.brand img {
+  inline-size: 40px;
+  block-size: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: oklch(1 0 0);
+}
+
+.brand-name,
+.topnav {
+  display: none;
+}
+
+.topnav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  padding-inline: var(--s-3);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--r-2);
+}
+
+.topnav a[aria-current="page"] {
+  background: var(--tint);
+  color: var(--on-tint);
+}
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1);
+  min-inline-size: var(--tap);
+  min-block-size: var(--tap);
+  padding-inline: var(--s-2);
+  border: 0;
+  border-radius: var(--r-2);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--t-1);
+  font-weight: var(--w-bold);
+}
+
+.flag {
+  inline-size: 24px;
+  block-size: 16px;
+  border-radius: 2px;
+  flex: none;
+}
+
+@media (min-width: 900px) {
+  body {
+    padding-block-end: 0;
+  }
+
+  .brand-name {
+    display: inline;
+  }
+
+  .topnav {
+    display: flex;
+    gap: var(--s-1);
+  }
+
+  .topbar .only-phone {
+    display: none;
+  }
+}
+
+/* Footer: name, mission, links in two columns on phones, languages and country */
+.footer {
+  margin-block-start: var(--s-7);
+  padding-block: var(--s-6);
+  background: var(--surface);
+  border-block-start: 1px solid var(--line);
+}
+
+.footer-grid {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 var(--s-4);
+}
+
+.footer-links a,
+.footer-meta a {
+  display: flex;
+  align-items: center;
+  min-inline-size: var(--tap);
+  min-block-size: var(--tap);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-5);
+  color: var(--text-2);
+  font-size: var(--t-1);
+}
+
+@media (min-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1.2fr 2fr;
+  }
+
+  .footer-links {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Phone bottom bar: four places with icon and word */
+.bottombar {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  block-size: var(--bar-h);
+  background: var(--surface);
+  border-block-start: 1px solid var(--line);
+}
+
+.bottombar a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--text-2);
+  font-size: var(--t-1);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.bottombar a[aria-current="page"] {
+  color: var(--on-tint);
+}
+
+.bottombar a[aria-current="page"] .icon {
+  inline-size: 44px;
+  border-radius: var(--r-pill);
+  background: var(--tint);
+}
+
+@media (min-width: 900px) {
+  .bottombar {
+    display: none;
+  }
+}

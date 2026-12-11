@@ -1,0 +1,243 @@
+/* Design study BV-DESIGN1: page layouts, second half (day page, sign-up, member home, Settings, organisation page). */
+/* Day page: a coloured band (no photo until the organiser adds one), the action card, facts */
+.band {
+  background: var(--tint);
+  color: var(--text);
+}
+
+.band-in {
+  display: grid;
+  gap: var(--s-2);
+  padding-block: var(--s-5);
+}
+
+.band-np {
+  background: var(--warn-tint);
+}
+
+.action {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.action-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+.two-col {
+  display: grid;
+  gap: var(--s-5);
+}
+
+@media (min-width: 900px) {
+  .two-col {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .two-col > aside {
+    order: 2;
+    position: sticky;
+    inset-block-start: calc(var(--bar-h) + var(--s-4));
+  }
+}
+
+.org-line {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  color: inherit;
+  text-decoration: none;
+}
+
+.org-line b {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: 50%;
+  background: var(--ink-panel);
+  color: var(--on-ink-panel);
+  font-weight: var(--w-heavy);
+}
+
+.avatar-lg {
+  inline-size: 72px;
+  block-size: 72px;
+  border: 3px solid var(--surface);
+  font-size: var(--t-4);
+}
+
+/* Sign-up: one card, short form; the reasons beside it on wide screens */
+.auth {
+  max-inline-size: 30rem;
+}
+
+.dob {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr 6rem;
+  gap: var(--s-2);
+}
+
+.dob-mdy {
+  grid-template-columns: 1fr 4.5rem 6rem;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-block-size: var(--tap);
+}
+
+.check input {
+  inline-size: 24px;
+  block-size: 24px;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+.or {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--s-3);
+  align-items: center;
+  color: var(--text-2);
+  font-size: var(--t-1);
+}
+
+.or::before,
+.or::after {
+  content: "";
+  border-block-start: 1px solid var(--line);
+}
+
+.reasons {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .auth-grid {
+    display: grid;
+    grid-template-columns: 30rem 1fr;
+    gap: var(--s-7);
+    align-items: start;
+  }
+
+  .reasons {
+    display: grid;
+    gap: var(--s-4);
+    padding-block-start: var(--s-6);
+  }
+}
+
+/* Member home and organisation head */
+.hello {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding-block: var(--s-4);
+}
+
+.member-grid,
+.settings-grid {
+  display: grid;
+  gap: var(--s-4);
+}
+
+@media (min-width: 900px) {
+  .member-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .settings-grid {
+    grid-template-columns: 16rem minmax(0, 40rem);
+    gap: var(--s-6);
+  }
+}
+
+.cover {
+  block-size: 96px;
+  background: linear-gradient(120deg, var(--brand-cape), oklch(0.6 0.13 45));
+}
+
+.org-head {
+  display: grid;
+  gap: var(--s-3);
+  margin-block-start: -36px;
+}
+
+.settings-nav {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .cover {
+    block-size: 160px;
+  }
+
+  .settings-nav {
+    display: grid;
+    align-content: start;
+    gap: var(--s-1);
+  }
+
+  .settings-nav a {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--tap);
+    padding-inline: var(--s-3);
+    border-radius: var(--r-2);
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .settings-nav a[aria-current="true"] {
+    background: var(--tint);
+    color: var(--on-tint);
+  }
+}
+
+.avatar-sm {
+  inline-size: 36px;
+  block-size: 36px;
+  font-size: var(--t-1);
+}
+
+/* The country row above the map, kept from BV-HDR1: the label, then the two countries as chips */
+.map-country {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  margin-block: var(--s-3);
+}
+
+.map-country p {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--text-2);
+}
+
+.chip[aria-current="true"] {
+  border-color: var(--on-tint);
+  background: var(--tint);
+  color: var(--on-tint);
+}
+
+/* Settings: room between the page title and the first group (larger than the stack gap, which it absorbs) */
+.settings-grid h1 {
+  margin-block-end: var(--s-6);
+}

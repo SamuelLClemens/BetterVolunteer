@@ -1318,3 +1318,4 @@ Legal items of BV-CHAT (owner decision, not reviewed by a lawyer; no advice give
 
 ## Audit loop of 2026-12-09 (BV-AUD-A; scores and 20 slices BVA-01 to BVA-20 are in `docs/AUDIT-2026-12-09.md`; ideas harvested into `docs/IDEAS.md`; nothing here is started)
 - Score 1 average 7.2. Lowest: launch readiness (3.5), content (5), privacy (5.5). Phase B starts the slices that are safe in parallel; phase C writes Score 2.
+- Whole-site look (BV-DESIGN1, 2026-12-11): design study, mocks and slices BV-UI1 to BV-UI10 are in `docs/design-whole-site.md`; nothing is built until the owner answers BV-OWN-DESIGN on the owner desk.
