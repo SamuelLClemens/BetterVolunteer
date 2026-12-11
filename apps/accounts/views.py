@@ -22,6 +22,8 @@ from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
+from apps.core import countries
+
 from . import pending, services
 from .forms import DeleteForm, DisplayNameForm
 from .models import DOORS
@@ -133,9 +135,14 @@ def cancel_code(request):
     return redirect(f"{url}?{urlencode({'next': next_url})}" if next_url else url)
 
 
-@login_required
 @require_http_methods(["GET", "POST"])
 def account_settings(request):
+    """Settings. A visitor gets a short page (Log in, then the country map as its last block, BV-CTRY1); a signed-in person gets their account settings with the same map last."""
+    country_map = countries.settings_map(request)
+    if not request.user.is_authenticated:
+        if request.method == "POST":
+            return redirect(f"{reverse('accounts:login')}?{urlencode({'next': request.path})}")
+        return render(request, "accounts/settings_visitor.html", {"country_map": country_map})
     form = DisplayNameForm(request.POST or None, instance=request.user)
     if request.method == "POST" and form.is_valid():
         form.save()
@@ -146,6 +153,7 @@ def account_settings(request):
         "form": form,
         "passkeys": methods.filter(type="webauthn").count(),
         "authenticator_app": methods.filter(type="totp").exists(),
+        "country_map": country_map,
     }
     return render(request, "accounts/settings.html", context)
 

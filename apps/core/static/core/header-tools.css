@@ -31,51 +31,30 @@
   border-radius: 2px;
 }
 
-/* A labelled row above a map or list of days: the same country switch as Settings */
-.map-country {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s-2);
-  margin-block-start: var(--s-4);
-}
-
-.map-country-label {
-  margin: 0;
-  color: var(--text-muted);
-  font-weight: var(--fw-strong);
-}
-
-.map-country .market-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-1);
-}
-
-.map-country .market-list button,
-.country-links a {
-  display: flex;
-  align-items: center;
-  min-block-size: 44px;
-  padding: var(--s-2) var(--s-3);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
-  color: inherit;
-  text-decoration: none;
-}
-
-.menu .country-links a {
-  border: 0;
-  border-radius: var(--radius-sm);
-}
-
-.menu .country-links a:hover {
-  background: color-mix(in oklab, var(--accent) 22%, transparent);
-}
-
 /* A language in the menu: its flag (when it has one) beside its own name */
 .lang-list a {
   display: flex;
   align-items: center;
   gap: var(--s-2);
+}
+
+/* The country map, last block of Settings (BV-CTRY1): the list under the drawing; each link is at least 44 px high */
+.settings-map-list {
+  display: grid;
+  gap: var(--s-2);
+  margin: var(--s-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.settings-map {
+  margin-block-start: var(--s-4);
+}
+
+.settings-map-list a,
+.settings-map-here {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-block-size: 44px;
 }

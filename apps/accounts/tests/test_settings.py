@@ -13,10 +13,19 @@ SETTINGS = "/en/settings/"
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize("path", ["/en/settings/", "/en/settings/export/", "/en/settings/delete/"])
+@pytest.mark.parametrize("path", ["/en/settings/export/", "/en/settings/delete/"])
 def test_anonymous_visitors_are_sent_to_log_in(client, path):
     response = client.get(path)
     assert response["Location"] == f"/en/login/?next={path}"
+
+
+@pytest.mark.django_db
+def test_a_visitor_gets_a_short_settings_page_with_a_way_to_log_in(client):
+    response = client.get(SETTINGS)
+    html = response.content.decode()
+    assert response.status_code == 200 and 'href="/en/login/"' in html
+    assert 'id="account-title"' not in html and "Delete my account" not in html
+    assert client.post(SETTINGS, {"first_name": "x"})["Location"].startswith("/en/login/")
 
 
 @pytest.mark.django_db
@@ -79,7 +88,7 @@ def test_deleting_removes_the_account_and_signs_out(client, member):
     response = client.post("/en/settings/delete/", {"email": "GRACE@example.com"})
     assert response["Location"] == "/en/"
     assert not User.objects.filter(pk=member.pk).exists()
-    assert client.get(SETTINGS).status_code == 302
+    assert b'id="account-title"' not in client.get(SETTINGS).content  # a visitor's page now
 
 
 @pytest.mark.django_db
@@ -104,7 +113,7 @@ def test_an_old_sign_in_must_log_in_again_before_deleting(client, member, method
     response = getattr(client, method)("/en/settings/delete/", data)
     assert response["Location"] == "/en/login/?next=%2Fen%2Fsettings%2Fdelete%2F"
     assert User.objects.filter(pk=member.pk).exists()
-    assert client.get(SETTINGS).status_code == 302  # the old session was ended
+    assert b'id="account-title"' not in client.get(SETTINGS).content  # the old session was ended
 
 
 @pytest.mark.django_db

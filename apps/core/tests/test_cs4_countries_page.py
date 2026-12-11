@@ -20,17 +20,13 @@ def main(html):
 
 
 @pytest.mark.parametrize("code", ["US", "IL"])
-def test_the_page_answers_on_each_countrys_own_site_and_lists_both_countries(settings, code):
+def test_a_one_country_site_sends_the_page_to_settings_where_the_map_is(settings, code):
+    """BV-CTRY1: the other country is shown only by the map at the bottom of Settings."""
     settings.BV_COUNTRY = code
-    other = "IL" if code == "US" else "US"
     response = get()
-    page = response.content.decode()
-    assert response.status_code == 200
-    assert "United States" in page and "Israel" in page
-    assert 'lang="he" dir="rtl">עדיף להתנדב<' in page and ">Better Volunteer<" in page
-    assert f'href="{SITES[other]}"' in page  # the other country is a link to its own site
-    assert f'href="{SITES[code]}"' not in page and "You are on this site." in page
-    assert 'class="market"' not in page and 'method="post"' not in main(page)
+    assert response.status_code == 302 and response["Location"] == "/en/settings/"
+    page = get("/en/settings/").content.decode()
+    assert "You are on this site." in page and 'class="market"' not in page
 
 
 def test_a_site_that_still_serves_both_countries_offers_the_switch_on_the_page(settings):
@@ -43,17 +39,19 @@ def test_a_site_that_still_serves_both_countries_offers_the_switch_on_the_page(s
 
 
 @pytest.mark.parametrize("code", ["US", "IL"])
-def test_a_one_country_site_has_the_countries_link_where_the_switch_was(settings, code):
+def test_a_one_country_site_has_no_countries_link(settings, code):
     settings.BV_COUNTRY = code
     page = get("/en/").content.decode()
-    assert page.count('<p class="countries-link"><a href="/en/countries/">All countries</a>') == 2
+    assert "All countries" not in page and "/countries/" not in page
     assert 'class="market"' not in page  # the menu and the footer
 
 
 def test_the_two_country_site_keeps_the_switch_and_adds_the_link(settings):
     settings.BV_COUNTRY = ""
     page = get("/en/").content.decode()
-    assert page.count('class="market"') == 2 and page.count('class="countries-link"') == 2
+    assert (
+        page.count('class="market"') == 1 and page.count('class="countries-link"') == 1
+    )  # the footer's
 
 
 def test_the_address_without_a_language_leads_to_the_page():
@@ -61,12 +59,17 @@ def test_the_address_without_a_language_leads_to_the_page():
     assert response.status_code == 200 and response.redirect_chain[0][0] == PAGE
 
 
-def test_the_page_is_in_the_sitemap_and_canonical_to_its_own_host(settings):
-    settings.BV_COUNTRY = "IL"
+def test_the_page_is_in_the_two_country_sitemap_and_canonical_to_its_own_host(settings):
+    settings.BV_COUNTRY = ""
     settings.SITE_HOST = "il.bettervolunteer.org"
     assert "/en/countries/" in get("/sitemap.xml").content.decode()
     page = get().content.decode()
     assert '<link rel="canonical" href="https://il.bettervolunteer.org/en/countries/">' in page
+
+
+def test_a_one_country_sitemap_leaves_the_page_out(settings):
+    settings.BV_COUNTRY = "IL"
+    assert "/en/countries/" not in get("/sitemap.xml").content.decode()
 
 
 def test_the_ask_card_opens_the_waiting_list_on_another_country():
@@ -80,7 +83,7 @@ def test_the_ask_card_opens_the_waiting_list_on_another_country():
 
 
 def test_the_page_uses_no_inline_style_or_script_and_reads_right_to_left_in_hebrew(settings):
-    settings.BV_COUNTRY = "IL"
+    settings.BV_COUNTRY = ""
     page = get("/he/countries/").content.decode()
     assert '<html lang="he" dir="rtl">' in page and "מדינות" in page
     assert "style=" not in main(page) and "<script" not in main(page)

@@ -1,0 +1,13 @@
+{# Settings for a visitor (BV-CTRY1): nothing to change without an account, so a way to log in, then the country map as the last block. #}
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Settings" %} · {{ block.super }}{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'core/worldmap.css' %}">{% endblock %}
+{% block content %}
+<h1>{% translate "Settings" %}</h1>
+
+<div class="form-actions"><a class="btn btn-primary" href="{% url 'accounts:login' %}">{% translate "Log in" %}</a></div>
+
+{% include "core/_settings_map.html" %}
+{% endblock %}
