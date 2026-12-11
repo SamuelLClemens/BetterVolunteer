@@ -1,0 +1,81 @@
+/* Header tools (BV-HDR1): the language button, the Settings button and the country row above a map. */
+/* The language button (flag and code) and the Settings button, side by side at the end of the bar (the start in Hebrew and Arabic) */
+.topbar-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+.tool-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.tool-btn:hover {
+  background: var(--surface-2);
+}
+
+.flag {
+  flex: none;
+  inline-size: 24px;
+  block-size: 16px;
+  border-radius: 2px;
+}
+
+/* A labelled row above a map or list of days: the same country switch as Settings */
+.map-country {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  margin-block-start: var(--s-4);
+}
+
+.map-country-label {
+  margin: 0;
+  color: var(--text-muted);
+  font-weight: var(--fw-strong);
+}
+
+.map-country .market-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+}
+
+.map-country .market-list button,
+.country-links a {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  color: inherit;
+  text-decoration: none;
+}
+
+.menu .country-links a {
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+.menu .country-links a:hover {
+  background: color-mix(in oklab, var(--accent) 22%, transparent);
+}
+
+/* A language in the menu: its flag (when it has one) beside its own name */
+.lang-list a {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}

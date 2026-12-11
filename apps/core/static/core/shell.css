@@ -246,8 +246,9 @@
     font-size: 0.875rem;
   }
 
-  .lang-btn span {
-    display: none;
+  .lang-btn {
+    padding-inline: var(--s-1);
+    gap: var(--s-1);
   }
 }
 

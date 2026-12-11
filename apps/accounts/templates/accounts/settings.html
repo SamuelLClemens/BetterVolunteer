@@ -16,6 +16,12 @@
   </form>
 </section>
 
+<section class="panel" aria-labelledby="country-title">
+  <h2 id="country-title">{% translate "Country" %}</h2>
+  {% include "core/_market_switch.html" %}
+  {% include "core/_country_links.html" %}
+</section>
+
 <section class="panel" aria-labelledby="signin-title">
   <h2 id="signin-title">{% translate "Passkeys" %}</h2>
   <p>{% translate "With a passkey you can log in with your fingerprint, face or screen lock, without waiting for an email." %}</p>

@@ -218,10 +218,6 @@ msgid "The Better Volunteer logo: a flying figure in a red cape with the Earth f
 msgstr "Das Better-Volunteer-Logo: eine fliegende Gestalt mit rotem Umhang und der Erde als Kopf"
 
 #: apps/core/templates/core/_lang_switcher.html
-msgid "Language and country"
-msgstr "Sprache und Land"
-
-#: apps/core/templates/core/_lang_switcher.html
 msgid "Country"
 msgstr "Land"
 
@@ -380,3 +376,11 @@ msgstr "Aktualisierung läuft, einen Moment bitte."
 #: apps/core/templates/core/_update.html
 msgid "Updating the page now."
 msgstr "Die Seite wird jetzt aktualisiert."
+
+#: apps/core/templates/core/_country_links.html
+msgid "Go to the %(name)s site"
+msgstr "Zur Website: %(name)s"
+
+#: apps/core/templates/core/_map_country.html
+msgid "Volunteer days for:"
+msgstr "Freiwilligentage für:"
