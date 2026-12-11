@@ -39,7 +39,7 @@ Plain conclusion: the leaders and the accessibility sources do not use flags as 
 - A native-script list that never sorts by country (ICRC, Amnesty).
 
 ## What we did not take and why
-- No leader's lack of any header control for the country: the owner asked for the country move in Settings and on the map, and the map-door design (docs/map-door-design.md) keeps a way between the two sites.
+- No leader's lack of any header control for the country: the owner asked on 2026-12-11 that the other country show only on the map at the bottom of Settings (BV-CTRY1, which replaced the first placement in Settings and above the map rows), and the map-door design (docs/map-door-design.md) keeps a way between the two sites.
 - A flag for every language: the owner chose it on 2026-12-11 (see the conclusion), with the safeguards above.
 - Footer-only settings (WCK, ICRC): the owner asked for a settings icon in the header.
 - A first-visit language prompt (Amnesty): it is a modal; the project avoids modals before content.

@@ -62,8 +62,11 @@ def _link(code):
 
 def world(cards):
     """The map door (package E) while its switch is on, else None: the drawing's size and a ring for each live country that has a place in data/bridge.json, linking where its card does (this site's home, else the country's own host)."""
-    if not bridge.map_on():
-        return None
+    return drawing(cards) if bridge.map_on() else None
+
+
+def drawing(cards):
+    """The map's size and a ring for each live country that has a place in data/bridge.json, whatever the switch says."""
     sites = []
     for card in cards:
         place = bridge.settings().sites.get(card["code"])
@@ -96,3 +99,17 @@ def ask_url():
         return reverse("waitlist:join") + "?" + urlencode({"country": "other"})
     except NoReverseMatch:
         return ""
+
+
+def settings_map(request):
+    """The country map that is the last block of Settings (BV-CTRY1), the only place a one-country site shows the other country: the drawing (rings from data/bridge.json, whatever the map door's switch says) and a text list, one row for each country, whose other rows are plain links to that country's own site. None on a deploy that serves both countries with the switch on, where the country switch does that job."""
+    if not (markets.instance() or bridge.door_only()):
+        return None
+    cards = entries(request)
+    sites = drawing(cards)
+    rows = [
+        {"name": card["name"], "here": card["action"] == "home", "url": card["url"]}
+        for card in cards
+        if card["action"] == "home" or card["url"]
+    ]
+    return {"world": sites, "rows": rows}

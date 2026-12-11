@@ -1,6 +1,0 @@
-{# On a one-country site (an instance) the country switch has nothing to switch: these are plain links to the other country's own site (host from data/countries, as the Countries page does). Empty everywhere else. #}
-{% load i18n %}{% if country_links %}<ul class="market-list country-links">
-  {% for link in country_links %}<li><a href="{{ link.url }}" rel="noopener">{% blocktranslate trimmed with name=link.name %}Go to the {{ name }} site{% endblocktranslate %}</a></li>
-  {% endfor %}
-</ul>
-{% endif %}

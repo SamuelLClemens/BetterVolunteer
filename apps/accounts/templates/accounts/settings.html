@@ -1,8 +1,9 @@
 {# Settings: name, ways to sign in (passkeys, authenticator app), Privacy (PV1b: who sees each part of the profile, connections and lists), notices, download or delete your data, and log out. #}
 {% extends "core/base.html" %}
-{% load i18n %}
+{% load i18n static %}
 {% block title %}{% translate "Settings" %} · {{ block.super }}{% endblock %}
 {% block main_class %}auth{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'core/worldmap.css' %}">{% endblock %}
 {% block content %}
 <h1>{% translate "Settings" %}</h1>
 
@@ -14,12 +15,6 @@
     {% include "accounts/_fields.html" %}
     <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Save" %}</button></div>
   </form>
-</section>
-
-<section class="panel" aria-labelledby="country-title">
-  <h2 id="country-title">{% translate "Country" %}</h2>
-  {% include "core/_market_switch.html" %}
-  {% include "core/_country_links.html" %}
 </section>
 
 <section class="panel" aria-labelledby="signin-title">
@@ -68,4 +63,6 @@
   {% csrf_token %}
   <div class="form-actions"><button class="btn btn-outline" type="submit">{% translate "Log out" %}</button></div>
 </form>
+
+{% include "core/_settings_map.html" %}
 {% endblock %}

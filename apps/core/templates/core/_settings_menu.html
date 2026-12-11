@@ -1,11 +1,5 @@
-{# Settings button (BV-HDR1). Signed in: a link to the Settings page, which holds the country choice. Visitor: a popover with the country choice, no JavaScript. #}
+{# Settings button (BV-CTRY1): always a link to the Settings page, for visitors and signed-in people. No popover, no country link here; the country map is the last block of Settings. #}
 {% load i18n %}{% url 'accounts:settings' as settings_url %}
 <div class="settings-tool">
-  {% if user.is_authenticated and settings_url %}<a class="tool-btn" href="{{ settings_url }}" aria-label="{% translate 'Settings' %}">{% include "core/_icon.html" with name="gear" %}</a>
-  {% else %}<button class="tool-btn" type="button" popovertarget="settings-menu" aria-label="{% translate 'Settings' %}">{% include "core/_icon.html" with name="gear" %}</button>
-  <div id="settings-menu" class="menu" popover>
-    <p class="menu-label">{% translate "Country" %}</p>
-    {% include "core/_market_switch.html" %}
-    {% include "core/_country_links.html" %}
-  </div>{% endif %}
+  {% if settings_url %}<a class="tool-btn" href="{{ settings_url }}" aria-label="{% translate 'Settings' %}">{% include "core/_icon.html" with name="gear" %}</a>{% endif %}
 </div>
