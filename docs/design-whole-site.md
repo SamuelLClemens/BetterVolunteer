@@ -308,8 +308,10 @@ and `mock-<page>-he-375.png`.
 Order and stacking:
 - BV-UI1 goes first: it is the only slice that touches `static/css/tokens.css`.
 - BV-UI2 is stacked on BV-UI1: it owns the shared part files.
-- BV-UI3 to BV-UI9 each touch their own app's templates, stylesheet and `locale/`. They may run in parallel only
-  after BV-UI2 has merged, and only when `git merge-tree` shows no conflict.
+- Two pairs share files and are stacked: BV-UI3 then BV-UI5 (both edit `apps/events/` templates and
+  `apps/events/locale/`), and BV-UI6 then BV-UI8 (both edit `apps/accounts/` templates and `apps/accounts/locale/`).
+- After BV-UI2 has merged, these four lines may run in parallel, each only when `git merge-tree` shows no conflict:
+  BV-UI3 then BV-UI5; BV-UI6 then BV-UI8; BV-UI4; BV-UI7; BV-UI9.
 - BV-UI10 comes last.
 
 Every slice must:
@@ -322,14 +324,14 @@ Every slice must:
 |---|---|---|---|
 | BV-UI1 | Tokens: six-step type scale, spacing, radius, `--tap`, the `--primary`, `--tint` and `--ink-panel` roles mapped to the TR1 tracks; add the measuring script from this study as `scripts/ui_measure.py` | `static/css/tokens.css`, `apps/core/tests/test_tokens.py`, `scripts/ui_measure.py`, styleguide template | 6 new contrast pairs (`--on-primary` on `--primary` for 3 tracks, light and dark) each at least 4.5:1 in `test_tokens.py`; existing token tests green |
 | BV-UI2 | Shared parts: buttons (one filled primary), day card with date block, chip and country rows, fact list, list row, empty state; header Join becomes tinted | `static/css/components.css`, `static/css/parts.css`, `apps/core/static/core/shell.css`, `apps/core/templates/core/_header.html`, styleguide | `/en/styleguide/` shows every part; 0 targets under 44 and 0 text under 4.5:1 on it at 375 (`ui_measure.py`) |
-| BV-UI3 | Find list and map: compact search, chips, country row, date-block cards; empty-state button in the first screen (BVA-06.1) | `apps/nearme/templates/find/*.html`, `apps/nearme/static/*/find.css`, `apps/events/templates/events/list.html`, `apps/nearme/locale/` | `/en/find/` at 375: at most 6 font sizes (today 8), 1 filled button in the first screen; the Opportunities empty-state button above y 667 (today y 710) |
+| BV-UI3 | Find list and map: compact search, chips, country row, date-block cards; empty-state button in the first screen (BVA-06.1) | `apps/nearme/templates/find/*.html`, `apps/nearme/static/find/find.css`, `apps/events/templates/events/list.html`, `apps/nearme/locale/` | `/en/find/` at 375: at most 6 font sizes (today 8), 1 filled button in the first screen; the Opportunities empty-state button above y 667 (today y 710) |
 | BV-UI4 | Home: place search first, one Log in above the fold (BVA-06.7); this week's days only when live days exist (06.3, 06.9 stay waiting) | `apps/pages/templates/pages/home.html`, `_how.html`, `apps/pages/static/pages/home.css`, `apps/pages/locale/` | `/en/` at 375: Log in at most once in the first screen (today 3 on the page), at most 6 font sizes (today 8) |
 | BV-UI5 | Day page: summary card with one filled action, fact list, 44 px organisation link | `apps/events/templates/events/detail.html`, `_day.html`, `apps/events/static/events/events.css`, `apps/events/locale/` | day page at 375: filled buttons in the first screen 1 (today 2), targets under 44 = 0 (today 1) |
 | BV-UI6 | Sign-up: form card, submit in the first screen, passkey as secondary, layout for BVA-06.8; wording waits for section 9 | `apps/accounts/templates/accounts/join.html`, `static/css/forms.css`, `apps/accounts/locale/` | `/en/join/` at 375: "Email me a code" above y 667 (today below the fold), at most 4 font sizes (today 6) |
 | BV-UI7 | Signed-in home: hours card, next day, quests, empty "from your nonprofits" | `apps/home/templates/home/*.html`, `apps/home/static/home/home.css`, `apps/home/locale/` | `/en/home/` at 375: 0 text under 4.5:1 (today 1, the "25%" at 3.11:1); at 1280: 0 targets under 44 (today 2) |
 | BV-UI8 | Settings as grouped list rows; the BV-HDR1 country row kept | `apps/accounts/templates/accounts/settings.html`, `apps/core/templates/core/_settings_menu.html`, `apps/accounts/locale/` | `/en/settings/` at 375: at most 4 font sizes (today 6), height under 2,000 px (today 2,664) |
 | BV-UI9 | Organisation page: banner, logo, Follow and Share, facts card, date-block days | `apps/orgs/templates/orgs/page.html`, `_rich.html`, `apps/orgs/static/orgs/orgs.css`, `rich.css`, `apps/orgs/locale/` | org page at 375: 0 targets under 44 (today 5), 1 filled page action in the first screen (today 0) |
-| BV-UI10 | One left edge at 1280 (BVA-06.10), Levels under 3,000 px (06.4), staff review card at least 340 px (06.6), dark, staff and right-to-left review (06.11), and follow-up F1 | `apps/core/static/core/shell.css`, the Levels template, `apps/orgs/static/orgs/review.css` | Levels at 375 under 3,000 px (today 4,947); review card at least 340 px wide (today 224); page heads share one left edge at 1280 (0 px spread) |
+| BV-UI10 | One left edge at 1280 (BVA-06.10), Levels under 3,000 px (06.4), staff review card at least 340 px (06.6), dark, staff and right-to-left review (06.11), and follow-up F1 | `apps/core/static/core/shell.css`, `apps/levels/templates/levels/ladder.html`, `apps/orgs/static/orgs/review.css` | Levels at 375 under 3,000 px (today 4,947); review card at least 340 px wide (today 224); page heads share one left edge at 1280 (0 px spread) |
 
 Follow-up F1: check the Hebrew IL pictures at 1280, where the page is drawn shifted about 300 px (section 4.2).
 Run it with a second capture method before calling it a bug. It belongs to BV-UI10.
