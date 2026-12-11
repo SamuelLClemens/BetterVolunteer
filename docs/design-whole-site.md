@@ -265,9 +265,8 @@ The ink panel joins the shared always-dark rule in `tokens.css` (project rule), 
 - Owner rule 2, 2026-12-11, owner's words: "there should be no place where the user can see israel on the usa site
   and no usa on the israel site, they shouldnt have to select the usa it should be that the map in settings but only
   at the bottom of settings". So: no country row or chip pair on Find or anywhere else; a visitor sees only their own
-  country's days; the other country appears only on a map that is the last block of Settings. BV-CTRY1 builds this
-  on the real templates (`_settings_menu.html`, `_country_links.html`, `_map_country.html`, `settings.html`,
-  `events/list.html`, `rewards/perks.html`); the mock Find and Settings pages were corrected to match. Their pictures
+  country's days; the other country appears only on a map that is the last block of Settings. BV-CTRY1 built this on the real templates (merged as PR 349: the map block `core/_settings_map.html`,
+  `settings.html`, `settings_visitor.html`, `events/list.html`, `rewards/perks.html`); the mock Find and Settings pages were corrected to match. Their pictures
   (`mock-find-*`, `mock-settings-*`, `pair-find-375`, `pair-settings-375`) were made before the correction and are
   OUTDATED (not regenerated in BV-UI1: they need the scratch capture scripts and a quiet machine).
 
@@ -349,7 +348,7 @@ Order and stacking:
 - BV-UI10 comes last.
 - No slice edits a logo file or the crowd hero image (owner rule 1, section 5.3), and the slices that edit
   `_header.html` or `home.html` leave the logo and hero markup as it is.
-- BV-UI3 and BV-UI8 start only after BV-CTRY1 (owner rule 2) has merged: it edits `events/list.html`,
+- BV-UI3 and BV-UI8 start from `main` after BV-CTRY1 (owner rule 2, PR 349, merged): it changed `events/list.html`,
   `_settings_menu.html` and `settings.html`.
 
 Every slice must:
@@ -362,12 +361,12 @@ Every slice must:
 |---|---|---|---|
 | BV-UI1 | Tokens: six-step type scale, spacing, radius, `--tap`, the `--primary`, `--tint` and `--ink-panel` roles mapped to the TR1 tracks; add the measuring script from this study as `scripts/ui_measure.py` | `static/css/tokens.css`, `apps/core/tests/test_tokens.py`, `scripts/ui_measure.py`, styleguide template | 6 new contrast pairs (`--on-primary` on `--primary` for 3 tracks, light and dark) each at least 4.5:1 in `test_tokens.py`; existing token tests green |
 | BV-UI2 | Shared parts: buttons (one filled primary), day card with date block, chips, fact list, list row, empty state; header Join becomes tinted (the logo markup in `_header.html` stays untouched, owner rule 1) | `static/css/components.css`, `static/css/parts.css`, `apps/core/static/core/shell.css`, `apps/core/templates/core/_header.html`, styleguide | `/en/styleguide/` shows every part; 0 targets under 44 and 0 text under 4.5:1 on it at 375 (`ui_measure.py`) |
-| BV-UI3 | Find list and map: compact search, chips, date-block cards (no country row: owner rule 2; start after BV-CTRY1 has merged, it edits `events/list.html`); empty-state button in the first screen (BVA-06.1) | `apps/nearme/templates/find/*.html`, `apps/nearme/static/find/find.css`, `apps/events/templates/events/list.html`, `apps/nearme/locale/` | `/en/find/` at 375: at most 6 font sizes (today 8), 1 filled button in the first screen; the Opportunities empty-state button above y 667 (today y 710) |
+| BV-UI3 | Find list and map: compact search, chips, date-block cards (no country row: owner rule 2; BV-CTRY1 has merged and already changed `events/list.html`); empty-state button in the first screen (BVA-06.1) | `apps/nearme/templates/find/*.html`, `apps/nearme/static/find/find.css`, `apps/events/templates/events/list.html`, `apps/nearme/locale/` | `/en/find/` at 375: at most 6 font sizes (today 8), 1 filled button in the first screen; the Opportunities empty-state button above y 667 (today y 710) |
 | BV-UI4 | Home (the crowd hero, its wash and the logo stay as shipped, owner rule 1; only the blocks below the hero and the search change): place search first, one Log in above the fold (BVA-06.7); this week's days only when live days exist (06.3, 06.9 stay waiting) | `apps/pages/templates/pages/home.html`, `_how.html`, `apps/pages/static/pages/home.css`, `apps/pages/locale/` | `/en/` at 375: Log in at most once in the first screen (today 3 on the page), at most 6 font sizes (today 8) |
 | BV-UI5 | Day page: summary card with one filled action, fact list, 44 px organisation link | `apps/events/templates/events/detail.html`, `_day.html`, `apps/events/static/events/events.css`, `apps/events/locale/` | day page at 375: filled buttons in the first screen 1 (today 2), targets under 44 = 0 (today 1) |
 | BV-UI6 | Sign-up: form card, submit in the first screen, passkey as secondary, layout for BVA-06.8; wording waits for section 9 | `apps/accounts/templates/accounts/join.html`, `static/css/forms.css`, `apps/accounts/locale/` | `/en/join/` at 375: "Email me a code" above y 667 (today below the fold), at most 4 font sizes (today 6) |
 | BV-UI7 | Signed-in home: hours card, next day, quests, empty "from your nonprofits" | `apps/home/templates/home/*.html`, `apps/home/static/home/home.css`, `apps/home/locale/` | `/en/home/` at 375: 0 text under 4.5:1 (today 1, the "25%" at 3.11:1); at 1280: 0 targets under 44 (today 2) |
-| BV-UI8 | Settings as grouped list rows; the country map stays the last block (owner rule 2; start after BV-CTRY1 has merged) | `apps/accounts/templates/accounts/settings.html`, `apps/core/templates/core/_settings_menu.html`, `apps/accounts/locale/` | `/en/settings/` at 375: at most 4 font sizes (today 6), height under 2,000 px (today 2,664) |
+| BV-UI8 | Settings as grouped list rows; the country map stays the last block (owner rule 2, built by BV-CTRY1) | `apps/accounts/templates/accounts/settings.html`, `apps/core/templates/core/_settings_menu.html`, `apps/accounts/locale/` | `/en/settings/` at 375: at most 4 font sizes (today 6), height under 2,000 px (today 2,664) |
 | BV-UI9 | Organisation page: banner, logo, Follow and Share, facts card, date-block days | `apps/orgs/templates/orgs/page.html`, `_rich.html`, `apps/orgs/static/orgs/orgs.css`, `rich.css`, `apps/orgs/locale/` | org page at 375: 0 targets under 44 (today 5), 1 filled page action in the first screen (today 0) |
 | BV-UI10 | One left edge at 1280 (BVA-06.10), Levels under 3,000 px (06.4), staff review card at least 340 px (06.6), dark, staff and right-to-left review (06.11), and follow-up F1 | `apps/core/static/core/shell.css`, `apps/levels/templates/levels/ladder.html`, `apps/orgs/static/orgs/review.css` | Levels at 375 under 3,000 px (today 4,947); review card at least 340 px wide (today 224); page heads share one left edge at 1280 (0 px spread) |
 
