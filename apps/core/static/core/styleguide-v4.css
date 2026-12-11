@@ -1,0 +1,71 @@
+/* Style guide: the design system v4 tokens of BV-UI1 (type scale, spacing and radius steps, tap size, roles), shown beside the older ones. */
+.sg-v4 p {
+  margin-block: 0 var(--s-2);
+}
+
+.sg-t1 { font-size: var(--t-1); }
+.sg-t2 { font-size: var(--t-2); }
+.sg-t3 { font-size: var(--t-3); }
+.sg-t4 { font-size: var(--t-4); font-weight: 800; }
+.sg-t5 { font-size: var(--t-5); font-weight: 800; }
+.sg-t6 { font-size: var(--t-6); font-weight: 800; line-height: 1.1; }
+
+.sg-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  align-items: flex-end;
+  margin-block: var(--s-4);
+}
+
+.sg-step {
+  display: grid;
+  gap: var(--s-1);
+  justify-items: center;
+  font-size: var(--t-1);
+}
+
+.sg-step i {
+  display: block;
+  inline-size: var(--s-4);
+  background: var(--accent);
+}
+
+.sg-s1 { block-size: var(--s-1); }
+.sg-s2 { block-size: var(--s-2); }
+.sg-s3 { block-size: var(--s-3); }
+.sg-s4 { block-size: var(--s-4); }
+.sg-s5 { block-size: var(--s-5); }
+.sg-s6 { block-size: var(--s-6); }
+.sg-s7 { block-size: var(--s-7); }
+.sg-s8 { block-size: var(--s-8); }
+
+.sg-radius i {
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  background: var(--tint);
+  border: 1px solid var(--border-strong);
+}
+
+.sg-r1 { border-radius: var(--r-1); }
+.sg-r2 { border-radius: var(--r-2); }
+.sg-r3 { border-radius: var(--r-3); }
+
+.sg-btn {
+  display: inline-grid;
+  place-items: center;
+  min-block-size: var(--tap);
+  padding-inline: var(--s-5);
+  border-radius: var(--r-2);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: var(--t-2);
+  font-weight: 700;
+}
+
+.sg-ink {
+  padding: var(--s-4);
+  border-radius: var(--r-3);
+  background: var(--ink-panel);
+  color: var(--on-ink-panel);
+}

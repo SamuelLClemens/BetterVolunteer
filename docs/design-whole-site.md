@@ -18,7 +18,7 @@ Contents: 1 summary, 2 method and caveats, 3 leaders, 4 today's site, 5 design s
   - pale sky-blue filled buttons that compete with the header Join (two filled buttons on the day page).
 - The three most visible changes:
   1. The home page leads with a place search and this week's days.
-  2. Day cards carry a date block, and Find shows the BV-HDR1 country row.
+  2. Day cards carry a date block. Find shows no country row: since the owner's rule of 2026-12-11 (section 5.3) the other country appears only on a map at the bottom of Settings.
   3. One clear filled action per screen, in a darker blue with white text.
 
 ## 2. Method and caveats
@@ -77,7 +77,7 @@ amnestyusa.org, amnesty.org/en/take-action/, amnesty.org/en/petitions/, wck.org/
 | none of the 4 | "Find near me" search on the leader's own home | 0 confirmed: ESTIMATED | Taken from the volunteer-matching benchmarks instead: a place field plus one button on home and Find | The leaders are not matching sites; the benchmark is Idealist and Points of Light |
 | WCK, ICRC | Short sign-up, 3 fields or fewer | WCK 3 fields (first, last, email), ICRC 2: ESTIMATED | Email, date of birth, one consent tick, one button (the mock) | The date of birth stays (BVA-16 age rule); why it is asked is owner wording |
 | ICRC, WCK | Newsletter sign-up in the footer | 2 of 4: ESTIMATED | Nothing | No new data collection without an owner decision (global rule 9) |
-| MSF, Amnesty | Country or regional sites | 2 of 4: ESTIMATED | The BV-HDR1 country row and Settings switch stay as built | Nothing new: BV already has two country instances |
+| MSF, Amnesty | Country or regional sites | 2 of 4: ESTIMATED | The Settings switch stays, as a map in the last block of Settings only (owner rule 2 of 2026-12-11, section 5.3); no country row on Find | Nothing new: BV already has two country instances |
 | MSF/DWB, Amnesty | Annual report from home or footer | 2 of 4: ESTIMATED | Footer link to `/impact/` | No annual report exists yet |
 | WCK | Charity rating badge | 1 of 4: ESTIMATED | Nothing | BV is not a rated charity; no badge to show |
 | ICRC, MSF, DWB | Spending split in percent | 3 sites but 2 leaders (MSF and DWB are one family): ESTIMATED | Nothing | BV moves no money (owner ruling of 2026-11-30, item 554) |
@@ -167,7 +167,7 @@ This may be a capture artifact (sticky header plus right to left) or a real bug.
 | day | Title, date, "Log in to join", start of the details | 2, competing (header Join and "Log in to join") |
 | sign-up | Title, email, date of birth | 1 (header Join); the page's own submit is below the fold |
 | signed-in home | Profile card, level, "Find a volunteer day", Now | 1 ("Find a volunteer day") |
-| Settings | Account, name, Save, Country | 1 (Save) |
+| Settings | Account, name, Save, Country (today's page; the new look moves the country to a map in the last block) | 1 (Save) |
 | organisation | Name and About; no photo, no Follow | 1 (header Join in cape red); no page action |
 
 ## 5. Design system (as built in the mock, `docs/design/mock/css/`)
@@ -197,8 +197,8 @@ This may be a capture artifact (sticky header plus right to left) or a real bug.
 | `--ink-panel`, `--on-ink-panel` | oklch(0.2 0.04 258), dark in both themes | same | home hero panel (an always-dark region) |
 | `--accent`, `--accent-text` | brand sky | brand sky | decoration only (rules, icons) |
 
-Mapping to the shipped track tokens (TR1) is an open design item for slice BV-UI1. The proposal (ESTIMATED,
-unmeasured):
+Mapping to the shipped track tokens (TR1), measured and shipped by BV-UI1 (2026-12-11). The proposal below held
+without a change to any value:
 - `--primary` maps to `--accent-text` of the page's track:
   - volunteer: `--c-sky-deep`;
   - nonprofit: `--c-cape`;
@@ -206,6 +206,20 @@ unmeasured):
 - `--on-primary` is white in light mode.
 - `--tint` maps to `--accent` at low strength.
 
+Measured on the shipped tokens (`apps/core/tests/test_tokens.py`, `--on-primary` on `--primary`; each is also above
+the 7:1 reading bar):
+
+| Track | Light | Dark |
+|---|---|---|
+| volunteer | 8.45:1 | 12.61:1 |
+| nonprofit | 8.22:1 | 9.10:1 |
+| business | 9.41:1 | 11.61:1 |
+
+Shipped as: `--primary` is `--track-<track>-text` (set again in each track rule, because a custom property is computed
+where it is declared); `--on-primary` is white in light and the dark theme's ink in dark; `--tint` is the page's
+`--accent` at 14% over `--surface` (`color-mix`); `--ink-panel` and `--on-ink-panel` are constants (17.1:1). The
+shipped names differ from the mock's: the site keeps `--text-muted` and `--border` (the mock's `--text-2` and
+`--line`), and the type scale is `--t-1` to `--t-6`, the radius `--r-1` to `--r-3`, `--tap` 48 px.
 BV-UI1 measures the contrast of each pair with `apps/core/tests/test_tokens.py` before anything else uses them.
 The ink panel joins the shared always-dark rule in `tokens.css` (project rule), never its own `color-scheme`.
 
@@ -216,7 +230,7 @@ The ink panel joins the shared always-dark rule in `tokens.css` (project rule), 
 | Buttons | Primary (filled), secondary (3:1 outline), tinted, block; 48 px tall |
 | Field | Label above the input, 48 px input, hint below |
 | Chip row | A horizontal scroller: its sideways scroll is inside the row, never the page |
-| Country row | The BV-HDR1 "Volunteer days for:" label on its own line, then one chip per country |
+| Country row | Dropped by owner rule 2 of 2026-12-11 (see 5.3). Settings ends with a country map block instead |
 | Day card | Date block (weekday, day, month), title, organisation, time, place, places-left chip |
 | Fact list | An icon with a bold label and a value (When, Where, Who can come, Bring, How your hours are confirmed) |
 | Summary card | Date and time, places left with a bar, people going, the one filled action, then secondary actions |
@@ -224,18 +238,38 @@ The ink panel joins the shared always-dark rule in `tokens.css` (project rule), 
 | Empty state | Icon, one line, one secondary action |
 | Progress card | Big number, label, bar, the next step, then actions |
 | Org head | Banner, logo, name, one line, tags, Follow (filled) and Share in a short row |
-| Header (BV-HDR1, kept) | Logo, menu at 1280, Log in (outline), Join (tinted), flag language button, gear Settings |
+| Header (BV-HDR1, kept) | Logo (unchanged), menu at 1280, Log in (outline), Join (tinted), flag language button, gear Settings |
 | Bottom bar at 375 | Home, Find, Calendar, Log in or the member's avatar |
 | Footer | Two columns of links, the other language, the country |
 
 ### 5.3 Constraints kept
 
 - Strict CSP: no inline style or script.
-- The BV-HDR1 header and the country switch stay.
+- The BV-HDR1 header stays.
 - Logical properties only, so right-to-left pages need no separate CSS. The Hebrew mocks use the same files with
   `dir="rtl"`.
 - Tap targets of 44 px or more, contrast of 4.5:1 or more, the 6-font limit, one filled action per screen.
 - The logo, the crowd hero and "Amplify Your Altruism" stay (brand rule).
+- Owner rule 1, 2026-12-11, owner's words: "just dont change the logo or the crowd background". The logo files and
+  markup (`_header.html`, `brand_mark`) and the crowd hero image with its blue wash and the way the page draws it
+  (`hero-crowd-*.webp`, `home.html`, its hero CSS) stay exactly as they are on every page. No slice below may edit
+  them. Check of the mock pages against this rule (BV-UI1, 2026-12-11):
+  - Logo: every mock page draws the shipped `logo-interim-68.webp`, unchanged and at 40 px: kept.
+  - Crowd hero: `home.htm` and `he/home.htm` ALTER it. The mock cuts the photo to a 150 px strip (440 px beside the
+    text at 1280) and puts the headline on a solid `--ink-panel`, where the shipped hero is the full background with
+    the blue wash and the text on it. This is superseded by the rule: BV-UI4 keeps the shipped hero as it is. The
+    `--ink-panel` role is therefore not used for the home hero; it stays for other text panels over photos. The
+    home mock pictures (`mock-home-*`, `pair-home-375`) show the superseded hero and are outdated for that region.
+  - The other mocks (Find, day, sign-up, signed-in home, Settings, organisation) show neither the crowd nor a
+    changed logo: kept.
+- Owner rule 2, 2026-12-11, owner's words: "there should be no place where the user can see israel on the usa site
+  and no usa on the israel site, they shouldnt have to select the usa it should be that the map in settings but only
+  at the bottom of settings". So: no country row or chip pair on Find or anywhere else; a visitor sees only their own
+  country's days; the other country appears only on a map that is the last block of Settings. BV-CTRY1 builds this
+  on the real templates (`_settings_menu.html`, `_country_links.html`, `_map_country.html`, `settings.html`,
+  `events/list.html`, `rewards/perks.html`); the mock Find and Settings pages were corrected to match. Their pictures
+  (`mock-find-*`, `mock-settings-*`, `pair-find-375`, `pair-settings-375`) were made before the correction and are
+  OUTDATED (not regenerated in BV-UI1: they need the scratch capture scripts and a quiet machine).
 
 ## 6. Page plan
 
@@ -313,6 +347,10 @@ Order and stacking:
 - After BV-UI2 has merged, these four lines may run in parallel, each only when `git merge-tree` shows no conflict:
   BV-UI3 then BV-UI5; BV-UI6 then BV-UI8; BV-UI4; BV-UI7; BV-UI9.
 - BV-UI10 comes last.
+- No slice edits a logo file or the crowd hero image (owner rule 1, section 5.3), and the slices that edit
+  `_header.html` or `home.html` leave the logo and hero markup as it is.
+- BV-UI3 and BV-UI8 start only after BV-CTRY1 (owner rule 2) has merged: it edits `events/list.html`,
+  `_settings_menu.html` and `settings.html`.
 
 Every slice must:
 - keep `apps/core/tests/test_tokens.py`, `test_legacy_colours.py`, `test_tracks.py` and the always-dark rule green;
@@ -323,15 +361,44 @@ Every slice must:
 | Slice | What | Files | Done when (number) |
 |---|---|---|---|
 | BV-UI1 | Tokens: six-step type scale, spacing, radius, `--tap`, the `--primary`, `--tint` and `--ink-panel` roles mapped to the TR1 tracks; add the measuring script from this study as `scripts/ui_measure.py` | `static/css/tokens.css`, `apps/core/tests/test_tokens.py`, `scripts/ui_measure.py`, styleguide template | 6 new contrast pairs (`--on-primary` on `--primary` for 3 tracks, light and dark) each at least 4.5:1 in `test_tokens.py`; existing token tests green |
-| BV-UI2 | Shared parts: buttons (one filled primary), day card with date block, chip and country rows, fact list, list row, empty state; header Join becomes tinted | `static/css/components.css`, `static/css/parts.css`, `apps/core/static/core/shell.css`, `apps/core/templates/core/_header.html`, styleguide | `/en/styleguide/` shows every part; 0 targets under 44 and 0 text under 4.5:1 on it at 375 (`ui_measure.py`) |
-| BV-UI3 | Find list and map: compact search, chips, country row, date-block cards; empty-state button in the first screen (BVA-06.1) | `apps/nearme/templates/find/*.html`, `apps/nearme/static/find/find.css`, `apps/events/templates/events/list.html`, `apps/nearme/locale/` | `/en/find/` at 375: at most 6 font sizes (today 8), 1 filled button in the first screen; the Opportunities empty-state button above y 667 (today y 710) |
-| BV-UI4 | Home: place search first, one Log in above the fold (BVA-06.7); this week's days only when live days exist (06.3, 06.9 stay waiting) | `apps/pages/templates/pages/home.html`, `_how.html`, `apps/pages/static/pages/home.css`, `apps/pages/locale/` | `/en/` at 375: Log in at most once in the first screen (today 3 on the page), at most 6 font sizes (today 8) |
+| BV-UI2 | Shared parts: buttons (one filled primary), day card with date block, chips, fact list, list row, empty state; header Join becomes tinted (the logo markup in `_header.html` stays untouched, owner rule 1) | `static/css/components.css`, `static/css/parts.css`, `apps/core/static/core/shell.css`, `apps/core/templates/core/_header.html`, styleguide | `/en/styleguide/` shows every part; 0 targets under 44 and 0 text under 4.5:1 on it at 375 (`ui_measure.py`) |
+| BV-UI3 | Find list and map: compact search, chips, date-block cards (no country row: owner rule 2; start after BV-CTRY1 has merged, it edits `events/list.html`); empty-state button in the first screen (BVA-06.1) | `apps/nearme/templates/find/*.html`, `apps/nearme/static/find/find.css`, `apps/events/templates/events/list.html`, `apps/nearme/locale/` | `/en/find/` at 375: at most 6 font sizes (today 8), 1 filled button in the first screen; the Opportunities empty-state button above y 667 (today y 710) |
+| BV-UI4 | Home (the crowd hero, its wash and the logo stay as shipped, owner rule 1; only the blocks below the hero and the search change): place search first, one Log in above the fold (BVA-06.7); this week's days only when live days exist (06.3, 06.9 stay waiting) | `apps/pages/templates/pages/home.html`, `_how.html`, `apps/pages/static/pages/home.css`, `apps/pages/locale/` | `/en/` at 375: Log in at most once in the first screen (today 3 on the page), at most 6 font sizes (today 8) |
 | BV-UI5 | Day page: summary card with one filled action, fact list, 44 px organisation link | `apps/events/templates/events/detail.html`, `_day.html`, `apps/events/static/events/events.css`, `apps/events/locale/` | day page at 375: filled buttons in the first screen 1 (today 2), targets under 44 = 0 (today 1) |
 | BV-UI6 | Sign-up: form card, submit in the first screen, passkey as secondary, layout for BVA-06.8; wording waits for section 9 | `apps/accounts/templates/accounts/join.html`, `static/css/forms.css`, `apps/accounts/locale/` | `/en/join/` at 375: "Email me a code" above y 667 (today below the fold), at most 4 font sizes (today 6) |
 | BV-UI7 | Signed-in home: hours card, next day, quests, empty "from your nonprofits" | `apps/home/templates/home/*.html`, `apps/home/static/home/home.css`, `apps/home/locale/` | `/en/home/` at 375: 0 text under 4.5:1 (today 1, the "25%" at 3.11:1); at 1280: 0 targets under 44 (today 2) |
-| BV-UI8 | Settings as grouped list rows; the BV-HDR1 country row kept | `apps/accounts/templates/accounts/settings.html`, `apps/core/templates/core/_settings_menu.html`, `apps/accounts/locale/` | `/en/settings/` at 375: at most 4 font sizes (today 6), height under 2,000 px (today 2,664) |
+| BV-UI8 | Settings as grouped list rows; the country map stays the last block (owner rule 2; start after BV-CTRY1 has merged) | `apps/accounts/templates/accounts/settings.html`, `apps/core/templates/core/_settings_menu.html`, `apps/accounts/locale/` | `/en/settings/` at 375: at most 4 font sizes (today 6), height under 2,000 px (today 2,664) |
 | BV-UI9 | Organisation page: banner, logo, Follow and Share, facts card, date-block days | `apps/orgs/templates/orgs/page.html`, `_rich.html`, `apps/orgs/static/orgs/orgs.css`, `rich.css`, `apps/orgs/locale/` | org page at 375: 0 targets under 44 (today 5), 1 filled page action in the first screen (today 0) |
 | BV-UI10 | One left edge at 1280 (BVA-06.10), Levels under 3,000 px (06.4), staff review card at least 340 px (06.6), dark, staff and right-to-left review (06.11), and follow-up F1 | `apps/core/static/core/shell.css`, `apps/levels/templates/levels/ladder.html`, `apps/orgs/static/orgs/review.css` | Levels at 375 under 3,000 px (today 4,947); review card at least 340 px wide (today 224); page heads share one left edge at 1280 (0 px spread) |
+
+The owner approved the look on 2026-12-11 ("Yes, build it", OWNER DESK BV-OWN-DESIGN, item 7 of section 9).
+
+Shipped: BV-UI1 (2026-12-11).
+- `static/css/tokens.css` gained `--t-1` to `--t-6` (wider from 900 px), `--r-1` to `--r-3`, `--tap`, `--primary`,
+  `--on-primary`, `--tint`, `--ink-panel` and `--on-ink-panel`. The spacing steps `--s-1` to `--s-8` already existed
+  with the same values. Every older name still works; nothing reads the new ones yet.
+- `apps/core/tests/test_tokens.py`: the 6 new pairs (`--on-primary` on `--primary`, 3 tracks, light and dark) measure
+  8.22 to 12.61:1, all above 4.5:1 (section 5.1).
+- `scripts/ui_measure.py` is the measuring script of section 2 (375 and 1280 px, `--langs en,he`, `--signin`).
+- `/en/styleguide/` shows the new tokens in a "Design system v4 tokens" section.
+- Before and after pictures of home, Find, a day, sign-up and Settings at 375 and 1280 px (Hebrew at 375 too), on the
+  local sandbox: no element moved by more than 1 px and no pixel changed; the logo and the home hero are identical.
+
+Baseline for the later slices to beat (sandbox, `ui_measure.py`, light mode, 2026-12-11; sandbox switches ON):
+
+| Page | Font sizes 375 / 1280 | Targets under 44 px, 375 / 1280 | Text under 4.5:1 | Sideways | Height 375 / 1280 |
+|---|---|---|---|---|---|
+| home (signed out) | 8 / 7 | 0 / 0 | 0 | 0 | 2,343 / 1,653 |
+| Find | 8 / 6 | 0 / 0 | 0 | 0 | 3,973 / 2,334 |
+| day | 6 / 5 | 1 / 1 | 0 | 0 | 1,872 / 1,605 |
+| sign-up | 6 / 4 | 0 / 0 | 0 | 0 | 1,741 / 1,479 |
+| Levels | 6 / 4 | 0 / 0 | 0 | 0 | 5,061 / 2,303 |
+| Settings (signed in) | 6 / 4 | 0 / 0 | 0 | 0 | 2,752 / 2,385 |
+| signed-in home | 6 / 5 | 0 / 2 | 1 | 0 | 4,150 / 2,493 |
+
+Hebrew gives the same counts, with one extra small target on sign-up. "Filled in the first screen" reads 0 on every
+page, as in section 2 (today's sky-blue buttons are under 3:1). The sandbox heights differ a little from section 4
+(Settings 2,752 against 2,664), because the sandbox world was seeded again.
 
 Follow-up F1: check the Hebrew IL pictures at 1280, where the page is drawn shifted about 300 px (section 4.2).
 Run it with a second capture method before calling it a bug. It belongs to BV-UI10.
@@ -357,7 +424,7 @@ Each item goes to the owner. Legal, consent and donation items go to counsel (Om
 - The leader sites that refused the automated browser (redcross.org, icrc.org, doctorswithoutborders.org,
   amnestyusa.org, ifrc.org) have no layout numbers.
 - The 1280 Hebrew mocks were not pictured (the brief asks for Hebrew at 375 only).
-- The TR1 mapping in section 5.1 is a proposal; its contrast was not measured against the shipped tokens.
+- The TR1 mapping in section 5.1 is now measured (BV-UI1); it is still not drawn on a real page, because nothing reads the new tokens yet.
 - Today's numbers are from the sandbox, not from the live site; held switches were ON.
 - The IL picture shift (section 4.2) is not explained.
 - The measuring, pair and sheet scripts were scratch files. Copies for BV-UI1 are in the shared notes folder of

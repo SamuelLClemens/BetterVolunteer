@@ -20,6 +20,7 @@ SWATCHES = {
         "--bg", "--surface", "--surface-2", "--border", "--border-strong", "--text",
         "--text-muted", "--accent", "--accent-text", "--link", "--focus",
     ],
+    "Roles (v4)": ["--primary", "--on-primary", "--ink-panel", "--on-ink-panel"],
     "Teal duotone": ["--duo-dark", "--duo-core", "--duo-mid", "--duo-edge"],
 }  # fmt: skip
 SCRIPTS = [  # specimen lines, one per script the fonts cover

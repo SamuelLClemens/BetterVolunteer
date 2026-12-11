@@ -164,6 +164,8 @@ def test_a_tracks_rule_points_the_shared_tokens_at_its_own_colours(track):
         "--accent-text": f"var(--track-{track}-text)",
         "--tone": f"var(--track-{track})",
         "--on-tone": f"var(--on-track-{track})",
+        "--primary": f"var(--track-{track}-text)",
+        "--tint": "color-mix(in oklab, var(--accent) 14%, var(--surface))",
         "--hover-tint": "var(--text)",
     }
     # a dark region reads the track again inside itself, or a browser without light-dark() shows light values there

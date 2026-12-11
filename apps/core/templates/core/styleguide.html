@@ -2,7 +2,7 @@
 {% extends "core/base.html" %}
 {% load static %}
 {% block title %}Style guide · {{ block.super }}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'core/styleguide.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'core/styleguide.css' %}"><link rel="stylesheet" href="{% static 'core/styleguide-v4.css' %}">{% endblock %}
 {% block content %}
 <section class="page-head" lang="en" dir="ltr">
   <p class="eyebrow">Design system v2</p>
@@ -43,6 +43,25 @@
     <p class="sg-fs4">fs-4 · Page title</p>
     <p class="sg-fsfig">128</p>
   </div>
+</section>
+
+<section class="section sg-v4" aria-labelledby="sg-v4" lang="en" dir="ltr">
+  <h2 id="sg-v4">Design system v4 tokens</h2>
+  <p class="sg-note">The six-step type scale, the spacing and shape steps, the tap size and the roles of BV-UI1. Nothing on the site reads them yet; the shared parts of BV-UI2 will. From 900 px wide, t-4 to t-6 grow to 22, 32 and 44 px.</p>
+  <p class="sg-t1">t-1 · 14 px · Labels and meta</p>
+  <p class="sg-t2">t-2 · 16 px · Body text</p>
+  <p class="sg-t3">t-3 · 18 px · Lead and card titles</p>
+  <p class="sg-t4">t-4 · 20 px · Section titles</p>
+  <p class="sg-t5">t-5 · 24 px · Page titles</p>
+  <p class="sg-t6">t-6 · 30 px · Hero</p>
+  <div class="sg-steps" aria-label="Spacing steps s-1 to s-8">
+    <span class="sg-step"><i class="sg-s1"></i>s-1</span><span class="sg-step"><i class="sg-s2"></i>s-2</span><span class="sg-step"><i class="sg-s3"></i>s-3</span><span class="sg-step"><i class="sg-s4"></i>s-4</span><span class="sg-step"><i class="sg-s5"></i>s-5</span><span class="sg-step"><i class="sg-s6"></i>s-6</span><span class="sg-step"><i class="sg-s7"></i>s-7</span><span class="sg-step"><i class="sg-s8"></i>s-8</span>
+  </div>
+  <div class="sg-steps sg-radius" aria-label="Radius steps r-1 to r-3">
+    <span class="sg-step"><i class="sg-r1"></i>r-1 · 8</span><span class="sg-step"><i class="sg-r2"></i>r-2 · 12</span><span class="sg-step"><i class="sg-r3"></i>r-3 · 16</span>
+  </div>
+  <p><span class="sg-btn">Primary action · tap 48 px</span></p>
+  <p class="sg-ink">ink-panel with on-ink-panel text: dark in both themes.</p>
 </section>
 
 <section class="section" aria-labelledby="sg-icons" lang="en" dir="ltr">

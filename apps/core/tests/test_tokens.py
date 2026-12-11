@@ -48,6 +48,45 @@ def test_each_track_is_measured_in_both_themes(theme, track):
     assert [pair for pair in sorted(wanted) if rows[pair][2] < colour.READING_RATIO] == []
 
 
+def _declared_primary(track):
+    """The token that `--primary` points at for a track page, read from the rule that sets it (the :root rule for a volunteer)."""
+    css = re.sub(r"/\*.*?\*/", "", colour.TOKENS_CSS.read_text(), flags=re.S)
+    if track == "volunteer":
+        selector = r":root\s*"
+    else:
+        selector = r'\[data-track="' + track + r'"\],\s*\[data-track="' + track + r'"\] :is\(\.band, \.hero\)\s*'
+    block = re.search(selector + r"\{([^{}]*)\}", css)
+    assert block is not None, track
+    return re.search(r"--primary:\s*var\((--[a-z-]+)\)", block.group(1)).group(1)
+
+
+@pytest.mark.parametrize("theme", THEMES)
+@pytest.mark.parametrize("track", colour.TRACKS)
+def test_the_filled_action_reads_at_4_5_to_1_on_every_track(theme, track):
+    """BV-UI1: `--on-primary` on `--primary` for each track in both themes, 6 pairs in all, each at least 4.5:1 (these pairs are in fact above 7:1 as the track text colours are)."""
+    found = colour.theme_colours(theme)
+    source = _declared_primary(track)
+    assert source == f"--track-{track}-text"
+    ratio = colour.contrast(found["--on-primary"], found[source])
+    print(f"\n  {ratio:5.2f}  --on-primary on --primary ({track}, {theme})")
+    assert ratio >= colour.TEXT_RATIO
+
+
+def test_the_new_roles_are_set_where_the_fallback_and_the_dark_regions_can_find_them():
+    css = colour.TOKENS_CSS.read_text()
+    fallback = colour.fallback_colours()
+    assert {"--primary", "--on-primary", "--ink-panel", "--on-ink-panel"} <= set(fallback)
+    selectors, declarations = colour.always_dark_rule()
+    assert {"--primary", "--on-primary"} <= set(declarations)
+    for name in ("--t-1", "--t-6", "--s-8", "--r-1", "--r-3", "--tap"):
+        assert re.search(rf"^\s*{name}:", css, flags=re.M)
+
+
+def test_the_ink_panel_carries_light_text_at_seven_to_one():
+    found = colour.theme_colours("light")
+    assert colour.contrast(found["--on-ink-panel"], found["--ink-panel"]) >= colour.READING_RATIO
+
+
 def test_every_oklch_colour_is_inside_srgb():
     assert colour.gamut_errors() == []
 

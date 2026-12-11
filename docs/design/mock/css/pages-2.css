@@ -216,19 +216,10 @@
   font-size: var(--t-1);
 }
 
-/* The country row above the map, kept from BV-HDR1: the label, then the two countries as chips */
-.map-country {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s-2);
-  margin-block: var(--s-3);
-}
-
-.map-country p {
-  flex-basis: 100%;
-  margin: 0;
-  color: var(--text-2);
+/* The country map, the last block of Settings (owner rule 2 of 2026-12-11: the other country is shown only on this map) */
+.map-block .world {
+  inline-size: min(100%, 24rem);
+  color: var(--accent-text);
 }
 
 .chip[aria-current="true"] {
