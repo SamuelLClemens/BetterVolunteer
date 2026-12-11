@@ -120,39 +120,20 @@
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --dur: 220ms;
 
-  /* Design system v4 (BV-UI1, docs/design-whole-site.md section 5): roles, a six-step type scale, steps of shape and a tap size. Nothing reads them until BV-UI2 and the page slices; every older name above keeps working. A role that depends on the track is set again in the track rules at the end of this file (a custom property is computed where it is declared). */
-  --primary: var(--track-volunteer-text); /* the one filled action of a screen: the track's text colour, measured 7:1 on every surface */
+  /* Design system v4 (BV-UI1, docs/design-whole-site.md section 5): roles, a six-step type scale (t-4 to t-6 grow from 900 px), shape and tap size. Nothing reads them until BV-UI2; every older name keeps working. A role that depends on the track is set again in the track rules at the end (a custom property is computed where it is declared). */
+  --primary: var(--track-volunteer-text); /* the one filled action of a screen: the track's text colour, 7:1 on every surface */
   --on-primary: light-dark(var(--c-white), var(--dark-on)); /* ink on --primary */
   --tint: color-mix(in oklab, var(--accent) 14%, var(--surface)); /* a quiet fill: selected chip, date block */
   --ink-panel: oklch(0.2 0.04 258); /* a text panel over a photo, dark in both themes */
   --on-ink-panel: oklch(0.98 0.005 90);
-  --t-1: 0.875rem; /* 14: labels, meta */
-  --t-2: 1rem; /* 16: body */
-  --t-3: 1.125rem; /* 18: lead, card titles */
-  --t-4: 1.25rem; /* 20: section titles (22 from 900 px) */
-  --t-5: 1.5rem; /* 24: page titles (32 from 900 px) */
-  --t-6: 1.875rem; /* 30: hero and the big number (44 from 900 px) */
-  --r-1: 8px; /* chips, small marks */
-  --r-2: 12px; /* buttons, fields */
-  --r-3: 16px; /* cards */
-  --tap: 48px; /* every target; 44 px is the floor */
+  --t-1: 0.875rem; --t-2: 1rem; --t-3: 1.125rem; --t-4: 1.25rem; --t-5: 1.5rem; --t-6: 1.875rem; /* 14 16 18 20 24 30 px: labels, body, lead, section, page, hero */
+  --r-1: 8px; --r-2: 12px; --r-3: 16px; --tap: 48px; /* chips, buttons and fields, cards; every target (44 px is the floor) */
 }
 
-@media (min-width: 900px) {
-  :root {
-    --t-4: 1.375rem;
-    --t-5: 2rem;
-    --t-6: 2.75rem;
-  }
-}
+@media (min-width: 900px) { :root { --t-4: 1.375rem; --t-5: 2rem; --t-6: 2.75rem; } }
 
-:root[data-theme="light"] {
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 /* sRGB fallback for browsers without oklch() and light-dark(): the light theme in hex (checked against the values above by apps/core/tests/test_tokens.py) */
 @supports not (color: light-dark(oklch(0 0 0), oklch(1 0 0))) {
@@ -212,21 +193,10 @@
     --accent-text: #004e8f;
     --on-accent: #07101c;
     --link: #004d93;
-    --primary: #004e8f;
-    --on-primary: #ffffff;
-    --ink-panel: #0a1628;
-    --on-ink-panel: #faf8f5;
-    --dark-bg: #09101a;
-    --dark-surface: #141c29;
-    --dark-surface-2: #1e2836;
-    --dark-text: #f5f3ef;
-    --dark-text-muted: #d1d8e2;
-    --dark-border: #2e3948;
-    --dark-border-strong: #758193;
-    --dark-link: #a6d8fe;
-    --dark-cape: #fd9886;
-    --dark-business: #f4c352;
-    --dark-on: #07101c;
+    --primary: #004e8f; --on-primary: #ffffff; --ink-panel: #0a1628; --on-ink-panel: #faf8f5;
+    --dark-bg: #09101a; --dark-surface: #141c29; --dark-surface-2: #1e2836; --dark-text: #f5f3ef;
+    --dark-text-muted: #d1d8e2; --dark-border: #2e3948; --dark-border-strong: #758193; --dark-link: #a6d8fe;
+    --dark-cape: #fd9886; --dark-business: #f4c352; --dark-on: #07101c;
     --glass: #f8f3e9;
     --shadow-1: 0 1px 2px rgb(26 33 51 / 0.1);
     --shadow-2: 0 6px 16px -6px rgb(26 33 51 / 0.2);
@@ -247,8 +217,7 @@
         --focus: var(--dark-link);
         --accent-text: var(--dark-link);
         --link: var(--dark-link);
-        --primary: var(--dark-link);
-        --on-primary: var(--dark-on);
+        --primary: var(--dark-link); --on-primary: var(--dark-on);
         --c-cape: var(--dark-cape);
         --c-pink: var(--dark-cape);
         --c-coral: var(--dark-cape);
@@ -289,9 +258,7 @@
   --focus: var(--dark-link);
   --accent-text: var(--dark-link);
   --link: var(--dark-link);
-  --primary: var(--track-volunteer-text);
-  --on-primary: var(--dark-on);
-  --tint: color-mix(in oklab, var(--accent) 14%, var(--surface));
+  --primary: var(--track-volunteer-text); --on-primary: var(--dark-on); --tint: color-mix(in oklab, var(--accent) 14%, var(--surface));
   --c-cape: var(--dark-cape);
   --c-pink: var(--dark-cape);
   --c-coral: var(--dark-cape);
@@ -312,8 +279,7 @@
   --on-accent: var(--on-track-nonprofit);
   --accent-text: var(--track-nonprofit-text);
   --tone: var(--track-nonprofit);
-  --primary: var(--track-nonprofit-text);
-  --tint: color-mix(in oklab, var(--accent) 14%, var(--surface));
+  --primary: var(--track-nonprofit-text); --tint: color-mix(in oklab, var(--accent) 14%, var(--surface));
   --on-tone: var(--on-track-nonprofit);
   --hover-tint: var(--text);
 }
@@ -324,8 +290,7 @@
   --on-accent: var(--on-track-business);
   --accent-text: var(--track-business-text);
   --tone: var(--track-business);
-  --primary: var(--track-business-text);
-  --tint: color-mix(in oklab, var(--accent) 14%, var(--surface));
+  --primary: var(--track-business-text); --tint: color-mix(in oklab, var(--accent) 14%, var(--surface));
   --on-tone: var(--on-track-business);
   --hover-tint: var(--text);
 }

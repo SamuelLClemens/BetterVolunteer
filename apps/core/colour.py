@@ -165,7 +165,9 @@ def legacy_colours(theme, region=False, path=TOKENS_CSS):
                 try:
                     found[name] = found[ref.group(1)] if ref else _to_hex(value)
                 except (KeyError, ValueError):
-                    found.pop(name, None)  # not a plain colour (a color-mix() tint): nothing to measure
+                    found.pop(
+                        name, None
+                    )  # not a plain colour (a color-mix() tint): nothing to measure
     return found
 
 

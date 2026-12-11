@@ -24,7 +24,13 @@ BUTTONS = {"btn-primary", "btn-outline", "btn-ghost", "btn-danger", "btn-link"}
 
 
 def files(pattern):
-    return [p for p in ROOT.rglob(pattern) if not SKIP & set(p.relative_to(ROOT).parts)]
+    # docs/design holds the static mock pages of the design study, with their own class names
+    return [
+        p
+        for p in ROOT.rglob(pattern)
+        if not SKIP & set(p.relative_to(ROOT).parts)
+        and p.relative_to(ROOT).parts[:2] != ("docs", "design")
+    ]
 
 
 def template_classes():

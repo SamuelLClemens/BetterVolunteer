@@ -54,7 +54,13 @@ def _declared_primary(track):
     if track == "volunteer":
         selector = r":root\s*"
     else:
-        selector = r'\[data-track="' + track + r'"\],\s*\[data-track="' + track + r'"\] :is\(\.band, \.hero\)\s*'
+        selector = (
+            r'\[data-track="'
+            + track
+            + r'"\],\s*\[data-track="'
+            + track
+            + r'"\] :is\(\.band, \.hero\)\s*'
+        )
     block = re.search(selector + r"\{([^{}]*)\}", css)
     assert block is not None, track
     return re.search(r"--primary:\s*var\((--[a-z-]+)\)", block.group(1)).group(1)
@@ -79,7 +85,7 @@ def test_the_new_roles_are_set_where_the_fallback_and_the_dark_regions_can_find_
     selectors, declarations = colour.always_dark_rule()
     assert {"--primary", "--on-primary"} <= set(declarations)
     for name in ("--t-1", "--t-6", "--s-8", "--r-1", "--r-3", "--tap"):
-        assert re.search(rf"^\s*{name}:", css, flags=re.M)
+        assert re.search(rf"{name}:\s*[0-9]", css)
 
 
 def test_the_ink_panel_carries_light_text_at_seven_to_one():
