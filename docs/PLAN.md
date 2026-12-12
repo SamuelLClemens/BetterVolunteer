@@ -1320,4 +1320,4 @@ Legal items of BV-CHAT (owner decision, not reviewed by a lawyer; no advice give
 - Score 1 average 7.2. Lowest: launch readiness (3.5), content (5), privacy (5.5). Phase B starts the slices that are safe in parallel; phase C writes Score 2.
 
 ## Council of 2026-12-12 (owner's request: separation, trust, Google-style experience, logo character, gentler wording; report and slices in `docs/COUNCIL-2026-12-12.md`; nothing built yet)
-- Slices in order: BV-SEP1, BV-SEP2, BV-TRUST1, BV-TRUST2, BV-TRUST3, BV-VOICE1, BV-LOOP1, BV-LOGO1, BV-LOGO2, BV-PAR0. Owner questions 1 to 4 in section 6 of the report; owner desk items in section 7.
+- Slices in order: BV-SEP1, BV-SEP2, BV-TRUST1, BV-TRUST2, BV-TRUST3, BV-VOICE1, BV-LOOP1, BV-LOGO1, BV-LOGO2, BV-PAR0. Owner decisions of 2026-12-12 in section 6 of the report: country map at the bottom of home, landing pages and Settings (amends 2026-12-11); logo redrawn, owner signs off before use; competitor research now, building after the trust slices; hero line in sentence case. Owner desk items in section 7.
