@@ -55,4 +55,5 @@
   {% include "pages/_volunteer_link.html" %}
   <a href="{% url 'pages:businesses' %}">{% translate "Running a business? See what businesses get" %}</a>
 </nav>
+{% if country_map %}{% include "core/_settings_map.html" %}{% endif %}
 {% endblock %}

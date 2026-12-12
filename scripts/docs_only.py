@@ -19,6 +19,7 @@ DOC_NAMES = ("NOTES.md", "README.md")
 # Every test that reads a docs file. apps/core/tests/test_docs_only.py fails when a test that does is missing here.
 DOCS_TESTS = (
     "apps/core/tests/test_analytics.py",
+    "apps/core/tests/test_b7b_parts.py",
     "apps/core/tests/test_ci_minutes.py",
     "apps/core/tests/test_deploy_plan.py",
     "apps/core/tests/test_integrations_guard.py",

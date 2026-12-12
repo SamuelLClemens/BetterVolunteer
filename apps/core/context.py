@@ -4,7 +4,7 @@ from django.conf import settings
 from django.urls import reverse, translate_url
 from django.utils.translation import get_language, get_language_info
 
-from . import bridge, flags, installable, markets, release, seo
+from . import countries, flags, installable, markets, release, seo
 from .launch import gates_for
 from .nav import ACCOUNT_MENU, context_of, current, existing, items_for, next_query, track_of
 
@@ -76,9 +76,15 @@ def shell(request):
         "card_url": reverse("core:card") if member else "",
         "alternates": alternates,
         "market": market,
+        "site_country": markets.name(
+            market
+        ),  # BV-SEP1: the country this site is, for copy that names it
+        "country_map": countries.settings_map(
+            request
+        ),  # BV-SEP1: the map block at the bottom of Settings and the landing pages
         "market_choices": [  # an instance (CS1) has no switch, nor any site once door_only is on (package E)
             {"code": code, "name": markets.name(code), "current": code == market}
-            for code in (() if markets.instance() or bridge.door_only() else markets.MARKETS)
+            for code in (() if markets.single() else markets.MARKETS)
         ],
         "flag": flags.flag_for(get_language() or "en"),
         "market_chosen": markets.chosen(request) is not None,

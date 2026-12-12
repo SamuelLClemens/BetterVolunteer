@@ -261,10 +261,6 @@ msgstr "Este link de convite não funciona mais"
 msgid "Invitation links work for a limited time. If you are still on the waiting list, you stay on it, and we will invite you again when there is room."
 msgstr "Os links de convite valem por tempo limitado. Se você ainda estiver na lista de espera, continua nela, e convidaremos você novamente quando houver vaga."
 
-#: apps/waitlist/templates/waitlist/join.html
-msgid "We are opening in Israel and the United States a few spots at a time. Leave your email, and we will invite you as soon as there is room."
-msgstr "Estamos abrindo em Israel e nos Estados Unidos aos poucos, algumas vagas por vez. Deixe seu e-mail e convidaremos você assim que houver espaço."
-
 #: apps/waitlist/templates/waitlist/thanks.html
 msgid "Thanks! We just sent you one email with a link. Open it and press the button to hold your spot on the list. It usually arrives within minutes, but on busy days it can take a few days. Check your spam folder too."
 msgstr "Obrigado! Acabamos de enviar a você um e-mail com um link. Abra-o e toque no botão para garantir sua vaga na lista. Ele costuma chegar em minutos, mas em dias de muito movimento pode levar alguns dias. Veja também a caixa de spam."
@@ -272,3 +268,7 @@ msgstr "Obrigado! Acabamos de enviar a você um e-mail com um link. Abra-o e toq
 #: apps/waitlist/templates/waitlist/thanks.html
 msgid "Typed the wrong address, or the email never came? Remove the address and join again."
 msgstr "Digitou o endereço errado ou o e-mail não chegou? Remova o endereço e entre de novo."
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "We are opening in %(site_country)s a few spots at a time. Leave your email, and we will invite you as soon as there is room."
+msgstr "Estamos abrindo: %(site_country)s, algumas vagas por vez. Deixe seu e-mail e convidaremos você assim que houver lugar."

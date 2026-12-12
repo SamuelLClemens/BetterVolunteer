@@ -722,10 +722,6 @@ msgid "We got your message and will reply by email."
 msgstr "हमें आपका संदेश मिल गया है और हम ईमेल से जवाब देंगे।"
 
 #: apps/pages/templates/pages/home.html
-msgid "Volunteer near you, get your hours verified and climb 20 levels. Local businesses thank the people who show up. Opening by invitation in Israel and the United States."
-msgstr "अपने पास स्वयंसेवा करें, अपने घंटे सत्यापित करवाएं और 20 स्तर चढ़ें। स्थानीय व्यवसाय आने वालों को धन्यवाद कहते हैं। इज़राइल और संयुक्त राज्य अमेरिका में फ़िलहाल केवल आमंत्रण से खुल रहा है।"
-
-#: apps/pages/templates/pages/home.html
 msgid "Volunteer near you. Local businesses say thank you."
 msgstr "अपने पास स्वयंसेवा करें। स्थानीय व्यवसाय आपको धन्यवाद कहते हैं।"
 
@@ -744,10 +740,6 @@ msgstr "अपने मोहल्ले के स्वयंसेवको
 #: apps/pages/templates/pages/home.html
 msgid "Want to volunteer today? Here are other places to look"
 msgstr "आज स्वयंसेवा करना चाहते हैं? देखने के लिए ये दूसरी जगहें हैं"
-
-#: apps/pages/templates/pages/home.html
-msgid "Better Volunteer opens by invitation in Israel and the United States while our first nonprofits and businesses come on board. Ask now, and we will email you when your spot is ready."
-msgstr "Better Volunteer इज़राइल और संयुक्त राज्य अमेरिका में फ़िलहाल केवल आमंत्रण से खुल रहा है, क्योंकि हमारी पहली गैर-लाभकारी संस्थाएं और व्यवसाय जुड़ रहे हैं। अभी अनुरोध करें, और आपकी जगह तैयार होते ही हम आपको ईमेल करेंगे।"
 
 #: apps/pages/templates/pages/nonprofits.html
 msgid "Your nonprofit is probably already listed. Claim its page, post volunteer days and confirm hours in one tap."
@@ -804,3 +796,11 @@ msgstr "हमें अपनी गैर-लाभकारी संस्�
 #: apps/pages/templates/pages/nonprofits.html
 msgid "Tap “I work here”. The register fills in your name, city and %(number)s. We check every claim before we hand you the page."
 msgstr "“मैं यहां कार्यरत हूं” पर टैप करें। पंजीकरण आपका नाम, शहर और %(number)s भर देता है। पेज आपको सौंपने से पहले हम हर दावे की जांच करते हैं।"
+
+#: apps/pages/templates/pages/home.html
+msgid "Volunteer near you, get your hours verified and climb 20 levels. Local businesses thank the people who show up. Opening by invitation in %(site_country)s."
+msgstr "अपने पास स्वयंसेवा करें, अपने घंटों का सत्यापन पाएँ और 20 स्तर चढ़ें। स्थानीय व्यवसाय आने वालों को धन्यवाद देते हैं। आमंत्रण से शुरू: %(site_country)s।"
+
+#: apps/pages/templates/pages/home.html
+msgid "Better Volunteer opens by invitation in %(site_country)s while our first nonprofits and businesses come on board. Ask now, and we will email you when your spot is ready."
+msgstr "Better Volunteer आमंत्रण से शुरू हो रहा है: %(site_country)s, जबकि हमारे पहले गैर-लाभकारी संगठन और व्यवसाय जुड़ रहे हैं। अभी अनुरोध करें, आपकी जगह तैयार होते ही हम ईमेल करेंगे।"

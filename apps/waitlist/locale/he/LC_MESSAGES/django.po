@@ -261,10 +261,6 @@ msgstr "קישור ההזמנה הזה כבר אינו תקף"
 msgid "Invitation links work for a limited time. If you are still on the waiting list, you stay on it, and we will invite you again when there is room."
 msgstr "קישורי הזמנה תקפים לזמן מוגבל. אם אתם עדיין ברשימת ההמתנה, אתם נשארים בה, ונזמין אתכם שוב כשיהיה מקום."
 
-#: apps/waitlist/templates/waitlist/join.html
-msgid "We are opening in Israel and the United States a few spots at a time. Leave your email, and we will invite you as soon as there is room."
-msgstr "\"עדיף להתנדב\" נפתחת בישראל ובארצות הברית, כמה מקומות בכל פעם. השאירו את המייל שלכם, ונזמין אתכם ברגע שיתפנה מקום."
-
 #: apps/waitlist/templates/waitlist/thanks.html
 msgid "Thanks! We just sent you one email with a link. Open it and press the button to hold your spot on the list. It usually arrives within minutes, but on busy days it can take a few days. Check your spam folder too."
 msgstr "תודה! שלחנו לכם עכשיו מייל אחד עם קישור. פתחו אותו ולחצו על הכפתור כדי לשמור את המקום שלכם ברשימה. בדרך כלל הוא מגיע תוך דקות, אבל בימים עמוסים זה יכול לקחת כמה ימים. בדקו גם בתיקיית הספאם."
@@ -272,3 +268,7 @@ msgstr "תודה! שלחנו לכם עכשיו מייל אחד עם קישור. 
 #: apps/waitlist/templates/waitlist/thanks.html
 msgid "Typed the wrong address, or the email never came? Remove the address and join again."
 msgstr "הקלדתם כתובת שגויה, או שהמייל לא הגיע? הסירו את הכתובת והצטרפו שוב."
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "We are opening in %(site_country)s a few spots at a time. Leave your email, and we will invite you as soon as there is room."
+msgstr "\"עדיף להתנדב\" נפתחת ב%(site_country)s כמה מקומות בכל פעם. השאירו את כתובת המייל שלכם ונזמין אתכם ברגע שיהיה מקום."

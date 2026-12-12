@@ -261,10 +261,6 @@ msgstr "此邀请链接已失效"
 msgid "Invitation links work for a limited time. If you are still on the waiting list, you stay on it, and we will invite you again when there is room."
 msgstr "邀请链接的有效期有限。如果你仍在候补名单上，你将保留在名单上，待有名额时我们会再次邀请你。"
 
-#: apps/waitlist/templates/waitlist/join.html
-msgid "We are opening in Israel and the United States a few spots at a time. Leave your email, and we will invite you as soon as there is room."
-msgstr "我们在以色列和美国分批开放，每次只开放少量名额。留下你的电子邮件，一有空位我们就会邀请你。"
-
 #: apps/waitlist/templates/waitlist/thanks.html
 msgid "Thanks! We just sent you one email with a link. Open it and press the button to hold your spot on the list. It usually arrives within minutes, but on busy days it can take a few days. Check your spam folder too."
 msgstr "谢谢！我们刚刚给你发了一封带链接的电子邮件。打开邮件并点击按钮，即可保住你在名单上的名额。邮件通常几分钟内送达，但繁忙时可能需要几天。也请查看垃圾邮件文件夹。"
@@ -272,3 +268,7 @@ msgstr "谢谢！我们刚刚给你发了一封带链接的电子邮件。打开
 #: apps/waitlist/templates/waitlist/thanks.html
 msgid "Typed the wrong address, or the email never came? Remove the address and join again."
 msgstr "地址输错了，或者没有收到邮件？请移除该地址后重新加入。"
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "We are opening in %(site_country)s a few spots at a time. Leave your email, and we will invite you as soon as there is room."
+msgstr "我们正在开放：%(site_country)s，每次开放少量名额。留下你的邮箱，一有名额我们就邀请你。"

@@ -1,5 +1,5 @@
 {# Country switch (L5a) and the Countries link (CS4): one button per market while this deploy still serves both countries (and, once the visitor has chosen, a way back to the browser's settings), then the link to the Countries page, which is all a one-country site shows. A plain POST to /market/ with no script; it carries no CSRF token on purpose (a token would set a cookie on every page), and its cookie is written only when a button is pressed. Not drawn where the URL does not exist (a test URL map). #}
-{% load i18n %}{% url 'market' as market_url %}{% url 'core:countries' as countries_url %}{% if market_url and market_choices %}
+{% load i18n %}{% url 'market' as market_url %}{% if market_url and market_choices %}
 <form class="market" method="post" action="{{ market_url }}" aria-label="{% translate 'Choose a country' %}">
   <input type="hidden" name="next" value="{{ market_next }}">
   <ul class="market-list">
@@ -7,5 +7,4 @@
     {% endfor %}{% if market_chosen %}<li><button type="submit" name="market" value="auto" class="market-auto">{% translate "Use my browser's settings" %}</button></li>{% endif %}
   </ul>
 </form>
-{% endif %}{% if countries_url and market_choices %}<p class="countries-link"><a href="{{ countries_url }}">{% translate "All countries" %}</a></p>
 {% endif %}

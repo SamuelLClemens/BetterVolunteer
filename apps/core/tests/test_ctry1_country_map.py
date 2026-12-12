@@ -5,117 +5,185 @@ from collections import deque
 
 import pytest
 
+from apps.core import markets
 from apps.events.tests.conftest import make_day
 
-pytestmark = pytest.mark.django_db
+pytestmark = [pytest.mark.django_db, pytest.mark.shipped_bridge]
 
-# What names the other country, by instance mode: its name in English and Hebrew, and its own host.
+# What names the other country, by site: its name in English and Hebrew, its own host, and its words (BV-SEP1).
+# "USA" is the live American site (BV_COUNTRY unset, the shipped data/bridge.json); "US" and "IL" are instances.
+_ISRAEL = r"Israel|il\.bettervolunteer\.org|ישראל|Jerusalem|ירושלים|\bamuta\b|עמותה|₪|\bNIS\b"
+_USA = (
+    r"United States|\bUSA\b|(?<![\w.])bettervolunteer\.org|ארצות הברית|ארה\"ב|American|אמריקאי"
+    r"|\bEIN\b|\bIRS\b|\$|\bUS\$"
+)
 OTHER = {
-    "US": re.compile(r"Israel|il\.bettervolunteer\.org|ישראל", re.I),
-    "IL": re.compile(r"United States|\bUSA\b|(?<![\w.])bettervolunteer\.org", re.I),
+    "USA": re.compile(_ISRAEL, re.I),
+    "US": re.compile(_ISRAEL, re.I),
+    "IL": re.compile(_USA, re.I),
 }
 MAP = re.compile(r'<section class="panel settings-map".*?</section>', re.S)
-# Copy that names both countries and is the owner's to decide (OWNER DESK, BV-CTRY1): the exact sentences, nothing wider.
-KNOWN_COPY = (
-    "Opening by invitation in Israel and the United States.",  # the home page's description
-    "Better Volunteer opens by invitation in Israel and the United States",  # the home page's invitation card
-    "We are opening in Israel and the United States a few spots at a time.",  # the waiting list's intro and description
-    '<option value="IL">Israel</option>',  # the waiting list's and the business form's own-country field
-    '<option value="US">United States</option>',
-)
-START = (
-    "/en/",
-    "/en/nonprofits/",
-    "/en/businesses/",
-    "/en/levels/",
-    "/en/plans/",
-    "/en/privacy/",
-    "/en/about/",
-    "/en/terms/",
-    "/en/accessibility/",
-    "/en/contact/",
-    "/en/opportunities/",
-    "/en/find/",
-    "/en/jobs/",
-    "/en/perks/",
-    "/en/donate/",
-    "/en/impact/",
-    "/en/login/",
-    "/en/countries/",
-    "/en/settings/",
-    "/en/no-such-page/",
+# Copy that names both countries: none is allowed any more (BV-SEP1).
+KNOWN_COPY = ()
+STARTS = (
+    "/{lang}/",
+    "/{lang}/nonprofits/",
+    "/{lang}/businesses/",
+    "/{lang}/levels/",
+    "/{lang}/plans/",
+    "/{lang}/privacy/",
+    "/{lang}/about/",
+    "/{lang}/terms/",
+    "/{lang}/accessibility/",
+    "/{lang}/contact/",
+    "/{lang}/opportunities/",
+    "/{lang}/find/",
+    "/{lang}/jobs/",
+    "/{lang}/perks/",
+    "/{lang}/donate/",
+    "/{lang}/impact/",
+    "/{lang}/login/",
+    "/{lang}/countries/",
+    "/{lang}/settings/",
+    "/{lang}/waitlist/",
+    "/{lang}/no-such-page/",
 )
 SKIP = ("/logout", "/market/", "/export", "/delete", "/admin", "/media/", "/static/", "/sitemap")
+
+
+def _set_mode(settings, mode):
+    settings.BV_COUNTRY = "" if mode == "USA" else mode
+
+
+def _languages(mode):
+    """Every language the site's own menu lists (the live ones, and Hebrew as the Israeli site's stand-in default)."""
+    market = "US" if mode == "USA" else mode
+    return markets.shown_in(market)
 
 
 def _scrub(html):
     html = MAP.sub("", html)
     for sentence in KNOWN_COPY:
         html = html.replace(sentence, "")
+    # The page's own head carries the site's address in links and tags; only words and the other host matter here.
     return html
 
 
-def _crawl(client, mode, limit=160):
+def _crawl(client, mode, lang, limit=160):
     """Render the start pages and the same-site pages they link to, up to `limit`; returns {path: scrubbed html}."""
-    seen, pages, queue = set(), {}, deque(START)
+    seen, pages = set(), {}
+    queue = deque(path.format(lang=lang) for path in STARTS)
     while queue and len(pages) < limit:
         path = queue.popleft()
-        if path in seen or any(part in path for part in SKIP) or not path.startswith("/en/"):
+        if path in seen or any(part in path for part in SKIP) or not path.startswith(f"/{lang}/"):
             continue
         seen.add(path)
         response = client.get(path, follow=True)
         assert response.status_code < 500, f"{mode} {path} answered {response.status_code}"
         html = response.content.decode(errors="replace")
         pages[path] = _scrub(html)
-        queue.extend(re.findall(r'href="(/en/[^"#?]*)', html))
+        queue.extend(re.findall(rf'href="(/{lang}/[^"#?]*)', html))
     return pages
 
 
-def _assert_clean(pages, mode):
+def _assert_clean(pages, mode, label=None):
     bad = {}
     for path, html in pages.items():
         found = OTHER[mode].findall(html)
         if found:
             bad[path] = sorted(set(found))
-    assert not bad, f"{mode} site names the other country outside the Settings map: {bad}"
+    assert not bad, f"{label or mode} site names the other country outside the country map: {bad}"
 
 
-@pytest.mark.parametrize("mode", ["US", "IL"])
-def test_the_other_country_shows_only_in_the_settings_map(client, settings, org, volunteer, mode):
-    settings.BV_COUNTRY = mode
+@pytest.mark.parametrize("mode", ["USA", "US", "IL"])
+def test_the_other_country_shows_only_in_the_country_map(client, settings, org, volunteer, mode):
+    _set_mode(settings, mode)
     make_day(org, title="Pantry shift")
-    pages = _crawl(client, mode)
-    assert len(pages) > 15
-    _assert_clean(pages, mode)
+    codes = _languages(mode)
+    assert "en" in codes or mode == "IL"
+    for lang in codes:
+        pages = _crawl(client, mode, lang)
+        assert len(pages) > 15, f"{mode} {lang}: only {len(pages)} pages reached"
+        _assert_clean(pages, mode, f"{mode}/{lang}")
     client.force_login(volunteer)
-    signed_in = _crawl(client, mode)
-    assert "/en/settings/" in signed_in
-    _assert_clean(signed_in, mode)
+    for lang in codes:
+        signed_in = _crawl(client, mode, lang)
+        assert f"/{lang}/settings/" in signed_in
+        _assert_clean(signed_in, mode, f"{mode}/{lang} signed in")
 
 
 @pytest.mark.parametrize(
-    ("mode", "name", "host"), [("US", "Israel", "il."), ("IL", "United States", "")]
+    ("mode", "name", "host"),
+    [("USA", "Israel", "il."), ("US", "Israel", "il."), ("IL", "United States", "")],
 )
-def test_settings_ends_with_the_map_and_it_is_the_way_across(
+def test_the_map_ends_settings_and_every_landing_page(
     client, settings, volunteer, mode, name, host
 ):
-    settings.BV_COUNTRY = mode
-    for signed_in in (False, True):
-        if signed_in:
-            client.force_login(volunteer)
-        html = client.get("/en/settings/").content.decode()
-        assert html.count('class="panel settings-map"') == 1
-        block = MAP.search(html).group(0)
-        assert name in block and f'href="https://{host}bettervolunteer.org/"' in block
-        assert "settings-map-list" in block and "<script" not in block
-        after = html[html.index(block) + len(block) :].split("</main>")[0]
-        assert "<section" not in after and "<form" not in after
+    _set_mode(settings, mode)
+    for path in ("/en/settings/", "/en/", "/en/nonprofits/", "/en/businesses/"):
+        for signed_in in (False, True):
+            if signed_in:
+                client.force_login(volunteer)
+            elif path != "/en/settings/" and client.get(path).status_code != 200:
+                continue
+            response = client.get(path)
+            if response.status_code != 200:  # a signed-in member's landing page is their home
+                continue
+            html = response.content.decode()
+            assert html.count('class="panel settings-map"') == 1, path
+            block = MAP.search(html).group(0)
+            assert name in block and f'href="https://{host}bettervolunteer.org/"' in block
+            assert "settings-map-list" in block and "<script" not in block
+            after = html[html.index(block) + len(block) :].split("</main>")[0]
+            assert "<section" not in after and "<form" not in after, path
+        client.logout()
+
+
+@pytest.mark.parametrize("mode", ["USA", "US", "IL"])
+def test_no_country_switch_and_no_all_countries_link(client, settings, mode):
+    _set_mode(settings, mode)
+    html = client.get("/en/").content.decode()
+    assert 'class="market"' not in html and "All countries" not in html
+
+
+@pytest.mark.parametrize("mode", ["USA", "US", "IL"])
+def test_the_forms_never_offer_the_other_country(client, settings, mode):
+    _set_mode(settings, mode)
+    own = "IL" if mode == "IL" else "US"
+    other = "US" if mode == "IL" else "IL"
+    for path in ("/en/waitlist/", "/en/join/", "/en/businesses/"):
+        html = client.get(path, follow=True).content.decode()
+        assert f'<option value="{other}"' not in html, path
+    html = client.get("/en/waitlist/").content.decode()
+    assert f'<option value="{own}"' in html
+    posted = client.post(
+        "/en/waitlist/",
+        {
+            "email": "x@example.com",
+            "door": "member",
+            "country": other,
+            "language": "en",
+            "consent": "on",
+        },
+    )
+    assert posted.status_code == 200  # the form is shown again, nothing was kept
+
+
+@pytest.mark.parametrize("mode", ["USA", "US", "IL"])
+def test_sitemap_and_robots_name_only_this_country(client, settings, mode):
+    _set_mode(settings, mode)
+    other = "US" if mode == "IL" else "IL"
+    sitemap = client.get("/sitemap.xml").content.decode()
+    robots = client.get("/robots.txt").content.decode()
+    assert "/countries/" not in sitemap
+    assert f"/{other}" not in robots and f"/{other}/" not in sitemap
 
 
 def test_the_countries_address_leads_to_settings_on_a_one_country_site(client, settings):
-    settings.BV_COUNTRY = "US"
-    response = client.get("/en/countries/")
-    assert response.status_code == 302 and response["Location"] == "/en/settings/"
+    for mode in ("USA", "US", "IL"):
+        _set_mode(settings, mode)
+        response = client.get("/en/countries/")
+        assert response.status_code == 302 and response["Location"] == "/en/settings/"
 
 
 def test_a_visitor_can_open_settings_and_the_button_is_a_plain_link(client, settings):

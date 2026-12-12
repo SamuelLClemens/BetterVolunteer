@@ -722,10 +722,6 @@ msgid "We got your message and will reply by email."
 msgstr "Мы получили ваше сообщение и ответим по электронной почте."
 
 #: apps/pages/templates/pages/home.html
-msgid "Volunteer near you, get your hours verified and climb 20 levels. Local businesses thank the people who show up. Opening by invitation in Israel and the United States."
-msgstr "Волонтёрьте рядом с домом, подтверждайте свои часы и поднимайтесь по 20 уровням. Местные компании благодарят тех, кто приходит. Открытие по приглашениям в Израиле и Соединённых Штатах."
-
-#: apps/pages/templates/pages/home.html
 msgid "Volunteer near you. Local businesses say thank you."
 msgstr "Волонтёрьте рядом с домом. Местные компании скажут спасибо."
 
@@ -744,10 +740,6 @@ msgstr "Поблагодарите волонтёров вашего район�
 #: apps/pages/templates/pages/home.html
 msgid "Want to volunteer today? Here are other places to look"
 msgstr "Хотите стать волонтёром сегодня? Вот где ещё можно поискать"
-
-#: apps/pages/templates/pages/home.html
-msgid "Better Volunteer opens by invitation in Israel and the United States while our first nonprofits and businesses come on board. Ask now, and we will email you when your spot is ready."
-msgstr "Better Volunteer открывается по приглашениям в Израиле и Соединённых Штатах, пока к нам присоединяются первые некоммерческие организации и компании. Оставьте заявку сейчас, и мы напишем вам, когда ваше место будет готово."
 
 #: apps/pages/templates/pages/nonprofits.html
 msgid "Your nonprofit is probably already listed. Claim its page, post volunteer days and confirm hours in one tap."
@@ -804,3 +796,11 @@ msgstr "Расскажите нам о своей некоммерческой �
 #: apps/pages/templates/pages/nonprofits.html
 msgid "Tap “I work here”. The register fills in your name, city and %(number)s. We check every claim before we hand you the page."
 msgstr "Нажмите «Я работаю здесь». Реестр подставит ваше название, город и %(number)s. Мы проверяем каждую заявку, прежде чем передать вам страницу."
+
+#: apps/pages/templates/pages/home.html
+msgid "Volunteer near you, get your hours verified and climb 20 levels. Local businesses thank the people who show up. Opening by invitation in %(site_country)s."
+msgstr "Волонтёрьте рядом с домом, подтверждайте часы и поднимайтесь на 20 уровней. Местные компании благодарят тех, кто приходит. Открываемся по приглашениям: %(site_country)s."
+
+#: apps/pages/templates/pages/home.html
+msgid "Better Volunteer opens by invitation in %(site_country)s while our first nonprofits and businesses come on board. Ask now, and we will email you when your spot is ready."
+msgstr "Better Volunteer открывается по приглашениям: %(site_country)s, пока подключаются первые некоммерческие организации и компании. Оставьте заявку, и мы напишем, когда ваше место будет готово."

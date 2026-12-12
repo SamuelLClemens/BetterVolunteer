@@ -261,10 +261,6 @@ msgstr "Эта ссылка-приглашение больше не работ�
 msgid "Invitation links work for a limited time. If you are still on the waiting list, you stay on it, and we will invite you again when there is room."
 msgstr "Ссылки-приглашения действуют ограниченное время. Если вы всё ещё в списке ожидания, вы остаётесь в нём, и мы пригласим вас снова, когда появится место."
 
-#: apps/waitlist/templates/waitlist/join.html
-msgid "We are opening in Israel and the United States a few spots at a time. Leave your email, and we will invite you as soon as there is room."
-msgstr "Мы открываемся в Израиле и Соединённых Штатах, по нескольку мест за раз. Оставьте свою почту, и мы пригласим вас, как только появится место."
-
 #: apps/waitlist/templates/waitlist/thanks.html
 msgid "Thanks! We just sent you one email with a link. Open it and press the button to hold your spot on the list. It usually arrives within minutes, but on busy days it can take a few days. Check your spam folder too."
 msgstr "Спасибо! Мы только что отправили вам одно письмо со ссылкой. Откройте его и нажмите кнопку, чтобы закрепить своё место в списке. Обычно оно приходит в течение нескольких минут, но в загруженные дни может идти несколько дней. Проверьте и папку «Спам»."
@@ -272,3 +268,7 @@ msgstr "Спасибо! Мы только что отправили вам од�
 #: apps/waitlist/templates/waitlist/thanks.html
 msgid "Typed the wrong address, or the email never came? Remove the address and join again."
 msgstr "Ошиблись в адресе или письмо так и не пришло? Удалите адрес и присоединитесь снова."
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "We are opening in %(site_country)s a few spots at a time. Leave your email, and we will invite you as soon as there is room."
+msgstr "Мы открываемся: %(site_country)s, по несколько мест за раз. Оставьте свою почту, и мы пригласим вас, как только появится место."
