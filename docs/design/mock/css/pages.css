@@ -1,0 +1,223 @@
+/* Design study BV-DESIGN1: page layouts, first half (home hero, numbers, doors, steps, Find list and map). */
+
+/* Home: photo, then the headline and search on a solid ink panel (text never sits on the photo) */
+.hero {
+  background: var(--ink-panel);
+  color: var(--on-ink-panel);
+}
+
+.hero-photo {
+  inline-size: 100%;
+  block-size: 150px;
+  object-fit: cover;
+  object-position: 50% 78%;
+}
+
+.hero-panel {
+  display: grid;
+  gap: var(--s-3);
+  padding-block: var(--s-5) var(--s-6);
+}
+
+.hero h1 {
+  font-size: var(--t-6);
+}
+
+.hero .eyebrow {
+  color: var(--brand-sky);
+}
+
+.hero p {
+  color: var(--on-ink-panel-2);
+  font-size: var(--t-3);
+}
+
+.search {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s-2);
+  margin-block-start: var(--s-2);
+}
+
+.hero .input {
+  border-color: transparent;
+}
+
+.hero .btn-primary {
+  background: oklch(0.8 0.1 241);
+  color: var(--ink-panel);
+}
+
+.hero-alt {
+  color: var(--on-ink-panel);
+  font-size: var(--t-1);
+}
+
+.hero-alt a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--on-ink-panel);
+  font-weight: var(--w-bold);
+}
+
+@media (min-width: 900px) {
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .hero-photo {
+    block-size: 440px;
+    order: 2;
+  }
+
+  .hero-panel {
+    padding-inline: max(var(--s-4), calc((100vw - var(--max-w)) / 2 + var(--s-4))) var(--s-6);
+  }
+}
+
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-3);
+}
+
+.numbers .stat b {
+  font-size: var(--t-5);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-block-end: var(--s-4);
+}
+
+.section-head a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-weight: var(--w-bold);
+}
+
+.doors {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.door {
+  display: grid;
+  grid-template-columns: 44px 1fr 20px;
+  gap: var(--s-3);
+  align-items: center;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.door-mark {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: var(--r-2);
+  background: var(--tint);
+  color: var(--on-tint);
+}
+
+.door-np .door-mark {
+  background: var(--warn-tint);
+  color: var(--warn);
+}
+
+.door-biz .door-mark {
+  background: light-dark(oklch(0.95 0.05 85), oklch(0.32 0.05 85));
+  color: light-dark(oklch(0.4 0.085 70), oklch(0.84 0.14 85));
+}
+
+.steps {
+  display: grid;
+  gap: var(--s-4);
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: var(--s-3);
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--on-tint);
+  font-weight: var(--w-heavy);
+}
+
+@media (min-width: 900px) {
+  .doors,
+  .steps,
+  .list-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Find: search, filter chips, a results bar, the list; the map beside it on wide screens */
+.find-head {
+  display: grid;
+  gap: var(--s-3);
+  padding-block: var(--s-4);
+}
+
+.results-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-block: var(--s-2) var(--s-3);
+}
+
+.map {
+  display: none;
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.map svg {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+@media (min-width: 900px) {
+  .find-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s-5);
+    align-items: start;
+  }
+
+  .map {
+    display: block;
+    position: sticky;
+    inset-block-start: calc(var(--bar-h) + var(--s-4));
+  }
+
+  .find-head {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+.map-show {
+  display: block;
+}

@@ -1,0 +1,231 @@
+/* Design study BV-DESIGN1: shared parts of the mock pages (buttons, fields, chips, the volunteer day card, fact rows, list rows, segmented control, empty state, stat). */
+
+/* Buttons: one filled primary per screen; secondary is outlined; quiet is a tint for the header and toolbars */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-block-size: var(--tap);
+  padding-inline: var(--s-5);
+  border: 2px solid transparent;
+  border-radius: var(--r-2);
+  font: inherit;
+  font-weight: var(--w-bold);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn-secondary {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.btn-quiet {
+  background: var(--tint);
+  color: var(--on-tint);
+}
+
+.btn-danger {
+  border-color: var(--warn);
+  background: var(--surface);
+  color: var(--warn);
+}
+
+.btn-block {
+  inline-size: 100%;
+}
+
+.btn-sm {
+  padding-inline: var(--s-3);
+}
+
+/* Fields: label above, 48 px well, help below */
+.field {
+  display: grid;
+  gap: var(--s-1);
+}
+
+.field label,
+.label {
+  font-size: var(--t-1);
+  font-weight: var(--w-bold);
+}
+
+.input {
+  inline-size: 100%;
+  min-block-size: var(--tap);
+  padding-inline: var(--s-3);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-2);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.input-icon {
+  position: relative;
+}
+
+.input-icon .icon {
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-start: 12px;
+  color: var(--text-2);
+}
+
+.input-icon .input {
+  padding-inline-start: 42px;
+}
+
+.help {
+  color: var(--text-2);
+  font-size: var(--t-1);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+/* Chips: filters (tappable, 48 px) and marks (labels inside cards) */
+.chips {
+  display: flex;
+  gap: var(--s-2);
+  overflow-x: auto;
+  padding-block: var(--s-1);
+  scrollbar-width: none;
+}
+
+.chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--s-1);
+  min-block-size: var(--tap);
+  padding-inline: var(--s-4);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--t-1);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--on-tint);
+  background: var(--tint);
+  color: var(--on-tint);
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding: 2px var(--s-2);
+  border-radius: var(--r-1);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--t-1);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mark-good {
+  background: var(--good-tint);
+  color: var(--good);
+}
+
+.mark-warn {
+  background: var(--warn-tint);
+  color: var(--warn);
+}
+
+/* Cards */
+.card {
+  padding: var(--s-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+/* The volunteer day card: one link holding a date block, title, organisation, time, place, places left */
+.day {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: var(--s-3);
+  align-items: start;
+}
+
+.date {
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  padding-block: var(--s-2);
+  border-radius: var(--r-2);
+  background: var(--tint);
+  color: var(--on-tint);
+  font-size: var(--t-1);
+  font-weight: var(--w-bold);
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.date b {
+  font-size: var(--t-4);
+  font-weight: var(--w-heavy);
+}
+
+.day {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.day:hover h3 {
+  text-decoration: underline;
+}
+
+.day-meta {
+  display: grid;
+  gap: 2px;
+  margin-block-start: var(--s-1);
+  color: var(--text-2);
+  font-size: var(--t-1);
+}
+
+.day-meta span,
+.fact {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.day-meta .icon {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.day-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-block-start: var(--s-2);
+}
+
+.list {
+  display: grid;
+  gap: var(--s-3);
+}

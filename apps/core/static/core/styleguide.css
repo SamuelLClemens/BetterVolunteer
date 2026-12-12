@@ -45,6 +45,10 @@
 }
 
 /* One rule per swatch: the page has no inline style, so each token is painted from here */
+[data-sw="--primary"] { background: var(--primary); }
+[data-sw="--on-primary"] { background: var(--on-primary); }
+[data-sw="--ink-panel"] { background: var(--ink-panel); }
+[data-sw="--on-ink-panel"] { background: var(--on-ink-panel); }
 [data-sw="--c-teal"] { background: var(--c-teal); }
 [data-sw="--c-teal-deep"] { background: var(--c-teal-deep); }
 [data-sw="--c-pink"] { background: var(--c-pink); }

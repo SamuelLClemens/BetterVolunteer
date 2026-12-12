@@ -1,0 +1,102 @@
+/* Design study BV-DESIGN1: proposed tokens v4 (colour roles light and dark, six type sizes per width, space, radius); a mock only, the site's tokens live in static/css/tokens.css. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../../../static/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Noto Sans Hebrew";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../../../static/fonts/noto-sans-hebrew.woff2") format("woff2");
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Brand, from the logo (unchanged): sky blue Earth head, brick red cape, ink figure */
+  --brand-sky: oklch(0.72 0.12 241);
+  --brand-cape: oklch(0.445 0.155 31);
+  --brand-ink: oklch(0.17 0.03 258);
+
+  /* Colour roles. Each pair is light, then dark. */
+  --bg: light-dark(oklch(0.975 0.008 80), oklch(0.17 0.025 258)); /* page canvas */
+  --surface: light-dark(oklch(1 0 0), oklch(0.225 0.028 258)); /* cards, bars, sheets */
+  --surface-2: light-dark(oklch(0.95 0.012 80), oklch(0.275 0.03 258)); /* quiet panels, field wells */
+  --text: light-dark(oklch(0.22 0.03 258), oklch(0.965 0.006 90)); /* body text */
+  --text-2: light-dark(oklch(0.42 0.03 258), oklch(0.86 0.015 258)); /* secondary text, 7:1 or better */
+  --line: light-dark(oklch(0.89 0.01 90), oklch(0.36 0.03 258)); /* dividers, card edges */
+  --line-strong: light-dark(oklch(0.55 0.025 258), oklch(0.62 0.03 258)); /* field edges, 3:1 */
+  --primary: light-dark(oklch(0.47 0.14 250), oklch(0.8 0.1 241)); /* the one filled action of a screen */
+  --on-primary: light-dark(oklch(1 0 0), oklch(0.17 0.03 258));
+  --tint: light-dark(oklch(0.94 0.035 241), oklch(0.3 0.06 250)); /* quiet fills: chips, selected tabs */
+  --on-tint: light-dark(oklch(0.36 0.12 252), oklch(0.9 0.06 241));
+  --link: light-dark(oklch(0.42 0.134 252), oklch(0.86 0.074 241));
+  --focus: light-dark(oklch(0.42 0.134 252), oklch(0.86 0.074 241));
+  --good: light-dark(oklch(0.42 0.11 150), oklch(0.82 0.12 150)); /* verified, places left */
+  --good-tint: light-dark(oklch(0.95 0.04 150), oklch(0.3 0.05 150));
+  --warn: light-dark(oklch(0.45 0.155 31), oklch(0.8 0.12 31)); /* few places, delete */
+  --warn-tint: light-dark(oklch(0.95 0.03 31), oklch(0.32 0.06 31));
+  --ink-panel: oklch(0.2 0.04 258); /* text panels over photos: dark in both themes */
+  --on-ink-panel: oklch(0.98 0.005 90);
+  --on-ink-panel-2: oklch(0.86 0.02 258);
+
+  /* Tracks: a page wears one accent (volunteer sky, nonprofit cape, business gold) for bands and marks only */
+  --accent: var(--brand-sky);
+  --accent-text: light-dark(oklch(0.4 0.12 250), oklch(0.86 0.074 241));
+
+  /* Type: six sizes per width (phone values here, wide screens below) */
+  --font: "Inter", "Noto Sans Hebrew", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --t-1: 0.875rem; /* 14: labels, meta */
+  --t-2: 1rem; /* 16: body */
+  --t-3: 1.125rem; /* 18: lead, card titles */
+  --t-4: 1.25rem; /* 20: section titles */
+  --t-5: 1.5rem; /* 24: page titles */
+  --t-6: 1.875rem; /* 30: hero and the big number */
+  --lh: 1.5;
+  --lh-tight: 1.2;
+  --w-bold: 700;
+  --w-heavy: 800;
+
+  /* Space (4-point), shape, size */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4.5rem;
+  --r-1: 8px; /* chips, small marks */
+  --r-2: 12px; /* buttons, fields */
+  --r-3: 16px; /* cards */
+  --r-pill: 999px;
+  --tap: 48px; /* every target; 44 is the floor */
+  --bar-h: 60px;
+  --max-w: 72rem;
+  --shadow: 0 1px 2px light-dark(oklch(0.25 0.03 258 / 0.08), oklch(0 0 0 / 0.4)),
+    0 4px 14px -6px light-dark(oklch(0.25 0.03 258 / 0.18), oklch(0 0 0 / 0.5));
+}
+
+@media (min-width: 900px) {
+  :root {
+    --t-4: 1.375rem; /* 22 */
+    --t-5: 2rem; /* 32 */
+    --t-6: 2.75rem; /* 44 */
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
