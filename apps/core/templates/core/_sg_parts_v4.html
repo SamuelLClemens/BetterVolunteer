@@ -1,0 +1,38 @@
+{# Style guide: the shared parts of the new look (BV-UI2) once, in the scheme and direction of the panel that includes this (`c` is its v4 copy). #}
+{% with v=c.v4 %}
+<h4 class="sg-sub">{{ v.heading }}</h4>
+<div class="sg-row">
+  <a class="btn btn-primary" href="#sg-parts">{{ v.primary }}</a>
+  <a class="btn btn-outline" href="#sg-parts">{{ v.secondary }}</a>
+  <a class="btn btn-quiet" href="#sg-parts">{{ v.quiet }}</a>
+</div>
+
+<div class="chip-row">
+  <button class="chip-filter" type="button" aria-pressed="true">{% include "core/_icon.html" with name="check" %}{{ v.chips.0 }}</button>
+  <button class="chip-filter" type="button" aria-pressed="false">{{ v.chips.1 }}</button>
+  <a class="chip-filter" href="#sg-parts">{{ v.chips.2 }}</a>
+</div>
+<div class="sg-row"><span class="mark">{{ v.marks.0 }}</span><span class="mark mark-good">{% include "core/_icon.html" with name="check" %}{{ v.marks.1 }}</span></div>
+
+<a class="day-card" href="#sg-parts">
+  <span class="date-block"><span>{{ v.weekday }}</span><b>{{ v.day }}</b><span>{{ v.month }}</span></span>
+  <span>
+    <h3>{{ v.day_title }}</h3>
+    <span class="day-card-org">{{ v.org }}</span>
+    <span class="day-meta"><span>{% include "core/_icon.html" with name="clock" %}{{ v.time }}</span><span>{% include "core/_icon.html" with name="map-pin" %}{{ v.place }}</span></span>
+    <span class="day-foot"><span class="mark mark-good">{{ v.left }}</span></span>
+  </span>
+</a>
+
+<dl class="fact-list">
+  {% for icon, label, value in v.facts %}<div class="fact-row">{% include "core/_icon.html" with name=icon %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div></div>
+  {% endfor %}
+</dl>
+
+<ul class="row-list">
+  {% for label, value in v.rows %}<li><a class="row-item" href="#sg-parts"><span class="row-label">{{ label }}</span><span class="row-value">{{ value }}</span><span class="icon-chev">{% include "core/_icon.html" with name="chevron" %}</span></a></li>
+  {% endfor %}
+</ul>
+
+<div class="empty">{% include "core/_icon.html" with name="calendar" %}<h4>{{ v.empty }}</h4><p>{{ v.empty_text }}</p><a class="btn btn-primary" href="#sg-parts">{{ v.empty_action }}</a></div>
+{% endwith %}

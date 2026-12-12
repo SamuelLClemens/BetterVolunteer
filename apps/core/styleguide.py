@@ -62,6 +62,31 @@ COPY = {
     },
 }  # fmt: skip
 
+V4 = {  # copy of the BV-UI2 parts (shared parts of the new look), one entry per direction
+    "ltr": {
+        "heading": "Shared parts of the new look",
+        "primary": "Sign up for this day", "secondary": "Learn more", "quiet": "Join",
+        "chips": ["This week", "Near me", "Online"], "marks": ["Outdoors", "3 places left"],
+        "weekday": "Sat", "day": "14", "month": "Dec", "day_title": "Food bank sorting shift",
+        "org": "Riverside Community Pantry", "time": "9:00 to 12:00", "place": "Riverside, 2 km",
+        "left": "3 places left",
+        "facts": [("calendar", "When", "Saturday, 14 December"), ("map-pin", "Where", "Riverside Community Pantry"), ("people", "Who", "Ages 16 and over")],
+        "rows": [("Language", "English"), ("Notifications", "On"), ("Privacy", "")],
+        "empty": "No volunteer days yet", "empty_text": "Find a day near you.", "empty_action": "Find a day",
+    },
+    "rtl": {
+        "heading": "החלקים המשותפים של המראה החדש",
+        "primary": "הרשמה ליום הזה", "secondary": "מידע נוסף", "quiet": "הצטרפות",
+        "chips": ["השבוע", "לידי", "מקוון"], "marks": ["בחוץ", "נותרו 3 מקומות"],
+        "weekday": "שבת", "day": "14", "month": "דצמ׳", "day_title": "מיון מזון בבנק המזון",
+        "org": "המזנון הקהילתי של הנהר", "time": "9:00 עד 12:00", "place": "ליד הנהר, 2 ק״מ",
+        "left": "נותרו 3 מקומות",
+        "facts": [("calendar", "מתי", "שבת, 14 בדצמבר"), ("map-pin", "איפה", "המזנון הקהילתי של הנהר"), ("people", "מי", "מגיל 16 ומעלה")],
+        "rows": [("שפה", "עברית"), ("התראות", "פעיל"), ("פרטיות", "")],
+        "empty": "אין עדיין ימי התנדבות", "empty_text": "מצאו יום קרוב אליכם.", "empty_action": "מצאו יום",
+    },
+}  # fmt: skip
+
 
 @lru_cache(maxsize=1)
 def icons():
@@ -93,7 +118,7 @@ def panels():
             "dir": direction,
             "lang": "en" if direction == "ltr" else "he",
             "label": f"{scheme.title()}, {'left-to-right' if direction == 'ltr' else 'right-to-left'}",
-            "copy": COPY[direction],
+            "copy": {**COPY[direction], "v4": V4[direction]},
             # TR1: each track's parts, labelled with the page's own words for volunteers, nonprofits, businesses
             "tracks": list(zip(colour.TRACKS, COPY[direction]["roles"], strict=True)),
         }

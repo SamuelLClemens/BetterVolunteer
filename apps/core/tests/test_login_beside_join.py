@@ -86,7 +86,7 @@ def test_the_top_bar_offers_log_in_just_before_join_to_a_visitor(client, code):
     for path in (f"/{code}/", f"/{code}/levels/", f"/{code}/nonprofits/"):
         bar = top_bar(client.get(path).content.decode())
         login = f'<a class="btn btn-outline topbar-login" href="/{code}/login/{back_to(path)}">'
-        join = f'<a class="btn btn-primary" href="/{code}/waitlist/">'  # Request an invitation
+        join = f'<a class="btn btn-quiet" href="/{code}/waitlist/">'  # Request an invitation
         assert login in bar and join in bar, path
         assert bar.index(login) < bar.index(join), path
 
