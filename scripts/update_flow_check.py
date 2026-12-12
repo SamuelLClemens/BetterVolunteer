@@ -105,7 +105,7 @@ def open_page(cdp, url, width):
 
 PAGE_JS = {
     "banner": "(() => { const b = document.getElementById('update-banner'); return !!b && !b.hidden && b.getBoundingClientRect().width > 0; })()",
-    "fits": "(() => { const r = document.getElementById('update-banner').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.height > 0 && document.documentElement.scrollWidth <= innerWidth; })()",
+    "fits": "(() => { const r = document.getElementById('update-banner').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.height > 0 && document.documentElement.scrollWidth <= document.documentElement.clientWidth; })()",
     "tap": "document.querySelector('#update-banner button').click()",
     "return": "window.dispatchEvent(new Event('online'))",
     "marker": "window.__marker",

@@ -117,7 +117,7 @@ MEASURE_JS = r"""
   }
   return {
     title: document.title.slice(0, 60), lang: document.documentElement.lang, dir: document.documentElement.dir || getComputedStyle(document.documentElement).direction,
-    height: document.documentElement.scrollHeight, sideways: document.documentElement.scrollWidth - innerWidth,
+    height: document.documentElement.scrollHeight, sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     textEls, fontSizes: [...sizes.entries()].sort((a, b) => a[0] - b[0]), nFont: sizes.size,
     nFg: fg.size, nBg: bg.size,
     contrastFails: fails.length, failSamples: fails.slice(0, 8), contrastUnknown: unknown.length,

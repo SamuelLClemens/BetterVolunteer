@@ -1,6 +1,7 @@
 """Screenshots with headless Chrome over CDP (stdlib only): real layout at phone and desktop widths, saved as PNG files."""
 # Usage: uv run python scripts/shot.py [--serve] [--cookie sessionid=<value>] [--ready '<js>'] [--widths 375,1280] [--insets] [--themes light,dark] /en/ /he/
 # Prints one line per screenshot: the file path, size, theme and whether the page scrolls sideways.
+# Sideways scroll is scrollWidth minus clientWidth: on a phone emulation innerWidth grows with the page, so it hid a 420 px page on a 375 px screen (BV-P1).
 
 import argparse
 import base64
@@ -17,7 +18,21 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = (  # BV_CHROME, else the first of these that exists (the Mac app, then the Linux names CI has)
+    os.environ.get("BV_CHROME")
+    or next(
+        (
+            c
+            for c in (
+                "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+                shutil.which("google-chrome"),
+                shutil.which("chromium"),
+            )
+            if c and os.path.exists(c)
+        ),
+        "",
+    )
+)
 # A lazy image far below the fold is never fetched, so WAIT_JS would wait for it for ever: fetch them all first.
 EAGER_JS = "document.querySelectorAll('img[loading=lazy]').forEach(i => { i.loading = 'eager'; })"
 WAIT_JS = (
@@ -190,7 +205,9 @@ def shoot(cdp, url, width, theme, out_dir, ready_js=None, insets=False):
         if cdp.value(ready_js):
             break
         time.sleep(0.1)
-    overflow = cdp.value("document.documentElement.scrollWidth - window.innerWidth")
+    overflow = cdp.value(
+        "document.documentElement.scrollWidth - document.documentElement.clientWidth"
+    )
     sideways = overflow > 0
     slug = url.split("://", 1)[1].split("/", 1)[1].strip("/").replace("/", "-") or "root"
     stem = out_dir / f"{slug}-{width}-{theme}"
