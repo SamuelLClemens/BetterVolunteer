@@ -97,6 +97,11 @@ def instance():
     return settings.BV_COUNTRY
 
 
+def single():
+    """True on a site that shows one country only: an instance (BV_COUNTRY), or the United States site once the country switch is gone (door_only, BV-SEP1). Such a site names the other country nowhere except the country map."""
+    return bool(instance() or bridge.door_only())
+
+
 def default_market():
     """The market nobody chose: the instance's country, else the United States."""
     return instance() or DEFAULT_MARKET

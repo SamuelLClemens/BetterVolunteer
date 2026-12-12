@@ -722,10 +722,6 @@ msgid "We got your message and will reply by email."
 msgstr "קיבלנו את ההודעה שלכם ונענה במייל."
 
 #: apps/pages/templates/pages/home.html
-msgid "Volunteer near you, get your hours verified and climb 20 levels. Local businesses thank the people who show up. Opening by invitation in Israel and the United States."
-msgstr "מתנדבים קרוב לבית, מקבלים אימות לשעות ומטפסים 20 רמות. עסקים מקומיים אומרים תודה למי שמגיע. נפתחים בהזמנה בישראל ובארצות הברית."
-
-#: apps/pages/templates/pages/home.html
 msgid "Volunteer near you. Local businesses say thank you."
 msgstr "מתנדבים קרוב לבית. עסקים מקומיים אומרים תודה."
 
@@ -744,10 +740,6 @@ msgstr "אומרים תודה למתנדבים בשכונה"
 #: apps/pages/templates/pages/home.html
 msgid "Want to volunteer today? Here are other places to look"
 msgstr "רוצים להתנדב כבר היום? הנה מקומות נוספים לחפש בהם"
-
-#: apps/pages/templates/pages/home.html
-msgid "Better Volunteer opens by invitation in Israel and the United States while our first nonprofits and businesses come on board. Ask now, and we will email you when your spot is ready."
-msgstr "עדיף להתנדב נפתחת בהזמנה בישראל ובארצות הברית, בזמן שהעמותות והעסקים הראשונים מצטרפים. בקשו עכשיו, ונשלח לכם מייל כשהמקום שלכם יהיה מוכן."
 
 #: apps/pages/templates/pages/nonprofits.html
 msgid "Your nonprofit is probably already listed. Claim its page, post volunteer days and confirm hours in one tap."
@@ -804,3 +796,11 @@ msgstr "ספרו לנו על העמותה שלכם, ונשלח לכם מייל �
 #: apps/pages/templates/pages/nonprofits.html
 msgid "Tap “I work here”. The register fills in your name, city and %(number)s. We check every claim before we hand you the page."
 msgstr "הקישו על „אני עובד/ת כאן”. המרשם ממלא את השם, העיר ו%(number)s. אנחנו בודקים כל בקשה לפני שאנחנו מעבירים לכם את הדף."
+
+#: apps/pages/templates/pages/home.html
+msgid "Volunteer near you, get your hours verified and climb 20 levels. Local businesses thank the people who show up. Opening by invitation in %(site_country)s."
+msgstr "התנדבו קרוב אליכם, קבלו אימות לשעות שלכם ועלו 20 רמות. עסקים מקומיים מודים למי שמגיע. נפתחים בהזמנה ב%(site_country)s."
+
+#: apps/pages/templates/pages/home.html
+msgid "Better Volunteer opens by invitation in %(site_country)s while our first nonprofits and businesses come on board. Ask now, and we will email you when your spot is ready."
+msgstr "עדיף להתנדב נפתח בהזמנה ב%(site_country)s בזמן שהעמותות והעסקים הראשונים שלנו מצטרפים. בקשו עכשיו ונשלח לכם מייל כשהמקום שלכם מוכן."

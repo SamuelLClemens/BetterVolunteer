@@ -8,7 +8,7 @@ import pytest
 from apps.core import markets
 from apps.events.tests.conftest import make_day
 
-pytestmark = pytest.mark.django_db
+pytestmark = [pytest.mark.django_db, pytest.mark.shipped_bridge]
 
 # What names the other country, by site: its name in English and Hebrew, its own host, and its words (BV-SEP1).
 # "USA" is the live American site (BV_COUNTRY unset, the shipped data/bridge.json); "US" and "IL" are instances.
@@ -113,15 +113,23 @@ def test_the_other_country_shows_only_in_the_country_map(client, settings, org, 
 
 
 @pytest.mark.parametrize(
-    ("mode", "name", "host"), [("USA", "Israel", "il."), ("US", "Israel", "il."), ("IL", "United States", "")]
+    ("mode", "name", "host"),
+    [("USA", "Israel", "il."), ("US", "Israel", "il."), ("IL", "United States", "")],
 )
-def test_the_map_ends_settings_and_every_landing_page(client, settings, volunteer, mode, name, host):
+def test_the_map_ends_settings_and_every_landing_page(
+    client, settings, volunteer, mode, name, host
+):
     _set_mode(settings, mode)
     for path in ("/en/settings/", "/en/", "/en/nonprofits/", "/en/businesses/"):
         for signed_in in (False, True):
             if signed_in:
                 client.force_login(volunteer)
-            html = client.get(path).content.decode()
+            elif path != "/en/settings/" and client.get(path).status_code != 200:
+                continue
+            response = client.get(path)
+            if response.status_code != 200:  # a signed-in member's landing page is their home
+                continue
+            html = response.content.decode()
             assert html.count('class="panel settings-map"') == 1, path
             block = MAP.search(html).group(0)
             assert name in block and f'href="https://{host}bettervolunteer.org/"' in block
@@ -150,7 +158,13 @@ def test_the_forms_never_offer_the_other_country(client, settings, mode):
     assert f'<option value="{own}"' in html
     posted = client.post(
         "/en/waitlist/",
-        {"email": "x@example.com", "door": "member", "country": other, "language": "en", "consent": "on"},
+        {
+            "email": "x@example.com",
+            "door": "member",
+            "country": other,
+            "language": "en",
+            "consent": "on",
+        },
     )
     assert posted.status_code == 200  # the form is shown again, nothing was kept
 

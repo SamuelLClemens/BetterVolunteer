@@ -2,7 +2,7 @@
 {% extends "core/base.html" %}
 {% load i18n static sponsor_slots %}
 {% block title %}{% translate "Better Volunteer" %} · {% translate "Amplify Your Altruism" %}{% endblock %}
-{% block description %}{% translate "Volunteer near you, get your hours verified and climb 20 levels. Local businesses thank the people who show up. Opening by invitation in Israel and the United States." %}{% endblock %}
+{% block description %}{% blocktranslate trimmed %}Volunteer near you, get your hours verified and climb 20 levels. Local businesses thank the people who show up. Opening by invitation in {{ site_country }}.{% endblocktranslate %}{% endblock %}
 {% block styles %}<link rel="preload" as="image" fetchpriority="high" imagesrcset="{% static 'pages/img/hero-crowd-640.webp' %} 640w, {% static 'pages/img/hero-crowd-960.webp' %} 960w, {% static 'pages/img/hero-crowd-1440.webp' %} 1440w, {% static 'pages/img/hero-crowd.webp' %} 1920w" imagesizes="(max-width: 767px) 80vw, 100vw">
 <link rel="stylesheet" href="{% static 'pages/home.css' %}"><link rel="stylesheet" href="{% static 'pages/register.css' %}">{% endblock %}
 {% block content %}
@@ -38,11 +38,12 @@
 <section id="join" class="band" aria-labelledby="join-title">
   {% url 'waitlist:join' as waitlist_url %}{% url 'accounts:join' as join_url %}{% url 'accounts:login' as login_url %}
   <h2 id="join-title">{% if invite_only and waitlist_url %}{% translate "Be among the first volunteers" %}{% else %}{% translate "Join the revolution" %}{% endif %}</h2>
-  {% if invite_only and waitlist_url %}<p>{% translate "Better Volunteer opens by invitation in Israel and the United States while our first nonprofits and businesses come on board. Ask now, and we will email you when your spot is ready." %}</p>{% endif %}
+  {% if invite_only and waitlist_url %}<p>{% blocktranslate trimmed %}Better Volunteer opens by invitation in {{ site_country }} while our first nonprofits and businesses come on board. Ask now, and we will email you when your spot is ready.{% endblocktranslate %}</p>{% endif %}
   <div class="actions">
     {% if invite_only and waitlist_url %}<a class="btn btn-primary" href="{{ waitlist_url }}?as=member">{% translate "Request an invitation" %}</a>{% elif join_url %}<a class="btn btn-primary" href="{{ join_url }}">{% translate "Join" %}</a>{% endif %}
     {% if login_url %}<a class="btn btn-ghost" href="{{ login_url }}">{% translate "Log in" %}</a>{% endif %}
   </div>
 </section>
 {% sponsor_slot "home" %}
+{% if country_map %}{% include "core/_settings_map.html" %}{% endif %}
 {% endblock %}

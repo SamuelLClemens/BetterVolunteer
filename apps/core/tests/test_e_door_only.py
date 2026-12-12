@@ -29,8 +29,8 @@ def home(client=None, **extra):
 
 
 def test_off_the_switch_and_its_address_stay_as_they_were():
-    html = home().content.decode()
-    assert html.count('class="market"') == 1 and "/market/" in html  # the footer's
+    html = Client().get("/en/settings/").content.decode()
+    assert html.count('class="market"') == 1 and "/market/" in html  # Settings' (BV-SEP1)
     assert Client().get("/market/").status_code == 405  # POST only, as before
     response = Client().post("/market/", {"market": "IL", "next": "/en/"})
     assert response.status_code == 302 and response.cookies[markets.COOKIE].value == "IL"
@@ -78,7 +78,7 @@ def test_on_the_browsers_language_no_longer_picks_the_country(on):
 
 
 def test_on_the_countries_page_links_to_the_other_countrys_own_host(on):
-    html = Client().get("/en/countries/").content.decode()
+    html = Client().get("/en/countries/", follow=True).content.decode()
     main = html.split("<main")[1].split("</main>")[0]
     assert f'href="{IL_SITE}"' in main and 'name="market"' not in main
     assert "You are on this site." in main

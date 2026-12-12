@@ -60,9 +60,9 @@ def test_the_switch_is_hidden_and_a_press_sets_no_cookie(settings, code):
     assert client.get("/en/").context["market"] == code
 
 
-def test_unset_still_draws_the_switch(settings):
+def test_unset_still_draws_the_switch_in_settings(settings):
     settings.BV_COUNTRY = ""
-    assert 'class="market"' in Client().get("/en/").content.decode()
+    assert 'class="market"' in Client().get("/en/settings/").content.decode()
 
 
 def test_the_loader_reads_the_countrys_file_before_the_shared_one(settings, tmp_path, monkeypatch):

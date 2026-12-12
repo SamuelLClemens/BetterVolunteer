@@ -103,7 +103,7 @@ def ask_url():
 
 def settings_map(request):
     """The country map that is the last block of Settings (BV-CTRY1), the only place a one-country site shows the other country: the drawing (rings from data/bridge.json, whatever the map door's switch says) and a text list, one row for each country, whose other rows are plain links to that country's own site. None on a deploy that serves both countries with the switch on, where the country switch does that job."""
-    if not (markets.instance() or bridge.door_only()):
+    if not markets.single():
         return None
     cards = entries(request)
     sites = drawing(cards)

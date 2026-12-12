@@ -37,6 +37,7 @@ package = false
 DJANGO_SETTINGS_MODULE = "config.settings.test"
 python_files = ["test_*.py"]
 addopts = "-q --import-mode=importlib"
+markers = ["shipped_bridge: run with data/bridge.json exactly as shipped (door_only ON)"]
 # WhiteNoise warns that staticfiles/ is missing; it is only built for deployment.
 filterwarnings = ["ignore:No directory at:UserWarning"]
 

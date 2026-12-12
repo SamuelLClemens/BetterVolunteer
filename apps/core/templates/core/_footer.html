@@ -20,6 +20,5 @@
     {% for alt in alternates %}<li><a href="{{ alt.url }}" hreflang="{{ alt.code }}" lang="{{ alt.code }}">{{ alt.name }}</a></li>
     {% endfor %}
   </ul>
-  <div class="footer-market">{% include "core/_market_switch.html" %}</div>
   <p class="footer-version">{% translate "Version" %} {{ release }}</p>
 </footer>

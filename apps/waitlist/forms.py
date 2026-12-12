@@ -15,13 +15,34 @@ CONSENT = _(
     "I agree that Better Volunteer keeps these answers and emails me to confirm my place and, later, to tell me when I can join. I can remove my address at any time."
 )
 COUNTRY_CHOICES = [("", _("Choose a country")), *COUNTRIES]
+
+
+def country_choices(market=None):
+    """The country select: on a one-country site (BV-SEP1) the site's own country and "Another country", never the other site's country; with no market (staff, the two-country test mode) all of them."""
+    if not market:
+        return COUNTRY_CHOICES
+    return [
+        ("", _("Choose a country")),
+        *(pair for pair in COUNTRIES if pair[0] in (market, "other")),
+    ]
+
+
+class _OwnCountry:
+    """Mixin: a form built with `market` offers and accepts only that country and "other"."""
+
+    def __init__(self, *args, market=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        if market:
+            self.fields["country"].choices = country_choices(market)
+
+
 # Each language in its own script, as the footer shows them, so a person can find theirs on any page.
 LANGUAGE_CHOICES = [
     (code, get_language_info(code)["name_local"]) for code, _name in settings.LANGUAGES
 ]
 
 
-class JoinForm(forms.Form):
+class JoinForm(_OwnCountry, forms.Form):
     email = forms.EmailField(label=_("Email address"), max_length=254)
     door = forms.ChoiceField(label=_("I am joining as"), choices=DOORS, initial="member")
     country = forms.ChoiceField(label=_("Country"), choices=COUNTRY_CHOICES)
@@ -54,16 +75,16 @@ class JoinForm(forms.Form):
         return data
 
 
-def partner_initial():
-    """What the founding-partner form starts with: the page's own language (the confirmation email is written in it) and Israel for Hebrew."""
+def partner_initial(market=None):
+    """What the founding-partner form starts with: the page's own language (the confirmation email is written in it) and the site's own country (Israel for Hebrew where no site says otherwise)."""
     language = get_language() or "en"
     return {
         "language": language if language in dict(settings.LANGUAGES) else "en",
-        "country": "IL" if language == "he" else "",
+        "country": market or ("IL" if language == "he" else ""),
     }
 
 
-class PartnerForm(forms.Form):
+class PartnerForm(_OwnCountry, forms.Form):
     """The founding-partner form (slice L6a): a business joins the waiting list as door business. The door is not asked: the view sets it. The language is the page's own, carried in a hidden field."""
 
     email = forms.EmailField(label=_("Email address"), max_length=254)

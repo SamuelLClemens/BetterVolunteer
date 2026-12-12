@@ -59,6 +59,12 @@ def allowed():
     """Lines that keep the old Israeli register and browse pages crawlable on the United States host while they redirect (CS3), so a crawler can read the 301 and learn the new address; the sitemap no longer lists them. Longer than the rules that block them, so they win."""
     from apps.countrysplit import redirects  # noqa: PLC0415
 
+    from . import markets  # noqa: PLC0415
+
+    if (
+        markets.single()
+    ):  # BV-SEP1: a one-country site names no other country, not even in robots.txt
+        return ()
     return tuple(f"/*/nonprofits/{c}/browse/" for c in redirects.hidden()) + tuple(
         f"/*/nonprofits/{c}/*/" for c in redirects.hidden()
     )

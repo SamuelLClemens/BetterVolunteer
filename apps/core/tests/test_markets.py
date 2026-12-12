@@ -77,13 +77,13 @@ def test_the_choice_is_read_back_and_marked_in_the_menu(client):
         ("US", False),
         ("IL", True),
     ]
-    html = client.get("/en/").content.decode()
+    html = client.get("/en/settings/").content.decode()
     assert 'name="market" value="IL" aria-current="true"' in html
     assert 'value="auto"' in html  # a way back once a choice is kept
 
 
 def test_no_way_back_is_offered_before_a_choice(client):
-    html = client.get("/en/").content.decode()
+    html = client.get("/en/settings/").content.decode()
     assert 'name="market" value="US" aria-current="true"' in html and 'value="auto"' not in html
 
 

@@ -79,7 +79,7 @@ def _listed(condition, gates):
 
         return public.is_open(condition.removeprefix("public:"))
     if condition == "two_country_site":  # BV-CTRY1: an instance has no Countries page
-        return not markets.instance()
+        return not markets.single()
     if condition == "jobs":  # J1: only while the switch of data/jobs.json is on
         return jobs_config.enabled()
     if condition == "directory":  # BZ1: only while the switch of data/business_page.json is on

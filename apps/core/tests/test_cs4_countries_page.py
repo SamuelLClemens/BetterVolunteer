@@ -48,10 +48,10 @@ def test_a_one_country_site_has_no_countries_link(settings, code):
 
 def test_the_two_country_site_keeps_the_switch_and_adds_the_link(settings):
     settings.BV_COUNTRY = ""
-    page = get("/en/").content.decode()
+    page = get("/en/settings/").content.decode()
     assert (
-        page.count('class="market"') == 1 and page.count('class="countries-link"') == 1
-    )  # the footer's
+        page.count('class="market"') == 1 and 'class="countries-link"' not in page
+    )  # Settings' (BV-SEP1)
 
 
 def test_the_address_without_a_language_leads_to_the_page():
