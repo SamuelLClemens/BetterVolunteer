@@ -1,6 +1,6 @@
-# Handoff - 2026-12-05 (main after #318; no pull request open; gated parts OFF)
+# Handoff - 2026-12-12 (main after #353; no pull request open; gated parts OFF)
 
-Two tracks run in separate sessions. Each edits only its own section below.
+Council plan session (2026-12-12): BV-P0 and BV-P1 shipped in #353 (f69f8507): `scripts/check_sideways.py` (check `sideways-375`) fails any page wider than 375 px; the old `innerWidth` overflow reading hid the live 420 px header (fixed by #352, live after the next 04:23 UTC deploy: verify `/en/` at 375 px). Next: BV-P2 (count controls under 44 px with `scripts/tap_audit.py`, raise each; Sonnet, medium), then BV-P3 (needs owner yes on BVA-03); plan `/Users/zim/Claude Code/reports/council-2026-12-12/Better-Volunteer.md` section 3. Weekly limit was 88% on 2026-12-12; stop at 94%. Two tracks run in separate sessions; each edits only its own section below.
 
 ## Go-live track (domain session; owns GO-LIVE.md, OPS.md, workflows, prod settings)
 - Live: https://bettervolunteer.org (2026-10-19): Google certificate, `smoke.py` 8/8, http redirects to https. Cloud Run `bv-web` (project `bettervolunteer-prod-4817`, number 536378759014, europe-west1), Neon in Frankfurt; `main` deploys once a day at 04:23 UTC or by hand, never on a merge (CI1, `docs/OPS.md`). The temporary address https://bv-web-rxerhqbh6a-ew.a.run.app still works. The archived crowd hero is public from `apps/pages/static/pages/img/` (owner's decision; licence unconfirmed, legal item 9).
