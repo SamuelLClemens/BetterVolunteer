@@ -1,25 +1,35 @@
 {# A volunteer day: when and where, places left, one primary action (join, add to calendar, or log in to join), and JobPosting markup. #}
 {% extends "core/base.html" %}
-{% load i18n static checkin sponsored_items crew_parts belonging_parts socials_parts waiver_parts proposal_parts wa_invite %}
+{% load i18n tz static checkin sponsored_items crew_parts belonging_parts socials_parts waiver_parts proposal_parts wa_invite %}
 {% block title %}{{ event.title }} · {{ event.org.name }} · {{ block.super }}{% endblock %}
 {% block description %}{{ event.org.name }}: {{ event.description|default:event.title|truncatechars:150 }}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'checkin/checkin.css' %}">{% crew_styles %}{% belonging_styles %}{% socials_styles %}{% endblock %}
 {% block scripts %}{% if user.is_authenticated %}<script src="{% static 'checkin/checkin.js' %}" defer></script>{% endif %}{% endblock %}
 {% block content %}
-<section class="page-head for-volunteers" aria-labelledby="page-title">
-  <p class="eyebrow"><a href="{{ event.org.get_absolute_url }}"><bdi>{{ event.org.name }}</bdi></a></p>
-  <h1 id="page-title"><bdi>{{ event.title }}</bdi></h1>
-  <p class="lead">{% include "events/_when.html" %}</p>
-  <div class="actions">{% checkin_state event as cs %}{% crew_hold event as my_hold %}
-    {% if cs.active and not event.remote %}{% checkin_panel event %}
-    {% elif event.is_cancelled %}<p class="day-banner" role="status">{% translate "This volunteer day was cancelled." %}</p>
-    {% elif event.has_ended %}<p class="day-banner" role="status">{% translate "This volunteer day has ended." %}</p>
-    {% elif joined %}<a class="btn btn-primary" href="{% url 'events:ics' pk=event.pk %}">{% translate "Add to my calendar" %}</a>
-    {% elif my_hold %}<form method="post" action="{% url 'crews:confirm' event=event.pk %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% translate "Take my held place" %}</button></form>
-    {% elif rows %}<a class="btn btn-primary" href="#roles">{% translate "Choose a role" %}</a>
-    {% elif event.is_full %}<p class="day-banner" role="status">{% translate "This volunteer day is full." %}</p>{% include "volunteers/_wait.html" with part="action" %}
-    {% elif user.is_authenticated %}<form method="post" action="{% url 'events:join' pk=event.pk %}">{% csrf_token %}<button class="btn btn-primary" type="submit"{% if ready_to_join %} autofocus{% endif %}>{% translate "Join this volunteer day" %}</button></form>
-    {% else %}<a class="btn btn-primary" href="{{ login_url }}">{% translate "Log in to join" %}</a>{% endif %}
+<section class="day-head" aria-labelledby="page-title">
+  <div class="day-head-in">
+    <a class="org-line" href="{{ event.org.get_absolute_url }}"><span class="day-avatar" aria-hidden="true">{{ event.org.name|slice:":1" }}</span><span class="org-name"><bdi>{{ event.org.name }}</bdi></span></a>
+    <h1 id="page-title"><bdi>{{ event.title }}</bdi></h1>
+    <div class="day-summary">
+      <div class="day-summary-top">
+        {% if event.ongoing %}<span class="date-block" aria-hidden="true">{% include "core/_icon.html" with name="calendar" %}</span>{% else %}{% timezone event.timezone %}<span class="date-block" aria-hidden="true"><span>{{ event.starts_at|date:"D" }}</span><b>{{ event.starts_at|date:"j" }}</b><span>{{ event.starts_at|date:"M" }}</span></span>{% endtimezone %}{% endif %}
+        <div class="day-summary-text">
+          <p class="day-when">{% include "events/_when.html" %}</p>
+          {% if event.is_cancelled or event.has_ended %}{% elif event.is_full %}{% elif event.spots_left is not None %}<p><span class="mark mark-good">{% blocktranslate trimmed count count=event.spots_left %}{{ count }} place left{% plural %}{{ count }} places left{% endblocktranslate %}</span></p>{% endif %}
+        </div>
+      </div>
+      <div class="actions">{% checkin_state event as cs %}{% crew_hold event as my_hold %}
+        {% if cs.active and not event.remote %}{% checkin_panel event %}
+        {% elif event.is_cancelled %}<p class="day-banner" role="status">{% translate "This volunteer day was cancelled." %}</p>
+        {% elif event.has_ended %}<p class="day-banner" role="status">{% translate "This volunteer day has ended." %}</p>
+        {% elif joined %}<a class="btn btn-primary" href="{% url 'events:ics' pk=event.pk %}">{% translate "Add to my calendar" %}</a>
+        {% elif my_hold %}<form method="post" action="{% url 'crews:confirm' event=event.pk %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% translate "Take my held place" %}</button></form>
+        {% elif rows %}<a class="btn btn-primary" href="#roles">{% translate "Choose a role" %}</a>
+        {% elif event.is_full %}<p class="day-banner" role="status">{% translate "This volunteer day is full." %}</p>{% include "volunteers/_wait.html" with part="action" %}
+        {% elif user.is_authenticated %}<form method="post" action="{% url 'events:join' pk=event.pk %}">{% csrf_token %}<button class="btn btn-primary" type="submit"{% if ready_to_join %} autofocus{% endif %}>{% translate "Join this volunteer day" %}</button></form>
+        {% else %}<a class="btn btn-primary" href="{{ login_url }}">{% translate "Log in to join" %}</a>{% endif %}
+      </div>
+    </div>
   </div>
 </section>
 {% sponsored_day event css="day-notice" %}
@@ -35,12 +45,12 @@
 
 <section class="section day-body" aria-labelledby="details-title">
   <h2 id="details-title">{% translate "Details" %}</h2>
-  <dl class="day-facts">
-    <div><dt>{% translate "When" %}</dt><dd>{% include "events/_when.html" %}{% if open and not joined %}<br><a href="{% url 'events:ics' pk=event.pk %}">{% translate "Add to calendar" %}</a>{% endif %}</dd></div>
-    <div><dt>{% translate "Where" %}</dt><dd>{% if event.remote %}{% translate "Online" %}{% elif site %}<bdi>{{ event.venue_name }}</bdi><br><bdi>{{ event.address }}</bdi>{% if event.city %}, <bdi>{{ event.city }}</bdi>{% endif %}, {{ event.get_country_display }}<br><a href="{{ event.map_url }}" rel="noopener noreferrer">{% translate "Open on a map" %}</a>{% else %}<bdi>{{ event.venue_name }}</bdi>{% if event.city %}, <bdi>{{ event.city }}</bdi>{% endif %}, {{ event.get_country_display }}<br>{% translate "The exact address is shown to volunteers once they are confirmed." %}{% endif %}</dd></div>
-    <div><dt>{% translate "Places" %}</dt><dd>{% if event.capacity is None %}{% blocktranslate trimmed count count=event.taken_count %}{{ count }} person signed up{% plural %}{{ count }} people signed up{% endblocktranslate %}{% else %}{% blocktranslate trimmed with taken=event.taken_count total=event.capacity %}{{ taken }} of {{ total }} places taken{% endblocktranslate %}{% endif %}</dd></div>
-    {% if event.need %}<div><dt>{% translate "What it asks" %}</dt><dd>{{ event.get_need_display }}</dd></div>{% endif %}
-    {% if causes %}<div><dt>{% translate "Causes" %}</dt><dd><ul class="chips">{% for slug, label in causes %}<li>{{ label }}</li>{% endfor %}</ul></dd></div>{% endif %}
+  <dl class="fact-list">
+    <div class="fact-row">{% include "core/_icon.html" with name="calendar" %}<div><dt>{% translate "When" %}</dt><dd>{% include "events/_when.html" %}{% if open and not joined %}<br><a class="fact-link" href="{% url 'events:ics' pk=event.pk %}">{% translate "Add to calendar" %}</a>{% endif %}</dd></div></div>
+    <div class="fact-row">{% include "core/_icon.html" with name="map-pin" %}<div><dt>{% translate "Where" %}</dt><dd>{% if event.remote %}{% translate "Online" %}{% elif site %}<bdi>{{ event.venue_name }}</bdi><br><bdi>{{ event.address }}</bdi>{% if event.city %}, <bdi>{{ event.city }}</bdi>{% endif %}, {{ event.get_country_display }}<br><a class="fact-link" href="{{ event.map_url }}" rel="noopener noreferrer">{% translate "Open on a map" %}</a>{% else %}<bdi>{{ event.venue_name }}</bdi>{% if event.city %}, <bdi>{{ event.city }}</bdi>{% endif %}, {{ event.get_country_display }}<br>{% translate "The exact address is shown to volunteers once they are confirmed." %}{% endif %}</dd></div></div>
+    <div class="fact-row">{% include "core/_icon.html" with name="people" %}<div><dt>{% translate "Places" %}</dt><dd>{% if event.capacity is None %}{% blocktranslate trimmed count count=event.taken_count %}{{ count }} person signed up{% plural %}{{ count }} people signed up{% endblocktranslate %}{% else %}{% blocktranslate trimmed with taken=event.taken_count total=event.capacity %}{{ taken }} of {{ total }} places taken{% endblocktranslate %}{% endif %}</dd></div></div>
+    {% if event.need %}<div class="fact-row">{% include "core/_icon.html" with name="tag" %}<div><dt>{% translate "What it asks" %}</dt><dd>{{ event.get_need_display }}</dd></div></div>{% endif %}
+    {% if causes %}<div class="fact-row">{% include "core/_icon.html" with name="tag" %}<div><dt>{% translate "Causes" %}</dt><dd><ul class="chips">{% for slug, label in causes %}<li>{{ label }}</li>{% endfor %}</ul></dd></div></div>{% endif %}
   </dl>
 </section>
 
