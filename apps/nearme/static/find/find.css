@@ -1,4 +1,147 @@
-/* The Find page: tabs, filter groups with counts, chips, cards with their reasons and the next steps (logical properties only). */
+/* The Find page in the new look (BV-UI3): a compact head and search, filter chips, day cards with a date block, the next steps (logical properties only; sizes and colours from the tokens and parts-v4.css). */
+.find-head {
+  max-inline-size: var(--max-w);
+  margin-inline: auto;
+  padding: var(--s-4) var(--s-4) 0;
+}
+
+.find {
+  padding-block-start: var(--s-3);
+}
+
+.find-card .date-block b {
+  font-size: var(--t-3);
+}
+
+.find-head h1 {
+  margin: 0;
+  font-size: var(--t-5);
+  line-height: 1.2;
+}
+
+/* The map page keeps the page-title size of the other pages (one size less on the page). */
+.find-head-page h1 {
+  font-size: var(--fs-4);
+}
+
+/* The search: place and the one filled button share a row; distance, online and location sit in the row under it. */
+.find-where {
+  margin-block-end: var(--s-2);
+}
+
+.find-search,
+.find-refine {
+  display: flex;
+  gap: var(--s-2);
+  align-items: center;
+}
+
+.find-refine {
+  flex-wrap: wrap;
+  margin-block-start: var(--s-2);
+}
+
+.find-near {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.find-near input,
+.find-within select {
+  inline-size: 100%;
+  min-block-size: var(--tap);
+}
+
+.find-within {
+  margin: 0;
+}
+
+.find-search .btn {
+  flex: none;
+  white-space: nowrap;
+}
+
+.find-online input {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  margin: 0;
+}
+
+.find-online:has(input:checked) {
+  border-color: var(--primary);
+  background: var(--tint);
+  color: var(--primary);
+}
+
+.find-chips {
+  margin-block: var(--s-2);
+  padding-inline: 0;
+  list-style: none;
+}
+
+/* Day cards: the whole card is the title link, stretched over it. */
+.find-card {
+  position: relative;
+}
+
+.find-card:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.find-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.find-card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.find-card h3 a:focus-visible {
+  outline: none;
+}
+
+.find-card-body {
+  display: grid;
+  gap: var(--s-1);
+  min-inline-size: 0;
+}
+
+.find-card-body p {
+  margin: 0;
+}
+
+.find-card .day-when,
+.find-card .near-meta {
+  color: var(--text-muted);
+  font-size: var(--t-1);
+}
+
+.date-block .icon {
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+.find-bar h2 {
+  margin: 0;
+  font-size: var(--t-3);
+}
+
+.find-empty {
+  display: grid;
+  justify-items: start;
+}
+
+.find-empty > p {
+  margin: 0;
+}
+
+/* The earlier rules of the page: tabs, filter groups with counts, cards with their reasons and the next steps. */
 .find-tabs {
   flex-wrap: wrap;
   margin-block-end: var(--s-4);
@@ -58,16 +201,6 @@
   margin-block-end: var(--s-3);
 }
 
-.find-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2);
-  align-items: center;
-  margin: var(--s-3) 0;
-  padding: 0;
-  list-style: none;
-}
-
 .find-bar {
   display: flex;
   flex-wrap: wrap;
@@ -103,7 +236,7 @@
   padding: 0;
   list-style: none;
   color: var(--text-muted);
-  font-size: 0.9em;
+  font-size: var(--t-1);
 }
 
 .find-why li + li::before {
@@ -138,20 +271,10 @@
   margin-block-start: var(--s-5);
 }
 
-/* On a phone the first screen is the search: place and distance share a row, and the two buttons share the next, so the first result starts higher. */
-@media (max-width: 640px) {
-  .find-where {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  }
 
-  .find-form .near-actions {
-    flex-wrap: nowrap;
-  }
-
-  .find-form .near-actions .btn {
-    flex: 0 1 auto;
-    min-inline-size: 0;
-    padding-inline: var(--s-3);
-    white-space: nowrap;
-  }
+/* The map's own controls reach the 44 px floor on the map page. */
+.maplibregl-ctrl-group button,
+.maplibregl-ctrl-attrib-button {
+  min-inline-size: 44px;
+  min-block-size: 44px;
 }

@@ -4,13 +4,13 @@
 {% block title %}{% translate "Volunteer opportunities near you" %} · {{ block.super }}{% endblock %}
 {% block description %}{% translate "Join a volunteer day, check in when you arrive, and every verified hour counts toward your level and rewards. No account is needed to look around." %}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}">
-<link rel="stylesheet" href="{% static 'events/nearby.css' %}">{% if search.days %}
+<link rel="stylesheet" href="{% static 'events/nearby.css' %}">
+<link rel="stylesheet" href="{% static 'find/find.css' %}">{% if search.days %}
 <link rel="stylesheet" href="{% static 'events/vendor/maplibre/maplibre-gl.css' %}">{% endif %}{% endblock %}
 {% block content %}
-<section class="page-head for-volunteers" aria-labelledby="page-title">
+<section class="find-head find-head-page for-volunteers" aria-labelledby="page-title">
   <h1 id="page-title">{% translate "Volunteer opportunities near you" %}</h1>
-  <p class="lead">{% translate "Join a volunteer day, check in when you arrive, and every verified hour counts toward your level and rewards. No account is needed to look around." %}</p>
-  <div class="actions"><a class="btn btn-ghost" href="{% url 'events:calendar' %}">{% translate "See the calendar" %}</a></div>
+  <p><a class="btn btn-quiet" href="{% url 'events:calendar' %}">{% translate "See the calendar" %}</a></p>
 </section>
 
 <section class="section nearby" aria-labelledby="results-title">
