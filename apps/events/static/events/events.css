@@ -1,4 +1,4 @@
-/* Volunteer days: day cards and lists, the day page (facts, notices, causes) and the organizer form (logical properties only). */
+/* Volunteer days: day cards and lists, the day page (summary card, facts, notices, causes) and the organizer form (logical properties only). */
 .days {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
@@ -62,8 +62,130 @@
   font-weight: 700;
 }
 
-.page-head .eyebrow a {
-  color: inherit;
+/* The day page (BV-UI5): a tinted head with the organisation link, the title and one summary card holding the single filled action. */
+.day-head {
+  padding: var(--s-4) var(--s-4) var(--s-5);
+  background: var(--tint);
+  color: var(--text);
+}
+
+.day-head-in {
+  display: grid;
+  gap: var(--s-3);
+  max-inline-size: 46rem;
+  margin-inline: auto;
+}
+
+.day-head h1 {
+  margin-block: 0;
+  font-size: var(--t-6);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.org-line {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-block-size: var(--tap);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.org-name {
+  color: var(--link);
+  font-weight: 700;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.day-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--primary);
+  font-size: var(--t-2);
+  font-weight: 800;
+}
+
+.day-summary {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-3);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.day-summary-top {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.day-summary-top .date-block {
+  flex: none;
+}
+
+.day-summary-text {
+  display: grid;
+  gap: var(--s-2);
+  min-inline-size: 0;
+}
+
+.day-summary-text p {
+  margin: 0;
+}
+
+.day-summary .date-block b {
+  font-size: var(--t-3);
+}
+
+.day-summary .day-when {
+  font-size: var(--t-2);
+  font-weight: 700;
+}
+
+.day-summary .actions {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.day-summary .actions .btn {
+  inline-size: 100%;
+}
+
+.day-summary .actions form {
+  display: grid;
+}
+
+@media (min-width: 640px) {
+  .day-summary .actions .btn {
+    inline-size: auto;
+    justify-self: start;
+  }
+}
+
+/* The facts as a list with an icon each (the shared fact list); links in it are full-size targets */
+.fact-list dd {
+  overflow-wrap: anywhere;
+}
+
+.fact-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
+}
+
+.crew-panel .crew-note a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
 }
 
 .day-body {
@@ -72,24 +194,8 @@
 
 .day-body > h2 {
   margin-block: 0 var(--s-3);
-  font-size: var(--fs-3);
+  font-size: var(--t-3);
   text-align: start;
-}
-
-.day-facts {
-  display: grid;
-  gap: var(--s-4);
-  margin: 0;
-}
-
-.day-facts dt {
-  font-weight: 700;
-}
-
-.day-facts dd {
-  margin: 0;
-  color: var(--text-muted);
-  overflow-wrap: anywhere;
 }
 
 .chips {
@@ -106,7 +212,7 @@
   background: color-mix(in srgb, var(--c-teal) 22%, var(--surface));
   border-radius: var(--radius-pill);
   color: var(--text);
-  font-size: var(--fs-0);
+  font-size: var(--t-1);
   font-weight: 600;
 }
 
@@ -137,6 +243,7 @@
 
 .role h3 {
   max-inline-size: none;
+  font-size: var(--t-3);
   margin-inline: 0;
   overflow-wrap: anywhere;
 }
