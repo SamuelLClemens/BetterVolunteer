@@ -8,9 +8,10 @@ import pytest
 from apps.core import bridge, data
 
 
-def test_every_switch_ships_off_and_each_live_country_has_a_place():
+@pytest.mark.shipped_bridge
+def test_only_door_only_ships_on_and_each_live_country_has_a_place():
     shipped = bridge.settings()
-    assert (shipped.map_enabled, shipped.door_only, shipped.mirror_enabled) == (False, False, False)
+    assert (shipped.map_enabled, shipped.door_only, shipped.mirror_enabled) == (False, True, False)
     raw = json.loads((data.ROOT / "bridge.json").read_text(encoding="utf-8"))
     assert raw["_status"].startswith("DRAFT")
     assert set(shipped.sites) == set(
@@ -18,6 +19,7 @@ def test_every_switch_ships_off_and_each_live_country_has_a_place():
     )
 
 
+@pytest.mark.shipped_bridge
 def test_a_broken_file_means_off(monkeypatch, tmp_path):
     (tmp_path / "bridge.json").write_text('{"map_enabled": true,', encoding="utf-8")
     monkeypatch.setattr(data, "ROOT", tmp_path)
@@ -29,6 +31,7 @@ def test_a_broken_file_means_off(monkeypatch, tmp_path):
         bridge.settings.cache_clear()
 
 
+@pytest.mark.shipped_bridge
 def test_a_switch_is_on_only_for_the_value_true(monkeypatch, tmp_path):
     raw = {"map_enabled": "yes", "door_only": 1, "mirror_enabled": True, "sites": {}}
     (tmp_path / "bridge.json").write_text(json.dumps(raw), encoding="utf-8")

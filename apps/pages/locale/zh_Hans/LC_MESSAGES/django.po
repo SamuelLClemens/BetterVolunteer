@@ -722,10 +722,6 @@ msgid "We got your message and will reply by email."
 msgstr "我们已收到你的消息，会通过电子邮件回复。"
 
 #: apps/pages/templates/pages/home.html
-msgid "Volunteer near you, get your hours verified and climb 20 levels. Local businesses thank the people who show up. Opening by invitation in Israel and the United States."
-msgstr "在你附近做志愿者，让小时数得到核实，并升上 20 个等级。本地企业会感谢到场的人。目前在以色列和美国仅限受邀加入。"
-
-#: apps/pages/templates/pages/home.html
 msgid "Volunteer near you. Local businesses say thank you."
 msgstr "在你附近做志愿者。本地企业向你说声谢谢。"
 
@@ -744,10 +740,6 @@ msgstr "感谢你附近的志愿者"
 #: apps/pages/templates/pages/home.html
 msgid "Want to volunteer today? Here are other places to look"
 msgstr "今天想做志愿者？这里还有其他可以找的地方"
-
-#: apps/pages/templates/pages/home.html
-msgid "Better Volunteer opens by invitation in Israel and the United States while our first nonprofits and businesses come on board. Ask now, and we will email you when your spot is ready."
-msgstr "Better Volunteer 目前在以色列和美国仅限受邀加入，我们的首批非营利组织和企业正在陆续加入。现在申请，名额准备好后我们会通过电子邮件通知你。"
 
 #: apps/pages/templates/pages/nonprofits.html
 msgid "Your nonprofit is probably already listed. Claim its page, post volunteer days and confirm hours in one tap."
@@ -804,3 +796,11 @@ msgstr "告诉我们你的非营利组织情况，名额准备好后我们会通
 #: apps/pages/templates/pages/nonprofits.html
 msgid "Tap “I work here”. The register fills in your name, city and %(number)s. We check every claim before we hand you the page."
 msgstr "点击“我在此工作”。登记册会自动填写机构名称、所在城市和 %(number)s。我们会先审核每一项认领申请，再把页面交给你。"
+
+#: apps/pages/templates/pages/home.html
+msgid "Volunteer near you, get your hours verified and climb 20 levels. Local businesses thank the people who show up. Opening by invitation in %(site_country)s."
+msgstr "在你身边做志愿服务，让时长得到核实，并升到 20 个等级。本地商家感谢每一位到场的人。邀请制开放：%(site_country)s。"
+
+#: apps/pages/templates/pages/home.html
+msgid "Better Volunteer opens by invitation in %(site_country)s while our first nonprofits and businesses come on board. Ask now, and we will email you when your spot is ready."
+msgstr "Better Volunteer 以邀请制开放：%(site_country)s，同时首批非营利组织和商家陆续加入。现在申请，名额准备好后我们会发邮件通知你。"

@@ -261,10 +261,6 @@ msgstr "Dieser Einladungslink funktioniert nicht mehr"
 msgid "Invitation links work for a limited time. If you are still on the waiting list, you stay on it, and we will invite you again when there is room."
 msgstr "Einladungslinks gelten nur für begrenzte Zeit. Wenn Sie noch auf der Warteliste stehen, bleiben Sie darauf, und wir laden Sie erneut ein, sobald ein Platz frei ist."
 
-#: apps/waitlist/templates/waitlist/join.html
-msgid "We are opening in Israel and the United States a few spots at a time. Leave your email, and we will invite you as soon as there is room."
-msgstr "Wir öffnen in Israel und den USA Schritt für Schritt, jeweils mit ein paar Plätzen. Hinterlassen Sie Ihre E-Mail-Adresse, und wir laden Sie ein, sobald Platz ist."
-
 #: apps/waitlist/templates/waitlist/thanks.html
 msgid "Thanks! We just sent you one email with a link. Open it and press the button to hold your spot on the list. It usually arrives within minutes, but on busy days it can take a few days. Check your spam folder too."
 msgstr "Danke! Wir haben Ihnen gerade eine E-Mail mit einem Link geschickt. Öffnen Sie ihn und drücken Sie auf den Button, um Ihren Platz auf der Liste zu sichern. Sie kommt meist innerhalb weniger Minuten an, an stark ausgelasteten Tagen kann es aber einige Tage dauern. Schauen Sie auch in Ihren Spam-Ordner."
@@ -272,3 +268,7 @@ msgstr "Danke! Wir haben Ihnen gerade eine E-Mail mit einem Link geschickt. Öff
 #: apps/waitlist/templates/waitlist/thanks.html
 msgid "Typed the wrong address, or the email never came? Remove the address and join again."
 msgstr "Falsche Adresse eingegeben, oder ist die E-Mail nie angekommen? Entfernen Sie die Adresse und melden Sie sich erneut an."
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "We are opening in %(site_country)s a few spots at a time. Leave your email, and we will invite you as soon as there is room."
+msgstr "Wir starten: %(site_country)s, jeweils mit wenigen Plätzen. Hinterlasse deine E-Mail-Adresse, und wir laden dich ein, sobald Platz ist."

@@ -178,7 +178,7 @@ def test_capture_keeps_a_block_as_one_line_of_text_escaped_once_for_reuse():
 
 def test_a_translation_with_a_double_quote_stays_inside_its_attribute(client):
     head = head_of(client, "/he/waitlist/")  # its Hebrew sentence quotes the brand name
-    assert head.meta["description"].startswith('"עדיף להתנדב" נפתחת בישראל')
+    assert head.meta["description"].startswith('"עדיף להתנדב" נפתחת ב')
     assert (
         head.meta["og:description"] == head.meta["twitter:description"] == head.meta["description"]
     )

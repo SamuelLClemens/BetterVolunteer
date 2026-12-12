@@ -46,3 +46,16 @@ def he_live(monkeypatch):
 
     live = {**languages.statuses.__wrapped__(), "he": "live"}
     monkeypatch.setattr(languages, "statuses", lambda: live)
+
+
+@pytest.fixture(autouse=True)
+def _two_market_bridge(request, monkeypatch):
+    """BV-SEP1: data/bridge.json ships `door_only` ON (the United States site has no country switch). Most tests were written for the two-market site and its switch, so they run with it OFF unless the test is marked `shipped_bridge`."""
+    if request.node.get_closest_marker("shipped_bridge"):
+        return
+    from dataclasses import replace
+
+    from apps.core import bridge
+
+    shipped = bridge.settings()
+    monkeypatch.setattr(bridge, "settings", lambda: replace(shipped, door_only=False))

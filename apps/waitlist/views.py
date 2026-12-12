@@ -9,6 +9,7 @@ from django.views.decorators.http import require_http_methods, require_safe
 
 from apps.accounts import services as accounts
 from apps.accounts.models import DOORS
+from apps.core import markets
 
 from . import config, invites, services, throttle
 from .forms import JoinForm, PartnerForm, RemoveForm, partner_initial
@@ -24,11 +25,19 @@ def _noindex(response):
     return response
 
 
+def _own(request):
+    """The site's own country on a one-country site (BV-SEP1), else "": the country select offers it and "Another country" only."""
+    return markets.of(request) if markets.single() else ""
+
+
 def _initial(request):
     """What the form starts with: the door from `?as=` (a join page sends it), the country from `?country=`, the page's language, Israel for Hebrew."""
     door = request.POST.get("door") or request.GET.get("as")
     language = get_language() or "en"
     asked = request.GET.get("country")  # the Countries page sends "other" (CS4)
+    own = _own(request)
+    if own:  # BV-SEP1: a one-country site starts with its own country and offers no other
+        asked = asked if asked in (own, "other") else own
     return {
         "door": door if door in DOOR_CODES else "member",
         "language": language if language in dict(settings.LANGUAGES) else "en",
@@ -59,12 +68,12 @@ def join(request):
         if request.POST.get(HONEYPOT):
             throttle.trapped(request)
             return redirect("waitlist:thanks")  # a script gets the usual answer and nothing is kept
-        form = JoinForm(request.POST)
+        form = JoinForm(request.POST, market=_own(request))
         done, status = _send(request, form)
         if done:
             return done
     else:
-        form, status = JoinForm(initial=_initial(request)), 200
+        form, status = JoinForm(initial=_initial(request), market=_own(request)), 200
     context = {
         "form": form,
         "honeypot": HONEYPOT,
@@ -82,12 +91,15 @@ def partner(request):
         if request.POST.get(HONEYPOT):
             throttle.trapped(request)
             return redirect("waitlist:thanks")
-        form = PartnerForm(request.POST)
+        form = PartnerForm(request.POST, market=_own(request))
         done, status = _send(request, form, {"door": "business"})
         if done:
             return done
     else:
-        form, status = PartnerForm(initial=partner_initial()), 200
+        form, status = (
+            PartnerForm(initial=partner_initial(_own(request)), market=_own(request)),
+            200,
+        )
     context = {
         "form": form,
         "honeypot": HONEYPOT,

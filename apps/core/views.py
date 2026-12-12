@@ -111,7 +111,7 @@ def not_found(request, exception, template_name="404.html"):
 @require_safe
 def countries(request):
     """The Countries page (slice CS4): the countries Better Volunteer runs in, each with its own site, and a way to ask for another."""
-    if markets.instance():  # BV-CTRY1: a one-country site shows the other country only on the map at the bottom of Settings
+    if markets.single():  # BV-CTRY1: a one-country site shows the other country only on the map at the bottom of Settings
         return redirect("accounts:settings")
     entries = countries_page.entries(request)
     context = {

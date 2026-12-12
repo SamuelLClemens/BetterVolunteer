@@ -51,10 +51,13 @@ def nonprofits(request):
 def businesses(request):
     """For businesses: the one 5% offer, real counts above the founder's floors, and the founding-partner form for a visitor while sign-up is by invitation (anyone else sees Register). It carries a form token, so a shared cache must never keep it."""
     partner = settings.INVITE_ONLY and not request.user.is_authenticated
+    own = (
+        markets.of(request) if markets.single() else ""
+    )  # BV-SEP1: the form offers this site's country only
     context = {
         **offer.terms(),
         "counts": offer.counts(),
-        "form": PartnerForm(initial=partner_initial()) if partner else None,
+        "form": PartnerForm(initial=partner_initial(own), market=own) if partner else None,
         "honeypot": HONEYPOT,
         "purge_days": waitlist_config.settings().purge_unconfirmed_days,
     }

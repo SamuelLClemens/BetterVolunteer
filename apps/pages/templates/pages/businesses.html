@@ -78,4 +78,5 @@
   {% include "pages/_volunteer_link.html" %}
   <a href="{% url 'pages:nonprofits' %}">{% translate "Leading a nonprofit? See what nonprofits get" %}</a>
 </nav>
+{% if country_map %}{% include "core/_settings_map.html" %}{% endif %}
 {% endblock %}
