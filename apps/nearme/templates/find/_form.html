@@ -3,18 +3,18 @@
 <form class="filters find-form" method="get" action="{% url 'nearme:find' %}" role="search" aria-label="{% translate 'Filter what you find' %}">
   <input type="hidden" name="tab" value="{{ find.tab }}">
   {% for name, value in kept %}{% if name != "tab" %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endif %}{% endfor %}
-  <fieldset class="find-group">
-    <legend>{% translate "Where" %}</legend>
-    <div class="filters-grid find-where">
-      <div class="field"><label for="f-near">{% if market == "US" %}{% translate "ZIP code or city" %}{% else %}{% translate "City" %}{% endif %}</label><input id="f-near" type="text" name="near" value="{{ find.typed }}" maxlength="80" autocomplete="postal-code"></div>
-      <div class="field"><label for="f-within">{% translate "Distance" %}</label><select id="f-within" name="within">{% for value, label in find.radius_choices %}<option value="{{ value }}"{% if value == find.within|stringformat:"d" %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
-    </div>
-    {% if find.tab == "opportunities" %}<p class="find-check"><label><input type="checkbox" name="online" value="1"{% if find.online %} checked{% endif %}> {% translate "Online only" %}{% if facets %} <span class="find-n">({{ facets.online }})</span>{% endif %}</label></p>{% endif %}
-    {% if find.unknown_place %}<p class="help" role="alert">{% if market == "US" %}{% translate "We could not find that place. Try a five-digit ZIP code, or a city such as Austin, TX." %}{% else %}{% translate "We could not find that city. Try its name in English or Hebrew." %}{% endif %}</p>{% endif %}
-    <div class="near-actions">
+  <fieldset class="find-group find-where">
+    <legend class="visually-hidden">{% translate "Where" %}</legend>
+    <div class="find-search">
+      <div class="field find-near"><label class="visually-hidden" for="f-near">{% if market == "US" %}{% translate "ZIP code or city" %}{% else %}{% translate "City" %}{% endif %}</label><input id="f-near" type="text" name="near" value="{{ find.typed }}" maxlength="80" autocomplete="postal-code" placeholder="{% if market == "US" %}{% translate "ZIP code or city" %}{% else %}{% translate "City" %}{% endif %}"></div>
       <button class="btn btn-primary" type="submit">{% translate "Show results" %}</button>
-      {% if not find.place %}<button class="btn btn-outline" type="button" data-near-button hidden>{% translate "Use my location" %}</button>{% endif %}
     </div>
+    <div class="find-refine">
+      <div class="field find-within"><label class="visually-hidden" for="f-within">{% translate "Distance" %}</label><select id="f-within" name="within">{% for value, label in find.radius_choices %}<option value="{{ value }}"{% if value == find.within|stringformat:"d" %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+      {% if find.tab == "opportunities" %}<label class="chip-filter find-online"><input type="checkbox" name="online" value="1"{% if find.online %} checked{% endif %}> {% translate "Online only" %}{% if facets %} <span class="find-n">({{ facets.online }})</span>{% endif %}</label>{% endif %}
+      {% if not find.place %}<button class="btn btn-quiet" type="button" data-near-button hidden>{% translate "Use my location" %}</button>{% endif %}
+    </div>
+    {% if find.unknown_place %}<p class="help" role="alert">{% if market == "US" %}{% translate "We could not find that place. Try a five-digit ZIP code, or a city such as Austin, TX." %}{% else %}{% translate "We could not find that city. Try its name in English or Hebrew." %}{% endif %}</p>{% endif %}
     <p class="help" data-near-note role="status" data-locating="{% translate 'Finding your location…' %}" data-found="{% translate 'Closest first. Your location stays in this browser; we never receive it.' %}" data-denied="{% translate 'Location is blocked. Allow it in your browser, or type a city or ZIP code.' %}" data-failed="{% translate 'We could not find your location. Type a city or ZIP code instead.' %}" data-away="{% translate '{distance} from you' %}" data-none="{% translate 'Nothing within {distance} of you. Try a wider distance.' %}" data-unit="{{ unit }}" data-radius="{{ radius_km|floatformat:"2u" }}"></p>
   </fieldset>
   {% if find.tab == "opportunities" %}
@@ -42,10 +42,10 @@
     {% if facets.good %}{% include "find/_checks.html" with name="good" legend=_("Good for") items=facets.good chosen=find.good %}{% endif %}
     {% if with_skills %}{% include "find/_checks.html" with name="skill" legend=_("Skills") items=facets.skill chosen=find.skill %}{% endif %}
     {% include "find/_checks.html" with name="lang" legend=_("Language spoken") items=facets.lang chosen=find.lang %}
-    <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Show results" %}</button></div>
+    <div class="form-actions"><button class="btn btn-outline" type="submit">{% translate "Show results" %}</button></div>
   </details>
   {% elif find.tab == "nonprofits" %}
   {% include "find/_checks.html" with name="cause" legend=_("Interest") items=cause_facet chosen=find.cause %}
-  <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Show results" %}</button></div>
+  <div class="form-actions"><button class="btn btn-outline" type="submit">{% translate "Show results" %}</button></div>
   {% endif %}
 </form>

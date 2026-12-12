@@ -1,13 +1,16 @@
-{# One opportunity in the Find list: title, nonprofit, when, where, places, the skills it asks for and why it shows. With the venue pin when it may be drawn, so the browser's position can reorder the cards in the page (the position is never sent). #}
-{% load i18n l10n %}
-<li class="card day find-card" data-near-card{% if card.event.pinnable and not find.place %} data-lat="{{ card.event.latitude|floatformat:"2u" }}" data-lng="{{ card.event.longitude|floatformat:"2u" }}"{% endif %}>
+{# One opportunity in the Find list as a day card (BV-UI3): date block, title, nonprofit, when, where, places, the skills it asks for and why it shows. The whole card is the title link (stretched). With the venue pin when it may be drawn, so the browser's position can reorder the cards in the page (the position is never sent). #}
+{% load i18n l10n tz %}
+<li class="day-card find-card" data-near-card{% if card.event.pinnable and not find.place %} data-lat="{{ card.event.latitude|floatformat:"2u" }}" data-lng="{{ card.event.longitude|floatformat:"2u" }}"{% endif %}>
   {% with event=card.event %}
-  <h3><a href="{{ event.get_absolute_url }}"><bdi>{{ event.title }}</bdi></a></h3>
-  <p class="day-org"><bdi>{{ event.org.name }}</bdi></p>
-  <p class="day-when">{% if event.ongoing %}{% blocktranslate with until=event.local_end|date:"DATE_FORMAT" %}Ongoing role, offered until {{ until }}{% endblocktranslate %}{% else %}{% include "events/_when.html" %}{% endif %}</p>
-  <p class="near-meta">{% if event.remote %}{% translate "Online" %}{% else %}<bdi>{{ event.venue_name }}</bdi>{% if event.city %}, <bdi>{{ event.city }}</bdi>{% endif %}{% endif %}<span class="near-away" data-near-away hidden></span></p>
-  {% if event.is_full %}<p class="day-state">{% translate "Full" %}</p>{% elif event.spots_left is not None %}<p class="day-state">{% blocktranslate trimmed count count=event.spots_left %}{{ count }} place left{% plural %}{{ count }} places left{% endblocktranslate %}</p>{% endif %}
-  {% if card.wanted %}<p class="near-meta">{% blocktranslate with skills=card.wanted|join:", " %}Skills: {{ skills }}{% endblocktranslate %}</p>{% endif %}
-  <ul class="find-why" aria-label="{% translate 'Why you see this' %}">{% for reason in card.why %}<li>{{ reason }}</li>{% endfor %}</ul>
+  {% if event.ongoing %}<span class="date-block" aria-hidden="true">{% include "core/_icon.html" with name="calendar" %}</span>{% else %}{% timezone event.timezone %}<span class="date-block" aria-hidden="true"><span>{{ event.starts_at|date:"D" }}</span><b>{{ event.starts_at|date:"j" }}</b><span>{{ event.starts_at|date:"M" }}</span></span>{% endtimezone %}{% endif %}
+  <div class="find-card-body">
+    <h3><a href="{{ event.get_absolute_url }}"><bdi>{{ event.title }}</bdi></a></h3>
+    <p class="day-card-org"><bdi>{{ event.org.name }}</bdi></p>
+    <p class="day-when">{% if event.ongoing %}{% blocktranslate with until=event.local_end|date:"DATE_FORMAT" %}Ongoing role, offered until {{ until }}{% endblocktranslate %}{% else %}{% include "events/_when.html" %}{% endif %}</p>
+    <p class="near-meta">{% if event.remote %}{% translate "Online" %}{% else %}<bdi>{{ event.venue_name }}</bdi>{% if event.city %}, <bdi>{{ event.city }}</bdi>{% endif %}{% endif %}<span class="near-away" data-near-away hidden></span></p>
+    {% if event.is_full %}<p class="day-foot"><span class="mark">{% translate "Full" %}</span></p>{% elif event.spots_left is not None %}<p class="day-foot"><span class="mark mark-good">{% blocktranslate trimmed count count=event.spots_left %}{{ count }} place left{% plural %}{{ count }} places left{% endblocktranslate %}</span></p>{% endif %}
+    {% if card.wanted %}<p class="near-meta">{% blocktranslate with skills=card.wanted|join:", " %}Skills: {{ skills }}{% endblocktranslate %}</p>{% endif %}
+    <ul class="find-why" aria-label="{% translate 'Why you see this' %}">{% for reason in card.why %}<li>{{ reason }}</li>{% endfor %}</ul>
+  </div>
   {% endwith %}
 </li>

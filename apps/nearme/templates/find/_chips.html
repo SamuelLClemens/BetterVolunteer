@@ -1,3 +1,3 @@
 {# The filters in use, each a link that removes it, and Clear all. #}
 {% load i18n %}
-<ul class="find-chips" aria-label="{% translate 'Filters in use' %}">{% for label, url in find.active_labels %}<li><a class="chip" href="{{ url }}">{{ label }} <span aria-hidden="true">×</span><span class="visually-hidden">{% translate "Remove this filter" %}</span></a></li>{% endfor %}<li><a href="{{ find.clear_url }}">{% translate "Clear all filters" %}</a></li></ul>
+<ul class="chip-row find-chips" aria-label="{% translate 'Filters in use' %}">{% for label, url in find.active_labels %}<li><a class="chip-filter" aria-current="true" href="{{ url }}">{{ label }} {% include "core/_icon.html" with name="x" %}<span class="visually-hidden">{% translate "Remove this filter" %}</span></a></li>{% endfor %}<li><a class="chip-filter" href="{{ find.clear_url }}">{% translate "Clear all filters" %}</a></li></ul>
