@@ -1,0 +1,270 @@
+/* Parts of the new look (BV-UI2): one filled primary button and the quiet tinted one, the filter chip and the mark, the day card with a date block, the fact list, the row list and the empty state. Sizes from the v4 tokens (--t-*, --s-*, --r-*, --tap); colours from the roles (--primary, --on-primary, --tint); logical properties only. Loaded after parts-v3.css; shown at /styleguide/. */
+
+/* Buttons: exactly one filled style (primary); secondary is outlined (.btn-outline), quiet is a tint for the header and toolbars. */
+.btn {
+  min-block-size: var(--tap);
+  border-radius: var(--r-2);
+  font-size: var(--t-2);
+}
+
+.btn-primary,
+.btn-primary:hover {
+  box-shadow: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn-primary:hover {
+  background: color-mix(in oklab, var(--primary) 86%, var(--text));
+}
+
+.btn-quiet {
+  border: 1.5px solid color-mix(in oklab, var(--primary) 30%, transparent);
+  background: var(--tint);
+  color: var(--primary);
+}
+
+.btn-quiet:hover {
+  background: color-mix(in oklab, var(--primary) 22%, var(--surface));
+}
+
+/* Chips: a filter (a button or link, one tap size, pressed state) and a mark (a label inside a card, never tapped). */
+.chip-row {
+  display: flex;
+  gap: var(--s-2);
+  padding-block: var(--s-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chip-filter {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--s-1);
+  min-block-size: var(--tap);
+  padding-inline: var(--s-4);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--t-1);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.chip-filter[aria-pressed="true"],
+.chip-filter[aria-current="true"] {
+  border-color: var(--primary);
+  background: var(--tint);
+  color: var(--primary);
+}
+
+.chip-filter .icon {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding: 2px var(--s-2);
+  border-radius: var(--r-1);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: var(--t-1);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mark-good {
+  background: color-mix(in oklab, var(--c-green) 18%, var(--surface));
+}
+
+.mark .icon {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+/* Day card: one link holding a date block, the title, the organisation, time, place and places left. */
+.day-card {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: var(--s-3);
+  align-items: start;
+  min-block-size: var(--tap);
+  padding: var(--s-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-3);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.day-card:hover h3,
+.day-card:focus-visible h3 {
+  text-decoration: underline;
+}
+
+.day-card h3 {
+  margin: 0;
+  font-size: var(--t-3);
+  line-height: 1.25;
+}
+
+.date-block {
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  padding-block: var(--s-2);
+  border-radius: var(--r-2);
+  background: var(--tint);
+  color: var(--primary);
+  font-size: var(--t-1);
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.date-block b {
+  font-size: var(--t-4);
+  font-weight: 800;
+}
+
+.day-card-org,
+.day-meta {
+  margin-block-start: var(--s-1);
+  color: var(--text-muted);
+  font-size: var(--t-1);
+}
+
+.day-card-org {
+  display: block;
+}
+
+.day-meta {
+  display: grid;
+  gap: 2px;
+}
+
+.day-meta > span {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.day-meta .icon {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.day-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-block-start: var(--s-2);
+}
+
+/* Fact list: an icon, a label and a value, as on a day or an organisation page. */
+.fact-list {
+  display: grid;
+  gap: var(--s-4);
+  margin: 0;
+}
+
+.fact-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+
+.fact-row .icon {
+  margin-block-start: 2px;
+  color: var(--primary);
+}
+
+.fact-row dt {
+  font-size: var(--t-1);
+  font-weight: 700;
+}
+
+.fact-row dd {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* Row list: a label, its value and a chevron, each row at least 56 px (Settings and every list of links). */
+.row-list {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-3);
+  background: var(--surface);
+  list-style: none;
+  overflow: hidden;
+}
+
+.row-list > li + li {
+  border-block-start: 1px solid var(--border);
+}
+
+.row-item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-block-size: 56px;
+  padding-inline: var(--s-4);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.row-label {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.row-value {
+  color: var(--text-muted);
+  font-size: var(--t-1);
+}
+
+.row-item .icon {
+  inline-size: 20px;
+  block-size: 20px;
+  color: var(--text-muted);
+}
+
+.icon-chev {
+  display: inline-flex;
+}
+
+[dir="rtl"] .icon-chev {
+  transform: scaleX(-1);
+}
+
+/* Empty state: an icon, one sentence and one way forward. */
+.empty {
+  gap: var(--s-2);
+  padding: var(--s-5);
+  border-width: 1.5px;
+  border-radius: var(--r-3);
+}
+
+.empty .icon {
+  inline-size: 32px;
+  block-size: 32px;
+}
+
+.empty h2,
+.empty h3,
+.empty h4 {
+  margin: 0;
+  font-size: var(--t-3);
+}

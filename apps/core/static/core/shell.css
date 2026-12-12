@@ -213,6 +213,16 @@
     flex-shrink: 0;
   }
 
+  /* The visitor's one way in ("Request an invitation" is the longest) may wrap to two lines, so the bar never pushes the Settings button off the screen. */
+  .topbar > .btn:not(.topbar-login) {
+    max-inline-size: 7.5rem; /* two lines at most: "Request an" over "invitation" */
+    line-height: 1.15;
+  }
+
+  .topbar-login {
+    white-space: nowrap;
+  }
+
   .brand {
     flex-wrap: wrap;
     align-content: flex-start;
@@ -252,6 +262,13 @@
   }
 }
 
+/* Narrow phones: the language button is the flag alone (its label stays for screen readers), which frees 16px for the visitor's one way in. */
+@media (max-width: 399px) {
+  .lang-btn > span {
+    display: none;
+  }
+}
+
 /* The narrowest phones (320px) with the longest words (Russian). */
 @media (max-width: 339px) {
   .topbar {
@@ -260,5 +277,9 @@
 
   .topbar .btn {
     padding-inline: var(--s-2);
+  }
+
+  .topbar > .btn:not(.topbar-login) {
+    max-inline-size: 5.75rem;
   }
 }

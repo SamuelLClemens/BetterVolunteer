@@ -20,7 +20,7 @@ PRE_V3 = {
     "btn-count": "`chip`",
 }
 PRE_V3_PREFIXES = ("lk-",)  # the three B6 look pages, removed in B7b
-BUTTONS = {"btn-primary", "btn-outline", "btn-ghost", "btn-danger", "btn-link"}
+BUTTONS = {"btn-primary", "btn-quiet", "btn-outline", "btn-ghost", "btn-danger", "btn-link"}
 
 
 def files(pattern):
