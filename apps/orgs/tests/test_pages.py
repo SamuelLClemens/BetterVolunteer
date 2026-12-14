@@ -59,3 +59,15 @@ def test_what_people_type_is_escaped_and_links_do_not_pass_trust(client, org):
 def test_hebrew_pages_lay_out_right_to_left(client, org):
     html = client.get(url("page", org).replace("/en/", "/he/")).content.decode()
     assert 'dir="rtl"' in html and 'lang="he"' in html
+
+
+@pytest.mark.django_db
+def test_a_page_with_days_leads_with_one_filled_jump_to_them(client, org):
+    """BV-UI9: a visitor's first screen on a nonprofit with upcoming days has one filled action."""
+    from apps.events.tests.conftest import make_day
+
+    html = client.get(url("page", org)).content.decode()
+    assert 'href="#days-title"' not in html
+    make_day(org, title="Pantry shift")
+    html = client.get(url("page", org)).content.decode()
+    assert '<a class="btn btn-primary" href="#days-title">' in html and 'id="days-title"' in html
