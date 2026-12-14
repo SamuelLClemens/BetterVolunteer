@@ -134,14 +134,6 @@ msgid "Add a passkey"
 msgstr "Adicionar uma chave de acesso"
 
 #: apps/accounts/templates/accounts/settings.html
-msgid "Your data"
-msgstr "Seus dados"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Download everything Better Volunteer holds about you, or delete your account and its data."
-msgstr "Baixe tudo o que o Better Volunteer armazena sobre você ou exclua sua conta e os dados dela."
-
-#: apps/accounts/templates/accounts/settings.html
 msgid "Log out"
 msgstr "Sair"
 
@@ -244,10 +236,6 @@ msgstr "Sua conta e seus dados foram excluídos."
 #: apps/accounts/templates/account/email/account_already_exists_message.txt
 msgid "You are receiving this email because you or someone else tried to join Better Volunteer with the email address %(email)s. An account with that address already exists."
 msgstr "Você está recebendo este e-mail porque você ou outra pessoa tentou participar do Better Volunteer com o endereço de e-mail %(email)s. Já existe uma conta com esse endereço."
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Passkeys saved: %(count)s"
-msgstr "Chaves de acesso salvas: %(count)s"
 
 #: apps/accounts/templates/mfa/messages/webauthn_added.txt
 msgid "Passkey added."
@@ -362,16 +350,8 @@ msgid "Email me a sign-in link"
 msgstr "Enviar-me um link de acesso por e-mail"
 
 #: apps/accounts/templates/accounts/settings.html
-msgid "With a passkey you can log in with your fingerprint, face or screen lock, without waiting for an email."
-msgstr "Com uma chave de acesso, você pode entrar com sua impressão digital, rosto ou bloqueio de tela, sem esperar por um e-mail."
-
-#: apps/accounts/templates/accounts/settings.html
 msgid "Authenticator app"
 msgstr "App autenticador"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "On. After your emailed link you enter a 6-digit code from your authenticator app."
-msgstr "Ativado. Após o link recebido por e-mail, você digita um código de 6 dígitos do seu app autenticador."
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Recovery codes"
@@ -380,10 +360,6 @@ msgstr "Códigos de recuperação"
 #: apps/accounts/templates/accounts/settings.html
 msgid "Turn off"
 msgstr "Desativar"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Add one more step for extra safety: after your emailed link you enter a 6-digit code from an app such as Google Authenticator."
-msgstr "Adicione mais uma etapa para mais segurança: após o link recebido por e-mail, você digita um código de 6 dígitos de um app como o Google Authenticator."
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Set up an authenticator app"
@@ -466,14 +442,6 @@ msgid "Keep it on"
 msgstr "Manter ativado"
 
 #: apps/accounts/templates/accounts/settings.html
-msgid "Notices"
-msgstr "Avisos"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Choose which notices also reach your email. They always appear in the app."
-msgstr "Escolha quais avisos também chegam ao seu e-mail. Eles sempre aparecem no app."
-
-#: apps/accounts/templates/accounts/settings.html
 msgid "Email choices"
 msgstr "Opções de e-mail"
 
@@ -492,14 +460,6 @@ msgstr "Sua cidade (opcional)"
 #: apps/accounts/forms.py
 msgid "Used only to show you volunteer days near you."
 msgstr "Usada apenas para mostrar os dias de voluntariado perto de você."
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Privacy"
-msgstr "Privacidade"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Who sees each part of your profile, your connections and your lists."
-msgstr "Veja quem pode ver cada parte do seu perfil, das suas conexões e das suas listas."
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Privacy settings"
@@ -556,3 +516,7 @@ msgstr "Data de nascimento"
 #: apps/accounts/forms.py
 msgid "We use it only to check that you are old enough. It is never shown to other people."
 msgstr "Usamos esta informação apenas para verificar se você tem idade suficiente. Ela nunca é exibida para outras pessoas."
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Next, we email you a sign-in link and a code. Open the link or enter the code and you are in. There is no password to remember."
+msgstr "Em seguida, enviamos a você por e-mail um link de acesso e um código. Abra o link ou digite o código e pronto, você está dentro. Não há senha para lembrar."

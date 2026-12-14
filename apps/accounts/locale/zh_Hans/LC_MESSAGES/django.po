@@ -134,14 +134,6 @@ msgid "Add a passkey"
 msgstr "添加通行密钥"
 
 #: apps/accounts/templates/accounts/settings.html
-msgid "Your data"
-msgstr "您的数据"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Download everything Better Volunteer holds about you, or delete your account and its data."
-msgstr "下载 Better Volunteer 保存的您的全部信息，或删除您的账户及其数据。"
-
-#: apps/accounts/templates/accounts/settings.html
 msgid "Log out"
 msgstr "退出登录"
 
@@ -244,10 +236,6 @@ msgstr "您的账户及其数据已删除。"
 #: apps/accounts/templates/account/email/account_already_exists_message.txt
 msgid "You are receiving this email because you or someone else tried to join Better Volunteer with the email address %(email)s. An account with that address already exists."
 msgstr "您收到此邮件，是因为您或其他人曾尝试使用电子邮件地址 %(email)s 加入 Better Volunteer。该地址已有账户。"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Passkeys saved: %(count)s"
-msgstr "已保存的通行密钥：%(count)s"
 
 #: apps/accounts/templates/mfa/messages/webauthn_added.txt
 msgid "Passkey added."
@@ -362,16 +350,8 @@ msgid "Email me a sign-in link"
 msgstr "向我发送登录链接"
 
 #: apps/accounts/templates/accounts/settings.html
-msgid "With a passkey you can log in with your fingerprint, face or screen lock, without waiting for an email."
-msgstr "使用通行密钥，你可以通过指纹、面部识别或屏幕锁定登录，无需等待电子邮件。"
-
-#: apps/accounts/templates/accounts/settings.html
 msgid "Authenticator app"
 msgstr "身份验证器应用"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "On. After your emailed link you enter a 6-digit code from your authenticator app."
-msgstr "已开启。在收到邮件链接后，请输入身份验证器应用中的 6 位数字代码。"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Recovery codes"
@@ -380,10 +360,6 @@ msgstr "恢复代码"
 #: apps/accounts/templates/accounts/settings.html
 msgid "Turn off"
 msgstr "关闭"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Add one more step for extra safety: after your emailed link you enter a 6-digit code from an app such as Google Authenticator."
-msgstr "为增强安全性，可再增加一步：在收到邮件链接后，输入 Google Authenticator 等应用中的 6 位数字代码。"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Set up an authenticator app"
@@ -466,14 +442,6 @@ msgid "Keep it on"
 msgstr "保持开启"
 
 #: apps/accounts/templates/accounts/settings.html
-msgid "Notices"
-msgstr "通知"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Choose which notices also reach your email. They always appear in the app."
-msgstr "选择哪些通知也发送到你的电子邮箱。通知始终会显示在应用中。"
-
-#: apps/accounts/templates/accounts/settings.html
 msgid "Email choices"
 msgstr "电子邮件设置"
 
@@ -492,14 +460,6 @@ msgstr "你所在的城市（可选）"
 #: apps/accounts/forms.py
 msgid "Used only to show you volunteer days near you."
 msgstr "仅用于向你显示附近的志愿服务日。"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Privacy"
-msgstr "隐私"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Who sees each part of your profile, your connections and your lists."
-msgstr "谁可以看到您个人资料的每个部分、您的联系人和您的列表。"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Privacy settings"
@@ -556,3 +516,7 @@ msgstr "出生日期"
 #: apps/accounts/forms.py
 msgid "We use it only to check that you are old enough. It is never shown to other people."
 msgstr "我们仅用于核实您的年龄是否符合要求，绝不会向其他人显示。"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Next, we email you a sign-in link and a code. Open the link or enter the code and you are in. There is no password to remember."
+msgstr "接下来，我们会通过电子邮件向你发送登录链接和验证码。打开链接或输入验证码即可登录。无需记住密码。"

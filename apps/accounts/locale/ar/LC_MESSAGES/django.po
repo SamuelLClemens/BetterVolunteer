@@ -134,14 +134,6 @@ msgid "Add a passkey"
 msgstr "إضافة مفتاح مرور"
 
 #: apps/accounts/templates/accounts/settings.html
-msgid "Your data"
-msgstr "بياناتك"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Download everything Better Volunteer holds about you, or delete your account and its data."
-msgstr "نزّل كل البيانات التي يحتفظ بها Better Volunteer عنك، أو احذف حسابك وبياناته."
-
-#: apps/accounts/templates/accounts/settings.html
 msgid "Log out"
 msgstr "تسجيل الخروج"
 
@@ -244,10 +236,6 @@ msgstr "تم حذف حسابك وبياناته."
 #: apps/accounts/templates/account/email/account_already_exists_message.txt
 msgid "You are receiving this email because you or someone else tried to join Better Volunteer with the email address %(email)s. An account with that address already exists."
 msgstr "تلقيت هذه الرسالة لأنك أنت أو شخص آخر حاولت الانضمام إلى Better Volunteer باستخدام عنوان البريد الإلكتروني %(email)s. يوجد بالفعل حساب بهذا العنوان."
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Passkeys saved: %(count)s"
-msgstr "مفاتيح المرور المحفوظة: %(count)s"
 
 #: apps/accounts/templates/mfa/messages/webauthn_added.txt
 msgid "Passkey added."
@@ -362,16 +350,8 @@ msgid "Email me a sign-in link"
 msgstr "أرسل إليّ رابط تسجيل الدخول"
 
 #: apps/accounts/templates/accounts/settings.html
-msgid "With a passkey you can log in with your fingerprint, face or screen lock, without waiting for an email."
-msgstr "باستخدام passkey يمكنك تسجيل الدخول ببصمة الإصبع أو الوجه أو قفل الشاشة، دون انتظار رسالة بريد إلكتروني."
-
-#: apps/accounts/templates/accounts/settings.html
 msgid "Authenticator app"
 msgstr "تطبيق المصادقة"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "On. After your emailed link you enter a 6-digit code from your authenticator app."
-msgstr "مفعّل. بعد رابط الرسالة الإلكترونية، تُدخل رمزًا مكوّنًا من 6 أرقام من تطبيق المصادقة."
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Recovery codes"
@@ -380,10 +360,6 @@ msgstr "رموز الاسترداد"
 #: apps/accounts/templates/accounts/settings.html
 msgid "Turn off"
 msgstr "إيقاف"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Add one more step for extra safety: after your emailed link you enter a 6-digit code from an app such as Google Authenticator."
-msgstr "أضف خطوة إضافية لمزيد من الأمان: بعد رابط الرسالة الإلكترونية، أدخل رمزًا مكوّنًا من 6 أرقام من تطبيق مثل Google Authenticator."
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Set up an authenticator app"
@@ -466,14 +442,6 @@ msgid "Keep it on"
 msgstr "إبقاؤه مفعّلًا"
 
 #: apps/accounts/templates/accounts/settings.html
-msgid "Notices"
-msgstr "الإشعارات"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Choose which notices also reach your email. They always appear in the app."
-msgstr "اختر الإشعارات التي تصلك أيضًا عبر البريد الإلكتروني. وتظهر دائمًا في التطبيق."
-
-#: apps/accounts/templates/accounts/settings.html
 msgid "Email choices"
 msgstr "خيارات البريد الإلكتروني"
 
@@ -492,14 +460,6 @@ msgstr "مدينتك (اختياري)"
 #: apps/accounts/forms.py
 msgid "Used only to show you volunteer days near you."
 msgstr "يُستخدم فقط لعرض أيام التطوع القريبة منك."
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Privacy"
-msgstr "الخصوصية"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Who sees each part of your profile, your connections and your lists."
-msgstr "من يرى كل جزء من ملفك الشخصي وروابطك وقوائمك."
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Privacy settings"
@@ -556,3 +516,7 @@ msgstr ""
 #: apps/accounts/forms.py
 msgid "We use it only to check that you are old enough. It is never shown to other people."
 msgstr ""
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Next, we email you a sign-in link and a code. Open the link or enter the code and you are in. There is no password to remember."
+msgstr "في الخطوة التالية نرسل إليك بالبريد الإلكتروني رابط دخول ورمزًا. افتح الرابط أو أدخل الرمز وستدخل مباشرة. لا توجد كلمة مرور لتتذكرها."

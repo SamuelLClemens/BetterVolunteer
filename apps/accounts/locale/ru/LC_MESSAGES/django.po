@@ -134,14 +134,6 @@ msgid "Add a passkey"
 msgstr "Добавить ключ доступа"
 
 #: apps/accounts/templates/accounts/settings.html
-msgid "Your data"
-msgstr "Ваши данные"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Download everything Better Volunteer holds about you, or delete your account and its data."
-msgstr "Скачайте все данные, которые Better Volunteer хранит о вас, или удалите свою учётную запись и связанные с ней данные."
-
-#: apps/accounts/templates/accounts/settings.html
 msgid "Log out"
 msgstr "Выйти"
 
@@ -244,10 +236,6 @@ msgstr "Ваша учётная запись и её данные удалены
 #: apps/accounts/templates/account/email/account_already_exists_message.txt
 msgid "You are receiving this email because you or someone else tried to join Better Volunteer with the email address %(email)s. An account with that address already exists."
 msgstr "Вы получили это письмо, потому что вы или кто-то другой пытался зарегистрироваться в Better Volunteer с адресом электронной почты %(email)s. Учётная запись с этим адресом уже существует."
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Passkeys saved: %(count)s"
-msgstr "Сохранённых ключей доступа: %(count)s"
 
 #: apps/accounts/templates/mfa/messages/webauthn_added.txt
 msgid "Passkey added."
@@ -362,16 +350,8 @@ msgid "Email me a sign-in link"
 msgstr "Отправить мне ссылку для входа"
 
 #: apps/accounts/templates/accounts/settings.html
-msgid "With a passkey you can log in with your fingerprint, face or screen lock, without waiting for an email."
-msgstr "С помощью passkey можно войти по отпечатку пальца, лицу или блокировке экрана, не дожидаясь письма."
-
-#: apps/accounts/templates/accounts/settings.html
 msgid "Authenticator app"
 msgstr "Приложение-аутентификатор"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "On. After your emailed link you enter a 6-digit code from your authenticator app."
-msgstr "Включено. После ссылки из письма вводится 6-значный код из приложения-аутентификатора."
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Recovery codes"
@@ -380,10 +360,6 @@ msgstr "Резервные коды"
 #: apps/accounts/templates/accounts/settings.html
 msgid "Turn off"
 msgstr "Выключить"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Add one more step for extra safety: after your emailed link you enter a 6-digit code from an app such as Google Authenticator."
-msgstr "Добавьте ещё один шаг для дополнительной безопасности: после ссылки из письма введите 6-значный код из приложения, например Google Authenticator."
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Set up an authenticator app"
@@ -466,14 +442,6 @@ msgid "Keep it on"
 msgstr "Оставить включённым"
 
 #: apps/accounts/templates/accounts/settings.html
-msgid "Notices"
-msgstr "Уведомления"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Choose which notices also reach your email. They always appear in the app."
-msgstr "Выберите, какие уведомления также приходят на электронную почту. Они всегда отображаются в приложении."
-
-#: apps/accounts/templates/accounts/settings.html
 msgid "Email choices"
 msgstr "Настройки электронной почты"
 
@@ -492,14 +460,6 @@ msgstr "Ваш город (необязательно)"
 #: apps/accounts/forms.py
 msgid "Used only to show you volunteer days near you."
 msgstr "Используется только для показа дней волонтёрской работы рядом с вами."
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Privacy"
-msgstr "Конфиденциальность"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Who sees each part of your profile, your connections and your lists."
-msgstr "Кто видит каждую часть вашего профиля, ваши связи и ваши списки."
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Privacy settings"
@@ -556,3 +516,7 @@ msgstr ""
 #: apps/accounts/forms.py
 msgid "We use it only to check that you are old enough. It is never shown to other people."
 msgstr ""
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Next, we email you a sign-in link and a code. Open the link or enter the code and you are in. There is no password to remember."
+msgstr "Дальше мы отправим вам по электронной почте ссылку для входа и код. Откройте ссылку или введите код, и вы внутри. Запоминать пароль не нужно."

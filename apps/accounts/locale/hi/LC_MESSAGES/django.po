@@ -134,14 +134,6 @@ msgid "Add a passkey"
 msgstr "पासकी जोड़ें"
 
 #: apps/accounts/templates/accounts/settings.html
-msgid "Your data"
-msgstr "आपका डेटा"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Download everything Better Volunteer holds about you, or delete your account and its data."
-msgstr "Better Volunteer आपके बारे में जो कुछ रखता है, वह सब डाउनलोड करें, या अपना खाता और उसका डेटा हटाएँ।"
-
-#: apps/accounts/templates/accounts/settings.html
 msgid "Log out"
 msgstr "लॉग आउट"
 
@@ -244,10 +236,6 @@ msgstr "आपका खाता और उसका डेटा हटा द
 #: apps/accounts/templates/account/email/account_already_exists_message.txt
 msgid "You are receiving this email because you or someone else tried to join Better Volunteer with the email address %(email)s. An account with that address already exists."
 msgstr "आपको यह ईमेल इसलिए मिला है क्योंकि आपने या किसी और ने %(email)s पते से Better Volunteer से जुड़ने की कोशिश की थी। इस पते से पहले ही एक खाता मौजूद है।"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Passkeys saved: %(count)s"
-msgstr "सहेजी गई पासकी: %(count)s"
 
 #: apps/accounts/templates/mfa/messages/webauthn_added.txt
 msgid "Passkey added."
@@ -362,16 +350,8 @@ msgid "Email me a sign-in link"
 msgstr "मुझे ईमेल से साइन-इन लिंक भेजें"
 
 #: apps/accounts/templates/accounts/settings.html
-msgid "With a passkey you can log in with your fingerprint, face or screen lock, without waiting for an email."
-msgstr "पासकी के साथ आप फ़िंगरप्रिंट, चेहरे या स्क्रीन लॉक से बिना ईमेल का इंतज़ार किए साइन इन कर सकते हैं।"
-
-#: apps/accounts/templates/accounts/settings.html
 msgid "Authenticator app"
 msgstr "ऑथेंटिकेटर ऐप"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "On. After your emailed link you enter a 6-digit code from your authenticator app."
-msgstr "चालू। ईमेल वाले लिंक के बाद आप अपने ऑथेंटिकेटर ऐप से 6 अंकों का कोड दर्ज करते हैं।"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Recovery codes"
@@ -380,10 +360,6 @@ msgstr "रिकवरी कोड"
 #: apps/accounts/templates/accounts/settings.html
 msgid "Turn off"
 msgstr "बंद करें"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Add one more step for extra safety: after your emailed link you enter a 6-digit code from an app such as Google Authenticator."
-msgstr "अतिरिक्त सुरक्षा के लिए एक और चरण जोड़ें: ईमेल वाले लिंक के बाद Google Authenticator जैसे ऐप से 6 अंकों का कोड दर्ज करें।"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Set up an authenticator app"
@@ -466,14 +442,6 @@ msgid "Keep it on"
 msgstr "चालू रखें"
 
 #: apps/accounts/templates/accounts/settings.html
-msgid "Notices"
-msgstr "सूचनाएं"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Choose which notices also reach your email. They always appear in the app."
-msgstr "चुनें कि कौन-सी सूचनाएं आपके ईमेल पर भी आएं। ये हमेशा ऐप में दिखती हैं।"
-
-#: apps/accounts/templates/accounts/settings.html
 msgid "Email choices"
 msgstr "ईमेल विकल्प"
 
@@ -492,14 +460,6 @@ msgstr "आपका शहर (वैकल्पिक)"
 #: apps/accounts/forms.py
 msgid "Used only to show you volunteer days near you."
 msgstr "इसका उपयोग केवल आपके पास के स्वयंसेवा दिवस दिखाने के लिए होता है।"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Privacy"
-msgstr "गोपनीयता"
-
-#: apps/accounts/templates/accounts/settings.html
-msgid "Who sees each part of your profile, your connections and your lists."
-msgstr "आपकी प्रोफ़ाइल के हर हिस्से, आपके संपर्कों और आपकी सूचियों को कौन देखता है।"
 
 #: apps/accounts/templates/accounts/settings.html
 msgid "Privacy settings"
@@ -556,3 +516,7 @@ msgstr "जन्म तिथि"
 #: apps/accounts/forms.py
 msgid "We use it only to check that you are old enough. It is never shown to other people."
 msgstr "इसका उपयोग केवल यह जाँचने के लिए होता है कि आप की आयु पर्याप्त है। इसे कभी दूसरे लोगों को नहीं दिखाया जाता।"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Next, we email you a sign-in link and a code. Open the link or enter the code and you are in. There is no password to remember."
+msgstr "अगले चरण में हम आपको ईमेल से एक साइन-इन लिंक और एक कोड भेजेंगे। लिंक खोलें या कोड दर्ज करें, और आप अंदर हैं। कोई पासवर्ड याद रखने की ज़रूरत नहीं है।"

@@ -124,3 +124,12 @@ def test_join_page_wraps_its_parts_so_the_phone_shows_the_form_first(client):
         < html.index('<form class="form"')
         < html.index("Already have an account?")
     )
+
+
+def test_join_says_what_happens_next_right_under_the_button(client):
+    """BV-J2: one plain line after "Email me a code" says a link and a code are emailed and no password is made."""
+    html = client.get(JOIN).content.decode()
+    assert (
+        html.index("Email me a code") < html.index('class="help join-next"') < html.index("</form>")
+    )
+    assert "no password to remember" in html
