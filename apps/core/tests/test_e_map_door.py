@@ -119,3 +119,11 @@ def test_the_land_file_is_what_the_script_writes(tmp_path, monkeypatch):
     script.main()
     shipped = ROOT / "apps" / "core" / "templates" / "core" / "_world_land.html"
     assert out.read_text(encoding="utf-8") == shipped.read_text(encoding="utf-8")
+
+
+@pytest.mark.shipped_bridge
+@pytest.mark.parametrize("path", ["/en/", "/en/nonprofits/", "/en/businesses/"])
+def test_every_page_that_draws_the_map_links_its_stylesheet(path):
+    """BV-UI4: without worldmap.css the home, nonprofit and business pages drew the map as black blobs."""
+    html = page(path)
+    assert 'class="world-map"' in html and "worldmap.css" in html

@@ -3,7 +3,7 @@
 {% load i18n static %}
 {% block title %}{% translate "For businesses" %} · {{ block.super }}{% endblock %}
 {% block description %}{% translate "Thank the volunteers in your community with a discount, and let them find you." %}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'pages/business.css' %}">{% if form %}<link rel="stylesheet" href="{% static 'waitlist/waitlist.css' %}">{% endif %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'pages/business.css' %}">{% if form %}<link rel="stylesheet" href="{% static 'waitlist/waitlist.css' %}">{% endif %}{% if country_map %}<link rel="stylesheet" href="{% static 'core/worldmap.css' %}">{% endif %}{% endblock %}
 {% block content %}
 <section class="page-head for-businesses" aria-labelledby="page-title">
   <p class="eyebrow">{% translate "For businesses" %}</p>

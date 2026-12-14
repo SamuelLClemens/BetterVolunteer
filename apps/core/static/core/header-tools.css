@@ -58,3 +58,8 @@
   gap: var(--s-2);
   min-block-size: 44px;
 }
+
+/* BV-UI4: the Countries heading takes the same size as every other section heading, one step fewer on the page. */
+.settings-map h2 {
+  font-size: var(--fs-4);
+}

@@ -45,12 +45,14 @@ def days(org, count, **fields):
 def test_an_empty_market_offers_a_visitor_only_pages_that_have_something(client):
     top, bar = menus(client)
     assert top == ["Calendar", "Jobs", "For nonprofits", "For businesses", "Log in"]
-    assert bar == [
-        "Home",
-        "For nonprofits",
-        "For businesses",
-        "Log in",
-    ]  # the audience pages fill the bar; Jobs, and Calendar until Explore opens, are header only
+    assert (
+        bar
+        == [
+            "Home",
+            "For nonprofits",
+            "For businesses",
+        ]
+    )  # BV-UI4: Log in is the top bar's phone button, not a tab; the audience pages fill the bar; Jobs, and Calendar until Explore opens, are header only
 
 
 def test_explore_and_calendar_appear_once_a_market_has_five_upcoming_days(client, org):
@@ -59,7 +61,7 @@ def test_explore_and_calendar_appear_once_a_market_has_five_upcoming_days(client
     days(org, 1)
     top, bar = menus(client)
     assert top[:2] == ["Explore", "Calendar"]
-    assert bar == ["Home", "Explore", "Calendar", "Log in"]
+    assert bar == ["Home", "Explore", "Calendar"]
 
 
 def test_only_open_upcoming_days_of_approved_nonprofits_count(client, org, pending_org):
