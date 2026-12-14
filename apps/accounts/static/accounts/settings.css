@@ -1,0 +1,8 @@
+/* Settings (BV-UI8): the grouped list rows under the name form; a risky row (turn off, delete) wears a coral edge, not red text. */
+.settings-rows {
+  margin-block-end: var(--s-4);
+}
+
+.settings-rows .row-item.row-danger {
+  border-inline-start: 4px solid var(--c-coral);
+}

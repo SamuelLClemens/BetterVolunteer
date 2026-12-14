@@ -147,3 +147,13 @@ def test_the_export_and_settings_do_not_need_a_recent_sign_in(client, member):
     sign_in_long_ago(client, member)
     assert client.get(SETTINGS).status_code == 200
     assert client.get("/en/settings/export/").status_code == 200
+
+
+@pytest.mark.django_db
+def test_settings_groups_its_choices_as_list_rows(client, member):
+    """BV-UI8: the name form is the only card; passkeys, authenticator, privacy, notices and data are 56 px list rows."""
+    client.force_login(member)
+    html = client.get(SETTINGS).content.decode()
+    assert html.count('class="row-list settings-rows"') == 3
+    assert 'href="/en/accounts/2fa/authenticator/"' in html or "Set up an authenticator app" in html
+    assert 'class="row-item row-danger" href="/en/settings/delete/"' in html
