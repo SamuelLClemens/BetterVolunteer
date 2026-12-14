@@ -32,3 +32,69 @@ fieldset.field .birthdate-part label {
 .field.has-error .birthdate-part input {
   border-color: var(--c-coral);
 }
+
+/* BV-UI6: on a phone the form comes first, so "Email me a code" is on the first screen; the intro and the invitation note follow it. */
+.join {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 600px) {
+  .join > .auth-intro,
+  .join > .join-invite {
+    order: 5;
+  }
+
+  .join > .aside {
+    order: 6;
+  }
+
+  .join > .or,
+  .join > .form-actions {
+    order: 2;
+  }
+
+  .join > form {
+    order: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .join > .auth-intro {
+    margin-block-start: var(--s-5);
+  }
+
+  .join > h1 {
+    margin-block: 0 var(--s-3);
+  }
+
+  .join > form {
+    gap: var(--s-3);
+    padding: var(--s-4);
+    margin-block-end: var(--s-3);
+  }
+
+  .join > form .help {
+    font-size: var(--fs-1);
+    margin: 0;
+  }
+
+  .join > form .field {
+    gap: var(--s-1);
+  }
+}
+
+@media (max-width: 600px) {
+  .join {
+    margin-block-start: calc(-1 * var(--s-4));
+  }
+
+  .join > form .help {
+    line-height: 1.3;
+  }
+
+  .join > form .field-check {
+    align-items: center;
+    gap: var(--s-2);
+  }
+}

@@ -6,10 +6,13 @@
 {% block styles %}<link rel="stylesheet" href="{% static 'accounts/birthdate.css' %}">{% endblock %}
 {% block main_class %}auth{% endblock %}
 {% block content %}
+<div class="join">
 <h1>{% translate "Join Better Volunteer" %}</h1>
 <p class="auth-intro">{% if door == "nonprofit" %}{% translate "Create your account first, then register your nonprofit." %}{% elif door == "business" %}{% translate "Create your account first, then register your business." %}{% else %}{% translate "Join a volunteer day, check in when you arrive and build your service record." %}{% endif %}</p>
-{% if invite_only %}<p class="pilot-note">{% translate "Better Volunteer is open by invitation. Use the email address your invitation was sent to." %}</p>
-{% include "waitlist/_offer.html" with door=door email=form.email.value %}{% endif %}
+{% if invite_only %}<div class="join-invite">
+<p class="pilot-note">{% translate "Better Volunteer is open by invitation. Use the email address your invitation was sent to." %}</p>
+{% include "waitlist/_offer.html" with door=door email=form.email.value %}
+</div>{% endif %}
 {% include "accounts/_waiting.html" %}
 <form class="form" method="post" action="{% url 'accounts:join' %}">
   {% csrf_token %}{{ redirect_field }}
@@ -21,4 +24,5 @@
 <div class="form-actions"><a class="btn btn-outline" href="{{ passkey_join_url }}">{% translate "Join with a passkey" %}</a></div>
 {% endif %}
 <p class="aside">{% translate "Already have an account?" %} <a href="{% url 'accounts:login' %}{% if redirect_field_value %}?next={{ redirect_field_value|urlencode }}{% endif %}">{% translate "Log in" %}</a></p>
+</div>
 {% endblock %}
