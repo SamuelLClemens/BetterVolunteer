@@ -18,6 +18,7 @@
   {% csrf_token %}{{ redirect_field }}
   {% include "accounts/_fields.html" %}
   <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Email me a code" %}</button></div>
+  <p class="help join-next">{% translate "Next, we email you a sign-in link and a code. Open the link or enter the code and you are in. There is no password to remember." %}</p>
 </form>
 {% if PASSKEY_SIGNUP_ENABLED %}
 <p class="or"><span>{% translate "or" %}</span></p>
