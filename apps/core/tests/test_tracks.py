@@ -196,7 +196,7 @@ WIRING = [  # the parts a track recolours: (sheet, selector, property, what its 
         "var(--accent-text)",
     ),
     ("static/css/parts.css", ".chip", "background", "var(--tone"),
-    ("static/css/parts.css", ".thermo, .progress", "color", "var(--accent-text)"),
+    ("static/css/parts.css", ".thermo, .progress", "--fill", "var(--level, var(--accent-text))"),
     ("static/css/components.css", ".page-head", "background", "var(--tone"),
     ("static/css/components.css", ".band", "background", "var(--tone"),
     ("static/css/components.css", ".band h2", "color", "var(--tone"),
