@@ -248,3 +248,42 @@
 .verdict-note {
   color: var(--text-muted);
 }
+
+/* BV-UI10: on a phone a level is one compact row (badge and state on the first line, the hours below) so the whole ladder is under 3,000 px, not 5,000. */
+@container section (max-width: 39.99rem) {
+  .path {
+    gap: var(--s-2);
+  }
+
+  .path-step {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--s-1) var(--s-3);
+    padding: var(--s-2) var(--s-4);
+  }
+
+  .path-top {
+    display: contents;
+  }
+
+  .path-num {
+    display: none;
+  }
+
+  .path-top .path-state {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+  }
+
+  .path-step > :nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .path-need {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: var(--fs-0);
+  }
+}
