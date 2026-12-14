@@ -1344,3 +1344,5 @@ Blocked on people, not code: C7, C8, C10 (counsel answers, native reviewers, own
 - Found 2026-12-14 (BV-UI4 measure, `ui_measure.py`): `/he/businesses/` has 2 tap targets under 44 px at 375 and 1280 px, `/en/businesses/` has 1 at 1280 px. Fix with BV-UI10 or earlier (find them with `scripts/ui_measure.py --serve /en/businesses/`, tap samples in the JSON).
 
 - Dark theme check 2026-12-14 (375 px, home, signed-in home, Settings, Levels, org page after BV-UI4 to UI10): nothing broke. Not checked: dark at 1280 px, dark right-to-left, the staff review queue with real rows.
+
+- Leader candidates (C12, ESTIMATED, 2026-12-14): a short "what happens next" line on Join (WCK and Red Cross state expectations before sign-up); home leads with place search (Red Cross zip first). Needs a rendered 375 px leader comparison before building. Local browser run: `uv run python scripts/e2e_browser.py`.
