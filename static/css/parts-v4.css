@@ -257,6 +257,12 @@
   border-radius: var(--r-3);
 }
 
+.empty a:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+
 .empty .icon {
   inline-size: 32px;
   block-size: 32px;
