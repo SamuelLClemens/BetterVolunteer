@@ -10,7 +10,7 @@
   <p class="eyebrow">{% if org.kind == "nonprofit" %}{% translate "Nonprofit" %}{% else %}{% translate "Business" %}{% endif %}{% if extras and extras.tier %} {% include "bizpage/_badge.html" with tier=extras.tier %}{% endif %}</p>
   <h1 id="page-title"><bdi>{{ org.name }}</bdi></h1>
   {% if org.summary %}<p class="lead"><bdi>{{ org.summary }}</bdi></p>{% endif %}
-  {% if role %}<div class="actions"><a class="btn btn-primary" href="{% url 'orgs:dashboard' org=org.slug %}">{% translate "Open the dashboard" %}</a></div>{% else %}<div class="actions">{% message_org org %}</div>{% follow_button org %}{% endif %}
+  {% if role %}<div class="actions"><a class="btn btn-primary" href="{% url 'orgs:dashboard' org=org.slug %}">{% translate "Open the dashboard" %}</a></div>{% else %}<div class="actions">{% if days and not extras.pledge %}<a class="btn btn-primary" href="#days-title">{% translate "Upcoming volunteer days" %}</a>{% endif %}{% message_org org %}</div>{% follow_button org %}{% endif %}
 </section>
 {% if not org.is_approved %}<p class="notice" role="status">{% translate "Only your team can see this page until it is approved." %}</p>{% endif %}
 
