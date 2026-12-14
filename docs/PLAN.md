@@ -1333,7 +1333,7 @@ Ordered by score gain for the effort. Each slice: local guards, one push, PR, me
 | Order | Slice | Raises | What |
 |---|---|---|---|
 | 1 | BV-UI6 | C11, C12 | Sign-up: "Email me a code" above y 667 at 375 px, at most 4 font sizes (`docs/design-whole-site.md` section 8). |
-| 2 | BV-M1 | C13, C14, C16 | Measure: dependency audit, dead code and duplicate count, network log against the privacy text, list of link and storage checks. Write the numbers into the score file. |
+| 2 (done 2026-12-14, C13, C14, C16 scored 7) | BV-M1 | C13, C14, C16 | Measure: dependency audit, dead code and duplicate count, network log against the privacy text, list of link and storage checks. Write the numbers into the score file. |
 | 3 | BV-P2 | C2 | Count controls under 44 px with `scripts/tap_audit.py`, raise each. |
 | 4 | BV-UI4, UI8, UI7, UI9, UI10 | C12, C11, C6 | Rest of the new look (design study section 8). |
 | 5 | BV-M2 | C11, C15, C12 | Measure sign-up taps and seconds, wrong-input and back-button behaviour; leader side-by-side (Red Cross, World Central Kitchen, Amnesty; profiles: LinkedIn, Facebook). |
