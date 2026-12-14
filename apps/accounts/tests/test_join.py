@@ -112,3 +112,15 @@ def test_joining_with_an_existing_address_creates_no_second_account(client, memb
 def test_signed_in_people_are_sent_on_from_join(client, member):
     client.force_login(member)
     assert client.get(JOIN)["Location"] == "/en/home/"
+
+
+@pytest.mark.django_db
+def test_join_page_wraps_its_parts_so_the_phone_shows_the_form_first(client):
+    """BV-UI6: the .join wrapper holds the form, the invitation note and the passkey door; birthdate.css orders them."""
+    html = client.get(JOIN).content.decode()
+    assert '<div class="join">' in html and 'class="join-invite"' in html
+    assert (
+        html.index('<div class="join">')
+        < html.index('<form class="form"')
+        < html.index("Already have an account?")
+    )
