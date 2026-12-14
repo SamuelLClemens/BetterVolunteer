@@ -1325,3 +1325,18 @@ Legal items of BV-CHAT (owner decision, not reviewed by a lawyer; no advice give
 
 ## Council of 2026-12-12 (owner's request: separation, trust, Google-style experience, logo character, gentler wording; report and slices in `docs/COUNCIL-2026-12-12.md`; nothing built yet)
 - Slices in order: BV-SEP1, BV-SEP2, BV-TRUST1, BV-TRUST2, BV-TRUST3, BV-VOICE1, BV-LOOP1, BV-LOGO1, BV-LOGO2, BV-PAR0. Owner decisions of 2026-12-12 in section 6 of the report: country map at the bottom of home, landing pages and Settings (amends 2026-12-11); logo redrawn, owner signs off before use; competitor research now, building after the trust slices; hero line in sentence case. Owner desk items in section 7.
+
+## Week plan 2026-12-14 (project master; score in `docs/SCORE-2026-12-14.md`)
+
+Ordered by score gain for the effort. Each slice: local guards, one push, PR, merge on green, 375 px proof, re-score.
+
+| Order | Slice | Raises | What |
+|---|---|---|---|
+| 1 | BV-UI6 | C11, C12 | Sign-up: "Email me a code" above y 667 at 375 px, at most 4 font sizes (`docs/design-whole-site.md` section 8). |
+| 2 | BV-M1 | C13, C14, C16 | Measure: dependency audit, dead code and duplicate count, network log against the privacy text, list of link and storage checks. Write the numbers into the score file. |
+| 3 | BV-P2 | C2 | Count controls under 44 px with `scripts/tap_audit.py`, raise each. |
+| 4 | BV-UI4, UI8, UI7, UI9, UI10 | C12, C11, C6 | Rest of the new look (design study section 8). |
+| 5 | BV-M2 | C11, C15, C12 | Measure sign-up taps and seconds, wrong-input and back-button behaviour; leader side-by-side (Red Cross, World Central Kitchen, Amnesty; profiles: LinkedIn, Facebook). |
+| 6 | Harvest check | C7, C10 | Verify the 135 unsure harvest lines in `docs/IDEAS.md` against git. |
+
+Blocked on people, not code: C7, C8, C10 (counsel answers, native reviewers, owner decisions).
