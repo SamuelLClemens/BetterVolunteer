@@ -1,9 +1,9 @@
-{# Settings: name, ways to sign in (passkeys, authenticator app), Privacy (PV1b: who sees each part of the profile, connections and lists), notices, download or delete your data, and log out. #}
+{# Settings (BV-UI8): the name form, then grouped list rows: ways to sign in (passkeys, authenticator app), Privacy (PV1b), notices, download or delete your data; then log out and the country map. #}
 {% extends "core/base.html" %}
 {% load i18n static %}
 {% block title %}{% translate "Settings" %} · {{ block.super }}{% endblock %}
 {% block main_class %}auth{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'core/worldmap.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'core/worldmap.css' %}"><link rel="stylesheet" href="{% static 'accounts/settings.css' %}">{% endblock %}
 {% block content %}
 <h1>{% translate "Settings" %}</h1>
 
@@ -17,47 +17,25 @@
   </form>
 </section>
 
-<section class="panel" aria-labelledby="signin-title">
-  <h2 id="signin-title">{% translate "Passkeys" %}</h2>
-  <p>{% translate "With a passkey you can log in with your fingerprint, face or screen lock, without waiting for an email." %}</p>
-  <p>{% blocktranslate trimmed with count=passkeys %}Passkeys saved: {{ count }}{% endblocktranslate %}</p>
-  <div class="form-actions"><a class="btn btn-outline" href="{% url 'mfa_list_webauthn' %}">{% if passkeys %}{% translate "Manage passkeys" %}{% else %}{% translate "Add a passkey" %}{% endif %}</a></div>
-</section>
-
-<section class="panel" aria-labelledby="app-title">
-  <h2 id="app-title">{% translate "Authenticator app" %}</h2>
+<ul class="row-list settings-rows">
+  <li><a class="row-item" href="{% url 'mfa_list_webauthn' %}"><span class="row-label">{% if passkeys %}{% translate "Manage passkeys" %}{% else %}{% translate "Add a passkey" %}{% endif %}</span>{% if passkeys %}<span class="row-value">{{ passkeys }}</span>{% endif %}<span class="icon-chev">{% include "core/_icon.html" with name="chevron" %}</span></a></li>
   {% if authenticator_app %}
-  <p>{% translate "On. After your emailed link you enter a 6-digit code from your authenticator app." %}</p>
-  <div class="form-actions">
-    <a class="btn btn-outline" href="{% url 'mfa_view_recovery_codes' %}">{% translate "Recovery codes" %}</a>
-    <a class="btn btn-danger" href="{% url 'mfa_deactivate_totp' %}">{% translate "Turn off" %}</a>
-  </div>
+  <li><a class="row-item" href="{% url 'mfa_view_recovery_codes' %}"><span class="row-label">{% translate "Recovery codes" %}</span><span class="icon-chev">{% include "core/_icon.html" with name="chevron" %}</span></a></li>
+  <li><a class="row-item row-danger" href="{% url 'mfa_deactivate_totp' %}"><span class="row-label">{% translate "Turn off" %} · {% translate "Authenticator app" %}</span><span class="icon-chev">{% include "core/_icon.html" with name="chevron" %}</span></a></li>
   {% else %}
-  <p>{% translate "Add one more step for extra safety: after your emailed link you enter a 6-digit code from an app such as Google Authenticator." %}</p>
-  <div class="form-actions"><a class="btn btn-outline" href="{% url 'mfa_activate_totp' %}">{% translate "Set up an authenticator app" %}</a></div>
+  <li><a class="row-item" href="{% url 'mfa_activate_totp' %}"><span class="row-label">{% translate "Set up an authenticator app" %}</span><span class="icon-chev">{% include "core/_icon.html" with name="chevron" %}</span></a></li>
   {% endif %}
-</section>
+</ul>
 
-{% url 'profiles:privacy' as privacy_url %}{% if privacy_url %}<section class="panel" aria-labelledby="privacy-title">
-  <h2 id="privacy-title">{% translate "Privacy" %}</h2>
-  <p>{% translate "Who sees each part of your profile, your connections and your lists." %}</p>
-  <div class="form-actions"><a class="btn btn-outline" href="{{ privacy_url }}">{% translate "Privacy settings" %}</a></div>
-</section>
+<ul class="row-list settings-rows">
+  {% url 'profiles:privacy' as privacy_url %}{% if privacy_url %}<li><a class="row-item" href="{{ privacy_url }}"><span class="row-label">{% translate "Privacy settings" %}</span><span class="icon-chev">{% include "core/_icon.html" with name="chevron" %}</span></a></li>{% endif %}
+  <li><a class="row-item" href="{% url 'notify:preferences' %}"><span class="row-label">{% translate "Email choices" %}</span><span class="icon-chev">{% include "core/_icon.html" with name="chevron" %}</span></a></li>
+</ul>
 
-{% endif %}<section class="panel" aria-labelledby="notices-title">
-  <h2 id="notices-title">{% translate "Notices" %}</h2>
-  <p>{% translate "Choose which notices also reach your email. They always appear in the app." %}</p>
-  <div class="form-actions"><a class="btn btn-outline" href="{% url 'notify:preferences' %}">{% translate "Email choices" %}</a></div>
-</section>
-
-<section class="panel" aria-labelledby="data-title">
-  <h2 id="data-title">{% translate "Your data" %}</h2>
-  <p>{% translate "Download everything Better Volunteer holds about you, or delete your account and its data." %}</p>
-  <div class="form-actions">
-    <a class="btn btn-outline" href="{% url 'accounts:export' %}">{% translate "Download my data" %}</a>
-    <a class="btn btn-danger" href="{% url 'accounts:delete' %}">{% translate "Delete my account" %}</a>
-  </div>
-</section>
+<ul class="row-list settings-rows">
+  <li><a class="row-item" href="{% url 'accounts:export' %}"><span class="row-label">{% translate "Download my data" %}</span><span class="icon-chev">{% include "core/_icon.html" with name="chevron" %}</span></a></li>
+  <li><a class="row-item row-danger" href="{% url 'accounts:delete' %}"><span class="row-label">{% translate "Delete my account" %}</span><span class="icon-chev">{% include "core/_icon.html" with name="chevron" %}</span></a></li>
+</ul>
 
 <form method="post" action="{% url 'account_logout' %}">
   {% csrf_token %}
