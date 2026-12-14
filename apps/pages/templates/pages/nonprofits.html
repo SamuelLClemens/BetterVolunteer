@@ -3,7 +3,7 @@
 {% load i18n static %}
 {% block title %}{% translate "For nonprofits" %} · {{ block.super }}{% endblock %}
 {% block description %}{% translate "Your nonprofit is probably already listed. Claim its page, post volunteer days and confirm hours in one tap." %}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'pages/register.css' %}"><link rel="stylesheet" href="{% static 'orgs/orgs.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'pages/register.css' %}"><link rel="stylesheet" href="{% static 'orgs/orgs.css' %}">{% if country_map %}<link rel="stylesheet" href="{% static 'core/worldmap.css' %}">{% endif %}{% endblock %}
 {% block scripts %}{% if places|length > 1 %}<script src="{% static 'orgs/finder.js' %}" defer></script>{% endif %}{% endblock %}
 {% block content %}
 <section class="page-head for-nonprofits" aria-labelledby="page-title">

@@ -33,7 +33,7 @@ def nav(path, user=None, org=None):
 
 def test_visitors_see_only_the_pages_that_exist_today(open_gates):
     bar, top, _context = nav("/en/")
-    assert bar == ["Home", "Explore", "Calendar", "Donate", "Log in"]  # the calendar is built in C4
+    assert bar == ["Home", "Explore", "Calendar", "Donate"]  # the calendar is built in C4
     assert top == [
         "Explore",
         "Calendar",
@@ -84,7 +84,7 @@ def test_members_today_get_home_and_explore_and_an_account_menu(django_user_mode
 @pytest.mark.urls(FUTURE)
 def test_items_appear_once_their_slice_builds_the_page(open_gates):
     bar, top, _context = nav("/en/")
-    assert bar == ["Home", "Explore", "Calendar", "Log in"]
+    assert bar == ["Home", "Explore", "Calendar"]
     assert top == ["Explore", "Calendar", "For nonprofits", "For businesses", "Log in"]
 
 

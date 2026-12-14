@@ -50,7 +50,9 @@ NAV = {
             short=_("Businesses"),
         ),
         NavItem(_("Donate"), "rewards:donate", "heart", "G6", emphasis=True, gate="money"),
-        NavItem(_("Log in"), "accounts:login", "login", "C1"),
+        NavItem(
+            _("Log in"), "accounts:login", "login", "C1", show="header"
+        ),  # BV-UI4: phones have Log in in the top bar
     ),
     "member": (
         NavItem(_("Home"), "home:index", "home", "C1", show="bar"),

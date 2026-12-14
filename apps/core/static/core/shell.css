@@ -185,10 +185,15 @@
 .bottombar span {
   max-inline-size: 100%;
   padding-inline: 2px;
-  font-size: clamp(0.6875rem, 3.1vw, var(--fs-0)); /* BR9 N1: five tabs at 375 px leave 75 px each, so the label shrinks a little before a word such as "Volunteers" has to break */
+  font-size: var(--fs-0);
   line-height: 1.15;
   text-align: center;
   overflow-wrap: anywhere;
+}
+
+/* BR9 N1: five tabs at 375 px leave 75 px each, so the label shrinks a little before a word such as "Volunteers" has to break (BV-UI4: four tabs or fewer keep the 14 px of the type scale). */
+.bottombar:has(a:nth-child(5)) span {
+  font-size: clamp(0.6875rem, 3.1vw, var(--fs-0));
 }
 
 @media (min-width: 768px) {
@@ -233,7 +238,7 @@
   .brand-name {
     flex: none;
     overflow: visible;
-    font-size: 0.9375rem;
+    font-size: var(--fs-0);
   }
 
   .topbar .btn {

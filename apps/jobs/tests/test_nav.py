@@ -22,7 +22,7 @@ def test_a_visitor_sees_jobs_in_the_wide_header_and_never_as_a_phone_tab(on, cli
     # An empty market has no upcoming days, so Explore and Calendar are hidden.
     top, bar = menus(client)
     assert "Explore" not in top and "Jobs" in top and "Jobs" not in bar
-    assert bar == ["Home", "For nonprofits", "For businesses", "Log in"]  # as before J2
+    assert bar == ["Home", "For nonprofits", "For businesses"]  # as before J2
     monkeypatch.setattr(launch.Gates, "days", True)
     top, bar = menus(client)
     assert "Explore" in top and "Jobs" in top and "Jobs" not in bar

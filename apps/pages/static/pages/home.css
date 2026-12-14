@@ -69,7 +69,7 @@
   max-inline-size: 42rem;
   margin: var(--s-3) auto var(--s-5);
   color: color-mix(in oklab, var(--c-teal) 15%, var(--c-white));
-  font-size: clamp(1.1rem, 3.4vw, 1.5rem);
+  font-size: var(--t-4);
   font-weight: 600;
   line-height: 1.35;
   text-shadow: 0 1px 3px color-mix(in oklab, var(--c-ink) 60%, transparent);
@@ -84,7 +84,7 @@
   max-inline-size: 38rem;
   margin: 0 auto var(--s-5);
   color: color-mix(in oklab, var(--c-teal) 10%, var(--c-white));
-  font-size: clamp(1rem, 2.6vw, 1.15rem);
+  font-size: var(--t-2);
   line-height: 1.45;
   text-shadow: 0 1px 3px color-mix(in oklab, var(--c-ink) 60%, transparent);
 }
