@@ -91,3 +91,9 @@
 .world-map-note {
   flex-basis: 100%;
 }
+
+/* BV-P2: an invisible disc makes each ring a 44 px target on a phone (the map is 720 units wide: 68 units is about 23 px each way at 375). */
+.wm-hit {
+  fill: transparent;
+  pointer-events: all;
+}

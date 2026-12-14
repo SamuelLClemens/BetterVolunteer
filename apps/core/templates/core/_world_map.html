@@ -6,6 +6,7 @@
       {% include "core/_world_land.html" %}
       {% for site in world.sites %}
       <a href="{{ site.url }}" tabindex="-1" class="wm-site">
+        <circle class="wm-hit" cx="{{ site.x }}" cy="{{ site.y }}" r="68"/>
         <circle class="wm-ring" cx="{{ site.x }}" cy="{{ site.y }}" r="11"/>
         <circle class="wm-core" cx="{{ site.x }}" cy="{{ site.y }}" r="4"/>
         <text class="wm-label" x="{{ site.label_x }}" y="{{ site.label_y }}">{{ site.name }}</text>
