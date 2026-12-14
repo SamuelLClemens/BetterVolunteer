@@ -1,6 +1,6 @@
 /* Staff review (L8a): what the registrant gave beside what the register says; stacked on phones, side by side from 700px (logical properties only). */
 .review {
-  max-inline-size: 46rem;
+  max-inline-size: calc(46rem + 2 * var(--s-4));
 }
 
 .review > h2 {

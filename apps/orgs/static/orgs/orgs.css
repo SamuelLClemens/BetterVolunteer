@@ -15,7 +15,7 @@
 }
 
 .org-body {
-  max-inline-size: 46rem;
+  max-inline-size: calc(46rem + 2 * var(--s-4)); /* BV-UI10: the text edge lines up with the page head (46rem) */
 }
 
 .org-body > h2 {

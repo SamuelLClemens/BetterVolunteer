@@ -234,3 +234,8 @@
 .record-appeal .help {
   margin-block-end: var(--s-2);
 }
+
+/* BV-UI10: a review is words, so a list of them never splits into thin columns (one rendered 224 px wide at 1280): each is at least 22rem (352 px) wide. */
+.cards:has(> .card.review) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
