@@ -104,9 +104,12 @@ def test_both_suites_spread_over_the_runner_cpus_inside_the_one_job():
     for name in ("Tests (SQLite)", "Tests (PostgreSQL)"):
         step = text.split(f"name: {name}", 1)[1].split("- name:", 1)[0]
         assert "run: uv run pytest -n auto" in step, name  # xdist: more CPUs, not more jobs
-    assert (
-        len(re.findall(r"^  \w[\w-]*:$", text.split("\njobs:\n", 1)[1], re.M)) == 1
-    )  # a job bills in whole minutes
+    jobs = text.split("\njobs:\n", 1)[1]
+    # A job bills in whole minutes, so the suite is one job. The only other job is `reuse` (BV-CI3): it runs on a push to main only, holds no tests,
+    # and is skipped (not billed) on a pull request.
+    assert re.findall(r"^  (\w[\w-]*):$", jobs, re.M) == ["reuse", "guards"]
+    reuse = jobs.split("\n  guards:\n", 1)[0]
+    assert "if: ${{ github.event_name == 'push' }}" in reuse and "pytest" not in reuse
     assert "pytest-xdist" in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
 
 
