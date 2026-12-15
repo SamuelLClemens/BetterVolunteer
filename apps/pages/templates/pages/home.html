@@ -12,6 +12,11 @@
     <p class="hero-brand">{% translate "Better Volunteer" %}</p>
     <h1 id="hero-title" class="hero-title">{% translate "Amplify Your Altruism" %}</h1>
     <p class="hero-tagline">{% translate "Volunteer near you. Local businesses say thank you." %}</p>
+    <form class="home-search" method="get" action="{% url 'nearme:find' %}" role="search" aria-label="{% translate 'Find volunteer days near you' %}">
+      <label class="visually-hidden" for="home-near">{% if market == "US" %}{% translate "ZIP code or city" %}{% else %}{% translate "City" %}{% endif %}</label>
+      <input id="home-near" type="text" name="near" maxlength="80" autocomplete="postal-code" placeholder="{% if market == "US" %}{% translate "ZIP code or city" %}{% else %}{% translate "City" %}{% endif %}">
+      <button class="btn btn-primary" type="submit">{% translate "Find volunteer days" %}</button>
+    </form>
     <p class="hero-sub">{% translate "Your verified hours carry you up 20 levels, and businesses near you thank the volunteers who keep showing up." %}</p>
     <ul class="doors">
       <li>{% url 'waitlist:join' as waitlist_url %}{% if gates.days or not waitlist_url %}<a class="door for-volunteers" href="{% url 'events:list' %}">{% else %}<a class="door for-volunteers" href="{{ waitlist_url }}?as=member">{% endif %}
