@@ -191,5 +191,24 @@
       .catch(quiet);
   }
 
+  /* BV-C12b: a form that was sent shows it is working (the button dims and says so to a screen reader) and cannot be sent twice;
+     a page restored from the back button gets its button back. The typed values stay (nothing is cleared). */
+  document.addEventListener("submit", function (event) {
+    var form = event.target;
+    if (!form || form.nodeName !== "FORM" || event.defaultPrevented || form.hasAttribute("data-no-pending")) return;
+    if (form.getAttribute("aria-busy") === "true") {
+      event.preventDefault();
+      return;
+    }
+    form.setAttribute("aria-busy", "true");
+    setTimeout(function () {
+      form.removeAttribute("aria-busy"); /* a download or a new tab never leaves the page: do not stay stuck */
+    }, 10000);
+  });
+  window.addEventListener("pageshow", function () {
+    var busy = document.querySelectorAll("form[aria-busy]");
+    for (var i = 0; i < busy.length; i++) busy[i].removeAttribute("aria-busy");
+  });
+
   keepCard();
 })();
