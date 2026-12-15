@@ -274,3 +274,21 @@
   margin: 0;
   font-size: var(--t-3);
 }
+
+/* BV-C12b touch and loading feedback: a pressed state on tappable cards and rows, and a working state on a sent form. */
+.day-card:active,
+a.row-item:active {
+  background: color-mix(in oklab, var(--surface) 92%, var(--text));
+}
+
+form[aria-busy="true"] button[type="submit"] {
+  cursor: progress;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active {
+    transform: none;
+  }
+}
