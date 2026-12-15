@@ -1,4 +1,4 @@
-# Guards: project checks, lint, tests (PostgreSQL on every run, SQLite as well on a push to main), deploy checklist, dependency audit and secret scan. A change that touches only docs runs the project checks, the tests that read the docs and the secret scan (scripts/docs_only.py). The production image is built by image.yml. Why each rule: docs/OPS.md, Actions minutes.
+# Guards: project checks, lint, tests (PostgreSQL on every run; a push to main reuses the merged pull request's green run when the files are provably the same, else it also runs SQLite: scripts/reuse_guards.py), deploy checklist, dependency audit and secret scan. A change that touches only docs runs the project checks, the tests that read the docs and the secret scan (scripts/docs_only.py). The production image is built by image.yml. Why each rule: docs/OPS.md, Actions minutes.
 name: guards
 on:
   pull_request:
@@ -12,7 +12,32 @@ concurrency:
   group: ${{ github.event_name == 'pull_request' && format('guards-pr-{0}', github.event.pull_request.number) || format('guards-run-{0}', github.run_id) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  # Push to main only (BV-CI3): reuses the green guards run of the merged pull request when its files are provably the same as main's new head
+  # (scripts/reuse_guards.py: same git tree, branch was up to date, newest run green). Costs about one billed minute instead of about 14.
+  # Any doubt, and every error, sets reused=false and the full suite runs below as before. The script always exits 0, so this job never turns the run red.
+  reuse:
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      reused: ${{ steps.decide.outputs.reused }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Can the pull request run stand in for this push?
+        id: decide
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/reuse_guards.py
   guards:
+    needs: reuse
+    # On a pull request `reuse` is skipped, so its output is empty and the suite runs. On a push it runs unless the decision above said true.
+    if: ${{ !cancelled() && needs.reuse.outputs.reused != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25 # a push to main runs PostgreSQL and SQLite: about 14 minutes on 2026-11-30, and three runs hit the old 15
     permissions:
@@ -52,6 +77,11 @@ jobs:
       - name: Tests (SQLite)
         if: ${{ !cancelled() && github.event_name == 'push' && steps.scope.outputs.docs_only != 'true' }}
         run: uv run pytest -n auto --durations=25
+      # These two files run only on SQLite (the rest of the SQLite suite is the same tests as PostgreSQL, run locally before every push). The push run no
+      # longer repeats the suite when it reuses the pull request run, so the pull request runs them: seconds, no extra job.
+      - name: Tests that run only on SQLite
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.scope.outputs.docs_only != 'true' }}
+        run: uv run pytest apps/orgs/tests/test_registry_trigram.py apps/orgs/tests/test_registry_sources.py
       - name: Tests (PostgreSQL)
         if: ${{ !cancelled() && steps.scope.outputs.docs_only != 'true' }}
         env:

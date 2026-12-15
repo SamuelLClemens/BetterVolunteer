@@ -9,7 +9,8 @@
 #   Equal: nothing to deploy. Different: git lists the files that differ, and a difference that is only docs (scripts/docs_only.py) is nothing to
 #   deploy either. Any doubt deploys (a service or a commit that cannot be read, an image this workflow did not build), so the worst case is one
 #   deploy too many, never a missed one.
-# The guards: something to deploy needs a successful `guards` push run on the head. Still running: no deploy this time, the next run takes it.
+# The guards: something to deploy needs a successful `guards` push run on the head. That run may be the cheap one that reuses the merged pull request's green run
+#   for identical files (scripts/reuse_guards.py, BV-CI3); the gate itself reads only the push run's conclusion and is unchanged. Still running: no deploy this time, the next run takes it.
 #   Failed, missing or unreadable: no deploy, and the run ends red so that someone looks.
 
 import json
