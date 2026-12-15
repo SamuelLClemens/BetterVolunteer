@@ -1346,3 +1346,102 @@ Blocked on people, not code: C7, C8, C10 (counsel answers, native reviewers, own
 - Dark theme check 2026-12-14 (375 px, home, signed-in home, Settings, Levels, org page after BV-UI4 to UI10): nothing broke. Not checked: dark at 1280 px, dark right-to-left, the staff review queue with real rows.
 
 - Leader candidates (C12, ESTIMATED, 2026-12-14): a short "what happens next" line on Join (WCK and Red Cross state expectations before sign-up); home leads with place search (Red Cross zip first). Needs a rendered 375 px leader comparison before building. Local browser run: `uv run python scripts/e2e_browser.py`.
+
+## Plan to 9 and 10 on all 16 criteria (Fable, 2026-12-14; copied here by the BV master of 2026-12-15)
+
+Written by Fable, 2026-12-14; slice 2 BV-HOME1 is in progress on 2026-12-15. Sources: `docs/SCORE-2026-12-14.md`, a Sonnet digest of `docs/PLAN.md` (1,348 lines) and `docs/IDEAS.md` on `origin/main`, `status/Better-Volunteer.md`, `OWNER-PLAN.md`.
+Every "to" value is ESTIMATED until measured on the real screen. Nothing from the current plan is removed: this file reorders and adds.
+Legal, consent and contract points are not answered here: they go to Omer Hanegbi or Omri Siri.
+Already merged this week (not planned again): BV-UI4, UI6, UI7, UI8, UI9, UI10, BV-M1, BV-M2, BV-P2, BV-C12.
+
+### 1. The 16 criteria
+
+| C | Today | Target | The one cause of the gap |
+|---|---|---|---|
+| C1 Speed | 10 | 10 | None (re-measure after the new look: BVA-02) |
+| C2 Accessibility | 10 | 10 | None |
+| C3 Headers | 10 | 10 | None |
+| C4 Privacy and secrets | 6 | 9 | Visit counter notice is a DRAFT; no dependency update bot yet |
+| C5 Updates, no data loss | 7 | 9 | No real-phone proof, no alerts, no restore drill |
+| C6 Layout 375 px | 8 | 9 | Live site not driven at 375 px; six older defects open |
+| C7 Content | 3 | 9 | 108 feature switches are OFF |
+| C8 Translations | 1 | 9 | 9 draft languages, no native reader |
+| C9 Tests and guards | 8 | 9 | Browser test runs locally only (owner decision: keep local) |
+| C10 Owner and legal | 2 | 9 | About 91 legal items and 20 owner items open |
+| C11 Task flow | 7 | 9 | Seconds, Back and deep link not measured on the live site |
+| C12 Design vs leader | 7 | 9 | No rendered side-by-side; loading states, touch feedback, Find and Join widths |
+| C13 Code quality | 7 | 9 | Dead code not removed; 24 of 50 packages outdated |
+| C14 Security in depth | 7 | 9 | Link and storage values not all checked; sign-in proof missing |
+| C15 Engagement | 6 | 9 | No kept state on return, no reason to come back tomorrow |
+| C16 Trust and honesty | 7 | 9 | No real-browser network log; 3-source check not done |
+
+### 2. Slices in build order
+
+Model: Sonnet medium unless the row says otherwise. Every slice is proven at 375 px and 1280 px, English and Hebrew.
+
+| # | Id | What it does | Moves (ESTIMATED) | Done when | Size | Owner |
+|---|---|---|---|---|---|---|
+| 1 | BV-JOIN1 (shipped as BV-J2, PR 367, 40a7e2b4) | "What happens next" line on Join | C12 7 to 8, C11 | 375 px: the line shows above the button on Join | S | no |
+| 2 | BV-HOME1 (new id; in plan as "home leads with place search") | Place search is the first thing on `/en/` and `/he/` | C11 7 to 8, C15 6 to 7 | 375 px: search field above y 667, a place typed gives results in 2 taps | M | no |
+| 3 | BV-C12b (new) | Real screenshots next to Red Cross, Doctors Without Borders, World Central Kitchen, Amnesty; fix every miss (loading states, touch feedback, Find and Join widths) | C12 8 to 9 | `docs/` holds the pairs at 375 px and 10 of 10 points pass | M | no |
+| 4 | BV-LOOP1, BV-RETURN (new) | Feedback loop; app remembers where the person was; one "next shift" reason on home | C15 7 to 9 | 375 px: reopen shows last search and the next step in one filled button | M | no |
+| 5 | BV-M3 (new, measuring) | Seconds, Back, deep link, wrong input on the live site; real-browser network log against the privacy draft; 3-source check of public claims | C11 8 to 9, C16 7 to 8 | `docs/MEASURE-<date>.md` holds the numbers | S | no |
+| 6 | BV-DEP1 (new; owner said yes) | Dependency update bot; verify PR 351 (Django and cryptography) | C4 6 to 7, C13 7 to 8, C14 | Bot config merged; outdated count under 5 of 50 | S | no |
+| 7 | BV-C13 (new), AU5, AU6, AU7 | Remove counted dead code and duplicates; one time-zone helper; unused routes | C13 8 to 9 | Dead-code count 0 in the dated report | M | no |
+| 8 | BV-S14 (new) | Every link and stored value checked before use; sign-in proof test; passkey-start limit | C14 7 to 9 | Fuzz test of each value passes in CI | M | no |
+| 9 | BV-L6 (new), AU4 | Drive the live site at 375 px; fix the six older defects, the `/businesses/` small taps, dark theme at 1280 and right-to-left | C6 8 to 9 | Live run: 0 overlaps, 0 taps under 44 px | M | no |
+| 10 | BVA-02 | Re-measure Lighthouse and CORP after the new look | C1 held at 10 | 4 runs, median 90 or more | S | no |
+| 11 | BV-TRUST1, TRUST2, TRUST3, BV-VOICE1, BV-SEP2 | Trust lines, gentler wording, country separation | C16 8 to 9, C12 | Per council report, each on the real screen | M each | owner desk items in the council report |
+| 12 | Harvest check | Verify the 135 unsure harvest lines against git | C7, C10 honest base | Each line marked shipped, open or dropped-by-owner | M (Haiku low) | no |
+| 13 | BV-SW1 (new) | One table of the 108 switches: "can go on now", "needs your content", "needs counsel" | C7 3 to 5 once marked | Table in `docs/`; owner marks each group | S | yes: mark the table |
+| 14 | BV-E2E-LOCAL (new) | Local browser test writes a dated proof file before each push | C9 8 to 9 | Guard fails a push without a proof file under 24 h old | S | no |
+| 15 | BV-PHONE | Real-phone update proof, 5 steps | C5 7 to 8 | Owner answers "worked" | S | yes |
+| 16 | SR1, SR2, backup schedule, restore drill, editor role | Alerts, backups, restore, least privilege | C5 8 to 9, C14 | Alert test arrives; restore drill log dated | M | yes: a yes per live write |
+| 17 | BV-VISIT (new id) | Visit counter notice signed or counter removed | C4 7 to 9 | Live text matches the network log | S | yes; wording to counsel |
+| 18 | AU3, BVA-09, T2 | 144 Hebrew strings, zh-Hans, native review of 9 languages | C8 1 to 9 | Signed one-page brief per language | S each (Haiku low drafts) | yes: name readers |
+| 19 | BV-LEGAL (new id) | The 91 legal items in one grouped message for counsel | C10 2 to 9 | Each item has an answer and a date | M | counsel |
+| 20 | BV-ABOUT, F3 | About, Contact and legal pages text | C7, C16 | Pages live, not DRAFT | S | yes: text |
+| 21 | BV-LOGO1, BV-LOGO2, BV-PAR0, B1 | Logo redraw, parity with competitors | C12 | Owner signed the logo | M | yes |
+| 22 | CG1, AU1, AU2, AU11 | Calendar week and day views | C7, C11 | 375 px: week and day grid, clock-change day test | L | AU2: owner call |
+| 23 | CH3, CH4, CH9, CH5, CH10, CH11, CH12, CH2, CH6, CH7, CH8, CH1 | Private chat (CH9, CH11, CH12: Opus high) | C7 | Per `chat-signal-design.md` | L | items 623, 625, 627 |
+| 24 | BZ5, BZ7, BZ8a, BZ6, BZ9, BZ8b (BZ4 built OFF) | Business offers (BZ9: Opus high) | C7 | Per plan | L | cash cap, entity, counsel |
+| 25 | OF1, IN1, R1c, OF3 | Source register, integrations page, partner importer | C7, C16 | Per plan | M | partner approval |
+| 26 | BVA-01, BVA-15, BVA-16, BVA-17, BVA-19, other BVA ids | security.txt, cleanup (six branches approved after re-check), age slice, waiver, Wallet pack | C4, C10 | Per audit doc | S each | yes or counsel |
+| 27 | AU9, AU10, LH1, BR8 | brotli, CSP reports, stylesheets, logo size | C1, C3 | Per audit | S | AU9, LH1: owner |
+| 28 | C13, C15, C17, E5, B5, B4, D6, F2, SB1b, B7a, B7b, CI1, RH1 | Old roadmap rows, state unclear: check first (Haiku low) | C7 | State recorded per row | varies | several |
+| 29 | IDEAS list | Keyword field on Find (leader: Idealist), impact numbers (owner item 554), group sign-up, "I cannot come", series editing, organiser screens, one staff queue view, link preview check | C7, C15 | Per idea | S each | some |
+
+### 3. Design leaders
+
+- Whole look: Red Cross, Doctors Without Borders, World Central Kitchen, Amnesty. Take: one action per screen above the fold, a plain "what happens next" line, a loading skeleton, a visible pressed state.
+- Calendar (CG1): Google Calendar. Take: week, day and agenda switch, a mini month.
+- Profiles: LinkedIn and Facebook. Chat: Signal. Find keyword field: Idealist.
+
+### 4. Owner list
+
+1. Do the 5-step phone check after the next deploy.
+2. Say yes, one at a time, to: replace the Compute Engine editor role, alerts SR1 and SR2, backup schedule, restore drill.
+3. Mark the switch table (BV-SW1): which groups go on now.
+4. Give the About and Contact text and the content the switches need.
+5. Name a native reader for each of the 9 languages.
+6. Decide the visit counter: keep with a signed notice, or remove.
+7. Sign the redrawn logo; decide home impact counters (item 554), front-door option, AI crawlers, Donate in the header.
+8. Approve the stale branch and worktree list (BVA-15) after the re-check.
+9. Set the cash cap for BZ6; send the approval request to the Israel source (OF3).
+10. For Omer Hanegbi or Omri Siri: the grouped legal message (about 91 items), minors in chat (625), chat wording (627), waiver, donations and entity, Wallet pass items.
+
+### 5. What cannot reach 9 without people
+
+- C7: needs items 3 and 4; code alone stays near 4.
+- C8: needs item 5; drafts alone stay at 2.
+- C10: needs items 1 to 10.
+- C5: needs items 1 and 2. C4: needs item 6.
+- C9: reaches 9 with the local proof guard; if the rubric reader insists on CI, the owner would have to reverse the "keep local" decision.
+
+### 6. Build first (nothing needed from the owner)
+
+1. BV-HOME1 (BV-JOIN1 is already being built)
+2. BV-C12b
+3. BV-LOOP1 with BV-RETURN (then BV-M3)
+
+Expected average (ESTIMATED): today 6.6; code only: about 7.8; with every owner and counsel item done: 9.2.

@@ -178,3 +178,36 @@
   justify-content: center;
   margin-block-start: var(--s-5);
 }
+
+/* BV-HOME1: the place search leads the hero; one field and one filled button, side by side from 480 px, stacked on a phone. */
+.home-search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  max-inline-size: 28rem;
+  margin: var(--s-4) auto var(--s-3);
+}
+
+.home-search input {
+  min-block-size: 48px;
+  padding-inline: var(--s-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-2);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.home-search input::placeholder {
+  color: var(--text-muted);
+}
+
+@media (min-width: 30rem) {
+  .home-search {
+    flex-direction: row;
+  }
+
+  .home-search input {
+    flex: 1;
+  }
+}
