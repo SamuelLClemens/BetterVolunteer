@@ -57,6 +57,13 @@
   font-weight: 700;
 }
 
+/* A link that stands alone on its line is a tap target of its own (BV-L6): at least 44 px high. */
+.wl-keep li > a:only-child {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+}
+
 .wl-offer {
   margin-block-start: var(--s-4);
 }
