@@ -35,6 +35,7 @@ PLACED = {
     "apps/nearme/templates/find/_empty.html": "Find with no result",
     "apps/hours/templates/hours/mine.html": "My hours before the first entry",
     "apps/core/templates/core/_sg_parts.html": "the style guide",
+    "apps/pages/templates/pages/home.html": "the landing page (BV-HOME2)",
     "apps/pages/templates/pages/_explainer.html": "the About explainer (TR3)",
     "apps/profiles/templates/profiles/_header.html": "a profile whose owner chose a guide pose as the avatar (PV1c)",
     "apps/profiles/templates/profiles/look.html": "the profile layout page's avatar choices (PV1c)",
@@ -105,6 +106,7 @@ def pages(people):
         "apps/nearme/templates/find/_empty.html": get(None, reverse("nearme:find")),
         "apps/hours/templates/hours/mine.html": get(people.new, reverse("hours:mine")),
         "apps/core/templates/core/_sg_parts.html": get(people.staff, reverse("core:styleguide")),
+        "apps/pages/templates/pages/home.html": get(None, "/en/"),
         "apps/pages/templates/pages/_explainer.html": about_page(),
         "apps/profiles/templates/profiles/_header.html": get(
             people.leveled, reverse("profiles:me")

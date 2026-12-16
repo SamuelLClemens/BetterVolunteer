@@ -21,7 +21,7 @@ def test_opportunities_open_without_an_account(client):
     assert "No volunteer days are open yet" in html and "pilot" not in html.lower()
     assert 'href="/en/waitlist/?as=member"' in html and "Tell me when days open near me" in html
     assert 'href="/en/nonprofits/"' in html
-    assert "How it works" in html
+    assert "How Better Volunteer works" in html
 
 
 def test_with_nothing_listed_there_is_no_filter_map_or_script(client):

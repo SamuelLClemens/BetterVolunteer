@@ -2,6 +2,8 @@
 
 import pytest
 
+from apps.core import launch
+
 
 @pytest.mark.django_db
 def test_english_landing_shows_the_slogan_the_outcome_line_and_the_doors(client):
@@ -9,7 +11,7 @@ def test_english_landing_shows_the_slogan_the_outcome_line_and_the_doors(client)
     for text in (
         "Better Volunteer",
         "Amplify Your Altruism",
-        "Volunteer near you. Local businesses say thank you.",
+        "A network of volunteers, nonprofits and businesses building stronger communities",
         "Volunteers",
         "Nonprofits",
         "Businesses",
@@ -42,7 +44,29 @@ def test_the_closing_band_is_one_action_and_log_in(client):
     band = html.split('id="join"')[1].split("</section>")[0]
     assert band.count("btn btn-primary") == 1 and "Request an invitation" in band
     assert 'href="/en/login/"' in band and band.count("<p") == 1
-    assert "Be among the first volunteers" in band and "opens by invitation" in band
+    assert "Join the revolution" in band and "opens by invitation in the United States" in band
+
+
+@pytest.mark.django_db
+def test_the_guide_waves_beside_the_three_2018_headlines(client):
+    html = client.get("/en/").content.decode()
+    way = html.split('aria-labelledby="way-title"')[1].split("</section>")[0]
+    assert 'data-pose="wave"' in way and "A new way to volunteer" in way
+    for headline in (
+        "Get more out of volunteering",
+        "Reach more volunteers",
+        "Do more for the community",
+    ):
+        assert f"<strong>{headline}</strong>" in way
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("days", [True, False])
+def test_the_hero_searches_only_when_there_are_days_to_find(client, monkeypatch, days):
+    monkeypatch.setattr(launch.Gates, "days", property(lambda self: days))
+    hero = client.get("/en/").content.decode().split('class="hero"')[1].split("</section>")[0]
+    assert ('role="search"' in hero) is days
+    assert ('href="/en/waitlist/?as=member"' in hero) is not days
 
 
 @pytest.mark.django_db
@@ -65,8 +89,10 @@ def test_tagline_is_translated(client, code, tagline):
 
 
 @pytest.mark.django_db
-def test_home_shows_the_crowd_hero_from_static_files(client):
+def test_home_shows_the_crowd_hero_as_four_static_layers(client):
     html = client.get("/en/").content.decode()
-    assert "pages/img/hero-crowd.webp" in html
-    assert "pages/img/hero-crowd-960.webp" in html
+    for layer in ("sky", "crowd-mid", "crowd-dark", "crowd-black"):
+        assert f"pages/img/hero-{layer}-960.webp" in html
+        assert f"pages/img/hero-{layer}-1440.webp" in html
+    assert 'class="hero-art" aria-hidden="true"' in html
     assert "local/hero.jpg" not in html

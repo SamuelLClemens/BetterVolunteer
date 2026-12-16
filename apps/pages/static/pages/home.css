@@ -1,36 +1,29 @@
-/* Landing page: shortened crowd hero in its own blue sky under a blue wash, with the slogan, one line on the outcome, the three doors and the closing band's actions (shared parts live in static/css/components.css). */
+/* Landing page (BV-HOME2): the crowd hero in its own blue sky with the slogan and the place search, A new way to volunteer (the guide and the three doors) and the closing band's actions (shared parts live in static/css/components.css). */
 .hero {
   position: relative;
   isolation: isolate;
   display: grid;
   place-items: center;
-  min-block-size: clamp(25rem, 54vh, 33rem);
+  align-items: start;
+  min-block-size: clamp(33rem, 78vh, 44rem);
   overflow: hidden;
   background: var(--duo-dark);
   color: var(--text);
   text-align: center;
 }
 
-/* The photograph keeps its own colour (a blue sky); a blue wash is multiplied over it, darkest where the
-   text sits and lightest at the edges, so white text reads on the clouds without turning the sky green */
-.hero-img {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  object-position: 50% 35%;
-}
-
+/* The photograph keeps its own colour; a blue wash is multiplied over it, deep behind the words and light at the
+   foot, where the crowd stands. */
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    120% 95% at 50% 42%,
+  background: linear-gradient(
+    to bottom,
     var(--duo-core) 0%,
-    var(--duo-mid) 58%,
-    var(--duo-edge) 100%
+    var(--duo-mid) 40%,
+    var(--duo-edge) 62%,
+    color-mix(in oklab, var(--duo-edge) 70%, var(--c-white)) 100%
   );
   mix-blend-mode: multiply;
 }
@@ -38,7 +31,7 @@
 .hero-inner {
   position: relative;
   z-index: 1;
-  padding: var(--s-6) var(--s-4) var(--s-7);
+  padding: var(--s-7) var(--s-4) var(--s-7);
 }
 
 .hero-brand {
@@ -75,18 +68,10 @@
   text-shadow: 0 1px 3px color-mix(in oklab, var(--c-ink) 60%, transparent);
 }
 
-/* The mechanism in one line under the tagline: verified hours, levels, rewards. */
-.hero-tagline:has(+ .hero-sub) {
-  margin-block-end: var(--s-2);
-}
-
-.hero-sub {
-  max-inline-size: 38rem;
-  margin: 0 auto var(--s-5);
-  color: color-mix(in oklab, var(--c-teal) 10%, var(--c-white));
-  font-size: var(--t-2);
-  line-height: 1.45;
-  text-shadow: 0 1px 3px color-mix(in oklab, var(--c-ink) 60%, transparent);
+/* The country map is a way to the other site, not the page's main picture. */
+.settings-map {
+  max-inline-size: 40rem;
+  margin-inline: auto;
 }
 
 /* The one "other places to look" link sits centred under How it works. */
@@ -101,34 +86,62 @@
   }
 }
 
+.new-way-head {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-3);
+  max-inline-size: 46rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.new-way-head h2 {
+  margin: 0;
+  font-size: var(--fs-4);
+}
+
+.new-way-head p {
+  margin: var(--s-2) 0 0;
+  color: var(--text-muted);
+  font-size: var(--t-3);
+  line-height: 1.5;
+}
+
+@media (min-width: 700px) {
+  .new-way-head {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--s-5);
+    text-align: start;
+  }
+}
+
 .doors {
   display: grid;
-  gap: var(--s-3);
-  inline-size: min(100%, 27rem);
-  margin: 0 auto;
+  gap: var(--s-4);
+  margin: var(--s-5) 0 0;
   padding: 0;
   list-style: none;
-  text-align: start;
 }
 
 @media (min-width: 900px) {
   .doors {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    inline-size: min(100%, 62rem);
   }
 }
 
+/* One card, one link: who it is for, the headline, one line and where it leads. */
 .door {
   display: flex;
-  align-items: center;
-  gap: var(--s-3);
+  flex-direction: column;
+  gap: var(--s-2);
   block-size: 100%;
-  padding: var(--s-3) var(--s-4);
-  background: color-mix(in oklab, var(--c-ink) 82%, transparent);
-  border: 1px solid color-mix(in oklab, var(--c-white) 24%, transparent);
+  padding: var(--s-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-block-start: 4px solid var(--tone);
   border-radius: var(--radius);
   color: var(--text-muted);
-  font-size: var(--fs-1);
   line-height: 1.5;
   text-decoration: none;
   transition:
@@ -139,6 +152,14 @@
 .door:hover {
   border-color: var(--tone);
   transform: translateY(-2px);
+}
+
+.door-who {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  color: var(--text);
+  font-weight: var(--fw-strong);
 }
 
 .door-icon {
@@ -152,26 +173,29 @@
   color: var(--on-tone);
 }
 
-.door-text {
-  display: grid;
-  flex: 1;
-  gap: 2px;
-}
-
-.door-text strong {
+.door strong {
   color: var(--text);
-  font-size: var(--fs-2);
+  font-size: var(--t-5);
   line-height: 1.2;
 }
 
 .door-go {
-  display: grid;
-  flex: none;
-  color: color-mix(in oklab, var(--tone) 70%, var(--c-white));
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  margin-block-start: auto;
+  padding-block-start: var(--s-2);
+  color: var(--accent-text);
+  font-weight: var(--fw-strong);
 }
 
 [dir="rtl"] .door-go .icon {
   transform: scaleX(-1);
+}
+
+.hero-actions {
+  justify-content: center;
+  margin: 0;
 }
 
 .band .actions {
