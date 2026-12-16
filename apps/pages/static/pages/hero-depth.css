@@ -1,0 +1,48 @@
+/* Home hero depth: the crowd photograph as four stacked layers (sky, mid, dark and black crowd) that drift at different speeds while the visitor scrolls; at rest and under reduced motion the stack looks exactly like the old single picture. */
+.hero-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero-layer {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: -4%;
+  inline-size: 100%;
+  block-size: 108%;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
+@keyframes hero-drift {
+  to {
+    transform: translateY(var(--drift));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .hero-layer {
+      animation: hero-drift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 60vh;
+    }
+
+    .hero-sky {
+      --drift: 7%;
+    }
+
+    .hero-crowd-mid {
+      --drift: 4.5%;
+    }
+
+    .hero-crowd-dark {
+      --drift: 2.2%;
+    }
+
+    .hero-crowd-black {
+      --drift: 0%;
+    }
+  }
+}

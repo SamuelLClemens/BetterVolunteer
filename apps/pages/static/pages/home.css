@@ -13,15 +13,6 @@
 
 /* The photograph keeps its own colour (a blue sky); a blue wash is multiplied over it, darkest where the
    text sits and lightest at the edges, so white text reads on the clouds without turning the sky green */
-.hero-img {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  object-position: 50% 35%;
-}
-
 .hero::after {
   content: "";
   position: absolute;
