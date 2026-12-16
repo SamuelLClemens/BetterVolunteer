@@ -1445,3 +1445,10 @@ Model: Sonnet medium unless the row says otherwise. Every slice is proven at 375
 3. BV-LOOP1 with BV-RETURN (then BV-M3)
 
 Expected average (ESTIMATED): today 6.6; code only: about 7.8; with every owner and counsel item done: 9.2.
+
+## Added 2026-12-16 (BV master 2, backlog check; nothing here is started unless noted)
+- BV-A11Y-T (from `docs/DESIGN-AUDIT-2026-12-16.md`, findings F1, F2, F3, F9, F12): tap targets on org-page contact links, Find "Next volunteer day" links, map attribution links, calendar day numbers and chips at 1280 px (32 px and 22 px high in the BV-L6 measurement), the "988" link; extend `scripts/tap_audit.py` to the 24 px WCAG floor as a guard. Done: live run 0 taps under 24 px everywhere, and under 44 px on the pages BV-L6 measured.
+- BV-CI3 shipped (PR 376, 2026-12-15): a push to `main` reuses the merged pull request's green guards run when the file tree is identical (`scripts/reuse_guards.py`). Measured on the first push run: reuse job 8 s, guards skipped. Open: owner turns on GitHub branch protection "require branches to be up to date before merging", otherwise a behind branch gets the full run.
+- BV-L6 shipped (PR 378): waiting-list "remove your address" link 44 px. The calendar taps left in BV-A11Y-T. Re-check live after the next deploy (English and Hebrew, light and dark, 375 and 1280 px, GoatCounter hosts blocked).
+- BV-OPS-NEON (2026-12-16, URGENT, owner): the US Neon project answered "exceeded the quota" at 13:30Z; backup of 13:29Z failed (execution bv-backup-k7bkr) and `/en/find/` returned 500. Re-measure `/en/find/` and rerun the backup by the documented workflow only after the owner clears the limit. Then decide a standing alert on database quota (SR1 and SR2 cover alerts).
+- BV-DEP1 follow-up: Dependabot PRs 372 to 375 opened on the first run (2026-12-15) and are green; merge needs the owner's allow in the session. Observe the second Monday run.
