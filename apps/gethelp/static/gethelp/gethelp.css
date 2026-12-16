@@ -54,6 +54,15 @@
   font-weight: var(--fw-strong);
 }
 
+/* A crisis number is the one thing a person in distress taps: 44 px both ways (BV-A11Y-T, audit F12). */
+a.help-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+}
+
 .help-line-what {
   flex: 1 1 100%;
   color: var(--text-muted);

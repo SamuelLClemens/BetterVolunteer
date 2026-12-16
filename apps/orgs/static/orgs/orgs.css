@@ -45,6 +45,14 @@
   overflow-wrap: anywhere;
 }
 
+/* A contact link that stands alone in its row is a tap target of its own (BV-A11Y-T, audit F1): 44 px high. */
+.facts dd > a:only-child {
+  display: inline-flex;
+  align-items: center;
+  max-inline-size: 100%;
+  min-block-size: 2.75rem;
+}
+
 .team {
   display: grid;
   gap: var(--s-4);

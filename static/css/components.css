@@ -282,3 +282,11 @@ a.card:hover,
   align-items: center;
   min-block-size: 44px;
 }
+
+/* A sponsor's link and a card's organisation name are tap targets of their own: 44 px high (BV-A11Y-T, audit floor of 24 px, found by the tap audit). */
+.sponsored-by a,
+.near-name a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+}
