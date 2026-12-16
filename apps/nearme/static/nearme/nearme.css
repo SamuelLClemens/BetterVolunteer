@@ -60,6 +60,13 @@
   color: var(--text-muted);
 }
 
+/* The whole "Next volunteer day" line is one link: 44 px high (BV-A11Y-T, audit F2). */
+.near-day a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+}
+
 .near-credit {
   margin-block-start: var(--s-4);
 }

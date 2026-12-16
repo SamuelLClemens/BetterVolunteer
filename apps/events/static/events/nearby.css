@@ -239,3 +239,9 @@
   color: var(--c-ink);
   font-size: var(--fs-0);
 }
+
+/* The credit is required text; its links get padding so each is at least 24 px high, the WCAG 2.5.8 floor (BV-A11Y-T, audit F3). */
+.nearby-map .maplibregl-ctrl-attrib a {
+  display: inline-block;
+  padding-block: 0.25rem;
+}
