@@ -175,3 +175,10 @@
 .proof-back {
   margin-block-start: var(--s-4);
 }
+
+/* Contact links in the details list are real tap targets: at least 44 px high (BV-A11Y-T) */
+.facts dd a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}

@@ -77,3 +77,10 @@
   margin-block: var(--s-5) var(--s-3);
   text-align: start;
 }
+
+/* The next-day link in a card is a 44 px high target (BV-A11Y-T) */
+.near-day a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}

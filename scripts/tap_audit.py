@@ -4,6 +4,7 @@
 # either direction is a failure. A link inside running text is exempt (WCAG 2.5.8 inline exception) and is only counted.
 # Keyboard: Tab is pressed up to --tabs times; a failure is focus that lands on an element earlier in the page than the
 # last one, on an invisible element, with no visible focus style, or an element that sets a positive tabindex.
+# Pages that need data (an organisation, a day, a service) are audited against the sandbox: --base http://127.0.0.1:8771 /en/o/<slug>/ (BV-A11Y-T).
 # Exit code 1 when any failure is found. Run against a local or sandbox server only, never production.
 
 import argparse
@@ -30,6 +31,10 @@ PAGES = [
     "/en/waitlist/",
     "/en/waitlist/partner/",
     "/en/privacy/",
+    "/en/get-help/",
+    "/en/impact/",
+    "/en/jobs/",
+    "/en/perks/",
 ]
 
 MEASURE_JS = r"""

@@ -239,3 +239,10 @@
   color: var(--c-ink);
   font-size: var(--fs-0);
 }
+
+/* Map credit links keep their text size but get a 24 px high hit area, the WCAG 2.2 floor (BV-A11Y-T) */
+.nearby-map .maplibregl-ctrl-attrib a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 24px;
+}

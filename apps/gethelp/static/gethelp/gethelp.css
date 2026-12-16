@@ -184,3 +184,13 @@
   flex-wrap: wrap;
   gap: var(--s-2);
 }
+
+/* Phone, email and website links of a service and the crisis numbers are 44 px high targets (BV-A11Y-T) */
+.help-way a,
+.help-note a,
+.help-number {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+}
