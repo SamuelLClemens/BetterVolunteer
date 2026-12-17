@@ -14,3 +14,10 @@ Moved out of `docs/HANDOFF.md` on 2026-11-05 so that no session reads it at star
 
 ## See also
 - `apps/levels/NOTES.md`: G2 (Active membership; `data/rewards.json` rewritten) and C9 (the 20 levels).
+
+## BV-REW2 (2026-12-17): the Rewards page kept short on a phone
+- Order on `/rewards/`: the next three benefits to unlock first, in the open (`Overview.soon`: the next one with its bar, then two locked); the locked ones after them behind the existing fold (`Overview.folded`); then one fold, "Show your N unlocked rewards", holding the unlocked benefits newest first in pages of four (`services.PER_PAGE`, `?page=`, `core/_pager.html`). The fold starts closed; it starts open when a page or `?show=unlocked` is asked for, and after Claim or Donate the member returns to `?page=N#level-L`, the page that holds that card (`Overview.page_for`), so nothing saved is hidden.
+- Every level stays reachable: three first, the fold of locked ones, and every page of the unlocked fold (`tests/test_rew2.py`). The "How it works" steps and the offers line of the Donate card moved into one fold (`donate-how`); the "no cash value, no tax receipt" line stays in the open.
+- On a narrow column (`pages.css`) the large fruit circle is hidden (the badge already shows the fruit and the lock line the state), cards are tighter and the sections sit closer. A card's title is an h4 under the group heading (`_benefits.html` takes `heading`).
+- Measured at 375 px on the made-up site (Sam Seasoned, level 16; the sandbox banner is 125 px at this width): 13,981 px before, 3,956 px after, 3,831 px without the banner. A page of unlocked cards opened adds about 1,980 px.
+- Hebrew at 375 px: 3,875 px. The closed unlocked fold is a trade: a member who comes to Claim or Donate opens it once; the first screen answers "what is next".

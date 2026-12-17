@@ -1,0 +1,7 @@
+{# Previous, "Page N of M" and Next as plain links under a paged list. Include with `pager` (apps.core.paging.Pager) and `label` (what the pages hold, for the screen reader). Nothing shows when there is one page. Load core/pager.css. #}
+{% load i18n %}
+{% if pager.paged %}<nav class="pager" aria-label="{{ label }}">
+  {% if pager.previous %}<a class="btn btn-outline" href="{{ pager.previous }}" rel="prev">{% translate "Previous page" %}</a>{% else %}<span class="pager-gap" aria-hidden="true"></span>{% endif %}
+  <p class="pager-count">{% blocktranslate with n=pager.page of=pager.pages %}Page {{ n }} of {{ of }}{% endblocktranslate %}</p>
+  {% if pager.next %}<a class="btn btn-outline" href="{{ pager.next }}" rel="next">{% translate "Next page" %}</a>{% else %}<span class="pager-gap" aria-hidden="true"></span>{% endif %}
+</nav>{% endif %}

@@ -1,0 +1,24 @@
+/* Plain-link paging under a list of cards (BV-REW2): Previous, "Page N of M" and Next, each link a 44 px target (logical properties only, colours from tokens). */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  align-items: center;
+  justify-content: space-between;
+  margin-block: var(--s-5) 0;
+}
+
+.pager .btn {
+  min-block-size: 44px;
+}
+
+.pager-count {
+  margin: 0;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.pager-gap {
+  flex: 0 0 auto;
+  inline-size: 7rem;
+}

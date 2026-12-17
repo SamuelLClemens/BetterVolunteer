@@ -23,14 +23,15 @@ from .catalog import base
 @never_cache
 def mine(request):
     """Always the signed-in member's own view; a visitor is sent to log in and back here."""
-    overview = services.overview(request.user, request.GET.get("show"))
+    overview = services.overview(request.user, request.GET.get("show"), request.GET.get("page"))
     return render(
         request, "rewards/mine.html", {"overview": overview, "standing": overview.standing}
     )
 
 
-def _back(anchor):
-    return redirect(f"{reverse('rewards:mine')}#{anchor}")
+def _back(anchor, page=0):
+    query = f"?page={page}" if page else ""
+    return redirect(f"{reverse('rewards:mine')}{query}#{anchor}")
 
 
 @require_POST
@@ -62,7 +63,8 @@ def choose(request, level):
     except choices.Refused:
         messages.error(request, _("That benefit is still locked, so there was nothing to save."))
         return _back("rewards")
-    return _back(f"level-{level}")  # the card itself shows what was saved
+    page = services.overview(request.user).page_for(level)  # back to the page that holds the card
+    return _back(f"level-{level}", page)  # the card itself shows what was saved
 
 
 @require_safe

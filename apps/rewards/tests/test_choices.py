@@ -59,7 +59,7 @@ def test_with_the_switch_on_each_unlocked_card_donates_unless_the_member_claims(
 def test_choosing_saves_one_row_for_the_level_and_can_be_changed(member_with, client, volunteer):
     member_with(40)
     response = client.post(choose_url(3), {"choice": "donate"})
-    assert response.status_code == 302 and response["Location"] == "/en/rewards/#level-3"
+    assert response.status_code == 302 and response["Location"] == "/en/rewards/?page=1#level-3"
     client.post(choose_url(3), {"choice": "claim"})
     assert list(BenefitChoice.objects.filter(user=volunteer).values_list("level", "choice")) == [
         (3, "claim")

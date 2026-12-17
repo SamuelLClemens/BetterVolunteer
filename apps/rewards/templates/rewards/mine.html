@@ -1,9 +1,9 @@
-{# The member's Rewards page: Donate your benefits first (the switch), then their place (level, verified hours, Active status), the flat base discount for Active members, and the path of the benefits they have and the next one, with the locked ones after it folded behind one control (locked ones greyed with the level-coloured lock, unlocked ones with Claim and Donate). #}
+{# The member's Rewards page: Donate your benefits first (the switch), then their place (level, verified hours, Active status), the flat base discount for Active members, and the path of the benefits they have and the next one, with the next three first, the unlocked ones in pages of four, newest first, and the locked ones after the next three folded behind one control (locked ones greyed with the level-coloured lock, unlocked ones with Claim and Donate). #}
 {% extends "core/base.html" %}
 {% load i18n static hours %}
 {% block title %}{% translate "Rewards" %} · {{ block.super }}{% endblock %}
 {% block description %}{% translate "Every level opens one benefit from participating businesses. Claim it, or pass it on." %}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'rewards/rewards.css' %}"><link rel="stylesheet" href="{% static 'rewards/path.css' %}"><link rel="stylesheet" href="{% static 'rewards/choice.css' %}"><link rel="stylesheet" href="{% static 'benefits/cards.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'levels/levels.css' %}"><link rel="stylesheet" href="{% static 'rewards/rewards.css' %}"><link rel="stylesheet" href="{% static 'rewards/path.css' %}"><link rel="stylesheet" href="{% static 'rewards/choice.css' %}"><link rel="stylesheet" href="{% static 'rewards/pages.css' %}"><link rel="stylesheet" href="{% static 'benefits/cards.css' %}"><link rel="stylesheet" href="{% static 'core/pager.css' %}">{% endblock %}
 {% block content %}
 {% url 'rewards:mine' as rewards_url %}
 <section class="page-head for-volunteers" aria-labelledby="page-title">
@@ -41,17 +41,27 @@
 <section class="section" id="rewards" aria-labelledby="rewards-title">
   <h2 id="rewards-title">{% translate "Rewards by level" %}</h2>
   <p class="reward-note">{% blocktranslate trimmed with count=overview.counts.all %}{{ count }} levels, one benefit each. A locked benefit shows its lock and the hours still to go.{% endblocktranslate %} {% translate "Higher levels also see new offers earlier and can claim more each month." %}</p>
-  {% if overview.rewards %}<ol class="path-list">
-    {% for reward in overview.visible %}{% if reward.state == "next" %}<li class="path-here"><span class="chip">{% include "core/_icon.html" with name="map-pin" %}<span>{% blocktranslate trimmed with time=standing.minutes|duration %}You are here: {{ time }} verified{% endblocktranslate %}</span></span></li>{% endif %}
-    <li class="reward is-{{ reward.state }} level-{{ reward.level.number }} reveal" id="level-{{ reward.level.number }}">{% include "rewards/_card.html" %}</li>
+  {% if overview.rewards %}
+  {% if overview.soon %}<h3 class="reward-group" id="soon">{% translate "Next to unlock" %}</h3>
+  <ol class="path-list">
+    <li class="path-here"><span class="chip">{% include "core/_icon.html" with name="map-pin" %}<span>{% blocktranslate trimmed with time=standing.minutes|duration %}You are here: {{ time }} verified{% endblocktranslate %}</span></span></li>
+    {% for reward in overview.soon %}<li class="reward is-{{ reward.state }} level-{{ reward.level.number }}" id="level-{{ reward.level.number }}">{% include "rewards/_card.html" %}</li>
     {% endfor %}
-  </ol>
+  </ol>{% endif %}
   {% if overview.folded %}<details class="reward-fold">
     <summary><span class="fold-closed">{% blocktranslate trimmed count counter=overview.folded|length %}Show {{ counter }} more locked reward{% plural %}Show {{ counter }} more locked rewards{% endblocktranslate %}</span><span class="fold-open">{% translate "Hide the locked rewards" %}</span></summary>
     <ol class="path-list">
       {% for reward in overview.folded %}<li class="reward is-{{ reward.state }} level-{{ reward.level.number }}" id="level-{{ reward.level.number }}">{% include "rewards/_card.html" %}</li>
       {% endfor %}
     </ol>
+  </details>{% endif %}
+  {% if overview.pager.total %}<details class="reward-fold reward-unlocked" id="unlocked"{% if overview.open_unlocked %} open{% endif %}>
+    <summary><span class="fold-closed">{% blocktranslate trimmed count counter=overview.pager.total %}Show your unlocked reward{% plural %}Show your {{ counter }} unlocked rewards{% endblocktranslate %}</span><span class="fold-open">{% translate "Hide your unlocked rewards" %}</span></summary>
+    <ol class="path-list">
+      {% for reward in overview.unlocked %}<li class="reward is-{{ reward.state }} level-{{ reward.level.number }}" id="level-{{ reward.level.number }}">{% include "rewards/_card.html" %}</li>
+      {% endfor %}
+    </ol>
+    {% translate "Pages of unlocked rewards" as pager_label %}{% include "core/_pager.html" with pager=overview.pager label=pager_label %}
   </details>{% endif %}
   {% elif overview.show == "unlocked" %}<div class="empty" role="status">
     {% include "core/_icon.html" with name="gift" %}

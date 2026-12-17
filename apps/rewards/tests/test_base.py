@@ -27,7 +27,10 @@ def test_a_lapsed_member_keeps_their_tiers_but_is_not_active(member_with, client
         in html
     )
     assert html.count("Find a volunteer day") == 1  # one primary action
-    assert html.count('class="reward is-unlocked') == 5  # the level is never lost
+    assert (
+        html.count('class="reward is-unlocked') == 4
+    )  # the first page of four; the level is never lost
+    assert "Show your 5 unlocked rewards" in html
 
 
 def test_a_new_member_has_one_way_to_start_and_the_base_discount_shown(member_with, client):
@@ -48,12 +51,12 @@ def test_the_base_discount_is_the_same_at_the_top_level_and_no_tier_has_its_own_
 
 def test_each_tier_lists_its_benefit_and_pool_access_in_words(member_with, client):
     member_with(220)  # level 8
-    html = client.get(PAGE).content.decode()
+    html = client.get(PAGE, {"page": 2}).content.decode()
     card = html.split('id="level-4"')[1].split('<li class="reward')[0]
     assert "See new offers <bdi>6 h</bdi> before other members" in card
     assert "A meal or a service" in card and "A small reward from a participating business" in card
     assert "Up to 2 claims a month" in card
-    gift = html.split('id="level-8"')[1].split('<li class="reward')[0]
+    gift = client.get(PAGE).content.decode().split('id="level-8"')[1].split('<li class="reward')[0]
     assert "Gift card" in gift and "A small reward from one participating business" in gift
     assert "$" not in gift and "per hour" not in gift  # a kind and a band, never an amount
 
