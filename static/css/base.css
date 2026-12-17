@@ -27,9 +27,18 @@ body {
   padding-block-end: calc(var(--bottombar-h) + env(safe-area-inset-bottom));
 }
 
+/* A link reached with the keyboard scrolls clear of the bottom bar, not behind it. */
+html:has(> .has-bar) {
+  scroll-padding-block-end: calc(var(--bottombar-h) + env(safe-area-inset-bottom) + var(--s-2));
+}
+
 @media (min-width: 768px) {
   .has-bar {
     padding-block-end: 0;
+  }
+
+  html:has(> .has-bar) {
+    scroll-padding-block-end: 0;
   }
 }
 

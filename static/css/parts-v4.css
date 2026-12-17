@@ -179,14 +179,16 @@
   margin: 0;
 }
 
+/* The icon sits inside the term (a list row holds only a term and its value) and stands in the row's own start column. */
 .fact-row {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--s-3);
+  position: relative;
+  padding-inline-start: calc(24px + var(--s-3));
 }
 
-.fact-row .icon {
-  margin-block-start: 2px;
+.fact-row dt > .icon {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 0;
   color: var(--primary);
 }
 
