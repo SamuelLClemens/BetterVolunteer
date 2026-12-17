@@ -11,6 +11,8 @@ from django.test import Client
 from django.urls import reverse
 from django.utils import timezone
 
+from apps.events import services as events
+from apps.events.tests.conftest import make_day
 from apps.hours.models import HourEntry
 from apps.mascot import kit
 from apps.orgs.tests.conftest import make_user
@@ -26,6 +28,7 @@ POSE_NAMED = re.compile(r'{%\s*mascot\s+"([\w-]+)"')
 PLACED = {
     "apps/core/templates/404.html": "the 404 page",
     "apps/home/templates/home/_welcome.html": "the welcome card of a brand-new member",
+    "apps/events/templates/events/_joined.html": 'the "You are in" panel on a joined day',
     "apps/quests/templates/quests/_celebrate.html": "the level-up banner on the member home",
     "apps/quests/templates/quests/level_up.html": "the level-up page",
     "apps/quests/templates/quests/_milestone.html": "the milestone banner on the member home (V1)",
@@ -67,8 +70,14 @@ def people(volunteer, second_volunteer, org, style_staff, monkeypatch, django_us
     give_hours(steady, org, 90)  # level 5, reached long ago ...
     HourEntry.objects.filter(user=steady).update(decided_at=timezone.now() - timedelta(days=60))
     give_hours(steady, org, 12, first_day=20)  # ... and the 100 hours milestone today (V1)
+    joined = make_day(org, country="IL")  # the other country, so Find stays empty for a US visitor
+    events.join(steady, joined)  # the panel of a joined day (BV-JOINED1)
     return SimpleNamespace(
-        new=volunteer, leveled=second_volunteer, staff=style_staff, milestone=steady
+        new=volunteer,
+        leveled=second_volunteer,
+        staff=style_staff,
+        milestone=steady,
+        joined=joined,
     )
 
 
@@ -85,6 +94,9 @@ def pages(people):
     shown = {
         "apps/core/templates/404.html": get(None, "/en/no-such-page/"),
         "apps/home/templates/home/_welcome.html": get(people.new, "/en/home/"),
+        "apps/events/templates/events/_joined.html": get(
+            people.milestone, people.joined.get_absolute_url()
+        ),
         "apps/quests/templates/quests/_celebrate.html": get(people.leveled, "/en/home/"),
         "apps/quests/templates/quests/level_up.html": get(
             people.leveled, reverse("quests:level_up")
