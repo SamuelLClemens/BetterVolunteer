@@ -98,3 +98,9 @@ def test_a_focused_link_scrolls_clear_of_both_bars_and_a_chip_is_a_full_target()
     assert "scroll-padding-block-end" in rule and "var(--bottombar-h)" in rule
     month = (ROOT / "apps/events/static/events/calmonth.css").read_text()
     assert "min-block-size: 24px" in month.split(".cv-chip {")[1].split("}")[0]
+
+
+def test_an_icon_in_the_joined_panel_stands_level_with_the_first_line():
+    css = (ROOT / "apps/events/static/events/joined.css").read_text()
+    for rule in (".joined-next li {", ".joined-next li > .fact-link {"):
+        assert "align-items: flex-start" in css.split(rule)[1].split("}")[0]
