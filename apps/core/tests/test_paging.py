@@ -4,7 +4,7 @@ from apps.core import paging
 
 
 def test_a_page_number_that_is_not_a_positive_whole_number_is_page_one():
-    for raw in (None, "", "0", "-2", "abc", "1.5", "99999999999"):
+    for raw in (None, "", "0", "-2", "abc", "1.5", "99999999999", "\u00b2", "\u0663", "9" * 5000):
         assert paging.clean_page(raw) == 1
     assert paging.clean_page("3") == 3
 

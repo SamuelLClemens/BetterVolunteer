@@ -21,7 +21,9 @@ class Pager:
 def clean_page(value):
     """The page number from the query string; anything that is not a positive whole number is page 1."""
     value = str(value or "").strip()
-    return int(value) if value.isdigit() and 0 < int(value) < 10**6 else 1
+    if not (value.isascii() and value.isdecimal() and len(value) <= 6):  # no "²", no 5,000 digits
+        return 1
+    return int(value) if 0 < int(value) < 10**6 else 1
 
 
 def page_of(index, per):

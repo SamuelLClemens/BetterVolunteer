@@ -71,3 +71,10 @@ def test_a_bad_or_far_page_number_still_shows_a_page(client, org, volunteer):
     client.force_login(volunteer)
     assert len(rows(client.get(f"{PAGE}?page=abc").content.decode())) == 10
     assert len(rows(client.get(f"{PAGE}?page=500").content.decode())) == 5
+
+
+def test_a_strange_page_number_never_breaks_the_page(client, org, volunteer):
+    make(volunteer, org, 12)
+    client.force_login(volunteer)
+    for raw in ("²", "٣", "9" * 5000, "-1", "0"):
+        assert client.get(PAGE, {"page": raw}).status_code == 200

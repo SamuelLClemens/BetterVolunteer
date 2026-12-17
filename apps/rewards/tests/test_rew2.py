@@ -96,3 +96,15 @@ def test_a_member_with_nothing_unlocked_has_no_fold(member_with, client):
     member_with(0)
     html = client.get(PAGE).content.decode()
     assert 'id="unlocked"' not in html and numbers(html)[:3] == [1, 2, 3]
+
+
+def test_a_strange_page_number_never_breaks_the_page(sixteen, client):
+    for raw in ("²", "٣", "9" * 5000, "-1", "0", " 2 "):
+        assert client.get(PAGE, {"page": raw}).status_code == 200
+
+
+def test_the_offers_line_is_in_the_open_not_in_the_fold(member_with, client):
+    member_with(0)
+    html = client.get(PAGE).content.decode()
+    line = html.index("Businesses have not listed any benefits yet")
+    assert html.rindex("<details", 0, line) < html.rindex("</details>", 0, line)
