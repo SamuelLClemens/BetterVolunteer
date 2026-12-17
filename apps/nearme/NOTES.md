@@ -21,5 +21,6 @@
 
 ## BV-FIND3 (2026-12-17): the first result higher on a phone
 - Under 768 px the tabs (`.find-tabs`, in `folds.css`) keep to one row and scroll sideways when a language needs more room, as Material Design tabs do. They took two rows before. The first result on the made-up site, without its banner: 585 px before, about 545 px after (English, 375 px, with a small new gap around the count and the view buttons).
-- The machine translation notice of a draft language adds 75 to 118 px above the page; it is not part of this figure.
+- Hebrew: 681 px before, 641 px after, so over the 560 px goal. The machine translation notice of a draft language adds 75 to 118 px (Hebrew 96) above the page; it goes when the language is reviewed.
+- `static/find/tabs.js` scrolls the row, never the page, so that the chosen tab, or the one reached with the keyboard, shows whole with its focus ring (Chrome leaves a half hidden tab as it is on focus). Without JavaScript the row still scrolls by hand.
 - "Use my location" keeps its words on purpose: an icon alone would save one more row, but fewer people would know what it does.

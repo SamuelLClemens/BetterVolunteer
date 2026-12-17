@@ -23,6 +23,9 @@ def test_a_tab_keeps_its_size_and_its_words_on_one_line():
     assert "block-size" not in tab  # the 44 px of calendar.css stays
 
 
-def test_the_page_loads_the_phone_rules_after_the_find_rules():
+def test_the_page_loads_the_phone_rules_after_the_find_rules_and_the_tab_script():
     page = (Path(__file__).resolve().parents[1] / "templates/find/index.html").read_text()
     assert page.index("find/find.css") < page.index("find/folds.css")
+    assert (
+        "find/tabs.js" in page
+    )  # brings a half hidden tab into view; Chrome does not do it on focus

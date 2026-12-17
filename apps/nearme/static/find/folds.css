@@ -46,8 +46,8 @@
     white-space: nowrap;
   }
 
-  .find-tabs a[aria-current="true"] {
-    scroll-initial-target: nearest; /* the chosen tab starts in view where the browser knows this */
+  .find-tabs a:focus-visible {
+    outline-offset: 1px; /* the whole ring fits the padding of the row */
   }
 }
 
