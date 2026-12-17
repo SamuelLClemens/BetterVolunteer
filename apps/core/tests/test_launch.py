@@ -159,7 +159,10 @@ def test_request_an_invitation_replaces_join_while_sign_up_is_by_invitation(clie
     html = client.get("/en/").content.decode()
     header = html.split("</header>")[0]
     assert 'href="/en/waitlist/">Request an invitation</a>' in header
-    assert "Join the revolution" not in html and ">Join<" not in html
+    # "Join the revolution" heads the last block (owner, 2026-12-17); the words under it say that it is by invitation.
+    last = html.split("Join the revolution</h2>")[1].split("</section>")[0]
+    assert "by invitation in the United States" in last and "Request an invitation" in last
+    assert ">Join<" not in html
     with override_settings(INVITE_ONLY=False):
         html = client.get("/en/").content.decode()
     assert "Request an invitation" not in html and ">Join<" in html.split("</header>")[0]
