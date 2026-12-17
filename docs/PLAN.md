@@ -1452,3 +1452,19 @@ Expected average (ESTIMATED): today 6.6; code only: about 7.8; with every owner 
 - BV-L6 shipped (PR 378): waiting-list "remove your address" link 44 px. The calendar taps left in BV-A11Y-T. Re-check live after the next deploy (English and Hebrew, light and dark, 375 and 1280 px, GoatCounter hosts blocked).
 - BV-OPS-NEON (2026-12-16, URGENT, owner): the US Neon project answered "exceeded the quota" at 13:30Z; backup of 13:29Z failed (execution bv-backup-k7bkr) and `/en/find/` returned 500. Re-measure `/en/find/` and rerun the backup by the documented workflow only after the owner clears the limit. Then decide a standing alert on database quota (SR1 and SR2 cover alerts).
 - BV-DEP1 follow-up: Dependabot PRs 372 to 375 opened on the first run (2026-12-15) and are green; merge needs the owner's allow in the session. Observe the second Monday run.
+
+## Added 2026-12-17 (BV-AUDIT-1217, `docs/AUDIT-2026-12-17.md`: 16 criteria, average 4.9; nothing here is started)
+First slices, in order. Model: Sonnet, medium, for each.
+1. BV-FIND2, results first on Find. Scope: place and distance no longer open "More filters" (`apps/nearme/find/filters.py` `narrowing`, `find/_form.html`); every fold shows an open or closed sign; options with 0 results are hidden or disabled; the top button of a day page says what it does and Join is reachable without scrolling. Done: at 375 x 812 after searching a city, the top of the first result is at or above y 700 (today 1,730) and at 1440 x 900 at or above y 800 (today 1,132); the visible Join or Log in action on a day page is at or above y 700 (today 1,537); a chosen filter still opens its fold; screenshots in the pull request; English and Hebrew.
+2. BV-A11Y2, the six accessibility findings. Scope: day page fact list markup; Calendar heading order; calendar chips at least 24 px high at 1440; account menu name contains its visible text; one unique name for each page head on `/profile/impact/`; scroll padding so that the bottom bar never covers the focused item. Done: axe reports 0 serious findings on the 37 pages of the audit at 375 and 1440 px; a keyboard pass at 375 px finds 0 focused items hidden behind the bar; a local guard runs both checks.
+
+Backlog from the same audit (each its own slice, later):
+- BV-GRID1: one left edge per page, a plain page head instead of the gradient with a circle, 3 corner sizes, 2 shadows, 3 text weights, a gap between every section heading and its card. Done: measured on 10 pages at both widths.
+- BV-MAP-L10N: the country map writes `cx="163,0"` in Arabic, French, German and Spanish, so the pins vanish (`core/_world_map.html`, turn number localization off). Done: two pins and two labels in place in all 10 languages, with a test.
+- BV-ONE-FIND: one page for finding a day; Opportunities redirects to Find with its map kept.
+- BV-LEVELS2: drawn marks instead of fruit emoji, the next 3 levels first.
+- BV-LONG: paging on My hours (28,960 px at 375) and Rewards (13,893 px); split Profile into view and edit.
+- BV-COPY2: "in the United States"; hide "Not measured" rows; the 18+ sentence should not read as a refusal; fresh Sample screens with `scripts/sample_shots.py`; "1,403" with its separator.
+- BV-JOIN-ERR: after a Join error the focus moves to a short summary that links to each field.
+- BV-GUARD-MSG: the `sideways-375` guard should print why seeding failed (it hides the error) and let the later guards run.
+
