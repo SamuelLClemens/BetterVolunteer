@@ -363,12 +363,24 @@ msgstr "פעיל עכשיו: %(names)s. כל מדינה אחרת: עדיין ל�
 
 #: apps/core/templates/core/_update.html
 msgid "Updating, one moment."
-msgstr ""
+msgstr "מתעדכן, רק רגע."
 
 #: apps/core/templates/core/_update.html
 msgid "Updating the page now."
-msgstr ""
+msgstr "הדף מתעדכן עכשיו."
 
 #: apps/core/templates/core/_country_links.html
 msgid "Go to the %(name)s site"
 msgstr "מעבר לאתר %(name)s"
+
+#: apps/core/templates/core/_draft_notice.html
+msgid "This page is a machine translation. If it differs from the English, the English is correct."
+msgstr "הדף הזה תורגם בתרגום מכונה. אם יש הבדל בינו לבין הנוסח באנגלית, הנוסח באנגלית הוא הנכון."
+
+#: apps/core/templates/core/_draft_notice.html
+msgid "Read this page in English"
+msgstr "לקריאת הדף באנגלית"
+
+#: apps/core/templates/core/_lang_switcher.html
+msgid "Machine translations, except: %(languages)s."
+msgstr "תרגומי מכונה, מלבד: %(languages)s."

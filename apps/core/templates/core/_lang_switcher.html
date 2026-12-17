@@ -1,12 +1,13 @@
-{# Language menu without JavaScript: a flag, the language code, and a popover listing this page in each language the visitor's market offers that is live (the country switch is in Settings and on the map; the footer lists both too, for browsers without popovers). #}
+{# Language menu without JavaScript: a flag, the language code, and a popover listing this page in every language the menu offers, each with its flag, and a line naming the ones a person has checked (the country switch is in Settings and on the map; the footer lists both too, for browsers without popovers). #}
 {% load i18n %}{% get_current_language as LANG %}
 <div class="lang">
   <button class="lang-btn" type="button" popovertarget="lang-menu" aria-label="{{ lang_short }}, {% translate 'Language' %}">{% include "core/_flag.html" with name=flag %}<span>{{ lang_short }}</span></button>
   <div id="lang-menu" class="menu" popover>
     <p class="menu-label">{% translate "Language" %}</p>
     <ul class="lang-list" aria-label="{% translate 'Choose a language' %}">
-      {% for alt in alternates %}<li><a href="{{ alt.url }}" hreflang="{{ alt.code }}" lang="{{ alt.code }}" dir="{{ alt.dir }}"{% if alt.code == LANG %} aria-current="true"{% endif %}>{% if alt.flag %}{% include "core/_flag.html" with name=alt.flag %}{% endif %}<span>{{ alt.name }}</span></a></li>
+      {% for alt in alternates %}<li><a href="{{ alt.url }}" hreflang="{{ alt.code }}" lang="{{ alt.code }}"{% if alt.code == LANG %} aria-current="true"{% endif %}>{% include "core/_flag.html" with name=alt.flag %}<span dir="{{ alt.dir }}">{{ alt.name }}</span></a></li>
       {% endfor %}
     </ul>
+    {% if reviewed_names %}<p class="lang-note">{% blocktranslate trimmed with languages=reviewed_names %}Machine translations, except: {{ languages }}.{% endblocktranslate %}</p>{% endif %}
   </div>
 </div>

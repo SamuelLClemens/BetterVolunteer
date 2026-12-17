@@ -1,4 +1,4 @@
-"""The Israeli instance reads Hebrew first while Hebrew is a draft (owner, 2026-11-13): an address with no language goes to /he/ whatever the browser says, the menu offers Hebrew and English, and the draft rules that keep Hebrew out of search stay. The United States instance and the two-market site are unchanged."""
+"""The Israeli instance reads Hebrew first while Hebrew is a draft (owner, 2026-11-13): an address with no language goes to /he/ whatever the browser says, the menu starts with Hebrew and English, and the draft rules that keep Hebrew out of search stay. The United States instance and the two-market site are unchanged."""
 
 import re
 
@@ -38,7 +38,12 @@ def test_a_visitor_who_picks_english_gets_english_pages(client, israel):
     assert '<html lang="he" dir="rtl">' in client.get("/he/").content.decode()
 
 
-def test_the_menu_offers_hebrew_and_english_on_both_pages(client, israel):
+def test_the_menu_starts_with_the_israeli_languages_on_both_pages(client, israel):
+    assert menu(client, "/he/")[:4] == ["he", "en", "ru", "ar"]
+    assert menu(client, "/en/")[:4] == ["he", "en", "ru", "ar"]
+
+
+def test_with_the_drafts_hidden_the_menu_offers_hebrew_and_english(client, israel, drafts_hidden):
     assert menu(client, "/he/") == ["he", "en"]
     assert menu(client, "/en/") == ["he", "en"]
 
@@ -51,7 +56,7 @@ def test_hebrew_stays_a_draft_for_search(client, israel, db):
 
 @pytest.mark.parametrize("country", ["US", ""])
 def test_the_united_states_instance_and_the_two_market_site_are_unchanged(
-    client, settings, country
+    client, settings, country, drafts_hidden
 ):
     settings.BV_COUNTRY = country
     assert bare(client, HEBREW_BROWSER)["Location"] == "/en/"
@@ -59,7 +64,7 @@ def test_the_united_states_instance_and_the_two_market_site_are_unchanged(
     assert markets.default_language("IL") == "en"
 
 
-def test_only_the_flag_lets_a_draft_stand_in(client, israel, monkeypatch):
+def test_only_the_flag_lets_a_draft_stand_in(client, israel, monkeypatch, drafts_hidden):
     monkeypatch.setitem(markets.config()["markets"]["IL"], "default_may_be_draft", False)
     assert bare(client, HEBREW_BROWSER)["Location"] == "/en/"
     assert menu(client, "/en/") == ["en"]

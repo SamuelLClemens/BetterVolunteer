@@ -4,7 +4,7 @@ from django.conf import settings
 from django.urls import reverse, translate_url
 from django.utils.translation import get_language, get_language_info
 
-from . import countries, flags, installable, markets, release, seo
+from . import countries, flags, installable, languages, markets, release, seo
 from .launch import gates_for
 from .nav import ACCOUNT_MENU, context_of, current, existing, items_for, next_query, track_of
 
@@ -27,13 +27,14 @@ def shell(request):
     )
     market = markets.of(request)
     alternates = []
-    # The menu offers the market's live languages (and this page's own when it is live); a draft language is never listed.
+    # The menu offers the market's languages first, then every other one while `menu_drafts` is on (data/languages.json).
     for code in markets.menu_languages(market, get_language() or "en"):
         info = get_language_info(code)
         alternates.append(
             {
                 "code": code,
-                "name": info["name_local"],
+                "name": info["name_local"][:1].upper() + info["name_local"][1:],
+                "live": languages.is_live(code),
                 "dir": "rtl" if info["bidi"] else "ltr",
                 "url": translate_url(path, code),
                 "flag": flags.flag_for(code),
@@ -75,6 +76,14 @@ def shell(request):
         "card_member": member,
         "card_url": reverse("core:card") if member else "",
         "alternates": alternates,
+        # The menu says which languages a person has checked; "" once every listed one is live.
+        "reviewed_names": ", ".join(entry["name"] for entry in alternates if entry["live"])
+        if not all(entry["live"] for entry in alternates)
+        else "",
+        # A page in a draft language says so, with a link to the same page in English (owner, 2026-11-19).
+        "draft_english_url": ""
+        if languages.is_live(get_language() or "en")
+        else translate_url(path, languages.SOURCE_LANGUAGE),
         "market": market,
         "site_country": markets.name(
             market

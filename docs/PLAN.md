@@ -1461,3 +1461,6 @@ Expected average (ESTIMATED): today 6.6; code only: about 7.8; with every owner 
 - BV-FIND3: the search box and filters on Find take less height on a phone. Done: first result at or under 560 px at 375 px.
 - BV-REW2: Rewards and My hours in pages, the next three levels first. Done: Rewards under 4,000 px at 375 px for a level 16 member.
 - BV-WARM1: a small first moment after the first verified day, before 8 hours. Done: a new member sees it at 375 px.
+- BV-LANG1 (built, PR in `git log`): all ten languages in the flag menu, a flag for each (Arabic: the globe), the machine translation notice on every draft page, and a header that fits in each. Owner decisions, 2026-12-17: every language is shown in every country (this replaces the offer per country of 2026-11-19), and no language becomes live by it.
+- BV-HOME2 (next; brief, 2018 wording and council result in `docs/HOME-COPY.md`): the home page in the voice of the first site, "Amplify Your Altruism", the crowd visible, the mascot large. Stacked on the local branch `feat/hero-parallax`.
+- BV-LANG2 (after BV-HOME2, so that no text is translated twice): Vietnamese, Tagalog, Korean, Ukrainian and Amharic (owner, 2026-12-17), about 26,000 strings (ESTIMATED: 5 times 5,232). Amharic needs a font decision. Done: each at 100%, in the menu with the notice.

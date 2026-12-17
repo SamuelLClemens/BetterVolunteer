@@ -130,9 +130,10 @@ def test_a_page_in_a_language_that_is_not_live_says_noindex_and_offers_no_versio
     assert head.meta["og:title"]  # a shared link still has its preview
     live = client.get("/en/")
     assert "X-Robots-Tag" not in live and Head(live.content.decode()).meta.get("robots") is None
-    html = live.content.decode()
+    # the menu in the body may list a draft (test_language_menu.py); the tags search engines read never do
+    tags = live.content.decode().split("</head>")[0]
     for code, _name in settings.LANGUAGES:
-        assert (f'href="/{code}/"' in html) == (code == "en")  # a draft language is in no menu
+        assert languages.is_live(code) == (f"/{code}/" in tags)
 
 
 def test_a_page_that_is_not_there_carries_no_canonical_link_language_versions_or_preview(client):

@@ -363,12 +363,24 @@ msgstr "Actuellement en ligne : %(names)s. Pour tous les autres pays : pas encor
 
 #: apps/core/templates/core/_update.html
 msgid "Updating, one moment."
-msgstr "Mise à jour en cours, un instant."
+msgstr "Mise à jour, un instant."
 
 #: apps/core/templates/core/_update.html
 msgid "Updating the page now."
-msgstr "Mise à jour de la page en cours."
+msgstr "La page se met à jour."
 
 #: apps/core/templates/core/_country_links.html
 msgid "Go to the %(name)s site"
 msgstr "Aller au site : %(name)s"
+
+#: apps/core/templates/core/_draft_notice.html
+msgid "This page is a machine translation. If it differs from the English, the English is correct."
+msgstr "Cette page est une traduction automatique. En cas de différence avec l'anglais, c'est le texte anglais qui est correct."
+
+#: apps/core/templates/core/_draft_notice.html
+msgid "Read this page in English"
+msgstr "Lire cette page en anglais"
+
+#: apps/core/templates/core/_lang_switcher.html
+msgid "Machine translations, except: %(languages)s."
+msgstr "Traductions automatiques, sauf : %(languages)s."

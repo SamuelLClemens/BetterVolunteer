@@ -1,0 +1,3 @@
+{# The machine-translation notice (owner, 2026-11-19): on every page in a draft language, in that language, with the same page in English; gone once the language is live in data/languages.json. #}
+{% load i18n %}
+{% if draft_english_url %}<p class="draft-notice" role="note">{% translate "This page is a machine translation. If it differs from the English, the English is correct." %} <a href="{{ draft_english_url }}" hreflang="en">{% translate "Read this page in English" %}</a></p>{% endif %}

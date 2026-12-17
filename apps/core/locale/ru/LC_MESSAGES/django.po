@@ -363,12 +363,24 @@ msgstr "Сейчас работают: %(names)s. Все остальные ст
 
 #: apps/core/templates/core/_update.html
 msgid "Updating, one moment."
-msgstr ""
+msgstr "Обновляем, один момент."
 
 #: apps/core/templates/core/_update.html
 msgid "Updating the page now."
-msgstr ""
+msgstr "Страница обновляется."
 
 #: apps/core/templates/core/_country_links.html
 msgid "Go to the %(name)s site"
 msgstr "Перейти на сайт: %(name)s"
+
+#: apps/core/templates/core/_draft_notice.html
+msgid "This page is a machine translation. If it differs from the English, the English is correct."
+msgstr "Эта страница переведена автоматически. Если перевод расходится с английским текстом, верным считается английский."
+
+#: apps/core/templates/core/_draft_notice.html
+msgid "Read this page in English"
+msgstr "Читать эту страницу на английском"
+
+#: apps/core/templates/core/_lang_switcher.html
+msgid "Machine translations, except: %(languages)s."
+msgstr "Машинный перевод, кроме: %(languages)s."
