@@ -31,7 +31,7 @@ An entry leaves only when it ships (note the PR) or the owner drops it in words.
   - Real-app link preview check (WhatsApp, Facebook, LinkedIn) of a shared page: only a code comment in `apps/core/crawlers.py`. Owner step on a real phone.
   - Unverified funding routes (cloud credit programmes, nonprofit software discount programmes, the next volunteer-generation grant date): no record in the repository. Owner-side research, not a build slice.
   - One staff view for the profile, image and message report queues: no slice records it. Idea.
-  - Checked and already done, so not added: Find excludes hidden proposals (`apps/nearme/find/query.py`), the voucher test name (`apps/benefits/tests/test_voucher.py`), the passkey start limit gap (`docs/OPS.md`), the sample-shots image fix (it uses `scripts/shot.py`).
+  - Checked and already done, so not added: Find excludes hidden proposals (`apps/nearme/find/query.py`), the voucher test name (`apps/benefits/tests/test_voucher.py`), a security hardening item, detail kept private (see private reports), the sample-shots image fix (it uses `scripts/shot.py`).
   - Not verified, so not added: a sticky map covering "How it works" on `/en/opportunities/` at 1280 px. Check on the real screen first.
 
 
@@ -71,8 +71,8 @@ Source: the workspace harvest files of 2026-12-12 and 2026-12-14 (items the read
 - [UNDONE] Stale passkey sentences in docs/OPS.md and docs/MASTER-PLAN.md section 6.4 conflict with item 99 | session local_d399158d-95be-40fa-909f-4f149ec448ae | NOT RECORDED as a fix (no grep hit for a correction; the conflict is stated only in the session report). Status: UNSURE.
 - [UNDONE] Unverified funding routes: a $2,000 Google Cloud credit, Goodstack, TechSoup, the Google Cloud bill, europe-west1 storage rate, next Volunteer Generation Fund date | session local_d29695eb-9e61-4aa2-9eb0-080d85629942 | NOT RECORDED in docs (no hit for "Google Cloud credit" or "TechSoup"). Filing pack outside the repo was not checked.
 - [OWNER-WAIT] Owner asked which GitHub product to fund and how to avoid the limit next month; answer to Q6 (work not needing GitHub) | session local_a594c3a0-33d5-4e26-af57-f3278d911fce | Q6 NOT RECORDED as a list in docs. Other answers: UNSURE.
-- [UNDONE] Find which quota or metric consumed the allowance and reduce it | session local_f82b74d8-b63c-4437-96b0-9ec362ac6c31 | NOT RECORDED
-- [UNDONE] Fresh US backup (newest dates from 2026-11-26) and re-run of the US deploy by hand, then smoke test of US and Israeli hosts | session local_f27f8ba8-3e61-46ae-a329-c5022a0bbe56 | NOT RECORDED
+- [UNDONE] Operations item, detail kept private (see private reports) | session local_f82b74d8-b63c-4437-96b0-9ec362ac6c31 | NOT RECORDED
+- [UNDONE] Operations item, detail kept private (see private reports) | session local_f27f8ba8-3e61-46ae-a329-c5022a0bbe56 | NOT RECORDED
 - [UNDONE] Live check of /en/find/ after the database recovers (expected HTTP 200) | session local_f82b74d8-b63c-4437-96b0-9ec362ac6c31 | NOT RECORDED
 - [OWNER-WAIT] Decision on PR 248 (payment scaffold) which merged before the owner chose; offer of a revert PR so payment scaffolding stays out of main until entity and payment review | session local_fbbf48f0-58d5-46b9-80d8-54ce2166fec7 | NOT RECORDED
 - [UNDONE] Translate the 13 new avatar-builder strings (catalogues carry the English text only) and the new C10b strings | session local_f27f8ba8-3e61-46ae-a329-c5022a0bbe56 | NOT RECORDED

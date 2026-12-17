@@ -1258,7 +1258,7 @@ Still open for the owner: Hebrew from draft to live (`/he/` is `noindex` until t
 - SB1 and SB1b private online test site, sandbox seed and cost gate: `docs/MASTER-PLAN.md`, `docs/OPS.md` ("Cost gate"); PR 270 merged, cloud steps are the owner's.
 - B7a and B7b design system v3 and looks: `docs/SESSION-BOARD.md` (look A chosen, B6); the unfinished look-and-feel files are kept as local branch `wip/b7a-design-v3-recovered`.
 - CI1 CI speed: `docs/HANDOFF.md`, `docs/OPS.md` (daily deploy, Actions minutes); `ci/cut-minutes` is an unmerged local branch.
-- SR1 to SR3 alerts, backups and smoke before traffic: `docs/OPS.md`, `docs/HANDOFF.md` (SR3 live; SR1 and SR2 are files only).
+- SR1 to SR3 alerts, backups and smoke before traffic: `docs/OPS.md`, `docs/HANDOFF.md` (SR3 live; state of SR1 and SR2 kept private).
 - RH1 owner test round: `docs/RH1-OWNER-TEST.md`. Seed research: `docs/SEED-RESEARCH-2026-12.md`. Opportunity feed (PR 271) and Israeli sources: `apps/events/NOTES.md`, `docs/HANDOFF.md`.
 
 - Owner answers of 2026-12-04: BZ6 `cash_yearly_cap` stays unset (gift cards and drawn gift cards stay refused) until the owner gives USD and ILS figures; Hebrew goes live only after a named native reader signs it off (item 44; the owner names the person, then the review sheet is prepared). Legal items: recorded as owner decisions, never as legal answers; this organisation's standing rule still sends legal questions to Omer Hanegbi or Omri Siri.
@@ -1362,7 +1362,7 @@ Already merged this week (not planned again): BV-UI4, UI6, UI7, UI8, UI9, UI10, 
 | C2 Accessibility | 10 | 10 | None |
 | C3 Headers | 10 | 10 | None |
 | C4 Privacy and secrets | 6 | 9 | Visit counter notice is a DRAFT; no dependency update bot yet |
-| C5 Updates, no data loss | 7 | 9 | No real-phone proof, no alerts, no restore drill |
+| C5 Updates, no data loss | 7 | 9 | No real-phone proof; operations item, detail kept private (see private reports) |
 | C6 Layout 375 px | 8 | 9 | Live site not driven at 375 px; six older defects open |
 | C7 Content | 3 | 9 | 108 feature switches are OFF |
 | C8 Translations | 1 | 9 | 9 draft languages, no native reader |
@@ -1388,7 +1388,7 @@ Model: Sonnet medium unless the row says otherwise. Every slice is proven at 375
 | 5 | BV-M3 (new, measuring) | Seconds, Back, deep link, wrong input on the live site; real-browser network log against the privacy draft; 3-source check of public claims | C11 8 to 9, C16 7 to 8 | `docs/MEASURE-<date>.md` holds the numbers | S | no |
 | 6 | BV-DEP1 (new; owner said yes) | Dependency update bot; verify PR 351 (Django and cryptography) | C4 6 to 7, C13 7 to 8, C14 | Bot config merged; outdated count under 5 of 50 | S | no |
 | 7 | BV-C13 (new), AU5, AU6, AU7 | Remove counted dead code and duplicates; one time-zone helper; unused routes | C13 8 to 9 | Dead-code count 0 in the dated report | M | no |
-| 8 | BV-S14 (new) | Every link and stored value checked before use; sign-in proof test; passkey-start limit | C14 7 to 9 | Fuzz test of each value passes in CI | M | no |
+| 8 | BV-S14 (new) | Sign-in proof test; security hardening item, detail kept private (see private reports) | C14 7 to 9 | Tests named in the private report pass in CI | M | no |
 | 9 | BV-L6 (new), AU4 | Drive the live site at 375 px; fix the six older defects, the `/businesses/` small taps, dark theme at 1280 and right-to-left | C6 8 to 9 | Live run: 0 overlaps, 0 taps under 44 px | M | no |
 | 10 | BVA-02 | Re-measure Lighthouse and CORP after the new look | C1 held at 10 | 4 runs, median 90 or more | S | no |
 | 11 | BV-TRUST1, TRUST2, TRUST3, BV-VOICE1, BV-SEP2 | Trust lines, gentler wording, country separation | C16 8 to 9, C12 | Per council report, each on the real screen | M each | owner desk items in the council report |
@@ -1396,7 +1396,7 @@ Model: Sonnet medium unless the row says otherwise. Every slice is proven at 375
 | 13 | BV-SW1 (new) | One table of the 108 switches: "can go on now", "needs your content", "needs counsel" | C7 3 to 5 once marked | Table in `docs/`; owner marks each group | S | yes: mark the table |
 | 14 | BV-E2E-LOCAL (new) | Local browser test writes a dated proof file before each push | C9 8 to 9 | Guard fails a push without a proof file under 24 h old | S | no |
 | 15 | BV-PHONE | Real-phone update proof, 5 steps | C5 7 to 8 | Owner answers "worked" | S | yes |
-| 16 | SR1, SR2, backup schedule, restore drill, editor role | Alerts, backups, restore, least privilege | C5 8 to 9, C14 | Alert test arrives; restore drill log dated | M | yes: a yes per live write |
+| 16 | SR1, SR2 and a hardening step | Security hardening item, detail kept private (see private reports) | C5 8 to 9, C14 | Done criteria in the private report | M | yes: a yes per live write |
 | 17 | BV-VISIT (new id) | Visit counter notice signed or counter removed | C4 7 to 9 | Live text matches the network log | S | yes; wording to counsel |
 | 18 | AU3, BVA-09, T2 | 144 Hebrew strings, zh-Hans, native review of 9 languages | C8 1 to 9 | Signed one-page brief per language | S each (Haiku low drafts) | yes: name readers |
 | 19 | BV-LEGAL (new id) | The 91 legal items in one grouped message for counsel | C10 2 to 9 | Each item has an answer and a date | M | counsel |
@@ -1420,7 +1420,7 @@ Model: Sonnet medium unless the row says otherwise. Every slice is proven at 375
 ### 4. Owner list
 
 1. Do the 5-step phone check after the next deploy.
-2. Say yes, one at a time, to: replace the Compute Engine editor role, alerts SR1 and SR2, backup schedule, restore drill.
+2. Say yes, one at a time, to: the cloud steps on the owner desk (security hardening item, detail kept private (see private reports)).
 3. Mark the switch table (BV-SW1): which groups go on now.
 4. Give the About and Contact text and the content the switches need.
 5. Name a native reader for each of the 9 languages.
@@ -1450,5 +1450,5 @@ Expected average (ESTIMATED): today 6.6; code only: about 7.8; with every owner 
 - BV-A11Y-T (from `docs/DESIGN-AUDIT-2026-12-16.md`, findings F1, F2, F3, F9, F12): tap targets on org-page contact links, Find "Next volunteer day" links, map attribution links, calendar day numbers and chips at 1280 px (32 px and 22 px high in the BV-L6 measurement), the "988" link; extend `scripts/tap_audit.py` to the 24 px WCAG floor as a guard. Done: live run 0 taps under 24 px everywhere, and under 44 px on the pages BV-L6 measured.
 - BV-CI3 shipped (PR 376, 2026-12-15): a push to `main` reuses the merged pull request's green guards run when the file tree is identical (`scripts/reuse_guards.py`). Measured on the first push run: reuse job 8 s, guards skipped. Open: owner turns on GitHub branch protection "require branches to be up to date before merging", otherwise a behind branch gets the full run.
 - BV-L6 shipped (PR 378): waiting-list "remove your address" link 44 px. The calendar taps left in BV-A11Y-T. Re-check live after the next deploy (English and Hebrew, light and dark, 375 and 1280 px, GoatCounter hosts blocked).
-- BV-OPS-NEON (2026-12-16, URGENT, owner): the US Neon project answered "exceeded the quota" at 13:30Z; backup of 13:29Z failed (execution bv-backup-k7bkr) and `/en/find/` returned 500. Re-measure `/en/find/` and rerun the backup by the documented workflow only after the owner clears the limit. Then decide a standing alert on database quota (SR1 and SR2 cover alerts).
+- BV-OPS-NEON (2026-12-16, owner): operations item, detail kept private (see private reports).
 - BV-DEP1 follow-up: Dependabot PRs 372 to 375 opened on the first run (2026-12-15) and are green; merge needs the owner's allow in the session. Observe the second Monday run.

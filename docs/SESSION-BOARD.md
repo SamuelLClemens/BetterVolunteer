@@ -15,8 +15,8 @@ Owner only (no session does these):
 - Hebrew live after native review (item 44); country split deploy (item 85).
 - Send the open legal items to Omri Siri (`docs/LEGAL-DECISIONS.md`, `docs/COUNSEL-LIST.md`); legal questions go to Omer Hanegbi or Omri Siri.
 - Entity filing (`docs/ENTITY.md`); About and Contact content (`data/about.json`).
-- Replace the default Compute Engine service account's editor role; load balancer before public launch with `ALLAUTH_TRUSTED_PROXY_COUNT` +1 in the same PR; real email send proof from `/admin/waitlist/entry/`.
-- Plan v2 questions 171-173, 179-181, 187-188, 194-196, 204-207, 218-222; staff password or passkey decision; SR1/SR2 Cloud Scheduler jobs, alerts and restore drill.
+- Security hardening item, detail kept private (see private reports); load balancer before public launch; real email send proof from `/admin/waitlist/entry/`.
+- Plan v2 questions 171-173, 179-181, 187-188, 194-196, 204-207, 218-222; staff password or passkey decision; SR1 and SR2 (operations item, detail kept private (see private reports)).
 
 ## Branches (list only; nothing deleted without the owner's approval)
 - Gone: `origin/docs/legal-interview-unmerged` and `docs/legal-interview-s6` no longer exist on origin (deleted 2026-12-02). Checked 2026-12-04: PLAN item 109 and its follow-ups (a) to (c) and follow-up 2 are on `main`; a hand check of the seven records against them found no copy of the branch to compare.

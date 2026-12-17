@@ -59,7 +59,7 @@ Open this file when a slice changes this feature, and add the notes for a new sl
 - The saved Donate choice is read for the member's current level (`choices.effective(picks, switch, st.level)`), not for an offer's kind: there is no mapping from a level's benefit to an offer, so the owner may want one before the switch is ON.
 - First access still passes the whole gate (Active, level, area, limits; item 161a): a nominated member who is not Active is not helped.
 - No email or notice tells a member about a nomination: it shows on their Rewards page only (a notice is slice E4's). A partner sees only the name of a member who accepted; a waiting request shows as a count.
-- `referral.offer` answers every address alike and has no rate limit beyond `open_limit` unanswered requests for each partner; add `apps/waitlist/throttle.py`-style limits if abuse appears.
+- `referral.offer` answers every address alike and holds each partner to `open_limit` unanswered requests; security hardening item, detail kept private (see private reports).
 - `pool.allocate_pool` reads each candidate's gate for each offer with donated units, as `allocate` does: batch the reads before members reach the thousands. `engine.run` still does not isolate one offer that raises.
 - Money is untouched: `money_donations_open` stays false, and Donate in the menus still waits for DN1 (item 153).
 - Strings: the G6 strings are extracted (`i18n.py extract benefits rewards`) and untranslated in every draft language. The Rewards card keeps its old sentence while the pool is off.
