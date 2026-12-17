@@ -48,6 +48,14 @@ def he_live(monkeypatch):
     monkeypatch.setattr(languages, "statuses", lambda: live)
 
 
+@pytest.fixture
+def drafts_hidden(monkeypatch):
+    """`menu_drafts` OFF (the rollback in data/languages.json): the menu lists live languages only."""
+    from apps.core import languages
+
+    monkeypatch.setattr(languages, "menu_drafts", lambda: False)
+
+
 @pytest.fixture(autouse=True)
 def _two_market_bridge(request, monkeypatch):
     """BV-SEP1: data/bridge.json ships `door_only` ON (the United States site has no country switch). Most tests were written for the two-market site and its switch, so they run with it OFF unless the test is marked `shipped_bridge`."""

@@ -60,6 +60,7 @@
 <body{% if nav_bar %} class="has-bar"{% endif %} data-track="{{ track }}" data-release="{{ release }}" data-card-member="{{ card_member }}" data-card-url="{{ card_url }}">
   <a class="skip-link" href="#main">{% translate "Skip to content" %}</a>
   {% include "core/_header.html" %}
+  {% include "core/_draft_notice.html" %}
   {% include "core/_messages.html" %}
   <main id="main" tabindex="-1" class="{% block main_class %}{% endblock %}">{% block content %}{% endblock %}</main>
   {% include "core/_footer.html" %}

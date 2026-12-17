@@ -367,8 +367,20 @@ msgstr "正在更新，请稍候。"
 
 #: apps/core/templates/core/_update.html
 msgid "Updating the page now."
-msgstr "正在更新页面。"
+msgstr "页面正在更新。"
 
 #: apps/core/templates/core/_country_links.html
 msgid "Go to the %(name)s site"
 msgstr "前往%(name)s网站"
+
+#: apps/core/templates/core/_draft_notice.html
+msgid "This page is a machine translation. If it differs from the English, the English is correct."
+msgstr "本页面为机器翻译。如与英文版本有出入，以英文版本为准。"
+
+#: apps/core/templates/core/_draft_notice.html
+msgid "Read this page in English"
+msgstr "阅读本页面的英文版"
+
+#: apps/core/templates/core/_lang_switcher.html
+msgid "Machine translations, except: %(languages)s."
+msgstr "机器翻译，以下语言除外：%(languages)s。"

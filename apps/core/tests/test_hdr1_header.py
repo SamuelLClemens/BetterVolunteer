@@ -60,10 +60,10 @@ def _button(html):
 
 
 def test_a_language_without_a_flag_shows_the_globe_and_its_code(client):
-    html = client.get("/es/").content.decode()
+    html = client.get("/ar/").content.decode()
     button = _button(html)
     assert "<img" not in button and 'class="flag"' not in button and "#i-globe" in button
-    assert "<span>ES</span>" in button
+    assert "<span>AR</span>" in button
 
 
 def test_the_flag_choice_is_one_table():

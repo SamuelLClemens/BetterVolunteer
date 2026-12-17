@@ -367,8 +367,20 @@ msgstr "Atualizando, um momento."
 
 #: apps/core/templates/core/_update.html
 msgid "Updating the page now."
-msgstr "Atualizando a página agora."
+msgstr "A página está sendo atualizada."
 
 #: apps/core/templates/core/_country_links.html
 msgid "Go to the %(name)s site"
 msgstr "Ir para o site: %(name)s"
+
+#: apps/core/templates/core/_draft_notice.html
+msgid "This page is a machine translation. If it differs from the English, the English is correct."
+msgstr "Esta página é uma tradução automática. Se houver diferença em relação ao inglês, o texto em inglês é o correto."
+
+#: apps/core/templates/core/_draft_notice.html
+msgid "Read this page in English"
+msgstr "Ler esta página em inglês"
+
+#: apps/core/templates/core/_lang_switcher.html
+msgid "Machine translations, except: %(languages)s."
+msgstr "Traduções automáticas, exceto: %(languages)s."

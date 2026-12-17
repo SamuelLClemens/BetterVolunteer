@@ -367,8 +367,20 @@ msgstr "अपडेट हो रहा है, एक क्षण।"
 
 #: apps/core/templates/core/_update.html
 msgid "Updating the page now."
-msgstr "अभी पृष्ठ अपडेट हो रहा है।"
+msgstr "पृष्ठ अभी अपडेट हो रहा है।"
 
 #: apps/core/templates/core/_country_links.html
 msgid "Go to the %(name)s site"
 msgstr "%(name)s की साइट पर जाएँ"
+
+#: apps/core/templates/core/_draft_notice.html
+msgid "This page is a machine translation. If it differs from the English, the English is correct."
+msgstr "यह पृष्ठ मशीन द्वारा अनुवादित है। यदि यह अंग्रेज़ी से अलग है, तो अंग्रेज़ी पाठ सही है।"
+
+#: apps/core/templates/core/_draft_notice.html
+msgid "Read this page in English"
+msgstr "यह पृष्ठ अंग्रेज़ी में पढ़ें"
+
+#: apps/core/templates/core/_lang_switcher.html
+msgid "Machine translations, except: %(languages)s."
+msgstr "मशीनी अनुवाद, इन्हें छोड़कर: %(languages)s।"

@@ -1,4 +1,4 @@
-"""Which languages are live (slice L5a): the ones menus, hreflang and the sitemap offer. data/languages.json is the only source; live means fully translated and reviewed (docs/LAUNCH.md D3). Every other language stays reachable by its address with noindex."""
+"""Which languages are live (slice L5a): the ones hreflang and the sitemap offer, and the menus too unless `menu_drafts` lists the drafts beside them (owner, 2026-12-17). data/languages.json is the only source; live means fully translated and reviewed (docs/LAUNCH.md D3). Every other language stays reachable by its address with noindex."""
 
 from functools import cache
 
@@ -18,6 +18,12 @@ def statuses():
     return {code: entry["status"] for code, entry in entries.items()}
 
 
+@cache
+def menu_drafts():
+    """True while the language menu also lists the draft languages. It changes the menu only: a draft stays out of search and is never chosen for a visitor."""
+    return bool(data.load("languages").get("menu_drafts"))
+
+
 def live_languages():
     """The live language codes in the order of settings.LANGUAGES, so English comes first and is the default."""
     return tuple(code for code, _name in settings.LANGUAGES if statuses().get(code) == "live")
@@ -34,7 +40,7 @@ def draft_in(path):
 
 
 def from_browser(request):
-    """The first live language in the browser's list, or None. A draft language is never chosen for a visitor: they reach it only by its address."""
+    """The first live language in the browser's list, or None. A draft language is never chosen for a visitor: they reach it by the menu or by its address."""
     live = live_languages()
     for tag, _quality in parse_accept_lang_header(request.META.get("HTTP_ACCEPT_LANGUAGE", "")):
         try:
