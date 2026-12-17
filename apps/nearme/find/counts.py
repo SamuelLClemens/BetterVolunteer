@@ -45,6 +45,12 @@ def skills_shown(market):
     return total > 0 and named / total >= config.settings().skills_min_share
 
 
+def _offered(items, chosen):
+    """The values worth offering: one with no result is left out, unless it is already chosen (so it can be taken off)."""
+    kept = {chosen} if isinstance(chosen, str) else set(chosen or ())
+    return [item for item in items if item[2] or item[0] in kept]
+
+
 def facets(find, scope, with_skills):
     """{filter: [(value, label, count)]} for every filter the page draws. A filter's count leaves its own filter out, so a filter that is not in use shares its rows with all the other unused ones and they are counted in one query; each filter in use needs its own."""
 
@@ -76,5 +82,11 @@ def facets(find, scope, with_skills):
         named = _grouped(rows("skill"), RoleSkill, "skill", "role__event")
         out["skill"] = [(key, label, named.get(key, 0)) for key, label in skills.choices()]
     unplaced = not (find.online or find.near_on)
+    for name in [
+        n
+        for n in out
+        if n in ("commit", "length", "need", "part", "dow", "good", "lang", "cause", "skill")
+    ]:
+        out[name] = _offered(out[name], getattr(find, name, None))
     out["online"] = (rows() if unplaced else rows("online", "near")).filter(remote=True).count()
     return out

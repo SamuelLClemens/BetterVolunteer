@@ -116,3 +116,17 @@ def test_hebrew_page_keeps_the_same_parts(client, day):
         reverse("events:detail", kwargs={"pk": day.pk}).replace("/en/", "/he/")
     ).content.decode()
     assert 'dir="rtl"' in html and 'class="day-summary"' in html and 'class="fact-list"' in html
+
+
+def test_day_with_roles_gives_a_visitor_log_in_at_the_top_and_a_member_choose_a_role(
+    client, day, volunteer
+):
+    """BV-FIND2: the top button of a day with roles says what it does; a visitor is not sent down the page first."""
+    from apps.events.models import Role
+
+    Role.objects.create(event=day, name="Helper")
+    top = head(page(client, day))
+    assert "Log in to join" in top and "Choose a role" not in top
+    client.force_login(volunteer)
+    top = head(page(client, day))
+    assert 'href="#roles"' in top and "Choose a role" in top

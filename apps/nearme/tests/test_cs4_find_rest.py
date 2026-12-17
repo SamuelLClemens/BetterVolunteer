@@ -69,7 +69,10 @@ def test_the_other_choices_are_unchanged_and_the_hint_shows_only_when_chosen(cli
 def test_the_united_states_does_not_get_the_choice(client, cities, on):
     day(cities["austin"], "Austin pantry", ["food"], starts_at=at("America/Chicago", 6, 10))
     page = get(client, "US", dow="rest")
-    assert set(counts(page, "dow")) == {"weekday", "weekend"}
+    assert set(counts(page, "dow")) <= {
+        "weekday",
+        "weekend",
+    }  # a choice with no result is left out (BV-FIND2)
     assert titles(page) == ["Austin pantry"]  # an unknown value is dropped, so nothing is narrowed
     assert "Not on Shabbat" not in page.content.decode()
 
