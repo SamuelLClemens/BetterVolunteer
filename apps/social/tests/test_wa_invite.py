@@ -7,6 +7,7 @@ import pytest
 from django.urls import reverse
 from django.utils import timezone
 
+from apps.events.models import SignUp
 from apps.social import waconfig
 from apps.social.wa import address, day_invite, site_invite
 
@@ -110,7 +111,8 @@ def test_the_day_button_comes_after_the_facts_and_the_roles(client, org, wa_on):
     assert 'class="section wa-invite day-body"' in body
 
 
-def test_the_home_button_comes_after_now_and_next(client, volunteer, wa_on):
+def test_the_home_button_comes_after_now_and_next(client, volunteer, org, wa_on):
+    SignUp.objects.create(event=make_day(org), user=volunteer)
     client.force_login(volunteer)
     body = client.get(reverse("home:index")).content.decode()
-    assert body.index("Invite via WhatsApp") > body.index("Now")
+    assert body.index("Invite via WhatsApp") > body.index('id="next-title"')

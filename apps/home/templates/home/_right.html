@@ -19,7 +19,6 @@
     {% if home.community.people %}<ul class="home-people" aria-label="{% translate 'People you may have met' %}">{% for person in home.community.people %}<li class="home-person{% if person.level.number %} level-{{ person.level.number }}{% endif %}"><span class="avatar" title="{{ person.name }}"><span aria-hidden="true">{{ person.initials|default:"?" }}</span><span class="visually-hidden">{{ person.name }}</span></span></li>{% endfor %}</ul>
     <a class="home-link" href="{% url 'social:people' %}">{% translate "People you may have met" %}</a>
     {% elif home.community.on %}<p>{% translate "After a volunteer day beside someone who also has this turned on, and once your hours are verified, they appear here." %}</p>
-    <a class="home-link" href="{% url 'events:list' %}">{% translate "Find a volunteer day" %}</a>
     {% else %}<p>{% translate "Every volunteer day is a chance to meet neighbours who care about what you care about. Turn on People you may have met to see who you volunteered beside. It is off until you choose." %}</p>
     <a class="home-link" href="{% url 'social:people' %}#optin">{% translate "Choose who can find you" %}</a>
     {% endif %}

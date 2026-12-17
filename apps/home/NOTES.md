@@ -18,3 +18,7 @@ Moved out of `docs/HANDOFF.md` on 2026-11-05 so that no session reads it at star
 
 ## L9
 - Carried from L9: `/home/first-day/` (`home:first_day`, `firstday.days_for`) is where `accounts.services.after_join_url` sends a new member: up to 3 open days with room in `User.country` (else the visitor's market), days in `User.city` first, each a link to the day; with none, the promise to be told (notice and email, `notify:preferences`). `events/openings.py` and `manage.py notify_openings` make the `days_open` notice (`notify/daykinds.py`, once per place per member, members who joined in the last 90 days with no day joined): the go-live session schedules the command daily. Strings are in English; Hebrew is filled for this page.
+
+## BV-NEXT1
+- One filled button that fits the person, decided once in `services.next_step` (kinds `find`, `open`, `panel`): a day to check in to or out of now leaves it to the check-in panel; otherwise the next day joined, opened from the header; otherwise "Find a volunteer day". A new button on this page is `btn-outline`, or it goes through `next_step` (`tests/test_next_step.py` counts the filled ones).
+- The Now card is drawn only with a day today, the Next card only with a later day; with neither, one card says so, and a new member sees the welcome card alone. `joined_days` keeps a day with an open check-in until `checkin.LATE` after its end, so Check out stays at hand. `{% checkin_panel event state=... %}` takes the state already worked out. Nothing is stored in the browser.
