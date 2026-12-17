@@ -18,3 +18,8 @@
 - Empty state: `search.near(..., limit=3)` within 1,500 km, same market, plus `waitlist:join`.
 - MEASURED on local SQLite with 50,000 upcoming US days at the 3,000 biggest cities and 500 pledges, medians of 15: days 40 to 73 ms (Missoula 80 km 40, Austin 40 km 67, New York 80 km plus cause 73), Perks 2 to 8 ms, no-place days 31 ms, the whole page for New York 50 mi plus cause 83 ms. The real registry holds 0 days. No index on `Event` latitude: add one (country, latitude) if days pass about 200,000.
 - Not added: a menu link (nav is the owner's call, `apps/core/nav.py`).
+
+## BV-FIND3 (2026-12-17): the first result higher on a phone
+- Under 768 px the tabs (`.find-tabs`, in `folds.css`) keep to one row and scroll sideways when a language needs more room, as Material Design tabs do. They took two rows before. The first result on the made-up site, without its banner: 585 px before, about 545 px after (English, 375 px, with a small new gap around the count and the view buttons).
+- The machine translation notice of a draft language adds 75 to 118 px above the page; it is not part of this figure.
+- "Use my location" keeps its words on purpose: an icon alone would save one more row, but fewer people would know what it does.
