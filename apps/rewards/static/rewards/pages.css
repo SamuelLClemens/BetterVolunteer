@@ -1,0 +1,59 @@
+/* The Rewards page kept short on a phone (BV-REW2): group headings over the cards, the "How it works" fold of the Donate card, and tighter level cards in a narrow column (logical properties only, colours from tokens). */
+.reward-group {
+  margin-block: var(--s-6) 0;
+  font-size: var(--fs-3);
+}
+
+.donate-how summary {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--accent-text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.donate-how summary:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.donate-how[open] summary {
+  margin-block-end: var(--s-3);
+}
+
+@container section (max-width: 39.99rem) {
+  .path-list {
+    gap: var(--s-4);
+    margin-block-start: var(--s-4);
+  }
+
+  .reward {
+    gap: var(--s-2);
+    padding: var(--s-4);
+  }
+
+  .reward-art {
+    display: none; /* the badge and the lock line already say the fruit and the state */
+  }
+
+  .reward-choice-buttons .btn {
+    flex: 1 1 7.5rem;
+    padding-inline: var(--s-2);
+  }
+}
+
+/* This stylesheet loads on the Rewards page only: its sections sit closer together on a phone. */
+@media (max-width: 39.99rem) {
+  .section {
+    padding-block: var(--s-5);
+  }
+
+  .section + .section {
+    padding-block-start: 0;
+  }
+
+  .place-hours strong {
+    font-size: var(--fs-4);
+  }
+}

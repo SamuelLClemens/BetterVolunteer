@@ -5,7 +5,7 @@
 <div class="reward-body">
   {% if reward.state == "next" %}<p class="reward-tag">{% translate "Next to unlock" %}</p>{% endif %}
   {% include "levels/_badge.html" with level=reward.level locked=reward.locked %}
-  {% include "rewards/_benefits.html" with tier=reward.tier %}
+  {% include "rewards/_benefits.html" with tier=reward.tier heading="h4" %}
   {% if reward.locked %}{% blocktranslate trimmed asvar lock_label with number=reward.level.number fruit=reward.level.fruit_name %}Locked: reach {{ fruit }}, level {{ number }}{% endblocktranslate %}
   <p class="reward-state"><span role="img" aria-label="{{ lock_label }}">{% include "core/_icon.html" with name="lock" %}</span><span aria-hidden="true">{% translate "Locked" %}</span> <span class="reward-togo">{% blocktranslate trimmed with time=reward.minutes_to_go|duration %}{{ time }} still to go{% endblocktranslate %}</span></p>
   {% if reward.state == "next" %}<progress class="reward-progress" max="100" value="{{ reward.percent }}" aria-label="{% translate 'Progress to this reward' %}">{{ reward.percent }}%</progress>{% endif %}

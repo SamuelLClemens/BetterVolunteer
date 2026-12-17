@@ -2,12 +2,15 @@
 
 from dataclasses import dataclass
 
+from apps.core import paging
 from apps.levels import services as levels
 
 from . import choices
 from .catalog import Base, Tier, all_tiers, base
 
 FILTERS = ("all", "unlocked", "locked")  # the ?show= values; anything else shows all
+SOON = 3  # the next levels shown first, in the open
+PER_PAGE = 4  # unlocked benefits on one page, newest first (BV-REW2)
 
 
 @dataclass(frozen=True)
@@ -42,16 +45,28 @@ class Overview:
     membership: levels.Membership  # Active or not: the base discount is for Active members
     base: Base  # the flat discount for them
     donating: bool  # the Donate my benefits switch
+    pager: paging.Pager  # the unlocked benefits, newest first, for the page asked for
+    open_unlocked: bool = False  # the fold of unlocked benefits starts open: a page, or the Unlocked filter, was asked for
 
     @property
-    def visible(self):
-        """The benefits shown in the open: the unlocked ones and the next to unlock (slice L6a)."""
-        return tuple(reward for reward in self.rewards if reward.state != "locked")
+    def soon(self):
+        """The next three benefits still to unlock, shown first (the next one, then two locked)."""
+        return tuple(reward for reward in self.rewards if reward.locked)[:SOON]
 
     @property
     def folded(self):
-        """The locked benefits after the next one: the page folds them behind one control."""
-        return tuple(reward for reward in self.rewards if reward.state == "locked")
+        """The locked benefits after those three: the page folds them behind one control."""
+        return tuple(reward for reward in self.rewards if reward.locked)[SOON:]
+
+    @property
+    def unlocked(self):
+        """Every unlocked benefit on the page asked for, newest first."""
+        return self.pager.items
+
+    def page_for(self, level):
+        """The page of unlocked benefits that holds this level (its card keeps its place after a choice is saved)."""
+        order = [r.level.number for r in reversed(self.rewards) if not r.locked]
+        return paging.page_of(order.index(level), PER_PAGE) if level in order else 1
 
 
 def rewards_for(minutes, picks=None, switch=False):
@@ -77,7 +92,7 @@ def clean_filter(value):
     return value if value in FILTERS else "all"
 
 
-def overview(user, show="all"):
+def overview(user, show="all", page=None):
     """The member's own rewards: one read of their verified hours, then everything is worked out here."""
     standing, membership = levels.read(user)
     switch = choices.switch_is_on(user)
@@ -93,4 +108,22 @@ def overview(user, show="all"):
         "locked": len(everything) - len(unlocked),
     }
     upcoming = next((reward for reward in everything if reward.state == "next"), None)
-    return Overview(standing, show, tuple(shown), counts, upcoming, membership, base(), switch)
+    pager = paging.paginate(
+        reversed([reward for reward in shown if not reward.locked]),
+        page,
+        PER_PAGE,
+        {"show": show if show != "all" else ""},
+        "unlocked",
+    )
+    return Overview(
+        standing,
+        show,
+        tuple(shown),
+        counts,
+        upcoming,
+        membership,
+        base(),
+        switch,
+        pager,
+        bool(page) or show == "unlocked",
+    )

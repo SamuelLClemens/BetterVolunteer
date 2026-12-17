@@ -28,3 +28,6 @@ Moved out of `docs/HANDOFF.md` on 2026-11-05 so that no session reads it at star
 - `teamentry.enter` records hours a team member typed or scanned for a person who joined the day: verified at once, `decided_by` and the audit actor are the team member, sources "team" and "sheet" (`models.SOURCES`). Nothing here widens `services.log`; every limit applies.
 ## C16
 - C16 (volunteer's own hours file, with C14 waivers; `mydownload.py`, `hours:download`, link on `/hours/`, no switch: own data). The team's file was built earlier as L8b; legal item 479 asks about the nonprofit name and day title in the file.
+## BV-REW2 (2026-12-17): My hours in pages
+- `/hours/` shows the waiting entries in full (the rules keep them at 30 or fewer), then every other entry, newest first, ten to a page (`views.PER_PAGE`, `?page=`, `core/_pager.html`, links jump to `#history`). The old cut at 100 entries is gone: a member with 160 entries could not see 60 of them; now every entry is on exactly one page (`tests/test_rew2_pages.py`). The Verified and Not counted headings stay, each shown only when its page holds such entries.
+- Measured at 375 px for a member with 160 verified entries: 29,048 px before, 4,662 px after (with the 125 px sandbox banner).

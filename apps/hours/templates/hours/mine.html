@@ -2,7 +2,7 @@
 {% extends "core/base.html" %}
 {% load i18n static hours mascot %}
 {% block title %}{% translate "My hours" %} · {{ block.super }}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'hours/hours.css' %}"><link rel="stylesheet" href="{% static 'checkin/checkin.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'hours/hours.css' %}"><link rel="stylesheet" href="{% static 'checkin/checkin.css' %}"><link rel="stylesheet" href="{% static 'core/pager.css' %}">{% endblock %}
 {% block content %}
 <section class="page-head for-volunteers" aria-labelledby="page-title">
   <p class="eyebrow">{% translate "Hours" %}</p>
@@ -38,6 +38,7 @@
   <ul class="cards">{% for entry in pending %}{% include "hours/_entry.html" %}{% endfor %}</ul>
 </section>{% endif %}
 
+<div id="history">
 {% if verified %}<section class="section" aria-labelledby="verified-title">
   <h2 id="verified-title">{% translate "Verified" %}</h2>
   <ul class="cards">{% for entry in verified %}{% include "hours/_entry.html" %}{% endfor %}</ul>
@@ -47,6 +48,8 @@
   <h2 id="other-title">{% translate "Not counted" %}</h2>
   <ul class="cards">{% for entry in other %}{% include "hours/_entry.html" %}{% endfor %}</ul>
 </section>{% endif %}
+{% if pager.paged %}<div class="section">{% translate "Pages of earlier hours" as pager_label %}{% include "core/_pager.html" with pager=pager label=pager_label %}</div>{% endif %}
+</div>
 
 {% if noted %}<section class="section" aria-labelledby="noted-title">
   <h2 id="noted-title">{% translate "Self-reported at nonprofits that have not joined" %}</h2>

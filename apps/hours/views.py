@@ -9,7 +9,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from apps.checkin import recover
-from apps.core import markets
+from apps.core import markets, paging
 from apps.events.models import Event
 from apps.orgs.services import RuleError
 
@@ -17,20 +17,19 @@ from . import automatic, find, selfreport, services
 from .forms import LogForm
 from .models import HourEntry
 
-SHOWN = 100
+PER_PAGE = 10  # entries on one page of My hours, apart from the waiting ones
 
 
 @require_safe
 @login_required
 @never_cache
 def mine(request):
-    """Totals first, then days waiting for hours, then every entry grouped by what happened to it."""
-    entries = list(services.of_user(request.user)[:SHOWN])
-    groups = {
-        "pending": [e for e in entries if e.status == "pending"],
-        "verified": [e for e in entries if e.status == "verified"],
-        "other": [e for e in entries if e.status in ("declined", "withdrawn", "corrected")],
-    }
+    """Totals first, then days waiting for hours, then the waiting entries (the rules keep them few), then every other entry in pages of ten, newest first (BV-REW2)."""
+    mine_all = services.of_user(request.user)
+    pager = paging.paginate(
+        mine_all.exclude(status="pending"), request.GET.get("page"), PER_PAGE, fragment="history"
+    )
+    pending = list(mine_all.filter(status="pending"))
     context = {
         "totals": services.totals_for_user(request.user),
         "to_log": services.days_to_log(request.user),
@@ -40,8 +39,11 @@ def mine(request):
                 user=request.user, status="pending", corrects__isnull=False
             ).values_list("corrects_id", flat=True)
         ),  # verified entries with a correction waiting (H3)
-        "entries": entries,
-        **groups,
+        "entries": pending or pager.total,
+        "pending": pending,
+        "pager": pager,
+        "verified": [e for e in pager.items if e.status == "verified"],
+        "other": [e for e in pager.items if e.status != "verified"],
     }
     return render(request, "hours/mine.html", context)
 
