@@ -16,6 +16,6 @@
     <p class="cv-check"><label><input type="checkbox" name="online" value="1"{% if find.online %} checked{% endif %}> {% translate "Online only" %}</label></p>
     {% if skills_all %}<details class="cv-skills"{% if find.skill %} open{% endif %}><summary>{% translate "Skills" %}</summary><fieldset><legend class="visually-hidden">{% translate "Skills" %}</legend>
     <ul class="cv-legend">{% for key, label, checked in skills_all %}<li><label><input type="checkbox" name="skill" value="{{ key }}"{% if checked %} checked{% endif %}> {{ label }}</label></li>{% endfor %}</ul></fieldset></details>{% endif %}
-    <button class="btn" type="submit">{% translate "Search" %}</button>
+    <button class="btn btn-primary" type="submit">{% translate "Search" %}</button>
   </form>
 </section>

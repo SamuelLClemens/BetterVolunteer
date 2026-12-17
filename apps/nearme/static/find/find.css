@@ -41,6 +41,26 @@
   margin-block-start: var(--s-2);
 }
 
+/* The page head of Opportunities: the calendar button sits beside the title from a tablet up (BV-LAYOUT-F, F7). */
+@media (min-width: 640px) {
+  .find-head-page {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+  }
+
+  .find-head-page p {
+    margin: 0;
+  }
+}
+
+/* The location note stays out of the card until the script writes into it, so no empty band shows (F6). */
+.find-where .help:empty {
+  display: none;
+}
+
 .find-near {
   flex: 1;
   min-inline-size: 0;
