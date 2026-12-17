@@ -29,7 +29,7 @@
   align-items: center;
   gap: var(--s-3);
   min-block-size: 44px;
-  min-inline-size: 0;
+  min-inline-size: 44px;
   margin-inline-end: auto;
   color: inherit;
   text-decoration: none;
@@ -47,10 +47,6 @@
 
 /* Where Log in shows in the bar (phones and tablets): slimmer buttons, and the name gives way before the logo does. */
 @media (max-width: 767px) {
-  .brand {
-    min-inline-size: 44px;
-  }
-
   .topbar .btn {
     padding-inline: var(--s-3);
   }

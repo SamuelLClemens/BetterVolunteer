@@ -653,10 +653,6 @@ msgstr "من أين تبدأ؟"
 msgid "Become one of the first local partners"
 msgstr "كن من أوائل الشركاء المحليين"
 
-#: apps/pages/templates/pages/home.html
-msgid "Be among the first volunteers"
-msgstr "كن من أوائل المتطوعين"
-
 #: apps/pages/templates/pages/nonprofits.html
 msgid "Bring your nonprofit in early"
 msgstr "أشرك منظمتك غير الربحية مبكرًا"
@@ -672,10 +668,6 @@ msgstr "يؤكد ساعاتكم تسجيل حضوركم والمنظِّم."
 #: apps/pages/templates/pages/_how.html
 msgid "Level up"
 msgstr "ارتقوا بمستواكم"
-
-#: apps/pages/templates/pages/_how.html
-msgid "Your hours carry you up the levels, and local businesses say thank you."
-msgstr "ترفعكم ساعاتكم عبر المستويات، وتقول لكم الشركات المحلية شكرًا."
 
 #: apps/pages/templates/pages/_offer.html
 msgid "Your cashier scans the card with any phone, or types its code, and records the discount. Adding the purchase total is optional."
@@ -720,22 +712,6 @@ msgstr "أخبرونا عن نشاطكم التجاري، وسنراسلكم ب�
 #: apps/pages/templates/pages/contact_thanks.html
 msgid "We got your message and will reply by email."
 msgstr "وصلتنا رسالتكم وسنرد عليكم بالبريد الإلكتروني."
-
-#: apps/pages/templates/pages/home.html
-msgid "Volunteer near you. Local businesses say thank you."
-msgstr "تطوّعوا قرب مكانكم. والشركات المحلية تقول لكم شكرًا."
-
-#: apps/pages/templates/pages/home.html
-msgid "Your verified hours carry you up 20 levels, and businesses near you thank the volunteers who keep showing up."
-msgstr "ترفعكم ساعاتكم الموثّقة عبر 20 مستوى، وتشكر الشركات القريبة منكم المتطوعين الذين يواصلون الحضور."
-
-#: apps/pages/templates/pages/home.html
-msgid "Post volunteer days and confirm hours"
-msgstr "انشروا أيام التطوع وأكّدوا الساعات"
-
-#: apps/pages/templates/pages/home.html
-msgid "Thank the volunteers in your neighborhood"
-msgstr "اشكروا المتطوعين في حيّكم"
 
 #: apps/pages/templates/pages/home.html
 msgid "Want to volunteer today? Here are other places to look"
@@ -798,14 +774,6 @@ msgid "Tap “I work here”. The register fills in your name, city and %(number
 msgstr "اضغطوا «أعمل هنا». يملأ السجل اسمكم ومدينتكم و%(number)s. نراجع كل مطالبة قبل أن نسلّمكم الصفحة."
 
 #: apps/pages/templates/pages/home.html
-msgid "Volunteer near you, get your hours verified and climb 20 levels. Local businesses thank the people who show up. Opening by invitation in %(site_country)s."
-msgstr "تطوّع بالقرب منك، واحصل على توثيق ساعاتك وارتقِ 20 مستوى. تشكر الشركات المحلية من يحضرون. نفتح بالدعوة في %(site_country)s."
-
-#: apps/pages/templates/pages/home.html
-msgid "Better Volunteer opens by invitation in %(site_country)s while our first nonprofits and businesses come on board. Ask now, and we will email you when your spot is ready."
-msgstr "يفتح Better Volunteer بالدعوة في %(site_country)s بينما تنضم أولى جمعياتنا وشركاتنا. اطلب الآن وسنراسلك عندما يصبح مكانك جاهزاً."
-
-#: apps/pages/templates/pages/home.html
 msgid "Find volunteer days near you"
 msgstr "اعثر على أيام تطوع بالقرب منك"
 
@@ -820,3 +788,71 @@ msgstr "المدينة"
 #: apps/pages/templates/pages/home.html
 msgid "Find volunteer days"
 msgstr "اعثر على أيام تطوع"
+
+#: apps/pages/templates/pages/_how.html
+msgid "How Better Volunteer works"
+msgstr "كيف يعمل Better Volunteer"
+
+#: apps/pages/templates/pages/_how.html
+msgid "Your verified hours carry you up 20 levels."
+msgstr "ساعاتكم الموثّقة ترتقي بكم عبر 20 مستوى."
+
+#: apps/pages/templates/pages/home.html
+msgid "A network of volunteers, nonprofits and businesses building stronger communities. Get your hours verified and climb 20 levels. Opening by invitation in the United States."
+msgstr "شبكة من المتطوعين والمنظمات غير الربحية والشركات تبني مجتمعات أقوى. وثّقوا ساعاتكم وارتقوا عبر 20 مستوى. الافتتاح في الولايات المتحدة بدعوة فقط."
+
+#: apps/pages/templates/pages/home.html
+msgid "A network of volunteers, nonprofits and businesses building stronger communities. Get your hours verified and climb 20 levels. Opening by invitation in Israel."
+msgstr "شبكة من المتطوعين والمنظمات غير الربحية والشركات تبني مجتمعات أقوى. وثّقوا ساعاتكم وارتقوا عبر 20 مستوى. الافتتاح في إسرائيل بدعوة فقط."
+
+#: apps/pages/templates/pages/home.html
+msgid "A network of volunteers, nonprofits and businesses building stronger communities"
+msgstr "شبكة من المتطوعين والمنظمات غير الربحية والشركات تبني مجتمعات أقوى"
+
+#: apps/pages/templates/pages/home.html
+msgid "See how it works"
+msgstr "شاهدوا كيف يعمل"
+
+#: apps/pages/templates/pages/home.html
+msgid "A new way to volunteer"
+msgstr "طريقة جديدة للتطوع"
+
+#: apps/pages/templates/pages/home.html
+msgid "Better Volunteer brings together the people who give their time, the nonprofits who need them and the businesses next door."
+msgstr "يجمع Better Volunteer بين من يمنحون وقتهم والمنظمات غير الربحية التي تحتاج إليهم والشركات المجاورة."
+
+#: apps/pages/templates/pages/home.html
+msgid "Get more out of volunteering"
+msgstr "استفيدوا أكثر من التطوع"
+
+#: apps/pages/templates/pages/home.html
+msgid "Get your hours verified, climb 20 levels and be thanked by local businesses."
+msgstr "وثّقوا ساعاتكم وارتقوا عبر 20 مستوى وتلقّوا الشكر من الشركات المحلية."
+
+#: apps/pages/templates/pages/home.html
+msgid "Reach more volunteers"
+msgstr "صلوا إلى مزيد من المتطوعين"
+
+#: apps/pages/templates/pages/home.html
+msgid "Post your volunteer days, see who is coming and confirm their hours in one tap."
+msgstr "انشروا أيام التطوع، واعرفوا من سيحضر، وأكّدوا ساعاتهم بنقرة واحدة."
+
+#: apps/pages/templates/pages/home.html
+msgid "Do more for the community"
+msgstr "قدّموا المزيد للمجتمع"
+
+#: apps/pages/templates/pages/home.html
+msgid "Thank the volunteers in your neighborhood with an offer of your own."
+msgstr "اشكروا المتطوعين في حيّكم بعرض خاص منكم."
+
+#: apps/pages/templates/pages/home.html
+msgid "See what businesses get"
+msgstr "اطّلعوا على ما تحصل عليه الشركات"
+
+#: apps/pages/templates/pages/home.html
+msgid "Better Volunteer opens by invitation in the United States while our first nonprofits and businesses come on board. Ask now, and we will email you when your spot is ready."
+msgstr "يفتح Better Volunteer في الولايات المتحدة بدعوة فقط بينما تنضم إلينا أولى المنظمات غير الربحية والشركات. اطلبوا دعوتكم الآن، وسنراسلكم بالبريد الإلكتروني عندما يصبح مكانكم جاهزًا."
+
+#: apps/pages/templates/pages/home.html
+msgid "Better Volunteer opens by invitation in Israel while our first nonprofits and businesses come on board. Ask now, and we will email you when your spot is ready."
+msgstr "يفتح Better Volunteer في إسرائيل بدعوة فقط بينما تنضم إلينا أولى المنظمات غير الربحية والشركات. اطلبوا دعوتكم الآن، وسنراسلكم بالبريد الإلكتروني عندما يصبح مكانكم جاهزًا."
