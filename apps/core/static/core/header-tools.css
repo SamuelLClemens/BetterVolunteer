@@ -31,11 +31,138 @@
   border-radius: 2px;
 }
 
-/* A language in the menu: its flag (when it has one) beside its own name */
+/* The languages stand in two columns, so all ten show at once on a phone; each is its flag (or the globe) beside its own name */
+#lang-menu {
+  inline-size: min(22rem, calc(100vw - 2 * var(--s-3)));
+}
+
+.lang-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-1);
+}
+
 .lang-list a {
   display: flex;
   align-items: center;
   gap: var(--s-2);
+  min-block-size: 44px;
+  line-height: 1.2;
+}
+
+.lang-note {
+  margin: var(--s-2) var(--s-3) var(--s-1);
+  color: var(--text-muted);
+  font-size: var(--fs-0);
+}
+
+/* The machine-translation notice: a thin strip under the header of every page in a draft language */
+.draft-notice {
+  margin: 0;
+  padding: var(--s-1) var(--s-4);
+  border-block-end: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: var(--fs-0);
+  text-align: center;
+}
+
+.draft-notice a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--accent-text);
+  font-weight: var(--fw-strong);
+}
+
+/* Languages with long words for "Log in" and "Request an invitation": on phones the name gives way first, then both buttons
+   wrap and narrow to their longest word, so the bar never pushes the page sideways at any width.
+   (One :lang() each: Chrome drops a rule that gives :lang() a list.) */
+@media (max-width: 479px) {
+  .topbar:is(:lang(de), :lang(es), :lang(fr), :lang(hi), :lang(pt), :lang(ru)) {
+    gap: var(--s-1);
+    padding-inline: var(--s-2);
+  }
+
+  .topbar:is(:lang(de), :lang(es), :lang(fr), :lang(hi), :lang(pt), :lang(ru)) > .brand {
+    flex-shrink: 1000;
+  }
+
+  .topbar:is(:lang(de), :lang(es), :lang(fr), :lang(hi), :lang(pt), :lang(ru)) > .btn.btn {
+    flex-shrink: 1;
+    padding-inline: var(--s-2);
+    font-size: 0.875rem;
+    line-height: 1.15;
+    white-space: normal;
+  }
+
+  .topbar:is(:lang(de), :lang(es), :lang(fr), :lang(hi), :lang(pt), :lang(ru)) .lang-btn > span {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .topbar:is(:lang(de), :lang(es), :lang(fr), :lang(hi), :lang(pt), :lang(ru)) > .btn.btn {
+    font-size: 0.75rem;
+  }
+}
+
+/* Tablets and small laptops, every language: the logo keeps its size (it was squeezed to a sliver), the name gives way and the navigation may take two lines */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .topbar {
+    gap: var(--s-2);
+  }
+
+  .topbar > .brand {
+    flex-shrink: 1000;
+    min-inline-size: 44px;
+    overflow: hidden;
+  }
+
+  .topbar .brand > :not(.brand-name) {
+    flex: none;
+  }
+
+  .topbar .topnav a {
+    padding-inline: var(--s-2);
+    font-size: var(--fs-0);
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .topbar > .btn.btn {
+    padding-inline: var(--s-3);
+    font-size: var(--fs-0);
+    line-height: 1.15;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 859px) {
+  .topbar .topnav {
+    gap: 0;
+  }
+
+  .topbar .topnav a {
+    padding-inline: var(--s-1);
+  }
+
+  .topbar .lang-btn > span {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .topbar .brand-name {
+    display: none; /* the logo alone: there was room for one letter of the name */
+  }
+}
+
+/* Long menu words: the whole name fits only from 1480 px (measured); the logo alone reads better than a cut name */
+@media (min-width: 1024px) and (max-width: 1479px) {
+  .topbar:is(:lang(de), :lang(es), :lang(fr), :lang(pt), :lang(ru)) .brand-name {
+    display: none;
+  }
 }
 
 /* The country map, last block of Settings (BV-CTRY1): the list under the drawing; each link is at least 44 px high */

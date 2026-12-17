@@ -30,7 +30,7 @@ def test_root_never_guesses_a_draft_language(client):
 
 
 def test_every_live_language_of_the_market_is_linked_from_every_page_and_no_draft_one(
-    client, he_live
+    client, he_live, drafts_hidden
 ):
     client.cookies["bv_market"] = "IL"
     html = client.get("/en/").content.decode()

@@ -157,6 +157,7 @@ Who decides: **Owner** = the owner alone. **Counsel; owner signs off** = Omer Ha
 
 | Item | Switch | Legal items | Status |
 | --- | --- | --- | --- |
+| Draft languages in the menu | `data/languages.json` `menu_drafts` | 44, 63, 64 | On since 2026-12-17 (the owner's decision, not a legal answer): all ten languages are in the flag menu and the footer, each draft page under the machine translation notice. Search is unchanged (noindex, no hreflang, no sitemap). Rollback: false in a pull request, then a deploy. |
 | Visit counter | `data/analytics.json` `enabled` | 43 | On. The processor question is open. |
 | Old Israeli address redirects | `data/countrysplit.json` `redirects_enabled` | 101 | On since 2026-12-08, after the Israeli data move ran and was verified (owner's decision of 2026-12-08). Rollback: false in a pull request, then a deploy; nothing is deleted. |
 | Saved searches and digest | `data/find.json` `saved.enabled` | 116 | On. |

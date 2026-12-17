@@ -274,8 +274,8 @@
   }
 }
 
-/* The narrowest phones (320px) with the longest words (Russian). */
-@media (max-width: 339px) {
+/* The narrowest phones (320px) with the longest words (Russian); up to 359px, because English was 17px too wide at 340px. */
+@media (max-width: 359px) {
   .topbar {
     gap: var(--s-1);
   }

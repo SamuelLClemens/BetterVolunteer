@@ -1,4 +1,4 @@
-"""Language gating (L5a, docs/LAUNCH.md D3): data/languages.json is the one source of live languages; the menus, hreflang and the sitemap list only live ones, each market's menu only its own, and a draft language stays reachable by its address with noindex. scripts/check_i18n.py fails when a live language is below 100%."""
+"""Language gating (L5a, docs/LAUNCH.md D3): data/languages.json is the one source of live languages; hreflang and the sitemap list only live ones, a draft language stays reachable with noindex, and the menu lists the drafts too while `menu_drafts` is on (owner, 2026-12-17; tests of that menu: test_language_menu.py) and only live ones with it off. scripts/check_i18n.py fails when a live language is below 100%."""
 
 import importlib.util
 import json
@@ -40,7 +40,7 @@ def test_the_live_languages_follow_the_menu_order_of_the_settings(he_live):
     assert languages.live_languages() == ("en", "he")
 
 
-def test_each_markets_menu_lists_its_own_live_languages_default_first(he_live):
+def test_each_markets_menu_lists_its_own_live_languages_default_first(he_live, drafts_hidden):
     assert markets.live_in("IL") == ("he", "en") and markets.live_in("US") == ("en",)
     assert markets.menu_languages("US", "en") == ("en",)
     assert markets.menu_languages("US", "he") == (
@@ -51,14 +51,16 @@ def test_each_markets_menu_lists_its_own_live_languages_default_first(he_live):
     assert markets.default_language("IL") == "he" and markets.default_language("US") == "en"
 
 
-def test_an_israeli_visitor_sees_hebrew_and_english_and_a_us_visitor_english(client, he_live):
+def test_an_israeli_visitor_sees_hebrew_and_english_and_a_us_visitor_english(
+    client, he_live, drafts_hidden
+):
     client.cookies["bv_market"] = "IL"
     assert [a["code"] for a in client.get("/en/").context["alternates"]] == ["he", "en"]
     client.cookies["bv_market"] = "US"
     assert [a["code"] for a in client.get("/en/").context["alternates"]] == ["en"]
 
 
-def test_a_draft_language_is_in_no_menu_even_on_its_own_page(client):
+def test_with_the_drafts_hidden_one_is_in_no_menu_even_on_its_own_page(client, drafts_hidden):
     context = client.get("/he/").context
     assert [a["code"] for a in context["alternates"]] == ["en"]
     html = client.get("/he/").content.decode()

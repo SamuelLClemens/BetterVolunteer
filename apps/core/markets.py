@@ -72,7 +72,9 @@ def default_language(market):
 
 
 def menu_languages(market, current):
-    """Menu order: the market's languages from `shown_in`, then the page's own language if that is live in another market only. A draft language appears only as the default that stands in."""
+    """Menu order: the market's languages from `shown_in`, then the page's own language if that is live in another market only. A draft language appears only as the default that stands in, unless `menu_drafts` is on: then the menu lists every language of the site, the market's own first."""
+    if languages.menu_drafts():
+        return tuple(dict.fromkeys(offered(market) + tuple(code for code, _ in settings.LANGUAGES)))
     shown = shown_in(market)
     return shown + ((current,) if languages.is_live(current) and current not in shown else ())
 

@@ -1,4 +1,4 @@
-"""Guard (BV-P1): no page scrolls sideways at 375 px, public and signed in, in headless Chrome over the DevTools protocol."""
+"""Guard (BV-P1): no page scrolls sideways at 375 px, public and signed in, nor the home page's header in any of the ten languages from 340 to 1024 px, in headless Chrome over the DevTools protocol."""
 # Usage: uv run python scripts/check_sideways.py   (also run by scripts/check.py; skipped with a note when Chrome is not installed)
 # A phone shows the page at its layout width: a page that is wider than 375 px shows its right side off the screen (the Settings button on 2026-12-12).
 # The width is measured with clientWidth, never innerWidth: on a phone emulation innerWidth grows with the page and hides the overflow.
@@ -17,6 +17,9 @@ import shot  # noqa: E402
 
 WIDTH = 375
 LANGS = ("en", "he")
+# The menu offers ten languages (owner, 2026-12-17) and long labels push the header: the home page in each, at the widths that failed.
+ALL_LANGS = ("en", "he", "ar", "ru", "es", "fr", "pt-br", "de", "zh-hans", "hi")
+HEADER_WIDTHS = (340, 375, 400, 768, 1024)
 PUBLIC = [
     "/",
     "/nonprofits/",
@@ -60,14 +63,18 @@ def serve(port, settings):
     return server
 
 
-def measure(cdp, url):
+def resize(cdp, width):
     cdp.call(
         "Emulation.setDeviceMetricsOverride",
-        width=WIDTH,
+        width=width,
         height=812,
         deviceScaleFactor=1,
         mobile=True,
     )
+
+
+def measure(cdp, url):
+    resize(cdp, WIDTH)
     cdp.call("Page.navigate", url="about:blank")
     cdp.call("Page.navigate", url=url)
     for _ in range(150):
@@ -89,6 +96,18 @@ def pages(cdp, base, paths, label, errors):
                 )
 
 
+def headers(cdp, base, errors):
+    for lang in ALL_LANGS:
+        measure(cdp, f"{base}/{lang}/")  # loaded once, then resized: CI pays for every page load
+        for width in HEADER_WIDTHS:
+            resize(cdp, width)
+            m = json.loads(cdp.value(MEASURE))
+            if m["over"] > 0:
+                errors.append(
+                    f"/{lang}/ is {width + m['over']} px wide at {width} px (widest: {m['who']})"
+                )
+
+
 def check_sideways(files=None, read=None):
     if not shot.CHROME:
         print("sideways      skipped: Chrome is not installed (set BV_CHROME)")
@@ -103,7 +122,9 @@ def check_sideways(files=None, read=None):
         base = f"http://127.0.0.1:{port}"
         try:
             pages(cdp, base, PUBLIC, "", errors)
-            if signed_in:
+            if not signed_in:
+                headers(cdp, base, errors)
+            else:
                 measure(cdp, base + "/sandbox/")
                 cdp.value(SIGNIN_JS % json.dumps(SIGNED_IN_AS))
                 time.sleep(2.5)

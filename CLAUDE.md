@@ -77,7 +77,7 @@ bettervolunteer.org (main address; bettervolunteer.com redirects to it): volunte
 - Translation sweep → `i18n.py todo --lang he`, write translations into a fill file, `i18n.py fill <file>`, then `compile`; `stats` counts done, untranslated and fuzzy. A string with plural forms (blocktranslate with count, `ngettext`) shows `forms` and `examples` in `todo` and takes a list of one text per form in `fill`; `fill` rejects a text that breaks a placeholder, a tag or the form count (`scripts/i18n_forms.py`).
 
 ## Languages
-en (source), he and ar (right-to-left), ru, es, fr, pt-br, de, zh-hans, hi. Brand name "Better Volunteer"; Hebrew pages use "עדיף להתנדב". Machine translations await native review (slice T2). Only English is live (`data/languages.json`); the others are drafts: reachable by address with `noindex`, in no menu, hreflang or sitemap, until each is 100% translated and reviewed (L5b).
+en (source), he and ar (right-to-left), ru, es, fr, pt-br, de, zh-hans, hi. Brand name "Better Volunteer"; Hebrew pages use "עדיף להתנדב". Machine translations await native review (slice T2). Only English is live (`data/languages.json`); the others are drafts: all ten are in the flag menu (owner, 2026-12-17; `menu_drafts`), and a draft page says it is a machine translation and stays `noindex`, out of hreflang, the sitemap and first-visit guessing, until it is 100% translated and reviewed (L5b).
 
 ## Brand non-negotiables
 - Logo: flying black figure, red cape, Earth head showing the Americas, BV monogram. Improve, never change.
