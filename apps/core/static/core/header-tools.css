@@ -158,7 +158,8 @@
   }
 }
 
-@media (min-width: 1024px) and (max-width: 1151px) {
+/* Long menu words: the whole name fits only from 1480 px (measured); the logo alone reads better than a cut name */
+@media (min-width: 1024px) and (max-width: 1479px) {
   .topbar:is(:lang(de), :lang(es), :lang(fr), :lang(pt), :lang(ru)) .brand-name {
     display: none;
   }

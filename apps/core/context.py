@@ -76,8 +76,12 @@ def shell(request):
         "card_member": member,
         "card_url": reverse("core:card") if member else "",
         "alternates": alternates,
-        # The menu says which languages a person has checked; "" once every listed one is live.
-        "reviewed_names": ", ".join(entry["name"] for entry in alternates if entry["live"])
+        # The menu says which languages a person has checked, named in the page's language; "" once all are live.
+        "reviewed_names": ", ".join(
+            str(get_language_info(entry["code"])["name_translated"])
+            for entry in alternates
+            if entry["live"]
+        )
         if not all(entry["live"] for entry in alternates)
         else "",
         # A page in a draft language says so, with a link to the same page in English (owner, 2026-11-19).

@@ -63,7 +63,7 @@ def serve(port, settings):
     return server
 
 
-def measure(cdp, url, width=WIDTH):
+def resize(cdp, width):
     cdp.call(
         "Emulation.setDeviceMetricsOverride",
         width=width,
@@ -71,6 +71,10 @@ def measure(cdp, url, width=WIDTH):
         deviceScaleFactor=1,
         mobile=True,
     )
+
+
+def measure(cdp, url):
+    resize(cdp, WIDTH)
     cdp.call("Page.navigate", url="about:blank")
     cdp.call("Page.navigate", url=url)
     for _ in range(150):
@@ -94,8 +98,10 @@ def pages(cdp, base, paths, label, errors):
 
 def headers(cdp, base, errors):
     for lang in ALL_LANGS:
+        measure(cdp, f"{base}/{lang}/")  # loaded once, then resized: CI pays for every page load
         for width in HEADER_WIDTHS:
-            m = measure(cdp, f"{base}/{lang}/", width)
+            resize(cdp, width)
+            m = json.loads(cdp.value(MEASURE))
             if m["over"] > 0:
                 errors.append(
                     f"/{lang}/ is {width + m['over']} px wide at {width} px (widest: {m['who']})"
