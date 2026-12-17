@@ -23,7 +23,7 @@ def world(cities, owner, on):
         "rep1": day(org, "Weekly reading", ["education"], starts_at=at(Z, 3, 9, weeks=1), ends_at=at(Z, 3, 10, weeks=1)),
         "rep2": day(org, "Weekly reading", ["education"], starts_at=at(Z, 3, 9, weeks=2), ends_at=at(Z, 3, 10, weeks=2)),
         "web": day(org, "Online tutoring", ["education"], remote=True, venue_name="Online", city="", pin=(0, 0), starts_at=at(Z, 4, 19), ends_at=at(Z, 4, 20)),
-        "role": day(org, "Ongoing website help", ["education"], skills=["tutoring"], ongoing=True, starts_at=timezone.now(), ends_at=timezone.now() + timedelta(days=60)),
+        "role": day(org, "Ongoing website help", ["education"], skills=["tutoring"], ongoing=True, need="skills", starts_at=timezone.now(), ends_at=timezone.now() + timedelta(days=60)),
         "marcos": day(cities["marcos"], "San Marcos shelter shift", ["food"], pin=SAN_MARCOS, city="San Marcos, TX", starts_at=at(Z, 6, 9)),
         "dallas": day(cities["dallas"], "Dallas library hour", ["education"], pin=DALLAS, city="Dallas", starts_at=at(Z, 3, 12)),
         "israel": day(cities["telaviv"], "Tel Aviv day", ["food"], country="IL", city="Tel Aviv", timezone="Asia/Jerusalem", starts_at=at(Z, 6, 10)),
@@ -112,7 +112,12 @@ def test_families_on_and_teens_off_in_the_shipped_data(client, world):
     """The owner switched families on on 2026-11-17 and teens off on 2026-11-19 (legal item 115)."""
     response = find(client, good=["teens", "families"])
     assert set(response.context["find"].good) == {"families"}
-    assert set(counts(find(client), "good")) == {"groups", "access", "families"}
+    assert set(counts(find(client), "good")) <= {
+        "groups",
+        "access",
+        "families",
+    }  # a value with no result is left out (BV-FIND2)
+    assert "teens" not in counts(find(client), "good")
 
 
 def test_counts_show_what_choosing_a_value_adds(client, world):
@@ -128,7 +133,7 @@ def test_counts_show_what_choosing_a_value_adds(client, world):
     )
     chosen = find(client, cause="food")  # the cause's own counts ignore the cause filter itself
     assert counts(chosen, "cause")["education"] == 5 and counts(chosen, "dow")["weekend"] == 2
-    assert counts(chosen, "dow")["weekday"] == 0
+    assert "weekday" not in counts(chosen, "dow")  # no result, so not offered (BV-FIND2)
 
 
 def test_every_card_says_why_it_shows(client, world):

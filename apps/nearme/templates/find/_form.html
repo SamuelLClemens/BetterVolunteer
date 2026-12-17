@@ -18,7 +18,7 @@
     <p class="help" data-near-note role="status" data-locating="{% translate 'Finding your location…' %}" data-found="{% translate 'Closest first. Your location stays in this browser; we never receive it.' %}" data-denied="{% translate 'Location is blocked. Allow it in your browser, or type a city or ZIP code.' %}" data-failed="{% translate 'We could not find your location. Type a city or ZIP code instead.' %}" data-away="{% translate '{distance} from you' %}" data-none="{% translate 'Nothing within {distance} of you. Try a wider distance.' %}" data-unit="{{ unit }}" data-radius="{{ radius_km|floatformat:"2u" }}"></p>
   </fieldset>
   {% if find.tab == "opportunities" %}
-  <details class="find-more"{% if find.narrowing %} open{% endif %}>
+  <details class="find-more"{% if find.opens_more %} open{% endif %}>
     <summary>{% translate "More filters" %}</summary>
     {% include "find/_checks.html" with name="cause" legend=_("Interest") items=facets.cause chosen=find.cause %}
     <fieldset class="find-group">

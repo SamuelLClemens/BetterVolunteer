@@ -1,0 +1,29 @@
+/* Find: the open or closed sign on every fold (More filters, Interest, Good for and the rest): a chevron that points down while shut and up while open (BV-FIND2). */
+.find-fold > summary,
+.find-more > summary {
+  justify-content: space-between;
+  gap: var(--s-3);
+  list-style: none;
+}
+
+.find-fold > summary::-webkit-details-marker,
+.find-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.find-fold > summary::after,
+.find-more > summary::after {
+  content: "";
+  flex: none;
+  inline-size: 0.55em;
+  block-size: 0.55em;
+  margin-inline-end: var(--s-1);
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+}
+
+.find-fold[open] > summary::after,
+.find-more[open] > summary::after {
+  transform: translateY(25%) rotate(-135deg);
+}

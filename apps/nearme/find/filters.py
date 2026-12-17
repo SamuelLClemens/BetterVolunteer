@@ -110,6 +110,11 @@ class Find:
         """True when any filter narrows the opportunities."""
         return bool(self.values())
 
+    @property
+    def opens_more(self):
+        """True when a filter other than place and distance is in use: only then does "More filters" start open (place and distance have their own fields above it)."""
+        return any(name not in ("near", "within") for name in self.values())
+
     def query(self, **change):
         """The address of this search with the named parts changed (a part set to None or "" is removed); the tab stays, the page goes."""
         keep = {"tab": self.tab, **self.values()}
