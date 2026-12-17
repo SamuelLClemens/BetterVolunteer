@@ -4,6 +4,10 @@
   font-size: var(--fs-3);
 }
 
+.donate-how {
+  order: 4; /* after the lead line, as the steps were (rewards.css orders the parts of the card) */
+}
+
 .donate-how summary {
   display: flex;
   align-items: center;
