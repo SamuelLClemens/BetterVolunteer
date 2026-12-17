@@ -1,7 +1,7 @@
 {# The search form (CG2): place, distance, time of day, length, online and skills; a plain GET form drawn above the calendar. #}
 {% load i18n %}
 <section class="cv-search" aria-labelledby="cv-search-title">
-  <h3 id="cv-search-title">{% translate "Search volunteer days" %}</h3>
+  <h2 id="cv-search-title">{% translate "Search volunteer days" %}</h2>
   <form method="get" action="{% url 'events:calendar' %}">
     {% for name, value in search_hidden %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
     <p class="field"><label for="cv-near">{% translate "Near (city or ZIP code)" %}</label>

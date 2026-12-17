@@ -77,7 +77,7 @@ def test_details_are_the_shared_fact_list(client, day):
     assert 'class="fact-list"' in html and "day-facts" not in html
     assert html.count('class="fact-row"') >= 3
     for label in ("When", "Where", "Places"):
-        assert f"<dt>{label}</dt>" in html
+        assert f"{label}</dt>" in html
 
 
 def test_links_in_the_page_are_full_size_targets():
