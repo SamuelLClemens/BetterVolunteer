@@ -56,7 +56,7 @@ def test_taking_and_giving_back_a_held_place(client, crew, day, volunteer, secon
     client.force_login(second_volunteer)
     client.post(reverse("crews:confirm", kwargs={"event": day.pk}))
     assert events.signed_up(second_volunteer, day)
-    assert "You are signed up for this day." in page(client, day)
+    assert "You are in" in page(client, day) and "Take my held place" not in page(client, day)
     client.force_login(third)
     client.post(reverse("crews:release", kwargs={"event": day.pk}))
     assert Hold.objects.get(user=third).state == "cancelled"

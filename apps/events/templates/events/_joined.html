@@ -1,0 +1,14 @@
+{# "You are in": what a person who joined a coming day sees in the day's summary card: the guide, one filled calendar button, the place, their role and what happens next. #}
+{% load i18n mascot %}
+<div class="joined" id="joined">
+  <div class="mascot-lead">{% mascot "cheer" "sm" %}<div class="joined-words"><h2>{% translate "You are in" %}</h2><p>{% translate "Thank you for giving your time." %}</p></div></div>
+  <a class="btn btn-primary" href="{% url 'events:ics' pk=event.pk %}">{% translate "Add to my calendar" %}</a>
+  <h3>{% translate "What happens next" %}</h3>
+  <ul class="joined-next">
+    {% for role, state, locked in rows %}{% if state == "joined" %}<li>{% include "core/_icon.html" with name="people" %}<div><p>{% translate "Your role" %}: <strong><bdi>{{ role.name }}</bdi></strong></p>{% if role.bring %}<p>{% translate "What to bring" %}: <bdi>{{ role.bring }}</bdi></p>{% endif %}</div></li>{% endif %}{% endfor %}
+    <li>{% include "core/_icon.html" with name="map-pin" %}<div>{% if event.remote %}<p>{% translate "Online" %}</p>{% else %}<p><bdi>{{ event.venue_name }}{% if site %}, {{ event.address }}{% endif %}{% if event.city %}, {{ event.city }}{% endif %}</bdi></p>{% if site %}<a class="fact-link" href="{{ event.map_url }}" rel="noopener noreferrer">{% translate "Open on a map" %}</a>{% endif %}{% endif %}</div></li>
+    {% if event.remote %}<li>{% include "core/_icon.html" with name="check" %}<p>{% translate "There is no check-in online. Log your hours afterwards and the team confirms them." %}</p></li>
+    {% elif cs.kind == "soon" %}<li>{% include "core/_icon.html" with name="check" %}<p>{{ cs.reason }} {% translate "When you arrive, open this page and tap Check in." %}</p></li>{% endif %}
+    {% if can_leave %}<li>{% include "core/_icon.html" with name="calendar" %}<a class="fact-link" href="#leave-title">{% translate "Plans change. You can leave until the day starts." %}</a></li>{% endif %}
+  </ul>
+</div>

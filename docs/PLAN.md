@@ -1455,7 +1455,8 @@ Expected average (ESTIMATED): today 6.6; code only: about 7.8; with every owner 
 
 ## Added 2026-12-17 (BV master 3, round two; build order, one slice per session)
 - BV-NEXT1 (built, PR in `git log`): member home has one filled button that fits the person (find a day, open the next one, or check in and out) and no empty Now and Next pair. It is the "next step" part of BV-RETURN only and stores nothing in the browser.
-- BV-JOINED1: after joining a future day, a warm "You are in" panel with the guide, the date, the place, what happens next and the calendar button. Done: seen at 375 px for a future day, a full day and a day with roles; calm with reduced motion.
+- BV-JOINED1 (built, PR in `git log`): after joining a future day, a warm "You are in" panel with the guide, the date, the place, what happens next and the calendar button. Done: seen at 375 px for a future day, a full day and a day with roles; calm with reduced motion.
+- BV-CREWFULL (seen while proving BV-JOINED1; crews are OFF, so no live page shows it): when a held place has run out and people wait for the day, the page says "1 place left" while Join answers "This volunteer day is full", again and again: `join` lapses the hold and offers the place to the waiting list, then its refusal rolls both back. Build it before crews go ON. Done: the freed place reaches the waiting list even when Join refuses, with a test.
 - BV-A11Y2: accessibility follow-up on the shared parts; the list is in the private reports.
 - BV-FIND3: the search box and filters on Find take less height on a phone. Done: first result at or under 560 px at 375 px.
 - BV-REW2: Rewards and My hours in pages, the next three levels first. Done: Rewards under 4,000 px at 375 px for a level 16 member.

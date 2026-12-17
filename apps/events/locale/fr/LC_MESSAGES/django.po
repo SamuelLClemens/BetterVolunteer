@@ -278,10 +278,6 @@ msgid "You are signed in. Tap Join to take your place."
 msgstr "Vous êtes connecté(e). Appuyez sur Rejoindre pour réserver votre place."
 
 #: apps/events/templates/events/detail.html
-msgid "You are signed up for this day."
-msgstr "Vous êtes inscrit(e) pour cette journée."
-
-#: apps/events/templates/events/detail.html
 msgid "Details"
 msgstr "Détails"
 
@@ -1860,3 +1856,27 @@ msgstr "Compétences"
 #: apps/events/templates/events/cal/_filters.html
 msgid "Interests (causes)"
 msgstr "Centres d'intérêt (causes)"
+
+#: apps/events/templates/events/_joined.html
+msgid "You are in"
+msgstr "Vous êtes inscrit"
+
+#: apps/events/templates/events/_joined.html
+msgid "Thank you for giving your time."
+msgstr "Merci de donner de votre temps."
+
+#: apps/events/templates/events/_joined.html
+msgid "What happens next"
+msgstr "La suite"
+
+#: apps/events/templates/events/_joined.html
+msgid "Your role"
+msgstr "Votre rôle"
+
+#: apps/events/templates/events/_joined.html
+msgid "There is no check-in online. Log your hours afterwards and the team confirms them."
+msgstr "Il n'y a pas de pointage en ligne. Saisissez vos heures ensuite et l'équipe les confirme."
+
+#: apps/events/templates/events/_joined.html
+msgid "When you arrive, open this page and tap Check in."
+msgstr "À votre arrivée, ouvrez cette page et appuyez sur Pointer l'arrivée."

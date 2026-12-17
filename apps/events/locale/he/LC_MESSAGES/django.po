@@ -278,10 +278,6 @@ msgid "You are signed in. Tap Join to take your place."
 msgstr "התחברתם. לחצו על \"הצטרפות\" כדי לשמור את מקומכם."
 
 #: apps/events/templates/events/detail.html
-msgid "You are signed up for this day."
-msgstr "אתם רשומים ליום הזה."
-
-#: apps/events/templates/events/detail.html
 msgid "Details"
 msgstr "פרטים"
 
@@ -1870,3 +1866,27 @@ msgstr "כישורים"
 #: apps/events/templates/events/cal/_filters.html
 msgid "Interests (causes)"
 msgstr "תחומי עניין (תחומי פעילות)"
+
+#: apps/events/templates/events/_joined.html
+msgid "You are in"
+msgstr "אתם בפנים"
+
+#: apps/events/templates/events/_joined.html
+msgid "Thank you for giving your time."
+msgstr "תודה שאתם נותנים מזמנכם."
+
+#: apps/events/templates/events/_joined.html
+msgid "What happens next"
+msgstr "מה קורה בהמשך"
+
+#: apps/events/templates/events/_joined.html
+msgid "Your role"
+msgstr "התפקיד שלכם"
+
+#: apps/events/templates/events/_joined.html
+msgid "There is no check-in online. Log your hours afterwards and the team confirms them."
+msgstr "אין צ'ק-אין בהתנדבות מקוונת. רשמו את השעות לאחר מכן והצוות יאשר אותן."
+
+#: apps/events/templates/events/_joined.html
+msgid "When you arrive, open this page and tap Check in."
+msgstr "כשתגיעו, פתחו את הדף הזה ולחצו על צ'ק-אין."

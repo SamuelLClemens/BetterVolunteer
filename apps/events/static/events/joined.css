@@ -1,0 +1,48 @@
+/* The "You are in" part of a day's summary card (BV-JOINED1): the guide beside the words, then the next steps as a list with an icon each. It has no motion of its own (logical properties only). */
+.joined {
+  display: grid;
+  gap: var(--s-3);
+  padding-block-start: var(--s-4);
+  border-block-start: 1px solid var(--border);
+}
+
+.joined h2 {
+  margin: 0;
+  font-size: var(--t-4);
+  text-align: start;
+}
+
+.joined h3 {
+  margin: var(--s-2) 0 0;
+  font-size: var(--t-2);
+}
+
+.joined p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.joined-words {
+  display: grid;
+  gap: var(--s-1);
+  min-inline-size: 0;
+}
+
+.joined-next {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.joined-next li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.joined-next .icon {
+  flex: none;
+  color: var(--accent-text);
+}

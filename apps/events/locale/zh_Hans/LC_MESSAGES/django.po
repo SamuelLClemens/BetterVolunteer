@@ -278,10 +278,6 @@ msgid "You are signed in. Tap Join to take your place."
 msgstr "您已登录。点击“参加”即可占得名额。"
 
 #: apps/events/templates/events/detail.html
-msgid "You are signed up for this day."
-msgstr "您已报名此日。"
-
-#: apps/events/templates/events/detail.html
 msgid "Details"
 msgstr "详情"
 
@@ -1850,3 +1846,27 @@ msgstr "技能"
 #: apps/events/templates/events/cal/_filters.html
 msgid "Interests (causes)"
 msgstr "兴趣（公益领域）"
+
+#: apps/events/templates/events/_joined.html
+msgid "You are in"
+msgstr "您已报名"
+
+#: apps/events/templates/events/_joined.html
+msgid "Thank you for giving your time."
+msgstr "感谢你付出时间。"
+
+#: apps/events/templates/events/_joined.html
+msgid "What happens next"
+msgstr "接下来会怎样"
+
+#: apps/events/templates/events/_joined.html
+msgid "Your role"
+msgstr "你的角色"
+
+#: apps/events/templates/events/_joined.html
+msgid "There is no check-in online. Log your hours afterwards and the team confirms them."
+msgstr "线上活动无需签到。请在结束后记录时长，由团队确认。"
+
+#: apps/events/templates/events/_joined.html
+msgid "When you arrive, open this page and tap Check in."
+msgstr "到达后，请打开本页并点击“签到”。"
