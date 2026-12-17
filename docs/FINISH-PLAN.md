@@ -4,7 +4,7 @@ Owner's request (2026-12-01): merge every build once it is complete; list what i
 
 ## Where we stand (measured 2026-12-01, `origin/main` 3358dddd)
 - Every slice row of `docs/MASTER-PLAN.md` section 14 has a merged branch except RH1 (the owner's test round; `rh1-ready` is only its preparation) and SB1b (the private test website, waiting on the owner's cost approval and its price in `docs/OPS.md`).
-- PR 250 (Neon quota: the crawler that ignores robots.txt kept off the database) merged 2026-12-01 as 3358dddd; it ships with the next daily deploy at 04:23 UTC.
+- PR 250 (a crawler that ignores robots.txt is kept out) merged 2026-12-01 as 3358dddd; it ships with the next daily deploy at 04:23 UTC.
 - The expert audit of 2026-12-01 found five requirements not or only partly met and split the fixes into packages A to E. Its report is `docs/AUDIT-2026-12-01.md` on the branch `claude/docs-audit-base-camp-6f1409` (not yet committed when this plan was written).
 
 ## Wave 1 - in flight (sessions started by the audit session; merge order A, B, C, D, E)

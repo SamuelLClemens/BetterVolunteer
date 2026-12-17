@@ -14,7 +14,7 @@ Visitors reach Cloud Run directly. `bettervolunteer.org` (United States leg, ser
 | Floods and abuse | Google's front end for volumetric attacks (Google whitepaper, section 3); `max-instances 2` caps cost but not availability; per-address limits in allauth and the waiting list, stored in the `bv_cache` table | `deploy.yml`, `docs/OPS.md` "Client address" |
 | Firewall for known attacks (WAF) | None | audit F3 |
 | Sending visitors to the US or Israeli leg | Done by host name, not by a device in front: two hosts, canonical links per host, and the app forwards old Israeli addresses with a 301 (CS3, switch OFF) | `docs/OPS.md`, `docs/PLAN.md` item 101 |
-| Health checks | `/health` watched every minute from 3 regions (SR1, built as files, not yet applied); no startup probe | `docs/OPS.md` |
+| Health checks | `/health` watched every minute from 3 regions (SR1 design; operations item, detail kept private (see private reports)); no startup probe | `docs/OPS.md` |
 | Visitor address for limits | `ALLAUTH_TRUSTED_PROXY_COUNT = 1`, measured 2026-11-11: one hop. Every proxy added needs the number raised in the same pull request | `prod.py`, `docs/OPS.md` |
 
 What the paid load balancer was meant to add: a production-supported way to serve the domain (instead of the Preview mapping), Cloud Armor (WAF rules and rate limits), closing the direct `run.app` and mapping path, and one place for TLS. Sending visitors to a leg is not a need the front door must meet: the two legs are separate host names already.

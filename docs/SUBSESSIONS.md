@@ -34,7 +34,7 @@ Status key: OPEN PR = pull request open; READY = can start now; STACKED = waits;
 - SB1b private test site: Neon project, roles and setup, one cloud step at a time (`docs/OPS.md`, Cost gate).
 - RH1 owner test round (`docs/RH1-OWNER-TEST.md`); real `cash_yearly_cap` before BZ6 can go ON; BZ9 owner decisions (items 570 to 572, 581, 621, 622).
 - BZ8b paying a donation (gate closed); donations scaffold, day proposals and counsel items 587 to 589, 602 to 608.
-- Plan v2 owner questions 171 to 173, 179 to 181, 187, 188, 194 to 196, 204 to 207, 218 to 222; staff passkey; Compute Engine editor role; load balancer with proxy count +1; email send proof; SR1 and SR2 cloud steps.
+- Plan v2 owner questions 171 to 173, 179 to 181, 187, 188, 194 to 196, 204 to 207, 218 to 222; staff passkey; security hardening item, detail kept private (see private reports); load balancer; email send proof; SR1 and SR2 (operations item, detail kept private (see private reports)).
 - Counsel message of 166 items, outreach wave 1, logo and font licence, the Oneday.org.il approval request, entity filing, About and Contact content.
 
 ## Briefs
