@@ -1,4 +1,4 @@
-# Home copy and design (BV-HOME2): the brief for the next slice, with the 2018 wording
+# Home copy and design (BV-HOME2, built 2026-12-17): the 2018 wording and what the page says now
 
 Owner, 2026-12-17: "the copy is all wrong"; "Amplify Your Altruism", the crowd picture and the mascot and logo stay; take the wording from the first site as the Internet Archive kept it; use the design work already built. A council of five (architect, skeptic, security, cost, user) all chose the same way: keep the 2018 headlines, write the text under them new, plain and true today.
 
@@ -14,21 +14,15 @@ Source: https://web.archive.org/web/20180809091508/http://bettervolunteer.org/ (
 ## Not usable today (untrue, or a claim without three sources)
 "Earn or Donate Rewards", the 5% discount, 8 hours a year for membership, gift cards, tax incentives, "Increase Customer Acquisition & Retention", "Get More Customers", "is a nonprofit organization" (`docs/ENTITY.md`), and the counts (1,600,000 volunteers, 45,000 nonprofits, 500,000 businesses in Israel). No hour gets a money value (item 554, `apps/profiles/tests/test_no_hour_value.py`).
 
-## Draft (English; the owner reads it on the screen before it merges)
-- Headline: Amplify Your Altruism. Under it: "A network of volunteers, nonprofits and businesses building stronger communities."
-- Doors: "Get told when days open near you." / "Reach more volunteers and confirm their hours." / "Thank the volunteers in your neighborhood."
-- A New Way To Volunteer: "Get more out of volunteering. Your verified hours carry you up 20 levels, and local businesses thank you for showing up." / "Reach more volunteers. Post your days, and we confirm who came." / "Do more for your community. Thank the volunteers near you and be known as a neighbor who gives back."
-- How it works: Volunteer, Get verified, Level up. Last block: "Join the revolution. Request an invitation."
+## What the page says now (the owner read it on two screenshots and approved it, 2026-12-17, last block "Join the revolution")
+- Headline: Amplify Your Altruism. Under it: "A network of volunteers, nonprofits and businesses building stronger communities". The place search stands here only when the market has days to find; until then "Tell me when days open near me" and "See how it works".
+- A new way to volunteer, with the guide waving: "Better Volunteer brings together the people who give their time, the nonprofits who need them and the businesses next door." Three cards: "Get more out of volunteering", "Reach more volunteers", "Do more for the community".
+- How Better Volunteer works: Volunteer, Get verified, Level up. Last block: "Join the revolution", one whole sentence for each country.
+- The exact text is in `apps/pages/templates/pages/home.html` and `_how.html`; nine machine translations, native review is slice T2.
 
-## Faults seen on the page (375 and 1280 px, 2026-12-17)
-1. The crowd is almost hidden by the dark layer over it.
-2. The mascot is only the 40 px logo in the header. Place it with `{% load mascot %}{% mascot "wave" %}` beside "A New Way To Volunteer" and list the template in `apps/mascot/tests/test_replaceable.py`.
-3. The country map is the largest block: make it smaller, or leave it at the foot.
-4. "opens by invitation in United States" lacks "the": a whole sentence for each country, never a name dropped into one.
-5. The thank-you idea comes four times. The search offers days while the Volunteers door says none are open yet.
+## How the page is built
+- The crowd is the layered picture first built on `feat/hero-parallax` (`_hero_layer.html`, `hero-depth.css`, `scripts/make_hero_layers.py`). The wash is deep behind the words and light over the crowd (`home.css`).
+- The guide: `{% mascot "wave" %}`, listed in `apps/mascot/tests/test_replaceable.py`. The country map is at most 40rem wide.
 
-## How to build it
-- Stack on the local branch `feat/hero-parallax` (commit f30b4bb7, layered crowd with scroll movement): it changes `home.html`, `home.css` and `test_home.py`, has no pull request, and must not be lost.
-- Nonprofit and business pages get the same voice in the same slice or the next one.
-- Every changed string is translated into the nine languages in the same pull request: they are all in the menu now.
-- Done: the owner has read the English on a screenshot; 375 and 1280 px, light and dark, en, he and de; 0 small taps, 0 contrast faults, 0 sideways px; guards green.
+## Left for the next slice
+- Nonprofit and business pages in the same voice (BV-HOME3 in `docs/PLAN.md`).
