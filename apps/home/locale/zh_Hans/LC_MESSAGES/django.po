@@ -22,10 +22,6 @@ msgid "Next"
 msgstr "下一个"
 
 #: apps/home/templates/home/index.html
-msgid "You have not joined a volunteer day yet."
-msgstr "您还没有参加任何志愿服务日。"
-
-#: apps/home/templates/home/index.html
 msgid "Invitations"
 msgstr "邀请"
 
@@ -108,10 +104,6 @@ msgstr "记录这些时长"
 #: apps/home/templates/home/_now_next.html
 msgid "Now"
 msgstr "当前"
-
-#: apps/home/templates/home/_now_next.html
-msgid "No volunteer day today."
-msgstr "今天没有志愿服务日。"
 
 #: apps/home/templates/home/_now_next.html
 msgid "See all your volunteer days"
@@ -236,3 +228,11 @@ msgstr "您已看完所有内容"
 #: apps/home/templates/home/_left.html
 msgid "Better Volunteer member"
 msgstr "Better Volunteer 成员"
+
+#: apps/home/templates/home/_now_next.html
+msgid "No volunteer day ahead. When you join one, it appears here."
+msgstr "暂无即将到来的志愿服务日。你加入后，它会显示在这里。"
+
+#: apps/home/templates/home/_profile.html
+msgid "Open your next volunteer day"
+msgstr "打开你的下一个志愿服务日"

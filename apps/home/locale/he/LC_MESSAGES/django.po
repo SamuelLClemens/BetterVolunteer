@@ -22,10 +22,6 @@ msgid "Next"
 msgstr "הבא"
 
 #: apps/home/templates/home/index.html
-msgid "You have not joined a volunteer day yet."
-msgstr "עדיין לא הצטרפתם ליום התנדבות."
-
-#: apps/home/templates/home/index.html
 msgid "Invitations"
 msgstr "הזמנות"
 
@@ -108,10 +104,6 @@ msgstr "רישום השעות האלה"
 #: apps/home/templates/home/_now_next.html
 msgid "Now"
 msgstr "עכשיו"
-
-#: apps/home/templates/home/_now_next.html
-msgid "No volunteer day today."
-msgstr "אין יום התנדבות היום."
 
 #: apps/home/templates/home/_now_next.html
 msgid "See all your volunteer days"
@@ -236,3 +228,11 @@ msgstr "אין לכם עדכונים חדשים"
 #: apps/home/templates/home/_left.html
 msgid "Better Volunteer member"
 msgstr "חבר או חברה ב\"עדיף להתנדב\""
+
+#: apps/home/templates/home/_now_next.html
+msgid "No volunteer day ahead. When you join one, it appears here."
+msgstr "אין יום התנדבות קרוב. כשתצטרפו ליום התנדבות, הוא יופיע כאן."
+
+#: apps/home/templates/home/_profile.html
+msgid "Open your next volunteer day"
+msgstr "פתחו את יום ההתנדבות הבא שלכם"

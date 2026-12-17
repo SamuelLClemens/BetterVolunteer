@@ -22,10 +22,6 @@ msgid "Next"
 msgstr "अगला"
 
 #: apps/home/templates/home/index.html
-msgid "You have not joined a volunteer day yet."
-msgstr "आपने अभी तक किसी स्वयंसेवा दिवस में हिस्सा नहीं लिया है।"
-
-#: apps/home/templates/home/index.html
 msgid "Invitations"
 msgstr "निमंत्रण"
 
@@ -108,10 +104,6 @@ msgstr "ये घंटे दर्ज करें"
 #: apps/home/templates/home/_now_next.html
 msgid "Now"
 msgstr "अभी"
-
-#: apps/home/templates/home/_now_next.html
-msgid "No volunteer day today."
-msgstr "आज कोई स्वयंसेवा दिवस नहीं है।"
 
 #: apps/home/templates/home/_now_next.html
 msgid "See all your volunteer days"
@@ -236,3 +228,11 @@ msgstr "आप अब अद्यतन हैं"
 #: apps/home/templates/home/_left.html
 msgid "Better Volunteer member"
 msgstr "Better Volunteer सदस्य"
+
+#: apps/home/templates/home/_now_next.html
+msgid "No volunteer day ahead. When you join one, it appears here."
+msgstr "आगे कोई स्वयंसेवा दिवस नहीं है। जब आप किसी में शामिल होंगे, वह यहाँ दिखेगा।"
+
+#: apps/home/templates/home/_profile.html
+msgid "Open your next volunteer day"
+msgstr "अपना अगला स्वयंसेवा दिवस खोलें"

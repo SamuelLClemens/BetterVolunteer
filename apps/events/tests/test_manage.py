@@ -224,7 +224,7 @@ def test_the_organization_page_lists_open_days_and_the_dashboard_what_is_next(
 
 def test_member_home_shows_the_next_day_joined(client, day, volunteer):
     client.force_login(volunteer)
-    assert "You have not joined a volunteer day yet." in client.get("/en/home/").content.decode()
+    assert 'id="next-title"' not in client.get("/en/home/").content.decode()
     services.join(volunteer, day)
     html = client.get("/en/home/").content.decode()
-    assert "Pantry shift" in html and "You have not joined" not in html
+    assert "Pantry shift" in html and 'id="next-title"' in html

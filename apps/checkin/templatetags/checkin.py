@@ -25,9 +25,9 @@ def checkin_state(context, event):
 
 
 @register.inclusion_tag("checkin/_panel.html", takes_context=True)
-def checkin_panel(context, event, token=""):
-    """Check in, check out, or what came of it, for the signed-in person on this day."""
-    state, user = checkin_state(context, event), _user(context)
+def checkin_panel(context, event, token="", state=None):
+    """Check in, check out, or what came of it, for the signed-in person on this day (`state`: theirs, when already read)."""
+    state, user = state or checkin_state(context, event), _user(context)
     now = timezone.now()
     return {
         "event": event,

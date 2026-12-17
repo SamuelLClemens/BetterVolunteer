@@ -54,7 +54,6 @@ def test_a_new_member_sees_a_welcome_with_three_steps_and_the_way_to_the_first_l
     assert "Better Volunteer member" in html
     assert 'class="home-figure">0<' in html
     assert "Total verified hours" in html
-    assert "No volunteer day today." in html and "You have not joined a volunteer day yet." in html
     assert "Nothing here yet" in html  # the feed's empty state names the next step
 
 

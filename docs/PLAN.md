@@ -1452,3 +1452,11 @@ Expected average (ESTIMATED): today 6.6; code only: about 7.8; with every owner 
 - BV-L6 shipped (PR 378): waiting-list "remove your address" link 44 px. The calendar taps left in BV-A11Y-T. Re-check live after the next deploy (English and Hebrew, light and dark, 375 and 1280 px, GoatCounter hosts blocked).
 - BV-OPS-NEON (2026-12-16, owner): operations item, detail kept private (see private reports).
 - BV-DEP1 follow-up: Dependabot PRs 372 to 375 opened on the first run (2026-12-15) and are green; merge needs the owner's allow in the session. Observe the second Monday run.
+
+## Added 2026-12-17 (BV master 3, round two; build order, one slice per session)
+- BV-NEXT1 (built, PR in `git log`): member home has one filled button that fits the person (find a day, open the next one, or check in and out) and no empty Now and Next pair. It is the "next step" part of BV-RETURN only and stores nothing in the browser.
+- BV-JOINED1: after joining a future day, a warm "You are in" panel with the guide, the date, the place, what happens next and the calendar button. Done: seen at 375 px for a future day, a full day and a day with roles; calm with reduced motion.
+- BV-A11Y2: accessibility follow-up on the shared parts; the list is in the private reports.
+- BV-FIND3: the search box and filters on Find take less height on a phone. Done: first result at or under 560 px at 375 px.
+- BV-REW2: Rewards and My hours in pages, the next three levels first. Done: Rewards under 4,000 px at 375 px for a level 16 member.
+- BV-WARM1: a small first moment after the first verified day, before 8 hours. Done: a new member sees it at 375 px.

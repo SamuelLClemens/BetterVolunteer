@@ -22,10 +22,6 @@ msgid "Next"
 msgstr "التالي"
 
 #: apps/home/templates/home/index.html
-msgid "You have not joined a volunteer day yet."
-msgstr "لم تنضم إلى يوم تطوع بعد."
-
-#: apps/home/templates/home/index.html
 msgid "Invitations"
 msgstr "الدعوات"
 
@@ -108,10 +104,6 @@ msgstr "تسجيل هذه الساعات"
 #: apps/home/templates/home/_now_next.html
 msgid "Now"
 msgstr "الآن"
-
-#: apps/home/templates/home/_now_next.html
-msgid "No volunteer day today."
-msgstr "لا يوجد يوم تطوع اليوم."
 
 #: apps/home/templates/home/_now_next.html
 msgid "See all your volunteer days"
@@ -236,3 +228,11 @@ msgstr "لقد اطّلعت على كل المستجدات."
 #: apps/home/templates/home/_left.html
 msgid "Better Volunteer member"
 msgstr "عضو في Better Volunteer"
+
+#: apps/home/templates/home/_now_next.html
+msgid "No volunteer day ahead. When you join one, it appears here."
+msgstr "لا يوجد يوم تطوع قادم. عندما تنضم إلى يوم تطوع، يظهر هنا."
+
+#: apps/home/templates/home/_profile.html
+msgid "Open your next volunteer day"
+msgstr "افتح يوم تطوعك القادم"

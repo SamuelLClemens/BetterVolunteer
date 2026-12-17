@@ -22,10 +22,6 @@ msgid "Next"
 msgstr "Weiter"
 
 #: apps/home/templates/home/index.html
-msgid "You have not joined a volunteer day yet."
-msgstr "Sie haben noch nicht an einem Einsatztag teilgenommen."
-
-#: apps/home/templates/home/index.html
 msgid "Invitations"
 msgstr "Einladungen"
 
@@ -108,10 +104,6 @@ msgstr "Diese Stunden erfassen"
 #: apps/home/templates/home/_now_next.html
 msgid "Now"
 msgstr "Jetzt"
-
-#: apps/home/templates/home/_now_next.html
-msgid "No volunteer day today."
-msgstr "Heute kein Einsatztag."
 
 #: apps/home/templates/home/_now_next.html
 msgid "See all your volunteer days"
@@ -236,3 +228,11 @@ msgstr "Sie sind auf dem neuesten Stand"
 #: apps/home/templates/home/_left.html
 msgid "Better Volunteer member"
 msgstr "Mitglied bei Better Volunteer"
+
+#: apps/home/templates/home/_now_next.html
+msgid "No volunteer day ahead. When you join one, it appears here."
+msgstr "Kein Einsatztag in Sicht. Wenn Sie sich für einen anmelden, erscheint er hier."
+
+#: apps/home/templates/home/_profile.html
+msgid "Open your next volunteer day"
+msgstr "Ihren nächsten Einsatztag öffnen"
