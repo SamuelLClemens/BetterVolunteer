@@ -114,3 +114,10 @@ Open this file when a slice changes the shell, the navigation or the error pages
 
 ## BV-SEP1 (2026-12-12): one-country sites
 `markets.single()` is true on an instance (BV_COUNTRY) and on the live USA site, because `data/bridge.json` `door_only` ships ON. Such a site names the other country only in the country map (`core/_settings_map.html`, last block of home, nonprofits, businesses and Settings). Copy that names the country uses `{{ site_country }}`. Tests run with door_only OFF (`conftest.py`) unless marked `shipped_bridge`. Old Israeli register addresses are no longer announced in robots.txt on the USA host.
+
+## BV-A11Y2 (2026-12-17): what a screen reader and a keyboard need from the shared parts
+- Details list (`.fact-list`): a row is `div.fact-row` holding only `dt` and `dd`; the icon goes inside the `dt` (the CSS places it in the row's start column), never beside it and never inside a second `div`.
+- Account menu: the `summary` has no `aria-label`. Its name is the text in it: the member's name, then a `visually-hidden` "Account menu" with the unread number. An `aria-label` would hide the name that is on the screen.
+- Bottom bar: `html:has(> .has-bar)` carries `scroll-padding-block-end` under 768 px, so a link reached with Tab stops above the bar; `html` carries `scroll-padding-block-start` for the sticky header (Shift and Tab). Scroll padding and an element's `scroll-margin` add up: do not put `--topbar-h` in both. A new fixed bar needs the same.
+- The skip link stays outside the landmarks on purpose: it is the first thing on the page and the usual pattern.
+- Tests for these and for the Calendar and Impact pages: `apps/events/tests/test_a11y2.py`.

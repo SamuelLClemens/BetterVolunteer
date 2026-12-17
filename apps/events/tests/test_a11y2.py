@@ -1,4 +1,4 @@
-"""BV-A11Y2: what a screen reader and a keyboard need from the shared page parts: a valid Details list, headings in order on the Calendar, an account menu named after what it shows, one name for each region, and a focused link clear of the bottom bar."""
+"""BV-A11Y2: what a screen reader and a keyboard need from the shared page parts: a valid Details list, headings in order on the Calendar, an account menu named after what it shows, one name for each region, and a focused link clear of the header and the bottom bar."""
 
 from html.parser import HTMLParser
 from pathlib import Path
@@ -88,8 +88,12 @@ def test_the_impact_panel_keeps_its_name_on_the_profile(client, volunteer):
     assert "impact-title" in outline(client, reverse("profiles:me")).regions
 
 
-def test_a_focused_link_scrolls_clear_of_the_bottom_bar_and_a_chip_is_a_full_target():
+def test_a_focused_link_scrolls_clear_of_both_bars_and_a_chip_is_a_full_target():
     base = (ROOT / "static/css/base.css").read_text()
+    page = base.split("\nhtml {")[1].split("}")[0]
+    assert "scroll-padding-block-start: calc(var(--topbar-h)" in page
+    section = base.split("section[id] {")[1].split("}")[0]
+    assert "--topbar-h" not in section  # the two add up: an anchor would land too low
     rule = base.split("html:has(> .has-bar) {")[1].split("}")[0]
     assert "scroll-padding-block-end" in rule and "var(--bottombar-h)" in rule
     month = (ROOT / "apps/events/static/events/calmonth.css").read_text()

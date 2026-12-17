@@ -13,6 +13,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scroll-padding-block-start: calc(var(--topbar-h) + var(--s-2)); /* what the keyboard or a link reaches stops below the sticky header */
 }
 
 body {
@@ -76,7 +77,7 @@ main:focus {
 }
 
 section[id] {
-  scroll-margin-block-start: calc(var(--topbar-h) + var(--s-4));
+  scroll-margin-block-start: var(--s-2); /* on top of the page's scroll padding */
 }
 
 
