@@ -27,3 +27,31 @@
 .find-more[open] > summary::after {
   transform: translateY(25%) rotate(-135deg);
 }
+
+/* On a phone the tabs keep to one row, so the first result stands higher (BV-FIND3). Words too long for the screen scroll sideways; the padding leaves room for the focus ring, which the scrolling row would cut off. */
+@media (max-width: 767px) {
+  .find-tabs {
+    flex-wrap: nowrap;
+    gap: var(--s-1);
+    margin: calc(-1 * var(--s-1)) calc(-1 * var(--s-1)) var(--s-2);
+    padding: var(--s-1);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .find-tabs a {
+    flex: none;
+    padding-inline: var(--s-2);
+    font-size: var(--t-1);
+    white-space: nowrap;
+  }
+
+  .find-tabs a:focus-visible {
+    outline-offset: 1px; /* the whole ring fits the padding of the row */
+  }
+}
+
+/* The count and the view buttons keep a little air from the form above and the first card below. */
+.find-bar {
+  margin-block: var(--s-2);
+}
