@@ -56,3 +56,7 @@ Moved out of `docs/HANDOFF.md` on 2026-11-05 so that no session reads it at star
 - It shows only before check-in opens. A running day keeps its Check in button, an ended or cancelled day its notice, and a person who only asked for a role or waits for a place sees their own line.
 - The address is printed only when `roles.site_visible` says so (`site` in the view). `cs.reason` is printed only for the state `soon`: other states carry reasons written for other people.
 - The panel adds no motion; the guide's own float stops with reduced motion (`mascot.css`). Tests: `tests/test_joined_panel.py`.
+
+## BV-A11Y2 (2026-12-17): Calendar headings and chips
+- The Calendar's search card is an `h2` (it stands before the month title, also an `h2`); the small month, the filters and the lists under the title are `h3`. Headings never skip a level in any view.
+- A day chip in the month grid is at least 24 px high (`calmonth.css`). Tests: `tests/test_a11y2.py`.

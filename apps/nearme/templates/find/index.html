@@ -4,7 +4,7 @@
 {% block title %}{% translate "Find volunteering" %} · {{ block.super }}{% endblock %}
 {% block description %}{% translate "Find volunteer opportunities, nonprofits and perks near you. Filter by place, cause, date, time, commitment and skills. Your location is never stored." %}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'events/nearby.css' %}"><link rel="stylesheet" href="{% static 'events/calendar.css' %}"><link rel="stylesheet" href="{% static 'events/observances.css' %}"><link rel="stylesheet" href="{% static 'nearme/nearme.css' %}"><link rel="stylesheet" href="{% static 'find/find.css' %}"><link rel="stylesheet" href="{% static 'find/folds.css' %}">{% endblock %}
-{% block scripts %}<script src="{% static 'nearme/near.js' %}" defer></script>{% endblock %}
+{% block scripts %}<script src="{% static 'nearme/near.js' %}" defer></script><script src="{% static 'find/tabs.js' %}" defer></script>{% endblock %}
 {% block content %}
 <section class="find-head for-volunteers" aria-labelledby="page-title">
   <h1 id="page-title">{% translate "Find volunteering" %}</h1>

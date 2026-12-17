@@ -69,7 +69,8 @@
 .cv-chip {
   display: block;
   overflow: hidden;
-  padding: 1px var(--s-1);
+  min-block-size: 24px;
+  padding: 2px var(--s-1);
   border-inline-start: 0.25rem solid var(--edge);
   background: var(--tint);
   color: var(--text);

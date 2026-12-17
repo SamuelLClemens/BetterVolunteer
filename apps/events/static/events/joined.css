@@ -38,11 +38,15 @@
 
 .joined-next li {
   display: flex;
-  align-items: center;
+  align-items: flex-start; /* the icon stands level with the first line */
   gap: var(--s-3);
 }
 
 .joined-next .icon {
   flex: none;
   color: var(--accent-text);
+}
+
+.joined-next li > .fact-link {
+  align-items: flex-start; /* a tall target: its words start beside the icon */
 }

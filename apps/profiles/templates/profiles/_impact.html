@@ -1,5 +1,5 @@
 {# The Impact panel (IM1): this month's and all verified hours, progress to the next fruit and quest, how often the member's profile was viewed (a count, never who), how many members their donated benefits reached, and one suggested day. Every figure is read from stored rows (`impact.py`); one that nothing stores says "Not measured". Draw it with `{% impact_panel %}` or include it with `impact`; the page loads levels/levels.css, profiles/thermo.css and profiles/impact.css. Only the member sees it. #}
-{% load i18n hours %}{% if impact %}<section class="section profile-section impact" aria-labelledby="impact-title">
+{% load i18n hours %}{% if impact %}<section class="section profile-section impact"{% if not own_page %} aria-labelledby="impact-title"{% endif %}>
   <h2 id="impact-title">{% translate "Your impact" %}</h2>
   <p class="impact-note">{% translate "Only you see this. Every number comes from hours a nonprofit verified or from what the site already keeps; where nothing is kept it says Not measured." %}</p>
   <ul class="profile-tiles">

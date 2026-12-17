@@ -25,7 +25,7 @@
 </a>
 
 <dl class="fact-list">
-  {% for icon, label, value in v.facts %}<div class="fact-row">{% include "core/_icon.html" with name=icon %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div></div>
+  {% for icon, label, value in v.facts %}<div class="fact-row"><dt>{% include "core/_icon.html" with name=icon %}{{ label }}</dt><dd>{{ value }}</dd></div>
   {% endfor %}
 </dl>
 
