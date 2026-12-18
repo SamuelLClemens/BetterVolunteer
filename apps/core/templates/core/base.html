@@ -41,20 +41,7 @@
   {% if LANG == "he" %}<link rel="preload" href="{% static 'fonts/noto-sans-hebrew.woff2' %}" as="font" type="font/woff2" crossorigin>
   {% elif LANG == "ar" %}<link rel="preload" href="{% static 'fonts/noto-sans-arabic-400.woff2' %}" as="font" type="font/woff2" crossorigin>
   {% elif LANG == "hi" %}<link rel="preload" href="{% static 'fonts/noto-sans-devanagari-400.woff2' %}" as="font" type="font/woff2" crossorigin>
-  {% endif %}<link rel="stylesheet" href="{% static 'css/tokens.css' %}">
-  <link rel="stylesheet" href="{% static 'css/palette.css' %}">
-  <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
-  <link rel="stylesheet" href="{% static 'css/base.css' %}">
-  <link rel="stylesheet" href="{% static 'core/shell.css' %}">
-  <link rel="stylesheet" href="{% static 'core/menu.css' %}">
-  <link rel="stylesheet" href="{% static 'core/header-tools.css' %}">
-  <link rel="stylesheet" href="{% static 'core/footer.css' %}">
-  <link rel="stylesheet" href="{% static 'css/components.css' %}">
-  <link rel="stylesheet" href="{% static 'css/parts.css' %}">
-  <link rel="stylesheet" href="{% static 'css/parts-v3.css' %}">
-  <link rel="stylesheet" href="{% static 'css/parts-v4.css' %}">
-  <link rel="stylesheet" href="{% static 'mascot/mascot.css' %}">
-  <link rel="stylesheet" href="{% static 'css/forms.css' %}">
+  {% endif %}<link rel="stylesheet" href="{% static 'css/bundle.css' %}">
   {% block styles %}{% endblock %}
 </head>
 <body{% if nav_bar %} class="has-bar"{% endif %} data-track="{{ track }}" data-release="{{ release }}" data-card-member="{{ card_member }}" data-card-url="{{ card_url }}">

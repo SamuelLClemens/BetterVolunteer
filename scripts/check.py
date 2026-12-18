@@ -19,7 +19,7 @@ CHAR_LIMITS = {"docs/HANDOFF.md": 15_000}  # the line limit alone let 38,220 cha
 README_MAX = 30
 FONT_BUDGET = 120_000  # bytes of font files per script
 SOURCE_EXT = (".py", ".html", ".js", ".css")
-EXEMPT = ("/migrations/", "static/vendor/", "/vendor/")
+EXEMPT = ("/migrations/", "static/vendor/", "/vendor/", "static/css/bundle.css")
 BLOCKED_EXT = tuple(".xlsx .xls .csv .pptx .docx .pdf .sqlite3 .pem .key .p12".split())
 JSC = "/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc"
 STARTS = {".py": ('"""', "#"), ".html": ("{#",), ".js": ("//", "/*"), ".css": ("/*",)}
@@ -269,6 +269,7 @@ def main():
         ("fonts", check_fonts),
         ("readmes", check_readmes),
         ("migrations", lambda fs: load_script("check_migrations").check_migrations(fs, read)),
+        ("css-bundle", lambda fs: load_script("check_css_bundle").check_css_bundle(fs, read)),
         ("map", lambda fs: check_map(fs, project_map)),
         ("release", lambda fs: load_script("check_release").check_release(fs, read)),
         ("no-em-dash", lambda fs: load_script("check_dashes").check_dashes(fs, read)),
