@@ -9,7 +9,7 @@
   {{ form.credential }}
   <div class="field{% if form.name.errors %} has-error{% endif %}">
     <label for="{{ form.name.id_for_label }}">{% translate "Name of this passkey" %}</label>{{ form.name }}
-    {% if form.name.errors %}<ul class="errorlist" role="alert">{% for error in form.name.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+    {% if form.name.errors %}<ul class="errorlist" id="{{ form.name.auto_id }}_error" role="alert">{% for error in form.name.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
   </div>
   {% if form.passwordless %}<input type="checkbox" name="passwordless" id="{{ form.passwordless.auto_id }}" checked hidden>{% endif %}
   {% if form.non_field_errors %}<div class="form-error" role="alert">{{ form.non_field_errors }}</div>{% endif %}

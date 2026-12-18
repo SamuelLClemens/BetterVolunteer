@@ -192,6 +192,12 @@
   font-size: clamp(0.6875rem, 3.1vw, var(--fs-0));
 }
 
+/* Arabic "Profile" is two words and needs about 70 px: a slightly smaller label keeps it on one line in the 75 px column (the tab names are unchanged). */
+:lang(ar) .bottombar:has(a:nth-child(5)) span {
+  font-size: clamp(0.625rem, 2.8vw, var(--fs-0));
+  white-space: nowrap;
+}
+
 @media (min-width: 768px) {
   .bottombar {
     display: none;

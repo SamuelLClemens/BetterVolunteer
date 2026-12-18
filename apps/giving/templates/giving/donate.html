@@ -9,11 +9,11 @@
 <section class="panel" aria-labelledby="donate-title">
   <h2 id="donate-title">{% translate "Your gift" %}</h2>
   <p>{% translate "A donation buys nothing. It does not change your level, your badges or what you can use, and it is not tied to any volunteer activity." %}</p>
-  {% if errors %}<ul class="errorlist" role="alert">{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+  {% if errors %}<ul class="errorlist" id="donate-errors" role="alert">{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
   <form class="form" method="post" action="{% url 'giving:donate_checkout' %}">
     {% csrf_token %}
     <label for="donate-amount">{% blocktranslate %}Amount in {{ currency }}{% endblocktranslate %}</label>
-    <input id="donate-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" required aria-describedby="donate-limits">
+    <input id="donate-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" required aria-describedby="donate-limits{% if errors %} donate-errors{% endif %}"{% if errors %} aria-invalid="true"{% endif %}>
     <p id="donate-limits" class="muted">{% blocktranslate %}From {{ min_amount }} to {{ max_amount }} {{ currency }}.{% endblocktranslate %}</p>
     <div class="form-actions">
       <button class="btn btn-primary" type="submit">{% translate "Continue to payment" %}</button>

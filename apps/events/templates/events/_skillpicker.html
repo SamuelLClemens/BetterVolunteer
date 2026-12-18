@@ -1,9 +1,9 @@
 {# One list of skills as tick boxes in eight closed groups; a group with a chosen skill is open. #}
-<fieldset class="field skill-picker{% if field.errors %} has-error{% endif %}">
+<fieldset class="field skill-picker{% if field.errors %} has-error{% endif %}"{% if field.errors %} aria-describedby="{{ field.auto_id }}_error"{% endif %}>
   <legend>{{ field.label }}</legend>
   {% for name, items in groups %}<details{% for key, label, on in items %}{% if on %} open{% endif %}{% endfor %}>
     <summary>{{ name }}</summary>
     <ul class="pick-list">{% for key, label, on in items %}<li><input type="checkbox" id="{{ field.auto_id }}_{{ key }}" name="{{ field.html_name }}" value="{{ key }}"{% if on %} checked{% endif %}><label for="{{ field.auto_id }}_{{ key }}">{{ label }}</label></li>{% endfor %}</ul>
   </details>{% endfor %}
-  {% if field.errors %}<ul class="errorlist" role="alert">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+  {% if field.errors %}<ul class="errorlist" id="{{ field.auto_id }}_error" role="alert">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
 </fieldset>

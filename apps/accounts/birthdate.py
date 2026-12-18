@@ -53,6 +53,10 @@ class BirthDateWidget(forms.MultiWidget):
             sub["name"] = f"{name}_{part}"
             sub["label"] = label
             sub["attrs"] = {**sub["attrs"], "id": f"id_{name}_{part}"}
+            if (
+                attrs and attrs.get("aria-invalid") and attrs.get("id")
+            ):  # the group's errors, by the id _fields.html gives them
+                sub["attrs"]["aria-describedby"] = f"{attrs['id']}_error"
         return ctx
 
 

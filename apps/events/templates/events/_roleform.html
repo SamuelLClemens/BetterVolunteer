@@ -3,6 +3,6 @@
 {% if role_form.non_field_errors %}<div class="form-error" role="alert">{{ role_form.non_field_errors }}</div>{% endif %}
 {% for field in role_form %}{% if field.name == "skills_required" or field.name == "skills_nice" %}{% skill_picker field %}{% else %}<div class="field{% if field.errors %} has-error{% endif %}">
   <label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
-  {% if field.help_text %}<p class="help">{{ field.help_text }}</p>{% endif %}
-  {% if field.errors %}<ul class="errorlist" role="alert">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+  {% if field.help_text %}<p class="help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}
+  {% if field.errors %}<ul class="errorlist" id="{{ field.auto_id }}_error" role="alert">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
 </div>{% endif %}{% endfor %}
