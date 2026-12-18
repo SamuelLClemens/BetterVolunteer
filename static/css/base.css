@@ -212,3 +212,16 @@ section[id] {
   color: var(--text-muted);
   opacity: 1;
 }
+
+/* BV-D1: a phone zooms the page when a text field is under 16px, and a tick box is a small target: fields keep 16px, a label that holds a tick box or radio is a 44px hit area (guard: scripts/check_taps.py). */
+:where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="hidden"]), select, textarea) {
+  font-size: max(var(--fs-1), 16px);
+}
+
+label:has(> input[type="checkbox"], > input[type="radio"]) {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-block-size: 44px;
+}
+
