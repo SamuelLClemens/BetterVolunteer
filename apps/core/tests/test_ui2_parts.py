@@ -36,12 +36,12 @@ def test_every_part_has_a_rule_in_the_new_sheet():
         assert f".{part}" in CSS, part
 
 
-def test_the_new_sheet_loads_after_the_older_parts(client):
-    html = client.get("/en/").content.decode()
+def test_the_new_sheet_comes_after_the_older_parts_in_the_bundle():
+    bundle = (Path(__file__).resolve().parents[3] / "static" / "css" / "bundle.css").read_text()
     assert (
-        html.index("css/parts-v3.css")
-        < html.index("css/parts-v4.css")
-        < html.index("css/forms.css")
+        bundle.index("---- static/css/parts-v3.css")
+        < bundle.index("---- static/css/parts-v4.css")
+        < bundle.index("---- static/css/forms.css")
     )
 
 

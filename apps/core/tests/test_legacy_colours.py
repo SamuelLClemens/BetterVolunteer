@@ -14,7 +14,12 @@ EXEMPT = ("--plan-", "--shadow")  # plan bands carry their own ink; shadows are 
 def sheets():
     skip = {".venv", ".claude", "vendor", ".shots", "node_modules", "staticfiles"}
     # Relative to ROOT: a session runs inside .claude/worktrees, and its siblings' copies must not count.
-    return [path for path in ROOT.rglob("*.css") if not skip & set(path.relative_to(ROOT).parts)]
+    # bundle.css is generated from sheets this list already holds (scripts/build_css.py).
+    return [
+        path
+        for path in ROOT.rglob("*.css")
+        if not skip & set(path.relative_to(ROOT).parts) and path.name != "bundle.css"
+    ]
 
 
 @pytest.mark.parametrize("theme", ("light", "dark"))
