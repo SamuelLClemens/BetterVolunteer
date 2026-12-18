@@ -153,50 +153,67 @@
   });
 
   if (!Object.keys(venues).length) return;
-  lib.setWorkerUrl(box.dataset.worker);
-  box.hidden = false; // shown while it loads, so the map is made at its real size and the page does not jump
-  try {
-    map = new lib.Map(Object.assign({
-      container: box,
-      style: box.dataset.style,
-      attributionControl: { compact: true },
-      cooperativeGestures: true,
-      locale: {
-        "CooperativeGesturesHandler.MobileHelpText": box.dataset.helpTouch,
-        "CooperativeGesturesHandler.WindowsHelpText": box.dataset.helpCtrl,
-        "CooperativeGesturesHandler.MacHelpText": box.dataset.helpCmd
-      }
-    }, camera(extent()))); // starts on the pins, so the first tiles fetched are the ones in view
-  } catch (error) {
-    box.hidden = true; // no WebGL: the list is all there is
-    return;
-  }
-  map.on("error", function (event) {
-    if (!ready && !event.sourceId) box.hidden = true; // the style would not load (offline, blocked): hide the empty box
-  });
-  map.on("click", function (event) {
-    // a click on the map closes the popup, but not the click on a pin that just opened it
-    if (current && !event.originalEvent.target.closest(".pin")) current.remove();
-  });
-  map.addControl(new lib.NavigationControl({ showCompass: false }), "top-right");
-  map.once("idle", function () {
-    box.dataset.ready = "1"; // the first view is drawn (screenshots and tests wait for this)
-  });
-  map.once("load", function () {
-    box.hidden = false;
-    map.resize();
-    Object.keys(venues).forEach(function (key) {
-      pinFor(venues[key]);
+  // On a phone the list shows first and the map box is not laid out (display: none): build the map the first time it is shown, at its real size.
+  function build() {
+    lib.setWorkerUrl(box.dataset.worker);
+    box.hidden = false; // shown while it loads, so the map is made at its real size and the page does not jump
+    try {
+      map = new lib.Map(Object.assign({
+        container: box,
+        style: box.dataset.style,
+        attributionControl: { compact: true },
+        cooperativeGestures: true,
+        locale: {
+          "CooperativeGesturesHandler.MobileHelpText": box.dataset.helpTouch,
+          "CooperativeGesturesHandler.WindowsHelpText": box.dataset.helpCtrl,
+          "CooperativeGesturesHandler.MacHelpText": box.dataset.helpCmd
+        }
+      }, camera(extent()))); // starts on the pins, so the first tiles fetched are the ones in view
+    } catch (error) {
+      box.hidden = true; // no WebGL: the list is all there is
+      return;
+    }
+    map.on("error", function (event) {
+      if (!ready && !event.sourceId) box.hidden = true; // the style would not load (offline, blocked): hide the empty box
     });
-    ready = true;
-    refresh();
-    showYou();
-    Array.prototype.forEach.call(document.querySelectorAll("[data-show-on-map]"), function (button) {
-      var card = button.closest("[data-day]");
-      button.parentNode.hidden = false;
-      button.addEventListener("click", function () {
-        if (card.venue) open(card.venue, false);
+    map.on("click", function (event) {
+      // a click on the map closes the popup, but not the click on a pin that just opened it
+      if (current && !event.originalEvent.target.closest(".pin")) current.remove();
+    });
+    map.addControl(new lib.NavigationControl({ showCompass: false }), "top-right");
+    map.once("idle", function () {
+      box.dataset.ready = "1"; // the first view is drawn (screenshots and tests wait for this)
+    });
+    map.once("load", function () {
+      box.hidden = false;
+      map.resize();
+      Object.keys(venues).forEach(function (key) {
+        pinFor(venues[key]);
+      });
+      ready = true;
+      refresh();
+      showYou();
+      Array.prototype.forEach.call(document.querySelectorAll("[data-show-on-map]"), function (button) {
+        var card = button.closest("[data-day]");
+        button.parentNode.hidden = false;
+        button.addEventListener("click", function () {
+          if (card.venue) open(card.venue, false);
+        });
       });
     });
-  });
+  }
+
+  function shown() {
+    return box.offsetWidth > 0;
+  }
+
+  if (shown()) {
+    build();
+  } else {
+    document.addEventListener("nearby:view", function wait() {
+      if (!shown()) return;
+      document.removeEventListener("nearby:view", wait);
+      build();
+    });
+  }
 })();

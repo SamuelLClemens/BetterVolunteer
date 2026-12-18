@@ -240,8 +240,10 @@
   font-size: var(--fs-0);
 }
 
-/* The credit is required text; its links get padding so each is at least 24 px high, the WCAG 2.5.8 floor (BV-A11Y-T, audit F3). */
+/* The credit is required text; each of its links is a 44 px target (WCAG 2.5.5, the site's floor), not only the 24 px of 2.5.8. */
 .nearby-map .maplibregl-ctrl-attrib a {
-  display: inline-block;
-  padding-block: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: 0.25rem;
 }

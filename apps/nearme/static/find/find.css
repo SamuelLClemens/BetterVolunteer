@@ -255,8 +255,17 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-4);
+  align-items: center;
   justify-content: center;
   margin-block: var(--s-4);
+}
+
+.find-pager a {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding-inline: var(--s-2);
 }
 
 .find-saved {

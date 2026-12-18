@@ -1,0 +1,90 @@
+/* Opportunities on a phone: the list comes first, one List/Map switch shows the map instead, one row of tools, a compact search, and a Join shortcut on each card (logical properties only, colours from tokens). */
+.filters {
+  padding: var(--s-3) var(--s-4);
+}
+
+.filters-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-2) var(--s-3);
+}
+
+.nearby-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  align-items: center;
+  margin-block-start: var(--s-3);
+}
+
+.nearby-bar .nearby-tools {
+  margin: 0;
+}
+
+.nearby-tools .help:empty {
+  display: none;
+}
+
+.view-toggle {
+  display: inline-flex;
+  overflow: hidden;
+  background: var(--surface);
+  border: 2px solid var(--accent-text);
+  border-radius: var(--radius-pill);
+}
+
+.view-toggle[hidden] {
+  display: none;
+}
+
+.view-choice {
+  min-inline-size: 5rem;
+  min-block-size: 44px;
+  padding-inline: var(--s-4);
+  background: transparent;
+  border: 0;
+  color: var(--accent-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.view-choice[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.view-choice:focus-visible {
+  outline: 3px solid var(--c-ink);
+  outline-offset: -3px;
+}
+
+.day-join-row {
+  margin-block-start: var(--s-3);
+}
+
+.day-join {
+  min-block-size: 44px;
+}
+
+/* Below the split view one pane shows at a time; the list is the default so the first card is on the first screen. */
+@media (max-width: 59.9375rem) {
+  .nearby-bar {
+    min-block-size: 44px;
+  }
+
+  .nearby-layout[data-view="list"] .nearby-map,
+  .nearby-layout[data-view="map"] .days,
+  .nearby-layout[data-view="map"] .nearby-list .help {
+    display: none;
+  }
+
+  .nearby-layout[data-view="map"] .nearby-map {
+    block-size: max(18rem, 60svh);
+  }
+}
+
+@media (min-width: 60rem) {
+  .view-toggle {
+    display: none;
+  }
+}
