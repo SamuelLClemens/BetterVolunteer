@@ -1,4 +1,4 @@
-{# Filters for the opportunities list: words, then cause, city, date and places left (a plain GET form), and the JavaScript-only "Closest to me" tools. #}
+{# Filters for the opportunities list: words, then cause, city, date and places left (a plain GET form), and one row of JavaScript-only tools: the List/Map switch (a phone shows one at a time) and "Closest to me". #}
 {% load i18n %}
 <form class="filters" method="get" action="{% url 'events:list' %}" role="search" aria-label="{% translate 'Find volunteer days' %}">
   <div class="filters-row">
@@ -19,6 +19,11 @@
   {% if search.active and search.days %}<p class="filters-clear"><a href="{% url 'events:list' %}">{% translate "Clear all filters" %}</a></p>{% endif %}
 </form>
 
+<div class="nearby-bar">
+{% if search.days %}<div class="view-toggle" role="group" aria-label="{% translate 'View' %}" data-view-toggle hidden>
+  <button class="view-choice" type="button" aria-pressed="true" data-view="list">{% translate "List" %}</button>
+  <button class="view-choice" type="button" aria-pressed="false" data-view="map">{% translate "Map" %}</button>
+</div>{% endif %}
 <div class="nearby-tools" data-nearby hidden data-locating="{% translate 'Finding your location…' %}" data-found="{% translate 'Closest first. Your location stays in this browser; we never receive it.' %}" data-denied="{% translate 'Location is blocked. Allow it in your browser to sort by distance.' %}" data-failed="{% translate 'We could not find your location, so the days stay in date order.' %}" data-away="{% translate '{distance} from you' %}" data-within="{% translate 'Showing days within {distance} of you.' %}" data-none="{% translate 'No volunteer days within {distance} of you. Try a wider distance.' %}">
   <button class="btn btn-outline" type="button" data-nearby-button>{% translate "Closest to me" %}</button>
   <div class="field nearby-radius" data-radius-field hidden>
@@ -26,4 +31,5 @@
     <select id="nearby-radius" data-radius><option value="">{% translate "Any distance" %}</option></select>
   </div>
   <p class="help" data-nearby-note role="status"></p>
+</div>
 </div>

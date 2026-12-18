@@ -1,0 +1,9 @@
+{# The day page's join action again, pinned above the phone's bottom bar so Join is within reach however far down the person has read; it is the last thing in the page, so at the end it rests in the flow and covers nothing. Same actions and rules as the summary card: a visitor logs in, a day with roles goes to the roles, any other day is joined with one tap. #}
+{% load i18n %}
+{% if open and not joined and not my_hold %}{% if cs.active and not event.remote %}{% elif rows or not event.is_full %}
+<div class="join-bar" data-join-bar>
+  {% if not user.is_authenticated %}<a class="btn btn-primary" href="{{ login_url }}">{% translate "Log in to join" %}</a>
+  {% elif rows %}<a class="btn btn-primary" href="#roles">{% translate "Choose a role" %}</a>
+  {% else %}<form method="post" action="{% url 'events:join' pk=event.pk %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% translate "Join this volunteer day" %}</button></form>{% endif %}
+</div>
+{% endif %}{% endif %}

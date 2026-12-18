@@ -1,0 +1,23 @@
+/* The day page's join bar on a phone: it stays above the bottom bar while the page scrolls and rests in the flow at the end of the page, so it never covers text (logical properties only, colours from tokens). */
+.join-bar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .join-bar {
+    position: sticky;
+    inset-block-end: calc(var(--bottombar-h) + env(safe-area-inset-bottom));
+    z-index: 15;
+    display: block;
+    margin-block-start: var(--s-4);
+    padding: var(--s-3) var(--s-4);
+    background: var(--surface);
+    border-block-start: 1px solid var(--border);
+    box-shadow: 0 -4px 14px -8px light-dark(oklch(0.25 0.03 258 / 0.3), oklch(0 0 0 / 0.6));
+  }
+
+  .join-bar .btn {
+    inline-size: 100%;
+    min-block-size: 48px;
+  }
+}

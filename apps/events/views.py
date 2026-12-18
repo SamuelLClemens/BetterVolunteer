@@ -37,6 +37,11 @@ def map_csp():
     return csp
 
 
+def _joined_ids(user):
+    """The ids of the days this person signed up for (none for a visitor), in one query for the whole list."""
+    return set(user.signups.values_list("event_id", flat=True)) if user.is_authenticated else set()
+
+
 @require_safe
 @csp_override(map_csp())
 def opportunities(request):
@@ -45,6 +50,9 @@ def opportunities(request):
     found = search.run(request.GET, market)
     context = {
         "search": found,
+        "joined_ids": _joined_ids(
+            request.user
+        ),  # the card's Join shortcut skips days already joined
         "map_style_url": settings.MAP_STYLE_URL,
         # days listed from organisations' own calendars (R1b): this market only, and only when no filter is in use
         "elsewhere": [] if found.active else external.upcoming(market),

@@ -5,7 +5,8 @@
 {% block description %}{% translate "Join a volunteer day, check in when you arrive, and every verified hour counts toward your level and rewards. No account is needed to look around." %}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}">
 <link rel="stylesheet" href="{% static 'events/nearby.css' %}">
-<link rel="stylesheet" href="{% static 'find/find.css' %}">{% if search.days %}
+<link rel="stylesheet" href="{% static 'find/find.css' %}">
+<link rel="stylesheet" href="{% static 'events/listview.css' %}">{% if search.days %}
 <link rel="stylesheet" href="{% static 'events/vendor/maplibre/maplibre-gl.css' %}">{% endif %}{% endblock %}
 {% block content %}
 <section class="find-head find-head-page for-volunteers" aria-labelledby="page-title">
@@ -16,13 +17,13 @@
 <section class="section nearby" aria-labelledby="results-title">
   {% if search.known %}
   {% include "events/_filters.html" %}
-  <div class="nearby-layout">
+  <div class="nearby-layout" data-view-layout data-view="list">
     {% if search.days %}<div class="nearby-map" data-map role="region" aria-label="{% translate 'Map of these volunteer days' %}" data-style="{{ map_style_url }}" data-worker="{% static 'events/vendor/maplibre/maplibre-gl-csp-worker.js' %}" data-help-touch="{% translate 'Use two fingers to move the map' %}" data-help-ctrl="{% translate 'Use Ctrl + scroll to zoom the map' %}" data-help-cmd="{% translate 'Use ⌘ + scroll to zoom the map' %}"><noscript><p class="help">{% translate "Turn on JavaScript to see the map." %}</p></noscript></div>{% endif %}
     <div class="nearby-list">
       {% if search.days %}<h2 id="results-title" class="nearby-count" data-count>{% if search.active %}{% blocktranslate trimmed count count=search.total %}{{ count }} volunteer day matches{% plural %}{{ count }} volunteer days match{% endblocktranslate %}{% else %}{% blocktranslate trimmed count count=search.total %}{{ count }} volunteer day coming up{% plural %}{{ count }} volunteer days coming up{% endblocktranslate %}{% endif %}</h2>{% endif %}
       {% if search.capped %}<p class="help">{% blocktranslate trimmed with shown=search.days|length %}Showing the first {{ shown }}. Narrow your search to see the rest.{% endblocktranslate %}</p>{% endif %}
       {% if search.days %}
-      <ul class="days" data-days>{% for event in search.days %}{% include "events/_day.html" with pin=True %}{% endfor %}</ul>
+      <ul class="days" data-days>{% for event in search.days %}{% include "events/_day.html" with pin=True shortcut=True %}{% endfor %}</ul>
       {% else %}
       <div class="empty" role="status">
         {% include "core/_icon.html" with name="compass" %}
@@ -51,4 +52,5 @@
 {% endblock %}
 {% block scripts %}{% if search.days %}<script src="{% static 'events/vendor/maplibre/maplibre-gl-csp.js' %}" defer></script>
 <script src="{% static 'events/map.js' %}" defer></script>
-<script src="{% static 'events/nearby.js' %}" defer></script>{% endif %}{% endblock %}
+<script src="{% static 'events/nearby.js' %}" defer></script>
+<script src="{% static 'events/view.js' %}" defer></script>{% endif %}{% endblock %}

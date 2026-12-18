@@ -1,9 +1,9 @@
-{# A volunteer day: when and where, places left, one primary action (join, the "You are in" panel with the calendar button, or log in to join), and JobPosting markup. #}
+{# A volunteer day: when and where, places left, one primary action (join, the "You are in" panel with the calendar button, or log in to join) repeated in a bar pinned above the phone's bottom bar, and JobPosting markup. #}
 {% extends "core/base.html" %}
 {% load i18n tz static checkin sponsored_items crew_parts belonging_parts socials_parts waiver_parts proposal_parts wa_invite %}
 {% block title %}{{ event.title }} · {{ event.org.name }} · {{ block.super }}{% endblock %}
 {% block description %}{{ event.org.name }}: {{ event.description|default:event.title|truncatechars:150 }}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'checkin/checkin.css' %}">{% if joined %}<link rel="stylesheet" href="{% static 'events/joined.css' %}">{% endif %}{% crew_styles %}{% belonging_styles %}{% socials_styles %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'checkin/checkin.css' %}"><link rel="stylesheet" href="{% static 'events/joinbar.css' %}">{% if joined %}<link rel="stylesheet" href="{% static 'events/joined.css' %}">{% endif %}{% crew_styles %}{% belonging_styles %}{% socials_styles %}{% endblock %}
 {% block scripts %}{% if user.is_authenticated %}<script src="{% static 'checkin/checkin.js' %}" defer></script>{% endif %}{% endblock %}
 {% block content %}
 <section class="day-head" aria-labelledby="page-title">
@@ -72,5 +72,6 @@
 {% include "volunteers/_wait.html" with part="status" %}
 
 {% if can_manage %}<p class="aside"><a href="{% url 'events:edit' org=event.org.slug pk=event.pk %}">{% translate "Manage this volunteer day" %}</a></p>{% endif %}
+{% include "events/_join_bar.html" %}
 {% if posting %}<script type="application/ld+json">{{ posting }}</script>{% endif %}
 {% endblock %}
