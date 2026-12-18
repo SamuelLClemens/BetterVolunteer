@@ -11,3 +11,5 @@ A second settings module (`config/settings/sandbox.py`, the only place that sets
 - Tests: `tests/` (guards, pages, seed, overrides).
 
 How a later slice uses it is in `NOTES.md`.
+
+Made-up data for measuring the day, rewards and organizer screens: run `bash scripts/sandbox.sh`, then sign in as a person at `/sandbox/` (members at different levels, a nonprofit coordinator, a business owner; all addresses at example.com). Running `seed_sandbox` again adds nothing twice.
