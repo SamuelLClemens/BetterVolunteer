@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TAG = re.compile(r"<img\b(?:[^>{]|\{[^}]*\})*>", re.S)
 ALLOWED = {}  # template path: reason an img there may have no alt attribute (none today)
-PARTIAL = "apps/accounts/templates/accounts/_fields.html"
+PARTIAL = "apps/accounts/templates/accounts/_field.html"
 WIRING = (  # (what the partial must contain, why)
     ('id="{{ field.auto_id }}_helptext"', "help text id, named by the input's aria-describedby"),
     ('id="{{ field.auto_id }}_error"', "error list id, named by the input's aria-describedby"),

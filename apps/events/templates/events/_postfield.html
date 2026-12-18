@@ -1,0 +1,2 @@
+{# One field of the posting form: a list of tick boxes folds into one closed block with its count; any other field is drawn in the site's field style. #}
+{% if field.is_hidden %}{{ field }}{% elif field.field.widget.allow_multiple_selected %}{% include "events/_fold.html" %}{% else %}{% include "accounts/_field.html" %}{% endif %}

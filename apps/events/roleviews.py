@@ -115,6 +115,7 @@ def paste_draft(request, org, mine):
     day, role_fields, found = paste.read(text)
     form = OpportunityForm(org=org, initial=day)
     role_form = RoleForm(initial={"name": _("Volunteer"), **role_fields})
+    role_form.use_required_attribute = False  # the role is optional here too
     context = {"org": org, "form": form, "role_form": role_form, "event": None, "found": found}
     context |= {"starters": starters.choices(), "starter": ""}
     return render(request, "events/form.html", context)

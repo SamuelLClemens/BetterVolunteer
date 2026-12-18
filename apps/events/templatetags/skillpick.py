@@ -12,6 +12,7 @@ def skill_picker(field):
     chosen = set(field.value() or [])
     return {
         "field": field,
+        "count": len(chosen),
         "groups": [
             (name, [(key, label, key in chosen) for key, label in items])
             for _key, name, items in skills.groups()
