@@ -1,15 +1,20 @@
 {# For nonprofits (L8a): leads with the search for your own nonprofit, then the real count listed from the official registers, how claiming and posting a day work, and the one primary action. The landing page's nonprofit door leads here. #}
 {% extends "core/base.html" %}
-{% load i18n static %}
+{% load i18n static mascot %}
 {% block title %}{% translate "For nonprofits" %} · {{ block.super }}{% endblock %}
-{% block description %}{% translate "Your nonprofit is probably already listed. Claim its page, post volunteer days and confirm hours in one tap." %}{% endblock %}
+{% block description %}{% translate "Your nonprofit is probably already listed. Claim its page, post volunteer days and reach more volunteers in your area." %}{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'pages/register.css' %}"><link rel="stylesheet" href="{% static 'orgs/orgs.css' %}">{% if country_map %}<link rel="stylesheet" href="{% static 'core/worldmap.css' %}">{% endif %}{% endblock %}
 {% block scripts %}{% if places|length > 1 %}<script src="{% static 'orgs/finder.js' %}" defer></script>{% endif %}{% endblock %}
 {% block content %}
 <section class="page-head for-nonprofits" aria-labelledby="page-title">
   <p class="eyebrow">{% translate "For nonprofits" %}</p>
-  <h1 id="page-title">{% translate "Find your nonprofit" %}</h1>
-  <p class="lead">{% translate "Your nonprofit is probably already here. Find it, claim the page and start posting volunteer days." %}</p>
+  <div class="head-guide">
+    {% mascot "point" "sm" %}
+    <div>
+      <h1 id="page-title">{% translate "Revolutionize volunteering" %}</h1>
+      <p class="lead">{% translate "Your nonprofit is probably already here. Find it, claim the page, post your volunteer days and reach more volunteers in your area." %}</p>
+    </div>
+  </div>
 </section>
 
 {% if places %}<section class="section find" aria-label="{% translate 'Search' %}">
@@ -45,7 +50,7 @@
 </section>
 
 <section id="join" class="band" aria-labelledby="join-title">
-  <h2 id="join-title">{% translate "Bring your nonprofit in early" %}</h2>
+  <h2 id="join-title">{% translate "Join the revolution" %}</h2>
   <p>{% if nonprofit_open %}{% translate "Create your account, then register your nonprofit. We check every new organization before its page goes live." %}{% else %}{% translate "Tell us about your nonprofit, and we will email you when your spot is ready." %}{% endif %}</p>
   <div class="actions">{% include "pages/_ask.html" with kind="nonprofit" label=register_label %}
     {% url 'accounts:login' as login_url %}{% if login_url %}<a class="btn btn-ghost" href="{{ login_url }}">{% translate "Log in" %}</a>{% endif %}</div>

@@ -56,3 +56,18 @@
     translate: 0 -0.4rem;
   }
 }
+
+/* The guide beside a page heading (BV-HOME3): stacked on a phone, side by side from 700px */
+.head-guide {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-3);
+}
+
+@media (min-width: 700px) {
+  .head-guide {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--s-5);
+  }
+}
