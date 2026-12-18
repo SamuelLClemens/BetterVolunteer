@@ -3,14 +3,14 @@
   {% if form.non_field_errors %}<ul class="errorlist" role="alert"><li>{{ form.non_field_errors.0 }}</li></ul>{% endif %}
   <div class="field">
     <label for="{{ id }}-reason">{{ form.reason.label }}</label>
-    <select name="reason" id="{{ id }}-reason" required{% if form.reason.errors %} aria-invalid="true"{% endif %}>{% for code, words in form.fields.reason.choices %}<option value="{{ code }}"{% if form.reason.value == code %} selected{% endif %}>{{ words }}</option>{% endfor %}</select>
-    {% if form.reason.errors %}<ul class="errorlist" role="alert"><li>{{ form.reason.errors.0 }}</li></ul>{% endif %}
+    <select name="reason" id="{{ id }}-reason" required{% if form.reason.errors %} aria-invalid="true" aria-describedby="{{ id }}-reason-error"{% endif %}>{% for code, words in form.fields.reason.choices %}<option value="{{ code }}"{% if form.reason.value == code %} selected{% endif %}>{{ words }}</option>{% endfor %}</select>
+    {% if form.reason.errors %}<ul class="errorlist" id="{{ id }}-reason-error" role="alert"><li>{{ form.reason.errors.0 }}</li></ul>{% endif %}
   </div>
   <div class="field">
     <label for="{{ id }}-note">{{ form.note.label }}</label>
-    <textarea name="note" id="{{ id }}-note" rows="3" maxlength="{{ form.fields.note.max_length }}"{% if form.note.errors %} aria-invalid="true"{% endif %}>{{ form.note.value|default_if_none:"" }}</textarea>
-    <p class="help">{% blocktranslate trimmed with count=form.fields.note.max_length %}Plain text, at most {{ count }} characters. Do not add anyone's contact details.{% endblocktranslate %}</p>
-    {% if form.note.errors %}<ul class="errorlist" role="alert"><li>{{ form.note.errors.0 }}</li></ul>{% endif %}
+    <textarea name="note" id="{{ id }}-note" rows="3" maxlength="{{ form.fields.note.max_length }}" aria-describedby="{{ id }}-note-help{% if form.note.errors %} {{ id }}-note-error{% endif %}"{% if form.note.errors %} aria-invalid="true"{% endif %}>{{ form.note.value|default_if_none:"" }}</textarea>
+    <p class="help" id="{{ id }}-note-help">{% blocktranslate trimmed with count=form.fields.note.max_length %}Plain text, at most {{ count }} characters. Do not add anyone's contact details.{% endblocktranslate %}</p>
+    {% if form.note.errors %}<ul class="errorlist" id="{{ id }}-note-error" role="alert"><li>{{ form.note.errors.0 }}</li></ul>{% endif %}
   </div>
   <div class="form-actions"><button class="btn btn-primary" type="submit">{% translate "Send report" %}</button></div>
 </form>

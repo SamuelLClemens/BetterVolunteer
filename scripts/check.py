@@ -20,18 +20,7 @@ README_MAX = 30
 FONT_BUDGET = 120_000  # bytes of font files per script
 SOURCE_EXT = (".py", ".html", ".js", ".css")
 EXEMPT = ("/migrations/", "static/vendor/", "/vendor/")
-BLOCKED_EXT = (
-    ".xlsx",
-    ".xls",
-    ".csv",
-    ".pptx",
-    ".docx",
-    ".pdf",
-    ".sqlite3",
-    ".pem",
-    ".key",
-    ".p12",
-)
+BLOCKED_EXT = tuple(".xlsx .xls .csv .pptx .docx .pdf .sqlite3 .pem .key .p12".split())
 JSC = "/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc"
 STARTS = {".py": ('"""', "#"), ".html": ("{#",), ".js": ("//", "/*"), ".css": ("/*",)}
 PHYSICAL = re.compile(
@@ -288,6 +277,7 @@ def main():
         ("taps", lambda fs: load_script("check_taps").check_taps(fs, read)),
         ("images", lambda fs: load_script("check_images").check_images(fs, read)),
         ("sideways-375", lambda fs: load_script("check_sideways").check_sideways(fs, read)),
+        ("a11y", lambda fs: load_script("check_a11y").check_a11y(fs, read)),
     )
     failed = sum(report(name, check(files)) for name, check in checks)
     errors, note = load_script("check_i18n").check_i18n(files, read, "--release" in sys.argv)

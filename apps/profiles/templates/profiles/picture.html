@@ -16,11 +16,11 @@
   {% translate "We cannot show a preview of this file. If you save it, the middle of the picture is used." as no_preview %}
   <form class="form picture-form" method="post" enctype="multipart/form-data" action="{{ request.path }}" data-crop data-ratio-w="{{ spec.ratio_w }}" data-ratio-h="{{ spec.ratio_h }}" data-max-bytes="{{ max_bytes }}" data-too-big="{{ too_big }}" data-no-preview="{{ no_preview }}">
     {% csrf_token %}
-    {% if problem %}<ul class="errorlist" role="alert"><li>{{ problem }}</li></ul>{% endif %}
+    {% if problem %}<ul class="errorlist" id="picture-problem" role="alert"><li>{{ problem }}</li></ul>{% endif %}
     <div class="field">
       <label for="picture-file">{% translate "Choose a picture" %}</label>
-      <input id="picture-file" name="picture" type="file" accept="image/jpeg,image/png,image/webp" required{% if problem %} aria-invalid="true"{% endif %}>
-      <p class="help">{% blocktranslate trimmed with mb=max_mb %}JPEG, PNG or WebP, up to {{ mb }} MB.{% endblocktranslate %}</p>
+      <input id="picture-file" name="picture" type="file" accept="image/jpeg,image/png,image/webp" required aria-describedby="picture-help{% if problem %} picture-problem{% endif %}"{% if problem %} aria-invalid="true"{% endif %}>
+      <p class="help" id="picture-help">{% blocktranslate trimmed with mb=max_mb %}JPEG, PNG or WebP, up to {{ mb }} MB.{% endblocktranslate %}</p>
       <p class="help picture-note" role="status" data-crop-note></p>
     </div>
     <div class="crop" data-crop-stage hidden>

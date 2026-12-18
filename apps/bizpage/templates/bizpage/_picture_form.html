@@ -2,7 +2,7 @@
 {% load i18n %}
 <section class="panel biz-picture" aria-labelledby="pic-{{ name }}">
   <h2 id="pic-{{ name }}">{{ title }}</h2>
-  {% if image %}<img class="biz-preview biz-preview-{{ name }}" src="{% url 'media:image' key=image.key %}" alt="" loading="lazy" decoding="async">{% else %}<p class="help">{% translate "No picture yet." %}</p>{% endif %}
+  {% if image %}<img class="biz-preview biz-preview-{{ name }}" src="{% url 'media:image' key=image.key %}" alt="{{ title }}" loading="lazy" decoding="async">{% else %}<p class="help">{% translate "No picture yet." %}</p>{% endif %}
   {% if can_edit %}
   <form class="form" method="post" enctype="multipart/form-data" action="{% url 'bizpage:look' org=org.slug %}">
     {% csrf_token %}
