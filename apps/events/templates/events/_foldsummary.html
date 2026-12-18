@@ -1,0 +1,3 @@
+{# The summary line of a folded list: its name and "Selected: n" (or "None selected"); the data attributes hold the words poststeps.js writes when a box changes. #}
+{% load i18n %}
+{% blocktranslate asvar fmt with n="@n@" %}Selected: {{ n }}{% endblocktranslate %}<summary><span class="fold-name">{{ field.label }}</span> <span class="fold-count" data-count data-none="{% translate 'None selected' %}" data-fmt="{{ fmt }}">{% if count %}{% blocktranslate with n=count %}Selected: {{ n }}{% endblocktranslate %}{% else %}{% translate "None selected" %}{% endif %}</span></summary>

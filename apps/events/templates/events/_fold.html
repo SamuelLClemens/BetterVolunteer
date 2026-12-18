@@ -1,0 +1,11 @@
+{# A long list of tick boxes folded into one closed block; the summary shows how many are chosen (poststeps.js keeps the count current). It opens when the list has an error. #}
+{% load i18n %}
+<fieldset class="field fold-field{% if field.errors %} has-error{% endif %}"{% if field.aria_describedby %} aria-describedby="{{ field.aria_describedby }}"{% endif %}>
+  <legend class="visually-hidden">{{ field.label }}</legend>
+  <details class="fold" data-fold{% if field.errors %} open{% endif %}>
+    {% include "events/_foldsummary.html" with count=field.value|length %}
+    <div class="fold-body">{{ field }}
+    {% if field.help_text %}<p class="help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}</div>
+  </details>
+  {% if field.errors %}<ul class="errorlist" id="{{ field.auto_id }}_error" role="alert">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+</fieldset>

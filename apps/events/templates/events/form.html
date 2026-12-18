@@ -1,31 +1,47 @@
 {# Post or edit a volunteer day; editing also shows who signed up and the cancel button. Staff see the day without changing it. #}
 {% extends "core/base.html" %}
-{% load i18n static belonging_parts %}
+{% load i18n static belonging_parts poststeps %}
 {% block title %}{% if event %}{{ event.title }}{% else %}{% translate "Post a volunteer day" %}{% endif %} · {{ org.name }} · {{ block.super }}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'events/poststeps.css' %}">{% endblock %}
 {% block main_class %}auth{% endblock %}
 {% block content %}
 <h1>{% if event %}{{ event.title }}{% else %}{% translate "Post a volunteer day" %}{% endif %}</h1>
 {% if event and event.is_cancelled %}<p class="day-notice" role="status">{% translate "This volunteer day is cancelled. Its page stays up so people who joined can see why." %}</p>{% endif %}
 {% if form %}
 <p class="auth-intro">{% if event %}{% translate "Changes show on the day's page straight away. Volunteers are not notified yet, so tell people about big changes yourself." %}{% else %}{% translate "Tell volunteers what, when and where. They can join as soon as you post it." %}{% endif %}</p>
-{% if not event %}<div class="starter-bar">
+{% if not event %}<details class="starter-bar"{% if starter %} open{% endif %}>
+  <summary>{% translate "Start from a template or paste an announcement" %}</summary>
   <form class="form" method="get" action="{% url 'events:new' org=org.slug %}">
     <div class="field"><label for="starter">{% translate "Start from a template" %}</label><select id="starter" name="starter"><option value="">{% translate "Empty form" %}</option>{% for key, name in starters %}<option value="{{ key }}"{% if key == starter %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></div>
     <button class="btn btn-outline" type="submit">{% translate "Use this template" %}</button>
   </form>
   <p class="help"><a href="{% url 'events:paste' org=org.slug %}">{% translate "Or paste an announcement you already wrote" %}</a></p>
-</div>{% endif %}
+</details>{% endif %}
 {% if found %}<p class="day-notice" role="status">{% translate "We filled in what we could read from your text. Check every field before you post." %}</p>{% endif %}
-<form class="form" method="post" action="{% if event %}{% url 'events:edit' org=org.slug pk=event.pk %}{% else %}{% url 'events:new' org=org.slug %}{% endif %}">
+{% blocktranslate asvar step_fmt with n="@n@" total="@total@" %}Step {{ n }} of {{ total }}{% endblocktranslate %}{% post_steps form role_form as steps %}{% post_problems form role_form as problems %}
+<form class="form post-form" method="post" action="{% if event %}{% url 'events:edit' org=org.slug pk=event.pk %}{% else %}{% url 'events:new' org=org.slug %}{% endif %}"{% if not event %} data-steps data-fmt="{{ step_fmt }}"{% endif %}>
   {% csrf_token %}
-  {% include "accounts/_fields.html" %}
-  <p class="pin-tools" data-pin-tools hidden><button class="btn btn-outline" type="button" data-pin-button data-wait="{% translate 'Finding your location…' %}" data-done="{% translate 'Pin set. Check it is the venue, not where you are standing.' %}" data-denied="{% translate 'Location is blocked. Allow it in your browser, or paste the numbers instead.' %}" data-failed="{% translate 'We could not find your location. Paste the numbers instead.' %}">{% translate "Use my location" %}</button> <span data-pin-note role="status"></span></p>
-  {% if role_form %}<input type="hidden" name="starter" value="{{ starter }}">
-  <h2>{% translate "First role" %}</h2>
-  <p class="help">{% translate "Name a role and the skills it needs, so the right people see it. You can add more roles after posting. Leave the role name empty to post a day without roles." %}</p>
-  {% include "events/_roleform.html" %}{% endif %}
-  <div class="form-actions"><button class="btn btn-primary" type="submit">{% if event %}{% translate "Save" %}{% else %}{% translate "Post this day" %}{% endif %}</button></div>
+  {% if form.non_field_errors %}<div class="form-error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+  {% if problems %}<div class="form-error problems" id="problems" role="alert" tabindex="-1">
+    <p>{% translate "Some answers need a look. Fix the marked fields, then post again. Nothing you typed was lost." %}</p>
+    <ul>{% for target, label, message in problems %}<li><a href="#{{ target }}" data-problem>{{ label }}</a>: {{ message }}</li>{% endfor %}</ul>
+  </div>{% endif %}
+  {% if not event %}<nav class="step-bar" aria-label="{% translate 'Progress' %}" data-progress hidden>
+    <ol>{% for step in steps %}<li><button type="button" class="step-dot{% if step.failed %} failed{% endif %}" data-goto="{{ forloop.counter0 }}"{% if forloop.first %} aria-current="step"{% endif %}><span class="step-num" aria-hidden="true">{{ forloop.counter }}</span><span class="step-name">{{ step.title }}</span>{% if step.failed %}<span class="visually-hidden"> ({% translate "needs attention" %})</span>{% endif %}</button></li>{% endfor %}</ol>
+    <p class="step-count" data-count-line role="status"></p>
+  </nav>{% endif %}
+  {% for step in steps %}<section class="step" data-step="{{ step.key }}" aria-labelledby="step-{{ step.key }}"{% if not forloop.first and not event %} hidden{% endif %}>
+    <h2 id="step-{{ step.key }}" tabindex="-1">{{ step.title }}</h2>
+    {% for field in step.fields %}{% include "events/_postfield.html" %}{% endfor %}
+    {% if step.key == "where" %}<p class="pin-tools" data-pin-tools hidden><button class="btn btn-outline" type="button" data-pin-button data-wait="{% translate 'Finding your location…' %}" data-done="{% translate 'Pin set. Check it is the venue, not where you are standing.' %}" data-denied="{% translate 'Location is blocked. Allow it in your browser, or paste the numbers instead.' %}" data-failed="{% translate 'We could not find your location. Paste the numbers instead.' %}">{% translate "Use my location" %}</button> <span data-pin-note role="status"></span></p>{% endif %}
+    {% if step.key == "role" %}<input type="hidden" name="starter" value="{{ starter }}">
+    <p class="help">{% translate "Name a role and the skills it needs, so the right people see it. You can add more roles after posting. Leave the role name empty to post a day without roles." %}</p>
+    {% include "events/_roleform.html" %}{% endif %}
+  </section>{% endfor %}
+  <div class="form-actions step-actions">
+    {% if not event %}<button class="btn btn-outline" type="button" data-back hidden>{% translate "Back" %}</button><button class="btn btn-primary" type="button" data-next hidden>{% translate "Next" %}</button>{% endif %}
+    <button class="btn btn-primary" type="submit" data-submit>{% if event %}{% translate "Save" %}{% else %}{% translate "Post this day" %}{% endif %}</button>
+  </div>
 </form>
 {% elif event %}
 <section class="panel" aria-labelledby="details-title">
@@ -66,4 +82,4 @@
 {% if event %}{% outcome_link event org %}{% endif %}
 <p class="aside"><a href="{% url 'events:manage' org=org.slug %}">{% translate "Back to volunteer days" %}</a></p>
 {% endblock %}
-{% block scripts %}{% if form %}<script src="{% static 'events/pin.js' %}" defer></script>{% endif %}{% endblock %}
+{% block scripts %}{% if form %}<script src="{% static 'events/pin.js' %}" defer></script><script src="{% static 'events/poststeps.js' %}" defer></script>{% endif %}{% endblock %}

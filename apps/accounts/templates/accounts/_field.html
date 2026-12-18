@@ -1,0 +1,6 @@
+{# One visible field in the site's field style (label, input, help, errors); the loop variable is `field`. Used by _fields.html and by the stepped posting form. #}
+<{% if field.use_fieldset %}fieldset{% else %}div{% endif %} class="field{% if field.errors %} has-error{% endif %}{% if field.widget_type == 'checkbox' %} field-check{% endif %}"{% if field.use_fieldset and field.aria_describedby %} aria-describedby="{{ field.aria_describedby }}"{% endif %}>
+  {% if field.widget_type == 'checkbox' %}{{ field }}<label for="{{ field.id_for_label }}">{{ field.label }}</label>{% elif field.use_fieldset %}<legend>{{ field.label }}</legend>{{ field }}{% else %}<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% endif %}
+  {% if field.help_text %}<p class="help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}
+  {% if field.errors %}<ul class="errorlist" id="{{ field.auto_id }}_error" role="alert">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+</{% if field.use_fieldset %}fieldset{% else %}div{% endif %}>

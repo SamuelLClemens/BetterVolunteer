@@ -60,3 +60,10 @@ Moved out of `docs/HANDOFF.md` on 2026-11-05 so that no session reads it at star
 ## BV-A11Y2 (2026-12-17): Calendar headings and chips
 - The Calendar's search card is an `h2` (it stands before the month title, also an `h2`); the small month, the filters and the lists under the title are `h3`. Headings never skip a level in any view.
 - A day chip in the month grid is at least 24 px high (`calmonth.css`). Tests: `tests/test_a11y2.py`.
+
+## BV2-2 (2026-12-18): the posting form in steps
+- New days: `form.html` draws five sections (The day, When, Where, Volunteers, First role) in ONE form; `poststeps.js` shows one at a time with a progress bar (`aria-current="step"`), Back and Next, Enter moves on, and checks every step before the post. Without the script every section shows. Editing a day shows the same sections with no steps. Nothing is ever removed from the page, so moving between steps loses no input.
+- Which field sits in which step: `STEPS` in `templatetags/poststeps.py` (a field it does not name lands in Volunteers; the first role is the last step). `post_problems` builds the summary above the form after a refused post (focused, each item links to its field; the unused first role is skipped).
+- Long lists (causes, good for, languages, both skill lists) fold into one closed block with "Selected: n" (`_fold.html`, `_foldsummary.html`, `_skillpicker.html`); a list with an error opens.
+- The first role's name is no longer an HTML `required` field (`use_required_attribute = False` in `organizer.new` and the paste draft): the help text always said an empty name posts a day without roles, but the browser blocked it.
+- Single field markup moved to `accounts/_field.html` (`_fields.html` includes it; `check_a11y.py` reads it). Tests: `tests/test_bv2_2_steps.py`.

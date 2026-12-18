@@ -1,9 +1,13 @@
-{# One list of skills as tick boxes in eight closed groups; a group with a chosen skill is open. #}
-<fieldset class="field skill-picker{% if field.errors %} has-error{% endif %}"{% if field.errors %} aria-describedby="{{ field.auto_id }}_error"{% endif %}>
-  <legend>{{ field.label }}</legend>
-  {% for name, items in groups %}<details{% for key, label, on in items %}{% if on %} open{% endif %}{% endfor %}>
-    <summary>{{ name }}</summary>
-    <ul class="pick-list">{% for key, label, on in items %}<li><input type="checkbox" id="{{ field.auto_id }}_{{ key }}" name="{{ field.html_name }}" value="{{ key }}"{% if on %} checked{% endif %}><label for="{{ field.auto_id }}_{{ key }}">{{ label }}</label></li>{% endfor %}</ul>
-  </details>{% endfor %}
+{# One list of skills as tick boxes in eight closed groups, all inside one closed fold that shows how many are chosen; a group with a chosen skill is open once the fold is. #}
+{% load i18n %}
+<fieldset class="field skill-picker{% if field.errors %} has-error{% endif %}" id="{{ field.auto_id }}"{% if field.errors %} aria-describedby="{{ field.auto_id }}_error"{% endif %}>
+  <legend class="visually-hidden">{{ field.label }}</legend>
+  <details class="fold" data-fold{% if field.errors %} open{% endif %}>
+    {% include "events/_foldsummary.html" with count=count %}
+    <div class="fold-body">{% for name, items in groups %}<details{% for key, label, on in items %}{% if on %} open{% endif %}{% endfor %}>
+      <summary>{{ name }}</summary>
+      <ul class="pick-list">{% for key, label, on in items %}<li><input type="checkbox" id="{{ field.auto_id }}_{{ key }}" name="{{ field.html_name }}" value="{{ key }}"{% if on %} checked{% endif %}><label for="{{ field.auto_id }}_{{ key }}">{{ label }}</label></li>{% endfor %}</ul>
+    </details>{% endfor %}</div>
+  </details>
   {% if field.errors %}<ul class="errorlist" id="{{ field.auto_id }}_error" role="alert">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
 </fieldset>

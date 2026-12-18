@@ -77,6 +77,9 @@ def new(request, org, mine):
     day_initial, role_initial = ({}, {}) if posting else starters.initial(starter)
     form = OpportunityForm(request.POST or None, org=org, initial=day_initial)
     role_form = RoleForm(request.POST or None, initial=role_initial)
+    role_form.use_required_attribute = (
+        False  # the role is optional: an empty name posts a day without roles
+    )
     wants_role = posting and bool(request.POST.get("role-name", "").strip())
     if posting and form.is_valid() and (not wants_role or role_form.is_valid()):
         try:
