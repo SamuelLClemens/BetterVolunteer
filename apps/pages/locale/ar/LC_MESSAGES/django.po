@@ -329,10 +329,6 @@ msgstr "سجّلوا نشاطكم التجاري، وأضيفوا عنوانكم
 msgid "A member shows their card at the counter and your cashier records the discount."
 msgstr "يعرض العضو بطاقته عند الصندوق، ويسجّل أمين الصندوق لديكم الخصم."
 
-#: apps/pages/templates/pages/businesses.html
-msgid "Give volunteers %(percent)s off and be seen doing it"
-msgstr "امنحوا المتطوعين خصماً بنسبة %(percent)s وكونوا مرئيين وأنتم تفعلون ذلك"
-
 #: apps/pages/templates/pages/_registers.html
 msgid "Listed from the official registers"
 msgstr "مدرج من السجلات الرسمية"
@@ -649,14 +645,6 @@ msgstr "شكرًا"
 msgid "Where do you start?"
 msgstr "من أين تبدأ؟"
 
-#: apps/pages/templates/pages/businesses.html
-msgid "Become one of the first local partners"
-msgstr "كن من أوائل الشركاء المحليين"
-
-#: apps/pages/templates/pages/nonprofits.html
-msgid "Bring your nonprofit in early"
-msgstr "أشرك منظمتك غير الربحية مبكرًا"
-
 #: apps/pages/templates/pages/_how.html
 msgid "Pick a day near you, show up and check in."
 msgstr "اختاروا يومًا قريبًا منكم، واحضروا، وسجّلوا حضوركم."
@@ -690,14 +678,6 @@ msgid "Every organization in the official register (%(country)s) already has a p
 msgstr "لكل منظمة في السجل الرسمي (%(country)s) صفحة هنا بالفعل. نعرض كل إدخال كما يرد في السجل، ولم نتحقق منه بأنفسنا. ابحثوا عن منظمتكم، أو تصفحوا بحسب الولاية أو المدينة."
 
 #: apps/pages/templates/pages/businesses.html
-msgid "Thank the volunteers in your community with a discount, and let them find you."
-msgstr "اشكروا المتطوعين في مجتمعكم بخصم، ودعوهم يجدونكم."
-
-#: apps/pages/templates/pages/businesses.html
-msgid "Active volunteers show their member card at your counter and get the discount. In return, they find you on Perks near me."
-msgstr "يُظهر المتطوعون النشطون بطاقة العضوية عند صندوقكم ويحصلون على الخصم. وفي المقابل يجدونكم في «مزايا قريبة مني»."
-
-#: apps/pages/templates/pages/businesses.html
 msgid "Live numbers from the site. Someone on the list has asked for an invitation. That is not a promise to visit any business."
 msgstr "أرقام حية من الموقع. شخص ما على القائمة طلب دعوة. وهذا ليس وعدًا بزيارة أي نشاط تجاري."
 
@@ -716,14 +696,6 @@ msgstr "وصلتنا رسالتكم وسنرد عليكم بالبريد الإ�
 #: apps/pages/templates/pages/home.html
 msgid "Want to volunteer today? Here are other places to look"
 msgstr "تريدون التطوع اليوم؟ إليكم أماكن أخرى للبحث"
-
-#: apps/pages/templates/pages/nonprofits.html
-msgid "Your nonprofit is probably already listed. Claim its page, post volunteer days and confirm hours in one tap."
-msgstr "ربما تكون منظمتكم مدرجة هنا بالفعل. طالبوا بصفحتها، وانشروا أيام التطوع، وأكّدوا الساعات بنقرة واحدة."
-
-#: apps/pages/templates/pages/nonprofits.html
-msgid "Your nonprofit is probably already here. Find it, claim the page and start posting volunteer days."
-msgstr "ربما تكون منظمتكم موجودة هنا بالفعل. ابحثوا عنها، وطالبوا بصفحتها، وابدؤوا بنشر أيام التطوع."
 
 #: apps/pages/templates/pages/nonprofits.html
 msgid "Search your country's official register by name or number."
@@ -856,3 +828,31 @@ msgstr "يفتح Better Volunteer في الولايات المتحدة بدعو�
 #: apps/pages/templates/pages/home.html
 msgid "Better Volunteer opens by invitation in Israel while our first nonprofits and businesses come on board. Ask now, and we will email you when your spot is ready."
 msgstr "يفتح Better Volunteer في إسرائيل بدعوة فقط بينما تنضم إلينا أولى المنظمات غير الربحية والشركات. اطلبوا دعوتكم الآن، وسنراسلكم بالبريد الإلكتروني عندما يصبح مكانكم جاهزًا."
+
+#: apps/pages/templates/pages/businesses.html
+msgid "Do more for your community: thank local volunteers with a discount, and let them find you."
+msgstr "افعلوا المزيد لمجتمعكم: اشكروا المتطوعين المحليين بخصم، ودعوهم يجدونكم."
+
+#: apps/pages/templates/pages/businesses.html
+msgid "Thank the volunteers in your neighborhood. Active members show their member card at your counter to get the discount, and they find you on Perks near me."
+msgstr "اشكروا المتطوعين في حيّكم. يعرض الأعضاء النشطون بطاقة العضوية عند صندوقكم ليحصلوا على الخصم، ويجدونكم في «عروض بالقرب مني»."
+
+#: apps/pages/templates/pages/businesses.html
+msgid "Do more for the community: give volunteers %(percent)s off"
+msgstr "افعلوا المزيد للمجتمع: امنحوا المتطوعين خصم %(percent)s"
+
+#: apps/pages/templates/pages/nonprofits.html
+msgid "Your nonprofit is probably already listed. Claim its page, post volunteer days and reach more volunteers in your area."
+msgstr "على الأرجح أن جمعيتكم مدرجة هنا بالفعل. اطلبوا ملكية صفحتها، وانشروا أيام التطوع، ووصلوا إلى مزيد من المتطوعين في منطقتكم."
+
+#: apps/pages/templates/pages/nonprofits.html
+msgid "Revolutionize volunteering"
+msgstr "أحدثوا ثورة في التطوع"
+
+#: apps/pages/templates/pages/nonprofits.html
+msgid "Your nonprofit is probably already here. Find it, claim the page, post your volunteer days and reach more volunteers in your area."
+msgstr "على الأرجح أن جمعيتكم هنا بالفعل. ابحثوا عنها، واطلبوا ملكية الصفحة، وانشروا أيام التطوع، ووصلوا إلى مزيد من المتطوعين في منطقتكم."
+
+#: apps/pages/templates/pages/_how.html
+msgid "Join a day"
+msgstr "انضموا إلى يوم تطوع"

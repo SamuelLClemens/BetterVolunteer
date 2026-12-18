@@ -329,10 +329,6 @@ msgstr "अपना व्यवसाय पंजीकृत करें, �
 msgid "A member shows their card at the counter and your cashier records the discount."
 msgstr "एक सदस्य काउंटर पर अपना कार्ड दिखाता है और आपका कैशियर छूट दर्ज करता है।"
 
-#: apps/pages/templates/pages/businesses.html
-msgid "Give volunteers %(percent)s off and be seen doing it"
-msgstr "स्वयंसेवकों को %(percent)s छूट दें और यह सबको दिखाएं"
-
 #: apps/pages/templates/pages/_registers.html
 msgid "Listed from the official registers"
 msgstr "आधिकारिक पंजीकरण से सूचीबद्ध"
@@ -649,14 +645,6 @@ msgstr "धन्यवाद"
 msgid "Where do you start?"
 msgstr "आप कहाँ से शुरू करेंगे?"
 
-#: apps/pages/templates/pages/businesses.html
-msgid "Become one of the first local partners"
-msgstr "पहले स्थानीय साझेदारों में शामिल हों"
-
-#: apps/pages/templates/pages/nonprofits.html
-msgid "Bring your nonprofit in early"
-msgstr "अपने गैर-लाभकारी संगठन को शुरू में ही जोड़ें"
-
 #: apps/pages/templates/pages/_how.html
 msgid "Pick a day near you, show up and check in."
 msgstr "अपने पास कोई दिन चुनें, पहुंचें और चेक इन करें।"
@@ -690,14 +678,6 @@ msgid "Every organization in the official register (%(country)s) already has a p
 msgstr "आधिकारिक पंजीकरण (%(country)s) की हर संस्था का यहां पहले से एक पेज है। हम हर प्रविष्टि वैसी ही दिखाते हैं जैसी पंजीकरण में सूचीबद्ध है, और हमने खुद उसकी जांच नहीं की है। अपनी संस्था ढूंढें, या राज्य या शहर के अनुसार देखें।"
 
 #: apps/pages/templates/pages/businesses.html
-msgid "Thank the volunteers in your community with a discount, and let them find you."
-msgstr "अपने समुदाय के स्वयंसेवकों को छूट देकर धन्यवाद कहें, और उन्हें खुद तक पहुंचने दें।"
-
-#: apps/pages/templates/pages/businesses.html
-msgid "Active volunteers show their member card at your counter and get the discount. In return, they find you on Perks near me."
-msgstr "सक्रिय स्वयंसेवक आपके काउंटर पर अपना सदस्य कार्ड दिखाते हैं और छूट पाते हैं। बदले में वे आपको मेरे पास के लाभ में ढूंढ लेते हैं।"
-
-#: apps/pages/templates/pages/businesses.html
 msgid "Live numbers from the site. Someone on the list has asked for an invitation. That is not a promise to visit any business."
 msgstr "साइट के लाइव आंकड़े। सूची में किसी ने आमंत्रण मांगा है। यह किसी भी व्यवसाय में जाने का वादा नहीं है।"
 
@@ -716,14 +696,6 @@ msgstr "हमें आपका संदेश मिल गया है औ
 #: apps/pages/templates/pages/home.html
 msgid "Want to volunteer today? Here are other places to look"
 msgstr "आज स्वयंसेवा करना चाहते हैं? देखने के लिए ये दूसरी जगहें हैं"
-
-#: apps/pages/templates/pages/nonprofits.html
-msgid "Your nonprofit is probably already listed. Claim its page, post volunteer days and confirm hours in one tap."
-msgstr "आपकी गैर-लाभकारी संस्था शायद पहले से सूचीबद्ध है। उसके पेज पर दावा करें, स्वयंसेवा दिवस प्रकाशित करें और एक टैप में घंटों की पुष्टि करें।"
-
-#: apps/pages/templates/pages/nonprofits.html
-msgid "Your nonprofit is probably already here. Find it, claim the page and start posting volunteer days."
-msgstr "आपकी गैर-लाभकारी संस्था शायद यहां पहले से है। उसे ढूंढें, पेज पर दावा करें और स्वयंसेवा दिवस प्रकाशित करना शुरू करें।"
 
 #: apps/pages/templates/pages/nonprofits.html
 msgid "Search your country's official register by name or number."
@@ -856,3 +828,31 @@ msgstr "जब तक हमारे पहले गैर-लाभकार�
 #: apps/pages/templates/pages/home.html
 msgid "Better Volunteer opens by invitation in Israel while our first nonprofits and businesses come on board. Ask now, and we will email you when your spot is ready."
 msgstr "जब तक हमारे पहले गैर-लाभकारी संगठन और व्यवसाय जुड़ रहे हैं, Better Volunteer इज़राइल में आमंत्रण से खुल रहा है। अभी अनुरोध करें, और आपकी जगह तैयार होने पर हम आपको ईमेल करेंगे।"
+
+#: apps/pages/templates/pages/businesses.html
+msgid "Do more for your community: thank local volunteers with a discount, and let them find you."
+msgstr "अपने समुदाय के लिए और करें: स्थानीय स्वयंसेवकों को छूट देकर धन्यवाद कहें, और उन्हें आपको ढूँढने दें।"
+
+#: apps/pages/templates/pages/businesses.html
+msgid "Thank the volunteers in your neighborhood. Active members show their member card at your counter to get the discount, and they find you on Perks near me."
+msgstr "अपने मोहल्ले के स्वयंसेवकों को धन्यवाद कहें। सक्रिय सदस्य छूट के लिए आपके काउंटर पर अपना सदस्य कार्ड दिखाते हैं, और वे आपको \"मेरे पास के लाभ\" में ढूँढ लेते हैं।"
+
+#: apps/pages/templates/pages/businesses.html
+msgid "Do more for the community: give volunteers %(percent)s off"
+msgstr "समुदाय के लिए और करें: स्वयंसेवकों को %(percent)s की छूट दें"
+
+#: apps/pages/templates/pages/nonprofits.html
+msgid "Your nonprofit is probably already listed. Claim its page, post volunteer days and reach more volunteers in your area."
+msgstr "संभव है आपका गैर-लाभकारी संगठन यहाँ पहले से सूचीबद्ध हो। उसका पेज अपने नाम करें, स्वयंसेवा के दिन प्रकाशित करें और अपने क्षेत्र में और स्वयंसेवकों तक पहुँचें।"
+
+#: apps/pages/templates/pages/nonprofits.html
+msgid "Revolutionize volunteering"
+msgstr "स्वयंसेवा में क्रांति लाएँ"
+
+#: apps/pages/templates/pages/nonprofits.html
+msgid "Your nonprofit is probably already here. Find it, claim the page, post your volunteer days and reach more volunteers in your area."
+msgstr "संभव है आपका गैर-लाभकारी संगठन यहाँ पहले से मौजूद हो। उसे ढूँढें, पेज अपने नाम करें, स्वयंसेवा के दिन प्रकाशित करें और अपने क्षेत्र में और स्वयंसेवकों तक पहुँचें।"
+
+#: apps/pages/templates/pages/_how.html
+msgid "Join a day"
+msgstr "किसी दिन से जुड़ें"

@@ -25,7 +25,7 @@ def test_the_page_leads_with_the_search_then_the_count_then_how_it_works(client,
     html = client.get(PAGE).content.decode()
     assert order(
         html,
-        '<h1 id="page-title">Find your nonprofit</h1>',
+        '<h1 id="page-title">Revolutionize volunteering</h1>',
         'role="search"',
         "Listed from the official registers",
         "How it works",
