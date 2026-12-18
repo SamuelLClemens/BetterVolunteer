@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Project guards: run every check, report every failure, exit non-zero if any check failed."""
-# Each check exists because its failure shipped in an earlier project or the plan requires it.
 # Usage: uv run python scripts/check.py [--release]   (--release also fails on untranslated strings)
 
 import importlib.util
@@ -287,6 +286,7 @@ def main():
         ("integrations", lambda fs: load_script("check_integrations").check_integrations(fs, read)),
         ("data-sources", lambda fs: load_script("check_data_sources").check_data_sources(fs, read)),
         ("taps", lambda fs: load_script("check_taps").check_taps(fs, read)),
+        ("images", lambda fs: load_script("check_images").check_images(fs, read)),
         ("sideways-375", lambda fs: load_script("check_sideways").check_sideways(fs, read)),
     )
     failed = sum(report(name, check(files)) for name, check in checks)

@@ -35,7 +35,7 @@
     <p class="help" data-nearby-note role="status"></p>
   </div>
   <div class="nearby-layout">
-    {% if found.pledges %}<div class="nearby-map" data-map hidden role="region" aria-label="{% translate 'Map of these businesses' %}" data-style="{{ map_style_url }}" data-worker="{% static 'events/vendor/maplibre/maplibre-gl-csp-worker.js' %}" data-help-touch="{% translate 'Use two fingers to move the map' %}" data-help-ctrl="{% translate 'Use Ctrl + scroll to zoom the map' %}" data-help-cmd="{% translate 'Use ⌘ + scroll to zoom the map' %}"></div>{% endif %}
+    {% if found.pledges %}<div class="nearby-map" data-map role="region" aria-label="{% translate 'Map of these businesses' %}" data-style="{{ map_style_url }}" data-worker="{% static 'events/vendor/maplibre/maplibre-gl-csp-worker.js' %}" data-help-touch="{% translate 'Use two fingers to move the map' %}" data-help-ctrl="{% translate 'Use Ctrl + scroll to zoom the map' %}" data-help-cmd="{% translate 'Use ⌘ + scroll to zoom the map' %}"><noscript><p class="help">{% translate "Turn on JavaScript to see the map." %}</p></noscript></div>{% endif %}
     <div class="nearby-list">
       {% if found.pledges %}
       <h2 id="results-title" class="nearby-count" data-count>{% blocktranslate trimmed count count=found.total %}{{ count }} business gives the discount{% plural %}{{ count }} businesses give the discount{% endblocktranslate %}</h2>
