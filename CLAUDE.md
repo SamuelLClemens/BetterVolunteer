@@ -87,7 +87,7 @@ en (source), he and ar (right-to-left), ru, es, fr, pt-br, de, zh-hans, hi. Bran
 - `main` is the integration branch: work on `feat/<slice>`, open a pull request, delete the branch after merge.
 - Stage named files only; run `git branch --show-current` and `git status` before every commit.
 - Never commit secrets, personal data or office/data files (.xlsx, .csv, .pptx, .docx, .pdf); check.py blocks them. Fixtures use synthetic people at example.com.
-- Legal questions (trademark, privacy, rewards, tax, minors) go to Omer Hanegbi or Omri Siri; record outcomes in `docs/PLAN.md`.
+- Legal questions (trademark, privacy, rewards, tax, minors): the owner decides; Claude gives no legal advice, presents neutral options; record outcomes in `docs/PLAN.md`.
 
 ## Gotchas
 - The in-app Browser pane cannot measure layout; use `scripts/shot.py` (headless Chrome) for screenshots.
