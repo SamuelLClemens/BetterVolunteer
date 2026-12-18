@@ -54,8 +54,8 @@ def test_the_list_is_a_plain_form_and_a_list_that_work_without_the_map(client, o
     assert "2 volunteer days coming up" in html
     for day in (first, second):
         assert f'href="/en/opportunities/{day.pk}/"' in html
-    # the map and its tools are hidden until the script has shown them
-    assert re.search(r"<div class=\"nearby-map\" data-map hidden", html)
+    # the map box holds its place from the first paint (no layout shift); the tools wait for the script
+    assert re.search(r"<div class=\"nearby-map\" data-map role", html)
     assert re.search(r"<div class=\"nearby-tools\" data-nearby hidden", html)
 
 
