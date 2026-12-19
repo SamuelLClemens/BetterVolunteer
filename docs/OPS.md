@@ -348,3 +348,6 @@ CI: the "Tests (PostgreSQL)" step of `guards.yml` already runs every test on Pos
 - Production refuses to start without `DJANGO_SECRET_KEY` and `DATABASE_URL`, so it can never fall back to a throwaway SQLite file.
 - The crowd hero ships in the image from `apps/pages/static/pages/img/` (owner's decision 2026-10-19; licence unconfirmed, see docs/PLAN.md legal item 9). `local-assets/` stays excluded.
 - Cost control is by design, not a switch: scale to zero, max 2 instances, 3 images kept, secrets limited to 3 versions.
+
+## Secret scan of the whole history (BV2-7)
+`guards.yml` scans the commits of a pull request. `.github/workflows/secret-history.yml` scans every commit on every branch with the same pinned gitleaks action and `.gitleaksignore`, Mondays 05:17 UTC and by hand (public repository, so no billed minutes). The action redacts values. A finding names a rule and a commit: rotate the secret first, then decide about the history.

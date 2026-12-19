@@ -14,6 +14,9 @@ class Policy:
     every: timedelta  # how often the open day's page reads the position
     recover: timedelta  # how long after the last reading inside a missed check-out may end and still verify by rule
     outside_allowed: int  # readings outside the radius during a stay that still verify by rule
+    retention: timedelta = timedelta(
+        days=365
+    )  # BV2-7: how long after a settled check-in its location results are kept (the owner decides the number)
 
     @property
     def every_minutes(self):
@@ -27,4 +30,5 @@ def policy():
         every=timedelta(minutes=data["reading_every_minutes"]),
         recover=timedelta(minutes=data["recover_within_minutes"]),
         outside_allowed=data["outside_readings_allowed"],
+        retention=timedelta(days=data["location_retention_days"]),
     )
