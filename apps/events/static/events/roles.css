@@ -1,0 +1,17 @@
+/* The facts of one role on the day page (BV-LAYOUT-F, F8): the label above its value, one left edge, no browser indent (logical properties only). */
+.day-facts {
+  display: grid;
+  gap: var(--s-2);
+  margin: var(--s-3) 0 0;
+}
+
+.day-facts dt {
+  font-size: var(--t-1);
+  font-weight: 700;
+}
+
+.day-facts dd {
+  margin: 0;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,35 @@
+# Better Volunteer design round two, 2026-12-17 (BV-UI-R2, draft)
+
+Scope: how the pages feel next to the leaders. Round one (`docs/design-whole-site.md`) and the audit of 2026-12-16
+(`docs/DESIGN-AUDIT-2026-12-16.md`, 16 of 20) measured numbers. Both are met or tracked (BV-A11Y-T is PR 381).
+No app code changed here.
+
+## What was compared
+- Better Volunteer: the audit contact sheet of 2026-12-16 (sandbox, 375 and 1440 px): Home, Find.
+- World Central Kitchen `wck.org/volunteer`, viewed once in the built-in browser on 2026-12-17 (cookie banner left
+  untouched). ESTIMATED under the three-source rule: one look. Red Cross and others still need a rendered look.
+
+## Findings (visual, not numeric)
+| Id | Gap | Evidence | Direction |
+|---|---|---|---|
+| R1 | No human faces on Home. The hero is a dark crowd silhouette; the rest is cards and icons. WCK opens on a close photo of one volunteer. | Home 1440 and 375 first screens | Owner rule 1 keeps the crowd hero. Add real photography only below it, from nonprofits that give permission, or the mascot poses already licensed. Photo licence is an owner and counsel item. |
+| R2 | No proof strip. WCK shows a live alert and a named cause. Better Volunteer shows no number. | Home first screen | One trust block with real counts only, floor 10 (privacy rule), each with its source. Never shown with sandbox data. |
+| R3 | The filled button is pale blue with dark text and sits beside a pale Join, so the first screen has two similar light-blue shapes. WCK uses one strong brand colour for its action. | Home 1440, header Join and hero button | Test one stronger primary per track; keep 4.5:1. Token change only (`static/css/tokens.css`). |
+| R4 | Find at 375: the filter card fills the first screen and the first result starts at y 585 (audit F6). | `en-find-375-fold.jpg` | BV-LAYOUT-F, slice 2 of the audit. |
+| R5 | Day cards are text only. No picture of the place or the cause. | Find list | Show an organisation logo or cover when `apps/orgs` already holds one (R3 enrichment); otherwise keep the date block. |
+| R6 | No motion or delight beyond the hero parallax in `feat/hero-parallax` (another session). | n/a | Wait for that branch; do not touch `home.html` hero meanwhile. |
+
+## Fixed constraints
+- Logo and crowd hero stay (owner rules). Hebrew and Arabic need a check for every slice.
+- Languages and machine translation flags follow the owner note of 2026-12-17. New wording goes in as English first.
+- Legal, consent and safety wording is not written here (Omer Hanegbi or Omri Siri).
+
+## Proposed slices (Sonnet, medium)
+1. BV-LAYOUT-F: R4 and audit F4 to F8. Done when the first Find result is above y 500 at 375 px.
+2. BV-UI-R3: R3 token test of a stronger primary, with contrast pairs and before and after pictures.
+3. BV-UI-R2: R2 trust strip, only when live counts exist; otherwise an honest "launching in" line.
+4. BV-UI-R5: R5 cover or logo on day cards where data exists.
+R1 waits for the owner's photo decision.
+
+## Not verified
+- One leader viewed once. Signed-in screens, dark mode and Hebrew were not re-viewed in this round.

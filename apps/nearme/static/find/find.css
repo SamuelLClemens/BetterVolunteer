@@ -41,6 +41,10 @@
   margin-block-start: var(--s-2);
 }
 
+/* BV-LAYOUT-F: F7 the calendar button beside the Opportunities title from 640 px; F6 no empty band under the location row. */
+@media (min-width: 640px) { .find-head-page { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); } .find-head-page p { margin: 0; } }
+.find-where .help:empty { display: none; }
+
 .find-near {
   flex: 1;
   min-inline-size: 0;

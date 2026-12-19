@@ -190,3 +190,8 @@ a.cv-entry:hover {
   display: grid;
   gap: var(--s-2);
 }
+
+/* The calendar's page head lines up with the filters and the grid under it: one content width (BV-LAYOUT-F, F5). */
+.cv-head > * {
+  max-inline-size: calc(var(--max-w) - 2 * var(--s-4));
+}

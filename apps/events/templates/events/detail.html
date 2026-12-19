@@ -3,7 +3,7 @@
 {% load i18n tz static checkin sponsored_items crew_parts belonging_parts socials_parts waiver_parts proposal_parts wa_invite %}
 {% block title %}{{ event.title }} · {{ event.org.name }} · {{ block.super }}{% endblock %}
 {% block description %}{{ event.org.name }}: {{ event.description|default:event.title|truncatechars:150 }}{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'checkin/checkin.css' %}"><link rel="stylesheet" href="{% static 'events/joinbar.css' %}">{% if joined %}<link rel="stylesheet" href="{% static 'events/joined.css' %}">{% endif %}{% crew_styles %}{% belonging_styles %}{% socials_styles %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'events/events.css' %}"><link rel="stylesheet" href="{% static 'events/roles.css' %}"><link rel="stylesheet" href="{% static 'checkin/checkin.css' %}"><link rel="stylesheet" href="{% static 'events/joinbar.css' %}">{% if joined %}<link rel="stylesheet" href="{% static 'events/joined.css' %}">{% endif %}{% crew_styles %}{% belonging_styles %}{% socials_styles %}{% endblock %}
 {% block scripts %}{% if user.is_authenticated %}<script src="{% static 'checkin/checkin.js' %}" defer></script>{% endif %}{% endblock %}
 {% block content %}
 <section class="day-head" aria-labelledby="page-title">
