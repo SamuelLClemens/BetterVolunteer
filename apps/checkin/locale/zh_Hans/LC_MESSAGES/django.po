@@ -398,8 +398,12 @@ msgid "We keep only whether you were inside or outside, how far from the venue p
 msgstr "我们仅保留以下信息：你是否位于场内或场外、距场地标记点的距离、手机报告的精确度、场内、场外或不可用的读数数量，以及最后一次位于场内的时间。"
 
 #: apps/checkin/templates/checkin/consent.html
-msgid "You and the nonprofit's team see those results, never a position. They are kept until you delete your account."
-msgstr "你和非营利组织的团队只能看到这些结果，绝不会看到具体位置。这些结果将保留至你删除账户为止。"
+msgid "You and the nonprofit's team see those results, never a position."
+msgstr "你和非营利组织的团队只能看到这些结果，绝不会看到具体位置。"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Location results are removed 30 days after you check out. Your account and its records stay until you delete your account."
+msgstr "位置结果会在你签退 30 天后删除。你的账户及其记录会保留至你删除账户为止。"
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "If you forget to check out, the last reading inside the venue can end your hours."
