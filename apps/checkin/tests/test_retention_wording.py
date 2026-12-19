@@ -32,7 +32,7 @@ def test_privacy_draft_names_the_same_number_and_keeps_the_account_sentence():
     page = json.loads(drafts.DRAFTS.read_text("utf-8"))["pages"]["privacy"]
     section = next(s for s in page["sections"] if s["heading"] == "How long we keep it")
     text = " ".join(section["body"])
-    assert f"ocation results are removed {_days()} days after" in text
+    assert f"ocation results are removed {_days()} days after you check out" in text
     assert "Your account and records stay until you delete your account." in text
 
 
