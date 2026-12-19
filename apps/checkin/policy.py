@@ -15,8 +15,8 @@ class Policy:
     recover: timedelta  # how long after the last reading inside a missed check-out may end and still verify by rule
     outside_allowed: int  # readings outside the radius during a stay that still verify by rule
     retention: timedelta = timedelta(
-        days=365
-    )  # BV2-7: how long after a settled check-in its location results are kept (the owner decides the number)
+        days=30
+    )  # BV2-7: how long after a settled check-in its location results are kept (owner decision 2026-12-19: 30 days)
 
     @property
     def every_minutes(self):

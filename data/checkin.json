@@ -1,8 +1,8 @@
 {
   "_status": "DRAFT: founder to confirm",
-  "_about": "location_retention_days (BV2-7, the owner decides the number): `manage.py purge_checkin_locations` clears the stored distances, accuracies, inside and outside results and reading counts of a settled check-in this many days after it ended; the check-in, its outcome and flags stay. Numbers for location evidence (slice H4, apps/checkin). reading_every_minutes: while a person is checked in with the day's page open and on screen, the page reads the position this often (the owner's number, 2026-10-30). recover_within_minutes: a missed check-out may end this long after the last reading inside the venue and still be verified by rule. outside_readings_allowed: readings outside the venue radius during a stay that still leave the hours verified by rule (0: any one sends them to the team). Every number is the founder's to confirm.",
+  "_about": "location_retention_days (BV2-7, 30 days, the owner's decision of 2026-12-19): `manage.py purge_checkin_locations` clears the stored distances, accuracies, inside and outside results and reading counts of a settled check-in this many days after it ended; the check-in, its outcome and flags stay. Numbers for location evidence (slice H4, apps/checkin). reading_every_minutes: while a person is checked in with the day's page open and on screen, the page reads the position this often (the owner's number, 2026-10-30). recover_within_minutes: a missed check-out may end this long after the last reading inside the venue and still be verified by rule. outside_readings_allowed: readings outside the venue radius during a stay that still leave the hours verified by rule (0: any one sends them to the team). Every number is the founder's to confirm.",
   "reading_every_minutes": 10,
   "recover_within_minutes": 10,
   "outside_readings_allowed": 0,
-  "location_retention_days": 365
+  "location_retention_days": 30
 }

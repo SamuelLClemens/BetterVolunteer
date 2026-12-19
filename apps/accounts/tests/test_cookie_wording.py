@@ -52,3 +52,9 @@ def test_the_draft_names_every_cookie_and_its_lifetime():
         assert name in text, name
     assert "14 days" in text and f"{markets.config()['cookie_days']} days" in text
     assert "secure cookies" in text
+
+
+def test_the_draft_makes_no_claim_about_a_consent_banner():
+    text = wording().lower()
+    for word in ("consent", "banner", "needs to work", "strictly necessary"):
+        assert word not in text, word

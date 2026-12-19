@@ -12,7 +12,7 @@ from apps.checkin.models import CheckIn
 from apps.checkin.policy import policy
 from apps.checkin.tests.conftest import arrive, leave, running_day_for
 
-KEEP = timedelta(days=365)
+KEEP = timedelta(days=30)
 
 
 def settled(user, org, ended_days_ago, outcome="verified"):
@@ -28,8 +28,8 @@ def settled(user, org, ended_days_ago, outcome="verified"):
 
 
 @pytest.mark.django_db
-def test_the_shipped_number_is_a_period_in_days():
-    assert policy().retention >= timedelta(days=1)
+def test_the_shipped_number_is_30_days():
+    assert policy().retention == timedelta(days=30)
 
 
 @pytest.mark.django_db
@@ -47,7 +47,7 @@ def test_an_old_settled_check_in_loses_its_location_results_and_keeps_the_rest(o
 
 @pytest.mark.django_db
 def test_a_recent_check_in_is_left_alone(org, volunteer):
-    pk = settled(volunteer, org, ended_days_ago=30)
+    pk = settled(volunteer, org, ended_days_ago=29)
     assert purge.purge(keep=KEEP) == 0
     assert CheckIn.objects.get(pk=pk).in_distance_m == 7
 
