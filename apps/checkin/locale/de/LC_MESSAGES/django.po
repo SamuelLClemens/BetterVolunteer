@@ -398,8 +398,12 @@ msgid "We keep only whether you were inside or outside, how far from the venue p
 msgstr "Wir speichern nur, ob Sie innen oder außen waren, wie weit Sie von der Markierung des Veranstaltungsorts entfernt waren, wie genau Ihr Telefon die Position angegeben hat, wie viele Messungen innen, außen oder unbrauchbar waren und wann die letzte Messung innen war."
 
 #: apps/checkin/templates/checkin/consent.html
-msgid "You and the nonprofit's team see those results, never a position. They are kept until you delete your account."
-msgstr "Sie und das Team der Organisation sehen diese Ergebnisse, aber nie eine Position. Sie werden aufbewahrt, bis Sie Ihr Konto löschen."
+msgid "You and the nonprofit's team see those results, never a position."
+msgstr "Sie und das Team der Organisation sehen diese Ergebnisse, aber nie eine Position."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Location results are removed 30 days after you check out. Your account and its records stay until you delete your account."
+msgstr "Standortergebnisse werden 30 Tage nach Ihrem Check-out entfernt. Ihr Konto und seine Aufzeichnungen bleiben bestehen, bis Sie Ihr Konto löschen."
 
 #: apps/checkin/templates/checkin/consent.html
 msgid "If you forget to check out, the last reading inside the venue can end your hours."
