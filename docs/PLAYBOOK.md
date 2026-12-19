@@ -60,6 +60,7 @@ on this Mac (`scripts/i18n.py` replaces it).
 - gcloud lives in `~/google-cloud-sdk/bin`, not on PATH.
 - Never read `REMOTE_ADDR` for a per-visitor limit (see `CLAUDE.md` Gotchas).
 - Limits enforced by `check.py`: files 300 lines, `CLAUDE.md` 100 lines, HANDOFF 40 lines.
+- 2026-12-19: Before launch run /security-review and the Anthropic security plugin once, and check that one user cannot see another's data; run it after the weekly reset on 2026-12-21. Slice edge cases: empty, failed and offline states, double actions, refunds or undo, time zones, other users' data. Source: one video (tool radar, global rules section 11), ESTIMATED; vet any plugin before install and ask the owner first.
 
 ## 8. Needs the owner
   outcome goes in `docs/PLAN.md`. Switches marked OFF stay OFF until the owner decides.
