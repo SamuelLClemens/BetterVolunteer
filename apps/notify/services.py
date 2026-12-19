@@ -59,7 +59,8 @@ def show(notice):
         return Shown(
             notice, written.title, written.body, reverse(written.link[0], kwargs=written.link[1])
         )
-    except Exception:
+    except Exception as error:
+        logger.warning("notice %s could not be written: %s", notice.pk, type(error).__name__)
         return Shown(notice, _("A notice"), "", None)
 
 

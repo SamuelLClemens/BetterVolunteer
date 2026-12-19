@@ -28,6 +28,7 @@ dev = [
     "ruff>=0.12",
     "polib>=1.2",
     "pytest-xdist>=3.8.0",
+    "coverage>=7.18.0",
 ]
 
 [tool.uv]
@@ -37,7 +38,10 @@ package = false
 DJANGO_SETTINGS_MODULE = "config.settings.test"
 python_files = ["test_*.py"]
 addopts = "-q --import-mode=importlib"
-markers = ["shipped_bridge: run with data/bridge.json exactly as shipped (door_only ON)"]
+markers = [
+    "shipped_bridge: run with data/bridge.json exactly as shipped (door_only ON)",
+    "slow: over about 20 seconds each; the fast tier (scripts/fast.py) leaves them out, CI runs them",
+]
 # WhiteNoise warns that staticfiles/ is missing; it is only built for deployment.
 filterwarnings = ["ignore:No directory at:UserWarning"]
 

@@ -8,11 +8,13 @@ const OFFLINE = /^\/([A-Za-z_-]+)\/offline\/$/;
 
 self.addEventListener("install", function (event) {
   // No immediate takeover here: a waiting worker is the signal that shows the update button, and a form someone is filling in must never be reloaded under them.
+  // Tolerant precache (BV2-8): each file is added on its own, so one failing asset (a 404, a timeout) never fails the whole install and blocks the update. The offline pages are the exception: without them the worker has nothing to answer a failed request with, so a failure there still fails the install and the browser retries it later.
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
-      return cache.addAll(
+      return Promise.all(
         PRECACHE.map(function (url) {
-          return new Request(url, { cache: "reload", credentials: "omit" });
+          const added = cache.add(new Request(url, { cache: "reload", credentials: "omit" }));
+          return OFFLINE.test(url) ? added : added.catch(function () {});
         })
       );
     })

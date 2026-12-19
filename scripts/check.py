@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Project guards: run every check, report every failure, exit non-zero if any check failed."""
-# Usage: uv run python scripts/check.py [--release]   (--release also fails on untranslated strings)
+# Usage: uv run python scripts/check.py [--release] [--fast]   (--release also fails on untranslated strings; --fast skips SLOW checks)
 
 import importlib.util
 import math
@@ -21,6 +21,9 @@ FONT_BUDGET = 120_000  # bytes of font files per script
 SOURCE_EXT = (".py", ".html", ".js", ".css")
 EXEMPT = ("/migrations/", "static/vendor/", "/vendor/", "static/css/bundle.css")
 BLOCKED_EXT = tuple(".xlsx .xls .csv .pptx .docx .pdf .sqlite3 .pem .key .p12".split())
+SLOW = {
+    "sideways-375"
+}  # headless Chrome, about 100 s; --fast skips it, CI and the full tier run it
 JSC = "/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc"
 STARTS = {".py": ('"""', "#"), ".html": ("{#",), ".js": ("//", "/*"), ".css": ("/*",)}
 PHYSICAL = re.compile(
@@ -275,12 +278,14 @@ def main():
         ("no-em-dash", lambda fs: load_script("check_dashes").check_dashes(fs, read)),
         ("integrations", lambda fs: load_script("check_integrations").check_integrations(fs, read)),
         ("data-sources", lambda fs: load_script("check_data_sources").check_data_sources(fs, read)),
+        ("excepts", lambda fs: load_script("check_excepts").check_excepts(fs, read)),
         ("taps", lambda fs: load_script("check_taps").check_taps(fs, read)),
         ("images", lambda fs: load_script("check_images").check_images(fs, read)),
         ("sideways-375", lambda fs: load_script("check_sideways").check_sideways(fs, read)),
         ("a11y", lambda fs: load_script("check_a11y").check_a11y(fs, read)),
     )
-    failed = sum(report(name, check(files)) for name, check in checks)
+    skip = SLOW if "--fast" in sys.argv else ()
+    failed = sum(report(n, check(files)) for n, check in checks if n not in skip)
     errors, note = load_script("check_i18n").check_i18n(files, read, "--release" in sys.argv)
     failed += report("i18n", errors, note)
     print("all checks passed" if not failed else "%d check(s) failed" % failed)

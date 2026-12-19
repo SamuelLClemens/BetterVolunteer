@@ -1,0 +1,36 @@
+# Weekly checks that are too slow for every pull request (BV2-8): the update-delivery browser check at 375 px (scripts/update_flow_check.py: a new release arrives, typed input is never lost, no automatic reload) and the coverage floor for the hours, rewards and orgs apps (scripts/check_coverage.py). Once a week and by hand; the repository is public, so the minutes are free.
+name: weekly-checks
+on:
+  schedule:
+    - cron: "41 5 * * 2"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: weekly-checks
+  cancel-in-progress: true
+jobs:
+  update-flow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Update delivery at 375 px
+        run: uv run python scripts/update_flow_check.py --serve --width 375
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Coverage floor (hours, rewards, orgs)
+        run: uv run python scripts/check_coverage.py

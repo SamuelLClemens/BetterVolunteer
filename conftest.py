@@ -67,3 +67,30 @@ def _two_market_bridge(request, monkeypatch):
 
     shipped = bridge.settings()
     monkeypatch.setattr(bridge, "settings", lambda: replace(shipped, door_only=False))
+
+
+# BV2-8: the files whose tests took 5 seconds or more each, or 35 seconds or more as a file, in the measured runs (2026-12-19). The fast tier (scripts/fast.py) runs `-m "not slow"`; CI and the full tier run them.
+SLOW_FILES = (
+    "apps/core/tests/test_backup.py",
+    "apps/core/tests/test_cs1_guard.py",
+    "apps/core/tests/test_e_mirror.py",
+    "apps/core/tests/test_analytics.py",
+    "apps/core/tests/test_login_beside_join.py",
+    "apps/core/tests/test_sr2_scheduler.py",
+    "apps/core/tests/test_ctry1_country_map.py",
+    "apps/core/tests/test_analytics_urls.py",
+    "apps/core/tests/test_e_map_door.py",
+    "apps/core/tests/test_docs_only.py",
+    "apps/core/tests/test_cs2_instance_settings.py",
+    "apps/countrysplit/tests/test_command.py",
+    "apps/countrysplit/tests/test_copy.py",
+    "apps/media/tests/test_encode.py",
+    "apps/ratings/tests/test_records_privacy.py",
+)
+
+
+def pytest_collection_modifyitems(config, items):
+    for item in items:
+        path = item.path.relative_to(Path(__file__).parent).as_posix()
+        if path in SLOW_FILES or path.startswith("apps/sandbox/tests/test_seed_"):
+            item.add_marker(pytest.mark.slow)
