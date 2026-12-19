@@ -21,3 +21,6 @@
 - A new limit (window, accuracy, speed) → the named constant at the top of `services.py` or `risk.py`.
 - A new verifying rule → `hours.models.AUTO_RULES`, then choose it in `services._settle`.
 - P1 to P3 (paper and table tools, switches in `data/paper.json`): `kiosk.py`, `team.py`, `sheet.py`; notes in NOTES.md.
+
+## Retention (BV2-7)
+- `purge.py` and `manage.py purge_checkin_locations`: clears the stored inside or outside results, distances, accuracies and reading counts of a settled check-in (not open, not waiting for the team) once `location_retention_days` in `data/checkin.json` (DRAFT, 365, the owner decides) has passed since its check-out. The check-in, outcome, flags and methods stay. Not scheduled yet; the privacy page still says "until you delete your account" until the owner decides the period. Tests: `tests/test_purge.py`; access matrix: `tests/test_idor_matrix.py`.
