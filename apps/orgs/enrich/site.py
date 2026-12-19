@@ -1,6 +1,7 @@
 """Visits one nonprofit's own website politely (R3): robots.txt first, then the front page only, then its logo and cover picture. Through the shared SSRF guard (https, public addresses only, size and time caps), under a fixed user agent that says who we are."""
 
 import io
+import logging
 import time
 from urllib import robotparser
 from urllib.parse import urlsplit
@@ -12,6 +13,8 @@ from apps.media import encode
 
 from . import clean, page
 from .config import USER_AGENT, settings
+
+logger = logging.getLogger(__name__)
 
 CRAWLER = "BetterVolunteerBot"
 HTML = "text/html,application/xhtml+xml;q=0.9"
@@ -66,7 +69,8 @@ class Visit:
         try:
             with Image.open(io.BytesIO(body)) as picture:
                 width, height = picture.size
-        except Exception:  # noqa: BLE001
+        except Exception as error:  # noqa: BLE001
+            logger.warning("picture could not be read: %s", type(error).__name__)
             return None
         if want == "cover" and (width < min_side or width < height * 1.1):
             return None

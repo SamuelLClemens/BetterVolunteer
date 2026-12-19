@@ -351,3 +351,10 @@ CI: the "Tests (PostgreSQL)" step of `guards.yml` already runs every test on Pos
 
 ## Secret scan of the whole history (BV2-7)
 `guards.yml` scans the commits of a pull request. `.github/workflows/secret-history.yml` scans every commit on every branch with the same pinned gitleaks action and `.gitleaksignore`, Mondays 05:17 UTC and by hand (public repository, so no billed minutes). The action redacts values. A finding names a rule and a commit: rotate the secret first, then decide about the history.
+
+## Check tiers, coverage floor and weekly checks (BV2-8)
+- Fast tier: `uv run python scripts/fast.py` runs the guards without the browser check (`check.py --fast`), lint, and the tests of the apps the branch changed without the files marked `slow` (listed in `conftest.py`), with the database built from the models (`--no-migrations`). Full tier: what CI runs (`check.py`, lint, `pytest -n auto`, migrations).
+- Every broad `except` in `apps/` and `config/` must log or re-raise: `scripts/check_excepts.py`, run by `check.py` as `excepts`. Log the kind of the error, never a person's address.
+- Coverage floor: `scripts/check_coverage.py` runs the hours, rewards and orgs tests under coverage and compares each app with `scripts/coverage_floor.json`, the measured percent rounded down. Raise a floor only after a measured rise.
+- `weekly-checks.yml` runs the update-delivery browser check (`scripts/update_flow_check.py`) and the coverage floor once a week (Tuesday 05:41 UTC) and by hand. No schedule here runs more often than weekly.
+- The service worker adds each precached file on its own: one failing file no longer fails the install. A missing offline page still fails it, so the browser retries.

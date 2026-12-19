@@ -77,7 +77,7 @@ def test_the_worker_never_installs_itself_and_never_caches_a_page_it_got_from_th
     source = (release.BASE / "apps/core/sw.js").read_text(encoding="utf-8")
     assert source.count("skipWaiting") == 1
     assert source.index("skipWaiting") > source.index('addEventListener("message"')
-    assert "cache.put" not in source and "addAll" in source
+    assert "cache.put" not in source and "addAll" not in source and "cache.add(" in source
 
 
 def test_version_json_gives_the_release_and_is_never_cached(client):
@@ -194,7 +194,7 @@ def test_the_only_script_every_page_adds_is_the_external_app_file(client):
 @pytest.mark.parametrize("country", ["", "US", "IL"])
 def test_every_precached_page_answers_directly_in_every_instance(client, settings, country):
     settings.BV_COUNTRY = country
-    # cache.addAll fails the whole install on one 404 or redirect, so no copy would ever update.
+    # the offline pages must answer directly (a 404 or redirect there fails the install, so no copy would ever update).
     pages = [a for a in installable.precache() if not a.startswith("/static/")]
     assert len(pages) == len(settings.LANGUAGES)
     for address in pages:

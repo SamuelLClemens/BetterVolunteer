@@ -1,5 +1,6 @@
 """What a page shows from `Enrichment` (R3): nothing while the switch is off or the row is hidden; on a claimed page the owner's own words and pictures come first and imported text only fills what the owner left blank."""
 
+import logging
 from urllib.parse import urlsplit
 
 from django.urls import reverse
@@ -8,6 +9,8 @@ from django.utils.translation import gettext_lazy as _
 from ..models import Enrichment
 from . import clean, run, sources
 from .config import settings
+
+logger = logging.getLogger(__name__)
 
 LABEL_KEYS = ("mission", "address", "phone", "email", "website", "programs")
 # What each stored source key is called on the page, and where a reader can check it (N1).
@@ -42,7 +45,8 @@ def row_for(country, identifier, *, open_fetch=False, name=""):
     if open_fetch and settings().fetch_on_open and run.due(row) and run.allow_open_fetch():
         try:
             fresh = run.enrich(country, identifier, name)
-        except Exception:  # noqa: BLE001  (a page never fails because a source did)
+        except Exception as error:  # noqa: BLE001  (a page never fails because a source did)
+            logger.warning("enrichment fetch failed: %s", type(error).__name__)
             fresh = None
         row = fresh or row
     return row
