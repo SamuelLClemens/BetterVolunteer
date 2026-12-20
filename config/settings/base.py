@@ -181,6 +181,9 @@ _django_locale.LANG_INFO.update(
     }
 )
 USE_I18N = True
+# Date formats Django lacks or gets wrong (tl, am, ru, uk) and the date words of tl and am, which Django does not ship (BV-LANG4).
+FORMAT_MODULE_PATH = ["config.formats"]
+LOCALE_PATHS = [BASE_DIR / "config" / "locale"]
 USE_TZ = True
 TIME_ZONE = "UTC"
 

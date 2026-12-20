@@ -8,9 +8,7 @@
 #   review --lang he [--feature x]  print every string with its translation (plural forms with the counts that use them) for a native reviewer
 # A string with plural forms (a blocktranslate with count, or ngettext) is listed under its singular English text. Its todo line adds
 # msgid_plural, forms (how many the language has) and examples (counts that use each form); its translation is a list with exactly
-# that many texts in form order: {"English singular": ["form 0", "form 1", ...]}. fill rejects (and reports) a text that is empty,
-# has the wrong number of forms, uses a placeholder or tag the English lacks, or drops a placeholder from a string without plural forms
-# (the checks are in i18n_forms.py).
+# that many texts in form order: {"English singular": ["form 0", "form 1", ...]}. fill rejects (and reports) a text that is empty or breaks a form count, placeholder or tag (i18n_forms.py).
 
 import argparse
 import importlib.util
@@ -242,7 +240,11 @@ def review(lang, feature):
 
 def compile_all(quiet=False):
     built = 0
-    for po_file in sorted(APPS.glob("*/locale/*/LC_MESSAGES/django.po")):
+    own = (
+        APPS.glob("*/locale/*/LC_MESSAGES/django.po"),
+        ROOT.glob("config/locale/*/LC_MESSAGES/django.po"),
+    )
+    for po_file in sorted([*own[0], *own[1]]):  # config/locale: date words Django lacks (BV-LANG4)
         mo_file = po_file.with_suffix(".mo")
         if not mo_file.exists() or mo_file.stat().st_mtime < po_file.stat().st_mtime:
             polib.pofile(str(po_file)).save_as_mofile(str(mo_file))

@@ -119,14 +119,30 @@ def _year(code, year):
     return spans
 
 
+def _keys(language):
+    """The data-file keys to try for a language code, the full code first: "pt-br" then "pt", "zh-hans" then "zh" (BV-LANG4)."""
+    full = (language or "en").lower()
+    return (full, full.split("-")[0]) if "-" in full else (full,)
+
+
 def _text(entry, language):
     text = entry["text"]
-    return text.get(language) or text["en"]
+    for key in _keys(language):
+        if text.get(key):
+            return text[key]
+    return text["en"]
+
+
+def _reason(estimated, language):
+    for key in _keys(language):
+        if estimated.get(f"reason_{key}"):
+            return estimated[f"reason_{key}"]
+    return estimated.get("reason", "")
 
 
 def between(code, first, last, language=None):
     """The country's observances whose dates touch `first` to `last` (inclusive), in date order."""
-    language = (language or get_language() or "en").split("-")[0]
+    language = language or get_language() or "en"
     found = []
     for year in range(first.year - 1, last.year + 1):
         for entry, start, end in _year(code, year):
@@ -143,8 +159,7 @@ def between(code, first, last, language=None):
                         summary=text.get("summary", ""),
                         link=entry.get("link", ""),
                         sources=tuple(entry.get("sources", ())),
-                        estimated=estimated.get(f"reason_{language}")
-                        or estimated.get("reason", ""),
+                        estimated=_reason(estimated, language),
                     )
                 )
     return sorted(found, key=lambda item: (item.start, item.end, item.id))
