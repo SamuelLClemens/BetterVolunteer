@@ -78,6 +78,16 @@ def test_the_filled_action_reads_at_4_5_to_1_on_every_track(theme, track):
     assert ratio >= colour.TEXT_RATIO
 
 
+def test_the_filled_action_in_a_dark_region_is_the_brand_sky_and_still_reads():
+    """BV-UI-R3: in the hero and the band the volunteer fill is the saturated brand sky (not the pale link blue), with its ink at 4.5:1 and the fill 3:1 against the region's own background."""
+    found = colour.theme_colours("dark")
+    _selectors, declarations = colour.always_dark_rule()
+    source = re.search(r"var\((--[a-z-]+)\)", declarations["--primary"]).group(1)
+    assert source == "--track-volunteer"
+    assert colour.contrast(found["--on-primary"], found[source]) >= colour.TEXT_RATIO
+    assert colour.contrast(found[source], found["--bg"]) >= 3.0
+
+
 def test_the_new_roles_are_set_where_the_fallback_and_the_dark_regions_can_find_them():
     css = colour.TOKENS_CSS.read_text()
     fallback = colour.fallback_colours()

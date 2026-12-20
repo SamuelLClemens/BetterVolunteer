@@ -1,0 +1,51 @@
+/* BV-UI-R2: a short strip of real totals under the hero; at most three figures, side by side from a tablet, stacked on a phone; logical properties only. */
+.proof h2 {
+  margin-block: 0 var(--s-3);
+  font-size: var(--fs-3);
+  text-align: start;
+}
+
+.proof-tiles {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0 0 var(--s-3);
+  padding: 0;
+  list-style: none;
+}
+
+.proof-tiles li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.proof-figure {
+  font-size: var(--fs-4);
+  font-weight: var(--fw-strong);
+  line-height: 1.1;
+}
+
+.proof-label,
+.proof-starting {
+  color: var(--text-muted);
+}
+
+@media (min-width: 640px) {
+  .proof-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.proof p:has(> a) {
+  margin-block: var(--s-2) 0;
+}
+
+.proof p > a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}

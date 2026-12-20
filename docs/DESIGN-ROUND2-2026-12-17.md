@@ -38,7 +38,11 @@ R1 waits for the owner's photo decision.
 - F10 done: one filled "Log in to join" above the roles, the buttons on the cards are the outline style.
 - F11 done: the calendar filter group is an h2 (headings H1, H2, H2, H2, H2).
 - F12 done earlier (BV-A11Y-T). F13: no change needed, as the audit says. F14 done on main (BV2-4 bundled stylesheet): 6 to 9 stylesheet links per page, down from 18.
-- Still open: BV-UI-R3 (stronger primary), BV-UI-R2 (trust strip), BV-UI-R5 (cover or logo on day cards), R1 (photos, the owner's decision).
+- R3 done (2026-12-20): in the hero and the closing band the volunteer filled button is the saturated brand sky (`#57aee8`) instead of the pale link blue (`#a6d8fe`). Ink on it 7.84:1 (was 12.61:1), fill against the hero's deep blue 6.69:1, and against the pale header "Join" 2.13:1 (was 1.32:1), so the two shapes are now apart. Nonprofit and business tracks unchanged. A token test pins it (`test_tokens.py`).
+- R5 done: a matched nonprofit's imported logo (24 px, decorative) shows beside its name on the Opportunities and Find cards, only when its own page would show it (switch on, row not hidden, picture not removed); two queries per list. No cover picture on cards (a wide cover does not fit a card); covers stay on the nonprofit's page. Shown on the sandbox with made-up pictures only.
+- R2 done: Home shows up to three of the Impact page's own totals under the hero, each at or over the floor of 10, with the same privacy note and a link to the Impact page; while none passes, the existing "just starting" sentence and no number. No new wording, so no new translation.
+- Seen, not fixed: the Hebrew Join page's "Log in" link is 39 px wide (44 px tall); it meets the 24 px floor.
+- Still open: R1 (photos), the owner's decision.
 
 ## Not verified
 - One leader viewed once. Signed-in screens, dark mode and Hebrew were not re-viewed in this round.

@@ -1,5 +1,7 @@
 """Public pages: the landing page, the nonprofit page, the business page, other opportunities and the pages that wait for sign-off (About, Terms, Accessibility, Contact, privacy)."""
 
+import logging
+
 from django.conf import settings
 from django.http import Http404
 from django.shortcuts import redirect, render
@@ -9,6 +11,7 @@ from django.views.decorators.http import require_http_methods, require_safe
 
 from apps.accounts.services import start_url
 from apps.core import markets
+from apps.measures.impact import page as impact_page
 from apps.orgs import door
 from apps.orgs.registry import browse as register
 from apps.waitlist import config as waitlist_config
@@ -20,12 +23,27 @@ from . import drafts, elsewhere, explainer, offer, public
 from .forms import ContactForm
 from .models import ContactMessage
 
+logger = logging.getLogger(__name__)
+
 
 def home(request):
     """Landing page with the crowd hero; signed-in people go to their start page."""
     if request.user.is_authenticated:
         return redirect(start_url(request.user))
-    return render(request, "pages/home.html", {"registers": _registers(request)})
+    return render(
+        request, "pages/home.html", {"registers": _registers(request), "proof": _proof(request)}
+    )
+
+
+def _proof(request):
+    """The Impact page's totals for the visitor's country, only those at or over the privacy floor and at most three (BV-UI-R2); `starting` is true while none passes."""
+    try:
+        found = impact_page(markets.of(request))
+    except Exception as error:  # noqa: BLE001  (the strip is a nicety: the landing page never fails because the counts did)
+        logger.warning("home proof strip left out: %s", type(error).__name__)
+        return None
+    shown = [tile for tile in found["tiles"] if tile.cell.state == "value"][:3]
+    return {"country_name": found["country_name"], "tiles": shown, "starting": not shown}
 
 
 def _registers(request):

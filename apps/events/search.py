@@ -7,6 +7,8 @@ from django import forms
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from apps.orgs.enrich import cardlogo
+
 from . import causes, services
 
 MAX_SCAN = 500  # open days looked at per search: far more than a pilot posts
@@ -109,4 +111,6 @@ def run(params, country=None):
     form = SearchForm(params, cities)
     form.is_valid()  # a bad value drops out of cleaned_data; the page never shows a filter error
     found = [row for row in rows if _matches(row, form.cleaned_data)]
-    return Search(form=form, days=found[:MAX_SHOWN], total=len(found), known=len(rows))
+    shown = found[:MAX_SHOWN]
+    cardlogo.attach(shown)
+    return Search(form=form, days=shown, total=len(found), known=len(rows))
