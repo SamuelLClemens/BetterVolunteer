@@ -55,3 +55,12 @@ def test_the_home_page_still_renders_when_the_counts_fail(client, monkeypatch):
     monkeypatch.setattr("apps.pages.views.impact_page", broken)
     response = client.get("/en/")
     assert response.status_code == 200 and "proof-title" not in response.content.decode()
+
+
+def test_each_door_has_a_decorative_guide_pose_and_none_while_the_kit_is_off(client, monkeypatch):
+    html = client.get("/en/").content.decode()
+    assert html.count('class="door-mark" aria-hidden="true"') == 3
+    assert html.count('data-pose="') >= 3
+    monkeypatch.setattr("apps.mascot.kit.enabled", lambda: False)
+    off = client.get("/en/").content.decode()
+    assert off.count('<img class="mascot') == 0 and off.count("door-who") == 3
