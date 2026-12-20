@@ -1,0 +1,126 @@
+#
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/responses/kinds.py
+msgid "Volunteers waiting for an answer"
+msgstr "Tình nguyện viên đang chờ phản hồi"
+
+#: apps/responses/kinds.py
+msgid "For a nonprofit's owners, admins and coordinators: when a sign-up or role request has waited several days with no answer."
+msgstr "Dành cho chủ sở hữu, quản trị viên và điều phối viên của tổ chức phi lợi nhuận: khi một yêu cầu đăng ký hoặc yêu cầu vai trò đã chờ nhiều ngày mà chưa có phản hồi."
+
+#: apps/responses/kinds.py
+msgid "%(count)d volunteer is waiting for an answer from %(org)s"
+msgid_plural "%(count)d volunteers are waiting for an answer from %(org)s"
+msgstr[0] "%(count)d tình nguyện viên đang chờ phản hồi từ %(org)s"
+
+#: apps/responses/kinds.py
+msgid "One request has waited %(days)d days or more. Open the inbox to approve, decline or mark it seen."
+msgid_plural "%(count)d requests have waited %(days)d days or more. Open the inbox to approve, decline or mark them seen."
+msgstr[0] "%(count)d yêu cầu đã chờ %(days)d ngày trở lên. Mở hộp thư để phê duyệt, từ chối hoặc đánh dấu đã xem."
+
+#: apps/responses/services.py
+msgid "Your role cannot answer requests."
+msgstr "Vai trò của bạn không thể trả lời yêu cầu."
+
+#: apps/responses/services.py
+msgid "Approve or decline a role request on the day's page."
+msgstr "Phê duyệt hoặc từ chối yêu cầu vai trò tại trang của ngày đó."
+
+#: apps/responses/services.py
+msgid "less than an hour"
+msgstr "chưa đến một giờ"
+
+#: apps/responses/services.py
+msgid "Usually replies within %(time)s"
+msgstr "Thường phản hồi trong vòng %(time)s"
+
+#: apps/responses/services.py
+msgid "Usually replies in more than %(time)s"
+msgstr "Thường phản hồi sau hơn %(time)s"
+
+#: apps/responses/services.py
+msgid "%(count)d hour"
+msgid_plural "%(count)d hours"
+msgstr[0] "%(count)d giờ"
+
+#: apps/responses/services.py
+msgid "%(count)d day"
+msgid_plural "%(count)d days"
+msgstr[0] "%(count)d ngày"
+
+#: apps/responses/templates/responses/_badge.html
+msgid "Replies"
+msgstr "Phản hồi"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Inbox"
+msgstr "Hộp thư"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Your reply time"
+msgstr "Thời gian phản hồi của bạn"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Waiting for an answer"
+msgstr "Đang chờ phản hồi"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Asked for a role on"
+msgstr "Yêu cầu vai trò vào"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Signed up for"
+msgstr "Đăng ký cho"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Overdue"
+msgstr "Quá hạn"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Approve or decline"
+msgstr "Phê duyệt hoặc từ chối"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Mark as seen"
+msgstr "Đánh dấu đã xem"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Nothing is waiting"
+msgstr "Không có gì đang chờ"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Every sign-up and request has an answer. New ones appear here."
+msgstr "Mọi đăng ký và yêu cầu đều đã có phản hồi. Các yêu cầu mới sẽ hiển thị tại đây."
+
+#: apps/responses/templates/responses/inbox.html
+msgid "New sign-ups and role requests that no one has answered. After %(days)s days the team's owners, admins and coordinators get a reminder. Only your team can see this page."
+msgstr "Các đăng ký và yêu cầu vai trò mới chưa ai trả lời. Sau %(days)s ngày, chủ sở hữu, quản trị viên và điều phối viên của nhóm sẽ nhận được nhắc nhở. Chỉ nhóm của bạn mới xem được trang này."
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Typical wait for an answer: %(time)s (the middle of %(count)s answers in the last %(days)s days)."
+msgstr "Thời gian chờ phản hồi thông thường: %(time)s (giá trị ở giữa của %(count)s phản hồi trong %(days)s ngày gần đây)."
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Shown from %(min)s answers in the last %(days)s days. Answers so far: %(answers)s."
+msgstr "Chỉ hiển thị khi có từ %(min)s phản hồi trong %(days)s ngày gần đây. Số phản hồi hiện có: %(answers)s."
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Visitors see: %(line)s"
+msgstr "Khách truy cập thấy: %(line)s"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Waiting %(time)s"
+msgstr "Đã chờ %(time)s"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Volunteer"
+msgstr "Tình nguyện viên"
+
+#: apps/responses/views.py
+msgid "Marked as seen."
+msgstr "Đã đánh dấu là đã xem."

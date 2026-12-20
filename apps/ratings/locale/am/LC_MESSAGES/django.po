@@ -1,0 +1,1264 @@
+#
+msgid ""
+msgstr ""
+"Language: am\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/ratings/aboutviews.py
+msgid "Keep your answer to %(count)d characters or fewer."
+msgstr "መልስዎን ከ%(count)d ቁምፊ ባይበልጥ ያቆዩት።"
+
+#: apps/ratings/aboutviews.py
+msgid "Your answer is saved. The nonprofit's team can read it."
+msgstr "መልስዎ ተቀምጧል። የለትርፍ ያልተቋቋመ ድርጅቱ ቡድን ሊያነበው ይችላል።"
+
+#: apps/ratings/aboutviews.py
+msgid "Staff will review it and tell you what they decide."
+msgstr "ሠራተኞቹ ይገመግሙታል፤ የወሰኑትንም ይነግሩዎታል።"
+
+#: apps/ratings/answering.py
+msgid "This record cannot be changed."
+msgstr "ይህ መዝገብ ሊቀየር አይችልም።"
+
+#: apps/ratings/answering.py
+msgid "You already asked staff to review this."
+msgstr "ይህንን እንዲገመገም ሠራተኞቹን አስቀድመው ጠይቀዋል።"
+
+#: apps/ratings/answering.py
+msgid "Ratings and red flags are switched off."
+msgstr "ደረጃዎችና ቀይ ባንዲራዎች ጠፍተዋል።"
+
+#: apps/ratings/answering.py
+msgid "Only staff decide a request for a review."
+msgstr "የግምገማ ጥያቄን የሚወስኑት ሠራተኞች ብቻ ናቸው።"
+
+#: apps/ratings/answering.py
+msgid "This record no longer exists."
+msgstr "ይህ መዝገብ ከአሁን በኋላ የለም።"
+
+#: apps/ratings/answering.py
+msgid "The volunteer has not asked for a review."
+msgstr "በጎ ፈቃደኛው ግምገማ አልጠየቀም።"
+
+#: apps/ratings/answering.py
+msgid "This request was already decided."
+msgstr "ይህ ጥያቄ አስቀድሞ ተወስኗል።"
+
+#: apps/ratings/answering.py
+msgid "Choose to keep the record or to remove it."
+msgstr "መዝገቡን ለማቆየት ወይም ለማስወገድ ይምረጡ።"
+
+#: apps/ratings/answering.py
+msgid "Write the reason the volunteer will read."
+msgstr "በጎ ፈቃደኛው የሚያነበውን ምክንያት ይጻፉ።"
+
+#: apps/ratings/answering.py
+msgid "Keep the reason to %(count)d characters or fewer."
+msgstr "ምክንያቱን ከ%(count)d ቁምፊ ባይበልጥ ያቆዩት።"
+
+#: apps/ratings/endorse.py
+msgid "Only owners, admins and coordinators can endorse volunteers."
+msgstr "በጎ ፈቃደኞችን መደገፍ የሚችሉት ባለቤቶች፣ አስተዳዳሪዎችና አስተባባሪዎች ብቻ ናቸው።"
+
+#: apps/ratings/endorse.py
+msgid "Only approved nonprofits can endorse volunteers."
+msgstr "በጎ ፈቃደኞችን መደገፍ የሚችሉት የጸደቁ ለትርፍ ያልተቋቋሙ ድርጅቶች ብቻ ናቸው።"
+
+#: apps/ratings/endorse.py
+msgid "You cannot endorse yourself."
+msgstr "ራስዎን መደገፍ አይችሉም።"
+
+#: apps/ratings/endorse.py
+msgid "You can endorse people who have verified hours with your nonprofit."
+msgstr "ከድርጅትዎ ጋር የተረጋገጡ ሰዓቶች ያሏቸውን ሰዎች መደገፍ ይችላሉ።"
+
+#: apps/ratings/endorse.py
+msgid "Choose skills from the list."
+msgstr "ከዝርዝሩ ክህሎቶችን ይምረጡ።"
+
+#: apps/ratings/endorse.py
+msgid "Choose at most %(count)d skills."
+msgstr "ቢበዛ %(count)d ክህሎቶችን ይምረጡ።"
+
+#: apps/ratings/endorse.py
+msgid "Choose at least one skill or write a recommendation."
+msgstr "ቢያንስ አንድ ክህሎት ይምረጡ ወይም ምክር ይጻፉ።"
+
+#: apps/ratings/endorse.py
+msgid "This volunteer chose not to show your endorsement. It cannot be sent again."
+msgstr "ይህ በጎ ፈቃደኛ ድጋፍዎን ላለማሳየት መርጧል። እንደገና ሊላክ አይችልም።"
+
+#: apps/ratings/endorse.py
+msgid "This endorsement changed while you were reading. Please read it again."
+msgstr "ይህ ድጋፍ እርስዎ ሲያነቡ ተለውጧል። እባክዎ እንደገና ያንብቡት።"
+
+#: apps/ratings/forms.py
+msgid "1 · Poor"
+msgstr "1 · ደካማ"
+
+#: apps/ratings/forms.py
+msgid "2 · Fair"
+msgstr "2 · መካከለኛ"
+
+#: apps/ratings/forms.py
+msgid "3 · Good"
+msgstr "3 · ጥሩ"
+
+#: apps/ratings/forms.py
+msgid "4 · Very good"
+msgstr "4 · በጣም ጥሩ"
+
+#: apps/ratings/forms.py
+msgid "5 · Excellent"
+msgstr "5 · ምርጥ"
+
+#: apps/ratings/forms.py
+msgid "Your rating"
+msgstr "የእርስዎ ደረጃ"
+
+#: apps/ratings/forms.py
+msgid "Your review (optional)"
+msgstr "የእርስዎ ግምገማ (አማራጭ)"
+
+#: apps/ratings/forms.py
+msgid "Say what it was like to volunteer here. Plain text only; no links."
+msgstr "እዚህ በጎ ፈቃደኛ መሆን እንዴት እንደነበረ ይናገሩ። ግልጽ ጽሑፍ ብቻ፤ ማገናኛ የለም።"
+
+#: apps/ratings/forms.py
+msgid "No answer"
+msgstr "መልስ የለም"
+
+#: apps/ratings/forms.py
+msgid "Reviews are plain text. Please leave out web links."
+msgstr "ግምገማዎች ግልጽ ጽሑፍ ናቸው። እባክዎ የድር ማገናኛዎችን ያስወግዱ።"
+
+#: apps/ratings/forms.py
+msgid "Do you approve of how this person coordinates?"
+msgstr "ይህ ሰው እንዴት እንደሚያስተባብር ይስማማሉ?"
+
+#: apps/ratings/forms.py
+msgid "I approve"
+msgstr "እስማማለሁ"
+
+#: apps/ratings/forms.py
+msgid "I do not approve"
+msgstr "አልስማማም"
+
+#: apps/ratings/forms.py
+msgid "A private note (optional)"
+msgstr "የግል ማስታወሻ (አማራጭ)"
+
+#: apps/ratings/forms.py
+msgid "Only this person and the owners and admins of the nonprofit can read it, and it is shown without your name."
+msgstr "ይህ ሰውና የድርጅቱ ባለቤቶችና አስተዳዳሪዎች ብቻ ሊያነቡት ይችላሉ፤ ስምዎ ሳይጠቀስ ይታያል።"
+
+#: apps/ratings/forms.py
+msgid "What is wrong with it?"
+msgstr "ምን ችግር አለው?"
+
+#: apps/ratings/forms.py
+msgid "More detail (optional)"
+msgstr "ተጨማሪ ዝርዝር (ግዴታ አይደለም)"
+
+#: apps/ratings/forms.py
+msgid "Your public reply"
+msgstr "ይፋዊ ምላሽዎ"
+
+#: apps/ratings/forms.py
+msgid "One reply per review. Everyone can read it, and you cannot change it later."
+msgstr "ለእያንዳንዱ ግምገማ አንድ ምላሽ። ሁሉም ሰው ሊያነበው ይችላል፤ በኋላ ሊቀይሩት አይችሉም።"
+
+#: apps/ratings/forms.py
+msgid "Skills"
+msgstr "ክህሎቶች"
+
+#: apps/ratings/forms.py
+msgid "Choose what you saw them do well."
+msgstr "በደንብ ሲሠሩ ያዩዋቸውን ይምረጡ።"
+
+#: apps/ratings/forms.py
+msgid "A recommendation (optional)"
+msgstr "ምክር (አማራጭ)"
+
+#: apps/ratings/forms.py
+msgid "A few honest sentences, in your own words."
+msgstr "በራስዎ ቃላት ጥቂት ታማኝ ዓረፍተ ነገሮች።"
+
+#: apps/ratings/models.py
+msgid "Impact"
+msgstr "ተጽዕኖ"
+
+#: apps/ratings/models.py
+msgid "Organisation"
+msgstr "ድርጅት"
+
+#: apps/ratings/models.py
+msgid "Safety"
+msgstr "ደህንነት"
+
+#: apps/ratings/models.py
+msgid "Coordinators"
+msgstr "አስተባባሪዎች"
+
+#: apps/ratings/models.py
+msgid "Published"
+msgstr "ታትሟል"
+
+#: apps/ratings/models.py
+msgid "Hidden by our team"
+msgstr "በቡድናችን ተደብቋል"
+
+#: apps/ratings/models.py
+msgid "It is not accurate"
+msgstr "ትክክል አይደለም"
+
+#: apps/ratings/models.py
+msgid "It is abusive or hateful"
+msgstr "ስድብ ወይም ጥላቻ የተሞላበት ነው"
+
+#: apps/ratings/models.py
+msgid "It shares private information"
+msgstr "የግል መረጃን ያጋራል"
+
+#: apps/ratings/models.py
+msgid "Something else"
+msgstr "ሌላ ነገር"
+
+#: apps/ratings/models.py
+msgid "Waiting for the volunteer"
+msgstr "የበጎ ፈቃደኛውን ምላሽ በመጠባበቅ ላይ"
+
+#: apps/ratings/models.py
+msgid "Accepted"
+msgstr "ተቀባይነት አግኝቷል"
+
+#: apps/ratings/models.py
+msgid "Declined"
+msgstr "ውድቅ ተደርጓል"
+
+#: apps/ratings/models.py
+msgid "Rating"
+msgstr "ደረጃ"
+
+#: apps/ratings/models.py
+msgid "Red flag"
+msgstr "ቀይ ባንዲራ"
+
+#: apps/ratings/models.py
+msgid "Staff kept it"
+msgstr "ሠራተኞቹ አቆዩት"
+
+#: apps/ratings/models.py
+msgid "Staff removed it"
+msgstr "ሠራተኞቹ አስወገዱት"
+
+#: apps/ratings/recordforms.py
+msgid "Not applicable"
+msgstr "አይመለከትም"
+
+#: apps/ratings/recordforms.py
+msgid "Reason"
+msgstr "ምክንያት"
+
+#: apps/ratings/recordforms.py
+msgid "Choose a reason"
+msgstr "ምክንያት ይምረጡ"
+
+#: apps/ratings/recording.py
+msgid "You cannot change or take back a record about yourself."
+msgstr "ስለ ራስዎ መዝገብ መቀየርም ማስወገድም አይችሉም።"
+
+#: apps/ratings/recording.py
+msgid "Only the person who wrote this, or an owner or admin, can change or take it back."
+msgstr "ይህንን የጻፈው ሰው ወይም ባለቤት ወይም አስተዳዳሪ ብቻ ሊቀይረው ወይም ሊያስወግደው ይችላል።"
+
+#: apps/ratings/recording.py
+msgid "Only owners, admins and coordinators of an approved nonprofit can do this."
+msgstr "ይህንን ማድረግ የሚችሉት የጸደቀ ለትርፍ ያልተቋቋመ ድርጅት ባለቤቶች፣ አስተዳዳሪዎችና አስተባባሪዎች ብቻ ናቸው።"
+
+#: apps/ratings/recording.py
+msgid "You cannot rate or flag yourself."
+msgstr "ራስዎን ደረጃ መስጠትም ባንዲራ ማድረግም አይችሉም።"
+
+#: apps/ratings/recording.py
+msgid "Nothing can be recorded about this person."
+msgstr "ስለዚህ ሰው ምንም ሊመዘገብ አይችልም።"
+
+#: apps/ratings/recording.py
+msgid "The volunteer asked staff to review this, so it can no longer be changed. You can still take it back."
+msgstr "በጎ ፈቃደኛው ሠራተኞቹ እንዲገመግሙት ጠይቋል፤ ስለዚህ ከአሁን በኋላ ሊቀየር አይችልም። አሁንም ማስወገድ ይችላሉ።"
+
+#: apps/ratings/recording.py
+msgid "Rate the categories on the list."
+msgstr "በዝርዝሩ ላይ ያሉትን ምድቦች ደረጃ ይስጡ።"
+
+#: apps/ratings/recording.py
+msgid "Choose a mark from 1 to 5."
+msgstr "ከ1 እስከ 5 ያለ ውጤት ይምረጡ።"
+
+#: apps/ratings/recording.py
+msgid "Rate at least %(count)d of the %(total)d categories."
+msgstr "ከ%(total)d ምድቦች ቢያንስ %(count)d ደረጃ ይስጡ።"
+
+#: apps/ratings/recording.py
+msgid "You can rate people who have verified hours with your nonprofit."
+msgstr "ከድርጅትዎ ጋር የተረጋገጡ ሰዓቶች ያሏቸውን ሰዎች ደረጃ መስጠት ይችላሉ።"
+
+#: apps/ratings/recording.py
+msgid "This nonprofit already rated this volunteer. Open the rating to change it."
+msgstr "ይህ ድርጅት ይህንን በጎ ፈቃደኛ አስቀድሞ ደረጃ ሰጥቷል። ለመቀየር ደረጃውን ይክፈቱ።"
+
+#: apps/ratings/recording.py
+msgid "Choose a reason from the list."
+msgstr "ከዝርዝሩ ምክንያት ይምረጡ።"
+
+#: apps/ratings/recording.py
+msgid "You can raise a red flag about people on your volunteer list: those who signed up for one of your days or have verified hours with you."
+msgstr "በበጎ ፈቃደኞች ዝርዝርዎ ላይ ስላሉ ሰዎች ቀይ ባንዲራ ማንሳት ይችላሉ፦ ለአንዱ ቀንዎ የተመዘገቡ ወይም ከእርስዎ ጋር የተረጋገጡ ሰዓቶች ያሏቸው።"
+
+#: apps/ratings/recording.py
+msgid "Your nonprofit already has a red flag with this reason for this person. Change that one instead."
+msgstr "ድርጅትዎ ለዚህ ሰው በዚህ ምክንያት ቀይ ባንዲራ አስቀድሞ አለው። ይልቁንም ያንን ይቀይሩ።"
+
+#: apps/ratings/recordviews.py
+msgid "Saved. The volunteer is told and can read it and answer."
+msgstr "ተቀምጧል። በጎ ፈቃደኛው ይነገረዋል፤ ሊያነበውና ሊመልስ ይችላል።"
+
+#: apps/ratings/recordviews.py
+msgid "The volunteer asked staff to review this, so it can no longer be changed."
+msgstr "በጎ ፈቃደኛው ሠራተኞቹ እንዲገመግሙት ጠይቋል፤ ስለዚህ ከአሁን በኋላ ሊቀየር አይችልም።"
+
+#: apps/ratings/recordviews.py
+msgid "Saved. The volunteer is told."
+msgstr "ተቀምጧል። በጎ ፈቃደኛው ይነገረዋል።"
+
+#: apps/ratings/recordviews.py
+msgid "It is taken back."
+msgstr "ተመልሷል።"
+
+#: apps/ratings/services.py
+msgid "A volunteer"
+msgstr "አንድ በጎ ፈቃደኛ"
+
+#: apps/ratings/services.py
+msgid "Only approved nonprofits can be reviewed."
+msgstr "ግምገማ ሊደረግባቸው የሚችሉት የጸደቁ ለትርፍ ያልተቋቋሙ ድርጅቶች ብቻ ናቸው።"
+
+#: apps/ratings/services.py
+msgid "You are on this nonprofit's team, so you cannot review it or rate its coordinators."
+msgstr "በዚህ ድርጅት ቡድን ውስጥ ስለሆኑ ድርጅቱን መገምገምም ሆነ አስተባባሪዎቹን ደረጃ መስጠት አይችሉም።"
+
+#: apps/ratings/services.py
+msgid "Only people with verified hours here can review this nonprofit, so every review comes from someone who was there."
+msgstr "ይህንን ድርጅት ግምገማ ማድረግ የሚችሉት እዚህ የተረጋገጡ ሰዓቶች ያሏቸው ሰዎች ብቻ ናቸው፤ ስለዚህ እያንዳንዱ ግምገማ እዚያ ከነበረ ሰው የመጣ ነው።"
+
+#: apps/ratings/services.py
+msgid "You cannot report your own review."
+msgstr "የራስዎን ግምገማ ሪፖርት ማድረግ አይችሉም።"
+
+#: apps/ratings/services.py
+msgid "This review is not shown."
+msgstr "ይህ ግምገማ አይታይም።"
+
+#: apps/ratings/services.py
+msgid "Choose a reason."
+msgstr "ምክንያት ይምረጡ።"
+
+#: apps/ratings/services.py
+msgid "This review belongs to another organization."
+msgstr "ይህ ግምገማ የሌላ ድርጅት ነው።"
+
+#: apps/ratings/services.py
+msgid "Only owners and admins can reply in public."
+msgstr "በይፋ መመለስ የሚችሉት ባለቤቶችና አስተዳዳሪዎች ብቻ ናቸው።"
+
+#: apps/ratings/services.py
+msgid "This review is hidden."
+msgstr "ይህ ግምገማ ተደብቋል።"
+
+#: apps/ratings/services.py
+msgid "You already replied to this review. A reply cannot be changed."
+msgstr "ለዚህ ግምገማ አስቀድመው መልሰዋል። ምላሽ ሊቀየር አይችልም።"
+
+#: apps/ratings/services.py
+msgid "Write your reply first."
+msgstr "መጀመሪያ ምላሽዎን ይጻፉ።"
+
+#: apps/ratings/services.py
+msgid "You can rate only people who verified your hours here."
+msgstr "እዚህ ሰዓቶችዎን ያረጋገጡ ሰዎችን ብቻ ደረጃ መስጠት ይችላሉ።"
+
+#: apps/ratings/team.py
+msgid "Your endorsement is taken back."
+msgstr "ድጋፍዎ ተመልሷል።"
+
+#: apps/ratings/team.py
+msgid "Sent. It shows on their profile only if they accept it."
+msgstr "ተልኳል። ተቀባይነት ካገኘ ብቻ በመገለጫቸው ላይ ይታያል።"
+
+#: apps/ratings/team.py
+msgid "Your reply is public."
+msgstr "ምላሽዎ ይፋ ነው።"
+
+#: apps/ratings/templates/ratings/_endorsement.html
+msgid "Accept it for my profile"
+msgstr "ለመገለጫዬ ተቀበል"
+
+#: apps/ratings/templates/ratings/_endorsement.html
+msgid "Show it again"
+msgstr "እንደገና አሳይ"
+
+#: apps/ratings/templates/ratings/_endorsement.html
+msgid "Hide it"
+msgstr "ደብቀው"
+
+#: apps/ratings/templates/ratings/_endorsement.html
+msgid "%(name)s, %(role)s at %(org)s"
+msgstr "%(name)s፣ %(role)s በ%(org)s"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "Reviews"
+msgstr "ግምገማዎች"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "of volunteers who rated approve of the coordinators here."
+msgstr "ደረጃ የሰጡ በጎ ፈቃደኞች የሚስማሙበት የእዚህ አስተባባሪዎች ድርሻ።"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "All reviews"
+msgstr "ሁሉም ግምገማዎች"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "Write a review"
+msgstr "ግምገማ ጻፍ"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "No reviews yet"
+msgstr "እስካሁን ግምገማ የለም"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "Only people with verified hours here can review this nonprofit. Be the first once your hours are verified."
+msgstr "ይህንን ድርጅት ግምገማ ማድረግ የሚችሉት እዚህ የተረጋገጡ ሰዓቶች ያሏቸው ሰዎች ብቻ ናቸው። ሰዓቶችዎ ሲረጋገጡ ቀዳሚ ይሁኑ።"
+
+#: apps/ratings/templates/ratings/_profile_endorsements.html
+msgid "Endorsements"
+msgstr "ድጋፎች"
+
+#: apps/ratings/templates/ratings/_profile_endorsements.html
+msgid "Endorsements are waiting for you to accept or hide them."
+msgstr "ድጋፎች እንዲቀበሏቸው ወይም እንዲደብቋቸው እየጠበቁዎት ነው።"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Your answer"
+msgstr "መልስዎ"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Save my answer"
+msgstr "መልሴን አስቀምጥ"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Think it is wrong or unfair? Better Volunteer staff can review it. They read the record and your answer, so write your answer first."
+msgstr "ስህተት ወይም ፍትሃዊ ያልሆነ ይመስልዎታል? የBetter Volunteer ሠራተኞች ሊገመግሙት ይችላሉ። መዝገቡንና መልስዎን ያነብባሉ፤ ስለዚህ መጀመሪያ መልስዎን ይጻፉ።"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Ask staff to review this"
+msgstr "ሠራተኞች እንዲገመግሙት ይጠይቁ"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Staff are reviewing this. You will get a notice when they decide."
+msgstr "ሠራተኞቹ እየገመገሙት ነው። ሲወስኑ ማሳወቂያ ይደርስዎታል።"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Staff reviewed this and kept it."
+msgstr "ሠራተኞቹ ገምግመው አቆዩት።"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "recorded %(date)s"
+msgstr "የተመዘገበ %(date)s"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "changed %(date)s"
+msgstr "የተቀየረ %(date)s"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "This red flag disappears on %(date)s."
+msgstr "ይህ ቀይ ባንዲራ በ%(date)s ይጠፋል።"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Overall %(overall)s out of 5"
+msgstr "ጠቅላላ ከ5 %(overall)s"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Up to %(limit)s characters. The owners, admins and coordinators of that nonprofit can read it. Leave it empty to remove your answer."
+msgstr "እስከ %(limit)s ቁምፊዎች። የዚያ ድርጅት ባለቤቶች፣ አስተዳዳሪዎችና አስተባባሪዎች ሊያነቡት ይችላሉ። መልስዎን ለማስወገድ ባዶ ይተዉት።"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "The volunteer's answer"
+msgstr "የበጎ ፈቃደኛው መልስ"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "The volunteer asked Better Volunteer staff to review this. Staff will decide."
+msgstr "በጎ ፈቃደኛው የBetter Volunteer ሠራተኞች እንዲገመግሙት ጠይቋል። ሠራተኞቹ ይወስናሉ።"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "Change the reason"
+msgstr "ምክንያቱን ቀይር"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "Change the rating"
+msgstr "ደረጃውን ቀይር"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "Take it back"
+msgstr "ያስወግዱት"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "by %(name)s"
+msgstr "በ%(name)s"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "It disappears on %(date)s."
+msgstr "በ%(date)s ይጠፋል።"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "Volunteer"
+msgstr "በጎ ፈቃደኛ"
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "Who will see this"
+msgstr "ይህንን ማን ያያል"
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "The volunteer. They read it first, may answer it, and may ask Better Volunteer staff to review it."
+msgstr "በጎ ፈቃደኛው። መጀመሪያ ያነብባሉ፤ ሊመልሱ ይችላሉ፤ እና የBetter Volunteer ሠራተኞች እንዲገመግሙት ሊጠይቁ ይችላሉ።"
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "The owners, admins and coordinators of your nonprofit."
+msgstr "የድርጅትዎ ባለቤቶች፣ አስተዳዳሪዎችና አስተባባሪዎች።"
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "Better Volunteer staff, only if the volunteer asks them to review it."
+msgstr "የBetter Volunteer ሠራተኞች፣ በጎ ፈቃደኛው እንዲገመግሙት ከጠየቀ ብቻ።"
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "Nobody else: not other nonprofits, not businesses or employers, not other members, and never the public."
+msgstr "ከዚህ ሌላ ማንም አይደለም፦ ሌሎች ለትርፍ ያልተቋቋሙ ድርጅቶች፣ ንግዶች ወይም አሠሪዎች፣ ሌሎች አባላት አይደሉም፤ ህዝብም በፍጹም።"
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "A red flag disappears by itself %(total)s month after it is posted."
+msgid_plural "A red flag disappears by itself %(total)s months after it is posted."
+msgstr[0] "ቀይ ባንዲራ ከተለጠፈ ከ%(total)s ወር በኋላ በራሱ ይጠፋል።"
+msgstr[1] "ቀይ ባንዲራ ከተለጠፈ ከ%(total)s ወር በኋላ በራሱ ይጠፋል።"
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "Verified volunteer"
+msgstr "የተረጋገጠ በጎ ፈቃደኛ"
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "This is your review. Change or withdraw it."
+msgstr "ይህ የእርስዎ ግምገማ ነው። ይቀይሩት ወይም ያንሱት።"
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "Report this review"
+msgstr "ይህንን ግምገማ ሪፖርት ያድርጉ"
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "Send report"
+msgstr "ሪፖርት ላክ"
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "Reply from %(name)s"
+msgstr "የ%(name)s ምላሽ"
+
+#: apps/ratings/templates/ratings/_stars.html
+msgid "%(mark)s out of 5 stars"
+msgstr "ከ5 ኮከቦች %(mark)s"
+
+#: apps/ratings/templates/ratings/_tabs.html
+msgid "Volunteer pages"
+msgstr "የበጎ ፈቃደኛ ገጾች"
+
+#: apps/ratings/templates/ratings/_tabs.html
+msgid "Volunteer list"
+msgstr "የበጎ ፈቃደኞች ዝርዝር"
+
+#: apps/ratings/templates/ratings/_tabs.html
+msgid "Reviews and ratings"
+msgstr "ግምገማዎችና ደረጃዎች"
+
+#: apps/ratings/templates/ratings/_tabs.html
+msgid "Ratings and red flags"
+msgstr "ደረጃዎችና ቀይ ባንዲራዎች"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "From nonprofits"
+msgstr "ከለትርፍ ያልተቋቋሙ ድርጅቶች"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "A nonprofit you volunteered with may rate you or record a red flag. Only you and that nonprofit's owners, admins and coordinators can read it. You can answer each one, and you can ask Better Volunteer staff to review it."
+msgstr "አብረው በጎ ፈቃደኛ የነበሩበት ለትርፍ ያልተቋቋመ ድርጅት ደረጃ ሊሰጥዎት ወይም ቀይ ባንዲራ ሊመዘግብ ይችላል። እርስዎና የዚያ ድርጅት ባለቤቶች፣ አስተዳዳሪዎችና አስተባባሪዎች ብቻ ሊያነቡት ይችላሉ። እያንዳንዱን መመለስ ይችላሉ፤ እና የBetter Volunteer ሠራተኞች እንዲገመግሙት መጠየቅ ይችላሉ።"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "What was recorded about you"
+msgstr "ስለእርስዎ የተመዘገበው"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "What each mark means"
+msgstr "እያንዳንዱ ውጤት ምን ማለት እንደሆነ"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "Nothing recorded about you"
+msgstr "ስለእርስዎ ምንም አልተመዘገበም"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "If a nonprofit rates you or records a red flag, you read it here first, and you can answer it."
+msgstr "ለትርፍ ያልተቋቋመ ድርጅት ደረጃ ቢሰጥዎ ወይም ቀይ ባንዲራ ቢመዘግብ መጀመሪያ እዚህ ያነቡታል፤ መመለስም ይችላሉ።"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "Removed after your request"
+msgstr "በጥያቄዎ ከተወገዱ በኋላ"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "Staff removed these. Nobody can read them now."
+msgstr "ሠራተኞቹ እነዚህን አስወግደዋል። አሁን ማንም ሊያነባቸው አይችልም።"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "Back to reviews and endorsements"
+msgstr "ወደ ግምገማዎችና ድጋፎች ተመለስ"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "removed %(date)s"
+msgstr "የተወገደ %(date)s"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Endorse"
+msgstr "ይደግፉ"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Say what you saw them do well. It shows on their profile only if they accept it, and if you change it later they are asked again."
+msgstr "በደንብ ሲሠሩ ያዩትን ይናገሩ። ተቀባይነት ካገኘ ብቻ በመገለጫቸው ላይ ይታያል፤ በኋላ ከቀየሩት እንደገና ይጠየቃሉ።"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Your endorsement:"
+msgstr "ድጋፍዎ፦"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Send endorsement"
+msgstr "ድጋፍ ላክ"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Take back my endorsement"
+msgstr "ድጋፌን አንሳ"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Only owners, admins and coordinators of an approved nonprofit can endorse volunteers."
+msgstr "በጎ ፈቃደኞችን መደገፍ የሚችሉት የጸደቀ ለትርፍ ያልተቋቋመ ድርጅት ባለቤቶች፣ አስተዳዳሪዎችና አስተባባሪዎች ብቻ ናቸው።"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Back to volunteers"
+msgstr "ወደ በጎ ፈቃደኞች ተመለስ"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Endorse %(name)s"
+msgstr "%(name)s ደግፍ"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "this volunteer"
+msgstr "ይህ በጎ ፈቃደኛ"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "What volunteers with verified hours say about your nonprofit, and how they rate your coordinators in private."
+msgstr "የተረጋገጡ ሰዓቶች ያሏቸው በጎ ፈቃደኞች ስለድርጅትዎ የሚሉት፣ እና አስተባባሪዎችዎን በግል እንዴት ደረጃ እንደሚሰጡ።"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Reply in public"
+msgstr "በይፋ መልስ"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Volunteers with verified hours can review you once their hours are verified. Verify hours promptly so they can."
+msgstr "የተረጋገጡ ሰዓቶች ያሏቸው በጎ ፈቃደኞች ሰዓታቸው ሲረጋገጥ ሊገመግሙዎት ይችላሉ። እንዲችሉ ሰዓቶችን በፍጥነት ያረጋግጡ።"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Verify hours"
+msgstr "ሰዓቶችን ያረጋግጡ"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Private ratings of coordinators"
+msgstr "የአስተባባሪዎች የግል ደረጃዎች"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Volunteers rate the coordinators who verified their hours. Notes are shown without a volunteer's name."
+msgstr "በጎ ፈቃደኞች ሰዓታቸውን ላረጋገጡ አስተባባሪዎች ደረጃ ይሰጣሉ። ማስታወሻዎች የበጎ ፈቃደኛ ስም ሳይጠቀስ ይታያሉ።"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "The public sees only the share of approvals:"
+msgstr "ህዝቡ የሚያየው የድጋፍ ድርሻውን ብቻ ነው፦"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "The public sees only a share of approvals, and only once enough volunteers have rated."
+msgstr "ህዝቡ የሚያየው የድጋፍ ድርሻ ብቻ ነው፤ ይህም በቂ በጎ ፈቃደኞች ደረጃ ከሰጡ በኋላ ብቻ ነው።"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Only owners, admins and coordinators can read ratings."
+msgstr "ደረጃዎችን ማንበብ የሚችሉት ባለቤቶች፣ አስተዳዳሪዎችና አስተባባሪዎች ብቻ ናቸው።"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "You see ratings about you only."
+msgstr "ስለእርስዎ ያሉ ደረጃዎችን ብቻ ያያሉ።"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "approve"
+msgstr "ይስማማል"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Ratings"
+msgstr "ደረጃዎች"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "No ratings yet"
+msgstr "እስካሁን ደረጃ የለም"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "When a volunteer rates the coordinator who verified their hours, it appears here, privately."
+msgstr "በጎ ፈቃደኛ ሰዓታቸውን ያረጋገጠውን አስተባባሪ ደረጃ ሲሰጥ፣ እዚህ በግል ይታያል።"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Reply to %(name)s"
+msgstr "ለ%(name)s መልስ ስጥ"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "A team member"
+msgstr "የቡድን አባል"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Reviews and endorsements"
+msgstr "ግምገማዎችና ድጋፎች"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Coordinators can endorse your skills and write a recommendation. You decide what shows on your profile: nothing appears until you accept it."
+msgstr "አስተባባሪዎች ክህሎቶችዎን መደገፍና ምክር መጻፍ ይችላሉ። በመገለጫዎ ላይ ምን እንደሚታይ እርስዎ ይወስናሉ፤ እስኪቀበሉት ድረስ ምንም አይታይም።"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Nonprofits you volunteered with may rate you or record a red flag. Only you and that nonprofit's owners, admins and coordinators can see it."
+msgstr "አብረው በጎ ፈቃደኛ የነበሩባቸው ለትርፍ ያልተቋቋሙ ድርጅቶች ደረጃ ሊሰጡዎት ወይም ቀይ ባንዲራ ሊመዘግቡ ይችላሉ። እርስዎና የዚያ ድርጅት ባለቤቶች፣ አስተዳዳሪዎችና አስተባባሪዎች ብቻ ሊያዩት ይችላሉ።"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Read what they recorded and answer it"
+msgstr "የመዘገቡትን ያንብቡና ይመልሱ"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Waiting for you"
+msgstr "በመጠባበቅ ላይ"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Only you can see these until you accept them."
+msgstr "ተቀብለው እስኪያረጋግጡ ድረስ እነዚህን እርስዎ ብቻ ያያሉ።"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "On your profile"
+msgstr "በመገለጫዎ ላይ"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "No endorsements yet"
+msgstr "እስካሁን ድጋፍ የለም"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "When a coordinator endorses you and you accept it, it shows on your profile, if your profile is public."
+msgstr "አስተባባሪ ሲደግፍዎትና ሲቀበሉት፣ መገለጫዎ ይፋ ከሆነ በመገለጫዎ ላይ ይታያል።"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "My profile"
+msgstr "መገለጫዬ"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Hidden"
+msgstr "ተደብቋል"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "You hid these. Nobody else sees them."
+msgstr "እነዚህን ደብቀዋቸዋል። ሌላ ማንም አያያቸውም።"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Review a nonprofit"
+msgstr "ለትርፍ ያልተቋቋመ ድርጅት ግምገማ ስጥ"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Change my review"
+msgstr "ግምገማዬን ቀይር"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Nothing to review yet"
+msgstr "እስካሁን ለመገምገም ምንም የለም"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Once a nonprofit verifies your hours, you can review it here."
+msgstr "ለትርፍ ያልተቋቋመ ድርጅት ሰዓቶችዎን ካረጋገጠ በኋላ፣ እዚህ ግምገማ መስጠት ይችላሉ።"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "My hours"
+msgstr "ሰዓቶቼ"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Choose the one reason that fits, from the fixed list. Nothing else is written down. The volunteer reads the reason, may answer it, and may ask Better Volunteer staff to review it."
+msgstr "ከተስተካከለው ዝርዝር ውስጥ የሚስማማዎትን አንድ ምክንያት ይምረጡ። ሌላ ነገር አይመዘገብም። በጎ ፈቃደኛው ምክንያቱን ያነብባል፣ ምላሽ ሊሰጥ ይችላል፣ እና Better Volunteer ሰራተኞች እንዲገመግሙት ሊጠይቅ ይችላል።"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Save the change"
+msgstr "ለውጡን አስቀምጥ"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Raise the red flag"
+msgstr "ቀይ ባንዲራ አንሳ"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Back to ratings and red flags"
+msgstr "ወደ ግምገማዎችና ቀይ ባንዲራዎች ተመለስ"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Change the red flag about %(name)s"
+msgstr "ስለ %(name)s ያለውን ቀይ ባንዲራ ቀይር"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Raise a red flag about %(name)s"
+msgstr "ስለ %(name)s ቀይ ባንዲራ አንሳ"
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Rate a volunteer"
+msgstr "በጎ ፈቃደኛን ገምግም"
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Save the rating"
+msgstr "ግምገማውን አስቀምጥ"
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Rate %(name)s"
+msgstr "%(name)s ገምግም"
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Mark what you saw, from 1 to 5, for at least %(needed)s of the %(total)s categories. Leave a category as Not applicable if it did not apply, for example Safety in a remote role. Describe behaviour you saw, never a personal trait. The overall is worked out from your marks."
+msgstr "ያዩትን ከ1 እስከ 5 ምልክት ያድርጉ፣ ቢያንስ ለ%(needed)s ከ%(total)s ምድቦች። ምድቡ ካልተገኘ፣ ለምሳሌ በርቀት ሚና ያለው ደህንነት፣ «አይመለከትም» ይተዉት። ያዩትን ባህሪ ይግለጹ፣ የግል ባህሪን በጭራሽ አይግለጹ። አጠቃላይ ውጤቱ ከምልክቶችዎ ይሰላል።"
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Your rating now: %(overall)s out of 5."
+msgstr "የአሁኑ ግምገማዎ፡ ከ5 %(overall)s።"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Rate a volunteer who has verified hours with you, or raise a red flag about someone on your volunteer list. The volunteer reads each one first and may answer it."
+msgstr "ከእርስዎ ጋር ሰዓታቸው የተረጋገጠ በጎ ፈቃደኛን ይገምግሙ፣ ወይም በበጎ ፈቃደኛ ዝርዝርዎ ላይ ስላለ ሰው ቀይ ባንዲራ ያንሱ። በጎ ፈቃደኛው እያንዳንዱን መጀመሪያ ያነብባል፣ እናም ምላሽ ሊሰጥ ይችላል።"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "What your team recorded"
+msgstr "ቡድንዎ የመዘገበው"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Nothing recorded yet"
+msgstr "እስካሁን ምንም አልተመዘገበም"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Ratings and red flags your team records show here, with the volunteer's answer."
+msgstr "ቡድንዎ የመዘገባቸው ግምገማዎችና ቀይ ባንዲራዎች ከበጎ ፈቃደኛው ምላሽ ጋር እዚህ ይታያሉ።"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Your volunteers"
+msgstr "በጎ ፈቃደኞችዎ"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "People who signed up for one of your days or have verified hours with you. You can rate only people with verified hours."
+msgstr "ለአንዱ ቀንዎ የተመዘገቡ ወይም ሰዓታቸው ከእርስዎ ጋር የተረጋገጠ ሰዎች። ሰዓታቸው የተረጋገጠ ሰዎችን ብቻ መገምገም ይችላሉ።"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Open the rating"
+msgstr "ግምገማውን ክፈት"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Rate"
+msgstr "ገምግም"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Raise a red flag"
+msgstr "ቀይ ባንዲራ አንሳ"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "No volunteers yet"
+msgstr "እስካሁን በጎ ፈቃደኛ የለም"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "People appear here once they sign up for a day or you verify their hours."
+msgstr "ሰዎች ለአንድ ቀን ሲመዘገቡ ወይም ሰዓታቸውን ሲያረጋግጡ እዚህ ይታያሉ።"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Your rating: %(overall)s out of 5"
+msgstr "ግምገማዎ: ከ5 %(overall)s"
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "Every review comes from a volunteer whose hours this nonprofit verified. Nobody is rewarded for writing one, and negative reviews stay."
+msgstr "እያንዳንዱ ግምገማ ሰዓታቸውን ይህ ለትርፍ ያልተቋቋመ ድርጅት ካረጋገጠው በጎ ፈቃደኛ የመጣ ነው። ግምገማ ለጻፈ ማንም ሽልማት አይሰጥም፣ አሉታዊ ግምገማዎችም እንዳሉ ይቀራሉ።"
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "At a glance"
+msgstr "በጨረፍታ"
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "What volunteers say"
+msgstr "በጎ ፈቃደኞች የሚሉት"
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "When a volunteer with verified hours writes a review, it appears here."
+msgstr "ሰዓቱ የተረጋገጠ በጎ ፈቃደኛ ግምገማ ሲጽፍ እዚህ ይታያል።"
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "Back to the nonprofit"
+msgstr "ወደ ለትርፍ ያልተቋቋመ ድርጅቱ ተመለስ"
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "Volunteers"
+msgstr "በጎ ፈቃደኞች"
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "People with verified hours here. Coordinators can endorse a volunteer's skills and write a recommendation; the volunteer decides whether it shows on their profile."
+msgstr "ሰዓታቸው እዚህ የተረጋገጠ ሰዎች። አስተባባሪዎች የበጎ ፈቃደኛን ችሎታ ማጽደቅና ምክር መጻፍ ይችላሉ፤ በመገለጫቸው ላይ መታየቱን በጎ ፈቃደኛው ይወስናል።"
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "Change or take back my endorsement"
+msgstr "ማጽደቄን ቀይር ወይም መልስ"
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "People appear here once you verify their hours."
+msgstr "ሰዓታቸውን ሲያረጋግጡ ሰዎች እዚህ ይታያሉ።"
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "last on %(date)s"
+msgstr "መጨረሻ በ%(date)s"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Review"
+msgstr "ግምገማ"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "You cannot review this nonprofit yet"
+msgstr "ይህን ለትርፍ ያልተቋቋመ ድርጅት እስካሁን መገምገም አይችሉም"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Your first name and a Verified volunteer mark show beside your review. Nobody is rewarded for a review, and the nonprofit may answer it once."
+msgstr "ከግምገማዎ ጎን የመጀመሪያ ስምዎና «የተረጋገጠ በጎ ፈቃደኛ» ምልክት ይታያሉ። ግምገማ ለመስጠት ሽልማት የለም፣ ድርጅቱም አንድ ጊዜ ምላሽ ሊሰጥ ይችላል።"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Our team hid this review, so only you can see it."
+msgstr "ቡድናችን ይህን ግምገማ ደብቆታል፣ ስለዚህ እርስዎ ብቻ ማየት ይችላሉ።"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Save my review"
+msgstr "ግምገማዬን አስቀምጥ"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Withdraw my review"
+msgstr "ግምገማዬን አንሳ"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Rate the people who verified your hours"
+msgstr "ሰዓቶችዎን ያረጋገጡ ሰዎችን ገምግም"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "These ratings are private. They are never shown with your name, and only the coordinator and the nonprofit's owners and admins can read them. Once enough volunteers have rated, only a share of approvals shows on the nonprofit's page."
+msgstr "እነዚህ ግምገማዎች የግል ናቸው። በስምዎ በጭራሽ አይታዩም፣ እና አስተባባሪውና የድርጅቱ ባለቤቶችና አስተዳዳሪዎች ብቻ ማንበብ ይችላሉ። በቂ በጎ ፈቃደኞች ከገመገሙ በኋላ፣ የጸደቁት ድርሻ ብቻ በድርጅቱ ገጽ ላይ ይታያል።"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Save rating"
+msgstr "ግምገማውን አስቀምጥ"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Read the reviews"
+msgstr "ግምገማዎቹን አንብብ"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Review %(name)s"
+msgstr "%(name)s ገምግም"
+
+#: apps/ratings/views.py
+msgid "Your review is saved."
+msgstr "ግምገማዎ ተቀምጧል።"
+
+#: apps/ratings/views.py
+msgid "Your review is withdrawn."
+msgstr "ግምገማዎ ተነስቷል።"
+
+#: apps/ratings/views.py
+msgid "Choose whether you approve."
+msgstr "ማጽደቅዎን ወይም አለማጽደቅዎን ይምረጡ።"
+
+#: apps/ratings/views.py
+msgid "Your rating is saved. Only the nonprofit's leaders can read it."
+msgstr "ግምገማዎ ተቀምጧል። ማንበብ የሚችሉት የድርጅቱ መሪዎች ብቻ ናቸው።"
+
+#: apps/ratings/views.py
+msgid "Thank you. Our team will read your report."
+msgstr "እናመሰግናለን። ቡድናችን ሪፖርትዎን ያነባል።"
+
+#: apps/ratings/views.py
+msgid "It can now show on your public profile, if your profile is public."
+msgstr "መገለጫዎ ይፋ ከሆነ አሁን በይፋዊ መገለጫዎ ላይ ሊታይ ይችላል።"
+
+#: apps/ratings/views.py
+msgid "It is hidden. Nobody else sees it."
+msgstr "ተደብቋል። ሌላ ማንም አያየውም።"
+
+#: data/ratings.json
+msgid "Reliable"
+msgstr "አስተማማኝ"
+
+#: data/ratings.json
+msgid "Teamwork"
+msgstr "የቡድን ስራ"
+
+#: data/ratings.json
+msgid "Leadership"
+msgstr "አመራር"
+
+#: data/ratings.json
+msgid "Communication"
+msgstr "ግንኙነት"
+
+#: data/ratings.json
+msgid "Kindness"
+msgstr "ደግነት"
+
+#: data/ratings.json
+msgid "Problem solving"
+msgstr "ችግር መፍታት"
+
+#: data/ratings.json
+msgid "Teaching and mentoring"
+msgstr "ማስተማርና መካሪነት"
+
+#: data/ratings.json
+msgid "Event organising"
+msgstr "ዝግጅት ማደራጀት"
+
+#: data/ratings.json
+msgid "Cooking and serving"
+msgstr "ምግብ ማብሰልና ማቅረብ"
+
+#: data/ratings.json
+msgid "Building and repairs"
+msgstr "ግንባታና ጥገና"
+
+#: data/ratings.json
+msgid "Driving and delivery"
+msgstr "መንዳትና ማድረስ"
+
+#: data/ratings.json
+msgid "Office and data work"
+msgstr "የቢሮና የመረጃ ስራ"
+
+#: data/ratings.json
+msgid "Outstanding"
+msgstr "ድንቅ"
+
+#: data/ratings.json
+msgid "Outstanding, an example for others"
+msgstr "ድንቅ፣ ለሌሎች ምሳሌ"
+
+#: data/ratings.json
+msgid "Good"
+msgstr "ጥሩ"
+
+#: data/ratings.json
+msgid "Good, above what the role needed"
+msgstr "ጥሩ፣ ከሚጠየቀው ሚና በላይ"
+
+#: data/ratings.json
+msgid "Met the role"
+msgstr "ሚናውን አሟልቷል"
+
+#: data/ratings.json
+msgid "Met what the role needed"
+msgstr "ሚናው የሚጠይቀውን አሟልቷል"
+
+#: data/ratings.json
+msgid "Below the role"
+msgstr "ከሚናው በታች"
+
+#: data/ratings.json
+msgid "Below what the role needed; improvement is needed"
+msgstr "ሚናው ከሚጠይቀው በታች፤ መሻሻል ያስፈልጋል"
+
+#: data/ratings.json
+msgid "Well below"
+msgstr "በጣም ዝቅ ያለ"
+
+#: data/ratings.json
+msgid "Well below what the role needed; a serious concern"
+msgstr "ሚናው ከሚጠይቀው በጣም ዝቅ ያለ፤ ከባድ ስጋት"
+
+#: data/ratings.json
+msgid "Reliability"
+msgstr "አስተማማኝነት"
+
+#: data/ratings.json
+msgid "Came when expected and did what was agreed"
+msgstr "በሚጠበቀው ጊዜ ተገኝቶ የተስማማበትን አድርጓል"
+
+#: data/ratings.json
+msgid "Punctuality"
+msgstr "በሰዓት መገኘት"
+
+#: data/ratings.json
+msgid "Arrived on time and came back from breaks on time"
+msgstr "በሰዓቱ ደርሶ ከእረፍት በሰዓቱ ተመልሷል"
+
+#: data/ratings.json
+msgid "Following directions"
+msgstr "መመሪያዎችን መከተል"
+
+#: data/ratings.json
+msgid "Followed the plan, the site rules and the coordinator's instructions"
+msgstr "እቅዱን፣ የስፍራውን ህጎችና የአስተባባሪውን መመሪያ ተከትሏል"
+
+#: data/ratings.json
+msgid "Effort and care"
+msgstr "ጥረትና ጥንቃቄ"
+
+#: data/ratings.json
+msgid "Worked with care and finished the tasks given"
+msgstr "በጥንቃቄ ሰርቶ የተሰጡትን ስራዎች አጠናቅቋል"
+
+#: data/ratings.json
+msgid "Quality of work"
+msgstr "የስራ ጥራት"
+
+#: data/ratings.json
+msgid "The result met the standard the task needed"
+msgstr "ውጤቱ ስራው የሚጠይቀውን ደረጃ አሟልቷል"
+
+#: data/ratings.json
+msgid "Worked well with other volunteers and staff"
+msgstr "ከሌሎች በጎ ፈቃደኞችና ሰራተኞች ጋር በጥሩ ሁኔታ ሰርቷል"
+
+#: data/ratings.json
+msgid "Respect"
+msgstr "አክብሮት"
+
+#: data/ratings.json
+msgid "Treated staff, volunteers and the people served with respect"
+msgstr "ሰራተኞችን፣ በጎ ፈቃደኞችንና የሚገለገሉትን ሰዎች በአክብሮት ይይዝ ነበር"
+
+#: data/ratings.json
+msgid "Gave early notice of changes and answered messages"
+msgstr "ለውጦችን አስቀድሞ አሳውቋል፣ መልዕክቶችንም መልሷል"
+
+#: data/ratings.json
+msgid "Safety awareness"
+msgstr "የደህንነት ግንዛቤ"
+
+#: data/ratings.json
+msgid "Followed safety rules and reported risks"
+msgstr "የደህንነት ህጎችን ተከትሎ አደጋዎችን አሳውቋል"
+
+#: data/ratings.json
+msgid "Initiative and adaptability"
+msgstr "ተነሳሽነትና መላመድ"
+
+#: data/ratings.json
+msgid "Offered help and coped with change"
+msgstr "እርዳታ አቅርቧል፣ ለለውጥም ተስማምቷል"
+
+#: data/ratings.json
+msgid "Serious"
+msgstr "ከባድ"
+
+#: data/ratings.json
+msgid "Conduct with people"
+msgstr "ከሰዎች ጋር ያለ ምግባር"
+
+#: data/ratings.json
+msgid "Breach of trust"
+msgstr "የመተማመን መጣስ"
+
+#: data/ratings.json
+msgid "Coaching"
+msgstr "ምክርና ስልጠና"
+
+#: data/ratings.json
+msgid "Child abuse or neglect"
+msgstr "የህጻናት ጥቃት ወይም ቸልተኝነት"
+
+#: data/ratings.json
+msgid "Abuse of an older or vulnerable person"
+msgstr "በአረጋዊ ወይም ተጋላጭ ሰው ላይ ጥቃት"
+
+#: data/ratings.json
+msgid "Sexual abuse or sexual assault"
+msgstr "ወሲባዊ ጥቃት ወይም ወሲባዊ ጥቃት መፈጸም"
+
+#: data/ratings.json
+msgid "Rape"
+msgstr "አስገድዶ መድፈር"
+
+#: data/ratings.json
+msgid "Physical assault or a credible threat of violence"
+msgstr "አካላዊ ጥቃት ወይም ታማኝ የሆነ የአመጽ ዛቻ"
+
+#: data/ratings.json
+msgid "Any other serious or illegal act"
+msgstr "ሌላ ማንኛውም ከባድ ወይም ህገወጥ ድርጊት"
+
+#: data/ratings.json
+msgid "Inappropriate behaviour with a child that is not abuse"
+msgstr "ጥቃት ባይሆንም ከልጅ ጋር ተገቢ ያልሆነ ባህሪ"
+
+#: data/ratings.json
+msgid "Harassment, bullying, discrimination or hateful conduct towards a person"
+msgstr "በአንድ ሰው ላይ ትንኮሳ፣ ጉልበተኝነት፣ መድልዎ ወይም የጥላቻ ድርጊት"
+
+#: data/ratings.json
+msgid "Dishonesty about hours, identity, credentials or skills"
+msgstr "ስለ ሰዓት፣ ማንነት፣ ብቃትና ችሎታ ያለ ሐቀኝነት የጎደለው ድርጊት"
+
+#: data/ratings.json
+msgid "Theft or misuse of a nonprofit's money, property or data"
+msgstr "የለትርፍ ያልተቋቋመ ድርጅት ገንዘብ፣ ንብረት ወይም መረጃ መስረቅ ወይም አላግባብ መጠቀም"
+
+#: data/ratings.json
+msgid "Ignoring a safety rule so that others are at risk"
+msgstr "ሌሎችን ለአደጋ በሚያጋልጥ መልኩ የደህንነት ህግን ችላ ማለት"
+
+#: data/ratings.json
+msgid "Working under the influence of alcohol or drugs"
+msgstr "በአልኮል ወይም በአደንዛዥ ዕጽ ተጽዕኖ ስር ሆኖ መስራት"
+
+#: data/ratings.json
+msgid "Sharing private information or photos of the people served without permission"
+msgstr "ያለፈቃድ የተገለገሉ ሰዎችን የግል መረጃ ወይም ፎቶ ማጋራት"
+
+#: data/ratings.json
+msgid "Asking the people served for money, favours or contact"
+msgstr "የሚገለገሉትን ሰዎች ገንዘብ፣ ውለታ ወይም ግንኙነት መጠየቅ"
+
+#: data/ratings.json
+msgid "Repeated lateness"
+msgstr "ደጋግሞ ዘግይቶ መምጣት"
+
+#: data/ratings.json
+msgid "A no-show without notice"
+msgstr "ሳያሳውቅ ያለመምጣት"
+
+#: data/ratings.json
+msgid "Leaving early without telling anyone"
+msgstr "ለማንም ሳያሳውቅ ቀድሞ መሄድ"
+
+#: data/ratings.json
+msgid "Not following a coordinator's reasonable instructions"
+msgstr "የአስተባባሪን ምክንያታዊ መመሪያዎች አለመከተል"
+
+#: data/ratings.json
+msgid "Low effort or lack of care for the task"
+msgstr "ለስራው ዝቅተኛ ጥረት ወይም ጥንቃቄ ማጣት"
+
+#: data/ratings.json
+msgid "Discourteous or unprofessional communication that is not harassment"
+msgstr "ትንኮሳ ባይሆንም ጨዋነት የጎደለው ወይም ሙያዊ ያልሆነ ግንኙነት"
+
+#: data/ratings.json
+msgid "If a reason in the Serious group applies and this may be a crime, report it to the police now. Better Volunteer does not report anything for you."
+msgstr "ከከባድ ቡድን ውስጥ ያለ ምክንያት የሚመለከት ከሆነ እና ወንጀል ሊሆን ይችላል፣ አሁኑኑ ለፖሊስ ያሳውቁ። Better Volunteer ለእርስዎ ምንም አያሳውቅም።"

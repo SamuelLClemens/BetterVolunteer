@@ -1,0 +1,458 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/volunteers/csvfile.py
+msgid "Volunteer"
+msgstr "봉사자"
+
+#: apps/volunteers/csvfile.py
+msgid "Signed up"
+msgstr "신청함"
+
+#: apps/volunteers/csvfile.py
+msgid "Came"
+msgstr "참석함"
+
+#: apps/volunteers/csvfile.py
+msgid "Did not come"
+msgstr "불참함"
+
+#: apps/volunteers/csvfile.py
+msgid "Next day"
+msgstr "다음 활동일"
+
+#: apps/volunteers/csvfile.py
+msgid "Last came"
+msgstr "마지막 참석일"
+
+#: apps/volunteers/csvfile.py
+msgid "Tags"
+msgstr "태그"
+
+#: apps/volunteers/csvfile.py
+msgid "Verified minutes"
+msgstr "확인된 활동 시간(분)"
+
+#: apps/volunteers/embed.py
+msgid "Volunteer with us on Better Volunteer"
+msgstr "Better Volunteer에서 함께 봉사하십시오"
+
+#: apps/volunteers/embed.py
+msgid "Email"
+msgstr "이메일"
+
+#: apps/volunteers/forms.py
+msgid "Short words separated by commas, for example driver, kitchen, speaks Hebrew. Only your team sees them."
+msgstr "쉼표로 구분한 짧은 단어를 입력해 주십시오. 예: 운전, 주방, 히브리어 구사. 팀만 볼 수 있습니다."
+
+#: apps/volunteers/forms.py
+msgid "Private note"
+msgstr "개인 메모"
+
+#: apps/volunteers/forms.py
+msgid "Only your team can read this. Write only what helps you plan: never health, religion, politics or details about a child."
+msgstr "팀만 이 내용을 볼 수 있습니다. 계획에 도움이 되는 내용만 작성해 주십시오. 건강, 종교, 정치 또는 아동에 관한 세부 사항은 작성하지 마십시오."
+
+#: apps/volunteers/kinds.py
+msgid "A place opened: you are in for %(title)s"
+msgstr "자리가 생겼습니다: %(title)s 참여가 확정되었습니다"
+
+#: apps/volunteers/kinds.py
+msgid "%(org)s had a place free, so you moved up from the waiting list. The day is on %(day)s at %(time)s. If you cannot come, leave the day so the next person can have the place."
+msgstr "%(org)s에 빈자리가 생겨 대기자 명단에서 참여가 확정되었습니다. 활동일은 %(day)s %(time)s입니다. 참석이 어려우시면 다음 대기자가 참여할 수 있도록 활동일을 취소해 주십시오."
+
+#: apps/volunteers/kinds.py
+msgid "Coming up on %(day)s: %(title)s. Still coming?"
+msgstr "곧 %(day)s에 %(title)s 활동이 있습니다. 여전히 참석하시겠습니까?"
+
+#: apps/volunteers/kinds.py
+msgid "%(org)s is expecting you at %(time)s. If you can still come, you need do nothing. If you cannot, open this notice and tap I cannot come, so your place can go to someone else."
+msgstr "%(org)s에서 %(time)s에 여러분을 기다리고 있습니다. 여전히 참석 가능하시면 별도의 조치가 필요하지 않습니다. 참석이 어려우시면 이 알림을 열고 '참석 불가'를 눌러 주십시오. 그러면 자리를 다른 분께 넘길 수 있습니다."
+
+#: apps/volunteers/kinds.py
+msgid "A place opened for you"
+msgstr "자리가 생겼습니다"
+
+#: apps/volunteers/kinds.py
+msgid "When you wait for a full day and a place frees up: you are signed up at once."
+msgstr "정원이 찬 활동일에서 대기 중이던 자리가 생기면 즉시 신청이 완료됩니다."
+
+#: apps/volunteers/kinds.py
+msgid "Still coming? Two days before"
+msgstr "여전히 참석하시나요? 이틀 전 확인"
+
+#: apps/volunteers/kinds.py
+msgid "Two days before a volunteer day you joined, with one tap to say you cannot come."
+msgstr "참여하신 봉사 활동일 이틀 전에 알림을 보내며, 한 번의 터치로 참석 불가를 알리실 수 있습니다."
+
+#: apps/volunteers/services.py
+msgid "Only owners, admins and coordinators can change tags and notes."
+msgstr "소유자, 관리자 및 코디네이터만 태그와 메모를 변경할 수 있습니다."
+
+#: apps/volunteers/services.py
+msgid "This person has not signed up for your days."
+msgstr "이 사람은 귀 단체의 활동일에 신청하지 않았습니다."
+
+#: apps/volunteers/templates/volunteers/_stats.html
+msgid "Reliability"
+msgstr "신뢰성"
+
+#: apps/volunteers/templates/volunteers/_stats.html
+msgid "Too early to say"
+msgstr "판단하기에는 이릅니다"
+
+#: apps/volunteers/templates/volunteers/_wait.html
+msgid "Join the waiting list"
+msgstr "대기자 명단 등록"
+
+#: apps/volunteers/templates/volunteers/_wait.html
+msgid "Log in to join the waiting list"
+msgstr "대기자 명단에 등록하려면 로그인해 주십시오"
+
+#: apps/volunteers/templates/volunteers/_wait.html
+msgid "Waiting list"
+msgstr "대기자 명단"
+
+#: apps/volunteers/templates/volunteers/_wait.html
+msgid "If a place opens you are signed up at once and told by notice and email. You can leave the list at any time."
+msgstr "자리가 생기면 즉시 신청이 완료되며 알림과 이메일로 안내됩니다. 언제든지 명단에서 나갈 수 있습니다."
+
+#: apps/volunteers/templates/volunteers/_wait.html
+msgid "Leave the waiting list"
+msgstr "대기자 명단에서 나가기"
+
+#: apps/volunteers/templates/volunteers/_wait.html
+msgid "You are number %(place)s on the waiting list."
+msgstr "대기자 명단에서 %(place)s번째입니다."
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "I cannot come"
+msgstr "참석 불가"
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "Cannot come?"
+msgstr "참석이 어려우신가요?"
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "Tell us now and your place goes to the next person who is waiting. Nothing else changes, and you can join another day any time."
+msgstr "지금 알려 주시면 자리는 다음 대기자에게 넘어갑니다. 그 밖의 항목은 바뀌지 않으며, 언제든지 다른 활동일에 참여하실 수 있습니다."
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "I am still coming"
+msgstr "여전히 참석합니다"
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "Thank you for telling us"
+msgstr "알려 주셔서 감사합니다"
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "Your place is free now. We hope to see you at another day."
+msgstr "자리가 비었습니다. 다른 활동일에서 다시 뵙기를 바랍니다."
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "Find another day"
+msgstr "다른 활동일 찾기"
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "You are not signed up"
+msgstr "신청하지 않으셨습니다"
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "You have no place on this day, so there is nothing to give up."
+msgstr "이 활동일에는 자리가 없으므로 취소할 항목이 없습니다."
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "See the day"
+msgstr "활동일 보기"
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "This day has started"
+msgstr "이 활동일은 이미 시작되었습니다"
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "A day can be left only before it starts. Please tell the nonprofit directly if you cannot come."
+msgstr "활동일은 시작 전에만 취소할 수 있습니다. 참석이 어려우시면 비영리 단체에 직접 알려 주십시오."
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "This link does not work"
+msgstr "이 링크는 작동하지 않습니다"
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "The link is wrong or has expired. Open the day from your notices to leave it."
+msgstr "링크가 잘못되었거나 만료되었습니다. 알림에서 활동일을 열어 취소해 주십시오."
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "Open my notices"
+msgstr "내 알림 열기"
+
+#: apps/volunteers/templates/volunteers/demand.html
+msgid "People near you"
+msgstr "주변의 사람들"
+
+#: apps/volunteers/templates/volunteers/demand.html
+msgid "Members who follow one of your causes"
+msgstr "귀하가 관심을 가진 분야를 팔로우하는 회원"
+
+#: apps/volunteers/templates/volunteers/demand.html
+msgid "Choose your causes"
+msgstr "관심 분야 선택"
+
+#: apps/volunteers/templates/volunteers/demand.html
+msgid "Too few to show yet."
+msgstr "아직 표시하기에는 인원이 적습니다."
+
+#: apps/volunteers/templates/volunteers/demand.html
+msgid "Members who hold a skill your roles need"
+msgstr "귀하의 역할에 필요한 기술을 보유한 회원"
+
+#: apps/volunteers/templates/volunteers/demand.html
+msgid "Your upcoming days ask for no skills yet."
+msgstr "예정된 활동일에는 아직 요구되는 기술이 없습니다."
+
+#: apps/volunteers/templates/volunteers/demand.html
+msgid "Your city is not in a launch area yet, so no count is made."
+msgstr "귀하의 도시는 아직 출시 지역에 포함되지 않아 집계가 이루어지지 않습니다."
+
+#: apps/volunteers/templates/volunteers/demand.html
+msgid "Counts of members near you who follow your causes or hold the skills your roles need. A count appears only from %(floor)s people, and no names are shown."
+msgstr "귀하의 주변에서 관심 분야를 팔로우하거나 역할에 필요한 기술을 보유한 회원 수입니다. 집계는 %(floor)s명 이상일 때만 표시되며, 이름은 표시되지 않습니다."
+
+#: apps/volunteers/templates/volunteers/demand.html
+msgid "Area: %(name)s"
+msgstr "지역: %(name)s"
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "Volunteer list"
+msgstr "봉사자 명단"
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "Only your team can see this page. The volunteer never sees these numbers, tags or notes."
+msgstr "이 페이지는 팀만 볼 수 있습니다. 봉사자는 이 수치, 태그 또는 메모를 볼 수 없습니다."
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "Send a message"
+msgstr "메시지 보내기"
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "Endorse"
+msgstr "보증"
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "With your nonprofit"
+msgstr "귀 비영리 단체와 함께"
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "Verified hours"
+msgstr "확인된 활동 시간"
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "Skills"
+msgstr "기술"
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "Tags and notes"
+msgstr "태그 및 메모"
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "Save"
+msgstr "저장"
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "No tags yet."
+msgstr "아직 태그가 없습니다."
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "Days with you"
+msgstr "함께한 활동일"
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "Coming up"
+msgstr "예정"
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "Day cancelled"
+msgstr "활동일 취소됨"
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "No sign-ups with you yet. Their verified hours are counted above."
+msgstr "아직 귀 단체의 신청 내역이 없습니다. 확인된 활동 시간은 위에 집계되어 있습니다."
+
+#: apps/volunteers/templates/volunteers/embed/widget.html
+msgid "Causes"
+msgstr "분야"
+
+#: apps/volunteers/templates/volunteers/embed/widget.html
+msgid "See volunteer days"
+msgstr "봉사 활동일 보기"
+
+#: apps/volunteers/templates/volunteers/embed/widget.html
+msgid "Better Volunteer"
+msgstr "Better Volunteer"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Everyone who signed up for your days or has verified hours with you. Only your team can see this page; volunteers never see these numbers."
+msgstr "귀 단체의 활동일에 신청했거나 활동 시간이 확인된 모든 사람입니다. 이 페이지는 팀만 볼 수 있으며, 봉사자는 이 수치를 볼 수 없습니다."
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Widget and badge"
+msgstr "위젯 및 배지"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Inbox: waiting for an answer"
+msgstr "받은편지함: 답변 대기 중"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Filter the list"
+msgstr "목록 필터"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Name"
+msgstr "이름"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Show"
+msgstr "표시"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Everyone"
+msgstr "전체"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Did not come to a day"
+msgstr "활동일에 불참"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Tag"
+msgstr "태그"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Any tag"
+msgstr "모든 태그"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Filter"
+msgstr "필터"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Download as CSV"
+msgstr "CSV로 다운로드"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Hours report"
+msgstr "활동 시간 보고서"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "People"
+msgstr "사람"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Pages"
+msgstr "페이지"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Previous"
+msgstr "이전"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Next"
+msgstr "다음"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "No one matches"
+msgstr "일치하는 사람이 없습니다"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Change the filter to see more people."
+msgstr "필터를 변경하면 더 많은 사람을 볼 수 있습니다."
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Show everyone"
+msgstr "모두 표시"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "No volunteers yet"
+msgstr "아직 봉사자가 없습니다"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "People appear here when they sign up for one of your days or you verify their hours."
+msgstr "귀 단체의 활동일에 신청하거나 활동 시간을 확인하면 이곳에 표시됩니다."
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Your volunteer days"
+msgstr "내 봉사 활동일"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Page %(number)s of %(total)s"
+msgstr "%(total)s쪽 중 %(number)s쪽"
+
+#: apps/volunteers/templates/volunteers/snippet.html
+msgid "Copy a code onto your own website. Each one opens your Better Volunteer page in a new tab and shows no member's name."
+msgstr "코드를 복사하여 귀 웹사이트에 붙여 넣으십시오. 각 코드는 새 탭에서 Better Volunteer 페이지를 열며 회원의 이름은 표시되지 않습니다."
+
+#: apps/volunteers/templates/volunteers/snippet.html
+msgid "Widget"
+msgstr "위젯"
+
+#: apps/volunteers/templates/volunteers/snippet.html
+msgid "A card with your name, your city, the causes you chose and a link to your volunteer days."
+msgstr "이름, 도시, 선택한 분야와 봉사 활동일 링크가 포함된 카드입니다."
+
+#: apps/volunteers/templates/volunteers/snippet.html
+msgid "Preview of the widget"
+msgstr "위젯 미리보기"
+
+#: apps/volunteers/templates/volunteers/snippet.html
+msgid "Badge"
+msgstr "배지"
+
+#: apps/volunteers/templates/volunteers/snippet.html
+msgid "A small badge with the logo and a link to your volunteer days."
+msgstr "로고와 봉사 활동일 링크가 포함된 작은 배지입니다."
+
+#: apps/volunteers/templates/volunteers/snippet.html
+msgid "Preview of the badge"
+msgstr "배지 미리보기"
+
+#: apps/volunteers/templates/volunteers/snippet.html
+msgid "Share"
+msgstr "공유"
+
+#: apps/volunteers/templates/volunteers/snippet.html
+msgid "Share your volunteer page. Each link opens the service's own share page with your name and your page address."
+msgstr "봉사 페이지를 공유하십시오. 각 링크는 해당 서비스의 공유 페이지를 귀 단체 이름과 페이지 주소와 함께 엽니다."
+
+#: apps/volunteers/views.py
+msgid "Saved."
+msgstr "저장되었습니다."
+
+#: apps/volunteers/waiting.py
+msgid "This volunteer day is no longer open."
+msgstr "이 봉사 활동일은 더 이상 신청을 받지 않습니다."
+
+#: apps/volunteers/waiting.py
+msgid "Choose one of this day's roles."
+msgstr "이 활동일의 역할 중 하나를 선택해 주십시오."
+
+#: apps/volunteers/waiting.py
+msgid "There is a place free. Join the day instead."
+msgstr "빈자리가 있습니다. 대신 활동일에 참여해 주십시오."
+
+#: apps/volunteers/waiting.py
+msgid "The waiting list for this day is full."
+msgstr "이 활동일의 대기자 명단이 가득 찼습니다."
+
+#: apps/volunteers/waitviews.py
+msgid "This day is full, so you are on its waiting list. If a place opens you are signed up at once and told."
+msgstr "정원이 찼으므로 대기자 명단에 등록되었습니다. 자리가 생기면 즉시 신청이 완료되며 안내됩니다."
+
+#: apps/volunteers/waitviews.py
+msgid "You are already signed up for this day."
+msgstr "이미 이 활동일에 신청하셨습니다."
+
+#: apps/volunteers/waitviews.py
+msgid "You left the waiting list."
+msgstr "대기자 명단에서 나갔습니다."

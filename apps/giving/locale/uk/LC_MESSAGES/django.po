@@ -1,0 +1,586 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/giving/donations.py
+msgid "Enter an amount such as 10 or 10.50."
+msgstr "Введіть суму, наприклад 10 або 10.50."
+
+#: apps/giving/donations.py
+msgid "Enter the amount as a whole number of cents or agorot."
+msgstr "Введіть суму цілим числом центів або агорот."
+
+#: apps/giving/donations.py
+msgid "That amount is outside what this page takes."
+msgstr "Ця сума виходить за межі, які приймає ця сторінка."
+
+#: apps/giving/donations.py
+msgid "Donation to Better Volunteer"
+msgstr "Пожертва для Better Volunteer"
+
+#: apps/giving/donations.py
+msgid "The payment page could not be opened. Nothing was charged."
+msgstr "Сторінку оплати не вдалося відкрити. Кошти не списано."
+
+#: apps/giving/drawviews.py
+msgid "This draw is not taking entries."
+msgstr "Цей розіграш зараз не приймає учасників."
+
+#: apps/giving/drawviews.py
+msgid "Better Volunteer staff do not enter draws."
+msgstr "Співробітники Better Volunteer не беруть участі в розіграшах."
+
+#: apps/giving/drawviews.py
+msgid "Draws are not open to members under 18."
+msgstr "Розіграші не відкриті для учасників віком до 18 років."
+
+#: apps/giving/drawviews.py
+msgid "Draws open to members from the first fruit level."
+msgstr "Розіграші відкриті для учасників, починаючи з першого фруктового рівня."
+
+#: apps/giving/drawviews.py
+msgid "This gift card is more than a member's yearly limit for gift cards."
+msgstr "Ця подарункова картка перевищує річний ліміт подарункових карток для учасника."
+
+#: apps/giving/drawviews.py
+msgid "The time to answer has passed."
+msgstr "Час для відповіді минув."
+
+#: apps/giving/drawviews.py
+msgid "This prize was not drawn for you."
+msgstr "Цей приз вам не випав."
+
+#: apps/giving/drawviews.py
+msgid "Draws are closed at the moment."
+msgstr "Розіграші наразі закрито."
+
+#: apps/giving/drawviews.py
+msgid "You are in the draw. One entry each, the same for everyone."
+msgstr "Ви берете участь у розіграші. Кожен має один однаковий шанс."
+
+#: apps/giving/drawviews.py
+msgid "You left the draw."
+msgstr "Ви вийшли з розіграшу."
+
+#: apps/giving/drawviews.py
+msgid "You declined the prize. It passes to the next member drawn."
+msgstr "Ви відмовилися від призу. Він переходить до наступного обраного учасника."
+
+#: apps/giving/drawviews.py
+msgid "You accepted the prize. Your voucher is under Rewards."
+msgstr "Ви прийняли приз. Ваучер у розділі «Винагороди»."
+
+#: apps/giving/forms.py
+msgid "What do you give?"
+msgstr "Що ви пропонуєте?"
+
+#: apps/giving/forms.py
+msgid "Title"
+msgstr "Заголовок"
+
+#: apps/giving/forms.py
+msgid "What a member reads first, for example: A free shirt."
+msgstr "Що учасник побачить першим, наприклад: Безкоштовна футболка."
+
+#: apps/giving/forms.py
+msgid "Terms"
+msgstr "Умови"
+
+#: apps/giving/forms.py
+msgid "The page prints this exactly as you write it, under the words Stated by the business."
+msgstr "Сторінка друкує це саме так, як ви написали, під написом «Зазначено бізнесом»."
+
+#: apps/giving/forms.py
+msgid "How many items or services?"
+msgstr "Скільки товарів або послуг?"
+
+#: apps/giving/forms.py
+msgid "Value of one gift card"
+msgstr "Номінал однієї подарункової картки"
+
+#: apps/giving/forms.py
+msgid "Total you state"
+msgstr "Загальна сума, яку ви вказуєте"
+
+#: apps/giving/forms.py
+msgid "For gift cards, discounts and donations. The site does not check it and moves no money."
+msgstr "Для подарункових карток, знижок і пожертв. Сайт це не перевіряє і не переказує грошей."
+
+#: apps/giving/forms.py
+msgid "Extra discount (percent, optional)"
+msgstr "Додаткова знижка (відсоток, необов’язково)"
+
+#: apps/giving/forms.py
+msgid "For a discount total only: the percent you take off beyond the base discount every Active member already gets. Your team sees a figure worked out from it."
+msgstr "Лише для загальної суми знижок: відсоток, який ви знижуєте понад базову знижку, яку вже отримує кожен активний учасник. Ваша команда бачить цифру, розраховану з нього."
+
+#: apps/giving/forms.py
+msgid "Most for one member (optional)"
+msgstr "Максимум для одного учасника (необов’язково)"
+
+#: apps/giving/forms.py
+msgid "For a discount total only. Stated on the page; the site does not count it per member."
+msgstr "Лише для загальної суми знижок. Зазначається на сторінці; сайт не рахує це для кожного учасника окремо."
+
+#: apps/giving/forms.py
+msgid "How often (a donation only)"
+msgstr "Як часто (лише для пожертви)"
+
+#: apps/giving/forms.py
+msgid "A donation to Better Volunteer's running costs is a promise recorded here: nothing is paid through the site and a donation buys nothing."
+msgstr "Пожертва на поточні витрати Better Volunteer тут фіксується як обіцянка: через сайт нічого не сплачується, і пожертва ні на що не обмінюється."
+
+#: apps/giving/forms.py
+msgid "Show our name as a supporter (a donation only)"
+msgstr "Показувати нашу назву серед підтримувачів (лише для пожертви)"
+
+#: apps/giving/forms.py
+msgid "Only after Better Volunteer has received it outside the site. The page says Supports Better Volunteer and never an amount."
+msgstr "Лише після того, як Better Volunteer отримає її поза сайтом. Сторінка пише «Підтримує Better Volunteer» і ніколи не вказує суму."
+
+#: apps/giving/forms.py
+msgid "Sizes or choices (optional)"
+msgstr "Розміри або варіанти (необов’язково)"
+
+#: apps/giving/forms.py
+msgid "One per line, with how many of each, for example S: 20. They must add up to the number above. A member picks one and cannot type their own."
+msgstr "Один на рядок із кількістю кожного, наприклад S: 20. Разом вони мають дорівнювати числу вище. Учасник обирає один варіант і не може ввести свій."
+
+#: apps/giving/forms.py
+msgid "Give it by a draw"
+msgstr "Розіграти це"
+
+#: apps/giving/forms.py
+msgid "For one item, one service or one gift card. Members at the level enter, each with one equal entry, and one is drawn by chance on the last day. You see the name only after they accept."
+msgstr "Для одного товару, однієї послуги або однієї подарункової картки. Учасники потрібного рівня беруть участь, кожен з однаковим шансом, а останнього дня один учасник обирається жеребкуванням. Ви бачите ім’я лише після того, як учасник прийме приз."
+
+#: apps/giving/forms.py
+msgid "Who may claim it?"
+msgstr "Хто може його отримати?"
+
+#: apps/giving/forms.py
+msgid "Level"
+msgstr "Рівень"
+
+#: apps/giving/forms.py
+msgid "A level is a number of verified volunteer hours that decides who may claim. It is never a price."
+msgstr "Рівень: це кількість підтверджених годин волонтерства, що визначає, хто може отримати. Це ніколи не ціна."
+
+#: apps/giving/forms.py
+msgid "Where is it for?"
+msgstr "Для кого це?"
+
+#: apps/giving/forms.py
+msgid "First day"
+msgstr "Перший день"
+
+#: apps/giving/forms.py
+msgid "Last day"
+msgstr "Останній день"
+
+#: apps/giving/forms.py
+msgid "Anywhere in the country"
+msgstr "Будь-де в країні"
+
+#: apps/giving/forms.py
+msgid "Not needed (all members)"
+msgstr "Не потрібно (усі учасники)"
+
+#: apps/giving/forms.py
+msgid "Each line is a name and a number, such as M: 40, and each name once."
+msgstr "Кожен рядок містить назву і число, наприклад M: 40, і кожна назва вказана один раз."
+
+#: apps/giving/forms.py
+msgid "Each size needs at least one."
+msgstr "Кожного розміру має бути принаймні один."
+
+#: apps/giving/grantviews.py
+msgid "Pick a size first."
+msgstr "Спершу оберіть розмір."
+
+#: apps/giving/grantviews.py
+msgid "That size has all been claimed. Pick another."
+msgstr "Цей розмір уже весь розібрано. Оберіть інший."
+
+#: apps/giving/receipt.py
+msgid "Thank you. This page does not issue a tax receipt, and Better Volunteer makes no statement about tax treatment. Receipt wording is still being reviewed."
+msgstr "Дякуємо. Ця сторінка не видає податкової квитанції, і Better Volunteer не робить заяв щодо оподаткування. Формулювання квитанції ще переглядається."
+
+#: apps/giving/templates/giving/_claim.html
+msgid "Size"
+msgstr "Розмір"
+
+#: apps/giving/templates/giving/_claim.html
+msgid "all claimed"
+msgstr "усе розібрано"
+
+#: apps/giving/templates/giving/_claim.html
+msgid "Claim"
+msgstr "Отримати"
+
+#: apps/giving/templates/giving/_link.html
+msgid "You were drawn for a prize"
+msgstr "Вам випав приз"
+
+#: apps/giving/templates/giving/_link.html
+msgid "Accept or decline it"
+msgstr "Прийміть або відмовтеся"
+
+#: apps/giving/templates/giving/_link.html
+msgid "Free items and services"
+msgstr "Безкоштовні товари та послуги"
+
+#: apps/giving/templates/giving/_link.html
+msgid "Prize draws"
+msgstr "Розіграші призів"
+
+#: apps/giving/templates/giving/_public.html
+msgid "What this business gives members"
+msgstr "Що цей бізнес пропонує учасникам"
+
+#: apps/giving/templates/giving/_public.html
+msgid "For all members"
+msgstr "Для всіх учасників"
+
+#: apps/giving/templates/giving/_public.html
+msgid "Fully used"
+msgstr "Повністю використано"
+
+#: apps/giving/templates/giving/_public.html
+msgid "Open"
+msgstr "Відкрити"
+
+#: apps/giving/templates/giving/_public.html
+msgid "Stated by the business"
+msgstr "Зазначено бізнесом"
+
+#: apps/giving/templates/giving/_public.html
+msgid "For members at level %(level)s"
+msgstr "Для учасників рівня %(level)s"
+
+#: apps/giving/templates/giving/_public.html
+msgid "For members at level %(level)s and above"
+msgstr "Для учасників рівня %(level)s і вище"
+
+#: apps/giving/templates/giving/_public.html
+msgid "Up to %(total)s in member discounts"
+msgstr "До %(total)s у знижках для учасників"
+
+#: apps/giving/templates/giving/_public.html
+msgid "%(percent)s%% beyond the base discount"
+msgstr "%(percent)s%% понад базову знижку"
+
+#: apps/giving/templates/giving/_public.html
+msgid "Up to %(limit)s for one member"
+msgstr "До %(limit)s для одного учасника"
+
+#: apps/giving/templates/giving/_public.html
+msgid "Until %(day)s"
+msgstr "До %(day)s"
+
+#: apps/giving/templates/giving/_supports.html
+msgid "Supports Better Volunteer"
+msgstr "Підтримує Better Volunteer"
+
+#: apps/giving/templates/giving/donate.html
+msgid "Give a donation"
+msgstr "Зробити пожертву"
+
+#: apps/giving/templates/giving/donate.html
+msgid "Your gift"
+msgstr "Ваш дар"
+
+#: apps/giving/templates/giving/donate.html
+msgid "A donation buys nothing. It does not change your level, your badges or what you can use, and it is not tied to any volunteer activity."
+msgstr "Пожертва ні на що не обмінюється. Вона не змінює ваш рівень, ваші значки чи те, чим ви можете користуватися, і не пов’язана з жодною волонтерською діяльністю."
+
+#: apps/giving/templates/giving/donate.html
+msgid "Continue to payment"
+msgstr "Перейти до оплати"
+
+#: apps/giving/templates/giving/donate.html
+msgid "Better Volunteer donation"
+msgstr "Пожертва для Better Volunteer"
+
+#: apps/giving/templates/giving/donate.html
+msgid "Thank you. Your gift went through."
+msgstr "Дякуємо. Ваш дар надійшов."
+
+#: apps/giving/templates/giving/donate.html
+msgid "The payment did not go through. Nothing was charged."
+msgstr "Оплата не пройшла. Кошти не списано."
+
+#: apps/giving/templates/giving/donate.html
+msgid "Pay with Apple Pay or Google Pay"
+msgstr "Оплатити через Apple Pay або Google Pay"
+
+#: apps/giving/templates/giving/donate.html
+msgid "Amount in %(currency)s"
+msgstr "Сума у %(currency)s"
+
+#: apps/giving/templates/giving/donate.html
+msgid "From %(min_amount)s to %(max_amount)s %(currency)s."
+msgstr "Від %(min_amount)s до %(max_amount)s %(currency)s."
+
+#: apps/giving/templates/giving/draws.html
+msgid "One prize, drawn by chance among members who enter. One equal entry each."
+msgstr "Один приз, який розігрується жеребкуванням серед учасників, що беруть участь. Кожен має однаковий шанс."
+
+#: apps/giving/templates/giving/draws.html
+msgid "A business gives one prize. Members at its level enter during the window, each with one entry, the same for everyone: hours, level, past claims and donations add nothing. On the last day one entry is drawn by chance."
+msgstr "Бізнес надає один приз. Учасники його рівня беруть участь протягом періоду, кожен з одним шансом, однаковим для всіх: години, рівень, минулі отримання та пожертви нічого не додають. Останнього дня один запис обирається жеребкуванням."
+
+#: apps/giving/templates/giving/draws.html
+msgid "Notice: entering is free. Rules for prize draws differ by country and state; this page is general information, not legal advice. The draw is set up by the site owner and has not been reviewed by a lawyer."
+msgstr "Повідомлення: участь безкоштовна. Правила розіграшів призів відрізняються за країною та штатом; ця сторінка містить загальну інформацію, а не юридичну консультацію. Розіграш організовує власник сайту, і його не переглядав юрист."
+
+#: apps/giving/templates/giving/draws.html
+msgid "You were drawn"
+msgstr "Вас обрано"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Accept"
+msgstr "Прийняти"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Decline"
+msgstr "Відхилити"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Open draws"
+msgstr "Відкриті розіграші"
+
+#: apps/giving/templates/giving/draws.html
+msgid "You are in this draw."
+msgstr "Ви беремо участь у цьому розіграші."
+
+#: apps/giving/templates/giving/draws.html
+msgid "Leave the draw"
+msgstr "Вийти з розіграшу"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Enter the draw"
+msgstr "Взяти участь у розіграші"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Seed commitment, fixed before entries opened"
+msgstr "Зобов’язання щодо насіння, зафіксоване до початку участі"
+
+#: apps/giving/templates/giving/draws.html
+msgid "No open draws right now."
+msgstr "Зараз відкритих розіграшів немає."
+
+#: apps/giving/templates/giving/draws.html
+msgid "Finished draws"
+msgstr "Завершені розіграші"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Seed"
+msgstr "Насіння"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Seed commitment"
+msgstr "Зобов’язання щодо насіння"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Entry list fingerprint"
+msgstr "Відбиток списку учасників"
+
+#: apps/giving/templates/giving/draws.html
+msgid "How the draw works"
+msgstr "Як працює розіграш"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Method"
+msgstr "Метод"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Accept by %(until)s, or it passes to the next member drawn. The business sees your name only after you accept."
+msgstr "Прийміть до %(until)s, інакше приз переходить до наступного обраного учасника. Бізнес бачить ваше ім’я лише після того, як ви приймете приз."
+
+#: apps/giving/templates/giving/draws.html
+msgid "Closes and is drawn at %(closes)s"
+msgstr "Закривається і розігрується о %(closes)s"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Entries so far: %(n)s."
+msgstr "Учасників на цей час: %(n)s."
+
+#: apps/giving/templates/giving/draws.html
+msgid "Drawn at %(at)s"
+msgstr "Розіграно о %(at)s"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Before entries open, the site makes a secret random seed and publishes its SHA-256 fingerprint here. At the close, the entries are put in the order they were made and the list's fingerprint is recorded. The member drawn is entry number HMAC-SHA256(seed, \"draw number:round:list fingerprint\") divided by the number of entries, keeping the remainder. After the draw the seed is published, so anyone with the list can repeat it. The business has no part in it."
+msgstr "До початку участі сайт створює таємне випадкове насіння та публікує тут його відбиток SHA-256. Після закриття записи впорядковуються в тому порядку, в якому були зроблені, і фіксується відбиток списку. Обраний учасник має номер запису HMAC-SHA256(насіння, «номер розіграшу:раунд:відбиток списку»), поділений на кількість записів, і береться остача. Після розіграшу насіння публікується, тож будь-хто зі списком може повторити розрахунок. Бізнес не має в цьому жодної ролі."
+
+#: apps/giving/templates/giving/draws.html
+msgid "The member drawn has %(days)s days to accept. A prize declined or not answered in time passes to a second draw by the same method, with the next round number and without the members already drawn. Entry lists are deleted some weeks after the close; the count and fingerprint stay."
+msgstr "Обраний учасник має %(days)s днів, щоб прийняти приз. Приз, від якого відмовилися або на який не відповіли вчасно, переходить до другого розіграшу тим самим методом, з наступним номером раунду та без учасників, які вже були обрані. Списки учасників видаляються через кілька тижнів після закриття; кількість і відбиток залишаються."
+
+#: apps/giving/templates/giving/form.html
+msgid "Make a pledge"
+msgstr "Зробити обіцянку"
+
+#: apps/giving/templates/giving/form.html
+msgid "Change a pledge"
+msgstr "Змінити обіцянку"
+
+#: apps/giving/templates/giving/form.html
+msgid "Staff approved this pledge. A change sends it back to them, and it leaves your page until they approve it again."
+msgstr "Співробітники схвалили цю обіцянку. Зміна надсилає її їм на повторний розгляд, і вона зникає з вашої сторінки, доки її знову не схвалять."
+
+#: apps/giving/templates/giving/form.html
+msgid "The pledge"
+msgstr "Зобов'язання"
+
+#: apps/giving/templates/giving/form.html
+msgid "Save"
+msgstr "Зберегти"
+
+#: apps/giving/templates/giving/form.html
+msgid "Cancel"
+msgstr "Скасувати"
+
+#: apps/giving/templates/giving/grants.html
+msgid "Items and services that businesses give to members at a level, while stock lasts."
+msgstr "Товари та послуги, які бізнеси надають учасникам певного рівня, поки є запас."
+
+#: apps/giving/templates/giving/grants.html
+msgid "Each business states what it gives, up to a stock it sets, while it lasts. One per member, first come first served. You show your voucher at the business."
+msgstr "Кожен бізнес зазначає, що він надає, в межах запасу, який сам визначає, поки той триває. Один на учасника, хто перший, той і отримує. Ваучер ви показуєте в бізнесі."
+
+#: apps/giving/templates/giving/grants.html
+msgid "You claimed this. Your voucher is under Rewards."
+msgstr "Ви отримали це. Ваучер у розділі «Винагороди»."
+
+#: apps/giving/templates/giving/grants.html
+msgid "Fully claimed"
+msgstr "Повністю розібрано"
+
+#: apps/giving/templates/giving/grants.html
+msgid "No free items or services right now."
+msgstr "Зараз немає безкоштовних товарів чи послуг."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Giving pledges"
+msgstr "Обіцянки щодо подарунків"
+
+#: apps/giving/templates/giving/manage.html
+msgid "State what your business gives members, in your own words. Staff read every pledge before it shows on your page, and the page says Stated by the business. Better Volunteer holds no money, no gift card code and no member's contact details: you deliver what you pledge."
+msgstr "Вкажіть своїми словами, що ваш бізнес надає учасникам. Співробітники читають кожну обіцянку, перш ніж вона з’явиться на вашій сторінці, і сторінка пише «Зазначено бізнесом». Better Volunteer не зберігає грошей, кодів подарункових карток чи контактних даних учасників: ви самі виконуєте обіцяне."
+
+#: apps/giving/templates/giving/manage.html
+msgid "All members"
+msgstr "Усі учасники"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Recorded so far"
+msgstr "Зафіксовано на цей час"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Worked out from the amounts your cashiers typed at Scan and your extra percent. Recorded by you, not checked by the site."
+msgstr "Розраховано з сум, які ваші касири ввели у Scan, та вашого додаткового відсотка. Зафіксовано вами, сайт це не перевіряє."
+
+#: apps/giving/templates/giving/manage.html
+msgid "The recorded figure has reached your stated total. Raise the total, end the pledge, or keep giving members the base discount."
+msgstr "Зафіксована цифра досягла вказаної вами загальної суми. Підніміть суму, завершіть обіцянку або продовжуйте надавати учасникам базову знижку."
+
+#: apps/giving/templates/giving/manage.html
+msgid "You hand each card over yourself, from your own cards or a named card list. Better Volunteer stores no card number or code, and no card reaches a member until the owner sets a yearly cap."
+msgstr "Ви самі передаєте кожну картку з власних карток або зі списку іменних карток. Better Volunteer не зберігає номерів чи кодів карток, і жодна картка не потрапляє до учасника, доки власник не встановить річний ліміт."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Prize draw"
+msgstr "Розіграш призу"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Accepted by"
+msgstr "Прийнято"
+
+#: apps/giving/templates/giving/manage.html
+msgid "The site draws the winner by chance; you have no part in it and see a name only after the winner accepts."
+msgstr "Сайт обирає переможця жеребкуванням; ви в цьому не беретеся участі й бачите ім’я лише після того, як переможець прийме приз."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Prize draw: it opens when staff approve the pledge."
+msgstr "Розіграш призу: він відкривається, коли співробітники схвалюють обіцянку."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Better Volunteer has marked this received outside the site."
+msgstr "Better Volunteer позначив це як отримане поза сайтом."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Pledged: nothing has been received yet. The owner of Better Volunteer will agree with you how to pay, outside this site."
+msgstr "Обіцяно: нічого ще не отримано. Власник Better Volunteer узгодить з вами спосіб оплати поза цим сайтом."
+
+#: apps/giving/templates/giving/manage.html
+msgid "A donation buys nothing: no offer, rank or support changes with it."
+msgstr "Пожертва ні на що не обмінюється: з нею не змінюються пропозиція, рейтинг чи підтримка."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Change"
+msgstr "Змінити"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Send to staff"
+msgstr "Надіслати співробітникам"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Withdraw"
+msgstr "Відкликати"
+
+#: apps/giving/templates/giving/manage.html
+msgid "No pledges yet."
+msgstr "Обіцянок ще немає."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Level %(level)s only"
+msgstr "Лише рівень %(level)s"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Level %(level)s and above"
+msgstr "Рівень %(level)s і вище"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Stated total: %(total)s."
+msgstr "Зазначена загальна сума: %(total)s."
+
+#: apps/giving/templates/giving/manage.html
+msgid "%(total)s in gift cards of %(face)s: %(cards)s cards."
+msgstr "%(total)s у подарункових картках номіналом %(face)s: %(cards)s карток."
+
+#: apps/giving/templates/giving/manage.html
+msgid "%(rest)s is left over and buys no whole card."
+msgstr "Залишок %(rest)s, на нього не купується жодна повна картка."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Entries: %(n)s."
+msgstr "Учасників: %(n)s."
+
+#: apps/giving/templates/giving/manage.html
+msgid "a member who chose no name"
+msgstr "учасник, який не вказав імені"
+
+#: apps/giving/views.py
+msgid "Owners and admins of an approved business make pledges."
+msgstr "Власники та адміністратори схваленого бізнесу роблять обіцянки."
+
+#: apps/giving/views.py
+msgid "Saved: %(title)s."
+msgstr "Збережено: %(title)s."
+
+#: apps/giving/views.py
+msgid "Owners and admins of an approved business do this."
+msgstr "Це роблять власники та адміністратори схваленого бізнесу."
+
+#: apps/giving/views.py
+msgid "Sent to staff: %(title)s. It shows on your page once they approve it."
+msgstr "Надіслано співробітникам: %(title)s. Це з’явиться на вашій сторінці після їхнього схвалення."
+
+#: apps/giving/views.py
+msgid "Withdrawn: %(title)s."
+msgstr "Відкликано: %(title)s."

@@ -1,0 +1,382 @@
+#
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/measures/catalogue.py
+msgid "North star"
+msgstr "Chỉ số sao dẫn đường"
+
+#: apps/measures/catalogue.py
+msgid "Supply"
+msgstr "Nguồn cung"
+
+#: apps/measures/catalogue.py
+msgid "Find and show-up"
+msgstr "Tìm và có mặt"
+
+#: apps/measures/catalogue.py
+msgid "Belonging and nonprofits"
+msgstr "Gắn kết và tổ chức phi lợi nhuận"
+
+#: apps/measures/catalogue.py
+msgid "Businesses"
+msgstr "Doanh nghiệp"
+
+#: apps/measures/catalogue.py
+msgid "Success measures per city (docs/VISION.md section 14)"
+msgstr "Chỉ số thành công theo thành phố (docs/VISION.md, mục 14)"
+
+#: apps/measures/catalogue.py
+msgid "Verified volunteer hours, last full month"
+msgstr "Giờ tình nguyện đã xác minh, tháng đầy đủ gần nhất"
+
+#: apps/measures/catalogue.py
+msgid "Verified hours a team confirmed, by the place of the day (its city, else its nonprofit's city). Only verified hours count."
+msgstr "Giờ đã xác minh do một nhóm xác nhận, theo địa điểm của ngày (thành phố của ngày, nếu không có thì thành phố của tổ chức phi lợi nhuận). Chỉ giờ đã xác minh được tính."
+
+#: apps/measures/catalogue.py
+msgid "Upcoming opportunities, next {days} days"
+msgstr "Cơ hội sắp tới, trong {days} ngày tới"
+
+#: apps/measures/catalogue.py
+msgid "Days and ongoing roles of approved nonprofits that start within {days} days, by the place of the day. Remote days are in no metro."
+msgstr "Các ngày và vai trò đang diễn ra của tổ chức phi lợi nhuận đã duyệt, bắt đầu trong vòng {days} ngày, theo địa điểm của ngày. Ngày làm từ xa không thuộc đô thị nào."
+
+#: apps/measures/catalogue.py
+msgid "Nonprofits posting"
+msgstr "Tổ chức phi lợi nhuận đang đăng tin"
+
+#: apps/measures/catalogue.py
+msgid "Approved nonprofits with an opportunity within the same {days} days."
+msgstr "Tổ chức phi lợi nhuận đã duyệt có cơ hội trong cùng {days} ngày."
+
+#: apps/measures/catalogue.py
+msgid "Median time to post"
+msgstr "Thời gian trung vị để đăng tin"
+
+#: apps/measures/catalogue.py
+msgid "Not stored: the moment a posting was started is not kept, only the moment it was saved."
+msgstr "Không lưu trữ: thời điểm bắt đầu soạn tin không được giữ lại, chỉ lưu thời điểm tin được lưu."
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: under {value} minutes"
+msgstr "Mục tiêu NHÁP: dưới {value} phút"
+
+#: apps/measures/catalogue.py
+msgid "Searches that end in a sign-up"
+msgstr "Tìm kiếm dẫn đến đăng ký"
+
+#: apps/measures/catalogue.py
+msgid "Not stored: Find keeps no record of a search, by design."
+msgstr "Không lưu trữ: Tìm kiếm không giữ bản ghi nào về một lượt tìm kiếm, theo thiết kế."
+
+#: apps/measures/catalogue.py
+msgid "Show-up rate"
+msgstr "Tỷ lệ có mặt"
+
+#: apps/measures/catalogue.py
+msgid "Sign-ups for days that ended in the last 90 days, and the share of them with verified hours on that day."
+msgstr "Đăng ký cho các ngày đã kết thúc trong 90 ngày gần nhất, và tỷ lệ trong số đó có giờ đã xác minh vào ngày đó."
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: {value}"
+msgstr "Mục tiêu NHÁP: {value}"
+
+#: apps/measures/catalogue.py
+msgid "Second verified day within 60 days"
+msgstr "Ngày đã xác minh lần thứ hai trong vòng 60 ngày"
+
+#: apps/measures/catalogue.py
+msgid "First-timers whose first verified day fell 60 to 150 days ago, and the share with a second verified day within 60 days of it."
+msgstr "Những người lần đầu có ngày xác minh đầu tiên cách đây 60 đến 150 ngày, và tỷ lệ trong số đó có ngày xác minh thứ hai trong vòng 60 ngày."
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: {value} of first-timers"
+msgstr "Mục tiêu NHÁP: {value} người lần đầu"
+
+#: apps/measures/catalogue.py
+msgid "Verified days done with a connection or crew member"
+msgstr "Các ngày tình nguyện đã xác minh có người kết nối hoặc thành viên nhóm"
+
+#: apps/measures/catalogue.py
+msgid "Not stored: no record says who came to a day together, and crews (SO1) are still to come."
+msgstr "Không lưu trữ: không có bản ghi nào cho biết ai đã đến một ngày cùng nhau, và nhóm (SO1) vẫn chưa có."
+
+#: apps/measures/catalogue.py
+msgid "Share of spots filled"
+msgstr "Tỷ lệ suất đã lấp đầy"
+
+#: apps/measures/catalogue.py
+msgid "Sign-ups over spots, for days that ended in the last 90 days and have a set number of spots: the day's limit, or the limits of all its roles."
+msgstr "Số đăng ký trên số suất, cho các ngày đã kết thúc trong 90 ngày gần nhất và có số suất đã đặt: giới hạn của ngày, hoặc giới hạn của tất cả vai trò trong ngày."
+
+#: apps/measures/catalogue.py
+msgid "Redemptions, last full month"
+msgstr "Số lần đổi thưởng, tháng đầy đủ gần nhất"
+
+#: apps/measures/catalogue.py
+msgid "Cards scanned at the metro's pledged businesses in the last full calendar month."
+msgstr "Số thẻ đã quét tại các doanh nghiệp đã cam kết của đô thị trong tháng dương lịch đầy đủ gần nhất."
+
+#: apps/measures/catalogue.py
+msgid "Repeat-redemption rate"
+msgstr "Tỷ lệ đổi thưởng lặp lại"
+
+#: apps/measures/catalogue.py
+msgid "Members who scanned at a pledged business in the last 90 days, and the share of them who scanned more than once."
+msgstr "Thành viên đã quét tại một doanh nghiệp đã cam kết trong 90 ngày gần nhất, và tỷ lệ trong số đó đã quét hơn một lần."
+
+#: apps/measures/catalogue.py
+msgid "Claimed nonprofits"
+msgstr "Tổ chức phi lợi nhuận đã nhận quản lý"
+
+#: apps/measures/catalogue.py
+msgid "Approved nonprofits now."
+msgstr "Các tổ chức phi lợi nhuận đã duyệt hiện nay."
+
+#: apps/measures/catalogue.py
+msgid "Pledged businesses"
+msgstr "Doanh nghiệp đã cam kết"
+
+#: apps/measures/catalogue.py
+msgid "Businesses with a pledge that has not ended, now."
+msgstr "Doanh nghiệp có cam kết chưa kết thúc, hiện nay."
+
+#: apps/measures/catalogue.py
+msgid "Active members"
+msgstr "Thành viên đang hoạt động"
+
+#: apps/measures/catalogue.py
+msgid "Members who gave this city and have eight verified hours in the last 365 days, now."
+msgstr "Thành viên đã đóng góp cho thành phố này và có tám giờ đã xác minh trong 365 ngày gần nhất, hiện nay."
+
+#: apps/measures/catalogue.py
+msgid "Hours verified automatically"
+msgstr "Giờ được xác minh tự động"
+
+#: apps/measures/catalogue.py
+msgid "Verified entries of the last 90 days that a check-in rule verified, as a share of all verified entries of that period."
+msgstr "Các mục đã xác minh trong 90 ngày gần nhất mà một quy tắc điểm danh đã xác minh, theo tỷ lệ trên tổng số mục đã xác minh của giai đoạn đó."
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: at least {value}"
+msgstr "Mục tiêu NHÁP: ít nhất {value}"
+
+#: apps/measures/catalogue.py
+msgid "Median verification time"
+msgstr "Thời gian xác minh trung vị"
+
+#: apps/measures/catalogue.py
+msgid "Verified entries of the last 90 days, from submission to decision. The median is shown only as under or not under the target."
+msgstr "Các mục đã xác minh trong 90 ngày gần nhất, tính từ lúc gửi đến lúc quyết định. Trung vị chỉ hiện là dưới hoặc không dưới mục tiêu."
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: under {value} hours"
+msgstr "Mục tiêu NHÁP: dưới {value} giờ"
+
+#: apps/measures/catalogue.py
+msgid "Active members who claim or donate a benefit each month"
+msgstr "Thành viên đang hoạt động yêu cầu hoặc quyên góp một ưu đãi mỗi tháng"
+
+#: apps/measures/catalogue.py
+msgid "Not stored: a benefit choice keeps only its last change, not a monthly history."
+msgstr "Không lưu trữ: lựa chọn ưu đãi chỉ giữ lần thay đổi cuối cùng, không giữ lịch sử theo tháng."
+
+#: apps/measures/catalogue.py
+msgid "Fraud flags, share of hours"
+msgstr "Cờ gian lận, tỷ lệ trên số giờ"
+
+#: apps/measures/catalogue.py
+msgid "Entries of the last 90 days that a check-in rule flagged for review, as a share of all entries of that period."
+msgstr "Các mục trong 90 ngày gần nhất mà một quy tắc điểm danh đã đánh dấu để xem xét, theo tỷ lệ trên tổng số mục của giai đoạn đó."
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: under {value}"
+msgstr "Mục tiêu NHÁP: dưới {value}"
+
+#: apps/measures/catalogue.py
+msgid "P1 and P2 members interviewed"
+msgstr "Thành viên P1 và P2 đã được phỏng vấn"
+
+#: apps/measures/catalogue.py
+msgid "Not stored: interviews are not kept in the app."
+msgstr "Không lưu trữ: các cuộc phỏng vấn không được giữ trong ứng dụng."
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: at least {value} of each"
+msgstr "Mục tiêu NHÁP: ít nhất {value} mỗi nhóm"
+
+#: apps/measures/impact.py
+msgid "Verified volunteer hours"
+msgstr "Giờ tình nguyện đã xác minh"
+
+#: apps/measures/impact.py
+msgid "%(hours)s of them in the last full month"
+msgstr "%(hours)s trong số đó thuộc tháng đầy đủ gần nhất"
+
+#: apps/measures/impact.py
+msgid "Volunteer days done"
+msgstr "Ngày tình nguyện đã hoàn thành"
+
+#: apps/measures/impact.py
+msgid "Nonprofits"
+msgstr "Tổ chức phi lợi nhuận"
+
+#: apps/measures/impact.py
+msgid "Benefits members have used"
+msgstr "Ưu đãi thành viên đã dùng"
+
+#: apps/measures/impact.py
+msgid "Benefits donated to the Community Pool"
+msgstr "Ưu đãi đã quyên góp cho Quỹ Cộng đồng"
+
+#: apps/measures/rules.py
+msgid "Fewer than 10"
+msgstr "Dưới 10"
+
+#: apps/measures/rules.py
+msgid "Not measured"
+msgstr "Chưa đo lường"
+
+#: apps/measures/rules.py
+msgid "No DRAFT target in section 13 yet"
+msgstr "Chưa có mục tiêu NHÁP trong mục 13"
+
+#: apps/measures/rules.py
+msgid "under {hours} hours"
+msgstr "dưới {hours} giờ"
+
+#: apps/measures/rules.py
+msgid "{hours} hours or more"
+msgstr "{hours} giờ trở lên"
+
+#: apps/measures/services.py
+msgid "United States"
+msgstr "Hoa Kỳ"
+
+#: apps/measures/services.py
+msgid "Israel"
+msgstr "Israel"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Impact"
+msgstr "Tác động"
+
+#: apps/measures/templates/measures/impact.html
+msgid "What volunteers have done together on Better Volunteer: verified hours, days, nonprofits and benefits shared."
+msgstr "Những gì các tình nguyện viên đã cùng làm trên Better Volunteer: giờ đã xác minh, ngày, tổ chức phi lợi nhuận và ưu đãi đã chia sẻ."
+
+#: apps/measures/templates/measures/impact.html
+msgid "What volunteers have done together"
+msgstr "Những gì các tình nguyện viên đã cùng làm"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Every hour on this page was given by a real person and confirmed by a nonprofit's team. Here is what it adds up to so far."
+msgstr "Mỗi giờ trên trang này do một người thật cho đi và được nhóm của tổ chức phi lợi nhuận xác nhận. Đây là tổng cộng cho đến nay."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Better Volunteer is just starting here. Totals appear once there are enough verified hours to show them without pointing at anyone."
+msgstr "Better Volunteer mới bắt đầu tại đây. Tổng số sẽ xuất hiện khi có đủ giờ đã xác minh để hiển thị mà không chỉ vào bất kỳ ai."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Be among the first volunteers"
+msgstr "Hãy là một trong những tình nguyện viên đầu tiên"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Only verified hours count. We never show a number under 10, to protect the people behind it. Totals refresh about every ten minutes, and each country is counted separately."
+msgstr "Chỉ giờ đã xác minh được tính. Chúng tôi không bao giờ hiển thị con số dưới 10, để bảo vệ những người đứng sau nó. Tổng số được làm mới khoảng mỗi mười phút, và mỗi quốc gia được tính riêng."
+
+#: apps/measures/templates/measures/impact.html
+msgid "How it works"
+msgstr "Cách hoạt động"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Volunteers give their time"
+msgstr "Tình nguyện viên cho đi thời gian"
+
+#: apps/measures/templates/measures/impact.html
+msgid "People find a day near them, show up and log their hours. The nonprofit's team confirms each one by location, QR code or in person."
+msgstr "Mọi người tìm một ngày gần họ, có mặt và ghi giờ. Nhóm của tổ chức phi lợi nhuận xác nhận từng giờ theo địa điểm, mã QR hoặc trực tiếp."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Hours become levels"
+msgstr "Giờ trở thành cấp độ"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Verified hours carry a volunteer up 20 levels. Nothing else counts, so you can trust the numbers on this page."
+msgstr "Giờ đã xác minh đưa tình nguyện viên lên 20 cấp. Không có gì khác được tính, nên bạn có thể tin các con số trên trang này."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Businesses give back"
+msgstr "Doanh nghiệp đền đáp"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Local businesses thank active volunteers with a discount at the counter."
+msgstr "Các doanh nghiệp địa phương cảm ơn tình nguyện viên tích cực bằng ưu đãi tại quầy."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Our partners"
+msgstr "Đối tác của chúng tôi"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Approved nonprofits whose teams verify volunteer hours."
+msgstr "Các tổ chức phi lợi nhuận đã duyệt có nhóm xác minh giờ tình nguyện."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Businesses that took the pledge and thank volunteers with a discount."
+msgstr "Các doanh nghiệp đã cam kết và cảm ơn tình nguyện viên bằng ưu đãi."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Donate"
+msgstr "Quyên góp"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Your gift helps us connect volunteers with the nonprofits that need them. You give on a separate payment page, so this site never sees your card or bank details."
+msgstr "Món quà của bạn giúp chúng tôi kết nối tình nguyện viên với các tổ chức phi lợi nhuận cần họ. Bạn quyên góp trên một trang thanh toán riêng, nên trang này không bao giờ thấy thông tin thẻ hoặc tài khoản ngân hàng của bạn."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Better Volunteer makes no promise about tax treatment. Benefits and donations of benefits are not tax receipts."
+msgstr "Better Volunteer không đưa ra cam kết nào về xử lý thuế. Lợi ích và việc quyên góp lợi ích không phải là biên lai thuế."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Gifts of money are taken only through the Donate button on this page."
+msgstr "Khoản quyên góp bằng tiền chỉ được nhận qua nút Quyên góp trên trang này."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Totals in %(country_name)s"
+msgstr "Tổng số tại %(country_name)s"
+
+#: apps/measures/templates/measures/staff.html
+msgid "Measures"
+msgstr "Chỉ số"
+
+#: apps/measures/templates/measures/staff.html
+msgid "Staff only: the measures of Better Volunteer for each launch metro."
+msgstr "Chỉ dành cho nhân viên: các chỉ số của Better Volunteer cho từng đô thị ra mắt."
+
+#: apps/measures/templates/measures/staff.html
+msgid "The north star and the measures of section 13 for each launch metro, counted from rows already stored. Staff only."
+msgstr "Chỉ số sao dẫn đường và các chỉ số của mục 13 cho từng đô thị ra mắt, được đếm từ các hàng đã lưu sẵn. Chỉ dành cho nhân viên."
+
+#: apps/measures/templates/measures/staff.html
+msgid "Measure and DRAFT target"
+msgstr "Chỉ số và mục tiêu NHÁP"
+
+#: apps/measures/templates/measures/staff.html
+msgid "No launch metro is confirmed for this country yet (launch_metros in data/supply.json)."
+msgstr "Chưa có thành phố ra mắt nào được xác nhận cho quốc gia này (launch_metros trong data/supply.json)."
+
+#: apps/measures/templates/measures/staff.html
+msgid "Measures not measured yet"
+msgstr "Các chỉ số chưa được đo lường"
+
+#: apps/measures/templates/measures/staff.html
+msgid "No figure is estimated for these. Each one needs data the app does not store yet."
+msgstr "Chưa có con số ước tính nào cho các chỉ số này. Mỗi chỉ số cần dữ liệu mà ứng dụng chưa lưu trữ."
+
+#: apps/measures/templates/measures/staff.html
+msgid "Counted on %(day)s. A count under ten reads \"Fewer than 10\"; a measure without stored data reads \"Not measured\". Each country is its own table."
+msgstr "Đã đếm vào ngày %(day)s. Số đếm dưới mười hiển thị “Dưới 10”; chỉ số chưa có dữ liệu lưu trữ hiển thị “Chưa đo lường”. Mỗi quốc gia có bảng riêng."

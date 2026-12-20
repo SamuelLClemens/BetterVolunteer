@@ -1,0 +1,1318 @@
+#
+msgid ""
+msgstr ""
+"Language: tl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/orgs/browse.py
+msgid "No city given"
+msgstr "Walang ibinigay na lungsod"
+
+#: apps/orgs/browse.py
+msgid "Not given"
+msgstr "Hindi ibinigay"
+
+#: apps/orgs/documents.py
+msgid "The file is larger than 5 MB. Send a smaller scan or photo."
+msgstr "Mas malaki sa 5 MB ang file. Magpadala ng mas maliit na scan o larawan."
+
+#: apps/orgs/documents.py
+msgid "Use a PDF, JPG or PNG file."
+msgstr "Gumamit ng PDF, JPG o PNG na file."
+
+#: apps/orgs/documents.py
+msgid "Choose what the document is."
+msgstr "Piliin kung ano ang dokumento."
+
+#: apps/orgs/documents.py
+msgid "Documents can only be added while your registration is waiting."
+msgstr "Maidadagdag lamang ang mga dokumento habang naghihintay ang iyong rehistrasyon."
+
+#: apps/orgs/documents.py
+msgid "You have added the most we accept (3). Take one back to add another."
+msgstr "Naidagdag mo na ang pinakamarami na tinatanggap namin (3). Alisin ang isa para makapagdagdag ng iba."
+
+#: apps/orgs/enrich/show.py
+msgid "ProPublica Nonprofit Explorer"
+msgstr "ProPublica Nonprofit Explorer"
+
+#: apps/orgs/enrich/show.py
+msgid "IRS Form 990 filings"
+msgstr "Mga pagsusumite ng IRS Form 990"
+
+#: apps/orgs/enrich/show.py
+msgid "Registrar of Amutot on data.gov.il"
+msgstr "Registrar of Amutot sa data.gov.il"
+
+#: apps/orgs/enrich/show.py
+msgid "the nonprofit’s own website"
+msgstr "ang sariling website ng nonprofit"
+
+#: apps/orgs/forms.py
+msgid "Name"
+msgstr "Pangalan"
+
+#: apps/orgs/forms.py
+msgid "One-line summary"
+msgstr "Maikling buod sa isang linya"
+
+#: apps/orgs/forms.py
+msgid "About"
+msgstr "Tungkol"
+
+#: apps/orgs/forms.py
+msgid "Country"
+msgstr "Bansa"
+
+#: apps/orgs/forms.py
+msgid "City"
+msgstr "Lungsod"
+
+#: apps/orgs/forms.py
+msgid "Website"
+msgstr "Website"
+
+#: apps/orgs/forms.py
+msgid "Shown under the name, for example what you do or who you help."
+msgstr "Ipinapakita sa ilalim ng pangalan, halimbawa kung ano ang ginagawa mo o sino ang tinutulungan mo."
+
+#: apps/orgs/forms.py
+msgid "Optional. Starts with https://"
+msgstr "Opsyonal. Nagsisimula sa https://"
+
+#: apps/orgs/forms.py
+msgid "Public contact email"
+msgstr "Pampublikong email para sa contact"
+
+#: apps/orgs/forms.py
+msgid "Public phone number"
+msgstr "Pampublikong numero ng telepono"
+
+#: apps/orgs/forms.py
+msgid "Optional. Shown to everyone on your public page, so use an address meant for the public."
+msgstr "Opsyonal. Ipinapakita sa lahat sa iyong pampublikong pahina, kaya gumamit ng address na para sa publiko."
+
+#: apps/orgs/forms.py
+msgid "Optional. Shown to everyone on your public page."
+msgstr "Opsyonal. Ipinapakita sa lahat sa iyong pampublikong pahina."
+
+#: apps/orgs/forms.py
+msgid "Registry number (optional)"
+msgstr "Numero sa rehistro (opsyonal)"
+
+#: apps/orgs/forms.py
+msgid "A nonprofit can give its registration number to speed up the review. Leave it empty if your country has none."
+msgstr "Maaaring ibigay ng nonprofit ang numero ng rehistrasyon nito para mapabilis ang pagsusuri. Iwanang blangko kung walang ganoon ang iyong bansa."
+
+#: apps/orgs/forms.py
+msgid "Registering as"
+msgstr "Nagrerehistro bilang"
+
+#: apps/orgs/forms.py
+msgid "What is this document?"
+msgstr "Ano ang dokumentong ito?"
+
+#: apps/orgs/forms.py
+msgid "File"
+msgstr "File"
+
+#: apps/orgs/forms.py
+msgid "PDF, JPG or PNG, up to 5 MB. Only our review team can open it, and we delete it once we have decided."
+msgstr "PDF, JPG o PNG, hanggang 5 MB. Ang aming review team lamang ang makakabukas nito, at buburahin namin ito kapag nakapagpasya na kami."
+
+#: apps/orgs/forms.py
+msgid "Email address"
+msgstr "Address ng email"
+
+#: apps/orgs/forms.py
+msgid "Role"
+msgstr "Tungkulin"
+
+#: apps/orgs/imported.py
+msgid "Choose a picture first."
+msgstr "Pumili muna ng larawan."
+
+#: apps/orgs/imported.py
+msgid "Your picture is saved."
+msgstr "Na-save ang iyong larawan."
+
+#: apps/orgs/imported.py
+msgid "The pictures were removed."
+msgstr "Naalis ang mga larawan."
+
+#: apps/orgs/imported.py
+msgid "Saved."
+msgstr "Nai-save."
+
+#: apps/orgs/models.py
+msgid "Nonprofit"
+msgstr "Nonprofit"
+
+#: apps/orgs/models.py
+msgid "Business"
+msgstr "Negosyo"
+
+#: apps/orgs/models.py
+msgid "Waiting for approval"
+msgstr "Naghihintay ng pag-apruba"
+
+#: apps/orgs/models.py
+msgid "Approved"
+msgstr "Naaprubahan"
+
+#: apps/orgs/models.py
+msgid "Not approved"
+msgstr "Hindi naaprubahan"
+
+#: apps/orgs/models.py
+msgid "Closed"
+msgstr "Sarado"
+
+#: apps/orgs/models.py
+msgid "Owner"
+msgstr "May-ari"
+
+#: apps/orgs/models.py
+msgid "Admin"
+msgstr "Admin"
+
+#: apps/orgs/models.py
+msgid "Coordinator"
+msgstr "Coordinator"
+
+#: apps/orgs/models.py
+msgid "Staff"
+msgstr "Staff"
+
+#: apps/orgs/models.py
+msgid "Israel"
+msgstr "Israel"
+
+#: apps/orgs/models.py
+msgid "United States"
+msgstr "Estados Unidos"
+
+#: apps/orgs/models.py
+msgid "Another country"
+msgstr "Ibang bansa"
+
+#: apps/orgs/models.py
+msgid "Tax authority letter"
+msgstr "Liham mula sa awtoridad sa buwis"
+
+#: apps/orgs/models.py
+msgid "Denomination or parent body letter"
+msgstr "Liham mula sa denominasyon o sa punong katawan"
+
+#: apps/orgs/models.py
+msgid "Official letter for the agency"
+msgstr "Opisyal na liham para sa ahensya"
+
+#: apps/orgs/models.py
+msgid "Another document"
+msgstr "Ibang dokumento"
+
+#: apps/orgs/models.py
+msgid "Active"
+msgstr "Aktibo"
+
+#: apps/orgs/models.py
+msgid "Not active"
+msgstr "Hindi aktibo"
+
+#: apps/orgs/models.py
+msgid "Public charity"
+msgstr "Pampublikong kawanggawa"
+
+#: apps/orgs/models.py
+msgid "Registered association (amuta)"
+msgstr "Nakarehistrong asosasyon (amuta)"
+
+#: apps/orgs/models.py
+msgid "Group-ruling subordinate"
+msgstr "Sakop na may group ruling"
+
+#: apps/orgs/models.py
+msgid "Church"
+msgstr "Simbahan"
+
+#: apps/orgs/models.py
+msgid "Public-benefit company"
+msgstr "Kompanyang pampublikong pakinabang"
+
+#: apps/orgs/models.py
+msgid "Public endowment"
+msgstr "Pampublikong endowment"
+
+#: apps/orgs/models.py
+msgid "Public school"
+msgstr "Pampublikong paaralan"
+
+#: apps/orgs/models.py
+msgid "Public library"
+msgstr "Pampublikong aklatan"
+
+#: apps/orgs/models.py
+msgid "Local authority"
+msgstr "Lokal na awtoridad"
+
+#: apps/orgs/models.py
+msgid "Educational institution"
+msgstr "Institusyong pang-edukasyon"
+
+#: apps/orgs/models.py
+msgid "Matched"
+msgstr "Tugma"
+
+#: apps/orgs/models.py
+msgid "Matched, but not active"
+msgstr "Tugma, ngunit hindi aktibo"
+
+#: apps/orgs/models.py
+msgid "Not found"
+msgstr "Hindi nahanap"
+
+#: apps/orgs/profile.py
+msgid "The banner was removed."
+msgstr "Naalis ang banner."
+
+#: apps/orgs/profile.py
+msgid "Your banner is saved."
+msgstr "Na-save ang iyong banner."
+
+#: apps/orgs/proof.py
+msgid "Your document was added. Only our review team can open it."
+msgstr "Naidagdag ang iyong dokumento. Ang aming review team lamang ang makakabukas nito."
+
+#: apps/orgs/proof.py
+msgid "The document was taken back and deleted."
+msgstr "Binawi at binura ang dokumento."
+
+#: apps/orgs/registry/il.py
+msgid "Registrar of Amutot, Ministry of Justice (data.gov.il)"
+msgstr "Registrar of Amutot, Ministry of Justice (data.gov.il)"
+
+#: apps/orgs/registry/il.py
+msgid "Registrar of Endowments, Ministry of Justice (data.gov.il), Creative Commons Attribution"
+msgstr "Registrar of Endowments, Ministry of Justice (data.gov.il), Creative Commons Attribution"
+
+#: apps/orgs/registry/il.py
+msgid "National Digital Agency, local authorities (data.gov.il)"
+msgstr "National Digital Agency, mga lokal na awtoridad (data.gov.il)"
+
+#: apps/orgs/registry/il.py
+msgid "Ministry of Education, educational institutions (data.gov.il)"
+msgstr "Ministry of Education, mga institusyong pang-edukasyon (data.gov.il)"
+
+#: apps/orgs/registry/il.py
+msgid "amuta number"
+msgstr "numero ng amuta"
+
+#: apps/orgs/registry/il.py
+msgid "Amuta registration number"
+msgstr "Numero ng rehistrasyon sa amuta"
+
+#: apps/orgs/registry/il.py
+msgid "Nine digits, with or without dashes, for example 58-012345-6. It is on your certificate from the Registrar of Amutot."
+msgstr "Siyam na digit, may gitling man o wala, halimbawa 58-012345-6. Nasa iyong sertipiko mula sa Registrar of Amutot ito."
+
+#: apps/orgs/registry/il.py
+msgid "That does not look like an amuta number. Use nine digits, for example 58-012345-6."
+msgstr "Mukhang hindi ito numero ng amuta. Gumamit ng siyam na digit, halimbawa 58-012345-6."
+
+#: apps/orgs/registry/il.py
+msgid "company number"
+msgstr "numero ng kompanya"
+
+#: apps/orgs/registry/il.py
+msgid "endowment file number"
+msgstr "numero ng file ng endowment"
+
+#: apps/orgs/registry/il.py
+msgid "authority code"
+msgstr "code ng awtoridad"
+
+#: apps/orgs/registry/il.py
+msgid "institution symbol"
+msgstr "simbolo ng institusyon"
+
+#: apps/orgs/registry/services.py
+msgid "name differs"
+msgstr "magkaiba ang pangalan"
+
+#: apps/orgs/registry/services.py
+msgid "another organization gave this number"
+msgstr "ibang organisasyon ang gumamit ng numerong ito"
+
+#: apps/orgs/registry/services.py
+msgid "Registered nonprofit (%(country)s %(name)s ending %(last)s)"
+msgstr "Nakarehistrong nonprofit (%(country)s %(name)s na nagtatapos sa %(last)s)"
+
+#: apps/orgs/registry/us.py
+msgid "IRS Publication 78"
+msgstr "IRS Publication 78"
+
+#: apps/orgs/registry/us.py
+msgid "IRS Exempt Organizations Business Master File"
+msgstr "IRS Exempt Organizations Business Master File"
+
+#: apps/orgs/registry/us.py
+msgid "National Center for Education Statistics, Common Core of Data (US Department of Education)"
+msgstr "National Center for Education Statistics, Common Core of Data (US Department of Education)"
+
+#: apps/orgs/registry/us.py
+msgid "Institute of Museum and Library Services, Public Libraries Survey"
+msgstr "Institute of Museum and Library Services, Public Libraries Survey"
+
+#: apps/orgs/registry/us.py
+msgid "EIN"
+msgstr "EIN"
+
+#: apps/orgs/registry/us.py
+msgid "EIN (Employer Identification Number)"
+msgstr "EIN (Employer Identification Number)"
+
+#: apps/orgs/registry/us.py
+msgid "Nine digits, with or without the dash, for example 12-3456789. It is on your IRS determination letter."
+msgstr "Siyam na digit, may gitling man o wala, halimbawa 12-3456789. Nasa iyong IRS determination letter ito."
+
+#: apps/orgs/registry/us.py
+msgid "That does not look like an EIN. Use nine digits, for example 12-3456789."
+msgstr "Mukhang hindi ito EIN. Gumamit ng siyam na digit, halimbawa 12-3456789."
+
+#: apps/orgs/registry/us.py
+msgid "NCES school ID"
+msgstr "NCES school ID"
+
+#: apps/orgs/registry/us.py
+msgid "IMLS library key"
+msgstr "IMLS library key"
+
+#: apps/orgs/removal.py
+msgid "What should be removed, and why? (optional)"
+msgstr "Ano ang dapat alisin, at bakit? (opsyonal)"
+
+#: apps/orgs/removal.py
+msgid "Email address, only if you want an answer (optional)"
+msgstr "Email address, kung gusto mo lamang ng sagot (opsyonal)"
+
+#: apps/orgs/services.py
+msgid "You already run %(count)d organizations. Contact us if you need more."
+msgstr "Namamahala ka na ng %(count)d organisasyon. Makipag-ugnayan sa amin kung kailangan mo pa."
+
+#: apps/orgs/services.py
+msgid "We could not register the organization. Please try again."
+msgstr "Hindi namin marehistro ang organisasyon. Mangyaring subukan muli."
+
+#: apps/orgs/services.py
+msgid "An organization needs at least one owner. Make someone else an owner first."
+msgstr "Kailangan ng organisasyon ng kahit isang may-ari. Gawing may-ari muna ang ibang tao."
+
+#: apps/orgs/services.py
+msgid "You cannot invite someone with that role."
+msgstr "Hindi ka maaaring mag-imbita ng taong may ganoong tungkulin."
+
+#: apps/orgs/services.py
+msgid "That person is already on the team."
+msgstr "Nasa team na ang taong iyon."
+
+#: apps/orgs/services.py
+msgid "You cannot change this person's role."
+msgstr "Hindi mo mababago ang tungkulin ng taong ito."
+
+#: apps/orgs/services.py
+msgid "You cannot give someone that role."
+msgstr "Hindi ka maaaring magbigay ng ganoong tungkulin sa sinuman."
+
+#: apps/orgs/services.py
+msgid "You cannot remove this person."
+msgstr "Hindi mo maaaring alisin ang taong ito."
+
+#: apps/orgs/services.py
+msgid "You cannot cancel this invitation."
+msgstr "Hindi mo maaaring kanselahin ang imbitasyong ito."
+
+#: apps/orgs/team.py
+msgid "You left the team."
+msgstr "Umalis ka sa team."
+
+#: apps/orgs/team.py
+msgid "Invitation saved. They see it when they log in with that address."
+msgstr "Na-save ang imbitasyon. Makikita nila ito kapag nag-log in sila gamit ang address na iyon."
+
+#: apps/orgs/team.py
+msgid "The role was changed."
+msgstr "Nabago ang tungkulin."
+
+#: apps/orgs/team.py
+msgid "The person was removed from the team."
+msgstr "Naalis ang tao sa team."
+
+#: apps/orgs/team.py
+msgid "The invitation was cancelled."
+msgstr "Kinansela ang imbitasyon."
+
+#: apps/orgs/team.py
+msgid "You joined the team."
+msgstr "Sumali ka sa team."
+
+#: apps/orgs/team.py
+msgid "The invitation was declined."
+msgstr "Tinanggihan ang imbitasyon."
+
+#: apps/orgs/templates/orgs/_dash_biz_centre.html
+msgid "About your business"
+msgstr "Tungkol sa iyong negosyo"
+
+#: apps/orgs/templates/orgs/_dash_biz_centre.html
+msgid "Company name"
+msgstr "Pangalan ng kompanya"
+
+#: apps/orgs/templates/orgs/_dash_biz_centre.html
+msgid "Sponsorship plan"
+msgstr "Plano ng sponsorship"
+
+#: apps/orgs/templates/orgs/_dash_biz_centre.html
+msgid "No plan yet"
+msgstr "Wala pang plano"
+
+#: apps/orgs/templates/orgs/_dash_biz_left.html
+msgid "Sponsorship"
+msgstr "Sponsorship"
+
+#: apps/orgs/templates/orgs/_dash_biz_left.html
+msgid "A plan is a paid sponsorship of Better Volunteer."
+msgstr "Ang plano ay bayad na sponsorship sa Better Volunteer."
+
+#: apps/orgs/templates/orgs/_dash_biz_left.html
+msgid "Sponsorship options"
+msgstr "Mga opsyon sa sponsorship"
+
+#: apps/orgs/templates/orgs/_dash_biz_left.html
+msgid "Business profile"
+msgstr "Profile ng negosyo"
+
+#: apps/orgs/templates/orgs/_dash_biz_left.html
+msgid "Team"
+msgstr "Team"
+
+#: apps/orgs/templates/orgs/_dash_biz_right.html
+msgid "Calendar"
+msgstr "Kalendaryo"
+
+#: apps/orgs/templates/orgs/_dash_biz_right.html
+msgid "Days your business hosts or sponsors show a dot here."
+msgstr "Lalabas dito bilang tuldok ang mga araw na ino-host o sini-sponsor ng iyong negosyo."
+
+#: apps/orgs/templates/orgs/_dash_biz_right.html
+msgid "Invite staff to join us"
+msgstr "Imbitahan ang staff na sumali sa amin"
+
+#: apps/orgs/templates/orgs/_dash_day.html
+msgid "Signed up: %(count)s of %(capacity)s"
+msgstr "Nagpatala: %(count)s sa %(capacity)s"
+
+#: apps/orgs/templates/orgs/_dash_day.html
+msgid "Signed up: %(count)s"
+msgstr "Nagpatala: %(count)s"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Show us who you are"
+msgstr "Ipakita sa amin kung sino ka"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "We have your document and will review your registration. You can add another or take one back."
+msgstr "Natanggap na namin ang iyong dokumento at susuriin ang iyong rehistrasyon. Maaari kang magdagdag ng iba o bawiin ang isa."
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "See your documents"
+msgstr "Tingnan ang iyong mga dokumento"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "A church or public agency is in no nonprofit register. Add a document and we can review your registration."
+msgstr "Walang nakatalang simbahan o pampublikong ahensya sa anumang rehistro ng nonprofit. Magdagdag ng dokumento at maisasailalim namin sa pagsusuri ang iyong rehistrasyon."
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Add a document"
+msgstr "Magdagdag ng dokumento"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Today"
+msgstr "Ngayon"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Open the live check-in board"
+msgstr "Buksan ang live na check-in board"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "No volunteer day today."
+msgstr "Walang araw ng pagboboluntaryo ngayon."
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Coming up"
+msgstr "Paparating"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "See all volunteer days"
+msgstr "Tingnan ang lahat ng araw ng pagboboluntaryo"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "No volunteer day is planned yet."
+msgstr "Wala pang araw ng pagboboluntaryong nakaplano."
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Post your first volunteer day"
+msgstr "I-post ang iyong unang araw ng pagboboluntaryo"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Recently verified hours"
+msgstr "Mga kamakailang beripikadong oras"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Verified hours appear here once you confirm the first entry from a volunteer."
+msgstr "Lalabas dito ang mga beripikadong oras kapag kinumpirma mo ang unang entry ng isang boluntaryo."
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Verify hours"
+msgstr "I-beripika ang mga oras"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Your team"
+msgstr "Ang iyong team"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "See the team"
+msgstr "Tingnan ang team"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "People on the team: %(count)s"
+msgstr "Mga tao sa team: %(count)s"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Volunteer"
+msgstr "Boluntaryo"
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "Your hours"
+msgstr "Ang iyong mga oras"
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "Total Better Volunteer hours registered"
+msgstr "Kabuuang oras sa Better Volunteer na nairehistro"
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "Pending logged hours"
+msgstr "Mga naitalang oras na naghihintay"
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "You have overdue entries"
+msgstr "Mayroon kang mga entry na lampas na sa takdang panahon"
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "View overdue"
+msgstr "Tingnan ang mga lampas na sa takdang panahon"
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "Overdue: %(count)s"
+msgstr "Lampas na sa takdang panahon: %(count)s"
+
+#: apps/orgs/templates/orgs/_dash_np_right.html
+msgid "Add a volunteer day"
+msgstr "Magdagdag ng araw ng pagboboluntaryo"
+
+#: apps/orgs/templates/orgs/_dash_np_right.html
+msgid "Only owners, admins and coordinators can post or change volunteer days."
+msgstr "Mga may-ari, admin at coordinator lamang ang makapag-p-post o makapagbabago ng araw ng pagboboluntaryo."
+
+#: apps/orgs/templates/orgs/_dash_np_right.html
+msgid "You can post volunteer days once your organization is approved."
+msgstr "Maaari kang mag-post ng araw ng pagboboluntaryo kapag naaprubahan na ang iyong organisasyon."
+
+#: apps/orgs/templates/orgs/_dash_np_right.html
+msgid "List days from your own calendar"
+msgstr "Ilista ang mga araw mula sa sarili mong kalendaryo"
+
+#: apps/orgs/templates/orgs/_dash_np_right.html
+msgid "Categories"
+msgstr "Mga kategorya"
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "Edit your page"
+msgstr "I-edit ang iyong pahina"
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "Approved. Your page is public."
+msgstr "Naaprubahan. Pampubliko na ang iyong pahina."
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "Waiting for approval. We review every new organization; only your team can see your page until then."
+msgstr "Naghihintay ng pag-apruba. Sinusuri namin ang bawat bagong organisasyon; ang team mo lamang ang makakakita ng iyong pahina hanggang noon."
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "Not approved yet. Update your page and contact us to ask for another look."
+msgstr "Hindi pa naaprubahan. I-update ang iyong pahina at makipag-ugnayan sa amin para humiling ng ibang pagtingin."
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "This organization is closed."
+msgstr "Sarado na ang organisasyong ito."
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "Review your page"
+msgstr "Repasuhin ang iyong pahina"
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "View your public page"
+msgstr "Tingnan ang iyong pampublikong pahina"
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "Source: %(source)s"
+msgstr "Pinagmulan: %(source)s"
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "What happens next"
+msgstr "Ano ang susunod na mangyayari"
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "You registered"
+msgstr "Nagrehistro ka"
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "We review it"
+msgstr "Sinusuri namin ito"
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "A member of our team reads your registration. If you gave a register number, they check it against the official register."
+msgstr "Binabasa ng isang miyembro ng aming team ang iyong rehistrasyon. Kung nagbigay ka ng numero sa rehistro, sinusuri nila ito laban sa opisyal na rehistro."
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "Your page goes public"
+msgstr "Magiging pampubliko ang iyong pahina"
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "When we approve it, the message at the top of this page changes, your page is public and you can post volunteer days, once or every week."
+msgstr "Kapag naaprubahan namin ito, magbabago ang mensaheng nasa itaas ng pahinang ito, magiging pampubliko ang iyong pahina, at maaari kang mag-post ng mga araw ng pagboboluntaryo, minsan o linggu-linggo."
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "Invite your team while you wait"
+msgstr "Imbitahan ang iyong team habang naghihintay"
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "On %(day)s. Only your team can see your page until we decide."
+msgstr "Sa %(day)s. Ang team mo lamang ang makakakita ng iyong pahina hanggang makapagpasya kami."
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "We aimed to answer by %(day)s and it is taking longer. Your registration is still waiting, and nothing is lost."
+msgstr "Layunin naming sumagot bago ang %(day)s, at mas matagal ito. Naghihintay pa rin ang iyong rehistrasyon, at walang nawala."
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "We aim to answer by %(day)s."
+msgstr "Layunin naming sumagot bago ang %(day)s."
+
+#: apps/orgs/templates/orgs/_finder.html
+msgid "Type at least three letters of the name, or the whole number."
+msgstr "Mag-type ng hindi bababa sa tatlong letra ng pangalan, o ang buong numero."
+
+#: apps/orgs/templates/orgs/_finder.html
+msgid "Search"
+msgstr "Maghanap"
+
+#: apps/orgs/templates/orgs/_finder.html
+msgid "Name or %(number)s"
+msgstr "Pangalan o %(number)s"
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "We could not find that number"
+msgstr "Hindi namin mahanap ang numerong iyon"
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "We found this in the official register"
+msgstr "Nakita namin ito sa opisyal na rehistro"
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "The register lists it as not active"
+msgstr "Nakalista sa rehistro na hindi ito aktibo"
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "Source"
+msgstr "Pinagmulan"
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "A register may list a body as struck off, dissolved or winding up. You can still register; our team will look at it."
+msgstr "Maaaring nakalista sa rehistro ang isang katawan bilang binura, binuwag o nasa proseso ng pagsasara. Maaari ka pa ring magrehistro; titingnan ito ng aming team."
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "Use this name and city on our page"
+msgstr "Gamitin ang pangalan at lungsod na ito sa aming pahina"
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "Another organization has already registered with this number. You can still register: our team reviews both."
+msgstr "May ibang organisasyon nang nagrehistro gamit ang numerong ito. Maaari ka pa ring magrehistro: susuriin ng aming team ang dalawa."
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "A number alone does not show who you are. Our team still reviews every organization before its page is public."
+msgstr "Hindi sapat ang numero lamang para ipakita kung sino ka. Sinusuri pa rin ng aming team ang bawat organisasyon bago gawing pampubliko ang pahina nito."
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "We did not find %(name)s %(number)s in the list from %(source)s. Please look for a typing mistake. If the number is right (a new organization may not be listed yet), you can still register: our team reviews it by hand."
+msgstr "Hindi namin nakita ang %(name)s %(number)s sa listahan mula sa %(source)s. Mangyaring tingnan kung may maling pag-type. Kung tama ang numero (maaaring wala pa sa listahan ang bagong organisasyon), maaari ka pa ring magrehistro: susuriin ito ng aming team nang manu-mano."
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "From public records"
+msgstr "Mula sa mga pampublikong tala"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Sources:"
+msgstr "Mga pinagmulan:"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Mission"
+msgstr "Misyon"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Field of work"
+msgstr "Larangan ng gawain"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Programs"
+msgstr "Mga programa"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Address"
+msgstr "Address"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Phone"
+msgstr "Telepono"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Public contact"
+msgstr "Pampublikong contact"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Details come from public sources and may be out of date."
+msgstr "Galing sa mga pampublikong pinagmulan ang mga detalye at maaaring luma na."
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Do you work here? Claim this page to correct, replace or remove any of it."
+msgstr "Nagtatrabaho ka ba rito? Angkinin ang pahinang ito para itama, palitan o alisin ang alinman dito."
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Ask for removal"
+msgstr "Humiling ng pag-alis"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Logo of %(name)s"
+msgstr "Logo ni %(name)s"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Checked on %(date)s."
+msgstr "Sinuri noong %(date)s."
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Pictures were taken from %(host)s, the nonprofit’s own website."
+msgstr "Kinuha ang mga larawan mula sa %(host)s, ang sariling website ng nonprofit."
+
+#: apps/orgs/templates/orgs/banner.html
+msgid "Banner picture"
+msgstr "Larawan ng banner"
+
+#: apps/orgs/templates/orgs/banner.html
+msgid "A wide picture at the top of your public page. Use a picture you own or have the right to show, with no faces of people who did not agree to it. Everyone who opens your page can see it once the page is approved."
+msgstr "Malapad na larawan sa itaas ng iyong pampublikong pahina. Gumamit ng larawang pag-aari mo o may karapatan kang ipakita, na walang mukha ng taong hindi sumang-ayon dito. Makikita ito ng lahat ng magbubukas ng iyong pahina kapag naaprubahan na ito."
+
+#: apps/orgs/templates/orgs/banner.html
+msgid "Picture (wide, at least 800 pixels)"
+msgstr "Larawan (malapad, hindi bababa sa 800 pixel)"
+
+#: apps/orgs/templates/orgs/banner.html
+msgid "Save the banner"
+msgstr "I-save ang banner"
+
+#: apps/orgs/templates/orgs/banner.html
+msgid "Remove the banner"
+msgstr "Alisin ang banner"
+
+#: apps/orgs/templates/orgs/banner.html
+msgid "Only owners and admins can change this."
+msgstr "Mga may-ari at admin lamang ang makapagbabago nito."
+
+#: apps/orgs/templates/orgs/banner.html
+msgid "Back to your page settings"
+msgstr "Bumalik sa mga setting ng iyong pahina"
+
+#: apps/orgs/templates/orgs/banner.html
+msgid "See how your public page looks"
+msgstr "Tingnan kung paano lumilitaw ang iyong pampublikong pahina"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Browse nonprofits"
+msgstr "Mag-browse ng mga nonprofit"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Every organization in the official registers, by state or city."
+msgstr "Bawat organisasyon sa opisyal na mga rehistro, ayon sa estado o lungsod."
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Browse the registers"
+msgstr "Mag-browse ng mga rehistro"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Browse"
+msgstr "Mag-browse"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Where you are"
+msgstr "Nasaan ka"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "States"
+msgstr "Mga estado"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "First letter of the city"
+msgstr "Unang letra ng lungsod"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Jump to a letter"
+msgstr "Tumalon sa isang letra"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Cities"
+msgstr "Mga lungsod"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "That page took too long to load. Try again in a moment."
+msgstr "Masyadong matagal bago na-load ang pahinang iyon. Subukan muli sa sandaling ito."
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Pages"
+msgstr "Mga pahina"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Previous"
+msgstr "Nakaraan"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Next"
+msgstr "Susunod"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Rather search by name or register number?"
+msgstr "Mas gusto mo bang maghanap ayon sa pangalan o numero sa rehistro?"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Organizations listed in %(country)s"
+msgstr "Mga organisasyong nakalista sa %(country)s"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "%(total)s organizations from the official registers. Choose where to start, then a city, then the organization."
+msgstr "%(total)s organisasyon mula sa mga opisyal na rehistro. Pumili kung saan magsisimula, pagkatapos ay isang lungsod, at pagkatapos ang organisasyon."
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "%(count)s organizations here. Choose a city."
+msgstr "%(count)s organisasyon dito. Pumili ng lungsod."
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "%(count)s organizations in this city, in name order."
+msgstr "%(count)s organisasyon sa lungsod na ito, ayon sa pangalan."
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Showing %(first)s to %(last)s of %(count)s."
+msgstr "Ipinapakita ang %(first)s hanggang %(last)s sa %(count)s."
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Listed from the official registers: %(sources)s. Better Volunteer has not checked these entries."
+msgstr "Nakalista mula sa mga opisyal na rehistro: %(sources)s. Hindi pa sinusuri ng Better Volunteer ang mga entry na ito."
+
+#: apps/orgs/templates/orgs/dashboard.html
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "Your page"
+msgstr "Ang iyong pahina"
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "(until it is approved, only your team sees it)"
+msgstr "(hanggang maaprubahan, ang team mo lamang ang nakakakita nito)"
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "This is what people see on your public page. Changes show straight away once the page is approved."
+msgstr "Ito ang nakikita ng mga tao sa iyong pampublikong pahina. Agad lumilitaw ang mga pagbabago kapag naaprubahan na ang pahina."
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "Save"
+msgstr "I-save"
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "Only owners and admins can change this page."
+msgstr "Mga may-ari at admin lamang ang makapagbabago ng pahinang ito."
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "Choose the causes you serve"
+msgstr "Piliin ang mga adhikaing pinaglilingkuran mo"
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "Add or change your banner picture"
+msgstr "Magdagdag o magpalit ng larawan ng iyong banner"
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "Pictures and details copied from public sources"
+msgstr "Mga larawan at detalyeng kinopya mula sa mga pampublikong pinagmulan"
+
+#: apps/orgs/templates/orgs/find.html
+msgid "Find your nonprofit"
+msgstr "Hanapin ang iyong nonprofit"
+
+#: apps/orgs/templates/orgs/find.html
+msgid "Every nonprofit in the official registers is listed. Find yours and claim its page."
+msgstr "Nakalista ang bawat nonprofit sa mga opisyal na rehistro. Hanapin ang sa iyo at angkinin ang pahina nito."
+
+#: apps/orgs/templates/orgs/find.html
+msgid "For nonprofits"
+msgstr "Para sa mga nonprofit"
+
+#: apps/orgs/templates/orgs/find.html
+msgid "Every nonprofit in the official registers is already listed. Find yours, then claim its page."
+msgstr "Nakalista na ang bawat nonprofit sa mga opisyal na rehistro. Hanapin ang sa iyo, pagkatapos ay angkinin ang pahina nito."
+
+#: apps/orgs/templates/orgs/find.html
+msgid "Type at least three letters, or the whole register number."
+msgstr "Mag-type ng hindi bababa sa tatlong letra, o ang buong numero sa rehistro."
+
+#: apps/orgs/templates/orgs/find.html
+msgid "That search took too long. Try more of the name, or the register number."
+msgstr "Masyadong matagal ang paghahanap na iyon. Subukan ang mas maraming bahagi ng pangalan, o ang numero sa rehistro."
+
+#: apps/orgs/templates/orgs/find.html
+msgid "Showing the first 20. Add more of the name to narrow the list."
+msgstr "Ipinapakita ang unang 20. Magdagdag pa ng bahagi ng pangalan para paliitin ang listahan."
+
+#: apps/orgs/templates/orgs/find.html
+msgid "Nothing found"
+msgstr "Walang nakita"
+
+#: apps/orgs/templates/orgs/find.html
+msgid "Check the spelling, or try a shorter part of the name or the register number. A nonprofit that is not in the register can still register by hand."
+msgstr "Suriin ang spelling, o subukan ang mas maikling bahagi ng pangalan o numero sa rehistro. Maaari pa ring magrehistro nang manu-mano ang nonprofit na wala sa rehistro."
+
+#: apps/orgs/templates/orgs/find.html
+msgid "Register your nonprofit"
+msgstr "Irehistro ang iyong nonprofit"
+
+#: apps/orgs/templates/orgs/find.html
+msgid "The registers are not available yet"
+msgstr "Hindi pa available ang mga rehistro"
+
+#: apps/orgs/templates/orgs/find.html
+msgid "You can still register your nonprofit by hand. We review every new organization before its page is public."
+msgstr "Maaari mo pa ring irehistro nang manu-mano ang iyong nonprofit. Sinusuri namin ang bawat bagong organisasyon bago gawing pampubliko ang pahina nito."
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Copied details"
+msgstr "Mga kinopyang detalye"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Better Volunteer copied your address, phone, mission and programs from public registers, and your logo and cover picture from your own website. What you write on your page always comes first. You can replace the pictures, remove them, or withdraw everything copied."
+msgstr "Kinopya ng Better Volunteer ang iyong address, telepono, misyon at mga programa mula sa mga pampublikong rehistro, at ang iyong logo at cover na larawan mula sa sarili mong website. Laging nauuna ang isinulat mo sa iyong pahina. Maaari mong palitan ang mga larawan, alisin ang mga ito, o bawiin ang lahat ng kinopya."
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Everything copied is withdrawn: your page shows only what you wrote."
+msgstr "Binawi na ang lahat ng kinopya: ang iyong pahina ay nagpapakita lamang ng isinulat mo."
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Nothing copied is shown on your page."
+msgstr "Walang kinopyang ipinapakita sa iyong pahina."
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Replace a picture"
+msgstr "Palitan ang isang larawan"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Logo (a square picture works best)"
+msgstr "Logo (pinakamahusay ang parisukat na larawan)"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Save the logo"
+msgstr "I-save ang logo"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Cover picture (wide, at least 800 pixels)"
+msgstr "Larawan ng cover (malapad, hindi bababa sa 800 pixel)"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Save the cover picture"
+msgstr "I-save ang larawan ng cover"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Remove"
+msgstr "Alisin"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Remove the copied pictures"
+msgstr "Alisin ang mga kinopyang larawan"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Show the copied details again"
+msgstr "Ipakitang muli ang mga kinopyang detalye"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Withdraw everything copied"
+msgstr "Bawiin ang lahat ng kinopya"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "This nonprofit is listed from the official register and has not joined Better Volunteer yet."
+msgstr "Nakalista ang nonprofit na ito mula sa opisyal na rehistro at hindi pa sumasali sa Better Volunteer."
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "A claim is waiting for review"
+msgstr "May claim na naghihintay ng pagsusuri"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "Unclaimed"
+msgstr "Hindi pa inaangkin"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "I work here"
+msgstr "Nagtatrabaho ako rito"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "I volunteered here"
+msgstr "Nagboluntaryo ako rito"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "About this page"
+msgstr "Tungkol sa pahinang ito"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "This organization is listed from an official public list. It is not a member of Better Volunteer, so it has no volunteer days here and nobody can verify volunteer hours for it."
+msgstr "Nakalista ang organisasyong ito mula sa opisyal na pampublikong listahan. Hindi ito miyembro ng Better Volunteer, kaya walang araw ng pagboboluntaryo rito at walang makapagbeberipika ng oras ng pagboboluntaryo para dito."
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "This nonprofit is listed from the official register. It has not joined Better Volunteer yet, so it has no volunteer days here and nobody can verify volunteer hours for it."
+msgstr "Nakalista ang nonprofit na ito mula sa opisyal na rehistro. Hindi pa ito sumasali sa Better Volunteer, kaya walang araw ng pagboboluntaryo rito at walang makapagbeberipika ng oras ng pagboboluntaryo para dito."
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "If you volunteered here, choose “I volunteered here” to note your hours. Only you can see them, and they count toward nothing until this nonprofit joins and a team member verifies them."
+msgstr "Kung nagboluntaryo ka rito, piliin ang “Nagboluntaryo ako rito” para itala ang iyong mga oras. Ikaw lamang ang makakakita nito, at hindi ito mabibilang hanggang sumali ang nonprofit na ito at beripikahin ito ng isang miyembro ng team."
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "Someone has already asked to claim this page and we are reviewing it. If you work here too, ask them to invite you to the team."
+msgstr "May nagtanong na tungkol sa pag-angkin ng pahinang ito at kasalukuyan naming sinusuri ito. Kung nagtatrabaho ka rin dito, hilingin sa kanila na imbitahan ka sa team."
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "If you work here, choose “I work here”. We check the register and review every claim before the page is handed to you."
+msgstr "Kung nagtatrabaho ka rito, piliin ang “Nagtatrabaho ako rito”. Sinusuri namin ang rehistro at nirerepaso ang bawat claim bago ibigay sa iyo ang pahina."
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "Details"
+msgstr "Mga detalye"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "Location"
+msgstr "Lokasyon"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "Registry"
+msgstr "Rehistro"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "Search for another nonprofit"
+msgstr "Maghanap ng ibang nonprofit"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "%(kind)s (%(name)s ending %(last)s)"
+msgstr "%(kind)s (%(name)s na nagtatapos sa %(last)s)"
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Is this your organization?"
+msgstr "Ito ba ang iyong organisasyon?"
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Register your organization"
+msgstr "Irehistro ang iyong organisasyon"
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Yes, this is our organization"
+msgstr "Oo, ito ang aming organisasyon"
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Register anyway"
+msgstr "Magrehistro pa rin"
+
+#: apps/orgs/templates/orgs/new.html
+msgid "No, change the number"
+msgstr "Hindi, palitan ang numero"
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Tell us who you are. We review every new organization before its page is public. You become its owner and can invite your team afterwards."
+msgstr "Sabihin sa amin kung sino ka. Sinusuri namin ang bawat bagong organisasyon bago gawing pampubliko ang pahina nito. Ikaw ang magiging may-ari nito at maaari kang mag-imbita ng iyong team pagkatapos."
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Register"
+msgstr "Magrehistro"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Open the dashboard"
+msgstr "Buksan ang dashboard"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Upcoming volunteer days"
+msgstr "Mga paparating na araw ng pagboboluntaryo"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Only your team can see this page until it is approved."
+msgstr "Ang team mo lamang ang makakakita sa pahinang ito hanggang maaprubahan."
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Contact"
+msgstr "Makipag-ugnayan"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "No volunteer days are listed yet"
+msgstr "Wala pang nakalistang araw ng pagboboluntaryo"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "When this nonprofit posts a volunteer day, it appears here."
+msgstr "Kapag nag-post ng araw ng pagboboluntaryo ang nonprofit na ito, lalabas ito rito."
+
+#: apps/orgs/templates/orgs/page.html
+msgid "No rewards are on offer yet"
+msgstr "Wala pang gantimpalang inaalok"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "When this business thanks volunteers with a reward, it appears here."
+msgstr "Kapag nagpasalamat ang negosyong ito sa mga boluntaryo gamit ang gantimpala, lalabas ito rito."
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Find volunteer opportunities near you"
+msgstr "Maghanap ng mga oportunidad ng pagboboluntaryo malapit sa iyo"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Job openings"
+msgstr "Mga bakanteng trabaho"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Remote"
+msgstr "Remote"
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Churches and public agencies such as schools, libraries and parks are in no nonprofit register, so we ask for one document before we hand you the page. Only our review team can open it, and we delete it as soon as we have decided."
+msgstr "Ang mga simbahan at pampublikong ahensya gaya ng paaralan, aklatan at parke ay wala sa anumang rehistro ng nonprofit, kaya humihingi kami ng isang dokumento bago ibigay sa iyo ang pahina. Ang aming review team lamang ang makakabukas nito, at buburahin namin ito sa sandaling makapagpasya na kami."
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "For example a letter from the tax authority, from your denomination or district, or an official letter showing you act for the agency. Do not send identity cards, passports, bank details or anyone’s home address."
+msgstr "Halimbawa, liham mula sa awtoridad sa buwis, mula sa iyong denominasyon o distrito, o opisyal na liham na nagpapatunay na kumikilos ka para sa ahensya. Huwag magpadala ng identity card, pasaporte, detalye ng bangko o home address ng sinuman."
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Add the document"
+msgstr "Idagdag ang dokumento"
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Owners and admins add the documents. Ask one of them if something is still missing."
+msgstr "Ang mga may-ari at admin ang nagdaragdag ng mga dokumento. Magtanong sa isa sa kanila kung may kulang pa."
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Documents for the review"
+msgstr "Mga dokumento para sa pagsusuri"
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Deleted after the review"
+msgstr "Binubura pagkatapos ng pagsusuri"
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Take it back"
+msgstr "Bawiin"
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Nothing added yet."
+msgstr "Wala pang naidagdag."
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Add one above and we will look at your registration with it."
+msgstr "Magdagdag ng isa sa itaas at susuriin namin ang iyong rehistrasyon kasama nito."
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Back to your dashboard"
+msgstr "Bumalik sa iyong dashboard"
+
+#: apps/orgs/templates/orgs/removal.html
+msgid "Thank you. We read every request and hide the copied details of the page when it is right to."
+msgstr "Salamat. Binabasa namin ang bawat kahilingan at itinatago ang mga kinopyang detalye ng pahina kapag nararapat."
+
+#: apps/orgs/templates/orgs/removal.html
+msgid "Back to the page"
+msgstr "Bumalik sa pahina"
+
+#: apps/orgs/templates/orgs/removal.html
+msgid "Leave this field empty"
+msgstr "Iwanang walang laman ang field na ito"
+
+#: apps/orgs/templates/orgs/removal.html
+msgid "Send request"
+msgstr "Ipadala ang kahilingan"
+
+#: apps/orgs/templates/orgs/removal.html
+msgid "How we handle your data"
+msgstr "Paano namin hinahawakan ang iyong datos"
+
+#: apps/orgs/templates/orgs/removal.html
+msgid "The details on the page of %(name)s were copied from public sources. Tell us what should go. Staff decide; nothing is removed by this form alone. If you work here, claiming the page lets you correct or remove it yourself."
+msgstr "Ang mga detalye sa pahina ni %(name)s ay kinopya mula sa mga pampublikong pinagmulan. Sabihin sa amin kung ano ang dapat alisin. Ang staff ang nagpapasya; walang inaalis sa form na ito lamang. Kung nagtatrabaho ka rito, mababago o maaalis mo ito mismo sa pag-angkin ng pahina."
+
+#: apps/orgs/templates/orgs/team.html
+msgid "The people who run this organization. Invite someone by email, change their role or remove them."
+msgstr "Ang mga taong namamahala sa organisasyong ito. Mag-imbita ng isang tao sa pamamagitan ng email, palitan ang kanilang tungkulin o alisin sila."
+
+#: apps/orgs/templates/orgs/team.html
+msgid "The people who run this organization. Owners and admins manage the team."
+msgstr "Ang mga taong namamahala sa organisasyong ito. Pinamamahalaan ng mga may-ari at admin ang team."
+
+#: apps/orgs/templates/orgs/team.html
+msgid "People"
+msgstr "Mga tao"
+
+#: apps/orgs/templates/orgs/team.html
+msgid "You"
+msgstr "Ikaw"
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Change role"
+msgstr "Baguhin ang tungkulin"
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Leave the team"
+msgstr "Umalis sa team"
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Invite someone"
+msgstr "Mag-imbita ng isang tao"
+
+#: apps/orgs/templates/orgs/team.html
+msgid "They see the invitation after they log in with this email address."
+msgstr "Makikita nila ang imbitasyon pagkatapos nilang mag-log in gamit ang email address na ito."
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Send invitation"
+msgstr "Ipadala ang imbitasyon"
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Invitations waiting"
+msgstr "Mga imbitasyong naghihintay"
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Cancel invitation"
+msgstr "Kanselahin ang imbitasyon"
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Role of %(name)s"
+msgstr "Tungkulin ni %(name)s"
+
+#: apps/orgs/views.py
+msgid "Your organization is registered. Only your team can see its page until we approve it."
+msgstr "Nakarehistro na ang iyong organisasyon. Ang team mo lamang ang makakakita ng pahina nito hanggang maaprubahan namin ito."
+
+#: apps/orgs/views.py
+msgid "Your page was saved."
+msgstr "Na-save ang iyong pahina."

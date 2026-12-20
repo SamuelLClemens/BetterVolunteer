@@ -1,0 +1,218 @@
+#
+msgid ""
+msgstr ""
+"Language: tl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/safety/forms.py
+msgid "What is wrong?"
+msgstr "Ano ang mali?"
+
+#: apps/safety/forms.py
+msgid "Choose a reason"
+msgstr "Pumili ng dahilan"
+
+#: apps/safety/forms.py
+msgid "More detail (optional)"
+msgstr "Higit pang detalye (opsyonal)"
+
+#: apps/safety/hide.py
+msgid "Your profile"
+msgstr "Ang iyong profile"
+
+#: apps/safety/hide.py
+msgid "Your photo"
+msgstr "Ang iyong larawan"
+
+#: apps/safety/hide.py
+msgid "Your banner"
+msgstr "Ang iyong banner"
+
+#: apps/safety/hide.py
+msgid "Your picture"
+msgstr "Ang iyong larawan"
+
+#: apps/safety/hide.py
+msgid "Choose a reason from the list."
+msgstr "Pumili ng dahilan mula sa listahan."
+
+#: apps/safety/hide.py
+msgid "That item no longer exists."
+msgstr "Wala na ang item na iyon."
+
+#: apps/safety/notices.py
+msgid "Your profile was hidden from others"
+msgstr "Itinago sa iba ang iyong profile"
+
+#: apps/safety/notices.py
+msgid "Your photo was hidden from others"
+msgstr "Itinago sa iba ang iyong larawan"
+
+#: apps/safety/notices.py
+msgid "Your banner was hidden from others"
+msgstr "Itinago sa iba ang iyong banner"
+
+#: apps/safety/notices.py
+msgid "Your picture was hidden from others"
+msgstr "Itinago sa iba ang iyong larawan"
+
+#: apps/safety/notices.py
+msgid "Your profile is shown again"
+msgstr "Muling ipinapakita ang iyong profile"
+
+#: apps/safety/notices.py
+msgid "Your photo is shown again"
+msgstr "Muling ipinapakita ang iyong larawan"
+
+#: apps/safety/notices.py
+msgid "Your banner is shown again"
+msgstr "Muling ipinapakita ang iyong banner"
+
+#: apps/safety/notices.py
+msgid "Your picture is shown again"
+msgstr "Muling ipinapakita ang iyong larawan"
+
+#: apps/safety/notices.py
+msgid "Reason: %(reason)s. Only you can see it now. Open your profile to see what you can do."
+msgstr "Dahilan: %(reason)s. Ikaw lamang ang makakakita nito sa ngayon. Buksan ang iyong profile para makita ang maaari mong gawin."
+
+#: apps/safety/notices.py
+msgid "Our team showed it again. Who can see your profile still follows your own choice."
+msgstr "Muling ipinakita ito ng aming koponan. Ang makakakita ng iyong profile ay sumusunod pa rin sa sarili mong pagpili."
+
+#: apps/safety/notices.py
+msgid "Something of yours was hidden"
+msgstr "May itinago sa iyong bahagi"
+
+#: apps/safety/notices.py
+msgid "When our team hides your profile or a picture."
+msgstr "Kapag itinago ng aming koponan ang iyong profile o isang larawan."
+
+#: apps/safety/notices.py
+msgid "Something of yours was shown again"
+msgstr "May muling ipinakita sa iyong bahagi"
+
+#: apps/safety/notices.py
+msgid "When our team shows your profile or a picture again."
+msgstr "Kapag muling ipinakita ng aming koponan ang iyong profile o isang larawan."
+
+#: apps/safety/reports.py
+msgid "Choose a reason."
+msgstr "Pumili ng dahilan."
+
+#: apps/safety/restrictions.py
+msgid "You cannot post right now."
+msgstr "Hindi ka maaaring mag-post sa ngayon."
+
+#: apps/safety/restrictions.py
+msgid "Staff cannot limit themselves."
+msgstr "Hindi maaaring limitahan ng kawani ang kanilang sarili."
+
+#: apps/safety/templates/safety/_form.html
+msgid "Send report"
+msgstr "Ipadala ang ulat"
+
+#: apps/safety/templates/safety/_form.html
+msgid "Plain text, at most %(count)s characters. Do not add anyone's contact details."
+msgstr "Payak na teksto, hanggang %(count)s karakter. Huwag magdagdag ng contact details ng sinuman."
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "Hidden by our team"
+msgstr "Itinago ng aming koponan"
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "Only you can see it now. Nothing was deleted."
+msgstr "Ikaw lamang ang makakakita nito sa ngayon. Walang binura."
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "You can change what it shows, or make your profile private."
+msgstr "Maaari mong baguhin ang ipinapakita nito, o gawing pribado ang iyong profile."
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "%(what)s is hidden from others"
+msgstr "Itinago sa iba ang %(what)s"
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "Our team hid it. Reason: %(reason)s."
+msgstr "Itinago ito ng aming koponan. Dahilan: %(reason)s."
+
+#: apps/safety/templates/safety/_report_profile.html
+msgid "Report this profile"
+msgstr "Iulat ang profile na ito"
+
+#: apps/safety/templates/safety/_report_profile.html
+msgid "(you will be asked to log in first)"
+msgstr "(hihilingin sa iyong mag-log in muna)"
+
+#: apps/safety/templates/safety/report.html
+msgid "Safety"
+msgstr "Kaligtasan"
+
+#: apps/safety/templates/safety/report.html
+msgid "Tell us what is wrong. Our team reads every report we receive. The person you report is never told who reported."
+msgstr "Sabihin sa amin kung ano ang mali. Binabasa ng aming koponan ang bawat ulat na natatanggap namin. Hindi kailanman sasabihin sa taong iniulat kung sino ang nag-ulat."
+
+#: apps/safety/templates/safety/report.html
+msgid "Cancel and go back"
+msgstr "Kanselahin at bumalik"
+
+#: apps/safety/templates/safety/thanks.html
+msgid "Thank you"
+msgstr "Salamat"
+
+#: apps/safety/templates/safety/thanks.html
+msgid "Our team reads the reports we receive. The person you reported is never told who reported."
+msgstr "Binabasa ng aming koponan ang mga ulat na natatanggap namin. Hindi kailanman sasabihin sa taong iniulat mo kung sino ang nag-ulat."
+
+#: apps/safety/templates/safety/thanks.html
+msgid "Back to home"
+msgstr "Bumalik sa home"
+
+#: apps/safety/views.py
+msgid "You have sent the most reports we take in one day. Please try again tomorrow."
+msgstr "Nakapagpadala ka na ng pinakamaraming ulat na tinatanggap namin sa isang araw. Pakisubukang muli bukas."
+
+#: apps/safety/views.py
+msgid "Report this image"
+msgstr "Iulat ang larawang ito"
+
+#: data/safety.json
+msgid "Hateful, offensive or violent"
+msgstr "Mapoot, nakakasakit o marahas"
+
+#: data/safety.json
+msgid "Harassment or threats"
+msgstr "Panliligalig o pagbabanta"
+
+#: data/safety.json
+msgid "Shows someone's private information"
+msgstr "Nagpapakita ng pribadong impormasyon ng isang tao"
+
+#: data/safety.json
+msgid "Pretends to be another person or organization"
+msgstr "Nagkukunwaring ibang tao o organisasyon"
+
+#: data/safety.json
+msgid "Sexual or graphic content"
+msgstr "Sekswal o madahas na nilalaman"
+
+#: data/safety.json
+msgid "Spam or advertising"
+msgstr "Spam o patalastas"
+
+#: data/safety.json
+msgid "Something else"
+msgstr "Iba pa"
+
+#: data/safety.json
+msgid "It was hidden by mistake"
+msgstr "Nakatago ito nang hindi sinasadya"
+
+#: data/safety.json
+msgid "The owner changed it"
+msgstr "Binago ito ng may-ari"
+
+#: data/safety.json
+msgid "Our team looked again and it is fine"
+msgstr "Muling sinuri ng aming koponan at maayos naman ito"

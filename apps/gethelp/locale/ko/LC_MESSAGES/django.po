@@ -1,0 +1,535 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/gethelp/forms.py
+msgid "What it helps with"
+msgstr "지원 분야"
+
+#: apps/gethelp/forms.py
+msgid "Name of the service"
+msgstr "서비스 이름"
+
+#: apps/gethelp/forms.py
+msgid "For example: Weekly food pantry."
+msgstr "예: 주간 식품 나눔."
+
+#: apps/gethelp/forms.py
+msgid "What it offers"
+msgstr "제공 내용"
+
+#: apps/gethelp/forms.py
+msgid "Two or three plain sentences."
+msgstr "간단한 문장 두세 개로 작성하세요."
+
+#: apps/gethelp/forms.py
+msgid "Who can use it"
+msgstr "이용 대상"
+
+#: apps/gethelp/forms.py
+msgid "For example: Anyone who lives in the county."
+msgstr "예: 해당 군에 거주하는 누구나."
+
+#: apps/gethelp/forms.py
+msgid "Languages the service is offered in"
+msgstr "서비스 제공 언어"
+
+#: apps/gethelp/forms.py
+msgid "Accessibility"
+msgstr "접근성"
+
+#: apps/gethelp/forms.py
+msgid "Phone number"
+msgstr "전화번호"
+
+#: apps/gethelp/forms.py
+msgid "With the area code."
+msgstr "지역번호를 포함하세요."
+
+#: apps/gethelp/forms.py
+msgid "Email address"
+msgstr "이메일 주소"
+
+#: apps/gethelp/forms.py
+msgid "Web page of the service"
+msgstr "서비스 웹페이지"
+
+#: apps/gethelp/forms.py
+msgid "Starts with https://"
+msgstr "https://로 시작해야 합니다"
+
+#: apps/gethelp/forms.py
+msgid "Hours and how to come"
+msgstr "운영 시간과 방문 방법"
+
+#: apps/gethelp/forms.py
+msgid "A few words, for example: Tuesdays 9 to 12, no appointment."
+msgstr "간단히 작성하세요. 예: 화요일 9시부터 12시까지, 예약 불필요."
+
+#: apps/gethelp/forms.py
+msgid "Choose one"
+msgstr "하나 선택"
+
+#: apps/gethelp/listing.py
+msgid "From the nonprofit's public sources, not checked by Better Volunteer."
+msgstr "비영리단체의 공개 자료에서 가져왔으며, Better Volunteer가 확인하지 않았습니다."
+
+#: apps/gethelp/listing.py
+msgid "Listed by the nonprofit, not checked by Better Volunteer."
+msgstr "비영리단체가 게시했으며, Better Volunteer가 확인하지 않았습니다."
+
+#: apps/gethelp/listing.py
+msgid "Not updated for a long time. Check before you go."
+msgstr "오랫동안 업데이트되지 않았습니다. 방문 전에 확인해 주세요."
+
+#: apps/gethelp/manageviews.py
+msgid "Your service is saved."
+msgstr "서비스가 저장되었습니다."
+
+#: apps/gethelp/manageviews.py
+msgid "The service was removed."
+msgstr "서비스가 삭제되었습니다."
+
+#: apps/gethelp/models.py
+msgid "Listed by the nonprofit"
+msgstr "비영리단체가 등록한 정보"
+
+#: apps/gethelp/models.py
+msgid "From its public sources"
+msgstr "공개된 출처에서 가져온 정보"
+
+#: apps/gethelp/models.py
+msgid "Use a need from the list in data/gethelp.json."
+msgstr "data/gethelp.json 목록에 있는 필요 항목을 사용해 주세요."
+
+#: apps/gethelp/models.py
+msgid "Use only the language keys of data/gethelp.json."
+msgstr "data/gethelp.json의 언어 키만 사용해 주세요."
+
+#: apps/gethelp/models.py
+msgid "Use only the accessibility keys of data/gethelp.json."
+msgstr "data/gethelp.json의 접근성 키만 사용해 주세요."
+
+#: apps/gethelp/models.py
+msgid "Add the address of the public source."
+msgstr "공개 출처의 주소를 입력해 주세요."
+
+#: apps/gethelp/services.py
+msgid "Use at most %(n)s characters."
+msgstr "최대 %(n)s자까지 입력해 주세요."
+
+#: apps/gethelp/services.py
+msgid "Choose what the service helps with."
+msgstr "이 서비스가 돕는 분야를 선택해 주세요."
+
+#: apps/gethelp/services.py
+msgid "Give the service a name."
+msgstr "서비스 이름을 입력해 주세요."
+
+#: apps/gethelp/services.py
+msgid "Say what the service offers."
+msgstr "이 서비스가 제공하는 내용을 적어 주세요."
+
+#: apps/gethelp/services.py
+msgid "Choose languages from the list."
+msgstr "목록에서 언어를 선택해 주세요."
+
+#: apps/gethelp/services.py
+msgid "Choose accessibility marks from the list."
+msgstr "목록에서 접근성 표시를 선택해 주세요."
+
+#: apps/gethelp/services.py
+msgid "Write a full phone number, with the area code."
+msgstr "지역번호를 포함한 전체 전화번호를 입력해 주세요."
+
+#: apps/gethelp/services.py
+msgid "Write an email address that a person reads."
+msgstr "사람이 실제로 확인하는 이메일 주소를 입력해 주세요."
+
+#: apps/gethelp/services.py
+msgid "Write the address of a web page, for example https://example.org/help"
+msgstr "웹페이지 주소를 입력해 주세요. 예: https://example.org/help"
+
+#: apps/gethelp/services.py
+msgid "Add at least one way to reach you: a phone number, an email address, a web page or a few words."
+msgstr "연락 방법을 하나 이상 입력해 주세요: 전화번호, 이메일 주소, 웹페이지 또는 간단한 안내 문구."
+
+#: apps/gethelp/services.py
+msgid "Services cannot be listed on this page."
+msgstr "이 페이지에서는 서비스를 등록할 수 없습니다."
+
+#: apps/gethelp/services.py
+msgid "You can list services once your nonprofit is approved."
+msgstr "비영리단체가 승인되면 서비스를 등록할 수 있습니다."
+
+#: apps/gethelp/services.py
+msgid "Only an owner or an admin can change the services."
+msgstr "소유자 또는 관리자만 서비스를 변경할 수 있습니다."
+
+#: apps/gethelp/services.py
+msgid "You already list a service with this name."
+msgstr "이 이름의 서비스가 이미 등록되어 있습니다."
+
+#: apps/gethelp/services.py
+msgid "You can list up to %(n)s services. Remove one to add another."
+msgstr "서비스는 최대 %(n)s개까지 등록할 수 있습니다. 다른 서비스를 추가하려면 하나를 삭제해 주세요."
+
+#: apps/gethelp/services.py
+msgid "That service is not on your list."
+msgstr "그 서비스는 목록에 없습니다."
+
+#: apps/gethelp/templates/gethelp/_crisis.html
+msgid "In a crisis, talk to someone now"
+msgstr "위기 상황이라면 지금 누군가와 이야기하세요"
+
+#: apps/gethelp/templates/gethelp/_crisis.html
+msgid "If someone is in immediate danger, call your local emergency number."
+msgstr "누군가 즉각적인 위험에 처해 있다면 지역 긴급 전화번호로 신고해 주세요."
+
+#: apps/gethelp/templates/gethelp/_dash_link.html
+msgid "List your services"
+msgstr "서비스 등록하기"
+
+#: apps/gethelp/templates/gethelp/_dash_link.html
+msgid "Services you list: %(total)s"
+msgstr "등록한 서비스: %(total)s"
+
+#: apps/gethelp/templates/gethelp/_footer_link.html
+msgid "Get help"
+msgstr "도움 받기"
+
+#: apps/gethelp/templates/gethelp/_listing.html
+msgid "Languages"
+msgstr "언어"
+
+#: apps/gethelp/templates/gethelp/_listing.html
+msgid "How to reach them"
+msgstr "연락 방법"
+
+#: apps/gethelp/templates/gethelp/_listing.html
+msgid "Source"
+msgstr "출처"
+
+#: apps/gethelp/templates/gethelp/_listing.html
+msgid "Last updated %(day)s."
+msgstr "마지막 업데이트: %(day)s."
+
+#: apps/gethelp/templates/gethelp/_services.html
+msgid "Services"
+msgstr "서비스"
+
+#: apps/gethelp/templates/gethelp/_services.html
+msgid "This nonprofit lists these in its own words. Better Volunteer does not check them, so call before you go."
+msgstr "이 비영리단체가 직접 작성한 내용입니다. Better Volunteer는 이 내용을 확인하지 않으므로 방문 전에 전화로 문의해 주세요."
+
+#: apps/gethelp/templates/gethelp/_services.html
+msgid "Look for other help near you"
+msgstr "근처의 다른 도움 찾아보기"
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "Change a service"
+msgstr "서비스 변경하기"
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "List a service"
+msgstr "서비스 등록하기"
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "Back to your services"
+msgstr "내 서비스로 돌아가기"
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "Write only what you want the public to read, in your own words. Never type a confidential address, such as a shelter's: say how people reach you instead."
+msgstr "공개적으로 읽히기를 원하는 내용만 본인의 말로 작성해 주세요. 보호시설 주소처럼 비공개 주소는 절대 입력하지 마시고, 대신 사람들이 연락할 방법을 적어 주세요."
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "Save"
+msgstr "저장"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Services you list"
+msgstr "등록한 서비스"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Back to the dashboard"
+msgstr "대시보드로 돌아가기"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "See how your public page looks"
+msgstr "공개 페이지가 어떻게 보이는지 확인하세요"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "People read these on your public page. Write them in your own words: Better Volunteer does not check them and says so beside each one."
+msgstr "이 내용은 공개 페이지에서 사람들이 읽습니다. 본인의 말로 작성해 주세요. Better Volunteer는 이 내용을 확인하지 않으며, 각 항목 옆에 그 사실을 표시합니다."
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "They also appear in the Get help search."
+msgstr "이 내용은 도움 받기 검색에도 나타납니다."
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Staff copied this from your public sources. Change it to make it your own words."
+msgstr "운영팀이 공개 출처에서 이 내용을 옮겨 왔습니다. 본인의 표현으로 바꿔 주세요."
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Staff hid it: the public does not see it."
+msgstr "운영팀이 이 내용을 숨겼습니다. 대중에게는 보이지 않습니다."
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Change"
+msgstr "변경"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Remove"
+msgstr "삭제"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "No service is listed yet"
+msgstr "아직 등록된 서비스가 없습니다"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Say what your nonprofit offers, who can use it and how to reach you."
+msgstr "비영리단체가 제공하는 것, 이용할 수 있는 사람, 연락 방법을 적어 주세요."
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Only owners and admins can change the services."
+msgstr "소유자와 관리자만 서비스를 변경할 수 있습니다."
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "You can list up to %(limit)s services."
+msgstr "서비스는 최대 %(limit)s개까지 등록할 수 있습니다."
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Services that nonprofits list near you: food, housing, health care, legal help and more. Call before you go."
+msgstr "근처 비영리단체가 등록한 서비스: 식품, 주거, 의료, 법률 지원 등. 방문 전에 전화로 문의해 주세요."
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Find services that nonprofits list near you. They write their own listings and Better Volunteer does not check them, so call before you go."
+msgstr "근처 비영리단체가 등록한 서비스를 찾아보세요. 단체가 직접 작성한 내용이며 Better Volunteer는 확인하지 않으므로 방문 전에 전화로 문의해 주세요."
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "What do you need help with?"
+msgstr "어떤 도움이 필요하신가요?"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Anything"
+msgstr "전체"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Where?"
+msgstr "어디인가요?"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "All areas"
+msgstr "모든 지역"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Language and accessibility"
+msgstr "언어 및 접근성"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Language"
+msgstr "언어"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Any language"
+msgstr "모든 언어"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Show services"
+msgstr "서비스 보기"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Other places"
+msgstr "다른 곳"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "No service is listed for this yet"
+msgstr "아직 이 조건의 서비스가 없습니다"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Try another need or area, or leave the language and accessibility open."
+msgstr "다른 필요 항목이나 지역을 선택하시거나, 언어와 접근성 조건을 비워 두고 다시 찾아보세요."
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Choose what you need to see the services nonprofits list near you."
+msgstr "근처 비영리단체의 서비스를 보려면 필요한 도움을 선택해 주세요."
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "%(total)s service is listed."
+msgid_plural "%(total)s services are listed."
+msgstr[0] "%(total)s개의 서비스가 등록되어 있습니다."
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Showing the first %(shown)s. Choose a need, an area or a language to narrow the list."
+msgstr "처음 %(shown)s개를 표시합니다. 필요 항목, 지역 또는 언어를 선택해 목록을 좁혀 보세요."
+
+#: data/gethelp.json
+msgid "Food"
+msgstr "식품"
+
+#: data/gethelp.json
+msgid "Housing and shelter"
+msgstr "주거 및 쉼터"
+
+#: data/gethelp.json
+msgid "Health care"
+msgstr "의료"
+
+#: data/gethelp.json
+msgid "Mental health and counselling"
+msgstr "정신 건강 및 상담"
+
+#: data/gethelp.json
+msgid "Legal help"
+msgstr "법률 지원"
+
+#: data/gethelp.json
+msgid "Money, bills and benefits"
+msgstr "돈, 공과금 및 복지 혜택"
+
+#: data/gethelp.json
+msgid "Jobs and training"
+msgstr "일자리 및 직업훈련"
+
+#: data/gethelp.json
+msgid "Children and families"
+msgstr "아동 및 가족"
+
+#: data/gethelp.json
+msgid "Older adults"
+msgstr "어르신"
+
+#: data/gethelp.json
+msgid "Disability support"
+msgstr "장애인 지원"
+
+#: data/gethelp.json
+msgid "Newcomers and refugees"
+msgstr "새로 온 이주민 및 난민"
+
+#: data/gethelp.json
+msgid "Safety and abuse"
+msgstr "안전 및 학대 피해"
+
+#: data/gethelp.json
+msgid "Learning and school help"
+msgstr "학습 및 학교생활 지원"
+
+#: data/gethelp.json
+msgid "Clothing and household items"
+msgstr "의류 및 생활용품"
+
+#: data/gethelp.json
+msgid "English"
+msgstr "영어"
+
+#: data/gethelp.json
+msgid "Spanish"
+msgstr "스페인어"
+
+#: data/gethelp.json
+msgid "Hebrew"
+msgstr "히브리어"
+
+#: data/gethelp.json
+msgid "Arabic"
+msgstr "아랍어"
+
+#: data/gethelp.json
+msgid "Russian"
+msgstr "러시아어"
+
+#: data/gethelp.json
+msgid "French"
+msgstr "프랑스어"
+
+#: data/gethelp.json
+msgid "Portuguese"
+msgstr "포르투갈어"
+
+#: data/gethelp.json
+msgid "Chinese"
+msgstr "중국어"
+
+#: data/gethelp.json
+msgid "Hindi"
+msgstr "힌디어"
+
+#: data/gethelp.json
+msgid "Vietnamese"
+msgstr "베트남어"
+
+#: data/gethelp.json
+msgid "Korean"
+msgstr "한국어"
+
+#: data/gethelp.json
+msgid "Tagalog"
+msgstr "타갈로그어"
+
+#: data/gethelp.json
+msgid "Haitian Creole"
+msgstr "아이티 크리올어"
+
+#: data/gethelp.json
+msgid "Amharic"
+msgstr "암하라어"
+
+#: data/gethelp.json
+msgid "Ukrainian"
+msgstr "우크라이나어"
+
+#: data/gethelp.json
+msgid "Yiddish"
+msgstr "이디시어"
+
+#: data/gethelp.json
+msgid "Wheelchair accessible"
+msgstr "휠체어 이용 가능"
+
+#: data/gethelp.json
+msgid "Sign language"
+msgstr "수어"
+
+#: data/gethelp.json
+msgid "Interpreter on request"
+msgstr "요청 시 통역 제공"
+
+#: data/gethelp.json
+msgid "Large print or braille"
+msgstr "큰 글씨 또는 점자"
+
+#: data/gethelp.json
+msgid "Hearing loop"
+msgstr "청각 보조 루프"
+
+#: data/gethelp.json
+msgid "Quiet or low-sensory space"
+msgstr "조용하거나 자극이 적은 공간"
+
+#: data/gethelp.json
+msgid "By phone or online"
+msgstr "전화 또는 온라인으로"
+
+#: data/gethelp.json
+msgid "Near public transport"
+msgstr "대중교통 근처"
+
+#: data/gethelp.json
+msgid "988 Suicide & Crisis Lifeline"
+msgstr "988 Suicide & Crisis Lifeline"
+
+#: data/gethelp.json
+msgid "Call or text 988 for support in a crisis."
+msgstr "위기 상황에서 도움이 필요하면 988번으로 전화하거나 문자를 보내 주세요."
+
+#: data/gethelp.json
+msgid "ERAN, emotional first aid"
+msgstr "ERAN, 정서적 응급처치"
+
+#: data/gethelp.json
+msgid "Call 1201 for emotional support in a crisis."
+msgstr "위기 상황에서 정서적 지원이 필요하면 1201번으로 전화해 주세요."

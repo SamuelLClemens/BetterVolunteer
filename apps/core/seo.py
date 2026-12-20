@@ -23,6 +23,11 @@ LOCALES = {
     "de": "de_DE",
     "zh-hans": "zh_CN",
     "hi": "hi_IN",
+    "vi": "vi_VN",
+    "tl": "tl_PH",
+    "ko": "ko_KR",
+    "uk": "uk_UA",
+    "am": "am_ET",
 }
 # What search engines are asked to keep out. `*` is any text, so one line covers every language prefix (/en/admin/, /he/admin/, ...).
 # A listed unclaimed page is also noindex in its own headers (docs/LAUNCH.md D6); the line saves the crawl of a million register entries.

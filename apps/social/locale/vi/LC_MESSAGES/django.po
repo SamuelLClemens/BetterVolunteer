@@ -1,0 +1,262 @@
+#
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/social/invite.py
+msgid "I use Better Volunteer to log my volunteer hours. You are welcome to join: %(url)s"
+msgstr "Tôi dùng Better Volunteer để ghi lại giờ tình nguyện của mình. Rất hoan nghênh bạn tham gia: %(url)s"
+
+#: apps/social/meet.py
+msgid "A Better Volunteer"
+msgstr "Một Better Volunteer"
+
+#: apps/social/services.py
+msgid "You follow as many people as is allowed. Stop following someone to follow another."
+msgstr "Bạn theo dõi số người tối đa được phép. Hãy bỏ theo dõi ai đó để theo dõi người khác."
+
+#: apps/social/templates/social/_following.html
+msgid "People you follow"
+msgstr "Những người bạn theo dõi"
+
+#: apps/social/templates/social/_following.html
+msgid "Turn the switch on to follow people. Anyone you already follow is kept and returns here."
+msgstr "Bật công tắc để theo dõi mọi người. Những người bạn đã theo dõi sẽ được giữ lại và hiển thị lại tại đây."
+
+#: apps/social/templates/social/_following.html
+msgid "You are not following anyone yet"
+msgstr "Bạn chưa theo dõi ai"
+
+#: apps/social/templates/social/_following.html
+msgid "Choose Follow beside someone you may have met."
+msgstr "Chọn Theo dõi bên cạnh một người mà bạn có thể đã gặp."
+
+#: apps/social/templates/social/_following.html
+msgid "People following you: %(count)s"
+msgstr "Số người đang theo dõi bạn: %(count)s"
+
+#: apps/social/templates/social/_invite.html
+msgid "Invite a friend"
+msgstr "Mời một người bạn"
+
+#: apps/social/templates/social/_invite.html
+msgid "Send this from your own phone. We never read your contacts, and the message holds no name or hours of yours."
+msgstr "Hãy gửi tin này từ điện thoại của bạn. Chúng tôi không bao giờ đọc danh bạ của bạn, và tin nhắn không chứa tên hay giờ tình nguyện của bạn."
+
+#: apps/social/templates/social/_invite.html
+msgid "Send by WhatsApp"
+msgstr "Gửi qua WhatsApp"
+
+#: apps/social/templates/social/_invite.html
+msgid "Send by text message"
+msgstr "Gửi qua tin nhắn văn bản"
+
+#: apps/social/templates/social/_invite.html
+msgid "Your invite link"
+msgstr "Liên kết mời của bạn"
+
+#: apps/social/templates/social/_invite.html
+msgid "While Better Volunteer is open by invitation, a friend can join only if their email address is on the invitation list."
+msgstr "Khi Better Volunteer đang mở theo lời mời, bạn bè chỉ có thể tham gia nếu địa chỉ email của họ có trong danh sách mời."
+
+#: apps/social/templates/social/_invite.html
+msgid "A friend who is not on it can join the waiting list."
+msgstr "Bạn bè chưa có tên trong danh sách có thể tham gia danh sách chờ."
+
+#: apps/social/templates/social/_invite.html
+msgid "Friends who joined with your link: %(count)s"
+msgstr "Bạn bè đã tham gia qua liên kết của bạn: %(count)s"
+
+#: apps/social/templates/social/_met.html
+msgid "People you may have met"
+msgstr "Những người bạn có thể đã gặp"
+
+#: apps/social/templates/social/_met.html
+msgid "Turn on to see who you volunteered beside"
+msgstr "Bật để xem bạn đã tình nguyện cùng ai"
+
+#: apps/social/templates/social/_met.html
+msgid "Suggestions stay hidden until you choose."
+msgstr "Các gợi ý vẫn được ẩn cho đến khi bạn chọn."
+
+#: apps/social/templates/social/_met.html
+msgid "Go to the switch"
+msgstr "Đi tới công tắc"
+
+#: apps/social/templates/social/_met.html
+msgid "You and each person below had hours verified on the same volunteer day, and you both have this turned on."
+msgstr "Bạn và mỗi người dưới đây đều có giờ đã xác nhận trong cùng một ngày tình nguyện, và cả hai đều đã bật tính năng này."
+
+#: apps/social/templates/social/_met.html
+msgid "No one to suggest yet"
+msgstr "Chưa có ai để gợi ý"
+
+#: apps/social/templates/social/_met.html
+msgid "After a volunteer day beside someone who also has this turned on, and once your hours are verified, they appear here."
+msgstr "Sau một ngày tình nguyện cùng người cũng đã bật tính năng này, và khi giờ của bạn đã được xác nhận, họ sẽ xuất hiện tại đây."
+
+#: apps/social/templates/social/_met.html
+msgid "Find a volunteer day"
+msgstr "Tìm một ngày tình nguyện"
+
+#: apps/social/templates/social/_met.html
+msgid "People you hid: %(count)s"
+msgstr "Số người bạn đã ẩn: %(count)s"
+
+#: apps/social/templates/social/_optin.html
+msgid "Let people find you"
+msgstr "Cho phép mọi người tìm thấy bạn"
+
+#: apps/social/templates/social/_optin.html
+msgid "On"
+msgstr "Bật"
+
+#: apps/social/templates/social/_optin.html
+msgid "People you volunteered beside can see your name and fruit level, if they have this on too."
+msgstr "Những người bạn từng tình nguyện cùng có thể thấy tên và cấp độ trái cây của bạn, nếu họ cũng bật tính năng này."
+
+#: apps/social/templates/social/_optin.html
+msgid "Turn off"
+msgstr "Tắt"
+
+#: apps/social/templates/social/_optin.html
+msgid "Off"
+msgstr "Tắt"
+
+#: apps/social/templates/social/_optin.html
+msgid "Nobody can see you, and you see nobody, until you turn this on."
+msgstr "Không ai thấy bạn, và bạn không thấy ai, cho đến khi bạn bật tính năng này."
+
+#: apps/social/templates/social/_optin.html
+msgid "Let people I volunteered beside find me"
+msgstr "Cho phép những người tôi từng tình nguyện cùng tìm thấy tôi"
+
+#: apps/social/templates/social/_optin.html
+msgid "Two people appear to each other only when both have this on and both had hours verified on the same volunteer day. They see your name and fruit level. They never see your email address, which nonprofit, the date or the place. Turn it off at any time: you disappear at once, and what you follow is kept."
+msgstr "Hai người chỉ xuất hiện với nhau khi cả hai đều bật tính năng này và cả hai đều có giờ đã xác nhận trong cùng một ngày tình nguyện. Họ thấy tên và cấp độ trái cây của bạn. Họ không bao giờ thấy địa chỉ email, tổ chức phi lợi nhuận nào, ngày hay địa điểm của bạn. Bạn có thể tắt bất cứ lúc nào: bạn biến mất ngay lập tức, và danh sách bạn theo dõi vẫn được giữ lại."
+
+#: apps/social/templates/social/_person.html
+msgid "Follow"
+msgstr "Theo dõi"
+
+#: apps/social/templates/social/_person.html
+msgid "Not now"
+msgstr "Để sau"
+
+#: apps/social/templates/social/_person.html
+msgid "Stop following"
+msgstr "Bỏ theo dõi"
+
+#: apps/social/templates/social/_person.html
+msgid "Show again"
+msgstr "Hiển thị lại"
+
+#: apps/social/templates/social/_person.html
+msgid "Ask to connect"
+msgstr "Yêu cầu kết nối"
+
+#: apps/social/templates/social/_person.html
+msgid "View profile"
+msgstr "Xem hồ sơ"
+
+#: apps/social/templates/social/_wa_invite.html
+msgid "Invite a friend to this day"
+msgstr "Mời một người bạn tham gia ngày này"
+
+#: apps/social/templates/social/_wa_invite.html
+msgid "Invite a friend to Better Volunteer"
+msgstr "Mời một người bạn tham gia Better Volunteer"
+
+#: apps/social/templates/social/_wa_invite.html
+msgid "This opens your own WhatsApp with a message ready to send. We never read your contacts or send anything for you."
+msgstr "Thao tác này mở WhatsApp của chính bạn với một tin nhắn sẵn sàng gửi. Chúng tôi không bao giờ đọc danh bạ của bạn hay gửi bất cứ thứ gì thay bạn."
+
+#: apps/social/templates/social/_wa_invite.html
+msgid "Invite via WhatsApp"
+msgstr "Mời qua WhatsApp"
+
+#: apps/social/templates/social/invite.html
+msgid "You are invited"
+msgstr "Bạn được mời"
+
+#: apps/social/templates/social/invite.html
+msgid "Better Volunteer"
+msgstr "Better Volunteer"
+
+#: apps/social/templates/social/invite.html
+msgid "You are invited to Better Volunteer"
+msgstr "Bạn được mời tham gia Better Volunteer"
+
+#: apps/social/templates/social/invite.html
+msgid "Volunteers here log their hours, checked by location, a QR code or the organizer, and climb 20 fruit levels."
+msgstr "Các tình nguyện viên tại đây ghi lại giờ của họ, được kiểm tra bằng vị trí, mã QR hoặc người tổ chức, và leo lên 20 cấp độ trái cây."
+
+#: apps/social/templates/social/invite.html
+msgid "You are already a member."
+msgstr "Bạn đã là thành viên."
+
+#: apps/social/templates/social/invite.html
+msgid "Go to my home"
+msgstr "Đi tới trang chủ của tôi"
+
+#: apps/social/templates/social/invite.html
+msgid "Join"
+msgstr "Tham gia"
+
+#: apps/social/templates/social/invite.html
+msgid "Log in"
+msgstr "Đăng nhập"
+
+#: apps/social/templates/social/invite.html
+msgid "Better Volunteer is open by invitation: you can join if your email address is on the invitation list."
+msgstr "Better Volunteer đang mở theo lời mời: bạn có thể tham gia nếu địa chỉ email của bạn có trong danh sách mời."
+
+#: apps/social/templates/social/people.html
+msgid "People"
+msgstr "Người"
+
+#: apps/social/templates/social/people.html
+msgid "Community"
+msgstr "Cộng đồng"
+
+#: apps/social/templates/social/people.html
+msgid "Meet the neighbours you volunteered beside, follow the ones you want to stay in touch with, and invite a friend. It is private until you choose."
+msgstr "Kết nối với những người hàng xóm bạn từng tình nguyện cùng, theo dõi những người bạn muốn giữ liên lạc, và mời một người bạn. Mọi thứ là riêng tư cho đến khi bạn chọn khác."
+
+#: apps/social/views.py
+msgid "Choose whether people you volunteered beside can find you."
+msgstr "Chọn xem những người bạn từng tình nguyện cùng có thể tìm thấy bạn hay không."
+
+#: apps/social/views.py
+msgid "Done. People you volunteered beside can now find you."
+msgstr "Xong. Những người bạn từng tình nguyện cùng giờ đã có thể tìm thấy bạn."
+
+#: apps/social/views.py
+msgid "Done. Nobody can find you now. What you follow and hid is kept for when you turn it on."
+msgstr "Xong. Hiện không ai có thể tìm thấy bạn. Danh sách bạn theo dõi và đã ẩn được giữ lại để dùng khi bạn bật lại."
+
+#: apps/social/views.py
+msgid "You now follow them."
+msgstr "Bạn đã theo dõi họ."
+
+#: apps/social/views.py
+msgid "You stopped following them."
+msgstr "Bạn đã bỏ theo dõi họ."
+
+#: apps/social/views.py
+msgid "Hidden. You can show them again below."
+msgstr "Đã ẩn. Bạn có thể hiển thị lại họ bên dưới."
+
+#: apps/social/views.py
+msgid "They can appear in your suggestions again."
+msgstr "Họ có thể xuất hiện lại trong gợi ý của bạn."
+
+#: apps/social/wa.py
+msgid "Better Volunteer helps people find volunteer days and keep track of their hours. You are welcome to join: %(url)s"
+msgstr "Better Volunteer giúp mọi người tìm ngày tình nguyện và theo dõi giờ của họ. Rất hoan nghênh bạn tham gia: %(url)s"
+
+#: apps/social/wa.py
+msgid "There is a volunteer day on Better Volunteer that you might like: %(title)s. See it and sign up: %(url)s"
+msgstr "Có một ngày tình nguyện trên Better Volunteer mà bạn có thể thích: %(title)s. Xem và đăng ký tại: %(url)s"

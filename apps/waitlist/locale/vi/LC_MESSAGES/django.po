@@ -1,0 +1,274 @@
+#
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/waitlist/forms.py
+msgid "I agree that Better Volunteer keeps these answers and emails me to confirm my place and, later, to tell me when I can join. I can remove my address at any time."
+msgstr "Tôi đồng ý để Better Volunteer lưu các câu trả lời này và gửi email cho tôi để xác nhận chỗ của tôi và sau này báo khi tôi có thể tham gia. Tôi có thể xóa địa chỉ của mình bất cứ lúc nào."
+
+#: apps/waitlist/forms.py
+msgid "Choose a country"
+msgstr "Chọn một quốc gia"
+
+#: apps/waitlist/forms.py
+msgid "Email address"
+msgstr "Địa chỉ email"
+
+#: apps/waitlist/forms.py
+msgid "I am joining as"
+msgstr "Tôi tham gia với tư cách"
+
+#: apps/waitlist/forms.py
+msgid "Country"
+msgstr "Quốc gia"
+
+#: apps/waitlist/forms.py
+msgid "Preferred language"
+msgstr "Ngôn ngữ ưu tiên"
+
+#: apps/waitlist/forms.py
+msgid "City (optional)"
+msgstr "Thành phố (không bắt buộc)"
+
+#: apps/waitlist/forms.py
+msgid "Organisation name (optional)"
+msgstr "Tên tổ chức (không bắt buộc)"
+
+#: apps/waitlist/forms.py
+msgid "Register number (optional)"
+msgstr "Số đăng ký (không bắt buộc)"
+
+#: apps/waitlist/forms.py
+msgid "For a nonprofit or business: its number in the official register."
+msgstr "Đối với tổ chức phi lợi nhuận hoặc doanh nghiệp: số của họ trong sổ đăng ký chính thức."
+
+#: apps/waitlist/forms.py
+msgid "Please tick the box so that we may email you."
+msgstr "Hãy đánh dấu ô để chúng tôi có thể gửi email cho bạn."
+
+#: apps/waitlist/forms.py
+msgid "Business name"
+msgstr "Tên doanh nghiệp"
+
+#: apps/waitlist/forms.py
+msgid "What you sell"
+msgstr "Bạn bán gì"
+
+#: apps/waitlist/forms.py
+msgid "Choose a category"
+msgstr "Chọn một danh mục"
+
+#: apps/waitlist/forms.py
+msgid "City"
+msgstr "Thành phố"
+
+#: apps/waitlist/invites.py
+msgid "You can join Better Volunteer now"
+msgstr "Bạn có thể tham gia Better Volunteer ngay bây giờ"
+
+#: apps/waitlist/mail.py
+msgid "Confirm your place on the waiting list"
+msgstr "Xác nhận chỗ của bạn trong danh sách chờ"
+
+#: apps/waitlist/models.py
+msgid "Israel"
+msgstr "Israel"
+
+#: apps/waitlist/models.py
+msgid "United States"
+msgstr "Hoa Kỳ"
+
+#: apps/waitlist/models.py
+msgid "Another country"
+msgstr "Quốc gia khác"
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "What we keep"
+msgstr "Những gì chúng tôi lưu"
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "Your email address, your answers above, and when you agreed to the wording."
+msgstr "Địa chỉ email của bạn, các câu trả lời ở trên, và thời điểm bạn đồng ý với nội dung."
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "No IP address is stored with your entry."
+msgstr "Không có địa chỉ IP nào được lưu cùng với mục của bạn."
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "You can remove your address at any time."
+msgstr "Bạn có thể xóa địa chỉ của mình bất cứ lúc nào."
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "We send one email with a link. If you do not confirm within %(days)s days, your entry is deleted."
+msgstr "Chúng tôi gửi một email có liên kết. Nếu bạn không xác nhận trong vòng %(days)s ngày, mục của bạn sẽ bị xóa."
+
+#: apps/waitlist/templates/waitlist/_offer.html
+msgid "Not invited yet?"
+msgstr "Chưa được mời?"
+
+#: apps/waitlist/templates/waitlist/_offer.html
+msgid "Join the waiting list"
+msgstr "Tham gia danh sách chờ"
+
+#: apps/waitlist/templates/waitlist/_offer.html
+msgid "Join the waiting list with this address"
+msgstr "Tham gia danh sách chờ bằng địa chỉ này"
+
+#: apps/waitlist/templates/waitlist/_partner_form.html
+msgid "Leave this field empty"
+msgstr "Để trống trường này"
+
+#: apps/waitlist/templates/waitlist/_partner_form.html
+msgid "Become a founding partner"
+msgstr "Trở thành đối tác sáng lập"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "Confirm your place"
+msgstr "Xác nhận chỗ của bạn"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "You are on the list"
+msgstr "Bạn đã có trong danh sách"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "Back to the home page"
+msgstr "Quay lại trang chủ"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "Yes, keep me on the list"
+msgstr "Có, giữ tôi trong danh sách"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "If you did not ask for this, close the page: nothing happens until you press the button, and an unconfirmed entry is deleted."
+msgstr "Nếu bạn không yêu cầu việc này, hãy đóng trang: không có gì xảy ra cho đến khi bạn nhấn nút, và mục chưa xác nhận sẽ bị xóa."
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "<strong>%(email)s</strong> is confirmed. We will email you when there is room for you."
+msgstr "<strong>%(email)s</strong> đã được xác nhận. Chúng tôi sẽ gửi email cho bạn khi có chỗ."
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "Confirm that <strong>%(email)s</strong> should stay on the Better Volunteer waiting list?"
+msgstr "Xác nhận rằng <strong>%(email)s</strong> nên ở lại danh sách chờ của Better Volunteer?"
+
+#: apps/waitlist/templates/waitlist/email/confirm.txt
+msgid "You asked to join the Better Volunteer waiting list."
+msgstr "Bạn đã yêu cầu tham gia danh sách chờ của Better Volunteer."
+
+#: apps/waitlist/templates/waitlist/email/confirm.txt
+msgid "Open this link and press the button to confirm your place:"
+msgstr "Mở liên kết này và nhấn nút để xác nhận chỗ của bạn:"
+
+#: apps/waitlist/templates/waitlist/email/confirm.txt
+msgid "If you did not ask for this, ignore this email: an unconfirmed entry is deleted automatically. To remove your address now, go to:"
+msgstr "Nếu bạn không yêu cầu việc này, hãy bỏ qua email này: mục chưa xác nhận sẽ bị xóa tự động. Để xóa địa chỉ của bạn ngay bây giờ, hãy vào:"
+
+#: apps/waitlist/templates/waitlist/email/confirm.txt
+msgid "Better Volunteer"
+msgstr "Better Volunteer"
+
+#: apps/waitlist/templates/waitlist/email/invite.txt
+msgid "You asked to join the Better Volunteer waiting list, and there is now room for you."
+msgstr "Bạn đã yêu cầu tham gia danh sách chờ của Better Volunteer, và bây giờ đã có chỗ cho bạn."
+
+#: apps/waitlist/templates/waitlist/email/invite.txt
+msgid "Open this link to join. It is made for your address only:"
+msgstr "Mở liên kết này để tham gia. Liên kết chỉ dành cho địa chỉ của bạn:"
+
+#: apps/waitlist/templates/waitlist/email/invite.txt
+msgid "The link works for %(days)s days. After that you stay on the waiting list and can be invited again."
+msgstr "Liên kết hoạt động trong %(days)s ngày. Sau đó bạn vẫn ở trong danh sách chờ và có thể được mời lại."
+
+#: apps/waitlist/templates/waitlist/invalid.html
+msgid "Confirmation link"
+msgstr "Liên kết xác nhận"
+
+#: apps/waitlist/templates/waitlist/invalid.html
+msgid "This link no longer works"
+msgstr "Liên kết này không còn hoạt động"
+
+#: apps/waitlist/templates/waitlist/invalid.html
+msgid "The entry was removed, or it was not confirmed in time and was deleted. You can join the waiting list again."
+msgstr "Mục đã bị xóa, hoặc không được xác nhận kịp thời và đã bị xóa. Bạn có thể tham gia danh sách chờ lại."
+
+#: apps/waitlist/templates/waitlist/invite_expired.html
+msgid "Invitation link"
+msgstr "Liên kết mời"
+
+#: apps/waitlist/templates/waitlist/invite_expired.html
+msgid "This invitation link no longer works"
+msgstr "Liên kết mời này không còn hoạt động"
+
+#: apps/waitlist/templates/waitlist/invite_expired.html
+msgid "Invitation links work for a limited time. If you are still on the waiting list, you stay on it, and we will invite you again when there is room."
+msgstr "Liên kết mời chỉ hoạt động trong một thời gian giới hạn. Nếu bạn vẫn ở trong danh sách chờ, bạn vẫn ở đó, và chúng tôi sẽ mời bạn lại khi có chỗ."
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "Join the list"
+msgstr "Tham gia danh sách"
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "Already invited?"
+msgstr "Đã được mời?"
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "Join Better Volunteer"
+msgstr "Tham gia Better Volunteer"
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "We are opening in %(site_country)s a few spots at a time. Leave your email, and we will invite you as soon as there is room."
+msgstr "Chúng tôi đang mở tại %(site_country)s từng chút một. Hãy để lại email, và chúng tôi sẽ mời bạn ngay khi có chỗ."
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "%(total)s people are on the list"
+msgstr "Có %(total)s người trong danh sách"
+
+#: apps/waitlist/templates/waitlist/partner.html
+msgid "Tell us about your business. We will invite you when there is room for you."
+msgstr "Hãy cho chúng tôi biết về doanh nghiệp của bạn. Chúng tôi sẽ mời bạn khi có chỗ cho bạn."
+
+#: apps/waitlist/templates/waitlist/partner.html
+msgid "Back to the business page"
+msgstr "Quay lại trang doanh nghiệp"
+
+#: apps/waitlist/templates/waitlist/remove.html
+msgid "Remove your address"
+msgstr "Xóa địa chỉ của bạn"
+
+#: apps/waitlist/templates/waitlist/remove.html
+msgid "Type the address you gave. If it is on the waiting list, it is deleted at once. We show the same answer whether it was or not."
+msgstr "Nhập địa chỉ bạn đã dùng. Nếu địa chỉ đó nằm trong danh sách chờ, nó sẽ bị xóa ngay. Chúng tôi hiển thị cùng một câu trả lời dù có xóa hay không."
+
+#: apps/waitlist/templates/waitlist/remove.html
+msgid "Remove my address"
+msgstr "Xóa địa chỉ của tôi"
+
+#: apps/waitlist/templates/waitlist/removed.html
+msgid "Done"
+msgstr "Xong"
+
+#: apps/waitlist/templates/waitlist/removed.html
+msgid "If that address was on the waiting list, it has been deleted. You will not hear from us about the list."
+msgstr "Nếu địa chỉ đó đã nằm trong danh sách chờ, nó đã bị xóa. Bạn sẽ không nhận được thông tin nào từ chúng tôi về danh sách này."
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Check your email"
+msgstr "Kiểm tra email của bạn"
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Thanks! We just sent you one email with a link. Open it and press the button to hold your spot on the list. It usually arrives within minutes, but on busy days it can take a few days. Check your spam folder too."
+msgstr "Cảm ơn bạn! Chúng tôi vừa gửi cho bạn một email có liên kết. Hãy mở và nhấn nút để giữ chỗ của bạn trong danh sách. Email thường đến trong vài phút, nhưng vào những ngày đông có thể mất vài ngày. Cũng hãy kiểm tra thư mục thư rác."
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Typed the wrong address, or the email never came? Remove the address and join again."
+msgstr "Nhập sai địa chỉ, hoặc email không đến? Hãy xóa địa chỉ và tham gia lại."
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Remove an address"
+msgstr "Xóa một địa chỉ"
+
+#: apps/waitlist/views.py
+msgid "Too many tries from here. Please wait a few minutes and try again."
+msgstr "Quá nhiều lần thử từ đây. Hãy đợi vài phút và thử lại."

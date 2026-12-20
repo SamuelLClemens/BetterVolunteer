@@ -1,0 +1,610 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/checkin/kiosk.py
+msgid "Volunteer"
+msgstr "봉사자"
+
+#: apps/checkin/kiosk.py
+msgid "Read the consent aloud and tick the box before signing a person up."
+msgstr "사람을 등록하기 전에 동의 내용을 소리 내어 읽고 칸을 체크하십시오."
+
+#: apps/checkin/kiosk.py
+msgid "%(name)s is signed up and checked in."
+msgstr "%(name)s 님이 등록되고 체크인되었습니다."
+
+#: apps/checkin/kiosk.py
+msgid "Choose what to do."
+msgstr "할 일을 선택해 주십시오."
+
+#: apps/checkin/kiosk.py
+msgid "%(name)s is checked in."
+msgstr "%(name)s 님이 체크인되었습니다."
+
+#: apps/checkin/kiosk.py
+msgid "%(name)s is checked out."
+msgstr "%(name)s 님이 체크아웃되었습니다."
+
+#: apps/checkin/models.py
+msgid "Location"
+msgstr "위치"
+
+#: apps/checkin/models.py
+msgid "Code at the venue"
+msgstr "현장의 코드"
+
+#: apps/checkin/models.py
+msgid "Last reading inside the venue"
+msgstr "현장 안에서 마지막으로 기록된 위치"
+
+#: apps/checkin/models.py
+msgid "Checked in by the team"
+msgstr "팀이 체크인"
+
+#: apps/checkin/models.py
+msgid "Here now"
+msgstr "현재 현장에 있음"
+
+#: apps/checkin/models.py
+msgid "Verified"
+msgstr "인증됨"
+
+#: apps/checkin/models.py
+msgid "Waiting for review"
+msgstr "검토 대기 중"
+
+#: apps/checkin/models.py
+msgid "No hours"
+msgstr "시간 없음"
+
+#: apps/checkin/models.py
+msgid "Outside the venue radius"
+msgstr "현장 반경 밖"
+
+#: apps/checkin/models.py
+msgid "Position not shared or too vague"
+msgstr "위치가 공유되지 않았거나 너무 모호함"
+
+#: apps/checkin/models.py
+msgid "Too far from the previous check-in to have travelled in the time"
+msgstr "이전 체크인 위치에서 그 시간 안에 이동하기에는 너무 멉니다"
+
+#: apps/checkin/models.py
+msgid "Same position reading as earlier check-ins"
+msgstr "이전 체크인과 같은 위치 기록"
+
+#: apps/checkin/models.py
+msgid "Check-out time is before the check-in"
+msgstr "체크아웃 시간이 체크인보다 이릅니다"
+
+#: apps/checkin/models.py
+msgid "A position reading during the stay was outside the venue radius"
+msgstr "체류 중 위치 기록이 현장 반경 밖에 있었습니다"
+
+#: apps/checkin/services.py
+msgid "This volunteer day was cancelled."
+msgstr "이 봉사 활동일은 취소되었습니다."
+
+#: apps/checkin/services.py
+msgid "Join this volunteer day before you check in."
+msgstr "체크인하기 전에 이 자원봉사 일정에 참여해 주십시오."
+
+#: apps/checkin/services.py
+msgid "You already checked out of this volunteer day."
+msgstr "이 자원봉사 일정은 이미 체크아웃하셨습니다."
+
+#: apps/checkin/services.py
+msgid "The time to check out has passed. Log your hours by hand."
+msgstr "체크아웃 시간이 지났습니다. 시간을 직접 기록해 주십시오."
+
+#: apps/checkin/services.py
+msgid "You are already checked in."
+msgstr "이미 체크인되어 있습니다."
+
+#: apps/checkin/services.py
+msgid "You already logged hours for this volunteer day."
+msgstr "이 자원봉사 일정의 시간은 이미 기록되었습니다."
+
+#: apps/checkin/services.py
+msgid "Check-in opens at %(time)s."
+msgstr "체크인은 %(time)s에 시작됩니다."
+
+#: apps/checkin/services.py
+msgid "This volunteer day has ended. If you were there, log your hours by hand."
+msgstr "이 자원봉사 일정은 끝났습니다. 현장에 계셨다면 시간을 직접 기록해 주십시오."
+
+#: apps/checkin/services.py
+msgid "That code has expired. Scan the code on the screen again."
+msgstr "이 코드는 만료되었습니다. 화면의 코드를 다시 스캔해 주십시오."
+
+#: apps/checkin/services.py
+msgid "You cannot check in to this volunteer day."
+msgstr "이 자원봉사 일정에는 체크인할 수 없습니다."
+
+#: apps/checkin/services.py
+msgid "You have not checked in to this volunteer day."
+msgstr "이 자원봉사 일정에 체크인하신 기록이 없습니다."
+
+#: apps/checkin/services.py
+msgid "The check-out is dated before the check-in, so no hours were recorded. Log your hours by hand if you were there."
+msgstr "체크아웃 시간이 체크인보다 이른 날짜로 되어 있어 시간이 기록되지 않았습니다. 현장에 계셨다면 시간을 직접 기록해 주십시오."
+
+#: apps/checkin/services.py
+msgid "You were there for less than %(time)s, so no hours were recorded."
+msgstr "%(time)s 미만 동안만 현장에 계셨기 때문에 시간이 기록되지 않았습니다."
+
+#: apps/checkin/sheet.py
+msgid "Several volunteers are named “%(name)s”. Type the card number."
+msgstr "여러 자원봉사자가 “%(name)s”으로 되어 있습니다. 카드 번호를 입력해 주십시오."
+
+#: apps/checkin/sheet.py
+msgid "“%(name)s” did not join this day. Type the card number."
+msgstr "“%(name)s” 님은 이 일정에 참여하지 않았습니다. 카드 번호를 입력해 주십시오."
+
+#: apps/checkin/sheet.py
+msgid "Type times as hours and minutes, such as 09:30."
+msgstr "시간은 09:30처럼 시와 분으로 입력해 주십시오."
+
+#: apps/checkin/sheet.py
+msgid "Saved the hours of %(name)s."
+msgstr "%(name)s 님의 시간을 저장했습니다."
+
+#: apps/checkin/team.py
+msgid "Scanning cards at the table is switched off."
+msgstr "접수대에서 카드 스캔 기능이 꺼져 있습니다."
+
+#: apps/checkin/team.py
+msgid "That card was not recognised. Check the number or use the roster."
+msgstr "카드를 인식하지 못했습니다. 번호를 확인하시거나 명단을 사용해 주십시오."
+
+#: apps/checkin/team.py
+msgid "This volunteer day is not open."
+msgstr "이 봉사 활동일은 신청을 받지 않습니다."
+
+#: apps/checkin/team.py
+msgid "Check-in is not open for this day."
+msgstr "이 일정의 체크인은 열려 있지 않습니다."
+
+#: apps/checkin/team.py
+msgid "This person is already checked in."
+msgstr "이 분은 이미 체크인되어 있습니다."
+
+#: apps/checkin/team.py
+msgid "This person is not checked in."
+msgstr "이 분은 체크인되어 있지 않습니다."
+
+#: apps/checkin/team.py
+msgid "Less than %(time)s, so no hours were recorded."
+msgstr "%(time)s 미만이므로 시간이 기록되지 않았습니다."
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Happening now"
+msgstr "진행 중"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "here"
+msgstr "여기"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "left"
+msgstr "떠남"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "not here yet"
+msgstr "아직 도착하지 않음"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "flagged"
+msgstr "표시됨"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Review these hours"
+msgstr "이 시간을 검토하십시오"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Nobody has checked in yet."
+msgstr "아직 체크인한 사람이 없습니다."
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Show the check-in code"
+msgstr "체크인 코드 보기"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Here since %(time)s"
+msgstr "%(time)s부터 여기 있음"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Left at %(time)s"
+msgstr "%(time)s에 떠남"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Checked in"
+msgstr "체크인 완료"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "position not shared or too vague"
+msgstr "위치가 공유되지 않았거나 너무 모호함"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Ended"
+msgstr "종료됨"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "never checked out; the person ended these hours there"
+msgstr "체크아웃하지 않음. 본인이 이 시간을 여기에서 종료함"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Checked out"
+msgstr "체크아웃됨"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Position readings"
+msgstr "위치 기록"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Flags"
+msgstr "표시"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Verified by"
+msgstr "확인자"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "inside the radius (%(metres)s m from the pin)"
+msgstr "반경 안 (핀에서 %(metres)s m)"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "outside the radius (%(metres)s m from the pin)"
+msgstr "반경 밖 (핀에서 %(metres)s m)"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "%(inside)s inside, %(outside)s outside, %(none)s unusable"
+msgstr "안 %(inside)s건, 밖 %(outside)s건, 사용 불가 %(none)s건"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "last inside at %(time)s"
+msgstr "마지막으로 안에 있던 시간 %(time)s"
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "Now"
+msgstr "지금"
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "Check out"
+msgstr "체크아웃"
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "Check in"
+msgstr "체크인"
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "No volunteer day is happening right now. When you join one, check-in opens here."
+msgstr "지금 진행 중인 자원봉사 일정이 없습니다. 일정에 참여하시면 체크인이 여기에서 열립니다."
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "You checked in at %(time)s."
+msgstr "%(time)s에 체크인하셨습니다."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Check-in compares your phone's position with the venue. We ask for your OK first, once."
+msgstr "체크인은 휴대폰의 위치를 현장과 비교합니다. 먼저 한 번만 동의를 요청합니다."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Check in without location"
+msgstr "위치 없이 체크인"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Without location the team reviews your hours."
+msgstr "위치 없이 진행하시면 팀이 시간을 검토합니다."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Finding your position…"
+msgstr "위치를 찾는 중입니다…"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "We could not find your position. Tap again to check in without it; the team will review your hours."
+msgstr "위치를 찾지 못했습니다. 위치 없이 체크인하려면 다시 누르십시오. 팀이 시간을 검토합니다."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Your phone's position is compared with the venue once, now, then dropped. Nothing follows you after you close this page."
+msgstr "휴대폰의 위치는 지금 한 번만 현장과 비교된 뒤 삭제됩니다. 이 페이지를 닫으면 그 뒤로 아무것도 따라다니지 않습니다."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "We could not find your position. Tap again to check out without it; the team will review your hours."
+msgstr "위치를 찾지 못했습니다. 위치 없이 체크아웃하려면 다시 누르십시오. 팀이 시간을 검토합니다."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Check out without location"
+msgstr "위치 없이 체크아웃"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Check out when you leave. Your phone's position is compared with the venue, then dropped."
+msgstr "떠날 때 체크아웃하십시오. 휴대폰의 위치는 현장과 비교된 뒤 삭제됩니다."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Last checked:"
+msgstr "마지막 확인:"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "You are checked in without location, so the team will review your hours. Check out when you leave."
+msgstr "위치 없이 체크인되어 있으므로 팀이 시간을 검토합니다. 떠날 때 체크아웃하십시오."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "If you stayed until then, your hours are verified at once. If you stayed longer, change the end time and the team decides."
+msgstr "그 시간까지 계셨다면 시간이 즉시 확인됩니다. 더 오래 계셨다면 종료 시간을 바꾸시면 팀이 결정합니다."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Log my hours until then"
+msgstr "그 시간까지 시간 기록"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "You did not check out in time, so no hours were recorded."
+msgstr "제시간에 체크아웃하지 않아 시간이 기록되지 않았습니다."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Log your hours by hand"
+msgstr "시간을 직접 기록하기"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "My hours"
+msgstr "내 활동 시간"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "While this page is open and on screen, the position is checked every %(minutes)s minutes and dropped each time."
+msgstr "이 페이지가 열려 있고 화면에 보이는 동안 위치는 %(minutes)s분마다 확인되며, 매번 삭제됩니다."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "You did not check out. Your last position reading inside the venue was at %(time)s."
+msgstr "체크아웃하지 않으셨습니다. 현장 안에서 마지막으로 기록된 위치는 %(time)s입니다."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "You checked in at %(in)s and out at %(out)s."
+msgstr "%(in)s에 체크인하고 %(out)s에 체크아웃하셨습니다."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "%(time)s verified."
+msgstr "%(time)s 확인됨."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "%(time)s are waiting for the team to review."
+msgstr "%(time)s은(는) 팀의 검토를 기다리고 있습니다."
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Check-in code"
+msgstr "체크인 코드"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Code to scan"
+msgstr "스캔할 코드"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "QR code for check-in"
+msgstr "체크인용 QR 코드"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Volunteers who joined this day scan the code with their phone camera."
+msgstr "이 일정에 참여한 자원봉사자는 휴대폰 카메라로 코드를 스캔합니다."
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Check-in has closed for this day"
+msgstr "이 일정의 체크인이 마감되었습니다"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "People can no longer check in or out. Volunteers can log hours by hand, and you verify them in the queue."
+msgstr "더 이상 체크인하거나 체크아웃할 수 없습니다. 자원봉사자는 시간을 직접 기록할 수 있으며, 귀하는 대기열에서 이를 확인합니다."
+
+#: apps/checkin/templates/checkin/code.html
+msgid "The code appears when check-in opens"
+msgstr "체크인이 열리면 코드가 표시됩니다"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Back to the live board"
+msgstr "실시간 현황으로 돌아가기"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "The code changes every %(seconds)s seconds, and a photo of it stops working after two minutes."
+msgstr "코드는 %(seconds)s초마다 바뀌며, 사진으로 찍은 코드는 2분 뒤에는 작동하지 않습니다."
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Check-in opens at %(time)s, half an hour before the day starts."
+msgstr "체크인은 일정 시작 30분 전인 %(time)s에 열립니다."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Before your first check-in"
+msgstr "첫 체크인 전에"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Check in with your location?"
+msgstr "위치로 체크인하시겠습니까?"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Your phone can prove you are at the venue, so your hours are verified without waiting for a person. We ask once."
+msgstr "휴대폰으로 현장에 계신 것을 확인할 수 있으므로, 사람이 확인하기를 기다리지 않고 시간이 확인됩니다. 한 번만 동의를 요청합니다."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "What happens to your location"
+msgstr "위치 정보는 어떻게 처리되나요"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Your phone's position is read when you check in, when you check out and, while the day's page is open and on screen, every 10 minutes in between."
+msgstr "휴대폰의 위치는 체크인할 때, 체크아웃할 때, 그리고 일정 페이지가 열려 화면에 보이는 동안에는 그 사이 10분마다 읽힙니다."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Each position is compared with the venue and dropped. We never save it, and nothing is kept in your browser."
+msgstr "각 위치는 현장과 비교된 뒤 삭제됩니다. 저희는 위치를 저장하지 않으며, 브라우저에도 아무것도 남기지 않습니다."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "We keep only whether you were inside or outside, how far from the venue pin, how accurate your phone said it was, how many readings were inside, outside or unusable, and when the last one inside was."
+msgstr "저희가 보관하는 것은 현장 안에 계셨는지 밖에 계셨는지, 현장 핀에서 얼마나 떨어져 있었는지, 휴대폰이 밝힌 정확도, 안·밖·사용 불가 기록이 각각 몇 건인지, 마지막으로 안에 있던 시각뿐입니다."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "You and the nonprofit's team see those results, never a position."
+msgstr "회원님과 비영리단체의 팀은 이 결과만 보며, 위치는 절대 보지 않습니다."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Location results are removed 30 days after you check out. Your account and its records stay until you delete your account."
+msgstr "위치 결과는 체크아웃 후 30일이 지나면 삭제됩니다. 계정과 기록은 계정을 삭제하실 때까지 유지됩니다."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "If you forget to check out, the last reading inside the venue can end your hours."
+msgstr "체크아웃을 잊으시면 현장 안에서 마지막으로 기록된 위치가 시간을 종료할 수 있습니다."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Nothing runs once you close or hide the page. There is no app and no background tracking."
+msgstr "페이지를 닫거나 숨기면 아무것도 실행되지 않습니다. 앱도 없고 백그라운드 추적도 없습니다."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "If you say no you can still check in. Your hours then wait for the nonprofit's team to verify them."
+msgstr "거절하셔도 체크인은 할 수 있습니다. 이 경우 시간은 비영리단체 팀이 확인할 때까지 대기합니다."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Read more on the privacy page"
+msgstr "개인정보 페이지에서 자세히 읽기"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Allow location and check in"
+msgstr "위치를 허용하고 체크인"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Back to the volunteer day"
+msgstr "봉사 활동일로 돌아가기"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Table screen"
+msgstr "접수 화면"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Card number or scanned card"
+msgstr "카드 번호 또는 스캔한 카드"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Card number, or the address printed on the card"
+msgstr "카드 번호 또는 카드에 인쇄된 주소"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Scan a card with the camera"
+msgstr "카메라로 카드 스캔"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Volunteers on this day"
+msgstr "이 일정의 자원봉사자"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Left"
+msgstr "떠남"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Not here yet"
+msgstr "아직 도착하지 않음"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Nobody has joined this day yet."
+msgstr "아직 이 일정에 참여한 사람이 없습니다."
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Sign up a person at the table"
+msgstr "접수대에서 한 분 등록하기"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "First name"
+msgstr "이름"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "I read this aloud and the person agreed."
+msgstr "이 내용을 소리 내어 읽었고 본인이 동의했습니다."
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Sign up and check in"
+msgstr "등록하고 체크인"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Leave the table screen"
+msgstr "접수 화면 나가기"
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "This code has expired"
+msgstr "이 코드는 만료되었습니다"
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "Codes change every 30 seconds so they cannot be shared. Scan the code on the screen at the venue again."
+msgstr "코드는 30초마다 바뀌어 공유할 수 없습니다. 현장의 화면에 있는 코드를 다시 스캔해 주십시오."
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "Open the calendar"
+msgstr "달력 열기"
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "Log in to check in"
+msgstr "체크인하려면 로그인하십시오"
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "Open this volunteer day"
+msgstr "이 자원봉사 일정 열기"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Paper sheet"
+msgstr "종이 명단"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "QR code of this volunteer day"
+msgstr "이 자원봉사 일정의 QR 코드"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Print the sheet"
+msgstr "명단 인쇄"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Type in the times"
+msgstr "시간 직접 입력"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Name"
+msgstr "이름"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Start"
+msgstr "시작"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "End"
+msgstr "종료"
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Lines from the sheet"
+msgstr "명단의 줄"
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Type the name as printed, or the card number. Times look like 09:30. The hours are saved as verified by you."
+msgstr "인쇄된 이름이나 카드 번호를 입력하십시오. 시간은 09:30 형식입니다. 입력한 시간은 귀하가 확인한 것으로 저장됩니다."
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Name or card number"
+msgstr "이름 또는 카드 번호"
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Save the lines"
+msgstr "줄 저장"
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Back to the sheet"
+msgstr "명단으로 돌아가기"
+
+#: apps/checkin/views.py
+msgid "You checked out. Your %(time)s are verified and now count."
+msgstr "체크아웃하셨습니다. %(time)s은(는) 확인되었으며 이제 인정됩니다."
+
+#: apps/checkin/views.py
+msgid "You checked out. Your %(time)s are waiting for the team to review (%(why)s)."
+msgstr "체크아웃하셨습니다. %(time)s은(는) 팀의 검토를 기다리고 있습니다 (%(why)s)."
+
+#: apps/checkin/views.py
+msgid "You checked out. %(why)s"
+msgstr "체크아웃하셨습니다. %(why)s"
+
+#: apps/checkin/views.py
+msgid "You are checked in. Check out when you leave."
+msgstr "체크인되어 있습니다. 떠날 때 체크아웃하십시오."

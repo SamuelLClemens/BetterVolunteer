@@ -1,0 +1,535 @@
+#
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/gethelp/forms.py
+msgid "What it helps with"
+msgstr "Nó hỗ trợ những gì"
+
+#: apps/gethelp/forms.py
+msgid "Name of the service"
+msgstr "Tên dịch vụ"
+
+#: apps/gethelp/forms.py
+msgid "For example: Weekly food pantry."
+msgstr "Ví dụ: Kho thực phẩm hằng tuần."
+
+#: apps/gethelp/forms.py
+msgid "What it offers"
+msgstr "Dịch vụ cung cấp"
+
+#: apps/gethelp/forms.py
+msgid "Two or three plain sentences."
+msgstr "Hai hoặc ba câu đơn giản."
+
+#: apps/gethelp/forms.py
+msgid "Who can use it"
+msgstr "Ai có thể sử dụng"
+
+#: apps/gethelp/forms.py
+msgid "For example: Anyone who lives in the county."
+msgstr "Ví dụ: Bất kỳ ai sống trong quận."
+
+#: apps/gethelp/forms.py
+msgid "Languages the service is offered in"
+msgstr "Ngôn ngữ dịch vụ được cung cấp"
+
+#: apps/gethelp/forms.py
+msgid "Accessibility"
+msgstr "Khả năng tiếp cận"
+
+#: apps/gethelp/forms.py
+msgid "Phone number"
+msgstr "Số điện thoại"
+
+#: apps/gethelp/forms.py
+msgid "With the area code."
+msgstr "Kèm mã vùng."
+
+#: apps/gethelp/forms.py
+msgid "Email address"
+msgstr "Địa chỉ email"
+
+#: apps/gethelp/forms.py
+msgid "Web page of the service"
+msgstr "Trang web của dịch vụ"
+
+#: apps/gethelp/forms.py
+msgid "Starts with https://"
+msgstr "Bắt đầu bằng https://"
+
+#: apps/gethelp/forms.py
+msgid "Hours and how to come"
+msgstr "Giờ hoạt động và cách đến"
+
+#: apps/gethelp/forms.py
+msgid "A few words, for example: Tuesdays 9 to 12, no appointment."
+msgstr "Vài từ, ví dụ: Thứ Ba từ 9 đến 12 giờ, không cần hẹn trước."
+
+#: apps/gethelp/forms.py
+msgid "Choose one"
+msgstr "Chọn một"
+
+#: apps/gethelp/listing.py
+msgid "From the nonprofit's public sources, not checked by Better Volunteer."
+msgstr "Từ các nguồn công khai của tổ chức phi lợi nhuận, chưa được Better Volunteer kiểm tra."
+
+#: apps/gethelp/listing.py
+msgid "Listed by the nonprofit, not checked by Better Volunteer."
+msgstr "Do tổ chức phi lợi nhuận liệt kê, chưa được Better Volunteer kiểm tra."
+
+#: apps/gethelp/listing.py
+msgid "Not updated for a long time. Check before you go."
+msgstr "Chưa được cập nhật trong một thời gian dài. Hãy kiểm tra trước khi đến."
+
+#: apps/gethelp/manageviews.py
+msgid "Your service is saved."
+msgstr "Dịch vụ của bạn đã được lưu."
+
+#: apps/gethelp/manageviews.py
+msgid "The service was removed."
+msgstr "Dịch vụ đã được gỡ bỏ."
+
+#: apps/gethelp/models.py
+msgid "Listed by the nonprofit"
+msgstr "Do tổ chức phi lợi nhuận liệt kê"
+
+#: apps/gethelp/models.py
+msgid "From its public sources"
+msgstr "Từ các nguồn công khai của tổ chức"
+
+#: apps/gethelp/models.py
+msgid "Use a need from the list in data/gethelp.json."
+msgstr "Hãy chọn một nhu cầu trong danh sách của data/gethelp.json."
+
+#: apps/gethelp/models.py
+msgid "Use only the language keys of data/gethelp.json."
+msgstr "Chỉ dùng các mã ngôn ngữ của data/gethelp.json."
+
+#: apps/gethelp/models.py
+msgid "Use only the accessibility keys of data/gethelp.json."
+msgstr "Chỉ dùng các mã hỗ trợ tiếp cận của data/gethelp.json."
+
+#: apps/gethelp/models.py
+msgid "Add the address of the public source."
+msgstr "Thêm địa chỉ của nguồn công khai."
+
+#: apps/gethelp/services.py
+msgid "Use at most %(n)s characters."
+msgstr "Dùng tối đa %(n)s ký tự."
+
+#: apps/gethelp/services.py
+msgid "Choose what the service helps with."
+msgstr "Chọn những gì dịch vụ hỗ trợ."
+
+#: apps/gethelp/services.py
+msgid "Give the service a name."
+msgstr "Đặt tên cho dịch vụ."
+
+#: apps/gethelp/services.py
+msgid "Say what the service offers."
+msgstr "Nêu rõ dịch vụ cung cấp điều gì."
+
+#: apps/gethelp/services.py
+msgid "Choose languages from the list."
+msgstr "Chọn ngôn ngữ trong danh sách."
+
+#: apps/gethelp/services.py
+msgid "Choose accessibility marks from the list."
+msgstr "Chọn dấu hiệu hỗ trợ tiếp cận trong danh sách."
+
+#: apps/gethelp/services.py
+msgid "Write a full phone number, with the area code."
+msgstr "Nhập đầy đủ số điện thoại, kèm mã vùng."
+
+#: apps/gethelp/services.py
+msgid "Write an email address that a person reads."
+msgstr "Nhập một địa chỉ email mà con người có thể đọc."
+
+#: apps/gethelp/services.py
+msgid "Write the address of a web page, for example https://example.org/help"
+msgstr "Nhập địa chỉ của một trang web, ví dụ https://example.org/help"
+
+#: apps/gethelp/services.py
+msgid "Add at least one way to reach you: a phone number, an email address, a web page or a few words."
+msgstr "Thêm ít nhất một cách để liên hệ bạn: số điện thoại, địa chỉ email, trang web hoặc vài từ."
+
+#: apps/gethelp/services.py
+msgid "Services cannot be listed on this page."
+msgstr "Không thể liệt kê dịch vụ trên trang này."
+
+#: apps/gethelp/services.py
+msgid "You can list services once your nonprofit is approved."
+msgstr "Bạn có thể liệt kê dịch vụ sau khi tổ chức phi lợi nhuận của bạn được phê duyệt."
+
+#: apps/gethelp/services.py
+msgid "Only an owner or an admin can change the services."
+msgstr "Chỉ chủ sở hữu hoặc quản trị viên mới có thể thay đổi dịch vụ."
+
+#: apps/gethelp/services.py
+msgid "You already list a service with this name."
+msgstr "Bạn đã liệt kê một dịch vụ có tên này."
+
+#: apps/gethelp/services.py
+msgid "You can list up to %(n)s services. Remove one to add another."
+msgstr "Bạn có thể liệt kê tối đa %(n)s dịch vụ. Hãy xóa một dịch vụ để thêm dịch vụ khác."
+
+#: apps/gethelp/services.py
+msgid "That service is not on your list."
+msgstr "Dịch vụ đó không có trong danh sách của bạn."
+
+#: apps/gethelp/templates/gethelp/_crisis.html
+msgid "In a crisis, talk to someone now"
+msgstr "Trong khủng hoảng, hãy nói chuyện với ai đó ngay bây giờ"
+
+#: apps/gethelp/templates/gethelp/_crisis.html
+msgid "If someone is in immediate danger, call your local emergency number."
+msgstr "Nếu ai đó đang gặp nguy hiểm trước mắt, hãy gọi số khẩn cấp tại địa phương."
+
+#: apps/gethelp/templates/gethelp/_dash_link.html
+msgid "List your services"
+msgstr "Liệt kê dịch vụ của bạn"
+
+#: apps/gethelp/templates/gethelp/_dash_link.html
+msgid "Services you list: %(total)s"
+msgstr "Dịch vụ bạn đã liệt kê: %(total)s"
+
+#: apps/gethelp/templates/gethelp/_footer_link.html
+msgid "Get help"
+msgstr "Nhận trợ giúp"
+
+#: apps/gethelp/templates/gethelp/_listing.html
+msgid "Languages"
+msgstr "Ngôn ngữ"
+
+#: apps/gethelp/templates/gethelp/_listing.html
+msgid "How to reach them"
+msgstr "Cách liên hệ"
+
+#: apps/gethelp/templates/gethelp/_listing.html
+msgid "Source"
+msgstr "Nguồn"
+
+#: apps/gethelp/templates/gethelp/_listing.html
+msgid "Last updated %(day)s."
+msgstr "Cập nhật lần cuối %(day)s."
+
+#: apps/gethelp/templates/gethelp/_services.html
+msgid "Services"
+msgstr "Dịch vụ"
+
+#: apps/gethelp/templates/gethelp/_services.html
+msgid "This nonprofit lists these in its own words. Better Volunteer does not check them, so call before you go."
+msgstr "Tổ chức này tự liệt kê các mục này bằng lời của họ. Better Volunteer không kiểm tra, vì vậy hãy gọi trước khi đến."
+
+#: apps/gethelp/templates/gethelp/_services.html
+msgid "Look for other help near you"
+msgstr "Tìm thêm trợ giúp khác gần bạn"
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "Change a service"
+msgstr "Thay đổi một dịch vụ"
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "List a service"
+msgstr "Liệt kê một dịch vụ"
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "Back to your services"
+msgstr "Quay lại dịch vụ của bạn"
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "Write only what you want the public to read, in your own words. Never type a confidential address, such as a shelter's: say how people reach you instead."
+msgstr "Chỉ viết điều bạn muốn công chúng đọc, bằng lời của chính bạn. Đừng bao giờ nhập địa chỉ bảo mật, chẳng hạn địa chỉ của nơi trú ẩn: thay vào đó, hãy nói cách người ta liên hệ bạn."
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "Save"
+msgstr "Lưu"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Services you list"
+msgstr "Dịch vụ bạn liệt kê"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Back to the dashboard"
+msgstr "Quay lại bảng điều khiển"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "See how your public page looks"
+msgstr "Xem trang công khai của bạn trông như thế nào"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "People read these on your public page. Write them in your own words: Better Volunteer does not check them and says so beside each one."
+msgstr "Mọi người đọc các nội dung này trên trang công khai của bạn. Hãy viết bằng lời của chính bạn: Better Volunteer không kiểm tra và ghi rõ điều đó bên cạnh từng mục."
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "They also appear in the Get help search."
+msgstr "Các nội dung này cũng xuất hiện trong tìm kiếm Nhận trợ giúp."
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Staff copied this from your public sources. Change it to make it your own words."
+msgstr "Nhân viên đã sao chép nội dung này từ nguồn công khai của bạn. Hãy sửa để nó thành lời của riêng bạn."
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Staff hid it: the public does not see it."
+msgstr "Nhân viên đã ẩn mục này: công chúng không thấy."
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Change"
+msgstr "Thay đổi"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Remove"
+msgstr "Xóa"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "No service is listed yet"
+msgstr "Chưa có dịch vụ nào được liệt kê"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Say what your nonprofit offers, who can use it and how to reach you."
+msgstr "Hãy nói tổ chức của bạn cung cấp gì, ai có thể dùng và cách liên hệ với bạn."
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Only owners and admins can change the services."
+msgstr "Chỉ chủ sở hữu và quản trị viên mới có thể thay đổi dịch vụ."
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "You can list up to %(limit)s services."
+msgstr "Bạn có thể liệt kê tối đa %(limit)s dịch vụ."
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Services that nonprofits list near you: food, housing, health care, legal help and more. Call before you go."
+msgstr "Các dịch vụ do tổ chức phi lợi nhuận liệt kê gần bạn: thực phẩm, nhà ở, chăm sóc sức khỏe, trợ giúp pháp lý và nhiều hơn nữa. Hãy gọi trước khi đến."
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Find services that nonprofits list near you. They write their own listings and Better Volunteer does not check them, so call before you go."
+msgstr "Tìm dịch vụ do tổ chức phi lợi nhuận liệt kê gần bạn. Họ tự viết nội dung và Better Volunteer không kiểm tra, vì vậy hãy gọi trước khi đến."
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "What do you need help with?"
+msgstr "Bạn cần trợ giúp về việc gì?"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Anything"
+msgstr "Bất kỳ"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Where?"
+msgstr "Ở đâu?"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "All areas"
+msgstr "Tất cả khu vực"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Language and accessibility"
+msgstr "Ngôn ngữ và hỗ trợ tiếp cận"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Any language"
+msgstr "Mọi ngôn ngữ"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Show services"
+msgstr "Hiện dịch vụ"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Other places"
+msgstr "Nơi khác"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "No service is listed for this yet"
+msgstr "Hiện chưa có dịch vụ nào được liệt kê cho việc này"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Try another need or area, or leave the language and accessibility open."
+msgstr "Hãy thử một nhu cầu hoặc khu vực khác, hoặc để trống ngôn ngữ và hỗ trợ tiếp cận."
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Choose what you need to see the services nonprofits list near you."
+msgstr "Hãy chọn nhu cầu của bạn để xem các dịch vụ do tổ chức phi lợi nhuận liệt kê gần bạn."
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "%(total)s service is listed."
+msgid_plural "%(total)s services are listed."
+msgstr[0] "Có %(total)s dịch vụ được liệt kê."
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Showing the first %(shown)s. Choose a need, an area or a language to narrow the list."
+msgstr "Đang hiện %(shown)s mục đầu tiên. Hãy chọn nhu cầu, khu vực hoặc ngôn ngữ để thu hẹp danh sách."
+
+#: data/gethelp.json
+msgid "Food"
+msgstr "Thực phẩm"
+
+#: data/gethelp.json
+msgid "Housing and shelter"
+msgstr "Nhà ở và nơi trú ẩn"
+
+#: data/gethelp.json
+msgid "Health care"
+msgstr "Chăm sóc sức khỏe"
+
+#: data/gethelp.json
+msgid "Mental health and counselling"
+msgstr "Sức khỏe tâm thần và tư vấn"
+
+#: data/gethelp.json
+msgid "Legal help"
+msgstr "Trợ giúp pháp lý"
+
+#: data/gethelp.json
+msgid "Money, bills and benefits"
+msgstr "Tiền bạc, hóa đơn và trợ cấp"
+
+#: data/gethelp.json
+msgid "Jobs and training"
+msgstr "Việc làm và đào tạo"
+
+#: data/gethelp.json
+msgid "Children and families"
+msgstr "Trẻ em và gia đình"
+
+#: data/gethelp.json
+msgid "Older adults"
+msgstr "Người lớn tuổi"
+
+#: data/gethelp.json
+msgid "Disability support"
+msgstr "Hỗ trợ người khuyết tật"
+
+#: data/gethelp.json
+msgid "Newcomers and refugees"
+msgstr "Người mới đến và người tị nạn"
+
+#: data/gethelp.json
+msgid "Safety and abuse"
+msgstr "An toàn và lạm dụng"
+
+#: data/gethelp.json
+msgid "Learning and school help"
+msgstr "Trợ giúp học tập và học đường"
+
+#: data/gethelp.json
+msgid "Clothing and household items"
+msgstr "Quần áo và đồ gia dụng"
+
+#: data/gethelp.json
+msgid "English"
+msgstr "Tiếng Anh"
+
+#: data/gethelp.json
+msgid "Spanish"
+msgstr "Tiếng Tây Ban Nha"
+
+#: data/gethelp.json
+msgid "Hebrew"
+msgstr "Tiếng Do Thái"
+
+#: data/gethelp.json
+msgid "Arabic"
+msgstr "Tiếng Ả Rập"
+
+#: data/gethelp.json
+msgid "Russian"
+msgstr "Tiếng Nga"
+
+#: data/gethelp.json
+msgid "French"
+msgstr "Tiếng Pháp"
+
+#: data/gethelp.json
+msgid "Portuguese"
+msgstr "Tiếng Bồ Đào Nha"
+
+#: data/gethelp.json
+msgid "Chinese"
+msgstr "Tiếng Trung"
+
+#: data/gethelp.json
+msgid "Hindi"
+msgstr "Tiếng Hindi"
+
+#: data/gethelp.json
+msgid "Vietnamese"
+msgstr "Tiếng Việt"
+
+#: data/gethelp.json
+msgid "Korean"
+msgstr "Tiếng Hàn"
+
+#: data/gethelp.json
+msgid "Tagalog"
+msgstr "Tiếng Tagalog"
+
+#: data/gethelp.json
+msgid "Haitian Creole"
+msgstr "Tiếng Creole Haiti"
+
+#: data/gethelp.json
+msgid "Amharic"
+msgstr "Tiếng Amharic"
+
+#: data/gethelp.json
+msgid "Ukrainian"
+msgstr "Tiếng Ukraina"
+
+#: data/gethelp.json
+msgid "Yiddish"
+msgstr "Tiếng Yiddish"
+
+#: data/gethelp.json
+msgid "Wheelchair accessible"
+msgstr "Có lối vào cho xe lăn"
+
+#: data/gethelp.json
+msgid "Sign language"
+msgstr "Ngôn ngữ ký hiệu"
+
+#: data/gethelp.json
+msgid "Interpreter on request"
+msgstr "Thông dịch viên theo yêu cầu"
+
+#: data/gethelp.json
+msgid "Large print or braille"
+msgstr "Chữ in lớn hoặc chữ nổi braille"
+
+#: data/gethelp.json
+msgid "Hearing loop"
+msgstr "Vòng từ trợ thính"
+
+#: data/gethelp.json
+msgid "Quiet or low-sensory space"
+msgstr "Không gian yên tĩnh hoặc ít kích thích giác quan"
+
+#: data/gethelp.json
+msgid "By phone or online"
+msgstr "Qua điện thoại hoặc trực tuyến"
+
+#: data/gethelp.json
+msgid "Near public transport"
+msgstr "Gần phương tiện công cộng"
+
+#: data/gethelp.json
+msgid "988 Suicide & Crisis Lifeline"
+msgstr "988 Suicide & Crisis Lifeline"
+
+#: data/gethelp.json
+msgid "Call or text 988 for support in a crisis."
+msgstr "Gọi hoặc nhắn tin 988 để được hỗ trợ khi khủng hoảng."
+
+#: data/gethelp.json
+msgid "ERAN, emotional first aid"
+msgstr "ERAN, emotional first aid"
+
+#: data/gethelp.json
+msgid "Call 1201 for emotional support in a crisis."
+msgstr "Gọi 1201 để được hỗ trợ tinh thần khi khủng hoảng."

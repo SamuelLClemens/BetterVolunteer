@@ -1,0 +1,662 @@
+#
+msgid ""
+msgstr ""
+"Language: am\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/quests/nextdaykind.py
+msgid "Thank you for your verified hours. Your next day is %(title)s with %(org)s on %(date)s."
+msgstr "ለተረጋገጡ ሰዓቶችዎ እናመሰግናለን። ቀጣይ ቀንዎ %(title)s ሲሆን ከ%(org)s ጋር በ%(date)s ነው።"
+
+#: apps/quests/nextdaykind.py
+msgid "Thank you for your verified hours. A day that could be your next: %(title)s with %(org)s on %(date)s."
+msgstr "ለተረጋገጡ ሰዓቶችዎ እናመሰግናለን። ቀጣይ ሊሆን የሚችል ቀን፦ %(title)s ከ%(org)s ጋር በ%(date)s።"
+
+#: apps/quests/nextdaykind.py
+msgid "Your next day: %(title)s"
+msgstr "ቀጣይ ቀንዎ፦ %(title)s"
+
+#: apps/quests/nextdaykind.py
+msgid "Your next day"
+msgstr "ቀጣይ ቀንዎ"
+
+#: apps/quests/nextdaykind.py
+msgid "After a verified hour, at most one email every two weeks with your next volunteer day: the one you joined, or one that suits you. Turn it off here and none is made."
+msgstr "ከተረጋገጠ ሰዓት በኋላ ቢበዛ በየሁለት ሳምንቱ አንድ ኢሜይል ቀጣይ የበጎ ፈቃድ ቀንዎን ይዞ፤ የተቀላቀሉትን ወይም የሚስማማዎትን። እዚህ ያጥፉት፤ ከዚያ ምንም አይላክም።"
+
+#: apps/quests/share.py
+msgid "I just reached %(fruit)s level on Better Volunteer, one verified volunteer hour at a time."
+msgstr "በBetter Volunteer የ%(fruit)s ደረጃ ላይ ደርሻለሁ፤ አንድ የተረጋገጠ የበጎ ፈቃድ ሰዓት በአንድ ጊዜ።"
+
+#: apps/quests/share.py
+msgid "My Better Volunteer level"
+msgstr "የBetter Volunteer ደረጃዬ"
+
+#: apps/quests/steps.py
+msgid "Choose causes"
+msgstr "ምክንያቶችን ምረጥ"
+
+#: apps/quests/steps.py
+msgid "Save a search"
+msgstr "ፍለጋ አስቀምጥ"
+
+#: apps/quests/steps.py
+msgid "Find a day"
+msgstr "ቀን ፈልግ"
+
+#: apps/quests/steps.py
+msgid "Open your next day"
+msgstr "ቀጣይ ቀንዎን ክፈት"
+
+#: apps/quests/templates/quests/_celebrate.html
+msgid "See what you unlocked"
+msgstr "የከፈቱትን ይመልከቱ"
+
+#: apps/quests/templates/quests/_celebrate.html
+msgid "You reached %(fruit)s level"
+msgstr "የ%(fruit)s ደረጃ ላይ ደርሰዋል"
+
+#: apps/quests/templates/quests/_home_card.html
+msgid "Your quests"
+msgstr "ተልዕኮዎችዎ"
+
+#: apps/quests/templates/quests/_home_card.html
+msgid "All my quests"
+msgstr "ሁሉም ተልዕኮዎቼ"
+
+#: apps/quests/templates/quests/_home_card.html
+msgid "First steps: %(done)s of %(total)s done."
+msgstr "የመጀመሪያ እርምጃዎች፦ ከ%(total)s %(done)s ተጠናቋል።"
+
+#: apps/quests/templates/quests/_milestone.html
+msgid "See the road to level 10"
+msgstr "ወደ 10ኛ ደረጃ የሚወስደውን መንገድ ይመልከቱ"
+
+#: apps/quests/templates/quests/_quest.html
+msgid "Done"
+msgstr "ተጠናቋል"
+
+#: apps/quests/templates/quests/_quest.html
+msgid "Coming up"
+msgstr "የሚመጣ"
+
+#: apps/quests/templates/quests/_quest.html
+msgid "Open now"
+msgstr "አሁን ክፍት"
+
+#: apps/quests/templates/quests/_quest.html
+msgid "To do"
+msgstr "የሚጠበቅ"
+
+#: apps/quests/templates/quests/_quest.html
+msgid "Opens on %(day)s"
+msgstr "በ%(day)s ይከፈታል"
+
+#: apps/quests/templates/quests/_quest.html
+msgid "Open until %(day)s"
+msgstr "እስከ %(day)s ድረስ ክፍት"
+
+#: apps/quests/templates/quests/_rhythm.html
+msgid "Your rhythm starts with one verified volunteer day in a month."
+msgstr "ዜማዎ በወር ውስጥ አንድ የተረጋገጠ የበጎ ፈቃድ ቀን ይጀምራል።"
+
+#: apps/quests/templates/quests/_rhythm.html
+msgid "This month is covered. Thank you."
+msgstr "ይህ ወር ተሸፍኗል። እናመሰግናለን።"
+
+#: apps/quests/templates/quests/_rhythm.html
+msgid "One verified day this month keeps it going. A quiet month is fine."
+msgstr "በዚህ ወር አንድ የተረጋገጠ ቀን ይቀጥለዋል። ጸጥ ያለ ወር ምንም ችግር የለውም።"
+
+#: apps/quests/templates/quests/_rhythm.html
+msgid "You have one pause month this year: if you miss a month, your rhythm keeps going."
+msgstr "በዚህ ዓመት አንድ የእረፍት ወር አለዎት፤ አንድ ወር ካመለጠዎት ዜማዎ ይቀጥላል።"
+
+#: apps/quests/templates/quests/_rhythm.html
+msgid "Your pause month for this year is used."
+msgstr "የዚህ ዓመት የእረፍት ወርዎ ጥቅም ላይ ውሏል።"
+
+#: apps/quests/templates/quests/_rhythm.html
+msgid "Monthly rhythm: %(counter)s month in a row"
+msgid_plural "Monthly rhythm: %(counter)s months in a row"
+msgstr[0] "የወርሃዊ ዜማ፦ በተከታታይ %(counter)s ወር"
+msgstr[1] "የወርሃዊ ዜማ፦ በተከታታይ %(counter)s ወር"
+
+#: apps/quests/templates/quests/_road.html
+msgid "Verified hours toward the next milestone"
+msgstr "ወደ ቀጣዩ ምዕራፍ የተረጋገጡ ሰዓቶች"
+
+#: apps/quests/templates/quests/_road.html
+msgid "Months with a verified day toward the next milestone"
+msgstr "ወደ ቀጣዩ ምዕራፍ የተረጋገጠ ቀን ያላቸው ወራት"
+
+#: apps/quests/templates/quests/_road.html
+msgid "Milestones you crossed"
+msgstr "ያለፉባቸው ምዕራፎች"
+
+#: apps/quests/templates/quests/_road.html
+msgid "Only verified volunteer hours move a milestone. One verified day in a month counts that month."
+msgstr "ምዕራፍን የሚያራምዱት የተረጋገጡ የበጎ ፈቃድ ሰዓቶች ብቻ ናቸው። በወር ውስጥ አንድ የተረጋገጠ ቀን ያ ወር ይቆጠራል።"
+
+#: apps/quests/templates/quests/_road.html
+msgid "%(have)s of %(need)s verified hours"
+msgstr "ከ%(need)s %(have)s የተረጋገጡ ሰዓቶች"
+
+#: apps/quests/templates/quests/_road.html
+msgid "%(have)s of %(need)s months with a verified day"
+msgstr "ከ%(need)s %(have)s የተረጋገጠ ቀን ያላቸው ወሮች"
+
+#: apps/quests/templates/quests/causes.html
+msgid "My causes"
+msgstr "ምክንያቶቼ"
+
+#: apps/quests/templates/quests/causes.html
+msgid "Quests"
+msgstr "ተልዕኮዎች"
+
+#: apps/quests/templates/quests/causes.html
+msgid "Choose your causes"
+msgstr "ምክንያቶችዎን ይምረጡ"
+
+#: apps/quests/templates/quests/causes.html
+msgid "Tick the causes you care about. Only you see this list, and you can change it at any time."
+msgstr "የሚያሳስቡዎትን ምክንያቶች ምልክት ያድርጉ። ይህንን ዝርዝር እርስዎ ብቻ ያያሉ፤ በማንኛውም ጊዜም መቀየር ይችላሉ።"
+
+#: apps/quests/templates/quests/causes.html
+msgid "Causes I care about"
+msgstr "የሚያሳስቡኝ ምክንያቶች"
+
+#: apps/quests/templates/quests/causes.html
+msgid "Save my causes"
+msgstr "ምክንያቶቼን አስቀምጥ"
+
+#: apps/quests/templates/quests/causes.html
+msgid "Cancel"
+msgstr "ሰርዝ"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Community goals"
+msgstr "የማኅበረሰብ ግቦች"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Every verified volunteer hour in your metro this month fills one shared thermometer. It starts again on the 1st."
+msgstr "በከተማዎ ያለ እያንዳንዱ የተረጋገጠ የበጎ ፈቃድ ሰዓት አንድ የጋራ ቴርሞሜትር ይሞላል። በ1ኛው ቀን እንደገና ይጀምራል።"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Together this month"
+msgstr "በዚህ ወር አብረን"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Metro thermometers"
+msgstr "የከተማ ቴርሞሜትሮች"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Goal reached"
+msgstr "ግቡ ተደርሷል"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Just getting started"
+msgstr "ገና ጅምር ላይ ነው"
+
+#: apps/quests/templates/quests/goals.html
+msgid "A total appears once at least 10 volunteers have given at least 10 hours this month."
+msgstr "በዚህ ወር ቢያንስ 10 በጎ ፈቃደኞች ቢያንስ 10 ሰዓት ሲሰጡ ድምሩ ይታያል።"
+
+#: apps/quests/templates/quests/goals.html
+msgid "A metro appears here once at least 10 volunteers have given at least 10 hours there in a month. Every verified hour counts towards it."
+msgstr "በወር ውስጥ ቢያንስ 10 በጎ ፈቃደኞች ቢያንስ 10 ሰዓት እዚያ ሲሰጡ ከተማው እዚህ ይታያል። እያንዳንዱ የተረጋገጠ ሰዓት ይቆጠራል።"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Back to my quests"
+msgstr "ወደ ተልዕኮዎቼ ተመለስ"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Every verified volunteer hour in %(month)s fills one shared thermometer for its metro. It starts again on the 1st. Only verified hours count, and no person is named or ranked."
+msgstr "በ%(month)s እያንዳንዱ የተረጋገጠ የበጎ ፈቃድ ሰዓት ለከተማው አንድ የጋራ ቴርሞሜትር ይሞላል። በ1ኛው ቀን እንደገና ይጀምራል። የሚቆጠሩት የተረጋገጡ ሰዓቶች ብቻ ናቸው፤ ማንም ሰው በስም አይጠቀስም ወይም አይመደብም።"
+
+#: apps/quests/templates/quests/goals.html
+msgid "%(hours)s of %(goal)s hours"
+msgstr "ከ%(goal)s ሰዓት %(hours)s"
+
+#: apps/quests/templates/quests/goals.html
+msgid "%(metro)s thermometer for this month"
+msgstr "የ%(metro)s ቴርሞሜትር ለዚህ ወር"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Starts again on %(day)s"
+msgstr "በ%(day)s እንደገና ይጀምራል"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Last month: %(hours)s hours"
+msgstr "ባለፈው ወር፦ %(hours)s ሰዓት"
+
+#: apps/quests/templates/quests/index.html
+msgid "Small steps and seasonal days that add up to a habit of giving. Only verified volunteer hours move a quest."
+msgstr "ወደ የመስጠት ልማድ የሚደመሩ ትናንሽ እርምጃዎችና ወቅታዊ ቀኖች። የሚያራምዱት የተረጋገጡ የበጎ ፈቃድ ሰዓቶች ብቻ ናቸው።"
+
+#: apps/quests/templates/quests/index.html
+msgid "Small steps and seasonal days that add up. Only verified volunteer hours move a quest, and nothing here asks you to come back every day."
+msgstr "የሚደመሩ ትናንሽ እርምጃዎችና ወቅታዊ ቀኖች። ተልዕኮን የሚያራምዱት የተረጋገጡ የበጎ ፈቃድ ሰዓቶች ብቻ ናቸው፤ እዚህ በየቀኑ እንዲመለሱ የሚጠይቅ ነገር የለም።"
+
+#: apps/quests/templates/quests/index.html
+msgid "Level up"
+msgstr "ደረጃ ውጣ"
+
+#: apps/quests/templates/quests/index.html
+msgid "Milestone"
+msgstr "ምዕራፍ"
+
+#: apps/quests/templates/quests/index.html
+msgid "On the road to level 10"
+msgstr "ወደ 10ኛ ደረጃ በሚወስደው መንገድ ላይ"
+
+#: apps/quests/templates/quests/index.html
+msgid "First steps"
+msgstr "የመጀመሪያ እርምጃዎች"
+
+#: apps/quests/templates/quests/index.html
+msgid "First steps done"
+msgstr "የመጀመሪያ እርምጃዎች ተጠናቀዋል"
+
+#: apps/quests/templates/quests/index.html
+msgid "done"
+msgstr "ተጠናቋል"
+
+#: apps/quests/templates/quests/index.html
+msgid "You finished the first steps. Welcome."
+msgstr "የመጀመሪያ እርምጃዎችን ጨርሰዋል። እንኳን ደህና መጡ።"
+
+#: apps/quests/templates/quests/index.html
+msgid "Seasonal quests"
+msgstr "ወቅታዊ ተልዕኮዎች"
+
+#: apps/quests/templates/quests/index.html
+msgid "Skill quests"
+msgstr "የክህሎት ተልዕኮዎች"
+
+#: apps/quests/templates/quests/index.html
+msgid "Add a skill to your profile and a quest for it appears here."
+msgstr "ክህሎት ወደ መገለጫዎ ያክሉ፤ ለእሱ ተልዕኮ እዚህ ይታያል።"
+
+#: apps/quests/templates/quests/index.html
+msgid "Open my profile"
+msgstr "መገለጫዬን ክፈት"
+
+#: apps/quests/templates/quests/index.html
+msgid "Every verified hour this month fills one shared thermometer for your metro."
+msgstr "በዚህ ወር እያንዳንዱ የተረጋገጠ ሰዓት ለከተማዎ አንድ የጋራ ቴርሞሜትር ይሞላል።"
+
+#: apps/quests/templates/quests/index.html
+msgid "See the thermometer"
+msgstr "ቴርሞሜትሩን ይመልከቱ"
+
+#: apps/quests/templates/quests/index.html
+msgid "Your rhythm"
+msgstr "ዜማዎ"
+
+#: apps/quests/templates/quests/index.html
+msgid "Cause passport"
+msgstr "የምክንያት ፓስፖርት"
+
+#: apps/quests/templates/quests/index.html
+msgid "Explorer"
+msgstr "አሳሽ"
+
+#: apps/quests/templates/quests/index.html
+msgid "Open my passport"
+msgstr "ፓስፖርቴን ክፈት"
+
+#: apps/quests/templates/quests/index.html
+msgid "Choose my causes"
+msgstr "ምክንያቶቼን ምረጥ"
+
+#: apps/quests/templates/quests/index.html
+msgid "%(done)s of %(total)s done"
+msgstr "ከ%(total)s %(done)s ተጠናቋል"
+
+#: apps/quests/templates/quests/index.html
+msgid "%(earned)s of %(total)s causes stamped"
+msgstr "ከ%(total)s %(earned)s ምክንያቶች ማህተም ተሰጥቷቸዋል"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "Your new level"
+msgstr "አዲሱ ደረጃዎ"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "The perk now unlocked"
+msgstr "አሁን የተከፈተው ጥቅም"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "See my rewards"
+msgstr "ሽልማቶቼን ይመልከቱ"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "Share it"
+msgstr "አጋራው"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "Nothing is sent from here: you choose where it goes. The sentence has no name and no hours."
+msgstr "ከዚህ ምንም አይላክም፤ የሚሄድበትን የሚመርጡት እርስዎ ነዎት። ዓረፍተ ነገሩ ስምም ሰዓትም የለውም።"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "Email"
+msgstr "ኢሜይል"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "The page the sentence links to:"
+msgstr "ዓረፍተ ነገሩ የሚያገናኘው ገጽ፦"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "Back to quests"
+msgstr "ወደ ተልዕኮዎች ተመለስ"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "See all 20 levels"
+msgstr "ሁሉንም 20 ደረጃዎች ይመልከቱ"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "Your verified volunteer hours lifted you here on %(day)s. Thank you for showing up."
+msgstr "የተረጋገጡ የበጎ ፈቃድ ሰዓቶችዎ በ%(day)s ወደዚህ አድርሰውዎታል። ስለተገኙ እናመሰግናለን።"
+
+#: apps/quests/templates/quests/passport.html
+msgid "One stamp for each cause you give a verified volunteer day to."
+msgstr "ለእያንዳንዱ የተረጋገጠ የበጎ ፈቃድ ቀን የሰጡበት ምክንያት አንድ ማህተም።"
+
+#: apps/quests/templates/quests/passport.html
+msgid "Passport"
+msgstr "ፓስፖርት"
+
+#: apps/quests/templates/quests/passport.html
+msgid "Your cause passport"
+msgstr "የምክንያት ፓስፖርትዎ"
+
+#: apps/quests/templates/quests/passport.html
+msgid "One stamp for each cause you give a verified volunteer day to. Hours logged by hand carry no cause, so they earn no stamp."
+msgstr "ለእያንዳንዱ የተረጋገጠ የበጎ ፈቃድ ቀን የሰጡበት ምክንያት አንድ ማህተም። በእጅ የተመዘገቡ ሰዓቶች ምክንያት ስለሌላቸው ማህተም አያገኙም።"
+
+#: apps/quests/templates/quests/passport.html
+msgid "Not stamped yet"
+msgstr "እስካሁን ማህተም አልተሰጠም"
+
+#: apps/quests/templates/quests/passport.html
+msgid "You follow this cause"
+msgstr "ይህንን ምክንያት ይከተላሉ"
+
+#: apps/quests/templates/quests/passport.html
+msgid "You have stamps in %(count)s causes or more."
+msgstr "በ%(count)s ወይም ከዚያ በላይ ምክንያቶች ማህተም አለዎት።"
+
+#: apps/quests/templates/quests/passport.html
+msgid "%(count)s more causes make you an Explorer: stamps in %(needed)s causes."
+msgstr "ተጨማሪ %(count)s ምክንያቶች አሳሽ ያደርጉዎታል፦ በ%(needed)s ምክንያቶች ማህተም።"
+
+#: apps/quests/templates/quests/passport.html
+msgid "%(counter)s verified day"
+msgid_plural "%(counter)s verified days"
+msgstr[0] "%(counter)s የተረጋገጠ ቀን"
+msgstr[1] "%(counter)s የተረጋገጡ ቀናት"
+
+#: apps/quests/templates/quests/passport.html
+msgid "First on %(day)s"
+msgstr "በ%(day)s የመጀመሪያ"
+
+#: apps/quests/views.py
+msgid "Your causes are saved."
+msgstr "ምክንያቶችዎ ተቀምጠዋል።"
+
+#: data/quests.json
+msgid "Join and make your profile"
+msgstr "ይቀላቀሉና መገለጫዎን ይፍጠሩ"
+
+#: data/quests.json
+msgid "Your account and profile start when you join, so this step is already done."
+msgstr "መለያዎና መገለጫዎ ሲቀላቀሉ ይጀምራሉ፤ ስለዚህ ይህ እርምጃ አስቀድሞ ተጠናቋል።"
+
+#: data/quests.json
+msgid "Tick the causes you care about. Only you see them."
+msgstr "የሚያሳስቡዎትን ምክንያቶች ምልክት ያድርጉ። እነሱን እርስዎ ብቻ ያያሉ።"
+
+#: data/quests.json
+msgid "Save the search you use most and we tell you when a new day matches it."
+msgstr "በብዛት የሚጠቀሙበትን ፍለጋ ያስቀምጡ፤ አዲስ ቀን ሲገጥም እናሳውቅዎታለን።"
+
+#: data/quests.json
+msgid "Sign up for a day"
+msgstr "ለቀን ይመዝገቡ"
+
+#: data/quests.json
+msgid "Pick a volunteer day that suits you and join it."
+msgstr "የሚስማማዎትን የበጎ ፈቃድ ቀን ይምረጡና ይቀላቀሉ።"
+
+#: data/quests.json
+msgid "Check in and get verified"
+msgstr "ይመዝግቡና ይረጋገጡ"
+
+#: data/quests.json
+msgid "Check in on the day. Your first verified check-in finishes the first steps."
+msgstr "በቀኑ ይመዝገቡ። የመጀመሪያ የተረጋገጠ ምዝገባዎ የመጀመሪያ እርምጃዎችን ያጠናቅቃል።"
+
+#: data/quests.json
+msgid "Good Deeds Day"
+msgstr "የመልካም ስራ ቀን"
+
+#: data/quests.json
+msgid "Give a verified volunteer day in the week of Good Deeds Day, Israel's national day of giving."
+msgstr "የእስራኤል ብሔራዊ የመስጠት ቀን በሆነው የመልካም ስራ ቀን ሳምንት የተረጋገጠ የበጎ ፈቃድ ቀን ይስጡ።"
+
+#: data/quests.json
+msgid "Holiday food drive"
+msgstr "የበዓል የምግብ ዘመቻ"
+
+#: data/quests.json
+msgid "Help at a food or hunger day in the two weeks before Rosh Hashanah or Pesach."
+msgstr "ከሮሽ ሃሻናህ ወይም ከፋሲካ (ፔሳህ) በፊት ባሉት ሁለት ሳምንታት በምግብ ወይም በረሃብ ቀን እርዱ።"
+
+#: data/quests.json
+msgid "Martin Luther King Jr. Day of Service"
+msgstr "ማርቲን ሉተር ኪንግ ጁኒየር የአገልግሎት ቀን"
+
+#: data/quests.json
+msgid "Give a verified volunteer day around the third Monday of January."
+msgstr "በጥር ሦስተኛ ሰኞ አካባቢ የተረጋገጠ የበጎ ፈቃድ ቀን ይስጡ።"
+
+#: data/quests.json
+msgid "9/11 Day of Service"
+msgstr "9/11 የአገልግሎት ቀን"
+
+#: data/quests.json
+msgid "Give a verified volunteer day around 11 September."
+msgstr "በሴፕቴምበር 11 አካባቢ የተረጋገጠ የበጎ ፈቃድ ቀን ይስጡ።"
+
+#: data/quests.json
+msgid "GivingTuesday"
+msgstr "GivingTuesday"
+
+#: data/quests.json
+msgid "Give a verified volunteer day around GivingTuesday, the Tuesday after Thanksgiving."
+msgstr "ከምስጋና ቀን በኋላ ባለው ማክሰኞ በGivingTuesday አካባቢ የተረጋገጠ የበጎ ፈቃድ ቀን ይስጡ።"
+
+#: data/quests.json
+msgid "Teach or mentor"
+msgstr "ማስተማርና መምከር"
+
+#: data/quests.json
+msgid "Do a verified volunteer day in a role that asks for teaching and mentoring."
+msgstr "ማስተማርና መምከር በሚጠይቅ ሚና የተረጋገጠ የበጎ ፈቃድ ቀን ያድርጉ።"
+
+#: data/quests.json
+msgid "Translate"
+msgstr "ተርጉም"
+
+#: data/quests.json
+msgid "Do a verified volunteer day in a role that asks for translation."
+msgstr "ትርጉም በሚጠይቅ ሚና የተረጋገጠ የበጎ ፈቃድ ቀን ያድርጉ።"
+
+#: data/quests.json
+msgid "Cook for a crowd"
+msgstr "ለብዙ ሰው ምግብ ማብሰል"
+
+#: data/quests.json
+msgid "Do a verified volunteer day in a role that asks for cooking for many people."
+msgstr "ለብዙ ሰው ምግብ ማብሰል በሚጠይቅ ሚና የተረጋገጠ የበጎ ፈቃድ ቀን ያድርጉ።"
+
+#: data/quests.json
+msgid "Drive"
+msgstr "ማሽከርከር"
+
+#: data/quests.json
+msgid "Do a verified volunteer day in a role that asks for driving."
+msgstr "ማሽከርከር በሚጠይቅ ሚና የተረጋገጠ የበጎ ፈቃድ ቀን ያድርጉ።"
+
+#: data/quests.json
+msgid "First aid"
+msgstr "የመጀመሪያ ዕርዳታ"
+
+#: data/quests.json
+msgid "Do a verified volunteer day in a role that asks for first aid."
+msgstr "የመጀመሪያ ዕርዳታ በሚጠይቅ ሚና የተረጋገጠ የበጎ ፈቃድ ቀን ያድርጉ።"
+
+#: data/quests.json
+msgid "Take photographs"
+msgstr "ፎቶ አንሱ"
+
+#: data/quests.json
+msgid "Do a verified volunteer day in a role that asks for photography."
+msgstr "ፎቶግራፍ በሚጠይቅ ሚና የተረጋገጠ የበጎ ፈቃድ ቀን ያድርጉ።"
+
+#: data/quests.json
+msgid "100 verified hours"
+msgstr "100 የተረጋገጡ ሰዓቶች"
+
+#: data/quests.json
+msgid "You have given 100 verified hours. The next level keeps getting closer."
+msgstr "100 የተረጋገጡ ሰዓቶችን ሰጥተዋል። ቀጣዩ ደረጃ እየቀረበ ይሄዳል።"
+
+#: data/quests.json
+msgid "140 verified hours"
+msgstr "140 የተረጋገጡ ሰዓቶች"
+
+#: data/quests.json
+msgid "You have given 140 verified hours. The next level keeps getting closer."
+msgstr "140 የተረጋገጡ ሰዓቶችን ሰጥተዋል። ቀጣዩ ደረጃ እየቀረበ ይሄዳል።"
+
+#: data/quests.json
+msgid "190 verified hours"
+msgstr "190 የተረጋገጡ ሰዓቶች"
+
+#: data/quests.json
+msgid "You have given 190 verified hours. The next level keeps getting closer."
+msgstr "190 የተረጋገጡ ሰዓቶችን ሰጥተዋል። ቀጣዩ ደረጃ እየቀረበ ይሄዳል።"
+
+#: data/quests.json
+msgid "255 verified hours"
+msgstr "255 የተረጋገጡ ሰዓቶች"
+
+#: data/quests.json
+msgid "You have given 255 verified hours. The next level keeps getting closer."
+msgstr "255 የተረጋገጡ ሰዓቶችን ሰጥተዋል። ቀጣዩ ደረጃ እየቀረበ ይሄዳል።"
+
+#: data/quests.json
+msgid "335 verified hours"
+msgstr "335 የተረጋገጡ ሰዓቶች"
+
+#: data/quests.json
+msgid "You have given 335 verified hours. The next level keeps getting closer."
+msgstr "335 የተረጋገጡ ሰዓቶችን ሰጥተዋል። ቀጣዩ ደረጃ እየቀረበ ይሄዳል።"
+
+#: data/quests.json
+msgid "24 months with a verified day"
+msgstr "24 ወራት የተረጋገጠ ቀን"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 24 different months."
+msgstr "በ24 የተለያዩ ወራት የተረጋገጠ የበጎ ፈቃድ ቀን ሰጥተዋል።"
+
+#: data/quests.json
+msgid "30 months with a verified day"
+msgstr "30 ወራት የተረጋገጠ ቀን"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 30 different months."
+msgstr "በ30 የተለያዩ ወራት የተረጋገጠ የበጎ ፈቃድ ቀን ሰጥተዋል።"
+
+#: data/quests.json
+msgid "36 months with a verified day"
+msgstr "36 ወራት የተረጋገጠ ቀን"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 36 different months."
+msgstr "በ36 የተለያዩ ወራት የተረጋገጠ የበጎ ፈቃድ ቀን ሰጥተዋል።"
+
+#: data/quests.json
+msgid "42 months with a verified day"
+msgstr "42 ወራት የተረጋገጠ ቀን"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 42 different months."
+msgstr "በ42 የተለያዩ ወራት የተረጋገጠ የበጎ ፈቃድ ቀን ሰጥተዋል።"
+
+#: data/quests.json
+msgid "48 months with a verified day"
+msgstr "48 ወራት የተረጋገጠ ቀን"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 48 different months."
+msgstr "በ48 የተለያዩ ወራት የተረጋገጠ የበጎ ፈቃድ ቀን ሰጥተዋል።"
+
+#: data/quests.json
+msgid "54 months with a verified day"
+msgstr "54 ወራት የተረጋገጠ ቀን"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 54 different months."
+msgstr "በ54 የተለያዩ ወራት የተረጋገጠ የበጎ ፈቃድ ቀን ሰጥተዋል።"
+
+#: data/quests.json
+msgid "60 months with a verified day"
+msgstr "60 ወራት የተረጋገጠ ቀን"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 60 different months."
+msgstr "በ60 የተለያዩ ወራት የተረጋገጠ የበጎ ፈቃድ ቀን ሰጥተዋል።"
+
+#: data/quests.json
+msgid "66 months with a verified day"
+msgstr "66 ወራት የተረጋገጠ ቀን"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 66 different months."
+msgstr "በ66 የተለያዩ ወራት የተረጋገጠ የበጎ ፈቃድ ቀን ሰጥተዋል።"
+
+#: data/quests.json
+msgid "72 months with a verified day"
+msgstr "72 ወራት የተረጋገጠ ቀን"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 72 different months."
+msgstr "በ72 የተለያዩ ወራት የተረጋገጠ የበጎ ፈቃድ ቀን ሰጥተዋል።"
+
+#: data/quests.json
+msgid "78 months with a verified day"
+msgstr "78 ወራት የተረጋገጠ ቀን"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 78 different months."
+msgstr "በ78 የተለያዩ ወራት የተረጋገጠ የበጎ ፈቃድ ቀን ሰጥተዋል።"
+
+#: data/quests.json
+msgid "84 months with a verified day"
+msgstr "84 ወራት የተረጋገጠ ቀን"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 84 different months."
+msgstr "በ84 የተለያዩ ወራት የተረጋገጠ የበጎ ፈቃድ ቀን ሰጥተዋል።"
+
+#: data/quests.json
+msgid "90 months with a verified day"
+msgstr "90 ወራት የተረጋገጠ ቀን"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 90 different months."
+msgstr "በ90 የተለያዩ ወራት የተረጋገጠ የበጎ ፈቃድ ቀን ሰጥተዋል።"

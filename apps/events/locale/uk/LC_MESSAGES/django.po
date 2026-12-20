@@ -1,0 +1,1948 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/events/calfilter.py
+msgid "Any length"
+msgstr "Будь-яка тривалість"
+
+#: apps/events/calfilter.py
+msgid "Up to 2 hours"
+msgstr "До 2 годин"
+
+#: apps/events/calfilter.py
+msgid "2 to 4 hours"
+msgstr "Від 2 до 4 годин"
+
+#: apps/events/calfilter.py
+msgid "More than 4 hours"
+msgstr "Понад 4 години"
+
+#: apps/events/calfilter.py
+msgid "Any time of day"
+msgstr "Будь-який час доби"
+
+#: apps/events/calfilter.py
+msgid "Morning (before 12:00)"
+msgstr "Ранок (до 12:00)"
+
+#: apps/events/calfilter.py
+msgid "Afternoon (12:00 to 17:00)"
+msgstr "День (з 12:00 до 17:00)"
+
+#: apps/events/calfilter.py
+msgid "Evening (from 17:00)"
+msgstr "Вечір (з 17:00)"
+
+#: apps/events/calview/items.py
+msgid "Holiday or observance"
+msgstr "Свято або пам'ятна дата"
+
+#: apps/events/calview/params.py
+msgid "Previous month"
+msgstr "Попередній місяць"
+
+#: apps/events/calview/params.py
+msgid "Next month"
+msgstr "Наступний місяць"
+
+#: apps/events/calview/params.py
+msgid "Previous week"
+msgstr "Попередній тиждень"
+
+#: apps/events/calview/params.py
+msgid "Next week"
+msgstr "Наступний тиждень"
+
+#: apps/events/calview/params.py
+msgid "Previous day"
+msgstr "Попередній день"
+
+#: apps/events/calview/params.py
+msgid "Next day"
+msgstr "Наступний день"
+
+#: apps/events/calview/params.py
+msgid "Previous 30 days"
+msgstr "Попередні 30 днів"
+
+#: apps/events/calview/params.py
+msgid "Next 30 days"
+msgstr "Наступні 30 днів"
+
+#: apps/events/calview/params.py
+msgid "Month"
+msgstr "Місяць"
+
+#: apps/events/calview/params.py
+msgid "Week"
+msgstr "Тиждень"
+
+#: apps/events/calview/params.py
+msgid "Day"
+msgstr "День"
+
+#: apps/events/calview/params.py
+msgid "Agenda"
+msgstr "Порядок денний"
+
+#: apps/events/forms.py
+msgid "Causes"
+msgstr "Причини"
+
+#: apps/events/forms.py
+msgid "Optional. Pick what this day helps with."
+msgstr "Необов'язково. Оберіть, чому допомагає цей день."
+
+#: apps/events/forms.py
+msgid "Repeat"
+msgstr "Повтор"
+
+#: apps/events/forms.py
+msgid "Optional. Every repeat is a day of its own: you can change or cancel any one without touching the others."
+msgstr "Необов'язково. Кожен повтор є окремим днем: ви можете змінити або скасувати будь-який, не торкаючись інших."
+
+#: apps/events/forms.py
+msgid "Repeat until"
+msgstr "Повторювати до"
+
+#: apps/events/forms.py
+msgid "The last date a day may fall on, at most a year after the first day."
+msgstr "Остання дата, на яку може припадати день, не пізніше ніж через рік після першого дня."
+
+#: apps/events/forms.py
+msgid "Venue pin (latitude, longitude)"
+msgstr "Позначка місця (широта, довгота)"
+
+#: apps/events/forms.py
+msgid "In a maps app, press and hold the venue, then copy the two numbers. Or stand at the venue and tap Use my location."
+msgstr "У застосунку карт натисніть і утримуйте місце, потім скопіюйте два числа. Або станьте на місці й натисніть «Використати моє місцезнаходження»."
+
+#: apps/events/forms.py
+msgid "Check-in distance (metres)"
+msgstr "Відстань для реєстрації (метри)"
+
+#: apps/events/forms.py
+msgid "How close volunteers must be to the pin to check in."
+msgstr "Наскільки близько мають бути волонтери до координат, щоб відмітитися."
+
+#: apps/events/forms.py
+msgid "What the day asks of volunteers"
+msgstr "Чого день потребує від волонтерів"
+
+#: apps/events/forms.py
+msgid "Not said"
+msgstr "Не вказано"
+
+#: apps/events/forms.py
+msgid "Optional. Lets volunteers filter the calendar by what a day asks of them."
+msgstr "Необов'язково. Дає волонтерам фільтрувати календар за тим, чого день від них потребує."
+
+#: apps/events/forms.py
+msgid "Places"
+msgstr "Місця"
+
+#: apps/events/forms.py
+msgid "Optional. Leave empty for no limit."
+msgstr "Необов'язково. Залиште порожнім, якщо без обмеження."
+
+#: apps/events/forms.py
+msgid "Title"
+msgstr "Заголовок"
+
+#: apps/events/forms.py
+msgid "What volunteers will do"
+msgstr "Що робитимуть волонтери"
+
+#: apps/events/forms.py
+msgid "Time zone of the venue"
+msgstr "Часовий пояс місця"
+
+#: apps/events/forms.py
+msgid "Starts"
+msgstr "Початок"
+
+#: apps/events/forms.py
+msgid "Ends"
+msgstr "Завершення"
+
+#: apps/events/forms.py
+msgid "Venue name"
+msgstr "Назва місця"
+
+#: apps/events/forms.py
+msgid "Street address"
+msgstr "Адреса вулиці"
+
+#: apps/events/forms.py
+msgid "City"
+msgstr "Місто"
+
+#: apps/events/forms.py
+msgid "Country"
+msgstr "Країна"
+
+#: apps/events/forms.py
+msgid "On the venue's clock. Volunteers filter the calendar by time of day, read from this."
+msgstr "За годинником місця. Волонтери фільтрують календар за часом доби, це читається звідси."
+
+#: apps/events/forms.py
+msgid "On the venue's clock. Volunteers filter the calendar by length, read from the start and this end."
+msgstr "За годинником місця. Волонтери фільтрують за тривалістю, яка рахується від початку та цього завершення."
+
+#: apps/events/forms.py
+msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
+msgstr "Введіть два числа, наприклад 32.0853, 34.7818 (спочатку широта, потім довгота)."
+
+#: apps/events/forms.py
+msgid "The day must end after it starts."
+msgstr "День має завершуватися після початку."
+
+#: apps/events/forms.py
+msgid "A volunteer day lasts at most 24 hours."
+msgstr "День волонтерства триває не більше 24 годин."
+
+#: apps/events/forms.py
+msgid "The day must end in the future."
+msgstr "День має завершитися в майбутньому."
+
+#: apps/events/forms.py
+msgid "The day must start in the future."
+msgstr "День має початися в майбутньому."
+
+#: apps/events/forms.py
+msgid "Choose the date the repeats end."
+msgstr "Оберіть дату, на яку закінчуються повтори."
+
+#: apps/events/forms.py
+msgid "Repeats can run for at most a year."
+msgstr "Повтори можуть тривати не більше року."
+
+#: apps/events/forms.py
+msgid "That date comes before the first repeat. Choose a later date, or choose Does not repeat."
+msgstr "Ця дата раніше за перший повтор. Оберіть пізнішу дату або оберіть «Не повторювати»."
+
+#: apps/events/messageview.py
+msgid "Your message went to %(count)s person. It is in their notices and, if they allow it, their email."
+msgid_plural "Your message went to %(count)s people. It is in their notices and, if they allow it, their email."
+msgstr[0] "Ваше повідомлення надіслано %(count)s особі. Воно з'явилося в їхніх повідомленнях і, якщо вони дозволили, на їхній електронній пошті."
+msgstr[1] "Ваше повідомлення надіслано %(count)s особам. Воно з'явилося в їхніх повідомленнях і, якщо вони дозволили, на їхній електронній пошті."
+msgstr[2] "Ваше повідомлення надіслано %(count)s особам. Воно з'явилося в їхніх повідомленнях і, якщо вони дозволили, на їхній електронній пошті."
+
+#: apps/events/messaging.py
+msgid "Only owners, admins and coordinators can write to a day's volunteers."
+msgstr "Лише власники, адміністратори та координатори можуть писати волонтерам дня."
+
+#: apps/events/messaging.py
+msgid "This day is not yours to write about."
+msgstr "Цей день не ваш, щоб писати про нього."
+
+#: apps/events/messaging.py
+msgid "You can write only about a day that is open and has not ended."
+msgstr "Писати можна лише про відкритий день, який ще не завершився."
+
+#: apps/events/messaging.py
+msgid "Write the message first."
+msgstr "Спочатку напишіть повідомлення."
+
+#: apps/events/messaging.py
+msgid "Keep the message to %(count)s characters or fewer."
+msgstr "Зробіть повідомлення не довшим за %(count)s символів."
+
+#: apps/events/messaging.py
+msgid "This day has had as many messages as are allowed in 24 hours. Try again tomorrow."
+msgstr "Для цього дня вже надіслано максимально дозволену за 24 години кількість повідомлень. Спробуйте завтра."
+
+#: apps/events/messaging.py
+msgid "Your organization has sent as many messages as are allowed in 24 hours."
+msgstr "Ваша організація вже надіслала максимально дозволену за 24 години кількість повідомлень."
+
+#: apps/events/messaging.py
+msgid "No one has signed up yet, so there is no one to write to."
+msgstr "Ще ніхто не записався, тож писати нікому."
+
+#: apps/events/models.py
+msgid "Open"
+msgstr "Відкрити"
+
+#: apps/events/models.py
+msgid "Cancelled"
+msgstr "Скасовано"
+
+#: apps/events/models.py
+msgid "Israel"
+msgstr "Ізраїль"
+
+#: apps/events/models.py
+msgid "US Eastern"
+msgstr "США, Східний час"
+
+#: apps/events/models.py
+msgid "US Central"
+msgstr "США, Центральний час"
+
+#: apps/events/models.py
+msgid "US Mountain"
+msgstr "США, Гірський час"
+
+#: apps/events/models.py
+msgid "US Arizona"
+msgstr "США, Аризона"
+
+#: apps/events/models.py
+msgid "US Pacific"
+msgstr "США, Тихоокеанський час"
+
+#: apps/events/models.py
+msgid "US Alaska"
+msgstr "США, Аляска"
+
+#: apps/events/models.py
+msgid "US Hawaii"
+msgstr "США, Гаваї"
+
+#: apps/events/models.py
+msgid "United Kingdom"
+msgstr "Велика Британія"
+
+#: apps/events/models.py
+msgid "Central Europe"
+msgstr "Центральна Європа"
+
+#: apps/events/models.py
+msgid "UTC"
+msgstr "UTC"
+
+#: apps/events/models.py
+msgid "No experience needed"
+msgstr "Досвід не потрібен"
+
+#: apps/events/models.py
+msgid "Physical work"
+msgstr "Фізична праця"
+
+#: apps/events/models.py
+msgid "Working with people"
+msgstr "Робота з людьми"
+
+#: apps/events/models.py
+msgid "A particular skill"
+msgstr "Певна навичка"
+
+#: apps/events/models.py
+msgid "Instant: people are confirmed at once"
+msgstr "Миттєво: людей підтверджують одразу"
+
+#: apps/events/models.py
+msgid "By approval: your team confirms each person"
+msgstr "За схваленням: команда підтверджує кожну людину"
+
+#: apps/events/models.py
+msgid "None"
+msgstr "Немає"
+
+#: apps/events/models.py
+msgid "Background check (United States)"
+msgstr "Перевірка на судимість (США)"
+
+#: apps/events/models.py
+msgid "Police certificate (Israel)"
+msgstr "Довідка про несудимість (Ізраїль)"
+
+#: apps/events/models.py
+msgid "Waiting for approval"
+msgstr "Очікує на схвалення"
+
+#: apps/events/models.py
+msgid "On the waiting list"
+msgstr "У списку очікування"
+
+#: apps/events/monthgrid.py
+msgid "%(date)s, no volunteer days"
+msgstr "%(date)s, волонтерських днів немає"
+
+#: apps/events/monthgrid.py
+msgid "%(date)s, %(count)d volunteer day"
+msgid_plural "%(date)s, %(count)d volunteer days"
+msgstr[0] "%(date)s, %(count)d волонтерський день"
+msgstr[1] "%(date)s, %(count)d волонтерські дні"
+msgstr[2] "%(date)s, %(count)d волонтерських днів"
+
+#: apps/events/observances.py
+msgid "Public holiday"
+msgstr "Державне свято"
+
+#: apps/events/observances.py
+msgid "National day"
+msgstr "Національний день"
+
+#: apps/events/observances.py
+msgid "Volunteering and giving"
+msgstr "Волонтерство та благодійність"
+
+#: apps/events/observances.py
+msgid "Worldwide day"
+msgstr "Всесвітній день"
+
+#: apps/events/organizer.py
+msgid "Volunteer days posted: %(count)d. Each stands alone: change or cancel any of them."
+msgstr "Опубліковано волонтерських днів: %(count)d. Кожен існує окремо: ви можете змінити або скасувати будь-який із них."
+
+#: apps/events/organizer.py
+msgid "Your volunteer day is posted."
+msgstr "Ваш волонтерський день опубліковано."
+
+#: apps/events/organizer.py
+msgid "Your volunteer day was saved."
+msgstr "Ваш волонтерський день збережено."
+
+#: apps/events/organizer.py
+msgid "The volunteer day is cancelled. People who joined will see that on its page."
+msgstr "Волонтерський день скасовано. Люди, які приєдналися, побачать це на його сторінці."
+
+#: apps/events/postform.py
+msgid "On a date (it can repeat)"
+msgstr "На певну дату (може повторюватися)"
+
+#: apps/events/postform.py
+msgid "Ongoing, no fixed day"
+msgstr "Триває, без фіксованого дня"
+
+#: apps/events/postform.py
+msgid "When"
+msgstr "Коли"
+
+#: apps/events/postform.py
+msgid "Offered until (ongoing only)"
+msgstr "Пропонується до (лише для триваючих)"
+
+#: apps/events/postform.py
+msgid "The last date people can join an ongoing role. Leave empty for 90 days."
+msgstr "Остання дата, до якої люди можуть приєднатися до триваючої ролі. Залиште порожнім на 90 днів."
+
+#: apps/events/postform.py
+msgid "Good for"
+msgstr "Підходить для"
+
+#: apps/events/postform.py
+msgid "Tick what suits this opportunity. People can filter the Find page by it."
+msgstr "Позначте, що підходить цій можливості. Люди зможуть фільтрувати сторінку пошуку за цим."
+
+#: apps/events/postform.py
+msgid "Languages spoken here"
+msgstr "Мови, якими тут говорять"
+
+#: apps/events/postform.py
+msgid "People can filter the Find page by language."
+msgstr "Люди зможуть фільтрувати сторінку пошуку за мовою."
+
+#: apps/events/postform.py
+msgid "This is done online"
+msgstr "Це відбувається онлайн"
+
+#: apps/events/postform.py
+msgid "Show the exact address only to confirmed volunteers"
+msgstr "Показувати точну адресу лише підтвердженим волонтерам"
+
+#: apps/events/postform.py
+msgid "When help is needed (ongoing only)"
+msgstr "Коли потрібна допомога (лише для триваючих)"
+
+#: apps/events/postform.py
+msgid "For a home, a shelter or any place that should not be public. The city still shows. Do not put the address in the title, the description or the venue name."
+msgstr "Для дому, притулку або будь-якого місця, яке не має бути публічним. Місто показуватиметься. Не вказуйте адресу в назві, описі чи назві місця."
+
+#: apps/events/postform.py
+msgid "For example: weekday mornings, or two hours a week."
+msgstr "Наприклад: ранки в будні або дві години на тиждень."
+
+#: apps/events/postform.py
+msgid "Online"
+msgstr "Онлайн"
+
+#: apps/events/postform.py
+msgid "This field is required."
+msgstr "Це поле обов'язкове."
+
+#: apps/events/postform.py
+msgid "Choose a date after today."
+msgstr "Оберіть дату після сьогоднішньої."
+
+#: apps/events/postform.py
+msgid "An ongoing role can be offered for at most a year."
+msgstr "Триваючу роль можна пропонувати не більше ніж на рік."
+
+#: apps/events/postform.py
+msgid "Skills needed"
+msgstr "Потрібні навички"
+
+#: apps/events/postform.py
+msgid "Nice to have"
+msgstr "Буде добре мати"
+
+#: apps/events/postform.py
+msgid "Role"
+msgstr "Роль"
+
+#: apps/events/postform.py
+msgid "Spots"
+msgstr "Місця"
+
+#: apps/events/postform.py
+msgid "How people join"
+msgstr "Як люди приєднуються"
+
+#: apps/events/postform.py
+msgid "Minimum age"
+msgstr "Мінімальний вік"
+
+#: apps/events/postform.py
+msgid "What this role does"
+msgstr "Що робить ця роль"
+
+#: apps/events/postform.py
+msgid "Training or briefing needed"
+msgstr "Потрібне навчання або інструктаж"
+
+#: apps/events/postform.py
+msgid "Check the volunteer must have"
+msgstr "Перевірка, яку має пройти волонтер"
+
+#: apps/events/postform.py
+msgid "Physical demands"
+msgstr "Фізичні вимоги"
+
+#: apps/events/postform.py
+msgid "Accessibility"
+msgstr "Доступність"
+
+#: apps/events/postform.py
+msgid "What to bring"
+msgstr "Що взяти з собою"
+
+#: apps/events/postform.py
+msgid "Largest group"
+msgstr "Найбільша група"
+
+#: apps/events/postform.py
+msgid "Leave empty for no limit. When a role is full, people join a waiting list."
+msgstr "Залиште порожнім, якщо без обмеження. Коли роль заповнена, люди потрапляють до списку очікування."
+
+#: apps/events/postform.py
+msgid "Accounts are for adults today, so this is information for now."
+msgstr "Облікові записи сьогодні призначені для дорослих, тож поки це лише інформація."
+
+#: apps/events/postform.py
+msgid "Shown as your requirement. We never ask for, hold or check the document."
+msgstr "Показується як ваша вимога. Ми ніколи не запитуємо, не зберігаємо і не перевіряємо цей документ."
+
+#: apps/events/postform.py
+msgid "For example: stands for two hours, lifts up to 10 kg."
+msgstr "Наприклад: стоїть дві години, піднімає до 10 кг."
+
+#: apps/events/postform.py
+msgid "For example: step-free entrance, seating available."
+msgstr "Наприклад: вхід без сходів, є місця для сидіння."
+
+#: apps/events/postform.py
+msgid "The most people one group may send. Leave empty if groups are fine."
+msgstr "Найбільша кількість людей від однієї групи. Залиште порожнім, якщо групи допустимі."
+
+#: apps/events/postform.py
+msgid "A skill is either needed or nice to have, not both."
+msgstr "Навичка або потрібна, або бажана, але не обидві водночас."
+
+#: apps/events/postform.py
+msgid "Choose at most %(count)d skills for one role."
+msgstr "Оберіть не більше %(count)d навичок для однієї ролі."
+
+#: apps/events/recurrence.py
+msgid "Does not repeat"
+msgstr "Не повторювати"
+
+#: apps/events/recurrence.py
+msgid "Every week"
+msgstr "Щотижня"
+
+#: apps/events/recurrence.py
+msgid "Every month, on the same date"
+msgstr "Щомісяця в той самий день"
+
+#: apps/events/recurrence.py
+msgid "That would make %(total)d upcoming days, and %(most)d is the most. Choose an earlier end date, or cancel a day you no longer need."
+msgstr "Це створить %(total)d майбутніх днів, а найбільше можна %(most)d. Оберіть ранішу дату закінчення або скасуйте день, який вам більше не потрібен."
+
+#: apps/events/roles.py
+msgid "You are signed up. Add the day to your calendar so you do not miss it."
+msgstr "Ви записані. Додайте день до свого календаря, щоб не пропустити його."
+
+#: apps/events/roles.py
+msgid "Your request was sent. The team will answer, and you will get a notice."
+msgstr "Ваш запит надіслано. Команда відповість, і ви отримаєте повідомлення."
+
+#: apps/events/roles.py
+msgid "This role is full, so you are on its waiting list. You will get a notice if a place opens."
+msgstr "Ця роль заповнена, тож ви в її списку очікування. Ви отримаєте повідомлення, якщо звільниться місце."
+
+#: apps/events/roles.py
+msgid "Choose skills from the list."
+msgstr "Оберіть навички зі списку."
+
+#: apps/events/roles.py
+msgid "A volunteer day that has ended cannot be changed."
+msgstr "Волонтерський день, який уже завершився, не можна змінити."
+
+#: apps/events/roles.py
+msgid "One opportunity can have at most %(count)d roles."
+msgstr "Одна можливість може мати не більше %(count)d ролей."
+
+#: apps/events/roles.py
+msgid "Spots cannot be fewer than the people already confirmed."
+msgstr "Місць не може бути менше, ніж уже підтверджених людей."
+
+#: apps/events/roles.py
+msgid "People are signed up for this role. Cancel the day or keep the role."
+msgstr "На цю роль записані люди. Скасуйте день або залиште роль."
+
+#: apps/events/roles.py
+msgid "Choose one of this day's roles."
+msgstr "Оберіть одну з ролей цього дня."
+
+#: apps/events/roles.py
+msgid "This volunteer day is no longer open."
+msgstr "Цей день волонтерства більше не відкритий."
+
+#: apps/events/roles.py
+msgid "You are already signed up for another role on this day."
+msgstr "Ви вже записані на іншу роль цього дня."
+
+#: apps/events/roles.py
+msgid "You already asked for another role on this day."
+msgstr "Ви вже запитували іншу роль цього дня."
+
+#: apps/events/roles.py
+msgid "This volunteer day is full."
+msgstr "Цей волонтерський день заповнено."
+
+#: apps/events/roles.py
+msgid "You have joined %(count)d upcoming days already. Leave one before joining another."
+msgstr "Ви вже приєдналися до %(count)d майбутніх днів. Залиште один, перш ніж приєднуватися до іншого."
+
+#: apps/events/roles.py
+msgid "This person is on the waiting list, not waiting for approval."
+msgstr "Ця людина в списку очікування, а не в очікуванні схвалення."
+
+#: apps/events/roles.py
+msgid "This role is full. Add a spot first, or decline."
+msgstr "Роль заповнена. Спочатку додайте місце або відхиліть запит."
+
+#: apps/events/roleviews.py
+msgid "The role was saved."
+msgstr "Роль збережено."
+
+#: apps/events/roleviews.py
+msgid "The role was removed."
+msgstr "Роль видалено."
+
+#: apps/events/roleviews.py
+msgid "The person was told."
+msgstr "Людину повідомлено."
+
+#: apps/events/roleviews.py
+msgid "The day was copied a week later. Check the date and change anything."
+msgstr "День скопійовано через тиждень. Перевірте дату та змініть, що потрібно."
+
+#: apps/events/roleviews.py
+msgid "Volunteer"
+msgstr "Волонтер"
+
+#: apps/events/search.py
+msgid "Search"
+msgstr "Пошук"
+
+#: apps/events/search.py
+msgid "Cause"
+msgstr "Причина"
+
+#: apps/events/search.py
+msgid "Any date"
+msgstr "Будь-яка дата"
+
+#: apps/events/search.py
+msgid "Today"
+msgstr "Сьогодні"
+
+#: apps/events/search.py
+msgid "Next 7 days"
+msgstr "Наступні 7 днів"
+
+#: apps/events/search.py
+msgid "Only days with places left"
+msgstr "Лише дні з вільними місцями"
+
+#: apps/events/search.py
+msgid "Any cause"
+msgstr "Будь-який напрям"
+
+#: apps/events/search.py
+msgid "Any city"
+msgstr "Будь-яке місто"
+
+#: apps/events/services.py
+msgid "Your role cannot change volunteer days."
+msgstr "Ваша роль не дозволяє змінювати дні волонтерства."
+
+#: apps/events/services.py
+msgid "This volunteer day belongs to another organization."
+msgstr "Цей день волонтерства належить іншій організації."
+
+#: apps/events/services.py
+msgid "You can post volunteer days once your organization is approved."
+msgstr "Ви зможете публікувати дні волонтерства після схвалення вашої організації."
+
+#: apps/events/services.py
+msgid "You already have %(count)d upcoming days. Cancel one or wait for it to pass."
+msgstr "У вас уже є %(count)d майбутніх днів. Скасуйте один або дочекайтеся, поки він мине."
+
+#: apps/events/services.py
+msgid "Places cannot be fewer than the people already signed up."
+msgstr "Місць не може бути менше, ніж людей, які вже записалися."
+
+#: apps/events/services.py
+msgid "A volunteer day that has ended cannot be cancelled."
+msgstr "Волонтерський день, який уже завершився, не можна скасувати."
+
+#: apps/events/services.py
+msgid "This volunteer day is not open."
+msgstr "Цей волонтерський день не відкритий."
+
+#: apps/events/services.py
+msgid "You can only leave a day that has not started."
+msgstr "Ви можете вийти лише з дня, який ще не почався."
+
+#: apps/events/templates/events/_calendar_bar.html
+msgid "View"
+msgstr "Вигляд"
+
+#: apps/events/templates/events/_calendar_bar.html
+msgid "List"
+msgstr "Список"
+
+#: apps/events/templates/events/_calendar_bar.html
+msgid "Show"
+msgstr "Показати"
+
+#: apps/events/templates/events/_calendar_bar.html
+msgid "All days"
+msgstr "Усі дні"
+
+#: apps/events/templates/events/_calendar_bar.html
+msgid "Mine"
+msgstr "Мої"
+
+#: apps/events/templates/events/_calendar_grid.html
+msgid "+%(count)s more"
+msgstr "ще +%(count)s"
+
+#: apps/events/templates/events/_day.html
+msgid "Ended"
+msgstr "Завершено"
+
+#: apps/events/templates/events/_day.html
+msgid "Full"
+msgstr "Заповнено"
+
+#: apps/events/templates/events/_day.html
+msgid "Join"
+msgstr "Приєднатися"
+
+#: apps/events/templates/events/_day.html
+msgid "Show on map"
+msgstr "Показати на карті"
+
+#: apps/events/templates/events/_day.html
+msgid "%(count)s place left"
+msgid_plural "%(count)s places left"
+msgstr[0] "Залишилося %(count)s місце."
+msgstr[1] "Залишилося %(count)s місця."
+msgstr[2] "Залишилося %(count)s місць."
+
+#: apps/events/templates/events/_day.html
+msgid "Join %(title)s"
+msgstr "Приєднатися до: %(title)s"
+
+#: apps/events/templates/events/_filters.html
+msgid "Find volunteer days"
+msgstr "Знайти дні волонтерства"
+
+#: apps/events/templates/events/_filters.html
+msgid "More filters"
+msgstr "Більше фільтрів"
+
+#: apps/events/templates/events/_filters.html
+msgid "Clear all filters"
+msgstr "Очистити всі фільтри"
+
+#: apps/events/templates/events/_filters.html
+msgid "Map"
+msgstr "Карта"
+
+#: apps/events/templates/events/_filters.html
+msgid "Finding your location…"
+msgstr "Визначаємо ваше місцезнаходження…"
+
+#: apps/events/templates/events/_filters.html
+msgid "Closest first. Your location stays in this browser; we never receive it."
+msgstr "Спершу найближчі. Ваше місцезнаходження залишається у цьому браузері; ми його ніколи не отримуємо."
+
+#: apps/events/templates/events/_filters.html
+msgid "Location is blocked. Allow it in your browser to sort by distance."
+msgstr "Доступ до місцезнаходження заблоковано. Дозвольте його у браузері, щоб сортувати за відстанню."
+
+#: apps/events/templates/events/_filters.html
+msgid "We could not find your location, so the days stay in date order."
+msgstr "Нам не вдалося визначити ваше місцезнаходження, тож дні лишаються в порядку дат."
+
+#: apps/events/templates/events/_filters.html
+msgid "{distance} from you"
+msgstr "{distance} від вас"
+
+#: apps/events/templates/events/_filters.html
+msgid "Showing days within {distance} of you."
+msgstr "Показуємо дні на відстані до {distance} від вас."
+
+#: apps/events/templates/events/_filters.html
+msgid "No volunteer days within {distance} of you. Try a wider distance."
+msgstr "Немає волонтерських днів на відстані до {distance} від вас. Спробуйте більшу відстань."
+
+#: apps/events/templates/events/_filters.html
+msgid "Closest to me"
+msgstr "Найближчі до мене"
+
+#: apps/events/templates/events/_filters.html
+msgid "Distance"
+msgstr "Відстань"
+
+#: apps/events/templates/events/_filters.html
+msgid "Any distance"
+msgstr "Будь-яка відстань"
+
+#: apps/events/templates/events/_foldsummary.html
+msgid "None selected"
+msgstr "Нічого не обрано"
+
+#: apps/events/templates/events/_foldsummary.html
+msgid "Selected: %(n)s"
+msgstr "Обрано: %(n)s"
+
+#: apps/events/templates/events/_join_bar.html
+msgid "Log in to join"
+msgstr "Увійдіть, щоб приєднатися"
+
+#: apps/events/templates/events/_join_bar.html
+msgid "Choose a role"
+msgstr "Оберіть роль"
+
+#: apps/events/templates/events/_join_bar.html
+msgid "Join this volunteer day"
+msgstr "Приєднатися до цього волонтерського дня"
+
+#: apps/events/templates/events/_joined.html
+msgid "You are in"
+msgstr "Ви записані"
+
+#: apps/events/templates/events/_joined.html
+msgid "Thank you for giving your time."
+msgstr "Дякуємо, що віддаєте свій час."
+
+#: apps/events/templates/events/_joined.html
+msgid "Add to my calendar"
+msgstr "Додати до мого календаря"
+
+#: apps/events/templates/events/_joined.html
+msgid "What happens next"
+msgstr "Що буде далі"
+
+#: apps/events/templates/events/_joined.html
+msgid "Your role"
+msgstr "Ваша роль"
+
+#: apps/events/templates/events/_joined.html
+msgid "Open on a map"
+msgstr "Відкрити на карті"
+
+#: apps/events/templates/events/_joined.html
+msgid "There is no check-in online. Log your hours afterwards and the team confirms them."
+msgstr "Онлайн-відмітки немає. Заповніть свої години пізніше, і команда їх підтвердить."
+
+#: apps/events/templates/events/_joined.html
+msgid "When you arrive, open this page and tap Check in."
+msgstr "Коли прибудете, відкрийте цю сторінку і натисніть «Відмітитися»."
+
+#: apps/events/templates/events/_joined.html
+msgid "Plans change. You can leave until the day starts."
+msgstr "Плани змінюються. Ви можете вийти до початку дня."
+
+#: apps/events/templates/events/_manage_day.html
+msgid "%(count)s person signed up"
+msgid_plural "%(count)s people signed up"
+msgstr[0] "%(count)s людина записана"
+msgstr[1] "%(count)s людини записані"
+msgstr[2] "%(count)s людей записані"
+
+#: apps/events/templates/events/_manage_day.html
+msgid "%(taken)s of %(total)s places taken"
+msgstr "Зайнято %(taken)s з %(total)s місць"
+
+#: apps/events/templates/events/_roles.html
+msgid "Roles"
+msgstr "Ролі"
+
+#: apps/events/templates/events/_roles.html
+msgid "Full: join the waiting list"
+msgstr "Заповнено: приєднатися до списку очікування"
+
+#: apps/events/templates/events/_roles.html
+msgid "Requirement"
+msgstr "Вимога"
+
+#: apps/events/templates/events/_roles.html
+msgid "Training"
+msgstr "Навчання"
+
+#: apps/events/templates/events/_roles.html
+msgid "Languages"
+msgstr "Мови"
+
+#: apps/events/templates/events/_roles.html
+msgid "You are signed up for this role."
+msgstr "Ви записані на цю роль."
+
+#: apps/events/templates/events/_roles.html
+msgid "You asked for this role. The team will answer."
+msgstr "Ви запитали цю роль. Команда відповість."
+
+#: apps/events/templates/events/_roles.html
+msgid "You are on the waiting list for this role."
+msgstr "Ви в списку очікування на цю роль."
+
+#: apps/events/templates/events/_roles.html
+msgid "Join the waiting list"
+msgstr "Приєднатися до списку очікування"
+
+#: apps/events/templates/events/_roles.html
+msgid "Ask to join this role"
+msgstr "Запитати про участь у цій ролі"
+
+#: apps/events/templates/events/_roles.html
+msgid "Join this role"
+msgstr "Приєднатися до цієї ролі"
+
+#: apps/events/templates/events/_roles.html
+msgid "%(count)s spot left"
+msgid_plural "%(count)s spots left"
+msgstr[0] "Залишилось %(count)s місце"
+msgstr[1] "Залишилось %(count)s місця"
+msgstr[2] "Залишилось %(count)s місць"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "nice to have"
+msgstr "бажано мати"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Change this role"
+msgstr "Змінити цю роль"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "asked to join"
+msgstr "запитав про участь"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Confirm"
+msgstr "Підтвердити"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Decline"
+msgstr "Відхилити"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "on the waiting list"
+msgstr "у списку очікування"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "This day has no roles. Volunteers join the day as a whole."
+msgstr "У цього дня немає ролей. Волонтери приєднуються до дня загалом."
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Add a role"
+msgstr "Додати роль"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Copy this day, with its roles, a week later"
+msgstr "Скопіювати цей день з його ролями на тиждень пізніше"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "%(count)s confirmed"
+msgid_plural "%(count)s confirmed"
+msgstr[0] "%(count)s підтверджено"
+msgstr[1] "%(count)s підтверджено"
+msgstr[2] "%(count)s підтверджено"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "%(taken)s of %(total)s spots taken"
+msgstr "Зайнято %(taken)s з %(total)s місць"
+
+#: apps/events/templates/events/_when.html
+msgid "Ongoing, offered until %(date)s"
+msgstr "Триває, пропонується до %(date)s"
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "Move"
+msgstr "Перемістити"
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "Previous"
+msgstr "Назад"
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "Next"
+msgstr "Далі"
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "Keys: M month, W week, D day, A agenda, T today, K previous, J next."
+msgstr "Клавіші: M місяць, W тиждень, D день, A порядок денний, T сьогодні, K попередній, J наступний."
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "%(start)s to %(end)s"
+msgstr "з %(start)s до %(end)s"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "You have no volunteer days in this range"
+msgstr "У цьому діапазоні у вас немає волонтерських днів"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "No volunteer days in this range"
+msgstr "У цьому діапазоні волонтерських днів немає"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "Look at another date, or find an opportunity you can join."
+msgstr "Перегляньте іншу дату або знайдіть можливість, до якої можна приєднатися."
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "Find an opportunity"
+msgstr "Знайти можливість"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "Post a volunteer day"
+msgstr "Опублікуйте день волонтерства"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "Run a nonprofit?"
+msgstr "Керуєте неприбутковою організацією?"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "See how to post a volunteer day"
+msgstr "Дізнайтеся, як опублікувати день волонтерства"
+
+#: apps/events/templates/events/cal/_entry.html
+msgid "Joined"
+msgstr "Приєдналися"
+
+#: apps/events/templates/events/cal/_entry.html
+msgid "From %(source)s"
+msgstr "З %(source)s"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "Interests (causes)"
+msgstr "Інтереси (сфери)"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "(remove)"
+msgstr "(прибрати)"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "Show these causes"
+msgstr "Показати ці сфери"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "Listed elsewhere"
+msgstr "Оголошено деінде"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "More filters on the Find page"
+msgstr "Більше фільтрів на сторінці пошуку"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "Subscribe to this calendar"
+msgstr "Підписатися на цей календар"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "(only days that match your filters; no personal data)"
+msgstr "(лише дні, що відповідають вашим фільтрам; без персональних даних)"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "(holidays, observances and public volunteer days; no personal data)"
+msgstr "(свята, пам'ятні дати та публічні дні волонтерства; без персональних даних)"
+
+#: apps/events/templates/events/cal/_grid.html
+msgid "Nothing this day"
+msgstr "Цього дня нічого немає"
+
+#: apps/events/templates/events/cal/_mini.html
+msgid "%(count)s volunteer day"
+msgid_plural "%(count)s volunteer days"
+msgstr[0] "%(count)s день волонтерства"
+msgstr[1] "%(count)s дні волонтерства"
+msgstr[2] "%(count)s днів волонтерства"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "You have no volunteer days on this date"
+msgstr "У вас немає днів волонтерства на цю дату"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "No volunteer days on this date"
+msgstr "На цю дату днів волонтерства немає"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "Open this day"
+msgstr "Відкрити цей день"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "Choose a date"
+msgstr "Оберіть дату"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "You have no volunteer days this month"
+msgstr "У вас немає днів волонтерства цього місяця"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "No volunteer days are listed this month"
+msgstr "Цього місяця днів волонтерства не запропоновано"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "%(count)s volunteer day this month. Choose a date to see it."
+msgid_plural "%(count)s volunteer days this month. Choose a date to see them."
+msgstr[0] "%(count)s день волонтерства цього місяця. Оберіть дату, щоб його побачити."
+msgstr[1] "%(count)s дні волонтерства цього місяця. Оберіть дату, щоб їх побачити."
+msgstr[2] "%(count)s днів волонтерства цього місяця. Оберіть дату, щоб їх побачити."
+
+#: apps/events/templates/events/cal/_search.html
+msgid "Search volunteer days"
+msgstr "Пошук волонтерських днів"
+
+#: apps/events/templates/events/cal/_search.html
+msgid "Near (city or ZIP code)"
+msgstr "Поблизу (місто або поштовий індекс)"
+
+#: apps/events/templates/events/cal/_search.html
+msgid "We could not find that place. Try a city name or a postcode."
+msgstr "Нам не вдалося знайти це місце. Спробуйте назву міста або поштовий індекс."
+
+#: apps/events/templates/events/cal/_search.html
+msgid "Time of day"
+msgstr "Час доби"
+
+#: apps/events/templates/events/cal/_search.html
+msgid "Length"
+msgstr "Тривалість"
+
+#: apps/events/templates/events/cal/_search.html
+msgid "Online only"
+msgstr "Лише онлайн"
+
+#: apps/events/templates/events/cal/_search.html
+msgid "Skills"
+msgstr "Навички"
+
+#: apps/events/templates/events/cal/page.html
+msgid "Calendar"
+msgstr "Календар"
+
+#: apps/events/templates/events/cal/page.html
+msgid "Every volunteer day in your country on a calendar: month, week, day and agenda views, holidays and days listed by other organisations."
+msgstr "Усі волонтерські дні у вашій країні в календарі: вигляди за місяцями, тижнями, днями та порядком денним, свята та дні, що їх розмістили інші організації."
+
+#: apps/events/templates/events/cal/page.html
+msgid "Volunteer days, holidays and days listed elsewhere, in the view you like."
+msgstr "Волонтерські дні, свята та дні, розміщені в інших місцях, у вигляді, який вам зручний."
+
+#: apps/events/templates/events/cal/page.html
+msgid "Calendar tools"
+msgstr "Інструменти календаря"
+
+#: apps/events/templates/events/detail.html
+msgid "This volunteer day was cancelled."
+msgstr "Цей волонтерський день скасовано."
+
+#: apps/events/templates/events/detail.html
+msgid "This volunteer day has ended."
+msgstr "Цей волонтерський день завершився."
+
+#: apps/events/templates/events/detail.html
+msgid "Take my held place"
+msgstr "Займіть моє зарезервоване місце"
+
+#: apps/events/templates/events/detail.html
+msgid "Only your team can see this page until your organization is approved."
+msgstr "Лише ваша команда бачить цю сторінку, доки вашу організацію не буде схвалено."
+
+#: apps/events/templates/events/detail.html
+msgid "You are signed in. Tap Join to take your place."
+msgstr "Ви увійшли. Натисніть «Приєднатися», щоб зайняти місце."
+
+#: apps/events/templates/events/detail.html
+msgid "Details"
+msgstr "Відомості"
+
+#: apps/events/templates/events/detail.html
+msgid "Add to calendar"
+msgstr "Додати до календаря"
+
+#: apps/events/templates/events/detail.html
+msgid "Where"
+msgstr "Місце"
+
+#: apps/events/templates/events/detail.html
+msgid "The exact address is shown to volunteers once they are confirmed."
+msgstr "Точну адресу волонтери бачать лише після підтвердження."
+
+#: apps/events/templates/events/detail.html
+msgid "What it asks"
+msgstr "Що потрібно"
+
+#: apps/events/templates/events/detail.html
+msgid "Your sign-up"
+msgstr "Ваш запис"
+
+#: apps/events/templates/events/detail.html
+msgid "People are waiting for a place. If you cannot come, leaving lets the next one in."
+msgstr "Люди чекають на місце. Якщо ви не можете прийти, вихід дасть місце наступному."
+
+#: apps/events/templates/events/detail.html
+msgid "Leave this volunteer day"
+msgstr "Вийти з цього волонтерського дня"
+
+#: apps/events/templates/events/detail.html
+msgid "Manage this volunteer day"
+msgstr "Керувати цим волонтерським днем"
+
+#: apps/events/templates/events/form.html
+msgid "This volunteer day is cancelled. Its page stays up so people who joined can see why."
+msgstr "Волонтерський день скасовано. Його сторінка лишається, щоб люди, які приєдналися, бачили причину."
+
+#: apps/events/templates/events/form.html
+msgid "Changes show on the day's page straight away. Volunteers are not notified yet, so tell people about big changes yourself."
+msgstr "Зміни одразу з'являються на сторінці дня. Волонтерів поки не повідомляють, тож про великі зміни скажіть їм самі."
+
+#: apps/events/templates/events/form.html
+msgid "Tell volunteers what, when and where. They can join as soon as you post it."
+msgstr "Повідомте волонтерам, що, коли і де. Вони можуть приєднатися одразу після публікації."
+
+#: apps/events/templates/events/form.html
+msgid "Start from a template or paste an announcement"
+msgstr "Почніть із шаблону або вставте оголошення"
+
+#: apps/events/templates/events/form.html
+msgid "Start from a template"
+msgstr "Почати із шаблону"
+
+#: apps/events/templates/events/form.html
+msgid "Empty form"
+msgstr "Порожня форма"
+
+#: apps/events/templates/events/form.html
+msgid "Use this template"
+msgstr "Використати цей шаблон"
+
+#: apps/events/templates/events/form.html
+msgid "Or paste an announcement you already wrote"
+msgstr "Або вставте оголошення, яке ви вже написали"
+
+#: apps/events/templates/events/form.html
+msgid "We filled in what we could read from your text. Check every field before you post."
+msgstr "Ми заповнили те, що змогли прочитати у вашому тексті. Перевірте кожне поле, перш ніж опублікувати."
+
+#: apps/events/templates/events/form.html
+msgid "Some answers need a look. Fix the marked fields, then post again. Nothing you typed was lost."
+msgstr "Деякі відповіді потребують уваги. Виправте позначені поля і опублікуйте знову. Ваш текст не втрачено."
+
+#: apps/events/templates/events/form.html
+msgid "Progress"
+msgstr "Прогрес"
+
+#: apps/events/templates/events/form.html
+msgid "needs attention"
+msgstr "потребує уваги"
+
+#: apps/events/templates/events/form.html
+msgid "Pin set. Check it is the venue, not where you are standing."
+msgstr "Координати задано. Перевірте, що це місце проведення, а не те, де ви стоїте."
+
+#: apps/events/templates/events/form.html
+msgid "Location is blocked. Allow it in your browser, or paste the numbers instead."
+msgstr "Доступ до місцезнаходження заблоковано. Дозвольте його у своєму браузері або вставте числа вручну."
+
+#: apps/events/templates/events/form.html
+msgid "We could not find your location. Paste the numbers instead."
+msgstr "Не вдалося визначити ваше місцезнаходження. Вставте числа вручну."
+
+#: apps/events/templates/events/form.html
+msgid "Use my location"
+msgstr "Використати моє місцезнаходження"
+
+#: apps/events/templates/events/form.html
+msgid "Name a role and the skills it needs, so the right people see it. You can add more roles after posting. Leave the role name empty to post a day without roles."
+msgstr "Назвіть роль і навички, які вона потребує, щоб її побачили потрібні люди. Ролі можна додати й після публікації. Залиште назву ролі порожньою, щоб опублікувати день без ролей."
+
+#: apps/events/templates/events/form.html
+msgid "Back"
+msgstr "Назад"
+
+#: apps/events/templates/events/form.html
+msgid "Save"
+msgstr "Зберегти"
+
+#: apps/events/templates/events/form.html
+msgid "Post this day"
+msgstr "Опублікувати цей день"
+
+#: apps/events/templates/events/form.html
+msgid "This day has ended, so it can no longer be changed."
+msgstr "Цей день завершився, тож його більше не можна змінити."
+
+#: apps/events/templates/events/form.html
+msgid "Only owners, admins and coordinators can change volunteer days."
+msgstr "Змінювати волонтерські дні можуть лише власники, адміністратори та координатори."
+
+#: apps/events/templates/events/form.html
+msgid "Signed up"
+msgstr "Записалися"
+
+#: apps/events/templates/events/form.html
+msgid "No one has signed up yet. Share the day's page so people can find it."
+msgstr "Ще ніхто не записався. Поділіться сторінкою дня, щоб люди могли її знайти."
+
+#: apps/events/templates/events/form.html
+msgid "View the public page"
+msgstr "Переглянути публічну сторінку"
+
+#: apps/events/templates/events/form.html
+msgid "Write to the people signed up"
+msgstr "Написати людям, які записалися"
+
+#: apps/events/templates/events/form.html
+msgid "Each person gets your message in their notices, and by email unless they turned that off. Say only what they need for the day. Never put a phone number or an address in it that is not public."
+msgstr "Кожна людина отримає ваше повідомлення у своїх сповіщеннях, а також електронною поштою, якщо вона не вимкнула цього. Пишіть лише те, що людям потрібно для дня. Ніколи не вказуйте номер телефону чи адресу, яка не є публічною."
+
+#: apps/events/templates/events/form.html
+msgid "Message"
+msgstr "Повідомлення"
+
+#: apps/events/templates/events/form.html
+msgid "Send to everyone signed up"
+msgstr "Надіслати всім, хто записався"
+
+#: apps/events/templates/events/form.html
+msgid "Sent so far"
+msgstr "Надіслано досі"
+
+#: apps/events/templates/events/form.html
+msgid "Cancel this day"
+msgstr "Скасувати цей день"
+
+#: apps/events/templates/events/form.html
+msgid "The page stays up marked as cancelled. This cannot be undone."
+msgstr "Сторінка лишиться, позначена як скасована. Це неможливо скасувати."
+
+#: apps/events/templates/events/form.html
+msgid "Cancel this volunteer day"
+msgstr "Скасувати цей волонтерський день"
+
+#: apps/events/templates/events/form.html
+msgid "Back to volunteer days"
+msgstr "Назад до волонтерських днів"
+
+#: apps/events/templates/events/form.html
+msgid "Step %(n)s of %(total)s"
+msgstr "Крок %(n)s з %(total)s"
+
+#: apps/events/templates/events/list.html
+msgid "Volunteer opportunities near you"
+msgstr "Волонтерські можливості поблизу"
+
+#: apps/events/templates/events/list.html
+msgid "Join a volunteer day, check in when you arrive, and every verified hour counts toward your level and rewards. No account is needed to look around."
+msgstr "Приєднуйтесь до волонтерського дня, відмічайтеся, коли прибудете, і кожна перевірена година враховується у вашому рівні та винагородах. Щоб переглянути, обліковий запис не потрібен."
+
+#: apps/events/templates/events/list.html
+msgid "See the calendar"
+msgstr "Переглянути календар"
+
+#: apps/events/templates/events/list.html
+msgid "Map of these volunteer days"
+msgstr "Карта цих волонтерських днів"
+
+#: apps/events/templates/events/list.html
+msgid "Use two fingers to move the map"
+msgstr "Двома пальцями перемістіть карту"
+
+#: apps/events/templates/events/list.html
+msgid "Use Ctrl + scroll to zoom the map"
+msgstr "Використовуйте Ctrl + прокручування, щоб масштабувати карту"
+
+#: apps/events/templates/events/list.html
+msgid "Use ⌘ + scroll to zoom the map"
+msgstr "Використовуйте ⌘ + прокручування, щоб масштабувати карту"
+
+#: apps/events/templates/events/list.html
+msgid "Turn on JavaScript to see the map."
+msgstr "Увімкніть JavaScript, щоб побачити карту."
+
+#: apps/events/templates/events/list.html
+msgid "No volunteer days match these filters"
+msgstr "Жоден волонтерський день не відповідає цим фільтрам"
+
+#: apps/events/templates/events/list.html
+msgid "Clear a filter or two to see more."
+msgstr "Приберіть один-два фільтри, щоб побачити більше."
+
+#: apps/events/templates/events/list.html
+msgid "No volunteer days are open yet"
+msgstr "Волонтерські дні ще не відкрито"
+
+#: apps/events/templates/events/list.html
+msgid "Tell us where you are and we will email you when days open near you."
+msgstr "Скажіть, де ви, і ми надішлемо вам електронний лист, коли поблизу відкриються дні."
+
+#: apps/events/templates/events/list.html
+msgid "Tell me when days open near me"
+msgstr "Повідомте мені, коли поблизу відкриються дні"
+
+#: apps/events/templates/events/list.html
+msgid "Looking now? See other places to find volunteer opportunities"
+msgstr "Шукаєте зараз? Перегляньте інші місця для пошуку волонтерських можливостей"
+
+#: apps/events/templates/events/list.html
+msgid "Are you a nonprofit? List your volunteer days"
+msgstr "Ви некомерційна організація? Розмістіть свої волонтерські дні"
+
+#: apps/events/templates/events/list.html
+msgid "%(count)s volunteer day matches"
+msgid_plural "%(count)s volunteer days match"
+msgstr[0] "Відповідає %(count)s волонтерський день"
+msgstr[1] "Відповідають %(count)s волонтерські дні"
+msgstr[2] "Відповідають %(count)s волонтерських днів"
+
+#: apps/events/templates/events/list.html
+msgid "%(count)s volunteer day coming up"
+msgid_plural "%(count)s volunteer days coming up"
+msgstr[0] "Попереду %(count)s волонтерський день"
+msgstr[1] "Попереду %(count)s волонтерські дні"
+msgstr[2] "Попереду %(count)s волонтерських днів"
+
+#: apps/events/templates/events/list.html
+msgid "Showing the first %(shown)s. Narrow your search to see the rest."
+msgstr "Показано перші %(shown)s. Уточніть пошук, щоб побачити решту."
+
+#: apps/events/templates/events/manage.html
+msgid "Volunteer days"
+msgstr "Дні волонтерства"
+
+#: apps/events/templates/events/manage.html
+msgid "Post a day, see who signed up, and cancel it if plans change."
+msgstr "Розміщуйте день, дивіться, хто записався, і скасовуйте його, якщо плани змінюються."
+
+#: apps/events/templates/events/manage.html
+msgid "Only owners, admins and coordinators can post or change volunteer days."
+msgstr "Лише власники, адміністратори та координатори можуть публікувати або змінювати дні волонтерства."
+
+#: apps/events/templates/events/manage.html
+msgid "Upcoming"
+msgstr "Найближчі"
+
+#: apps/events/templates/events/manage.html
+msgid "No upcoming volunteer days"
+msgstr "Найближчих волонтерських днів немає"
+
+#: apps/events/templates/events/manage.html
+msgid "When you post a day, volunteers can find it, join it and add it to their calendar."
+msgstr "Щойно ви розмістите день, волонтери зможуть його знайти, приєднатися і додати до свого календаря."
+
+#: apps/events/templates/events/manage.html
+msgid "Post your first volunteer day"
+msgstr "Опублікуйте ваш перший день волонтерства"
+
+#: apps/events/templates/events/manage.html
+msgid "Past"
+msgstr "Минулі"
+
+#: apps/events/templates/events/paste.html
+msgid "Paste to draft"
+msgstr "Вставити в чернетку"
+
+#: apps/events/templates/events/paste.html
+msgid "Paste the text you already wrote for a newsletter, a message or a poster. We look for the date, the time, the address, how many people, the age, what to bring and the skills, and open the form filled in. You check everything before it is posted."
+msgstr "Вставте текст, який ви вже написали для розсилки, повідомлення чи плаката. Ми шукаємо дату, час, адресу, кількість людей, вік, що взяти з собою, та навички, і відкриваємо заповнену форму. Перевірте все, перш ніж опублікувати."
+
+#: apps/events/templates/events/paste.html
+msgid "Paste some text first."
+msgstr "Спершу вставте текст."
+
+#: apps/events/templates/events/paste.html
+msgid "Your announcement"
+msgstr "Ваше оголошення"
+
+#: apps/events/templates/events/paste.html
+msgid "Fill in the form"
+msgstr "Заповнити форму"
+
+#: apps/events/templates/events/paste.html
+msgid "Start from an empty form instead"
+msgstr "Почати з порожньої форми"
+
+#: apps/events/templates/events/role.html
+msgid "Save the role"
+msgstr "Зберегти роль"
+
+#: apps/events/templates/events/role.html
+msgid "Remove this role"
+msgstr "Видалити цю роль"
+
+#: apps/events/templates/events/role.html
+msgid "Back to the day"
+msgstr "Назад до дня"
+
+#: apps/events/templatetags/poststeps.py
+msgid "The day"
+msgstr "День"
+
+#: apps/events/templatetags/poststeps.py
+msgid "Volunteers"
+msgstr "Волонтери"
+
+#: apps/events/templatetags/poststeps.py
+msgid "First role"
+msgstr "Перша роль"
+
+#: apps/events/views.py
+msgid "You left this volunteer day."
+msgstr "Ви вийшли з цього волонтерського дня."
+
+#: apps/events/data/causes.json
+msgid "Food and hunger"
+msgstr "Харчування та голод"
+
+#: apps/events/data/causes.json
+msgid "Housing and homelessness"
+msgstr "Житло та бездомність"
+
+#: apps/events/data/causes.json
+msgid "Education and mentoring"
+msgstr "Освіта і наставництво"
+
+#: apps/events/data/causes.json
+msgid "Children and youth"
+msgstr "Діти та молодь"
+
+#: apps/events/data/causes.json
+msgid "Older adults"
+msgstr "Люди похилого віку"
+
+#: apps/events/data/causes.json
+msgid "Health and wellbeing"
+msgstr "Здоров'я та благополуччя"
+
+#: apps/events/data/causes.json
+msgid "Disability inclusion"
+msgstr "Інклюзія людей з інвалідністю"
+
+#: apps/events/data/causes.json
+msgid "Newcomers and refugees"
+msgstr "Новоприбулі та біженці"
+
+#: apps/events/data/causes.json
+msgid "Environment"
+msgstr "Довкілля"
+
+#: apps/events/data/causes.json
+msgid "Animals"
+msgstr "Тварини"
+
+#: apps/events/data/causes.json
+msgid "Emergency and disaster relief"
+msgstr "Надзвичайна допомога та ліквідація наслідків катастроф"
+
+#: apps/events/data/causes.json
+msgid "Community and neighbourhood"
+msgstr "Громада та сусідство"
+
+#: apps/events/data/causes.json
+msgid "Arts and culture"
+msgstr "Мистецтво і культура"
+
+#: apps/events/data/starters.json
+msgid "Food pantry or food drive"
+msgstr "Продовольчий банк або збір їжі"
+
+#: apps/events/data/starters.json
+msgid "Pantry shift"
+msgstr "Зміна в продовольчому банку"
+
+#: apps/events/data/starters.json
+msgid "Sort donated food, pack boxes and hand them out. We show you everything on arrival."
+msgstr "Сортуйте пожертвувані продукти, пакуйте набори і видавайте їх. Усе покажемо на місці."
+
+#: apps/events/data/starters.json
+msgid "Sorter and packer"
+msgstr "Сортувальник і пакувальник"
+
+#: apps/events/data/starters.json
+msgid "Distribution helper"
+msgstr "Помічник з видачі"
+
+#: apps/events/data/starters.json
+msgid "Community meal"
+msgstr "Громадська вечеря"
+
+#: apps/events/data/starters.json
+msgid "Prepare, serve and clear a hot meal for our neighbours."
+msgstr "Готуйте, подавайте і прибирайте гарячу страву для наших сусідів."
+
+#: apps/events/data/starters.json
+msgid "Cook"
+msgstr "Кухар"
+
+#: apps/events/data/starters.json
+msgid "Server"
+msgstr "Подавач"
+
+#: apps/events/data/starters.json
+msgid "Park or beach clean-up"
+msgstr "Прибирання парку або пляжу"
+
+#: apps/events/data/starters.json
+msgid "Clean-up morning"
+msgstr "Ранок прибирання"
+
+#: apps/events/data/starters.json
+msgid "Pick up litter and sort recycling. Gloves and bags are provided."
+msgstr "Збирайте сміття і сортуйте відходи для переробки. Рукавички і пакети надаємо."
+
+#: apps/events/data/starters.json
+msgid "Clean-up volunteer"
+msgstr "Волонтер з прибирання"
+
+#: apps/events/data/starters.json
+msgid "Team leader"
+msgstr "Керівник групи"
+
+#: apps/events/data/starters.json
+msgid "Tutoring and homework help"
+msgstr "Репетиторство та допомога з домашніми завданнями"
+
+#: apps/events/data/starters.json
+msgid "Homework help"
+msgstr "Допомога з домашніми завданнями"
+
+#: apps/events/data/starters.json
+msgid "Sit with a student and help with reading, maths or homework."
+msgstr "Сидьте зі школярем і допоможіть з читанням, математикою або домашнім завданням."
+
+#: apps/events/data/starters.json
+msgid "Tutor"
+msgstr "Репетитор"
+
+#: apps/events/data/starters.json
+msgid "Visiting older adults"
+msgstr "Відвідування літніх людей"
+
+#: apps/events/data/starters.json
+msgid "Friendly visits"
+msgstr "Дружні візити"
+
+#: apps/events/data/starters.json
+msgid "Spend an hour with an older neighbour: talk, play a game or walk."
+msgstr "Проведіть годину з літнім сусідом: поспілкуйтеся, пограйте в гру або прогуляйтеся."
+
+#: apps/events/data/starters.json
+msgid "Visitor"
+msgstr "Відвідувач"
+
+#: apps/events/data/starters.json
+msgid "Animal shelter"
+msgstr "Притулок для тварин"
+
+#: apps/events/data/starters.json
+msgid "Shelter morning"
+msgstr "Ранкова зміна в притулку"
+
+#: apps/events/data/starters.json
+msgid "Walk dogs, clean kennels and socialise cats."
+msgstr "Вигулюйте собак, прибирайте вольєри та спілкуйтеся з котами."
+
+#: apps/events/data/starters.json
+msgid "Animal helper"
+msgstr "Помічник з тваринами"
+
+#: apps/events/data/starters.json
+msgid "Community garden"
+msgstr "Громадський сад"
+
+#: apps/events/data/starters.json
+msgid "Garden work day"
+msgstr "День роботи в саду"
+
+#: apps/events/data/starters.json
+msgid "Plant, weed, water and harvest."
+msgstr "Садіть, полете, поливайте і збирайте врожай."
+
+#: apps/events/data/starters.json
+msgid "Gardener"
+msgstr "Садівник"
+
+#: apps/events/data/starters.json
+msgid "Relief supplies"
+msgstr "Допомога з гуманітарними товарами"
+
+#: apps/events/data/starters.json
+msgid "Packing relief supplies"
+msgstr "Пакування гуманітарної допомоги"
+
+#: apps/events/data/starters.json
+msgid "Sort and pack supplies for families in need and load the vehicles."
+msgstr "Сортуйте і пакуйте товари для родин, що потребують допомоги, і завантажуйте автомобілі."
+
+#: apps/events/data/starters.json
+msgid "Packer"
+msgstr "Пакувальник"
+
+#: apps/events/data/starters.json
+msgid "Driver"
+msgstr "Водій"
+
+#: apps/events/data/starters.json
+msgid "Youth sports and play"
+msgstr "Спорт і ігри для молоді"
+
+#: apps/events/data/starters.json
+msgid "Play and sports session"
+msgstr "Ігрове та спортивне заняття"
+
+#: apps/events/data/starters.json
+msgid "Help run games and sports for children and keep everyone safe and included."
+msgstr "Допоможіть проводити ігри та спорт для дітей і стежте, щоб усі були в безпеці та залучені."
+
+#: apps/events/data/starters.json
+msgid "Coach or helper"
+msgstr "Тренер або помічник"
+
+#: apps/events/data/starters.json
+msgid "Welcoming newcomers"
+msgstr "Привітання новоприбулих"
+
+#: apps/events/data/starters.json
+msgid "Conversation and welcome hour"
+msgstr "Розмовна година та зустріч"
+
+#: apps/events/data/starters.json
+msgid "Practise the local language with newcomers and help with everyday questions."
+msgstr "Практикуйте місцеву мову з новоприбулими і допомагайте з повсякденними питаннями."
+
+#: apps/events/data/starters.json
+msgid "Conversation partner"
+msgstr "Співрозмовник"
+
+#: apps/events/data/starters.json
+msgid "Interpreter"
+msgstr "Перекладач"
+
+#: data/skills.json
+msgid "Working together"
+msgstr "Спільна робота"
+
+#: data/skills.json
+msgid "Reliable"
+msgstr "Надійний"
+
+#: data/skills.json
+msgid "Teamwork"
+msgstr "Командна робота"
+
+#: data/skills.json
+msgid "Leadership"
+msgstr "Лідерство"
+
+#: data/skills.json
+msgid "Communication"
+msgstr "Комунікація"
+
+#: data/skills.json
+msgid "Kindness"
+msgstr "Доброта"
+
+#: data/skills.json
+msgid "Problem solving"
+msgstr "Вирішення проблем"
+
+#: data/skills.json
+msgid "Teaching and languages"
+msgstr "Викладання та мови"
+
+#: data/skills.json
+msgid "Teaching and mentoring"
+msgstr "Навчання і наставництво"
+
+#: data/skills.json
+msgid "Tutoring a school subject"
+msgstr "Репетиторство з шкільного предмета"
+
+#: data/skills.json
+msgid "Looking after children"
+msgstr "Догляд за дітьми"
+
+#: data/skills.json
+msgid "Translating or interpreting"
+msgstr "Переклад або усний переклад"
+
+#: data/skills.json
+msgid "Public speaking"
+msgstr "Публічні виступи"
+
+#: data/skills.json
+msgid "Food and gardens"
+msgstr "Харчування та сади"
+
+#: data/skills.json
+msgid "Cooking and serving"
+msgstr "Приготування і подавання їжі"
+
+#: data/skills.json
+msgid "Cooking for large groups"
+msgstr "Приготування для великих груп"
+
+#: data/skills.json
+msgid "Food safety"
+msgstr "Безпека харчових продуктів"
+
+#: data/skills.json
+msgid "Gardening"
+msgstr "Садівництво"
+
+#: data/skills.json
+msgid "Building and repairs"
+msgstr "Будівництво та ремонт"
+
+#: data/skills.json
+msgid "Painting"
+msgstr "Малярні роботи"
+
+#: data/skills.json
+msgid "Carpentry"
+msgstr "Столярні роботи"
+
+#: data/skills.json
+msgid "Electrical or plumbing work"
+msgstr "Електро- або сантехнічні роботи"
+
+#: data/skills.json
+msgid "Cleaning and tidying"
+msgstr "Прибирання та упорядкування"
+
+#: data/skills.json
+msgid "Driving and moving"
+msgstr "Водіння та переїзди"
+
+#: data/skills.json
+msgid "Driving and delivery"
+msgstr "Водіння і доставка"
+
+#: data/skills.json
+msgid "Warehouse and sorting"
+msgstr "Складування та сортування"
+
+#: data/skills.json
+msgid "Lifting and carrying"
+msgstr "Підйом і перенесення вантажів"
+
+#: data/skills.json
+msgid "Bicycle repair"
+msgstr "Ремонт велосипедів"
+
+#: data/skills.json
+msgid "Office and digital"
+msgstr "Офіс і цифрова робота"
+
+#: data/skills.json
+msgid "Office and data work"
+msgstr "Офісна робота та робота з даними"
+
+#: data/skills.json
+msgid "Data entry"
+msgstr "Введення даних"
+
+#: data/skills.json
+msgid "Websites and design"
+msgstr "Сайти та дизайн"
+
+#: data/skills.json
+msgid "Photography and video"
+msgstr "Фотографія та відео"
+
+#: data/skills.json
+msgid "Social media"
+msgstr "Соціальні мережі"
+
+#: data/skills.json
+msgid "Writing and editing"
+msgstr "Написання та редагування текстів"
+
+#: data/skills.json
+msgid "Care and health"
+msgstr "Догляд і здоров'я"
+
+#: data/skills.json
+msgid "First aid"
+msgstr "Перша допомога"
+
+#: data/skills.json
+msgid "Caring for older adults"
+msgstr "Догляд за людьми похилого віку"
+
+#: data/skills.json
+msgid "Caring for animals"
+msgstr "Догляд за тваринами"
+
+#: data/skills.json
+msgid "Visiting and companionship"
+msgstr "Відвідування та супровід"
+
+#: data/skills.json
+msgid "Listening to people in need"
+msgstr "Розмова з людьми, які потребують підтримки"
+
+#: data/skills.json
+msgid "Events and fundraising"
+msgstr "Заходи та збір коштів"
+
+#: data/skills.json
+msgid "Event organising"
+msgstr "Організація заходів"
+
+#: data/skills.json
+msgid "Fundraising"
+msgstr "Збір коштів"
+
+#: data/skills.json
+msgid "Welcoming and registration"
+msgstr "Прийом гостей і реєстрація"
+
+#: data/skills.json
+msgid "Music, art and performance"
+msgstr "Музика, мистецтво та виступи"
+
+#: data/skills.json
+msgid "Sports and coaching"
+msgstr "Спорт і тренерство"

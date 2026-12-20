@@ -1,0 +1,154 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/waivers/rules.py
+msgid "Read and accept this day's waiver before you join."
+msgstr "Прочитайте і прийміть відмову від відповідальності для цього дня, перш ніж приєднатися."
+
+#: apps/waivers/rules.py
+msgid "Only an owner or an admin can change the waiver."
+msgstr "Лише власник або адміністратор може змінити відмову від відповідальності."
+
+#: apps/waivers/rules.py
+msgid "Write a title and the waiver text."
+msgstr "Напишіть заголовок і текст відмови від відповідальності."
+
+#: apps/waivers/rules.py
+msgid "The title or the text is too long."
+msgstr "Заголовок або текст занадто довгі."
+
+#: apps/waivers/rules.py
+msgid "Publish a waiver before a day can require it."
+msgstr "Опублікуйте відмову від відповідальності, перш ніж день зможе її вимагати."
+
+#: apps/waivers/rules.py
+msgid "The waiver changed. Read the new version and accept it."
+msgstr "Відмову змінено. Прочитайте нову версію і прийміть її."
+
+#: apps/waivers/rules.py
+msgid "Type your full name."
+msgstr "Введіть своє повне ім'я."
+
+#: apps/waivers/rules.py
+msgid "Type today's date."
+msgstr "Введіть сьогоднішню дату."
+
+#: apps/waivers/teamviews.py
+msgid "Version %(number)d is now the current waiver."
+msgstr "Версія %(number)d тепер є чинною відмовою від відповідальності."
+
+#: apps/waivers/templates/waivers/_panel.html
+msgid "You accepted this day's waiver."
+msgstr "Ви прийняли відмову від відповідальності для цього дня."
+
+#: apps/waivers/templates/waivers/_panel.html
+msgid "This day asks you to read and accept a waiver before you join."
+msgstr "Цей день вимагає прочитати й прийняти відмову від відповідальності, перш ніж приєднатися."
+
+#: apps/waivers/templates/waivers/_panel.html
+msgid "Read and accept the waiver"
+msgstr "Прочитати і прийняти відмову"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Waiver text"
+msgstr "Текст відмови від відповідальності"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "You accepted this version."
+msgstr "Ви прийняли цю версію."
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Your full name"
+msgstr "Ваше повне ім'я"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Today's date"
+msgstr "Сьогоднішня дата"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Typing your name and the date is your signature. It is saved with this version of the waiver and appears in your data download."
+msgstr "Ваше ім'я та дата - це ваш підпис. Він зберігається разом із цією версією відмови і з'являється у вашому завантаженні даних."
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "I accept this waiver"
+msgstr "Я приймаю цю відмову від відповідальності"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Back to the volunteer day"
+msgstr "Назад до дня волонтерства"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "%(name)s asks every volunteer to accept this waiver (version %(number)s) before joining {{ event.title }}."
+msgstr "%(name)s просить кожного волонтера прийняти цю відмову від відповідальності (версія %(number)s), перш ніж приєднатися до {{ event.title }}."
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Waiver"
+msgstr "Відмова від відповідальності"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Write a waiver and choose the days that need it. A volunteer accepts the current version, with a typed full name and date, before joining. A new version asks everyone again. Earlier versions and their acceptances are kept."
+msgstr "Напишіть відмову від відповідальності і оберіть дні, які її потребують. Волонтер приймає чинну версію, вказавши повне ім'я та дату, перш ніж приєднатися. Нова версія просить усіх прийняти її знову. Попередні версії та прийняття зберігаються."
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Publish a new version"
+msgstr "Опублікувати нову версію"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Title"
+msgstr "Заголовок"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Text"
+msgstr "Текст"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Publish"
+msgstr "Опублікувати"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Versions"
+msgstr "Версії"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Current"
+msgstr "Чинна"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "No waiver yet."
+msgstr "Відмови ще немає."
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Upcoming days"
+msgstr "Найближчі дні"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Needs the waiver"
+msgstr "Потребує відмови від відповідальності"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Stop requiring"
+msgstr "Перестати вимагати"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Require the waiver"
+msgstr "Вимагати відмову від відповідальності"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "No upcoming days."
+msgstr "Найближчих днів немає."
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Back to the dashboard"
+msgstr "Назад до панелі керування"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Version %(number)s: %(title)s (%(when)s), accepted by %(count)s."
+msgstr "Версія %(number)s: %(title)s (%(when)s), прийнято: %(count)s."
+
+#: apps/waivers/views.py
+msgid "Thank you. You accepted the waiver. Tap Join to take your place."
+msgstr "Дякуємо. Ви прийняли відмову від відповідальності. Натисніть «Приєднатися», щоб зайняти місце."

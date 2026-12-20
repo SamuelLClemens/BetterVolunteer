@@ -1,0 +1,146 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/identity/rules.py
+msgid "Identity checks are not available."
+msgstr "Перевірка особи недоступна."
+
+#: apps/identity/rules.py
+msgid "Identity checks are not open to members under 18."
+msgstr "Перевірка особи не відкрита для учасників віком до 18 років."
+
+#: apps/identity/rules.py
+msgid "Your identity is already checked."
+msgstr "Вашу особу вже перевірено."
+
+#: apps/identity/rules.py
+msgid "The check could not be started. Please try again later."
+msgstr "Перевірку не вдалося розпочати. Спробуйте пізніше."
+
+#: apps/identity/rules.py
+msgid "Checks in person are not available."
+msgstr "Перевірки особисто недоступні."
+
+#: apps/identity/rules.py
+msgid "Only owners, admins and coordinators may record a check."
+msgstr "Фіксувати перевірку можуть лише власники, адміністратори та координатори."
+
+#: apps/identity/rules.py
+msgid "You cannot record your own check."
+msgstr "Ви не можете зафіксувати власну перевірку."
+
+#: apps/identity/rules.py
+msgid "Choose the kind of document you saw."
+msgstr "Оберіть вид документа, який ви бачили."
+
+#: apps/identity/rules.py
+msgid "Choose a volunteer who has joined one of your days."
+msgstr "Оберіть волонтера, який приєднався до одного з ваших днів."
+
+#: apps/identity/templates/identity/index.html
+msgid "Identity check"
+msgstr "Перевірка особи"
+
+#: apps/identity/templates/identity/index.html
+msgid "Check who you are once, so the people who rely on you can trust you. We keep only the result."
+msgstr "Перевірте одноразово свою особу, щоб люди, які на вас покладаються, могли вам довіряти. Ми зберігаємо лише результат."
+
+#: apps/identity/templates/identity/index.html
+msgid "A trusted service looks at your ID and a selfie once. We keep only the result: checked or not, over 18 or not, the date and which service did it. We never keep an image, a document number or the name on the document, and the service deletes its copy right after."
+msgstr "Довірена служба один раз перевіряє ваше посвідчення та селфі. Ми зберігаємо лише результат: перевірено чи ні, 18 років або більше, дату та назву служби, що перевірила. Ми ніколи не зберігаємо зображення, номер документа чи ім’я з документа, а служба видаляє свою копію одразу після перевірки."
+
+#: apps/identity/templates/identity/index.html
+msgid "Thank you. We are waiting for the result and will show it here."
+msgstr "Дякуємо. Ми чекаємо на результат і покажемо його тут."
+
+#: apps/identity/templates/identity/index.html
+msgid "Your identity is checked."
+msgstr "Вашу особу перевірено."
+
+#: apps/identity/templates/identity/index.html
+msgid "The last check did not pass. You can try again or ask a nonprofit team to check you in person."
+msgstr "Остання перевірка не пройшла. Ви можете спробувати ще раз або попросити команду неприбуткової організації перевірити вас особисто."
+
+#: apps/identity/templates/identity/index.html
+msgid "A check is waiting for its result."
+msgstr "Перевірка очікує на результат."
+
+#: apps/identity/templates/identity/index.html
+msgid "By starting you agree that the service reads your ID and compares a selfie with it. You can stop at any time. Nothing else on this site needs it."
+msgstr "Розпочинаючи, ви погоджуєтеся, що служба зчитує ваш документ і порівнює з ним селфі. Ви можете зупинитися будь-коли. Нічого іншого на цьому сайті це не потребує."
+
+#: apps/identity/templates/identity/index.html
+msgid "Start the check"
+msgstr "Розпочати перевірку"
+
+#: apps/identity/templates/identity/team.html
+msgid "Identity checks in person"
+msgstr "Перевірки особи особисто"
+
+#: apps/identity/templates/identity/team.html
+msgid "Look at the volunteer's document with them in front of you. Do not copy, photograph or write down anything from it. This page keeps the kind of document, the result and your name."
+msgstr "Подивіться документ волонтера, коли він перед вами. Нічого з нього не копіюйте, не фотографуйте і не записуйте. Ця сторінка зберігає вид документа, результат і ваше ім’я."
+
+#: apps/identity/templates/identity/team.html
+msgid "Volunteer"
+msgstr "Волонтер"
+
+#: apps/identity/templates/identity/team.html
+msgid "Kind of document you saw"
+msgstr "Вид документа, який ви бачили"
+
+#: apps/identity/templates/identity/team.html
+msgid "Result"
+msgstr "Результат"
+
+#: apps/identity/templates/identity/team.html
+msgid "The person is who they say, and the document is genuine"
+msgstr "Особа є тією, за кого себе видає, а документ справжній"
+
+#: apps/identity/templates/identity/team.html
+msgid "I could not confirm it"
+msgstr "Не вдалося це підтвердити"
+
+#: apps/identity/templates/identity/team.html
+msgid "The document shows the person is 18 or older"
+msgstr "Документ показує, що особі 18 років або більше"
+
+#: apps/identity/templates/identity/team.html
+msgid "Record the check"
+msgstr "Зафіксувати перевірку"
+
+#: apps/identity/templates/identity/team.html
+msgid "Only owners, admins and coordinators record checks."
+msgstr "Перевірки фіксують лише власники, адміністратори та координатори."
+
+#: apps/identity/templates/identity/team.html
+msgid "Recent checks"
+msgstr "Останні перевірки"
+
+#: apps/identity/templates/identity/team.html
+msgid "No checks yet."
+msgstr "Перевірок ще немає."
+
+#: apps/identity/views.py
+msgid "Identity card"
+msgstr "Посвідчення особи"
+
+#: apps/identity/views.py
+msgid "Passport"
+msgstr "Паспорт"
+
+#: apps/identity/views.py
+msgid "Driving licence"
+msgstr "Водійське посвідчення"
+
+#: apps/identity/views.py
+msgid "Other official document"
+msgstr "Інший офіційний документ"
+
+#: apps/identity/views.py
+msgid "The check was recorded."
+msgstr "Перевірку зафіксовано."

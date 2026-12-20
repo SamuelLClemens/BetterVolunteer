@@ -1,0 +1,126 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/responses/kinds.py
+msgid "Volunteers waiting for an answer"
+msgstr "답변을 기다리는 봉사자"
+
+#: apps/responses/kinds.py
+msgid "For a nonprofit's owners, admins and coordinators: when a sign-up or role request has waited several days with no answer."
+msgstr "비영리 단체의 소유자, 관리자 및 코디네이터용입니다. 신청 또는 역할 요청이 며칠 동안 답변 없이 대기 중인 경우에 표시됩니다."
+
+#: apps/responses/kinds.py
+msgid "%(count)d volunteer is waiting for an answer from %(org)s"
+msgid_plural "%(count)d volunteers are waiting for an answer from %(org)s"
+msgstr[0] "%(org)s의 답변을 기다리는 봉사자가 %(count)d명 있습니다."
+
+#: apps/responses/kinds.py
+msgid "One request has waited %(days)d days or more. Open the inbox to approve, decline or mark it seen."
+msgid_plural "%(count)d requests have waited %(days)d days or more. Open the inbox to approve, decline or mark them seen."
+msgstr[0] "%(count)d건의 요청이 %(days)d일 이상 대기 중입니다. 받은편지함을 열어 승인, 거절 또는 확인 표시를 해 주십시오."
+
+#: apps/responses/services.py
+msgid "Your role cannot answer requests."
+msgstr "현재 역할로는 요청에 답변할 수 없습니다."
+
+#: apps/responses/services.py
+msgid "Approve or decline a role request on the day's page."
+msgstr "활동일 페이지에서 역할 요청을 승인하거나 거절해 주십시오."
+
+#: apps/responses/services.py
+msgid "less than an hour"
+msgstr "1시간 미만"
+
+#: apps/responses/services.py
+msgid "Usually replies within %(time)s"
+msgstr "보통 %(time)s 이내에 답변합니다"
+
+#: apps/responses/services.py
+msgid "Usually replies in more than %(time)s"
+msgstr "보통 %(time)s 이상 걸려 답변합니다"
+
+#: apps/responses/services.py
+msgid "%(count)d hour"
+msgid_plural "%(count)d hours"
+msgstr[0] "%(count)d시간"
+
+#: apps/responses/services.py
+msgid "%(count)d day"
+msgid_plural "%(count)d days"
+msgstr[0] "%(count)d일"
+
+#: apps/responses/templates/responses/_badge.html
+msgid "Replies"
+msgstr "답변"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Inbox"
+msgstr "받은편지함"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Your reply time"
+msgstr "내 답변 시간"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Waiting for an answer"
+msgstr "답변 대기 중"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Asked for a role on"
+msgstr "역할 요청일"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Signed up for"
+msgstr "신청한 활동"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Overdue"
+msgstr "기한 초과"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Approve or decline"
+msgstr "승인 또는 거절"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Mark as seen"
+msgstr "확인함으로 표시"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Nothing is waiting"
+msgstr "대기 중인 항목이 없습니다"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Every sign-up and request has an answer. New ones appear here."
+msgstr "모든 신청과 요청에 답변이 완료되었습니다. 새 항목은 이곳에 표시됩니다."
+
+#: apps/responses/templates/responses/inbox.html
+msgid "New sign-ups and role requests that no one has answered. After %(days)s days the team's owners, admins and coordinators get a reminder. Only your team can see this page."
+msgstr "아직 아무도 답변하지 않은 새 신청 및 역할 요청입니다. %(days)s일이 지나면 팀의 소유자, 관리자 및 코디네이터에게 알림이 전송됩니다. 이 페이지는 팀만 볼 수 있습니다."
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Typical wait for an answer: %(time)s (the middle of %(count)s answers in the last %(days)s days)."
+msgstr "일반적인 답변 대기 시간: %(time)s(최근 %(days)s일 동안의 답변 %(count)s건 중 중간값)."
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Shown from %(min)s answers in the last %(days)s days. Answers so far: %(answers)s."
+msgstr "최근 %(days)s일 동안의 답변 %(min)s건부터 표시됩니다. 현재까지의 답변: %(answers)s건."
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Visitors see: %(line)s"
+msgstr "방문자에게 표시되는 내용: %(line)s"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Waiting %(time)s"
+msgstr "%(time)s 대기 중"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Volunteer"
+msgstr "봉사자"
+
+#: apps/responses/views.py
+msgid "Marked as seen."
+msgstr "확인함으로 표시되었습니다."

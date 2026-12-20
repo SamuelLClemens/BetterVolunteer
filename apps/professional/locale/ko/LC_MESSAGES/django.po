@@ -1,0 +1,263 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/professional/links.py
+msgid "Record links are switched off."
+msgstr "기록 링크는 꺼져 있습니다."
+
+#: apps/professional/links.py
+msgid "A record link is never made for someone under 18."
+msgstr "18세 미만인 사람에게는 기록 링크를 만들지 않습니다."
+
+#: apps/professional/links.py
+msgid "Tick at least one part for the link to show."
+msgstr "링크에 표시하려면 최소한 한 항목을 선택하세요."
+
+#: apps/professional/links.py
+msgid "Choose from 1 to %(days)s days."
+msgstr "1일에서 %(days)s일 사이에서 선택하세요."
+
+#: apps/professional/links.py
+msgid "You have the most links allowed. Revoke one first."
+msgstr "허용된 링크 개수가 가득 찼습니다. 먼저 하나를 취소하세요."
+
+#: apps/professional/parts.py
+msgid "Verified hours by skill and cause"
+msgstr "기술과 대의별 인증 봉사 시간"
+
+#: apps/professional/parts.py
+msgid "Endorsed skills"
+msgstr "보증된 기술"
+
+#: apps/professional/parts.py
+msgid "Recommendations"
+msgstr "추천서"
+
+#: apps/professional/parts.py
+msgid "Badges and level"
+msgstr "배지와 등급"
+
+#: apps/professional/parts.py
+msgid "Hours a nonprofit's team verified, added up by skill and by cause. Never a rating, a flag or a reliability number."
+msgstr "비영리단체 팀이 인증한 봉사 시간을 기술과 대의별로 합산한 것입니다. 평가, 경고 표시, 신뢰도 수치는 포함되지 않습니다."
+
+#: apps/professional/parts.py
+msgid "Skills nonprofits endorsed, with how many endorsed each. You accepted each one."
+msgstr "비영리단체가 추천한 기술과 각 기술을 추천한 사람의 수입니다. 각 항목은 귀하가 수락한 것입니다."
+
+#: apps/professional/parts.py
+msgid "Recommendations you accepted: the words, the writer's first name and role. Never the nonprofit. One you hid never shows."
+msgstr "귀하가 수락한 추천서입니다: 내용, 작성자의 이름과 직책입니다. 비영리단체는 표시되지 않습니다. 숨긴 추천서는 절대 표시되지 않습니다."
+
+#: apps/professional/parts.py
+msgid "The badges you earned and your level."
+msgstr "획득한 배지와 귀하의 등급입니다."
+
+#: apps/professional/templates/professional/_chip.html
+msgid "Save"
+msgstr "저장"
+
+#: apps/professional/templates/professional/_chip.html
+msgid "Who sees %(part)s:"
+msgstr "%(part)s을(를) 볼 수 있는 사람:"
+
+#: apps/professional/templates/professional/_chip.html
+msgid "Who sees %(part)s"
+msgstr "%(part)s을(를) 볼 수 있는 사람"
+
+#: apps/professional/templates/professional/_privacy_row.html
+msgid "Your professional side"
+msgstr "내 직업적 측면"
+
+#: apps/professional/templates/professional/_privacy_row.html
+msgid "Verified hours, endorsements, recommendations and badges, each with an audience of its own. Every part starts as Only me."
+msgstr "인증된 봉사 시간, 추천, 추천서, 배지는 각각 고유한 공개 대상을 가집니다. 모든 항목은 처음에 “나만”으로 시작합니다."
+
+#: apps/professional/templates/professional/_record.html
+msgid "No verified hours yet. Hours a nonprofit's team verified will show here."
+msgstr "아직 인증된 봉사 시간이 없습니다. 비영리단체 팀이 인증한 봉사 시간이 여기에 표시됩니다."
+
+#: apps/professional/templates/professional/_record.html
+msgid "verified hours"
+msgstr "인증된 봉사 시간"
+
+#: apps/professional/templates/professional/_record.html
+msgid "days"
+msgstr "활동일"
+
+#: apps/professional/templates/professional/_record.html
+msgid "nonprofits"
+msgstr "비영리단체"
+
+#: apps/professional/templates/professional/_record.html
+msgid "By skill"
+msgstr "기술별"
+
+#: apps/professional/templates/professional/_record.html
+msgid "No hours here carry a skill yet."
+msgstr "이곳에는 아직 기술이 붙은 봉사 시간이 없습니다."
+
+#: apps/professional/templates/professional/_record.html
+msgid "By cause"
+msgstr "대의별"
+
+#: apps/professional/templates/professional/_record.html
+msgid "No hours here carry a cause yet."
+msgstr "이곳에는 아직 대의가 붙은 봉사 시간이 없습니다."
+
+#: apps/professional/templates/professional/_record.html
+msgid "A day can carry more than one skill or cause, so these lines can add up to more than the total. Hours logged by hand carry neither."
+msgstr "하루에 둘 이상의 기술이나 대의가 붙을 수 있으므로, 이 항목들의 합계는 전체 합계보다 클 수 있습니다. 직접 기록한 봉사 시간에는 둘 다 붙지 않습니다."
+
+#: apps/professional/templates/professional/_record.html
+msgid "No endorsements accepted yet."
+msgstr "아직 수락된 추천이 없습니다."
+
+#: apps/professional/templates/professional/_record.html
+msgid "No recommendations accepted yet."
+msgstr "아직 수락된 추천서가 없습니다."
+
+#: apps/professional/templates/professional/_record.html
+msgid "No badges earned yet."
+msgstr "아직 획득한 배지가 없습니다."
+
+#: apps/professional/templates/professional/_record.html
+msgid "%(label)s: endorsed %(count)s time"
+msgid_plural "%(label)s: endorsed %(count)s times"
+msgstr[0] "%(label)s: %(count)s회 추천됨"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Privacy"
+msgstr "개인정보"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Build what an employer or a school could read: verified hours, endorsements, recommendations and badges. Each part has its own audience, and every part starts as Only me."
+msgstr "고용주나 학교가 읽을 수 있는 기록을 만드세요: 인증된 봉사 시간, 추천, 추천서, 배지. 각 항목은 고유한 공개 대상을 가지며, 모든 항목은 처음에 “나만”으로 시작합니다."
+
+#: apps/professional/templates/professional/manage.html
+msgid "Other members cannot open this page yet. Until then, a part you share can reach people only through a record link, once links open."
+msgstr "다른 회원은 아직 이 페이지를 열 수 없습니다. 그때까지 공유한 항목은 기록 링크가 열린 뒤에만 기록 링크를 통해 전달될 수 있습니다."
+
+#: apps/professional/templates/professional/manage.html
+msgid "Your record link"
+msgstr "귀하의 기록 링크"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Record links"
+msgstr "기록 링크"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Record links are for members aged 18 and over."
+msgstr "기록 링크는 18세 이상 회원을 위한 것입니다."
+
+#: apps/professional/templates/professional/manage.html
+msgid "A link shows the parts you tick to anyone who holds it, until the day you choose. You can end it at any time."
+msgstr "링크는 링크를 가진 누구에게나 선택한 항목을 보여 주며, 귀하가 정한 날까지 유효합니다. 언제든지 끝낼 수 있습니다."
+
+#: apps/professional/templates/professional/manage.html
+msgid "Parts the link shows"
+msgstr "링크가 보여 주는 항목"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Show my name on the link"
+msgstr "링크에 내 이름 표시"
+
+#: apps/professional/templates/professional/manage.html
+msgid "A label only you see (optional)"
+msgstr "귀하만 보는 표시 이름 (선택 사항)"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Make a record link"
+msgstr "기록 링크 만들기"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Links that work now"
+msgstr "지금 작동하는 링크"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Record link"
+msgstr "기록 링크"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Revoke"
+msgstr "취소"
+
+#: apps/professional/templates/professional/manage.html
+msgid "No links work right now."
+msgstr "지금 작동하는 링크가 없습니다."
+
+#: apps/professional/templates/professional/manage.html
+msgid "Copy it now. It is shown only once, and it works until %(when)s."
+msgstr "지금 복사하세요. 한 번만 표시되며, %(when)s까지 작동합니다."
+
+#: apps/professional/templates/professional/manage.html
+msgid "Days the link works (1 to %(most)s)"
+msgstr "링크가 작동하는 날짜 (1일에서 %(most)s일)"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Works until %(when)s"
+msgstr "%(when)s까지 작동"
+
+#: apps/professional/templates/professional/member.html
+msgid "Professional record"
+msgstr "전문가 기록"
+
+#: apps/professional/templates/professional/member.html
+msgid "A Better Volunteer"
+msgstr "Better Volunteer 회원"
+
+#: apps/professional/templates/professional/member.html
+msgid "Time a nonprofit's team verified, and what came of it. Only the parts this person shares with you show."
+msgstr "비영리단체 팀이 인증한 봉사 시간과 그 결과입니다. 이 사람이 귀하와 공유한 항목만 표시됩니다."
+
+#: apps/professional/templates/professional/member.html
+msgid "Open the profile"
+msgstr "프로필 열기"
+
+#: apps/professional/templates/professional/record.html
+msgid "Volunteer record"
+msgstr "봉사 기록"
+
+#: apps/professional/templates/professional/record.html
+msgid "Nothing to show yet."
+msgstr "아직 보여 드릴 내용이 없습니다."
+
+#: apps/professional/templates/professional/record.html
+msgid "Hours were verified by each nonprofit's team. Better Volunteer shows no ratings or flags here."
+msgstr "봉사 시간은 각 비영리단체 팀이 인증했습니다. Better Volunteer는 이곳에 평가나 경고 표시를 보여 주지 않습니다."
+
+#: apps/professional/templates/professional/record.html
+msgid "Shared by this person with you. It is open until %(when)s, or sooner if they end it."
+msgstr "이 사람이 귀하와 공유했습니다. %(when)s까지 열려 있으며, 그 전에 이 사람이 끝낼 수도 있습니다."
+
+#: apps/professional/templatetags/professional_tags.py
+msgid "%(hours)s h %(minutes)s min"
+msgstr "%(hours)s시간 %(minutes)s분"
+
+#: apps/professional/templatetags/professional_tags.py
+msgid "%(hours)s h"
+msgstr "%(hours)s시간"
+
+#: apps/professional/templatetags/professional_tags.py
+msgid "%(minutes)s min"
+msgstr "%(minutes)s분"
+
+#: apps/professional/views.py
+msgid "Choose who can see this part."
+msgstr "이 항목을 볼 수 있는 사람을 선택하세요."
+
+#: apps/professional/views.py
+msgid "That audience is not one you can choose for this part."
+msgstr "이 항목에는 선택할 수 없는 공개 대상입니다."
+
+#: apps/professional/views.py
+msgid "Saved. Who sees %(part)s was updated."
+msgstr "저장되었습니다. %(part)s을(를) 볼 수 있는 사람이 변경되었습니다."
+
+#: apps/professional/views.py
+msgid "The link was revoked. It no longer opens."
+msgstr "링크가 취소되었습니다. 더 이상 열리지 않습니다."

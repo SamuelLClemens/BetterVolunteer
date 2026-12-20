@@ -1,0 +1,154 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/waivers/rules.py
+msgid "Read and accept this day's waiver before you join."
+msgstr "가입하기 전에 이 활동일의 면책 동의서를 읽고 동의해 주십시오."
+
+#: apps/waivers/rules.py
+msgid "Only an owner or an admin can change the waiver."
+msgstr "소유자 또는 관리자만 면책 동의서를 변경할 수 있습니다."
+
+#: apps/waivers/rules.py
+msgid "Write a title and the waiver text."
+msgstr "제목과 면책 동의서 내용을 입력해 주십시오."
+
+#: apps/waivers/rules.py
+msgid "The title or the text is too long."
+msgstr "제목 또는 내용이 너무 깁니다."
+
+#: apps/waivers/rules.py
+msgid "Publish a waiver before a day can require it."
+msgstr "활동일에서 면책 동의서를 요구하려면 먼저 동의서를 게시해 주십시오."
+
+#: apps/waivers/rules.py
+msgid "The waiver changed. Read the new version and accept it."
+msgstr "면책 동의서가 변경되었습니다. 새 버전을 읽고 동의해 주십시오."
+
+#: apps/waivers/rules.py
+msgid "Type your full name."
+msgstr "성명을 입력해 주십시오."
+
+#: apps/waivers/rules.py
+msgid "Type today's date."
+msgstr "오늘 날짜를 입력해 주십시오."
+
+#: apps/waivers/teamviews.py
+msgid "Version %(number)d is now the current waiver."
+msgstr "버전 %(number)d이(가) 현재 면책 동의서가 되었습니다."
+
+#: apps/waivers/templates/waivers/_panel.html
+msgid "You accepted this day's waiver."
+msgstr "이 활동일의 면책 동의서에 동의하셨습니다."
+
+#: apps/waivers/templates/waivers/_panel.html
+msgid "This day asks you to read and accept a waiver before you join."
+msgstr "이 활동일은 가입 전에 면책 동의서를 읽고 동의할 것을 요구합니다."
+
+#: apps/waivers/templates/waivers/_panel.html
+msgid "Read and accept the waiver"
+msgstr "면책 동의서를 읽고 동의"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Waiver text"
+msgstr "면책 동의서 내용"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "You accepted this version."
+msgstr "이 버전에 동의하셨습니다."
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Your full name"
+msgstr "성명"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Today's date"
+msgstr "오늘 날짜"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Typing your name and the date is your signature. It is saved with this version of the waiver and appears in your data download."
+msgstr "성명과 날짜를 입력하는 것이 서명을 대신합니다. 이 내용은 해당 버전의 면책 동의서와 함께 저장되며 데이터 다운로드에 포함됩니다."
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "I accept this waiver"
+msgstr "이 면책 동의서에 동의합니다"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Back to the volunteer day"
+msgstr "봉사 활동일로 돌아가기"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "%(name)s asks every volunteer to accept this waiver (version %(number)s) before joining {{ event.title }}."
+msgstr "%(name)s은(는) {{ event.title }}에 참여하기 전에 모든 봉사자가 이 면책 동의서(버전 %(number)s)에 동의하도록 요청합니다."
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Waiver"
+msgstr "면책 동의서"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Write a waiver and choose the days that need it. A volunteer accepts the current version, with a typed full name and date, before joining. A new version asks everyone again. Earlier versions and their acceptances are kept."
+msgstr "면책 동의서를 작성하고 필요한 활동일을 선택해 주십시오. 봉사자는 참여 전에 현재 버전에 성명과 날짜를 입력하여 동의합니다. 새 버전이 게시되면 모든 사람에게 다시 동의를 요청합니다. 이전 버전과 동의 내역은 보관됩니다."
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Publish a new version"
+msgstr "새 버전 게시"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Title"
+msgstr "제목"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Text"
+msgstr "내용"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Publish"
+msgstr "게시"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Versions"
+msgstr "버전"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Current"
+msgstr "현재"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "No waiver yet."
+msgstr "아직 면책 동의서가 없습니다."
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Upcoming days"
+msgstr "예정된 활동일"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Needs the waiver"
+msgstr "면책 동의서 필요"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Stop requiring"
+msgstr "요구 해제"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Require the waiver"
+msgstr "면책 동의서 요구"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "No upcoming days."
+msgstr "예정된 활동일이 없습니다."
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Back to the dashboard"
+msgstr "대시보드로 돌아가기"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Version %(number)s: %(title)s (%(when)s), accepted by %(count)s."
+msgstr "버전 %(number)s: %(title)s(%(when)s), %(count)s명이 동의함."
+
+#: apps/waivers/views.py
+msgid "Thank you. You accepted the waiver. Tap Join to take your place."
+msgstr "감사합니다. 면책 동의서에 동의하셨습니다. '가입'을 눌러 자리를 확보해 주십시오."

@@ -1,0 +1,246 @@
+#
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/proposals/forms.py
+msgid "Nonprofit that would host the day"
+msgstr "Tổ chức phi lợi nhuận sẽ đăng ngày này"
+
+#: apps/proposals/forms.py
+msgid "Propose as"
+msgstr "Đề xuất với tư cách"
+
+#: apps/proposals/forms.py
+msgid "Myself"
+msgstr "Bản thân tôi"
+
+#: apps/proposals/forms.py
+msgid "Title"
+msgstr "Tiêu đề"
+
+#: apps/proposals/forms.py
+msgid "What volunteers will do"
+msgstr "Tình nguyện viên sẽ làm gì"
+
+#: apps/proposals/forms.py
+msgid "Time zone of the venue"
+msgstr "Múi giờ của địa điểm"
+
+#: apps/proposals/forms.py
+msgid "Starts"
+msgstr "Bắt đầu"
+
+#: apps/proposals/forms.py
+msgid "Ends"
+msgstr "Kết thúc"
+
+#: apps/proposals/forms.py
+msgid "Venue name"
+msgstr "Tên địa điểm"
+
+#: apps/proposals/forms.py
+msgid "Street address"
+msgstr "Địa chỉ đường"
+
+#: apps/proposals/forms.py
+msgid "City"
+msgstr "Thành phố"
+
+#: apps/proposals/forms.py
+msgid "Venue pin (latitude, longitude)"
+msgstr "Ghim địa điểm (vĩ độ, kinh độ)"
+
+#: apps/proposals/forms.py
+msgid "In a maps app, press and hold the venue, then copy the two numbers."
+msgstr "Trong ứng dụng bản đồ, nhấn giữ vào địa điểm, rồi sao chép hai số đó."
+
+#: apps/proposals/forms.py
+msgid "Check-in distance (metres)"
+msgstr "Khoảng cách check in (mét)"
+
+#: apps/proposals/forms.py
+msgid "Places"
+msgstr "Địa điểm"
+
+#: apps/proposals/forms.py
+msgid "The place is public and open to anyone (a park, a street, a hall with open doors)."
+msgstr "Địa điểm là công khai và mở cho mọi người (một công viên, một con phố, một hội trường mở cửa)."
+
+#: apps/proposals/forms.py
+msgid "Your full name"
+msgstr "Họ và tên đầy đủ của bạn"
+
+#: apps/proposals/forms.py
+msgid "Typing your name accepts the host statement above. It is saved with its version."
+msgstr "Khi bạn gõ tên, bạn chấp nhận tuyên bố của người tổ chức ở trên. Tuyên bố được lưu cùng phiên bản của nó."
+
+#: apps/proposals/forms.py
+msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
+msgstr "Nhập hai số như 32.0853, 34.7818 (vĩ độ, rồi đến kinh độ)."
+
+#: apps/proposals/forms.py
+msgid "The day must end after it starts."
+msgstr "Ngày phải kết thúc sau khi bắt đầu."
+
+#: apps/proposals/forms.py
+msgid "A volunteer day lasts at most 24 hours."
+msgstr "Một ngày tình nguyện kéo dài tối đa 24 giờ."
+
+#: apps/proposals/forms.py
+msgid "The day must start in the future."
+msgstr "Ngày phải bắt đầu trong tương lai."
+
+#: apps/proposals/rules.py
+msgid "Confirm that you are 18 or older before you take part in this."
+msgstr "Hãy xác nhận bạn từ 18 tuổi trở lên trước khi tham gia."
+
+#: apps/proposals/rules.py
+msgid "You cannot propose a day for this business."
+msgstr "Bạn không thể đề xuất ngày cho doanh nghiệp này."
+
+#: apps/proposals/rules.py
+msgid "Proposing a day opens once you are an Active member."
+msgstr "Đề xuất một ngày sẽ mở khi bạn là thành viên Đang hoạt động."
+
+#: apps/proposals/rules.py
+msgid "You already have %(count)d proposals waiting. Withdraw one or wait for an answer."
+msgstr "Bạn đã có %(count)d đề xuất đang chờ. Hãy rút lại một đề xuất hoặc chờ câu trả lời."
+
+#: apps/proposals/rules.py
+msgid "Read and tick the risk statement before you join this day."
+msgstr "Hãy đọc và đánh dấu tuyên bố rủi ro trước khi tham gia ngày này."
+
+#: apps/proposals/services.py
+msgid "Only a claimed nonprofit can host a proposed day."
+msgstr "Chỉ tổ chức phi lợi nhuận đã được nhận quản lý mới có thể tổ chức ngày được đề xuất."
+
+#: apps/proposals/services.py
+msgid "Type your full name to accept the host statement."
+msgstr "Hãy gõ họ và tên đầy đủ để chấp nhận tuyên bố của người tổ chức."
+
+#: apps/proposals/services.py
+msgid "The place must be in the host's country."
+msgstr "Địa điểm phải nằm trong quốc gia của người tổ chức."
+
+#: apps/proposals/services.py
+msgid "Propose a day that starts later, so the host has time to answer."
+msgstr "Hãy đề xuất một ngày bắt đầu muộn hơn, để người tổ chức có thời gian trả lời."
+
+#: apps/proposals/services.py
+msgid "This proposal cannot be withdrawn."
+msgstr "Đề xuất này không thể rút lại."
+
+#: apps/proposals/services.py
+msgid "This proposal is not waiting for you."
+msgstr "Đề xuất này không còn chờ bạn."
+
+#: apps/proposals/services.py
+msgid "Your role cannot change volunteer days."
+msgstr "Vai trò của bạn không thể thay đổi ngày tình nguyện."
+
+#: apps/proposals/services.py
+msgid "This day does not ask for a risk statement."
+msgstr "Ngày này không yêu cầu tuyên bố rủi ro."
+
+#: apps/proposals/services.py
+msgid "This day cannot be reported here."
+msgstr "Không thể báo cáo ngày này tại đây."
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "You accepted this statement."
+msgstr "Bạn đã chấp nhận tuyên bố này."
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "I am 18 or older and I take part at my own risk."
+msgstr "Tôi từ 18 tuổi trở lên và tôi tham gia với rủi ro của riêng mình."
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "Accept and join"
+msgstr "Chấp nhận và tham gia"
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "Something wrong with this day? Tell staff (optional)"
+msgstr "Có gì sai với ngày này? Hãy cho nhân viên biết (không bắt buộc)"
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "Report this day"
+msgstr "Báo cáo ngày này"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "My proposals"
+msgstr "Các đề xuất của tôi"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "Propose a volunteer day"
+msgstr "Đề xuất một ngày tình nguyện"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "Open the day"
+msgstr "Mở ngày"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "Withdraw"
+msgstr "Rút lại"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "You have not proposed a day yet."
+msgstr "Bạn chưa đề xuất ngày nào."
+
+#: apps/proposals/templates/proposals/propose.html
+msgid "A claimed nonprofit reads your proposal. If it accepts, the day is posted under its name, with its check-in code and its team to verify the hours. You must be 18 or older, and the place must be public."
+msgstr "Một tổ chức phi lợi nhuận đã được nhận quản lý sẽ đọc đề xuất của bạn. Nếu chấp nhận, ngày sẽ được đăng dưới tên tổ chức, kèm mã check in và đội ngũ của tổ chức để xác minh giờ. Bạn phải từ 18 tuổi trở lên, và địa điểm phải là công khai."
+
+#: apps/proposals/templates/proposals/propose.html
+msgid "Send the proposal"
+msgstr "Gửi đề xuất"
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "Proposed days"
+msgstr "Các ngày được đề xuất"
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "Accept and host"
+msgstr "Chấp nhận và tổ chức"
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "Decline"
+msgstr "Từ chối"
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "No proposals are waiting."
+msgstr "Không có đề xuất nào đang chờ."
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "Answered"
+msgstr "Đã trả lời"
+
+#: apps/proposals/texts.py
+msgid "Host statement (placeholder)"
+msgstr "Tuyên bố của người tổ chức (chỗ giữ chỗ)"
+
+#: apps/proposals/texts.py
+msgid "PLACEHOLDER, pending legal review. I propose this volunteer day as its host. I confirm that the place is public, that I am 18 or older, and that I am responsible for what I describe. Better Volunteer is a marketplace and network that connects people; it does not run, supervise or insure this day."
+msgstr "CHỖ GIỮ CHỖ, chờ rà soát pháp lý. Tôi đề xuất ngày tình nguyện này với tư cách người tổ chức. Tôi xác nhận rằng địa điểm là công khai, rằng tôi từ 18 tuổi trở lên, và rằng tôi chịu trách nhiệm về những gì tôi mô tả. Better Volunteer là một thị trường và mạng lưới kết nối mọi người; nơi này không điều hành, giám sát hay bảo hiểm cho ngày này."
+
+#: apps/proposals/texts.py
+msgid "Taking part (placeholder)"
+msgstr "Tham gia (chỗ giữ chỗ)"
+
+#: apps/proposals/texts.py
+msgid "PLACEHOLDER, pending legal review. I am 18 or older. I take part in this volunteer day at my own risk. Better Volunteer connects people and does not run, supervise or insure the day."
+msgstr "CHỖ GIỮ CHỖ, chờ rà soát pháp lý. Tôi từ 18 tuổi trở lên. Tôi tham gia ngày tình nguyện này với rủi ro của riêng mình. Better Volunteer kết nối mọi người và không điều hành, giám sát hay bảo hiểm cho ngày này."
+
+#: apps/proposals/views.py
+msgid "Your proposal was sent to the nonprofit."
+msgstr "Đề xuất của bạn đã được gửi tới tổ chức phi lợi nhuận."
+
+#: apps/proposals/views.py
+msgid "You are signed up."
+msgstr "Bạn đã đăng ký."
+
+#: apps/proposals/views.py
+msgid "Thank you. This day is hidden while staff look at it."
+msgstr "Cảm ơn bạn. Ngày này được ẩn trong khi nhân viên xem xét."

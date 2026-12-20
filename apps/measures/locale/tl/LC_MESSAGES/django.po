@@ -1,0 +1,382 @@
+#
+msgid ""
+msgstr ""
+"Language: tl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/measures/catalogue.py
+msgid "North star"
+msgstr "North star"
+
+#: apps/measures/catalogue.py
+msgid "Supply"
+msgstr "Suplay"
+
+#: apps/measures/catalogue.py
+msgid "Find and show-up"
+msgstr "Paghahanap at pagdalo"
+
+#: apps/measures/catalogue.py
+msgid "Belonging and nonprofits"
+msgstr "Pagkakabilang at mga nonprofit"
+
+#: apps/measures/catalogue.py
+msgid "Businesses"
+msgstr "Mga negosyo"
+
+#: apps/measures/catalogue.py
+msgid "Success measures per city (docs/VISION.md section 14)"
+msgstr "Mga sukat ng tagumpay bawat lungsod (docs/VISION.md seksyon 14)"
+
+#: apps/measures/catalogue.py
+msgid "Verified volunteer hours, last full month"
+msgstr "Beripikadong oras ng boluntaryo, huling buong buwan"
+
+#: apps/measures/catalogue.py
+msgid "Verified hours a team confirmed, by the place of the day (its city, else its nonprofit's city). Only verified hours count."
+msgstr "Beripikadong oras na kinumpirma ng team, ayon sa lugar ng araw (lungsod nito, o kung wala, lungsod ng nonprofit nito). Beripikadong oras lamang ang binibilang."
+
+#: apps/measures/catalogue.py
+msgid "Upcoming opportunities, next {days} days"
+msgstr "Mga paparating na oportunidad, susunod na {days} araw"
+
+#: apps/measures/catalogue.py
+msgid "Days and ongoing roles of approved nonprofits that start within {days} days, by the place of the day. Remote days are in no metro."
+msgstr "Mga araw at tuloy-tuloy na tungkulin ng mga aprubadong nonprofit na magsisimula sa loob ng {days} araw, ayon sa lugar ng araw. Ang mga remote na araw ay wala sa anumang metro."
+
+#: apps/measures/catalogue.py
+msgid "Nonprofits posting"
+msgstr "Mga nonprofit na nagpo-post"
+
+#: apps/measures/catalogue.py
+msgid "Approved nonprofits with an opportunity within the same {days} days."
+msgstr "Mga aprubadong nonprofit na may oportunidad sa loob ng parehong {days} araw."
+
+#: apps/measures/catalogue.py
+msgid "Median time to post"
+msgstr "Median na oras para mag-post"
+
+#: apps/measures/catalogue.py
+msgid "Not stored: the moment a posting was started is not kept, only the moment it was saved."
+msgstr "Hindi iniimbak: hindi natatala ang sandaling sinimulan ang pag-post, tanging ang sandaling na-save ito."
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: under {value} minutes"
+msgstr "DRAFT na target: mas mababa sa {value} minuto"
+
+#: apps/measures/catalogue.py
+msgid "Searches that end in a sign-up"
+msgstr "Mga paghahanap na nagtatapos sa pagpapatala"
+
+#: apps/measures/catalogue.py
+msgid "Not stored: Find keeps no record of a search, by design."
+msgstr "Hindi iniimbak: hindi nagtatala ang Find ng paghahanap, ayon sa disenyo."
+
+#: apps/measures/catalogue.py
+msgid "Show-up rate"
+msgstr "Rate ng pagdalo"
+
+#: apps/measures/catalogue.py
+msgid "Sign-ups for days that ended in the last 90 days, and the share of them with verified hours on that day."
+msgstr "Mga pagpapatala para sa mga araw na natapos sa nakaraang 90 araw, at ang bahagi nito na may beripikadong oras sa araw na iyon."
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: {value}"
+msgstr "DRAFT na target: {value}"
+
+#: apps/measures/catalogue.py
+msgid "Second verified day within 60 days"
+msgstr "Pangalawang beripikadong araw sa loob ng 60 araw"
+
+#: apps/measures/catalogue.py
+msgid "First-timers whose first verified day fell 60 to 150 days ago, and the share with a second verified day within 60 days of it."
+msgstr "Mga unang beses na boluntaryo na ang unang beripikadong araw ay 60 hanggang 150 araw na ang nakalipas, at ang bahagi nila na may pangalawang beripikadong araw sa loob ng 60 araw mula roon."
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: {value} of first-timers"
+msgstr "DRAFT na target: {value} ng mga unang beses na boluntaryo"
+
+#: apps/measures/catalogue.py
+msgid "Verified days done with a connection or crew member"
+msgstr "Mga beripikadong araw na natapos kasama ang koneksyon o miyembro ng crew"
+
+#: apps/measures/catalogue.py
+msgid "Not stored: no record says who came to a day together, and crews (SO1) are still to come."
+msgstr "Hindi iniimbak: walang tala kung sino ang sabay na pumunta sa araw, at darating pa lamang ang mga crew (SO1)."
+
+#: apps/measures/catalogue.py
+msgid "Share of spots filled"
+msgstr "Bahagi ng mga puwestong napunan"
+
+#: apps/measures/catalogue.py
+msgid "Sign-ups over spots, for days that ended in the last 90 days and have a set number of spots: the day's limit, or the limits of all its roles."
+msgstr "Mga pagpapatala laban sa mga puwesto, para sa mga araw na natapos sa nakaraang 90 araw at may takdang bilang ng puwesto: ang limitasyon ng araw, o ang mga limitasyon ng lahat ng tungkulin nito."
+
+#: apps/measures/catalogue.py
+msgid "Redemptions, last full month"
+msgstr "Mga pagtubos, huling buong buwan"
+
+#: apps/measures/catalogue.py
+msgid "Cards scanned at the metro's pledged businesses in the last full calendar month."
+msgstr "Mga card na na-scan sa mga negosyong nangako sa metro sa huling buong buwan ng kalendaryo."
+
+#: apps/measures/catalogue.py
+msgid "Repeat-redemption rate"
+msgstr "Rate ng paulit-ulit na pagtubos"
+
+#: apps/measures/catalogue.py
+msgid "Members who scanned at a pledged business in the last 90 days, and the share of them who scanned more than once."
+msgstr "Mga miyembrong nag-scan sa isang nangakong negosyo sa nakaraang 90 araw, at ang bahagi sa kanila na nag-scan nang higit sa isang beses."
+
+#: apps/measures/catalogue.py
+msgid "Claimed nonprofits"
+msgstr "Mga na-claim na nonprofit"
+
+#: apps/measures/catalogue.py
+msgid "Approved nonprofits now."
+msgstr "Mga aprubadong nonprofit sa kasalukuyan."
+
+#: apps/measures/catalogue.py
+msgid "Pledged businesses"
+msgstr "Mga nangakong negosyo"
+
+#: apps/measures/catalogue.py
+msgid "Businesses with a pledge that has not ended, now."
+msgstr "Mga negosyong may pangakong hindi pa natatapos, sa kasalukuyan."
+
+#: apps/measures/catalogue.py
+msgid "Active members"
+msgstr "Mga aktibong miyembro"
+
+#: apps/measures/catalogue.py
+msgid "Members who gave this city and have eight verified hours in the last 365 days, now."
+msgstr "Mga miyembrong nagboluntaryo sa lungsod na ito at may walong beripikadong oras sa nakaraang 365 araw, sa kasalukuyan."
+
+#: apps/measures/catalogue.py
+msgid "Hours verified automatically"
+msgstr "Mga oras na awtomatikong beripikado"
+
+#: apps/measures/catalogue.py
+msgid "Verified entries of the last 90 days that a check-in rule verified, as a share of all verified entries of that period."
+msgstr "Mga beripikadong entry ng nakaraang 90 araw na beripikado ng isang tuntunin ng check-in, bilang bahagi ng lahat ng beripikadong entry sa panahong iyon."
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: at least {value}"
+msgstr "DRAFT na target: hindi bababa sa {value}"
+
+#: apps/measures/catalogue.py
+msgid "Median verification time"
+msgstr "Median na oras ng beripikasyon"
+
+#: apps/measures/catalogue.py
+msgid "Verified entries of the last 90 days, from submission to decision. The median is shown only as under or not under the target."
+msgstr "Mga beripikadong entry ng nakaraang 90 araw, mula sa pagsumite hanggang sa pasya. Ipinapakita ang median lamang bilang mas mababa o hindi mas mababa sa target."
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: under {value} hours"
+msgstr "DRAFT na target: mas mababa sa {value} oras"
+
+#: apps/measures/catalogue.py
+msgid "Active members who claim or donate a benefit each month"
+msgstr "Mga aktibong miyembrong nag-claim o nag-donate ng benepisyo bawat buwan"
+
+#: apps/measures/catalogue.py
+msgid "Not stored: a benefit choice keeps only its last change, not a monthly history."
+msgstr "Hindi iniimbak: ang pagpili ng benepisyo ay nagtatala lamang ng huling pagbabago, hindi buwanang kasaysayan."
+
+#: apps/measures/catalogue.py
+msgid "Fraud flags, share of hours"
+msgstr "Mga flag ng pandaraya, bahagi ng oras"
+
+#: apps/measures/catalogue.py
+msgid "Entries of the last 90 days that a check-in rule flagged for review, as a share of all entries of that period."
+msgstr "Mga entry ng nakaraang 90 araw na minarkahan ng tuntunin ng check-in para suriin, bilang bahagi ng lahat ng entry sa panahong iyon."
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: under {value}"
+msgstr "DRAFT na target: mas mababa sa {value}"
+
+#: apps/measures/catalogue.py
+msgid "P1 and P2 members interviewed"
+msgstr "Mga miyembrong P1 at P2 na kinapanayam"
+
+#: apps/measures/catalogue.py
+msgid "Not stored: interviews are not kept in the app."
+msgstr "Hindi iniimbak: hindi itinatago ng app ang mga panayam."
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: at least {value} of each"
+msgstr "DRAFT na target: hindi bababa sa {value} ng bawat isa"
+
+#: apps/measures/impact.py
+msgid "Verified volunteer hours"
+msgstr "Beripikadong oras ng pagboboluntaryo"
+
+#: apps/measures/impact.py
+msgid "%(hours)s of them in the last full month"
+msgstr "%(hours)s sa mga ito sa huling buong buwan"
+
+#: apps/measures/impact.py
+msgid "Volunteer days done"
+msgstr "Mga araw ng pagboboluntaryong natapos"
+
+#: apps/measures/impact.py
+msgid "Nonprofits"
+msgstr "Mga nonprofit"
+
+#: apps/measures/impact.py
+msgid "Benefits members have used"
+msgstr "Mga benepisyong ginamit ng mga miyembro"
+
+#: apps/measures/impact.py
+msgid "Benefits donated to the Community Pool"
+msgstr "Mga benepisyong idinonate sa Community Pool"
+
+#: apps/measures/rules.py
+msgid "Fewer than 10"
+msgstr "Mas mababa sa 10"
+
+#: apps/measures/rules.py
+msgid "Not measured"
+msgstr "Hindi sinusukat"
+
+#: apps/measures/rules.py
+msgid "No DRAFT target in section 13 yet"
+msgstr "Wala pang DRAFT na target sa seksyon 13"
+
+#: apps/measures/rules.py
+msgid "under {hours} hours"
+msgstr "mas mababa sa {hours} oras"
+
+#: apps/measures/rules.py
+msgid "{hours} hours or more"
+msgstr "{hours} oras o higit pa"
+
+#: apps/measures/services.py
+msgid "United States"
+msgstr "Estados Unidos"
+
+#: apps/measures/services.py
+msgid "Israel"
+msgstr "Israel"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Impact"
+msgstr "Epekto"
+
+#: apps/measures/templates/measures/impact.html
+msgid "What volunteers have done together on Better Volunteer: verified hours, days, nonprofits and benefits shared."
+msgstr "Ang ginawa ng mga boluntaryo nang sama-sama sa Better Volunteer: beripikadong oras, araw, nonprofit, at benepisyong ibinahagi."
+
+#: apps/measures/templates/measures/impact.html
+msgid "What volunteers have done together"
+msgstr "Ang ginawa ng mga boluntaryo nang sama-sama"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Every hour on this page was given by a real person and confirmed by a nonprofit's team. Here is what it adds up to so far."
+msgstr "Ang bawat oras sa pahinang ito ay ibinigay ng isang totoong tao at kinumpirma ng team ng isang nonprofit. Narito ang kabuuan hanggang ngayon."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Better Volunteer is just starting here. Totals appear once there are enough verified hours to show them without pointing at anyone."
+msgstr "Nagsisimula pa lamang ang Better Volunteer dito. Lalabas ang mga kabuuan kapag may sapat nang beripikadong oras para maipakita nang hindi nagtuturo ng sinuman."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Be among the first volunteers"
+msgstr "Maging isa sa mga unang boluntaryo"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Only verified hours count. We never show a number under 10, to protect the people behind it. Totals refresh about every ten minutes, and each country is counted separately."
+msgstr "Beripikadong oras lamang ang binibilang. Hindi kami kailanman nagpapakita ng numerong mas mababa sa 10, para maprotektahan ang mga taong nasa likod nito. Nire-refresh ang mga kabuuan halos bawat sampung minuto, at magkahiwalay na binibilang ang bawat bansa."
+
+#: apps/measures/templates/measures/impact.html
+msgid "How it works"
+msgstr "Paano ito gumagana"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Volunteers give their time"
+msgstr "Ibinibigay ng mga boluntaryo ang kanilang oras"
+
+#: apps/measures/templates/measures/impact.html
+msgid "People find a day near them, show up and log their hours. The nonprofit's team confirms each one by location, QR code or in person."
+msgstr "Naghahanap ang mga tao ng araw malapit sa kanila, dumadalo, at nagtatala ng kanilang oras. Kinukumpirma ng team ng nonprofit ang bawat isa ayon sa lokasyon, QR code, o personal."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Hours become levels"
+msgstr "Nagiging antas ang mga oras"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Verified hours carry a volunteer up 20 levels. Nothing else counts, so you can trust the numbers on this page."
+msgstr "Ang mga beripikadong oras ang nagpapaakyat sa boluntaryo ng 20 antas. Walang ibang binibilang, kaya mapagkakatiwalaan mo ang mga numero sa pahinang ito."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Businesses give back"
+msgstr "Nagbabalik ang mga negosyo"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Local businesses thank active volunteers with a discount at the counter."
+msgstr "Nagpapasalamat ang mga lokal na negosyo sa mga aktibong boluntaryo sa pamamagitan ng diskuwento sa counter."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Our partners"
+msgstr "Ang aming mga kasosyo"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Approved nonprofits whose teams verify volunteer hours."
+msgstr "Mga aprubadong nonprofit na beripikado ng kanilang team ang mga oras ng boluntaryo."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Businesses that took the pledge and thank volunteers with a discount."
+msgstr "Mga negosyong tumanggap ng pangako at nagpapasalamat sa mga boluntaryo sa pamamagitan ng diskuwento."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Donate"
+msgstr "Ibigay"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Your gift helps us connect volunteers with the nonprofits that need them. You give on a separate payment page, so this site never sees your card or bank details."
+msgstr "Nakatutulong ang iyong regalo para maikonekta namin ang mga boluntaryo sa mga nonprofit na nangangailangan sa kanila. Nagbibigay ka sa hiwalay na pahina ng bayad, kaya hindi kailanman nakikita ng site na ito ang iyong card o detalye ng bangko."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Better Volunteer makes no promise about tax treatment. Benefits and donations of benefits are not tax receipts."
+msgstr "Walang pangakong ibinibigay ang Better Volunteer tungkol sa pagtrato sa buwis. Hindi resibo ng buwis ang mga benepisyo at ang pagbibigay ng mga ito."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Gifts of money are taken only through the Donate button on this page."
+msgstr "Ang mga donasyong pera ay tinatanggap lamang sa pamamagitan ng pindutang Donate sa pahinang ito."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Totals in %(country_name)s"
+msgstr "Mga kabuuan sa %(country_name)s"
+
+#: apps/measures/templates/measures/staff.html
+msgid "Measures"
+msgstr "Mga sukat"
+
+#: apps/measures/templates/measures/staff.html
+msgid "Staff only: the measures of Better Volunteer for each launch metro."
+msgstr "Para sa staff lamang: ang mga sukat ng Better Volunteer para sa bawat metro ng paglulunsad."
+
+#: apps/measures/templates/measures/staff.html
+msgid "The north star and the measures of section 13 for each launch metro, counted from rows already stored. Staff only."
+msgstr "Ang north star at ang mga sukat ng seksyon 13 para sa bawat metro ng paglulunsad, binilang mula sa mga hilerang nakaimbak na. Para sa staff lamang."
+
+#: apps/measures/templates/measures/staff.html
+msgid "Measure and DRAFT target"
+msgstr "Sukat at DRAFT na target"
+
+#: apps/measures/templates/measures/staff.html
+msgid "No launch metro is confirmed for this country yet (launch_metros in data/supply.json)."
+msgstr "Wala pang nakumpirmang launch metro para sa bansang ito (launch_metros sa data/supply.json)."
+
+#: apps/measures/templates/measures/staff.html
+msgid "Measures not measured yet"
+msgstr "Mga sukatan na hindi pa nasusukat"
+
+#: apps/measures/templates/measures/staff.html
+msgid "No figure is estimated for these. Each one needs data the app does not store yet."
+msgstr "Walang tinatayang bilang para sa mga ito. Bawat isa ay nangangailangan ng datos na hindi pa iniimbak ng app."
+
+#: apps/measures/templates/measures/staff.html
+msgid "Counted on %(day)s. A count under ten reads \"Fewer than 10\"; a measure without stored data reads \"Not measured\". Each country is its own table."
+msgstr "Binilang noong %(day)s. Ang bilang na mas mababa sa sampu ay nagsasabing “Wala pang 10”; ang sukat na walang nakaimbak na datos ay nagsasabing “Hindi pa nasusukat”. Magkakahiwalay ang talaan ng bawat bansa."

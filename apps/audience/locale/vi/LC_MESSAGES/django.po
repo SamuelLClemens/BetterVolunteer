@@ -1,0 +1,304 @@
+#
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/audience/connections.py
+msgid "You cannot ask this member to connect."
+msgstr "Bạn không thể yêu cầu thành viên này kết nối."
+
+#: apps/audience/connections.py
+msgid "You blocked this member. Unblock them first."
+msgstr "Bạn đã chặn thành viên này. Hãy bỏ chặn trước."
+
+#: apps/audience/connections.py
+msgid "You cannot ask this member again yet."
+msgstr "Hiện tại bạn chưa thể gửi lại yêu cầu cho thành viên này."
+
+#: apps/audience/connections.py
+msgid "You can ask people you volunteered beside, or whose profile you can open."
+msgstr "Bạn có thể yêu cầu kết nối với những người bạn đã cùng tình nguyện, hoặc với người có hồ sơ bạn có thể mở."
+
+#: apps/audience/connections.py
+msgid "You reached today's limit of requests. Try again tomorrow."
+msgstr "Bạn đã đạt giới hạn yêu cầu trong hôm nay. Hãy thử lại vào ngày mai."
+
+#: apps/audience/lists.py
+msgid "Give the list a name of up to 40 characters."
+msgstr "Đặt tên cho danh sách, tối đa 40 ký tự."
+
+#: apps/audience/lists.py
+msgid "This list is not yours."
+msgstr "Danh sách này không thuộc về bạn."
+
+#: apps/audience/lists.py
+msgid "You have as many lists as you can keep. Delete one first."
+msgstr "Bạn đã có số danh sách tối đa. Hãy xóa một danh sách trước."
+
+#: apps/audience/lists.py
+msgid "You already have a list with this name."
+msgstr "Bạn đã có danh sách với tên này."
+
+#: apps/audience/lists.py
+msgid "Only your connections can be on a list."
+msgstr "Chỉ những người kết nối với bạn mới có thể nằm trong danh sách."
+
+#: apps/audience/lists.py
+msgid "This list is full."
+msgstr "Danh sách này đã đầy."
+
+#: apps/audience/listviews.py
+msgid "The list was made. Tick who is on it."
+msgstr "Danh sách đã được tạo. Hãy đánh dấu những người trong danh sách."
+
+#: apps/audience/listviews.py
+msgid "The list was saved."
+msgstr "Danh sách đã được lưu."
+
+#: apps/audience/listviews.py
+msgid "The list was renamed."
+msgstr "Danh sách đã được đổi tên."
+
+#: apps/audience/listviews.py
+msgid "The list was deleted. Anything you shared only with it is now seen by you alone."
+msgstr "Danh sách đã bị xóa. Mọi nội dung bạn chỉ chia sẻ với danh sách này giờ chỉ mình bạn thấy."
+
+#: apps/audience/models.py
+msgid "Only me"
+msgstr "Chỉ mình tôi"
+
+#: apps/audience/models.py
+msgid "Chosen connections"
+msgstr "Những kết nối được chọn"
+
+#: apps/audience/models.py
+msgid "Connections"
+msgstr "Kết nối"
+
+#: apps/audience/models.py
+msgid "Public"
+msgstr "Công khai"
+
+#: apps/audience/models.py
+msgid "Asked"
+msgstr "Đã yêu cầu"
+
+#: apps/audience/models.py
+msgid "Connected"
+msgstr "Đã kết nối"
+
+#: apps/audience/models.py
+msgid "Declined"
+msgstr "Đã từ chối"
+
+#: apps/audience/models.py
+msgid "Ended"
+msgstr "Đã kết thúc"
+
+#: apps/audience/pages.py
+msgid "A Better Volunteer"
+msgstr "Một Better Volunteer"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Connect"
+msgstr "Kết nối"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Your connections"
+msgstr "Kết nối của bạn"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Asked to connect"
+msgstr "Đã yêu cầu kết nối"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Your requests"
+msgstr "Yêu cầu của bạn"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "This member asked to connect with you."
+msgstr "Thành viên này đã yêu cầu kết nối với bạn."
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Answer"
+msgstr "Trả lời"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Ask to connect"
+msgstr "Yêu cầu kết nối"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Asking shows your name to this member. They choose whether to accept."
+msgstr "Khi yêu cầu, tên của bạn sẽ hiển thị với thành viên này. Họ sẽ quyết định có chấp nhận hay không."
+
+#: apps/audience/templates/audience/connections.html
+msgid "Community"
+msgstr "Cộng đồng"
+
+#: apps/audience/templates/audience/connections.html
+msgid "People you know from volunteering. Connecting is mutual: one asks, the other accepts. You choose what your connections see."
+msgstr "Những người bạn quen qua hoạt động tình nguyện. Kết nối là hai chiều: một bên yêu cầu, bên kia chấp nhận. Bạn chọn những gì kết nối của bạn được thấy."
+
+#: apps/audience/templates/audience/connections.html
+msgid "Waiting for your answer"
+msgstr "Đang chờ phản hồi của bạn"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Accept"
+msgstr "Chấp nhận"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Decline"
+msgstr "Từ chối"
+
+#: apps/audience/templates/audience/connections.html
+msgid "A decline is never told: to them the request still reads as sent."
+msgstr "Việc từ chối không bao giờ được thông báo: với họ, yêu cầu vẫn hiển thị là đã gửi."
+
+#: apps/audience/templates/audience/connections.html
+msgid "View profile"
+msgstr "Xem hồ sơ"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Remove"
+msgstr "Xóa"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Remove the connection"
+msgstr "Gỡ kết nối"
+
+#: apps/audience/templates/audience/connections.html
+msgid "No connections yet"
+msgstr "Chưa có kết nối nào"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Ask people you volunteered beside, or open a member's profile and tap Ask to connect."
+msgstr "Hãy yêu cầu kết nối với những người bạn đã cùng tình nguyện, hoặc mở hồ sơ thành viên và chạm vào Yêu cầu kết nối."
+
+#: apps/audience/templates/audience/connections.html
+msgid "People you may have met"
+msgstr "Những người bạn có thể đã gặp"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Requests you sent"
+msgstr "Yêu cầu bạn đã gửi"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Withdraw"
+msgstr "Rút lại"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Your lists"
+msgstr "Danh sách của bạn"
+
+#: apps/audience/templates/audience/connections.html
+msgid "A list such as Family or Food bank crew lets you share a part of your profile with some connections only. Only you see your lists."
+msgstr "Danh sách như Gia đình hoặc Nhóm thiện nguyện ngân hàng thực phẩm cho phép bạn chỉ chia sẻ một phần hồ sơ với một số kết nối. Chỉ bạn thấy các danh sách của mình."
+
+#: apps/audience/templates/audience/connections.html
+msgid "Manage your lists"
+msgstr "Quản lý danh sách của bạn"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Privacy settings"
+msgstr "Cài đặt quyền riêng tư"
+
+#: apps/audience/templates/audience/connections.html
+msgid "You leave each other's lists, and asking again waits %(days)s day."
+msgid_plural "You leave each other's lists, and asking again waits %(days)s days."
+msgstr[0] "Hai bên rời khỏi danh sách của nhau, và phải chờ %(days)s ngày nữa mới có thể yêu cầu lại."
+
+#: apps/audience/templates/audience/connections.html
+msgid "%(count)s person"
+msgid_plural "%(count)s people"
+msgstr[0] "%(count)s người"
+
+#: apps/audience/templates/audience/list.html
+msgid "Only you see this list. A part of your profile shared with it reaches the connections on it."
+msgstr "Chỉ bạn thấy danh sách này. Một phần hồ sơ được chia sẻ với danh sách này sẽ đến các kết nối trong danh sách."
+
+#: apps/audience/templates/audience/list.html
+msgid "Who is on it"
+msgstr "Ai có trong danh sách"
+
+#: apps/audience/templates/audience/list.html
+msgid "Save the list"
+msgstr "Lưu danh sách"
+
+#: apps/audience/templates/audience/list.html
+msgid "Only connections can be on a list"
+msgstr "Chỉ kết nối mới có thể nằm trong danh sách"
+
+#: apps/audience/templates/audience/list.html
+msgid "Rename or delete"
+msgstr "Đổi tên hoặc xóa"
+
+#: apps/audience/templates/audience/list.html
+msgid "Name of the list"
+msgstr "Tên danh sách"
+
+#: apps/audience/templates/audience/list.html
+msgid "Rename"
+msgstr "Đổi tên"
+
+#: apps/audience/templates/audience/list.html
+msgid "Delete this list"
+msgstr "Xóa danh sách này"
+
+#: apps/audience/templates/audience/list.html
+msgid "Anything you shared only with this list is then seen by you alone. Nobody is told."
+msgstr "Mọi nội dung bạn chỉ chia sẻ với danh sách này sẽ chỉ còn mình bạn thấy. Không ai được thông báo."
+
+#: apps/audience/templates/audience/list.html
+msgid "Delete the list"
+msgstr "Xóa danh sách"
+
+#: apps/audience/templates/audience/list.html
+msgid "Who is on %(name)s"
+msgstr "Ai có trong %(name)s"
+
+#: apps/audience/templates/audience/lists.html
+msgid "Only you see your lists, their names and who is on them. Share a part of your profile with a list as Chosen connections."
+msgstr "Chỉ bạn thấy các danh sách, tên của chúng và những ai có trong đó. Hãy chia sẻ một phần hồ sơ với danh sách bằng tùy chọn Những kết nối được chọn."
+
+#: apps/audience/templates/audience/lists.html
+msgid "No lists yet"
+msgstr "Chưa có danh sách nào"
+
+#: apps/audience/templates/audience/lists.html
+msgid "Make one below, then tick who is on it."
+msgstr "Hãy tạo một danh sách bên dưới, rồi đánh dấu những người trong đó."
+
+#: apps/audience/templates/audience/lists.html
+msgid "Make a list"
+msgstr "Tạo danh sách"
+
+#: apps/audience/templates/audience/lists.html
+msgid "Make the list"
+msgstr "Tạo danh sách"
+
+#: apps/audience/templates/audience/lists.html
+msgid "Up to %(lists)s lists of up to %(people)s people each."
+msgstr "Tối đa %(lists)s danh sách, mỗi danh sách tối đa %(people)s người."
+
+#: apps/audience/views.py
+msgid "You are now connected."
+msgstr "Bây giờ bạn đã được kết nối."
+
+#: apps/audience/views.py
+msgid "Your request was sent."
+msgstr "Yêu cầu của bạn đã được gửi."
+
+#: apps/audience/views.py
+msgid "Request declined. They are not told."
+msgstr "Yêu cầu đã bị từ chối. Họ không được thông báo."
+
+#: apps/audience/views.py
+msgid "Your request was withdrawn."
+msgstr "Yêu cầu của bạn đã được thu hồi."
+
+#: apps/audience/views.py
+msgid "The connection was removed."
+msgstr "Kết nối đã được gỡ."

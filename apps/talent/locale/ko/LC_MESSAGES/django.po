@@ -1,0 +1,206 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/talent/contact.py
+msgid "Name the role you are inviting them to."
+msgstr "초대할 역할의 이름을 입력해 주십시오."
+
+#: apps/talent/templates/talent/_result.html
+msgid "A member"
+msgstr "회원"
+
+#: apps/talent/templates/talent/_result.html
+msgid "Verified hours by skill"
+msgstr "기술별 확인된 활동 시간"
+
+#: apps/talent/templates/talent/_result.html
+msgid "Verified hours by cause"
+msgstr "분야별 확인된 활동 시간"
+
+#: apps/talent/templates/talent/_result.html
+msgid "Endorsed skills"
+msgstr "보증된 기술"
+
+#: apps/talent/templates/talent/_result.html
+msgid "Declared skills"
+msgstr "등록된 기술"
+
+#: apps/talent/templates/talent/_result.html
+msgid "Send a message"
+msgstr "메시지 보내기"
+
+#: apps/talent/templates/talent/_result.html
+msgid "Invite to a role"
+msgstr "역할로 초대"
+
+#: apps/talent/templates/talent/_result.html
+msgid "Role"
+msgstr "역할"
+
+#: apps/talent/templates/talent/_result.html
+msgid "Message"
+msgstr "메시지"
+
+#: apps/talent/templates/talent/_result.html
+msgid "Send"
+msgstr "보내기"
+
+#: apps/talent/templates/talent/_result.html
+msgid "%(hours)s verified hour"
+msgid_plural "%(hours)s verified hours"
+msgstr[0] "확인된 활동 시간 %(hours)s시간"
+
+#: apps/talent/templates/talent/_result.html
+msgid "%(n)s nonprofit"
+msgid_plural "%(n)s nonprofits"
+msgstr[0] "비영리 단체 %(n)s곳"
+
+#: apps/talent/templates/talent/find.html
+msgid "Find people open to work"
+msgstr "구직 중인 사람 찾기"
+
+#: apps/talent/templates/talent/find.html
+msgid "Find volunteers to invite"
+msgstr "초대할 봉사자 찾기"
+
+#: apps/talent/templates/talent/find.html
+msgid "Only members who chose to be found appear here, and you see only what each chose to show. Ratings, red flags and reliability are never shown. Records cannot be downloaded, sold or passed on."
+msgstr "검색되기를 선택한 회원만 이곳에 표시되며, 각 회원이 공개하기로 한 내용만 볼 수 있습니다. 평가, 적색 신호 및 신뢰성은 표시되지 않습니다. 기록은 다운로드, 판매 또는 제3자 제공을 할 수 없습니다."
+
+#: apps/talent/templates/talent/find.html
+msgid "Skill"
+msgstr "기술"
+
+#: apps/talent/templates/talent/find.html
+msgid "Any"
+msgstr "전체"
+
+#: apps/talent/templates/talent/find.html
+msgid "Cause"
+msgstr "분야"
+
+#: apps/talent/templates/talent/find.html
+msgid "Verified hours, at least"
+msgstr "확인된 활동 시간, 최소"
+
+#: apps/talent/templates/talent/find.html
+msgid "Area"
+msgstr "지역"
+
+#: apps/talent/templates/talent/find.html
+msgid "Search"
+msgstr "검색"
+
+#: apps/talent/templates/talent/find.html
+msgid "Members"
+msgstr "회원"
+
+#: apps/talent/templates/talent/find.html
+msgid "Prove your email address to send messages."
+msgstr "메시지를 보내려면 이메일 주소를 인증해 주십시오."
+
+#: apps/talent/templates/talent/find.html
+msgid "No member matches yet."
+msgstr "아직 일치하는 회원이 없습니다."
+
+#: apps/talent/templates/talent/find.html
+msgid "More"
+msgstr "더 보기"
+
+#: apps/talent/templates/talent/find.html
+msgid "Your organization may send %(most)s message a day."
+msgid_plural "Your organization may send %(most)s messages a day."
+msgstr[0] "귀 단체는 하루에 최대 %(most)s건의 메시지를 보낼 수 있습니다."
+
+#: apps/talent/templates/talent/find.html
+msgid "A member receives %(most)s invitation a week at most."
+msgid_plural "A member receives %(most)s invitations a week at most."
+msgstr[0] "회원은 일주일에 최대 %(most)s건의 초대를 받을 수 있습니다."
+
+#: apps/talent/templates/talent/mine.html
+msgid "Open to work"
+msgstr "구직 중"
+
+#: apps/talent/templates/talent/mine.html
+msgid "Your professional side"
+msgstr "내 직업적 측면"
+
+#: apps/talent/templates/talent/mine.html
+msgid "Choose who may find you. Nobody finds you until you turn a choice on, and they see only the parts you tick. Ratings, red flags and reliability are never shown, and your record is never sold or handed over as a file."
+msgstr "회원님을 찾을 수 있는 대상을 선택해 주십시오. 선택 항목을 켜기 전까지는 아무도 회원님을 찾을 수 없으며, 체크한 항목만 공개됩니다. 평가, 적색 신호 및 신뢰성은 표시되지 않으며, 회원님의 기록은 판매되거나 파일로 제공되지 않습니다."
+
+#: apps/talent/templates/talent/mine.html
+msgid "Being found by businesses and nonprofits is for members aged 18 and over."
+msgstr "업체와 비영리 단체에 노출되는 기능은 만 18세 이상 회원만 이용할 수 있습니다."
+
+#: apps/talent/templates/talent/mine.html
+msgid "Businesses"
+msgstr "업체"
+
+#: apps/talent/templates/talent/mine.html
+msgid "Open to work: approved businesses may find me and send me a message"
+msgstr "구직 중: 승인된 업체가 나를 찾고 메시지를 보낼 수 있습니다"
+
+#: apps/talent/templates/talent/mine.html
+msgid "What businesses see"
+msgstr "업체에 표시되는 내용"
+
+#: apps/talent/templates/talent/mine.html
+msgid "Nonprofits"
+msgstr "비영리 단체"
+
+#: apps/talent/templates/talent/mine.html
+msgid "Open to nonprofit invitations: approved nonprofits may find me and invite me to a role"
+msgstr "비영리 단체 초대 허용: 승인된 비영리 단체가 나를 찾고 역할로 초대할 수 있습니다"
+
+#: apps/talent/templates/talent/mine.html
+msgid "What nonprofits see, beside the skills you declared"
+msgstr "등록한 기술과 함께 비영리 단체에 표시되는 내용"
+
+#: apps/talent/templates/talent/mine.html
+msgid "Show my area (the metro area of my city, never the city itself)"
+msgstr "내 지역 표시(도시의 광역권이며 도시 이름 자체는 표시되지 않음)"
+
+#: apps/talent/templates/talent/mine.html
+msgid "Show my name"
+msgstr "내 이름 표시"
+
+#: apps/talent/templates/talent/mine.html
+msgid "Save"
+msgstr "저장"
+
+#: apps/talent/templates/talent/mine.html
+msgid "Messages and invitations"
+msgstr "메시지 및 초대"
+
+#: apps/talent/templates/talent/mine.html
+msgid "Invitation"
+msgstr "초대"
+
+#: apps/talent/templates/talent/mine.html
+msgid "Nothing yet."
+msgstr "아직 없습니다."
+
+#: apps/talent/views.py
+msgid "Saved. Your choices were updated."
+msgstr "저장되었습니다. 선택 항목이 업데이트되었습니다."
+
+#: apps/talent/views.py
+msgid "Your organization has sent today's messages. Try tomorrow."
+msgstr "귀 단체가 오늘의 메시지 한도를 모두 사용했습니다. 내일 다시 시도해 주십시오."
+
+#: apps/talent/views.py
+msgid "This member has had this week's invitations. Try later."
+msgstr "이 회원은 이번 주 초대 한도를 모두 받았습니다. 나중에 다시 시도해 주십시오."
+
+#: apps/talent/views.py
+msgid "That member cannot be reached now."
+msgstr "해당 회원에게 지금은 연락할 수 없습니다."
+
+#: apps/talent/views.py
+msgid "Sent."
+msgstr "전송되었습니다."

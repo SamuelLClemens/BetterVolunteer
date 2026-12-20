@@ -1,0 +1,612 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/belonging/calm.py
+msgid "Your recap"
+msgstr "Ваш звіт"
+
+#: apps/belonging/calm.py
+msgid "You volunteered with %(org)s: %(day)s."
+msgstr "Ви волонтерили з організацією %(org)s: %(day)s."
+
+#: apps/belonging/calm.py
+msgid "A connection's recap"
+msgstr "Звіт зв'язку"
+
+#: apps/belonging/calm.py
+msgid "%(name)s volunteered with %(org)s: %(day)s."
+msgstr "%(name)s волонтерив(ла) з організацією %(org)s: %(day)s."
+
+#: apps/belonging/calm.py
+msgid "A connection"
+msgstr "Зв'язок"
+
+#: apps/belonging/calm.py
+msgid "A connection's memory"
+msgstr "Спогад зв'язку"
+
+#: apps/belonging/calm.py
+msgid "%(name)s shared a memory: %(snippet)s"
+msgstr "%(name)s поділився(лася) спогадом: %(snippet)s"
+
+#: apps/belonging/calm.py
+msgid "News"
+msgstr "Новини"
+
+#: apps/belonging/calm.py
+msgid "The team at %(org)s reports: %(number)d %(what)s (%(day)s)."
+msgstr "Команда %(org)s повідомляє: %(number)d %(what)s (%(day)s)."
+
+#: apps/belonging/calm.py
+msgid "%(org)s posted a volunteer day: %(day)s."
+msgstr "%(org)s опублікувала день волонтерства: %(day)s."
+
+#: apps/belonging/chat.py
+msgid "This chat is not available to you."
+msgstr "Цей чат для Вас недоступний."
+
+#: apps/belonging/chat.py
+msgid "The chat has not opened yet."
+msgstr "Чат ще не відкрито."
+
+#: apps/belonging/chat.py
+msgid "This chat has closed."
+msgstr "Цей чат закрито."
+
+#: apps/belonging/chat.py
+msgid "The day has ended, so the chat is read only."
+msgstr "День завершився, тож чат лише для читання."
+
+#: apps/belonging/chat.py
+msgid "Write a message first."
+msgstr "Спочатку напишіть повідомлення."
+
+#: apps/belonging/chat.py
+msgid "A message has at most %(count)d characters."
+msgstr "Повідомлення може містити не більше %(count)d символів."
+
+#: apps/belonging/chat.py
+msgid "Links cannot be posted here. Ask the nonprofit to share them."
+msgstr "Тут не можна публікувати посилання. Попросіть неприбуткову організацію поділитися ними."
+
+#: apps/belonging/chat.py
+msgid "You have written a lot in the last hour. Try again in a while."
+msgstr "За останню годину Ви написали багато. Спробуйте трохи пізніше."
+
+#: apps/belonging/chat.py
+msgid "You cannot do this for that message."
+msgstr "Ви не можете цього зробити з цим повідомленням."
+
+#: apps/belonging/chat.py
+msgid "Choose a reason."
+msgstr "Оберіть причину."
+
+#: apps/belonging/chatviews.py
+msgid "A member"
+msgstr "Учасник"
+
+#: apps/belonging/chatviews.py
+msgid "Thank you. Our team will look at it."
+msgstr "Дякуємо. Наша команда це розгляне."
+
+#: apps/belonging/chatviews.py
+msgid "Done. You will not see their messages, and they are not told."
+msgstr "Готово. Ви не бачитимете їхніх повідомлень, і їх про це не повідомлять."
+
+#: apps/belonging/follows.py
+msgid "Following is switched off."
+msgstr "Підписки вимкнено."
+
+#: apps/belonging/follows.py
+msgid "This nonprofit cannot be followed."
+msgstr "На цю неприбуткову організацію не можна підписатися."
+
+#: apps/belonging/followviews.py
+msgid "You follow %(name)s. What it shares shows in your calm list."
+msgstr "Ви підписані на %(name)s. Її публікації з'являтимуться у Вашому спокійному списку."
+
+#: apps/belonging/followviews.py
+msgid "You stopped following %(name)s."
+msgstr "Ви відписалися від %(name)s."
+
+#: apps/belonging/followviews.py
+msgid "Done. Connections who chose the same can see how many connections are going to a day."
+msgstr "Готово. Зв'язки, які обрали те саме, бачитимуть, скільки зв'язків іде на день."
+
+#: apps/belonging/followviews.py
+msgid "Done. Nobody sees which days you are going to."
+msgstr "Готово. Ніхто не бачить, на які дні Ви йдете."
+
+#: apps/belonging/kudos.py
+msgid "You cannot send kudos to this person for this day."
+msgstr "Ви не можете надіслати подяку цій людині за цей день."
+
+#: apps/belonging/kudos.py
+msgid "Kudos are switched off."
+msgstr "Подяки вимкнено."
+
+#: apps/belonging/kudos.py
+msgid "Choose one kind of kudos from the list."
+msgstr "Оберіть один вид подяки зі списку."
+
+#: apps/belonging/kudos.py
+msgid "You already sent kudos to this person for this day."
+msgstr "Ви вже надіслали подяку цій людині за цей день."
+
+#: apps/belonging/outcomes.py
+msgid "Recaps are switched off."
+msgstr "Звіти вимкнено."
+
+#: apps/belonging/outcomes.py
+msgid "Only the owners, admins and coordinators of the nonprofit can do this."
+msgstr "Це може зробити лише власник, адміністратор або координатор неприбуткової організації."
+
+#: apps/belonging/outcomes.py
+msgid "You can add what a day came to once the day has ended."
+msgstr "Підсумок дня можна додати після його завершення."
+
+#: apps/belonging/outcomes.py
+msgid "Say what the number counts, for example: meals packed."
+msgstr "Вкажіть, що рахує це число, наприклад: упаковані обіди."
+
+#: apps/belonging/outcomes.py
+msgid "What the number counts has at most %(count)d characters."
+msgstr "Опис того, що рахує число, може містити не більше %(count)d символів."
+
+#: apps/belonging/outcomes.py
+msgid "Write words only: a web address cannot go here."
+msgstr "Пишіть лише слова: тут не можна вказувати веб-адресу."
+
+#: apps/belonging/outcomes.py
+msgid "Enter the number with digits only."
+msgstr "Введіть число лише цифрами."
+
+#: apps/belonging/outcomes.py
+msgid "The number is between 1 and %(max)d."
+msgstr "Число має бути від 1 до %(max)d."
+
+#: apps/belonging/recappage.py
+msgid "I volunteered with %(org)s: %(day)s. Join me: %(link)s"
+msgstr "Я волонтерив(ла) з організацією %(org)s: %(day)s. Приєднуйтеся: %(link)s"
+
+#: apps/belonging/recappage.py
+msgid "A volunteer day I joined"
+msgstr "День волонтерства, до якого я приєднався(лася)"
+
+#: apps/belonging/recapviews.py
+msgid "Choose who sees this recap."
+msgstr "Оберіть, хто бачитиме цей звіт."
+
+#: apps/belonging/recapviews.py
+msgid "Your connections can now see this recap."
+msgstr "Ваші зв'язки тепер можуть бачити цей звіт."
+
+#: apps/belonging/recapviews.py
+msgid "Only you can see this recap."
+msgstr "Цей звіт бачите лише Ви."
+
+#: apps/belonging/recapviews.py
+msgid "Kudos sent. They see the kind of kudos, not who sent it."
+msgstr "Подяку надіслано. Одержувач бачить вид подяки, але не відправника."
+
+#: apps/belonging/teamviews.py
+msgid "The number was taken away."
+msgstr "Число видалено."
+
+#: apps/belonging/teamviews.py
+msgid "Saved. Volunteers see it in their recap."
+msgstr "Збережено. Волонтери бачать це у своєму звіті."
+
+#: apps/belonging/templates/belonging/_follow.html
+msgid "Stop following"
+msgstr "Перестати стежити"
+
+#: apps/belonging/templates/belonging/_follow.html
+msgid "Follow"
+msgstr "Стежити"
+
+#: apps/belonging/templates/belonging/_follow.html
+msgid "What this nonprofit shares appears in your calm list. It never sees who follows it."
+msgstr "Те, чим ділиться ця неприбуткова організація, з'являється у Вашому спокійному списку. Вона ніколи не бачить, хто на неї підписаний."
+
+#: apps/belonging/templates/belonging/_follow.html
+msgid "You follow %(name)s."
+msgstr "Ви підписані на %(name)s."
+
+#: apps/belonging/templates/belonging/_outcome_link.html
+msgid "Report what the day came to"
+msgstr "Вкажіть підсумок дня"
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "After the day, and with others"
+msgstr "Після дня та разом з іншими"
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "Your recap of this day is ready."
+msgstr "Ваш звіт за цей день готовий."
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "Open my recap"
+msgstr "Відкрити мій звіт"
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "The chat for this day is open to the people signed up."
+msgstr "Чат цього дня відкрито для записаних людей."
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "The chat for this day is read only now."
+msgstr "Чат цього дня зараз лише для читання."
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "Open the day chat"
+msgstr "Відкрити чат дня"
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "Read the day chat"
+msgstr "Читати чат дня"
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "The chat for this day opens on <bdi>%(when)s</bdi>."
+msgstr "Чат цього дня відкриється <bdi>%(when)s</bdi>."
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "%(total)s of your connections is going to this day."
+msgid_plural "%(total)s of your connections are going to this day."
+msgstr[0] "%(total)s із Ваших зв'язків іде на цей день."
+msgstr[1] "%(total)s із Ваших зв'язків ідуть на цей день."
+msgstr[2] "%(total)s із Ваших зв'язків йдуть на цей день."
+
+#: apps/belonging/templates/belonging/_person.html
+msgid "Send kudos"
+msgstr "Надіслати подяку"
+
+#: apps/belonging/templates/belonging/_person.html
+msgid "Kudos sent: %(kind)s"
+msgstr "Подяку надіслано: %(kind)s"
+
+#: apps/belonging/templates/belonging/_privacy_row.html
+msgid "Recaps, following and going"
+msgstr "Звіти, підписки та участь"
+
+#: apps/belonging/templates/belonging/_privacy_row.html
+msgid "Recaps"
+msgstr "Звіти"
+
+#: apps/belonging/templates/belonging/_privacy_row.html
+msgid "A recap is yours alone unless you share it with your connections. Nobody sees which days you are going to unless you turn it on. A nonprofit never sees who follows it."
+msgstr "Звіт бачите лише Ви, якщо не поділитеся ним зі своїми зв'язками. Ніхто не бачить, на які дні Ви йдете, якщо Ви не ввімкнете цю функцію. Неприбуткова організація ніколи не бачить, хто на неї підписаний."
+
+#: apps/belonging/templates/belonging/calm.html
+msgid "Your calm list"
+msgstr "Ваш спокійний список"
+
+#: apps/belonging/templates/belonging/calm.html
+msgid "What is new"
+msgstr "Що нового"
+
+#: apps/belonging/templates/belonging/calm.html
+msgid "Open"
+msgstr "Відкрити"
+
+#: apps/belonging/templates/belonging/calm.html
+msgid "Older items from these days are not shown."
+msgstr "Старіші записи за ці дні не показуються."
+
+#: apps/belonging/templates/belonging/calm.html
+msgid "You are caught up"
+msgstr "Ви в курсі всього"
+
+#: apps/belonging/templates/belonging/calm.html
+msgid "Choose the nonprofits you follow"
+msgstr "Оберіть неприбуткові організації, на які підписані"
+
+#: apps/belonging/templates/belonging/calm.html
+msgid "What is new from your connections and the nonprofits you follow, from the last %(days)s days, newest first. There is no ranking, and the list ends."
+msgstr "Що нового від Ваших зв'язків і неприбуткових організацій, на які Ви підписані, за останні %(days)s днів, спочатку найновіше. Ранжування немає, і список має кінець."
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Day chat"
+msgstr "Чат дня"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Messages"
+msgstr "Повідомлення"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Report or block"
+msgstr "Поскаржитися або заблокувати"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Why do you report it?"
+msgstr "Чому Ви скаржитеся?"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Report this message"
+msgstr "Поскаржитися на це повідомлення"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Blocking is private: this person is not told, and their messages stop appearing for you."
+msgstr "Блокування приватне: цій людині не повідомляють, і її повідомлення перестають з'являтися для Вас."
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Block this person"
+msgstr "Заблокувати цю людину"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "No messages yet."
+msgstr "Повідомлень ще немає."
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Your message"
+msgstr "Ваше повідомлення"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Be kind. No links, and never share a phone number or an address. Everyone signed up for this day can read it."
+msgstr "Будьте привітні. Без посилань, і ніколи не діліться номером телефону чи адресою. Це можуть прочитати всі, хто записався на цей день."
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Send"
+msgstr "Надіслати"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Back to the day"
+msgstr "Назад до дня"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Only the people signed up for this day can read and write here. It opens %(hours)s hours before the day and is for the day only."
+msgstr "Тут читати й писати можуть лише люди, записані на цей день. Чат відкривається за %(hours)s годин до дня і діє лише для цього дня."
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "The chat opens on <bdi>%(when)s</bdi>."
+msgstr "Чат відкриється <bdi>%(when)s</bdi>."
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "The day has ended, so you can read but not write. The chat closes on <bdi>%(when)s</bdi>."
+msgstr "День завершився, тож Ви можете читати, але не писати. Чат закриється <bdi>%(when)s</bdi>."
+
+#: apps/belonging/templates/belonging/following.html
+msgid "Following"
+msgstr "Підписки"
+
+#: apps/belonging/templates/belonging/following.html
+msgid "The nonprofits you follow and who sees which days you are going to. Only you see this page."
+msgstr "Неприбуткові організації, на які Ви підписані, і те, хто бачить, на які дні Ви йдете. Цю сторінку бачите лише Ви."
+
+#: apps/belonging/templates/belonging/following.html
+msgid "Nonprofits you follow"
+msgstr "Неприбуткові організації, на які Ви підписані"
+
+#: apps/belonging/templates/belonging/following.html
+msgid "You do not follow a nonprofit yet. Open a nonprofit's page and press Follow."
+msgstr "Ви ще не підписані на жодну неприбуткову організацію. Відкрийте її сторінку та натисніть «Підписатися»."
+
+#: apps/belonging/templates/belonging/following.html
+msgid "A nonprofit never sees who follows it, and never how many."
+msgstr "Неприбуткова організація ніколи не бачить, хто на неї підписаний, і скільки в неї підписників."
+
+#: apps/belonging/templates/belonging/following.html
+msgid "Going to a day"
+msgstr "Участь у дні"
+
+#: apps/belonging/templates/belonging/following.html
+msgid "On: connections who also turned this on can see how many of their connections are going to a day. They never see names."
+msgstr "Увімкнено: зв'язки, які теж увімкнули цю функцію, можуть бачити, скільки їхніх зв'язків іде на день. Імен вони не бачать ніколи."
+
+#: apps/belonging/templates/belonging/following.html
+msgid "Off: nobody sees which days you are going to. Turn it on to see how many of your connections are going to a day, and to let them see it about you."
+msgstr "Вимкнено: ніхто не бачить, на які дні Ви йдете. Увімкніть, щоб бачити, скільки Ваших зв'язків іде на день, і щоб вони бачили це про Вас."
+
+#: apps/belonging/templates/belonging/following.html
+msgid "Turn it off"
+msgstr "Вимкнути"
+
+#: apps/belonging/templates/belonging/following.html
+msgid "Turn it on"
+msgstr "Увімкнути"
+
+#: apps/belonging/templates/belonging/following.html
+msgid "Open your calm list"
+msgstr "Відкрити Ваш спокійний список"
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "What the day came to"
+msgstr "Підсумок дня"
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "You can add this once the day has ended."
+msgstr "Це можна додати після завершення дня."
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "The number"
+msgstr "Число"
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "Number"
+msgstr "Число"
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "What it counts"
+msgstr "Що воно рахує"
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "Words only, for example: meals packed."
+msgstr "Лише слова, наприклад: упаковані обіди."
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "Save"
+msgstr "Зберегти"
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "Take the number away"
+msgstr "Видалити число"
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "Nothing has been reported for this day yet."
+msgstr "За цей день ще нічого не повідомлено."
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "Only your owners, admins and coordinators can change it."
+msgstr "Змінювати це можуть лише Ваші власники, адміністратори та координатори."
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "%(title)s: add one number and what it counts, for example 600 and \"meals packed\". Volunteers who checked out see it in their recap, and people who follow your nonprofit see it in their calm list. Better Volunteer does not check it and says that your team reports it."
+msgstr "%(title)s: додайте одне число та те, що воно рахує, наприклад 600 і «упаковані обіди». Волонтери, які відмітилися на виході, бачать це у своєму звіті, а люди, які підписані на Вашу організацію, бачать це у своєму спокійному списку. Better Volunteer цього не перевіряє і зазначає, що це повідомляє Ваша команда."
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "Reported: %(number)s %(what)s."
+msgstr "Повідомлено: %(number)s %(what)s."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "You were part of this day."
+msgstr "Ви брали участь у цьому дні."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "The team has not added what the day came to yet."
+msgstr "Команда ще не додала підсумок дня."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Kudos you received for this day"
+msgstr "Подяки, які Ви отримали за цей день"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "People you met"
+msgstr "Люди, з якими Ви познайомилися"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Kudos come from a short list of kind words. The person sees which kind you sent, never who sent it."
+msgstr "Подяки надсилаються зі короткого списку добрих слів. Людина бачить, який вид подяки Ви надіслали, але ніколи не бачить, хто її надіслав."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Only people who chose to be found by the people they volunteered beside appear here."
+msgstr "Тут з'являються лише ті, хто погодився, щоб його знаходили люди, з якими він волонтерив."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Nobody you volunteered beside has had their hours verified for this day yet. Come back later: this page fills in."
+msgstr "Годин людей, з якими Ви волонтерили, за цей день ще не перевірено. Поверніться пізніше: ця сторінка заповниться."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Turn on People you may have met to see who you volunteered beside. They see you only if they turn it on too."
+msgstr "Увімкніть «Люди, з якими Ви могли познайомитися», щоб бачити, з ким Ви волонтерили. Вони бачитимуть Вас, лише якщо теж це увімкнуть."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Open People you may have met"
+msgstr "Відкрити «Люди, з якими Ви могли познайомитися»"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "What next?"
+msgstr "Що далі?"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "There is no open day to suggest right now."
+msgstr "Зараз немає відкритого дня, який можна запропонувати."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Find a volunteer day"
+msgstr "Знайти день волонтерства"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Share this day"
+msgstr "Поділитися цим днем"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Tell a friend with your own phone or email. Better Volunteer sends nothing and keeps no contact."
+msgstr "Розкажіть другу зі свого телефону або електронної пошти. Better Volunteer нічого не надсилає і не зберігає контактів."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Text message"
+msgstr "Текстове повідомлення"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Email"
+msgstr "Електронна пошта"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Who sees this recap"
+msgstr "Хто бачить цей звіт"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Your connections see it in their calm list: your name, the nonprofit and the day. Never your hours, and never who else came."
+msgstr "Ваші зв'язки бачать його у своєму спокійному списку: Ваше ім'я, неприбуткову організацію та день. Ніколи години, і ніколи, хто ще прийшов."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Keep it to me"
+msgstr "Залишити тільки для мене"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Only you. If you share it, your connections see it in their calm list: your name, the nonprofit and the day. Never your hours, and never who else came."
+msgstr "Тільки Ви. Якщо поділитеся, Ваші зв'язки побачать це у своєму спокійному списку: Ваше ім'я, неприбуткову організацію та день. Ніколи години, і ніколи, хто ще прийшов."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Share with my connections"
+msgstr "Поділитися з моїми зв'язками"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "You were part of this day with %(total)s other person."
+msgid_plural "You were part of this day with %(total)s other people."
+msgstr[0] "Ви брали участь у цьому дні разом з %(total)s іншою людиною."
+msgstr[1] "Ви брали участь у цьому дні разом з %(total)s іншими людьми."
+msgstr[2] "Ви брали участь у цьому дні разом з %(total)s іншими людьми."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "The team at %(team)s reports: %(number)s %(what)s."
+msgstr "Команда %(team)s повідомляє: %(number)s %(what)s."
+
+#: data/belonging.json
+msgid "Thank you"
+msgstr "Дякуємо"
+
+#: data/belonging.json
+msgid "Great teammate"
+msgstr "Чудовий напарник"
+
+#: data/belonging.json
+msgid "Kind and welcoming"
+msgstr "Привітний і доброзичливий"
+
+#: data/belonging.json
+msgid "Worked hard"
+msgstr "Працював(ла) старанно"
+
+#: data/belonging.json
+msgid "Made the day fun"
+msgstr "Зробив(ла) день веселим"
+
+#: data/belonging.json
+msgid "Showed me how"
+msgstr "Показав(ла), як це робити"
+
+#: data/belonging.json
+msgid "Calm and patient"
+msgstr "Спокійний і терплячий"
+
+#: data/belonging.json
+msgid "Inspired me"
+msgstr "Надихнув(ла) мене"
+
+#: data/belonging.json
+msgid "Unkind or hurtful"
+msgstr "Недоброзичливо або образливо"
+
+#: data/belonging.json
+msgid "Makes me feel unsafe"
+msgstr "Викликає в мене відчуття небезпеки"
+
+#: data/belonging.json
+msgid "Asks for personal details"
+msgstr "Просить особисті дані"
+
+#: data/belonging.json
+msgid "Spam or advertising"
+msgstr "Спам або реклама"
+
+#: data/belonging.json
+msgid "Something else"
+msgstr "Інше"

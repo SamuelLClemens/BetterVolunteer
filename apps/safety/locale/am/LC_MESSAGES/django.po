@@ -1,0 +1,218 @@
+#
+msgid ""
+msgstr ""
+"Language: am\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/safety/forms.py
+msgid "What is wrong?"
+msgstr "ምን ችግር አለ?"
+
+#: apps/safety/forms.py
+msgid "Choose a reason"
+msgstr "ምክንያት ይምረጡ"
+
+#: apps/safety/forms.py
+msgid "More detail (optional)"
+msgstr "ተጨማሪ ዝርዝር (ግዴታ አይደለም)"
+
+#: apps/safety/hide.py
+msgid "Your profile"
+msgstr "መገለጫዎ"
+
+#: apps/safety/hide.py
+msgid "Your photo"
+msgstr "ፎቶዎ"
+
+#: apps/safety/hide.py
+msgid "Your banner"
+msgstr "ባነርዎ"
+
+#: apps/safety/hide.py
+msgid "Your picture"
+msgstr "ምስልዎ"
+
+#: apps/safety/hide.py
+msgid "Choose a reason from the list."
+msgstr "ከዝርዝሩ ምክንያት ይምረጡ።"
+
+#: apps/safety/hide.py
+msgid "That item no longer exists."
+msgstr "ያ ንጥል ከአሁን በኋላ የለም።"
+
+#: apps/safety/notices.py
+msgid "Your profile was hidden from others"
+msgstr "መገለጫዎ ከሌሎች ተደብቋል"
+
+#: apps/safety/notices.py
+msgid "Your photo was hidden from others"
+msgstr "ፎቶዎ ከሌሎች ተደብቋል"
+
+#: apps/safety/notices.py
+msgid "Your banner was hidden from others"
+msgstr "ባነርዎ ከሌሎች ተደብቋል"
+
+#: apps/safety/notices.py
+msgid "Your picture was hidden from others"
+msgstr "ምስልዎ ከሌሎች ተደብቋል"
+
+#: apps/safety/notices.py
+msgid "Your profile is shown again"
+msgstr "መገለጫዎ በድጋሚ ይታያል"
+
+#: apps/safety/notices.py
+msgid "Your photo is shown again"
+msgstr "ፎቶዎ በድጋሚ ይታያል"
+
+#: apps/safety/notices.py
+msgid "Your banner is shown again"
+msgstr "ባነርዎ በድጋሚ ይታያል"
+
+#: apps/safety/notices.py
+msgid "Your picture is shown again"
+msgstr "ምስልዎ በድጋሚ ይታያል"
+
+#: apps/safety/notices.py
+msgid "Reason: %(reason)s. Only you can see it now. Open your profile to see what you can do."
+msgstr "ምክንያት፡ %(reason)s። አሁን እርስዎ ብቻ ማየት ይችላሉ። ምን ማድረግ እንደሚችሉ ለማየት መገለጫዎን ይክፈቱ።"
+
+#: apps/safety/notices.py
+msgid "Our team showed it again. Who can see your profile still follows your own choice."
+msgstr "ቡድናችን በድጋሚ አሳይቶታል። መገለጫዎን ማን ማየት እንደሚችል አሁንም የእርስዎን ምርጫ ይከተላል።"
+
+#: apps/safety/notices.py
+msgid "Something of yours was hidden"
+msgstr "የእርስዎ የሆነ ነገር ተደብቋል"
+
+#: apps/safety/notices.py
+msgid "When our team hides your profile or a picture."
+msgstr "ቡድናችን መገለጫዎን ወይም ምስልን ሲደብቅ።"
+
+#: apps/safety/notices.py
+msgid "Something of yours was shown again"
+msgstr "የእርስዎ የሆነ ነገር በድጋሚ ታይቷል"
+
+#: apps/safety/notices.py
+msgid "When our team shows your profile or a picture again."
+msgstr "ቡድናችን መገለጫዎን ወይም ምስልን በድጋሚ ሲያሳይ።"
+
+#: apps/safety/reports.py
+msgid "Choose a reason."
+msgstr "ምክንያት ይምረጡ።"
+
+#: apps/safety/restrictions.py
+msgid "You cannot post right now."
+msgstr "አሁን መለጠፍ አይችሉም።"
+
+#: apps/safety/restrictions.py
+msgid "Staff cannot limit themselves."
+msgstr "ሰራተኞች ራሳቸውን መገደብ አይችሉም።"
+
+#: apps/safety/templates/safety/_form.html
+msgid "Send report"
+msgstr "ሪፖርት ላክ"
+
+#: apps/safety/templates/safety/_form.html
+msgid "Plain text, at most %(count)s characters. Do not add anyone's contact details."
+msgstr "ቀላል ጽሑፍ፣ በከፍተኛ %(count)s ቁምፊዎች። የማንኛውንም ሰው የመገናኛ ዝርዝር አይጨምሩ።"
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "Hidden by our team"
+msgstr "በቡድናችን ተደብቋል"
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "Only you can see it now. Nothing was deleted."
+msgstr "አሁን እርስዎ ብቻ ማየት ይችላሉ። ምንም አልተሰረዘም።"
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "You can change what it shows, or make your profile private."
+msgstr "ምን እንደሚያሳይ መቀየር ወይም መገለጫዎን የግል ማድረግ ይችላሉ።"
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "%(what)s is hidden from others"
+msgstr "%(what)s ከሌሎች ተደብቋል"
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "Our team hid it. Reason: %(reason)s."
+msgstr "ቡድናችን ደበቀው። ምክንያት፡ %(reason)s።"
+
+#: apps/safety/templates/safety/_report_profile.html
+msgid "Report this profile"
+msgstr "ይህን መገለጫ ሪፖርት አድርግ"
+
+#: apps/safety/templates/safety/_report_profile.html
+msgid "(you will be asked to log in first)"
+msgstr "(መጀመሪያ እንዲገቡ ይጠየቃሉ)"
+
+#: apps/safety/templates/safety/report.html
+msgid "Safety"
+msgstr "ደህንነት"
+
+#: apps/safety/templates/safety/report.html
+msgid "Tell us what is wrong. Our team reads every report we receive. The person you report is never told who reported."
+msgstr "ምን ችግር እንዳለ ንገሩን። ቡድናችን የምንቀበለውን እያንዳንዱን ሪፖርት ያነባል። ሪፖርት የተደረገው ሰው ማን እንዳሳወቀ በጭራሽ አይነገረውም።"
+
+#: apps/safety/templates/safety/report.html
+msgid "Cancel and go back"
+msgstr "ይቅር ተመለስ"
+
+#: apps/safety/templates/safety/thanks.html
+msgid "Thank you"
+msgstr "እናመሰግናለን"
+
+#: apps/safety/templates/safety/thanks.html
+msgid "Our team reads the reports we receive. The person you reported is never told who reported."
+msgstr "ቡድናችን የሚደርሱንን ሪፖርቶች ያነባል። ሪፖርት የተደረገው ሰው ማን እንዳሳወቀ በጭራሽ አይነገረውም።"
+
+#: apps/safety/templates/safety/thanks.html
+msgid "Back to home"
+msgstr "ወደ መነሻ ተመለስ"
+
+#: apps/safety/views.py
+msgid "You have sent the most reports we take in one day. Please try again tomorrow."
+msgstr "በአንድ ቀን ልንቀበል ከምንችለው ከፍተኛ ሪፖርቶች ልከዋል። እባክዎ ነገ እንደገና ይሞክሩ።"
+
+#: apps/safety/views.py
+msgid "Report this image"
+msgstr "ይህን ምስል ሪፖርት አድርግ"
+
+#: data/safety.json
+msgid "Hateful, offensive or violent"
+msgstr "የጥላቻ፣ አስከፊ ወይም ጥቃት ያዘለ"
+
+#: data/safety.json
+msgid "Harassment or threats"
+msgstr "ትንኮሳ ወይም ዛቻ"
+
+#: data/safety.json
+msgid "Shows someone's private information"
+msgstr "የአንድን ሰው የግል መረጃ ያሳያል"
+
+#: data/safety.json
+msgid "Pretends to be another person or organization"
+msgstr "ሌላ ሰው ወይም ድርጅት ነኝ ይላል"
+
+#: data/safety.json
+msgid "Sexual or graphic content"
+msgstr "ወሲባዊ ወይም አስደንጋጭ ይዘት"
+
+#: data/safety.json
+msgid "Spam or advertising"
+msgstr "አይፈለጌ መልዕክት ወይም ማስታወቂያ"
+
+#: data/safety.json
+msgid "Something else"
+msgstr "ሌላ ነገር"
+
+#: data/safety.json
+msgid "It was hidden by mistake"
+msgstr "በስህተት ተደብቆ ነበር"
+
+#: data/safety.json
+msgid "The owner changed it"
+msgstr "ባለቤቱ ለውጦታል"
+
+#: data/safety.json
+msgid "Our team looked again and it is fine"
+msgstr "ቡድናችን በድጋሚ ተመልክቶ ጥሩ ነው"

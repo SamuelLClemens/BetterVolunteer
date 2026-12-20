@@ -1,0 +1,988 @@
+#
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/hours/clock.py
+msgid "The clocks go forward on %(date)s, so %(time)s does not exist. Pick another time."
+msgstr "Đồng hồ được chỉnh tới vào %(date)s, nên %(time)s không tồn tại. Hãy chọn giờ khác."
+
+#: apps/hours/clock.py
+msgid "Those hours have not happened yet."
+msgstr "Những giờ đó chưa diễn ra."
+
+#: apps/hours/clock.py
+msgid "These hours overlap hours you already logged at %(org)s on %(date)s."
+msgstr "Các giờ này trùng với giờ bạn đã ghi tại %(org)s vào %(date)s."
+
+#: apps/hours/corrected.py
+msgid "The hours this corrects are no longer verified."
+msgstr "Các giờ được sửa này không còn được xác minh."
+
+#: apps/hours/corrected.py
+msgid "Replaced by the corrected hours."
+msgstr "Đã được thay bằng giờ đã sửa."
+
+#: apps/hours/edits.py
+msgid "not given"
+msgstr "chưa nhập"
+
+#: apps/hours/edits.py
+msgid "none"
+msgstr "không có"
+
+#: apps/hours/edits.py
+msgid "%(field)s: was %(old)s, now %(new)s"
+msgstr "%(field)s: trước là %(old)s, nay là %(new)s"
+
+#: apps/hours/edits.py
+msgid "Date"
+msgstr "Ngày"
+
+#: apps/hours/edits.py
+msgid "Length"
+msgstr "Thời lượng"
+
+#: apps/hours/edits.py
+msgid "Time"
+msgstr "Thời gian"
+
+#: apps/hours/edits.py
+msgid "Description"
+msgstr "Mô tả"
+
+#: apps/hours/edits.py
+msgid "These are not your hours."
+msgstr "Đây không phải giờ của bạn."
+
+#: apps/hours/edits.py
+msgid "Only hours that are still waiting can be edited. Verified hours can be corrected."
+msgstr "Chỉ có thể sửa giờ đang chờ. Giờ đã xác minh có thể được điều chỉnh."
+
+#: apps/hours/edits.py
+msgid "Hours from a check-in cannot be edited. Withdraw them and log them by hand."
+msgstr "Không thể sửa giờ có từ điểm danh. Hãy rút lại và ghi thủ công."
+
+#: apps/hours/edits.py
+msgid "Nothing changed."
+msgstr "Không có gì thay đổi."
+
+#: apps/hours/edits.py
+msgid "Only verified hours can be corrected. Waiting hours can be edited."
+msgstr "Chỉ giờ đã xác minh mới được điều chỉnh. Giờ đang chờ có thể được chỉnh sửa."
+
+#: apps/hours/edits.py
+msgid "A correction of these hours is already waiting for the team."
+msgstr "Một yêu cầu điều chỉnh các giờ này đã đang chờ nhóm xử lý."
+
+#: apps/hours/edits.py
+msgid "Asks to correct the hours of %(date)s."
+msgstr "Yêu cầu điều chỉnh giờ của ngày %(date)s."
+
+#: apps/hours/forms.py
+msgid "Nonprofit"
+msgstr "Tổ chức phi lợi nhuận"
+
+#: apps/hours/forms.py
+msgid "Choose a nonprofit"
+msgstr "Chọn một tổ chức phi lợi nhuận"
+
+#: apps/hours/forms.py
+msgid "What did you do?"
+msgstr "Bạn đã làm gì?"
+
+#: apps/hours/forms.py
+msgid "A few words help the organization recognise your hours."
+msgstr "Vài từ giúp tổ chức nhận ra giờ của bạn."
+
+#: apps/hours/forms.py
+msgid "Start"
+msgstr "Bắt đầu"
+
+#: apps/hours/forms.py
+msgid "End"
+msgstr "Kết thúc"
+
+#: apps/hours/forms.py
+msgid "An end at or before the start counts as the next day. One entry is 15 minutes to 12 hours."
+msgstr "Giờ kết thúc bằng hoặc trước giờ bắt đầu được tính là ngày hôm sau. Một mục từ 15 phút đến 12 giờ."
+
+#: apps/hours/forms.py
+msgid "Times are on the nonprofit's clock (%(zone)s)."
+msgstr "Giờ được tính theo đồng hồ của tổ chức phi lợi nhuận (%(zone)s)."
+
+#: apps/hours/forms.py
+msgid "How long?"
+msgstr "Kéo dài bao lâu?"
+
+#: apps/hours/forms.py
+msgid "Send to the team when it joins"
+msgstr "Gửi cho nhóm khi tổ chức tham gia"
+
+#: apps/hours/forms.py
+msgid "When this nonprofit joins Better Volunteer, your name and these hours go once to its team to verify. Untick to keep them private until you send them yourself."
+msgstr "Khi tổ chức phi lợi nhuận này tham gia Better Volunteer, tên bạn và các giờ này sẽ được gửi một lần cho nhóm của tổ chức để xác minh. Bỏ chọn để giữ riêng tư cho đến khi bạn tự gửi."
+
+#: apps/hours/history.py
+msgid "Only verified hours can be corrected."
+msgstr "Chỉ giờ đã xác minh mới có thể được điều chỉnh."
+
+#: apps/hours/history.py
+msgid "Only hours that are still waiting can be edited."
+msgstr "Chỉ có thể sửa giờ đang chờ."
+
+#: apps/hours/history.py
+msgid "Your correction is waiting for the team. These hours keep counting until it is verified."
+msgstr "Yêu cầu của bạn đang chờ nhóm xử lý. Các giờ này vẫn được tính cho đến khi được xác minh."
+
+#: apps/hours/history.py
+msgid "Your hours are changed. The old values stay in the history."
+msgstr "Giờ của bạn đã được thay đổi. Các giá trị cũ được giữ trong lịch sử."
+
+#: apps/hours/models.py
+msgid "Waiting"
+msgstr "Đang chờ"
+
+#: apps/hours/models.py
+msgid "Verified"
+msgstr "Đã xác minh"
+
+#: apps/hours/models.py
+msgid "Declined"
+msgstr "Đã từ chối"
+
+#: apps/hours/models.py
+msgid "Withdrawn"
+msgstr "Đã rút lại"
+
+#: apps/hours/models.py
+msgid "Corrected"
+msgstr "Đã sửa"
+
+#: apps/hours/models.py
+msgid "Logged by hand"
+msgstr "Ghi thủ công"
+
+#: apps/hours/models.py
+msgid "Checked in by location"
+msgstr "Điểm danh theo vị trí"
+
+#: apps/hours/models.py
+msgid "Checked in by QR code"
+msgstr "Điểm danh bằng mã QR"
+
+#: apps/hours/models.py
+msgid "Checked in by the team"
+msgstr "Nhóm điểm danh"
+
+#: apps/hours/models.py
+msgid "Entered from the paper sheet"
+msgstr "Nhập từ phiếu giấy"
+
+#: apps/hours/models.py
+msgid "Inside the venue radius at check-in and at check-out"
+msgstr "Trong bán kính địa điểm khi điểm danh và khi kết thúc"
+
+#: apps/hours/models.py
+msgid "Scanned the venue's code, and inside the radius at check-in and check-out"
+msgstr "Đã quét mã của địa điểm, và nằm trong bán kính khi điểm danh và khi kết thúc"
+
+#: apps/hours/models.py
+msgid "Inside the venue radius for the whole time, from a clean check-in (position readings)"
+msgstr "Trong bán kính địa điểm suốt thời gian, từ một lần điểm danh hợp lệ (dữ liệu vị trí)"
+
+#: apps/hours/models.py
+msgid "Check-out missed; ended at the last position reading inside the venue radius"
+msgstr "Quên điểm danh ra; kết thúc tại lần đọc vị trí cuối cùng trong bán kính địa điểm"
+
+#: apps/hours/models.py
+msgid "Submitted"
+msgstr "Đã gửi"
+
+#: apps/hours/models.py
+msgid "Flagged for review"
+msgstr "Được đánh dấu để xem xét"
+
+#: apps/hours/models.py
+msgid "Edited"
+msgstr "Đã chỉnh sửa"
+
+#: apps/hours/models.py
+msgid "Asked to correct"
+msgstr "Đã yêu cầu sửa"
+
+#: apps/hours/models.py
+msgid "Self-reported"
+msgstr "Tự khai báo"
+
+#: apps/hours/models.py
+msgid "Sent for verification"
+msgstr "Đã gửi để xác minh"
+
+#: apps/hours/mydownload.py
+msgid "Volunteer day"
+msgstr "Ngày tình nguyện"
+
+#: apps/hours/mydownload.py
+msgid "Minutes"
+msgstr "Phút"
+
+#: apps/hours/mydownload.py
+msgid "Hours"
+msgstr "Giờ"
+
+#: apps/hours/mydownload.py
+msgid "Total"
+msgstr "Tổng"
+
+#: apps/hours/report.py
+msgid "Choose a first and a last date."
+msgstr "Hãy chọn ngày đầu và ngày cuối."
+
+#: apps/hours/report.py
+msgid "The last date comes before the first."
+msgstr "Ngày cuối đến trước ngày đầu."
+
+#: apps/hours/report.py
+msgid "A report covers at most a year."
+msgstr "Một báo cáo bao gồm tối đa một năm."
+
+#: apps/hours/report.py
+msgid "Volunteer"
+msgstr "Tình nguyện viên"
+
+#: apps/hours/selfreport.py
+msgid "This nonprofit is not in the official register."
+msgstr "Tổ chức phi lợi nhuận này không có trong danh bạ chính thức."
+
+#: apps/hours/selfreport.py
+msgid "This nonprofit has joined Better Volunteer. Log your hours with it instead."
+msgstr "Tổ chức phi lợi nhuận này đã tham gia Better Volunteer. Hãy ghi giờ với tổ chức này."
+
+#: apps/hours/selfreport.py
+msgid "You already noted exactly these hours."
+msgstr "Bạn đã ghi đúng các giờ này rồi."
+
+#: apps/hours/selfreport.py
+msgid "A day has room for at most %(time)s of volunteering, and you have logged %(done)s."
+msgstr "Một ngày chỉ có thể ghi tối đa %(time)s tình nguyện, và bạn đã ghi %(done)s."
+
+#: apps/hours/selfreport.py
+msgid "Too many of your notes are waiting. Please withdraw some first."
+msgstr "Có quá nhiều ghi chú của bạn đang chờ. Vui lòng rút lại bớt trước."
+
+#: apps/hours/selfreport.py
+msgid "Only hours that are still unsent can be withdrawn."
+msgstr "Chỉ có thể rút lại các giờ chưa được gửi."
+
+#: apps/hours/selfreport.py
+msgid "Only hours that are still unsent can be sent."
+msgstr "Chỉ có thể gửi các giờ chưa được gửi."
+
+#: apps/hours/selfreport.py
+msgid "This nonprofit has not joined Better Volunteer yet, so nobody can verify these hours."
+msgstr "Tổ chức phi lợi nhuận này chưa tham gia Better Volunteer, nên chưa ai có thể xác minh các giờ này."
+
+#: apps/hours/selfreport.py
+msgid "I volunteer with %(name)s. Please claim its page on Better Volunteer so you can verify my volunteer hours: %(url)s"
+msgstr "Tôi tình nguyện cùng %(name)s. Vui lòng nhận quản lý trang của tổ chức trên Better Volunteer để bạn có thể xác minh giờ tình nguyện của tôi: %(url)s"
+
+#: apps/hours/services.py
+msgid "%(hours)d h"
+msgstr "%(hours)d giờ"
+
+#: apps/hours/services.py
+msgid "%(minutes)d min"
+msgstr "%(minutes)d phút"
+
+#: apps/hours/services.py
+msgid "%(hours)d h %(minutes)d min"
+msgstr "%(hours)d giờ %(minutes)d phút"
+
+#: apps/hours/services.py
+msgid "Hours can only be logged for days that have started."
+msgstr "Chỉ có thể ghi giờ cho những ngày đã bắt đầu."
+
+#: apps/hours/services.py
+msgid "Hours older than %(days)d days cannot be logged. Ask the organization to help."
+msgstr "Không thể ghi giờ đã quá %(days)d ngày. Hãy nhờ tổ chức hỗ trợ."
+
+#: apps/hours/services.py
+msgid "Log at least %(time)s."
+msgstr "Ghi ít nhất %(time)s."
+
+#: apps/hours/services.py
+msgid "One entry can be at most %(time)s. Log long days as separate entries."
+msgstr "Một mục có thể dài tối đa %(time)s. Hãy ghi các ngày dài thành nhiều mục riêng."
+
+#: apps/hours/services.py
+msgid "You can only log hours for a volunteer day you joined."
+msgstr "Bạn chỉ có thể ghi giờ cho một ngày tình nguyện mà bạn đã tham gia."
+
+#: apps/hours/services.py
+msgid "Hours can only be logged for a volunteer day that took place."
+msgstr "Chỉ có thể ghi giờ cho ngày tình nguyện đã diễn ra."
+
+#: apps/hours/services.py
+msgid "The date is not the date of that volunteer day."
+msgstr "Ngày này không phải ngày của buổi tình nguyện đó."
+
+#: apps/hours/services.py
+msgid "That volunteer day lasted %(time)s, so you cannot log more than that for it."
+msgstr "Ngày tình nguyện đó kéo dài %(time)s, nên bạn không thể ghi nhiều hơn thế."
+
+#: apps/hours/services.py
+msgid "This organization is not taking hours yet."
+msgstr "Tổ chức này chưa nhận giờ."
+
+#: apps/hours/services.py
+msgid "You already logged hours for that volunteer day."
+msgstr "Bạn đã ghi giờ cho ngày tình nguyện đó rồi."
+
+#: apps/hours/services.py
+msgid "You already logged exactly these hours."
+msgstr "Bạn đã ghi đúng các giờ này rồi."
+
+#: apps/hours/services.py
+msgid "Too many of your hours are waiting. Please wait for them to be decided."
+msgstr "Có quá nhiều giờ của bạn đang chờ. Vui lòng đợi các giờ đó được quyết định."
+
+#: apps/hours/services.py
+msgid "Noted before the nonprofit joined."
+msgstr "Đã ghi trước khi tổ chức tham gia."
+
+#: apps/hours/services.py
+msgid "Only hours that are still waiting can be withdrawn."
+msgstr "Chỉ có thể rút lại các giờ đang chờ."
+
+#: apps/hours/services.py
+msgid "These hours belong to another organization."
+msgstr "Các giờ này thuộc về tổ chức khác."
+
+#: apps/hours/services.py
+msgid "Only owners, admins and coordinators can verify hours."
+msgstr "Chỉ chủ sở hữu, quản trị viên và điều phối viên mới có thể xác minh giờ."
+
+#: apps/hours/services.py
+msgid "You cannot decide your own hours. Another person on the team must."
+msgstr "Bạn không thể tự quyết định giờ của mình. Một thành viên khác trong nhóm phải làm việc đó."
+
+#: apps/hours/services.py
+msgid "These hours were already decided."
+msgstr "Các giờ này đã được quyết định."
+
+#: apps/hours/services.py
+msgid "Say why you are declining, so the volunteer knows what to fix."
+msgstr "Hãy nêu lý do từ chối để tình nguyện viên biết cần sửa gì."
+
+#: apps/hours/teamentry.py
+msgid "a team member"
+msgstr "một thành viên nhóm"
+
+#: apps/hours/teamentry.py
+msgid "Entered from the paper sheet by %(name)s."
+msgstr "Được %(name)s nhập từ phiếu giấy."
+
+#: apps/hours/teamentry.py
+msgid "Entered at the team's check-in screen by %(name)s."
+msgstr "Được %(name)s nhập tại màn hình điểm danh của nhóm."
+
+#: apps/hours/teamentry.py
+msgid "This volunteer day belongs to another organization."
+msgstr "Ngày tình nguyện này thuộc về tổ chức khác."
+
+#: apps/hours/teamentry.py
+msgid "This person did not join the volunteer day."
+msgstr "Người này không tham gia ngày tình nguyện."
+
+#: apps/hours/templates/hours/_entry.html
+msgid "A correction is waiting for the team. These hours keep counting until it is verified."
+msgstr "Một yêu cầu điều chỉnh đang chờ nhóm xử lý. Các giờ này vẫn được tính cho đến khi được xác minh."
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Edit"
+msgstr "Chỉnh sửa"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Ask to correct"
+msgstr "Yêu cầu điều chỉnh"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "History"
+msgstr "Lịch sử"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Withdraw these hours"
+msgstr "Rút lại các giờ này"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Asks to correct your hours of %(date)s"
+msgstr "Yêu cầu điều chỉnh giờ của bạn ngày %(date)s"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Correction of your hours of %(date)s"
+msgstr "Điều chỉnh giờ của bạn ngày %(date)s"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Noted on %(date)s"
+msgstr "Đã ghi ngày %(date)s"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "automatically on %(date)s"
+msgstr "tự động vào ngày %(date)s"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "by %(name)s on %(date)s"
+msgstr "bởi %(name)s vào ngày %(date)s"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "%(name)s wrote: %(note)s"
+msgstr "%(name)s đã viết: %(note)s"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "A team member"
+msgstr "Một thành viên trong đội"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Find the nonprofit you volunteered with. Nonprofits in the official registers are listed even when they have not joined Better Volunteer: note your hours there and they go to the team when it joins."
+msgstr "Hãy tìm tổ chức phi lợi nhuận bạn đã tình nguyện cùng. Các tổ chức có trong danh bạ chính thức vẫn được liệt kê ngay cả khi chưa tham gia Better Volunteer: hãy ghi giờ ở đó, và chúng sẽ được gửi cho nhóm khi tổ chức tham gia."
+
+#: apps/hours/templates/hours/_find.html
+msgid "Name in English or Hebrew, or register number"
+msgstr "Tên bằng tiếng Anh hoặc tiếng Do Thái, hoặc số đăng ký"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Type at least three letters of the name, or the whole number."
+msgstr "Nhập ít nhất ba chữ cái của tên, hoặc toàn bộ số."
+
+#: apps/hours/templates/hours/_find.html
+msgid "Search"
+msgstr "Tìm kiếm"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Type at least three letters, or the whole register number."
+msgstr "Nhập ít nhất ba chữ cái, hoặc toàn bộ số đăng ký."
+
+#: apps/hours/templates/hours/_find.html
+msgid "That search took too long. Try more of the name, or the register number."
+msgstr "Tìm kiếm này mất quá nhiều thời gian. Hãy nhập thêm tên, hoặc số đăng ký."
+
+#: apps/hours/templates/hours/_find.html
+msgid "On Better Volunteer"
+msgstr "Trên Better Volunteer"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Log hours here"
+msgstr "Ghi giờ tại đây"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Not on Better Volunteer yet"
+msgstr "Chưa có trên Better Volunteer"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Note hours here"
+msgstr "Ghi chú giờ tại đây"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Some results are left out. Add more of the name to narrow the list."
+msgstr "Một số kết quả đã bị bỏ qua. Hãy nhập thêm tên để thu hẹp danh sách."
+
+#: apps/hours/templates/hours/_find.html
+msgid "Nothing found"
+msgstr "Không tìm thấy gì"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Check the spelling, or try a shorter part of the name or the register number. A nonprofit that is in no register can register by hand, and once it is approved you can log hours with it."
+msgstr "Hãy kiểm tra chính tả, hoặc thử một phần ngắn hơn của tên hoặc số đăng ký. Tổ chức chưa có trong danh bạ nào có thể tự đăng ký, và sau khi được phê duyệt, bạn có thể ghi giờ với tổ chức đó."
+
+#: apps/hours/templates/hours/_find.html
+msgid "Find your nonprofit in the registers"
+msgstr "Tìm tổ chức phi lợi nhuận của bạn trong danh bạ"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Where you logged hours before"
+msgstr "Nơi bạn đã ghi giờ trước đây"
+
+#: apps/hours/templates/hours/_noted.html
+msgid "Self-reported, counts toward nothing yet"
+msgstr "Tự khai báo, chưa được tính vào đâu"
+
+#: apps/hours/templates/hours/_noted.html
+msgid "It goes to the team when the nonprofit joins."
+msgstr "Sẽ được gửi cho nhóm khi tổ chức tham gia."
+
+#: apps/hours/templates/hours/_noted.html
+msgid "This nonprofit has joined. These hours were meant to go to its team but have not been sent yet; send them so a team member can verify them."
+msgstr "Tổ chức này đã tham gia. Các giờ này lẽ ra được gửi cho nhóm nhưng chưa được gửi; hãy gửi để một thành viên nhóm có thể xác minh."
+
+#: apps/hours/templates/hours/_noted.html
+msgid "This nonprofit has joined. Send these hours so a team member can verify them."
+msgstr "Tổ chức này đã tham gia. Hãy gửi các giờ này để một thành viên nhóm xác minh."
+
+#: apps/hours/templates/hours/_noted.html
+msgid "Send for verification"
+msgstr "Gửi để xác minh"
+
+#: apps/hours/templates/hours/_noted.html
+msgid "A claim for this nonprofit is waiting for review."
+msgstr "Một yêu cầu nhận quản lý cho tổ chức này đang chờ xem xét."
+
+#: apps/hours/templates/hours/_noted.html
+msgid "Invite its coordinator"
+msgstr "Mời điều phối viên của tổ chức"
+
+#: apps/hours/templates/hours/_noted.html
+msgid "%(name)s has joined, but these hours are still waiting here:"
+msgstr "%(name)s đã tham gia, nhưng các giờ này vẫn đang chờ tại đây:"
+
+#: apps/hours/templates/hours/_queue_entry.html
+msgid "Asks to correct verified hours"
+msgstr "Yêu cầu điều chỉnh giờ đã xác minh"
+
+#: apps/hours/templates/hours/_queue_entry.html
+msgid "These are your hours. Another team member must decide them."
+msgstr "Đây là giờ của bạn. Một thành viên khác trong nhóm phải quyết định."
+
+#: apps/hours/templates/hours/_queue_entry.html
+msgid "Verify"
+msgstr "Xác minh"
+
+#: apps/hours/templates/hours/_queue_entry.html
+msgid "Details or decline"
+msgstr "Chi tiết hoặc từ chối"
+
+#: apps/hours/templates/hours/change.html
+msgid "Edit hours"
+msgstr "Sửa giờ"
+
+#: apps/hours/templates/hours/change.html
+msgid "Ask to correct these hours"
+msgstr "Yêu cầu điều chỉnh các giờ này"
+
+#: apps/hours/templates/hours/change.html
+msgid "Edit these hours"
+msgstr "Sửa các giờ này"
+
+#: apps/hours/templates/hours/change.html
+msgid "Your verified hours keep counting until a team member verifies the new values. If the team declines, they stay as they are. Nothing is lost: both versions stay in the history."
+msgstr "Giờ đã xác minh của bạn vẫn được tính cho đến khi một thành viên nhóm xác minh giá trị mới. Nếu nhóm từ chối, giờ sẽ giữ nguyên. Không mất gì cả: cả hai phiên bản đều được giữ trong lịch sử."
+
+#: apps/hours/templates/hours/change.html
+msgid "Each change you save is kept in the history with its old and new value, and your hours keep waiting for a team member."
+msgstr "Mỗi thay đổi bạn lưu đều được giữ trong lịch sử với giá trị cũ và mới, và giờ của bạn tiếp tục chờ một thành viên nhóm."
+
+#: apps/hours/templates/hours/change.html
+msgid "Send the correction"
+msgstr "Gửi yêu cầu điều chỉnh"
+
+#: apps/hours/templates/hours/change.html
+msgid "Save changes"
+msgstr "Lưu thay đổi"
+
+#: apps/hours/templates/hours/change.html
+msgid "Back without saving"
+msgstr "Quay lại mà không lưu"
+
+#: apps/hours/templates/hours/detail.html
+msgid "See those hours"
+msgstr "Xem các giờ đó"
+
+#: apps/hours/templates/hours/detail.html
+msgid "A correction of these hours is waiting for the team. These hours keep counting until it is verified."
+msgstr "Yêu cầu điều chỉnh các giờ này đang chờ nhóm xử lý. Các giờ này vẫn được tính cho đến khi được xác minh."
+
+#: apps/hours/templates/hours/detail.html
+msgid "See the correction"
+msgstr "Xem yêu cầu điều chỉnh"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Details"
+msgstr "Chi tiết"
+
+#: apps/hours/templates/hours/detail.html
+msgid "What you did"
+msgstr "Bạn đã làm gì"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Source"
+msgstr "Nguồn"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Noted"
+msgstr "Đã ghi"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Status"
+msgstr "Trạng thái"
+
+#: apps/hours/templates/hours/detail.html
+msgid "You"
+msgstr "Bạn"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Automatic check"
+msgstr "Kiểm tra tự động"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Corrections"
+msgstr "Các yêu cầu điều chỉnh"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Back to my hours"
+msgstr "Quay lại giờ của tôi"
+
+#: apps/hours/templates/hours/detail.html
+msgid "This asks to correct your verified hours of %(date)s. Those keep counting until a team member verifies this correction."
+msgstr "Đây là yêu cầu điều chỉnh giờ đã xác minh của bạn ngày %(date)s. Các giờ đó vẫn được tính cho đến khi một thành viên nhóm xác minh yêu cầu này."
+
+#: apps/hours/templates/hours/detail.html
+msgid "This correction was verified. It replaced your hours of %(date)s, which stay in the history."
+msgstr "Yêu cầu điều chỉnh này đã được xác minh. Nó đã thay thế giờ của bạn ngày %(date)s, và giờ cũ được giữ trong lịch sử."
+
+#: apps/hours/templates/hours/detail.html
+msgid "This was a request to correct your hours of %(date)s. Those hours stand as they were."
+msgstr "Đây là yêu cầu điều chỉnh giờ của bạn ngày %(date)s. Các giờ đó giữ nguyên như cũ."
+
+#: apps/hours/templates/hours/detail.html
+msgid "Noted on %(date)s, before this nonprofit joined"
+msgstr "Đã ghi ngày %(date)s, trước khi tổ chức này tham gia"
+
+#: apps/hours/templates/hours/mine.html
+msgid "My hours"
+msgstr "Giờ tình nguyện của tôi"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Hours count toward your totals once the nonprofit you helped verifies them."
+msgstr "Giờ được tính vào tổng của bạn khi tổ chức bạn đã giúp xác minh chúng."
+
+#: apps/hours/templates/hours/mine.html
+msgid "Log hours"
+msgstr "Ghi giờ"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Totals"
+msgstr "Tổng cộng"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Verified hours"
+msgstr "Giờ đã xác nhận"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Waiting for verification"
+msgstr "Đang chờ xác minh"
+
+#: apps/hours/templates/hours/mine.html
+msgid "These count once a team member verifies them."
+msgstr "Các giờ này được tính khi một thành viên nhóm xác minh."
+
+#: apps/hours/templates/hours/mine.html
+msgid "Download my verified hours (spreadsheet file)"
+msgstr "Tải giờ đã xác minh của tôi (tệp bảng tính)"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Volunteer days waiting for your hours"
+msgstr "Ngày tình nguyện đang chờ giờ của bạn"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Log hours for this day"
+msgstr "Ghi giờ cho ngày này"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Not counted"
+msgstr "Không được tính"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Pages of earlier hours"
+msgstr "Các trang giờ trước đây"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Self-reported at nonprofits that have not joined"
+msgstr "Tự khai báo tại các tổ chức chưa tham gia"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Only you can see these. They count toward nothing (your level, Active status or benefits) until the nonprofit joins and a team member verifies them."
+msgstr "Chỉ bạn mới thấy các mục này. Chúng không được tính vào đâu (cấp độ, trạng thái Đang hoạt động hay quyền lợi) cho đến khi tổ chức tham gia và một thành viên nhóm xác minh."
+
+#: apps/hours/templates/hours/mine.html
+msgid "No hours yet"
+msgstr "Chưa có giờ nào"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Log the hours you gave, or find a volunteer day to join. Verified hours start your climb through the levels."
+msgstr "Hãy ghi những giờ bạn đã cho đi, hoặc tìm một ngày tình nguyện để tham gia. Giờ đã xác minh sẽ bắt đầu hành trình lên các cấp của bạn."
+
+#: apps/hours/templates/hours/mine.html
+msgid "Find a volunteer day"
+msgstr "Tìm một ngày tình nguyện"
+
+#: apps/hours/templates/hours/mine.html
+msgid "With %(count)s nonprofit"
+msgid_plural "With %(count)s nonprofits"
+msgstr[0] "Với %(count)s tổ chức phi lợi nhuận"
+
+#: apps/hours/templates/hours/new.html
+msgid "Your hours wait for a team member of the nonprofit to verify them. Verified hours count toward your totals."
+msgstr "Giờ của bạn chờ một thành viên nhóm của tổ chức xác minh. Giờ đã xác minh được tính vào tổng của bạn."
+
+#: apps/hours/templates/hours/new.html
+msgid "Choose a different nonprofit"
+msgstr "Chọn một tổ chức phi lợi nhuận khác"
+
+#: apps/hours/templates/hours/new.html
+msgid "Log these hours"
+msgstr "Ghi các giờ này"
+
+#: apps/hours/templates/hours/new.html
+msgid "You did not check out. Your last position reading inside the venue was at %(time)s, so the times below end there. Hours that end within a few minutes of it are verified at once; change the end and the team decides."
+msgstr "Bạn chưa điểm danh ra. Vị trí cuối cùng ghi nhận trong địa điểm là lúc %(time)s, nên các giờ dưới đây kết thúc tại đó. Các giờ kết thúc trong vài phút so với mốc này sẽ được xác minh ngay; nếu bạn đổi giờ kết thúc thì nhóm sẽ quyết định."
+
+#: apps/hours/templates/hours/note.html
+msgid "Note your hours"
+msgstr "Ghi chú giờ của bạn"
+
+#: apps/hours/templates/hours/note.html
+msgid "A claim is waiting for review"
+msgstr "Có một yêu cầu nhận quản lý đang chờ xem xét"
+
+#: apps/hours/templates/hours/note.html
+msgid "Unclaimed"
+msgstr "Chưa có người nhận quản lý"
+
+#: apps/hours/templates/hours/note.html
+msgid "About this nonprofit"
+msgstr "Về tổ chức phi lợi nhuận này"
+
+#: apps/hours/templates/hours/note.html
+msgid "This nonprofit is listed from the official register and has not joined Better Volunteer, so nobody there can verify your hours yet. Note them here. Only you can see them, and they count toward nothing (your level, Active status or benefits) until the nonprofit joins and a team member verifies them."
+msgstr "Tổ chức phi lợi nhuận này được liệt kê từ danh bạ chính thức và chưa tham gia Better Volunteer, nên chưa ai ở đó có thể xác minh giờ của bạn. Hãy ghi giờ tại đây. Chỉ bạn mới thấy chúng, và chúng không được tính vào đâu (cấp độ, trạng thái Đang hoạt động hay quyền lợi) cho đến khi tổ chức tham gia và một thành viên nhóm xác minh."
+
+#: apps/hours/templates/hours/note.html
+msgid "Note these hours"
+msgstr "Ghi các giờ này"
+
+#: apps/hours/templates/hours/note.html
+msgid "Invite your coordinator"
+msgstr "Mời điều phối viên của bạn"
+
+#: apps/hours/templates/hours/note.html
+msgid "Only the nonprofit's own team can verify your hours. Send its coordinator the link to this nonprofit's page so they can claim it."
+msgstr "Chỉ nhóm của chính tổ chức phi lợi nhuận mới có thể xác minh giờ của bạn. Hãy gửi cho điều phối viên của tổ chức đường liên kết đến trang của tổ chức này để họ nhận quản lý."
+
+#: apps/hours/templates/hours/note.html
+msgid "Link to send"
+msgstr "Liên kết để gửi"
+
+#: apps/hours/templates/hours/note.html
+msgid "Send by WhatsApp"
+msgstr "Gửi qua WhatsApp"
+
+#: apps/hours/templates/hours/note.html
+msgid "Send a text message"
+msgstr "Gửi tin nhắn văn bản"
+
+#: apps/hours/templates/hours/note.html
+msgid "Each button opens your own app with the message ready. Better Volunteer never reads your contacts and sends nothing for you."
+msgstr "Mỗi nút mở ứng dụng của bạn với sẵn nội dung tin nhắn. Better Volunteer không bao giờ đọc danh bạ của bạn và không gửi gì thay bạn."
+
+#: apps/hours/templates/hours/queue.html
+msgid "Verify hours"
+msgstr "Xác minh giờ"
+
+#: apps/hours/templates/hours/queue.html
+msgid "Confirm the hours people gave your organization. Verified hours count toward their totals and levels, and each one names the person or rule that verified it."
+msgstr "Xác nhận các giờ mà mọi người đã cống hiến cho tổ chức của bạn. Giờ đã xác minh được tính vào tổng và cấp độ của họ, và mỗi giờ đều nêu người hoặc quy tắc đã xác minh nó."
+
+#: apps/hours/templates/hours/queue.html
+msgid "Hours report for a funder"
+msgstr "Báo cáo giờ dành cho nhà tài trợ"
+
+#: apps/hours/templates/hours/queue.html
+msgid "You can verify hours once your organization is approved."
+msgstr "Bạn có thể xác minh giờ sau khi tổ chức của bạn được phê duyệt."
+
+#: apps/hours/templates/hours/queue.html
+msgid "Overdue"
+msgstr "Quá hạn"
+
+#: apps/hours/templates/hours/queue.html
+msgid "These have waited more than a week. Please decide them first."
+msgstr "Các mục này đã chờ hơn một tuần. Vui lòng quyết định trước."
+
+#: apps/hours/templates/hours/queue.html
+msgid "Nothing is waiting"
+msgstr "Không có gì đang chờ"
+
+#: apps/hours/templates/hours/queue.html
+msgid "When volunteers log hours with you, they appear here for you to verify. People can log hours for any volunteer day they joined."
+msgstr "Khi tình nguyện viên ghi giờ với bạn, các giờ đó sẽ hiện ở đây để bạn xác minh. Mọi người có thể ghi giờ cho bất kỳ ngày tình nguyện nào mà họ đã tham gia."
+
+#: apps/hours/templates/hours/queue.html
+msgid "Volunteer days"
+msgstr "Ngày tình nguyện"
+
+#: apps/hours/templates/hours/queue.html
+msgid "Recently decided"
+msgstr "Đã quyết định gần đây"
+
+#: apps/hours/templates/hours/queue.html
+msgid "Show all"
+msgstr "Hiện tất cả"
+
+#: apps/hours/templates/hours/report.html
+msgid "Hours report"
+msgstr "Báo cáo giờ"
+
+#: apps/hours/templates/hours/report.html
+msgid "Verified hours for a range of dates, as a file a spreadsheet opens. It lists display names, never email addresses, and changes nothing."
+msgstr "Giờ đã xác minh trong một khoảng ngày, dưới dạng tệp mà bảng tính có thể mở. Báo cáo liệt kê tên hiển thị, không liệt kê địa chỉ email, và không thay đổi gì."
+
+#: apps/hours/templates/hours/report.html
+msgid "Dates"
+msgstr "Ngày"
+
+#: apps/hours/templates/hours/report.html
+msgid "First date"
+msgstr "Ngày đầu"
+
+#: apps/hours/templates/hours/report.html
+msgid "Last date"
+msgstr "Ngày cuối"
+
+#: apps/hours/templates/hours/report.html
+msgid "Show the total"
+msgstr "Hiện tổng"
+
+#: apps/hours/templates/hours/report.html
+msgid "Download the file"
+msgstr "Tải tệp"
+
+#: apps/hours/templates/hours/report.html
+msgid "No verified hours fall in these dates."
+msgstr "Không có giờ đã xác minh nào trong các ngày này."
+
+#: apps/hours/templates/hours/report.html
+msgid "Back to verifying hours"
+msgstr "Quay lại xác minh giờ"
+
+#: apps/hours/templates/hours/report.html
+msgid "%(count)s entry, %(length)s in all."
+msgid_plural "%(count)s entries, %(length)s in all."
+msgstr[0] "%(count)s mục, tổng cộng %(length)s."
+
+#: apps/hours/templates/hours/review.html
+msgid "Review hours"
+msgstr "Xem xét giờ"
+
+#: apps/hours/templates/hours/review.html
+msgid "What they did"
+msgstr "Họ đã làm gì"
+
+#: apps/hours/templates/hours/review.html
+msgid "Correction"
+msgstr "Điều chỉnh"
+
+#: apps/hours/templates/hours/review.html
+msgid "These hours ask to replace hours already verified. The verified hours keep counting until a correction is verified; declining it leaves them as they are."
+msgstr "Các giờ này yêu cầu thay thế giờ đã được xác minh. Các giờ đã xác minh vẫn được tính cho đến khi yêu cầu điều chỉnh được xác minh; nếu từ chối, chúng giữ nguyên."
+
+#: apps/hours/templates/hours/review.html
+msgid "See the verified hours"
+msgstr "Xem các giờ đã xác minh"
+
+#: apps/hours/templates/hours/review.html
+msgid "Verified now"
+msgstr "Đã xác minh hiện tại"
+
+#: apps/hours/templates/hours/review.html
+msgid "Asked for"
+msgstr "Yêu cầu"
+
+#: apps/hours/templates/hours/review.html
+msgid "Your decision"
+msgstr "Quyết định của bạn"
+
+#: apps/hours/templates/hours/review.html
+msgid "Verify only hours you know were given. Your name is recorded with the decision."
+msgstr "Chỉ xác minh các giờ mà bạn biết đã được cống hiến. Tên bạn được ghi cùng quyết định."
+
+#: apps/hours/templates/hours/review.html
+msgid "Verify these hours"
+msgstr "Xác minh các giờ này"
+
+#: apps/hours/templates/hours/review.html
+msgid "Decline"
+msgstr "Từ chối"
+
+#: apps/hours/templates/hours/review.html
+msgid "Reason"
+msgstr "Lý do"
+
+#: apps/hours/templates/hours/review.html
+msgid "The volunteer sees this, so say what to fix."
+msgstr "Tình nguyện viên sẽ thấy nội dung này, vì vậy hãy nói rõ cần sửa gì."
+
+#: apps/hours/templates/hours/review.html
+msgid "Decline these hours"
+msgstr "Từ chối các giờ này"
+
+#: apps/hours/templates/hours/review.html
+msgid "Back to the queue"
+msgstr "Quay lại hàng chờ"
+
+#: apps/hours/templates/hours/review.html
+msgid "Hours from %(name)s"
+msgstr "Giờ từ %(name)s"
+
+#: apps/hours/templatetags/hours.py
+msgid "%(span)s (next day)"
+msgstr "%(span)s (ngày hôm sau)"
+
+#: apps/hours/templatetags/hours.py
+msgid "Submitted just now"
+msgstr "Vừa gửi"
+
+#: apps/hours/templatetags/hours.py
+msgid "Waiting for %(time)s"
+msgstr "Đang chờ %(time)s"
+
+#: apps/hours/unclaimed.py
+msgid "Your hours are noted. Only you can see them, and they count once the nonprofit has joined and a coordinator verifies them."
+msgstr "Giờ của bạn đã được ghi lại. Chỉ bạn mới thấy chúng, và chúng được tính khi tổ chức đã tham gia và điều phối viên xác minh."
+
+#: apps/hours/unclaimed.py
+msgid "They go to the team when it joins."
+msgstr "Chúng sẽ được gửi cho nhóm khi tổ chức tham gia."
+
+#: apps/hours/unclaimed.py
+msgid "They stay with you until you send them."
+msgstr "Chúng sẽ ở lại với bạn cho đến khi bạn gửi."
+
+#: apps/hours/unclaimed.py
+msgid "Your hours were sent to the nonprofit. They count once a team member verifies them."
+msgstr "Giờ của bạn đã được gửi cho tổ chức phi lợi nhuận. Chúng được tính khi một thành viên nhóm xác minh."
+
+#: apps/hours/unclaimed.py
+msgid "Your hours are withdrawn."
+msgstr "Giờ của bạn đã được rút lại."
+
+#: apps/hours/verify.py
+msgid "Choose verify or decline."
+msgstr "Hãy chọn xác minh hoặc từ chối."
+
+#: apps/hours/verify.py
+msgid "The hours are verified and now count."
+msgstr "Các giờ đã được xác minh và được tính."
+
+#: apps/hours/verify.py
+msgid "The hours are declined. The volunteer sees your reason."
+msgstr "Các giờ đã bị từ chối. Tình nguyện viên sẽ thấy lý do của bạn."
+
+#: apps/hours/views.py
+msgid "Your hours are logged and verified: %(rule)s."
+msgstr "Giờ của bạn đã được ghi và xác minh: %(rule)s."
+
+#: apps/hours/views.py
+msgid "Your hours are logged. They count once the organization verifies them."
+msgstr "Giờ của bạn đã được ghi. Chúng được tính khi tổ chức xác minh."

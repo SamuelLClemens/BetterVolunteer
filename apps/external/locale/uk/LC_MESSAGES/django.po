@@ -1,0 +1,157 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/external/services.py
+msgid "Use the https address of your calendar (an .ics link)."
+msgstr "Вкажіть https-адресу свого календаря (посилання .ics)."
+
+#: apps/external/services.py
+msgid "That address did not give us a calendar file."
+msgstr "Ця адреса не повернула файл календаря."
+
+#: apps/external/services.py
+msgid "That calendar file is too large."
+msgstr "Файл календаря завеликий."
+
+#: apps/external/services.py
+msgid "We could not read that calendar. Check the address and try again."
+msgstr "Нам не вдалося прочитати цей календар. Перевірте адресу і спробуйте ще раз."
+
+#: apps/external/services.py
+msgid "You cannot change this organization's calendar."
+msgstr "Ви не можете змінити календар цієї організації."
+
+#: apps/external/services.py
+msgid "Too many tries. Please wait an hour."
+msgstr "Забагато спроб. Будь ласка, зачекайте годину."
+
+#: apps/external/services.py
+msgid "The calendar was read a moment ago. Please try again in a few minutes."
+msgstr "Календар щойно було прочитано. Спробуйте ще раз за кілька хвилин."
+
+#: apps/external/templates/external/_card.html
+msgid "All day"
+msgstr "Цілий день"
+
+#: apps/external/templates/external/_card.html
+msgid "Log hours (not verified until the organization confirms them)"
+msgstr "Записати години (їх не буде перевірено, доки організація не підтвердить)"
+
+#: apps/external/templates/external/_card.html
+msgid "See it on their calendar"
+msgstr "Переглянути в їхньому календарі"
+
+#: apps/external/templates/external/_card.html
+msgid "Report a problem with this listing"
+msgstr "Повідомити про проблему з цим оголошенням"
+
+#: apps/external/templates/external/_card.html
+msgid "From %(name)s. Better Volunteer has not checked this day; you sign up on their page."
+msgstr "Від %(name)s. Better Volunteer не перевіряв цей день: запис відбувається на їхній сторінці."
+
+#: apps/external/templates/external/_card.html
+msgid "See it on %(name)s"
+msgstr "Переглянути на %(name)s"
+
+#: apps/external/templates/external/_card.html
+msgid "Listed from %(name)s’s own calendar. Better Volunteer has not checked this day, and hours here are not verified by us."
+msgstr "Оголошено з власного календаря: %(name)s. Better Volunteer не перевіряв цей день, і години тут ми не перевіряємо."
+
+#: apps/external/templates/external/_section.html
+msgid "Listed elsewhere"
+msgstr "Оголошено деінде"
+
+#: apps/external/templates/external/_section.html
+msgid "These days come from organisations’ own calendars and from public sources such as the National Park Service. They are not posted on Better Volunteer: you sign up with the organiser, and hours you log for them wait for the organisation to verify them."
+msgstr "Ці дні надходять із власних календарів організацій та з публічних джерел, наприклад від National Park Service. Їх не публікують на Better Volunteer: ви записуєтеся у організатора, а години, які ви записуєте за ці дні, очікують підтвердження організації."
+
+#: apps/external/templates/external/feed.html
+msgid "Your calendar"
+msgstr "Ваш календар"
+
+#: apps/external/templates/external/feed.html
+msgid "List days from your own calendar"
+msgstr "Додавати дні з власного календаря"
+
+#: apps/external/templates/external/feed.html
+msgid "Add the address of your public calendar and the coming volunteer days in it appear on Better Volunteer’s Calendar and Explore pages, marked as listed from your calendar and linked back to it. We read it about once a day, never log in to anything and never copy anything but each day’s title, date, place and a short summary. These days are not volunteer days posted here: people sign up with you, and hours are not verified by us."
+msgstr "Додайте адресу свого публічного календаря, і майбутні волонтерські дні в ньому з'являться на сторінках Календаря та Пошуку на Better Volunteer. Їх буде позначено як оголошені з вашого календаря, з посиланням назад на нього. Ми читаємо календар приблизно раз на день, нічого не входимо і не копіюємо, крім назви кожного дня, дати, місця та короткого опису. Ці дні не є волонтерськими днями, опублікованими тут: люди записуються до вас, а години ми не перевіряємо."
+
+#: apps/external/templates/external/feed.html
+msgid "Your calendar address"
+msgstr "Адреса вашого календаря"
+
+#: apps/external/templates/external/feed.html
+msgid "Add your calendar address"
+msgstr "Додати адресу вашого календаря"
+
+#: apps/external/templates/external/feed.html
+msgid "Save and read it now"
+msgstr "Зберегти і прочитати зараз"
+
+#: apps/external/templates/external/feed.html
+msgid "Add and read it now"
+msgstr "Додати і прочитати зараз"
+
+#: apps/external/templates/external/feed.html
+msgid "Only owners and admins of an approved nonprofit can change the calendar."
+msgstr "Змінювати календар можуть лише власники та адміністратори схваленої некомерційної організації."
+
+#: apps/external/templates/external/feed.html
+msgid "What we last read"
+msgstr "Що ми востаннє прочитали"
+
+#: apps/external/templates/external/feed.html
+msgid "Not read successfully yet."
+msgstr "Ще не прочитано успішно."
+
+#: apps/external/templates/external/feed.html
+msgid "The last try did not work. The days already listed stay for up to a week; check the address."
+msgstr "Остання спроба не вдалася. Дні, вже оголошені, залишаються до тижня; перевірте адресу."
+
+#: apps/external/templates/external/feed.html
+msgid "Read it again"
+msgstr "Прочитати ще раз"
+
+#: apps/external/templates/external/feed.html
+msgid "Stop listing my calendar"
+msgstr "Припинити оголошувати мій календар"
+
+#: apps/external/templates/external/feed.html
+msgid "Back to your dashboard"
+msgstr "Назад до панелі керування"
+
+#: apps/external/templates/external/feed.html
+msgid "%(count)s coming day listed, read %(when)s."
+msgid_plural "%(count)s coming days listed, read %(when)s."
+msgstr[0] "%(count)s майбутній день оголошено, прочитано %(when)s."
+msgstr[1] "%(count)s майбутні дні оголошено, прочитано %(when)s."
+msgstr[2] "%(count)s майбутніх днів оголошено, прочитано %(when)s."
+
+#: apps/external/views.py
+msgid "Calendar address"
+msgstr "Адреса календаря"
+
+#: apps/external/views.py
+msgid "The https address of your public calendar (an .ics link, or webcal://). Google Calendar, Outlook and most volunteer tools give you one."
+msgstr "https-адреса вашого публічного календаря (посилання .ics або webcal://). Google Календар, Outlook і більшість інструментів для волонтерів надають таку адресу."
+
+#: apps/external/views.py
+msgid "Your calendar was read. Its coming days are listed."
+msgstr "Ваш календар прочитано. Його майбутні дні оголошено."
+
+#: apps/external/views.py
+msgid "Your calendar is no longer listed."
+msgstr "Ваш календар більше не оголошується."
+
+#: apps/external/views.py
+msgid "Too many reports. Please try again later."
+msgstr "Забагато скарг. Будь ласка, спробуйте пізніше."
+
+#: apps/external/views.py
+msgid "Thank you. We will look at this day."
+msgstr "Дякуємо. Ми розглянемо цей день."

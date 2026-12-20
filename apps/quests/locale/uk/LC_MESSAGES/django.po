@@ -1,0 +1,664 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/quests/nextdaykind.py
+msgid "Thank you for your verified hours. Your next day is %(title)s with %(org)s on %(date)s."
+msgstr "Дякуємо за ваші підтверджені години. Ваш наступний день: %(title)s з %(org)s, %(date)s."
+
+#: apps/quests/nextdaykind.py
+msgid "Thank you for your verified hours. A day that could be your next: %(title)s with %(org)s on %(date)s."
+msgstr "Дякуємо за ваші підтверджені години. День, який може стати наступним: %(title)s з %(org)s, %(date)s."
+
+#: apps/quests/nextdaykind.py
+msgid "Your next day: %(title)s"
+msgstr "Ваш наступний день: %(title)s"
+
+#: apps/quests/nextdaykind.py
+msgid "Your next day"
+msgstr "Ваш наступний день"
+
+#: apps/quests/nextdaykind.py
+msgid "After a verified hour, at most one email every two weeks with your next volunteer day: the one you joined, or one that suits you. Turn it off here and none is made."
+msgstr "Після підтвердженої години ми надсилаємо не частіше ніж один електронний лист на два тижні з вашим наступним днем волонтерства: тим, до якого ви долучилися, або тим, що вам підходить. Вимкніть це тут, і листів не буде."
+
+#: apps/quests/share.py
+msgid "I just reached %(fruit)s level on Better Volunteer, one verified volunteer hour at a time."
+msgstr "Щойно я досяг рівня «%(fruit)s» у Better Volunteer, одна підтверджена година волонтерства за раз."
+
+#: apps/quests/share.py
+msgid "My Better Volunteer level"
+msgstr "Мій рівень у Better Volunteer"
+
+#: apps/quests/steps.py
+msgid "Choose causes"
+msgstr "Оберіть причини"
+
+#: apps/quests/steps.py
+msgid "Save a search"
+msgstr "Зберегти пошук"
+
+#: apps/quests/steps.py
+msgid "Find a day"
+msgstr "Знайти день"
+
+#: apps/quests/steps.py
+msgid "Open your next day"
+msgstr "Відкрити наступний день"
+
+#: apps/quests/templates/quests/_celebrate.html
+msgid "See what you unlocked"
+msgstr "Подивіться, що ви відкрили"
+
+#: apps/quests/templates/quests/_celebrate.html
+msgid "You reached %(fruit)s level"
+msgstr "Ви досягли рівня «%(fruit)s»"
+
+#: apps/quests/templates/quests/_home_card.html
+msgid "Your quests"
+msgstr "Ваші завдання"
+
+#: apps/quests/templates/quests/_home_card.html
+msgid "All my quests"
+msgstr "Усі мої завдання"
+
+#: apps/quests/templates/quests/_home_card.html
+msgid "First steps: %(done)s of %(total)s done."
+msgstr "Перші кроки: виконано %(done)s з %(total)s."
+
+#: apps/quests/templates/quests/_milestone.html
+msgid "See the road to level 10"
+msgstr "Перегляньте шлях до 10 рівня"
+
+#: apps/quests/templates/quests/_quest.html
+msgid "Done"
+msgstr "Готово"
+
+#: apps/quests/templates/quests/_quest.html
+msgid "Coming up"
+msgstr "Найближчі"
+
+#: apps/quests/templates/quests/_quest.html
+msgid "Open now"
+msgstr "Відкрито зараз"
+
+#: apps/quests/templates/quests/_quest.html
+msgid "To do"
+msgstr "Потрібно зробити"
+
+#: apps/quests/templates/quests/_quest.html
+msgid "Opens on %(day)s"
+msgstr "Відкриється %(day)s"
+
+#: apps/quests/templates/quests/_quest.html
+msgid "Open until %(day)s"
+msgstr "Відкрито до %(day)s"
+
+#: apps/quests/templates/quests/_rhythm.html
+msgid "Your rhythm starts with one verified volunteer day in a month."
+msgstr "Ваш ритм починається з одного підтвердженого дня волонтерства на місяць."
+
+#: apps/quests/templates/quests/_rhythm.html
+msgid "This month is covered. Thank you."
+msgstr "Цей місяць зараховано. Дякуємо."
+
+#: apps/quests/templates/quests/_rhythm.html
+msgid "One verified day this month keeps it going. A quiet month is fine."
+msgstr "Один підтверджений день цього місяця підтримує ритм. Тихий місяць теж нормально."
+
+#: apps/quests/templates/quests/_rhythm.html
+msgid "You have one pause month this year: if you miss a month, your rhythm keeps going."
+msgstr "У вас є один місяць паузи на цей рік: якщо ви пропустите місяць, ваш ритм не перерветься."
+
+#: apps/quests/templates/quests/_rhythm.html
+msgid "Your pause month for this year is used."
+msgstr "Ваш місяць паузи на цей рік уже використано."
+
+#: apps/quests/templates/quests/_rhythm.html
+msgid "Monthly rhythm: %(counter)s month in a row"
+msgid_plural "Monthly rhythm: %(counter)s months in a row"
+msgstr[0] "Місячний ритм: %(counter)s місяць поспіль"
+msgstr[1] "Місячний ритм: %(counter)s місяці поспіль"
+msgstr[2] "Місячний ритм: %(counter)s місяців поспіль"
+
+#: apps/quests/templates/quests/_road.html
+msgid "Verified hours toward the next milestone"
+msgstr "Підтверджені години до наступної віхи"
+
+#: apps/quests/templates/quests/_road.html
+msgid "Months with a verified day toward the next milestone"
+msgstr "Місяці з підтвердженим днем до наступної віхи"
+
+#: apps/quests/templates/quests/_road.html
+msgid "Milestones you crossed"
+msgstr "Пройдені вами віхи"
+
+#: apps/quests/templates/quests/_road.html
+msgid "Only verified volunteer hours move a milestone. One verified day in a month counts that month."
+msgstr "Віху рухають лише підтверджені години волонтерства. Один підтверджений день у місяці зараховується за цей місяць."
+
+#: apps/quests/templates/quests/_road.html
+msgid "%(have)s of %(need)s verified hours"
+msgstr "%(have)s з %(need)s підтверджених годин"
+
+#: apps/quests/templates/quests/_road.html
+msgid "%(have)s of %(need)s months with a verified day"
+msgstr "%(have)s з %(need)s місяців із підтвердженим днем"
+
+#: apps/quests/templates/quests/causes.html
+msgid "My causes"
+msgstr "Мої причини"
+
+#: apps/quests/templates/quests/causes.html
+msgid "Quests"
+msgstr "Завдання"
+
+#: apps/quests/templates/quests/causes.html
+msgid "Choose your causes"
+msgstr "Оберіть свої причини"
+
+#: apps/quests/templates/quests/causes.html
+msgid "Tick the causes you care about. Only you see this list, and you can change it at any time."
+msgstr "Позначте причини, які вам важливі. Цей список бачите лише ви, і ви можете змінити його будь-коли."
+
+#: apps/quests/templates/quests/causes.html
+msgid "Causes I care about"
+msgstr "Причини, які мені важливі"
+
+#: apps/quests/templates/quests/causes.html
+msgid "Save my causes"
+msgstr "Зберегти мої причини"
+
+#: apps/quests/templates/quests/causes.html
+msgid "Cancel"
+msgstr "Скасувати"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Community goals"
+msgstr "Цілі громади"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Every verified volunteer hour in your metro this month fills one shared thermometer. It starts again on the 1st."
+msgstr "Кожна підтверджена година волонтерства у вашій агломерації цього місяця заповнює один спільний термометр. Він починається знову 1 числа."
+
+#: apps/quests/templates/quests/goals.html
+msgid "Together this month"
+msgstr "Разом цього місяця"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Metro thermometers"
+msgstr "Термометри агломерацій"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Goal reached"
+msgstr "Ціль досягнуто"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Just getting started"
+msgstr "Тільки починаємо"
+
+#: apps/quests/templates/quests/goals.html
+msgid "A total appears once at least 10 volunteers have given at least 10 hours this month."
+msgstr "Підсумок з’являється, щойно щонайменше 10 волонтерів віддали щонайменше 10 годин цього місяця."
+
+#: apps/quests/templates/quests/goals.html
+msgid "A metro appears here once at least 10 volunteers have given at least 10 hours there in a month. Every verified hour counts towards it."
+msgstr "Агломерація з’являється тут, щойно щонайменше 10 волонтерів віддали там щонайменше 10 годин за місяць. До неї зараховується кожна підтверджена година."
+
+#: apps/quests/templates/quests/goals.html
+msgid "Back to my quests"
+msgstr "Назад до моїх завдань"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Every verified volunteer hour in %(month)s fills one shared thermometer for its metro. It starts again on the 1st. Only verified hours count, and no person is named or ranked."
+msgstr "Кожна підтверджена година волонтерства за %(month)s заповнює один спільний термометр для її агломерації. Він починається знову 1 числа. Враховуються лише підтверджені години, і жодна людина не називається та не ранжується."
+
+#: apps/quests/templates/quests/goals.html
+msgid "%(hours)s of %(goal)s hours"
+msgstr "%(hours)s з %(goal)s годин"
+
+#: apps/quests/templates/quests/goals.html
+msgid "%(metro)s thermometer for this month"
+msgstr "Термометр %(metro)s за цей місяць"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Starts again on %(day)s"
+msgstr "Почнеться знову %(day)s"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Last month: %(hours)s hours"
+msgstr "Минулого місяця: %(hours)s годин"
+
+#: apps/quests/templates/quests/index.html
+msgid "Small steps and seasonal days that add up to a habit of giving. Only verified volunteer hours move a quest."
+msgstr "Малі кроки та сезонні дні, які складаються у звичку допомагати. Завдання рухають лише підтверджені години волонтерства."
+
+#: apps/quests/templates/quests/index.html
+msgid "Small steps and seasonal days that add up. Only verified volunteer hours move a quest, and nothing here asks you to come back every day."
+msgstr "Малі кроки та сезонні дні, які складаються разом. Завдання рухають лише підтверджені години волонтерства, і тут ніщо не вимагає заходити щодня."
+
+#: apps/quests/templates/quests/index.html
+msgid "Level up"
+msgstr "Підвищення рівня"
+
+#: apps/quests/templates/quests/index.html
+msgid "Milestone"
+msgstr "Віха"
+
+#: apps/quests/templates/quests/index.html
+msgid "On the road to level 10"
+msgstr "На шляху до 10 рівня"
+
+#: apps/quests/templates/quests/index.html
+msgid "First steps"
+msgstr "Перші кроки"
+
+#: apps/quests/templates/quests/index.html
+msgid "First steps done"
+msgstr "Перші кроки виконано"
+
+#: apps/quests/templates/quests/index.html
+msgid "done"
+msgstr "виконано"
+
+#: apps/quests/templates/quests/index.html
+msgid "You finished the first steps. Welcome."
+msgstr "Ви пройшли перші кроки. Ласкаво просимо."
+
+#: apps/quests/templates/quests/index.html
+msgid "Seasonal quests"
+msgstr "Сезонні завдання"
+
+#: apps/quests/templates/quests/index.html
+msgid "Skill quests"
+msgstr "Завдання за навичками"
+
+#: apps/quests/templates/quests/index.html
+msgid "Add a skill to your profile and a quest for it appears here."
+msgstr "Додайте навичку до свого профілю, і тут з’явиться для неї завдання."
+
+#: apps/quests/templates/quests/index.html
+msgid "Open my profile"
+msgstr "Відкрити мій профіль"
+
+#: apps/quests/templates/quests/index.html
+msgid "Every verified hour this month fills one shared thermometer for your metro."
+msgstr "Кожна підтверджена година цього місяця заповнює один спільний термометр для вашої агломерації."
+
+#: apps/quests/templates/quests/index.html
+msgid "See the thermometer"
+msgstr "Переглянути термометр"
+
+#: apps/quests/templates/quests/index.html
+msgid "Your rhythm"
+msgstr "Ваш ритм"
+
+#: apps/quests/templates/quests/index.html
+msgid "Cause passport"
+msgstr "Паспорт причин"
+
+#: apps/quests/templates/quests/index.html
+msgid "Explorer"
+msgstr "Дослідник"
+
+#: apps/quests/templates/quests/index.html
+msgid "Open my passport"
+msgstr "Відкрити мій паспорт"
+
+#: apps/quests/templates/quests/index.html
+msgid "Choose my causes"
+msgstr "Обрати мої причини"
+
+#: apps/quests/templates/quests/index.html
+msgid "%(done)s of %(total)s done"
+msgstr "Виконано %(done)s з %(total)s"
+
+#: apps/quests/templates/quests/index.html
+msgid "%(earned)s of %(total)s causes stamped"
+msgstr "Позначено %(earned)s з %(total)s причин"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "Your new level"
+msgstr "Ваш новий рівень"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "The perk now unlocked"
+msgstr "Пільга, яка тепер відкрита"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "See my rewards"
+msgstr "Переглянути мої винагороди"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "Share it"
+msgstr "Поділитися"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "Nothing is sent from here: you choose where it goes. The sentence has no name and no hours."
+msgstr "Звідси нічого не надсилається: ви обираєте, куди це піде. У реченні немає імені та годин."
+
+#: apps/quests/templates/quests/level_up.html
+msgid "Email"
+msgstr "Електронна пошта"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "The page the sentence links to:"
+msgstr "Сторінка, на яку веде речення:"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "Back to quests"
+msgstr "Назад до завдань"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "See all 20 levels"
+msgstr "Переглянути всі 20 рівнів"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "Your verified volunteer hours lifted you here on %(day)s. Thank you for showing up."
+msgstr "Ваші підтверджені години волонтерства привели вас сюди %(day)s. Дякуємо, що були поруч."
+
+#: apps/quests/templates/quests/passport.html
+msgid "One stamp for each cause you give a verified volunteer day to."
+msgstr "Одна позначка за кожну причину, для якої ви провели підтверджений день волонтерства."
+
+#: apps/quests/templates/quests/passport.html
+msgid "Passport"
+msgstr "Паспорт"
+
+#: apps/quests/templates/quests/passport.html
+msgid "Your cause passport"
+msgstr "Ваш паспорт причин"
+
+#: apps/quests/templates/quests/passport.html
+msgid "One stamp for each cause you give a verified volunteer day to. Hours logged by hand carry no cause, so they earn no stamp."
+msgstr "Одна позначка за кожну причину, для якої ви провели підтверджений день волонтерства. Години, внесені вручну, не мають причини, тож позначки не дають."
+
+#: apps/quests/templates/quests/passport.html
+msgid "Not stamped yet"
+msgstr "Ще не позначено"
+
+#: apps/quests/templates/quests/passport.html
+msgid "You follow this cause"
+msgstr "Ви підписані на цю причину"
+
+#: apps/quests/templates/quests/passport.html
+msgid "You have stamps in %(count)s causes or more."
+msgstr "У вас є позначки щонайменше за %(count)s причинами."
+
+#: apps/quests/templates/quests/passport.html
+msgid "%(count)s more causes make you an Explorer: stamps in %(needed)s causes."
+msgstr "Ще %(count)s причин зроблять вас дослідником: позначки за %(needed)s причинами."
+
+#: apps/quests/templates/quests/passport.html
+msgid "%(counter)s verified day"
+msgid_plural "%(counter)s verified days"
+msgstr[0] "%(counter)s підтверджений день"
+msgstr[1] "%(counter)s підтверджені дні"
+msgstr[2] "%(counter)s підтверджених днів"
+
+#: apps/quests/templates/quests/passport.html
+msgid "First on %(day)s"
+msgstr "Перший %(day)s"
+
+#: apps/quests/views.py
+msgid "Your causes are saved."
+msgstr "Ваші причини збережено."
+
+#: data/quests.json
+msgid "Join and make your profile"
+msgstr "Долучіться та створіть свій профіль"
+
+#: data/quests.json
+msgid "Your account and profile start when you join, so this step is already done."
+msgstr "Ваш обліковий запис і профіль починаються під час приєднання, тож цей крок уже виконано."
+
+#: data/quests.json
+msgid "Tick the causes you care about. Only you see them."
+msgstr "Позначте причини, які вам важливі. Їх бачите лише ви."
+
+#: data/quests.json
+msgid "Save the search you use most and we tell you when a new day matches it."
+msgstr "Збережіть пошук, яким ви користуєтеся найчастіше, і ми повідомимо, коли з’явиться відповідний день."
+
+#: data/quests.json
+msgid "Sign up for a day"
+msgstr "Запишіться на день"
+
+#: data/quests.json
+msgid "Pick a volunteer day that suits you and join it."
+msgstr "Оберіть день волонтерства, який вам підходить, і долучіться до нього."
+
+#: data/quests.json
+msgid "Check in and get verified"
+msgstr "Зареєструйтеся та отримайте підтвердження"
+
+#: data/quests.json
+msgid "Check in on the day. Your first verified check-in finishes the first steps."
+msgstr "Зареєструйтеся в день заходу. Ваша перша підтверджена реєстрація завершує перші кроки."
+
+#: data/quests.json
+msgid "Good Deeds Day"
+msgstr "День добрих справ"
+
+#: data/quests.json
+msgid "Give a verified volunteer day in the week of Good Deeds Day, Israel's national day of giving."
+msgstr "Проведіть підтверджений день волонтерства протягом тижня Дня добрих справ, національного дня благодійності Ізраїлю."
+
+#: data/quests.json
+msgid "Holiday food drive"
+msgstr "Святкова збірка продуктів"
+
+#: data/quests.json
+msgid "Help at a food or hunger day in the two weeks before Rosh Hashanah or Pesach."
+msgstr "Допоможіть у день боротьби з голодом або збору продуктів за два тижні до Рош га-Шана або Песаха."
+
+#: data/quests.json
+msgid "Martin Luther King Jr. Day of Service"
+msgstr "День служіння Мартіна Лютера Кінга-молодшого"
+
+#: data/quests.json
+msgid "Give a verified volunteer day around the third Monday of January."
+msgstr "Проведіть підтверджений день волонтерства близько третього понеділка січня."
+
+#: data/quests.json
+msgid "9/11 Day of Service"
+msgstr "День служіння 9/11"
+
+#: data/quests.json
+msgid "Give a verified volunteer day around 11 September."
+msgstr "Проведіть підтверджений день волонтерства близько 11 вересня."
+
+#: data/quests.json
+msgid "GivingTuesday"
+msgstr "GivingTuesday"
+
+#: data/quests.json
+msgid "Give a verified volunteer day around GivingTuesday, the Tuesday after Thanksgiving."
+msgstr "Проведіть підтверджений день волонтерства навколо GivingTuesday, вівторка після Дня подяки."
+
+#: data/quests.json
+msgid "Teach or mentor"
+msgstr "Навчати або наставляти"
+
+#: data/quests.json
+msgid "Do a verified volunteer day in a role that asks for teaching and mentoring."
+msgstr "Проведіть підтверджений день волонтерства в ролі, яка передбачає навчання та наставництво."
+
+#: data/quests.json
+msgid "Translate"
+msgstr "Перекладати"
+
+#: data/quests.json
+msgid "Do a verified volunteer day in a role that asks for translation."
+msgstr "Проведіть підтверджений день волонтерства в ролі, яка передбачає переклад."
+
+#: data/quests.json
+msgid "Cook for a crowd"
+msgstr "Готувати для великої групи"
+
+#: data/quests.json
+msgid "Do a verified volunteer day in a role that asks for cooking for many people."
+msgstr "Проведіть підтверджений день волонтерства в ролі, яка передбачає приготування їжі для багатьох людей."
+
+#: data/quests.json
+msgid "Drive"
+msgstr "Водіння"
+
+#: data/quests.json
+msgid "Do a verified volunteer day in a role that asks for driving."
+msgstr "Проведіть підтверджений день волонтерства в ролі, яка передбачає водіння."
+
+#: data/quests.json
+msgid "First aid"
+msgstr "Перша допомога"
+
+#: data/quests.json
+msgid "Do a verified volunteer day in a role that asks for first aid."
+msgstr "Проведіть підтверджений день волонтерства в ролі, яка передбачає надання першої допомоги."
+
+#: data/quests.json
+msgid "Take photographs"
+msgstr "Фотографувати"
+
+#: data/quests.json
+msgid "Do a verified volunteer day in a role that asks for photography."
+msgstr "Проведіть підтверджений день волонтерства в ролі, яка передбачає фотографування."
+
+#: data/quests.json
+msgid "100 verified hours"
+msgstr "100 підтверджених годин"
+
+#: data/quests.json
+msgid "You have given 100 verified hours. The next level keeps getting closer."
+msgstr "Ви віддали 100 підтверджених годин. Наступний рівень стає ближчим."
+
+#: data/quests.json
+msgid "140 verified hours"
+msgstr "140 підтверджених годин"
+
+#: data/quests.json
+msgid "You have given 140 verified hours. The next level keeps getting closer."
+msgstr "Ви віддали 140 підтверджених годин. Наступний рівень стає ближчим."
+
+#: data/quests.json
+msgid "190 verified hours"
+msgstr "190 підтверджених годин"
+
+#: data/quests.json
+msgid "You have given 190 verified hours. The next level keeps getting closer."
+msgstr "Ви віддали 190 підтверджених годин. Наступний рівень стає ближчим."
+
+#: data/quests.json
+msgid "255 verified hours"
+msgstr "255 підтверджених годин"
+
+#: data/quests.json
+msgid "You have given 255 verified hours. The next level keeps getting closer."
+msgstr "Ви віддали 255 підтверджених годин. Наступний рівень стає ближчим."
+
+#: data/quests.json
+msgid "335 verified hours"
+msgstr "335 підтверджених годин"
+
+#: data/quests.json
+msgid "You have given 335 verified hours. The next level keeps getting closer."
+msgstr "Ви віддали 335 підтверджених годин. Наступний рівень стає ближчим."
+
+#: data/quests.json
+msgid "24 months with a verified day"
+msgstr "24 місяці з підтвердженим днем"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 24 different months."
+msgstr "Ви провели підтверджений день волонтерства у 24 різних місяцях."
+
+#: data/quests.json
+msgid "30 months with a verified day"
+msgstr "30 місяців з підтвердженим днем"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 30 different months."
+msgstr "Ви провели підтверджений день волонтерства у 30 різних місяцях."
+
+#: data/quests.json
+msgid "36 months with a verified day"
+msgstr "36 місяців з підтвердженим днем"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 36 different months."
+msgstr "Ви провели підтверджений день волонтерства у 36 різних місяцях."
+
+#: data/quests.json
+msgid "42 months with a verified day"
+msgstr "42 місяці з підтвердженим днем"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 42 different months."
+msgstr "Ви провели підтверджений день волонтерства у 42 різних місяцях."
+
+#: data/quests.json
+msgid "48 months with a verified day"
+msgstr "48 місяців з підтвердженим днем"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 48 different months."
+msgstr "Ви провели підтверджений день волонтерства у 48 різних місяцях."
+
+#: data/quests.json
+msgid "54 months with a verified day"
+msgstr "54 місяці з підтвердженим днем"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 54 different months."
+msgstr "Ви провели підтверджений день волонтерства у 54 різних місяцях."
+
+#: data/quests.json
+msgid "60 months with a verified day"
+msgstr "60 місяців з підтвердженим днем"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 60 different months."
+msgstr "Ви провели підтверджений день волонтерства у 60 різних місяцях."
+
+#: data/quests.json
+msgid "66 months with a verified day"
+msgstr "66 місяців з підтвердженим днем"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 66 different months."
+msgstr "Ви провели підтверджений день волонтерства у 66 різних місяцях."
+
+#: data/quests.json
+msgid "72 months with a verified day"
+msgstr "72 місяці з підтвердженим днем"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 72 different months."
+msgstr "Ви провели підтверджений день волонтерства у 72 різних місяцях."
+
+#: data/quests.json
+msgid "78 months with a verified day"
+msgstr "78 місяців з підтвердженим днем"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 78 different months."
+msgstr "Ви провели підтверджений день волонтерства у 78 різних місяцях."
+
+#: data/quests.json
+msgid "84 months with a verified day"
+msgstr "84 місяці з підтвердженим днем"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 84 different months."
+msgstr "Ви провели підтверджений день волонтерства у 84 різних місяцях."
+
+#: data/quests.json
+msgid "90 months with a verified day"
+msgstr "90 місяців з підтвердженим днем"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 90 different months."
+msgstr "Ви провели підтверджений день волонтерства у 90 різних місяцях."

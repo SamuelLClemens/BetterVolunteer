@@ -1,0 +1,265 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/professional/links.py
+msgid "Record links are switched off."
+msgstr "Посилання на записи вимкнено."
+
+#: apps/professional/links.py
+msgid "A record link is never made for someone under 18."
+msgstr "Посилання на запис ніколи не створюється для особи молодше 18 років."
+
+#: apps/professional/links.py
+msgid "Tick at least one part for the link to show."
+msgstr "Позначте принаймні одну частину, щоб посилання її показувало."
+
+#: apps/professional/links.py
+msgid "Choose from 1 to %(days)s days."
+msgstr "Оберіть від 1 до %(days)s днів."
+
+#: apps/professional/links.py
+msgid "You have the most links allowed. Revoke one first."
+msgstr "Ви досягли максимальної кількості дозволених посилань. Спершу відкличте одне."
+
+#: apps/professional/parts.py
+msgid "Verified hours by skill and cause"
+msgstr "Підтверджені години за навичками та причинами"
+
+#: apps/professional/parts.py
+msgid "Endorsed skills"
+msgstr "Схвалені навички"
+
+#: apps/professional/parts.py
+msgid "Recommendations"
+msgstr "Рекомендації"
+
+#: apps/professional/parts.py
+msgid "Badges and level"
+msgstr "Значки та рівень"
+
+#: apps/professional/parts.py
+msgid "Hours a nonprofit's team verified, added up by skill and by cause. Never a rating, a flag or a reliability number."
+msgstr "Години, які підтвердила команда некомерційної організації, підсумовані за навичками та причинами. Ніколи не оцінка, не позначка і не показник надійності."
+
+#: apps/professional/parts.py
+msgid "Skills nonprofits endorsed, with how many endorsed each. You accepted each one."
+msgstr "Навички, які підтвердили некомерційні організації, із зазначенням кількості підтверджень для кожної. Ви прийняли кожне з них."
+
+#: apps/professional/parts.py
+msgid "Recommendations you accepted: the words, the writer's first name and role. Never the nonprofit. One you hid never shows."
+msgstr "Рекомендації, які ви прийняли: текст, ім’я автора та його роль. Ніколи назва некомерційної організації. Прихована рекомендація не показується."
+
+#: apps/professional/parts.py
+msgid "The badges you earned and your level."
+msgstr "Здобуті вами значки та ваш рівень."
+
+#: apps/professional/templates/professional/_chip.html
+msgid "Save"
+msgstr "Зберегти"
+
+#: apps/professional/templates/professional/_chip.html
+msgid "Who sees %(part)s:"
+msgstr "Хто бачить %(part)s:"
+
+#: apps/professional/templates/professional/_chip.html
+msgid "Who sees %(part)s"
+msgstr "Хто бачить %(part)s"
+
+#: apps/professional/templates/professional/_privacy_row.html
+msgid "Your professional side"
+msgstr "Ваш професійний бік"
+
+#: apps/professional/templates/professional/_privacy_row.html
+msgid "Verified hours, endorsements, recommendations and badges, each with an audience of its own. Every part starts as Only me."
+msgstr "Підтверджені години, підтвердження навичок, рекомендації та значки, кожне з власною аудиторією. Спочатку кожна частина має статус «Лише я»."
+
+#: apps/professional/templates/professional/_record.html
+msgid "No verified hours yet. Hours a nonprofit's team verified will show here."
+msgstr "Підтверджених годин ще немає. Години, які підтвердить команда некомерційної організації, з’являться тут."
+
+#: apps/professional/templates/professional/_record.html
+msgid "verified hours"
+msgstr "підтверджених годин"
+
+#: apps/professional/templates/professional/_record.html
+msgid "days"
+msgstr "днів"
+
+#: apps/professional/templates/professional/_record.html
+msgid "nonprofits"
+msgstr "некомерційних організацій"
+
+#: apps/professional/templates/professional/_record.html
+msgid "By skill"
+msgstr "За навичками"
+
+#: apps/professional/templates/professional/_record.html
+msgid "No hours here carry a skill yet."
+msgstr "Тут ще немає годин з навичкою."
+
+#: apps/professional/templates/professional/_record.html
+msgid "By cause"
+msgstr "За причинами"
+
+#: apps/professional/templates/professional/_record.html
+msgid "No hours here carry a cause yet."
+msgstr "Тут ще немає годин із причиною."
+
+#: apps/professional/templates/professional/_record.html
+msgid "A day can carry more than one skill or cause, so these lines can add up to more than the total. Hours logged by hand carry neither."
+msgstr "Один день може мати кілька навичок або причин, тому ці рядки можуть у сумі перевищувати загальний підсумок. Години, внесені вручну, не мають жодного з них."
+
+#: apps/professional/templates/professional/_record.html
+msgid "No endorsements accepted yet."
+msgstr "Підтверджень навичок ще не прийнято."
+
+#: apps/professional/templates/professional/_record.html
+msgid "No recommendations accepted yet."
+msgstr "Рекомендацій ще не прийнято."
+
+#: apps/professional/templates/professional/_record.html
+msgid "No badges earned yet."
+msgstr "Значків ще немає."
+
+#: apps/professional/templates/professional/_record.html
+msgid "%(label)s: endorsed %(count)s time"
+msgid_plural "%(label)s: endorsed %(count)s times"
+msgstr[0] "%(label)s: підтверджено %(count)s раз"
+msgstr[1] "%(label)s: підтверджено %(count)s рази"
+msgstr[2] "%(label)s: підтверджено %(count)s разів"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Privacy"
+msgstr "Конфіденційність"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Build what an employer or a school could read: verified hours, endorsements, recommendations and badges. Each part has its own audience, and every part starts as Only me."
+msgstr "Створіть профіль, який можуть прочитати роботодавець або навчальний заклад: підтверджені години, підтвердження навичок, рекомендації та значки. Кожна частина має власну аудиторію, і спочатку кожна має статус «Лише я»."
+
+#: apps/professional/templates/professional/manage.html
+msgid "Other members cannot open this page yet. Until then, a part you share can reach people only through a record link, once links open."
+msgstr "Інші учасники поки що не можуть відкрити цю сторінку. До того часу частина, якою ви ділитеся, може дійти до людей лише через посилання на запис, коли такі посилання стануть доступними."
+
+#: apps/professional/templates/professional/manage.html
+msgid "Your record link"
+msgstr "Ваше посилання на запис"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Record links"
+msgstr "Посилання на записи"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Record links are for members aged 18 and over."
+msgstr "Посилання на записи призначені для учасників віком від 18 років."
+
+#: apps/professional/templates/professional/manage.html
+msgid "A link shows the parts you tick to anyone who holds it, until the day you choose. You can end it at any time."
+msgstr "Посилання показує позначені вами частини всім, хто його має, до дня, який ви оберете. Ви можете припинити його будь-коли."
+
+#: apps/professional/templates/professional/manage.html
+msgid "Parts the link shows"
+msgstr "Частини, які показує посилання"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Show my name on the link"
+msgstr "Показувати моє ім’я в посиланні"
+
+#: apps/professional/templates/professional/manage.html
+msgid "A label only you see (optional)"
+msgstr "Мітка, яку бачите лише ви (необов’язково)"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Make a record link"
+msgstr "Створити посилання на запис"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Links that work now"
+msgstr "Чинні посилання"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Record link"
+msgstr "Посилання на запис"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Revoke"
+msgstr "Відкликати"
+
+#: apps/professional/templates/professional/manage.html
+msgid "No links work right now."
+msgstr "Зараз жодне посилання не працює."
+
+#: apps/professional/templates/professional/manage.html
+msgid "Copy it now. It is shown only once, and it works until %(when)s."
+msgstr "Скопіюйте його зараз. Його показано лише один раз, і він працює до %(when)s."
+
+#: apps/professional/templates/professional/manage.html
+msgid "Days the link works (1 to %(most)s)"
+msgstr "Днів роботи посилання (від 1 до %(most)s)"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Works until %(when)s"
+msgstr "Працює до %(when)s"
+
+#: apps/professional/templates/professional/member.html
+msgid "Professional record"
+msgstr "Професійний запис"
+
+#: apps/professional/templates/professional/member.html
+msgid "A Better Volunteer"
+msgstr "Волонтер Better Volunteer"
+
+#: apps/professional/templates/professional/member.html
+msgid "Time a nonprofit's team verified, and what came of it. Only the parts this person shares with you show."
+msgstr "Час, який підтвердила команда некомерційної організації, і результати. Показуються лише частини, якими ця особа ділиться з вами."
+
+#: apps/professional/templates/professional/member.html
+msgid "Open the profile"
+msgstr "Відкрити профіль"
+
+#: apps/professional/templates/professional/record.html
+msgid "Volunteer record"
+msgstr "Запис волонтера"
+
+#: apps/professional/templates/professional/record.html
+msgid "Nothing to show yet."
+msgstr "Поки що нічого показувати."
+
+#: apps/professional/templates/professional/record.html
+msgid "Hours were verified by each nonprofit's team. Better Volunteer shows no ratings or flags here."
+msgstr "Години підтверджувала команда кожної некомерційної організації. Better Volunteer тут не показує оцінок чи позначок."
+
+#: apps/professional/templates/professional/record.html
+msgid "Shared by this person with you. It is open until %(when)s, or sooner if they end it."
+msgstr "Цією особою поділено з вами. Доступно до %(when)s або раніше, якщо її буде припинено."
+
+#: apps/professional/templatetags/professional_tags.py
+msgid "%(hours)s h %(minutes)s min"
+msgstr "%(hours)s год %(minutes)s хв"
+
+#: apps/professional/templatetags/professional_tags.py
+msgid "%(hours)s h"
+msgstr "%(hours)s год"
+
+#: apps/professional/templatetags/professional_tags.py
+msgid "%(minutes)s min"
+msgstr "%(minutes)s хв"
+
+#: apps/professional/views.py
+msgid "Choose who can see this part."
+msgstr "Оберіть, хто може бачити цю частину."
+
+#: apps/professional/views.py
+msgid "That audience is not one you can choose for this part."
+msgstr "Цю аудиторію не можна обрати для цієї частини."
+
+#: apps/professional/views.py
+msgid "Saved. Who sees %(part)s was updated."
+msgstr "Збережено. Список тих, хто бачить %(part)s, оновлено."
+
+#: apps/professional/views.py
+msgid "The link was revoked. It no longer opens."
+msgstr "Посилання відкликано. Тепер його не можна відкрити."

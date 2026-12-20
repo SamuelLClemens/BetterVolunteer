@@ -41,13 +41,14 @@ def test_the_live_languages_follow_the_menu_order_of_the_settings(he_live):
 
 
 def test_each_markets_menu_lists_its_own_live_languages_default_first(he_live, drafts_hidden):
-    assert markets.live_in("IL") == ("he", "en") and markets.live_in("US") == ("en",)
-    assert markets.menu_languages("US", "en") == ("en",)
+    # Every market offers every language (owner, 2026-12-20): the US list is its own order, Hebrew included once it is live.
+    assert markets.live_in("IL") == ("he", "en") and markets.live_in("US") == ("en", "he")
+    assert markets.menu_languages("US", "en") == ("en", "he")
     assert markets.menu_languages("US", "he") == (
         "en",
         "he",
     )  # the page's own language stays listed
-    assert markets.menu_languages("US", "fr") == ("en",)  # a draft one never does
+    assert markets.menu_languages("US", "fr") == ("en", "he")  # a draft one never does
     assert markets.default_language("IL") == "he" and markets.default_language("US") == "en"
 
 
@@ -57,7 +58,7 @@ def test_an_israeli_visitor_sees_hebrew_and_english_and_a_us_visitor_english(
     client.cookies["bv_market"] = "IL"
     assert [a["code"] for a in client.get("/en/").context["alternates"]] == ["he", "en"]
     client.cookies["bv_market"] = "US"
-    assert [a["code"] for a in client.get("/en/").context["alternates"]] == ["en"]
+    assert [a["code"] for a in client.get("/en/").context["alternates"]] == ["en", "he"]
 
 
 def test_with_the_drafts_hidden_one_is_in_no_menu_even_on_its_own_page(client, drafts_hidden):

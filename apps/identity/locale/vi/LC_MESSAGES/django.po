@@ -1,0 +1,146 @@
+#
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/identity/rules.py
+msgid "Identity checks are not available."
+msgstr "Hiện không có kiểm tra danh tính."
+
+#: apps/identity/rules.py
+msgid "Identity checks are not open to members under 18."
+msgstr "Thành viên dưới 18 tuổi không thể thực hiện kiểm tra danh tính."
+
+#: apps/identity/rules.py
+msgid "Your identity is already checked."
+msgstr "Danh tính của bạn đã được kiểm tra."
+
+#: apps/identity/rules.py
+msgid "The check could not be started. Please try again later."
+msgstr "Không thể bắt đầu kiểm tra. Vui lòng thử lại sau."
+
+#: apps/identity/rules.py
+msgid "Checks in person are not available."
+msgstr "Kiểm tra trực tiếp hiện không khả dụng."
+
+#: apps/identity/rules.py
+msgid "Only owners, admins and coordinators may record a check."
+msgstr "Chỉ chủ sở hữu, quản trị viên và điều phối viên mới được ghi nhận kết quả kiểm tra."
+
+#: apps/identity/rules.py
+msgid "You cannot record your own check."
+msgstr "Bạn không thể ghi nhận kết quả kiểm tra của chính mình."
+
+#: apps/identity/rules.py
+msgid "Choose the kind of document you saw."
+msgstr "Hãy chọn loại giấy tờ bạn đã xem."
+
+#: apps/identity/rules.py
+msgid "Choose a volunteer who has joined one of your days."
+msgstr "Hãy chọn một tình nguyện viên đã tham gia một trong các ngày của bạn."
+
+#: apps/identity/templates/identity/index.html
+msgid "Identity check"
+msgstr "Kiểm tra danh tính"
+
+#: apps/identity/templates/identity/index.html
+msgid "Check who you are once, so the people who rely on you can trust you. We keep only the result."
+msgstr "Xác minh danh tính một lần, để những người tin cậy bạn có thể tin tưởng bạn. Chúng tôi chỉ giữ kết quả."
+
+#: apps/identity/templates/identity/index.html
+msgid "A trusted service looks at your ID and a selfie once. We keep only the result: checked or not, over 18 or not, the date and which service did it. We never keep an image, a document number or the name on the document, and the service deletes its copy right after."
+msgstr "Một dịch vụ đáng tin cậy xem giấy tờ tùy thân và ảnh selfie của bạn một lần. Chúng tôi chỉ giữ kết quả: đã kiểm tra hay chưa, trên 18 tuổi hay không, ngày và dịch vụ nào thực hiện. Chúng tôi không bao giờ giữ hình ảnh, số giấy tờ hay họ tên trên giấy tờ, và dịch vụ xóa bản sao ngay sau đó."
+
+#: apps/identity/templates/identity/index.html
+msgid "Thank you. We are waiting for the result and will show it here."
+msgstr "Cảm ơn bạn. Chúng tôi đang chờ kết quả và sẽ hiển thị tại đây."
+
+#: apps/identity/templates/identity/index.html
+msgid "Your identity is checked."
+msgstr "Danh tính của bạn đã được kiểm tra."
+
+#: apps/identity/templates/identity/index.html
+msgid "The last check did not pass. You can try again or ask a nonprofit team to check you in person."
+msgstr "Lần kiểm tra gần nhất chưa đạt. Bạn có thể thử lại hoặc nhờ nhóm của tổ chức phi lợi nhuận kiểm tra trực tiếp."
+
+#: apps/identity/templates/identity/index.html
+msgid "A check is waiting for its result."
+msgstr "Một lần kiểm tra đang chờ kết quả."
+
+#: apps/identity/templates/identity/index.html
+msgid "By starting you agree that the service reads your ID and compares a selfie with it. You can stop at any time. Nothing else on this site needs it."
+msgstr "Khi bắt đầu, bạn đồng ý để dịch vụ đọc giấy tờ tùy thân và so sánh với ảnh selfie. Bạn có thể dừng bất cứ lúc nào. Không có phần nào khác của trang này cần đến điều này."
+
+#: apps/identity/templates/identity/index.html
+msgid "Start the check"
+msgstr "Bắt đầu kiểm tra"
+
+#: apps/identity/templates/identity/team.html
+msgid "Identity checks in person"
+msgstr "Kiểm tra danh tính trực tiếp"
+
+#: apps/identity/templates/identity/team.html
+msgid "Look at the volunteer's document with them in front of you. Do not copy, photograph or write down anything from it. This page keeps the kind of document, the result and your name."
+msgstr "Xem giấy tờ của tình nguyện viên khi họ đứng trước mặt bạn. Không sao chép, chụp ảnh hay ghi lại bất kỳ thông tin nào từ giấy tờ. Trang này chỉ lưu loại giấy tờ, kết quả và tên của bạn."
+
+#: apps/identity/templates/identity/team.html
+msgid "Volunteer"
+msgstr "Tình nguyện viên"
+
+#: apps/identity/templates/identity/team.html
+msgid "Kind of document you saw"
+msgstr "Loại giấy tờ bạn đã xem"
+
+#: apps/identity/templates/identity/team.html
+msgid "Result"
+msgstr "Kết quả"
+
+#: apps/identity/templates/identity/team.html
+msgid "The person is who they say, and the document is genuine"
+msgstr "Người này đúng là người họ nêu, và giấy tờ là thật"
+
+#: apps/identity/templates/identity/team.html
+msgid "I could not confirm it"
+msgstr "Tôi không thể xác nhận"
+
+#: apps/identity/templates/identity/team.html
+msgid "The document shows the person is 18 or older"
+msgstr "Giấy tờ cho thấy người này từ 18 tuổi trở lên"
+
+#: apps/identity/templates/identity/team.html
+msgid "Record the check"
+msgstr "Ghi nhận kết quả kiểm tra"
+
+#: apps/identity/templates/identity/team.html
+msgid "Only owners, admins and coordinators record checks."
+msgstr "Chỉ chủ sở hữu, quản trị viên và điều phối viên mới ghi nhận kết quả kiểm tra."
+
+#: apps/identity/templates/identity/team.html
+msgid "Recent checks"
+msgstr "Các lần kiểm tra gần đây"
+
+#: apps/identity/templates/identity/team.html
+msgid "No checks yet."
+msgstr "Chưa có lần kiểm tra nào."
+
+#: apps/identity/views.py
+msgid "Identity card"
+msgstr "Thẻ căn cước"
+
+#: apps/identity/views.py
+msgid "Passport"
+msgstr "Hộ chiếu"
+
+#: apps/identity/views.py
+msgid "Driving licence"
+msgstr "Giấy phép lái xe"
+
+#: apps/identity/views.py
+msgid "Other official document"
+msgstr "Giấy tờ chính thức khác"
+
+#: apps/identity/views.py
+msgid "The check was recorded."
+msgstr "Kết quả kiểm tra đã được ghi nhận."

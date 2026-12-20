@@ -1,0 +1,340 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/messaging/demand.py
+msgid "Volunteers use it to find nonprofits near them that need help."
+msgstr "Волонтери використовують його, щоб знаходити неприбуткові організації поблизу, яким потрібна допомога."
+
+#: apps/messaging/demand.py
+msgid "%(count)s member near you follows %(cause)s."
+msgid_plural "%(count)s members near you follow %(cause)s."
+msgstr[0] "%(count)s учасник поблизу стежить за напрямом %(cause)s."
+msgstr[1] "%(count)s учасники поблизу стежать за напрямом %(cause)s."
+msgstr[2] "%(count)s учасників поблизу стежать за напрямом %(cause)s."
+
+#: apps/messaging/forms.py
+msgid "Your message"
+msgstr "Ваше повідомлення"
+
+#: apps/messaging/forms.py
+msgid "What is wrong?"
+msgstr "Що не так?"
+
+#: apps/messaging/outreach.py
+msgid "Volunteers can find %(name)s on Better Volunteer"
+msgstr "Волонтери можуть знайти %(name)s на Better Volunteer"
+
+#: apps/messaging/outreach.py
+msgid "Better Volunteer is a free site where volunteers find local volunteer days and keep a record of their hours, verified by location, a QR code or the organizer."
+msgstr "Better Volunteer це безкоштовний сайт, де волонтери знаходять місцеві дні волонтерства й ведуть облік годин, які підтверджують за місцем перебування, QR-кодом або організатором."
+
+#: apps/messaging/outreach.py
+msgid "%(name)s already has a page there, built from the public register, waiting to be claimed."
+msgstr "Сторінка %(name)s вже там: її створено з публічного реєстру, і вона очікує на заявку власника."
+
+#: apps/messaging/outreach.py
+msgid "To claim your page and post a first volunteer day, follow this link. We check the official register and review every claim before the page is handed over."
+msgstr "Щоб заявити права на сторінку й опублікувати перший день волонтерства, перейдіть за цим посиланням. Ми перевіряємо офіційний реєстр і розглядаємо кожну заявку, перш ніж передати сторінку."
+
+#: apps/messaging/outreach.py
+msgid "This is the only email we send you, and you do not need to reply. If you would rather not have a page about %(name)s on Better Volunteer, ask for its removal here:"
+msgstr "Це єдиний лист, який ми вам надсилаємо, і відповідати на нього не потрібно. Якщо ви не хочете, щоб сторінка про %(name)s була на Better Volunteer, попросіть її видалити тут:"
+
+#: apps/messaging/queue.py
+msgid "People are writing to %(name)s on Better Volunteer"
+msgstr "Люди пишуть %(name)s на Better Volunteer"
+
+#: apps/messaging/queue.py
+msgid "To read the messages, claim your page. We check the official register and review every claim before the page is handed over."
+msgstr "Щоб прочитати повідомлення, заявіть права на сторінку. Ми перевіряємо офіційний реєстр і розглядаємо кожну заявку, перш ніж передати сторінку."
+
+#: apps/messaging/queue.py
+msgid "This is the only email we send about these messages. You do not need to reply."
+msgstr "Це єдиний лист про ці повідомлення. Відповідати на нього не потрібно."
+
+#: apps/messaging/queue.py
+msgid "%(count)s volunteer has written to %(name)s on Better Volunteer, a free site where volunteers log and verify their hours."
+msgid_plural "%(count)s volunteers have written to %(name)s on Better Volunteer, a free site where volunteers log and verify their hours."
+msgstr[0] "%(count)s волонтер написав %(name)s на Better Volunteer, безкоштовному сайті, де волонтери ведуть облік і підтверджують свої години."
+msgstr[1] "%(count)s волонтери написали %(name)s на Better Volunteer, безкоштовному сайті, де волонтери ведуть облік і підтверджують свої години."
+msgstr[2] "%(count)s волонтерів написали %(name)s на Better Volunteer, безкоштовному сайті, де волонтери ведуть облік і підтверджують свої години."
+
+#: apps/messaging/services.py
+msgid "Write a message first."
+msgstr "Спочатку напишіть повідомлення."
+
+#: apps/messaging/services.py
+msgid "That message is too long."
+msgstr "Це повідомлення занадто довге."
+
+#: apps/messaging/services.py
+msgid "Choose a reason."
+msgstr "Оберіть причину."
+
+#: apps/messaging/templates/messaging/_link.html
+msgid "Message this nonprofit"
+msgstr "Написати цій організації"
+
+#: apps/messaging/templates/messaging/_link.html
+msgid "Messages"
+msgstr "Повідомлення"
+
+#: apps/messaging/templates/messaging/_link.html
+msgid "Send a message"
+msgstr "Надіслати повідомлення"
+
+#: apps/messaging/templates/messaging/_link.html
+msgid "Block this member"
+msgstr "Заблокувати цього учасника"
+
+#: apps/messaging/templates/messaging/_tabs.html
+msgid "Inbox"
+msgstr "Вхідні"
+
+#: apps/messaging/templates/messaging/_tabs.html
+msgid "Sent"
+msgstr "Надіслані"
+
+#: apps/messaging/templates/messaging/_tabs.html
+msgid "Blocked members"
+msgstr "Заблоковані учасники"
+
+#: apps/messaging/templates/messaging/blocked.html
+msgid "Unblock"
+msgstr "Розблокувати"
+
+#: apps/messaging/templates/messaging/blocked.html
+msgid "You have not blocked anyone."
+msgstr "Ви нікого не блокували."
+
+#: apps/messaging/templates/messaging/blocked.html
+msgid "A member"
+msgstr "Учасник"
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Write a message"
+msgstr "Напишіть повідомлення"
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Be kind and keep it about volunteering. If this nonprofit has not joined Better Volunteer yet, your message waits until it does, and we invite its public contact to read it. Its team can report a message or block you, and you will not be told if they do."
+msgstr "Будьте доброзичливими й пишіть лише про волонтерство. Якщо ця організація ще не приєдналася до Better Volunteer, ваше повідомлення чекатиме на її приєднання, і ми запросимо її публічний контакт його прочитати. Її команда може поскаржитися на повідомлення або заблокувати вас, і вам про це не повідомлять."
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Be kind and keep it about volunteering. The member can report a message or block you, and you will not be told if they do."
+msgstr "Будьте доброзичливими й пишіть лише про волонтерство. Учасник може поскаржитися на повідомлення або заблокувати вас, і вам про це не повідомлять."
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Send message"
+msgstr "Надіслати повідомлення"
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Save as draft"
+msgstr "Зберегти як чернетку"
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Back to messages"
+msgstr "Назад до повідомлень"
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Write to %(name)s"
+msgstr "Написати %(name)s"
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Plain text, at most %(count)s characters. Do not add anyone's contact details."
+msgstr "Простий текст, не більше %(count)s символів. Не додавайте чиїсь контактні дані."
+
+#: apps/messaging/templates/messaging/conversation.html
+msgid "Conversation"
+msgstr "Розмова"
+
+#: apps/messaging/templates/messaging/conversation.html
+msgid "Messages in this conversation"
+msgstr "Повідомлення в цій розмові"
+
+#: apps/messaging/templates/messaging/conversation.html
+msgid "No messages yet. Write the first one below."
+msgstr "Повідомлень ще немає. Напишіть перше нижче."
+
+#: apps/messaging/templates/messaging/conversation.html
+msgid "You blocked this member, so you cannot write to them here."
+msgstr "Ви заблокували цього учасника, тому не можете писати йому тут."
+
+#: apps/messaging/templates/messaging/conversation.html
+msgid "Your reply"
+msgstr "Ваша відповідь"
+
+#: apps/messaging/templates/messaging/conversation.html
+msgid "Send"
+msgstr "Надіслати"
+
+#: apps/messaging/templates/messaging/conversation.html
+msgid "Conversation with %(name)s"
+msgstr "Розмова з %(name)s"
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Message"
+msgstr "Повідомлення"
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Message you sent"
+msgstr "Надіслане вами повідомлення"
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Open the conversation"
+msgstr "Відкрити розмову"
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Report this message"
+msgstr "Поскаржитися на це повідомлення"
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Send report"
+msgstr "Надіслати звіт"
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Blocking is private: this member is not told, and their messages simply stop reaching you."
+msgstr "Блокування приватне: учасника не сповіщають, а його повідомлення просто перестають до вас доходити."
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Message from %(name)s"
+msgstr "Повідомлення від %(name)s"
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Written to %(name)s"
+msgstr "Написано %(name)s"
+
+#: apps/messaging/templates/messaging/list.html
+msgid "To a member"
+msgstr "Учаснику"
+
+#: apps/messaging/templates/messaging/list.html
+msgid "No messages yet."
+msgstr "Повідомлень ще немає."
+
+#: apps/messaging/templates/messaging/list.html
+msgid "You have not sent a message yet."
+msgstr "Ви ще не надіслали жодного повідомлення."
+
+#: apps/messaging/templates/messaging/list.html
+msgid "to %(name)s"
+msgstr "для %(name)s"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Message reports"
+msgstr "Скарги на повідомлення"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Staff"
+msgstr "Персонал"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Open reports, oldest first. Hiding a member's sending holds every message they sent, from every recipient, the ones already sent and the ones to come. The sender sees no difference, and nothing is deleted."
+msgstr "Відкриті скарги, від найстаріших. Приховування надсилання учасника затримує всі його повідомлення для кожного одержувача: уже надіслані та ті, що будуть надіслані. Відправник не помічає різниці, і нічого не видаляється."
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Open reports"
+msgstr "Відкриті скарги"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Reported message"
+msgstr "Повідомлення, на яке поскаржилися"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Sender"
+msgstr "Відправник"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "The account was deleted."
+msgstr "Обліковий запис видалено."
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Reported by"
+msgstr "Скаргу подав"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Reported on"
+msgstr "Дата скарги"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Sending is hidden"
+msgstr "Надсилання приховано"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Hide this member's sending"
+msgstr "Приховати надсилання цього учасника"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Reviewed, no action"
+msgstr "Переглянуто, дій не потрібно"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "No open reports."
+msgstr "Відкритих скарг немає."
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Hidden members"
+msgstr "Учасники з прихованим надсиланням"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Show sending again"
+msgstr "Знову показати надсилання"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "No member's sending is hidden."
+msgstr "Надсилання жодного учасника не приховано."
+
+#: apps/messaging/views.py
+msgid "Your draft is saved."
+msgstr "Вашу чернетку збережено."
+
+#: apps/messaging/views.py
+msgid "You have sent the most messages we take in one day. Your words are kept as a draft; please try again tomorrow."
+msgstr "Ви надіслали найбільше повідомлень, які ми приймаємо за один день. Ваш текст збережено як чернетку; будь ласка, спробуйте знову завтра."
+
+#: apps/messaging/views.py
+msgid "Your message was sent."
+msgstr "Ваше повідомлення надіслано."
+
+#: apps/messaging/views.py
+msgid "Your message is waiting. This nonprofit has not joined yet; when it does, its team will be able to read it."
+msgstr "Ваше повідомлення очікує. Ця організація ще не приєдналася; щойно вона приєднається, її команда зможе його прочитати."
+
+#: apps/messaging/views.py
+msgid "Your message was sent to the team of this nonprofit."
+msgstr "Ваше повідомлення надіслано команді цієї організації."
+
+#: apps/messaging/views.py
+msgid "Thank you. Our team reads the reports we receive."
+msgstr "Дякуємо. Наша команда розглядає скарги, які ми отримуємо."
+
+#: apps/messaging/views.py
+msgid "Done. You will not receive messages from this member again."
+msgstr "Готово. Ви більше не отримуватимете повідомлень від цього учасника."
+
+#: apps/messaging/views.py
+msgid "Done. This member can write to you again."
+msgstr "Готово. Цей учасник знову може писати вам."
+
+#: data/messaging.json
+msgid "Harassment or threats"
+msgstr "Переслідування або погрози"
+
+#: data/messaging.json
+msgid "Hateful, offensive or violent"
+msgstr "Ворожий, образливий або насильницький зміст"
+
+#: data/messaging.json
+msgid "Sexual or graphic content"
+msgstr "Сексуальний або шокуючий зміст"
+
+#: data/messaging.json
+msgid "Spam or advertising"
+msgstr "Спам або реклама"
+
+#: data/messaging.json
+msgid "Something else"
+msgstr "Інше"

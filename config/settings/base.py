@@ -164,7 +164,22 @@ LANGUAGES = [
     ("de", "German"),
     ("zh-hans", "Chinese (Simplified)"),
     ("hi", "Hindi"),
+    ("vi", "Vietnamese"),
+    ("tl", "Tagalog"),
+    ("ko", "Korean"),
+    ("uk", "Ukrainian"),
+    ("am", "Amharic"),
 ]
+# Django has no entry for Tagalog or Amharic: without one `get_language_info` fails for them (BV-LANG2, 2026-12-20).
+# Tagalog is "tl" (the address /tl/, Open Graph tl_PH); Amharic is "am". Both read left to right.
+from django.conf import locale as _django_locale  # noqa: E402
+
+_django_locale.LANG_INFO.update(
+    {
+        "tl": {"bidi": False, "code": "tl", "name": "Tagalog", "name_local": "Tagalog"},
+        "am": {"bidi": False, "code": "am", "name": "Amharic", "name_local": "አማርኛ"},
+    }
+)
 USE_I18N = True
 USE_TZ = True
 TIME_ZONE = "UTC"

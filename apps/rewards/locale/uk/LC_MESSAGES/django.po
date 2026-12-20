@@ -1,0 +1,882 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/rewards/forms.py
+msgid "What does your business sell?"
+msgstr "Що продає ваш бізнес?"
+
+#: apps/rewards/forms.py
+msgid "Shop address"
+msgstr "Адреса магазину"
+
+#: apps/rewards/forms.py
+msgid "As a customer would read it: street, number and city."
+msgstr "Так, як її прочитає клієнт: вулиця, номер і місто."
+
+#: apps/rewards/forms.py
+msgid "Shop pin (latitude, longitude)"
+msgstr "Мітка магазину (широта, довгота)"
+
+#: apps/rewards/forms.py
+msgid "In a maps app, press and hold your shop, then copy the two numbers. Or stand in the shop and tap Use my location."
+msgstr "У застосунку карт натисніть і утримуйте ваш магазин, потім скопіюйте два числа. Або станьте в магазині та натисніть «Використати моє місцезнаходження»."
+
+#: apps/rewards/forms.py
+msgid "I accept the 5% pledge terms above."
+msgstr "Я приймаю вищезазначені умови зобов'язання 5%."
+
+#: apps/rewards/forms.py
+msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
+msgstr "Введіть два числа, наприклад 32.0853, 34.7818 (спочатку широта, потім довгота)."
+
+#: apps/rewards/forms.py
+msgid "Tick the box to take the pledge."
+msgstr "Позначте прапорець, щоб взяти зобов'язання."
+
+#: apps/rewards/pledges.py
+msgid "Only an owner or admin of a business can take the pledge."
+msgstr "Взяти зобов'язання може лише власник або адміністратор бізнесу."
+
+#: apps/rewards/pledges.py
+msgid "Pick what your business sells."
+msgstr "Оберіть, що продає ваш бізнес."
+
+#: apps/rewards/pledges.py
+msgid "Only an owner or admin of a business can end the pledge."
+msgstr "Припинити зобов'язання може лише власник або адміністратор бізнесу."
+
+#: apps/rewards/pledges.py
+msgid "There is no pledge to end."
+msgstr "Немає зобов'язання, яке можна припинити."
+
+#: apps/rewards/scan.py
+msgid "This member is not Active at the moment, so the base member discount does not apply. Nothing was recorded."
+msgstr "Цей учасник наразі не є активним, тож базова знижка для учасників не застосовується. Нічого не записано."
+
+#: apps/rewards/scan.py
+msgid "You cannot record your own card."
+msgstr "Ви не можете зафіксувати власну картку."
+
+#: apps/rewards/scan.py
+msgid "This card link has expired. Ask the member to open their card again and share the new link."
+msgstr "Термін дії цього посилання на картку минув. Попросіть учасника знову відкрити картку та надіслати нове посилання."
+
+#: apps/rewards/scan.py
+msgid "This code was not recognised. Check that the whole link or code was copied, or ask the member to open their card again."
+msgstr "Цей код не розпізнано. Перевірте, чи скопійовано все посилання або код, або попросіть учасника знову відкрити картку."
+
+#: apps/rewards/scan.py
+msgid "Type the purchase total as a number, like 24.50."
+msgstr "Введіть суму покупки числом, наприклад 24.50."
+
+#: apps/rewards/scan.py
+msgid "That total looks too large. Check it and type it again."
+msgstr "Ця сума виглядає завеликою. Перевірте її та введіть знову."
+
+#: apps/rewards/scan.py
+msgid "Only people on the business's team can scan cards."
+msgstr "Сканувати картки можуть лише люди з команди бізнесу."
+
+#: apps/rewards/scan.py
+msgid "Scan works once the business is approved and has taken the pledge."
+msgstr "Сканування працює, щойно бізнес схвалено і він узяв зобов'язання."
+
+#: apps/rewards/scan.py
+msgid "This card link was already recorded. Ask the member to open their card again."
+msgstr "Це посилання на картку вже зафіксовано. Попросіть учасника знову відкрити картку."
+
+#: apps/rewards/team.py
+msgid "Your pledge has ended. You no longer show on Perks near me."
+msgstr "Ваше зобов'язання припинено. Ви більше не відображаєтеся в розділі «Пільги поруч»."
+
+#: apps/rewards/team.py
+msgid "Saved. Active members now get the discount at your business."
+msgstr "Збережено. Активні учасники тепер отримують знижку у вашому бізнесі."
+
+#: apps/rewards/team.py
+msgid "You have taken the pledge. Thank you."
+msgstr "Ви взяли зобов'язання. Дякуємо."
+
+#: apps/rewards/team.py
+msgid "Recorded: %(percent)s%% off."
+msgstr "Зафіксовано: знижка %(percent)s%%."
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "large"
+msgstr "великий"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "medium"
+msgstr "середній"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "small"
+msgstr "малий"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Gift card"
+msgstr "Подарункова картка"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Free merchandise"
+msgstr "Безкоштовний товар"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Discount on merchandise"
+msgstr "Знижка на товар"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "A meal or a service"
+msgstr "Страва або послуга"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Discount on a purchase"
+msgstr "Знижка на покупку"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "A %(band)s reward, funded by several businesses together"
+msgstr "Нагорода (рівень: %(band)s), профінансована кількома бізнесами разом"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "A %(band)s reward from one participating business"
+msgstr "Нагорода (рівень: %(band)s) від одного бізнесу-учасника"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "A %(band)s reward from a participating business"
+msgstr "Нагорода (рівень: %(band)s) від бізнесу-учасника"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "See new offers %(time)s before other members"
+msgstr "Бачити нові пропозиції за %(time)s до інших учасників"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Up to %(counter)s claim a month"
+msgid_plural "Up to %(counter)s claims a month"
+msgstr[0] "До %(counter)s отримання на місяць"
+msgstr[1] "До %(counter)s отримання на місяць"
+msgstr[2] "До %(counter)s отримань на місяць"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Next to unlock"
+msgstr "Наступна для відкриття"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Locked"
+msgstr "Заблоковано"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Progress to this reward"
+msgstr "Прогрес до цієї нагороди"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Unlocked"
+msgstr "Відкрито"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Locked: reach %(fruit)s, level %(number)s"
+msgstr "Заблоковано: досягніть рівня «%(fruit)s», %(number)s"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "%(time)s still to go"
+msgstr "Залишилось %(time)s"
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "What would you like to do with this benefit?"
+msgstr "Що ви хочете зробити з цією перевагою?"
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "Donate benefit"
+msgstr "Пожертвувати перевагу"
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "Claim benefit"
+msgstr "Отримати перевагу"
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "You will claim this benefit. Your place is saved for when a business lists it."
+msgstr "Ви отримаєте цю перевагу. Ваше місце збережено до того, як бізнес її розмістить."
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "You are donating this benefit because your switch is on. Choose Claim to keep it."
+msgstr "Ви жертвуєте цю перевагу, бо ваш перемикач увімкнено. Оберіть «Отримати», щоб залишити її собі."
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "You are donating this benefit to the Community Pool."
+msgstr "Ви жертвуєте цю перевагу до Спільного фонду."
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "Nothing chosen yet."
+msgstr "Ще нічого не обрано."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Amplify your altruism"
+msgstr "Посильте свій альтруїзм"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Donate your benefits"
+msgstr "Пожертвуйте свої переваги"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "You already give your time. Donate your benefits and the goodness you started reaches another member too, so the whole community lasts longer."
+msgstr "Ви вже віддаєте свій час. Пожертвуйте свої переваги, і добро, яке ви почали, дійде й до іншого учасника, тож уся спільнота триватиме довше."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "On"
+msgstr "Увімкнено"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Off"
+msgstr "Вимкнено"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Donate my benefits is on. Choose Claim on any card to keep that one."
+msgstr "Пожертвування переваг увімкнено. Оберіть «Отримати» на будь-якій картці, щоб залишити цю перевагу."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Donate my benefits is off. Nothing changes until you turn it on."
+msgstr "Пожертвування переваг вимкнено. Нічого не зміниться, доки ви його не увімкнете."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Turn off Donate my benefits"
+msgstr "Вимкнути пожертвування переваг"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Turn on Donate my benefits"
+msgstr "Увімкнути пожертвування переваг"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "How it works"
+msgstr "Як це працює"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Turn it on once. Every benefit you unlock then goes to the Community Pool."
+msgstr "Увімкніть один раз. Після цього кожна відкрита вами перевага надходитиме до Спільного фонду."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Another member uses it, which keeps the pool full for longer."
+msgstr "Її використовує інший учасник, і так фонд довше залишається наповненим."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Later, the pool will also help people in need who cannot volunteer."
+msgstr "Згодом фонд допомагатиме також людям, які потребують допомоги і не можуть волонтерити."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Offers are open: see For you below. Choose Donate on a benefit held for you to pass it to the Community Pool. Your saved choices apply to the benefits we hold for you from now on."
+msgstr "Пропозиції відкриті: дивіться розділ «Для вас» нижче. Оберіть «Пожертвувати» на перевазі, зарезервованій для вас, щоб передати її до Спільного фонду. Ваші збережені вибори відтепер застосовуються до переваг, які ми для вас зберігаємо."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Offers are open: see For you below. Donating a benefit does not work yet. Your choices are saved and will be used once it does."
+msgstr "Пропозиції відкриті: дивіться розділ «Для вас» нижче. Пожертвування переваг поки не працює. Ваші вибори збережено, і вони застосуються, щойно це запрацює."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Businesses have not listed any benefits yet, so nothing can be claimed or donated today. Your choices are saved and will be used when they do."
+msgstr "Бізнеси ще не розмістили жодних переваг, тож сьогодні нічого не можна отримати чи пожертвувати. Ваші вибори збережено, і вони застосуються, коли переваги з'являться."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "A benefit has no cash value, and donating one gives no tax receipt."
+msgstr "Перевага не має грошової вартості, а пожертвування переваги не дає податкової квитанції."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "More about donating"
+msgstr "Більше про пожертвування"
+
+#: apps/rewards/templates/rewards/_perk.html
+msgid "Show on map"
+msgstr "Показати на карті"
+
+#: apps/rewards/templates/rewards/_perk.html
+msgid "%(percent)s off for Active members"
+msgstr "Знижка %(percent)s для активних учасників"
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Your pledge"
+msgstr "Ваше зобов'язання"
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Scan a member card"
+msgstr "Сканувати картку учасника"
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Take the pledge"
+msgstr "Взяти зобов'язання"
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Owners and admins take the pledge."
+msgstr "Зобов'язання беруть власники та адміністратори."
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "You give every Active member %(percent)s off."
+msgstr "Ви надаєте кожному активному учаснику знижку %(percent)s."
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Give every Active member %(percent)s off. No fee, no app, two minutes."
+msgstr "Надайте кожному активному учаснику знижку %(percent)s. Без комісії, без застосунку, дві хвилини."
+
+#: apps/rewards/templates/rewards/_scan_links.html
+msgid "Record the discount at %(name)s"
+msgstr "Зафіксувати знижку в %(name)s"
+
+#: apps/rewards/templates/rewards/_wallet.html
+msgid "Add to Google Wallet"
+msgstr "Додати до Google Wallet"
+
+#: apps/rewards/templates/rewards/_wallet.html
+msgid "The pass holds your name and card number and the same code as your printed card. It does not show your level or hours."
+msgstr "Перепустка містить ваше ім'я, номер картки та той самий код, що й ваша друкована картка. Вона не показує ваш рівень чи години."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Donate"
+msgstr "Пожертвувати"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Members can donate their benefits to the Community Pool."
+msgstr "Учасники можуть пожертвувати свої переваги до Спільного фонду."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Pass your goodness on"
+msgstr "Передайте добро далі"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Volunteers give their time. Businesses give benefits. Here is how a gift can travel one step further."
+msgstr "Волонтери віддають свій час. Бізнеси надають переваги. Ось як дар може пройти ще один крок."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Ways to donate"
+msgstr "Способи пожертвувати"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Open to members now"
+msgstr "Уже відкрито для учасників"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Members who earn benefits can donate them to the Community Pool, where another member can use them. A benefit has no cash value, and donating one gives no tax receipt."
+msgstr "Учасники, які отримали переваги, можуть пожертвувати їх до Спільного фонду, де їх зможе використати інший учасник. Перевага не має грошової вартості, а пожертвування переваги не дає податкової квитанції."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Donate my benefits"
+msgstr "Пожертвувати мої переваги"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Join and start volunteering"
+msgstr "Приєднайтеся та почніть волонтерити"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Log in"
+msgstr "Увійти"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Better Volunteer does not take money. Nothing on this site asks for a card, a bank detail or a payment. If someone asks for money in our name, it is not us."
+msgstr "Better Volunteer не приймає грошей. На цьому сайті ніщо не просить картки, банківських реквізитів чи оплати. Якщо хтось просить гроші від нашого імені, це не ми."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Better Volunteer makes no promise about tax treatment. Benefits and donations of benefits are not tax receipts."
+msgstr "Better Volunteer не дає жодних обіцянок щодо оподаткування. Переваги та пожертвування переваг не є податковими квитанціями."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Are you a business? Offer a benefit"
+msgstr "Ви бізнес? Запропонуйте перевагу"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Rewards"
+msgstr "Нагороди"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Every level opens one benefit from participating businesses. Claim it, or pass it on."
+msgstr "Кожен рівень відкриває одну перевагу від бізнесів-учасників. Отримайте її або передайте далі."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Rewards that grow with you"
+msgstr "Нагороди, що зростають разом із вами"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Each level opens one benefit. Keep it, or pass it on."
+msgstr "Кожен рівень відкриває одну перевагу. Залиште її собі або передайте далі."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your level and your base discount"
+msgstr "Ваш рівень і базова знижка"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your level"
+msgstr "Ваш рівень"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "verified in all"
+msgstr "підтверджено у всьому"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "You have unlocked every reward. Thank you for all you give."
+msgstr "Ви відкрили всі нагороди. Дякуємо за все, що ви даруєте."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your base discount"
+msgstr "Ваша базова знижка"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Find a volunteer day"
+msgstr "Знайти день волонтерства"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "See Perks near me"
+msgstr "Переглянути «Пільги поруч»"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Rewards by level"
+msgstr "Нагороди за рівнями"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Higher levels also see new offers earlier and can claim more each month."
+msgstr "Вищі рівні також раніше бачать нові пропозиції та можуть отримувати більше щомісяця."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Hide the locked rewards"
+msgstr "Приховати заблоковані нагороди"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Hide your unlocked rewards"
+msgstr "Приховати ваші відкриті нагороди"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Pages of unlocked rewards"
+msgstr "Сторінки відкритих нагород"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Nothing unlocked yet"
+msgstr "Ще нічого не відкрито"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your first reward opens with your first level. Every verified hour counts towards it."
+msgstr "Ваша перша нагорода відкривається разом із першим рівнем. Кожна підтверджена година до неї зараховується."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Show all rewards"
+msgstr "Показати всі нагороди"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Every reward is unlocked"
+msgstr "Усі нагороди відкрито"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "There is nothing left to unlock. Donate a benefit above, or show your member card at a participating business."
+msgstr "Більше нічого відкривати. Пожертвуйте перевагу вище або покажіть картку учасника в бізнесі-учаснику."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your next reward unlocks at level %(number)s, %(fruit)s: %(time)s more."
+msgstr "Наступна нагорода відкриється на рівні %(number)s, «%(fruit)s»: ще %(time)s."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Earn your first level: %(time)s more of verified volunteering unlocks level %(number)s, %(fruit)s."
+msgstr "Досягніть першого рівня: ще %(time)s підтвердженого волонтерства відкривають рівень %(number)s, «%(fruit)s»."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "%(percent)s off at participating businesses"
+msgstr "Знижка %(percent)s у бізнесах-учасниках"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Every Active member gets it at every participating business, whatever their level. You are Active: you have at least %(hours)s verified hours in the last %(days)s days."
+msgstr "Кожен активний учасник отримує її в кожному бізнесі-учаснику, незалежно від рівня. Ви активні: маєте щонайменше %(hours)s підтверджених годин за останні %(days)s днів."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Every Active member gets it at every participating business, whatever their level. You become Active with %(hours)s verified hours in the last %(days)s days: %(time)s more to go."
+msgstr "Кожен активний учасник отримує її в кожному бізнесі-учаснику, незалежно від рівня. Ви станете активними з %(hours)s підтвердженими годинами за останні %(days)s днів: ще %(time)s."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "%(count)s levels, one benefit each. A locked benefit shows its lock and the hours still to go."
+msgstr "%(count)s рівнів, по одній перевазі на кожен. Заблокована перевага показує замок і години, що залишилися."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "You are here: %(time)s verified"
+msgstr "Ви тут: підтверджено %(time)s"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Show %(counter)s more locked reward"
+msgid_plural "Show %(counter)s more locked rewards"
+msgstr[0] "Показати ще %(counter)s заблоковану нагороду"
+msgstr[1] "Показати ще %(counter)s заблоковані нагороди"
+msgstr[2] "Показати ще %(counter)s заблокованих нагород"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Show your unlocked reward"
+msgid_plural "Show your %(counter)s unlocked rewards"
+msgstr[0] "Показати вашу відкриту нагороду"
+msgstr[1] "Показати ваші %(counter)s відкриті нагороди"
+msgstr[2] "Показати ваші %(counter)s відкритих нагород"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Take the pledge in two minutes"
+msgstr "Візьміть зобов'язання за дві хвилини"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Your business is waiting for approval. The pledge is saved now, and you show on Perks near me once we approve it."
+msgstr "Ваш бізнес очікує на схвалення. Зобов'язання вже збережено, і ви з'явитеся в «Пільги поруч» після нашого схвалення."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "You are on the pledge"
+msgstr "Ви взяли зобов'язання"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Discount"
+msgstr "Знижка"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "What you sell"
+msgstr "Що ви продаєте"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "On Perks near me"
+msgstr "У «Пільги поруч»"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Yes"
+msgstr "Так"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Once we approve your business"
+msgstr "Після схвалення вашого бізнесу"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "The pledge"
+msgstr "Зобов'язання"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Your cashier scans the member's card with a phone, or types its code, and records the discount. Typing the purchase total is optional."
+msgstr "Касир сканує картку учасника телефоном або вводить її код і фіксує знижку. Вводити суму покупки необов'язково."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "You show on Perks near me, with your address on a map, once we approve your business."
+msgstr "Після схвалення вашого бізнесу ви відображаєтеся в «Пільги поруч» з вашою адресою на карті."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "The discount is your own price reduction at the till. Better Volunteer takes no part in the sale and no share of it."
+msgstr "Знижка є вашим власним зниженням ціни на касі. Better Volunteer не бере участі в продажу і не отримує з нього жодної частки."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "You may end the pledge at any time. Discounts already recorded stay in your history."
+msgstr "Ви можете припинити зобов'язання в будь-який час. Уже зафіксовані знижки залишаються у вашій історії."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Change your shop details"
+msgstr "Змінити дані магазину"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Tell members where you are"
+msgstr "Повідомте учасникам, де ви знаходитеся"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Finding your location…"
+msgstr "Визначаємо ваше місцезнаходження…"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Pin set. Check it is your shop, not where you are standing."
+msgstr "Мітку встановлено. Перевірте, що це ваш магазин, а не місце, де ви стоїте."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Location is blocked. Allow it in your browser, or paste the numbers instead."
+msgstr "Доступ до місцезнаходження заблоковано. Дозвольте його у своєму браузері або вставте числа вручну."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "We could not find your location. Paste the numbers instead."
+msgstr "Не вдалося визначити ваше місцезнаходження. Вставте числа вручну."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Use my location"
+msgstr "Використати моє місцезнаходження"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Save"
+msgstr "Зберегти"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "End the pledge"
+msgstr "Припинити зобов'язання"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "You leave Perks near me and Scan stops. Discounts already recorded stay in your history, and you can take the pledge again later."
+msgstr "Ви виходите з «Пільги поруч», і сканування зупиняється. Уже зафіксовані знижки залишаються в історії, а зобов'язання можна взяти знову пізніше."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Owners and admins take the pledge. Ask one of them if you would like your business to join."
+msgstr "Зобов'язання беруть власники та адміністратори. Попросіть когось із них, якщо хочете, щоб ваш бізнес приєднався."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Back to your dashboard"
+msgstr "Назад до панелі керування"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Give every Active member %(percent)s off at %(name)s. No fee, no app and no contract."
+msgstr "Надайте кожному активному учаснику знижку %(percent)s у %(name)s. Без комісії, застосунку та договору."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Every Active member gets %(percent)s off at your business, every time they pay."
+msgstr "Кожен активний учасник отримує знижку %(percent)s у вашому бізнесі щоразу, коли розраховується."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Active means %(hours)s verified volunteer hours in the last %(days)s days. You see a member's level and whether they are Active, never a name."
+msgstr "Активний означає %(hours)s підтверджених годин волонтерства за останні %(days)s днів. Ви бачите рівень учасника та те, чи він активний, але ніколи не бачите імені."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Perks near me"
+msgstr "Пільги поруч"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Businesses that give every Active volunteer a discount. Look around, then show your member card at the till."
+msgstr "Бізнеси, що надають знижку кожному активному волонтеру. Огляньтеся, а потім покажіть картку учасника на касі."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Open my member card"
+msgstr "Відкрити мою картку учасника"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Join as a volunteer"
+msgstr "Приєднатися як волонтер"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Find perks"
+msgstr "Знайти пільги"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "What they sell"
+msgstr "Що вони продають"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Anything"
+msgstr "Будь-що"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "City or street"
+msgstr "Місто або вулиця"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Search"
+msgstr "Пошук"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Clear all filters"
+msgstr "Очистити всі фільтри"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Closest first. Your location stays in this browser; we never receive it."
+msgstr "Спершу найближчі. Ваше місцезнаходження залишається у цьому браузері; ми його ніколи не отримуємо."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Location is blocked. Allow it in your browser to sort by distance."
+msgstr "Доступ до місцезнаходження заблоковано. Дозвольте його у браузері, щоб сортувати за відстанню."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "We could not find your location, so the businesses stay in name order."
+msgstr "Не вдалося визначити ваше місцезнаходження, тож бізнеси залишаються у порядку за назвою."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "{distance} from you"
+msgstr "{distance} від вас"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Showing businesses within {distance} of you."
+msgstr "Показано бізнеси в радіусі {distance} від вас."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "No businesses within {distance} of you. Try a wider distance."
+msgstr "Немає бізнесів у радіусі {distance} від вас. Спробуйте більший радіус."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Closest to me"
+msgstr "Найближчі до мене"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Distance"
+msgstr "Відстань"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Any distance"
+msgstr "Будь-яка відстань"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Map of these businesses"
+msgstr "Карта цих бізнесів"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Use two fingers to move the map"
+msgstr "Двома пальцями перемістіть карту"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Use Ctrl + scroll to zoom the map"
+msgstr "Використовуйте Ctrl + прокручування, щоб масштабувати карту"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Use ⌘ + scroll to zoom the map"
+msgstr "Використовуйте ⌘ + прокручування, щоб масштабувати карту"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Turn on JavaScript to see the map."
+msgstr "Увімкніть JavaScript, щоб побачити карту."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "No businesses match these filters"
+msgstr "Жоден бізнес не відповідає цим фільтрам"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Clear a filter or two to see more."
+msgstr "Приберіть один-два фільтри, щоб побачити більше."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "No perks are listed yet"
+msgstr "Пільги ще не опубліковано"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "When a business takes the pledge it appears here, with its address on a map."
+msgstr "Коли бізнес бере зобов'язання, він з'являється тут разом із адресою на карті."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Own a business? Take the pledge in two minutes"
+msgstr "Маєте бізнес? Візьміть зобов'язання за дві хвилини"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Businesses that give every Active member %(percent)s off. Open your member card at the till and they do the rest."
+msgstr "Бізнеси, що надають кожному активному учаснику знижку %(percent)s. Покажіть картку учасника на касі, а решту зроблять вони."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "%(count)s business gives the discount"
+msgid_plural "%(count)s businesses give the discount"
+msgstr[0] "%(count)s бізнес надає знижку"
+msgstr[1] "%(count)s бізнеси надають знижку"
+msgstr[2] "%(count)s бізнесів надають знижку"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Showing the first %(shown)s. Narrow your search to see the rest."
+msgstr "Показано перші %(shown)s. Уточніть пошук, щоб побачити решту."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Scan opens when you have taken the pledge"
+msgstr "Сканування відкриється, коли ви візьмете зобов'язання"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Your business is waiting for approval. Scan opens as soon as we approve it and you have taken the pledge."
+msgstr "Ваш бізнес очікує на схвалення. Сканування відкриється, щойно ми його схвалимо і ви візьмете зобов'язання."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Take the pledge, then scan a member's card to give the discount."
+msgstr "Візьміть зобов'язання, потім скануйте картку учасника, щоб надати знижку."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Go to your pledge"
+msgstr "Перейти до вашого зобов'язання"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Valid card"
+msgstr "Дійсна картка"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Active"
+msgstr "Активний"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Purchase total before the discount (optional)"
+msgstr "Сума покупки до знижки (необов'язково)"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Leave it empty if you would rather not say. We never show it to the member or to anyone else."
+msgstr "Залиште порожнім, якщо не бажаєте вказувати. Ми ніколи не показуємо її учаснику чи комусь іншому."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Record the discount"
+msgstr "Зафіксувати знижку"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Not active"
+msgstr "Неактивний"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Expired card"
+msgstr "Картка прострочена"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Your own card"
+msgstr "Ваша власна картка"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Not a valid card"
+msgstr "Недійсна картка"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Card code or link"
+msgstr "Код або посилання картки"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Or open the member's QR code with your phone's camera while you are signed in here, and tap Record."
+msgstr "Або відкрийте QR-код учасника камерою телефону, поки ви ввійшли тут, і натисніть «Зафіксувати»."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Check the card"
+msgstr "Перевірити картку"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "A member with a voucher from one of your offers?"
+msgstr "Учасник має ваучер з однієї з ваших пропозицій?"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Record a voucher"
+msgstr "Зафіксувати ваучер"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Recorded lately"
+msgstr "Нещодавно зафіксовано"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Nothing recorded yet. Ask a member to open their card, then check it here."
+msgstr "Ще нічого не зафіксовано. Попросіть учасника відкрити картку, а потім перевірте її тут."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Give this member %(percent)s off, then record it."
+msgstr "Надайте цьому учаснику знижку %(percent)s, а потім зафіксуйте її."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "%(ago)s ago"
+msgstr "%(ago)s тому"
+
+#: apps/rewards/views.py
+msgid "Donate my benefits is on. Thank you for passing your goodness on."
+msgstr "Пожертвування переваг увімкнено. Дякуємо, що передаєте добро далі."
+
+#: apps/rewards/views.py
+msgid "Donate my benefits is off. You can turn it on again at any time."
+msgstr "Пожертвування переваг вимкнено. Ви можете знову увімкнути його в будь-який час."
+
+#: apps/rewards/views.py
+msgid "That benefit is still locked, so there was nothing to save."
+msgstr "Ця перевага ще заблокована, тож зберігати було нічого."
+
+#: apps/rewards/data/perks.json
+msgid "Food and drink"
+msgstr "Їжа та напої"
+
+#: apps/rewards/data/perks.json
+msgid "Groceries"
+msgstr "Продукти"
+
+#: apps/rewards/data/perks.json
+msgid "Clothing and shoes"
+msgstr "Одяг і взуття"
+
+#: apps/rewards/data/perks.json
+msgid "School and children's supplies"
+msgstr "Шкільне приладдя та товари для дітей"
+
+#: apps/rewards/data/perks.json
+msgid "Health and beauty"
+msgstr "Здоров'я та краса"
+
+#: apps/rewards/data/perks.json
+msgid "Services and repairs"
+msgstr "Послуги та ремонт"
+
+#: apps/rewards/data/perks.json
+msgid "Culture and entertainment"
+msgstr "Культура та розваги"
+
+#: apps/rewards/data/perks.json
+msgid "Something else"
+msgstr "Інше"

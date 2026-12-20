@@ -1,0 +1,246 @@
+#
+msgid ""
+msgstr ""
+"Language: am\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/proposals/forms.py
+msgid "Nonprofit that would host the day"
+msgstr "ቀኑን የሚያስተናግድ ለትርፍ ያልተቋቋመ ድርጅት"
+
+#: apps/proposals/forms.py
+msgid "Propose as"
+msgstr "በሚከተለው ሁኔታ ሐሳብ ያቅርቡ"
+
+#: apps/proposals/forms.py
+msgid "Myself"
+msgstr "እኔ ራሴ"
+
+#: apps/proposals/forms.py
+msgid "Title"
+msgstr "ርዕስ"
+
+#: apps/proposals/forms.py
+msgid "What volunteers will do"
+msgstr "በጎ ፈቃደኞቹ ምን ያደርጋሉ"
+
+#: apps/proposals/forms.py
+msgid "Time zone of the venue"
+msgstr "የቦታው የሰዓት ዞን"
+
+#: apps/proposals/forms.py
+msgid "Starts"
+msgstr "ይጀምራል"
+
+#: apps/proposals/forms.py
+msgid "Ends"
+msgstr "ያበቃል"
+
+#: apps/proposals/forms.py
+msgid "Venue name"
+msgstr "የቦታው ስም"
+
+#: apps/proposals/forms.py
+msgid "Street address"
+msgstr "የመንገድ አድራሻ"
+
+#: apps/proposals/forms.py
+msgid "City"
+msgstr "ከተማ"
+
+#: apps/proposals/forms.py
+msgid "Venue pin (latitude, longitude)"
+msgstr "የቦታ ፒን (ኬክሮስ፣ ኬንትሮስ)"
+
+#: apps/proposals/forms.py
+msgid "In a maps app, press and hold the venue, then copy the two numbers."
+msgstr "በካርታ መተግበሪያ ውስጥ ቦታውን ተጭነው ይያዙ፤ ከዚያ ሁለቱን ቁጥሮች ይቅዱ።"
+
+#: apps/proposals/forms.py
+msgid "Check-in distance (metres)"
+msgstr "የመመዝገቢያ ርቀት (ሜትር)"
+
+#: apps/proposals/forms.py
+msgid "Places"
+msgstr "ቦታዎች"
+
+#: apps/proposals/forms.py
+msgid "The place is public and open to anyone (a park, a street, a hall with open doors)."
+msgstr "ቦታው ይፋ ሲሆን ለሁሉም ክፍት ነው (መናፈሻ፣ ጎዳና ወይም በሮቹ ክፍት የሆነ አዳራሽ)።"
+
+#: apps/proposals/forms.py
+msgid "Your full name"
+msgstr "ሙሉ ስምዎ"
+
+#: apps/proposals/forms.py
+msgid "Typing your name accepts the host statement above. It is saved with its version."
+msgstr "ስምዎን መጻፍ ከላይ ያለውን የአስተናጋጅ መግለጫ ይቀበላል። ከስሪቱ ጋር ይቀመጣል።"
+
+#: apps/proposals/forms.py
+msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
+msgstr "እንደ 32.0853, 34.7818 ያሉ ሁለት ቁጥሮች ያስገቡ (ኬክሮስ፣ ከዚያም ኬንትሮስ)።"
+
+#: apps/proposals/forms.py
+msgid "The day must end after it starts."
+msgstr "ቀኑ ከጀመረ በኋላ ማብቃት አለበት።"
+
+#: apps/proposals/forms.py
+msgid "A volunteer day lasts at most 24 hours."
+msgstr "የበጎ ፈቃድ ቀን ቢበዛ 24 ሰዓት ይቆያል።"
+
+#: apps/proposals/forms.py
+msgid "The day must start in the future."
+msgstr "ቀኑ ወደፊት መጀመር አለበት።"
+
+#: apps/proposals/rules.py
+msgid "Confirm that you are 18 or older before you take part in this."
+msgstr "በዚህ ከመሳተፍዎ በፊት የ18 ዓመት ወይም ከዚያ በላይ መሆንዎን ያረጋግጡ።"
+
+#: apps/proposals/rules.py
+msgid "You cannot propose a day for this business."
+msgstr "ለዚህ ንግድ ቀን ሐሳብ ማቅረብ አይችሉም።"
+
+#: apps/proposals/rules.py
+msgid "Proposing a day opens once you are an Active member."
+msgstr "ቀን ሐሳብ ማቅረብ የሚከፈተው ንቁ አባል ሲሆኑ ነው።"
+
+#: apps/proposals/rules.py
+msgid "You already have %(count)d proposals waiting. Withdraw one or wait for an answer."
+msgstr "አስቀድመው %(count)d ሐሳቦች በመጠባበቅ ላይ አሉዎት። አንዱን ያንሱ ወይም ምላሽ ይጠብቁ።"
+
+#: apps/proposals/rules.py
+msgid "Read and tick the risk statement before you join this day."
+msgstr "በዚህ ቀን ከመቀላቀልዎ በፊት የአደጋ መግለጫውን ያንብቡና ምልክት ያድርጉበት።"
+
+#: apps/proposals/services.py
+msgid "Only a claimed nonprofit can host a proposed day."
+msgstr "የተጠየቀ ለትርፍ ያልተቋቋመ ድርጅት ብቻ የቀረበን ቀን ማስተናገድ ይችላል።"
+
+#: apps/proposals/services.py
+msgid "Type your full name to accept the host statement."
+msgstr "የአስተናጋጅ መግለጫውን ለመቀበል ሙሉ ስምዎን ይጻፉ።"
+
+#: apps/proposals/services.py
+msgid "The place must be in the host's country."
+msgstr "ቦታው በአስተናጋጁ ሀገር ውስጥ መሆን አለበት።"
+
+#: apps/proposals/services.py
+msgid "Propose a day that starts later, so the host has time to answer."
+msgstr "አስተናጋጁ ለመመለስ ጊዜ እንዲኖረው ኋላ የሚጀምር ቀን ሐሳብ ያቅርቡ።"
+
+#: apps/proposals/services.py
+msgid "This proposal cannot be withdrawn."
+msgstr "ይህ ሐሳብ ሊነሳ አይችልም።"
+
+#: apps/proposals/services.py
+msgid "This proposal is not waiting for you."
+msgstr "ይህ ሐሳብ ለእርስዎ እየተጠበቀ አይደለም።"
+
+#: apps/proposals/services.py
+msgid "Your role cannot change volunteer days."
+msgstr "ሚናዎ የበጎ ፈቃድ ቀኖችን መቀየር አይችልም።"
+
+#: apps/proposals/services.py
+msgid "This day does not ask for a risk statement."
+msgstr "ይህ ቀን የአደጋ መግለጫ አይጠይቅም።"
+
+#: apps/proposals/services.py
+msgid "This day cannot be reported here."
+msgstr "ይህ ቀን እዚህ ሪፖርት ሊደረግ አይችልም።"
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "You accepted this statement."
+msgstr "ይህንን መግለጫ ተቀብለዋል።"
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "I am 18 or older and I take part at my own risk."
+msgstr "የ18 ዓመት ወይም ከዚያ በላይ ነኝ፤ በራሴ አደጋ እሳተፋለሁ።"
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "Accept and join"
+msgstr "ተቀበልና ተቀላቀል"
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "Something wrong with this day? Tell staff (optional)"
+msgstr "በዚህ ቀን የሆነ ችግር አለ? ለሠራተኞቹ ይንገሩ (አማራጭ)"
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "Report this day"
+msgstr "ይህንን ቀን ሪፖርት ያድርጉ"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "My proposals"
+msgstr "ሐሳቦቼ"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "Propose a volunteer day"
+msgstr "የበጎ ፈቃድ ቀን ሐሳብ አቅርብ"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "Open the day"
+msgstr "ቀኑን ክፈት"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "Withdraw"
+msgstr "ሰርዝ"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "You have not proposed a day yet."
+msgstr "እስካሁን ቀን ሐሳብ አላቀረቡም።"
+
+#: apps/proposals/templates/proposals/propose.html
+msgid "A claimed nonprofit reads your proposal. If it accepts, the day is posted under its name, with its check-in code and its team to verify the hours. You must be 18 or older, and the place must be public."
+msgstr "የተጠየቀ ለትርፍ ያልተቋቋመ ድርጅት ሐሳብዎን ያነባል። ከተቀበለ ቀኑ በስሙ ይለጠፋል፤ ከመመዝገቢያ ኮዱና ሰዓቶቹን ለማረጋገጥ ከሚያረጋግጠው ቡድኑ ጋር። የ18 ዓመት ወይም ከዚያ በላይ መሆን አለብዎት፤ ቦታውም ይፋ መሆን አለበት።"
+
+#: apps/proposals/templates/proposals/propose.html
+msgid "Send the proposal"
+msgstr "ሐሳቡን ላክ"
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "Proposed days"
+msgstr "የቀረቡ ቀኖች"
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "Accept and host"
+msgstr "ተቀበልና አስተናግድ"
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "Decline"
+msgstr "ውድቅ አድርግ"
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "No proposals are waiting."
+msgstr "የሚጠብቅ ሐሳብ የለም።"
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "Answered"
+msgstr "ምላሽ ተሰጥቷል"
+
+#: apps/proposals/texts.py
+msgid "Host statement (placeholder)"
+msgstr "የአስተናጋጅ መግለጫ (ቦታ ያዥ)"
+
+#: apps/proposals/texts.py
+msgid "PLACEHOLDER, pending legal review. I propose this volunteer day as its host. I confirm that the place is public, that I am 18 or older, and that I am responsible for what I describe. Better Volunteer is a marketplace and network that connects people; it does not run, supervise or insure this day."
+msgstr "ቦታ ያዥ፣ የሕግ ግምገማ በመጠባበቅ ላይ። ይህንን የበጎ ፈቃድ ቀን እንደ አስተናጋጅ ሐሳብ አቀርባለሁ። ቦታው ይፋ መሆኑን፣ የ18 ዓመት ወይም ከዚያ በላይ መሆኔንና በገለጽኩት ነገር ኃላፊነት እንደምወስድ አረጋግጣለሁ። Better Volunteer ሰዎችን የሚያገናኝ ገበያና አውታረ መረብ ነው፤ ይህንን ቀን አያስኬድም፣ አይቆጣጠርም ወይም አይዋስንም።"
+
+#: apps/proposals/texts.py
+msgid "Taking part (placeholder)"
+msgstr "መሳተፍ (ቦታ ያዥ)"
+
+#: apps/proposals/texts.py
+msgid "PLACEHOLDER, pending legal review. I am 18 or older. I take part in this volunteer day at my own risk. Better Volunteer connects people and does not run, supervise or insure the day."
+msgstr "ቦታ ያዥ፣ የሕግ ግምገማ በመጠባበቅ ላይ። የ18 ዓመት ወይም ከዚያ በላይ ነኝ። በዚህ የበጎ ፈቃድ ቀን በራሴ አደጋ እሳተፋለሁ። Better Volunteer ሰዎችን ያገናኛል፤ ቀኑን አያስኬድም፣ አይቆጣጠርም ወይም አይዋስንም።"
+
+#: apps/proposals/views.py
+msgid "Your proposal was sent to the nonprofit."
+msgstr "ሐሳብዎ ለለትርፍ ያልተቋቋመ ድርጅቱ ተልኳል።"
+
+#: apps/proposals/views.py
+msgid "You are signed up."
+msgstr "ተመዝግበዋል።"
+
+#: apps/proposals/views.py
+msgid "Thank you. This day is hidden while staff look at it."
+msgstr "እናመሰግናለን። ሠራተኞቹ እስኪመለከቱት ይህ ቀን ተደብቋል።"

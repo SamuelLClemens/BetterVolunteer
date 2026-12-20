@@ -1,0 +1,800 @@
+#
+msgid ""
+msgstr ""
+"Language: am\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/benefits/admin.py
+msgid "Approve the selected offers that wait for staff"
+msgstr "ለሠራተኞች የሚጠብቁትን የተመረጡ ቅናሾች አጽድቅ"
+
+#: apps/benefits/admin.py
+msgid "Decline the selected offers that wait for staff"
+msgstr "ለሠራተኞች የሚጠብቁትን የተመረጡ ቅናሾች ውድቅ አድርግ"
+
+#: apps/benefits/forms.py
+msgid "What kind of offer is it?"
+msgstr "ምን ዓይነት ቅናሽ ነው?"
+
+#: apps/benefits/forms.py
+msgid "Title"
+msgstr "ርዕስ"
+
+#: apps/benefits/forms.py
+msgid "What a member reads first, for example: Free coffee and a pastry."
+msgstr "አባል መጀመሪያ የሚያነበው፤ ለምሳሌ፦ ነጻ ቡና እና ኬክ።"
+
+#: apps/benefits/forms.py
+msgid "How many units do you give?"
+msgstr "ስንት ክፍል ይሰጣሉ?"
+
+#: apps/benefits/forms.py
+msgid "One unit goes to one member. Units are released a little each day, so they last the whole time."
+msgstr "አንድ ክፍል ለአንድ አባል ይሄዳል። ክፍሎች በየቀኑ ትንሽ ትንሽ ይለቀቃሉ፤ ስለዚህ ሙሉ ጊዜው ይቆያሉ።"
+
+#: apps/benefits/forms.py
+msgid "Value of one unit"
+msgstr "የአንድ ክፍል ዋጋ"
+
+#: apps/benefits/forms.py
+msgid "What one unit is worth to a member, in your currency."
+msgstr "አንድ ክፍል ለአባል በገንዘብዎ ምን ዋጋ እንዳለው።"
+
+#: apps/benefits/forms.py
+msgid "Where is it for?"
+msgstr "ለማን ነው?"
+
+#: apps/benefits/forms.py
+msgid "Who may claim it?"
+msgstr "ማን ሊጠይቀው ይችላል?"
+
+#: apps/benefits/forms.py
+msgid "What do you sell?"
+msgstr "ምን ይሸጣሉ?"
+
+#: apps/benefits/forms.py
+msgid "Members who claimed offers like this one see it earlier."
+msgstr "ይህን የመሰሉ ቅናሾችን የጠየቁ አባላት ቀድመው ያዩታል።"
+
+#: apps/benefits/forms.py
+msgid "First day"
+msgstr "የመጀመሪያ ቀን"
+
+#: apps/benefits/forms.py
+msgid "Last day"
+msgstr "የመጨረሻ ቀን"
+
+#: apps/benefits/forms.py
+msgid "The offer ends at the end of this day."
+msgstr "ቅናሹ የሚያበቃው በዚህ ቀን መጨረሻ ነው።"
+
+#: apps/benefits/forms.py
+msgid "Use by"
+msgstr "የመጠቀሚያ ጊዜ"
+
+#: apps/benefits/forms.py
+msgid "The last day a member can use a unit they claimed. Leave it empty to use the last day of the offer."
+msgstr "አንድ አባል የጠየቀውን ክፍል መጠቀም የሚችልበት የመጨረሻ ቀን። ባዶ ከተተወ የቅናሹ የመጨረሻ ቀን ይሆናል።"
+
+#: apps/benefits/forms.py
+msgid "Most units for one member"
+msgstr "ለአንድ አባል ከፍተኛው ክፍሎች ብዛት"
+
+#: apps/benefits/forms.py
+msgid "Terms"
+msgstr "ውሎች"
+
+#: apps/benefits/forms.py
+msgid "Shown with every unit: what is included, what is not, and how to use it. Members see this exactly as you write it."
+msgstr "ከእያንዳንዱ ክፍል ጋር የሚታየው፦ ምን እንደተካተተ፣ ምን እንዳልተካተተና እንዴት እንደሚጠቀሙበት። አባላት ያስገቡትን በትክክል ያዩታል።"
+
+#: apps/benefits/forms.py
+msgid "Anywhere in the country"
+msgstr "በመላው አገር"
+
+#: apps/benefits/forms.py
+msgid "Every Active member"
+msgstr "ንቁ የሆኑ ሁሉም አባላት"
+
+#: apps/benefits/forms.py
+msgid "Level %(number)s (%(fruit)s) and up"
+msgstr "ደረጃ %(number)s (%(fruit)s) እና ከዚያ በላይ"
+
+#: apps/benefits/models.py
+msgid "Discount"
+msgstr "ቅናሽ"
+
+#: apps/benefits/models.py
+msgid "Item"
+msgstr "ዕቃ"
+
+#: apps/benefits/models.py
+msgid "Service"
+msgstr "አገልግሎት"
+
+#: apps/benefits/models.py
+msgid "Room night"
+msgstr "የሆቴል ክፍል ለአንድ ሌሊት"
+
+#: apps/benefits/models.py
+msgid "Flight or upgrade"
+msgstr "በረራ ወይም ማሻሻያ"
+
+#: apps/benefits/models.py
+msgid "Sponsored volunteer day"
+msgstr "የተደገፈ የበጎ ፈቃድ ቀን"
+
+#: apps/benefits/models.py
+msgid "Gift card"
+msgstr "የስጦታ ካርድ"
+
+#: apps/benefits/models.py
+msgid "Draft"
+msgstr "ረቂቅ"
+
+#: apps/benefits/models.py
+msgid "Waiting for staff"
+msgstr "ሠራተኞችን በመጠበቅ ላይ"
+
+#: apps/benefits/models.py
+msgid "Approved"
+msgstr "ጸድቋል"
+
+#: apps/benefits/models.py
+msgid "Not approved"
+msgstr "አልጸደቀም"
+
+#: apps/benefits/models.py
+msgid "Withdrawn"
+msgstr "ተሰርዟል"
+
+#: apps/benefits/models.py
+msgid "Not released yet"
+msgstr "ገና አልተለቀቀም"
+
+#: apps/benefits/models.py
+msgid "Released, free"
+msgstr "ተለቋል፤ ነጻ"
+
+#: apps/benefits/models.py
+msgid "Held for a member"
+msgstr "ለአባል ተይዟል"
+
+#: apps/benefits/models.py
+msgid "Claimed"
+msgstr "ተጠይቋል"
+
+#: apps/benefits/models.py
+msgid "Used"
+msgstr "ጥቅም ላይ ውሏል"
+
+#: apps/benefits/models.py
+msgid "Donated"
+msgstr "ተለግሷል"
+
+#: apps/benefits/models.py
+msgid "Returned to the business"
+msgstr "ለንግዱ ተመልሷል"
+
+#: apps/benefits/models.py
+msgid "Held for you"
+msgstr "ለእርስዎ ተይዟል"
+
+#: apps/benefits/models.py
+msgid "Expired"
+msgstr "ጊዜው ያለፈበት"
+
+#: apps/benefits/models.py
+msgid "Given to a member"
+msgstr "ለአባል ተሰጥቷል"
+
+#: apps/benefits/models.py
+msgid "Went back to the business"
+msgstr "ወደ ንግዱ ተመልሷል"
+
+#: apps/benefits/models.py
+msgid "Released"
+msgstr "ተለቋል"
+
+#: apps/benefits/partner.py
+msgid "Owners and admins nominate members. Ask one of them."
+msgstr "ባለቤቶችና አስተዳዳሪዎች አባላትን ይሾማሉ። ከእነሱ አንዱን ይጠይቁ።"
+
+#: apps/benefits/partner.py
+msgid "Request sent. If a member uses that address, they will see it on their Rewards page and choose whether to accept."
+msgstr "ጥያቄው ተልኳል። አንድ አባል ያንን አድራሻ ከተጠቀመ በሽልማቶች ገጹ ላይ ያያል፤ መቀበል ወይም አለመቀበል የእሱ ምርጫ ነው።"
+
+#: apps/benefits/partner.py
+msgid "Owners and admins end a nomination."
+msgstr "ባለቤቶችና አስተዳዳሪዎች ሹመትን ያቆማሉ።"
+
+#: apps/benefits/partner.py
+msgid "Ended. This member no longer has first access through you."
+msgstr "ተጠናቋል። ይህ አባል ከእርስዎ በኩል ቀዳሚ መዳረሻ አይኖረውም።"
+
+#: apps/benefits/pool_models.py
+msgid "Waiting for the member"
+msgstr "ከአባሉ መልስ በመጠበቅ ላይ"
+
+#: apps/benefits/pool_models.py
+msgid "Accepted"
+msgstr "ተቀባይነት አግኝቷል"
+
+#: apps/benefits/pool_models.py
+msgid "Declined by the member"
+msgstr "አባሉ ውድቅ አድርጎታል"
+
+#: apps/benefits/pool_models.py
+msgid "Ended by the partner"
+msgstr "በአጋሩ ተጠናቋል"
+
+#: apps/benefits/pool_models.py
+msgid "Only a nonprofit can be a referral partner."
+msgstr "የአጋር ድርጅት ሊሆን የሚችለው ድርጅት ብቻ ነው።"
+
+#: apps/benefits/referral.py
+msgid "Type the member's email address, for example name@example.com."
+msgstr "የአባሉን ኢሜይል አድራሻ ይጻፉ፤ ለምሳሌ name@example.com።"
+
+#: apps/benefits/referral.py
+msgid "You have many requests waiting for an answer. Wait for some to be answered."
+msgstr "ምላሽ የሚጠብቁ ብዙ ጥያቄዎች አሉዎት። አንዳንዶቹ ምላሽ እስኪያገኙ ይጠብቁ።"
+
+#: apps/benefits/referral.py
+msgid "That request is no longer waiting for an answer."
+msgstr "ያ ጥያቄ ከእንግዲህ ምላሽ እየጠበቀ አይደለም።"
+
+#: apps/benefits/referral.py
+msgid "A member"
+msgstr "አንድ አባል"
+
+#: apps/benefits/team.py
+msgid "Owners and admins of an approved business list offers. Ask one of them, or wait until your business is approved."
+msgstr "ጸድቆ የተዘረዘረ ንግድ ባለቤቶችና አስተዳዳሪዎች ቅናሾችን ይዘረዝራሉ። ከእነሱ አንዱን ይጠይቁ፤ ወይም ንግድዎ እስኪጸድቅ ይጠብቁ።"
+
+#: apps/benefits/team.py
+msgid "Sent to staff: %(title)s. It shows to members once staff approve it."
+msgstr "ለሠራተኞች ተልኳል፦ %(title)s። ሠራተኞች ካጸደቁት በኋላ ለአባላት ይታያል።"
+
+#: apps/benefits/team.py
+msgid "Owners and admins take an offer back."
+msgstr "ባለቤቶችና አስተዳዳሪዎች ቅናሽን ይመልሳሉ።"
+
+#: apps/benefits/team.py
+msgid "Withdrawn: %(title)s. Nothing more is released; units already held or claimed stay valid."
+msgstr "ተነስቷል፦ %(title)s። ከዚያ በኋላ ምንም አይለቀቅም፤ አስቀድመው የተያዙ ወይም የተጠየቁ ክፍሎች ግን ትክክል ሆነው ይቀጥላሉ።"
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "After that it goes back to the pool."
+msgstr "ከዚያ በኋላ ወደ ገንዳው ይመለሳል።"
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Kind"
+msgstr "ዓይነት"
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Value"
+msgstr "እሴት"
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Claim it for yourself, or donate it: a donated benefit goes to the Community Pool for another member."
+msgstr "ለራስዎ ይጠይቁት ወይም ይለግሱት፤ የተለገሰ ጥቅም ለሌላ አባል ወደ ማኅበረሰብ ገንዳው ይሄዳል።"
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Claim"
+msgstr "ጠይቅ"
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Donate"
+msgstr "ለግሱ"
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Close"
+msgstr "ዝጋ"
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Held until %(time)s"
+msgstr "እስከ %(time)s ተይዟል"
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Value <bdi>%(value)s</bdi>"
+msgstr "ዋጋ <bdi>%(value)s</bdi>"
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Held for you until %(time)s"
+msgstr "እስከ %(time)s ለእርስዎ ተይዟል"
+
+#: apps/benefits/templates/benefits/_donations.html
+msgid "Your donations"
+msgstr "የእርስዎ ልገሳዎች"
+
+#: apps/benefits/templates/benefits/_donations.html
+msgid "Your donation helped a member."
+msgid_plural "Your donations helped %(counter)s members."
+msgstr[0] "ልገሳዎ አንድ አባልን ረድቷል።"
+msgstr[1] "ልገሳዎ %(counter)s አባላትን ረድቷል።"
+
+#: apps/benefits/templates/benefits/_donations.html
+msgid "%(counter)s donated benefit was given to a member who has not claimed it yet."
+msgid_plural "%(counter)s donated benefits were given to members who have not claimed them yet."
+msgstr[0] "%(counter)s የተለገሰ ጥቅም ገና ያልጠየቀ ለአባል ተሰጥቷል።"
+msgstr[1] "%(counter)s የተለገሱ ጥቅሞች ገና ላልጠየቁ አባላት ተሰጥተዋል።"
+
+#: apps/benefits/templates/benefits/_donations.html
+msgid "%(counter)s donated benefit is waiting in the Community Pool."
+msgid_plural "%(counter)s donated benefits are waiting in the Community Pool."
+msgstr[0] "%(counter)s የተለገሰ ጥቅም በማኅበረሰብ ገንዳው ውስጥ እየጠበቀ ነው።"
+msgstr[1] "%(counter)s የተለገሱ ጥቅሞች በማኅበረሰብ ገንዳው ውስጥ እየጠበቁ ናቸው።"
+
+#: apps/benefits/templates/benefits/_donations.html
+msgid "%(counter)s donated benefit was not used before its offer ended, so it went back to the business."
+msgid_plural "%(counter)s donated benefits were not used before their offers ended, so they went back to the businesses."
+msgstr[0] "%(counter)s የተለገሰ ጥቅም ቅናሹ ከማለቁ በፊት ጥቅም ላይ ስላልዋለ ወደ ንግዱ ተመልሷል።"
+msgstr[1] "%(counter)s የተለገሱ ጥቅሞች ቅናሾቹ ከማለቃቸው በፊት ጥቅም ላይ ስላልዋሉ ወደ ንግዶቹ ተመልሰዋል።"
+
+#: apps/benefits/templates/benefits/_for_you.html
+msgid "For you"
+msgstr "ለእርስዎ"
+
+#: apps/benefits/templates/benefits/_for_you.html
+msgid "Ready to use"
+msgstr "ለመጠቀም ዝግጁ"
+
+#: apps/benefits/templates/benefits/_for_you.html
+msgid "Show the voucher"
+msgstr "ቫውቸሩን አሳይ"
+
+#: apps/benefits/templates/benefits/_for_you.html
+msgid "See the offers"
+msgstr "ቅናሾቹን ይመልከቱ"
+
+#: apps/benefits/templates/benefits/_for_you.html
+msgid "You are all caught up. New offers appear here as businesses add them."
+msgstr "ሁሉንም አይተዋል። አዲስ ቅናሾች ንግዶች ሲጨምሩ እዚህ ይታያሉ።"
+
+#: apps/benefits/templates/benefits/_for_you.html
+msgid "Find a volunteer day"
+msgstr "የበጎ ፈቃደኝነት ቀን ፈልግ"
+
+#: apps/benefits/templates/benefits/_for_you.html
+msgid "Show this at the counter by %(day)s."
+msgstr "ይህን እስከ %(day)s በቆጣሪው ላይ ያሳዩ።"
+
+#: apps/benefits/templates/benefits/_for_you.html
+msgid "%(counter)s offer is open to you"
+msgid_plural "%(counter)s offers are open to you"
+msgstr[0] "%(counter)s ቅናሽ ለእርስዎ ክፍት ነው።"
+msgstr[1] "%(counter)s ቅናሾች ለእርስዎ ክፍት ናቸው።"
+
+#: apps/benefits/templates/benefits/_nominations.html
+msgid "If you accept, you have first access to benefits donated to the Community Pool for about six months, before other members. We store only the nonprofit's name and the end date, never a reason. You can say no, or stop later, and the nonprofit will not ask again."
+msgstr "ከተቀበሉ፣ ለተወሰነ ስድስት ወር ያህል በማኅበረሰብ ገንዳው ለተለገሱ ጥቅሞች ከሌሎች አባላት ቀድመው መዳረሻ ያገኛሉ። የድርጅቱን ስምና የመጨረሻ ቀን ብቻ እናስቀምጣለን፤ ምክንያት ፈጽሞ አንመዘግብም። መቀበል አይጠበቅብዎትም፤ በኋላም ማቆም ይችላሉ፤ ድርጅቱም እንደገና አይጠይቅዎትም።"
+
+#: apps/benefits/templates/benefits/_nominations.html
+msgid "Accept"
+msgstr "ተቀበል"
+
+#: apps/benefits/templates/benefits/_nominations.html
+msgid "No thanks"
+msgstr "አይ፣ አመሰግናለሁ"
+
+#: apps/benefits/templates/benefits/_nominations.html
+msgid "Stop this"
+msgstr "ይህን አቁም"
+
+#: apps/benefits/templates/benefits/_nominations.html
+msgid "%(name)s would like to nominate you"
+msgstr "%(name)s እርስዎን ማጨት ይፈልጋል"
+
+#: apps/benefits/templates/benefits/_nominations.html
+msgid "Please answer by %(day)s."
+msgstr "እባክዎ እስከ %(day)s መልስ ይስጡ።"
+
+#: apps/benefits/templates/benefits/_nominations.html
+msgid "Nominated by %(name)s"
+msgstr "በ%(name)s ተሾሙ"
+
+#: apps/benefits/templates/benefits/_nominations.html
+msgid "You have first access to the Community Pool until %(day)s."
+msgstr "እስከ %(day)s ድረስ ለማኅበረሰብ ገንዳው ቀዳሚ መዳረሻ አለዎት።"
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "Your offers"
+msgstr "የእርስዎ ቅናሾች"
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "Offers you give to Active members. Staff approve each one before any unit is released."
+msgstr "ለንቁ አባላት የሚሰጡዋቸው ቅናሾች። ማንኛውም ክፍል ከመለቀቁ በፊት ሠራተኞች እያንዳንዱን ያጸድቃሉ።"
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "Withdraw"
+msgstr "ሰርዝ"
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "You have not listed an offer yet."
+msgstr "እስካሁን ቅናሽ አልዘረዘሩም።"
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "A member shows a voucher at your counter."
+msgstr "አንድ አባል በቆጣሪዎ ቫውቸር ያሳያል።"
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "Record a voucher"
+msgstr "ቫውቸር መዝግብ"
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "List an offer"
+msgstr "ቅናሽ ዘርዝር"
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "You can list offers once we approve your business."
+msgstr "ንግድዎ ከጸደቀ በኋላ ቅናሾችን መዘርዘር ይችላሉ።"
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "Owners and admins list offers. Ask one of them if you would like your business to give one."
+msgstr "ባለቤቶችና አስተዳዳሪዎች ቅናሾችን ይዘረዝራሉ። ንግድዎ አንድ እንዲሰጥ ከፈለጉ ከእነሱ አንዱን ይጠይቁ።"
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "%(counter)s unit"
+msgid_plural "%(counter)s units"
+msgstr[0] "%(counter)s ክፍል"
+msgstr[1] "%(counter)s ክፍሎች"
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "Staff did not approve this offer: %(note)s"
+msgstr "ሠራተኞች ይህን ቅናሽ አላጸደቁም፦ %(note)s"
+
+#: apps/benefits/templates/benefits/_referral_link.html
+msgid "Nominate members for the Community Pool"
+msgstr "ለማኅበረሰብ ገንዳው አባላትን ይሾሙ"
+
+#: apps/benefits/templates/benefits/new.html
+msgid "Give Active members something that thanks them for volunteering. Staff look at every offer before a single unit is released, and members see the terms exactly as you write them."
+msgstr "ንቁ ለሆኑ አባላት በጎ ፈቃደኝነታቸውን የሚያመሰግን ነገር ይስጡ። ሠራተኞች ከአንድ ክፍል መለቀቅ በፊት እያንዳንዱን ቅናሽ ይመለከታሉ፤ አባላትም ውሎቹን እርስዎ እንደጻፉት በትክክል ያያሉ።"
+
+#: apps/benefits/templates/benefits/new.html
+msgid "The offer"
+msgstr "ቅናሹ"
+
+#: apps/benefits/templates/benefits/new.html
+msgid "Send to staff"
+msgstr "ለሠራተኞች ላክ"
+
+#: apps/benefits/templates/benefits/new.html
+msgid "Cancel"
+msgstr "ሰርዝ"
+
+#: apps/benefits/templates/benefits/new.html
+msgid "Back to your offers"
+msgstr "ወደ ቅናሾችዎ ተመለስ"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Vouchers"
+msgstr "ቫውቸሮች"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Not a valid voucher"
+msgstr "ትክክለኛ ቫውቸር አይደለም"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "This code was not recognised. Check that the whole link or code was copied, or ask the member to open their voucher again."
+msgstr "ይህ ኮድ አልታወቀም። ሙሉው አገናኝ ወይም ኮድ በትክክል መገልበጡን ያረጋግጡ፤ ወይም አባሉ ቫውቸሩን እንደገና እንዲከፍት ይጠይቁ።"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Valid voucher"
+msgstr "ትክክለኛ ቫውቸር"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Record as used"
+msgstr "እንደዋለ ይመዝግቡ"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Your own voucher"
+msgstr "የእራስዎ ቫውቸር"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "You cannot record your own voucher."
+msgstr "የራስዎን ቫውቸር መመዝገብ አይችሉም።"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Already used"
+msgstr "አስቀድሞ ጥቅም ላይ ውሏል"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "This voucher was already used. Nothing was recorded."
+msgstr "ይህ ቫውቸር አስቀድሞ ጥቅም ላይ ውሏል። ምንም አልተመዘገበም።"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Ended"
+msgstr "ያለቀ"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "This voucher is past its use-by time. Nothing was recorded."
+msgstr "የዚህ ቫውቸር የመጠቀሚያ ጊዜ አልፎበታል። ምንም አልተመዘገበም።"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Voucher code or link"
+msgstr "የቫውቸር ኮድ ወይም አገናኝ"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Or open the member's QR code with your phone's camera while you are signed in here."
+msgstr "ወይም እርስዎ በዚህ ገብተው ሳሉ የአባሉን የQR ኮድ በስልክዎ ካሜራ ይቃኙ።"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Check the voucher"
+msgstr "ቫውቸሩን ያረጋግጡ"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Give this to the member, then record it. Valid until %(day)s."
+msgstr "ይህን ለአባሉ ይስጡ፤ ከዚያ ይመዝግቡት። እስከ %(day)s ድረስ ያገለግላል።"
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "Nominate members"
+msgstr "አባላትን ይሾሙ"
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "A member you nominate, and who accepts, has first access to benefits donated to the Community Pool for about six months. We store only your nonprofit, the member's name once they accept, and the end date. We never ask for a reason and never keep one."
+msgstr "እርስዎ የሾሙት አባል ተቀብሎ ከሆነ ለማኅበረሰብ ገንዳው የተለገሱ ጥቅሞች ለስድስት ወር ያህል ቀዳሚ መዳረሻ አለው። የምናስቀምጠው የድርጅትዎን ስም፣ አባሉ ከተቀበለ ስሙን እና የመጨረሻ ቀኑን ብቻ ነው። ምክንያት ፈጽሞ አንጠይቅም አንመዘግብምም።"
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "Nominate a member"
+msgstr "አንድ አባል ሹም"
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "The member's email address"
+msgstr "የአባሉ ኢሜይል አድራሻ"
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "Only a member can accept, and only with their own consent. We do not tell you whether an address belongs to a member."
+msgstr "አባል ብቻ ሊቀበል ይችላል፤ የራሱ ፈቃድ ሲኖረው ብቻ። አድራሻ የአባል መሆኑን አንነግርዎትም።"
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "Send the request"
+msgstr "ጥያቄውን ላክ"
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "Members who accepted"
+msgstr "የተቀበሉ አባላት"
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "End"
+msgstr "መጨረሻ"
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "No member has accepted a nomination from you yet."
+msgstr "እስካሁን ማንም አባል ከእርስዎ ሹመት አልተቀበለም።"
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "Back to the volunteer list"
+msgstr "ወደ የበጎ ፈቃደኞች ዝርዝር ተመለስ"
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "First access until %(day)s"
+msgstr "እስከ %(day)s ድረስ ቀዳሚ መዳረሻ"
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "%(counter)s request is waiting for an answer."
+msgid_plural "%(counter)s requests are waiting for an answer."
+msgstr[0] "%(counter)s ጥያቄ ምላሽ በመጠበቅ ላይ ነው።"
+msgstr[1] "%(counter)s ጥያቄዎች ምላሽ በመጠበቅ ላይ ናቸው።"
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "Voucher"
+msgstr "ቫውቸር"
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "Show this voucher at the counter."
+msgstr "ይህን ቫውቸር በቆጣሪው ያሳዩ።"
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "QR code of the voucher"
+msgstr "የቫውቸሩ QR ኮድ"
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "Show the code instead"
+msgstr "በምትኩ ኮዱን ያሳዩ"
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "The cashier can paste this code on the redeem page."
+msgstr "ገንዘብ ተቀባዩ ይህን ኮድ በመቤዠት ገጹ ላይ መለጠፍ ይችላል።"
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "This voucher was recorded as used. It cannot be used again."
+msgstr "ይህ ቫውቸር ጥቅም ላይ እንደዋለ ተመዝግቧል። ዳግም መጠቀም አይቻልም።"
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "This voucher is past its use-by time, so it went back to the business."
+msgstr "የዚህ ቫውቸር የመጠቀሚያ ጊዜ አልፎበታል፤ ስለዚህ ወደ ንግዱ ተመልሷል።"
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "Back to Rewards"
+msgstr "ወደ ሽልማቶች ተመለስ"
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "Show this at the counter by %(day)s. It works once: the business records it and it cannot be used again."
+msgstr "ይህን እስከ %(day)s በቆጣሪው ያሳዩ። አንድ ጊዜ ብቻ ይሰራል፦ ንግዱ ይመዘግበዋል፤ ዳግም መጠቀም አይቻልም።"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Offers for you"
+msgstr "ለእርስዎ ቅናሾች"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Offers from businesses that thank Active members. Open one to see the terms, then claim it."
+msgstr "ንቁ አባላትን ከሚያመሰግኑ ንግዶች የሚመጡ ቅናሾች። ውሎቹን ለማየት አንዱን ይክፈቱ፤ ከዚያ ይጠይቁት።"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Rewards"
+msgstr "ሽልማቶች"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Businesses give these to Active members. Open one to see the terms, then claim it."
+msgstr "ንግዶች እነዚህን ለንቁ አባላት ይሰጣሉ። ውሎቹን ለማየት አንዱን ይክፈቱ፤ ከዚያ ይጠይቁት።"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "These are kept for you. Claim one before the time shown, or it goes to someone else."
+msgstr "እነዚህ ለእርስዎ ተይዘዋል። ከሚታየው ጊዜ በፊት አንዱን ይጠይቁ፤ አለዚያ ለሌላ ሰው ይሄዳል።"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "More offers for you"
+msgstr "ለእርስዎ ተጨማሪ ቅናሾች"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Open to you"
+msgstr "ለእርስዎ ክፍት"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Offers open when you are Active"
+msgstr "ንቁ ሲሆኑ የሚከፈቱ ቅናሾች"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Your hours are being checked"
+msgstr "ሰዓቶችዎ በመረጋገጥ ላይ ናቸው"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Some of your hours are being checked. Offers wait until a person has looked at them."
+msgstr "ከሰዓቶችዎ አንዳንዶቹ በመረጋገጥ ላይ ናቸው። ቅናሾች አንድ ሰው እስኪመለከታቸው ድረስ ይጠብቃሉ።"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "You have used this month's claims"
+msgstr "የዚህ ወር ጥያቄዎችዎን ተጠቅመዋል"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "You have claimed as many offers as your level allows this month. They start again on the 1st."
+msgstr "በዚህ ወር ደረጃዎ በሚፈቅደው ልክ ቅናሾችን ጠይቀዋል። በ1ኛው ቀን እንደገና ይጀምራሉ።"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Higher levels can claim more each month."
+msgstr "ከፍተኛ ደረጃዎች በየወሩ ብዙ መጠየቅ ይችላሉ።"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "No offer fits you right now"
+msgstr "አሁን የሚስማማዎ ቅናሽ የለም"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Businesses add offers all the time. New ones appear here, so look again soon."
+msgstr "ንግዶች ቅናሾችን ሁል ጊዜ ይጨምራሉ። አዳዲሶች እዚህ ስለሚታዩ ብዙም ሳይቆዩ እንደገና ይመልከቱ።"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Showing the %(counter)s offers that suit you best."
+msgstr "ለእርስዎ በጣም የሚስማሙትን %(counter)s ቅናሾች በማሳየት ላይ።"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Offers are for Active members: %(hours)s verified volunteer hours in the last %(days)s days. Every verified hour counts."
+msgstr "ቅናሾች ለንቁ አባላት ነው፤ ባለፉት %(days)s ቀናት ውስጥ %(hours)s የተረጋገጡ የበጎ ፈቃድ ሰዓቶች። እያንዳንዱ የተረጋገጠ ሰዓት ይቆጠራል።"
+
+#: apps/benefits/voucher.py
+msgid "Only people on the team of the business that gave this voucher can record it."
+msgstr "ይህን ቫውቸር የሰጠው የንግዱ ቡድን አባላት ብቻ ሊመዘግቡት ይችላሉ።"
+
+#: apps/benefits/voucher.py
+msgid "This voucher is not valid. Nothing was recorded."
+msgstr "ይህ ቫውቸር ትክክል አይደለም። ምንም አልተመዘገበም።"
+
+#: apps/benefits/voucherviews.py
+msgid "Recorded as used: %(title)s."
+msgstr "ጥቅም ላይ እንደዋለ ተመዝግቧል፦ %(title)s።"
+
+#: apps/benefits/wall.py
+msgid "Offers are closed at the moment."
+msgstr "ቅናሾች አሁን ተዘግተዋል።"
+
+#: apps/benefits/wall.py
+msgid "This offer has ended, or has not started yet."
+msgstr "ይህ ቅናሽ አብቅቷል፤ ወይም እስካሁን አልጀመረም።"
+
+#: apps/benefits/wall.py
+msgid "Offers are for Active members: %(hours)s verified volunteer hours in the last %(days)s days."
+msgstr "ቅናሾች ለንቁ አባላት ናቸው፤ ባለፉት %(days)s ቀናት ውስጥ %(hours)s የተረጋገጡ የበጎ ፈቃድ ሰዓቶች።"
+
+#: apps/benefits/wall.py
+msgid "This offer is for members at level %(level)s."
+msgstr "ይህ ቅናሽ ለደረጃ %(level)s አባላት ነው።"
+
+#: apps/benefits/wall.py
+msgid "This offer opens at level %(level)s."
+msgstr "ይህ ቅናሽ የሚከፈተው በደረጃ %(level)s ነው።"
+
+#: apps/benefits/wall.py
+msgid "This offer is for members in another area."
+msgstr "ይህ ቅናሽ ለሌላ አካባቢ አባላት ነው።"
+
+#: apps/benefits/wall.py
+msgid "You work for this business, so its offers are not for you."
+msgstr "ለዚህ ንግድ ይሰራሉ፤ ስለዚህ ቅናሾቹ ለእርስዎ አይደሉም።"
+
+#: apps/benefits/wall.py
+msgid "Benefits-safe mode is on, so gift cards are not offered to you."
+msgstr "የጥቅሞች ደህንነት ሁነታ በርቷል፤ ስለዚህ የስጦታ ካርዶች ለእርስዎ አይቀርቡም።"
+
+#: apps/benefits/wall.py
+msgid "This offer opens for your level a little later. Higher levels see new offers first."
+msgstr "ይህ ቅናሽ ለደረጃዎ ትንሽ ቆይቶ ይከፈታል። ከፍተኛ ደረጃዎች አዳዲስ ቅናሾችን ቀድመው ያያሉ።"
+
+#: apps/benefits/wall.py
+msgid "You have already claimed as many of this offer as it allows."
+msgstr "ቅናሹ በሚፈቅደው ልክ ይህን ቅናሽ አስቀድመው ጠይቀዋል።"
+
+#: apps/benefits/wall.py
+msgid "You have reached this year's limit for gift cards."
+msgstr "ለዚህ ዓመት የስጦታ ካርዶች የሚፈቀደውን ገደብ ደርሰዋል።"
+
+#: apps/benefits/wall.py
+msgid "Every unit of this offer has been claimed."
+msgstr "የዚህ ቅናሽ ክፍሎች ሁሉ ተጠይቀዋል።"
+
+#: apps/benefits/wall.py
+msgid "This offer is not open to members under 18."
+msgstr "ይህ ቅናሽ ከ18 ዓመት በታች ላሉ አባላት ክፍት አይደለም።"
+
+#: apps/benefits/wall.py
+msgid "Claim this one from its own page, where you pick the size."
+msgstr "ይህን ከራሱ ገጽ ይጠይቁ፤ እዚያ መጠኑን ይመርጣሉ።"
+
+#: apps/benefits/wall.py
+msgid "The time to claim the unit held for you has passed."
+msgstr "ለእርስዎ የተያዘውን ክፍል ለመጠየቅ የተሰጠው ጊዜ አልፏል።"
+
+#: apps/benefits/wall.py
+msgid "That unit is not held for you."
+msgstr "ያ ክፍል ለእርስዎ አልተያዘም።"
+
+#: apps/benefits/wall.py
+msgid "Donating is closed at the moment."
+msgstr "ልገሳ አሁን ተዘግቷል።"
+
+#: apps/benefits/wall.py
+msgid "Every unit left was donated by you."
+msgstr "የቀሩት ክፍሎች ሁሉ በእርስዎ ተለግሰዋል።"
+
+#: apps/benefits/wall.py
+msgid "Something stopped this claim. Nothing was claimed."
+msgstr "ይህን ጥያቄ የሚያቆም ነገር ተፈጠረ። ምንም አልተጠየቀም።"
+
+#: apps/benefits/wall.py
+msgid "We could not claim %(offer)s at %(business)s. %(why)s"
+msgstr "%(offer)s በ%(business)s መጠየቅ አልተቻለም። %(why)s"
+
+#: apps/benefits/wall.py
+msgid "Claimed: %(offer)s at %(business)s. Show it at the counter by %(day)s."
+msgstr "ተጠይቋል፦ %(offer)s በ%(business)s። እስከ %(day)s ድረስ በቆጣሪው ያሳዩት።"
+
+#: apps/benefits/wall.py
+msgid "Donated: %(offer)s at %(business)s. It goes to the Community Pool for another member. Thank you."
+msgstr "ተለግሷል፦ %(offer)s በ%(business)s። ለሌላ አባል ወደ ማኅበረሰብ ገንዳው ይሄዳል። እናመሰግናለን።"
+
+#: apps/benefits/wall.py
+msgid "We could not donate %(offer)s at %(business)s. %(why)s"
+msgstr "%(offer)s በ%(business)s መለገስ አልተቻለም። %(why)s"
+
+#: apps/benefits/wall.py
+msgid "Accepted. You have first access to the Community Pool until %(day)s. You can stop this here at any time."
+msgstr "ተቀብለዋል። እስከ %(day)s ድረስ ለማኅበረሰብ ገንዳው ቀዳሚ መዳረሻ አለዎት። ይህን በማንኛውም ጊዜ እዚህ ማቆም ይችላሉ።"
+
+#: apps/benefits/wall.py
+msgid "Declined. %(partner)s will not ask again."
+msgstr "ውድቅ ተደርጓል። %(partner)s ዳግም አይጠይቅም።"
+
+#: apps/benefits/wall.py
+msgid "Stopped. You no longer have first access to the Community Pool, and %(partner)s will not ask again."
+msgstr "ቆሟል። ከእንግዲህ ለማኅበረሰብ ገንዳው ቀዳሚ መዳረሻ የለዎትም፤ %(partner)s ዳግም አይጠይቅም።"

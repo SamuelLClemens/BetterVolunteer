@@ -1,0 +1,610 @@
+#
+msgid ""
+msgstr ""
+"Language: tl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/belonging/calm.py
+msgid "Your recap"
+msgstr "Ang inyong recap"
+
+#: apps/belonging/calm.py
+msgid "You volunteered with %(org)s: %(day)s."
+msgstr "Nakasama ninyo ang %(org)s: %(day)s."
+
+#: apps/belonging/calm.py
+msgid "A connection's recap"
+msgstr "Recap ng isang kakonekta"
+
+#: apps/belonging/calm.py
+msgid "%(name)s volunteered with %(org)s: %(day)s."
+msgstr "Nakasama ng %(name)s ang %(org)s: %(day)s."
+
+#: apps/belonging/calm.py
+msgid "A connection"
+msgstr "Isang kakonekta"
+
+#: apps/belonging/calm.py
+msgid "A connection's memory"
+msgstr "Alaala ng isang kakonekta"
+
+#: apps/belonging/calm.py
+msgid "%(name)s shared a memory: %(snippet)s"
+msgstr "Nagbahagi ang %(name)s ng alaala: %(snippet)s"
+
+#: apps/belonging/calm.py
+msgid "News"
+msgstr "Balita"
+
+#: apps/belonging/calm.py
+msgid "The team at %(org)s reports: %(number)d %(what)s (%(day)s)."
+msgstr "Nag-ulat ang koponan ng %(org)s: %(number)d %(what)s (%(day)s)."
+
+#: apps/belonging/calm.py
+msgid "%(org)s posted a volunteer day: %(day)s."
+msgstr "Naglathala ang %(org)s ng araw ng pagboboluntaryo: %(day)s."
+
+#: apps/belonging/chat.py
+msgid "This chat is not available to you."
+msgstr "Hindi available sa inyo ang chat na ito."
+
+#: apps/belonging/chat.py
+msgid "The chat has not opened yet."
+msgstr "Hindi pa nagbubukas ang chat."
+
+#: apps/belonging/chat.py
+msgid "This chat has closed."
+msgstr "Sarado na ang chat na ito."
+
+#: apps/belonging/chat.py
+msgid "The day has ended, so the chat is read only."
+msgstr "Natapos na ang araw, kaya basahin lamang ang chat."
+
+#: apps/belonging/chat.py
+msgid "Write a message first."
+msgstr "Sumulat muna ng mensahe."
+
+#: apps/belonging/chat.py
+msgid "A message has at most %(count)d characters."
+msgstr "Hanggang %(count)d karakter lamang ang maaari sa isang mensahe."
+
+#: apps/belonging/chat.py
+msgid "Links cannot be posted here. Ask the nonprofit to share them."
+msgstr "Hindi maaaring mag-post ng link dito. Hilingin sa nonprofit na ibahagi ang mga ito."
+
+#: apps/belonging/chat.py
+msgid "You have written a lot in the last hour. Try again in a while."
+msgstr "Marami na po kayong naisulat sa nakalipas na oras. Subukan muli mamaya."
+
+#: apps/belonging/chat.py
+msgid "You cannot do this for that message."
+msgstr "Hindi ninyo maaaring gawin ito sa mensaheng iyon."
+
+#: apps/belonging/chat.py
+msgid "Choose a reason."
+msgstr "Pumili ng dahilan."
+
+#: apps/belonging/chatviews.py
+msgid "A member"
+msgstr "Isang miyembro"
+
+#: apps/belonging/chatviews.py
+msgid "Thank you. Our team will look at it."
+msgstr "Salamat. Susuriin ito ng aming koponan."
+
+#: apps/belonging/chatviews.py
+msgid "Done. You will not see their messages, and they are not told."
+msgstr "Tapos na. Hindi na ninyo makikita ang kanilang mga mensahe, at hindi sila aabisuhan."
+
+#: apps/belonging/follows.py
+msgid "Following is switched off."
+msgstr "Naka-patay ang pagsunod."
+
+#: apps/belonging/follows.py
+msgid "This nonprofit cannot be followed."
+msgstr "Hindi maaaring sundan ang nonprofit na ito."
+
+#: apps/belonging/followviews.py
+msgid "You follow %(name)s. What it shares shows in your calm list."
+msgstr "Sinusundan ninyo ang %(name)s. Ang ibinabahagi nito ay lumalabas sa inyong kalmadong listahan."
+
+#: apps/belonging/followviews.py
+msgid "You stopped following %(name)s."
+msgstr "Tumigil na kayo sa pagsunod sa %(name)s."
+
+#: apps/belonging/followviews.py
+msgid "Done. Connections who chose the same can see how many connections are going to a day."
+msgstr "Tapos na. Makikita ng mga kakonektang pumili rin nito kung ilan sa mga kakonekta ang pupunta sa isang araw."
+
+#: apps/belonging/followviews.py
+msgid "Done. Nobody sees which days you are going to."
+msgstr "Tapos na. Walang nakakakita kung aling mga araw ang pupuntahan ninyo."
+
+#: apps/belonging/kudos.py
+msgid "You cannot send kudos to this person for this day."
+msgstr "Hindi ninyo maipapadala ang kudos sa taong ito para sa araw na ito."
+
+#: apps/belonging/kudos.py
+msgid "Kudos are switched off."
+msgstr "Naka-patay ang kudos."
+
+#: apps/belonging/kudos.py
+msgid "Choose one kind of kudos from the list."
+msgstr "Pumili ng isang uri ng kudos mula sa listahan."
+
+#: apps/belonging/kudos.py
+msgid "You already sent kudos to this person for this day."
+msgstr "Naipadala na ninyo ang kudos sa taong ito para sa araw na ito."
+
+#: apps/belonging/outcomes.py
+msgid "Recaps are switched off."
+msgstr "Naka-patay ang mga recap."
+
+#: apps/belonging/outcomes.py
+msgid "Only the owners, admins and coordinators of the nonprofit can do this."
+msgstr "Ang mga owner, admin at coordinator lamang ng nonprofit ang maaaring gumawa nito."
+
+#: apps/belonging/outcomes.py
+msgid "You can add what a day came to once the day has ended."
+msgstr "Maidaragdag ninyo kung ano ang naging resulta ng araw kapag natapos na ito."
+
+#: apps/belonging/outcomes.py
+msgid "Say what the number counts, for example: meals packed."
+msgstr "Sabihin kung ano ang binibilang ng numero, halimbawa: mga pagkaing naimpake."
+
+#: apps/belonging/outcomes.py
+msgid "What the number counts has at most %(count)d characters."
+msgstr "Hanggang %(count)d karakter lamang ang maaari para sa binibilang ng numero."
+
+#: apps/belonging/outcomes.py
+msgid "Write words only: a web address cannot go here."
+msgstr "Mga salita lamang: hindi maaaring ilagay dito ang web address."
+
+#: apps/belonging/outcomes.py
+msgid "Enter the number with digits only."
+msgstr "Ilagay ang numero gamit ang mga digit lamang."
+
+#: apps/belonging/outcomes.py
+msgid "The number is between 1 and %(max)d."
+msgstr "Ang numero ay nasa pagitan ng 1 at %(max)d."
+
+#: apps/belonging/recappage.py
+msgid "I volunteered with %(org)s: %(day)s. Join me: %(link)s"
+msgstr "Nakasama ko ang %(org)s: %(day)s. Sumali kayo sa akin: %(link)s"
+
+#: apps/belonging/recappage.py
+msgid "A volunteer day I joined"
+msgstr "Araw ng pagboboluntaryo na sinamahan ko"
+
+#: apps/belonging/recapviews.py
+msgid "Choose who sees this recap."
+msgstr "Piliin kung sino ang makakakita ng recap na ito."
+
+#: apps/belonging/recapviews.py
+msgid "Your connections can now see this recap."
+msgstr "Makikita na ngayon ng inyong mga kakonekta ang recap na ito."
+
+#: apps/belonging/recapviews.py
+msgid "Only you can see this recap."
+msgstr "Kayo lamang ang makakakita ng recap na ito."
+
+#: apps/belonging/recapviews.py
+msgid "Kudos sent. They see the kind of kudos, not who sent it."
+msgstr "Naipadala na ang kudos. Nakikita nila ang uri ng kudos, hindi kung sino ang nagpadala."
+
+#: apps/belonging/teamviews.py
+msgid "The number was taken away."
+msgstr "Tinanggal na ang numero."
+
+#: apps/belonging/teamviews.py
+msgid "Saved. Volunteers see it in their recap."
+msgstr "Na-save. Makikita ito ng mga boluntaryo sa kanilang recap."
+
+#: apps/belonging/templates/belonging/_follow.html
+msgid "Stop following"
+msgstr "Itigil ang pagsunod"
+
+#: apps/belonging/templates/belonging/_follow.html
+msgid "Follow"
+msgstr "Sundan"
+
+#: apps/belonging/templates/belonging/_follow.html
+msgid "What this nonprofit shares appears in your calm list. It never sees who follows it."
+msgstr "Ang ibinabahagi ng nonprofit na ito ay lumalabas sa inyong kalmadong listahan. Hindi nito nakikita kailanman kung sino ang sumusunod dito."
+
+#: apps/belonging/templates/belonging/_follow.html
+msgid "You follow %(name)s."
+msgstr "Sinusundan ninyo ang %(name)s."
+
+#: apps/belonging/templates/belonging/_outcome_link.html
+msgid "Report what the day came to"
+msgstr "Iulat kung ano ang naging resulta ng araw"
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "After the day, and with others"
+msgstr "Pagkatapos ng araw, at kasama ang iba"
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "Your recap of this day is ready."
+msgstr "Handa na ang inyong recap ng araw na ito."
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "Open my recap"
+msgstr "Buksan ang aking recap"
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "The chat for this day is open to the people signed up."
+msgstr "Bukas sa mga taong nakatala ang chat para sa araw na ito."
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "The chat for this day is read only now."
+msgstr "Basahin lamang na ngayon ang chat para sa araw na ito."
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "Open the day chat"
+msgstr "Buksan ang chat ng araw"
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "Read the day chat"
+msgstr "Basahin ang chat ng araw"
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "The chat for this day opens on <bdi>%(when)s</bdi>."
+msgstr "Magbubukas ang chat para sa araw na ito sa <bdi>%(when)s</bdi>."
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "%(total)s of your connections is going to this day."
+msgid_plural "%(total)s of your connections are going to this day."
+msgstr[0] "%(total)s sa inyong mga kakonekta ang pupunta sa araw na ito."
+msgstr[1] "%(total)s sa inyong mga kakonekta ang pupunta sa araw na ito."
+
+#: apps/belonging/templates/belonging/_person.html
+msgid "Send kudos"
+msgstr "Magpadala ng kudos"
+
+#: apps/belonging/templates/belonging/_person.html
+msgid "Kudos sent: %(kind)s"
+msgstr "Naipadala ang kudos: %(kind)s"
+
+#: apps/belonging/templates/belonging/_privacy_row.html
+msgid "Recaps, following and going"
+msgstr "Mga recap, pagsunod at pagpunta"
+
+#: apps/belonging/templates/belonging/_privacy_row.html
+msgid "Recaps"
+msgstr "Mga recap"
+
+#: apps/belonging/templates/belonging/_privacy_row.html
+msgid "A recap is yours alone unless you share it with your connections. Nobody sees which days you are going to unless you turn it on. A nonprofit never sees who follows it."
+msgstr "Kayo lamang ang may hawak ng recap maliban kung ibahagi ito sa inyong mga kakonekta. Walang nakakakita kung aling mga araw ang pupuntahan ninyo maliban kung i-on ninyo ito. Hindi nakikita kailanman ng nonprofit kung sino ang sumusunod dito."
+
+#: apps/belonging/templates/belonging/calm.html
+msgid "Your calm list"
+msgstr "Ang inyong kalmadong listahan"
+
+#: apps/belonging/templates/belonging/calm.html
+msgid "What is new"
+msgstr "Ano ang bago"
+
+#: apps/belonging/templates/belonging/calm.html
+msgid "Open"
+msgstr "Buksan"
+
+#: apps/belonging/templates/belonging/calm.html
+msgid "Older items from these days are not shown."
+msgstr "Hindi ipinapakita ang mga lumang item mula sa mga araw na ito."
+
+#: apps/belonging/templates/belonging/calm.html
+msgid "You are caught up"
+msgstr "Kumpleto ka na sa mga update"
+
+#: apps/belonging/templates/belonging/calm.html
+msgid "Choose the nonprofits you follow"
+msgstr "Pumili ng mga nonprofit na sinusundan ninyo"
+
+#: apps/belonging/templates/belonging/calm.html
+msgid "What is new from your connections and the nonprofits you follow, from the last %(days)s days, newest first. There is no ranking, and the list ends."
+msgstr "Ang bago mula sa inyong mga kakonekta at mga nonprofit na sinusundan ninyo, mula sa nakalipas na %(days)s araw, pinakabago muna. Walang ranggo, at may katapusan ang listahan."
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Day chat"
+msgstr "Chat ng araw"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Messages"
+msgstr "Mga mensahe"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Report or block"
+msgstr "Iulat o harangan"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Why do you report it?"
+msgstr "Bakit ninyo ito ire-report?"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Report this message"
+msgstr "I-ulat ang mensaheng ito"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Blocking is private: this person is not told, and their messages stop appearing for you."
+msgstr "Pribado ang pagharang: hindi ito malalaman ng taong ito, at titigil ang kanilang mga mensahe sa pagpapakita sa inyo."
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Block this person"
+msgstr "Harangan ang taong ito"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "No messages yet."
+msgstr "Wala pang mensahe."
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Your message"
+msgstr "Ang iyong mensahe"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Be kind. No links, and never share a phone number or an address. Everyone signed up for this day can read it."
+msgstr "Maging magalang. Walang link, at huwag kailanman magbahagi ng numero ng telepono o address. Mababasa ito ng lahat ng nakatala sa araw na ito."
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Send"
+msgstr "Ipadala"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Back to the day"
+msgstr "Bumalik sa araw"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Only the people signed up for this day can read and write here. It opens %(hours)s hours before the day and is for the day only."
+msgstr "Ang mga taong nakatala lamang sa araw na ito ang makakabasa at makakasulat dito. Magbubukas ito %(hours)s oras bago ang araw at para sa araw lamang."
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "The chat opens on <bdi>%(when)s</bdi>."
+msgstr "Magbubukas ang chat sa <bdi>%(when)s</bdi>."
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "The day has ended, so you can read but not write. The chat closes on <bdi>%(when)s</bdi>."
+msgstr "Natapos na ang araw, kaya mababasa ninyo ngunit hindi makakasulat. Magsasara ang chat sa <bdi>%(when)s</bdi>."
+
+#: apps/belonging/templates/belonging/following.html
+msgid "Following"
+msgstr "Sinusundan"
+
+#: apps/belonging/templates/belonging/following.html
+msgid "The nonprofits you follow and who sees which days you are going to. Only you see this page."
+msgstr "Ang mga nonprofit na sinusundan ninyo at kung sino ang nakakakita kung aling mga araw ang pupuntahan ninyo. Kayo lamang ang nakakakita ng pahinang ito."
+
+#: apps/belonging/templates/belonging/following.html
+msgid "Nonprofits you follow"
+msgstr "Mga nonprofit na sinusundan ninyo"
+
+#: apps/belonging/templates/belonging/following.html
+msgid "You do not follow a nonprofit yet. Open a nonprofit's page and press Follow."
+msgstr "Wala pa kayong sinusundang nonprofit. Buksan ang pahina ng isang nonprofit at pindutin ang Sundan."
+
+#: apps/belonging/templates/belonging/following.html
+msgid "A nonprofit never sees who follows it, and never how many."
+msgstr "Hindi kailanman nakikita ng nonprofit kung sino ang sumusunod dito, at hindi rin kung ilan sila."
+
+#: apps/belonging/templates/belonging/following.html
+msgid "Going to a day"
+msgstr "Pupunta sa isang araw"
+
+#: apps/belonging/templates/belonging/following.html
+msgid "On: connections who also turned this on can see how many of their connections are going to a day. They never see names."
+msgstr "Naka-on: makikita ng mga kakonektang naka-on din ito kung ilan sa kanilang mga kakonekta ang pupunta sa isang araw. Hindi kailanman nakikita ang mga pangalan."
+
+#: apps/belonging/templates/belonging/following.html
+msgid "Off: nobody sees which days you are going to. Turn it on to see how many of your connections are going to a day, and to let them see it about you."
+msgstr "Naka-off: walang nakakakita kung aling mga araw ang pupuntahan ninyo. I-on ito upang makita kung ilan sa inyong mga kakonekta ang pupunta sa isang araw, at upang makita rin nila ito tungkol sa inyo."
+
+#: apps/belonging/templates/belonging/following.html
+msgid "Turn it off"
+msgstr "I-off ito"
+
+#: apps/belonging/templates/belonging/following.html
+msgid "Turn it on"
+msgstr "I-on ito"
+
+#: apps/belonging/templates/belonging/following.html
+msgid "Open your calm list"
+msgstr "Buksan ang inyong kalmadong listahan"
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "What the day came to"
+msgstr "Ang naging resulta ng araw"
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "You can add this once the day has ended."
+msgstr "Maidaragdag ninyo ito kapag natapos na ang araw."
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "The number"
+msgstr "Ang numero"
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "Number"
+msgstr "Numero"
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "What it counts"
+msgstr "Ang binibilang nito"
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "Words only, for example: meals packed."
+msgstr "Mga salita lamang, halimbawa: mga pagkaing naimpake."
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "Save"
+msgstr "I-save"
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "Take the number away"
+msgstr "Alisin ang numero"
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "Nothing has been reported for this day yet."
+msgstr "Wala pang iniulat para sa araw na ito."
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "Only your owners, admins and coordinators can change it."
+msgstr "Ang mga owner, admin at coordinator lamang ang maaaring magpalit nito."
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "%(title)s: add one number and what it counts, for example 600 and \"meals packed\". Volunteers who checked out see it in their recap, and people who follow your nonprofit see it in their calm list. Better Volunteer does not check it and says that your team reports it."
+msgstr "%(title)s: maglagay ng isang numero at kung ano ang binibilang nito, halimbawa 600 at \"mga pagkaing naimpake\". Makikita ito ng mga boluntaryong nag-check out sa kanilang recap, at makikita ito ng mga taong sumusunod sa inyong nonprofit sa kanilang kalmadong listahan. Hindi ito sinusuri ng Better Volunteer; sinasabi nitong iniuulat ito ng inyong koponan."
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "Reported: %(number)s %(what)s."
+msgstr "Iniulat: %(number)s %(what)s."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "You were part of this day."
+msgstr "Bahagi kayo ng araw na ito."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "The team has not added what the day came to yet."
+msgstr "Hindi pa naidaragdag ng koponan kung ano ang naging resulta ng araw."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Kudos you received for this day"
+msgstr "Kudos na natanggap ninyo para sa araw na ito"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "People you met"
+msgstr "Mga taong nakilala ninyo"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Kudos come from a short list of kind words. The person sees which kind you sent, never who sent it."
+msgstr "Ang kudos ay mula sa maikling listahan ng mga magagandang salita. Nakikita ng tao kung anong uri ng kudos ang ipinadala ninyo, hindi kailanman kung sino ang nagpadala."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Only people who chose to be found by the people they volunteered beside appear here."
+msgstr "Ang mga taong pumayag na mahanap sila ng mga nakasama nila sa pagboboluntaryo lamang ang lumalabas dito."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Nobody you volunteered beside has had their hours verified for this day yet. Come back later: this page fills in."
+msgstr "Wala pang na-verify na oras para sa araw na ito ang sinumang nakasama ninyo sa pagboboluntaryo. Bumalik po kayo mamaya: mapupuno ang pahinang ito."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Turn on People you may have met to see who you volunteered beside. They see you only if they turn it on too."
+msgstr "I-on ang Mga taong maaaring nakilala ninyo upang makita kung sino ang nakasama ninyo sa pagboboluntaryo. Makikita lamang kayo nila kung i-on rin nila ito."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Open People you may have met"
+msgstr "Buksan ang Mga taong maaaring nakilala ninyo"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "What next?"
+msgstr "Ano ang susunod?"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "There is no open day to suggest right now."
+msgstr "Wala pong bukas na araw na maimumungkahi sa ngayon."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Find a volunteer day"
+msgstr "Maghanap ng araw ng boluntaryo"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Share this day"
+msgstr "Ibahagi ang araw na ito"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Tell a friend with your own phone or email. Better Volunteer sends nothing and keeps no contact."
+msgstr "Sabihin sa kaibigan gamit ang sarili ninyong telepono o email. Walang ipinapadala ang Better Volunteer at walang contact na itinatago."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Text message"
+msgstr "Text message"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Email"
+msgstr "Email"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Who sees this recap"
+msgstr "Sino ang makakakita ng recap na ito"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Your connections see it in their calm list: your name, the nonprofit and the day. Never your hours, and never who else came."
+msgstr "Makikita ito ng inyong mga kakonekta sa kanilang kalmadong listahan: ang inyong pangalan, ang nonprofit at ang araw. Hindi kailanman ang inyong mga oras, at hindi kailanman kung sino pa ang dumating."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Keep it to me"
+msgstr "Sa akin lamang"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Only you. If you share it, your connections see it in their calm list: your name, the nonprofit and the day. Never your hours, and never who else came."
+msgstr "Kayo lamang. Kapag ibinahagi ninyo ito, makikita ito ng inyong mga kakonekta sa kanilang kalmadong listahan: ang inyong pangalan, ang nonprofit at ang araw. Hindi kailanman ang inyong mga oras, at hindi kailanman kung sino pa ang dumating."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Share with my connections"
+msgstr "Ibahagi sa aking mga kakonekta"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "You were part of this day with %(total)s other person."
+msgid_plural "You were part of this day with %(total)s other people."
+msgstr[0] "Kasama ninyo sa araw na ito ang %(total)s iba pang tao."
+msgstr[1] "Kasama ninyo sa araw na ito ang %(total)s iba pang tao."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "The team at %(team)s reports: %(number)s %(what)s."
+msgstr "Nag-ulat ang koponan sa %(team)s: %(number)s %(what)s."
+
+#: data/belonging.json
+msgid "Thank you"
+msgstr "Salamat"
+
+#: data/belonging.json
+msgid "Great teammate"
+msgstr "Magaling na katrabaho"
+
+#: data/belonging.json
+msgid "Kind and welcoming"
+msgstr "Mabait at magiliw"
+
+#: data/belonging.json
+msgid "Worked hard"
+msgstr "Masipag"
+
+#: data/belonging.json
+msgid "Made the day fun"
+msgstr "Ginawang masaya ang araw"
+
+#: data/belonging.json
+msgid "Showed me how"
+msgstr "Tinuruan ako"
+
+#: data/belonging.json
+msgid "Calm and patient"
+msgstr "Kalmado at matiyaga"
+
+#: data/belonging.json
+msgid "Inspired me"
+msgstr "Nagbigay sa akin ng inspirasyon"
+
+#: data/belonging.json
+msgid "Unkind or hurtful"
+msgstr "Bastos o nakasasakit"
+
+#: data/belonging.json
+msgid "Makes me feel unsafe"
+msgstr "Pakiramdam ko ay hindi ligtas"
+
+#: data/belonging.json
+msgid "Asks for personal details"
+msgstr "Humihingi ng personal na detalye"
+
+#: data/belonging.json
+msgid "Spam or advertising"
+msgstr "Spam o patalastas"
+
+#: data/belonging.json
+msgid "Something else"
+msgstr "Iba pa"

@@ -1,0 +1,267 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/socials/hosting.py
+msgid "%(what)s is too long (at most %(limit)d characters)."
+msgstr "%(what)s이(가) 너무 깁니다(최대 %(limit)d자)."
+
+#: apps/socials/hosting.py
+msgid "%(what)s may not contain a web address or an email address."
+msgstr "%(what)s에는 웹 주소나 이메일 주소를 포함할 수 없습니다."
+
+#: apps/socials/hosting.py
+msgid "Only an owner or admin of a business with the pledge can host a social."
+msgstr "약정을 완료한 업체의 소유자 또는 관리자만 소셜 행사를 주최할 수 있습니다."
+
+#: apps/socials/hosting.py
+msgid "Pick one of the days in the list."
+msgstr "목록에서 날짜 하나를 선택해 주십시오."
+
+#: apps/socials/hosting.py
+msgid "The social must start after the day ends and within %(hours)d hours of it, and not too soon."
+msgstr "소셜 행사는 활동일이 끝난 후 %(hours)d시간 이내에 시작해야 하며, 너무 빨리 시작할 수 없습니다."
+
+#: apps/socials/hosting.py
+msgid "The place"
+msgstr "장소"
+
+#: apps/socials/hosting.py
+msgid "Say where the social is."
+msgstr "소셜 행사 장소를 입력해 주십시오."
+
+#: apps/socials/hosting.py
+msgid "The size of a social is between %(low)d and %(high)d people."
+msgstr "소셜 행사 인원은 %(low)d명에서 %(high)d명 사이여야 합니다."
+
+#: apps/socials/hosting.py
+msgid "The offer"
+msgstr "제안"
+
+#: apps/socials/hosting.py
+msgid "Offers are switched off."
+msgstr "제안 기능이 꺼져 있습니다."
+
+#: apps/socials/hosting.py
+msgid "Socials that serve alcohol are switched off."
+msgstr "주류를 제공하는 소셜 행사는 꺼져 있습니다."
+
+#: apps/socials/hosting.py
+msgid "Your business already has a social for this day."
+msgstr "귀사는 이미 이 날짜에 소셜 행사를 가지고 있습니다."
+
+#: apps/socials/hosting.py
+msgid "That social is not yours to cancel."
+msgstr "해당 소셜 행사는 귀하가 취소할 수 없습니다."
+
+#: apps/socials/hosting.py
+msgid "That social is not yours to decide."
+msgstr "해당 소셜 행사는 귀하가 결정할 수 없습니다."
+
+#: apps/socials/hosting.py
+msgid "This social was already decided."
+msgstr "이 소셜 행사는 이미 결정되었습니다."
+
+#: apps/socials/hosting.py
+msgid "This social has already started."
+msgstr "이 소셜 행사는 이미 시작되었습니다."
+
+#: apps/socials/invites.py
+msgid "This social is not available."
+msgstr "이 소셜 행사는 이용할 수 없습니다."
+
+#: apps/socials/invites.py
+msgid "Only a crew that signed up for this day can be asked."
+msgstr "이 날짜에 신청한 팀에게만 요청할 수 있습니다."
+
+#: apps/socials/manageviews.py
+msgid "Enter the date and time of the social."
+msgstr "소셜 행사의 날짜와 시간을 입력해 주십시오."
+
+#: apps/socials/manageviews.py
+msgid "Pick a day and give the size of the social."
+msgstr "날짜를 선택하고 소셜 행사의 인원을 입력해 주십시오."
+
+#: apps/socials/manageviews.py
+msgid "Sent to the nonprofit. It shows to the people of the day once they accept."
+msgstr "비영리 단체에 전송되었습니다. 단체가 수락하면 해당 날짜의 참가자에게 표시됩니다."
+
+#: apps/socials/manageviews.py
+msgid "Nothing to do."
+msgstr "처리할 항목이 없습니다."
+
+#: apps/socials/manageviews.py
+msgid "The social is cancelled."
+msgstr "소셜 행사가 취소되었습니다."
+
+#: apps/socials/manageviews.py
+msgid "Accepted. It shows to the people of the day."
+msgstr "수락되었습니다. 해당 날짜의 참가자에게 표시됩니다."
+
+#: apps/socials/manageviews.py
+msgid "Declined."
+msgstr "거절되었습니다."
+
+#: apps/socials/replies.py
+msgid "Choose going or not for me."
+msgstr "참석 여부를 선택해 주십시오."
+
+#: apps/socials/replies.py
+msgid "This social is full."
+msgstr "이 소셜 행사는 정원이 찼습니다."
+
+#: apps/socials/templates/socials/_member.html
+msgid "After the day: a social"
+msgstr "활동일 이후: 소셜 행사"
+
+#: apps/socials/templates/socials/_member.html
+msgid "Alcohol is served. Members of any age are never asked to drink."
+msgstr "주류가 제공됩니다. 연령과 관계없이 어떤 회원에게도 음주를 권하지 않습니다."
+
+#: apps/socials/templates/socials/_member.html
+msgid "Sponsored"
+msgstr "후원"
+
+#: apps/socials/templates/socials/_member.html
+msgid "You are going."
+msgstr "참석하십니다."
+
+#: apps/socials/templates/socials/_member.html
+msgid "I will come"
+msgstr "참석하겠습니다"
+
+#: apps/socials/templates/socials/_member.html
+msgid "Not for me"
+msgstr "참석하지 않음"
+
+#: apps/socials/templates/socials/_member.html
+msgid "Hosted by <strong>%(name)s</strong>"
+msgstr "<strong>%(name)s</strong> 주최"
+
+#: apps/socials/templates/socials/_member.html
+msgid "Room for %(total)s person."
+msgid_plural "Room for %(total)s people."
+msgstr[0] "%(total)s명 참석 가능."
+
+#: apps/socials/templates/socials/_member.html
+msgid "Ask my crew: %(name)s"
+msgstr "내 팀에 문의: %(name)s"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Socials"
+msgstr "소셜 행사"
+
+#: apps/socials/templates/socials/manage.html
+msgid "After-good socials"
+msgstr "선행 후 소셜 행사"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Socials after your days"
+msgstr "활동일 이후의 소셜 행사"
+
+#: apps/socials/templates/socials/manage.html
+msgid "A social is a gathering you host after a volunteer day, for the people who were on that day. A nonprofit has to accept it first. Only people of that day see it, on the day's page and in their recap. You see how many are coming, never who: a number under 10 reads Fewer than 10."
+msgstr "소셜 행사는 봉사 활동일이 끝난 후 그날 참여한 사람들을 위해 여는 모임입니다. 먼저 비영리 단체가 수락해야 합니다. 해당 날짜의 참여자만 날짜 페이지와 활동 요약에서 확인할 수 있습니다. 참석 인원수만 확인할 수 있으며 참석자 명단은 표시되지 않습니다. 10명 미만인 경우 '10명 미만'으로 표시됩니다."
+
+#: apps/socials/templates/socials/manage.html
+msgid "Only a business with the pledge can host a social."
+msgstr "약정을 완료한 업체만 소셜 행사를 주최할 수 있습니다."
+
+#: apps/socials/templates/socials/manage.html
+msgid "Day"
+msgstr "날짜"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Starts (after the day ends)"
+msgstr "시작 시간(활동일 종료 후)"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Where"
+msgstr "장소"
+
+#: apps/socials/templates/socials/manage.html
+msgid "One line you offer (optional, plain words, no web address)"
+msgstr "제안 한 줄(선택 사항, 평이한 문장, 웹 주소 제외)"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Alcohol is served"
+msgstr "주류 제공"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Send to the nonprofit"
+msgstr "비영리 단체에 보내기"
+
+#: apps/socials/templates/socials/manage.html
+msgid "No day can host a social right now."
+msgstr "지금은 어떤 날짜도 소셜 행사를 주최할 수 없습니다."
+
+#: apps/socials/templates/socials/manage.html
+msgid "Only owners and admins can host a social."
+msgstr "소유자와 관리자만 소셜 행사를 주최할 수 있습니다."
+
+#: apps/socials/templates/socials/manage.html
+msgid "Your socials"
+msgstr "내 소셜 행사"
+
+#: apps/socials/templates/socials/manage.html
+msgid "People coming:"
+msgstr "참석 인원:"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Cancel"
+msgstr "취소"
+
+#: apps/socials/templates/socials/manage.html
+msgid "No socials yet."
+msgstr "아직 소셜 행사가 없습니다."
+
+#: apps/socials/templates/socials/manage.html
+msgid "Partner businesses may ask to host a social after one of your days. It shows to the people of that day only once you accept."
+msgstr "협력 업체가 귀 단체의 활동일 이후에 소셜 행사를 주최하도록 요청할 수 있습니다. 귀 단체가 수락해야만 해당 날짜의 참여자에게 표시됩니다."
+
+#: apps/socials/templates/socials/manage.html
+msgid "Offer:"
+msgstr "제안:"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Accept"
+msgstr "수락"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Decline"
+msgstr "거절"
+
+#: apps/socials/templates/socials/manage.html
+msgid "No proposals yet."
+msgstr "아직 제안이 없습니다."
+
+#: apps/socials/templates/socials/manage.html
+msgid "Back to your page settings"
+msgstr "페이지 설정으로 돌아가기"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Room for how many people (%(low)s to %(high)s)?"
+msgstr "몇 명까지 참석할 수 있습니까(%(low)s명에서 %(high)s명)?"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Room for %(room)s"
+msgstr "%(room)s명 참석 가능"
+
+#: apps/socials/templatetags/socials_parts.py
+msgid "Socials hosted after your days"
+msgstr "활동일 이후 주최된 소셜 행사"
+
+#: apps/socials/views.py
+msgid "You are going. See you there."
+msgstr "참석하십니다. 그곳에서 뵙겠습니다."
+
+#: apps/socials/views.py
+msgid "Done. This social will not show to you again."
+msgstr "완료되었습니다. 이 소셜 행사는 다시 표시되지 않습니다."
+
+#: apps/socials/views.py
+msgid "Your crew is asked. They see it on the day's page."
+msgstr "팀에 요청되었습니다. 팀원은 날짜 페이지에서 확인합니다."

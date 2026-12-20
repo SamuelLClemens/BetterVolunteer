@@ -1,0 +1,308 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/audience/connections.py
+msgid "You cannot ask this member to connect."
+msgstr "Ви не можете запропонувати цьому учаснику зв'язатися."
+
+#: apps/audience/connections.py
+msgid "You blocked this member. Unblock them first."
+msgstr "Ви заблокували цього учасника. Спочатку розблокуйте його."
+
+#: apps/audience/connections.py
+msgid "You cannot ask this member again yet."
+msgstr "Ви поки що не можете знову запропонувати цьому учаснику зв'язатися."
+
+#: apps/audience/connections.py
+msgid "You can ask people you volunteered beside, or whose profile you can open."
+msgstr "Можна запропонувати зв'язатися людям, з якими Ви разом волонтерили, або тим, чий профіль Ви можете відкрити."
+
+#: apps/audience/connections.py
+msgid "You reached today's limit of requests. Try again tomorrow."
+msgstr "Ви досягли сьогоднішнього ліміту запитів. Спробуйте завтра."
+
+#: apps/audience/lists.py
+msgid "Give the list a name of up to 40 characters."
+msgstr "Дайте списку назву до 40 символів."
+
+#: apps/audience/lists.py
+msgid "This list is not yours."
+msgstr "Цей список не належить Вам."
+
+#: apps/audience/lists.py
+msgid "You have as many lists as you can keep. Delete one first."
+msgstr "У Вас уже стільки списків, скільки можна зберігати. Спочатку видаліть один."
+
+#: apps/audience/lists.py
+msgid "You already have a list with this name."
+msgstr "У Вас уже є список із такою назвою."
+
+#: apps/audience/lists.py
+msgid "Only your connections can be on a list."
+msgstr "До списку можна додати лише Ваші зв'язки."
+
+#: apps/audience/lists.py
+msgid "This list is full."
+msgstr "Цей список заповнено."
+
+#: apps/audience/listviews.py
+msgid "The list was made. Tick who is on it."
+msgstr "Список створено. Позначте, хто до нього входить."
+
+#: apps/audience/listviews.py
+msgid "The list was saved."
+msgstr "Список збережено."
+
+#: apps/audience/listviews.py
+msgid "The list was renamed."
+msgstr "Список перейменовано."
+
+#: apps/audience/listviews.py
+msgid "The list was deleted. Anything you shared only with it is now seen by you alone."
+msgstr "Список видалено. Усе, чим Ви ділилися лише з ним, тепер бачите лише Ви."
+
+#: apps/audience/models.py
+msgid "Only me"
+msgstr "Лише я"
+
+#: apps/audience/models.py
+msgid "Chosen connections"
+msgstr "Обрані зв'язки"
+
+#: apps/audience/models.py
+msgid "Connections"
+msgstr "Контакти"
+
+#: apps/audience/models.py
+msgid "Public"
+msgstr "Публічно"
+
+#: apps/audience/models.py
+msgid "Asked"
+msgstr "Запитано"
+
+#: apps/audience/models.py
+msgid "Connected"
+msgstr "Зв'язано"
+
+#: apps/audience/models.py
+msgid "Declined"
+msgstr "Відхилено"
+
+#: apps/audience/models.py
+msgid "Ended"
+msgstr "Завершено"
+
+#: apps/audience/pages.py
+msgid "A Better Volunteer"
+msgstr "Волонтер Better Volunteer"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Connect"
+msgstr "Зв'язатися"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Your connections"
+msgstr "Ваші зв'язки"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Asked to connect"
+msgstr "Запитано зв'язок"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Your requests"
+msgstr "Ваші запити"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "This member asked to connect with you."
+msgstr "Цей учасник запросив зв'язатися з Вами."
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Answer"
+msgstr "Відповісти"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Ask to connect"
+msgstr "Запитати про зв'язок"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Asking shows your name to this member. They choose whether to accept."
+msgstr "Запит показує Ваше ім'я цьому учаснику. Він сам вирішує, чи приймати."
+
+#: apps/audience/templates/audience/connections.html
+msgid "Community"
+msgstr "Спільнота"
+
+#: apps/audience/templates/audience/connections.html
+msgid "People you know from volunteering. Connecting is mutual: one asks, the other accepts. You choose what your connections see."
+msgstr "Люди, яких Ви знаєте з волонтерства. Зв'язок взаємний: один запитує, другий приймає. Ви самі обираєте, що бачать Ваші зв'язки."
+
+#: apps/audience/templates/audience/connections.html
+msgid "Waiting for your answer"
+msgstr "Очікує на вашу відповідь"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Accept"
+msgstr "Прийняти"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Decline"
+msgstr "Відхилити"
+
+#: apps/audience/templates/audience/connections.html
+msgid "A decline is never told: to them the request still reads as sent."
+msgstr "Про відхилення ніколи не повідомляють: для цього учасника запит і далі відображається як надісланий."
+
+#: apps/audience/templates/audience/connections.html
+msgid "View profile"
+msgstr "Переглянути профіль"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Remove"
+msgstr "Видалити"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Remove the connection"
+msgstr "Видалити зв'язок"
+
+#: apps/audience/templates/audience/connections.html
+msgid "No connections yet"
+msgstr "Зв'язків ще немає"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Ask people you volunteered beside, or open a member's profile and tap Ask to connect."
+msgstr "Запропонуйте зв'язатися людям, з якими Ви разом волонтерили, або відкрийте профіль учасника та натисніть «Запропонувати зв'язатися»."
+
+#: apps/audience/templates/audience/connections.html
+msgid "People you may have met"
+msgstr "Люди, з якими ви могли познайомитися"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Requests you sent"
+msgstr "Надіслані Вами запити"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Withdraw"
+msgstr "Відкликати"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Your lists"
+msgstr "Ваші списки"
+
+#: apps/audience/templates/audience/connections.html
+msgid "A list such as Family or Food bank crew lets you share a part of your profile with some connections only. Only you see your lists."
+msgstr "Список, наприклад «Родина» або «Команда продовольчого банку», дає змогу ділитися частиною профілю лише з окремими зв'язками. Ваші списки бачите лише Ви."
+
+#: apps/audience/templates/audience/connections.html
+msgid "Manage your lists"
+msgstr "Керувати списками"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Privacy settings"
+msgstr "Налаштування конфіденційності"
+
+#: apps/audience/templates/audience/connections.html
+msgid "You leave each other's lists, and asking again waits %(days)s day."
+msgid_plural "You leave each other's lists, and asking again waits %(days)s days."
+msgstr[0] "Ви виходите зі списків одне одного, а повторний запит можна надіслати через %(days)s день."
+msgstr[1] "Ви виходите зі списків одне одного, а повторний запит можна надіслати через %(days)s дні."
+msgstr[2] "Ви виходите зі списків одне одного, а повторний запит можна надіслати через %(days)s днів."
+
+#: apps/audience/templates/audience/connections.html
+msgid "%(count)s person"
+msgid_plural "%(count)s people"
+msgstr[0] "%(count)s особа"
+msgstr[1] "%(count)s особи"
+msgstr[2] "%(count)s осіб"
+
+#: apps/audience/templates/audience/list.html
+msgid "Only you see this list. A part of your profile shared with it reaches the connections on it."
+msgstr "Цей список бачите лише Ви. Частина профілю, якою Ви ділитеся зі списком, доходить до зв'язків у ньому."
+
+#: apps/audience/templates/audience/list.html
+msgid "Who is on it"
+msgstr "Хто до нього входить"
+
+#: apps/audience/templates/audience/list.html
+msgid "Save the list"
+msgstr "Зберегти список"
+
+#: apps/audience/templates/audience/list.html
+msgid "Only connections can be on a list"
+msgstr "До списку можна додати лише зв'язки"
+
+#: apps/audience/templates/audience/list.html
+msgid "Rename or delete"
+msgstr "Перейменувати або видалити"
+
+#: apps/audience/templates/audience/list.html
+msgid "Name of the list"
+msgstr "Назва списку"
+
+#: apps/audience/templates/audience/list.html
+msgid "Rename"
+msgstr "Перейменувати"
+
+#: apps/audience/templates/audience/list.html
+msgid "Delete this list"
+msgstr "Видалити цей список"
+
+#: apps/audience/templates/audience/list.html
+msgid "Anything you shared only with this list is then seen by you alone. Nobody is told."
+msgstr "Усе, чим Ви ділилися лише з цим списком, після цього бачите лише Ви. Нікого про це не повідомляють."
+
+#: apps/audience/templates/audience/list.html
+msgid "Delete the list"
+msgstr "Видалити список"
+
+#: apps/audience/templates/audience/list.html
+msgid "Who is on %(name)s"
+msgstr "Хто входить до списку «%(name)s»"
+
+#: apps/audience/templates/audience/lists.html
+msgid "Only you see your lists, their names and who is on them. Share a part of your profile with a list as Chosen connections."
+msgstr "Ваші списки, їхні назви та склад бачите лише Ви. Ділитеся частиною профілю зі списком як з обраними зв'язками."
+
+#: apps/audience/templates/audience/lists.html
+msgid "No lists yet"
+msgstr "Списків ще немає"
+
+#: apps/audience/templates/audience/lists.html
+msgid "Make one below, then tick who is on it."
+msgstr "Створіть список нижче, а потім позначте, хто до нього входить."
+
+#: apps/audience/templates/audience/lists.html
+msgid "Make a list"
+msgstr "Створити список"
+
+#: apps/audience/templates/audience/lists.html
+msgid "Make the list"
+msgstr "Створити список"
+
+#: apps/audience/templates/audience/lists.html
+msgid "Up to %(lists)s lists of up to %(people)s people each."
+msgstr "До %(lists)s списків, у кожному до %(people)s людей."
+
+#: apps/audience/views.py
+msgid "You are now connected."
+msgstr "Зв'язок встановлено."
+
+#: apps/audience/views.py
+msgid "Your request was sent."
+msgstr "Ваш запит надіслано."
+
+#: apps/audience/views.py
+msgid "Request declined. They are not told."
+msgstr "Запит відхилено. Про це не повідомляють."
+
+#: apps/audience/views.py
+msgid "Your request was withdrawn."
+msgstr "Ваш запит відкликано."
+
+#: apps/audience/views.py
+msgid "The connection was removed."
+msgstr "Зв'язок видалено."

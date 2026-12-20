@@ -1,0 +1,990 @@
+#
+msgid ""
+msgstr ""
+"Language: tl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/hours/clock.py
+msgid "The clocks go forward on %(date)s, so %(time)s does not exist. Pick another time."
+msgstr "Magbabago ang orasan pasulong sa %(date)s, kaya hindi umiiral ang %(time)s. Pumili ng ibang oras."
+
+#: apps/hours/clock.py
+msgid "Those hours have not happened yet."
+msgstr "Hindi pa nangyayari ang mga oras na iyon."
+
+#: apps/hours/clock.py
+msgid "These hours overlap hours you already logged at %(org)s on %(date)s."
+msgstr "Nagsasapawan ang mga oras na ito sa mga oras na naitala mo na sa %(org)s noong %(date)s."
+
+#: apps/hours/corrected.py
+msgid "The hours this corrects are no longer verified."
+msgstr "Hindi na beripikado ang mga oras na itinatama nito."
+
+#: apps/hours/corrected.py
+msgid "Replaced by the corrected hours."
+msgstr "Pinalitan ng mga naitamang oras."
+
+#: apps/hours/edits.py
+msgid "not given"
+msgstr "hindi ibinigay"
+
+#: apps/hours/edits.py
+msgid "none"
+msgstr "wala"
+
+#: apps/hours/edits.py
+msgid "%(field)s: was %(old)s, now %(new)s"
+msgstr "%(field)s: dati %(old)s, ngayon %(new)s"
+
+#: apps/hours/edits.py
+msgid "Date"
+msgstr "Petsa"
+
+#: apps/hours/edits.py
+msgid "Length"
+msgstr "Haba"
+
+#: apps/hours/edits.py
+msgid "Time"
+msgstr "Oras"
+
+#: apps/hours/edits.py
+msgid "Description"
+msgstr "Paglalarawan"
+
+#: apps/hours/edits.py
+msgid "These are not your hours."
+msgstr "Hindi ito ang iyong mga oras."
+
+#: apps/hours/edits.py
+msgid "Only hours that are still waiting can be edited. Verified hours can be corrected."
+msgstr "Ang mga oras na naghihintay pa lamang ang maaaring i-edit. Maaaring itama ang mga beripikadong oras."
+
+#: apps/hours/edits.py
+msgid "Hours from a check-in cannot be edited. Withdraw them and log them by hand."
+msgstr "Hindi maaaring i-edit ang mga oras mula sa check-in. Bawiin ang mga ito at itala nang manwal."
+
+#: apps/hours/edits.py
+msgid "Nothing changed."
+msgstr "Walang nagbago."
+
+#: apps/hours/edits.py
+msgid "Only verified hours can be corrected. Waiting hours can be edited."
+msgstr "Beripikadong oras lamang ang maaaring itama. Maaaring i-edit ang mga oras na naghihintay."
+
+#: apps/hours/edits.py
+msgid "A correction of these hours is already waiting for the team."
+msgstr "May naghihintay nang pagtatama ng mga oras na ito para sa team."
+
+#: apps/hours/edits.py
+msgid "Asks to correct the hours of %(date)s."
+msgstr "Humihiling na itama ang mga oras ng %(date)s."
+
+#: apps/hours/forms.py
+msgid "Nonprofit"
+msgstr "Nonprofit"
+
+#: apps/hours/forms.py
+msgid "Choose a nonprofit"
+msgstr "Pumili ng nonprofit"
+
+#: apps/hours/forms.py
+msgid "What did you do?"
+msgstr "Ano ang ginawa mo?"
+
+#: apps/hours/forms.py
+msgid "A few words help the organization recognise your hours."
+msgstr "Makakatulong ang ilang salita para makilala ng organisasyon ang iyong mga oras."
+
+#: apps/hours/forms.py
+msgid "Start"
+msgstr "Simula"
+
+#: apps/hours/forms.py
+msgid "End"
+msgstr "Katapusan"
+
+#: apps/hours/forms.py
+msgid "An end at or before the start counts as the next day. One entry is 15 minutes to 12 hours."
+msgstr "Ang katapusang kapareho o mas maaga sa simula ay ituturing na susunod na araw. Ang isang entry ay mula 15 minuto hanggang 12 oras."
+
+#: apps/hours/forms.py
+msgid "Times are on the nonprofit's clock (%(zone)s)."
+msgstr "Ang mga oras ay nasa orasan ng nonprofit (%(zone)s)."
+
+#: apps/hours/forms.py
+msgid "How long?"
+msgstr "Gaano katagal?"
+
+#: apps/hours/forms.py
+msgid "Send to the team when it joins"
+msgstr "Ipadala sa team kapag sumali ito"
+
+#: apps/hours/forms.py
+msgid "When this nonprofit joins Better Volunteer, your name and these hours go once to its team to verify. Untick to keep them private until you send them yourself."
+msgstr "Kapag sumali ang nonprofit na ito sa Better Volunteer, minsang ipapadala sa team nito ang iyong pangalan at ang mga oras na ito para beripikahin. Alisin ang tsek para panatilihin itong pribado hanggang ikaw mismo ang magpadala."
+
+#: apps/hours/history.py
+msgid "Only verified hours can be corrected."
+msgstr "Beripikadong oras lamang ang maaaring itama."
+
+#: apps/hours/history.py
+msgid "Only hours that are still waiting can be edited."
+msgstr "Mga oras na naghihintay pa lamang ang maaaring i-edit."
+
+#: apps/hours/history.py
+msgid "Your correction is waiting for the team. These hours keep counting until it is verified."
+msgstr "Naghihintay sa team ang iyong pagtatama. Patuloy na mabibilang ang mga oras na ito hanggang ito ay beripikahin."
+
+#: apps/hours/history.py
+msgid "Your hours are changed. The old values stay in the history."
+msgstr "Nabago na ang iyong mga oras. Nananatili ang mga lumang halaga sa kasaysayan."
+
+#: apps/hours/models.py
+msgid "Waiting"
+msgstr "Naghihintay"
+
+#: apps/hours/models.py
+msgid "Verified"
+msgstr "Naberipika"
+
+#: apps/hours/models.py
+msgid "Declined"
+msgstr "Tinanggihan"
+
+#: apps/hours/models.py
+msgid "Withdrawn"
+msgstr "Binawi"
+
+#: apps/hours/models.py
+msgid "Corrected"
+msgstr "Naitama"
+
+#: apps/hours/models.py
+msgid "Logged by hand"
+msgstr "Naitala nang manwal"
+
+#: apps/hours/models.py
+msgid "Checked in by location"
+msgstr "Na-check in ayon sa lokasyon"
+
+#: apps/hours/models.py
+msgid "Checked in by QR code"
+msgstr "Na-check in gamit ang QR code"
+
+#: apps/hours/models.py
+msgid "Checked in by the team"
+msgstr "Na-check in ng team"
+
+#: apps/hours/models.py
+msgid "Entered from the paper sheet"
+msgstr "Naitala mula sa papel na sheet"
+
+#: apps/hours/models.py
+msgid "Inside the venue radius at check-in and at check-out"
+msgstr "Nasa loob ng radius ng venue sa check-in at check-out"
+
+#: apps/hours/models.py
+msgid "Scanned the venue's code, and inside the radius at check-in and check-out"
+msgstr "Na-scan ang code ng venue, at nasa loob ng radius sa check-in at check-out"
+
+#: apps/hours/models.py
+msgid "Inside the venue radius for the whole time, from a clean check-in (position readings)"
+msgstr "Nasa loob ng radius ng venue sa buong panahon, mula sa malinis na check-in (mga pagbasa ng posisyon)"
+
+#: apps/hours/models.py
+msgid "Check-out missed; ended at the last position reading inside the venue radius"
+msgstr "Hindi nagawa ang check-out; natapos sa huling pagbasa ng posisyon sa loob ng radius ng venue"
+
+#: apps/hours/models.py
+msgid "Submitted"
+msgstr "Naisumite"
+
+#: apps/hours/models.py
+msgid "Flagged for review"
+msgstr "Minarkahan para suriin"
+
+#: apps/hours/models.py
+msgid "Edited"
+msgstr "Na-edit"
+
+#: apps/hours/models.py
+msgid "Asked to correct"
+msgstr "Hiniling na itama"
+
+#: apps/hours/models.py
+msgid "Self-reported"
+msgstr "Iniulat sa sarili"
+
+#: apps/hours/models.py
+msgid "Sent for verification"
+msgstr "Ipinadala para sa beripikasyon"
+
+#: apps/hours/mydownload.py
+msgid "Volunteer day"
+msgstr "Araw ng pagboboluntaryo"
+
+#: apps/hours/mydownload.py
+msgid "Minutes"
+msgstr "Minuto"
+
+#: apps/hours/mydownload.py
+msgid "Hours"
+msgstr "Mga oras"
+
+#: apps/hours/mydownload.py
+msgid "Total"
+msgstr "Kabuuan"
+
+#: apps/hours/report.py
+msgid "Choose a first and a last date."
+msgstr "Pumili ng unang petsa at huling petsa."
+
+#: apps/hours/report.py
+msgid "The last date comes before the first."
+msgstr "Nauna ang huling petsa sa una."
+
+#: apps/hours/report.py
+msgid "A report covers at most a year."
+msgstr "Hanggang isang taon lamang ang saklaw ng isang ulat."
+
+#: apps/hours/report.py
+msgid "Volunteer"
+msgstr "Boluntaryo"
+
+#: apps/hours/selfreport.py
+msgid "This nonprofit is not in the official register."
+msgstr "Wala ang nonprofit na ito sa opisyal na rehistro."
+
+#: apps/hours/selfreport.py
+msgid "This nonprofit has joined Better Volunteer. Log your hours with it instead."
+msgstr "Sumali na sa Better Volunteer ang nonprofit na ito. Itala ang iyong mga oras dito."
+
+#: apps/hours/selfreport.py
+msgid "You already noted exactly these hours."
+msgstr "Naitala mo na nang eksakto ang mga oras na ito."
+
+#: apps/hours/selfreport.py
+msgid "A day has room for at most %(time)s of volunteering, and you have logged %(done)s."
+msgstr "May puwang para sa pinakamarami na %(time)s na pagboboluntaryo sa isang araw, at naitala mo na ang %(done)s."
+
+#: apps/hours/selfreport.py
+msgid "Too many of your notes are waiting. Please withdraw some first."
+msgstr "Maraming tala mo ang naghihintay. Pakibawi muna ang ilan."
+
+#: apps/hours/selfreport.py
+msgid "Only hours that are still unsent can be withdrawn."
+msgstr "Mabibiling lamang ang mga oras na hindi pa naipapadala."
+
+#: apps/hours/selfreport.py
+msgid "Only hours that are still unsent can be sent."
+msgstr "Maipapadala lamang ang mga oras na hindi pa naipapadala."
+
+#: apps/hours/selfreport.py
+msgid "This nonprofit has not joined Better Volunteer yet, so nobody can verify these hours."
+msgstr "Hindi pa sumasali sa Better Volunteer ang nonprofit na ito, kaya walang makakaberipika sa mga oras na ito."
+
+#: apps/hours/selfreport.py
+msgid "I volunteer with %(name)s. Please claim its page on Better Volunteer so you can verify my volunteer hours: %(url)s"
+msgstr "Nagboboluntaryo ako kasama ang %(name)s. Pakiangkin ang pahina nito sa Better Volunteer para mabeberipika ang aking mga oras ng pagboboluntaryo: %(url)s"
+
+#: apps/hours/services.py
+msgid "%(hours)d h"
+msgstr "%(hours)d h"
+
+#: apps/hours/services.py
+msgid "%(minutes)d min"
+msgstr "%(minutes)d min"
+
+#: apps/hours/services.py
+msgid "%(hours)d h %(minutes)d min"
+msgstr "%(hours)d h %(minutes)d min"
+
+#: apps/hours/services.py
+msgid "Hours can only be logged for days that have started."
+msgstr "Maaari lamang magtala ng oras para sa mga araw na nagsimula na."
+
+#: apps/hours/services.py
+msgid "Hours older than %(days)d days cannot be logged. Ask the organization to help."
+msgstr "Hindi na maaaring itala ang mga oras na mas luma sa %(days)d araw. Humingi ng tulong sa organisasyon."
+
+#: apps/hours/services.py
+msgid "Log at least %(time)s."
+msgstr "Magtala ng kahit %(time)s."
+
+#: apps/hours/services.py
+msgid "One entry can be at most %(time)s. Log long days as separate entries."
+msgstr "Ang isang entry ay maaaring hanggang %(time)s lamang. Itala nang hiwalay ang mahahabang araw."
+
+#: apps/hours/services.py
+msgid "You can only log hours for a volunteer day you joined."
+msgstr "Maaari ka lamang magtala ng oras para sa araw ng pagboboluntaryong sinalihan mo."
+
+#: apps/hours/services.py
+msgid "Hours can only be logged for a volunteer day that took place."
+msgstr "Maaari lamang magtala ng oras para sa araw ng pagboboluntaryong naganap na."
+
+#: apps/hours/services.py
+msgid "The date is not the date of that volunteer day."
+msgstr "Hindi iyon ang petsa ng araw ng pagboboluntaryo."
+
+#: apps/hours/services.py
+msgid "That volunteer day lasted %(time)s, so you cannot log more than that for it."
+msgstr "Tumagal ng %(time)s ang araw ng pagboboluntaryong iyon, kaya hindi ka maaaring magtala ng higit doon."
+
+#: apps/hours/services.py
+msgid "This organization is not taking hours yet."
+msgstr "Hindi pa tumatanggap ng oras ang organisasyong ito."
+
+#: apps/hours/services.py
+msgid "You already logged hours for that volunteer day."
+msgstr "Nakapagtala ka na ng oras para sa araw ng pagboboluntaryong iyon."
+
+#: apps/hours/services.py
+msgid "You already logged exactly these hours."
+msgstr "Naitala mo na nang eksakto ang mga oras na ito."
+
+#: apps/hours/services.py
+msgid "Too many of your hours are waiting. Please wait for them to be decided."
+msgstr "Maraming oras mo ang naghihintay. Pakihintay muna na mapagpasyahan ang mga ito."
+
+#: apps/hours/services.py
+msgid "Noted before the nonprofit joined."
+msgstr "Naitala bago sumali ang nonprofit."
+
+#: apps/hours/services.py
+msgid "Only hours that are still waiting can be withdrawn."
+msgstr "Mabibiling lamang ang mga oras na naghihintay pa."
+
+#: apps/hours/services.py
+msgid "These hours belong to another organization."
+msgstr "Kabilang ang mga oras na ito sa ibang organisasyon."
+
+#: apps/hours/services.py
+msgid "Only owners, admins and coordinators can verify hours."
+msgstr "Mabeberipika lamang ng mga may-ari, admin, at coordinator ang mga oras."
+
+#: apps/hours/services.py
+msgid "You cannot decide your own hours. Another person on the team must."
+msgstr "Hindi mo maaaring pagpasyahan ang sarili mong oras. Dapat itong gawin ng ibang miyembro ng team."
+
+#: apps/hours/services.py
+msgid "These hours were already decided."
+msgstr "Napagpasyahan na ang mga oras na ito."
+
+#: apps/hours/services.py
+msgid "Say why you are declining, so the volunteer knows what to fix."
+msgstr "Sabihin kung bakit ka tumatanggi, para malaman ng boluntaryo kung ano ang aayusin."
+
+#: apps/hours/teamentry.py
+msgid "a team member"
+msgstr "isang miyembro ng team"
+
+#: apps/hours/teamentry.py
+msgid "Entered from the paper sheet by %(name)s."
+msgstr "Naitala mula sa papel na sheet ni %(name)s."
+
+#: apps/hours/teamentry.py
+msgid "Entered at the team's check-in screen by %(name)s."
+msgstr "Naitala sa check-in screen ng team ni %(name)s."
+
+#: apps/hours/teamentry.py
+msgid "This volunteer day belongs to another organization."
+msgstr "Kabilang ang araw ng pagboboluntaryong ito sa ibang organisasyon."
+
+#: apps/hours/teamentry.py
+msgid "This person did not join the volunteer day."
+msgstr "Hindi sumali sa araw ng pagboboluntaryo ang taong ito."
+
+#: apps/hours/templates/hours/_entry.html
+msgid "A correction is waiting for the team. These hours keep counting until it is verified."
+msgstr "May naghihintay na pagtatama para sa team. Patuloy na mabibilang ang mga oras na ito hanggang ito ay beripikahin."
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Edit"
+msgstr "I-edit"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Ask to correct"
+msgstr "Humiling na itama"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "History"
+msgstr "Kasaysayan"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Withdraw these hours"
+msgstr "Bawiin ang mga oras na ito"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Asks to correct your hours of %(date)s"
+msgstr "Humihiling na itama ang iyong mga oras ng %(date)s"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Correction of your hours of %(date)s"
+msgstr "Pagtatama sa iyong mga oras ng %(date)s"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Noted on %(date)s"
+msgstr "Naitala noong %(date)s"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "automatically on %(date)s"
+msgstr "awtomatiko noong %(date)s"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "by %(name)s on %(date)s"
+msgstr "ni %(name)s noong %(date)s"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "%(name)s wrote: %(note)s"
+msgstr "Sumulat si %(name)s: %(note)s"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "A team member"
+msgstr "Isang miyembro ng koponan"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Find the nonprofit you volunteered with. Nonprofits in the official registers are listed even when they have not joined Better Volunteer: note your hours there and they go to the team when it joins."
+msgstr "Hanapin ang nonprofit na pinagboluntaryuhan mo. Kasama rin ang mga nonprofit sa opisyal na rehistro kahit hindi pa sila sumasali sa Better Volunteer: itala ang iyong mga oras doon, at ipapadala ang mga ito sa team kapag sumali ito."
+
+#: apps/hours/templates/hours/_find.html
+msgid "Name in English or Hebrew, or register number"
+msgstr "Pangalan sa Ingles o Hebreo, o numero ng rehistro"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Type at least three letters of the name, or the whole number."
+msgstr "Mag-type ng hindi bababa sa tatlong letra ng pangalan, o ang buong numero."
+
+#: apps/hours/templates/hours/_find.html
+msgid "Search"
+msgstr "Maghanap"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Type at least three letters, or the whole register number."
+msgstr "Mag-type ng hindi bababa sa tatlong letra, o ang buong numero sa rehistro."
+
+#: apps/hours/templates/hours/_find.html
+msgid "That search took too long. Try more of the name, or the register number."
+msgstr "Masyadong matagal ang paghahanap na iyon. Subukan ang mas maraming bahagi ng pangalan, o ang numero sa rehistro."
+
+#: apps/hours/templates/hours/_find.html
+msgid "On Better Volunteer"
+msgstr "Sa Better Volunteer"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Log hours here"
+msgstr "Magtala ng oras dito"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Not on Better Volunteer yet"
+msgstr "Wala pa sa Better Volunteer"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Note hours here"
+msgstr "Itala ang oras dito"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Some results are left out. Add more of the name to narrow the list."
+msgstr "May ilang resulta na hindi kasama. Magdagdag pa ng pangalan para paliitin ang listahan."
+
+#: apps/hours/templates/hours/_find.html
+msgid "Nothing found"
+msgstr "Walang nakita"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Check the spelling, or try a shorter part of the name or the register number. A nonprofit that is in no register can register by hand, and once it is approved you can log hours with it."
+msgstr "Suriin ang baybay, o subukan ang mas maikling bahagi ng pangalan o numero ng rehistro. Maaaring magparehistro nang manwal ang nonprofit na wala sa anumang rehistro, at kapag naaprubahan na ito, maaari ka nang magtala ng oras kasama nito."
+
+#: apps/hours/templates/hours/_find.html
+msgid "Find your nonprofit in the registers"
+msgstr "Hanapin ang iyong nonprofit sa mga rehistro"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Where you logged hours before"
+msgstr "Kung saan ka dati nagtala ng oras"
+
+#: apps/hours/templates/hours/_noted.html
+msgid "Self-reported, counts toward nothing yet"
+msgstr "Iniulat sa sarili, hindi pa binibilang sa anuman"
+
+#: apps/hours/templates/hours/_noted.html
+msgid "It goes to the team when the nonprofit joins."
+msgstr "Ipapadala ito sa team kapag sumali ang nonprofit."
+
+#: apps/hours/templates/hours/_noted.html
+msgid "This nonprofit has joined. These hours were meant to go to its team but have not been sent yet; send them so a team member can verify them."
+msgstr "Sumali na ang nonprofit na ito. Dapat sana'y ipapadala ang mga oras na ito sa team nito pero hindi pa naipapadala; ipadala ang mga ito para mabeberipika ng miyembro ng team."
+
+#: apps/hours/templates/hours/_noted.html
+msgid "This nonprofit has joined. Send these hours so a team member can verify them."
+msgstr "Sumali na ang nonprofit na ito. Ipadala ang mga oras na ito para mabeberipika ng miyembro ng team."
+
+#: apps/hours/templates/hours/_noted.html
+msgid "Send for verification"
+msgstr "Ipadala para sa beripikasyon"
+
+#: apps/hours/templates/hours/_noted.html
+msgid "A claim for this nonprofit is waiting for review."
+msgstr "May claim para sa nonprofit na ito na naghihintay ng pagsusuri."
+
+#: apps/hours/templates/hours/_noted.html
+msgid "Invite its coordinator"
+msgstr "Imbitahan ang coordinator nito"
+
+#: apps/hours/templates/hours/_noted.html
+msgid "%(name)s has joined, but these hours are still waiting here:"
+msgstr "Sumali na ang %(name)s, pero naghihintay pa rin dito ang mga oras na ito:"
+
+#: apps/hours/templates/hours/_queue_entry.html
+msgid "Asks to correct verified hours"
+msgstr "Humihiling na itama ang beripikadong oras"
+
+#: apps/hours/templates/hours/_queue_entry.html
+msgid "These are your hours. Another team member must decide them."
+msgstr "Ito ang iyong mga oras. Dapat itong pagpasyahan ng ibang miyembro ng team."
+
+#: apps/hours/templates/hours/_queue_entry.html
+msgid "Verify"
+msgstr "Beripikahin"
+
+#: apps/hours/templates/hours/_queue_entry.html
+msgid "Details or decline"
+msgstr "Mga detalye o tanggihan"
+
+#: apps/hours/templates/hours/change.html
+msgid "Edit hours"
+msgstr "I-edit ang mga oras"
+
+#: apps/hours/templates/hours/change.html
+msgid "Ask to correct these hours"
+msgstr "Humiling na itama ang mga oras na ito"
+
+#: apps/hours/templates/hours/change.html
+msgid "Edit these hours"
+msgstr "I-edit ang mga oras na ito"
+
+#: apps/hours/templates/hours/change.html
+msgid "Your verified hours keep counting until a team member verifies the new values. If the team declines, they stay as they are. Nothing is lost: both versions stay in the history."
+msgstr "Mananatiling mabibilang ang iyong mga beripikadong oras hanggang mabeberipika ng miyembro ng team ang mga bagong halaga. Kung tatanggihan ng team, mananatili ang mga ito kung ano sila. Walang mawawala: nananatili sa kasaysayan ang parehong bersyon."
+
+#: apps/hours/templates/hours/change.html
+msgid "Each change you save is kept in the history with its old and new value, and your hours keep waiting for a team member."
+msgstr "Bawat pagbabagong i-save mo ay nakatala sa kasaysayan na may luma at bagong halaga, at mananatiling naghihintay sa miyembro ng team ang iyong mga oras."
+
+#: apps/hours/templates/hours/change.html
+msgid "Send the correction"
+msgstr "Ipadala ang pagtatama"
+
+#: apps/hours/templates/hours/change.html
+msgid "Save changes"
+msgstr "I-save ang mga pagbabago"
+
+#: apps/hours/templates/hours/change.html
+msgid "Back without saving"
+msgstr "Bumalik nang hindi nagse-save"
+
+#: apps/hours/templates/hours/detail.html
+msgid "See those hours"
+msgstr "Tingnan ang mga oras na iyon"
+
+#: apps/hours/templates/hours/detail.html
+msgid "A correction of these hours is waiting for the team. These hours keep counting until it is verified."
+msgstr "May naghihintay na pagtatama ng mga oras na ito para sa team. Patuloy na mabibilang ang mga oras na ito hanggang ito ay beripikahin."
+
+#: apps/hours/templates/hours/detail.html
+msgid "See the correction"
+msgstr "Tingnan ang pagtatama"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Details"
+msgstr "Mga detalye"
+
+#: apps/hours/templates/hours/detail.html
+msgid "What you did"
+msgstr "Ang ginawa mo"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Source"
+msgstr "Pinagmulan"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Noted"
+msgstr "Naitala"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Status"
+msgstr "Katayuan"
+
+#: apps/hours/templates/hours/detail.html
+msgid "You"
+msgstr "Ikaw"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Automatic check"
+msgstr "Awtomatikong pagsusuri"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Corrections"
+msgstr "Mga pagtatama"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Back to my hours"
+msgstr "Bumalik sa aking mga oras"
+
+#: apps/hours/templates/hours/detail.html
+msgid "This asks to correct your verified hours of %(date)s. Those keep counting until a team member verifies this correction."
+msgstr "Humihiling ito na itama ang iyong mga beripikadong oras ng %(date)s. Patuloy na mabibilang ang mga iyon hanggang mabeberipika ng miyembro ng team ang pagtatamang ito."
+
+#: apps/hours/templates/hours/detail.html
+msgid "This correction was verified. It replaced your hours of %(date)s, which stay in the history."
+msgstr "Na-verify ang pagtatamang ito. Pinalitan nito ang iyong mga oras ng %(date)s, na mananatili sa kasaysayan."
+
+#: apps/hours/templates/hours/detail.html
+msgid "This was a request to correct your hours of %(date)s. Those hours stand as they were."
+msgstr "Ito ay isang kahilingang itama ang iyong mga oras ng %(date)s. Nananatiling nakatayo ang mga oras na iyon gaya ng dati."
+
+#: apps/hours/templates/hours/detail.html
+msgid "Noted on %(date)s, before this nonprofit joined"
+msgstr "Naitala noong %(date)s, bago sumali ang nonprofit na ito"
+
+#: apps/hours/templates/hours/mine.html
+msgid "My hours"
+msgstr "Aking mga oras"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Hours count toward your totals once the nonprofit you helped verifies them."
+msgstr "Mabibilang lamang sa iyong kabuuan ang mga oras kapag beripikado na ng nonprofit na tinulungan mo."
+
+#: apps/hours/templates/hours/mine.html
+msgid "Log hours"
+msgstr "Itala ang mga oras"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Totals"
+msgstr "Mga kabuuan"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Verified hours"
+msgstr "Beripikadong oras"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Waiting for verification"
+msgstr "Naghihintay ng beripikasyon"
+
+#: apps/hours/templates/hours/mine.html
+msgid "These count once a team member verifies them."
+msgstr "Mabibilang ang mga ito kapag beripikado na ng miyembro ng team."
+
+#: apps/hours/templates/hours/mine.html
+msgid "Download my verified hours (spreadsheet file)"
+msgstr "I-download ang aking mga beripikadong oras (file ng spreadsheet)"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Volunteer days waiting for your hours"
+msgstr "Mga araw ng pagboboluntaryo na naghihintay sa iyong mga oras"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Log hours for this day"
+msgstr "Itala ang mga oras para sa araw na ito"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Not counted"
+msgstr "Hindi binibilang"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Pages of earlier hours"
+msgstr "Mga pahina ng naunang oras"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Self-reported at nonprofits that have not joined"
+msgstr "Iniulat sa sarili sa mga nonprofit na hindi pa sumasali"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Only you can see these. They count toward nothing (your level, Active status or benefits) until the nonprofit joins and a team member verifies them."
+msgstr "Ikaw lamang ang makakakita nito. Wala itong binibilang (ang iyong antas, Active status, o benepisyo) hanggang sumali ang nonprofit at beripikahin ng miyembro ng team."
+
+#: apps/hours/templates/hours/mine.html
+msgid "No hours yet"
+msgstr "Wala pang oras"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Log the hours you gave, or find a volunteer day to join. Verified hours start your climb through the levels."
+msgstr "Itala ang mga oras na ibinigay mo, o maghanap ng araw ng pagboboluntaryong sasalihan. Ang mga beripikadong oras ang magsisimula ng iyong pag-akyat sa mga antas."
+
+#: apps/hours/templates/hours/mine.html
+msgid "Find a volunteer day"
+msgstr "Maghanap ng araw ng boluntaryo"
+
+#: apps/hours/templates/hours/mine.html
+msgid "With %(count)s nonprofit"
+msgid_plural "With %(count)s nonprofits"
+msgstr[0] "Kasama ang %(count)s nonprofit"
+msgstr[1] "Kasama ang %(count)s nonprofit"
+
+#: apps/hours/templates/hours/new.html
+msgid "Your hours wait for a team member of the nonprofit to verify them. Verified hours count toward your totals."
+msgstr "Naghihintay ang iyong mga oras sa isang miyembro ng team ng nonprofit para beripikahin ang mga ito. Mabibilang sa iyong kabuuan ang mga beripikadong oras."
+
+#: apps/hours/templates/hours/new.html
+msgid "Choose a different nonprofit"
+msgstr "Pumili ng ibang nonprofit"
+
+#: apps/hours/templates/hours/new.html
+msgid "Log these hours"
+msgstr "Itala ang mga oras na ito"
+
+#: apps/hours/templates/hours/new.html
+msgid "You did not check out. Your last position reading inside the venue was at %(time)s, so the times below end there. Hours that end within a few minutes of it are verified at once; change the end and the team decides."
+msgstr "Hindi ka nag-check out. Ang huling pagbasa ng posisyon mo sa loob ng venue ay nasa %(time)s, kaya magtatapos doon ang mga oras sa ibaba. Ang mga oras na nagtatapos sa loob ng ilang minuto mula roon ay agad na beberipikahin; baguhin ang katapusan at ang team ang magpapasya."
+
+#: apps/hours/templates/hours/note.html
+msgid "Note your hours"
+msgstr "Itala ang iyong mga oras"
+
+#: apps/hours/templates/hours/note.html
+msgid "A claim is waiting for review"
+msgstr "May claim na naghihintay ng pagsusuri"
+
+#: apps/hours/templates/hours/note.html
+msgid "Unclaimed"
+msgstr "Hindi pa inaangkin"
+
+#: apps/hours/templates/hours/note.html
+msgid "About this nonprofit"
+msgstr "Tungkol sa nonprofit na ito"
+
+#: apps/hours/templates/hours/note.html
+msgid "This nonprofit is listed from the official register and has not joined Better Volunteer, so nobody there can verify your hours yet. Note them here. Only you can see them, and they count toward nothing (your level, Active status or benefits) until the nonprofit joins and a team member verifies them."
+msgstr "Nakalista ang nonprofit na ito mula sa opisyal na rehistro at hindi pa sumasali sa Better Volunteer, kaya wala pang sinumang makakabeberipika sa iyong mga oras doon. Itala mo muna ang mga ito rito. Ikaw lamang ang makakakita nito, at wala itong binibilang (ang iyong antas, Active status, o benepisyo) hanggang sumali ang nonprofit at beripikahin ng miyembro ng team ang mga ito."
+
+#: apps/hours/templates/hours/note.html
+msgid "Note these hours"
+msgstr "Itala ang mga oras na ito"
+
+#: apps/hours/templates/hours/note.html
+msgid "Invite your coordinator"
+msgstr "Imbitahan ang iyong coordinator"
+
+#: apps/hours/templates/hours/note.html
+msgid "Only the nonprofit's own team can verify your hours. Send its coordinator the link to this nonprofit's page so they can claim it."
+msgstr "Ang sariling team lamang ng nonprofit ang makakabeberipika sa iyong mga oras. Ipadala sa coordinator nito ang link sa pahina ng nonprofit na ito para maangkin nila ito."
+
+#: apps/hours/templates/hours/note.html
+msgid "Link to send"
+msgstr "Link na ipapadala"
+
+#: apps/hours/templates/hours/note.html
+msgid "Send by WhatsApp"
+msgstr "Ipadala sa pamamagitan ng WhatsApp"
+
+#: apps/hours/templates/hours/note.html
+msgid "Send a text message"
+msgstr "Magpadala ng text message"
+
+#: apps/hours/templates/hours/note.html
+msgid "Each button opens your own app with the message ready. Better Volunteer never reads your contacts and sends nothing for you."
+msgstr "Bumubukas ang bawat button sa sarili mong app na handa na ang mensahe. Hindi kailanman binabasa ng Better Volunteer ang iyong mga contact at walang ipinapadalang anuman para sa iyo."
+
+#: apps/hours/templates/hours/queue.html
+msgid "Verify hours"
+msgstr "I-beripika ang mga oras"
+
+#: apps/hours/templates/hours/queue.html
+msgid "Confirm the hours people gave your organization. Verified hours count toward their totals and levels, and each one names the person or rule that verified it."
+msgstr "Kumpirmahin ang mga oras na ibinigay ng mga tao sa inyong organisasyon. Ang mga beripikadong oras ay binibilang sa kanilang kabuuan at antas, at bawat isa ay nagsasabi kung sino o aling tuntunin ang nagberipika nito."
+
+#: apps/hours/templates/hours/queue.html
+msgid "Hours report for a funder"
+msgstr "Ulat ng oras para sa isang funder"
+
+#: apps/hours/templates/hours/queue.html
+msgid "You can verify hours once your organization is approved."
+msgstr "Maaari mong beripikahin ang mga oras kapag naaprubahan na ang iyong organisasyon."
+
+#: apps/hours/templates/hours/queue.html
+msgid "Overdue"
+msgstr "Lampas na sa takdang panahon"
+
+#: apps/hours/templates/hours/queue.html
+msgid "These have waited more than a week. Please decide them first."
+msgstr "Mahigit isang linggo nang naghihintay ang mga ito. Pakipagpasyahan muna ang mga ito."
+
+#: apps/hours/templates/hours/queue.html
+msgid "Nothing is waiting"
+msgstr "Walang naghihintay"
+
+#: apps/hours/templates/hours/queue.html
+msgid "When volunteers log hours with you, they appear here for you to verify. People can log hours for any volunteer day they joined."
+msgstr "Kapag nagtala ng oras ang mga boluntaryo sa iyo, lalabas ang mga ito rito para mabeberipika mo. Maaaring magtala ng oras ang mga tao para sa anumang araw ng pagboboluntaryo na sinalihan nila."
+
+#: apps/hours/templates/hours/queue.html
+msgid "Volunteer days"
+msgstr "Mga araw ng pagboboluntaryo"
+
+#: apps/hours/templates/hours/queue.html
+msgid "Recently decided"
+msgstr "Kamakailang napagpasyahan"
+
+#: apps/hours/templates/hours/queue.html
+msgid "Show all"
+msgstr "Ipakita lahat"
+
+#: apps/hours/templates/hours/report.html
+msgid "Hours report"
+msgstr "Ulat ng oras"
+
+#: apps/hours/templates/hours/report.html
+msgid "Verified hours for a range of dates, as a file a spreadsheet opens. It lists display names, never email addresses, and changes nothing."
+msgstr "Mga beripikadong oras para sa isang saklaw ng petsa, bilang file na mabubuksan sa spreadsheet. Ipinapakita nito ang mga display name, hindi kailanman email address, at walang binabago."
+
+#: apps/hours/templates/hours/report.html
+msgid "Dates"
+msgstr "Mga petsa"
+
+#: apps/hours/templates/hours/report.html
+msgid "First date"
+msgstr "Unang petsa"
+
+#: apps/hours/templates/hours/report.html
+msgid "Last date"
+msgstr "Huling petsa"
+
+#: apps/hours/templates/hours/report.html
+msgid "Show the total"
+msgstr "Ipakita ang kabuuan"
+
+#: apps/hours/templates/hours/report.html
+msgid "Download the file"
+msgstr "I-download ang file"
+
+#: apps/hours/templates/hours/report.html
+msgid "No verified hours fall in these dates."
+msgstr "Walang beripikadong oras sa mga petsang ito."
+
+#: apps/hours/templates/hours/report.html
+msgid "Back to verifying hours"
+msgstr "Bumalik sa pagbeberipika ng oras"
+
+#: apps/hours/templates/hours/report.html
+msgid "%(count)s entry, %(length)s in all."
+msgid_plural "%(count)s entries, %(length)s in all."
+msgstr[0] "%(count)s entry, %(length)s sa kabuuan."
+msgstr[1] "%(count)s na entry, %(length)s sa kabuuan."
+
+#: apps/hours/templates/hours/review.html
+msgid "Review hours"
+msgstr "Suriin ang mga oras"
+
+#: apps/hours/templates/hours/review.html
+msgid "What they did"
+msgstr "Ano ang ginawa nila"
+
+#: apps/hours/templates/hours/review.html
+msgid "Correction"
+msgstr "Pagtatama"
+
+#: apps/hours/templates/hours/review.html
+msgid "These hours ask to replace hours already verified. The verified hours keep counting until a correction is verified; declining it leaves them as they are."
+msgstr "Ang mga oras na ito ay humihiling na palitan ang mga oras na beripikado na. Patuloy na mabibilang ang mga beripikadong oras hanggang maberipika ang pagtatama; kapag tinanggihan ito, mananatili ang mga ito gaya ng dati."
+
+#: apps/hours/templates/hours/review.html
+msgid "See the verified hours"
+msgstr "Tingnan ang mga beripikadong oras"
+
+#: apps/hours/templates/hours/review.html
+msgid "Verified now"
+msgstr "Beripikado na ngayon"
+
+#: apps/hours/templates/hours/review.html
+msgid "Asked for"
+msgstr "Hiniling"
+
+#: apps/hours/templates/hours/review.html
+msgid "Your decision"
+msgstr "Iyong pasya"
+
+#: apps/hours/templates/hours/review.html
+msgid "Verify only hours you know were given. Your name is recorded with the decision."
+msgstr "Beripikahin lamang ang mga oras na alam mong naibigay. Itatala ang iyong pangalan kasama ng pasya."
+
+#: apps/hours/templates/hours/review.html
+msgid "Verify these hours"
+msgstr "Beripikahin ang mga oras na ito"
+
+#: apps/hours/templates/hours/review.html
+msgid "Decline"
+msgstr "Tanggihan"
+
+#: apps/hours/templates/hours/review.html
+msgid "Reason"
+msgstr "Dahilan"
+
+#: apps/hours/templates/hours/review.html
+msgid "The volunteer sees this, so say what to fix."
+msgstr "Makikita ito ng boluntaryo, kaya sabihin kung ano ang aayusin."
+
+#: apps/hours/templates/hours/review.html
+msgid "Decline these hours"
+msgstr "Tanggihan ang mga oras na ito"
+
+#: apps/hours/templates/hours/review.html
+msgid "Back to the queue"
+msgstr "Bumalik sa pila"
+
+#: apps/hours/templates/hours/review.html
+msgid "Hours from %(name)s"
+msgstr "Mga oras mula kay %(name)s"
+
+#: apps/hours/templatetags/hours.py
+msgid "%(span)s (next day)"
+msgstr "%(span)s (susunod na araw)"
+
+#: apps/hours/templatetags/hours.py
+msgid "Submitted just now"
+msgstr "Kaka-submit lang"
+
+#: apps/hours/templatetags/hours.py
+msgid "Waiting for %(time)s"
+msgstr "Naghihintay para sa %(time)s"
+
+#: apps/hours/unclaimed.py
+msgid "Your hours are noted. Only you can see them, and they count once the nonprofit has joined and a coordinator verifies them."
+msgstr "Naitala na ang iyong mga oras. Ikaw lamang ang makakakita nito, at mabibilang ang mga ito kapag sumali na ang nonprofit at beripikahin ng coordinator."
+
+#: apps/hours/unclaimed.py
+msgid "They go to the team when it joins."
+msgstr "Ipapadala ang mga ito sa team kapag sumali ito."
+
+#: apps/hours/unclaimed.py
+msgid "They stay with you until you send them."
+msgstr "Mananatili ang mga ito sa iyo hanggang ipadala mo."
+
+#: apps/hours/unclaimed.py
+msgid "Your hours were sent to the nonprofit. They count once a team member verifies them."
+msgstr "Ipinadala ang iyong mga oras sa nonprofit. Mabibilang ang mga ito kapag beripikado na ng miyembro ng team."
+
+#: apps/hours/unclaimed.py
+msgid "Your hours are withdrawn."
+msgstr "Binawi ang iyong mga oras."
+
+#: apps/hours/verify.py
+msgid "Choose verify or decline."
+msgstr "Piliin ang beripikahin o tanggihan."
+
+#: apps/hours/verify.py
+msgid "The hours are verified and now count."
+msgstr "Beripikado na at mabibilang ang mga oras."
+
+#: apps/hours/verify.py
+msgid "The hours are declined. The volunteer sees your reason."
+msgstr "Tinanggihan ang mga oras. Makikita ng boluntaryo ang iyong dahilan."
+
+#: apps/hours/views.py
+msgid "Your hours are logged and verified: %(rule)s."
+msgstr "Naitala at beripikado ang iyong mga oras: %(rule)s."
+
+#: apps/hours/views.py
+msgid "Your hours are logged. They count once the organization verifies them."
+msgstr "Naitala ang iyong mga oras. Mabibilang ang mga ito kapag beripikado na ng organisasyon."

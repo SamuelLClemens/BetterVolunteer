@@ -81,13 +81,14 @@ def menu_languages(market, current):
 
 @cache
 def _only_here():
-    """Languages that name one market: the default language of one market that no other market offers (he is Israel's). English and the rest tell nothing."""
+    """Languages that name one market: the default language of one market that is not the default of another (he is Israel's). Every market offers every language since 2026-12-20 (BV-LANG2), so offering no longer tells; English and the rest tell nothing."""
     markets = config()["markets"]
     return {
         entry["languages"][0]: code
         for code, entry in markets.items()
-        if not any(
-            entry["languages"][0] in other["languages"]
+        if entry["languages"][0] != settings.LANGUAGE_CODE
+        and not any(
+            entry["languages"][0] == other["languages"][0]
             for other_code, other in markets.items()
             if other_code != code
         )

@@ -1,0 +1,218 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/safety/forms.py
+msgid "What is wrong?"
+msgstr "Що не так?"
+
+#: apps/safety/forms.py
+msgid "Choose a reason"
+msgstr "Оберіть причину"
+
+#: apps/safety/forms.py
+msgid "More detail (optional)"
+msgstr "Більше подробиць (необов'язково)"
+
+#: apps/safety/hide.py
+msgid "Your profile"
+msgstr "Ваш профіль"
+
+#: apps/safety/hide.py
+msgid "Your photo"
+msgstr "Ваше фото"
+
+#: apps/safety/hide.py
+msgid "Your banner"
+msgstr "Ваш банер"
+
+#: apps/safety/hide.py
+msgid "Your picture"
+msgstr "Ваше зображення"
+
+#: apps/safety/hide.py
+msgid "Choose a reason from the list."
+msgstr "Оберіть причину зі списку."
+
+#: apps/safety/hide.py
+msgid "That item no longer exists."
+msgstr "Цього елемента більше не існує."
+
+#: apps/safety/notices.py
+msgid "Your profile was hidden from others"
+msgstr "Ваш профіль приховано від інших"
+
+#: apps/safety/notices.py
+msgid "Your photo was hidden from others"
+msgstr "Ваше фото приховано від інших"
+
+#: apps/safety/notices.py
+msgid "Your banner was hidden from others"
+msgstr "Ваш банер приховано від інших"
+
+#: apps/safety/notices.py
+msgid "Your picture was hidden from others"
+msgstr "Ваше зображення приховано від інших"
+
+#: apps/safety/notices.py
+msgid "Your profile is shown again"
+msgstr "Ваш профіль знову показується"
+
+#: apps/safety/notices.py
+msgid "Your photo is shown again"
+msgstr "Ваше фото знову показується"
+
+#: apps/safety/notices.py
+msgid "Your banner is shown again"
+msgstr "Ваш банер знову показується"
+
+#: apps/safety/notices.py
+msgid "Your picture is shown again"
+msgstr "Ваше зображення знову показується"
+
+#: apps/safety/notices.py
+msgid "Reason: %(reason)s. Only you can see it now. Open your profile to see what you can do."
+msgstr "Причина: %(reason)s. Тепер це бачите лише ви. Відкрийте свій профіль, щоб дізнатися, що можна зробити."
+
+#: apps/safety/notices.py
+msgid "Our team showed it again. Who can see your profile still follows your own choice."
+msgstr "Наша команда знову показала це. Те, хто бачить ваш профіль, і далі залежить від вашого вибору."
+
+#: apps/safety/notices.py
+msgid "Something of yours was hidden"
+msgstr "Дещо з вашого приховано"
+
+#: apps/safety/notices.py
+msgid "When our team hides your profile or a picture."
+msgstr "Коли наша команда приховує ваш профіль або зображення."
+
+#: apps/safety/notices.py
+msgid "Something of yours was shown again"
+msgstr "Дещо з вашого знову показано"
+
+#: apps/safety/notices.py
+msgid "When our team shows your profile or a picture again."
+msgstr "Коли наша команда знову показує ваш профіль або зображення."
+
+#: apps/safety/reports.py
+msgid "Choose a reason."
+msgstr "Оберіть причину."
+
+#: apps/safety/restrictions.py
+msgid "You cannot post right now."
+msgstr "Зараз ви не можете публікувати."
+
+#: apps/safety/restrictions.py
+msgid "Staff cannot limit themselves."
+msgstr "Персонал не може обмежувати себе сам."
+
+#: apps/safety/templates/safety/_form.html
+msgid "Send report"
+msgstr "Надіслати звіт"
+
+#: apps/safety/templates/safety/_form.html
+msgid "Plain text, at most %(count)s characters. Do not add anyone's contact details."
+msgstr "Простий текст, не більше %(count)s символів. Не додавайте чиїсь контактні дані."
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "Hidden by our team"
+msgstr "Приховано нашою командою"
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "Only you can see it now. Nothing was deleted."
+msgstr "Тепер це бачите лише ви. Нічого не видалено."
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "You can change what it shows, or make your profile private."
+msgstr "Ви можете змінити те, що показується, або зробити профіль приватним."
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "%(what)s is hidden from others"
+msgstr "%(what)s приховано від інших"
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "Our team hid it. Reason: %(reason)s."
+msgstr "Наша команда приховала це. Причина: %(reason)s."
+
+#: apps/safety/templates/safety/_report_profile.html
+msgid "Report this profile"
+msgstr "Поскаржитися на цей профіль"
+
+#: apps/safety/templates/safety/_report_profile.html
+msgid "(you will be asked to log in first)"
+msgstr "(спершу вас попросять увійти)"
+
+#: apps/safety/templates/safety/report.html
+msgid "Safety"
+msgstr "Безпека"
+
+#: apps/safety/templates/safety/report.html
+msgid "Tell us what is wrong. Our team reads every report we receive. The person you report is never told who reported."
+msgstr "Розкажіть, що не так. Наша команда читає кожен отриманий звіт. Людині, на яку ви скаржитеся, ніколи не повідомляють, хто подав скаргу."
+
+#: apps/safety/templates/safety/report.html
+msgid "Cancel and go back"
+msgstr "Скасувати і повернутися"
+
+#: apps/safety/templates/safety/thanks.html
+msgid "Thank you"
+msgstr "Дякуємо"
+
+#: apps/safety/templates/safety/thanks.html
+msgid "Our team reads the reports we receive. The person you reported is never told who reported."
+msgstr "Наша команда читає отримані звіти. Людині, на яку ви поскаржилися, ніколи не повідомляють, хто подав скаргу."
+
+#: apps/safety/templates/safety/thanks.html
+msgid "Back to home"
+msgstr "Назад на головну"
+
+#: apps/safety/views.py
+msgid "You have sent the most reports we take in one day. Please try again tomorrow."
+msgstr "Ви надіслали максимальну кількість звітів, яку ми приймаємо за один день. Спробуйте знову завтра."
+
+#: apps/safety/views.py
+msgid "Report this image"
+msgstr "Поскаржитися на це зображення"
+
+#: data/safety.json
+msgid "Hateful, offensive or violent"
+msgstr "Ворожий, образливий або насильницький зміст"
+
+#: data/safety.json
+msgid "Harassment or threats"
+msgstr "Переслідування або погрози"
+
+#: data/safety.json
+msgid "Shows someone's private information"
+msgstr "Показує чиюсь приватну інформацію"
+
+#: data/safety.json
+msgid "Pretends to be another person or organization"
+msgstr "Видає себе за іншу особу або організацію"
+
+#: data/safety.json
+msgid "Sexual or graphic content"
+msgstr "Сексуальний або шокуючий зміст"
+
+#: data/safety.json
+msgid "Spam or advertising"
+msgstr "Спам або реклама"
+
+#: data/safety.json
+msgid "Something else"
+msgstr "Інше"
+
+#: data/safety.json
+msgid "It was hidden by mistake"
+msgstr "Це приховано помилково"
+
+#: data/safety.json
+msgid "The owner changed it"
+msgstr "Власник змінив це"
+
+#: data/safety.json
+msgid "Our team looked again and it is fine"
+msgstr "Наша команда перевірила ще раз, і все гаразд"

@@ -1,0 +1,214 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/talent/contact.py
+msgid "Name the role you are inviting them to."
+msgstr "Вкажіть роль, на яку ви їх запрошуєте."
+
+#: apps/talent/templates/talent/_result.html
+msgid "A member"
+msgstr "Учасник"
+
+#: apps/talent/templates/talent/_result.html
+msgid "Verified hours by skill"
+msgstr "Підтверджені години за навичками"
+
+#: apps/talent/templates/talent/_result.html
+msgid "Verified hours by cause"
+msgstr "Підтверджені години за причинами"
+
+#: apps/talent/templates/talent/_result.html
+msgid "Endorsed skills"
+msgstr "Схвалені навички"
+
+#: apps/talent/templates/talent/_result.html
+msgid "Declared skills"
+msgstr "Заявлені навички"
+
+#: apps/talent/templates/talent/_result.html
+msgid "Send a message"
+msgstr "Надіслати повідомлення"
+
+#: apps/talent/templates/talent/_result.html
+msgid "Invite to a role"
+msgstr "Запросити на роль"
+
+#: apps/talent/templates/talent/_result.html
+msgid "Role"
+msgstr "Роль"
+
+#: apps/talent/templates/talent/_result.html
+msgid "Message"
+msgstr "Повідомлення"
+
+#: apps/talent/templates/talent/_result.html
+msgid "Send"
+msgstr "Надіслати"
+
+#: apps/talent/templates/talent/_result.html
+msgid "%(hours)s verified hour"
+msgid_plural "%(hours)s verified hours"
+msgstr[0] "%(hours)s підтверджена година"
+msgstr[1] "%(hours)s підтверджені години"
+msgstr[2] "%(hours)s підтверджених годин"
+
+#: apps/talent/templates/talent/_result.html
+msgid "%(n)s nonprofit"
+msgid_plural "%(n)s nonprofits"
+msgstr[0] "%(n)s некомерційна організація"
+msgstr[1] "%(n)s некомерційні організації"
+msgstr[2] "%(n)s некомерційних організацій"
+
+#: apps/talent/templates/talent/find.html
+msgid "Find people open to work"
+msgstr "Знайдіть людей, відкритих до роботи"
+
+#: apps/talent/templates/talent/find.html
+msgid "Find volunteers to invite"
+msgstr "Знайдіть волонтерів для запрошення"
+
+#: apps/talent/templates/talent/find.html
+msgid "Only members who chose to be found appear here, and you see only what each chose to show. Ratings, red flags and reliability are never shown. Records cannot be downloaded, sold or passed on."
+msgstr "Тут видно лише тих учасників, які обрали бути знайденими, і ви бачите лише те, що кожен з них вирішив показати. Оцінки, червоні прапорці та надійність ніколи не показуються. Записи не можна завантажувати, продавати або передавати."
+
+#: apps/talent/templates/talent/find.html
+msgid "Skill"
+msgstr "Навичка"
+
+#: apps/talent/templates/talent/find.html
+msgid "Any"
+msgstr "Будь-яка"
+
+#: apps/talent/templates/talent/find.html
+msgid "Cause"
+msgstr "Причина"
+
+#: apps/talent/templates/talent/find.html
+msgid "Verified hours, at least"
+msgstr "Підтверджених годин щонайменше"
+
+#: apps/talent/templates/talent/find.html
+msgid "Area"
+msgstr "Район"
+
+#: apps/talent/templates/talent/find.html
+msgid "Search"
+msgstr "Пошук"
+
+#: apps/talent/templates/talent/find.html
+msgid "Members"
+msgstr "Учасники"
+
+#: apps/talent/templates/talent/find.html
+msgid "Prove your email address to send messages."
+msgstr "Підтвердьте свою адресу електронної пошти, щоб надсилати повідомлення."
+
+#: apps/talent/templates/talent/find.html
+msgid "No member matches yet."
+msgstr "Жодного відповідного учасника ще немає."
+
+#: apps/talent/templates/talent/find.html
+msgid "More"
+msgstr "Більше"
+
+#: apps/talent/templates/talent/find.html
+msgid "Your organization may send %(most)s message a day."
+msgid_plural "Your organization may send %(most)s messages a day."
+msgstr[0] "Ваша організація може надіслати %(most)s повідомлення на день."
+msgstr[1] "Ваша організація може надіслати %(most)s повідомлення на день."
+msgstr[2] "Ваша організація може надіслати %(most)s повідомлень на день."
+
+#: apps/talent/templates/talent/find.html
+msgid "A member receives %(most)s invitation a week at most."
+msgid_plural "A member receives %(most)s invitations a week at most."
+msgstr[0] "Учасник отримує не більше %(most)s запрошення на тиждень."
+msgstr[1] "Учасник отримує не більше %(most)s запрошення на тиждень."
+msgstr[2] "Учасник отримує не більше %(most)s запрошень на тиждень."
+
+#: apps/talent/templates/talent/mine.html
+msgid "Open to work"
+msgstr "Відкритий до роботи"
+
+#: apps/talent/templates/talent/mine.html
+msgid "Your professional side"
+msgstr "Ваш професійний бік"
+
+#: apps/talent/templates/talent/mine.html
+msgid "Choose who may find you. Nobody finds you until you turn a choice on, and they see only the parts you tick. Ratings, red flags and reliability are never shown, and your record is never sold or handed over as a file."
+msgstr "Оберіть, хто може вас знайти. Вас ніхто не знайде, доки ви не увімкнете вибір, і людям видно лише те, що ви відзначите. Оцінки, червоні прапорці та надійність ніколи не показуються, а ваш запис ніколи не продається й не передається файлом."
+
+#: apps/talent/templates/talent/mine.html
+msgid "Being found by businesses and nonprofits is for members aged 18 and over."
+msgstr "Бути знайденим бізнесами та некомерційними організаціями можуть учасники віком від 18 років."
+
+#: apps/talent/templates/talent/mine.html
+msgid "Businesses"
+msgstr "Бізнеси"
+
+#: apps/talent/templates/talent/mine.html
+msgid "Open to work: approved businesses may find me and send me a message"
+msgstr "Відкритий до роботи: схвалені бізнеси можуть знайти мене і написати мені"
+
+#: apps/talent/templates/talent/mine.html
+msgid "What businesses see"
+msgstr "Що бачать бізнеси"
+
+#: apps/talent/templates/talent/mine.html
+msgid "Nonprofits"
+msgstr "Некомерційні організації"
+
+#: apps/talent/templates/talent/mine.html
+msgid "Open to nonprofit invitations: approved nonprofits may find me and invite me to a role"
+msgstr "Відкритий до запрошень: схвалені організації можуть знайти мене і запросити на роль"
+
+#: apps/talent/templates/talent/mine.html
+msgid "What nonprofits see, beside the skills you declared"
+msgstr "Що бачать організації, поруч із навичками, які я заявив"
+
+#: apps/talent/templates/talent/mine.html
+msgid "Show my area (the metro area of my city, never the city itself)"
+msgstr "Показувати мій район (метрополітенський район мого міста, ніколи не саме місто)"
+
+#: apps/talent/templates/talent/mine.html
+msgid "Show my name"
+msgstr "Показувати моє ім'я"
+
+#: apps/talent/templates/talent/mine.html
+msgid "Save"
+msgstr "Зберегти"
+
+#: apps/talent/templates/talent/mine.html
+msgid "Messages and invitations"
+msgstr "Повідомлення та запрошення"
+
+#: apps/talent/templates/talent/mine.html
+msgid "Invitation"
+msgstr "Запрошення"
+
+#: apps/talent/templates/talent/mine.html
+msgid "Nothing yet."
+msgstr "Поки нічого немає."
+
+#: apps/talent/views.py
+msgid "Saved. Your choices were updated."
+msgstr "Збережено. Ваш вибір оновлено."
+
+#: apps/talent/views.py
+msgid "Your organization has sent today's messages. Try tomorrow."
+msgstr "Ваша організація вже надіслала сьогоднішні повідомлення. Спробуйте завтра."
+
+#: apps/talent/views.py
+msgid "This member has had this week's invitations. Try later."
+msgstr "Цей учасник уже отримав запрошення цього тижня. Спробуйте пізніше."
+
+#: apps/talent/views.py
+msgid "That member cannot be reached now."
+msgstr "Цього учасника зараз не можна зв'язати."
+
+#: apps/talent/views.py
+msgid "Sent."
+msgstr "Надіслано."

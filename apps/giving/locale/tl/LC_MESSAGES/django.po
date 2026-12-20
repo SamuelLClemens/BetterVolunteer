@@ -1,0 +1,586 @@
+#
+msgid ""
+msgstr ""
+"Language: tl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/giving/donations.py
+msgid "Enter an amount such as 10 or 10.50."
+msgstr "Maglagay ng halaga gaya ng 10 o 10.50."
+
+#: apps/giving/donations.py
+msgid "Enter the amount as a whole number of cents or agorot."
+msgstr "Ilagay ang halaga bilang buong bilang ng cents o agorot."
+
+#: apps/giving/donations.py
+msgid "That amount is outside what this page takes."
+msgstr "Lampas ang halagang iyon sa tinatanggap ng pahinang ito."
+
+#: apps/giving/donations.py
+msgid "Donation to Better Volunteer"
+msgstr "Donasyon sa Better Volunteer"
+
+#: apps/giving/donations.py
+msgid "The payment page could not be opened. Nothing was charged."
+msgstr "Hindi mabuksan ang pahina ng bayad. Walang nasingil."
+
+#: apps/giving/drawviews.py
+msgid "This draw is not taking entries."
+msgstr "Hindi tumatanggap ng entry ang bunutang ito."
+
+#: apps/giving/drawviews.py
+msgid "Better Volunteer staff do not enter draws."
+msgstr "Hindi lumalahok ang staff ng Better Volunteer sa mga bunutan."
+
+#: apps/giving/drawviews.py
+msgid "Draws are not open to members under 18."
+msgstr "Hindi maaaring lumahok sa mga bunutan ang mga miyembrong wala pang 18 taong gulang."
+
+#: apps/giving/drawviews.py
+msgid "Draws open to members from the first fruit level."
+msgstr "Bukas ang mga bunutan sa mga miyembrong nasa unang antas ng prutas pataas."
+
+#: apps/giving/drawviews.py
+msgid "This gift card is more than a member's yearly limit for gift cards."
+msgstr "Lampas ang gift card na ito sa taunang limitasyon ng miyembro para sa mga gift card."
+
+#: apps/giving/drawviews.py
+msgid "The time to answer has passed."
+msgstr "Lumipas na ang oras para sumagot."
+
+#: apps/giving/drawviews.py
+msgid "This prize was not drawn for you."
+msgstr "Hindi ikaw ang nabunot para sa premyong ito."
+
+#: apps/giving/drawviews.py
+msgid "Draws are closed at the moment."
+msgstr "Sarado ang mga bunutan sa ngayon."
+
+#: apps/giving/drawviews.py
+msgid "You are in the draw. One entry each, the same for everyone."
+msgstr "Kasali ka na sa bunot. Isang entry bawat tao, pareho para sa lahat."
+
+#: apps/giving/drawviews.py
+msgid "You left the draw."
+msgstr "Umalis ka na sa bunot."
+
+#: apps/giving/drawviews.py
+msgid "You declined the prize. It passes to the next member drawn."
+msgstr "Tinanggihan mo ang premyo. Mapupunta ito sa susunod na miyembrong mabubunot."
+
+#: apps/giving/drawviews.py
+msgid "You accepted the prize. Your voucher is under Rewards."
+msgstr "Tinanggap mo ang premyo. Nasa ilalim ng Rewards ang iyong voucher."
+
+#: apps/giving/forms.py
+msgid "What do you give?"
+msgstr "Ano ang ibinibigay mo?"
+
+#: apps/giving/forms.py
+msgid "Title"
+msgstr "Pamagat"
+
+#: apps/giving/forms.py
+msgid "What a member reads first, for example: A free shirt."
+msgstr "Ang unang mababasa ng miyembro, halimbawa: Libreng shirt."
+
+#: apps/giving/forms.py
+msgid "Terms"
+msgstr "Mga Tuntunin"
+
+#: apps/giving/forms.py
+msgid "The page prints this exactly as you write it, under the words Stated by the business."
+msgstr "Ilalathala ito ng pahina nang eksakto gaya ng isinulat mo, sa ilalim ng mga salitang Ayon sa negosyo."
+
+#: apps/giving/forms.py
+msgid "How many items or services?"
+msgstr "Ilan ang mga item o serbisyo?"
+
+#: apps/giving/forms.py
+msgid "Value of one gift card"
+msgstr "Halaga ng isang gift card"
+
+#: apps/giving/forms.py
+msgid "Total you state"
+msgstr "Kabuuang idinedeklara mo"
+
+#: apps/giving/forms.py
+msgid "For gift cards, discounts and donations. The site does not check it and moves no money."
+msgstr "Para sa mga gift card, diskuwento, at donasyon. Hindi ito sinusuri ng site at walang perang inililipat."
+
+#: apps/giving/forms.py
+msgid "Extra discount (percent, optional)"
+msgstr "Karagdagang diskuwento (porsyento, opsyonal)"
+
+#: apps/giving/forms.py
+msgid "For a discount total only: the percent you take off beyond the base discount every Active member already gets. Your team sees a figure worked out from it."
+msgstr "Para sa kabuuan ng diskuwento lamang: ang porsyentong ibabawas mo bukod sa pangunahing diskuwento na nakukuha na ng bawat Active na miyembro. Makikita ng iyong team ang halagang kinuwenta mula rito."
+
+#: apps/giving/forms.py
+msgid "Most for one member (optional)"
+msgstr "Pinakamarami para sa isang miyembro (opsyonal)"
+
+#: apps/giving/forms.py
+msgid "For a discount total only. Stated on the page; the site does not count it per member."
+msgstr "Para sa kabuuan ng diskuwento lamang. Nakasaad ito sa pahina; hindi ito binibilang ng site bawat miyembro."
+
+#: apps/giving/forms.py
+msgid "How often (a donation only)"
+msgstr "Gaano kadalas (donasyon lamang)"
+
+#: apps/giving/forms.py
+msgid "A donation to Better Volunteer's running costs is a promise recorded here: nothing is paid through the site and a donation buys nothing."
+msgstr "Ang donasyon para sa operating costs ng Better Volunteer ay pangakong nakatala rito: walang binabayaran sa pamamagitan ng site, at walang nabibili ang donasyon."
+
+#: apps/giving/forms.py
+msgid "Show our name as a supporter (a donation only)"
+msgstr "Ipakita ang aming pangalan bilang tagasuporta (donasyon lamang)"
+
+#: apps/giving/forms.py
+msgid "Only after Better Volunteer has received it outside the site. The page says Supports Better Volunteer and never an amount."
+msgstr "Pagkatapos lamang matanggap ng Better Volunteer ang donasyon sa labas ng site. Ang pahina ay magsasabing Sumusuporta sa Better Volunteer, at hindi kailanman ang halaga."
+
+#: apps/giving/forms.py
+msgid "Sizes or choices (optional)"
+msgstr "Mga laki o pagpipilian (opsyonal)"
+
+#: apps/giving/forms.py
+msgid "One per line, with how many of each, for example S: 20. They must add up to the number above. A member picks one and cannot type their own."
+msgstr "Isa bawat linya, kasama kung ilan sa bawat isa, halimbawa S: 20. Dapat itong magkasya sa bilang sa itaas. Pipili ang miyembro ng isa at hindi makapag-type ng sarili niya."
+
+#: apps/giving/forms.py
+msgid "Give it by a draw"
+msgstr "Ibigay sa pamamagitan ng bunot"
+
+#: apps/giving/forms.py
+msgid "For one item, one service or one gift card. Members at the level enter, each with one equal entry, and one is drawn by chance on the last day. You see the name only after they accept."
+msgstr "Para sa isang item, isang serbisyo, o isang gift card. Maglalagay ng entry ang mga miyembrong nasa antas, bawat isa may pantay na entry, at may bubunutin sa huling araw. Makikita mo ang pangalan pagkatapos nilang tanggapin."
+
+#: apps/giving/forms.py
+msgid "Who may claim it?"
+msgstr "Sino ang maaaring mag-claim?"
+
+#: apps/giving/forms.py
+msgid "Level"
+msgstr "Antas"
+
+#: apps/giving/forms.py
+msgid "A level is a number of verified volunteer hours that decides who may claim. It is never a price."
+msgstr "Ang antas ay bilang ng beripikadong oras ng pagboboluntaryo na nagtatakda kung sino ang maaaring mag-claim. Hindi ito kailanman presyo."
+
+#: apps/giving/forms.py
+msgid "Where is it for?"
+msgstr "Para saan ito?"
+
+#: apps/giving/forms.py
+msgid "First day"
+msgstr "Unang araw"
+
+#: apps/giving/forms.py
+msgid "Last day"
+msgstr "Huling araw"
+
+#: apps/giving/forms.py
+msgid "Anywhere in the country"
+msgstr "Saanman sa bansa"
+
+#: apps/giving/forms.py
+msgid "Not needed (all members)"
+msgstr "Hindi kailangan (lahat ng miyembro)"
+
+#: apps/giving/forms.py
+msgid "Each line is a name and a number, such as M: 40, and each name once."
+msgstr "Bawat linya ay pangalan at numero, gaya ng M: 40, at bawat pangalan ay isang beses lamang."
+
+#: apps/giving/forms.py
+msgid "Each size needs at least one."
+msgstr "Kailangan ng kahit isa sa bawat laki."
+
+#: apps/giving/grantviews.py
+msgid "Pick a size first."
+msgstr "Pumili muna ng laki."
+
+#: apps/giving/grantviews.py
+msgid "That size has all been claimed. Pick another."
+msgstr "Naubos na ang laking iyon. Pumili ng iba."
+
+#: apps/giving/receipt.py
+msgid "Thank you. This page does not issue a tax receipt, and Better Volunteer makes no statement about tax treatment. Receipt wording is still being reviewed."
+msgstr "Salamat. Hindi nagbibigay ng resibo para sa buwis ang pahinang ito, at walang pahayag ang Better Volunteer tungkol sa pagtrato sa buwis. Kasalukuyan pang sinusuri ang wording ng resibo."
+
+#: apps/giving/templates/giving/_claim.html
+msgid "Size"
+msgstr "Laki"
+
+#: apps/giving/templates/giving/_claim.html
+msgid "all claimed"
+msgstr "naubos na lahat"
+
+#: apps/giving/templates/giving/_claim.html
+msgid "Claim"
+msgstr "I-claim"
+
+#: apps/giving/templates/giving/_link.html
+msgid "You were drawn for a prize"
+msgstr "Nabunot ka para sa isang premyo"
+
+#: apps/giving/templates/giving/_link.html
+msgid "Accept or decline it"
+msgstr "Tanggapin o tanggihan ito"
+
+#: apps/giving/templates/giving/_link.html
+msgid "Free items and services"
+msgstr "Mga libreng item at serbisyo"
+
+#: apps/giving/templates/giving/_link.html
+msgid "Prize draws"
+msgstr "Mga bunutan ng premyo"
+
+#: apps/giving/templates/giving/_public.html
+msgid "What this business gives members"
+msgstr "Ano ang ibinibigay ng negosyong ito sa mga miyembro"
+
+#: apps/giving/templates/giving/_public.html
+msgid "For all members"
+msgstr "Para sa lahat ng miyembro"
+
+#: apps/giving/templates/giving/_public.html
+msgid "Fully used"
+msgstr "Lubusang nagamit"
+
+#: apps/giving/templates/giving/_public.html
+msgid "Open"
+msgstr "Buksan"
+
+#: apps/giving/templates/giving/_public.html
+msgid "Stated by the business"
+msgstr "Ayon sa negosyo"
+
+#: apps/giving/templates/giving/_public.html
+msgid "For members at level %(level)s"
+msgstr "Para sa mga miyembrong nasa antas %(level)s"
+
+#: apps/giving/templates/giving/_public.html
+msgid "For members at level %(level)s and above"
+msgstr "Para sa mga miyembrong nasa antas %(level)s pataas"
+
+#: apps/giving/templates/giving/_public.html
+msgid "Up to %(total)s in member discounts"
+msgstr "Hanggang %(total)s sa diskuwento ng mga miyembro"
+
+#: apps/giving/templates/giving/_public.html
+msgid "%(percent)s%% beyond the base discount"
+msgstr "%(percent)s%% lampas sa pangunahing diskuwento"
+
+#: apps/giving/templates/giving/_public.html
+msgid "Up to %(limit)s for one member"
+msgstr "Hanggang %(limit)s bawat miyembro"
+
+#: apps/giving/templates/giving/_public.html
+msgid "Until %(day)s"
+msgstr "Hanggang %(day)s"
+
+#: apps/giving/templates/giving/_supports.html
+msgid "Supports Better Volunteer"
+msgstr "Sumusuporta sa Better Volunteer"
+
+#: apps/giving/templates/giving/donate.html
+msgid "Give a donation"
+msgstr "Magbigay ng donasyon"
+
+#: apps/giving/templates/giving/donate.html
+msgid "Your gift"
+msgstr "Ang iyong regalo"
+
+#: apps/giving/templates/giving/donate.html
+msgid "A donation buys nothing. It does not change your level, your badges or what you can use, and it is not tied to any volunteer activity."
+msgstr "Walang nabibili ang donasyon. Hindi nito binabago ang iyong antas, mga badge, o kung ano ang maaari mong gamitin, at hindi ito nakatali sa anumang gawain sa pagboboluntaryo."
+
+#: apps/giving/templates/giving/donate.html
+msgid "Continue to payment"
+msgstr "Magpatuloy sa pagbabayad"
+
+#: apps/giving/templates/giving/donate.html
+msgid "Better Volunteer donation"
+msgstr "Donasyon sa Better Volunteer"
+
+#: apps/giving/templates/giving/donate.html
+msgid "Thank you. Your gift went through."
+msgstr "Salamat. Matagumpay ang iyong regalo."
+
+#: apps/giving/templates/giving/donate.html
+msgid "The payment did not go through. Nothing was charged."
+msgstr "Hindi natuloy ang bayad. Walang nasingil."
+
+#: apps/giving/templates/giving/donate.html
+msgid "Pay with Apple Pay or Google Pay"
+msgstr "Magbayad gamit ang Apple Pay o Google Pay"
+
+#: apps/giving/templates/giving/donate.html
+msgid "Amount in %(currency)s"
+msgstr "Halaga sa %(currency)s"
+
+#: apps/giving/templates/giving/donate.html
+msgid "From %(min_amount)s to %(max_amount)s %(currency)s."
+msgstr "Mula %(min_amount)s hanggang %(max_amount)s %(currency)s."
+
+#: apps/giving/templates/giving/draws.html
+msgid "One prize, drawn by chance among members who enter. One equal entry each."
+msgstr "Isang premyo, na bubunutin nang hindi inaasahan sa mga miyembrong sumali. Isang pantay na entry bawat isa."
+
+#: apps/giving/templates/giving/draws.html
+msgid "A business gives one prize. Members at its level enter during the window, each with one entry, the same for everyone: hours, level, past claims and donations add nothing. On the last day one entry is drawn by chance."
+msgstr "Nagbibigay ng isang premyo ang isang negosyo. Maglalagay ng entry ang mga miyembro sa antas nito sa loob ng panahon, bawat isa may isang entry, pareho para sa lahat: ang oras, antas, mga nakaraang claim, at donasyon ay walang dagdag. Sa huling araw, may isang entry na bubunutin nang hindi inaasahan."
+
+#: apps/giving/templates/giving/draws.html
+msgid "Notice: entering is free. Rules for prize draws differ by country and state; this page is general information, not legal advice. The draw is set up by the site owner and has not been reviewed by a lawyer."
+msgstr "Paunawa: libre ang pagsali. Nag-iiba ang mga tuntunin ng mga bunutan ayon sa bansa at estado; ang pahinang ito ay pangkalahatang impormasyon, hindi payo legal. Inihanda ng may-ari ng site ang bunutan at hindi pa ito nasusuri ng abogado."
+
+#: apps/giving/templates/giving/draws.html
+msgid "You were drawn"
+msgstr "Nabunot ka"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Accept"
+msgstr "Tanggapin"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Decline"
+msgstr "Tanggihan"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Open draws"
+msgstr "Mga bukas na bunutan"
+
+#: apps/giving/templates/giving/draws.html
+msgid "You are in this draw."
+msgstr "Kasali ka sa bunutang ito."
+
+#: apps/giving/templates/giving/draws.html
+msgid "Leave the draw"
+msgstr "Umalis sa bunutan"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Enter the draw"
+msgstr "Sumali sa bunutan"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Seed commitment, fixed before entries opened"
+msgstr "Seed commitment, itinakda bago magbukas ang mga entry"
+
+#: apps/giving/templates/giving/draws.html
+msgid "No open draws right now."
+msgstr "Walang bukas na bunutan sa ngayon."
+
+#: apps/giving/templates/giving/draws.html
+msgid "Finished draws"
+msgstr "Mga natapos na bunutan"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Seed"
+msgstr "Seed"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Seed commitment"
+msgstr "Seed commitment"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Entry list fingerprint"
+msgstr "Fingerprint ng listahan ng entry"
+
+#: apps/giving/templates/giving/draws.html
+msgid "How the draw works"
+msgstr "Paano gumagana ang bunutan"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Method"
+msgstr "Paraan"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Accept by %(until)s, or it passes to the next member drawn. The business sees your name only after you accept."
+msgstr "Tanggapin bago ang %(until)s, o mapupunta ito sa susunod na miyembrong mabubunot. Makikita lamang ng negosyo ang iyong pangalan pagkatapos mong tanggapin."
+
+#: apps/giving/templates/giving/draws.html
+msgid "Closes and is drawn at %(closes)s"
+msgstr "Magsasara at bubunutin sa %(closes)s"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Entries so far: %(n)s."
+msgstr "Mga entry hanggang ngayon: %(n)s."
+
+#: apps/giving/templates/giving/draws.html
+msgid "Drawn at %(at)s"
+msgstr "Nabunot noong %(at)s"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Before entries open, the site makes a secret random seed and publishes its SHA-256 fingerprint here. At the close, the entries are put in the order they were made and the list's fingerprint is recorded. The member drawn is entry number HMAC-SHA256(seed, \"draw number:round:list fingerprint\") divided by the number of entries, keeping the remainder. After the draw the seed is published, so anyone with the list can repeat it. The business has no part in it."
+msgstr "Bago magbukas ang mga entry, gumagawa ang site ng lihim na random seed at inilalathala rito ang SHA-256 fingerprint nito. Sa pagsasara, inaayos ang mga entry ayon sa pagkakagawa nila, at itinatala ang fingerprint ng listahan. Ang miyembrong nabunot ay entry bilang HMAC-SHA256(seed, \"draw number:round:list fingerprint\") na hinati sa bilang ng mga entry, at ang natitira ang gagamitin. Pagkatapos ng bunot, inilalathala ang seed para maulit ito ng sinumang may listahan. Walang bahagi ang negosyo rito."
+
+#: apps/giving/templates/giving/draws.html
+msgid "The member drawn has %(days)s days to accept. A prize declined or not answered in time passes to a second draw by the same method, with the next round number and without the members already drawn. Entry lists are deleted some weeks after the close; the count and fingerprint stay."
+msgstr "May %(days)s araw ang nabunot na miyembro para tumanggap. Ang premyong tinanggihan o hindi nasagot sa tamang oras ay mapupunta sa pangalawang bunot gamit ang parehong paraan, na may susunod na numero ng round at hindi kasama ang mga miyembrong nabunot na. Binubura ang mga listahan ng entry ilang linggo pagkatapos ng pagsasara; nananatili ang bilang at fingerprint."
+
+#: apps/giving/templates/giving/form.html
+msgid "Make a pledge"
+msgstr "Gumawa ng pangako"
+
+#: apps/giving/templates/giving/form.html
+msgid "Change a pledge"
+msgstr "Palitan ang pangako"
+
+#: apps/giving/templates/giving/form.html
+msgid "Staff approved this pledge. A change sends it back to them, and it leaves your page until they approve it again."
+msgstr "Inaprubahan ng staff ang pangakong ito. Kapag binago mo ito, ibabalik ito sa kanila, at mawawala ito sa iyong pahina hanggang muli nila itong aprubahan."
+
+#: apps/giving/templates/giving/form.html
+msgid "The pledge"
+msgstr "Ang pangako"
+
+#: apps/giving/templates/giving/form.html
+msgid "Save"
+msgstr "I-save"
+
+#: apps/giving/templates/giving/form.html
+msgid "Cancel"
+msgstr "Kanselahin"
+
+#: apps/giving/templates/giving/grants.html
+msgid "Items and services that businesses give to members at a level, while stock lasts."
+msgstr "Mga item at serbisyong ibinibigay ng mga negosyo sa mga miyembro sa isang antas, habang may stock pa."
+
+#: apps/giving/templates/giving/grants.html
+msgid "Each business states what it gives, up to a stock it sets, while it lasts. One per member, first come first served. You show your voucher at the business."
+msgstr "Sinasabi ng bawat negosyo kung ano ang ibinibigay nito, hanggang sa stock na itinakda nito, habang may natitira pa. Isa bawat miyembro, unang dumating, unang pagsilbihan. Ipakita ang iyong voucher sa negosyo."
+
+#: apps/giving/templates/giving/grants.html
+msgid "You claimed this. Your voucher is under Rewards."
+msgstr "Nakuha mo na ito. Nasa ilalim ng Rewards ang iyong voucher."
+
+#: apps/giving/templates/giving/grants.html
+msgid "Fully claimed"
+msgstr "Ubos na ang lahat ng nakuha"
+
+#: apps/giving/templates/giving/grants.html
+msgid "No free items or services right now."
+msgstr "Walang libreng item o serbisyo sa ngayon."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Giving pledges"
+msgstr "Mga pangako sa pagbibigay"
+
+#: apps/giving/templates/giving/manage.html
+msgid "State what your business gives members, in your own words. Staff read every pledge before it shows on your page, and the page says Stated by the business. Better Volunteer holds no money, no gift card code and no member's contact details: you deliver what you pledge."
+msgstr "Sabihin kung ano ang ibinibigay ng iyong negosyo sa mga miyembro, sa sarili mong mga salita. Binabasa ng staff ang bawat pangako bago ito lumabas sa iyong pahina, at sinasabi ng pahina na Ayon sa negosyo. Hindi humahawak ang Better Volunteer ng pera, code ng gift card, o detalye ng kontak ng miyembro: ikaw ang maghahatid ng ipinangako mo."
+
+#: apps/giving/templates/giving/manage.html
+msgid "All members"
+msgstr "Lahat ng miyembro"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Recorded so far"
+msgstr "Naitala hanggang ngayon"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Worked out from the amounts your cashiers typed at Scan and your extra percent. Recorded by you, not checked by the site."
+msgstr "Kinuwenta mula sa mga halagang tinype ng iyong cashier sa Scan at sa karagdagang porsyento mo. Itinala mo ito; hindi ito sinusuri ng site."
+
+#: apps/giving/templates/giving/manage.html
+msgid "The recorded figure has reached your stated total. Raise the total, end the pledge, or keep giving members the base discount."
+msgstr "Naabot na ng naitalang halaga ang kabuuang idineklara mo. Itaas ang kabuuan, tapusin ang pangako, o ipagpatuloy ang pangunahing diskuwento sa mga miyembro."
+
+#: apps/giving/templates/giving/manage.html
+msgid "You hand each card over yourself, from your own cards or a named card list. Better Volunteer stores no card number or code, and no card reaches a member until the owner sets a yearly cap."
+msgstr "Ikaw mismo ang magbibigay ng bawat card, mula sa sarili mong mga card o isang pinangalanang listahan ng card. Hindi nag-iimbak ang Better Volunteer ng numero o code ng card, at walang card na makakarating sa miyembro hanggang maitakda ng may-ari ang taunang limitasyon."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Prize draw"
+msgstr "Bunot ng premyo"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Accepted by"
+msgstr "Tinanggap ng"
+
+#: apps/giving/templates/giving/manage.html
+msgid "The site draws the winner by chance; you have no part in it and see a name only after the winner accepts."
+msgstr "Ang site ang bumubunot ng mananalo nang hindi inaasahan; wala kang bahagi rito, at makikita mo lamang ang pangalan pagkatapos tanggapin ng mananalo."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Prize draw: it opens when staff approve the pledge."
+msgstr "Bunot ng premyo: magbubukas ito kapag inaprubahan ng staff ang pangako."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Better Volunteer has marked this received outside the site."
+msgstr "Minarkahan ng Better Volunteer na natanggap ito sa labas ng site."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Pledged: nothing has been received yet. The owner of Better Volunteer will agree with you how to pay, outside this site."
+msgstr "Ipinangako: wala pang natatanggap. Sasang-ayon ang may-ari ng Better Volunteer sa iyo kung paano magbabayad, sa labas ng site na ito."
+
+#: apps/giving/templates/giving/manage.html
+msgid "A donation buys nothing: no offer, rank or support changes with it."
+msgstr "Walang nabibili ang donasyon: walang alok, ranggo, o suporta ang nagbabago dahil dito."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Change"
+msgstr "Baguhin"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Send to staff"
+msgstr "Ipadala sa staff"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Withdraw"
+msgstr "I-withdraw"
+
+#: apps/giving/templates/giving/manage.html
+msgid "No pledges yet."
+msgstr "Wala pang pangako."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Level %(level)s only"
+msgstr "Antas %(level)s lamang"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Level %(level)s and above"
+msgstr "Antas %(level)s pataas"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Stated total: %(total)s."
+msgstr "Kabuuang idineklara: %(total)s."
+
+#: apps/giving/templates/giving/manage.html
+msgid "%(total)s in gift cards of %(face)s: %(cards)s cards."
+msgstr "%(total)s sa mga gift card na %(face)s bawat isa: %(cards)s na card."
+
+#: apps/giving/templates/giving/manage.html
+msgid "%(rest)s is left over and buys no whole card."
+msgstr "May natitira pang %(rest)s na hindi sapat para sa isang buong card."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Entries: %(n)s."
+msgstr "Mga entry: %(n)s."
+
+#: apps/giving/templates/giving/manage.html
+msgid "a member who chose no name"
+msgstr "isang miyembrong hindi nagpili ng pangalan"
+
+#: apps/giving/views.py
+msgid "Owners and admins of an approved business make pledges."
+msgstr "Ang mga may-ari at admin ng isang aprubadong negosyo ang gumagawa ng mga pangako."
+
+#: apps/giving/views.py
+msgid "Saved: %(title)s."
+msgstr "Naisave: %(title)s."
+
+#: apps/giving/views.py
+msgid "Owners and admins of an approved business do this."
+msgstr "Ginagawa ito ng mga may-ari at admin ng isang aprubadong negosyo."
+
+#: apps/giving/views.py
+msgid "Sent to staff: %(title)s. It shows on your page once they approve it."
+msgstr "Ipinadala sa staff: %(title)s. Lalabas ito sa pahina mo kapag inaprubahan nila."
+
+#: apps/giving/views.py
+msgid "Withdrawn: %(title)s."
+msgstr "Binawi: %(title)s."

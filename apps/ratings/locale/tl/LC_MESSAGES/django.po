@@ -1,0 +1,1264 @@
+#
+msgid ""
+msgstr ""
+"Language: tl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/ratings/aboutviews.py
+msgid "Keep your answer to %(count)d characters or fewer."
+msgstr "Panatilihing hanggang %(count)d karakter ang iyong sagot."
+
+#: apps/ratings/aboutviews.py
+msgid "Your answer is saved. The nonprofit's team can read it."
+msgstr "Na-save ang iyong sagot. Mababasa ito ng koponan ng nonprofit."
+
+#: apps/ratings/aboutviews.py
+msgid "Staff will review it and tell you what they decide."
+msgstr "Susuriin ito ng staff at sasabihan ka nila ng kanilang pasya."
+
+#: apps/ratings/answering.py
+msgid "This record cannot be changed."
+msgstr "Hindi na mababago ang talaang ito."
+
+#: apps/ratings/answering.py
+msgid "You already asked staff to review this."
+msgstr "Humingi ka na ng pagsusuri ng staff para dito."
+
+#: apps/ratings/answering.py
+msgid "Ratings and red flags are switched off."
+msgstr "Naka-off ang mga rating at red flag."
+
+#: apps/ratings/answering.py
+msgid "Only staff decide a request for a review."
+msgstr "Tanging staff ang nagpapasya sa kahilingan para sa pagsusuri."
+
+#: apps/ratings/answering.py
+msgid "This record no longer exists."
+msgstr "Wala na ang talaang ito."
+
+#: apps/ratings/answering.py
+msgid "The volunteer has not asked for a review."
+msgstr "Hindi humingi ng pagsusuri ang boluntaryo."
+
+#: apps/ratings/answering.py
+msgid "This request was already decided."
+msgstr "Napagpasyahan na ang kahilingang ito."
+
+#: apps/ratings/answering.py
+msgid "Choose to keep the record or to remove it."
+msgstr "Piliin kung itatago o aalisin ang talaan."
+
+#: apps/ratings/answering.py
+msgid "Write the reason the volunteer will read."
+msgstr "Isulat ang dahilang mababasa ng boluntaryo."
+
+#: apps/ratings/answering.py
+msgid "Keep the reason to %(count)d characters or fewer."
+msgstr "Panatilihing hanggang %(count)d karakter ang dahilan."
+
+#: apps/ratings/endorse.py
+msgid "Only owners, admins and coordinators can endorse volunteers."
+msgstr "Tanging mga may-ari, admin at koordinator ang maaaring mag-endorso ng mga boluntaryo."
+
+#: apps/ratings/endorse.py
+msgid "Only approved nonprofits can endorse volunteers."
+msgstr "Tanging mga aprubadong nonprofit ang maaaring mag-endorso ng mga boluntaryo."
+
+#: apps/ratings/endorse.py
+msgid "You cannot endorse yourself."
+msgstr "Hindi mo maaaring i-endorso ang sarili mo."
+
+#: apps/ratings/endorse.py
+msgid "You can endorse people who have verified hours with your nonprofit."
+msgstr "Maaari mong i-endorso ang mga taong may beripikadong oras sa iyong nonprofit."
+
+#: apps/ratings/endorse.py
+msgid "Choose skills from the list."
+msgstr "Pumili ng kasanayan mula sa listahan."
+
+#: apps/ratings/endorse.py
+msgid "Choose at most %(count)d skills."
+msgstr "Pumili ng hanggang %(count)d kasanayan."
+
+#: apps/ratings/endorse.py
+msgid "Choose at least one skill or write a recommendation."
+msgstr "Pumili ng kahit isang kasanayan o sumulat ng rekomendasyon."
+
+#: apps/ratings/endorse.py
+msgid "This volunteer chose not to show your endorsement. It cannot be sent again."
+msgstr "Pinili ng boluntaryong ito na huwag ipakita ang iyong endorsement. Hindi na ito maipapadala muli."
+
+#: apps/ratings/endorse.py
+msgid "This endorsement changed while you were reading. Please read it again."
+msgstr "Nagbago ang endorsement na ito habang binabasa mo. Pakibasa itong muli."
+
+#: apps/ratings/forms.py
+msgid "1 · Poor"
+msgstr "1 · Mahina"
+
+#: apps/ratings/forms.py
+msgid "2 · Fair"
+msgstr "2 · Katamtaman"
+
+#: apps/ratings/forms.py
+msgid "3 · Good"
+msgstr "3 · Mabuti"
+
+#: apps/ratings/forms.py
+msgid "4 · Very good"
+msgstr "4 · Napakabuti"
+
+#: apps/ratings/forms.py
+msgid "5 · Excellent"
+msgstr "5 · Napakahusay"
+
+#: apps/ratings/forms.py
+msgid "Your rating"
+msgstr "Ang iyong rating"
+
+#: apps/ratings/forms.py
+msgid "Your review (optional)"
+msgstr "Ang iyong review (opsyonal)"
+
+#: apps/ratings/forms.py
+msgid "Say what it was like to volunteer here. Plain text only; no links."
+msgstr "Sabihin kung ano ang naging karanasan mo sa pagboboluntaryo rito. Plain text lamang; walang link."
+
+#: apps/ratings/forms.py
+msgid "No answer"
+msgstr "Walang sagot"
+
+#: apps/ratings/forms.py
+msgid "Reviews are plain text. Please leave out web links."
+msgstr "Plain text ang mga review. Pakialis ang mga web link."
+
+#: apps/ratings/forms.py
+msgid "Do you approve of how this person coordinates?"
+msgstr "Sang-ayon ka ba sa paraan ng pag-koordina ng taong ito?"
+
+#: apps/ratings/forms.py
+msgid "I approve"
+msgstr "Sang-ayon ako"
+
+#: apps/ratings/forms.py
+msgid "I do not approve"
+msgstr "Hindi ako sang-ayon"
+
+#: apps/ratings/forms.py
+msgid "A private note (optional)"
+msgstr "Pribadong tala (opsyonal)"
+
+#: apps/ratings/forms.py
+msgid "Only this person and the owners and admins of the nonprofit can read it, and it is shown without your name."
+msgstr "Ang taong ito, at ang mga may-ari at admin ng nonprofit, lamang ang makakabasa nito, at ipinapakita ito nang walang pangalan mo."
+
+#: apps/ratings/forms.py
+msgid "What is wrong with it?"
+msgstr "Ano ang mali rito?"
+
+#: apps/ratings/forms.py
+msgid "More detail (optional)"
+msgstr "Higit pang detalye (opsyonal)"
+
+#: apps/ratings/forms.py
+msgid "Your public reply"
+msgstr "Ang iyong pampublikong tugon"
+
+#: apps/ratings/forms.py
+msgid "One reply per review. Everyone can read it, and you cannot change it later."
+msgstr "Isang tugon bawat review. Mababasa ito ng lahat, at hindi mo na ito mababago sa dakong huli."
+
+#: apps/ratings/forms.py
+msgid "Skills"
+msgstr "Mga kasanayan"
+
+#: apps/ratings/forms.py
+msgid "Choose what you saw them do well."
+msgstr "Piliin ang mga bagay na nakita mong ginawa nila nang mahusay."
+
+#: apps/ratings/forms.py
+msgid "A recommendation (optional)"
+msgstr "Isang rekomendasyon (opsyonal)"
+
+#: apps/ratings/forms.py
+msgid "A few honest sentences, in your own words."
+msgstr "Ilang tapat na pangungusap, sa sarili mong mga salita."
+
+#: apps/ratings/models.py
+msgid "Impact"
+msgstr "Epekto"
+
+#: apps/ratings/models.py
+msgid "Organisation"
+msgstr "Organisasyon"
+
+#: apps/ratings/models.py
+msgid "Safety"
+msgstr "Kaligtasan"
+
+#: apps/ratings/models.py
+msgid "Coordinators"
+msgstr "Mga koordinator"
+
+#: apps/ratings/models.py
+msgid "Published"
+msgstr "Nailathala"
+
+#: apps/ratings/models.py
+msgid "Hidden by our team"
+msgstr "Itinago ng aming koponan"
+
+#: apps/ratings/models.py
+msgid "It is not accurate"
+msgstr "Hindi ito tumpak"
+
+#: apps/ratings/models.py
+msgid "It is abusive or hateful"
+msgstr "Mapang-abuso o mapoot ito"
+
+#: apps/ratings/models.py
+msgid "It shares private information"
+msgstr "Nagbabahagi ito ng pribadong impormasyon"
+
+#: apps/ratings/models.py
+msgid "Something else"
+msgstr "Iba pa"
+
+#: apps/ratings/models.py
+msgid "Waiting for the volunteer"
+msgstr "Naghihintay sa boluntaryo"
+
+#: apps/ratings/models.py
+msgid "Accepted"
+msgstr "Tinanggap"
+
+#: apps/ratings/models.py
+msgid "Declined"
+msgstr "Tinanggihan"
+
+#: apps/ratings/models.py
+msgid "Rating"
+msgstr "Rating"
+
+#: apps/ratings/models.py
+msgid "Red flag"
+msgstr "Red flag"
+
+#: apps/ratings/models.py
+msgid "Staff kept it"
+msgstr "Pinanatili ng staff"
+
+#: apps/ratings/models.py
+msgid "Staff removed it"
+msgstr "Inalis ng staff"
+
+#: apps/ratings/recordforms.py
+msgid "Not applicable"
+msgstr "Hindi naaangkop"
+
+#: apps/ratings/recordforms.py
+msgid "Reason"
+msgstr "Dahilan"
+
+#: apps/ratings/recordforms.py
+msgid "Choose a reason"
+msgstr "Pumili ng dahilan"
+
+#: apps/ratings/recording.py
+msgid "You cannot change or take back a record about yourself."
+msgstr "Hindi mo mababago o mababawi ang talaang tungkol sa iyo."
+
+#: apps/ratings/recording.py
+msgid "Only the person who wrote this, or an owner or admin, can change or take it back."
+msgstr "Tanging ang sumulat nito, o isang may-ari o admin, ang maaaring magbago o magbawi nito."
+
+#: apps/ratings/recording.py
+msgid "Only owners, admins and coordinators of an approved nonprofit can do this."
+msgstr "Tanging mga may-ari, admin at koordinator ng aprubadong nonprofit ang maaaring gawin ito."
+
+#: apps/ratings/recording.py
+msgid "You cannot rate or flag yourself."
+msgstr "Hindi mo maaaring i-rate o i-flag ang sarili mo."
+
+#: apps/ratings/recording.py
+msgid "Nothing can be recorded about this person."
+msgstr "Walang maitatalang impormasyon tungkol sa taong ito."
+
+#: apps/ratings/recording.py
+msgid "The volunteer asked staff to review this, so it can no longer be changed. You can still take it back."
+msgstr "Humingi ng pagsusuri ng staff ang boluntaryo, kaya hindi na ito maaaring baguhin. Maaari mo pa rin itong bawiin."
+
+#: apps/ratings/recording.py
+msgid "Rate the categories on the list."
+msgstr "I-rate ang mga kategorya sa listahan."
+
+#: apps/ratings/recording.py
+msgid "Choose a mark from 1 to 5."
+msgstr "Pumili ng marka mula 1 hanggang 5."
+
+#: apps/ratings/recording.py
+msgid "Rate at least %(count)d of the %(total)d categories."
+msgstr "I-rate ang kahit %(count)d sa %(total)d kategorya."
+
+#: apps/ratings/recording.py
+msgid "You can rate people who have verified hours with your nonprofit."
+msgstr "Maaari mong i-rate ang mga taong may beripikadong oras sa iyong nonprofit."
+
+#: apps/ratings/recording.py
+msgid "This nonprofit already rated this volunteer. Open the rating to change it."
+msgstr "Na-rate na ng nonprofit na ito ang boluntaryong ito. Buksan ang rating para baguhin ito."
+
+#: apps/ratings/recording.py
+msgid "Choose a reason from the list."
+msgstr "Pumili ng dahilan mula sa listahan."
+
+#: apps/ratings/recording.py
+msgid "You can raise a red flag about people on your volunteer list: those who signed up for one of your days or have verified hours with you."
+msgstr "Maaari kang magtaas ng red flag tungkol sa mga taong nasa listahan ng iyong mga boluntaryo: yaong nagpatala sa isa sa iyong mga araw o may beripikadong oras sa iyo."
+
+#: apps/ratings/recording.py
+msgid "Your nonprofit already has a red flag with this reason for this person. Change that one instead."
+msgstr "May red flag na ang iyong nonprofit na may ganitong dahilan para sa taong ito. Baguhin na lang iyon."
+
+#: apps/ratings/recordviews.py
+msgid "Saved. The volunteer is told and can read it and answer."
+msgstr "Na-save. Sinabihan ang boluntaryo, at maaari niya itong basahin at sagutin."
+
+#: apps/ratings/recordviews.py
+msgid "The volunteer asked staff to review this, so it can no longer be changed."
+msgstr "Humingi ng pagsusuri ng staff ang boluntaryo, kaya hindi na ito maaaring baguhin."
+
+#: apps/ratings/recordviews.py
+msgid "Saved. The volunteer is told."
+msgstr "Na-save. Sinabihan ang boluntaryo."
+
+#: apps/ratings/recordviews.py
+msgid "It is taken back."
+msgstr "Binawi na ito."
+
+#: apps/ratings/services.py
+msgid "A volunteer"
+msgstr "Isang boluntaryo"
+
+#: apps/ratings/services.py
+msgid "Only approved nonprofits can be reviewed."
+msgstr "Tanging mga aprubadong nonprofit ang maaaring i-review."
+
+#: apps/ratings/services.py
+msgid "You are on this nonprofit's team, so you cannot review it or rate its coordinators."
+msgstr "Kabilang ka sa koponan ng nonprofit na ito, kaya hindi mo ito maaaring i-review o i-rate ang mga koordinator nito."
+
+#: apps/ratings/services.py
+msgid "Only people with verified hours here can review this nonprofit, so every review comes from someone who was there."
+msgstr "Tanging mga taong may beripikadong oras dito ang maaaring mag-review ng nonprofit na ito, kaya bawat review ay mula sa taong naroon."
+
+#: apps/ratings/services.py
+msgid "You cannot report your own review."
+msgstr "Hindi mo maaaring i-report ang sarili mong review."
+
+#: apps/ratings/services.py
+msgid "This review is not shown."
+msgstr "Hindi ipinapakita ang review na ito."
+
+#: apps/ratings/services.py
+msgid "Choose a reason."
+msgstr "Pumili ng dahilan."
+
+#: apps/ratings/services.py
+msgid "This review belongs to another organization."
+msgstr "Ang review na ito ay sa ibang organisasyon."
+
+#: apps/ratings/services.py
+msgid "Only owners and admins can reply in public."
+msgstr "Tanging mga may-ari at admin ang maaaring tumugon sa publiko."
+
+#: apps/ratings/services.py
+msgid "This review is hidden."
+msgstr "Nakatago ang review na ito."
+
+#: apps/ratings/services.py
+msgid "You already replied to this review. A reply cannot be changed."
+msgstr "Nakatugon ka na sa review na ito. Hindi na mababago ang tugon."
+
+#: apps/ratings/services.py
+msgid "Write your reply first."
+msgstr "Isulat muna ang iyong tugon."
+
+#: apps/ratings/services.py
+msgid "You can rate only people who verified your hours here."
+msgstr "Maaari mo lamang i-rate ang mga taong nag-beripika ng iyong oras dito."
+
+#: apps/ratings/team.py
+msgid "Your endorsement is taken back."
+msgstr "Binawi na ang iyong endorsement."
+
+#: apps/ratings/team.py
+msgid "Sent. It shows on their profile only if they accept it."
+msgstr "Naipadala. Lalabas ito sa kanilang profile kung tatanggapin nila ito."
+
+#: apps/ratings/team.py
+msgid "Your reply is public."
+msgstr "Pampubliko ang iyong tugon."
+
+#: apps/ratings/templates/ratings/_endorsement.html
+msgid "Accept it for my profile"
+msgstr "Tanggapin ito para sa aking profile"
+
+#: apps/ratings/templates/ratings/_endorsement.html
+msgid "Show it again"
+msgstr "Ipakitang muli"
+
+#: apps/ratings/templates/ratings/_endorsement.html
+msgid "Hide it"
+msgstr "Itago ito"
+
+#: apps/ratings/templates/ratings/_endorsement.html
+msgid "%(name)s, %(role)s at %(org)s"
+msgstr "%(name)s, %(role)s sa %(org)s"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "Reviews"
+msgstr "Mga review"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "of volunteers who rated approve of the coordinators here."
+msgstr "ng mga boluntaryong nag-rate ang sumasang-ayon sa mga koordinator dito."
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "All reviews"
+msgstr "Lahat ng review"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "Write a review"
+msgstr "Sumulat ng review"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "No reviews yet"
+msgstr "Wala pang review"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "Only people with verified hours here can review this nonprofit. Be the first once your hours are verified."
+msgstr "Tanging mga taong may beripikadong oras dito ang maaaring mag-review ng nonprofit na ito. Maging una kapag nabeberipika na ang iyong mga oras."
+
+#: apps/ratings/templates/ratings/_profile_endorsements.html
+msgid "Endorsements"
+msgstr "Mga endorsement"
+
+#: apps/ratings/templates/ratings/_profile_endorsements.html
+msgid "Endorsements are waiting for you to accept or hide them."
+msgstr "May mga endorsement na naghihintay na tanggapin o itago mo."
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Your answer"
+msgstr "Ang iyong sagot"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Save my answer"
+msgstr "I-save ang aking sagot"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Think it is wrong or unfair? Better Volunteer staff can review it. They read the record and your answer, so write your answer first."
+msgstr "Sa tingin mo ba ay mali o hindi patas? Maaaring suriin ng staff ng Better Volunteer. Binabasa nila ang talaan at ang iyong sagot, kaya isulat muna ang iyong sagot."
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Ask staff to review this"
+msgstr "Humingi ng pagsusuri ng staff para dito"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Staff are reviewing this. You will get a notice when they decide."
+msgstr "Sinusuri ng staff ito. Makakatanggap ka ng abiso kapag napagpasyahan na nila."
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Staff reviewed this and kept it."
+msgstr "Sinuri ng staff ito at pinanatili."
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "recorded %(date)s"
+msgstr "naitala noong %(date)s"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "changed %(date)s"
+msgstr "binago noong %(date)s"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "This red flag disappears on %(date)s."
+msgstr "Mawawala ang red flag na ito sa %(date)s."
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Overall %(overall)s out of 5"
+msgstr "Kabuuan %(overall)s sa 5"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Up to %(limit)s characters. The owners, admins and coordinators of that nonprofit can read it. Leave it empty to remove your answer."
+msgstr "Hanggang %(limit)s karakter. Mababasa ito ng mga may-ari, admin at koordinator ng nonprofit na iyon. Iwanang walang laman para alisin ang iyong sagot."
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "The volunteer's answer"
+msgstr "Ang sagot ng boluntaryo"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "The volunteer asked Better Volunteer staff to review this. Staff will decide."
+msgstr "Humingi ng pagsusuri ng staff ng Better Volunteer ang boluntaryo. Ang staff ang magpapasya."
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "Change the reason"
+msgstr "Baguhin ang dahilan"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "Change the rating"
+msgstr "Baguhin ang rating"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "Take it back"
+msgstr "Bawiin"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "by %(name)s"
+msgstr "ni %(name)s"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "It disappears on %(date)s."
+msgstr "Mawawala ito sa %(date)s."
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "Volunteer"
+msgstr "Boluntaryo"
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "Who will see this"
+msgstr "Sino ang makakakita nito"
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "The volunteer. They read it first, may answer it, and may ask Better Volunteer staff to review it."
+msgstr "Ang boluntaryo. Unang binabasa nila ito, maaari silang sumagot, at maaari silang humingi ng pagsusuri ng staff ng Better Volunteer."
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "The owners, admins and coordinators of your nonprofit."
+msgstr "Ang mga may-ari, admin at koordinator ng iyong nonprofit."
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "Better Volunteer staff, only if the volunteer asks them to review it."
+msgstr "Staff ng Better Volunteer, kung humingi lamang ng pagsusuri ang boluntaryo."
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "Nobody else: not other nonprofits, not businesses or employers, not other members, and never the public."
+msgstr "Walang iba: hindi ibang nonprofit, hindi negosyo o employer, hindi ibang miyembro, at kailanman hindi ang publiko."
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "A red flag disappears by itself %(total)s month after it is posted."
+msgid_plural "A red flag disappears by itself %(total)s months after it is posted."
+msgstr[0] "Awtomatikong mawawala ang red flag pagkalipas ng %(total)s buwan mula nang i-post ito."
+msgstr[1] "Awtomatikong mawawala ang red flag pagkalipas ng %(total)s buwan mula nang i-post ito."
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "Verified volunteer"
+msgstr "Beripikadong boluntaryo"
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "This is your review. Change or withdraw it."
+msgstr "Ito ang iyong review. Baguhin o bawiin ito."
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "Report this review"
+msgstr "I-report ang review na ito"
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "Send report"
+msgstr "Ipadala ang ulat"
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "Reply from %(name)s"
+msgstr "Tugon mula kay %(name)s"
+
+#: apps/ratings/templates/ratings/_stars.html
+msgid "%(mark)s out of 5 stars"
+msgstr "%(mark)s sa 5 bituin"
+
+#: apps/ratings/templates/ratings/_tabs.html
+msgid "Volunteer pages"
+msgstr "Mga pahina ng boluntaryo"
+
+#: apps/ratings/templates/ratings/_tabs.html
+msgid "Volunteer list"
+msgstr "Listahan ng boluntaryo"
+
+#: apps/ratings/templates/ratings/_tabs.html
+msgid "Reviews and ratings"
+msgstr "Mga review at rating"
+
+#: apps/ratings/templates/ratings/_tabs.html
+msgid "Ratings and red flags"
+msgstr "Mga rating at red flag"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "From nonprofits"
+msgstr "Mula sa mga nonprofit"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "A nonprofit you volunteered with may rate you or record a red flag. Only you and that nonprofit's owners, admins and coordinators can read it. You can answer each one, and you can ask Better Volunteer staff to review it."
+msgstr "Maaaring i-rate ka ng isang nonprofit na pinagboluntaryuhan mo, o magtala ng red flag. Ikaw lang at ang mga may-ari, admin at koordinator ng nonprofit na iyon ang makakabasa nito. Maaari mo itong sagutin, at maaari kang humingi ng pagsusuri sa staff ng Better Volunteer."
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "What was recorded about you"
+msgstr "Ano ang naitala tungkol sa iyo"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "What each mark means"
+msgstr "Ano ang ibig sabihin ng bawat marka"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "Nothing recorded about you"
+msgstr "Walang naitalang impormasyon tungkol sa iyo"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "If a nonprofit rates you or records a red flag, you read it here first, and you can answer it."
+msgstr "Kung i-rate ka ng isang nonprofit o magtala ng red flag, dito mo ito unang mababasa, at maaari mo itong sagutin."
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "Removed after your request"
+msgstr "Inalis pagkatapos ng iyong kahilingan"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "Staff removed these. Nobody can read them now."
+msgstr "Inalis ng staff ang mga ito. Wala nang makakabasa sa mga ito."
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "Back to reviews and endorsements"
+msgstr "Bumalik sa mga review at endorsement"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "removed %(date)s"
+msgstr "inalis noong %(date)s"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Endorse"
+msgstr "I-endorso"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Say what you saw them do well. It shows on their profile only if they accept it, and if you change it later they are asked again."
+msgstr "Sabihin kung ano ang nakita mong ginawa nila nang mahusay. Lalabas ito sa kanilang profile kung tatanggapin nila ito, at kung babaguhin mo ito sa dakong huli, muli silang tatanungin."
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Your endorsement:"
+msgstr "Ang iyong endorsement:"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Send endorsement"
+msgstr "Ipadala ang endorsement"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Take back my endorsement"
+msgstr "Bawiin ang aking endorsement"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Only owners, admins and coordinators of an approved nonprofit can endorse volunteers."
+msgstr "Tanging mga may-ari, admin at koordinator ng aprubadong nonprofit ang maaaring mag-endorso ng mga boluntaryo."
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Back to volunteers"
+msgstr "Bumalik sa mga boluntaryo"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Endorse %(name)s"
+msgstr "I-endorso si %(name)s"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "this volunteer"
+msgstr "ang boluntaryong ito"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "What volunteers with verified hours say about your nonprofit, and how they rate your coordinators in private."
+msgstr "Ang sinasabi ng mga boluntaryong may beripikadong oras tungkol sa iyong nonprofit, at kung paano nila i-rate nang pribado ang iyong mga koordinator."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Reply in public"
+msgstr "Tumugon sa publiko"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Volunteers with verified hours can review you once their hours are verified. Verify hours promptly so they can."
+msgstr "Maaaring i-review ka ng mga boluntaryong may beripikadong oras kapag nabeberipika na ang kanilang mga oras. I-beripika agad ang mga oras para magawa nila ito."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Verify hours"
+msgstr "I-beripika ang mga oras"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Private ratings of coordinators"
+msgstr "Pribadong rating ng mga koordinator"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Volunteers rate the coordinators who verified their hours. Notes are shown without a volunteer's name."
+msgstr "Nire-rate ng mga boluntaryo ang mga koordinator na nag-beripika ng kanilang oras. Ipinapakita ang mga tala nang walang pangalan ng boluntaryo."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "The public sees only the share of approvals:"
+msgstr "Ang publiko ay nakakakita lamang ng bahagi ng pagsang-ayon:"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "The public sees only a share of approvals, and only once enough volunteers have rated."
+msgstr "Ang publiko ay nakakakita lamang ng bahagi ng pagsang-ayon, at kapag sapat na ang bilang ng mga boluntaryong nag-rate."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Only owners, admins and coordinators can read ratings."
+msgstr "Tanging mga may-ari, admin at koordinator ang maaaring magbasa ng mga rating."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "You see ratings about you only."
+msgstr "Tanging mga rating tungkol sa iyo ang nakikita mo."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "approve"
+msgstr "sumang-ayon"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Ratings"
+msgstr "Mga rating"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "No ratings yet"
+msgstr "Wala pang rating"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "When a volunteer rates the coordinator who verified their hours, it appears here, privately."
+msgstr "Kapag nire-rate ng boluntaryo ang koordinator na nag-beripika ng kanilang oras, lalabas ito rito, nang pribado."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Reply to %(name)s"
+msgstr "Tumugon kay %(name)s"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "A team member"
+msgstr "Isang miyembro ng koponan"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Reviews and endorsements"
+msgstr "Mga review at endorsement"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Coordinators can endorse your skills and write a recommendation. You decide what shows on your profile: nothing appears until you accept it."
+msgstr "Maaaring i-endorso ng mga koordinator ang iyong mga kasanayan at sumulat ng rekomendasyon. Ikaw ang nagpapasya kung ano ang lalabas sa iyong profile: walang lalabas hangga't hindi mo ito tinatanggap."
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Nonprofits you volunteered with may rate you or record a red flag. Only you and that nonprofit's owners, admins and coordinators can see it."
+msgstr "Maaaring i-rate ka ng mga nonprofit na pinagboluntaryuhan mo, o magtala ng red flag. Ikaw lang at ang mga may-ari, admin at koordinator ng nonprofit na iyon ang makakakita nito."
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Read what they recorded and answer it"
+msgstr "Basahin ang kanilang naitala at sagutin ito"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Waiting for you"
+msgstr "Naghihintay sa iyo"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Only you can see these until you accept them."
+msgstr "Ikaw lang ang makakakita nito hangga't hindi mo ito tinatanggap."
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "On your profile"
+msgstr "Sa iyong profile"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "No endorsements yet"
+msgstr "Wala pang endorsement"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "When a coordinator endorses you and you accept it, it shows on your profile, if your profile is public."
+msgstr "Kapag nag-endorso sa iyo ang isang koordinator at tinanggap mo ito, lalabas ito sa iyong profile, kung pampubliko ang iyong profile."
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "My profile"
+msgstr "Ang aking profile"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Hidden"
+msgstr "Nakatago"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "You hid these. Nobody else sees them."
+msgstr "Itinago mo ang mga ito. Walang ibang nakakakita sa mga ito."
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Review a nonprofit"
+msgstr "Mag-review ng nonprofit"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Change my review"
+msgstr "Baguhin ang aking pagsusuri"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Nothing to review yet"
+msgstr "Wala pang susuriin"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Once a nonprofit verifies your hours, you can review it here."
+msgstr "Kapag na-beripika ng isang nonprofit ang iyong mga oras, maaari mo itong suriin dito."
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "My hours"
+msgstr "Aking mga oras"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Choose the one reason that fits, from the fixed list. Nothing else is written down. The volunteer reads the reason, may answer it, and may ask Better Volunteer staff to review it."
+msgstr "Pumili ng isang dahilan na akma mula sa nakapirmihang listahan. Walang ibang isinusulat. Mababasa ng boluntaryo ang dahilan, maaari itong sagutin, at maaari itong humiling sa mga kawani ng Better Volunteer na suriin ito."
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Save the change"
+msgstr "I-save ang pagbabago"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Raise the red flag"
+msgstr "Magtaas ng pulang bandila"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Back to ratings and red flags"
+msgstr "Bumalik sa mga pagsusuri at pulang bandila"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Change the red flag about %(name)s"
+msgstr "Baguhin ang pulang bandila tungkol kay %(name)s"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Raise a red flag about %(name)s"
+msgstr "Magtaas ng pulang bandila tungkol kay %(name)s"
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Rate a volunteer"
+msgstr "Magbigay ng pagsusuri sa isang boluntaryo"
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Save the rating"
+msgstr "I-save ang pagsusuri"
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Rate %(name)s"
+msgstr "Suriin si %(name)s"
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Mark what you saw, from 1 to 5, for at least %(needed)s of the %(total)s categories. Leave a category as Not applicable if it did not apply, for example Safety in a remote role. Describe behaviour you saw, never a personal trait. The overall is worked out from your marks."
+msgstr "Markahan ang nakita mo, mula 1 hanggang 5, para sa hindi bababa sa %(needed)s sa %(total)s kategorya. Iwan ang kategorya bilang Hindi naaangkop kung hindi ito nalalapat, halimbawa ang Kaligtasan sa malayuang tungkulin. Ilarawan ang kilos na nakita mo, hindi kailanman ang personal na katangian. Kinakalkula ang kabuuan mula sa iyong mga marka."
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Your rating now: %(overall)s out of 5."
+msgstr "Ang iyong kasalukuyang pagsusuri: %(overall)s sa 5."
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Rate a volunteer who has verified hours with you, or raise a red flag about someone on your volunteer list. The volunteer reads each one first and may answer it."
+msgstr "Magbigay ng pagsusuri sa isang boluntaryong may beripikadong oras sa iyo, o magtaas ng pulang bandila tungkol sa sinumang nasa iyong listahan ng boluntaryo. Unang binabasa ng boluntaryo ang bawat isa at maaari itong sagutin."
+
+#: apps/ratings/templates/ratings/records.html
+msgid "What your team recorded"
+msgstr "Ang naitala ng iyong koponan"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Nothing recorded yet"
+msgstr "Wala pang naitala"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Ratings and red flags your team records show here, with the volunteer's answer."
+msgstr "Dito makikita ang mga pagsusuri at pulang bandila na naitala ng iyong koponan, kasama ang sagot ng boluntaryo."
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Your volunteers"
+msgstr "Ang iyong mga boluntaryo"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "People who signed up for one of your days or have verified hours with you. You can rate only people with verified hours."
+msgstr "Mga taong nagpalista sa isa sa iyong mga araw o may beripikadong oras sa iyo. Mga taong may beripikadong oras lamang ang maaari mong suriin."
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Open the rating"
+msgstr "Buksan ang pagsusuri"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Rate"
+msgstr "Suriin"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Raise a red flag"
+msgstr "Magtaas ng pulang bandila"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "No volunteers yet"
+msgstr "Wala pang boluntaryo"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "People appear here once they sign up for a day or you verify their hours."
+msgstr "Lumalabas dito ang mga tao kapag nagpalista sila sa isang araw o kapag na-beripika mo ang kanilang mga oras."
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Your rating: %(overall)s out of 5"
+msgstr "Ang iyong pagsusuri: %(overall)s sa 5"
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "Every review comes from a volunteer whose hours this nonprofit verified. Nobody is rewarded for writing one, and negative reviews stay."
+msgstr "Bawat pagsusuri ay mula sa boluntaryong na-beripika ng nonprofit na ito ang mga oras. Walang ginagantimpalaan sa pagsulat nito, at nananatili ang mga negatibong pagsusuri."
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "At a glance"
+msgstr "Sa isang sulyap"
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "What volunteers say"
+msgstr "Ano ang sinasabi ng mga boluntaryo"
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "When a volunteer with verified hours writes a review, it appears here."
+msgstr "Kapag sumulat ng pagsusuri ang boluntaryong may beripikadong oras, lilitaw ito rito."
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "Back to the nonprofit"
+msgstr "Bumalik sa nonprofit"
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "Volunteers"
+msgstr "Mga boluntaryo"
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "People with verified hours here. Coordinators can endorse a volunteer's skills and write a recommendation; the volunteer decides whether it shows on their profile."
+msgstr "Mga taong may beripikadong oras dito. Maaaring i-endorso ng mga koordinator ang mga kasanayan ng boluntaryo at magsulat ng rekomendasyon; ang boluntaryo ang nagpapasya kung ipapakita ito sa kanyang profile."
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "Change or take back my endorsement"
+msgstr "Baguhin o bawiin ang aking endorsement"
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "People appear here once you verify their hours."
+msgstr "Lumalabas dito ang mga tao kapag na-beripika mo ang kanilang mga oras."
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "last on %(date)s"
+msgstr "huling noong %(date)s"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Review"
+msgstr "Pagsusuri"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "You cannot review this nonprofit yet"
+msgstr "Hindi mo pa maaaring suriin ang nonprofit na ito"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Your first name and a Verified volunteer mark show beside your review. Nobody is rewarded for a review, and the nonprofit may answer it once."
+msgstr "Lilitaw sa tabi ng iyong pagsusuri ang iyong unang pangalan at markang Beripikadong boluntaryo. Walang ginagantimpalaan sa pagsusuri, at maaaring sagutin ito ng nonprofit nang isang beses."
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Our team hid this review, so only you can see it."
+msgstr "Itinago ng aming koponan ang pagsusuring ito, kaya ikaw lamang ang makakakita nito."
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Save my review"
+msgstr "I-save ang aking pagsusuri"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Withdraw my review"
+msgstr "Bawiin ang aking pagsusuri"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Rate the people who verified your hours"
+msgstr "Suriin ang mga taong nag-beripika ng iyong mga oras"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "These ratings are private. They are never shown with your name, and only the coordinator and the nonprofit's owners and admins can read them. Once enough volunteers have rated, only a share of approvals shows on the nonprofit's page."
+msgstr "Pribado ang mga pagsusuring ito. Hindi kailanman ipinapakita ang mga ito kasama ng iyong pangalan, at tanging ang koordinator at ang mga may-ari at tagapangasiwa ng nonprofit ang makababasa nito. Kapag sapat na ang bilang ng mga boluntaryong nakapagsuri, bahagi lamang ng mga pag-apruba ang lalabas sa pahina ng nonprofit."
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Save rating"
+msgstr "I-save ang pagsusuri"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Read the reviews"
+msgstr "Basahin ang mga pagsusuri"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Review %(name)s"
+msgstr "Suriin si %(name)s"
+
+#: apps/ratings/views.py
+msgid "Your review is saved."
+msgstr "Na-save ang iyong pagsusuri."
+
+#: apps/ratings/views.py
+msgid "Your review is withdrawn."
+msgstr "Nabawi na ang iyong pagsusuri."
+
+#: apps/ratings/views.py
+msgid "Choose whether you approve."
+msgstr "Piliin kung sumasang-ayon ka."
+
+#: apps/ratings/views.py
+msgid "Your rating is saved. Only the nonprofit's leaders can read it."
+msgstr "Na-save ang iyong pagsusuri. Tanging ang mga pinuno ng nonprofit ang makababasa nito."
+
+#: apps/ratings/views.py
+msgid "Thank you. Our team will read your report."
+msgstr "Salamat. Babasahin ng aming koponan ang iyong ulat."
+
+#: apps/ratings/views.py
+msgid "It can now show on your public profile, if your profile is public."
+msgstr "Maaari na itong ipakita sa iyong pampublikong profile, kung pampubliko ang iyong profile."
+
+#: apps/ratings/views.py
+msgid "It is hidden. Nobody else sees it."
+msgstr "Nakatago ito. Walang ibang makakakita nito."
+
+#: data/ratings.json
+msgid "Reliable"
+msgstr "Maaasahan"
+
+#: data/ratings.json
+msgid "Teamwork"
+msgstr "Pagtutulungan"
+
+#: data/ratings.json
+msgid "Leadership"
+msgstr "Pamumuno"
+
+#: data/ratings.json
+msgid "Communication"
+msgstr "Komunikasyon"
+
+#: data/ratings.json
+msgid "Kindness"
+msgstr "Kabaitan"
+
+#: data/ratings.json
+msgid "Problem solving"
+msgstr "Paglutas ng problema"
+
+#: data/ratings.json
+msgid "Teaching and mentoring"
+msgstr "Pagtuturo at paggabay"
+
+#: data/ratings.json
+msgid "Event organising"
+msgstr "Pag-oorganisa ng kaganapan"
+
+#: data/ratings.json
+msgid "Cooking and serving"
+msgstr "Pagluluto at paghahain"
+
+#: data/ratings.json
+msgid "Building and repairs"
+msgstr "Pagtatayo at pagkukumpuni"
+
+#: data/ratings.json
+msgid "Driving and delivery"
+msgstr "Pagmamaneho at paghahatid"
+
+#: data/ratings.json
+msgid "Office and data work"
+msgstr "Gawaing opisina at datos"
+
+#: data/ratings.json
+msgid "Outstanding"
+msgstr "Napakahusay"
+
+#: data/ratings.json
+msgid "Outstanding, an example for others"
+msgstr "Napakahusay, isang halimbawa para sa iba"
+
+#: data/ratings.json
+msgid "Good"
+msgstr "Mabuti"
+
+#: data/ratings.json
+msgid "Good, above what the role needed"
+msgstr "Mabuti, higit sa hinihingi ng tungkulin"
+
+#: data/ratings.json
+msgid "Met the role"
+msgstr "Natugunan ang tungkulin"
+
+#: data/ratings.json
+msgid "Met what the role needed"
+msgstr "Natugunan ang hinihingi ng tungkulin"
+
+#: data/ratings.json
+msgid "Below the role"
+msgstr "Mas mababa sa tungkulin"
+
+#: data/ratings.json
+msgid "Below what the role needed; improvement is needed"
+msgstr "Mas mababa sa hinihingi ng tungkulin; kailangan ng pagpapabuti"
+
+#: data/ratings.json
+msgid "Well below"
+msgstr "Malayo sa tungkulin"
+
+#: data/ratings.json
+msgid "Well below what the role needed; a serious concern"
+msgstr "Malayo sa hinihingi ng tungkulin; isang seryosong alalahanin"
+
+#: data/ratings.json
+msgid "Reliability"
+msgstr "Pagiging maaasahan"
+
+#: data/ratings.json
+msgid "Came when expected and did what was agreed"
+msgstr "Dumating kung kailan inaasahan at ginawa ang napagkasunduan"
+
+#: data/ratings.json
+msgid "Punctuality"
+msgstr "Pagiging nasa oras"
+
+#: data/ratings.json
+msgid "Arrived on time and came back from breaks on time"
+msgstr "Dumating sa oras at bumalik sa oras mula sa mga pahinga"
+
+#: data/ratings.json
+msgid "Following directions"
+msgstr "Pagsunod sa mga panuto"
+
+#: data/ratings.json
+msgid "Followed the plan, the site rules and the coordinator's instructions"
+msgstr "Sinunod ang plano, ang mga patakaran ng lugar at ang mga tagubilin ng koordinator"
+
+#: data/ratings.json
+msgid "Effort and care"
+msgstr "Pagsisikap at pag-iingat"
+
+#: data/ratings.json
+msgid "Worked with care and finished the tasks given"
+msgstr "Gumawa nang maingat at natapos ang mga ibinigay na gawain"
+
+#: data/ratings.json
+msgid "Quality of work"
+msgstr "Kalidad ng gawa"
+
+#: data/ratings.json
+msgid "The result met the standard the task needed"
+msgstr "Natugunan ng resulta ang pamantayang kailangan ng gawain"
+
+#: data/ratings.json
+msgid "Worked well with other volunteers and staff"
+msgstr "Mahusay na nakipagtulungan sa ibang boluntaryo at kawani"
+
+#: data/ratings.json
+msgid "Respect"
+msgstr "Paggalang"
+
+#: data/ratings.json
+msgid "Treated staff, volunteers and the people served with respect"
+msgstr "Iginalang ang mga kawani, boluntaryo at mga taong pinaglilingkuran"
+
+#: data/ratings.json
+msgid "Gave early notice of changes and answered messages"
+msgstr "Nagbigay ng maagang abiso sa mga pagbabago at sumagot sa mga mensahe"
+
+#: data/ratings.json
+msgid "Safety awareness"
+msgstr "Kamalayan sa kaligtasan"
+
+#: data/ratings.json
+msgid "Followed safety rules and reported risks"
+msgstr "Sinunod ang mga tuntunin sa kaligtasan at iniulat ang mga panganib"
+
+#: data/ratings.json
+msgid "Initiative and adaptability"
+msgstr "Inisyatiba at kakayahang umangkop"
+
+#: data/ratings.json
+msgid "Offered help and coped with change"
+msgstr "Nag-alok ng tulong at nakayanan ang pagbabago"
+
+#: data/ratings.json
+msgid "Serious"
+msgstr "Seryoso"
+
+#: data/ratings.json
+msgid "Conduct with people"
+msgstr "Pag-uugali sa mga tao"
+
+#: data/ratings.json
+msgid "Breach of trust"
+msgstr "Paglabag sa tiwala"
+
+#: data/ratings.json
+msgid "Coaching"
+msgstr "Pagsasanay (coaching)"
+
+#: data/ratings.json
+msgid "Child abuse or neglect"
+msgstr "Pang-aabuso o pagpapabaya sa bata"
+
+#: data/ratings.json
+msgid "Abuse of an older or vulnerable person"
+msgstr "Pang-aabuso sa nakatatanda o mahinang tao"
+
+#: data/ratings.json
+msgid "Sexual abuse or sexual assault"
+msgstr "Sekswal na pang-aabuso o sekswal na pag-atake"
+
+#: data/ratings.json
+msgid "Rape"
+msgstr "Panggagahasa"
+
+#: data/ratings.json
+msgid "Physical assault or a credible threat of violence"
+msgstr "Pisikal na pananakit o kapani-paniwalang banta ng karahasan"
+
+#: data/ratings.json
+msgid "Any other serious or illegal act"
+msgstr "Anumang iba pang seryoso o labag sa batas na gawain"
+
+#: data/ratings.json
+msgid "Inappropriate behaviour with a child that is not abuse"
+msgstr "Hindi angkop na asal sa bata na hindi pang-aabuso"
+
+#: data/ratings.json
+msgid "Harassment, bullying, discrimination or hateful conduct towards a person"
+msgstr "Panliligalig, pambu-bully, diskriminasyon o mapoot na asal sa isang tao"
+
+#: data/ratings.json
+msgid "Dishonesty about hours, identity, credentials or skills"
+msgstr "Pandaraya tungkol sa mga oras, pagkakakilanlan, kredensyal o kasanayan"
+
+#: data/ratings.json
+msgid "Theft or misuse of a nonprofit's money, property or data"
+msgstr "Pagnanakaw o maling paggamit ng pera, ari-arian o datos ng nonprofit"
+
+#: data/ratings.json
+msgid "Ignoring a safety rule so that others are at risk"
+msgstr "Pagbalewala sa tuntunin sa kaligtasan kaya nalalagay sa panganib ang iba"
+
+#: data/ratings.json
+msgid "Working under the influence of alcohol or drugs"
+msgstr "Pagtatrabaho habang nasa impluwensya ng alak o droga"
+
+#: data/ratings.json
+msgid "Sharing private information or photos of the people served without permission"
+msgstr "Pagbabahagi ng pribadong impormasyon o larawan ng mga pinaglilingkuran nang walang pahintulot"
+
+#: data/ratings.json
+msgid "Asking the people served for money, favours or contact"
+msgstr "Paghingi sa mga pinaglilingkuran ng pera, pabor o pakikipag-ugnayan"
+
+#: data/ratings.json
+msgid "Repeated lateness"
+msgstr "Paulit-ulit na pagkahuli"
+
+#: data/ratings.json
+msgid "A no-show without notice"
+msgstr "Hindi pagsipot nang walang abiso"
+
+#: data/ratings.json
+msgid "Leaving early without telling anyone"
+msgstr "Pag-alis nang maaga nang hindi nagsasabi kaninuman"
+
+#: data/ratings.json
+msgid "Not following a coordinator's reasonable instructions"
+msgstr "Hindi pagsunod sa makatwirang tagubilin ng koordinator"
+
+#: data/ratings.json
+msgid "Low effort or lack of care for the task"
+msgstr "Mababang pagsisikap o kakulangan sa pag-iingat sa gawain"
+
+#: data/ratings.json
+msgid "Discourteous or unprofessional communication that is not harassment"
+msgstr "Hindi magalang o hindi propesyonal na komunikasyon na hindi panliligalig"
+
+#: data/ratings.json
+msgid "If a reason in the Serious group applies and this may be a crime, report it to the police now. Better Volunteer does not report anything for you."
+msgstr "Kung may dahilan sa pangkat na Seryoso na nalalapat at maaaring krimen ito, iulat ito agad sa pulis. Hindi nag-uulat ang Better Volunteer ng anuman para sa iyo."

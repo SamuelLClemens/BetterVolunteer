@@ -1,0 +1,218 @@
+#
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/safety/forms.py
+msgid "What is wrong?"
+msgstr "Có vấn đề gì vậy?"
+
+#: apps/safety/forms.py
+msgid "Choose a reason"
+msgstr "Chọn một lý do"
+
+#: apps/safety/forms.py
+msgid "More detail (optional)"
+msgstr "Chi tiết thêm (không bắt buộc)"
+
+#: apps/safety/hide.py
+msgid "Your profile"
+msgstr "Hồ sơ của bạn"
+
+#: apps/safety/hide.py
+msgid "Your photo"
+msgstr "Ảnh của bạn"
+
+#: apps/safety/hide.py
+msgid "Your banner"
+msgstr "Ảnh bìa của bạn"
+
+#: apps/safety/hide.py
+msgid "Your picture"
+msgstr "Hình ảnh của bạn"
+
+#: apps/safety/hide.py
+msgid "Choose a reason from the list."
+msgstr "Hãy chọn một lý do trong danh sách."
+
+#: apps/safety/hide.py
+msgid "That item no longer exists."
+msgstr "Mục đó không còn tồn tại."
+
+#: apps/safety/notices.py
+msgid "Your profile was hidden from others"
+msgstr "Hồ sơ của bạn đã bị ẩn đối với người khác"
+
+#: apps/safety/notices.py
+msgid "Your photo was hidden from others"
+msgstr "Ảnh của bạn đã bị ẩn đối với người khác"
+
+#: apps/safety/notices.py
+msgid "Your banner was hidden from others"
+msgstr "Ảnh bìa của bạn đã bị ẩn đối với người khác"
+
+#: apps/safety/notices.py
+msgid "Your picture was hidden from others"
+msgstr "Hình ảnh của bạn đã bị ẩn đối với người khác"
+
+#: apps/safety/notices.py
+msgid "Your profile is shown again"
+msgstr "Hồ sơ của bạn đã được hiển thị lại"
+
+#: apps/safety/notices.py
+msgid "Your photo is shown again"
+msgstr "Ảnh của bạn đã được hiển thị lại"
+
+#: apps/safety/notices.py
+msgid "Your banner is shown again"
+msgstr "Ảnh bìa của bạn đã được hiển thị lại"
+
+#: apps/safety/notices.py
+msgid "Your picture is shown again"
+msgstr "Hình ảnh của bạn đã được hiển thị lại"
+
+#: apps/safety/notices.py
+msgid "Reason: %(reason)s. Only you can see it now. Open your profile to see what you can do."
+msgstr "Lý do: %(reason)s. Hiện chỉ bạn xem được. Hãy mở hồ sơ để xem bạn có thể làm gì."
+
+#: apps/safety/notices.py
+msgid "Our team showed it again. Who can see your profile still follows your own choice."
+msgstr "Nhóm của chúng tôi đã hiển thị lại. Ai có thể xem hồ sơ của bạn vẫn theo lựa chọn của chính bạn."
+
+#: apps/safety/notices.py
+msgid "Something of yours was hidden"
+msgstr "Một nội dung của bạn đã bị ẩn"
+
+#: apps/safety/notices.py
+msgid "When our team hides your profile or a picture."
+msgstr "Khi nhóm của chúng tôi ẩn hồ sơ hoặc một hình ảnh của bạn."
+
+#: apps/safety/notices.py
+msgid "Something of yours was shown again"
+msgstr "Một nội dung của bạn đã được hiển thị lại"
+
+#: apps/safety/notices.py
+msgid "When our team shows your profile or a picture again."
+msgstr "Khi nhóm của chúng tôi hiển thị lại hồ sơ hoặc một hình ảnh của bạn."
+
+#: apps/safety/reports.py
+msgid "Choose a reason."
+msgstr "Hãy chọn một lý do."
+
+#: apps/safety/restrictions.py
+msgid "You cannot post right now."
+msgstr "Hiện bạn chưa thể đăng nội dung."
+
+#: apps/safety/restrictions.py
+msgid "Staff cannot limit themselves."
+msgstr "Nhân viên không thể tự giới hạn chính mình."
+
+#: apps/safety/templates/safety/_form.html
+msgid "Send report"
+msgstr "Gửi báo cáo"
+
+#: apps/safety/templates/safety/_form.html
+msgid "Plain text, at most %(count)s characters. Do not add anyone's contact details."
+msgstr "Văn bản thuần, tối đa %(count)s ký tự. Không thêm thông tin liên hệ của bất kỳ ai."
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "Hidden by our team"
+msgstr "Đã bị nhóm của chúng tôi ẩn"
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "Only you can see it now. Nothing was deleted."
+msgstr "Hiện chỉ bạn xem được. Không có gì bị xóa."
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "You can change what it shows, or make your profile private."
+msgstr "Bạn có thể thay đổi nội dung hiển thị, hoặc đặt hồ sơ ở chế độ riêng tư."
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "%(what)s is hidden from others"
+msgstr "%(what)s đã bị ẩn đối với người khác"
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "Our team hid it. Reason: %(reason)s."
+msgstr "Nhóm của chúng tôi đã ẩn. Lý do: %(reason)s."
+
+#: apps/safety/templates/safety/_report_profile.html
+msgid "Report this profile"
+msgstr "Báo cáo hồ sơ này"
+
+#: apps/safety/templates/safety/_report_profile.html
+msgid "(you will be asked to log in first)"
+msgstr "(bạn sẽ được yêu cầu đăng nhập trước)"
+
+#: apps/safety/templates/safety/report.html
+msgid "Safety"
+msgstr "An toàn"
+
+#: apps/safety/templates/safety/report.html
+msgid "Tell us what is wrong. Our team reads every report we receive. The person you report is never told who reported."
+msgstr "Hãy cho chúng tôi biết điều gì không ổn. Nhóm của chúng tôi đọc mọi báo cáo nhận được. Người bị báo cáo không bao giờ được cho biết ai đã báo cáo."
+
+#: apps/safety/templates/safety/report.html
+msgid "Cancel and go back"
+msgstr "Hủy và quay lại"
+
+#: apps/safety/templates/safety/thanks.html
+msgid "Thank you"
+msgstr "Cảm ơn bạn"
+
+#: apps/safety/templates/safety/thanks.html
+msgid "Our team reads the reports we receive. The person you reported is never told who reported."
+msgstr "Nhóm của chúng tôi đọc các báo cáo nhận được. Người bạn đã báo cáo không bao giờ được cho biết ai đã báo cáo."
+
+#: apps/safety/templates/safety/thanks.html
+msgid "Back to home"
+msgstr "Về trang chủ"
+
+#: apps/safety/views.py
+msgid "You have sent the most reports we take in one day. Please try again tomorrow."
+msgstr "Bạn đã gửi số báo cáo nhiều nhất mà chúng tôi tiếp nhận trong một ngày. Vui lòng thử lại vào ngày mai."
+
+#: apps/safety/views.py
+msgid "Report this image"
+msgstr "Báo cáo hình ảnh này"
+
+#: data/safety.json
+msgid "Hateful, offensive or violent"
+msgstr "Thù ghét, xúc phạm hoặc bạo lực"
+
+#: data/safety.json
+msgid "Harassment or threats"
+msgstr "Quấy rối hoặc đe dọa"
+
+#: data/safety.json
+msgid "Shows someone's private information"
+msgstr "Hiển thị thông tin cá nhân của ai đó"
+
+#: data/safety.json
+msgid "Pretends to be another person or organization"
+msgstr "Giả danh người khác hoặc tổ chức khác"
+
+#: data/safety.json
+msgid "Sexual or graphic content"
+msgstr "Nội dung khiêu dâm hoặc phản cảm"
+
+#: data/safety.json
+msgid "Spam or advertising"
+msgstr "Thư rác hoặc quảng cáo"
+
+#: data/safety.json
+msgid "Something else"
+msgstr "Lý do khác"
+
+#: data/safety.json
+msgid "It was hidden by mistake"
+msgstr "Đã bị ẩn nhầm"
+
+#: data/safety.json
+msgid "The owner changed it"
+msgstr "Chủ sở hữu đã thay đổi nội dung"
+
+#: data/safety.json
+msgid "Our team looked again and it is fine"
+msgstr "Nhóm của chúng tôi đã xem lại và thấy không có vấn đề"

@@ -1,0 +1,1938 @@
+#
+msgid ""
+msgstr ""
+"Language: tl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/events/calfilter.py
+msgid "Any length"
+msgstr "Anumang haba"
+
+#: apps/events/calfilter.py
+msgid "Up to 2 hours"
+msgstr "Hanggang 2 oras"
+
+#: apps/events/calfilter.py
+msgid "2 to 4 hours"
+msgstr "2 hanggang 4 na oras"
+
+#: apps/events/calfilter.py
+msgid "More than 4 hours"
+msgstr "Higit sa 4 na oras"
+
+#: apps/events/calfilter.py
+msgid "Any time of day"
+msgstr "Anumang oras ng araw"
+
+#: apps/events/calfilter.py
+msgid "Morning (before 12:00)"
+msgstr "Umaga (bago mag-12:00)"
+
+#: apps/events/calfilter.py
+msgid "Afternoon (12:00 to 17:00)"
+msgstr "Hapon (12:00 hanggang 17:00)"
+
+#: apps/events/calfilter.py
+msgid "Evening (from 17:00)"
+msgstr "Gabi (mula 17:00)"
+
+#: apps/events/calview/items.py
+msgid "Holiday or observance"
+msgstr "Holiday o pagdiriwang"
+
+#: apps/events/calview/params.py
+msgid "Previous month"
+msgstr "Nakaraang buwan"
+
+#: apps/events/calview/params.py
+msgid "Next month"
+msgstr "Susunod na buwan"
+
+#: apps/events/calview/params.py
+msgid "Previous week"
+msgstr "Nakaraang linggo"
+
+#: apps/events/calview/params.py
+msgid "Next week"
+msgstr "Susunod na linggo"
+
+#: apps/events/calview/params.py
+msgid "Previous day"
+msgstr "Nakaraang araw"
+
+#: apps/events/calview/params.py
+msgid "Next day"
+msgstr "Susunod na araw"
+
+#: apps/events/calview/params.py
+msgid "Previous 30 days"
+msgstr "Nakaraang 30 araw"
+
+#: apps/events/calview/params.py
+msgid "Next 30 days"
+msgstr "Susunod na 30 araw"
+
+#: apps/events/calview/params.py
+msgid "Month"
+msgstr "Buwan"
+
+#: apps/events/calview/params.py
+msgid "Week"
+msgstr "Linggo"
+
+#: apps/events/calview/params.py
+msgid "Day"
+msgstr "Araw"
+
+#: apps/events/calview/params.py
+msgid "Agenda"
+msgstr "Agenda"
+
+#: apps/events/forms.py
+msgid "Causes"
+msgstr "Mga layunin"
+
+#: apps/events/forms.py
+msgid "Optional. Pick what this day helps with."
+msgstr "Opsyonal. Piliin kung ano ang tinutulungan ng araw na ito."
+
+#: apps/events/forms.py
+msgid "Repeat"
+msgstr "Ulitin"
+
+#: apps/events/forms.py
+msgid "Optional. Every repeat is a day of its own: you can change or cancel any one without touching the others."
+msgstr "Opsyonal. Bawat pag-uulit ay sarili nitong araw: maaari ninyong baguhin o kanselahin ang alinman nang hindi ginagalaw ang iba."
+
+#: apps/events/forms.py
+msgid "Repeat until"
+msgstr "Ulitin hanggang"
+
+#: apps/events/forms.py
+msgid "The last date a day may fall on, at most a year after the first day."
+msgstr "Ang huling petsang maaaring pagbagsakan ng araw, hanggang isang taon pagkatapos ng unang araw."
+
+#: apps/events/forms.py
+msgid "Venue pin (latitude, longitude)"
+msgstr "Pin ng lugar (latitude, longitude)"
+
+#: apps/events/forms.py
+msgid "In a maps app, press and hold the venue, then copy the two numbers. Or stand at the venue and tap Use my location."
+msgstr "Sa isang maps app, pindutin nang matagal ang lugar, pagkatapos kopyahin ang dalawang numero. O tumayo sa lugar at pindutin ang Gamitin ang aking lokasyon."
+
+#: apps/events/forms.py
+msgid "Check-in distance (metres)"
+msgstr "Layo ng check-in (metro)"
+
+#: apps/events/forms.py
+msgid "How close volunteers must be to the pin to check in."
+msgstr "Gaano kalapit dapat ang mga boluntaryo sa pin upang makapag-check in."
+
+#: apps/events/forms.py
+msgid "What the day asks of volunteers"
+msgstr "Ano ang hinihiling ng araw sa mga boluntaryo"
+
+#: apps/events/forms.py
+msgid "Not said"
+msgstr "Hindi nabanggit"
+
+#: apps/events/forms.py
+msgid "Optional. Lets volunteers filter the calendar by what a day asks of them."
+msgstr "Opsyonal. Pinapayagan nito ang mga boluntaryong i-filter ang kalendaryo ayon sa hinihiling sa kanila ng araw."
+
+#: apps/events/forms.py
+msgid "Places"
+msgstr "Mga lugar"
+
+#: apps/events/forms.py
+msgid "Optional. Leave empty for no limit."
+msgstr "Opsyonal. Iwanang walang laman kung walang limitasyon."
+
+#: apps/events/forms.py
+msgid "Title"
+msgstr "Pamagat"
+
+#: apps/events/forms.py
+msgid "What volunteers will do"
+msgstr "Ano ang gagawin ng mga boluntaryo"
+
+#: apps/events/forms.py
+msgid "Time zone of the venue"
+msgstr "Time zone ng lugar"
+
+#: apps/events/forms.py
+msgid "Starts"
+msgstr "Magsisimula"
+
+#: apps/events/forms.py
+msgid "Ends"
+msgstr "Magtatapos"
+
+#: apps/events/forms.py
+msgid "Venue name"
+msgstr "Pangalan ng lugar"
+
+#: apps/events/forms.py
+msgid "Street address"
+msgstr "Address ng kalye"
+
+#: apps/events/forms.py
+msgid "City"
+msgstr "Lungsod"
+
+#: apps/events/forms.py
+msgid "Country"
+msgstr "Bansa"
+
+#: apps/events/forms.py
+msgid "On the venue's clock. Volunteers filter the calendar by time of day, read from this."
+msgstr "Ayon sa orasan ng lugar. Sinasala ng mga boluntaryo ang kalendaryo ayon sa oras ng araw, batay dito."
+
+#: apps/events/forms.py
+msgid "On the venue's clock. Volunteers filter the calendar by length, read from the start and this end."
+msgstr "Ayon sa orasan ng lugar. Sinasala ng mga boluntaryo ang kalendaryo ayon sa haba, batay sa simula at sa dulong ito."
+
+#: apps/events/forms.py
+msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
+msgstr "Ilagay ang dalawang numero, gaya ng 32.0853, 34.7818 (latitude, saka longitude)."
+
+#: apps/events/forms.py
+msgid "The day must end after it starts."
+msgstr "Dapat magtapos ang araw pagkatapos ng simula nito."
+
+#: apps/events/forms.py
+msgid "A volunteer day lasts at most 24 hours."
+msgstr "Hanggang 24 na oras lamang ang tagal ng araw ng pagboboluntaryo."
+
+#: apps/events/forms.py
+msgid "The day must end in the future."
+msgstr "Dapat magtapos ang araw sa hinaharap."
+
+#: apps/events/forms.py
+msgid "The day must start in the future."
+msgstr "Dapat magsimula ang araw sa hinaharap."
+
+#: apps/events/forms.py
+msgid "Choose the date the repeats end."
+msgstr "Piliin ang petsang titigilan ng mga pag-uulit."
+
+#: apps/events/forms.py
+msgid "Repeats can run for at most a year."
+msgstr "Hanggang isang taon lamang ang maaaring tagal ng mga pag-uulit."
+
+#: apps/events/forms.py
+msgid "That date comes before the first repeat. Choose a later date, or choose Does not repeat."
+msgstr "Mas maaga ang petsang iyon kaysa sa unang pag-uulit. Pumili ng mas huling petsa, o piliin ang Hindi inuulit."
+
+#: apps/events/messageview.py
+msgid "Your message went to %(count)s person. It is in their notices and, if they allow it, their email."
+msgid_plural "Your message went to %(count)s people. It is in their notices and, if they allow it, their email."
+msgstr[0] "Ang mensahe ninyo ay napunta sa %(count)s tao. Nasa kanilang mga abiso ito at, kung pinahintulutan nila, sa kanilang email."
+msgstr[1] "Ang mensahe ninyo ay napunta sa %(count)s na tao. Nasa kanilang mga abiso ito at, kung pinahintulutan nila, sa kanilang email."
+
+#: apps/events/messaging.py
+msgid "Only owners, admins and coordinators can write to a day's volunteers."
+msgstr "Mga may-ari, admin at tagapag-ugnay lamang ang maaaring sumulat sa mga boluntaryo ng isang araw."
+
+#: apps/events/messaging.py
+msgid "This day is not yours to write about."
+msgstr "Hindi ninyo maisusulat tungkol sa araw na ito."
+
+#: apps/events/messaging.py
+msgid "You can write only about a day that is open and has not ended."
+msgstr "Maisusulat ninyo lamang tungkol sa araw na bukas pa at hindi pa natatapos."
+
+#: apps/events/messaging.py
+msgid "Write the message first."
+msgstr "Isulat muna ang mensahe."
+
+#: apps/events/messaging.py
+msgid "Keep the message to %(count)s characters or fewer."
+msgstr "Panatilihing hanggang %(count)s karakter o mas kaunti ang mensahe."
+
+#: apps/events/messaging.py
+msgid "This day has had as many messages as are allowed in 24 hours. Try again tomorrow."
+msgstr "Naabot na ng araw na ito ang pinakamaraming mensaheng pinapayagan sa loob ng 24 na oras. Subukan muli bukas."
+
+#: apps/events/messaging.py
+msgid "Your organization has sent as many messages as are allowed in 24 hours."
+msgstr "Naabot na ng inyong organisasyon ang pinakamaraming mensaheng pinapayagan sa loob ng 24 na oras."
+
+#: apps/events/messaging.py
+msgid "No one has signed up yet, so there is no one to write to."
+msgstr "Wala pang nagpapatala, kaya walang makakausap."
+
+#: apps/events/models.py
+msgid "Open"
+msgstr "Buksan"
+
+#: apps/events/models.py
+msgid "Cancelled"
+msgstr "Kinansela"
+
+#: apps/events/models.py
+msgid "Israel"
+msgstr "Israel"
+
+#: apps/events/models.py
+msgid "US Eastern"
+msgstr "US Eastern"
+
+#: apps/events/models.py
+msgid "US Central"
+msgstr "US Central"
+
+#: apps/events/models.py
+msgid "US Mountain"
+msgstr "US Mountain"
+
+#: apps/events/models.py
+msgid "US Arizona"
+msgstr "US Arizona"
+
+#: apps/events/models.py
+msgid "US Pacific"
+msgstr "US Pacific"
+
+#: apps/events/models.py
+msgid "US Alaska"
+msgstr "US Alaska"
+
+#: apps/events/models.py
+msgid "US Hawaii"
+msgstr "US Hawaii"
+
+#: apps/events/models.py
+msgid "United Kingdom"
+msgstr "United Kingdom"
+
+#: apps/events/models.py
+msgid "Central Europe"
+msgstr "Central Europe"
+
+#: apps/events/models.py
+msgid "UTC"
+msgstr "UTC"
+
+#: apps/events/models.py
+msgid "No experience needed"
+msgstr "Hindi kailangan ng karanasan"
+
+#: apps/events/models.py
+msgid "Physical work"
+msgstr "Pisikal na gawain"
+
+#: apps/events/models.py
+msgid "Working with people"
+msgstr "Pakikipagtrabaho sa mga tao"
+
+#: apps/events/models.py
+msgid "A particular skill"
+msgstr "Isang partikular na kasanayan"
+
+#: apps/events/models.py
+msgid "Instant: people are confirmed at once"
+msgstr "Agad: kukumpirmahin agad ang mga tao"
+
+#: apps/events/models.py
+msgid "By approval: your team confirms each person"
+msgstr "Sa pamamagitan ng pag-apruba: kinukumpirma ng inyong koponan ang bawat tao"
+
+#: apps/events/models.py
+msgid "None"
+msgstr "Wala"
+
+#: apps/events/models.py
+msgid "Background check (United States)"
+msgstr "Pagsusuri sa kriminal (Estados Unidos)"
+
+#: apps/events/models.py
+msgid "Police certificate (Israel)"
+msgstr "Sertipiko ng pulis (Israel)"
+
+#: apps/events/models.py
+msgid "Waiting for approval"
+msgstr "Naghihintay ng pag-apruba"
+
+#: apps/events/models.py
+msgid "On the waiting list"
+msgstr "Nasa listahan ng naghihintay"
+
+#: apps/events/monthgrid.py
+msgid "%(date)s, no volunteer days"
+msgstr "%(date)s, walang araw ng pagboboluntaryo"
+
+#: apps/events/monthgrid.py
+msgid "%(date)s, %(count)d volunteer day"
+msgid_plural "%(date)s, %(count)d volunteer days"
+msgstr[0] "%(date)s, %(count)d araw ng pagboboluntaryo"
+msgstr[1] "%(date)s, %(count)d na araw ng pagboboluntaryo"
+
+#: apps/events/observances.py
+msgid "Public holiday"
+msgstr "Pampublikong holiday"
+
+#: apps/events/observances.py
+msgid "National day"
+msgstr "Pambansang araw"
+
+#: apps/events/observances.py
+msgid "Volunteering and giving"
+msgstr "Pagboboluntaryo at pagbibigay"
+
+#: apps/events/observances.py
+msgid "Worldwide day"
+msgstr "Pandaigdigang araw"
+
+#: apps/events/organizer.py
+msgid "Volunteer days posted: %(count)d. Each stands alone: change or cancel any of them."
+msgstr "Nai-post ang mga araw ng pagboboluntaryo: %(count)d. Bawat isa ay nakatayo nang mag-isa: maaari ninyong baguhin o kanselahin ang alinman sa mga ito."
+
+#: apps/events/organizer.py
+msgid "Your volunteer day is posted."
+msgstr "Nai-post na ang inyong araw ng pagboboluntaryo."
+
+#: apps/events/organizer.py
+msgid "Your volunteer day was saved."
+msgstr "Na-save ang inyong araw ng pagboboluntaryo."
+
+#: apps/events/organizer.py
+msgid "The volunteer day is cancelled. People who joined will see that on its page."
+msgstr "Kinansela na ang araw ng pagboboluntaryo. Makikita ito ng mga taong sumali sa pahina nito."
+
+#: apps/events/postform.py
+msgid "On a date (it can repeat)"
+msgstr "Sa isang petsa (maaaring ulitin)"
+
+#: apps/events/postform.py
+msgid "Ongoing, no fixed day"
+msgstr "Tuloy-tuloy, walang nakapirming araw"
+
+#: apps/events/postform.py
+msgid "When"
+msgstr "Kailan"
+
+#: apps/events/postform.py
+msgid "Offered until (ongoing only)"
+msgstr "Iaalok hanggang (tuloy-tuloy lamang)"
+
+#: apps/events/postform.py
+msgid "The last date people can join an ongoing role. Leave empty for 90 days."
+msgstr "Ang huling petsa na maaaring sumali ang mga tao sa tuloy-tuloy na tungkulin. Iwanang walang laman para sa 90 araw."
+
+#: apps/events/postform.py
+msgid "Good for"
+msgstr "Mabuti para sa"
+
+#: apps/events/postform.py
+msgid "Tick what suits this opportunity. People can filter the Find page by it."
+msgstr "Piliin ang angkop sa oportunidad na ito. Maaaring i-filter ito ng mga tao sa pahina ng Find."
+
+#: apps/events/postform.py
+msgid "Languages spoken here"
+msgstr "Mga wikang sinasalita dito"
+
+#: apps/events/postform.py
+msgid "People can filter the Find page by language."
+msgstr "Maaaring i-filter ng mga tao ang pahina ng Find ayon sa wika."
+
+#: apps/events/postform.py
+msgid "This is done online"
+msgstr "Ginagawa ito online"
+
+#: apps/events/postform.py
+msgid "Show the exact address only to confirmed volunteers"
+msgstr "Ipakita ang eksaktong address sa mga nakumpirmang boluntaryo lamang"
+
+#: apps/events/postform.py
+msgid "When help is needed (ongoing only)"
+msgstr "Kailan kailangan ang tulong (tuloy-tuloy lamang)"
+
+#: apps/events/postform.py
+msgid "For a home, a shelter or any place that should not be public. The city still shows. Do not put the address in the title, the description or the venue name."
+msgstr "Para sa tahanan, kanlungan o anumang lugar na hindi dapat pampubliko. Lalabas pa rin ang lungsod. Huwag ilagay ang address sa pamagat, paglalarawan o pangalan ng lugar."
+
+#: apps/events/postform.py
+msgid "For example: weekday mornings, or two hours a week."
+msgstr "Halimbawa: umaga ng mga araw ng linggo, o dalawang oras kada linggo."
+
+#: apps/events/postform.py
+msgid "Online"
+msgstr "Online"
+
+#: apps/events/postform.py
+msgid "This field is required."
+msgstr "Kailangan ang field na ito."
+
+#: apps/events/postform.py
+msgid "Choose a date after today."
+msgstr "Pumili ng petsang lampas sa ngayon."
+
+#: apps/events/postform.py
+msgid "An ongoing role can be offered for at most a year."
+msgstr "Maaaring ialok ang tuloy-tuloy na tungkulin nang hanggang isang taon lamang."
+
+#: apps/events/postform.py
+msgid "Skills needed"
+msgstr "Kailangang kasanayan"
+
+#: apps/events/postform.py
+msgid "Nice to have"
+msgstr "Magandang magkaroon"
+
+#: apps/events/postform.py
+msgid "Role"
+msgstr "Tungkulin"
+
+#: apps/events/postform.py
+msgid "Spots"
+msgstr "Mga puwesto"
+
+#: apps/events/postform.py
+msgid "How people join"
+msgstr "Paano sumasali ang mga tao"
+
+#: apps/events/postform.py
+msgid "Minimum age"
+msgstr "Pinakamababang edad"
+
+#: apps/events/postform.py
+msgid "What this role does"
+msgstr "Ano ang ginagawa ng tungkuling ito"
+
+#: apps/events/postform.py
+msgid "Training or briefing needed"
+msgstr "Kailangang pagsasanay o briefing"
+
+#: apps/events/postform.py
+msgid "Check the volunteer must have"
+msgstr "Tseke na dapat taglay ng boluntaryo"
+
+#: apps/events/postform.py
+msgid "Physical demands"
+msgstr "Mga pisikal na pangangailangan"
+
+#: apps/events/postform.py
+msgid "Accessibility"
+msgstr "Accessibility"
+
+#: apps/events/postform.py
+msgid "What to bring"
+msgstr "Ano ang dadalhin"
+
+#: apps/events/postform.py
+msgid "Largest group"
+msgstr "Pinakamalaking grupo"
+
+#: apps/events/postform.py
+msgid "Leave empty for no limit. When a role is full, people join a waiting list."
+msgstr "Iwanang walang laman para sa walang limitasyon. Kapag puno ang isang tungkulin, sumasali ang mga tao sa listahan ng naghihintay."
+
+#: apps/events/postform.py
+msgid "Accounts are for adults today, so this is information for now."
+msgstr "Sa ngayon, para sa mga nasa hustong gulang ang mga account, kaya impormasyon muna ito."
+
+#: apps/events/postform.py
+msgid "Shown as your requirement. We never ask for, hold or check the document."
+msgstr "Ipinapakita bilang inyong kinakailangan. Hindi kami kailanman humihingi, humahawak o tumitingin ng dokumento."
+
+#: apps/events/postform.py
+msgid "For example: stands for two hours, lifts up to 10 kg."
+msgstr "Halimbawa: kayang tumayo nang dalawang oras, nakabubuhat ng hanggang 10 kg."
+
+#: apps/events/postform.py
+msgid "For example: step-free entrance, seating available."
+msgstr "Halimbawa: pasukang walang hagdan, may upuan."
+
+#: apps/events/postform.py
+msgid "The most people one group may send. Leave empty if groups are fine."
+msgstr "Ang pinakamaraming tao na maaaring ipadala ng isang grupo. Iwanang walang laman kung maayos ang mga grupo."
+
+#: apps/events/postform.py
+msgid "A skill is either needed or nice to have, not both."
+msgstr "Kailangan ang isang kasanayan o magandang magkaroon, hindi pareho."
+
+#: apps/events/postform.py
+msgid "Choose at most %(count)d skills for one role."
+msgstr "Pumili ng hanggang %(count)d kasanayan para sa isang tungkulin."
+
+#: apps/events/recurrence.py
+msgid "Does not repeat"
+msgstr "Hindi inuulit"
+
+#: apps/events/recurrence.py
+msgid "Every week"
+msgstr "Kada linggo"
+
+#: apps/events/recurrence.py
+msgid "Every month, on the same date"
+msgstr "Kada buwan, sa parehong petsa"
+
+#: apps/events/recurrence.py
+msgid "That would make %(total)d upcoming days, and %(most)d is the most. Choose an earlier end date, or cancel a day you no longer need."
+msgstr "Magiging %(total)d paparating na araw ito, at %(most)d ang pinakamarami. Pumili ng mas maagang petsa ng pagtatapos, o kanselahin ang araw na hindi na ninyo kailangan."
+
+#: apps/events/roles.py
+msgid "You are signed up. Add the day to your calendar so you do not miss it."
+msgstr "Nakapagpatala na kayo. Idagdag ang araw sa inyong kalendaryo upang hindi ito makaligtaan."
+
+#: apps/events/roles.py
+msgid "Your request was sent. The team will answer, and you will get a notice."
+msgstr "Naipadala ang inyong hiling. Sasagot ang koponan, at makatatanggap kayo ng abiso."
+
+#: apps/events/roles.py
+msgid "This role is full, so you are on its waiting list. You will get a notice if a place opens."
+msgstr "Puno ang tungkuling ito, kaya nasa listahan kayo ng naghihintay. Makatatanggap kayo ng abiso kapag may bakanteng puwesto."
+
+#: apps/events/roles.py
+msgid "Choose skills from the list."
+msgstr "Pumili ng kasanayan mula sa listahan."
+
+#: apps/events/roles.py
+msgid "A volunteer day that has ended cannot be changed."
+msgstr "Hindi na mababago ang araw ng pagboboluntaryong natapos na."
+
+#: apps/events/roles.py
+msgid "One opportunity can have at most %(count)d roles."
+msgstr "Hanggang %(count)d tungkulin lamang ang maaaring mayroon ang isang oportunidad."
+
+#: apps/events/roles.py
+msgid "Spots cannot be fewer than the people already confirmed."
+msgstr "Hindi maaaring mas kaunti ang mga puwesto kaysa sa mga taong nakumpirma na."
+
+#: apps/events/roles.py
+msgid "People are signed up for this role. Cancel the day or keep the role."
+msgstr "May nagpatala para sa tungkuling ito. Kanselahin ang araw o panatilihin ang tungkulin."
+
+#: apps/events/roles.py
+msgid "Choose one of this day's roles."
+msgstr "Pumili ng isa sa mga tungkulin ng araw na ito."
+
+#: apps/events/roles.py
+msgid "This volunteer day is no longer open."
+msgstr "Hindi na bukas ang araw ng boluntaryong ito."
+
+#: apps/events/roles.py
+msgid "You are already signed up for another role on this day."
+msgstr "Nakapagpatala na kayo para sa ibang tungkulin sa araw na ito."
+
+#: apps/events/roles.py
+msgid "You already asked for another role on this day."
+msgstr "Humiling na kayo ng ibang tungkulin sa araw na ito."
+
+#: apps/events/roles.py
+msgid "This volunteer day is full."
+msgstr "Puno na ang araw na ito ng pagboboluntaryo."
+
+#: apps/events/roles.py
+msgid "You have joined %(count)d upcoming days already. Leave one before joining another."
+msgstr "Sumali na kayo sa %(count)d paparating na araw. Umalis muna sa isa bago sumali sa iba."
+
+#: apps/events/roles.py
+msgid "This person is on the waiting list, not waiting for approval."
+msgstr "Nasa listahan ng naghihintay ang taong ito, hindi naghihintay ng pag-apruba."
+
+#: apps/events/roles.py
+msgid "This role is full. Add a spot first, or decline."
+msgstr "Puno ang tungkuling ito. Magdagdag muna ng puwesto, o tanggihan."
+
+#: apps/events/roleviews.py
+msgid "The role was saved."
+msgstr "Na-save ang tungkulin."
+
+#: apps/events/roleviews.py
+msgid "The role was removed."
+msgstr "Naalis ang tungkulin."
+
+#: apps/events/roleviews.py
+msgid "The person was told."
+msgstr "Naabisuhan na ang tao."
+
+#: apps/events/roleviews.py
+msgid "The day was copied a week later. Check the date and change anything."
+msgstr "Kinopya ang araw makalipas ang isang linggo. Suriin ang petsa at baguhin ang anumang kailangan."
+
+#: apps/events/roleviews.py
+msgid "Volunteer"
+msgstr "Boluntaryo"
+
+#: apps/events/search.py
+msgid "Search"
+msgstr "Maghanap"
+
+#: apps/events/search.py
+msgid "Cause"
+msgstr "Layunin"
+
+#: apps/events/search.py
+msgid "Any date"
+msgstr "Anumang petsa"
+
+#: apps/events/search.py
+msgid "Today"
+msgstr "Ngayon"
+
+#: apps/events/search.py
+msgid "Next 7 days"
+msgstr "Susunod na 7 araw"
+
+#: apps/events/search.py
+msgid "Only days with places left"
+msgstr "Mga araw na may bakanteng puwesto lamang"
+
+#: apps/events/search.py
+msgid "Any cause"
+msgstr "Anumang adhikain"
+
+#: apps/events/search.py
+msgid "Any city"
+msgstr "Anumang lungsod"
+
+#: apps/events/services.py
+msgid "Your role cannot change volunteer days."
+msgstr "Hindi maaaring baguhin ng iyong tungkulin ang mga araw ng pagboboluntaryo."
+
+#: apps/events/services.py
+msgid "This volunteer day belongs to another organization."
+msgstr "Kabilang ang araw ng pagboboluntaryong ito sa ibang organisasyon."
+
+#: apps/events/services.py
+msgid "You can post volunteer days once your organization is approved."
+msgstr "Maaari kang mag-post ng araw ng pagboboluntaryo kapag naaprubahan na ang iyong organisasyon."
+
+#: apps/events/services.py
+msgid "You already have %(count)d upcoming days. Cancel one or wait for it to pass."
+msgstr "Mayroon na kayong %(count)d paparating na araw. Kanselahin ang isa o hintayin itong lumipas."
+
+#: apps/events/services.py
+msgid "Places cannot be fewer than the people already signed up."
+msgstr "Hindi maaaring mas kaunti ang mga puwesto kaysa sa mga taong nakapagpatala na."
+
+#: apps/events/services.py
+msgid "A volunteer day that has ended cannot be cancelled."
+msgstr "Hindi na maaaring kanselahin ang araw ng pagboboluntaryong natapos na."
+
+#: apps/events/services.py
+msgid "This volunteer day is not open."
+msgstr "Hindi bukas ang araw na ito ng pagboboluntaryo."
+
+#: apps/events/services.py
+msgid "You can only leave a day that has not started."
+msgstr "Maaari lamang kayong umalis sa araw na hindi pa nagsisimula."
+
+#: apps/events/templates/events/_calendar_bar.html
+msgid "View"
+msgstr "Tingnan"
+
+#: apps/events/templates/events/_calendar_bar.html
+msgid "List"
+msgstr "Listahan"
+
+#: apps/events/templates/events/_calendar_bar.html
+msgid "Show"
+msgstr "Ipakita"
+
+#: apps/events/templates/events/_calendar_bar.html
+msgid "All days"
+msgstr "Lahat ng araw"
+
+#: apps/events/templates/events/_calendar_bar.html
+msgid "Mine"
+msgstr "Akin"
+
+#: apps/events/templates/events/_calendar_grid.html
+msgid "+%(count)s more"
+msgstr "+%(count)s pa"
+
+#: apps/events/templates/events/_day.html
+msgid "Ended"
+msgstr "Tapos na"
+
+#: apps/events/templates/events/_day.html
+msgid "Full"
+msgstr "Puno"
+
+#: apps/events/templates/events/_day.html
+msgid "Join"
+msgstr "Sumali"
+
+#: apps/events/templates/events/_day.html
+msgid "Show on map"
+msgstr "Ipakita sa mapa"
+
+#: apps/events/templates/events/_day.html
+msgid "%(count)s place left"
+msgid_plural "%(count)s places left"
+msgstr[0] "%(count)s puwesto na lang"
+msgstr[1] "%(count)s na puwesto na lang"
+
+#: apps/events/templates/events/_day.html
+msgid "Join %(title)s"
+msgstr "Sumali sa %(title)s"
+
+#: apps/events/templates/events/_filters.html
+msgid "Find volunteer days"
+msgstr "Hanapin ang mga araw ng pagboboluntaryo"
+
+#: apps/events/templates/events/_filters.html
+msgid "More filters"
+msgstr "Mas maraming filter"
+
+#: apps/events/templates/events/_filters.html
+msgid "Clear all filters"
+msgstr "Alisin ang lahat ng filter"
+
+#: apps/events/templates/events/_filters.html
+msgid "Map"
+msgstr "Mapa"
+
+#: apps/events/templates/events/_filters.html
+msgid "Finding your location…"
+msgstr "Hinahanap ang iyong lokasyon…"
+
+#: apps/events/templates/events/_filters.html
+msgid "Closest first. Your location stays in this browser; we never receive it."
+msgstr "Unahin ang pinakamalapit. Nananatili sa browser na ito ang iyong lokasyon; hindi namin ito natatanggap kailanman."
+
+#: apps/events/templates/events/_filters.html
+msgid "Location is blocked. Allow it in your browser to sort by distance."
+msgstr "Naka-block ang lokasyon. Payagan ito sa iyong browser para maayos ayon sa distansya."
+
+#: apps/events/templates/events/_filters.html
+msgid "We could not find your location, so the days stay in date order."
+msgstr "Hindi namin mahanap ang inyong lokasyon, kaya nananatili ang mga araw ayon sa petsa."
+
+#: apps/events/templates/events/_filters.html
+msgid "{distance} from you"
+msgstr "{distance} mula sa iyo"
+
+#: apps/events/templates/events/_filters.html
+msgid "Showing days within {distance} of you."
+msgstr "Ipinapakita ang mga araw sa loob ng {distance} mula sa inyo."
+
+#: apps/events/templates/events/_filters.html
+msgid "No volunteer days within {distance} of you. Try a wider distance."
+msgstr "Walang araw ng pagboboluntaryo sa loob ng {distance} mula sa inyo. Subukan ang mas malawak na layo."
+
+#: apps/events/templates/events/_filters.html
+msgid "Closest to me"
+msgstr "Pinakamalapit sa akin"
+
+#: apps/events/templates/events/_filters.html
+msgid "Distance"
+msgstr "Distansya"
+
+#: apps/events/templates/events/_filters.html
+msgid "Any distance"
+msgstr "Anumang distansya"
+
+#: apps/events/templates/events/_foldsummary.html
+msgid "None selected"
+msgstr "Walang napili"
+
+#: apps/events/templates/events/_foldsummary.html
+msgid "Selected: %(n)s"
+msgstr "Napili: %(n)s"
+
+#: apps/events/templates/events/_join_bar.html
+msgid "Log in to join"
+msgstr "Mag-log in upang sumali"
+
+#: apps/events/templates/events/_join_bar.html
+msgid "Choose a role"
+msgstr "Pumili ng tungkulin"
+
+#: apps/events/templates/events/_join_bar.html
+msgid "Join this volunteer day"
+msgstr "Sumali sa araw na ito ng pagboboluntaryo"
+
+#: apps/events/templates/events/_joined.html
+msgid "You are in"
+msgstr "Kasali ka na"
+
+#: apps/events/templates/events/_joined.html
+msgid "Thank you for giving your time."
+msgstr "Salamat sa paglalaan ng inyong oras."
+
+#: apps/events/templates/events/_joined.html
+msgid "Add to my calendar"
+msgstr "Idagdag sa aking kalendaryo"
+
+#: apps/events/templates/events/_joined.html
+msgid "What happens next"
+msgstr "Ano ang susunod na mangyayari"
+
+#: apps/events/templates/events/_joined.html
+msgid "Your role"
+msgstr "Ang inyong tungkulin"
+
+#: apps/events/templates/events/_joined.html
+msgid "Open on a map"
+msgstr "Buksan sa mapa"
+
+#: apps/events/templates/events/_joined.html
+msgid "There is no check-in online. Log your hours afterwards and the team confirms them."
+msgstr "Walang check-in online. Itala ang inyong mga oras pagkatapos, at kukumpirmahin ito ng koponan."
+
+#: apps/events/templates/events/_joined.html
+msgid "When you arrive, open this page and tap Check in."
+msgstr "Pagdating ninyo, buksan ang pahinang ito at pindutin ang Mag-check in."
+
+#: apps/events/templates/events/_joined.html
+msgid "Plans change. You can leave until the day starts."
+msgstr "Nagbabago ang mga plano. Maaari kayong umalis hanggang magsimula ang araw."
+
+#: apps/events/templates/events/_manage_day.html
+msgid "%(count)s person signed up"
+msgid_plural "%(count)s people signed up"
+msgstr[0] "%(count)s tao ang nagpatala"
+msgstr[1] "%(count)s na tao ang nagpatala"
+
+#: apps/events/templates/events/_manage_day.html
+msgid "%(taken)s of %(total)s places taken"
+msgstr "%(taken)s sa %(total)s puwesto ang nakuha"
+
+#: apps/events/templates/events/_roles.html
+msgid "Roles"
+msgstr "Mga tungkulin"
+
+#: apps/events/templates/events/_roles.html
+msgid "Full: join the waiting list"
+msgstr "Puno: sumali sa listahan ng naghihintay"
+
+#: apps/events/templates/events/_roles.html
+msgid "Requirement"
+msgstr "Kinakailangan"
+
+#: apps/events/templates/events/_roles.html
+msgid "Training"
+msgstr "Pagsasanay"
+
+#: apps/events/templates/events/_roles.html
+msgid "Languages"
+msgstr "Mga wika"
+
+#: apps/events/templates/events/_roles.html
+msgid "You are signed up for this role."
+msgstr "Nakapagpatala na kayo para sa tungkuling ito."
+
+#: apps/events/templates/events/_roles.html
+msgid "You asked for this role. The team will answer."
+msgstr "Humiling kayo ng tungkuling ito. Sasagot ang koponan."
+
+#: apps/events/templates/events/_roles.html
+msgid "You are on the waiting list for this role."
+msgstr "Nasa listahan kayo ng naghihintay para sa tungkuling ito."
+
+#: apps/events/templates/events/_roles.html
+msgid "Join the waiting list"
+msgstr "Sumali sa naghihintay na listahan"
+
+#: apps/events/templates/events/_roles.html
+msgid "Ask to join this role"
+msgstr "Humiling na sumali sa tungkuling ito"
+
+#: apps/events/templates/events/_roles.html
+msgid "Join this role"
+msgstr "Sumali sa tungkuling ito"
+
+#: apps/events/templates/events/_roles.html
+msgid "%(count)s spot left"
+msgid_plural "%(count)s spots left"
+msgstr[0] "%(count)s puwesto ang natitira"
+msgstr[1] "%(count)s na puwesto ang natitira"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "nice to have"
+msgstr "magandang magkaroon"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Change this role"
+msgstr "Baguhin ang tungkuling ito"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "asked to join"
+msgstr "humiling na sumali"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Confirm"
+msgstr "Kumpirmahin"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Decline"
+msgstr "Tanggihan"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "on the waiting list"
+msgstr "nasa listahan ng naghihintay"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "This day has no roles. Volunteers join the day as a whole."
+msgstr "Walang tungkulin ang araw na ito. Sumasali ang mga boluntaryo sa araw bilang kabuuan."
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Add a role"
+msgstr "Magdagdag ng tungkulin"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Copy this day, with its roles, a week later"
+msgstr "Kopyahin ang araw na ito, kasama ang mga tungkulin nito, makalipas ang isang linggo"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "%(count)s confirmed"
+msgid_plural "%(count)s confirmed"
+msgstr[0] "%(count)s ang nakumpirma"
+msgstr[1] "%(count)s ang nakumpirma"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "%(taken)s of %(total)s spots taken"
+msgstr "%(taken)s sa %(total)s puwesto ang nakuha"
+
+#: apps/events/templates/events/_when.html
+msgid "Ongoing, offered until %(date)s"
+msgstr "Tuloy-tuloy, iaalok hanggang %(date)s"
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "Move"
+msgstr "Ilipat"
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "Previous"
+msgstr "Nakaraan"
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "Next"
+msgstr "Susunod"
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "Keys: M month, W week, D day, A agenda, T today, K previous, J next."
+msgstr "Mga susi: M buwan, W linggo, D araw, A agenda, T ngayon, K nakaraan, J susunod."
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "%(start)s to %(end)s"
+msgstr "%(start)s hanggang %(end)s"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "You have no volunteer days in this range"
+msgstr "Wala kayong araw ng pagboboluntaryo sa saklaw na ito"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "No volunteer days in this range"
+msgstr "Walang araw ng pagboboluntaryo sa saklaw na ito"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "Look at another date, or find an opportunity you can join."
+msgstr "Tingnan ang ibang petsa, o maghanap ng oportunidad na maaari mong salihan."
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "Find an opportunity"
+msgstr "Maghanap ng oportunidad"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "Post a volunteer day"
+msgstr "Mag-post ng araw ng pagboboluntaryo"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "Run a nonprofit?"
+msgstr "Namamahala ng nonprofit?"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "See how to post a volunteer day"
+msgstr "Tingnan kung paano mag-post ng araw ng pagboboluntaryo"
+
+#: apps/events/templates/events/cal/_entry.html
+msgid "Joined"
+msgstr "Nakasali na"
+
+#: apps/events/templates/events/cal/_entry.html
+msgid "From %(source)s"
+msgstr "Mula sa %(source)s"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "Interests (causes)"
+msgstr "Mga interes (adhikain)"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "(remove)"
+msgstr "(alisin)"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "Show these causes"
+msgstr "Ipakita ang mga adhikaing ito"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "Listed elsewhere"
+msgstr "Nakalista sa ibang lugar"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "More filters on the Find page"
+msgstr "Higit pang filter sa pahina ng Find"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "Subscribe to this calendar"
+msgstr "Mag-subscribe sa kalendaryong ito"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "(only days that match your filters; no personal data)"
+msgstr "(mga araw lamang na tugma sa inyong mga filter; walang personal na datos)"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "(holidays, observances and public volunteer days; no personal data)"
+msgstr "(mga holiday, selebrasyon at pampublikong araw ng pagboboluntaryo; walang personal na datos)"
+
+#: apps/events/templates/events/cal/_grid.html
+msgid "Nothing this day"
+msgstr "Walang nakatakda sa araw na ito"
+
+#: apps/events/templates/events/cal/_mini.html
+msgid "%(count)s volunteer day"
+msgid_plural "%(count)s volunteer days"
+msgstr[0] "%(count)s araw ng pagboboluntaryo"
+msgstr[1] "%(count)s na araw ng pagboboluntaryo"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "You have no volunteer days on this date"
+msgstr "Wala kang araw ng pagboboluntaryo sa petsang ito"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "No volunteer days on this date"
+msgstr "Walang araw ng pagboboluntaryo sa petsang ito"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "Open this day"
+msgstr "Buksan ang araw na ito"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "Choose a date"
+msgstr "Pumili ng petsa"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "You have no volunteer days this month"
+msgstr "Wala kang araw ng pagboboluntaryo ngayong buwan"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "No volunteer days are listed this month"
+msgstr "Walang nakalistang araw ng pagboboluntaryo ngayong buwan"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "%(count)s volunteer day this month. Choose a date to see it."
+msgid_plural "%(count)s volunteer days this month. Choose a date to see them."
+msgstr[0] "%(count)s araw ng pagboboluntaryo ngayong buwan. Pumili ng petsa para makita ito."
+msgstr[1] "%(count)s na araw ng pagboboluntaryo ngayong buwan. Pumili ng petsa para makita ang mga ito."
+
+#: apps/events/templates/events/cal/_search.html
+msgid "Search volunteer days"
+msgstr "Maghanap ng mga araw ng pagboboluntaryo"
+
+#: apps/events/templates/events/cal/_search.html
+msgid "Near (city or ZIP code)"
+msgstr "Malapit (lungsod o ZIP code)"
+
+#: apps/events/templates/events/cal/_search.html
+msgid "We could not find that place. Try a city name or a postcode."
+msgstr "Hindi namin mahanap ang lugar na iyon. Subukan ang pangalan ng lungsod o postcode."
+
+#: apps/events/templates/events/cal/_search.html
+msgid "Time of day"
+msgstr "Oras ng araw"
+
+#: apps/events/templates/events/cal/_search.html
+msgid "Length"
+msgstr "Haba"
+
+#: apps/events/templates/events/cal/_search.html
+msgid "Online only"
+msgstr "Online lamang"
+
+#: apps/events/templates/events/cal/_search.html
+msgid "Skills"
+msgstr "Mga kasanayan"
+
+#: apps/events/templates/events/cal/page.html
+msgid "Calendar"
+msgstr "Kalendaryo"
+
+#: apps/events/templates/events/cal/page.html
+msgid "Every volunteer day in your country on a calendar: month, week, day and agenda views, holidays and days listed by other organisations."
+msgstr "Bawat araw ng pagboboluntaryo sa inyong bansa sa kalendaryo: buwan, linggo, araw at agenda, mga holiday at araw na inilista ng ibang organisasyon."
+
+#: apps/events/templates/events/cal/page.html
+msgid "Volunteer days, holidays and days listed elsewhere, in the view you like."
+msgstr "Mga araw ng pagboboluntaryo, holiday at araw na nakalista sa ibang lugar, sa anyong gusto ninyo."
+
+#: apps/events/templates/events/cal/page.html
+msgid "Calendar tools"
+msgstr "Mga kasangkapan sa kalendaryo"
+
+#: apps/events/templates/events/detail.html
+msgid "This volunteer day was cancelled."
+msgstr "Kinansela ang araw ng pagboboluntaryong ito."
+
+#: apps/events/templates/events/detail.html
+msgid "This volunteer day has ended."
+msgstr "Natapos na ang araw ng pagboboluntaryong ito."
+
+#: apps/events/templates/events/detail.html
+msgid "Take my held place"
+msgstr "Kunin ang nakalaan kong puwesto"
+
+#: apps/events/templates/events/detail.html
+msgid "Only your team can see this page until your organization is approved."
+msgstr "Ang koponan lamang ninyo ang makakakita ng pahinang ito hanggang maaprubahan ang inyong organisasyon."
+
+#: apps/events/templates/events/detail.html
+msgid "You are signed in. Tap Join to take your place."
+msgstr "Naka-sign in na kayo. Pindutin ang Sumali upang kunin ang inyong puwesto."
+
+#: apps/events/templates/events/detail.html
+msgid "Details"
+msgstr "Mga detalye"
+
+#: apps/events/templates/events/detail.html
+msgid "Add to calendar"
+msgstr "Idagdag sa kalendaryo"
+
+#: apps/events/templates/events/detail.html
+msgid "Where"
+msgstr "Saan"
+
+#: apps/events/templates/events/detail.html
+msgid "The exact address is shown to volunteers once they are confirmed."
+msgstr "Ipinapakita ang eksaktong address sa mga boluntaryo kapag nakumpirma na sila."
+
+#: apps/events/templates/events/detail.html
+msgid "What it asks"
+msgstr "Ano ang hinihiling"
+
+#: apps/events/templates/events/detail.html
+msgid "Your sign-up"
+msgstr "Ang inyong pagpapatala"
+
+#: apps/events/templates/events/detail.html
+msgid "People are waiting for a place. If you cannot come, leaving lets the next one in."
+msgstr "May naghihintay para sa puwesto. Kung hindi kayo makakarating, ang pag-alis ninyo ay magpapapasok sa susunod."
+
+#: apps/events/templates/events/detail.html
+msgid "Leave this volunteer day"
+msgstr "Umalis sa araw ng pagboboluntaryong ito"
+
+#: apps/events/templates/events/detail.html
+msgid "Manage this volunteer day"
+msgstr "Pamahalaan ang araw ng pagboboluntaryong ito"
+
+#: apps/events/templates/events/form.html
+msgid "This volunteer day is cancelled. Its page stays up so people who joined can see why."
+msgstr "Kinansela ang araw ng pagboboluntaryong ito. Nananatili ang pahina nito upang makita ng mga sumali kung bakit."
+
+#: apps/events/templates/events/form.html
+msgid "Changes show on the day's page straight away. Volunteers are not notified yet, so tell people about big changes yourself."
+msgstr "Makikita agad sa pahina ng araw ang mga pagbabago. Hindi pa naaabisuhan ang mga boluntaryo, kaya sabihin ninyo sa mga tao ang malalaking pagbabago."
+
+#: apps/events/templates/events/form.html
+msgid "Tell volunteers what, when and where. They can join as soon as you post it."
+msgstr "Sabihin sa mga boluntaryo kung ano, kailan at saan. Maaari na silang sumali sa sandaling i-post ninyo ito."
+
+#: apps/events/templates/events/form.html
+msgid "Start from a template or paste an announcement"
+msgstr "Magsimula sa isang template o i-paste ang isang anunsyo"
+
+#: apps/events/templates/events/form.html
+msgid "Start from a template"
+msgstr "Magsimula sa isang template"
+
+#: apps/events/templates/events/form.html
+msgid "Empty form"
+msgstr "Walang laman na form"
+
+#: apps/events/templates/events/form.html
+msgid "Use this template"
+msgstr "Gamitin ang template na ito"
+
+#: apps/events/templates/events/form.html
+msgid "Or paste an announcement you already wrote"
+msgstr "O i-paste ang anunsyong naisulat na ninyo"
+
+#: apps/events/templates/events/form.html
+msgid "We filled in what we could read from your text. Check every field before you post."
+msgstr "Pinunan namin ang mga nabasa namin sa inyong teksto. Suriin ang bawat field bago ninyo i-post."
+
+#: apps/events/templates/events/form.html
+msgid "Some answers need a look. Fix the marked fields, then post again. Nothing you typed was lost."
+msgstr "May ilang sagot na kailangang tingnan. Ayusin ang mga minarkahang field, saka mag-post muli. Walang nawala sa mga isinulat ninyo."
+
+#: apps/events/templates/events/form.html
+msgid "Progress"
+msgstr "Pag-usad"
+
+#: apps/events/templates/events/form.html
+msgid "needs attention"
+msgstr "kailangan ng pansin"
+
+#: apps/events/templates/events/form.html
+msgid "Pin set. Check it is the venue, not where you are standing."
+msgstr "Naitakda na ang pin. Tiyaking ang lugar ito, hindi kung nasaan kayo nakatayo."
+
+#: apps/events/templates/events/form.html
+msgid "Location is blocked. Allow it in your browser, or paste the numbers instead."
+msgstr "Naka-block ang lokasyon. Payagan ito sa iyong browser, o i-paste na lamang ang mga numero."
+
+#: apps/events/templates/events/form.html
+msgid "We could not find your location. Paste the numbers instead."
+msgstr "Hindi namin mahanap ang iyong lokasyon. I-paste na lamang ang mga numero."
+
+#: apps/events/templates/events/form.html
+msgid "Use my location"
+msgstr "Gamitin ang aking lokasyon"
+
+#: apps/events/templates/events/form.html
+msgid "Name a role and the skills it needs, so the right people see it. You can add more roles after posting. Leave the role name empty to post a day without roles."
+msgstr "Pangalanan ang isang tungkulin at ang mga kasanayang kailangan nito, upang makita ito ng tamang tao. Maaari kayong magdagdag ng iba pang tungkulin pagkatapos mag-post. Iwanang walang laman ang pangalan ng tungkulin upang mag-post ng araw na walang tungkulin."
+
+#: apps/events/templates/events/form.html
+msgid "Back"
+msgstr "Bumalik"
+
+#: apps/events/templates/events/form.html
+msgid "Save"
+msgstr "I-save"
+
+#: apps/events/templates/events/form.html
+msgid "Post this day"
+msgstr "I-post ang araw na ito"
+
+#: apps/events/templates/events/form.html
+msgid "This day has ended, so it can no longer be changed."
+msgstr "Natapos na ang araw na ito, kaya hindi na ito mababago."
+
+#: apps/events/templates/events/form.html
+msgid "Only owners, admins and coordinators can change volunteer days."
+msgstr "Mga may-ari, admin at tagapag-ugnay lamang ang maaaring magbago ng mga araw ng pagboboluntaryo."
+
+#: apps/events/templates/events/form.html
+msgid "Signed up"
+msgstr "Nagpalista"
+
+#: apps/events/templates/events/form.html
+msgid "No one has signed up yet. Share the day's page so people can find it."
+msgstr "Wala pang nagpapatala. Ibahagi ang pahina ng araw upang mahanap ito ng mga tao."
+
+#: apps/events/templates/events/form.html
+msgid "View the public page"
+msgstr "Tingnan ang pampublikong pahina"
+
+#: apps/events/templates/events/form.html
+msgid "Write to the people signed up"
+msgstr "Sumulat sa mga nakapagpatala"
+
+#: apps/events/templates/events/form.html
+msgid "Each person gets your message in their notices, and by email unless they turned that off. Say only what they need for the day. Never put a phone number or an address in it that is not public."
+msgstr "Natatanggap ng bawat tao ang mensahe ninyo sa kanilang mga abiso, at sa email maliban kung pinatay nila ito. Sabihin lamang ang kailangan nila para sa araw. Huwag maglagay ng numero ng telepono o address na hindi pampubliko."
+
+#: apps/events/templates/events/form.html
+msgid "Message"
+msgstr "Mensahe"
+
+#: apps/events/templates/events/form.html
+msgid "Send to everyone signed up"
+msgstr "Ipadala sa lahat ng nakapagpatala"
+
+#: apps/events/templates/events/form.html
+msgid "Sent so far"
+msgstr "Naipadala na hanggang ngayon"
+
+#: apps/events/templates/events/form.html
+msgid "Cancel this day"
+msgstr "Kanselahin ang araw na ito"
+
+#: apps/events/templates/events/form.html
+msgid "The page stays up marked as cancelled. This cannot be undone."
+msgstr "Mananatili ang pahina na may markang kinansela. Hindi na ito mababawi."
+
+#: apps/events/templates/events/form.html
+msgid "Cancel this volunteer day"
+msgstr "Kanselahin ang araw ng pagboboluntaryong ito"
+
+#: apps/events/templates/events/form.html
+msgid "Back to volunteer days"
+msgstr "Bumalik sa mga araw ng pagboboluntaryo"
+
+#: apps/events/templates/events/form.html
+msgid "Step %(n)s of %(total)s"
+msgstr "Hakbang %(n)s ng %(total)s"
+
+#: apps/events/templates/events/list.html
+msgid "Volunteer opportunities near you"
+msgstr "Mga oportunidad sa pagboboluntaryo malapit sa inyo"
+
+#: apps/events/templates/events/list.html
+msgid "Join a volunteer day, check in when you arrive, and every verified hour counts toward your level and rewards. No account is needed to look around."
+msgstr "Sumali sa araw ng pagboboluntaryo, mag-check in pagdating ninyo, at bawat napatunayang oras ay mabibilang sa inyong antas at mga gantimpala. Hindi kailangan ng account para tingnan."
+
+#: apps/events/templates/events/list.html
+msgid "See the calendar"
+msgstr "Tingnan ang kalendaryo"
+
+#: apps/events/templates/events/list.html
+msgid "Map of these volunteer days"
+msgstr "Mapa ng mga araw ng pagboboluntaryong ito"
+
+#: apps/events/templates/events/list.html
+msgid "Use two fingers to move the map"
+msgstr "Gumamit ng dalawang daliri para ilipat ang mapa"
+
+#: apps/events/templates/events/list.html
+msgid "Use Ctrl + scroll to zoom the map"
+msgstr "Gamitin ang Ctrl + scroll para i-zoom ang mapa"
+
+#: apps/events/templates/events/list.html
+msgid "Use ⌘ + scroll to zoom the map"
+msgstr "Gamitin ang ⌘ + scroll para i-zoom ang mapa"
+
+#: apps/events/templates/events/list.html
+msgid "Turn on JavaScript to see the map."
+msgstr "I-on ang JavaScript para makita ang mapa."
+
+#: apps/events/templates/events/list.html
+msgid "No volunteer days match these filters"
+msgstr "Walang araw ng pagboboluntaryong tumutugma sa mga filter na ito"
+
+#: apps/events/templates/events/list.html
+msgid "Clear a filter or two to see more."
+msgstr "Alisin ang isa o dalawang filter para makita pa ang iba."
+
+#: apps/events/templates/events/list.html
+msgid "No volunteer days are open yet"
+msgstr "Wala pang bukas na araw ng pagboboluntaryo"
+
+#: apps/events/templates/events/list.html
+msgid "Tell us where you are and we will email you when days open near you."
+msgstr "Sabihin sa amin kung nasaan kayo at ipapadala namin sa inyo ang email kapag may bukas na araw malapit sa inyo."
+
+#: apps/events/templates/events/list.html
+msgid "Tell me when days open near me"
+msgstr "Sabihan ako kapag may bukas na araw malapit sa akin"
+
+#: apps/events/templates/events/list.html
+msgid "Looking now? See other places to find volunteer opportunities"
+msgstr "Naghahanap ngayon? Tingnan ang iba pang lugar upang makahanap ng oportunidad sa pagboboluntaryo"
+
+#: apps/events/templates/events/list.html
+msgid "Are you a nonprofit? List your volunteer days"
+msgstr "Nonprofit ba kayo? Ilista ang inyong mga araw ng pagboboluntaryo"
+
+#: apps/events/templates/events/list.html
+msgid "%(count)s volunteer day matches"
+msgid_plural "%(count)s volunteer days match"
+msgstr[0] "%(count)s araw ng pagboboluntaryo ang tumutugma"
+msgstr[1] "%(count)s na araw ng pagboboluntaryo ang tumutugma"
+
+#: apps/events/templates/events/list.html
+msgid "%(count)s volunteer day coming up"
+msgid_plural "%(count)s volunteer days coming up"
+msgstr[0] "%(count)s araw ng pagboboluntaryo ang paparating"
+msgstr[1] "%(count)s na araw ng pagboboluntaryo ang paparating"
+
+#: apps/events/templates/events/list.html
+msgid "Showing the first %(shown)s. Narrow your search to see the rest."
+msgstr "Ipinapakita ang unang %(shown)s. Paliitin ang iyong paghahanap para makita ang iba."
+
+#: apps/events/templates/events/manage.html
+msgid "Volunteer days"
+msgstr "Mga araw ng pagboboluntaryo"
+
+#: apps/events/templates/events/manage.html
+msgid "Post a day, see who signed up, and cancel it if plans change."
+msgstr "Mag-post ng araw, tingnan kung sino ang nagpatala, at kanselahin ito kung magbago ang mga plano."
+
+#: apps/events/templates/events/manage.html
+msgid "Only owners, admins and coordinators can post or change volunteer days."
+msgstr "Mga may-ari, admin at coordinator lamang ang makapag-p-post o makapagbabago ng araw ng pagboboluntaryo."
+
+#: apps/events/templates/events/manage.html
+msgid "Upcoming"
+msgstr "Paparating"
+
+#: apps/events/templates/events/manage.html
+msgid "No upcoming volunteer days"
+msgstr "Walang paparating na araw ng pagboboluntaryo"
+
+#: apps/events/templates/events/manage.html
+msgid "When you post a day, volunteers can find it, join it and add it to their calendar."
+msgstr "Kapag nag-post kayo ng araw, mahahanap ito ng mga boluntaryo, masasalihan at maidaragdag sa kanilang kalendaryo."
+
+#: apps/events/templates/events/manage.html
+msgid "Post your first volunteer day"
+msgstr "I-post ang iyong unang araw ng pagboboluntaryo"
+
+#: apps/events/templates/events/manage.html
+msgid "Past"
+msgstr "Nakaraan"
+
+#: apps/events/templates/events/paste.html
+msgid "Paste to draft"
+msgstr "I-paste upang gawing draft"
+
+#: apps/events/templates/events/paste.html
+msgid "Paste the text you already wrote for a newsletter, a message or a poster. We look for the date, the time, the address, how many people, the age, what to bring and the skills, and open the form filled in. You check everything before it is posted."
+msgstr "I-paste ang tekstong naisulat na ninyo para sa newsletter, mensahe o poster. Hahanapin namin ang petsa, oras, address, bilang ng tao, edad, dadalhin at mga kasanayan, at bubuksan ang form na may laman na. Suriin ninyo ang lahat bago ito i-post."
+
+#: apps/events/templates/events/paste.html
+msgid "Paste some text first."
+msgstr "I-paste muna ang ilang teksto."
+
+#: apps/events/templates/events/paste.html
+msgid "Your announcement"
+msgstr "Ang inyong anunsyo"
+
+#: apps/events/templates/events/paste.html
+msgid "Fill in the form"
+msgstr "Punan ang form"
+
+#: apps/events/templates/events/paste.html
+msgid "Start from an empty form instead"
+msgstr "Magsimula na lang sa walang laman na form"
+
+#: apps/events/templates/events/role.html
+msgid "Save the role"
+msgstr "I-save ang tungkulin"
+
+#: apps/events/templates/events/role.html
+msgid "Remove this role"
+msgstr "Alisin ang tungkuling ito"
+
+#: apps/events/templates/events/role.html
+msgid "Back to the day"
+msgstr "Bumalik sa araw"
+
+#: apps/events/templatetags/poststeps.py
+msgid "The day"
+msgstr "Ang araw"
+
+#: apps/events/templatetags/poststeps.py
+msgid "Volunteers"
+msgstr "Mga boluntaryo"
+
+#: apps/events/templatetags/poststeps.py
+msgid "First role"
+msgstr "Unang tungkulin"
+
+#: apps/events/views.py
+msgid "You left this volunteer day."
+msgstr "Umalis na kayo sa araw ng pagboboluntaryong ito."
+
+#: apps/events/data/causes.json
+msgid "Food and hunger"
+msgstr "Pagkain at gutom"
+
+#: apps/events/data/causes.json
+msgid "Housing and homelessness"
+msgstr "Tirahan at kawalan ng tirahan"
+
+#: apps/events/data/causes.json
+msgid "Education and mentoring"
+msgstr "Edukasyon at mentoring"
+
+#: apps/events/data/causes.json
+msgid "Children and youth"
+msgstr "Mga bata at kabataan"
+
+#: apps/events/data/causes.json
+msgid "Older adults"
+msgstr "Mga nakatatanda"
+
+#: apps/events/data/causes.json
+msgid "Health and wellbeing"
+msgstr "Kalusugan at kagalingan"
+
+#: apps/events/data/causes.json
+msgid "Disability inclusion"
+msgstr "Pagsasama ng may kapansanan"
+
+#: apps/events/data/causes.json
+msgid "Newcomers and refugees"
+msgstr "Mga bagong dating at refugee"
+
+#: apps/events/data/causes.json
+msgid "Environment"
+msgstr "Kapaligiran"
+
+#: apps/events/data/causes.json
+msgid "Animals"
+msgstr "Mga hayop"
+
+#: apps/events/data/causes.json
+msgid "Emergency and disaster relief"
+msgstr "Pagtugon sa emerhensiya at sakuna"
+
+#: apps/events/data/causes.json
+msgid "Community and neighbourhood"
+msgstr "Komunidad at kapitbahayan"
+
+#: apps/events/data/causes.json
+msgid "Arts and culture"
+msgstr "Sining at kultura"
+
+#: apps/events/data/starters.json
+msgid "Food pantry or food drive"
+msgstr "Food pantry o food drive"
+
+#: apps/events/data/starters.json
+msgid "Pantry shift"
+msgstr "Shift sa food pantry"
+
+#: apps/events/data/starters.json
+msgid "Sort donated food, pack boxes and hand them out. We show you everything on arrival."
+msgstr "Pag-uri-uriin ang donasyong pagkain, mag-impake ng kahon at ipamahagi ang mga ito. Ipinapakita namin ang lahat pagdating ninyo."
+
+#: apps/events/data/starters.json
+msgid "Sorter and packer"
+msgstr "Tagauri-uri at tagaimpake"
+
+#: apps/events/data/starters.json
+msgid "Distribution helper"
+msgstr "Katulong sa pamamahagi"
+
+#: apps/events/data/starters.json
+msgid "Community meal"
+msgstr "Pagkaing pangkomunidad"
+
+#: apps/events/data/starters.json
+msgid "Prepare, serve and clear a hot meal for our neighbours."
+msgstr "Maghanda, maghain at ligpitin ang mainit na pagkain para sa aming mga kapitbahay."
+
+#: apps/events/data/starters.json
+msgid "Cook"
+msgstr "Tagaluto"
+
+#: apps/events/data/starters.json
+msgid "Server"
+msgstr "Tagahain"
+
+#: apps/events/data/starters.json
+msgid "Park or beach clean-up"
+msgstr "Paglilinis ng parke o dalampasigan"
+
+#: apps/events/data/starters.json
+msgid "Clean-up morning"
+msgstr "Umaga ng paglilinis"
+
+#: apps/events/data/starters.json
+msgid "Pick up litter and sort recycling. Gloves and bags are provided."
+msgstr "Pumulot ng basura at mag-uri-uri ng recycling. Ibinibigay ang guwantes at bag."
+
+#: apps/events/data/starters.json
+msgid "Clean-up volunteer"
+msgstr "Boluntaryo sa paglilinis"
+
+#: apps/events/data/starters.json
+msgid "Team leader"
+msgstr "Lider ng koponan"
+
+#: apps/events/data/starters.json
+msgid "Tutoring and homework help"
+msgstr "Tutoring at tulong sa takdang-aralin"
+
+#: apps/events/data/starters.json
+msgid "Homework help"
+msgstr "Tulong sa takdang-aralin"
+
+#: apps/events/data/starters.json
+msgid "Sit with a student and help with reading, maths or homework."
+msgstr "Umupo kasama ang isang estudyante at tumulong sa pagbasa, matematika o takdang-aralin."
+
+#: apps/events/data/starters.json
+msgid "Tutor"
+msgstr "Tutor"
+
+#: apps/events/data/starters.json
+msgid "Visiting older adults"
+msgstr "Pagbisita sa mga nakatatanda"
+
+#: apps/events/data/starters.json
+msgid "Friendly visits"
+msgstr "Mga dalaw na may pagkakaibigan"
+
+#: apps/events/data/starters.json
+msgid "Spend an hour with an older neighbour: talk, play a game or walk."
+msgstr "Gumugol ng isang oras kasama ang isang nakatatandang kapitbahay: makipag-usap, maglaro o maglakad."
+
+#: apps/events/data/starters.json
+msgid "Visitor"
+msgstr "Bisita"
+
+#: apps/events/data/starters.json
+msgid "Animal shelter"
+msgstr "Kanlungan ng hayop"
+
+#: apps/events/data/starters.json
+msgid "Shelter morning"
+msgstr "Umaga sa kanlungan"
+
+#: apps/events/data/starters.json
+msgid "Walk dogs, clean kennels and socialise cats."
+msgstr "Pasyalan ang mga aso, linisin ang kulungan at makisalamuha sa mga pusa."
+
+#: apps/events/data/starters.json
+msgid "Animal helper"
+msgstr "Katulong sa hayop"
+
+#: apps/events/data/starters.json
+msgid "Community garden"
+msgstr "Hardin ng komunidad"
+
+#: apps/events/data/starters.json
+msgid "Garden work day"
+msgstr "Araw ng gawain sa hardin"
+
+#: apps/events/data/starters.json
+msgid "Plant, weed, water and harvest."
+msgstr "Magtanim, magbunot, magdilig at mag-ani."
+
+#: apps/events/data/starters.json
+msgid "Gardener"
+msgstr "Hardinero"
+
+#: apps/events/data/starters.json
+msgid "Relief supplies"
+msgstr "Mga suplay para sa tulong"
+
+#: apps/events/data/starters.json
+msgid "Packing relief supplies"
+msgstr "Pag-iimpake ng mga suplay para sa tulong"
+
+#: apps/events/data/starters.json
+msgid "Sort and pack supplies for families in need and load the vehicles."
+msgstr "Pag-uri-uriin at i-impake ang mga suplay para sa mga pamilyang nangangailangan at ikarga ang mga sasakyan."
+
+#: apps/events/data/starters.json
+msgid "Packer"
+msgstr "Tagaimpake"
+
+#: apps/events/data/starters.json
+msgid "Driver"
+msgstr "Drayber"
+
+#: apps/events/data/starters.json
+msgid "Youth sports and play"
+msgstr "Isports at laro para sa kabataan"
+
+#: apps/events/data/starters.json
+msgid "Play and sports session"
+msgstr "Sesyon ng laro at isports"
+
+#: apps/events/data/starters.json
+msgid "Help run games and sports for children and keep everyone safe and included."
+msgstr "Tumulong sa pagpapatakbo ng mga laro at isports para sa mga bata, at tiyaking ligtas at kasama ang lahat."
+
+#: apps/events/data/starters.json
+msgid "Coach or helper"
+msgstr "Coach o katulong"
+
+#: apps/events/data/starters.json
+msgid "Welcoming newcomers"
+msgstr "Pagtanggap sa mga bagong dating"
+
+#: apps/events/data/starters.json
+msgid "Conversation and welcome hour"
+msgstr "Oras ng usapan at pagtanggap"
+
+#: apps/events/data/starters.json
+msgid "Practise the local language with newcomers and help with everyday questions."
+msgstr "Magsanay ng lokal na wika kasama ang mga bagong dating at tumulong sa mga pang-araw-araw na tanong."
+
+#: apps/events/data/starters.json
+msgid "Conversation partner"
+msgstr "Kapareha sa usapan"
+
+#: apps/events/data/starters.json
+msgid "Interpreter"
+msgstr "Interpreter"
+
+#: data/skills.json
+msgid "Working together"
+msgstr "Sama-samang pagtutulungan"
+
+#: data/skills.json
+msgid "Reliable"
+msgstr "Maaasahan"
+
+#: data/skills.json
+msgid "Teamwork"
+msgstr "Pagtutulungan"
+
+#: data/skills.json
+msgid "Leadership"
+msgstr "Pamumuno"
+
+#: data/skills.json
+msgid "Communication"
+msgstr "Komunikasyon"
+
+#: data/skills.json
+msgid "Kindness"
+msgstr "Kabaitan"
+
+#: data/skills.json
+msgid "Problem solving"
+msgstr "Paglutas ng problema"
+
+#: data/skills.json
+msgid "Teaching and languages"
+msgstr "Pagtuturo at wika"
+
+#: data/skills.json
+msgid "Teaching and mentoring"
+msgstr "Pagtuturo at paggabay"
+
+#: data/skills.json
+msgid "Tutoring a school subject"
+msgstr "Pagtuturo ng isang asignatura sa paaralan"
+
+#: data/skills.json
+msgid "Looking after children"
+msgstr "Pag-aalaga ng mga bata"
+
+#: data/skills.json
+msgid "Translating or interpreting"
+msgstr "Pagsasalin o interpretasyon"
+
+#: data/skills.json
+msgid "Public speaking"
+msgstr "Pagsasalita sa publiko"
+
+#: data/skills.json
+msgid "Food and gardens"
+msgstr "Pagkain at hardin"
+
+#: data/skills.json
+msgid "Cooking and serving"
+msgstr "Pagluluto at paghahain"
+
+#: data/skills.json
+msgid "Cooking for large groups"
+msgstr "Pagluluto para sa malalaking grupo"
+
+#: data/skills.json
+msgid "Food safety"
+msgstr "Kaligtasan sa pagkain"
+
+#: data/skills.json
+msgid "Gardening"
+msgstr "Paghahardin"
+
+#: data/skills.json
+msgid "Building and repairs"
+msgstr "Pagtatayo at pagkukumpuni"
+
+#: data/skills.json
+msgid "Painting"
+msgstr "Pagpipinta"
+
+#: data/skills.json
+msgid "Carpentry"
+msgstr "Karpinterya"
+
+#: data/skills.json
+msgid "Electrical or plumbing work"
+msgstr "Gawaing kuryente o tubero"
+
+#: data/skills.json
+msgid "Cleaning and tidying"
+msgstr "Paglilinis at pag-aayos"
+
+#: data/skills.json
+msgid "Driving and moving"
+msgstr "Pagmamaneho at paglipat"
+
+#: data/skills.json
+msgid "Driving and delivery"
+msgstr "Pagmamaneho at paghahatid"
+
+#: data/skills.json
+msgid "Warehouse and sorting"
+msgstr "Bodega at pag-uuri-uri"
+
+#: data/skills.json
+msgid "Lifting and carrying"
+msgstr "Pagbubuhat at pagdadala"
+
+#: data/skills.json
+msgid "Bicycle repair"
+msgstr "Pagkukumpuni ng bisikleta"
+
+#: data/skills.json
+msgid "Office and digital"
+msgstr "Opisina at digital"
+
+#: data/skills.json
+msgid "Office and data work"
+msgstr "Gawaing opisina at datos"
+
+#: data/skills.json
+msgid "Data entry"
+msgstr "Pagpasok ng datos"
+
+#: data/skills.json
+msgid "Websites and design"
+msgstr "Mga website at disenyo"
+
+#: data/skills.json
+msgid "Photography and video"
+msgstr "Potograpiya at video"
+
+#: data/skills.json
+msgid "Social media"
+msgstr "Social media"
+
+#: data/skills.json
+msgid "Writing and editing"
+msgstr "Pagsulat at pag-edit"
+
+#: data/skills.json
+msgid "Care and health"
+msgstr "Pag-aalaga at kalusugan"
+
+#: data/skills.json
+msgid "First aid"
+msgstr "First aid"
+
+#: data/skills.json
+msgid "Caring for older adults"
+msgstr "Pag-aalaga sa mga nakatatanda"
+
+#: data/skills.json
+msgid "Caring for animals"
+msgstr "Pag-aalaga sa mga hayop"
+
+#: data/skills.json
+msgid "Visiting and companionship"
+msgstr "Pagbisita at pakikisama"
+
+#: data/skills.json
+msgid "Listening to people in need"
+msgstr "Pakikinig sa mga taong nangangailangan"
+
+#: data/skills.json
+msgid "Events and fundraising"
+msgstr "Mga kaganapan at pangangalap ng pondo"
+
+#: data/skills.json
+msgid "Event organising"
+msgstr "Pag-oorganisa ng kaganapan"
+
+#: data/skills.json
+msgid "Fundraising"
+msgstr "Pangangalap ng pondo"
+
+#: data/skills.json
+msgid "Welcoming and registration"
+msgstr "Pagtanggap at rehistro"
+
+#: data/skills.json
+msgid "Music, art and performance"
+msgstr "Musika, sining at pagtatanghal"
+
+#: data/skills.json
+msgid "Sports and coaching"
+msgstr "Isports at coaching"

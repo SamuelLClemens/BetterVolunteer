@@ -1,0 +1,336 @@
+#
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/messaging/demand.py
+msgid "Volunteers use it to find nonprofits near them that need help."
+msgstr "Tình nguyện viên dùng tính năng này để tìm các tổ chức phi lợi nhuận gần họ đang cần hỗ trợ."
+
+#: apps/messaging/demand.py
+msgid "%(count)s member near you follows %(cause)s."
+msgid_plural "%(count)s members near you follow %(cause)s."
+msgstr[0] "%(count)s thành viên gần bạn theo dõi %(cause)s."
+
+#: apps/messaging/forms.py
+msgid "Your message"
+msgstr "Tin nhắn của bạn"
+
+#: apps/messaging/forms.py
+msgid "What is wrong?"
+msgstr "Có vấn đề gì vậy?"
+
+#: apps/messaging/outreach.py
+msgid "Volunteers can find %(name)s on Better Volunteer"
+msgstr "Tình nguyện viên có thể tìm thấy %(name)s trên Better Volunteer"
+
+#: apps/messaging/outreach.py
+msgid "Better Volunteer is a free site where volunteers find local volunteer days and keep a record of their hours, verified by location, a QR code or the organizer."
+msgstr "Better Volunteer là trang miễn phí, nơi tình nguyện viên tìm các ngày tình nguyện tại địa phương và lưu lại giờ làm việc, được xác minh bằng vị trí, mã QR hoặc bởi người tổ chức."
+
+#: apps/messaging/outreach.py
+msgid "%(name)s already has a page there, built from the public register, waiting to be claimed."
+msgstr "%(name)s đã có một trang tại đó, được tạo từ danh bạ công khai và đang chờ được nhận quản lý."
+
+#: apps/messaging/outreach.py
+msgid "To claim your page and post a first volunteer day, follow this link. We check the official register and review every claim before the page is handed over."
+msgstr "Để nhận quản lý trang và đăng ngày tình nguyện đầu tiên, hãy làm theo liên kết này. Chúng tôi kiểm tra danh bạ chính thức và xem xét mọi yêu cầu trước khi bàn giao trang."
+
+#: apps/messaging/outreach.py
+msgid "This is the only email we send you, and you do not need to reply. If you would rather not have a page about %(name)s on Better Volunteer, ask for its removal here:"
+msgstr "Đây là email duy nhất chúng tôi gửi cho bạn, và bạn không cần trả lời. Nếu bạn không muốn có trang về %(name)s trên Better Volunteer, hãy yêu cầu gỡ bỏ tại đây:"
+
+#: apps/messaging/queue.py
+msgid "People are writing to %(name)s on Better Volunteer"
+msgstr "Mọi người đang nhắn tin cho %(name)s trên Better Volunteer"
+
+#: apps/messaging/queue.py
+msgid "To read the messages, claim your page. We check the official register and review every claim before the page is handed over."
+msgstr "Để đọc các tin nhắn, hãy nhận quản lý trang của bạn. Chúng tôi kiểm tra danh bạ chính thức và xem xét mọi yêu cầu trước khi bàn giao trang."
+
+#: apps/messaging/queue.py
+msgid "This is the only email we send about these messages. You do not need to reply."
+msgstr "Đây là email duy nhất chúng tôi gửi về các tin nhắn này. Bạn không cần trả lời."
+
+#: apps/messaging/queue.py
+msgid "%(count)s volunteer has written to %(name)s on Better Volunteer, a free site where volunteers log and verify their hours."
+msgid_plural "%(count)s volunteers have written to %(name)s on Better Volunteer, a free site where volunteers log and verify their hours."
+msgstr[0] "%(count)s tình nguyện viên đã nhắn tin cho %(name)s trên Better Volunteer, trang miễn phí nơi tình nguyện viên ghi lại và xác minh giờ làm việc của mình."
+
+#: apps/messaging/services.py
+msgid "Write a message first."
+msgstr "Vui lòng viết tin nhắn trước."
+
+#: apps/messaging/services.py
+msgid "That message is too long."
+msgstr "Tin nhắn đó quá dài."
+
+#: apps/messaging/services.py
+msgid "Choose a reason."
+msgstr "Hãy chọn một lý do."
+
+#: apps/messaging/templates/messaging/_link.html
+msgid "Message this nonprofit"
+msgstr "Nhắn tin cho tổ chức này"
+
+#: apps/messaging/templates/messaging/_link.html
+msgid "Messages"
+msgstr "Tin nhắn"
+
+#: apps/messaging/templates/messaging/_link.html
+msgid "Send a message"
+msgstr "Gửi tin nhắn"
+
+#: apps/messaging/templates/messaging/_link.html
+msgid "Block this member"
+msgstr "Chặn thành viên này"
+
+#: apps/messaging/templates/messaging/_tabs.html
+msgid "Inbox"
+msgstr "Hộp thư"
+
+#: apps/messaging/templates/messaging/_tabs.html
+msgid "Sent"
+msgstr "Đã gửi"
+
+#: apps/messaging/templates/messaging/_tabs.html
+msgid "Blocked members"
+msgstr "Thành viên đã chặn"
+
+#: apps/messaging/templates/messaging/blocked.html
+msgid "Unblock"
+msgstr "Bỏ chặn"
+
+#: apps/messaging/templates/messaging/blocked.html
+msgid "You have not blocked anyone."
+msgstr "Bạn chưa chặn ai."
+
+#: apps/messaging/templates/messaging/blocked.html
+msgid "A member"
+msgstr "Một thành viên"
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Write a message"
+msgstr "Viết tin nhắn"
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Be kind and keep it about volunteering. If this nonprofit has not joined Better Volunteer yet, your message waits until it does, and we invite its public contact to read it. Its team can report a message or block you, and you will not be told if they do."
+msgstr "Hãy lịch sự và giữ nội dung liên quan đến tình nguyện. Nếu tổ chức này chưa tham gia Better Volunteer, tin nhắn của bạn sẽ chờ cho đến khi tổ chức tham gia, và chúng tôi sẽ mời đầu mối liên hệ công khai của tổ chức đọc tin nhắn. Đội ngũ của tổ chức có thể báo cáo tin nhắn hoặc chặn bạn, và bạn sẽ không được thông báo nếu điều đó xảy ra."
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Be kind and keep it about volunteering. The member can report a message or block you, and you will not be told if they do."
+msgstr "Hãy lịch sự và giữ nội dung liên quan đến tình nguyện. Thành viên có thể báo cáo tin nhắn hoặc chặn bạn, và bạn sẽ không được thông báo nếu điều đó xảy ra."
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Send message"
+msgstr "Gửi tin nhắn"
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Save as draft"
+msgstr "Lưu thành bản nháp"
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Back to messages"
+msgstr "Quay lại tin nhắn"
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Write to %(name)s"
+msgstr "Viết cho %(name)s"
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Plain text, at most %(count)s characters. Do not add anyone's contact details."
+msgstr "Văn bản thuần, tối đa %(count)s ký tự. Không thêm thông tin liên hệ của bất kỳ ai."
+
+#: apps/messaging/templates/messaging/conversation.html
+msgid "Conversation"
+msgstr "Cuộc trò chuyện"
+
+#: apps/messaging/templates/messaging/conversation.html
+msgid "Messages in this conversation"
+msgstr "Tin nhắn trong cuộc trò chuyện này"
+
+#: apps/messaging/templates/messaging/conversation.html
+msgid "No messages yet. Write the first one below."
+msgstr "Chưa có tin nhắn nào. Hãy viết tin nhắn đầu tiên bên dưới."
+
+#: apps/messaging/templates/messaging/conversation.html
+msgid "You blocked this member, so you cannot write to them here."
+msgstr "Bạn đã chặn thành viên này nên bạn không thể nhắn tin cho họ tại đây."
+
+#: apps/messaging/templates/messaging/conversation.html
+msgid "Your reply"
+msgstr "Trả lời của bạn"
+
+#: apps/messaging/templates/messaging/conversation.html
+msgid "Send"
+msgstr "Gửi"
+
+#: apps/messaging/templates/messaging/conversation.html
+msgid "Conversation with %(name)s"
+msgstr "Cuộc trò chuyện với %(name)s"
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Message"
+msgstr "Tin nhắn"
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Message you sent"
+msgstr "Tin nhắn bạn đã gửi"
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Open the conversation"
+msgstr "Mở cuộc trò chuyện"
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Report this message"
+msgstr "Báo cáo tin nhắn này"
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Send report"
+msgstr "Gửi báo cáo"
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Blocking is private: this member is not told, and their messages simply stop reaching you."
+msgstr "Việc chặn là riêng tư: thành viên này không được thông báo, và tin nhắn của họ sẽ không còn đến bạn nữa."
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Message from %(name)s"
+msgstr "Tin nhắn từ %(name)s"
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Written to %(name)s"
+msgstr "Đã viết cho %(name)s"
+
+#: apps/messaging/templates/messaging/list.html
+msgid "To a member"
+msgstr "Gửi cho một thành viên"
+
+#: apps/messaging/templates/messaging/list.html
+msgid "No messages yet."
+msgstr "Chưa có tin nhắn nào."
+
+#: apps/messaging/templates/messaging/list.html
+msgid "You have not sent a message yet."
+msgstr "Bạn chưa gửi tin nhắn nào."
+
+#: apps/messaging/templates/messaging/list.html
+msgid "to %(name)s"
+msgstr "gửi đến %(name)s"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Message reports"
+msgstr "Báo cáo tin nhắn"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Staff"
+msgstr "Nhân viên"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Open reports, oldest first. Hiding a member's sending holds every message they sent, from every recipient, the ones already sent and the ones to come. The sender sees no difference, and nothing is deleted."
+msgstr "Báo cáo đang mở, sắp xếp từ cũ đến mới. Ẩn việc gửi tin nhắn của một thành viên sẽ giữ lại mọi tin nhắn họ đã gửi, cho mọi người nhận, bao gồm các tin đã gửi và tin sẽ gửi sau. Người gửi không thấy khác biệt gì, và không có gì bị xóa."
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Open reports"
+msgstr "Báo cáo đang mở"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Reported message"
+msgstr "Tin nhắn bị báo cáo"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Sender"
+msgstr "Người gửi"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "The account was deleted."
+msgstr "Tài khoản đã bị xóa."
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Reported by"
+msgstr "Báo cáo bởi"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Reported on"
+msgstr "Ngày báo cáo"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Sending is hidden"
+msgstr "Đã ẩn việc gửi"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Hide this member's sending"
+msgstr "Ẩn việc gửi của thành viên này"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Reviewed, no action"
+msgstr "Đã xem xét, không xử lý"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "No open reports."
+msgstr "Không có báo cáo đang mở."
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Hidden members"
+msgstr "Thành viên bị ẩn việc gửi"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Show sending again"
+msgstr "Hiện lại việc gửi"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "No member's sending is hidden."
+msgstr "Không có thành viên nào bị ẩn việc gửi."
+
+#: apps/messaging/views.py
+msgid "Your draft is saved."
+msgstr "Bản nháp của bạn đã được lưu."
+
+#: apps/messaging/views.py
+msgid "You have sent the most messages we take in one day. Your words are kept as a draft; please try again tomorrow."
+msgstr "Hôm nay bạn đã gửi số tin nhắn tối đa mà chúng tôi tiếp nhận trong một ngày. Nội dung của bạn được giữ lại dưới dạng bản nháp; vui lòng thử lại vào ngày mai."
+
+#: apps/messaging/views.py
+msgid "Your message was sent."
+msgstr "Tin nhắn của bạn đã được gửi."
+
+#: apps/messaging/views.py
+msgid "Your message is waiting. This nonprofit has not joined yet; when it does, its team will be able to read it."
+msgstr "Tin nhắn của bạn đang chờ. Tổ chức này chưa tham gia; khi tham gia, đội ngũ của tổ chức sẽ có thể đọc tin nhắn."
+
+#: apps/messaging/views.py
+msgid "Your message was sent to the team of this nonprofit."
+msgstr "Tin nhắn của bạn đã được gửi đến đội ngũ của tổ chức này."
+
+#: apps/messaging/views.py
+msgid "Thank you. Our team reads the reports we receive."
+msgstr "Cảm ơn bạn. Đội ngũ của chúng tôi xem xét các báo cáo nhận được."
+
+#: apps/messaging/views.py
+msgid "Done. You will not receive messages from this member again."
+msgstr "Xong. Bạn sẽ không nhận được tin nhắn từ thành viên này nữa."
+
+#: apps/messaging/views.py
+msgid "Done. This member can write to you again."
+msgstr "Xong. Thành viên này có thể nhắn tin cho bạn trở lại."
+
+#: data/messaging.json
+msgid "Harassment or threats"
+msgstr "Quấy rối hoặc đe dọa"
+
+#: data/messaging.json
+msgid "Hateful, offensive or violent"
+msgstr "Thù ghét, xúc phạm hoặc bạo lực"
+
+#: data/messaging.json
+msgid "Sexual or graphic content"
+msgstr "Nội dung khiêu dâm hoặc phản cảm"
+
+#: data/messaging.json
+msgid "Spam or advertising"
+msgstr "Thư rác hoặc quảng cáo"
+
+#: data/messaging.json
+msgid "Something else"
+msgstr "Lý do khác"

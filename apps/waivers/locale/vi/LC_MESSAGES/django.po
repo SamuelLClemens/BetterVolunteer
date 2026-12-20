@@ -1,0 +1,154 @@
+#
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/waivers/rules.py
+msgid "Read and accept this day's waiver before you join."
+msgstr "Hãy đọc và chấp nhận giấy cam kết của ngày này trước khi tham gia."
+
+#: apps/waivers/rules.py
+msgid "Only an owner or an admin can change the waiver."
+msgstr "Chỉ chủ sở hữu hoặc quản trị viên mới có thể thay đổi giấy cam kết."
+
+#: apps/waivers/rules.py
+msgid "Write a title and the waiver text."
+msgstr "Viết tiêu đề và nội dung giấy cam kết."
+
+#: apps/waivers/rules.py
+msgid "The title or the text is too long."
+msgstr "Tiêu đề hoặc nội dung quá dài."
+
+#: apps/waivers/rules.py
+msgid "Publish a waiver before a day can require it."
+msgstr "Hãy đăng giấy cam kết trước khi một ngày có thể yêu cầu nó."
+
+#: apps/waivers/rules.py
+msgid "The waiver changed. Read the new version and accept it."
+msgstr "Giấy cam kết đã thay đổi. Hãy đọc phiên bản mới và chấp nhận."
+
+#: apps/waivers/rules.py
+msgid "Type your full name."
+msgstr "Nhập họ và tên đầy đủ của bạn."
+
+#: apps/waivers/rules.py
+msgid "Type today's date."
+msgstr "Nhập ngày hôm nay."
+
+#: apps/waivers/teamviews.py
+msgid "Version %(number)d is now the current waiver."
+msgstr "Phiên bản %(number)d hiện là giấy cam kết hiện tại."
+
+#: apps/waivers/templates/waivers/_panel.html
+msgid "You accepted this day's waiver."
+msgstr "Bạn đã chấp nhận giấy cam kết của ngày này."
+
+#: apps/waivers/templates/waivers/_panel.html
+msgid "This day asks you to read and accept a waiver before you join."
+msgstr "Ngày này yêu cầu bạn đọc và chấp nhận giấy cam kết trước khi tham gia."
+
+#: apps/waivers/templates/waivers/_panel.html
+msgid "Read and accept the waiver"
+msgstr "Đọc và chấp nhận giấy cam kết"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Waiver text"
+msgstr "Nội dung giấy cam kết"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "You accepted this version."
+msgstr "Bạn đã chấp nhận phiên bản này."
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Your full name"
+msgstr "Họ và tên đầy đủ của bạn"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Today's date"
+msgstr "Ngày hôm nay"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Typing your name and the date is your signature. It is saved with this version of the waiver and appears in your data download."
+msgstr "Việc nhập tên và ngày của bạn là chữ ký của bạn. Chữ ký được lưu cùng phiên bản giấy cam kết này và xuất hiện trong bản tải dữ liệu của bạn."
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "I accept this waiver"
+msgstr "Tôi chấp nhận giấy cam kết này"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Back to the volunteer day"
+msgstr "Quay lại ngày tình nguyện"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "%(name)s asks every volunteer to accept this waiver (version %(number)s) before joining {{ event.title }}."
+msgstr "%(name)s yêu cầu mọi tình nguyện viên chấp nhận giấy cam kết này (phiên bản %(number)s) trước khi tham gia {{ event.title }}."
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Waiver"
+msgstr "Giấy cam kết"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Write a waiver and choose the days that need it. A volunteer accepts the current version, with a typed full name and date, before joining. A new version asks everyone again. Earlier versions and their acceptances are kept."
+msgstr "Viết giấy cam kết và chọn các ngày cần đến nó. Tình nguyện viên chấp nhận phiên bản hiện tại, với họ tên đầy đủ và ngày đã nhập, trước khi tham gia. Một phiên bản mới sẽ yêu cầu mọi người chấp nhận lại. Các phiên bản trước và các lần chấp nhận của chúng được giữ lại."
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Publish a new version"
+msgstr "Đăng phiên bản mới"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Title"
+msgstr "Tiêu đề"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Text"
+msgstr "Nội dung"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Publish"
+msgstr "Đăng"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Versions"
+msgstr "Các phiên bản"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Current"
+msgstr "Hiện tại"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "No waiver yet."
+msgstr "Chưa có giấy cam kết nào."
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Upcoming days"
+msgstr "Các ngày sắp tới"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Needs the waiver"
+msgstr "Cần giấy cam kết"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Stop requiring"
+msgstr "Ngừng yêu cầu"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Require the waiver"
+msgstr "Yêu cầu giấy cam kết"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "No upcoming days."
+msgstr "Chưa có ngày sắp tới nào."
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Back to the dashboard"
+msgstr "Quay lại bảng điều khiển"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Version %(number)s: %(title)s (%(when)s), accepted by %(count)s."
+msgstr "Phiên bản %(number)s: %(title)s (%(when)s), được %(count)s người chấp nhận."
+
+#: apps/waivers/views.py
+msgid "Thank you. You accepted the waiver. Tap Join to take your place."
+msgstr "Cảm ơn bạn. Bạn đã chấp nhận giấy cam kết. Chạm Tham gia để nhận chỗ của bạn."

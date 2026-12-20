@@ -1,0 +1,146 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/identity/rules.py
+msgid "Identity checks are not available."
+msgstr "본인 확인을 사용할 수 없습니다."
+
+#: apps/identity/rules.py
+msgid "Identity checks are not open to members under 18."
+msgstr "18세 미만 회원은 본인 확인을 받을 수 없습니다."
+
+#: apps/identity/rules.py
+msgid "Your identity is already checked."
+msgstr "회원님의 본인 확인은 이미 완료되었습니다."
+
+#: apps/identity/rules.py
+msgid "The check could not be started. Please try again later."
+msgstr "확인을 시작할 수 없습니다. 나중에 다시 시도해 주세요."
+
+#: apps/identity/rules.py
+msgid "Checks in person are not available."
+msgstr "대면 확인은 사용할 수 없습니다."
+
+#: apps/identity/rules.py
+msgid "Only owners, admins and coordinators may record a check."
+msgstr "소유자, 관리자 및 코디네이터만 확인 결과를 기록할 수 있습니다."
+
+#: apps/identity/rules.py
+msgid "You cannot record your own check."
+msgstr "본인의 확인 결과는 직접 기록할 수 없습니다."
+
+#: apps/identity/rules.py
+msgid "Choose the kind of document you saw."
+msgstr "확인한 문서의 종류를 선택해 주세요."
+
+#: apps/identity/rules.py
+msgid "Choose a volunteer who has joined one of your days."
+msgstr "귀 단체의 일정에 참여한 봉사자를 선택해 주세요."
+
+#: apps/identity/templates/identity/index.html
+msgid "Identity check"
+msgstr "본인 확인"
+
+#: apps/identity/templates/identity/index.html
+msgid "Check who you are once, so the people who rely on you can trust you. We keep only the result."
+msgstr "한 번 본인을 확인해 회원님을 믿는 사람들이 안심할 수 있도록 하세요. 결과만 보관합니다."
+
+#: apps/identity/templates/identity/index.html
+msgid "A trusted service looks at your ID and a selfie once. We keep only the result: checked or not, over 18 or not, the date and which service did it. We never keep an image, a document number or the name on the document, and the service deletes its copy right after."
+msgstr "신뢰할 수 있는 외부 서비스가 신분증과 셀카를 한 번 확인합니다. 결과만 보관합니다: 확인 완료 여부, 18세 이상 여부, 날짜, 확인한 서비스. 이미지, 문서 번호 또는 문서상의 이름은 절대 보관하지 않으며, 해당 서비스는 사본을 바로 삭제합니다."
+
+#: apps/identity/templates/identity/index.html
+msgid "Thank you. We are waiting for the result and will show it here."
+msgstr "감사합니다. 결과를 기다리는 중이며, 나오면 여기에 표시하겠습니다."
+
+#: apps/identity/templates/identity/index.html
+msgid "Your identity is checked."
+msgstr "회원님의 본인 확인이 완료되었습니다."
+
+#: apps/identity/templates/identity/index.html
+msgid "The last check did not pass. You can try again or ask a nonprofit team to check you in person."
+msgstr "마지막 확인이 통과되지 않았습니다. 다시 시도하시거나 비영리단체 팀에 대면 확인을 요청해 주세요."
+
+#: apps/identity/templates/identity/index.html
+msgid "A check is waiting for its result."
+msgstr "확인 결과를 기다리는 중입니다."
+
+#: apps/identity/templates/identity/index.html
+msgid "By starting you agree that the service reads your ID and compares a selfie with it. You can stop at any time. Nothing else on this site needs it."
+msgstr "시작하시면 외부 서비스가 신분증을 읽고 셀카와 비교하는 데 동의하는 것입니다. 언제든지 중단할 수 있습니다. 이 사이트의 다른 기능에는 이 확인이 필요하지 않습니다."
+
+#: apps/identity/templates/identity/index.html
+msgid "Start the check"
+msgstr "확인 시작하기"
+
+#: apps/identity/templates/identity/team.html
+msgid "Identity checks in person"
+msgstr "대면 본인 확인"
+
+#: apps/identity/templates/identity/team.html
+msgid "Look at the volunteer's document with them in front of you. Do not copy, photograph or write down anything from it. This page keeps the kind of document, the result and your name."
+msgstr "봉사자가 앞에 있는 상태에서 문서를 확인해 주세요. 문서의 어떤 내용도 복사, 촬영 또는 기록하지 마세요. 이 페이지에는 문서 종류, 결과 및 회원님의 이름만 보관됩니다."
+
+#: apps/identity/templates/identity/team.html
+msgid "Volunteer"
+msgstr "봉사자"
+
+#: apps/identity/templates/identity/team.html
+msgid "Kind of document you saw"
+msgstr "확인한 문서 종류"
+
+#: apps/identity/templates/identity/team.html
+msgid "Result"
+msgstr "결과"
+
+#: apps/identity/templates/identity/team.html
+msgid "The person is who they say, and the document is genuine"
+msgstr "본인이 맞으며 문서가 진본입니다"
+
+#: apps/identity/templates/identity/team.html
+msgid "I could not confirm it"
+msgstr "확인할 수 없었습니다"
+
+#: apps/identity/templates/identity/team.html
+msgid "The document shows the person is 18 or older"
+msgstr "문서상 18세 이상입니다"
+
+#: apps/identity/templates/identity/team.html
+msgid "Record the check"
+msgstr "확인 결과 기록하기"
+
+#: apps/identity/templates/identity/team.html
+msgid "Only owners, admins and coordinators record checks."
+msgstr "소유자, 관리자 및 코디네이터만 확인 결과를 기록합니다."
+
+#: apps/identity/templates/identity/team.html
+msgid "Recent checks"
+msgstr "최근 확인"
+
+#: apps/identity/templates/identity/team.html
+msgid "No checks yet."
+msgstr "아직 확인 기록이 없습니다."
+
+#: apps/identity/views.py
+msgid "Identity card"
+msgstr "신분증"
+
+#: apps/identity/views.py
+msgid "Passport"
+msgstr "여권"
+
+#: apps/identity/views.py
+msgid "Driving licence"
+msgstr "운전면허증"
+
+#: apps/identity/views.py
+msgid "Other official document"
+msgstr "기타 공식 문서"
+
+#: apps/identity/views.py
+msgid "The check was recorded."
+msgstr "확인 결과가 기록되었습니다."

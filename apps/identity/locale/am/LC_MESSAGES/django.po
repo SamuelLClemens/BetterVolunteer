@@ -1,0 +1,146 @@
+#
+msgid ""
+msgstr ""
+"Language: am\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/identity/rules.py
+msgid "Identity checks are not available."
+msgstr "የማንነት ማረጋገጫዎች አይገኙም።"
+
+#: apps/identity/rules.py
+msgid "Identity checks are not open to members under 18."
+msgstr "የማንነት ማረጋገጫዎች ከ18 ዓመት በታች ለሆኑ አባላት ክፍት አይደሉም።"
+
+#: apps/identity/rules.py
+msgid "Your identity is already checked."
+msgstr "ማንነትዎ አስቀድሞ ተረጋግጧል።"
+
+#: apps/identity/rules.py
+msgid "The check could not be started. Please try again later."
+msgstr "ማረጋገጫው ሊጀመር አልቻለም። እባክዎ ቆይተው እንደገና ይሞክሩ።"
+
+#: apps/identity/rules.py
+msgid "Checks in person are not available."
+msgstr "በአካል የሚደረጉ ማረጋገጫዎች አይገኙም።"
+
+#: apps/identity/rules.py
+msgid "Only owners, admins and coordinators may record a check."
+msgstr "ማረጋገጫን መመዝገብ የሚችሉት ባለቤቶች፣ አስተዳዳሪዎችና አስተባባሪዎች ብቻ ናቸው።"
+
+#: apps/identity/rules.py
+msgid "You cannot record your own check."
+msgstr "የራስዎን ማረጋገጫ መመዝገብ አይችሉም።"
+
+#: apps/identity/rules.py
+msgid "Choose the kind of document you saw."
+msgstr "ያዩትን የሰነድ ዓይነት ይምረጡ።"
+
+#: apps/identity/rules.py
+msgid "Choose a volunteer who has joined one of your days."
+msgstr "ከቀኖችዎ በአንዱ የተቀላቀለ የበጎ ፈቃደኛ ይምረጡ።"
+
+#: apps/identity/templates/identity/index.html
+msgid "Identity check"
+msgstr "የማንነት ማረጋገጫ"
+
+#: apps/identity/templates/identity/index.html
+msgid "Check who you are once, so the people who rely on you can trust you. We keep only the result."
+msgstr "ሰዎች በእርስዎ የሚተማመኑ እንዲሆኑ አንዴ ማንነትዎን ያረጋግጡ። የምንይዘው ውጤቱን ብቻ ነው።"
+
+#: apps/identity/templates/identity/index.html
+msgid "A trusted service looks at your ID and a selfie once. We keep only the result: checked or not, over 18 or not, the date and which service did it. We never keep an image, a document number or the name on the document, and the service deletes its copy right after."
+msgstr "የታመነ አገልግሎት መታወቂያዎን እና ራስ ፎቶዎን አንድ ጊዜ ይመለከታል። የምንይዘው ውጤቱን ብቻ ነው፦ ተረጋግጧል ወይም አልተረጋገጠም፣ ከ18 በላይ ነው ወይም አይደለም፣ ቀኑ፣ እና አገልግሎቱ የትኛው እንደሆነ። ምስልም፣ የሰነድ ቁጥርም፣ በሰነዱ ላይ ያለውን ስምም በጭራሽ አንይዝም፤ አገልግሎቱ ቅጂውን ወዲያውኑ ይሰርዛል።"
+
+#: apps/identity/templates/identity/index.html
+msgid "Thank you. We are waiting for the result and will show it here."
+msgstr "እናመሰግናለን። ውጤቱን እየጠበቅን ነው፤ እዚህ እናሳያለን።"
+
+#: apps/identity/templates/identity/index.html
+msgid "Your identity is checked."
+msgstr "ማንነትዎ ተረጋግጧል።"
+
+#: apps/identity/templates/identity/index.html
+msgid "The last check did not pass. You can try again or ask a nonprofit team to check you in person."
+msgstr "የመጨረሻው ማረጋገጫ አላለፈም። እንደገና መሞከር ወይም የድርጅት ቡድን በአካል እንዲያረጋግጥዎ መጠየቅ ይችላሉ።"
+
+#: apps/identity/templates/identity/index.html
+msgid "A check is waiting for its result."
+msgstr "ማረጋገጫ ውጤቱን በመጠባበቅ ላይ ነው።"
+
+#: apps/identity/templates/identity/index.html
+msgid "By starting you agree that the service reads your ID and compares a selfie with it. You can stop at any time. Nothing else on this site needs it."
+msgstr "ሲጀምሩ አገልግሎቱ መታወቂያዎን እንደሚያነብና ራስ ፎቶዎን ከእሱ ጋር እንደሚያነጻጽር ይስማማሉ። በማንኛውም ጊዜ ማቆም ይችላሉ። በዚህ ጣቢያ ላይ ሌላ ነገር ይህንን አይፈልግም።"
+
+#: apps/identity/templates/identity/index.html
+msgid "Start the check"
+msgstr "ማረጋገጡን ጀምር"
+
+#: apps/identity/templates/identity/team.html
+msgid "Identity checks in person"
+msgstr "በአካል የሚደረጉ የማንነት ማረጋገጫዎች"
+
+#: apps/identity/templates/identity/team.html
+msgid "Look at the volunteer's document with them in front of you. Do not copy, photograph or write down anything from it. This page keeps the kind of document, the result and your name."
+msgstr "የበጎ ፈቃደኛውን ሰነድ ከፊትዎ ሆነው አብረው ይመልከቱ። ከእሱ ምንም አይቅዱ፣ ፎቶ አያንሱ ወይም አይጻፉ። ይህ ገጽ የሰነዱን ዓይነት፣ ውጤቱንና ስምዎን ብቻ ይይዛል።"
+
+#: apps/identity/templates/identity/team.html
+msgid "Volunteer"
+msgstr "በጎ ፈቃደኛ"
+
+#: apps/identity/templates/identity/team.html
+msgid "Kind of document you saw"
+msgstr "ያዩት የሰነድ ዓይነት"
+
+#: apps/identity/templates/identity/team.html
+msgid "Result"
+msgstr "ውጤት"
+
+#: apps/identity/templates/identity/team.html
+msgid "The person is who they say, and the document is genuine"
+msgstr "ሰውየው ማን እንደሆነ የሚናገር ነው፣ ሰነዱም ትክክለኛ ነው"
+
+#: apps/identity/templates/identity/team.html
+msgid "I could not confirm it"
+msgstr "ማረጋገጥ አልቻልኩም"
+
+#: apps/identity/templates/identity/team.html
+msgid "The document shows the person is 18 or older"
+msgstr "ሰነዱ ሰውየው 18 ወይም ከዚያ በላይ እንደሆነ ያሳያል"
+
+#: apps/identity/templates/identity/team.html
+msgid "Record the check"
+msgstr "ማረጋገጫውን ይመዝግቡ"
+
+#: apps/identity/templates/identity/team.html
+msgid "Only owners, admins and coordinators record checks."
+msgstr "ማረጋገጫዎችን መመዝገብ የሚችሉት ባለቤቶች፣ አስተዳዳሪዎችና አስተባባሪዎች ብቻ ናቸው።"
+
+#: apps/identity/templates/identity/team.html
+msgid "Recent checks"
+msgstr "የቅርብ ጊዜ ማረጋገጫዎች"
+
+#: apps/identity/templates/identity/team.html
+msgid "No checks yet."
+msgstr "እስካሁን ምንም ማረጋገጫ የለም።"
+
+#: apps/identity/views.py
+msgid "Identity card"
+msgstr "የመታወቂያ ካርድ"
+
+#: apps/identity/views.py
+msgid "Passport"
+msgstr "ፓስፖርት"
+
+#: apps/identity/views.py
+msgid "Driving licence"
+msgstr "የመንጃ ፈቃድ"
+
+#: apps/identity/views.py
+msgid "Other official document"
+msgstr "ሌላ ይፋዊ ሰነድ"
+
+#: apps/identity/views.py
+msgid "The check was recorded."
+msgstr "ማረጋገጫው ተመዝግቧል።"

@@ -359,7 +359,7 @@ msgstr "कितनी बार (केवल दान के लिए)"
 
 #: apps/giving/forms.py
 msgid "A donation to Better Volunteer's running costs is a promise recorded here: nothing is paid through the site and a donation buys nothing."
-msgstr ""
+msgstr "Better Volunteer के परिचालन खर्च के लिए किया गया दान यहाँ एक वचन के रूप में दर्ज होता है: साइट के माध्यम से कोई भुगतान नहीं होता और दान से कुछ नहीं खरीदा जाता।"
 
 #: apps/giving/forms.py
 msgid "Show our name as a supporter (a donation only)"
@@ -367,7 +367,7 @@ msgstr "सहायक के रूप में हमारा नाम द
 
 #: apps/giving/forms.py
 msgid "Only after Better Volunteer has received it outside the site. The page says Supports Better Volunteer and never an amount."
-msgstr ""
+msgstr "केवल तब, जब Better Volunteer इसे साइट के बाहर प्राप्त कर ले। पृष्ठ पर लिखा होगा «Better Volunteer का समर्थन» और कभी कोई राशि नहीं।"
 
 #: apps/giving/templates/giving/_supports.html
 msgid "Supports Better Volunteer"
@@ -387,7 +387,7 @@ msgstr "दान से कुछ नहीं मिलता: इसके �
 
 #: apps/giving/templates/giving/manage.html
 msgid "You hand each card over yourself, from your own cards or a named card list. Better Volunteer stores no card number or code, and no card reaches a member until the owner sets a yearly cap."
-msgstr ""
+msgstr "आप हर कार्ड स्वयं सौंपते हैं, अपने कार्ड से या नामित कार्ड सूची से। Better Volunteer कोई कार्ड नंबर या कोड संग्रहीत नहीं करता, और जब तक मालिक वार्षिक सीमा तय नहीं करता, कोई भी कार्ड किसी सदस्य तक नहीं पहुँचता।"
 
 #: apps/giving/templates/giving/manage.html
 msgid "%(total)s in gift cards of %(face)s: %(cards)s cards."
@@ -407,7 +407,7 @@ msgstr "Better Volunteer के स्टाफ़ ड्रॉ में प्
 
 #: apps/giving/drawviews.py
 msgid "Draws are not open to members under 18."
-msgstr ""
+msgstr "ड्रॉ 18 वर्ष से कम आयु के सदस्यों के लिए खुले नहीं हैं।"
 
 #: apps/giving/drawviews.py
 msgid "Draws open to members from the first fruit level."
@@ -543,11 +543,11 @@ msgstr "अब तक प्रविष्टियाँ: %(n)s।"
 
 #: apps/giving/templates/giving/draws.html
 msgid "Before entries open, the site makes a secret random seed and publishes its SHA-256 fingerprint here. At the close, the entries are put in the order they were made and the list's fingerprint is recorded. The member drawn is entry number HMAC-SHA256(seed, \"draw number:round:list fingerprint\") divided by the number of entries, keeping the remainder. After the draw the seed is published, so anyone with the list can repeat it. The business has no part in it."
-msgstr ""
+msgstr "प्रविष्टियाँ खुलने से पहले, साइट एक गुप्त यादृच्छिक बीज (seed) बनाती है और उसका SHA-256 फिंगरप्रिंट यहाँ प्रकाशित करती है। समापन पर, प्रविष्टियाँ उनके किए जाने के क्रम में लगाई जाती हैं और सूची का फिंगरप्रिंट दर्ज किया जाता है। चुना गया सदस्य वह प्रविष्टि है जिसका क्रमांक HMAC-SHA256(seed, \"draw number:round:list fingerprint\") को प्रविष्टियों की संख्या से भाग देने पर बचे शेष के बराबर है। ड्रॉ के बाद बीज प्रकाशित किया जाता है, ताकि सूची रखने वाला कोई भी व्यक्ति उसे दोहरा सके। इसमें व्यवसाय की कोई भूमिका नहीं है।"
 
 #: apps/giving/templates/giving/draws.html
 msgid "The member drawn has %(days)s days to accept. A prize declined or not answered in time passes to a second draw by the same method, with the next round number and without the members already drawn. Entry lists are deleted some weeks after the close; the count and fingerprint stay."
-msgstr ""
+msgstr "चुने गए सदस्य के पास स्वीकार करने के लिए %(days)s दिन हैं। जो पुरस्कार अस्वीकार किया जाता है या समय पर उत्तर नहीं दिया जाता, वह उसी विधि से दूसरे ड्रॉ में जाता है, अगले राउंड संख्या के साथ और उन सदस्यों को छोड़कर जो पहले ही चुने जा चुके हैं। प्रविष्टि सूचियाँ समापन के कुछ सप्ताह बाद हटा दी जाती हैं; गिनती और फिंगरप्रिंट बने रहते हैं।"
 
 #: apps/giving/templates/giving/manage.html
 msgid "Prize draw"
@@ -583,4 +583,4 @@ msgstr "%(closes)s पर बंद होगा और चयन होगा"
 
 #: apps/giving/templates/giving/draws.html
 msgid "Notice: entering is free. Rules for prize draws differ by country and state; this page is general information, not legal advice. The draw is set up by the site owner and has not been reviewed by a lawyer."
-msgstr ""
+msgstr "सूचना: प्रविष्टि निःशुल्क है। पुरस्कार ड्रॉ के नियम देश और राज्य के अनुसार अलग होते हैं; यह पृष्ठ सामान्य जानकारी है, कानूनी सलाह नहीं। ड्रॉ साइट के मालिक द्वारा तय किया गया है और इसकी किसी वकील ने समीक्षा नहीं की है।"

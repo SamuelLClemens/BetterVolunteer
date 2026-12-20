@@ -1,0 +1,306 @@
+#
+msgid ""
+msgstr ""
+"Language: tl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/audience/connections.py
+msgid "You cannot ask this member to connect."
+msgstr "Hindi ninyo maaaring hilingin sa miyembrong ito na kumonekta."
+
+#: apps/audience/connections.py
+msgid "You blocked this member. Unblock them first."
+msgstr "Hinarang ninyo ang miyembrong ito. Alisin muna ang pagharang sa kanila."
+
+#: apps/audience/connections.py
+msgid "You cannot ask this member again yet."
+msgstr "Hindi pa po ninyo maaaring hilingin muli sa miyembrong ito."
+
+#: apps/audience/connections.py
+msgid "You can ask people you volunteered beside, or whose profile you can open."
+msgstr "Maaari ninyong hilingin sa mga taong nakasama ninyo sa pagboboluntaryo, o sa mga may profile na maaari ninyong buksan."
+
+#: apps/audience/connections.py
+msgid "You reached today's limit of requests. Try again tomorrow."
+msgstr "Naabot na ninyo ang limitasyon ng mga kahilingan ngayong araw. Subukan muli bukas."
+
+#: apps/audience/lists.py
+msgid "Give the list a name of up to 40 characters."
+msgstr "Bigyan ng pangalan ang listahan, hanggang 40 karakter."
+
+#: apps/audience/lists.py
+msgid "This list is not yours."
+msgstr "Hindi sa inyo ang listahang ito."
+
+#: apps/audience/lists.py
+msgid "You have as many lists as you can keep. Delete one first."
+msgstr "Nasa maximum na ang bilang ng listahan ninyo. Burahin muna ang isa."
+
+#: apps/audience/lists.py
+msgid "You already have a list with this name."
+msgstr "May listahan na po kayong may ganitong pangalan."
+
+#: apps/audience/lists.py
+msgid "Only your connections can be on a list."
+msgstr "Mga kakonekta lamang ninyo ang maaaring nasa listahan."
+
+#: apps/audience/lists.py
+msgid "This list is full."
+msgstr "Puno na ang listahang ito."
+
+#: apps/audience/listviews.py
+msgid "The list was made. Tick who is on it."
+msgstr "Nagawa na ang listahan. Lagyan ng tsek kung sino ang kasama."
+
+#: apps/audience/listviews.py
+msgid "The list was saved."
+msgstr "Na-save ang listahan."
+
+#: apps/audience/listviews.py
+msgid "The list was renamed."
+msgstr "Napalitan ang pangalan ng listahan."
+
+#: apps/audience/listviews.py
+msgid "The list was deleted. Anything you shared only with it is now seen by you alone."
+msgstr "Nabura ang listahan. Ang anumang ibinahagi ninyo lamang dito ay makikita na ninyo nang mag-isa."
+
+#: apps/audience/models.py
+msgid "Only me"
+msgstr "Ako lang"
+
+#: apps/audience/models.py
+msgid "Chosen connections"
+msgstr "Mga piniling kakonekta"
+
+#: apps/audience/models.py
+msgid "Connections"
+msgstr "Mga koneksyon"
+
+#: apps/audience/models.py
+msgid "Public"
+msgstr "Publiko"
+
+#: apps/audience/models.py
+msgid "Asked"
+msgstr "Hiniling"
+
+#: apps/audience/models.py
+msgid "Connected"
+msgstr "Konektado"
+
+#: apps/audience/models.py
+msgid "Declined"
+msgstr "Tinanggihan"
+
+#: apps/audience/models.py
+msgid "Ended"
+msgstr "Tapos na"
+
+#: apps/audience/pages.py
+msgid "A Better Volunteer"
+msgstr "Isang Better Volunteer"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Connect"
+msgstr "Kumonekta"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Your connections"
+msgstr "Ang inyong mga kakonekta"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Asked to connect"
+msgstr "Hiniling na kumonekta"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Your requests"
+msgstr "Ang inyong mga kahilingan"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "This member asked to connect with you."
+msgstr "Hiniling ng miyembrong ito na kumonekta sa inyo."
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Answer"
+msgstr "Sagutin"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Ask to connect"
+msgstr "Humiling na kumonekta"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Asking shows your name to this member. They choose whether to accept."
+msgstr "Ang paghiling ay magpapakita ng inyong pangalan sa miyembrong ito. Sila ang pipili kung tatanggapin nila."
+
+#: apps/audience/templates/audience/connections.html
+msgid "Community"
+msgstr "Komunidad"
+
+#: apps/audience/templates/audience/connections.html
+msgid "People you know from volunteering. Connecting is mutual: one asks, the other accepts. You choose what your connections see."
+msgstr "Mga taong nakilala ninyo sa pagboboluntaryo. Magkaugnay ang pagkonekta: isa ang humihiling, ang isa ang tumatanggap. Kayo ang pumipili kung ano ang makikita ng inyong mga kakonekta."
+
+#: apps/audience/templates/audience/connections.html
+msgid "Waiting for your answer"
+msgstr "Naghihintay ng inyong sagot"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Accept"
+msgstr "Tanggapin"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Decline"
+msgstr "Tanggihan"
+
+#: apps/audience/templates/audience/connections.html
+msgid "A decline is never told: to them the request still reads as sent."
+msgstr "Hindi sinasabi kailanman ang pagtanggi: para sa kanila, nakikita pa ring naipadala ang kahilingan."
+
+#: apps/audience/templates/audience/connections.html
+msgid "View profile"
+msgstr "Tingnan ang profile"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Remove"
+msgstr "Alisin"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Remove the connection"
+msgstr "Alisin ang koneksyon"
+
+#: apps/audience/templates/audience/connections.html
+msgid "No connections yet"
+msgstr "Wala pang mga kakonekta"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Ask people you volunteered beside, or open a member's profile and tap Ask to connect."
+msgstr "Humiling sa mga taong nakasama ninyo sa pagboboluntaryo, o buksan ang profile ng isang miyembro at pindutin ang Humiling na kumonekta."
+
+#: apps/audience/templates/audience/connections.html
+msgid "People you may have met"
+msgstr "Mga taong maaaring nakilala mo na"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Requests you sent"
+msgstr "Mga kahilingang ipinadala ninyo"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Withdraw"
+msgstr "I-withdraw"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Your lists"
+msgstr "Ang iyong mga listahan"
+
+#: apps/audience/templates/audience/connections.html
+msgid "A list such as Family or Food bank crew lets you share a part of your profile with some connections only. Only you see your lists."
+msgstr "Sa pamamagitan ng listahan gaya ng Pamilya o Food bank crew, maaari ninyong ibahagi ang bahagi ng inyong profile sa ilang kakonekta lamang. Kayo lamang ang nakakakita ng inyong mga listahan."
+
+#: apps/audience/templates/audience/connections.html
+msgid "Manage your lists"
+msgstr "Pamahalaan ang inyong mga listahan"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Privacy settings"
+msgstr "Mga setting ng privacy"
+
+#: apps/audience/templates/audience/connections.html
+msgid "You leave each other's lists, and asking again waits %(days)s day."
+msgid_plural "You leave each other's lists, and asking again waits %(days)s days."
+msgstr[0] "Umaalis kayo sa listahan ng isa't isa, at maghihintay ng %(days)s araw bago muling humiling."
+msgstr[1] "Umaalis kayo sa listahan ng isa't isa, at maghihintay ng %(days)s araw bago muling humiling."
+
+#: apps/audience/templates/audience/connections.html
+msgid "%(count)s person"
+msgid_plural "%(count)s people"
+msgstr[0] "%(count)s tao"
+msgstr[1] "%(count)s tao"
+
+#: apps/audience/templates/audience/list.html
+msgid "Only you see this list. A part of your profile shared with it reaches the connections on it."
+msgstr "Kayo lamang ang nakakakita ng listahang ito. Ang bahagi ng profile na ibinahagi rito ay makakarating sa mga kakonektang nasa listahan."
+
+#: apps/audience/templates/audience/list.html
+msgid "Who is on it"
+msgstr "Sino ang nasa listahan"
+
+#: apps/audience/templates/audience/list.html
+msgid "Save the list"
+msgstr "I-save ang listahan"
+
+#: apps/audience/templates/audience/list.html
+msgid "Only connections can be on a list"
+msgstr "Mga kakonekta lamang ang maaaring nasa listahan"
+
+#: apps/audience/templates/audience/list.html
+msgid "Rename or delete"
+msgstr "Palitan ang pangalan o burahin"
+
+#: apps/audience/templates/audience/list.html
+msgid "Name of the list"
+msgstr "Pangalan ng listahan"
+
+#: apps/audience/templates/audience/list.html
+msgid "Rename"
+msgstr "Palitan ang pangalan"
+
+#: apps/audience/templates/audience/list.html
+msgid "Delete this list"
+msgstr "Burahin ang listahang ito"
+
+#: apps/audience/templates/audience/list.html
+msgid "Anything you shared only with this list is then seen by you alone. Nobody is told."
+msgstr "Ang anumang ibinahagi lamang sa listahang ito ay makikita na ninyo nang mag-isa. Walang aabisuhan."
+
+#: apps/audience/templates/audience/list.html
+msgid "Delete the list"
+msgstr "Burahin ang listahan"
+
+#: apps/audience/templates/audience/list.html
+msgid "Who is on %(name)s"
+msgstr "Sino ang nasa %(name)s"
+
+#: apps/audience/templates/audience/lists.html
+msgid "Only you see your lists, their names and who is on them. Share a part of your profile with a list as Chosen connections."
+msgstr "Kayo lamang ang nakakakita ng inyong mga listahan, ng kanilang pangalan at kung sino ang nasa mga ito. Ibahagi ang bahagi ng inyong profile sa isang listahan bilang Mga piniling kakonekta."
+
+#: apps/audience/templates/audience/lists.html
+msgid "No lists yet"
+msgstr "Wala pang listahan"
+
+#: apps/audience/templates/audience/lists.html
+msgid "Make one below, then tick who is on it."
+msgstr "Gumawa ng isa sa ibaba, pagkatapos ay lagyan ng tsek kung sino ang kasama."
+
+#: apps/audience/templates/audience/lists.html
+msgid "Make a list"
+msgstr "Gumawa ng listahan"
+
+#: apps/audience/templates/audience/lists.html
+msgid "Make the list"
+msgstr "Gawin ang listahan"
+
+#: apps/audience/templates/audience/lists.html
+msgid "Up to %(lists)s lists of up to %(people)s people each."
+msgstr "Hanggang %(lists)s listahan, may hanggang %(people)s tao bawat isa."
+
+#: apps/audience/views.py
+msgid "You are now connected."
+msgstr "Konektado na po kayo."
+
+#: apps/audience/views.py
+msgid "Your request was sent."
+msgstr "Naipadala na ang inyong kahilingan."
+
+#: apps/audience/views.py
+msgid "Request declined. They are not told."
+msgstr "Tinanggihan ang kahilingan. Hindi sila aabisuhan."
+
+#: apps/audience/views.py
+msgid "Your request was withdrawn."
+msgstr "Binawi na ang inyong kahilingan."
+
+#: apps/audience/views.py
+msgid "The connection was removed."
+msgstr "Naalis na ang koneksyon."

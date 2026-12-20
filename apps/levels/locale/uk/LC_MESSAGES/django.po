@@ -1,0 +1,366 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/levels/ladder.py
+msgid "Better Volunteer"
+msgstr "Better Volunteer"
+
+#: apps/levels/ladder.py
+msgid "%(fruit)s level Better Volunteer"
+msgstr "Better Volunteer, рівень «%(fruit)s»"
+
+#: apps/levels/printviews.py
+msgid "Your card was replaced. Print the new one; the old one no longer works."
+msgstr "Вашу картку замінено. Надрукуйте нову; стара більше не працює."
+
+#: apps/levels/templates/levels/_active.html
+msgid "Active"
+msgstr "Активний"
+
+#: apps/levels/templates/levels/_active.html
+msgid "Not active"
+msgstr "Неактивний"
+
+#: apps/levels/templates/levels/_active.html
+msgid "%(time)s to Active"
+msgstr "%(time)s до статусу «Активний»"
+
+#: apps/levels/templates/levels/_badge.html
+msgid "Level %(number)s, %(fruit)s, locked"
+msgstr "Рівень %(number)s, %(fruit)s, заблоковано"
+
+#: apps/levels/templates/levels/_badge.html
+msgid "Level %(number)s, %(fruit)s"
+msgstr "Рівень %(number)s, %(fruit)s"
+
+#: apps/levels/templates/levels/_badge.html
+msgid "Level %(number)s"
+msgstr "Рівень %(number)s"
+
+#: apps/levels/templates/levels/_printface.html
+msgid "QR code of the card"
+msgstr "QR-код картки"
+
+#: apps/levels/templates/levels/_printface.html
+msgid "Scan with the camera of a team member signed in to Better Volunteer."
+msgstr "Скануйте камерою члена команди, який увійшов до Better Volunteer."
+
+#: apps/levels/templates/levels/card.html
+msgid "Member card"
+msgstr "Картка учасника"
+
+#: apps/levels/templates/levels/card.html
+msgid "My member card"
+msgstr "Моя картка учасника"
+
+#: apps/levels/templates/levels/card.html
+msgid "Show this card to a business that thanks volunteers. It proves your level without sharing your email address."
+msgstr "Покажіть цю картку бізнесу, який дякує волонтерам. Вона підтверджує ваш рівень, не розкриваючи електронну адресу."
+
+#: apps/levels/templates/levels/card.html
+msgid "Card"
+msgstr "Картка"
+
+#: apps/levels/templates/levels/card.html
+msgid "Card number"
+msgstr "Номер картки"
+
+#: apps/levels/templates/levels/card.html
+msgid "Find a volunteer day"
+msgstr "Знайти день волонтерства"
+
+#: apps/levels/templates/levels/card.html
+msgid "Print my card"
+msgstr "Надрукувати мою картку"
+
+#: apps/levels/templates/levels/card.html
+msgid "For a business to check"
+msgstr "Для перевірки бізнесом"
+
+#: apps/levels/templates/levels/card.html
+msgid "QR code of the card link"
+msgstr "QR-код посилання на картку"
+
+#: apps/levels/templates/levels/card.html
+msgid "Show the code instead"
+msgstr "Натомість показати код"
+
+#: apps/levels/templates/levels/card.html
+msgid "You are Active: you have at least %(hours)s verified hours in the last %(days)s days. A business sees that your card is Active, never your name."
+msgstr "Ви активні: за останні %(days)s днів у вас щонайменше %(hours)s підтверджених годин. Бізнес бачить, що ваша картка активна, але ніколи не бачить ваше ім’я."
+
+#: apps/levels/templates/levels/card.html
+msgid "You are not Active yet. %(time)s more of verified volunteering in the last %(days)s days makes you Active. A business sees that your card is not Active, never your name."
+msgstr "Ви ще не активні. Ще %(time)s підтвердженого волонтерства за останні %(days)s днів зроблять вас активним. Бізнес бачить, що ваша картка не активна, але ніколи не бачить ваше ім’я."
+
+#: apps/levels/templates/levels/card.html
+msgid "Until %(time)s, this link shows your level, whether you are Active, and that the card is valid. Open this page again for a new one."
+msgstr "До %(time)s це посилання показує ваш рівень, чи ви активні, і що картка дійсна. Відкрийте цю сторінку знову, щоб отримати нове посилання."
+
+#: apps/levels/templates/levels/card.html
+msgid "A business can paste this code on its check page at %(page)s/v/."
+msgstr "Бізнес може вставити цей код на свою сторінку перевірки за адресою %(page)s/v/."
+
+#: apps/levels/templates/levels/card.html
+msgid "Member"
+msgstr "Учасник"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Levels"
+msgstr "Рівні"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Twenty levels, each with its own color and fruit. Your verified volunteer hours carry you up."
+msgstr "Двадцять рівнів, кожен зі своїм кольором і фруктом. Ваші підтверджені години волонтерства ведуть вас угору."
+
+#: apps/levels/templates/levels/ladder.html
+msgid "20 levels, one verified hour at a time"
+msgstr "20 рівнів, одна підтверджена година за раз"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Every level has its own color and fruit. Verified hours from every nonprofit you help count toward the next one."
+msgstr "Кожен рівень має свій колір і фрукт. Підтверджені години з кожної неприбуткової організації, якій ви допомагаєте, зараховуються до наступного."
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Join and become a Better Volunteer"
+msgstr "Приєднуйтеся та станьте волонтером Better Volunteer"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Log in"
+msgstr "Увійти"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Your level"
+msgstr "Ваш рівень"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Progress to the next level"
+msgstr "Прогрес до наступного рівня"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "You have reached the top level."
+msgstr "Ви досягли найвищого рівня."
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Show my member card"
+msgstr "Показати мою картку учасника"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Level by level"
+msgstr "Рівень за рівнем"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Unlocked"
+msgstr "Відкрито"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Locked"
+msgstr "Заблоковано"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "%(time)s verified in all"
+msgstr "Усього підтверджено: %(time)s"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "%(time)s more to reach level %(number)s, %(fruit)s."
+msgstr "Ще %(time)s, щоб досягти рівня %(number)s, %(fruit)s."
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Everyone who joins is a Better Volunteer. Your first %(time)s of verified volunteering unlocks level 1, %(fruit)s. Levels you have not reached yet show a lock."
+msgstr "Кожен, хто приєднується, стає Better Volunteer. Перші %(time)s підтвердженого волонтерства відкривають рівень 1, %(fruit)s. Рівні, яких ви ще не досягли, позначені замком."
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Unlocks at %(time)s verified"
+msgstr "Відкривається після %(time)s підтверджених"
+
+#: apps/levels/templates/levels/print.html
+msgid "A paper card for when you have no phone. A team member of a nonprofit you have volunteered with can scan it to see your name. Anyone else sees only that it is valid and your level."
+msgstr "Паперова картка на випадок, коли у вас немає телефону. Член команди неприбуткової організації, з якою ви волонтерили, може відсканувати її, щоб побачити ваше ім’я. Інші бачать лише, що картка дійсна, і ваш рівень."
+
+#: apps/levels/templates/levels/print.html
+msgid "Print options"
+msgstr "Параметри друку"
+
+#: apps/levels/templates/levels/print.html
+msgid "Credit-card size"
+msgstr "Розмір кредитної картки"
+
+#: apps/levels/templates/levels/print.html
+msgid "Sheet of four (A4 or Letter)"
+msgstr "Аркуш на чотири картки (A4 або Letter)"
+
+#: apps/levels/templates/levels/print.html
+msgid "Print"
+msgstr "Друк"
+
+#: apps/levels/templates/levels/print.html
+msgid "The card never signs anyone in and never shows your hours. If you lose it, replace it below: the old card stops working at once."
+msgstr "Картка ніколи не входить у систему за вас і ніколи не показує ваші години. Якщо ви її втратите, замініть її нижче: стара картка одразу перестає працювати."
+
+#: apps/levels/templates/levels/print.html
+msgid "Card to print"
+msgstr "Картка для друку"
+
+#: apps/levels/templates/levels/print.html
+msgid "Lost your card?"
+msgstr "Втратили картку?"
+
+#: apps/levels/templates/levels/print.html
+msgid "Replace my card"
+msgstr "Замінити мою картку"
+
+#: apps/levels/templates/levels/print.html
+msgid "Back to my card"
+msgstr "Назад до моєї картки"
+
+#: apps/levels/templates/levels/print.html
+msgid "This is card version %(version)s. Replacing it makes a new QR code; the card number stays the same."
+msgstr "Це версія картки %(version)s. Заміна створює новий QR-код; номер картки залишається тим самим."
+
+#: apps/levels/templates/levels/print_check.html
+msgid "Valid card"
+msgstr "Дійсна картка"
+
+#: apps/levels/templates/levels/print_check.html
+msgid "Shown to you because you are on the team of a nonprofit this member has volunteered with."
+msgstr "Показано, бо ви в команді неприбуткової організації, з якою волонтерив цей учасник."
+
+#: apps/levels/templates/levels/print_check.html
+msgid "This card was replaced"
+msgstr "Цю картку замінено"
+
+#: apps/levels/templates/levels/print_check.html
+msgid "The member has a newer card. Ask them to show it or to print it again."
+msgstr "Учасник має новішу картку. Попросіть його показати її або надрукувати знову."
+
+#: apps/levels/templates/levels/print_check.html
+msgid "Not a valid card"
+msgstr "Недійсна картка"
+
+#: apps/levels/templates/levels/print_check.html
+msgid "This code was not recognised."
+msgstr "Цей код не розпізнано."
+
+#: apps/levels/templates/levels/verify.html
+msgid "Check a member card"
+msgstr "Перевірити картку учасника"
+
+#: apps/levels/templates/levels/verify.html
+msgid "Business check"
+msgstr "Перевірка для бізнесу"
+
+#: apps/levels/templates/levels/verify.html
+msgid "This member is not Active at the moment, so the base member discount does not apply."
+msgstr "Цей учасник зараз не активний, тож базова знижка для учасників не діє."
+
+#: apps/levels/templates/levels/verify.html
+msgid "Only the level and whether the member is Active are shown."
+msgstr "Показуються лише рівень і те, чи учасник активний."
+
+#: apps/levels/templates/levels/verify.html
+msgid "Expired card"
+msgstr "Картка прострочена"
+
+#: apps/levels/templates/levels/verify.html
+msgid "This card link has expired. Ask the member to open their card again and share the new link."
+msgstr "Термін дії цього посилання на картку минув. Попросіть учасника знову відкрити картку та надіслати нове посилання."
+
+#: apps/levels/templates/levels/verify.html
+msgid "This code was not recognised. Check that the whole link or code was copied, or ask the member to open their card again."
+msgstr "Цей код не розпізнано. Перевірте, чи скопійовано все посилання або код, або попросіть учасника знову відкрити картку."
+
+#: apps/levels/templates/levels/verify.html
+msgid "Card code or link"
+msgstr "Код або посилання картки"
+
+#: apps/levels/templates/levels/verify.html
+msgid "Check the card"
+msgstr "Перевірити картку"
+
+#: apps/levels/templates/levels/verify.html
+msgid "This check is good until %(time)s"
+msgstr "Ця перевірка дійсна до %(time)s"
+
+#: data/levels.json
+msgid "Apple"
+msgstr "Яблуко"
+
+#: data/levels.json
+msgid "Avocado"
+msgstr "Авокадо"
+
+#: data/levels.json
+msgid "Banana"
+msgstr "Банан"
+
+#: data/levels.json
+msgid "Blueberry"
+msgstr "Чорниця"
+
+#: data/levels.json
+msgid "Cherry"
+msgstr "Вишня"
+
+#: data/levels.json
+msgid "Coconut"
+msgstr "Кокос"
+
+#: data/levels.json
+msgid "Grape"
+msgstr "Виноград"
+
+#: data/levels.json
+msgid "Green apple"
+msgstr "Зелене яблуко"
+
+#: data/levels.json
+msgid "Kiwi"
+msgstr "Ківі"
+
+#: data/levels.json
+msgid "Lemon"
+msgstr "Лимон"
+
+#: data/levels.json
+msgid "Mango"
+msgstr "Манго"
+
+#: data/levels.json
+msgid "Melon"
+msgstr "Диня"
+
+#: data/levels.json
+msgid "Olive"
+msgstr "Оливка"
+
+#: data/levels.json
+msgid "Orange"
+msgstr "Апельсин"
+
+#: data/levels.json
+msgid "Peach"
+msgstr "Персик"
+
+#: data/levels.json
+msgid "Pear"
+msgstr "Груша"
+
+#: data/levels.json
+msgid "Pineapple"
+msgstr "Ананас"
+
+#: data/levels.json
+msgid "Strawberry"
+msgstr "Полуниця"
+
+#: data/levels.json
+msgid "Tomato"
+msgstr "Томат"
+
+#: data/levels.json
+msgid "Watermelon"
+msgstr "Кавун"

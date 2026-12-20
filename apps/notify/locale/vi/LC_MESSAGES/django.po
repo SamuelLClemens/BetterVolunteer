@@ -1,0 +1,495 @@
+#
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/notify/belongingkinds.py
+msgid "Your recap is ready"
+msgstr "Buổi tổng kết của bạn đã sẵn sàng"
+
+#: apps/notify/belongingkinds.py
+msgid "You checked out of %(title)s. See what the day came to."
+msgstr "Bạn đã check out khỏi %(title)s. Xem kết quả của ngày này."
+
+#: apps/notify/belongingkinds.py
+msgid "Your recap of a day"
+msgstr "Buổi tổng kết một ngày của bạn"
+
+#: apps/notify/belongingkinds.py
+msgid "When you check out of a volunteer day and its recap is ready."
+msgstr "Khi bạn check out khỏi một ngày tình nguyện và buổi tổng kết đã sẵn sàng."
+
+#: apps/notify/builtin.py
+msgid "Your hours at %(org)s were verified"
+msgstr "Giờ của bạn tại %(org)s đã được xác minh"
+
+#: apps/notify/builtin.py
+msgid "%(length)s on %(day)s now count toward your verified hours."
+msgstr "%(length)s vào %(day)s hiện được tính vào giờ đã xác minh của bạn."
+
+#: apps/notify/builtin.py
+msgid "Your hours at %(org)s were declined"
+msgstr "Giờ của bạn tại %(org)s đã bị từ chối"
+
+#: apps/notify/builtin.py
+msgid "%(length)s on %(day)s were not verified. Open them to see why and what you can do."
+msgstr "%(length)s vào %(day)s chưa được xác minh. Hãy mở để xem lý do và những việc bạn có thể làm."
+
+#: apps/notify/builtin.py
+msgid "Your correction at %(org)s was verified"
+msgstr "Chỉnh sửa của bạn tại %(org)s đã được xác minh"
+
+#: apps/notify/builtin.py
+msgid "The corrected hours, %(length)s on %(day)s, now replace the entry they corrected."
+msgstr "Giờ đã chỉnh sửa, %(length)s vào %(day)s, nay thay thế mục mà chúng đã sửa."
+
+#: apps/notify/builtin.py
+msgid "Your correction at %(org)s was declined"
+msgstr "Chỉnh sửa của bạn tại %(org)s đã bị từ chối"
+
+#: apps/notify/builtin.py
+msgid "The hours you asked to correct stay as they were. Open the correction to see why."
+msgstr "Số giờ bạn yêu cầu chỉnh sửa vẫn giữ nguyên. Hãy mở phần chỉnh sửa để xem lý do."
+
+#: apps/notify/builtin.py
+msgid "Your noted hours went to %(org)s"
+msgstr "Giờ bạn ghi chú đã chuyển đến %(org)s"
+
+#: apps/notify/builtin.py
+msgid "%(org)s has joined Better Volunteer, so the hours you noted there went to its team to verify. Notes sent: %(count)s. Time in all: %(length)s."
+msgstr "%(org)s đã tham gia Better Volunteer, nên các giờ bạn ghi chú ở đó đã được chuyển đến đội ngũ của tổ chức để xác minh. Số ghi chú đã gửi: %(count)s. Tổng thời gian: %(length)s."
+
+#: apps/notify/builtin.py
+msgid "Hours verified or declined"
+msgstr "Giờ đã được xác minh hoặc từ chối"
+
+#: apps/notify/builtin.py
+msgid "When a nonprofit's team decides hours you logged."
+msgstr "Khi đội ngũ của một tổ chức phi lợi nhuận quyết định về giờ bạn đã ghi nhận."
+
+#: apps/notify/builtin.py
+msgid "Correction decided"
+msgstr "Đã có quyết định về chỉnh sửa"
+
+#: apps/notify/builtin.py
+msgid "When a nonprofit's team decides a correction you asked for."
+msgstr "Khi đội ngũ của một tổ chức phi lợi nhuận quyết định về chỉnh sửa bạn đã yêu cầu."
+
+#: apps/notify/builtin.py
+msgid "Noted hours sent"
+msgstr "Giờ ghi chú đã được gửi"
+
+#: apps/notify/builtin.py
+msgid "When a nonprofit joins and the hours you noted there go to its team."
+msgstr "Khi một tổ chức phi lợi nhuận tham gia và các giờ bạn ghi chú ở đó được chuyển đến đội ngũ của tổ chức."
+
+#: apps/notify/connectkinds.py
+msgid "Someone asked to connect"
+msgstr "Có người muốn kết nối"
+
+#: apps/notify/connectkinds.py
+msgid "A member asked to connect with you on Better Volunteer. Sign in to answer."
+msgstr "Một thành viên đã yêu cầu kết nối với bạn trên Better Volunteer. Hãy đăng nhập để trả lời."
+
+#: apps/notify/connectkinds.py
+msgid "Connection requests"
+msgstr "Yêu cầu kết nối"
+
+#: apps/notify/connectkinds.py
+msgid "When someone asks to connect with you: at most one email a day."
+msgstr "Khi có người muốn kết nối với bạn: tối đa một email mỗi ngày."
+
+#: apps/notify/crewkinds.py
+msgid "Your crew signed up for a day"
+msgstr "Nhóm của bạn đã đăng ký một ngày"
+
+#: apps/notify/crewkinds.py
+msgid "%(crew)s signed up for %(title)s. A place is held for you for up to %(hours)s hours: open the day to take it. If you do nothing, the place goes back to everyone else."
+msgstr "%(crew)s đã đăng ký %(title)s. Một chỗ được giữ cho bạn trong tối đa %(hours)s giờ: hãy mở ngày này để nhận chỗ. Nếu bạn không làm gì, chỗ đó sẽ trả lại cho những người khác."
+
+#: apps/notify/crewkinds.py
+msgid "The place you held for a friend on %(title)s was not taken in time and is free again."
+msgstr "Chỗ bạn giữ cho một người bạn ở %(title)s không được nhận kịp thời và nay đã trống trở lại."
+
+#: apps/notify/crewkinds.py
+msgid "The place held for you on %(title)s was not taken in time and is free again."
+msgstr "Chỗ được giữ cho bạn ở %(title)s không được nhận kịp thời và nay đã trống trở lại."
+
+#: apps/notify/crewkinds.py
+msgid "A held place lapsed"
+msgstr "Chỗ được giữ đã hết hạn"
+
+#: apps/notify/crewkinds.py
+msgid "Your friend took the place"
+msgstr "Bạn của bạn đã nhận chỗ"
+
+#: apps/notify/crewkinds.py
+msgid "%(name)s took the place you held on %(title)s."
+msgstr "%(name)s đã nhận chỗ bạn giữ ở %(title)s."
+
+#: apps/notify/crewkinds.py
+msgid "A place held by your crew"
+msgstr "Chỗ được nhóm của bạn giữ"
+
+#: apps/notify/crewkinds.py
+msgid "When a crew you are in signs up for a day and holds a place for you."
+msgstr "Khi một nhóm bạn tham gia đăng ký một ngày và giữ chỗ cho bạn."
+
+#: apps/notify/crewkinds.py
+msgid "When a place held for you, or one you held for a friend, was not taken in time."
+msgstr "Khi một chỗ được giữ cho bạn, hoặc chỗ bạn giữ cho một người bạn, không được nhận kịp thời."
+
+#: apps/notify/crewkinds.py
+msgid "When a friend takes the place you held for them."
+msgstr "Khi một người bạn nhận chỗ bạn đã giữ cho họ."
+
+#: apps/notify/daykinds.py
+msgid "%(org)s wrote about %(title)s"
+msgstr "%(org)s đã viết về %(title)s"
+
+#: apps/notify/daykinds.py
+msgid "%(message)s (The day is on %(day)s at %(time)s.)"
+msgstr "%(message)s (Ngày này diễn ra vào %(day)s lúc %(time)s.)"
+
+#: apps/notify/daykinds.py
+msgid "Tomorrow: %(title)s"
+msgstr "Ngày mai: %(title)s"
+
+#: apps/notify/daykinds.py
+msgid "%(org)s is expecting you on %(day)s at %(time)s. Open the day to see where, or to leave it if your plans changed."
+msgstr "%(org)s đang chờ bạn vào %(day)s lúc %(time)s. Hãy mở ngày này để xem địa điểm, hoặc rời khỏi nếu kế hoạch của bạn đã thay đổi."
+
+#: apps/notify/daykinds.py
+msgid "Volunteer days are open near you"
+msgstr "Có ngày tình nguyện đang mở gần bạn"
+
+#: apps/notify/daykinds.py
+msgid "A message about a day you joined"
+msgstr "Tin nhắn về một ngày bạn đã tham gia"
+
+#: apps/notify/daykinds.py
+msgid "When a nonprofit's team writes to the people signed up for a volunteer day."
+msgstr "Khi đội ngũ của một tổ chức phi lợi nhuận nhắn tin cho những người đã đăng ký một ngày tình nguyện."
+
+#: apps/notify/daykinds.py
+msgid "Reminder the day before"
+msgstr "Nhắc nhở trước một ngày"
+
+#: apps/notify/daykinds.py
+msgid "The day before a volunteer day you joined."
+msgstr "Một ngày trước ngày tình nguyện bạn đã tham gia."
+
+#: apps/notify/daykinds.py
+msgid "Days open near you"
+msgstr "Các ngày đang mở gần bạn"
+
+#: apps/notify/daykinds.py
+msgid "Once, when volunteer days first open in your city or country."
+msgstr "Một lần, khi các ngày tình nguyện lần đầu mở tại thành phố hoặc quốc gia của bạn."
+
+#: apps/notify/daykinds.py
+msgid "%(count)s volunteer day is open in %(place)s. Pick one and check in when you arrive."
+msgid_plural "%(count)s volunteer days are open in %(place)s. Pick one and check in when you arrive."
+msgstr[0] "%(count)s ngày tình nguyện đang mở tại %(place)s. Hãy chọn một ngày và check in khi bạn đến."
+
+#: apps/notify/endorsekinds.py
+msgid "%(org)s offered you an endorsement"
+msgstr "%(org)s đã gửi cho bạn một xác nhận"
+
+#: apps/notify/endorsekinds.py
+msgid "Read it, then accept it to show it on your public profile, or hide it. Nothing is shown unless you accept."
+msgstr "Hãy đọc, sau đó chấp nhận để hiển thị trên hồ sơ công khai của bạn, hoặc ẩn đi. Sẽ không có gì được hiển thị nếu bạn không chấp nhận."
+
+#: apps/notify/endorsekinds.py
+msgid "An endorsement offered to you"
+msgstr "Xác nhận được gửi cho bạn"
+
+#: apps/notify/endorsekinds.py
+msgid "When a nonprofit you volunteered with offers or changes an endorsement."
+msgstr "Khi một tổ chức phi lợi nhuận mà bạn đã tình nguyện cùng gửi hoặc thay đổi một xác nhận."
+
+#: apps/notify/findkinds.py
+msgid "New: %(titles)s."
+msgstr "Mới: %(titles)s."
+
+#: apps/notify/findkinds.py
+msgid "New opportunities that match a search you saved"
+msgstr "Cơ hội mới khớp với một tìm kiếm bạn đã lưu"
+
+#: apps/notify/findkinds.py
+msgid "A daily or weekly digest for each search you saved on the Find page, only when something new matches, and at most two a day in all. Every email has a link that stops that search at once."
+msgstr "Bản tóm tắt hằng ngày hoặc hằng tuần cho mỗi tìm kiếm bạn đã lưu trên trang Tìm kiếm, chỉ khi có nội dung mới phù hợp, và tối đa hai email mỗi ngày. Mỗi email đều có liên kết để dừng tìm kiếm đó ngay lập tức."
+
+#: apps/notify/findkinds.py
+msgid "%(count)d new volunteer opportunity matches your saved search"
+msgid_plural "%(count)d new volunteer opportunities match your saved search"
+msgstr[0] "%(count)d cơ hội tình nguyện mới khớp với tìm kiếm đã lưu của bạn"
+
+#: apps/notify/findkinds.py
+msgid "And %(n)d more."
+msgid_plural "And %(n)d more."
+msgstr[0] "Và %(n)d mục khác."
+
+#: apps/notify/messagekinds.py
+msgid "New message"
+msgstr "Tin nhắn mới"
+
+#: apps/notify/messagekinds.py
+msgid "Someone wrote to you on Better Volunteer. Sign in to read the message."
+msgstr "Có người đã nhắn tin cho bạn trên Better Volunteer. Hãy đăng nhập để đọc tin nhắn."
+
+#: apps/notify/messagekinds.py
+msgid "New messages"
+msgstr "Tin nhắn mới"
+
+#: apps/notify/messagekinds.py
+msgid "When someone writes to you: at most one email a day."
+msgstr "Khi có người nhắn tin cho bạn: tối đa một email mỗi ngày."
+
+#: apps/notify/ratingkinds.py
+msgid "A nonprofit recorded something about you"
+msgstr "Một tổ chức phi lợi nhuận đã ghi nhận điều gì đó về bạn"
+
+#: apps/notify/ratingkinds.py
+msgid "Open it to read it and answer it, or to ask Better Volunteer staff to review it. Nobody else can see it."
+msgstr "Hãy mở để đọc và trả lời, hoặc yêu cầu nhân viên Better Volunteer xem xét. Không ai khác có thể xem."
+
+#: apps/notify/ratingkinds.py
+msgid "Staff decided your request for a review"
+msgstr "Nhân viên đã quyết định yêu cầu xem xét của bạn"
+
+#: apps/notify/ratingkinds.py
+msgid "Open it to read what they decided and why."
+msgstr "Hãy mở để đọc quyết định của họ và lý do."
+
+#: apps/notify/ratingkinds.py
+msgid "A record about you"
+msgstr "Một bản ghi về bạn"
+
+#: apps/notify/ratingkinds.py
+msgid "When a nonprofit records or changes a rating or red flag about you."
+msgstr "Khi một tổ chức phi lợi nhuận ghi nhận hoặc thay đổi đánh giá hoặc cảnh báo về bạn."
+
+#: apps/notify/ratingkinds.py
+msgid "A decision on your request for a review"
+msgstr "Quyết định về yêu cầu xem xét của bạn"
+
+#: apps/notify/ratingkinds.py
+msgid "When staff decide your request to review a record."
+msgstr "Khi nhân viên quyết định yêu cầu xem xét bản ghi của bạn."
+
+#: apps/notify/rolekinds.py
+msgid "You are confirmed as %(role)s for %(title)s"
+msgstr "Bạn đã được xác nhận là %(role)s cho %(title)s"
+
+#: apps/notify/rolekinds.py
+msgid "%(org)s has a place for you. Open the day to see where and when, or to leave it if your plans changed."
+msgstr "%(org)s đã dành một chỗ cho bạn. Hãy mở ngày này để xem địa điểm và thời gian, hoặc rời khỏi nếu kế hoạch của bạn đã thay đổi."
+
+#: apps/notify/rolekinds.py
+msgid "%(org)s could not take you as %(role)s this time"
+msgstr "%(org)s lần này chưa thể nhận bạn làm %(role)s"
+
+#: apps/notify/rolekinds.py
+msgid "Other days and roles are open. You can look for another one."
+msgstr "Các ngày và vai trò khác đang mở. Bạn có thể tìm một lựa chọn khác."
+
+#: apps/notify/rolekinds.py
+msgid "%(role)s needs your skills"
+msgstr "%(role)s cần kỹ năng của bạn"
+
+#: apps/notify/rolekinds.py
+msgid "%(org)s asks for: %(skills)s. Open the day to read about the role and join it."
+msgstr "%(org)s đang tìm: %(skills)s. Hãy mở ngày này để đọc về vai trò và tham gia."
+
+#: apps/notify/rolekinds.py
+msgid "An answer about a role you asked for"
+msgstr "Phản hồi về một vai trò bạn đã yêu cầu"
+
+#: apps/notify/rolekinds.py
+msgid "When a nonprofit confirms or declines you, or a place opens on a waiting list."
+msgstr "Khi một tổ chức phi lợi nhuận xác nhận hoặc từ chối bạn, hoặc khi có chỗ trống trong danh sách chờ."
+
+#: apps/notify/rolekinds.py
+msgid "A role that needs your skills"
+msgstr "Một vai trò cần kỹ năng của bạn"
+
+#: apps/notify/rolekinds.py
+msgid "When a nonprofit near you adds a role asking for a skill you declared. At most two a day, and only if you turned skill alerts on in your profile."
+msgstr "Khi một tổ chức phi lợi nhuận gần bạn thêm vai trò cần kỹ năng bạn đã khai báo. Tối đa hai thông báo mỗi ngày, và chỉ khi bạn bật thông báo kỹ năng trong hồ sơ."
+
+#: apps/notify/services.py
+msgid "A notice"
+msgstr "Một thông báo"
+
+#: apps/notify/socialkinds.py
+msgid "Your crew is asked to a social"
+msgstr "Nhóm của bạn được mời tham gia một buổi giao lưu"
+
+#: apps/notify/socialkinds.py
+msgid "%(business)s hosts a social after %(title)s. %(crew)s is asked: open the day to see when and where, and to answer."
+msgstr "%(business)s tổ chức một buổi giao lưu sau %(title)s. %(crew)s được mời: hãy mở ngày này để xem thời gian, địa điểm và trả lời."
+
+#: apps/notify/socialkinds.py
+msgid "A social your crew is asked to"
+msgstr "Buổi giao lưu mà nhóm của bạn được mời"
+
+#: apps/notify/socialkinds.py
+msgid "When someone in a crew you are in asks the crew to a social after a day you were on."
+msgstr "Khi có người trong nhóm bạn tham gia mời cả nhóm đến một buổi giao lưu sau ngày bạn đã tham gia."
+
+#: apps/notify/statuskinds.py
+msgid "Your recent hours already keep you Active. Thank you."
+msgstr "Giờ gần đây của bạn đã giữ bạn ở trạng thái Đang hoạt động. Cảm ơn bạn."
+
+#: apps/notify/statuskinds.py
+msgid "Your Active membership runs until %(day)s"
+msgstr "Tư cách Đang hoạt động của bạn có hiệu lực đến %(day)s"
+
+#: apps/notify/statuskinds.py
+msgid "Your Active membership ended today"
+msgstr "Tư cách Đang hoạt động của bạn đã kết thúc hôm nay"
+
+#: apps/notify/statuskinds.py
+msgid "Your %(fruit)s is safe until %(day)s. Eight verified hours bring Active back and keep it. Your hours stay in your history."
+msgstr "%(fruit)s của bạn được giữ đến %(day)s. Tám giờ đã xác minh sẽ đưa bạn trở lại trạng thái Đang hoạt động và giữ nguyên trạng thái đó. Giờ của bạn vẫn được lưu trong lịch sử."
+
+#: apps/notify/statuskinds.py
+msgid "Your %(fruit)s is safe until %(day)s"
+msgstr "%(fruit)s của bạn được giữ đến %(day)s"
+
+#: apps/notify/statuskinds.py
+msgid "Your %(fruit)s changes on %(day)s"
+msgstr "%(fruit)s của bạn thay đổi vào %(day)s"
+
+#: apps/notify/statuskinds.py
+msgid "Your hours stay in your history either way."
+msgstr "Dù thế nào, giờ của bạn vẫn được lưu trong lịch sử."
+
+#: apps/notify/statuskinds.py
+msgid "Your Active membership"
+msgstr "Tư cách Đang hoạt động của bạn"
+
+#: apps/notify/statuskinds.py
+msgid "A month before Active ends, and on the day it ends."
+msgstr "Một tháng trước khi trạng thái Đang hoạt động kết thúc, và vào ngày kết thúc."
+
+#: apps/notify/statuskinds.py
+msgid "Your fruit level"
+msgstr "Cấp độ trái cây của bạn"
+
+#: apps/notify/statuskinds.py
+msgid "Six months and one month before your fruit starts to fade, and before each step."
+msgstr "Sáu tháng và một tháng trước khi trái cây của bạn bắt đầu phai, và trước mỗi bước."
+
+#: apps/notify/statuskinds.py
+msgid "%(count)s hour before %(day)s keeps your %(fruit)s."
+msgid_plural "%(count)s hours before %(day)s keeps your %(fruit)s."
+msgstr[0] "%(count)s giờ trước %(day)s sẽ giữ %(fruit)s của bạn."
+
+#: apps/notify/statuskinds.py
+msgid "%(count)s more verified hour before %(day)s keeps you Active. Your hours and your fruit stay yours either way."
+msgid_plural "%(count)s more verified hours before %(day)s keep you Active. Your hours and your fruit stay yours either way."
+msgstr[0] "Còn %(count)s giờ đã xác minh trước %(day)s sẽ giữ bạn ở trạng thái Đang hoạt động. Giờ và trái cây của bạn vẫn thuộc về bạn trong mọi trường hợp."
+
+#: apps/notify/templates/notify/_notice.html
+msgid "New"
+msgstr "Mới"
+
+#: apps/notify/templates/notify/_notice.html
+msgid "Open"
+msgstr "Mở"
+
+#: apps/notify/templates/notify/_notice.html
+msgid "Mark as read"
+msgstr "Đánh dấu đã đọc"
+
+#: apps/notify/templates/notify/email/notice.txt
+msgid "Open it:"
+msgstr "Mở ra:"
+
+#: apps/notify/templates/notify/email/notice.txt
+msgid "You get this email because you have a Better Volunteer account. Choose which notices reach your email (they always stay in the app):"
+msgstr "Bạn nhận email này vì bạn có tài khoản Better Volunteer. Hãy chọn những thông báo nào được gửi đến email của bạn (các thông báo luôn hiển thị trong ứng dụng):"
+
+#: apps/notify/templates/notify/email/notice.txt
+msgid "Stop these emails with one click:"
+msgstr "Dừng các email này chỉ với một lần nhấp:"
+
+#: apps/notify/templates/notify/list.html
+msgid "Notices"
+msgstr "Thông báo"
+
+#: apps/notify/templates/notify/list.html
+msgid "Account"
+msgstr "Tài khoản"
+
+#: apps/notify/templates/notify/list.html
+msgid "What happened to your hours, in one place. Some also reach your email: you choose which."
+msgstr "Những gì đã xảy ra với giờ của bạn, tập trung ở một nơi. Một số cũng được gửi đến email: bạn chọn loại nào."
+
+#: apps/notify/templates/notify/list.html
+msgid "All read"
+msgstr "Đã đọc tất cả"
+
+#: apps/notify/templates/notify/list.html
+msgid "Mark all as read"
+msgstr "Đánh dấu tất cả là đã đọc"
+
+#: apps/notify/templates/notify/list.html
+msgid "Email choices"
+msgstr "Lựa chọn email"
+
+#: apps/notify/templates/notify/list.html
+msgid "No notices yet"
+msgstr "Chưa có thông báo nào"
+
+#: apps/notify/templates/notify/list.html
+msgid "When a nonprofit verifies or declines your hours, it shows here."
+msgstr "Khi một tổ chức phi lợi nhuận xác minh hoặc từ chối giờ của bạn, thông tin sẽ hiển thị ở đây."
+
+#: apps/notify/templates/notify/list.html
+msgid "Go to your hours"
+msgstr "Đến giờ của bạn"
+
+#: apps/notify/templates/notify/list.html
+msgid "Not read yet: %(count)s"
+msgstr "Chưa đọc: %(count)s"
+
+#: apps/notify/templates/notify/list.html
+msgid "The newest %(count)s are listed. Every notice is in Download my data on your settings page."
+msgstr "Hiển thị %(count)s thông báo mới nhất. Mọi thông báo đều có trong mục Tải dữ liệu của tôi trên trang cài đặt."
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Settings"
+msgstr "Cài đặt"
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Every notice appears in the app. Choose which ones also come to your email."
+msgstr "Mọi thông báo đều hiển thị trong ứng dụng. Hãy chọn những thông báo nào cũng được gửi đến email."
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Notices by email"
+msgstr "Thông báo qua email"
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Send me an email when"
+msgstr "Gửi email cho tôi khi"
+
+#: apps/notify/templates/notify/preferences.html
+msgid "An email holds the nonprofit's public name, the length and date of your hours and a link. It never holds anyone else's name or contact details, and never a note's text. Sign-in emails are separate and always sent."
+msgstr "Email chỉ chứa tên công khai của tổ chức phi lợi nhuận, thời lượng và ngày giờ của bạn, cùng một liên kết. Email không bao giờ chứa tên hoặc thông tin liên hệ của người khác, cũng không bao giờ chứa nội dung ghi chú. Email đăng nhập được tách riêng và luôn được gửi."
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Save"
+msgstr "Lưu"
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Back to notices"
+msgstr "Quay lại thông báo"
+
+#: apps/notify/views.py
+msgid "Saved. Notices still appear in the app whatever you choose."
+msgstr "Đã lưu. Thông báo vẫn hiển thị trong ứng dụng bất kể bạn chọn gì."

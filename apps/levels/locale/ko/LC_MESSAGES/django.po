@@ -1,0 +1,366 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/levels/ladder.py
+msgid "Better Volunteer"
+msgstr "Better Volunteer"
+
+#: apps/levels/ladder.py
+msgid "%(fruit)s level Better Volunteer"
+msgstr "%(fruit)s 레벨 Better Volunteer"
+
+#: apps/levels/printviews.py
+msgid "Your card was replaced. Print the new one; the old one no longer works."
+msgstr "회원 카드가 재발급되었습니다. 새 카드를 출력해 주세요. 이전 카드는 더 이상 작동하지 않습니다."
+
+#: apps/levels/templates/levels/_active.html
+msgid "Active"
+msgstr "활성"
+
+#: apps/levels/templates/levels/_active.html
+msgid "Not active"
+msgstr "활성 아님"
+
+#: apps/levels/templates/levels/_active.html
+msgid "%(time)s to Active"
+msgstr "활동 회원까지 %(time)s"
+
+#: apps/levels/templates/levels/_badge.html
+msgid "Level %(number)s, %(fruit)s, locked"
+msgstr "레벨 %(number)s, %(fruit)s, 잠김"
+
+#: apps/levels/templates/levels/_badge.html
+msgid "Level %(number)s, %(fruit)s"
+msgstr "레벨 %(number)s, %(fruit)s"
+
+#: apps/levels/templates/levels/_badge.html
+msgid "Level %(number)s"
+msgstr "레벨 %(number)s"
+
+#: apps/levels/templates/levels/_printface.html
+msgid "QR code of the card"
+msgstr "카드의 QR 코드"
+
+#: apps/levels/templates/levels/_printface.html
+msgid "Scan with the camera of a team member signed in to Better Volunteer."
+msgstr "Better Volunteer에 로그인한 팀 구성원의 카메라로 스캔하세요."
+
+#: apps/levels/templates/levels/card.html
+msgid "Member card"
+msgstr "회원 카드"
+
+#: apps/levels/templates/levels/card.html
+msgid "My member card"
+msgstr "내 회원 카드"
+
+#: apps/levels/templates/levels/card.html
+msgid "Show this card to a business that thanks volunteers. It proves your level without sharing your email address."
+msgstr "봉사자에게 감사를 전하는 업체에 이 카드를 보여 주세요. 이메일 주소를 공유하지 않고도 레벨을 증명합니다."
+
+#: apps/levels/templates/levels/card.html
+msgid "Card"
+msgstr "카드"
+
+#: apps/levels/templates/levels/card.html
+msgid "Card number"
+msgstr "카드 번호"
+
+#: apps/levels/templates/levels/card.html
+msgid "Find a volunteer day"
+msgstr "봉사 활동일 찾기"
+
+#: apps/levels/templates/levels/card.html
+msgid "Print my card"
+msgstr "내 카드 출력하기"
+
+#: apps/levels/templates/levels/card.html
+msgid "For a business to check"
+msgstr "업체가 확인하는 용도"
+
+#: apps/levels/templates/levels/card.html
+msgid "QR code of the card link"
+msgstr "카드 링크의 QR 코드"
+
+#: apps/levels/templates/levels/card.html
+msgid "Show the code instead"
+msgstr "대신 코드 보여 주기"
+
+#: apps/levels/templates/levels/card.html
+msgid "You are Active: you have at least %(hours)s verified hours in the last %(days)s days. A business sees that your card is Active, never your name."
+msgstr "활동 중입니다. 최근 %(days)s일 동안 인증된 봉사 시간이 최소 %(hours)s 있습니다. 업체는 카드가 활동 중임을 볼 뿐, 이름은 보지 않습니다."
+
+#: apps/levels/templates/levels/card.html
+msgid "You are not Active yet. %(time)s more of verified volunteering in the last %(days)s days makes you Active. A business sees that your card is not Active, never your name."
+msgstr "아직 활동 중이 아닙니다. 최근 %(days)s일 동안 인증된 봉사 시간이 %(time)s 더 있으면 활동 중이 됩니다. 업체는 카드가 활동 중이 아님을 볼 뿐, 이름은 보지 않습니다."
+
+#: apps/levels/templates/levels/card.html
+msgid "Until %(time)s, this link shows your level, whether you are Active, and that the card is valid. Open this page again for a new one."
+msgstr "%(time)s까지 이 링크는 회원님의 레벨, 활동 여부 및 카드가 유효하다는 사실을 보여 줍니다. 새 링크가 필요하면 이 페이지를 다시 여세요."
+
+#: apps/levels/templates/levels/card.html
+msgid "A business can paste this code on its check page at %(page)s/v/."
+msgstr "업체는 이 코드를 %(page)s/v/ 확인 페이지에 붙여 넣을 수 있습니다."
+
+#: apps/levels/templates/levels/card.html
+msgid "Member"
+msgstr "회원"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Levels"
+msgstr "레벨"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Twenty levels, each with its own color and fruit. Your verified volunteer hours carry you up."
+msgstr "스무 개의 레벨에는 각각 고유한 색과 과일이 있습니다. 인증된 봉사 시간으로 올라갑니다."
+
+#: apps/levels/templates/levels/ladder.html
+msgid "20 levels, one verified hour at a time"
+msgstr "20개 레벨, 인증된 봉사 시간을 한 시간씩 쌓아 가기"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Every level has its own color and fruit. Verified hours from every nonprofit you help count toward the next one."
+msgstr "레벨마다 고유한 색과 과일이 있습니다. 도운 모든 비영리단체에서 인증된 봉사 시간은 다음 레벨에 반영됩니다."
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Join and become a Better Volunteer"
+msgstr "가입하여 Better Volunteer 회원이 되세요"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Log in"
+msgstr "로그인"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Your level"
+msgstr "내 레벨"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Progress to the next level"
+msgstr "다음 레벨까지의 진행 상황"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "You have reached the top level."
+msgstr "최고 레벨에 도달하셨습니다."
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Show my member card"
+msgstr "내 회원 카드 보기"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Level by level"
+msgstr "레벨별로 보기"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Unlocked"
+msgstr "해제됨"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Locked"
+msgstr "잠김"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "%(time)s verified in all"
+msgstr "전체 인증된 봉사 시간 %(time)s"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "%(time)s more to reach level %(number)s, %(fruit)s."
+msgstr "레벨 %(number)s, %(fruit)s에 도달하려면 %(time)s 더 필요합니다."
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Everyone who joins is a Better Volunteer. Your first %(time)s of verified volunteering unlocks level 1, %(fruit)s. Levels you have not reached yet show a lock."
+msgstr "가입하는 모든 분은 Better Volunteer입니다. 처음 인증된 봉사 시간 %(time)s이 쌓이면 레벨 1, %(fruit)s이 열립니다. 아직 도달하지 않은 레벨에는 자물쇠가 표시됩니다."
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Unlocks at %(time)s verified"
+msgstr "인증된 봉사 시간 %(time)s에 열림"
+
+#: apps/levels/templates/levels/print.html
+msgid "A paper card for when you have no phone. A team member of a nonprofit you have volunteered with can scan it to see your name. Anyone else sees only that it is valid and your level."
+msgstr "휴대폰이 없을 때 쓰는 종이 카드입니다. 봉사한 비영리단체의 팀 구성원이 스캔하면 이름을 볼 수 있습니다. 다른 사람은 카드가 유효하다는 사실과 레벨만 봅니다."
+
+#: apps/levels/templates/levels/print.html
+msgid "Print options"
+msgstr "출력 옵션"
+
+#: apps/levels/templates/levels/print.html
+msgid "Credit-card size"
+msgstr "신용카드 크기"
+
+#: apps/levels/templates/levels/print.html
+msgid "Sheet of four (A4 or Letter)"
+msgstr "A4 또는 Letter 용지 네 장"
+
+#: apps/levels/templates/levels/print.html
+msgid "Print"
+msgstr "출력"
+
+#: apps/levels/templates/levels/print.html
+msgid "The card never signs anyone in and never shows your hours. If you lose it, replace it below: the old card stops working at once."
+msgstr "이 카드는 누구도 로그인시키지 않으며 봉사 시간을 보여 주지 않습니다. 카드를 잃어버리면 아래에서 교체하세요. 이전 카드는 즉시 작동하지 않습니다."
+
+#: apps/levels/templates/levels/print.html
+msgid "Card to print"
+msgstr "출력할 카드"
+
+#: apps/levels/templates/levels/print.html
+msgid "Lost your card?"
+msgstr "카드를 잃어버리셨나요?"
+
+#: apps/levels/templates/levels/print.html
+msgid "Replace my card"
+msgstr "내 카드 교체하기"
+
+#: apps/levels/templates/levels/print.html
+msgid "Back to my card"
+msgstr "내 카드로 돌아가기"
+
+#: apps/levels/templates/levels/print.html
+msgid "This is card version %(version)s. Replacing it makes a new QR code; the card number stays the same."
+msgstr "현재 카드 버전은 %(version)s입니다. 교체하면 새 QR 코드가 만들어지며, 카드 번호는 그대로입니다."
+
+#: apps/levels/templates/levels/print_check.html
+msgid "Valid card"
+msgstr "유효한 카드"
+
+#: apps/levels/templates/levels/print_check.html
+msgid "Shown to you because you are on the team of a nonprofit this member has volunteered with."
+msgstr "이 회원이 봉사한 비영리단체의 팀에 속해 있어서 보입니다."
+
+#: apps/levels/templates/levels/print_check.html
+msgid "This card was replaced"
+msgstr "이 카드는 교체되었습니다"
+
+#: apps/levels/templates/levels/print_check.html
+msgid "The member has a newer card. Ask them to show it or to print it again."
+msgstr "회원에게 더 새로운 카드가 있습니다. 회원에게 그 카드를 보여 달라고 하거나 다시 출력해 달라고 요청해 주세요."
+
+#: apps/levels/templates/levels/print_check.html
+msgid "Not a valid card"
+msgstr "유효하지 않은 카드"
+
+#: apps/levels/templates/levels/print_check.html
+msgid "This code was not recognised."
+msgstr "이 코드를 인식할 수 없습니다."
+
+#: apps/levels/templates/levels/verify.html
+msgid "Check a member card"
+msgstr "회원 카드 확인하기"
+
+#: apps/levels/templates/levels/verify.html
+msgid "Business check"
+msgstr "업체 확인"
+
+#: apps/levels/templates/levels/verify.html
+msgid "This member is not Active at the moment, so the base member discount does not apply."
+msgstr "이 회원은 지금 활동 중이 아니므로 기본 회원 할인이 적용되지 않습니다."
+
+#: apps/levels/templates/levels/verify.html
+msgid "Only the level and whether the member is Active are shown."
+msgstr "레벨과 활동 중 여부만 표시됩니다."
+
+#: apps/levels/templates/levels/verify.html
+msgid "Expired card"
+msgstr "만료된 카드"
+
+#: apps/levels/templates/levels/verify.html
+msgid "This card link has expired. Ask the member to open their card again and share the new link."
+msgstr "이 카드 링크는 만료되었습니다. 회원에게 카드를 다시 열어 새 링크를 공유해 달라고 요청해 주십시오."
+
+#: apps/levels/templates/levels/verify.html
+msgid "This code was not recognised. Check that the whole link or code was copied, or ask the member to open their card again."
+msgstr "이 코드를 인식하지 못했습니다. 링크 또는 코드 전체가 복사되었는지 확인하거나, 회원에게 카드를 다시 열어 달라고 요청해 주십시오."
+
+#: apps/levels/templates/levels/verify.html
+msgid "Card code or link"
+msgstr "카드 코드 또는 링크"
+
+#: apps/levels/templates/levels/verify.html
+msgid "Check the card"
+msgstr "카드 확인"
+
+#: apps/levels/templates/levels/verify.html
+msgid "This check is good until %(time)s"
+msgstr "이 확인은 %(time)s까지 유효합니다"
+
+#: data/levels.json
+msgid "Apple"
+msgstr "사과"
+
+#: data/levels.json
+msgid "Avocado"
+msgstr "아보카도"
+
+#: data/levels.json
+msgid "Banana"
+msgstr "바나나"
+
+#: data/levels.json
+msgid "Blueberry"
+msgstr "블루베리"
+
+#: data/levels.json
+msgid "Cherry"
+msgstr "체리"
+
+#: data/levels.json
+msgid "Coconut"
+msgstr "코코넛"
+
+#: data/levels.json
+msgid "Grape"
+msgstr "포도"
+
+#: data/levels.json
+msgid "Green apple"
+msgstr "청사과"
+
+#: data/levels.json
+msgid "Kiwi"
+msgstr "키위"
+
+#: data/levels.json
+msgid "Lemon"
+msgstr "레몬"
+
+#: data/levels.json
+msgid "Mango"
+msgstr "망고"
+
+#: data/levels.json
+msgid "Melon"
+msgstr "멜론"
+
+#: data/levels.json
+msgid "Olive"
+msgstr "올리브"
+
+#: data/levels.json
+msgid "Orange"
+msgstr "오렌지"
+
+#: data/levels.json
+msgid "Peach"
+msgstr "복숭아"
+
+#: data/levels.json
+msgid "Pear"
+msgstr "배"
+
+#: data/levels.json
+msgid "Pineapple"
+msgstr "파인애플"
+
+#: data/levels.json
+msgid "Strawberry"
+msgstr "딸기"
+
+#: data/levels.json
+msgid "Tomato"
+msgstr "토마토"
+
+#: data/levels.json
+msgid "Watermelon"
+msgstr "수박"

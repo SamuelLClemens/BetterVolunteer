@@ -1,0 +1,46 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/media/crop.py
+msgid "The area you chose does not have the right shape. Choose it again."
+msgstr "Обрана ділянка має неправильну форму. Оберіть її ще раз."
+
+#: apps/media/crop.py
+msgid "This picture is too small. Choose one that is at least %(side)s pixels wide and high."
+msgstr "Це зображення занадто маленьке. Оберіть таке, ширина і висота якого щонайменше %(side)s пікселів."
+
+#: apps/media/crop.py
+msgid "The area you chose could not be used. Choose it again."
+msgstr "Обрану ділянку не вдалося використати. Оберіть її ще раз."
+
+#: apps/media/encode.py
+msgid "The file is larger than 10 MB. Choose a smaller photo."
+msgstr "Файл більший за 10 МБ. Оберіть меншу фотографію."
+
+#: apps/media/encode.py
+msgid "This image has too many pixels. Choose a smaller photo."
+msgstr "Це зображення має забагато пікселів. Оберіть меншу фотографію."
+
+#: apps/media/encode.py
+msgid "Use a JPEG, PNG or WebP photo."
+msgstr "Використовуйте фотографію у форматі JPEG, PNG або WebP."
+
+#: apps/media/encode.py
+msgid "We could not read this image. Choose a different photo."
+msgstr "Не вдалося прочитати це зображення. Оберіть іншу фотографію."
+
+#: apps/media/services.py
+msgid "Photos are not available yet."
+msgstr "Фотографії поки недоступні."
+
+#: apps/media/services.py
+msgid "You keep the most images we allow. Remove one to add another."
+msgstr "Ви вже додали найбільшу дозволену кількість зображень. Щоб додати нове, видаліть одне."
+
+#: apps/media/services.py
+msgid "You have sent a lot of images today. Try again tomorrow."
+msgstr "Сьогодні ви надіслали багато зображень. Спробуйте знову завтра."

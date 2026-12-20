@@ -1,0 +1,537 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/gethelp/forms.py
+msgid "What it helps with"
+msgstr "Чим допомагає"
+
+#: apps/gethelp/forms.py
+msgid "Name of the service"
+msgstr "Назва послуги"
+
+#: apps/gethelp/forms.py
+msgid "For example: Weekly food pantry."
+msgstr "Наприклад: щотижнева продовольча комора."
+
+#: apps/gethelp/forms.py
+msgid "What it offers"
+msgstr "Що пропонується"
+
+#: apps/gethelp/forms.py
+msgid "Two or three plain sentences."
+msgstr "Два-три прості речення."
+
+#: apps/gethelp/forms.py
+msgid "Who can use it"
+msgstr "Хто може скористатися"
+
+#: apps/gethelp/forms.py
+msgid "For example: Anyone who lives in the county."
+msgstr "Наприклад: будь-хто, хто живе в окрузі."
+
+#: apps/gethelp/forms.py
+msgid "Languages the service is offered in"
+msgstr "Мови, якими надається послуга"
+
+#: apps/gethelp/forms.py
+msgid "Accessibility"
+msgstr "Доступність"
+
+#: apps/gethelp/forms.py
+msgid "Phone number"
+msgstr "Номер телефону"
+
+#: apps/gethelp/forms.py
+msgid "With the area code."
+msgstr "З кодом міста."
+
+#: apps/gethelp/forms.py
+msgid "Email address"
+msgstr "Адреса електронної пошти"
+
+#: apps/gethelp/forms.py
+msgid "Web page of the service"
+msgstr "Веб-сторінка послуги"
+
+#: apps/gethelp/forms.py
+msgid "Starts with https://"
+msgstr "Починається з https://"
+
+#: apps/gethelp/forms.py
+msgid "Hours and how to come"
+msgstr "Години роботи та як дістатися"
+
+#: apps/gethelp/forms.py
+msgid "A few words, for example: Tuesdays 9 to 12, no appointment."
+msgstr "Кілька слів, наприклад: вівторки з 9 до 12, без запису."
+
+#: apps/gethelp/forms.py
+msgid "Choose one"
+msgstr "Оберіть один варіант"
+
+#: apps/gethelp/listing.py
+msgid "From the nonprofit's public sources, not checked by Better Volunteer."
+msgstr "З публічних джерел некомерційної організації, не перевірено Better Volunteer."
+
+#: apps/gethelp/listing.py
+msgid "Listed by the nonprofit, not checked by Better Volunteer."
+msgstr "Оголошено некомерційною організацією, не перевірено Better Volunteer."
+
+#: apps/gethelp/listing.py
+msgid "Not updated for a long time. Check before you go."
+msgstr "Давно не оновлювалося. Перевірте, перш ніж іти."
+
+#: apps/gethelp/manageviews.py
+msgid "Your service is saved."
+msgstr "Вашу послугу збережено."
+
+#: apps/gethelp/manageviews.py
+msgid "The service was removed."
+msgstr "Послугу видалено."
+
+#: apps/gethelp/models.py
+msgid "Listed by the nonprofit"
+msgstr "Розміщено неприбутковою організацією"
+
+#: apps/gethelp/models.py
+msgid "From its public sources"
+msgstr "З її публічних джерел"
+
+#: apps/gethelp/models.py
+msgid "Use a need from the list in data/gethelp.json."
+msgstr "Оберіть потребу зі списку в data/gethelp.json."
+
+#: apps/gethelp/models.py
+msgid "Use only the language keys of data/gethelp.json."
+msgstr "Використовуйте лише ключі мов з data/gethelp.json."
+
+#: apps/gethelp/models.py
+msgid "Use only the accessibility keys of data/gethelp.json."
+msgstr "Використовуйте лише ключі доступності з data/gethelp.json."
+
+#: apps/gethelp/models.py
+msgid "Add the address of the public source."
+msgstr "Додайте адресу публічного джерела."
+
+#: apps/gethelp/services.py
+msgid "Use at most %(n)s characters."
+msgstr "Використовуйте не більше %(n)s символів."
+
+#: apps/gethelp/services.py
+msgid "Choose what the service helps with."
+msgstr "Оберіть, з чим допомагає послуга."
+
+#: apps/gethelp/services.py
+msgid "Give the service a name."
+msgstr "Дайте послузі назву."
+
+#: apps/gethelp/services.py
+msgid "Say what the service offers."
+msgstr "Опишіть, що пропонує послуга."
+
+#: apps/gethelp/services.py
+msgid "Choose languages from the list."
+msgstr "Оберіть мови зі списку."
+
+#: apps/gethelp/services.py
+msgid "Choose accessibility marks from the list."
+msgstr "Оберіть позначки доступності зі списку."
+
+#: apps/gethelp/services.py
+msgid "Write a full phone number, with the area code."
+msgstr "Вкажіть повний номер телефону з кодом міста."
+
+#: apps/gethelp/services.py
+msgid "Write an email address that a person reads."
+msgstr "Вкажіть адресу електронної пошти, яку читає людина."
+
+#: apps/gethelp/services.py
+msgid "Write the address of a web page, for example https://example.org/help"
+msgstr "Вкажіть адресу вебсторінки, наприклад https://example.org/help"
+
+#: apps/gethelp/services.py
+msgid "Add at least one way to reach you: a phone number, an email address, a web page or a few words."
+msgstr "Додайте принаймні один спосіб зв’язку: номер телефону, адресу електронної пошти, вебсторінку або кілька слів."
+
+#: apps/gethelp/services.py
+msgid "Services cannot be listed on this page."
+msgstr "Послуги не можна розмістити на цій сторінці."
+
+#: apps/gethelp/services.py
+msgid "You can list services once your nonprofit is approved."
+msgstr "Ви зможете розміщувати послуги після схвалення вашої неприбуткової організації."
+
+#: apps/gethelp/services.py
+msgid "Only an owner or an admin can change the services."
+msgstr "Лише власник або адміністратор може змінювати послуги."
+
+#: apps/gethelp/services.py
+msgid "You already list a service with this name."
+msgstr "Ви вже маєте послугу з такою назвою."
+
+#: apps/gethelp/services.py
+msgid "You can list up to %(n)s services. Remove one to add another."
+msgstr "Можна розмістити до %(n)s послуг. Щоб додати іншу, видаліть одну."
+
+#: apps/gethelp/services.py
+msgid "That service is not on your list."
+msgstr "Цієї послуги немає у вашому списку."
+
+#: apps/gethelp/templates/gethelp/_crisis.html
+msgid "In a crisis, talk to someone now"
+msgstr "У кризовій ситуації поговоріть з кимось просто зараз"
+
+#: apps/gethelp/templates/gethelp/_crisis.html
+msgid "If someone is in immediate danger, call your local emergency number."
+msgstr "Якщо комусь загрожує безпосередня небезпека, телефонуйте на місцевий номер екстреної служби."
+
+#: apps/gethelp/templates/gethelp/_dash_link.html
+msgid "List your services"
+msgstr "Розмістіть свої послуги"
+
+#: apps/gethelp/templates/gethelp/_dash_link.html
+msgid "Services you list: %(total)s"
+msgstr "Послуг у вашому списку: %(total)s"
+
+#: apps/gethelp/templates/gethelp/_footer_link.html
+msgid "Get help"
+msgstr "Отримати допомогу"
+
+#: apps/gethelp/templates/gethelp/_listing.html
+msgid "Languages"
+msgstr "Мови"
+
+#: apps/gethelp/templates/gethelp/_listing.html
+msgid "How to reach them"
+msgstr "Як з ними зв’язатися"
+
+#: apps/gethelp/templates/gethelp/_listing.html
+msgid "Source"
+msgstr "Джерело"
+
+#: apps/gethelp/templates/gethelp/_listing.html
+msgid "Last updated %(day)s."
+msgstr "Востаннє оновлено %(day)s."
+
+#: apps/gethelp/templates/gethelp/_services.html
+msgid "Services"
+msgstr "Послуги"
+
+#: apps/gethelp/templates/gethelp/_services.html
+msgid "This nonprofit lists these in its own words. Better Volunteer does not check them, so call before you go."
+msgstr "Ця неприбуткова організація описує їх своїми словами. Better Volunteer їх не перевіряє, тож зателефонуйте, перш ніж іти."
+
+#: apps/gethelp/templates/gethelp/_services.html
+msgid "Look for other help near you"
+msgstr "Шукайте іншу допомогу поблизу"
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "Change a service"
+msgstr "Змінити послугу"
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "List a service"
+msgstr "Розмістити послугу"
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "Back to your services"
+msgstr "Назад до ваших послуг"
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "Write only what you want the public to read, in your own words. Never type a confidential address, such as a shelter's: say how people reach you instead."
+msgstr "Пишіть лише те, що хочете, щоб читали люди, своїми словами. Ніколи не вказуйте конфіденційну адресу, наприклад притулку: натомість напишіть, як люди можуть з вами зв’язатися."
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "Save"
+msgstr "Зберегти"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Services you list"
+msgstr "Послуги, які ви розміщуєте"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Back to the dashboard"
+msgstr "Назад до панелі керування"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "See how your public page looks"
+msgstr "Подивіться, як виглядає ваша публічна сторінка"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "People read these on your public page. Write them in your own words: Better Volunteer does not check them and says so beside each one."
+msgstr "Люди читають це на вашій публічній сторінці. Пишіть своїми словами: Better Volunteer це не перевіряє, і біля кожного запису про це зазначено."
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "They also appear in the Get help search."
+msgstr "Вони також з’являються в пошуку «Отримати допомогу»."
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Staff copied this from your public sources. Change it to make it your own words."
+msgstr "Співробітники скопіювали це з ваших публічних джерел. Змініть текст, щоб він був вашими словами."
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Staff hid it: the public does not see it."
+msgstr "Співробітники приховали це: громадськість цього не бачить."
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Change"
+msgstr "Змінити"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Remove"
+msgstr "Видалити"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "No service is listed yet"
+msgstr "Послуг ще немає"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Say what your nonprofit offers, who can use it and how to reach you."
+msgstr "Опишіть, що пропонує ваша неприбуткова організація, хто може нею скористатися і як з вами зв’язатися."
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Only owners and admins can change the services."
+msgstr "Лише власники та адміністратори можуть змінювати послуги."
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "You can list up to %(limit)s services."
+msgstr "Можна розмістити до %(limit)s послуг."
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Services that nonprofits list near you: food, housing, health care, legal help and more. Call before you go."
+msgstr "Послуги, які неприбуткові організації розміщують поблизу: харчування, житло, медична допомога, юридична допомога та інше. Зателефонуйте, перш ніж іти."
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Find services that nonprofits list near you. They write their own listings and Better Volunteer does not check them, so call before you go."
+msgstr "Знаходьте послуги, які неприбуткові організації розміщують поблизу. Вони самі пишуть оголошення, а Better Volunteer їх не перевіряє, тож зателефонуйте, перш ніж іти."
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "What do you need help with?"
+msgstr "З чим вам потрібна допомога?"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Anything"
+msgstr "Будь-що"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Where?"
+msgstr "Де?"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "All areas"
+msgstr "Усі райони"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Language and accessibility"
+msgstr "Мова та доступність"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Language"
+msgstr "Мова"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Any language"
+msgstr "Будь-яка мова"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Show services"
+msgstr "Показати послуги"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Other places"
+msgstr "Інші місця"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "No service is listed for this yet"
+msgstr "Для цього поки немає послуг"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Try another need or area, or leave the language and accessibility open."
+msgstr "Спробуйте іншу потребу чи район або залиште мову та доступність без вибору."
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Choose what you need to see the services nonprofits list near you."
+msgstr "Оберіть, що вам потрібно, щоб побачити послуги неприбуткових організацій поблизу."
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "%(total)s service is listed."
+msgid_plural "%(total)s services are listed."
+msgstr[0] "%(total)s послуга у списку."
+msgstr[1] "%(total)s послуги у списку."
+msgstr[2] "%(total)s послуг у списку."
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Showing the first %(shown)s. Choose a need, an area or a language to narrow the list."
+msgstr "Показано перші %(shown)s. Оберіть потребу, район чи мову, щоб звузити список."
+
+#: data/gethelp.json
+msgid "Food"
+msgstr "Харчування"
+
+#: data/gethelp.json
+msgid "Housing and shelter"
+msgstr "Житло та притулок"
+
+#: data/gethelp.json
+msgid "Health care"
+msgstr "Медична допомога"
+
+#: data/gethelp.json
+msgid "Mental health and counselling"
+msgstr "Психічне здоров’я та консультування"
+
+#: data/gethelp.json
+msgid "Legal help"
+msgstr "Юридична допомога"
+
+#: data/gethelp.json
+msgid "Money, bills and benefits"
+msgstr "Гроші, рахунки та пільги"
+
+#: data/gethelp.json
+msgid "Jobs and training"
+msgstr "Робота та навчання"
+
+#: data/gethelp.json
+msgid "Children and families"
+msgstr "Діти та сім’ї"
+
+#: data/gethelp.json
+msgid "Older adults"
+msgstr "Люди похилого віку"
+
+#: data/gethelp.json
+msgid "Disability support"
+msgstr "Підтримка людей з інвалідністю"
+
+#: data/gethelp.json
+msgid "Newcomers and refugees"
+msgstr "Новоприбулі та біженці"
+
+#: data/gethelp.json
+msgid "Safety and abuse"
+msgstr "Безпека та насильство"
+
+#: data/gethelp.json
+msgid "Learning and school help"
+msgstr "Навчання та допомога зі шкільними предметами"
+
+#: data/gethelp.json
+msgid "Clothing and household items"
+msgstr "Одяг і побутові речі"
+
+#: data/gethelp.json
+msgid "English"
+msgstr "Англійська"
+
+#: data/gethelp.json
+msgid "Spanish"
+msgstr "Іспанська"
+
+#: data/gethelp.json
+msgid "Hebrew"
+msgstr "Іврит"
+
+#: data/gethelp.json
+msgid "Arabic"
+msgstr "Арабська"
+
+#: data/gethelp.json
+msgid "Russian"
+msgstr "Російська"
+
+#: data/gethelp.json
+msgid "French"
+msgstr "Французька"
+
+#: data/gethelp.json
+msgid "Portuguese"
+msgstr "Португальська"
+
+#: data/gethelp.json
+msgid "Chinese"
+msgstr "Китайська"
+
+#: data/gethelp.json
+msgid "Hindi"
+msgstr "Гінді"
+
+#: data/gethelp.json
+msgid "Vietnamese"
+msgstr "В’єтнамська"
+
+#: data/gethelp.json
+msgid "Korean"
+msgstr "Корейська"
+
+#: data/gethelp.json
+msgid "Tagalog"
+msgstr "Тагальська"
+
+#: data/gethelp.json
+msgid "Haitian Creole"
+msgstr "Гаїтянська креольська"
+
+#: data/gethelp.json
+msgid "Amharic"
+msgstr "Амхарська"
+
+#: data/gethelp.json
+msgid "Ukrainian"
+msgstr "Українська"
+
+#: data/gethelp.json
+msgid "Yiddish"
+msgstr "Їдиш"
+
+#: data/gethelp.json
+msgid "Wheelchair accessible"
+msgstr "Доступно для людей на інвалідних візках"
+
+#: data/gethelp.json
+msgid "Sign language"
+msgstr "Жестова мова"
+
+#: data/gethelp.json
+msgid "Interpreter on request"
+msgstr "Перекладач за запитом"
+
+#: data/gethelp.json
+msgid "Large print or braille"
+msgstr "Великий друк або шрифт Брайля"
+
+#: data/gethelp.json
+msgid "Hearing loop"
+msgstr "Індукційна петля"
+
+#: data/gethelp.json
+msgid "Quiet or low-sensory space"
+msgstr "Тихий простір або простір з низьким сенсорним навантаженням"
+
+#: data/gethelp.json
+msgid "By phone or online"
+msgstr "Телефоном або онлайн"
+
+#: data/gethelp.json
+msgid "Near public transport"
+msgstr "Поблизу громадського транспорту"
+
+#: data/gethelp.json
+msgid "988 Suicide & Crisis Lifeline"
+msgstr "988 Suicide & Crisis Lifeline"
+
+#: data/gethelp.json
+msgid "Call or text 988 for support in a crisis."
+msgstr "Телефонуйте або надсилайте SMS на 988 для підтримки в кризовій ситуації."
+
+#: data/gethelp.json
+msgid "ERAN, emotional first aid"
+msgstr "ERAN, емоційна перша допомога"
+
+#: data/gethelp.json
+msgid "Call 1201 for emotional support in a crisis."
+msgstr "Телефонуйте на 1201 за емоційною підтримкою в кризовій ситуації."

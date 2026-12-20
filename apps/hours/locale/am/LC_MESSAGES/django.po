@@ -1,0 +1,990 @@
+#
+msgid ""
+msgstr ""
+"Language: am\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/hours/clock.py
+msgid "The clocks go forward on %(date)s, so %(time)s does not exist. Pick another time."
+msgstr "ሰዓቱ በ%(date)s ወደ ፊት ይሄዳል፣ ስለዚህ %(time)s የለም። ሌላ ሰዓት ይምረጡ።"
+
+#: apps/hours/clock.py
+msgid "Those hours have not happened yet."
+msgstr "እነዚህ ሰዓቶች ገና አልተፈጸሙም።"
+
+#: apps/hours/clock.py
+msgid "These hours overlap hours you already logged at %(org)s on %(date)s."
+msgstr "እነዚህ ሰዓቶች በ%(date)s በ%(org)s ቀድመው ካስመዘገቧቸው ሰዓቶች ጋር ይደራረባሉ።"
+
+#: apps/hours/corrected.py
+msgid "The hours this corrects are no longer verified."
+msgstr "ይህ የሚያስተካክለው ሰዓቶች ከአሁን በኋላ የተረጋገጡ አይደሉም።"
+
+#: apps/hours/corrected.py
+msgid "Replaced by the corrected hours."
+msgstr "በተስተካከሉት ሰዓቶች ተተክቷል።"
+
+#: apps/hours/edits.py
+msgid "not given"
+msgstr "አልተሰጠም"
+
+#: apps/hours/edits.py
+msgid "none"
+msgstr "ምንም"
+
+#: apps/hours/edits.py
+msgid "%(field)s: was %(old)s, now %(new)s"
+msgstr "%(field)s፡ የነበረው %(old)s፣ አሁን %(new)s"
+
+#: apps/hours/edits.py
+msgid "Date"
+msgstr "ቀን"
+
+#: apps/hours/edits.py
+msgid "Length"
+msgstr "ርዝመት"
+
+#: apps/hours/edits.py
+msgid "Time"
+msgstr "ጊዜ"
+
+#: apps/hours/edits.py
+msgid "Description"
+msgstr "መግለጫ"
+
+#: apps/hours/edits.py
+msgid "These are not your hours."
+msgstr "እነዚህ የእርስዎ ሰዓቶች አይደሉም።"
+
+#: apps/hours/edits.py
+msgid "Only hours that are still waiting can be edited. Verified hours can be corrected."
+msgstr "አሁንም በመጠባበቅ ላይ ያሉ ሰዓቶች ብቻ ሊስተካከሉ ይችላሉ። የተረጋገጡ ሰዓቶች ሊታረሙ ይችላሉ።"
+
+#: apps/hours/edits.py
+msgid "Hours from a check-in cannot be edited. Withdraw them and log them by hand."
+msgstr "ከመግቢያ የመጡ ሰዓቶች ሊስተካከሉ አይችሉም። ያንሷቸውና በእጅ ይመዝግቧቸው።"
+
+#: apps/hours/edits.py
+msgid "Nothing changed."
+msgstr "ምንም አልተለወጠም።"
+
+#: apps/hours/edits.py
+msgid "Only verified hours can be corrected. Waiting hours can be edited."
+msgstr "የተረጋገጡ ሰዓቶች ብቻ ሊታረሙ ይችላሉ። በመጠባበቅ ላይ ያሉ ሰዓቶች ሊስተካከሉ ይችላሉ።"
+
+#: apps/hours/edits.py
+msgid "A correction of these hours is already waiting for the team."
+msgstr "የእነዚህ ሰዓቶች እርማት ለቡድኑ አስቀድሞ እየተጠበቀ ነው።"
+
+#: apps/hours/edits.py
+msgid "Asks to correct the hours of %(date)s."
+msgstr "የ%(date)s ሰዓቶችን እንዲታረሙ ይጠይቃል።"
+
+#: apps/hours/forms.py
+msgid "Nonprofit"
+msgstr "ለትርፍ ያልተቋቋመ ድርጅት"
+
+#: apps/hours/forms.py
+msgid "Choose a nonprofit"
+msgstr "ድርጅት ይምረጡ"
+
+#: apps/hours/forms.py
+msgid "What did you do?"
+msgstr "ምን ሠሩ?"
+
+#: apps/hours/forms.py
+msgid "A few words help the organization recognise your hours."
+msgstr "ጥቂት ቃላት ድርጅቱ ሰዓቶችዎን እንዲገነዘብ ይረዳሉ።"
+
+#: apps/hours/forms.py
+msgid "Start"
+msgstr "መጀመሪያ"
+
+#: apps/hours/forms.py
+msgid "End"
+msgstr "መጨረሻ"
+
+#: apps/hours/forms.py
+msgid "An end at or before the start counts as the next day. One entry is 15 minutes to 12 hours."
+msgstr "መጨረሻው ከመጀመሪያው በፊት ወይም ከእሱ ጋር እኩል ከሆነ እንደ ቀጣዩ ቀን ይቆጠራል። አንድ ግቤት ከ15 ደቂቃ እስከ 12 ሰዓት ነው።"
+
+#: apps/hours/forms.py
+msgid "Times are on the nonprofit's clock (%(zone)s)."
+msgstr "ሰዓቶቹ በድርጅቱ ሰዓት (%(zone)s) ላይ ናቸው።"
+
+#: apps/hours/forms.py
+msgid "How long?"
+msgstr "ለምን ያህል ጊዜ?"
+
+#: apps/hours/forms.py
+msgid "Send to the team when it joins"
+msgstr "ድርጅቱ ሲቀላቀል ለቡድኑ ላክ"
+
+#: apps/hours/forms.py
+msgid "When this nonprofit joins Better Volunteer, your name and these hours go once to its team to verify. Untick to keep them private until you send them yourself."
+msgstr "ይህ ድርጅት Better Volunteer ን ሲቀላቀል ስምዎና እነዚህ ሰዓቶች ለማረጋገጥ ለቡድኑ አንድ ጊዜ ይላካሉ። እራስዎ እስኪልኩ ድረስ በግል እንዲቆዩ ምልክቱን ያንሱ።"
+
+#: apps/hours/history.py
+msgid "Only verified hours can be corrected."
+msgstr "የተረጋገጡ ሰዓቶች ብቻ ሊታረሙ ይችላሉ።"
+
+#: apps/hours/history.py
+msgid "Only hours that are still waiting can be edited."
+msgstr "አሁንም በመጠባበቅ ላይ ያሉ ሰዓቶች ብቻ ሊስተካከሉ ይችላሉ።"
+
+#: apps/hours/history.py
+msgid "Your correction is waiting for the team. These hours keep counting until it is verified."
+msgstr "ማስተካከያዎ ለቡድኑ እየተጠበቀ ነው። እስኪረጋገጥ ድረስ እነዚህ ሰዓቶች መቆጠራቸውን ይቀጥላሉ።"
+
+#: apps/hours/history.py
+msgid "Your hours are changed. The old values stay in the history."
+msgstr "ሰዓቶችዎ ተለውጠዋል። የቀድሞዎቹ እሴቶች በታሪኩ ውስጥ ይቆያሉ።"
+
+#: apps/hours/models.py
+msgid "Waiting"
+msgstr "በመጠባበቅ ላይ"
+
+#: apps/hours/models.py
+msgid "Verified"
+msgstr "ተረጋግጧል"
+
+#: apps/hours/models.py
+msgid "Declined"
+msgstr "ውድቅ ተደርጓል"
+
+#: apps/hours/models.py
+msgid "Withdrawn"
+msgstr "ተሰርዟል"
+
+#: apps/hours/models.py
+msgid "Corrected"
+msgstr "ተስተካክሏል"
+
+#: apps/hours/models.py
+msgid "Logged by hand"
+msgstr "በእጅ የተመዘገበ"
+
+#: apps/hours/models.py
+msgid "Checked in by location"
+msgstr "በቦታ ላይ በመግባት የተመዘገበ"
+
+#: apps/hours/models.py
+msgid "Checked in by QR code"
+msgstr "በQR ኮድ የተመዘገበ"
+
+#: apps/hours/models.py
+msgid "Checked in by the team"
+msgstr "በቡድኑ የተመዘገበ"
+
+#: apps/hours/models.py
+msgid "Entered from the paper sheet"
+msgstr "ከወረቀት ሉህ የገባ"
+
+#: apps/hours/models.py
+msgid "Inside the venue radius at check-in and at check-out"
+msgstr "በመግቢያና በመውጫ ጊዜ በቦታው ራዲየስ ውስጥ"
+
+#: apps/hours/models.py
+msgid "Scanned the venue's code, and inside the radius at check-in and check-out"
+msgstr "የቦታውን ኮድ ስካን አድርጓል፣ እና በመግቢያና በመውጫ ጊዜ በራዲየስ ውስጥ"
+
+#: apps/hours/models.py
+msgid "Inside the venue radius for the whole time, from a clean check-in (position readings)"
+msgstr "ከንጹህ መግቢያ ጀምሮ ሙሉ ጊዜው በቦታው ራዲየስ ውስጥ (የቦታ ንባቦች)"
+
+#: apps/hours/models.py
+msgid "Check-out missed; ended at the last position reading inside the venue radius"
+msgstr "መውጫ አልተመዘገበም፤ በቦታው ራዲየስ ውስጥ ባለው የመጨረሻው የቦታ ንባብ ላይ ተጠናቀቀ"
+
+#: apps/hours/models.py
+msgid "Submitted"
+msgstr "ቀርቧል"
+
+#: apps/hours/models.py
+msgid "Flagged for review"
+msgstr "ለመገምገም ምልክት ተደርጎበታል"
+
+#: apps/hours/models.py
+msgid "Edited"
+msgstr "ተስተካክሏል"
+
+#: apps/hours/models.py
+msgid "Asked to correct"
+msgstr "እንዲስተካከል ተጠይቋል"
+
+#: apps/hours/models.py
+msgid "Self-reported"
+msgstr "በራስ የተመዘገበ"
+
+#: apps/hours/models.py
+msgid "Sent for verification"
+msgstr "ለማረጋገጥ ተልኳል"
+
+#: apps/hours/mydownload.py
+msgid "Volunteer day"
+msgstr "የበጎ ፈቃድ ቀን"
+
+#: apps/hours/mydownload.py
+msgid "Minutes"
+msgstr "ደቂቃዎች"
+
+#: apps/hours/mydownload.py
+msgid "Hours"
+msgstr "ሰዓቶች"
+
+#: apps/hours/mydownload.py
+msgid "Total"
+msgstr "ጠቅላላ"
+
+#: apps/hours/report.py
+msgid "Choose a first and a last date."
+msgstr "የመጀመሪያና የመጨረሻ ቀን ይምረጡ።"
+
+#: apps/hours/report.py
+msgid "The last date comes before the first."
+msgstr "የመጨረሻው ቀን ከመጀመሪያው ቀደም ብሎ ነው።"
+
+#: apps/hours/report.py
+msgid "A report covers at most a year."
+msgstr "ሪፖርት ቢበዛ የአንድ ዓመት ጊዜን ይሸፍናል።"
+
+#: apps/hours/report.py
+msgid "Volunteer"
+msgstr "በጎ ፈቃደኛ"
+
+#: apps/hours/selfreport.py
+msgid "This nonprofit is not in the official register."
+msgstr "ይህ ድርጅት በይፋዊው መዝገብ ውስጥ የለም።"
+
+#: apps/hours/selfreport.py
+msgid "This nonprofit has joined Better Volunteer. Log your hours with it instead."
+msgstr "ይህ ድርጅት Better Volunteer ን ተቀላቅሏል። በምትኩ ሰዓቶችዎን ከእሱ ጋር ይመዝግቡ።"
+
+#: apps/hours/selfreport.py
+msgid "You already noted exactly these hours."
+msgstr "እነዚህን ሰዓቶች አስቀድመው ጽፈዋል።"
+
+#: apps/hours/selfreport.py
+msgid "A day has room for at most %(time)s of volunteering, and you have logged %(done)s."
+msgstr "አንድ ቀን ቢበዛ %(time)s የበጎ ፈቃድ ሥራ ሊይዝ ይችላል፤ እርስዎ ደግሞ %(done)s መዝግበዋል።"
+
+#: apps/hours/selfreport.py
+msgid "Too many of your notes are waiting. Please withdraw some first."
+msgstr "የማስታወሻዎችዎ ብዛት በመጠባበቅ ላይ ነው። እባክዎ መጀመሪያ አንዳንዶቹን ያንሱ።"
+
+#: apps/hours/selfreport.py
+msgid "Only hours that are still unsent can be withdrawn."
+msgstr "አሁንም ያልተላኩ ሰዓቶች ብቻ ሊነሱ ይችላሉ።"
+
+#: apps/hours/selfreport.py
+msgid "Only hours that are still unsent can be sent."
+msgstr "አሁንም ያልተላኩ ሰዓቶች ብቻ ሊላኩ ይችላሉ።"
+
+#: apps/hours/selfreport.py
+msgid "This nonprofit has not joined Better Volunteer yet, so nobody can verify these hours."
+msgstr "ይህ ድርጅት እስካሁን Better Volunteer ን አልተቀላቀለም፤ ስለዚህ ማንም እነዚህን ሰዓቶች ማረጋገጥ አይችልም።"
+
+#: apps/hours/selfreport.py
+msgid "I volunteer with %(name)s. Please claim its page on Better Volunteer so you can verify my volunteer hours: %(url)s"
+msgstr "በ%(name)s ውስጥ በጎ ፈቃደኛ ሆኜ እሠራለሁ። የበጎ ፈቃድ ሰዓቶቼን እንድታረጋግጡ በ Better Volunteer ላይ ገጻቸውን እንዲይዙ እባክዎ፦ %(url)s"
+
+#: apps/hours/services.py
+msgid "%(hours)d h"
+msgstr "%(hours)d ሰ"
+
+#: apps/hours/services.py
+msgid "%(minutes)d min"
+msgstr "%(minutes)d ደቂቃ"
+
+#: apps/hours/services.py
+msgid "%(hours)d h %(minutes)d min"
+msgstr "%(hours)d ሰ %(minutes)d ደቂቃ"
+
+#: apps/hours/services.py
+msgid "Hours can only be logged for days that have started."
+msgstr "ሰዓቶች ሊመዘገቡ የሚችሉት የጀመሩ ቀናት ብቻ ነው።"
+
+#: apps/hours/services.py
+msgid "Hours older than %(days)d days cannot be logged. Ask the organization to help."
+msgstr "ከ%(days)d ቀናት በላይ የቆዩ ሰዓቶች ሊመዘገቡ አይችሉም። ድርጅቱን ለእርዳታ ይጠይቁ።"
+
+#: apps/hours/services.py
+msgid "Log at least %(time)s."
+msgstr "ቢያንስ %(time)s ይመዝግቡ።"
+
+#: apps/hours/services.py
+msgid "One entry can be at most %(time)s. Log long days as separate entries."
+msgstr "አንድ ግቤት ቢበዛ %(time)s ሊሆን ይችላል። ረዥም ቀናትን በተለየ ግቤቶች ይመዝግቡ።"
+
+#: apps/hours/services.py
+msgid "You can only log hours for a volunteer day you joined."
+msgstr "ለተቀላቀሉበት የበጎ ፈቃድ ቀን ብቻ ሰዓቶችን መመዝገብ ይችላሉ።"
+
+#: apps/hours/services.py
+msgid "Hours can only be logged for a volunteer day that took place."
+msgstr "ሰዓቶች ሊመዘገቡ የሚችሉት የተካሄደ የበጎ ፈቃድ ቀን ብቻ ነው።"
+
+#: apps/hours/services.py
+msgid "The date is not the date of that volunteer day."
+msgstr "ቀኑ የዚያ የበጎ ፈቃድ ቀን አይደለም።"
+
+#: apps/hours/services.py
+msgid "That volunteer day lasted %(time)s, so you cannot log more than that for it."
+msgstr "ያ የበጎ ፈቃድ ቀን %(time)s ቆየ፤ ስለዚህ ለእሱ ከዚያ በላይ መመዝገብ አይችሉም።"
+
+#: apps/hours/services.py
+msgid "This organization is not taking hours yet."
+msgstr "ይህ ድርጅት እስካሁን ሰዓቶችን አይቀበልም።"
+
+#: apps/hours/services.py
+msgid "You already logged hours for that volunteer day."
+msgstr "ለዚያ የበጎ ፈቃድ ቀን ሰዓቶችን አስቀድመው መዝግበዋል።"
+
+#: apps/hours/services.py
+msgid "You already logged exactly these hours."
+msgstr "እነዚህን ሰዓቶች አስቀድመው መዝግበዋል።"
+
+#: apps/hours/services.py
+msgid "Too many of your hours are waiting. Please wait for them to be decided."
+msgstr "የሰዓቶችዎ ብዛት በመጠባበቅ ላይ ነው። እባክዎ እስኪወሰኑ ይጠብቁ።"
+
+#: apps/hours/services.py
+msgid "Noted before the nonprofit joined."
+msgstr "ድርጅቱ ከመቀላቀሉ በፊት ተመዝግቧል።"
+
+#: apps/hours/services.py
+msgid "Only hours that are still waiting can be withdrawn."
+msgstr "በመጠባበቅ ላይ ያሉ ሰዓቶች ብቻ ሊሰረዙ ይችላሉ።"
+
+#: apps/hours/services.py
+msgid "These hours belong to another organization."
+msgstr "እነዚህ ሰዓቶች የሌላ ድርጅት ናቸው።"
+
+#: apps/hours/services.py
+msgid "Only owners, admins and coordinators can verify hours."
+msgstr "ሰዓቶችን ማረጋገጥ የሚችሉት ባለቤቶች፣ አስተዳዳሪዎችና አስተባባሪዎች ብቻ ናቸው።"
+
+#: apps/hours/services.py
+msgid "You cannot decide your own hours. Another person on the team must."
+msgstr "የራስዎን ሰዓቶች መወሰን አይችሉም። በቡድኑ ውስጥ ሌላ ሰው መወሰን አለበት።"
+
+#: apps/hours/services.py
+msgid "These hours were already decided."
+msgstr "እነዚህ ሰዓቶች አስቀድመው ተወስነዋል።"
+
+#: apps/hours/services.py
+msgid "Say why you are declining, so the volunteer knows what to fix."
+msgstr "ለምን እንደማይቀበሉ ይግለጹ፤ በጎ ፈቃደኛው ምን ማስተካከል እንዳለበት እንዲያውቅ።"
+
+#: apps/hours/teamentry.py
+msgid "a team member"
+msgstr "የቡድን አባል"
+
+#: apps/hours/teamentry.py
+msgid "Entered from the paper sheet by %(name)s."
+msgstr "በ%(name)s ከወረቀት ሉህ የገባ።"
+
+#: apps/hours/teamentry.py
+msgid "Entered at the team's check-in screen by %(name)s."
+msgstr "በ%(name)s በቡድኑ የመግቢያ ማያ ገጽ የገባ።"
+
+#: apps/hours/teamentry.py
+msgid "This volunteer day belongs to another organization."
+msgstr "ይህ የበጎ ፈቃድ ቀን የሌላ ድርጅት ነው።"
+
+#: apps/hours/teamentry.py
+msgid "This person did not join the volunteer day."
+msgstr "ይህ ሰው ለበጎ ፈቃድ ቀኑ አልተቀላቀለም።"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "A correction is waiting for the team. These hours keep counting until it is verified."
+msgstr "ማስተካከያ ለቡድኑ እየተጠበቀ ነው። እስኪረጋገጥ ድረስ እነዚህ ሰዓቶች መቆጠራቸውን ይቀጥላሉ።"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Edit"
+msgstr "አርትዕ"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Ask to correct"
+msgstr "እንዲስተካከል ጠይቅ"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "History"
+msgstr "ታሪክ"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Withdraw these hours"
+msgstr "እነዚህን ሰዓቶች ሰርዝ"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Asks to correct your hours of %(date)s"
+msgstr "የ%(date)s ሰዓቶችዎን እንዲታረሙ ይጠይቃል"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Correction of your hours of %(date)s"
+msgstr "የ%(date)s ሰዓቶችዎ እርማት"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Noted on %(date)s"
+msgstr "በ%(date)s የተመዘገበ"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "automatically on %(date)s"
+msgstr "በ%(date)s በራስ-ሰር"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "by %(name)s on %(date)s"
+msgstr "በ%(name)s በ%(date)s"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "%(name)s wrote: %(note)s"
+msgstr "%(name)s ጽፈዋል፡ %(note)s"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "A team member"
+msgstr "የቡድን አባል"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Find the nonprofit you volunteered with. Nonprofits in the official registers are listed even when they have not joined Better Volunteer: note your hours there and they go to the team when it joins."
+msgstr "የበጎ ፈቃድ ሥራ የሠሩበትን ድርጅት ያግኙ። በይፋዊ መዝገቦች ውስጥ ያሉ ድርጅቶች ባይቀላቀሉም ተዘርዝረዋል፦ ሰዓቶችዎን እዚያ ይመዝግቡ፤ ቡድኑ ሲቀላቀል ይደርሳሉ።"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Name in English or Hebrew, or register number"
+msgstr "በእንግሊዝኛ ወይም በዕብራይስጥ ስም፣ ወይም የመዝገብ ቁጥር"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Type at least three letters of the name, or the whole number."
+msgstr "ይጻፉ ቢያንስ ሦስት የስሙ ፊደላት፣ ወይም ሙሉውን ቁጥር።"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Search"
+msgstr "ፈልግ"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Type at least three letters, or the whole register number."
+msgstr "ቢያንስ ሦስት ፊደላት ወይም ሙሉውን የመዝገብ ቁጥር ይጻፉ።"
+
+#: apps/hours/templates/hours/_find.html
+msgid "That search took too long. Try more of the name, or the register number."
+msgstr "ያ ፍለጋ በጣም ረዘመ። ተጨማሪ የስሙን ክፍል ወይም የመዝገብ ቁጥሩን ይሞክሩ።"
+
+#: apps/hours/templates/hours/_find.html
+msgid "On Better Volunteer"
+msgstr "በ Better Volunteer ላይ"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Log hours here"
+msgstr "ሰዓቶችን እዚህ ይመዝግቡ"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Not on Better Volunteer yet"
+msgstr "እስካሁን በ Better Volunteer ላይ አይደለም"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Note hours here"
+msgstr "ሰዓቶችን እዚህ ይጻፉ"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Some results are left out. Add more of the name to narrow the list."
+msgstr "አንዳንድ ውጤቶች ተትተዋል። ዝርዝሩን ለማጥበብ ተጨማሪ የስሙን ክፍል ይጨምሩ።"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Nothing found"
+msgstr "ምንም አልተገኘም"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Check the spelling, or try a shorter part of the name or the register number. A nonprofit that is in no register can register by hand, and once it is approved you can log hours with it."
+msgstr "ፊደሉን ያረጋግጡ፣ ወይም አጭር የስሙን ክፍል ወይም የመዝገብ ቁጥሩን ይሞክሩ። በማንኛውም መዝገብ ውስጥ የሌለ ድርጅት በእጅ መመዝገብ ይችላል፤ ከጸደቀ በኋላ ከእሱ ጋር ሰዓቶችን መመዝገብ ይችላሉ።"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Find your nonprofit in the registers"
+msgstr "ድርጅትዎን በመዝገቦቹ ውስጥ ያግኙ"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Where you logged hours before"
+msgstr "ከዚህ በፊት ሰዓቶችን የመዘገቡበት"
+
+#: apps/hours/templates/hours/_noted.html
+msgid "Self-reported, counts toward nothing yet"
+msgstr "በራስ የተመዘገበ፣ እስካሁን ምንም አይቆጠርም"
+
+#: apps/hours/templates/hours/_noted.html
+msgid "It goes to the team when the nonprofit joins."
+msgstr "ድርጅቱ ሲቀላቀል ወደ ቡድኑ ይሄዳል።"
+
+#: apps/hours/templates/hours/_noted.html
+msgid "This nonprofit has joined. These hours were meant to go to its team but have not been sent yet; send them so a team member can verify them."
+msgstr "ይህ ድርጅት ተቀላቅሏል። እነዚህ ሰዓቶች ወደ ቡድኑ እንዲሄዱ ታስቦ ነበር፤ ነገር ግን እስካሁን አልተላኩም። የቡድን አባል እንዲያረጋግጣቸው ይላኩ።"
+
+#: apps/hours/templates/hours/_noted.html
+msgid "This nonprofit has joined. Send these hours so a team member can verify them."
+msgstr "ይህ ድርጅት ተቀላቅሏል። የቡድን አባል እንዲያረጋግጣቸው እነዚህን ሰዓቶች ይላኩ።"
+
+#: apps/hours/templates/hours/_noted.html
+msgid "Send for verification"
+msgstr "ለማረጋገጥ ላክ"
+
+#: apps/hours/templates/hours/_noted.html
+msgid "A claim for this nonprofit is waiting for review."
+msgstr "ለዚህ ድርጅት የቀረበ ጥያቄ ለግምገማ በመጠባበቅ ላይ ነው።"
+
+#: apps/hours/templates/hours/_noted.html
+msgid "Invite its coordinator"
+msgstr "አስተባባሪውን ይጋብዙ"
+
+#: apps/hours/templates/hours/_noted.html
+msgid "%(name)s has joined, but these hours are still waiting here:"
+msgstr "%(name)s ተቀላቅሏል፣ ነገር ግን እነዚህ ሰዓቶች እዚህ አሁንም በመጠባበቅ ላይ ናቸው፦"
+
+#: apps/hours/templates/hours/_queue_entry.html
+msgid "Asks to correct verified hours"
+msgstr "የተረጋገጡ ሰዓቶችን ማስተካከል ይጠይቃል"
+
+#: apps/hours/templates/hours/_queue_entry.html
+msgid "These are your hours. Another team member must decide them."
+msgstr "እነዚህ የእርስዎ ሰዓቶች ናቸው። ሌላ የቡድን አባል ይወስናቸዋል።"
+
+#: apps/hours/templates/hours/_queue_entry.html
+msgid "Verify"
+msgstr "አረጋግጥ"
+
+#: apps/hours/templates/hours/_queue_entry.html
+msgid "Details or decline"
+msgstr "ዝርዝር ወይም ውድቅ አድርግ"
+
+#: apps/hours/templates/hours/change.html
+msgid "Edit hours"
+msgstr "ሰዓቶችን አርም"
+
+#: apps/hours/templates/hours/change.html
+msgid "Ask to correct these hours"
+msgstr "እነዚህን ሰዓቶች እንዲስተካከሉ ጠይቅ"
+
+#: apps/hours/templates/hours/change.html
+msgid "Edit these hours"
+msgstr "እነዚህን ሰዓቶች አርም"
+
+#: apps/hours/templates/hours/change.html
+msgid "Your verified hours keep counting until a team member verifies the new values. If the team declines, they stay as they are. Nothing is lost: both versions stay in the history."
+msgstr "የተረጋገጡ ሰዓቶችዎ አዲሶቹ እሴቶች በቡድን አባል እስኪረጋገጡ ድረስ መቆጠራቸውን ይቀጥላሉ። ቡድኑ ውድቅ ካደረገው እንዳሉ ይቆያሉ። ምንም አይጠፋም፤ ሁለቱም ቅጂዎች በታሪኩ ውስጥ ይቀመጣሉ።"
+
+#: apps/hours/templates/hours/change.html
+msgid "Each change you save is kept in the history with its old and new value, and your hours keep waiting for a team member."
+msgstr "ያስቀመጡት እያንዳንዱ ለውጥ ከቀድሞውና ከአዲሱ እሴቱ ጋር በታሪኩ ውስጥ ይቀመጣል፤ ሰዓቶችዎም በቡድን አባል እስኪወሰኑ ድረስ በመጠባበቅ ላይ ይቆያሉ።"
+
+#: apps/hours/templates/hours/change.html
+msgid "Send the correction"
+msgstr "እርማቱን ላክ"
+
+#: apps/hours/templates/hours/change.html
+msgid "Save changes"
+msgstr "ለውጦችን አስቀምጥ"
+
+#: apps/hours/templates/hours/change.html
+msgid "Back without saving"
+msgstr "ሳያስቀምጡ ተመለስ"
+
+#: apps/hours/templates/hours/detail.html
+msgid "See those hours"
+msgstr "እነዚያን ሰዓቶች ይመልከቱ"
+
+#: apps/hours/templates/hours/detail.html
+msgid "A correction of these hours is waiting for the team. These hours keep counting until it is verified."
+msgstr "የእነዚህ ሰዓቶች እርማት ለቡድኑ በመጠባበቅ ላይ ነው። እስኪረጋገጥ ድረስ እነዚህ ሰዓቶች መቆጠራቸውን ይቀጥላሉ።"
+
+#: apps/hours/templates/hours/detail.html
+msgid "See the correction"
+msgstr "እርማቱን ይመልከቱ"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Details"
+msgstr "ዝርዝሮች"
+
+#: apps/hours/templates/hours/detail.html
+msgid "What you did"
+msgstr "ያደረጉት"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Source"
+msgstr "ምንጭ"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Noted"
+msgstr "የተመዘገበ"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Status"
+msgstr "ሁኔታ"
+
+#: apps/hours/templates/hours/detail.html
+msgid "You"
+msgstr "እርስዎ"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Automatic check"
+msgstr "ራስ-ሰር ማረጋገጫ"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Corrections"
+msgstr "እርማቶች"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Back to my hours"
+msgstr "ወደ ሰዓቶቼ ተመለስ"
+
+#: apps/hours/templates/hours/detail.html
+msgid "This asks to correct your verified hours of %(date)s. Those keep counting until a team member verifies this correction."
+msgstr "ይህ የ%(date)s የተረጋገጡ ሰዓቶችዎን እንዲታረሙ ይጠይቃል። እነዚህ ይህ እርማት በቡድን አባል እስኪረጋገጥ ድረስ መቆጠራቸውን ይቀጥላሉ።"
+
+#: apps/hours/templates/hours/detail.html
+msgid "This correction was verified. It replaced your hours of %(date)s, which stay in the history."
+msgstr "ይህ እርማት ተረጋግጧል። የ%(date)s ሰዓቶችዎን ተክቷል፤ እነዚያ በታሪኩ ውስጥ ይቆያሉ።"
+
+#: apps/hours/templates/hours/detail.html
+msgid "This was a request to correct your hours of %(date)s. Those hours stand as they were."
+msgstr "ይህ የ%(date)s ሰዓቶችዎን እንዲታረሙ የቀረበ ጥያቄ ነበር። እነዚያ ሰዓቶች እንደነበሩ ይቆማሉ።"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Noted on %(date)s, before this nonprofit joined"
+msgstr "ድርጅቱ ከመቀላቀሉ በፊት በ%(date)s የተመዘገበ"
+
+#: apps/hours/templates/hours/mine.html
+msgid "My hours"
+msgstr "ሰዓቶቼ"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Hours count toward your totals once the nonprofit you helped verifies them."
+msgstr "ሰዓቶች በጠቅላላ ድምራችሁ ላይ የሚቆጠሩት እርስዎ ያገዙት ድርጅት ካረጋገጣቸው በኋላ ነው።"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Log hours"
+msgstr "ሰዓቶችን መዝግብ"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Totals"
+msgstr "ጠቅላላ"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Verified hours"
+msgstr "የተረጋገጡ ሰዓቶች"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Waiting for verification"
+msgstr "ማረጋገጫ በመጠባበቅ ላይ"
+
+#: apps/hours/templates/hours/mine.html
+msgid "These count once a team member verifies them."
+msgstr "የቡድን አባል ካረጋገጣቸው በኋላ ይቆጠራሉ።"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Download my verified hours (spreadsheet file)"
+msgstr "የተረጋገጡ ሰዓቶቼን አውርድ (የተመን ሉህ ፋይል)"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Volunteer days waiting for your hours"
+msgstr "ሰዓቶቻችሁን የሚጠብቁ የበጎ ፈቃድ ቀናት"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Log hours for this day"
+msgstr "ለዚህ ቀን ሰዓቶችን ይመዝግቡ"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Not counted"
+msgstr "አይቆጠርም"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Pages of earlier hours"
+msgstr "የቀድሞ ሰዓቶች ገጾች"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Self-reported at nonprofits that have not joined"
+msgstr "ያልተቀላቀሉ ድርጅቶች ላይ በራስ የተመዘገቡ"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Only you can see these. They count toward nothing (your level, Active status or benefits) until the nonprofit joins and a team member verifies them."
+msgstr "እነዚህን እርስዎ ብቻ ያያሉ። ድርጅቱ እስኪቀላቀልና የቡድን አባል እስኪያረጋግጣቸው ድረስ (ደረጃዎ፣ ንቁ ሁኔታዎ ወይም ጥቅሞችዎ) ምንም አይቆጠሩም።"
+
+#: apps/hours/templates/hours/mine.html
+msgid "No hours yet"
+msgstr "ገና ሰዓቶች የሉም"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Log the hours you gave, or find a volunteer day to join. Verified hours start your climb through the levels."
+msgstr "የሰጡትን ሰዓቶች ይመዝግቡ ወይም ለመቀላቀል የበጎ ፈቃድ ቀን ያግኙ። የተረጋገጡ ሰዓቶች በደረጃዎቹ ውስጥ ያለዎትን እድገት ይጀምራሉ።"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Find a volunteer day"
+msgstr "የበጎ ፈቃደኝነት ቀን ፈልግ"
+
+#: apps/hours/templates/hours/mine.html
+msgid "With %(count)s nonprofit"
+msgid_plural "With %(count)s nonprofits"
+msgstr[0] "ከ%(count)s ድርጅት ጋር"
+msgstr[1] "ከ%(count)s ድርጅቶች ጋር"
+
+#: apps/hours/templates/hours/new.html
+msgid "Your hours wait for a team member of the nonprofit to verify them. Verified hours count toward your totals."
+msgstr "ሰዓቶችዎ የድርጅቱ የቡድን አባል እስኪያረጋግጣቸው ድረስ ይጠብቃሉ። የተረጋገጡ ሰዓቶች በጠቅላላ ድምራችሁ ላይ ይቆጠራሉ።"
+
+#: apps/hours/templates/hours/new.html
+msgid "Choose a different nonprofit"
+msgstr "ሌላ ድርጅት ይምረጡ"
+
+#: apps/hours/templates/hours/new.html
+msgid "Log these hours"
+msgstr "እነዚህን ሰዓቶች ይመዝግቡ"
+
+#: apps/hours/templates/hours/new.html
+msgid "You did not check out. Your last position reading inside the venue was at %(time)s, so the times below end there. Hours that end within a few minutes of it are verified at once; change the end and the team decides."
+msgstr "መውጫ አላስመዘገቡም። በቦታው ውስጥ የመጨረሻው የቦታ ንባብዎ በ%(time)s ነበር፤ ስለዚህ ከታች ያሉት ጊዜያት እዚያ ያበቃሉ። በደቂቃዎች ውስጥ የሚያበቁ ሰዓቶች ወዲያውኑ ይረጋገጣሉ፤ መጨረሻውን ይቀይሩ፤ ቡድኑ ይወስናል።"
+
+#: apps/hours/templates/hours/note.html
+msgid "Note your hours"
+msgstr "ሰዓቶችዎን ያስታውሱ"
+
+#: apps/hours/templates/hours/note.html
+msgid "A claim is waiting for review"
+msgstr "አንድ ጥያቄ ግምገማ በመጠባበቅ ላይ ነው"
+
+#: apps/hours/templates/hours/note.html
+msgid "Unclaimed"
+msgstr "ያልተጠየቀ"
+
+#: apps/hours/templates/hours/note.html
+msgid "About this nonprofit"
+msgstr "ስለዚህ ድርጅት"
+
+#: apps/hours/templates/hours/note.html
+msgid "This nonprofit is listed from the official register and has not joined Better Volunteer, so nobody there can verify your hours yet. Note them here. Only you can see them, and they count toward nothing (your level, Active status or benefits) until the nonprofit joins and a team member verifies them."
+msgstr "ይህ ድርጅት ከይፋዊው መዝገብ የተዘረዘረ ነው፤ Better Volunteer ን ስላልተቀላቀለ እዚያ ያለ ማንም ሰዓቶችዎን እስካሁን ማረጋገጥ አይችልም። እዚህ ያስታውሷቸው። እርስዎ ብቻ ያያሉ፤ ድርጅቱ እስኪቀላቀልና የቡድን አባል እስኪያረጋግጣቸው ድረስ (ደረጃዎ፣ ንቁ ሁኔታዎ ወይም ጥቅሞችዎ) ምንም አይቆጠሩም።"
+
+#: apps/hours/templates/hours/note.html
+msgid "Note these hours"
+msgstr "እነዚህን ሰዓቶች ያስታውሱ"
+
+#: apps/hours/templates/hours/note.html
+msgid "Invite your coordinator"
+msgstr "አስተባባሪዎን ይጋብዙ"
+
+#: apps/hours/templates/hours/note.html
+msgid "Only the nonprofit's own team can verify your hours. Send its coordinator the link to this nonprofit's page so they can claim it."
+msgstr "ሰዓቶችዎን ማረጋገጥ የሚችለው የድርጅቱ ራሱ ቡድን ብቻ ነው። ይህን ድርጅት ገጽ እንዲይዝ አገናኙን ለአስተባባሪው ይላኩ።"
+
+#: apps/hours/templates/hours/note.html
+msgid "Link to send"
+msgstr "የሚላክ አገናኝ"
+
+#: apps/hours/templates/hours/note.html
+msgid "Send by WhatsApp"
+msgstr "በWhatsApp ላክ"
+
+#: apps/hours/templates/hours/note.html
+msgid "Send a text message"
+msgstr "የጽሑፍ መልእክት ላክ"
+
+#: apps/hours/templates/hours/note.html
+msgid "Each button opens your own app with the message ready. Better Volunteer never reads your contacts and sends nothing for you."
+msgstr "እያንዳንዱ ቁልፍ የእርስዎን መተግበሪያ መልእክቱ ዝግጁ ሆኖ ይከፍታል። Better Volunteer እውቂያዎችዎን በጭራሽ አያነብም፤ ለእርስዎም ምንም አይልክም።"
+
+#: apps/hours/templates/hours/queue.html
+msgid "Verify hours"
+msgstr "ሰዓቶችን ያረጋግጡ"
+
+#: apps/hours/templates/hours/queue.html
+msgid "Confirm the hours people gave your organization. Verified hours count toward their totals and levels, and each one names the person or rule that verified it."
+msgstr "ሰዎች ድርጅትዎ የሰጡትን ሰዓቶች ያረጋግጡ። የተረጋገጡ ሰዓቶች በጠቅላላ ድምራቸውና በደረጃዎቻቸው ላይ ይቆጠራሉ፤ እያንዳንዱ ሰዓት ያረጋገጠውን ሰው ወይም ህጉን ይጠቅሳል።"
+
+#: apps/hours/templates/hours/queue.html
+msgid "Hours report for a funder"
+msgstr "ለገንዘብ ሰጪ የቀረበ የሰዓቶች ሪፖርት"
+
+#: apps/hours/templates/hours/queue.html
+msgid "You can verify hours once your organization is approved."
+msgstr "ድርጅትዎ ከጸደቀ በኋላ ሰዓቶችን ማረጋገጥ ይችላሉ።"
+
+#: apps/hours/templates/hours/queue.html
+msgid "Overdue"
+msgstr "ጊዜው ያለፈበት"
+
+#: apps/hours/templates/hours/queue.html
+msgid "These have waited more than a week. Please decide them first."
+msgstr "እነዚህ ከአንድ ሳምንት በላይ ጠብቀዋል። እባክዎ መጀመሪያ ይወስኗቸው።"
+
+#: apps/hours/templates/hours/queue.html
+msgid "Nothing is waiting"
+msgstr "የሚጠብቅ ምንም የለም"
+
+#: apps/hours/templates/hours/queue.html
+msgid "When volunteers log hours with you, they appear here for you to verify. People can log hours for any volunteer day they joined."
+msgstr "የበጎ ፈቃደኞች ሰዓቶችን ከእርስዎ ጋር ሲመዘግቡ፣ እርስዎ እንዲያረጋግጡ እዚህ ይታያሉ። ሰዎች የተቀላቀሉበትን ማንኛውንም የበጎ ፈቃድ ቀን ሰዓቶችን ማስመዝገብ ይችላሉ።"
+
+#: apps/hours/templates/hours/queue.html
+msgid "Volunteer days"
+msgstr "የበጎ ፈቃድ ቀኖች"
+
+#: apps/hours/templates/hours/queue.html
+msgid "Recently decided"
+msgstr "በቅርቡ የተወሰኑ"
+
+#: apps/hours/templates/hours/queue.html
+msgid "Show all"
+msgstr "ሁሉንም አሳይ"
+
+#: apps/hours/templates/hours/report.html
+msgid "Hours report"
+msgstr "የሰዓት ሪፖርት"
+
+#: apps/hours/templates/hours/report.html
+msgid "Verified hours for a range of dates, as a file a spreadsheet opens. It lists display names, never email addresses, and changes nothing."
+msgstr "ለቀናት ክልል የተረጋገጡ ሰዓቶች፣ የተመን ሉህ ፋይል ሆኖ የሚከፈት። የማሳያ ስሞችን ይዘረዝራል፤ የኢሜይል አድራሻዎችን በጭራሽ አይዘረዝርም፤ ምንም አይለውጥም።"
+
+#: apps/hours/templates/hours/report.html
+msgid "Dates"
+msgstr "ቀኖች"
+
+#: apps/hours/templates/hours/report.html
+msgid "First date"
+msgstr "የመጀመሪያው ቀን"
+
+#: apps/hours/templates/hours/report.html
+msgid "Last date"
+msgstr "የመጨረሻው ቀን"
+
+#: apps/hours/templates/hours/report.html
+msgid "Show the total"
+msgstr "ጠቅላላውን አሳይ"
+
+#: apps/hours/templates/hours/report.html
+msgid "Download the file"
+msgstr "ፋይሉን አውርድ"
+
+#: apps/hours/templates/hours/report.html
+msgid "No verified hours fall in these dates."
+msgstr "በእነዚህ ቀኖች መካከል የተረጋገጡ ሰዓቶች የሉም።"
+
+#: apps/hours/templates/hours/report.html
+msgid "Back to verifying hours"
+msgstr "ሰዓቶችን ወደ ማረጋገጥ ተመለስ"
+
+#: apps/hours/templates/hours/report.html
+msgid "%(count)s entry, %(length)s in all."
+msgid_plural "%(count)s entries, %(length)s in all."
+msgstr[0] "%(count)s ግቤት፣ በድምሩ %(length)s"
+msgstr[1] "%(count)s ግቤቶች፣ በድምሩ %(length)s"
+
+#: apps/hours/templates/hours/review.html
+msgid "Review hours"
+msgstr "ሰዓቶችን ይገምግሙ"
+
+#: apps/hours/templates/hours/review.html
+msgid "What they did"
+msgstr "ያደረጉት"
+
+#: apps/hours/templates/hours/review.html
+msgid "Correction"
+msgstr "እርማት"
+
+#: apps/hours/templates/hours/review.html
+msgid "These hours ask to replace hours already verified. The verified hours keep counting until a correction is verified; declining it leaves them as they are."
+msgstr "እነዚህ ሰዓቶች ቀድሞ የተረጋገጡ ሰዓቶችን ለመተካት ይጠይቃሉ። እርማቱ እስኪረጋገጥ ድረስ የተረጋገጡት ሰዓቶች መቆጠራቸውን ይቀጥላሉ፤ ውድቅ ማድረግ እንዳሉ ያቆያቸዋል።"
+
+#: apps/hours/templates/hours/review.html
+msgid "See the verified hours"
+msgstr "የተረጋገጡ ሰዓቶችን ይመልከቱ"
+
+#: apps/hours/templates/hours/review.html
+msgid "Verified now"
+msgstr "አሁን የተረጋገጠ"
+
+#: apps/hours/templates/hours/review.html
+msgid "Asked for"
+msgstr "የተጠየቀው"
+
+#: apps/hours/templates/hours/review.html
+msgid "Your decision"
+msgstr "የእርስዎ ውሳኔ"
+
+#: apps/hours/templates/hours/review.html
+msgid "Verify only hours you know were given. Your name is recorded with the decision."
+msgstr "የተሰጡ መሆናቸውን የምታውቋቸውን ሰዓቶች ብቻ ያረጋግጡ። ስምዎ ከውሳኔው ጋር ይመዘገባል።"
+
+#: apps/hours/templates/hours/review.html
+msgid "Verify these hours"
+msgstr "እነዚህን ሰዓቶች አረጋግጥ"
+
+#: apps/hours/templates/hours/review.html
+msgid "Decline"
+msgstr "ውድቅ አድርግ"
+
+#: apps/hours/templates/hours/review.html
+msgid "Reason"
+msgstr "ምክንያት"
+
+#: apps/hours/templates/hours/review.html
+msgid "The volunteer sees this, so say what to fix."
+msgstr "በጎ ፈቃደኛው ይህን ያያል፤ ስለዚህ ምን ማስተካከል እንዳለበት ይጻፉ።"
+
+#: apps/hours/templates/hours/review.html
+msgid "Decline these hours"
+msgstr "እነዚህን ሰዓቶች ውድቅ አድርግ"
+
+#: apps/hours/templates/hours/review.html
+msgid "Back to the queue"
+msgstr "ወደ ወረፋው ተመለስ"
+
+#: apps/hours/templates/hours/review.html
+msgid "Hours from %(name)s"
+msgstr "ከ%(name)s የመጡ ሰዓቶች"
+
+#: apps/hours/templatetags/hours.py
+msgid "%(span)s (next day)"
+msgstr "%(span)s (የቀጣዩ ቀን)"
+
+#: apps/hours/templatetags/hours.py
+msgid "Submitted just now"
+msgstr "አሁን ተልኳል"
+
+#: apps/hours/templatetags/hours.py
+msgid "Waiting for %(time)s"
+msgstr "ለ%(time)s በመጠባበቅ ላይ"
+
+#: apps/hours/unclaimed.py
+msgid "Your hours are noted. Only you can see them, and they count once the nonprofit has joined and a coordinator verifies them."
+msgstr "ሰዓቶችዎ ተመዝግበዋል። እነዚህን እርስዎ ብቻ ያያሉ፤ ድርጅቱ ከተቀላቀለና አስተባባሪ ካረጋገጣቸው በኋላ ይቆጠራሉ።"
+
+#: apps/hours/unclaimed.py
+msgid "They go to the team when it joins."
+msgstr "ቡድኑ ሲቀላቀል ወደ ቡድኑ ይሄዳሉ።"
+
+#: apps/hours/unclaimed.py
+msgid "They stay with you until you send them."
+msgstr "እስኪልኳቸው ድረስ በእርስዎ ዘንድ ይቆያሉ።"
+
+#: apps/hours/unclaimed.py
+msgid "Your hours were sent to the nonprofit. They count once a team member verifies them."
+msgstr "ሰዓቶችዎ ወደ ድርጅቱ ተልከዋል። የቡድን አባል ካረጋገጣቸው በኋላ ይቆጠራሉ።"
+
+#: apps/hours/unclaimed.py
+msgid "Your hours are withdrawn."
+msgstr "ሰዓቶችዎ ተሰርዘዋል።"
+
+#: apps/hours/verify.py
+msgid "Choose verify or decline."
+msgstr "አረጋግጥ ወይም ውድቅ አድርግ ይምረጡ።"
+
+#: apps/hours/verify.py
+msgid "The hours are verified and now count."
+msgstr "ሰዓቶቹ ተረጋግጠዋል፤ አሁንም ይቆጠራሉ።"
+
+#: apps/hours/verify.py
+msgid "The hours are declined. The volunteer sees your reason."
+msgstr "ሰዓቶቹ ውድቅ ተደርገዋል። በጎ ፈቃደኛው ምክንያትዎን ያያል።"
+
+#: apps/hours/views.py
+msgid "Your hours are logged and verified: %(rule)s."
+msgstr "ሰዓቶችዎ ተመዝግበዋል እና ተረጋግጠዋል፦ %(rule)s።"
+
+#: apps/hours/views.py
+msgid "Your hours are logged. They count once the organization verifies them."
+msgstr "ሰዓቶችዎ ተመዝግበዋል። ድርጅቱ ካረጋገጣቸው በኋላ ይቆጠራሉ።"

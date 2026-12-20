@@ -1,0 +1,1263 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/ratings/aboutviews.py
+msgid "Keep your answer to %(count)d characters or fewer."
+msgstr "답변은 %(count)d자 이하로 작성해 주세요."
+
+#: apps/ratings/aboutviews.py
+msgid "Your answer is saved. The nonprofit's team can read it."
+msgstr "답변이 저장되었습니다. 비영리단체 팀이 읽을 수 있습니다."
+
+#: apps/ratings/aboutviews.py
+msgid "Staff will review it and tell you what they decide."
+msgstr "직원이 검토한 뒤 결정 사항을 알려 드리겠습니다."
+
+#: apps/ratings/answering.py
+msgid "This record cannot be changed."
+msgstr "이 기록은 변경할 수 없습니다."
+
+#: apps/ratings/answering.py
+msgid "You already asked staff to review this."
+msgstr "이미 직원에게 이 기록의 검토를 요청하셨습니다."
+
+#: apps/ratings/answering.py
+msgid "Ratings and red flags are switched off."
+msgstr "평가와 경고 표시는 꺼져 있습니다."
+
+#: apps/ratings/answering.py
+msgid "Only staff decide a request for a review."
+msgstr "검토 요청에 대한 결정은 직원만 내릴 수 있습니다."
+
+#: apps/ratings/answering.py
+msgid "This record no longer exists."
+msgstr "이 기록은 더 이상 존재하지 않습니다."
+
+#: apps/ratings/answering.py
+msgid "The volunteer has not asked for a review."
+msgstr "봉사자가 검토를 요청하지 않았습니다."
+
+#: apps/ratings/answering.py
+msgid "This request was already decided."
+msgstr "이 요청은 이미 결정되었습니다."
+
+#: apps/ratings/answering.py
+msgid "Choose to keep the record or to remove it."
+msgstr "기록을 유지할지 삭제할지 선택하세요."
+
+#: apps/ratings/answering.py
+msgid "Write the reason the volunteer will read."
+msgstr "봉사자가 읽게 될 사유를 작성하세요."
+
+#: apps/ratings/answering.py
+msgid "Keep the reason to %(count)d characters or fewer."
+msgstr "사유는 %(count)d자 이하로 작성해 주세요."
+
+#: apps/ratings/endorse.py
+msgid "Only owners, admins and coordinators can endorse volunteers."
+msgstr "봉사자를 추천할 수 있는 사람은 소유자, 관리자, 코디네이터뿐입니다."
+
+#: apps/ratings/endorse.py
+msgid "Only approved nonprofits can endorse volunteers."
+msgstr "승인된 비영리단체만 봉사자를 추천할 수 있습니다."
+
+#: apps/ratings/endorse.py
+msgid "You cannot endorse yourself."
+msgstr "자신을 추천할 수는 없습니다."
+
+#: apps/ratings/endorse.py
+msgid "You can endorse people who have verified hours with your nonprofit."
+msgstr "귀하의 비영리단체에서 인증 시간이 있는 사람을 추천할 수 있습니다."
+
+#: apps/ratings/endorse.py
+msgid "Choose skills from the list."
+msgstr "목록에서 기술을 선택하세요."
+
+#: apps/ratings/endorse.py
+msgid "Choose at most %(count)d skills."
+msgstr "기술은 최대 %(count)d개까지 선택하세요."
+
+#: apps/ratings/endorse.py
+msgid "Choose at least one skill or write a recommendation."
+msgstr "기술을 하나 이상 선택하거나 추천서를 작성하세요."
+
+#: apps/ratings/endorse.py
+msgid "This volunteer chose not to show your endorsement. It cannot be sent again."
+msgstr "이 봉사자는 귀하의 추천을 표시하지 않기로 선택했습니다. 다시 보낼 수 없습니다."
+
+#: apps/ratings/endorse.py
+msgid "This endorsement changed while you were reading. Please read it again."
+msgstr "읽는 동안 이 추천이 변경되었습니다. 다시 읽어 주세요."
+
+#: apps/ratings/forms.py
+msgid "1 · Poor"
+msgstr "1 · 미흡"
+
+#: apps/ratings/forms.py
+msgid "2 · Fair"
+msgstr "2 · 보통"
+
+#: apps/ratings/forms.py
+msgid "3 · Good"
+msgstr "3 · 좋음"
+
+#: apps/ratings/forms.py
+msgid "4 · Very good"
+msgstr "4 · 매우 좋음"
+
+#: apps/ratings/forms.py
+msgid "5 · Excellent"
+msgstr "5 · 훌륭함"
+
+#: apps/ratings/forms.py
+msgid "Your rating"
+msgstr "귀하의 평가"
+
+#: apps/ratings/forms.py
+msgid "Your review (optional)"
+msgstr "귀하의 후기 (선택 사항)"
+
+#: apps/ratings/forms.py
+msgid "Say what it was like to volunteer here. Plain text only; no links."
+msgstr "이곳에서 봉사한 경험을 말씀해 주세요. 일반 텍스트만 가능하며 링크는 넣을 수 없습니다."
+
+#: apps/ratings/forms.py
+msgid "No answer"
+msgstr "답변 없음"
+
+#: apps/ratings/forms.py
+msgid "Reviews are plain text. Please leave out web links."
+msgstr "후기는 일반 텍스트로 작성해 주세요. 웹 링크는 제외해 주세요."
+
+#: apps/ratings/forms.py
+msgid "Do you approve of how this person coordinates?"
+msgstr "이 사람의 조정 방식에 찬성하십니까?"
+
+#: apps/ratings/forms.py
+msgid "I approve"
+msgstr "찬성합니다"
+
+#: apps/ratings/forms.py
+msgid "I do not approve"
+msgstr "찬성하지 않습니다"
+
+#: apps/ratings/forms.py
+msgid "A private note (optional)"
+msgstr "비공개 메모 (선택 사항)"
+
+#: apps/ratings/forms.py
+msgid "Only this person and the owners and admins of the nonprofit can read it, and it is shown without your name."
+msgstr "이 사람과 비영리단체의 소유자 및 관리자만 읽을 수 있으며, 귀하의 이름 없이 표시됩니다."
+
+#: apps/ratings/forms.py
+msgid "What is wrong with it?"
+msgstr "무엇이 잘못되었나요?"
+
+#: apps/ratings/forms.py
+msgid "More detail (optional)"
+msgstr "상세 내용(선택 사항)"
+
+#: apps/ratings/forms.py
+msgid "Your public reply"
+msgstr "귀하의 공개 답변"
+
+#: apps/ratings/forms.py
+msgid "One reply per review. Everyone can read it, and you cannot change it later."
+msgstr "후기마다 답변은 한 번만 가능합니다. 모두가 읽을 수 있으며, 나중에 변경할 수 없습니다."
+
+#: apps/ratings/forms.py
+msgid "Skills"
+msgstr "기술"
+
+#: apps/ratings/forms.py
+msgid "Choose what you saw them do well."
+msgstr "그 사람이 잘한 점으로 본 것을 선택하세요."
+
+#: apps/ratings/forms.py
+msgid "A recommendation (optional)"
+msgstr "추천서 (선택 사항)"
+
+#: apps/ratings/forms.py
+msgid "A few honest sentences, in your own words."
+msgstr "귀하의 말로 된 솔직한 몇 문장을 작성하세요."
+
+#: apps/ratings/models.py
+msgid "Impact"
+msgstr "영향"
+
+#: apps/ratings/models.py
+msgid "Organisation"
+msgstr "조직 운영"
+
+#: apps/ratings/models.py
+msgid "Safety"
+msgstr "안전"
+
+#: apps/ratings/models.py
+msgid "Coordinators"
+msgstr "코디네이터"
+
+#: apps/ratings/models.py
+msgid "Published"
+msgstr "게시됨"
+
+#: apps/ratings/models.py
+msgid "Hidden by our team"
+msgstr "운영팀이 숨김"
+
+#: apps/ratings/models.py
+msgid "It is not accurate"
+msgstr "정확하지 않습니다"
+
+#: apps/ratings/models.py
+msgid "It is abusive or hateful"
+msgstr "모욕적이거나 증오성 내용입니다"
+
+#: apps/ratings/models.py
+msgid "It shares private information"
+msgstr "개인정보를 공유하고 있습니다"
+
+#: apps/ratings/models.py
+msgid "Something else"
+msgstr "기타"
+
+#: apps/ratings/models.py
+msgid "Waiting for the volunteer"
+msgstr "봉사자 응답 대기 중"
+
+#: apps/ratings/models.py
+msgid "Accepted"
+msgstr "수락됨"
+
+#: apps/ratings/models.py
+msgid "Declined"
+msgstr "거절됨"
+
+#: apps/ratings/models.py
+msgid "Rating"
+msgstr "평가"
+
+#: apps/ratings/models.py
+msgid "Red flag"
+msgstr "경고 표시"
+
+#: apps/ratings/models.py
+msgid "Staff kept it"
+msgstr "직원이 유지함"
+
+#: apps/ratings/models.py
+msgid "Staff removed it"
+msgstr "직원이 삭제함"
+
+#: apps/ratings/recordforms.py
+msgid "Not applicable"
+msgstr "해당 없음"
+
+#: apps/ratings/recordforms.py
+msgid "Reason"
+msgstr "사유"
+
+#: apps/ratings/recordforms.py
+msgid "Choose a reason"
+msgstr "사유 선택"
+
+#: apps/ratings/recording.py
+msgid "You cannot change or take back a record about yourself."
+msgstr "귀하에 관한 기록은 변경하거나 철회할 수 없습니다."
+
+#: apps/ratings/recording.py
+msgid "Only the person who wrote this, or an owner or admin, can change or take it back."
+msgstr "작성자 본인 또는 소유자나 관리자만 변경하거나 철회할 수 있습니다."
+
+#: apps/ratings/recording.py
+msgid "Only owners, admins and coordinators of an approved nonprofit can do this."
+msgstr "승인된 비영리단체의 소유자, 관리자, 코디네이터만 이 작업을 할 수 있습니다."
+
+#: apps/ratings/recording.py
+msgid "You cannot rate or flag yourself."
+msgstr "자신을 평가하거나 경고 표시할 수는 없습니다."
+
+#: apps/ratings/recording.py
+msgid "Nothing can be recorded about this person."
+msgstr "이 사람에 대해서는 아무것도 기록할 수 없습니다."
+
+#: apps/ratings/recording.py
+msgid "The volunteer asked staff to review this, so it can no longer be changed. You can still take it back."
+msgstr "봉사자가 직원에게 이 기록의 검토를 요청했으므로 더 이상 변경할 수 없습니다. 다만 철회는 여전히 가능합니다."
+
+#: apps/ratings/recording.py
+msgid "Rate the categories on the list."
+msgstr "목록의 항목을 평가하세요."
+
+#: apps/ratings/recording.py
+msgid "Choose a mark from 1 to 5."
+msgstr "1에서 5 사이의 점수를 선택하세요."
+
+#: apps/ratings/recording.py
+msgid "Rate at least %(count)d of the %(total)d categories."
+msgstr "%(total)d개 항목 중 최소 %(count)d개를 평가하세요."
+
+#: apps/ratings/recording.py
+msgid "You can rate people who have verified hours with your nonprofit."
+msgstr "귀하의 비영리단체에서 인증 시간이 있는 사람을 평가할 수 있습니다."
+
+#: apps/ratings/recording.py
+msgid "This nonprofit already rated this volunteer. Open the rating to change it."
+msgstr "이 비영리단체는 이미 이 봉사자를 평가했습니다. 변경하려면 평가를 여세요."
+
+#: apps/ratings/recording.py
+msgid "Choose a reason from the list."
+msgstr "목록에서 사유를 선택해 주십시오."
+
+#: apps/ratings/recording.py
+msgid "You can raise a red flag about people on your volunteer list: those who signed up for one of your days or have verified hours with you."
+msgstr "귀하의 봉사자 목록에 있는 사람, 즉 귀하의 활동일에 신청했거나 귀하와 인증 시간이 있는 사람에 대해 경고 표시를 할 수 있습니다."
+
+#: apps/ratings/recording.py
+msgid "Your nonprofit already has a red flag with this reason for this person. Change that one instead."
+msgstr "귀하의 비영리단체는 이 사람에 대해 같은 사유의 경고 표시를 이미 가지고 있습니다. 대신 그것을 변경해 주세요."
+
+#: apps/ratings/recordviews.py
+msgid "Saved. The volunteer is told and can read it and answer."
+msgstr "저장되었습니다. 봉사자에게 알려지며, 봉사자는 읽고 답변할 수 있습니다."
+
+#: apps/ratings/recordviews.py
+msgid "The volunteer asked staff to review this, so it can no longer be changed."
+msgstr "봉사자가 직원에게 이 기록의 검토를 요청했으므로 더 이상 변경할 수 없습니다."
+
+#: apps/ratings/recordviews.py
+msgid "Saved. The volunteer is told."
+msgstr "저장되었습니다. 봉사자에게 알려집니다."
+
+#: apps/ratings/recordviews.py
+msgid "It is taken back."
+msgstr "철회되었습니다."
+
+#: apps/ratings/services.py
+msgid "A volunteer"
+msgstr "봉사자"
+
+#: apps/ratings/services.py
+msgid "Only approved nonprofits can be reviewed."
+msgstr "승인된 비영리단체만 후기를 받을 수 있습니다."
+
+#: apps/ratings/services.py
+msgid "You are on this nonprofit's team, so you cannot review it or rate its coordinators."
+msgstr "귀하는 이 비영리단체의 팀에 속해 있으므로 이 단체를 후기하거나 코디네이터를 평가할 수 없습니다."
+
+#: apps/ratings/services.py
+msgid "Only people with verified hours here can review this nonprofit, so every review comes from someone who was there."
+msgstr "이곳에서 인증 시간이 있는 사람만 이 비영리단체를 후기할 수 있으므로, 모든 후기는 그곳에 있었던 사람이 작성합니다."
+
+#: apps/ratings/services.py
+msgid "You cannot report your own review."
+msgstr "자신의 후기는 신고할 수 없습니다."
+
+#: apps/ratings/services.py
+msgid "This review is not shown."
+msgstr "이 후기는 표시되지 않습니다."
+
+#: apps/ratings/services.py
+msgid "Choose a reason."
+msgstr "사유를 선택해 주십시오."
+
+#: apps/ratings/services.py
+msgid "This review belongs to another organization."
+msgstr "이 후기는 다른 조직의 것입니다."
+
+#: apps/ratings/services.py
+msgid "Only owners and admins can reply in public."
+msgstr "공개 답변은 소유자와 관리자만 할 수 있습니다."
+
+#: apps/ratings/services.py
+msgid "This review is hidden."
+msgstr "이 후기는 숨겨져 있습니다."
+
+#: apps/ratings/services.py
+msgid "You already replied to this review. A reply cannot be changed."
+msgstr "이 후기에는 이미 답변하셨습니다. 답변은 변경할 수 없습니다."
+
+#: apps/ratings/services.py
+msgid "Write your reply first."
+msgstr "먼저 답변을 작성하세요."
+
+#: apps/ratings/services.py
+msgid "You can rate only people who verified your hours here."
+msgstr "이곳에서 귀하의 시간을 인증한 사람만 평가할 수 있습니다."
+
+#: apps/ratings/team.py
+msgid "Your endorsement is taken back."
+msgstr "귀하의 추천이 철회되었습니다."
+
+#: apps/ratings/team.py
+msgid "Sent. It shows on their profile only if they accept it."
+msgstr "전송되었습니다. 그 사람이 수락한 경우에만 프로필에 표시됩니다."
+
+#: apps/ratings/team.py
+msgid "Your reply is public."
+msgstr "귀하의 답변은 공개됩니다."
+
+#: apps/ratings/templates/ratings/_endorsement.html
+msgid "Accept it for my profile"
+msgstr "내 프로필에 수락"
+
+#: apps/ratings/templates/ratings/_endorsement.html
+msgid "Show it again"
+msgstr "다시 표시"
+
+#: apps/ratings/templates/ratings/_endorsement.html
+msgid "Hide it"
+msgstr "숨기기"
+
+#: apps/ratings/templates/ratings/_endorsement.html
+msgid "%(name)s, %(role)s at %(org)s"
+msgstr "%(name)s, %(org)s의 %(role)s"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "Reviews"
+msgstr "후기"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "of volunteers who rated approve of the coordinators here."
+msgstr "평가한 봉사자 중 이곳의 코디네이터에 찬성하는 비율입니다."
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "All reviews"
+msgstr "모든 후기"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "Write a review"
+msgstr "후기 작성"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "No reviews yet"
+msgstr "아직 후기가 없습니다"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "Only people with verified hours here can review this nonprofit. Be the first once your hours are verified."
+msgstr "이곳에서 인증 시간이 있는 사람만 이 비영리단체를 후기할 수 있습니다. 시간이 인증되면 가장 먼저 후기를 남겨 주세요."
+
+#: apps/ratings/templates/ratings/_profile_endorsements.html
+msgid "Endorsements"
+msgstr "추천"
+
+#: apps/ratings/templates/ratings/_profile_endorsements.html
+msgid "Endorsements are waiting for you to accept or hide them."
+msgstr "추천이 수락 또는 숨기기를 기다리고 있습니다."
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Your answer"
+msgstr "귀하의 답변"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Save my answer"
+msgstr "답변 저장"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Think it is wrong or unfair? Better Volunteer staff can review it. They read the record and your answer, so write your answer first."
+msgstr "잘못되었거나 부당하다고 생각하시나요? Better Volunteer 직원이 검토할 수 있습니다. 직원은 기록과 귀하의 답변을 읽으므로, 먼저 답변을 작성해 주세요."
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Ask staff to review this"
+msgstr "직원에게 검토 요청하기"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Staff are reviewing this. You will get a notice when they decide."
+msgstr "직원이 검토하고 있습니다. 결정되면 알림을 받으실 것입니다."
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Staff reviewed this and kept it."
+msgstr "직원이 검토한 뒤 이 기록을 유지했습니다."
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "recorded %(date)s"
+msgstr "%(date)s 기록됨"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "changed %(date)s"
+msgstr "%(date)s 변경됨"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "This red flag disappears on %(date)s."
+msgstr "이 경고 표시는 %(date)s에 사라집니다."
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Overall %(overall)s out of 5"
+msgstr "종합 %(overall)s / 5"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Up to %(limit)s characters. The owners, admins and coordinators of that nonprofit can read it. Leave it empty to remove your answer."
+msgstr "최대 %(limit)s자. 그 비영리단체의 소유자, 관리자, 코디네이터가 읽을 수 있습니다. 답변을 삭제하려면 비워 두세요."
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "The volunteer's answer"
+msgstr "봉사자의 답변"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "The volunteer asked Better Volunteer staff to review this. Staff will decide."
+msgstr "봉사자가 Better Volunteer 직원에게 이 기록의 검토를 요청했습니다. 직원이 결정합니다."
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "Change the reason"
+msgstr "사유 변경"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "Change the rating"
+msgstr "평가 변경"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "Take it back"
+msgstr "철회하기"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "by %(name)s"
+msgstr "%(name)s 제공"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "It disappears on %(date)s."
+msgstr "%(date)s에 사라집니다."
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "Volunteer"
+msgstr "봉사자"
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "Who will see this"
+msgstr "이 내용을 볼 수 있는 사람"
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "The volunteer. They read it first, may answer it, and may ask Better Volunteer staff to review it."
+msgstr "봉사자입니다. 봉사자가 먼저 읽고, 답변할 수 있으며, Better Volunteer 직원에게 검토를 요청할 수 있습니다."
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "The owners, admins and coordinators of your nonprofit."
+msgstr "귀하의 비영리단체 소유자, 관리자, 코디네이터입니다."
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "Better Volunteer staff, only if the volunteer asks them to review it."
+msgstr "Better Volunteer 직원은 봉사자가 검토를 요청한 경우에만 볼 수 있습니다."
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "Nobody else: not other nonprofits, not businesses or employers, not other members, and never the public."
+msgstr "그 밖의 누구도 아닙니다. 다른 비영리단체, 업체나 고용주, 다른 회원, 그리고 일반 공개 대상에게는 절대 보이지 않습니다."
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "A red flag disappears by itself %(total)s month after it is posted."
+msgid_plural "A red flag disappears by itself %(total)s months after it is posted."
+msgstr[0] "경고 표시는 게시 후 %(total)s개월이 지나면 저절로 사라집니다."
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "Verified volunteer"
+msgstr "인증된 봉사자"
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "This is your review. Change or withdraw it."
+msgstr "귀하의 후기입니다. 변경하거나 철회할 수 있습니다."
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "Report this review"
+msgstr "이 후기 신고"
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "Send report"
+msgstr "신고 보내기"
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "Reply from %(name)s"
+msgstr "%(name)s의 답변"
+
+#: apps/ratings/templates/ratings/_stars.html
+msgid "%(mark)s out of 5 stars"
+msgstr "별 5개 중 %(mark)s개"
+
+#: apps/ratings/templates/ratings/_tabs.html
+msgid "Volunteer pages"
+msgstr "봉사자 페이지"
+
+#: apps/ratings/templates/ratings/_tabs.html
+msgid "Volunteer list"
+msgstr "봉사자 명단"
+
+#: apps/ratings/templates/ratings/_tabs.html
+msgid "Reviews and ratings"
+msgstr "후기 및 평가"
+
+#: apps/ratings/templates/ratings/_tabs.html
+msgid "Ratings and red flags"
+msgstr "평가 및 경고 표시"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "From nonprofits"
+msgstr "비영리단체가 보낸 내용"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "A nonprofit you volunteered with may rate you or record a red flag. Only you and that nonprofit's owners, admins and coordinators can read it. You can answer each one, and you can ask Better Volunteer staff to review it."
+msgstr "귀하가 함께 봉사한 비영리단체는 귀하를 평가하거나 경고 표시를 남길 수 있습니다. 귀하와 그 비영리단체의 소유자, 관리자, 코디네이터만 읽을 수 있습니다. 각각에 답변할 수 있으며, Better Volunteer 직원에게 검토를 요청할 수도 있습니다."
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "What was recorded about you"
+msgstr "귀하에 관해 기록된 내용"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "What each mark means"
+msgstr "각 점수의 의미"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "Nothing recorded about you"
+msgstr "귀하에 관해 기록된 내용이 없습니다"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "If a nonprofit rates you or records a red flag, you read it here first, and you can answer it."
+msgstr "비영리단체가 귀하를 평가하거나 경고 표시를 남기면 여기에서 먼저 읽을 수 있으며, 답변할 수 있습니다."
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "Removed after your request"
+msgstr "귀하의 요청 후 삭제됨"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "Staff removed these. Nobody can read them now."
+msgstr "직원이 삭제한 기록입니다. 이제 아무도 읽을 수 없습니다."
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "Back to reviews and endorsements"
+msgstr "후기 및 추천으로 돌아가기"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "removed %(date)s"
+msgstr "%(date)s 삭제됨"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Endorse"
+msgstr "보증"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Say what you saw them do well. It shows on their profile only if they accept it, and if you change it later they are asked again."
+msgstr "그 사람이 잘한 점을 말씀해 주세요. 그 사람이 수락한 경우에만 프로필에 표시되며, 나중에 변경하면 다시 확인을 요청합니다."
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Your endorsement:"
+msgstr "귀하의 추천:"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Send endorsement"
+msgstr "추천 보내기"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Take back my endorsement"
+msgstr "내 추천 철회하기"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Only owners, admins and coordinators of an approved nonprofit can endorse volunteers."
+msgstr "승인된 비영리단체의 소유자, 관리자, 코디네이터만 봉사자를 추천할 수 있습니다."
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Back to volunteers"
+msgstr "봉사자 목록으로 돌아가기"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Endorse %(name)s"
+msgstr "%(name)s 추천하기"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "this volunteer"
+msgstr "이 봉사자"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "What volunteers with verified hours say about your nonprofit, and how they rate your coordinators in private."
+msgstr "인증 시간이 있는 봉사자들이 귀하의 비영리단체에 대해 하는 말과, 코디네이터를 비공개로 평가한 내용입니다."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Reply in public"
+msgstr "공개 답변하기"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Volunteers with verified hours can review you once their hours are verified. Verify hours promptly so they can."
+msgstr "인증 시간이 있는 봉사자는 시간이 인증되면 귀하를 후기할 수 있습니다. 봉사자가 후기할 수 있도록 시간을 신속하게 인증해 주세요."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Verify hours"
+msgstr "시간 인증"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Private ratings of coordinators"
+msgstr "코디네이터의 비공개 평가"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Volunteers rate the coordinators who verified their hours. Notes are shown without a volunteer's name."
+msgstr "봉사자는 자신의 시간을 인증한 코디네이터를 평가합니다. 메모는 봉사자의 이름 없이 표시됩니다."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "The public sees only the share of approvals:"
+msgstr "일반 공개에는 찬성 비율만 표시됩니다:"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "The public sees only a share of approvals, and only once enough volunteers have rated."
+msgstr "일반 공개에는 찬성 비율만 표시되며, 충분한 수의 봉사자가 평가한 경우에만 표시됩니다."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Only owners, admins and coordinators can read ratings."
+msgstr "평가는 소유자, 관리자, 코디네이터만 읽을 수 있습니다."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "You see ratings about you only."
+msgstr "귀하에 관한 평가만 볼 수 있습니다."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "approve"
+msgstr "찬성"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Ratings"
+msgstr "평가"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "No ratings yet"
+msgstr "아직 평가가 없습니다"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "When a volunteer rates the coordinator who verified their hours, it appears here, privately."
+msgstr "봉사자가 자신의 시간을 인증한 코디네이터를 평가하면 여기에 비공개로 표시됩니다."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Reply to %(name)s"
+msgstr "%(name)s에게 답변하기"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "A team member"
+msgstr "팀원"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Reviews and endorsements"
+msgstr "후기 및 추천"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Coordinators can endorse your skills and write a recommendation. You decide what shows on your profile: nothing appears until you accept it."
+msgstr "코디네이터는 귀하의 기술을 추천하고 추천서를 작성할 수 있습니다. 귀하가 수락하기 전에는 아무것도 프로필에 표시되지 않습니다. 원하는 내용을 결정하실 수 있습니다."
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Nonprofits you volunteered with may rate you or record a red flag. Only you and that nonprofit's owners, admins and coordinators can see it."
+msgstr "귀하가 함께 봉사한 비영리단체는 귀하를 평가하거나 경고 표시를 남길 수 있습니다. 귀하와 그 비영리단체의 소유자, 관리자, 코디네이터만 볼 수 있습니다."
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Read what they recorded and answer it"
+msgstr "기록된 내용을 읽고 답변하기"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Waiting for you"
+msgstr "귀하의 응답을 기다리는 중"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Only you can see these until you accept them."
+msgstr "수락하기 전까지는 귀하만 이것을 볼 수 있습니다."
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "On your profile"
+msgstr "귀하의 프로필에 표시됨"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "No endorsements yet"
+msgstr "아직 추천이 없습니다"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "When a coordinator endorses you and you accept it, it shows on your profile, if your profile is public."
+msgstr "코디네이터가 귀하를 추천하고 귀하가 수락하면, 귀하의 프로필이 공개인 경우 프로필에 표시됩니다."
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "My profile"
+msgstr "내 프로필"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Hidden"
+msgstr "숨김"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "You hid these. Nobody else sees them."
+msgstr "귀하가 숨긴 항목입니다. 다른 누구도 볼 수 없습니다."
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Review a nonprofit"
+msgstr "비영리단체 후기하기"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Change my review"
+msgstr "후기 수정"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Nothing to review yet"
+msgstr "아직 작성할 후기가 없습니다"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Once a nonprofit verifies your hours, you can review it here."
+msgstr "비영리 단체가 활동 시간을 확인하면 이곳에서 후기를 작성할 수 있습니다."
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "My hours"
+msgstr "내 활동 시간"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Choose the one reason that fits, from the fixed list. Nothing else is written down. The volunteer reads the reason, may answer it, and may ask Better Volunteer staff to review it."
+msgstr "고정 목록에서 가장 알맞은 사유 하나를 선택해 주십시오. 그 밖의 내용은 기록되지 않습니다. 봉사자는 사유를 읽고 답변할 수 있으며, Better Volunteer 운영팀에 검토를 요청할 수 있습니다."
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Save the change"
+msgstr "변경 사항 저장"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Raise the red flag"
+msgstr "적색 신호 등록"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Back to ratings and red flags"
+msgstr "평가 및 적색 신호로 돌아가기"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Change the red flag about %(name)s"
+msgstr "%(name)s님에 대한 적색 신호 변경"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Raise a red flag about %(name)s"
+msgstr "%(name)s님에 대한 적색 신호 등록"
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Rate a volunteer"
+msgstr "봉사자 평가하기"
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Save the rating"
+msgstr "평가 저장"
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Rate %(name)s"
+msgstr "%(name)s님 평가하기"
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Mark what you saw, from 1 to 5, for at least %(needed)s of the %(total)s categories. Leave a category as Not applicable if it did not apply, for example Safety in a remote role. Describe behaviour you saw, never a personal trait. The overall is worked out from your marks."
+msgstr "1점에서 5점 사이로 %(total)s개 항목 중 최소 %(needed)s개 항목을 평가해 주십시오. 해당하지 않는 항목(예: 원격 역할의 안전)은 '해당 없음'으로 두실 수 있습니다. 목격한 행동을 기준으로 설명해 주시고, 개인의 성격에 대한 평가는 피해 주십시오. 종합 점수는 입력하신 평가를 바탕으로 계산됩니다."
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Your rating now: %(overall)s out of 5."
+msgstr "현재 평가: 5점 만점에 %(overall)s점입니다."
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Rate a volunteer who has verified hours with you, or raise a red flag about someone on your volunteer list. The volunteer reads each one first and may answer it."
+msgstr "귀 단체와 함께한 활동 시간이 확인된 봉사자를 평가하거나, 봉사자 명단에 있는 사람에 대해 적색 신호를 등록할 수 있습니다. 봉사자는 각 내용을 먼저 읽고 답변할 수 있습니다."
+
+#: apps/ratings/templates/ratings/records.html
+msgid "What your team recorded"
+msgstr "팀이 기록한 내용"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Nothing recorded yet"
+msgstr "아직 기록된 내용이 없습니다"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Ratings and red flags your team records show here, with the volunteer's answer."
+msgstr "팀이 기록한 평가와 적색 신호가 봉사자의 답변과 함께 이곳에 표시됩니다."
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Your volunteers"
+msgstr "내 봉사자"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "People who signed up for one of your days or have verified hours with you. You can rate only people with verified hours."
+msgstr "귀 단체의 활동일에 신청했거나 활동 시간이 확인된 사람들입니다. 활동 시간이 확인된 사람만 평가할 수 있습니다."
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Open the rating"
+msgstr "평가 열기"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Rate"
+msgstr "평가하기"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Raise a red flag"
+msgstr "적색 신호 등록"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "No volunteers yet"
+msgstr "아직 봉사자가 없습니다"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "People appear here once they sign up for a day or you verify their hours."
+msgstr "활동일에 신청하거나 활동 시간을 확인하면 이곳에 표시됩니다."
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Your rating: %(overall)s out of 5"
+msgstr "평가: 5점 만점에 %(overall)s점"
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "Every review comes from a volunteer whose hours this nonprofit verified. Nobody is rewarded for writing one, and negative reviews stay."
+msgstr "모든 후기는 이 비영리 단체가 활동 시간을 확인한 봉사자가 작성합니다. 후기 작성에 대한 보상은 없으며, 부정적인 후기도 그대로 게시됩니다."
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "At a glance"
+msgstr "한눈에 보기"
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "What volunteers say"
+msgstr "봉사자 후기"
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "When a volunteer with verified hours writes a review, it appears here."
+msgstr "활동 시간이 확인된 봉사자가 후기를 작성하면 이곳에 표시됩니다."
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "Back to the nonprofit"
+msgstr "비영리 단체 페이지로 돌아가기"
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "Volunteers"
+msgstr "봉사자"
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "People with verified hours here. Coordinators can endorse a volunteer's skills and write a recommendation; the volunteer decides whether it shows on their profile."
+msgstr "이곳에는 활동 시간이 확인된 사람들이 표시됩니다. 코디네이터는 봉사자의 기술을 보증하고 추천글을 작성할 수 있으며, 프로필에 표시할지는 봉사자가 결정합니다."
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "Change or take back my endorsement"
+msgstr "내 보증 변경 또는 철회"
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "People appear here once you verify their hours."
+msgstr "활동 시간을 확인하면 사람들이 이곳에 표시됩니다."
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "last on %(date)s"
+msgstr "마지막 활동일 %(date)s"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Review"
+msgstr "후기 작성"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "You cannot review this nonprofit yet"
+msgstr "아직 이 비영리 단체에 후기를 작성할 수 없습니다"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Your first name and a Verified volunteer mark show beside your review. Nobody is rewarded for a review, and the nonprofit may answer it once."
+msgstr "후기 옆에 이름과 '인증된 봉사자' 표시가 함께 나타납니다. 후기 작성에 대한 보상은 없으며, 비영리 단체는 후기에 한 번 답변할 수 있습니다."
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Our team hid this review, so only you can see it."
+msgstr "운영팀이 이 후기를 숨겼으므로 작성자님만 볼 수 있습니다."
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Save my review"
+msgstr "후기 저장"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Withdraw my review"
+msgstr "후기 철회"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Rate the people who verified your hours"
+msgstr "활동 시간을 확인해 주신 분들 평가하기"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "These ratings are private. They are never shown with your name, and only the coordinator and the nonprofit's owners and admins can read them. Once enough volunteers have rated, only a share of approvals shows on the nonprofit's page."
+msgstr "이 평가는 비공개입니다. 작성자의 이름과 함께 표시되지 않으며, 코디네이터와 비영리 단체의 소유자 및 관리자만 볼 수 있습니다. 충분한 수의 봉사자가 평가하면 비영리 단체 페이지에는 승인 비율만 표시됩니다."
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Save rating"
+msgstr "평가 저장"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Read the reviews"
+msgstr "후기 읽기"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Review %(name)s"
+msgstr "%(name)s님 후기 작성"
+
+#: apps/ratings/views.py
+msgid "Your review is saved."
+msgstr "후기가 저장되었습니다."
+
+#: apps/ratings/views.py
+msgid "Your review is withdrawn."
+msgstr "후기가 철회되었습니다."
+
+#: apps/ratings/views.py
+msgid "Choose whether you approve."
+msgstr "승인 여부를 선택해 주십시오."
+
+#: apps/ratings/views.py
+msgid "Your rating is saved. Only the nonprofit's leaders can read it."
+msgstr "평가가 저장되었습니다. 비영리 단체의 리더만 볼 수 있습니다."
+
+#: apps/ratings/views.py
+msgid "Thank you. Our team will read your report."
+msgstr "감사합니다. 운영팀이 신고 내용을 검토하겠습니다."
+
+#: apps/ratings/views.py
+msgid "It can now show on your public profile, if your profile is public."
+msgstr "프로필이 공개되어 있다면 이제 공개 프로필에 표시될 수 있습니다."
+
+#: apps/ratings/views.py
+msgid "It is hidden. Nobody else sees it."
+msgstr "숨김 처리되었습니다. 다른 사람에게는 보이지 않습니다."
+
+#: data/ratings.json
+msgid "Reliable"
+msgstr "믿음직함"
+
+#: data/ratings.json
+msgid "Teamwork"
+msgstr "팀워크"
+
+#: data/ratings.json
+msgid "Leadership"
+msgstr "리더십"
+
+#: data/ratings.json
+msgid "Communication"
+msgstr "의사소통"
+
+#: data/ratings.json
+msgid "Kindness"
+msgstr "친절함"
+
+#: data/ratings.json
+msgid "Problem solving"
+msgstr "문제 해결"
+
+#: data/ratings.json
+msgid "Teaching and mentoring"
+msgstr "교육 및 멘토링"
+
+#: data/ratings.json
+msgid "Event organising"
+msgstr "행사 기획"
+
+#: data/ratings.json
+msgid "Cooking and serving"
+msgstr "요리 및 배식"
+
+#: data/ratings.json
+msgid "Building and repairs"
+msgstr "건축 및 수리"
+
+#: data/ratings.json
+msgid "Driving and delivery"
+msgstr "운전 및 배송"
+
+#: data/ratings.json
+msgid "Office and data work"
+msgstr "사무 및 데이터 작업"
+
+#: data/ratings.json
+msgid "Outstanding"
+msgstr "매우 우수"
+
+#: data/ratings.json
+msgid "Outstanding, an example for others"
+msgstr "매우 우수, 다른 사람의 모범이 됨"
+
+#: data/ratings.json
+msgid "Good"
+msgstr "우수"
+
+#: data/ratings.json
+msgid "Good, above what the role needed"
+msgstr "우수, 역할에서 요구한 수준 이상"
+
+#: data/ratings.json
+msgid "Met the role"
+msgstr "역할 요건 충족"
+
+#: data/ratings.json
+msgid "Met what the role needed"
+msgstr "역할에서 요구한 수준 충족"
+
+#: data/ratings.json
+msgid "Below the role"
+msgstr "역할 요건 미달"
+
+#: data/ratings.json
+msgid "Below what the role needed; improvement is needed"
+msgstr "역할에서 요구한 수준에 미달, 개선이 필요함"
+
+#: data/ratings.json
+msgid "Well below"
+msgstr "크게 미달"
+
+#: data/ratings.json
+msgid "Well below what the role needed; a serious concern"
+msgstr "역할에서 요구한 수준에 크게 미달, 심각한 우려가 있음"
+
+#: data/ratings.json
+msgid "Reliability"
+msgstr "신뢰성"
+
+#: data/ratings.json
+msgid "Came when expected and did what was agreed"
+msgstr "약속된 시간에 나오고 합의한 일을 수행함"
+
+#: data/ratings.json
+msgid "Punctuality"
+msgstr "시간 엄수"
+
+#: data/ratings.json
+msgid "Arrived on time and came back from breaks on time"
+msgstr "정시에 도착하고 휴식 후 정시에 복귀함"
+
+#: data/ratings.json
+msgid "Following directions"
+msgstr "지시 따르기"
+
+#: data/ratings.json
+msgid "Followed the plan, the site rules and the coordinator's instructions"
+msgstr "계획, 현장 규칙 및 코디네이터의 지시를 따름"
+
+#: data/ratings.json
+msgid "Effort and care"
+msgstr "노력과 성의"
+
+#: data/ratings.json
+msgid "Worked with care and finished the tasks given"
+msgstr "성의를 다해 맡은 일을 마무리함"
+
+#: data/ratings.json
+msgid "Quality of work"
+msgstr "업무 품질"
+
+#: data/ratings.json
+msgid "The result met the standard the task needed"
+msgstr "결과가 업무에 필요한 기준을 충족함"
+
+#: data/ratings.json
+msgid "Worked well with other volunteers and staff"
+msgstr "다른 봉사자 및 직원과 원활하게 협력함"
+
+#: data/ratings.json
+msgid "Respect"
+msgstr "존중"
+
+#: data/ratings.json
+msgid "Treated staff, volunteers and the people served with respect"
+msgstr "직원, 봉사자 및 서비스 이용자를 존중하며 대함"
+
+#: data/ratings.json
+msgid "Gave early notice of changes and answered messages"
+msgstr "변경 사항을 미리 알리고 메시지에 답함"
+
+#: data/ratings.json
+msgid "Safety awareness"
+msgstr "안전 의식"
+
+#: data/ratings.json
+msgid "Followed safety rules and reported risks"
+msgstr "안전 규칙을 따르고 위험 요소를 보고함"
+
+#: data/ratings.json
+msgid "Initiative and adaptability"
+msgstr "주도성과 적응력"
+
+#: data/ratings.json
+msgid "Offered help and coped with change"
+msgstr "먼저 도움을 제안하고 변화에 잘 대응함"
+
+#: data/ratings.json
+msgid "Serious"
+msgstr "중대 사안"
+
+#: data/ratings.json
+msgid "Conduct with people"
+msgstr "사람을 대하는 행동"
+
+#: data/ratings.json
+msgid "Breach of trust"
+msgstr "신뢰 위반"
+
+#: data/ratings.json
+msgid "Coaching"
+msgstr "코칭"
+
+#: data/ratings.json
+msgid "Child abuse or neglect"
+msgstr "아동 학대 또는 방임"
+
+#: data/ratings.json
+msgid "Abuse of an older or vulnerable person"
+msgstr "노인 또는 취약한 사람에 대한 학대"
+
+#: data/ratings.json
+msgid "Sexual abuse or sexual assault"
+msgstr "성적 학대 또는 성폭력"
+
+#: data/ratings.json
+msgid "Rape"
+msgstr "강간"
+
+#: data/ratings.json
+msgid "Physical assault or a credible threat of violence"
+msgstr "신체 폭행 또는 신뢰할 만한 폭력 위협"
+
+#: data/ratings.json
+msgid "Any other serious or illegal act"
+msgstr "그 밖의 중대하거나 불법적인 행위"
+
+#: data/ratings.json
+msgid "Inappropriate behaviour with a child that is not abuse"
+msgstr "학대에 해당하지는 않으나 아동에게 부적절한 행동"
+
+#: data/ratings.json
+msgid "Harassment, bullying, discrimination or hateful conduct towards a person"
+msgstr "특정인에 대한 괴롭힘, 따돌림, 차별 또는 증오 행위"
+
+#: data/ratings.json
+msgid "Dishonesty about hours, identity, credentials or skills"
+msgstr "활동 시간, 신원, 자격 또는 기술에 대한 허위 진술"
+
+#: data/ratings.json
+msgid "Theft or misuse of a nonprofit's money, property or data"
+msgstr "비영리 단체의 금전, 재산 또는 데이터 절도 또는 오용"
+
+#: data/ratings.json
+msgid "Ignoring a safety rule so that others are at risk"
+msgstr "타인을 위험에 빠뜨리는 안전 규칙 무시"
+
+#: data/ratings.json
+msgid "Working under the influence of alcohol or drugs"
+msgstr "술 또는 약물의 영향 아래에서 활동함"
+
+#: data/ratings.json
+msgid "Sharing private information or photos of the people served without permission"
+msgstr "서비스 이용자의 개인정보나 사진을 허락 없이 공유함"
+
+#: data/ratings.json
+msgid "Asking the people served for money, favours or contact"
+msgstr "서비스 이용자에게 금전, 호의 또는 연락처를 요구함"
+
+#: data/ratings.json
+msgid "Repeated lateness"
+msgstr "반복적인 지각"
+
+#: data/ratings.json
+msgid "A no-show without notice"
+msgstr "통보 없이 불참"
+
+#: data/ratings.json
+msgid "Leaving early without telling anyone"
+msgstr "아무에게도 알리지 않고 조기 퇴장"
+
+#: data/ratings.json
+msgid "Not following a coordinator's reasonable instructions"
+msgstr "코디네이터의 합리적인 지시를 따르지 않음"
+
+#: data/ratings.json
+msgid "Low effort or lack of care for the task"
+msgstr "업무에 대한 노력 부족 또는 성의 부족"
+
+#: data/ratings.json
+msgid "Discourteous or unprofessional communication that is not harassment"
+msgstr "괴롭힘은 아니나 무례하거나 비전문적인 의사소통"
+
+#: data/ratings.json
+msgid "If a reason in the Serious group applies and this may be a crime, report it to the police now. Better Volunteer does not report anything for you."
+msgstr "중대 사안 항목에 해당하고 범죄일 수 있다면 지금 경찰에 신고해 주십시오. Better Volunteer가 대신 신고하지는 않습니다."

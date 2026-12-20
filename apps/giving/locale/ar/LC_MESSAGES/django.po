@@ -359,7 +359,7 @@ msgstr "ما مدى تكرار ذلك (للتبرع فقط)"
 
 #: apps/giving/forms.py
 msgid "A donation to Better Volunteer's running costs is a promise recorded here: nothing is paid through the site and a donation buys nothing."
-msgstr ""
+msgstr "التبرع لتغطية التكاليف التشغيلية لـ Better Volunteer يُسجَّل هنا كتعهد: لا يُدفع أي مبلغ عبر الموقع، والتبرع لا يشتري شيئًا."
 
 #: apps/giving/forms.py
 msgid "Show our name as a supporter (a donation only)"
@@ -367,7 +367,7 @@ msgstr "أظهر اسمنا كداعم (للتبرع فقط)"
 
 #: apps/giving/forms.py
 msgid "Only after Better Volunteer has received it outside the site. The page says Supports Better Volunteer and never an amount."
-msgstr ""
+msgstr "فقط بعد أن يستلمها Better Volunteer خارج الموقع. تقول الصفحة «يدعم Better Volunteer» ولا تذكر أي مبلغ أبدًا."
 
 #: apps/giving/templates/giving/_supports.html
 msgid "Supports Better Volunteer"
@@ -387,7 +387,7 @@ msgstr "التبرع لا يشتري شيئًا: لا يتغير معه أي ع�
 
 #: apps/giving/templates/giving/manage.html
 msgid "You hand each card over yourself, from your own cards or a named card list. Better Volunteer stores no card number or code, and no card reaches a member until the owner sets a yearly cap."
-msgstr ""
+msgstr "تسلّم كل بطاقة بنفسك، من بطاقاتك أو من قائمة بطاقات مسماة. لا يخزّن Better Volunteer أي رقم بطاقة أو رمز، ولا تصل أي بطاقة إلى عضو قبل أن يحدد المالك سقفًا سنويًا."
 
 #: apps/giving/templates/giving/manage.html
 msgid "%(total)s in gift cards of %(face)s: %(cards)s cards."
@@ -407,7 +407,7 @@ msgstr "لا يشارك موظفو Better Volunteer في السحوبات."
 
 #: apps/giving/drawviews.py
 msgid "Draws are not open to members under 18."
-msgstr ""
+msgstr "السحوبات غير متاحة للأعضاء دون سن 18 عامًا."
 
 #: apps/giving/drawviews.py
 msgid "Draws open to members from the first fruit level."
@@ -543,11 +543,11 @@ msgstr "المشاركات حتى الآن: %(n)s."
 
 #: apps/giving/templates/giving/draws.html
 msgid "Before entries open, the site makes a secret random seed and publishes its SHA-256 fingerprint here. At the close, the entries are put in the order they were made and the list's fingerprint is recorded. The member drawn is entry number HMAC-SHA256(seed, \"draw number:round:list fingerprint\") divided by the number of entries, keeping the remainder. After the draw the seed is published, so anyone with the list can repeat it. The business has no part in it."
-msgstr ""
+msgstr "قبل فتح باب المشاركة، يُنشئ الموقع بذرة عشوائية سرية وينشر هنا بصمتها SHA-256. عند الإغلاق، تُرتَّب المشاركات حسب ترتيب تقديمها ويُسجَّل بصمة القائمة. العضو المختار هو المدخل رقم HMAC-SHA256(seed, \"draw number:round:list fingerprint\") مقسومًا على عدد المدخلات، مع أخذ الباقي. بعد السحب تُنشر البذرة، فيستطيع أي شخص يملك القائمة تكرار العملية. لا دور للشركة في ذلك."
 
 #: apps/giving/templates/giving/draws.html
 msgid "The member drawn has %(days)s days to accept. A prize declined or not answered in time passes to a second draw by the same method, with the next round number and without the members already drawn. Entry lists are deleted some weeks after the close; the count and fingerprint stay."
-msgstr ""
+msgstr "لدى العضو المختار %(days)s يومًا للقبول. الجائزة التي يرفضها أو لا يُردّ عليها في الوقت المحدد تنتقل إلى سحب ثانٍ بالطريقة نفسها، برقم الجولة التالي ومن دون الأعضاء الذين سبق اختيارهم. تُحذف قوائم المشاركين بعد أسابيع من الإغلاق، ويبقى العدد والبصمة."
 
 #: apps/giving/templates/giving/manage.html
 msgid "Prize draw"
@@ -583,4 +583,4 @@ msgstr "يُغلق ويُسحب في %(closes)s"
 
 #: apps/giving/templates/giving/draws.html
 msgid "Notice: entering is free. Rules for prize draws differ by country and state; this page is general information, not legal advice. The draw is set up by the site owner and has not been reviewed by a lawyer."
-msgstr ""
+msgstr "تنبيه: المشاركة مجانية. تختلف قواعد السحوبات بين الدول والولايات؛ هذه الصفحة معلومات عامة وليست نصيحة قانونية. أعدّ مالك الموقع السحب ولم يراجعه محامٍ."

@@ -1,0 +1,1318 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/orgs/browse.py
+msgid "No city given"
+msgstr "Місто не вказано"
+
+#: apps/orgs/browse.py
+msgid "Not given"
+msgstr "Не вказано"
+
+#: apps/orgs/documents.py
+msgid "The file is larger than 5 MB. Send a smaller scan or photo."
+msgstr "Файл більший за 5 МБ. Надішліть менший скан або фотографію."
+
+#: apps/orgs/documents.py
+msgid "Use a PDF, JPG or PNG file."
+msgstr "Використовуйте файл PDF, JPG або PNG."
+
+#: apps/orgs/documents.py
+msgid "Choose what the document is."
+msgstr "Оберіть, що це за документ."
+
+#: apps/orgs/documents.py
+msgid "Documents can only be added while your registration is waiting."
+msgstr "Документи можна додати лише тоді, коли ваша реєстрація очікує на розгляд."
+
+#: apps/orgs/documents.py
+msgid "You have added the most we accept (3). Take one back to add another."
+msgstr "Ви додали найбільшу кількість, яку ми приймаємо (3). Приберіть один, щоб додати інший."
+
+#: apps/orgs/enrich/show.py
+msgid "ProPublica Nonprofit Explorer"
+msgstr "ProPublica Nonprofit Explorer"
+
+#: apps/orgs/enrich/show.py
+msgid "IRS Form 990 filings"
+msgstr "Звіти IRS, форма 990"
+
+#: apps/orgs/enrich/show.py
+msgid "Registrar of Amutot on data.gov.il"
+msgstr "Реєстр амута на data.gov.il"
+
+#: apps/orgs/enrich/show.py
+msgid "the nonprofit’s own website"
+msgstr "власний вебсайт неприбуткової організації"
+
+#: apps/orgs/forms.py
+msgid "Name"
+msgstr "Ім'я"
+
+#: apps/orgs/forms.py
+msgid "One-line summary"
+msgstr "Короткий опис в одному рядку"
+
+#: apps/orgs/forms.py
+msgid "About"
+msgstr "Про нас"
+
+#: apps/orgs/forms.py
+msgid "Country"
+msgstr "Країна"
+
+#: apps/orgs/forms.py
+msgid "City"
+msgstr "Місто"
+
+#: apps/orgs/forms.py
+msgid "Website"
+msgstr "Вебсайт"
+
+#: apps/orgs/forms.py
+msgid "Shown under the name, for example what you do or who you help."
+msgstr "Показується під назвою, наприклад, чим ви займаєтеся або кому допомагаєте."
+
+#: apps/orgs/forms.py
+msgid "Optional. Starts with https://"
+msgstr "Необов'язково. Починається з https://"
+
+#: apps/orgs/forms.py
+msgid "Public contact email"
+msgstr "Публічна електронна пошта для контактів"
+
+#: apps/orgs/forms.py
+msgid "Public phone number"
+msgstr "Публічний номер телефону"
+
+#: apps/orgs/forms.py
+msgid "Optional. Shown to everyone on your public page, so use an address meant for the public."
+msgstr "Необов'язково. Показується всім на вашій публічній сторінці, тож вкажіть адресу, призначену для публічного використання."
+
+#: apps/orgs/forms.py
+msgid "Optional. Shown to everyone on your public page."
+msgstr "Необов'язково. Показується всім на вашій публічній сторінці."
+
+#: apps/orgs/forms.py
+msgid "Registry number (optional)"
+msgstr "Реєстраційний номер (необов'язково)"
+
+#: apps/orgs/forms.py
+msgid "A nonprofit can give its registration number to speed up the review. Leave it empty if your country has none."
+msgstr "Неприбуткова організація може вказати свій реєстраційний номер, щоб прискорити розгляд. Залиште поле порожнім, якщо у вашій країні такого номера немає."
+
+#: apps/orgs/forms.py
+msgid "Registering as"
+msgstr "Реєструєтеся як"
+
+#: apps/orgs/forms.py
+msgid "What is this document?"
+msgstr "Що це за документ?"
+
+#: apps/orgs/forms.py
+msgid "File"
+msgstr "Файл"
+
+#: apps/orgs/forms.py
+msgid "PDF, JPG or PNG, up to 5 MB. Only our review team can open it, and we delete it once we have decided."
+msgstr "PDF, JPG або PNG, до 5 МБ. Відкрити його може лише наша команда перевірки, і ми видаляємо його після рішення."
+
+#: apps/orgs/forms.py
+msgid "Email address"
+msgstr "Адреса електронної пошти"
+
+#: apps/orgs/forms.py
+msgid "Role"
+msgstr "Роль"
+
+#: apps/orgs/imported.py
+msgid "Choose a picture first."
+msgstr "Спершу оберіть зображення."
+
+#: apps/orgs/imported.py
+msgid "Your picture is saved."
+msgstr "Ваше зображення збережено."
+
+#: apps/orgs/imported.py
+msgid "The pictures were removed."
+msgstr "Зображення видалено."
+
+#: apps/orgs/imported.py
+msgid "Saved."
+msgstr "Збережено."
+
+#: apps/orgs/models.py
+msgid "Nonprofit"
+msgstr "Некомерційна організація"
+
+#: apps/orgs/models.py
+msgid "Business"
+msgstr "Бізнес"
+
+#: apps/orgs/models.py
+msgid "Waiting for approval"
+msgstr "Очікує на схвалення"
+
+#: apps/orgs/models.py
+msgid "Approved"
+msgstr "Схвалено"
+
+#: apps/orgs/models.py
+msgid "Not approved"
+msgstr "Не схвалено"
+
+#: apps/orgs/models.py
+msgid "Closed"
+msgstr "Закрито"
+
+#: apps/orgs/models.py
+msgid "Owner"
+msgstr "Власник"
+
+#: apps/orgs/models.py
+msgid "Admin"
+msgstr "Адміністратор"
+
+#: apps/orgs/models.py
+msgid "Coordinator"
+msgstr "Координатор"
+
+#: apps/orgs/models.py
+msgid "Staff"
+msgstr "Персонал"
+
+#: apps/orgs/models.py
+msgid "Israel"
+msgstr "Ізраїль"
+
+#: apps/orgs/models.py
+msgid "United States"
+msgstr "Сполучені Штати"
+
+#: apps/orgs/models.py
+msgid "Another country"
+msgstr "Інша країна"
+
+#: apps/orgs/models.py
+msgid "Tax authority letter"
+msgstr "Лист від податкового органу"
+
+#: apps/orgs/models.py
+msgid "Denomination or parent body letter"
+msgstr "Лист від конфесії або вищого органу"
+
+#: apps/orgs/models.py
+msgid "Official letter for the agency"
+msgstr "Офіційний лист для агентства"
+
+#: apps/orgs/models.py
+msgid "Another document"
+msgstr "Інший документ"
+
+#: apps/orgs/models.py
+msgid "Active"
+msgstr "Активний"
+
+#: apps/orgs/models.py
+msgid "Not active"
+msgstr "Неактивний"
+
+#: apps/orgs/models.py
+msgid "Public charity"
+msgstr "Громадська благодійна організація"
+
+#: apps/orgs/models.py
+msgid "Registered association (amuta)"
+msgstr "Зареєстроване товариство (амута)"
+
+#: apps/orgs/models.py
+msgid "Group-ruling subordinate"
+msgstr "Підпорядкована організація з груповим звільненням"
+
+#: apps/orgs/models.py
+msgid "Church"
+msgstr "Церква"
+
+#: apps/orgs/models.py
+msgid "Public-benefit company"
+msgstr "Громадська компанія з метою суспільної користі"
+
+#: apps/orgs/models.py
+msgid "Public endowment"
+msgstr "Громадський фонд"
+
+#: apps/orgs/models.py
+msgid "Public school"
+msgstr "Державна школа"
+
+#: apps/orgs/models.py
+msgid "Public library"
+msgstr "Публічна бібліотека"
+
+#: apps/orgs/models.py
+msgid "Local authority"
+msgstr "Місцевий орган влади"
+
+#: apps/orgs/models.py
+msgid "Educational institution"
+msgstr "Навчальний заклад"
+
+#: apps/orgs/models.py
+msgid "Matched"
+msgstr "Знайдено відповідність"
+
+#: apps/orgs/models.py
+msgid "Matched, but not active"
+msgstr "Відповідність знайдено, але не активна"
+
+#: apps/orgs/models.py
+msgid "Not found"
+msgstr "Не знайдено"
+
+#: apps/orgs/profile.py
+msgid "The banner was removed."
+msgstr "Банер видалено."
+
+#: apps/orgs/profile.py
+msgid "Your banner is saved."
+msgstr "Ваш банер збережено."
+
+#: apps/orgs/proof.py
+msgid "Your document was added. Only our review team can open it."
+msgstr "Ваш документ додано. Відкрити його може лише наша команда перевірки."
+
+#: apps/orgs/proof.py
+msgid "The document was taken back and deleted."
+msgstr "Документ відкликано і видалено."
+
+#: apps/orgs/registry/il.py
+msgid "Registrar of Amutot, Ministry of Justice (data.gov.il)"
+msgstr "Реєстратор амутот, Міністерство юстиції (data.gov.il)"
+
+#: apps/orgs/registry/il.py
+msgid "Registrar of Endowments, Ministry of Justice (data.gov.il), Creative Commons Attribution"
+msgstr "Реєстратор фондів, Міністерство юстиції (data.gov.il), ліцензія Creative Commons Attribution"
+
+#: apps/orgs/registry/il.py
+msgid "National Digital Agency, local authorities (data.gov.il)"
+msgstr "Національна цифрова агенція, органи місцевого самоврядування (data.gov.il)"
+
+#: apps/orgs/registry/il.py
+msgid "Ministry of Education, educational institutions (data.gov.il)"
+msgstr "Міністерство освіти, навчальні заклади (data.gov.il)"
+
+#: apps/orgs/registry/il.py
+msgid "amuta number"
+msgstr "номер амути"
+
+#: apps/orgs/registry/il.py
+msgid "Amuta registration number"
+msgstr "Реєстраційний номер амути"
+
+#: apps/orgs/registry/il.py
+msgid "Nine digits, with or without dashes, for example 58-012345-6. It is on your certificate from the Registrar of Amutot."
+msgstr "Дев'ять цифр, з дефісами або без них, наприклад 58-012345-6. Він є у вашому свідоцтві від реєстратора амутот."
+
+#: apps/orgs/registry/il.py
+msgid "That does not look like an amuta number. Use nine digits, for example 58-012345-6."
+msgstr "Схоже, це не номер амути. Введіть дев'ять цифр, наприклад 58-012345-6."
+
+#: apps/orgs/registry/il.py
+msgid "company number"
+msgstr "номер компанії"
+
+#: apps/orgs/registry/il.py
+msgid "endowment file number"
+msgstr "номер справи фонду"
+
+#: apps/orgs/registry/il.py
+msgid "authority code"
+msgstr "код органу"
+
+#: apps/orgs/registry/il.py
+msgid "institution symbol"
+msgstr "символ установи"
+
+#: apps/orgs/registry/services.py
+msgid "name differs"
+msgstr "назва не збігається"
+
+#: apps/orgs/registry/services.py
+msgid "another organization gave this number"
+msgstr "цей номер вказала інша організація"
+
+#: apps/orgs/registry/services.py
+msgid "Registered nonprofit (%(country)s %(name)s ending %(last)s)"
+msgstr "Зареєстрована неприбуткова організація (%(country)s %(name)s, закінчується на %(last)s)"
+
+#: apps/orgs/registry/us.py
+msgid "IRS Publication 78"
+msgstr "IRS Publication 78"
+
+#: apps/orgs/registry/us.py
+msgid "IRS Exempt Organizations Business Master File"
+msgstr "IRS Exempt Organizations Business Master File"
+
+#: apps/orgs/registry/us.py
+msgid "National Center for Education Statistics, Common Core of Data (US Department of Education)"
+msgstr "Національний центр статистики освіти, Common Core of Data (Міністерство освіти США)"
+
+#: apps/orgs/registry/us.py
+msgid "Institute of Museum and Library Services, Public Libraries Survey"
+msgstr "Інститут музейних і бібліотечних послуг, опитування публічних бібліотек"
+
+#: apps/orgs/registry/us.py
+msgid "EIN"
+msgstr "EIN"
+
+#: apps/orgs/registry/us.py
+msgid "EIN (Employer Identification Number)"
+msgstr "EIN (ідентифікаційний номер роботодавця)"
+
+#: apps/orgs/registry/us.py
+msgid "Nine digits, with or without the dash, for example 12-3456789. It is on your IRS determination letter."
+msgstr "Дев'ять цифр, з дефісом або без нього, наприклад 12-3456789. Він є у вашому листі про визначення статусу IRS."
+
+#: apps/orgs/registry/us.py
+msgid "That does not look like an EIN. Use nine digits, for example 12-3456789."
+msgstr "Схоже, це не EIN. Введіть дев'ять цифр, наприклад 12-3456789."
+
+#: apps/orgs/registry/us.py
+msgid "NCES school ID"
+msgstr "ідентифікатор школи NCES"
+
+#: apps/orgs/registry/us.py
+msgid "IMLS library key"
+msgstr "ключ бібліотеки IMLS"
+
+#: apps/orgs/removal.py
+msgid "What should be removed, and why? (optional)"
+msgstr "Що слід видалити і чому? (необов'язково)"
+
+#: apps/orgs/removal.py
+msgid "Email address, only if you want an answer (optional)"
+msgstr "Електронна адреса, лише якщо хочете отримати відповідь (необов'язково)"
+
+#: apps/orgs/services.py
+msgid "You already run %(count)d organizations. Contact us if you need more."
+msgstr "Ви вже керуєте %(count)d організаціями. Зверніться до нас, якщо вам потрібні ще."
+
+#: apps/orgs/services.py
+msgid "We could not register the organization. Please try again."
+msgstr "Не вдалося зареєструвати організацію. Спробуйте ще раз."
+
+#: apps/orgs/services.py
+msgid "An organization needs at least one owner. Make someone else an owner first."
+msgstr "Організація має мати щонайменше одного власника. Спочатку призначте власником когось іншого."
+
+#: apps/orgs/services.py
+msgid "You cannot invite someone with that role."
+msgstr "Ви не можете запросити людину з такою роллю."
+
+#: apps/orgs/services.py
+msgid "That person is already on the team."
+msgstr "Ця людина вже в команді."
+
+#: apps/orgs/services.py
+msgid "You cannot change this person's role."
+msgstr "Ви не можете змінити роль цієї людини."
+
+#: apps/orgs/services.py
+msgid "You cannot give someone that role."
+msgstr "Ви не можете призначити людині таку роль."
+
+#: apps/orgs/services.py
+msgid "You cannot remove this person."
+msgstr "Ви не можете видалити цю людину."
+
+#: apps/orgs/services.py
+msgid "You cannot cancel this invitation."
+msgstr "Ви не можете скасувати це запрошення."
+
+#: apps/orgs/team.py
+msgid "You left the team."
+msgstr "Ви вийшли з команди."
+
+#: apps/orgs/team.py
+msgid "Invitation saved. They see it when they log in with that address."
+msgstr "Запрошення збережено. Людина побачить його, коли увійде з цією адресою."
+
+#: apps/orgs/team.py
+msgid "The role was changed."
+msgstr "Роль змінено."
+
+#: apps/orgs/team.py
+msgid "The person was removed from the team."
+msgstr "Людину видалено з команди."
+
+#: apps/orgs/team.py
+msgid "The invitation was cancelled."
+msgstr "Запрошення скасовано."
+
+#: apps/orgs/team.py
+msgid "You joined the team."
+msgstr "Ви приєдналися до команди."
+
+#: apps/orgs/team.py
+msgid "The invitation was declined."
+msgstr "Запрошення відхилено."
+
+#: apps/orgs/templates/orgs/_dash_biz_centre.html
+msgid "About your business"
+msgstr "Про ваш бізнес"
+
+#: apps/orgs/templates/orgs/_dash_biz_centre.html
+msgid "Company name"
+msgstr "Назва компанії"
+
+#: apps/orgs/templates/orgs/_dash_biz_centre.html
+msgid "Sponsorship plan"
+msgstr "План спонсорства"
+
+#: apps/orgs/templates/orgs/_dash_biz_centre.html
+msgid "No plan yet"
+msgstr "Плану ще немає"
+
+#: apps/orgs/templates/orgs/_dash_biz_left.html
+msgid "Sponsorship"
+msgstr "Спонсорство"
+
+#: apps/orgs/templates/orgs/_dash_biz_left.html
+msgid "A plan is a paid sponsorship of Better Volunteer."
+msgstr "План є платним спонсорством Better Volunteer."
+
+#: apps/orgs/templates/orgs/_dash_biz_left.html
+msgid "Sponsorship options"
+msgstr "Варіанти спонсорства"
+
+#: apps/orgs/templates/orgs/_dash_biz_left.html
+msgid "Business profile"
+msgstr "Профіль бізнесу"
+
+#: apps/orgs/templates/orgs/_dash_biz_left.html
+msgid "Team"
+msgstr "Команда"
+
+#: apps/orgs/templates/orgs/_dash_biz_right.html
+msgid "Calendar"
+msgstr "Календар"
+
+#: apps/orgs/templates/orgs/_dash_biz_right.html
+msgid "Days your business hosts or sponsors show a dot here."
+msgstr "Дні, коли ваш бізнес приймає або спонсорує заходи, тут позначаються крапкою."
+
+#: apps/orgs/templates/orgs/_dash_biz_right.html
+msgid "Invite staff to join us"
+msgstr "Запросіть персонал приєднатися"
+
+#: apps/orgs/templates/orgs/_dash_day.html
+msgid "Signed up: %(count)s of %(capacity)s"
+msgstr "Записалися: %(count)s з %(capacity)s"
+
+#: apps/orgs/templates/orgs/_dash_day.html
+msgid "Signed up: %(count)s"
+msgstr "Записалися: %(count)s"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Show us who you are"
+msgstr "Розкажіть нам, хто ви"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "We have your document and will review your registration. You can add another or take one back."
+msgstr "Ми отримали ваш документ і розглянемо вашу реєстрацію. Ви можете додати ще один або забрати один."
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "See your documents"
+msgstr "Переглянути ваші документи"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "A church or public agency is in no nonprofit register. Add a document and we can review your registration."
+msgstr "Церква або державний орган не внесені до жодного реєстру неприбуткових організацій. Додайте документ, і ми зможемо розглянути вашу реєстрацію."
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Add a document"
+msgstr "Додати документ"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Today"
+msgstr "Сьогодні"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Open the live check-in board"
+msgstr "Відкрити дошку реєстрації на місці"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "No volunteer day today."
+msgstr "Сьогодні днів волонтерства немає."
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Coming up"
+msgstr "Найближчі"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "See all volunteer days"
+msgstr "Переглянути всі дні волонтерства"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "No volunteer day is planned yet."
+msgstr "Днів волонтерства ще не заплановано."
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Post your first volunteer day"
+msgstr "Опублікуйте ваш перший день волонтерства"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Recently verified hours"
+msgstr "Нещодавно підтверджені години"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Verified hours appear here once you confirm the first entry from a volunteer."
+msgstr "Підтверджені години з'являться тут, щойно ви підтвердите перший запис волонтера."
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Verify hours"
+msgstr "Підтвердити години"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Your team"
+msgstr "Ваша команда"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "See the team"
+msgstr "Переглянути команду"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "People on the team: %(count)s"
+msgstr "Людей у команді: %(count)s"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Volunteer"
+msgstr "Волонтер"
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "Your hours"
+msgstr "Ваші години"
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "Total Better Volunteer hours registered"
+msgstr "Усього зареєстровано годин Better Volunteer"
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "Pending logged hours"
+msgstr "Годин, що очікують на підтвердження"
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "You have overdue entries"
+msgstr "У вас є прострочені записи"
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "View overdue"
+msgstr "Переглянути прострочені"
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "Overdue: %(count)s"
+msgstr "Прострочено: %(count)s"
+
+#: apps/orgs/templates/orgs/_dash_np_right.html
+msgid "Add a volunteer day"
+msgstr "Додати день волонтерства"
+
+#: apps/orgs/templates/orgs/_dash_np_right.html
+msgid "Only owners, admins and coordinators can post or change volunteer days."
+msgstr "Лише власники, адміністратори та координатори можуть публікувати або змінювати дні волонтерства."
+
+#: apps/orgs/templates/orgs/_dash_np_right.html
+msgid "You can post volunteer days once your organization is approved."
+msgstr "Ви зможете публікувати дні волонтерства після схвалення вашої організації."
+
+#: apps/orgs/templates/orgs/_dash_np_right.html
+msgid "List days from your own calendar"
+msgstr "Додавати дні з власного календаря"
+
+#: apps/orgs/templates/orgs/_dash_np_right.html
+msgid "Categories"
+msgstr "Категорії"
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "Edit your page"
+msgstr "Редагувати сторінку"
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "Approved. Your page is public."
+msgstr "Схвалено. Ваша сторінка публічна."
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "Waiting for approval. We review every new organization; only your team can see your page until then."
+msgstr "Очікує на схвалення. Ми розглядаємо кожну нову організацію; до того часу сторінку бачить лише ваша команда."
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "Not approved yet. Update your page and contact us to ask for another look."
+msgstr "Ще не схвалено. Оновіть сторінку і зверніться до нас, щоб попросити ще раз розглянути її."
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "This organization is closed."
+msgstr "Цю організацію закрито."
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "Review your page"
+msgstr "Перегляньте вашу сторінку"
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "View your public page"
+msgstr "Переглянути вашу публічну сторінку"
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "Source: %(source)s"
+msgstr "Джерело: %(source)s"
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "What happens next"
+msgstr "Що буде далі"
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "You registered"
+msgstr "Ви зареєструвалися"
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "We review it"
+msgstr "Ми розглядаємо її"
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "A member of our team reads your registration. If you gave a register number, they check it against the official register."
+msgstr "Член нашої команди читає вашу реєстрацію. Якщо ви вказали реєстраційний номер, він звіряє його з офіційним реєстром."
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "Your page goes public"
+msgstr "Ваша сторінка стає публічною"
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "When we approve it, the message at the top of this page changes, your page is public and you can post volunteer days, once or every week."
+msgstr "Щойно ми схвалимо її, повідомлення вгорі цієї сторінки зміниться, ваша сторінка стане публічною, і ви зможете публікувати дні волонтерства одноразово або щотижня."
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "Invite your team while you wait"
+msgstr "Запросіть команду, поки чекаєте"
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "On %(day)s. Only your team can see your page until we decide."
+msgstr "%(day)s. Сторінку бачить лише ваша команда, доки ми не ухвалимо рішення."
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "We aimed to answer by %(day)s and it is taking longer. Your registration is still waiting, and nothing is lost."
+msgstr "Ми планували відповісти до %(day)s, але це триває довше. Ваша реєстрація ще очікує, і нічого не втрачено."
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "We aim to answer by %(day)s."
+msgstr "Ми плануємо відповісти до %(day)s."
+
+#: apps/orgs/templates/orgs/_finder.html
+msgid "Type at least three letters of the name, or the whole number."
+msgstr "Введіть щонайменше три літери назви або весь номер."
+
+#: apps/orgs/templates/orgs/_finder.html
+msgid "Search"
+msgstr "Пошук"
+
+#: apps/orgs/templates/orgs/_finder.html
+msgid "Name or %(number)s"
+msgstr "Назва або %(number)s"
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "We could not find that number"
+msgstr "Ми не знайшли такого номера"
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "We found this in the official register"
+msgstr "Ми знайшли це в офіційному реєстрі"
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "The register lists it as not active"
+msgstr "Реєстр вказує, що вона не активна"
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "Source"
+msgstr "Джерело"
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "A register may list a body as struck off, dissolved or winding up. You can still register; our team will look at it."
+msgstr "Реєстр може вказувати орган як виключений, ліквідований або такий, що ліквідується. Ви все одно можете зареєструватися; наша команда розгляне це."
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "Use this name and city on our page"
+msgstr "Використати цю назву та місто на нашій сторінці"
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "Another organization has already registered with this number. You can still register: our team reviews both."
+msgstr "Інша організація вже зареєструвалася з цим номером. Ви все одно можете зареєструватися: наша команда розгляне обидві заявки."
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "A number alone does not show who you are. Our team still reviews every organization before its page is public."
+msgstr "Сам номер не показує, хто ви. Наша команда все одно розглядає кожну організацію, перш ніж її сторінка стане публічною."
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "We did not find %(name)s %(number)s in the list from %(source)s. Please look for a typing mistake. If the number is right (a new organization may not be listed yet), you can still register: our team reviews it by hand."
+msgstr "Ми не знайшли %(name)s %(number)s у списку від %(source)s. Перевірте, чи не було помилки під час введення. Якщо номер правильний (нову організацію могли ще не внести до списку), ви все одно можете зареєструватися: наша команда розгляне її вручну."
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "From public records"
+msgstr "З публічних записів"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Sources:"
+msgstr "Джерела:"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Mission"
+msgstr "Місія"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Field of work"
+msgstr "Сфера діяльності"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Programs"
+msgstr "Програми"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Address"
+msgstr "Адреса"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Phone"
+msgstr "Телефон"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Public contact"
+msgstr "Публічний контакт"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Details come from public sources and may be out of date."
+msgstr "Відомості взято з публічних джерел і можуть бути застарілими."
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Do you work here? Claim this page to correct, replace or remove any of it."
+msgstr "Ви тут працюєте? Заявіть права на цю сторінку, щоб виправити, замінити або видалити будь-яку її частину."
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Ask for removal"
+msgstr "Попросити видалити"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Logo of %(name)s"
+msgstr "Логотип %(name)s"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Checked on %(date)s."
+msgstr "Перевірено %(date)s."
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Pictures were taken from %(host)s, the nonprofit’s own website."
+msgstr "Зображення взято з %(host)s, власного вебсайту неприбуткової організації."
+
+#: apps/orgs/templates/orgs/banner.html
+msgid "Banner picture"
+msgstr "Зображення банера"
+
+#: apps/orgs/templates/orgs/banner.html
+msgid "A wide picture at the top of your public page. Use a picture you own or have the right to show, with no faces of people who did not agree to it. Everyone who opens your page can see it once the page is approved."
+msgstr "Широке зображення у верхній частині вашої публічної сторінки. Використовуйте зображення, яке належить вам або яке ви маєте право показувати, без облич людей, які на це не погодилися. Після схвалення сторінки її банер бачить кожен, хто її відкриває."
+
+#: apps/orgs/templates/orgs/banner.html
+msgid "Picture (wide, at least 800 pixels)"
+msgstr "Зображення (широке, щонайменше 800 пікселів)"
+
+#: apps/orgs/templates/orgs/banner.html
+msgid "Save the banner"
+msgstr "Зберегти банер"
+
+#: apps/orgs/templates/orgs/banner.html
+msgid "Remove the banner"
+msgstr "Видалити банер"
+
+#: apps/orgs/templates/orgs/banner.html
+msgid "Only owners and admins can change this."
+msgstr "Це можуть змінювати лише власники та адміністратори."
+
+#: apps/orgs/templates/orgs/banner.html
+msgid "Back to your page settings"
+msgstr "Повернутися до налаштувань сторінки"
+
+#: apps/orgs/templates/orgs/banner.html
+msgid "See how your public page looks"
+msgstr "Подивіться, як виглядає ваша публічна сторінка"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Browse nonprofits"
+msgstr "Переглянути неприбуткові організації"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Every organization in the official registers, by state or city."
+msgstr "Кожна організація з офіційних реєстрів за штатом або містом."
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Browse the registers"
+msgstr "Переглянути реєстри"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Browse"
+msgstr "Переглянути"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Where you are"
+msgstr "Де ви перебуваєте"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "States"
+msgstr "Штати"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "First letter of the city"
+msgstr "Перша літера назви міста"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Jump to a letter"
+msgstr "Перейти до літери"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Cities"
+msgstr "Міста"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "That page took too long to load. Try again in a moment."
+msgstr "Ця сторінка завантажувалася занадто довго. Спробуйте ще раз за мить."
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Pages"
+msgstr "Сторінки"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Previous"
+msgstr "Назад"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Next"
+msgstr "Далі"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Rather search by name or register number?"
+msgstr "Бажаєте краще шукати за назвою або реєстраційним номером?"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Organizations listed in %(country)s"
+msgstr "Організації, внесені до реєстру (%(country)s)"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "%(total)s organizations from the official registers. Choose where to start, then a city, then the organization."
+msgstr "Організацій з офіційних реєстрів: %(total)s. Оберіть, з чого почати: регіон, потім місто, потім організацію."
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "%(count)s organizations here. Choose a city."
+msgstr "Тут організацій: %(count)s. Оберіть місто."
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "%(count)s organizations in this city, in name order."
+msgstr "Організацій у цьому місті: %(count)s, за алфавітом."
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Showing %(first)s to %(last)s of %(count)s."
+msgstr "Показано з %(first)s по %(last)s з %(count)s."
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Listed from the official registers: %(sources)s. Better Volunteer has not checked these entries."
+msgstr "Внесено з офіційних реєстрів: %(sources)s. Better Volunteer не перевіряв ці записи."
+
+#: apps/orgs/templates/orgs/dashboard.html
+msgid "Dashboard"
+msgstr "Панель керування"
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "Your page"
+msgstr "Ваша сторінка"
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "(until it is approved, only your team sees it)"
+msgstr "(доки її не схвалено, бачить лише ваша команда)"
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "This is what people see on your public page. Changes show straight away once the page is approved."
+msgstr "Так люди бачать вашу публічну сторінку. Після схвалення сторінки зміни одразу стають видимими."
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "Save"
+msgstr "Зберегти"
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "Only owners and admins can change this page."
+msgstr "Це можуть змінювати лише власники та адміністратори цієї сторінки."
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "Choose the causes you serve"
+msgstr "Оберіть цілі, яким ви служите"
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "Add or change your banner picture"
+msgstr "Додати або змінити зображення банера"
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "Pictures and details copied from public sources"
+msgstr "Зображення та відомості, скопійовані з публічних джерел"
+
+#: apps/orgs/templates/orgs/find.html
+msgid "Find your nonprofit"
+msgstr "Знайдіть свою неприбуткову організацію"
+
+#: apps/orgs/templates/orgs/find.html
+msgid "Every nonprofit in the official registers is listed. Find yours and claim its page."
+msgstr "Кожна неприбуткова організація з офіційних реєстрів внесена до списку. Знайдіть свою та заявіть права на її сторінку."
+
+#: apps/orgs/templates/orgs/find.html
+msgid "For nonprofits"
+msgstr "Для некомерційних організацій"
+
+#: apps/orgs/templates/orgs/find.html
+msgid "Every nonprofit in the official registers is already listed. Find yours, then claim its page."
+msgstr "Кожна неприбуткова організація з офіційних реєстрів уже внесена до списку. Знайдіть свою, а потім заявіть права на її сторінку."
+
+#: apps/orgs/templates/orgs/find.html
+msgid "Type at least three letters, or the whole register number."
+msgstr "Введіть щонайменше три літери або весь реєстраційний номер."
+
+#: apps/orgs/templates/orgs/find.html
+msgid "That search took too long. Try more of the name, or the register number."
+msgstr "Цей пошук виконувався занадто довго. Введіть більше літер назви або реєстраційний номер."
+
+#: apps/orgs/templates/orgs/find.html
+msgid "Showing the first 20. Add more of the name to narrow the list."
+msgstr "Показано перші 20. Додайте більше літер назви, щоб звузити список."
+
+#: apps/orgs/templates/orgs/find.html
+msgid "Nothing found"
+msgstr "Нічого не знайдено"
+
+#: apps/orgs/templates/orgs/find.html
+msgid "Check the spelling, or try a shorter part of the name or the register number. A nonprofit that is not in the register can still register by hand."
+msgstr "Перевірте написання або спробуйте коротшу частину назви чи реєстраційний номер. Неприбуткова організація, якої немає в реєстрі, може зареєструватися вручну."
+
+#: apps/orgs/templates/orgs/find.html
+msgid "Register your nonprofit"
+msgstr "Зареєструйте свою некомерційну організацію"
+
+#: apps/orgs/templates/orgs/find.html
+msgid "The registers are not available yet"
+msgstr "Реєстри поки недоступні"
+
+#: apps/orgs/templates/orgs/find.html
+msgid "You can still register your nonprofit by hand. We review every new organization before its page is public."
+msgstr "Ви можете зареєструвати неприбуткову організацію вручну. Перш ніж сторінка стане публічною, ми розглядаємо кожну нову організацію."
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Copied details"
+msgstr "Скопійовані відомості"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Better Volunteer copied your address, phone, mission and programs from public registers, and your logo and cover picture from your own website. What you write on your page always comes first. You can replace the pictures, remove them, or withdraw everything copied."
+msgstr "Better Volunteer скопіював вашу адресу, телефон, місію та програми з публічних реєстрів, а логотип і обкладинку з вашого власного вебсайту. Те, що ви написали на своїй сторінці, завжди має перевагу. Ви можете замінити зображення, видалити їх або відкликати все скопійоване."
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Everything copied is withdrawn: your page shows only what you wrote."
+msgstr "Усе скопійоване відкликано: ваша сторінка показує лише те, що написали ви."
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Nothing copied is shown on your page."
+msgstr "Нічого скопійованого не відображається на вашій сторінці."
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Replace a picture"
+msgstr "Замінити зображення"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Logo (a square picture works best)"
+msgstr "Логотип (найкраще квадратне зображення)"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Save the logo"
+msgstr "Зберегти логотип"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Cover picture (wide, at least 800 pixels)"
+msgstr "Зображення обкладинки (широке, щонайменше 800 пікселів)"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Save the cover picture"
+msgstr "Зберегти зображення обкладинки"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Remove"
+msgstr "Видалити"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Remove the copied pictures"
+msgstr "Видалити скопійовані зображення"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Show the copied details again"
+msgstr "Знову показати скопійовані відомості"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Withdraw everything copied"
+msgstr "Відкликати все скопійоване"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "This nonprofit is listed from the official register and has not joined Better Volunteer yet."
+msgstr "Цю неприбуткову організацію внесено з офіційного реєстру, і вона ще не приєдналася до Better Volunteer."
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "A claim is waiting for review"
+msgstr "Заявку на права очікує розгляд"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "Unclaimed"
+msgstr "Права не заявлено"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "I work here"
+msgstr "Я тут працюю"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "I volunteered here"
+msgstr "Я тут волонтерив"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "About this page"
+msgstr "Про цю сторінку"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "This organization is listed from an official public list. It is not a member of Better Volunteer, so it has no volunteer days here and nobody can verify volunteer hours for it."
+msgstr "Цю організацію внесено з офіційного публічного списку. Вона не є учасницею Better Volunteer, тому тут немає днів волонтерства і ніхто не може підтвердити для неї години волонтерства."
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "This nonprofit is listed from the official register. It has not joined Better Volunteer yet, so it has no volunteer days here and nobody can verify volunteer hours for it."
+msgstr "Цю неприбуткову організацію внесено з офіційного реєстру. Вона ще не приєдналася до Better Volunteer, тому тут немає днів волонтерства і ніхто не може підтвердити для неї години волонтерства."
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "If you volunteered here, choose “I volunteered here” to note your hours. Only you can see them, and they count toward nothing until this nonprofit joins and a team member verifies them."
+msgstr "Якщо ви тут волонтерили, оберіть «Я тут волонтерив», щоб зафіксувати свої години. Бачите їх лише ви, і вони нічого не враховують, доки ця неприбуткова організація не приєднається та член команди не підтвердить їх."
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "Someone has already asked to claim this page and we are reviewing it. If you work here too, ask them to invite you to the team."
+msgstr "Хтось уже подав заявку на права на цю сторінку, і ми її розглядаємо. Якщо ви також працюєте тут, попросіть їх запросити вас до команди."
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "If you work here, choose “I work here”. We check the register and review every claim before the page is handed to you."
+msgstr "Якщо ви тут працюєте, оберіть «Я тут працюю». Ми звіряємо реєстр і розглядаємо кожну заявку, перш ніж передати сторінку вам."
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "Details"
+msgstr "Відомості"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "Location"
+msgstr "Розташування"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "Registry"
+msgstr "Реєстр"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "Search for another nonprofit"
+msgstr "Шукати іншу неприбуткову організацію"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "%(kind)s (%(name)s ending %(last)s)"
+msgstr "%(kind)s (%(name)s, закінчується на %(last)s)"
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Is this your organization?"
+msgstr "Це ваша організація?"
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Register your organization"
+msgstr "Зареєструвати вашу організацію"
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Yes, this is our organization"
+msgstr "Так, це наша організація"
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Register anyway"
+msgstr "Зареєструвати все одно"
+
+#: apps/orgs/templates/orgs/new.html
+msgid "No, change the number"
+msgstr "Ні, змінити номер"
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Tell us who you are. We review every new organization before its page is public. You become its owner and can invite your team afterwards."
+msgstr "Розкажіть нам, хто ви. Ми розглядаємо кожну нову організацію, перш ніж її сторінка стане публічною. Після цього ви станете її власником і зможете запросити свою команду."
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Register"
+msgstr "Зареєструвати"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Open the dashboard"
+msgstr "Відкрити панель керування"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Upcoming volunteer days"
+msgstr "Найближчі дні волонтерства"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Only your team can see this page until it is approved."
+msgstr "Доки сторінку не схвалено, бачить лише ваша команда."
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Contact"
+msgstr "Контакти"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "No volunteer days are listed yet"
+msgstr "Дні волонтерства ще не внесено"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "When this nonprofit posts a volunteer day, it appears here."
+msgstr "Коли ця неприбуткова організація опублікує день волонтерства, він з'явиться тут."
+
+#: apps/orgs/templates/orgs/page.html
+msgid "No rewards are on offer yet"
+msgstr "Нагороди ще не пропонуються"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "When this business thanks volunteers with a reward, it appears here."
+msgstr "Коли цей бізнес дякує волонтерам нагородою, вона з'явиться тут."
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Find volunteer opportunities near you"
+msgstr "Знайдіть можливості для волонтерства поблизу"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Job openings"
+msgstr "Вакансії"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Remote"
+msgstr "Віддалено"
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Churches and public agencies such as schools, libraries and parks are in no nonprofit register, so we ask for one document before we hand you the page. Only our review team can open it, and we delete it as soon as we have decided."
+msgstr "Церкви та державні установи, як-от школи, бібліотеки й парки, не входять до жодного реєстру неприбуткових організацій, тому ми просимо один документ, перш ніж передати вам сторінку. Бачити його може лише наша команда перевірки, і ми видаляємо його, щойно приймаємо рішення."
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "For example a letter from the tax authority, from your denomination or district, or an official letter showing you act for the agency. Do not send identity cards, passports, bank details or anyone’s home address."
+msgstr "Наприклад, лист від податкового органу, від вашої конфесії чи округу або офіційний лист, що підтверджує, що ви дієте від імені установи. Не надсилайте посвідчення особи, паспорти, банківські реквізити чи домашню адресу будь-кого."
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Add the document"
+msgstr "Додати документ"
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Owners and admins add the documents. Ask one of them if something is still missing."
+msgstr "Документи додають власники та адміністратори. Попросіть когось із них, якщо чогось ще бракує."
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Documents for the review"
+msgstr "Документи для розгляду"
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Deleted after the review"
+msgstr "Видаляються після розгляду"
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Take it back"
+msgstr "Відкликати"
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Nothing added yet."
+msgstr "Ще нічого не додано."
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Add one above and we will look at your registration with it."
+msgstr "Додайте документ вище, і ми розглянемо з ним вашу реєстрацію."
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Back to your dashboard"
+msgstr "Назад до панелі керування"
+
+#: apps/orgs/templates/orgs/removal.html
+msgid "Thank you. We read every request and hide the copied details of the page when it is right to."
+msgstr "Дякуємо. Ми читаємо кожне звернення та за потреби приховуємо скопійовані відомості сторінки."
+
+#: apps/orgs/templates/orgs/removal.html
+msgid "Back to the page"
+msgstr "Назад до сторінки"
+
+#: apps/orgs/templates/orgs/removal.html
+msgid "Leave this field empty"
+msgstr "Це поле залиште порожнім"
+
+#: apps/orgs/templates/orgs/removal.html
+msgid "Send request"
+msgstr "Надіслати запит"
+
+#: apps/orgs/templates/orgs/removal.html
+msgid "How we handle your data"
+msgstr "Як ми обробляємо ваші дані"
+
+#: apps/orgs/templates/orgs/removal.html
+msgid "The details on the page of %(name)s were copied from public sources. Tell us what should go. Staff decide; nothing is removed by this form alone. If you work here, claiming the page lets you correct or remove it yourself."
+msgstr "Відомості на сторінці %(name)s скопійовано з публічних джерел. Скажіть нам, що має бути видалено. Рішення ухвалює персонал; сама ця форма нічого не видаляє. Якщо ви тут працюєте, заявивши права на сторінку, ви зможете самі виправити або видалити її."
+
+#: apps/orgs/templates/orgs/team.html
+msgid "The people who run this organization. Invite someone by email, change their role or remove them."
+msgstr "Люди, які керують цією організацією. Запросіть когось електронною поштою, змініть їхню роль або видаліть їх."
+
+#: apps/orgs/templates/orgs/team.html
+msgid "The people who run this organization. Owners and admins manage the team."
+msgstr "Люди, які керують цією організацією. Власники та адміністратори керують командою."
+
+#: apps/orgs/templates/orgs/team.html
+msgid "People"
+msgstr "Люди"
+
+#: apps/orgs/templates/orgs/team.html
+msgid "You"
+msgstr "Ви"
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Change role"
+msgstr "Змінити роль"
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Leave the team"
+msgstr "Вийти з команди"
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Invite someone"
+msgstr "Запросити когось"
+
+#: apps/orgs/templates/orgs/team.html
+msgid "They see the invitation after they log in with this email address."
+msgstr "Запрошення вони побачать після входу з цією електронною адресою."
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Send invitation"
+msgstr "Надіслати запрошення"
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Invitations waiting"
+msgstr "Очікують запрошення"
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Cancel invitation"
+msgstr "Скасувати запрошення"
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Role of %(name)s"
+msgstr "Роль: %(name)s"
+
+#: apps/orgs/views.py
+msgid "Your organization is registered. Only your team can see its page until we approve it."
+msgstr "Вашу організацію зареєстровано. Доки ми її не схвалимо, сторінку бачить лише ваша команда."
+
+#: apps/orgs/views.py
+msgid "Your page was saved."
+msgstr "Вашу сторінку збережено."

@@ -1,0 +1,156 @@
+#
+msgid ""
+msgstr ""
+"Language: am\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/external/services.py
+msgid "Use the https address of your calendar (an .ics link)."
+msgstr "ከ https አድራሻ ጋር የቀን መቁጠሪያዎን ይጠቀሙ (የ.ics አገናኝ)።"
+
+#: apps/external/services.py
+msgid "That address did not give us a calendar file."
+msgstr "ያ አድራሻ የቀን መቁጠሪያ ፋይል አልሰጠንም።"
+
+#: apps/external/services.py
+msgid "That calendar file is too large."
+msgstr "ያ የቀን መቁጠሪያ ፋይል በጣም ትልቅ ነው።"
+
+#: apps/external/services.py
+msgid "We could not read that calendar. Check the address and try again."
+msgstr "ያንን የቀን መቁጠሪያ ማንበብ አልቻልንም። አድራሻውን ያረጋግጡ እና እንደገና ይሞክሩ።"
+
+#: apps/external/services.py
+msgid "You cannot change this organization's calendar."
+msgstr "የዚህን ድርጅት የቀን መቁጠሪያ መለወጥ አይችሉም።"
+
+#: apps/external/services.py
+msgid "Too many tries. Please wait an hour."
+msgstr "ብዙ ሙከራዎች። እባክዎ አንድ ሰዓት ይጠብቁ።"
+
+#: apps/external/services.py
+msgid "The calendar was read a moment ago. Please try again in a few minutes."
+msgstr "የቀን መቁጠሪያው ከአፍታ በፊት ተነቧል። እባክዎ ከጥቂት ደቂቃዎች በኋላ እንደገና ይሞክሩ።"
+
+#: apps/external/templates/external/_card.html
+msgid "All day"
+msgstr "ሙሉ ቀን"
+
+#: apps/external/templates/external/_card.html
+msgid "Log hours (not verified until the organization confirms them)"
+msgstr "ሰዓታት ይመዝግቡ (ድርጅቱ እስኪያረጋግጣቸው ድረስ አልተረጋገጡም)"
+
+#: apps/external/templates/external/_card.html
+msgid "See it on their calendar"
+msgstr "በእነሱ የቀን መቁጠሪያ ላይ ይመልከቱት"
+
+#: apps/external/templates/external/_card.html
+msgid "Report a problem with this listing"
+msgstr "ስለዚህ ዝርዝር ችግር ሪፖርት ያድርጉ"
+
+#: apps/external/templates/external/_card.html
+msgid "From %(name)s. Better Volunteer has not checked this day; you sign up on their page."
+msgstr "ከ%(name)s። Better Volunteer ይህን ቀን አላረጋገጠም፤ በእነሱ ገጽ ላይ ይመዘገባሉ።"
+
+#: apps/external/templates/external/_card.html
+msgid "See it on %(name)s"
+msgstr "በ%(name)s ላይ ይመልከቱት"
+
+#: apps/external/templates/external/_card.html
+msgid "Listed from %(name)s’s own calendar. Better Volunteer has not checked this day, and hours here are not verified by us."
+msgstr "ከ%(name)s የራሱ የቀን መቁጠሪያ የተዘረዘረ። Better Volunteer ይህን ቀን አላረጋገጠም፣ እዚህ ያሉ ሰዓታትም በእኛ አልተረጋገጡም።"
+
+#: apps/external/templates/external/_section.html
+msgid "Listed elsewhere"
+msgstr "በሌላ ቦታ የተዘረዘረ"
+
+#: apps/external/templates/external/_section.html
+msgid "These days come from organisations’ own calendars and from public sources such as the National Park Service. They are not posted on Better Volunteer: you sign up with the organiser, and hours you log for them wait for the organisation to verify them."
+msgstr "እነዚህ ቀኖች ከድርጅቶቹ የራሳቸው የቀን መቁጠሪያዎችና እንደ ብሔራዊ የፓርክ አገልግሎት ካሉ የሕዝብ ምንጮች የመጡ ናቸው። በBetter Volunteer ላይ አይለጠፉም፡ ከአዘጋጁ ጋር ይመዘገባሉ፣ ለእነሱ የሚመዘገቡ ሰዓቶችም ድርጅቱ እስኪያረጋግጣቸው ድረስ ይጠብቃሉ።"
+
+#: apps/external/templates/external/feed.html
+msgid "Your calendar"
+msgstr "የእርስዎ የቀን መቁጠሪያ"
+
+#: apps/external/templates/external/feed.html
+msgid "List days from your own calendar"
+msgstr "ቀኖችን ከራስዎ የቀን መቁጠሪያ ይዘርዝሩ"
+
+#: apps/external/templates/external/feed.html
+msgid "Add the address of your public calendar and the coming volunteer days in it appear on Better Volunteer’s Calendar and Explore pages, marked as listed from your calendar and linked back to it. We read it about once a day, never log in to anything and never copy anything but each day’s title, date, place and a short summary. These days are not volunteer days posted here: people sign up with you, and hours are not verified by us."
+msgstr "የሕዝብ የቀን መቁጠሪያዎን አድራሻ ያስገቡ፣ በውስጡ የሚመጡ የበጎ ፈቃደኝነት ቀኖች በBetter Volunteer የቀን መቁጠሪያ እና ያስሱ ገጾች ላይ ይታያሉ፣ ከእርስዎ የቀን መቁጠሪያ እንደተዘረዘሩ ምልክት ተደርጎባቸው ወደ እርስዎ ያገናኛሉ። በቀን አንድ ጊዜ ገደማ እናነባዋለን፣ በምንም ነገር አንገባም፣ እና የእያንዳንዱን ቀን ርዕስ፣ ቀን፣ ቦታና አጭር ማጠቃለያ ብቻ እንገለብጣለን። እነዚህ ቀኖች እዚህ የተለጠፉ የበጎ ፈቃደኝነት ቀኖች አይደሉም፡ ሰዎች ከእርስዎ ጋር ይመዘገባሉ፣ ሰዓቶችም በእኛ አይረጋገጡም።"
+
+#: apps/external/templates/external/feed.html
+msgid "Your calendar address"
+msgstr "የቀን መቁጠሪያዎ አድራሻ"
+
+#: apps/external/templates/external/feed.html
+msgid "Add your calendar address"
+msgstr "የቀን መቁጠሪያ አድራሻዎን ያስገቡ"
+
+#: apps/external/templates/external/feed.html
+msgid "Save and read it now"
+msgstr "ያስቀምጡ እና አሁን ያንብቡ"
+
+#: apps/external/templates/external/feed.html
+msgid "Add and read it now"
+msgstr "ጨምረው አሁን ያንብቡ"
+
+#: apps/external/templates/external/feed.html
+msgid "Only owners and admins of an approved nonprofit can change the calendar."
+msgstr "የዚህን ድርጅት ባለቤቶችና አስተዳዳሪዎች ብቻ የቀን መቁጠሪያውን መለወጥ ይችላሉ።"
+
+#: apps/external/templates/external/feed.html
+msgid "What we last read"
+msgstr "የመጨረሻ ያነበብነው"
+
+#: apps/external/templates/external/feed.html
+msgid "Not read successfully yet."
+msgstr "እስካሁን በተሳካ ሁኔታ አልተነበበም።"
+
+#: apps/external/templates/external/feed.html
+msgid "The last try did not work. The days already listed stay for up to a week; check the address."
+msgstr "የመጨረሻው ሙከራ አልሰራም። ቀድሞ የተዘረዘሩት ቀኖች እስከ አንድ ሳምንት ይቆያሉ፤ አድራሻውን ያረጋግጡ።"
+
+#: apps/external/templates/external/feed.html
+msgid "Read it again"
+msgstr "እንደገና ያንብቡ"
+
+#: apps/external/templates/external/feed.html
+msgid "Stop listing my calendar"
+msgstr "የቀን መቁጠሪያዬን መዘርዘር አቁም"
+
+#: apps/external/templates/external/feed.html
+msgid "Back to your dashboard"
+msgstr "ወደ ዳሽቦርድዎ ተመለስ"
+
+#: apps/external/templates/external/feed.html
+msgid "%(count)s coming day listed, read %(when)s."
+msgid_plural "%(count)s coming days listed, read %(when)s."
+msgstr[0] "%(count)s የሚመጣ ቀን ተዘርዝሯል፣ የተነበበው %(when)s።"
+msgstr[1] "%(count)s የሚመጡ ቀኖች ተዘርዝረዋል፣ የተነበበው %(when)s።"
+
+#: apps/external/views.py
+msgid "Calendar address"
+msgstr "የቀን መቁጠሪያ አድራሻ"
+
+#: apps/external/views.py
+msgid "The https address of your public calendar (an .ics link, or webcal://). Google Calendar, Outlook and most volunteer tools give you one."
+msgstr "የሕዝብ የቀን መቁጠሪያዎ https አድራሻ (የ.ics አገናኝ፣ ወይም webcal://)። Google Calendar፣ Outlook እና አብዛኛዎቹ የበጎ ፈቃደኝነት መሳሪያዎች አንዱን ይሰጣሉ።"
+
+#: apps/external/views.py
+msgid "Your calendar was read. Its coming days are listed."
+msgstr "የቀን መቁጠሪያዎ ተነቧል። የሚመጡ ቀኖቹ ተዘርዝረዋል።"
+
+#: apps/external/views.py
+msgid "Your calendar is no longer listed."
+msgstr "የቀን መቁጠሪያዎ ከአሁን በኋላ አልተዘረዘረም።"
+
+#: apps/external/views.py
+msgid "Too many reports. Please try again later."
+msgstr "ብዙ ሪፖርቶች። እባክዎ ቆይተው እንደገና ይሞክሩ።"
+
+#: apps/external/views.py
+msgid "Thank you. We will look at this day."
+msgstr "እናመሰግናለን። ይህን ቀን እንመለከተዋለን።"

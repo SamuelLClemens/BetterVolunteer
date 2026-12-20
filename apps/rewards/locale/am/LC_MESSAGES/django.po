@@ -1,0 +1,878 @@
+#
+msgid ""
+msgstr ""
+"Language: am\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/rewards/forms.py
+msgid "What does your business sell?"
+msgstr "ንግድዎ ምን ይሸጣል?"
+
+#: apps/rewards/forms.py
+msgid "Shop address"
+msgstr "የሱቅ አድራሻ"
+
+#: apps/rewards/forms.py
+msgid "As a customer would read it: street, number and city."
+msgstr "ደንበኛ እንደሚያነበው፡ መንገድ፣ ቁጥርና ከተማ።"
+
+#: apps/rewards/forms.py
+msgid "Shop pin (latitude, longitude)"
+msgstr "የሱቅ ሚስማር ምልክት (ኬክሮስ፣ ኬንትሮስ)"
+
+#: apps/rewards/forms.py
+msgid "In a maps app, press and hold your shop, then copy the two numbers. Or stand in the shop and tap Use my location."
+msgstr "በካርታ መተግበሪያ ሱቅዎን ተጭነው ይያዙ፣ ከዚያም ሁለቱን ቁጥሮች ይቅዱ። ወይም በሱቁ ውስጥ ቆመው «የእኔን አካባቢ ተጠቀም»ን ይጫኑ።"
+
+#: apps/rewards/forms.py
+msgid "I accept the 5% pledge terms above."
+msgstr "ከላይ ያሉትን የ5% ቃል ኪዳን ውሎች እቀበላለሁ።"
+
+#: apps/rewards/forms.py
+msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
+msgstr "እንደ 32.0853, 34.7818 ያሉ ሁለት ቁጥሮች ያስገቡ (ኬክሮስ፣ ከዚያም ኬንትሮስ)።"
+
+#: apps/rewards/forms.py
+msgid "Tick the box to take the pledge."
+msgstr "ቃል ኪዳኑን ለመውሰድ ሳጥኑን ምልክት ያድርጉ።"
+
+#: apps/rewards/pledges.py
+msgid "Only an owner or admin of a business can take the pledge."
+msgstr "ቃል ኪዳኑን መውሰድ የሚችለው የንግድ ባለቤት ወይም አስተዳዳሪ ብቻ ነው።"
+
+#: apps/rewards/pledges.py
+msgid "Pick what your business sells."
+msgstr "ንግድዎ የሚሸጠውን ይምረጡ።"
+
+#: apps/rewards/pledges.py
+msgid "Only an owner or admin of a business can end the pledge."
+msgstr "ቃል ኪዳኑን ማቋረጥ የሚችለው የንግድ ባለቤት ወይም አስተዳዳሪ ብቻ ነው።"
+
+#: apps/rewards/pledges.py
+msgid "There is no pledge to end."
+msgstr "የሚቋረጥ ቃል ኪዳን የለም።"
+
+#: apps/rewards/scan.py
+msgid "This member is not Active at the moment, so the base member discount does not apply. Nothing was recorded."
+msgstr "ይህ አባል በአሁኑ ጊዜ ንቁ አይደለም፣ ስለዚህ መሰረታዊ የአባልነት ቅናሽ አይተገበርም። ምንም አልተመዘገበም።"
+
+#: apps/rewards/scan.py
+msgid "You cannot record your own card."
+msgstr "የራስዎን ካርድ መመዝገብ አይችሉም።"
+
+#: apps/rewards/scan.py
+msgid "This card link has expired. Ask the member to open their card again and share the new link."
+msgstr "ይህ የካርድ አገናኝ ጊዜው አልፎበታል። አባሉ ካርዱን እንደገና እንዲከፍትና አዲሱን አገናኝ እንዲያጋራ ይጠይቁ።"
+
+#: apps/rewards/scan.py
+msgid "This code was not recognised. Check that the whole link or code was copied, or ask the member to open their card again."
+msgstr "ይህ ኮድ አልታወቀም። ሙሉው አገናኝ ወይም ኮድ በትክክል መገልበጡን ያረጋግጡ፣ ወይም አባሉ ካርዱን እንደገና እንዲከፍት ይጠይቁ።"
+
+#: apps/rewards/scan.py
+msgid "Type the purchase total as a number, like 24.50."
+msgstr "የግዢውን ጠቅላላ መጠን እንደ 24.50 ባለ ቁጥር ያስገቡ።"
+
+#: apps/rewards/scan.py
+msgid "That total looks too large. Check it and type it again."
+msgstr "ይህ ጠቅላላ መጠን በጣም ትልቅ ይመስላል። ያረጋግጡና በድጋሚ ያስገቡት።"
+
+#: apps/rewards/scan.py
+msgid "Only people on the business's team can scan cards."
+msgstr "ካርዶችን መቃኘት የሚችሉት የንግዱ ቡድን አባላት ብቻ ናቸው።"
+
+#: apps/rewards/scan.py
+msgid "Scan works once the business is approved and has taken the pledge."
+msgstr "መቃኘት የሚሰራው ንግዱ ሲጸድቅና ቃል ኪዳኑን ሲወስድ ነው።"
+
+#: apps/rewards/scan.py
+msgid "This card link was already recorded. Ask the member to open their card again."
+msgstr "ይህ የካርድ አገናኝ ቀደም ብሎ ተመዝግቧል። አባሉ ካርዱን እንደገና እንዲከፍት ይጠይቁ።"
+
+#: apps/rewards/team.py
+msgid "Your pledge has ended. You no longer show on Perks near me."
+msgstr "ቃል ኪዳንዎ ተጠናቅቋል። ከአሁን በኋላ በአቅራቢያዬ ያሉ ጥቅሞች ላይ አይታዩም።"
+
+#: apps/rewards/team.py
+msgid "Saved. Active members now get the discount at your business."
+msgstr "ተቀምጧል። ንቁ አባላት አሁን በንግድዎ ቅናሽ ያገኛሉ።"
+
+#: apps/rewards/team.py
+msgid "You have taken the pledge. Thank you."
+msgstr "ቃል ኪዳኑን ወስደዋል። እናመሰግናለን።"
+
+#: apps/rewards/team.py
+msgid "Recorded: %(percent)s%% off."
+msgstr "ተመዝግቧል፡ %(percent)s%% ቅናሽ።"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "large"
+msgstr "ትልቅ"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "medium"
+msgstr "መካከለኛ"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "small"
+msgstr "ትንሽ"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Gift card"
+msgstr "የስጦታ ካርድ"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Free merchandise"
+msgstr "ነፃ ዕቃ"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Discount on merchandise"
+msgstr "በዕቃ ላይ ቅናሽ"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "A meal or a service"
+msgstr "ምግብ ወይም አገልግሎት"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Discount on a purchase"
+msgstr "በግዢ ላይ ቅናሽ"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "A %(band)s reward, funded by several businesses together"
+msgstr "በበርካታ ንግዶች በጋራ የተደገፈ %(band)s ሽልማት"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "A %(band)s reward from one participating business"
+msgstr "ከአንድ ተሳታፊ ንግድ የሚገኝ %(band)s ሽልማት"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "A %(band)s reward from a participating business"
+msgstr "ከተሳታፊ ንግድ የሚገኝ %(band)s ሽልማት"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "See new offers %(time)s before other members"
+msgstr "አዲስ ቅናሾችን ከሌሎች አባላት %(time)s ቀደም ብለው ይመልከቱ"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Up to %(counter)s claim a month"
+msgid_plural "Up to %(counter)s claims a month"
+msgstr[0] "በወር እስከ %(counter)s ጥያቄ"
+msgstr[1] "በወር እስከ %(counter)s ጥያቄዎች"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Next to unlock"
+msgstr "ለመክፈት ቀጣይ"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Locked"
+msgstr "ተቆልፏል"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Progress to this reward"
+msgstr "ወደዚህ ሽልማት ያለው ሂደት"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Unlocked"
+msgstr "ተከፍቷል"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Locked: reach %(fruit)s, level %(number)s"
+msgstr "ተቆልፏል፡ %(fruit)s፣ ደረጃ %(number)s ይድረሱ"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "%(time)s still to go"
+msgstr "ገና %(time)s ይቀራል"
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "What would you like to do with this benefit?"
+msgstr "ይህን ጥቅም ምን ማድረግ ይፈልጋሉ?"
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "Donate benefit"
+msgstr "ጥቅሙን ለግሱ"
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "Claim benefit"
+msgstr "ጥቅሙን ይጠይቁ"
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "You will claim this benefit. Your place is saved for when a business lists it."
+msgstr "ይህን ጥቅም ይጠይቃሉ። ንግድ ሲዘረዝረው ቦታዎ ይያዛል።"
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "You are donating this benefit because your switch is on. Choose Claim to keep it."
+msgstr "መቀያየሪያዎ ስለበራ ይህን ጥቅም እየለገሱ ነው። ለማቆየት «ጠይቅ»ን ይምረጡ።"
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "You are donating this benefit to the Community Pool."
+msgstr "ይህን ጥቅም ለማህበረሰብ ገንዳ እየለገሱ ነው።"
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "Nothing chosen yet."
+msgstr "እስካሁን ምንም አልተመረጠም።"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Amplify your altruism"
+msgstr "ለበጎ አድራጎት ተጽዕኖዎን ያሳድጉ"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Donate your benefits"
+msgstr "ጥቅሞችዎን ይለግሱ"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "You already give your time. Donate your benefits and the goodness you started reaches another member too, so the whole community lasts longer."
+msgstr "ጊዜዎን አስቀድመው ይሰጣሉ። ጥቅሞችዎን ይለግሱ፤ የጀመሩት መልካምነት ለሌላ አባልም ይደርሳል፣ ስለዚህ ማህበረሰቡ በአጠቃላይ ረዘም ይቆያል።"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "On"
+msgstr "በርቷል"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Off"
+msgstr "ጠፍቷል"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Donate my benefits is on. Choose Claim on any card to keep that one."
+msgstr "ጥቅሞቼን መለገስ በርቷል። ያንን ለማቆየት በማንኛውም ካርድ ላይ «ጠይቅ»ን ይምረጡ።"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Donate my benefits is off. Nothing changes until you turn it on."
+msgstr "ጥቅሞቼን መለገስ ጠፍቷል። ካበሩት እስኪ ምንም አይለወጥም።"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Turn off Donate my benefits"
+msgstr "ጥቅሞቼን መለገስን አጥፋ"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Turn on Donate my benefits"
+msgstr "ጥቅሞቼን መለገስን አብራ"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "How it works"
+msgstr "እንዴት ይሰራል"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Turn it on once. Every benefit you unlock then goes to the Community Pool."
+msgstr "አንድ ጊዜ ያብሩት። ከዚያ በኋላ የሚከፍቱት ጥቅም ሁሉ ወደ ማህበረሰብ ገንዳ ይሄዳል።"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Another member uses it, which keeps the pool full for longer."
+msgstr "ሌላ አባል ይጠቀምበታል፣ ይህም ገንዳው ረዘም ይሞላ።"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Later, the pool will also help people in need who cannot volunteer."
+msgstr "ወደፊት ገንዳው በጎ ፈቃደኛ መሆን ለማይችሉ ችግረኞችም ይረዳል።"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Offers are open: see For you below. Choose Donate on a benefit held for you to pass it to the Community Pool. Your saved choices apply to the benefits we hold for you from now on."
+msgstr "ቅናሾች ክፍት ናቸው፡ ከታች «ለእርስዎ» የሚለውን ይመልከቱ። ለእርስዎ የተያዘ ጥቅም ላይ «ለግሱ»ን ይምረጡ ወደ ማህበረሰብ ገንዳ ለማስተላለፍ። የተቀመጡ ምርጫዎችዎ ከአሁን ጀምሮ ለእርስዎ በተያዙ ጥቅሞች ላይ ይተገበራሉ።"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Offers are open: see For you below. Donating a benefit does not work yet. Your choices are saved and will be used once it does."
+msgstr "ቅናሾች ክፍት ናቸው፡ ከታች «ለእርስዎ» የሚለውን ይመልከቱ። ጥቅም መለገስ ገና አይሰራም። ምርጫዎችዎ ተቀምጠዋል፤ ሲሰራ ጥቅም ላይ ይውላሉ።"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Businesses have not listed any benefits yet, so nothing can be claimed or donated today. Your choices are saved and will be used when they do."
+msgstr "ንግዶች እስካሁን ምንም ጥቅም አልዘረዘሩም፣ ስለዚህ ዛሬ ምንም መጠየቅ ወይም መለገስ አይቻልም። ምርጫዎችዎ ተቀምጠዋል፤ ሲዘረዝሩ ጥቅም ላይ ይውላሉ።"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "A benefit has no cash value, and donating one gives no tax receipt."
+msgstr "ጥቅም የገንዘብ ዋጋ የለውም፣ ጥቅምን መለገስም የግብር ደረሰኝ አያስገኝም።"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "More about donating"
+msgstr "ስለ መለገስ ተጨማሪ"
+
+#: apps/rewards/templates/rewards/_perk.html
+msgid "Show on map"
+msgstr "በካርታ ላይ አሳይ"
+
+#: apps/rewards/templates/rewards/_perk.html
+msgid "%(percent)s off for Active members"
+msgstr "ለንቁ አባላት %(percent)s ቅናሽ"
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Your pledge"
+msgstr "ቃል ኪዳንዎ"
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Scan a member card"
+msgstr "የአባል ካርድ ቃኝ"
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Take the pledge"
+msgstr "ቃል ኪዳኑን ውሰድ"
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Owners and admins take the pledge."
+msgstr "ባለቤቶችና አስተዳዳሪዎች ቃል ኪዳኑን ይወስዳሉ።"
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "You give every Active member %(percent)s off."
+msgstr "ለእያንዳንዱ ንቁ አባል %(percent)s ቅናሽ ይሰጣሉ።"
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Give every Active member %(percent)s off. No fee, no app, two minutes."
+msgstr "ለእያንዳንዱ ንቁ አባል %(percent)s ቅናሽ ይስጡ። ክፍያ፣ መተግበሪያ አያስፈልግም፤ ሁለት ደቂቃ ብቻ።"
+
+#: apps/rewards/templates/rewards/_scan_links.html
+msgid "Record the discount at %(name)s"
+msgstr "በ%(name)s ቅናሹን መዝግብ"
+
+#: apps/rewards/templates/rewards/_wallet.html
+msgid "Add to Google Wallet"
+msgstr "ወደ Google Wallet ጨምር"
+
+#: apps/rewards/templates/rewards/_wallet.html
+msgid "The pass holds your name and card number and the same code as your printed card. It does not show your level or hours."
+msgstr "ማለፊያው ስምዎንና የካርድ ቁጥርዎን እንዲሁም ከታተመው ካርድዎ ጋር ያለውን ኮድ ይይዛል። ደረጃዎን ወይም ሰዓቶችዎን አያሳይም።"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Donate"
+msgstr "ለግሱ"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Members can donate their benefits to the Community Pool."
+msgstr "አባላት ጥቅሞቻቸውን ለማህበረሰብ ገንዳ ሊለግሱ ይችላሉ።"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Pass your goodness on"
+msgstr "መልካምነትዎን ያስተላልፉ"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Volunteers give their time. Businesses give benefits. Here is how a gift can travel one step further."
+msgstr "በጎ ፈቃደኞች ጊዜያቸውን ይሰጣሉ። ንግዶች ጥቅም ይሰጣሉ። ስጦታ አንድ እርምጃ ተጨማሪ እንዴት እንደሚጓዝ እነሆ።"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Ways to donate"
+msgstr "የመለገሻ መንገዶች"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Open to members now"
+msgstr "አሁን ለአባላት ክፍት"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Members who earn benefits can donate them to the Community Pool, where another member can use them. A benefit has no cash value, and donating one gives no tax receipt."
+msgstr "ጥቅም የሚያገኙ አባላት ጥቅሞቻቸውን ለማህበረሰብ ገንዳ መለገስ ይችላሉ፣ ሌላ አባል መጠቀም ይችላል። ጥቅም የገንዘብ ዋጋ የለውም፣ ጥቅምን መለገስም የግብር ደረሰኝ አያስገኝም።"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Donate my benefits"
+msgstr "ጥቅሞቼን ለግሱ"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Join and start volunteering"
+msgstr "ይቀላቀሉና በጎ ፈቃደኝነት ይጀምሩ"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Log in"
+msgstr "ይግቡ"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Better Volunteer does not take money. Nothing on this site asks for a card, a bank detail or a payment. If someone asks for money in our name, it is not us."
+msgstr "Better Volunteer ገንዘብ አይወስድም። በዚህ ድረ-ገጽ ላይ ካርድ፣ የባንክ ዝርዝር ወይም ክፍያ የሚጠይቅ ነገር የለም። በስማችን ገንዘብ የሚጠይቅ ሰው ካለ እኛ አይደለንም።"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Better Volunteer makes no promise about tax treatment. Benefits and donations of benefits are not tax receipts."
+msgstr "Better Volunteer ስለ የግብር አያያዝ ምንም ቃል አይገባም። ጥቅሞችና የጥቅም ልገሳዎች የግብር ደረሰኞች አይደሉም።"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Are you a business? Offer a benefit"
+msgstr "ንግድ ነዎት? ጥቅም ያቅርቡ"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Rewards"
+msgstr "ሽልማቶች"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Every level opens one benefit from participating businesses. Claim it, or pass it on."
+msgstr "እያንዳንዱ ደረጃ ከተሳታፊ ንግዶች አንድ ጥቅም ይከፍታል። ጠይቀው ያቆዩት ወይም ያስተላልፉት።"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Rewards that grow with you"
+msgstr "ከእርስዎ ጋር የሚያድጉ ሽልማቶች"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Each level opens one benefit. Keep it, or pass it on."
+msgstr "እያንዳንዱ ደረጃ አንድ ጥቅም ይከፍታል። ያቆዩት ወይም ያስተላልፉት።"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your level and your base discount"
+msgstr "ደረጃዎ እና መሰረታዊ ቅናሽዎ"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your level"
+msgstr "ደረጃዎ"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "verified in all"
+msgstr "በሁሉም የተረጋገጠ"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "You have unlocked every reward. Thank you for all you give."
+msgstr "ሁሉንም ሽልማቶች ከፍተዋል። ስለሰጡት ሁሉ እናመሰግናለን።"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your base discount"
+msgstr "መሰረታዊ ቅናሽዎ"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Find a volunteer day"
+msgstr "የበጎ ፈቃደኝነት ቀን ፈልግ"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "See Perks near me"
+msgstr "በአቅራቢያዬ ያሉ ጥቅሞችን ተመልከት"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Rewards by level"
+msgstr "ሽልማቶች በደረጃ"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Higher levels also see new offers earlier and can claim more each month."
+msgstr "ከፍ ያሉ ደረጃዎችም አዳዲስ ቅናሾችን ቀድመው ያያሉ፣ በወርም ብዙ መጠየቅ ይችላሉ።"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Hide the locked rewards"
+msgstr "የተቆለፉ ሽልማቶችን ደብቅ"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Hide your unlocked rewards"
+msgstr "የተከፈቱ ሽልማቶችዎን ደብቅ"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Pages of unlocked rewards"
+msgstr "የተከፈቱ ሽልማቶች ገጾች"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Nothing unlocked yet"
+msgstr "እስካሁን ምንም አልተከፈተም"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your first reward opens with your first level. Every verified hour counts towards it."
+msgstr "የመጀመሪያ ሽልማትዎ በመጀመሪያ ደረጃዎ ይከፈታል። እያንዳንዱ የተረጋገጠ ሰዓት ወደ እሱ ይቆጠራል።"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Show all rewards"
+msgstr "ሁሉንም ሽልማቶች አሳይ"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Every reward is unlocked"
+msgstr "ሁሉም ሽልማቶች ተከፍተዋል"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "There is nothing left to unlock. Donate a benefit above, or show your member card at a participating business."
+msgstr "የሚከፈት ምንም አልቀረም። ከላይ ጥቅም ይለግሱ ወይም የአባል ካርድዎን በተሳታፊ ንግድ ያሳዩ።"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your next reward unlocks at level %(number)s, %(fruit)s: %(time)s more."
+msgstr "ቀጣይ ሽልማትዎ በደረጃ %(number)s፣ %(fruit)s ላይ ይከፈታል፡ ተጨማሪ %(time)s።"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Earn your first level: %(time)s more of verified volunteering unlocks level %(number)s, %(fruit)s."
+msgstr "የመጀመሪያ ደረጃዎን ያግኙ፡ ተጨማሪ %(time)s የተረጋገጠ የበጎ ፈቃደኝነት ስራ ደረጃ %(number)s፣ %(fruit)s ይከፍታል።"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "%(percent)s off at participating businesses"
+msgstr "በተሳታፊ ንግዶች %(percent)s ቅናሽ"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Every Active member gets it at every participating business, whatever their level. You are Active: you have at least %(hours)s verified hours in the last %(days)s days."
+msgstr "እያንዳንዱ ንቁ አባል በሁሉም ተሳታፊ ንግዶች ያገኘዋል፣ ደረጃው ምንም ይሁን። እርስዎ ንቁ ነዎት፡ በመጨረሻዎቹ %(days)s ቀናት ቢያንስ %(hours)s የተረጋገጡ ሰዓቶች አሉዎት።"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Every Active member gets it at every participating business, whatever their level. You become Active with %(hours)s verified hours in the last %(days)s days: %(time)s more to go."
+msgstr "እያንዳንዱ ንቁ አባል በሁሉም ተሳታፊ ንግዶች ያገኘዋል፣ ደረጃው ምንም ይሁን። በመጨረሻዎቹ %(days)s ቀናት %(hours)s የተረጋገጡ ሰዓቶች ሲኖሩዎት ንቁ ይሆናሉ፡ ተጨማሪ %(time)s ይቀራል።"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "%(count)s levels, one benefit each. A locked benefit shows its lock and the hours still to go."
+msgstr "%(count)s ደረጃዎች፣ እያንዳንዳቸው አንድ ጥቅም። የተቆለፈ ጥቅም መቆለፊያውንና ገና የሚቀሩ ሰዓቶችን ያሳያል።"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "You are here: %(time)s verified"
+msgstr "እዚህ ላይ ነዎት፡ %(time)s የተረጋገጠ"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Show %(counter)s more locked reward"
+msgid_plural "Show %(counter)s more locked rewards"
+msgstr[0] "ተጨማሪ %(counter)s የተቆለፈ ሽልማት አሳይ"
+msgstr[1] "ተጨማሪ %(counter)s የተቆለፉ ሽልማቶችን አሳይ"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Show your unlocked reward"
+msgid_plural "Show your %(counter)s unlocked rewards"
+msgstr[0] "የተከፈተ ሽልማትዎን አሳይ"
+msgstr[1] "%(counter)s የተከፈቱ ሽልማቶችዎን አሳይ"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Take the pledge in two minutes"
+msgstr "ቃል ኪዳኑን በሁለት ደቂቃ ውሰድ"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Your business is waiting for approval. The pledge is saved now, and you show on Perks near me once we approve it."
+msgstr "ንግድዎ ማጽደቅ እየጠበቀ ነው። ቃል ኪዳኑ አሁን ተቀምጧል፤ ካጸደቅነው በኋላ በአቅራቢያዬ ያሉ ጥቅሞች ላይ ይታያሉ።"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "You are on the pledge"
+msgstr "ቃል ኪዳኑ ላይ ነዎት"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Discount"
+msgstr "ቅናሽ"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "What you sell"
+msgstr "የሚሸጡት"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "On Perks near me"
+msgstr "በአቅራቢያዬ ያሉ ጥቅሞች ላይ"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Yes"
+msgstr "አዎ"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Once we approve your business"
+msgstr "ንግድዎን ካጸደቅን በኋላ"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "The pledge"
+msgstr "ቃል ኪዳኑ"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Your cashier scans the member's card with a phone, or types its code, and records the discount. Typing the purchase total is optional."
+msgstr "ገንዘብ ተቀባይዎ የአባሉን ካርድ በስልክ ይቃኛል ወይም ኮዱን ይጽፋል፣ ቅናሹንም ይመዘግባል። የግዢውን ጠቅላላ መጠን መጻፍ ግዴታ አይደለም።"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "You show on Perks near me, with your address on a map, once we approve your business."
+msgstr "ንግድዎን ካጸደቅን በኋላ አድራሻዎ በካርታ ላይ ከ«በአቅራቢያዬ ያሉ ጥቅሞች» ጋር ይታያሉ።"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "The discount is your own price reduction at the till. Better Volunteer takes no part in the sale and no share of it."
+msgstr "ቅናሹ በገንዘብ መመዝገቢያ ላይ የራስዎ የዋጋ ቅናሽ ነው። Better Volunteer በሽያጩ ውስጥም ሆነ ከሽያጩ ድርሻ አይወስድም።"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "You may end the pledge at any time. Discounts already recorded stay in your history."
+msgstr "ቃል ኪዳኑን በማንኛውም ጊዜ ማቋረጥ ይችላሉ። ቀደም ሲል የተመዘገቡ ቅናሾች በታሪክዎ ውስጥ ይቀራሉ።"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Change your shop details"
+msgstr "የሱቅዎን ዝርዝር ቀይር"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Tell members where you are"
+msgstr "አባላት የት እንዳሉ ያሳውቁ"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Finding your location…"
+msgstr "አካባቢዎን በመፈለግ ላይ…"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Pin set. Check it is your shop, not where you are standing."
+msgstr "ሚስማሩ ተቀምጧል። የእርስዎ ሱቅ መሆኑን ያረጋግጡ፣ የቆሙበት ቦታ አይደለም።"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Location is blocked. Allow it in your browser, or paste the numbers instead."
+msgstr "አካባቢ ታግዷል። በአሳሽዎ ይፍቀዱ፣ ወይም ቁጥሮቹን ይልቁንስ ይለጥፉ።"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "We could not find your location. Paste the numbers instead."
+msgstr "አካባቢዎን ማግኘት አልቻልንም። ቁጥሮቹን ይልቁንስ ይለጥፉ።"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Use my location"
+msgstr "የእኔን አካባቢ ተጠቀም"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Save"
+msgstr "አስቀምጥ"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "End the pledge"
+msgstr "ቃል ኪዳኑን አቋርጥ"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "You leave Perks near me and Scan stops. Discounts already recorded stay in your history, and you can take the pledge again later."
+msgstr "ከ«በአቅራቢያዬ ያሉ ጥቅሞች» ይወጣሉ፣ መቃኘትም ይቆማል። ቀደም ሲል የተመዘገቡ ቅናሾች በታሪክዎ ይቀራሉ፣ እና ቃል ኪዳኑን በኋላ እንደገና መውሰድ ይችላሉ።"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Owners and admins take the pledge. Ask one of them if you would like your business to join."
+msgstr "ባለቤቶችና አስተዳዳሪዎች ቃል ኪዳኑን ይወስዳሉ። ንግድዎ እንዲቀላቀል ከፈለጉ ከእነሱ አንዱን ይጠይቁ።"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Back to your dashboard"
+msgstr "ወደ ዳሽቦርድዎ ተመለስ"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Give every Active member %(percent)s off at %(name)s. No fee, no app and no contract."
+msgstr "በ%(name)s ለእያንዳንዱ ንቁ አባል %(percent)s ቅናሽ ይስጡ። ክፍያ፣ መተግበሪያም ሆነ ውል የለም።"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Every Active member gets %(percent)s off at your business, every time they pay."
+msgstr "እያንዳንዱ ንቁ አባል በንግድዎ በከፈለ ቁጥር %(percent)s ቅናሽ ያገኛል።"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Active means %(hours)s verified volunteer hours in the last %(days)s days. You see a member's level and whether they are Active, never a name."
+msgstr "ንቁ ማለት በመጨረሻዎቹ %(days)s ቀናት %(hours)s የተረጋገጡ የበጎ ፈቃደኝነት ሰዓቶች ማለት ነው። የአባልን ደረጃና ንቁ መሆን አለመሆኑን ያያሉ፣ ስም ፈጽሞ አያዩም።"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Perks near me"
+msgstr "በአቅራቢያዬ ያሉ ጥቅሞች"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Businesses that give every Active volunteer a discount. Look around, then show your member card at the till."
+msgstr "ለእያንዳንዱ ንቁ በጎ ፈቃደኛ ቅናሽ የሚሰጡ ንግዶች። ዙሪያውን ይመልከቱ፣ ከዚያም የአባል ካርድዎን በገንዘብ መመዝገቢያ ያሳዩ።"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Open my member card"
+msgstr "የአባል ካርዴን ክፈት"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Join as a volunteer"
+msgstr "በጎ ፈቃደኛ ሆነው ይቀላቀሉ"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Find perks"
+msgstr "ጥቅሞችን ፈልግ"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "What they sell"
+msgstr "የሚሸጡት"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Anything"
+msgstr "ማንኛውም"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "City or street"
+msgstr "ከተማ ወይም መንገድ"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Search"
+msgstr "ፈልግ"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Clear all filters"
+msgstr "ሁሉንም ማጣሪያዎች አጽዳ"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Closest first. Your location stays in this browser; we never receive it."
+msgstr "በጣም ቅርቡ መጀመሪያ። አካባቢዎ በዚህ አሳሽ ውስጥ ይቀራል፤ ወደ እኛ በጭራሽ አይደርስም።"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Location is blocked. Allow it in your browser to sort by distance."
+msgstr "አካባቢ ታግዷል። በርቀት ለመደርደር በአሳሽዎ ይፍቀዱት።"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "We could not find your location, so the businesses stay in name order."
+msgstr "አካባቢዎን ማግኘት አልቻልንም፣ ስለዚህ ንግዶቹ በስም ቅደም ተከተል ይቀራሉ።"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "{distance} from you"
+msgstr "ከእርስዎ {distance} ርቀት"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Showing businesses within {distance} of you."
+msgstr "በ{distance} ውስጥ ያሉ ንግዶችን እያሳየ ነው።"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "No businesses within {distance} of you. Try a wider distance."
+msgstr "በ{distance} ውስጥ ምንም ንግድ የለም። ሰፋ ያለ ርቀት ይሞክሩ።"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Closest to me"
+msgstr "ከእኔ በጣም ቅርብ"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Distance"
+msgstr "ርቀት"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Any distance"
+msgstr "ማንኛውም ርቀት"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Map of these businesses"
+msgstr "የእነዚህ ንግዶች ካርታ"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Use two fingers to move the map"
+msgstr "ካርታውን ለማንቀሳቀስ ሁለት ጣቶችን ተጠቀም"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Use Ctrl + scroll to zoom the map"
+msgstr "ካርታውን ለማጉላት Ctrl + ማሽከርከሪያን ተጠቀም"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Use ⌘ + scroll to zoom the map"
+msgstr "ካርታውን ለማጉላት ⌘ + ማሽከርከሪያን ተጠቀም"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Turn on JavaScript to see the map."
+msgstr "ካርታውን ለማየት JavaScript ያብሩ።"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "No businesses match these filters"
+msgstr "ከእነዚህ ማጣሪያዎች ጋር የሚመሳሰል ንግድ የለም"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Clear a filter or two to see more."
+msgstr "ተጨማሪ ለማየት አንድ ወይም ሁለት ማጣሪያ ያጽዱ።"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "No perks are listed yet"
+msgstr "እስካሁን ምንም ጥቅም አልተዘረዘረም"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "When a business takes the pledge it appears here, with its address on a map."
+msgstr "ንግድ ቃል ኪዳኑን ሲወስድ አድራሻው በካርታ ላይ ከዚህ ጋር ይታያል።"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Own a business? Take the pledge in two minutes"
+msgstr "ንግድ አለዎት? ቃል ኪዳኑን በሁለት ደቂቃ ይውሰዱ"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Businesses that give every Active member %(percent)s off. Open your member card at the till and they do the rest."
+msgstr "ለእያንዳንዱ ንቁ አባል %(percent)s ቅናሽ የሚሰጡ ንግዶች። የአባል ካርድዎን በገንዘብ መመዝገቢያ ይክፈቱ፣ የቀረውን እነሱ ያደርጋሉ።"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "%(count)s business gives the discount"
+msgid_plural "%(count)s businesses give the discount"
+msgstr[0] "%(count)s ንግድ ቅናሹን ይሰጣል"
+msgstr[1] "%(count)s ንግዶች ቅናሹን ይሰጣሉ"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Showing the first %(shown)s. Narrow your search to see the rest."
+msgstr "የመጀመሪያዎቹን %(shown)s እያሳየ ነው። የቀሩትን ለማየት ፍለጋዎን ያጥቡ።"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Scan opens when you have taken the pledge"
+msgstr "ቃል ኪዳኑን ሲወስዱ መቃኘት ይከፈታል"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Your business is waiting for approval. Scan opens as soon as we approve it and you have taken the pledge."
+msgstr "ንግድዎ ማጽደቅ እየጠበቀ ነው። ካጸደቅነውና ቃል ኪዳኑን ከወሰዱ በኋላ መቃኘት ወዲያውኑ ይከፈታል።"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Take the pledge, then scan a member's card to give the discount."
+msgstr "ቃል ኪዳኑን ይውሰዱ፣ ከዚያም ቅናሹን ለመስጠት የአባልን ካርድ ይቃኙ።"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Go to your pledge"
+msgstr "ወደ ቃል ኪዳንዎ ይሂዱ"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Valid card"
+msgstr "ትክክለኛ ካርድ"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Active"
+msgstr "ንቁ"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Purchase total before the discount (optional)"
+msgstr "ቅናሹ ከመደረጉ በፊት የግዢ ጠቅላላ መጠን (ግዴታ አይደለም)"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Leave it empty if you would rather not say. We never show it to the member or to anyone else."
+msgstr "መናገር ካልፈለጉ ባዶ ይተዉት። ለአባሉም ሆነ ለሌላ ማንም በጭራሽ አናሳየውም።"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Record the discount"
+msgstr "ቅናሹን መዝግብ"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Not active"
+msgstr "ንቁ አይደለም"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Expired card"
+msgstr "ጊዜው ያለፈበት ካርድ"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Your own card"
+msgstr "የእራስዎ ካርድ"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Not a valid card"
+msgstr "ትክክለኛ ካርድ አይደለም"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Card code or link"
+msgstr "የካርድ ኮድ ወይም አገናኝ"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Or open the member's QR code with your phone's camera while you are signed in here, and tap Record."
+msgstr "ወይም እዚህ ገብተው ሳሉ የአባሉን QR ኮድ በስልክዎ ካሜራ ይክፈቱና መዝግብን ይጫኑ።"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Check the card"
+msgstr "ካርዱን አረጋግጥ"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "A member with a voucher from one of your offers?"
+msgstr "አባል ከእርስዎ ቅናሽ የተሰጠ ቫውቸር አለው?"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Record a voucher"
+msgstr "ቫውቸር መዝግብ"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Recorded lately"
+msgstr "በቅርቡ የተመዘገቡ"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Nothing recorded yet. Ask a member to open their card, then check it here."
+msgstr "እስካሁን ምንም አልተመዘገበም። አባል ካርዱን እንዲከፍት ጠይቁ፣ ከዚያም እዚህ ያረጋግጡ።"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Give this member %(percent)s off, then record it."
+msgstr "ለዚህ አባል %(percent)s ቅናሽ ይስጡ፣ ከዚያም ይመዝግቡት።"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "%(ago)s ago"
+msgstr "ከ%(ago)s በፊት"
+
+#: apps/rewards/views.py
+msgid "Donate my benefits is on. Thank you for passing your goodness on."
+msgstr "ጥቅሞቼን መለገስ በርቷል። መልካምነትዎን ስላስተላለፉ እናመሰግናለን።"
+
+#: apps/rewards/views.py
+msgid "Donate my benefits is off. You can turn it on again at any time."
+msgstr "ጥቅሞቼን መለገስ ጠፍቷል። በማንኛውም ጊዜ በድጋሚ ማብራት ይችላሉ።"
+
+#: apps/rewards/views.py
+msgid "That benefit is still locked, so there was nothing to save."
+msgstr "ያ ጥቅም አሁንም ተቆልፏል፣ ስለዚህ የሚቀመጥ ምንም አልነበረም።"
+
+#: apps/rewards/data/perks.json
+msgid "Food and drink"
+msgstr "ምግብና መጠጥ"
+
+#: apps/rewards/data/perks.json
+msgid "Groceries"
+msgstr "የግሮሰሪ ዕቃዎች"
+
+#: apps/rewards/data/perks.json
+msgid "Clothing and shoes"
+msgstr "ልብስና ጫማ"
+
+#: apps/rewards/data/perks.json
+msgid "School and children's supplies"
+msgstr "የትምህርት ቤትና የልጆች ዕቃዎች"
+
+#: apps/rewards/data/perks.json
+msgid "Health and beauty"
+msgstr "ጤናና ውበት"
+
+#: apps/rewards/data/perks.json
+msgid "Services and repairs"
+msgstr "አገልግሎቶችና ጥገናዎች"
+
+#: apps/rewards/data/perks.json
+msgid "Culture and entertainment"
+msgstr "ባህልና መዝናኛ"
+
+#: apps/rewards/data/perks.json
+msgid "Something else"
+msgstr "ሌላ ነገር"

@@ -1,0 +1,753 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/company/dayviews.py
+msgid "Accepted. Their colleagues sign up on the day's page like anyone."
+msgstr "Прийнято. Їхні колеги реєструються на сторінці дня так само, як і всі."
+
+#: apps/company/dayviews.py
+msgid "Declined."
+msgstr "Відхилено."
+
+#: apps/company/domains.py
+msgid "Only an owner or admin of an approved business can claim a domain."
+msgstr "Домен може заявити лише власник або адміністратор схваленого бізнесу."
+
+#: apps/company/domains.py
+msgid "Type your company's domain, for example acme.com."
+msgstr "Введіть домен Вашої компанії, наприклад acme.com."
+
+#: apps/company/domains.py
+msgid "That is an email provider or a shared name, not one company's domain. Type your company's own domain."
+msgstr "Це поштовий сервіс або спільна назва, а не домен однієї компанії. Введіть власний домен Вашої компанії."
+
+#: apps/company/domains.py
+msgid "A business may claim at most %(count)d domains. Remove one first."
+msgstr "Бізнес може заявити не більше %(count)d доменів. Спочатку видаліть один."
+
+#: apps/company/domains.py
+msgid "That domain is already claimed by a business."
+msgstr "Цей домен уже заявлено іншим бізнесом."
+
+#: apps/company/domains.py
+msgid "Only an owner or admin of an approved business can remove a domain."
+msgstr "Домен може видалити лише власник або адміністратор схваленого бізнесу."
+
+#: apps/company/goals.py
+msgid "Only an owner or admin of an approved business can change this."
+msgstr "Змінювати це може лише власник або адміністратор схваленого бізнесу."
+
+#: apps/company/goals.py
+msgid "Type a whole number of hours from 0 to %(most)d."
+msgstr "Введіть ціле число годин від 0 до %(most)d."
+
+#: apps/company/goals.py
+msgid "Only an owner or admin of an approved business can set a challenge."
+msgstr "Встановити виклик може лише власник або адміністратор схваленого бізнесу."
+
+#: apps/company/goals.py
+msgid "Give the challenge a name of 3 to %(most)d letters."
+msgstr "Дайте викликові назву з 3 до %(most)d літер."
+
+#: apps/company/goals.py
+msgid "Type the goal as a whole number of hours."
+msgstr "Введіть ціль як ціле число годин."
+
+#: apps/company/goals.py
+msgid "Choose a first and a last date."
+msgstr "Оберіть першу та останню дату."
+
+#: apps/company/goals.py
+msgid "The last date comes before the first."
+msgstr "Остання дата раніше за першу."
+
+#: apps/company/goals.py
+msgid "A challenge lasts at most %(days)d days."
+msgstr "Виклик триває не більше %(days)d днів."
+
+#: apps/company/goals.py
+msgid "Remove or wait out a running challenge before starting another."
+msgstr "Перш ніж почати інший, видаліть або дочекайтеся завершення чинного виклику."
+
+#: apps/company/goals.py
+msgid "Only an owner or admin of an approved business can remove a challenge."
+msgstr "Видалити виклик може лише власник або адміністратор схваленого бізнесу."
+
+#: apps/company/grantlines.py
+msgid "Company volunteer grants"
+msgstr "Корпоративні гранти на волонтерство"
+
+#: apps/company/grantlines.py
+msgid "Company"
+msgstr "Компанія"
+
+#: apps/company/grantlines.py
+msgid "Pledged for one verified hour"
+msgstr "Зобов'язання на одну перевірену годину"
+
+#: apps/company/grantlines.py
+msgid "Colleagues"
+msgstr "Колеги"
+
+#: apps/company/grantlines.py
+msgid "Hours"
+msgstr "Години"
+
+#: apps/company/grantlines.py
+msgid "Pledged amount"
+msgstr "Сума зобов'язання"
+
+#: apps/company/grants.py
+msgid "Only an owner or admin of an approved business can pledge a grant."
+msgstr "Грант може пообіцяти лише власник або адміністратор схваленого бізнесу."
+
+#: apps/company/grants.py
+msgid "Volunteer grants are not available for your country yet."
+msgstr "Грантів на волонтерство для Вашої країни ще немає."
+
+#: apps/company/grants.py
+msgid "Type an amount for one hour, for example 15 or 7.50."
+msgstr "Введіть суму за одну годину, наприклад 15 або 7.50."
+
+#: apps/company/grants.py
+msgid "The amount for one hour must be more than nothing and at most %(most)s."
+msgstr "Сума за одну годину має бути більшою за нуль і не більшою за %(most)s."
+
+#: apps/company/grants.py
+msgid "The pledge was changed at the same moment. Reload and look."
+msgstr "Зобов'язання було змінено в той самий момент. Оновіть сторінку і перегляньте."
+
+#: apps/company/grants.py
+msgid "Only an owner or admin of an approved business can end a pledge."
+msgstr "Завершити зобов'язання може лише власник або адміністратор схваленого бізнесу."
+
+#: apps/company/join.py
+msgid "You are already on another business's volunteering team. Leave it first."
+msgstr "Ви вже є в команді волонтерства іншого бізнесу. Спочатку вийдіть з неї."
+
+#: apps/company/join.py
+msgid "This business has no work email domain that staff have checked yet."
+msgstr "Цей бізнес ще не має робочого домену електронної пошти, перевіреного персоналом."
+
+#: apps/company/join.py
+msgid "Confirm your work address for %(name)s's volunteering team"
+msgstr "Підтвердіть свою робочу адресу для команди волонтерства %(name)s"
+
+#: apps/company/join.py
+msgid "Type your work email address, for example name@acme.com."
+msgstr "Введіть свою робочу адресу електронної пошти, наприклад name@acme.com."
+
+#: apps/company/join.py
+msgid "Use your work address: it must end in one of %(domains)s."
+msgstr "Використовуйте робочу адресу: вона має закінчуватися одним із доменів: %(domains)s."
+
+#: apps/company/join.py
+msgid "Too many links were asked for today. Try again tomorrow."
+msgstr "Сьогодні запитано забагато посилань. Спробуйте завтра."
+
+#: apps/company/join.py
+msgid "The email could not be sent. Try again in a little while."
+msgstr "Не вдалося надіслати лист. Спробуйте трохи пізніше."
+
+#: apps/company/join.py
+msgid "This link has expired or is not valid. Ask for a new one."
+msgstr "Це посилання втратило чинність або недійсне. Запросіть нове."
+
+#: apps/company/join.py
+msgid "This link was made for another account. Sign in to the account that asked for it."
+msgstr "Це посилання створено для іншого облікового запису. Увійдіть в той обліковий запис, з якого його запитали."
+
+#: apps/company/join.py
+msgid "This business no longer accepts joins by that domain."
+msgstr "Цей бізнес більше не приймає приєднання за цим доменом."
+
+#: apps/company/joinviews.py
+msgid "You joined the team. Nothing is shared yet: choose below whether your verified hours count."
+msgstr "Ви приєдналися до команди. Поки що нічим не ділитеся: нижче оберіть, чи зараховуються Ваші перевірені години."
+
+#: apps/company/joinviews.py
+msgid "You left the team. Nothing about you is kept with it."
+msgstr "Ви вийшли з команди. Жодна Ваша інформація з нею не зберігається."
+
+#: apps/company/joinviews.py
+msgid "Your hours now count in the team's figures."
+msgstr "Тепер Ваші години зараховуються до показників команди."
+
+#: apps/company/joinviews.py
+msgid "Your hours no longer count. Nothing of yours shows in the team's figures."
+msgstr "Ваші години більше не зараховуються. Жодні Ваші дані не відображаються в показниках команди."
+
+#: apps/company/manageviews.py
+msgid "The domain was added. Staff check it before colleagues can join by it."
+msgstr "Домен додано. Персонал його перевірить, перш ніж колеги зможуть приєднатися за ним."
+
+#: apps/company/manageviews.py
+msgid "The domain was removed."
+msgstr "Домен видалено."
+
+#: apps/company/manageviews.py
+msgid "Your paid volunteer hours are saved."
+msgstr "Ваші оплачувані години волонтерства збережено."
+
+#: apps/company/manageviews.py
+msgid "The challenge was added."
+msgstr "Виклик додано."
+
+#: apps/company/manageviews.py
+msgid "The challenge was removed."
+msgstr "Виклик видалено."
+
+#: apps/company/manageviews.py
+msgid "Your pledge is saved. You pay the nonprofits yourself: the site moves no money."
+msgstr "Ваше зобов'язання збережено. Ви самі платите неприбутковим організаціям: сайт не переказує грошей."
+
+#: apps/company/manageviews.py
+msgid "Your pledge has ended. Hours worked from tomorrow are not covered."
+msgstr "Ваше зобов'язання завершилося. Години, відпрацьовані з завтрашнього дня, не покриваються."
+
+#: apps/company/manageviews.py
+msgid "Your request was sent to the nonprofit."
+msgstr "Ваш запит надіслано неприбутковій організації."
+
+#: apps/company/manageviews.py
+msgid "The request was withdrawn."
+msgstr "Запит відкликано."
+
+#: apps/company/manageviews.py
+msgid "Choose what to change first."
+msgstr "Спочатку оберіть, що змінити."
+
+#: apps/company/manageviews.py
+msgid "Company volunteering"
+msgstr "Корпоративне волонтерство"
+
+#: apps/company/manageviews.py
+msgid "From"
+msgstr "Від"
+
+#: apps/company/manageviews.py
+msgid "To"
+msgstr "До"
+
+#: apps/company/manageviews.py
+msgid "Figure"
+msgstr "Показник"
+
+#: apps/company/manageviews.py
+msgid "Value"
+msgstr "Значення"
+
+#: apps/company/models.py
+msgid "Waiting for the nonprofit"
+msgstr "Очікує на неприбуткову організацію"
+
+#: apps/company/models.py
+msgid "Accepted"
+msgstr "Прийнято"
+
+#: apps/company/models.py
+msgid "Declined"
+msgstr "Відхилено"
+
+#: apps/company/models.py
+msgid "Withdrawn by the business"
+msgstr "Відкликано бізнесом"
+
+#: apps/company/report.py
+msgid "Colleagues on the team"
+msgstr "Колеги в команді"
+
+#: apps/company/report.py
+msgid "Colleagues whose hours count"
+msgstr "Колеги, чиї години зараховуються"
+
+#: apps/company/report.py
+msgid "Colleagues who volunteered"
+msgstr "Колеги, які волонтерили"
+
+#: apps/company/report.py
+msgid "Verified hours"
+msgstr "Підтверджені години"
+
+#: apps/company/report.py
+msgid "Nonprofits helped"
+msgstr "Допомогли неприбутковим організаціям"
+
+#: apps/company/report.py
+msgid "Colleagues at team days"
+msgstr "Колеги на командних днях"
+
+#: apps/company/report.py
+msgid "Volunteer grant pledged"
+msgstr "Зобов'язано грант на волонтерство"
+
+#: apps/company/report.py
+msgid "Paid volunteer hours offered each year"
+msgstr "Оплачувані години волонтерства, що пропонуються щороку"
+
+#: apps/company/report.py
+msgid "Share of them used this year"
+msgstr "Частка використаних цього року"
+
+#: apps/company/report.py
+msgid "%(hours)s hours"
+msgstr "%(hours)s годин"
+
+#: apps/company/report.py
+msgid "Volunteering"
+msgstr "Волонтерство"
+
+#: apps/company/report.py
+msgid "Paid volunteer time"
+msgstr "Оплачуваний час волонтерства"
+
+#: apps/company/report.py
+msgid "Team challenges"
+msgstr "Командні виклики"
+
+#: apps/company/report.py
+msgid "%(name)s: goal %(goal)d hour"
+msgid_plural "%(name)s: goal %(goal)d hours"
+msgstr[0] "%(name)s: ціль %(goal)d година"
+msgstr[1] "%(name)s: ціль %(goal)d години"
+msgstr[2] "%(name)s: ціль %(goal)d годин"
+
+#: apps/company/teamdays.py
+msgid "Only an owner or admin of an approved business can ask for a team day."
+msgstr "Запросити командний день може лише власник або адміністратор схваленого бізнесу."
+
+#: apps/company/teamdays.py
+msgid "Say how many colleagues you hope to bring, from 1 to %(most)d."
+msgstr "Вкажіть, скільки колег Ви сподіваєтеся привести, від 1 до %(most)d."
+
+#: apps/company/teamdays.py
+msgid "Choose one of the open volunteer days in the list."
+msgstr "Оберіть один із відкритих днів волонтерства у списку."
+
+#: apps/company/teamdays.py
+msgid "Only %(left)d places are left on that day."
+msgstr "На цей день залишилося лише %(left)d місць."
+
+#: apps/company/teamdays.py
+msgid "Wait for some of your requests to be answered first."
+msgstr "Спочатку зачекайте, поки буде відповідь на деякі Ваші запити."
+
+#: apps/company/teamdays.py
+msgid "Only an owner or admin of an approved business can withdraw a team day."
+msgstr "Відкликати командний день може лише власник або адміністратор схваленого бізнесу."
+
+#: apps/company/teamdays.py
+msgid "Only an owner, admin or coordinator can answer a team day."
+msgstr "Відповісти на командний день може лише власник, адміністратор або координатор."
+
+#: apps/company/teamdays.py
+msgid "That request is no longer waiting for an answer."
+msgstr "Цей запит більше не очікує на відповідь."
+
+#: apps/company/templates/company/_dash_links.html
+msgid "Team days"
+msgstr "Командні дні"
+
+#: apps/company/templates/company/_dash_links.html
+msgid "Team days: %(total)s request waiting"
+msgid_plural "Team days: %(total)s requests waiting"
+msgstr[0] "Командні дні: %(total)s запит очікує"
+msgstr[1] "Командні дні: %(total)s запити очікують"
+msgstr[2] "Командні дні: %(total)s запитів очікують"
+
+#: apps/company/templates/company/_grants_report.html
+msgid "Businesses pledge an amount for each verified hour their colleagues volunteer with you. A business appears here once at least 10 colleagues who chose to count their hours stand behind it, so no one can be picked out. Each business pays you directly: Better Volunteer does not handle the money."
+msgstr "Бізнеси обіцяють суму за кожну перевірену годину, яку їхні колеги волонтерять з Вами. Бізнес з'являється тут, щойно його підтримують щонайменше 10 колег, які обрали зараховувати свої години, тож жодну людину не можна вирізнити. Кожен бізнес платить Вам напряму: Better Volunteer не веде грошових операцій."
+
+#: apps/company/templates/company/_sections.html
+msgid "Volunteer grant"
+msgstr "Грант на волонтерство"
+
+#: apps/company/templates/company/_sections.html
+msgid "The business pays the nonprofit directly. Better Volunteer does not handle the money."
+msgstr "Бізнес платить неприбутковій організації напряму. Better Volunteer не веде грошових операцій."
+
+#: apps/company/templates/company/_sections.html
+msgid "Our team volunteers"
+msgstr "Наша команда волонтерить"
+
+#: apps/company/templates/company/_sections.html
+msgid "Counts only, from colleagues who chose to count their hours. No names are shown."
+msgstr "Лише підрахунки від колег, які обрали зараховувати свої години. Імена не показуються."
+
+#: apps/company/templates/company/_sections.html
+msgid "You are on this business's volunteering team."
+msgstr "Ви в команді волонтерства цього бізнесу."
+
+#: apps/company/templates/company/_sections.html
+msgid "Open your team page"
+msgstr "Відкрити сторінку Вашої команди"
+
+#: apps/company/templates/company/_sections.html
+msgid "Join your company's volunteering team with your work email address. Joining is your choice: your company sees counts only, never your name."
+msgstr "Приєднайтеся до команди волонтерства Вашої компанії за робочою адресою електронної пошти. Приєднання залежить від Вашого вибору: компанія бачить лише підрахунки, ніколи Ваше ім'я."
+
+#: apps/company/templates/company/_sections.html
+msgid "Log in to join the team"
+msgstr "Увійдіть, щоб приєднатися до команди"
+
+#: apps/company/templates/company/_sections.html
+msgid "Join the team"
+msgstr "Приєднатися до команди"
+
+#: apps/company/templates/company/_sections.html
+msgid "Your company's volunteering"
+msgstr "Волонтерство Вашої компанії"
+
+#: apps/company/templates/company/_sections.html
+msgid "Download these figures (CSV)"
+msgstr "Завантажити ці показники (CSV)"
+
+#: apps/company/templates/company/_sections.html
+msgid "Set up your team's volunteering"
+msgstr "Налаштуйте волонтерство для вашої команди"
+
+#: apps/company/templates/company/_sections.html
+msgid "This business pledges %(rate)s for each verified hour its colleagues volunteer at a nonprofit in its country."
+msgstr "Ця компанія зобов'язується сплатити %(rate)s за кожну перевірену годину волонтерства, яку її співробітники відпрацюють у некомерційній організації у своїй країні."
+
+#: apps/company/templates/company/_sections.html
+msgid "In the last %(days)s days, %(people)s colleagues volunteered %(hours)s verified hours."
+msgstr "За останні %(days)s днів %(people)s співробітників відпрацювали %(hours)s перевірених годин волонтерства."
+
+#: apps/company/templates/company/_sections.html
+msgid "They helped %(total)s nonprofit."
+msgid_plural "They helped %(total)s nonprofits."
+msgstr[0] "Вони підтримали %(total)s некомерційну організацію."
+msgstr[1] "Вони підтримали %(total)s некомерційні організації."
+msgstr[2] "Вони підтримали %(total)s некомерційних організацій."
+
+#: apps/company/templates/company/_sections.html
+msgid "Work at %(name)s?"
+msgstr "Працюєте в %(name)s?"
+
+#: apps/company/templates/company/_sections.html
+msgid "Only your team sees this. It covers the last %(days)s days, from %(start)s. It counts colleagues who chose to count their hours and never names them: a figure that rests on fewer than 10 people stays hidden."
+msgstr "Це бачить лише ваша команда. Показники охоплюють останні %(days)s днів, починаючи з %(start)s. До них входять колеги, які вирішили враховувати свої години, але їхні імена ніде не вказуються: показник, що спирається на менше ніж 10 людей, приховується."
+
+#: apps/company/templates/company/confirm.html
+msgid "Confirm your work address"
+msgstr "Підтвердьте свою робочу адресу"
+
+#: apps/company/templates/company/confirm.html
+msgid "Ask for a new link"
+msgstr "Запросити нове посилання"
+
+#: apps/company/templates/company/confirm.html
+msgid "Press the button to join the volunteering team of %(name)s. Nothing of yours is shared: your hours do not count until you choose that on your team page."
+msgstr "Натисніть кнопку, щоб приєднатися до команди волонтерства %(name)s. Нічого з вашого не передається: ваші години не враховуються, доки ви не вирішите це на сторінці своєї команди."
+
+#: apps/company/templates/company/email/confirm.txt
+msgid "If you did not ask, ignore this message: nothing happens."
+msgstr "Якщо ви не запитували це, проігноруйте повідомлення: нічого не станеться."
+
+#: apps/company/templates/company/email/confirm.txt
+msgid "Someone asked to join %(name)s's volunteering team on Better Volunteer with this work address. If that was you, open the link below while you are signed in to your Better Volunteer account and press Join the team."
+msgstr "Хтось запросив приєднатися до команди волонтерства %(name)s у Better Volunteer з цією робочою адресою. Якщо це були ви, відкрийте посилання нижче, увійшовши до свого облікового запису Better Volunteer, і натисніть «Приєднатися до команди»."
+
+#: apps/company/templates/company/email/confirm.txt
+msgid "The link works for %(hours)s hours and only for the account that asked. Joining shares nothing: your company sees a count of colleagues, never your name, and you choose separately whether your verified hours count. We do not keep this address."
+msgstr "Посилання дійсне %(hours)s годин і лише для облікового запису, який його запитав. Приєднання нічого не передає: ваша компанія бачить лише кількість колег, ніколи не ваше ім'я, а ви окремо обираєте, чи враховувати ваші перевірені години. Ми не зберігаємо цю адресу."
+
+#: apps/company/templates/company/join.html
+msgid "Join the volunteering team"
+msgstr "Приєднатися до команди волонтерства"
+
+#: apps/company/templates/company/join.html
+msgid "Work here? Join your company's team to volunteer together. Joining is your choice and shares nothing by itself."
+msgstr "Працюєте тут? Приєднайтеся до команди своєї компанії, щоб волонтерити разом. Приєднання є вашим вибором і саме по собі нічого не передає."
+
+#: apps/company/templates/company/join.html
+msgid "What your company sees"
+msgstr "Що бачить ваша компанія"
+
+#: apps/company/templates/company/join.html
+msgid "A count of the colleagues who joined, and totals of verified hours once at least 10 colleagues count theirs. Never your name, your email address or your own hours."
+msgstr "Кількість колег, які приєдналися, а також підсумки перевірених годин, щойно щонайменше 10 колег враховують свої години. Ніколи ваше ім'я, адресу електронної пошти чи ваші власні години."
+
+#: apps/company/templates/company/join.html
+msgid "You choose separately whether your verified hours count. You can stop at any time and your hours leave the figures at once."
+msgstr "Ви окремо обираєте, чи враховувати ваші перевірені години. Ви можете зупинитися будь-коли, і ваші години одразу зникнуть з показників."
+
+#: apps/company/templates/company/join.html
+msgid "We do not keep your work email address."
+msgstr "Ми не зберігаємо вашу робочу адресу електронної пошти."
+
+#: apps/company/templates/company/join.html
+msgid "A link is on its way to that address. Open it while you are signed in to this account. It works for a day."
+msgstr "Посилання вже надсилається на цю адресу. Відкрийте його, увійшовши до цього облікового запису. Воно дійсне один день."
+
+#: apps/company/templates/company/join.html
+msgid "Use a different address"
+msgstr "Використати іншу адресу"
+
+#: apps/company/templates/company/join.html
+msgid "Your work email address"
+msgstr "Ваша робоча адреса електронної пошти"
+
+#: apps/company/templates/company/join.html
+msgid "It must end in"
+msgstr "Вона має закінчуватися на"
+
+#: apps/company/templates/company/join.html
+msgid "Send me a link"
+msgstr "Надіслати мені посилання"
+
+#: apps/company/templates/company/join.html
+msgid "Back to the business page"
+msgstr "Повернутися на сторінку бізнесу"
+
+#: apps/company/templates/company/manage.html
+msgid "Your colleagues join your team by work email and choose for themselves whether their verified hours count. You see counts only, and only once at least 10 colleagues stand behind a figure. You never see a name."
+msgstr "Ваші колеги приєднуються до вашої команди за робочою електронною поштою і самі обирають, чи враховувати їхні перевірені години. Ви бачите лише підсумки і лише тоді, коли за показником стоять щонайменше 10 колег. Імен ви ніколи не бачите."
+
+#: apps/company/templates/company/manage.html
+msgid "Only owners and admins can change these."
+msgstr "Змінювати це можуть лише власники та адміністратори."
+
+#: apps/company/templates/company/manage.html
+msgid "Work email domains"
+msgstr "Домени робочої електронної пошти"
+
+#: apps/company/templates/company/manage.html
+msgid "Colleagues whose work address ends in one of these can join your team. Staff check each domain first."
+msgstr "Колеги, чиї робочі адреси закінчуються на один із цих доменів, можуть приєднатися до вашої команди. Працівники персоналу спершу перевіряють кожен домен."
+
+#: apps/company/templates/company/manage.html
+msgid "Checked"
+msgstr "Перевірено"
+
+#: apps/company/templates/company/manage.html
+msgid "Waiting for staff"
+msgstr "Очікує на персонал"
+
+#: apps/company/templates/company/manage.html
+msgid "Remove"
+msgstr "Видалити"
+
+#: apps/company/templates/company/manage.html
+msgid "No domain yet."
+msgstr "Домену ще немає."
+
+#: apps/company/templates/company/manage.html
+msgid "Your company's domain"
+msgstr "Домен вашої компанії"
+
+#: apps/company/templates/company/manage.html
+msgid "Add the domain"
+msgstr "Додати домен"
+
+#: apps/company/templates/company/manage.html
+msgid "The paid hours a year you offer each colleague for volunteering. Colleagues see it next to their own verified hours, and you see the share the team used. We do not enforce it or record any pay. Type 0 to remove it."
+msgstr "Оплачувані години на рік, які ви пропонуєте кожному колезі для волонтерства. Колеги бачать це поруч зі своїми перевіреними годинами, а ви бачите частку, яку використала команда. Ми не контролюємо це і не фіксуємо жодних виплат. Введіть 0, щоб прибрати."
+
+#: apps/company/templates/company/manage.html
+msgid "Paid hours a year for each colleague"
+msgstr "Оплачувані години на рік для кожного колеги"
+
+#: apps/company/templates/company/manage.html
+msgid "Save"
+msgstr "Зберегти"
+
+#: apps/company/templates/company/manage.html
+msgid "A goal of verified hours for your team between two days. Progress shows once at least 10 colleagues stand behind it."
+msgstr "Ціль у перевірених годинах для вашої команди між двома днями. Прогрес показується, щойно щонайменше 10 колег його підтримують."
+
+#: apps/company/templates/company/manage.html
+msgid "Name"
+msgstr "Ім'я"
+
+#: apps/company/templates/company/manage.html
+msgid "Goal in verified hours"
+msgstr "Ціль у перевірених годинах"
+
+#: apps/company/templates/company/manage.html
+msgid "First day"
+msgstr "Перший день"
+
+#: apps/company/templates/company/manage.html
+msgid "Last day"
+msgstr "Останній день"
+
+#: apps/company/templates/company/manage.html
+msgid "Add the challenge"
+msgstr "Додати виклик"
+
+#: apps/company/templates/company/manage.html
+msgid "Pledge an amount for each verified hour your colleagues volunteer at a nonprofit in your country. You pay the nonprofits yourself: Better Volunteer shows the pledge and its total and never holds or moves money. Only hours of colleagues who chose to count them are included."
+msgstr "Вкажіть суму за кожну перевірену годину волонтерства, яку ваші колеги відпрацюють у некомерційній організації у вашій країні. Ви самі сплачуєте некомерційним організаціям: Better Volunteer показує зобов'язання та його загальну суму, але ніколи не тримає і не переказує гроші. Враховуються лише години колег, які вирішили їх зараховувати."
+
+#: apps/company/templates/company/manage.html
+msgid "No pledge yet."
+msgstr "Зобов'язання ще немає."
+
+#: apps/company/templates/company/manage.html
+msgid "Amount for one verified hour"
+msgstr "Сума за одну перевірену годину"
+
+#: apps/company/templates/company/manage.html
+msgid "Change the pledge from today"
+msgstr "Змінити зобов'язання з сьогоднішнього дня"
+
+#: apps/company/templates/company/manage.html
+msgid "Make the pledge"
+msgstr "Взяти зобов'язання"
+
+#: apps/company/templates/company/manage.html
+msgid "End the pledge"
+msgstr "Припинити зобов'язання"
+
+#: apps/company/templates/company/manage.html
+msgid "Ask a nonprofit to take your colleagues on one of its volunteer days. Its team accepts or declines. Accepting holds no places: colleagues sign up on the day's page. Only the nonprofit and your colleagues see your name on it."
+msgstr "Попросіть некомерційну організацію прийняти ваших колег на один зі своїх волонтерських днів. Її команда приймає або відхиляє запит. Прийняття не резервує місць: колеги записуються на сторінці дня. Лише некомерційна організація та ваші колеги бачать ваше ім'я в запиті."
+
+#: apps/company/templates/company/manage.html
+msgid "Withdraw"
+msgstr "Відкликати"
+
+#: apps/company/templates/company/manage.html
+msgid "Volunteer day"
+msgstr "День волонтерства"
+
+#: apps/company/templates/company/manage.html
+msgid "How many colleagues you hope to bring"
+msgstr "Скільки колег ви сподіваєтеся привести"
+
+#: apps/company/templates/company/manage.html
+msgid "Send the request"
+msgstr "Надіслати запит"
+
+#: apps/company/templates/company/manage.html
+msgid "There is no open volunteer day to ask about right now."
+msgstr "Зараз немає відкритого волонтерського дня для запиту."
+
+#: apps/company/templates/company/manage.html
+msgid "See how your public page looks"
+msgstr "Подивіться, як виглядає ваша публічна сторінка"
+
+#: apps/company/templates/company/manage.html
+msgid "%(name)s: goal %(total)s hour"
+msgid_plural "%(name)s: goal %(total)s hours"
+msgstr[0] "%(name)s: ціль %(total)s година"
+msgstr[1] "%(name)s: ціль %(total)s години"
+msgstr[2] "%(name)s: ціль %(total)s годин"
+
+#: apps/company/templates/company/manage.html
+msgid "Your pledge: %(rate)s for each verified hour."
+msgstr "Ваше зобов'язання: %(rate)s за кожну перевірену годину."
+
+#: apps/company/templates/company/mine.html
+msgid "Your volunteering team"
+msgstr "Ваша команда волонтерства"
+
+#: apps/company/templates/company/mine.html
+msgid "Your hours"
+msgstr "Ваші години"
+
+#: apps/company/templates/company/mine.html
+msgid "Count my verified hours in my company's figures"
+msgstr "Враховувати мої перевірені години в показниках моєї компанії"
+
+#: apps/company/templates/company/mine.html
+msgid "Only hours worked from the day you tick this count. If you stop, your hours leave every figure at once, and if you start again only the hours from that day count. A figure that rests on fewer than 10 colleagues is never shown."
+msgstr "Враховуються лише години, відпрацьовані від дня, коли ви позначите цей пункт. Якщо ви зупинитеся, ваші години одразу зникнуть з усіх показників, а якщо почнете знову, враховуватимуться лише години від того дня. Показник, що спирається на менше ніж 10 колег, ніколи не показується."
+
+#: apps/company/templates/company/mine.html
+msgid "Only you see this"
+msgstr "Це бачите лише ви"
+
+#: apps/company/templates/company/mine.html
+msgid "Your verified hours this year"
+msgstr "Ваші перевірені години цього року"
+
+#: apps/company/templates/company/mine.html
+msgid "Paid volunteer hours your company offers each year"
+msgstr "Оплачувані години волонтерства, які ваша компанія пропонує щороку"
+
+#: apps/company/templates/company/mine.html
+msgid "Hours counted for the team so far"
+msgstr "Години, враховані для команди на цей момент"
+
+#: apps/company/templates/company/mine.html
+msgid "Pledged by your company for those hours"
+msgstr "Зобов'язання вашої компанії за ці години"
+
+#: apps/company/templates/company/mine.html
+msgid "The company pays the nonprofit directly. Better Volunteer does not handle the money."
+msgstr "Компанія сплачує некомерційній організації напряму. Better Volunteer не веде гроші."
+
+#: apps/company/templates/company/mine.html
+msgid "Your company asked these nonprofits to take colleagues on these days, and they accepted. Sign up on the day's page like anyone."
+msgstr "Ваша компанія попросила ці некомерційні організації прийняти колег на ці дні, і вони погодилися. Записуйтеся на сторінці дня, як і всі інші."
+
+#: apps/company/templates/company/mine.html
+msgid "Leave the team"
+msgstr "Вийти з команди"
+
+#: apps/company/templates/company/mine.html
+msgid "Leaving deletes your place and your choice. Nothing about you is kept with the team."
+msgstr "Вихід видаляє ваше місце і ваш вибір. Нічого про вас не зберігається у зв'язку з командою."
+
+#: apps/company/templates/company/mine.html
+msgid "You are on the volunteering team of %(name)s. Your company sees counts only, never your name, your email address or your own hours."
+msgstr "Ви в команді волонтерства %(name)s. Ваша компанія бачить лише підсумки, ніколи ваше ім'я, адресу електронної пошти чи ваші власні години."
+
+#: apps/company/templates/company/mine.html
+msgid "Counting since <bdi>%(day)s</bdi>."
+msgstr "Враховується з <bdi>%(day)s</bdi>."
+
+#: apps/company/templates/company/mine.html
+msgid "%(name)s pledges %(rate)s for each verified hour its colleagues volunteer at a nonprofit in its country, when their hours count."
+msgstr "%(name)s зобов'язується сплатити %(rate)s за кожну перевірену годину, яку її співробітники відпрацюють у некомерційній організації у своїй країні, коли їхні години враховуються."
+
+#: apps/company/templates/company/team_days.html
+msgid "Businesses can ask to bring their colleagues to one of your volunteer days. Accepting holds no places: their colleagues sign up on the day's page like anyone, and the day's capacity still applies."
+msgstr "Компанії можуть попросити привести своїх колег на один із ваших волонтерських днів. Прийняття не резервує місць: їхні колеги записуються на сторінці дня, як і всі інші, і ліміт місць дня діє як і раніше."
+
+#: apps/company/templates/company/team_days.html
+msgid "Only owners, admins and coordinators can answer a request."
+msgstr "Відповідати на запит можуть лише власники, адміністратори та координатори."
+
+#: apps/company/templates/company/team_days.html
+msgid "Waiting for your answer"
+msgstr "Очікує на вашу відповідь"
+
+#: apps/company/templates/company/team_days.html
+msgid "Accept"
+msgstr "Прийняти"
+
+#: apps/company/templates/company/team_days.html
+msgid "Decline"
+msgstr "Відхилити"
+
+#: apps/company/templates/company/team_days.html
+msgid "No request is waiting."
+msgstr "Жоден запит не очікує."
+
+#: apps/company/templates/company/team_days.html
+msgid "Accepted team days"
+msgstr "Прийняті командні дні"
+
+#: apps/company/templates/company/team_days.html
+msgid "No accepted team day is coming up."
+msgstr "Найближчого прийнятого командного дня немає."
+
+#: apps/company/templates/company/team_days.html
+msgid "Back to your dashboard"
+msgstr "Назад до панелі керування"
+
+#: apps/company/templates/company/team_days.html
+msgid "%(name)s hopes to bring %(total)s colleague to"
+msgid_plural "%(name)s hopes to bring %(total)s colleagues to"
+msgstr[0] "%(name)s сподівається привести %(total)s колегу на"
+msgstr[1] "%(name)s сподівається привести %(total)s колег на"
+msgstr[2] "%(name)s сподівається привести %(total)s колег на"
