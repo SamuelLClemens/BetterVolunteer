@@ -143,7 +143,13 @@ def test_text_follows_the_language_and_falls_back_to_english(clear):
     english = [i.title for i in observances.between("IL", *span, "en") if i.id == "yom-kippur"]
     assert hebrew == ["יום כיפור"] and english == ["Yom Kippur"]
     us = observances.between("US", date(2027, 11, 25), date(2027, 11, 25), "he")
-    assert [i.title for i in us if i.id == "thanksgiving"] == ["Thanksgiving Day"]
+    assert [i.title for i in us if i.id == "thanksgiving"] != [
+        "Thanksgiving Day"
+    ]  # translated since BV-LANG4
+    other = observances.between("US", date(2027, 11, 25), date(2027, 11, 25), "xx")
+    assert [i.title for i in other if i.id == "thanksgiving"] == [
+        "Thanksgiving Day"
+    ]  # an unknown language falls back
 
 
 def test_the_estimated_reason_follows_the_language(clear):
@@ -165,3 +171,44 @@ def test_a_span_is_listed_on_each_of_its_days(clear):
     days = observances.by_day("IL", date(2027, 4, 20), date(2027, 4, 30), "en")
     pesach = [day for day, items in days.items() if any(i.id == "pesach" for i in items)]
     assert pesach == [date(2027, 4, d) for d in range(22, 29)]
+
+
+LANGUAGES = (
+    "he",
+    "ar",
+    "ru",
+    "es",
+    "fr",
+    "pt-br",
+    "de",
+    "zh-hans",
+    "hi",
+    "vi",
+    "tl",
+    "ko",
+    "uk",
+    "am",
+)
+
+
+def test_every_entry_has_a_title_summary_and_reason_in_all_14_languages():
+    """BV-LANG4: a visitor in any live language sees no English holiday name, description or estimate note."""
+    missing = []
+    for code in CODES:
+        for entry in observances.entries(code):
+            summary = entry["text"]["en"].get("summary")
+            reason = (entry.get("estimated") or {}).get("reason")
+            for lang in LANGUAGES:
+                text = entry["text"].get(lang) or {}
+                if not text.get("title") or (summary and not text.get("summary")):
+                    missing.append((code, entry["id"], lang))
+                if reason and not entry["estimated"].get(f"reason_{lang}"):
+                    missing.append((code, entry["id"], lang, "reason"))
+    assert not missing, missing[:10]
+
+
+def test_the_reader_takes_the_full_language_code_before_its_base():
+    entry = {"text": {"en": {"title": "A"}, "pt": {"title": "B"}, "pt-br": {"title": "C"}}}
+    assert observances._text(entry, "pt-br")["title"] == "C"
+    assert observances._text(entry, "pt")["title"] == "B"
+    assert observances._text(entry, "zh-hans")["title"] == "A"

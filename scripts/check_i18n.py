@@ -91,7 +91,10 @@ def parse_po(text):
 
 def check_i18n(files, read, release):
     """Return (errors, note): missing catalogues are errors; untranslated counts become errors with --release, and always for a live language."""
-    catalogs = [rel for rel in files if rel.endswith("/LC_MESSAGES/django.po")]
+    # config/locale holds only date words (tl, am and a few more; BV-LANG4): not a feature
+    catalogs = [
+        rel for rel in files if rel.startswith("apps/") and rel.endswith("/LC_MESSAGES/django.po")
+    ]
     features = sorted({rel.split("/")[1] for rel in catalogs})
     errors = [
         "apps/%s/locale/%s is missing; run: uv run python scripts/i18n.py extract" % (f, lang)

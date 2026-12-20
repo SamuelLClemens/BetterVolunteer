@@ -6,8 +6,9 @@ from dataclasses import dataclass, field
 from datetime import date
 
 from django.utils import dateformat, dates
+from django.utils.formats import get_format
 from django.utils.http import urlencode
-from django.utils.translation import get_language, gettext, ngettext, pgettext
+from django.utils.translation import get_language, gettext, ngettext
 
 from apps.core import country
 
@@ -110,7 +111,12 @@ def headings(language=None, market=None):
 
 def label(day, count):
     """The spoken name of a date cell, e.g. "Tuesday 3 November 2026, 2 volunteer days"."""
-    shape = pgettext("date in a calendar cell label (weekday, day, month, year)", "l j F Y")
+    # English keeps its word order; every other language reads its own DATE_FORMAT (the genitive month of Russian, Hebrew "ב" and so on)
+    shape = (
+        "l j F Y"
+        if (get_language() or "en").startswith("en")
+        else "l, " + get_format("DATE_FORMAT")
+    )
     when = dateformat.format(day, shape)
     if not count:
         return gettext("%(date)s, no volunteer days") % {"date": when}

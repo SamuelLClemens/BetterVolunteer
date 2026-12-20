@@ -12,10 +12,12 @@ pytestmark = [pytest.mark.django_db, pytest.mark.shipped_bridge]
 
 # What names the other country, by site: its name in English and Hebrew, its own host, and its words (BV-SEP1).
 # "USA" is the live American site (BV_COUNTRY unset, the shipped data/bridge.json); "US" and "IL" are instances.
-_ISRAEL = r"Israel|il\.bettervolunteer\.org|ישראל|Jerusalem|ירושלים|\bamuta\b|עמותה|₪|\bNIS\b"
+# The Hebrew word for a nonprofit, עמותה, is not on this list: the owner keeps it on the American site (2026-12-20, BV-LANG4), because
+# it is the ordinary Hebrew word and names no country. The English "amuta" stays listed. Nothing else is exempt.
+_ISRAEL = r"Israel|il\.bettervolunteer\.org|ישראל|Jerusalem|ירושלים|\bamuta\b|₪|\bNIS\b"
 _USA = (
-    r"United States|\bUSA\b|(?<![\w.])bettervolunteer\.org|ארצות הברית|ארה\"ב|American|אמריקאי"
-    r"|\bEIN\b|\bIRS\b|\$|\bUS\$"
+    r"United States|(?-i:\bUSA\b)|(?<![\w.])bettervolunteer\.org|ארצות הברית|ארה\"ב|American|אמריקאי"
+    r"|(?-i:\bEIN\b|\bIRS\b)|\$|\bUS\$"
 )
 OTHER = {
     "USA": re.compile(_ISRAEL, re.I),
@@ -56,9 +58,9 @@ def _set_mode(settings, mode):
 
 
 def _languages(mode):
-    """Every language the site's own menu lists (the live ones, and Hebrew as the Israeli site's stand-in default)."""
+    """Every language the market offers, live or draft (BV-LANG4: the menu list left Hebrew out of the American crawl while it was a draft)."""
     market = "US" if mode == "USA" else mode
-    return markets.shown_in(market)
+    return markets.offered(market)
 
 
 def _scrub(html):
@@ -69,8 +71,15 @@ def _scrub(html):
     return html
 
 
-def _crawl(client, mode, lang, limit=160):
+FULL_CRAWL = (
+    "en",
+    "he",
+)  # the other languages are crawled from the start pages and one link deep, to keep the run short
+
+
+def _crawl(client, mode, lang, limit=None):
     """Render the start pages and the same-site pages they link to, up to `limit`; returns {path: scrubbed html}."""
+    limit = limit or (160 if lang in FULL_CRAWL else 30)
     seen, pages = set(), {}
     queue = deque(path.format(lang=lang) for path in STARTS)
     while queue and len(pages) < limit:
@@ -103,7 +112,9 @@ def test_the_other_country_shows_only_in_the_country_map(client, settings, org, 
     assert "en" in codes or mode == "IL"
     for lang in codes:
         pages = _crawl(client, mode, lang)
-        assert len(pages) > 15, f"{mode} {lang}: only {len(pages)} pages reached"
+        assert len(pages) > (15 if lang in FULL_CRAWL else 10), (
+            f"{mode} {lang}: only {len(pages)} pages reached"
+        )
         _assert_clean(pages, mode, f"{mode}/{lang}")
     client.force_login(volunteer)
     for lang in codes:
@@ -191,3 +202,34 @@ def test_a_visitor_can_open_settings_and_the_button_is_a_plain_link(client, sett
     html = client.get("/en/").content.decode()
     assert 'href="/en/settings/"' in html and 'popovertarget="settings-menu"' not in html
     assert client.get("/en/settings/").status_code == 200
+
+
+def test_the_guard_exempts_only_the_hebrew_word_for_nonprofit():
+    """BV-LANG4 (owner, 2026-12-20): עמותה stays on the American site; every other Israel marker still fails the guard."""
+    israel = OTHER["US"]
+    assert not israel.search("עמותה")
+    assert not israel.search("הקמת עמותה חדשה")
+    for marker in (
+        "ישראל",
+        "ירושלים",
+        "Israel",
+        "amuta",
+        "₪",
+        "מספר עמותה ישראל",
+        "il.bettervolunteer.org",
+    ):
+        assert israel.search(marker), marker
+    with pytest.raises(AssertionError, match="names the other country"):
+        _assert_clean({"/he/x/": "<p>עמותה בישראל</p>"}, "US")
+    _assert_clean({"/he/x/": "<p>עמותה</p>"}, "US")
+
+
+@pytest.mark.parametrize("mode", ["USA", "US"])
+def test_the_american_crawl_reads_hebrew_pages_and_finds_the_word(client, settings, mode):
+    """The crawl reaches Hebrew on the American site (it did not while Hebrew was a draft) and the page may say עמותה."""
+    _set_mode(settings, mode)
+    assert "he" in _languages(mode)
+    pages = _crawl(client, mode, "he")
+    assert len(pages) > 15
+    _assert_clean(pages, mode, f"{mode}/he")
+    assert any("עמותה" in html for html in pages.values())
