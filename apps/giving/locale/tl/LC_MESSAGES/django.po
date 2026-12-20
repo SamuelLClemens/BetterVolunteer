@@ -71,7 +71,7 @@ msgstr "Tinanggihan mo ang premyo. Mapupunta ito sa susunod na miyembrong mabubu
 
 #: apps/giving/drawviews.py
 msgid "You accepted the prize. Your voucher is under Rewards."
-msgstr "Tinanggap mo ang premyo. Nasa ilalim ng Rewards ang iyong voucher."
+msgstr "Tinanggap mo ang premyo. Nasa ilalim ng Mga Gantimpala ang iyong voucher."
 
 #: apps/giving/forms.py
 msgid "What do you give?"
@@ -327,15 +327,15 @@ msgstr "Mula %(min_amount)s hanggang %(max_amount)s %(currency)s."
 
 #: apps/giving/templates/giving/draws.html
 msgid "One prize, drawn by chance among members who enter. One equal entry each."
-msgstr "Isang premyo, na bubunutin nang hindi inaasahan sa mga miyembrong sumali. Isang pantay na entry bawat isa."
+msgstr "Isang premyo, na bubunutin nang random mula sa mga miyembrong sumali. Isang pantay na entry bawat isa."
 
 #: apps/giving/templates/giving/draws.html
 msgid "A business gives one prize. Members at its level enter during the window, each with one entry, the same for everyone: hours, level, past claims and donations add nothing. On the last day one entry is drawn by chance."
-msgstr "Nagbibigay ng isang premyo ang isang negosyo. Maglalagay ng entry ang mga miyembro sa antas nito sa loob ng panahon, bawat isa may isang entry, pareho para sa lahat: ang oras, antas, mga nakaraang claim, at donasyon ay walang dagdag. Sa huling araw, may isang entry na bubunutin nang hindi inaasahan."
+msgstr "Nagbibigay ng isang premyo ang isang negosyo. Maglalagay ng entry ang mga miyembro sa antas nito sa loob ng itinakdang panahon, bawat isa ay may isang entry, pareho para sa lahat: ang mga oras, antas, nakaraang claim at donasyon ay hindi nagdaragdag ng entry. Sa huling araw, isang entry ang bubunutin nang random."
 
 #: apps/giving/templates/giving/draws.html
 msgid "Notice: entering is free. Rules for prize draws differ by country and state; this page is general information, not legal advice. The draw is set up by the site owner and has not been reviewed by a lawyer."
-msgstr "Paunawa: libre ang pagsali. Nag-iiba ang mga tuntunin ng mga bunutan ayon sa bansa at estado; ang pahinang ito ay pangkalahatang impormasyon, hindi payo legal. Inihanda ng may-ari ng site ang bunutan at hindi pa ito nasusuri ng abogado."
+msgstr "Paunawa: libre ang pagsali. Nag-iiba ang mga tuntunin ng mga bunutan ayon sa bansa at estado; ang pahinang ito ay pangkalahatang impormasyon at hindi legal na payo. Ang bunutan ay inihanda ng may-ari ng site at hindi pa nasusuri ng abogado."
 
 #: apps/giving/templates/giving/draws.html
 msgid "You were drawn"
@@ -503,7 +503,7 @@ msgstr "Tinanggap ng"
 
 #: apps/giving/templates/giving/manage.html
 msgid "The site draws the winner by chance; you have no part in it and see a name only after the winner accepts."
-msgstr "Ang site ang bumubunot ng mananalo nang hindi inaasahan; wala kang bahagi rito, at makikita mo lamang ang pangalan pagkatapos tanggapin ng mananalo."
+msgstr "Ang site ang bumubunot ng mananalo nang random; wala kang bahagi rito, at makikita mo lamang ang pangalan pagkatapos tanggapin ng mananalo."
 
 #: apps/giving/templates/giving/manage.html
 msgid "Prize draw: it opens when staff approve the pledge."
@@ -531,7 +531,7 @@ msgstr "Ipadala sa staff"
 
 #: apps/giving/templates/giving/manage.html
 msgid "Withdraw"
-msgstr "I-withdraw"
+msgstr "Bawiin"
 
 #: apps/giving/templates/giving/manage.html
 msgid "No pledges yet."

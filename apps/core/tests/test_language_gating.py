@@ -21,15 +21,14 @@ def load_guard():
     return module
 
 
-def test_the_shipped_files_agree_and_only_english_is_live_until_l5b_has_translated_hebrew():
+@pytest.mark.shipped_languages
+def test_the_shipped_files_agree_and_every_language_is_live_after_the_agent_review():
     shipped = json.loads((ROOT / "data" / "languages.json").read_text(encoding="utf-8"))[
         "languages"
     ]
     assert set(shipped) == {code for code, _name in settings.LANGUAGES}
-    assert languages.live_languages() == ("en",)
-    assert (
-        shipped["he"]["status"] == "draft"
-    )  # 100% translated since L5b wave 1; draft until a native review (the step that makes it live changes this line and the one above)
+    assert set(languages.live_languages()) == set(shipped)  # BV-LANG3, 2026-12-20
+    assert shipped["he"]["status"] == "live"
     for code in markets.MARKETS:
         offered = markets.offered(code)
         assert offered and all(lang in shipped for lang in offered)

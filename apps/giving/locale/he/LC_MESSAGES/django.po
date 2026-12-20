@@ -123,7 +123,7 @@ msgstr "התחייבויות מתנה"
 
 #: apps/giving/templates/giving/manage.html
 msgid "State what your business gives members, in your own words. Staff read every pledge before it shows on your page, and the page says Stated by the business. Better Volunteer holds no money, no gift card code and no member's contact details: you deliver what you pledge."
-msgstr "פרטו במילים שלכם מה העסק מעניק לחברים. הצוות קורא כל התחייבות לפני שהיא מופיעה בדף שלכם, והדף אומר מוצהר על ידי העסק. עדיף להתנדב אינו מחזיק כסף, קודי כרטיסי מתנה או פרטי קשר של חברים: אתם מספקים את מה שהתחייבתם לו."
+msgstr "פרטו במילים שלכם מה העסק מעניק לחברים. הצוות קורא כל התחייבות לפני שהיא מופיעה בדף שלכם, והדף מציג את הכיתוב ״מוצהר על ידי העסק״. עדיף להתנדב אינו מחזיק כסף, קודי כרטיסי מתנה או פרטי קשר של חברים: אתם מספקים את מה שהתחייבתם לו."
 
 #: apps/giving/templates/giving/manage.html
 msgid "All members"
@@ -139,7 +139,7 @@ msgstr "שליחה לצוות"
 
 #: apps/giving/templates/giving/manage.html
 msgid "Withdraw"
-msgstr "משיכה"
+msgstr "ביטול"
 
 #: apps/giving/templates/giving/manage.html
 msgid "No pledges yet."
@@ -171,7 +171,7 @@ msgstr "נשלח לצוות: %(title)s. הוא יופיע בדף לאחר שהצ
 
 #: apps/giving/views.py
 msgid "Withdrawn: %(title)s."
-msgstr "נמשך: %(title)s."
+msgstr "בוטלה: %(title)s."
 
 #: apps/giving/donations.py
 msgid "Enter an amount such as 10 or 10.50."
@@ -387,7 +387,7 @@ msgstr "תרומה אינה קונה דבר: אף הצעה, דרגה או תמי
 
 #: apps/giving/templates/giving/manage.html
 msgid "You hand each card over yourself, from your own cards or a named card list. Better Volunteer stores no card number or code, and no card reaches a member until the owner sets a yearly cap."
-msgstr "אתם מוסרים כל כרטיס בעצמכם, מהכרטיסים שלכם או מרשימת כרטיסים בשם. Better Volunteer אינו שומר מספר כרטיס או קוד, ואף כרטיס אינו מגיע לחבר לפני שהבעלים קובע תקרה שנתית."
+msgstr "אתם מוסרים כל כרטיס בעצמכם, מהכרטיסים שלכם או מרשימת כרטיסים ייעודית. עדיף להתנדב אינו שומר מספר כרטיס או קוד, ואף כרטיס אינו מגיע לחבר לפני שבעל האתר קובע תקרה שנתית."
 
 #: apps/giving/templates/giving/manage.html
 msgid "%(total)s in gift cards of %(face)s: %(cards)s cards."
@@ -451,7 +451,7 @@ msgstr "תנו בהגרלה"
 
 #: apps/giving/forms.py
 msgid "For one item, one service or one gift card. Members at the level enter, each with one equal entry, and one is drawn by chance on the last day. You see the name only after they accept."
-msgstr "לפריט אחד, שירות אחד או כרטיס מתנה אחד. חברים ברמה נכנסים, כל אחד עם השתתפות שווה אחת, וביום האחרון אחד נבחר בהגרלה. השם נחשף רק לאחר שהם מקבלים."
+msgstr "לפריט אחד, שירות אחד או כרטיס מתנה אחד. חברים ברמה נכנסים, כל אחד עם השתתפות שווה אחת, וביום האחרון נבחר אחד מהם בהגרלה. השם נחשף רק לאחר שהזוכה מאשר."
 
 #: apps/giving/templates/giving/_link.html
 msgid "You were drawn for a prize"
@@ -559,7 +559,7 @@ msgstr "התקבל על ידי"
 
 #: apps/giving/templates/giving/manage.html
 msgid "The site draws the winner by chance; you have no part in it and see a name only after the winner accepts."
-msgstr "האתר מגריל את הזוכה בהגרלה; אינכם משתתפים בה ורואים שם רק לאחר שהזוכה מקבל."
+msgstr "האתר מגריל את הזוכה באופן אקראי; אין לכם חלק בבחירה ואתם רואים שם רק לאחר שהזוכה מאשר."
 
 #: apps/giving/templates/giving/manage.html
 msgid "Prize draw: it opens when staff approve the pledge."

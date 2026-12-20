@@ -391,7 +391,7 @@ msgstr "Каждую карту вы передаёте лично: из сво�
 
 #: apps/giving/templates/giving/manage.html
 msgid "%(total)s in gift cards of %(face)s: %(cards)s cards."
-msgstr "%(total)s в подарочных картах номиналом %(face)s: %(cards)s карт."
+msgstr "Подарочные карты номиналом %(face)s на сумму %(total)s: %(cards)s шт."
 
 #: apps/giving/templates/giving/manage.html
 msgid "%(rest)s is left over and buys no whole card."
@@ -411,7 +411,7 @@ msgstr "Розыгрыши недоступны участникам младш�
 
 #: apps/giving/drawviews.py
 msgid "Draws open to members from the first fruit level."
-msgstr "Розыгрыши открыты для участников, начиная с уровня «Первый плод»."
+msgstr "Розыгрыши открыты для участников, начиная с первого уровня."
 
 #: apps/giving/drawviews.py
 msgid "This gift card is more than a member's yearly limit for gift cards."
@@ -451,7 +451,7 @@ msgstr "Разыграть по жребию"
 
 #: apps/giving/forms.py
 msgid "For one item, one service or one gift card. Members at the level enter, each with one equal entry, and one is drawn by chance on the last day. You see the name only after they accept."
-msgstr "За один товар, одну услугу или одну подарочную карту. Участники уровня подают заявки, каждый с одной равной заявкой, и в последний день один выбирается наугад. Имя вы увидите только после того, как они примут приз."
+msgstr "Для одного товара, одной услуги или одной подарочной карты. Участники этого уровня подают заявки, у каждого одна равная заявка, и в последний день один участник выбирается по жребию. Имя вы увидите только после того, как он примет приз."
 
 #: apps/giving/templates/giving/_link.html
 msgid "You were drawn for a prize"

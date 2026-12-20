@@ -1,22 +1,66 @@
 {
   "_status": "DRAFT: founder to confirm",
-  "_about": "Which languages are live (slice L5a, apps/core/languages.py; docs/LAUNCH.md D3). A language is live only when every catalogue is 100% translated and a native speaker has reviewed it: then it appears in hreflang and in the sitemap. A draft language stays reachable by its address (/he/) with noindex, is in no hreflang and no sitemap and is never chosen for a visitor. menu_drafts (owner, 2026-12-17) also lists the drafts in the language menu and the footer, where every draft page carries the machine-translation notice; rollback: false in a pull request. To make one live set status to live and reviewed_on to the date of the native review (a date, never a name); scripts/check_i18n.py fails the build when a live language has an untranslated or fuzzy string or no review date. English is the source language. The menu order is LANGUAGES in config/settings/base.py; which languages a country version offers is data/markets.json.",
+  "_about": "Which languages are live (slice L5a, apps/core/languages.py; docs/LAUNCH.md D3). A language is live only when every catalogue is 100% translated and one reviewer agent has read the site in that language and confirmed the text (owner decision, 2026-12-20, slice BV-LANG3; this replaces the earlier native speaker review): then it appears in hreflang and in the sitemap. A draft language stays reachable by its address (/he/) with noindex, is in no hreflang and no sitemap and is never chosen for a visitor. menu_drafts (owner, 2026-12-17) also lists the drafts in the language menu and the footer, where every draft page carries the machine-translation notice; rollback: false in a pull request. To make one live set status to live and reviewed_on to the date of the agent review (a date, never a name); scripts/check_i18n.py fails the build when a live language has an untranslated or fuzzy string or no review date. English is the source language. The menu order is LANGUAGES in config/settings/base.py; which languages a country version offers is data/countries/<cc>/market.json.",
   "menu_drafts": true,
   "languages": {
-    "en": { "status": "live" },
-    "he": { "status": "draft" },
-    "ar": { "status": "draft" },
-    "ru": { "status": "draft" },
-    "es": { "status": "draft" },
-    "fr": { "status": "draft" },
-    "pt-br": { "status": "draft" },
-    "de": { "status": "draft" },
-    "zh-hans": { "status": "draft" },
-    "hi": { "status": "draft" },
-    "vi": { "status": "draft" },
-    "tl": { "status": "draft" },
-    "ko": { "status": "draft" },
-    "uk": { "status": "draft" },
-    "am": { "status": "draft" }
+    "en": {
+      "status": "live"
+    },
+    "he": {
+      "status": "live",
+      "reviewed_on": "2026-12-20"
+    },
+    "ar": {
+      "status": "live",
+      "reviewed_on": "2026-12-20"
+    },
+    "ru": {
+      "status": "live",
+      "reviewed_on": "2026-12-20"
+    },
+    "es": {
+      "status": "live",
+      "reviewed_on": "2026-12-20"
+    },
+    "fr": {
+      "status": "live",
+      "reviewed_on": "2026-12-20"
+    },
+    "pt-br": {
+      "status": "live",
+      "reviewed_on": "2026-12-20"
+    },
+    "de": {
+      "status": "live",
+      "reviewed_on": "2026-12-20"
+    },
+    "zh-hans": {
+      "status": "live",
+      "reviewed_on": "2026-12-20"
+    },
+    "hi": {
+      "status": "live",
+      "reviewed_on": "2026-12-20"
+    },
+    "vi": {
+      "status": "live",
+      "reviewed_on": "2026-12-20"
+    },
+    "tl": {
+      "status": "live",
+      "reviewed_on": "2026-12-20"
+    },
+    "ko": {
+      "status": "live",
+      "reviewed_on": "2026-12-20"
+    },
+    "uk": {
+      "status": "live",
+      "reviewed_on": "2026-12-20"
+    },
+    "am": {
+      "status": "live",
+      "reviewed_on": "2026-12-20"
+    }
   }
 }

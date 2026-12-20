@@ -40,6 +40,7 @@ python_files = ["test_*.py"]
 addopts = "-q --import-mode=importlib"
 markers = [
     "shipped_bridge: run with data/bridge.json exactly as shipped (door_only ON)",
+    "shipped_languages: run with data/languages.json exactly as shipped (all 15 languages live)",
     "slow: over about 20 seconds each; the fast tier (scripts/fast.py) leaves them out, CI runs them",
 ]
 # WhiteNoise warns that staticfiles/ is missing; it is only built for deployment.
