@@ -1,5 +1,6 @@
 # Handoff - 2026-12-17 (main at 693cfdac after #387, then BV-A11Y2; gated parts OFF)
 
+- 2026-12-20 (BV-LANG6): `wsent` lower-cases a month inside a sentence in ru, uk, vi (goals page, impact email); closes the BV-LANG5 open item. The ru goals sentence reads "за декабрь 2026". Playbook changes: none.
 - 2026-12-20 (BV-LANG5): `wdate` filter fixes ru and uk genitive months and es, fr lower-case short months (`apps/core/NOTES.md`). Playbook changes: none.
 - 2026-12-20 (BV design session, Sonnet medium): round-two design findings all closed or recorded (`docs/DESIGN-ROUND2-2026-12-17.md`). Merged: #409 layout F5 to F8, #411 polish F6/F9/F10/F11, #412 R3 sky primary in dark regions, R5 nonprofit logo on day cards, R2 real totals under the Home hero (floor 10, fails quietly), #414 R1 guide pose on each Home door and the cheer cape drape. Verified on the real screen at 375 and 1440 px, EN and HE (0 sideways scroll, 0 small taps), full pytest exit 0 each time. R1 decided by the owner 2026-12-20: mascot poses only, no new photo licence (`docs/SPEC-BV-UI-R1-photos.md`); real photography is a later owner and counsel item. Seen, not fixed: Hebrew Join "Log in" link 39 px wide (44 px tall).
 - Playbook changes: section 7 gets the measuring and merge traps of this session; section 9 gets the R1 decision.
