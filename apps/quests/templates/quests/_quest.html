@@ -5,5 +5,5 @@
   <h3 class="quest-name">{% translate quest.label %}</h3>
   {% sponsored_quest quest.key %}
   <p class="quest-text">{% translate quest.text %}</p>
-  {% if quest.starts %}<p class="quest-window">{% if quest.state == "soon" %}{% blocktranslate trimmed with day=quest.starts|date:"j F" %}Opens on {{ day }}{% endblocktranslate %}{% else %}{% blocktranslate trimmed with day=quest.ends|date:"j F" %}Open until {{ day }}{% endblocktranslate %}{% endif %}</p>{% endif %}
+  {% if quest.starts %}<p class="quest-window">{% if quest.state == "soon" %}{% blocktranslate trimmed with day=quest.starts|wdate:"j F" %}Opens on {{ day }}{% endblocktranslate %}{% else %}{% blocktranslate trimmed with day=quest.ends|wdate:"j F" %}Open until {{ day }}{% endblocktranslate %}{% endif %}</p>{% endif %}
 </li>

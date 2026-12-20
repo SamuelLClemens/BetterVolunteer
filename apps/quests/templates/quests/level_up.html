@@ -8,7 +8,7 @@
   {% mascot "cheer" "lg" %}
   <p class="eyebrow">{% translate "Level up" %}</p>
   <h1 id="page-title">{% blocktranslate trimmed with fruit=level_up.level.fruit_name %}You reached {{ fruit }} level{% endblocktranslate %}</h1>
-  <p class="lead">{% blocktranslate trimmed with day=level_up.reached_on|date:"j F Y" %}Your verified volunteer hours lifted you here on {{ day }}. Thank you for showing up.{% endblocktranslate %}</p>
+  <p class="lead">{% blocktranslate trimmed with day=level_up.reached_on|wdate:"j F Y" %}Your verified volunteer hours lifted you here on {{ day }}. Thank you for showing up.{% endblocktranslate %}</p>
 </section>
 
 <section class="section" aria-labelledby="reached-title">

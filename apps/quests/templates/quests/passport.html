@@ -19,7 +19,7 @@
       <span class="stamp-seal" aria-hidden="true">{% if stamp.earned %}{% include "core/_icon.html" with name="check" %}{% else %}{{ forloop.counter }}{% endif %}</span>
       <p class="stamp-name">{{ stamp.label }}</p>
       {% if stamp.earned %}<p class="stamp-meta">{% blocktranslate trimmed count counter=stamp.days %}{{ counter }} verified day{% plural %}{{ counter }} verified days{% endblocktranslate %}</p>
-      <p class="stamp-meta">{% blocktranslate trimmed with day=stamp.first_on|date:"j M Y" %}First on {{ day }}{% endblocktranslate %}</p>
+      <p class="stamp-meta">{% blocktranslate trimmed with day=stamp.first_on|wdate:"j M Y" %}First on {{ day }}{% endblocktranslate %}</p>
       {% else %}<p class="stamp-meta">{% translate "Not stamped yet" %}</p>{% endif %}
       {% if stamp.followed %}<p class="stamp-meta">{% translate "You follow this cause" %}</p>{% endif %}
     </li>{% endfor %}

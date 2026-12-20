@@ -24,7 +24,7 @@
       {% endif %}
       <progress class="progress" max="100" value="{{ t.percent }}" aria-label="{% blocktranslate trimmed with metro=t.metro.name %}{{ metro }} thermometer for this month{% endblocktranslate %}">{{ t.percent }}%</progress>
       {% if t.hours is None %}<p class="quest-text">{% translate "A total appears once at least 10 volunteers have given at least 10 hours this month." %}</p>{% endif %}
-      <p class="quest-window">{% blocktranslate trimmed with day=t.resets_on|date:"j F" %}Starts again on {{ day }}{% endblocktranslate %}{% if t.last_hours is not None %} · {% blocktranslate trimmed with hours=t.last_hours %}Last month: {{ hours }} hours{% endblocktranslate %}{% endif %}</p>
+      <p class="quest-window">{% blocktranslate trimmed with day=t.resets_on|wdate:"j F" %}Starts again on {{ day }}{% endblocktranslate %}{% if t.last_hours is not None %} · {% blocktranslate trimmed with hours=t.last_hours %}Last month: {{ hours }} hours{% endblocktranslate %}{% endif %}</p>
     </li>{% endfor %}</ul>
   {% else %}<div class="card quest-card"><p class="quest-text">{% translate "A metro appears here once at least 10 volunteers have given at least 10 hours there in a month. Every verified hour counts towards it." %}</p></div>{% endif %}
 </section>

@@ -37,7 +37,7 @@
   <h2 id="days-title">{% translate "Days your crew signed up for" %}</h2>
   {% if days %}<ul class="crew-days">{% for day in days %}
     <li><a href="{{ day.event.get_absolute_url }}">{{ day.event.title }}</a> · {{ day.event.org.name }}<br><span class="help">{% include "events/_when.html" with event=day.event %}</span>
-      <ul class="crew-states">{% for person in day.people %}<li><bdi>{{ person.name }}</bdi>: {% if person.state == "joined" %}{% translate "signed up" %}{% elif person.state == "held" %}{% timezone day.event.timezone %}{% blocktranslate trimmed with until=person.until|date:"j M, H:i" %}place held until <bdi>{{ until }}</bdi>{% endblocktranslate %}{% endtimezone %}{% elif person.state == "gave_back" %}{% translate "gave the place back" %}{% else %}{% translate "the held place lapsed" %}{% endif %}</li>{% endfor %}</ul>
+      <ul class="crew-states">{% for person in day.people %}<li><bdi>{{ person.name }}</bdi>: {% if person.state == "joined" %}{% translate "signed up" %}{% elif person.state == "held" %}{% timezone day.event.timezone %}{% blocktranslate trimmed with until=person.until|wdate:"j M, H:i" %}place held until <bdi>{{ until }}</bdi>{% endblocktranslate %}{% endtimezone %}{% elif person.state == "gave_back" %}{% translate "gave the place back" %}{% else %}{% translate "the held place lapsed" %}{% endif %}</li>{% endfor %}</ul>
     </li>
   {% endfor %}</ul>
   {% else %}<p>{% blocktranslate trimmed with count=min_size %}Nothing yet. A crew signs up together from {{ count }} members: open a volunteer day and press Sign up with this crew.{% endblocktranslate %}</p>{% endif %}

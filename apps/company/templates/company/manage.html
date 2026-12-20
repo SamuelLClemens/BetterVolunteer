@@ -29,7 +29,7 @@
 <section class="panel" aria-labelledby="goals-title">
   <h2 id="goals-title">{% translate "Team challenges" %}</h2>
   <p class="help">{% translate "A goal of verified hours for your team between two days. Progress shows once at least 10 colleagues stand behind it." %}</p>
-  {% if challenges %}<ul class="company-rows">{% for row in challenges %}<li class="company-row"><span>{% blocktranslate trimmed with name=row.name count total=row.goal_hours %}{{ name }}: goal {{ total }} hour{% plural %}{{ name }}: goal {{ total }} hours{% endblocktranslate %}<br><span class="help"><bdi>{{ row.starts_on|date:"j M Y" }} – {{ row.ends_on|date:"j M Y" }}</bdi></span></span>
+  {% if challenges %}<ul class="company-rows">{% for row in challenges %}<li class="company-row"><span>{% blocktranslate trimmed with name=row.name count total=row.goal_hours %}{{ name }}: goal {{ total }} hour{% plural %}{{ name }}: goal {{ total }} hours{% endblocktranslate %}<br><span class="help"><bdi>{{ row.starts_on|wdate:"j M Y" }} – {{ row.ends_on|wdate:"j M Y" }}</bdi></span></span>
     {% if can_edit %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="challenge_remove"><input type="hidden" name="pk" value="{{ row.pk }}"><button class="btn btn-outline" type="submit">{% translate "Remove" %}</button></form>{% endif %}</li>{% endfor %}</ul>{% endif %}
   {% if can_edit %}<form class="form" method="post">{% csrf_token %}<input type="hidden" name="action" value="challenge_add">
     <div class="field"><label for="challenge-name">{% translate "Name" %}</label><input id="challenge-name" type="text" name="name" maxlength="60" required></div>
@@ -50,10 +50,10 @@
 {% if current.team_days_enabled %}<section class="panel" aria-labelledby="days-title">
   <h2 id="days-title">{% translate "Team days" %}</h2>
   <p class="help">{% translate "Ask a nonprofit to take your colleagues on one of its volunteer days. Its team accepts or declines. Accepting holds no places: colleagues sign up on the day's page. Only the nonprofit and your colleagues see your name on it." %}</p>
-  {% if days %}<ul class="company-rows">{% for row in days %}<li class="company-row"><span><a href="{{ row.event.get_absolute_url }}">{{ row.event.title }}</a> · {{ row.event.org.name }}<br><span class="help"><bdi>{{ row.event.local_start|date:"j F Y, H:i" }}</bdi> · {{ row.get_state_display }} · {{ row.expected }}</span></span>
+  {% if days %}<ul class="company-rows">{% for row in days %}<li class="company-row"><span><a href="{{ row.event.get_absolute_url }}">{{ row.event.title }}</a> · {{ row.event.org.name }}<br><span class="help"><bdi>{{ row.event.local_start|wdate:"j F Y, H:i" }}</bdi> · {{ row.get_state_display }} · {{ row.expected }}</span></span>
     {% if can_edit and row.state == "proposed" or can_edit and row.state == "accepted" %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="day_withdraw"><input type="hidden" name="pk" value="{{ row.pk }}"><button class="btn btn-outline" type="submit">{% translate "Withdraw" %}</button></form>{% endif %}</li>{% endfor %}</ul>{% endif %}
   {% if can_edit %}{% if choices %}<form class="form" method="post">{% csrf_token %}<input type="hidden" name="action" value="day_propose">
-    <div class="field"><label for="day-event">{% translate "Volunteer day" %}</label><select id="day-event" name="event" required>{% for day in choices %}<option value="{{ day.pk }}">{{ day.title }} · {{ day.org.name }} · {{ day.local_start|date:"j M Y" }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="day-event">{% translate "Volunteer day" %}</label><select id="day-event" name="event" required>{% for day in choices %}<option value="{{ day.pk }}">{{ day.title }} · {{ day.org.name }} · {{ day.local_start|wdate:"j M Y" }}</option>{% endfor %}</select></div>
     <div class="field"><label for="day-expected">{% translate "How many colleagues you hope to bring" %}</label><input id="day-expected" type="number" name="expected" min="1" required></div>
     <button class="btn btn-primary" type="submit">{% translate "Send the request" %}</button></form>
   {% else %}<p>{% translate "There is no open volunteer day to ask about right now." %}</p>{% endif %}{% endif %}

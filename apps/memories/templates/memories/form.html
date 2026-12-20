@@ -15,7 +15,7 @@
     <div class="field"><label for="jr-body">{% translate "Your entry" %}</label>
     <textarea id="jr-body" name="body" rows="8" maxlength="{{ max_chars }}" dir="auto" required>{{ body }}</textarea></div>
     <div class="field"><label for="jr-day">{% translate "A day it is about (optional)" %}</label>
-    <select id="jr-day" name="day"><option value="">{% translate "No day" %}</option>{% for day in days %}<option value="{{ day.pk }}"{% if day.pk|stringformat:"s" == day_id|stringformat:"s" %} selected{% endif %}>{% timezone day.timezone %}{{ day.starts_at|date:"j M Y" }}{% endtimezone %} · {{ day.title }}</option>{% endfor %}</select>
+    <select id="jr-day" name="day"><option value="">{% translate "No day" %}</option>{% for day in days %}<option value="{{ day.pk }}"{% if day.pk|stringformat:"s" == day_id|stringformat:"s" %} selected{% endif %}>{% timezone day.timezone %}{{ day.starts_at|wdate:"j M Y" }}{% endtimezone %} · {{ day.title }}</option>{% endfor %}</select>
     <p class="help">{% translate "Only days you have verified hours for are listed." %}</p></div>
     <div class="field"><label for="jr-org">{% translate "A nonprofit it is about (optional)" %}</label>
     <select id="jr-org" name="org"><option value="">{% translate "No nonprofit" %}</option>{% for org in orgs %}<option value="{{ org.pk }}"{% if org.pk|stringformat:"s" == org_id|stringformat:"s" %} selected{% endif %}>{{ org.name }}</option>{% endfor %}</select>
