@@ -9,6 +9,7 @@ from apps.crews import holds
 from apps.events import causes, skills
 from apps.events.models import Event, RoleSkill
 from apps.nearme import places
+from apps.orgs.enrich import cardlogo
 
 from . import config, query
 
@@ -75,6 +76,7 @@ def for_ids(ids, find, user):
             .annotate(taken=Count("signups"))
         )
     }
+    cardlogo.attach(found.values())
     by_event = {}
     for event_id, key in RoleSkill.objects.filter(role__event_id__in=ids).values_list(
         "role__event_id", "skill"

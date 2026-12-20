@@ -1,0 +1,12 @@
+/* BV-UI-R5: a nonprofit's logo beside its name on a day card; decorative (the name is next to it), logical properties only. */
+.org-mark {
+  display: inline-block;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  margin-inline-end: var(--s-2);
+  vertical-align: middle;
+  object-fit: contain;
+  background: var(--c-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
