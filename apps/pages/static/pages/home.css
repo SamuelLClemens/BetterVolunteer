@@ -173,6 +173,16 @@
   color: var(--on-tone);
 }
 
+/* BV-UI-R1: a small guide pose at the end of the who row; decorative (the link text names the card). */
+.door-mark {
+  margin-inline-start: auto;
+  line-height: 0;
+}
+
+.door-mark .mascot {
+  --mascot-size: 5rem;
+}
+
 .door strong {
   color: var(--text);
   font-size: var(--t-5);

@@ -42,7 +42,7 @@ R1 waits for the owner's photo decision.
 - R5 done: a matched nonprofit's imported logo (24 px, decorative) shows beside its name on the Opportunities and Find cards, only when its own page would show it (switch on, row not hidden, picture not removed); two queries per list. No cover picture on cards (a wide cover does not fit a card); covers stay on the nonprofit's page. Shown on the sandbox with made-up pictures only.
 - R2 done: Home shows up to three of the Impact page's own totals under the hero, each at or over the floor of 10, with the same privacy note and a link to the Impact page; while none passes, the existing "just starting" sentence and no number. No new wording, so no new translation.
 - Seen, not fixed: the Hebrew Join page's "Log in" link is 39 px wide (44 px tall); it meets the 24 px floor.
-- Still open: R1 (photos), the owner's decision.
+- R1 decided (2026-12-20, owner): mascot poses only, no new photo licence; spec written in `docs/SPEC-BV-UI-R1-photos.md`, build waits for sign-off. Real photography stays a later owner and counsel item.
 
 ## Not verified
 - One leader viewed once. Signed-in screens, dark mode and Hebrew were not re-viewed in this round.

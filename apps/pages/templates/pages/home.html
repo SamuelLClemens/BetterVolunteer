@@ -37,17 +37,17 @@
   </div>
   <ul class="doors">
     <li>{% if gates.days or not waitlist_url %}<a class="door for-volunteers" href="{% url 'events:list' %}">{% else %}<a class="door for-volunteers" href="{{ waitlist_url }}?as=member">{% endif %}
-      <span class="door-who"><span class="door-icon">{% include "core/_icon.html" with name="heart" %}</span>{% translate "Volunteers" %}</span>
+      <span class="door-who"><span class="door-icon">{% include "core/_icon.html" with name="heart" %}</span>{% translate "Volunteers" %}<span class="door-mark" aria-hidden="true">{% mascot "cheer" %}</span></span>
       <strong>{% translate "Get more out of volunteering" %}</strong>
       <span class="door-text">{% translate "Get your hours verified, climb 20 levels and be thanked by local businesses." %}</span>
       <span class="door-go">{% if gates.days or not waitlist_url %}{% translate "Find a volunteer day near you" %}{% else %}{% translate "Tell me when days open near me" %}{% endif %}{% include "core/_icon.html" with name="chevron" %}</span></a></li>
     <li><a class="door for-nonprofits" href="{% url 'pages:nonprofits' %}">
-      <span class="door-who"><span class="door-icon">{% include "core/_icon.html" with name="people" %}</span>{% translate "Nonprofits" %}</span>
+      <span class="door-who"><span class="door-icon">{% include "core/_icon.html" with name="people" %}</span>{% translate "Nonprofits" %}<span class="door-mark" aria-hidden="true">{% mascot "point" %}</span></span>
       <strong>{% translate "Reach more volunteers" %}</strong>
       <span class="door-text">{% translate "Post your volunteer days, see who is coming and confirm their hours in one tap." %}</span>
       <span class="door-go">{% translate "Find your nonprofit" %}{% include "core/_icon.html" with name="chevron" %}</span></a></li>
     <li><a class="door for-businesses" href="{% url 'pages:businesses' %}">
-      <span class="door-who"><span class="door-icon">{% include "core/_icon.html" with name="store" %}</span>{% translate "Businesses" %}</span>
+      <span class="door-who"><span class="door-icon">{% include "core/_icon.html" with name="store" %}</span>{% translate "Businesses" %}<span class="door-mark" aria-hidden="true">{% mascot "think" %}</span></span>
       <strong>{% translate "Do more for the community" %}</strong>
       <span class="door-text">{% translate "Thank the volunteers in your neighborhood with an offer of your own." %}</span>
       <span class="door-go">{% translate "See what businesses get" %}{% include "core/_icon.html" with name="chevron" %}</span></a></li>

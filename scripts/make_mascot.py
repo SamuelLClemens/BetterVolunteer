@@ -148,7 +148,7 @@ POSES = {
         title="Better Volunteer cheers with both arms up",
         head=(104, 54),
         chest=(100, 114),
-        cape=(96, 98, 16, 0.86),
+        cape=(92, 96, -4, 0.95),
         back=[("line", [(84, 100), (64, 82), (58, 54)], 15), ("dot", (57.5, 45), 9.5)],
         core=[
             *TORSO,
