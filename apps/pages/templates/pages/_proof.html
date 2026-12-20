@@ -1,0 +1,16 @@
+{# BV-UI-R2: what volunteers have done in the visitor's country, read from the Impact page's own totals. A figure shows only at or over the floor of 10 (never a number under it); while none does, one honest "just starting" line and no number. Needs `proof` (views._proof). #}
+{% load i18n %}
+{% if proof %}
+<section class="section proof" aria-labelledby="proof-title">
+  <h2 id="proof-title">{% blocktranslate trimmed with country_name=proof.country_name %}Totals in {{ country_name }}{% endblocktranslate %}</h2>
+  {% if proof.starting %}
+  <p class="proof-starting">{% translate "Better Volunteer is just starting here. Totals appear once there are enough verified hours to show them without pointing at anyone." %}</p>
+  {% else %}
+  <ul class="proof-tiles">{% for tile in proof.tiles %}
+    <li><span class="proof-figure">{{ tile.cell.text }}</span> <span class="proof-label">{{ tile.label }}</span></li>{% endfor %}
+  </ul>
+  <p class="help">{% translate "Only verified hours count. We never show a number under 10, to protect the people behind it. Totals refresh about every ten minutes, and each country is counted separately." %}</p>
+  {% endif %}
+  {% url 'measures:impact' as impact_url %}{% if impact_url %}<p><a href="{{ impact_url }}">{% translate "What volunteers have done together" %}</a></p>{% endif %}
+</section>
+{% endif %}

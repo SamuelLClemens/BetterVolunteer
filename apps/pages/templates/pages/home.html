@@ -4,7 +4,7 @@
 {% block title %}{% translate "Better Volunteer" %} · {% translate "Amplify Your Altruism" %}{% endblock %}
 {% block description %}{% if market == "US" %}{% translate "A network of volunteers, nonprofits and businesses building stronger communities. Get your hours verified and climb 20 levels. Opening by invitation in the United States." %}{% else %}{% translate "A network of volunteers, nonprofits and businesses building stronger communities. Get your hours verified and climb 20 levels. Opening by invitation in Israel." %}{% endif %}{% endblock %}
 {% block styles %}<link rel="preload" as="image" fetchpriority="high" imagesrcset="{% static 'pages/img/hero-sky-640.webp' %} 640w, {% static 'pages/img/hero-sky-960.webp' %} 960w, {% static 'pages/img/hero-sky-1440.webp' %} 1440w" imagesizes="(max-width: 767px) 130vw, 100vw">
-<link rel="stylesheet" href="{% static 'pages/home.css' %}"><link rel="stylesheet" href="{% static 'pages/hero-depth.css' %}"><link rel="stylesheet" href="{% static 'pages/register.css' %}">{% if country_map %}<link rel="stylesheet" href="{% static 'core/worldmap.css' %}">{% endif %}{% endblock %}
+<link rel="stylesheet" href="{% static 'pages/home.css' %}"><link rel="stylesheet" href="{% static 'pages/hero-depth.css' %}"><link rel="stylesheet" href="{% static 'pages/register.css' %}"><link rel="stylesheet" href="{% static 'pages/proof.css' %}">{% if country_map %}<link rel="stylesheet" href="{% static 'core/worldmap.css' %}">{% endif %}{% endblock %}
 {% block content %}
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-art" aria-hidden="true">
@@ -26,6 +26,7 @@
     {% else %}<p class="actions hero-actions"><a class="btn btn-primary" href="{{ waitlist_url }}?as=member">{% translate "Tell me when days open near me" %}</a> <a class="btn btn-outline" href="#how">{% translate "See how it works" %}</a></p>{% endif %}
   </div>
 </section>
+{% include "pages/_proof.html" %}
 <section class="section new-way" aria-labelledby="way-title">
   <div class="new-way-head">
     {% mascot "wave" %}
