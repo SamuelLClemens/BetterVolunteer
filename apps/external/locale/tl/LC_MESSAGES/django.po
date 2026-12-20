@@ -1,0 +1,156 @@
+#
+msgid ""
+msgstr ""
+"Language: tl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/external/services.py
+msgid "Use the https address of your calendar (an .ics link)."
+msgstr "Gamitin ang https address ng inyong kalendaryo (isang .ics link)."
+
+#: apps/external/services.py
+msgid "That address did not give us a calendar file."
+msgstr "Hindi kami nakakuha ng file ng kalendaryo mula sa address na iyon."
+
+#: apps/external/services.py
+msgid "That calendar file is too large."
+msgstr "Masyadong malaki ang file ng kalendaryong iyon."
+
+#: apps/external/services.py
+msgid "We could not read that calendar. Check the address and try again."
+msgstr "Hindi namin mabasa ang kalendaryong iyon. Suriin ang address at subukan muli."
+
+#: apps/external/services.py
+msgid "You cannot change this organization's calendar."
+msgstr "Hindi ninyo mababago ang kalendaryo ng organisasyong ito."
+
+#: apps/external/services.py
+msgid "Too many tries. Please wait an hour."
+msgstr "Napakaraming pagsubok. Maghintay muna ng isang oras."
+
+#: apps/external/services.py
+msgid "The calendar was read a moment ago. Please try again in a few minutes."
+msgstr "Kakabasa lang ng kalendaryo. Subukan muli sa loob ng ilang minuto."
+
+#: apps/external/templates/external/_card.html
+msgid "All day"
+msgstr "Buong araw"
+
+#: apps/external/templates/external/_card.html
+msgid "Log hours (not verified until the organization confirms them)"
+msgstr "Mag-log ng oras (hindi mabe-verify hangga't hindi ito kinukumpirma ng organisasyon)"
+
+#: apps/external/templates/external/_card.html
+msgid "See it on their calendar"
+msgstr "Tingnan ito sa kanilang kalendaryo"
+
+#: apps/external/templates/external/_card.html
+msgid "Report a problem with this listing"
+msgstr "Iulat ang problema sa listing na ito"
+
+#: apps/external/templates/external/_card.html
+msgid "From %(name)s. Better Volunteer has not checked this day; you sign up on their page."
+msgstr "Mula kay %(name)s. Hindi pa sinusuri ng Better Volunteer ang araw na ito; nagpapatala kayo sa kanilang pahina."
+
+#: apps/external/templates/external/_card.html
+msgid "See it on %(name)s"
+msgstr "Tingnan ito sa %(name)s"
+
+#: apps/external/templates/external/_card.html
+msgid "Listed from %(name)s’s own calendar. Better Volunteer has not checked this day, and hours here are not verified by us."
+msgstr "Nakalista mula sa sariling kalendaryo ni %(name)s. Hindi pa sinusuri ng Better Volunteer ang araw na ito, at hindi namin bine-verify ang mga oras dito."
+
+#: apps/external/templates/external/_section.html
+msgid "Listed elsewhere"
+msgstr "Nakalista sa ibang lugar"
+
+#: apps/external/templates/external/_section.html
+msgid "These days come from organisations’ own calendars and from public sources such as the National Park Service. They are not posted on Better Volunteer: you sign up with the organiser, and hours you log for them wait for the organisation to verify them."
+msgstr "Galing ang mga araw na ito sa sariling kalendaryo ng mga organisasyon at sa mga pampublikong pinagmulan gaya ng National Park Service. Hindi sila nai-post sa Better Volunteer: nagpapatala kayo sa organizer, at ang mga oras na inyong ilolog para sa kanila ay hihintayin ang beripikasyon ng organisasyon."
+
+#: apps/external/templates/external/feed.html
+msgid "Your calendar"
+msgstr "Ang inyong kalendaryo"
+
+#: apps/external/templates/external/feed.html
+msgid "List days from your own calendar"
+msgstr "Ilista ang mga araw mula sa sarili mong kalendaryo"
+
+#: apps/external/templates/external/feed.html
+msgid "Add the address of your public calendar and the coming volunteer days in it appear on Better Volunteer’s Calendar and Explore pages, marked as listed from your calendar and linked back to it. We read it about once a day, never log in to anything and never copy anything but each day’s title, date, place and a short summary. These days are not volunteer days posted here: people sign up with you, and hours are not verified by us."
+msgstr "Idagdag ang address ng inyong pampublikong kalendaryo at lalabas sa mga pahina ng Kalendaryo at Explore ng Better Volunteer ang mga paparating na araw ng pagboboluntaryo rito, na may markang nakalista mula sa inyong kalendaryo at may link pabalik dito. Binabasa namin ito mga isang beses kada araw, hindi kami nag-log in kahit saan, at kinokopya lamang namin ang pamagat, petsa, lugar at maikling buod ng bawat araw. Hindi ito mga araw ng pagboboluntaryong naka-post dito: nagpapatala ang mga tao sa inyo, at hindi namin bine-verify ang mga oras dito."
+
+#: apps/external/templates/external/feed.html
+msgid "Your calendar address"
+msgstr "Address ng inyong kalendaryo"
+
+#: apps/external/templates/external/feed.html
+msgid "Add your calendar address"
+msgstr "Idagdag ang address ng inyong kalendaryo"
+
+#: apps/external/templates/external/feed.html
+msgid "Save and read it now"
+msgstr "I-save at basahin ngayon"
+
+#: apps/external/templates/external/feed.html
+msgid "Add and read it now"
+msgstr "Idagdag at basahin ngayon"
+
+#: apps/external/templates/external/feed.html
+msgid "Only owners and admins of an approved nonprofit can change the calendar."
+msgstr "Tanging mga may-ari at admin ng aprubadong nonprofit ang maaaring magbago ng kalendaryo."
+
+#: apps/external/templates/external/feed.html
+msgid "What we last read"
+msgstr "Ang huli naming nabasa"
+
+#: apps/external/templates/external/feed.html
+msgid "Not read successfully yet."
+msgstr "Hindi pa nababasa nang matagumpay."
+
+#: apps/external/templates/external/feed.html
+msgid "The last try did not work. The days already listed stay for up to a week; check the address."
+msgstr "Hindi gumana ang huling pagsubok. Mananatili ang mga araw na nakalista na hanggang isang linggo; suriin ang address."
+
+#: apps/external/templates/external/feed.html
+msgid "Read it again"
+msgstr "Basahin muli"
+
+#: apps/external/templates/external/feed.html
+msgid "Stop listing my calendar"
+msgstr "Ihinto ang paglista ng aking kalendaryo"
+
+#: apps/external/templates/external/feed.html
+msgid "Back to your dashboard"
+msgstr "Bumalik sa iyong dashboard"
+
+#: apps/external/templates/external/feed.html
+msgid "%(count)s coming day listed, read %(when)s."
+msgid_plural "%(count)s coming days listed, read %(when)s."
+msgstr[0] "%(count)s paparating na araw ang nakalista, nabasa %(when)s."
+msgstr[1] "%(count)s paparating na araw ang nakalista, nabasa %(when)s."
+
+#: apps/external/views.py
+msgid "Calendar address"
+msgstr "Address ng kalendaryo"
+
+#: apps/external/views.py
+msgid "The https address of your public calendar (an .ics link, or webcal://). Google Calendar, Outlook and most volunteer tools give you one."
+msgstr "Ang https address ng inyong pampublikong kalendaryo (isang .ics link, o webcal://). Nagbibigay ng isa ang Google Calendar, Outlook at karamihan ng kasangkapan para sa pagboboluntaryo."
+
+#: apps/external/views.py
+msgid "Your calendar was read. Its coming days are listed."
+msgstr "Nabasa ang inyong kalendaryo. Nakalista na ang mga paparating nitong araw."
+
+#: apps/external/views.py
+msgid "Your calendar is no longer listed."
+msgstr "Hindi na nakalista ang inyong kalendaryo."
+
+#: apps/external/views.py
+msgid "Too many reports. Please try again later."
+msgstr "Napakaraming ulat. Subukan muli mamaya."
+
+#: apps/external/views.py
+msgid "Thank you. We will look at this day."
+msgstr "Salamat. Susuriin natin ang araw na ito."

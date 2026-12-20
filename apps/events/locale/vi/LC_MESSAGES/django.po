@@ -1,0 +1,1928 @@
+#
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/events/calfilter.py
+msgid "Any length"
+msgstr "Mọi thời lượng"
+
+#: apps/events/calfilter.py
+msgid "Up to 2 hours"
+msgstr "Đến 2 giờ"
+
+#: apps/events/calfilter.py
+msgid "2 to 4 hours"
+msgstr "2 đến 4 giờ"
+
+#: apps/events/calfilter.py
+msgid "More than 4 hours"
+msgstr "Hơn 4 giờ"
+
+#: apps/events/calfilter.py
+msgid "Any time of day"
+msgstr "Khung giờ bất kỳ"
+
+#: apps/events/calfilter.py
+msgid "Morning (before 12:00)"
+msgstr "Buổi sáng (trước 12:00)"
+
+#: apps/events/calfilter.py
+msgid "Afternoon (12:00 to 17:00)"
+msgstr "Buổi chiều (12:00 đến 17:00)"
+
+#: apps/events/calfilter.py
+msgid "Evening (from 17:00)"
+msgstr "Buổi tối (từ 17:00)"
+
+#: apps/events/calview/items.py
+msgid "Holiday or observance"
+msgstr "Ngày lễ hoặc ngày kỷ niệm"
+
+#: apps/events/calview/params.py
+msgid "Previous month"
+msgstr "Tháng trước"
+
+#: apps/events/calview/params.py
+msgid "Next month"
+msgstr "Tháng sau"
+
+#: apps/events/calview/params.py
+msgid "Previous week"
+msgstr "Tuần trước"
+
+#: apps/events/calview/params.py
+msgid "Next week"
+msgstr "Tuần sau"
+
+#: apps/events/calview/params.py
+msgid "Previous day"
+msgstr "Ngày trước"
+
+#: apps/events/calview/params.py
+msgid "Next day"
+msgstr "Ngày tiếp theo"
+
+#: apps/events/calview/params.py
+msgid "Previous 30 days"
+msgstr "30 ngày trước"
+
+#: apps/events/calview/params.py
+msgid "Next 30 days"
+msgstr "30 ngày tới"
+
+#: apps/events/calview/params.py
+msgid "Month"
+msgstr "Tháng"
+
+#: apps/events/calview/params.py
+msgid "Week"
+msgstr "Tuần"
+
+#: apps/events/calview/params.py
+msgid "Day"
+msgstr "Ngày"
+
+#: apps/events/calview/params.py
+msgid "Agenda"
+msgstr "Lịch trình"
+
+#: apps/events/forms.py
+msgid "Causes"
+msgstr "Lĩnh vực"
+
+#: apps/events/forms.py
+msgid "Optional. Pick what this day helps with."
+msgstr "Không bắt buộc. Chọn những gì ngày này hỗ trợ."
+
+#: apps/events/forms.py
+msgid "Repeat"
+msgstr "Lặp lại"
+
+#: apps/events/forms.py
+msgid "Optional. Every repeat is a day of its own: you can change or cancel any one without touching the others."
+msgstr "Không bắt buộc. Mỗi lần lặp là một ngày riêng: bạn có thể thay đổi hoặc hủy từng ngày mà không ảnh hưởng đến các ngày khác."
+
+#: apps/events/forms.py
+msgid "Repeat until"
+msgstr "Lặp lại đến"
+
+#: apps/events/forms.py
+msgid "The last date a day may fall on, at most a year after the first day."
+msgstr "Ngày cuối cùng mà một ngày có thể rơi vào, tối đa một năm sau ngày đầu tiên."
+
+#: apps/events/forms.py
+msgid "Venue pin (latitude, longitude)"
+msgstr "Ghim địa điểm (vĩ độ, kinh độ)"
+
+#: apps/events/forms.py
+msgid "In a maps app, press and hold the venue, then copy the two numbers. Or stand at the venue and tap Use my location."
+msgstr "Trong ứng dụng bản đồ, nhấn và giữ địa điểm, rồi sao chép hai con số. Hoặc đứng tại địa điểm và chạm vào Dùng vị trí của tôi."
+
+#: apps/events/forms.py
+msgid "Check-in distance (metres)"
+msgstr "Khoảng cách check in (mét)"
+
+#: apps/events/forms.py
+msgid "How close volunteers must be to the pin to check in."
+msgstr "Tình nguyện viên phải ở gần ghim bao nhiêu để điểm danh."
+
+#: apps/events/forms.py
+msgid "What the day asks of volunteers"
+msgstr "Ngày này yêu cầu gì ở tình nguyện viên"
+
+#: apps/events/forms.py
+msgid "Not said"
+msgstr "Không nêu"
+
+#: apps/events/forms.py
+msgid "Optional. Lets volunteers filter the calendar by what a day asks of them."
+msgstr "Không bắt buộc. Cho phép tình nguyện viên lọc lịch theo những gì ngày đó yêu cầu."
+
+#: apps/events/forms.py
+msgid "Places"
+msgstr "Địa điểm"
+
+#: apps/events/forms.py
+msgid "Optional. Leave empty for no limit."
+msgstr "Không bắt buộc. Để trống nếu không giới hạn."
+
+#: apps/events/forms.py
+msgid "Title"
+msgstr "Tiêu đề"
+
+#: apps/events/forms.py
+msgid "What volunteers will do"
+msgstr "Tình nguyện viên sẽ làm gì"
+
+#: apps/events/forms.py
+msgid "Time zone of the venue"
+msgstr "Múi giờ của địa điểm"
+
+#: apps/events/forms.py
+msgid "Starts"
+msgstr "Bắt đầu"
+
+#: apps/events/forms.py
+msgid "Ends"
+msgstr "Kết thúc"
+
+#: apps/events/forms.py
+msgid "Venue name"
+msgstr "Tên địa điểm"
+
+#: apps/events/forms.py
+msgid "Street address"
+msgstr "Địa chỉ đường"
+
+#: apps/events/forms.py
+msgid "City"
+msgstr "Thành phố"
+
+#: apps/events/forms.py
+msgid "Country"
+msgstr "Quốc gia"
+
+#: apps/events/forms.py
+msgid "On the venue's clock. Volunteers filter the calendar by time of day, read from this."
+msgstr "Theo giờ tại địa điểm. Tình nguyện viên lọc lịch theo giờ trong ngày, được đọc từ mục này."
+
+#: apps/events/forms.py
+msgid "On the venue's clock. Volunteers filter the calendar by length, read from the start and this end."
+msgstr "Theo giờ tại địa điểm. Tình nguyện viên lọc lịch theo độ dài, được tính từ giờ bắt đầu và giờ kết thúc này."
+
+#: apps/events/forms.py
+msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
+msgstr "Nhập hai số như 32.0853, 34.7818 (vĩ độ, rồi đến kinh độ)."
+
+#: apps/events/forms.py
+msgid "The day must end after it starts."
+msgstr "Ngày phải kết thúc sau khi bắt đầu."
+
+#: apps/events/forms.py
+msgid "A volunteer day lasts at most 24 hours."
+msgstr "Một ngày tình nguyện kéo dài tối đa 24 giờ."
+
+#: apps/events/forms.py
+msgid "The day must end in the future."
+msgstr "Ngày phải kết thúc trong tương lai."
+
+#: apps/events/forms.py
+msgid "The day must start in the future."
+msgstr "Ngày phải bắt đầu trong tương lai."
+
+#: apps/events/forms.py
+msgid "Choose the date the repeats end."
+msgstr "Chọn ngày kết thúc việc lặp lại."
+
+#: apps/events/forms.py
+msgid "Repeats can run for at most a year."
+msgstr "Việc lặp lại có thể kéo dài tối đa một năm."
+
+#: apps/events/forms.py
+msgid "That date comes before the first repeat. Choose a later date, or choose Does not repeat."
+msgstr "Ngày đó đến trước lần lặp đầu tiên. Hãy chọn ngày muộn hơn, hoặc chọn Không lặp lại."
+
+#: apps/events/messageview.py
+msgid "Your message went to %(count)s person. It is in their notices and, if they allow it, their email."
+msgid_plural "Your message went to %(count)s people. It is in their notices and, if they allow it, their email."
+msgstr[0] "Tin nhắn của bạn đã được gửi đến %(count)s người. Tin nhắn nằm trong thông báo của họ và, nếu họ cho phép, trong email của họ."
+
+#: apps/events/messaging.py
+msgid "Only owners, admins and coordinators can write to a day's volunteers."
+msgstr "Chỉ chủ sở hữu, quản trị viên và điều phối viên mới có thể gửi tin nhắn cho tình nguyện viên của một ngày."
+
+#: apps/events/messaging.py
+msgid "This day is not yours to write about."
+msgstr "Ngày này không thuộc quyền bạn viết về."
+
+#: apps/events/messaging.py
+msgid "You can write only about a day that is open and has not ended."
+msgstr "Bạn chỉ có thể viết về ngày đang mở và chưa kết thúc."
+
+#: apps/events/messaging.py
+msgid "Write the message first."
+msgstr "Hãy viết tin nhắn trước."
+
+#: apps/events/messaging.py
+msgid "Keep the message to %(count)s characters or fewer."
+msgstr "Giữ tin nhắn trong %(count)s ký tự trở xuống."
+
+#: apps/events/messaging.py
+msgid "This day has had as many messages as are allowed in 24 hours. Try again tomorrow."
+msgstr "Ngày này đã nhận đủ số tin nhắn cho phép trong 24 giờ. Hãy thử lại vào ngày mai."
+
+#: apps/events/messaging.py
+msgid "Your organization has sent as many messages as are allowed in 24 hours."
+msgstr "Tổ chức của bạn đã gửi đủ số tin nhắn cho phép trong 24 giờ."
+
+#: apps/events/messaging.py
+msgid "No one has signed up yet, so there is no one to write to."
+msgstr "Chưa có ai đăng ký, nên không có ai để gửi tin nhắn."
+
+#: apps/events/models.py
+msgid "Open"
+msgstr "Mở"
+
+#: apps/events/models.py
+msgid "Cancelled"
+msgstr "Đã hủy"
+
+#: apps/events/models.py
+msgid "Israel"
+msgstr "Israel"
+
+#: apps/events/models.py
+msgid "US Eastern"
+msgstr "Miền Đông Hoa Kỳ"
+
+#: apps/events/models.py
+msgid "US Central"
+msgstr "Miền Trung Hoa Kỳ"
+
+#: apps/events/models.py
+msgid "US Mountain"
+msgstr "Miền Núi Hoa Kỳ"
+
+#: apps/events/models.py
+msgid "US Arizona"
+msgstr "Arizona, Hoa Kỳ"
+
+#: apps/events/models.py
+msgid "US Pacific"
+msgstr "Miền Tây Hoa Kỳ"
+
+#: apps/events/models.py
+msgid "US Alaska"
+msgstr "Alaska, Hoa Kỳ"
+
+#: apps/events/models.py
+msgid "US Hawaii"
+msgstr "Hawaii, Hoa Kỳ"
+
+#: apps/events/models.py
+msgid "United Kingdom"
+msgstr "Vương quốc Anh"
+
+#: apps/events/models.py
+msgid "Central Europe"
+msgstr "Trung Âu"
+
+#: apps/events/models.py
+msgid "UTC"
+msgstr "UTC"
+
+#: apps/events/models.py
+msgid "No experience needed"
+msgstr "Không cần kinh nghiệm"
+
+#: apps/events/models.py
+msgid "Physical work"
+msgstr "Công việc thể chất"
+
+#: apps/events/models.py
+msgid "Working with people"
+msgstr "Làm việc với con người"
+
+#: apps/events/models.py
+msgid "A particular skill"
+msgstr "Một kỹ năng chuyên biệt"
+
+#: apps/events/models.py
+msgid "Instant: people are confirmed at once"
+msgstr "Ngay lập tức: mọi người được xác nhận ngay"
+
+#: apps/events/models.py
+msgid "By approval: your team confirms each person"
+msgstr "Theo phê duyệt: nhóm của bạn xác nhận từng người"
+
+#: apps/events/models.py
+msgid "None"
+msgstr "Không có"
+
+#: apps/events/models.py
+msgid "Background check (United States)"
+msgstr "Kiểm tra lý lịch (Hoa Kỳ)"
+
+#: apps/events/models.py
+msgid "Police certificate (Israel)"
+msgstr "Giấy chứng nhận lý lịch tư pháp (Israel)"
+
+#: apps/events/models.py
+msgid "Waiting for approval"
+msgstr "Đang chờ phê duyệt"
+
+#: apps/events/models.py
+msgid "On the waiting list"
+msgstr "Trong danh sách chờ"
+
+#: apps/events/monthgrid.py
+msgid "%(date)s, no volunteer days"
+msgstr "%(date)s, không có ngày tình nguyện"
+
+#: apps/events/monthgrid.py
+msgid "%(date)s, %(count)d volunteer day"
+msgid_plural "%(date)s, %(count)d volunteer days"
+msgstr[0] "%(date)s, %(count)d ngày tình nguyện"
+
+#: apps/events/observances.py
+msgid "Public holiday"
+msgstr "Ngày lễ quốc gia"
+
+#: apps/events/observances.py
+msgid "National day"
+msgstr "Ngày quốc gia"
+
+#: apps/events/observances.py
+msgid "Volunteering and giving"
+msgstr "Tình nguyện và cho đi"
+
+#: apps/events/observances.py
+msgid "Worldwide day"
+msgstr "Ngày quốc tế"
+
+#: apps/events/organizer.py
+msgid "Volunteer days posted: %(count)d. Each stands alone: change or cancel any of them."
+msgstr "Số ngày tình nguyện đã đăng: %(count)d. Mỗi ngày độc lập: bạn có thể thay đổi hoặc hủy bất kỳ ngày nào."
+
+#: apps/events/organizer.py
+msgid "Your volunteer day is posted."
+msgstr "Ngày tình nguyện của bạn đã được đăng."
+
+#: apps/events/organizer.py
+msgid "Your volunteer day was saved."
+msgstr "Ngày tình nguyện của bạn đã được lưu."
+
+#: apps/events/organizer.py
+msgid "The volunteer day is cancelled. People who joined will see that on its page."
+msgstr "Ngày tình nguyện đã bị hủy. Những người đã tham gia sẽ thấy điều đó trên trang của ngày này."
+
+#: apps/events/postform.py
+msgid "On a date (it can repeat)"
+msgstr "Vào một ngày (có thể lặp lại)"
+
+#: apps/events/postform.py
+msgid "Ongoing, no fixed day"
+msgstr "Liên tục, không có ngày cố định"
+
+#: apps/events/postform.py
+msgid "When"
+msgstr "Khi nào"
+
+#: apps/events/postform.py
+msgid "Offered until (ongoing only)"
+msgstr "Mở đến (chỉ với vai trò liên tục)"
+
+#: apps/events/postform.py
+msgid "The last date people can join an ongoing role. Leave empty for 90 days."
+msgstr "Ngày cuối cùng mọi người có thể tham gia vai trò liên tục. Để trống nếu là 90 ngày."
+
+#: apps/events/postform.py
+msgid "Good for"
+msgstr "Phù hợp với"
+
+#: apps/events/postform.py
+msgid "Tick what suits this opportunity. People can filter the Find page by it."
+msgstr "Chọn những gì phù hợp với cơ hội này. Mọi người có thể lọc trang Tìm kiếm theo mục này."
+
+#: apps/events/postform.py
+msgid "Languages spoken here"
+msgstr "Ngôn ngữ được sử dụng tại đây"
+
+#: apps/events/postform.py
+msgid "People can filter the Find page by language."
+msgstr "Mọi người có thể lọc trang Tìm kiếm theo ngôn ngữ."
+
+#: apps/events/postform.py
+msgid "This is done online"
+msgstr "Hoạt động này được thực hiện trực tuyến"
+
+#: apps/events/postform.py
+msgid "Show the exact address only to confirmed volunteers"
+msgstr "Chỉ hiển thị địa chỉ chính xác cho tình nguyện viên đã được xác nhận"
+
+#: apps/events/postform.py
+msgid "When help is needed (ongoing only)"
+msgstr "Khi cần hỗ trợ (chỉ với vai trò liên tục)"
+
+#: apps/events/postform.py
+msgid "For a home, a shelter or any place that should not be public. The city still shows. Do not put the address in the title, the description or the venue name."
+msgstr "Dành cho nhà ở, nơi trú ẩn hoặc bất kỳ địa điểm nào không nên công khai. Thành phố vẫn được hiển thị. Không đưa địa chỉ vào tiêu đề, mô tả hay tên địa điểm."
+
+#: apps/events/postform.py
+msgid "For example: weekday mornings, or two hours a week."
+msgstr "Ví dụ: buổi sáng các ngày trong tuần, hoặc hai giờ mỗi tuần."
+
+#: apps/events/postform.py
+msgid "Online"
+msgstr "Trực tuyến"
+
+#: apps/events/postform.py
+msgid "This field is required."
+msgstr "Trường này là bắt buộc."
+
+#: apps/events/postform.py
+msgid "Choose a date after today."
+msgstr "Chọn một ngày sau hôm nay."
+
+#: apps/events/postform.py
+msgid "An ongoing role can be offered for at most a year."
+msgstr "Một vai trò liên tục có thể được mở tối đa một năm."
+
+#: apps/events/postform.py
+msgid "Skills needed"
+msgstr "Kỹ năng cần thiết"
+
+#: apps/events/postform.py
+msgid "Nice to have"
+msgstr "Có thì tốt"
+
+#: apps/events/postform.py
+msgid "Role"
+msgstr "Vai trò"
+
+#: apps/events/postform.py
+msgid "Spots"
+msgstr "Số suất"
+
+#: apps/events/postform.py
+msgid "How people join"
+msgstr "Cách mọi người tham gia"
+
+#: apps/events/postform.py
+msgid "Minimum age"
+msgstr "Độ tuổi tối thiểu"
+
+#: apps/events/postform.py
+msgid "What this role does"
+msgstr "Vai trò này làm gì"
+
+#: apps/events/postform.py
+msgid "Training or briefing needed"
+msgstr "Cần đào tạo hoặc hướng dẫn"
+
+#: apps/events/postform.py
+msgid "Check the volunteer must have"
+msgstr "Kiểm tra mà tình nguyện viên phải có"
+
+#: apps/events/postform.py
+msgid "Physical demands"
+msgstr "Yêu cầu thể chất"
+
+#: apps/events/postform.py
+msgid "Accessibility"
+msgstr "Khả năng tiếp cận"
+
+#: apps/events/postform.py
+msgid "What to bring"
+msgstr "Cần mang theo gì"
+
+#: apps/events/postform.py
+msgid "Largest group"
+msgstr "Nhóm lớn nhất"
+
+#: apps/events/postform.py
+msgid "Leave empty for no limit. When a role is full, people join a waiting list."
+msgstr "Để trống nếu không giới hạn. Khi vai trò đã đủ, mọi người sẽ vào danh sách chờ."
+
+#: apps/events/postform.py
+msgid "Accounts are for adults today, so this is information for now."
+msgstr "Hiện tại tài khoản dành cho người lớn, nên đây chỉ là thông tin tham khảo."
+
+#: apps/events/postform.py
+msgid "Shown as your requirement. We never ask for, hold or check the document."
+msgstr "Được hiển thị như yêu cầu của bạn. Chúng tôi không bao giờ yêu cầu, lưu giữ hay kiểm tra giấy tờ này."
+
+#: apps/events/postform.py
+msgid "For example: stands for two hours, lifts up to 10 kg."
+msgstr "Ví dụ: đứng trong hai giờ, nâng được tối đa 10 kg."
+
+#: apps/events/postform.py
+msgid "For example: step-free entrance, seating available."
+msgstr "Ví dụ: lối vào không bậc, có chỗ ngồi."
+
+#: apps/events/postform.py
+msgid "The most people one group may send. Leave empty if groups are fine."
+msgstr "Số người tối đa mà một nhóm có thể gửi. Để trống nếu nhóm nào cũng được."
+
+#: apps/events/postform.py
+msgid "A skill is either needed or nice to have, not both."
+msgstr "Một kỹ năng hoặc là cần thiết hoặc là có thì tốt, không thể cả hai."
+
+#: apps/events/postform.py
+msgid "Choose at most %(count)d skills for one role."
+msgstr "Chọn tối đa %(count)d kỹ năng cho một vai trò."
+
+#: apps/events/recurrence.py
+msgid "Does not repeat"
+msgstr "Không lặp lại"
+
+#: apps/events/recurrence.py
+msgid "Every week"
+msgstr "Mỗi tuần"
+
+#: apps/events/recurrence.py
+msgid "Every month, on the same date"
+msgstr "Mỗi tháng, vào cùng ngày"
+
+#: apps/events/recurrence.py
+msgid "That would make %(total)d upcoming days, and %(most)d is the most. Choose an earlier end date, or cancel a day you no longer need."
+msgstr "Điều này sẽ tạo ra %(total)d ngày sắp tới, và %(most)d là con số tối đa. Hãy chọn ngày kết thúc sớm hơn, hoặc hủy ngày bạn không còn cần."
+
+#: apps/events/roles.py
+msgid "You are signed up. Add the day to your calendar so you do not miss it."
+msgstr "Bạn đã đăng ký. Hãy thêm ngày này vào lịch để không bỏ lỡ."
+
+#: apps/events/roles.py
+msgid "Your request was sent. The team will answer, and you will get a notice."
+msgstr "Yêu cầu của bạn đã được gửi. Nhóm sẽ phản hồi, và bạn sẽ nhận được thông báo."
+
+#: apps/events/roles.py
+msgid "This role is full, so you are on its waiting list. You will get a notice if a place opens."
+msgstr "Vai trò này đã đủ, nên bạn đang ở trong danh sách chờ. Bạn sẽ nhận được thông báo nếu có chỗ trống."
+
+#: apps/events/roles.py
+msgid "Choose skills from the list."
+msgstr "Hãy chọn kỹ năng từ danh sách."
+
+#: apps/events/roles.py
+msgid "A volunteer day that has ended cannot be changed."
+msgstr "Ngày tình nguyện đã kết thúc không thể thay đổi."
+
+#: apps/events/roles.py
+msgid "One opportunity can have at most %(count)d roles."
+msgstr "Một cơ hội có thể có tối đa %(count)d vai trò."
+
+#: apps/events/roles.py
+msgid "Spots cannot be fewer than the people already confirmed."
+msgstr "Số suất không thể ít hơn số người đã được xác nhận."
+
+#: apps/events/roles.py
+msgid "People are signed up for this role. Cancel the day or keep the role."
+msgstr "Đã có người đăng ký vai trò này. Hãy hủy ngày hoặc giữ vai trò."
+
+#: apps/events/roles.py
+msgid "Choose one of this day's roles."
+msgstr "Chọn một trong các vai trò của ngày này."
+
+#: apps/events/roles.py
+msgid "This volunteer day is no longer open."
+msgstr "Ngày tình nguyện này không còn mở."
+
+#: apps/events/roles.py
+msgid "You are already signed up for another role on this day."
+msgstr "Bạn đã đăng ký một vai trò khác vào ngày này."
+
+#: apps/events/roles.py
+msgid "You already asked for another role on this day."
+msgstr "Bạn đã yêu cầu một vai trò khác vào ngày này."
+
+#: apps/events/roles.py
+msgid "This volunteer day is full."
+msgstr "Ngày tình nguyện này đã đủ người."
+
+#: apps/events/roles.py
+msgid "You have joined %(count)d upcoming days already. Leave one before joining another."
+msgstr "Bạn đã tham gia %(count)d ngày sắp tới. Hãy rời một ngày trước khi tham gia ngày khác."
+
+#: apps/events/roles.py
+msgid "This person is on the waiting list, not waiting for approval."
+msgstr "Người này đang trong danh sách chờ, không phải đang chờ phê duyệt."
+
+#: apps/events/roles.py
+msgid "This role is full. Add a spot first, or decline."
+msgstr "Vai trò này đã đủ. Hãy thêm suất trước, hoặc từ chối."
+
+#: apps/events/roleviews.py
+msgid "The role was saved."
+msgstr "Vai trò đã được lưu."
+
+#: apps/events/roleviews.py
+msgid "The role was removed."
+msgstr "Vai trò đã được xóa."
+
+#: apps/events/roleviews.py
+msgid "The person was told."
+msgstr "Đã thông báo cho người này."
+
+#: apps/events/roleviews.py
+msgid "The day was copied a week later. Check the date and change anything."
+msgstr "Ngày đã được sao chép sang một tuần sau. Hãy kiểm tra ngày và thay đổi nếu cần."
+
+#: apps/events/roleviews.py
+msgid "Volunteer"
+msgstr "Tình nguyện viên"
+
+#: apps/events/search.py
+msgid "Search"
+msgstr "Tìm kiếm"
+
+#: apps/events/search.py
+msgid "Cause"
+msgstr "Lĩnh vực"
+
+#: apps/events/search.py
+msgid "Any date"
+msgstr "Mọi ngày"
+
+#: apps/events/search.py
+msgid "Today"
+msgstr "Hôm nay"
+
+#: apps/events/search.py
+msgid "Next 7 days"
+msgstr "7 ngày tới"
+
+#: apps/events/search.py
+msgid "Only days with places left"
+msgstr "Chỉ các ngày còn chỗ"
+
+#: apps/events/search.py
+msgid "Any cause"
+msgstr "Mọi lĩnh vực"
+
+#: apps/events/search.py
+msgid "Any city"
+msgstr "Mọi thành phố"
+
+#: apps/events/services.py
+msgid "Your role cannot change volunteer days."
+msgstr "Vai trò của bạn không thể thay đổi ngày tình nguyện."
+
+#: apps/events/services.py
+msgid "This volunteer day belongs to another organization."
+msgstr "Ngày tình nguyện này thuộc về tổ chức khác."
+
+#: apps/events/services.py
+msgid "You can post volunteer days once your organization is approved."
+msgstr "Bạn có thể đăng ngày tình nguyện sau khi tổ chức của bạn được phê duyệt."
+
+#: apps/events/services.py
+msgid "You already have %(count)d upcoming days. Cancel one or wait for it to pass."
+msgstr "Bạn đã có %(count)d ngày sắp tới. Hãy hủy một ngày hoặc đợi cho đến khi ngày đó qua."
+
+#: apps/events/services.py
+msgid "Places cannot be fewer than the people already signed up."
+msgstr "Số chỗ không thể ít hơn số người đã đăng ký."
+
+#: apps/events/services.py
+msgid "A volunteer day that has ended cannot be cancelled."
+msgstr "Ngày tình nguyện đã kết thúc không thể hủy."
+
+#: apps/events/services.py
+msgid "This volunteer day is not open."
+msgstr "Ngày tình nguyện này chưa mở."
+
+#: apps/events/services.py
+msgid "You can only leave a day that has not started."
+msgstr "Bạn chỉ có thể rời ngày chưa bắt đầu."
+
+#: apps/events/templates/events/_calendar_bar.html
+msgid "View"
+msgstr "Chế độ xem"
+
+#: apps/events/templates/events/_calendar_bar.html
+msgid "List"
+msgstr "Danh sách"
+
+#: apps/events/templates/events/_calendar_bar.html
+msgid "Show"
+msgstr "Hiển thị"
+
+#: apps/events/templates/events/_calendar_bar.html
+msgid "All days"
+msgstr "Tất cả các ngày"
+
+#: apps/events/templates/events/_calendar_bar.html
+msgid "Mine"
+msgstr "Của tôi"
+
+#: apps/events/templates/events/_calendar_grid.html
+msgid "+%(count)s more"
+msgstr "+%(count)s nữa"
+
+#: apps/events/templates/events/_day.html
+msgid "Ended"
+msgstr "Đã kết thúc"
+
+#: apps/events/templates/events/_day.html
+msgid "Full"
+msgstr "Đã đầy"
+
+#: apps/events/templates/events/_day.html
+msgid "Join"
+msgstr "Tham gia"
+
+#: apps/events/templates/events/_day.html
+msgid "Show on map"
+msgstr "Hiển thị trên bản đồ"
+
+#: apps/events/templates/events/_day.html
+msgid "%(count)s place left"
+msgid_plural "%(count)s places left"
+msgstr[0] "Còn %(count)s chỗ"
+
+#: apps/events/templates/events/_day.html
+msgid "Join %(title)s"
+msgstr "Tham gia %(title)s"
+
+#: apps/events/templates/events/_filters.html
+msgid "Find volunteer days"
+msgstr "Tìm ngày tình nguyện"
+
+#: apps/events/templates/events/_filters.html
+msgid "More filters"
+msgstr "Thêm bộ lọc"
+
+#: apps/events/templates/events/_filters.html
+msgid "Clear all filters"
+msgstr "Xóa mọi bộ lọc"
+
+#: apps/events/templates/events/_filters.html
+msgid "Map"
+msgstr "Bản đồ"
+
+#: apps/events/templates/events/_filters.html
+msgid "Finding your location…"
+msgstr "Đang tìm vị trí của bạn…"
+
+#: apps/events/templates/events/_filters.html
+msgid "Closest first. Your location stays in this browser; we never receive it."
+msgstr "Gần nhất trước. Vị trí của bạn chỉ được lưu trong trình duyệt này; chúng tôi không bao giờ nhận được nó."
+
+#: apps/events/templates/events/_filters.html
+msgid "Location is blocked. Allow it in your browser to sort by distance."
+msgstr "Vị trí đang bị chặn. Hãy cho phép trong trình duyệt để sắp xếp theo khoảng cách."
+
+#: apps/events/templates/events/_filters.html
+msgid "We could not find your location, so the days stay in date order."
+msgstr "Chúng tôi không thể tìm thấy vị trí của bạn, nên các ngày vẫn được sắp xếp theo thứ tự ngày."
+
+#: apps/events/templates/events/_filters.html
+msgid "{distance} from you"
+msgstr "Cách bạn {distance}"
+
+#: apps/events/templates/events/_filters.html
+msgid "Showing days within {distance} of you."
+msgstr "Đang hiển thị các ngày trong phạm vi {distance} quanh bạn."
+
+#: apps/events/templates/events/_filters.html
+msgid "No volunteer days within {distance} of you. Try a wider distance."
+msgstr "Không có ngày tình nguyện nào trong phạm vi {distance} quanh bạn. Hãy thử khoảng cách rộng hơn."
+
+#: apps/events/templates/events/_filters.html
+msgid "Closest to me"
+msgstr "Gần tôi nhất"
+
+#: apps/events/templates/events/_filters.html
+msgid "Distance"
+msgstr "Khoảng cách"
+
+#: apps/events/templates/events/_filters.html
+msgid "Any distance"
+msgstr "Mọi khoảng cách"
+
+#: apps/events/templates/events/_foldsummary.html
+msgid "None selected"
+msgstr "Chưa chọn"
+
+#: apps/events/templates/events/_foldsummary.html
+msgid "Selected: %(n)s"
+msgstr "Đã chọn: %(n)s"
+
+#: apps/events/templates/events/_join_bar.html
+msgid "Log in to join"
+msgstr "Đăng nhập để tham gia"
+
+#: apps/events/templates/events/_join_bar.html
+msgid "Choose a role"
+msgstr "Chọn vai trò"
+
+#: apps/events/templates/events/_join_bar.html
+msgid "Join this volunteer day"
+msgstr "Tham gia ngày tình nguyện này"
+
+#: apps/events/templates/events/_joined.html
+msgid "You are in"
+msgstr "Bạn đã tham gia"
+
+#: apps/events/templates/events/_joined.html
+msgid "Thank you for giving your time."
+msgstr "Cảm ơn bạn đã dành thời gian cho chúng tôi."
+
+#: apps/events/templates/events/_joined.html
+msgid "Add to my calendar"
+msgstr "Thêm vào lịch của tôi"
+
+#: apps/events/templates/events/_joined.html
+msgid "What happens next"
+msgstr "Điều gì sẽ xảy ra tiếp theo"
+
+#: apps/events/templates/events/_joined.html
+msgid "Your role"
+msgstr "Vai trò của bạn"
+
+#: apps/events/templates/events/_joined.html
+msgid "Open on a map"
+msgstr "Mở trên bản đồ"
+
+#: apps/events/templates/events/_joined.html
+msgid "There is no check-in online. Log your hours afterwards and the team confirms them."
+msgstr "Không có điểm danh trực tuyến. Hãy ghi giờ sau đó và nhóm sẽ xác nhận."
+
+#: apps/events/templates/events/_joined.html
+msgid "When you arrive, open this page and tap Check in."
+msgstr "Khi đến nơi, hãy mở trang này và chạm vào Điểm danh."
+
+#: apps/events/templates/events/_joined.html
+msgid "Plans change. You can leave until the day starts."
+msgstr "Kế hoạch có thể thay đổi. Bạn có thể rời đi cho đến khi ngày bắt đầu."
+
+#: apps/events/templates/events/_manage_day.html
+msgid "%(count)s person signed up"
+msgid_plural "%(count)s people signed up"
+msgstr[0] "%(count)s người đã đăng ký"
+
+#: apps/events/templates/events/_manage_day.html
+msgid "%(taken)s of %(total)s places taken"
+msgstr "Đã có %(taken)s trên %(total)s chỗ"
+
+#: apps/events/templates/events/_roles.html
+msgid "Roles"
+msgstr "Vai trò"
+
+#: apps/events/templates/events/_roles.html
+msgid "Full: join the waiting list"
+msgstr "Đã đủ: tham gia danh sách chờ"
+
+#: apps/events/templates/events/_roles.html
+msgid "Requirement"
+msgstr "Yêu cầu"
+
+#: apps/events/templates/events/_roles.html
+msgid "Training"
+msgstr "Đào tạo"
+
+#: apps/events/templates/events/_roles.html
+msgid "Languages"
+msgstr "Ngôn ngữ"
+
+#: apps/events/templates/events/_roles.html
+msgid "You are signed up for this role."
+msgstr "Bạn đã đăng ký vai trò này."
+
+#: apps/events/templates/events/_roles.html
+msgid "You asked for this role. The team will answer."
+msgstr "Bạn đã yêu cầu vai trò này. Nhóm sẽ phản hồi."
+
+#: apps/events/templates/events/_roles.html
+msgid "You are on the waiting list for this role."
+msgstr "Bạn đang trong danh sách chờ cho vai trò này."
+
+#: apps/events/templates/events/_roles.html
+msgid "Join the waiting list"
+msgstr "Tham gia danh sách chờ"
+
+#: apps/events/templates/events/_roles.html
+msgid "Ask to join this role"
+msgstr "Yêu cầu tham gia vai trò này"
+
+#: apps/events/templates/events/_roles.html
+msgid "Join this role"
+msgstr "Tham gia vai trò này"
+
+#: apps/events/templates/events/_roles.html
+msgid "%(count)s spot left"
+msgid_plural "%(count)s spots left"
+msgstr[0] "Còn %(count)s suất"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "nice to have"
+msgstr "có thì tốt"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Change this role"
+msgstr "Thay đổi vai trò này"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "asked to join"
+msgstr "đã yêu cầu tham gia"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Confirm"
+msgstr "Xác nhận"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Decline"
+msgstr "Từ chối"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "on the waiting list"
+msgstr "trong danh sách chờ"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "This day has no roles. Volunteers join the day as a whole."
+msgstr "Ngày này không có vai trò. Tình nguyện viên tham gia cả ngày."
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Add a role"
+msgstr "Thêm vai trò"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Copy this day, with its roles, a week later"
+msgstr "Sao chép ngày này, cùng các vai trò, sang một tuần sau"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "%(count)s confirmed"
+msgid_plural "%(count)s confirmed"
+msgstr[0] "%(count)s đã xác nhận"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "%(taken)s of %(total)s spots taken"
+msgstr "Đã có %(taken)s trên %(total)s suất"
+
+#: apps/events/templates/events/_when.html
+msgid "Ongoing, offered until %(date)s"
+msgstr "Liên tục, mở đến %(date)s"
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "Move"
+msgstr "Di chuyển"
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "Previous"
+msgstr "Trước"
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "Next"
+msgstr "Sau"
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "Keys: M month, W week, D day, A agenda, T today, K previous, J next."
+msgstr "Phím tắt: M tháng, W tuần, D ngày, A lịch trình, T hôm nay, K trước, J sau."
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "%(start)s to %(end)s"
+msgstr "từ %(start)s đến %(end)s"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "You have no volunteer days in this range"
+msgstr "Bạn không có ngày tình nguyện nào trong khoảng này"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "No volunteer days in this range"
+msgstr "Không có ngày tình nguyện nào trong khoảng này"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "Look at another date, or find an opportunity you can join."
+msgstr "Hãy xem ngày khác, hoặc tìm một cơ hội bạn có thể tham gia."
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "Find an opportunity"
+msgstr "Tìm cơ hội tình nguyện"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "Post a volunteer day"
+msgstr "Đăng ngày tình nguyện"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "Run a nonprofit?"
+msgstr "Bạn điều hành một tổ chức phi lợi nhuận?"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "See how to post a volunteer day"
+msgstr "Xem cách đăng ngày tình nguyện"
+
+#: apps/events/templates/events/cal/_entry.html
+msgid "Joined"
+msgstr "Đã tham gia"
+
+#: apps/events/templates/events/cal/_entry.html
+msgid "From %(source)s"
+msgstr "Từ %(source)s"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "Interests (causes)"
+msgstr "Sở thích (lĩnh vực)"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "(remove)"
+msgstr "(xóa)"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "Show these causes"
+msgstr "Hiển thị các lĩnh vực này"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "Listed elsewhere"
+msgstr "Được đăng ở nơi khác"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "More filters on the Find page"
+msgstr "Thêm bộ lọc trên trang Tìm kiếm"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "Subscribe to this calendar"
+msgstr "Đăng ký lịch này"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "(only days that match your filters; no personal data)"
+msgstr "(chỉ các ngày khớp với bộ lọc của bạn; không có dữ liệu cá nhân)"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "(holidays, observances and public volunteer days; no personal data)"
+msgstr "(ngày lễ, ngày kỷ niệm và ngày tình nguyện công khai; không có dữ liệu cá nhân)"
+
+#: apps/events/templates/events/cal/_grid.html
+msgid "Nothing this day"
+msgstr "Không có gì trong ngày này"
+
+#: apps/events/templates/events/cal/_mini.html
+msgid "%(count)s volunteer day"
+msgid_plural "%(count)s volunteer days"
+msgstr[0] "%(count)s ngày tình nguyện"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "You have no volunteer days on this date"
+msgstr "Bạn không có ngày tình nguyện nào vào ngày này"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "No volunteer days on this date"
+msgstr "Không có ngày tình nguyện nào vào ngày này"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "Open this day"
+msgstr "Mở ngày này"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "Choose a date"
+msgstr "Chọn ngày"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "You have no volunteer days this month"
+msgstr "Bạn không có ngày tình nguyện nào trong tháng này"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "No volunteer days are listed this month"
+msgstr "Không có ngày tình nguyện nào được liệt kê trong tháng này"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "%(count)s volunteer day this month. Choose a date to see it."
+msgid_plural "%(count)s volunteer days this month. Choose a date to see them."
+msgstr[0] "%(count)s ngày tình nguyện trong tháng này. Chọn một ngày để xem."
+
+#: apps/events/templates/events/cal/_search.html
+msgid "Search volunteer days"
+msgstr "Tìm ngày tình nguyện"
+
+#: apps/events/templates/events/cal/_search.html
+msgid "Near (city or ZIP code)"
+msgstr "Gần (thành phố hoặc mã bưu chính)"
+
+#: apps/events/templates/events/cal/_search.html
+msgid "We could not find that place. Try a city name or a postcode."
+msgstr "Chúng tôi không thể tìm thấy địa điểm đó. Hãy thử tên thành phố hoặc mã bưu chính."
+
+#: apps/events/templates/events/cal/_search.html
+msgid "Time of day"
+msgstr "Khung giờ"
+
+#: apps/events/templates/events/cal/_search.html
+msgid "Length"
+msgstr "Thời lượng"
+
+#: apps/events/templates/events/cal/_search.html
+msgid "Online only"
+msgstr "Chỉ trực tuyến"
+
+#: apps/events/templates/events/cal/_search.html
+msgid "Skills"
+msgstr "Kỹ năng"
+
+#: apps/events/templates/events/cal/page.html
+msgid "Calendar"
+msgstr "Lịch"
+
+#: apps/events/templates/events/cal/page.html
+msgid "Every volunteer day in your country on a calendar: month, week, day and agenda views, holidays and days listed by other organisations."
+msgstr "Mọi ngày tình nguyện tại quốc gia của bạn trên lịch: xem theo tháng, tuần, ngày và lịch trình, cùng ngày lễ và các ngày do tổ chức khác đăng."
+
+#: apps/events/templates/events/cal/page.html
+msgid "Volunteer days, holidays and days listed elsewhere, in the view you like."
+msgstr "Ngày tình nguyện, ngày lễ và các ngày được đăng ở nơi khác, theo kiểu xem bạn thích."
+
+#: apps/events/templates/events/cal/page.html
+msgid "Calendar tools"
+msgstr "Công cụ lịch"
+
+#: apps/events/templates/events/detail.html
+msgid "This volunteer day was cancelled."
+msgstr "Ngày tình nguyện này đã bị hủy."
+
+#: apps/events/templates/events/detail.html
+msgid "This volunteer day has ended."
+msgstr "Ngày tình nguyện này đã kết thúc."
+
+#: apps/events/templates/events/detail.html
+msgid "Take my held place"
+msgstr "Nhận chỗ đã giữ của tôi"
+
+#: apps/events/templates/events/detail.html
+msgid "Only your team can see this page until your organization is approved."
+msgstr "Chỉ nhóm của bạn có thể thấy trang này cho đến khi tổ chức của bạn được phê duyệt."
+
+#: apps/events/templates/events/detail.html
+msgid "You are signed in. Tap Join to take your place."
+msgstr "Bạn đã đăng nhập. Chạm vào Tham gia để nhận chỗ của bạn."
+
+#: apps/events/templates/events/detail.html
+msgid "Details"
+msgstr "Chi tiết"
+
+#: apps/events/templates/events/detail.html
+msgid "Add to calendar"
+msgstr "Thêm vào lịch"
+
+#: apps/events/templates/events/detail.html
+msgid "Where"
+msgstr "Địa điểm"
+
+#: apps/events/templates/events/detail.html
+msgid "The exact address is shown to volunteers once they are confirmed."
+msgstr "Địa chỉ chính xác được hiển thị cho tình nguyện viên sau khi họ được xác nhận."
+
+#: apps/events/templates/events/detail.html
+msgid "What it asks"
+msgstr "Yêu cầu gì"
+
+#: apps/events/templates/events/detail.html
+msgid "Your sign-up"
+msgstr "Đăng ký của bạn"
+
+#: apps/events/templates/events/detail.html
+msgid "People are waiting for a place. If you cannot come, leaving lets the next one in."
+msgstr "Có người đang chờ chỗ. Nếu bạn không thể đến, việc rời đi sẽ nhường chỗ cho người tiếp theo."
+
+#: apps/events/templates/events/detail.html
+msgid "Leave this volunteer day"
+msgstr "Rời ngày tình nguyện này"
+
+#: apps/events/templates/events/detail.html
+msgid "Manage this volunteer day"
+msgstr "Quản lý ngày tình nguyện này"
+
+#: apps/events/templates/events/form.html
+msgid "This volunteer day is cancelled. Its page stays up so people who joined can see why."
+msgstr "Ngày tình nguyện này đã bị hủy. Trang vẫn được giữ để những người đã tham gia biết lý do."
+
+#: apps/events/templates/events/form.html
+msgid "Changes show on the day's page straight away. Volunteers are not notified yet, so tell people about big changes yourself."
+msgstr "Thay đổi được hiển thị trên trang của ngày ngay lập tức. Tình nguyện viên chưa được thông báo, nên hãy tự báo cho mọi người về những thay đổi lớn."
+
+#: apps/events/templates/events/form.html
+msgid "Tell volunteers what, when and where. They can join as soon as you post it."
+msgstr "Hãy cho tình nguyện viên biết việc gì, khi nào và ở đâu. Họ có thể tham gia ngay sau khi bạn đăng."
+
+#: apps/events/templates/events/form.html
+msgid "Start from a template or paste an announcement"
+msgstr "Bắt đầu từ mẫu hoặc dán thông báo"
+
+#: apps/events/templates/events/form.html
+msgid "Start from a template"
+msgstr "Bắt đầu từ mẫu"
+
+#: apps/events/templates/events/form.html
+msgid "Empty form"
+msgstr "Biểu mẫu trống"
+
+#: apps/events/templates/events/form.html
+msgid "Use this template"
+msgstr "Dùng mẫu này"
+
+#: apps/events/templates/events/form.html
+msgid "Or paste an announcement you already wrote"
+msgstr "Hoặc dán thông báo bạn đã viết"
+
+#: apps/events/templates/events/form.html
+msgid "We filled in what we could read from your text. Check every field before you post."
+msgstr "Chúng tôi đã điền những gì có thể đọc được từ văn bản của bạn. Hãy kiểm tra mọi trường trước khi đăng."
+
+#: apps/events/templates/events/form.html
+msgid "Some answers need a look. Fix the marked fields, then post again. Nothing you typed was lost."
+msgstr "Một số câu trả lời cần xem lại. Hãy sửa các trường được đánh dấu, rồi đăng lại. Không có nội dung nào bạn đã nhập bị mất."
+
+#: apps/events/templates/events/form.html
+msgid "Progress"
+msgstr "Tiến độ"
+
+#: apps/events/templates/events/form.html
+msgid "needs attention"
+msgstr "cần xem lại"
+
+#: apps/events/templates/events/form.html
+msgid "Pin set. Check it is the venue, not where you are standing."
+msgstr "Đã đặt ghim. Hãy kiểm tra xem đó là địa điểm, không phải nơi bạn đang đứng."
+
+#: apps/events/templates/events/form.html
+msgid "Location is blocked. Allow it in your browser, or paste the numbers instead."
+msgstr "Vị trí đang bị chặn. Hãy cho phép trong trình duyệt của bạn, hoặc dán các số vào thay thế."
+
+#: apps/events/templates/events/form.html
+msgid "We could not find your location. Paste the numbers instead."
+msgstr "Chúng tôi không tìm thấy vị trí của bạn. Hãy dán các số vào thay thế."
+
+#: apps/events/templates/events/form.html
+msgid "Use my location"
+msgstr "Dùng vị trí của tôi"
+
+#: apps/events/templates/events/form.html
+msgid "Name a role and the skills it needs, so the right people see it. You can add more roles after posting. Leave the role name empty to post a day without roles."
+msgstr "Đặt tên vai trò và các kỹ năng cần thiết, để đúng người thấy được. Bạn có thể thêm vai trò sau khi đăng. Để trống tên vai trò để đăng ngày không có vai trò."
+
+#: apps/events/templates/events/form.html
+msgid "Back"
+msgstr "Quay lại"
+
+#: apps/events/templates/events/form.html
+msgid "Save"
+msgstr "Lưu"
+
+#: apps/events/templates/events/form.html
+msgid "Post this day"
+msgstr "Đăng ngày này"
+
+#: apps/events/templates/events/form.html
+msgid "This day has ended, so it can no longer be changed."
+msgstr "Ngày này đã kết thúc, nên không thể thay đổi nữa."
+
+#: apps/events/templates/events/form.html
+msgid "Only owners, admins and coordinators can change volunteer days."
+msgstr "Chỉ chủ sở hữu, quản trị viên và điều phối viên mới có thể thay đổi ngày tình nguyện."
+
+#: apps/events/templates/events/form.html
+msgid "Signed up"
+msgstr "Đã đăng ký"
+
+#: apps/events/templates/events/form.html
+msgid "No one has signed up yet. Share the day's page so people can find it."
+msgstr "Chưa có ai đăng ký. Hãy chia sẻ trang của ngày để mọi người có thể tìm thấy."
+
+#: apps/events/templates/events/form.html
+msgid "View the public page"
+msgstr "Xem trang công khai"
+
+#: apps/events/templates/events/form.html
+msgid "Write to the people signed up"
+msgstr "Gửi tin nhắn cho những người đã đăng ký"
+
+#: apps/events/templates/events/form.html
+msgid "Each person gets your message in their notices, and by email unless they turned that off. Say only what they need for the day. Never put a phone number or an address in it that is not public."
+msgstr "Mỗi người sẽ nhận tin nhắn của bạn trong thông báo, và qua email trừ khi họ đã tắt. Chỉ nói những gì họ cần cho ngày đó. Không bao giờ đưa số điện thoại hay địa chỉ không công khai vào tin nhắn."
+
+#: apps/events/templates/events/form.html
+msgid "Message"
+msgstr "Tin nhắn"
+
+#: apps/events/templates/events/form.html
+msgid "Send to everyone signed up"
+msgstr "Gửi cho tất cả những người đã đăng ký"
+
+#: apps/events/templates/events/form.html
+msgid "Sent so far"
+msgstr "Đã gửi cho đến nay"
+
+#: apps/events/templates/events/form.html
+msgid "Cancel this day"
+msgstr "Hủy ngày này"
+
+#: apps/events/templates/events/form.html
+msgid "The page stays up marked as cancelled. This cannot be undone."
+msgstr "Trang vẫn được giữ và đánh dấu là đã hủy. Thao tác này không thể hoàn tác."
+
+#: apps/events/templates/events/form.html
+msgid "Cancel this volunteer day"
+msgstr "Hủy ngày tình nguyện này"
+
+#: apps/events/templates/events/form.html
+msgid "Back to volunteer days"
+msgstr "Quay lại ngày tình nguyện"
+
+#: apps/events/templates/events/form.html
+msgid "Step %(n)s of %(total)s"
+msgstr "Bước %(n)s trên %(total)s"
+
+#: apps/events/templates/events/list.html
+msgid "Volunteer opportunities near you"
+msgstr "Cơ hội tình nguyện gần bạn"
+
+#: apps/events/templates/events/list.html
+msgid "Join a volunteer day, check in when you arrive, and every verified hour counts toward your level and rewards. No account is needed to look around."
+msgstr "Tham gia một ngày tình nguyện, điểm danh khi đến nơi, và mọi giờ đã xác minh đều được tính vào cấp độ và phần thưởng của bạn. Không cần tài khoản để xem."
+
+#: apps/events/templates/events/list.html
+msgid "See the calendar"
+msgstr "Xem lịch"
+
+#: apps/events/templates/events/list.html
+msgid "Map of these volunteer days"
+msgstr "Bản đồ các ngày tình nguyện này"
+
+#: apps/events/templates/events/list.html
+msgid "Use two fingers to move the map"
+msgstr "Dùng hai ngón tay để di chuyển bản đồ"
+
+#: apps/events/templates/events/list.html
+msgid "Use Ctrl + scroll to zoom the map"
+msgstr "Dùng Ctrl + cuộn chuột để phóng to bản đồ"
+
+#: apps/events/templates/events/list.html
+msgid "Use ⌘ + scroll to zoom the map"
+msgstr "Dùng ⌘ + cuộn chuột để phóng to bản đồ"
+
+#: apps/events/templates/events/list.html
+msgid "Turn on JavaScript to see the map."
+msgstr "Hãy bật JavaScript để xem bản đồ."
+
+#: apps/events/templates/events/list.html
+msgid "No volunteer days match these filters"
+msgstr "Không có ngày tình nguyện nào khớp với các bộ lọc này"
+
+#: apps/events/templates/events/list.html
+msgid "Clear a filter or two to see more."
+msgstr "Hãy bỏ bớt một hoặc hai bộ lọc để xem thêm."
+
+#: apps/events/templates/events/list.html
+msgid "No volunteer days are open yet"
+msgstr "Chưa có ngày tình nguyện nào mở"
+
+#: apps/events/templates/events/list.html
+msgid "Tell us where you are and we will email you when days open near you."
+msgstr "Hãy cho chúng tôi biết bạn đang ở đâu, và chúng tôi sẽ gửi email cho bạn khi có ngày mở gần bạn."
+
+#: apps/events/templates/events/list.html
+msgid "Tell me when days open near me"
+msgstr "Thông báo cho tôi khi có ngày tình nguyện mới gần đây"
+
+#: apps/events/templates/events/list.html
+msgid "Looking now? See other places to find volunteer opportunities"
+msgstr "Đang tìm ngay? Xem các nơi khác để tìm cơ hội tình nguyện"
+
+#: apps/events/templates/events/list.html
+msgid "Are you a nonprofit? List your volunteer days"
+msgstr "Bạn là tổ chức phi lợi nhuận? Hãy đăng các ngày tình nguyện của bạn"
+
+#: apps/events/templates/events/list.html
+msgid "%(count)s volunteer day matches"
+msgid_plural "%(count)s volunteer days match"
+msgstr[0] "%(count)s ngày tình nguyện khớp"
+
+#: apps/events/templates/events/list.html
+msgid "%(count)s volunteer day coming up"
+msgid_plural "%(count)s volunteer days coming up"
+msgstr[0] "%(count)s ngày tình nguyện sắp diễn ra"
+
+#: apps/events/templates/events/list.html
+msgid "Showing the first %(shown)s. Narrow your search to see the rest."
+msgstr "Đang hiển thị %(shown)s đầu tiên. Hãy thu hẹp tìm kiếm để xem phần còn lại."
+
+#: apps/events/templates/events/manage.html
+msgid "Volunteer days"
+msgstr "Ngày tình nguyện"
+
+#: apps/events/templates/events/manage.html
+msgid "Post a day, see who signed up, and cancel it if plans change."
+msgstr "Đăng một ngày, xem ai đã đăng ký, và hủy nếu kế hoạch thay đổi."
+
+#: apps/events/templates/events/manage.html
+msgid "Only owners, admins and coordinators can post or change volunteer days."
+msgstr "Chỉ chủ sở hữu, quản trị viên và điều phối viên mới có thể đăng hoặc thay đổi ngày tình nguyện."
+
+#: apps/events/templates/events/manage.html
+msgid "Upcoming"
+msgstr "Sắp tới"
+
+#: apps/events/templates/events/manage.html
+msgid "No upcoming volunteer days"
+msgstr "Không có ngày tình nguyện nào sắp tới"
+
+#: apps/events/templates/events/manage.html
+msgid "When you post a day, volunteers can find it, join it and add it to their calendar."
+msgstr "Khi bạn đăng một ngày, tình nguyện viên có thể tìm thấy, tham gia và thêm vào lịch của họ."
+
+#: apps/events/templates/events/manage.html
+msgid "Post your first volunteer day"
+msgstr "Đăng ngày tình nguyện đầu tiên của bạn"
+
+#: apps/events/templates/events/manage.html
+msgid "Past"
+msgstr "Đã qua"
+
+#: apps/events/templates/events/paste.html
+msgid "Paste to draft"
+msgstr "Dán để tạo bản nháp"
+
+#: apps/events/templates/events/paste.html
+msgid "Paste the text you already wrote for a newsletter, a message or a poster. We look for the date, the time, the address, how many people, the age, what to bring and the skills, and open the form filled in. You check everything before it is posted."
+msgstr "Dán văn bản bạn đã viết cho bản tin, tin nhắn hoặc áp phích. Chúng tôi tìm ngày, giờ, địa chỉ, số người, độ tuổi, những thứ cần mang theo và kỹ năng, rồi mở biểu mẫu đã điền sẵn. Bạn kiểm tra mọi thứ trước khi đăng."
+
+#: apps/events/templates/events/paste.html
+msgid "Paste some text first."
+msgstr "Hãy dán một đoạn văn bản trước."
+
+#: apps/events/templates/events/paste.html
+msgid "Your announcement"
+msgstr "Thông báo của bạn"
+
+#: apps/events/templates/events/paste.html
+msgid "Fill in the form"
+msgstr "Điền biểu mẫu"
+
+#: apps/events/templates/events/paste.html
+msgid "Start from an empty form instead"
+msgstr "Thay vào đó bắt đầu từ biểu mẫu trống"
+
+#: apps/events/templates/events/role.html
+msgid "Save the role"
+msgstr "Lưu vai trò"
+
+#: apps/events/templates/events/role.html
+msgid "Remove this role"
+msgstr "Xóa vai trò này"
+
+#: apps/events/templates/events/role.html
+msgid "Back to the day"
+msgstr "Quay lại ngày này"
+
+#: apps/events/templatetags/poststeps.py
+msgid "The day"
+msgstr "Ngày này"
+
+#: apps/events/templatetags/poststeps.py
+msgid "Volunteers"
+msgstr "Tình nguyện viên"
+
+#: apps/events/templatetags/poststeps.py
+msgid "First role"
+msgstr "Vai trò đầu tiên"
+
+#: apps/events/views.py
+msgid "You left this volunteer day."
+msgstr "Bạn đã rời ngày tình nguyện này."
+
+#: apps/events/data/causes.json
+msgid "Food and hunger"
+msgstr "Thực phẩm và nạn đói"
+
+#: apps/events/data/causes.json
+msgid "Housing and homelessness"
+msgstr "Nhà ở và tình trạng vô gia cư"
+
+#: apps/events/data/causes.json
+msgid "Education and mentoring"
+msgstr "Giáo dục và cố vấn"
+
+#: apps/events/data/causes.json
+msgid "Children and youth"
+msgstr "Trẻ em và thanh thiếu niên"
+
+#: apps/events/data/causes.json
+msgid "Older adults"
+msgstr "Người lớn tuổi"
+
+#: apps/events/data/causes.json
+msgid "Health and wellbeing"
+msgstr "Sức khỏe và sự an sinh"
+
+#: apps/events/data/causes.json
+msgid "Disability inclusion"
+msgstr "Hòa nhập người khuyết tật"
+
+#: apps/events/data/causes.json
+msgid "Newcomers and refugees"
+msgstr "Người mới đến và người tị nạn"
+
+#: apps/events/data/causes.json
+msgid "Environment"
+msgstr "Môi trường"
+
+#: apps/events/data/causes.json
+msgid "Animals"
+msgstr "Động vật"
+
+#: apps/events/data/causes.json
+msgid "Emergency and disaster relief"
+msgstr "Cứu trợ khẩn cấp và thiên tai"
+
+#: apps/events/data/causes.json
+msgid "Community and neighbourhood"
+msgstr "Cộng đồng và khu dân cư"
+
+#: apps/events/data/causes.json
+msgid "Arts and culture"
+msgstr "Nghệ thuật và văn hóa"
+
+#: apps/events/data/starters.json
+msgid "Food pantry or food drive"
+msgstr "Kho thực phẩm hoặc chiến dịch quyên góp thực phẩm"
+
+#: apps/events/data/starters.json
+msgid "Pantry shift"
+msgstr "Ca làm kho thực phẩm"
+
+#: apps/events/data/starters.json
+msgid "Sort donated food, pack boxes and hand them out. We show you everything on arrival."
+msgstr "Phân loại thực phẩm quyên góp, đóng gói hộp và phát cho mọi người. Chúng tôi sẽ hướng dẫn bạn mọi việc khi đến nơi."
+
+#: apps/events/data/starters.json
+msgid "Sorter and packer"
+msgstr "Người phân loại và đóng gói"
+
+#: apps/events/data/starters.json
+msgid "Distribution helper"
+msgstr "Người hỗ trợ phân phát"
+
+#: apps/events/data/starters.json
+msgid "Community meal"
+msgstr "Bữa ăn cộng đồng"
+
+#: apps/events/data/starters.json
+msgid "Prepare, serve and clear a hot meal for our neighbours."
+msgstr "Chuẩn bị, phục vụ và dọn dẹp bữa ăn nóng cho hàng xóm của chúng tôi."
+
+#: apps/events/data/starters.json
+msgid "Cook"
+msgstr "Đầu bếp"
+
+#: apps/events/data/starters.json
+msgid "Server"
+msgstr "Người phục vụ"
+
+#: apps/events/data/starters.json
+msgid "Park or beach clean-up"
+msgstr "Dọn dẹp công viên hoặc bãi biển"
+
+#: apps/events/data/starters.json
+msgid "Clean-up morning"
+msgstr "Buổi sáng dọn dẹp"
+
+#: apps/events/data/starters.json
+msgid "Pick up litter and sort recycling. Gloves and bags are provided."
+msgstr "Nhặt rác và phân loại tái chế. Có sẵn găng tay và túi."
+
+#: apps/events/data/starters.json
+msgid "Clean-up volunteer"
+msgstr "Tình nguyện viên dọn dẹp"
+
+#: apps/events/data/starters.json
+msgid "Team leader"
+msgstr "Trưởng nhóm"
+
+#: apps/events/data/starters.json
+msgid "Tutoring and homework help"
+msgstr "Kèm cặp và hỗ trợ bài tập về nhà"
+
+#: apps/events/data/starters.json
+msgid "Homework help"
+msgstr "Hỗ trợ bài tập về nhà"
+
+#: apps/events/data/starters.json
+msgid "Sit with a student and help with reading, maths or homework."
+msgstr "Ngồi cùng học sinh và hỗ trợ đọc, toán hoặc bài tập về nhà."
+
+#: apps/events/data/starters.json
+msgid "Tutor"
+msgstr "Gia sư"
+
+#: apps/events/data/starters.json
+msgid "Visiting older adults"
+msgstr "Thăm người cao tuổi"
+
+#: apps/events/data/starters.json
+msgid "Friendly visits"
+msgstr "Thăm hỏi thân tình"
+
+#: apps/events/data/starters.json
+msgid "Spend an hour with an older neighbour: talk, play a game or walk."
+msgstr "Dành một giờ với người hàng xóm cao tuổi: trò chuyện, chơi trò chơi hoặc đi dạo."
+
+#: apps/events/data/starters.json
+msgid "Visitor"
+msgstr "Người thăm"
+
+#: apps/events/data/starters.json
+msgid "Animal shelter"
+msgstr "Trạm cứu hộ động vật"
+
+#: apps/events/data/starters.json
+msgid "Shelter morning"
+msgstr "Buổi sáng tại trạm cứu hộ"
+
+#: apps/events/data/starters.json
+msgid "Walk dogs, clean kennels and socialise cats."
+msgstr "Dắt chó đi dạo, dọn chuồng và làm quen với mèo."
+
+#: apps/events/data/starters.json
+msgid "Animal helper"
+msgstr "Người hỗ trợ động vật"
+
+#: apps/events/data/starters.json
+msgid "Community garden"
+msgstr "Vườn cộng đồng"
+
+#: apps/events/data/starters.json
+msgid "Garden work day"
+msgstr "Ngày làm việc trong vườn"
+
+#: apps/events/data/starters.json
+msgid "Plant, weed, water and harvest."
+msgstr "Trồng cây, nhổ cỏ, tưới nước và thu hoạch."
+
+#: apps/events/data/starters.json
+msgid "Gardener"
+msgstr "Người làm vườn"
+
+#: apps/events/data/starters.json
+msgid "Relief supplies"
+msgstr "Vật tư cứu trợ"
+
+#: apps/events/data/starters.json
+msgid "Packing relief supplies"
+msgstr "Đóng gói vật tư cứu trợ"
+
+#: apps/events/data/starters.json
+msgid "Sort and pack supplies for families in need and load the vehicles."
+msgstr "Phân loại và đóng gói vật tư cho các gia đình khó khăn, rồi chất lên xe."
+
+#: apps/events/data/starters.json
+msgid "Packer"
+msgstr "Người đóng gói"
+
+#: apps/events/data/starters.json
+msgid "Driver"
+msgstr "Tài xế"
+
+#: apps/events/data/starters.json
+msgid "Youth sports and play"
+msgstr "Thể thao và trò chơi cho thanh thiếu niên"
+
+#: apps/events/data/starters.json
+msgid "Play and sports session"
+msgstr "Buổi chơi và thể thao"
+
+#: apps/events/data/starters.json
+msgid "Help run games and sports for children and keep everyone safe and included."
+msgstr "Hỗ trợ tổ chức trò chơi và thể thao cho trẻ em, đồng thời giữ cho mọi người được an toàn và hòa nhập."
+
+#: apps/events/data/starters.json
+msgid "Coach or helper"
+msgstr "Huấn luyện viên hoặc người hỗ trợ"
+
+#: apps/events/data/starters.json
+msgid "Welcoming newcomers"
+msgstr "Chào đón người mới đến"
+
+#: apps/events/data/starters.json
+msgid "Conversation and welcome hour"
+msgstr "Giờ trò chuyện và chào đón"
+
+#: apps/events/data/starters.json
+msgid "Practise the local language with newcomers and help with everyday questions."
+msgstr "Luyện tập tiếng địa phương cùng người mới đến và giúp giải đáp các câu hỏi thường ngày."
+
+#: apps/events/data/starters.json
+msgid "Conversation partner"
+msgstr "Bạn trò chuyện"
+
+#: apps/events/data/starters.json
+msgid "Interpreter"
+msgstr "Phiên dịch viên"
+
+#: data/skills.json
+msgid "Working together"
+msgstr "Làm việc cùng nhau"
+
+#: data/skills.json
+msgid "Reliable"
+msgstr "Đáng tin cậy"
+
+#: data/skills.json
+msgid "Teamwork"
+msgstr "Làm việc nhóm"
+
+#: data/skills.json
+msgid "Leadership"
+msgstr "Lãnh đạo"
+
+#: data/skills.json
+msgid "Communication"
+msgstr "Giao tiếp"
+
+#: data/skills.json
+msgid "Kindness"
+msgstr "Tử tế"
+
+#: data/skills.json
+msgid "Problem solving"
+msgstr "Giải quyết vấn đề"
+
+#: data/skills.json
+msgid "Teaching and languages"
+msgstr "Giảng dạy và ngôn ngữ"
+
+#: data/skills.json
+msgid "Teaching and mentoring"
+msgstr "Giảng dạy và hướng dẫn"
+
+#: data/skills.json
+msgid "Tutoring a school subject"
+msgstr "Kèm một môn học ở trường"
+
+#: data/skills.json
+msgid "Looking after children"
+msgstr "Trông trẻ"
+
+#: data/skills.json
+msgid "Translating or interpreting"
+msgstr "Biên dịch hoặc phiên dịch"
+
+#: data/skills.json
+msgid "Public speaking"
+msgstr "Nói trước công chúng"
+
+#: data/skills.json
+msgid "Food and gardens"
+msgstr "Thực phẩm và vườn"
+
+#: data/skills.json
+msgid "Cooking and serving"
+msgstr "Nấu ăn và phục vụ"
+
+#: data/skills.json
+msgid "Cooking for large groups"
+msgstr "Nấu ăn cho nhóm đông người"
+
+#: data/skills.json
+msgid "Food safety"
+msgstr "An toàn thực phẩm"
+
+#: data/skills.json
+msgid "Gardening"
+msgstr "Làm vườn"
+
+#: data/skills.json
+msgid "Building and repairs"
+msgstr "Xây dựng và sửa chữa"
+
+#: data/skills.json
+msgid "Painting"
+msgstr "Sơn"
+
+#: data/skills.json
+msgid "Carpentry"
+msgstr "Mộc"
+
+#: data/skills.json
+msgid "Electrical or plumbing work"
+msgstr "Công việc điện hoặc ống nước"
+
+#: data/skills.json
+msgid "Cleaning and tidying"
+msgstr "Dọn dẹp và sắp xếp"
+
+#: data/skills.json
+msgid "Driving and moving"
+msgstr "Lái xe và chuyển đồ"
+
+#: data/skills.json
+msgid "Driving and delivery"
+msgstr "Lái xe và giao hàng"
+
+#: data/skills.json
+msgid "Warehouse and sorting"
+msgstr "Kho bãi và phân loại"
+
+#: data/skills.json
+msgid "Lifting and carrying"
+msgstr "Nâng và mang vác"
+
+#: data/skills.json
+msgid "Bicycle repair"
+msgstr "Sửa xe đạp"
+
+#: data/skills.json
+msgid "Office and digital"
+msgstr "Văn phòng và kỹ thuật số"
+
+#: data/skills.json
+msgid "Office and data work"
+msgstr "Công việc văn phòng và dữ liệu"
+
+#: data/skills.json
+msgid "Data entry"
+msgstr "Nhập liệu"
+
+#: data/skills.json
+msgid "Websites and design"
+msgstr "Trang web và thiết kế"
+
+#: data/skills.json
+msgid "Photography and video"
+msgstr "Nhiếp ảnh và video"
+
+#: data/skills.json
+msgid "Social media"
+msgstr "Mạng xã hội"
+
+#: data/skills.json
+msgid "Writing and editing"
+msgstr "Viết và biên tập"
+
+#: data/skills.json
+msgid "Care and health"
+msgstr "Chăm sóc và sức khỏe"
+
+#: data/skills.json
+msgid "First aid"
+msgstr "Sơ cứu"
+
+#: data/skills.json
+msgid "Caring for older adults"
+msgstr "Chăm sóc người cao tuổi"
+
+#: data/skills.json
+msgid "Caring for animals"
+msgstr "Chăm sóc động vật"
+
+#: data/skills.json
+msgid "Visiting and companionship"
+msgstr "Thăm hỏi và bầu bạn"
+
+#: data/skills.json
+msgid "Listening to people in need"
+msgstr "Lắng nghe người đang cần giúp đỡ"
+
+#: data/skills.json
+msgid "Events and fundraising"
+msgstr "Sự kiện và gây quỹ"
+
+#: data/skills.json
+msgid "Event organising"
+msgstr "Tổ chức sự kiện"
+
+#: data/skills.json
+msgid "Fundraising"
+msgstr "Gây quỹ"
+
+#: data/skills.json
+msgid "Welcoming and registration"
+msgstr "Tiếp đón và đăng ký"
+
+#: data/skills.json
+msgid "Music, art and performance"
+msgstr "Âm nhạc, nghệ thuật và biểu diễn"
+
+#: data/skills.json
+msgid "Sports and coaching"
+msgstr "Thể thao và huấn luyện"

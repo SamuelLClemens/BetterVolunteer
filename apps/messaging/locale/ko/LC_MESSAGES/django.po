@@ -1,0 +1,336 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/messaging/demand.py
+msgid "Volunteers use it to find nonprofits near them that need help."
+msgstr "자원봉사자가 근처에서 도움이 필요한 단체를 찾을 때 사용합니다."
+
+#: apps/messaging/demand.py
+msgid "%(count)s member near you follows %(cause)s."
+msgid_plural "%(count)s members near you follow %(cause)s."
+msgstr[0] "근처에 있는 회원 %(count)s명이 %(cause)s을(를) 지지합니다."
+
+#: apps/messaging/forms.py
+msgid "Your message"
+msgstr "메시지"
+
+#: apps/messaging/forms.py
+msgid "What is wrong?"
+msgstr "무엇이 문제입니까?"
+
+#: apps/messaging/outreach.py
+msgid "Volunteers can find %(name)s on Better Volunteer"
+msgstr "자원봉사자가 Better Volunteer에서 %(name)s을(를) 찾을 수 있습니다"
+
+#: apps/messaging/outreach.py
+msgid "Better Volunteer is a free site where volunteers find local volunteer days and keep a record of their hours, verified by location, a QR code or the organizer."
+msgstr "Better Volunteer는 자원봉사자가 지역의 봉사 활동을 찾고, 위치, QR 코드 또는 운영자의 확인으로 인증된 봉사 시간을 기록하는 무료 사이트입니다."
+
+#: apps/messaging/outreach.py
+msgid "%(name)s already has a page there, built from the public register, waiting to be claimed."
+msgstr "%(name)s의 페이지는 이미 공개 등록부를 바탕으로 만들어져 있으며, 소유권 주장을 기다리고 있습니다."
+
+#: apps/messaging/outreach.py
+msgid "To claim your page and post a first volunteer day, follow this link. We check the official register and review every claim before the page is handed over."
+msgstr "페이지의 소유권을 주장하고 첫 봉사 활동일을 게시하려면 이 링크를 따라가 주세요. 저희는 공식 등록부를 확인하고, 페이지를 넘기기 전에 모든 소유권 주장을 검토합니다."
+
+#: apps/messaging/outreach.py
+msgid "This is the only email we send you, and you do not need to reply. If you would rather not have a page about %(name)s on Better Volunteer, ask for its removal here:"
+msgstr "이 메일은 저희가 보내는 유일한 메일이며, 답장하실 필요는 없습니다. Better Volunteer에 %(name)s 페이지가 게시되는 것을 원하지 않으신다면 여기에서 삭제를 요청해 주세요:"
+
+#: apps/messaging/queue.py
+msgid "People are writing to %(name)s on Better Volunteer"
+msgstr "사람들이 Better Volunteer에서 %(name)s에게 글을 보내고 있습니다"
+
+#: apps/messaging/queue.py
+msgid "To read the messages, claim your page. We check the official register and review every claim before the page is handed over."
+msgstr "메시지를 읽으려면 페이지의 소유권을 주장해 주세요. 저희는 공식 등록부를 확인하고, 페이지를 넘기기 전에 모든 소유권 주장을 검토합니다."
+
+#: apps/messaging/queue.py
+msgid "This is the only email we send about these messages. You do not need to reply."
+msgstr "이 메일은 이 메시지들에 대해 보내는 유일한 메일입니다. 답장하실 필요는 없습니다."
+
+#: apps/messaging/queue.py
+msgid "%(count)s volunteer has written to %(name)s on Better Volunteer, a free site where volunteers log and verify their hours."
+msgid_plural "%(count)s volunteers have written to %(name)s on Better Volunteer, a free site where volunteers log and verify their hours."
+msgstr[0] "자원봉사자 %(count)s명이 Better Volunteer에서 %(name)s에게 글을 보냈습니다. Better Volunteer는 자원봉사자가 봉사 시간을 기록하고 확인하는 무료 사이트입니다."
+
+#: apps/messaging/services.py
+msgid "Write a message first."
+msgstr "먼저 메시지를 작성해 주세요."
+
+#: apps/messaging/services.py
+msgid "That message is too long."
+msgstr "메시지가 너무 깁니다."
+
+#: apps/messaging/services.py
+msgid "Choose a reason."
+msgstr "사유를 선택해 주십시오."
+
+#: apps/messaging/templates/messaging/_link.html
+msgid "Message this nonprofit"
+msgstr "이 단체에 메시지 보내기"
+
+#: apps/messaging/templates/messaging/_link.html
+msgid "Messages"
+msgstr "메시지"
+
+#: apps/messaging/templates/messaging/_link.html
+msgid "Send a message"
+msgstr "메시지 보내기"
+
+#: apps/messaging/templates/messaging/_link.html
+msgid "Block this member"
+msgstr "이 회원 차단"
+
+#: apps/messaging/templates/messaging/_tabs.html
+msgid "Inbox"
+msgstr "받은편지함"
+
+#: apps/messaging/templates/messaging/_tabs.html
+msgid "Sent"
+msgstr "보낸 메시지"
+
+#: apps/messaging/templates/messaging/_tabs.html
+msgid "Blocked members"
+msgstr "차단한 회원"
+
+#: apps/messaging/templates/messaging/blocked.html
+msgid "Unblock"
+msgstr "차단 해제"
+
+#: apps/messaging/templates/messaging/blocked.html
+msgid "You have not blocked anyone."
+msgstr "차단한 회원이 없습니다."
+
+#: apps/messaging/templates/messaging/blocked.html
+msgid "A member"
+msgstr "회원"
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Write a message"
+msgstr "메시지 작성"
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Be kind and keep it about volunteering. If this nonprofit has not joined Better Volunteer yet, your message waits until it does, and we invite its public contact to read it. Its team can report a message or block you, and you will not be told if they do."
+msgstr "예의를 지키고 봉사 활동에 관한 내용으로 작성해 주세요. 이 단체가 아직 Better Volunteer에 가입하지 않았다면 메시지는 가입할 때까지 대기하며, 저희는 단체의 공개 연락처에 메시지를 읽도록 안내합니다. 단체 팀은 메시지를 신고하거나 회원님을 차단할 수 있으며, 그런 경우 회원님께 알려 드리지 않습니다."
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Be kind and keep it about volunteering. The member can report a message or block you, and you will not be told if they do."
+msgstr "예의를 지키고 봉사 활동에 관한 내용으로 작성해 주세요. 회원은 메시지를 신고하거나 회원님을 차단할 수 있으며, 그런 경우 회원님께 알려 드리지 않습니다."
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Send message"
+msgstr "메시지 보내기"
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Save as draft"
+msgstr "임시 저장"
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Back to messages"
+msgstr "메시지 목록으로 돌아가기"
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Write to %(name)s"
+msgstr "%(name)s님에게 쓰기"
+
+#: apps/messaging/templates/messaging/compose.html
+msgid "Plain text, at most %(count)s characters. Do not add anyone's contact details."
+msgstr "일반 텍스트로 최대 %(count)s자까지 입력할 수 있습니다. 누구의 연락처도 입력하지 마십시오."
+
+#: apps/messaging/templates/messaging/conversation.html
+msgid "Conversation"
+msgstr "대화"
+
+#: apps/messaging/templates/messaging/conversation.html
+msgid "Messages in this conversation"
+msgstr "이 대화의 메시지"
+
+#: apps/messaging/templates/messaging/conversation.html
+msgid "No messages yet. Write the first one below."
+msgstr "아직 메시지가 없습니다. 아래에 첫 메시지를 작성해 주세요."
+
+#: apps/messaging/templates/messaging/conversation.html
+msgid "You blocked this member, so you cannot write to them here."
+msgstr "이 회원을 차단하셨으므로 여기에서는 메시지를 보낼 수 없습니다."
+
+#: apps/messaging/templates/messaging/conversation.html
+msgid "Your reply"
+msgstr "회원님의 답장"
+
+#: apps/messaging/templates/messaging/conversation.html
+msgid "Send"
+msgstr "보내기"
+
+#: apps/messaging/templates/messaging/conversation.html
+msgid "Conversation with %(name)s"
+msgstr "%(name)s님과의 대화"
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Message"
+msgstr "메시지"
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Message you sent"
+msgstr "보낸 메시지"
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Open the conversation"
+msgstr "대화 열기"
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Report this message"
+msgstr "이 메시지 신고"
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Send report"
+msgstr "신고 보내기"
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Blocking is private: this member is not told, and their messages simply stop reaching you."
+msgstr "차단은 비공개입니다. 이 회원에게 알리지 않으며, 이 회원의 메시지는 회원님에게 더 이상 전달되지 않습니다."
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Message from %(name)s"
+msgstr "%(name)s님이 보낸 메시지"
+
+#: apps/messaging/templates/messaging/detail.html
+msgid "Written to %(name)s"
+msgstr "%(name)s님에게 보낸 메시지"
+
+#: apps/messaging/templates/messaging/list.html
+msgid "To a member"
+msgstr "회원에게"
+
+#: apps/messaging/templates/messaging/list.html
+msgid "No messages yet."
+msgstr "아직 메시지가 없습니다."
+
+#: apps/messaging/templates/messaging/list.html
+msgid "You have not sent a message yet."
+msgstr "아직 보낸 메시지가 없습니다."
+
+#: apps/messaging/templates/messaging/list.html
+msgid "to %(name)s"
+msgstr "%(name)s님에게"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Message reports"
+msgstr "메시지 신고"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Staff"
+msgstr "직원"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Open reports, oldest first. Hiding a member's sending holds every message they sent, from every recipient, the ones already sent and the ones to come. The sender sees no difference, and nothing is deleted."
+msgstr "미처리 신고를 오래된 순으로 표시합니다. 회원의 발신을 숨기면 그 회원이 보낸 모든 메시지가 보류되며, 이미 보낸 메시지와 앞으로 보낼 메시지 모두 해당합니다. 발신자에게는 차이가 보이지 않으며, 아무것도 삭제되지 않습니다."
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Open reports"
+msgstr "미처리 신고"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Reported message"
+msgstr "신고된 메시지"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Sender"
+msgstr "발신자"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "The account was deleted."
+msgstr "계정이 삭제되었습니다."
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Reported by"
+msgstr "신고한 사람"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Reported on"
+msgstr "신고일"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Sending is hidden"
+msgstr "발신이 숨겨짐"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Hide this member's sending"
+msgstr "이 회원의 발신 숨기기"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Reviewed, no action"
+msgstr "검토 완료, 조치 없음"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "No open reports."
+msgstr "미처리 신고가 없습니다."
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Hidden members"
+msgstr "숨겨진 회원"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "Show sending again"
+msgstr "발신 다시 표시"
+
+#: apps/messaging/templates/messaging/staff.html
+msgid "No member's sending is hidden."
+msgstr "숨겨진 발신이 없습니다."
+
+#: apps/messaging/views.py
+msgid "Your draft is saved."
+msgstr "임시 저장되었습니다."
+
+#: apps/messaging/views.py
+msgid "You have sent the most messages we take in one day. Your words are kept as a draft; please try again tomorrow."
+msgstr "오늘 보낼 수 있는 메시지 수를 모두 사용하셨습니다. 작성하신 내용은 임시 저장으로 보관됩니다. 내일 다시 시도해 주세요."
+
+#: apps/messaging/views.py
+msgid "Your message was sent."
+msgstr "메시지를 보냈습니다."
+
+#: apps/messaging/views.py
+msgid "Your message is waiting. This nonprofit has not joined yet; when it does, its team will be able to read it."
+msgstr "메시지가 대기 중입니다. 이 단체는 아직 가입하지 않았습니다. 가입하면 단체 팀이 메시지를 읽을 수 있습니다."
+
+#: apps/messaging/views.py
+msgid "Your message was sent to the team of this nonprofit."
+msgstr "메시지를 이 단체의 팀에 보냈습니다."
+
+#: apps/messaging/views.py
+msgid "Thank you. Our team reads the reports we receive."
+msgstr "감사합니다. 저희 팀은 접수된 신고를 검토합니다."
+
+#: apps/messaging/views.py
+msgid "Done. You will not receive messages from this member again."
+msgstr "완료되었습니다. 이 회원에게서 더 이상 메시지를 받지 않습니다."
+
+#: apps/messaging/views.py
+msgid "Done. This member can write to you again."
+msgstr "완료되었습니다. 이 회원은 다시 회원님에게 메시지를 쓸 수 있습니다."
+
+#: data/messaging.json
+msgid "Harassment or threats"
+msgstr "괴롭힘 또는 협박"
+
+#: data/messaging.json
+msgid "Hateful, offensive or violent"
+msgstr "증오, 모욕 또는 폭력적인 내용"
+
+#: data/messaging.json
+msgid "Sexual or graphic content"
+msgstr "성적이거나 노골적인 내용"
+
+#: data/messaging.json
+msgid "Spam or advertising"
+msgstr "스팸 또는 광고"
+
+#: data/messaging.json
+msgid "Something else"
+msgstr "기타"

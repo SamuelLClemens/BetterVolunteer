@@ -1,0 +1,382 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/measures/catalogue.py
+msgid "North star"
+msgstr "Північна зірка"
+
+#: apps/measures/catalogue.py
+msgid "Supply"
+msgstr "Пропозиція"
+
+#: apps/measures/catalogue.py
+msgid "Find and show-up"
+msgstr "Пошук і прихід"
+
+#: apps/measures/catalogue.py
+msgid "Belonging and nonprofits"
+msgstr "Приналежність і неприбуткові організації"
+
+#: apps/measures/catalogue.py
+msgid "Businesses"
+msgstr "Бізнеси"
+
+#: apps/measures/catalogue.py
+msgid "Success measures per city (docs/VISION.md section 14)"
+msgstr "Показники успіху за містами (docs/VISION.md, розділ 14)"
+
+#: apps/measures/catalogue.py
+msgid "Verified volunteer hours, last full month"
+msgstr "Підтверджені години волонтерства, останній повний місяць"
+
+#: apps/measures/catalogue.py
+msgid "Verified hours a team confirmed, by the place of the day (its city, else its nonprofit's city). Only verified hours count."
+msgstr "Підтверджені години, які команда підтвердила за місцем дня (за його містом, інакше за містом неприбуткової організації). Зараховуються лише підтверджені години."
+
+#: apps/measures/catalogue.py
+msgid "Upcoming opportunities, next {days} days"
+msgstr "Найближчі можливості, наступні {days} днів"
+
+#: apps/measures/catalogue.py
+msgid "Days and ongoing roles of approved nonprofits that start within {days} days, by the place of the day. Remote days are in no metro."
+msgstr "Дні та постійні ролі схвалених неприбуткових організацій, що починаються протягом {days} днів, за місцем дня. Дистанційні дні не належать до жодного міста."
+
+#: apps/measures/catalogue.py
+msgid "Nonprofits posting"
+msgstr "Неприбуткові організації, що публікують"
+
+#: apps/measures/catalogue.py
+msgid "Approved nonprofits with an opportunity within the same {days} days."
+msgstr "Схвалені неприбуткові організації з можливістю протягом тих самих {days} днів."
+
+#: apps/measures/catalogue.py
+msgid "Median time to post"
+msgstr "Медіанний час публікації"
+
+#: apps/measures/catalogue.py
+msgid "Not stored: the moment a posting was started is not kept, only the moment it was saved."
+msgstr "Не зберігається: момент початку публікації не фіксується, лише момент збереження."
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: under {value} minutes"
+msgstr "Чернеткова ціль: менше {value} хвилин"
+
+#: apps/measures/catalogue.py
+msgid "Searches that end in a sign-up"
+msgstr "Пошуки, що завершуються записом"
+
+#: apps/measures/catalogue.py
+msgid "Not stored: Find keeps no record of a search, by design."
+msgstr "Не зберігається: Пошук за задумом не веде журнал пошуків."
+
+#: apps/measures/catalogue.py
+msgid "Show-up rate"
+msgstr "Частка тих, хто прийшов"
+
+#: apps/measures/catalogue.py
+msgid "Sign-ups for days that ended in the last 90 days, and the share of them with verified hours on that day."
+msgstr "Записи на дні, що завершилися за останні 90 днів, і частка з них, у яких є підтверджені години за той день."
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: {value}"
+msgstr "Чернеткова ціль: {value}"
+
+#: apps/measures/catalogue.py
+msgid "Second verified day within 60 days"
+msgstr "Другий підтверджений день протягом 60 днів"
+
+#: apps/measures/catalogue.py
+msgid "First-timers whose first verified day fell 60 to 150 days ago, and the share with a second verified day within 60 days of it."
+msgstr "Новачки, чий перший підтверджений день припав на 60–150 днів тому, і частка з другим підтвердженим днем протягом 60 днів від нього."
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: {value} of first-timers"
+msgstr "Чернеткова ціль: {value} від новачків"
+
+#: apps/measures/catalogue.py
+msgid "Verified days done with a connection or crew member"
+msgstr "Підтверджені дні з контактом або членом екіпажу"
+
+#: apps/measures/catalogue.py
+msgid "Not stored: no record says who came to a day together, and crews (SO1) are still to come."
+msgstr "Не зберігається: жоден запис не вказує, хто разом прийшов на день; екіпажі (SO1) ще в роботі."
+
+#: apps/measures/catalogue.py
+msgid "Share of spots filled"
+msgstr "Частка заповнених місць"
+
+#: apps/measures/catalogue.py
+msgid "Sign-ups over spots, for days that ended in the last 90 days and have a set number of spots: the day's limit, or the limits of all its roles."
+msgstr "Записи на місця, поділені на кількість місць, для днів, що завершилися за останні 90 днів і мають задану кількість місць: ліміт дня або ліміти всіх його ролей."
+
+#: apps/measures/catalogue.py
+msgid "Redemptions, last full month"
+msgstr "Погашення за останній повний місяць"
+
+#: apps/measures/catalogue.py
+msgid "Cards scanned at the metro's pledged businesses in the last full calendar month."
+msgstr "Картки, відскановані в забезпечених зобов’язаннями бізнесах міста за останній повний календарний місяць."
+
+#: apps/measures/catalogue.py
+msgid "Repeat-redemption rate"
+msgstr "Частка повторних погашень"
+
+#: apps/measures/catalogue.py
+msgid "Members who scanned at a pledged business in the last 90 days, and the share of them who scanned more than once."
+msgstr "Учасники, які сканували в забезпеченому зобов’язанням бізнесі за останні 90 днів, і частка з них, що сканували більше одного разу."
+
+#: apps/measures/catalogue.py
+msgid "Claimed nonprofits"
+msgstr "Заявлені неприбуткові організації"
+
+#: apps/measures/catalogue.py
+msgid "Approved nonprofits now."
+msgstr "Схвалені неприбуткові організації на цей момент."
+
+#: apps/measures/catalogue.py
+msgid "Pledged businesses"
+msgstr "Бізнеси із зобов’язаннями"
+
+#: apps/measures/catalogue.py
+msgid "Businesses with a pledge that has not ended, now."
+msgstr "Бізнеси із зобов’язанням, що ще не закінчилося, на цей момент."
+
+#: apps/measures/catalogue.py
+msgid "Active members"
+msgstr "Активні учасники"
+
+#: apps/measures/catalogue.py
+msgid "Members who gave this city and have eight verified hours in the last 365 days, now."
+msgstr "Учасники, які віддали години в цьому місті та мають вісім підтверджених годин за останні 365 днів, на цей момент."
+
+#: apps/measures/catalogue.py
+msgid "Hours verified automatically"
+msgstr "Години, підтверджені автоматично"
+
+#: apps/measures/catalogue.py
+msgid "Verified entries of the last 90 days that a check-in rule verified, as a share of all verified entries of that period."
+msgstr "Підтверджені записи за останні 90 днів, які підтвердило правило відмітки, як частка від усіх підтверджених записів цього періоду."
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: at least {value}"
+msgstr "Чернеткова ціль: щонайменше {value}"
+
+#: apps/measures/catalogue.py
+msgid "Median verification time"
+msgstr "Медіанний час перевірки"
+
+#: apps/measures/catalogue.py
+msgid "Verified entries of the last 90 days, from submission to decision. The median is shown only as under or not under the target."
+msgstr "Підтверджені записи за останні 90 днів, від подання до рішення. Медіана показується лише як «менше» або «не менше» за ціллю."
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: under {value} hours"
+msgstr "Чернеткова ціль: менше {value} годин"
+
+#: apps/measures/catalogue.py
+msgid "Active members who claim or donate a benefit each month"
+msgstr "Активні учасники, які щомісяця отримують або жертвують пільгу"
+
+#: apps/measures/catalogue.py
+msgid "Not stored: a benefit choice keeps only its last change, not a monthly history."
+msgstr "Не зберігається: вибір пільги зберігає лише останню зміну, а не місячну історію."
+
+#: apps/measures/catalogue.py
+msgid "Fraud flags, share of hours"
+msgstr "Позначки шахрайства, частка годин"
+
+#: apps/measures/catalogue.py
+msgid "Entries of the last 90 days that a check-in rule flagged for review, as a share of all entries of that period."
+msgstr "Записи за останні 90 днів, які правило відмітки позначило для перевірки, як частка від усіх записів цього періоду."
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: under {value}"
+msgstr "Чернеткова ціль: менше {value}"
+
+#: apps/measures/catalogue.py
+msgid "P1 and P2 members interviewed"
+msgstr "Інтерв’ю з учасниками P1 і P2"
+
+#: apps/measures/catalogue.py
+msgid "Not stored: interviews are not kept in the app."
+msgstr "Не зберігається: інтерв’ю в застосунку не ведуться."
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: at least {value} of each"
+msgstr "Чернеткова ціль: щонайменше {value} з кожної групи"
+
+#: apps/measures/impact.py
+msgid "Verified volunteer hours"
+msgstr "Підтверджені години волонтерства"
+
+#: apps/measures/impact.py
+msgid "%(hours)s of them in the last full month"
+msgstr "З них %(hours)s за останній повний місяць"
+
+#: apps/measures/impact.py
+msgid "Volunteer days done"
+msgstr "Виконані дні волонтерства"
+
+#: apps/measures/impact.py
+msgid "Nonprofits"
+msgstr "Некомерційні організації"
+
+#: apps/measures/impact.py
+msgid "Benefits members have used"
+msgstr "Пільги, якими скористалися учасники"
+
+#: apps/measures/impact.py
+msgid "Benefits donated to the Community Pool"
+msgstr "Пільги, пожертвувані до Спільного фонду"
+
+#: apps/measures/rules.py
+msgid "Fewer than 10"
+msgstr "Менше 10"
+
+#: apps/measures/rules.py
+msgid "Not measured"
+msgstr "Не вимірюється"
+
+#: apps/measures/rules.py
+msgid "No DRAFT target in section 13 yet"
+msgstr "Чернеткової цілі в розділі 13 ще немає"
+
+#: apps/measures/rules.py
+msgid "under {hours} hours"
+msgstr "менше {hours} годин"
+
+#: apps/measures/rules.py
+msgid "{hours} hours or more"
+msgstr "{hours} годин або більше"
+
+#: apps/measures/services.py
+msgid "United States"
+msgstr "Сполучені Штати"
+
+#: apps/measures/services.py
+msgid "Israel"
+msgstr "Ізраїль"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Impact"
+msgstr "Внесок"
+
+#: apps/measures/templates/measures/impact.html
+msgid "What volunteers have done together on Better Volunteer: verified hours, days, nonprofits and benefits shared."
+msgstr "Що волонтери зробили разом на Better Volunteer: підтверджені години, дні, неприбуткові організації та пільги, якими поділилися."
+
+#: apps/measures/templates/measures/impact.html
+msgid "What volunteers have done together"
+msgstr "Що зробили волонтери разом"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Every hour on this page was given by a real person and confirmed by a nonprofit's team. Here is what it adds up to so far."
+msgstr "Кожну годину на цій сторінці віддала реальна людина, а команда неприбуткової організації її підтвердила. Ось до чого це вже складається."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Better Volunteer is just starting here. Totals appear once there are enough verified hours to show them without pointing at anyone."
+msgstr "Better Volunteer тут лише починає. Підсумки з’являться, коли буде достатньо підтверджених годин, щоб показати їх, не вказуючи на жодну людину."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Be among the first volunteers"
+msgstr "Станьте одним із перших волонтерів"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Only verified hours count. We never show a number under 10, to protect the people behind it. Totals refresh about every ten minutes, and each country is counted separately."
+msgstr "Зараховуються лише підтверджені години. Ми ніколи не показуємо число менше 10, щоб захистити людей за ним. Підсумки оновлюються приблизно кожні десять хвилин, і кожна країна рахується окремо."
+
+#: apps/measures/templates/measures/impact.html
+msgid "How it works"
+msgstr "Як це працює"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Volunteers give their time"
+msgstr "Волонтери віддають свій час"
+
+#: apps/measures/templates/measures/impact.html
+msgid "People find a day near them, show up and log their hours. The nonprofit's team confirms each one by location, QR code or in person."
+msgstr "Люди знаходять день поблизу, приходять і записують свої години. Команда неприбуткової організації підтверджує кожен запис за місцем, QR-кодом або особисто."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Hours become levels"
+msgstr "Години стають рівнями"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Verified hours carry a volunteer up 20 levels. Nothing else counts, so you can trust the numbers on this page."
+msgstr "Підтверджені години ведуть волонтера через 20 рівнів. Нічого іншого не враховується, тож цифрам на цій сторінці можна довіряти."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Businesses give back"
+msgstr "Бізнеси віддають назад"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Local businesses thank active volunteers with a discount at the counter."
+msgstr "Місцеві бізнеси дякують активним волонтерам знижкою біля каси."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Our partners"
+msgstr "Наші партнери"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Approved nonprofits whose teams verify volunteer hours."
+msgstr "Схвалені неприбуткові організації, команди яких підтверджують години волонтерів."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Businesses that took the pledge and thank volunteers with a discount."
+msgstr "Бізнеси, що підписали зобов’язання і дякують волонтерам знижкою."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Donate"
+msgstr "Пожертвувати"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Your gift helps us connect volunteers with the nonprofits that need them. You give on a separate payment page, so this site never sees your card or bank details."
+msgstr "Ваш внесок допомагає нам з’єднувати волонтерів з організаціями, які їх потребують. Ви платите на окремій сторінці оплати, тож цей сайт ніколи не бачить ваші дані картки чи банку."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Better Volunteer makes no promise about tax treatment. Benefits and donations of benefits are not tax receipts."
+msgstr "Better Volunteer не дає жодних обіцянок щодо оподаткування. Переваги та пожертвування переваг не є податковими квитанціями."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Gifts of money are taken only through the Donate button on this page."
+msgstr "Грошові внески приймаються лише через кнопку «Пожертвувати» на цій сторінці."
+
+#: apps/measures/templates/measures/impact.html
+msgid "Totals in %(country_name)s"
+msgstr "Підсумки у %(country_name)s"
+
+#: apps/measures/templates/measures/staff.html
+msgid "Measures"
+msgstr "Показники"
+
+#: apps/measures/templates/measures/staff.html
+msgid "Staff only: the measures of Better Volunteer for each launch metro."
+msgstr "Лише для персоналу: показники Better Volunteer для кожного міста запуску."
+
+#: apps/measures/templates/measures/staff.html
+msgid "The north star and the measures of section 13 for each launch metro, counted from rows already stored. Staff only."
+msgstr "Північна зірка та показники розділу 13 для кожного міста запуску, підраховані з рядків, які вже зберігаються. Лише для персоналу."
+
+#: apps/measures/templates/measures/staff.html
+msgid "Measure and DRAFT target"
+msgstr "Показник і чернеткова ціль"
+
+#: apps/measures/templates/measures/staff.html
+msgid "No launch metro is confirmed for this country yet (launch_metros in data/supply.json)."
+msgstr "Для цієї країни ще не підтверджено жодного стартового міста (launch_metros у data/supply.json)."
+
+#: apps/measures/templates/measures/staff.html
+msgid "Measures not measured yet"
+msgstr "Показники ще не виміряно"
+
+#: apps/measures/templates/measures/staff.html
+msgid "No figure is estimated for these. Each one needs data the app does not store yet."
+msgstr "Для них не наведено жодної оцінки. Кожному потрібні дані, які застосунок поки що не зберігає."
+
+#: apps/measures/templates/measures/staff.html
+msgid "Counted on %(day)s. A count under ten reads \"Fewer than 10\"; a measure without stored data reads \"Not measured\". Each country is its own table."
+msgstr "Підраховано %(day)s. Значення менше десяти позначається як «Менше 10», показник без збережених даних як «Не виміряно». Кожна країна має власну таблицю."

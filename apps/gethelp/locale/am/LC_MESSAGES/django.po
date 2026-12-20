@@ -1,0 +1,536 @@
+#
+msgid ""
+msgstr ""
+"Language: am\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/gethelp/forms.py
+msgid "What it helps with"
+msgstr "ምን እንደሚረዳ"
+
+#: apps/gethelp/forms.py
+msgid "Name of the service"
+msgstr "የአገልግሎቱ ስም"
+
+#: apps/gethelp/forms.py
+msgid "For example: Weekly food pantry."
+msgstr "ለምሳሌ፡ ሳምንታዊ የምግብ ማከማቻ።"
+
+#: apps/gethelp/forms.py
+msgid "What it offers"
+msgstr "ምን ይሰጣል"
+
+#: apps/gethelp/forms.py
+msgid "Two or three plain sentences."
+msgstr "ሁለት ወይም ሦስት ቀላል ዓረፍተ ነገሮች።"
+
+#: apps/gethelp/forms.py
+msgid "Who can use it"
+msgstr "ማን ሊጠቀምበት ይችላል"
+
+#: apps/gethelp/forms.py
+msgid "For example: Anyone who lives in the county."
+msgstr "ለምሳሌ፡ በካውንቲው የሚኖር ማንኛውም ሰው።"
+
+#: apps/gethelp/forms.py
+msgid "Languages the service is offered in"
+msgstr "አገልግሎቱ የሚሰጥባቸው ቋንቋዎች"
+
+#: apps/gethelp/forms.py
+msgid "Accessibility"
+msgstr "ተደራሽነት"
+
+#: apps/gethelp/forms.py
+msgid "Phone number"
+msgstr "ስልክ ቁጥር"
+
+#: apps/gethelp/forms.py
+msgid "With the area code."
+msgstr "የአካባቢ ኮዱን ጨምሮ።"
+
+#: apps/gethelp/forms.py
+msgid "Email address"
+msgstr "ኢሜይል አድራሻ"
+
+#: apps/gethelp/forms.py
+msgid "Web page of the service"
+msgstr "የአገልግሎቱ ድረ ገጽ"
+
+#: apps/gethelp/forms.py
+msgid "Starts with https://"
+msgstr "በ https:// ይጀምራል"
+
+#: apps/gethelp/forms.py
+msgid "Hours and how to come"
+msgstr "ሰዓቶችና እንዴት መምጣት እንደሚቻል"
+
+#: apps/gethelp/forms.py
+msgid "A few words, for example: Tuesdays 9 to 12, no appointment."
+msgstr "ጥቂት ቃላት፣ ለምሳሌ፡ ማክሰኞ ከ9 እስከ 12፣ ቀጠሮ አያስፈልግም።"
+
+#: apps/gethelp/forms.py
+msgid "Choose one"
+msgstr "አንዱን ይምረጡ"
+
+#: apps/gethelp/listing.py
+msgid "From the nonprofit's public sources, not checked by Better Volunteer."
+msgstr "ከመንግሥታዊ ያልሆነው ድርጅት የሕዝብ ምንጮች የተወሰደ፣ በBetter Volunteer ያልተረጋገጠ።"
+
+#: apps/gethelp/listing.py
+msgid "Listed by the nonprofit, not checked by Better Volunteer."
+msgstr "በመንግሥታዊ ያልሆነው ድርጅት የተዘረዘረ፣ በBetter Volunteer ያልተረጋገጠ።"
+
+#: apps/gethelp/listing.py
+msgid "Not updated for a long time. Check before you go."
+msgstr "ለረጅም ጊዜ አልተዘመነም። ከመሄድዎ በፊት ያረጋግጡ።"
+
+#: apps/gethelp/manageviews.py
+msgid "Your service is saved."
+msgstr "አገልግሎትዎ ተቀምጧል።"
+
+#: apps/gethelp/manageviews.py
+msgid "The service was removed."
+msgstr "አገልግሎቱ ተወግዷል።"
+
+#: apps/gethelp/models.py
+msgid "Listed by the nonprofit"
+msgstr "በለጋሽ ድርጅቱ የተዘረዘረ"
+
+#: apps/gethelp/models.py
+msgid "From its public sources"
+msgstr "ከይፋዊ ምንጮቹ የተገኘ"
+
+#: apps/gethelp/models.py
+msgid "Use a need from the list in data/gethelp.json."
+msgstr "ከ data/gethelp.json ዝርዝር ውስጥ ፍላጎት ይምረጡ።"
+
+#: apps/gethelp/models.py
+msgid "Use only the language keys of data/gethelp.json."
+msgstr "የ data/gethelp.json የቋንቋ ቁልፎችን ብቻ ይጠቀሙ።"
+
+#: apps/gethelp/models.py
+msgid "Use only the accessibility keys of data/gethelp.json."
+msgstr "የ data/gethelp.json የተደራሽነት ቁልፎችን ብቻ ይጠቀሙ።"
+
+#: apps/gethelp/models.py
+msgid "Add the address of the public source."
+msgstr "የይፋዊ ምንጩን አድራሻ ያክሉ።"
+
+#: apps/gethelp/services.py
+msgid "Use at most %(n)s characters."
+msgstr "ቢበዛ %(n)s ቁምፊዎችን ይጠቀሙ።"
+
+#: apps/gethelp/services.py
+msgid "Choose what the service helps with."
+msgstr "አገልግሎቱ ለምን እንደሚረዳ ይምረጡ።"
+
+#: apps/gethelp/services.py
+msgid "Give the service a name."
+msgstr "ለአገልግሎቱ ስም ይስጡ።"
+
+#: apps/gethelp/services.py
+msgid "Say what the service offers."
+msgstr "አገልግሎቱ ምን እንደሚሰጥ ይግለጹ።"
+
+#: apps/gethelp/services.py
+msgid "Choose languages from the list."
+msgstr "ቋንቋዎችን ከዝርዝሩ ይምረጡ።"
+
+#: apps/gethelp/services.py
+msgid "Choose accessibility marks from the list."
+msgstr "የተደራሽነት ምልክቶችን ከዝርዝሩ ይምረጡ።"
+
+#: apps/gethelp/services.py
+msgid "Write a full phone number, with the area code."
+msgstr "የአካባቢ ኮድን ጨምሮ ሙሉ የስልክ ቁጥር ይጻፉ።"
+
+#: apps/gethelp/services.py
+msgid "Write an email address that a person reads."
+msgstr "ሰው የሚያነበው የኢሜይል አድራሻ ይጻፉ።"
+
+#: apps/gethelp/services.py
+msgid "Write the address of a web page, for example https://example.org/help"
+msgstr "የድረ-ገጽ አድራሻ ይጻፉ፣ ለምሳሌ https://example.org/help"
+
+#: apps/gethelp/services.py
+msgid "Add at least one way to reach you: a phone number, an email address, a web page or a few words."
+msgstr "ቢያንስ አንድ የመገናኛ መንገድ ያክሉ፡ የስልክ ቁጥር፣ የኢሜይል አድራሻ፣ የድረ-ገጽ አድራሻ ወይም ጥቂት ቃላት።"
+
+#: apps/gethelp/services.py
+msgid "Services cannot be listed on this page."
+msgstr "አገልግሎቶች በዚህ ገጽ ላይ መዘርዘር አይችሉም።"
+
+#: apps/gethelp/services.py
+msgid "You can list services once your nonprofit is approved."
+msgstr "ድርጅትዎ ከጸደቀ በኋላ አገልግሎቶችን መዘርዘር ይችላሉ።"
+
+#: apps/gethelp/services.py
+msgid "Only an owner or an admin can change the services."
+msgstr "አገልግሎቶችን መቀየር የሚችሉት ባለቤት ወይም አስተዳዳሪ ብቻ ነው።"
+
+#: apps/gethelp/services.py
+msgid "You already list a service with this name."
+msgstr "ይህ ስም ያለው አገልግሎት አስቀድመው ዘርዝረዋል።"
+
+#: apps/gethelp/services.py
+msgid "You can list up to %(n)s services. Remove one to add another."
+msgstr "እስከ %(n)s አገልግሎቶች መዘርዘር ይችላሉ። ሌላ ለመጨመር አንዱን ያስወግዱ።"
+
+#: apps/gethelp/services.py
+msgid "That service is not on your list."
+msgstr "ያ አገልግሎት በዝርዝርዎ ውስጥ የለም።"
+
+#: apps/gethelp/templates/gethelp/_crisis.html
+msgid "In a crisis, talk to someone now"
+msgstr "በቀውስ ጊዜ አሁኑኑ ከአንድ ሰው ጋር ይነጋገሩ"
+
+#: apps/gethelp/templates/gethelp/_crisis.html
+msgid "If someone is in immediate danger, call your local emergency number."
+msgstr "አንድ ሰው ወዲያውኑ አደጋ ላይ ከሆነ የአካባቢዎን የአደጋ ጊዜ ቁጥር ይደውሉ።"
+
+#: apps/gethelp/templates/gethelp/_dash_link.html
+msgid "List your services"
+msgstr "አገልግሎቶችዎን ይዘርዝሩ"
+
+#: apps/gethelp/templates/gethelp/_dash_link.html
+msgid "Services you list: %(total)s"
+msgstr "የዘረዘሯቸው አገልግሎቶች፡ %(total)s"
+
+#: apps/gethelp/templates/gethelp/_footer_link.html
+msgid "Get help"
+msgstr "እርዳታ ያግኙ"
+
+#: apps/gethelp/templates/gethelp/_listing.html
+msgid "Languages"
+msgstr "ቋንቋዎች"
+
+#: apps/gethelp/templates/gethelp/_listing.html
+msgid "How to reach them"
+msgstr "እንዴት እንደሚደርሱባቸው"
+
+#: apps/gethelp/templates/gethelp/_listing.html
+msgid "Source"
+msgstr "ምንጭ"
+
+#: apps/gethelp/templates/gethelp/_listing.html
+msgid "Last updated %(day)s."
+msgstr "መጨረሻ የተዘመነው %(day)s።"
+
+#: apps/gethelp/templates/gethelp/_services.html
+msgid "Services"
+msgstr "አገልግሎቶች"
+
+#: apps/gethelp/templates/gethelp/_services.html
+msgid "This nonprofit lists these in its own words. Better Volunteer does not check them, so call before you go."
+msgstr "ይህ ለጋሽ ድርጅት እነዚህን በራሱ አገላለጽ ዘርዝሯል። Better Volunteer አያረጋግጣቸውም፣ ስለዚህ ከመሄድዎ በፊት ይደውሉ።"
+
+#: apps/gethelp/templates/gethelp/_services.html
+msgid "Look for other help near you"
+msgstr "በአቅራቢያዎ ሌሎች እርዳታዎችን ይፈልጉ"
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "Change a service"
+msgstr "አገልግሎት ይቀይሩ"
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "List a service"
+msgstr "አገልግሎት ይዘርዝሩ"
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "Back to your services"
+msgstr "ወደ አገልግሎቶችዎ ይመለሱ"
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "Write only what you want the public to read, in your own words. Never type a confidential address, such as a shelter's: say how people reach you instead."
+msgstr "ህዝብ እንዲያነብ የሚፈልጉትን ብቻ በራስዎ አገላለጽ ይጻፉ። እንደ መጠለያ ያለ ሚስጥራዊ አድራሻ ፈጽሞ አይጻፉ፤ ይልቁንስ ሰዎች እንዴት እንደሚያገኙዎት ይግለጹ።"
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "Save"
+msgstr "አስቀምጥ"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Services you list"
+msgstr "የዘረዘሯቸው አገልግሎቶች"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Back to the dashboard"
+msgstr "ወደ ዳሽቦርድ ተመለስ"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "See how your public page looks"
+msgstr "ይፋዊ ገጽዎ እንዴት እንደሚታይ ይመልከቱ"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "People read these on your public page. Write them in your own words: Better Volunteer does not check them and says so beside each one."
+msgstr "ሰዎች እነዚህን በይፋዊ ገጽዎ ላይ ያነባሉ። በራስዎ አገላለጽ ይጻፉ፡ Better Volunteer አያረጋግጣቸውም፤ ይህንንም ከእያንዳንዳቸው ጎን ይገልጻል።"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "They also appear in the Get help search."
+msgstr "እንዲሁም በእርዳታ ያግኙ ፍለጋ ውስጥ ይታያሉ።"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Staff copied this from your public sources. Change it to make it your own words."
+msgstr "ሰራተኞቹ ይህንን ከይፋዊ ምንጮችዎ ቀድተውታል። በራስዎ አገላለጽ እንዲሆን ይቀይሩት።"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Staff hid it: the public does not see it."
+msgstr "ሰራተኞቹ ደብቀውታል፡ ህዝቡ አያየውም።"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Change"
+msgstr "ቀይር"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Remove"
+msgstr "አስወግድ"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "No service is listed yet"
+msgstr "እስካሁን ምንም አገልግሎት አልተዘረዘረም"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Say what your nonprofit offers, who can use it and how to reach you."
+msgstr "ድርጅትዎ የሚሰጠውን፣ ማን ሊጠቀምበት እንደሚችል እና እንዴት እንደሚያገኙዎት ይግለጹ።"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Only owners and admins can change the services."
+msgstr "አገልግሎቶችን መቀየር የሚችሉት ባለቤቶችና አስተዳዳሪዎች ብቻ ናቸው።"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "You can list up to %(limit)s services."
+msgstr "እስከ %(limit)s አገልግሎቶች መዘርዘር ይችላሉ።"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Services that nonprofits list near you: food, housing, health care, legal help and more. Call before you go."
+msgstr "ለጋሽ ድርጅቶች በአቅራቢያዎ የሚዘረዝሩት አገልግሎቶች፡ ምግብ፣ መኖሪያ፣ የጤና አገልግሎት፣ የሕግ ድጋፍና ሌሎችም። ከመሄድዎ በፊት ይደውሉ።"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Find services that nonprofits list near you. They write their own listings and Better Volunteer does not check them, so call before you go."
+msgstr "ለጋሽ ድርጅቶች በአቅራቢያዎ የሚዘረዝሯቸውን አገልግሎቶች ያግኙ። የራሳቸውን ዝርዝር ይጽፋሉ፤ Better Volunteer አያረጋግጣቸውም፣ ስለዚህ ከመሄድዎ በፊት ይደውሉ።"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "What do you need help with?"
+msgstr "በምን ዓይነት እርዳታ ይፈልጋሉ?"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Anything"
+msgstr "ማንኛውም"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Where?"
+msgstr "የት?"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "All areas"
+msgstr "ሁሉም አካባቢዎች"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Language and accessibility"
+msgstr "ቋንቋ እና ተደራሽነት"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Language"
+msgstr "ቋንቋ"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Any language"
+msgstr "ማንኛውም ቋንቋ"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Show services"
+msgstr "አገልግሎቶችን አሳይ"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Other places"
+msgstr "ሌሎች ቦታዎች"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "No service is listed for this yet"
+msgstr "ለዚህ እስካሁን ምንም አገልግሎት አልተዘረዘረም"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Try another need or area, or leave the language and accessibility open."
+msgstr "ሌላ ፍላጎት ወይም አካባቢ ይሞክሩ፤ ወይም የቋንቋና የተደራሽነት ምርጫውን ክፍት ይተዉት።"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Choose what you need to see the services nonprofits list near you."
+msgstr "ለጋሽ ድርጅቶች በአቅራቢያዎ የዘረዘሯቸውን አገልግሎቶች ለማየት የሚፈልጉትን ይምረጡ።"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "%(total)s service is listed."
+msgid_plural "%(total)s services are listed."
+msgstr[0] "%(total)s አገልግሎት ተዘርዝሯል።"
+msgstr[1] "%(total)s አገልግሎቶች ተዘርዝረዋል።"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Showing the first %(shown)s. Choose a need, an area or a language to narrow the list."
+msgstr "የመጀመሪያዎቹን %(shown)s እያሳየን ነው። ዝርዝሩን ለማጥበብ ፍላጎት፣ አካባቢ ወይም ቋንቋ ይምረጡ።"
+
+#: data/gethelp.json
+msgid "Food"
+msgstr "ምግብ"
+
+#: data/gethelp.json
+msgid "Housing and shelter"
+msgstr "መኖሪያና መጠለያ"
+
+#: data/gethelp.json
+msgid "Health care"
+msgstr "የጤና አገልግሎት"
+
+#: data/gethelp.json
+msgid "Mental health and counselling"
+msgstr "የአእምሮ ጤናና ምክር"
+
+#: data/gethelp.json
+msgid "Legal help"
+msgstr "የሕግ ድጋፍ"
+
+#: data/gethelp.json
+msgid "Money, bills and benefits"
+msgstr "ገንዘብ፣ ክፍያዎችና ጥቅማ ጥቅሞች"
+
+#: data/gethelp.json
+msgid "Jobs and training"
+msgstr "ሥራና ሥልጠና"
+
+#: data/gethelp.json
+msgid "Children and families"
+msgstr "ልጆችና ቤተሰቦች"
+
+#: data/gethelp.json
+msgid "Older adults"
+msgstr "አረጋውያን"
+
+#: data/gethelp.json
+msgid "Disability support"
+msgstr "የአካል ጉዳተኞች ድጋፍ"
+
+#: data/gethelp.json
+msgid "Newcomers and refugees"
+msgstr "አዲስ መጪዎችና ስደተኞች"
+
+#: data/gethelp.json
+msgid "Safety and abuse"
+msgstr "ደህንነትና ጥቃት"
+
+#: data/gethelp.json
+msgid "Learning and school help"
+msgstr "ትምህርትና የትምህርት ቤት ድጋፍ"
+
+#: data/gethelp.json
+msgid "Clothing and household items"
+msgstr "ልብስና የቤት ቁሳቁስ"
+
+#: data/gethelp.json
+msgid "English"
+msgstr "እንግሊዝኛ"
+
+#: data/gethelp.json
+msgid "Spanish"
+msgstr "ስፓኒሽ"
+
+#: data/gethelp.json
+msgid "Hebrew"
+msgstr "ዕብራይስጥ"
+
+#: data/gethelp.json
+msgid "Arabic"
+msgstr "ዐረብኛ"
+
+#: data/gethelp.json
+msgid "Russian"
+msgstr "ሩሲያኛ"
+
+#: data/gethelp.json
+msgid "French"
+msgstr "ፈረንሳይኛ"
+
+#: data/gethelp.json
+msgid "Portuguese"
+msgstr "ፖርቱጋልኛ"
+
+#: data/gethelp.json
+msgid "Chinese"
+msgstr "ቻይንኛ"
+
+#: data/gethelp.json
+msgid "Hindi"
+msgstr "ሂንዲ"
+
+#: data/gethelp.json
+msgid "Vietnamese"
+msgstr "ቬትናምኛ"
+
+#: data/gethelp.json
+msgid "Korean"
+msgstr "ኮሪያኛ"
+
+#: data/gethelp.json
+msgid "Tagalog"
+msgstr "ታጋሎግ"
+
+#: data/gethelp.json
+msgid "Haitian Creole"
+msgstr "ሃይቲያን ክሪዮል"
+
+#: data/gethelp.json
+msgid "Amharic"
+msgstr "አማርኛ"
+
+#: data/gethelp.json
+msgid "Ukrainian"
+msgstr "ዩክሬንኛ"
+
+#: data/gethelp.json
+msgid "Yiddish"
+msgstr "ይዲሽ"
+
+#: data/gethelp.json
+msgid "Wheelchair accessible"
+msgstr "በዊልቸር ለመጠቀም ምቹ"
+
+#: data/gethelp.json
+msgid "Sign language"
+msgstr "የምልክት ቋንቋ"
+
+#: data/gethelp.json
+msgid "Interpreter on request"
+msgstr "ሲጠየቅ አስተርጓሚ"
+
+#: data/gethelp.json
+msgid "Large print or braille"
+msgstr "ትልቅ ጽሑፍ ወይም ብሬይል"
+
+#: data/gethelp.json
+msgid "Hearing loop"
+msgstr "የመስሚያ ዑደት"
+
+#: data/gethelp.json
+msgid "Quiet or low-sensory space"
+msgstr "ጸጥ ያለ ወይም ዝቅተኛ ማነቃቂያ ያለው ቦታ"
+
+#: data/gethelp.json
+msgid "By phone or online"
+msgstr "በስልክ ወይም በመስመር ላይ"
+
+#: data/gethelp.json
+msgid "Near public transport"
+msgstr "በሕዝብ ትራንስፖርት አቅራቢያ"
+
+#: data/gethelp.json
+msgid "988 Suicide & Crisis Lifeline"
+msgstr "988 Suicide & Crisis Lifeline"
+
+#: data/gethelp.json
+msgid "Call or text 988 for support in a crisis."
+msgstr "ለድጋፍ በቀውስ ጊዜ 988 ይደውሉ ወይም ይጻፉ።"
+
+#: data/gethelp.json
+msgid "ERAN, emotional first aid"
+msgstr "ERAN, emotional first aid"
+
+#: data/gethelp.json
+msgid "Call 1201 for emotional support in a crisis."
+msgstr "በቀውስ ጊዜ ስሜታዊ ድጋፍ ለማግኘት 1201 ይደውሉ።"

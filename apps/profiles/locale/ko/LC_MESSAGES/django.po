@@ -1,0 +1,1098 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/profiles/avatarviews.py
+msgid "Skin tone"
+msgstr "피부색"
+
+#: apps/profiles/avatarviews.py
+msgid "Hair"
+msgstr "머리"
+
+#: apps/profiles/avatarviews.py
+msgid "Face"
+msgstr "얼굴"
+
+#: apps/profiles/avatarviews.py
+msgid "Accessories"
+msgstr "액세서리"
+
+#: apps/profiles/avatarviews.py
+msgid "Background"
+msgstr "배경"
+
+#: apps/profiles/avatarviews.py
+msgid "That choice is not on offer. Nothing was changed."
+msgstr "그 선택은 제공되지 않습니다. 아무것도 변경되지 않았습니다."
+
+#: apps/profiles/avatarviews.py
+msgid "Saved."
+msgstr "저장되었습니다."
+
+#: apps/profiles/badges.py
+msgid "Regular"
+msgstr "일반"
+
+#: apps/profiles/badges.py
+msgid "First responder"
+msgstr "응급 대응"
+
+#: apps/profiles/badges.py
+msgid "Mentor"
+msgstr "멘토"
+
+#: apps/profiles/badges.py
+msgid "Connector"
+msgstr "커넥터"
+
+#: apps/profiles/badges.py
+msgid "Giver"
+msgstr "기부자"
+
+#: apps/profiles/badges.py
+msgid "Reviewer"
+msgstr "리뷰어"
+
+#: apps/profiles/badges.py
+msgid "Bronze"
+msgstr "브론즈"
+
+#: apps/profiles/badges.py
+msgid "Silver"
+msgstr "실버"
+
+#: apps/profiles/badges.py
+msgid "Gold"
+msgstr "골드"
+
+#: apps/profiles/editor.py
+msgid "Nobody else."
+msgstr "아무도 없음."
+
+#: apps/profiles/editor.py
+msgid "Your connections on the lists you tick."
+msgstr "선택한 목록의 연결입니다."
+
+#: apps/profiles/editor.py
+msgid "Everyone you are connected with."
+msgstr "연결된 모든 사람입니다."
+
+#: apps/profiles/editor.py
+msgid "Anyone with your link, signed in or not."
+msgstr "링크를 가진 누구나, 로그인 여부와 관계없이."
+
+#: apps/profiles/editor.py
+msgid "Chosen connections: no list, so only you"
+msgstr "선택한 연결: 목록이 없으므로 나만 볼 수 있습니다"
+
+#: apps/profiles/editor.py
+msgid "Chosen: %(lists)s"
+msgstr "선택됨: %(lists)s"
+
+#: apps/profiles/editor.py
+msgid "Tick one or more of your lists for Chosen connections."
+msgstr "선택한 연결을 위해 목록을 하나 이상 선택하세요."
+
+#: apps/profiles/editor.py
+msgid "Nothing of yours can be public while you are under 18."
+msgstr "18세 미만인 동안에는 귀하의 어떤 내용도 공개될 수 없습니다."
+
+#: apps/profiles/editor.py
+msgid "Choose who can see this part."
+msgstr "이 항목을 볼 수 있는 사람을 선택하세요."
+
+#: apps/profiles/editviews.py
+msgid "Saved. %(part)s: %(audience)s."
+msgstr "저장되었습니다. %(part)s: %(audience)s."
+
+#: apps/profiles/editviews.py
+msgid "Saved: every part of your profile has the same audience."
+msgstr "저장되었습니다: 프로필의 모든 항목이 같은 공개 대상을 가집니다."
+
+#: apps/profiles/editviews.py
+msgid "Choose the suggested setup or keep it as it is."
+msgstr "추천 설정을 선택하거나 현재 상태를 유지하세요."
+
+#: apps/profiles/editviews.py
+msgid "Saved. Change any part at any time with the pencil."
+msgstr "저장되었습니다. 언제든지 연필 아이콘으로 어떤 항목이든 변경할 수 있습니다."
+
+#: apps/profiles/impactkind.py
+msgid "Your year in volunteering %(year)s"
+msgstr "%(year)s년 봉사 한 해"
+
+#: apps/profiles/impactkind.py
+msgid "%(time)s verified in the year."
+msgstr "올해 인증된 봉사 시간은 %(time)s입니다."
+
+#: apps/profiles/impactkind.py
+msgid "Your impact in %(month)s: %(time)s verified"
+msgstr "%(month)s의 귀하의 영향: 인증된 봉사 %(time)s"
+
+#: apps/profiles/impactkind.py
+msgid "%(hours)s h to %(fruit)s."
+msgstr "%(hours)s시간 만큼 %(fruit)s까지."
+
+#: apps/profiles/impactkind.py
+msgid "Your profile was viewed %(count)s times in that month (a count only)."
+msgstr "그 달에 귀하의 프로필이 %(count)s회 조회되었습니다 (횟수만 집계)."
+
+#: apps/profiles/impactkind.py
+msgid "Your donated benefits reached %(count)s members."
+msgstr "귀하가 제공한 혜택이 회원 %(count)s명에게 전달되었습니다."
+
+#: apps/profiles/impactkind.py
+msgid "A day for you: %(title)s."
+msgstr "귀하를 위한 봉사 활동일: %(title)s."
+
+#: apps/profiles/impactkind.py
+msgid "Your monthly impact"
+msgstr "월간 영향"
+
+#: apps/profiles/impactkind.py
+msgid "At most one email a month with your verified hours, how close you are to the next fruit and one day that suits you; in December it is your Year in volunteering. Turn it off here and none is made."
+msgstr "한 달에 한 번 이하로, 인증된 봉사 시간, 다음 열매까지 남은 거리, 그리고 귀하에게 맞는 봉사 활동일 하나를 이메일로 보내 드립니다. 12월에는 “봉사 한 해”가 됩니다. 여기에서 끄면 이메일이 발송되지 않습니다."
+
+#: apps/profiles/look.py
+msgid "Green"
+msgstr "초록"
+
+#: apps/profiles/look.py
+msgid "Purple"
+msgstr "보라"
+
+#: apps/profiles/look.py
+msgid "Red"
+msgstr "빨강"
+
+#: apps/profiles/look.py
+msgid "Teal"
+msgstr "청록"
+
+#: apps/profiles/look.py
+msgid "Contributions"
+msgstr "기여"
+
+#: apps/profiles/look.py
+msgid "Badges"
+msgstr "배지"
+
+#: apps/profiles/look.py
+msgid "Your impact"
+msgstr "귀하의 영향"
+
+#: apps/profiles/look.py
+msgid "Skills"
+msgstr "기술"
+
+#: apps/profiles/look.py
+msgid "Endorsements"
+msgstr "추천"
+
+#: apps/profiles/look.py
+msgid "A badge"
+msgstr "배지 하나"
+
+#: apps/profiles/models.py
+msgid "Only me"
+msgstr "나만"
+
+#: apps/profiles/models.py
+msgid "Anyone with the link"
+msgstr "링크를 가진 누구나"
+
+#: apps/profiles/models.py
+msgid "Name"
+msgstr "이름"
+
+#: apps/profiles/models.py
+msgid "Photo"
+msgstr "사진"
+
+#: apps/profiles/models.py
+msgid "Banner"
+msgstr "배너"
+
+#: apps/profiles/models.py
+msgid "Level and thermometer"
+msgstr "등급과 온도계"
+
+#: apps/profiles/templates/profiles/_audience_form.html
+msgid "You have no lists yet."
+msgstr "아직 목록이 없습니다."
+
+#: apps/profiles/templates/profiles/_audience_form.html
+msgid "Make a list"
+msgstr "목록 만들기"
+
+#: apps/profiles/templates/profiles/_badges.html
+msgid "No badges yet"
+msgstr "아직 배지가 없습니다"
+
+#: apps/profiles/templates/profiles/_badges.html
+msgid "Find a volunteer day"
+msgstr "봉사 활동일 찾기"
+
+#: apps/profiles/templates/profiles/_badges.html
+msgid "Longest weekly run: %(weeks)s week in a row"
+msgid_plural "Longest weekly run: %(weeks)s weeks in a row"
+msgstr[0] "가장 긴 주간 연속 기록: %(weeks)s주 연속"
+
+#: apps/profiles/templates/profiles/_badges.html
+msgid "Volunteer in %(weeks)s week in a row to earn %(badge)s, %(tier)s."
+msgid_plural "Volunteer in %(weeks)s weeks in a row to earn %(badge)s, %(tier)s."
+msgstr[0] "%(weeks)s주 연속 봉사하여 %(badge)s, %(tier)s을(를) 획득하세요."
+
+#: apps/profiles/templates/profiles/_chip.html
+msgid "Save"
+msgstr "저장"
+
+#: apps/profiles/templates/profiles/_chip.html
+msgid "Who sees %(part)s:"
+msgstr "%(part)s을(를) 볼 수 있는 사람:"
+
+#: apps/profiles/templates/profiles/_chip.html
+msgid "Who sees %(part)s"
+msgstr "%(part)s을(를) 볼 수 있는 사람"
+
+#: apps/profiles/templates/profiles/_editbar.html
+msgid "Edit mode: open a chip to choose who sees that part."
+msgstr "편집 모드: 칩을 열어 그 항목을 볼 수 있는 사람을 선택하세요."
+
+#: apps/profiles/templates/profiles/_editbar.html
+msgid "Colour, order and highlight"
+msgstr "색상, 순서, 강조"
+
+#: apps/profiles/templates/profiles/_editbar.html
+msgid "Done"
+msgstr "완료"
+
+#: apps/profiles/templates/profiles/_header.html
+msgid "Edit who sees each part"
+msgstr "항목별 공개 대상 편집"
+
+#: apps/profiles/templates/profiles/_header.html
+msgid "Profile photo"
+msgstr "프로필 사진"
+
+#: apps/profiles/templates/profiles/_header.html
+msgid "Your profile"
+msgstr "내 프로필"
+
+#: apps/profiles/templates/profiles/_header.html
+msgid "A Better Volunteer"
+msgstr "Better Volunteer 회원"
+
+#: apps/profiles/templates/profiles/_header.html
+msgid "Add your name in Settings so others know who you are."
+msgstr "다른 사람들이 귀하를 알 수 있도록 설정에서 이름을 추가하세요."
+
+#: apps/profiles/templates/profiles/_header.html
+msgid "Open Settings"
+msgstr "설정 열기"
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Only you see this. Every number comes from hours a nonprofit verified or from what the site already keeps; where nothing is kept it says Not measured."
+msgstr "귀하만 볼 수 있습니다. 모든 수치는 비영리단체가 인증한 봉사 시간이나 사이트가 이미 보관하는 정보에서 나옵니다. 보관하는 정보가 없는 경우 “측정되지 않음”으로 표시합니다."
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Verified this month"
+msgstr "이번 달 인증됨"
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Your impact fills in as hours are verified"
+msgstr "봉사 시간이 인증되면 귀하의 영향이 채워집니다"
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Only hours a nonprofit verifies count here."
+msgstr "비영리단체가 인증한 봉사 시간만 여기에 포함됩니다."
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Log hours"
+msgstr "봉사 시간 기록"
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Quests"
+msgstr "퀘스트"
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "All my quests"
+msgstr "내 퀘스트 전체"
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Views of your profile"
+msgstr "프로필 조회"
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Not measured"
+msgstr "측정되지 않음"
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Views of your shared memories, reviews and recaps"
+msgstr "공유한 추억, 후기, 요약의 조회 수"
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Members reached by benefits you gave"
+msgstr "귀하가 제공한 혜택이 전달된 회원 수"
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "What the days you joined achieved"
+msgstr "귀하가 참여한 활동일이 이룬 성과"
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "A day for you"
+msgstr "귀하를 위한 봉사 활동일"
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Year in volunteering"
+msgstr "봉사 한 해"
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Verified hour in all"
+msgid_plural "Verified hours in all"
+msgstr[0] "인증된 봉사 시간 합계"
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Day volunteered"
+msgid_plural "Days volunteered"
+msgstr[0] "봉사한 활동일"
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "Nonprofit"
+msgid_plural "Nonprofits"
+msgstr[0] "비영리단체"
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "First steps: %(done)s of %(total)s done."
+msgstr "첫걸음: %(total)s개 중 %(done)s개 완료."
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "%(months)s month in a row with a verified day."
+msgid_plural "%(months)s months in a row with a verified day."
+msgstr[0] "%(months)s개월 연속 인증된 활동일."
+
+#: apps/profiles/templates/profiles/_impact.html
+msgid "%(month)s this month, %(total)s in all. A count only: the site does not keep who looked."
+msgstr "이번 달 %(month)s, 누적 %(total)s. 횟수만 집계하며, 사이트는 누가 보았는지 보관하지 않습니다."
+
+#: apps/profiles/templates/profiles/_join.html
+msgid "Volunteer too"
+msgstr "봉사자도 되세요"
+
+#: apps/profiles/templates/profiles/_join.html
+msgid "Every verified hour counts towards your own profile, level and rewards."
+msgstr "인증된 봉사 시간은 모두 귀하의 프로필, 등급, 보상에 반영됩니다."
+
+#: apps/profiles/templates/profiles/_join.html
+msgid "Join and become a Better Volunteer"
+msgstr "가입하여 Better Volunteer 회원이 되세요"
+
+#: apps/profiles/templates/profiles/_join.html
+msgid "Log in"
+msgstr "로그인"
+
+#: apps/profiles/templates/profiles/_pictures.html
+msgid "Photo and banner"
+msgstr "사진과 배너"
+
+#: apps/profiles/templates/profiles/_pictures.html
+msgid "Your profile photo"
+msgstr "프로필 사진"
+
+#: apps/profiles/templates/profiles/_pictures.html
+msgid "Shown on your public page. Others see initials when you have no photo."
+msgstr "공개 페이지에 표시됩니다. 사진이 없으면 이니셜이 보입니다."
+
+#: apps/profiles/templates/profiles/_pictures.html
+msgid "You have no photo yet, so your initials show."
+msgstr "아직 사진이 없어서 이니셜이 표시됩니다."
+
+#: apps/profiles/templates/profiles/_pictures.html
+msgid "Replace the photo"
+msgstr "사진 바꾸기"
+
+#: apps/profiles/templates/profiles/_pictures.html
+msgid "Add a photo"
+msgstr "사진 추가"
+
+#: apps/profiles/templates/profiles/_pictures.html
+msgid "Remove the photo"
+msgstr "사진 삭제"
+
+#: apps/profiles/templates/profiles/_pictures.html
+msgid "Your profile banner"
+msgstr "프로필 배너"
+
+#: apps/profiles/templates/profiles/_pictures.html
+msgid "Profile banner"
+msgstr "프로필 배너"
+
+#: apps/profiles/templates/profiles/_pictures.html
+msgid "Shown above your name on your public page."
+msgstr "공개 페이지에서 이름 위에 표시됩니다."
+
+#: apps/profiles/templates/profiles/_pictures.html
+msgid "You have no banner yet. A banner is a wide strip above your name."
+msgstr "아직 배너가 없습니다. 배너는 이름 위에 있는 넓은 띠입니다."
+
+#: apps/profiles/templates/profiles/_pictures.html
+msgid "Replace the banner"
+msgstr "배너 바꾸기"
+
+#: apps/profiles/templates/profiles/_pictures.html
+msgid "Add a banner"
+msgstr "배너 추가"
+
+#: apps/profiles/templates/profiles/_pictures.html
+msgid "Remove the banner"
+msgstr "배너 삭제"
+
+#: apps/profiles/templates/profiles/_pictures.html
+msgid "Your photo and banner show to others only while your profile is public, and anyone who can see them can report them. Removing one deletes it."
+msgstr "사진과 배너는 프로필이 공개인 동안에만 다른 사람에게 보이며, 이를 볼 수 있는 누구나 신고할 수 있습니다. 삭제하면 해당 항목이 완전히 지워집니다."
+
+#: apps/profiles/templates/profiles/_pin_badge.html
+msgid "Pinned"
+msgstr "고정됨"
+
+#: apps/profiles/templates/profiles/_report_images.html
+msgid "Report a picture"
+msgstr "사진 신고"
+
+#: apps/profiles/templates/profiles/_report_images.html
+msgid "Report this photo"
+msgstr "이 사진 신고"
+
+#: apps/profiles/templates/profiles/_report_images.html
+msgid "Report this banner"
+msgstr "이 배너 신고"
+
+#: apps/profiles/templates/profiles/_setup.html
+msgid "Choose who sees your profile"
+msgstr "프로필을 볼 수 있는 사람을 선택하세요"
+
+#: apps/profiles/templates/profiles/_setup.html
+msgid "Suggested: your name, photo and level for your connections, and everything else for you alone. You can change any part later with the pencil."
+msgstr "추천: 연결된 사람에게는 이름, 사진, 등급을, 그 밖의 항목은 귀하만 볼 수 있게 설정합니다. 연필 아이콘으로 나중에 각 항목을 바꿀 수 있습니다."
+
+#: apps/profiles/templates/profiles/_setup.html
+msgid "Now: anyone with your link sees your profile."
+msgstr "현재: 링크를 가진 모든 사람이 프로필을 봅니다."
+
+#: apps/profiles/templates/profiles/_setup.html
+msgid "Now: you and your connections see your profile."
+msgstr "현재: 귀하와 연결된 사람들이 프로필을 봅니다."
+
+#: apps/profiles/templates/profiles/_setup.html
+msgid "Now: you and the connections on your lists see your profile."
+msgstr "현재: 귀하와 목록에 있는 연결된 사람들이 프로필을 봅니다."
+
+#: apps/profiles/templates/profiles/_setup.html
+msgid "Now: only you see your profile."
+msgstr "현재: 귀하만 프로필을 봅니다."
+
+#: apps/profiles/templates/profiles/_setup.html
+msgid "Use the suggested setup"
+msgstr "추천 설정 사용"
+
+#: apps/profiles/templates/profiles/_setup.html
+msgid "Keep it as it is"
+msgstr "현재 설정 유지"
+
+#: apps/profiles/templates/profiles/_setup.html
+msgid "Choose each part yourself"
+msgstr "항목마다 직접 선택"
+
+#: apps/profiles/templates/profiles/_share.html
+msgid "Share your profile"
+msgstr "프로필 공유"
+
+#: apps/profiles/templates/profiles/_share.html
+msgid "Better Volunteer"
+msgstr "Better Volunteer"
+
+#: apps/profiles/templates/profiles/_share.html
+msgid "Preview of the picture a shared link shows"
+msgstr "공유 링크에 표시되는 이미지 미리보기"
+
+#: apps/profiles/templates/profiles/_share.html
+msgid "This picture appears when your link is shared. It shows only your level and verified hours, never your name or photo."
+msgstr "링크를 공유하면 이 이미지가 나타납니다. 등급과 인증 시간만 표시되며, 이름이나 사진은 표시되지 않습니다."
+
+#: apps/profiles/templates/profiles/_share.html
+msgid "Your profile link"
+msgstr "귀하의 프로필 링크"
+
+#: apps/profiles/templates/profiles/_share.html
+msgid "Open the page as others see it"
+msgstr "다른 사람이 보는 방식으로 페이지 열기"
+
+#: apps/profiles/templates/profiles/_share.html
+msgid "Add to your LinkedIn profile"
+msgstr "LinkedIn 프로필에 추가"
+
+#: apps/profiles/templates/profiles/_share.html
+msgid "(opens in a new tab)"
+msgstr "(새 탭에서 열림)"
+
+#: apps/profiles/templates/profiles/_share.html
+msgid "Opens LinkedIn's form for adding a certification. LinkedIn may not fill it in, so you may need to type the details yourself: the Better Volunteer service record, issued by Better Volunteer, linking to your public page. The link carries that title, the month and your page's link, which anyone can already open. You decide there whether to save it."
+msgstr "LinkedIn의 자격증 추가 양식이 열립니다. LinkedIn이 자동으로 채우지 않을 수 있으므로 세부 정보를 직접 입력해야 할 수도 있습니다. 내용은 Better Volunteer가 발급한 봉사 기록 항목이며 귀하의 공개 페이지로 연결됩니다. 링크에는 이 제목, 월, 그리고 누구나 이미 열어볼 수 있는 페이지 링크가 포함됩니다. 저장 여부는 그 화면에서 결정하세요."
+
+#: apps/profiles/templates/profiles/_share.html
+msgid "Your profile is private"
+msgstr "귀하의 프로필은 비공개입니다"
+
+#: apps/profiles/templates/profiles/_share.html
+msgid "Make a part Public with the pencil or in Privacy settings, and your link and share card appear here."
+msgstr "연필 아이콘 또는 개인정보 설정에서 항목을 공개로 바꾸면 링크와 공유 카드가 여기에 나타납니다."
+
+#: apps/profiles/templates/profiles/_share.html
+msgid "Verified volunteer hours: %(hours)s"
+msgstr "인증된 봉사 시간: %(hours)s"
+
+#: apps/profiles/templates/profiles/_skills.html
+msgid "Declared"
+msgstr "등록됨"
+
+#: apps/profiles/templates/profiles/_skills.html
+msgid "No skills declared yet."
+msgstr "아직 등록된 기술이 없습니다."
+
+#: apps/profiles/templates/profiles/_skills.html
+msgid "Endorsed by nonprofits"
+msgstr "비영리단체의 추천"
+
+#: apps/profiles/templates/profiles/_skills.html
+msgid "Nothing endorsed yet."
+msgstr "아직 추천받은 내용이 없습니다."
+
+#: apps/profiles/templates/profiles/_skills.html
+msgid "Used on verified days"
+msgstr "인증된 활동일에 사용됨"
+
+#: apps/profiles/templates/profiles/_skills.html
+msgid "Skills used on a verified day will show here."
+msgstr "인증된 활동일에 사용한 기술이 여기에 표시됩니다."
+
+#: apps/profiles/templates/profiles/_skills.html
+msgid "Declare your skills"
+msgstr "기술 등록"
+
+#: apps/profiles/templates/profiles/_skills.html
+msgid "Tell me when a role near me asks for one of these skills (at most two a day)"
+msgstr "내 주변 역할이 이 기술 중 하나를 요구하면 알려 주세요 (하루 최대 2회)"
+
+#: apps/profiles/templates/profiles/_skills.html
+msgid "Declared skills show on your public profile only when you make it public. Alerts go to your notices and email; you can turn them off here or in your notice settings."
+msgstr "등록한 기술은 프로필을 공개로 설정한 경우에만 공개 프로필에 표시됩니다. 알림은 알림 메뉴와 이메일로 전달되며, 여기 또는 알림 설정에서 끌 수 있습니다."
+
+#: apps/profiles/templates/profiles/_skills.html
+msgid "Save skills"
+msgstr "기술 저장"
+
+#: apps/profiles/templates/profiles/_skills.html
+msgid "%(label)s: %(count)s day"
+msgid_plural "%(label)s: %(count)s days"
+msgstr[0] "%(label)s: %(count)s일"
+
+#: apps/profiles/templates/profiles/_thermo_bar.html
+msgid "Progress to the next fruit"
+msgstr "다음 열매까지의 진행 상황"
+
+#: apps/profiles/templates/profiles/_thermo_bar.html
+msgid "Top fruit reached"
+msgstr "최고 열매 달성"
+
+#: apps/profiles/templates/profiles/_thermo_bar.html
+msgid "%(hours)s h to %(fruit)s"
+msgstr "%(fruit)s까지 %(hours)s시간"
+
+#: apps/profiles/templates/profiles/_thermo_wide.html
+msgid "Thank you for every hour."
+msgstr "매 시간 함께해 주셔서 감사합니다."
+
+#: apps/profiles/templates/profiles/_thermo_wide.html
+msgid "Next: level %(number)s"
+msgstr "다음: %(number)s단계"
+
+#: apps/profiles/templates/profiles/_tiles.html
+msgid "Your profile fills in as hours are verified"
+msgstr "시간이 인증되면 프로필이 채워집니다"
+
+#: apps/profiles/templates/profiles/_tiles.html
+msgid "No verified hours yet"
+msgstr "아직 인증된 시간이 없습니다"
+
+#: apps/profiles/templates/profiles/_tiles.html
+msgid "Verified hour"
+msgid_plural "Verified hours"
+msgstr[0] "인증 시간"
+
+#: apps/profiles/templates/profiles/_tiles.html
+msgid "Cause stamped"
+msgid_plural "Causes stamped"
+msgstr[0] "대의 도장"
+
+#: apps/profiles/templates/profiles/_visibility.html
+msgid "Who can see each part"
+msgstr "항목별 공개 대상"
+
+#: apps/profiles/templates/profiles/_visibility.html
+msgid "Change who sees what"
+msgstr "공개 대상 변경"
+
+#: apps/profiles/templates/profiles/_visibility.html
+msgid "Privacy settings"
+msgstr "개인정보 설정"
+
+#: apps/profiles/templates/profiles/_visibility.html
+msgid "Your profile never shows your email address, which nonprofits, dates or places."
+msgstr "귀하의 프로필에는 이메일 주소, 참여한 비영리단체, 활동 날짜, 장소가 표시되지 않습니다."
+
+#: apps/profiles/templates/profiles/_visibility.html
+msgid "Connections and lists"
+msgstr "연결 및 목록"
+
+#: apps/profiles/templates/profiles/avatar.html
+msgid "Build your avatar"
+msgstr "아바타 만들기"
+
+#: apps/profiles/templates/profiles/avatar.html
+msgid "Lay out your profile"
+msgstr "프로필 배치"
+
+#: apps/profiles/templates/profiles/avatar.html
+msgid "Pick a skin tone, hair, a face, accessories and a background. The drawing is made here from open parts; no photo and no upload is needed."
+msgstr "피부톤, 헤어, 얼굴, 액세서리, 배경을 고르세요. 그림은 공개된 요소로 여기에서 만들어지며, 사진 업로드는 필요하지 않습니다."
+
+#: apps/profiles/templates/profiles/avatar.html
+msgid "Your avatar"
+msgstr "귀하의 아바타"
+
+#: apps/profiles/templates/profiles/avatar.html
+msgid "Your saved avatar"
+msgstr "저장된 아바타"
+
+#: apps/profiles/templates/profiles/avatar.html
+msgid "You have not saved an avatar yet"
+msgstr "아직 아바타를 저장하지 않았습니다"
+
+#: apps/profiles/templates/profiles/avatar.html
+msgid "Save avatar"
+msgstr "아바타 저장"
+
+#: apps/profiles/templates/profiles/avatar.html
+msgid "It shows where your photo goes, to whoever may see your photo. The guide pose, when you choose one, comes first."
+msgstr "사진이 들어갈 자리에 표시되며, 사진을 볼 수 있는 사람에게 보입니다. 선택한 가이드 포즈가 있으면 먼저 표시됩니다."
+
+#: apps/profiles/templates/profiles/avatar.html
+msgid "Back to the layout"
+msgstr "배치로 돌아가기"
+
+#: apps/profiles/templates/profiles/impact.html
+msgid "Your verified hours and what they add up to."
+msgstr "귀하의 인증 시간과 그 합계입니다."
+
+#: apps/profiles/templates/profiles/impact.html
+msgid "Impact"
+msgstr "영향"
+
+#: apps/profiles/templates/profiles/impact.html
+msgid "What your verified hours add up to, in numbers you can check."
+msgstr "인증 시간의 합계를 확인 가능한 수치로 보여 드립니다."
+
+#: apps/profiles/templates/profiles/look.html
+msgid "My profile"
+msgstr "내 프로필"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Choose a colour, an avatar, the order of the parts and one highlight. Who sees each part stays as you chose it."
+msgstr "색상, 아바타, 항목 순서, 강조 항목 하나를 선택하세요. 각 항목의 공개 대상은 선택한 대로 유지됩니다."
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Who sees each part"
+msgstr "항목별 공개 대상"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Colour"
+msgstr "색상"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "The colour of your page"
+msgstr "페이지 색상"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "The site's colour"
+msgstr "사이트 색상"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Save colour"
+msgstr "색상 저장"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Avatar"
+msgstr "아바타"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Shown where your photo goes, to whoever may see your photo"
+msgstr "사진이 들어갈 자리에, 사진을 볼 수 있는 사람에게 표시됩니다"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "My photo, or my initials"
+msgstr "내 사진 또는 이니셜"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Build your own avatar from skin, hair, face, accessories and background"
+msgstr "피부, 헤어, 얼굴, 액세서리, 배경으로 나만의 아바타 만들기"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Parts of your page"
+msgstr "페이지 항목"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Move a part up or down. A hidden part is seen by nobody but you, whatever its audience; show it again and it keeps the audience it had."
+msgstr "항목을 위 또는 아래로 옮기세요. 숨긴 항목은 공개 대상과 관계없이 귀하만 볼 수 있으며, 다시 표시하면 이전 공개 대상이 유지됩니다."
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Only you"
+msgstr "나만"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Hidden"
+msgstr "숨김"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Pinned highlight"
+msgstr "고정된 강조 항목"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "One highlight above your page. It follows the audience of its part."
+msgstr "페이지 상단에 표시되는 강조 항목 하나입니다. 해당 항목의 공개 대상을 따릅니다."
+
+#: apps/profiles/templates/profiles/look.html
+msgid "No highlight"
+msgstr "강조 항목 없음"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Earn a badge to pin it here."
+msgstr "배지를 얻으면 여기에 고정할 수 있습니다."
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Save highlight"
+msgstr "강조 항목 저장"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Move up<span class=\"visually-hidden\">: %(part)s</span>"
+msgstr "위로 이동<span class=\"visually-hidden\">: %(part)s</span>"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Move down<span class=\"visually-hidden\">: %(part)s</span>"
+msgstr "아래로 이동<span class=\"visually-hidden\">: %(part)s</span>"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Show<span class=\"visually-hidden\">: %(part)s</span>"
+msgstr "표시<span class=\"visually-hidden\">: %(part)s</span>"
+
+#: apps/profiles/templates/profiles/look.html
+msgid "Hide<span class=\"visually-hidden\">: %(part)s</span>"
+msgstr "숨기기<span class=\"visually-hidden\">: %(part)s</span>"
+
+#: apps/profiles/templates/profiles/picture.html
+msgid "Replace your profile photo"
+msgstr "프로필 사진 교체"
+
+#: apps/profiles/templates/profiles/picture.html
+msgid "Add a profile photo"
+msgstr "프로필 사진 추가"
+
+#: apps/profiles/templates/profiles/picture.html
+msgid "Replace your profile banner"
+msgstr "프로필 배너 교체"
+
+#: apps/profiles/templates/profiles/picture.html
+msgid "Add a profile banner"
+msgstr "프로필 배너 추가"
+
+#: apps/profiles/templates/profiles/picture.html
+msgid "Your photo is a square. Choose a picture, then the part of it to show."
+msgstr "사진은 정사각형입니다. 사진을 선택한 다음 표시할 부분을 고르세요."
+
+#: apps/profiles/templates/profiles/picture.html
+msgid "Your banner is a wide strip, three times as wide as it is tall. Choose a picture, then the part of it to show."
+msgstr "배너는 높이의 세 배 너비를 가진 가로 띠입니다. 사진을 선택한 다음 표시할 부분을 고르세요."
+
+#: apps/profiles/templates/profiles/picture.html
+msgid "Choose a picture"
+msgstr "사진 선택"
+
+#: apps/profiles/templates/profiles/picture.html
+msgid "We cannot show a preview of this file. If you save it, the middle of the picture is used."
+msgstr "이 파일은 미리보기를 표시할 수 없습니다. 저장하면 사진의 가운데 부분이 사용됩니다."
+
+#: apps/profiles/templates/profiles/picture.html
+msgid "Crop area"
+msgstr "자르기 영역"
+
+#: apps/profiles/templates/profiles/picture.html
+msgid "Zoom"
+msgstr "확대/축소"
+
+#: apps/profiles/templates/profiles/picture.html
+msgid "Drag the picture, or click it and use the arrow keys, to choose the part to show. Use Zoom to show less of it."
+msgstr "사진을 끌거나 클릭한 후 화살표 키를 사용하여 표시할 부분을 고르세요. 확대/축소를 사용하면 더 적은 부분이 표시됩니다."
+
+#: apps/profiles/templates/profiles/picture.html
+msgid "The middle of your picture is used. You can choose the part to show if JavaScript is on."
+msgstr "사진의 가운데 부분이 사용됩니다. 자바스크립트가 켜져 있으면 표시할 부분을 고를 수 있습니다."
+
+#: apps/profiles/templates/profiles/picture.html
+msgid "Save picture"
+msgstr "사진 저장"
+
+#: apps/profiles/templates/profiles/picture.html
+msgid "Cancel"
+msgstr "취소"
+
+#: apps/profiles/templates/profiles/picture.html
+msgid "What we keep"
+msgstr "보관하는 정보"
+
+#: apps/profiles/templates/profiles/picture.html
+msgid "We keep only a new picture rebuilt from the pixels of yours. The location, the camera and the time hidden inside a photo are dropped, and your original is never stored."
+msgstr "귀하의 사진 픽셀로 새로 만든 사진만 보관합니다. 사진 속에 숨겨진 위치, 카메라, 시간 정보는 제거되며, 원본은 절대 보관하지 않습니다."
+
+#: apps/profiles/templates/profiles/picture.html
+msgid "If you remove the picture it is deleted. A copy we could recover stays in our private storage for 7 days, and then it is gone."
+msgstr "사진을 삭제하면 해당 사진이 삭제됩니다. 복구 가능한 사본은 비공개 저장소에 7일 동안 보관된 후 삭제됩니다."
+
+#: apps/profiles/templates/profiles/picture.html
+msgid "Your picture is public only if your profile is public. Anyone who can see it can report it to our team."
+msgstr "귀하의 사진은 프로필이 공개인 경우에만 공개됩니다. 이를 볼 수 있는 누구나 저희 팀에 신고할 수 있습니다."
+
+#: apps/profiles/templates/profiles/picture.html
+msgid "This file is larger than %(mb)s MB. Choose a smaller picture."
+msgstr "이 파일은 %(mb)s MB보다 큽니다. 더 작은 사진을 선택하세요."
+
+#: apps/profiles/templates/profiles/picture.html
+msgid "JPEG, PNG or WebP, up to %(mb)s MB."
+msgstr "JPEG, PNG 또는 WebP, 최대 %(mb)s MB."
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Privacy"
+msgstr "개인정보"
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Settings"
+msgstr "설정"
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Choose who sees each part of your profile. Nothing is public unless you choose it."
+msgstr "프로필의 각 항목을 볼 수 있는 사람을 선택하세요. 선택하지 않으면 아무것도 공개되지 않습니다."
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Open my profile"
+msgstr "내 프로필 열기"
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Every part at once"
+msgstr "모든 항목 한꺼번에"
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Who sees every part"
+msgstr "모든 항목을 볼 수 있는 사람"
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Give every part this audience"
+msgstr "모든 항목에 이 공개 대상 적용"
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Connections, lists and messages"
+msgstr "연결, 목록 및 메시지"
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Connections"
+msgstr "연결"
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Your lists"
+msgstr "나의 목록"
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "People you may have met"
+msgstr "만났을 수 있는 사람"
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "On: people you volunteered beside who have it on too see your name and fruit level, whatever the parts above say."
+msgstr "켜짐: 함께 봉사한 사람 중 이 설정을 켠 사람은, 위 항목의 설정과 관계없이 귀하의 이름과 열매 등급을 볼 수 있습니다."
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Off: nobody you volunteered beside sees you there."
+msgstr "꺼짐: 함께 봉사한 사람 중 누구도 그곳에서 귀하를 볼 수 없습니다."
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Messages"
+msgstr "메시지"
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Only members who can open your profile can write to you, and you can block anyone from a message."
+msgstr "귀하의 프로필을 열어볼 수 있는 회원만 메시지를 보낼 수 있으며, 메시지에서 누구든지 차단할 수 있습니다."
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "Your profile never shows your email address, which nonprofits, dates or places. Our team does not see the parts you keep for yourself."
+msgstr "귀하의 프로필에는 이메일 주소, 참여한 비영리단체, 활동 날짜, 장소가 표시되지 않습니다. 저희 팀은 귀하가 개인적으로 간직하는 항목을 보지 않습니다."
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "%(count)s connection"
+msgid_plural "%(count)s connections"
+msgstr[0] "연결 %(count)s명"
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "%(count)s request waits for your answer"
+msgid_plural "%(count)s requests wait for your answer"
+msgstr[0] "%(count)s건의 요청이 답변을 기다리고 있습니다"
+
+#: apps/profiles/templates/profiles/privacy.html
+msgid "%(count)s list. Only you see your lists."
+msgid_plural "%(count)s lists. Only you see your lists."
+msgstr[0] "목록 %(count)s개. 목록은 귀하만 볼 수 있습니다."
+
+#: apps/profiles/templates/profiles/profile.html
+msgid "This is how others see your profile."
+msgstr "다른 사람이 보는 귀하의 프로필 모습입니다."
+
+#: apps/profiles/templates/profiles/profile.html
+msgid "Only you and your connections can see this page."
+msgstr "귀하와 연결된 사람만 이 페이지를 볼 수 있습니다."
+
+#: apps/profiles/templates/profiles/profile.html
+msgid "Only you and the connections on your chosen lists can see this page."
+msgstr "귀하와 선택한 목록의 연결된 사람만 이 페이지를 볼 수 있습니다."
+
+#: apps/profiles/templates/profiles/profile.html
+msgid "Only you can see this page, because your profile is private."
+msgstr "프로필이 비공개이므로 귀하만 이 페이지를 볼 수 있습니다."
+
+#: apps/profiles/templates/profiles/profile.html
+msgid "Back to my profile"
+msgstr "내 프로필로 돌아가기"
+
+#: apps/profiles/templates/profiles/profile.html
+msgid "%(part)s: hidden. Only you see this part."
+msgstr "%(part)s: 숨김. 이 항목은 귀하만 볼 수 있습니다."
+
+#: apps/profiles/templates/profiles/year.html
+msgid "Your verified volunteering, month by month."
+msgstr "월별 귀하의 인증된 봉사 활동입니다."
+
+#: apps/profiles/templates/profiles/year.html
+msgid "Your year so far. Only hours a nonprofit verified count."
+msgstr "올해 지금까지의 기록입니다. 비영리단체가 인증한 시간만 집계됩니다."
+
+#: apps/profiles/templates/profiles/year.html
+msgid "Your year in verified hours."
+msgstr "인증 시간으로 본 귀하의 한 해입니다."
+
+#: apps/profiles/templates/profiles/year.html
+msgid "The year in numbers"
+msgstr "숫자로 보는 한 해"
+
+#: apps/profiles/templates/profiles/year.html
+msgid "No verified hours this year yet"
+msgstr "올해 아직 인증된 시간이 없습니다"
+
+#: apps/profiles/templates/profiles/year.html
+msgid "Verified time"
+msgstr "인증 시간"
+
+#: apps/profiles/templates/profiles/year.html
+msgid "Month by month"
+msgstr "월별"
+
+#: apps/profiles/templates/profiles/year.html
+msgid "Verified time in each month"
+msgstr "월별 인증 시간"
+
+#: apps/profiles/templates/profiles/year.html
+msgid "Month"
+msgstr "월"
+
+#: apps/profiles/templates/profiles/year.html
+msgid "Hours"
+msgstr "시간"
+
+#: apps/profiles/templates/profiles/year.html
+msgid "Time"
+msgstr "시간"
+
+#: apps/profiles/templates/profiles/year.html
+msgid "Where the hours went"
+msgstr "시간이 쓰인 곳"
+
+#: apps/profiles/templates/profiles/year.html
+msgid "Causes come from the volunteer days your hours were logged against; hours logged by hand carry none."
+msgstr "대의는 시간이 기록된 봉사 활동일에서 가져옵니다. 직접 기록한 시간에는 대의가 없습니다."
+
+#: apps/profiles/templates/profiles/year.html
+msgid "Other years"
+msgstr "다른 해"
+
+#: apps/profiles/templates/profiles/year.html
+msgid "Back to my impact"
+msgstr "내 영향으로 돌아가기"
+
+#: apps/profiles/templates/profiles/year.html
+msgid "Year in volunteering %(year)s"
+msgstr "%(year)s년 봉사의 한 해"
+
+#: apps/profiles/templates/profiles/year.html
+msgid "Level reached (began at %(start)s)"
+msgstr "도달한 등급 (%(start)s에 시작)"
+
+#: apps/profiles/views.py
+msgid "%(name)s on Better Volunteer"
+msgstr "Better Volunteer의 %(name)s"
+
+#: apps/profiles/views.py
+msgid "%(level)s. Verified volunteer hours: %(hours)s."
+msgstr "%(level)s. 인증된 봉사 시간: %(hours)s."
+
+#: apps/profiles/views.py
+msgid "Better Volunteer: a level and verified volunteer hours"
+msgstr "Better Volunteer: 등급과 인증된 봉사 시간"
+
+#: apps/profiles/views.py
+msgid "Better Volunteer logo"
+msgstr "Better Volunteer 로고"
+
+#: apps/profiles/views.py
+msgid "Your skills were saved."
+msgstr "기술이 저장되었습니다."
+
+#: apps/profiles/views.py
+msgid "Choose who can see your profile."
+msgstr "프로필을 볼 수 있는 사람을 선택하세요."
+
+#: apps/profiles/views.py
+msgid "Your profile is public: anyone with the link can see it."
+msgstr "프로필이 공개되어 있습니다: 링크를 가진 누구나 볼 수 있습니다."
+
+#: apps/profiles/views.py
+msgid "Your profile is private: only you can see it."
+msgstr "프로필이 비공개입니다: 귀하만 볼 수 있습니다."
+
+#: apps/profiles/views.py
+msgid "Choose a picture first."
+msgstr "먼저 사진을 선택하세요."
+
+#: apps/profiles/views.py
+msgid "Your picture was saved."
+msgstr "사진이 저장되었습니다."
+
+#: apps/profiles/views.py
+msgid "Your picture was removed."
+msgstr "사진이 삭제되었습니다."

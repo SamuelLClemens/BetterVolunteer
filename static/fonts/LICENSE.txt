@@ -1,15 +1,18 @@
 Fonts in this folder are self-hosted so the pages need no third-party request (strict CSP, privacy).
 Source: npm packages @fontsource-variable/inter, @fontsource-variable/noto-sans-hebrew,
-@fontsource/noto-sans-arabic and @fontsource/noto-sans-devanagari, all version 5.3.0, fetched from
-cdn.jsdelivr.net (slice B2). Files: inter-latin, inter-cyrillic (variable weight), noto-sans-hebrew
-(variable weight), noto-sans-arabic-400 and -700, noto-sans-devanagari-400 and -700 (static weights;
-the variable files are over the 120 KB per script budget).
+@fontsource/noto-sans-arabic, @fontsource/noto-sans-devanagari and @fontsource/noto-sans-ethiopic, all version 5.3.0,
+fetched from cdn.jsdelivr.net (slice B2; Ethiopic and Vietnamese added in BV-LANG2, 2026-12-20).
+Files: inter-latin, inter-cyrillic and inter-vietnamese (variable weight), noto-sans-hebrew (variable weight),
+noto-sans-arabic-400 and -700, noto-sans-devanagari-400 and -700, noto-sans-ethiopic-400 (static weights;
+the variable files are over the 120 KB per script budget; Ethiopic has the regular weight only, 75 KB, because
+the 700 file is another 76 KB and would pass the budget; bold Amharic text is synthesised by the browser).
 
 Copyright notices:
 Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
 Copyright 2024 The Noto Project Authors (https://github.com/notofonts/hebrew)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/ethiopic)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

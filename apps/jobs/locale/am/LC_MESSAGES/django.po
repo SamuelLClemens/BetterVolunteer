@@ -1,0 +1,396 @@
+#
+msgid ""
+msgstr ""
+"Language: am\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/jobs/forms.py
+msgid "Job title"
+msgstr "የሥራ መጠሪያ"
+
+#: apps/jobs/forms.py
+msgid "About the job"
+msgstr "ስለ ሥራው"
+
+#: apps/jobs/forms.py
+msgid "Describe the work and what it needs. Describe the role, not the person: do not state a preference based on age, sex, religion, nationality, disability or family status."
+msgstr "ሥራውንና የሚፈልገውን ይግለጹ። ሥራውን ይግለጹ፣ ሰውየውን አይግለጹ፤ በዕድሜ፣ በጾታ፣ በሃይማኖት፣ በዜግነት፣ በአካል ጉዳተኝነት ወይም በቤተሰብ ሁኔታ ላይ የተመሠረተ ምርጫ አይግለጹ።"
+
+#: apps/jobs/forms.py
+msgid "Type"
+msgstr "ዓይነት"
+
+#: apps/jobs/forms.py
+msgid "Cause"
+msgstr "ምክንያት"
+
+#: apps/jobs/forms.py
+msgid "City"
+msgstr "ከተማ"
+
+#: apps/jobs/forms.py
+msgid "This job can be done remotely"
+msgstr "ይህ ሥራ በርቀት ሊሠራ ይችላል"
+
+#: apps/jobs/forms.py
+msgid "Link to apply"
+msgstr "ለማመልከት አገናኝ"
+
+#: apps/jobs/forms.py
+msgid "An https address on your own site. Applicants go there; we store nothing about them."
+msgstr "በራስዎ ጣቢያ ላይ ያለ የ https አድራሻ። አመልካቾች ወደዚያ ይሄዳሉ፤ ስለእነሱ ምንም አናስቀምጥም።"
+
+#: apps/jobs/forms.py
+msgid "Or how to contact you"
+msgstr "ወይም እንዴት እንደሚገናኙዎት"
+
+#: apps/jobs/forms.py
+msgid "For example an email address or a phone number of your team. Shown to everyone."
+msgstr "ለምሳሌ የቡድንዎ ኢሜይል አድራሻ ወይም ስልክ ቁጥር። ለሁሉም ይታያል።"
+
+#: apps/jobs/forms.py
+msgid "Show until"
+msgstr "እስከ ድረስ ይታያል"
+
+#: apps/jobs/forms.py
+msgid "No cause"
+msgstr "ዘርፍ የለም"
+
+#: apps/jobs/forms.py
+msgid "Use an https address without a user name or password."
+msgstr "የ https አድራሻ ይጠቀሙ፤ የተጠቃሚ ስምም ይለፍ ቃልም አያካትቱ።"
+
+#: apps/jobs/forms.py
+msgid "Give a link to apply or a way to contact you."
+msgstr "ለማመልከት አገናኝ ወይም እርስዎን የሚያገኙበት መንገድ ይስጡ።"
+
+#: apps/jobs/forms.py
+msgid "Give a city, or tick that the job can be done remotely."
+msgstr "ከተማ ይስጡ፤ ወይም ሥራው በርቀት ሊሠራ እንደሚችል ምልክት ያድርጉ።"
+
+#: apps/jobs/forms.py
+msgid "Distance"
+msgstr "ርቀት"
+
+#: apps/jobs/forms.py
+msgid "Remote only"
+msgstr "በርቀት ብቻ"
+
+#: apps/jobs/forms.py
+msgid "Any cause"
+msgstr "ማንኛውም ምክንያት"
+
+#: apps/jobs/forms.py
+msgid "Any type"
+msgstr "ማንኛውም ዓይነት"
+
+#: apps/jobs/forms.py
+msgid "%(n)d miles"
+msgstr "%(n)d ማይሎች"
+
+#: apps/jobs/forms.py
+msgid "%(n)d km"
+msgstr "%(n)d ኪሎ ሜትር"
+
+#: apps/jobs/forms.py
+msgid "ZIP code or city"
+msgstr "የፖስታ ኮድ ወይም ከተማ"
+
+#: apps/jobs/forms.py
+msgid "Why are you reporting this?"
+msgstr "ይህንን ለምን ሪፖርት ያደርጋሉ?"
+
+#: apps/jobs/models.py
+msgid "Full-time"
+msgstr "ሙሉ ጊዜ"
+
+#: apps/jobs/models.py
+msgid "Part-time"
+msgstr "ትርፍ ጊዜ"
+
+#: apps/jobs/models.py
+msgid "Internship"
+msgstr "ልምምድ (ኢንተርንሺፕ)"
+
+#: apps/jobs/models.py
+msgid "Contract"
+msgstr "ውል"
+
+#: apps/jobs/models.py
+msgid "Open"
+msgstr "ክፈት"
+
+#: apps/jobs/models.py
+msgid "Closed"
+msgstr "ተዘግቷል"
+
+#: apps/jobs/models.py
+msgid "Hidden by our team"
+msgstr "በቡድናችን ተደብቋል"
+
+#: apps/jobs/services.py
+msgid "Only approved nonprofits can post job openings."
+msgstr "የጸደቁ ድርጅቶች ብቻ የሥራ ክፍት ቦታዎችን ማስታወቅ ይችላሉ።"
+
+#: apps/jobs/services.py
+msgid "Only owners, admins and coordinators can change job openings."
+msgstr "የሥራ ክፍት ቦታዎችን መቀየር የሚችሉት ባለቤቶች፣ አስተዳዳሪዎችና አስተባባሪዎች ብቻ ናቸው።"
+
+#: apps/jobs/services.py
+msgid "The end date cannot be in the past."
+msgstr "የማብቂያ ቀን ካለፈ ቀን ሊሆን አይችልም።"
+
+#: apps/jobs/services.py
+msgid "An opening can run for at most %(n)d days."
+msgstr "አንድ ክፍት ቦታ ቢበዛ ለ%(n)d ቀናት ሊቆይ ይችላል።"
+
+#: apps/jobs/services.py
+msgid "You already have %(n)d open job openings. Close one first."
+msgstr "%(n)d ክፍት የሥራ ቦታዎች አስቀድመው አለዎት። መጀመሪያ አንዱን ይዝጉ።"
+
+#: apps/jobs/services.py
+msgid "Only an open job opening can be changed."
+msgstr "መቀየር የሚቻለው ክፍት የሥራ ቦታ ብቻ ነው።"
+
+#: apps/jobs/services.py
+msgid "Choose a reason."
+msgstr "ምክንያት ይምረጡ።"
+
+#: apps/jobs/services.py
+msgid "You have sent many reports today. Please try again tomorrow."
+msgstr "ዛሬ ብዙ ሪፖርቶችን ልከዋል። እባክዎ ነገ እንደገና ይሞክሩ።"
+
+#: apps/jobs/services.py
+msgid "You cannot report your own nonprofit's opening."
+msgstr "የራስዎን ድርጅት የሥራ ቦታ ሪፖርት ማድረግ አይችሉም።"
+
+#: apps/jobs/templates/jobs/_card.html
+msgid "Remote"
+msgstr "ከርቀት"
+
+#: apps/jobs/templates/jobs/_card.html
+msgid "%(distance)s away"
+msgstr "ከ%(distance)s ርቀት"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Our team hid this opening. Only your team can see it."
+msgstr "ቡድናችን ይህን ክፍት ቦታ ደብቆታል። ማየት የሚችለው ቡድንዎ ብቻ ነው።"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "This opening is closed. Only your team can see it."
+msgstr "ይህ ክፍት ቦታ ተዘግቷል። ማየት የሚችለው ቡድንዎ ብቻ ነው።"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "This opening has expired. Only your team can see it."
+msgstr "የዚህ ክፍት ቦታ ጊዜ አልፏል። ማየት የሚችለው ቡድንዎ ብቻ ነው።"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Posted"
+msgstr "የተለጠፈ"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Open until"
+msgstr "ክፍት እስከ"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "How to apply"
+msgstr "እንዴት ማመልከት ይቻላል"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Apply on the nonprofit's page"
+msgstr "በድርጅቱ ገጽ ላይ ያመልክቱ"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "(opens in a new tab)"
+msgstr "(በአዲስ ትር ይከፈታል)"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "This link leaves Better Volunteer. We do not see or keep your application."
+msgstr "ይህ አገናኝ Better Volunteer ን ይለቃል። ማመልከቻዎን አናይም ወይም አንይዝም።"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Contact:"
+msgstr "ግንኙነት፦"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Better Volunteer does not check openings or employers and is not part of any hiring. Never pay to apply."
+msgstr "Better Volunteer የሥራ ክፍት ቦታዎችን ወይም አሠሪዎችን አያረጋግጥም፤ በማንኛውም ቅጥር ውስጥ አይሳተፍም። ለማመልከት በጭራሽ አይክፈሉ።"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Report this opening"
+msgstr "ይህን የሥራ ክፍት ቦታ ሪፖርት ያድርጉ"
+
+#: apps/jobs/templates/jobs/form.html
+msgid "Post a job opening"
+msgstr "የሥራ ክፍት ቦታ ይለጥፉ"
+
+#: apps/jobs/templates/jobs/form.html
+msgid "Change a job opening"
+msgstr "የሥራ ክፍት ቦታ ይቀይሩ"
+
+#: apps/jobs/templates/jobs/form.html
+msgid "Applicants go to your own page or contact. Better Volunteer stores no application. The opening disappears by itself on its end date."
+msgstr "አመልካቾች ወደ ራስዎ ገጽ ወይም ወደ እርስዎ ግንኙነት ይሄዳሉ። Better Volunteer ምንም ማመልከቻ አያስቀምጥም። ክፍት ቦታው በማብቂያ ቀኑ ራሱ ይጠፋል።"
+
+#: apps/jobs/templates/jobs/form.html
+msgid "Save"
+msgstr "አስቀምጥ"
+
+#: apps/jobs/templates/jobs/form.html
+msgid "Back to your job openings"
+msgstr "ወደ ሥራ ክፍት ቦታዎችዎ ተመለስ"
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Jobs at nonprofits"
+msgstr "በድርጅቶች ያሉ ሥራዎች"
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Find paid job openings at nonprofits near you. You apply on the nonprofit's own page; we never see or keep your application."
+msgstr "በአቅራቢያዎ ባሉ ድርጅቶች የሚከፈሉ የሥራ ክፍት ቦታዎችን ይፈልጉ። በድርጅቱ ገጽ ላይ ያመልክታሉ፤ ማመልከቻዎን በጭራሽ አናይም ወይም አንይዝም።"
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Paid openings posted by nonprofits on Better Volunteer. You apply on the nonprofit's own page."
+msgstr "በ Better Volunteer ላይ ድርጅቶች የለጠፏቸው የሚከፈልባቸው ክፍት ቦታዎች። በድርጅቱ ገጽ ላይ ያመልክታሉ።"
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Find jobs"
+msgstr "ሥራዎችን ፈልግ"
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Search"
+msgstr "ፈልግ"
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Remote openings follow the nearby ones."
+msgstr "የርቀት ክፍት ቦታዎች ከአቅራቢያ ያሉትን ይከተላሉ።"
+
+#: apps/jobs/templates/jobs/list.html
+msgid "We could not find that place. Try a five-digit ZIP code, or a city such as Austin, TX."
+msgstr "ያንን ቦታ ማግኘት አልቻልንም። ባለ አምስት አሃዝ የፖስታ ኮድ ወይም እንደ Austin, TX ያለ ከተማ ይሞክሩ።"
+
+#: apps/jobs/templates/jobs/list.html
+msgid "We could not find that city. Try its name in English or Hebrew."
+msgstr "ያንን ከተማ ማግኘት አልቻልንም። ስሙን በእንግሊዝኛ ወይም በዕብራይስጥ ይሞክሩ።"
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Showing the newest openings. Narrow the cause, type or distance to see the rest."
+msgstr "አዳዲሶቹን ክፍት ቦታዎች እያሳየን ነው። ሌላውን ለማየት ዘርፉን፣ ዓይነቱን ወይም ርቀቱን ያጥቡ።"
+
+#: apps/jobs/templates/jobs/list.html
+msgid "No job openings match yet. Nonprofits are still posting openings."
+msgstr "ከመፈለጊያዎ ጋር የሚዛመዱ ክፍት የሥራ ቦታዎች እስካሁን የሉም። ድርጅቶች አሁንም ክፍት ቦታዎችን እየለጠፉ ነው።"
+
+#: apps/jobs/templates/jobs/list.html
+msgid "%(count)s job opening"
+msgid_plural "%(count)s job openings"
+msgstr[0] "%(count)s ክፍት የሥራ ቦታ"
+msgstr[1] "%(count)s ክፍት የሥራ ቦታዎች"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Job openings"
+msgstr "የሥራ ክፍት ቦታዎች"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Post paid openings. Applicants go to your own page or contact."
+msgstr "የሚከፈሉ ክፍት ቦታዎችን ይለጥፉ። አመልካቾች ወደ ራስዎ ገጽ ወይም ግንኙነት ይሄዳሉ።"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "You can post job openings once your organization is approved."
+msgstr "ድርጅትዎ ከጸደቀ በኋላ የሥራ ክፍት ቦታዎችን መለጠፍ ይችላሉ።"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Only owners, admins and coordinators can post or change job openings."
+msgstr "የሥራ ክፍት ቦታዎችን መለጠፍ ወይም መቀየር የሚችሉት ባለቤቶች፣ አስተዳዳሪዎችና አስተባባሪዎች ብቻ ናቸው።"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Expired"
+msgstr "ጊዜው ያለፈበት"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Change"
+msgstr "ቀይር"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Close"
+msgstr "ዝጋ"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "You have not posted a job opening yet."
+msgstr "እስካሁን የሥራ ክፍት ቦታ አልለጠፉም።"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Back to the dashboard"
+msgstr "ወደ ዳሽቦርድ ተመለስ"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "%(active)s of %(limit)s open"
+msgstr "%(active)s ከ%(limit)s ክፍት"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "until %(date)s"
+msgstr "እስከ %(date)s ድረስ"
+
+#: apps/jobs/templates/jobs/report.html
+msgid "Send report"
+msgstr "ሪፖርት ላክ"
+
+#: apps/jobs/templates/jobs/report.html
+msgid "Back to the opening"
+msgstr "ወደ ክፍት ቦታው ተመለስ"
+
+#: apps/jobs/templates/jobs/report.html
+msgid "You are reporting “%(title)s”. Our team looks at every report."
+msgstr "“%(title)s”ን ሪፖርት እያደረጉ ነው። ቡድናችን እያንዳንዱን ሪፖርት ይመለከታል።"
+
+#: apps/jobs/templatetags/jobs_tags.py
+msgid "Post job openings"
+msgstr "የሥራ ክፍት ቦታዎችን ይለጥፉ"
+
+#: apps/jobs/views.py
+msgid "%(n)d mi"
+msgstr "%(n)d ማይል"
+
+#: apps/jobs/views.py
+msgid "under 1 mi"
+msgstr "ከ1 ማይል በታች"
+
+#: apps/jobs/views.py
+msgid "under 1 km"
+msgstr "ከ1 ኪሎ ሜትር በታች"
+
+#: apps/jobs/views.py
+msgid "Thank you. Our team will look at this report."
+msgstr "እናመሰግናለን። ቡድናችን ይህንን ሪፖርት ይመለከታል።"
+
+#: apps/jobs/views.py
+msgid "Your job opening is saved."
+msgstr "የሥራ ክፍት ቦታዎ ተቀምጧል።"
+
+#: apps/jobs/views.py
+msgid "The job opening is closed."
+msgstr "የሥራ ክፍት ቦታው ተዘግቷል።"
+
+#: data/jobs.json
+msgid "Looks like a scam or asks for money"
+msgstr "ማጭበርበር ወይም ገንዘብ መጠየቅ ይመስላል"
+
+#: data/jobs.json
+msgid "Unfair or discriminatory wording"
+msgstr "ፍትሃዊ ያልሆነ ወይም አድሎአዊ አገላለጽ"
+
+#: data/jobs.json
+msgid "Not a real nonprofit job"
+msgstr "እውነተኛ የድርጅት ሥራ አይደለም"
+
+#: data/jobs.json
+msgid "The link or contact does not work"
+msgstr "አገናኙ ወይም ግንኙነቱ አይሠራም"
+
+#: data/jobs.json
+msgid "Spam or advertising"
+msgstr "አይፈለጌ መልዕክት ወይም ማስታወቂያ"
+
+#: data/jobs.json
+msgid "Something else"
+msgstr "ሌላ ነገር"

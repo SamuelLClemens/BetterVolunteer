@@ -1,0 +1,282 @@
+#
+msgid ""
+msgstr ""
+"Language: am\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/memories/services.py
+msgid "Write something first."
+msgstr "መጀመሪያ የሆነ ነገር ይጻፉ።"
+
+#: apps/memories/services.py
+msgid "This entry is too long. Shorten it and try again."
+msgstr "ይህ ማስታወሻ በጣም ረዥም ነው። አሳጥረው እንደገና ይሞክሩ።"
+
+#: apps/memories/services.py
+msgid "Choose one of your days with verified hours."
+msgstr "የተረጋገጠ ሰዓት ካለባቸው ቀኖችዎ አንዱን ይምረጡ።"
+
+#: apps/memories/services.py
+msgid "Choose a nonprofit you have verified hours at."
+msgstr "የተረጋገጠ ሰዓት ያለዎትን ለትርፍ ያልሆነ ድርጅት ይምረጡ።"
+
+#: apps/memories/services.py
+msgid "The journal is not available."
+msgstr "ማስታወሻ ደብተሩ አይገኝም።"
+
+#: apps/memories/services.py
+msgid "You wrote a lot today. Try again tomorrow."
+msgstr "ዛሬ ብዙ ጽፈዋል። ነገ እንደገና ይሞክሩ።"
+
+#: apps/memories/services.py
+msgid "This day takes no photos. Remove the photos from the entry before tying it to this day."
+msgstr "ይህ ቀን ፎቶ አይቀበልም። ከዚህ ቀን ጋር ከማያያዝዎ በፊት ፎቶዎቹን ከማስታወሻው ያስወግዱ።"
+
+#: apps/memories/services.py
+msgid "Photos are not available."
+msgstr "ፎቶዎች አይገኙም።"
+
+#: apps/memories/services.py
+msgid "This day takes no photos."
+msgstr "ይህ ቀን ፎቶ አይቀበልም።"
+
+#: apps/memories/services.py
+msgid "This entry holds the most photos we allow."
+msgstr "ይህ ማስታወሻ ከሚፈቀደው ከፍተኛው የፎቶ ብዛት ላይ ይገኛል።"
+
+#: apps/memories/services.py
+msgid "Tick that everyone shown agreed before adding a photo to a shared entry."
+msgstr "በተጋራ ማስታወሻ ላይ ፎቶ ከማከልዎ በፊት፣ በፎቶው ላይ የሚታዩ ሁሉ መስማማታቸውን ምልክት ያድርጉ።"
+
+#: apps/memories/services.py
+msgid "Photos stay Only me for now."
+msgstr "ፎቶዎች ለአሁኑ «እኔ ብቻ» ሆነው ይቆያሉ።"
+
+#: apps/memories/services.py
+msgid "That photo is not in this entry."
+msgstr "ያ ፎቶ በዚህ ማስታወሻ ውስጥ የለም።"
+
+#: apps/memories/services.py
+msgid "Sharing is not available."
+msgstr "ማጋራት አይገኝም።"
+
+#: apps/memories/services.py
+msgid "Choose who sees this entry."
+msgstr "ይህንን ማስታወሻ ማን እንደሚያየው ይምረጡ።"
+
+#: apps/memories/services.py
+msgid "This day takes no photos. Remove the photos to share the words."
+msgstr "ይህ ቀን ፎቶ አይቀበልም። ቃላቱን ለማጋራት ፎቶዎቹን ያስወግዱ።"
+
+#: apps/memories/services.py
+msgid "Photos stay Only me for now. Remove them to share the words."
+msgstr "ፎቶዎች ለአሁኑ «እኔ ብቻ» ሆነው ይቆያሉ። ቃላቱን ለማጋራት ያስወግዷቸው።"
+
+#: apps/memories/services.py
+msgid "Tick that everyone shown agreed before sharing photos."
+msgstr "ፎቶዎችን ከማጋራትዎ በፊት፣ በፎቶዎቹ ላይ የሚታዩ ሁሉ መስማማታቸውን ምልክት ያድርጉ።"
+
+#: apps/memories/templates/memories/_privacy_row.html
+msgid "Memories"
+msgstr "ትዝታዎች"
+
+#: apps/memories/templates/memories/_privacy_row.html
+msgid "Every entry is yours alone until you choose who sees it. A photo is shared only when you tick that everyone shown agreed, and it is saved without its location. Our team does not read your entries unless someone reports one you shared."
+msgstr "ማን እንደሚያየው እስኪመርጡ ድረስ እያንዳንዱ ማስታወሻ የእርስዎ ብቻ ነው። ፎቶ የሚጋራው በፎቶው ላይ የሚታዩ ሁሉ መስማማታቸውን ሲያረጋግጡ ብቻ ሲሆን፣ ያለ አካባቢው ይቀመጣል። ቡድናችን የተጋራ ማስታወሻ ማንም ካላሳወቀ በስተቀር ማስታወሻዎችዎን አያነብም።"
+
+#: apps/memories/templates/memories/_year_ago.html
+msgid "One year ago today"
+msgstr "ዛሬ ከአንድ ዓመት በፊት"
+
+#: apps/memories/templates/memories/_year_ago.html
+msgid "Open"
+msgstr "ክፈት"
+
+#: apps/memories/templates/memories/detail.html
+msgid "Memory"
+msgstr "ትዝታ"
+
+#: apps/memories/templates/memories/detail.html
+msgid "Our team has hidden this entry from everyone but you."
+msgstr "ቡድናችን ይህንን ማስታወሻ ከእርስዎ በቀር ከሁሉም ደብቋል።"
+
+#: apps/memories/templates/memories/detail.html
+msgid "The entry"
+msgstr "ማስታወሻው"
+
+#: apps/memories/templates/memories/detail.html
+msgid "A photo from this memory"
+msgstr "ከዚህ ትዝታ የተገኘ ፎቶ"
+
+#: apps/memories/templates/memories/detail.html
+msgid "Remove photo"
+msgstr "ፎቶውን አስወግድ"
+
+#: apps/memories/templates/memories/detail.html
+msgid "Edit"
+msgstr "አርትዕ"
+
+#: apps/memories/templates/memories/detail.html
+msgid "Photos"
+msgstr "ፎቶዎች"
+
+#: apps/memories/templates/memories/detail.html
+msgid "This day takes no photos, so none can be added to this entry."
+msgstr "ይህ ቀን ፎቶ አይቀበልም፤ ስለዚህ ወደዚህ ማስታወሻ ምንም ፎቶ ማከል አይቻልም።"
+
+#: apps/memories/templates/memories/detail.html
+msgid "Add a photo"
+msgstr "ፎቶ ያክሉ"
+
+#: apps/memories/templates/memories/detail.html
+msgid "Everyone shown in the photos agreed to it."
+msgstr "በፎቶዎቹ ላይ የሚታዩ ሁሉ ተስማምተዋል።"
+
+#: apps/memories/templates/memories/detail.html
+msgid "Add photo"
+msgstr "ፎቶ ጨምር"
+
+#: apps/memories/templates/memories/detail.html
+msgid "Who sees this entry"
+msgstr "ይህንን ማስታወሻ ማን ያያል"
+
+#: apps/memories/templates/memories/detail.html
+msgid "A new entry is only yours. Your connections and others see only what you choose here. A photo is shared only when you tick that everyone shown in it agreed."
+msgstr "አዲስ ማስታወሻ የእርስዎ ብቻ ነው። ግንኙነቶችዎ እና ሌሎች እዚህ የመረጡትን ብቻ ያያሉ። ፎቶ የሚጋራው በውስጡ የሚታዩ ሁሉ መስማማታቸውን ሲያረጋግጡ ብቻ ነው።"
+
+#: apps/memories/templates/memories/detail.html
+msgid "Photos stay only yours for now. Remove them to share the words."
+msgstr "ፎቶዎች ለአሁኑ የእርስዎ ብቻ ሆነው ይቆያሉ። ቃላቱን ለማጋራት ያስወግዷቸው።"
+
+#: apps/memories/templates/memories/detail.html
+msgid "Save who sees this"
+msgstr "ይህንን ማን እንደሚያየው አስቀምጥ"
+
+#: apps/memories/templates/memories/detail.html
+msgid "Delete this entry"
+msgstr "ይህንን ማስታወሻ ሰርዝ"
+
+#: apps/memories/templates/memories/detail.html
+msgid "The entry and its photos are deleted for good. This cannot be undone."
+msgstr "ማስታወሻውና ፎቶዎቹ ለዘላለም ይሰረዛሉ። ይህ ሊቀለበስ አይችልም።"
+
+#: apps/memories/templates/memories/detail.html
+msgid "Delete the entry and its photos"
+msgstr "ማስታወሻውንና ፎቶዎቹን ሰርዝ"
+
+#: apps/memories/templates/memories/detail.html
+msgid "At most %(count)s photos. The photo is saved without its location or camera details."
+msgstr "ቢበዛ %(count)s ፎቶዎች። ፎቶው ያለ አካባቢውና ያለ ካሜራ ዝርዝሮቹ ይቀመጣል።"
+
+#: apps/memories/templates/memories/form.html
+msgid "Edit entry"
+msgstr "ማስታወሻውን አርትዕ"
+
+#: apps/memories/templates/memories/form.html
+msgid "Write an entry"
+msgstr "ማስታወሻ ጻፍ"
+
+#: apps/memories/templates/memories/form.html
+msgid "Only you can see this entry until you choose to share it."
+msgstr "ለማጋራት እስኪመርጡ ድረስ ይህንን ማስታወሻ ማየት የሚችሉት እርስዎ ብቻ ነዎት።"
+
+#: apps/memories/templates/memories/form.html
+msgid "Your entry"
+msgstr "የእርስዎ ማስታወሻ"
+
+#: apps/memories/templates/memories/form.html
+msgid "A day it is about (optional)"
+msgstr "የሚመለከተው ቀን (አማራጭ)"
+
+#: apps/memories/templates/memories/form.html
+msgid "No day"
+msgstr "ቀን የለም"
+
+#: apps/memories/templates/memories/form.html
+msgid "Only days you have verified hours for are listed."
+msgstr "የተረጋገጠ ሰዓት ያለባቸው ቀኖች ብቻ ይዘረዘራሉ።"
+
+#: apps/memories/templates/memories/form.html
+msgid "A nonprofit it is about (optional)"
+msgstr "የሚመለከተው ለትርፍ ያልሆነ ድርጅት (አማራጭ)"
+
+#: apps/memories/templates/memories/form.html
+msgid "No nonprofit"
+msgstr "ለትርፍ ያልሆነ ድርጅት የለም"
+
+#: apps/memories/templates/memories/form.html
+msgid "A day you choose brings its nonprofit."
+msgstr "የመረጡት ቀን ድርጅቱን ያመጣል።"
+
+#: apps/memories/templates/memories/form.html
+msgid "Save"
+msgstr "አስቀምጥ"
+
+#: apps/memories/templates/memories/form.html
+msgid "Cancel"
+msgstr "ሰርዝ"
+
+#: apps/memories/templates/memories/list.html
+msgid "A private journal of the days you volunteered. Every entry is only yours until you choose to share it."
+msgstr "በፈቃደኝነት ያገለገሉባቸው ቀኖች የግል ማስታወሻ ደብተር። እያንዳንዱ ማስታወሻ ለማጋራት እስኪመርጡ ድረስ የእርስዎ ብቻ ነው።"
+
+#: apps/memories/templates/memories/list.html
+msgid "Your entries"
+msgstr "ማስታወሻዎችዎ"
+
+#: apps/memories/templates/memories/list.html
+msgid "You have not written an entry yet."
+msgstr "እስካሁን ምንም ማስታወሻ አልጻፉም።"
+
+#: apps/memories/templates/memories/shared.html
+msgid "A memory"
+msgstr "ትዝታ"
+
+#: apps/memories/templates/memories/shared.html
+msgid "Report this entry"
+msgstr "ይህንን ማስታወሻ ሪፖርት አድርግ"
+
+#: apps/memories/templates/memories/shared.html
+msgid "A memory from %(name)s"
+msgstr "የ%(name)s ትዝታ"
+
+#: apps/memories/templates/memories/shared.html
+msgid "A member"
+msgstr "አንድ አባል"
+
+#: apps/memories/views.py
+msgid "Saved. Only you can see this entry."
+msgstr "ተቀምጧል። ይህንን ማስታወሻ ማየት የሚችሉት እርስዎ ብቻ ነዎት።"
+
+#: apps/memories/views.py
+msgid "Saved."
+msgstr "ተቀምጧል።"
+
+#: apps/memories/views.py
+msgid "The entry and its photos are deleted."
+msgstr "ማስታወሻውና ፎቶዎቹ ተሰርዘዋል።"
+
+#: apps/memories/views.py
+msgid "Choose a photo first."
+msgstr "መጀመሪያ ፎቶ ይምረጡ።"
+
+#: apps/memories/views.py
+msgid "Photo added."
+msgstr "ፎቶ ታክሏል።"
+
+#: apps/memories/views.py
+msgid "Photo removed."
+msgstr "ፎቶ ተወግዷል።"
+
+#: apps/memories/views.py
+msgid "Saved. Who sees this entry is updated."
+msgstr "ተቀምጧል። ይህንን ማስታወሻ ማን እንደሚያየው ተዘምኗል።"
+
+#: apps/memories/views.py
+msgid "You have sent the most reports we take in one day. Please try again tomorrow."
+msgstr "በአንድ ቀን ልንቀበል ከምንችለው ከፍተኛ ሪፖርቶች ልከዋል። እባክዎ ነገ እንደገና ይሞክሩ።"
+
+#: apps/memories/views.py
+msgid "Choose a reason."
+msgstr "ምክንያት ይምረጡ።"

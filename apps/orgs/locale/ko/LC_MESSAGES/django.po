@@ -1,0 +1,1318 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/orgs/browse.py
+msgid "No city given"
+msgstr "도시가 입력되지 않았습니다"
+
+#: apps/orgs/browse.py
+msgid "Not given"
+msgstr "입력되지 않음"
+
+#: apps/orgs/documents.py
+msgid "The file is larger than 5 MB. Send a smaller scan or photo."
+msgstr "파일이 5MB보다 큽니다. 더 작은 스캔본 또는 사진을 보내 주세요."
+
+#: apps/orgs/documents.py
+msgid "Use a PDF, JPG or PNG file."
+msgstr "PDF, JPG 또는 PNG 파일을 사용해 주세요."
+
+#: apps/orgs/documents.py
+msgid "Choose what the document is."
+msgstr "문서의 종류를 선택해 주세요."
+
+#: apps/orgs/documents.py
+msgid "Documents can only be added while your registration is waiting."
+msgstr "문서는 등록이 승인 대기 중일 때만 추가할 수 있습니다."
+
+#: apps/orgs/documents.py
+msgid "You have added the most we accept (3). Take one back to add another."
+msgstr "허용된 최대 개수(3개)를 이미 추가하셨습니다. 하나를 삭제한 후 다른 문서를 추가해 주세요."
+
+#: apps/orgs/enrich/show.py
+msgid "ProPublica Nonprofit Explorer"
+msgstr "ProPublica Nonprofit Explorer"
+
+#: apps/orgs/enrich/show.py
+msgid "IRS Form 990 filings"
+msgstr "IRS Form 990 신고 자료"
+
+#: apps/orgs/enrich/show.py
+msgid "Registrar of Amutot on data.gov.il"
+msgstr "data.gov.il의 아무타 등록 기관(Registrar of Amutot)"
+
+#: apps/orgs/enrich/show.py
+msgid "the nonprofit’s own website"
+msgstr "비영리단체 자체 웹사이트"
+
+#: apps/orgs/forms.py
+msgid "Name"
+msgstr "이름"
+
+#: apps/orgs/forms.py
+msgid "One-line summary"
+msgstr "한 줄 요약"
+
+#: apps/orgs/forms.py
+msgid "About"
+msgstr "소개"
+
+#: apps/orgs/forms.py
+msgid "Country"
+msgstr "국가"
+
+#: apps/orgs/forms.py
+msgid "City"
+msgstr "도시"
+
+#: apps/orgs/forms.py
+msgid "Website"
+msgstr "웹사이트"
+
+#: apps/orgs/forms.py
+msgid "Shown under the name, for example what you do or who you help."
+msgstr "이름 아래에 표시됩니다. 예를 들어 하는 일이나 돕는 대상을 적어 주세요."
+
+#: apps/orgs/forms.py
+msgid "Optional. Starts with https://"
+msgstr "선택 사항. https://로 시작합니다."
+
+#: apps/orgs/forms.py
+msgid "Public contact email"
+msgstr "공개 연락 이메일"
+
+#: apps/orgs/forms.py
+msgid "Public phone number"
+msgstr "공개 전화번호"
+
+#: apps/orgs/forms.py
+msgid "Optional. Shown to everyone on your public page, so use an address meant for the public."
+msgstr "선택 사항. 공개 페이지의 모든 사람에게 표시되므로 공개용 주소를 사용해 주세요."
+
+#: apps/orgs/forms.py
+msgid "Optional. Shown to everyone on your public page."
+msgstr "선택 사항. 공개 페이지의 모든 사람에게 표시됩니다."
+
+#: apps/orgs/forms.py
+msgid "Registry number (optional)"
+msgstr "등록 번호(선택 사항)"
+
+#: apps/orgs/forms.py
+msgid "A nonprofit can give its registration number to speed up the review. Leave it empty if your country has none."
+msgstr "비영리단체는 검토를 빠르게 하기 위해 등록 번호를 입력할 수 있습니다. 국가에 등록 번호가 없다면 비워 두세요."
+
+#: apps/orgs/forms.py
+msgid "Registering as"
+msgstr "등록 유형"
+
+#: apps/orgs/forms.py
+msgid "What is this document?"
+msgstr "이 문서는 무엇인가요?"
+
+#: apps/orgs/forms.py
+msgid "File"
+msgstr "파일"
+
+#: apps/orgs/forms.py
+msgid "PDF, JPG or PNG, up to 5 MB. Only our review team can open it, and we delete it once we have decided."
+msgstr "PDF, JPG 또는 PNG, 최대 5MB입니다. 검토팀만 열어 볼 수 있으며, 결정이 끝나면 삭제합니다."
+
+#: apps/orgs/forms.py
+msgid "Email address"
+msgstr "이메일 주소"
+
+#: apps/orgs/forms.py
+msgid "Role"
+msgstr "역할"
+
+#: apps/orgs/imported.py
+msgid "Choose a picture first."
+msgstr "먼저 사진을 선택하세요."
+
+#: apps/orgs/imported.py
+msgid "Your picture is saved."
+msgstr "사진을 저장했습니다."
+
+#: apps/orgs/imported.py
+msgid "The pictures were removed."
+msgstr "사진을 삭제했습니다."
+
+#: apps/orgs/imported.py
+msgid "Saved."
+msgstr "저장되었습니다."
+
+#: apps/orgs/models.py
+msgid "Nonprofit"
+msgstr "비영리단체"
+
+#: apps/orgs/models.py
+msgid "Business"
+msgstr "기업"
+
+#: apps/orgs/models.py
+msgid "Waiting for approval"
+msgstr "승인 대기 중"
+
+#: apps/orgs/models.py
+msgid "Approved"
+msgstr "승인됨"
+
+#: apps/orgs/models.py
+msgid "Not approved"
+msgstr "승인되지 않음"
+
+#: apps/orgs/models.py
+msgid "Closed"
+msgstr "종료됨"
+
+#: apps/orgs/models.py
+msgid "Owner"
+msgstr "소유자"
+
+#: apps/orgs/models.py
+msgid "Admin"
+msgstr "관리자"
+
+#: apps/orgs/models.py
+msgid "Coordinator"
+msgstr "코디네이터"
+
+#: apps/orgs/models.py
+msgid "Staff"
+msgstr "직원"
+
+#: apps/orgs/models.py
+msgid "Israel"
+msgstr "이스라엘"
+
+#: apps/orgs/models.py
+msgid "United States"
+msgstr "미국"
+
+#: apps/orgs/models.py
+msgid "Another country"
+msgstr "기타 국가"
+
+#: apps/orgs/models.py
+msgid "Tax authority letter"
+msgstr "세무 당국 서한"
+
+#: apps/orgs/models.py
+msgid "Denomination or parent body letter"
+msgstr "교단 또는 상위 단체 서한"
+
+#: apps/orgs/models.py
+msgid "Official letter for the agency"
+msgstr "기관의 공식 서한"
+
+#: apps/orgs/models.py
+msgid "Another document"
+msgstr "기타 문서"
+
+#: apps/orgs/models.py
+msgid "Active"
+msgstr "활성"
+
+#: apps/orgs/models.py
+msgid "Not active"
+msgstr "활성 아님"
+
+#: apps/orgs/models.py
+msgid "Public charity"
+msgstr "공공 자선단체(Public charity)"
+
+#: apps/orgs/models.py
+msgid "Registered association (amuta)"
+msgstr "등록 비영리단체(아무타)"
+
+#: apps/orgs/models.py
+msgid "Group-ruling subordinate"
+msgstr "그룹 면세 하위 단체"
+
+#: apps/orgs/models.py
+msgid "Church"
+msgstr "교회"
+
+#: apps/orgs/models.py
+msgid "Public-benefit company"
+msgstr "공익 기업(Public-benefit company)"
+
+#: apps/orgs/models.py
+msgid "Public endowment"
+msgstr "공공 기금(Public endowment)"
+
+#: apps/orgs/models.py
+msgid "Public school"
+msgstr "공립학교"
+
+#: apps/orgs/models.py
+msgid "Public library"
+msgstr "공공 도서관"
+
+#: apps/orgs/models.py
+msgid "Local authority"
+msgstr "지방 자치 단체"
+
+#: apps/orgs/models.py
+msgid "Educational institution"
+msgstr "교육 기관"
+
+#: apps/orgs/models.py
+msgid "Matched"
+msgstr "일치함"
+
+#: apps/orgs/models.py
+msgid "Matched, but not active"
+msgstr "일치하지만 활동 중 아님"
+
+#: apps/orgs/models.py
+msgid "Not found"
+msgstr "찾을 수 없음"
+
+#: apps/orgs/profile.py
+msgid "The banner was removed."
+msgstr "배너를 삭제했습니다."
+
+#: apps/orgs/profile.py
+msgid "Your banner is saved."
+msgstr "배너를 저장했습니다."
+
+#: apps/orgs/proof.py
+msgid "Your document was added. Only our review team can open it."
+msgstr "문서를 추가했습니다. 검토팀만 열어 볼 수 있습니다."
+
+#: apps/orgs/proof.py
+msgid "The document was taken back and deleted."
+msgstr "문서를 되돌려 받아 삭제했습니다."
+
+#: apps/orgs/registry/il.py
+msgid "Registrar of Amutot, Ministry of Justice (data.gov.il)"
+msgstr "아무타 등록 기관, 법무부(data.gov.il)"
+
+#: apps/orgs/registry/il.py
+msgid "Registrar of Endowments, Ministry of Justice (data.gov.il), Creative Commons Attribution"
+msgstr "기부금 등록 기관, 법무부(data.gov.il), 크리에이티브 커먼즈 저작자표시"
+
+#: apps/orgs/registry/il.py
+msgid "National Digital Agency, local authorities (data.gov.il)"
+msgstr "국가 디지털 기관, 지방 자치 단체(data.gov.il)"
+
+#: apps/orgs/registry/il.py
+msgid "Ministry of Education, educational institutions (data.gov.il)"
+msgstr "교육부, 교육 기관(data.gov.il)"
+
+#: apps/orgs/registry/il.py
+msgid "amuta number"
+msgstr "아무타 번호"
+
+#: apps/orgs/registry/il.py
+msgid "Amuta registration number"
+msgstr "아무타 등록 번호"
+
+#: apps/orgs/registry/il.py
+msgid "Nine digits, with or without dashes, for example 58-012345-6. It is on your certificate from the Registrar of Amutot."
+msgstr "하이픈이 있거나 없는 9자리 숫자입니다. 예: 58-012345-6. 아무타 등록 기관의 증명서에 있습니다."
+
+#: apps/orgs/registry/il.py
+msgid "That does not look like an amuta number. Use nine digits, for example 58-012345-6."
+msgstr "아무타 번호 형식이 아닙니다. 9자리 숫자를 입력해 주세요. 예: 58-012345-6."
+
+#: apps/orgs/registry/il.py
+msgid "company number"
+msgstr "회사 번호"
+
+#: apps/orgs/registry/il.py
+msgid "endowment file number"
+msgstr "기금 파일 번호"
+
+#: apps/orgs/registry/il.py
+msgid "authority code"
+msgstr "기관 코드"
+
+#: apps/orgs/registry/il.py
+msgid "institution symbol"
+msgstr "기관 기호"
+
+#: apps/orgs/registry/services.py
+msgid "name differs"
+msgstr "이름이 다릅니다"
+
+#: apps/orgs/registry/services.py
+msgid "another organization gave this number"
+msgstr "다른 단체가 이 번호를 사용하고 있습니다"
+
+#: apps/orgs/registry/services.py
+msgid "Registered nonprofit (%(country)s %(name)s ending %(last)s)"
+msgstr "등록된 비영리단체(%(country)s %(name)s, 끝자리 %(last)s)"
+
+#: apps/orgs/registry/us.py
+msgid "IRS Publication 78"
+msgstr "IRS Publication 78"
+
+#: apps/orgs/registry/us.py
+msgid "IRS Exempt Organizations Business Master File"
+msgstr "IRS Exempt Organizations Business Master File"
+
+#: apps/orgs/registry/us.py
+msgid "National Center for Education Statistics, Common Core of Data (US Department of Education)"
+msgstr "National Center for Education Statistics, Common Core of Data(미국 교육부)"
+
+#: apps/orgs/registry/us.py
+msgid "Institute of Museum and Library Services, Public Libraries Survey"
+msgstr "Institute of Museum and Library Services, Public Libraries Survey"
+
+#: apps/orgs/registry/us.py
+msgid "EIN"
+msgstr "EIN"
+
+#: apps/orgs/registry/us.py
+msgid "EIN (Employer Identification Number)"
+msgstr "EIN(고용주 식별 번호)"
+
+#: apps/orgs/registry/us.py
+msgid "Nine digits, with or without the dash, for example 12-3456789. It is on your IRS determination letter."
+msgstr "하이픈이 있거나 없는 9자리 숫자입니다. 예: 12-3456789. IRS 면세 결정 통지서에 있습니다."
+
+#: apps/orgs/registry/us.py
+msgid "That does not look like an EIN. Use nine digits, for example 12-3456789."
+msgstr "EIN 형식이 아닙니다. 9자리 숫자를 입력해 주세요. 예: 12-3456789."
+
+#: apps/orgs/registry/us.py
+msgid "NCES school ID"
+msgstr "NCES 학교 ID"
+
+#: apps/orgs/registry/us.py
+msgid "IMLS library key"
+msgstr "IMLS 도서관 키"
+
+#: apps/orgs/removal.py
+msgid "What should be removed, and why? (optional)"
+msgstr "무엇을 삭제해야 하며, 그 이유는 무엇인가요? (선택 사항)"
+
+#: apps/orgs/removal.py
+msgid "Email address, only if you want an answer (optional)"
+msgstr "답변을 원하시는 경우에만 이메일 주소를 입력해 주세요(선택 사항)"
+
+#: apps/orgs/services.py
+msgid "You already run %(count)d organizations. Contact us if you need more."
+msgstr "회원님은 이미 %(count)d개의 단체를 운영하고 계십니다. 더 필요하시면 저희에게 문의해 주세요."
+
+#: apps/orgs/services.py
+msgid "We could not register the organization. Please try again."
+msgstr "단체를 등록할 수 없습니다. 다시 시도해 주세요."
+
+#: apps/orgs/services.py
+msgid "An organization needs at least one owner. Make someone else an owner first."
+msgstr "단체에는 최소 한 명의 소유자가 필요합니다. 먼저 다른 사람을 소유자로 지정해 주세요."
+
+#: apps/orgs/services.py
+msgid "You cannot invite someone with that role."
+msgstr "그 역할로는 이 사람을 초대할 수 없습니다."
+
+#: apps/orgs/services.py
+msgid "That person is already on the team."
+msgstr "그 사람은 이미 팀에 있습니다."
+
+#: apps/orgs/services.py
+msgid "You cannot change this person's role."
+msgstr "이 사람의 역할은 변경할 수 없습니다."
+
+#: apps/orgs/services.py
+msgid "You cannot give someone that role."
+msgstr "그 역할은 부여할 수 없습니다."
+
+#: apps/orgs/services.py
+msgid "You cannot remove this person."
+msgstr "이 사람은 제거할 수 없습니다."
+
+#: apps/orgs/services.py
+msgid "You cannot cancel this invitation."
+msgstr "이 초대는 취소할 수 없습니다."
+
+#: apps/orgs/team.py
+msgid "You left the team."
+msgstr "팀에서 나갔습니다."
+
+#: apps/orgs/team.py
+msgid "Invitation saved. They see it when they log in with that address."
+msgstr "초대를 저장했습니다. 그 주소로 로그인하면 초대를 확인할 수 있습니다."
+
+#: apps/orgs/team.py
+msgid "The role was changed."
+msgstr "역할을 변경했습니다."
+
+#: apps/orgs/team.py
+msgid "The person was removed from the team."
+msgstr "그 사람을 팀에서 제거했습니다."
+
+#: apps/orgs/team.py
+msgid "The invitation was cancelled."
+msgstr "초대를 취소했습니다."
+
+#: apps/orgs/team.py
+msgid "You joined the team."
+msgstr "팀에 참여했습니다."
+
+#: apps/orgs/team.py
+msgid "The invitation was declined."
+msgstr "초대를 거절했습니다."
+
+#: apps/orgs/templates/orgs/_dash_biz_centre.html
+msgid "About your business"
+msgstr "회원님의 기업 정보"
+
+#: apps/orgs/templates/orgs/_dash_biz_centre.html
+msgid "Company name"
+msgstr "회사 이름"
+
+#: apps/orgs/templates/orgs/_dash_biz_centre.html
+msgid "Sponsorship plan"
+msgstr "후원 플랜"
+
+#: apps/orgs/templates/orgs/_dash_biz_centre.html
+msgid "No plan yet"
+msgstr "아직 플랜이 없습니다"
+
+#: apps/orgs/templates/orgs/_dash_biz_left.html
+msgid "Sponsorship"
+msgstr "후원"
+
+#: apps/orgs/templates/orgs/_dash_biz_left.html
+msgid "A plan is a paid sponsorship of Better Volunteer."
+msgstr "플랜은 Better Volunteer에 대한 유료 후원입니다."
+
+#: apps/orgs/templates/orgs/_dash_biz_left.html
+msgid "Sponsorship options"
+msgstr "후원 옵션"
+
+#: apps/orgs/templates/orgs/_dash_biz_left.html
+msgid "Business profile"
+msgstr "기업 프로필"
+
+#: apps/orgs/templates/orgs/_dash_biz_left.html
+msgid "Team"
+msgstr "팀"
+
+#: apps/orgs/templates/orgs/_dash_biz_right.html
+msgid "Calendar"
+msgstr "달력"
+
+#: apps/orgs/templates/orgs/_dash_biz_right.html
+msgid "Days your business hosts or sponsors show a dot here."
+msgstr "회원님의 기업이 주최하거나 후원하는 날은 여기에 점으로 표시됩니다."
+
+#: apps/orgs/templates/orgs/_dash_biz_right.html
+msgid "Invite staff to join us"
+msgstr "직원을 초대하세요"
+
+#: apps/orgs/templates/orgs/_dash_day.html
+msgid "Signed up: %(count)s of %(capacity)s"
+msgstr "신청 인원: %(count)s명 / 정원 %(capacity)s명"
+
+#: apps/orgs/templates/orgs/_dash_day.html
+msgid "Signed up: %(count)s"
+msgstr "신청 인원: %(count)s명"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Show us who you are"
+msgstr "회원님이 어떤 분인지 알려 주세요"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "We have your document and will review your registration. You can add another or take one back."
+msgstr "문서를 받았으며, 등록을 검토하겠습니다. 문서를 더 추가하거나 되돌려 받으실 수 있습니다."
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "See your documents"
+msgstr "문서 보기"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "A church or public agency is in no nonprofit register. Add a document and we can review your registration."
+msgstr "교회 또는 공공 기관은 비영리단체 등록부에 없습니다. 문서를 추가해 주시면 등록을 검토하겠습니다."
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Add a document"
+msgstr "문서 추가"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Today"
+msgstr "오늘"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Open the live check-in board"
+msgstr "실시간 체크인 보드 열기"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "No volunteer day today."
+msgstr "오늘은 봉사 활동일이 없습니다."
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Coming up"
+msgstr "예정"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "See all volunteer days"
+msgstr "모든 봉사 활동일 보기"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "No volunteer day is planned yet."
+msgstr "아직 예정된 봉사 활동일이 없습니다."
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Post your first volunteer day"
+msgstr "첫 봉사 활동일 게시하기"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Recently verified hours"
+msgstr "최근 인증된 봉사 시간"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Verified hours appear here once you confirm the first entry from a volunteer."
+msgstr "자원봉사자의 첫 기록을 확인하면 인증된 봉사 시간이 여기에 표시됩니다."
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Verify hours"
+msgstr "시간 인증"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Your team"
+msgstr "회원님의 팀"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "See the team"
+msgstr "팀 보기"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "People on the team: %(count)s"
+msgstr "팀원: %(count)s명"
+
+#: apps/orgs/templates/orgs/_dash_np_centre.html
+msgid "Volunteer"
+msgstr "봉사자"
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "Your hours"
+msgstr "회원님의 봉사 시간"
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "Total Better Volunteer hours registered"
+msgstr "Better Volunteer에 등록된 총 봉사 시간"
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "Pending logged hours"
+msgstr "기록되어 대기 중인 봉사 시간"
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "You have overdue entries"
+msgstr "기한이 지난 기록이 있습니다"
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "View overdue"
+msgstr "기한 지난 기록 보기"
+
+#: apps/orgs/templates/orgs/_dash_np_left.html
+msgid "Overdue: %(count)s"
+msgstr "기한 지남: %(count)s건"
+
+#: apps/orgs/templates/orgs/_dash_np_right.html
+msgid "Add a volunteer day"
+msgstr "봉사 활동일 추가"
+
+#: apps/orgs/templates/orgs/_dash_np_right.html
+msgid "Only owners, admins and coordinators can post or change volunteer days."
+msgstr "소유자, 관리자, 코디네이터만 봉사 활동일을 게시하거나 변경할 수 있습니다."
+
+#: apps/orgs/templates/orgs/_dash_np_right.html
+msgid "You can post volunteer days once your organization is approved."
+msgstr "단체가 승인되면 봉사 활동일을 게시할 수 있습니다."
+
+#: apps/orgs/templates/orgs/_dash_np_right.html
+msgid "List days from your own calendar"
+msgstr "회원님의 달력에서 날짜 가져오기"
+
+#: apps/orgs/templates/orgs/_dash_np_right.html
+msgid "Categories"
+msgstr "분류"
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "Edit your page"
+msgstr "페이지 수정"
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "Approved. Your page is public."
+msgstr "승인되었습니다. 페이지가 공개되었습니다."
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "Waiting for approval. We review every new organization; only your team can see your page until then."
+msgstr "승인 대기 중입니다. 저희는 새로 등록된 모든 단체를 검토하며, 그동안 페이지는 팀만 볼 수 있습니다."
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "Not approved yet. Update your page and contact us to ask for another look."
+msgstr "아직 승인되지 않았습니다. 페이지를 수정하고 저희에게 연락하여 재검토를 요청해 주세요."
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "This organization is closed."
+msgstr "이 단체는 종료되었습니다."
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "Review your page"
+msgstr "페이지 검토"
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "View your public page"
+msgstr "공개 페이지 보기"
+
+#: apps/orgs/templates/orgs/_dash_profile.html
+msgid "Source: %(source)s"
+msgstr "출처: %(source)s"
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "What happens next"
+msgstr "다음 단계"
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "You registered"
+msgstr "등록하셨습니다"
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "We review it"
+msgstr "검토합니다"
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "A member of our team reads your registration. If you gave a register number, they check it against the official register."
+msgstr "저희 팀의 담당자가 등록 내용을 읽습니다. 등록 번호를 입력하셨다면 공식 등록부와 대조해 확인합니다."
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "Your page goes public"
+msgstr "페이지가 공개됩니다"
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "When we approve it, the message at the top of this page changes, your page is public and you can post volunteer days, once or every week."
+msgstr "승인되면 이 페이지 상단의 안내 문구가 바뀌고, 페이지가 공개되며, 봉사 활동일을 한 번 또는 매주 게시할 수 있습니다."
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "Invite your team while you wait"
+msgstr "기다리는 동안 팀원을 초대하세요"
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "On %(day)s. Only your team can see your page until we decide."
+msgstr "%(day)s. 저희가 결정할 때까지 팀만 페이지를 볼 수 있습니다."
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "We aimed to answer by %(day)s and it is taking longer. Your registration is still waiting, and nothing is lost."
+msgstr "%(day)s까지 답변드리려고 했으나 시간이 더 걸리고 있습니다. 등록은 아직 대기 중이며, 아무것도 잃어버리지 않았습니다."
+
+#: apps/orgs/templates/orgs/_dash_waiting.html
+msgid "We aim to answer by %(day)s."
+msgstr "%(day)s까지 답변드리는 것을 목표로 하고 있습니다."
+
+#: apps/orgs/templates/orgs/_finder.html
+msgid "Type at least three letters of the name, or the whole number."
+msgstr "이름의 글자를 최소 세 글자 입력하거나 등록 번호 전체를 입력해 주세요."
+
+#: apps/orgs/templates/orgs/_finder.html
+msgid "Search"
+msgstr "검색"
+
+#: apps/orgs/templates/orgs/_finder.html
+msgid "Name or %(number)s"
+msgstr "이름 또는 %(number)s"
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "We could not find that number"
+msgstr "그 번호를 찾을 수 없습니다"
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "We found this in the official register"
+msgstr "공식 등록부에서 확인되었습니다"
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "The register lists it as not active"
+msgstr "등록부에는 활동 중이 아닌 것으로 표시되어 있습니다"
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "Source"
+msgstr "출처"
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "A register may list a body as struck off, dissolved or winding up. You can still register; our team will look at it."
+msgstr "등록부에는 단체가 말소, 해산 또는 청산 중으로 표시되어 있을 수 있습니다. 그래도 등록하실 수 있으며, 저희 팀이 검토합니다."
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "Use this name and city on our page"
+msgstr "페이지에 이 이름과 도시를 사용하세요"
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "Another organization has already registered with this number. You can still register: our team reviews both."
+msgstr "다른 단체가 이미 이 번호로 등록했습니다. 그래도 등록하실 수 있으며, 저희 팀이 두 건을 모두 검토합니다."
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "A number alone does not show who you are. Our team still reviews every organization before its page is public."
+msgstr "번호만으로는 신원을 확인할 수 없습니다. 저희 팀은 페이지를 공개하기 전에 모든 단체를 검토합니다."
+
+#: apps/orgs/templates/orgs/_registry_check.html
+msgid "We did not find %(name)s %(number)s in the list from %(source)s. Please look for a typing mistake. If the number is right (a new organization may not be listed yet), you can still register: our team reviews it by hand."
+msgstr "%(source)s 목록에서 %(name)s %(number)s을(를) 찾지 못했습니다. 입력 오류가 없는지 확인해 주세요. 번호가 맞다면(새로 설립된 단체는 아직 목록에 없을 수 있습니다) 그래도 등록하실 수 있으며, 저희 팀이 직접 검토합니다."
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "From public records"
+msgstr "공개 기록에서"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Sources:"
+msgstr "출처:"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Mission"
+msgstr "사명"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Field of work"
+msgstr "활동 분야"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Programs"
+msgstr "프로그램"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Address"
+msgstr "주소"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Phone"
+msgstr "전화"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Public contact"
+msgstr "공개 연락처"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Details come from public sources and may be out of date."
+msgstr "정보는 공개 출처에서 가져왔으며 오래되었을 수 있습니다."
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Do you work here? Claim this page to correct, replace or remove any of it."
+msgstr "이곳에서 일하고 계신가요? 이 페이지의 내용을 바로잡고, 교체하거나, 삭제하려면 페이지의 소유권을 주장해 주세요."
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Ask for removal"
+msgstr "삭제 요청"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Logo of %(name)s"
+msgstr "%(name)s의 로고"
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Checked on %(date)s."
+msgstr "%(date)s에 확인했습니다."
+
+#: apps/orgs/templates/orgs/_rich.html
+msgid "Pictures were taken from %(host)s, the nonprofit’s own website."
+msgstr "사진은 비영리단체 자체 웹사이트인 %(host)s에서 가져왔습니다."
+
+#: apps/orgs/templates/orgs/banner.html
+msgid "Banner picture"
+msgstr "배너 사진"
+
+#: apps/orgs/templates/orgs/banner.html
+msgid "A wide picture at the top of your public page. Use a picture you own or have the right to show, with no faces of people who did not agree to it. Everyone who opens your page can see it once the page is approved."
+msgstr "공개 페이지 상단에 표시되는 넓은 사진입니다. 회원님이 소유하거나 게시할 권리가 있는 사진을 사용해 주세요. 동의하지 않은 사람의 얼굴이 없어야 합니다. 페이지가 승인되면 페이지를 여는 모든 사람이 이 사진을 볼 수 있습니다."
+
+#: apps/orgs/templates/orgs/banner.html
+msgid "Picture (wide, at least 800 pixels)"
+msgstr "사진(넓은 형식, 최소 800픽셀)"
+
+#: apps/orgs/templates/orgs/banner.html
+msgid "Save the banner"
+msgstr "배너 저장"
+
+#: apps/orgs/templates/orgs/banner.html
+msgid "Remove the banner"
+msgstr "배너 삭제"
+
+#: apps/orgs/templates/orgs/banner.html
+msgid "Only owners and admins can change this."
+msgstr "소유자와 관리자만 이를 변경할 수 있습니다."
+
+#: apps/orgs/templates/orgs/banner.html
+msgid "Back to your page settings"
+msgstr "페이지 설정으로 돌아가기"
+
+#: apps/orgs/templates/orgs/banner.html
+msgid "See how your public page looks"
+msgstr "공개 페이지가 어떻게 보이는지 확인하세요"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Browse nonprofits"
+msgstr "비영리단체 둘러보기"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Every organization in the official registers, by state or city."
+msgstr "공식 등록부의 모든 단체를 주(state) 또는 도시별로 볼 수 있습니다."
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Browse the registers"
+msgstr "등록부 둘러보기"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Browse"
+msgstr "둘러보기"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Where you are"
+msgstr "현재 위치"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "States"
+msgstr "주"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "First letter of the city"
+msgstr "도시의 첫 글자"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Jump to a letter"
+msgstr "글자로 이동"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Cities"
+msgstr "도시"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "That page took too long to load. Try again in a moment."
+msgstr "페이지를 불러오는 데 시간이 너무 오래 걸렸습니다. 잠시 후 다시 시도해 주세요."
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Pages"
+msgstr "페이지"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Previous"
+msgstr "이전"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Next"
+msgstr "다음"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Rather search by name or register number?"
+msgstr "이름 또는 등록 번호로 검색하시겠습니까?"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Organizations listed in %(country)s"
+msgstr "%(country)s에 등록된 단체"
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "%(total)s organizations from the official registers. Choose where to start, then a city, then the organization."
+msgstr "공식 등록부의 단체 %(total)s곳입니다. 시작할 지역을 고르고, 도시를 고른 다음 단체를 고르세요."
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "%(count)s organizations here. Choose a city."
+msgstr "여기에 단체 %(count)s곳이 있습니다. 도시를 고르세요."
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "%(count)s organizations in this city, in name order."
+msgstr "이 도시에 단체 %(count)s곳이 있으며, 이름순으로 정렬되어 있습니다."
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Showing %(first)s to %(last)s of %(count)s."
+msgstr "%(count)s곳 중 %(first)s번부터 %(last)s번까지 표시합니다."
+
+#: apps/orgs/templates/orgs/browse.html
+msgid "Listed from the official registers: %(sources)s. Better Volunteer has not checked these entries."
+msgstr "공식 등록부에서 가져온 목록입니다: %(sources)s. Better Volunteer는 이 항목들을 확인하지 않았습니다."
+
+#: apps/orgs/templates/orgs/dashboard.html
+msgid "Dashboard"
+msgstr "대시보드"
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "Your page"
+msgstr "회원님의 페이지"
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "(until it is approved, only your team sees it)"
+msgstr "(승인되기 전까지는 팀만 볼 수 있습니다)"
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "This is what people see on your public page. Changes show straight away once the page is approved."
+msgstr "이것이 사람들이 공개 페이지에서 보는 모습입니다. 페이지가 승인되면 변경 내용이 바로 반영됩니다."
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "Save"
+msgstr "저장"
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "Only owners and admins can change this page."
+msgstr "소유자와 관리자만 이 페이지를 변경할 수 있습니다."
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "Choose the causes you serve"
+msgstr "활동하는 관심 분야 고르기"
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "Add or change your banner picture"
+msgstr "배너 사진 추가 또는 변경"
+
+#: apps/orgs/templates/orgs/edit.html
+msgid "Pictures and details copied from public sources"
+msgstr "공개 출처에서 복사된 사진과 정보"
+
+#: apps/orgs/templates/orgs/find.html
+msgid "Find your nonprofit"
+msgstr "비영리단체 찾기"
+
+#: apps/orgs/templates/orgs/find.html
+msgid "Every nonprofit in the official registers is listed. Find yours and claim its page."
+msgstr "공식 등록부의 모든 비영리단체가 나열되어 있습니다. 회원님의 단체를 찾아 페이지의 소유권을 주장하세요."
+
+#: apps/orgs/templates/orgs/find.html
+msgid "For nonprofits"
+msgstr "비영리단체를 위한 안내"
+
+#: apps/orgs/templates/orgs/find.html
+msgid "Every nonprofit in the official registers is already listed. Find yours, then claim its page."
+msgstr "공식 등록부의 모든 비영리단체가 이미 나열되어 있습니다. 회원님의 단체를 찾은 후 페이지의 소유권을 주장하세요."
+
+#: apps/orgs/templates/orgs/find.html
+msgid "Type at least three letters, or the whole register number."
+msgstr "이름의 글자를 최소 세 글자 입력하거나 등록 번호 전체를 입력해 주세요."
+
+#: apps/orgs/templates/orgs/find.html
+msgid "That search took too long. Try more of the name, or the register number."
+msgstr "검색에 시간이 너무 오래 걸렸습니다. 이름을 더 입력하거나 등록 번호를 입력해 주세요."
+
+#: apps/orgs/templates/orgs/find.html
+msgid "Showing the first 20. Add more of the name to narrow the list."
+msgstr "처음 20곳을 표시합니다. 목록을 좁히려면 이름을 더 입력해 주세요."
+
+#: apps/orgs/templates/orgs/find.html
+msgid "Nothing found"
+msgstr "찾은 항목이 없습니다"
+
+#: apps/orgs/templates/orgs/find.html
+msgid "Check the spelling, or try a shorter part of the name or the register number. A nonprofit that is not in the register can still register by hand."
+msgstr "철자를 확인하거나 이름의 일부 또는 등록 번호를 짧게 입력해 보세요. 등록부에 없는 비영리단체도 직접 등록할 수 있습니다."
+
+#: apps/orgs/templates/orgs/find.html
+msgid "Register your nonprofit"
+msgstr "비영리단체 등록하기"
+
+#: apps/orgs/templates/orgs/find.html
+msgid "The registers are not available yet"
+msgstr "등록부를 아직 사용할 수 없습니다"
+
+#: apps/orgs/templates/orgs/find.html
+msgid "You can still register your nonprofit by hand. We review every new organization before its page is public."
+msgstr "직접 비영리단체를 등록하실 수 있습니다. 저희 팀은 새로 등록된 모든 단체를 검토한 후에 페이지를 공개합니다."
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Copied details"
+msgstr "복사된 정보"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Better Volunteer copied your address, phone, mission and programs from public registers, and your logo and cover picture from your own website. What you write on your page always comes first. You can replace the pictures, remove them, or withdraw everything copied."
+msgstr "Better Volunteer는 공개 등록부에서 주소, 전화번호, 사명, 프로그램을 복사했고, 회원님의 웹사이트에서 로고와 표지 사진을 복사했습니다. 페이지에 직접 작성한 내용이 항상 우선합니다. 사진을 교체하거나 삭제하거나, 복사된 모든 내용을 철회할 수 있습니다."
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Everything copied is withdrawn: your page shows only what you wrote."
+msgstr "복사된 내용을 모두 철회했습니다. 이제 페이지에는 회원님이 직접 작성한 내용만 표시됩니다."
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Nothing copied is shown on your page."
+msgstr "복사된 내용은 페이지에 표시되지 않습니다."
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Replace a picture"
+msgstr "사진 교체"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Logo (a square picture works best)"
+msgstr "로고(정사각형 사진이 가장 적합합니다)"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Save the logo"
+msgstr "로고 저장"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Cover picture (wide, at least 800 pixels)"
+msgstr "표지 사진(넓은 형식, 최소 800픽셀)"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Save the cover picture"
+msgstr "표지 사진 저장"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Remove"
+msgstr "삭제"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Remove the copied pictures"
+msgstr "복사된 사진 삭제"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Show the copied details again"
+msgstr "복사된 정보 다시 표시"
+
+#: apps/orgs/templates/orgs/imported.html
+msgid "Withdraw everything copied"
+msgstr "복사된 내용 모두 철회"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "This nonprofit is listed from the official register and has not joined Better Volunteer yet."
+msgstr "이 비영리단체는 공식 등록부에 있으며, 아직 Better Volunteer에 가입하지 않았습니다."
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "A claim is waiting for review"
+msgstr "소유권 주장이 검토를 기다리고 있습니다"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "Unclaimed"
+msgstr "소유권 미주장"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "I work here"
+msgstr "이곳에서 일합니다"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "I volunteered here"
+msgstr "이곳에서 봉사했습니다"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "About this page"
+msgstr "이 페이지에 관하여"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "This organization is listed from an official public list. It is not a member of Better Volunteer, so it has no volunteer days here and nobody can verify volunteer hours for it."
+msgstr "이 단체는 공식 공개 목록에서 가져왔습니다. Better Volunteer의 회원이 아니므로 이곳에는 봉사 활동일이 없으며, 이 단체의 봉사 시간은 아무도 확인할 수 없습니다."
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "This nonprofit is listed from the official register. It has not joined Better Volunteer yet, so it has no volunteer days here and nobody can verify volunteer hours for it."
+msgstr "이 비영리단체는 공식 등록부에서 가져왔습니다. 아직 Better Volunteer에 가입하지 않았으므로 이곳에는 봉사 활동일이 없으며, 이 단체의 봉사 시간은 아무도 확인할 수 없습니다."
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "If you volunteered here, choose “I volunteered here” to note your hours. Only you can see them, and they count toward nothing until this nonprofit joins and a team member verifies them."
+msgstr "이곳에서 봉사하셨다면 “이곳에서 봉사했습니다”를 선택하여 봉사 시간을 메모할 수 있습니다. 메모는 회원님만 볼 수 있으며, 이 비영리단체가 가입하고 팀원이 확인하기 전까지는 어떤 시간으로도 인정되지 않습니다."
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "Someone has already asked to claim this page and we are reviewing it. If you work here too, ask them to invite you to the team."
+msgstr "누군가 이미 이 페이지의 소유권을 주장했으며, 저희가 검토하고 있습니다. 회원님도 이곳에서 일하신다면 그분에게 팀에 초대해 달라고 요청해 주세요."
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "If you work here, choose “I work here”. We check the register and review every claim before the page is handed to you."
+msgstr "이곳에서 일하신다면 “이곳에서 일합니다”를 선택해 주세요. 저희는 등록부를 확인하고, 페이지를 넘기기 전에 모든 소유권 주장을 검토합니다."
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "Details"
+msgstr "세부 정보"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "Location"
+msgstr "위치"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "Registry"
+msgstr "등록부"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "Search for another nonprofit"
+msgstr "다른 비영리단체 찾기"
+
+#: apps/orgs/templates/orgs/listed.html
+msgid "%(kind)s (%(name)s ending %(last)s)"
+msgstr "%(kind)s(%(name)s, 끝자리 %(last)s)"
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Is this your organization?"
+msgstr "이 단체가 회원님의 단체입니까?"
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Register your organization"
+msgstr "단체 등록하기"
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Yes, this is our organization"
+msgstr "예, 우리 단체입니다"
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Register anyway"
+msgstr "그래도 등록"
+
+#: apps/orgs/templates/orgs/new.html
+msgid "No, change the number"
+msgstr "아니요, 번호를 변경하겠습니다"
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Tell us who you are. We review every new organization before its page is public. You become its owner and can invite your team afterwards."
+msgstr "회원님이 어떤 분인지 알려 주세요. 저희는 공개 페이지를 열기 전에 새로 등록된 모든 단체를 검토합니다. 등록 후 회원님이 소유자가 되며, 나중에 팀원을 초대할 수 있습니다."
+
+#: apps/orgs/templates/orgs/new.html
+msgid "Register"
+msgstr "등록"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Open the dashboard"
+msgstr "대시보드 열기"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Upcoming volunteer days"
+msgstr "예정된 봉사 활동일"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Only your team can see this page until it is approved."
+msgstr "승인되기 전까지 이 페이지는 팀만 볼 수 있습니다."
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Contact"
+msgstr "문의"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "No volunteer days are listed yet"
+msgstr "아직 등록된 봉사 활동일이 없습니다"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "When this nonprofit posts a volunteer day, it appears here."
+msgstr "이 비영리단체가 봉사 활동일을 게시하면 여기에 표시됩니다."
+
+#: apps/orgs/templates/orgs/page.html
+msgid "No rewards are on offer yet"
+msgstr "아직 제공되는 보상이 없습니다"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "When this business thanks volunteers with a reward, it appears here."
+msgstr "이 기업이 보상으로 자원봉사자에게 감사를 전하면 여기에 표시됩니다."
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Find volunteer opportunities near you"
+msgstr "근처의 봉사 기회 찾기"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Job openings"
+msgstr "채용 공고"
+
+#: apps/orgs/templates/orgs/page.html
+msgid "Remote"
+msgstr "원격 근무"
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Churches and public agencies such as schools, libraries and parks are in no nonprofit register, so we ask for one document before we hand you the page. Only our review team can open it, and we delete it as soon as we have decided."
+msgstr "학교, 도서관, 공원 같은 교회 및 공공 기관은 비영리단체 등록부에 없으므로, 페이지를 넘기기 전에 문서 한 부를 요청합니다. 이 문서는 검토팀만 열어 볼 수 있으며, 결정이 끝나면 바로 삭제합니다."
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "For example a letter from the tax authority, from your denomination or district, or an official letter showing you act for the agency. Do not send identity cards, passports, bank details or anyone’s home address."
+msgstr "예를 들어 세무 당국의 서한, 교단 또는 지구의 서한, 또는 회원님이 기관을 대표함을 보여 주는 공식 서한이 해당됩니다. 신분증, 여권, 은행 정보 또는 누군가의 자택 주소는 보내지 마세요."
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Add the document"
+msgstr "문서 추가"
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Owners and admins add the documents. Ask one of them if something is still missing."
+msgstr "소유자와 관리자가 문서를 추가합니다. 아직 빠진 자료가 있다면 그들 중 한 명에게 문의해 주세요."
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Documents for the review"
+msgstr "검토용 문서"
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Deleted after the review"
+msgstr "검토 후 삭제됨"
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Take it back"
+msgstr "철회하기"
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Nothing added yet."
+msgstr "아직 추가된 문서가 없습니다."
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Add one above and we will look at your registration with it."
+msgstr "위에서 문서를 추가하시면 그 문서로 등록 내용을 검토하겠습니다."
+
+#: apps/orgs/templates/orgs/proof.html
+msgid "Back to your dashboard"
+msgstr "대시보드로 돌아가기"
+
+#: apps/orgs/templates/orgs/removal.html
+msgid "Thank you. We read every request and hide the copied details of the page when it is right to."
+msgstr "감사합니다. 저희는 모든 요청을 읽으며, 적절한 경우 페이지에 복사된 정보를 숨깁니다."
+
+#: apps/orgs/templates/orgs/removal.html
+msgid "Back to the page"
+msgstr "페이지로 돌아가기"
+
+#: apps/orgs/templates/orgs/removal.html
+msgid "Leave this field empty"
+msgstr "이 칸을 비워 두십시오"
+
+#: apps/orgs/templates/orgs/removal.html
+msgid "Send request"
+msgstr "요청 보내기"
+
+#: apps/orgs/templates/orgs/removal.html
+msgid "How we handle your data"
+msgstr "데이터 처리 방식"
+
+#: apps/orgs/templates/orgs/removal.html
+msgid "The details on the page of %(name)s were copied from public sources. Tell us what should go. Staff decide; nothing is removed by this form alone. If you work here, claiming the page lets you correct or remove it yourself."
+msgstr "%(name)s 페이지의 정보는 공개 출처에서 복사되었습니다. 무엇을 삭제해야 하는지 알려 주세요. 직원이 결정하며, 이 양식만으로는 아무것도 삭제되지 않습니다. 이곳에서 일하신다면 페이지의 소유권을 주장하여 직접 수정하거나 삭제할 수 있습니다."
+
+#: apps/orgs/templates/orgs/team.html
+msgid "The people who run this organization. Invite someone by email, change their role or remove them."
+msgstr "이 단체를 운영하는 사람들입니다. 이메일로 사람을 초대하거나, 역할을 변경하거나, 제거할 수 있습니다."
+
+#: apps/orgs/templates/orgs/team.html
+msgid "The people who run this organization. Owners and admins manage the team."
+msgstr "이 단체를 운영하는 사람들입니다. 소유자와 관리자가 팀을 관리합니다."
+
+#: apps/orgs/templates/orgs/team.html
+msgid "People"
+msgstr "사람"
+
+#: apps/orgs/templates/orgs/team.html
+msgid "You"
+msgstr "회원님"
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Change role"
+msgstr "역할 변경"
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Leave the team"
+msgstr "팀 나가기"
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Invite someone"
+msgstr "사람 초대하기"
+
+#: apps/orgs/templates/orgs/team.html
+msgid "They see the invitation after they log in with this email address."
+msgstr "이 이메일 주소로 로그인하면 초대를 확인할 수 있습니다."
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Send invitation"
+msgstr "초대 보내기"
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Invitations waiting"
+msgstr "대기 중인 초대"
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Cancel invitation"
+msgstr "초대 취소"
+
+#: apps/orgs/templates/orgs/team.html
+msgid "Role of %(name)s"
+msgstr "%(name)s의 역할"
+
+#: apps/orgs/views.py
+msgid "Your organization is registered. Only your team can see its page until we approve it."
+msgstr "단체가 등록되었습니다. 저희가 승인할 때까지는 팀만 이 페이지를 볼 수 있습니다."
+
+#: apps/orgs/views.py
+msgid "Your page was saved."
+msgstr "페이지를 저장했습니다."

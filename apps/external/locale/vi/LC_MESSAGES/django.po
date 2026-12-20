@@ -1,0 +1,155 @@
+#
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/external/services.py
+msgid "Use the https address of your calendar (an .ics link)."
+msgstr "Hãy dùng địa chỉ https của lịch của bạn (liên kết .ics)."
+
+#: apps/external/services.py
+msgid "That address did not give us a calendar file."
+msgstr "Địa chỉ đó không cung cấp cho chúng tôi tệp lịch."
+
+#: apps/external/services.py
+msgid "That calendar file is too large."
+msgstr "Tệp lịch đó quá lớn."
+
+#: apps/external/services.py
+msgid "We could not read that calendar. Check the address and try again."
+msgstr "Chúng tôi không thể đọc lịch đó. Hãy kiểm tra địa chỉ và thử lại."
+
+#: apps/external/services.py
+msgid "You cannot change this organization's calendar."
+msgstr "Bạn không thể thay đổi lịch của tổ chức này."
+
+#: apps/external/services.py
+msgid "Too many tries. Please wait an hour."
+msgstr "Quá nhiều lần thử. Vui lòng đợi một giờ."
+
+#: apps/external/services.py
+msgid "The calendar was read a moment ago. Please try again in a few minutes."
+msgstr "Lịch vừa được đọc cách đây không lâu. Vui lòng thử lại sau vài phút."
+
+#: apps/external/templates/external/_card.html
+msgid "All day"
+msgstr "Cả ngày"
+
+#: apps/external/templates/external/_card.html
+msgid "Log hours (not verified until the organization confirms them)"
+msgstr "Ghi giờ (chưa được xác minh cho đến khi tổ chức xác nhận)"
+
+#: apps/external/templates/external/_card.html
+msgid "See it on their calendar"
+msgstr "Xem trên lịch của họ"
+
+#: apps/external/templates/external/_card.html
+msgid "Report a problem with this listing"
+msgstr "Báo cáo vấn đề với mục này"
+
+#: apps/external/templates/external/_card.html
+msgid "From %(name)s. Better Volunteer has not checked this day; you sign up on their page."
+msgstr "Từ %(name)s. Better Volunteer chưa kiểm tra ngày này; bạn đăng ký trên trang của họ."
+
+#: apps/external/templates/external/_card.html
+msgid "See it on %(name)s"
+msgstr "Xem trên %(name)s"
+
+#: apps/external/templates/external/_card.html
+msgid "Listed from %(name)s’s own calendar. Better Volunteer has not checked this day, and hours here are not verified by us."
+msgstr "Được liệt kê từ lịch riêng của %(name)s. Better Volunteer chưa kiểm tra ngày này, và giờ ở đây không do chúng tôi xác minh."
+
+#: apps/external/templates/external/_section.html
+msgid "Listed elsewhere"
+msgstr "Được đăng ở nơi khác"
+
+#: apps/external/templates/external/_section.html
+msgid "These days come from organisations’ own calendars and from public sources such as the National Park Service. They are not posted on Better Volunteer: you sign up with the organiser, and hours you log for them wait for the organisation to verify them."
+msgstr "Các ngày này đến từ lịch riêng của các tổ chức và từ các nguồn công khai như Sở Công viên Quốc gia. Chúng không được đăng trên Better Volunteer: bạn đăng ký với người tổ chức, và giờ bạn ghi cho các ngày này sẽ chờ tổ chức xác minh."
+
+#: apps/external/templates/external/feed.html
+msgid "Your calendar"
+msgstr "Lịch của bạn"
+
+#: apps/external/templates/external/feed.html
+msgid "List days from your own calendar"
+msgstr "Liệt kê các ngày từ lịch riêng của bạn"
+
+#: apps/external/templates/external/feed.html
+msgid "Add the address of your public calendar and the coming volunteer days in it appear on Better Volunteer’s Calendar and Explore pages, marked as listed from your calendar and linked back to it. We read it about once a day, never log in to anything and never copy anything but each day’s title, date, place and a short summary. These days are not volunteer days posted here: people sign up with you, and hours are not verified by us."
+msgstr "Khi bạn thêm địa chỉ lịch công khai của mình, các ngày tình nguyện sắp tới trong đó sẽ xuất hiện trên trang Lịch và Khám phá của Better Volunteer, được đánh dấu là lấy từ lịch của bạn và có liên kết trở lại. Chúng tôi đọc lịch khoảng mỗi ngày một lần, không bao giờ đăng nhập vào bất cứ đâu và chỉ sao chép tiêu đề, ngày, địa điểm và phần tóm tắt ngắn của từng ngày. Các ngày này không phải là ngày tình nguyện được đăng tại đây: mọi người đăng ký với bạn, và giờ không do chúng tôi xác minh."
+
+#: apps/external/templates/external/feed.html
+msgid "Your calendar address"
+msgstr "Địa chỉ lịch của bạn"
+
+#: apps/external/templates/external/feed.html
+msgid "Add your calendar address"
+msgstr "Thêm địa chỉ lịch của bạn"
+
+#: apps/external/templates/external/feed.html
+msgid "Save and read it now"
+msgstr "Lưu và đọc ngay"
+
+#: apps/external/templates/external/feed.html
+msgid "Add and read it now"
+msgstr "Thêm và đọc ngay"
+
+#: apps/external/templates/external/feed.html
+msgid "Only owners and admins of an approved nonprofit can change the calendar."
+msgstr "Chỉ chủ sở hữu và quản trị viên của tổ chức phi lợi nhuận đã được phê duyệt mới có thể thay đổi lịch."
+
+#: apps/external/templates/external/feed.html
+msgid "What we last read"
+msgstr "Lần đọc gần nhất của chúng tôi"
+
+#: apps/external/templates/external/feed.html
+msgid "Not read successfully yet."
+msgstr "Chưa đọc thành công."
+
+#: apps/external/templates/external/feed.html
+msgid "The last try did not work. The days already listed stay for up to a week; check the address."
+msgstr "Lần thử gần nhất không thành công. Các ngày đã liệt kê vẫn được giữ tối đa một tuần; hãy kiểm tra địa chỉ."
+
+#: apps/external/templates/external/feed.html
+msgid "Read it again"
+msgstr "Đọc lại"
+
+#: apps/external/templates/external/feed.html
+msgid "Stop listing my calendar"
+msgstr "Ngừng liệt kê lịch của tôi"
+
+#: apps/external/templates/external/feed.html
+msgid "Back to your dashboard"
+msgstr "Quay lại bảng điều khiển của bạn"
+
+#: apps/external/templates/external/feed.html
+msgid "%(count)s coming day listed, read %(when)s."
+msgid_plural "%(count)s coming days listed, read %(when)s."
+msgstr[0] "Có %(count)s ngày sắp tới được liệt kê, đọc %(when)s."
+
+#: apps/external/views.py
+msgid "Calendar address"
+msgstr "Địa chỉ lịch"
+
+#: apps/external/views.py
+msgid "The https address of your public calendar (an .ics link, or webcal://). Google Calendar, Outlook and most volunteer tools give you one."
+msgstr "Địa chỉ https của lịch công khai của bạn (liên kết .ics hoặc webcal://). Google Calendar, Outlook và hầu hết các công cụ tình nguyện đều cung cấp địa chỉ này."
+
+#: apps/external/views.py
+msgid "Your calendar was read. Its coming days are listed."
+msgstr "Lịch của bạn đã được đọc. Các ngày sắp tới đã được liệt kê."
+
+#: apps/external/views.py
+msgid "Your calendar is no longer listed."
+msgstr "Lịch của bạn không còn được liệt kê."
+
+#: apps/external/views.py
+msgid "Too many reports. Please try again later."
+msgstr "Quá nhiều báo cáo. Vui lòng thử lại sau."
+
+#: apps/external/views.py
+msgid "Thank you. We will look at this day."
+msgstr "Cảm ơn bạn. Chúng tôi sẽ xem xét ngày này."

@@ -1,0 +1,262 @@
+#
+msgid ""
+msgstr ""
+"Language: am\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/social/invite.py
+msgid "I use Better Volunteer to log my volunteer hours. You are welcome to join: %(url)s"
+msgstr "የበጎ ፈቃደኝነት ሰዓቶቼን ለመመዝገብ Better Volunteerን እጠቀማለሁ። ለመቀላቀል እንኳን ደህና መጡ፡ %(url)s"
+
+#: apps/social/meet.py
+msgid "A Better Volunteer"
+msgstr "አንድ Better Volunteer አባል"
+
+#: apps/social/services.py
+msgid "You follow as many people as is allowed. Stop following someone to follow another."
+msgstr "የተፈቀደውን ያህል ሰዎች ይከተላሉ። ሌላ ለመከተል አንዱን መከተል ያቁሙ።"
+
+#: apps/social/templates/social/_following.html
+msgid "People you follow"
+msgstr "የሚከተሏቸው ሰዎች"
+
+#: apps/social/templates/social/_following.html
+msgid "Turn the switch on to follow people. Anyone you already follow is kept and returns here."
+msgstr "ሰዎችን ለመከተል መቀያየሪያውን ያብሩ። አስቀድመው የሚከተሏቸው ሰዎች ይቀራሉ እና እዚህ ይመለሳሉ።"
+
+#: apps/social/templates/social/_following.html
+msgid "You are not following anyone yet"
+msgstr "እስካሁን ማንንም አይከተሉም"
+
+#: apps/social/templates/social/_following.html
+msgid "Choose Follow beside someone you may have met."
+msgstr "ያገኙትን ሰው ጎን «ተከተል»ን ይምረጡ።"
+
+#: apps/social/templates/social/_following.html
+msgid "People following you: %(count)s"
+msgstr "እርስዎን የሚከተሉ ሰዎች፡ %(count)s"
+
+#: apps/social/templates/social/_invite.html
+msgid "Invite a friend"
+msgstr "ጓደኛ ጋብዝ"
+
+#: apps/social/templates/social/_invite.html
+msgid "Send this from your own phone. We never read your contacts, and the message holds no name or hours of yours."
+msgstr "ይህን ከራስዎ ስልክ ይላኩ። እውቂያዎችዎን በጭራሽ አናነብም፣ መልዕክቱም የእርስዎን ስምም ሰዓትም አልያዘም።"
+
+#: apps/social/templates/social/_invite.html
+msgid "Send by WhatsApp"
+msgstr "በWhatsApp ላክ"
+
+#: apps/social/templates/social/_invite.html
+msgid "Send by text message"
+msgstr "በጽሑፍ መልዕክት ላክ"
+
+#: apps/social/templates/social/_invite.html
+msgid "Your invite link"
+msgstr "የጋበዙበት አገናኝ"
+
+#: apps/social/templates/social/_invite.html
+msgid "While Better Volunteer is open by invitation, a friend can join only if their email address is on the invitation list."
+msgstr "Better Volunteer በግብዣ ክፍት በሆነበት ጊዜ፣ ጓደኛ መቀላቀል የሚችለው ኢሜይል አድራሻቸው በግብዣ ዝርዝሩ ላይ ካለ ብቻ ነው።"
+
+#: apps/social/templates/social/_invite.html
+msgid "A friend who is not on it can join the waiting list."
+msgstr "በዝርዝሩ ላይ ያልሆነ ጓደኛ የጥበቃ ዝርዝሩን መቀላቀል ይችላል።"
+
+#: apps/social/templates/social/_invite.html
+msgid "Friends who joined with your link: %(count)s"
+msgstr "በአገናኝዎ የተቀላቀሉ ጓደኞች፡ %(count)s"
+
+#: apps/social/templates/social/_met.html
+msgid "People you may have met"
+msgstr "ተገናኝተው ሊሆን የሚችሉ ሰዎች"
+
+#: apps/social/templates/social/_met.html
+msgid "Turn on to see who you volunteered beside"
+msgstr "ከማን ጎን በጎ ፈቃደኝነት እንደሰሩ ለማየት ያብሩ"
+
+#: apps/social/templates/social/_met.html
+msgid "Suggestions stay hidden until you choose."
+msgstr "ምርጫ እስኪያደርጉ ድረስ ጥቆማዎች ተደብቀው ይቆያሉ።"
+
+#: apps/social/templates/social/_met.html
+msgid "Go to the switch"
+msgstr "ወደ መቀያየሪያው ይሂዱ"
+
+#: apps/social/templates/social/_met.html
+msgid "You and each person below had hours verified on the same volunteer day, and you both have this turned on."
+msgstr "እርስዎና ከታች ያለው እያንዳንዱ ሰው በተመሳሳይ የበጎ ፈቃደኝነት ቀን ሰዓታችሁ ተረጋግጧል፣ ሁለታችሁም ይህ በርቷል።"
+
+#: apps/social/templates/social/_met.html
+msgid "No one to suggest yet"
+msgstr "እስካሁን የሚጠቆም ሰው የለም"
+
+#: apps/social/templates/social/_met.html
+msgid "After a volunteer day beside someone who also has this turned on, and once your hours are verified, they appear here."
+msgstr "ይህ የበራለት ሰው ጎን የበጎ ፈቃደኝነት ቀን ከሰሩ በኋላ፣ ሰዓቶችዎም ከተረጋገጡ በኋላ እዚህ ይታያሉ።"
+
+#: apps/social/templates/social/_met.html
+msgid "Find a volunteer day"
+msgstr "የበጎ ፈቃደኝነት ቀን ፈልግ"
+
+#: apps/social/templates/social/_met.html
+msgid "People you hid: %(count)s"
+msgstr "የደበቋቸው ሰዎች፡ %(count)s"
+
+#: apps/social/templates/social/_optin.html
+msgid "Let people find you"
+msgstr "ሰዎች ያግኙዎት"
+
+#: apps/social/templates/social/_optin.html
+msgid "On"
+msgstr "በርቷል"
+
+#: apps/social/templates/social/_optin.html
+msgid "People you volunteered beside can see your name and fruit level, if they have this on too."
+msgstr "ጎን በጎ ፈቃደኝነት የሰሩባቸው ሰዎች ይህ እነሱም ከበራላቸው ስምዎንና የፍሬ ደረጃዎን ማየት ይችላሉ።"
+
+#: apps/social/templates/social/_optin.html
+msgid "Turn off"
+msgstr "አጥፋ"
+
+#: apps/social/templates/social/_optin.html
+msgid "Off"
+msgstr "ጠፍቷል"
+
+#: apps/social/templates/social/_optin.html
+msgid "Nobody can see you, and you see nobody, until you turn this on."
+msgstr "ይህን እስኪያበሩ ድረስ ማንም አያይዎትም፣ እርስዎም ማንንም አያዩም።"
+
+#: apps/social/templates/social/_optin.html
+msgid "Let people I volunteered beside find me"
+msgstr "ጎን በጎ ፈቃደኝነት የሰራኋቸው ሰዎች እንዲያገኙኝ ፍቀድ"
+
+#: apps/social/templates/social/_optin.html
+msgid "Two people appear to each other only when both have this on and both had hours verified on the same volunteer day. They see your name and fruit level. They never see your email address, which nonprofit, the date or the place. Turn it off at any time: you disappear at once, and what you follow is kept."
+msgstr "ሁለት ሰዎች እርስ በርስ የሚታዩት ሁለቱም ይህ ሲበራላቸውና ሁለቱም በተመሳሳይ የበጎ ፈቃደኝነት ቀን ሰዓታቸው ሲረጋገጥ ብቻ ነው። ስምዎንና የፍሬ ደረጃዎን ያያሉ። የኢሜይል አድራሻዎን፣ የትኛውን ድርጅት፣ ቀኑንም ሆነ ቦታውን በጭራሽ አያዩም። በማንኛውም ጊዜ ማጥፋት ይችላሉ፡ ወዲያውኑ ትጠፋላችሁ፣ የሚከተሉትና የደበቁት ይቀራል።"
+
+#: apps/social/templates/social/_person.html
+msgid "Follow"
+msgstr "ተከተል"
+
+#: apps/social/templates/social/_person.html
+msgid "Not now"
+msgstr "አሁን አይደለም"
+
+#: apps/social/templates/social/_person.html
+msgid "Stop following"
+msgstr "መከተል አቁም"
+
+#: apps/social/templates/social/_person.html
+msgid "Show again"
+msgstr "በድጋሚ አሳይ"
+
+#: apps/social/templates/social/_person.html
+msgid "Ask to connect"
+msgstr "ለመገናኘት ጠይቅ"
+
+#: apps/social/templates/social/_person.html
+msgid "View profile"
+msgstr "መገለጫ ይመልከቱ"
+
+#: apps/social/templates/social/_wa_invite.html
+msgid "Invite a friend to this day"
+msgstr "ለዚህ ቀን ጓደኛ ጋብዝ"
+
+#: apps/social/templates/social/_wa_invite.html
+msgid "Invite a friend to Better Volunteer"
+msgstr "ጓደኛ ወደ Better Volunteer ጋብዝ"
+
+#: apps/social/templates/social/_wa_invite.html
+msgid "This opens your own WhatsApp with a message ready to send. We never read your contacts or send anything for you."
+msgstr "ይህ በዝግጁ መልዕክት የተዘጋጀ የእርስዎን WhatsApp ይከፍታል። እውቂያዎችዎን በጭራሽ አናነብም ወይም ለእርስዎ ምንም አንልክም።"
+
+#: apps/social/templates/social/_wa_invite.html
+msgid "Invite via WhatsApp"
+msgstr "በWhatsApp ጋብዝ"
+
+#: apps/social/templates/social/invite.html
+msgid "You are invited"
+msgstr "ተጋብዘዋል"
+
+#: apps/social/templates/social/invite.html
+msgid "Better Volunteer"
+msgstr "Better Volunteer"
+
+#: apps/social/templates/social/invite.html
+msgid "You are invited to Better Volunteer"
+msgstr "ወደ Better Volunteer ተጋብዘዋል"
+
+#: apps/social/templates/social/invite.html
+msgid "Volunteers here log their hours, checked by location, a QR code or the organizer, and climb 20 fruit levels."
+msgstr "እዚህ ያሉ በጎ ፈቃደኞች ሰዓታቸውን ይመዘግባሉ፣ በአካባቢ፣ በQR ኮድ ወይም በአደራጁ ይረጋገጣል፣ እናም 20 የፍሬ ደረጃዎችን ይወጣሉ።"
+
+#: apps/social/templates/social/invite.html
+msgid "You are already a member."
+msgstr "ቀድሞውንም አባል ነዎት።"
+
+#: apps/social/templates/social/invite.html
+msgid "Go to my home"
+msgstr "ወደ መነሻዬ ሂድ"
+
+#: apps/social/templates/social/invite.html
+msgid "Join"
+msgstr "ተቀላቀል"
+
+#: apps/social/templates/social/invite.html
+msgid "Log in"
+msgstr "ይግቡ"
+
+#: apps/social/templates/social/invite.html
+msgid "Better Volunteer is open by invitation: you can join if your email address is on the invitation list."
+msgstr "Better Volunteer በግብዣ ክፍት ነው፡ ኢሜይል አድራሻዎ በግብዣ ዝርዝሩ ላይ ካለ መቀላቀል ይችላሉ።"
+
+#: apps/social/templates/social/people.html
+msgid "People"
+msgstr "ሰዎች"
+
+#: apps/social/templates/social/people.html
+msgid "Community"
+msgstr "ማህበረሰብ"
+
+#: apps/social/templates/social/people.html
+msgid "Meet the neighbours you volunteered beside, follow the ones you want to stay in touch with, and invite a friend. It is private until you choose."
+msgstr "ጎን በጎ ፈቃደኝነት የሰሩ ጎረቤቶችን ይተዋወቁ፣ ጋር መገናኘት የሚፈልጉትን ይከተሉ፣ ጓደኛም ይጋብዙ። እስክትመርጡ ድረስ የግል ነው።"
+
+#: apps/social/views.py
+msgid "Choose whether people you volunteered beside can find you."
+msgstr "ጎን በጎ ፈቃደኝነት የሰሩ ሰዎች ሊያገኙዎት እንደሚችሉ ይምረጡ።"
+
+#: apps/social/views.py
+msgid "Done. People you volunteered beside can now find you."
+msgstr "ተጠናቋል። ጎን በጎ ፈቃደኝነት የሰሩ ሰዎች አሁን ሊያገኙዎት ይችላሉ።"
+
+#: apps/social/views.py
+msgid "Done. Nobody can find you now. What you follow and hid is kept for when you turn it on."
+msgstr "ተጠናቋል። አሁን ማንም ሊያገኝዎት አይችልም። የተከተሉትና የደበቁት ይህን ሲያበሩ እንዲቆይ ይቀመጣል።"
+
+#: apps/social/views.py
+msgid "You now follow them."
+msgstr "አሁን ይከተሏቸዋል።"
+
+#: apps/social/views.py
+msgid "You stopped following them."
+msgstr "መከተል አቁመዋል።"
+
+#: apps/social/views.py
+msgid "Hidden. You can show them again below."
+msgstr "ተደብቋል። ከታች እንደገና ማሳየት ይችላሉ።"
+
+#: apps/social/views.py
+msgid "They can appear in your suggestions again."
+msgstr "በጥቆማዎችዎ ውስጥ በድጋሚ ሊታዩ ይችላሉ።"
+
+#: apps/social/wa.py
+msgid "Better Volunteer helps people find volunteer days and keep track of their hours. You are welcome to join: %(url)s"
+msgstr "Better Volunteer ሰዎች የበጎ ፈቃደኝነት ቀኖችን እንዲያገኙና ሰዓታቸውን እንዲከታተሉ ይረዳል። ለመቀላቀል እንኳን ደህና መጡ፡ %(url)s"
+
+#: apps/social/wa.py
+msgid "There is a volunteer day on Better Volunteer that you might like: %(title)s. See it and sign up: %(url)s"
+msgstr "በBetter Volunteer ላይ ሊወዱት የሚችሉት የበጎ ፈቃደኝነት ቀን አለ፡ %(title)s። ይመልከቱና ይመዝገቡ፡ %(url)s"

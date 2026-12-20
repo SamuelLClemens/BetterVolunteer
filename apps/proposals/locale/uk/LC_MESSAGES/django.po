@@ -1,0 +1,246 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/proposals/forms.py
+msgid "Nonprofit that would host the day"
+msgstr "Некомерційна організація, яка проводитиме цей день"
+
+#: apps/proposals/forms.py
+msgid "Propose as"
+msgstr "Запропонувати від імені"
+
+#: apps/proposals/forms.py
+msgid "Myself"
+msgstr "Себе"
+
+#: apps/proposals/forms.py
+msgid "Title"
+msgstr "Заголовок"
+
+#: apps/proposals/forms.py
+msgid "What volunteers will do"
+msgstr "Що робитимуть волонтери"
+
+#: apps/proposals/forms.py
+msgid "Time zone of the venue"
+msgstr "Часовий пояс місця"
+
+#: apps/proposals/forms.py
+msgid "Starts"
+msgstr "Початок"
+
+#: apps/proposals/forms.py
+msgid "Ends"
+msgstr "Завершення"
+
+#: apps/proposals/forms.py
+msgid "Venue name"
+msgstr "Назва місця"
+
+#: apps/proposals/forms.py
+msgid "Street address"
+msgstr "Адреса вулиці"
+
+#: apps/proposals/forms.py
+msgid "City"
+msgstr "Місто"
+
+#: apps/proposals/forms.py
+msgid "Venue pin (latitude, longitude)"
+msgstr "Позначка місця (широта, довгота)"
+
+#: apps/proposals/forms.py
+msgid "In a maps app, press and hold the venue, then copy the two numbers."
+msgstr "У застосунку карт натисніть і утримуйте місце, потім скопіюйте два числа."
+
+#: apps/proposals/forms.py
+msgid "Check-in distance (metres)"
+msgstr "Відстань для реєстрації (метри)"
+
+#: apps/proposals/forms.py
+msgid "Places"
+msgstr "Місця"
+
+#: apps/proposals/forms.py
+msgid "The place is public and open to anyone (a park, a street, a hall with open doors)."
+msgstr "Місце є публічним і відкритим для кожного (парк, вулиця, зал з відкритими дверима)."
+
+#: apps/proposals/forms.py
+msgid "Your full name"
+msgstr "Ваше повне ім'я"
+
+#: apps/proposals/forms.py
+msgid "Typing your name accepts the host statement above. It is saved with its version."
+msgstr "Введення вашого імені означає прийняття наведеної вище заяви організатора. Вона зберігається разом із версією."
+
+#: apps/proposals/forms.py
+msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
+msgstr "Введіть два числа, наприклад 32.0853, 34.7818 (спочатку широта, потім довгота)."
+
+#: apps/proposals/forms.py
+msgid "The day must end after it starts."
+msgstr "День має завершуватися після початку."
+
+#: apps/proposals/forms.py
+msgid "A volunteer day lasts at most 24 hours."
+msgstr "День волонтерства триває не більше 24 годин."
+
+#: apps/proposals/forms.py
+msgid "The day must start in the future."
+msgstr "День має початися в майбутньому."
+
+#: apps/proposals/rules.py
+msgid "Confirm that you are 18 or older before you take part in this."
+msgstr "Підтвердьте, що вам виповнилося 18 років, перш ніж брати участь."
+
+#: apps/proposals/rules.py
+msgid "You cannot propose a day for this business."
+msgstr "Ви не можете запропонувати день для цього підприємства."
+
+#: apps/proposals/rules.py
+msgid "Proposing a day opens once you are an Active member."
+msgstr "Пропонування дня стає доступним, щойно ви станете активним учасником."
+
+#: apps/proposals/rules.py
+msgid "You already have %(count)d proposals waiting. Withdraw one or wait for an answer."
+msgstr "У вас уже є %(count)d пропозицій в очікуванні. Відкличте одну або дочекайтеся відповіді."
+
+#: apps/proposals/rules.py
+msgid "Read and tick the risk statement before you join this day."
+msgstr "Прочитайте заяву про ризики та позначте її, перш ніж долучитися до цього дня."
+
+#: apps/proposals/services.py
+msgid "Only a claimed nonprofit can host a proposed day."
+msgstr "Запропонований день може проводити лише некомерційна організація, яка заявила на нього права."
+
+#: apps/proposals/services.py
+msgid "Type your full name to accept the host statement."
+msgstr "Введіть ваше повне ім’я, щоб прийняти заяву організатора."
+
+#: apps/proposals/services.py
+msgid "The place must be in the host's country."
+msgstr "Місце має бути в країні організатора."
+
+#: apps/proposals/services.py
+msgid "Propose a day that starts later, so the host has time to answer."
+msgstr "Запропонуйте день, який почнеться пізніше, щоб організатор мав час відповісти."
+
+#: apps/proposals/services.py
+msgid "This proposal cannot be withdrawn."
+msgstr "Цю пропозицію не можна відкликати."
+
+#: apps/proposals/services.py
+msgid "This proposal is not waiting for you."
+msgstr "Ця пропозиція не очікує на вас."
+
+#: apps/proposals/services.py
+msgid "Your role cannot change volunteer days."
+msgstr "Ваша роль не дозволяє змінювати дні волонтерства."
+
+#: apps/proposals/services.py
+msgid "This day does not ask for a risk statement."
+msgstr "Цей день не потребує заяви про ризики."
+
+#: apps/proposals/services.py
+msgid "This day cannot be reported here."
+msgstr "Про цей день тут не можна повідомити."
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "You accepted this statement."
+msgstr "Ви прийняли цю заяву."
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "I am 18 or older and I take part at my own risk."
+msgstr "Мені 18 років або більше, і я беру участь на власний ризик."
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "Accept and join"
+msgstr "Прийняти та долучитися"
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "Something wrong with this day? Tell staff (optional)"
+msgstr "Щось не так із цим днем? Повідомте персонал (необов’язково)"
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "Report this day"
+msgstr "Повідомити про цей день"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "My proposals"
+msgstr "Мої пропозиції"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "Propose a volunteer day"
+msgstr "Запропонувати день волонтерства"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "Open the day"
+msgstr "Відкрити день"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "Withdraw"
+msgstr "Відкликати"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "You have not proposed a day yet."
+msgstr "Ви ще не запропонували жодного дня."
+
+#: apps/proposals/templates/proposals/propose.html
+msgid "A claimed nonprofit reads your proposal. If it accepts, the day is posted under its name, with its check-in code and its team to verify the hours. You must be 18 or older, and the place must be public."
+msgstr "Некомерційна організація, яка заявила права, прочитає вашу пропозицію. Якщо вона її прийме, день буде опубліковано від її імені, з її кодом реєстрації та командою, яка перевірятиме години. Вам має бути 18 років або більше, а місце має бути публічним."
+
+#: apps/proposals/templates/proposals/propose.html
+msgid "Send the proposal"
+msgstr "Надіслати пропозицію"
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "Proposed days"
+msgstr "Запропоновані дні"
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "Accept and host"
+msgstr "Прийняти та провести"
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "Decline"
+msgstr "Відхилити"
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "No proposals are waiting."
+msgstr "Немає пропозицій в очікуванні."
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "Answered"
+msgstr "Відповіли"
+
+#: apps/proposals/texts.py
+msgid "Host statement (placeholder)"
+msgstr "Заява організатора (заповнювач)"
+
+#: apps/proposals/texts.py
+msgid "PLACEHOLDER, pending legal review. I propose this volunteer day as its host. I confirm that the place is public, that I am 18 or older, and that I am responsible for what I describe. Better Volunteer is a marketplace and network that connects people; it does not run, supervise or insure this day."
+msgstr "ЗАПОВНЮВАЧ, очікує юридичної перевірки. Я пропоную цей день волонтерства як його організатор. Я підтверджую, що місце є публічним, що мені 18 років або більше і що я відповідаю за те, що описую. Better Volunteer є маркетплейсом і мережею, які з’єднують людей; він не проводить, не контролює і не страхує цей день."
+
+#: apps/proposals/texts.py
+msgid "Taking part (placeholder)"
+msgstr "Участь (заповнювач)"
+
+#: apps/proposals/texts.py
+msgid "PLACEHOLDER, pending legal review. I am 18 or older. I take part in this volunteer day at my own risk. Better Volunteer connects people and does not run, supervise or insure the day."
+msgstr "ЗАПОВНЮВАЧ, очікує юридичної перевірки. Мені 18 років або більше. Я беру участь у цьому дні волонтерства на власний ризик. Better Volunteer з’єднує людей і не проводить, не контролює і не страхує день."
+
+#: apps/proposals/views.py
+msgid "Your proposal was sent to the nonprofit."
+msgstr "Вашу пропозицію надіслано некомерційній організації."
+
+#: apps/proposals/views.py
+msgid "You are signed up."
+msgstr "Ви записані."
+
+#: apps/proposals/views.py
+msgid "Thank you. This day is hidden while staff look at it."
+msgstr "Дякуємо. Цей день приховано, доки персонал його перевіряє."

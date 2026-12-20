@@ -18,7 +18,23 @@ import shot  # noqa: E402
 WIDTH = 375
 LANGS = ("en", "he")
 # The menu offers ten languages (owner, 2026-12-17) and long labels push the header: the home page in each, at the widths that failed.
-ALL_LANGS = ("en", "he", "ar", "ru", "es", "fr", "pt-br", "de", "zh-hans", "hi")
+ALL_LANGS = (
+    "en",
+    "he",
+    "ar",
+    "ru",
+    "es",
+    "fr",
+    "pt-br",
+    "de",
+    "zh-hans",
+    "hi",
+    "vi",
+    "tl",
+    "ko",
+    "uk",
+    "am",
+)
 HEADER_WIDTHS = (340, 375, 400, 768, 1024)
 PUBLIC = [
     "/",

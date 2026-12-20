@@ -79,16 +79,16 @@
    wrap and narrow to their longest word, so the bar never pushes the page sideways at any width.
    (One :lang() each: Chrome drops a rule that gives :lang() a list.) */
 @media (max-width: 479px) {
-  .topbar:is(:lang(de), :lang(es), :lang(fr), :lang(hi), :lang(pt), :lang(ru)) {
+  .topbar:is(:lang(de), :lang(es), :lang(fr), :lang(hi), :lang(pt), :lang(ru), :lang(tl), :lang(uk), :lang(vi)) {
     gap: var(--s-1);
     padding-inline: var(--s-2);
   }
 
-  .topbar:is(:lang(de), :lang(es), :lang(fr), :lang(hi), :lang(pt), :lang(ru)) > .brand {
+  .topbar:is(:lang(de), :lang(es), :lang(fr), :lang(hi), :lang(pt), :lang(ru), :lang(tl), :lang(uk), :lang(vi)) > .brand {
     flex-shrink: 1000;
   }
 
-  .topbar:is(:lang(de), :lang(es), :lang(fr), :lang(hi), :lang(pt), :lang(ru)) > .btn.btn {
+  .topbar:is(:lang(de), :lang(es), :lang(fr), :lang(hi), :lang(pt), :lang(ru), :lang(tl), :lang(uk), :lang(vi)) > .btn.btn {
     flex-shrink: 1;
     padding-inline: var(--s-2);
     font-size: 0.875rem;
@@ -96,13 +96,13 @@
     white-space: normal;
   }
 
-  .topbar:is(:lang(de), :lang(es), :lang(fr), :lang(hi), :lang(pt), :lang(ru)) .lang-btn > span {
+  .topbar:is(:lang(de), :lang(es), :lang(fr), :lang(hi), :lang(pt), :lang(ru), :lang(tl), :lang(uk), :lang(vi)) .lang-btn > span {
     display: none;
   }
 }
 
 @media (max-width: 359px) {
-  .topbar:is(:lang(de), :lang(es), :lang(fr), :lang(hi), :lang(pt), :lang(ru)) > .btn.btn {
+  .topbar:is(:lang(de), :lang(es), :lang(fr), :lang(hi), :lang(pt), :lang(ru), :lang(tl), :lang(uk), :lang(vi)) > .btn.btn {
     font-size: 0.75rem;
   }
 }
@@ -160,7 +160,7 @@
 
 /* Long menu words: the whole name fits only from 1480 px (measured); the logo alone reads better than a cut name */
 @media (min-width: 1024px) and (max-width: 1479px) {
-  .topbar:is(:lang(de), :lang(es), :lang(fr), :lang(pt), :lang(ru)) .brand-name {
+  .topbar:is(:lang(de), :lang(es), :lang(fr), :lang(pt), :lang(ru), :lang(tl), :lang(uk), :lang(vi)) .brand-name {
     display: none;
   }
 }

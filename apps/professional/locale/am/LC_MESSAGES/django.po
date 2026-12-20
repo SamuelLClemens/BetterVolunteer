@@ -1,0 +1,264 @@
+#
+msgid ""
+msgstr ""
+"Language: am\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/professional/links.py
+msgid "Record links are switched off."
+msgstr "የመዝገብ ማገናኛዎች ጠፍተዋል።"
+
+#: apps/professional/links.py
+msgid "A record link is never made for someone under 18."
+msgstr "ከ18 ዓመት በታች ለሆነ ሰው የመዝገብ ማገናኛ በፍጹም አይፈጠርም።"
+
+#: apps/professional/links.py
+msgid "Tick at least one part for the link to show."
+msgstr "ማገናኛው እንዲታይ ቢያንስ አንድ ክፍል ምልክት ያድርጉ።"
+
+#: apps/professional/links.py
+msgid "Choose from 1 to %(days)s days."
+msgstr "ከ1 እስከ %(days)s ቀናት ይምረጡ።"
+
+#: apps/professional/links.py
+msgid "You have the most links allowed. Revoke one first."
+msgstr "ከተፈቀደው ከፍተኛ ቁጥር ማገናኛ ላይ ደርሰዋል። መጀመሪያ አንዱን ይሰርዙ።"
+
+#: apps/professional/parts.py
+msgid "Verified hours by skill and cause"
+msgstr "በክህሎትና በምክንያት የተረጋገጡ ሰዓቶች"
+
+#: apps/professional/parts.py
+msgid "Endorsed skills"
+msgstr "የጸደቁ ክህሎቶች"
+
+#: apps/professional/parts.py
+msgid "Recommendations"
+msgstr "ምክሮች"
+
+#: apps/professional/parts.py
+msgid "Badges and level"
+msgstr "ባጆችና ደረጃ"
+
+#: apps/professional/parts.py
+msgid "Hours a nonprofit's team verified, added up by skill and by cause. Never a rating, a flag or a reliability number."
+msgstr "የለትርፍ ያልተቋቋመ ድርጅት ቡድን ያረጋገጣቸው ሰዓቶች፣ በክህሎትና በምክንያት ተደምረው። ደረጃ፣ ባንዲራ ወይም የአስተማማኝነት ቁጥር በፍጹም አይደለም።"
+
+#: apps/professional/parts.py
+msgid "Skills nonprofits endorsed, with how many endorsed each. You accepted each one."
+msgstr "ለትርፍ ያልተቋቋሙ ድርጅቶች የደገፉዋቸው ክህሎቶች፣ እያንዳንዳቸው ስንት ጊዜ እንደተደገፉ። እያንዳንዳቸውን ተቀብለዋል።"
+
+#: apps/professional/parts.py
+msgid "Recommendations you accepted: the words, the writer's first name and role. Never the nonprofit. One you hid never shows."
+msgstr "የተቀበሏቸው ምክሮች፦ ቃላቱ፣ የጸሐፊው የመጀመሪያ ስምና ሚና። ድርጅቱ በፍጹም አይታይም። የደበቁት አንድ ምክር በፍጹም አይታይም።"
+
+#: apps/professional/parts.py
+msgid "The badges you earned and your level."
+msgstr "ያገኟቸው ባጆችና ደረጃዎ።"
+
+#: apps/professional/templates/professional/_chip.html
+msgid "Save"
+msgstr "አስቀምጥ"
+
+#: apps/professional/templates/professional/_chip.html
+msgid "Who sees %(part)s:"
+msgstr "%(part)s ማን ያያል፦"
+
+#: apps/professional/templates/professional/_chip.html
+msgid "Who sees %(part)s"
+msgstr "%(part)s ማን ያያል"
+
+#: apps/professional/templates/professional/_privacy_row.html
+msgid "Your professional side"
+msgstr "የሙያዊ ጎንዎ"
+
+#: apps/professional/templates/professional/_privacy_row.html
+msgid "Verified hours, endorsements, recommendations and badges, each with an audience of its own. Every part starts as Only me."
+msgstr "የተረጋገጡ ሰዓቶች፣ ድጋፎች፣ ምክሮችና ባጆች፤ እያንዳንዳቸው የራሳቸው ታዳሚ አላቸው። እያንዳንዱ ክፍል በ«እኔ ብቻ» ይጀምራል።"
+
+#: apps/professional/templates/professional/_record.html
+msgid "No verified hours yet. Hours a nonprofit's team verified will show here."
+msgstr "እስካሁን የተረጋገጠ ሰዓት የለም። የለትርፍ ያልተቋቋመ ድርጅት ቡድን ያረጋገጣቸው ሰዓቶች እዚህ ይታያሉ።"
+
+#: apps/professional/templates/professional/_record.html
+msgid "verified hours"
+msgstr "የተረጋገጡ ሰዓቶች"
+
+#: apps/professional/templates/professional/_record.html
+msgid "days"
+msgstr "ቀናት"
+
+#: apps/professional/templates/professional/_record.html
+msgid "nonprofits"
+msgstr "ለትርፍ ያልተቋቋሙ ድርጅቶች"
+
+#: apps/professional/templates/professional/_record.html
+msgid "By skill"
+msgstr "በክህሎት"
+
+#: apps/professional/templates/professional/_record.html
+msgid "No hours here carry a skill yet."
+msgstr "እስካሁን እዚህ ምንም ሰዓት ክህሎት የለውም።"
+
+#: apps/professional/templates/professional/_record.html
+msgid "By cause"
+msgstr "በምክንያት"
+
+#: apps/professional/templates/professional/_record.html
+msgid "No hours here carry a cause yet."
+msgstr "እስካሁን እዚህ ምንም ሰዓት ምክንያት የለውም።"
+
+#: apps/professional/templates/professional/_record.html
+msgid "A day can carry more than one skill or cause, so these lines can add up to more than the total. Hours logged by hand carry neither."
+msgstr "አንድ ቀን ከአንድ በላይ ክህሎትም ሆነ ምክንያት ሊኖረው ይችላል፤ ስለዚህ እነዚህ መስመሮች ከጠቅላላው በላይ ሊደመሩ ይችላሉ። በእጅ የተመዘገቡ ሰዓቶች ሁለቱንም አይይዙም።"
+
+#: apps/professional/templates/professional/_record.html
+msgid "No endorsements accepted yet."
+msgstr "እስካሁን የተቀበሉት ድጋፍ የለም።"
+
+#: apps/professional/templates/professional/_record.html
+msgid "No recommendations accepted yet."
+msgstr "እስካሁን የተቀበሉት ምክር የለም።"
+
+#: apps/professional/templates/professional/_record.html
+msgid "No badges earned yet."
+msgstr "እስካሁን ያገኙት ባጅ የለም።"
+
+#: apps/professional/templates/professional/_record.html
+msgid "%(label)s: endorsed %(count)s time"
+msgid_plural "%(label)s: endorsed %(count)s times"
+msgstr[0] "%(label)s፦ %(count)s ጊዜ ተደግፏል"
+msgstr[1] "%(label)s፦ %(count)s ጊዜ ተደግፏል"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Privacy"
+msgstr "ግላዊነት"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Build what an employer or a school could read: verified hours, endorsements, recommendations and badges. Each part has its own audience, and every part starts as Only me."
+msgstr "አሠሪ ወይም ትምህርት ቤት ማንበብ የሚችለውን ይገንቡ፦ የተረጋገጡ ሰዓቶች፣ ድጋፎች፣ ምክሮችና ባጆች። እያንዳንዱ ክፍል የራሱ ታዳሚ አለው፤ እያንዳንዱም ክፍል በ«እኔ ብቻ» ይጀምራል።"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Other members cannot open this page yet. Until then, a part you share can reach people only through a record link, once links open."
+msgstr "ሌሎች አባላት ይህንን ገጽ እስካሁን መክፈት አይችሉም። እስከዚያው ድረስ ያጋሩት ክፍል ማገናኛዎች ሲከፈቱ በመዝገብ ማገናኛ ብቻ ሰዎችን ሊደርስ ይችላል።"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Your record link"
+msgstr "የመዝገብዎ ማገናኛ"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Record links"
+msgstr "የመዝገብ ማገናኛዎች"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Record links are for members aged 18 and over."
+msgstr "የመዝገብ ማገናኛዎች ለ18 ዓመትና ከዚያ በላይ ለሆኑ አባላት ናቸው።"
+
+#: apps/professional/templates/professional/manage.html
+msgid "A link shows the parts you tick to anyone who holds it, until the day you choose. You can end it at any time."
+msgstr "ማገናኛው ምልክት ያደረጉባቸውን ክፍሎች ለያዘው ሁሉ ያሳያል፤ እርስዎ በመረጡት ቀን እስኪያበቃ ድረስ። በማንኛውም ጊዜ ማቋረጥ ይችላሉ።"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Parts the link shows"
+msgstr "ማገናኛው የሚያሳያቸው ክፍሎች"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Show my name on the link"
+msgstr "ስሜን በማገናኛው ላይ አሳይ"
+
+#: apps/professional/templates/professional/manage.html
+msgid "A label only you see (optional)"
+msgstr "እርስዎ ብቻ የሚያዩት መለያ (አማራጭ)"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Make a record link"
+msgstr "የመዝገብ ማገናኛ ፍጠር"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Links that work now"
+msgstr "አሁን የሚሠሩ ማገናኛዎች"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Record link"
+msgstr "የመዝገብ ማገናኛ"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Revoke"
+msgstr "ሰርዝ"
+
+#: apps/professional/templates/professional/manage.html
+msgid "No links work right now."
+msgstr "አሁን የሚሠራ ማገናኛ የለም።"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Copy it now. It is shown only once, and it works until %(when)s."
+msgstr "አሁን ይቅዱት። አንድ ጊዜ ብቻ ይታያል፤ እስከ %(when)s ድረስ ይሠራል።"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Days the link works (1 to %(most)s)"
+msgstr "ማገናኛው የሚሠራባቸው ቀናት (ከ1 እስከ %(most)s)"
+
+#: apps/professional/templates/professional/manage.html
+msgid "Works until %(when)s"
+msgstr "እስከ %(when)s ድረስ ይሠራል"
+
+#: apps/professional/templates/professional/member.html
+msgid "Professional record"
+msgstr "የሙያ መዝገብ"
+
+#: apps/professional/templates/professional/member.html
+msgid "A Better Volunteer"
+msgstr "አንድ Better Volunteer አባል"
+
+#: apps/professional/templates/professional/member.html
+msgid "Time a nonprofit's team verified, and what came of it. Only the parts this person shares with you show."
+msgstr "የለትርፍ ያልተቋቋመ ድርጅት ቡድን ያረጋገጠው ጊዜና የተገኘው ውጤት። ይህ ሰው ከእርስዎ ጋር የሚያጋራቸው ክፍሎች ብቻ ይታያሉ።"
+
+#: apps/professional/templates/professional/member.html
+msgid "Open the profile"
+msgstr "መገለጫውን ክፈት"
+
+#: apps/professional/templates/professional/record.html
+msgid "Volunteer record"
+msgstr "የበጎ ፈቃደኛ መዝገብ"
+
+#: apps/professional/templates/professional/record.html
+msgid "Nothing to show yet."
+msgstr "ገና የሚታይ ነገር የለም።"
+
+#: apps/professional/templates/professional/record.html
+msgid "Hours were verified by each nonprofit's team. Better Volunteer shows no ratings or flags here."
+msgstr "ሰዓቶቹ በእያንዳንዱ ለትርፍ ያልተቋቋመ ድርጅት ቡድን ተረጋግጠዋል። Better Volunteer እዚህ ምንም ደረጃ ወይም ባንዲራ አያሳይም።"
+
+#: apps/professional/templates/professional/record.html
+msgid "Shared by this person with you. It is open until %(when)s, or sooner if they end it."
+msgstr "ይህ ሰው ከእርስዎ ጋር ያጋራው። እስከ %(when)s ድረስ ክፍት ነው፤ ወይም እሳቸው ቀድመው ካቋረጡት ከዚያ በፊት።"
+
+#: apps/professional/templatetags/professional_tags.py
+msgid "%(hours)s h %(minutes)s min"
+msgstr "%(hours)s ሰዓት %(minutes)s ደቂቃ"
+
+#: apps/professional/templatetags/professional_tags.py
+msgid "%(hours)s h"
+msgstr "%(hours)s ሰዓት"
+
+#: apps/professional/templatetags/professional_tags.py
+msgid "%(minutes)s min"
+msgstr "%(minutes)s ደቂቃ"
+
+#: apps/professional/views.py
+msgid "Choose who can see this part."
+msgstr "ይህንን ክፍል ማን ማየት እንደሚችል ይምረጡ።"
+
+#: apps/professional/views.py
+msgid "That audience is not one you can choose for this part."
+msgstr "ያ ታዳሚ ለዚህ ክፍል ሊመርጡት የሚችሉት አይደለም።"
+
+#: apps/professional/views.py
+msgid "Saved. Who sees %(part)s was updated."
+msgstr "ተቀምጧል። %(part)s ማን እንደሚያየው ተዘምኗል።"
+
+#: apps/professional/views.py
+msgid "The link was revoked. It no longer opens."
+msgstr "ማገናኛው ተሰርዟል። ከአሁን በኋላ አይከፈትም።"

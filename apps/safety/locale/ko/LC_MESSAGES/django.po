@@ -1,0 +1,218 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/safety/forms.py
+msgid "What is wrong?"
+msgstr "무엇이 문제입니까?"
+
+#: apps/safety/forms.py
+msgid "Choose a reason"
+msgstr "사유 선택"
+
+#: apps/safety/forms.py
+msgid "More detail (optional)"
+msgstr "상세 내용(선택 사항)"
+
+#: apps/safety/hide.py
+msgid "Your profile"
+msgstr "내 프로필"
+
+#: apps/safety/hide.py
+msgid "Your photo"
+msgstr "내 사진"
+
+#: apps/safety/hide.py
+msgid "Your banner"
+msgstr "내 배너"
+
+#: apps/safety/hide.py
+msgid "Your picture"
+msgstr "내 사진"
+
+#: apps/safety/hide.py
+msgid "Choose a reason from the list."
+msgstr "목록에서 사유를 선택해 주십시오."
+
+#: apps/safety/hide.py
+msgid "That item no longer exists."
+msgstr "해당 항목이 더 이상 존재하지 않습니다."
+
+#: apps/safety/notices.py
+msgid "Your profile was hidden from others"
+msgstr "내 프로필이 다른 사람에게 숨겨졌습니다"
+
+#: apps/safety/notices.py
+msgid "Your photo was hidden from others"
+msgstr "내 사진이 다른 사람에게 숨겨졌습니다"
+
+#: apps/safety/notices.py
+msgid "Your banner was hidden from others"
+msgstr "내 배너가 다른 사람에게 숨겨졌습니다"
+
+#: apps/safety/notices.py
+msgid "Your picture was hidden from others"
+msgstr "내 사진이 다른 사람에게 숨겨졌습니다"
+
+#: apps/safety/notices.py
+msgid "Your profile is shown again"
+msgstr "내 프로필이 다시 표시됩니다"
+
+#: apps/safety/notices.py
+msgid "Your photo is shown again"
+msgstr "내 사진이 다시 표시됩니다"
+
+#: apps/safety/notices.py
+msgid "Your banner is shown again"
+msgstr "내 배너가 다시 표시됩니다"
+
+#: apps/safety/notices.py
+msgid "Your picture is shown again"
+msgstr "내 사진이 다시 표시됩니다"
+
+#: apps/safety/notices.py
+msgid "Reason: %(reason)s. Only you can see it now. Open your profile to see what you can do."
+msgstr "사유: %(reason)s. 현재 작성자님만 볼 수 있습니다. 프로필을 열어 가능한 조치를 확인해 주십시오."
+
+#: apps/safety/notices.py
+msgid "Our team showed it again. Who can see your profile still follows your own choice."
+msgstr "운영팀이 다시 표시하였습니다. 프로필을 볼 수 있는 대상은 여전히 본인이 선택한 설정을 따릅니다."
+
+#: apps/safety/notices.py
+msgid "Something of yours was hidden"
+msgstr "회원님의 항목이 숨겨졌습니다"
+
+#: apps/safety/notices.py
+msgid "When our team hides your profile or a picture."
+msgstr "운영팀이 회원님의 프로필이나 사진을 숨길 때 알립니다."
+
+#: apps/safety/notices.py
+msgid "Something of yours was shown again"
+msgstr "회원님의 항목이 다시 표시되었습니다"
+
+#: apps/safety/notices.py
+msgid "When our team shows your profile or a picture again."
+msgstr "운영팀이 회원님의 프로필이나 사진을 다시 표시할 때 알립니다."
+
+#: apps/safety/reports.py
+msgid "Choose a reason."
+msgstr "사유를 선택해 주십시오."
+
+#: apps/safety/restrictions.py
+msgid "You cannot post right now."
+msgstr "지금은 게시할 수 없습니다."
+
+#: apps/safety/restrictions.py
+msgid "Staff cannot limit themselves."
+msgstr "직원은 자신을 제한할 수 없습니다."
+
+#: apps/safety/templates/safety/_form.html
+msgid "Send report"
+msgstr "신고 보내기"
+
+#: apps/safety/templates/safety/_form.html
+msgid "Plain text, at most %(count)s characters. Do not add anyone's contact details."
+msgstr "일반 텍스트로 최대 %(count)s자까지 입력할 수 있습니다. 누구의 연락처도 입력하지 마십시오."
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "Hidden by our team"
+msgstr "운영팀이 숨김"
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "Only you can see it now. Nothing was deleted."
+msgstr "현재 작성자님만 볼 수 있습니다. 삭제된 내용은 없습니다."
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "You can change what it shows, or make your profile private."
+msgstr "표시 내용을 변경하거나 프로필을 비공개로 설정할 수 있습니다."
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "%(what)s is hidden from others"
+msgstr "%(what)s이(가) 다른 사람에게 숨겨져 있습니다"
+
+#: apps/safety/templates/safety/_hidden.html
+msgid "Our team hid it. Reason: %(reason)s."
+msgstr "운영팀이 숨겼습니다. 사유: %(reason)s."
+
+#: apps/safety/templates/safety/_report_profile.html
+msgid "Report this profile"
+msgstr "이 프로필 신고"
+
+#: apps/safety/templates/safety/_report_profile.html
+msgid "(you will be asked to log in first)"
+msgstr "(먼저 로그인하도록 안내됩니다)"
+
+#: apps/safety/templates/safety/report.html
+msgid "Safety"
+msgstr "안전"
+
+#: apps/safety/templates/safety/report.html
+msgid "Tell us what is wrong. Our team reads every report we receive. The person you report is never told who reported."
+msgstr "문제 내용을 알려 주십시오. 운영팀이 접수된 모든 신고를 검토합니다. 신고 대상자에게는 신고자가 누구인지 알리지 않습니다."
+
+#: apps/safety/templates/safety/report.html
+msgid "Cancel and go back"
+msgstr "취소하고 돌아가기"
+
+#: apps/safety/templates/safety/thanks.html
+msgid "Thank you"
+msgstr "감사합니다"
+
+#: apps/safety/templates/safety/thanks.html
+msgid "Our team reads the reports we receive. The person you reported is never told who reported."
+msgstr "운영팀이 접수된 신고를 검토합니다. 신고 대상자에게는 신고자가 누구인지 알리지 않습니다."
+
+#: apps/safety/templates/safety/thanks.html
+msgid "Back to home"
+msgstr "홈으로 돌아가기"
+
+#: apps/safety/views.py
+msgid "You have sent the most reports we take in one day. Please try again tomorrow."
+msgstr "하루에 접수 가능한 신고 횟수를 초과하였습니다. 내일 다시 시도해 주십시오."
+
+#: apps/safety/views.py
+msgid "Report this image"
+msgstr "이 이미지 신고"
+
+#: data/safety.json
+msgid "Hateful, offensive or violent"
+msgstr "증오, 모욕 또는 폭력적인 내용"
+
+#: data/safety.json
+msgid "Harassment or threats"
+msgstr "괴롭힘 또는 협박"
+
+#: data/safety.json
+msgid "Shows someone's private information"
+msgstr "누군가의 개인정보를 노출함"
+
+#: data/safety.json
+msgid "Pretends to be another person or organization"
+msgstr "다른 사람이나 단체를 사칭함"
+
+#: data/safety.json
+msgid "Sexual or graphic content"
+msgstr "성적이거나 노골적인 내용"
+
+#: data/safety.json
+msgid "Spam or advertising"
+msgstr "스팸 또는 광고"
+
+#: data/safety.json
+msgid "Something else"
+msgstr "기타"
+
+#: data/safety.json
+msgid "It was hidden by mistake"
+msgstr "실수로 숨겨졌습니다"
+
+#: data/safety.json
+msgid "The owner changed it"
+msgstr "소유자가 변경했습니다"
+
+#: data/safety.json
+msgid "Our team looked again and it is fine"
+msgstr "운영팀이 다시 검토했으며 문제가 없습니다"

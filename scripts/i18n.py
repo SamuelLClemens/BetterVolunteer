@@ -23,7 +23,7 @@ import polib
 
 ROOT = Path(__file__).resolve().parent.parent
 APPS = ROOT / "apps"
-LANGS = ("he", "ar", "ru", "es", "fr", "pt_BR", "de", "zh_Hans", "hi")
+LANGS = ("he", "ar", "ru", "es", "fr", "pt_BR", "de", "zh_Hans", "hi", "vi", "tl", "ko", "uk", "am")
 PLURALS = {
     "he": "nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);",
     "ar": "nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);",
@@ -35,6 +35,9 @@ PLURALS = {
     "zh_Hans": "nplurals=1; plural=0;",
     "hi": "nplurals=2; plural=(n != 1);",
 }
+PLURALS |= {
+    n: PLURALS[o] for n, o in dict(vi="zh_Hans", ko="zh_Hans", tl="es", uk="ru", am="fr").items()
+}
 TEMPLATE_TAG = re.compile(r"""{%\s*(?:translate|trans)\s+(["'])(.+?)\1[^%]*%}""")
 TEMPLATE_BLOCK = re.compile(r"{%\s*blocktranslate\b[^%]*%}(.+?){%\s*endblocktranslate\s*%}", re.S)
 PLURAL_TAG = re.compile(r"{%\s*plural\s*%}")
@@ -43,11 +46,7 @@ NGETTEXT_CALL = re.compile(
     r"""\bngettext(?:_lazy)?\(\s*(["'])(.+?)\1\s*,\s*(["'])(.+?)\3\s*,""", re.S
 )
 TEMPLATE_VAR = re.compile(r"{{\s*(\w+)\s*}}")
-DATA_TEXT_KEYS = (
-    "label",
-    "name",
-    "fruit",
-)  # keys whose English values in a data file are translated
+DATA_TEXT_KEYS = ("label", "name", "fruit")  # translated keys of data files
 
 
 def sibling(name):

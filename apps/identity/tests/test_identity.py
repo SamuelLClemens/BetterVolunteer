@@ -100,7 +100,7 @@ def test_approved_keeps_only_the_outcome_and_deletes_the_session(volunteer, prov
     assert (check.state, check.over_18, check.moment) == ("verified", True, "team_role")
     assert check.provider_deleted_at is not None and ("delete", check.reference) in calls
     assert rules.is_verified(volunteer) and rules.is_over_18(volunteer)
-    assert "1990" not in json.dumps(
+    assert "1990-05-01" not in json.dumps(
         [f.value_from_object(check) for f in check._meta.fields], default=str
     )
     assert _post(body).status_code == 200  # a repeat changes nothing

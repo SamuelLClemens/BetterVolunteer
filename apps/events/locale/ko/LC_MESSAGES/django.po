@@ -1,0 +1,1928 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/events/calfilter.py
+msgid "Any length"
+msgstr "모든 기간"
+
+#: apps/events/calfilter.py
+msgid "Up to 2 hours"
+msgstr "최대 2시간"
+
+#: apps/events/calfilter.py
+msgid "2 to 4 hours"
+msgstr "2시간에서 4시간"
+
+#: apps/events/calfilter.py
+msgid "More than 4 hours"
+msgstr "4시간 초과"
+
+#: apps/events/calfilter.py
+msgid "Any time of day"
+msgstr "모든 시간대"
+
+#: apps/events/calfilter.py
+msgid "Morning (before 12:00)"
+msgstr "오전 (12:00 이전)"
+
+#: apps/events/calfilter.py
+msgid "Afternoon (12:00 to 17:00)"
+msgstr "오후 (12:00부터 17:00까지)"
+
+#: apps/events/calfilter.py
+msgid "Evening (from 17:00)"
+msgstr "저녁 (17:00부터)"
+
+#: apps/events/calview/items.py
+msgid "Holiday or observance"
+msgstr "공휴일 또는 기념일"
+
+#: apps/events/calview/params.py
+msgid "Previous month"
+msgstr "지난달"
+
+#: apps/events/calview/params.py
+msgid "Next month"
+msgstr "다음 달"
+
+#: apps/events/calview/params.py
+msgid "Previous week"
+msgstr "지난주"
+
+#: apps/events/calview/params.py
+msgid "Next week"
+msgstr "다음 주"
+
+#: apps/events/calview/params.py
+msgid "Previous day"
+msgstr "전날"
+
+#: apps/events/calview/params.py
+msgid "Next day"
+msgstr "다음 활동일"
+
+#: apps/events/calview/params.py
+msgid "Previous 30 days"
+msgstr "지난 30일"
+
+#: apps/events/calview/params.py
+msgid "Next 30 days"
+msgstr "다음 30일"
+
+#: apps/events/calview/params.py
+msgid "Month"
+msgstr "월"
+
+#: apps/events/calview/params.py
+msgid "Week"
+msgstr "주"
+
+#: apps/events/calview/params.py
+msgid "Day"
+msgstr "날짜"
+
+#: apps/events/calview/params.py
+msgid "Agenda"
+msgstr "일정 목록"
+
+#: apps/events/forms.py
+msgid "Causes"
+msgstr "분야"
+
+#: apps/events/forms.py
+msgid "Optional. Pick what this day helps with."
+msgstr "선택 사항입니다. 이 날짜가 돕는 분야를 선택하세요."
+
+#: apps/events/forms.py
+msgid "Repeat"
+msgstr "반복"
+
+#: apps/events/forms.py
+msgid "Optional. Every repeat is a day of its own: you can change or cancel any one without touching the others."
+msgstr "선택 사항입니다. 반복되는 날짜는 각각 독립된 날짜입니다. 다른 날짜에 영향을 주지 않고 하나만 변경하거나 취소할 수 있습니다."
+
+#: apps/events/forms.py
+msgid "Repeat until"
+msgstr "반복 종료일"
+
+#: apps/events/forms.py
+msgid "The last date a day may fall on, at most a year after the first day."
+msgstr "날짜가 해당될 수 있는 마지막 날입니다. 첫 날짜로부터 최대 1년 이내여야 합니다."
+
+#: apps/events/forms.py
+msgid "Venue pin (latitude, longitude)"
+msgstr "장소 핀 (위도, 경도)"
+
+#: apps/events/forms.py
+msgid "In a maps app, press and hold the venue, then copy the two numbers. Or stand at the venue and tap Use my location."
+msgstr "지도 앱에서 장소를 길게 누른 뒤 두 숫자를 복사하세요. 또는 장소에 서서 현재 위치 사용을 누르세요."
+
+#: apps/events/forms.py
+msgid "Check-in distance (metres)"
+msgstr "체크인 허용 거리 (미터)"
+
+#: apps/events/forms.py
+msgid "How close volunteers must be to the pin to check in."
+msgstr "봉사자가 체크인하려면 핀에서 얼마나 가까워야 하는지를 나타냅니다."
+
+#: apps/events/forms.py
+msgid "What the day asks of volunteers"
+msgstr "이 날짜가 봉사자에게 요구하는 사항"
+
+#: apps/events/forms.py
+msgid "Not said"
+msgstr "언급 없음"
+
+#: apps/events/forms.py
+msgid "Optional. Lets volunteers filter the calendar by what a day asks of them."
+msgstr "선택 사항입니다. 봉사자가 요구 사항별로 캘린더를 필터링할 수 있게 합니다."
+
+#: apps/events/forms.py
+msgid "Places"
+msgstr "장소"
+
+#: apps/events/forms.py
+msgid "Optional. Leave empty for no limit."
+msgstr "선택 사항입니다. 제한이 없으면 비워 두세요."
+
+#: apps/events/forms.py
+msgid "Title"
+msgstr "제목"
+
+#: apps/events/forms.py
+msgid "What volunteers will do"
+msgstr "봉사자가 할 일"
+
+#: apps/events/forms.py
+msgid "Time zone of the venue"
+msgstr "장소의 시간대"
+
+#: apps/events/forms.py
+msgid "Starts"
+msgstr "시작"
+
+#: apps/events/forms.py
+msgid "Ends"
+msgstr "종료"
+
+#: apps/events/forms.py
+msgid "Venue name"
+msgstr "장소 이름"
+
+#: apps/events/forms.py
+msgid "Street address"
+msgstr "도로명 주소"
+
+#: apps/events/forms.py
+msgid "City"
+msgstr "도시"
+
+#: apps/events/forms.py
+msgid "Country"
+msgstr "국가"
+
+#: apps/events/forms.py
+msgid "On the venue's clock. Volunteers filter the calendar by time of day, read from this."
+msgstr "장소의 현지 시각 기준입니다. 봉사자는 이 값을 기준으로 시간대별 필터를 사용합니다."
+
+#: apps/events/forms.py
+msgid "On the venue's clock. Volunteers filter the calendar by length, read from the start and this end."
+msgstr "장소의 현지 시각 기준입니다. 봉사자는 시작 시각과 이 종료 시각을 기준으로 길이별 필터를 사용합니다."
+
+#: apps/events/forms.py
+msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
+msgstr "32.0853, 34.7818와 같이 두 숫자(위도, 경도 순)를 입력해 주십시오."
+
+#: apps/events/forms.py
+msgid "The day must end after it starts."
+msgstr "종료 시각은 시작 시각 이후여야 합니다."
+
+#: apps/events/forms.py
+msgid "A volunteer day lasts at most 24 hours."
+msgstr "봉사 활동일은 최대 24시간까지 진행할 수 있습니다."
+
+#: apps/events/forms.py
+msgid "The day must end in the future."
+msgstr "종료 시각은 미래여야 합니다."
+
+#: apps/events/forms.py
+msgid "The day must start in the future."
+msgstr "시작 시각은 미래여야 합니다."
+
+#: apps/events/forms.py
+msgid "Choose the date the repeats end."
+msgstr "반복이 끝나는 날짜를 선택하세요."
+
+#: apps/events/forms.py
+msgid "Repeats can run for at most a year."
+msgstr "반복은 최대 1년까지 이어질 수 있습니다."
+
+#: apps/events/forms.py
+msgid "That date comes before the first repeat. Choose a later date, or choose Does not repeat."
+msgstr "이 날짜는 첫 반복보다 이릅니다. 더 늦은 날짜를 고르거나 반복 안 함을 선택하세요."
+
+#: apps/events/messageview.py
+msgid "Your message went to %(count)s person. It is in their notices and, if they allow it, their email."
+msgid_plural "Your message went to %(count)s people. It is in their notices and, if they allow it, their email."
+msgstr[0] "메시지가 %(count)s명에게 전송되었습니다. 해당 사용자의 알림에 표시되며, 이메일 수신을 허용한 경우 이메일로도 전송됩니다."
+
+#: apps/events/messaging.py
+msgid "Only owners, admins and coordinators can write to a day's volunteers."
+msgstr "소유자, 관리자, 조정자만 날짜별 봉사자에게 메시지를 보낼 수 있습니다."
+
+#: apps/events/messaging.py
+msgid "This day is not yours to write about."
+msgstr "이 날짜는 귀하가 메시지를 보낼 수 있는 날짜가 아닙니다."
+
+#: apps/events/messaging.py
+msgid "You can write only about a day that is open and has not ended."
+msgstr "메시지는 신청을 받고 있으며 아직 끝나지 않은 날짜에 대해서만 작성할 수 있습니다."
+
+#: apps/events/messaging.py
+msgid "Write the message first."
+msgstr "먼저 메시지를 작성하세요."
+
+#: apps/events/messaging.py
+msgid "Keep the message to %(count)s characters or fewer."
+msgstr "메시지는 %(count)s자 이하로 작성하세요."
+
+#: apps/events/messaging.py
+msgid "This day has had as many messages as are allowed in 24 hours. Try again tomorrow."
+msgstr "이 날짜는 24시간 동안 허용된 메시지 수에 도달했습니다. 내일 다시 시도하세요."
+
+#: apps/events/messaging.py
+msgid "Your organization has sent as many messages as are allowed in 24 hours."
+msgstr "귀 단체가 24시간 동안 허용된 메시지 수를 모두 보냈습니다."
+
+#: apps/events/messaging.py
+msgid "No one has signed up yet, so there is no one to write to."
+msgstr "아직 신청한 사람이 없어 메시지를 보낼 대상이 없습니다."
+
+#: apps/events/models.py
+msgid "Open"
+msgstr "열기"
+
+#: apps/events/models.py
+msgid "Cancelled"
+msgstr "취소됨"
+
+#: apps/events/models.py
+msgid "Israel"
+msgstr "이스라엘"
+
+#: apps/events/models.py
+msgid "US Eastern"
+msgstr "미국 동부"
+
+#: apps/events/models.py
+msgid "US Central"
+msgstr "미국 중부"
+
+#: apps/events/models.py
+msgid "US Mountain"
+msgstr "미국 산지"
+
+#: apps/events/models.py
+msgid "US Arizona"
+msgstr "미국 애리조나"
+
+#: apps/events/models.py
+msgid "US Pacific"
+msgstr "미국 태평양"
+
+#: apps/events/models.py
+msgid "US Alaska"
+msgstr "미국 알래스카"
+
+#: apps/events/models.py
+msgid "US Hawaii"
+msgstr "미국 하와이"
+
+#: apps/events/models.py
+msgid "United Kingdom"
+msgstr "영국"
+
+#: apps/events/models.py
+msgid "Central Europe"
+msgstr "중부 유럽"
+
+#: apps/events/models.py
+msgid "UTC"
+msgstr "UTC"
+
+#: apps/events/models.py
+msgid "No experience needed"
+msgstr "경험 불필요"
+
+#: apps/events/models.py
+msgid "Physical work"
+msgstr "육체 노동"
+
+#: apps/events/models.py
+msgid "Working with people"
+msgstr "사람을 대하는 일"
+
+#: apps/events/models.py
+msgid "A particular skill"
+msgstr "특정 기술"
+
+#: apps/events/models.py
+msgid "Instant: people are confirmed at once"
+msgstr "즉시 확정: 신청자가 바로 확정됩니다"
+
+#: apps/events/models.py
+msgid "By approval: your team confirms each person"
+msgstr "승인 후 확정: 팀이 신청자마다 확인합니다"
+
+#: apps/events/models.py
+msgid "None"
+msgstr "없음"
+
+#: apps/events/models.py
+msgid "Background check (United States)"
+msgstr "신원 조회 (미국)"
+
+#: apps/events/models.py
+msgid "Police certificate (Israel)"
+msgstr "범죄 경력 증명서 (이스라엘)"
+
+#: apps/events/models.py
+msgid "Waiting for approval"
+msgstr "승인 대기 중"
+
+#: apps/events/models.py
+msgid "On the waiting list"
+msgstr "대기자 명단에 있음"
+
+#: apps/events/monthgrid.py
+msgid "%(date)s, no volunteer days"
+msgstr "%(date)s, 봉사 활동일 없음"
+
+#: apps/events/monthgrid.py
+msgid "%(date)s, %(count)d volunteer day"
+msgid_plural "%(date)s, %(count)d volunteer days"
+msgstr[0] "%(date)s, 봉사 활동일 %(count)d건"
+
+#: apps/events/observances.py
+msgid "Public holiday"
+msgstr "공휴일"
+
+#: apps/events/observances.py
+msgid "National day"
+msgstr "국경일"
+
+#: apps/events/observances.py
+msgid "Volunteering and giving"
+msgstr "봉사와 나눔"
+
+#: apps/events/observances.py
+msgid "Worldwide day"
+msgstr "세계 기념일"
+
+#: apps/events/organizer.py
+msgid "Volunteer days posted: %(count)d. Each stands alone: change or cancel any of them."
+msgstr "게시된 봉사 활동일: %(count)d건. 각 날짜는 독립적이므로 어느 것이든 변경하거나 취소할 수 있습니다."
+
+#: apps/events/organizer.py
+msgid "Your volunteer day is posted."
+msgstr "봉사 활동일이 게시되었습니다."
+
+#: apps/events/organizer.py
+msgid "Your volunteer day was saved."
+msgstr "봉사 활동일이 저장되었습니다."
+
+#: apps/events/organizer.py
+msgid "The volunteer day is cancelled. People who joined will see that on its page."
+msgstr "봉사 활동일이 취소되었습니다. 신청했던 사람은 해당 페이지에서 이를 확인할 수 있습니다."
+
+#: apps/events/postform.py
+msgid "On a date (it can repeat)"
+msgstr "특정 날짜 (반복 가능)"
+
+#: apps/events/postform.py
+msgid "Ongoing, no fixed day"
+msgstr "상시 모집, 고정된 날짜 없음"
+
+#: apps/events/postform.py
+msgid "When"
+msgstr "시기"
+
+#: apps/events/postform.py
+msgid "Offered until (ongoing only)"
+msgstr "모집 마감일 (상시 모집만 해당)"
+
+#: apps/events/postform.py
+msgid "The last date people can join an ongoing role. Leave empty for 90 days."
+msgstr "사람들이 상시 역할에 신청할 수 있는 마지막 날입니다. 비워 두면 90일입니다."
+
+#: apps/events/postform.py
+msgid "Good for"
+msgstr "적합한 대상"
+
+#: apps/events/postform.py
+msgid "Tick what suits this opportunity. People can filter the Find page by it."
+msgstr "이 기회에 맞는 항목을 선택하세요. 사람들은 찾기 페이지에서 이 항목으로 필터링할 수 있습니다."
+
+#: apps/events/postform.py
+msgid "Languages spoken here"
+msgstr "사용 가능한 언어"
+
+#: apps/events/postform.py
+msgid "People can filter the Find page by language."
+msgstr "사람들은 찾기 페이지에서 언어별로 필터링할 수 있습니다."
+
+#: apps/events/postform.py
+msgid "This is done online"
+msgstr "온라인으로 진행됨"
+
+#: apps/events/postform.py
+msgid "Show the exact address only to confirmed volunteers"
+msgstr "확정된 봉사자에게만 정확한 주소를 표시"
+
+#: apps/events/postform.py
+msgid "When help is needed (ongoing only)"
+msgstr "도움이 필요한 시기 (상시 모집만 해당)"
+
+#: apps/events/postform.py
+msgid "For a home, a shelter or any place that should not be public. The city still shows. Do not put the address in the title, the description or the venue name."
+msgstr "가정, 쉼터 등 공개하면 안 되는 장소에 사용하세요. 도시명은 계속 표시됩니다. 제목, 설명, 장소 이름에 주소를 넣지 마세요."
+
+#: apps/events/postform.py
+msgid "For example: weekday mornings, or two hours a week."
+msgstr "예: 평일 오전, 또는 주당 2시간."
+
+#: apps/events/postform.py
+msgid "Online"
+msgstr "온라인"
+
+#: apps/events/postform.py
+msgid "This field is required."
+msgstr "필수 입력 항목입니다."
+
+#: apps/events/postform.py
+msgid "Choose a date after today."
+msgstr "오늘 이후의 날짜를 선택하세요."
+
+#: apps/events/postform.py
+msgid "An ongoing role can be offered for at most a year."
+msgstr "상시 역할은 최대 1년 동안 모집할 수 있습니다."
+
+#: apps/events/postform.py
+msgid "Skills needed"
+msgstr "필요한 기술"
+
+#: apps/events/postform.py
+msgid "Nice to have"
+msgstr "있으면 좋음"
+
+#: apps/events/postform.py
+msgid "Role"
+msgstr "역할"
+
+#: apps/events/postform.py
+msgid "Spots"
+msgstr "모집 인원"
+
+#: apps/events/postform.py
+msgid "How people join"
+msgstr "참여 방식"
+
+#: apps/events/postform.py
+msgid "Minimum age"
+msgstr "최소 연령"
+
+#: apps/events/postform.py
+msgid "What this role does"
+msgstr "이 역할이 하는 일"
+
+#: apps/events/postform.py
+msgid "Training or briefing needed"
+msgstr "필요한 교육 또는 사전 안내"
+
+#: apps/events/postform.py
+msgid "Check the volunteer must have"
+msgstr "봉사자가 갖춰야 할 신원 확인"
+
+#: apps/events/postform.py
+msgid "Physical demands"
+msgstr "신체 활동 요건"
+
+#: apps/events/postform.py
+msgid "Accessibility"
+msgstr "접근성"
+
+#: apps/events/postform.py
+msgid "What to bring"
+msgstr "준비물"
+
+#: apps/events/postform.py
+msgid "Largest group"
+msgstr "최대 단체 인원"
+
+#: apps/events/postform.py
+msgid "Leave empty for no limit. When a role is full, people join a waiting list."
+msgstr "제한이 없으면 비워 두세요. 역할이 꽉 차면 사람들은 대기자 명단에 참여합니다."
+
+#: apps/events/postform.py
+msgid "Accounts are for adults today, so this is information for now."
+msgstr "현재 계정은 성인만 사용할 수 있으므로, 지금은 안내용 정보입니다."
+
+#: apps/events/postform.py
+msgid "Shown as your requirement. We never ask for, hold or check the document."
+msgstr "귀하의 요건으로 표시됩니다. 당사는 해당 서류를 요청하거나 보관하거나 확인하지 않습니다."
+
+#: apps/events/postform.py
+msgid "For example: stands for two hours, lifts up to 10 kg."
+msgstr "예: 2시간 서 있기, 최대 10kg 들기."
+
+#: apps/events/postform.py
+msgid "For example: step-free entrance, seating available."
+msgstr "예: 계단 없는 출입구, 좌석 제공."
+
+#: apps/events/postform.py
+msgid "The most people one group may send. Leave empty if groups are fine."
+msgstr "한 단체가 보낼 수 있는 최대 인원입니다. 단체 참여에 문제가 없다면 비워 두세요."
+
+#: apps/events/postform.py
+msgid "A skill is either needed or nice to have, not both."
+msgstr "기술은 필수이거나 있으면 좋음 중 하나로만 지정할 수 있습니다."
+
+#: apps/events/postform.py
+msgid "Choose at most %(count)d skills for one role."
+msgstr "한 역할에는 기술을 최대 %(count)d개까지 선택할 수 있습니다."
+
+#: apps/events/recurrence.py
+msgid "Does not repeat"
+msgstr "반복 안 함"
+
+#: apps/events/recurrence.py
+msgid "Every week"
+msgstr "매주"
+
+#: apps/events/recurrence.py
+msgid "Every month, on the same date"
+msgstr "매월 같은 날짜"
+
+#: apps/events/recurrence.py
+msgid "That would make %(total)d upcoming days, and %(most)d is the most. Choose an earlier end date, or cancel a day you no longer need."
+msgstr "그렇게 하면 예정된 날짜가 %(total)d건이 되며, 최대는 %(most)d건입니다. 더 이른 종료일을 고르거나 필요 없는 날짜를 취소하세요."
+
+#: apps/events/roles.py
+msgid "You are signed up. Add the day to your calendar so you do not miss it."
+msgstr "신청이 완료되었습니다. 놓치지 않도록 이 날짜를 캘린더에 추가하세요."
+
+#: apps/events/roles.py
+msgid "Your request was sent. The team will answer, and you will get a notice."
+msgstr "요청이 전송되었습니다. 팀이 답변하면 알림을 받게 됩니다."
+
+#: apps/events/roles.py
+msgid "This role is full, so you are on its waiting list. You will get a notice if a place opens."
+msgstr "이 역할은 정원이 찼으므로 대기자 명단에 등록되었습니다. 자리가 나면 알림을 받게 됩니다."
+
+#: apps/events/roles.py
+msgid "Choose skills from the list."
+msgstr "목록에서 기술을 선택하세요."
+
+#: apps/events/roles.py
+msgid "A volunteer day that has ended cannot be changed."
+msgstr "종료된 봉사 활동일은 변경할 수 없습니다."
+
+#: apps/events/roles.py
+msgid "One opportunity can have at most %(count)d roles."
+msgstr "하나의 기회에는 역할을 최대 %(count)d개까지 둘 수 있습니다."
+
+#: apps/events/roles.py
+msgid "Spots cannot be fewer than the people already confirmed."
+msgstr "모집 인원은 이미 확정된 인원보다 적을 수 없습니다."
+
+#: apps/events/roles.py
+msgid "People are signed up for this role. Cancel the day or keep the role."
+msgstr "이 역할에 신청한 사람이 있습니다. 날짜를 취소하거나 역할을 유지하세요."
+
+#: apps/events/roles.py
+msgid "Choose one of this day's roles."
+msgstr "이 활동일의 역할 중 하나를 선택해 주십시오."
+
+#: apps/events/roles.py
+msgid "This volunteer day is no longer open."
+msgstr "이 봉사 활동일은 더 이상 신청을 받지 않습니다."
+
+#: apps/events/roles.py
+msgid "You are already signed up for another role on this day."
+msgstr "이 날짜에 이미 다른 역할로 신청되어 있습니다."
+
+#: apps/events/roles.py
+msgid "You already asked for another role on this day."
+msgstr "이 날짜에 이미 다른 역할을 요청하셨습니다."
+
+#: apps/events/roles.py
+msgid "This volunteer day is full."
+msgstr "이 봉사 활동일은 정원이 찼습니다."
+
+#: apps/events/roles.py
+msgid "You have joined %(count)d upcoming days already. Leave one before joining another."
+msgstr "이미 예정된 날짜 %(count)d건에 참여 중입니다. 다른 날짜에 참여하기 전에 하나를 나가 주세요."
+
+#: apps/events/roles.py
+msgid "This person is on the waiting list, not waiting for approval."
+msgstr "이 사람은 승인 대기가 아니라 대기자 명단에 있습니다."
+
+#: apps/events/roles.py
+msgid "This role is full. Add a spot first, or decline."
+msgstr "이 역할은 정원이 찼습니다. 먼저 모집 인원을 추가하거나 거절하세요."
+
+#: apps/events/roleviews.py
+msgid "The role was saved."
+msgstr "역할이 저장되었습니다."
+
+#: apps/events/roleviews.py
+msgid "The role was removed."
+msgstr "역할이 삭제되었습니다."
+
+#: apps/events/roleviews.py
+msgid "The person was told."
+msgstr "해당 사람에게 알림을 보냈습니다."
+
+#: apps/events/roleviews.py
+msgid "The day was copied a week later. Check the date and change anything."
+msgstr "날짜가 일주일 뒤로 복사되었습니다. 날짜를 확인하고 필요한 내용을 변경하세요."
+
+#: apps/events/roleviews.py
+msgid "Volunteer"
+msgstr "봉사자"
+
+#: apps/events/search.py
+msgid "Search"
+msgstr "검색"
+
+#: apps/events/search.py
+msgid "Cause"
+msgstr "분야"
+
+#: apps/events/search.py
+msgid "Any date"
+msgstr "날짜 무관"
+
+#: apps/events/search.py
+msgid "Today"
+msgstr "오늘"
+
+#: apps/events/search.py
+msgid "Next 7 days"
+msgstr "다음 7일"
+
+#: apps/events/search.py
+msgid "Only days with places left"
+msgstr "남은 자리가 있는 날짜만"
+
+#: apps/events/search.py
+msgid "Any cause"
+msgstr "모든 관심 분야"
+
+#: apps/events/search.py
+msgid "Any city"
+msgstr "도시 무관"
+
+#: apps/events/services.py
+msgid "Your role cannot change volunteer days."
+msgstr "귀하의 역할로는 봉사 활동일을 변경할 수 없습니다."
+
+#: apps/events/services.py
+msgid "This volunteer day belongs to another organization."
+msgstr "이 봉사 일정은 다른 단체에 속합니다."
+
+#: apps/events/services.py
+msgid "You can post volunteer days once your organization is approved."
+msgstr "단체가 승인되면 봉사 활동일을 게시할 수 있습니다."
+
+#: apps/events/services.py
+msgid "You already have %(count)d upcoming days. Cancel one or wait for it to pass."
+msgstr "이미 예정된 날짜가 %(count)d건 있습니다. 하나를 취소하거나 지날 때까지 기다리세요."
+
+#: apps/events/services.py
+msgid "Places cannot be fewer than the people already signed up."
+msgstr "자리 수는 이미 신청한 사람 수보다 적을 수 없습니다."
+
+#: apps/events/services.py
+msgid "A volunteer day that has ended cannot be cancelled."
+msgstr "종료된 봉사 활동일은 취소할 수 없습니다."
+
+#: apps/events/services.py
+msgid "This volunteer day is not open."
+msgstr "이 봉사 활동일은 신청을 받지 않습니다."
+
+#: apps/events/services.py
+msgid "You can only leave a day that has not started."
+msgstr "시작하지 않은 날짜에서만 나갈 수 있습니다."
+
+#: apps/events/templates/events/_calendar_bar.html
+msgid "View"
+msgstr "보기"
+
+#: apps/events/templates/events/_calendar_bar.html
+msgid "List"
+msgstr "목록"
+
+#: apps/events/templates/events/_calendar_bar.html
+msgid "Show"
+msgstr "표시"
+
+#: apps/events/templates/events/_calendar_bar.html
+msgid "All days"
+msgstr "전체 날짜"
+
+#: apps/events/templates/events/_calendar_bar.html
+msgid "Mine"
+msgstr "내 날짜"
+
+#: apps/events/templates/events/_calendar_grid.html
+msgid "+%(count)s more"
+msgstr "+%(count)s개 더"
+
+#: apps/events/templates/events/_day.html
+msgid "Ended"
+msgstr "종료됨"
+
+#: apps/events/templates/events/_day.html
+msgid "Full"
+msgstr "마감"
+
+#: apps/events/templates/events/_day.html
+msgid "Join"
+msgstr "가입"
+
+#: apps/events/templates/events/_day.html
+msgid "Show on map"
+msgstr "지도에 표시"
+
+#: apps/events/templates/events/_day.html
+msgid "%(count)s place left"
+msgid_plural "%(count)s places left"
+msgstr[0] "남은 자리 %(count)s개"
+
+#: apps/events/templates/events/_day.html
+msgid "Join %(title)s"
+msgstr "%(title)s 참여하기"
+
+#: apps/events/templates/events/_filters.html
+msgid "Find volunteer days"
+msgstr "봉사 활동일 찾기"
+
+#: apps/events/templates/events/_filters.html
+msgid "More filters"
+msgstr "추가 필터"
+
+#: apps/events/templates/events/_filters.html
+msgid "Clear all filters"
+msgstr "모든 필터 지우기"
+
+#: apps/events/templates/events/_filters.html
+msgid "Map"
+msgstr "지도"
+
+#: apps/events/templates/events/_filters.html
+msgid "Finding your location…"
+msgstr "위치를 찾는 중…"
+
+#: apps/events/templates/events/_filters.html
+msgid "Closest first. Your location stays in this browser; we never receive it."
+msgstr "가까운 순서로 표시됩니다. 위치 정보는 이 브라우저에만 머물며 저희가 받지 않습니다."
+
+#: apps/events/templates/events/_filters.html
+msgid "Location is blocked. Allow it in your browser to sort by distance."
+msgstr "위치가 차단되어 있습니다. 거리순으로 정렬하려면 브라우저에서 허용해 주십시오."
+
+#: apps/events/templates/events/_filters.html
+msgid "We could not find your location, so the days stay in date order."
+msgstr "위치를 찾을 수 없어 날짜 순서로 표시합니다."
+
+#: apps/events/templates/events/_filters.html
+msgid "{distance} from you"
+msgstr "내 위치에서 {distance}"
+
+#: apps/events/templates/events/_filters.html
+msgid "Showing days within {distance} of you."
+msgstr "현재 위치에서 {distance} 이내의 날짜를 표시합니다."
+
+#: apps/events/templates/events/_filters.html
+msgid "No volunteer days within {distance} of you. Try a wider distance."
+msgstr "현재 위치에서 {distance} 이내에 봉사 활동일이 없습니다. 더 먼 거리로 검색해 보세요."
+
+#: apps/events/templates/events/_filters.html
+msgid "Closest to me"
+msgstr "가까운 순"
+
+#: apps/events/templates/events/_filters.html
+msgid "Distance"
+msgstr "거리"
+
+#: apps/events/templates/events/_filters.html
+msgid "Any distance"
+msgstr "모든 거리"
+
+#: apps/events/templates/events/_foldsummary.html
+msgid "None selected"
+msgstr "선택 없음"
+
+#: apps/events/templates/events/_foldsummary.html
+msgid "Selected: %(n)s"
+msgstr "선택됨: %(n)s"
+
+#: apps/events/templates/events/_join_bar.html
+msgid "Log in to join"
+msgstr "참여하려면 로그인하세요"
+
+#: apps/events/templates/events/_join_bar.html
+msgid "Choose a role"
+msgstr "역할을 선택하세요"
+
+#: apps/events/templates/events/_join_bar.html
+msgid "Join this volunteer day"
+msgstr "이 봉사 활동일에 참여하기"
+
+#: apps/events/templates/events/_joined.html
+msgid "You are in"
+msgstr "참여 완료"
+
+#: apps/events/templates/events/_joined.html
+msgid "Thank you for giving your time."
+msgstr "시간을 내어 주셔서 감사합니다."
+
+#: apps/events/templates/events/_joined.html
+msgid "Add to my calendar"
+msgstr "내 캘린더에 추가"
+
+#: apps/events/templates/events/_joined.html
+msgid "What happens next"
+msgstr "다음 단계"
+
+#: apps/events/templates/events/_joined.html
+msgid "Your role"
+msgstr "나의 역할"
+
+#: apps/events/templates/events/_joined.html
+msgid "Open on a map"
+msgstr "지도에서 열기"
+
+#: apps/events/templates/events/_joined.html
+msgid "There is no check-in online. Log your hours afterwards and the team confirms them."
+msgstr "온라인 체크인은 없습니다. 활동 후 시간을 기록하면 팀이 확인합니다."
+
+#: apps/events/templates/events/_joined.html
+msgid "When you arrive, open this page and tap Check in."
+msgstr "도착하면 이 페이지를 열고 체크인을 누르세요."
+
+#: apps/events/templates/events/_joined.html
+msgid "Plans change. You can leave until the day starts."
+msgstr "일정은 바뀔 수 있습니다. 시작 전까지 나갈 수 있습니다."
+
+#: apps/events/templates/events/_manage_day.html
+msgid "%(count)s person signed up"
+msgid_plural "%(count)s people signed up"
+msgstr[0] "%(count)s명이 신청함"
+
+#: apps/events/templates/events/_manage_day.html
+msgid "%(taken)s of %(total)s places taken"
+msgstr "%(total)s자리 중 %(taken)s자리 확정"
+
+#: apps/events/templates/events/_roles.html
+msgid "Roles"
+msgstr "역할"
+
+#: apps/events/templates/events/_roles.html
+msgid "Full: join the waiting list"
+msgstr "정원 마감: 대기자 명단에 참여"
+
+#: apps/events/templates/events/_roles.html
+msgid "Requirement"
+msgstr "요건"
+
+#: apps/events/templates/events/_roles.html
+msgid "Training"
+msgstr "교육"
+
+#: apps/events/templates/events/_roles.html
+msgid "Languages"
+msgstr "언어"
+
+#: apps/events/templates/events/_roles.html
+msgid "You are signed up for this role."
+msgstr "이 역할에 신청되었습니다."
+
+#: apps/events/templates/events/_roles.html
+msgid "You asked for this role. The team will answer."
+msgstr "이 역할을 요청하셨습니다. 팀이 답변할 예정입니다."
+
+#: apps/events/templates/events/_roles.html
+msgid "You are on the waiting list for this role."
+msgstr "이 역할의 대기자 명단에 있습니다."
+
+#: apps/events/templates/events/_roles.html
+msgid "Join the waiting list"
+msgstr "대기자 명단 등록"
+
+#: apps/events/templates/events/_roles.html
+msgid "Ask to join this role"
+msgstr "이 역할 참여 요청하기"
+
+#: apps/events/templates/events/_roles.html
+msgid "Join this role"
+msgstr "이 역할에 참여하기"
+
+#: apps/events/templates/events/_roles.html
+msgid "%(count)s spot left"
+msgid_plural "%(count)s spots left"
+msgstr[0] "남은 자리 %(count)s개"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "nice to have"
+msgstr "있으면 좋음"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Change this role"
+msgstr "이 역할 변경"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "asked to join"
+msgstr "참여 요청함"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Confirm"
+msgstr "확정"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Decline"
+msgstr "거절"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "on the waiting list"
+msgstr "대기자 명단에 있음"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "This day has no roles. Volunteers join the day as a whole."
+msgstr "이 날짜에는 역할이 없습니다. 봉사자는 날짜 전체에 참여합니다."
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Add a role"
+msgstr "역할 추가"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "Copy this day, with its roles, a week later"
+msgstr "이 날짜를 역할과 함께 일주일 뒤로 복사"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "%(count)s confirmed"
+msgid_plural "%(count)s confirmed"
+msgstr[0] "%(count)s명 확정"
+
+#: apps/events/templates/events/_roles_panel.html
+msgid "%(taken)s of %(total)s spots taken"
+msgstr "%(total)s자리 중 %(taken)s자리 확정"
+
+#: apps/events/templates/events/_when.html
+msgid "Ongoing, offered until %(date)s"
+msgstr "상시 모집, %(date)s까지"
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "Move"
+msgstr "이동"
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "Previous"
+msgstr "이전"
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "Next"
+msgstr "다음"
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "Keys: M month, W week, D day, A agenda, T today, K previous, J next."
+msgstr "단축키: M 월, W 주, D 일, A 일정 목록, T 오늘, K 이전, J 다음."
+
+#: apps/events/templates/events/cal/_bar.html
+msgid "%(start)s to %(end)s"
+msgstr "%(start)s ~ %(end)s"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "You have no volunteer days in this range"
+msgstr "이 기간에 예정된 봉사 활동일이 없습니다"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "No volunteer days in this range"
+msgstr "이 기간에 봉사 활동일이 없습니다"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "Look at another date, or find an opportunity you can join."
+msgstr "다른 날짜를 보시거나 참여할 수 있는 봉사 기회를 찾아보세요."
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "Find an opportunity"
+msgstr "기회 찾기"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "Post a volunteer day"
+msgstr "봉사 활동일 게시하기"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "Run a nonprofit?"
+msgstr "비영리단체를 운영하시나요?"
+
+#: apps/events/templates/events/cal/_empty.html
+msgid "See how to post a volunteer day"
+msgstr "봉사 활동일을 게시하는 방법 보기"
+
+#: apps/events/templates/events/cal/_entry.html
+msgid "Joined"
+msgstr "참여함"
+
+#: apps/events/templates/events/cal/_entry.html
+msgid "From %(source)s"
+msgstr "출처: %(source)s"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "Interests (causes)"
+msgstr "관심 분야"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "(remove)"
+msgstr "(삭제)"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "Show these causes"
+msgstr "이 분야 표시"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "Listed elsewhere"
+msgstr "다른 곳에 게시됨"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "More filters on the Find page"
+msgstr "찾기 페이지의 추가 필터"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "Subscribe to this calendar"
+msgstr "이 달력 구독하기"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "(only days that match your filters; no personal data)"
+msgstr "(필터에 맞는 날짜만 포함, 개인 정보 없음)"
+
+#: apps/events/templates/events/cal/_filters.html
+msgid "(holidays, observances and public volunteer days; no personal data)"
+msgstr "(공휴일, 기념일 및 공개 봉사 활동일. 개인 정보는 포함되지 않습니다)"
+
+#: apps/events/templates/events/cal/_grid.html
+msgid "Nothing this day"
+msgstr "이 날짜에 항목 없음"
+
+#: apps/events/templates/events/cal/_mini.html
+msgid "%(count)s volunteer day"
+msgid_plural "%(count)s volunteer days"
+msgstr[0] "봉사 활동일 %(count)s건"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "You have no volunteer days on this date"
+msgstr "이 날짜에는 회원님의 봉사 활동일이 없습니다"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "No volunteer days on this date"
+msgstr "이 날짜에는 봉사 활동일이 없습니다"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "Open this day"
+msgstr "이 날짜 열기"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "Choose a date"
+msgstr "날짜 선택"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "You have no volunteer days this month"
+msgstr "이번 달에는 회원님의 봉사 활동일이 없습니다"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "No volunteer days are listed this month"
+msgstr "이번 달에는 등록된 봉사 활동일이 없습니다"
+
+#: apps/events/templates/events/cal/_month.html
+msgid "%(count)s volunteer day this month. Choose a date to see it."
+msgid_plural "%(count)s volunteer days this month. Choose a date to see them."
+msgstr[0] "이번 달 봉사 활동일 %(count)s건. 날짜를 선택하면 확인할 수 있습니다."
+
+#: apps/events/templates/events/cal/_search.html
+msgid "Search volunteer days"
+msgstr "봉사 활동일 검색"
+
+#: apps/events/templates/events/cal/_search.html
+msgid "Near (city or ZIP code)"
+msgstr "근처 (도시 또는 우편번호)"
+
+#: apps/events/templates/events/cal/_search.html
+msgid "We could not find that place. Try a city name or a postcode."
+msgstr "해당 장소를 찾을 수 없습니다. 도시 이름이나 우편번호를 입력해 보세요."
+
+#: apps/events/templates/events/cal/_search.html
+msgid "Time of day"
+msgstr "시간대"
+
+#: apps/events/templates/events/cal/_search.html
+msgid "Length"
+msgstr "기간"
+
+#: apps/events/templates/events/cal/_search.html
+msgid "Online only"
+msgstr "온라인만"
+
+#: apps/events/templates/events/cal/_search.html
+msgid "Skills"
+msgstr "기술"
+
+#: apps/events/templates/events/cal/page.html
+msgid "Calendar"
+msgstr "달력"
+
+#: apps/events/templates/events/cal/page.html
+msgid "Every volunteer day in your country on a calendar: month, week, day and agenda views, holidays and days listed by other organisations."
+msgstr "국내의 모든 봉사 활동일을 캘린더로 확인하세요. 월, 주, 일, 일정 목록 보기와 공휴일, 다른 단체가 게시한 날짜를 제공합니다."
+
+#: apps/events/templates/events/cal/page.html
+msgid "Volunteer days, holidays and days listed elsewhere, in the view you like."
+msgstr "원하는 보기 방식으로 봉사 활동일, 공휴일, 다른 곳에 게시된 날짜를 확인하세요."
+
+#: apps/events/templates/events/cal/page.html
+msgid "Calendar tools"
+msgstr "캘린더 도구"
+
+#: apps/events/templates/events/detail.html
+msgid "This volunteer day was cancelled."
+msgstr "이 봉사 활동일은 취소되었습니다."
+
+#: apps/events/templates/events/detail.html
+msgid "This volunteer day has ended."
+msgstr "이 봉사 활동일은 종료되었습니다."
+
+#: apps/events/templates/events/detail.html
+msgid "Take my held place"
+msgstr "내가 잡아 둔 자리 받기"
+
+#: apps/events/templates/events/detail.html
+msgid "Only your team can see this page until your organization is approved."
+msgstr "귀 단체가 승인되기 전까지 이 페이지는 팀만 볼 수 있습니다."
+
+#: apps/events/templates/events/detail.html
+msgid "You are signed in. Tap Join to take your place."
+msgstr "로그인되어 있습니다. 참여를 눌러 자리를 확보하세요."
+
+#: apps/events/templates/events/detail.html
+msgid "Details"
+msgstr "세부 정보"
+
+#: apps/events/templates/events/detail.html
+msgid "Add to calendar"
+msgstr "캘린더에 추가"
+
+#: apps/events/templates/events/detail.html
+msgid "Where"
+msgstr "장소"
+
+#: apps/events/templates/events/detail.html
+msgid "The exact address is shown to volunteers once they are confirmed."
+msgstr "정확한 주소는 봉사자가 확정된 후에 표시됩니다."
+
+#: apps/events/templates/events/detail.html
+msgid "What it asks"
+msgstr "요구 사항"
+
+#: apps/events/templates/events/detail.html
+msgid "Your sign-up"
+msgstr "나의 신청 상태"
+
+#: apps/events/templates/events/detail.html
+msgid "People are waiting for a place. If you cannot come, leaving lets the next one in."
+msgstr "자리를 기다리는 사람이 있습니다. 참석이 어려우면 나가서 다음 사람에게 자리를 넘겨 주세요."
+
+#: apps/events/templates/events/detail.html
+msgid "Leave this volunteer day"
+msgstr "이 봉사 활동일에서 나가기"
+
+#: apps/events/templates/events/detail.html
+msgid "Manage this volunteer day"
+msgstr "이 봉사 활동일 관리"
+
+#: apps/events/templates/events/form.html
+msgid "This volunteer day is cancelled. Its page stays up so people who joined can see why."
+msgstr "이 봉사 활동일은 취소되었습니다. 신청했던 사람이 이유를 알 수 있도록 페이지는 그대로 유지됩니다."
+
+#: apps/events/templates/events/form.html
+msgid "Changes show on the day's page straight away. Volunteers are not notified yet, so tell people about big changes yourself."
+msgstr "변경 사항은 즉시 날짜 페이지에 표시됩니다. 봉사자에게는 아직 알림이 가지 않으므로, 중요한 변경 사항은 직접 알려 주세요."
+
+#: apps/events/templates/events/form.html
+msgid "Tell volunteers what, when and where. They can join as soon as you post it."
+msgstr "봉사자에게 무엇을, 언제, 어디서 하는지 알려 주세요. 게시하면 바로 참여할 수 있습니다."
+
+#: apps/events/templates/events/form.html
+msgid "Start from a template or paste an announcement"
+msgstr "템플릿에서 시작하거나 공지 붙여 넣기"
+
+#: apps/events/templates/events/form.html
+msgid "Start from a template"
+msgstr "템플릿에서 시작"
+
+#: apps/events/templates/events/form.html
+msgid "Empty form"
+msgstr "빈 양식"
+
+#: apps/events/templates/events/form.html
+msgid "Use this template"
+msgstr "이 템플릿 사용"
+
+#: apps/events/templates/events/form.html
+msgid "Or paste an announcement you already wrote"
+msgstr "또는 이미 작성한 공지를 붙여 넣기"
+
+#: apps/events/templates/events/form.html
+msgid "We filled in what we could read from your text. Check every field before you post."
+msgstr "입력하신 텍스트에서 읽을 수 있는 내용을 채웠습니다. 게시하기 전에 모든 항목을 확인하세요."
+
+#: apps/events/templates/events/form.html
+msgid "Some answers need a look. Fix the marked fields, then post again. Nothing you typed was lost."
+msgstr "일부 답변을 확인해야 합니다. 표시된 항목을 수정한 후 다시 게시하세요. 입력한 내용은 모두 그대로 남아 있습니다."
+
+#: apps/events/templates/events/form.html
+msgid "Progress"
+msgstr "진행 상황"
+
+#: apps/events/templates/events/form.html
+msgid "needs attention"
+msgstr "확인 필요"
+
+#: apps/events/templates/events/form.html
+msgid "Pin set. Check it is the venue, not where you are standing."
+msgstr "핀이 설정되었습니다. 현재 서 있는 곳이 아니라 장소가 맞는지 확인하세요."
+
+#: apps/events/templates/events/form.html
+msgid "Location is blocked. Allow it in your browser, or paste the numbers instead."
+msgstr "위치가 차단되어 있습니다. 브라우저에서 허용하시거나 숫자를 직접 붙여 넣어 주십시오."
+
+#: apps/events/templates/events/form.html
+msgid "We could not find your location. Paste the numbers instead."
+msgstr "위치를 찾을 수 없습니다. 대신 숫자를 붙여 넣어 주십시오."
+
+#: apps/events/templates/events/form.html
+msgid "Use my location"
+msgstr "내 위치 사용"
+
+#: apps/events/templates/events/form.html
+msgid "Name a role and the skills it needs, so the right people see it. You can add more roles after posting. Leave the role name empty to post a day without roles."
+msgstr "역할과 필요한 기술을 입력하면 적합한 사람에게 노출됩니다. 게시 후에도 역할을 추가할 수 있습니다. 역할 이름을 비워 두면 역할 없이 날짜를 게시합니다."
+
+#: apps/events/templates/events/form.html
+msgid "Back"
+msgstr "뒤로"
+
+#: apps/events/templates/events/form.html
+msgid "Save"
+msgstr "저장"
+
+#: apps/events/templates/events/form.html
+msgid "Post this day"
+msgstr "이 날짜 게시하기"
+
+#: apps/events/templates/events/form.html
+msgid "This day has ended, so it can no longer be changed."
+msgstr "이 날짜는 종료되어 더 이상 변경할 수 없습니다."
+
+#: apps/events/templates/events/form.html
+msgid "Only owners, admins and coordinators can change volunteer days."
+msgstr "소유자, 관리자, 조정자만 봉사 활동일을 변경할 수 있습니다."
+
+#: apps/events/templates/events/form.html
+msgid "Signed up"
+msgstr "신청함"
+
+#: apps/events/templates/events/form.html
+msgid "No one has signed up yet. Share the day's page so people can find it."
+msgstr "아직 신청한 사람이 없습니다. 사람들이 찾을 수 있도록 날짜 페이지를 공유하세요."
+
+#: apps/events/templates/events/form.html
+msgid "View the public page"
+msgstr "공개 페이지 보기"
+
+#: apps/events/templates/events/form.html
+msgid "Write to the people signed up"
+msgstr "신청한 사람에게 메시지 쓰기"
+
+#: apps/events/templates/events/form.html
+msgid "Each person gets your message in their notices, and by email unless they turned that off. Say only what they need for the day. Never put a phone number or an address in it that is not public."
+msgstr "각 사람은 알림으로 메시지를 받으며, 끄지 않은 경우 이메일로도 받습니다. 그날 필요한 내용만 작성하세요. 공개되지 않은 전화번호나 주소는 절대 넣지 마세요."
+
+#: apps/events/templates/events/form.html
+msgid "Message"
+msgstr "메시지"
+
+#: apps/events/templates/events/form.html
+msgid "Send to everyone signed up"
+msgstr "신청한 모든 사람에게 보내기"
+
+#: apps/events/templates/events/form.html
+msgid "Sent so far"
+msgstr "지금까지 보낸 메시지"
+
+#: apps/events/templates/events/form.html
+msgid "Cancel this day"
+msgstr "이 날짜 취소"
+
+#: apps/events/templates/events/form.html
+msgid "The page stays up marked as cancelled. This cannot be undone."
+msgstr "페이지는 취소됨으로 표시된 채 유지됩니다. 이 작업은 되돌릴 수 없습니다."
+
+#: apps/events/templates/events/form.html
+msgid "Cancel this volunteer day"
+msgstr "이 봉사 활동일 취소"
+
+#: apps/events/templates/events/form.html
+msgid "Back to volunteer days"
+msgstr "봉사 활동일로 돌아가기"
+
+#: apps/events/templates/events/form.html
+msgid "Step %(n)s of %(total)s"
+msgstr "%(total)s단계 중 %(n)s단계"
+
+#: apps/events/templates/events/list.html
+msgid "Volunteer opportunities near you"
+msgstr "내 주변의 봉사 기회"
+
+#: apps/events/templates/events/list.html
+msgid "Join a volunteer day, check in when you arrive, and every verified hour counts toward your level and rewards. No account is needed to look around."
+msgstr "봉사 활동일에 참여하고, 도착하면 체크인하세요. 인증된 모든 시간은 레벨과 보상에 반영됩니다. 둘러보는 데는 계정이 필요하지 않습니다."
+
+#: apps/events/templates/events/list.html
+msgid "See the calendar"
+msgstr "캘린더 보기"
+
+#: apps/events/templates/events/list.html
+msgid "Map of these volunteer days"
+msgstr "이 봉사 활동일의 지도"
+
+#: apps/events/templates/events/list.html
+msgid "Use two fingers to move the map"
+msgstr "두 손가락으로 지도를 이동하십시오"
+
+#: apps/events/templates/events/list.html
+msgid "Use Ctrl + scroll to zoom the map"
+msgstr "Ctrl + 스크롤로 지도를 확대하거나 축소하십시오"
+
+#: apps/events/templates/events/list.html
+msgid "Use ⌘ + scroll to zoom the map"
+msgstr "⌘ + 스크롤로 지도를 확대하거나 축소하십시오"
+
+#: apps/events/templates/events/list.html
+msgid "Turn on JavaScript to see the map."
+msgstr "지도를 보려면 JavaScript를 켜 주십시오."
+
+#: apps/events/templates/events/list.html
+msgid "No volunteer days match these filters"
+msgstr "이 필터에 맞는 봉사 활동일이 없습니다"
+
+#: apps/events/templates/events/list.html
+msgid "Clear a filter or two to see more."
+msgstr "필터를 한두 개 해제하면 더 많이 볼 수 있습니다."
+
+#: apps/events/templates/events/list.html
+msgid "No volunteer days are open yet"
+msgstr "아직 모집 중인 봉사 활동일이 없습니다"
+
+#: apps/events/templates/events/list.html
+msgid "Tell us where you are and we will email you when days open near you."
+msgstr "현재 위치를 알려 주시면 근처에 날짜가 열릴 때 이메일로 안내해 드립니다."
+
+#: apps/events/templates/events/list.html
+msgid "Tell me when days open near me"
+msgstr "내 주변에 활동일이 열리면 알려 주세요"
+
+#: apps/events/templates/events/list.html
+msgid "Looking now? See other places to find volunteer opportunities"
+msgstr "지금 찾고 계신가요? 봉사 기회를 찾을 수 있는 다른 곳을 확인하세요"
+
+#: apps/events/templates/events/list.html
+msgid "Are you a nonprofit? List your volunteer days"
+msgstr "비영리단체이신가요? 봉사 활동일을 등록하세요"
+
+#: apps/events/templates/events/list.html
+msgid "%(count)s volunteer day matches"
+msgid_plural "%(count)s volunteer days match"
+msgstr[0] "%(count)s개의 봉사 활동일이 일치함"
+
+#: apps/events/templates/events/list.html
+msgid "%(count)s volunteer day coming up"
+msgid_plural "%(count)s volunteer days coming up"
+msgstr[0] "예정된 봉사 활동일 %(count)s건"
+
+#: apps/events/templates/events/list.html
+msgid "Showing the first %(shown)s. Narrow your search to see the rest."
+msgstr "처음 %(shown)s곳을 표시합니다. 나머지를 보시려면 검색 조건을 좁혀 주십시오."
+
+#: apps/events/templates/events/manage.html
+msgid "Volunteer days"
+msgstr "봉사 활동일"
+
+#: apps/events/templates/events/manage.html
+msgid "Post a day, see who signed up, and cancel it if plans change."
+msgstr "날짜를 게시하고, 신청한 사람을 확인하고, 일정이 바뀌면 취소하세요."
+
+#: apps/events/templates/events/manage.html
+msgid "Only owners, admins and coordinators can post or change volunteer days."
+msgstr "소유자, 관리자, 코디네이터만 봉사 활동일을 게시하거나 변경할 수 있습니다."
+
+#: apps/events/templates/events/manage.html
+msgid "Upcoming"
+msgstr "예정"
+
+#: apps/events/templates/events/manage.html
+msgid "No upcoming volunteer days"
+msgstr "예정된 봉사 활동일이 없습니다"
+
+#: apps/events/templates/events/manage.html
+msgid "When you post a day, volunteers can find it, join it and add it to their calendar."
+msgstr "날짜를 게시하면 봉사자가 찾고, 참여하고, 캘린더에 추가할 수 있습니다."
+
+#: apps/events/templates/events/manage.html
+msgid "Post your first volunteer day"
+msgstr "첫 봉사 활동일 게시하기"
+
+#: apps/events/templates/events/manage.html
+msgid "Past"
+msgstr "지난 날짜"
+
+#: apps/events/templates/events/paste.html
+msgid "Paste to draft"
+msgstr "붙여 넣어 초안 만들기"
+
+#: apps/events/templates/events/paste.html
+msgid "Paste the text you already wrote for a newsletter, a message or a poster. We look for the date, the time, the address, how many people, the age, what to bring and the skills, and open the form filled in. You check everything before it is posted."
+msgstr "뉴스레터, 메시지 또는 포스터용으로 이미 작성한 텍스트를 붙여 넣으세요. 날짜, 시간, 주소, 인원, 연령, 준비물, 기술을 찾아 채워진 양식을 엽니다. 게시하기 전에 모든 내용을 직접 확인하세요."
+
+#: apps/events/templates/events/paste.html
+msgid "Paste some text first."
+msgstr "먼저 텍스트를 붙여 넣으세요."
+
+#: apps/events/templates/events/paste.html
+msgid "Your announcement"
+msgstr "나의 공지"
+
+#: apps/events/templates/events/paste.html
+msgid "Fill in the form"
+msgstr "양식 작성하기"
+
+#: apps/events/templates/events/paste.html
+msgid "Start from an empty form instead"
+msgstr "대신 빈 양식에서 시작"
+
+#: apps/events/templates/events/role.html
+msgid "Save the role"
+msgstr "역할 저장"
+
+#: apps/events/templates/events/role.html
+msgid "Remove this role"
+msgstr "이 역할 삭제"
+
+#: apps/events/templates/events/role.html
+msgid "Back to the day"
+msgstr "날짜로 돌아가기"
+
+#: apps/events/templatetags/poststeps.py
+msgid "The day"
+msgstr "날짜"
+
+#: apps/events/templatetags/poststeps.py
+msgid "Volunteers"
+msgstr "봉사자"
+
+#: apps/events/templatetags/poststeps.py
+msgid "First role"
+msgstr "첫 번째 역할"
+
+#: apps/events/views.py
+msgid "You left this volunteer day."
+msgstr "이 봉사 활동일에서 나갔습니다."
+
+#: apps/events/data/causes.json
+msgid "Food and hunger"
+msgstr "식량과 기아"
+
+#: apps/events/data/causes.json
+msgid "Housing and homelessness"
+msgstr "주거와 노숙"
+
+#: apps/events/data/causes.json
+msgid "Education and mentoring"
+msgstr "교육과 멘토링"
+
+#: apps/events/data/causes.json
+msgid "Children and youth"
+msgstr "아동과 청소년"
+
+#: apps/events/data/causes.json
+msgid "Older adults"
+msgstr "어르신"
+
+#: apps/events/data/causes.json
+msgid "Health and wellbeing"
+msgstr "건강과 복지"
+
+#: apps/events/data/causes.json
+msgid "Disability inclusion"
+msgstr "장애인 포용"
+
+#: apps/events/data/causes.json
+msgid "Newcomers and refugees"
+msgstr "새로 온 이주민 및 난민"
+
+#: apps/events/data/causes.json
+msgid "Environment"
+msgstr "환경"
+
+#: apps/events/data/causes.json
+msgid "Animals"
+msgstr "동물"
+
+#: apps/events/data/causes.json
+msgid "Emergency and disaster relief"
+msgstr "비상 및 재난 구호"
+
+#: apps/events/data/causes.json
+msgid "Community and neighbourhood"
+msgstr "지역사회와 이웃"
+
+#: apps/events/data/causes.json
+msgid "Arts and culture"
+msgstr "예술과 문화"
+
+#: apps/events/data/starters.json
+msgid "Food pantry or food drive"
+msgstr "식품 나눔 창고 또는 식품 모금"
+
+#: apps/events/data/starters.json
+msgid "Pantry shift"
+msgstr "식품 나눔 근무"
+
+#: apps/events/data/starters.json
+msgid "Sort donated food, pack boxes and hand them out. We show you everything on arrival."
+msgstr "기부받은 식품을 분류하고, 상자를 포장해 나눠 줍니다. 도착하면 필요한 내용을 모두 안내해 드립니다."
+
+#: apps/events/data/starters.json
+msgid "Sorter and packer"
+msgstr "분류 및 포장 담당"
+
+#: apps/events/data/starters.json
+msgid "Distribution helper"
+msgstr "배부 보조"
+
+#: apps/events/data/starters.json
+msgid "Community meal"
+msgstr "지역 공동 식사"
+
+#: apps/events/data/starters.json
+msgid "Prepare, serve and clear a hot meal for our neighbours."
+msgstr "이웃을 위해 따뜻한 식사를 준비하고, 배식하고, 정리합니다."
+
+#: apps/events/data/starters.json
+msgid "Cook"
+msgstr "조리"
+
+#: apps/events/data/starters.json
+msgid "Server"
+msgstr "배식"
+
+#: apps/events/data/starters.json
+msgid "Park or beach clean-up"
+msgstr "공원 또는 해변 정화 활동"
+
+#: apps/events/data/starters.json
+msgid "Clean-up morning"
+msgstr "정화 활동 오전"
+
+#: apps/events/data/starters.json
+msgid "Pick up litter and sort recycling. Gloves and bags are provided."
+msgstr "쓰레기를 줍고 재활용품을 분류합니다. 장갑과 봉투는 제공됩니다."
+
+#: apps/events/data/starters.json
+msgid "Clean-up volunteer"
+msgstr "정화 활동 봉사자"
+
+#: apps/events/data/starters.json
+msgid "Team leader"
+msgstr "팀 리더"
+
+#: apps/events/data/starters.json
+msgid "Tutoring and homework help"
+msgstr "학습 지도와 숙제 도움"
+
+#: apps/events/data/starters.json
+msgid "Homework help"
+msgstr "숙제 도움"
+
+#: apps/events/data/starters.json
+msgid "Sit with a student and help with reading, maths or homework."
+msgstr "학생 곁에서 읽기, 수학 또는 숙제를 도와줍니다."
+
+#: apps/events/data/starters.json
+msgid "Tutor"
+msgstr "튜터"
+
+#: apps/events/data/starters.json
+msgid "Visiting older adults"
+msgstr "어르신 방문"
+
+#: apps/events/data/starters.json
+msgid "Friendly visits"
+msgstr "안부 방문"
+
+#: apps/events/data/starters.json
+msgid "Spend an hour with an older neighbour: talk, play a game or walk."
+msgstr "어르신 이웃과 한 시간을 보냅니다. 대화하거나, 게임을 하거나, 산책합니다."
+
+#: apps/events/data/starters.json
+msgid "Visitor"
+msgstr "방문 봉사자"
+
+#: apps/events/data/starters.json
+msgid "Animal shelter"
+msgstr "동물 보호소"
+
+#: apps/events/data/starters.json
+msgid "Shelter morning"
+msgstr "보호소 오전"
+
+#: apps/events/data/starters.json
+msgid "Walk dogs, clean kennels and socialise cats."
+msgstr "개를 산책시키고, 견사를 청소하며, 고양이와 교감합니다."
+
+#: apps/events/data/starters.json
+msgid "Animal helper"
+msgstr "동물 돌봄 보조"
+
+#: apps/events/data/starters.json
+msgid "Community garden"
+msgstr "마을 정원"
+
+#: apps/events/data/starters.json
+msgid "Garden work day"
+msgstr "정원 작업일"
+
+#: apps/events/data/starters.json
+msgid "Plant, weed, water and harvest."
+msgstr "심고, 잡초를 뽑고, 물을 주고, 수확합니다."
+
+#: apps/events/data/starters.json
+msgid "Gardener"
+msgstr "정원 관리자"
+
+#: apps/events/data/starters.json
+msgid "Relief supplies"
+msgstr "구호 물품"
+
+#: apps/events/data/starters.json
+msgid "Packing relief supplies"
+msgstr "구호 물품 포장"
+
+#: apps/events/data/starters.json
+msgid "Sort and pack supplies for families in need and load the vehicles."
+msgstr "도움이 필요한 가정을 위한 물품을 분류하고 포장하며 차량에 싣습니다."
+
+#: apps/events/data/starters.json
+msgid "Packer"
+msgstr "포장 담당"
+
+#: apps/events/data/starters.json
+msgid "Driver"
+msgstr "운전 담당"
+
+#: apps/events/data/starters.json
+msgid "Youth sports and play"
+msgstr "청소년 스포츠와 놀이"
+
+#: apps/events/data/starters.json
+msgid "Play and sports session"
+msgstr "놀이 및 스포츠 프로그램"
+
+#: apps/events/data/starters.json
+msgid "Help run games and sports for children and keep everyone safe and included."
+msgstr "아동을 위한 게임과 스포츠 진행을 돕고, 모두가 안전하고 함께할 수 있도록 돌봅니다."
+
+#: apps/events/data/starters.json
+msgid "Coach or helper"
+msgstr "코치 또는 보조"
+
+#: apps/events/data/starters.json
+msgid "Welcoming newcomers"
+msgstr "신규 이주민 환영"
+
+#: apps/events/data/starters.json
+msgid "Conversation and welcome hour"
+msgstr "대화 및 환영 시간"
+
+#: apps/events/data/starters.json
+msgid "Practise the local language with newcomers and help with everyday questions."
+msgstr "신규 이주민과 현지 언어로 대화하고 일상의 질문에 답합니다."
+
+#: apps/events/data/starters.json
+msgid "Conversation partner"
+msgstr "대화 파트너"
+
+#: apps/events/data/starters.json
+msgid "Interpreter"
+msgstr "통역사"
+
+#: data/skills.json
+msgid "Working together"
+msgstr "협업"
+
+#: data/skills.json
+msgid "Reliable"
+msgstr "믿음직함"
+
+#: data/skills.json
+msgid "Teamwork"
+msgstr "팀워크"
+
+#: data/skills.json
+msgid "Leadership"
+msgstr "리더십"
+
+#: data/skills.json
+msgid "Communication"
+msgstr "의사소통"
+
+#: data/skills.json
+msgid "Kindness"
+msgstr "친절함"
+
+#: data/skills.json
+msgid "Problem solving"
+msgstr "문제 해결"
+
+#: data/skills.json
+msgid "Teaching and languages"
+msgstr "교육과 언어"
+
+#: data/skills.json
+msgid "Teaching and mentoring"
+msgstr "교육 및 멘토링"
+
+#: data/skills.json
+msgid "Tutoring a school subject"
+msgstr "학교 과목 지도"
+
+#: data/skills.json
+msgid "Looking after children"
+msgstr "아동 돌봄"
+
+#: data/skills.json
+msgid "Translating or interpreting"
+msgstr "번역 또는 통역"
+
+#: data/skills.json
+msgid "Public speaking"
+msgstr "대중 연설"
+
+#: data/skills.json
+msgid "Food and gardens"
+msgstr "식품과 정원"
+
+#: data/skills.json
+msgid "Cooking and serving"
+msgstr "요리 및 배식"
+
+#: data/skills.json
+msgid "Cooking for large groups"
+msgstr "단체 대량 조리"
+
+#: data/skills.json
+msgid "Food safety"
+msgstr "식품 안전"
+
+#: data/skills.json
+msgid "Gardening"
+msgstr "정원 가꾸기"
+
+#: data/skills.json
+msgid "Building and repairs"
+msgstr "건축 및 수리"
+
+#: data/skills.json
+msgid "Painting"
+msgstr "페인트칠"
+
+#: data/skills.json
+msgid "Carpentry"
+msgstr "목공"
+
+#: data/skills.json
+msgid "Electrical or plumbing work"
+msgstr "전기 또는 배관 작업"
+
+#: data/skills.json
+msgid "Cleaning and tidying"
+msgstr "청소와 정리"
+
+#: data/skills.json
+msgid "Driving and moving"
+msgstr "운전과 운반"
+
+#: data/skills.json
+msgid "Driving and delivery"
+msgstr "운전 및 배송"
+
+#: data/skills.json
+msgid "Warehouse and sorting"
+msgstr "창고와 분류"
+
+#: data/skills.json
+msgid "Lifting and carrying"
+msgstr "들기와 나르기"
+
+#: data/skills.json
+msgid "Bicycle repair"
+msgstr "자전거 수리"
+
+#: data/skills.json
+msgid "Office and digital"
+msgstr "사무와 디지털"
+
+#: data/skills.json
+msgid "Office and data work"
+msgstr "사무 및 데이터 작업"
+
+#: data/skills.json
+msgid "Data entry"
+msgstr "데이터 입력"
+
+#: data/skills.json
+msgid "Websites and design"
+msgstr "웹사이트와 디자인"
+
+#: data/skills.json
+msgid "Photography and video"
+msgstr "사진과 영상"
+
+#: data/skills.json
+msgid "Social media"
+msgstr "소셜 미디어"
+
+#: data/skills.json
+msgid "Writing and editing"
+msgstr "글쓰기와 편집"
+
+#: data/skills.json
+msgid "Care and health"
+msgstr "돌봄과 건강"
+
+#: data/skills.json
+msgid "First aid"
+msgstr "응급처치"
+
+#: data/skills.json
+msgid "Caring for older adults"
+msgstr "어르신 돌봄"
+
+#: data/skills.json
+msgid "Caring for animals"
+msgstr "동물 돌봄"
+
+#: data/skills.json
+msgid "Visiting and companionship"
+msgstr "방문과 동행"
+
+#: data/skills.json
+msgid "Listening to people in need"
+msgstr "도움이 필요한 사람의 말 들어 주기"
+
+#: data/skills.json
+msgid "Events and fundraising"
+msgstr "행사와 모금"
+
+#: data/skills.json
+msgid "Event organising"
+msgstr "행사 기획"
+
+#: data/skills.json
+msgid "Fundraising"
+msgstr "모금"
+
+#: data/skills.json
+msgid "Welcoming and registration"
+msgstr "안내 및 접수"
+
+#: data/skills.json
+msgid "Music, art and performance"
+msgstr "음악, 미술, 공연"
+
+#: data/skills.json
+msgid "Sports and coaching"
+msgstr "스포츠와 코칭"

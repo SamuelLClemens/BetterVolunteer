@@ -1,0 +1,306 @@
+#
+msgid ""
+msgstr ""
+"Language: am\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/audience/connections.py
+msgid "You cannot ask this member to connect."
+msgstr "ይህን አባል ግንኙነት እንዲፈጥር መጠየቅ አይቻልም።"
+
+#: apps/audience/connections.py
+msgid "You blocked this member. Unblock them first."
+msgstr "ይህን አባል አግደዋል። መጀመሪያ እገዳውን ያንሱ።"
+
+#: apps/audience/connections.py
+msgid "You cannot ask this member again yet."
+msgstr "ይህን አባል እስካሁን እንደገና መጠየቅ አይቻልም።"
+
+#: apps/audience/connections.py
+msgid "You can ask people you volunteered beside, or whose profile you can open."
+msgstr "አብረው በጎ ፈቃደኛ ሆነው ያገለገሉትን ወይም መገለጫቸውን መክፈት የሚችሉትን ሰዎች መጠየቅ ይችላሉ።"
+
+#: apps/audience/connections.py
+msgid "You reached today's limit of requests. Try again tomorrow."
+msgstr "የዛሬውን የጥያቄ ገደብ ደርሰዋል። ነገ እንደገና ይሞክሩ።"
+
+#: apps/audience/lists.py
+msgid "Give the list a name of up to 40 characters."
+msgstr "ለዝርዝሩ እስከ 40 ቁምፊዎች ያሉት ስም ይስጡት።"
+
+#: apps/audience/lists.py
+msgid "This list is not yours."
+msgstr "ይህ ዝርዝር የእርስዎ አይደለም።"
+
+#: apps/audience/lists.py
+msgid "You have as many lists as you can keep. Delete one first."
+msgstr "መያዝ የሚችሉት ዝርዝሮች ብዛት ደርሷል። መጀመሪያ አንዱን ይሰርዙ።"
+
+#: apps/audience/lists.py
+msgid "You already have a list with this name."
+msgstr "ይህ ስም ያለው ዝርዝር አስቀድሞ አለዎት።"
+
+#: apps/audience/lists.py
+msgid "Only your connections can be on a list."
+msgstr "በዝርዝር ውስጥ መካተት የሚችሉት ግንኙነቶችዎ ብቻ ናቸው።"
+
+#: apps/audience/lists.py
+msgid "This list is full."
+msgstr "ይህ ዝርዝር ሞልቷል።"
+
+#: apps/audience/listviews.py
+msgid "The list was made. Tick who is on it."
+msgstr "ዝርዝሩ ተፈጥሯል። ማን እንደሚካተት ምልክት ያድርጉ።"
+
+#: apps/audience/listviews.py
+msgid "The list was saved."
+msgstr "ዝርዝሩ ተቀምጧል።"
+
+#: apps/audience/listviews.py
+msgid "The list was renamed."
+msgstr "ዝርዝሩ ስሙ ተቀይሯል።"
+
+#: apps/audience/listviews.py
+msgid "The list was deleted. Anything you shared only with it is now seen by you alone."
+msgstr "ዝርዝሩ ተሰርዟል። ከእሱ ጋር ብቻ ያጋሩት ማንኛውም ነገር አሁን በእርስዎ ብቻ ይታያል።"
+
+#: apps/audience/models.py
+msgid "Only me"
+msgstr "እኔ ብቻ"
+
+#: apps/audience/models.py
+msgid "Chosen connections"
+msgstr "የተመረጡ ግንኙነቶች"
+
+#: apps/audience/models.py
+msgid "Connections"
+msgstr "ግንኙነቶች"
+
+#: apps/audience/models.py
+msgid "Public"
+msgstr "ለሁሉም"
+
+#: apps/audience/models.py
+msgid "Asked"
+msgstr "ተጠይቋል"
+
+#: apps/audience/models.py
+msgid "Connected"
+msgstr "ተገናኝቷል"
+
+#: apps/audience/models.py
+msgid "Declined"
+msgstr "ውድቅ ተደርጓል"
+
+#: apps/audience/models.py
+msgid "Ended"
+msgstr "ያለቀ"
+
+#: apps/audience/pages.py
+msgid "A Better Volunteer"
+msgstr "አንድ Better Volunteer አባል"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Connect"
+msgstr "ይገናኙ"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Your connections"
+msgstr "ግንኙነቶችዎ"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Asked to connect"
+msgstr "ለመገናኘት ተጠይቋል"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Your requests"
+msgstr "ጥያቄዎችዎ"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "This member asked to connect with you."
+msgstr "ይህ አባል ከእርስዎ ጋር ለመገናኘት ጠይቋል።"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Answer"
+msgstr "መልስ ይስጡ"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Ask to connect"
+msgstr "ለመገናኘት ጠይቅ"
+
+#: apps/audience/templates/audience/_ask.html
+msgid "Asking shows your name to this member. They choose whether to accept."
+msgstr "መጠየቅ ስምዎን ለዚህ አባል ያሳያል። ተቀብሎ ወይም ውድቅ ማድረግ የእሱ ምርጫ ነው።"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Community"
+msgstr "ማህበረሰብ"
+
+#: apps/audience/templates/audience/connections.html
+msgid "People you know from volunteering. Connecting is mutual: one asks, the other accepts. You choose what your connections see."
+msgstr "ከበጎ ፈቃደኝነት የሚያውቋቸው ሰዎች። መገናኘት የጋራ ነው፦ አንዱ ይጠይቃል፣ ሌላው ይቀበላል። ግንኙነቶችዎ ምን እንደሚያዩ እርስዎ ይወስናሉ።"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Waiting for your answer"
+msgstr "ምላሽዎን በመጠበቅ ላይ"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Accept"
+msgstr "ተቀበል"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Decline"
+msgstr "ውድቅ አድርግ"
+
+#: apps/audience/templates/audience/connections.html
+msgid "A decline is never told: to them the request still reads as sent."
+msgstr "ውድቅ ማድረግ ፈጽሞ አይነገርም፤ ለእነሱ ጥያቄው አሁንም እንደተላከ ይታያል።"
+
+#: apps/audience/templates/audience/connections.html
+msgid "View profile"
+msgstr "መገለጫ ይመልከቱ"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Remove"
+msgstr "አስወግድ"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Remove the connection"
+msgstr "ግንኙነቱን ያስወግዱ"
+
+#: apps/audience/templates/audience/connections.html
+msgid "No connections yet"
+msgstr "እስካሁን ግንኙነቶች የሉም"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Ask people you volunteered beside, or open a member's profile and tap Ask to connect."
+msgstr "አብረው በጎ ፈቃደኛ ሆነው ያገለገሉትን ሰዎች ይጠይቁ፤ ወይም የአባል መገለጫ ይክፈቱ እና ለመገናኘት ይጠይቁ የሚለውን ይንኩ።"
+
+#: apps/audience/templates/audience/connections.html
+msgid "People you may have met"
+msgstr "ተገናኝተው ሊሆን የሚችሉ ሰዎች"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Requests you sent"
+msgstr "የላኩዋቸው ጥያቄዎች"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Withdraw"
+msgstr "ሰርዝ"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Your lists"
+msgstr "ዝርዝሮችዎ"
+
+#: apps/audience/templates/audience/connections.html
+msgid "A list such as Family or Food bank crew lets you share a part of your profile with some connections only. Only you see your lists."
+msgstr "እንደ ቤተሰብ ወይም የምግብ ባንክ ቡድን ያለ ዝርዝር የመገለጫዎን ክፍል ከተወሰኑ ግንኙነቶች ጋር ብቻ እንዲያጋሩ ያስችልዎታል። ዝርዝሮችዎን የሚያዩት እርስዎ ብቻ ናቸው።"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Manage your lists"
+msgstr "ዝርዝሮችዎን ያስተዳድሩ"
+
+#: apps/audience/templates/audience/connections.html
+msgid "Privacy settings"
+msgstr "የግላዊነት ቅንብሮች"
+
+#: apps/audience/templates/audience/connections.html
+msgid "You leave each other's lists, and asking again waits %(days)s day."
+msgid_plural "You leave each other's lists, and asking again waits %(days)s days."
+msgstr[0] "እርስ በርስ ከዝርዝሮች ይወጣሉ፤ እንደገና መጠየቅ %(days)s ቀን ይጠብቃል።"
+msgstr[1] "እርስ በርስ ከዝርዝሮች ይወጣሉ፤ እንደገና መጠየቅ %(days)s ቀናት ይጠብቃል።"
+
+#: apps/audience/templates/audience/connections.html
+msgid "%(count)s person"
+msgid_plural "%(count)s people"
+msgstr[0] "%(count)s ሰው"
+msgstr[1] "%(count)s ሰዎች"
+
+#: apps/audience/templates/audience/list.html
+msgid "Only you see this list. A part of your profile shared with it reaches the connections on it."
+msgstr "ይህን ዝርዝር የሚያዩት እርስዎ ብቻ ናቸው። ከእሱ ጋር የተጋራ የመገለጫዎ ክፍል በዝርዝሩ ላይ ላሉ ግንኙነቶች ይደርሳል።"
+
+#: apps/audience/templates/audience/list.html
+msgid "Who is on it"
+msgstr "ማን እንደሚካተት"
+
+#: apps/audience/templates/audience/list.html
+msgid "Save the list"
+msgstr "ዝርዝሩን አስቀምጥ"
+
+#: apps/audience/templates/audience/list.html
+msgid "Only connections can be on a list"
+msgstr "በዝርዝር ውስጥ መካተት የሚችሉት ግንኙነቶች ብቻ ናቸው"
+
+#: apps/audience/templates/audience/list.html
+msgid "Rename or delete"
+msgstr "ስም ቀይር ወይም ሰርዝ"
+
+#: apps/audience/templates/audience/list.html
+msgid "Name of the list"
+msgstr "የዝርዝሩ ስም"
+
+#: apps/audience/templates/audience/list.html
+msgid "Rename"
+msgstr "ስም ቀይር"
+
+#: apps/audience/templates/audience/list.html
+msgid "Delete this list"
+msgstr "ይህን ዝርዝር ሰርዝ"
+
+#: apps/audience/templates/audience/list.html
+msgid "Anything you shared only with this list is then seen by you alone. Nobody is told."
+msgstr "ከዚህ ዝርዝር ጋር ብቻ ያጋሩት ማንኛውም ነገር ከዚያ በኋላ በእርስዎ ብቻ ይታያል። ማንም አይነገረውም።"
+
+#: apps/audience/templates/audience/list.html
+msgid "Delete the list"
+msgstr "ዝርዝሩን ሰርዝ"
+
+#: apps/audience/templates/audience/list.html
+msgid "Who is on %(name)s"
+msgstr "በ%(name)s ዝርዝር ውስጥ ያሉ"
+
+#: apps/audience/templates/audience/lists.html
+msgid "Only you see your lists, their names and who is on them. Share a part of your profile with a list as Chosen connections."
+msgstr "ዝርዝሮችዎን፣ ስማቸውንና ማን እንደሚካተትባቸው የሚያዩት እርስዎ ብቻ ናቸው። የመገለጫዎን ክፍል ከዝርዝር ጋር እንደ የተመረጡ ግንኙነቶች ያጋሩ።"
+
+#: apps/audience/templates/audience/lists.html
+msgid "No lists yet"
+msgstr "እስካሁን ዝርዝሮች የሉም"
+
+#: apps/audience/templates/audience/lists.html
+msgid "Make one below, then tick who is on it."
+msgstr "ከታች አንድ ዝርዝር ይፍጠሩ፤ ከዚያ ማን እንደሚካተት ምልክት ያድርጉ።"
+
+#: apps/audience/templates/audience/lists.html
+msgid "Make a list"
+msgstr "ዝርዝር ፍጠር"
+
+#: apps/audience/templates/audience/lists.html
+msgid "Make the list"
+msgstr "ዝርዝሩን ፍጠር"
+
+#: apps/audience/templates/audience/lists.html
+msgid "Up to %(lists)s lists of up to %(people)s people each."
+msgstr "እያንዳንዳቸው እስከ %(people)s ሰዎች ያሉባቸው እስከ %(lists)s ዝርዝሮች።"
+
+#: apps/audience/views.py
+msgid "You are now connected."
+msgstr "አሁን ተገናኝተዋል።"
+
+#: apps/audience/views.py
+msgid "Your request was sent."
+msgstr "ጥያቄዎ ተልኳል።"
+
+#: apps/audience/views.py
+msgid "Request declined. They are not told."
+msgstr "ጥያቄው ውድቅ ተደርጓል። ለእነሱ አይነገርም።"
+
+#: apps/audience/views.py
+msgid "Your request was withdrawn."
+msgstr "ጥያቄዎ ተነስቷል።"
+
+#: apps/audience/views.py
+msgid "The connection was removed."
+msgstr "ግንኙነቱ ተወግዷል።"

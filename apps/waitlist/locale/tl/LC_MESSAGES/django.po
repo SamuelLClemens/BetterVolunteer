@@ -1,0 +1,274 @@
+#
+msgid ""
+msgstr ""
+"Language: tl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/waitlist/forms.py
+msgid "I agree that Better Volunteer keeps these answers and emails me to confirm my place and, later, to tell me when I can join. I can remove my address at any time."
+msgstr "Sumasang-ayon ako na itinatago ng Better Volunteer ang mga sagot na ito at nagpapadala sa akin ng email upang kumpirmahin ang aking puwesto at, sa hinaharap, sabihin kung kailan ako maaaring sumali. Maaari kong alisin ang aking address anumang oras."
+
+#: apps/waitlist/forms.py
+msgid "Choose a country"
+msgstr "Pumili ng bansa"
+
+#: apps/waitlist/forms.py
+msgid "Email address"
+msgstr "Address ng email"
+
+#: apps/waitlist/forms.py
+msgid "I am joining as"
+msgstr "Sumasali ako bilang"
+
+#: apps/waitlist/forms.py
+msgid "Country"
+msgstr "Bansa"
+
+#: apps/waitlist/forms.py
+msgid "Preferred language"
+msgstr "Gustong wika"
+
+#: apps/waitlist/forms.py
+msgid "City (optional)"
+msgstr "Lungsod (opsyonal)"
+
+#: apps/waitlist/forms.py
+msgid "Organisation name (optional)"
+msgstr "Pangalan ng organisasyon (opsyonal)"
+
+#: apps/waitlist/forms.py
+msgid "Register number (optional)"
+msgstr "Numero sa rehistro (opsyonal)"
+
+#: apps/waitlist/forms.py
+msgid "For a nonprofit or business: its number in the official register."
+msgstr "Para sa nonprofit o negosyo: ang numero nito sa opisyal na rehistro."
+
+#: apps/waitlist/forms.py
+msgid "Please tick the box so that we may email you."
+msgstr "Mangyaring lagyan ng tsek ang kahon upang makapagpadala kami sa iyo ng email."
+
+#: apps/waitlist/forms.py
+msgid "Business name"
+msgstr "Pangalan ng negosyo"
+
+#: apps/waitlist/forms.py
+msgid "What you sell"
+msgstr "Ano ang ibinebenta mo"
+
+#: apps/waitlist/forms.py
+msgid "Choose a category"
+msgstr "Pumili ng kategorya"
+
+#: apps/waitlist/forms.py
+msgid "City"
+msgstr "Lungsod"
+
+#: apps/waitlist/invites.py
+msgid "You can join Better Volunteer now"
+msgstr "Maaari ka nang sumali sa Better Volunteer"
+
+#: apps/waitlist/mail.py
+msgid "Confirm your place on the waiting list"
+msgstr "Kumpirmahin ang iyong puwesto sa naghihintay na listahan"
+
+#: apps/waitlist/models.py
+msgid "Israel"
+msgstr "Israel"
+
+#: apps/waitlist/models.py
+msgid "United States"
+msgstr "Estados Unidos"
+
+#: apps/waitlist/models.py
+msgid "Another country"
+msgstr "Ibang bansa"
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "What we keep"
+msgstr "Ano ang aming itinatago"
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "Your email address, your answers above, and when you agreed to the wording."
+msgstr "Ang iyong address ng email, ang iyong mga sagot sa itaas, at kung kailan ka sumang-ayon sa pananalita."
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "No IP address is stored with your entry."
+msgstr "Walang IP address na itinatago kasama ng iyong tala."
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "You can remove your address at any time."
+msgstr "Maaari mong alisin ang iyong address anumang oras."
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "We send one email with a link. If you do not confirm within %(days)s days, your entry is deleted."
+msgstr "Nagpapadala kami ng isang email na may link. Kung hindi mo makumpirma sa loob ng %(days)s araw, mabubura ang iyong tala."
+
+#: apps/waitlist/templates/waitlist/_offer.html
+msgid "Not invited yet?"
+msgstr "Hindi pa naanyayahan?"
+
+#: apps/waitlist/templates/waitlist/_offer.html
+msgid "Join the waiting list"
+msgstr "Sumali sa naghihintay na listahan"
+
+#: apps/waitlist/templates/waitlist/_offer.html
+msgid "Join the waiting list with this address"
+msgstr "Sumali sa naghihintay na listahan gamit ang address na ito"
+
+#: apps/waitlist/templates/waitlist/_partner_form.html
+msgid "Leave this field empty"
+msgstr "Iwanang walang laman ang field na ito"
+
+#: apps/waitlist/templates/waitlist/_partner_form.html
+msgid "Become a founding partner"
+msgstr "Maging founding partner"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "Confirm your place"
+msgstr "Kumpirmahin ang iyong puwesto"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "You are on the list"
+msgstr "Nasa listahan ka na"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "Back to the home page"
+msgstr "Bumalik sa home page"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "Yes, keep me on the list"
+msgstr "Oo, panatilihin ako sa listahan"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "If you did not ask for this, close the page: nothing happens until you press the button, and an unconfirmed entry is deleted."
+msgstr "Kung hindi mo ito hiniling, isara ang pahina: walang mangyayari hangga't hindi mo pinipindot ang pindutan, at mabubura ang tala na hindi nakumpirma."
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "<strong>%(email)s</strong> is confirmed. We will email you when there is room for you."
+msgstr "<strong>%(email)s</strong> ay nakumpirma na. Mag-e-email kami sa iyo kapag may puwang para sa iyo."
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "Confirm that <strong>%(email)s</strong> should stay on the Better Volunteer waiting list?"
+msgstr "Kumpirmahin na ang <strong>%(email)s</strong> ay dapat manatili sa naghihintay na listahan ng Better Volunteer?"
+
+#: apps/waitlist/templates/waitlist/email/confirm.txt
+msgid "You asked to join the Better Volunteer waiting list."
+msgstr "Humiling kang sumali sa naghihintay na listahan ng Better Volunteer."
+
+#: apps/waitlist/templates/waitlist/email/confirm.txt
+msgid "Open this link and press the button to confirm your place:"
+msgstr "Buksan ang link na ito at pindutin ang pindutan upang kumpirmahin ang iyong puwesto:"
+
+#: apps/waitlist/templates/waitlist/email/confirm.txt
+msgid "If you did not ask for this, ignore this email: an unconfirmed entry is deleted automatically. To remove your address now, go to:"
+msgstr "Kung hindi mo ito hiniling, balewalain ang email na ito: awtomatikong mabubura ang tala na hindi nakumpirma. Upang alisin ang iyong address ngayon, pumunta sa:"
+
+#: apps/waitlist/templates/waitlist/email/confirm.txt
+msgid "Better Volunteer"
+msgstr "Better Volunteer"
+
+#: apps/waitlist/templates/waitlist/email/invite.txt
+msgid "You asked to join the Better Volunteer waiting list, and there is now room for you."
+msgstr "Humiling kang sumali sa naghihintay na listahan ng Better Volunteer, at may puwang na ngayon para sa iyo."
+
+#: apps/waitlist/templates/waitlist/email/invite.txt
+msgid "Open this link to join. It is made for your address only:"
+msgstr "Buksan ang link na ito upang sumali. Ginawa ito para sa iyong address lamang:"
+
+#: apps/waitlist/templates/waitlist/email/invite.txt
+msgid "The link works for %(days)s days. After that you stay on the waiting list and can be invited again."
+msgstr "Gumagana ang link sa loob ng %(days)s araw. Pagkatapos nito, mananatili ka sa naghihintay na listahan at maaari kang anyayahang muli."
+
+#: apps/waitlist/templates/waitlist/invalid.html
+msgid "Confirmation link"
+msgstr "Link ng kumpirmasyon"
+
+#: apps/waitlist/templates/waitlist/invalid.html
+msgid "This link no longer works"
+msgstr "Hindi na gumagana ang link na ito"
+
+#: apps/waitlist/templates/waitlist/invalid.html
+msgid "The entry was removed, or it was not confirmed in time and was deleted. You can join the waiting list again."
+msgstr "Inalis ang tala, o hindi ito nakumpirma sa takdang panahon at nabura. Maaari kang sumali muli sa naghihintay na listahan."
+
+#: apps/waitlist/templates/waitlist/invite_expired.html
+msgid "Invitation link"
+msgstr "Link ng imbitasyon"
+
+#: apps/waitlist/templates/waitlist/invite_expired.html
+msgid "This invitation link no longer works"
+msgstr "Hindi na gumagana ang link ng imbitasyong ito"
+
+#: apps/waitlist/templates/waitlist/invite_expired.html
+msgid "Invitation links work for a limited time. If you are still on the waiting list, you stay on it, and we will invite you again when there is room."
+msgstr "Gumagana ang mga link ng imbitasyon sa limitadong panahon. Kung nasa naghihintay na listahan ka pa rin, mananatili ka rito, at anyayahan ka naming muli kapag may puwang."
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "Join the list"
+msgstr "Sumali sa listahan"
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "Already invited?"
+msgstr "Naanyayahan ka na?"
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "Join Better Volunteer"
+msgstr "Sumali sa Better Volunteer"
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "We are opening in %(site_country)s a few spots at a time. Leave your email, and we will invite you as soon as there is room."
+msgstr "Nagbubukas kami sa %(site_country)s ng iilang puwesto sa bawat pagkakataon. Iwan ang iyong email, at aanyayahan ka namin sa sandaling may puwang."
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "%(total)s people are on the list"
+msgstr "%(total)s katao ang nasa listahan"
+
+#: apps/waitlist/templates/waitlist/partner.html
+msgid "Tell us about your business. We will invite you when there is room for you."
+msgstr "Sabihin sa amin ang tungkol sa iyong negosyo. Anyayahan ka namin kapag may puwang para sa iyo."
+
+#: apps/waitlist/templates/waitlist/partner.html
+msgid "Back to the business page"
+msgstr "Bumalik sa pahina ng negosyo"
+
+#: apps/waitlist/templates/waitlist/remove.html
+msgid "Remove your address"
+msgstr "Alisin ang iyong address"
+
+#: apps/waitlist/templates/waitlist/remove.html
+msgid "Type the address you gave. If it is on the waiting list, it is deleted at once. We show the same answer whether it was or not."
+msgstr "I-type ang address na ibinigay mo. Kung nasa naghihintay na listahan ito, agad itong mabubura. Pareho ang ipinapakitang sagot kung nasa listahan man ito o wala."
+
+#: apps/waitlist/templates/waitlist/remove.html
+msgid "Remove my address"
+msgstr "Alisin ang aking address"
+
+#: apps/waitlist/templates/waitlist/removed.html
+msgid "Done"
+msgstr "Tapos na"
+
+#: apps/waitlist/templates/waitlist/removed.html
+msgid "If that address was on the waiting list, it has been deleted. You will not hear from us about the list."
+msgstr "Kung ang address na iyon ay nasa naghihintay na listahan, nabura na ito. Hindi ka na makakatanggap ng anumang mensahe mula sa amin tungkol sa listahan."
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Check your email"
+msgstr "Suriin ang iyong email"
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Thanks! We just sent you one email with a link. Open it and press the button to hold your spot on the list. It usually arrives within minutes, but on busy days it can take a few days. Check your spam folder too."
+msgstr "Salamat! Nagpadala lamang kami ng isang email na may link. Buksan ito at pindutin ang pindutan upang hawakan ang iyong puwesto sa listahan. Karaniwang dumarating ito sa loob ng ilang minuto, ngunit sa mga abalang araw ay maaaring tumagal ng ilang araw. Tingnan din ang iyong folder ng spam."
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Typed the wrong address, or the email never came? Remove the address and join again."
+msgstr "Nai-type ang maling address, o hindi dumating ang email? Alisin ang address at sumali muli."
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Remove an address"
+msgstr "Alisin ang isang address"
+
+#: apps/waitlist/views.py
+msgid "Too many tries from here. Please wait a few minutes and try again."
+msgstr "Napakaraming pagsubok mula rito. Mangyaring maghintay ng ilang minuto at subukang muli."

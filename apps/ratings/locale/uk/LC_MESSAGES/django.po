@@ -1,0 +1,1265 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/ratings/aboutviews.py
+msgid "Keep your answer to %(count)d characters or fewer."
+msgstr "Зробіть вашу відповідь не довшою за %(count)d символів."
+
+#: apps/ratings/aboutviews.py
+msgid "Your answer is saved. The nonprofit's team can read it."
+msgstr "Вашу відповідь збережено. Команда некомерційної організації може її прочитати."
+
+#: apps/ratings/aboutviews.py
+msgid "Staff will review it and tell you what they decide."
+msgstr "Персонал розгляне це та повідомить вам про своє рішення."
+
+#: apps/ratings/answering.py
+msgid "This record cannot be changed."
+msgstr "Цей запис не можна змінити."
+
+#: apps/ratings/answering.py
+msgid "You already asked staff to review this."
+msgstr "Ви вже попросили персонал розглянути це."
+
+#: apps/ratings/answering.py
+msgid "Ratings and red flags are switched off."
+msgstr "Оцінки та червоні прапорці вимкнено."
+
+#: apps/ratings/answering.py
+msgid "Only staff decide a request for a review."
+msgstr "Рішення щодо запиту на перегляд ухвалює лише персонал."
+
+#: apps/ratings/answering.py
+msgid "This record no longer exists."
+msgstr "Цього запису більше не існує."
+
+#: apps/ratings/answering.py
+msgid "The volunteer has not asked for a review."
+msgstr "Волонтер не просив про перегляд."
+
+#: apps/ratings/answering.py
+msgid "This request was already decided."
+msgstr "Щодо цього запиту вже ухвалено рішення."
+
+#: apps/ratings/answering.py
+msgid "Choose to keep the record or to remove it."
+msgstr "Оберіть, зберегти запис чи видалити його."
+
+#: apps/ratings/answering.py
+msgid "Write the reason the volunteer will read."
+msgstr "Напишіть причину, яку прочитає волонтер."
+
+#: apps/ratings/answering.py
+msgid "Keep the reason to %(count)d characters or fewer."
+msgstr "Зробіть причину не довшою за %(count)d символів."
+
+#: apps/ratings/endorse.py
+msgid "Only owners, admins and coordinators can endorse volunteers."
+msgstr "Лише власники, адміністратори та координатори можуть підтверджувати навички волонтерів."
+
+#: apps/ratings/endorse.py
+msgid "Only approved nonprofits can endorse volunteers."
+msgstr "Лише схвалені некомерційні організації можуть підтверджувати навички волонтерів."
+
+#: apps/ratings/endorse.py
+msgid "You cannot endorse yourself."
+msgstr "Ви не можете підтвердити власні навички."
+
+#: apps/ratings/endorse.py
+msgid "You can endorse people who have verified hours with your nonprofit."
+msgstr "Ви можете підтверджувати навички людей, які мають підтверджені години у вашій некомерційній організації."
+
+#: apps/ratings/endorse.py
+msgid "Choose skills from the list."
+msgstr "Оберіть навички зі списку."
+
+#: apps/ratings/endorse.py
+msgid "Choose at most %(count)d skills."
+msgstr "Оберіть не більше %(count)d навичок."
+
+#: apps/ratings/endorse.py
+msgid "Choose at least one skill or write a recommendation."
+msgstr "Оберіть принаймні одну навичку або напишіть рекомендацію."
+
+#: apps/ratings/endorse.py
+msgid "This volunteer chose not to show your endorsement. It cannot be sent again."
+msgstr "Цей волонтер вирішив не показувати ваше підтвердження. Його не можна надіслати знову."
+
+#: apps/ratings/endorse.py
+msgid "This endorsement changed while you were reading. Please read it again."
+msgstr "Це підтвердження змінилося, поки ви його читали. Будь ласка, прочитайте його ще раз."
+
+#: apps/ratings/forms.py
+msgid "1 · Poor"
+msgstr "1 · Погано"
+
+#: apps/ratings/forms.py
+msgid "2 · Fair"
+msgstr "2 · Задовільно"
+
+#: apps/ratings/forms.py
+msgid "3 · Good"
+msgstr "3 · Добре"
+
+#: apps/ratings/forms.py
+msgid "4 · Very good"
+msgstr "4 · Дуже добре"
+
+#: apps/ratings/forms.py
+msgid "5 · Excellent"
+msgstr "5 · Відмінно"
+
+#: apps/ratings/forms.py
+msgid "Your rating"
+msgstr "Ваша оцінка"
+
+#: apps/ratings/forms.py
+msgid "Your review (optional)"
+msgstr "Ваш відгук (необов’язково)"
+
+#: apps/ratings/forms.py
+msgid "Say what it was like to volunteer here. Plain text only; no links."
+msgstr "Розкажіть, як було волонтерити тут. Лише простий текст, без посилань."
+
+#: apps/ratings/forms.py
+msgid "No answer"
+msgstr "Без відповіді"
+
+#: apps/ratings/forms.py
+msgid "Reviews are plain text. Please leave out web links."
+msgstr "Відгуки пишуться простим текстом. Будь ласка, не додавайте веб-посилань."
+
+#: apps/ratings/forms.py
+msgid "Do you approve of how this person coordinates?"
+msgstr "Чи схвалюєте ви те, як ця людина координує роботу?"
+
+#: apps/ratings/forms.py
+msgid "I approve"
+msgstr "Схвалюю"
+
+#: apps/ratings/forms.py
+msgid "I do not approve"
+msgstr "Не схвалюю"
+
+#: apps/ratings/forms.py
+msgid "A private note (optional)"
+msgstr "Приватна нотатка (необов’язково)"
+
+#: apps/ratings/forms.py
+msgid "Only this person and the owners and admins of the nonprofit can read it, and it is shown without your name."
+msgstr "Її можуть прочитати лише ця людина та власники й адміністратори некомерційної організації, і її показують без вашого імені."
+
+#: apps/ratings/forms.py
+msgid "What is wrong with it?"
+msgstr "Що в цьому не так?"
+
+#: apps/ratings/forms.py
+msgid "More detail (optional)"
+msgstr "Більше подробиць (необов'язково)"
+
+#: apps/ratings/forms.py
+msgid "Your public reply"
+msgstr "Ваша публічна відповідь"
+
+#: apps/ratings/forms.py
+msgid "One reply per review. Everyone can read it, and you cannot change it later."
+msgstr "Одна відповідь на відгук. Її може прочитати кожен, і ви не зможете змінити її пізніше."
+
+#: apps/ratings/forms.py
+msgid "Skills"
+msgstr "Навички"
+
+#: apps/ratings/forms.py
+msgid "Choose what you saw them do well."
+msgstr "Оберіть, що, на вашу думку, у них добре виходить."
+
+#: apps/ratings/forms.py
+msgid "A recommendation (optional)"
+msgstr "Рекомендація (необов’язково)"
+
+#: apps/ratings/forms.py
+msgid "A few honest sentences, in your own words."
+msgstr "Кілька чесних речень вашими словами."
+
+#: apps/ratings/models.py
+msgid "Impact"
+msgstr "Внесок"
+
+#: apps/ratings/models.py
+msgid "Organisation"
+msgstr "Організація"
+
+#: apps/ratings/models.py
+msgid "Safety"
+msgstr "Безпека"
+
+#: apps/ratings/models.py
+msgid "Coordinators"
+msgstr "Координатори"
+
+#: apps/ratings/models.py
+msgid "Published"
+msgstr "Опубліковано"
+
+#: apps/ratings/models.py
+msgid "Hidden by our team"
+msgstr "Приховано нашою командою"
+
+#: apps/ratings/models.py
+msgid "It is not accurate"
+msgstr "Це неточно"
+
+#: apps/ratings/models.py
+msgid "It is abusive or hateful"
+msgstr "Це образливо або ворожо"
+
+#: apps/ratings/models.py
+msgid "It shares private information"
+msgstr "Тут розголошено приватну інформацію"
+
+#: apps/ratings/models.py
+msgid "Something else"
+msgstr "Інше"
+
+#: apps/ratings/models.py
+msgid "Waiting for the volunteer"
+msgstr "Очікує на волонтера"
+
+#: apps/ratings/models.py
+msgid "Accepted"
+msgstr "Прийнято"
+
+#: apps/ratings/models.py
+msgid "Declined"
+msgstr "Відхилено"
+
+#: apps/ratings/models.py
+msgid "Rating"
+msgstr "Оцінка"
+
+#: apps/ratings/models.py
+msgid "Red flag"
+msgstr "Червоний прапорець"
+
+#: apps/ratings/models.py
+msgid "Staff kept it"
+msgstr "Персонал залишив"
+
+#: apps/ratings/models.py
+msgid "Staff removed it"
+msgstr "Персонал видалив"
+
+#: apps/ratings/recordforms.py
+msgid "Not applicable"
+msgstr "Не застосовується"
+
+#: apps/ratings/recordforms.py
+msgid "Reason"
+msgstr "Причина"
+
+#: apps/ratings/recordforms.py
+msgid "Choose a reason"
+msgstr "Оберіть причину"
+
+#: apps/ratings/recording.py
+msgid "You cannot change or take back a record about yourself."
+msgstr "Ви не можете змінити або відкликати запис про себе."
+
+#: apps/ratings/recording.py
+msgid "Only the person who wrote this, or an owner or admin, can change or take it back."
+msgstr "Змінити або відкликати це може лише автор, власник або адміністратор."
+
+#: apps/ratings/recording.py
+msgid "Only owners, admins and coordinators of an approved nonprofit can do this."
+msgstr "Це можуть зробити лише власники, адміністратори та координатори схваленої некомерційної організації."
+
+#: apps/ratings/recording.py
+msgid "You cannot rate or flag yourself."
+msgstr "Ви не можете оцінити або позначити самого себе."
+
+#: apps/ratings/recording.py
+msgid "Nothing can be recorded about this person."
+msgstr "Про цю людину нічого не можна зафіксувати."
+
+#: apps/ratings/recording.py
+msgid "The volunteer asked staff to review this, so it can no longer be changed. You can still take it back."
+msgstr "Волонтер попросив персонал розглянути це, тому це більше не можна змінити. Ви все ще можете це відкликати."
+
+#: apps/ratings/recording.py
+msgid "Rate the categories on the list."
+msgstr "Оцініть категорії зі списку."
+
+#: apps/ratings/recording.py
+msgid "Choose a mark from 1 to 5."
+msgstr "Оберіть оцінку від 1 до 5."
+
+#: apps/ratings/recording.py
+msgid "Rate at least %(count)d of the %(total)d categories."
+msgstr "Оцініть принаймні %(count)d з %(total)d категорій."
+
+#: apps/ratings/recording.py
+msgid "You can rate people who have verified hours with your nonprofit."
+msgstr "Ви можете оцінювати людей, які мають підтверджені години у вашій некомерційній організації."
+
+#: apps/ratings/recording.py
+msgid "This nonprofit already rated this volunteer. Open the rating to change it."
+msgstr "Ця некомерційна організація вже оцінила цього волонтера. Відкрийте оцінку, щоб змінити її."
+
+#: apps/ratings/recording.py
+msgid "Choose a reason from the list."
+msgstr "Оберіть причину зі списку."
+
+#: apps/ratings/recording.py
+msgid "You can raise a red flag about people on your volunteer list: those who signed up for one of your days or have verified hours with you."
+msgstr "Ви можете підняти червоний прапорець щодо людей зі свого списку волонтерів: тих, хто записався на один з ваших днів або має у вас підтверджені години."
+
+#: apps/ratings/recording.py
+msgid "Your nonprofit already has a red flag with this reason for this person. Change that one instead."
+msgstr "Ваша некомерційна організація вже має червоний прапорець із цією причиною щодо цієї людини. Змініть його."
+
+#: apps/ratings/recordviews.py
+msgid "Saved. The volunteer is told and can read it and answer."
+msgstr "Збережено. Волонтера повідомлено, він може прочитати це та відповісти."
+
+#: apps/ratings/recordviews.py
+msgid "The volunteer asked staff to review this, so it can no longer be changed."
+msgstr "Волонтер попросив персонал розглянути це, тому це більше не можна змінити."
+
+#: apps/ratings/recordviews.py
+msgid "Saved. The volunteer is told."
+msgstr "Збережено. Волонтера повідомлено."
+
+#: apps/ratings/recordviews.py
+msgid "It is taken back."
+msgstr "Це відкликано."
+
+#: apps/ratings/services.py
+msgid "A volunteer"
+msgstr "Волонтер"
+
+#: apps/ratings/services.py
+msgid "Only approved nonprofits can be reviewed."
+msgstr "Відгуки можна залишати лише про схвалені некомерційні організації."
+
+#: apps/ratings/services.py
+msgid "You are on this nonprofit's team, so you cannot review it or rate its coordinators."
+msgstr "Ви є членом команди цієї некомерційної організації, тож не можете залишити про неї відгук або оцінити її координаторів."
+
+#: apps/ratings/services.py
+msgid "Only people with verified hours here can review this nonprofit, so every review comes from someone who was there."
+msgstr "Відгук про цю некомерційну організацію можуть залишити лише люди з підтвердженими тут годинами, тож кожен відгук походить від того, хто був там."
+
+#: apps/ratings/services.py
+msgid "You cannot report your own review."
+msgstr "Ви не можете поскаржитися на власний відгук."
+
+#: apps/ratings/services.py
+msgid "This review is not shown."
+msgstr "Цей відгук не показується."
+
+#: apps/ratings/services.py
+msgid "Choose a reason."
+msgstr "Оберіть причину."
+
+#: apps/ratings/services.py
+msgid "This review belongs to another organization."
+msgstr "Цей відгук належить іншій організації."
+
+#: apps/ratings/services.py
+msgid "Only owners and admins can reply in public."
+msgstr "Публічно відповідати можуть лише власники й адміністратори."
+
+#: apps/ratings/services.py
+msgid "This review is hidden."
+msgstr "Цей відгук приховано."
+
+#: apps/ratings/services.py
+msgid "You already replied to this review. A reply cannot be changed."
+msgstr "Ви вже відповіли на цей відгук. Відповідь не можна змінити."
+
+#: apps/ratings/services.py
+msgid "Write your reply first."
+msgstr "Спершу напишіть вашу відповідь."
+
+#: apps/ratings/services.py
+msgid "You can rate only people who verified your hours here."
+msgstr "Ви можете оцінювати лише тих, хто підтвердив ваші години тут."
+
+#: apps/ratings/team.py
+msgid "Your endorsement is taken back."
+msgstr "Ваше підтвердження відкликано."
+
+#: apps/ratings/team.py
+msgid "Sent. It shows on their profile only if they accept it."
+msgstr "Надіслано. Це з’явиться в їхньому профілі, лише якщо вони це прийматимуть."
+
+#: apps/ratings/team.py
+msgid "Your reply is public."
+msgstr "Ваша відповідь є публічною."
+
+#: apps/ratings/templates/ratings/_endorsement.html
+msgid "Accept it for my profile"
+msgstr "Прийняти для мого профілю"
+
+#: apps/ratings/templates/ratings/_endorsement.html
+msgid "Show it again"
+msgstr "Показати знову"
+
+#: apps/ratings/templates/ratings/_endorsement.html
+msgid "Hide it"
+msgstr "Приховати"
+
+#: apps/ratings/templates/ratings/_endorsement.html
+msgid "%(name)s, %(role)s at %(org)s"
+msgstr "%(name)s, %(role)s, %(org)s"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "Reviews"
+msgstr "Відгуки"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "of volunteers who rated approve of the coordinators here."
+msgstr "волонтерів, які оцінили, схвалюють координаторів тут."
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "All reviews"
+msgstr "Усі відгуки"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "Write a review"
+msgstr "Залишити відгук"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "No reviews yet"
+msgstr "Відгуків ще немає"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "Only people with verified hours here can review this nonprofit. Be the first once your hours are verified."
+msgstr "Відгук про цю некомерційну організацію можуть залишити лише люди з підтвердженими тут годинами. Станьте першими, щойно ваші години буде підтверджено."
+
+#: apps/ratings/templates/ratings/_profile_endorsements.html
+msgid "Endorsements"
+msgstr "Підтвердження навичок"
+
+#: apps/ratings/templates/ratings/_profile_endorsements.html
+msgid "Endorsements are waiting for you to accept or hide them."
+msgstr "Підтвердження чекають, поки ви їх приймете або приховаєте."
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Your answer"
+msgstr "Ваша відповідь"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Save my answer"
+msgstr "Зберегти мою відповідь"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Think it is wrong or unfair? Better Volunteer staff can review it. They read the record and your answer, so write your answer first."
+msgstr "Вважаєте це неправильним або несправедливим? Персонал Better Volunteer може це розглянути. Вони читають запис і вашу відповідь, тож спершу напишіть відповідь."
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Ask staff to review this"
+msgstr "Попросити персонал розглянути це"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Staff are reviewing this. You will get a notice when they decide."
+msgstr "Персонал розглядає це. Ви отримаєте повідомлення, коли буде ухвалено рішення."
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Staff reviewed this and kept it."
+msgstr "Персонал розглянув це та залишив."
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "recorded %(date)s"
+msgstr "записано %(date)s"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "changed %(date)s"
+msgstr "змінено %(date)s"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "This red flag disappears on %(date)s."
+msgstr "Цей червоний прапорець зникне %(date)s."
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Overall %(overall)s out of 5"
+msgstr "Загалом %(overall)s з 5"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Up to %(limit)s characters. The owners, admins and coordinators of that nonprofit can read it. Leave it empty to remove your answer."
+msgstr "До %(limit)s символів. Її можуть прочитати власники, адміністратори та координатори цієї некомерційної організації. Залиште поле порожнім, щоб видалити вашу відповідь."
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "The volunteer's answer"
+msgstr "Відповідь волонтера"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "The volunteer asked Better Volunteer staff to review this. Staff will decide."
+msgstr "Волонтер попросив персонал Better Volunteer розглянути це. Рішення ухвалить персонал."
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "Change the reason"
+msgstr "Змінити причину"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "Change the rating"
+msgstr "Змінити оцінку"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "Take it back"
+msgstr "Відкликати"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "by %(name)s"
+msgstr "від %(name)s"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "It disappears on %(date)s."
+msgstr "Це зникне %(date)s."
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "Volunteer"
+msgstr "Волонтер"
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "Who will see this"
+msgstr "Хто це побачить"
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "The volunteer. They read it first, may answer it, and may ask Better Volunteer staff to review it."
+msgstr "Волонтер. Спочатку він це прочитає, може відповісти та може попросити персонал Better Volunteer розглянути це."
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "The owners, admins and coordinators of your nonprofit."
+msgstr "Власники, адміністратори та координатори вашої некомерційної організації."
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "Better Volunteer staff, only if the volunteer asks them to review it."
+msgstr "Персонал Better Volunteer, лише якщо волонтер попросить розглянути це."
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "Nobody else: not other nonprofits, not businesses or employers, not other members, and never the public."
+msgstr "Більше ніхто: ні інші некомерційні організації, ні підприємства чи роботодавці, ні інші учасники, і ніколи громадськість."
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "A red flag disappears by itself %(total)s month after it is posted."
+msgid_plural "A red flag disappears by itself %(total)s months after it is posted."
+msgstr[0] "Червоний прапорець зникає сам через %(total)s місяць після публікації."
+msgstr[1] "Червоний прапорець зникає сам через %(total)s місяці після публікації."
+msgstr[2] "Червоний прапорець зникає сам через %(total)s місяців після публікації."
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "Verified volunteer"
+msgstr "Підтверджений волонтер"
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "This is your review. Change or withdraw it."
+msgstr "Це ваш відгук. Змініть його або відкличте."
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "Report this review"
+msgstr "Поскаржитися на цей відгук"
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "Send report"
+msgstr "Надіслати звіт"
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "Reply from %(name)s"
+msgstr "Відповідь від %(name)s"
+
+#: apps/ratings/templates/ratings/_stars.html
+msgid "%(mark)s out of 5 stars"
+msgstr "%(mark)s з 5 зірок"
+
+#: apps/ratings/templates/ratings/_tabs.html
+msgid "Volunteer pages"
+msgstr "Сторінки волонтерів"
+
+#: apps/ratings/templates/ratings/_tabs.html
+msgid "Volunteer list"
+msgstr "Список волонтерів"
+
+#: apps/ratings/templates/ratings/_tabs.html
+msgid "Reviews and ratings"
+msgstr "Відгуки та оцінки"
+
+#: apps/ratings/templates/ratings/_tabs.html
+msgid "Ratings and red flags"
+msgstr "Оцінки та червоні прапорці"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "From nonprofits"
+msgstr "Від некомерційних організацій"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "A nonprofit you volunteered with may rate you or record a red flag. Only you and that nonprofit's owners, admins and coordinators can read it. You can answer each one, and you can ask Better Volunteer staff to review it."
+msgstr "Некомерційна організація, з якою ви волонтерили, може оцінити вас або зафіксувати червоний прапорець. Прочитати це можете лише ви та власники, адміністратори й координатори цієї організації. Ви можете відповісти на кожне і попросити персонал Better Volunteer розглянути його."
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "What was recorded about you"
+msgstr "Що про вас зафіксовано"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "What each mark means"
+msgstr "Що означає кожна оцінка"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "Nothing recorded about you"
+msgstr "Про вас нічого не зафіксовано"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "If a nonprofit rates you or records a red flag, you read it here first, and you can answer it."
+msgstr "Якщо некомерційна організація оцінить вас або зафіксує червоний прапорець, ви спершу прочитаєте це тут і зможете відповісти."
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "Removed after your request"
+msgstr "Видалено на ваш запит"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "Staff removed these. Nobody can read them now."
+msgstr "Персонал видалив їх. Тепер їх ніхто не може прочитати."
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "Back to reviews and endorsements"
+msgstr "Назад до відгуків і підтверджень"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "removed %(date)s"
+msgstr "видалено %(date)s"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Endorse"
+msgstr "Схвалити"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Say what you saw them do well. It shows on their profile only if they accept it, and if you change it later they are asked again."
+msgstr "Напишіть, що, на вашу думку, у них добре виходить. Це з’явиться в їхньому профілі, лише якщо вони це приймуть. Якщо ви змініте це пізніше, їх запитають знову."
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Your endorsement:"
+msgstr "Ваше підтвердження:"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Send endorsement"
+msgstr "Надіслати підтвердження"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Take back my endorsement"
+msgstr "Відкликати моє підтвердження"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Only owners, admins and coordinators of an approved nonprofit can endorse volunteers."
+msgstr "Лише власники, адміністратори та координатори схваленої некомерційної організації можуть підтверджувати навички волонтерів."
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Back to volunteers"
+msgstr "Назад до волонтерів"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Endorse %(name)s"
+msgstr "Підтвердити навички: %(name)s"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "this volunteer"
+msgstr "цього волонтера"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "What volunteers with verified hours say about your nonprofit, and how they rate your coordinators in private."
+msgstr "Що кажуть про вашу некомерційну організацію волонтери з підтвердженими годинами та як вони приватно оцінюють ваших координаторів."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Reply in public"
+msgstr "Відповісти публічно"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Volunteers with verified hours can review you once their hours are verified. Verify hours promptly so they can."
+msgstr "Волонтери з підтвердженими годинами можуть залишити відгук про вас, щойно їхні години буде підтверджено. Підтверджуйте години своєчасно, щоб вони могли це зробити."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Verify hours"
+msgstr "Підтвердити години"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Private ratings of coordinators"
+msgstr "Приватні оцінки координаторів"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Volunteers rate the coordinators who verified their hours. Notes are shown without a volunteer's name."
+msgstr "Волонтери оцінюють координаторів, які підтвердили їхні години. Примітки показуються без імені волонтера."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "The public sees only the share of approvals:"
+msgstr "Громадськість бачить лише частку схвалень:"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "The public sees only a share of approvals, and only once enough volunteers have rated."
+msgstr "Громадськість бачить лише частку схвалень і лише тоді, коли оцінило достатньо волонтерів."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Only owners, admins and coordinators can read ratings."
+msgstr "Оцінки можуть читати лише власники, адміністратори та координатори."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "You see ratings about you only."
+msgstr "Ви бачите лише оцінки про себе."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "approve"
+msgstr "схвалюють"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Ratings"
+msgstr "Оцінки"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "No ratings yet"
+msgstr "Оцінок ще немає"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "When a volunteer rates the coordinator who verified their hours, it appears here, privately."
+msgstr "Коли волонтер оцінює координатора, який підтвердив його години, це з’являється тут, приватно."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Reply to %(name)s"
+msgstr "Відповісти %(name)s"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "A team member"
+msgstr "Член команди"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Reviews and endorsements"
+msgstr "Відгуки та підтвердження навичок"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Coordinators can endorse your skills and write a recommendation. You decide what shows on your profile: nothing appears until you accept it."
+msgstr "Координатори можуть підтверджувати ваші навички та писати рекомендацію. Ви вирішуєте, що показувати у вашому профілі: нічого не з’являється, доки ви це не приймете."
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Nonprofits you volunteered with may rate you or record a red flag. Only you and that nonprofit's owners, admins and coordinators can see it."
+msgstr "Некомерційні організації, з якими ви волонтерили, можуть оцінити вас або зафіксувати червоний прапорець. Бачити це можете лише ви та власники, адміністратори й координатори цієї організації."
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Read what they recorded and answer it"
+msgstr "Прочитайте, що вони зафіксували, та відповідайте"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Waiting for you"
+msgstr "Очікує на вас"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Only you can see these until you accept them."
+msgstr "Їх бачите лише ви, доки ви їх не приймете."
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "On your profile"
+msgstr "У вашому профілі"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "No endorsements yet"
+msgstr "Підтверджень ще немає"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "When a coordinator endorses you and you accept it, it shows on your profile, if your profile is public."
+msgstr "Коли координатор підтверджує ваші навички і ви це приймаєте, це з’являється у вашому профілі, якщо ваш профіль публічний."
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "My profile"
+msgstr "Мій профіль"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Hidden"
+msgstr "Приховано"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "You hid these. Nobody else sees them."
+msgstr "Ви їх приховали. Їх ніхто не бачить."
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Review a nonprofit"
+msgstr "Залишити відгук про некомерційну організацію"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Change my review"
+msgstr "Змінити мій відгук"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Nothing to review yet"
+msgstr "Відгуків ще немає"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Once a nonprofit verifies your hours, you can review it here."
+msgstr "Щойно організація підтвердить ваші години, ви зможете залишити тут відгук."
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "My hours"
+msgstr "Мої години"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Choose the one reason that fits, from the fixed list. Nothing else is written down. The volunteer reads the reason, may answer it, and may ask Better Volunteer staff to review it."
+msgstr "Оберіть одну причину зі списку. Нічого іншого не записується. Волонтер читає причину, може відповісти на неї і може попросити команду Better Volunteer перевірити її."
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Save the change"
+msgstr "Зберегти зміни"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Raise the red flag"
+msgstr "Позначити червоним прапорцем"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Back to ratings and red flags"
+msgstr "Назад до оцінок і червоних прапорців"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Change the red flag about %(name)s"
+msgstr "Змінити червоний прапорець щодо %(name)s"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Raise a red flag about %(name)s"
+msgstr "Позначити червоним прапорцем %(name)s"
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Rate a volunteer"
+msgstr "Оцінити волонтера"
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Save the rating"
+msgstr "Зберегти оцінку"
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Rate %(name)s"
+msgstr "Оцінити: %(name)s"
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Mark what you saw, from 1 to 5, for at least %(needed)s of the %(total)s categories. Leave a category as Not applicable if it did not apply, for example Safety in a remote role. Describe behaviour you saw, never a personal trait. The overall is worked out from your marks."
+msgstr "Позначте побачене за шкалою від 1 до 5 щонайменше в %(needed)s з %(total)s категорій. Якщо категорія не стосувалася волонтера, залиште «Не застосовується», наприклад «Безпека» для дистанційної ролі. Описуйте поведінку, яку ви бачили, а не особисті риси. Загальна оцінка розраховується за вашими позначками."
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Your rating now: %(overall)s out of 5."
+msgstr "Ваша оцінка зараз: %(overall)s з 5."
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Rate a volunteer who has verified hours with you, or raise a red flag about someone on your volunteer list. The volunteer reads each one first and may answer it."
+msgstr "Оцініть волонтера, чиї години з вами підтверджено, або позначте червоним прапорцем когось зі свого списку волонтерів. Волонтер спершу читає кожен запис і може відповісти на нього."
+
+#: apps/ratings/templates/ratings/records.html
+msgid "What your team recorded"
+msgstr "Що зафіксувала ваша команда"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Nothing recorded yet"
+msgstr "Ще нічого не зафіксовано"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Ratings and red flags your team records show here, with the volunteer's answer."
+msgstr "Тут відображаються оцінки та червоні прапорці, які фіксує ваша команда, разом із відповіддю волонтера."
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Your volunteers"
+msgstr "Ваші волонтери"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "People who signed up for one of your days or have verified hours with you. You can rate only people with verified hours."
+msgstr "Люди, які записалися на один із ваших днів, або чиї години з вами підтверджено. Оцінювати можна лише людей з підтвердженими годинами."
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Open the rating"
+msgstr "Відкрити оцінку"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Rate"
+msgstr "Оцінити"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Raise a red flag"
+msgstr "Позначити червоним прапорцем"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "No volunteers yet"
+msgstr "Волонтерів ще немає"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "People appear here once they sign up for a day or you verify their hours."
+msgstr "Люди з'являються тут, щойно вони записуються на день або ви підтверджуєте їхні години."
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Your rating: %(overall)s out of 5"
+msgstr "Ваша оцінка: %(overall)s з 5"
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "Every review comes from a volunteer whose hours this nonprofit verified. Nobody is rewarded for writing one, and negative reviews stay."
+msgstr "Кожен відгук залишено волонтером, чиї години ця організація підтвердила. За відгук ніхто не отримує винагороди, а негативні відгуки залишаються."
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "At a glance"
+msgstr "Коротко"
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "What volunteers say"
+msgstr "Що кажуть волонтери"
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "When a volunteer with verified hours writes a review, it appears here."
+msgstr "Щойно волонтер з підтвердженими годинами напише відгук, він з'явиться тут."
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "Back to the nonprofit"
+msgstr "Назад до організації"
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "Volunteers"
+msgstr "Волонтери"
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "People with verified hours here. Coordinators can endorse a volunteer's skills and write a recommendation; the volunteer decides whether it shows on their profile."
+msgstr "Тут люди з підтвердженими годинами. Координатори можуть підтвердити навички волонтера та написати рекомендацію; волонтер сам вирішує, чи відображатиметься вона в його профілі."
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "Change or take back my endorsement"
+msgstr "Змінити або відкликати моє підтвердження"
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "People appear here once you verify their hours."
+msgstr "Люди з'являються тут, щойно ви підтверджуєте їхні години."
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "last on %(date)s"
+msgstr "востаннє %(date)s"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Review"
+msgstr "Відгук"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "You cannot review this nonprofit yet"
+msgstr "Ви поки що не можете залишити відгук про цю організацію"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Your first name and a Verified volunteer mark show beside your review. Nobody is rewarded for a review, and the nonprofit may answer it once."
+msgstr "Поруч із вашим відгуком відображаються ваше ім'я та позначка «Перевірений волонтер». За відгук ніхто не отримує винагороди, а організація може відповісти на нього один раз."
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Our team hid this review, so only you can see it."
+msgstr "Наша команда приховала цей відгук, тож бачите його лише ви."
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Save my review"
+msgstr "Зберегти мій відгук"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Withdraw my review"
+msgstr "Відкликати мій відгук"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Rate the people who verified your hours"
+msgstr "Оцініть людей, які підтвердили ваші години"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "These ratings are private. They are never shown with your name, and only the coordinator and the nonprofit's owners and admins can read them. Once enough volunteers have rated, only a share of approvals shows on the nonprofit's page."
+msgstr "Ці оцінки приватні. Вони ніколи не показуються разом з вашим ім'ям, і читати їх можуть лише координатор, а також власники й адміністратори організації. Щойно достатньо волонтерів оцінили, на сторінці організації показується лише частка схвалень."
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Save rating"
+msgstr "Зберегти оцінку"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Read the reviews"
+msgstr "Читати відгуки"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Review %(name)s"
+msgstr "Відгук про %(name)s"
+
+#: apps/ratings/views.py
+msgid "Your review is saved."
+msgstr "Ваш відгук збережено."
+
+#: apps/ratings/views.py
+msgid "Your review is withdrawn."
+msgstr "Ваш відгук відкликано."
+
+#: apps/ratings/views.py
+msgid "Choose whether you approve."
+msgstr "Оберіть, схвалюєте ви чи ні."
+
+#: apps/ratings/views.py
+msgid "Your rating is saved. Only the nonprofit's leaders can read it."
+msgstr "Вашу оцінку збережено. Читати її можуть лише керівники організації."
+
+#: apps/ratings/views.py
+msgid "Thank you. Our team will read your report."
+msgstr "Дякуємо. Наша команда розгляне ваш звіт."
+
+#: apps/ratings/views.py
+msgid "It can now show on your public profile, if your profile is public."
+msgstr "Тепер це може відображатися у вашому публічному профілі, якщо профіль публічний."
+
+#: apps/ratings/views.py
+msgid "It is hidden. Nobody else sees it."
+msgstr "Це приховано. Ніхто інший цього не бачить."
+
+#: data/ratings.json
+msgid "Reliable"
+msgstr "Надійний"
+
+#: data/ratings.json
+msgid "Teamwork"
+msgstr "Командна робота"
+
+#: data/ratings.json
+msgid "Leadership"
+msgstr "Лідерство"
+
+#: data/ratings.json
+msgid "Communication"
+msgstr "Комунікація"
+
+#: data/ratings.json
+msgid "Kindness"
+msgstr "Доброта"
+
+#: data/ratings.json
+msgid "Problem solving"
+msgstr "Вирішення проблем"
+
+#: data/ratings.json
+msgid "Teaching and mentoring"
+msgstr "Навчання і наставництво"
+
+#: data/ratings.json
+msgid "Event organising"
+msgstr "Організація заходів"
+
+#: data/ratings.json
+msgid "Cooking and serving"
+msgstr "Приготування і подавання їжі"
+
+#: data/ratings.json
+msgid "Building and repairs"
+msgstr "Будівництво та ремонт"
+
+#: data/ratings.json
+msgid "Driving and delivery"
+msgstr "Водіння і доставка"
+
+#: data/ratings.json
+msgid "Office and data work"
+msgstr "Офісна робота та робота з даними"
+
+#: data/ratings.json
+msgid "Outstanding"
+msgstr "Видатно"
+
+#: data/ratings.json
+msgid "Outstanding, an example for others"
+msgstr "Видатно, приклад для інших"
+
+#: data/ratings.json
+msgid "Good"
+msgstr "Добре"
+
+#: data/ratings.json
+msgid "Good, above what the role needed"
+msgstr "Добре, понад вимоги ролі"
+
+#: data/ratings.json
+msgid "Met the role"
+msgstr "Відповідав ролі"
+
+#: data/ratings.json
+msgid "Met what the role needed"
+msgstr "Відповідав вимогам ролі"
+
+#: data/ratings.json
+msgid "Below the role"
+msgstr "Нижче за роль"
+
+#: data/ratings.json
+msgid "Below what the role needed; improvement is needed"
+msgstr "Нижче за вимоги ролі; потрібне покращення"
+
+#: data/ratings.json
+msgid "Well below"
+msgstr "Значно нижче"
+
+#: data/ratings.json
+msgid "Well below what the role needed; a serious concern"
+msgstr "Значно нижче за вимоги ролі; серйозне занепокоєння"
+
+#: data/ratings.json
+msgid "Reliability"
+msgstr "Надійність"
+
+#: data/ratings.json
+msgid "Came when expected and did what was agreed"
+msgstr "Приходив вчасно і виконував домовлене"
+
+#: data/ratings.json
+msgid "Punctuality"
+msgstr "Пунктуальність"
+
+#: data/ratings.json
+msgid "Arrived on time and came back from breaks on time"
+msgstr "Приходив вчасно і повертався з перерв вчасно"
+
+#: data/ratings.json
+msgid "Following directions"
+msgstr "Дотримання вказівок"
+
+#: data/ratings.json
+msgid "Followed the plan, the site rules and the coordinator's instructions"
+msgstr "Дотримувався плану, правил місця та вказівок координатора"
+
+#: data/ratings.json
+msgid "Effort and care"
+msgstr "Старанність і турбота"
+
+#: data/ratings.json
+msgid "Worked with care and finished the tasks given"
+msgstr "Працював старанно та завершував доручені завдання"
+
+#: data/ratings.json
+msgid "Quality of work"
+msgstr "Якість роботи"
+
+#: data/ratings.json
+msgid "The result met the standard the task needed"
+msgstr "Результат відповідав вимогам завдання"
+
+#: data/ratings.json
+msgid "Worked well with other volunteers and staff"
+msgstr "Добре працював з іншими волонтерами та персоналом"
+
+#: data/ratings.json
+msgid "Respect"
+msgstr "Повага"
+
+#: data/ratings.json
+msgid "Treated staff, volunteers and the people served with respect"
+msgstr "Ставився з повагою до персоналу, волонтерів і людей, яким допомагали"
+
+#: data/ratings.json
+msgid "Gave early notice of changes and answered messages"
+msgstr "Завчасно попереджав про зміни та відповідав на повідомлення"
+
+#: data/ratings.json
+msgid "Safety awareness"
+msgstr "Обізнаність щодо безпеки"
+
+#: data/ratings.json
+msgid "Followed safety rules and reported risks"
+msgstr "Дотримувався правил безпеки та повідомляв про ризики"
+
+#: data/ratings.json
+msgid "Initiative and adaptability"
+msgstr "Ініціативність і адаптивність"
+
+#: data/ratings.json
+msgid "Offered help and coped with change"
+msgstr "Пропонував допомогу та справлявся зі змінами"
+
+#: data/ratings.json
+msgid "Serious"
+msgstr "Серйозне"
+
+#: data/ratings.json
+msgid "Conduct with people"
+msgstr "Поведінка з людьми"
+
+#: data/ratings.json
+msgid "Breach of trust"
+msgstr "Порушення довіри"
+
+#: data/ratings.json
+msgid "Coaching"
+msgstr "Коучинг"
+
+#: data/ratings.json
+msgid "Child abuse or neglect"
+msgstr "Жорстоке поводження з дитиною або нехтування нею"
+
+#: data/ratings.json
+msgid "Abuse of an older or vulnerable person"
+msgstr "Насильство щодо літньої або вразливої особи"
+
+#: data/ratings.json
+msgid "Sexual abuse or sexual assault"
+msgstr "Сексуальне насильство або сексуальний напад"
+
+#: data/ratings.json
+msgid "Rape"
+msgstr "Зґвалтування"
+
+#: data/ratings.json
+msgid "Physical assault or a credible threat of violence"
+msgstr "Фізичний напад або достовірна загроза насильством"
+
+#: data/ratings.json
+msgid "Any other serious or illegal act"
+msgstr "Будь-який інший серйозний або протиправний вчинок"
+
+#: data/ratings.json
+msgid "Inappropriate behaviour with a child that is not abuse"
+msgstr "Неприпустима поведінка щодо дитини, що не є насильством"
+
+#: data/ratings.json
+msgid "Harassment, bullying, discrimination or hateful conduct towards a person"
+msgstr "Переслідування, цькування, дискримінація або ворожа поведінка щодо особи"
+
+#: data/ratings.json
+msgid "Dishonesty about hours, identity, credentials or skills"
+msgstr "Нечесність щодо годин, особи, документів або навичок"
+
+#: data/ratings.json
+msgid "Theft or misuse of a nonprofit's money, property or data"
+msgstr "Крадіжка або неправомірне використання коштів, майна чи даних організації"
+
+#: data/ratings.json
+msgid "Ignoring a safety rule so that others are at risk"
+msgstr "Ігнорування правила безпеки, через яке під загрозою опиняються інші"
+
+#: data/ratings.json
+msgid "Working under the influence of alcohol or drugs"
+msgstr "Робота в стані алкогольного або наркотичного сп'яніння"
+
+#: data/ratings.json
+msgid "Sharing private information or photos of the people served without permission"
+msgstr "Поширення приватної інформації або фото людей, яким допомагали, без дозволу"
+
+#: data/ratings.json
+msgid "Asking the people served for money, favours or contact"
+msgstr "Прохання до людей, яким допомагали, про гроші, послуги чи контакт"
+
+#: data/ratings.json
+msgid "Repeated lateness"
+msgstr "Систематичні запізнення"
+
+#: data/ratings.json
+msgid "A no-show without notice"
+msgstr "Неявка без попередження"
+
+#: data/ratings.json
+msgid "Leaving early without telling anyone"
+msgstr "Вихід раніше терміну без попередження"
+
+#: data/ratings.json
+msgid "Not following a coordinator's reasonable instructions"
+msgstr "Невиконання обґрунтованих вказівок координатора"
+
+#: data/ratings.json
+msgid "Low effort or lack of care for the task"
+msgstr "Низька старанність або байдуже ставлення до завдання"
+
+#: data/ratings.json
+msgid "Discourteous or unprofessional communication that is not harassment"
+msgstr "Грубе або непрофесійне спілкування, що не є переслідуванням"
+
+#: data/ratings.json
+msgid "If a reason in the Serious group applies and this may be a crime, report it to the police now. Better Volunteer does not report anything for you."
+msgstr "Якщо застосовується причина з групи «Серйозне» і це може бути злочином, негайно повідомте поліцію. Better Volunteer нічого не повідомляє за вас."

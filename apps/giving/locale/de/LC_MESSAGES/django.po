@@ -359,7 +359,7 @@ msgstr "Wie oft (nur bei einer Spende)"
 
 #: apps/giving/forms.py
 msgid "A donation to Better Volunteer's running costs is a promise recorded here: nothing is paid through the site and a donation buys nothing."
-msgstr ""
+msgstr "Eine Spende für die laufenden Kosten von Better Volunteer wird hier als Zusage festgehalten: Über die Website wird nichts bezahlt, und mit einer Spende lässt sich nichts kaufen."
 
 #: apps/giving/forms.py
 msgid "Show our name as a supporter (a donation only)"
@@ -367,7 +367,7 @@ msgstr "Unseren Namen als Unterstützer anzeigen (nur bei einer Spende)"
 
 #: apps/giving/forms.py
 msgid "Only after Better Volunteer has received it outside the site. The page says Supports Better Volunteer and never an amount."
-msgstr ""
+msgstr "Erst, nachdem Better Volunteer sie außerhalb der Website erhalten hat. Die Seite nennt dann „Unterstützt Better Volunteer“, niemals einen Betrag."
 
 #: apps/giving/templates/giving/_supports.html
 msgid "Supports Better Volunteer"
@@ -387,7 +387,7 @@ msgstr "Eine Spende verschafft nichts: Kein Angebot, kein Rang und keine Unterst
 
 #: apps/giving/templates/giving/manage.html
 msgid "You hand each card over yourself, from your own cards or a named card list. Better Volunteer stores no card number or code, and no card reaches a member until the owner sets a yearly cap."
-msgstr ""
+msgstr "Sie übergeben jede Karte selbst, aus Ihren eigenen Karten oder aus einer namentlichen Kartenliste. Better Volunteer speichert keine Kartennummer und keinen Code, und keine Karte erreicht ein Mitglied, bevor der Betreiber eine jährliche Obergrenze festgelegt hat."
 
 #: apps/giving/templates/giving/manage.html
 msgid "%(total)s in gift cards of %(face)s: %(cards)s cards."
@@ -407,7 +407,7 @@ msgstr "Das Team von Better Volunteer nimmt nicht an Verlosungen teil."
 
 #: apps/giving/drawviews.py
 msgid "Draws are not open to members under 18."
-msgstr ""
+msgstr "Verlosungen stehen Mitgliedern unter 18 Jahren nicht offen."
 
 #: apps/giving/drawviews.py
 msgid "Draws open to members from the first fruit level."
@@ -543,11 +543,11 @@ msgstr "Teilnahmen bisher: %(n)s."
 
 #: apps/giving/templates/giving/draws.html
 msgid "Before entries open, the site makes a secret random seed and publishes its SHA-256 fingerprint here. At the close, the entries are put in the order they were made and the list's fingerprint is recorded. The member drawn is entry number HMAC-SHA256(seed, \"draw number:round:list fingerprint\") divided by the number of entries, keeping the remainder. After the draw the seed is published, so anyone with the list can repeat it. The business has no part in it."
-msgstr ""
+msgstr "Vor der Öffnung der Teilnahme erzeugt die Website einen geheimen Zufallswert und veröffentlicht hier dessen SHA-256-Fingerabdruck. Bei Schluss werden die Teilnahmen in der Reihenfolge ihres Eingangs sortiert und der Fingerabdruck der Liste festgehalten. Das ausgeloste Mitglied ist der Eintrag Nummer HMAC-SHA256(seed, \"draw number:round:list fingerprint\") geteilt durch die Anzahl der Einträge, wobei der Rest zählt. Nach der Auslosung wird der Zufallswert veröffentlicht, sodass jede Person mit der Liste sie wiederholen kann. Das Unternehmen ist dabei nicht beteiligt."
 
 #: apps/giving/templates/giving/draws.html
 msgid "The member drawn has %(days)s days to accept. A prize declined or not answered in time passes to a second draw by the same method, with the next round number and without the members already drawn. Entry lists are deleted some weeks after the close; the count and fingerprint stay."
-msgstr ""
+msgstr "Das ausgeloste Mitglied hat %(days)s Tage Zeit zur Annahme. Ein abgelehnter oder nicht rechtzeitig beantworteter Preis geht in eine zweite Verlosung nach derselben Methode über, mit der nächsten Rundennummer und ohne die bereits ausgelosten Mitglieder. Teilnehmerlisten werden einige Wochen nach Schluss gelöscht; Anzahl und Fingerabdruck bleiben erhalten."
 
 #: apps/giving/templates/giving/manage.html
 msgid "Prize draw"
@@ -583,4 +583,4 @@ msgstr "Schließt und wird ausgelost am %(closes)s"
 
 #: apps/giving/templates/giving/draws.html
 msgid "Notice: entering is free. Rules for prize draws differ by country and state; this page is general information, not legal advice. The draw is set up by the site owner and has not been reviewed by a lawyer."
-msgstr ""
+msgstr "Hinweis: Die Teilnahme ist kostenlos. Die Regeln für Preisverlosungen unterscheiden sich nach Land und Bundesland; diese Seite dient nur der allgemeinen Information und ist keine Rechtsberatung. Die Verlosung wird vom Betreiber der Website organisiert und wurde nicht von einem Anwalt geprüft."

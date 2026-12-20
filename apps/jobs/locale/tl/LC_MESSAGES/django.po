@@ -1,0 +1,396 @@
+#
+msgid ""
+msgstr ""
+"Language: tl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/jobs/forms.py
+msgid "Job title"
+msgstr "Titulo ng trabaho"
+
+#: apps/jobs/forms.py
+msgid "About the job"
+msgstr "Tungkol sa trabaho"
+
+#: apps/jobs/forms.py
+msgid "Describe the work and what it needs. Describe the role, not the person: do not state a preference based on age, sex, religion, nationality, disability or family status."
+msgstr "Ilarawan ang gawain at ang kailangan nito. Ilarawan ang papel, hindi ang tao: huwag magsabi ng kagustuhan batay sa edad, kasarian, relihiyon, nasyonalidad, kapansanan, o katayuan sa pamilya."
+
+#: apps/jobs/forms.py
+msgid "Type"
+msgstr "Uri"
+
+#: apps/jobs/forms.py
+msgid "Cause"
+msgstr "Layunin"
+
+#: apps/jobs/forms.py
+msgid "City"
+msgstr "Lungsod"
+
+#: apps/jobs/forms.py
+msgid "This job can be done remotely"
+msgstr "Maaaring gawin nang remote ang trabahong ito"
+
+#: apps/jobs/forms.py
+msgid "Link to apply"
+msgstr "Link para mag-apply"
+
+#: apps/jobs/forms.py
+msgid "An https address on your own site. Applicants go there; we store nothing about them."
+msgstr "Isang https na address sa sarili ninyong site. Doon pumupunta ang mga aplikante; wala kaming iniimbak tungkol sa kanila."
+
+#: apps/jobs/forms.py
+msgid "Or how to contact you"
+msgstr "O paano kayo makokontak"
+
+#: apps/jobs/forms.py
+msgid "For example an email address or a phone number of your team. Shown to everyone."
+msgstr "Halimbawa, email address o numero ng telepono ng inyong team. Nakikita ito ng lahat."
+
+#: apps/jobs/forms.py
+msgid "Show until"
+msgstr "Ipakita hanggang"
+
+#: apps/jobs/forms.py
+msgid "No cause"
+msgstr "Walang layunin"
+
+#: apps/jobs/forms.py
+msgid "Use an https address without a user name or password."
+msgstr "Gumamit ng https na address na walang user name o password."
+
+#: apps/jobs/forms.py
+msgid "Give a link to apply or a way to contact you."
+msgstr "Magbigay ng link para mag-apply o paraan para makontak ka."
+
+#: apps/jobs/forms.py
+msgid "Give a city, or tick that the job can be done remotely."
+msgstr "Magbigay ng lungsod, o lagyan ng tsek na maaaring gawin nang remote ang trabaho."
+
+#: apps/jobs/forms.py
+msgid "Distance"
+msgstr "Distansya"
+
+#: apps/jobs/forms.py
+msgid "Remote only"
+msgstr "Remote lamang"
+
+#: apps/jobs/forms.py
+msgid "Any cause"
+msgstr "Anumang adhikain"
+
+#: apps/jobs/forms.py
+msgid "Any type"
+msgstr "Anumang uri"
+
+#: apps/jobs/forms.py
+msgid "%(n)d miles"
+msgstr "%(n)d milya"
+
+#: apps/jobs/forms.py
+msgid "%(n)d km"
+msgstr "%(n)d km"
+
+#: apps/jobs/forms.py
+msgid "ZIP code or city"
+msgstr "ZIP code o lungsod"
+
+#: apps/jobs/forms.py
+msgid "Why are you reporting this?"
+msgstr "Bakit mo ito ini-report?"
+
+#: apps/jobs/models.py
+msgid "Full-time"
+msgstr "Full-time"
+
+#: apps/jobs/models.py
+msgid "Part-time"
+msgstr "Part-time"
+
+#: apps/jobs/models.py
+msgid "Internship"
+msgstr "Internship"
+
+#: apps/jobs/models.py
+msgid "Contract"
+msgstr "Kontrata"
+
+#: apps/jobs/models.py
+msgid "Open"
+msgstr "Buksan"
+
+#: apps/jobs/models.py
+msgid "Closed"
+msgstr "Sarado"
+
+#: apps/jobs/models.py
+msgid "Hidden by our team"
+msgstr "Itinago ng aming koponan"
+
+#: apps/jobs/services.py
+msgid "Only approved nonprofits can post job openings."
+msgstr "Tanging mga aprubadong nonprofit lamang ang maaaring mag-post ng bukas na trabaho."
+
+#: apps/jobs/services.py
+msgid "Only owners, admins and coordinators can change job openings."
+msgstr "Tanging mga may-ari, admin, at coordinator lamang ang maaaring magpalit ng mga bukas na trabaho."
+
+#: apps/jobs/services.py
+msgid "The end date cannot be in the past."
+msgstr "Hindi maaaring nasa nakaraan ang petsa ng pagtatapos."
+
+#: apps/jobs/services.py
+msgid "An opening can run for at most %(n)d days."
+msgstr "Hanggang %(n)d araw lamang ang maaaring itagal ng isang bukas na trabaho."
+
+#: apps/jobs/services.py
+msgid "You already have %(n)d open job openings. Close one first."
+msgstr "Mayroon ka nang %(n)d bukas na trabaho. Isara muna ang isa."
+
+#: apps/jobs/services.py
+msgid "Only an open job opening can be changed."
+msgstr "Tanging bukas na trabaho lamang ang maaaring palitan."
+
+#: apps/jobs/services.py
+msgid "Choose a reason."
+msgstr "Pumili ng dahilan."
+
+#: apps/jobs/services.py
+msgid "You have sent many reports today. Please try again tomorrow."
+msgstr "Marami ka nang naipadalang ulat ngayon. Pakisubukang muli bukas."
+
+#: apps/jobs/services.py
+msgid "You cannot report your own nonprofit's opening."
+msgstr "Hindi mo maaaring i-report ang bukas na trabaho ng sarili mong nonprofit."
+
+#: apps/jobs/templates/jobs/_card.html
+msgid "Remote"
+msgstr "Remote"
+
+#: apps/jobs/templates/jobs/_card.html
+msgid "%(distance)s away"
+msgstr "%(distance)s ang layo"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Our team hid this opening. Only your team can see it."
+msgstr "Itinago ng aming team ang bukas na trabahong ito. Tanging team ninyo ang nakakakita nito."
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "This opening is closed. Only your team can see it."
+msgstr "Sarado ang bukas na trabahong ito. Tanging team ninyo ang nakakakita nito."
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "This opening has expired. Only your team can see it."
+msgstr "Nag-expire na ang bukas na trabahong ito. Tanging team ninyo ang nakakakita nito."
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Posted"
+msgstr "Nai-post"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Open until"
+msgstr "Bukas hanggang"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "How to apply"
+msgstr "Paano mag-apply"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Apply on the nonprofit's page"
+msgstr "Mag-apply sa pahina ng nonprofit"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "(opens in a new tab)"
+msgstr "(magbubukas sa bagong tab)"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "This link leaves Better Volunteer. We do not see or keep your application."
+msgstr "Aalis sa Better Volunteer ang link na ito. Hindi namin nakikita o iniimbak ang iyong aplikasyon."
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Contact:"
+msgstr "Contact:"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Better Volunteer does not check openings or employers and is not part of any hiring. Never pay to apply."
+msgstr "Hindi sinusuri ng Better Volunteer ang mga bukas na trabaho o employer, at hindi ito bahagi ng anumang pag-hire. Huwag kailanman magbayad para mag-apply."
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Report this opening"
+msgstr "I-report ang bukas na trabahong ito"
+
+#: apps/jobs/templates/jobs/form.html
+msgid "Post a job opening"
+msgstr "Mag-post ng bukas na trabaho"
+
+#: apps/jobs/templates/jobs/form.html
+msgid "Change a job opening"
+msgstr "Palitan ang isang bukas na trabaho"
+
+#: apps/jobs/templates/jobs/form.html
+msgid "Applicants go to your own page or contact. Better Volunteer stores no application. The opening disappears by itself on its end date."
+msgstr "Pupunta ang mga aplikante sa sarili ninyong pahina o contact. Walang aplikasyong iniimbak ang Better Volunteer. Awtomatikong mawawala ang bukas na trabaho sa petsa ng pagtatapos nito."
+
+#: apps/jobs/templates/jobs/form.html
+msgid "Save"
+msgstr "I-save"
+
+#: apps/jobs/templates/jobs/form.html
+msgid "Back to your job openings"
+msgstr "Bumalik sa iyong mga bukas na trabaho"
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Jobs at nonprofits"
+msgstr "Mga trabaho sa nonprofit"
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Find paid job openings at nonprofits near you. You apply on the nonprofit's own page; we never see or keep your application."
+msgstr "Maghanap ng bayad na bukas na trabaho sa mga nonprofit malapit sa iyo. Nag-a-apply ka sa sarili nilang pahina; hindi namin kailanman nakikita o iniimbak ang iyong aplikasyon."
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Paid openings posted by nonprofits on Better Volunteer. You apply on the nonprofit's own page."
+msgstr "Mga bayad na bukas na trabahong nai-post ng mga nonprofit sa Better Volunteer. Nag-a-apply ka sa sarili nilang pahina."
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Find jobs"
+msgstr "Maghanap ng trabaho"
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Search"
+msgstr "Maghanap"
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Remote openings follow the nearby ones."
+msgstr "Sumusunod sa mga malapit ang mga remote na bukas na trabaho."
+
+#: apps/jobs/templates/jobs/list.html
+msgid "We could not find that place. Try a five-digit ZIP code, or a city such as Austin, TX."
+msgstr "Hindi namin mahanap ang lugar na iyon. Subukan ang limang-digit na ZIP code, o isang lungsod gaya ng Austin, TX."
+
+#: apps/jobs/templates/jobs/list.html
+msgid "We could not find that city. Try its name in English or Hebrew."
+msgstr "Hindi namin mahanap ang lungsod na iyon. Subukan ang pangalan nito sa Ingles o Hebreo."
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Showing the newest openings. Narrow the cause, type or distance to see the rest."
+msgstr "Ipinapakita ang pinakabagong bukas na trabaho. Paliitin ang layunin, uri, o distansya para makita ang iba."
+
+#: apps/jobs/templates/jobs/list.html
+msgid "No job openings match yet. Nonprofits are still posting openings."
+msgstr "Wala pang bukas na trabahong tumutugma. Patuloy pa ring nagpo-post ang mga nonprofit ng bukas na trabaho."
+
+#: apps/jobs/templates/jobs/list.html
+msgid "%(count)s job opening"
+msgid_plural "%(count)s job openings"
+msgstr[0] "%(count)s bukas na trabaho"
+msgstr[1] "%(count)s bukas na trabaho"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Job openings"
+msgstr "Mga bakanteng trabaho"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Post paid openings. Applicants go to your own page or contact."
+msgstr "Mag-post ng bayad na bukas na trabaho. Pupunta ang mga aplikante sa sarili ninyong pahina o contact."
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "You can post job openings once your organization is approved."
+msgstr "Maaari kang mag-post ng bukas na trabaho kapag naaprubahan na ang iyong organisasyon."
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Only owners, admins and coordinators can post or change job openings."
+msgstr "Tanging mga may-ari, admin, at coordinator lamang ang maaaring mag-post o magpalit ng bukas na trabaho."
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Expired"
+msgstr "Nag-expire na"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Change"
+msgstr "Baguhin"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Close"
+msgstr "Isara"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "You have not posted a job opening yet."
+msgstr "Wala ka pang naipost na bukas na trabaho."
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Back to the dashboard"
+msgstr "Bumalik sa dashboard"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "%(active)s of %(limit)s open"
+msgstr "%(active)s sa %(limit)s ang bukas"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "until %(date)s"
+msgstr "hanggang %(date)s"
+
+#: apps/jobs/templates/jobs/report.html
+msgid "Send report"
+msgstr "Ipadala ang ulat"
+
+#: apps/jobs/templates/jobs/report.html
+msgid "Back to the opening"
+msgstr "Bumalik sa bukas na trabaho"
+
+#: apps/jobs/templates/jobs/report.html
+msgid "You are reporting “%(title)s”. Our team looks at every report."
+msgstr "Ini-report mo ang “%(title)s”. Tinitingnan ng aming team ang bawat ulat."
+
+#: apps/jobs/templatetags/jobs_tags.py
+msgid "Post job openings"
+msgstr "Mag-post ng mga bukas na trabaho"
+
+#: apps/jobs/views.py
+msgid "%(n)d mi"
+msgstr "%(n)d mi"
+
+#: apps/jobs/views.py
+msgid "under 1 mi"
+msgstr "wala pang 1 mi"
+
+#: apps/jobs/views.py
+msgid "under 1 km"
+msgstr "wala pang 1 km"
+
+#: apps/jobs/views.py
+msgid "Thank you. Our team will look at this report."
+msgstr "Salamat. Susuriin ng aming team ang ulat na ito."
+
+#: apps/jobs/views.py
+msgid "Your job opening is saved."
+msgstr "Na-save na ang iyong bukas na trabaho."
+
+#: apps/jobs/views.py
+msgid "The job opening is closed."
+msgstr "Sarado na ang bukas na trabaho."
+
+#: data/jobs.json
+msgid "Looks like a scam or asks for money"
+msgstr "Mukhang scam o humihingi ng pera"
+
+#: data/jobs.json
+msgid "Unfair or discriminatory wording"
+msgstr "Di-patas o diskriminasyong pananalita"
+
+#: data/jobs.json
+msgid "Not a real nonprofit job"
+msgstr "Hindi tunay na trabaho sa nonprofit"
+
+#: data/jobs.json
+msgid "The link or contact does not work"
+msgstr "Hindi gumagana ang link o contact"
+
+#: data/jobs.json
+msgid "Spam or advertising"
+msgstr "Spam o patalastas"
+
+#: data/jobs.json
+msgid "Something else"
+msgstr "Iba pa"

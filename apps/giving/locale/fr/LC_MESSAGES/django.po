@@ -359,7 +359,7 @@ msgstr "Fréquence (don uniquement)"
 
 #: apps/giving/forms.py
 msgid "A donation to Better Volunteer's running costs is a promise recorded here: nothing is paid through the site and a donation buys nothing."
-msgstr ""
+msgstr "Un don aux frais de fonctionnement de Better Volunteer est enregistré ici comme une promesse : aucun paiement n'est effectué via le site et un don n'achète rien."
 
 #: apps/giving/forms.py
 msgid "Show our name as a supporter (a donation only)"
@@ -367,7 +367,7 @@ msgstr "Afficher notre nom parmi les soutiens (don uniquement)"
 
 #: apps/giving/forms.py
 msgid "Only after Better Volunteer has received it outside the site. The page says Supports Better Volunteer and never an amount."
-msgstr ""
+msgstr "Seulement après que Better Volunteer l'a reçu en dehors du site. La page indique « Soutient Better Volunteer » et jamais un montant."
 
 #: apps/giving/templates/giving/_supports.html
 msgid "Supports Better Volunteer"
@@ -387,7 +387,7 @@ msgstr "Un don n'achète rien : aucune offre, aucun rang ni aucun soutien n'en d
 
 #: apps/giving/templates/giving/manage.html
 msgid "You hand each card over yourself, from your own cards or a named card list. Better Volunteer stores no card number or code, and no card reaches a member until the owner sets a yearly cap."
-msgstr ""
+msgstr "Vous remettez chaque carte vous-même, depuis vos propres cartes ou une liste nominative de cartes. Better Volunteer ne conserve aucun numéro ni code de carte, et aucune carte n'est remise à un membre avant que le propriétaire ne fixe un plafond annuel."
 
 #: apps/giving/templates/giving/manage.html
 msgid "%(total)s in gift cards of %(face)s: %(cards)s cards."
@@ -407,7 +407,7 @@ msgstr "Le personnel de Better Volunteer ne participe pas aux tirages."
 
 #: apps/giving/drawviews.py
 msgid "Draws are not open to members under 18."
-msgstr ""
+msgstr "Les tirages au sort ne sont pas ouverts aux membres de moins de 18 ans."
 
 #: apps/giving/drawviews.py
 msgid "Draws open to members from the first fruit level."
@@ -543,11 +543,11 @@ msgstr "Participations à ce jour : %(n)s."
 
 #: apps/giving/templates/giving/draws.html
 msgid "Before entries open, the site makes a secret random seed and publishes its SHA-256 fingerprint here. At the close, the entries are put in the order they were made and the list's fingerprint is recorded. The member drawn is entry number HMAC-SHA256(seed, \"draw number:round:list fingerprint\") divided by the number of entries, keeping the remainder. After the draw the seed is published, so anyone with the list can repeat it. The business has no part in it."
-msgstr ""
+msgstr "Avant l'ouverture des inscriptions, le site génère une graine aléatoire secrète et publie ici son empreinte SHA-256. À la clôture, les inscriptions sont classées dans l'ordre où elles ont été faites, et l'empreinte de la liste est enregistrée. Le membre tiré au sort est l'inscription numéro HMAC-SHA256(seed, \"draw number:round:list fingerprint\") divisé par le nombre d'inscriptions, le reste étant retenu. Après le tirage, la graine est publiée, afin que toute personne disposant de la liste puisse le refaire. L'entreprise n'intervient en rien."
 
 #: apps/giving/templates/giving/draws.html
 msgid "The member drawn has %(days)s days to accept. A prize declined or not answered in time passes to a second draw by the same method, with the next round number and without the members already drawn. Entry lists are deleted some weeks after the close; the count and fingerprint stay."
-msgstr ""
+msgstr "Le membre tiré au sort dispose de %(days)s jours pour accepter. Un prix refusé ou sans réponse dans le délai passe à un second tirage selon la même méthode, avec le numéro de tour suivant et sans les membres déjà tirés au sort. Les listes de participants sont supprimées quelques semaines après la clôture ; le nombre et l'empreinte sont conservés."
 
 #: apps/giving/templates/giving/manage.html
 msgid "Prize draw"
@@ -583,4 +583,4 @@ msgstr "Clôture et tirage le %(closes)s"
 
 #: apps/giving/templates/giving/draws.html
 msgid "Notice: entering is free. Rules for prize draws differ by country and state; this page is general information, not legal advice. The draw is set up by the site owner and has not been reviewed by a lawyer."
-msgstr ""
+msgstr "Avis : la participation est gratuite. Les règles des tirages au sort varient selon le pays et l'État ; cette page est une information générale et non un avis juridique. Le tirage est organisé par le propriétaire du site et n'a pas été vérifié par un avocat."

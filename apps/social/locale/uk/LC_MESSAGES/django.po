@@ -1,0 +1,262 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/social/invite.py
+msgid "I use Better Volunteer to log my volunteer hours. You are welcome to join: %(url)s"
+msgstr "Я веду облік своїх годин волонтерства в Better Volunteer. Раді бачити вас серед нас: %(url)s"
+
+#: apps/social/meet.py
+msgid "A Better Volunteer"
+msgstr "Волонтер Better Volunteer"
+
+#: apps/social/services.py
+msgid "You follow as many people as is allowed. Stop following someone to follow another."
+msgstr "Ви стежите за стількома людьми, скільки дозволено. Щоб стежити за іншим, перестаньте стежити за кимось одним."
+
+#: apps/social/templates/social/_following.html
+msgid "People you follow"
+msgstr "Люди, за якими ви стежите"
+
+#: apps/social/templates/social/_following.html
+msgid "Turn the switch on to follow people. Anyone you already follow is kept and returns here."
+msgstr "Увімкніть перемикач, щоб стежити за людьми. Ті, за ким ви вже стежите, збережуться і повернуться сюди."
+
+#: apps/social/templates/social/_following.html
+msgid "You are not following anyone yet"
+msgstr "Ви ще ні за ким не стежите"
+
+#: apps/social/templates/social/_following.html
+msgid "Choose Follow beside someone you may have met."
+msgstr "Натисніть «Стежити» поруч із людиною, з якою ви могли познайомитися."
+
+#: apps/social/templates/social/_following.html
+msgid "People following you: %(count)s"
+msgstr "Людей, які стежать за вами: %(count)s"
+
+#: apps/social/templates/social/_invite.html
+msgid "Invite a friend"
+msgstr "Запросити друга"
+
+#: apps/social/templates/social/_invite.html
+msgid "Send this from your own phone. We never read your contacts, and the message holds no name or hours of yours."
+msgstr "Надішліть це зі свого телефону. Ми ніколи не читаємо ваші контакти, а повідомлення не містить ні вашого імені, ні ваших годин."
+
+#: apps/social/templates/social/_invite.html
+msgid "Send by WhatsApp"
+msgstr "Надіслати через WhatsApp"
+
+#: apps/social/templates/social/_invite.html
+msgid "Send by text message"
+msgstr "Надіслати текстовим повідомленням"
+
+#: apps/social/templates/social/_invite.html
+msgid "Your invite link"
+msgstr "Ваше посилання-запрошення"
+
+#: apps/social/templates/social/_invite.html
+msgid "While Better Volunteer is open by invitation, a friend can join only if their email address is on the invitation list."
+msgstr "Поки Better Volunteer відкрито за запрошеннями, друг може приєднатися, лише якщо його адреса електронної пошти є у списку запрошених."
+
+#: apps/social/templates/social/_invite.html
+msgid "A friend who is not on it can join the waiting list."
+msgstr "Друг, якого немає в списку, може приєднатися до списку очікування."
+
+#: apps/social/templates/social/_invite.html
+msgid "Friends who joined with your link: %(count)s"
+msgstr "Друзів, які приєдналися за вашим посиланням: %(count)s"
+
+#: apps/social/templates/social/_met.html
+msgid "People you may have met"
+msgstr "Люди, з якими ви могли познайомитися"
+
+#: apps/social/templates/social/_met.html
+msgid "Turn on to see who you volunteered beside"
+msgstr "Увімкніть, щоб побачити, з ким ви волонтерили поруч"
+
+#: apps/social/templates/social/_met.html
+msgid "Suggestions stay hidden until you choose."
+msgstr "Пропозиції залишаються прихованими, доки ви не оберете."
+
+#: apps/social/templates/social/_met.html
+msgid "Go to the switch"
+msgstr "Перейти до перемикача"
+
+#: apps/social/templates/social/_met.html
+msgid "You and each person below had hours verified on the same volunteer day, and you both have this turned on."
+msgstr "У вас і в кожної з людей нижче підтверджено години в один і той самий день волонтерства, і ви обидва увімкнули цю функцію."
+
+#: apps/social/templates/social/_met.html
+msgid "No one to suggest yet"
+msgstr "Поки немає кого пропонувати"
+
+#: apps/social/templates/social/_met.html
+msgid "After a volunteer day beside someone who also has this turned on, and once your hours are verified, they appear here."
+msgstr "Після дня волонтерства поруч із людиною, яка також увімкнула цю функцію, і щойно ваші години підтверджено, ці люди з'являться тут."
+
+#: apps/social/templates/social/_met.html
+msgid "Find a volunteer day"
+msgstr "Знайти день волонтерства"
+
+#: apps/social/templates/social/_met.html
+msgid "People you hid: %(count)s"
+msgstr "Людей, яких ви приховали: %(count)s"
+
+#: apps/social/templates/social/_optin.html
+msgid "Let people find you"
+msgstr "Дозволити людям знаходити вас"
+
+#: apps/social/templates/social/_optin.html
+msgid "On"
+msgstr "Увімкнено"
+
+#: apps/social/templates/social/_optin.html
+msgid "People you volunteered beside can see your name and fruit level, if they have this on too."
+msgstr "Люди, з якими ви волонтерили поруч, можуть бачити ваше ім'я та рівень фрукта, якщо в них теж це увімкнено."
+
+#: apps/social/templates/social/_optin.html
+msgid "Turn off"
+msgstr "Вимкнути"
+
+#: apps/social/templates/social/_optin.html
+msgid "Off"
+msgstr "Вимкнено"
+
+#: apps/social/templates/social/_optin.html
+msgid "Nobody can see you, and you see nobody, until you turn this on."
+msgstr "Вас ніхто не бачить, і ви нікого не бачите, доки не увімкнете цю функцію."
+
+#: apps/social/templates/social/_optin.html
+msgid "Let people I volunteered beside find me"
+msgstr "Дозволити людям, з якими я волонтерив поруч, знаходити мене"
+
+#: apps/social/templates/social/_optin.html
+msgid "Two people appear to each other only when both have this on and both had hours verified on the same volunteer day. They see your name and fruit level. They never see your email address, which nonprofit, the date or the place. Turn it off at any time: you disappear at once, and what you follow is kept."
+msgstr "Двоє людей бачать одне одного, лише коли в обох увімкнено цю функцію і в обох підтверджено години в один і той самий день волонтерства. Вони бачать ваше ім'я та рівень фрукта. Вони ніколи не бачать вашої адреси електронної пошти, назви організації, дати чи місця. Вимкнути можна в будь-який час: ви зникаєте одразу, а те, за ким ви стежите, зберігається."
+
+#: apps/social/templates/social/_person.html
+msgid "Follow"
+msgstr "Стежити"
+
+#: apps/social/templates/social/_person.html
+msgid "Not now"
+msgstr "Не зараз"
+
+#: apps/social/templates/social/_person.html
+msgid "Stop following"
+msgstr "Перестати стежити"
+
+#: apps/social/templates/social/_person.html
+msgid "Show again"
+msgstr "Показати знову"
+
+#: apps/social/templates/social/_person.html
+msgid "Ask to connect"
+msgstr "Запитати про зв'язок"
+
+#: apps/social/templates/social/_person.html
+msgid "View profile"
+msgstr "Переглянути профіль"
+
+#: apps/social/templates/social/_wa_invite.html
+msgid "Invite a friend to this day"
+msgstr "Запросити друга на цей день"
+
+#: apps/social/templates/social/_wa_invite.html
+msgid "Invite a friend to Better Volunteer"
+msgstr "Запросити друга до Better Volunteer"
+
+#: apps/social/templates/social/_wa_invite.html
+msgid "This opens your own WhatsApp with a message ready to send. We never read your contacts or send anything for you."
+msgstr "Відкриється ваш WhatsApp із підготовленим повідомленням. Ми ніколи не читаємо ваші контакти і нічого не надсилаємо за вас."
+
+#: apps/social/templates/social/_wa_invite.html
+msgid "Invite via WhatsApp"
+msgstr "Запросити через WhatsApp"
+
+#: apps/social/templates/social/invite.html
+msgid "You are invited"
+msgstr "Вас запрошено"
+
+#: apps/social/templates/social/invite.html
+msgid "Better Volunteer"
+msgstr "Better Volunteer"
+
+#: apps/social/templates/social/invite.html
+msgid "You are invited to Better Volunteer"
+msgstr "Вас запрошено до Better Volunteer"
+
+#: apps/social/templates/social/invite.html
+msgid "Volunteers here log their hours, checked by location, a QR code or the organizer, and climb 20 fruit levels."
+msgstr "Волонтери тут ведуть облік годин, які перевіряються за місцезнаходженням, QR-кодом або організатором, і проходять 20 рівнів фруктів."
+
+#: apps/social/templates/social/invite.html
+msgid "You are already a member."
+msgstr "Ви вже є учасником."
+
+#: apps/social/templates/social/invite.html
+msgid "Go to my home"
+msgstr "Перейти на мою головну"
+
+#: apps/social/templates/social/invite.html
+msgid "Join"
+msgstr "Приєднатися"
+
+#: apps/social/templates/social/invite.html
+msgid "Log in"
+msgstr "Увійти"
+
+#: apps/social/templates/social/invite.html
+msgid "Better Volunteer is open by invitation: you can join if your email address is on the invitation list."
+msgstr "Better Volunteer відкрито за запрошеннями: ви можете приєднатися, якщо ваша адреса електронної пошти є у списку запрошених."
+
+#: apps/social/templates/social/people.html
+msgid "People"
+msgstr "Люди"
+
+#: apps/social/templates/social/people.html
+msgid "Community"
+msgstr "Спільнота"
+
+#: apps/social/templates/social/people.html
+msgid "Meet the neighbours you volunteered beside, follow the ones you want to stay in touch with, and invite a friend. It is private until you choose."
+msgstr "Знайомтеся із сусідами, з якими ви волонтерили поруч, стежте за тими, з ким хочете залишатися на зв'язку, і запрошуйте друзів. Це приватно, доки ви не оберете інакше."
+
+#: apps/social/views.py
+msgid "Choose whether people you volunteered beside can find you."
+msgstr "Оберіть, чи можуть люди, з якими ви волонтерили поруч, знаходити вас."
+
+#: apps/social/views.py
+msgid "Done. People you volunteered beside can now find you."
+msgstr "Готово. Люди, з якими ви волонтерили поруч, тепер можуть знаходити вас."
+
+#: apps/social/views.py
+msgid "Done. Nobody can find you now. What you follow and hid is kept for when you turn it on."
+msgstr "Готово. Тепер вас ніхто не може знайти. Те, за ким ви стежите і кого приховали, зберігається до моменту, коли ви знову це увімкнете."
+
+#: apps/social/views.py
+msgid "You now follow them."
+msgstr "Тепер ви стежите за ними."
+
+#: apps/social/views.py
+msgid "You stopped following them."
+msgstr "Ви перестали стежити за ними."
+
+#: apps/social/views.py
+msgid "Hidden. You can show them again below."
+msgstr "Приховано. Ви можете показати їх знову нижче."
+
+#: apps/social/views.py
+msgid "They can appear in your suggestions again."
+msgstr "Вони знову можуть з'явитися у ваших пропозиціях."
+
+#: apps/social/wa.py
+msgid "Better Volunteer helps people find volunteer days and keep track of their hours. You are welcome to join: %(url)s"
+msgstr "Better Volunteer допомагає людям знаходити дні волонтерства та вести облік своїх годин. Раді бачити вас серед нас: %(url)s"
+
+#: apps/social/wa.py
+msgid "There is a volunteer day on Better Volunteer that you might like: %(title)s. See it and sign up: %(url)s"
+msgstr "У Better Volunteer є день волонтерства, який може вам сподобатися: %(title)s. Перегляньте його та запишіться: %(url)s"

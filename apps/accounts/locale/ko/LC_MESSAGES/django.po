@@ -1,0 +1,522 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/accounts/adapter.py
+msgid "Better Volunteer is open by invitation. Use the email address your invitation was sent to."
+msgstr "Better Volunteer는 초대를 받은 분만 이용하실 수 있습니다. 초대장을 받으신 이메일 주소를 사용해 주십시오."
+
+#: apps/accounts/adapter.py
+msgid "Passkey %(number)s"
+msgstr "패스키 %(number)s"
+
+#: apps/accounts/assisted.py
+msgid "Signing people up at the table is switched off."
+msgstr "현장 접수에서 참여자 등록 기능이 꺼져 있습니다."
+
+#: apps/accounts/assisted.py
+msgid "Only owners, admins and coordinators can sign people up at the table."
+msgstr "현장 접수에서 참여자를 등록할 수 있는 사람은 소유자, 관리자, 코디네이터뿐입니다."
+
+#: apps/accounts/assisted.py
+msgid "Type the volunteer's name."
+msgstr "자원봉사자의 이름을 입력해 주십시오."
+
+#: apps/accounts/birthdate.py
+msgid "Day"
+msgstr "날짜"
+
+#: apps/accounts/birthdate.py
+msgid "Month"
+msgstr "월"
+
+#: apps/accounts/birthdate.py
+msgid "Year"
+msgstr "년"
+
+#: apps/accounts/birthdate.py
+msgid "Enter your date of birth."
+msgstr "생년월일을 입력해 주십시오."
+
+#: apps/accounts/birthdate.py
+msgid "Enter a real date: the day, the month and a four digit year."
+msgstr "실제 날짜를 입력해 주십시오. 일, 월, 네 자리 연도입니다."
+
+#: apps/accounts/birthdate.py
+msgid "A date of birth cannot be in the future."
+msgstr "생년월일은 미래 날짜일 수 없습니다."
+
+#: apps/accounts/birthdate.py
+msgid "Better Volunteer is for people aged 18 and over."
+msgstr "Better Volunteer는 만 18세 이상을 위한 서비스입니다."
+
+#: apps/accounts/birthdate.py
+msgid "Better Volunteer is for people aged %(min)s and over."
+msgstr "Better Volunteer는 만 %(min)s세 이상을 위한 서비스입니다."
+
+#: apps/accounts/forms.py
+msgid "Date of birth"
+msgstr "생년월일"
+
+#: apps/accounts/forms.py
+msgid "We use it only to check that you are old enough. It is never shown to other people."
+msgstr "나이 확인에만 사용하며, 다른 사람에게 표시되지 않습니다."
+
+#: apps/accounts/forms.py
+msgid "Your city (optional)"
+msgstr "거주 도시 (선택 사항)"
+
+#: apps/accounts/forms.py
+msgid "Used only to show you volunteer days near you."
+msgstr "가까운 자원봉사 일정을 보여 드리는 데에만 사용합니다."
+
+#: apps/accounts/forms.py
+msgid "I am 18 years old or older"
+msgstr "저는 만 18세 이상입니다."
+
+#: apps/accounts/forms.py
+msgid "Name shown to others"
+msgstr "다른 사람에게 표시되는 이름"
+
+#: apps/accounts/forms.py
+msgid "Type your email address to confirm"
+msgstr "확인을 위해 이메일 주소를 입력해 주십시오."
+
+#: apps/accounts/forms.py
+msgid "That is not the email address of this account."
+msgstr "이 계정의 이메일 주소가 아닙니다."
+
+#: apps/accounts/middleware.py
+msgid "To protect your account, please log in again before changing how you sign in."
+msgstr "계정 보호를 위해, 로그인 방식을 바꾸기 전에 다시 로그인해 주십시오."
+
+#: apps/accounts/models.py
+msgid "Volunteer"
+msgstr "봉사자"
+
+#: apps/accounts/models.py
+msgid "Nonprofit"
+msgstr "비영리단체"
+
+#: apps/accounts/models.py
+msgid "Business"
+msgstr "기업"
+
+#: apps/accounts/templates/account/base_confirm_code.html
+msgid "Confirm"
+msgstr "확정"
+
+#: apps/accounts/templates/account/base_confirm_code.html
+msgid "Request new code"
+msgstr "새 코드 요청"
+
+#: apps/accounts/templates/account/base_confirm_code.html
+msgid "Cancel"
+msgstr "취소"
+
+#: apps/accounts/templates/account/base_confirm_code.html
+msgid "We emailed %(recipient)s. If the email has a sign-in link, open it; it works on any device. If it shows a code, enter the code below. Both expire shortly."
+msgstr "%(recipient)s 주소로 이메일을 보내 드렸습니다. 이메일에 로그인 링크가 있으면 여십시오. 어느 기기에서든 사용할 수 있습니다. 코드가 표시되어 있으면 아래에 입력해 주십시오. 두 가지 모두 곧 만료됩니다."
+
+#: apps/accounts/templates/account/email/account_already_exists_message.txt
+msgid "You are receiving this email because you or someone else tried to join Better Volunteer with the email address %(email)s. An account with that address already exists."
+msgstr "회원님 또는 다른 분이 이메일 주소 %(email)s로 Better Volunteer에 가입을 시도하여 이 이메일을 받으셨습니다. 해당 주소로 이미 계정이 있습니다."
+
+#: apps/accounts/templates/account/email/account_already_exists_message.txt
+msgid "Open this link to sign in to it. It works once, for 15 minutes, on any device:"
+msgstr "이 링크를 열어 로그인하십시오. 한 번만 사용할 수 있고, 15분 동안 어느 기기에서든 작동합니다:"
+
+#: apps/accounts/templates/account/email/account_already_exists_message.txt
+msgid "You can log in here:"
+msgstr "여기에서 로그인하실 수 있습니다:"
+
+#: apps/accounts/templates/account/email/account_already_exists_message.txt
+msgid "If this was not you, you can ignore this email."
+msgstr "본인이 요청하지 않으셨다면 이 이메일은 무시하셔도 됩니다."
+
+#: apps/accounts/templates/account/email/login_code_message.txt
+msgid "Open this link to sign in to Better Volunteer. It works once, for 15 minutes, on any device:"
+msgstr "이 링크를 열어 Better Volunteer에 로그인하십시오. 한 번만 사용할 수 있고, 15분 동안 어느 기기에서든 작동합니다:"
+
+#: apps/accounts/templates/account/email/login_code_message.txt
+msgid "Or, if you started on this computer, enter this code in the window you left open:"
+msgstr "또는 이 컴퓨터에서 시작하셨다면, 열어 두신 창에 이 코드를 입력하십시오:"
+
+#: apps/accounts/templates/account/email/login_code_message.txt
+msgid "Your sign-in code is listed below. Please enter it in your open browser window."
+msgstr "아래에 로그인 코드가 있습니다. 열려 있는 브라우저 창에 입력해 주십시오."
+
+#: apps/accounts/templates/account/email/login_code_message.txt
+msgid "If you did not ask to sign in, you can ignore this email. Nobody can get into your account without it."
+msgstr "로그인을 요청하지 않으셨다면 이 이메일은 무시하셔도 됩니다. 이 코드 없이는 누구도 계정에 들어올 수 없습니다."
+
+#: apps/accounts/templates/accounts/_waiting.html
+msgid "A sign-in code is waiting for you. <a href=\"%(waiting_url)s\">Finish entering your code</a> or start again below."
+msgstr "로그인 코드가 기다리고 있습니다. <a href=\"%(waiting_url)s\">코드 입력을 마치시거나</a> 아래에서 다시 시작해 주십시오."
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "Delete my account"
+msgstr "계정 삭제"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "This removes your account and everything linked to it. It cannot be undone. You can download your data first."
+msgstr "계정과 계정에 연결된 모든 정보가 삭제됩니다. 이 작업은 되돌릴 수 없습니다. 먼저 데이터를 내려받으실 수 있습니다."
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "Delete my account for good"
+msgstr "계정을 영구 삭제"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "Keep my account"
+msgstr "계정 유지"
+
+#: apps/accounts/templates/accounts/delete.html
+msgid "Download my data"
+msgstr "내 데이터 내려받기"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Join"
+msgstr "가입"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Join a volunteer day, check in when you arrive and build your service record."
+msgstr "자원봉사 일정에 참여하고, 도착하면 체크인하며, 봉사 기록을 쌓으십시오."
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Join Better Volunteer"
+msgstr "Better Volunteer 가입"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Create your account first, then register your nonprofit."
+msgstr "먼저 계정을 만든 다음 비영리단체를 등록해 주십시오."
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Create your account first, then register your business."
+msgstr "먼저 계정을 만든 다음 기업을 등록해 주십시오."
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Email me a code"
+msgstr "이메일로 코드 받기"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Next, we email you a sign-in link and a code. Open the link or enter the code and you are in. There is no password to remember."
+msgstr "다음으로 로그인 링크와 코드를 이메일로 보내 드립니다. 링크를 열거나 코드를 입력하면 로그인됩니다. 기억하실 비밀번호는 없습니다."
+
+#: apps/accounts/templates/accounts/join.html
+msgid "or"
+msgstr "또는"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Join with a passkey"
+msgstr "패스키로 가입"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Already have an account?"
+msgstr "이미 계정이 있으신가요?"
+
+#: apps/accounts/templates/accounts/join.html
+msgid "Log in"
+msgstr "로그인"
+
+#: apps/accounts/templates/accounts/join_passkey.html
+msgid "Enter your email address and we will email you a code to confirm it. Then your device will ask for your fingerprint, face or screen lock to create a passkey."
+msgstr "이메일 주소를 입력하시면 확인 코드를 보내 드립니다. 그다음 기기에서 지문, 얼굴 인식 또는 화면 잠금을 사용해 패스키를 만들도록 요청합니다."
+
+#: apps/accounts/templates/accounts/join_passkey.html
+msgid "Continue"
+msgstr "계속"
+
+#: apps/accounts/templates/accounts/join_passkey.html
+msgid "Join with an emailed code instead"
+msgstr "대신 이메일 코드로 가입"
+
+#: apps/accounts/templates/accounts/link_confirm.html
+msgid "Sign in"
+msgstr "로그인"
+
+#: apps/accounts/templates/accounts/link_confirm.html
+msgid "Sign me in"
+msgstr "로그인하기"
+
+#: apps/accounts/templates/accounts/link_confirm.html
+msgid "This link works once. If you did not ask for it, close this page."
+msgstr "이 링크는 한 번만 사용할 수 있습니다. 요청하지 않으셨다면 이 페이지를 닫아 주십시오."
+
+#: apps/accounts/templates/accounts/link_confirm.html
+msgid "Sign in to Better Volunteer as <strong>%(email)s</strong>?"
+msgstr "<strong>%(email)s</strong> 계정으로 Better Volunteer에 로그인하시겠습니까?"
+
+#: apps/accounts/templates/accounts/link_expired.html
+msgid "Sign-in link"
+msgstr "로그인 링크"
+
+#: apps/accounts/templates/accounts/link_expired.html
+msgid "This link no longer works"
+msgstr "이 링크는 더 이상 작동하지 않습니다"
+
+#: apps/accounts/templates/accounts/link_expired.html
+msgid "A sign-in link works once and only for 15 minutes. Ask for a new one and use the newest email."
+msgstr "로그인 링크는 한 번만, 15분 동안만 사용할 수 있습니다. 새 링크를 요청하시고 가장 최근 이메일을 사용해 주십시오."
+
+#: apps/accounts/templates/accounts/link_expired.html
+msgid "Get a new link"
+msgstr "새 링크 받기"
+
+#: apps/accounts/templates/accounts/login.html
+msgid "Enter your email address and we will email you a link that signs you in. There is no password to remember."
+msgstr "이메일 주소를 입력하시면 로그인 링크를 보내 드립니다. 기억하실 비밀번호는 없습니다."
+
+#: apps/accounts/templates/accounts/login.html
+msgid "Email me a sign-in link"
+msgstr "로그인 링크를 이메일로 받기"
+
+#: apps/accounts/templates/accounts/login.html
+msgid "Log in with a passkey"
+msgstr "패스키로 로그인"
+
+#: apps/accounts/templates/accounts/login.html
+msgid "New here?"
+msgstr "처음 오셨나요?"
+
+#: apps/accounts/templates/accounts/login.html
+msgid "Request an invitation"
+msgstr "초대 요청하기"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Settings"
+msgstr "설정"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Your account"
+msgstr "내 계정"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Save"
+msgstr "저장"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Manage passkeys"
+msgstr "패스키 관리"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Add a passkey"
+msgstr "패스키 추가"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Recovery codes"
+msgstr "복구 코드"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Turn off"
+msgstr "끄기"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Authenticator app"
+msgstr "인증 앱"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Set up an authenticator app"
+msgstr "인증 앱 설정"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Privacy settings"
+msgstr "개인정보 설정"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Email choices"
+msgstr "이메일 설정"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "Log out"
+msgstr "로그아웃"
+
+#: apps/accounts/templates/accounts/settings.html
+msgid "You sign in with %(email)s."
+msgstr "로그인 이메일 주소는 %(email)s입니다."
+
+#: apps/accounts/templates/allauth/layouts/base.html
+msgid "Better Volunteer"
+msgstr "Better Volunteer"
+
+#: apps/accounts/templates/mfa/authenticate.html
+msgid "One more step"
+msgstr "한 단계만 더"
+
+#: apps/accounts/templates/mfa/authenticate.html
+msgid "Enter the 6-digit code from your authenticator app. If you lost your phone, enter one of your recovery codes."
+msgstr "인증 앱의 6자리 코드를 입력해 주십시오. 휴대폰을 잃어버리셨다면 복구 코드 중 하나를 입력해 주십시오."
+
+#: apps/accounts/templates/mfa/messages/webauthn_added.txt
+msgid "Passkey added."
+msgstr "패스키가 추가되었습니다."
+
+#: apps/accounts/templates/mfa/messages/webauthn_removed.txt
+msgid "Passkey removed."
+msgstr "패스키가 삭제되었습니다."
+
+#: apps/accounts/templates/mfa/recovery_codes/generate.html
+msgid "Make new recovery codes?"
+msgstr "새 복구 코드를 만드시겠습니까?"
+
+#: apps/accounts/templates/mfa/recovery_codes/generate.html
+msgid "Your current codes will stop working."
+msgstr "현재 코드는 더 이상 작동하지 않습니다."
+
+#: apps/accounts/templates/mfa/recovery_codes/generate.html
+msgid "You will get ten codes. Each works once."
+msgstr "코드 10개가 발급됩니다. 각 코드는 한 번만 사용할 수 있습니다."
+
+#: apps/accounts/templates/mfa/recovery_codes/generate.html
+msgid "Make new codes"
+msgstr "새 코드 만들기"
+
+#: apps/accounts/templates/mfa/recovery_codes/index.html
+msgid "If you lose your phone, type one of these codes instead of the app code. Each code works once. Keep them somewhere safe and private, such as a password manager or a printout."
+msgstr "휴대폰을 잃어버리셨다면 앱 코드 대신 이 코드 중 하나를 입력해 주십시오. 각 코드는 한 번만 사용할 수 있습니다. 비밀번호 관리자나 인쇄본처럼 안전하고 개인적인 곳에 보관해 주십시오."
+
+#: apps/accounts/templates/mfa/recovery_codes/index.html
+msgid "Download the codes"
+msgstr "코드 내려받기"
+
+#: apps/accounts/templates/mfa/recovery_codes/index.html
+msgid "Back to settings"
+msgstr "설정으로 돌아가기"
+
+#: apps/accounts/templates/mfa/recovery_codes/index.html
+msgid "Codes left: %(unused)s of %(total)s."
+msgstr "남은 코드: 전체 %(total)s개 중 %(unused)s개."
+
+#: apps/accounts/templates/mfa/totp/activate_form.html
+msgid "After you open your emailed link, the app gives you a 6-digit code as one more step. Anyone who only has your email cannot get in."
+msgstr "이메일로 받은 링크를 연 뒤에는 앱에서 6자리 코드를 한 단계 더 입력합니다. 이메일만 가진 사람은 로그인할 수 없습니다."
+
+#: apps/accounts/templates/mfa/totp/activate_form.html
+msgid "Install an authenticator app on your phone, such as Google Authenticator, Microsoft Authenticator, Authy or 1Password."
+msgstr "휴대폰에 Google Authenticator, Microsoft Authenticator, Authy 또는 1Password 같은 인증 앱을 설치해 주십시오."
+
+#: apps/accounts/templates/mfa/totp/activate_form.html
+msgid "In the app, add an account and scan this picture."
+msgstr "앱에서 계정을 추가한 뒤 이 그림을 스캔해 주십시오."
+
+#: apps/accounts/templates/mfa/totp/activate_form.html
+msgid "QR code for your authenticator app"
+msgstr "인증 앱용 QR 코드"
+
+#: apps/accounts/templates/mfa/totp/activate_form.html
+msgid "Cannot scan? Type this key into the app instead:"
+msgstr "스캔할 수 없으신가요? 대신 이 키를 앱에 입력해 주십시오:"
+
+#: apps/accounts/templates/mfa/totp/activate_form.html
+msgid "Turn on the authenticator app"
+msgstr "인증 앱 켜기"
+
+#: apps/accounts/templates/mfa/totp/deactivate_form.html
+msgid "Turn off the authenticator app?"
+msgstr "인증 앱을 끄시겠습니까?"
+
+#: apps/accounts/templates/mfa/totp/deactivate_form.html
+msgid "You will no longer be asked for a code after your emailed link. Your recovery codes stop working too."
+msgstr "이메일 링크 뒤에는 더 이상 코드를 요청하지 않습니다. 복구 코드도 함께 작동하지 않게 됩니다."
+
+#: apps/accounts/templates/mfa/totp/deactivate_form.html
+msgid "Turn it off"
+msgstr "끄기"
+
+#: apps/accounts/templates/mfa/totp/deactivate_form.html
+msgid "Keep it on"
+msgstr "계속 켜 두기"
+
+#: apps/accounts/templates/mfa/webauthn/add_form.html
+msgid "Your device will ask for your fingerprint, face or screen lock to create the passkey."
+msgstr "기기에서 지문, 얼굴 인식 또는 화면 잠금을 사용해 패스키를 만들도록 요청합니다."
+
+#: apps/accounts/templates/mfa/webauthn/add_form.html
+msgid "Name of this passkey"
+msgstr "이 패스키의 이름"
+
+#: apps/accounts/templates/mfa/webauthn/add_form.html
+msgid "Create passkey"
+msgstr "패스키 만들기"
+
+#: apps/accounts/templates/mfa/webauthn/add_form.html
+msgid "Back to your passkeys"
+msgstr "패스키 목록으로 돌아가기"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html
+msgid "Remove this passkey?"
+msgstr "이 패스키를 삭제하시겠습니까?"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html
+msgid "You can still log in with an emailed code, and add a passkey again at any time."
+msgstr "이메일 코드로 계속 로그인하실 수 있고, 언제든 패스키를 다시 추가하실 수 있습니다."
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html
+msgid "Remove passkey"
+msgstr "패스키 삭제"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_confirm_delete.html
+msgid "Keep it"
+msgstr "유지"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Your passkeys"
+msgstr "내 패스키"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "A passkey lets you log in with your fingerprint, face or screen lock instead of waiting for a code. Add one for each device you use."
+msgstr "패스키를 사용하면 코드를 기다리지 않고 지문, 얼굴 인식 또는 화면 잠금으로 로그인할 수 있습니다. 사용하시는 기기마다 하나씩 추가해 주십시오."
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Passkey"
+msgstr "패스키"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Security key"
+msgstr "보안 키"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Not used yet."
+msgstr "아직 사용하지 않았습니다."
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Rename"
+msgstr "이름 바꾸기"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Remove"
+msgstr "삭제"
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "You have no passkeys yet."
+msgstr "아직 패스키가 없습니다."
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Added on %(added)s."
+msgstr "%(added)s에 추가되었습니다."
+
+#: apps/accounts/templates/mfa/webauthn/authenticator_list.html
+msgid "Last used %(used)s."
+msgstr "마지막 사용: %(used)s."
+
+#: apps/accounts/templates/mfa/webauthn/base.html
+msgid "Passkeys"
+msgstr "패스키"
+
+#: apps/accounts/templates/mfa/webauthn/edit_form.html
+msgid "Rename passkey"
+msgstr "패스키 이름 바꾸기"
+
+#: apps/accounts/views.py
+msgid "Your name was saved."
+msgstr "이름이 저장되었습니다."
+
+#: apps/accounts/views.py
+msgid "To protect your account, please log in again before deleting it."
+msgstr "계정 보호를 위해, 삭제하기 전에 다시 로그인해 주십시오."
+
+#: apps/accounts/views.py
+msgid "Your account and its data were deleted."
+msgstr "계정과 데이터가 삭제되었습니다."

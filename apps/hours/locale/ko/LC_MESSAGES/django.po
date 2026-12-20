@@ -1,0 +1,988 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/hours/clock.py
+msgid "The clocks go forward on %(date)s, so %(time)s does not exist. Pick another time."
+msgstr "%(date)s에 시계가 앞으로 넘어가 %(time)s은(는) 존재하지 않습니다. 다른 시간을 선택해 주세요."
+
+#: apps/hours/clock.py
+msgid "Those hours have not happened yet."
+msgstr "그 시간은 아직 오지 않았습니다."
+
+#: apps/hours/clock.py
+msgid "These hours overlap hours you already logged at %(org)s on %(date)s."
+msgstr "이 시간은 %(date)s에 %(org)s에서 이미 기록한 시간과 겹칩니다."
+
+#: apps/hours/corrected.py
+msgid "The hours this corrects are no longer verified."
+msgstr "이 정정의 대상이 된 시간은 더 이상 인증 상태가 아닙니다."
+
+#: apps/hours/corrected.py
+msgid "Replaced by the corrected hours."
+msgstr "정정된 시간으로 대체되었습니다."
+
+#: apps/hours/edits.py
+msgid "not given"
+msgstr "제공되지 않음"
+
+#: apps/hours/edits.py
+msgid "none"
+msgstr "없음"
+
+#: apps/hours/edits.py
+msgid "%(field)s: was %(old)s, now %(new)s"
+msgstr "%(field)s: 이전 %(old)s, 변경 후 %(new)s"
+
+#: apps/hours/edits.py
+msgid "Date"
+msgstr "날짜"
+
+#: apps/hours/edits.py
+msgid "Length"
+msgstr "기간"
+
+#: apps/hours/edits.py
+msgid "Time"
+msgstr "시간"
+
+#: apps/hours/edits.py
+msgid "Description"
+msgstr "설명"
+
+#: apps/hours/edits.py
+msgid "These are not your hours."
+msgstr "회원님의 봉사 시간이 아닙니다."
+
+#: apps/hours/edits.py
+msgid "Only hours that are still waiting can be edited. Verified hours can be corrected."
+msgstr "대기 중인 봉사 시간만 수정할 수 있습니다. 인증된 봉사 시간은 정정을 요청할 수 있습니다."
+
+#: apps/hours/edits.py
+msgid "Hours from a check-in cannot be edited. Withdraw them and log them by hand."
+msgstr "체크인으로 기록된 봉사 시간은 수정할 수 없습니다. 철회한 뒤 직접 기록해 주세요."
+
+#: apps/hours/edits.py
+msgid "Nothing changed."
+msgstr "변경된 내용이 없습니다."
+
+#: apps/hours/edits.py
+msgid "Only verified hours can be corrected. Waiting hours can be edited."
+msgstr "인증된 봉사 시간만 정정할 수 있습니다. 대기 중인 봉사 시간은 수정할 수 있습니다."
+
+#: apps/hours/edits.py
+msgid "A correction of these hours is already waiting for the team."
+msgstr "이 봉사 시간의 정정 요청이 이미 팀의 검토를 기다리고 있습니다."
+
+#: apps/hours/edits.py
+msgid "Asks to correct the hours of %(date)s."
+msgstr "%(date)s의 봉사 시간 정정을 요청합니다."
+
+#: apps/hours/forms.py
+msgid "Nonprofit"
+msgstr "비영리단체"
+
+#: apps/hours/forms.py
+msgid "Choose a nonprofit"
+msgstr "비영리단체 선택"
+
+#: apps/hours/forms.py
+msgid "What did you do?"
+msgstr "어떤 활동을 하셨나요?"
+
+#: apps/hours/forms.py
+msgid "A few words help the organization recognise your hours."
+msgstr "간단한 설명을 적어 주시면 단체가 봉사 시간을 확인하는 데 도움이 됩니다."
+
+#: apps/hours/forms.py
+msgid "Start"
+msgstr "시작"
+
+#: apps/hours/forms.py
+msgid "End"
+msgstr "종료"
+
+#: apps/hours/forms.py
+msgid "An end at or before the start counts as the next day. One entry is 15 minutes to 12 hours."
+msgstr "종료 시간이 시작 시간과 같거나 그보다 이르면 다음 날로 계산됩니다. 1건은 15분에서 12시간까지 기록할 수 있습니다."
+
+#: apps/hours/forms.py
+msgid "Times are on the nonprofit's clock (%(zone)s)."
+msgstr "시간은 비영리단체의 시간(%(zone)s) 기준입니다."
+
+#: apps/hours/forms.py
+msgid "How long?"
+msgstr "얼마나 오래 하셨나요?"
+
+#: apps/hours/forms.py
+msgid "Send to the team when it joins"
+msgstr "단체가 참여하면 팀에 보내기"
+
+#: apps/hours/forms.py
+msgid "When this nonprofit joins Better Volunteer, your name and these hours go once to its team to verify. Untick to keep them private until you send them yourself."
+msgstr "이 비영리단체가 Better Volunteer에 참여하면 회원님의 이름과 이 봉사 시간이 확인을 위해 단체 팀에 한 번 전달됩니다. 직접 보내기 전까지 비공개로 두려면 선택을 해제해 주세요."
+
+#: apps/hours/history.py
+msgid "Only verified hours can be corrected."
+msgstr "인증된 봉사 시간만 정정할 수 있습니다."
+
+#: apps/hours/history.py
+msgid "Only hours that are still waiting can be edited."
+msgstr "대기 중인 봉사 시간만 수정할 수 있습니다."
+
+#: apps/hours/history.py
+msgid "Your correction is waiting for the team. These hours keep counting until it is verified."
+msgstr "정정 요청이 팀의 검토를 기다리고 있습니다. 인증될 때까지 이 봉사 시간은 계속 인정됩니다."
+
+#: apps/hours/history.py
+msgid "Your hours are changed. The old values stay in the history."
+msgstr "봉사 시간이 변경되었습니다. 이전 값은 기록에 남아 있습니다."
+
+#: apps/hours/models.py
+msgid "Waiting"
+msgstr "대기 중"
+
+#: apps/hours/models.py
+msgid "Verified"
+msgstr "인증됨"
+
+#: apps/hours/models.py
+msgid "Declined"
+msgstr "거절됨"
+
+#: apps/hours/models.py
+msgid "Withdrawn"
+msgstr "철회됨"
+
+#: apps/hours/models.py
+msgid "Corrected"
+msgstr "정정됨"
+
+#: apps/hours/models.py
+msgid "Logged by hand"
+msgstr "직접 기록"
+
+#: apps/hours/models.py
+msgid "Checked in by location"
+msgstr "위치 기반 체크인"
+
+#: apps/hours/models.py
+msgid "Checked in by QR code"
+msgstr "QR 코드 체크인"
+
+#: apps/hours/models.py
+msgid "Checked in by the team"
+msgstr "팀이 체크인"
+
+#: apps/hours/models.py
+msgid "Entered from the paper sheet"
+msgstr "종이 출석부에서 입력"
+
+#: apps/hours/models.py
+msgid "Inside the venue radius at check-in and at check-out"
+msgstr "체크인 및 체크아웃 시 장소 반경 안에 있음"
+
+#: apps/hours/models.py
+msgid "Scanned the venue's code, and inside the radius at check-in and check-out"
+msgstr "장소의 코드를 스캔했고, 체크인 및 체크아웃 시 반경 안에 있음"
+
+#: apps/hours/models.py
+msgid "Inside the venue radius for the whole time, from a clean check-in (position readings)"
+msgstr "전 시간 동안 장소 반경 안에 있었고, 정상 체크인으로 기록됨(위치 측정값 기준)"
+
+#: apps/hours/models.py
+msgid "Check-out missed; ended at the last position reading inside the venue radius"
+msgstr "체크아웃 누락. 장소 반경 안의 마지막 위치 측정값 시점에 종료됨"
+
+#: apps/hours/models.py
+msgid "Submitted"
+msgstr "제출됨"
+
+#: apps/hours/models.py
+msgid "Flagged for review"
+msgstr "검토 대상으로 표시됨"
+
+#: apps/hours/models.py
+msgid "Edited"
+msgstr "수정됨"
+
+#: apps/hours/models.py
+msgid "Asked to correct"
+msgstr "정정 요청됨"
+
+#: apps/hours/models.py
+msgid "Self-reported"
+msgstr "직접 신고"
+
+#: apps/hours/models.py
+msgid "Sent for verification"
+msgstr "인증을 위해 전송됨"
+
+#: apps/hours/mydownload.py
+msgid "Volunteer day"
+msgstr "봉사 일정"
+
+#: apps/hours/mydownload.py
+msgid "Minutes"
+msgstr "분"
+
+#: apps/hours/mydownload.py
+msgid "Hours"
+msgstr "시간"
+
+#: apps/hours/mydownload.py
+msgid "Total"
+msgstr "합계"
+
+#: apps/hours/report.py
+msgid "Choose a first and a last date."
+msgstr "시작일과 종료일을 선택해 주세요."
+
+#: apps/hours/report.py
+msgid "The last date comes before the first."
+msgstr "종료일이 시작일보다 앞섭니다."
+
+#: apps/hours/report.py
+msgid "A report covers at most a year."
+msgstr "보고서는 최대 1년까지 포함할 수 있습니다."
+
+#: apps/hours/report.py
+msgid "Volunteer"
+msgstr "봉사자"
+
+#: apps/hours/selfreport.py
+msgid "This nonprofit is not in the official register."
+msgstr "이 비영리단체는 공식 등록 명부에 없습니다."
+
+#: apps/hours/selfreport.py
+msgid "This nonprofit has joined Better Volunteer. Log your hours with it instead."
+msgstr "이 비영리단체는 Better Volunteer에 참여했습니다. 대신 여기에서 봉사 시간을 기록해 주세요."
+
+#: apps/hours/selfreport.py
+msgid "You already noted exactly these hours."
+msgstr "이미 정확히 같은 봉사 시간을 기록하셨습니다."
+
+#: apps/hours/selfreport.py
+msgid "A day has room for at most %(time)s of volunteering, and you have logged %(done)s."
+msgstr "하루에 기록할 수 있는 봉사 시간은 최대 %(time)s이며, 회원님은 %(done)s을 기록하셨습니다."
+
+#: apps/hours/selfreport.py
+msgid "Too many of your notes are waiting. Please withdraw some first."
+msgstr "대기 중인 기록이 너무 많습니다. 먼저 일부를 철회해 주세요."
+
+#: apps/hours/selfreport.py
+msgid "Only hours that are still unsent can be withdrawn."
+msgstr "아직 전송되지 않은 봉사 시간만 철회할 수 있습니다."
+
+#: apps/hours/selfreport.py
+msgid "Only hours that are still unsent can be sent."
+msgstr "아직 전송되지 않은 봉사 시간만 보낼 수 있습니다."
+
+#: apps/hours/selfreport.py
+msgid "This nonprofit has not joined Better Volunteer yet, so nobody can verify these hours."
+msgstr "이 비영리단체는 아직 Better Volunteer에 참여하지 않아 누구도 이 봉사 시간을 인증할 수 없습니다."
+
+#: apps/hours/selfreport.py
+msgid "I volunteer with %(name)s. Please claim its page on Better Volunteer so you can verify my volunteer hours: %(url)s"
+msgstr "저는 %(name)s에서 봉사하고 있습니다. 제 봉사 시간을 인증할 수 있도록 Better Volunteer에서 이 단체의 페이지를 등록해 주세요: %(url)s"
+
+#: apps/hours/services.py
+msgid "%(hours)d h"
+msgstr "%(hours)d시간"
+
+#: apps/hours/services.py
+msgid "%(minutes)d min"
+msgstr "%(minutes)d분"
+
+#: apps/hours/services.py
+msgid "%(hours)d h %(minutes)d min"
+msgstr "%(hours)d시간 %(minutes)d분"
+
+#: apps/hours/services.py
+msgid "Hours can only be logged for days that have started."
+msgstr "봉사 시간은 이미 시작된 날짜에 대해서만 기록할 수 있습니다."
+
+#: apps/hours/services.py
+msgid "Hours older than %(days)d days cannot be logged. Ask the organization to help."
+msgstr "%(days)d일보다 오래된 봉사 시간은 기록할 수 없습니다. 단체에 도움을 요청해 주세요."
+
+#: apps/hours/services.py
+msgid "Log at least %(time)s."
+msgstr "최소 %(time)s을 기록해 주세요."
+
+#: apps/hours/services.py
+msgid "One entry can be at most %(time)s. Log long days as separate entries."
+msgstr "한 건은 최대 %(time)s까지 기록할 수 있습니다. 긴 일정은 나누어 각각 기록해 주세요."
+
+#: apps/hours/services.py
+msgid "You can only log hours for a volunteer day you joined."
+msgstr "참여한 봉사 일정에 대해서만 봉사 시간을 기록할 수 있습니다."
+
+#: apps/hours/services.py
+msgid "Hours can only be logged for a volunteer day that took place."
+msgstr "실제로 진행된 봉사 일정에 대해서만 봉사 시간을 기록할 수 있습니다."
+
+#: apps/hours/services.py
+msgid "The date is not the date of that volunteer day."
+msgstr "입력한 날짜가 그 봉사 일정의 날짜가 아닙니다."
+
+#: apps/hours/services.py
+msgid "That volunteer day lasted %(time)s, so you cannot log more than that for it."
+msgstr "그 봉사 일정은 %(time)s 동안 진행되었으므로 그 이상은 기록할 수 없습니다."
+
+#: apps/hours/services.py
+msgid "This organization is not taking hours yet."
+msgstr "이 단체는 아직 봉사 시간을 받지 않고 있습니다."
+
+#: apps/hours/services.py
+msgid "You already logged hours for that volunteer day."
+msgstr "그 봉사 일정의 봉사 시간을 이미 기록하셨습니다."
+
+#: apps/hours/services.py
+msgid "You already logged exactly these hours."
+msgstr "정확히 같은 봉사 시간을 이미 기록하셨습니다."
+
+#: apps/hours/services.py
+msgid "Too many of your hours are waiting. Please wait for them to be decided."
+msgstr "대기 중인 봉사 시간이 너무 많습니다. 처리될 때까지 기다려 주세요."
+
+#: apps/hours/services.py
+msgid "Noted before the nonprofit joined."
+msgstr "비영리단체 참여 전에 기록되었습니다."
+
+#: apps/hours/services.py
+msgid "Only hours that are still waiting can be withdrawn."
+msgstr "대기 중인 봉사 시간만 철회할 수 있습니다."
+
+#: apps/hours/services.py
+msgid "These hours belong to another organization."
+msgstr "이 봉사 시간은 다른 단체에 속합니다."
+
+#: apps/hours/services.py
+msgid "Only owners, admins and coordinators can verify hours."
+msgstr "소유자, 관리자 및 코디네이터만 봉사 시간을 인증할 수 있습니다."
+
+#: apps/hours/services.py
+msgid "You cannot decide your own hours. Another person on the team must."
+msgstr "본인의 봉사 시간은 직접 결정할 수 없습니다. 팀의 다른 구성원이 결정해야 합니다."
+
+#: apps/hours/services.py
+msgid "These hours were already decided."
+msgstr "이 봉사 시간은 이미 처리되었습니다."
+
+#: apps/hours/services.py
+msgid "Say why you are declining, so the volunteer knows what to fix."
+msgstr "봉사자가 무엇을 고쳐야 할지 알 수 있도록 거절 사유를 적어 주세요."
+
+#: apps/hours/teamentry.py
+msgid "a team member"
+msgstr "팀 구성원"
+
+#: apps/hours/teamentry.py
+msgid "Entered from the paper sheet by %(name)s."
+msgstr "%(name)s님이 종이 출석부에서 입력했습니다."
+
+#: apps/hours/teamentry.py
+msgid "Entered at the team's check-in screen by %(name)s."
+msgstr "%(name)s님이 팀의 체크인 화면에서 입력했습니다."
+
+#: apps/hours/teamentry.py
+msgid "This volunteer day belongs to another organization."
+msgstr "이 봉사 일정은 다른 단체에 속합니다."
+
+#: apps/hours/teamentry.py
+msgid "This person did not join the volunteer day."
+msgstr "이 사람은 그 봉사 일정에 참여하지 않았습니다."
+
+#: apps/hours/templates/hours/_entry.html
+msgid "A correction is waiting for the team. These hours keep counting until it is verified."
+msgstr "정정 요청이 팀의 검토를 기다리고 있습니다. 인증될 때까지 이 봉사 시간은 계속 인정됩니다."
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Edit"
+msgstr "수정"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Ask to correct"
+msgstr "정정 요청"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "History"
+msgstr "이력"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Withdraw these hours"
+msgstr "이 봉사 시간 철회"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Asks to correct your hours of %(date)s"
+msgstr "%(date)s의 회원님 봉사 시간 정정을 요청했습니다"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Correction of your hours of %(date)s"
+msgstr "%(date)s 회원님 봉사 시간의 정정"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Noted on %(date)s"
+msgstr "%(date)s에 기록됨"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "automatically on %(date)s"
+msgstr "%(date)s에 자동 처리됨"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "by %(name)s on %(date)s"
+msgstr "%(date)s에 %(name)s님이 처리"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "%(name)s wrote: %(note)s"
+msgstr "%(name)s님의 메모: %(note)s"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "A team member"
+msgstr "팀원"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Find the nonprofit you volunteered with. Nonprofits in the official registers are listed even when they have not joined Better Volunteer: note your hours there and they go to the team when it joins."
+msgstr "봉사했던 비영리단체를 찾아보세요. 공식 등록 명부에 있는 단체는 Better Volunteer에 참여하지 않았더라도 목록에 나타납니다. 그곳에서 봉사 시간을 기록해 두면, 단체가 참여할 때 팀에 전달됩니다."
+
+#: apps/hours/templates/hours/_find.html
+msgid "Name in English or Hebrew, or register number"
+msgstr "영어 또는 히브리어 이름, 또는 등록 번호"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Type at least three letters of the name, or the whole number."
+msgstr "이름의 글자를 최소 세 글자 입력하거나 등록 번호 전체를 입력해 주세요."
+
+#: apps/hours/templates/hours/_find.html
+msgid "Search"
+msgstr "검색"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Type at least three letters, or the whole register number."
+msgstr "이름의 글자를 최소 세 글자 입력하거나 등록 번호 전체를 입력해 주세요."
+
+#: apps/hours/templates/hours/_find.html
+msgid "That search took too long. Try more of the name, or the register number."
+msgstr "검색에 시간이 너무 오래 걸렸습니다. 이름을 더 입력하거나 등록 번호를 입력해 주세요."
+
+#: apps/hours/templates/hours/_find.html
+msgid "On Better Volunteer"
+msgstr "Better Volunteer에 있음"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Log hours here"
+msgstr "여기서 봉사 시간 기록"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Not on Better Volunteer yet"
+msgstr "아직 Better Volunteer에 없음"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Note hours here"
+msgstr "여기서 봉사 시간 메모하기"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Some results are left out. Add more of the name to narrow the list."
+msgstr "일부 결과는 제외되었습니다. 이름을 더 입력하면 목록이 좁혀집니다."
+
+#: apps/hours/templates/hours/_find.html
+msgid "Nothing found"
+msgstr "찾은 항목이 없습니다"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Check the spelling, or try a shorter part of the name or the register number. A nonprofit that is in no register can register by hand, and once it is approved you can log hours with it."
+msgstr "철자를 확인하시거나 이름의 짧은 일부 또는 등록 번호를 입력해 보세요. 어떤 명부에도 없는 비영리단체는 직접 등록할 수 있으며, 승인되면 그곳에서 봉사 시간을 기록할 수 있습니다."
+
+#: apps/hours/templates/hours/_find.html
+msgid "Find your nonprofit in the registers"
+msgstr "명부에서 비영리단체 찾기"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Where you logged hours before"
+msgstr "전에 봉사 시간을 기록한 곳"
+
+#: apps/hours/templates/hours/_noted.html
+msgid "Self-reported, counts toward nothing yet"
+msgstr "직접 신고, 아직 집계되지 않음"
+
+#: apps/hours/templates/hours/_noted.html
+msgid "It goes to the team when the nonprofit joins."
+msgstr "단체가 참여하면 팀에 전달됩니다."
+
+#: apps/hours/templates/hours/_noted.html
+msgid "This nonprofit has joined. These hours were meant to go to its team but have not been sent yet; send them so a team member can verify them."
+msgstr "이 비영리단체가 참여했습니다. 이 봉사 시간은 단체 팀에 전달될 예정이었으나 아직 전송되지 않았습니다. 팀 구성원이 인증할 수 있도록 전송해 주세요."
+
+#: apps/hours/templates/hours/_noted.html
+msgid "This nonprofit has joined. Send these hours so a team member can verify them."
+msgstr "이 비영리단체가 참여했습니다. 팀 구성원이 인증할 수 있도록 이 봉사 시간을 전송해 주세요."
+
+#: apps/hours/templates/hours/_noted.html
+msgid "Send for verification"
+msgstr "인증 요청 보내기"
+
+#: apps/hours/templates/hours/_noted.html
+msgid "A claim for this nonprofit is waiting for review."
+msgstr "이 비영리단체에 대한 등록 요청이 검토를 기다리고 있습니다."
+
+#: apps/hours/templates/hours/_noted.html
+msgid "Invite its coordinator"
+msgstr "코디네이터 초대하기"
+
+#: apps/hours/templates/hours/_noted.html
+msgid "%(name)s has joined, but these hours are still waiting here:"
+msgstr "%(name)s님이 참여했지만, 이 봉사 시간은 아직 여기에서 대기 중입니다:"
+
+#: apps/hours/templates/hours/_queue_entry.html
+msgid "Asks to correct verified hours"
+msgstr "인증된 봉사 시간 정정 요청"
+
+#: apps/hours/templates/hours/_queue_entry.html
+msgid "These are your hours. Another team member must decide them."
+msgstr "이것은 회원님의 봉사 시간입니다. 팀의 다른 구성원이 결정해야 합니다."
+
+#: apps/hours/templates/hours/_queue_entry.html
+msgid "Verify"
+msgstr "인증"
+
+#: apps/hours/templates/hours/_queue_entry.html
+msgid "Details or decline"
+msgstr "상세 보기 또는 거절"
+
+#: apps/hours/templates/hours/change.html
+msgid "Edit hours"
+msgstr "봉사 시간 수정"
+
+#: apps/hours/templates/hours/change.html
+msgid "Ask to correct these hours"
+msgstr "이 봉사 시간 정정 요청"
+
+#: apps/hours/templates/hours/change.html
+msgid "Edit these hours"
+msgstr "이 봉사 시간 수정"
+
+#: apps/hours/templates/hours/change.html
+msgid "Your verified hours keep counting until a team member verifies the new values. If the team declines, they stay as they are. Nothing is lost: both versions stay in the history."
+msgstr "팀 구성원이 새 값을 인증할 때까지 인증된 봉사 시간은 계속 인정됩니다. 팀이 거절하면 기존 값이 그대로 유지됩니다. 내용은 잃어버리지 않으며, 두 버전 모두 이력에 남습니다."
+
+#: apps/hours/templates/hours/change.html
+msgid "Each change you save is kept in the history with its old and new value, and your hours keep waiting for a team member."
+msgstr "저장하는 각 변경 내용은 이전 값과 새 값과 함께 이력에 보관되며, 봉사 시간은 팀 구성원의 처리를 기다립니다."
+
+#: apps/hours/templates/hours/change.html
+msgid "Send the correction"
+msgstr "정정 내용 보내기"
+
+#: apps/hours/templates/hours/change.html
+msgid "Save changes"
+msgstr "변경 내용 저장"
+
+#: apps/hours/templates/hours/change.html
+msgid "Back without saving"
+msgstr "저장하지 않고 돌아가기"
+
+#: apps/hours/templates/hours/detail.html
+msgid "See those hours"
+msgstr "그 봉사 시간 보기"
+
+#: apps/hours/templates/hours/detail.html
+msgid "A correction of these hours is waiting for the team. These hours keep counting until it is verified."
+msgstr "이 봉사 시간의 정정 요청이 팀의 검토를 기다리고 있습니다. 인증될 때까지 이 봉사 시간은 계속 인정됩니다."
+
+#: apps/hours/templates/hours/detail.html
+msgid "See the correction"
+msgstr "정정 내용 보기"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Details"
+msgstr "세부 정보"
+
+#: apps/hours/templates/hours/detail.html
+msgid "What you did"
+msgstr "활동 내용"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Source"
+msgstr "출처"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Noted"
+msgstr "기록됨"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Status"
+msgstr "상태"
+
+#: apps/hours/templates/hours/detail.html
+msgid "You"
+msgstr "회원님"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Automatic check"
+msgstr "자동 확인"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Corrections"
+msgstr "정정"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Back to my hours"
+msgstr "내 봉사 시간으로 돌아가기"
+
+#: apps/hours/templates/hours/detail.html
+msgid "This asks to correct your verified hours of %(date)s. Those keep counting until a team member verifies this correction."
+msgstr "이 요청은 %(date)s의 회원님 인증된 봉사 시간을 정정해 달라는 것입니다. 팀 구성원이 이 정정을 인증할 때까지 그 봉사 시간은 계속 인정됩니다."
+
+#: apps/hours/templates/hours/detail.html
+msgid "This correction was verified. It replaced your hours of %(date)s, which stay in the history."
+msgstr "이 정정은 인증되었습니다. %(date)s의 회원님 봉사 시간을 대체했으며, 기존 기록은 이력에 남아 있습니다."
+
+#: apps/hours/templates/hours/detail.html
+msgid "This was a request to correct your hours of %(date)s. Those hours stand as they were."
+msgstr "이것은 %(date)s의 회원님 봉사 시간을 정정해 달라는 요청이었습니다. 그 봉사 시간은 원래 상태 그대로 유지됩니다."
+
+#: apps/hours/templates/hours/detail.html
+msgid "Noted on %(date)s, before this nonprofit joined"
+msgstr "이 비영리단체 참여 전인 %(date)s에 기록됨"
+
+#: apps/hours/templates/hours/mine.html
+msgid "My hours"
+msgstr "내 활동 시간"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Hours count toward your totals once the nonprofit you helped verifies them."
+msgstr "봉사한 비영리단체가 인증하면 봉사 시간이 회원님의 합계에 반영됩니다."
+
+#: apps/hours/templates/hours/mine.html
+msgid "Log hours"
+msgstr "봉사 시간 기록"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Totals"
+msgstr "합계"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Verified hours"
+msgstr "확인된 활동 시간"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Waiting for verification"
+msgstr "인증 대기 중"
+
+#: apps/hours/templates/hours/mine.html
+msgid "These count once a team member verifies them."
+msgstr "팀 구성원이 인증하면 반영됩니다."
+
+#: apps/hours/templates/hours/mine.html
+msgid "Download my verified hours (spreadsheet file)"
+msgstr "인증된 봉사 시간 내려받기(스프레드시트 파일)"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Volunteer days waiting for your hours"
+msgstr "봉사 시간 기록을 기다리는 봉사 일정"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Log hours for this day"
+msgstr "이 날짜의 봉사 시간 기록"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Not counted"
+msgstr "집계되지 않음"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Pages of earlier hours"
+msgstr "이전 봉사 시간 페이지"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Self-reported at nonprofits that have not joined"
+msgstr "참여하지 않은 비영리단체에 대한 직접 신고"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Only you can see these. They count toward nothing (your level, Active status or benefits) until the nonprofit joins and a team member verifies them."
+msgstr "이 내용은 회원님만 볼 수 있습니다. 비영리단체가 참여해 팀 구성원이 인증하기 전까지는 레벨, 활동 회원 상태 또는 혜택 어디에도 반영되지 않습니다."
+
+#: apps/hours/templates/hours/mine.html
+msgid "No hours yet"
+msgstr "아직 봉사 시간이 없습니다"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Log the hours you gave, or find a volunteer day to join. Verified hours start your climb through the levels."
+msgstr "직접 봉사한 시간을 기록하거나 참여할 봉사 일정을 찾아보세요. 인증된 봉사 시간이 쌓이면 레벨을 올라갈 수 있습니다."
+
+#: apps/hours/templates/hours/mine.html
+msgid "Find a volunteer day"
+msgstr "봉사 활동일 찾기"
+
+#: apps/hours/templates/hours/mine.html
+msgid "With %(count)s nonprofit"
+msgid_plural "With %(count)s nonprofits"
+msgstr[0] "비영리단체 %(count)s곳과 함께"
+
+#: apps/hours/templates/hours/new.html
+msgid "Your hours wait for a team member of the nonprofit to verify them. Verified hours count toward your totals."
+msgstr "봉사 시간은 비영리단체 팀 구성원이 인증할 때까지 기다립니다. 인증된 봉사 시간은 합계에 반영됩니다."
+
+#: apps/hours/templates/hours/new.html
+msgid "Choose a different nonprofit"
+msgstr "다른 비영리단체 선택"
+
+#: apps/hours/templates/hours/new.html
+msgid "Log these hours"
+msgstr "이 봉사 시간 기록하기"
+
+#: apps/hours/templates/hours/new.html
+msgid "You did not check out. Your last position reading inside the venue was at %(time)s, so the times below end there. Hours that end within a few minutes of it are verified at once; change the end and the team decides."
+msgstr "체크아웃하지 않으셨습니다. 장소 반경 안에서 마지막으로 위치가 측정된 시각은 %(time)s이므로, 아래 시간은 그 시점에 종료됩니다. 그 시점 몇 분 안에 끝나는 봉사 시간은 즉시 인증됩니다. 종료 시간을 바꾸면 팀이 결정합니다."
+
+#: apps/hours/templates/hours/note.html
+msgid "Note your hours"
+msgstr "봉사 시간 메모하기"
+
+#: apps/hours/templates/hours/note.html
+msgid "A claim is waiting for review"
+msgstr "소유권 주장이 검토를 기다리고 있습니다"
+
+#: apps/hours/templates/hours/note.html
+msgid "Unclaimed"
+msgstr "소유권 미주장"
+
+#: apps/hours/templates/hours/note.html
+msgid "About this nonprofit"
+msgstr "이 비영리단체 정보"
+
+#: apps/hours/templates/hours/note.html
+msgid "This nonprofit is listed from the official register and has not joined Better Volunteer, so nobody there can verify your hours yet. Note them here. Only you can see them, and they count toward nothing (your level, Active status or benefits) until the nonprofit joins and a team member verifies them."
+msgstr "이 비영리단체는 공식 등록 명부에서 가져왔으며 아직 Better Volunteer에 참여하지 않아, 그곳의 누구도 회원님의 봉사 시간을 인증할 수 없습니다. 여기에 메모해 두세요. 이 내용은 회원님만 볼 수 있으며, 비영리단체가 참여해 팀 구성원이 인증하기 전까지는 레벨, 활동 회원 상태 또는 혜택 어디에도 반영되지 않습니다."
+
+#: apps/hours/templates/hours/note.html
+msgid "Note these hours"
+msgstr "이 봉사 시간 메모하기"
+
+#: apps/hours/templates/hours/note.html
+msgid "Invite your coordinator"
+msgstr "코디네이터 초대하기"
+
+#: apps/hours/templates/hours/note.html
+msgid "Only the nonprofit's own team can verify your hours. Send its coordinator the link to this nonprofit's page so they can claim it."
+msgstr "봉사 시간은 비영리단체 자체 팀만 인증할 수 있습니다. 코디네이터가 연결할 수 있도록 이 비영리단체 페이지의 링크를 보내 주세요."
+
+#: apps/hours/templates/hours/note.html
+msgid "Link to send"
+msgstr "보낼 링크"
+
+#: apps/hours/templates/hours/note.html
+msgid "Send by WhatsApp"
+msgstr "WhatsApp으로 보내기"
+
+#: apps/hours/templates/hours/note.html
+msgid "Send a text message"
+msgstr "문자 메시지 보내기"
+
+#: apps/hours/templates/hours/note.html
+msgid "Each button opens your own app with the message ready. Better Volunteer never reads your contacts and sends nothing for you."
+msgstr "각 버튼은 메시지를 미리 채운 상태로 회원님의 앱을 엽니다. Better Volunteer는 연락처를 읽지 않으며 회원님을 대신해 아무것도 보내지 않습니다."
+
+#: apps/hours/templates/hours/queue.html
+msgid "Verify hours"
+msgstr "시간 인증"
+
+#: apps/hours/templates/hours/queue.html
+msgid "Confirm the hours people gave your organization. Verified hours count toward their totals and levels, and each one names the person or rule that verified it."
+msgstr "귀 단체에 봉사한 사람들의 봉사 시간을 확인해 주세요. 인증된 봉사 시간은 합계와 레벨에 반영되며, 각 항목에는 인증한 사람 또는 규칙이 표시됩니다."
+
+#: apps/hours/templates/hours/queue.html
+msgid "Hours report for a funder"
+msgstr "후원 기관용 봉사 시간 보고서"
+
+#: apps/hours/templates/hours/queue.html
+msgid "You can verify hours once your organization is approved."
+msgstr "단체가 승인되면 봉사 시간을 인증할 수 있습니다."
+
+#: apps/hours/templates/hours/queue.html
+msgid "Overdue"
+msgstr "기한 초과"
+
+#: apps/hours/templates/hours/queue.html
+msgid "These have waited more than a week. Please decide them first."
+msgstr "일주일 넘게 기다리고 있습니다. 먼저 처리해 주세요."
+
+#: apps/hours/templates/hours/queue.html
+msgid "Nothing is waiting"
+msgstr "대기 중인 항목이 없습니다"
+
+#: apps/hours/templates/hours/queue.html
+msgid "When volunteers log hours with you, they appear here for you to verify. People can log hours for any volunteer day they joined."
+msgstr "봉사자가 귀 단체와 함께 봉사 시간을 기록하면 여기에 나타나 인증할 수 있습니다. 봉사자는 참여한 모든 봉사 일정에 대해 시간을 기록할 수 있습니다."
+
+#: apps/hours/templates/hours/queue.html
+msgid "Volunteer days"
+msgstr "봉사 활동일"
+
+#: apps/hours/templates/hours/queue.html
+msgid "Recently decided"
+msgstr "최근 처리됨"
+
+#: apps/hours/templates/hours/queue.html
+msgid "Show all"
+msgstr "모두 보기"
+
+#: apps/hours/templates/hours/report.html
+msgid "Hours report"
+msgstr "활동 시간 보고서"
+
+#: apps/hours/templates/hours/report.html
+msgid "Verified hours for a range of dates, as a file a spreadsheet opens. It lists display names, never email addresses, and changes nothing."
+msgstr "선택한 기간의 인증된 봉사 시간을 스프레드시트에서 열 수 있는 파일로 제공합니다. 표시 이름만 나열되며 이메일 주소는 포함되지 않고, 어떤 내용도 바꾸지 않습니다."
+
+#: apps/hours/templates/hours/report.html
+msgid "Dates"
+msgstr "기간"
+
+#: apps/hours/templates/hours/report.html
+msgid "First date"
+msgstr "시작일"
+
+#: apps/hours/templates/hours/report.html
+msgid "Last date"
+msgstr "종료일"
+
+#: apps/hours/templates/hours/report.html
+msgid "Show the total"
+msgstr "합계 보기"
+
+#: apps/hours/templates/hours/report.html
+msgid "Download the file"
+msgstr "파일 내려받기"
+
+#: apps/hours/templates/hours/report.html
+msgid "No verified hours fall in these dates."
+msgstr "그 기간에 인증된 봉사 시간이 없습니다."
+
+#: apps/hours/templates/hours/report.html
+msgid "Back to verifying hours"
+msgstr "봉사 시간 인증으로 돌아가기"
+
+#: apps/hours/templates/hours/report.html
+msgid "%(count)s entry, %(length)s in all."
+msgid_plural "%(count)s entries, %(length)s in all."
+msgstr[0] "%(count)s건, 합계 %(length)s."
+
+#: apps/hours/templates/hours/review.html
+msgid "Review hours"
+msgstr "봉사 시간 검토"
+
+#: apps/hours/templates/hours/review.html
+msgid "What they did"
+msgstr "한 일"
+
+#: apps/hours/templates/hours/review.html
+msgid "Correction"
+msgstr "정정"
+
+#: apps/hours/templates/hours/review.html
+msgid "These hours ask to replace hours already verified. The verified hours keep counting until a correction is verified; declining it leaves them as they are."
+msgstr "이 봉사 시간은 이미 인증된 봉사 시간을 대체하려는 요청입니다. 정정이 인증될 때까지 기존 인증 시간은 계속 인정되며, 거절하면 그대로 유지됩니다."
+
+#: apps/hours/templates/hours/review.html
+msgid "See the verified hours"
+msgstr "인증된 봉사 시간 보기"
+
+#: apps/hours/templates/hours/review.html
+msgid "Verified now"
+msgstr "지금 인증된 내용"
+
+#: apps/hours/templates/hours/review.html
+msgid "Asked for"
+msgstr "요청된 내용"
+
+#: apps/hours/templates/hours/review.html
+msgid "Your decision"
+msgstr "회원님의 결정"
+
+#: apps/hours/templates/hours/review.html
+msgid "Verify only hours you know were given. Your name is recorded with the decision."
+msgstr "실제로 드린 봉사가 확인된 시간만 인증해 주세요. 결정 내용과 함께 회원님의 이름이 기록됩니다."
+
+#: apps/hours/templates/hours/review.html
+msgid "Verify these hours"
+msgstr "이 봉사 시간 인증하기"
+
+#: apps/hours/templates/hours/review.html
+msgid "Decline"
+msgstr "거절"
+
+#: apps/hours/templates/hours/review.html
+msgid "Reason"
+msgstr "사유"
+
+#: apps/hours/templates/hours/review.html
+msgid "The volunteer sees this, so say what to fix."
+msgstr "봉사자가 이 내용을 확인하므로 고쳐야 할 점을 적어 주세요."
+
+#: apps/hours/templates/hours/review.html
+msgid "Decline these hours"
+msgstr "이 봉사 시간 거절하기"
+
+#: apps/hours/templates/hours/review.html
+msgid "Back to the queue"
+msgstr "대기 목록으로 돌아가기"
+
+#: apps/hours/templates/hours/review.html
+msgid "Hours from %(name)s"
+msgstr "%(name)s님의 봉사 시간"
+
+#: apps/hours/templatetags/hours.py
+msgid "%(span)s (next day)"
+msgstr "%(span)s (다음 날)"
+
+#: apps/hours/templatetags/hours.py
+msgid "Submitted just now"
+msgstr "방금 제출됨"
+
+#: apps/hours/templatetags/hours.py
+msgid "Waiting for %(time)s"
+msgstr "%(time)s 대기 중"
+
+#: apps/hours/unclaimed.py
+msgid "Your hours are noted. Only you can see them, and they count once the nonprofit has joined and a coordinator verifies them."
+msgstr "회원님의 봉사 시간이 메모되었습니다. 이 내용은 회원님만 볼 수 있으며, 단체가 참여하고 코디네이터가 인증하면 집계됩니다."
+
+#: apps/hours/unclaimed.py
+msgid "They go to the team when it joins."
+msgstr "단체가 참여하면 팀에 전달됩니다."
+
+#: apps/hours/unclaimed.py
+msgid "They stay with you until you send them."
+msgstr "직접 보내기 전까지 회원님의 기록에 남아 있습니다."
+
+#: apps/hours/unclaimed.py
+msgid "Your hours were sent to the nonprofit. They count once a team member verifies them."
+msgstr "봉사 시간이 단체에 전송되었습니다. 팀 구성원이 인증하면 집계됩니다."
+
+#: apps/hours/unclaimed.py
+msgid "Your hours are withdrawn."
+msgstr "봉사 시간이 철회되었습니다."
+
+#: apps/hours/verify.py
+msgid "Choose verify or decline."
+msgstr "인증 또는 거절을 선택해 주세요."
+
+#: apps/hours/verify.py
+msgid "The hours are verified and now count."
+msgstr "봉사 시간이 인증되어 이제 집계됩니다."
+
+#: apps/hours/verify.py
+msgid "The hours are declined. The volunteer sees your reason."
+msgstr "봉사 시간이 거절되었습니다. 봉사자는 사유를 볼 수 있습니다."
+
+#: apps/hours/views.py
+msgid "Your hours are logged and verified: %(rule)s."
+msgstr "봉사 시간이 기록되고 인증되었습니다: %(rule)s."
+
+#: apps/hours/views.py
+msgid "Your hours are logged. They count once the organization verifies them."
+msgstr "봉사 시간이 기록되었습니다. 단체가 인증하면 집계됩니다."

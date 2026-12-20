@@ -1,0 +1,610 @@
+#
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/checkin/kiosk.py
+msgid "Volunteer"
+msgstr "Tình nguyện viên"
+
+#: apps/checkin/kiosk.py
+msgid "Read the consent aloud and tick the box before signing a person up."
+msgstr "Hãy đọc to sự đồng ý và đánh dấu ô trước khi đăng ký cho một người."
+
+#: apps/checkin/kiosk.py
+msgid "%(name)s is signed up and checked in."
+msgstr "%(name)s đã được đăng ký và điểm danh."
+
+#: apps/checkin/kiosk.py
+msgid "Choose what to do."
+msgstr "Chọn việc cần làm."
+
+#: apps/checkin/kiosk.py
+msgid "%(name)s is checked in."
+msgstr "%(name)s đã điểm danh vào."
+
+#: apps/checkin/kiosk.py
+msgid "%(name)s is checked out."
+msgstr "%(name)s đã điểm danh ra."
+
+#: apps/checkin/models.py
+msgid "Location"
+msgstr "Vị trí"
+
+#: apps/checkin/models.py
+msgid "Code at the venue"
+msgstr "Mã tại địa điểm"
+
+#: apps/checkin/models.py
+msgid "Last reading inside the venue"
+msgstr "Lần đọc vị trí cuối cùng trong địa điểm"
+
+#: apps/checkin/models.py
+msgid "Checked in by the team"
+msgstr "Nhóm điểm danh"
+
+#: apps/checkin/models.py
+msgid "Here now"
+msgstr "Đang có mặt"
+
+#: apps/checkin/models.py
+msgid "Verified"
+msgstr "Đã xác minh"
+
+#: apps/checkin/models.py
+msgid "Waiting for review"
+msgstr "Đang chờ xem xét"
+
+#: apps/checkin/models.py
+msgid "No hours"
+msgstr "Không có giờ"
+
+#: apps/checkin/models.py
+msgid "Outside the venue radius"
+msgstr "Ngoài bán kính địa điểm"
+
+#: apps/checkin/models.py
+msgid "Position not shared or too vague"
+msgstr "Vị trí không được chia sẻ hoặc quá mơ hồ"
+
+#: apps/checkin/models.py
+msgid "Too far from the previous check-in to have travelled in the time"
+msgstr "Quá xa lần điểm danh trước để có thể di chuyển trong thời gian đó"
+
+#: apps/checkin/models.py
+msgid "Same position reading as earlier check-ins"
+msgstr "Vị trí trùng với các lần điểm danh trước"
+
+#: apps/checkin/models.py
+msgid "Check-out time is before the check-in"
+msgstr "Giờ điểm danh ra trước giờ điểm danh vào"
+
+#: apps/checkin/models.py
+msgid "A position reading during the stay was outside the venue radius"
+msgstr "Một lần đọc vị trí trong thời gian có mặt nằm ngoài bán kính địa điểm"
+
+#: apps/checkin/services.py
+msgid "This volunteer day was cancelled."
+msgstr "Ngày tình nguyện này đã bị hủy."
+
+#: apps/checkin/services.py
+msgid "Join this volunteer day before you check in."
+msgstr "Hãy tham gia ngày tình nguyện này trước khi điểm danh."
+
+#: apps/checkin/services.py
+msgid "You already checked out of this volunteer day."
+msgstr "Bạn đã điểm danh ra khỏi ngày tình nguyện này."
+
+#: apps/checkin/services.py
+msgid "The time to check out has passed. Log your hours by hand."
+msgstr "Đã quá giờ điểm danh ra. Hãy ghi giờ tình nguyện bằng tay."
+
+#: apps/checkin/services.py
+msgid "You are already checked in."
+msgstr "Bạn đã điểm danh vào rồi."
+
+#: apps/checkin/services.py
+msgid "You already logged hours for this volunteer day."
+msgstr "Bạn đã ghi giờ cho ngày tình nguyện này rồi."
+
+#: apps/checkin/services.py
+msgid "Check-in opens at %(time)s."
+msgstr "Điểm danh mở lúc %(time)s."
+
+#: apps/checkin/services.py
+msgid "This volunteer day has ended. If you were there, log your hours by hand."
+msgstr "Ngày tình nguyện này đã kết thúc. Nếu bạn đã có mặt, hãy ghi giờ tình nguyện bằng tay."
+
+#: apps/checkin/services.py
+msgid "That code has expired. Scan the code on the screen again."
+msgstr "Mã này đã hết hạn. Hãy quét lại mã trên màn hình."
+
+#: apps/checkin/services.py
+msgid "You cannot check in to this volunteer day."
+msgstr "Bạn không thể điểm danh cho ngày tình nguyện này."
+
+#: apps/checkin/services.py
+msgid "You have not checked in to this volunteer day."
+msgstr "Bạn chưa điểm danh cho ngày tình nguyện này."
+
+#: apps/checkin/services.py
+msgid "The check-out is dated before the check-in, so no hours were recorded. Log your hours by hand if you were there."
+msgstr "Giờ điểm danh ra trước giờ điểm danh vào, nên chưa ghi nhận giờ nào. Nếu bạn đã có mặt, hãy ghi giờ tình nguyện bằng tay."
+
+#: apps/checkin/services.py
+msgid "You were there for less than %(time)s, so no hours were recorded."
+msgstr "Bạn có mặt chưa đến %(time)s, nên chưa ghi nhận giờ nào."
+
+#: apps/checkin/sheet.py
+msgid "Several volunteers are named “%(name)s”. Type the card number."
+msgstr "Có nhiều tình nguyện viên tên “%(name)s”. Hãy nhập số thẻ."
+
+#: apps/checkin/sheet.py
+msgid "“%(name)s” did not join this day. Type the card number."
+msgstr "“%(name)s” chưa tham gia ngày này. Hãy nhập số thẻ."
+
+#: apps/checkin/sheet.py
+msgid "Type times as hours and minutes, such as 09:30."
+msgstr "Nhập giờ theo giờ và phút, chẳng hạn 09:30."
+
+#: apps/checkin/sheet.py
+msgid "Saved the hours of %(name)s."
+msgstr "Đã lưu giờ tình nguyện của %(name)s."
+
+#: apps/checkin/team.py
+msgid "Scanning cards at the table is switched off."
+msgstr "Tính năng quét thẻ tại bàn đã được tắt."
+
+#: apps/checkin/team.py
+msgid "That card was not recognised. Check the number or use the roster."
+msgstr "Không nhận diện được thẻ này. Hãy kiểm tra số thẻ hoặc dùng danh sách."
+
+#: apps/checkin/team.py
+msgid "This volunteer day is not open."
+msgstr "Ngày tình nguyện này chưa mở."
+
+#: apps/checkin/team.py
+msgid "Check-in is not open for this day."
+msgstr "Điểm danh chưa mở cho ngày này."
+
+#: apps/checkin/team.py
+msgid "This person is already checked in."
+msgstr "Người này đã điểm danh vào rồi."
+
+#: apps/checkin/team.py
+msgid "This person is not checked in."
+msgstr "Người này chưa điểm danh vào."
+
+#: apps/checkin/team.py
+msgid "Less than %(time)s, so no hours were recorded."
+msgstr "Chưa đến %(time)s, nên chưa ghi nhận giờ nào."
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Happening now"
+msgstr "Đang diễn ra"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "here"
+msgstr "có mặt"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "left"
+msgstr "đã rời"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "not here yet"
+msgstr "chưa có mặt"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "flagged"
+msgstr "bị đánh dấu"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Review these hours"
+msgstr "Xem lại các giờ này"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Nobody has checked in yet."
+msgstr "Chưa ai điểm danh."
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Show the check-in code"
+msgstr "Hiển thị mã điểm danh"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Here since %(time)s"
+msgstr "Có mặt từ %(time)s"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Left at %(time)s"
+msgstr "Rời lúc %(time)s"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Checked in"
+msgstr "Đã check in"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "position not shared or too vague"
+msgstr "vị trí không được chia sẻ hoặc quá mơ hồ"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Ended"
+msgstr "Đã kết thúc"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "never checked out; the person ended these hours there"
+msgstr "chưa từng điểm danh ra; người này đã kết thúc các giờ này tại đó"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Checked out"
+msgstr "Đã điểm danh ra"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Position readings"
+msgstr "Các lần đọc vị trí"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Flags"
+msgstr "Cờ"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Verified by"
+msgstr "Xác nhận bởi"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "inside the radius (%(metres)s m from the pin)"
+msgstr "trong bán kính (%(metres)s m từ điểm ghim)"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "outside the radius (%(metres)s m from the pin)"
+msgstr "ngoài bán kính (%(metres)s m từ điểm ghim)"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "%(inside)s inside, %(outside)s outside, %(none)s unusable"
+msgstr "%(inside)s trong, %(outside)s ngoài, %(none)s không dùng được"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "last inside at %(time)s"
+msgstr "lần cuối trong địa điểm lúc %(time)s"
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "Now"
+msgstr "Bây giờ"
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "Check out"
+msgstr "Điểm danh ra"
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "Check in"
+msgstr "Điểm danh vào"
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "No volunteer day is happening right now. When you join one, check-in opens here."
+msgstr "Hiện không có ngày tình nguyện nào. Khi bạn tham gia một ngày, điểm danh sẽ mở tại đây."
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "You checked in at %(time)s."
+msgstr "Bạn đã điểm danh lúc %(time)s."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Check-in compares your phone's position with the venue. We ask for your OK first, once."
+msgstr "Điểm danh so sánh vị trí điện thoại của bạn với địa điểm. Chúng tôi hỏi sự đồng ý của bạn trước, một lần."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Check in without location"
+msgstr "Điểm danh không kèm vị trí"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Without location the team reviews your hours."
+msgstr "Nếu không có vị trí, đội ngũ sẽ xem xét giờ của bạn."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Finding your position…"
+msgstr "Đang tìm vị trí của bạn…"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "We could not find your position. Tap again to check in without it; the team will review your hours."
+msgstr "Chúng tôi không thể tìm thấy vị trí của bạn. Chạm lại để điểm danh mà không cần vị trí; đội ngũ sẽ xem xét giờ của bạn."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Your phone's position is compared with the venue once, now, then dropped. Nothing follows you after you close this page."
+msgstr "Vị trí điện thoại của bạn được so sánh với địa điểm một lần, ngay bây giờ, rồi bỏ đi. Không có gì theo dõi bạn sau khi bạn đóng trang này."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "We could not find your position. Tap again to check out without it; the team will review your hours."
+msgstr "Chúng tôi không thể tìm thấy vị trí của bạn. Chạm lại để điểm danh ra mà không cần vị trí; đội ngũ sẽ xem xét giờ của bạn."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Check out without location"
+msgstr "Điểm danh ra không kèm vị trí"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Check out when you leave. Your phone's position is compared with the venue, then dropped."
+msgstr "Hãy điểm danh ra khi bạn rời đi. Vị trí điện thoại của bạn được so sánh với địa điểm, rồi bỏ đi."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Last checked:"
+msgstr "Lần kiểm tra cuối:"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "You are checked in without location, so the team will review your hours. Check out when you leave."
+msgstr "Bạn đã điểm danh không kèm vị trí, nên đội ngũ sẽ xem xét giờ của bạn. Hãy điểm danh ra khi bạn rời đi."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "If you stayed until then, your hours are verified at once. If you stayed longer, change the end time and the team decides."
+msgstr "Nếu bạn ở lại đến lúc đó, giờ của bạn được xác nhận ngay. Nếu bạn ở lâu hơn, hãy đổi giờ kết thúc và đội ngũ sẽ quyết định."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Log my hours until then"
+msgstr "Ghi giờ của tôi đến lúc đó"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "You did not check out in time, so no hours were recorded."
+msgstr "Bạn đã không điểm danh ra đúng giờ, nên chưa ghi nhận giờ nào."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Log your hours by hand"
+msgstr "Ghi giờ tình nguyện bằng tay"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "My hours"
+msgstr "Giờ tình nguyện của tôi"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "While this page is open and on screen, the position is checked every %(minutes)s minutes and dropped each time."
+msgstr "Khi trang này đang mở và hiển thị, vị trí được kiểm tra mỗi %(minutes)s phút và bỏ đi mỗi lần."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "You did not check out. Your last position reading inside the venue was at %(time)s."
+msgstr "Bạn chưa điểm danh ra. Lần đọc vị trí cuối cùng của bạn trong địa điểm là lúc %(time)s."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "You checked in at %(in)s and out at %(out)s."
+msgstr "Bạn đã điểm danh vào lúc %(in)s và ra lúc %(out)s."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "%(time)s verified."
+msgstr "%(time)s đã được xác nhận."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "%(time)s are waiting for the team to review."
+msgstr "%(time)s đang chờ đội ngũ xem xét."
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Check-in code"
+msgstr "Mã điểm danh"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Code to scan"
+msgstr "Mã để quét"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "QR code for check-in"
+msgstr "Mã QR điểm danh"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Volunteers who joined this day scan the code with their phone camera."
+msgstr "Các tình nguyện viên tham gia ngày này quét mã bằng camera điện thoại."
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Check-in has closed for this day"
+msgstr "Điểm danh đã đóng cho ngày này"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "People can no longer check in or out. Volunteers can log hours by hand, and you verify them in the queue."
+msgstr "Mọi người không còn có thể điểm danh vào hoặc ra. Tình nguyện viên có thể ghi giờ bằng tay, và bạn xác nhận trong hàng đợi."
+
+#: apps/checkin/templates/checkin/code.html
+msgid "The code appears when check-in opens"
+msgstr "Mã sẽ xuất hiện khi điểm danh mở"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Back to the live board"
+msgstr "Quay lại bảng trực tiếp"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "The code changes every %(seconds)s seconds, and a photo of it stops working after two minutes."
+msgstr "Mã thay đổi mỗi %(seconds)s giây, và ảnh chụp mã sẽ ngừng hoạt động sau hai phút."
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Check-in opens at %(time)s, half an hour before the day starts."
+msgstr "Điểm danh mở lúc %(time)s, trước khi ngày bắt đầu nửa giờ."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Before your first check-in"
+msgstr "Trước lần điểm danh đầu tiên"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Check in with your location?"
+msgstr "Điểm danh với vị trí của bạn?"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Your phone can prove you are at the venue, so your hours are verified without waiting for a person. We ask once."
+msgstr "Điện thoại của bạn có thể xác nhận bạn đang ở địa điểm, nên giờ của bạn được xác nhận mà không cần chờ một người. Chúng tôi hỏi một lần."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "What happens to your location"
+msgstr "Vị trí của bạn được xử lý thế nào"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Your phone's position is read when you check in, when you check out and, while the day's page is open and on screen, every 10 minutes in between."
+msgstr "Vị trí điện thoại của bạn được đọc khi bạn điểm danh vào, khi bạn điểm danh ra và, khi trang của ngày này đang mở và hiển thị, cứ 10 phút một lần ở giữa."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Each position is compared with the venue and dropped. We never save it, and nothing is kept in your browser."
+msgstr "Mỗi vị trí được so sánh với địa điểm rồi bỏ đi. Chúng tôi không bao giờ lưu, và không có gì được giữ trong trình duyệt của bạn."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "We keep only whether you were inside or outside, how far from the venue pin, how accurate your phone said it was, how many readings were inside, outside or unusable, and when the last one inside was."
+msgstr "Chúng tôi chỉ giữ việc bạn ở trong hay ngoài, khoảng cách từ điểm ghim địa điểm, mức chính xác điện thoại của bạn báo, có bao nhiêu lần đọc ở trong, ngoài hoặc không dùng được, và lần cuối cùng ở trong là lúc nào."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "You and the nonprofit's team see those results, never a position."
+msgstr "Bạn và đội ngũ của tổ chức phi lợi nhuận chỉ thấy các kết quả đó, không bao giờ thấy vị trí."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Location results are removed 30 days after you check out. Your account and its records stay until you delete your account."
+msgstr "Kết quả vị trí được xóa 30 ngày sau khi bạn điểm danh ra. Tài khoản và hồ sơ của bạn được giữ cho đến khi bạn xóa tài khoản."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "If you forget to check out, the last reading inside the venue can end your hours."
+msgstr "Nếu bạn quên điểm danh ra, lần đọc cuối cùng trong địa điểm có thể kết thúc giờ của bạn."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Nothing runs once you close or hide the page. There is no app and no background tracking."
+msgstr "Không có gì chạy khi bạn đóng hoặc ẩn trang. Không có ứng dụng và không theo dõi nền."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "If you say no you can still check in. Your hours then wait for the nonprofit's team to verify them."
+msgstr "Nếu bạn nói không, bạn vẫn có thể điểm danh. Giờ của bạn khi đó sẽ chờ đội ngũ tổ chức phi lợi nhuận xác nhận."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Read more on the privacy page"
+msgstr "Đọc thêm trên trang quyền riêng tư"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Allow location and check in"
+msgstr "Cho phép vị trí và điểm danh"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Back to the volunteer day"
+msgstr "Quay lại ngày tình nguyện"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Table screen"
+msgstr "Màn hình bàn"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Card number or scanned card"
+msgstr "Số thẻ hoặc thẻ đã quét"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Card number, or the address printed on the card"
+msgstr "Số thẻ, hoặc địa chỉ in trên thẻ"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Scan a card with the camera"
+msgstr "Quét thẻ bằng camera"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Volunteers on this day"
+msgstr "Tình nguyện viên trong ngày này"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Left"
+msgstr "Rời đi"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Not here yet"
+msgstr "Chưa có mặt"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Nobody has joined this day yet."
+msgstr "Chưa có ai tham gia ngày này."
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Sign up a person at the table"
+msgstr "Đăng ký một người tại bàn"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "First name"
+msgstr "Tên"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "I read this aloud and the person agreed."
+msgstr "Tôi đã đọc to và người này đồng ý."
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Sign up and check in"
+msgstr "Đăng ký và điểm danh"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Leave the table screen"
+msgstr "Rời màn hình bàn"
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "This code has expired"
+msgstr "Mã này đã hết hạn"
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "Codes change every 30 seconds so they cannot be shared. Scan the code on the screen at the venue again."
+msgstr "Mã thay đổi mỗi 30 giây để không thể chia sẻ. Hãy quét lại mã trên màn hình tại địa điểm."
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "Open the calendar"
+msgstr "Mở lịch"
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "Log in to check in"
+msgstr "Đăng nhập để điểm danh"
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "Open this volunteer day"
+msgstr "Mở ngày tình nguyện này"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Paper sheet"
+msgstr "Phiếu giấy"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "QR code of this volunteer day"
+msgstr "Mã QR của ngày tình nguyện này"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Print the sheet"
+msgstr "In phiếu"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Type in the times"
+msgstr "Nhập giờ"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Name"
+msgstr "Tên"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Start"
+msgstr "Bắt đầu"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "End"
+msgstr "Kết thúc"
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Lines from the sheet"
+msgstr "Các dòng từ phiếu"
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Type the name as printed, or the card number. Times look like 09:30. The hours are saved as verified by you."
+msgstr "Nhập tên như đã in, hoặc số thẻ. Giờ có dạng 09:30. Giờ được lưu như đã xác nhận bởi bạn."
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Name or card number"
+msgstr "Tên hoặc số thẻ"
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Save the lines"
+msgstr "Lưu các dòng"
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Back to the sheet"
+msgstr "Quay lại phiếu"
+
+#: apps/checkin/views.py
+msgid "You checked out. Your %(time)s are verified and now count."
+msgstr "Bạn đã điểm danh ra. %(time)s của bạn đã được xác nhận và được tính."
+
+#: apps/checkin/views.py
+msgid "You checked out. Your %(time)s are waiting for the team to review (%(why)s)."
+msgstr "Bạn đã điểm danh ra. %(time)s của bạn đang chờ đội ngũ xem xét (%(why)s)."
+
+#: apps/checkin/views.py
+msgid "You checked out. %(why)s"
+msgstr "Bạn đã điểm danh ra. %(why)s"
+
+#: apps/checkin/views.py
+msgid "You are checked in. Check out when you leave."
+msgstr "Bạn đã điểm danh vào. Hãy điểm danh ra khi bạn rời đi."

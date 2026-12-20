@@ -1,0 +1,500 @@
+#
+msgid ""
+msgstr ""
+"Language: am\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/notify/belongingkinds.py
+msgid "Your recap is ready"
+msgstr "የእርስዎ ማጠቃለያ ዝግጁ ነው"
+
+#: apps/notify/belongingkinds.py
+msgid "You checked out of %(title)s. See what the day came to."
+msgstr "ከ%(title)s ወጥተዋል። ቀኑ ምን እንዳመጣ ይመልከቱ።"
+
+#: apps/notify/belongingkinds.py
+msgid "Your recap of a day"
+msgstr "የአንድ ቀን ማጠቃለያዎ"
+
+#: apps/notify/belongingkinds.py
+msgid "When you check out of a volunteer day and its recap is ready."
+msgstr "ከበጎ ፈቃድ ቀን ሲወጡና ማጠቃለያው ዝግጁ ሲሆን።"
+
+#: apps/notify/builtin.py
+msgid "Your hours at %(org)s were verified"
+msgstr "በ%(org)s ያሉ ሰዓቶችዎ ተረጋግጠዋል"
+
+#: apps/notify/builtin.py
+msgid "%(length)s on %(day)s now count toward your verified hours."
+msgstr "በ%(day)s የነበረው %(length)s አሁን ወደ የተረጋገጡ ሰዓቶችዎ ይቆጠራል።"
+
+#: apps/notify/builtin.py
+msgid "Your hours at %(org)s were declined"
+msgstr "በ%(org)s ያሉ ሰዓቶችዎ ውድቅ ተደርገዋል"
+
+#: apps/notify/builtin.py
+msgid "%(length)s on %(day)s were not verified. Open them to see why and what you can do."
+msgstr "በ%(day)s ያሉት %(length)s አልተረጋገጡም። ለምን እንደሆነና ምን ማድረግ እንደሚችሉ ለማየት ይክፈቷቸው።"
+
+#: apps/notify/builtin.py
+msgid "Your correction at %(org)s was verified"
+msgstr "በ%(org)s ያደረጉት እርማት ተረጋግጧል"
+
+#: apps/notify/builtin.py
+msgid "The corrected hours, %(length)s on %(day)s, now replace the entry they corrected."
+msgstr "የተስተካከሉት ሰዓቶች፣ በ%(day)s %(length)s፣ አሁን ያረሙትን ግቤት ይተካሉ።"
+
+#: apps/notify/builtin.py
+msgid "Your correction at %(org)s was declined"
+msgstr "በ%(org)s ያደረጉት እርማት ውድቅ ተደርጓል"
+
+#: apps/notify/builtin.py
+msgid "The hours you asked to correct stay as they were. Open the correction to see why."
+msgstr "ለማረም የጠየቁት ሰዓት እንደነበረ ይቆያል። ለምን እንደሆነ ለማየት እርማቱን ይክፈቱ።"
+
+#: apps/notify/builtin.py
+msgid "Your noted hours went to %(org)s"
+msgstr "የመዘገቡት ሰዓቶች ወደ %(org)s ሄዱ"
+
+#: apps/notify/builtin.py
+msgid "%(org)s has joined Better Volunteer, so the hours you noted there went to its team to verify. Notes sent: %(count)s. Time in all: %(length)s."
+msgstr "%(org)s Better Volunteer ን ተቀላቅሏል፤ ስለዚህ እዚያ የመዘገቡት ሰዓቶች ለማረጋገጥ ወደ ቡድኑ ሄዱ። የተላኩ ማስታወሻዎች፦ %(count)s። ጠቅላላ ጊዜ፦ %(length)s።"
+
+#: apps/notify/builtin.py
+msgid "Hours verified or declined"
+msgstr "ሰዓቶች ተረጋግጠዋል ወይም ውድቅ ተደርገዋል"
+
+#: apps/notify/builtin.py
+msgid "When a nonprofit's team decides hours you logged."
+msgstr "ለትርፍ ያልሆነ ድርጅት ቡድን የመዘገቡትን ሰዓት ሲወስን።"
+
+#: apps/notify/builtin.py
+msgid "Correction decided"
+msgstr "እርማቱ ተወስኗል"
+
+#: apps/notify/builtin.py
+msgid "When a nonprofit's team decides a correction you asked for."
+msgstr "ለትርፍ ያልሆነ ድርጅት ቡድን የጠየቁትን እርማት ሲወስን።"
+
+#: apps/notify/builtin.py
+msgid "Noted hours sent"
+msgstr "የተመዘገቡ ሰዓቶች ተልከዋል"
+
+#: apps/notify/builtin.py
+msgid "When a nonprofit joins and the hours you noted there go to its team."
+msgstr "ለትርፍ ያልሆነ ድርጅት ሲቀላቀል እዚያ የመዘገቡት ሰዓቶች ወደ ቡድኑ ሲሄዱ።"
+
+#: apps/notify/connectkinds.py
+msgid "Someone asked to connect"
+msgstr "አንድ ሰው ለመገናኘት ጠይቋል"
+
+#: apps/notify/connectkinds.py
+msgid "A member asked to connect with you on Better Volunteer. Sign in to answer."
+msgstr "አንድ አባል በBetter Volunteer ላይ ሊገናኝዎ ጠይቋል። ለመመለስ ይግቡ።"
+
+#: apps/notify/connectkinds.py
+msgid "Connection requests"
+msgstr "የመገናኘት ጥያቄዎች"
+
+#: apps/notify/connectkinds.py
+msgid "When someone asks to connect with you: at most one email a day."
+msgstr "ሰው ሊገናኝዎ ሲጠይቅ፦ በቀን ቢበዛ አንድ ኢሜይል።"
+
+#: apps/notify/crewkinds.py
+msgid "Your crew signed up for a day"
+msgstr "ቡድንዎ ለቀን ተመዝግቧል"
+
+#: apps/notify/crewkinds.py
+msgid "%(crew)s signed up for %(title)s. A place is held for you for up to %(hours)s hours: open the day to take it. If you do nothing, the place goes back to everyone else."
+msgstr "%(crew)s ለ%(title)s ተመዝግቧል። ቦታ እስከ %(hours)s ሰዓት ድረስ ለእርስዎ ተይዟል፤ ለመውሰድ ቀኑን ይክፈቱ። ምንም ካላደረጉ ቦታው ለሌሎች ይመለሳል።"
+
+#: apps/notify/crewkinds.py
+msgid "The place you held for a friend on %(title)s was not taken in time and is free again."
+msgstr "በ%(title)s ለጓደኛዎ የያዙት ቦታ በጊዜው ስላልተወሰደ ዳግም ነፃ ሆኗል።"
+
+#: apps/notify/crewkinds.py
+msgid "The place held for you on %(title)s was not taken in time and is free again."
+msgstr "በ%(title)s ለእርስዎ የተያዘው ቦታ በጊዜው ስላልተወሰደ ዳግም ነፃ ሆኗል።"
+
+#: apps/notify/crewkinds.py
+msgid "A held place lapsed"
+msgstr "የተያዘ ቦታ ጊዜው አልፎበታል"
+
+#: apps/notify/crewkinds.py
+msgid "Your friend took the place"
+msgstr "ጓደኛዎ ቦታውን ወሰደ"
+
+#: apps/notify/crewkinds.py
+msgid "%(name)s took the place you held on %(title)s."
+msgstr "%(name)s በ%(title)s የያዙትን ቦታ ወስዷል።"
+
+#: apps/notify/crewkinds.py
+msgid "A place held by your crew"
+msgstr "ቡድንዎ የያዘው ቦታ"
+
+#: apps/notify/crewkinds.py
+msgid "When a crew you are in signs up for a day and holds a place for you."
+msgstr "የሚገኙበት ቡድን ለቀን ሲመዘገብና ቦታ ለእርስዎ ሲይዝ።"
+
+#: apps/notify/crewkinds.py
+msgid "When a place held for you, or one you held for a friend, was not taken in time."
+msgstr "ለእርስዎ የተያዘ ወይም ለጓደኛዎ የያዙት ቦታ በጊዜው ሳይወሰድ ሲቀር።"
+
+#: apps/notify/crewkinds.py
+msgid "When a friend takes the place you held for them."
+msgstr "ጓደኛዎ ለእነሱ የያዙትን ቦታ ሲወስድ።"
+
+#: apps/notify/daykinds.py
+msgid "%(org)s wrote about %(title)s"
+msgstr "%(org)s ስለ%(title)s ጽፏል"
+
+#: apps/notify/daykinds.py
+msgid "%(message)s (The day is on %(day)s at %(time)s.)"
+msgstr "%(message)s (ቀኑ %(day)s ላይ በ%(time)s ነው።)"
+
+#: apps/notify/daykinds.py
+msgid "Tomorrow: %(title)s"
+msgstr "ነገ፦ %(title)s"
+
+#: apps/notify/daykinds.py
+msgid "%(org)s is expecting you on %(day)s at %(time)s. Open the day to see where, or to leave it if your plans changed."
+msgstr "%(org)s በ%(day)s በ%(time)s ይጠብቅዎታል። የት እንደሆነ ለማየት ቀኑን ይክፈቱ፣ ዕቅድዎ ከተለወጠ ደግሞ ለመውጣት።"
+
+#: apps/notify/daykinds.py
+msgid "Volunteer days are open near you"
+msgstr "የበጎ ፈቃድ ቀኖች በአቅራቢያዎ ክፍት ናቸው"
+
+#: apps/notify/daykinds.py
+msgid "A message about a day you joined"
+msgstr "ስለተቀላቀሉበት ቀን መልዕክት"
+
+#: apps/notify/daykinds.py
+msgid "When a nonprofit's team writes to the people signed up for a volunteer day."
+msgstr "ለትርፍ ያልሆነ ድርጅት ቡድን ለበጎ ፈቃድ ቀን የተመዘገቡ ሰዎችን ሲጽፍ።"
+
+#: apps/notify/daykinds.py
+msgid "Reminder the day before"
+msgstr "ከአንድ ቀን በፊት አስታዋሽ"
+
+#: apps/notify/daykinds.py
+msgid "The day before a volunteer day you joined."
+msgstr "ከተቀላቀሉበት የበጎ ፈቃድ ቀን በፊት ያለው ቀን።"
+
+#: apps/notify/daykinds.py
+msgid "Days open near you"
+msgstr "ቀኖች በአቅራቢያዎ ክፍት ናቸው"
+
+#: apps/notify/daykinds.py
+msgid "Once, when volunteer days first open in your city or country."
+msgstr "አንድ ጊዜ፣ የበጎ ፈቃድ ቀኖች በከተማዎ ወይም በአገርዎ መጀመሪያ ሲከፈቱ።"
+
+#: apps/notify/daykinds.py
+msgid "%(count)s volunteer day is open in %(place)s. Pick one and check in when you arrive."
+msgid_plural "%(count)s volunteer days are open in %(place)s. Pick one and check in when you arrive."
+msgstr[0] "%(count)s የበጎ ፈቃድ ቀን በ%(place)s ክፍት ነው። አንዱን ይምረጡና ሲደርሱ ይግቡ።"
+msgstr[1] "%(count)s የበጎ ፈቃድ ቀኖች በ%(place)s ክፍት ናቸው። አንዱን ይምረጡና ሲደርሱ ይግቡ።"
+
+#: apps/notify/endorsekinds.py
+msgid "%(org)s offered you an endorsement"
+msgstr "%(org)s ድጋፍ (endorsement) ሰጥቶዎታል"
+
+#: apps/notify/endorsekinds.py
+msgid "Read it, then accept it to show it on your public profile, or hide it. Nothing is shown unless you accept."
+msgstr "ያንብቡት፤ ከዚያ በይፋዊ መገለጫዎ ላይ እንዲታይ ይቀበሉት ወይም ይደብቁት። ካልተቀበሉ ምንም አይታይም።"
+
+#: apps/notify/endorsekinds.py
+msgid "An endorsement offered to you"
+msgstr "ለእርስዎ የቀረበ ድጋፍ"
+
+#: apps/notify/endorsekinds.py
+msgid "When a nonprofit you volunteered with offers or changes an endorsement."
+msgstr "ከሠሩበት ለትርፍ ያልሆነ ድርጅት ድጋፍ ሲሰጥ ወይም ሲቀይር።"
+
+#: apps/notify/findkinds.py
+msgid "New: %(titles)s."
+msgstr "አዲስ፦ %(titles)s።"
+
+#: apps/notify/findkinds.py
+msgid "New opportunities that match a search you saved"
+msgstr "ከተቀመጠ ፍለጋዎ ጋር የሚዛመዱ አዳዲስ እድሎች"
+
+#: apps/notify/findkinds.py
+msgid "A daily or weekly digest for each search you saved on the Find page, only when something new matches, and at most two a day in all. Every email has a link that stops that search at once."
+msgstr "ለፍለጋ ገጹ ላይ ላስቀመጡት እያንዳንዱ ፍለጋ በየቀኑ ወይም በየሳምንቱ ማጠቃለያ፤ አዲስ ነገር ሲዛመድ ብቻ፣ በአጠቃላይ በቀን ቢበዛ ሁለት። እያንዳንዱ ኢሜይል ያንን ፍለጋ ወዲያውኑ የሚያቆም አገናኝ አለው።"
+
+#: apps/notify/findkinds.py
+msgid "%(count)d new volunteer opportunity matches your saved search"
+msgid_plural "%(count)d new volunteer opportunities match your saved search"
+msgstr[0] "%(count)d አዲስ የበጎ ፈቃድ እድል ከተቀመጠ ፍለጋዎ ጋር ይዛመዳል"
+msgstr[1] "%(count)d አዲስ የበጎ ፈቃድ እድሎች ከተቀመጠ ፍለጋዎ ጋር ይዛመዳሉ"
+
+#: apps/notify/findkinds.py
+msgid "And %(n)d more."
+msgid_plural "And %(n)d more."
+msgstr[0] "ደግሞ ሌላ %(n)d።"
+msgstr[1] "ደግሞ ሌሎች %(n)d።"
+
+#: apps/notify/messagekinds.py
+msgid "New message"
+msgstr "አዲስ መልዕክት"
+
+#: apps/notify/messagekinds.py
+msgid "Someone wrote to you on Better Volunteer. Sign in to read the message."
+msgstr "አንድ ሰው በBetter Volunteer ላይ ጽፎልዎታል። መልዕክቱን ለማንበብ ይግቡ።"
+
+#: apps/notify/messagekinds.py
+msgid "New messages"
+msgstr "አዳዲስ መልዕክቶች"
+
+#: apps/notify/messagekinds.py
+msgid "When someone writes to you: at most one email a day."
+msgstr "ሰው ሲጽፍልዎ፦ በቀን ቢበዛ አንድ ኢሜይል።"
+
+#: apps/notify/ratingkinds.py
+msgid "A nonprofit recorded something about you"
+msgstr "ለትርፍ ያልሆነ ድርጅት ስለእርስዎ አንድ ነገር መዝግቧል"
+
+#: apps/notify/ratingkinds.py
+msgid "Open it to read it and answer it, or to ask Better Volunteer staff to review it. Nobody else can see it."
+msgstr "ለማንበብና ለመመለስ፣ ወይም የBetter Volunteer ሠራተኞች እንዲገመግሙት ለመጠየቅ ይክፈቱት። ሌላ ማንም ሰው ሊያየው አይችልም።"
+
+#: apps/notify/ratingkinds.py
+msgid "Staff decided your request for a review"
+msgstr "ሠራተኞች የግምገማ ጥያቄዎን ወስነዋል"
+
+#: apps/notify/ratingkinds.py
+msgid "Open it to read what they decided and why."
+msgstr "ምን እንደወሰኑና ለምን እንደሆነ ለማንበብ ይክፈቱት።"
+
+#: apps/notify/ratingkinds.py
+msgid "A record about you"
+msgstr "ስለእርስዎ መዝገብ"
+
+#: apps/notify/ratingkinds.py
+msgid "When a nonprofit records or changes a rating or red flag about you."
+msgstr "ለትርፍ ያልሆነ ድርጅት ስለእርስዎ ደረጃ ወይም ቀይ ማስጠንቀቂያ ሲመዘግብ ወይም ሲለውጥ።"
+
+#: apps/notify/ratingkinds.py
+msgid "A decision on your request for a review"
+msgstr "ስለግምገማ ጥያቄዎ ውሳኔ"
+
+#: apps/notify/ratingkinds.py
+msgid "When staff decide your request to review a record."
+msgstr "ሠራተኞች መዝገብ እንዲገመገም ጥያቄዎን ሲወስኑ።"
+
+#: apps/notify/rolekinds.py
+msgid "You are confirmed as %(role)s for %(title)s"
+msgstr "ለ%(title)s እንደ %(role)s ተረጋግጠዋል"
+
+#: apps/notify/rolekinds.py
+msgid "%(org)s has a place for you. Open the day to see where and when, or to leave it if your plans changed."
+msgstr "%(org)s ቦታ አለው። የት እና መቼ እንደሆነ ለማየት ቀኑን ይክፈቱ፣ ዕቅድዎ ከተለወጠ ደግሞ ለመውጣት።"
+
+#: apps/notify/rolekinds.py
+msgid "%(org)s could not take you as %(role)s this time"
+msgstr "%(org)s በዚህ ጊዜ እንደ %(role)s ሊወስድዎ አልቻለም"
+
+#: apps/notify/rolekinds.py
+msgid "Other days and roles are open. You can look for another one."
+msgstr "ሌሎች ቀኖችና ሚናዎች ክፍት ናቸው። ሌላ ማግኘት ይችላሉ።"
+
+#: apps/notify/rolekinds.py
+msgid "%(role)s needs your skills"
+msgstr "%(role)s ችሎታዎን ይፈልጋል"
+
+#: apps/notify/rolekinds.py
+msgid "%(org)s asks for: %(skills)s. Open the day to read about the role and join it."
+msgstr "%(org)s የሚፈልገው፦ %(skills)s። ስለሚናው ለማንበብና ለመቀላቀል ቀኑን ይክፈቱ።"
+
+#: apps/notify/rolekinds.py
+msgid "An answer about a role you asked for"
+msgstr "ስለጠየቁት ሚና መልስ"
+
+#: apps/notify/rolekinds.py
+msgid "When a nonprofit confirms or declines you, or a place opens on a waiting list."
+msgstr "ለትርፍ ያልሆነ ድርጅት ሲያረጋግጥዎ ወይም ሲክድዎ፣ ወይም በጥበቃ ዝርዝር ላይ ቦታ ሲከፈት።"
+
+#: apps/notify/rolekinds.py
+msgid "A role that needs your skills"
+msgstr "ችሎታዎን የሚፈልግ ሚና"
+
+#: apps/notify/rolekinds.py
+msgid "When a nonprofit near you adds a role asking for a skill you declared. At most two a day, and only if you turned skill alerts on in your profile."
+msgstr "በአቅራቢያዎ ያለ ለትርፍ ያልሆነ ድርጅት ያወጁትን ችሎታ የሚፈልግ ሚና ሲጨምር። በቀን ቢበዛ ሁለት፣ እና በመገለጫዎ የችሎታ ማሳወቂያዎችን ካበሩ ብቻ።"
+
+#: apps/notify/services.py
+msgid "A notice"
+msgstr "ማስታወቂያ"
+
+#: apps/notify/socialkinds.py
+msgid "Your crew is asked to a social"
+msgstr "ቡድንዎ ወደ ማኅበራዊ ስብሰባ ተጋብዟል"
+
+#: apps/notify/socialkinds.py
+msgid "%(business)s hosts a social after %(title)s. %(crew)s is asked: open the day to see when and where, and to answer."
+msgstr "%(business)s ከ%(title)s በኋላ ማኅበራዊ ስብሰባ ያዘጋጃል። %(crew)s ተጋብዟል፦ መቼና የት እንደሆነ ለማየት፣ ለመመለስም ቀኑን ይክፈቱ።"
+
+#: apps/notify/socialkinds.py
+msgid "A social your crew is asked to"
+msgstr "ቡድንዎ የተጋበዘበት ማኅበራዊ ስብሰባ"
+
+#: apps/notify/socialkinds.py
+msgid "When someone in a crew you are in asks the crew to a social after a day you were on."
+msgstr "የሚገኙበት ቡድን አባል ከተሳተፉበት ቀን በኋላ ቡድኑን ወደ ማኅበራዊ ስብሰባ ሲጋብዝ።"
+
+#: apps/notify/statuskinds.py
+msgid "Your recent hours already keep you Active. Thank you."
+msgstr "የቅርብ ጊዜ ሰዓቶችዎ አስቀድመው ንቁ አድርገውዎታል። እናመሰግናለን።"
+
+#: apps/notify/statuskinds.py
+msgid "Your Active membership runs until %(day)s"
+msgstr "የንቁ አባልነትዎ እስከ %(day)s ድረስ ይቆያል"
+
+#: apps/notify/statuskinds.py
+msgid "Your Active membership ended today"
+msgstr "የንቁ አባልነትዎ ዛሬ አብቅቷል"
+
+#: apps/notify/statuskinds.py
+msgid "Your %(fruit)s is safe until %(day)s. Eight verified hours bring Active back and keep it. Your hours stay in your history."
+msgstr "የእርስዎ %(fruit)s እስከ %(day)s ድረስ ደህና ነው። ስምንት የተረጋገጡ ሰዓቶች ንቁ ሁኔታን ይመልሳሉና ያቆዩታል። ሰዓቶችዎ በታሪክዎ ውስጥ ይቆያሉ።"
+
+#: apps/notify/statuskinds.py
+msgid "Your %(fruit)s is safe until %(day)s"
+msgstr "የእርስዎ %(fruit)s እስከ %(day)s ድረስ ደህና ነው"
+
+#: apps/notify/statuskinds.py
+msgid "Your %(fruit)s changes on %(day)s"
+msgstr "የእርስዎ %(fruit)s በ%(day)s ይለወጣል"
+
+#: apps/notify/statuskinds.py
+msgid "Your hours stay in your history either way."
+msgstr "ሰዓቶችዎ በሁኔታው ምንም ቢሆን በታሪክዎ ውስጥ ይቆያሉ።"
+
+#: apps/notify/statuskinds.py
+msgid "Your Active membership"
+msgstr "የንቁ አባልነትዎ"
+
+#: apps/notify/statuskinds.py
+msgid "A month before Active ends, and on the day it ends."
+msgstr "ንቁ አባልነት ከማብቃቱ አንድ ወር በፊት፣ እና ባበቃበት ቀን።"
+
+#: apps/notify/statuskinds.py
+msgid "Your fruit level"
+msgstr "የእርስዎ የፍራፍሬ ደረጃ"
+
+#: apps/notify/statuskinds.py
+msgid "Six months and one month before your fruit starts to fade, and before each step."
+msgstr "ፍራፍሬዎ መጥፋት ከመጀመሩ ስድስት ወርና አንድ ወር በፊት፣ እንዲሁም ከእያንዳንዱ ደረጃ በፊት።"
+
+#: apps/notify/statuskinds.py
+msgid "%(count)s hour before %(day)s keeps your %(fruit)s."
+msgid_plural "%(count)s hours before %(day)s keeps your %(fruit)s."
+msgstr[0] "በ%(day)s በፊት %(count)s ሰዓት የእርስዎን %(fruit)s ያቆየዋል።"
+msgstr[1] "በ%(day)s በፊት %(count)s ሰዓቶች የእርስዎን %(fruit)s ያቆያሉ።"
+
+#: apps/notify/statuskinds.py
+msgid "%(count)s more verified hour before %(day)s keeps you Active. Your hours and your fruit stay yours either way."
+msgid_plural "%(count)s more verified hours before %(day)s keep you Active. Your hours and your fruit stay yours either way."
+msgstr[0] "በ%(day)s በፊት ተጨማሪ %(count)s የተረጋገጠ ሰዓት ንቁ ያደርግዎታል። ሰዓቶችዎና ፍራፍሬዎ በሁኔታው ምንም ቢሆን የእርስዎ ናቸው።"
+msgstr[1] "በ%(day)s በፊት ተጨማሪ %(count)s የተረጋገጡ ሰዓቶች ንቁ ያደርጉዎታል። ሰዓቶችዎና ፍራፍሬዎ በሁኔታው ምንም ቢሆን የእርስዎ ናቸው።"
+
+#: apps/notify/templates/notify/_notice.html
+msgid "New"
+msgstr "አዲስ"
+
+#: apps/notify/templates/notify/_notice.html
+msgid "Open"
+msgstr "ክፈት"
+
+#: apps/notify/templates/notify/_notice.html
+msgid "Mark as read"
+msgstr "እንደተነበበ ምልክት አድርግ"
+
+#: apps/notify/templates/notify/email/notice.txt
+msgid "Open it:"
+msgstr "ይክፈቱት፦"
+
+#: apps/notify/templates/notify/email/notice.txt
+msgid "You get this email because you have a Better Volunteer account. Choose which notices reach your email (they always stay in the app):"
+msgstr "ይህ ኢሜይል የሚደርስዎት Better Volunteer መለያ ስላለዎት ነው። የትኞቹ ማስታወቂያዎች ወደ ኢሜይልዎ እንደሚደርሱ ይምረጡ (በመተግበሪያው ውስጥ ሁልጊዜ ይቀራሉ)፦"
+
+#: apps/notify/templates/notify/email/notice.txt
+msgid "Stop these emails with one click:"
+msgstr "እነዚህን ኢሜይሎች በአንድ ጠቅታ ያቁሙ፦"
+
+#: apps/notify/templates/notify/list.html
+msgid "Notices"
+msgstr "ማስታወቂያዎች"
+
+#: apps/notify/templates/notify/list.html
+msgid "Account"
+msgstr "መለያ"
+
+#: apps/notify/templates/notify/list.html
+msgid "What happened to your hours, in one place. Some also reach your email: you choose which."
+msgstr "በአንድ ቦታ፣ ለሰዓቶችዎ የሆነው። አንዳንዶቹ ወደ ኢሜይልዎም ይደርሳሉ፤ የትኞቹን እንደሚመርጡ እርስዎ ይወስናሉ።"
+
+#: apps/notify/templates/notify/list.html
+msgid "All read"
+msgstr "ሁሉም ተነበዋል"
+
+#: apps/notify/templates/notify/list.html
+msgid "Mark all as read"
+msgstr "ሁሉንም እንደተነበቡ ምልክት አድርግ"
+
+#: apps/notify/templates/notify/list.html
+msgid "Email choices"
+msgstr "የኢሜይል ምርጫዎች"
+
+#: apps/notify/templates/notify/list.html
+msgid "No notices yet"
+msgstr "እስካሁን ምንም ማስታወቂያ የለም"
+
+#: apps/notify/templates/notify/list.html
+msgid "When a nonprofit verifies or declines your hours, it shows here."
+msgstr "ለትርፍ ያልሆነ ድርጅት ሰዓቶችዎን ሲያረጋግጥ ወይም ሲክድ እዚህ ይታያል።"
+
+#: apps/notify/templates/notify/list.html
+msgid "Go to your hours"
+msgstr "ወደ ሰዓቶችዎ ይሂዱ"
+
+#: apps/notify/templates/notify/list.html
+msgid "Not read yet: %(count)s"
+msgstr "ገና ያልተነበቡ፦ %(count)s"
+
+#: apps/notify/templates/notify/list.html
+msgid "The newest %(count)s are listed. Every notice is in Download my data on your settings page."
+msgstr "አዳዲሶቹ %(count)s ተዘርዝረዋል። እያንዳንዱ ማስታወቂያ በቅንብር ገጽዎ ላይ ባለው «ውሂቤን አውርድ» ውስጥ ነው።"
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Settings"
+msgstr "ቅንብሮች"
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Every notice appears in the app. Choose which ones also come to your email."
+msgstr "እያንዳንዱ ማስታወቂያ በመተግበሪያው ውስጥ ይታያል። የትኞቹ ወደ ኢሜይልዎም እንደሚመጡ ይምረጡ።"
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Notices by email"
+msgstr "ማስታወቂያዎች በኢሜይል"
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Send me an email when"
+msgstr "ኢሜይል ላኩልኝ መቼ"
+
+#: apps/notify/templates/notify/preferences.html
+msgid "An email holds the nonprofit's public name, the length and date of your hours and a link. It never holds anyone else's name or contact details, and never a note's text. Sign-in emails are separate and always sent."
+msgstr "ኢሜይሉ የድርጅቱን ይፋዊ ስም፣ የሰዓቶችዎን ርዝመትና ቀን እና አገናኝ ይይዛል። የሌላ ሰው ስምም ሆነ የመገናኛ ዝርዝር፣ ወይም የማስታወሻ ጽሑፍ ፈጽሞ አይይዝም። የመግቢያ ኢሜይሎች የተለዩ ናቸው እና ሁልጊዜ ይላካሉ።"
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Save"
+msgstr "አስቀምጥ"
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Back to notices"
+msgstr "ወደ ማስታወቂያዎች ተመለስ"
+
+#: apps/notify/views.py
+msgid "Saved. Notices still appear in the app whatever you choose."
+msgstr "ተቀምጧል። ምንም ቢመርጡ ማስታወቂያዎች በመተግበሪያው ውስጥ ይታያሉ።"

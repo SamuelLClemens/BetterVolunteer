@@ -1,0 +1,382 @@
+#
+msgid ""
+msgstr ""
+"Language: am\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/measures/catalogue.py
+msgid "North star"
+msgstr "ሰሜን ኮከብ"
+
+#: apps/measures/catalogue.py
+msgid "Supply"
+msgstr "አቅርቦት"
+
+#: apps/measures/catalogue.py
+msgid "Find and show-up"
+msgstr "መፈለግና መገኘት"
+
+#: apps/measures/catalogue.py
+msgid "Belonging and nonprofits"
+msgstr "መካተትና ድርጅቶች"
+
+#: apps/measures/catalogue.py
+msgid "Businesses"
+msgstr "ንግዶች"
+
+#: apps/measures/catalogue.py
+msgid "Success measures per city (docs/VISION.md section 14)"
+msgstr "በከተማ የስኬት መለኪያዎች (docs/VISION.md ክፍል 14)"
+
+#: apps/measures/catalogue.py
+msgid "Verified volunteer hours, last full month"
+msgstr "የተረጋገጡ የበጎ ፈቃድ ሰዓቶች፣ የመጨረሻው ሙሉ ወር"
+
+#: apps/measures/catalogue.py
+msgid "Verified hours a team confirmed, by the place of the day (its city, else its nonprofit's city). Only verified hours count."
+msgstr "ቡድን ያረጋገጣቸው የተረጋገጡ ሰዓቶች፣ በቀኑ ቦታ (የከተማው፣ ከሌለ የድርጅቱ ከተማ)። የሚቆጠሩት የተረጋገጡ ሰዓቶች ብቻ ናቸው።"
+
+#: apps/measures/catalogue.py
+msgid "Upcoming opportunities, next {days} days"
+msgstr "ሊመጡ የሚችሉ ዕድሎች፣ የሚቀጥሉት {days} ቀናት"
+
+#: apps/measures/catalogue.py
+msgid "Days and ongoing roles of approved nonprofits that start within {days} days, by the place of the day. Remote days are in no metro."
+msgstr "የጸደቁ ድርጅቶች የበጎ ፈቃድ ቀኖችና ቀጣይ ሚናዎች በ{days} ቀናት ውስጥ የሚጀምሩ፣ በቀኑ ቦታ። የርቀት ቀኖች በየትኛውም ከተማ አይካተቱም።"
+
+#: apps/measures/catalogue.py
+msgid "Nonprofits posting"
+msgstr "ድርጅቶች የሚለጥፉ"
+
+#: apps/measures/catalogue.py
+msgid "Approved nonprofits with an opportunity within the same {days} days."
+msgstr "በተመሳሳይ {days} ቀናት ውስጥ ዕድል ያላቸው የጸደቁ ድርጅቶች።"
+
+#: apps/measures/catalogue.py
+msgid "Median time to post"
+msgstr "ለመለጠፍ የሚወስደው ጊዜ (መካከለኛ)"
+
+#: apps/measures/catalogue.py
+msgid "Not stored: the moment a posting was started is not kept, only the moment it was saved."
+msgstr "አልተቀመጠም፦ ማስታወቂያ መጀመሩ አይቀመጥም፤ መቀመጡ ብቻ ነው የሚቀመጠው።"
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: under {value} minutes"
+msgstr "ረቂቅ ግብ፦ ከ{value} ደቂቃ በታች"
+
+#: apps/measures/catalogue.py
+msgid "Searches that end in a sign-up"
+msgstr "በመመዝገብ የሚጠናቀቁ ፍለጋዎች"
+
+#: apps/measures/catalogue.py
+msgid "Not stored: Find keeps no record of a search, by design."
+msgstr "አልተቀመጠም፦ መፈለጊያው በንድፉ መሠረት የፍለጋ መዝገብ አይይዝም።"
+
+#: apps/measures/catalogue.py
+msgid "Show-up rate"
+msgstr "የመገኘት መጠን"
+
+#: apps/measures/catalogue.py
+msgid "Sign-ups for days that ended in the last 90 days, and the share of them with verified hours on that day."
+msgstr "ባለፉት 90 ቀናት ያበቁ ቀኖች የተመዘገቡ ሰዎችና በቀኑ የተረጋገጠ ሰዓት ያላቸው ድርሻቸው።"
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: {value}"
+msgstr "ረቂቅ ግብ፦ {value}"
+
+#: apps/measures/catalogue.py
+msgid "Second verified day within 60 days"
+msgstr "በ60 ቀናት ውስጥ ሁለተኛ የተረጋገጠ ቀን"
+
+#: apps/measures/catalogue.py
+msgid "First-timers whose first verified day fell 60 to 150 days ago, and the share with a second verified day within 60 days of it."
+msgstr "የመጀመሪያ ቀናቸው ከ60 እስከ 150 ቀናት በፊት የተረጋገጠ አዲሶች፣ እና በ60 ቀናት ውስጥ ሁለተኛ የተረጋገጠ ቀን ያላቸው ድርሻ።"
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: {value} of first-timers"
+msgstr "ረቂቅ ግብ፦ ከአዲሶቹ {value}"
+
+#: apps/measures/catalogue.py
+msgid "Verified days done with a connection or crew member"
+msgstr "ከግንኙነት ወይም ከቡድን አባል ጋር የተጠናቀቁ የተረጋገጡ ቀኖች"
+
+#: apps/measures/catalogue.py
+msgid "Not stored: no record says who came to a day together, and crews (SO1) are still to come."
+msgstr "አልተቀመጠም፦ ማን በአንድ ቀን አብሮ እንደመጣ የሚገልጽ መዝገብ የለም፤ ቡድኖች (SO1) ገና አይመጡም።"
+
+#: apps/measures/catalogue.py
+msgid "Share of spots filled"
+msgstr "የተሞሉ ቦታዎች ድርሻ"
+
+#: apps/measures/catalogue.py
+msgid "Sign-ups over spots, for days that ended in the last 90 days and have a set number of spots: the day's limit, or the limits of all its roles."
+msgstr "ለተመዘገቡ ሰዎች ከቦታዎች ጋር፣ ባለፉት 90 ቀናት ላበቁ እና የተወሰነ የቦታ ቁጥር ላላቸው ቀኖች፦ የቀኑ ገደብ ወይም የሁሉም ሚናዎቹ ገደቦች።"
+
+#: apps/measures/catalogue.py
+msgid "Redemptions, last full month"
+msgstr "ቤዛዎች፣ የመጨረሻው ሙሉ ወር"
+
+#: apps/measures/catalogue.py
+msgid "Cards scanned at the metro's pledged businesses in the last full calendar month."
+msgstr "በመጨረሻው ሙሉ የቀን መቁጠሪያ ወር በከተማው ቃል በገቡ ንግዶች የተቃኙ ካርዶች።"
+
+#: apps/measures/catalogue.py
+msgid "Repeat-redemption rate"
+msgstr "የመድገም ቤዛ መጠን"
+
+#: apps/measures/catalogue.py
+msgid "Members who scanned at a pledged business in the last 90 days, and the share of them who scanned more than once."
+msgstr "ባለፉት 90 ቀናት ቃል በገቡ ንግድ ላይ የቃኙ አባላትና ከእነሱ መካከል ከአንድ ጊዜ በላይ የቃኙት ድርሻ።"
+
+#: apps/measures/catalogue.py
+msgid "Claimed nonprofits"
+msgstr "የተጠየቁ ድርጅቶች"
+
+#: apps/measures/catalogue.py
+msgid "Approved nonprofits now."
+msgstr "አሁን የጸደቁ ድርጅቶች።"
+
+#: apps/measures/catalogue.py
+msgid "Pledged businesses"
+msgstr "ቃል የገቡ ንግዶች"
+
+#: apps/measures/catalogue.py
+msgid "Businesses with a pledge that has not ended, now."
+msgstr "ያልተጠናቀቀ ቃል ኪዳን ያላቸው ንግዶች፣ አሁን።"
+
+#: apps/measures/catalogue.py
+msgid "Active members"
+msgstr "ንቁ አባላት"
+
+#: apps/measures/catalogue.py
+msgid "Members who gave this city and have eight verified hours in the last 365 days, now."
+msgstr "ይህችን ከተማ የሰጡ እና በመጨረሻዎቹ 365 ቀናት ስምንት የተረጋገጡ ሰዓቶች ያላቸው አባላት፣ አሁን።"
+
+#: apps/measures/catalogue.py
+msgid "Hours verified automatically"
+msgstr "በራስ-ሰር የተረጋገጡ ሰዓቶች"
+
+#: apps/measures/catalogue.py
+msgid "Verified entries of the last 90 days that a check-in rule verified, as a share of all verified entries of that period."
+msgstr "በመግቢያ ደንብ የተረጋገጡ በመጨረሻዎቹ 90 ቀናት የተረጋገጡ ግቤቶች፣ ከዚያ ጊዜ ሁሉ የተረጋገጡ ግቤቶች ድርሻ።"
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: at least {value}"
+msgstr "ረቂቅ ግብ፦ ቢያንስ {value}"
+
+#: apps/measures/catalogue.py
+msgid "Median verification time"
+msgstr "የመረጋገጫ ጊዜ (መካከለኛ)"
+
+#: apps/measures/catalogue.py
+msgid "Verified entries of the last 90 days, from submission to decision. The median is shown only as under or not under the target."
+msgstr "በመጨረሻዎቹ 90 ቀናት የተረጋገጡ ግቤቶች፣ ከማቅረብ እስከ ውሳኔ። መካከለኛው የሚታየው ከግቡ በታች ወይም ያልታች ብቻ ነው።"
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: under {value} hours"
+msgstr "ረቂቅ ግብ፦ ከ{value} ሰዓቶች በታች"
+
+#: apps/measures/catalogue.py
+msgid "Active members who claim or donate a benefit each month"
+msgstr "በየወሩ ጥቅም የሚጠይቁ ወይም የሚለግሱ ንቁ አባላት"
+
+#: apps/measures/catalogue.py
+msgid "Not stored: a benefit choice keeps only its last change, not a monthly history."
+msgstr "አልተቀመጠም፦ የጥቅም ምርጫ የመጨረሻ ለውጡን ብቻ ነው የሚይዘው፤ የወርሃዊ ታሪክ አይደለም።"
+
+#: apps/measures/catalogue.py
+msgid "Fraud flags, share of hours"
+msgstr "የማጭበርበር ምልክቶች፣ የሰዓቶች ድርሻ"
+
+#: apps/measures/catalogue.py
+msgid "Entries of the last 90 days that a check-in rule flagged for review, as a share of all entries of that period."
+msgstr "በመጨረሻዎቹ 90 ቀናት የመግቢያ ደንብ ለግምገማ ምልክት ያደረገባቸው ግቤቶች፣ ከዚያ ጊዜ ሁሉ ግቤቶች ድርሻ።"
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: under {value}"
+msgstr "ረቂቅ ግብ፦ ከ{value} በታች"
+
+#: apps/measures/catalogue.py
+msgid "P1 and P2 members interviewed"
+msgstr "የተቃኙ የP1 እና P2 አባላት"
+
+#: apps/measures/catalogue.py
+msgid "Not stored: interviews are not kept in the app."
+msgstr "አልተቀመጠም፦ ቃለ መጠይቆች በመተግበሪያው ውስጥ አይቀመጡም።"
+
+#: apps/measures/catalogue.py
+msgid "DRAFT target: at least {value} of each"
+msgstr "ረቂቅ ግብ፦ ከእያንዳንዳቸው ቢያንስ {value}"
+
+#: apps/measures/impact.py
+msgid "Verified volunteer hours"
+msgstr "የተረጋገጡ የበጎ ፈቃድ ሰዓቶች"
+
+#: apps/measures/impact.py
+msgid "%(hours)s of them in the last full month"
+msgstr "ከእነሱ %(hours)s በመጨረሻው ሙሉ ወር"
+
+#: apps/measures/impact.py
+msgid "Volunteer days done"
+msgstr "የተሠሩ የበጎ ፈቃድ ቀኖች"
+
+#: apps/measures/impact.py
+msgid "Nonprofits"
+msgstr "ለትርፍ ያልተቋቋሙ ድርጅቶች"
+
+#: apps/measures/impact.py
+msgid "Benefits members have used"
+msgstr "አባላት የተጠቀሙባቸው ጥቅሞች"
+
+#: apps/measures/impact.py
+msgid "Benefits donated to the Community Pool"
+msgstr "ለማህበረሰብ ገንዳ የተለገሱ ጥቅሞች"
+
+#: apps/measures/rules.py
+msgid "Fewer than 10"
+msgstr "ከ10 በታች"
+
+#: apps/measures/rules.py
+msgid "Not measured"
+msgstr "አልተለካም"
+
+#: apps/measures/rules.py
+msgid "No DRAFT target in section 13 yet"
+msgstr "በክፍል 13 ገና የረቂቅ ግብ የለም"
+
+#: apps/measures/rules.py
+msgid "under {hours} hours"
+msgstr "ከ{hours} ሰዓቶች በታች"
+
+#: apps/measures/rules.py
+msgid "{hours} hours or more"
+msgstr "{hours} ሰዓቶች ወይም ከዚያ በላይ"
+
+#: apps/measures/services.py
+msgid "United States"
+msgstr "ዩናይትድ ስቴትስ"
+
+#: apps/measures/services.py
+msgid "Israel"
+msgstr "እስራኤል"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Impact"
+msgstr "ተጽዕኖ"
+
+#: apps/measures/templates/measures/impact.html
+msgid "What volunteers have done together on Better Volunteer: verified hours, days, nonprofits and benefits shared."
+msgstr "የበጎ ፈቃደኞች በጋራ ያከናወኑት በBetter Volunteer፦ የተረጋገጡ ሰዓቶች፣ ቀኖች፣ ድርጅቶችና የተጋሩ ጥቅሞች።"
+
+#: apps/measures/templates/measures/impact.html
+msgid "What volunteers have done together"
+msgstr "ፈቃደኞች በጋራ ያከናወኑት"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Every hour on this page was given by a real person and confirmed by a nonprofit's team. Here is what it adds up to so far."
+msgstr "በዚህ ገጽ ላይ ያለ እያንዳንዱ ሰዓት በእውነተኛ ሰው የተሰጠና በድርጅት ቡድን የተረጋገጠ ነው። እስካሁን የሚያስገኘው ይህ ነው።"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Better Volunteer is just starting here. Totals appear once there are enough verified hours to show them without pointing at anyone."
+msgstr "Better Volunteer እዚህ ገና ይጀምራል። ማንንም ሳይጠቁሙ ለማሳየት በቂ የተረጋገጡ ሰዓቶች ሲኖሩ ድምሮች ይታያሉ።"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Be among the first volunteers"
+msgstr "ከመጀመሪያዎቹ ፈቃደኞች መካከል ይሁኑ"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Only verified hours count. We never show a number under 10, to protect the people behind it. Totals refresh about every ten minutes, and each country is counted separately."
+msgstr "የሚቆጠሩት የተረጋገጡ ሰዓቶች ብቻ ናቸው። ከእነሱ ጀርባ ያሉ ሰዎችን ለመጠበቅ ከ10 በታች ቁጥር በጭራሽ አናሳይም። ድምሮቹ በየ10 ደቂቃው ያህል ይታደሳሉ፤ እያንዳንዱ ሀገር ለብቻው ይቆጠራል።"
+
+#: apps/measures/templates/measures/impact.html
+msgid "How it works"
+msgstr "እንዴት ይሰራል"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Volunteers give their time"
+msgstr "ፈቃደኞች ጊዜያቸውን ይሰጣሉ"
+
+#: apps/measures/templates/measures/impact.html
+msgid "People find a day near them, show up and log their hours. The nonprofit's team confirms each one by location, QR code or in person."
+msgstr "ሰዎች በአቅራቢያቸው ቀን ያገኛሉ፣ ይገኛሉ፣ ሰዓቶቻቸውንም ይመዘግባሉ። የድርጅቱ ቡድን እያንዳንዱን በቦታ፣ በQR ኮድ ወይም በአካል ያረጋግጣል።"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Hours become levels"
+msgstr "ሰዓቶች ወደ ደረጃዎች ይቀየራሉ"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Verified hours carry a volunteer up 20 levels. Nothing else counts, so you can trust the numbers on this page."
+msgstr "የተረጋገጡ ሰዓቶች በፈቃደኛው ወደ 20 ደረጃዎች ያሳድጉታል። ሌላ ምንም አይቆጠርም፤ ስለዚህ በዚህ ገጽ ላይ ያሉትን ቁጥሮች ማመን ይችላሉ።"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Businesses give back"
+msgstr "ንግዶች ይመልሳሉ"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Local businesses thank active volunteers with a discount at the counter."
+msgstr "የአካባቢ ንግዶች ንቁ ፈቃደኞችን በቆጣሪው ላይ በቅናሽ ያመሰግናሉ።"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Our partners"
+msgstr "አጋሮቻችን"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Approved nonprofits whose teams verify volunteer hours."
+msgstr "ቡድኖቻቸው የበጎ ፈቃድ ሰዓቶችን የሚያረጋግጡ የጸደቁ ድርጅቶች።"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Businesses that took the pledge and thank volunteers with a discount."
+msgstr "ቃል ኪዳኑን የፈረሙና ፈቃደኞችን በቅናሽ የሚያመሰግኑ ንግዶች።"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Donate"
+msgstr "ለግሱ"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Your gift helps us connect volunteers with the nonprofits that need them. You give on a separate payment page, so this site never sees your card or bank details."
+msgstr "ስጦታዎ ፈቃደኞችን ከሚያስፈልጓቸው ድርጅቶች ጋር እንድናገናኝ ይረዳናል። በተለየ የክፍያ ገጽ ይለግሳሉ፤ ስለዚህ ይህ ጣቢያ የክፍያ ካርድዎን ወይም የባንክ ዝርዝርዎን በጭራሽ አያይም።"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Better Volunteer makes no promise about tax treatment. Benefits and donations of benefits are not tax receipts."
+msgstr "Better Volunteer ስለ የግብር አያያዝ ምንም ቃል አይገባም። ጥቅሞችና የጥቅም ልገሳዎች የግብር ደረሰኞች አይደሉም።"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Gifts of money are taken only through the Donate button on this page."
+msgstr "የገንዘብ ስጦታዎች የሚወሰዱት በዚህ ገጽ ላይ ባለው «ለግሱ» ቁልፍ በኩል ብቻ ነው።"
+
+#: apps/measures/templates/measures/impact.html
+msgid "Totals in %(country_name)s"
+msgstr "በ%(country_name)s ውስጥ ያሉ ድምሮች"
+
+#: apps/measures/templates/measures/staff.html
+msgid "Measures"
+msgstr "መለኪያዎች"
+
+#: apps/measures/templates/measures/staff.html
+msgid "Staff only: the measures of Better Volunteer for each launch metro."
+msgstr "ለሠራተኞች ብቻ፦ ለእያንዳንዱ የመጀመሪያ ከተማ የBetter Volunteer መለኪያዎች።"
+
+#: apps/measures/templates/measures/staff.html
+msgid "The north star and the measures of section 13 for each launch metro, counted from rows already stored. Staff only."
+msgstr "ለእያንዳንዱ የመጀመሪያ ከተማ ክፍል 13 ያለው ሰሜን ኮከብና መለኪያዎች፣ አስቀድመው ከተቀመጡ ረድፎች የተቆጠሩ። ለሠራተኞች ብቻ።"
+
+#: apps/measures/templates/measures/staff.html
+msgid "Measure and DRAFT target"
+msgstr "መለኪያና ረቂቅ ግብ"
+
+#: apps/measures/templates/measures/staff.html
+msgid "No launch metro is confirmed for this country yet (launch_metros in data/supply.json)."
+msgstr "ለዚህ አገር እስካሁን የመጀመሪያ የማስጀመሪያ ከተማ አልተረጋገጠም (launch_metros በ data/supply.json)።"
+
+#: apps/measures/templates/measures/staff.html
+msgid "Measures not measured yet"
+msgstr "መለኪያዎች ገና አልተለኩም"
+
+#: apps/measures/templates/measures/staff.html
+msgid "No figure is estimated for these. Each one needs data the app does not store yet."
+msgstr "ለእነዚህ ምንም ግምታዊ ቁጥር የለም። እያንዳንዳቸው መተግበሪያው እስካሁን ያልያዛቸውን መረጃዎች ይፈልጋሉ።"
+
+#: apps/measures/templates/measures/staff.html
+msgid "Counted on %(day)s. A count under ten reads \"Fewer than 10\"; a measure without stored data reads \"Not measured\". Each country is its own table."
+msgstr "በ%(day)s ተቆጥሯል። ከአሥር በታች ያለ ቁጥር «ከ10 ያነሰ» ይነበባል፤ የተከማቸ መረጃ የሌለው መለኪያ «አልተለካም» ይነበባል። እያንዳንዱ አገር የራሱ ሰንጠረዥ አለው።"

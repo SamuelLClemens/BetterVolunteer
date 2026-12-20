@@ -2,7 +2,7 @@
 
 import json
 
-LANGS = ("he", "ar", "ru", "es", "fr", "pt_BR", "de", "zh_Hans", "hi")
+LANGS = ("he", "ar", "ru", "es", "fr", "pt_BR", "de", "zh_Hans", "hi", "vi", "tl", "ko", "uk", "am")
 SOURCE = "en"  # the language the strings are written in
 
 

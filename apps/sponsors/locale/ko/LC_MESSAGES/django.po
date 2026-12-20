@@ -1,0 +1,254 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/sponsors/catalog.py
+msgid "Starter"
+msgstr "스타터"
+
+#: apps/sponsors/catalog.py
+msgid "Basic"
+msgstr "베이직"
+
+#: apps/sponsors/catalog.py
+msgid "Pro"
+msgstr "프로"
+
+#: apps/sponsors/catalog.py
+msgid "Ultimate"
+msgstr "얼티밋"
+
+#: apps/sponsors/services.py
+msgid "That plan does not exist."
+msgstr "해당 요금제는 존재하지 않습니다."
+
+#: apps/sponsors/services.py
+msgid "Only the owner of a business can choose its plan."
+msgstr "업체의 소유자만 요금제를 선택할 수 있습니다."
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "1 star"
+msgstr "별 1개"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "Investment"
+msgstr "투자"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "Pricing is agreed when you join"
+msgstr "가격은 가입 시 협의하여 정합니다"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "No gift cards"
+msgstr "상품권 없음"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "Benefits"
+msgstr "혜택"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "Logo and links displayed in rotation"
+msgstr "로고와 링크가 순환하며 표시됨"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "Business listed as an official sponsor"
+msgstr "공식 후원사로 업체 등록"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "Free backup"
+msgstr "무료 백업"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "No free backup"
+msgstr "무료 백업 없음"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "Your plan"
+msgstr "내 요금제"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "%(count)s stars"
+msgstr "별 %(count)s개"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "%(amount)s %(currency)s a year"
+msgstr "연간 %(amount)s %(currency)s"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "%(amount)s %(currency)s a month"
+msgstr "월간 %(amount)s %(currency)s"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "Discounts of %(low)s to %(high)s for Better Volunteer members"
+msgstr "Better Volunteer 회원 대상 %(low)s에서 %(high)s 할인"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "Gift cards for Better Volunteer members, %(low)s to %(high)s"
+msgstr "Better Volunteer 회원 대상 상품권, %(low)s에서 %(high)s"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "Posts visible to members each month: %(count)s"
+msgstr "매달 회원에게 노출되는 게시물: %(count)s건"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "Choose %(name)s"
+msgstr "%(name)s 선택"
+
+#: apps/sponsors/templates/sponsors/_slot.html
+msgid "Sponsored"
+msgstr "후원"
+
+#: apps/sponsors/templates/sponsors/_slot.html
+msgid "Go ad-free"
+msgstr "광고 없이 이용하기"
+
+#: apps/sponsors/templates/sponsors/_slot.html
+msgid "From %(name)s"
+msgstr "%(name)s 제공"
+
+#: apps/sponsors/templates/sponsors/_sponsored.html
+msgid "by %(name)s"
+msgstr "%(name)s 제공"
+
+#: apps/sponsors/templates/sponsors/_viewer.html
+msgid "Join as a business to choose a plan. No payment is taken here."
+msgstr "요금제를 선택하려면 업체로 가입해 주십시오. 이곳에서는 결제가 이루어지지 않습니다."
+
+#: apps/sponsors/templates/sponsors/_viewer.html
+msgid "Join as a business"
+msgstr "업체로 가입"
+
+#: apps/sponsors/templates/sponsors/_viewer.html
+msgid "Log in"
+msgstr "로그인"
+
+#: apps/sponsors/templates/sponsors/_viewer.html
+msgid "Plans are for businesses. Register a business to choose one. No payment is taken here."
+msgstr "요금제는 업체를 위한 것입니다. 요금제를 선택하려면 업체를 등록해 주십시오. 이곳에서는 결제가 이루어지지 않습니다."
+
+#: apps/sponsors/templates/sponsors/_viewer.html
+msgid "Register a business"
+msgstr "업체 등록"
+
+#: apps/sponsors/templates/sponsors/_viewer.html
+msgid "No plan chosen yet"
+msgstr "아직 선택한 요금제가 없습니다"
+
+#: apps/sponsors/templates/sponsors/_viewer.html
+msgid "Choosing a plan tells us which one you want. No payment is taken here."
+msgstr "요금제를 선택하시면 원하시는 요금제를 저희가 알 수 있습니다. 이곳에서는 결제가 이루어지지 않습니다."
+
+#: apps/sponsors/templates/sponsors/_viewer.html
+msgid "Your businesses"
+msgstr "내 업체"
+
+#: apps/sponsors/templates/sponsors/_viewer.html
+msgid "Sponsorship plan of %(name)s"
+msgstr "%(name)s의 후원 요금제"
+
+#: apps/sponsors/templates/sponsors/_viewer.html
+msgid "Only the owner of %(name)s can choose its plan."
+msgstr "%(name)s의 소유자만 요금제를 선택할 수 있습니다."
+
+#: apps/sponsors/templates/sponsors/adfree.html
+msgid "Hide the Sponsored messages. Nothing else changes."
+msgstr "후원 메시지를 숨깁니다. 그 밖의 항목은 바뀌지 않습니다."
+
+#: apps/sponsors/templates/sponsors/adfree.html
+msgid "You have the ad-free membership. No Sponsored message is shown to you."
+msgstr "광고 없는 회원권을 이용하고 계십니다. 후원 메시지는 표시되지 않습니다."
+
+#: apps/sponsors/templates/sponsors/adfree.html
+msgid "The ad-free membership hides every Sponsored message on the site for your account. Volunteer days, hours, levels and rewards do not change."
+msgstr "광고 없는 회원권은 회원님의 계정에서 사이트의 모든 후원 메시지를 숨깁니다. 봉사 활동일, 활동 시간, 레벨 및 보상은 바뀌지 않습니다."
+
+#: apps/sponsors/templates/sponsors/adfree.html
+msgid "The fee is not set yet, so nothing can be paid here."
+msgstr "요금이 아직 정해지지 않아 이곳에서는 결제할 수 없습니다."
+
+#: apps/sponsors/templates/sponsors/adfree.html
+msgid "Continue to payment"
+msgstr "결제 계속하기"
+
+#: apps/sponsors/templates/sponsors/adfree.html
+msgid "Payment is not available yet."
+msgstr "결제는 아직 이용할 수 없습니다."
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "Sponsorship plans"
+msgstr "후원 요금제"
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "Founding partners"
+msgstr "창립 파트너"
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "Four ways for a business to sponsor Better Volunteer, from Starter to Ultimate: member discounts, gift cards and visibility."
+msgstr "스타터부터 얼티밋까지, 업체가 Better Volunteer를 후원하는 네 가지 방법입니다. 회원 할인, 상품권 및 노출 혜택을 제공합니다."
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "Be one of the first businesses on Better Volunteer: give Active members a discount and be listed on Perks near me."
+msgstr "Better Volunteer의 첫 번째 업체가 되어 주십시오. 활성 회원에게 할인을 제공하고 내 주변 혜택에 등록하십시오."
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "Sponsor the people who make your community better"
+msgstr "지역 사회를 더 나은 곳으로 만드는 사람들을 후원하십시오"
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "Every plan puts your business in front of volunteers and funds rewards for the people who give their time. Start small and grow into the next plan."
+msgstr "모든 요금제는 귀사를 봉사자들에게 알리고, 시간을 내주시는 분들을 위한 보상을 지원합니다. 작게 시작해 다음 요금제로 성장하실 수 있습니다."
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "Compare the plans"
+msgstr "요금제 비교하기"
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "No business has joined yet, so nothing can be redeemed today."
+msgstr "아직 가입한 업체가 없으므로 오늘은 교환할 항목이 없습니다."
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "These plans are a draft and may change before the first sponsors join."
+msgstr "이 요금제는 초안이며, 첫 후원사가 가입하기 전에 변경될 수 있습니다."
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "Be one of the first businesses on Better Volunteer"
+msgstr "Better Volunteer의 첫 번째 업체가 되어 주십시오"
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "There is one offer today. Plans with prices are not set yet."
+msgstr "현재 제안은 하나입니다. 가격이 포함된 요금제는 아직 정해지지 않았습니다."
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "Become a founding partner"
+msgstr "창립 파트너가 되십시오"
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "Open your pledge"
+msgstr "내 약정 열기"
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "The offer"
+msgstr "제안"
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "See how it looks and how it works"
+msgstr "모습과 작동 방식 보기"
+
+#: apps/sponsors/views.py
+msgid "Your plan is now %(name)s."
+msgstr "요금제가 이제 %(name)s(으)로 변경되었습니다."
+
+#: apps/sponsors/views.py
+msgid "Your plan is already %(name)s."
+msgstr "이미 %(name)s 요금제를 이용하고 계십니다."
+
+#: apps/sponsors/views.py
+msgid "Fee: %(amount)s %(currency)s a month."
+msgstr "요금: 월 %(amount)s %(currency)s."
+
+#: apps/sponsors/views.py
+msgid "Fee: %(amount)s %(currency)s a year."
+msgstr "요금: 연 %(amount)s %(currency)s."

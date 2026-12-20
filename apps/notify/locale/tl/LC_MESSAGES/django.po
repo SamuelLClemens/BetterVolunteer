@@ -1,0 +1,500 @@
+#
+msgid ""
+msgstr ""
+"Language: tl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/notify/belongingkinds.py
+msgid "Your recap is ready"
+msgstr "Handa na ang iyong buod"
+
+#: apps/notify/belongingkinds.py
+msgid "You checked out of %(title)s. See what the day came to."
+msgstr "Nag-check out ka sa %(title)s. Tingnan kung ano ang naging araw mo."
+
+#: apps/notify/belongingkinds.py
+msgid "Your recap of a day"
+msgstr "Ang buod mo ng isang araw"
+
+#: apps/notify/belongingkinds.py
+msgid "When you check out of a volunteer day and its recap is ready."
+msgstr "Kapag nag-check out ka sa isang araw ng pagboboluntaryo at handa na ang buod nito."
+
+#: apps/notify/builtin.py
+msgid "Your hours at %(org)s were verified"
+msgstr "Naberipika ang iyong oras sa %(org)s"
+
+#: apps/notify/builtin.py
+msgid "%(length)s on %(day)s now count toward your verified hours."
+msgstr "Ang %(length)s noong %(day)s ay binibilang na ngayon sa iyong beripikadong oras."
+
+#: apps/notify/builtin.py
+msgid "Your hours at %(org)s were declined"
+msgstr "Hindi tinanggap ang iyong oras sa %(org)s"
+
+#: apps/notify/builtin.py
+msgid "%(length)s on %(day)s were not verified. Open them to see why and what you can do."
+msgstr "Hindi naberipika ang %(length)s noong %(day)s. Buksan ang mga ito para makita kung bakit at kung ano ang maaari mong gawin."
+
+#: apps/notify/builtin.py
+msgid "Your correction at %(org)s was verified"
+msgstr "Naberipika ang iyong pagwawasto sa %(org)s"
+
+#: apps/notify/builtin.py
+msgid "The corrected hours, %(length)s on %(day)s, now replace the entry they corrected."
+msgstr "Ang naitamang oras, %(length)s noong %(day)s, ngayon ang papalit sa entry na itinama nila."
+
+#: apps/notify/builtin.py
+msgid "Your correction at %(org)s was declined"
+msgstr "Hindi tinanggap ang iyong pagwawasto sa %(org)s"
+
+#: apps/notify/builtin.py
+msgid "The hours you asked to correct stay as they were. Open the correction to see why."
+msgstr "Mananatili ang oras na hiniling mong itama gaya ng dati. Buksan ang pagwawasto para makita kung bakit."
+
+#: apps/notify/builtin.py
+msgid "Your noted hours went to %(org)s"
+msgstr "Napunta sa %(org)s ang iyong mga naitalang oras"
+
+#: apps/notify/builtin.py
+msgid "%(org)s has joined Better Volunteer, so the hours you noted there went to its team to verify. Notes sent: %(count)s. Time in all: %(length)s."
+msgstr "Sumali na sa Better Volunteer ang %(org)s, kaya ipinadala sa team nito para beripikahin ang mga oras na naitala mo roon. Naipadalang tala: %(count)s. Kabuuang oras: %(length)s."
+
+#: apps/notify/builtin.py
+msgid "Hours verified or declined"
+msgstr "Mga oras na naberipika o hindi tinanggap"
+
+#: apps/notify/builtin.py
+msgid "When a nonprofit's team decides hours you logged."
+msgstr "Kapag nagpasya ang team ng nonprofit sa mga oras na naitala mo."
+
+#: apps/notify/builtin.py
+msgid "Correction decided"
+msgstr "Napagpasyahan ang pagwawasto"
+
+#: apps/notify/builtin.py
+msgid "When a nonprofit's team decides a correction you asked for."
+msgstr "Kapag nagpasya ang team ng nonprofit sa pagwawastong hiniling mo."
+
+#: apps/notify/builtin.py
+msgid "Noted hours sent"
+msgstr "Naipadala ang mga naitalang oras"
+
+#: apps/notify/builtin.py
+msgid "When a nonprofit joins and the hours you noted there go to its team."
+msgstr "Kapag sumali ang isang nonprofit at napunta sa team nito ang mga oras na naitala mo roon."
+
+#: apps/notify/connectkinds.py
+msgid "Someone asked to connect"
+msgstr "May humiling na kumonekta"
+
+#: apps/notify/connectkinds.py
+msgid "A member asked to connect with you on Better Volunteer. Sign in to answer."
+msgstr "May miyembrong humiling na kumonekta sa iyo sa Better Volunteer. Mag-sign in para sumagot."
+
+#: apps/notify/connectkinds.py
+msgid "Connection requests"
+msgstr "Mga kahilingan sa koneksyon"
+
+#: apps/notify/connectkinds.py
+msgid "When someone asks to connect with you: at most one email a day."
+msgstr "Kapag may humiling na kumonekta sa iyo: hanggang isang email lamang bawat araw."
+
+#: apps/notify/crewkinds.py
+msgid "Your crew signed up for a day"
+msgstr "Nagpatala ang iyong crew para sa isang araw"
+
+#: apps/notify/crewkinds.py
+msgid "%(crew)s signed up for %(title)s. A place is held for you for up to %(hours)s hours: open the day to take it. If you do nothing, the place goes back to everyone else."
+msgstr "Nagpatala ang %(crew)s sa %(title)s. May nakalaan na puwesto para sa iyo hanggang %(hours)s oras: buksan ang araw para kunin ito. Kung walang gagawin, babalik ang puwesto sa iba."
+
+#: apps/notify/crewkinds.py
+msgid "The place you held for a friend on %(title)s was not taken in time and is free again."
+msgstr "Hindi nakuha sa takdang panahon ang puwestong inilaan mo para sa isang kaibigan sa %(title)s, at muli na itong bakante."
+
+#: apps/notify/crewkinds.py
+msgid "The place held for you on %(title)s was not taken in time and is free again."
+msgstr "Hindi nakuha sa takdang panahon ang puwestong inilaan para sa iyo sa %(title)s, at muli na itong bakante."
+
+#: apps/notify/crewkinds.py
+msgid "A held place lapsed"
+msgstr "Nag-expire ang nakalaang puwesto"
+
+#: apps/notify/crewkinds.py
+msgid "Your friend took the place"
+msgstr "Kinuha ng kaibigan mo ang puwesto"
+
+#: apps/notify/crewkinds.py
+msgid "%(name)s took the place you held on %(title)s."
+msgstr "Kinuha ni %(name)s ang puwestong inilaan mo sa %(title)s."
+
+#: apps/notify/crewkinds.py
+msgid "A place held by your crew"
+msgstr "Puwestong inilaan ng iyong crew"
+
+#: apps/notify/crewkinds.py
+msgid "When a crew you are in signs up for a day and holds a place for you."
+msgstr "Kapag nagpatala ang crew na kasama mo para sa isang araw at naglaan ng puwesto para sa iyo."
+
+#: apps/notify/crewkinds.py
+msgid "When a place held for you, or one you held for a friend, was not taken in time."
+msgstr "Kapag hindi nakuha sa takdang panahon ang puwestong nakalaan para sa iyo, o ang puwestong inilaan mo para sa kaibigan."
+
+#: apps/notify/crewkinds.py
+msgid "When a friend takes the place you held for them."
+msgstr "Kapag kinuha ng kaibigan ang puwestong inilaan mo para sa kanila."
+
+#: apps/notify/daykinds.py
+msgid "%(org)s wrote about %(title)s"
+msgstr "Sumulat ang %(org)s tungkol sa %(title)s"
+
+#: apps/notify/daykinds.py
+msgid "%(message)s (The day is on %(day)s at %(time)s.)"
+msgstr "%(message)s (Ang araw ay sa %(day)s, %(time)s.)"
+
+#: apps/notify/daykinds.py
+msgid "Tomorrow: %(title)s"
+msgstr "Bukas: %(title)s"
+
+#: apps/notify/daykinds.py
+msgid "%(org)s is expecting you on %(day)s at %(time)s. Open the day to see where, or to leave it if your plans changed."
+msgstr "Inaasahan ka ng %(org)s sa %(day)s, %(time)s. Buksan ang araw para makita kung saan, o umalis dito kung nagbago ang plano mo."
+
+#: apps/notify/daykinds.py
+msgid "Volunteer days are open near you"
+msgstr "May bukas na araw ng pagboboluntaryo malapit sa iyo"
+
+#: apps/notify/daykinds.py
+msgid "A message about a day you joined"
+msgstr "Mensahe tungkol sa araw na sinalihan mo"
+
+#: apps/notify/daykinds.py
+msgid "When a nonprofit's team writes to the people signed up for a volunteer day."
+msgstr "Kapag sumulat ang team ng nonprofit sa mga taong nagpatala sa araw ng pagboboluntaryo."
+
+#: apps/notify/daykinds.py
+msgid "Reminder the day before"
+msgstr "Paalala isang araw bago"
+
+#: apps/notify/daykinds.py
+msgid "The day before a volunteer day you joined."
+msgstr "Ang araw bago ang araw ng pagboboluntaryong sinalihan mo."
+
+#: apps/notify/daykinds.py
+msgid "Days open near you"
+msgstr "Mga araw na bukas malapit sa iyo"
+
+#: apps/notify/daykinds.py
+msgid "Once, when volunteer days first open in your city or country."
+msgstr "Minsan lamang, kapag unang nagbukas ang mga araw ng pagboboluntaryo sa iyong lungsod o bansa."
+
+#: apps/notify/daykinds.py
+msgid "%(count)s volunteer day is open in %(place)s. Pick one and check in when you arrive."
+msgid_plural "%(count)s volunteer days are open in %(place)s. Pick one and check in when you arrive."
+msgstr[0] "May %(count)s araw ng pagboboluntaryong bukas sa %(place)s. Pumili ng isa at mag-check in pagdating mo."
+msgstr[1] "May %(count)s na araw ng pagboboluntaryong bukas sa %(place)s. Pumili ng isa at mag-check in pagdating mo."
+
+#: apps/notify/endorsekinds.py
+msgid "%(org)s offered you an endorsement"
+msgstr "Nag-alok sa iyo ng endorsement ang %(org)s"
+
+#: apps/notify/endorsekinds.py
+msgid "Read it, then accept it to show it on your public profile, or hide it. Nothing is shown unless you accept."
+msgstr "Basahin ito, pagkatapos ay tanggapin para ipakita sa iyong pampublikong profile, o itago ito. Walang ipinapakita maliban kung tanggapin mo."
+
+#: apps/notify/endorsekinds.py
+msgid "An endorsement offered to you"
+msgstr "Endorsement na inialok sa iyo"
+
+#: apps/notify/endorsekinds.py
+msgid "When a nonprofit you volunteered with offers or changes an endorsement."
+msgstr "Kapag nag-alok o nagbago ng endorsement ang nonprofit na pinagboluntaryuhan mo."
+
+#: apps/notify/findkinds.py
+msgid "New: %(titles)s."
+msgstr "Bago: %(titles)s."
+
+#: apps/notify/findkinds.py
+msgid "New opportunities that match a search you saved"
+msgstr "Mga bagong oportunidad na tumutugma sa na-save mong paghahanap"
+
+#: apps/notify/findkinds.py
+msgid "A daily or weekly digest for each search you saved on the Find page, only when something new matches, and at most two a day in all. Every email has a link that stops that search at once."
+msgstr "Araw-araw o lingguhang buod para sa bawat paghahanap na na-save mo sa pahinang Maghanap, sa tuwing may bagong tumutugma lamang, at hanggang dalawa bawat araw sa kabuuan. May link ang bawat email na agad na humihinto sa paghahanap na iyon."
+
+#: apps/notify/findkinds.py
+msgid "%(count)d new volunteer opportunity matches your saved search"
+msgid_plural "%(count)d new volunteer opportunities match your saved search"
+msgstr[0] "%(count)d bagong oportunidad ng pagboboluntaryo ang tumutugma sa na-save mong paghahanap"
+msgstr[1] "%(count)d na bagong oportunidad ng pagboboluntaryo ang tumutugma sa na-save mong paghahanap"
+
+#: apps/notify/findkinds.py
+msgid "And %(n)d more."
+msgid_plural "And %(n)d more."
+msgstr[0] "At %(n)d pa."
+msgstr[1] "At %(n)d pa."
+
+#: apps/notify/messagekinds.py
+msgid "New message"
+msgstr "Bagong mensahe"
+
+#: apps/notify/messagekinds.py
+msgid "Someone wrote to you on Better Volunteer. Sign in to read the message."
+msgstr "May sumulat sa iyo sa Better Volunteer. Mag-sign in para mabasa ang mensahe."
+
+#: apps/notify/messagekinds.py
+msgid "New messages"
+msgstr "Mga bagong mensahe"
+
+#: apps/notify/messagekinds.py
+msgid "When someone writes to you: at most one email a day."
+msgstr "Kapag may sumulat sa iyo: hanggang isang email lamang bawat araw."
+
+#: apps/notify/ratingkinds.py
+msgid "A nonprofit recorded something about you"
+msgstr "May itinala ang isang nonprofit tungkol sa iyo"
+
+#: apps/notify/ratingkinds.py
+msgid "Open it to read it and answer it, or to ask Better Volunteer staff to review it. Nobody else can see it."
+msgstr "Buksan ito para mabasa at masagot, o para humiling sa staff ng Better Volunteer na suriin ito. Walang ibang makakakita nito."
+
+#: apps/notify/ratingkinds.py
+msgid "Staff decided your request for a review"
+msgstr "Nagpasya ang staff sa iyong hiling na repasuhin"
+
+#: apps/notify/ratingkinds.py
+msgid "Open it to read what they decided and why."
+msgstr "Buksan ito para mabasa kung ano ang kanilang napagpasyahan at kung bakit."
+
+#: apps/notify/ratingkinds.py
+msgid "A record about you"
+msgstr "Isang talaan tungkol sa iyo"
+
+#: apps/notify/ratingkinds.py
+msgid "When a nonprofit records or changes a rating or red flag about you."
+msgstr "Kapag nagtala o nagbago ng rating o red flag ang isang nonprofit tungkol sa iyo."
+
+#: apps/notify/ratingkinds.py
+msgid "A decision on your request for a review"
+msgstr "Desisyon sa iyong hiling na repasuhin"
+
+#: apps/notify/ratingkinds.py
+msgid "When staff decide your request to review a record."
+msgstr "Kapag nagpasya ang staff sa iyong hiling na repasuhin ang isang talaan."
+
+#: apps/notify/rolekinds.py
+msgid "You are confirmed as %(role)s for %(title)s"
+msgstr "Nakumpirma ka bilang %(role)s para sa %(title)s"
+
+#: apps/notify/rolekinds.py
+msgid "%(org)s has a place for you. Open the day to see where and when, or to leave it if your plans changed."
+msgstr "May puwesto para sa iyo ang %(org)s. Buksan ang araw para makita kung saan at kailan, o umalis dito kung nagbago ang plano mo."
+
+#: apps/notify/rolekinds.py
+msgid "%(org)s could not take you as %(role)s this time"
+msgstr "Hindi ka maisasama ng %(org)s bilang %(role)s sa pagkakataong ito"
+
+#: apps/notify/rolekinds.py
+msgid "Other days and roles are open. You can look for another one."
+msgstr "Bukas pa ang ibang araw at tungkulin. Maaari kang maghanap ng iba."
+
+#: apps/notify/rolekinds.py
+msgid "%(role)s needs your skills"
+msgstr "Kailangan ng %(role)s ang iyong kasanayan"
+
+#: apps/notify/rolekinds.py
+msgid "%(org)s asks for: %(skills)s. Open the day to read about the role and join it."
+msgstr "Humihingi ang %(org)s ng: %(skills)s. Buksan ang araw para mabasa ang tungkol sa tungkulin at sumali dito."
+
+#: apps/notify/rolekinds.py
+msgid "An answer about a role you asked for"
+msgstr "Sagot tungkol sa tungkuling hiniling mo"
+
+#: apps/notify/rolekinds.py
+msgid "When a nonprofit confirms or declines you, or a place opens on a waiting list."
+msgstr "Kapag kinumpirma o tinanggihan ka ng nonprofit, o kapag may bakanteng puwesto sa listahan ng naghihintay."
+
+#: apps/notify/rolekinds.py
+msgid "A role that needs your skills"
+msgstr "Tungkuling nangangailangan ng iyong kasanayan"
+
+#: apps/notify/rolekinds.py
+msgid "When a nonprofit near you adds a role asking for a skill you declared. At most two a day, and only if you turned skill alerts on in your profile."
+msgstr "Kapag may idinagdag na tungkulin ang nonprofit malapit sa iyo na humihingi ng kasanayang idineklara mo. Hanggang dalawa bawat araw lamang, at kung naka-on lamang ang mga alerto sa kasanayan sa iyong profile."
+
+#: apps/notify/services.py
+msgid "A notice"
+msgstr "Isang abiso"
+
+#: apps/notify/socialkinds.py
+msgid "Your crew is asked to a social"
+msgstr "Inaanyayahan ang iyong crew sa isang social"
+
+#: apps/notify/socialkinds.py
+msgid "%(business)s hosts a social after %(title)s. %(crew)s is asked: open the day to see when and where, and to answer."
+msgstr "Nagho-host ang %(business)s ng social pagkatapos ng %(title)s. Inaanyayahan ang %(crew)s: buksan ang araw para makita kung kailan at saan, at para sumagot."
+
+#: apps/notify/socialkinds.py
+msgid "A social your crew is asked to"
+msgstr "Social na inaanyayahan ang iyong crew"
+
+#: apps/notify/socialkinds.py
+msgid "When someone in a crew you are in asks the crew to a social after a day you were on."
+msgstr "Kapag may miyembro ng crew na kasama mo na nag-aanyaya sa crew sa isang social pagkatapos ng araw na sumali ka."
+
+#: apps/notify/statuskinds.py
+msgid "Your recent hours already keep you Active. Thank you."
+msgstr "Pinananatili ka nang Active ng iyong mga kamakailang oras. Salamat."
+
+#: apps/notify/statuskinds.py
+msgid "Your Active membership runs until %(day)s"
+msgstr "Magtatagal ang iyong pagiging Active hanggang %(day)s"
+
+#: apps/notify/statuskinds.py
+msgid "Your Active membership ended today"
+msgstr "Natapos ngayong araw ang iyong pagiging Active"
+
+#: apps/notify/statuskinds.py
+msgid "Your %(fruit)s is safe until %(day)s. Eight verified hours bring Active back and keep it. Your hours stay in your history."
+msgstr "Ligtas ang iyong %(fruit)s hanggang %(day)s. Ibabalik at pananatilihin ng walong beripikadong oras ang Active. Mananatili ang iyong mga oras sa iyong kasaysayan."
+
+#: apps/notify/statuskinds.py
+msgid "Your %(fruit)s is safe until %(day)s"
+msgstr "Ligtas ang iyong %(fruit)s hanggang %(day)s"
+
+#: apps/notify/statuskinds.py
+msgid "Your %(fruit)s changes on %(day)s"
+msgstr "Magbabago ang iyong %(fruit)s sa %(day)s"
+
+#: apps/notify/statuskinds.py
+msgid "Your hours stay in your history either way."
+msgstr "Mananatili ang iyong mga oras sa iyong kasaysayan sa alinmang kaso."
+
+#: apps/notify/statuskinds.py
+msgid "Your Active membership"
+msgstr "Ang iyong pagiging Active"
+
+#: apps/notify/statuskinds.py
+msgid "A month before Active ends, and on the day it ends."
+msgstr "Isang buwan bago matapos ang Active, at sa araw ng pagtatapos nito."
+
+#: apps/notify/statuskinds.py
+msgid "Your fruit level"
+msgstr "Ang antas ng iyong prutas"
+
+#: apps/notify/statuskinds.py
+msgid "Six months and one month before your fruit starts to fade, and before each step."
+msgstr "Anim na buwan at isang buwan bago magsimulang kumupas ang iyong prutas, at bago ang bawat hakbang."
+
+#: apps/notify/statuskinds.py
+msgid "%(count)s hour before %(day)s keeps your %(fruit)s."
+msgid_plural "%(count)s hours before %(day)s keeps your %(fruit)s."
+msgstr[0] "%(count)s oras bago ang %(day)s ang magpapanatili sa iyong %(fruit)s."
+msgstr[1] "%(count)s na oras bago ang %(day)s ang magpapanatili sa iyong %(fruit)s."
+
+#: apps/notify/statuskinds.py
+msgid "%(count)s more verified hour before %(day)s keeps you Active. Your hours and your fruit stay yours either way."
+msgid_plural "%(count)s more verified hours before %(day)s keep you Active. Your hours and your fruit stay yours either way."
+msgstr[0] "%(count)s pang beripikadong oras bago ang %(day)s ang magpapanatili sa iyo na Active. Mananatiling sa iyo ang iyong mga oras at prutas sa alinmang kaso."
+msgstr[1] "%(count)s na pang beripikadong oras bago ang %(day)s ang magpapanatili sa iyo na Active. Mananatiling sa iyo ang iyong mga oras at prutas sa alinmang kaso."
+
+#: apps/notify/templates/notify/_notice.html
+msgid "New"
+msgstr "Bago"
+
+#: apps/notify/templates/notify/_notice.html
+msgid "Open"
+msgstr "Buksan"
+
+#: apps/notify/templates/notify/_notice.html
+msgid "Mark as read"
+msgstr "Markahang nabasa na"
+
+#: apps/notify/templates/notify/email/notice.txt
+msgid "Open it:"
+msgstr "Buksan ito:"
+
+#: apps/notify/templates/notify/email/notice.txt
+msgid "You get this email because you have a Better Volunteer account. Choose which notices reach your email (they always stay in the app):"
+msgstr "Natanggap mo ang email na ito dahil mayroon kang account sa Better Volunteer. Piliin kung aling mga abiso ang makararating sa iyong email (palagi silang nananatili sa app):"
+
+#: apps/notify/templates/notify/email/notice.txt
+msgid "Stop these emails with one click:"
+msgstr "Itigil ang mga email na ito sa isang click:"
+
+#: apps/notify/templates/notify/list.html
+msgid "Notices"
+msgstr "Mga abiso"
+
+#: apps/notify/templates/notify/list.html
+msgid "Account"
+msgstr "Account"
+
+#: apps/notify/templates/notify/list.html
+msgid "What happened to your hours, in one place. Some also reach your email: you choose which."
+msgstr "Ang nangyari sa iyong mga oras, sa iisang lugar. May ilan ding nakararating sa iyong email: ikaw ang pumipili kung alin."
+
+#: apps/notify/templates/notify/list.html
+msgid "All read"
+msgstr "Lahat ay nabasa na"
+
+#: apps/notify/templates/notify/list.html
+msgid "Mark all as read"
+msgstr "Markahang nabasa na ang lahat"
+
+#: apps/notify/templates/notify/list.html
+msgid "Email choices"
+msgstr "Mga pagpipilian sa email"
+
+#: apps/notify/templates/notify/list.html
+msgid "No notices yet"
+msgstr "Wala pang abiso"
+
+#: apps/notify/templates/notify/list.html
+msgid "When a nonprofit verifies or declines your hours, it shows here."
+msgstr "Kapag naberipika o tinanggihan ng nonprofit ang iyong mga oras, lalabas ito rito."
+
+#: apps/notify/templates/notify/list.html
+msgid "Go to your hours"
+msgstr "Pumunta sa iyong mga oras"
+
+#: apps/notify/templates/notify/list.html
+msgid "Not read yet: %(count)s"
+msgstr "Hindi pa nababasa: %(count)s"
+
+#: apps/notify/templates/notify/list.html
+msgid "The newest %(count)s are listed. Every notice is in Download my data on your settings page."
+msgstr "Nakalista ang pinakabago na %(count)s. Makikita ang bawat abiso sa I-download ang aking datos sa pahina ng iyong mga setting."
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Settings"
+msgstr "Mga Setting"
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Every notice appears in the app. Choose which ones also come to your email."
+msgstr "Lumalabas sa app ang bawat abiso. Piliin kung alin ang makararating din sa iyong email."
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Notices by email"
+msgstr "Mga abiso sa email"
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Send me an email when"
+msgstr "Magpadala sa akin ng email kapag"
+
+#: apps/notify/templates/notify/preferences.html
+msgid "An email holds the nonprofit's public name, the length and date of your hours and a link. It never holds anyone else's name or contact details, and never a note's text. Sign-in emails are separate and always sent."
+msgstr "Ang email ay naglalaman ng pampublikong pangalan ng nonprofit, haba at petsa ng iyong mga oras, at isang link. Hindi ito naglalaman kailanman ng pangalan o contact details ng iba, at hindi rin ng teksto ng tala. Hiwalay ang mga email sa pag-sign in at palaging ipinadadala."
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Save"
+msgstr "I-save"
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Back to notices"
+msgstr "Bumalik sa mga abiso"
+
+#: apps/notify/views.py
+msgid "Saved. Notices still appear in the app whatever you choose."
+msgstr "Na-save. Lalabas pa rin sa app ang mga abiso anuman ang piliin mo."

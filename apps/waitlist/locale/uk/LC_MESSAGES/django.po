@@ -1,0 +1,274 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/waitlist/forms.py
+msgid "I agree that Better Volunteer keeps these answers and emails me to confirm my place and, later, to tell me when I can join. I can remove my address at any time."
+msgstr "Я погоджуюся, що Better Volunteer зберігає ці відповіді та надсилає мені листи, щоб підтвердити моє місце, а пізніше повідомити, коли я зможу приєднатися. Я можу будь-коли видалити свою адресу."
+
+#: apps/waitlist/forms.py
+msgid "Choose a country"
+msgstr "Оберіть країну"
+
+#: apps/waitlist/forms.py
+msgid "Email address"
+msgstr "Адреса електронної пошти"
+
+#: apps/waitlist/forms.py
+msgid "I am joining as"
+msgstr "Я приєднуюся як"
+
+#: apps/waitlist/forms.py
+msgid "Country"
+msgstr "Країна"
+
+#: apps/waitlist/forms.py
+msgid "Preferred language"
+msgstr "Бажана мова"
+
+#: apps/waitlist/forms.py
+msgid "City (optional)"
+msgstr "Місто (необов'язково)"
+
+#: apps/waitlist/forms.py
+msgid "Organisation name (optional)"
+msgstr "Назва організації (необов'язково)"
+
+#: apps/waitlist/forms.py
+msgid "Register number (optional)"
+msgstr "Реєстраційний номер (необов'язково)"
+
+#: apps/waitlist/forms.py
+msgid "For a nonprofit or business: its number in the official register."
+msgstr "Для некомерційної організації або бізнесу: її номер в офіційному реєстрі."
+
+#: apps/waitlist/forms.py
+msgid "Please tick the box so that we may email you."
+msgstr "Будь ласка, позначте прапорець, щоб ми могли надсилати вам листи."
+
+#: apps/waitlist/forms.py
+msgid "Business name"
+msgstr "Назва бізнесу"
+
+#: apps/waitlist/forms.py
+msgid "What you sell"
+msgstr "Що ви продаєте"
+
+#: apps/waitlist/forms.py
+msgid "Choose a category"
+msgstr "Оберіть категорію"
+
+#: apps/waitlist/forms.py
+msgid "City"
+msgstr "Місто"
+
+#: apps/waitlist/invites.py
+msgid "You can join Better Volunteer now"
+msgstr "Ви можете приєднатися до Better Volunteer уже зараз"
+
+#: apps/waitlist/mail.py
+msgid "Confirm your place on the waiting list"
+msgstr "Підтвердіть своє місце у списку очікування"
+
+#: apps/waitlist/models.py
+msgid "Israel"
+msgstr "Ізраїль"
+
+#: apps/waitlist/models.py
+msgid "United States"
+msgstr "Сполучені Штати"
+
+#: apps/waitlist/models.py
+msgid "Another country"
+msgstr "Інша країна"
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "What we keep"
+msgstr "Що ми зберігаємо"
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "Your email address, your answers above, and when you agreed to the wording."
+msgstr "Вашу адресу електронної пошти, ваші відповіді вище і момент, коли ви погодилися з текстом."
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "No IP address is stored with your entry."
+msgstr "IP-адреса разом із вашим записом не зберігається."
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "You can remove your address at any time."
+msgstr "Ви можете видалити свою адресу будь-коли."
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "We send one email with a link. If you do not confirm within %(days)s days, your entry is deleted."
+msgstr "Ми надсилаємо один лист із посиланням. Якщо ви не підтвердите його протягом %(days)s днів, ваш запис буде видалено."
+
+#: apps/waitlist/templates/waitlist/_offer.html
+msgid "Not invited yet?"
+msgstr "Ще не запрошені?"
+
+#: apps/waitlist/templates/waitlist/_offer.html
+msgid "Join the waiting list"
+msgstr "Приєднатися до списку очікування"
+
+#: apps/waitlist/templates/waitlist/_offer.html
+msgid "Join the waiting list with this address"
+msgstr "Приєднатися до списку очікування з цією адресою"
+
+#: apps/waitlist/templates/waitlist/_partner_form.html
+msgid "Leave this field empty"
+msgstr "Це поле залиште порожнім"
+
+#: apps/waitlist/templates/waitlist/_partner_form.html
+msgid "Become a founding partner"
+msgstr "Стати засновницьким партнером"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "Confirm your place"
+msgstr "Підтвердити своє місце"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "You are on the list"
+msgstr "Ви в списку"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "Back to the home page"
+msgstr "Повернутися на головну сторінку"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "Yes, keep me on the list"
+msgstr "Так, залишити мене в списку"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "If you did not ask for this, close the page: nothing happens until you press the button, and an unconfirmed entry is deleted."
+msgstr "Якщо ви цього не запитували, закрийте сторінку: нічого не відбудеться, доки ви не натиснете кнопку, а непідтверджений запис буде видалено."
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "<strong>%(email)s</strong> is confirmed. We will email you when there is room for you."
+msgstr "<strong>%(email)s</strong> підтверджено. Ми напишемо вам, коли з'явиться місце."
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "Confirm that <strong>%(email)s</strong> should stay on the Better Volunteer waiting list?"
+msgstr "Підтвердити, що <strong>%(email)s</strong> має залишатися в списку очікування Better Volunteer?"
+
+#: apps/waitlist/templates/waitlist/email/confirm.txt
+msgid "You asked to join the Better Volunteer waiting list."
+msgstr "Ви попросили приєднати вас до списку очікування Better Volunteer."
+
+#: apps/waitlist/templates/waitlist/email/confirm.txt
+msgid "Open this link and press the button to confirm your place:"
+msgstr "Відкрийте це посилання і натисніть кнопку, щоб підтвердити своє місце:"
+
+#: apps/waitlist/templates/waitlist/email/confirm.txt
+msgid "If you did not ask for this, ignore this email: an unconfirmed entry is deleted automatically. To remove your address now, go to:"
+msgstr "Якщо ви цього не запитували, проігноруйте цей лист: непідтверджений запис видаляється автоматично. Щоб одразу видалити свою адресу, перейдіть за посиланням:"
+
+#: apps/waitlist/templates/waitlist/email/confirm.txt
+msgid "Better Volunteer"
+msgstr "Better Volunteer"
+
+#: apps/waitlist/templates/waitlist/email/invite.txt
+msgid "You asked to join the Better Volunteer waiting list, and there is now room for you."
+msgstr "Ви просили приєднати вас до списку очікування Better Volunteer, і тепер для вас є місце."
+
+#: apps/waitlist/templates/waitlist/email/invite.txt
+msgid "Open this link to join. It is made for your address only:"
+msgstr "Відкрийте це посилання, щоб приєднатися. Воно створене лише для вашої адреси:"
+
+#: apps/waitlist/templates/waitlist/email/invite.txt
+msgid "The link works for %(days)s days. After that you stay on the waiting list and can be invited again."
+msgstr "Посилання працює %(days)s днів. Після цього ви залишаєтеся в списку очікування і можете бути запрошені знову."
+
+#: apps/waitlist/templates/waitlist/invalid.html
+msgid "Confirmation link"
+msgstr "Посилання для підтвердження"
+
+#: apps/waitlist/templates/waitlist/invalid.html
+msgid "This link no longer works"
+msgstr "Це посилання більше не працює"
+
+#: apps/waitlist/templates/waitlist/invalid.html
+msgid "The entry was removed, or it was not confirmed in time and was deleted. You can join the waiting list again."
+msgstr "Запис видалено або його не підтвердили вчасно, і його видалено. Ви можете знову приєднатися до списку очікування."
+
+#: apps/waitlist/templates/waitlist/invite_expired.html
+msgid "Invitation link"
+msgstr "Посилання-запрошення"
+
+#: apps/waitlist/templates/waitlist/invite_expired.html
+msgid "This invitation link no longer works"
+msgstr "Це посилання-запрошення більше не працює"
+
+#: apps/waitlist/templates/waitlist/invite_expired.html
+msgid "Invitation links work for a limited time. If you are still on the waiting list, you stay on it, and we will invite you again when there is room."
+msgstr "Посилання-запрошення працюють обмежений час. Якщо ви все ще в списку очікування, ви залишаєтеся в ньому, і ми запросимо вас знову, коли з'явиться місце."
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "Join the list"
+msgstr "Приєднатися до списку"
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "Already invited?"
+msgstr "Уже запрошені?"
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "Join Better Volunteer"
+msgstr "Приєднатися до Better Volunteer"
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "We are opening in %(site_country)s a few spots at a time. Leave your email, and we will invite you as soon as there is room."
+msgstr "Ми відкриваємося в %(site_country)s невеликими групами. Залиште свою адресу електронної пошти, і ми запросимо вас, щойно з'явиться місце."
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "%(total)s people are on the list"
+msgstr "У списку вже %(total)s людей"
+
+#: apps/waitlist/templates/waitlist/partner.html
+msgid "Tell us about your business. We will invite you when there is room for you."
+msgstr "Розкажіть нам про свій бізнес. Ми запросимо вас, коли з'явиться місце."
+
+#: apps/waitlist/templates/waitlist/partner.html
+msgid "Back to the business page"
+msgstr "Повернутися на сторінку бізнесу"
+
+#: apps/waitlist/templates/waitlist/remove.html
+msgid "Remove your address"
+msgstr "Видалити свою адресу"
+
+#: apps/waitlist/templates/waitlist/remove.html
+msgid "Type the address you gave. If it is on the waiting list, it is deleted at once. We show the same answer whether it was or not."
+msgstr "Введіть адресу, яку ви вказали. Якщо вона є в списку очікування, її буде видалено одразу. Ми показуємо однакову відповідь незалежно від того, була адреса в списку чи ні."
+
+#: apps/waitlist/templates/waitlist/remove.html
+msgid "Remove my address"
+msgstr "Видалити мою адресу"
+
+#: apps/waitlist/templates/waitlist/removed.html
+msgid "Done"
+msgstr "Готово"
+
+#: apps/waitlist/templates/waitlist/removed.html
+msgid "If that address was on the waiting list, it has been deleted. You will not hear from us about the list."
+msgstr "Якщо ця адреса була в списку очікування, її видалено. Ми більше не надсилатимемо вам листів щодо списку."
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Check your email"
+msgstr "Перевірте свою електронну пошту"
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Thanks! We just sent you one email with a link. Open it and press the button to hold your spot on the list. It usually arrives within minutes, but on busy days it can take a few days. Check your spam folder too."
+msgstr "Дякуємо! Ми щойно надіслали вам один лист із посиланням. Відкрийте його і натисніть кнопку, щоб зберегти ваше місце в списку. Зазвичай він приходить за кілька хвилин, але в дні великого навантаження це може зайняти кілька днів. Перевірте також папку зі спамом."
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Typed the wrong address, or the email never came? Remove the address and join again."
+msgstr "Помилилися адресою або лист не прийшов? Видаліть адресу і приєднайтеся знову."
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Remove an address"
+msgstr "Видалити адресу"
+
+#: apps/waitlist/views.py
+msgid "Too many tries from here. Please wait a few minutes and try again."
+msgstr "Забагато спроб із цього місця. Зачекайте кілька хвилин і спробуйте знову."

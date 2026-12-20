@@ -1,0 +1,366 @@
+#
+msgid ""
+msgstr ""
+"Language: am\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/levels/ladder.py
+msgid "Better Volunteer"
+msgstr "Better Volunteer"
+
+#: apps/levels/ladder.py
+msgid "%(fruit)s level Better Volunteer"
+msgstr "%(fruit)s ደረጃ Better Volunteer"
+
+#: apps/levels/printviews.py
+msgid "Your card was replaced. Print the new one; the old one no longer works."
+msgstr "ካርድዎ ተተክቷል። አዲሱን ያትሙ፤ የድሮው ከእንግዲህ አይሠራም።"
+
+#: apps/levels/templates/levels/_active.html
+msgid "Active"
+msgstr "ንቁ"
+
+#: apps/levels/templates/levels/_active.html
+msgid "Not active"
+msgstr "ንቁ አይደለም"
+
+#: apps/levels/templates/levels/_active.html
+msgid "%(time)s to Active"
+msgstr "እስከ ንቁ ድረስ %(time)s"
+
+#: apps/levels/templates/levels/_badge.html
+msgid "Level %(number)s, %(fruit)s, locked"
+msgstr "ደረጃ %(number)s፣ %(fruit)s፣ ተቆልፏል"
+
+#: apps/levels/templates/levels/_badge.html
+msgid "Level %(number)s, %(fruit)s"
+msgstr "ደረጃ %(number)s፣ %(fruit)s"
+
+#: apps/levels/templates/levels/_badge.html
+msgid "Level %(number)s"
+msgstr "ደረጃ %(number)s"
+
+#: apps/levels/templates/levels/_printface.html
+msgid "QR code of the card"
+msgstr "የካርዱ QR ኮድ"
+
+#: apps/levels/templates/levels/_printface.html
+msgid "Scan with the camera of a team member signed in to Better Volunteer."
+msgstr "በ Better Volunteer ውስጥ በገቡ የቡድን አባል ካሜራ ይቃኙ።"
+
+#: apps/levels/templates/levels/card.html
+msgid "Member card"
+msgstr "የአባል ካርድ"
+
+#: apps/levels/templates/levels/card.html
+msgid "My member card"
+msgstr "የአባልነት ካርዴ"
+
+#: apps/levels/templates/levels/card.html
+msgid "Show this card to a business that thanks volunteers. It proves your level without sharing your email address."
+msgstr "ለበጎ ፈቃደኞች ምስጋና ለሚያቀርብ ንግድ ይህን ካርድ ያሳዩ። ኢሜይል አድራሻዎን ሳያጋሩ ደረጃዎን ያረጋግጣል።"
+
+#: apps/levels/templates/levels/card.html
+msgid "Card"
+msgstr "ካርድ"
+
+#: apps/levels/templates/levels/card.html
+msgid "Card number"
+msgstr "የካርድ ቁጥር"
+
+#: apps/levels/templates/levels/card.html
+msgid "Find a volunteer day"
+msgstr "የበጎ ፈቃደኝነት ቀን ፈልግ"
+
+#: apps/levels/templates/levels/card.html
+msgid "Print my card"
+msgstr "ካርዴን ያትሙ"
+
+#: apps/levels/templates/levels/card.html
+msgid "For a business to check"
+msgstr "ንግዱ እንዲያረጋግጥ"
+
+#: apps/levels/templates/levels/card.html
+msgid "QR code of the card link"
+msgstr "የካርዱ አገናኝ QR ኮድ"
+
+#: apps/levels/templates/levels/card.html
+msgid "Show the code instead"
+msgstr "በምትኩ ኮዱን ያሳዩ"
+
+#: apps/levels/templates/levels/card.html
+msgid "You are Active: you have at least %(hours)s verified hours in the last %(days)s days. A business sees that your card is Active, never your name."
+msgstr "ንቁ ነዎት፦ በመጨረሻዎቹ %(days)s ቀናት ቢያንስ %(hours)s የተረጋገጡ የበጎ ፈቃድ ሰዓቶች አለዎት። ንግዱ ካርድዎ ንቁ መሆኑን ብቻ ያያል፤ ስምዎን በጭራሽ አያይም።"
+
+#: apps/levels/templates/levels/card.html
+msgid "You are not Active yet. %(time)s more of verified volunteering in the last %(days)s days makes you Active. A business sees that your card is not Active, never your name."
+msgstr "ገና ንቁ አይደሉም። በመጨረሻዎቹ %(days)s ቀናት ተጨማሪ %(time)s የተረጋገጠ የበጎ ፈቃድ ሥራ ንቁ ያደርግዎታል። ንግዱ ካርድዎ ንቁ እንዳልሆነ ብቻ ያያል፤ ስምዎን በጭራሽ አያይም።"
+
+#: apps/levels/templates/levels/card.html
+msgid "Until %(time)s, this link shows your level, whether you are Active, and that the card is valid. Open this page again for a new one."
+msgstr "እስከ %(time)s ድረስ ይህ አገናኝ ደረጃዎን፣ ንቁ መሆንዎን እና ካርዱ የሚሠራ መሆኑን ያሳያል። አዲስ ለማግኘት ይህን ገጽ እንደገና ይክፈቱ።"
+
+#: apps/levels/templates/levels/card.html
+msgid "A business can paste this code on its check page at %(page)s/v/."
+msgstr "ንግድ ይህን ኮድ በ%(page)s/v/ ባለው የማረጋገጫ ገጹ ላይ መለጠፍ ይችላል።"
+
+#: apps/levels/templates/levels/card.html
+msgid "Member"
+msgstr "አባል"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Levels"
+msgstr "ደረጃዎች"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Twenty levels, each with its own color and fruit. Your verified volunteer hours carry you up."
+msgstr "ሃያ ደረጃዎች፣ እያንዳንዳቸው የራሳቸው ቀለምና ፍራፍሬ አላቸው። የተረጋገጡ የበጎ ፈቃድ ሰዓቶችዎ ወደ ላይ ያሳድጉዎታል።"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "20 levels, one verified hour at a time"
+msgstr "20 ደረጃዎች፣ በአንድ የተረጋገጠ ሰዓት ግስጋሴ"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Every level has its own color and fruit. Verified hours from every nonprofit you help count toward the next one."
+msgstr "እያንዳንዱ ደረጃ የራሱ ቀለምና ፍራፍሬ አለው። ለሚረዱት ድርጅት ሁሉ የተረጋገጡ ሰዓቶች ወደሚቀጥለው ይቆጠራሉ።"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Join and become a Better Volunteer"
+msgstr "ይቀላቀሉና Better Volunteer ይሁኑ"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Log in"
+msgstr "ይግቡ"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Your level"
+msgstr "ደረጃዎ"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Progress to the next level"
+msgstr "ወደ ቀጣዩ ደረጃ ያለ እድገት"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "You have reached the top level."
+msgstr "ከፍተኛው ደረጃ ላይ ደርሰዋል።"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Show my member card"
+msgstr "የአባል ካርዴን አሳይ"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Level by level"
+msgstr "ደረጃ በደረጃ"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Unlocked"
+msgstr "ተከፍቷል"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Locked"
+msgstr "ተቆልፏል"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "%(time)s verified in all"
+msgstr "በድምሩ የተረጋገጠ %(time)s"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "%(time)s more to reach level %(number)s, %(fruit)s."
+msgstr "ደረጃ %(number)s፣ %(fruit)s ለመድረስ ተጨማሪ %(time)s።"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Everyone who joins is a Better Volunteer. Your first %(time)s of verified volunteering unlocks level 1, %(fruit)s. Levels you have not reached yet show a lock."
+msgstr "የተቀላቀለ ሁሉ Better Volunteer ነው። የመጀመሪያዎ የተረጋገጠ %(time)s የበጎ ፈቃድ ሥራ ደረጃ 1፣ %(fruit)s ይከፍታል። ገና ያልደረሱባቸው ደረጃዎች መቆለፊያ ያሳያሉ።"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Unlocks at %(time)s verified"
+msgstr "በተረጋገጠ %(time)s ይከፈታል"
+
+#: apps/levels/templates/levels/print.html
+msgid "A paper card for when you have no phone. A team member of a nonprofit you have volunteered with can scan it to see your name. Anyone else sees only that it is valid and your level."
+msgstr "ስልክ በማይኖርበት ጊዜ የሚሆን የወረቀት ካርድ። ያገለገሉበት ድርጅት የቡድን አባል ስምዎን ለማየት ሊቃኘው ይችላል። ሌላ ማንም ካርዱ የሚሠራ መሆኑንና ደረጃዎን ብቻ ያያል።"
+
+#: apps/levels/templates/levels/print.html
+msgid "Print options"
+msgstr "የማተሚያ አማራጮች"
+
+#: apps/levels/templates/levels/print.html
+msgid "Credit-card size"
+msgstr "የክሬዲት ካርድ መጠን"
+
+#: apps/levels/templates/levels/print.html
+msgid "Sheet of four (A4 or Letter)"
+msgstr "የአራት ካርድ ሉህ (A4 ወይም Letter)"
+
+#: apps/levels/templates/levels/print.html
+msgid "Print"
+msgstr "አትም"
+
+#: apps/levels/templates/levels/print.html
+msgid "The card never signs anyone in and never shows your hours. If you lose it, replace it below: the old card stops working at once."
+msgstr "ካርዱ ማንንም በጭራሽ አይገባም፤ ሰዓቶችዎንም በጭራሽ አያሳይም። ካጡት ከታች ይተኩት፤ የድሮው ካርድ ወዲያውኑ መሥራት ያቆማል።"
+
+#: apps/levels/templates/levels/print.html
+msgid "Card to print"
+msgstr "የሚታተመው ካርድ"
+
+#: apps/levels/templates/levels/print.html
+msgid "Lost your card?"
+msgstr "ካርድዎን አጥተዋል?"
+
+#: apps/levels/templates/levels/print.html
+msgid "Replace my card"
+msgstr "ካርዴን ተካ"
+
+#: apps/levels/templates/levels/print.html
+msgid "Back to my card"
+msgstr "ወደ ካርዴ ተመለስ"
+
+#: apps/levels/templates/levels/print.html
+msgid "This is card version %(version)s. Replacing it makes a new QR code; the card number stays the same."
+msgstr "ይህ የካርዱ ስሪት %(version)s ነው። መተካቱ አዲስ QR ኮድ ይፈጥራል፤ የካርዱ ቁጥር ግን ይቀራል።"
+
+#: apps/levels/templates/levels/print_check.html
+msgid "Valid card"
+msgstr "ትክክለኛ ካርድ"
+
+#: apps/levels/templates/levels/print_check.html
+msgid "Shown to you because you are on the team of a nonprofit this member has volunteered with."
+msgstr "ይህ የሚታይዎት ይህ አባል ካገለገለበት ድርጅት ቡድን ውስጥ ስለሆኑ ነው።"
+
+#: apps/levels/templates/levels/print_check.html
+msgid "This card was replaced"
+msgstr "ይህ ካርድ ተተክቷል"
+
+#: apps/levels/templates/levels/print_check.html
+msgid "The member has a newer card. Ask them to show it or to print it again."
+msgstr "አባሉ አዲስ ካርድ አለው። እንዲያሳዩ ወይም እንደገና እንዲያትሙ ይጠይቁ።"
+
+#: apps/levels/templates/levels/print_check.html
+msgid "Not a valid card"
+msgstr "ትክክለኛ ካርድ አይደለም"
+
+#: apps/levels/templates/levels/print_check.html
+msgid "This code was not recognised."
+msgstr "ይህ ኮድ አልታወቀም።"
+
+#: apps/levels/templates/levels/verify.html
+msgid "Check a member card"
+msgstr "የአባል ካርድ ያረጋግጡ"
+
+#: apps/levels/templates/levels/verify.html
+msgid "Business check"
+msgstr "የንግድ ማረጋገጫ"
+
+#: apps/levels/templates/levels/verify.html
+msgid "This member is not Active at the moment, so the base member discount does not apply."
+msgstr "ይህ አባል በአሁኑ ጊዜ ንቁ አይደለም፤ ስለዚህ መሠረታዊው የአባል ቅናሽ አይሠራም።"
+
+#: apps/levels/templates/levels/verify.html
+msgid "Only the level and whether the member is Active are shown."
+msgstr "የሚታየው ደረጃውና አባሉ ንቁ መሆን አለመሆኑ ብቻ ነው።"
+
+#: apps/levels/templates/levels/verify.html
+msgid "Expired card"
+msgstr "ጊዜው ያለፈበት ካርድ"
+
+#: apps/levels/templates/levels/verify.html
+msgid "This card link has expired. Ask the member to open their card again and share the new link."
+msgstr "ይህ የካርድ አገናኝ ጊዜው አልፎበታል። አባሉ ካርዱን እንደገና እንዲከፍትና አዲሱን አገናኝ እንዲያጋራ ይጠይቁ።"
+
+#: apps/levels/templates/levels/verify.html
+msgid "This code was not recognised. Check that the whole link or code was copied, or ask the member to open their card again."
+msgstr "ይህ ኮድ አልታወቀም። ሙሉው አገናኝ ወይም ኮድ በትክክል መገልበጡን ያረጋግጡ፣ ወይም አባሉ ካርዱን እንደገና እንዲከፍት ይጠይቁ።"
+
+#: apps/levels/templates/levels/verify.html
+msgid "Card code or link"
+msgstr "የካርድ ኮድ ወይም አገናኝ"
+
+#: apps/levels/templates/levels/verify.html
+msgid "Check the card"
+msgstr "ካርዱን አረጋግጥ"
+
+#: apps/levels/templates/levels/verify.html
+msgid "This check is good until %(time)s"
+msgstr "ይህ ማረጋገጫ እስከ %(time)s ድረስ ይሠራል"
+
+#: data/levels.json
+msgid "Apple"
+msgstr "ፖም"
+
+#: data/levels.json
+msgid "Avocado"
+msgstr "አቮካዶ"
+
+#: data/levels.json
+msgid "Banana"
+msgstr "ሙዝ"
+
+#: data/levels.json
+msgid "Blueberry"
+msgstr "ብሉቤሪ"
+
+#: data/levels.json
+msgid "Cherry"
+msgstr "ቼሪ"
+
+#: data/levels.json
+msgid "Coconut"
+msgstr "ኮኮናት"
+
+#: data/levels.json
+msgid "Grape"
+msgstr "ወይን"
+
+#: data/levels.json
+msgid "Green apple"
+msgstr "አረንጓዴ ፖም"
+
+#: data/levels.json
+msgid "Kiwi"
+msgstr "ኪዊ"
+
+#: data/levels.json
+msgid "Lemon"
+msgstr "ሎሚ"
+
+#: data/levels.json
+msgid "Mango"
+msgstr "ማንጎ"
+
+#: data/levels.json
+msgid "Melon"
+msgstr "ሜሎን"
+
+#: data/levels.json
+msgid "Olive"
+msgstr "የወይራ ፍሬ"
+
+#: data/levels.json
+msgid "Orange"
+msgstr "ብርቱካን"
+
+#: data/levels.json
+msgid "Peach"
+msgstr "ኮክ"
+
+#: data/levels.json
+msgid "Pear"
+msgstr "ዕንቁ"
+
+#: data/levels.json
+msgid "Pineapple"
+msgstr "አናናስ"
+
+#: data/levels.json
+msgid "Strawberry"
+msgstr "እንጆሪ"
+
+#: data/levels.json
+msgid "Tomato"
+msgstr "ቲማቲም"
+
+#: data/levels.json
+msgid "Watermelon"
+msgstr "ሐብሐብ"

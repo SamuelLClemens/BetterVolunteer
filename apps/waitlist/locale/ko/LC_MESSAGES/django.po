@@ -1,0 +1,274 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/waitlist/forms.py
+msgid "I agree that Better Volunteer keeps these answers and emails me to confirm my place and, later, to tell me when I can join. I can remove my address at any time."
+msgstr "Better Volunteer가 이 답변을 보관하고, 자리 확인을 위해, 이후 참여 가능 시점을 알리기 위해 저에게 이메일을 보내는 것에 동의합니다. 언제든지 이메일 주소를 삭제할 수 있습니다."
+
+#: apps/waitlist/forms.py
+msgid "Choose a country"
+msgstr "국가 선택"
+
+#: apps/waitlist/forms.py
+msgid "Email address"
+msgstr "이메일 주소"
+
+#: apps/waitlist/forms.py
+msgid "I am joining as"
+msgstr "가입 유형"
+
+#: apps/waitlist/forms.py
+msgid "Country"
+msgstr "국가"
+
+#: apps/waitlist/forms.py
+msgid "Preferred language"
+msgstr "선호 언어"
+
+#: apps/waitlist/forms.py
+msgid "City (optional)"
+msgstr "도시(선택 사항)"
+
+#: apps/waitlist/forms.py
+msgid "Organisation name (optional)"
+msgstr "단체명(선택 사항)"
+
+#: apps/waitlist/forms.py
+msgid "Register number (optional)"
+msgstr "등록 번호(선택 사항)"
+
+#: apps/waitlist/forms.py
+msgid "For a nonprofit or business: its number in the official register."
+msgstr "비영리 단체 또는 업체인 경우: 공식 등록부에 기재된 등록 번호입니다."
+
+#: apps/waitlist/forms.py
+msgid "Please tick the box so that we may email you."
+msgstr "이메일 발송을 위해 체크 상자를 선택해 주십시오."
+
+#: apps/waitlist/forms.py
+msgid "Business name"
+msgstr "업체명"
+
+#: apps/waitlist/forms.py
+msgid "What you sell"
+msgstr "판매 상품"
+
+#: apps/waitlist/forms.py
+msgid "Choose a category"
+msgstr "분류 선택"
+
+#: apps/waitlist/forms.py
+msgid "City"
+msgstr "도시"
+
+#: apps/waitlist/invites.py
+msgid "You can join Better Volunteer now"
+msgstr "지금 Better Volunteer에 가입하실 수 있습니다"
+
+#: apps/waitlist/mail.py
+msgid "Confirm your place on the waiting list"
+msgstr "대기자 명단 자리 확인"
+
+#: apps/waitlist/models.py
+msgid "Israel"
+msgstr "이스라엘"
+
+#: apps/waitlist/models.py
+msgid "United States"
+msgstr "미국"
+
+#: apps/waitlist/models.py
+msgid "Another country"
+msgstr "기타 국가"
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "What we keep"
+msgstr "보관하는 정보"
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "Your email address, your answers above, and when you agreed to the wording."
+msgstr "이메일 주소, 위의 답변, 그리고 문구에 동의한 시점입니다."
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "No IP address is stored with your entry."
+msgstr "입력 내용과 함께 IP 주소는 저장되지 않습니다."
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "You can remove your address at any time."
+msgstr "언제든지 이메일 주소를 삭제할 수 있습니다."
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "We send one email with a link. If you do not confirm within %(days)s days, your entry is deleted."
+msgstr "링크가 포함된 이메일을 한 번 보내드립니다. %(days)s일 이내에 확인하지 않으면 입력 내용이 삭제됩니다."
+
+#: apps/waitlist/templates/waitlist/_offer.html
+msgid "Not invited yet?"
+msgstr "아직 초대를 받지 못하셨나요?"
+
+#: apps/waitlist/templates/waitlist/_offer.html
+msgid "Join the waiting list"
+msgstr "대기자 명단 등록"
+
+#: apps/waitlist/templates/waitlist/_offer.html
+msgid "Join the waiting list with this address"
+msgstr "이 주소로 대기자 명단에 등록"
+
+#: apps/waitlist/templates/waitlist/_partner_form.html
+msgid "Leave this field empty"
+msgstr "이 칸을 비워 두십시오"
+
+#: apps/waitlist/templates/waitlist/_partner_form.html
+msgid "Become a founding partner"
+msgstr "창립 파트너가 되십시오"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "Confirm your place"
+msgstr "자리 확인"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "You are on the list"
+msgstr "명단에 등록되었습니다"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "Back to the home page"
+msgstr "홈 페이지로 돌아가기"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "Yes, keep me on the list"
+msgstr "예, 명단에 유지해 주십시오"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "If you did not ask for this, close the page: nothing happens until you press the button, and an unconfirmed entry is deleted."
+msgstr "요청하신 적이 없다면 페이지를 닫아 주십시오. 버튼을 누르기 전까지는 아무 일도 일어나지 않으며, 확인되지 않은 입력 내용은 삭제됩니다."
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "<strong>%(email)s</strong> is confirmed. We will email you when there is room for you."
+msgstr "<strong>%(email)s</strong> 주소가 확인되었습니다. 자리가 나면 이메일로 알려 드리겠습니다."
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "Confirm that <strong>%(email)s</strong> should stay on the Better Volunteer waiting list?"
+msgstr "<strong>%(email)s</strong> 주소를 Better Volunteer 대기자 명단에 유지하시겠습니까?"
+
+#: apps/waitlist/templates/waitlist/email/confirm.txt
+msgid "You asked to join the Better Volunteer waiting list."
+msgstr "Better Volunteer 대기자 명단 등록을 요청하셨습니다."
+
+#: apps/waitlist/templates/waitlist/email/confirm.txt
+msgid "Open this link and press the button to confirm your place:"
+msgstr "아래 링크를 열고 버튼을 눌러 자리를 확인해 주십시오:"
+
+#: apps/waitlist/templates/waitlist/email/confirm.txt
+msgid "If you did not ask for this, ignore this email: an unconfirmed entry is deleted automatically. To remove your address now, go to:"
+msgstr "요청하신 적이 없다면 이 이메일을 무시해 주십시오. 확인되지 않은 입력 내용은 자동으로 삭제됩니다. 지금 이메일 주소를 삭제하려면 다음으로 이동해 주십시오:"
+
+#: apps/waitlist/templates/waitlist/email/confirm.txt
+msgid "Better Volunteer"
+msgstr "Better Volunteer"
+
+#: apps/waitlist/templates/waitlist/email/invite.txt
+msgid "You asked to join the Better Volunteer waiting list, and there is now room for you."
+msgstr "Better Volunteer 대기자 명단 등록을 요청하셨으며, 이제 자리가 생겼습니다."
+
+#: apps/waitlist/templates/waitlist/email/invite.txt
+msgid "Open this link to join. It is made for your address only:"
+msgstr "아래 링크를 열어 가입해 주십시오. 이 링크는 회원님의 주소에만 해당합니다:"
+
+#: apps/waitlist/templates/waitlist/email/invite.txt
+msgid "The link works for %(days)s days. After that you stay on the waiting list and can be invited again."
+msgstr "이 링크는 %(days)s일 동안 유효합니다. 그 이후에도 대기자 명단에 남아 있으며 다시 초대받으실 수 있습니다."
+
+#: apps/waitlist/templates/waitlist/invalid.html
+msgid "Confirmation link"
+msgstr "확인 링크"
+
+#: apps/waitlist/templates/waitlist/invalid.html
+msgid "This link no longer works"
+msgstr "이 링크는 더 이상 작동하지 않습니다"
+
+#: apps/waitlist/templates/waitlist/invalid.html
+msgid "The entry was removed, or it was not confirmed in time and was deleted. You can join the waiting list again."
+msgstr "입력 내용이 삭제되었거나 제때 확인되지 않아 삭제되었습니다. 다시 대기자 명단에 등록하실 수 있습니다."
+
+#: apps/waitlist/templates/waitlist/invite_expired.html
+msgid "Invitation link"
+msgstr "초대 링크"
+
+#: apps/waitlist/templates/waitlist/invite_expired.html
+msgid "This invitation link no longer works"
+msgstr "이 초대 링크는 더 이상 작동하지 않습니다"
+
+#: apps/waitlist/templates/waitlist/invite_expired.html
+msgid "Invitation links work for a limited time. If you are still on the waiting list, you stay on it, and we will invite you again when there is room."
+msgstr "초대 링크는 제한된 기간 동안만 유효합니다. 아직 대기자 명단에 있다면 그대로 남아 있으며, 자리가 나면 다시 초대해 드리겠습니다."
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "Join the list"
+msgstr "명단에 등록"
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "Already invited?"
+msgstr "이미 초대를 받으셨나요?"
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "Join Better Volunteer"
+msgstr "Better Volunteer 가입"
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "We are opening in %(site_country)s a few spots at a time. Leave your email, and we will invite you as soon as there is room."
+msgstr "%(site_country)s에서는 한 번에 몇 자리씩 열고 있습니다. 이메일을 남겨 주시면 자리가 나는 즉시 초대해 드리겠습니다."
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "%(total)s people are on the list"
+msgstr "명단에 %(total)s명이 등록되어 있습니다"
+
+#: apps/waitlist/templates/waitlist/partner.html
+msgid "Tell us about your business. We will invite you when there is room for you."
+msgstr "업체에 대해 알려 주십시오. 자리가 나면 초대해 드리겠습니다."
+
+#: apps/waitlist/templates/waitlist/partner.html
+msgid "Back to the business page"
+msgstr "업체 페이지로 돌아가기"
+
+#: apps/waitlist/templates/waitlist/remove.html
+msgid "Remove your address"
+msgstr "이메일 주소 삭제"
+
+#: apps/waitlist/templates/waitlist/remove.html
+msgid "Type the address you gave. If it is on the waiting list, it is deleted at once. We show the same answer whether it was or not."
+msgstr "등록하셨던 주소를 입력해 주십시오. 대기자 명단에 있다면 즉시 삭제됩니다. 등록 여부와 관계없이 같은 안내가 표시됩니다."
+
+#: apps/waitlist/templates/waitlist/remove.html
+msgid "Remove my address"
+msgstr "내 주소 삭제"
+
+#: apps/waitlist/templates/waitlist/removed.html
+msgid "Done"
+msgstr "완료"
+
+#: apps/waitlist/templates/waitlist/removed.html
+msgid "If that address was on the waiting list, it has been deleted. You will not hear from us about the list."
+msgstr "해당 주소가 대기자 명단에 있었다면 삭제되었습니다. 명단과 관련된 연락은 드리지 않습니다."
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Check your email"
+msgstr "이메일을 확인해 주십시오"
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Thanks! We just sent you one email with a link. Open it and press the button to hold your spot on the list. It usually arrives within minutes, but on busy days it can take a few days. Check your spam folder too."
+msgstr "감사합니다! 방금 링크가 포함된 이메일을 한 통 보내드렸습니다. 이메일을 열고 버튼을 눌러 명단에서 자리를 확보해 주십시오. 보통 몇 분 안에 도착하지만, 바쁜 날에는 며칠이 걸릴 수 있습니다. 스팸 폴더도 확인해 주십시오."
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Typed the wrong address, or the email never came? Remove the address and join again."
+msgstr "주소를 잘못 입력하셨거나 이메일이 오지 않았나요? 주소를 삭제한 후 다시 등록해 주십시오."
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Remove an address"
+msgstr "주소 삭제"
+
+#: apps/waitlist/views.py
+msgid "Too many tries from here. Please wait a few minutes and try again."
+msgstr "이곳에서의 시도 횟수가 너무 많습니다. 몇 분 후에 다시 시도해 주십시오."

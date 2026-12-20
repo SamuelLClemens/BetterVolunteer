@@ -1,0 +1,536 @@
+#
+msgid ""
+msgstr ""
+"Language: tl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/gethelp/forms.py
+msgid "What it helps with"
+msgstr "Ano ang tinutulungan nito"
+
+#: apps/gethelp/forms.py
+msgid "Name of the service"
+msgstr "Pangalan ng serbisyo"
+
+#: apps/gethelp/forms.py
+msgid "For example: Weekly food pantry."
+msgstr "Halimbawa: Lingguhang food pantry."
+
+#: apps/gethelp/forms.py
+msgid "What it offers"
+msgstr "Ano ang inaalok nito"
+
+#: apps/gethelp/forms.py
+msgid "Two or three plain sentences."
+msgstr "Dalawa o tatlong simpleng pangungusap."
+
+#: apps/gethelp/forms.py
+msgid "Who can use it"
+msgstr "Sino ang maaaring gumamit nito"
+
+#: apps/gethelp/forms.py
+msgid "For example: Anyone who lives in the county."
+msgstr "Halimbawa: Sinumang nakatira sa county."
+
+#: apps/gethelp/forms.py
+msgid "Languages the service is offered in"
+msgstr "Mga wikang inaalok ng serbisyo"
+
+#: apps/gethelp/forms.py
+msgid "Accessibility"
+msgstr "Accessibility"
+
+#: apps/gethelp/forms.py
+msgid "Phone number"
+msgstr "Numero ng telepono"
+
+#: apps/gethelp/forms.py
+msgid "With the area code."
+msgstr "Kasama ang area code."
+
+#: apps/gethelp/forms.py
+msgid "Email address"
+msgstr "Address ng email"
+
+#: apps/gethelp/forms.py
+msgid "Web page of the service"
+msgstr "Web page ng serbisyo"
+
+#: apps/gethelp/forms.py
+msgid "Starts with https://"
+msgstr "Nagsisimula sa https://"
+
+#: apps/gethelp/forms.py
+msgid "Hours and how to come"
+msgstr "Mga oras at paano pumunta"
+
+#: apps/gethelp/forms.py
+msgid "A few words, for example: Tuesdays 9 to 12, no appointment."
+msgstr "Ilang salita, halimbawa: Martes 9 hanggang 12, walang appointment."
+
+#: apps/gethelp/forms.py
+msgid "Choose one"
+msgstr "Pumili ng isa"
+
+#: apps/gethelp/listing.py
+msgid "From the nonprofit's public sources, not checked by Better Volunteer."
+msgstr "Mula sa pampublikong pinagmulan ng nonprofit, hindi sinuri ng Better Volunteer."
+
+#: apps/gethelp/listing.py
+msgid "Listed by the nonprofit, not checked by Better Volunteer."
+msgstr "Nakalista ng nonprofit, hindi sinuri ng Better Volunteer."
+
+#: apps/gethelp/listing.py
+msgid "Not updated for a long time. Check before you go."
+msgstr "Hindi na na-update nang matagal. Pakisuri muna bago pumunta."
+
+#: apps/gethelp/manageviews.py
+msgid "Your service is saved."
+msgstr "Na-save na ang iyong serbisyo."
+
+#: apps/gethelp/manageviews.py
+msgid "The service was removed."
+msgstr "Inalis ang serbisyo."
+
+#: apps/gethelp/models.py
+msgid "Listed by the nonprofit"
+msgstr "Nakalista ng nonprofit"
+
+#: apps/gethelp/models.py
+msgid "From its public sources"
+msgstr "Mula sa mga pampublikong pinagmulan nito"
+
+#: apps/gethelp/models.py
+msgid "Use a need from the list in data/gethelp.json."
+msgstr "Gumamit ng pangangailangang nasa listahan sa data/gethelp.json."
+
+#: apps/gethelp/models.py
+msgid "Use only the language keys of data/gethelp.json."
+msgstr "Gamitin lamang ang mga language key ng data/gethelp.json."
+
+#: apps/gethelp/models.py
+msgid "Use only the accessibility keys of data/gethelp.json."
+msgstr "Gamitin lamang ang mga accessibility key ng data/gethelp.json."
+
+#: apps/gethelp/models.py
+msgid "Add the address of the public source."
+msgstr "Idagdag ang address ng pampublikong pinagmulan."
+
+#: apps/gethelp/services.py
+msgid "Use at most %(n)s characters."
+msgstr "Gumamit ng hanggang %(n)s karakter."
+
+#: apps/gethelp/services.py
+msgid "Choose what the service helps with."
+msgstr "Piliin kung ano ang maitutulong ng serbisyo."
+
+#: apps/gethelp/services.py
+msgid "Give the service a name."
+msgstr "Bigyan ng pangalan ang serbisyo."
+
+#: apps/gethelp/services.py
+msgid "Say what the service offers."
+msgstr "Sabihin kung ano ang iniaalok ng serbisyo."
+
+#: apps/gethelp/services.py
+msgid "Choose languages from the list."
+msgstr "Pumili ng mga wika mula sa listahan."
+
+#: apps/gethelp/services.py
+msgid "Choose accessibility marks from the list."
+msgstr "Pumili ng mga marka ng accessibility mula sa listahan."
+
+#: apps/gethelp/services.py
+msgid "Write a full phone number, with the area code."
+msgstr "Isulat ang buong numero ng telepono, kasama ang area code."
+
+#: apps/gethelp/services.py
+msgid "Write an email address that a person reads."
+msgstr "Isulat ang email address na binabasa ng tao."
+
+#: apps/gethelp/services.py
+msgid "Write the address of a web page, for example https://example.org/help"
+msgstr "Isulat ang address ng web page, halimbawa https://example.org/help"
+
+#: apps/gethelp/services.py
+msgid "Add at least one way to reach you: a phone number, an email address, a web page or a few words."
+msgstr "Magdagdag ng kahit isang paraan para maabot ka: numero ng telepono, email address, web page, o ilang salita."
+
+#: apps/gethelp/services.py
+msgid "Services cannot be listed on this page."
+msgstr "Hindi maaaring ilista ang mga serbisyo sa pahinang ito."
+
+#: apps/gethelp/services.py
+msgid "You can list services once your nonprofit is approved."
+msgstr "Maaari kang maglista ng mga serbisyo kapag naaprubahan na ang iyong nonprofit."
+
+#: apps/gethelp/services.py
+msgid "Only an owner or an admin can change the services."
+msgstr "Tanging may-ari o admin lamang ang maaaring magpalit ng mga serbisyo."
+
+#: apps/gethelp/services.py
+msgid "You already list a service with this name."
+msgstr "Mayroon ka nang nakalistang serbisyo na may ganitong pangalan."
+
+#: apps/gethelp/services.py
+msgid "You can list up to %(n)s services. Remove one to add another."
+msgstr "Maaari kang maglista ng hanggang %(n)s serbisyo. Mag-alis muna ng isa para makapagdagdag ng iba."
+
+#: apps/gethelp/services.py
+msgid "That service is not on your list."
+msgstr "Wala sa iyong listahan ang serbisyong iyon."
+
+#: apps/gethelp/templates/gethelp/_crisis.html
+msgid "In a crisis, talk to someone now"
+msgstr "Sa krisis, makipag-usap sa isang tao ngayon"
+
+#: apps/gethelp/templates/gethelp/_crisis.html
+msgid "If someone is in immediate danger, call your local emergency number."
+msgstr "Kung may taong nasa agarang panganib, tumawag sa lokal na emergency number."
+
+#: apps/gethelp/templates/gethelp/_dash_link.html
+msgid "List your services"
+msgstr "Ilista ang iyong mga serbisyo"
+
+#: apps/gethelp/templates/gethelp/_dash_link.html
+msgid "Services you list: %(total)s"
+msgstr "Mga serbisyong nakalista mo: %(total)s"
+
+#: apps/gethelp/templates/gethelp/_footer_link.html
+msgid "Get help"
+msgstr "Humingi ng tulong"
+
+#: apps/gethelp/templates/gethelp/_listing.html
+msgid "Languages"
+msgstr "Mga wika"
+
+#: apps/gethelp/templates/gethelp/_listing.html
+msgid "How to reach them"
+msgstr "Paano sila maaabot"
+
+#: apps/gethelp/templates/gethelp/_listing.html
+msgid "Source"
+msgstr "Pinagmulan"
+
+#: apps/gethelp/templates/gethelp/_listing.html
+msgid "Last updated %(day)s."
+msgstr "Huling na-update noong %(day)s."
+
+#: apps/gethelp/templates/gethelp/_services.html
+msgid "Services"
+msgstr "Mga serbisyo"
+
+#: apps/gethelp/templates/gethelp/_services.html
+msgid "This nonprofit lists these in its own words. Better Volunteer does not check them, so call before you go."
+msgstr "Inilista ito ng nonprofit na ito sa sarili nitong mga salita. Hindi ito sinusuri ng Better Volunteer, kaya tumawag muna bago pumunta."
+
+#: apps/gethelp/templates/gethelp/_services.html
+msgid "Look for other help near you"
+msgstr "Maghanap ng iba pang tulong malapit sa iyo"
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "Change a service"
+msgstr "Palitan ang isang serbisyo"
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "List a service"
+msgstr "Ilista ang isang serbisyo"
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "Back to your services"
+msgstr "Bumalik sa iyong mga serbisyo"
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "Write only what you want the public to read, in your own words. Never type a confidential address, such as a shelter's: say how people reach you instead."
+msgstr "Isulat lamang ang nais mong mabasa ng publiko, sa sarili mong mga salita. Huwag kailanman i-type ang kumpidensyal na address, gaya ng sa shelter: sabihin na lamang kung paano ka maaabot ng mga tao."
+
+#: apps/gethelp/templates/gethelp/form.html
+msgid "Save"
+msgstr "I-save"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Services you list"
+msgstr "Mga serbisyong nakalista mo"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Back to the dashboard"
+msgstr "Bumalik sa dashboard"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "See how your public page looks"
+msgstr "Tingnan kung paano lumilitaw ang iyong pampublikong pahina"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "People read these on your public page. Write them in your own words: Better Volunteer does not check them and says so beside each one."
+msgstr "Binabasa ng mga tao ang mga ito sa iyong pampublikong pahina. Isulat ang mga ito sa sarili mong mga salita: hindi ito sinusuri ng Better Volunteer, at sinasabi namin ito sa tabi ng bawat isa."
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "They also appear in the Get help search."
+msgstr "Lumalabas din ang mga ito sa paghahanap ng Get help."
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Staff copied this from your public sources. Change it to make it your own words."
+msgstr "Kinopya ng staff ito mula sa inyong mga pampublikong pinagmulan. Palitan ito para maging sarili ninyong mga salita."
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Staff hid it: the public does not see it."
+msgstr "Itinago ito ng staff: hindi ito nakikita ng publiko."
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Change"
+msgstr "Baguhin"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Remove"
+msgstr "Alisin"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "No service is listed yet"
+msgstr "Wala pang nakalistang serbisyo"
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Say what your nonprofit offers, who can use it and how to reach you."
+msgstr "Sabihin kung ano ang iniaalok ng inyong nonprofit, sino ang maaaring gumamit nito, at kung paano kayo maaabot."
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "Only owners and admins can change the services."
+msgstr "Tanging mga may-ari at admin lamang ang maaaring magpalit ng mga serbisyo."
+
+#: apps/gethelp/templates/gethelp/manage.html
+msgid "You can list up to %(limit)s services."
+msgstr "Maaari kang maglista ng hanggang %(limit)s serbisyo."
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Services that nonprofits list near you: food, housing, health care, legal help and more. Call before you go."
+msgstr "Mga serbisyong inilista ng mga nonprofit malapit sa iyo: pagkain, tirahan, pangangalagang pangkalusugan, tulong legal, at iba pa. Tumawag muna bago pumunta."
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Find services that nonprofits list near you. They write their own listings and Better Volunteer does not check them, so call before you go."
+msgstr "Maghanap ng mga serbisyong inilista ng mga nonprofit malapit sa iyo. Sila ang sumusulat ng kanilang listahan at hindi ito sinusuri ng Better Volunteer, kaya tumawag muna bago pumunta."
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "What do you need help with?"
+msgstr "Ano ang kailangan mo ng tulong?"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Anything"
+msgstr "Kahit ano"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Where?"
+msgstr "Saan?"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "All areas"
+msgstr "Lahat ng lugar"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Language and accessibility"
+msgstr "Wika at accessibility"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Language"
+msgstr "Wika"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Any language"
+msgstr "Anumang wika"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Show services"
+msgstr "Ipakita ang mga serbisyo"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Other places"
+msgstr "Ibang lugar"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "No service is listed for this yet"
+msgstr "Wala pang nakalistang serbisyo para dito"
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Try another need or area, or leave the language and accessibility open."
+msgstr "Subukan ang ibang pangangailangan o lugar, o iwanang bukas ang wika at accessibility."
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Choose what you need to see the services nonprofits list near you."
+msgstr "Piliin kung ano ang kailangan mo para makita ang mga serbisyong inilista ng mga nonprofit malapit sa iyo."
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "%(total)s service is listed."
+msgid_plural "%(total)s services are listed."
+msgstr[0] "May %(total)s serbisyong nakalista."
+msgstr[1] "May %(total)s serbisyong nakalista."
+
+#: apps/gethelp/templates/gethelp/search.html
+msgid "Showing the first %(shown)s. Choose a need, an area or a language to narrow the list."
+msgstr "Ipinapakita ang unang %(shown)s. Pumili ng pangangailangan, lugar, o wika para paliitin ang listahan."
+
+#: data/gethelp.json
+msgid "Food"
+msgstr "Pagkain"
+
+#: data/gethelp.json
+msgid "Housing and shelter"
+msgstr "Tirahan at shelter"
+
+#: data/gethelp.json
+msgid "Health care"
+msgstr "Pangangalagang pangkalusugan"
+
+#: data/gethelp.json
+msgid "Mental health and counselling"
+msgstr "Kalusugang pangkaisipan at pagpapayo"
+
+#: data/gethelp.json
+msgid "Legal help"
+msgstr "Tulong legal"
+
+#: data/gethelp.json
+msgid "Money, bills and benefits"
+msgstr "Pera, bayarin, at benepisyo"
+
+#: data/gethelp.json
+msgid "Jobs and training"
+msgstr "Trabaho at pagsasanay"
+
+#: data/gethelp.json
+msgid "Children and families"
+msgstr "Mga bata at pamilya"
+
+#: data/gethelp.json
+msgid "Older adults"
+msgstr "Mga nakatatanda"
+
+#: data/gethelp.json
+msgid "Disability support"
+msgstr "Suporta para sa may kapansanan"
+
+#: data/gethelp.json
+msgid "Newcomers and refugees"
+msgstr "Mga bagong dating at refugee"
+
+#: data/gethelp.json
+msgid "Safety and abuse"
+msgstr "Kaligtasan at pang-aabuso"
+
+#: data/gethelp.json
+msgid "Learning and school help"
+msgstr "Tulong sa pag-aaral at paaralan"
+
+#: data/gethelp.json
+msgid "Clothing and household items"
+msgstr "Damit at mga gamit sa bahay"
+
+#: data/gethelp.json
+msgid "English"
+msgstr "Ingles"
+
+#: data/gethelp.json
+msgid "Spanish"
+msgstr "Espanyol"
+
+#: data/gethelp.json
+msgid "Hebrew"
+msgstr "Hebreo"
+
+#: data/gethelp.json
+msgid "Arabic"
+msgstr "Arabe"
+
+#: data/gethelp.json
+msgid "Russian"
+msgstr "Ruso"
+
+#: data/gethelp.json
+msgid "French"
+msgstr "Pranses"
+
+#: data/gethelp.json
+msgid "Portuguese"
+msgstr "Portuges"
+
+#: data/gethelp.json
+msgid "Chinese"
+msgstr "Tsino"
+
+#: data/gethelp.json
+msgid "Hindi"
+msgstr "Hindi"
+
+#: data/gethelp.json
+msgid "Vietnamese"
+msgstr "Biyetnames"
+
+#: data/gethelp.json
+msgid "Korean"
+msgstr "Koreano"
+
+#: data/gethelp.json
+msgid "Tagalog"
+msgstr "Tagalog"
+
+#: data/gethelp.json
+msgid "Haitian Creole"
+msgstr "Haitian Creole"
+
+#: data/gethelp.json
+msgid "Amharic"
+msgstr "Amharic"
+
+#: data/gethelp.json
+msgid "Ukrainian"
+msgstr "Ukrainian"
+
+#: data/gethelp.json
+msgid "Yiddish"
+msgstr "Yiddish"
+
+#: data/gethelp.json
+msgid "Wheelchair accessible"
+msgstr "Accessible sa wheelchair"
+
+#: data/gethelp.json
+msgid "Sign language"
+msgstr "Wikang senyas"
+
+#: data/gethelp.json
+msgid "Interpreter on request"
+msgstr "Interpreter kapag hiniling"
+
+#: data/gethelp.json
+msgid "Large print or braille"
+msgstr "Malaking print o braille"
+
+#: data/gethelp.json
+msgid "Hearing loop"
+msgstr "Hearing loop"
+
+#: data/gethelp.json
+msgid "Quiet or low-sensory space"
+msgstr "Tahimik o mababang-pandama na espasyo"
+
+#: data/gethelp.json
+msgid "By phone or online"
+msgstr "Sa telepono o online"
+
+#: data/gethelp.json
+msgid "Near public transport"
+msgstr "Malapit sa pampublikong transportasyon"
+
+#: data/gethelp.json
+msgid "988 Suicide & Crisis Lifeline"
+msgstr "988 Suicide & Crisis Lifeline"
+
+#: data/gethelp.json
+msgid "Call or text 988 for support in a crisis."
+msgstr "Tumawag o mag-text sa 988 para sa suporta sa krisis."
+
+#: data/gethelp.json
+msgid "ERAN, emotional first aid"
+msgstr "ERAN, unang lunas sa emosyon"
+
+#: data/gethelp.json
+msgid "Call 1201 for emotional support in a crisis."
+msgstr "Tumawag sa 1201 para sa suporta sa emosyon sa krisis."

@@ -1,0 +1,748 @@
+#
+msgid ""
+msgstr ""
+"Language: tl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/company/dayviews.py
+msgid "Accepted. Their colleagues sign up on the day's page like anyone."
+msgstr "Tinanggap. Magpapatala ang kanilang mga katrabaho sa pahina ng araw gaya ng sinumang tao."
+
+#: apps/company/dayviews.py
+msgid "Declined."
+msgstr "Tinanggihan."
+
+#: apps/company/domains.py
+msgid "Only an owner or admin of an approved business can claim a domain."
+msgstr "Maaari lamang mag-claim ng domain ang owner o admin ng isang naaprubahang negosyo."
+
+#: apps/company/domains.py
+msgid "Type your company's domain, for example acme.com."
+msgstr "I-type ang domain ng inyong kumpanya, halimbawa acme.com."
+
+#: apps/company/domains.py
+msgid "That is an email provider or a shared name, not one company's domain. Type your company's own domain."
+msgstr "Iyan ay provider ng email o pangalang ginagamit ng marami, hindi domain ng isang kumpanya. I-type ang sariling domain ng inyong kumpanya."
+
+#: apps/company/domains.py
+msgid "A business may claim at most %(count)d domains. Remove one first."
+msgstr "Hanggang %(count)d domain lamang ang maaaring i-claim ng isang negosyo. Alisin muna ang isa."
+
+#: apps/company/domains.py
+msgid "That domain is already claimed by a business."
+msgstr "Na-claim na ng isang negosyo ang domain na iyon."
+
+#: apps/company/domains.py
+msgid "Only an owner or admin of an approved business can remove a domain."
+msgstr "Maaari lamang alisin ang domain ng owner o admin ng isang naaprubahang negosyo."
+
+#: apps/company/goals.py
+msgid "Only an owner or admin of an approved business can change this."
+msgstr "Maaari lamang baguhin ito ng owner o admin ng isang naaprubahang negosyo."
+
+#: apps/company/goals.py
+msgid "Type a whole number of hours from 0 to %(most)d."
+msgstr "I-type ang buong bilang ng oras mula 0 hanggang %(most)d."
+
+#: apps/company/goals.py
+msgid "Only an owner or admin of an approved business can set a challenge."
+msgstr "Maaari lamang magtakda ng hamon ang owner o admin ng isang naaprubahang negosyo."
+
+#: apps/company/goals.py
+msgid "Give the challenge a name of 3 to %(most)d letters."
+msgstr "Bigyan ng pangalan ang hamon na may 3 hanggang %(most)d letra."
+
+#: apps/company/goals.py
+msgid "Type the goal as a whole number of hours."
+msgstr "I-type ang layunin bilang buong bilang ng oras."
+
+#: apps/company/goals.py
+msgid "Choose a first and a last date."
+msgstr "Pumili ng unang petsa at huling petsa."
+
+#: apps/company/goals.py
+msgid "The last date comes before the first."
+msgstr "Nauna ang huling petsa sa una."
+
+#: apps/company/goals.py
+msgid "A challenge lasts at most %(days)d days."
+msgstr "Hanggang %(days)d araw lamang ang tagal ng isang hamon."
+
+#: apps/company/goals.py
+msgid "Remove or wait out a running challenge before starting another."
+msgstr "Alisin o hintayin matapos ang tumatakbong hamon bago magsimula ng isa pa."
+
+#: apps/company/goals.py
+msgid "Only an owner or admin of an approved business can remove a challenge."
+msgstr "Maaari lamang alisin ang hamon ng owner o admin ng isang naaprubahang negosyo."
+
+#: apps/company/grantlines.py
+msgid "Company volunteer grants"
+msgstr "Mga grant sa pagboboluntaryo ng kumpanya"
+
+#: apps/company/grantlines.py
+msgid "Company"
+msgstr "Kumpanya"
+
+#: apps/company/grantlines.py
+msgid "Pledged for one verified hour"
+msgstr "Ipinangakong halaga para sa isang na-verify na oras"
+
+#: apps/company/grantlines.py
+msgid "Colleagues"
+msgstr "Mga katrabaho"
+
+#: apps/company/grantlines.py
+msgid "Hours"
+msgstr "Mga oras"
+
+#: apps/company/grantlines.py
+msgid "Pledged amount"
+msgstr "Ipinangakong halaga"
+
+#: apps/company/grants.py
+msgid "Only an owner or admin of an approved business can pledge a grant."
+msgstr "Maaari lamang mangako ng grant ang owner o admin ng isang naaprubahang negosyo."
+
+#: apps/company/grants.py
+msgid "Volunteer grants are not available for your country yet."
+msgstr "Hindi pa available ang mga grant sa pagboboluntaryo para sa inyong bansa."
+
+#: apps/company/grants.py
+msgid "Type an amount for one hour, for example 15 or 7.50."
+msgstr "I-type ang halaga para sa isang oras, halimbawa 15 o 7.50."
+
+#: apps/company/grants.py
+msgid "The amount for one hour must be more than nothing and at most %(most)s."
+msgstr "Ang halaga para sa isang oras ay dapat higit sa wala at hanggang %(most)s."
+
+#: apps/company/grants.py
+msgid "The pledge was changed at the same moment. Reload and look."
+msgstr "Nabago ang pangako sa parehong sandali. I-reload at tingnan."
+
+#: apps/company/grants.py
+msgid "Only an owner or admin of an approved business can end a pledge."
+msgstr "Maaari lamang tapusin ang pangako ng owner o admin ng isang naaprubahang negosyo."
+
+#: apps/company/join.py
+msgid "You are already on another business's volunteering team. Leave it first."
+msgstr "Miyembro na kayo ng koponan ng pagboboluntaryo ng ibang negosyo. Umalis muna doon."
+
+#: apps/company/join.py
+msgid "This business has no work email domain that staff have checked yet."
+msgstr "Wala pang domain ng email sa trabaho ng negosyong ito na nasuri na ng kawani."
+
+#: apps/company/join.py
+msgid "Confirm your work address for %(name)s's volunteering team"
+msgstr "Kumpirmahin ang inyong work address para sa koponan ng pagboboluntaryo ng %(name)s"
+
+#: apps/company/join.py
+msgid "Type your work email address, for example name@acme.com."
+msgstr "I-type ang inyong work email address, halimbawa name@acme.com."
+
+#: apps/company/join.py
+msgid "Use your work address: it must end in one of %(domains)s."
+msgstr "Gamitin ang inyong work address: dapat itong magtapos sa isa sa %(domains)s."
+
+#: apps/company/join.py
+msgid "Too many links were asked for today. Try again tomorrow."
+msgstr "Napakaraming link ang hiniling ngayong araw. Subukan muli bukas."
+
+#: apps/company/join.py
+msgid "The email could not be sent. Try again in a little while."
+msgstr "Hindi naipadala ang email. Subukan muli sa ilang sandali."
+
+#: apps/company/join.py
+msgid "This link has expired or is not valid. Ask for a new one."
+msgstr "Nag-expire na ang link na ito o hindi ito wasto. Humiling ng bago."
+
+#: apps/company/join.py
+msgid "This link was made for another account. Sign in to the account that asked for it."
+msgstr "Ginawa ang link na ito para sa ibang account. Mag-sign in sa account na humiling nito."
+
+#: apps/company/join.py
+msgid "This business no longer accepts joins by that domain."
+msgstr "Hindi na tumatanggap ng pagsali sa pamamagitan ng domain na iyon ang negosyong ito."
+
+#: apps/company/joinviews.py
+msgid "You joined the team. Nothing is shared yet: choose below whether your verified hours count."
+msgstr "Sumali na kayo sa koponan. Wala pang ibinabahagi: pumili sa ibaba kung mabibilang ang inyong na-verify na oras."
+
+#: apps/company/joinviews.py
+msgid "You left the team. Nothing about you is kept with it."
+msgstr "Umalis na kayo sa koponan. Walang itinatago tungkol sa inyo kasama nito."
+
+#: apps/company/joinviews.py
+msgid "Your hours now count in the team's figures."
+msgstr "Mabibilang na ngayon ang inyong mga oras sa mga numero ng koponan."
+
+#: apps/company/joinviews.py
+msgid "Your hours no longer count. Nothing of yours shows in the team's figures."
+msgstr "Hindi na mabibilang ang inyong mga oras. Walang makikita tungkol sa inyo sa mga numero ng koponan."
+
+#: apps/company/manageviews.py
+msgid "The domain was added. Staff check it before colleagues can join by it."
+msgstr "Naidagdag ang domain. Sinusuri ito ng kawani bago makasali ang mga katrabaho sa pamamagitan nito."
+
+#: apps/company/manageviews.py
+msgid "The domain was removed."
+msgstr "Naalis ang domain."
+
+#: apps/company/manageviews.py
+msgid "Your paid volunteer hours are saved."
+msgstr "Na-save ang inyong mga oras ng bayad na pagboboluntaryo."
+
+#: apps/company/manageviews.py
+msgid "The challenge was added."
+msgstr "Naidagdag ang hamon."
+
+#: apps/company/manageviews.py
+msgid "The challenge was removed."
+msgstr "Naalis ang hamon."
+
+#: apps/company/manageviews.py
+msgid "Your pledge is saved. You pay the nonprofits yourself: the site moves no money."
+msgstr "Na-save ang inyong pangako. Kayo ang nagbabayad sa mga nonprofit: hindi gumagalaw ang pera sa site."
+
+#: apps/company/manageviews.py
+msgid "Your pledge has ended. Hours worked from tomorrow are not covered."
+msgstr "Natapos na ang inyong pangako. Hindi sakop ang mga oras na itatrabaho simula bukas."
+
+#: apps/company/manageviews.py
+msgid "Your request was sent to the nonprofit."
+msgstr "Naipadala na sa nonprofit ang inyong kahilingan."
+
+#: apps/company/manageviews.py
+msgid "The request was withdrawn."
+msgstr "Binawi na ang kahilingan."
+
+#: apps/company/manageviews.py
+msgid "Choose what to change first."
+msgstr "Pumili muna kung ano ang babaguhin."
+
+#: apps/company/manageviews.py
+msgid "Company volunteering"
+msgstr "Pagboboluntaryo ng kumpanya"
+
+#: apps/company/manageviews.py
+msgid "From"
+msgstr "Mula"
+
+#: apps/company/manageviews.py
+msgid "To"
+msgstr "Hanggang"
+
+#: apps/company/manageviews.py
+msgid "Figure"
+msgstr "Bilang"
+
+#: apps/company/manageviews.py
+msgid "Value"
+msgstr "Halaga"
+
+#: apps/company/models.py
+msgid "Waiting for the nonprofit"
+msgstr "Naghihintay sa nonprofit"
+
+#: apps/company/models.py
+msgid "Accepted"
+msgstr "Tinanggap"
+
+#: apps/company/models.py
+msgid "Declined"
+msgstr "Tinanggihan"
+
+#: apps/company/models.py
+msgid "Withdrawn by the business"
+msgstr "Binawi ng negosyo"
+
+#: apps/company/report.py
+msgid "Colleagues on the team"
+msgstr "Mga katrabaho sa koponan"
+
+#: apps/company/report.py
+msgid "Colleagues whose hours count"
+msgstr "Mga katrabahong binibilang ang mga oras"
+
+#: apps/company/report.py
+msgid "Colleagues who volunteered"
+msgstr "Mga katrabahong nagboluntaryo"
+
+#: apps/company/report.py
+msgid "Verified hours"
+msgstr "Beripikadong oras"
+
+#: apps/company/report.py
+msgid "Nonprofits helped"
+msgstr "Mga nonprofit na natulungan"
+
+#: apps/company/report.py
+msgid "Colleagues at team days"
+msgstr "Mga katrabahong sumali sa mga araw ng koponan"
+
+#: apps/company/report.py
+msgid "Volunteer grant pledged"
+msgstr "Ipinangakong grant sa pagboboluntaryo"
+
+#: apps/company/report.py
+msgid "Paid volunteer hours offered each year"
+msgstr "Mga oras ng bayad na pagboboluntaryong inaalok bawat taon"
+
+#: apps/company/report.py
+msgid "Share of them used this year"
+msgstr "Bahagi nito na nagamit ngayong taon"
+
+#: apps/company/report.py
+msgid "%(hours)s hours"
+msgstr "%(hours)s na oras"
+
+#: apps/company/report.py
+msgid "Volunteering"
+msgstr "Pagboboluntaryo"
+
+#: apps/company/report.py
+msgid "Paid volunteer time"
+msgstr "Bayad na oras ng pagboboluntaryo"
+
+#: apps/company/report.py
+msgid "Team challenges"
+msgstr "Mga hamon ng koponan"
+
+#: apps/company/report.py
+msgid "%(name)s: goal %(goal)d hour"
+msgid_plural "%(name)s: goal %(goal)d hours"
+msgstr[0] "%(name)s: layunin %(goal)d oras"
+msgstr[1] "%(name)s: layunin %(goal)d na oras"
+
+#: apps/company/teamdays.py
+msgid "Only an owner or admin of an approved business can ask for a team day."
+msgstr "Maaari lamang humiling ng araw ng koponan ang owner o admin ng isang naaprubahang negosyo."
+
+#: apps/company/teamdays.py
+msgid "Say how many colleagues you hope to bring, from 1 to %(most)d."
+msgstr "Sabihin kung ilang katrabaho ang inaasahan ninyong isama, mula 1 hanggang %(most)d."
+
+#: apps/company/teamdays.py
+msgid "Choose one of the open volunteer days in the list."
+msgstr "Pumili ng isa sa mga bukas na araw ng pagboboluntaryo sa listahan."
+
+#: apps/company/teamdays.py
+msgid "Only %(left)d places are left on that day."
+msgstr "Ang %(left)d na lamang na puwesto ang natitira sa araw na iyon."
+
+#: apps/company/teamdays.py
+msgid "Wait for some of your requests to be answered first."
+msgstr "Hintayin muna na masagot ang ilan sa inyong mga kahilingan."
+
+#: apps/company/teamdays.py
+msgid "Only an owner or admin of an approved business can withdraw a team day."
+msgstr "Maaari lamang bawiin ang araw ng koponan ng owner o admin ng isang naaprubahang negosyo."
+
+#: apps/company/teamdays.py
+msgid "Only an owner, admin or coordinator can answer a team day."
+msgstr "Maaari lamang sumagot sa araw ng koponan ang owner, admin o coordinator."
+
+#: apps/company/teamdays.py
+msgid "That request is no longer waiting for an answer."
+msgstr "Hindi na naghihintay ng sagot ang kahilingang iyon."
+
+#: apps/company/templates/company/_dash_links.html
+msgid "Team days"
+msgstr "Mga araw ng koponan"
+
+#: apps/company/templates/company/_dash_links.html
+msgid "Team days: %(total)s request waiting"
+msgid_plural "Team days: %(total)s requests waiting"
+msgstr[0] "Mga araw ng koponan: %(total)s kahilingan ang naghihintay"
+msgstr[1] "Mga araw ng koponan: %(total)s na kahilingan ang naghihintay"
+
+#: apps/company/templates/company/_grants_report.html
+msgid "Businesses pledge an amount for each verified hour their colleagues volunteer with you. A business appears here once at least 10 colleagues who chose to count their hours stand behind it, so no one can be picked out. Each business pays you directly: Better Volunteer does not handle the money."
+msgstr "Nangangako ang mga negosyo ng halaga para sa bawat na-verify na oras na ginugugol ng kanilang mga katrabaho sa pagboboluntaryo kasama ninyo. Lumilitaw ang isang negosyo dito kapag may hindi bababa sa 10 katrabahong pumili na mabilang ang kanilang mga oras ang sumusuporta rito, upang walang sinumang maihiwalay. Direktang nagbabayad ang bawat negosyo sa inyo: hindi humahawak ng pera ang Better Volunteer."
+
+#: apps/company/templates/company/_sections.html
+msgid "Volunteer grant"
+msgstr "Grant sa pagboboluntaryo"
+
+#: apps/company/templates/company/_sections.html
+msgid "The business pays the nonprofit directly. Better Volunteer does not handle the money."
+msgstr "Direktang nagbabayad ang negosyo sa nonprofit. Hindi humahawak ng pera ang Better Volunteer."
+
+#: apps/company/templates/company/_sections.html
+msgid "Our team volunteers"
+msgstr "Nagboboluntaryo ang aming koponan"
+
+#: apps/company/templates/company/_sections.html
+msgid "Counts only, from colleagues who chose to count their hours. No names are shown."
+msgstr "Mga bilang lamang, mula sa mga katrabahong pumili na mabilang ang kanilang mga oras. Walang ipinapakitang pangalan."
+
+#: apps/company/templates/company/_sections.html
+msgid "You are on this business's volunteering team."
+msgstr "Kasama kayo sa koponan ng pagboboluntaryo ng negosyong ito."
+
+#: apps/company/templates/company/_sections.html
+msgid "Open your team page"
+msgstr "Buksan ang pahina ng inyong koponan"
+
+#: apps/company/templates/company/_sections.html
+msgid "Join your company's volunteering team with your work email address. Joining is your choice: your company sees counts only, never your name."
+msgstr "Sumali sa koponan ng pagboboluntaryo ng inyong kumpanya gamit ang inyong work email address. Pagpili ninyo ang pagsali: mga bilang lamang ang nakikita ng inyong kumpanya, hindi kailanman ang inyong pangalan."
+
+#: apps/company/templates/company/_sections.html
+msgid "Log in to join the team"
+msgstr "Mag-log in upang sumali sa koponan"
+
+#: apps/company/templates/company/_sections.html
+msgid "Join the team"
+msgstr "Sumali sa koponan"
+
+#: apps/company/templates/company/_sections.html
+msgid "Your company's volunteering"
+msgstr "Ang pagboboluntaryo ng inyong kumpanya"
+
+#: apps/company/templates/company/_sections.html
+msgid "Download these figures (CSV)"
+msgstr "I-download ang mga datos na ito (CSV)"
+
+#: apps/company/templates/company/_sections.html
+msgid "Set up your team's volunteering"
+msgstr "Ihanda ang pagboboluntaryo ng inyong koponan"
+
+#: apps/company/templates/company/_sections.html
+msgid "This business pledges %(rate)s for each verified hour its colleagues volunteer at a nonprofit in its country."
+msgstr "Nangako ang negosyong ito ng %(rate)s para sa bawat beripikadong oras na ibinoboluntaryo ng mga kasamahan nito sa isang nonprofit sa kanilang bansa."
+
+#: apps/company/templates/company/_sections.html
+msgid "In the last %(days)s days, %(people)s colleagues volunteered %(hours)s verified hours."
+msgstr "Sa nakalipas na %(days)s araw, %(people)s kasamahan ang nagboluntaryo ng %(hours)s beripikadong oras."
+
+#: apps/company/templates/company/_sections.html
+msgid "They helped %(total)s nonprofit."
+msgid_plural "They helped %(total)s nonprofits."
+msgstr[0] "Nakatulong sila sa %(total)s nonprofit."
+msgstr[1] "Nakatulong sila sa %(total)s na nonprofit."
+
+#: apps/company/templates/company/_sections.html
+msgid "Work at %(name)s?"
+msgstr "Nagtatrabaho sa %(name)s?"
+
+#: apps/company/templates/company/_sections.html
+msgid "Only your team sees this. It covers the last %(days)s days, from %(start)s. It counts colleagues who chose to count their hours and never names them: a figure that rests on fewer than 10 people stays hidden."
+msgstr "Ang inyong koponan lamang ang makakakita nito. Sakop nito ang nakalipas na %(days)s araw, mula sa %(start)s. Kasama rito ang mga kasamahang pumili na bilangin ang kanilang oras, at hindi kailanman pinangangalanan sila: ang bilang na nakabatay sa wala pang 10 tao ay nananatiling nakatago."
+
+#: apps/company/templates/company/confirm.html
+msgid "Confirm your work address"
+msgstr "Kumpirmahin ang address ng inyong trabaho"
+
+#: apps/company/templates/company/confirm.html
+msgid "Ask for a new link"
+msgstr "Humiling ng bagong link"
+
+#: apps/company/templates/company/confirm.html
+msgid "Press the button to join the volunteering team of %(name)s. Nothing of yours is shared: your hours do not count until you choose that on your team page."
+msgstr "Pindutin ang pindutan upang sumali sa pangkat ng pagboboluntaryo ng %(name)s. Walang ibabahagi mula sa inyo: hindi bibilangin ang inyong mga oras hangga't hindi ninyo ito pinipili sa pahina ng inyong koponan."
+
+#: apps/company/templates/company/email/confirm.txt
+msgid "If you did not ask, ignore this message: nothing happens."
+msgstr "Kung hindi kayo ang humiling, huwag pansinin ang mensaheng ito: walang mangyayari."
+
+#: apps/company/templates/company/email/confirm.txt
+msgid "Someone asked to join %(name)s's volunteering team on Better Volunteer with this work address. If that was you, open the link below while you are signed in to your Better Volunteer account and press Join the team."
+msgstr "May humiling na sumali sa pangkat ng pagboboluntaryo ng %(name)s sa Better Volunteer gamit ang address ng trabahong ito. Kung kayo iyon, buksan ang link sa ibaba habang naka-sign in sa inyong Better Volunteer account at pindutin ang Sumali sa pangkat."
+
+#: apps/company/templates/company/email/confirm.txt
+msgid "The link works for %(hours)s hours and only for the account that asked. Joining shares nothing: your company sees a count of colleagues, never your name, and you choose separately whether your verified hours count. We do not keep this address."
+msgstr "Gumagana ang link sa loob ng %(hours)s oras at para lamang sa account na humiling. Walang ibinabahagi sa pagsali: ang inyong kumpanya ay makakakita lamang ng bilang ng mga kasamahan, hindi kailanman ang inyong pangalan, at kayo ang pumipili nang hiwalay kung bibilangin ang inyong beripikadong oras. Hindi namin itinatago ang address na ito."
+
+#: apps/company/templates/company/join.html
+msgid "Join the volunteering team"
+msgstr "Sumali sa pangkat ng pagboboluntaryo"
+
+#: apps/company/templates/company/join.html
+msgid "Work here? Join your company's team to volunteer together. Joining is your choice and shares nothing by itself."
+msgstr "Nagtatrabaho rito? Sumali sa pangkat ng inyong kumpanya upang magboluntaryo nang magkakasama. Pagpili ninyo ang pagsali at wala itong ibinabahagi sa sarili nito."
+
+#: apps/company/templates/company/join.html
+msgid "What your company sees"
+msgstr "Ang nakikita ng inyong kumpanya"
+
+#: apps/company/templates/company/join.html
+msgid "A count of the colleagues who joined, and totals of verified hours once at least 10 colleagues count theirs. Never your name, your email address or your own hours."
+msgstr "Bilang ng mga kasamahang sumali, at kabuuan ng beripikadong oras kapag hindi bababa sa 10 kasamahan ang nagbilang ng kanilang oras. Hindi kailanman ang inyong pangalan, email address o sariling oras."
+
+#: apps/company/templates/company/join.html
+msgid "You choose separately whether your verified hours count. You can stop at any time and your hours leave the figures at once."
+msgstr "Pumipili kayo nang hiwalay kung bibilangin ang inyong beripikadong oras. Maaari kayong huminto anumang oras at aalis agad ang inyong mga oras sa mga bilang."
+
+#: apps/company/templates/company/join.html
+msgid "We do not keep your work email address."
+msgstr "Hindi namin itinatago ang email address ng inyong trabaho."
+
+#: apps/company/templates/company/join.html
+msgid "A link is on its way to that address. Open it while you are signed in to this account. It works for a day."
+msgstr "May link na papunta sa address na iyon. Buksan ito habang naka-sign in sa account na ito. Gumagana ito sa loob ng isang araw."
+
+#: apps/company/templates/company/join.html
+msgid "Use a different address"
+msgstr "Gumamit ng ibang address"
+
+#: apps/company/templates/company/join.html
+msgid "Your work email address"
+msgstr "Email address ng inyong trabaho"
+
+#: apps/company/templates/company/join.html
+msgid "It must end in"
+msgstr "Dapat itong magtapos sa"
+
+#: apps/company/templates/company/join.html
+msgid "Send me a link"
+msgstr "Ipadala sa akin ang link"
+
+#: apps/company/templates/company/join.html
+msgid "Back to the business page"
+msgstr "Bumalik sa pahina ng negosyo"
+
+#: apps/company/templates/company/manage.html
+msgid "Your colleagues join your team by work email and choose for themselves whether their verified hours count. You see counts only, and only once at least 10 colleagues stand behind a figure. You never see a name."
+msgstr "Sumasali ang inyong mga kasamahan sa inyong koponan sa pamamagitan ng email ng trabaho at sila mismo ang pumipili kung bibilangin ang kanilang beripikadong oras. Bilang lamang ang inyong nakikita, at lamang kapag hindi bababa sa 10 kasamahan ang nasa likod ng bilang. Hindi kailanman makikita ang pangalan."
+
+#: apps/company/templates/company/manage.html
+msgid "Only owners and admins can change these."
+msgstr "Mga may-ari at admin lamang ang makapagbabago nito."
+
+#: apps/company/templates/company/manage.html
+msgid "Work email domains"
+msgstr "Mga domain ng email sa trabaho"
+
+#: apps/company/templates/company/manage.html
+msgid "Colleagues whose work address ends in one of these can join your team. Staff check each domain first."
+msgstr "Makakasali sa inyong koponan ang mga kasamahang ang address ng trabaho ay nagtatapos sa isa rito. Sinusuri muna ng staff ang bawat domain."
+
+#: apps/company/templates/company/manage.html
+msgid "Checked"
+msgstr "Nasuri na"
+
+#: apps/company/templates/company/manage.html
+msgid "Waiting for staff"
+msgstr "Naghihintay sa staff"
+
+#: apps/company/templates/company/manage.html
+msgid "Remove"
+msgstr "Alisin"
+
+#: apps/company/templates/company/manage.html
+msgid "No domain yet."
+msgstr "Wala pang domain."
+
+#: apps/company/templates/company/manage.html
+msgid "Your company's domain"
+msgstr "Domain ng inyong kumpanya"
+
+#: apps/company/templates/company/manage.html
+msgid "Add the domain"
+msgstr "Idagdag ang domain"
+
+#: apps/company/templates/company/manage.html
+msgid "The paid hours a year you offer each colleague for volunteering. Colleagues see it next to their own verified hours, and you see the share the team used. We do not enforce it or record any pay. Type 0 to remove it."
+msgstr "Ang mga bayad na oras kada taon na iniaalok ninyo sa bawat kasamahan para sa pagboboluntaryo. Makikita ito ng mga kasamahan sa tabi ng kanilang sariling beripikadong oras, at makikita ninyo ang bahaging nagamit ng koponan. Hindi namin ito ipinatutupad o itinatala ang anumang bayad. Ilagay ang 0 upang alisin ito."
+
+#: apps/company/templates/company/manage.html
+msgid "Paid hours a year for each colleague"
+msgstr "Bayad na oras kada taon para sa bawat kasamahan"
+
+#: apps/company/templates/company/manage.html
+msgid "Save"
+msgstr "I-save"
+
+#: apps/company/templates/company/manage.html
+msgid "A goal of verified hours for your team between two days. Progress shows once at least 10 colleagues stand behind it."
+msgstr "Isang layunin ng beripikadong oras para sa inyong koponan sa pagitan ng dalawang araw. Lilitaw ang pag-usad kapag hindi bababa sa 10 kasamahan ang nasa likod nito."
+
+#: apps/company/templates/company/manage.html
+msgid "Name"
+msgstr "Pangalan"
+
+#: apps/company/templates/company/manage.html
+msgid "Goal in verified hours"
+msgstr "Layunin sa beripikadong oras"
+
+#: apps/company/templates/company/manage.html
+msgid "First day"
+msgstr "Unang araw"
+
+#: apps/company/templates/company/manage.html
+msgid "Last day"
+msgstr "Huling araw"
+
+#: apps/company/templates/company/manage.html
+msgid "Add the challenge"
+msgstr "Idagdag ang hamon"
+
+#: apps/company/templates/company/manage.html
+msgid "Pledge an amount for each verified hour your colleagues volunteer at a nonprofit in your country. You pay the nonprofits yourself: Better Volunteer shows the pledge and its total and never holds or moves money. Only hours of colleagues who chose to count them are included."
+msgstr "Mangako ng halaga para sa bawat beripikadong oras na ibinoboluntaryo ng inyong mga kasamahan sa isang nonprofit sa inyong bansa. Kayo mismo ang magbabayad sa mga nonprofit: ipinakikita ng Better Volunteer ang pangako at ang kabuuan nito at hindi kailanman humahawak o naglilipat ng pera. Kasama lamang ang mga oras ng mga kasamahang pumili na bilangin ang mga ito."
+
+#: apps/company/templates/company/manage.html
+msgid "No pledge yet."
+msgstr "Wala pang pangako."
+
+#: apps/company/templates/company/manage.html
+msgid "Amount for one verified hour"
+msgstr "Halaga para sa isang beripikadong oras"
+
+#: apps/company/templates/company/manage.html
+msgid "Change the pledge from today"
+msgstr "Baguhin ang pangako simula ngayon"
+
+#: apps/company/templates/company/manage.html
+msgid "Make the pledge"
+msgstr "Gumawa ng pangako"
+
+#: apps/company/templates/company/manage.html
+msgid "End the pledge"
+msgstr "Tapusin ang pangako"
+
+#: apps/company/templates/company/manage.html
+msgid "Ask a nonprofit to take your colleagues on one of its volunteer days. Its team accepts or declines. Accepting holds no places: colleagues sign up on the day's page. Only the nonprofit and your colleagues see your name on it."
+msgstr "Humiling sa isang nonprofit na isama ang inyong mga kasamahan sa isa sa mga araw ng pagboboluntaryo nito. Tatanggapin o tatanggihan ng koponan nito. Ang pagtanggap ay hindi naglalaan ng puwesto: nagpapatala ang mga kasamahan sa pahina ng araw. Ang nonprofit at ang inyong mga kasamahan lamang ang makakakita ng inyong pangalan dito."
+
+#: apps/company/templates/company/manage.html
+msgid "Withdraw"
+msgstr "I-withdraw"
+
+#: apps/company/templates/company/manage.html
+msgid "Volunteer day"
+msgstr "Araw ng pagboboluntaryo"
+
+#: apps/company/templates/company/manage.html
+msgid "How many colleagues you hope to bring"
+msgstr "Ilang kasamahan ang inaasahan ninyong isama"
+
+#: apps/company/templates/company/manage.html
+msgid "Send the request"
+msgstr "Ipadala ang hiling"
+
+#: apps/company/templates/company/manage.html
+msgid "There is no open volunteer day to ask about right now."
+msgstr "Walang bukas na araw ng pagboboluntaryo na maaaring itanong sa ngayon."
+
+#: apps/company/templates/company/manage.html
+msgid "See how your public page looks"
+msgstr "Tingnan kung paano lumilitaw ang iyong pampublikong pahina"
+
+#: apps/company/templates/company/manage.html
+msgid "%(name)s: goal %(total)s hour"
+msgid_plural "%(name)s: goal %(total)s hours"
+msgstr[0] "%(name)s: layunin %(total)s oras"
+msgstr[1] "%(name)s: layunin %(total)s na oras"
+
+#: apps/company/templates/company/manage.html
+msgid "Your pledge: %(rate)s for each verified hour."
+msgstr "Ang inyong pangako: %(rate)s para sa bawat beripikadong oras."
+
+#: apps/company/templates/company/mine.html
+msgid "Your volunteering team"
+msgstr "Ang inyong pangkat ng pagboboluntaryo"
+
+#: apps/company/templates/company/mine.html
+msgid "Your hours"
+msgstr "Ang iyong mga oras"
+
+#: apps/company/templates/company/mine.html
+msgid "Count my verified hours in my company's figures"
+msgstr "Bilangin ang aking beripikadong oras sa mga bilang ng aking kumpanya"
+
+#: apps/company/templates/company/mine.html
+msgid "Only hours worked from the day you tick this count. If you stop, your hours leave every figure at once, and if you start again only the hours from that day count. A figure that rests on fewer than 10 colleagues is never shown."
+msgstr "Tanging mga oras na ginawa mula sa araw na pinili ninyo ang bibilangin. Kapag huminto kayo, aalis agad ang inyong mga oras sa lahat ng bilang, at kapag nagsimula muli, mula sa araw na iyon lamang ang bibilangin. Hindi kailanman ipakikita ang bilang na nakabatay sa wala pang 10 kasamahan."
+
+#: apps/company/templates/company/mine.html
+msgid "Only you see this"
+msgstr "Kayo lamang ang nakakakita nito"
+
+#: apps/company/templates/company/mine.html
+msgid "Your verified hours this year"
+msgstr "Ang inyong beripikadong oras ngayong taon"
+
+#: apps/company/templates/company/mine.html
+msgid "Paid volunteer hours your company offers each year"
+msgstr "Bayad na oras ng pagboboluntaryo na inaalok ng inyong kumpanya kada taon"
+
+#: apps/company/templates/company/mine.html
+msgid "Hours counted for the team so far"
+msgstr "Mga oras na nabilang para sa koponan hanggang ngayon"
+
+#: apps/company/templates/company/mine.html
+msgid "Pledged by your company for those hours"
+msgstr "Ipinangako ng inyong kumpanya para sa mga oras na iyon"
+
+#: apps/company/templates/company/mine.html
+msgid "The company pays the nonprofit directly. Better Volunteer does not handle the money."
+msgstr "Direktang nagbabayad ang kumpanya sa nonprofit. Hindi humahawak ng pera ang Better Volunteer."
+
+#: apps/company/templates/company/mine.html
+msgid "Your company asked these nonprofits to take colleagues on these days, and they accepted. Sign up on the day's page like anyone."
+msgstr "Hiniling ng inyong kumpanya sa mga nonprofit na ito na isama ang mga kasamahan sa mga araw na ito, at tinanggap nila. Magpatala sa pahina ng araw tulad ng sinuman."
+
+#: apps/company/templates/company/mine.html
+msgid "Leave the team"
+msgstr "Umalis sa team"
+
+#: apps/company/templates/company/mine.html
+msgid "Leaving deletes your place and your choice. Nothing about you is kept with the team."
+msgstr "Kapag umalis, mabubura ang inyong puwesto at pagpili. Walang impormasyon tungkol sa inyo na itinatago sa pangkat."
+
+#: apps/company/templates/company/mine.html
+msgid "You are on the volunteering team of %(name)s. Your company sees counts only, never your name, your email address or your own hours."
+msgstr "Kasama kayo sa pangkat ng pagboboluntaryo ng %(name)s. Bilang lamang ang nakikita ng inyong kumpanya, hindi kailanman ang inyong pangalan, email address o sariling oras."
+
+#: apps/company/templates/company/mine.html
+msgid "Counting since <bdi>%(day)s</bdi>."
+msgstr "Nagbibilang mula noong <bdi>%(day)s</bdi>."
+
+#: apps/company/templates/company/mine.html
+msgid "%(name)s pledges %(rate)s for each verified hour its colleagues volunteer at a nonprofit in its country, when their hours count."
+msgstr "Nangangako ang %(name)s ng %(rate)s para sa bawat beripikadong oras na ibinoboluntaryo ng mga kasamahan nito sa isang nonprofit sa kanilang bansa, kapag binibilang ang kanilang mga oras."
+
+#: apps/company/templates/company/team_days.html
+msgid "Businesses can ask to bring their colleagues to one of your volunteer days. Accepting holds no places: their colleagues sign up on the day's page like anyone, and the day's capacity still applies."
+msgstr "Maaaring humiling ang mga negosyo na isama ang kanilang mga kasamahan sa isa sa inyong mga araw ng pagboboluntaryo. Ang pagtanggap ay hindi naglalaan ng puwesto: nagpapatala ang kanilang mga kasamahan sa pahina ng araw tulad ng sinuman, at nalalapat pa rin ang kapasidad ng araw."
+
+#: apps/company/templates/company/team_days.html
+msgid "Only owners, admins and coordinators can answer a request."
+msgstr "Mga may-ari, admin at tagapag-ugnay lamang ang makasasagot sa hiling."
+
+#: apps/company/templates/company/team_days.html
+msgid "Waiting for your answer"
+msgstr "Naghihintay ng inyong sagot"
+
+#: apps/company/templates/company/team_days.html
+msgid "Accept"
+msgstr "Tanggapin"
+
+#: apps/company/templates/company/team_days.html
+msgid "Decline"
+msgstr "Tanggihan"
+
+#: apps/company/templates/company/team_days.html
+msgid "No request is waiting."
+msgstr "Walang naghihintay na hiling."
+
+#: apps/company/templates/company/team_days.html
+msgid "Accepted team days"
+msgstr "Mga tinanggap na araw ng koponan"
+
+#: apps/company/templates/company/team_days.html
+msgid "No accepted team day is coming up."
+msgstr "Walang paparating na tinanggap na araw ng koponan."
+
+#: apps/company/templates/company/team_days.html
+msgid "Back to your dashboard"
+msgstr "Bumalik sa iyong dashboard"
+
+#: apps/company/templates/company/team_days.html
+msgid "%(name)s hopes to bring %(total)s colleague to"
+msgid_plural "%(name)s hopes to bring %(total)s colleagues to"
+msgstr[0] "Umaasa ang %(name)s na maisama ang %(total)s kasamahan sa"
+msgstr[1] "Umaasa ang %(name)s na maisama ang %(total)s na kasamahan sa"

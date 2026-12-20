@@ -1,0 +1,130 @@
+#
+msgid ""
+msgstr ""
+"Language: tl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/responses/kinds.py
+msgid "Volunteers waiting for an answer"
+msgstr "Mga boluntaryong naghihintay ng sagot"
+
+#: apps/responses/kinds.py
+msgid "For a nonprofit's owners, admins and coordinators: when a sign-up or role request has waited several days with no answer."
+msgstr "Para sa mga may-ari, tagapangasiwa at koordinator ng nonprofit: kapag may pagpapalista o kahilingan sa tungkulin na naghintay nang ilang araw nang walang sagot."
+
+#: apps/responses/kinds.py
+msgid "%(count)d volunteer is waiting for an answer from %(org)s"
+msgid_plural "%(count)d volunteers are waiting for an answer from %(org)s"
+msgstr[0] "%(count)d boluntaryo ang naghihintay ng sagot mula sa %(org)s"
+msgstr[1] "%(count)d na boluntaryo ang naghihintay ng sagot mula sa %(org)s"
+
+#: apps/responses/kinds.py
+msgid "One request has waited %(days)d days or more. Open the inbox to approve, decline or mark it seen."
+msgid_plural "%(count)d requests have waited %(days)d days or more. Open the inbox to approve, decline or mark them seen."
+msgstr[0] "Isang kahilingan ang naghintay nang %(days)d araw o higit pa. Buksan ang inbox para aprubahan, tanggihan o markahan itong nakita na."
+msgstr[1] "%(count)d kahilingan ang naghintay nang %(days)d araw o higit pa. Buksan ang inbox para aprubahan, tanggihan o markahan silang nakita na."
+
+#: apps/responses/services.py
+msgid "Your role cannot answer requests."
+msgstr "Hindi maaaring sumagot sa mga kahilingan ang iyong tungkulin."
+
+#: apps/responses/services.py
+msgid "Approve or decline a role request on the day's page."
+msgstr "Aprubahan o tanggihan ang kahilingan sa tungkulin sa pahina ng araw."
+
+#: apps/responses/services.py
+msgid "less than an hour"
+msgstr "wala pang isang oras"
+
+#: apps/responses/services.py
+msgid "Usually replies within %(time)s"
+msgstr "Karaniwang sumasagot sa loob ng %(time)s"
+
+#: apps/responses/services.py
+msgid "Usually replies in more than %(time)s"
+msgstr "Karaniwang sumasagot nang higit sa %(time)s"
+
+#: apps/responses/services.py
+msgid "%(count)d hour"
+msgid_plural "%(count)d hours"
+msgstr[0] "%(count)d oras"
+msgstr[1] "%(count)d na oras"
+
+#: apps/responses/services.py
+msgid "%(count)d day"
+msgid_plural "%(count)d days"
+msgstr[0] "%(count)d araw"
+msgstr[1] "%(count)d na araw"
+
+#: apps/responses/templates/responses/_badge.html
+msgid "Replies"
+msgstr "Mga sagot"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Inbox"
+msgstr "Inbox"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Your reply time"
+msgstr "Ang iyong oras ng pagsagot"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Waiting for an answer"
+msgstr "Naghihintay ng sagot"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Asked for a role on"
+msgstr "Humiling ng tungkulin noong"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Signed up for"
+msgstr "Nagpalista para sa"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Overdue"
+msgstr "Lampas na sa takdang panahon"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Approve or decline"
+msgstr "Aprubahan o tanggihan"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Mark as seen"
+msgstr "Markahan bilang nakita"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Nothing is waiting"
+msgstr "Walang naghihintay"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Every sign-up and request has an answer. New ones appear here."
+msgstr "Ang bawat pagpapalista at kahilingan ay may sagot na. Dito lumalabas ang mga bago."
+
+#: apps/responses/templates/responses/inbox.html
+msgid "New sign-ups and role requests that no one has answered. After %(days)s days the team's owners, admins and coordinators get a reminder. Only your team can see this page."
+msgstr "Mga bagong pagpapalista at kahilingan sa tungkulin na wala pang sagot mula kaninuman. Pagkalipas ng %(days)s araw, makakatanggap ng paalala ang mga may-ari, tagapangasiwa at koordinator ng koponan. Tanging ang iyong koponan ang makakakita ng pahinang ito."
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Typical wait for an answer: %(time)s (the middle of %(count)s answers in the last %(days)s days)."
+msgstr "Karaniwang paghihintay sa sagot: %(time)s (ang gitna ng %(count)s sagot sa nakalipas na %(days)s araw)."
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Shown from %(min)s answers in the last %(days)s days. Answers so far: %(answers)s."
+msgstr "Ipinapakita kapag may %(min)s na sagot o higit pa sa nakalipas na %(days)s araw. Mga sagot hanggang ngayon: %(answers)s."
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Visitors see: %(line)s"
+msgstr "Nakikita ng mga bisita: %(line)s"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Waiting %(time)s"
+msgstr "Naghihintay nang %(time)s"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Volunteer"
+msgstr "Boluntaryo"
+
+#: apps/responses/views.py
+msgid "Marked as seen."
+msgstr "Namarkahan bilang nakita."

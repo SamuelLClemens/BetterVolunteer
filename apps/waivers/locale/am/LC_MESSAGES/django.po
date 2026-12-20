@@ -1,0 +1,154 @@
+#
+msgid ""
+msgstr ""
+"Language: am\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/waivers/rules.py
+msgid "Read and accept this day's waiver before you join."
+msgstr "ከመቀላቀልዎ በፊት የዚህን ቀን ዋይቨር ያንብቡና ይቀበሉ።"
+
+#: apps/waivers/rules.py
+msgid "Only an owner or an admin can change the waiver."
+msgstr "ዋይቨሩን መቀየር የሚችለው ባለቤቱ ወይም አስተዳዳሪው ብቻ ነው።"
+
+#: apps/waivers/rules.py
+msgid "Write a title and the waiver text."
+msgstr "ርዕስና የዋይቨሩን ጽሑፍ ይጻፉ።"
+
+#: apps/waivers/rules.py
+msgid "The title or the text is too long."
+msgstr "ርዕሱ ወይም ጽሑፉ በጣም ረጅም ነው።"
+
+#: apps/waivers/rules.py
+msgid "Publish a waiver before a day can require it."
+msgstr "ቀን እንዲጠይቀው ከማድረግ በፊት ዋይቨር ያትሙ።"
+
+#: apps/waivers/rules.py
+msgid "The waiver changed. Read the new version and accept it."
+msgstr "ዋይቨሩ ተለውጧል። አዲሱን ስሪት ያንብቡና ይቀበሉ።"
+
+#: apps/waivers/rules.py
+msgid "Type your full name."
+msgstr "ሙሉ ስምዎን ይጻፉ።"
+
+#: apps/waivers/rules.py
+msgid "Type today's date."
+msgstr "የዛሬውን ቀን ይጻፉ።"
+
+#: apps/waivers/teamviews.py
+msgid "Version %(number)d is now the current waiver."
+msgstr "ስሪት %(number)d አሁን ወቅታዊው ዋይቨር ነው።"
+
+#: apps/waivers/templates/waivers/_panel.html
+msgid "You accepted this day's waiver."
+msgstr "የዚህን ቀን ዋይቨር ተቀብለዋል።"
+
+#: apps/waivers/templates/waivers/_panel.html
+msgid "This day asks you to read and accept a waiver before you join."
+msgstr "ይህ ቀን ከመቀላቀልዎ በፊት ዋይቨር እንዲያነቡና እንዲቀበሉ ይጠይቃል።"
+
+#: apps/waivers/templates/waivers/_panel.html
+msgid "Read and accept the waiver"
+msgstr "ዋይቨሩን ያንብቡና ይቀበሉ"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Waiver text"
+msgstr "የዋይቨር ጽሑፍ"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "You accepted this version."
+msgstr "ይህን ስሪት ተቀብለዋል።"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Your full name"
+msgstr "ሙሉ ስምዎ"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Today's date"
+msgstr "የዛሬው ቀን"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Typing your name and the date is your signature. It is saved with this version of the waiver and appears in your data download."
+msgstr "ስምዎንና ቀኑን መጻፍ ፊርማዎ ነው። ከዚህ የዋይቨር ስሪት ጋር ይቀመጣል፣ በውሂብ ማውረድዎም ላይ ይታያል።"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "I accept this waiver"
+msgstr "ይህን ዋይቨር እቀበላለሁ"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Back to the volunteer day"
+msgstr "ወደ በጎ ፈቃደኝነት ቀኑ ተመለስ"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "%(name)s asks every volunteer to accept this waiver (version %(number)s) before joining {{ event.title }}."
+msgstr "%(name)s {{ event.title }}ን ከመቀላቀላቸው በፊት እያንዳንዱ በጎ ፈቃደኛ ይህን ዋይቨር (ስሪት %(number)s) እንዲቀበል ይጠይቃል።"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Waiver"
+msgstr "ዋይቨር"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Write a waiver and choose the days that need it. A volunteer accepts the current version, with a typed full name and date, before joining. A new version asks everyone again. Earlier versions and their acceptances are kept."
+msgstr "ዋይቨር ይጻፉና የሚያስፈልጋቸውን ቀኖች ይምረጡ። በጎ ፈቃደኛ ከመቀላቀሉ በፊት ሙሉ ስሙንና ቀኑን በመጻፍ ወቅታዊውን ስሪት ይቀበላል። አዲስ ስሪት ሁሉንም እንደገና ይጠይቃል። ቀደምት ስሪቶችና ተቀባይነቶቻቸው ይቀመጣሉ።"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Publish a new version"
+msgstr "አዲስ ስሪት አትም"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Title"
+msgstr "ርዕስ"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Text"
+msgstr "ጽሑፍ"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Publish"
+msgstr "አትም"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Versions"
+msgstr "ስሪቶች"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Current"
+msgstr "ወቅታዊ"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "No waiver yet."
+msgstr "እስካሁን ምንም ዋይቨር የለም።"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Upcoming days"
+msgstr "መጪ ቀኖች"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Needs the waiver"
+msgstr "ዋይቨር ይፈልጋል"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Stop requiring"
+msgstr "መጠየቅ አቁም"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Require the waiver"
+msgstr "ዋይቨር ጠይቅ"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "No upcoming days."
+msgstr "መጪ ቀኖች የሉም።"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Back to the dashboard"
+msgstr "ወደ ዳሽቦርድ ተመለስ"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Version %(number)s: %(title)s (%(when)s), accepted by %(count)s."
+msgstr "ስሪት %(number)s፡ %(title)s (%(when)s)፣ በ%(count)s ተቀባይነት አግኝቷል።"
+
+#: apps/waivers/views.py
+msgid "Thank you. You accepted the waiver. Tap Join to take your place."
+msgstr "እናመሰግናለን። ዋይቨሩን ተቀብለዋል። ቦታዎን ለመያዝ «ተቀላቀል»ን ይጫኑ።"

@@ -1,0 +1,262 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/social/invite.py
+msgid "I use Better Volunteer to log my volunteer hours. You are welcome to join: %(url)s"
+msgstr "저는 Better Volunteer에서 봉사 시간을 기록합니다. 함께하실 수 있습니다: %(url)s"
+
+#: apps/social/meet.py
+msgid "A Better Volunteer"
+msgstr "Better Volunteer 회원"
+
+#: apps/social/services.py
+msgid "You follow as many people as is allowed. Stop following someone to follow another."
+msgstr "허용된 최대 인원만큼 팔로우하고 계십니다. 다른 사람을 팔로우하려면 기존 팔로우를 해제해 주십시오."
+
+#: apps/social/templates/social/_following.html
+msgid "People you follow"
+msgstr "내가 팔로우하는 사람"
+
+#: apps/social/templates/social/_following.html
+msgid "Turn the switch on to follow people. Anyone you already follow is kept and returns here."
+msgstr "설정을 켜면 사람들을 팔로우할 수 있습니다. 이미 팔로우하는 사람은 유지되며 이곳에 다시 표시됩니다."
+
+#: apps/social/templates/social/_following.html
+msgid "You are not following anyone yet"
+msgstr "아직 팔로우하는 사람이 없습니다"
+
+#: apps/social/templates/social/_following.html
+msgid "Choose Follow beside someone you may have met."
+msgstr "만났던 적이 있는 사람 옆의 '팔로우'를 선택해 주십시오."
+
+#: apps/social/templates/social/_following.html
+msgid "People following you: %(count)s"
+msgstr "나를 팔로우하는 사람: %(count)s명"
+
+#: apps/social/templates/social/_invite.html
+msgid "Invite a friend"
+msgstr "친구 초대"
+
+#: apps/social/templates/social/_invite.html
+msgid "Send this from your own phone. We never read your contacts, and the message holds no name or hours of yours."
+msgstr "이 내용은 본인의 휴대폰에서 보내 주십시오. 저희는 연락처를 읽지 않으며, 메시지에는 회원님의 이름이나 활동 시간이 포함되지 않습니다."
+
+#: apps/social/templates/social/_invite.html
+msgid "Send by WhatsApp"
+msgstr "WhatsApp으로 보내기"
+
+#: apps/social/templates/social/_invite.html
+msgid "Send by text message"
+msgstr "문자 메시지로 보내기"
+
+#: apps/social/templates/social/_invite.html
+msgid "Your invite link"
+msgstr "내 초대 링크"
+
+#: apps/social/templates/social/_invite.html
+msgid "While Better Volunteer is open by invitation, a friend can join only if their email address is on the invitation list."
+msgstr "Better Volunteer는 초대제로 운영 중이므로, 친구의 이메일 주소가 초대 목록에 있어야 가입할 수 있습니다."
+
+#: apps/social/templates/social/_invite.html
+msgid "A friend who is not on it can join the waiting list."
+msgstr "초대 목록에 없는 친구는 대기자 명단에 등록할 수 있습니다."
+
+#: apps/social/templates/social/_invite.html
+msgid "Friends who joined with your link: %(count)s"
+msgstr "내 링크로 가입한 친구: %(count)s명"
+
+#: apps/social/templates/social/_met.html
+msgid "People you may have met"
+msgstr "만났을 수 있는 사람"
+
+#: apps/social/templates/social/_met.html
+msgid "Turn on to see who you volunteered beside"
+msgstr "설정을 켜면 함께 봉사한 사람을 확인할 수 있습니다"
+
+#: apps/social/templates/social/_met.html
+msgid "Suggestions stay hidden until you choose."
+msgstr "선택하기 전까지 추천은 숨겨져 있습니다."
+
+#: apps/social/templates/social/_met.html
+msgid "Go to the switch"
+msgstr "설정으로 이동"
+
+#: apps/social/templates/social/_met.html
+msgid "You and each person below had hours verified on the same volunteer day, and you both have this turned on."
+msgstr "회원님과 아래 각 사람은 같은 봉사일에 활동 시간이 확인되었으며, 두 분 모두 이 설정을 켜 두었습니다."
+
+#: apps/social/templates/social/_met.html
+msgid "No one to suggest yet"
+msgstr "아직 추천할 사람이 없습니다"
+
+#: apps/social/templates/social/_met.html
+msgid "After a volunteer day beside someone who also has this turned on, and once your hours are verified, they appear here."
+msgstr "이 설정을 켜 둔 사람과 함께 봉사일을 보내고 활동 시간이 확인되면 이곳에 표시됩니다."
+
+#: apps/social/templates/social/_met.html
+msgid "Find a volunteer day"
+msgstr "봉사 활동일 찾기"
+
+#: apps/social/templates/social/_met.html
+msgid "People you hid: %(count)s"
+msgstr "숨긴 사람: %(count)s명"
+
+#: apps/social/templates/social/_optin.html
+msgid "Let people find you"
+msgstr "다른 사람이 나를 찾을 수 있게 하기"
+
+#: apps/social/templates/social/_optin.html
+msgid "On"
+msgstr "켜짐"
+
+#: apps/social/templates/social/_optin.html
+msgid "People you volunteered beside can see your name and fruit level, if they have this on too."
+msgstr "함께 봉사한 사람들이 이 설정을 켜 두었다면 회원님의 이름과 과일 레벨을 볼 수 있습니다."
+
+#: apps/social/templates/social/_optin.html
+msgid "Turn off"
+msgstr "끄기"
+
+#: apps/social/templates/social/_optin.html
+msgid "Off"
+msgstr "꺼짐"
+
+#: apps/social/templates/social/_optin.html
+msgid "Nobody can see you, and you see nobody, until you turn this on."
+msgstr "이 설정을 켜기 전까지는 아무도 회원님을 볼 수 없으며, 회원님도 아무도 볼 수 없습니다."
+
+#: apps/social/templates/social/_optin.html
+msgid "Let people I volunteered beside find me"
+msgstr "함께 봉사한 사람이 나를 찾을 수 있게 하기"
+
+#: apps/social/templates/social/_optin.html
+msgid "Two people appear to each other only when both have this on and both had hours verified on the same volunteer day. They see your name and fruit level. They never see your email address, which nonprofit, the date or the place. Turn it off at any time: you disappear at once, and what you follow is kept."
+msgstr "두 사람은 두 분 모두 이 설정을 켜 두었고 같은 봉사일에 활동 시간이 확인된 경우에만 서로에게 표시됩니다. 상대방은 회원님의 이름과 과일 레벨을 볼 수 있습니다. 이메일 주소, 비영리 단체, 날짜 또는 장소는 볼 수 없습니다. 언제든지 끌 수 있으며, 끄면 즉시 표시되지 않고 팔로우한 내용은 유지됩니다."
+
+#: apps/social/templates/social/_person.html
+msgid "Follow"
+msgstr "팔로우"
+
+#: apps/social/templates/social/_person.html
+msgid "Not now"
+msgstr "나중에"
+
+#: apps/social/templates/social/_person.html
+msgid "Stop following"
+msgstr "팔로우 해제"
+
+#: apps/social/templates/social/_person.html
+msgid "Show again"
+msgstr "다시 보기"
+
+#: apps/social/templates/social/_person.html
+msgid "Ask to connect"
+msgstr "연결 요청"
+
+#: apps/social/templates/social/_person.html
+msgid "View profile"
+msgstr "프로필 보기"
+
+#: apps/social/templates/social/_wa_invite.html
+msgid "Invite a friend to this day"
+msgstr "이 활동일에 친구 초대"
+
+#: apps/social/templates/social/_wa_invite.html
+msgid "Invite a friend to Better Volunteer"
+msgstr "Better Volunteer에 친구 초대"
+
+#: apps/social/templates/social/_wa_invite.html
+msgid "This opens your own WhatsApp with a message ready to send. We never read your contacts or send anything for you."
+msgstr "본인의 WhatsApp이 열리며 보낼 메시지가 준비됩니다. 저희는 연락처를 읽거나 대신 아무것도 보내지 않습니다."
+
+#: apps/social/templates/social/_wa_invite.html
+msgid "Invite via WhatsApp"
+msgstr "WhatsApp으로 초대"
+
+#: apps/social/templates/social/invite.html
+msgid "You are invited"
+msgstr "초대되었습니다"
+
+#: apps/social/templates/social/invite.html
+msgid "Better Volunteer"
+msgstr "Better Volunteer"
+
+#: apps/social/templates/social/invite.html
+msgid "You are invited to Better Volunteer"
+msgstr "Better Volunteer에 초대되었습니다"
+
+#: apps/social/templates/social/invite.html
+msgid "Volunteers here log their hours, checked by location, a QR code or the organizer, and climb 20 fruit levels."
+msgstr "이곳의 봉사자들은 위치, QR 코드 또는 주최자 확인을 거쳐 활동 시간을 기록하고 20개의 과일 레벨을 올라갑니다."
+
+#: apps/social/templates/social/invite.html
+msgid "You are already a member."
+msgstr "이미 회원이십니다."
+
+#: apps/social/templates/social/invite.html
+msgid "Go to my home"
+msgstr "내 홈으로 이동"
+
+#: apps/social/templates/social/invite.html
+msgid "Join"
+msgstr "가입"
+
+#: apps/social/templates/social/invite.html
+msgid "Log in"
+msgstr "로그인"
+
+#: apps/social/templates/social/invite.html
+msgid "Better Volunteer is open by invitation: you can join if your email address is on the invitation list."
+msgstr "Better Volunteer는 초대제로 운영됩니다. 이메일 주소가 초대 목록에 있으면 가입하실 수 있습니다."
+
+#: apps/social/templates/social/people.html
+msgid "People"
+msgstr "사람"
+
+#: apps/social/templates/social/people.html
+msgid "Community"
+msgstr "커뮤니티"
+
+#: apps/social/templates/social/people.html
+msgid "Meet the neighbours you volunteered beside, follow the ones you want to stay in touch with, and invite a friend. It is private until you choose."
+msgstr "함께 봉사한 이웃을 만나고, 연락을 이어 가고 싶은 사람을 팔로우하며, 친구를 초대해 보십시오. 선택하기 전까지는 비공개입니다."
+
+#: apps/social/views.py
+msgid "Choose whether people you volunteered beside can find you."
+msgstr "함께 봉사한 사람들이 나를 찾을 수 있을지 선택해 주십시오."
+
+#: apps/social/views.py
+msgid "Done. People you volunteered beside can now find you."
+msgstr "완료되었습니다. 함께 봉사한 사람들이 이제 회원님을 찾을 수 있습니다."
+
+#: apps/social/views.py
+msgid "Done. Nobody can find you now. What you follow and hid is kept for when you turn it on."
+msgstr "완료되었습니다. 이제 아무도 회원님을 찾을 수 없습니다. 팔로우하고 숨긴 내용은 설정을 다시 켤 때를 위해 보관됩니다."
+
+#: apps/social/views.py
+msgid "You now follow them."
+msgstr "이제 이 사람을 팔로우합니다."
+
+#: apps/social/views.py
+msgid "You stopped following them."
+msgstr "이 사람의 팔로우를 해제하였습니다."
+
+#: apps/social/views.py
+msgid "Hidden. You can show them again below."
+msgstr "숨겨졌습니다. 아래에서 다시 표시할 수 있습니다."
+
+#: apps/social/views.py
+msgid "They can appear in your suggestions again."
+msgstr "이 사람은 다시 추천 목록에 나타날 수 있습니다."
+
+#: apps/social/wa.py
+msgid "Better Volunteer helps people find volunteer days and keep track of their hours. You are welcome to join: %(url)s"
+msgstr "Better Volunteer는 사람들이 봉사 활동일을 찾고 활동 시간을 관리하도록 돕습니다. 함께하실 수 있습니다: %(url)s"
+
+#: apps/social/wa.py
+msgid "There is a volunteer day on Better Volunteer that you might like: %(title)s. See it and sign up: %(url)s"
+msgstr "Better Volunteer에 마음에 드실 만한 봉사 활동일이 있습니다: %(title)s. 확인하고 신청해 주십시오: %(url)s"

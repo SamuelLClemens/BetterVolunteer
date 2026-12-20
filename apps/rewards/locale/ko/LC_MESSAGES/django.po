@@ -1,0 +1,874 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/rewards/forms.py
+msgid "What does your business sell?"
+msgstr "귀사가 판매하는 상품은 무엇입니까?"
+
+#: apps/rewards/forms.py
+msgid "Shop address"
+msgstr "매장 주소"
+
+#: apps/rewards/forms.py
+msgid "As a customer would read it: street, number and city."
+msgstr "고객이 보는 형식으로 도로명, 번지 및 도시를 입력해 주십시오."
+
+#: apps/rewards/forms.py
+msgid "Shop pin (latitude, longitude)"
+msgstr "매장 위치 핀(위도, 경도)"
+
+#: apps/rewards/forms.py
+msgid "In a maps app, press and hold your shop, then copy the two numbers. Or stand in the shop and tap Use my location."
+msgstr "지도 앱에서 매장을 길게 누른 다음 두 숫자를 복사해 주십시오. 또는 매장 안에서 '내 위치 사용'을 눌러 주십시오."
+
+#: apps/rewards/forms.py
+msgid "I accept the 5% pledge terms above."
+msgstr "위의 5% 약정 조건에 동의합니다."
+
+#: apps/rewards/forms.py
+msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
+msgstr "32.0853, 34.7818와 같이 두 숫자(위도, 경도 순)를 입력해 주십시오."
+
+#: apps/rewards/forms.py
+msgid "Tick the box to take the pledge."
+msgstr "약정을 하려면 체크 상자를 선택해 주십시오."
+
+#: apps/rewards/pledges.py
+msgid "Only an owner or admin of a business can take the pledge."
+msgstr "업체의 소유자 또는 관리자만 약정할 수 있습니다."
+
+#: apps/rewards/pledges.py
+msgid "Pick what your business sells."
+msgstr "귀사가 판매하는 상품을 선택해 주십시오."
+
+#: apps/rewards/pledges.py
+msgid "Only an owner or admin of a business can end the pledge."
+msgstr "업체의 소유자 또는 관리자만 약정을 종료할 수 있습니다."
+
+#: apps/rewards/pledges.py
+msgid "There is no pledge to end."
+msgstr "종료할 약정이 없습니다."
+
+#: apps/rewards/scan.py
+msgid "This member is not Active at the moment, so the base member discount does not apply. Nothing was recorded."
+msgstr "이 회원은 현재 활성 상태가 아니므로 기본 회원 할인이 적용되지 않습니다. 아무것도 기록되지 않았습니다."
+
+#: apps/rewards/scan.py
+msgid "You cannot record your own card."
+msgstr "본인의 카드는 기록할 수 없습니다."
+
+#: apps/rewards/scan.py
+msgid "This card link has expired. Ask the member to open their card again and share the new link."
+msgstr "이 카드 링크는 만료되었습니다. 회원에게 카드를 다시 열어 새 링크를 공유해 달라고 요청해 주십시오."
+
+#: apps/rewards/scan.py
+msgid "This code was not recognised. Check that the whole link or code was copied, or ask the member to open their card again."
+msgstr "이 코드를 인식하지 못했습니다. 링크 또는 코드 전체가 복사되었는지 확인하거나, 회원에게 카드를 다시 열어 달라고 요청해 주십시오."
+
+#: apps/rewards/scan.py
+msgid "Type the purchase total as a number, like 24.50."
+msgstr "구매 금액을 24.50과 같이 숫자로 입력해 주십시오."
+
+#: apps/rewards/scan.py
+msgid "That total looks too large. Check it and type it again."
+msgstr "입력하신 금액이 너무 큽니다. 확인하고 다시 입력해 주십시오."
+
+#: apps/rewards/scan.py
+msgid "Only people on the business's team can scan cards."
+msgstr "업체 팀의 구성원만 카드를 스캔할 수 있습니다."
+
+#: apps/rewards/scan.py
+msgid "Scan works once the business is approved and has taken the pledge."
+msgstr "업체가 승인되고 약정을 완료하면 스캔을 사용할 수 있습니다."
+
+#: apps/rewards/scan.py
+msgid "This card link was already recorded. Ask the member to open their card again."
+msgstr "이 카드 링크는 이미 기록되었습니다. 회원에게 카드를 다시 열어 달라고 요청해 주십시오."
+
+#: apps/rewards/team.py
+msgid "Your pledge has ended. You no longer show on Perks near me."
+msgstr "약정이 종료되었습니다. 더 이상 내 주변 혜택에 표시되지 않습니다."
+
+#: apps/rewards/team.py
+msgid "Saved. Active members now get the discount at your business."
+msgstr "저장되었습니다. 이제 활성 회원이 귀사에서 할인을 받을 수 있습니다."
+
+#: apps/rewards/team.py
+msgid "You have taken the pledge. Thank you."
+msgstr "약정이 완료되었습니다. 감사합니다."
+
+#: apps/rewards/team.py
+msgid "Recorded: %(percent)s%% off."
+msgstr "기록됨: %(percent)s%% 할인."
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "large"
+msgstr "대형"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "medium"
+msgstr "중형"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "small"
+msgstr "소형"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Gift card"
+msgstr "상품권"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Free merchandise"
+msgstr "무료 상품"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Discount on merchandise"
+msgstr "상품 할인"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "A meal or a service"
+msgstr "식사 또는 서비스"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Discount on a purchase"
+msgstr "구매 할인"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "A %(band)s reward, funded by several businesses together"
+msgstr "여러 업체가 함께 지원하는 %(band)s 보상"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "A %(band)s reward from one participating business"
+msgstr "참여 업체 한 곳이 제공하는 %(band)s 보상"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "A %(band)s reward from a participating business"
+msgstr "참여 업체가 제공하는 %(band)s 보상"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "See new offers %(time)s before other members"
+msgstr "다른 회원보다 %(time)s 먼저 새 혜택을 확인하실 수 있습니다"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Up to %(counter)s claim a month"
+msgid_plural "Up to %(counter)s claims a month"
+msgstr[0] "월 최대 %(counter)s건 청구 가능"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Next to unlock"
+msgstr "다음 해제 예정"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Locked"
+msgstr "잠김"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Progress to this reward"
+msgstr "이 보상까지의 진행 상황"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Unlocked"
+msgstr "해제됨"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Locked: reach %(fruit)s, level %(number)s"
+msgstr "잠김: %(fruit)s, 레벨 %(number)s 도달 필요"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "%(time)s still to go"
+msgstr "앞으로 %(time)s 남음"
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "What would you like to do with this benefit?"
+msgstr "이 혜택을 어떻게 하시겠습니까?"
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "Donate benefit"
+msgstr "혜택 기부"
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "Claim benefit"
+msgstr "혜택 받기"
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "You will claim this benefit. Your place is saved for when a business lists it."
+msgstr "이 혜택을 받게 됩니다. 업체가 혜택을 등록하면 귀하의 자리가 보관됩니다."
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "You are donating this benefit because your switch is on. Choose Claim to keep it."
+msgstr "설정이 켜져 있어 이 혜택이 기부됩니다. 보관하시려면 '받기'를 선택해 주십시오."
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "You are donating this benefit to the Community Pool."
+msgstr "이 혜택을 커뮤니티 풀에 기부합니다."
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "Nothing chosen yet."
+msgstr "아직 선택한 항목이 없습니다."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Amplify your altruism"
+msgstr "이타심을 넓히십시오"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Donate your benefits"
+msgstr "혜택 기부하기"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "You already give your time. Donate your benefits and the goodness you started reaches another member too, so the whole community lasts longer."
+msgstr "이미 시간을 나누고 계십니다. 혜택을 기부하시면 시작하신 선한 영향이 다른 회원에게도 전해져 공동체가 더 오래 지속됩니다."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "On"
+msgstr "켜짐"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Off"
+msgstr "꺼짐"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Donate my benefits is on. Choose Claim on any card to keep that one."
+msgstr "혜택 기부 설정이 켜져 있습니다. 보관하시려면 해당 카드에서 '받기'를 선택해 주십시오."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Donate my benefits is off. Nothing changes until you turn it on."
+msgstr "혜택 기부 설정이 꺼져 있습니다. 켜기 전까지는 아무것도 바뀌지 않습니다."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Turn off Donate my benefits"
+msgstr "혜택 기부 끄기"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Turn on Donate my benefits"
+msgstr "혜택 기부 켜기"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "How it works"
+msgstr "작동 방식"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Turn it on once. Every benefit you unlock then goes to the Community Pool."
+msgstr "한 번만 켜 주십시오. 그 후 해제되는 모든 혜택은 커뮤니티 풀로 전달됩니다."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Another member uses it, which keeps the pool full for longer."
+msgstr "다른 회원이 이용하여 풀이 더 오래 가득 차 있게 됩니다."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Later, the pool will also help people in need who cannot volunteer."
+msgstr "추후에는 봉사할 수 없는 도움이 필요한 사람들도 풀을 통해 지원받게 됩니다."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Offers are open: see For you below. Choose Donate on a benefit held for you to pass it to the Community Pool. Your saved choices apply to the benefits we hold for you from now on."
+msgstr "혜택 제공이 진행 중입니다. 아래의 '내게 맞는 혜택'을 확인해 주십시오. 귀하를 위해 보관된 혜택에서 '기부'를 선택하면 커뮤니티 풀로 전달됩니다. 저장하신 선택은 이제부터 귀하를 위해 보관하는 혜택에 적용됩니다."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Offers are open: see For you below. Donating a benefit does not work yet. Your choices are saved and will be used once it does."
+msgstr "혜택 제공이 진행 중입니다. 아래의 '내게 맞는 혜택'을 확인해 주십시오. 혜택 기부 기능은 아직 작동하지 않습니다. 선택 사항은 저장되었으며 기능이 시작되면 적용됩니다."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Businesses have not listed any benefits yet, so nothing can be claimed or donated today. Your choices are saved and will be used when they do."
+msgstr "아직 등록된 혜택이 없으므로 오늘은 받거나 기부할 수 있는 항목이 없습니다. 선택 사항은 저장되었으며 혜택이 등록되면 적용됩니다."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "A benefit has no cash value, and donating one gives no tax receipt."
+msgstr "혜택은 현금 가치가 없으며, 혜택을 기부해도 세금 영수증이 발급되지 않습니다."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "More about donating"
+msgstr "기부에 대한 자세한 내용"
+
+#: apps/rewards/templates/rewards/_perk.html
+msgid "Show on map"
+msgstr "지도에 표시"
+
+#: apps/rewards/templates/rewards/_perk.html
+msgid "%(percent)s off for Active members"
+msgstr "활성 회원 %(percent)s 할인"
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Your pledge"
+msgstr "내 약정"
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Scan a member card"
+msgstr "회원 카드 스캔"
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Take the pledge"
+msgstr "약정하기"
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Owners and admins take the pledge."
+msgstr "소유자와 관리자가 약정합니다."
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "You give every Active member %(percent)s off."
+msgstr "모든 활성 회원에게 %(percent)s 할인을 제공합니다."
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Give every Active member %(percent)s off. No fee, no app, two minutes."
+msgstr "모든 활성 회원에게 %(percent)s 할인을 제공하십시오. 수수료도, 앱도 필요 없으며 2분이면 됩니다."
+
+#: apps/rewards/templates/rewards/_scan_links.html
+msgid "Record the discount at %(name)s"
+msgstr "%(name)s에서 할인 기록"
+
+#: apps/rewards/templates/rewards/_wallet.html
+msgid "Add to Google Wallet"
+msgstr "Google 월렛에 추가"
+
+#: apps/rewards/templates/rewards/_wallet.html
+msgid "The pass holds your name and card number and the same code as your printed card. It does not show your level or hours."
+msgstr "이 패스에는 이름, 카드 번호 및 인쇄된 카드와 같은 코드가 포함됩니다. 레벨이나 활동 시간은 표시되지 않습니다."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Donate"
+msgstr "기부하기"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Members can donate their benefits to the Community Pool."
+msgstr "회원은 자신의 혜택을 커뮤니티 풀에 기부할 수 있습니다."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Pass your goodness on"
+msgstr "선한 마음을 전하십시오"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Volunteers give their time. Businesses give benefits. Here is how a gift can travel one step further."
+msgstr "봉사자는 시간을 내고 업체는 혜택을 제공합니다. 나눔이 한 걸음 더 나아가는 방법을 안내해 드립니다."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Ways to donate"
+msgstr "기부 방법"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Open to members now"
+msgstr "지금 회원에게 제공 중"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Members who earn benefits can donate them to the Community Pool, where another member can use them. A benefit has no cash value, and donating one gives no tax receipt."
+msgstr "혜택을 얻은 회원은 이를 커뮤니티 풀에 기부할 수 있으며, 그곳에서 다른 회원이 이용할 수 있습니다. 혜택은 현금 가치가 없으며, 혜택을 기부해도 세금 영수증이 발급되지 않습니다."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Donate my benefits"
+msgstr "내 혜택 기부하기"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Join and start volunteering"
+msgstr "가입하고 봉사를 시작하십시오"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Log in"
+msgstr "로그인"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Better Volunteer does not take money. Nothing on this site asks for a card, a bank detail or a payment. If someone asks for money in our name, it is not us."
+msgstr "Better Volunteer는 금전을 받지 않습니다. 이 사이트는 카드 정보, 계좌 정보 또는 결제를 요청하지 않습니다. 저희 이름으로 금전을 요구하는 사람이 있다면 저희가 아닙니다."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Better Volunteer makes no promise about tax treatment. Benefits and donations of benefits are not tax receipts."
+msgstr "Better Volunteer는 세금 처리에 대해 어떠한 보장도 하지 않습니다. 혜택과 혜택 기부는 세금 영수증이 아닙니다."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Are you a business? Offer a benefit"
+msgstr "업체이신가요? 혜택을 제공해 주십시오"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Rewards"
+msgstr "보상"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Every level opens one benefit from participating businesses. Claim it, or pass it on."
+msgstr "레벨마다 참여 업체의 혜택 하나가 열립니다. 받으시거나 다른 분께 전해 주십시오."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Rewards that grow with you"
+msgstr "함께 성장하는 보상"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Each level opens one benefit. Keep it, or pass it on."
+msgstr "레벨마다 혜택 하나가 열립니다. 보관하시거나 다른 분께 전해 주십시오."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your level and your base discount"
+msgstr "내 레벨과 기본 할인"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your level"
+msgstr "내 레벨"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "verified in all"
+msgstr "전체 활동 시간 확인됨"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "You have unlocked every reward. Thank you for all you give."
+msgstr "모든 보상을 해제하셨습니다. 베풀어 주신 모든 활동에 감사드립니다."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your base discount"
+msgstr "내 기본 할인"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Find a volunteer day"
+msgstr "봉사 활동일 찾기"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "See Perks near me"
+msgstr "내 주변 혜택 보기"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Rewards by level"
+msgstr "레벨별 보상"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Higher levels also see new offers earlier and can claim more each month."
+msgstr "레벨이 높을수록 새 혜택을 더 일찍 확인하고 매달 더 많이 청구할 수 있습니다."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Hide the locked rewards"
+msgstr "잠긴 보상 숨기기"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Hide your unlocked rewards"
+msgstr "해제된 보상 숨기기"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Pages of unlocked rewards"
+msgstr "해제된 보상 페이지"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Nothing unlocked yet"
+msgstr "아직 해제된 항목이 없습니다"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your first reward opens with your first level. Every verified hour counts towards it."
+msgstr "첫 번째 보상은 첫 레벨과 함께 열립니다. 확인된 모든 활동 시간이 이에 반영됩니다."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Show all rewards"
+msgstr "모든 보상 보기"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Every reward is unlocked"
+msgstr "모든 보상이 해제되었습니다"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "There is nothing left to unlock. Donate a benefit above, or show your member card at a participating business."
+msgstr "해제할 보상이 더 이상 없습니다. 위에서 혜택을 기부하시거나, 참여 업체에서 회원 카드를 보여 주십시오."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your next reward unlocks at level %(number)s, %(fruit)s: %(time)s more."
+msgstr "다음 보상은 레벨 %(number)s(%(fruit)s)에서 열립니다. 앞으로 %(time)s 더 필요합니다."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Earn your first level: %(time)s more of verified volunteering unlocks level %(number)s, %(fruit)s."
+msgstr "첫 레벨을 얻으십시오. 확인된 봉사 시간이 %(time)s 더 쌓이면 레벨 %(number)s(%(fruit)s)이 열립니다."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "%(percent)s off at participating businesses"
+msgstr "참여 업체에서 %(percent)s 할인"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Every Active member gets it at every participating business, whatever their level. You are Active: you have at least %(hours)s verified hours in the last %(days)s days."
+msgstr "모든 활성 회원은 레벨과 관계없이 참여 업체 어디에서나 이 할인을 받을 수 있습니다. 귀하는 활성 회원입니다. 최근 %(days)s일 동안 확인된 활동 시간이 %(hours)s시간 이상입니다."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Every Active member gets it at every participating business, whatever their level. You become Active with %(hours)s verified hours in the last %(days)s days: %(time)s more to go."
+msgstr "모든 활성 회원은 레벨과 관계없이 참여 업체 어디에서나 이 할인을 받을 수 있습니다. 최근 %(days)s일 동안 확인된 활동 시간이 %(hours)s시간이면 활성 회원이 됩니다. 앞으로 %(time)s 더 필요합니다."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "%(count)s levels, one benefit each. A locked benefit shows its lock and the hours still to go."
+msgstr "%(count)s개 레벨에 각각 혜택 하나가 있습니다. 잠긴 혜택에는 잠금 표시와 남은 시간이 표시됩니다."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "You are here: %(time)s verified"
+msgstr "현재 위치: 확인된 활동 시간 %(time)s"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Show %(counter)s more locked reward"
+msgid_plural "Show %(counter)s more locked rewards"
+msgstr[0] "잠긴 보상 %(counter)s개 더 보기"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Show your unlocked reward"
+msgid_plural "Show your %(counter)s unlocked rewards"
+msgstr[0] "해제된 보상 %(counter)s개 보기"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Take the pledge in two minutes"
+msgstr "2분 만에 약정하기"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Your business is waiting for approval. The pledge is saved now, and you show on Perks near me once we approve it."
+msgstr "귀사의 신청이 승인 대기 중입니다. 약정은 지금 저장되었으며, 승인되면 내 주변 혜택에 표시됩니다."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "You are on the pledge"
+msgstr "약정에 참여하셨습니다"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Discount"
+msgstr "할인"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "What you sell"
+msgstr "판매 상품"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "On Perks near me"
+msgstr "내 주변 혜택에 표시"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Yes"
+msgstr "예"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Once we approve your business"
+msgstr "귀사가 승인된 후"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "The pledge"
+msgstr "약정"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Your cashier scans the member's card with a phone, or types its code, and records the discount. Typing the purchase total is optional."
+msgstr "계산원이 휴대폰으로 회원 카드를 스캔하거나 코드를 입력하여 할인을 기록합니다. 구매 금액 입력은 선택 사항입니다."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "You show on Perks near me, with your address on a map, once we approve your business."
+msgstr "귀사가 승인되면 주소와 함께 지도에서 내 주변 혜택에 표시됩니다."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "The discount is your own price reduction at the till. Better Volunteer takes no part in the sale and no share of it."
+msgstr "할인은 계산대에서 귀사가 직접 적용하는 가격 인하입니다. Better Volunteer는 판매에 관여하거나 그 수익을 나누지 않습니다."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "You may end the pledge at any time. Discounts already recorded stay in your history."
+msgstr "약정은 언제든지 종료하실 수 있습니다. 이미 기록된 할인 내역은 기록에 남습니다."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Change your shop details"
+msgstr "매장 정보 변경"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Tell members where you are"
+msgstr "회원에게 매장 위치 알리기"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Finding your location…"
+msgstr "위치를 찾는 중…"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Pin set. Check it is your shop, not where you are standing."
+msgstr "위치 핀이 설정되었습니다. 현재 서 계신 곳이 아니라 귀사의 매장인지 확인해 주십시오."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Location is blocked. Allow it in your browser, or paste the numbers instead."
+msgstr "위치가 차단되어 있습니다. 브라우저에서 허용하시거나 숫자를 직접 붙여 넣어 주십시오."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "We could not find your location. Paste the numbers instead."
+msgstr "위치를 찾을 수 없습니다. 대신 숫자를 붙여 넣어 주십시오."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Use my location"
+msgstr "내 위치 사용"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Save"
+msgstr "저장"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "End the pledge"
+msgstr "약정 종료"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "You leave Perks near me and Scan stops. Discounts already recorded stay in your history, and you can take the pledge again later."
+msgstr "내 주변 혜택에서 제외되고 스캔 기능이 중지됩니다. 이미 기록된 할인 내역은 기록에 남으며, 나중에 다시 약정하실 수 있습니다."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Owners and admins take the pledge. Ask one of them if you would like your business to join."
+msgstr "소유자와 관리자가 약정합니다. 귀사의 참여를 원하시면 그중 한 분에게 문의해 주십시오."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Back to your dashboard"
+msgstr "대시보드로 돌아가기"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Give every Active member %(percent)s off at %(name)s. No fee, no app and no contract."
+msgstr "%(name)s에서 모든 활성 회원에게 %(percent)s 할인을 제공하십시오. 수수료, 앱, 계약이 필요 없습니다."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Every Active member gets %(percent)s off at your business, every time they pay."
+msgstr "모든 활성 회원은 결제할 때마다 귀사에서 %(percent)s 할인을 받습니다."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Active means %(hours)s verified volunteer hours in the last %(days)s days. You see a member's level and whether they are Active, never a name."
+msgstr "활성 회원이란 최근 %(days)s일 동안 확인된 봉사 시간이 %(hours)s시간 이상인 회원을 말합니다. 귀사는 회원의 레벨과 활성 여부만 볼 수 있으며, 이름은 볼 수 없습니다."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Perks near me"
+msgstr "내 주변 혜택"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Businesses that give every Active volunteer a discount. Look around, then show your member card at the till."
+msgstr "모든 활성 봉사자에게 할인을 제공하는 업체입니다. 둘러보신 후 계산대에서 회원 카드를 보여 주십시오."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Open my member card"
+msgstr "내 회원 카드 열기"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Join as a volunteer"
+msgstr "봉사자로 가입하기"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Find perks"
+msgstr "혜택 찾기"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "What they sell"
+msgstr "판매 상품"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Anything"
+msgstr "전체"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "City or street"
+msgstr "도시 또는 도로명"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Search"
+msgstr "검색"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Clear all filters"
+msgstr "모든 필터 지우기"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Closest first. Your location stays in this browser; we never receive it."
+msgstr "가까운 순서로 표시됩니다. 위치 정보는 이 브라우저에만 머물며 저희가 받지 않습니다."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Location is blocked. Allow it in your browser to sort by distance."
+msgstr "위치가 차단되어 있습니다. 거리순으로 정렬하려면 브라우저에서 허용해 주십시오."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "We could not find your location, so the businesses stay in name order."
+msgstr "위치를 찾을 수 없어 업체가 이름순으로 표시됩니다."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "{distance} from you"
+msgstr "내 위치에서 {distance}"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Showing businesses within {distance} of you."
+msgstr "내 위치에서 {distance} 이내의 업체를 표시합니다."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "No businesses within {distance} of you. Try a wider distance."
+msgstr "내 위치에서 {distance} 이내에 업체가 없습니다. 더 넓은 거리를 선택해 보십시오."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Closest to me"
+msgstr "가까운 순"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Distance"
+msgstr "거리"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Any distance"
+msgstr "모든 거리"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Map of these businesses"
+msgstr "이 업체들의 지도"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Use two fingers to move the map"
+msgstr "두 손가락으로 지도를 이동하십시오"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Use Ctrl + scroll to zoom the map"
+msgstr "Ctrl + 스크롤로 지도를 확대하거나 축소하십시오"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Use ⌘ + scroll to zoom the map"
+msgstr "⌘ + 스크롤로 지도를 확대하거나 축소하십시오"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Turn on JavaScript to see the map."
+msgstr "지도를 보려면 JavaScript를 켜 주십시오."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "No businesses match these filters"
+msgstr "이 필터에 맞는 업체가 없습니다"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Clear a filter or two to see more."
+msgstr "필터를 한두 개 해제하면 더 많이 볼 수 있습니다."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "No perks are listed yet"
+msgstr "아직 등록된 혜택이 없습니다"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "When a business takes the pledge it appears here, with its address on a map."
+msgstr "업체가 약정을 완료하면 지도에 주소와 함께 이곳에 표시됩니다."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Own a business? Take the pledge in two minutes"
+msgstr "업체를 운영하고 계신가요? 2분 만에 약정하십시오"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Businesses that give every Active member %(percent)s off. Open your member card at the till and they do the rest."
+msgstr "모든 활성 회원에게 %(percent)s 할인을 제공하는 업체입니다. 계산대에서 회원 카드를 열어 주시면 나머지는 자동으로 처리됩니다."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "%(count)s business gives the discount"
+msgid_plural "%(count)s businesses give the discount"
+msgstr[0] "할인을 제공하는 업체 %(count)s곳"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Showing the first %(shown)s. Narrow your search to see the rest."
+msgstr "처음 %(shown)s곳을 표시합니다. 나머지를 보시려면 검색 조건을 좁혀 주십시오."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Scan opens when you have taken the pledge"
+msgstr "약정을 완료하면 스캔 기능이 열립니다"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Your business is waiting for approval. Scan opens as soon as we approve it and you have taken the pledge."
+msgstr "귀사의 신청이 승인 대기 중입니다. 승인되고 약정을 완료하시면 스캔 기능이 열립니다."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Take the pledge, then scan a member's card to give the discount."
+msgstr "약정을 완료한 후 회원 카드를 스캔하여 할인을 적용하십시오."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Go to your pledge"
+msgstr "내 약정으로 이동"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Valid card"
+msgstr "유효한 카드"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Active"
+msgstr "활성"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Purchase total before the discount (optional)"
+msgstr "할인 전 구매 금액(선택 사항)"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Leave it empty if you would rather not say. We never show it to the member or to anyone else."
+msgstr "말씀하고 싶지 않으시면 비워 두십시오. 이 금액은 회원이나 다른 누구에게도 표시되지 않습니다."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Record the discount"
+msgstr "할인 기록"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Not active"
+msgstr "활성 아님"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Expired card"
+msgstr "만료된 카드"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Your own card"
+msgstr "본인의 카드"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Not a valid card"
+msgstr "유효하지 않은 카드"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Card code or link"
+msgstr "카드 코드 또는 링크"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Or open the member's QR code with your phone's camera while you are signed in here, and tap Record."
+msgstr "또는 이곳에 로그인한 상태에서 휴대폰 카메라로 회원의 QR 코드를 열고 '기록'을 누르십시오."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Check the card"
+msgstr "카드 확인"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "A member with a voucher from one of your offers?"
+msgstr "귀사의 혜택 쿠폰을 가진 회원이신가요?"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Record a voucher"
+msgstr "쿠폰 기록"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Recorded lately"
+msgstr "최근 기록"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Nothing recorded yet. Ask a member to open their card, then check it here."
+msgstr "아직 기록된 내용이 없습니다. 회원에게 카드를 열어 달라고 요청한 후 이곳에서 확인해 주십시오."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Give this member %(percent)s off, then record it."
+msgstr "이 회원에게 %(percent)s 할인을 적용한 후 기록해 주십시오."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "%(ago)s ago"
+msgstr "%(ago)s 전"
+
+#: apps/rewards/views.py
+msgid "Donate my benefits is on. Thank you for passing your goodness on."
+msgstr "혜택 기부 설정이 켜져 있습니다. 선한 마음을 전해 주셔서 감사합니다."
+
+#: apps/rewards/views.py
+msgid "Donate my benefits is off. You can turn it on again at any time."
+msgstr "혜택 기부 설정이 꺼져 있습니다. 언제든지 다시 켜실 수 있습니다."
+
+#: apps/rewards/views.py
+msgid "That benefit is still locked, so there was nothing to save."
+msgstr "해당 혜택은 아직 잠겨 있어 저장할 항목이 없습니다."
+
+#: apps/rewards/data/perks.json
+msgid "Food and drink"
+msgstr "식음료"
+
+#: apps/rewards/data/perks.json
+msgid "Groceries"
+msgstr "식료품"
+
+#: apps/rewards/data/perks.json
+msgid "Clothing and shoes"
+msgstr "의류 및 신발"
+
+#: apps/rewards/data/perks.json
+msgid "School and children's supplies"
+msgstr "학용품 및 아동용품"
+
+#: apps/rewards/data/perks.json
+msgid "Health and beauty"
+msgstr "건강 및 뷰티"
+
+#: apps/rewards/data/perks.json
+msgid "Services and repairs"
+msgstr "서비스 및 수리"
+
+#: apps/rewards/data/perks.json
+msgid "Culture and entertainment"
+msgstr "문화 및 여가"
+
+#: apps/rewards/data/perks.json
+msgid "Something else"
+msgstr "기타"

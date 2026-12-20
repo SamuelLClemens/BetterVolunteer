@@ -1,0 +1,330 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/bizpage/csvfile.py
+msgid "Growth numbers"
+msgstr "Показники зростання"
+
+#: apps/bizpage/csvfile.py
+msgid "From"
+msgstr "Від"
+
+#: apps/bizpage/csvfile.py
+msgid "To"
+msgstr "До"
+
+#: apps/bizpage/csvfile.py
+msgid "Figure"
+msgstr "Показник"
+
+#: apps/bizpage/csvfile.py
+msgid "Value"
+msgstr "Значення"
+
+#: apps/bizpage/report.py
+msgid "Units released to members"
+msgstr "Одиниць видано учасникам"
+
+#: apps/bizpage/report.py
+msgid "Units held for members"
+msgstr "Одиниць зарезервовано для учасників"
+
+#: apps/bizpage/report.py
+msgid "Units claimed"
+msgstr "Одиниць отримано"
+
+#: apps/bizpage/report.py
+msgid "Units used"
+msgstr "Одиниць використано"
+
+#: apps/bizpage/report.py
+msgid "Units donated to the Community Pool"
+msgstr "Одиниць передано до Спільного фонду"
+
+#: apps/bizpage/report.py
+msgid "Units that came back unused after a member had them"
+msgstr "Одиниць, що повернулися невикористаними після того, як учасник їх отримав"
+
+#: apps/bizpage/report.py
+msgid "Volunteer-customers"
+msgstr "Клієнти-волонтери"
+
+#: apps/bizpage/report.py
+msgid "What the perks cost"
+msgstr "Вартість пільг"
+
+#: apps/bizpage/report.py
+msgid "Benefits you released"
+msgstr "Пільги, які Ви видали"
+
+#: apps/bizpage/report.py
+msgid "New volunteer-customers"
+msgstr "Нові клієнти-волонтери"
+
+#: apps/bizpage/report.py
+msgid "Returning volunteer-customers"
+msgstr "Клієнти-волонтери, що повертаються"
+
+#: apps/bizpage/report.py
+msgid "Repeat rate"
+msgstr "Частка повторних відвідувань"
+
+#: apps/bizpage/report.py
+msgid "Visits"
+msgstr "Відвідування"
+
+#: apps/bizpage/report.py
+msgid "Perk cost"
+msgstr "Вартість пільги"
+
+#: apps/bizpage/report.py
+msgid "Cost for each visit"
+msgstr "Вартість кожного відвідування"
+
+#: apps/bizpage/report.py
+msgid "Members reached"
+msgstr "Досягнуто учасників"
+
+#: apps/bizpage/templates/bizpage/_directory_link.html
+msgid "Businesses that give back"
+msgstr "Бізнеси, що віддають назад"
+
+#: apps/bizpage/templates/bizpage/_entry.html
+msgid "%(percent)s off for Active volunteers"
+msgstr "Знижка %(percent)s для активних волонтерів"
+
+#: apps/bizpage/templates/bizpage/_growth.html
+msgid "Your growth numbers"
+msgstr "Ваші показники зростання"
+
+#: apps/bizpage/templates/bizpage/_growth.html
+msgid "Download these figures (CSV)"
+msgstr "Завантажити ці показники (CSV)"
+
+#: apps/bizpage/templates/bizpage/_growth.html
+msgid "Only your team sees this. It covers the last %(days)s days, from %(start)s. It counts people and never names them: a figure that rests on fewer than 10 people stays hidden."
+msgstr "Це бачить лише Ваша команда. Охоплює останні %(days)s днів, починаючи з %(start)s. Рахуються люди, імена не називаються: показник, що спирається менш ніж на 10 людей, приховується."
+
+#: apps/bizpage/templates/bizpage/_links.html
+msgid "Logo and banner"
+msgstr "Логотип і банер"
+
+#: apps/bizpage/templates/bizpage/_links.html
+msgid "Window sticker"
+msgstr "Наклейка на вітрину"
+
+#: apps/bizpage/templates/bizpage/_perks.html
+msgid "How this business thanks volunteers"
+msgstr "Як цей бізнес дякує волонтерам"
+
+#: apps/bizpage/templates/bizpage/_perks.html
+msgid "What they sell"
+msgstr "Що вони продають"
+
+#: apps/bizpage/templates/bizpage/_perks.html
+msgid "Where"
+msgstr "Місце"
+
+#: apps/bizpage/templates/bizpage/_perks.html
+msgid "Every <a href=\"%(levels_url)s\">Active</a> volunteer gets %(percent)s off here. Open your member card at the till and they do the rest."
+msgstr "Кожен <a href=\"%(levels_url)s\">активний</a> волонтер отримує тут знижку %(percent)s. Покажіть картку учасника на касі, а решту зроблять вони."
+
+#: apps/bizpage/templates/bizpage/_picture_form.html
+msgid "No picture yet."
+msgstr "Зображення ще немає."
+
+#: apps/bizpage/templates/bizpage/_picture_form.html
+msgid "I have the right to show this picture."
+msgstr "Я маю право показувати це зображення."
+
+#: apps/bizpage/templates/bizpage/_picture_form.html
+msgid "Save the picture"
+msgstr "Зберегти зображення"
+
+#: apps/bizpage/templates/bizpage/_picture_form.html
+msgid "Remove the picture"
+msgstr "Видалити зображення"
+
+#: apps/bizpage/templates/bizpage/_sponsored.html
+msgid "Sponsored by this business"
+msgstr "Спонсорується цим бізнесом"
+
+#: apps/bizpage/templates/bizpage/_tail.html
+msgid "More about this page"
+msgstr "Детальніше про цю сторінку"
+
+#: apps/bizpage/templates/bizpage/_tail.html
+msgid "More businesses that give back"
+msgstr "Більше бізнесів, що віддають назад"
+
+#: apps/bizpage/templates/bizpage/_tail.html
+msgid "Report this logo"
+msgstr "Поскаржитися на цей логотип"
+
+#: apps/bizpage/templates/bizpage/_tail.html
+msgid "Report this banner"
+msgstr "Поскаржитися на цей банер"
+
+#: apps/bizpage/templates/bizpage/_tail.html
+msgid "More businesses that give back around %(area)s"
+msgstr "Більше бізнесів, що віддають назад, у районі %(area)s"
+
+#: apps/bizpage/templates/bizpage/directory.html
+msgid "Local businesses that thank every Active volunteer with a discount. Look around, then show your member card at the till."
+msgstr "Місцеві бізнеси, які дякують кожному активному волонтеру знижкою. Перегляньте пропозиції, а потім покажіть картку учасника на касі."
+
+#: apps/bizpage/templates/bizpage/directory.html
+msgid "Local businesses that thank every Active volunteer with a discount. Show your member card at the till and they do the rest."
+msgstr "Місцеві бізнеси, які дякують кожному активному волонтеру знижкою. Покажіть картку учасника на касі, а решту зроблять вони."
+
+#: apps/bizpage/templates/bizpage/directory.html
+msgid "Find perks on a map"
+msgstr "Знайти пільги на карті"
+
+#: apps/bizpage/templates/bizpage/directory.html
+msgid "Areas"
+msgstr "Райони"
+
+#: apps/bizpage/templates/bizpage/directory.html
+msgid "All areas"
+msgstr "Усі райони"
+
+#: apps/bizpage/templates/bizpage/directory.html
+msgid "Other places"
+msgstr "Інші місця"
+
+#: apps/bizpage/templates/bizpage/directory.html
+msgid "No business in this area has taken the pledge yet"
+msgstr "У цьому районі жоден бізнес ще не взяв на себе зобов'язання"
+
+#: apps/bizpage/templates/bizpage/directory.html
+msgid "A business that takes the pledge shows up in its area at once."
+msgstr "Бізнес, який бере на себе зобов'язання, одразу з'являється у своєму районі."
+
+#: apps/bizpage/templates/bizpage/directory.html
+msgid "No business in your country has taken the pledge yet"
+msgstr "У Вашій країні жоден бізнес ще не взяв на себе зобов'язання"
+
+#: apps/bizpage/templates/bizpage/directory.html
+msgid "A business that takes the pledge shows up here at once."
+msgstr "Бізнес, який бере на себе зобов'язання, одразу з'являється тут."
+
+#: apps/bizpage/templates/bizpage/directory.html
+msgid "Showing %(shown)s of %(total)s. Pick an area above to see them all."
+msgstr "Показано %(shown)s з %(total)s. Оберіть район вище, щоб побачити всі."
+
+#: apps/bizpage/templates/bizpage/look.html
+msgid "Your logo is the picture beside your business name. The banner is a wide picture at the top of your page. Everyone who opens your page can see both once it is approved. Use pictures you own or have the right to show, with no faces of people who did not agree to it."
+msgstr "Логотип це зображення поруч із назвою Вашого бізнесу. Банер це широке зображення у верхній частині Вашої сторінки. Після схвалення обидва бачитиме кожен, хто відкриє Вашу сторінку. Використовуйте зображення, які Вам належать або на показ яких Ви маєте право, без облич людей, які на це не погодилися."
+
+#: apps/bizpage/templates/bizpage/look.html
+msgid "Logo"
+msgstr "Логотип"
+
+#: apps/bizpage/templates/bizpage/look.html
+msgid "Banner"
+msgstr "Банер"
+
+#: apps/bizpage/templates/bizpage/look.html
+msgid "Picture (square is best, at least 200 pixels)"
+msgstr "Зображення (найкраще квадратне, щонайменше 200 пікселів)"
+
+#: apps/bizpage/templates/bizpage/look.html
+msgid "Picture (wide, at least 800 pixels)"
+msgstr "Зображення (широке, щонайменше 800 пікселів)"
+
+#: apps/bizpage/templates/bizpage/look.html
+msgid "Only owners and admins can change these."
+msgstr "Змінювати це можуть лише власники та адміністратори."
+
+#: apps/bizpage/templates/bizpage/look.html
+msgid "Back to your page settings"
+msgstr "Повернутися до налаштувань сторінки"
+
+#: apps/bizpage/templates/bizpage/look.html
+msgid "See how your public page looks"
+msgstr "Подивіться, як виглядає ваша публічна сторінка"
+
+#: apps/bizpage/templates/bizpage/sticker.html
+msgid "Print this page and put the sticker in your window or by the till. Volunteers who scan the code see your page and how the discount works."
+msgstr "Надрукуйте цю сторінку та розмістіть наклейку у вітрині або біля каси. Волонтери, які відскануватимуть код, побачать Вашу сторінку та те, як працює знижка."
+
+#: apps/bizpage/templates/bizpage/sticker.html
+msgid "Print the sticker"
+msgstr "Надрукувати наклейку"
+
+#: apps/bizpage/templates/bizpage/sticker.html
+msgid "Or press Ctrl+P (⌘P on a Mac) and choose your printer."
+msgstr "Або натисніть Ctrl+P (⌘P на Mac) і оберіть принтер."
+
+#: apps/bizpage/templates/bizpage/sticker.html
+msgid "The sticker is ready once we approve your business. Until then the page its code opens is visible only to your team."
+msgstr "Наклейка буде готова після схвалення Вашого бізнесу. До того часу сторінку, яку відкриває її код, бачить лише Ваша команда."
+
+#: apps/bizpage/templates/bizpage/sticker.html
+msgid "The sticker says volunteers get a discount, so it needs your pledge first."
+msgstr "На наклейці написано, що волонтери отримують знижку, тож спочатку потрібне Ваше зобов'язання."
+
+#: apps/bizpage/templates/bizpage/sticker.html
+msgid "Take the pledge"
+msgstr "Взяти зобов'язання"
+
+#: apps/bizpage/templates/bizpage/sticker.html
+msgid "The window sticker"
+msgstr "Наклейка на вітрину"
+
+#: apps/bizpage/templates/bizpage/sticker.html
+msgid "Better Volunteer"
+msgstr "Better Volunteer"
+
+#: apps/bizpage/templates/bizpage/sticker.html
+msgid "We thank volunteers"
+msgstr "Ми дякуємо волонтерам"
+
+#: apps/bizpage/templates/bizpage/sticker.html
+msgid "QR code that opens our page"
+msgstr "QR-код, що відкриває нашу сторінку"
+
+#: apps/bizpage/templates/bizpage/sticker.html
+msgid "Scan to see how it works"
+msgstr "Скануйте, щоб дізнатися, як це працює"
+
+#: apps/bizpage/templates/bizpage/sticker.html
+msgid "%(percent)s off for every Active volunteer"
+msgstr "Знижка %(percent)s для кожного активного волонтера"
+
+#: apps/bizpage/tiers.py
+msgid "Supporter"
+msgstr "Прихильник"
+
+#: apps/bizpage/tiers.py
+msgid "Partner"
+msgstr "Партнер"
+
+#: apps/bizpage/tiers.py
+msgid "Champion"
+msgstr "Чемпіон"
+
+#: apps/bizpage/views.py
+msgid "The picture was removed."
+msgstr "Зображення видалено."
+
+#: apps/bizpage/views.py
+msgid "Tick the box to say you have the right to show this picture."
+msgstr "Позначте поле, щоб підтвердити, що Ви маєте право показувати це зображення."
+
+#: apps/bizpage/views.py
+msgid "Choose a picture first."
+msgstr "Спершу оберіть зображення."
+
+#: apps/bizpage/views.py
+msgid "Your picture is saved."
+msgstr "Ваше зображення збережено."
+
+#: apps/bizpage/views.py
+msgid "Choose what to change first."
+msgstr "Спочатку оберіть, що змінити."

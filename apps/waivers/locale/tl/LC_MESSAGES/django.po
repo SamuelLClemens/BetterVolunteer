@@ -1,0 +1,154 @@
+#
+msgid ""
+msgstr ""
+"Language: tl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/waivers/rules.py
+msgid "Read and accept this day's waiver before you join."
+msgstr "Basahin at tanggapin ang waiver ng araw na ito bago ka sumali."
+
+#: apps/waivers/rules.py
+msgid "Only an owner or an admin can change the waiver."
+msgstr "Tanging may-ari o admin lamang ang maaaring magpalit ng waiver."
+
+#: apps/waivers/rules.py
+msgid "Write a title and the waiver text."
+msgstr "Sumulat ng pamagat at teksto ng waiver."
+
+#: apps/waivers/rules.py
+msgid "The title or the text is too long."
+msgstr "Masyadong mahaba ang pamagat o teksto."
+
+#: apps/waivers/rules.py
+msgid "Publish a waiver before a day can require it."
+msgstr "Maglathala ng waiver bago hingin ito ng isang araw."
+
+#: apps/waivers/rules.py
+msgid "The waiver changed. Read the new version and accept it."
+msgstr "Nagbago ang waiver. Basahin ang bagong bersyon at tanggapin ito."
+
+#: apps/waivers/rules.py
+msgid "Type your full name."
+msgstr "I-type ang iyong buong pangalan."
+
+#: apps/waivers/rules.py
+msgid "Type today's date."
+msgstr "I-type ang petsa ngayon."
+
+#: apps/waivers/teamviews.py
+msgid "Version %(number)d is now the current waiver."
+msgstr "Ang bersyon %(number)d ang kasalukuyang waiver na ngayon."
+
+#: apps/waivers/templates/waivers/_panel.html
+msgid "You accepted this day's waiver."
+msgstr "Tinanggap mo ang waiver ng araw na ito."
+
+#: apps/waivers/templates/waivers/_panel.html
+msgid "This day asks you to read and accept a waiver before you join."
+msgstr "Humihingi ang araw na ito na basahin at tanggapin mo ang isang waiver bago ka sumali."
+
+#: apps/waivers/templates/waivers/_panel.html
+msgid "Read and accept the waiver"
+msgstr "Basahin at tanggapin ang waiver"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Waiver text"
+msgstr "Teksto ng waiver"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "You accepted this version."
+msgstr "Tinanggap mo ang bersyong ito."
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Your full name"
+msgstr "Ang iyong buong pangalan"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Today's date"
+msgstr "Petsa ngayon"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Typing your name and the date is your signature. It is saved with this version of the waiver and appears in your data download."
+msgstr "Ang pag-type ng iyong pangalan at petsa ay ang iyong lagda. Nai-save ito kasama ng bersyong ito ng waiver at lumalabas sa iyong pag-download ng data."
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "I accept this waiver"
+msgstr "Tinatanggap ko ang waiver na ito"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "Back to the volunteer day"
+msgstr "Bumalik sa araw ng boluntaryo"
+
+#: apps/waivers/templates/waivers/accept.html
+msgid "%(name)s asks every volunteer to accept this waiver (version %(number)s) before joining {{ event.title }}."
+msgstr "Hinihiling ng %(name)s sa bawat boluntaryo na tanggapin ang waiver na ito (bersyon %(number)s) bago sumali sa {{ event.title }}."
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Waiver"
+msgstr "Waiver"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Write a waiver and choose the days that need it. A volunteer accepts the current version, with a typed full name and date, before joining. A new version asks everyone again. Earlier versions and their acceptances are kept."
+msgstr "Sumulat ng waiver at piliin ang mga araw na nangangailangan nito. Tinatanggap ng boluntaryo ang kasalukuyang bersyon, na may na-type na buong pangalan at petsa, bago sumali. Muling hinihingi ng bagong bersyon ang lahat. Nananatili ang mga naunang bersyon at ang mga pagtanggap sa mga ito."
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Publish a new version"
+msgstr "Maglathala ng bagong bersyon"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Title"
+msgstr "Pamagat"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Text"
+msgstr "Teksto"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Publish"
+msgstr "Maglathala"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Versions"
+msgstr "Mga bersyon"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Current"
+msgstr "Kasalukuyan"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "No waiver yet."
+msgstr "Wala pang waiver."
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Upcoming days"
+msgstr "Mga paparating na araw"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Needs the waiver"
+msgstr "Kailangan ang waiver"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Stop requiring"
+msgstr "Itigil ang paghingi"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Require the waiver"
+msgstr "Hingin ang waiver"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "No upcoming days."
+msgstr "Walang paparating na araw."
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Back to the dashboard"
+msgstr "Bumalik sa dashboard"
+
+#: apps/waivers/templates/waivers/manage.html
+msgid "Version %(number)s: %(title)s (%(when)s), accepted by %(count)s."
+msgstr "Bersyon %(number)s: %(title)s (%(when)s), tinanggap ng %(count)s."
+
+#: apps/waivers/views.py
+msgid "Thank you. You accepted the waiver. Tap Join to take your place."
+msgstr "Salamat. Tinanggap mo ang waiver. Pindutin ang Sumali upang kunin ang iyong puwesto."

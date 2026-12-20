@@ -1,0 +1,282 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/memories/services.py
+msgid "Write something first."
+msgstr "Спочатку напишіть текст."
+
+#: apps/memories/services.py
+msgid "This entry is too long. Shorten it and try again."
+msgstr "Запис занадто довгий. Скоротіть його й спробуйте знову."
+
+#: apps/memories/services.py
+msgid "Choose one of your days with verified hours."
+msgstr "Оберіть один із ваших днів з підтвердженими годинами."
+
+#: apps/memories/services.py
+msgid "Choose a nonprofit you have verified hours at."
+msgstr "Оберіть неприбуткову організацію, в якій у вас є підтверджені години."
+
+#: apps/memories/services.py
+msgid "The journal is not available."
+msgstr "Щоденник недоступний."
+
+#: apps/memories/services.py
+msgid "You wrote a lot today. Try again tomorrow."
+msgstr "Сьогодні ви написали багато. Спробуйте знову завтра."
+
+#: apps/memories/services.py
+msgid "This day takes no photos. Remove the photos from the entry before tying it to this day."
+msgstr "Для цього дня фотографії не додаються. Перш ніж прив'язати запис до цього дня, приберіть із нього фотографії."
+
+#: apps/memories/services.py
+msgid "Photos are not available."
+msgstr "Фотографії недоступні."
+
+#: apps/memories/services.py
+msgid "This day takes no photos."
+msgstr "Для цього дня фотографії не додаються."
+
+#: apps/memories/services.py
+msgid "This entry holds the most photos we allow."
+msgstr "Цей запис уже містить найбільшу дозволену кількість фотографій."
+
+#: apps/memories/services.py
+msgid "Tick that everyone shown agreed before adding a photo to a shared entry."
+msgstr "Позначте, що всі, хто зображений, погодилися, перш ніж додати фотографію до спільного запису."
+
+#: apps/memories/services.py
+msgid "Photos stay Only me for now."
+msgstr "Поки що фотографії видно тільки вам."
+
+#: apps/memories/services.py
+msgid "That photo is not in this entry."
+msgstr "Цієї фотографії немає в цьому записі."
+
+#: apps/memories/services.py
+msgid "Sharing is not available."
+msgstr "Поширення недоступне."
+
+#: apps/memories/services.py
+msgid "Choose who sees this entry."
+msgstr "Оберіть, хто бачитиме цей запис."
+
+#: apps/memories/services.py
+msgid "This day takes no photos. Remove the photos to share the words."
+msgstr "Для цього дня фотографії не додаються. Щоб поділитися текстом, приберіть фотографії."
+
+#: apps/memories/services.py
+msgid "Photos stay Only me for now. Remove them to share the words."
+msgstr "Поки що фотографії видно тільки вам. Щоб поділитися текстом, приберіть їх."
+
+#: apps/memories/services.py
+msgid "Tick that everyone shown agreed before sharing photos."
+msgstr "Позначте, що всі, хто зображений, погодилися, перш ніж ділитися фотографіями."
+
+#: apps/memories/templates/memories/_privacy_row.html
+msgid "Memories"
+msgstr "Спогади"
+
+#: apps/memories/templates/memories/_privacy_row.html
+msgid "Every entry is yours alone until you choose who sees it. A photo is shared only when you tick that everyone shown agreed, and it is saved without its location. Our team does not read your entries unless someone reports one you shared."
+msgstr "Кожен запис належить лише вам, доки ви не оберете, хто його бачитиме. Фотографією діляться лише тоді, коли ви позначаєте, що всі, хто на ній зображений, погодилися, і вона зберігається без місця знімання. Наша команда не читає ваші записи, якщо хтось не поскаржився на запис, яким ви поділилися."
+
+#: apps/memories/templates/memories/_year_ago.html
+msgid "One year ago today"
+msgstr "Рік тому сьогодні"
+
+#: apps/memories/templates/memories/_year_ago.html
+msgid "Open"
+msgstr "Відкрити"
+
+#: apps/memories/templates/memories/detail.html
+msgid "Memory"
+msgstr "Спогад"
+
+#: apps/memories/templates/memories/detail.html
+msgid "Our team has hidden this entry from everyone but you."
+msgstr "Наша команда приховала цей запис від усіх, крім вас."
+
+#: apps/memories/templates/memories/detail.html
+msgid "The entry"
+msgstr "Запис"
+
+#: apps/memories/templates/memories/detail.html
+msgid "A photo from this memory"
+msgstr "Фотографія з цього спогаду"
+
+#: apps/memories/templates/memories/detail.html
+msgid "Remove photo"
+msgstr "Прибрати фотографію"
+
+#: apps/memories/templates/memories/detail.html
+msgid "Edit"
+msgstr "Редагувати"
+
+#: apps/memories/templates/memories/detail.html
+msgid "Photos"
+msgstr "Фотографії"
+
+#: apps/memories/templates/memories/detail.html
+msgid "This day takes no photos, so none can be added to this entry."
+msgstr "Для цього дня фотографії не додаються, тому до цього запису їх не можна додати."
+
+#: apps/memories/templates/memories/detail.html
+msgid "Add a photo"
+msgstr "Додати фото"
+
+#: apps/memories/templates/memories/detail.html
+msgid "Everyone shown in the photos agreed to it."
+msgstr "Усі, хто зображений на фотографіях, погодилися на це."
+
+#: apps/memories/templates/memories/detail.html
+msgid "Add photo"
+msgstr "Додати фотографію"
+
+#: apps/memories/templates/memories/detail.html
+msgid "Who sees this entry"
+msgstr "Хто бачить цей запис"
+
+#: apps/memories/templates/memories/detail.html
+msgid "A new entry is only yours. Your connections and others see only what you choose here. A photo is shared only when you tick that everyone shown in it agreed."
+msgstr "Новий запис належить лише вам. Ваші контакти й інші користувачі бачать лише те, що ви оберете тут. Фотографією діляться лише тоді, коли ви позначаєте, що всі, хто на ній зображений, погодилися."
+
+#: apps/memories/templates/memories/detail.html
+msgid "Photos stay only yours for now. Remove them to share the words."
+msgstr "Фотографії поки видно тільки вам. Щоб поділитися текстом, приберіть їх."
+
+#: apps/memories/templates/memories/detail.html
+msgid "Save who sees this"
+msgstr "Зберегти, хто це бачить"
+
+#: apps/memories/templates/memories/detail.html
+msgid "Delete this entry"
+msgstr "Видалити цей запис"
+
+#: apps/memories/templates/memories/detail.html
+msgid "The entry and its photos are deleted for good. This cannot be undone."
+msgstr "Запис і його фотографії буде видалено назавжди. Цю дію не можна скасувати."
+
+#: apps/memories/templates/memories/detail.html
+msgid "Delete the entry and its photos"
+msgstr "Видалити запис і його фотографії"
+
+#: apps/memories/templates/memories/detail.html
+msgid "At most %(count)s photos. The photo is saved without its location or camera details."
+msgstr "Не більше %(count)s фотографій. Фотографія зберігається без місця знімання та даних камери."
+
+#: apps/memories/templates/memories/form.html
+msgid "Edit entry"
+msgstr "Редагувати запис"
+
+#: apps/memories/templates/memories/form.html
+msgid "Write an entry"
+msgstr "Написати запис"
+
+#: apps/memories/templates/memories/form.html
+msgid "Only you can see this entry until you choose to share it."
+msgstr "Лише ви бачите цей запис, доки не вирішите, чим ним поділитися."
+
+#: apps/memories/templates/memories/form.html
+msgid "Your entry"
+msgstr "Ваш запис"
+
+#: apps/memories/templates/memories/form.html
+msgid "A day it is about (optional)"
+msgstr "День, якого стосується запис (необов'язково)"
+
+#: apps/memories/templates/memories/form.html
+msgid "No day"
+msgstr "Без дня"
+
+#: apps/memories/templates/memories/form.html
+msgid "Only days you have verified hours for are listed."
+msgstr "Показано лише дні, для яких у вас є підтверджені години."
+
+#: apps/memories/templates/memories/form.html
+msgid "A nonprofit it is about (optional)"
+msgstr "Неприбуткова організація, якої стосується запис (необов'язково)"
+
+#: apps/memories/templates/memories/form.html
+msgid "No nonprofit"
+msgstr "Без організації"
+
+#: apps/memories/templates/memories/form.html
+msgid "A day you choose brings its nonprofit."
+msgstr "Обраний вами день визначає його неприбуткову організацію."
+
+#: apps/memories/templates/memories/form.html
+msgid "Save"
+msgstr "Зберегти"
+
+#: apps/memories/templates/memories/form.html
+msgid "Cancel"
+msgstr "Скасувати"
+
+#: apps/memories/templates/memories/list.html
+msgid "A private journal of the days you volunteered. Every entry is only yours until you choose to share it."
+msgstr "Приватний щоденник днів, коли ви волонтерили. Кожен запис належить лише вам, доки ви не вирішите, чим ним поділитися."
+
+#: apps/memories/templates/memories/list.html
+msgid "Your entries"
+msgstr "Ваші записи"
+
+#: apps/memories/templates/memories/list.html
+msgid "You have not written an entry yet."
+msgstr "Ви ще не написали жодного запису."
+
+#: apps/memories/templates/memories/shared.html
+msgid "A memory"
+msgstr "Спогад"
+
+#: apps/memories/templates/memories/shared.html
+msgid "Report this entry"
+msgstr "Поскаржитися на цей запис"
+
+#: apps/memories/templates/memories/shared.html
+msgid "A memory from %(name)s"
+msgstr "Спогад від %(name)s"
+
+#: apps/memories/templates/memories/shared.html
+msgid "A member"
+msgstr "Учасник"
+
+#: apps/memories/views.py
+msgid "Saved. Only you can see this entry."
+msgstr "Збережено. Цей запис бачите лише ви."
+
+#: apps/memories/views.py
+msgid "Saved."
+msgstr "Збережено."
+
+#: apps/memories/views.py
+msgid "The entry and its photos are deleted."
+msgstr "Запис і його фотографії видалено."
+
+#: apps/memories/views.py
+msgid "Choose a photo first."
+msgstr "Спочатку оберіть фотографію."
+
+#: apps/memories/views.py
+msgid "Photo added."
+msgstr "Фотографію додано."
+
+#: apps/memories/views.py
+msgid "Photo removed."
+msgstr "Фотографію прибрано."
+
+#: apps/memories/views.py
+msgid "Saved. Who sees this entry is updated."
+msgstr "Збережено. Список тих, хто бачить запис, оновлено."
+
+#: apps/memories/views.py
+msgid "You have sent the most reports we take in one day. Please try again tomorrow."
+msgstr "Ви надіслали максимальну кількість звітів, яку ми приймаємо за один день. Спробуйте знову завтра."
+
+#: apps/memories/views.py
+msgid "Choose a reason."
+msgstr "Оберіть причину."

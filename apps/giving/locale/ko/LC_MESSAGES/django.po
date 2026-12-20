@@ -1,0 +1,586 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/giving/donations.py
+msgid "Enter an amount such as 10 or 10.50."
+msgstr "10 또는 10.50과 같이 금액을 입력해 주세요."
+
+#: apps/giving/donations.py
+msgid "Enter the amount as a whole number of cents or agorot."
+msgstr "금액을 센트 또는 아고롯 단위의 정수로 입력해 주세요."
+
+#: apps/giving/donations.py
+msgid "That amount is outside what this page takes."
+msgstr "이 페이지에서 받을 수 있는 금액 범위를 벗어났습니다."
+
+#: apps/giving/donations.py
+msgid "Donation to Better Volunteer"
+msgstr "Better Volunteer 후원금"
+
+#: apps/giving/donations.py
+msgid "The payment page could not be opened. Nothing was charged."
+msgstr "결제 페이지를 열 수 없었습니다. 요금은 청구되지 않았습니다."
+
+#: apps/giving/drawviews.py
+msgid "This draw is not taking entries."
+msgstr "이 추첨은 현재 참여를 받지 않습니다."
+
+#: apps/giving/drawviews.py
+msgid "Better Volunteer staff do not enter draws."
+msgstr "Better Volunteer 직원은 추첨에 참여할 수 없습니다."
+
+#: apps/giving/drawviews.py
+msgid "Draws are not open to members under 18."
+msgstr "18세 미만 회원은 추첨에 참여할 수 없습니다."
+
+#: apps/giving/drawviews.py
+msgid "Draws open to members from the first fruit level."
+msgstr "첫 번째 과일 레벨부터 회원이 추첨에 참여할 수 있습니다."
+
+#: apps/giving/drawviews.py
+msgid "This gift card is more than a member's yearly limit for gift cards."
+msgstr "이 상품권은 회원의 연간 상품권 한도를 넘습니다."
+
+#: apps/giving/drawviews.py
+msgid "The time to answer has passed."
+msgstr "응답 기한이 지났습니다."
+
+#: apps/giving/drawviews.py
+msgid "This prize was not drawn for you."
+msgstr "이 상품은 회원님을 위해 추첨되지 않았습니다."
+
+#: apps/giving/drawviews.py
+msgid "Draws are closed at the moment."
+msgstr "현재 추첨이 마감되었습니다."
+
+#: apps/giving/drawviews.py
+msgid "You are in the draw. One entry each, the same for everyone."
+msgstr "추첨에 참여하셨습니다. 모두 동일하게 한 번씩 참여합니다."
+
+#: apps/giving/drawviews.py
+msgid "You left the draw."
+msgstr "추첨에서 나가셨습니다."
+
+#: apps/giving/drawviews.py
+msgid "You declined the prize. It passes to the next member drawn."
+msgstr "상품을 거절하셨습니다. 다음으로 추첨된 회원에게 넘어갑니다."
+
+#: apps/giving/drawviews.py
+msgid "You accepted the prize. Your voucher is under Rewards."
+msgstr "상품을 수락하셨습니다. 교환권은 보상 메뉴에 있습니다."
+
+#: apps/giving/forms.py
+msgid "What do you give?"
+msgstr "무엇을 제공하시나요?"
+
+#: apps/giving/forms.py
+msgid "Title"
+msgstr "제목"
+
+#: apps/giving/forms.py
+msgid "What a member reads first, for example: A free shirt."
+msgstr "회원이 가장 먼저 읽는 문구입니다. 예: 무료 티셔츠 한 장"
+
+#: apps/giving/forms.py
+msgid "Terms"
+msgstr "이용약관"
+
+#: apps/giving/forms.py
+msgid "The page prints this exactly as you write it, under the words Stated by the business."
+msgstr "페이지에는 입력하신 내용이 '사업체 제공'이라는 문구 아래 그대로 표시됩니다."
+
+#: apps/giving/forms.py
+msgid "How many items or services?"
+msgstr "상품 또는 서비스는 몇 개인가요?"
+
+#: apps/giving/forms.py
+msgid "Value of one gift card"
+msgstr "상품권 한 장의 금액"
+
+#: apps/giving/forms.py
+msgid "Total you state"
+msgstr "기재하는 총액"
+
+#: apps/giving/forms.py
+msgid "For gift cards, discounts and donations. The site does not check it and moves no money."
+msgstr "상품권, 할인 및 후원금에 해당합니다. 사이트에서는 확인하지 않으며 금전을 이체하지 않습니다."
+
+#: apps/giving/forms.py
+msgid "Extra discount (percent, optional)"
+msgstr "추가 할인(백분율, 선택 사항)"
+
+#: apps/giving/forms.py
+msgid "For a discount total only: the percent you take off beyond the base discount every Active member already gets. Your team sees a figure worked out from it."
+msgstr "할인 총액에만 해당합니다. 모든 활동 회원이 이미 받는 기본 할인 외에 추가로 적용하는 비율입니다. 팀은 이 비율로 계산된 금액을 보게 됩니다."
+
+#: apps/giving/forms.py
+msgid "Most for one member (optional)"
+msgstr "회원 1인 최대 금액(선택 사항)"
+
+#: apps/giving/forms.py
+msgid "For a discount total only. Stated on the page; the site does not count it per member."
+msgstr "할인 총액에만 해당합니다. 페이지에 표시되며, 사이트에서는 회원별로 집계하지 않습니다."
+
+#: apps/giving/forms.py
+msgid "How often (a donation only)"
+msgstr "주기(후원금에만 해당)"
+
+#: apps/giving/forms.py
+msgid "A donation to Better Volunteer's running costs is a promise recorded here: nothing is paid through the site and a donation buys nothing."
+msgstr "Better Volunteer 운영비 후원은 여기에 기록되는 약속입니다. 사이트를 통해 결제되지 않으며, 후원으로 얻는 혜택은 없습니다."
+
+#: apps/giving/forms.py
+msgid "Show our name as a supporter (a donation only)"
+msgstr "후원자로 이름 표시(후원금에만 해당)"
+
+#: apps/giving/forms.py
+msgid "Only after Better Volunteer has received it outside the site. The page says Supports Better Volunteer and never an amount."
+msgstr "Better Volunteer가 사이트 밖에서 받은 뒤에만 표시됩니다. 페이지에는 'Better Volunteer 후원'이라고 표시되며 금액은 표시되지 않습니다."
+
+#: apps/giving/forms.py
+msgid "Sizes or choices (optional)"
+msgstr "사이즈 또는 선택 항목(선택 사항)"
+
+#: apps/giving/forms.py
+msgid "One per line, with how many of each, for example S: 20. They must add up to the number above. A member picks one and cannot type their own."
+msgstr "한 줄에 하나씩, 각 항목의 수량을 적어 주세요. 예: S: 20. 합계는 위의 수량과 같아야 합니다. 회원은 목록에서 하나를 고르며 직접 입력할 수 없습니다."
+
+#: apps/giving/forms.py
+msgid "Give it by a draw"
+msgstr "추첨으로 제공"
+
+#: apps/giving/forms.py
+msgid "For one item, one service or one gift card. Members at the level enter, each with one equal entry, and one is drawn by chance on the last day. You see the name only after they accept."
+msgstr "상품 1개, 서비스 1건 또는 상품권 1장에 대한 것입니다. 해당 레벨의 회원이 각자 동일한 참여권 1장으로 응모하며, 마지막 날 무작위로 한 명이 뽑힙니다. 수락한 뒤에만 이름이 표시됩니다."
+
+#: apps/giving/forms.py
+msgid "Who may claim it?"
+msgstr "누가 받을 수 있나요?"
+
+#: apps/giving/forms.py
+msgid "Level"
+msgstr "레벨"
+
+#: apps/giving/forms.py
+msgid "A level is a number of verified volunteer hours that decides who may claim. It is never a price."
+msgstr "레벨은 수령 자격을 정하는 인증된 봉사 시간의 기준입니다. 가격을 뜻하지 않습니다."
+
+#: apps/giving/forms.py
+msgid "Where is it for?"
+msgstr "어디를 위한 것인가요?"
+
+#: apps/giving/forms.py
+msgid "First day"
+msgstr "시작일"
+
+#: apps/giving/forms.py
+msgid "Last day"
+msgstr "종료일"
+
+#: apps/giving/forms.py
+msgid "Anywhere in the country"
+msgstr "전국 어디서나"
+
+#: apps/giving/forms.py
+msgid "Not needed (all members)"
+msgstr "필요 없음(모든 회원)"
+
+#: apps/giving/forms.py
+msgid "Each line is a name and a number, such as M: 40, and each name once."
+msgstr "한 줄에 M: 40처럼 이름과 숫자를 적고, 각 이름은 한 번씩만 적어 주세요."
+
+#: apps/giving/forms.py
+msgid "Each size needs at least one."
+msgstr "사이즈마다 최소 하나가 필요합니다."
+
+#: apps/giving/grantviews.py
+msgid "Pick a size first."
+msgstr "먼저 사이즈를 골라 주세요."
+
+#: apps/giving/grantviews.py
+msgid "That size has all been claimed. Pick another."
+msgstr "그 사이즈는 모두 나갔습니다. 다른 사이즈를 골라 주세요."
+
+#: apps/giving/receipt.py
+msgid "Thank you. This page does not issue a tax receipt, and Better Volunteer makes no statement about tax treatment. Receipt wording is still being reviewed."
+msgstr "감사합니다. 이 페이지는 세금 영수증을 발행하지 않으며, Better Volunteer는 세금 처리에 대해 어떠한 설명도 하지 않습니다. 영수증 문구는 아직 검토 중입니다."
+
+#: apps/giving/templates/giving/_claim.html
+msgid "Size"
+msgstr "사이즈"
+
+#: apps/giving/templates/giving/_claim.html
+msgid "all claimed"
+msgstr "모두 수령됨"
+
+#: apps/giving/templates/giving/_claim.html
+msgid "Claim"
+msgstr "수령하기"
+
+#: apps/giving/templates/giving/_link.html
+msgid "You were drawn for a prize"
+msgstr "상품에 당첨되셨습니다"
+
+#: apps/giving/templates/giving/_link.html
+msgid "Accept or decline it"
+msgstr "수락하거나 거절해 주세요"
+
+#: apps/giving/templates/giving/_link.html
+msgid "Free items and services"
+msgstr "무료 상품 및 서비스"
+
+#: apps/giving/templates/giving/_link.html
+msgid "Prize draws"
+msgstr "상품 추첨"
+
+#: apps/giving/templates/giving/_public.html
+msgid "What this business gives members"
+msgstr "이 사업체가 회원에게 제공하는 것"
+
+#: apps/giving/templates/giving/_public.html
+msgid "For all members"
+msgstr "모든 회원"
+
+#: apps/giving/templates/giving/_public.html
+msgid "Fully used"
+msgstr "모두 사용됨"
+
+#: apps/giving/templates/giving/_public.html
+msgid "Open"
+msgstr "열기"
+
+#: apps/giving/templates/giving/_public.html
+msgid "Stated by the business"
+msgstr "사업체 제공"
+
+#: apps/giving/templates/giving/_public.html
+msgid "For members at level %(level)s"
+msgstr "%(level)s 레벨 회원"
+
+#: apps/giving/templates/giving/_public.html
+msgid "For members at level %(level)s and above"
+msgstr "%(level)s 레벨 이상 회원"
+
+#: apps/giving/templates/giving/_public.html
+msgid "Up to %(total)s in member discounts"
+msgstr "회원 할인 최대 %(total)s"
+
+#: apps/giving/templates/giving/_public.html
+msgid "%(percent)s%% beyond the base discount"
+msgstr "기본 할인 외 %(percent)s%% 추가 할인"
+
+#: apps/giving/templates/giving/_public.html
+msgid "Up to %(limit)s for one member"
+msgstr "회원 1인 최대 %(limit)s"
+
+#: apps/giving/templates/giving/_public.html
+msgid "Until %(day)s"
+msgstr "%(day)s까지"
+
+#: apps/giving/templates/giving/_supports.html
+msgid "Supports Better Volunteer"
+msgstr "Better Volunteer 후원"
+
+#: apps/giving/templates/giving/donate.html
+msgid "Give a donation"
+msgstr "후원하기"
+
+#: apps/giving/templates/giving/donate.html
+msgid "Your gift"
+msgstr "후원 내용"
+
+#: apps/giving/templates/giving/donate.html
+msgid "A donation buys nothing. It does not change your level, your badges or what you can use, and it is not tied to any volunteer activity."
+msgstr "후원으로는 아무것도 구매할 수 없습니다. 레벨, 배지 또는 이용할 수 있는 혜택이 바뀌지 않으며, 어떤 봉사 활동과도 연결되지 않습니다."
+
+#: apps/giving/templates/giving/donate.html
+msgid "Continue to payment"
+msgstr "결제 계속하기"
+
+#: apps/giving/templates/giving/donate.html
+msgid "Better Volunteer donation"
+msgstr "Better Volunteer 후원"
+
+#: apps/giving/templates/giving/donate.html
+msgid "Thank you. Your gift went through."
+msgstr "감사합니다. 후원이 완료되었습니다."
+
+#: apps/giving/templates/giving/donate.html
+msgid "The payment did not go through. Nothing was charged."
+msgstr "결제가 완료되지 않았습니다. 요금은 청구되지 않았습니다."
+
+#: apps/giving/templates/giving/donate.html
+msgid "Pay with Apple Pay or Google Pay"
+msgstr "Apple Pay 또는 Google Pay로 결제"
+
+#: apps/giving/templates/giving/donate.html
+msgid "Amount in %(currency)s"
+msgstr "%(currency)s 금액"
+
+#: apps/giving/templates/giving/donate.html
+msgid "From %(min_amount)s to %(max_amount)s %(currency)s."
+msgstr "%(min_amount)s부터 %(max_amount)s %(currency)s까지."
+
+#: apps/giving/templates/giving/draws.html
+msgid "One prize, drawn by chance among members who enter. One equal entry each."
+msgstr "상품 1개를 응모한 회원 중 무작위로 추첨합니다. 각자 동일한 참여권 1장씩입니다."
+
+#: apps/giving/templates/giving/draws.html
+msgid "A business gives one prize. Members at its level enter during the window, each with one entry, the same for everyone: hours, level, past claims and donations add nothing. On the last day one entry is drawn by chance."
+msgstr "사업체가 상품 1개를 제공합니다. 해당 레벨의 회원은 응모 기간 중 각자 한 번씩 참여하며, 모두 동일합니다. 봉사 시간, 레벨, 과거 수령 내역 및 후원 내역은 참여 횟수를 늘리지 않습니다. 마지막 날 무작위로 한 명이 뽑힙니다."
+
+#: apps/giving/templates/giving/draws.html
+msgid "Notice: entering is free. Rules for prize draws differ by country and state; this page is general information, not legal advice. The draw is set up by the site owner and has not been reviewed by a lawyer."
+msgstr "안내: 응모는 무료입니다. 상품 추첨 규칙은 국가와 주마다 다릅니다. 이 페이지는 일반 정보이며 법률 자문이 아닙니다. 이 추첨은 사이트 운영자가 설정했으며 변호사의 검토를 받지 않았습니다."
+
+#: apps/giving/templates/giving/draws.html
+msgid "You were drawn"
+msgstr "당첨되셨습니다"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Accept"
+msgstr "수락"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Decline"
+msgstr "거절"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Open draws"
+msgstr "진행 중인 추첨"
+
+#: apps/giving/templates/giving/draws.html
+msgid "You are in this draw."
+msgstr "이 추첨에 참여 중입니다."
+
+#: apps/giving/templates/giving/draws.html
+msgid "Leave the draw"
+msgstr "추첨에서 나가기"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Enter the draw"
+msgstr "추첨 참여하기"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Seed commitment, fixed before entries opened"
+msgstr "참여 접수 전에 고정된 시드 약속"
+
+#: apps/giving/templates/giving/draws.html
+msgid "No open draws right now."
+msgstr "지금 진행 중인 추첨이 없습니다."
+
+#: apps/giving/templates/giving/draws.html
+msgid "Finished draws"
+msgstr "종료된 추첨"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Seed"
+msgstr "시드"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Seed commitment"
+msgstr "시드 약속"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Entry list fingerprint"
+msgstr "참여자 명단 지문"
+
+#: apps/giving/templates/giving/draws.html
+msgid "How the draw works"
+msgstr "추첨 방식"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Method"
+msgstr "방식"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Accept by %(until)s, or it passes to the next member drawn. The business sees your name only after you accept."
+msgstr "%(until)s까지 수락해 주세요. 그렇지 않으면 다음으로 추첨된 회원에게 넘어갑니다. 사업체는 수락하신 후에만 이름을 봅니다."
+
+#: apps/giving/templates/giving/draws.html
+msgid "Closes and is drawn at %(closes)s"
+msgstr "%(closes)s에 마감 및 추첨"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Entries so far: %(n)s."
+msgstr "현재 참여 수: %(n)s."
+
+#: apps/giving/templates/giving/draws.html
+msgid "Drawn at %(at)s"
+msgstr "%(at)s에 추첨됨"
+
+#: apps/giving/templates/giving/draws.html
+msgid "Before entries open, the site makes a secret random seed and publishes its SHA-256 fingerprint here. At the close, the entries are put in the order they were made and the list's fingerprint is recorded. The member drawn is entry number HMAC-SHA256(seed, \"draw number:round:list fingerprint\") divided by the number of entries, keeping the remainder. After the draw the seed is published, so anyone with the list can repeat it. The business has no part in it."
+msgstr "참여를 받기 전에 사이트는 비밀 무작위 시드를 만들고 그 SHA-256 지문을 여기에 공개합니다. 마감 때 참여 기록은 접수된 순서대로 정리되고 명단의 지문이 기록됩니다. 당첨 회원은 HMAC-SHA256(seed, \"draw number:round:list fingerprint\") 값을 참여 수로 나눈 나머지에 해당하는 참여 번호입니다. 추첨 후 시드가 공개되므로 명단을 가진 누구나 같은 결과를 다시 확인할 수 있습니다. 사업체는 이 과정에 관여하지 않습니다."
+
+#: apps/giving/templates/giving/draws.html
+msgid "The member drawn has %(days)s days to accept. A prize declined or not answered in time passes to a second draw by the same method, with the next round number and without the members already drawn. Entry lists are deleted some weeks after the close; the count and fingerprint stay."
+msgstr "당첨 회원은 %(days)s일 안에 수락해야 합니다. 기한 내에 응답하지 않았거나 거절한 상품은 같은 방식의 다음 회차 추첨으로 넘어가며, 이미 당첨된 회원은 제외됩니다. 참여자 명단은 마감 몇 주 뒤에 삭제되며, 참여 수와 지문은 남습니다."
+
+#: apps/giving/templates/giving/form.html
+msgid "Make a pledge"
+msgstr "약속 등록하기"
+
+#: apps/giving/templates/giving/form.html
+msgid "Change a pledge"
+msgstr "약속 변경하기"
+
+#: apps/giving/templates/giving/form.html
+msgid "Staff approved this pledge. A change sends it back to them, and it leaves your page until they approve it again."
+msgstr "직원이 이 약속을 승인했습니다. 변경하면 다시 직원에게 전달되며, 재승인 전까지 페이지에서 내려갑니다."
+
+#: apps/giving/templates/giving/form.html
+msgid "The pledge"
+msgstr "약정"
+
+#: apps/giving/templates/giving/form.html
+msgid "Save"
+msgstr "저장"
+
+#: apps/giving/templates/giving/form.html
+msgid "Cancel"
+msgstr "취소"
+
+#: apps/giving/templates/giving/grants.html
+msgid "Items and services that businesses give to members at a level, while stock lasts."
+msgstr "사업체가 레벨별 회원에게 재고가 남아 있는 동안 제공하는 상품과 서비스입니다."
+
+#: apps/giving/templates/giving/grants.html
+msgid "Each business states what it gives, up to a stock it sets, while it lasts. One per member, first come first served. You show your voucher at the business."
+msgstr "각 사업체는 설정한 재고 한도 안에서 제공 내용을 밝힙니다. 회원 1인당 한 번이며 선착순입니다. 교환권은 사업체에 직접 보여 주세요."
+
+#: apps/giving/templates/giving/grants.html
+msgid "You claimed this. Your voucher is under Rewards."
+msgstr "이 혜택을 받으셨습니다. 교환권은 보상 메뉴에 있습니다."
+
+#: apps/giving/templates/giving/grants.html
+msgid "Fully claimed"
+msgstr "모두 수령됨"
+
+#: apps/giving/templates/giving/grants.html
+msgid "No free items or services right now."
+msgstr "지금 제공 중인 무료 상품이나 서비스가 없습니다."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Giving pledges"
+msgstr "사업체 제공 약속"
+
+#: apps/giving/templates/giving/manage.html
+msgid "State what your business gives members, in your own words. Staff read every pledge before it shows on your page, and the page says Stated by the business. Better Volunteer holds no money, no gift card code and no member's contact details: you deliver what you pledge."
+msgstr "사업체가 회원에게 제공하는 것을 본인의 말로 적어 주세요. 직원이 모든 약속을 검토한 뒤 페이지에 표시되며, 페이지에는 '사업체 제공'이라고 나타납니다. Better Volunteer는 돈, 상품권 코드 또는 회원의 연락처를 보관하지 않으므로, 약속한 내용은 직접 전달해 주세요."
+
+#: apps/giving/templates/giving/manage.html
+msgid "All members"
+msgstr "모든 회원"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Recorded so far"
+msgstr "지금까지 기록된 금액"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Worked out from the amounts your cashiers typed at Scan and your extra percent. Recorded by you, not checked by the site."
+msgstr "계산대에서 스캔 화면에 입력한 금액과 추가 할인 비율로 계산됩니다. 귀 사업체가 기록한 것이며 사이트에서 확인하지 않습니다."
+
+#: apps/giving/templates/giving/manage.html
+msgid "The recorded figure has reached your stated total. Raise the total, end the pledge, or keep giving members the base discount."
+msgstr "기록된 금액이 기재하신 총액에 도달했습니다. 총액을 올리거나, 약속을 끝내거나, 기본 할인만 계속 제공해 주세요."
+
+#: apps/giving/templates/giving/manage.html
+msgid "You hand each card over yourself, from your own cards or a named card list. Better Volunteer stores no card number or code, and no card reaches a member until the owner sets a yearly cap."
+msgstr "상품권은 귀 사업체가 직접 한 장씩 건네며, 본인의 상품권이나 지정된 상품권 목록에서 나갑니다. Better Volunteer는 상품권 번호나 코드를 저장하지 않으며, 운영자가 연간 한도를 정하기 전에는 어떤 상품권도 회원에게 전달되지 않습니다."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Prize draw"
+msgstr "상품 추첨"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Accepted by"
+msgstr "수락한 회원"
+
+#: apps/giving/templates/giving/manage.html
+msgid "The site draws the winner by chance; you have no part in it and see a name only after the winner accepts."
+msgstr "사이트가 무작위로 당첨자를 뽑습니다. 사업체는 관여하지 않으며, 당첨자가 수락한 뒤에만 이름을 봅니다."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Prize draw: it opens when staff approve the pledge."
+msgstr "상품 추첨: 직원이 약속을 승인하면 시작됩니다."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Better Volunteer has marked this received outside the site."
+msgstr "Better Volunteer가 이 후원을 사이트 밖에서 받았다고 표시했습니다."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Pledged: nothing has been received yet. The owner of Better Volunteer will agree with you how to pay, outside this site."
+msgstr "약속됨: 아직 받은 것은 없습니다. Better Volunteer 운영자가 사이트 밖에서 지급 방법을 귀 사업체와 협의합니다."
+
+#: apps/giving/templates/giving/manage.html
+msgid "A donation buys nothing: no offer, rank or support changes with it."
+msgstr "후원으로는 아무것도 구매할 수 없습니다. 어떤 혜택, 순위 또는 지원도 후원에 따라 바뀌지 않습니다."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Change"
+msgstr "변경"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Send to staff"
+msgstr "직원에게 보내기"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Withdraw"
+msgstr "철회"
+
+#: apps/giving/templates/giving/manage.html
+msgid "No pledges yet."
+msgstr "아직 등록된 약속이 없습니다."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Level %(level)s only"
+msgstr "%(level)s 레벨만"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Level %(level)s and above"
+msgstr "%(level)s 레벨 이상"
+
+#: apps/giving/templates/giving/manage.html
+msgid "Stated total: %(total)s."
+msgstr "기재한 총액: %(total)s."
+
+#: apps/giving/templates/giving/manage.html
+msgid "%(total)s in gift cards of %(face)s: %(cards)s cards."
+msgstr "액면 %(face)s짜리 상품권 %(cards)s장, 합계 %(total)s."
+
+#: apps/giving/templates/giving/manage.html
+msgid "%(rest)s is left over and buys no whole card."
+msgstr "%(rest)s이 남아 상품권 한 장을 채우지 못합니다."
+
+#: apps/giving/templates/giving/manage.html
+msgid "Entries: %(n)s."
+msgstr "참여 수: %(n)s."
+
+#: apps/giving/templates/giving/manage.html
+msgid "a member who chose no name"
+msgstr "이름을 밝히지 않은 회원"
+
+#: apps/giving/views.py
+msgid "Owners and admins of an approved business make pledges."
+msgstr "승인된 사업체의 소유자와 관리자가 약속을 등록합니다."
+
+#: apps/giving/views.py
+msgid "Saved: %(title)s."
+msgstr "저장됨: %(title)s."
+
+#: apps/giving/views.py
+msgid "Owners and admins of an approved business do this."
+msgstr "승인된 사업체의 소유자와 관리자만 이 작업을 할 수 있습니다."
+
+#: apps/giving/views.py
+msgid "Sent to staff: %(title)s. It shows on your page once they approve it."
+msgstr "직원에게 전송됨: %(title)s. 직원이 승인하면 페이지에 표시됩니다."
+
+#: apps/giving/views.py
+msgid "Withdrawn: %(title)s."
+msgstr "철회됨: %(title)s."

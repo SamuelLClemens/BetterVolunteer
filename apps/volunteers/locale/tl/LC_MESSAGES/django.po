@@ -1,0 +1,458 @@
+#
+msgid ""
+msgstr ""
+"Language: tl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/volunteers/csvfile.py
+msgid "Volunteer"
+msgstr "Boluntaryo"
+
+#: apps/volunteers/csvfile.py
+msgid "Signed up"
+msgstr "Nagpalista"
+
+#: apps/volunteers/csvfile.py
+msgid "Came"
+msgstr "Dumating"
+
+#: apps/volunteers/csvfile.py
+msgid "Did not come"
+msgstr "Hindi dumating"
+
+#: apps/volunteers/csvfile.py
+msgid "Next day"
+msgstr "Susunod na araw"
+
+#: apps/volunteers/csvfile.py
+msgid "Last came"
+msgstr "Huling dumating"
+
+#: apps/volunteers/csvfile.py
+msgid "Tags"
+msgstr "Mga tag"
+
+#: apps/volunteers/csvfile.py
+msgid "Verified minutes"
+msgstr "Beripikadong minuto"
+
+#: apps/volunteers/embed.py
+msgid "Volunteer with us on Better Volunteer"
+msgstr "Maging boluntaryo kasama namin sa Better Volunteer"
+
+#: apps/volunteers/embed.py
+msgid "Email"
+msgstr "Email"
+
+#: apps/volunteers/forms.py
+msgid "Short words separated by commas, for example driver, kitchen, speaks Hebrew. Only your team sees them."
+msgstr "Maiikling salita na pinaghihiwalay ng kuwit, halimbawa driver, kusina, marunong magsalitang Hebrew. Tanging ang iyong koponan ang nakakakita nito."
+
+#: apps/volunteers/forms.py
+msgid "Private note"
+msgstr "Pribadong tala"
+
+#: apps/volunteers/forms.py
+msgid "Only your team can read this. Write only what helps you plan: never health, religion, politics or details about a child."
+msgstr "Tanging ang iyong koponan ang makakabasa nito. Isulat lamang ang nakakatulong sa iyong pagpaplano: huwag kailanman ang kalusugan, relihiyon, pulitika o detalye tungkol sa bata."
+
+#: apps/volunteers/kinds.py
+msgid "A place opened: you are in for %(title)s"
+msgstr "May nabakanteng puwesto: kasama ka na sa %(title)s"
+
+#: apps/volunteers/kinds.py
+msgid "%(org)s had a place free, so you moved up from the waiting list. The day is on %(day)s at %(time)s. If you cannot come, leave the day so the next person can have the place."
+msgstr "May bakanteng puwesto ang %(org)s, kaya lumipat ka mula sa listahan ng naghihintay. Ang araw ay sa %(day)s, ganap na %(time)s. Kung hindi ka makakapunta, iwan ang araw para makuha ng susunod na tao ang puwesto."
+
+#: apps/volunteers/kinds.py
+msgid "Coming up on %(day)s: %(title)s. Still coming?"
+msgstr "Malapit na sa %(day)s: %(title)s. Pupunta ka pa rin ba?"
+
+#: apps/volunteers/kinds.py
+msgid "%(org)s is expecting you at %(time)s. If you can still come, you need do nothing. If you cannot, open this notice and tap I cannot come, so your place can go to someone else."
+msgstr "Inaasahan ka ng %(org)s sa %(time)s. Kung makakapunta ka pa rin, wala kang kailangang gawin. Kung hindi, buksan ang paabisong ito at pindutin ang Hindi ako makakapunta, para maibigay ang iyong puwesto sa iba."
+
+#: apps/volunteers/kinds.py
+msgid "A place opened for you"
+msgstr "May nabakanteng puwesto para sa iyo"
+
+#: apps/volunteers/kinds.py
+msgid "When you wait for a full day and a place frees up: you are signed up at once."
+msgstr "Kapag naghintay ka para sa punô nang araw at may nabakanteng puwesto: agad kang nakapagpalista."
+
+#: apps/volunteers/kinds.py
+msgid "Still coming? Two days before"
+msgstr "Pupunta ka pa rin ba? Dalawang araw bago"
+
+#: apps/volunteers/kinds.py
+msgid "Two days before a volunteer day you joined, with one tap to say you cannot come."
+msgstr "Dalawang araw bago ang araw ng pagboboluntaryong sinalihan mo, na may isang pindot para sabihing hindi ka makakapunta."
+
+#: apps/volunteers/services.py
+msgid "Only owners, admins and coordinators can change tags and notes."
+msgstr "Tanging ang mga may-ari, tagapangasiwa at koordinator ang maaaring magpalit ng mga tag at pribadong tala."
+
+#: apps/volunteers/services.py
+msgid "This person has not signed up for your days."
+msgstr "Hindi nagparehistro para sa iyong mga araw ang taong ito."
+
+#: apps/volunteers/templates/volunteers/_stats.html
+msgid "Reliability"
+msgstr "Pagiging maaasahan"
+
+#: apps/volunteers/templates/volunteers/_stats.html
+msgid "Too early to say"
+msgstr "Masyado pang maaga para sabihin"
+
+#: apps/volunteers/templates/volunteers/_wait.html
+msgid "Join the waiting list"
+msgstr "Sumali sa naghihintay na listahan"
+
+#: apps/volunteers/templates/volunteers/_wait.html
+msgid "Log in to join the waiting list"
+msgstr "Mag-log in para sumali sa naghihintay na listahan"
+
+#: apps/volunteers/templates/volunteers/_wait.html
+msgid "Waiting list"
+msgstr "Naghihintay na listahan"
+
+#: apps/volunteers/templates/volunteers/_wait.html
+msgid "If a place opens you are signed up at once and told by notice and email. You can leave the list at any time."
+msgstr "Kapag may nabakanteng puwesto, agad kang nakapagpalista at aabisuhan sa pamamagitan ng paabiso at email. Maaari kang umalis sa listahan anumang oras."
+
+#: apps/volunteers/templates/volunteers/_wait.html
+msgid "Leave the waiting list"
+msgstr "Umalis sa naghihintay na listahan"
+
+#: apps/volunteers/templates/volunteers/_wait.html
+msgid "You are number %(place)s on the waiting list."
+msgstr "Ikaw ang numero %(place)s sa naghihintay na listahan."
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "I cannot come"
+msgstr "Hindi ako makakapunta"
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "Cannot come?"
+msgstr "Hindi ka makakapunta?"
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "Tell us now and your place goes to the next person who is waiting. Nothing else changes, and you can join another day any time."
+msgstr "Sabihin mo na ngayon at mapupunta ang iyong puwesto sa susunod na naghihintay. Walang ibang magbabago, at maaari kang sumali sa ibang araw anumang oras."
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "I am still coming"
+msgstr "Pupunta pa rin ako"
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "Thank you for telling us"
+msgstr "Salamat sa pagsasabi sa amin"
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "Your place is free now. We hope to see you at another day."
+msgstr "Ngayon ay bakante na ang iyong puwesto. Umaasa kaming makikita ka sa ibang araw."
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "Find another day"
+msgstr "Maghanap ng ibang araw"
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "You are not signed up"
+msgstr "Hindi ka nakapagpalista"
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "You have no place on this day, so there is nothing to give up."
+msgstr "Wala kang puwesto sa araw na ito, kaya wala kang isusuko."
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "See the day"
+msgstr "Tingnan ang araw"
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "This day has started"
+msgstr "Nagsimula na ang araw na ito"
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "A day can be left only before it starts. Please tell the nonprofit directly if you cannot come."
+msgstr "Maaaring iwan ang araw bago pa ito magsimula lamang. Mangyaring sabihin nang direkta sa nonprofit kung hindi ka makakapunta."
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "This link does not work"
+msgstr "Hindi gumagana ang link na ito"
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "The link is wrong or has expired. Open the day from your notices to leave it."
+msgstr "Mali ang link o nag-expire na. Buksan ang araw mula sa iyong mga paabiso para iwan ito."
+
+#: apps/volunteers/templates/volunteers/cannot.html
+msgid "Open my notices"
+msgstr "Buksan ang aking mga paabiso"
+
+#: apps/volunteers/templates/volunteers/demand.html
+msgid "People near you"
+msgstr "Mga taong malapit sa iyo"
+
+#: apps/volunteers/templates/volunteers/demand.html
+msgid "Members who follow one of your causes"
+msgstr "Mga miyembrong sumusunod sa isa sa iyong mga layunin"
+
+#: apps/volunteers/templates/volunteers/demand.html
+msgid "Choose your causes"
+msgstr "Piliin ang iyong mga layunin"
+
+#: apps/volunteers/templates/volunteers/demand.html
+msgid "Too few to show yet."
+msgstr "Napakakaunti pa para maipakita."
+
+#: apps/volunteers/templates/volunteers/demand.html
+msgid "Members who hold a skill your roles need"
+msgstr "Mga miyembrong may kasanayang kailangan ng iyong mga tungkulin"
+
+#: apps/volunteers/templates/volunteers/demand.html
+msgid "Your upcoming days ask for no skills yet."
+msgstr "Ang iyong mga paparating na araw ay wala pang hinihinging kasanayan."
+
+#: apps/volunteers/templates/volunteers/demand.html
+msgid "Your city is not in a launch area yet, so no count is made."
+msgstr "Ang iyong lungsod ay wala pa sa lugar na inilulunsad, kaya walang bilang na ginagawa."
+
+#: apps/volunteers/templates/volunteers/demand.html
+msgid "Counts of members near you who follow your causes or hold the skills your roles need. A count appears only from %(floor)s people, and no names are shown."
+msgstr "Mga bilang ng mga miyembrong malapit sa iyo na sumusunod sa iyong mga layunin o may kasanayang kailangan ng iyong mga tungkulin. Lumalabas lamang ang bilang mula sa %(floor)s katao, at walang ipinapakitang pangalan."
+
+#: apps/volunteers/templates/volunteers/demand.html
+msgid "Area: %(name)s"
+msgstr "Lugar: %(name)s"
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "Volunteer list"
+msgstr "Listahan ng boluntaryo"
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "Only your team can see this page. The volunteer never sees these numbers, tags or notes."
+msgstr "Ang iyong koponan lamang ang makakakita ng pahinang ito. Hindi kailanman nakikita ng boluntaryo ang mga bilang, tag o tala na ito."
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "Send a message"
+msgstr "Magpadala ng mensahe"
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "Endorse"
+msgstr "I-endorso"
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "With your nonprofit"
+msgstr "Kasama ang iyong nonprofit"
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "Verified hours"
+msgstr "Beripikadong oras"
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "Skills"
+msgstr "Mga kasanayan"
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "Tags and notes"
+msgstr "Mga tag at tala"
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "Save"
+msgstr "I-save"
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "No tags yet."
+msgstr "Wala pang tag."
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "Days with you"
+msgstr "Mga araw na kasama ka"
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "Coming up"
+msgstr "Paparating"
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "Day cancelled"
+msgstr "Kinansela ang araw"
+
+#: apps/volunteers/templates/volunteers/detail.html
+msgid "No sign-ups with you yet. Their verified hours are counted above."
+msgstr "Wala pang nagpalista sa iyo. Nakalista sa itaas ang kanilang beripikadong oras."
+
+#: apps/volunteers/templates/volunteers/embed/widget.html
+msgid "Causes"
+msgstr "Mga layunin"
+
+#: apps/volunteers/templates/volunteers/embed/widget.html
+msgid "See volunteer days"
+msgstr "Tingnan ang mga araw ng boluntaryo"
+
+#: apps/volunteers/templates/volunteers/embed/widget.html
+msgid "Better Volunteer"
+msgstr "Better Volunteer"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Everyone who signed up for your days or has verified hours with you. Only your team can see this page; volunteers never see these numbers."
+msgstr "Ang bawat nagpalista sa iyong mga araw o may beripikadong oras sa iyo. Tanging ang iyong koponan lamang ang makakakita ng pahinang ito; hindi kailanman nakikita ng mga boluntaryo ang mga bilang na ito."
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Widget and badge"
+msgstr "Widget at badge"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Inbox: waiting for an answer"
+msgstr "Inbox: naghihintay ng sagot"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Filter the list"
+msgstr "Salain ang listahan"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Name"
+msgstr "Pangalan"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Show"
+msgstr "Ipakita"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Everyone"
+msgstr "Lahat"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Did not come to a day"
+msgstr "Hindi dumating sa isang araw"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Tag"
+msgstr "Tag"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Any tag"
+msgstr "Anumang tag"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Filter"
+msgstr "Salain"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Download as CSV"
+msgstr "I-download bilang CSV"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Hours report"
+msgstr "Ulat ng oras"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "People"
+msgstr "Mga tao"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Pages"
+msgstr "Mga pahina"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Previous"
+msgstr "Nakaraan"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Next"
+msgstr "Susunod"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "No one matches"
+msgstr "Walang tumutugma"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Change the filter to see more people."
+msgstr "Baguhin ang salain upang makita ang higit pang tao."
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Show everyone"
+msgstr "Ipakita ang lahat"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "No volunteers yet"
+msgstr "Wala pang boluntaryo"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "People appear here when they sign up for one of your days or you verify their hours."
+msgstr "Lumalabas dito ang mga tao kapag nagpalista sila para sa isa sa iyong mga araw o kapag beripikado mo ang kanilang oras."
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Your volunteer days"
+msgstr "Ang iyong mga araw ng boluntaryo"
+
+#: apps/volunteers/templates/volunteers/list.html
+msgid "Page %(number)s of %(total)s"
+msgstr "Pahina %(number)s ng %(total)s"
+
+#: apps/volunteers/templates/volunteers/snippet.html
+msgid "Copy a code onto your own website. Each one opens your Better Volunteer page in a new tab and shows no member's name."
+msgstr "Kopyahin ang isang code sa sarili mong website. Bawat isa ay nagbubukas ng iyong pahina sa Better Volunteer sa bagong tab at hindi ipinapakita ang pangalan ng sinumang miyembro."
+
+#: apps/volunteers/templates/volunteers/snippet.html
+msgid "Widget"
+msgstr "Widget"
+
+#: apps/volunteers/templates/volunteers/snippet.html
+msgid "A card with your name, your city, the causes you chose and a link to your volunteer days."
+msgstr "Isang card na may iyong pangalan, iyong lungsod, mga layuning pinili mo, at link sa iyong mga araw ng boluntaryo."
+
+#: apps/volunteers/templates/volunteers/snippet.html
+msgid "Preview of the widget"
+msgstr "Preview ng widget"
+
+#: apps/volunteers/templates/volunteers/snippet.html
+msgid "Badge"
+msgstr "Badge"
+
+#: apps/volunteers/templates/volunteers/snippet.html
+msgid "A small badge with the logo and a link to your volunteer days."
+msgstr "Isang maliit na badge na may logo at link sa iyong mga araw ng boluntaryo."
+
+#: apps/volunteers/templates/volunteers/snippet.html
+msgid "Preview of the badge"
+msgstr "Preview ng badge"
+
+#: apps/volunteers/templates/volunteers/snippet.html
+msgid "Share"
+msgstr "Ibahagi"
+
+#: apps/volunteers/templates/volunteers/snippet.html
+msgid "Share your volunteer page. Each link opens the service's own share page with your name and your page address."
+msgstr "Ibahagi ang iyong pahina ng boluntaryo. Bawat link ay nagbubukas ng sariling pahina ng pagbabahagi ng serbisyo, kasama ang iyong pangalan at address ng pahina."
+
+#: apps/volunteers/views.py
+msgid "Saved."
+msgstr "Nai-save."
+
+#: apps/volunteers/waiting.py
+msgid "This volunteer day is no longer open."
+msgstr "Hindi na bukas ang araw ng boluntaryong ito."
+
+#: apps/volunteers/waiting.py
+msgid "Choose one of this day's roles."
+msgstr "Pumili ng isa sa mga tungkulin ng araw na ito."
+
+#: apps/volunteers/waiting.py
+msgid "There is a place free. Join the day instead."
+msgstr "May bakanteng puwesto. Sumali na lamang sa araw."
+
+#: apps/volunteers/waiting.py
+msgid "The waiting list for this day is full."
+msgstr "Punô na ang naghihintay na listahan para sa araw na ito."
+
+#: apps/volunteers/waitviews.py
+msgid "This day is full, so you are on its waiting list. If a place opens you are signed up at once and told."
+msgstr "Punô na ang araw na ito, kaya nasa naghihintay na listahan ka nito. Kapag may nabakanteng puwesto, agad kang nakapagpalista at aabisuhan."
+
+#: apps/volunteers/waitviews.py
+msgid "You are already signed up for this day."
+msgstr "Nakapagpalista ka na para sa araw na ito."
+
+#: apps/volunteers/waitviews.py
+msgid "You left the waiting list."
+msgstr "Umalis ka na sa naghihintay na listahan."

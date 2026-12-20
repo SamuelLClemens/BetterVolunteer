@@ -1,0 +1,610 @@
+#
+msgid ""
+msgstr ""
+"Language: tl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/checkin/kiosk.py
+msgid "Volunteer"
+msgstr "Boluntaryo"
+
+#: apps/checkin/kiosk.py
+msgid "Read the consent aloud and tick the box before signing a person up."
+msgstr "Basahin nang malakas ang pahintulot at lagyan ng tsek ang kahon bago magpatala ng tao."
+
+#: apps/checkin/kiosk.py
+msgid "%(name)s is signed up and checked in."
+msgstr "Nakatala at naka-check in na si %(name)s."
+
+#: apps/checkin/kiosk.py
+msgid "Choose what to do."
+msgstr "Pumili kung ano ang gagawin."
+
+#: apps/checkin/kiosk.py
+msgid "%(name)s is checked in."
+msgstr "Naka-check in na si %(name)s."
+
+#: apps/checkin/kiosk.py
+msgid "%(name)s is checked out."
+msgstr "Naka-check out na si %(name)s."
+
+#: apps/checkin/models.py
+msgid "Location"
+msgstr "Lokasyon"
+
+#: apps/checkin/models.py
+msgid "Code at the venue"
+msgstr "Code sa venue"
+
+#: apps/checkin/models.py
+msgid "Last reading inside the venue"
+msgstr "Huling pagbasa sa loob ng venue"
+
+#: apps/checkin/models.py
+msgid "Checked in by the team"
+msgstr "Na-check in ng team"
+
+#: apps/checkin/models.py
+msgid "Here now"
+msgstr "Nandito ngayon"
+
+#: apps/checkin/models.py
+msgid "Verified"
+msgstr "Naberipika"
+
+#: apps/checkin/models.py
+msgid "Waiting for review"
+msgstr "Naghihintay ng pagsusuri"
+
+#: apps/checkin/models.py
+msgid "No hours"
+msgstr "Walang oras"
+
+#: apps/checkin/models.py
+msgid "Outside the venue radius"
+msgstr "Nasa labas ng saklaw ng venue"
+
+#: apps/checkin/models.py
+msgid "Position not shared or too vague"
+msgstr "Hindi ibinahagi ang posisyon o masyadong malabo"
+
+#: apps/checkin/models.py
+msgid "Too far from the previous check-in to have travelled in the time"
+msgstr "Masyadong malayo sa nakaraang check-in para makarating sa loob ng oras"
+
+#: apps/checkin/models.py
+msgid "Same position reading as earlier check-ins"
+msgstr "Kapareho ng posisyong nabasa sa mga naunang check-in"
+
+#: apps/checkin/models.py
+msgid "Check-out time is before the check-in"
+msgstr "Mas maaga ang oras ng check-out kaysa sa check-in"
+
+#: apps/checkin/models.py
+msgid "A position reading during the stay was outside the venue radius"
+msgstr "May pagbasa ng posisyon habang nasa lugar na nasa labas ng saklaw ng venue"
+
+#: apps/checkin/services.py
+msgid "This volunteer day was cancelled."
+msgstr "Kinansela ang araw ng pagboboluntaryong ito."
+
+#: apps/checkin/services.py
+msgid "Join this volunteer day before you check in."
+msgstr "Sumali muna sa araw na ito ng pagboboluntaryo bago mag-check in."
+
+#: apps/checkin/services.py
+msgid "You already checked out of this volunteer day."
+msgstr "Nakapag-check out na kayo sa araw na ito ng pagboboluntaryo."
+
+#: apps/checkin/services.py
+msgid "The time to check out has passed. Log your hours by hand."
+msgstr "Lumipas na ang oras para mag-check out. Itala nang mano-mano ang inyong mga oras."
+
+#: apps/checkin/services.py
+msgid "You are already checked in."
+msgstr "Naka-check in na kayo."
+
+#: apps/checkin/services.py
+msgid "You already logged hours for this volunteer day."
+msgstr "Naitala na ninyo ang mga oras para sa araw na ito ng pagboboluntaryo."
+
+#: apps/checkin/services.py
+msgid "Check-in opens at %(time)s."
+msgstr "Magbubukas ang check-in sa %(time)s."
+
+#: apps/checkin/services.py
+msgid "This volunteer day has ended. If you were there, log your hours by hand."
+msgstr "Natapos na ang araw na ito ng pagboboluntaryo. Kung naroon kayo, itala nang mano-mano ang inyong mga oras."
+
+#: apps/checkin/services.py
+msgid "That code has expired. Scan the code on the screen again."
+msgstr "Nag-expire na ang code na iyon. I-scan muli ang code sa screen."
+
+#: apps/checkin/services.py
+msgid "You cannot check in to this volunteer day."
+msgstr "Hindi kayo maaaring mag-check in sa araw na ito ng pagboboluntaryo."
+
+#: apps/checkin/services.py
+msgid "You have not checked in to this volunteer day."
+msgstr "Hindi kayo naka-check in sa araw na ito ng pagboboluntaryo."
+
+#: apps/checkin/services.py
+msgid "The check-out is dated before the check-in, so no hours were recorded. Log your hours by hand if you were there."
+msgstr "Mas maaga ang petsa ng check-out kaysa sa check-in, kaya walang naitalang oras. Itala nang mano-mano ang inyong mga oras kung naroon kayo."
+
+#: apps/checkin/services.py
+msgid "You were there for less than %(time)s, so no hours were recorded."
+msgstr "Wala pang %(time)s kayo roon, kaya walang naitalang oras."
+
+#: apps/checkin/sheet.py
+msgid "Several volunteers are named “%(name)s”. Type the card number."
+msgstr "Maraming boluntaryo ang may pangalang “%(name)s”. I-type ang numero ng card."
+
+#: apps/checkin/sheet.py
+msgid "“%(name)s” did not join this day. Type the card number."
+msgstr "“%(name)s” ay hindi sumali sa araw na ito. I-type ang numero ng card."
+
+#: apps/checkin/sheet.py
+msgid "Type times as hours and minutes, such as 09:30."
+msgstr "I-type ang oras bilang oras at minuto, gaya ng 09:30."
+
+#: apps/checkin/sheet.py
+msgid "Saved the hours of %(name)s."
+msgstr "Na-save ang mga oras ni %(name)s."
+
+#: apps/checkin/team.py
+msgid "Scanning cards at the table is switched off."
+msgstr "Naka-patay ang pag-scan ng card sa mesa."
+
+#: apps/checkin/team.py
+msgid "That card was not recognised. Check the number or use the roster."
+msgstr "Hindi nakilala ang card na iyon. Suriin ang numero o gamitin ang listahan."
+
+#: apps/checkin/team.py
+msgid "This volunteer day is not open."
+msgstr "Hindi bukas ang araw na ito ng pagboboluntaryo."
+
+#: apps/checkin/team.py
+msgid "Check-in is not open for this day."
+msgstr "Hindi bukas ang check-in para sa araw na ito."
+
+#: apps/checkin/team.py
+msgid "This person is already checked in."
+msgstr "Naka-check in na ang taong ito."
+
+#: apps/checkin/team.py
+msgid "This person is not checked in."
+msgstr "Hindi naka-check in ang taong ito."
+
+#: apps/checkin/team.py
+msgid "Less than %(time)s, so no hours were recorded."
+msgstr "Wala pang %(time)s, kaya walang naitalang oras."
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Happening now"
+msgstr "Nagaganap ngayon"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "here"
+msgstr "dito"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "left"
+msgstr "wala na"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "not here yet"
+msgstr "wala pa rito"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "flagged"
+msgstr "may flag"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Review these hours"
+msgstr "Suriin ang mga oras na ito"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Nobody has checked in yet."
+msgstr "Wala pang nag-check in."
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Show the check-in code"
+msgstr "Ipakita ang check-in code"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Here since %(time)s"
+msgstr "Nandito mula %(time)s"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Left at %(time)s"
+msgstr "Umalis noong %(time)s"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Checked in"
+msgstr "Nag-check in"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "position not shared or too vague"
+msgstr "hindi ibinahagi ang posisyon o masyadong malabo"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Ended"
+msgstr "Tapos na"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "never checked out; the person ended these hours there"
+msgstr "hindi naka-check out kailanman; tinapos ng tao ang mga oras na ito roon"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Checked out"
+msgstr "Naka-check out"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Position readings"
+msgstr "Mga pagbasa ng posisyon"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Flags"
+msgstr "Mga flag"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Verified by"
+msgstr "Na-verify ni"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "inside the radius (%(metres)s m from the pin)"
+msgstr "nasa loob ng saklaw (%(metres)s m mula sa pin)"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "outside the radius (%(metres)s m from the pin)"
+msgstr "nasa labas ng saklaw (%(metres)s m mula sa pin)"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "%(inside)s inside, %(outside)s outside, %(none)s unusable"
+msgstr "%(inside)s sa loob, %(outside)s sa labas, %(none)s na hindi magagamit"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "last inside at %(time)s"
+msgstr "huling nasa loob noong %(time)s"
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "Now"
+msgstr "Ngayon"
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "Check out"
+msgstr "Mag-check out"
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "Check in"
+msgstr "Mag-check in"
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "No volunteer day is happening right now. When you join one, check-in opens here."
+msgstr "Walang araw ng pagboboluntaryong nagaganap ngayon. Kapag sumali kayo sa isa, magbubukas dito ang check-in."
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "You checked in at %(time)s."
+msgstr "Naka-check in kayo noong %(time)s."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Check-in compares your phone's position with the venue. We ask for your OK first, once."
+msgstr "Inihahambing ng check-in ang posisyon ng inyong telepono sa venue. Hihingi kami ng inyong pagsang-ayon muna, minsan lamang."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Check in without location"
+msgstr "Mag-check in nang walang lokasyon"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Without location the team reviews your hours."
+msgstr "Kung walang lokasyon, susuriin ng koponan ang inyong mga oras."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Finding your position…"
+msgstr "Hinahanap ang inyong posisyon…"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "We could not find your position. Tap again to check in without it; the team will review your hours."
+msgstr "Hindi namin mahanap ang inyong posisyon. I-tap muli upang mag-check in nang wala ito; susuriin ng koponan ang inyong mga oras."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Your phone's position is compared with the venue once, now, then dropped. Nothing follows you after you close this page."
+msgstr "Ihahambing ang posisyon ng inyong telepono sa venue nang minsan, ngayon, at pagkatapos ay ititigil. Walang sumusunod sa inyo pagkatapos ninyong isara ang pahinang ito."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "We could not find your position. Tap again to check out without it; the team will review your hours."
+msgstr "Hindi namin mahanap ang inyong posisyon. I-tap muli upang mag-check out nang wala ito; susuriin ng koponan ang inyong mga oras."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Check out without location"
+msgstr "Mag-check out nang walang lokasyon"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Check out when you leave. Your phone's position is compared with the venue, then dropped."
+msgstr "Mag-check out kapag aalis na kayo. Ihahambing ang posisyon ng inyong telepono sa venue, pagkatapos ay ititigil."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Last checked:"
+msgstr "Huling na-check:"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "You are checked in without location, so the team will review your hours. Check out when you leave."
+msgstr "Naka-check in kayo nang walang lokasyon, kaya susuriin ng koponan ang inyong mga oras. Mag-check out kapag aalis na kayo."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "If you stayed until then, your hours are verified at once. If you stayed longer, change the end time and the team decides."
+msgstr "Kung nanatili kayo hanggang doon, agad na-verify ang inyong mga oras. Kung mas matagal kayo, palitan ang oras ng pagtatapos at ang koponan ang magpapasya."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Log my hours until then"
+msgstr "Itala ang aking mga oras hanggang doon"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "You did not check out in time, so no hours were recorded."
+msgstr "Hindi kayo nakapag-check out sa tamang oras, kaya walang naitalang oras."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Log your hours by hand"
+msgstr "Itala nang mano-mano ang inyong mga oras"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "My hours"
+msgstr "Aking mga oras"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "While this page is open and on screen, the position is checked every %(minutes)s minutes and dropped each time."
+msgstr "Habang bukas ang pahinang ito at nakikita sa screen, sinusuri ang posisyon kada %(minutes)s minuto at tinatanggal ito sa bawat pagkakataon."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "You did not check out. Your last position reading inside the venue was at %(time)s."
+msgstr "Hindi kayo nakapag-check out. Ang huling pagbasa ng inyong posisyon sa loob ng venue ay noong %(time)s."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "You checked in at %(in)s and out at %(out)s."
+msgstr "Naka-check in kayo noong %(in)s at naka-check out noong %(out)s."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "%(time)s verified."
+msgstr "Na-verify ang %(time)s."
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "%(time)s are waiting for the team to review."
+msgstr "Naghihintay ng pagsusuri ng koponan ang %(time)s."
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Check-in code"
+msgstr "Check-in code"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Code to scan"
+msgstr "Code na i-scan"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "QR code for check-in"
+msgstr "QR code para sa check-in"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Volunteers who joined this day scan the code with their phone camera."
+msgstr "Ini-scan ng mga boluntaryong sumali sa araw na ito ang code gamit ang camera ng kanilang telepono."
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Check-in has closed for this day"
+msgstr "Sarado na ang check-in para sa araw na ito"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "People can no longer check in or out. Volunteers can log hours by hand, and you verify them in the queue."
+msgstr "Hindi na maaaring mag-check in o mag-check out ang mga tao. Maaaring itala ng mga boluntaryo nang mano-mano ang kanilang mga oras, at ibe-verify ninyo ang mga ito sa pila."
+
+#: apps/checkin/templates/checkin/code.html
+msgid "The code appears when check-in opens"
+msgstr "Lumalabas ang code kapag nagbukas na ang check-in"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Back to the live board"
+msgstr "Bumalik sa live board"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "The code changes every %(seconds)s seconds, and a photo of it stops working after two minutes."
+msgstr "Nagbabago ang code kada %(seconds)s segundo, at hihinto sa paggana ang larawan nito pagkalipas ng dalawang minuto."
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Check-in opens at %(time)s, half an hour before the day starts."
+msgstr "Magbubukas ang check-in sa %(time)s, kalahating oras bago magsimula ang araw."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Before your first check-in"
+msgstr "Bago ang unang check-in ninyo"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Check in with your location?"
+msgstr "Mag-check in gamit ang inyong lokasyon?"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Your phone can prove you are at the venue, so your hours are verified without waiting for a person. We ask once."
+msgstr "Mapapatunayan ng inyong telepono na nasa venue kayo, kaya agad na-verify ang inyong mga oras nang hindi naghihintay ng tao. Hihingi kami ng pahintulot minsan lamang."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "What happens to your location"
+msgstr "Ano ang mangyayari sa inyong lokasyon"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Your phone's position is read when you check in, when you check out and, while the day's page is open and on screen, every 10 minutes in between."
+msgstr "Binabasa ang posisyon ng inyong telepono kapag nag-check in kayo, kapag nag-check out kayo, at habang bukas at nakikita sa screen ang pahina ng araw, kada 10 minuto sa pagitan."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Each position is compared with the venue and dropped. We never save it, and nothing is kept in your browser."
+msgstr "Bawat posisyon ay inihahambing sa venue at pagkatapos ay tinatanggal. Hindi namin ito kailanman sini-save, at walang nananatili sa inyong browser."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "We keep only whether you were inside or outside, how far from the venue pin, how accurate your phone said it was, how many readings were inside, outside or unusable, and when the last one inside was."
+msgstr "Iniimbak lamang namin kung nasa loob o nasa labas kayo, gaano kalayo sa pin ng venue, kung gaano katumpak ang sinabi ng inyong telepono, ilan ang pagbasang nasa loob, nasa labas o hindi magagamit, at kailan ang huling nasa loob."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "You and the nonprofit's team see those results, never a position."
+msgstr "Ang inyo at ang koponan ng nonprofit ang nakakakita ng mga resultang iyon, hindi kailanman ang posisyon."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Location results are removed 30 days after you check out. Your account and its records stay until you delete your account."
+msgstr "Tinatanggal ang mga resulta ng lokasyon 30 araw pagkatapos ninyong mag-check out. Nananatili ang inyong account at mga talaan hanggang burahin ninyo ang inyong account."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "If you forget to check out, the last reading inside the venue can end your hours."
+msgstr "Kung makalimutan ninyong mag-check out, maaaring tapusin ng huling pagbasa sa loob ng venue ang inyong mga oras."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Nothing runs once you close or hide the page. There is no app and no background tracking."
+msgstr "Walang tumatakbo kapag isinara o itinago ninyo ang pahina. Walang app at walang background tracking."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "If you say no you can still check in. Your hours then wait for the nonprofit's team to verify them."
+msgstr "Kung sasabihin ninyong hindi, maaari pa rin kayong mag-check in. Maghihintay ang inyong mga oras sa pag-verify ng koponan ng nonprofit."
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Read more on the privacy page"
+msgstr "Magbasa pa sa pahina ng privacy"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Allow location and check in"
+msgstr "Payagan ang lokasyon at mag-check in"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Back to the volunteer day"
+msgstr "Bumalik sa araw ng boluntaryo"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Table screen"
+msgstr "Screen ng mesa"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Card number or scanned card"
+msgstr "Numero ng card o na-scan na card"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Card number, or the address printed on the card"
+msgstr "Numero ng card, o ang address na nakaimprenta sa card"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Scan a card with the camera"
+msgstr "Mag-scan ng card gamit ang camera"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Volunteers on this day"
+msgstr "Mga boluntaryo sa araw na ito"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Left"
+msgstr "Umalis"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Not here yet"
+msgstr "Wala pa rito"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Nobody has joined this day yet."
+msgstr "Wala pang sumali sa araw na ito."
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Sign up a person at the table"
+msgstr "Magpatala ng tao sa mesa"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "First name"
+msgstr "Pangalan"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "I read this aloud and the person agreed."
+msgstr "Binasa ko ito nang malakas at sumang-ayon ang tao."
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Sign up and check in"
+msgstr "Magpatala at mag-check in"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Leave the table screen"
+msgstr "Iwan ang screen ng mesa"
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "This code has expired"
+msgstr "Nag-expire na ang code na ito"
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "Codes change every 30 seconds so they cannot be shared. Scan the code on the screen at the venue again."
+msgstr "Nagbabago ang code kada 30 segundo upang hindi maibahagi. I-scan muli ang code sa screen sa venue."
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "Open the calendar"
+msgstr "Buksan ang kalendaryo"
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "Log in to check in"
+msgstr "Mag-log in upang mag-check in"
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "Open this volunteer day"
+msgstr "Buksan ang araw na ito ng pagboboluntaryo"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Paper sheet"
+msgstr "Papel na talaan"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "QR code of this volunteer day"
+msgstr "QR code ng araw na ito ng pagboboluntaryo"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Print the sheet"
+msgstr "I-print ang talaan"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Type in the times"
+msgstr "I-type ang mga oras"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Name"
+msgstr "Pangalan"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Start"
+msgstr "Simula"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "End"
+msgstr "Katapusan"
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Lines from the sheet"
+msgstr "Mga linya mula sa talaan"
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Type the name as printed, or the card number. Times look like 09:30. The hours are saved as verified by you."
+msgstr "I-type ang pangalan gaya ng nakaimprenta, o ang numero ng card. Ang mga oras ay gaya ng 09:30. Ise-save ang mga oras bilang na-verify ninyo."
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Name or card number"
+msgstr "Pangalan o numero ng card"
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Save the lines"
+msgstr "I-save ang mga linya"
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Back to the sheet"
+msgstr "Bumalik sa talaan"
+
+#: apps/checkin/views.py
+msgid "You checked out. Your %(time)s are verified and now count."
+msgstr "Nag-check out na kayo. Na-verify na ang inyong %(time)s at binibilang na ngayon."
+
+#: apps/checkin/views.py
+msgid "You checked out. Your %(time)s are waiting for the team to review (%(why)s)."
+msgstr "Nag-check out na kayo. Naghihintay ng pagsusuri ng koponan ang inyong %(time)s (%(why)s)."
+
+#: apps/checkin/views.py
+msgid "You checked out. %(why)s"
+msgstr "Nag-check out na kayo. %(why)s"
+
+#: apps/checkin/views.py
+msgid "You are checked in. Check out when you leave."
+msgstr "Naka-check in na kayo. Mag-check out kapag aalis na kayo."

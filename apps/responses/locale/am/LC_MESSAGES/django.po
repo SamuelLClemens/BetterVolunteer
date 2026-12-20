@@ -1,0 +1,130 @@
+#
+msgid ""
+msgstr ""
+"Language: am\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/responses/kinds.py
+msgid "Volunteers waiting for an answer"
+msgstr "ምላሽ የሚጠብቁ በጎ ፈቃደኞች"
+
+#: apps/responses/kinds.py
+msgid "For a nonprofit's owners, admins and coordinators: when a sign-up or role request has waited several days with no answer."
+msgstr "ለትርፍ ያልተቋቋመ ድርጅት ባለቤቶችና አስተዳዳሪዎች፣ እንዲሁም አስተባባሪዎች፡ ምዝገባ ወይም የሚና ጥያቄ ለብዙ ቀናት ምላሽ ሳያገኝ ሲቆይ።"
+
+#: apps/responses/kinds.py
+msgid "%(count)d volunteer is waiting for an answer from %(org)s"
+msgid_plural "%(count)d volunteers are waiting for an answer from %(org)s"
+msgstr[0] "%(count)d በጎ ፈቃደኛ ከ%(org)s ምላሽ እየጠበቀ ነው"
+msgstr[1] "%(count)d በጎ ፈቃደኞች ከ%(org)s ምላሽ እየጠበቁ ናቸው"
+
+#: apps/responses/kinds.py
+msgid "One request has waited %(days)d days or more. Open the inbox to approve, decline or mark it seen."
+msgid_plural "%(count)d requests have waited %(days)d days or more. Open the inbox to approve, decline or mark them seen."
+msgstr[0] "አንድ ጥያቄ ቢያንስ %(days)d ቀናት ጠብቋል። ለማጽደቅ፣ ላለመቀበል ወይም እንደታየ ለማመልከት ሣጥን ክፈት።"
+msgstr[1] "%(count)d ጥያቄዎች ቢያንስ %(days)d ቀናት ጠብቀዋል። ለማጽደቅ፣ ላለመቀበል ወይም እንደታዩ ለማመልከት ሣጥን ክፈት።"
+
+#: apps/responses/services.py
+msgid "Your role cannot answer requests."
+msgstr "ሚናዎ ጥያቄዎችን መመለስ አይችልም።"
+
+#: apps/responses/services.py
+msgid "Approve or decline a role request on the day's page."
+msgstr "በቀኑ ገጽ ላይ የሚና ጥያቄን ያጽድቁ ወይም ውድቅ ያድርጉ።"
+
+#: apps/responses/services.py
+msgid "less than an hour"
+msgstr "ከአንድ ሰዓት ባነሰ"
+
+#: apps/responses/services.py
+msgid "Usually replies within %(time)s"
+msgstr "ብዙውን ጊዜ በ%(time)s ውስጥ ይመልሳል"
+
+#: apps/responses/services.py
+msgid "Usually replies in more than %(time)s"
+msgstr "ብዙውን ጊዜ ከ%(time)s በላይ ይወስዳል"
+
+#: apps/responses/services.py
+msgid "%(count)d hour"
+msgid_plural "%(count)d hours"
+msgstr[0] "%(count)d ሰዓት"
+msgstr[1] "%(count)d ሰዓቶች"
+
+#: apps/responses/services.py
+msgid "%(count)d day"
+msgid_plural "%(count)d days"
+msgstr[0] "%(count)d ቀን"
+msgstr[1] "%(count)d ቀናት"
+
+#: apps/responses/templates/responses/_badge.html
+msgid "Replies"
+msgstr "ምላሾች"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Inbox"
+msgstr "የገቢ ሣጥን"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Your reply time"
+msgstr "የምላሽ ጊዜዎ"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Waiting for an answer"
+msgstr "ምላሽ በመጠበቅ ላይ"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Asked for a role on"
+msgstr "የሚና ጥያቄ የቀረበበት ቀን"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Signed up for"
+msgstr "የተመዘገቡበት"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Overdue"
+msgstr "ጊዜው ያለፈበት"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Approve or decline"
+msgstr "ያጽድቁ ወይም ውድቅ ያድርጉ"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Mark as seen"
+msgstr "እንደታየ ምልክት አድርግ"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Nothing is waiting"
+msgstr "የሚጠብቅ ምንም የለም"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Every sign-up and request has an answer. New ones appear here."
+msgstr "እያንዳንዱ ምዝገባና ጥያቄ ምላሽ አለው። አዲሶቹ እዚህ ይታያሉ።"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "New sign-ups and role requests that no one has answered. After %(days)s days the team's owners, admins and coordinators get a reminder. Only your team can see this page."
+msgstr "ማንም ያልመለሰላቸው አዳዲስ ምዝገባዎችና የሚና ጥያቄዎች። ከ%(days)s ቀናት በኋላ የቡድኑ ባለቤቶች፣ አስተዳዳሪዎችና አስተባባሪዎች ማስታወሻ ይደርሳቸዋል። ይህን ገጽ ማየት የሚችለው ቡድንዎ ብቻ ነው።"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Typical wait for an answer: %(time)s (the middle of %(count)s answers in the last %(days)s days)."
+msgstr "ለምላሽ የሚወስደው የተለመደ ጊዜ፡ %(time)s (በመጨረሻዎቹ %(days)s ቀናት ውስጥ ካሉ %(count)s ምላሾች መካከለኛ)።"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Shown from %(min)s answers in the last %(days)s days. Answers so far: %(answers)s."
+msgstr "ከ%(min)s ምላሾች በመጨረሻዎቹ %(days)s ቀናት ውስጥ ሲገኙ ይታያል። እስካሁን የተገኙ ምላሾች፡ %(answers)s።"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Visitors see: %(line)s"
+msgstr "ጎብኚዎች የሚያዩት፡ %(line)s"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Waiting %(time)s"
+msgstr "በመጠበቅ ላይ %(time)s"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Volunteer"
+msgstr "በጎ ፈቃደኛ"
+
+#: apps/responses/views.py
+msgid "Marked as seen."
+msgstr "እንደታየ ምልክት ተደርጎበታል።"

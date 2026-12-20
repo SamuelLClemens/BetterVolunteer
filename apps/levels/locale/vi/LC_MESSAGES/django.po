@@ -1,0 +1,366 @@
+#
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/levels/ladder.py
+msgid "Better Volunteer"
+msgstr "Better Volunteer"
+
+#: apps/levels/ladder.py
+msgid "%(fruit)s level Better Volunteer"
+msgstr "Cấp %(fruit)s của Better Volunteer"
+
+#: apps/levels/printviews.py
+msgid "Your card was replaced. Print the new one; the old one no longer works."
+msgstr "Thẻ của bạn đã được thay thế. Hãy in thẻ mới; thẻ cũ không còn dùng được."
+
+#: apps/levels/templates/levels/_active.html
+msgid "Active"
+msgstr "Đang hoạt động"
+
+#: apps/levels/templates/levels/_active.html
+msgid "Not active"
+msgstr "Không hoạt động"
+
+#: apps/levels/templates/levels/_active.html
+msgid "%(time)s to Active"
+msgstr "Còn %(time)s để đạt trạng thái Đang hoạt động"
+
+#: apps/levels/templates/levels/_badge.html
+msgid "Level %(number)s, %(fruit)s, locked"
+msgstr "Cấp %(number)s, %(fruit)s, đã khóa"
+
+#: apps/levels/templates/levels/_badge.html
+msgid "Level %(number)s, %(fruit)s"
+msgstr "Cấp %(number)s, %(fruit)s"
+
+#: apps/levels/templates/levels/_badge.html
+msgid "Level %(number)s"
+msgstr "Cấp %(number)s"
+
+#: apps/levels/templates/levels/_printface.html
+msgid "QR code of the card"
+msgstr "Mã QR của thẻ"
+
+#: apps/levels/templates/levels/_printface.html
+msgid "Scan with the camera of a team member signed in to Better Volunteer."
+msgstr "Quét bằng máy ảnh của một thành viên nhóm đã đăng nhập Better Volunteer."
+
+#: apps/levels/templates/levels/card.html
+msgid "Member card"
+msgstr "Thẻ thành viên"
+
+#: apps/levels/templates/levels/card.html
+msgid "My member card"
+msgstr "Thẻ thành viên của tôi"
+
+#: apps/levels/templates/levels/card.html
+msgid "Show this card to a business that thanks volunteers. It proves your level without sharing your email address."
+msgstr "Xuất trình thẻ này cho doanh nghiệp cảm ơn tình nguyện viên. Thẻ chứng minh cấp độ của bạn mà không chia sẻ địa chỉ email."
+
+#: apps/levels/templates/levels/card.html
+msgid "Card"
+msgstr "Thẻ"
+
+#: apps/levels/templates/levels/card.html
+msgid "Card number"
+msgstr "Số thẻ"
+
+#: apps/levels/templates/levels/card.html
+msgid "Find a volunteer day"
+msgstr "Tìm một ngày tình nguyện"
+
+#: apps/levels/templates/levels/card.html
+msgid "Print my card"
+msgstr "In thẻ của tôi"
+
+#: apps/levels/templates/levels/card.html
+msgid "For a business to check"
+msgstr "Để doanh nghiệp kiểm tra"
+
+#: apps/levels/templates/levels/card.html
+msgid "QR code of the card link"
+msgstr "Mã QR của liên kết thẻ"
+
+#: apps/levels/templates/levels/card.html
+msgid "Show the code instead"
+msgstr "Hiện mã thay thế"
+
+#: apps/levels/templates/levels/card.html
+msgid "You are Active: you have at least %(hours)s verified hours in the last %(days)s days. A business sees that your card is Active, never your name."
+msgstr "Bạn đang ở trạng thái Đang hoạt động: bạn có ít nhất %(hours)s giờ đã xác minh trong %(days)s ngày gần nhất. Doanh nghiệp chỉ thấy thẻ của bạn đang hoạt động, không bao giờ thấy tên bạn."
+
+#: apps/levels/templates/levels/card.html
+msgid "You are not Active yet. %(time)s more of verified volunteering in the last %(days)s days makes you Active. A business sees that your card is not Active, never your name."
+msgstr "Bạn chưa ở trạng thái Đang hoạt động. Thêm %(time)s tình nguyện đã xác minh trong %(days)s ngày gần nhất sẽ giúp bạn đạt trạng thái Đang hoạt động. Doanh nghiệp chỉ thấy thẻ của bạn chưa hoạt động, không bao giờ thấy tên bạn."
+
+#: apps/levels/templates/levels/card.html
+msgid "Until %(time)s, this link shows your level, whether you are Active, and that the card is valid. Open this page again for a new one."
+msgstr "Đến %(time)s, liên kết này hiển thị cấp độ của bạn, việc bạn có đang hoạt động hay không, và thẻ còn hiệu lực. Mở lại trang này để có liên kết mới."
+
+#: apps/levels/templates/levels/card.html
+msgid "A business can paste this code on its check page at %(page)s/v/."
+msgstr "Doanh nghiệp có thể dán mã này lên trang kiểm tra của họ tại %(page)s/v/."
+
+#: apps/levels/templates/levels/card.html
+msgid "Member"
+msgstr "Thành viên"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Levels"
+msgstr "Cấp độ"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Twenty levels, each with its own color and fruit. Your verified volunteer hours carry you up."
+msgstr "Hai mươi cấp, mỗi cấp có màu và loại trái cây riêng. Giờ tình nguyện đã xác minh đưa bạn lên cao."
+
+#: apps/levels/templates/levels/ladder.html
+msgid "20 levels, one verified hour at a time"
+msgstr "20 cấp, mỗi lần một giờ đã xác minh"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Every level has its own color and fruit. Verified hours from every nonprofit you help count toward the next one."
+msgstr "Mỗi cấp có màu và loại trái cây riêng. Giờ đã xác minh từ mọi tổ chức phi lợi nhuận bạn giúp đều được tính vào cấp tiếp theo."
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Join and become a Better Volunteer"
+msgstr "Tham gia và trở thành một Better Volunteer"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Log in"
+msgstr "Đăng nhập"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Your level"
+msgstr "Cấp độ của bạn"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Progress to the next level"
+msgstr "Tiến độ đến cấp tiếp theo"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "You have reached the top level."
+msgstr "Bạn đã đạt cấp cao nhất."
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Show my member card"
+msgstr "Hiện thẻ thành viên của tôi"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Level by level"
+msgstr "Từng cấp một"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Unlocked"
+msgstr "Đã mở khóa"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Locked"
+msgstr "Đã khóa"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "%(time)s verified in all"
+msgstr "%(time)s đã xác minh tổng cộng"
+
+#: apps/levels/templates/levels/ladder.html
+msgid "%(time)s more to reach level %(number)s, %(fruit)s."
+msgstr "Còn %(time)s để đạt cấp %(number)s, %(fruit)s."
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Everyone who joins is a Better Volunteer. Your first %(time)s of verified volunteering unlocks level 1, %(fruit)s. Levels you have not reached yet show a lock."
+msgstr "Mọi người khi tham gia đều là Better Volunteer. %(time)s tình nguyện đã xác minh đầu tiên của bạn mở khóa cấp 1, %(fruit)s. Các cấp bạn chưa đạt sẽ hiện ổ khóa."
+
+#: apps/levels/templates/levels/ladder.html
+msgid "Unlocks at %(time)s verified"
+msgstr "Mở khóa khi đạt %(time)s đã xác minh"
+
+#: apps/levels/templates/levels/print.html
+msgid "A paper card for when you have no phone. A team member of a nonprofit you have volunteered with can scan it to see your name. Anyone else sees only that it is valid and your level."
+msgstr "Thẻ giấy dành cho khi bạn không có điện thoại. Một thành viên nhóm của tổ chức phi lợi nhuận mà bạn từng tình nguyện có thể quét để xem tên bạn. Người khác chỉ thấy thẻ còn hiệu lực và cấp của bạn."
+
+#: apps/levels/templates/levels/print.html
+msgid "Print options"
+msgstr "Tùy chọn in"
+
+#: apps/levels/templates/levels/print.html
+msgid "Credit-card size"
+msgstr "Cỡ thẻ tín dụng"
+
+#: apps/levels/templates/levels/print.html
+msgid "Sheet of four (A4 or Letter)"
+msgstr "Tờ bốn thẻ (khổ A4 hoặc Letter)"
+
+#: apps/levels/templates/levels/print.html
+msgid "Print"
+msgstr "In"
+
+#: apps/levels/templates/levels/print.html
+msgid "The card never signs anyone in and never shows your hours. If you lose it, replace it below: the old card stops working at once."
+msgstr "Thẻ không bao giờ đăng nhập thay ai và không bao giờ hiện số giờ của bạn. Nếu mất thẻ, hãy thay thẻ bên dưới: thẻ cũ sẽ ngừng hoạt động ngay."
+
+#: apps/levels/templates/levels/print.html
+msgid "Card to print"
+msgstr "Thẻ để in"
+
+#: apps/levels/templates/levels/print.html
+msgid "Lost your card?"
+msgstr "Mất thẻ?"
+
+#: apps/levels/templates/levels/print.html
+msgid "Replace my card"
+msgstr "Thay thẻ của tôi"
+
+#: apps/levels/templates/levels/print.html
+msgid "Back to my card"
+msgstr "Quay lại thẻ của tôi"
+
+#: apps/levels/templates/levels/print.html
+msgid "This is card version %(version)s. Replacing it makes a new QR code; the card number stays the same."
+msgstr "Đây là phiên bản thẻ %(version)s. Thay thẻ sẽ tạo mã QR mới; số thẻ giữ nguyên."
+
+#: apps/levels/templates/levels/print_check.html
+msgid "Valid card"
+msgstr "Thẻ hợp lệ"
+
+#: apps/levels/templates/levels/print_check.html
+msgid "Shown to you because you are on the team of a nonprofit this member has volunteered with."
+msgstr "Hiển thị cho bạn vì bạn thuộc nhóm của một tổ chức phi lợi nhuận mà thành viên này đã tình nguyện cùng."
+
+#: apps/levels/templates/levels/print_check.html
+msgid "This card was replaced"
+msgstr "Thẻ này đã được thay thế"
+
+#: apps/levels/templates/levels/print_check.html
+msgid "The member has a newer card. Ask them to show it or to print it again."
+msgstr "Thành viên có thẻ mới hơn. Hãy nhờ họ xuất trình hoặc in lại."
+
+#: apps/levels/templates/levels/print_check.html
+msgid "Not a valid card"
+msgstr "Thẻ không hợp lệ"
+
+#: apps/levels/templates/levels/print_check.html
+msgid "This code was not recognised."
+msgstr "Mã này không được nhận dạng."
+
+#: apps/levels/templates/levels/verify.html
+msgid "Check a member card"
+msgstr "Kiểm tra thẻ thành viên"
+
+#: apps/levels/templates/levels/verify.html
+msgid "Business check"
+msgstr "Kiểm tra của doanh nghiệp"
+
+#: apps/levels/templates/levels/verify.html
+msgid "This member is not Active at the moment, so the base member discount does not apply."
+msgstr "Thành viên này hiện không ở trạng thái Đang hoạt động, nên ưu đãi thành viên cơ bản không được áp dụng."
+
+#: apps/levels/templates/levels/verify.html
+msgid "Only the level and whether the member is Active are shown."
+msgstr "Chỉ hiện cấp và việc thành viên có đang hoạt động hay không."
+
+#: apps/levels/templates/levels/verify.html
+msgid "Expired card"
+msgstr "Thẻ đã hết hạn"
+
+#: apps/levels/templates/levels/verify.html
+msgid "This card link has expired. Ask the member to open their card again and share the new link."
+msgstr "Liên kết thẻ này đã hết hạn. Hãy nhờ thành viên mở lại thẻ và chia sẻ liên kết mới."
+
+#: apps/levels/templates/levels/verify.html
+msgid "This code was not recognised. Check that the whole link or code was copied, or ask the member to open their card again."
+msgstr "Không nhận ra mã này. Hãy kiểm tra xem đã sao chép đủ toàn bộ liên kết hoặc mã chưa, hoặc nhờ thành viên mở lại thẻ."
+
+#: apps/levels/templates/levels/verify.html
+msgid "Card code or link"
+msgstr "Mã thẻ hoặc liên kết"
+
+#: apps/levels/templates/levels/verify.html
+msgid "Check the card"
+msgstr "Kiểm tra thẻ"
+
+#: apps/levels/templates/levels/verify.html
+msgid "This check is good until %(time)s"
+msgstr "Kết quả kiểm tra này có giá trị đến %(time)s"
+
+#: data/levels.json
+msgid "Apple"
+msgstr "Táo"
+
+#: data/levels.json
+msgid "Avocado"
+msgstr "Bơ"
+
+#: data/levels.json
+msgid "Banana"
+msgstr "Chuối"
+
+#: data/levels.json
+msgid "Blueberry"
+msgstr "Việt quất"
+
+#: data/levels.json
+msgid "Cherry"
+msgstr "Anh đào"
+
+#: data/levels.json
+msgid "Coconut"
+msgstr "Dừa"
+
+#: data/levels.json
+msgid "Grape"
+msgstr "Nho"
+
+#: data/levels.json
+msgid "Green apple"
+msgstr "Táo xanh"
+
+#: data/levels.json
+msgid "Kiwi"
+msgstr "Kiwi"
+
+#: data/levels.json
+msgid "Lemon"
+msgstr "Chanh"
+
+#: data/levels.json
+msgid "Mango"
+msgstr "Xoài"
+
+#: data/levels.json
+msgid "Melon"
+msgstr "Dưa lưới"
+
+#: data/levels.json
+msgid "Olive"
+msgstr "Ô liu"
+
+#: data/levels.json
+msgid "Orange"
+msgstr "Cam"
+
+#: data/levels.json
+msgid "Peach"
+msgstr "Đào"
+
+#: data/levels.json
+msgid "Pear"
+msgstr "Lê"
+
+#: data/levels.json
+msgid "Pineapple"
+msgstr "Dứa"
+
+#: data/levels.json
+msgid "Strawberry"
+msgstr "Dâu tây"
+
+#: data/levels.json
+msgid "Tomato"
+msgstr "Cà chua"
+
+#: data/levels.json
+msgid "Watermelon"
+msgstr "Dưa hấu"

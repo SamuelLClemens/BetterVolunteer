@@ -1,0 +1,807 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/benefits/admin.py
+msgid "Approve the selected offers that wait for staff"
+msgstr "Схвалити вибрані пропозиції, що очікують на рішення персоналу"
+
+#: apps/benefits/admin.py
+msgid "Decline the selected offers that wait for staff"
+msgstr "Відхилити вибрані пропозиції, що очікують на рішення персоналу"
+
+#: apps/benefits/forms.py
+msgid "What kind of offer is it?"
+msgstr "Який це вид пропозиції?"
+
+#: apps/benefits/forms.py
+msgid "Title"
+msgstr "Заголовок"
+
+#: apps/benefits/forms.py
+msgid "What a member reads first, for example: Free coffee and a pastry."
+msgstr "Що учасник бачить першим, наприклад: безкоштовна кава та булочка."
+
+#: apps/benefits/forms.py
+msgid "How many units do you give?"
+msgstr "Скільки одиниць Ви надаєте?"
+
+#: apps/benefits/forms.py
+msgid "One unit goes to one member. Units are released a little each day, so they last the whole time."
+msgstr "Одна одиниця належить одному учаснику. Одиниці видаються потроху щодня, тож їх вистачає на весь час."
+
+#: apps/benefits/forms.py
+msgid "Value of one unit"
+msgstr "Вартість однієї одиниці"
+
+#: apps/benefits/forms.py
+msgid "What one unit is worth to a member, in your currency."
+msgstr "Скільки коштує одна одиниця для учасника у Вашій валюті."
+
+#: apps/benefits/forms.py
+msgid "Where is it for?"
+msgstr "Для кого це?"
+
+#: apps/benefits/forms.py
+msgid "Who may claim it?"
+msgstr "Хто може його отримати?"
+
+#: apps/benefits/forms.py
+msgid "What do you sell?"
+msgstr "Що Ви продаєте?"
+
+#: apps/benefits/forms.py
+msgid "Members who claimed offers like this one see it earlier."
+msgstr "Учасники, які отримували подібні пропозиції, бачать її раніше."
+
+#: apps/benefits/forms.py
+msgid "First day"
+msgstr "Перший день"
+
+#: apps/benefits/forms.py
+msgid "Last day"
+msgstr "Останній день"
+
+#: apps/benefits/forms.py
+msgid "The offer ends at the end of this day."
+msgstr "Пропозиція завершується в кінці цього дня."
+
+#: apps/benefits/forms.py
+msgid "Use by"
+msgstr "Використати до"
+
+#: apps/benefits/forms.py
+msgid "The last day a member can use a unit they claimed. Leave it empty to use the last day of the offer."
+msgstr "Останній день, до якого учасник може використати отриману одиницю. Залиште поле порожнім, щоб використати останній день пропозиції."
+
+#: apps/benefits/forms.py
+msgid "Most units for one member"
+msgstr "Найбільше одиниць для одного учасника"
+
+#: apps/benefits/forms.py
+msgid "Terms"
+msgstr "Умови"
+
+#: apps/benefits/forms.py
+msgid "Shown with every unit: what is included, what is not, and how to use it. Members see this exactly as you write it."
+msgstr "Показуються з кожною одиницею: що входить, що не входить і як користуватися. Учасники бачать це точно так, як Ви це написали."
+
+#: apps/benefits/forms.py
+msgid "Anywhere in the country"
+msgstr "Будь-де в країні"
+
+#: apps/benefits/forms.py
+msgid "Every Active member"
+msgstr "Кожен активний учасник"
+
+#: apps/benefits/forms.py
+msgid "Level %(number)s (%(fruit)s) and up"
+msgstr "Рівень %(number)s (%(fruit)s) і вище"
+
+#: apps/benefits/models.py
+msgid "Discount"
+msgstr "Знижка"
+
+#: apps/benefits/models.py
+msgid "Item"
+msgstr "Товар"
+
+#: apps/benefits/models.py
+msgid "Service"
+msgstr "Послуга"
+
+#: apps/benefits/models.py
+msgid "Room night"
+msgstr "Ніч проживання"
+
+#: apps/benefits/models.py
+msgid "Flight or upgrade"
+msgstr "Переліт або покращення"
+
+#: apps/benefits/models.py
+msgid "Sponsored volunteer day"
+msgstr "День волонтерства за спонсорством"
+
+#: apps/benefits/models.py
+msgid "Gift card"
+msgstr "Подарункова картка"
+
+#: apps/benefits/models.py
+msgid "Draft"
+msgstr "Чернетка"
+
+#: apps/benefits/models.py
+msgid "Waiting for staff"
+msgstr "Очікує на персонал"
+
+#: apps/benefits/models.py
+msgid "Approved"
+msgstr "Схвалено"
+
+#: apps/benefits/models.py
+msgid "Not approved"
+msgstr "Не схвалено"
+
+#: apps/benefits/models.py
+msgid "Withdrawn"
+msgstr "Відкликано"
+
+#: apps/benefits/models.py
+msgid "Not released yet"
+msgstr "Ще не видано"
+
+#: apps/benefits/models.py
+msgid "Released, free"
+msgstr "Видано, безкоштовно"
+
+#: apps/benefits/models.py
+msgid "Held for a member"
+msgstr "Зарезервовано для учасника"
+
+#: apps/benefits/models.py
+msgid "Claimed"
+msgstr "Отримано"
+
+#: apps/benefits/models.py
+msgid "Used"
+msgstr "Використано"
+
+#: apps/benefits/models.py
+msgid "Donated"
+msgstr "Передано"
+
+#: apps/benefits/models.py
+msgid "Returned to the business"
+msgstr "Повернуто бізнесу"
+
+#: apps/benefits/models.py
+msgid "Held for you"
+msgstr "Зарезервовано для Вас"
+
+#: apps/benefits/models.py
+msgid "Expired"
+msgstr "Термін минув"
+
+#: apps/benefits/models.py
+msgid "Given to a member"
+msgstr "Передано учаснику"
+
+#: apps/benefits/models.py
+msgid "Went back to the business"
+msgstr "Повернулося до бізнесу"
+
+#: apps/benefits/models.py
+msgid "Released"
+msgstr "Видано"
+
+#: apps/benefits/partner.py
+msgid "Owners and admins nominate members. Ask one of them."
+msgstr "Власники та адміністратори висувають учасників. Зверніться до одного з них."
+
+#: apps/benefits/partner.py
+msgid "Request sent. If a member uses that address, they will see it on their Rewards page and choose whether to accept."
+msgstr "Запит надіслано. Якщо учасник користується цією адресою, він побачить його на сторінці «Винагороди» і сам вирішить, чи прийняти."
+
+#: apps/benefits/partner.py
+msgid "Owners and admins end a nomination."
+msgstr "Власники та адміністратори припиняють висунення."
+
+#: apps/benefits/partner.py
+msgid "Ended. This member no longer has first access through you."
+msgstr "Завершено. Цей учасник більше не має першого доступу через Вас."
+
+#: apps/benefits/pool_models.py
+msgid "Waiting for the member"
+msgstr "Очікує на учасника"
+
+#: apps/benefits/pool_models.py
+msgid "Accepted"
+msgstr "Прийнято"
+
+#: apps/benefits/pool_models.py
+msgid "Declined by the member"
+msgstr "Відхилено учасником"
+
+#: apps/benefits/pool_models.py
+msgid "Ended by the partner"
+msgstr "Завершено партнером"
+
+#: apps/benefits/pool_models.py
+msgid "Only a nonprofit can be a referral partner."
+msgstr "Партнером із рекомендацій може бути лише неприбуткова організація."
+
+#: apps/benefits/referral.py
+msgid "Type the member's email address, for example name@example.com."
+msgstr "Введіть адресу електронної пошти учасника, наприклад name@example.com."
+
+#: apps/benefits/referral.py
+msgid "You have many requests waiting for an answer. Wait for some to be answered."
+msgstr "У Вас багато запитів, що очікують на відповідь. Зачекайте, поки на деякі з них відповідять."
+
+#: apps/benefits/referral.py
+msgid "That request is no longer waiting for an answer."
+msgstr "Цей запит більше не очікує на відповідь."
+
+#: apps/benefits/referral.py
+msgid "A member"
+msgstr "Учасник"
+
+#: apps/benefits/team.py
+msgid "Owners and admins of an approved business list offers. Ask one of them, or wait until your business is approved."
+msgstr "Власники та адміністратори схваленого бізнесу розміщують пропозиції. Зверніться до одного з них або зачекайте, доки Ваш бізнес буде схвалено."
+
+#: apps/benefits/team.py
+msgid "Sent to staff: %(title)s. It shows to members once staff approve it."
+msgstr "Надіслано персоналу: %(title)s. Учасники побачать це після схвалення персоналом."
+
+#: apps/benefits/team.py
+msgid "Owners and admins take an offer back."
+msgstr "Власники та адміністратори відкликають пропозицію."
+
+#: apps/benefits/team.py
+msgid "Withdrawn: %(title)s. Nothing more is released; units already held or claimed stay valid."
+msgstr "Відкликано: %(title)s. Більше нічого не видається; одиниці, які вже зарезервовано або отримано, залишаються чинними."
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "After that it goes back to the pool."
+msgstr "Після цього вона повертається до спільного фонду."
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Kind"
+msgstr "Тип"
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Value"
+msgstr "Значення"
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Claim it for yourself, or donate it: a donated benefit goes to the Community Pool for another member."
+msgstr "Отримайте його для себе або передайте: передана пільга йде до Спільного фонду для іншого учасника."
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Claim"
+msgstr "Отримати"
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Donate"
+msgstr "Пожертвувати"
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Close"
+msgstr "Закрити"
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Held until %(time)s"
+msgstr "Зарезервовано до %(time)s"
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Value <bdi>%(value)s</bdi>"
+msgstr "Вартість <bdi>%(value)s</bdi>"
+
+#: apps/benefits/templates/benefits/_card.html
+msgid "Held for you until %(time)s"
+msgstr "Зарезервовано для Вас до %(time)s"
+
+#: apps/benefits/templates/benefits/_donations.html
+msgid "Your donations"
+msgstr "Ваші передачі"
+
+#: apps/benefits/templates/benefits/_donations.html
+msgid "Your donation helped a member."
+msgid_plural "Your donations helped %(counter)s members."
+msgstr[0] "Ваша передача допомогла одному учаснику."
+msgstr[1] "Ваші передачі допомогли %(counter)s учасникам."
+msgstr[2] "Ваші передачі допомогли %(counter)s учасникам."
+
+#: apps/benefits/templates/benefits/_donations.html
+msgid "%(counter)s donated benefit was given to a member who has not claimed it yet."
+msgid_plural "%(counter)s donated benefits were given to members who have not claimed them yet."
+msgstr[0] "%(counter)s передана пільга видана учаснику, який ще не отримав її."
+msgstr[1] "%(counter)s передані пільги видано учасникам, які ще не отримали їх."
+msgstr[2] "%(counter)s переданих пільг видано учасникам, які ще не отримали їх."
+
+#: apps/benefits/templates/benefits/_donations.html
+msgid "%(counter)s donated benefit is waiting in the Community Pool."
+msgid_plural "%(counter)s donated benefits are waiting in the Community Pool."
+msgstr[0] "%(counter)s передана пільга очікує в Спільному фонді."
+msgstr[1] "%(counter)s передані пільги очікують у Спільному фонді."
+msgstr[2] "%(counter)s переданих пільг очікують у Спільному фонді."
+
+#: apps/benefits/templates/benefits/_donations.html
+msgid "%(counter)s donated benefit was not used before its offer ended, so it went back to the business."
+msgid_plural "%(counter)s donated benefits were not used before their offers ended, so they went back to the businesses."
+msgstr[0] "%(counter)s передана пільга не була використана до завершення пропозиції, тож повернулася до бізнесу."
+msgstr[1] "%(counter)s передані пільги не були використані до завершення пропозицій, тож повернулися до бізнесу."
+msgstr[2] "%(counter)s переданих пільг не були використані до завершення пропозицій, тож повернулися до бізнесу."
+
+#: apps/benefits/templates/benefits/_for_you.html
+msgid "For you"
+msgstr "Для Вас"
+
+#: apps/benefits/templates/benefits/_for_you.html
+msgid "Ready to use"
+msgstr "Готово до використання"
+
+#: apps/benefits/templates/benefits/_for_you.html
+msgid "Show the voucher"
+msgstr "Покажіть ваучер"
+
+#: apps/benefits/templates/benefits/_for_you.html
+msgid "See the offers"
+msgstr "Переглянути пропозиції"
+
+#: apps/benefits/templates/benefits/_for_you.html
+msgid "You are all caught up. New offers appear here as businesses add them."
+msgstr "Ви переглянули все. Нові пропозиції з'являтимуться тут, коли їх додаватимуть бізнеси."
+
+#: apps/benefits/templates/benefits/_for_you.html
+msgid "Find a volunteer day"
+msgstr "Знайти день волонтерства"
+
+#: apps/benefits/templates/benefits/_for_you.html
+msgid "Show this at the counter by %(day)s."
+msgstr "Покажіть це на касі до %(day)s."
+
+#: apps/benefits/templates/benefits/_for_you.html
+msgid "%(counter)s offer is open to you"
+msgid_plural "%(counter)s offers are open to you"
+msgstr[0] "%(counter)s пропозиція доступна для Вас"
+msgstr[1] "%(counter)s пропозиції доступні для Вас"
+msgstr[2] "%(counter)s пропозицій доступні для Вас"
+
+#: apps/benefits/templates/benefits/_nominations.html
+msgid "If you accept, you have first access to benefits donated to the Community Pool for about six months, before other members. We store only the nonprofit's name and the end date, never a reason. You can say no, or stop later, and the nonprofit will not ask again."
+msgstr "Якщо Ви погодитеся, протягом приблизно шести місяців Ви матимете перший доступ до пільг, переданих до Спільного фонду, раніше за інших учасників. Ми зберігаємо лише назву неприбуткової організації та дату закінчення, ніколи причину. Ви можете відмовитися або згодом припинити, і організація більше не запитуватиме."
+
+#: apps/benefits/templates/benefits/_nominations.html
+msgid "Accept"
+msgstr "Прийняти"
+
+#: apps/benefits/templates/benefits/_nominations.html
+msgid "No thanks"
+msgstr "Ні, дякую"
+
+#: apps/benefits/templates/benefits/_nominations.html
+msgid "Stop this"
+msgstr "Припинити"
+
+#: apps/benefits/templates/benefits/_nominations.html
+msgid "%(name)s would like to nominate you"
+msgstr "%(name)s хотів(ла) б висунути Вашу кандидатуру"
+
+#: apps/benefits/templates/benefits/_nominations.html
+msgid "Please answer by %(day)s."
+msgstr "Будь ласка, відповідайте до %(day)s."
+
+#: apps/benefits/templates/benefits/_nominations.html
+msgid "Nominated by %(name)s"
+msgstr "Висунув(ла) %(name)s"
+
+#: apps/benefits/templates/benefits/_nominations.html
+msgid "You have first access to the Community Pool until %(day)s."
+msgstr "Ви маєте перший доступ до Спільного фонду до %(day)s."
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "Your offers"
+msgstr "Ваші пропозиції"
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "Offers you give to Active members. Staff approve each one before any unit is released."
+msgstr "Пропозиції, які Ви надаєте активним учасникам. Персонал схвалює кожну, перш ніж видається будь-яка одиниця."
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "Withdraw"
+msgstr "Відкликати"
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "You have not listed an offer yet."
+msgstr "Ви ще не розмістили жодної пропозиції."
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "A member shows a voucher at your counter."
+msgstr "Учасник показує ваучер на Вашій касі."
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "Record a voucher"
+msgstr "Зафіксувати ваучер"
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "List an offer"
+msgstr "Розмістити пропозицію"
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "You can list offers once we approve your business."
+msgstr "Пропозиції можна розміщувати після схвалення Вашого бізнесу."
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "Owners and admins list offers. Ask one of them if you would like your business to give one."
+msgstr "Пропозиції розміщують власники та адміністратори. Зверніться до одного з них, якщо хочете, щоб Ваш бізнес надавав пропозиції."
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "%(counter)s unit"
+msgid_plural "%(counter)s units"
+msgstr[0] "%(counter)s одиниця"
+msgstr[1] "%(counter)s одиниці"
+msgstr[2] "%(counter)s одиниць"
+
+#: apps/benefits/templates/benefits/_panel.html
+msgid "Staff did not approve this offer: %(note)s"
+msgstr "Персонал не схвалив цю пропозицію: %(note)s"
+
+#: apps/benefits/templates/benefits/_referral_link.html
+msgid "Nominate members for the Community Pool"
+msgstr "Висувати учасників до Спільного фонду"
+
+#: apps/benefits/templates/benefits/new.html
+msgid "Give Active members something that thanks them for volunteering. Staff look at every offer before a single unit is released, and members see the terms exactly as you write them."
+msgstr "Надавайте активним учасникам щось, що дякує їм за волонтерство. Персонал переглядає кожну пропозицію, перш ніж видати хоча б одну одиницю, а учасники бачать умови саме так, як Ви їх написали."
+
+#: apps/benefits/templates/benefits/new.html
+msgid "The offer"
+msgstr "Пропозиція"
+
+#: apps/benefits/templates/benefits/new.html
+msgid "Send to staff"
+msgstr "Надіслати співробітникам"
+
+#: apps/benefits/templates/benefits/new.html
+msgid "Cancel"
+msgstr "Скасувати"
+
+#: apps/benefits/templates/benefits/new.html
+msgid "Back to your offers"
+msgstr "Назад до Ваших пропозицій"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Vouchers"
+msgstr "Ваучери"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Not a valid voucher"
+msgstr "Недійсний ваучер"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "This code was not recognised. Check that the whole link or code was copied, or ask the member to open their voucher again."
+msgstr "Цей код не розпізнано. Перевірте, чи скопійовано все посилання або код, або попросіть учасника знову відкрити свій ваучер."
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Valid voucher"
+msgstr "Дійсний ваучер"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Record as used"
+msgstr "Зафіксувати як використаний"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Your own voucher"
+msgstr "Ваш власний ваучер"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "You cannot record your own voucher."
+msgstr "Ви не можете зафіксувати власний ваучер."
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Already used"
+msgstr "Вже використано"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "This voucher was already used. Nothing was recorded."
+msgstr "Цей ваучер вже використано. Нічого не зафіксовано."
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Ended"
+msgstr "Завершено"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "This voucher is past its use-by time. Nothing was recorded."
+msgstr "Строк використання цього ваучера минув. Нічого не зафіксовано."
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Voucher code or link"
+msgstr "Код або посилання ваучера"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Or open the member's QR code with your phone's camera while you are signed in here."
+msgstr "Або відскануйте QR-код учасника камерою телефону, поки Ви ввійшли тут."
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Check the voucher"
+msgstr "Перевірити ваучер"
+
+#: apps/benefits/templates/benefits/redeem.html
+msgid "Give this to the member, then record it. Valid until %(day)s."
+msgstr "Передайте це учаснику, а потім зафіксуйте. Дійсно до %(day)s."
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "Nominate members"
+msgstr "Висувати учасників"
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "A member you nominate, and who accepts, has first access to benefits donated to the Community Pool for about six months. We store only your nonprofit, the member's name once they accept, and the end date. We never ask for a reason and never keep one."
+msgstr "Учасник, якого Ви висуваєте і який погоджується, протягом приблизно шести місяців має перший доступ до пільг, переданих до Спільного фонду. Ми зберігаємо лише Вашу неприбуткову організацію, ім'я учасника після його згоди та дату закінчення. Причину ми ніколи не запитуємо й не зберігаємо."
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "Nominate a member"
+msgstr "Висунути учасника"
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "The member's email address"
+msgstr "Адреса електронної пошти учасника"
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "Only a member can accept, and only with their own consent. We do not tell you whether an address belongs to a member."
+msgstr "Погодитися може лише учасник і лише за власною згодою. Ми не повідомляємо, чи належить адреса учаснику."
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "Send the request"
+msgstr "Надіслати запит"
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "Members who accepted"
+msgstr "Учасники, які погодилися"
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "End"
+msgstr "Кінець"
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "No member has accepted a nomination from you yet."
+msgstr "Жоден учасник ще не погодився на висунення від Вас."
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "Back to the volunteer list"
+msgstr "Назад до списку волонтерів"
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "First access until %(day)s"
+msgstr "Перший доступ до %(day)s"
+
+#: apps/benefits/templates/benefits/referrals.html
+msgid "%(counter)s request is waiting for an answer."
+msgid_plural "%(counter)s requests are waiting for an answer."
+msgstr[0] "%(counter)s запит очікує на відповідь."
+msgstr[1] "%(counter)s запити очікують на відповідь."
+msgstr[2] "%(counter)s запитів очікують на відповідь."
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "Voucher"
+msgstr "Ваучер"
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "Show this voucher at the counter."
+msgstr "Покажіть цей ваучер на касі."
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "QR code of the voucher"
+msgstr "QR-код ваучера"
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "Show the code instead"
+msgstr "Натомість показати код"
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "The cashier can paste this code on the redeem page."
+msgstr "Касир може вставити цей код на сторінку погашення."
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "This voucher was recorded as used. It cannot be used again."
+msgstr "Цей ваучер зафіксовано як використаний. Його не можна використати знову."
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "This voucher is past its use-by time, so it went back to the business."
+msgstr "Строк використання цього ваучера минув, тож він повернувся до бізнесу."
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "Back to Rewards"
+msgstr "Назад до винагород"
+
+#: apps/benefits/templates/benefits/voucher.html
+msgid "Show this at the counter by %(day)s. It works once: the business records it and it cannot be used again."
+msgstr "Покажіть це на касі до %(day)s. Працює один раз: бізнес це фіксує, і повторно використати не можна."
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Offers for you"
+msgstr "Пропозиції для Вас"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Offers from businesses that thank Active members. Open one to see the terms, then claim it."
+msgstr "Пропозиції від бізнесів, які дякують активним учасникам. Відкрийте одну, щоб побачити умови, і отримайте її."
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Rewards"
+msgstr "Нагороди"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Businesses give these to Active members. Open one to see the terms, then claim it."
+msgstr "Бізнеси надають це активним учасникам. Відкрийте одну, щоб побачити умови, і отримайте її."
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "These are kept for you. Claim one before the time shown, or it goes to someone else."
+msgstr "Це зберігається для Вас. Отримайте одну до показаного часу, інакше вона піде іншому."
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "More offers for you"
+msgstr "Більше пропозицій для Вас"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Open to you"
+msgstr "Доступно для Вас"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Offers open when you are Active"
+msgstr "Пропозиції відкриваються, коли Ви активні"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Your hours are being checked"
+msgstr "Ваші години перевіряються"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Some of your hours are being checked. Offers wait until a person has looked at them."
+msgstr "Частина Ваших годин перевіряється. Пропозиції чекають, доки людина їх перегляне."
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "You have used this month's claims"
+msgstr "Ви вичерпали отримання цього місяця"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "You have claimed as many offers as your level allows this month. They start again on the 1st."
+msgstr "Ви отримали стільки пропозицій, скільки дозволяє Ваш рівень цього місяця. Ліміт оновиться 1-го числа."
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Higher levels can claim more each month."
+msgstr "Вищі рівні можуть отримувати більше щомісяця."
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "No offer fits you right now"
+msgstr "Зараз жодна пропозиція Вам не підходить"
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Businesses add offers all the time. New ones appear here, so look again soon."
+msgstr "Бізнеси постійно додають пропозиції. Нові з'являються тут, тож загляньте скоро знову."
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Showing the %(counter)s offers that suit you best."
+msgstr "Показано %(counter)s пропозицій, які Вам найбільше підходять."
+
+#: apps/benefits/templates/benefits/wall.html
+msgid "Offers are for Active members: %(hours)s verified volunteer hours in the last %(days)s days. Every verified hour counts."
+msgstr "Пропозиції призначено для активних учасників: %(hours)s перевірених годин волонтерства за останні %(days)s днів. Зараховується кожна перевірена година."
+
+#: apps/benefits/voucher.py
+msgid "Only people on the team of the business that gave this voucher can record it."
+msgstr "Фіксувати його можуть лише люди з команди бізнесу, який видав цей ваучер."
+
+#: apps/benefits/voucher.py
+msgid "This voucher is not valid. Nothing was recorded."
+msgstr "Цей ваучер недійсний. Нічого не зафіксовано."
+
+#: apps/benefits/voucherviews.py
+msgid "Recorded as used: %(title)s."
+msgstr "Зафіксовано як використане: %(title)s."
+
+#: apps/benefits/wall.py
+msgid "Offers are closed at the moment."
+msgstr "Пропозиції наразі закрито."
+
+#: apps/benefits/wall.py
+msgid "This offer has ended, or has not started yet."
+msgstr "Ця пропозиція завершилася або ще не розпочалася."
+
+#: apps/benefits/wall.py
+msgid "Offers are for Active members: %(hours)s verified volunteer hours in the last %(days)s days."
+msgstr "Пропозиції призначено для активних учасників: %(hours)s перевірених годин волонтерства за останні %(days)s днів."
+
+#: apps/benefits/wall.py
+msgid "This offer is for members at level %(level)s."
+msgstr "Ця пропозиція призначена для учасників рівня %(level)s."
+
+#: apps/benefits/wall.py
+msgid "This offer opens at level %(level)s."
+msgstr "Ця пропозиція відкривається на рівні %(level)s."
+
+#: apps/benefits/wall.py
+msgid "This offer is for members in another area."
+msgstr "Ця пропозиція призначена для учасників з іншого регіону."
+
+#: apps/benefits/wall.py
+msgid "You work for this business, so its offers are not for you."
+msgstr "Ви працюєте в цьому бізнесі, тож його пропозиції для Вас не призначені."
+
+#: apps/benefits/wall.py
+msgid "Benefits-safe mode is on, so gift cards are not offered to you."
+msgstr "Увімкнено безпечний режим пільг, тож подарункові картки Вам не пропонуються."
+
+#: apps/benefits/wall.py
+msgid "This offer opens for your level a little later. Higher levels see new offers first."
+msgstr "Ця пропозиція відкривається для Вашого рівня трохи пізніше. Вищі рівні бачать нові пропозиції першими."
+
+#: apps/benefits/wall.py
+msgid "You have already claimed as many of this offer as it allows."
+msgstr "Ви вже отримали стільки цієї пропозиції, скільки вона дозволяє."
+
+#: apps/benefits/wall.py
+msgid "You have reached this year's limit for gift cards."
+msgstr "Ви досягли річного ліміту подарункових карток."
+
+#: apps/benefits/wall.py
+msgid "Every unit of this offer has been claimed."
+msgstr "Усі одиниці цієї пропозиції вже отримано."
+
+#: apps/benefits/wall.py
+msgid "This offer is not open to members under 18."
+msgstr "Ця пропозиція недоступна учасникам віком до 18 років."
+
+#: apps/benefits/wall.py
+msgid "Claim this one from its own page, where you pick the size."
+msgstr "Отримайте це зі сторінки пропозиції, де Ви обираєте розмір."
+
+#: apps/benefits/wall.py
+msgid "The time to claim the unit held for you has passed."
+msgstr "Час на отримання одиниці, зарезервованої для Вас, минув."
+
+#: apps/benefits/wall.py
+msgid "That unit is not held for you."
+msgstr "Цю одиницю не зарезервовано для Вас."
+
+#: apps/benefits/wall.py
+msgid "Donating is closed at the moment."
+msgstr "Передавання наразі закрито."
+
+#: apps/benefits/wall.py
+msgid "Every unit left was donated by you."
+msgstr "Усі одиниці, що залишилися, передали Ви."
+
+#: apps/benefits/wall.py
+msgid "Something stopped this claim. Nothing was claimed."
+msgstr "Щось зупинило це отримання. Нічого не отримано."
+
+#: apps/benefits/wall.py
+msgid "We could not claim %(offer)s at %(business)s. %(why)s"
+msgstr "Не вдалося отримати %(offer)s у %(business)s. %(why)s"
+
+#: apps/benefits/wall.py
+msgid "Claimed: %(offer)s at %(business)s. Show it at the counter by %(day)s."
+msgstr "Отримано: %(offer)s у %(business)s. Покажіть це на касі до %(day)s."
+
+#: apps/benefits/wall.py
+msgid "Donated: %(offer)s at %(business)s. It goes to the Community Pool for another member. Thank you."
+msgstr "Передано: %(offer)s у %(business)s. Це піде до Спільного фонду для іншого учасника. Дякуємо."
+
+#: apps/benefits/wall.py
+msgid "We could not donate %(offer)s at %(business)s. %(why)s"
+msgstr "Не вдалося передати %(offer)s у %(business)s. %(why)s"
+
+#: apps/benefits/wall.py
+msgid "Accepted. You have first access to the Community Pool until %(day)s. You can stop this here at any time."
+msgstr "Погоджено. Ви маєте перший доступ до Спільного фонду до %(day)s. Ви можете припинити це тут будь-коли."
+
+#: apps/benefits/wall.py
+msgid "Declined. %(partner)s will not ask again."
+msgstr "Відхилено. %(partner)s більше не запитуватиме."
+
+#: apps/benefits/wall.py
+msgid "Stopped. You no longer have first access to the Community Pool, and %(partner)s will not ask again."
+msgstr "Припинено. Ви більше не маєте першого доступу до Спільного фонду, і %(partner)s більше не запитуватиме."

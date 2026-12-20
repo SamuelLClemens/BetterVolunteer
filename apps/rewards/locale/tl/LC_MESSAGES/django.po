@@ -1,0 +1,878 @@
+#
+msgid ""
+msgstr ""
+"Language: tl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/rewards/forms.py
+msgid "What does your business sell?"
+msgstr "Ano ang ibinebenta ng iyong negosyo?"
+
+#: apps/rewards/forms.py
+msgid "Shop address"
+msgstr "Address ng tindahan"
+
+#: apps/rewards/forms.py
+msgid "As a customer would read it: street, number and city."
+msgstr "Gaya ng mababasa ng customer: kalye, numero at lungsod."
+
+#: apps/rewards/forms.py
+msgid "Shop pin (latitude, longitude)"
+msgstr "Pin ng tindahan (latitude, longitude)"
+
+#: apps/rewards/forms.py
+msgid "In a maps app, press and hold your shop, then copy the two numbers. Or stand in the shop and tap Use my location."
+msgstr "Sa isang app ng mapa, pindutin nang matagal ang iyong tindahan, saka kopyahin ang dalawang numero. O tumayo sa loob ng tindahan at pindutin ang Gamitin ang aking lokasyon."
+
+#: apps/rewards/forms.py
+msgid "I accept the 5% pledge terms above."
+msgstr "Tinatanggap ko ang mga tuntunin ng 5% na pangako sa itaas."
+
+#: apps/rewards/forms.py
+msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
+msgstr "Ilagay ang dalawang numero, gaya ng 32.0853, 34.7818 (latitude, saka longitude)."
+
+#: apps/rewards/forms.py
+msgid "Tick the box to take the pledge."
+msgstr "Lagyan ng tsek ang kahon para gawin ang pangako."
+
+#: apps/rewards/pledges.py
+msgid "Only an owner or admin of a business can take the pledge."
+msgstr "Tanging ang may-ari o tagapangasiwa ng negosyo ang maaaring gumawa ng pangako."
+
+#: apps/rewards/pledges.py
+msgid "Pick what your business sells."
+msgstr "Piliin kung ano ang ibinebenta ng iyong negosyo."
+
+#: apps/rewards/pledges.py
+msgid "Only an owner or admin of a business can end the pledge."
+msgstr "Tanging ang may-ari o tagapangasiwa ng negosyo ang maaaring tapusin ang pangako."
+
+#: apps/rewards/pledges.py
+msgid "There is no pledge to end."
+msgstr "Walang pangakong tatapusin."
+
+#: apps/rewards/scan.py
+msgid "This member is not Active at the moment, so the base member discount does not apply. Nothing was recorded."
+msgstr "Hindi aktibo ang miyembrong ito sa ngayon, kaya hindi nalalapat ang batayang diskwento ng miyembro. Walang naitala."
+
+#: apps/rewards/scan.py
+msgid "You cannot record your own card."
+msgstr "Hindi mo maaaring itala ang sarili mong card."
+
+#: apps/rewards/scan.py
+msgid "This card link has expired. Ask the member to open their card again and share the new link."
+msgstr "Nag-expire na ang link ng card na ito. Hilingin sa miyembro na buksan muli ang kanyang card at ibahagi ang bagong link."
+
+#: apps/rewards/scan.py
+msgid "This code was not recognised. Check that the whole link or code was copied, or ask the member to open their card again."
+msgstr "Hindi nakilala ang code na ito. Tingnan kung kumpleto ang nakopyang link o code, o hilingin sa miyembro na buksan muli ang kanyang card."
+
+#: apps/rewards/scan.py
+msgid "Type the purchase total as a number, like 24.50."
+msgstr "I-type ang kabuuang binili bilang numero, gaya ng 24.50."
+
+#: apps/rewards/scan.py
+msgid "That total looks too large. Check it and type it again."
+msgstr "Masyadong malaki ang kabuuang ito. Suriin ito at i-type muli."
+
+#: apps/rewards/scan.py
+msgid "Only people on the business's team can scan cards."
+msgstr "Tanging ang mga tao sa koponan ng negosyo ang maaaring mag-scan ng card."
+
+#: apps/rewards/scan.py
+msgid "Scan works once the business is approved and has taken the pledge."
+msgstr "Gumagana ang pag-scan kapag naaprubahan na ang negosyo at nakagawa na ng pangako."
+
+#: apps/rewards/scan.py
+msgid "This card link was already recorded. Ask the member to open their card again."
+msgstr "Naitala na ang link ng card na ito. Hilingin sa miyembro na buksan muli ang kanyang card."
+
+#: apps/rewards/team.py
+msgid "Your pledge has ended. You no longer show on Perks near me."
+msgstr "Natapos na ang iyong pangako. Hindi ka na lumalabas sa Mga benepisyo malapit sa iyo."
+
+#: apps/rewards/team.py
+msgid "Saved. Active members now get the discount at your business."
+msgstr "Na-save. Makakakuha na ng diskwento sa iyong negosyo ang mga aktibong miyembro."
+
+#: apps/rewards/team.py
+msgid "You have taken the pledge. Thank you."
+msgstr "Nagawa mo na ang pangako. Salamat."
+
+#: apps/rewards/team.py
+msgid "Recorded: %(percent)s%% off."
+msgstr "Naitala: %(percent)s%% na diskwento."
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "large"
+msgstr "malaki"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "medium"
+msgstr "katamtaman"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "small"
+msgstr "maliit"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Gift card"
+msgstr "Gift card"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Free merchandise"
+msgstr "Libreng paninda"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Discount on merchandise"
+msgstr "Diskwento sa paninda"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "A meal or a service"
+msgstr "Isang pagkain o serbisyo"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Discount on a purchase"
+msgstr "Diskwento sa isang pagbili"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "A %(band)s reward, funded by several businesses together"
+msgstr "Gantimpalang %(band)s, pinondohan nang sabay ng ilang negosyo"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "A %(band)s reward from one participating business"
+msgstr "Gantimpalang %(band)s mula sa isang kalahok na negosyo"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "A %(band)s reward from a participating business"
+msgstr "Gantimpalang %(band)s mula sa isang kalahok na negosyo"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "See new offers %(time)s before other members"
+msgstr "Makita ang mga bagong alok %(time)s bago ang ibang miyembro"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Up to %(counter)s claim a month"
+msgid_plural "Up to %(counter)s claims a month"
+msgstr[0] "Hanggang %(counter)s pag-claim bawat buwan"
+msgstr[1] "Hanggang %(counter)s na pag-claim bawat buwan"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Next to unlock"
+msgstr "Susunod na ia-unlock"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Locked"
+msgstr "Naka-lock"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Progress to this reward"
+msgstr "Progreso tungo sa gantimpalang ito"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Unlocked"
+msgstr "Na-unlock"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Locked: reach %(fruit)s, level %(number)s"
+msgstr "Naka-lock: abutin ang %(fruit)s, antas %(number)s"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "%(time)s still to go"
+msgstr "%(time)s pa ang natitira"
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "What would you like to do with this benefit?"
+msgstr "Ano ang nais mong gawin sa benepisyong ito?"
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "Donate benefit"
+msgstr "Ibigay ang benepisyo"
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "Claim benefit"
+msgstr "I-claim ang benepisyo"
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "You will claim this benefit. Your place is saved for when a business lists it."
+msgstr "Ika-claim mo ang benepisyong ito. Nakalaan ang iyong puwesto para sa oras na ilista ito ng isang negosyo."
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "You are donating this benefit because your switch is on. Choose Claim to keep it."
+msgstr "Ibinibigay mo ang benepisyong ito dahil nakabukas ang iyong switch. Piliin ang I-claim para itago ito."
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "You are donating this benefit to the Community Pool."
+msgstr "Ibinibigay mo ang benepisyong ito sa Community Pool."
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "Nothing chosen yet."
+msgstr "Wala pang napipili."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Amplify your altruism"
+msgstr "Palakasin ang iyong kabutihang-loob"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Donate your benefits"
+msgstr "Ibigay ang iyong mga benepisyo"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "You already give your time. Donate your benefits and the goodness you started reaches another member too, so the whole community lasts longer."
+msgstr "Nagbibigay ka na ng iyong oras. Ibigay ang iyong mga benepisyo, at ang kabutihang sinimulan mo ay makakarating din sa ibang miyembro, kaya mas tatagal ang buong komunidad."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "On"
+msgstr "Bukas"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Off"
+msgstr "Sarado"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Donate my benefits is on. Choose Claim on any card to keep that one."
+msgstr "Nakabukas ang Ibigay ang aking mga benepisyo. Piliin ang I-claim sa anumang card para itago ang card na iyon."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Donate my benefits is off. Nothing changes until you turn it on."
+msgstr "Nakasara ang Ibigay ang aking mga benepisyo. Walang magbabago hangga't hindi mo ito binubuksan."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Turn off Donate my benefits"
+msgstr "Isara ang Ibigay ang aking mga benepisyo"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Turn on Donate my benefits"
+msgstr "Buksan ang Ibigay ang aking mga benepisyo"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "How it works"
+msgstr "Paano ito gumagana"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Turn it on once. Every benefit you unlock then goes to the Community Pool."
+msgstr "Buksan ito nang isang beses. Bawat benepisyong ma-unlock mo ay mapupunta sa Community Pool."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Another member uses it, which keeps the pool full for longer."
+msgstr "Gagamitin ito ng ibang miyembro, kaya mas matagal mananatiling puno ang pool."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Later, the pool will also help people in need who cannot volunteer."
+msgstr "Sa hinaharap, tutulong din ang pool sa mga nangangailangang hindi makapaglingkod bilang boluntaryo."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Offers are open: see For you below. Choose Donate on a benefit held for you to pass it to the Community Pool. Your saved choices apply to the benefits we hold for you from now on."
+msgstr "Bukas ang mga alok: tingnan ang Para sa iyo sa ibaba. Piliin ang Ibigay sa isang benepisyong nakalaan para sa iyo upang ipasa ito sa Community Pool. Ang iyong mga naka-save na pagpili ay ilalapat sa mga benepisyong nakalaan namin para sa iyo mula ngayon."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Offers are open: see For you below. Donating a benefit does not work yet. Your choices are saved and will be used once it does."
+msgstr "Bukas ang mga alok: tingnan ang Para sa iyo sa ibaba. Hindi pa gumagana ang pagbibigay ng benepisyo. Naka-save ang iyong mga pagpili at gagamitin ang mga ito kapag gumana na ito."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Businesses have not listed any benefits yet, so nothing can be claimed or donated today. Your choices are saved and will be used when they do."
+msgstr "Wala pang nailistang benepisyo ang mga negosyo, kaya walang maaaring i-claim o ibigay ngayon. Naka-save ang iyong mga pagpili at gagamitin ang mga ito kapag may nailista na."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "A benefit has no cash value, and donating one gives no tax receipt."
+msgstr "Walang halagang cash ang benepisyo, at walang resibo ng buwis na ibinibigay sa pagbibigay nito."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "More about donating"
+msgstr "Higit pa tungkol sa pagbibigay"
+
+#: apps/rewards/templates/rewards/_perk.html
+msgid "Show on map"
+msgstr "Ipakita sa mapa"
+
+#: apps/rewards/templates/rewards/_perk.html
+msgid "%(percent)s off for Active members"
+msgstr "%(percent)s na diskwento para sa mga aktibong miyembro"
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Your pledge"
+msgstr "Ang iyong pangako"
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Scan a member card"
+msgstr "I-scan ang card ng miyembro"
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Take the pledge"
+msgstr "Gawin ang pangako"
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Owners and admins take the pledge."
+msgstr "Ang mga may-ari at tagapangasiwa ang gumagawa ng pangako."
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "You give every Active member %(percent)s off."
+msgstr "Nagbibigay ka ng %(percent)s na diskwento sa bawat aktibong miyembro."
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Give every Active member %(percent)s off. No fee, no app, two minutes."
+msgstr "Magbigay ng %(percent)s na diskwento sa bawat aktibong miyembro. Walang bayad, walang app, dalawang minuto lang."
+
+#: apps/rewards/templates/rewards/_scan_links.html
+msgid "Record the discount at %(name)s"
+msgstr "Itala ang diskwento sa %(name)s"
+
+#: apps/rewards/templates/rewards/_wallet.html
+msgid "Add to Google Wallet"
+msgstr "Idagdag sa Google Wallet"
+
+#: apps/rewards/templates/rewards/_wallet.html
+msgid "The pass holds your name and card number and the same code as your printed card. It does not show your level or hours."
+msgstr "Naglalaman ang pass ng iyong pangalan at numero ng card, at ang parehong code ng iyong naka-print na card. Hindi nito ipinapakita ang iyong antas o mga oras."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Donate"
+msgstr "Ibigay"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Members can donate their benefits to the Community Pool."
+msgstr "Maaaring ibigay ng mga miyembro ang kanilang mga benepisyo sa Community Pool."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Pass your goodness on"
+msgstr "Ipasa ang iyong kabutihan"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Volunteers give their time. Businesses give benefits. Here is how a gift can travel one step further."
+msgstr "Nagbibigay ng oras ang mga boluntaryo. Nagbibigay ng benepisyo ang mga negosyo. Narito kung paano makakarating nang isang hakbang pa ang isang regalo."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Ways to donate"
+msgstr "Mga paraan ng pagbibigay"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Open to members now"
+msgstr "Bukas na ngayon sa mga miyembro"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Members who earn benefits can donate them to the Community Pool, where another member can use them. A benefit has no cash value, and donating one gives no tax receipt."
+msgstr "Maaaring ibigay ng mga miyembrong kumita ng benepisyo ang mga ito sa Community Pool, kung saan magagamit ito ng ibang miyembro. Walang halagang cash ang benepisyo, at walang resibo ng buwis na ibinibigay sa pagbibigay nito."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Donate my benefits"
+msgstr "Ibigay ang aking mga benepisyo"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Join and start volunteering"
+msgstr "Sumali at magsimulang maglingkod bilang boluntaryo"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Log in"
+msgstr "Mag-log in"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Better Volunteer does not take money. Nothing on this site asks for a card, a bank detail or a payment. If someone asks for money in our name, it is not us."
+msgstr "Hindi humihingi ng pera ang Better Volunteer. Walang hinihingi ang site na ito na card, detalye ng bangko o bayad. Kung may humingi ng pera sa aming pangalan, hindi kami iyon."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Better Volunteer makes no promise about tax treatment. Benefits and donations of benefits are not tax receipts."
+msgstr "Walang pangakong ibinibigay ang Better Volunteer tungkol sa pagtrato sa buwis. Hindi resibo ng buwis ang mga benepisyo at ang pagbibigay ng mga ito."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Are you a business? Offer a benefit"
+msgstr "Negosyo ka ba? Mag-alok ng benepisyo"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Rewards"
+msgstr "Mga gantimpala"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Every level opens one benefit from participating businesses. Claim it, or pass it on."
+msgstr "Bawat antas ay nagbubukas ng isang benepisyo mula sa mga kalahok na negosyo. I-claim ito, o ipasa."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Rewards that grow with you"
+msgstr "Mga gantimpalang lumalago kasama mo"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Each level opens one benefit. Keep it, or pass it on."
+msgstr "Bawat antas ay nagbubukas ng isang benepisyo. Itago ito, o ipasa."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your level and your base discount"
+msgstr "Ang iyong antas at batayang diskwento"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your level"
+msgstr "Ang iyong antas"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "verified in all"
+msgstr "beripikado sa lahat"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "You have unlocked every reward. Thank you for all you give."
+msgstr "Na-unlock mo na ang lahat ng gantimpala. Salamat sa lahat ng iyong ibinibigay."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your base discount"
+msgstr "Ang iyong batayang diskwento"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Find a volunteer day"
+msgstr "Maghanap ng araw ng boluntaryo"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "See Perks near me"
+msgstr "Tingnan ang Mga benepisyo malapit sa iyo"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Rewards by level"
+msgstr "Mga gantimpala ayon sa antas"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Higher levels also see new offers earlier and can claim more each month."
+msgstr "Ang mas mataas na antas ay nakakakita rin ng mga bagong alok nang mas maaga at makakapag-claim ng higit pa bawat buwan."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Hide the locked rewards"
+msgstr "Itago ang mga naka-lock na gantimpala"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Hide your unlocked rewards"
+msgstr "Itago ang iyong mga na-unlock na gantimpala"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Pages of unlocked rewards"
+msgstr "Mga pahina ng na-unlock na gantimpala"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Nothing unlocked yet"
+msgstr "Wala pang na-unlock"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your first reward opens with your first level. Every verified hour counts towards it."
+msgstr "Mabubuksan ang iyong unang gantimpala kasabay ng iyong unang antas. Bawat beripikadong oras ay nagdaragdag dito."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Show all rewards"
+msgstr "Ipakita ang lahat ng gantimpala"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Every reward is unlocked"
+msgstr "Na-unlock na ang bawat gantimpala"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "There is nothing left to unlock. Donate a benefit above, or show your member card at a participating business."
+msgstr "Wala nang natitirang ia-unlock. Magbigay ng benepisyo sa itaas, o ipakita ang iyong member card sa isang kalahok na negosyo."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your next reward unlocks at level %(number)s, %(fruit)s: %(time)s more."
+msgstr "Mabubuksan ang susunod mong gantimpala sa antas %(number)s, %(fruit)s: %(time)s pa."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Earn your first level: %(time)s more of verified volunteering unlocks level %(number)s, %(fruit)s."
+msgstr "Makamit ang iyong unang antas: %(time)s pa ng beripikadong pagboboluntaryo ang magbubukas sa antas %(number)s, %(fruit)s."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "%(percent)s off at participating businesses"
+msgstr "%(percent)s na diskwento sa mga kalahok na negosyo"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Every Active member gets it at every participating business, whatever their level. You are Active: you have at least %(hours)s verified hours in the last %(days)s days."
+msgstr "Nakukuha ito ng bawat aktibong miyembro sa bawat kalahok na negosyo, anuman ang kanilang antas. Aktibo ka: mayroon kang kahit %(hours)s beripikadong oras sa nakalipas na %(days)s araw."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Every Active member gets it at every participating business, whatever their level. You become Active with %(hours)s verified hours in the last %(days)s days: %(time)s more to go."
+msgstr "Nakukuha ito ng bawat aktibong miyembro sa bawat kalahok na negosyo, anuman ang kanilang antas. Magiging aktibo ka sa %(hours)s beripikadong oras sa nakalipas na %(days)s araw: %(time)s pa ang kailangan."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "%(count)s levels, one benefit each. A locked benefit shows its lock and the hours still to go."
+msgstr "%(count)s antas, tig-isang benepisyo. Ang naka-lock na benepisyo ay nagpapakita ng kandado at ng mga oras na natitira pa."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "You are here: %(time)s verified"
+msgstr "Nasaan ka na: %(time)s na beripikado"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Show %(counter)s more locked reward"
+msgid_plural "Show %(counter)s more locked rewards"
+msgstr[0] "Ipakita ang %(counter)s pang naka-lock na gantimpala"
+msgstr[1] "Ipakita ang %(counter)s pang mga naka-lock na gantimpala"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Show your unlocked reward"
+msgid_plural "Show your %(counter)s unlocked rewards"
+msgstr[0] "Ipakita ang iyong na-unlock na gantimpala"
+msgstr[1] "Ipakita ang iyong %(counter)s na na-unlock na gantimpala"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Take the pledge in two minutes"
+msgstr "Gawin ang pangako sa loob ng dalawang minuto"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Your business is waiting for approval. The pledge is saved now, and you show on Perks near me once we approve it."
+msgstr "Naghihintay ng pag-apruba ang iyong negosyo. Na-save na ngayon ang pangako, at lalabas ka sa Mga benepisyo malapit sa iyo kapag naaprubahan namin ito."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "You are on the pledge"
+msgstr "Kasama ka na sa pangako"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Discount"
+msgstr "Diskwento"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "What you sell"
+msgstr "Ano ang ibinebenta mo"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "On Perks near me"
+msgstr "Sa Mga benepisyo malapit sa iyo"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Yes"
+msgstr "Oo"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Once we approve your business"
+msgstr "Kapag naaprubahan na namin ang iyong negosyo"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "The pledge"
+msgstr "Ang pangako"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Your cashier scans the member's card with a phone, or types its code, and records the discount. Typing the purchase total is optional."
+msgstr "Ini-scan ng kahera mo ang card ng miyembro gamit ang telepono, o tina-type ang code nito, at itinatala ang diskwento. Opsyonal ang pag-type ng kabuuang binili."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "You show on Perks near me, with your address on a map, once we approve your business."
+msgstr "Lalabas ka sa Mga benepisyo malapit sa iyo, kasama ang iyong address sa mapa, kapag naaprubahan namin ang iyong negosyo."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "The discount is your own price reduction at the till. Better Volunteer takes no part in the sale and no share of it."
+msgstr "Ang diskwento ay sarili mong pagbawas ng presyo sa kahera. Walang bahagi ang Better Volunteer sa benta at walang bahagi sa kita nito."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "You may end the pledge at any time. Discounts already recorded stay in your history."
+msgstr "Maaari mong tapusin ang pangako anumang oras. Mananatili sa iyong kasaysayan ang mga diskwentong naitala na."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Change your shop details"
+msgstr "Baguhin ang mga detalye ng iyong tindahan"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Tell members where you are"
+msgstr "Ipaalam sa mga miyembro kung nasaan ka"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Finding your location…"
+msgstr "Hinahanap ang iyong lokasyon…"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Pin set. Check it is your shop, not where you are standing."
+msgstr "Naitakda ang pin. Tiyaking ang iyong tindahan ito, hindi ang kinatatayuan mo."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Location is blocked. Allow it in your browser, or paste the numbers instead."
+msgstr "Naka-block ang lokasyon. Payagan ito sa iyong browser, o i-paste na lamang ang mga numero."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "We could not find your location. Paste the numbers instead."
+msgstr "Hindi namin mahanap ang iyong lokasyon. I-paste na lamang ang mga numero."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Use my location"
+msgstr "Gamitin ang aking lokasyon"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Save"
+msgstr "I-save"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "End the pledge"
+msgstr "Tapusin ang pangako"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "You leave Perks near me and Scan stops. Discounts already recorded stay in your history, and you can take the pledge again later."
+msgstr "Aalis ka sa Mga benepisyo malapit sa iyo at titigil ang Scan. Mananatili sa iyong kasaysayan ang mga diskwentong naitala na, at maaari mong gawin muli ang pangako sa hinaharap."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Owners and admins take the pledge. Ask one of them if you would like your business to join."
+msgstr "Ang mga may-ari at tagapangasiwa ang gumagawa ng pangako. Magtanong sa isa sa kanila kung nais mong sumali ang iyong negosyo."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Back to your dashboard"
+msgstr "Bumalik sa iyong dashboard"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Give every Active member %(percent)s off at %(name)s. No fee, no app and no contract."
+msgstr "Magbigay ng %(percent)s na diskwento sa bawat aktibong miyembro sa %(name)s. Walang bayad, walang app at walang kontrata."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Every Active member gets %(percent)s off at your business, every time they pay."
+msgstr "Nakakakuha ng %(percent)s na diskwento sa iyong negosyo ang bawat aktibong miyembro, sa bawat pagbabayad."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Active means %(hours)s verified volunteer hours in the last %(days)s days. You see a member's level and whether they are Active, never a name."
+msgstr "Ang aktibo ay nangangahulugang %(hours)s beripikadong oras ng pagboboluntaryo sa nakalipas na %(days)s araw. Makikita mo ang antas ng miyembro at kung aktibo sila, hindi kailanman ang pangalan."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Perks near me"
+msgstr "Mga benepisyo malapit sa iyo"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Businesses that give every Active volunteer a discount. Look around, then show your member card at the till."
+msgstr "Mga negosyong nagbibigay ng diskwento sa bawat aktibong boluntaryo. Maglibot, saka ipakita ang iyong member card sa kahera."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Open my member card"
+msgstr "Buksan ang aking member card"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Join as a volunteer"
+msgstr "Sumali bilang boluntaryo"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Find perks"
+msgstr "Maghanap ng benepisyo"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "What they sell"
+msgstr "Ang ibinebenta nila"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Anything"
+msgstr "Kahit ano"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "City or street"
+msgstr "Lungsod o kalye"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Search"
+msgstr "Maghanap"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Clear all filters"
+msgstr "Alisin ang lahat ng filter"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Closest first. Your location stays in this browser; we never receive it."
+msgstr "Unahin ang pinakamalapit. Nananatili sa browser na ito ang iyong lokasyon; hindi namin ito natatanggap kailanman."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Location is blocked. Allow it in your browser to sort by distance."
+msgstr "Naka-block ang lokasyon. Payagan ito sa iyong browser para maayos ayon sa distansya."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "We could not find your location, so the businesses stay in name order."
+msgstr "Hindi namin mahanap ang iyong lokasyon, kaya nananatili ayon sa pangalan ang ayos ng mga negosyo."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "{distance} from you"
+msgstr "{distance} mula sa iyo"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Showing businesses within {distance} of you."
+msgstr "Ipinapakita ang mga negosyong nasa loob ng {distance} mula sa iyo."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "No businesses within {distance} of you. Try a wider distance."
+msgstr "Walang negosyong nasa loob ng {distance} mula sa iyo. Subukan ang mas malawak na distansya."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Closest to me"
+msgstr "Pinakamalapit sa akin"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Distance"
+msgstr "Distansya"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Any distance"
+msgstr "Anumang distansya"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Map of these businesses"
+msgstr "Mapa ng mga negosyong ito"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Use two fingers to move the map"
+msgstr "Gumamit ng dalawang daliri para ilipat ang mapa"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Use Ctrl + scroll to zoom the map"
+msgstr "Gamitin ang Ctrl + scroll para i-zoom ang mapa"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Use ⌘ + scroll to zoom the map"
+msgstr "Gamitin ang ⌘ + scroll para i-zoom ang mapa"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Turn on JavaScript to see the map."
+msgstr "I-on ang JavaScript para makita ang mapa."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "No businesses match these filters"
+msgstr "Walang negosyong tumutugma sa mga filter na ito"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Clear a filter or two to see more."
+msgstr "Alisin ang isa o dalawang filter para makita pa ang iba."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "No perks are listed yet"
+msgstr "Wala pang nakalistang benepisyo"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "When a business takes the pledge it appears here, with its address on a map."
+msgstr "Kapag nagpalista ng pangako ang isang negosyo, lalabas ito rito, kasama ang address nito sa mapa."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Own a business? Take the pledge in two minutes"
+msgstr "May negosyo ka ba? Gawin ang pangako sa loob ng dalawang minuto"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Businesses that give every Active member %(percent)s off. Open your member card at the till and they do the rest."
+msgstr "Mga negosyong nagbibigay ng %(percent)s na diskwento sa bawat aktibong miyembro. Buksan ang iyong member card sa kahera at sila na ang bahala."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "%(count)s business gives the discount"
+msgid_plural "%(count)s businesses give the discount"
+msgstr[0] "%(count)s negosyo ang nagbibigay ng diskwento"
+msgstr[1] "%(count)s na negosyo ang nagbibigay ng diskwento"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Showing the first %(shown)s. Narrow your search to see the rest."
+msgstr "Ipinapakita ang unang %(shown)s. Paliitin ang iyong paghahanap para makita ang iba."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Scan opens when you have taken the pledge"
+msgstr "Bubukas ang Scan kapag nakagawa ka na ng pangako"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Your business is waiting for approval. Scan opens as soon as we approve it and you have taken the pledge."
+msgstr "Naghihintay ng pag-apruba ang iyong negosyo. Magbubukas ang Scan sa sandaling maaprubahan namin ito at nakagawa ka na ng pangako."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Take the pledge, then scan a member's card to give the discount."
+msgstr "Gumawa ng pangako, saka i-scan ang card ng miyembro para ibigay ang diskwento."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Go to your pledge"
+msgstr "Pumunta sa iyong pangako"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Valid card"
+msgstr "Balidong card"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Active"
+msgstr "Aktibo"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Purchase total before the discount (optional)"
+msgstr "Kabuuang binili bago ang diskwento (opsyonal)"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Leave it empty if you would rather not say. We never show it to the member or to anyone else."
+msgstr "Iwanang walang laman kung mas gusto mong huwag sabihin. Hindi namin ito ipinapakita kailanman sa miyembro o kaninuman."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Record the discount"
+msgstr "Itala ang diskwento"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Not active"
+msgstr "Hindi aktibo"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Expired card"
+msgstr "Nag-expire na ang card"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Your own card"
+msgstr "Sarili mong card"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Not a valid card"
+msgstr "Hindi balidong card"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Card code or link"
+msgstr "Code o link ng card"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Or open the member's QR code with your phone's camera while you are signed in here, and tap Record."
+msgstr "O buksan ang QR code ng miyembro gamit ang camera ng iyong telepono habang naka-sign in ka rito, saka pindutin ang Itala."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Check the card"
+msgstr "Suriin ang card"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "A member with a voucher from one of your offers?"
+msgstr "May miyembrong may voucher mula sa isa sa iyong mga alok?"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Record a voucher"
+msgstr "Itala ang voucher"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Recorded lately"
+msgstr "Kamakailang naitala"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Nothing recorded yet. Ask a member to open their card, then check it here."
+msgstr "Wala pang naitala. Hilingin sa isang miyembro na buksan ang kanyang card, saka ito suriin dito."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Give this member %(percent)s off, then record it."
+msgstr "Bigyan ang miyembrong ito ng %(percent)s na diskwento, saka itala ito."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "%(ago)s ago"
+msgstr "%(ago)s na ang nakalipas"
+
+#: apps/rewards/views.py
+msgid "Donate my benefits is on. Thank you for passing your goodness on."
+msgstr "Nakabukas ang Ibigay ang aking mga benepisyo. Salamat sa pagpasa ng iyong kabutihan."
+
+#: apps/rewards/views.py
+msgid "Donate my benefits is off. You can turn it on again at any time."
+msgstr "Nakasara ang Ibigay ang aking mga benepisyo. Maaari mo itong buksan muli anumang oras."
+
+#: apps/rewards/views.py
+msgid "That benefit is still locked, so there was nothing to save."
+msgstr "Naka-lock pa ang benepisyong iyon, kaya walang na-save."
+
+#: apps/rewards/data/perks.json
+msgid "Food and drink"
+msgstr "Pagkain at inumin"
+
+#: apps/rewards/data/perks.json
+msgid "Groceries"
+msgstr "Grocery"
+
+#: apps/rewards/data/perks.json
+msgid "Clothing and shoes"
+msgstr "Damit at sapatos"
+
+#: apps/rewards/data/perks.json
+msgid "School and children's supplies"
+msgstr "Gamit sa paaralan at para sa mga bata"
+
+#: apps/rewards/data/perks.json
+msgid "Health and beauty"
+msgstr "Kalusugan at kagandahan"
+
+#: apps/rewards/data/perks.json
+msgid "Services and repairs"
+msgstr "Serbisyo at pagkukumpuni"
+
+#: apps/rewards/data/perks.json
+msgid "Culture and entertainment"
+msgstr "Kultura at libangan"
+
+#: apps/rewards/data/perks.json
+msgid "Something else"
+msgstr "Iba pa"

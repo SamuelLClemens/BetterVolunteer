@@ -359,7 +359,7 @@ msgstr "Как часто (только для пожертвования)"
 
 #: apps/giving/forms.py
 msgid "A donation to Better Volunteer's running costs is a promise recorded here: nothing is paid through the site and a donation buys nothing."
-msgstr ""
+msgstr "Пожертвование на текущие расходы Better Volunteer фиксируется здесь как обещание: через сайт ничего не оплачивается, и пожертвование ничего не покупает."
 
 #: apps/giving/forms.py
 msgid "Show our name as a supporter (a donation only)"
@@ -367,7 +367,7 @@ msgstr "Показывать наше название как спонсора (
 
 #: apps/giving/forms.py
 msgid "Only after Better Volunteer has received it outside the site. The page says Supports Better Volunteer and never an amount."
-msgstr ""
+msgstr "Только после того, как Better Volunteer получит его вне сайта. На странице указано «Поддерживает Better Volunteer» и никогда не указывается сумма."
 
 #: apps/giving/templates/giving/_supports.html
 msgid "Supports Better Volunteer"
@@ -387,7 +387,7 @@ msgstr "Пожертвование ничего не покупает: ника�
 
 #: apps/giving/templates/giving/manage.html
 msgid "You hand each card over yourself, from your own cards or a named card list. Better Volunteer stores no card number or code, and no card reaches a member until the owner sets a yearly cap."
-msgstr ""
+msgstr "Каждую карту вы передаёте лично: из своих карт или из именного списка карт. Better Volunteer не хранит номеров и кодов карт, и ни одна карта не попадает к участнику, пока владелец не установит годовой лимит."
 
 #: apps/giving/templates/giving/manage.html
 msgid "%(total)s in gift cards of %(face)s: %(cards)s cards."
@@ -407,7 +407,7 @@ msgstr "Сотрудники Better Volunteer не участвуют в роз�
 
 #: apps/giving/drawviews.py
 msgid "Draws are not open to members under 18."
-msgstr ""
+msgstr "Розыгрыши недоступны участникам младше 18 лет."
 
 #: apps/giving/drawviews.py
 msgid "Draws open to members from the first fruit level."
@@ -543,11 +543,11 @@ msgstr "Заявок на данный момент: %(n)s."
 
 #: apps/giving/templates/giving/draws.html
 msgid "Before entries open, the site makes a secret random seed and publishes its SHA-256 fingerprint here. At the close, the entries are put in the order they were made and the list's fingerprint is recorded. The member drawn is entry number HMAC-SHA256(seed, \"draw number:round:list fingerprint\") divided by the number of entries, keeping the remainder. After the draw the seed is published, so anyone with the list can repeat it. The business has no part in it."
-msgstr ""
+msgstr "Перед открытием записи сайт создаёт секретное случайное зерно и публикует здесь его отпечаток SHA-256. По окончании записи участники упорядочиваются по порядку регистрации, и фиксируется отпечаток списка. Выбранный участник : это запись под номером HMAC-SHA256(seed, \"draw number:round:list fingerprint\"), делённое на число записей, и берётся остаток. После розыгрыша зерно публикуется, и любой, у кого есть список, может повторить расчёт. Бизнес в этом не участвует."
 
 #: apps/giving/templates/giving/draws.html
 msgid "The member drawn has %(days)s days to accept. A prize declined or not answered in time passes to a second draw by the same method, with the next round number and without the members already drawn. Entry lists are deleted some weeks after the close; the count and fingerprint stay."
-msgstr ""
+msgstr "У выбранного участника %(days)s дн. на принятие. Приз, от которого отказались или на который не ответили вовремя, передаётся во второй розыгрыш тем же способом, с номером следующего тура и без уже выбранных участников. Списки участников удаляются через несколько недель после закрытия; количество и отпечаток сохраняются."
 
 #: apps/giving/templates/giving/manage.html
 msgid "Prize draw"
@@ -583,4 +583,4 @@ msgstr "Закрывается и разыгрывается %(closes)s"
 
 #: apps/giving/templates/giving/draws.html
 msgid "Notice: entering is free. Rules for prize draws differ by country and state; this page is general information, not legal advice. The draw is set up by the site owner and has not been reviewed by a lawyer."
-msgstr ""
+msgstr "Уведомление: участие бесплатное. Правила розыгрышей призов различаются по странам и штатам; эта страница носит общий информационный характер и не является юридической консультацией. Розыгрыш организует владелец сайта, и его не проверял юрист."

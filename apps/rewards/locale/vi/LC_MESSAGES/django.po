@@ -1,0 +1,874 @@
+#
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/rewards/forms.py
+msgid "What does your business sell?"
+msgstr "Doanh nghiệp của bạn bán sản phẩm hoặc dịch vụ gì?"
+
+#: apps/rewards/forms.py
+msgid "Shop address"
+msgstr "Địa chỉ cửa hàng"
+
+#: apps/rewards/forms.py
+msgid "As a customer would read it: street, number and city."
+msgstr "Viết như khách hàng sẽ đọc: đường, số nhà và thành phố."
+
+#: apps/rewards/forms.py
+msgid "Shop pin (latitude, longitude)"
+msgstr "Ghim vị trí cửa hàng (vĩ độ, kinh độ)"
+
+#: apps/rewards/forms.py
+msgid "In a maps app, press and hold your shop, then copy the two numbers. Or stand in the shop and tap Use my location."
+msgstr "Trong ứng dụng bản đồ, nhấn và giữ vị trí cửa hàng của bạn, rồi sao chép hai số. Hoặc đứng trong cửa hàng và chạm \"Dùng vị trí của tôi\"."
+
+#: apps/rewards/forms.py
+msgid "I accept the 5% pledge terms above."
+msgstr "Tôi đồng ý với các điều khoản cam kết 5% nêu trên."
+
+#: apps/rewards/forms.py
+msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
+msgstr "Nhập hai số như 32.0853, 34.7818 (vĩ độ, rồi đến kinh độ)."
+
+#: apps/rewards/forms.py
+msgid "Tick the box to take the pledge."
+msgstr "Đánh dấu ô để đưa ra cam kết."
+
+#: apps/rewards/pledges.py
+msgid "Only an owner or admin of a business can take the pledge."
+msgstr "Chỉ chủ sở hữu hoặc quản trị viên của doanh nghiệp mới có thể đưa ra cam kết."
+
+#: apps/rewards/pledges.py
+msgid "Pick what your business sells."
+msgstr "Chọn sản phẩm hoặc dịch vụ doanh nghiệp của bạn bán."
+
+#: apps/rewards/pledges.py
+msgid "Only an owner or admin of a business can end the pledge."
+msgstr "Chỉ chủ sở hữu hoặc quản trị viên của doanh nghiệp mới có thể chấm dứt cam kết."
+
+#: apps/rewards/pledges.py
+msgid "There is no pledge to end."
+msgstr "Không có cam kết nào để chấm dứt."
+
+#: apps/rewards/scan.py
+msgid "This member is not Active at the moment, so the base member discount does not apply. Nothing was recorded."
+msgstr "Thành viên này hiện không ở trạng thái Đang hoạt động, nên ưu đãi thành viên cơ bản không áp dụng. Chưa có gì được ghi nhận."
+
+#: apps/rewards/scan.py
+msgid "You cannot record your own card."
+msgstr "Bạn không thể ghi nhận thẻ của chính mình."
+
+#: apps/rewards/scan.py
+msgid "This card link has expired. Ask the member to open their card again and share the new link."
+msgstr "Liên kết thẻ này đã hết hạn. Hãy nhờ thành viên mở lại thẻ và chia sẻ liên kết mới."
+
+#: apps/rewards/scan.py
+msgid "This code was not recognised. Check that the whole link or code was copied, or ask the member to open their card again."
+msgstr "Không nhận ra mã này. Hãy kiểm tra xem đã sao chép đủ toàn bộ liên kết hoặc mã chưa, hoặc nhờ thành viên mở lại thẻ."
+
+#: apps/rewards/scan.py
+msgid "Type the purchase total as a number, like 24.50."
+msgstr "Nhập tổng tiền mua hàng bằng số, ví dụ 24.50."
+
+#: apps/rewards/scan.py
+msgid "That total looks too large. Check it and type it again."
+msgstr "Tổng tiền này có vẻ quá lớn. Hãy kiểm tra và nhập lại."
+
+#: apps/rewards/scan.py
+msgid "Only people on the business's team can scan cards."
+msgstr "Chỉ những người thuộc nhóm của doanh nghiệp mới có thể quét thẻ."
+
+#: apps/rewards/scan.py
+msgid "Scan works once the business is approved and has taken the pledge."
+msgstr "Chức năng quét hoạt động khi doanh nghiệp đã được phê duyệt và đã đưa ra cam kết."
+
+#: apps/rewards/scan.py
+msgid "This card link was already recorded. Ask the member to open their card again."
+msgstr "Liên kết thẻ này đã được ghi nhận trước đó. Hãy nhờ thành viên mở lại thẻ."
+
+#: apps/rewards/team.py
+msgid "Your pledge has ended. You no longer show on Perks near me."
+msgstr "Cam kết của bạn đã kết thúc. Doanh nghiệp của bạn không còn hiển thị trong mục Ưu đãi gần tôi."
+
+#: apps/rewards/team.py
+msgid "Saved. Active members now get the discount at your business."
+msgstr "Đã lưu. Thành viên đang hoạt động sẽ được hưởng ưu đãi tại doanh nghiệp của bạn."
+
+#: apps/rewards/team.py
+msgid "You have taken the pledge. Thank you."
+msgstr "Bạn đã đưa ra cam kết. Cảm ơn bạn."
+
+#: apps/rewards/team.py
+msgid "Recorded: %(percent)s%% off."
+msgstr "Đã ghi nhận: giảm %(percent)s%%."
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "large"
+msgstr "lớn"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "medium"
+msgstr "vừa"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "small"
+msgstr "nhỏ"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Gift card"
+msgstr "Thẻ quà tặng"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Free merchandise"
+msgstr "Hàng hóa miễn phí"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Discount on merchandise"
+msgstr "Giảm giá hàng hóa"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "A meal or a service"
+msgstr "Một bữa ăn hoặc một dịch vụ"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Discount on a purchase"
+msgstr "Giảm giá khi mua hàng"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "A %(band)s reward, funded by several businesses together"
+msgstr "Một phần thưởng %(band)s, do nhiều doanh nghiệp cùng tài trợ"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "A %(band)s reward from one participating business"
+msgstr "Một phần thưởng %(band)s từ một doanh nghiệp tham gia"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "A %(band)s reward from a participating business"
+msgstr "Một phần thưởng %(band)s từ một doanh nghiệp tham gia"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "See new offers %(time)s before other members"
+msgstr "Xem ưu đãi mới trước các thành viên khác %(time)s"
+
+#: apps/rewards/templates/rewards/_benefits.html
+msgid "Up to %(counter)s claim a month"
+msgid_plural "Up to %(counter)s claims a month"
+msgstr[0] "Tối đa %(counter)s lượt nhận mỗi tháng"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Next to unlock"
+msgstr "Tiếp theo cần mở khóa"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Locked"
+msgstr "Đã khóa"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Progress to this reward"
+msgstr "Tiến độ đến phần thưởng này"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Unlocked"
+msgstr "Đã mở khóa"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "Locked: reach %(fruit)s, level %(number)s"
+msgstr "Đã khóa: đạt %(fruit)s, cấp %(number)s"
+
+#: apps/rewards/templates/rewards/_card.html
+msgid "%(time)s still to go"
+msgstr "Còn %(time)s nữa"
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "What would you like to do with this benefit?"
+msgstr "Bạn muốn làm gì với lợi ích này?"
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "Donate benefit"
+msgstr "Quyên góp lợi ích"
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "Claim benefit"
+msgstr "Nhận lợi ích"
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "You will claim this benefit. Your place is saved for when a business lists it."
+msgstr "Bạn sẽ nhận lợi ích này. Vị trí của bạn được giữ cho khi doanh nghiệp đưa ưu đãi lên."
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "You are donating this benefit because your switch is on. Choose Claim to keep it."
+msgstr "Bạn đang quyên góp lợi ích này vì công tắc của bạn đang bật. Chọn Nhận để giữ lại."
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "You are donating this benefit to the Community Pool."
+msgstr "Bạn đang quyên góp lợi ích này cho Quỹ Cộng đồng."
+
+#: apps/rewards/templates/rewards/_choice.html
+msgid "Nothing chosen yet."
+msgstr "Chưa chọn gì."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Amplify your altruism"
+msgstr "Nâng tầm lòng vị tha của bạn"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Donate your benefits"
+msgstr "Quyên góp lợi ích của bạn"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "You already give your time. Donate your benefits and the goodness you started reaches another member too, so the whole community lasts longer."
+msgstr "Bạn đã cho đi thời gian của mình. Hãy quyên góp lợi ích của bạn để lòng tốt bạn khởi đầu lan đến một thành viên khác, nhờ đó cả cộng đồng bền vững hơn."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "On"
+msgstr "Bật"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Off"
+msgstr "Tắt"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Donate my benefits is on. Choose Claim on any card to keep that one."
+msgstr "Quyên góp lợi ích của tôi đang bật. Chọn Nhận trên bất kỳ thẻ nào để giữ thẻ đó."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Donate my benefits is off. Nothing changes until you turn it on."
+msgstr "Quyên góp lợi ích của tôi đang tắt. Sẽ không có gì thay đổi cho đến khi bạn bật lên."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Turn off Donate my benefits"
+msgstr "Tắt Quyên góp lợi ích của tôi"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Turn on Donate my benefits"
+msgstr "Bật Quyên góp lợi ích của tôi"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "How it works"
+msgstr "Cách hoạt động"
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Turn it on once. Every benefit you unlock then goes to the Community Pool."
+msgstr "Chỉ cần bật một lần. Mọi lợi ích bạn mở khóa sau đó sẽ được chuyển vào Quỹ Cộng đồng."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Another member uses it, which keeps the pool full for longer."
+msgstr "Một thành viên khác sử dụng lợi ích đó, giúp quỹ được duy trì lâu hơn."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Later, the pool will also help people in need who cannot volunteer."
+msgstr "Về sau, quỹ cũng sẽ hỗ trợ những người cần giúp đỡ nhưng không thể tình nguyện."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Offers are open: see For you below. Choose Donate on a benefit held for you to pass it to the Community Pool. Your saved choices apply to the benefits we hold for you from now on."
+msgstr "Ưu đãi đang mở: xem mục Dành cho bạn bên dưới. Chọn Quyên góp trên lợi ích đang được giữ cho bạn để chuyển vào Quỹ Cộng đồng. Các lựa chọn đã lưu của bạn sẽ áp dụng cho các lợi ích chúng tôi giữ cho bạn từ nay về sau."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Offers are open: see For you below. Donating a benefit does not work yet. Your choices are saved and will be used once it does."
+msgstr "Ưu đãi đang mở: xem mục Dành cho bạn bên dưới. Việc quyên góp lợi ích chưa hoạt động. Các lựa chọn của bạn đã được lưu và sẽ được sử dụng khi tính năng này hoạt động."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "Businesses have not listed any benefits yet, so nothing can be claimed or donated today. Your choices are saved and will be used when they do."
+msgstr "Doanh nghiệp chưa đưa lợi ích nào lên, nên hôm nay chưa thể nhận hoặc quyên góp. Các lựa chọn của bạn đã được lưu và sẽ được sử dụng khi có lợi ích."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "A benefit has no cash value, and donating one gives no tax receipt."
+msgstr "Lợi ích không có giá trị tiền mặt, và việc quyên góp một lợi ích không tạo ra biên lai thuế."
+
+#: apps/rewards/templates/rewards/_donate.html
+msgid "More about donating"
+msgstr "Tìm hiểu thêm về quyên góp"
+
+#: apps/rewards/templates/rewards/_perk.html
+msgid "Show on map"
+msgstr "Hiển thị trên bản đồ"
+
+#: apps/rewards/templates/rewards/_perk.html
+msgid "%(percent)s off for Active members"
+msgstr "Giảm %(percent)s cho thành viên Đang hoạt động"
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Your pledge"
+msgstr "Cam kết của bạn"
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Scan a member card"
+msgstr "Quét thẻ thành viên"
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Take the pledge"
+msgstr "Đưa ra cam kết"
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Owners and admins take the pledge."
+msgstr "Chủ sở hữu và quản trị viên đưa ra cam kết."
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "You give every Active member %(percent)s off."
+msgstr "Bạn dành cho mọi thành viên Đang hoạt động mức giảm %(percent)s."
+
+#: apps/rewards/templates/rewards/_pledge_card.html
+msgid "Give every Active member %(percent)s off. No fee, no app, two minutes."
+msgstr "Dành cho mọi thành viên Đang hoạt động mức giảm %(percent)s. Không phí, không cần ứng dụng, chỉ mất hai phút."
+
+#: apps/rewards/templates/rewards/_scan_links.html
+msgid "Record the discount at %(name)s"
+msgstr "Ghi nhận ưu đãi tại %(name)s"
+
+#: apps/rewards/templates/rewards/_wallet.html
+msgid "Add to Google Wallet"
+msgstr "Thêm vào Google Wallet"
+
+#: apps/rewards/templates/rewards/_wallet.html
+msgid "The pass holds your name and card number and the same code as your printed card. It does not show your level or hours."
+msgstr "Thẻ này lưu tên và số thẻ của bạn, cùng mã giống như thẻ in của bạn. Thẻ không hiển thị cấp độ hoặc giờ tình nguyện của bạn."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Donate"
+msgstr "Quyên góp"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Members can donate their benefits to the Community Pool."
+msgstr "Thành viên có thể quyên góp lợi ích của họ cho Quỹ Cộng đồng."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Pass your goodness on"
+msgstr "Lan tỏa lòng tốt của bạn"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Volunteers give their time. Businesses give benefits. Here is how a gift can travel one step further."
+msgstr "Tình nguyện viên cho đi thời gian. Doanh nghiệp cho đi lợi ích. Đây là cách một món quà có thể đi thêm một bước nữa."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Ways to donate"
+msgstr "Các cách quyên góp"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Open to members now"
+msgstr "Mở cho thành viên ngay bây giờ"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Members who earn benefits can donate them to the Community Pool, where another member can use them. A benefit has no cash value, and donating one gives no tax receipt."
+msgstr "Thành viên nhận được lợi ích có thể quyên góp chúng cho Quỹ Cộng đồng, nơi một thành viên khác có thể sử dụng. Lợi ích không có giá trị tiền mặt, và việc quyên góp một lợi ích không tạo ra biên lai thuế."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Donate my benefits"
+msgstr "Quyên góp lợi ích của tôi"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Join and start volunteering"
+msgstr "Tham gia và bắt đầu tình nguyện"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Log in"
+msgstr "Đăng nhập"
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Better Volunteer does not take money. Nothing on this site asks for a card, a bank detail or a payment. If someone asks for money in our name, it is not us."
+msgstr "Better Volunteer không thu tiền. Không có gì trên trang này yêu cầu thẻ, thông tin ngân hàng hay thanh toán. Nếu ai đó yêu cầu tiền nhân danh chúng tôi, thì đó không phải là chúng tôi."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Better Volunteer makes no promise about tax treatment. Benefits and donations of benefits are not tax receipts."
+msgstr "Better Volunteer không đưa ra cam kết nào về xử lý thuế. Lợi ích và việc quyên góp lợi ích không phải là biên lai thuế."
+
+#: apps/rewards/templates/rewards/donate.html
+msgid "Are you a business? Offer a benefit"
+msgstr "Bạn là doanh nghiệp? Đưa ra một lợi ích"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Rewards"
+msgstr "Phần thưởng"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Every level opens one benefit from participating businesses. Claim it, or pass it on."
+msgstr "Mỗi cấp độ mở một lợi ích từ các doanh nghiệp tham gia. Nhận lợi ích, hoặc chuyển tiếp cho người khác."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Rewards that grow with you"
+msgstr "Phần thưởng lớn lên cùng bạn"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Each level opens one benefit. Keep it, or pass it on."
+msgstr "Mỗi cấp độ mở một lợi ích. Giữ lại, hoặc chuyển tiếp cho người khác."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your level and your base discount"
+msgstr "Cấp độ và ưu đãi cơ bản của bạn"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your level"
+msgstr "Cấp độ của bạn"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "verified in all"
+msgstr "đã xác minh trong tất cả"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "You have unlocked every reward. Thank you for all you give."
+msgstr "Bạn đã mở khóa mọi phần thưởng. Cảm ơn bạn vì tất cả những gì bạn đã cho đi."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your base discount"
+msgstr "Ưu đãi cơ bản của bạn"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Find a volunteer day"
+msgstr "Tìm một ngày tình nguyện"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "See Perks near me"
+msgstr "Xem Ưu đãi gần tôi"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Rewards by level"
+msgstr "Phần thưởng theo cấp độ"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Higher levels also see new offers earlier and can claim more each month."
+msgstr "Cấp độ cao hơn cũng thấy ưu đãi mới sớm hơn và có thể nhận nhiều lượt hơn mỗi tháng."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Hide the locked rewards"
+msgstr "Ẩn các phần thưởng đã khóa"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Hide your unlocked rewards"
+msgstr "Ẩn các phần thưởng đã mở khóa của bạn"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Pages of unlocked rewards"
+msgstr "Các trang phần thưởng đã mở khóa"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Nothing unlocked yet"
+msgstr "Chưa mở khóa phần thưởng nào"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your first reward opens with your first level. Every verified hour counts towards it."
+msgstr "Phần thưởng đầu tiên của bạn mở ra cùng cấp độ đầu tiên. Mỗi giờ tình nguyện đã xác nhận đều được tính vào đó."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Show all rewards"
+msgstr "Hiển thị tất cả phần thưởng"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Every reward is unlocked"
+msgstr "Mọi phần thưởng đã được mở khóa"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "There is nothing left to unlock. Donate a benefit above, or show your member card at a participating business."
+msgstr "Không còn gì để mở khóa. Hãy quyên góp một lợi ích ở trên, hoặc xuất trình thẻ thành viên tại một doanh nghiệp tham gia."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Your next reward unlocks at level %(number)s, %(fruit)s: %(time)s more."
+msgstr "Phần thưởng tiếp theo của bạn mở ra ở cấp độ %(number)s, %(fruit)s: còn %(time)s nữa."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Earn your first level: %(time)s more of verified volunteering unlocks level %(number)s, %(fruit)s."
+msgstr "Đạt cấp độ đầu tiên: còn %(time)s tình nguyện đã xác nhận nữa để mở cấp độ %(number)s, %(fruit)s."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "%(percent)s off at participating businesses"
+msgstr "Giảm %(percent)s tại các doanh nghiệp tham gia"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Every Active member gets it at every participating business, whatever their level. You are Active: you have at least %(hours)s verified hours in the last %(days)s days."
+msgstr "Mọi thành viên Đang hoạt động đều nhận được ưu đãi này tại mọi doanh nghiệp tham gia, bất kể cấp độ. Bạn đang ở trạng thái Đang hoạt động: bạn có ít nhất %(hours)s giờ tình nguyện đã xác nhận trong %(days)s ngày gần đây."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Every Active member gets it at every participating business, whatever their level. You become Active with %(hours)s verified hours in the last %(days)s days: %(time)s more to go."
+msgstr "Mọi thành viên Đang hoạt động đều nhận được ưu đãi này tại mọi doanh nghiệp tham gia, bất kể cấp độ. Bạn sẽ trở thành thành viên Đang hoạt động khi có %(hours)s giờ tình nguyện đã xác nhận trong %(days)s ngày gần đây: còn %(time)s nữa."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "%(count)s levels, one benefit each. A locked benefit shows its lock and the hours still to go."
+msgstr "%(count)s cấp độ, mỗi cấp độ một lợi ích. Lợi ích đã khóa sẽ hiển thị biểu tượng khóa và số giờ còn lại."
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "You are here: %(time)s verified"
+msgstr "Bạn đang ở đây: %(time)s đã xác nhận"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Show %(counter)s more locked reward"
+msgid_plural "Show %(counter)s more locked rewards"
+msgstr[0] "Hiển thị thêm %(counter)s phần thưởng đã khóa"
+
+#: apps/rewards/templates/rewards/mine.html
+msgid "Show your unlocked reward"
+msgid_plural "Show your %(counter)s unlocked rewards"
+msgstr[0] "Hiển thị %(counter)s phần thưởng đã mở khóa của bạn"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Take the pledge in two minutes"
+msgstr "Đưa ra cam kết trong hai phút"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Your business is waiting for approval. The pledge is saved now, and you show on Perks near me once we approve it."
+msgstr "Doanh nghiệp của bạn đang chờ phê duyệt. Cam kết đã được lưu, và bạn sẽ hiển thị trong Ưu đãi gần tôi khi chúng tôi phê duyệt."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "You are on the pledge"
+msgstr "Bạn đã đưa ra cam kết"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Discount"
+msgstr "Giảm giá"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "What you sell"
+msgstr "Bạn bán gì"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "On Perks near me"
+msgstr "Trong Ưu đãi gần tôi"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Yes"
+msgstr "Có"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Once we approve your business"
+msgstr "Sau khi chúng tôi phê duyệt doanh nghiệp của bạn"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "The pledge"
+msgstr "Cam kết"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Your cashier scans the member's card with a phone, or types its code, and records the discount. Typing the purchase total is optional."
+msgstr "Thu ngân của bạn quét thẻ thành viên bằng điện thoại, hoặc nhập mã thẻ, rồi ghi nhận mức giảm. Nhập tổng tiền mua hàng là không bắt buộc."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "You show on Perks near me, with your address on a map, once we approve your business."
+msgstr "Bạn sẽ hiển thị trong Ưu đãi gần tôi, cùng địa chỉ trên bản đồ, khi chúng tôi phê duyệt doanh nghiệp của bạn."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "The discount is your own price reduction at the till. Better Volunteer takes no part in the sale and no share of it."
+msgstr "Mức giảm là khoản giảm giá do chính bạn đưa ra tại quầy thu ngân. Better Volunteer không tham gia vào giao dịch bán hàng và không nhận phần nào từ đó."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "You may end the pledge at any time. Discounts already recorded stay in your history."
+msgstr "Bạn có thể chấm dứt cam kết bất cứ lúc nào. Các mức giảm đã ghi nhận vẫn được giữ trong lịch sử của bạn."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Change your shop details"
+msgstr "Thay đổi thông tin cửa hàng của bạn"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Tell members where you are"
+msgstr "Cho thành viên biết bạn ở đâu"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Finding your location…"
+msgstr "Đang tìm vị trí của bạn…"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Pin set. Check it is your shop, not where you are standing."
+msgstr "Đã đặt ghim. Hãy kiểm tra xem đó là cửa hàng của bạn, chứ không phải nơi bạn đang đứng."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Location is blocked. Allow it in your browser, or paste the numbers instead."
+msgstr "Vị trí đang bị chặn. Hãy cho phép trong trình duyệt của bạn, hoặc dán các số vào thay thế."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "We could not find your location. Paste the numbers instead."
+msgstr "Chúng tôi không tìm thấy vị trí của bạn. Hãy dán các số vào thay thế."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Use my location"
+msgstr "Dùng vị trí của tôi"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Save"
+msgstr "Lưu"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "End the pledge"
+msgstr "Chấm dứt cam kết"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "You leave Perks near me and Scan stops. Discounts already recorded stay in your history, and you can take the pledge again later."
+msgstr "Bạn rời khỏi Ưu đãi gần tôi và chức năng quét sẽ dừng lại. Các mức giảm đã ghi nhận vẫn được giữ trong lịch sử, và bạn có thể đưa ra cam kết lại sau này."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Owners and admins take the pledge. Ask one of them if you would like your business to join."
+msgstr "Chủ sở hữu và quản trị viên đưa ra cam kết. Hãy hỏi một trong số họ nếu bạn muốn doanh nghiệp tham gia."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Back to your dashboard"
+msgstr "Quay lại bảng điều khiển của bạn"
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Give every Active member %(percent)s off at %(name)s. No fee, no app and no contract."
+msgstr "Dành cho mọi thành viên Đang hoạt động mức giảm %(percent)s tại %(name)s. Không phí, không cần ứng dụng, không cần hợp đồng."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Every Active member gets %(percent)s off at your business, every time they pay."
+msgstr "Mọi thành viên Đang hoạt động được giảm %(percent)s tại doanh nghiệp của bạn, mỗi lần thanh toán."
+
+#: apps/rewards/templates/rewards/offers.html
+msgid "Active means %(hours)s verified volunteer hours in the last %(days)s days. You see a member's level and whether they are Active, never a name."
+msgstr "Đang hoạt động nghĩa là có %(hours)s giờ tình nguyện đã xác nhận trong %(days)s ngày gần đây. Bạn chỉ thấy cấp độ của thành viên và việc họ có đang hoạt động hay không, không bao giờ thấy tên."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Perks near me"
+msgstr "Ưu đãi gần tôi"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Businesses that give every Active volunteer a discount. Look around, then show your member card at the till."
+msgstr "Các doanh nghiệp dành cho mọi tình nguyện viên Đang hoạt động một mức giảm giá. Hãy xem xung quanh, rồi xuất trình thẻ thành viên tại quầy thu ngân."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Open my member card"
+msgstr "Mở thẻ thành viên của tôi"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Join as a volunteer"
+msgstr "Tham gia với vai trò tình nguyện viên"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Find perks"
+msgstr "Tìm ưu đãi"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "What they sell"
+msgstr "Họ bán gì"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Anything"
+msgstr "Bất kỳ"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "City or street"
+msgstr "Thành phố hoặc đường phố"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Search"
+msgstr "Tìm kiếm"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Clear all filters"
+msgstr "Xóa mọi bộ lọc"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Closest first. Your location stays in this browser; we never receive it."
+msgstr "Gần nhất trước. Vị trí của bạn chỉ được lưu trong trình duyệt này; chúng tôi không bao giờ nhận được nó."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Location is blocked. Allow it in your browser to sort by distance."
+msgstr "Vị trí đang bị chặn. Hãy cho phép trong trình duyệt để sắp xếp theo khoảng cách."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "We could not find your location, so the businesses stay in name order."
+msgstr "Chúng tôi không tìm thấy vị trí của bạn, nên các doanh nghiệp được giữ theo thứ tự tên."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "{distance} from you"
+msgstr "Cách bạn {distance}"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Showing businesses within {distance} of you."
+msgstr "Đang hiển thị các doanh nghiệp trong phạm vi {distance} quanh bạn."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "No businesses within {distance} of you. Try a wider distance."
+msgstr "Không có doanh nghiệp nào trong phạm vi {distance} quanh bạn. Hãy thử khoảng cách rộng hơn."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Closest to me"
+msgstr "Gần tôi nhất"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Distance"
+msgstr "Khoảng cách"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Any distance"
+msgstr "Mọi khoảng cách"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Map of these businesses"
+msgstr "Bản đồ các doanh nghiệp này"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Use two fingers to move the map"
+msgstr "Dùng hai ngón tay để di chuyển bản đồ"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Use Ctrl + scroll to zoom the map"
+msgstr "Dùng Ctrl + cuộn chuột để phóng to bản đồ"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Use ⌘ + scroll to zoom the map"
+msgstr "Dùng ⌘ + cuộn chuột để phóng to bản đồ"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Turn on JavaScript to see the map."
+msgstr "Hãy bật JavaScript để xem bản đồ."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "No businesses match these filters"
+msgstr "Không có doanh nghiệp nào khớp với bộ lọc này"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Clear a filter or two to see more."
+msgstr "Hãy bỏ bớt một hoặc hai bộ lọc để xem thêm."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "No perks are listed yet"
+msgstr "Chưa có ưu đãi nào được liệt kê"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "When a business takes the pledge it appears here, with its address on a map."
+msgstr "Khi một doanh nghiệp đưa ra cam kết, doanh nghiệp đó sẽ xuất hiện tại đây, cùng địa chỉ trên bản đồ."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Own a business? Take the pledge in two minutes"
+msgstr "Bạn có doanh nghiệp? Đưa ra cam kết chỉ trong hai phút"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Businesses that give every Active member %(percent)s off. Open your member card at the till and they do the rest."
+msgstr "Các doanh nghiệp dành cho mọi thành viên Đang hoạt động mức giảm %(percent)s. Mở thẻ thành viên của bạn tại quầy thu ngân, phần còn lại họ sẽ lo."
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "%(count)s business gives the discount"
+msgid_plural "%(count)s businesses give the discount"
+msgstr[0] "%(count)s doanh nghiệp đang áp dụng giảm giá"
+
+#: apps/rewards/templates/rewards/perks.html
+msgid "Showing the first %(shown)s. Narrow your search to see the rest."
+msgstr "Đang hiển thị %(shown)s đầu tiên. Hãy thu hẹp tìm kiếm để xem phần còn lại."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Scan opens when you have taken the pledge"
+msgstr "Chức năng quét mở khi bạn đã đưa ra cam kết"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Your business is waiting for approval. Scan opens as soon as we approve it and you have taken the pledge."
+msgstr "Doanh nghiệp của bạn đang chờ phê duyệt. Chức năng quét sẽ mở ngay khi chúng tôi phê duyệt và bạn đã đưa ra cam kết."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Take the pledge, then scan a member's card to give the discount."
+msgstr "Hãy đưa ra cam kết, rồi quét thẻ thành viên để áp dụng giảm giá."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Go to your pledge"
+msgstr "Đi tới cam kết của bạn"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Valid card"
+msgstr "Thẻ hợp lệ"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Active"
+msgstr "Đang hoạt động"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Purchase total before the discount (optional)"
+msgstr "Tổng tiền mua hàng trước khi giảm (không bắt buộc)"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Leave it empty if you would rather not say. We never show it to the member or to anyone else."
+msgstr "Hãy để trống nếu bạn không muốn nêu. Chúng tôi không bao giờ hiển thị nội dung này cho thành viên hoặc bất kỳ ai khác."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Record the discount"
+msgstr "Ghi nhận mức giảm"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Not active"
+msgstr "Không hoạt động"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Expired card"
+msgstr "Thẻ đã hết hạn"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Your own card"
+msgstr "Thẻ của chính bạn"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Not a valid card"
+msgstr "Thẻ không hợp lệ"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Card code or link"
+msgstr "Mã thẻ hoặc liên kết"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Or open the member's QR code with your phone's camera while you are signed in here, and tap Record."
+msgstr "Hoặc mở mã QR của thành viên bằng camera điện thoại khi bạn đang đăng nhập tại đây, rồi chạm Ghi nhận."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Check the card"
+msgstr "Kiểm tra thẻ"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "A member with a voucher from one of your offers?"
+msgstr "Một thành viên có phiếu từ một trong các ưu đãi của bạn?"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Record a voucher"
+msgstr "Ghi nhận phiếu"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Recorded lately"
+msgstr "Ghi nhận gần đây"
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Nothing recorded yet. Ask a member to open their card, then check it here."
+msgstr "Chưa có gì được ghi nhận. Hãy nhờ thành viên mở thẻ của họ, rồi kiểm tra tại đây."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "Give this member %(percent)s off, then record it."
+msgstr "Giảm %(percent)s cho thành viên này, rồi ghi nhận."
+
+#: apps/rewards/templates/rewards/scan.html
+msgid "%(ago)s ago"
+msgstr "Cách đây %(ago)s"
+
+#: apps/rewards/views.py
+msgid "Donate my benefits is on. Thank you for passing your goodness on."
+msgstr "Quyên góp lợi ích của tôi đang bật. Cảm ơn bạn đã lan tỏa lòng tốt."
+
+#: apps/rewards/views.py
+msgid "Donate my benefits is off. You can turn it on again at any time."
+msgstr "Quyên góp lợi ích của tôi đang tắt. Bạn có thể bật lại bất cứ lúc nào."
+
+#: apps/rewards/views.py
+msgid "That benefit is still locked, so there was nothing to save."
+msgstr "Lợi ích đó vẫn đang khóa, nên không có gì để lưu."
+
+#: apps/rewards/data/perks.json
+msgid "Food and drink"
+msgstr "Đồ ăn và thức uống"
+
+#: apps/rewards/data/perks.json
+msgid "Groceries"
+msgstr "Thực phẩm"
+
+#: apps/rewards/data/perks.json
+msgid "Clothing and shoes"
+msgstr "Quần áo và giày dép"
+
+#: apps/rewards/data/perks.json
+msgid "School and children's supplies"
+msgstr "Đồ dùng học tập và cho trẻ em"
+
+#: apps/rewards/data/perks.json
+msgid "Health and beauty"
+msgstr "Sức khỏe và làm đẹp"
+
+#: apps/rewards/data/perks.json
+msgid "Services and repairs"
+msgstr "Dịch vụ và sửa chữa"
+
+#: apps/rewards/data/perks.json
+msgid "Culture and entertainment"
+msgstr "Văn hóa và giải trí"
+
+#: apps/rewards/data/perks.json
+msgid "Something else"
+msgstr "Lý do khác"

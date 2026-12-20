@@ -1,0 +1,495 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/notify/belongingkinds.py
+msgid "Your recap is ready"
+msgstr "회고 요약이 준비되었습니다"
+
+#: apps/notify/belongingkinds.py
+msgid "You checked out of %(title)s. See what the day came to."
+msgstr "%(title)s 봉사 활동을 마쳤습니다. 그날의 결과를 확인해 보세요."
+
+#: apps/notify/belongingkinds.py
+msgid "Your recap of a day"
+msgstr "봉사 활동일 회고"
+
+#: apps/notify/belongingkinds.py
+msgid "When you check out of a volunteer day and its recap is ready."
+msgstr "봉사 활동일에서 체크아웃하고 회고 요약이 준비되었을 때 알려 드립니다."
+
+#: apps/notify/builtin.py
+msgid "Your hours at %(org)s were verified"
+msgstr "%(org)s에서의 봉사 시간이 인증되었습니다"
+
+#: apps/notify/builtin.py
+msgid "%(length)s on %(day)s now count toward your verified hours."
+msgstr "%(day)s의 %(length)s가 이제 인증된 봉사 시간에 포함됩니다."
+
+#: apps/notify/builtin.py
+msgid "Your hours at %(org)s were declined"
+msgstr "%(org)s에서의 봉사 시간이 반려되었습니다"
+
+#: apps/notify/builtin.py
+msgid "%(length)s on %(day)s were not verified. Open them to see why and what you can do."
+msgstr "%(day)s의 %(length)s가 인증되지 않았습니다. 열어서 이유와 조치 방법을 확인해 보세요."
+
+#: apps/notify/builtin.py
+msgid "Your correction at %(org)s was verified"
+msgstr "%(org)s에 대한 정정 요청이 인증되었습니다"
+
+#: apps/notify/builtin.py
+msgid "The corrected hours, %(length)s on %(day)s, now replace the entry they corrected."
+msgstr "정정된 봉사 시간 %(length)s(%(day)s)가 이제 정정 전 기록을 대체합니다."
+
+#: apps/notify/builtin.py
+msgid "Your correction at %(org)s was declined"
+msgstr "%(org)s에 대한 정정 요청이 반려되었습니다"
+
+#: apps/notify/builtin.py
+msgid "The hours you asked to correct stay as they were. Open the correction to see why."
+msgstr "정정을 요청하신 봉사 시간은 그대로 유지됩니다. 정정 내용을 열어 이유를 확인해 주세요."
+
+#: apps/notify/builtin.py
+msgid "Your noted hours went to %(org)s"
+msgstr "메모해 둔 봉사 시간이 %(org)s에 전달되었습니다"
+
+#: apps/notify/builtin.py
+msgid "%(org)s has joined Better Volunteer, so the hours you noted there went to its team to verify. Notes sent: %(count)s. Time in all: %(length)s."
+msgstr "%(org)s이(가) Better Volunteer에 가입하여, 그곳에 메모해 둔 봉사 시간이 확인을 위해 단체 팀에 전달되었습니다. 전달된 메모: %(count)s건. 총 시간: %(length)s."
+
+#: apps/notify/builtin.py
+msgid "Hours verified or declined"
+msgstr "봉사 시간 인증 또는 반려"
+
+#: apps/notify/builtin.py
+msgid "When a nonprofit's team decides hours you logged."
+msgstr "비영리단체 팀이 회원님이 기록한 봉사 시간을 결정했을 때 알려 드립니다."
+
+#: apps/notify/builtin.py
+msgid "Correction decided"
+msgstr "정정 요청 결정"
+
+#: apps/notify/builtin.py
+msgid "When a nonprofit's team decides a correction you asked for."
+msgstr "비영리단체 팀이 회원님이 요청한 정정에 대해 결정했을 때 알려 드립니다."
+
+#: apps/notify/builtin.py
+msgid "Noted hours sent"
+msgstr "메모한 봉사 시간 전달"
+
+#: apps/notify/builtin.py
+msgid "When a nonprofit joins and the hours you noted there go to its team."
+msgstr "비영리단체가 가입하여 그곳에 메모해 둔 봉사 시간이 단체 팀에 전달될 때 알려 드립니다."
+
+#: apps/notify/connectkinds.py
+msgid "Someone asked to connect"
+msgstr "누군가 연결을 요청했습니다"
+
+#: apps/notify/connectkinds.py
+msgid "A member asked to connect with you on Better Volunteer. Sign in to answer."
+msgstr "회원 한 명이 Better Volunteer에서 회원님과 연결되기를 요청했습니다. 로그인하여 응답해 주세요."
+
+#: apps/notify/connectkinds.py
+msgid "Connection requests"
+msgstr "연결 요청"
+
+#: apps/notify/connectkinds.py
+msgid "When someone asks to connect with you: at most one email a day."
+msgstr "누군가 회원님과 연결을 요청할 때 알려 드립니다. 하루에 최대 이메일 1통입니다."
+
+#: apps/notify/crewkinds.py
+msgid "Your crew signed up for a day"
+msgstr "회원님의 크루가 봉사 활동일에 신청했습니다"
+
+#: apps/notify/crewkinds.py
+msgid "%(crew)s signed up for %(title)s. A place is held for you for up to %(hours)s hours: open the day to take it. If you do nothing, the place goes back to everyone else."
+msgstr "%(crew)s이(가) %(title)s에 신청했습니다. 최대 %(hours)s시간 동안 회원님을 위한 자리가 잡혀 있습니다. 그 날을 열어 자리를 확정해 주세요. 아무 조치를 하지 않으면 자리는 다른 참여자에게 돌아갑니다."
+
+#: apps/notify/crewkinds.py
+msgid "The place you held for a friend on %(title)s was not taken in time and is free again."
+msgstr "%(title)s에서 친구를 위해 잡아 둔 자리가 제때 확정되지 않아 다시 비었습니다."
+
+#: apps/notify/crewkinds.py
+msgid "The place held for you on %(title)s was not taken in time and is free again."
+msgstr "%(title)s에서 회원님을 위해 잡아 둔 자리가 제때 확정되지 않아 다시 비었습니다."
+
+#: apps/notify/crewkinds.py
+msgid "A held place lapsed"
+msgstr "잡아 둔 자리가 만료됨"
+
+#: apps/notify/crewkinds.py
+msgid "Your friend took the place"
+msgstr "친구가 자리를 확정했습니다"
+
+#: apps/notify/crewkinds.py
+msgid "%(name)s took the place you held on %(title)s."
+msgstr "%(name)s님이 %(title)s에서 회원님이 잡아 둔 자리를 확정했습니다."
+
+#: apps/notify/crewkinds.py
+msgid "A place held by your crew"
+msgstr "회원님의 크루가 잡아 둔 자리"
+
+#: apps/notify/crewkinds.py
+msgid "When a crew you are in signs up for a day and holds a place for you."
+msgstr "회원님이 속한 크루가 봉사 활동일에 신청하고 회원님을 위해 자리를 잡아 둘 때 알려 드립니다."
+
+#: apps/notify/crewkinds.py
+msgid "When a place held for you, or one you held for a friend, was not taken in time."
+msgstr "회원님을 위해 잡아 둔 자리 또는 친구를 위해 잡아 둔 자리가 제때 확정되지 않았을 때 알려 드립니다."
+
+#: apps/notify/crewkinds.py
+msgid "When a friend takes the place you held for them."
+msgstr "친구가 회원님이 그 친구를 위해 잡아 둔 자리를 확정할 때 알려 드립니다."
+
+#: apps/notify/daykinds.py
+msgid "%(org)s wrote about %(title)s"
+msgstr "%(org)s이(가) %(title)s에 대해 글을 남겼습니다"
+
+#: apps/notify/daykinds.py
+msgid "%(message)s (The day is on %(day)s at %(time)s.)"
+msgstr "%(message)s (활동일은 %(day)s %(time)s입니다.)"
+
+#: apps/notify/daykinds.py
+msgid "Tomorrow: %(title)s"
+msgstr "내일: %(title)s"
+
+#: apps/notify/daykinds.py
+msgid "%(org)s is expecting you on %(day)s at %(time)s. Open the day to see where, or to leave it if your plans changed."
+msgstr "%(org)s에서 %(day)s %(time)s에 회원님을 기다리고 있습니다. 장소를 확인하거나, 일정이 바뀌었다면 참여를 취소하려면 활동일을 열어 주세요."
+
+#: apps/notify/daykinds.py
+msgid "Volunteer days are open near you"
+msgstr "근처에 봉사 활동일이 열렸습니다"
+
+#: apps/notify/daykinds.py
+msgid "A message about a day you joined"
+msgstr "참여하신 활동일에 대한 메시지"
+
+#: apps/notify/daykinds.py
+msgid "When a nonprofit's team writes to the people signed up for a volunteer day."
+msgstr "비영리단체 팀이 봉사 활동일에 신청한 사람들에게 글을 보낼 때 알려 드립니다."
+
+#: apps/notify/daykinds.py
+msgid "Reminder the day before"
+msgstr "전날 알림"
+
+#: apps/notify/daykinds.py
+msgid "The day before a volunteer day you joined."
+msgstr "참여하신 봉사 활동일 하루 전입니다."
+
+#: apps/notify/daykinds.py
+msgid "Days open near you"
+msgstr "근처에 열린 활동일"
+
+#: apps/notify/daykinds.py
+msgid "Once, when volunteer days first open in your city or country."
+msgstr "회원님의 도시 또는 국가에서 봉사 활동일이 처음 열릴 때 한 번 알려 드립니다."
+
+#: apps/notify/daykinds.py
+msgid "%(count)s volunteer day is open in %(place)s. Pick one and check in when you arrive."
+msgid_plural "%(count)s volunteer days are open in %(place)s. Pick one and check in when you arrive."
+msgstr[0] "%(place)s에서 봉사 활동일 %(count)s건이 열렸습니다. 하나를 고르고, 도착하면 체크인해 주세요."
+
+#: apps/notify/endorsekinds.py
+msgid "%(org)s offered you an endorsement"
+msgstr "%(org)s이(가) 추천을 제안했습니다"
+
+#: apps/notify/endorsekinds.py
+msgid "Read it, then accept it to show it on your public profile, or hide it. Nothing is shown unless you accept."
+msgstr "내용을 읽은 후 수락하면 공개 프로필에 표시되며, 숨길 수도 있습니다. 수락하지 않으면 아무것도 표시되지 않습니다."
+
+#: apps/notify/endorsekinds.py
+msgid "An endorsement offered to you"
+msgstr "제안받은 추천"
+
+#: apps/notify/endorsekinds.py
+msgid "When a nonprofit you volunteered with offers or changes an endorsement."
+msgstr "회원님이 봉사한 비영리단체가 추천을 제안하거나 변경할 때 알려 드립니다."
+
+#: apps/notify/findkinds.py
+msgid "New: %(titles)s."
+msgstr "새로 추가: %(titles)s."
+
+#: apps/notify/findkinds.py
+msgid "New opportunities that match a search you saved"
+msgstr "저장한 검색과 일치하는 새로운 봉사 기회"
+
+#: apps/notify/findkinds.py
+msgid "A daily or weekly digest for each search you saved on the Find page, only when something new matches, and at most two a day in all. Every email has a link that stops that search at once."
+msgstr "찾기 페이지에서 저장한 검색마다 매일 또는 매주 요약을 보내며, 새 항목이 일치할 때만 보냅니다. 하루 전체 최대 2통입니다. 모든 이메일에는 해당 검색을 즉시 중단하는 링크가 있습니다."
+
+#: apps/notify/findkinds.py
+msgid "%(count)d new volunteer opportunity matches your saved search"
+msgid_plural "%(count)d new volunteer opportunities match your saved search"
+msgstr[0] "저장하신 검색과 일치하는 새로운 봉사 기회 %(count)d건이 있습니다"
+
+#: apps/notify/findkinds.py
+msgid "And %(n)d more."
+msgid_plural "And %(n)d more."
+msgstr[0] "그 밖에 %(n)d건이 더 있습니다."
+
+#: apps/notify/messagekinds.py
+msgid "New message"
+msgstr "새 메시지"
+
+#: apps/notify/messagekinds.py
+msgid "Someone wrote to you on Better Volunteer. Sign in to read the message."
+msgstr "누군가 Better Volunteer에서 회원님에게 글을 보냈습니다. 로그인하여 메시지를 읽어 주세요."
+
+#: apps/notify/messagekinds.py
+msgid "New messages"
+msgstr "새 메시지"
+
+#: apps/notify/messagekinds.py
+msgid "When someone writes to you: at most one email a day."
+msgstr "누군가 회원님에게 글을 보낼 때 알려 드립니다. 하루에 최대 이메일 1통입니다."
+
+#: apps/notify/ratingkinds.py
+msgid "A nonprofit recorded something about you"
+msgstr "비영리단체가 회원님에 대한 내용을 기록했습니다"
+
+#: apps/notify/ratingkinds.py
+msgid "Open it to read it and answer it, or to ask Better Volunteer staff to review it. Nobody else can see it."
+msgstr "열어서 내용을 읽고 답변하거나, Better Volunteer 운영팀에 검토를 요청할 수 있습니다. 다른 사람은 이 내용을 볼 수 없습니다."
+
+#: apps/notify/ratingkinds.py
+msgid "Staff decided your request for a review"
+msgstr "운영팀이 검토 요청에 대한 결정을 내렸습니다"
+
+#: apps/notify/ratingkinds.py
+msgid "Open it to read what they decided and why."
+msgstr "열어서 결정 내용과 그 이유를 확인해 주세요."
+
+#: apps/notify/ratingkinds.py
+msgid "A record about you"
+msgstr "회원님에 대한 기록"
+
+#: apps/notify/ratingkinds.py
+msgid "When a nonprofit records or changes a rating or red flag about you."
+msgstr "비영리단체가 회원님에 대한 평가 또는 주의 표시를 기록하거나 변경할 때 알려 드립니다."
+
+#: apps/notify/ratingkinds.py
+msgid "A decision on your request for a review"
+msgstr "검토 요청에 대한 결정"
+
+#: apps/notify/ratingkinds.py
+msgid "When staff decide your request to review a record."
+msgstr "운영팀이 기록 검토 요청에 대해 결정할 때 알려 드립니다."
+
+#: apps/notify/rolekinds.py
+msgid "You are confirmed as %(role)s for %(title)s"
+msgstr "%(title)s의 %(role)s(으)로 확정되었습니다"
+
+#: apps/notify/rolekinds.py
+msgid "%(org)s has a place for you. Open the day to see where and when, or to leave it if your plans changed."
+msgstr "%(org)s에 회원님의 자리가 준비되어 있습니다. 장소와 시간을 확인하려면 활동일을 열어 주세요. 일정이 바뀌었다면 참여를 취소할 수 있습니다."
+
+#: apps/notify/rolekinds.py
+msgid "%(org)s could not take you as %(role)s this time"
+msgstr "이번에는 %(org)s에서 회원님을 %(role)s(으)로 받을 수 없습니다"
+
+#: apps/notify/rolekinds.py
+msgid "Other days and roles are open. You can look for another one."
+msgstr "다른 날짜와 역할이 열려 있습니다. 다른 기회를 찾아보실 수 있습니다."
+
+#: apps/notify/rolekinds.py
+msgid "%(role)s needs your skills"
+msgstr "%(role)s에 회원님의 기술이 필요합니다"
+
+#: apps/notify/rolekinds.py
+msgid "%(org)s asks for: %(skills)s. Open the day to read about the role and join it."
+msgstr "%(org)s에서 요청하는 기술: %(skills)s. 활동일을 열어 역할을 확인하고 참여해 주세요."
+
+#: apps/notify/rolekinds.py
+msgid "An answer about a role you asked for"
+msgstr "요청하신 역할에 대한 답변"
+
+#: apps/notify/rolekinds.py
+msgid "When a nonprofit confirms or declines you, or a place opens on a waiting list."
+msgstr "비영리단체가 회원님의 참여를 확정하거나 거절할 때, 또는 대기 명단에 자리가 생길 때 알려 드립니다."
+
+#: apps/notify/rolekinds.py
+msgid "A role that needs your skills"
+msgstr "회원님의 기술이 필요한 역할"
+
+#: apps/notify/rolekinds.py
+msgid "When a nonprofit near you adds a role asking for a skill you declared. At most two a day, and only if you turned skill alerts on in your profile."
+msgstr "근처 비영리단체가 회원님이 등록한 기술을 요구하는 역할을 추가할 때 알려 드립니다. 하루 최대 2통이며, 프로필에서 기술 알림을 켠 경우에만 보냅니다."
+
+#: apps/notify/services.py
+msgid "A notice"
+msgstr "알림"
+
+#: apps/notify/socialkinds.py
+msgid "Your crew is asked to a social"
+msgstr "회원님의 크루가 친목 모임에 초대받았습니다"
+
+#: apps/notify/socialkinds.py
+msgid "%(business)s hosts a social after %(title)s. %(crew)s is asked: open the day to see when and where, and to answer."
+msgstr "%(title)s 이후 %(business)s에서 친목 모임을 엽니다. %(crew)s이(가) 초대받았습니다. 활동일을 열어 일시와 장소를 확인하고 응답해 주세요."
+
+#: apps/notify/socialkinds.py
+msgid "A social your crew is asked to"
+msgstr "크루가 초대받은 친목 모임"
+
+#: apps/notify/socialkinds.py
+msgid "When someone in a crew you are in asks the crew to a social after a day you were on."
+msgstr "회원님이 속한 크루의 누군가가 회원님이 참여한 활동일 이후의 친목 모임에 크루를 초대할 때 알려 드립니다."
+
+#: apps/notify/statuskinds.py
+msgid "Your recent hours already keep you Active. Thank you."
+msgstr "최근 봉사 시간으로 이미 활동 중(Active) 상태를 유지하고 계십니다. 감사합니다."
+
+#: apps/notify/statuskinds.py
+msgid "Your Active membership runs until %(day)s"
+msgstr "활동 회원 자격은 %(day)s까지 유지됩니다"
+
+#: apps/notify/statuskinds.py
+msgid "Your Active membership ended today"
+msgstr "활동 회원 자격이 오늘 종료되었습니다"
+
+#: apps/notify/statuskinds.py
+msgid "Your %(fruit)s is safe until %(day)s. Eight verified hours bring Active back and keep it. Your hours stay in your history."
+msgstr "회원님의 %(fruit)s은(는) %(day)s까지 안전합니다. 인증된 봉사 시간 8시간이면 활동 상태가 되살아나고 유지됩니다. 봉사 시간 기록은 계속 남아 있습니다."
+
+#: apps/notify/statuskinds.py
+msgid "Your %(fruit)s is safe until %(day)s"
+msgstr "회원님의 %(fruit)s은(는) %(day)s까지 안전합니다"
+
+#: apps/notify/statuskinds.py
+msgid "Your %(fruit)s changes on %(day)s"
+msgstr "회원님의 %(fruit)s은(는) %(day)s에 변경됩니다"
+
+#: apps/notify/statuskinds.py
+msgid "Your hours stay in your history either way."
+msgstr "어느 경우든 봉사 시간 기록은 계속 남아 있습니다."
+
+#: apps/notify/statuskinds.py
+msgid "Your Active membership"
+msgstr "활동 회원 자격"
+
+#: apps/notify/statuskinds.py
+msgid "A month before Active ends, and on the day it ends."
+msgstr "활동 회원 자격이 끝나기 한 달 전과 종료일에 알려 드립니다."
+
+#: apps/notify/statuskinds.py
+msgid "Your fruit level"
+msgstr "회원님의 열매 단계"
+
+#: apps/notify/statuskinds.py
+msgid "Six months and one month before your fruit starts to fade, and before each step."
+msgstr "열매가 시들기 시작하기 6개월 전과 1개월 전, 그리고 각 단계 전에 알려 드립니다."
+
+#: apps/notify/statuskinds.py
+msgid "%(count)s hour before %(day)s keeps your %(fruit)s."
+msgid_plural "%(count)s hours before %(day)s keeps your %(fruit)s."
+msgstr[0] "%(day)s 전에 %(count)s시간을 채우면 회원님의 %(fruit)s 단계가 유지됩니다."
+
+#: apps/notify/statuskinds.py
+msgid "%(count)s more verified hour before %(day)s keeps you Active. Your hours and your fruit stay yours either way."
+msgid_plural "%(count)s more verified hours before %(day)s keep you Active. Your hours and your fruit stay yours either way."
+msgstr[0] "%(day)s 전에 인증된 봉사 시간 %(count)s시간이 더 있으면 활동 상태가 유지됩니다. 봉사 시간과 열매 단계는 어느 경우든 회원님의 것으로 남습니다."
+
+#: apps/notify/templates/notify/_notice.html
+msgid "New"
+msgstr "새로움"
+
+#: apps/notify/templates/notify/_notice.html
+msgid "Open"
+msgstr "열기"
+
+#: apps/notify/templates/notify/_notice.html
+msgid "Mark as read"
+msgstr "읽음으로 표시"
+
+#: apps/notify/templates/notify/email/notice.txt
+msgid "Open it:"
+msgstr "열기:"
+
+#: apps/notify/templates/notify/email/notice.txt
+msgid "You get this email because you have a Better Volunteer account. Choose which notices reach your email (they always stay in the app):"
+msgstr "이 이메일은 Better Volunteer 계정이 있어 받으시는 것입니다. 이메일로 받을 알림을 선택해 주세요(알림은 항상 앱에 표시됩니다):"
+
+#: apps/notify/templates/notify/email/notice.txt
+msgid "Stop these emails with one click:"
+msgstr "한 번의 클릭으로 이 이메일 받지 않기:"
+
+#: apps/notify/templates/notify/list.html
+msgid "Notices"
+msgstr "알림"
+
+#: apps/notify/templates/notify/list.html
+msgid "Account"
+msgstr "계정"
+
+#: apps/notify/templates/notify/list.html
+msgid "What happened to your hours, in one place. Some also reach your email: you choose which."
+msgstr "봉사 시간에 일어난 일을 한곳에서 확인합니다. 일부는 이메일로도 전달되며, 어떤 알림을 받을지는 회원님이 선택합니다."
+
+#: apps/notify/templates/notify/list.html
+msgid "All read"
+msgstr "모두 읽음"
+
+#: apps/notify/templates/notify/list.html
+msgid "Mark all as read"
+msgstr "모두 읽음으로 표시"
+
+#: apps/notify/templates/notify/list.html
+msgid "Email choices"
+msgstr "이메일 설정"
+
+#: apps/notify/templates/notify/list.html
+msgid "No notices yet"
+msgstr "아직 알림이 없습니다"
+
+#: apps/notify/templates/notify/list.html
+msgid "When a nonprofit verifies or declines your hours, it shows here."
+msgstr "비영리단체가 회원님의 봉사 시간을 인증하거나 반려하면 여기에 표시됩니다."
+
+#: apps/notify/templates/notify/list.html
+msgid "Go to your hours"
+msgstr "봉사 시간으로 가기"
+
+#: apps/notify/templates/notify/list.html
+msgid "Not read yet: %(count)s"
+msgstr "아직 읽지 않음: %(count)s"
+
+#: apps/notify/templates/notify/list.html
+msgid "The newest %(count)s are listed. Every notice is in Download my data on your settings page."
+msgstr "최신 %(count)s건을 표시합니다. 모든 알림은 설정 페이지의 ‘내 데이터 다운로드’에서 확인할 수 있습니다."
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Settings"
+msgstr "설정"
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Every notice appears in the app. Choose which ones also come to your email."
+msgstr "모든 알림은 앱에 표시됩니다. 이메일로도 받을 알림을 선택해 주세요."
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Notices by email"
+msgstr "이메일로 받는 알림"
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Send me an email when"
+msgstr "다음의 경우 이메일 보내기"
+
+#: apps/notify/templates/notify/preferences.html
+msgid "An email holds the nonprofit's public name, the length and date of your hours and a link. It never holds anyone else's name or contact details, and never a note's text. Sign-in emails are separate and always sent."
+msgstr "이메일에는 비영리단체의 공개 이름, 봉사 시간의 길이와 날짜, 링크가 포함됩니다. 다른 사람의 이름이나 연락처, 메모 내용은 절대 포함되지 않습니다. 로그인 이메일은 별도이며 항상 발송됩니다."
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Save"
+msgstr "저장"
+
+#: apps/notify/templates/notify/preferences.html
+msgid "Back to notices"
+msgstr "알림으로 돌아가기"
+
+#: apps/notify/views.py
+msgid "Saved. Notices still appear in the app whatever you choose."
+msgstr "저장했습니다. 선택과 관계없이 알림은 계속 앱에 표시됩니다."

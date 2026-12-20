@@ -1,0 +1,1263 @@
+#
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/ratings/aboutviews.py
+msgid "Keep your answer to %(count)d characters or fewer."
+msgstr "Hãy giữ câu trả lời của bạn trong %(count)d ký tự hoặc ít hơn."
+
+#: apps/ratings/aboutviews.py
+msgid "Your answer is saved. The nonprofit's team can read it."
+msgstr "Câu trả lời của bạn đã được lưu. Đội ngũ của tổ chức phi lợi nhuận có thể đọc."
+
+#: apps/ratings/aboutviews.py
+msgid "Staff will review it and tell you what they decide."
+msgstr "Nhân viên sẽ rà soát và cho bạn biết quyết định của họ."
+
+#: apps/ratings/answering.py
+msgid "This record cannot be changed."
+msgstr "Bản ghi này không thể thay đổi."
+
+#: apps/ratings/answering.py
+msgid "You already asked staff to review this."
+msgstr "Bạn đã yêu cầu nhân viên rà soát việc này."
+
+#: apps/ratings/answering.py
+msgid "Ratings and red flags are switched off."
+msgstr "Đánh giá và cờ cảnh báo đang bị tắt."
+
+#: apps/ratings/answering.py
+msgid "Only staff decide a request for a review."
+msgstr "Chỉ nhân viên mới quyết định yêu cầu rà soát."
+
+#: apps/ratings/answering.py
+msgid "This record no longer exists."
+msgstr "Bản ghi này không còn tồn tại."
+
+#: apps/ratings/answering.py
+msgid "The volunteer has not asked for a review."
+msgstr "Tình nguyện viên chưa yêu cầu rà soát."
+
+#: apps/ratings/answering.py
+msgid "This request was already decided."
+msgstr "Yêu cầu này đã được quyết định."
+
+#: apps/ratings/answering.py
+msgid "Choose to keep the record or to remove it."
+msgstr "Hãy chọn giữ bản ghi hoặc xóa bản ghi."
+
+#: apps/ratings/answering.py
+msgid "Write the reason the volunteer will read."
+msgstr "Hãy viết lý do mà tình nguyện viên sẽ đọc."
+
+#: apps/ratings/answering.py
+msgid "Keep the reason to %(count)d characters or fewer."
+msgstr "Giữ lý do trong %(count)d ký tự hoặc ít hơn."
+
+#: apps/ratings/endorse.py
+msgid "Only owners, admins and coordinators can endorse volunteers."
+msgstr "Chỉ chủ sở hữu, quản trị viên và điều phối viên mới có thể chứng thực tình nguyện viên."
+
+#: apps/ratings/endorse.py
+msgid "Only approved nonprofits can endorse volunteers."
+msgstr "Chỉ các tổ chức phi lợi nhuận đã được duyệt mới có thể chứng thực tình nguyện viên."
+
+#: apps/ratings/endorse.py
+msgid "You cannot endorse yourself."
+msgstr "Bạn không thể tự chứng thực mình."
+
+#: apps/ratings/endorse.py
+msgid "You can endorse people who have verified hours with your nonprofit."
+msgstr "Bạn có thể chứng thực những người có giờ đã xác minh với tổ chức của bạn."
+
+#: apps/ratings/endorse.py
+msgid "Choose skills from the list."
+msgstr "Hãy chọn kỹ năng từ danh sách."
+
+#: apps/ratings/endorse.py
+msgid "Choose at most %(count)d skills."
+msgstr "Hãy chọn tối đa %(count)d kỹ năng."
+
+#: apps/ratings/endorse.py
+msgid "Choose at least one skill or write a recommendation."
+msgstr "Hãy chọn ít nhất một kỹ năng hoặc viết một giới thiệu."
+
+#: apps/ratings/endorse.py
+msgid "This volunteer chose not to show your endorsement. It cannot be sent again."
+msgstr "Tình nguyện viên này đã chọn không hiển thị chứng thực của bạn. Không thể gửi lại."
+
+#: apps/ratings/endorse.py
+msgid "This endorsement changed while you were reading. Please read it again."
+msgstr "Chứng thực này đã thay đổi trong khi bạn đang đọc. Hãy đọc lại."
+
+#: apps/ratings/forms.py
+msgid "1 · Poor"
+msgstr "1 · Kém"
+
+#: apps/ratings/forms.py
+msgid "2 · Fair"
+msgstr "2 · Tạm được"
+
+#: apps/ratings/forms.py
+msgid "3 · Good"
+msgstr "3 · Tốt"
+
+#: apps/ratings/forms.py
+msgid "4 · Very good"
+msgstr "4 · Rất tốt"
+
+#: apps/ratings/forms.py
+msgid "5 · Excellent"
+msgstr "5 · Xuất sắc"
+
+#: apps/ratings/forms.py
+msgid "Your rating"
+msgstr "Đánh giá của bạn"
+
+#: apps/ratings/forms.py
+msgid "Your review (optional)"
+msgstr "Nhận xét của bạn (không bắt buộc)"
+
+#: apps/ratings/forms.py
+msgid "Say what it was like to volunteer here. Plain text only; no links."
+msgstr "Hãy nói về trải nghiệm tình nguyện tại đây. Chỉ dùng văn bản thuần; không có liên kết."
+
+#: apps/ratings/forms.py
+msgid "No answer"
+msgstr "Không có câu trả lời"
+
+#: apps/ratings/forms.py
+msgid "Reviews are plain text. Please leave out web links."
+msgstr "Nhận xét là văn bản thuần. Hãy bỏ các liên kết web."
+
+#: apps/ratings/forms.py
+msgid "Do you approve of how this person coordinates?"
+msgstr "Bạn có tán thành cách người này điều phối không?"
+
+#: apps/ratings/forms.py
+msgid "I approve"
+msgstr "Tôi tán thành"
+
+#: apps/ratings/forms.py
+msgid "I do not approve"
+msgstr "Tôi không tán thành"
+
+#: apps/ratings/forms.py
+msgid "A private note (optional)"
+msgstr "Ghi chú riêng (không bắt buộc)"
+
+#: apps/ratings/forms.py
+msgid "Only this person and the owners and admins of the nonprofit can read it, and it is shown without your name."
+msgstr "Chỉ người này và chủ sở hữu, quản trị viên của tổ chức phi lợi nhuận mới đọc được, và nội dung hiển thị không kèm tên bạn."
+
+#: apps/ratings/forms.py
+msgid "What is wrong with it?"
+msgstr "Điều gì không ổn?"
+
+#: apps/ratings/forms.py
+msgid "More detail (optional)"
+msgstr "Chi tiết thêm (không bắt buộc)"
+
+#: apps/ratings/forms.py
+msgid "Your public reply"
+msgstr "Phản hồi công khai của bạn"
+
+#: apps/ratings/forms.py
+msgid "One reply per review. Everyone can read it, and you cannot change it later."
+msgstr "Mỗi đánh giá chỉ có một phản hồi. Mọi người đều đọc được, và bạn không thể thay đổi sau đó."
+
+#: apps/ratings/forms.py
+msgid "Skills"
+msgstr "Kỹ năng"
+
+#: apps/ratings/forms.py
+msgid "Choose what you saw them do well."
+msgstr "Hãy chọn điều bạn thấy họ làm tốt."
+
+#: apps/ratings/forms.py
+msgid "A recommendation (optional)"
+msgstr "Một giới thiệu (không bắt buộc)"
+
+#: apps/ratings/forms.py
+msgid "A few honest sentences, in your own words."
+msgstr "Vài câu trung thực, bằng lời của bạn."
+
+#: apps/ratings/models.py
+msgid "Impact"
+msgstr "Tác động"
+
+#: apps/ratings/models.py
+msgid "Organisation"
+msgstr "Tổ chức"
+
+#: apps/ratings/models.py
+msgid "Safety"
+msgstr "An toàn"
+
+#: apps/ratings/models.py
+msgid "Coordinators"
+msgstr "Điều phối viên"
+
+#: apps/ratings/models.py
+msgid "Published"
+msgstr "Đã công bố"
+
+#: apps/ratings/models.py
+msgid "Hidden by our team"
+msgstr "Đã bị nhóm của chúng tôi ẩn"
+
+#: apps/ratings/models.py
+msgid "It is not accurate"
+msgstr "Nội dung không chính xác"
+
+#: apps/ratings/models.py
+msgid "It is abusive or hateful"
+msgstr "Nội dung lăng mạ hoặc thù ghét"
+
+#: apps/ratings/models.py
+msgid "It shares private information"
+msgstr "Nội dung chia sẻ thông tin riêng tư"
+
+#: apps/ratings/models.py
+msgid "Something else"
+msgstr "Lý do khác"
+
+#: apps/ratings/models.py
+msgid "Waiting for the volunteer"
+msgstr "Đang chờ tình nguyện viên"
+
+#: apps/ratings/models.py
+msgid "Accepted"
+msgstr "Đã chấp nhận"
+
+#: apps/ratings/models.py
+msgid "Declined"
+msgstr "Đã từ chối"
+
+#: apps/ratings/models.py
+msgid "Rating"
+msgstr "Đánh giá"
+
+#: apps/ratings/models.py
+msgid "Red flag"
+msgstr "Cờ cảnh báo"
+
+#: apps/ratings/models.py
+msgid "Staff kept it"
+msgstr "Nhân viên đã giữ lại"
+
+#: apps/ratings/models.py
+msgid "Staff removed it"
+msgstr "Nhân viên đã xóa"
+
+#: apps/ratings/recordforms.py
+msgid "Not applicable"
+msgstr "Không áp dụng"
+
+#: apps/ratings/recordforms.py
+msgid "Reason"
+msgstr "Lý do"
+
+#: apps/ratings/recordforms.py
+msgid "Choose a reason"
+msgstr "Chọn một lý do"
+
+#: apps/ratings/recording.py
+msgid "You cannot change or take back a record about yourself."
+msgstr "Bạn không thể thay đổi hoặc thu hồi bản ghi về chính mình."
+
+#: apps/ratings/recording.py
+msgid "Only the person who wrote this, or an owner or admin, can change or take it back."
+msgstr "Chỉ người viết này, hoặc chủ sở hữu hay quản trị viên, mới có thể thay đổi hoặc thu hồi."
+
+#: apps/ratings/recording.py
+msgid "Only owners, admins and coordinators of an approved nonprofit can do this."
+msgstr "Chỉ chủ sở hữu, quản trị viên và điều phối viên của một tổ chức phi lợi nhuận đã được duyệt mới làm được việc này."
+
+#: apps/ratings/recording.py
+msgid "You cannot rate or flag yourself."
+msgstr "Bạn không thể đánh giá hoặc gắn cờ chính mình."
+
+#: apps/ratings/recording.py
+msgid "Nothing can be recorded about this person."
+msgstr "Không thể ghi nhận gì về người này."
+
+#: apps/ratings/recording.py
+msgid "The volunteer asked staff to review this, so it can no longer be changed. You can still take it back."
+msgstr "Tình nguyện viên đã yêu cầu nhân viên rà soát việc này, nên nó không còn thay đổi được. Bạn vẫn có thể thu hồi."
+
+#: apps/ratings/recording.py
+msgid "Rate the categories on the list."
+msgstr "Hãy đánh giá các mục trong danh sách."
+
+#: apps/ratings/recording.py
+msgid "Choose a mark from 1 to 5."
+msgstr "Hãy chọn một điểm từ 1 đến 5."
+
+#: apps/ratings/recording.py
+msgid "Rate at least %(count)d of the %(total)d categories."
+msgstr "Hãy đánh giá ít nhất %(count)d trên %(total)d mục."
+
+#: apps/ratings/recording.py
+msgid "You can rate people who have verified hours with your nonprofit."
+msgstr "Bạn chỉ có thể đánh giá những người có giờ đã xác minh với tổ chức của bạn."
+
+#: apps/ratings/recording.py
+msgid "This nonprofit already rated this volunteer. Open the rating to change it."
+msgstr "Tổ chức phi lợi nhuận này đã đánh giá tình nguyện viên này. Hãy mở đánh giá để thay đổi."
+
+#: apps/ratings/recording.py
+msgid "Choose a reason from the list."
+msgstr "Hãy chọn một lý do trong danh sách."
+
+#: apps/ratings/recording.py
+msgid "You can raise a red flag about people on your volunteer list: those who signed up for one of your days or have verified hours with you."
+msgstr "Bạn có thể gắn cờ cảnh báo về những người trong danh sách tình nguyện viên của bạn: những người đã đăng ký một ngày của bạn hoặc có giờ đã xác minh với bạn."
+
+#: apps/ratings/recording.py
+msgid "Your nonprofit already has a red flag with this reason for this person. Change that one instead."
+msgstr "Tổ chức phi lợi nhuận của bạn đã có một cờ cảnh báo với lý do này cho người này. Hãy thay đổi cờ đó thay vì tạo mới."
+
+#: apps/ratings/recordviews.py
+msgid "Saved. The volunteer is told and can read it and answer."
+msgstr "Đã lưu. Tình nguyện viên được thông báo và có thể đọc và trả lời."
+
+#: apps/ratings/recordviews.py
+msgid "The volunteer asked staff to review this, so it can no longer be changed."
+msgstr "Tình nguyện viên đã yêu cầu nhân viên rà soát việc này, nên nó không còn thay đổi được."
+
+#: apps/ratings/recordviews.py
+msgid "Saved. The volunteer is told."
+msgstr "Đã lưu. Tình nguyện viên đã được thông báo."
+
+#: apps/ratings/recordviews.py
+msgid "It is taken back."
+msgstr "Đã thu hồi."
+
+#: apps/ratings/services.py
+msgid "A volunteer"
+msgstr "Một tình nguyện viên"
+
+#: apps/ratings/services.py
+msgid "Only approved nonprofits can be reviewed."
+msgstr "Chỉ các tổ chức phi lợi nhuận đã được duyệt mới có thể được đánh giá."
+
+#: apps/ratings/services.py
+msgid "You are on this nonprofit's team, so you cannot review it or rate its coordinators."
+msgstr "Bạn thuộc đội ngũ của tổ chức phi lợi nhuận này, nên bạn không thể đánh giá tổ chức hay chấm điểm các điều phối viên của tổ chức."
+
+#: apps/ratings/services.py
+msgid "Only people with verified hours here can review this nonprofit, so every review comes from someone who was there."
+msgstr "Chỉ những người có giờ đã xác minh tại đây mới có thể đánh giá tổ chức phi lợi nhuận này, để mỗi đánh giá đều đến từ người đã có mặt."
+
+#: apps/ratings/services.py
+msgid "You cannot report your own review."
+msgstr "Bạn không thể báo cáo đánh giá của chính mình."
+
+#: apps/ratings/services.py
+msgid "This review is not shown."
+msgstr "Đánh giá này không được hiển thị."
+
+#: apps/ratings/services.py
+msgid "Choose a reason."
+msgstr "Hãy chọn một lý do."
+
+#: apps/ratings/services.py
+msgid "This review belongs to another organization."
+msgstr "Đánh giá này thuộc về một tổ chức khác."
+
+#: apps/ratings/services.py
+msgid "Only owners and admins can reply in public."
+msgstr "Chỉ chủ sở hữu và quản trị viên mới có thể phản hồi công khai."
+
+#: apps/ratings/services.py
+msgid "This review is hidden."
+msgstr "Đánh giá này đã bị ẩn."
+
+#: apps/ratings/services.py
+msgid "You already replied to this review. A reply cannot be changed."
+msgstr "Bạn đã phản hồi đánh giá này. Phản hồi không thể thay đổi."
+
+#: apps/ratings/services.py
+msgid "Write your reply first."
+msgstr "Hãy viết phản hồi của bạn trước."
+
+#: apps/ratings/services.py
+msgid "You can rate only people who verified your hours here."
+msgstr "Bạn chỉ có thể đánh giá những người đã xác minh giờ của bạn tại đây."
+
+#: apps/ratings/team.py
+msgid "Your endorsement is taken back."
+msgstr "Chứng thực của bạn đã được thu hồi."
+
+#: apps/ratings/team.py
+msgid "Sent. It shows on their profile only if they accept it."
+msgstr "Đã gửi. Chứng thực chỉ hiển thị trên hồ sơ của họ nếu họ chấp nhận."
+
+#: apps/ratings/team.py
+msgid "Your reply is public."
+msgstr "Phản hồi của bạn là công khai."
+
+#: apps/ratings/templates/ratings/_endorsement.html
+msgid "Accept it for my profile"
+msgstr "Chấp nhận cho hồ sơ của tôi"
+
+#: apps/ratings/templates/ratings/_endorsement.html
+msgid "Show it again"
+msgstr "Hiển thị lại"
+
+#: apps/ratings/templates/ratings/_endorsement.html
+msgid "Hide it"
+msgstr "Ẩn đi"
+
+#: apps/ratings/templates/ratings/_endorsement.html
+msgid "%(name)s, %(role)s at %(org)s"
+msgstr "%(name)s, %(role)s tại %(org)s"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "Reviews"
+msgstr "Đánh giá"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "of volunteers who rated approve of the coordinators here."
+msgstr "của các tình nguyện viên đã đánh giá tán thành các điều phối viên tại đây."
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "All reviews"
+msgstr "Tất cả đánh giá"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "Write a review"
+msgstr "Viết đánh giá"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "No reviews yet"
+msgstr "Chưa có đánh giá nào"
+
+#: apps/ratings/templates/ratings/_org_section.html
+msgid "Only people with verified hours here can review this nonprofit. Be the first once your hours are verified."
+msgstr "Chỉ những người có giờ đã xác minh tại đây mới có thể đánh giá tổ chức phi lợi nhuận này. Hãy là người đầu tiên khi giờ của bạn được xác minh."
+
+#: apps/ratings/templates/ratings/_profile_endorsements.html
+msgid "Endorsements"
+msgstr "Chứng thực"
+
+#: apps/ratings/templates/ratings/_profile_endorsements.html
+msgid "Endorsements are waiting for you to accept or hide them."
+msgstr "Có chứng thực đang chờ bạn chấp nhận hoặc ẩn đi."
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Your answer"
+msgstr "Câu trả lời của bạn"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Save my answer"
+msgstr "Lưu câu trả lời của tôi"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Think it is wrong or unfair? Better Volunteer staff can review it. They read the record and your answer, so write your answer first."
+msgstr "Bạn cho rằng việc này sai hoặc không công bằng? Nhân viên Better Volunteer có thể rà soát. Họ đọc bản ghi và câu trả lời của bạn, nên hãy viết câu trả lời trước."
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Ask staff to review this"
+msgstr "Yêu cầu nhân viên rà soát việc này"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Staff are reviewing this. You will get a notice when they decide."
+msgstr "Nhân viên đang rà soát việc này. Bạn sẽ nhận được thông báo khi họ quyết định."
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Staff reviewed this and kept it."
+msgstr "Nhân viên đã rà soát và giữ lại."
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "recorded %(date)s"
+msgstr "đã ghi %(date)s"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "changed %(date)s"
+msgstr "đã thay đổi %(date)s"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "This red flag disappears on %(date)s."
+msgstr "Cờ cảnh báo này sẽ biến mất vào %(date)s."
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Overall %(overall)s out of 5"
+msgstr "Tổng thể %(overall)s trên 5"
+
+#: apps/ratings/templates/ratings/_record_mine.html
+msgid "Up to %(limit)s characters. The owners, admins and coordinators of that nonprofit can read it. Leave it empty to remove your answer."
+msgstr "Tối đa %(limit)s ký tự. Chủ sở hữu, quản trị viên và điều phối viên của tổ chức đó có thể đọc. Để trống để xóa câu trả lời của bạn."
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "The volunteer's answer"
+msgstr "Câu trả lời của tình nguyện viên"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "The volunteer asked Better Volunteer staff to review this. Staff will decide."
+msgstr "Tình nguyện viên đã yêu cầu nhân viên Better Volunteer rà soát việc này. Nhân viên sẽ quyết định."
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "Change the reason"
+msgstr "Đổi lý do"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "Change the rating"
+msgstr "Đổi đánh giá"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "Take it back"
+msgstr "Thu hồi"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "by %(name)s"
+msgstr "bởi %(name)s"
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "It disappears on %(date)s."
+msgstr "Nó biến mất vào %(date)s."
+
+#: apps/ratings/templates/ratings/_record_team.html
+msgid "Volunteer"
+msgstr "Tình nguyện viên"
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "Who will see this"
+msgstr "Ai sẽ thấy điều này"
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "The volunteer. They read it first, may answer it, and may ask Better Volunteer staff to review it."
+msgstr "Tình nguyện viên. Họ đọc trước, có thể trả lời, và có thể yêu cầu nhân viên Better Volunteer rà soát."
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "The owners, admins and coordinators of your nonprofit."
+msgstr "Chủ sở hữu, quản trị viên và điều phối viên của tổ chức bạn."
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "Better Volunteer staff, only if the volunteer asks them to review it."
+msgstr "Nhân viên Better Volunteer, chỉ khi tình nguyện viên yêu cầu họ rà soát."
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "Nobody else: not other nonprofits, not businesses or employers, not other members, and never the public."
+msgstr "Không ai khác: không phải các tổ chức phi lợi nhuận khác, không phải doanh nghiệp hay nhà tuyển dụng, không phải thành viên khác, và không bao giờ là công chúng."
+
+#: apps/ratings/templates/ratings/_record_who.html
+msgid "A red flag disappears by itself %(total)s month after it is posted."
+msgid_plural "A red flag disappears by itself %(total)s months after it is posted."
+msgstr[0] "Một cờ cảnh báo tự biến mất sau %(total)s tháng kể từ khi được đăng."
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "Verified volunteer"
+msgstr "Tình nguyện viên đã xác minh"
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "This is your review. Change or withdraw it."
+msgstr "Đây là đánh giá của bạn. Hãy thay đổi hoặc rút lại."
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "Report this review"
+msgstr "Báo cáo đánh giá này"
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "Send report"
+msgstr "Gửi báo cáo"
+
+#: apps/ratings/templates/ratings/_review.html
+msgid "Reply from %(name)s"
+msgstr "Phản hồi từ %(name)s"
+
+#: apps/ratings/templates/ratings/_stars.html
+msgid "%(mark)s out of 5 stars"
+msgstr "%(mark)s trên 5 sao"
+
+#: apps/ratings/templates/ratings/_tabs.html
+msgid "Volunteer pages"
+msgstr "Trang tình nguyện viên"
+
+#: apps/ratings/templates/ratings/_tabs.html
+msgid "Volunteer list"
+msgstr "Danh sách tình nguyện viên"
+
+#: apps/ratings/templates/ratings/_tabs.html
+msgid "Reviews and ratings"
+msgstr "Đánh giá và nhận xét"
+
+#: apps/ratings/templates/ratings/_tabs.html
+msgid "Ratings and red flags"
+msgstr "Đánh giá và cờ cảnh báo"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "From nonprofits"
+msgstr "Từ các tổ chức phi lợi nhuận"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "A nonprofit you volunteered with may rate you or record a red flag. Only you and that nonprofit's owners, admins and coordinators can read it. You can answer each one, and you can ask Better Volunteer staff to review it."
+msgstr "Một tổ chức phi lợi nhuận mà bạn đã tình nguyện cùng có thể đánh giá bạn hoặc ghi cờ cảnh báo. Chỉ bạn và chủ sở hữu, quản trị viên và điều phối viên của tổ chức đó mới đọc được. Bạn có thể trả lời từng mục, và có thể yêu cầu nhân viên Better Volunteer rà soát."
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "What was recorded about you"
+msgstr "Những gì đã được ghi nhận về bạn"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "What each mark means"
+msgstr "Ý nghĩa của từng điểm"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "Nothing recorded about you"
+msgstr "Chưa có ghi nhận nào về bạn"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "If a nonprofit rates you or records a red flag, you read it here first, and you can answer it."
+msgstr "Nếu một tổ chức phi lợi nhuận đánh giá bạn hoặc ghi cờ cảnh báo, bạn sẽ đọc tại đây trước, và bạn có thể trả lời."
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "Removed after your request"
+msgstr "Đã xóa theo yêu cầu của bạn"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "Staff removed these. Nobody can read them now."
+msgstr "Nhân viên đã xóa các mục này. Hiện không ai đọc được."
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "Back to reviews and endorsements"
+msgstr "Quay lại đánh giá và chứng thực"
+
+#: apps/ratings/templates/ratings/about_me.html
+msgid "removed %(date)s"
+msgstr "đã xóa %(date)s"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Endorse"
+msgstr "Chứng thực"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Say what you saw them do well. It shows on their profile only if they accept it, and if you change it later they are asked again."
+msgstr "Hãy nói về điều bạn thấy họ làm tốt. Chỉ hiển thị trên hồ sơ của họ nếu họ chấp nhận, và nếu bạn đổi sau này họ sẽ được hỏi lại."
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Your endorsement:"
+msgstr "Chứng thực của bạn:"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Send endorsement"
+msgstr "Gửi chứng thực"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Take back my endorsement"
+msgstr "Thu hồi chứng thực của tôi"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Only owners, admins and coordinators of an approved nonprofit can endorse volunteers."
+msgstr "Chỉ chủ sở hữu, quản trị viên và điều phối viên của một tổ chức phi lợi nhuận đã được duyệt mới có thể chứng thực tình nguyện viên."
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Back to volunteers"
+msgstr "Quay lại tình nguyện viên"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "Endorse %(name)s"
+msgstr "Chứng thực %(name)s"
+
+#: apps/ratings/templates/ratings/endorse.html
+msgid "this volunteer"
+msgstr "tình nguyện viên này"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "What volunteers with verified hours say about your nonprofit, and how they rate your coordinators in private."
+msgstr "Điều các tình nguyện viên có giờ đã xác minh nói về tổ chức của bạn, và cách họ đánh giá các điều phối viên một cách riêng tư."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Reply in public"
+msgstr "Phản hồi công khai"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Volunteers with verified hours can review you once their hours are verified. Verify hours promptly so they can."
+msgstr "Tình nguyện viên có giờ đã xác minh có thể đánh giá bạn sau khi giờ của họ được xác minh. Hãy xác minh giờ kịp thời để họ có thể làm vậy."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Verify hours"
+msgstr "Xác minh giờ"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Private ratings of coordinators"
+msgstr "Đánh giá riêng về điều phối viên"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Volunteers rate the coordinators who verified their hours. Notes are shown without a volunteer's name."
+msgstr "Tình nguyện viên đánh giá các điều phối viên đã xác minh giờ của họ. Ghi chú được hiển thị không kèm tên tình nguyện viên."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "The public sees only the share of approvals:"
+msgstr "Công chúng chỉ thấy tỷ lệ tán thành:"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "The public sees only a share of approvals, and only once enough volunteers have rated."
+msgstr "Công chúng chỉ thấy một tỷ lệ tán thành, và chỉ khi đã có đủ tình nguyện viên đánh giá."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Only owners, admins and coordinators can read ratings."
+msgstr "Chỉ chủ sở hữu, quản trị viên và điều phối viên mới đọc được đánh giá."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "You see ratings about you only."
+msgstr "Bạn chỉ thấy các đánh giá về chính bạn."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "approve"
+msgstr "tán thành"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Ratings"
+msgstr "Đánh giá"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "No ratings yet"
+msgstr "Chưa có đánh giá nào"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "When a volunteer rates the coordinator who verified their hours, it appears here, privately."
+msgstr "Khi một tình nguyện viên đánh giá điều phối viên đã xác minh giờ của họ, đánh giá sẽ xuất hiện tại đây, một cách riêng tư."
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "Reply to %(name)s"
+msgstr "Trả lời %(name)s"
+
+#: apps/ratings/templates/ratings/feedback.html
+msgid "A team member"
+msgstr "Một thành viên trong đội"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Reviews and endorsements"
+msgstr "Đánh giá và chứng thực"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Coordinators can endorse your skills and write a recommendation. You decide what shows on your profile: nothing appears until you accept it."
+msgstr "Điều phối viên có thể chứng thực kỹ năng của bạn và viết một giới thiệu. Bạn quyết định điều gì hiển thị trên hồ sơ: không có gì xuất hiện cho đến khi bạn chấp nhận."
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Nonprofits you volunteered with may rate you or record a red flag. Only you and that nonprofit's owners, admins and coordinators can see it."
+msgstr "Các tổ chức phi lợi nhuận bạn từng tình nguyện cùng có thể đánh giá bạn hoặc ghi cờ cảnh báo. Chỉ bạn và chủ sở hữu, quản trị viên và điều phối viên của tổ chức đó mới thấy."
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Read what they recorded and answer it"
+msgstr "Đọc những gì họ đã ghi nhận và trả lời"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Waiting for you"
+msgstr "Đang chờ bạn"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Only you can see these until you accept them."
+msgstr "Chỉ bạn thấy các mục này cho đến khi bạn chấp nhận."
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "On your profile"
+msgstr "Trên hồ sơ của bạn"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "No endorsements yet"
+msgstr "Chưa có chứng thực nào"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "When a coordinator endorses you and you accept it, it shows on your profile, if your profile is public."
+msgstr "Khi một điều phối viên chứng thực bạn và bạn chấp nhận, chứng thực sẽ hiển thị trên hồ sơ của bạn, nếu hồ sơ của bạn công khai."
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "My profile"
+msgstr "Hồ sơ của tôi"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Hidden"
+msgstr "Đã ẩn"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "You hid these. Nobody else sees them."
+msgstr "Bạn đã ẩn các mục này. Không ai khác thấy chúng."
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Review a nonprofit"
+msgstr "Đánh giá một tổ chức phi lợi nhuận"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Change my review"
+msgstr "Thay đổi đánh giá của tôi"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Nothing to review yet"
+msgstr "Chưa có gì để đánh giá"
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "Once a nonprofit verifies your hours, you can review it here."
+msgstr "Khi một tổ chức phi lợi nhuận xác nhận giờ tình nguyện của bạn, bạn có thể đánh giá tại đây."
+
+#: apps/ratings/templates/ratings/mine.html
+msgid "My hours"
+msgstr "Giờ tình nguyện của tôi"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Choose the one reason that fits, from the fixed list. Nothing else is written down. The volunteer reads the reason, may answer it, and may ask Better Volunteer staff to review it."
+msgstr "Chọn một lý do phù hợp nhất trong danh sách cố định. Không ghi thêm nội dung nào khác. Tình nguyện viên sẽ đọc lý do, có thể trả lời, và có thể yêu cầu nhân viên Better Volunteer xem xét lại."
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Save the change"
+msgstr "Lưu thay đổi"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Raise the red flag"
+msgstr "Gửi cờ đỏ"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Back to ratings and red flags"
+msgstr "Quay lại đánh giá và cờ đỏ"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Change the red flag about %(name)s"
+msgstr "Thay đổi cờ đỏ về %(name)s"
+
+#: apps/ratings/templates/ratings/record_flag.html
+msgid "Raise a red flag about %(name)s"
+msgstr "Gửi cờ đỏ về %(name)s"
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Rate a volunteer"
+msgstr "Đánh giá một tình nguyện viên"
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Save the rating"
+msgstr "Lưu đánh giá"
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Rate %(name)s"
+msgstr "Đánh giá %(name)s"
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Mark what you saw, from 1 to 5, for at least %(needed)s of the %(total)s categories. Leave a category as Not applicable if it did not apply, for example Safety in a remote role. Describe behaviour you saw, never a personal trait. The overall is worked out from your marks."
+msgstr "Hãy chấm điểm những gì bạn đã thấy, từ 1 đến 5, cho ít nhất %(needed)s trên tổng số %(total)s tiêu chí. Chọn \"Không áp dụng\" cho tiêu chí không liên quan, ví dụ An toàn trong vai trò từ xa. Hãy mô tả hành vi bạn đã thấy, không mô tả đặc điểm cá nhân. Điểm tổng được tính từ các điểm bạn chấm."
+
+#: apps/ratings/templates/ratings/record_rate.html
+msgid "Your rating now: %(overall)s out of 5."
+msgstr "Đánh giá hiện tại của bạn: %(overall)s trên 5."
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Rate a volunteer who has verified hours with you, or raise a red flag about someone on your volunteer list. The volunteer reads each one first and may answer it."
+msgstr "Đánh giá một tình nguyện viên đã có giờ được xác nhận cùng bạn, hoặc gửi cờ đỏ về một người trong danh sách tình nguyện viên của bạn. Tình nguyện viên sẽ đọc từng mục trước và có thể trả lời."
+
+#: apps/ratings/templates/ratings/records.html
+msgid "What your team recorded"
+msgstr "Những gì nhóm của bạn đã ghi nhận"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Nothing recorded yet"
+msgstr "Chưa có gì được ghi nhận"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Ratings and red flags your team records show here, with the volunteer's answer."
+msgstr "Các đánh giá và cờ đỏ mà nhóm của bạn ghi nhận sẽ hiển thị tại đây, cùng với phản hồi của tình nguyện viên."
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Your volunteers"
+msgstr "Tình nguyện viên của bạn"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "People who signed up for one of your days or have verified hours with you. You can rate only people with verified hours."
+msgstr "Những người đã đăng ký một trong các ngày của bạn hoặc có giờ được xác nhận cùng bạn. Bạn chỉ có thể đánh giá những người có giờ đã được xác nhận."
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Open the rating"
+msgstr "Mở đánh giá"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Rate"
+msgstr "Đánh giá"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Raise a red flag"
+msgstr "Gửi cờ đỏ"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "No volunteers yet"
+msgstr "Chưa có tình nguyện viên nào"
+
+#: apps/ratings/templates/ratings/records.html
+msgid "People appear here once they sign up for a day or you verify their hours."
+msgstr "Mọi người sẽ xuất hiện tại đây khi họ đăng ký một ngày hoặc bạn xác nhận giờ của họ."
+
+#: apps/ratings/templates/ratings/records.html
+msgid "Your rating: %(overall)s out of 5"
+msgstr "Đánh giá của bạn: %(overall)s trên 5"
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "Every review comes from a volunteer whose hours this nonprofit verified. Nobody is rewarded for writing one, and negative reviews stay."
+msgstr "Mọi đánh giá đều đến từ tình nguyện viên có giờ được tổ chức phi lợi nhuận này xác nhận. Không ai được thưởng khi viết đánh giá, và các đánh giá tiêu cực vẫn được giữ lại."
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "At a glance"
+msgstr "Tổng quan"
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "What volunteers say"
+msgstr "Tình nguyện viên nói gì"
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "When a volunteer with verified hours writes a review, it appears here."
+msgstr "Khi một tình nguyện viên có giờ đã xác nhận viết đánh giá, đánh giá đó sẽ hiển thị tại đây."
+
+#: apps/ratings/templates/ratings/reviews.html
+msgid "Back to the nonprofit"
+msgstr "Quay lại tổ chức phi lợi nhuận"
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "Volunteers"
+msgstr "Tình nguyện viên"
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "People with verified hours here. Coordinators can endorse a volunteer's skills and write a recommendation; the volunteer decides whether it shows on their profile."
+msgstr "Những người có giờ đã xác nhận tại đây. Điều phối viên có thể xác nhận kỹ năng của tình nguyện viên và viết giới thiệu; tình nguyện viên quyết định có hiển thị trên hồ sơ của họ hay không."
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "Change or take back my endorsement"
+msgstr "Thay đổi hoặc rút lại xác nhận kỹ năng của tôi"
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "People appear here once you verify their hours."
+msgstr "Mọi người sẽ xuất hiện tại đây khi bạn xác nhận giờ của họ."
+
+#: apps/ratings/templates/ratings/volunteers.html
+msgid "last on %(date)s"
+msgstr "lần cuối vào %(date)s"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Review"
+msgstr "Đánh giá"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "You cannot review this nonprofit yet"
+msgstr "Bạn chưa thể đánh giá tổ chức phi lợi nhuận này"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Your first name and a Verified volunteer mark show beside your review. Nobody is rewarded for a review, and the nonprofit may answer it once."
+msgstr "Tên của bạn và dấu \"Tình nguyện viên đã xác minh\" sẽ hiển thị cạnh đánh giá. Không ai được thưởng khi viết đánh giá, và tổ chức phi lợi nhuận có thể trả lời một lần."
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Our team hid this review, so only you can see it."
+msgstr "Nhóm của chúng tôi đã ẩn đánh giá này, nên chỉ bạn có thể xem."
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Save my review"
+msgstr "Lưu đánh giá của tôi"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Withdraw my review"
+msgstr "Rút lại đánh giá của tôi"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Rate the people who verified your hours"
+msgstr "Đánh giá những người đã xác nhận giờ của bạn"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "These ratings are private. They are never shown with your name, and only the coordinator and the nonprofit's owners and admins can read them. Once enough volunteers have rated, only a share of approvals shows on the nonprofit's page."
+msgstr "Các đánh giá này được giữ riêng tư. Chúng không bao giờ hiển thị cùng tên bạn, và chỉ điều phối viên cùng chủ sở hữu và quản trị viên của tổ chức phi lợi nhuận mới được xem. Khi đã có đủ tình nguyện viên đánh giá, chỉ một tỷ lệ phê duyệt sẽ hiển thị trên trang của tổ chức phi lợi nhuận."
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Save rating"
+msgstr "Lưu đánh giá"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Read the reviews"
+msgstr "Đọc các đánh giá"
+
+#: apps/ratings/templates/ratings/write.html
+msgid "Review %(name)s"
+msgstr "Đánh giá %(name)s"
+
+#: apps/ratings/views.py
+msgid "Your review is saved."
+msgstr "Đánh giá của bạn đã được lưu."
+
+#: apps/ratings/views.py
+msgid "Your review is withdrawn."
+msgstr "Đánh giá của bạn đã được rút lại."
+
+#: apps/ratings/views.py
+msgid "Choose whether you approve."
+msgstr "Hãy chọn bạn có tán thành hay không."
+
+#: apps/ratings/views.py
+msgid "Your rating is saved. Only the nonprofit's leaders can read it."
+msgstr "Đánh giá của bạn đã được lưu. Chỉ lãnh đạo của tổ chức phi lợi nhuận mới có thể đọc."
+
+#: apps/ratings/views.py
+msgid "Thank you. Our team will read your report."
+msgstr "Cảm ơn bạn. Nhóm của chúng tôi sẽ đọc báo cáo của bạn."
+
+#: apps/ratings/views.py
+msgid "It can now show on your public profile, if your profile is public."
+msgstr "Giờ đây mục này có thể hiển thị trên hồ sơ công khai của bạn, nếu hồ sơ của bạn công khai."
+
+#: apps/ratings/views.py
+msgid "It is hidden. Nobody else sees it."
+msgstr "Mục này đã bị ẩn. Không ai khác xem được."
+
+#: data/ratings.json
+msgid "Reliable"
+msgstr "Đáng tin cậy"
+
+#: data/ratings.json
+msgid "Teamwork"
+msgstr "Làm việc nhóm"
+
+#: data/ratings.json
+msgid "Leadership"
+msgstr "Lãnh đạo"
+
+#: data/ratings.json
+msgid "Communication"
+msgstr "Giao tiếp"
+
+#: data/ratings.json
+msgid "Kindness"
+msgstr "Tử tế"
+
+#: data/ratings.json
+msgid "Problem solving"
+msgstr "Giải quyết vấn đề"
+
+#: data/ratings.json
+msgid "Teaching and mentoring"
+msgstr "Giảng dạy và hướng dẫn"
+
+#: data/ratings.json
+msgid "Event organising"
+msgstr "Tổ chức sự kiện"
+
+#: data/ratings.json
+msgid "Cooking and serving"
+msgstr "Nấu ăn và phục vụ"
+
+#: data/ratings.json
+msgid "Building and repairs"
+msgstr "Xây dựng và sửa chữa"
+
+#: data/ratings.json
+msgid "Driving and delivery"
+msgstr "Lái xe và giao hàng"
+
+#: data/ratings.json
+msgid "Office and data work"
+msgstr "Công việc văn phòng và dữ liệu"
+
+#: data/ratings.json
+msgid "Outstanding"
+msgstr "Xuất sắc"
+
+#: data/ratings.json
+msgid "Outstanding, an example for others"
+msgstr "Xuất sắc, là tấm gương cho người khác"
+
+#: data/ratings.json
+msgid "Good"
+msgstr "Tốt"
+
+#: data/ratings.json
+msgid "Good, above what the role needed"
+msgstr "Tốt, vượt mức vai trò yêu cầu"
+
+#: data/ratings.json
+msgid "Met the role"
+msgstr "Đạt yêu cầu vai trò"
+
+#: data/ratings.json
+msgid "Met what the role needed"
+msgstr "Đáp ứng những gì vai trò yêu cầu"
+
+#: data/ratings.json
+msgid "Below the role"
+msgstr "Dưới yêu cầu vai trò"
+
+#: data/ratings.json
+msgid "Below what the role needed; improvement is needed"
+msgstr "Dưới những gì vai trò yêu cầu; cần cải thiện"
+
+#: data/ratings.json
+msgid "Well below"
+msgstr "Thấp hơn nhiều"
+
+#: data/ratings.json
+msgid "Well below what the role needed; a serious concern"
+msgstr "Thấp hơn nhiều so với yêu cầu vai trò; là mối lo ngại nghiêm trọng"
+
+#: data/ratings.json
+msgid "Reliability"
+msgstr "Độ tin cậy"
+
+#: data/ratings.json
+msgid "Came when expected and did what was agreed"
+msgstr "Có mặt đúng lúc và làm đúng những việc đã thống nhất"
+
+#: data/ratings.json
+msgid "Punctuality"
+msgstr "Đúng giờ"
+
+#: data/ratings.json
+msgid "Arrived on time and came back from breaks on time"
+msgstr "Đến đúng giờ và quay lại đúng giờ sau giờ nghỉ"
+
+#: data/ratings.json
+msgid "Following directions"
+msgstr "Tuân thủ chỉ dẫn"
+
+#: data/ratings.json
+msgid "Followed the plan, the site rules and the coordinator's instructions"
+msgstr "Tuân theo kế hoạch, quy định tại địa điểm và chỉ dẫn của điều phối viên"
+
+#: data/ratings.json
+msgid "Effort and care"
+msgstr "Nỗ lực và cẩn thận"
+
+#: data/ratings.json
+msgid "Worked with care and finished the tasks given"
+msgstr "Làm việc cẩn thận và hoàn thành các việc được giao"
+
+#: data/ratings.json
+msgid "Quality of work"
+msgstr "Chất lượng công việc"
+
+#: data/ratings.json
+msgid "The result met the standard the task needed"
+msgstr "Kết quả đạt tiêu chuẩn mà công việc yêu cầu"
+
+#: data/ratings.json
+msgid "Worked well with other volunteers and staff"
+msgstr "Phối hợp tốt với tình nguyện viên và nhân viên khác"
+
+#: data/ratings.json
+msgid "Respect"
+msgstr "Tôn trọng"
+
+#: data/ratings.json
+msgid "Treated staff, volunteers and the people served with respect"
+msgstr "Đối xử tôn trọng với nhân viên, tình nguyện viên và những người được phục vụ"
+
+#: data/ratings.json
+msgid "Gave early notice of changes and answered messages"
+msgstr "Báo trước các thay đổi và trả lời tin nhắn kịp thời"
+
+#: data/ratings.json
+msgid "Safety awareness"
+msgstr "Ý thức an toàn"
+
+#: data/ratings.json
+msgid "Followed safety rules and reported risks"
+msgstr "Tuân thủ quy định an toàn và báo cáo rủi ro"
+
+#: data/ratings.json
+msgid "Initiative and adaptability"
+msgstr "Chủ động và thích ứng"
+
+#: data/ratings.json
+msgid "Offered help and coped with change"
+msgstr "Chủ động giúp đỡ và thích nghi với thay đổi"
+
+#: data/ratings.json
+msgid "Serious"
+msgstr "Nghiêm trọng"
+
+#: data/ratings.json
+msgid "Conduct with people"
+msgstr "Hành vi đối với con người"
+
+#: data/ratings.json
+msgid "Breach of trust"
+msgstr "Vi phạm niềm tin"
+
+#: data/ratings.json
+msgid "Coaching"
+msgstr "Huấn luyện"
+
+#: data/ratings.json
+msgid "Child abuse or neglect"
+msgstr "Ngược đãi hoặc bỏ mặc trẻ em"
+
+#: data/ratings.json
+msgid "Abuse of an older or vulnerable person"
+msgstr "Lạm dụng người cao tuổi hoặc người dễ bị tổn thương"
+
+#: data/ratings.json
+msgid "Sexual abuse or sexual assault"
+msgstr "Lạm dụng tình dục hoặc tấn công tình dục"
+
+#: data/ratings.json
+msgid "Rape"
+msgstr "Hiếp dâm"
+
+#: data/ratings.json
+msgid "Physical assault or a credible threat of violence"
+msgstr "Hành hung thể xác hoặc đe dọa bạo lực đáng tin cậy"
+
+#: data/ratings.json
+msgid "Any other serious or illegal act"
+msgstr "Bất kỳ hành vi nghiêm trọng hoặc bất hợp pháp nào khác"
+
+#: data/ratings.json
+msgid "Inappropriate behaviour with a child that is not abuse"
+msgstr "Hành vi không phù hợp với trẻ em nhưng không phải là lạm dụng"
+
+#: data/ratings.json
+msgid "Harassment, bullying, discrimination or hateful conduct towards a person"
+msgstr "Quấy rối, bắt nạt, phân biệt đối xử hoặc hành vi thù ghét đối với một người"
+
+#: data/ratings.json
+msgid "Dishonesty about hours, identity, credentials or skills"
+msgstr "Gian dối về giờ tình nguyện, danh tính, bằng cấp hoặc kỹ năng"
+
+#: data/ratings.json
+msgid "Theft or misuse of a nonprofit's money, property or data"
+msgstr "Trộm cắp hoặc lạm dụng tiền, tài sản hoặc dữ liệu của tổ chức phi lợi nhuận"
+
+#: data/ratings.json
+msgid "Ignoring a safety rule so that others are at risk"
+msgstr "Phớt lờ quy định an toàn khiến người khác gặp rủi ro"
+
+#: data/ratings.json
+msgid "Working under the influence of alcohol or drugs"
+msgstr "Làm việc khi đang chịu ảnh hưởng của rượu bia hoặc ma túy"
+
+#: data/ratings.json
+msgid "Sharing private information or photos of the people served without permission"
+msgstr "Chia sẻ thông tin hoặc ảnh riêng tư của người được phục vụ mà không được phép"
+
+#: data/ratings.json
+msgid "Asking the people served for money, favours or contact"
+msgstr "Yêu cầu người được phục vụ đưa tiền, ưu ái hoặc liên lạc riêng"
+
+#: data/ratings.json
+msgid "Repeated lateness"
+msgstr "Thường xuyên đi muộn"
+
+#: data/ratings.json
+msgid "A no-show without notice"
+msgstr "Vắng mặt không báo trước"
+
+#: data/ratings.json
+msgid "Leaving early without telling anyone"
+msgstr "Về sớm mà không báo cho ai"
+
+#: data/ratings.json
+msgid "Not following a coordinator's reasonable instructions"
+msgstr "Không làm theo chỉ dẫn hợp lý của điều phối viên"
+
+#: data/ratings.json
+msgid "Low effort or lack of care for the task"
+msgstr "Nỗ lực thấp hoặc thiếu cẩn trọng với công việc"
+
+#: data/ratings.json
+msgid "Discourteous or unprofessional communication that is not harassment"
+msgstr "Giao tiếp thiếu lịch sự hoặc thiếu chuyên nghiệp nhưng không phải quấy rối"
+
+#: data/ratings.json
+msgid "If a reason in the Serious group applies and this may be a crime, report it to the police now. Better Volunteer does not report anything for you."
+msgstr "Nếu một lý do thuộc nhóm Nghiêm trọng áp dụng và đây có thể là tội phạm, hãy báo cảnh sát ngay. Better Volunteer không báo cáo thay bạn."

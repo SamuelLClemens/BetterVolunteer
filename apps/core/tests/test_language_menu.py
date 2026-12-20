@@ -1,4 +1,4 @@
-"""The ten-language menu (owner, 2026-12-17): every language behind the flag, the market's own first, each with its flag or the globe; a page in a draft language says it is a machine translation (owner, 2026-11-19); nothing about search or a visitor's first language changes."""
+"""The fifteen-language menu (ten on 2026-12-17, five more in BV-LANG2, 2026-12-20) (owner, 2026-12-17): every language behind the flag, the market's own first, each with its flag or the globe; a page in a draft language says it is a machine translation (owner, 2026-11-19); nothing about search or a visitor's first language changes."""
 
 import re
 
@@ -47,6 +47,11 @@ def test_every_language_has_its_flag_and_arabic_the_globe(client):
         "de": "de",
         "zh-hans": "cn",
         "hi": "in",
+        "vi": "vn",
+        "tl": "ph",
+        "ko": "kr",
+        "uk": "ua",
+        "am": "et",
     }
     empty = render_to_string("core/_flag.html", {"name": "no-such-flag"})
     drawings = {
@@ -57,7 +62,7 @@ def test_every_language_has_its_flag_and_arabic_the_globe(client):
     menu = re.search(
         r'<ul class="lang-list".*?</ul>', client.get("/en/").content.decode(), re.S
     ).group(0)
-    assert menu.count('class="flag"') == 9 and menu.count('class="icon"') == 1
+    assert menu.count('class="flag"') == 14 and menu.count('class="icon"') == 1
 
 
 def test_the_menu_says_which_languages_a_person_has_checked(client, monkeypatch):

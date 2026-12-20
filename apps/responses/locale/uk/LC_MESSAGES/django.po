@@ -1,0 +1,134 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/responses/kinds.py
+msgid "Volunteers waiting for an answer"
+msgstr "Волонтери чекають на відповідь"
+
+#: apps/responses/kinds.py
+msgid "For a nonprofit's owners, admins and coordinators: when a sign-up or role request has waited several days with no answer."
+msgstr "Для власників, адміністраторів і координаторів організації: коли запис або запит на роль чекає кілька днів без відповіді."
+
+#: apps/responses/kinds.py
+msgid "%(count)d volunteer is waiting for an answer from %(org)s"
+msgid_plural "%(count)d volunteers are waiting for an answer from %(org)s"
+msgstr[0] "%(count)d волонтер чекає на відповідь від %(org)s"
+msgstr[1] "%(count)d волонтери чекають на відповідь від %(org)s"
+msgstr[2] "%(count)d волонтерів чекають на відповідь від %(org)s"
+
+#: apps/responses/kinds.py
+msgid "One request has waited %(days)d days or more. Open the inbox to approve, decline or mark it seen."
+msgid_plural "%(count)d requests have waited %(days)d days or more. Open the inbox to approve, decline or mark them seen."
+msgstr[0] "Один запит чекає відповіді %(days)d днів або довше. Відкрийте вхідні, щоб схвалити, відхилити або позначити його як переглянутий."
+msgstr[1] "%(count)d запити чекають відповіді %(days)d днів або довше. Відкрийте вхідні, щоб схвалити, відхилити або позначити їх як переглянуті."
+msgstr[2] "%(count)d запитів чекають відповіді %(days)d днів або довше. Відкрийте вхідні, щоб схвалити, відхилити або позначити їх як переглянуті."
+
+#: apps/responses/services.py
+msgid "Your role cannot answer requests."
+msgstr "Ваша роль не дозволяє відповідати на запити."
+
+#: apps/responses/services.py
+msgid "Approve or decline a role request on the day's page."
+msgstr "Схваліть або відхиліть запит на роль на сторінці дня."
+
+#: apps/responses/services.py
+msgid "less than an hour"
+msgstr "менше години"
+
+#: apps/responses/services.py
+msgid "Usually replies within %(time)s"
+msgstr "Зазвичай відповідає протягом %(time)s"
+
+#: apps/responses/services.py
+msgid "Usually replies in more than %(time)s"
+msgstr "Зазвичай відповідає довше ніж за %(time)s"
+
+#: apps/responses/services.py
+msgid "%(count)d hour"
+msgid_plural "%(count)d hours"
+msgstr[0] "%(count)d година"
+msgstr[1] "%(count)d години"
+msgstr[2] "%(count)d годин"
+
+#: apps/responses/services.py
+msgid "%(count)d day"
+msgid_plural "%(count)d days"
+msgstr[0] "%(count)d день"
+msgstr[1] "%(count)d дні"
+msgstr[2] "%(count)d днів"
+
+#: apps/responses/templates/responses/_badge.html
+msgid "Replies"
+msgstr "Відповіді"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Inbox"
+msgstr "Вхідні"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Your reply time"
+msgstr "Ваш час відповіді"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Waiting for an answer"
+msgstr "Очікує відповіді"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Asked for a role on"
+msgstr "Запит на роль від"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Signed up for"
+msgstr "Записався на"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Overdue"
+msgstr "Прострочено"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Approve or decline"
+msgstr "Схвалити або відхилити"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Mark as seen"
+msgstr "Позначити як переглянуте"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Nothing is waiting"
+msgstr "Нічого не очікує"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Every sign-up and request has an answer. New ones appear here."
+msgstr "На кожен запис і запит є відповідь. Нові з'являтимуться тут."
+
+#: apps/responses/templates/responses/inbox.html
+msgid "New sign-ups and role requests that no one has answered. After %(days)s days the team's owners, admins and coordinators get a reminder. Only your team can see this page."
+msgstr "Нові записи та запити на ролі, на які ніхто не відповів. Через %(days)s днів власники, адміністратори та координатори команди отримають нагадування. Цю сторінку бачить лише ваша команда."
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Typical wait for an answer: %(time)s (the middle of %(count)s answers in the last %(days)s days)."
+msgstr "Типовий час очікування відповіді: %(time)s (медіана %(count)s відповідей за останні %(days)s днів)."
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Shown from %(min)s answers in the last %(days)s days. Answers so far: %(answers)s."
+msgstr "Показується від %(min)s відповідей за останні %(days)s днів. Відповідей на сьогодні: %(answers)s."
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Visitors see: %(line)s"
+msgstr "Відвідувачі бачать: %(line)s"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Waiting %(time)s"
+msgstr "Очікування %(time)s"
+
+#: apps/responses/templates/responses/inbox.html
+msgid "Volunteer"
+msgstr "Волонтер"
+
+#: apps/responses/views.py
+msgid "Marked as seen."
+msgstr "Позначено як переглянуте."

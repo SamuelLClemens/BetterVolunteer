@@ -1,0 +1,660 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/quests/nextdaykind.py
+msgid "Thank you for your verified hours. Your next day is %(title)s with %(org)s on %(date)s."
+msgstr "인증된 시간에 감사드립니다. 다음 활동일은 %(date)s의 %(org)s 주관 %(title)s입니다."
+
+#: apps/quests/nextdaykind.py
+msgid "Thank you for your verified hours. A day that could be your next: %(title)s with %(org)s on %(date)s."
+msgstr "인증된 시간에 감사드립니다. 다음이 될 수 있는 활동일: %(date)s, %(org)s 주관 %(title)s."
+
+#: apps/quests/nextdaykind.py
+msgid "Your next day: %(title)s"
+msgstr "다음 활동일: %(title)s"
+
+#: apps/quests/nextdaykind.py
+msgid "Your next day"
+msgstr "다음 활동일"
+
+#: apps/quests/nextdaykind.py
+msgid "After a verified hour, at most one email every two weeks with your next volunteer day: the one you joined, or one that suits you. Turn it off here and none is made."
+msgstr "인증된 시간 이후에는 격주로 최대 한 통의 이메일로 다음 봉사 활동일을 알려 드립니다. 귀하가 참여한 활동일이거나 귀하에게 맞는 활동일입니다. 여기에서 끄시면 이메일은 발송되지 않습니다."
+
+#: apps/quests/share.py
+msgid "I just reached %(fruit)s level on Better Volunteer, one verified volunteer hour at a time."
+msgstr "Better Volunteer에서 방금 %(fruit)s 등급에 도달했습니다. 인증된 봉사 시간을 한 시간씩 쌓아 왔습니다."
+
+#: apps/quests/share.py
+msgid "My Better Volunteer level"
+msgstr "내 Better Volunteer 등급"
+
+#: apps/quests/steps.py
+msgid "Choose causes"
+msgstr "대의 선택"
+
+#: apps/quests/steps.py
+msgid "Save a search"
+msgstr "검색 저장"
+
+#: apps/quests/steps.py
+msgid "Find a day"
+msgstr "활동일 찾기"
+
+#: apps/quests/steps.py
+msgid "Open your next day"
+msgstr "다음 활동일 열기"
+
+#: apps/quests/templates/quests/_celebrate.html
+msgid "See what you unlocked"
+msgstr "열린 항목 보기"
+
+#: apps/quests/templates/quests/_celebrate.html
+msgid "You reached %(fruit)s level"
+msgstr "%(fruit)s 등급에 도달하셨습니다"
+
+#: apps/quests/templates/quests/_home_card.html
+msgid "Your quests"
+msgstr "귀하의 퀘스트"
+
+#: apps/quests/templates/quests/_home_card.html
+msgid "All my quests"
+msgstr "내 퀘스트 전체"
+
+#: apps/quests/templates/quests/_home_card.html
+msgid "First steps: %(done)s of %(total)s done."
+msgstr "첫걸음: %(total)s개 중 %(done)s개 완료."
+
+#: apps/quests/templates/quests/_milestone.html
+msgid "See the road to level 10"
+msgstr "10단계로 가는 길 보기"
+
+#: apps/quests/templates/quests/_quest.html
+msgid "Done"
+msgstr "완료"
+
+#: apps/quests/templates/quests/_quest.html
+msgid "Coming up"
+msgstr "예정"
+
+#: apps/quests/templates/quests/_quest.html
+msgid "Open now"
+msgstr "지금 열림"
+
+#: apps/quests/templates/quests/_quest.html
+msgid "To do"
+msgstr "할 일"
+
+#: apps/quests/templates/quests/_quest.html
+msgid "Opens on %(day)s"
+msgstr "%(day)s에 열림"
+
+#: apps/quests/templates/quests/_quest.html
+msgid "Open until %(day)s"
+msgstr "%(day)s까지 열림"
+
+#: apps/quests/templates/quests/_rhythm.html
+msgid "Your rhythm starts with one verified volunteer day in a month."
+msgstr "리듬은 한 달에 인증된 봉사 활동일 하루로 시작됩니다."
+
+#: apps/quests/templates/quests/_rhythm.html
+msgid "This month is covered. Thank you."
+msgstr "이번 달은 완료되었습니다. 감사합니다."
+
+#: apps/quests/templates/quests/_rhythm.html
+msgid "One verified day this month keeps it going. A quiet month is fine."
+msgstr "이번 달에 인증된 활동일 하루면 리듬이 이어집니다. 조용한 달도 괜찮습니다."
+
+#: apps/quests/templates/quests/_rhythm.html
+msgid "You have one pause month this year: if you miss a month, your rhythm keeps going."
+msgstr "올해 쉬는 달은 한 번 있습니다. 한 달을 거르더라도 리듬은 이어집니다."
+
+#: apps/quests/templates/quests/_rhythm.html
+msgid "Your pause month for this year is used."
+msgstr "올해의 쉬는 달을 이미 사용하셨습니다."
+
+#: apps/quests/templates/quests/_rhythm.html
+msgid "Monthly rhythm: %(counter)s month in a row"
+msgid_plural "Monthly rhythm: %(counter)s months in a row"
+msgstr[0] "월간 리듬: %(counter)s개월 연속"
+
+#: apps/quests/templates/quests/_road.html
+msgid "Verified hours toward the next milestone"
+msgstr "다음 이정표까지의 인증 시간"
+
+#: apps/quests/templates/quests/_road.html
+msgid "Months with a verified day toward the next milestone"
+msgstr "다음 이정표까지 인증된 활동일이 있는 달"
+
+#: apps/quests/templates/quests/_road.html
+msgid "Milestones you crossed"
+msgstr "달성한 이정표"
+
+#: apps/quests/templates/quests/_road.html
+msgid "Only verified volunteer hours move a milestone. One verified day in a month counts that month."
+msgstr "인증된 봉사 시간만 이정표를 진행시킵니다. 인증된 활동일이 있으면 그 달이 집계됩니다."
+
+#: apps/quests/templates/quests/_road.html
+msgid "%(have)s of %(need)s verified hours"
+msgstr "인증 시간 %(need)s시간 중 %(have)s시간"
+
+#: apps/quests/templates/quests/_road.html
+msgid "%(have)s of %(need)s months with a verified day"
+msgstr "인증된 활동일이 있는 %(need)s개월 중 %(have)s개월"
+
+#: apps/quests/templates/quests/causes.html
+msgid "My causes"
+msgstr "내 대의"
+
+#: apps/quests/templates/quests/causes.html
+msgid "Quests"
+msgstr "퀘스트"
+
+#: apps/quests/templates/quests/causes.html
+msgid "Choose your causes"
+msgstr "관심 분야 선택"
+
+#: apps/quests/templates/quests/causes.html
+msgid "Tick the causes you care about. Only you see this list, and you can change it at any time."
+msgstr "관심 있는 대의를 선택하세요. 이 목록은 귀하만 볼 수 있으며, 언제든지 바꿀 수 있습니다."
+
+#: apps/quests/templates/quests/causes.html
+msgid "Causes I care about"
+msgstr "관심 있는 대의"
+
+#: apps/quests/templates/quests/causes.html
+msgid "Save my causes"
+msgstr "내 대의 저장"
+
+#: apps/quests/templates/quests/causes.html
+msgid "Cancel"
+msgstr "취소"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Community goals"
+msgstr "지역 사회 목표"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Every verified volunteer hour in your metro this month fills one shared thermometer. It starts again on the 1st."
+msgstr "이번 달 귀하의 도시권에서 인증된 봉사 시간 하나하나가 공유 온도계를 채웁니다. 매월 1일에 다시 시작합니다."
+
+#: apps/quests/templates/quests/goals.html
+msgid "Together this month"
+msgstr "이번 달 함께"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Metro thermometers"
+msgstr "도시권 온도계"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Goal reached"
+msgstr "목표 달성"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Just getting started"
+msgstr "막 시작했습니다"
+
+#: apps/quests/templates/quests/goals.html
+msgid "A total appears once at least 10 volunteers have given at least 10 hours this month."
+msgstr "이번 달 최소 10명의 봉사자가 최소 10시간을 봉사하면 합계가 표시됩니다."
+
+#: apps/quests/templates/quests/goals.html
+msgid "A metro appears here once at least 10 volunteers have given at least 10 hours there in a month. Every verified hour counts towards it."
+msgstr "한 달에 최소 10명의 봉사자가 그곳에서 최소 10시간을 봉사하면 도시권이 여기에 표시됩니다. 인증된 시간은 모두 여기에 집계됩니다."
+
+#: apps/quests/templates/quests/goals.html
+msgid "Back to my quests"
+msgstr "내 퀘스트로 돌아가기"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Every verified volunteer hour in %(month)s fills one shared thermometer for its metro. It starts again on the 1st. Only verified hours count, and no person is named or ranked."
+msgstr "%(month)s의 인증된 봉사 시간 하나하나가 해당 도시권의 공유 온도계를 채웁니다. 매월 1일에 다시 시작합니다. 인증된 시간만 집계되며, 개인을 지명하거나 순위를 매기지 않습니다."
+
+#: apps/quests/templates/quests/goals.html
+msgid "%(hours)s of %(goal)s hours"
+msgstr "%(goal)s시간 중 %(hours)s시간"
+
+#: apps/quests/templates/quests/goals.html
+msgid "%(metro)s thermometer for this month"
+msgstr "%(metro)s의 이번 달 온도계"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Starts again on %(day)s"
+msgstr "%(day)s에 다시 시작합니다"
+
+#: apps/quests/templates/quests/goals.html
+msgid "Last month: %(hours)s hours"
+msgstr "지난달: %(hours)s시간"
+
+#: apps/quests/templates/quests/index.html
+msgid "Small steps and seasonal days that add up to a habit of giving. Only verified volunteer hours move a quest."
+msgstr "작은 단계와 계절별 활동일이 쌓여 나눔의 습관이 됩니다. 인증된 봉사 시간만 퀘스트를 진행시킵니다."
+
+#: apps/quests/templates/quests/index.html
+msgid "Small steps and seasonal days that add up. Only verified volunteer hours move a quest, and nothing here asks you to come back every day."
+msgstr "작은 단계와 계절별 활동일이 쌓여 나눔의 습관이 됩니다. 인증된 봉사 시간만 퀘스트를 진행시키며, 여기에서는 매일 돌아오라고 요구하지 않습니다."
+
+#: apps/quests/templates/quests/index.html
+msgid "Level up"
+msgstr "등급 올리기"
+
+#: apps/quests/templates/quests/index.html
+msgid "Milestone"
+msgstr "이정표"
+
+#: apps/quests/templates/quests/index.html
+msgid "On the road to level 10"
+msgstr "10단계로 가는 길"
+
+#: apps/quests/templates/quests/index.html
+msgid "First steps"
+msgstr "첫걸음"
+
+#: apps/quests/templates/quests/index.html
+msgid "First steps done"
+msgstr "첫걸음 완료"
+
+#: apps/quests/templates/quests/index.html
+msgid "done"
+msgstr "완료"
+
+#: apps/quests/templates/quests/index.html
+msgid "You finished the first steps. Welcome."
+msgstr "첫걸음을 마치셨습니다. 환영합니다."
+
+#: apps/quests/templates/quests/index.html
+msgid "Seasonal quests"
+msgstr "계절 퀘스트"
+
+#: apps/quests/templates/quests/index.html
+msgid "Skill quests"
+msgstr "기술 퀘스트"
+
+#: apps/quests/templates/quests/index.html
+msgid "Add a skill to your profile and a quest for it appears here."
+msgstr "프로필에 기술을 추가하면 그 기술의 퀘스트가 여기에 나타납니다."
+
+#: apps/quests/templates/quests/index.html
+msgid "Open my profile"
+msgstr "내 프로필 열기"
+
+#: apps/quests/templates/quests/index.html
+msgid "Every verified hour this month fills one shared thermometer for your metro."
+msgstr "이번 달 인증된 봉사 시간 하나하나가 귀하의 도시권 공유 온도계를 채웁니다."
+
+#: apps/quests/templates/quests/index.html
+msgid "See the thermometer"
+msgstr "온도계 보기"
+
+#: apps/quests/templates/quests/index.html
+msgid "Your rhythm"
+msgstr "나의 리듬"
+
+#: apps/quests/templates/quests/index.html
+msgid "Cause passport"
+msgstr "대의 여권"
+
+#: apps/quests/templates/quests/index.html
+msgid "Explorer"
+msgstr "탐험가"
+
+#: apps/quests/templates/quests/index.html
+msgid "Open my passport"
+msgstr "내 여권 열기"
+
+#: apps/quests/templates/quests/index.html
+msgid "Choose my causes"
+msgstr "내 대의 선택"
+
+#: apps/quests/templates/quests/index.html
+msgid "%(done)s of %(total)s done"
+msgstr "%(total)s개 중 %(done)s개 완료"
+
+#: apps/quests/templates/quests/index.html
+msgid "%(earned)s of %(total)s causes stamped"
+msgstr "%(total)s개 대의 중 %(earned)s개 도장 획득"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "Your new level"
+msgstr "새 등급"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "The perk now unlocked"
+msgstr "혜택이 열렸습니다"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "See my rewards"
+msgstr "내 보상 보기"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "Share it"
+msgstr "공유하기"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "Nothing is sent from here: you choose where it goes. The sentence has no name and no hours."
+msgstr "여기에서 아무것도 전송되지 않으며, 어디로 보낼지는 귀하가 정합니다. 문장에는 이름과 시간이 포함되지 않습니다."
+
+#: apps/quests/templates/quests/level_up.html
+msgid "Email"
+msgstr "이메일"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "The page the sentence links to:"
+msgstr "문장이 연결하는 페이지:"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "Back to quests"
+msgstr "퀘스트로 돌아가기"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "See all 20 levels"
+msgstr "20단계 전체 보기"
+
+#: apps/quests/templates/quests/level_up.html
+msgid "Your verified volunteer hours lifted you here on %(day)s. Thank you for showing up."
+msgstr "%(day)s에 인증된 봉사 시간 덕분에 이 단계에 오르셨습니다. 함께해 주셔서 감사합니다."
+
+#: apps/quests/templates/quests/passport.html
+msgid "One stamp for each cause you give a verified volunteer day to."
+msgstr "인증된 봉사 활동일을 준 대의마다 도장 하나가 찍힙니다."
+
+#: apps/quests/templates/quests/passport.html
+msgid "Passport"
+msgstr "여권"
+
+#: apps/quests/templates/quests/passport.html
+msgid "Your cause passport"
+msgstr "귀하의 대의 여권"
+
+#: apps/quests/templates/quests/passport.html
+msgid "One stamp for each cause you give a verified volunteer day to. Hours logged by hand carry no cause, so they earn no stamp."
+msgstr "인증된 봉사 활동일을 준 대의마다 도장 하나가 찍힙니다. 직접 기록한 시간에는 대의가 없으므로 도장을 받지 못합니다."
+
+#: apps/quests/templates/quests/passport.html
+msgid "Not stamped yet"
+msgstr "아직 도장 없음"
+
+#: apps/quests/templates/quests/passport.html
+msgid "You follow this cause"
+msgstr "이 대의를 팔로우하고 있습니다"
+
+#: apps/quests/templates/quests/passport.html
+msgid "You have stamps in %(count)s causes or more."
+msgstr "%(count)s개 이상의 대의에서 도장을 받으셨습니다."
+
+#: apps/quests/templates/quests/passport.html
+msgid "%(count)s more causes make you an Explorer: stamps in %(needed)s causes."
+msgstr "%(count)s개 대의를 더 채우면 탐험가가 됩니다: %(needed)s개 대의에서 도장 받기."
+
+#: apps/quests/templates/quests/passport.html
+msgid "%(counter)s verified day"
+msgid_plural "%(counter)s verified days"
+msgstr[0] "인증된 활동일 %(counter)s일"
+
+#: apps/quests/templates/quests/passport.html
+msgid "First on %(day)s"
+msgstr "%(day)s에 처음"
+
+#: apps/quests/views.py
+msgid "Your causes are saved."
+msgstr "대의가 저장되었습니다."
+
+#: data/quests.json
+msgid "Join and make your profile"
+msgstr "가입하고 프로필 만들기"
+
+#: data/quests.json
+msgid "Your account and profile start when you join, so this step is already done."
+msgstr "가입하면 계정과 프로필이 시작되므로 이 단계는 이미 완료되었습니다."
+
+#: data/quests.json
+msgid "Tick the causes you care about. Only you see them."
+msgstr "관심 있는 대의를 선택하세요. 귀하만 볼 수 있습니다."
+
+#: data/quests.json
+msgid "Save the search you use most and we tell you when a new day matches it."
+msgstr "가장 자주 쓰는 검색을 저장하면 새 활동일이 맞을 때 알려 드립니다."
+
+#: data/quests.json
+msgid "Sign up for a day"
+msgstr "활동일 신청하기"
+
+#: data/quests.json
+msgid "Pick a volunteer day that suits you and join it."
+msgstr "귀하에게 맞는 봉사 활동일을 골라 참여하세요."
+
+#: data/quests.json
+msgid "Check in and get verified"
+msgstr "체크인하고 인증받기"
+
+#: data/quests.json
+msgid "Check in on the day. Your first verified check-in finishes the first steps."
+msgstr "활동일에 체크인하세요. 첫 번째 인증된 체크인으로 첫걸음이 완료됩니다."
+
+#: data/quests.json
+msgid "Good Deeds Day"
+msgstr "선행의 날"
+
+#: data/quests.json
+msgid "Give a verified volunteer day in the week of Good Deeds Day, Israel's national day of giving."
+msgstr "이스라엘의 국가 기부일인 선행의 날 주간에 인증된 봉사 활동일을 실시하세요."
+
+#: data/quests.json
+msgid "Holiday food drive"
+msgstr "명절 식품 모금"
+
+#: data/quests.json
+msgid "Help at a food or hunger day in the two weeks before Rosh Hashanah or Pesach."
+msgstr "로쉬 하샤나 또는 페사흐 전 2주 동안 식품 또는 기아 해결 활동일에 도우세요."
+
+#: data/quests.json
+msgid "Martin Luther King Jr. Day of Service"
+msgstr "마틴 루서 킹 주니어 봉사의 날"
+
+#: data/quests.json
+msgid "Give a verified volunteer day around the third Monday of January."
+msgstr "1월 셋째 월요일 무렵에 인증된 봉사 활동일을 실시하세요."
+
+#: data/quests.json
+msgid "9/11 Day of Service"
+msgstr "9/11 봉사의 날"
+
+#: data/quests.json
+msgid "Give a verified volunteer day around 11 September."
+msgstr "9월 11일 무렵에 인증된 봉사 활동일을 실시하세요."
+
+#: data/quests.json
+msgid "GivingTuesday"
+msgstr "GivingTuesday"
+
+#: data/quests.json
+msgid "Give a verified volunteer day around GivingTuesday, the Tuesday after Thanksgiving."
+msgstr "추수감사절 다음 화요일인 GivingTuesday 무렵에 인증된 봉사 활동일을 실시하세요."
+
+#: data/quests.json
+msgid "Teach or mentor"
+msgstr "가르치기 또는 멘토링"
+
+#: data/quests.json
+msgid "Do a verified volunteer day in a role that asks for teaching and mentoring."
+msgstr "가르치기와 멘토링을 요구하는 역할로 인증된 봉사 활동일을 실시하세요."
+
+#: data/quests.json
+msgid "Translate"
+msgstr "번역"
+
+#: data/quests.json
+msgid "Do a verified volunteer day in a role that asks for translation."
+msgstr "번역을 요구하는 역할로 인증된 봉사 활동일을 실시하세요."
+
+#: data/quests.json
+msgid "Cook for a crowd"
+msgstr "여러 사람을 위한 요리"
+
+#: data/quests.json
+msgid "Do a verified volunteer day in a role that asks for cooking for many people."
+msgstr "많은 사람을 위한 요리를 요구하는 역할로 인증된 봉사 활동일을 실시하세요."
+
+#: data/quests.json
+msgid "Drive"
+msgstr "운전"
+
+#: data/quests.json
+msgid "Do a verified volunteer day in a role that asks for driving."
+msgstr "운전을 요구하는 역할로 인증된 봉사 활동일을 실시하세요."
+
+#: data/quests.json
+msgid "First aid"
+msgstr "응급처치"
+
+#: data/quests.json
+msgid "Do a verified volunteer day in a role that asks for first aid."
+msgstr "응급처치를 요구하는 역할로 인증된 봉사 활동일을 실시하세요."
+
+#: data/quests.json
+msgid "Take photographs"
+msgstr "사진 촬영"
+
+#: data/quests.json
+msgid "Do a verified volunteer day in a role that asks for photography."
+msgstr "사진 촬영을 요구하는 역할로 인증된 봉사 활동일을 실시하세요."
+
+#: data/quests.json
+msgid "100 verified hours"
+msgstr "인증 시간 100시간"
+
+#: data/quests.json
+msgid "You have given 100 verified hours. The next level keeps getting closer."
+msgstr "인증된 봉사 시간 100시간을 채우셨습니다. 다음 등급이 점점 가까워지고 있습니다."
+
+#: data/quests.json
+msgid "140 verified hours"
+msgstr "인증 시간 140시간"
+
+#: data/quests.json
+msgid "You have given 140 verified hours. The next level keeps getting closer."
+msgstr "인증된 봉사 시간 140시간을 채우셨습니다. 다음 등급이 점점 가까워지고 있습니다."
+
+#: data/quests.json
+msgid "190 verified hours"
+msgstr "인증 시간 190시간"
+
+#: data/quests.json
+msgid "You have given 190 verified hours. The next level keeps getting closer."
+msgstr "인증된 봉사 시간 190시간을 채우셨습니다. 다음 등급이 점점 가까워지고 있습니다."
+
+#: data/quests.json
+msgid "255 verified hours"
+msgstr "인증 시간 255시간"
+
+#: data/quests.json
+msgid "You have given 255 verified hours. The next level keeps getting closer."
+msgstr "인증된 봉사 시간 255시간을 채우셨습니다. 다음 등급이 점점 가까워지고 있습니다."
+
+#: data/quests.json
+msgid "335 verified hours"
+msgstr "인증 시간 335시간"
+
+#: data/quests.json
+msgid "You have given 335 verified hours. The next level keeps getting closer."
+msgstr "인증된 봉사 시간 335시간을 채우셨습니다. 다음 등급이 점점 가까워지고 있습니다."
+
+#: data/quests.json
+msgid "24 months with a verified day"
+msgstr "인증된 활동일이 있는 24개월"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 24 different months."
+msgstr "서로 다른 24개월에 인증된 봉사 활동일을 실시하셨습니다."
+
+#: data/quests.json
+msgid "30 months with a verified day"
+msgstr "인증된 활동일이 있는 30개월"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 30 different months."
+msgstr "서로 다른 30개월에 인증된 봉사 활동일을 실시하셨습니다."
+
+#: data/quests.json
+msgid "36 months with a verified day"
+msgstr "인증된 활동일이 있는 36개월"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 36 different months."
+msgstr "서로 다른 36개월에 인증된 봉사 활동일을 실시하셨습니다."
+
+#: data/quests.json
+msgid "42 months with a verified day"
+msgstr "인증된 활동일이 있는 42개월"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 42 different months."
+msgstr "서로 다른 42개월에 인증된 봉사 활동일을 실시하셨습니다."
+
+#: data/quests.json
+msgid "48 months with a verified day"
+msgstr "인증된 활동일이 있는 48개월"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 48 different months."
+msgstr "서로 다른 48개월에 인증된 봉사 활동일을 실시하셨습니다."
+
+#: data/quests.json
+msgid "54 months with a verified day"
+msgstr "인증된 활동일이 있는 54개월"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 54 different months."
+msgstr "서로 다른 54개월에 인증된 봉사 활동일을 실시하셨습니다."
+
+#: data/quests.json
+msgid "60 months with a verified day"
+msgstr "인증된 활동일이 있는 60개월"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 60 different months."
+msgstr "서로 다른 60개월에 인증된 봉사 활동일을 실시하셨습니다."
+
+#: data/quests.json
+msgid "66 months with a verified day"
+msgstr "인증된 활동일이 있는 66개월"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 66 different months."
+msgstr "서로 다른 66개월에 인증된 봉사 활동일을 실시하셨습니다."
+
+#: data/quests.json
+msgid "72 months with a verified day"
+msgstr "인증된 활동일이 있는 72개월"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 72 different months."
+msgstr "서로 다른 72개월에 인증된 봉사 활동일을 실시하셨습니다."
+
+#: data/quests.json
+msgid "78 months with a verified day"
+msgstr "인증된 활동일이 있는 78개월"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 78 different months."
+msgstr "서로 다른 78개월에 인증된 봉사 활동일을 실시하셨습니다."
+
+#: data/quests.json
+msgid "84 months with a verified day"
+msgstr "인증된 활동일이 있는 84개월"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 84 different months."
+msgstr "서로 다른 84개월에 인증된 봉사 활동일을 실시하셨습니다."
+
+#: data/quests.json
+msgid "90 months with a verified day"
+msgstr "인증된 활동일이 있는 90개월"
+
+#: data/quests.json
+msgid "You have given a verified volunteer day in 90 different months."
+msgstr "서로 다른 90개월에 인증된 봉사 활동일을 실시하셨습니다."

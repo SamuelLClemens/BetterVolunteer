@@ -1,0 +1,610 @@
+#
+msgid ""
+msgstr ""
+"Language: am\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/checkin/kiosk.py
+msgid "Volunteer"
+msgstr "በጎ ፈቃደኛ"
+
+#: apps/checkin/kiosk.py
+msgid "Read the consent aloud and tick the box before signing a person up."
+msgstr "ሰው ከመመዝገብዎ በፊት ስምምነቱን ጮክ ብለው ያንብቡ፤ ሳጥኑንም ምልክት ያድርጉ።"
+
+#: apps/checkin/kiosk.py
+msgid "%(name)s is signed up and checked in."
+msgstr "%(name)s ተመዝግቧል እና ገብቷል።"
+
+#: apps/checkin/kiosk.py
+msgid "Choose what to do."
+msgstr "ምን እንደሚደረግ ይምረጡ።"
+
+#: apps/checkin/kiosk.py
+msgid "%(name)s is checked in."
+msgstr "%(name)s ገብቷል።"
+
+#: apps/checkin/kiosk.py
+msgid "%(name)s is checked out."
+msgstr "%(name)s ወጥቷል።"
+
+#: apps/checkin/models.py
+msgid "Location"
+msgstr "አካባቢ"
+
+#: apps/checkin/models.py
+msgid "Code at the venue"
+msgstr "በቦታው ያለው ኮድ"
+
+#: apps/checkin/models.py
+msgid "Last reading inside the venue"
+msgstr "በቦታው ውስጥ የመጨረሻው ንባብ"
+
+#: apps/checkin/models.py
+msgid "Checked in by the team"
+msgstr "በቡድኑ የተመዘገበ"
+
+#: apps/checkin/models.py
+msgid "Here now"
+msgstr "አሁን እዚህ"
+
+#: apps/checkin/models.py
+msgid "Verified"
+msgstr "ተረጋግጧል"
+
+#: apps/checkin/models.py
+msgid "Waiting for review"
+msgstr "ግምገማ በመጠበቅ ላይ"
+
+#: apps/checkin/models.py
+msgid "No hours"
+msgstr "ሰዓት የለም"
+
+#: apps/checkin/models.py
+msgid "Outside the venue radius"
+msgstr "ከቦታው ራዲየስ ውጭ"
+
+#: apps/checkin/models.py
+msgid "Position not shared or too vague"
+msgstr "ቦታ አልተጋራም ወይም ግልጽ አይደለም"
+
+#: apps/checkin/models.py
+msgid "Too far from the previous check-in to have travelled in the time"
+msgstr "ከቀዳሚው ተመዝግቦ መግባት ጊዜውን ለመጓዝ በጣም ሩቅ ነው"
+
+#: apps/checkin/models.py
+msgid "Same position reading as earlier check-ins"
+msgstr "ከቀደሙት ተመዝግቦ መግቢያዎች ጋር ተመሳሳይ የቦታ ንባብ"
+
+#: apps/checkin/models.py
+msgid "Check-out time is before the check-in"
+msgstr "የመውጫ ሰዓት ከመግቢያው በፊት ነው"
+
+#: apps/checkin/models.py
+msgid "A position reading during the stay was outside the venue radius"
+msgstr "በቆይታው ወቅት አንድ የቦታ ንባብ ከቦታው ራዲየስ ውጭ ነበር"
+
+#: apps/checkin/services.py
+msgid "This volunteer day was cancelled."
+msgstr "ይህ የበጎ ፈቃደኝነት ቀን ተሰርዟል።"
+
+#: apps/checkin/services.py
+msgid "Join this volunteer day before you check in."
+msgstr "ከመግባትዎ በፊት ለዚህ የበጎ ፈቃድ ቀን ይመዝገቡ።"
+
+#: apps/checkin/services.py
+msgid "You already checked out of this volunteer day."
+msgstr "ለዚህ የበጎ ፈቃድ ቀን አስቀድመው ወጥተዋል።"
+
+#: apps/checkin/services.py
+msgid "The time to check out has passed. Log your hours by hand."
+msgstr "የመውጫ ጊዜው አልፏል። ሰዓቶችዎን በእጅ ይመዝግቡ።"
+
+#: apps/checkin/services.py
+msgid "You are already checked in."
+msgstr "አስቀድመው ገብተዋል።"
+
+#: apps/checkin/services.py
+msgid "You already logged hours for this volunteer day."
+msgstr "ለዚህ የበጎ ፈቃድ ቀን ሰዓቶችን አስቀድመው መዝግበዋል።"
+
+#: apps/checkin/services.py
+msgid "Check-in opens at %(time)s."
+msgstr "መግቢያ የሚከፈተው በ%(time)s ነው።"
+
+#: apps/checkin/services.py
+msgid "This volunteer day has ended. If you were there, log your hours by hand."
+msgstr "ይህ የበጎ ፈቃድ ቀን አብቅቷል። እዚያ ከነበሩ ሰዓቶችዎን በእጅ ይመዝግቡ።"
+
+#: apps/checkin/services.py
+msgid "That code has expired. Scan the code on the screen again."
+msgstr "ያ ኮድ ጊዜው አልፎበታል። ኮዱን በስክሪኑ ላይ እንደገና ይቃኙ።"
+
+#: apps/checkin/services.py
+msgid "You cannot check in to this volunteer day."
+msgstr "ወደዚህ የበጎ ፈቃድ ቀን መግባት አይችሉም።"
+
+#: apps/checkin/services.py
+msgid "You have not checked in to this volunteer day."
+msgstr "ወደዚህ የበጎ ፈቃድ ቀን አልገቡም።"
+
+#: apps/checkin/services.py
+msgid "The check-out is dated before the check-in, so no hours were recorded. Log your hours by hand if you were there."
+msgstr "የመውጫው ቀን ከመግቢያው በፊት ነው፤ ስለዚህ ምንም ሰዓት አልተመዘገበም። እዚያ ከነበሩ ሰዓቶችዎን በእጅ ይመዝግቡ።"
+
+#: apps/checkin/services.py
+msgid "You were there for less than %(time)s, so no hours were recorded."
+msgstr "ከ%(time)s ባነሰ ጊዜ ነበሩ፤ ስለዚህ ምንም ሰዓት አልተመዘገበም።"
+
+#: apps/checkin/sheet.py
+msgid "Several volunteers are named “%(name)s”. Type the card number."
+msgstr "ብዙ በጎ ፈቃደኞች “%(name)s” ተብለዋል። የካርድ ቁጥሩን ይጻፉ።"
+
+#: apps/checkin/sheet.py
+msgid "“%(name)s” did not join this day. Type the card number."
+msgstr "“%(name)s” ለዚህ ቀን አልተመዘገበም። የካርድ ቁጥሩን ይጻፉ።"
+
+#: apps/checkin/sheet.py
+msgid "Type times as hours and minutes, such as 09:30."
+msgstr "ሰዓቶችን እንደ ሰዓትና ደቂቃ ይጻፉ፤ ለምሳሌ 09:30።"
+
+#: apps/checkin/sheet.py
+msgid "Saved the hours of %(name)s."
+msgstr "የ%(name)s ሰዓቶች ተቀምጠዋል።"
+
+#: apps/checkin/team.py
+msgid "Scanning cards at the table is switched off."
+msgstr "በጠረጴዛ ላይ ካርድ መቃኘት ተዘግቷል።"
+
+#: apps/checkin/team.py
+msgid "That card was not recognised. Check the number or use the roster."
+msgstr "ያ ካርድ አልታወቀም። ቁጥሩን ያረጋግጡ ወይም ዝርዝሩን ይጠቀሙ።"
+
+#: apps/checkin/team.py
+msgid "This volunteer day is not open."
+msgstr "ይህ የበጎ ፈቃደኝነት ቀን ክፍት አይደለም።"
+
+#: apps/checkin/team.py
+msgid "Check-in is not open for this day."
+msgstr "ለዚህ ቀን መግቢያ ክፍት አይደለም።"
+
+#: apps/checkin/team.py
+msgid "This person is already checked in."
+msgstr "ይህ ሰው አስቀድሞ ገብቷል።"
+
+#: apps/checkin/team.py
+msgid "This person is not checked in."
+msgstr "ይህ ሰው አልገባም።"
+
+#: apps/checkin/team.py
+msgid "Less than %(time)s, so no hours were recorded."
+msgstr "ከ%(time)s ባነሰ ጊዜ ስለሆነ ምንም ሰዓት አልተመዘገበም።"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Happening now"
+msgstr "አሁን እየተካሄደ ነው"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "here"
+msgstr "እዚህ"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "left"
+msgstr "ወጥቷል"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "not here yet"
+msgstr "እስካሁን እዚህ አይደለም"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "flagged"
+msgstr "ምልክት ተደርጎበታል"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Review these hours"
+msgstr "እነዚህን ሰዓቶች ይገምግሙ"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Nobody has checked in yet."
+msgstr "እስካሁን ማንም አልገባም።"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Show the check-in code"
+msgstr "የመግቢያ ኮዱን አሳይ"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Here since %(time)s"
+msgstr "ከ%(time)s ጀምሮ እዚህ"
+
+#: apps/checkin/templates/checkin/_board.html
+msgid "Left at %(time)s"
+msgstr "በ%(time)s ወጥቷል"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Checked in"
+msgstr "ገብተዋል (ተመዝግበዋል)"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "position not shared or too vague"
+msgstr "ቦታ አልተጋራም ወይም ግልጽ አይደለም"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Ended"
+msgstr "ያለቀ"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "never checked out; the person ended these hours there"
+msgstr "በጭራሽ አልወጣም፤ ሰውየው ሰዓቶቹን እዚያ አጠናቋል"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Checked out"
+msgstr "ወጥቷል"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Position readings"
+msgstr "የቦታ ንባቦች"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Flags"
+msgstr "ምልክቶች"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "Verified by"
+msgstr "ያረጋገጠው"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "inside the radius (%(metres)s m from the pin)"
+msgstr "በራዲየሱ ውስጥ (ከፒኑ %(metres)s ሜትር)"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "outside the radius (%(metres)s m from the pin)"
+msgstr "ከራዲየሱ ውጭ (ከፒኑ %(metres)s ሜትር)"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "%(inside)s inside, %(outside)s outside, %(none)s unusable"
+msgstr "%(inside)s ውስጥ፣ %(outside)s ውጭ፣ %(none)s ጥቅም ላይ የማይውሉ"
+
+#: apps/checkin/templates/checkin/_facts.html
+msgid "last inside at %(time)s"
+msgstr "የመጨረሻው ውስጥ በ%(time)s ነበር"
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "Now"
+msgstr "አሁን"
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "Check out"
+msgstr "ውጣ"
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "Check in"
+msgstr "ግባ"
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "No volunteer day is happening right now. When you join one, check-in opens here."
+msgstr "አሁን የሚካሄድ የበጎ ፈቃድ ቀን የለም። አንዱን ሲቀላቀሉ መግቢያ እዚህ ይከፈታል።"
+
+#: apps/checkin/templates/checkin/_now.html
+msgid "You checked in at %(time)s."
+msgstr "በ%(time)s ገብተዋል።"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Check-in compares your phone's position with the venue. We ask for your OK first, once."
+msgstr "መግቢያ የስልክዎን ቦታ ከቦታው ጋር ያወዳድራል። መጀመሪያ አንድ ጊዜ ፈቃድዎን እንጠይቃለን።"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Check in without location"
+msgstr "ያለ ቦታ ግባ"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Without location the team reviews your hours."
+msgstr "ያለ ቦታ ሰዓቶችዎን ቡድኑ ይገመግማል።"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Finding your position…"
+msgstr "ቦታዎን በማግኘት ላይ…"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "We could not find your position. Tap again to check in without it; the team will review your hours."
+msgstr "ቦታዎን ማግኘት አልቻልንም። ያለ ቦታ ለመግባት እንደገና ይጫኑ፤ ቡድኑ ሰዓቶችዎን ይገመግማል።"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Your phone's position is compared with the venue once, now, then dropped. Nothing follows you after you close this page."
+msgstr "የስልክዎ ቦታ አንድ ጊዜ፣ አሁን፣ ከቦታው ጋር ይወዳደራል፤ ከዚያም ይጣላል። ይህን ገጽ ከዘጉ በኋላ ምንም አይከተልዎትም።"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "We could not find your position. Tap again to check out without it; the team will review your hours."
+msgstr "ቦታዎን ማግኘት አልቻልንም። ያለ ቦታ ለመውጣት እንደገና ይጫኑ፤ ቡድኑ ሰዓቶችዎን ይገመግማል።"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Check out without location"
+msgstr "ያለ ቦታ ውጣ"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Check out when you leave. Your phone's position is compared with the venue, then dropped."
+msgstr "ሲወጡ ይውጡ። የስልክዎ ቦታ ከቦታው ጋር ይወዳደራል፤ ከዚያም ይጣላል።"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Last checked:"
+msgstr "የመጨረሻ መግቢያ፦"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "You are checked in without location, so the team will review your hours. Check out when you leave."
+msgstr "ያለ ቦታ ገብተዋል፤ ስለዚህ ቡድኑ ሰዓቶችዎን ይገመግማል። ሲወጡ ይውጡ።"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "If you stayed until then, your hours are verified at once. If you stayed longer, change the end time and the team decides."
+msgstr "እስከዚያ ድረስ ከቆዩ ሰዓቶችዎ ወዲያውኑ ይረጋገጣሉ። ከዚያ በላይ ከቆዩ የመጨረሻ ሰዓቱን ይቀይሩ፤ ቡድኑ ይወስናል።"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Log my hours until then"
+msgstr "እስከዚያ ያለውን ሰዓቴን መዝግብ"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "You did not check out in time, so no hours were recorded."
+msgstr "በሰዓቱ አልወጡም፤ ስለዚህ ምንም ሰዓት አልተመዘገበም።"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "Log your hours by hand"
+msgstr "ሰዓቶችዎን በእጅ ይመዝግቡ"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "My hours"
+msgstr "ሰዓቶቼ"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "While this page is open and on screen, the position is checked every %(minutes)s minutes and dropped each time."
+msgstr "ይህ ገጽ ክፍት ሆኖ በስክሪን ላይ እስካለ ድረስ ቦታው በየ%(minutes)s ደቂቃው ይፈተሻል፤ በእያንዳንዱም ጊዜ ይጣላል።"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "You did not check out. Your last position reading inside the venue was at %(time)s."
+msgstr "አልወጡም። የመጨረሻው ቦታ ንባብዎ በቦታው ውስጥ በ%(time)s ነበር።"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "You checked in at %(in)s and out at %(out)s."
+msgstr "በ%(in)s ገብተው በ%(out)s ወጥተዋል።"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "%(time)s verified."
+msgstr "%(time)s ተረጋግጧል።"
+
+#: apps/checkin/templates/checkin/_panel.html
+msgid "%(time)s are waiting for the team to review."
+msgstr "%(time)s ቡድኑ እንዲመለከተው በመጠበቅ ላይ ነው።"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Check-in code"
+msgstr "የመግቢያ ኮድ"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Code to scan"
+msgstr "የሚቃኝ ኮድ"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "QR code for check-in"
+msgstr "ለመግቢያ የQR ኮድ"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Volunteers who joined this day scan the code with their phone camera."
+msgstr "ለዚህ ቀን የተቀላቀሉ በጎ ፈቃደኞች ኮዱን በስልካቸው ካሜራ ይቃኛሉ።"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Check-in has closed for this day"
+msgstr "ለዚህ ቀን መግቢያ ተዘግቷል"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "People can no longer check in or out. Volunteers can log hours by hand, and you verify them in the queue."
+msgstr "ሰዎች ከእንግዲህ መግባት ወይም መውጣት አይችሉም። በጎ ፈቃደኞች ሰዓቶቻቸውን በእጅ መመዝገብ ይችላሉ፤ እርስዎም በወረፋው ውስጥ ያረጋግጧቸዋል።"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "The code appears when check-in opens"
+msgstr "ኮዱ መግቢያ ሲከፈት ይታያል"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Back to the live board"
+msgstr "ወደ ቀጥታ ሰሌዳው ተመለስ"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "The code changes every %(seconds)s seconds, and a photo of it stops working after two minutes."
+msgstr "ኮዱ በየ%(seconds)s ሰከንዱ ይለወጣል፤ የኮዱ ፎቶ ከሁለት ደቂቃ በኋላ መስራት ያቆማል።"
+
+#: apps/checkin/templates/checkin/code.html
+msgid "Check-in opens at %(time)s, half an hour before the day starts."
+msgstr "መግቢያ በ%(time)s ይከፈታል፤ ይህም የቀኑ መጀመሪያ ከመሆኑ በፊት ግማሽ ሰዓት ነው።"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Before your first check-in"
+msgstr "ከመጀመሪያ መግቢያዎ በፊት"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Check in with your location?"
+msgstr "ቦታዎን ይዘው ይግቡ?"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Your phone can prove you are at the venue, so your hours are verified without waiting for a person. We ask once."
+msgstr "ስልክዎ በቦታው እንዳሉ ማረጋገጥ ይችላል፤ ስለዚህ ሰዓቶችዎ ሰው እስኪመለከታቸው ሳይጠብቁ ይረጋገጣሉ። አንድ ጊዜ እንጠይቃለን።"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "What happens to your location"
+msgstr "ቦታዎ ምን ይሆናል"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Your phone's position is read when you check in, when you check out and, while the day's page is open and on screen, every 10 minutes in between."
+msgstr "የስልክዎ ቦታ በሚገቡበት፣ በሚወጡበትና የቀኑ ገጽ ክፍት ሆኖ በስክሪን ላይ ባለበት ጊዜ በመካከሉ በየ10 ደቂቃው ይነበባል።"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Each position is compared with the venue and dropped. We never save it, and nothing is kept in your browser."
+msgstr "እያንዳንዱ ቦታ ከቦታው ጋር ይወዳደራል፤ ከዚያም ይጣላል። በጭራሽ አናስቀምጠውም፤ በአሳሽዎም ውስጥ ምንም አይቀመጥም።"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "We keep only whether you were inside or outside, how far from the venue pin, how accurate your phone said it was, how many readings were inside, outside or unusable, and when the last one inside was."
+msgstr "ውስጥ ወይም ውጭ መሆንዎን፣ ከቦታው ፒን ምን ያህል እንደራቁ፣ ስልክዎ ምን ያህል ትክክል እንደሆነ እንዳለ፣ ስንት ንባቦች ውስጥ፣ ውጭ ወይም ጥቅም የማይሰጡ እንደነበሩ፣ እና የመጨረሻው ውስጥ ንባብ መቼ እንደነበረ ብቻ እናስቀምጣለን።"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "You and the nonprofit's team see those results, never a position."
+msgstr "እርስዎና የድርጅቱ ቡድን እነዚህን ውጤቶች ያያሉ፤ ቦታን በጭራሽ አያዩም።"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Location results are removed 30 days after you check out. Your account and its records stay until you delete your account."
+msgstr "የቦታ ውጤቶች ከወጡ ከ30 ቀናት በኋላ ይወገዳሉ። መለያዎና መዝገቦችዎ መለያዎን እስኪሰርዙ ድረስ ይቆያሉ።"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "If you forget to check out, the last reading inside the venue can end your hours."
+msgstr "መውጣትን ከረሱ፣ የመጨረሻው ውስጥ የቦታ ንባብ ሰዓቶችዎን ሊያበቃ ይችላል።"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Nothing runs once you close or hide the page. There is no app and no background tracking."
+msgstr "ገጹን ከዘጉ ወይም ከደበቁ በኋላ ምንም አይሰራም። መተግበሪያ የለም፤ የበስተጀርባ ክትትልም የለም።"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "If you say no you can still check in. Your hours then wait for the nonprofit's team to verify them."
+msgstr "አይ ካሉ አሁንም መግባት ይችላሉ። ሰዓቶችዎ ከዚያ በኋላ የድርጅቱ ቡድን እስኪያረጋግጣቸው ይጠብቃሉ።"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Read more on the privacy page"
+msgstr "በግላዊነት ገጹ ላይ ተጨማሪ ያንብቡ"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Allow location and check in"
+msgstr "ቦታ ፍቀድና ግባ"
+
+#: apps/checkin/templates/checkin/consent.html
+msgid "Back to the volunteer day"
+msgstr "ወደ በጎ ፈቃደኝነት ቀኑ ተመለስ"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Table screen"
+msgstr "የጠረጴዛ ማያ"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Card number or scanned card"
+msgstr "የካርድ ቁጥር ወይም የተቃኘ ካርድ"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Card number, or the address printed on the card"
+msgstr "የካርድ ቁጥር ወይም በካርዱ ላይ የታተመው አድራሻ"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Scan a card with the camera"
+msgstr "ካርድ በካሜራ ይቃኙ"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Volunteers on this day"
+msgstr "በዚህ ቀን ያሉ በጎ ፈቃደኞች"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Left"
+msgstr "ወጥቷል"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Not here yet"
+msgstr "እስካሁን እዚህ አይደለም"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Nobody has joined this day yet."
+msgstr "እስካሁን ማንም ለዚህ ቀን አልተቀላቀለም።"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Sign up a person at the table"
+msgstr "ሰውን በጠረጴዛ ላይ ይመዝግቡ"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "First name"
+msgstr "የመጀመሪያ ስም"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "I read this aloud and the person agreed."
+msgstr "ይህን ጮክ ብዬ አንብቤዋለሁ፤ ሰውየውም ተስማምቷል።"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Sign up and check in"
+msgstr "ይመዝግቡና ግቡ"
+
+#: apps/checkin/templates/checkin/kiosk.html
+msgid "Leave the table screen"
+msgstr "የጠረጴዛ ማያውን ይልቀቁ"
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "This code has expired"
+msgstr "ይህ ኮድ ጊዜው አልፎበታል"
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "Codes change every 30 seconds so they cannot be shared. Scan the code on the screen at the venue again."
+msgstr "ኮዶቹ በየ30 ሰከንዱ ይለወጣሉ፤ ስለዚህ ሊጋሩ አይችሉም። ኮዱን በቦታው ባለው ስክሪን ላይ እንደገና ይቃኙ።"
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "Open the calendar"
+msgstr "የቀን መቁጠሪያውን ይክፈቱ"
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "Log in to check in"
+msgstr "ለመግባት ይግቡ"
+
+#: apps/checkin/templates/checkin/qr.html
+msgid "Open this volunteer day"
+msgstr "ይህን የበጎ ፈቃድ ቀን ይክፈቱ"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Paper sheet"
+msgstr "የወረቀት ሉህ"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "QR code of this volunteer day"
+msgstr "የዚህ የበጎ ፈቃድ ቀን QR ኮድ"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Print the sheet"
+msgstr "ሉሁን ያትሙ"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Type in the times"
+msgstr "ሰዓቶቹን ይጻፉ"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Name"
+msgstr "ስም"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "Start"
+msgstr "መጀመሪያ"
+
+#: apps/checkin/templates/checkin/sheet.html
+msgid "End"
+msgstr "መጨረሻ"
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Lines from the sheet"
+msgstr "ከሉሁ የተወሰዱ መስመሮች"
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Type the name as printed, or the card number. Times look like 09:30. The hours are saved as verified by you."
+msgstr "ስሙን እንደታተመው ወይም የካርድ ቁጥሩን ይጻፉ። ሰዓቶቹ እንደ 09:30 ይመስላሉ። ሰዓቶቹ በእርስዎ እንደተረጋገጡ ይቀመጣሉ።"
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Name or card number"
+msgstr "ስም ወይም የካርድ ቁጥር"
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Save the lines"
+msgstr "መስመሮቹን ያስቀምጡ"
+
+#: apps/checkin/templates/checkin/sheet_enter.html
+msgid "Back to the sheet"
+msgstr "ወደ ሉሁ ተመለስ"
+
+#: apps/checkin/views.py
+msgid "You checked out. Your %(time)s are verified and now count."
+msgstr "ወጥተዋል። የእርስዎ %(time)s ተረጋግጧል እና አሁን ይቆጠራል።"
+
+#: apps/checkin/views.py
+msgid "You checked out. Your %(time)s are waiting for the team to review (%(why)s)."
+msgstr "ወጥተዋል። የእርስዎ %(time)s ቡድኑ እንዲገመግመው በመጠበቅ ላይ ነው (%(why)s)።"
+
+#: apps/checkin/views.py
+msgid "You checked out. %(why)s"
+msgstr "ወጥተዋል። %(why)s"
+
+#: apps/checkin/views.py
+msgid "You are checked in. Check out when you leave."
+msgstr "ገብተዋል። ሲወጡ ይውጡ።"

@@ -1,0 +1,246 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/proposals/forms.py
+msgid "Nonprofit that would host the day"
+msgstr "활동일을 주최할 비영리단체"
+
+#: apps/proposals/forms.py
+msgid "Propose as"
+msgstr "다음 명의로 제안"
+
+#: apps/proposals/forms.py
+msgid "Myself"
+msgstr "본인"
+
+#: apps/proposals/forms.py
+msgid "Title"
+msgstr "제목"
+
+#: apps/proposals/forms.py
+msgid "What volunteers will do"
+msgstr "봉사자가 할 일"
+
+#: apps/proposals/forms.py
+msgid "Time zone of the venue"
+msgstr "장소의 시간대"
+
+#: apps/proposals/forms.py
+msgid "Starts"
+msgstr "시작"
+
+#: apps/proposals/forms.py
+msgid "Ends"
+msgstr "종료"
+
+#: apps/proposals/forms.py
+msgid "Venue name"
+msgstr "장소 이름"
+
+#: apps/proposals/forms.py
+msgid "Street address"
+msgstr "도로명 주소"
+
+#: apps/proposals/forms.py
+msgid "City"
+msgstr "도시"
+
+#: apps/proposals/forms.py
+msgid "Venue pin (latitude, longitude)"
+msgstr "장소 핀 (위도, 경도)"
+
+#: apps/proposals/forms.py
+msgid "In a maps app, press and hold the venue, then copy the two numbers."
+msgstr "지도 앱에서 장소를 길게 누른 다음 두 숫자를 복사하세요."
+
+#: apps/proposals/forms.py
+msgid "Check-in distance (metres)"
+msgstr "체크인 허용 거리 (미터)"
+
+#: apps/proposals/forms.py
+msgid "Places"
+msgstr "장소"
+
+#: apps/proposals/forms.py
+msgid "The place is public and open to anyone (a park, a street, a hall with open doors)."
+msgstr "장소는 공개되어 있으며 누구에게나 열려 있어야 합니다 (공원, 거리, 문이 열린 홀 등)."
+
+#: apps/proposals/forms.py
+msgid "Your full name"
+msgstr "성명"
+
+#: apps/proposals/forms.py
+msgid "Typing your name accepts the host statement above. It is saved with its version."
+msgstr "이름을 입력하면 위의 주최자 진술에 동의하는 것입니다. 진술은 버전과 함께 저장됩니다."
+
+#: apps/proposals/forms.py
+msgid "Enter two numbers like 32.0853, 34.7818 (latitude, then longitude)."
+msgstr "32.0853, 34.7818와 같이 두 숫자(위도, 경도 순)를 입력해 주십시오."
+
+#: apps/proposals/forms.py
+msgid "The day must end after it starts."
+msgstr "종료 시각은 시작 시각 이후여야 합니다."
+
+#: apps/proposals/forms.py
+msgid "A volunteer day lasts at most 24 hours."
+msgstr "봉사 활동일은 최대 24시간까지 진행할 수 있습니다."
+
+#: apps/proposals/forms.py
+msgid "The day must start in the future."
+msgstr "시작 시각은 미래여야 합니다."
+
+#: apps/proposals/rules.py
+msgid "Confirm that you are 18 or older before you take part in this."
+msgstr "참여하기 전에 18세 이상임을 확인해 주세요."
+
+#: apps/proposals/rules.py
+msgid "You cannot propose a day for this business."
+msgstr "이 업체를 위해서는 활동일을 제안할 수 없습니다."
+
+#: apps/proposals/rules.py
+msgid "Proposing a day opens once you are an Active member."
+msgstr "활동일 제안은 활동 회원이 되면 열립니다."
+
+#: apps/proposals/rules.py
+msgid "You already have %(count)d proposals waiting. Withdraw one or wait for an answer."
+msgstr "응답을 기다리는 제안이 %(count)d건 있습니다. 하나를 철회하거나 응답을 기다려 주세요."
+
+#: apps/proposals/rules.py
+msgid "Read and tick the risk statement before you join this day."
+msgstr "이 활동에 참여하기 전에 위험 고지를 읽고 체크해 주세요."
+
+#: apps/proposals/services.py
+msgid "Only a claimed nonprofit can host a proposed day."
+msgstr "소유권이 확인된 비영리단체만 제안된 활동일을 주최할 수 있습니다."
+
+#: apps/proposals/services.py
+msgid "Type your full name to accept the host statement."
+msgstr "주최자 진술에 동의하려면 성명을 입력하세요."
+
+#: apps/proposals/services.py
+msgid "The place must be in the host's country."
+msgstr "장소는 주최자의 국가 내에 있어야 합니다."
+
+#: apps/proposals/services.py
+msgid "Propose a day that starts later, so the host has time to answer."
+msgstr "주최자가 응답할 시간이 있도록 더 늦은 시작 시각으로 활동일을 제안하세요."
+
+#: apps/proposals/services.py
+msgid "This proposal cannot be withdrawn."
+msgstr "이 제안은 철회할 수 없습니다."
+
+#: apps/proposals/services.py
+msgid "This proposal is not waiting for you."
+msgstr "이 제안은 귀하의 응답을 기다리고 있지 않습니다."
+
+#: apps/proposals/services.py
+msgid "Your role cannot change volunteer days."
+msgstr "귀하의 역할로는 봉사 활동일을 변경할 수 없습니다."
+
+#: apps/proposals/services.py
+msgid "This day does not ask for a risk statement."
+msgstr "이 활동일은 위험 고지를 요구하지 않습니다."
+
+#: apps/proposals/services.py
+msgid "This day cannot be reported here."
+msgstr "이 활동일은 여기에서 신고할 수 없습니다."
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "You accepted this statement."
+msgstr "귀하는 이 진술에 동의하셨습니다."
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "I am 18 or older and I take part at my own risk."
+msgstr "저는 18세 이상이며 제 책임 하에 참여합니다."
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "Accept and join"
+msgstr "동의하고 참여하기"
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "Something wrong with this day? Tell staff (optional)"
+msgstr "이 활동일에 문제가 있나요? 직원에게 알려 주세요 (선택 사항)"
+
+#: apps/proposals/templates/proposals/_panel.html
+msgid "Report this day"
+msgstr "이 활동일 신고"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "My proposals"
+msgstr "내 제안"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "Propose a volunteer day"
+msgstr "봉사 활동일 제안"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "Open the day"
+msgstr "활동일 열기"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "Withdraw"
+msgstr "철회"
+
+#: apps/proposals/templates/proposals/mine.html
+msgid "You have not proposed a day yet."
+msgstr "아직 제안한 활동일이 없습니다."
+
+#: apps/proposals/templates/proposals/propose.html
+msgid "A claimed nonprofit reads your proposal. If it accepts, the day is posted under its name, with its check-in code and its team to verify the hours. You must be 18 or older, and the place must be public."
+msgstr "소유권이 확인된 비영리단체가 귀하의 제안을 읽습니다. 수락하면 활동일이 그 단체 이름으로 게시되며, 체크인 코드와 시간을 인증할 팀이 함께 제공됩니다. 18세 이상이어야 하며, 장소는 공개되어야 합니다."
+
+#: apps/proposals/templates/proposals/propose.html
+msgid "Send the proposal"
+msgstr "제안 보내기"
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "Proposed days"
+msgstr "제안된 활동일"
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "Accept and host"
+msgstr "수락하고 주최하기"
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "Decline"
+msgstr "거절"
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "No proposals are waiting."
+msgstr "응답을 기다리는 제안이 없습니다."
+
+#: apps/proposals/templates/proposals/queue.html
+msgid "Answered"
+msgstr "응답 완료"
+
+#: apps/proposals/texts.py
+msgid "Host statement (placeholder)"
+msgstr "주최자 진술 (임시 문구)"
+
+#: apps/proposals/texts.py
+msgid "PLACEHOLDER, pending legal review. I propose this volunteer day as its host. I confirm that the place is public, that I am 18 or older, and that I am responsible for what I describe. Better Volunteer is a marketplace and network that connects people; it does not run, supervise or insure this day."
+msgstr "임시 문구, 법률 검토 대기 중. 저는 이 봉사 활동일의 주최자로서 제안합니다. 장소가 공개되어 있고, 제가 18세 이상이며, 제가 설명하는 내용에 책임이 있음을 확인합니다. Better Volunteer는 사람들을 연결하는 시장이자 네트워크이며, 이 활동일을 운영하거나 감독하거나 보험에 가입하지 않습니다."
+
+#: apps/proposals/texts.py
+msgid "Taking part (placeholder)"
+msgstr "참여 (임시 문구)"
+
+#: apps/proposals/texts.py
+msgid "PLACEHOLDER, pending legal review. I am 18 or older. I take part in this volunteer day at my own risk. Better Volunteer connects people and does not run, supervise or insure the day."
+msgstr "임시 문구, 법률 검토 대기 중. 저는 18세 이상이며, 제 책임 하에 이 봉사 활동일에 참여합니다. Better Volunteer는 사람들을 연결하며, 활동일을 운영하거나 감독하거나 보험에 가입하지 않습니다."
+
+#: apps/proposals/views.py
+msgid "Your proposal was sent to the nonprofit."
+msgstr "제안이 비영리단체에 전달되었습니다."
+
+#: apps/proposals/views.py
+msgid "You are signed up."
+msgstr "신청이 완료되었습니다."
+
+#: apps/proposals/views.py
+msgid "Thank you. This day is hidden while staff look at it."
+msgstr "감사합니다. 직원이 검토하는 동안 이 활동일은 숨겨집니다."

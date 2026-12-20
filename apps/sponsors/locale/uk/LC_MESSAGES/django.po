@@ -1,0 +1,254 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/sponsors/catalog.py
+msgid "Starter"
+msgstr "Стартовий"
+
+#: apps/sponsors/catalog.py
+msgid "Basic"
+msgstr "Базовий"
+
+#: apps/sponsors/catalog.py
+msgid "Pro"
+msgstr "Про"
+
+#: apps/sponsors/catalog.py
+msgid "Ultimate"
+msgstr "Максимальний"
+
+#: apps/sponsors/services.py
+msgid "That plan does not exist."
+msgstr "Такого плану не існує."
+
+#: apps/sponsors/services.py
+msgid "Only the owner of a business can choose its plan."
+msgstr "Лише власник бізнесу може обрати його план."
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "1 star"
+msgstr "1 зірка"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "Investment"
+msgstr "Інвестиція"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "Pricing is agreed when you join"
+msgstr "Ціну узгоджують під час приєднання"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "No gift cards"
+msgstr "Без подарункових карток"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "Benefits"
+msgstr "Переваги"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "Logo and links displayed in rotation"
+msgstr "Логотип і посилання показуються по черзі"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "Business listed as an official sponsor"
+msgstr "Бізнес зазначено як офіційного спонсора"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "Free backup"
+msgstr "Безкоштовна резервна копія"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "No free backup"
+msgstr "Без безкоштовної резервної копії"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "Your plan"
+msgstr "Ваш план"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "%(count)s stars"
+msgstr "%(count)s зірок"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "%(amount)s %(currency)s a year"
+msgstr "%(amount)s %(currency)s на рік"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "%(amount)s %(currency)s a month"
+msgstr "%(amount)s %(currency)s на місяць"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "Discounts of %(low)s to %(high)s for Better Volunteer members"
+msgstr "Знижки від %(low)s до %(high)s для учасників Better Volunteer"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "Gift cards for Better Volunteer members, %(low)s to %(high)s"
+msgstr "Подарункові картки для учасників Better Volunteer, від %(low)s до %(high)s"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "Posts visible to members each month: %(count)s"
+msgstr "Публікації, які учасники бачать щомісяця: %(count)s"
+
+#: apps/sponsors/templates/sponsors/_plan.html
+msgid "Choose %(name)s"
+msgstr "Обрати %(name)s"
+
+#: apps/sponsors/templates/sponsors/_slot.html
+msgid "Sponsored"
+msgstr "Спонсоровано"
+
+#: apps/sponsors/templates/sponsors/_slot.html
+msgid "Go ad-free"
+msgstr "Перейти без реклами"
+
+#: apps/sponsors/templates/sponsors/_slot.html
+msgid "From %(name)s"
+msgstr "Від %(name)s"
+
+#: apps/sponsors/templates/sponsors/_sponsored.html
+msgid "by %(name)s"
+msgstr "від %(name)s"
+
+#: apps/sponsors/templates/sponsors/_viewer.html
+msgid "Join as a business to choose a plan. No payment is taken here."
+msgstr "Приєднайтеся як бізнес, щоб обрати план. Тут оплата не стягується."
+
+#: apps/sponsors/templates/sponsors/_viewer.html
+msgid "Join as a business"
+msgstr "Приєднатися як бізнес"
+
+#: apps/sponsors/templates/sponsors/_viewer.html
+msgid "Log in"
+msgstr "Увійти"
+
+#: apps/sponsors/templates/sponsors/_viewer.html
+msgid "Plans are for businesses. Register a business to choose one. No payment is taken here."
+msgstr "Плани призначені для бізнесів. Зареєструйте бізнес, щоб обрати план. Тут оплата не стягується."
+
+#: apps/sponsors/templates/sponsors/_viewer.html
+msgid "Register a business"
+msgstr "Зареєструвати бізнес"
+
+#: apps/sponsors/templates/sponsors/_viewer.html
+msgid "No plan chosen yet"
+msgstr "План ще не обрано"
+
+#: apps/sponsors/templates/sponsors/_viewer.html
+msgid "Choosing a plan tells us which one you want. No payment is taken here."
+msgstr "Обравши план, ми дізнаємося, який саме вам потрібен. Тут оплата не стягується."
+
+#: apps/sponsors/templates/sponsors/_viewer.html
+msgid "Your businesses"
+msgstr "Ваші бізнеси"
+
+#: apps/sponsors/templates/sponsors/_viewer.html
+msgid "Sponsorship plan of %(name)s"
+msgstr "План спонсорства: %(name)s"
+
+#: apps/sponsors/templates/sponsors/_viewer.html
+msgid "Only the owner of %(name)s can choose its plan."
+msgstr "Лише власник %(name)s може обрати його план."
+
+#: apps/sponsors/templates/sponsors/adfree.html
+msgid "Hide the Sponsored messages. Nothing else changes."
+msgstr "Сховати повідомлення «Спонсоровано». Більше нічого не зміниться."
+
+#: apps/sponsors/templates/sponsors/adfree.html
+msgid "You have the ad-free membership. No Sponsored message is shown to you."
+msgstr "У вас членство без реклами. Жодне повідомлення «Спонсоровано» вам не показується."
+
+#: apps/sponsors/templates/sponsors/adfree.html
+msgid "The ad-free membership hides every Sponsored message on the site for your account. Volunteer days, hours, levels and rewards do not change."
+msgstr "Членство без реклами приховує всі повідомлення «Спонсоровано» на сайті для вашого облікового запису. Дні волонтерства, години, рівні та нагороди не змінюються."
+
+#: apps/sponsors/templates/sponsors/adfree.html
+msgid "The fee is not set yet, so nothing can be paid here."
+msgstr "Плату ще не встановлено, тож здійснити оплату тут неможливо."
+
+#: apps/sponsors/templates/sponsors/adfree.html
+msgid "Continue to payment"
+msgstr "Перейти до оплати"
+
+#: apps/sponsors/templates/sponsors/adfree.html
+msgid "Payment is not available yet."
+msgstr "Оплата ще недоступна."
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "Sponsorship plans"
+msgstr "Плани спонсорства"
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "Founding partners"
+msgstr "Засновницькі партнери"
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "Four ways for a business to sponsor Better Volunteer, from Starter to Ultimate: member discounts, gift cards and visibility."
+msgstr "Чотири способи для бізнесу підтримати Better Volunteer, від Стартового до Максимального: знижки для учасників, подарункові картки та видимість."
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "Be one of the first businesses on Better Volunteer: give Active members a discount and be listed on Perks near me."
+msgstr "Станьте одним із перших бізнесів на Better Volunteer: дайте знижку активним учасникам і будьте в переліку «Пільги поруч»."
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "Sponsor the people who make your community better"
+msgstr "Підтримайте людей, які роблять вашу громаду кращою"
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "Every plan puts your business in front of volunteers and funds rewards for the people who give their time. Start small and grow into the next plan."
+msgstr "Кожен план ставить ваш бізнес на видноті перед волонтерами та фінансує нагороди для людей, які дарують свій час. Почніть з малого і переходьте до наступного плану."
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "Compare the plans"
+msgstr "Порівняйте плани"
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "No business has joined yet, so nothing can be redeemed today."
+msgstr "Жоден бізнес ще не приєднався, тож сьогодні нічого не можна погасити."
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "These plans are a draft and may change before the first sponsors join."
+msgstr "Ці плани є проєктом і можуть змінитися до приєднання перших спонсорів."
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "Be one of the first businesses on Better Volunteer"
+msgstr "Станьте одним із перших бізнесів на Better Volunteer"
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "There is one offer today. Plans with prices are not set yet."
+msgstr "Сьогодні доступна одна пропозиція. Плани з цінами ще не встановлено."
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "Become a founding partner"
+msgstr "Стати засновницьким партнером"
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "Open your pledge"
+msgstr "Відкрийте свою обіцянку"
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "The offer"
+msgstr "Пропозиція"
+
+#: apps/sponsors/templates/sponsors/plans.html
+msgid "See how it looks and how it works"
+msgstr "Подивіться, як це виглядає і як працює"
+
+#: apps/sponsors/views.py
+msgid "Your plan is now %(name)s."
+msgstr "Ваш план тепер: %(name)s."
+
+#: apps/sponsors/views.py
+msgid "Your plan is already %(name)s."
+msgstr "Ваш план уже: %(name)s."
+
+#: apps/sponsors/views.py
+msgid "Fee: %(amount)s %(currency)s a month."
+msgstr "Плата: %(amount)s %(currency)s на місяць."
+
+#: apps/sponsors/views.py
+msgid "Fee: %(amount)s %(currency)s a year."
+msgstr "Плата: %(amount)s %(currency)s на рік."

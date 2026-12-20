@@ -1,0 +1,268 @@
+#
+msgid ""
+msgstr ""
+"Language: tl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/socials/hosting.py
+msgid "%(what)s is too long (at most %(limit)d characters)."
+msgstr "Masyadong mahaba ang %(what)s (hanggang %(limit)d karakter lamang)."
+
+#: apps/socials/hosting.py
+msgid "%(what)s may not contain a web address or an email address."
+msgstr "Hindi maaaring maglaman ng web address o email address ang %(what)s."
+
+#: apps/socials/hosting.py
+msgid "Only an owner or admin of a business with the pledge can host a social."
+msgstr "Tanging ang may-ari o tagapangasiwa ng negosyong may pangako ang maaaring mag-host ng social."
+
+#: apps/socials/hosting.py
+msgid "Pick one of the days in the list."
+msgstr "Pumili ng isa sa mga araw sa listahan."
+
+#: apps/socials/hosting.py
+msgid "The social must start after the day ends and within %(hours)d hours of it, and not too soon."
+msgstr "Dapat magsimula ang social pagkatapos matapos ang araw at sa loob ng %(hours)d oras mula rito, at hindi masyadong maaga."
+
+#: apps/socials/hosting.py
+msgid "The place"
+msgstr "Ang lugar"
+
+#: apps/socials/hosting.py
+msgid "Say where the social is."
+msgstr "Sabihin kung saan gaganapin ang social."
+
+#: apps/socials/hosting.py
+msgid "The size of a social is between %(low)d and %(high)d people."
+msgstr "Ang laki ng social ay nasa pagitan ng %(low)d at %(high)d katao."
+
+#: apps/socials/hosting.py
+msgid "The offer"
+msgstr "Ang alok"
+
+#: apps/socials/hosting.py
+msgid "Offers are switched off."
+msgstr "Nakasara ang mga alok."
+
+#: apps/socials/hosting.py
+msgid "Socials that serve alcohol are switched off."
+msgstr "Nakasara ang mga social na naghahain ng alak."
+
+#: apps/socials/hosting.py
+msgid "Your business already has a social for this day."
+msgstr "May social na ang iyong negosyo para sa araw na ito."
+
+#: apps/socials/hosting.py
+msgid "That social is not yours to cancel."
+msgstr "Hindi mo maaaring kanselahin ang social na iyon."
+
+#: apps/socials/hosting.py
+msgid "That social is not yours to decide."
+msgstr "Hindi sa iyo ang pagpapasya sa social na iyon."
+
+#: apps/socials/hosting.py
+msgid "This social was already decided."
+msgstr "Napagpasyahan na ang social na ito."
+
+#: apps/socials/hosting.py
+msgid "This social has already started."
+msgstr "Nagsimula na ang social na ito."
+
+#: apps/socials/invites.py
+msgid "This social is not available."
+msgstr "Hindi available ang social na ito."
+
+#: apps/socials/invites.py
+msgid "Only a crew that signed up for this day can be asked."
+msgstr "Tanging ang crew na nagpalista para sa araw na ito ang maaaring tanungin."
+
+#: apps/socials/manageviews.py
+msgid "Enter the date and time of the social."
+msgstr "Ilagay ang petsa at oras ng social."
+
+#: apps/socials/manageviews.py
+msgid "Pick a day and give the size of the social."
+msgstr "Pumili ng araw at ilagay ang laki ng social."
+
+#: apps/socials/manageviews.py
+msgid "Sent to the nonprofit. It shows to the people of the day once they accept."
+msgstr "Ipinadala sa nonprofit. Ipapakita ito sa mga tao ng araw kapag tinanggap nila."
+
+#: apps/socials/manageviews.py
+msgid "Nothing to do."
+msgstr "Walang dapat gawin."
+
+#: apps/socials/manageviews.py
+msgid "The social is cancelled."
+msgstr "Kinansela na ang social."
+
+#: apps/socials/manageviews.py
+msgid "Accepted. It shows to the people of the day."
+msgstr "Tinanggap. Ipinapakita ito sa mga tao ng araw."
+
+#: apps/socials/manageviews.py
+msgid "Declined."
+msgstr "Tinanggihan."
+
+#: apps/socials/replies.py
+msgid "Choose going or not for me."
+msgstr "Piliin kung pupunta ako o hindi."
+
+#: apps/socials/replies.py
+msgid "This social is full."
+msgstr "Puno na ang social na ito."
+
+#: apps/socials/templates/socials/_member.html
+msgid "After the day: a social"
+msgstr "Pagkatapos ng araw: isang social"
+
+#: apps/socials/templates/socials/_member.html
+msgid "Alcohol is served. Members of any age are never asked to drink."
+msgstr "Naghahain ng alak. Hindi kailanman hinihilingan ng pag-inom ang mga miyembro, anuman ang edad."
+
+#: apps/socials/templates/socials/_member.html
+msgid "Sponsored"
+msgstr "Sponsored"
+
+#: apps/socials/templates/socials/_member.html
+msgid "You are going."
+msgstr "Pupunta ka."
+
+#: apps/socials/templates/socials/_member.html
+msgid "I will come"
+msgstr "Pupunta ako"
+
+#: apps/socials/templates/socials/_member.html
+msgid "Not for me"
+msgstr "Hindi para sa akin"
+
+#: apps/socials/templates/socials/_member.html
+msgid "Hosted by <strong>%(name)s</strong>"
+msgstr "Hino-host ni <strong>%(name)s</strong>"
+
+#: apps/socials/templates/socials/_member.html
+msgid "Room for %(total)s person."
+msgid_plural "Room for %(total)s people."
+msgstr[0] "May puwang para sa %(total)s tao."
+msgstr[1] "May puwang para sa %(total)s na tao."
+
+#: apps/socials/templates/socials/_member.html
+msgid "Ask my crew: %(name)s"
+msgstr "Tanungin ang aking crew: %(name)s"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Socials"
+msgstr "Mga social"
+
+#: apps/socials/templates/socials/manage.html
+msgid "After-good socials"
+msgstr "Mga social pagkatapos ng kabutihan"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Socials after your days"
+msgstr "Mga social pagkatapos ng iyong mga araw"
+
+#: apps/socials/templates/socials/manage.html
+msgid "A social is a gathering you host after a volunteer day, for the people who were on that day. A nonprofit has to accept it first. Only people of that day see it, on the day's page and in their recap. You see how many are coming, never who: a number under 10 reads Fewer than 10."
+msgstr "Ang social ay pagtitipong iyong hino-host pagkatapos ng araw ng pagboboluntaryo, para sa mga taong naroon sa araw na iyon. Kailangan muna itong tanggapin ng isang nonprofit. Tanging ang mga tao ng araw na iyon ang makakakita nito, sa pahina ng araw at sa kanilang recap. Makikita mo kung ilan ang darating, hindi kailanman kung sino: ang bilang na mas mababa sa 10 ay babasahing Mas mababa sa 10."
+
+#: apps/socials/templates/socials/manage.html
+msgid "Only a business with the pledge can host a social."
+msgstr "Tanging ang negosyong may pangako ang maaaring mag-host ng social."
+
+#: apps/socials/templates/socials/manage.html
+msgid "Day"
+msgstr "Araw"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Starts (after the day ends)"
+msgstr "Magsisimula (pagkatapos matapos ang araw)"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Where"
+msgstr "Saan"
+
+#: apps/socials/templates/socials/manage.html
+msgid "One line you offer (optional, plain words, no web address)"
+msgstr "Isang linya ng iyong alok (opsyonal, payak na salita, walang web address)"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Alcohol is served"
+msgstr "Naghahain ng alak"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Send to the nonprofit"
+msgstr "Ipadala sa nonprofit"
+
+#: apps/socials/templates/socials/manage.html
+msgid "No day can host a social right now."
+msgstr "Walang araw na maaaring mag-host ng social sa ngayon."
+
+#: apps/socials/templates/socials/manage.html
+msgid "Only owners and admins can host a social."
+msgstr "Tanging ang mga may-ari at tagapangasiwa ang maaaring mag-host ng social."
+
+#: apps/socials/templates/socials/manage.html
+msgid "Your socials"
+msgstr "Ang iyong mga social"
+
+#: apps/socials/templates/socials/manage.html
+msgid "People coming:"
+msgstr "Mga darating:"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Cancel"
+msgstr "Kanselahin"
+
+#: apps/socials/templates/socials/manage.html
+msgid "No socials yet."
+msgstr "Wala pang social."
+
+#: apps/socials/templates/socials/manage.html
+msgid "Partner businesses may ask to host a social after one of your days. It shows to the people of that day only once you accept."
+msgstr "Maaaring humiling ang mga partner na negosyo na mag-host ng social pagkatapos ng isa sa iyong mga araw. Lalabas ito sa mga tao ng araw na iyon kapag tinanggap mo na."
+
+#: apps/socials/templates/socials/manage.html
+msgid "Offer:"
+msgstr "Alok:"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Accept"
+msgstr "Tanggapin"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Decline"
+msgstr "Tanggihan"
+
+#: apps/socials/templates/socials/manage.html
+msgid "No proposals yet."
+msgstr "Wala pang panukala."
+
+#: apps/socials/templates/socials/manage.html
+msgid "Back to your page settings"
+msgstr "Bumalik sa mga setting ng iyong pahina"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Room for how many people (%(low)s to %(high)s)?"
+msgstr "Puwang para sa ilang tao (%(low)s hanggang %(high)s)?"
+
+#: apps/socials/templates/socials/manage.html
+msgid "Room for %(room)s"
+msgstr "May puwang para sa %(room)s"
+
+#: apps/socials/templatetags/socials_parts.py
+msgid "Socials hosted after your days"
+msgstr "Mga social na hino-host pagkatapos ng iyong mga araw"
+
+#: apps/socials/views.py
+msgid "You are going. See you there."
+msgstr "Pupunta ka. Magkita tayo roon."
+
+#: apps/socials/views.py
+msgid "Done. This social will not show to you again."
+msgstr "Tapos na. Hindi na ito muling ipapakita sa iyo."
+
+#: apps/socials/views.py
+msgid "Your crew is asked. They see it on the day's page."
+msgstr "Tinanong na ang iyong crew. Makikita nila ito sa pahina ng araw."

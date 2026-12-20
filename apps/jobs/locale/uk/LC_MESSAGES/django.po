@@ -1,0 +1,397 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/jobs/forms.py
+msgid "Job title"
+msgstr "Назва посади"
+
+#: apps/jobs/forms.py
+msgid "About the job"
+msgstr "Про роботу"
+
+#: apps/jobs/forms.py
+msgid "Describe the work and what it needs. Describe the role, not the person: do not state a preference based on age, sex, religion, nationality, disability or family status."
+msgstr "Опишіть роботу та її вимоги. Описуйте посаду, а не людину: не вказуйте переваг за віком, статтю, релігією, національністю, інвалідністю чи сімейним станом."
+
+#: apps/jobs/forms.py
+msgid "Type"
+msgstr "Тип"
+
+#: apps/jobs/forms.py
+msgid "Cause"
+msgstr "Причина"
+
+#: apps/jobs/forms.py
+msgid "City"
+msgstr "Місто"
+
+#: apps/jobs/forms.py
+msgid "This job can be done remotely"
+msgstr "Цю роботу можна виконувати дистанційно"
+
+#: apps/jobs/forms.py
+msgid "Link to apply"
+msgstr "Посилання для подачі заявки"
+
+#: apps/jobs/forms.py
+msgid "An https address on your own site. Applicants go there; we store nothing about them."
+msgstr "Адреса https на вашому сайті. Кандидати переходять туди; ми нічого про них не зберігаємо."
+
+#: apps/jobs/forms.py
+msgid "Or how to contact you"
+msgstr "Або як з вами зв’язатися"
+
+#: apps/jobs/forms.py
+msgid "For example an email address or a phone number of your team. Shown to everyone."
+msgstr "Наприклад, адреса електронної пошти або номер телефону вашої команди. Показується всім."
+
+#: apps/jobs/forms.py
+msgid "Show until"
+msgstr "Показувати до"
+
+#: apps/jobs/forms.py
+msgid "No cause"
+msgstr "Без сфери діяльності"
+
+#: apps/jobs/forms.py
+msgid "Use an https address without a user name or password."
+msgstr "Використовуйте адресу https без імені користувача та пароля."
+
+#: apps/jobs/forms.py
+msgid "Give a link to apply or a way to contact you."
+msgstr "Вкажіть посилання для подачі заявки або спосіб зв’язатися з вами."
+
+#: apps/jobs/forms.py
+msgid "Give a city, or tick that the job can be done remotely."
+msgstr "Вкажіть місто або позначте, що роботу можна виконувати дистанційно."
+
+#: apps/jobs/forms.py
+msgid "Distance"
+msgstr "Відстань"
+
+#: apps/jobs/forms.py
+msgid "Remote only"
+msgstr "Лише дистанційно"
+
+#: apps/jobs/forms.py
+msgid "Any cause"
+msgstr "Будь-який напрям"
+
+#: apps/jobs/forms.py
+msgid "Any type"
+msgstr "Будь-який тип"
+
+#: apps/jobs/forms.py
+msgid "%(n)d miles"
+msgstr "%(n)d миль"
+
+#: apps/jobs/forms.py
+msgid "%(n)d km"
+msgstr "%(n)d км"
+
+#: apps/jobs/forms.py
+msgid "ZIP code or city"
+msgstr "Поштовий індекс або місто"
+
+#: apps/jobs/forms.py
+msgid "Why are you reporting this?"
+msgstr "Чому ви скаржитеся на це?"
+
+#: apps/jobs/models.py
+msgid "Full-time"
+msgstr "Повна зайнятість"
+
+#: apps/jobs/models.py
+msgid "Part-time"
+msgstr "Часткова зайнятість"
+
+#: apps/jobs/models.py
+msgid "Internship"
+msgstr "Стажування"
+
+#: apps/jobs/models.py
+msgid "Contract"
+msgstr "Контракт"
+
+#: apps/jobs/models.py
+msgid "Open"
+msgstr "Відкрити"
+
+#: apps/jobs/models.py
+msgid "Closed"
+msgstr "Закрито"
+
+#: apps/jobs/models.py
+msgid "Hidden by our team"
+msgstr "Приховано нашою командою"
+
+#: apps/jobs/services.py
+msgid "Only approved nonprofits can post job openings."
+msgstr "Вакансії можуть публікувати лише схвалені неприбуткові організації."
+
+#: apps/jobs/services.py
+msgid "Only owners, admins and coordinators can change job openings."
+msgstr "Вакансії можуть змінювати лише власники, адміністратори та координатори."
+
+#: apps/jobs/services.py
+msgid "The end date cannot be in the past."
+msgstr "Дата завершення не може бути в минулому."
+
+#: apps/jobs/services.py
+msgid "An opening can run for at most %(n)d days."
+msgstr "Вакансія може тривати щонайбільше %(n)d днів."
+
+#: apps/jobs/services.py
+msgid "You already have %(n)d open job openings. Close one first."
+msgstr "У вас уже є %(n)d відкритих вакансій. Спершу закрийте одну з них."
+
+#: apps/jobs/services.py
+msgid "Only an open job opening can be changed."
+msgstr "Змінити можна лише відкриту вакансію."
+
+#: apps/jobs/services.py
+msgid "Choose a reason."
+msgstr "Оберіть причину."
+
+#: apps/jobs/services.py
+msgid "You have sent many reports today. Please try again tomorrow."
+msgstr "Сьогодні ви надіслали багато скарг. Спробуйте завтра."
+
+#: apps/jobs/services.py
+msgid "You cannot report your own nonprofit's opening."
+msgstr "Не можна скаржитися на вакансію власної неприбуткової організації."
+
+#: apps/jobs/templates/jobs/_card.html
+msgid "Remote"
+msgstr "Віддалено"
+
+#: apps/jobs/templates/jobs/_card.html
+msgid "%(distance)s away"
+msgstr "за %(distance)s звідси"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Our team hid this opening. Only your team can see it."
+msgstr "Нашою командою цю вакансію приховано. Бачите її лише ваша команда."
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "This opening is closed. Only your team can see it."
+msgstr "Цю вакансію закрито. Бачите її лише ваша команда."
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "This opening has expired. Only your team can see it."
+msgstr "Термін цієї вакансії минув. Бачите її лише ваша команда."
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Posted"
+msgstr "Опубліковано"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Open until"
+msgstr "Відкрито до"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "How to apply"
+msgstr "Як подати заявку"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Apply on the nonprofit's page"
+msgstr "Подайте заявку на сторінці неприбуткової організації"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "(opens in a new tab)"
+msgstr "(відкриється в новій вкладці)"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "This link leaves Better Volunteer. We do not see or keep your application."
+msgstr "Це посилання веде за межі Better Volunteer. Ми не бачимо і не зберігаємо вашу заявку."
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Contact:"
+msgstr "Контакт:"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Better Volunteer does not check openings or employers and is not part of any hiring. Never pay to apply."
+msgstr "Better Volunteer не перевіряє вакансії чи роботодавців і не бере участі в наймі. Ніколи не платіть за подання заявки."
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Report this opening"
+msgstr "Поскаржитися на цю вакансію"
+
+#: apps/jobs/templates/jobs/form.html
+msgid "Post a job opening"
+msgstr "Опублікувати вакансію"
+
+#: apps/jobs/templates/jobs/form.html
+msgid "Change a job opening"
+msgstr "Змінити вакансію"
+
+#: apps/jobs/templates/jobs/form.html
+msgid "Applicants go to your own page or contact. Better Volunteer stores no application. The opening disappears by itself on its end date."
+msgstr "Кандидати переходять на вашу сторінку або до контакту. Better Volunteer не зберігає жодних заявок. Вакансія зникає сама у день завершення."
+
+#: apps/jobs/templates/jobs/form.html
+msgid "Save"
+msgstr "Зберегти"
+
+#: apps/jobs/templates/jobs/form.html
+msgid "Back to your job openings"
+msgstr "Назад до ваших вакансій"
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Jobs at nonprofits"
+msgstr "Робота в неприбуткових організаціях"
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Find paid job openings at nonprofits near you. You apply on the nonprofit's own page; we never see or keep your application."
+msgstr "Знаходьте оплачувані вакансії в неприбуткових організаціях поблизу. Заявку подаєте на власній сторінці неприбуткової організації; ми ніколи не бачимо і не зберігаємо вашу заявку."
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Paid openings posted by nonprofits on Better Volunteer. You apply on the nonprofit's own page."
+msgstr "Оплачувані вакансії, опубліковані неприбутковими організаціями на Better Volunteer. Заявку подаєте на власній сторінці неприбуткової організації."
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Find jobs"
+msgstr "Знайти роботу"
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Search"
+msgstr "Пошук"
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Remote openings follow the nearby ones."
+msgstr "Дистанційні вакансії йдуть після вакансій поблизу."
+
+#: apps/jobs/templates/jobs/list.html
+msgid "We could not find that place. Try a five-digit ZIP code, or a city such as Austin, TX."
+msgstr "Не вдалося знайти це місце. Спробуйте п'ятизначний поштовий індекс або місто, наприклад Austin, TX."
+
+#: apps/jobs/templates/jobs/list.html
+msgid "We could not find that city. Try its name in English or Hebrew."
+msgstr "Не вдалося знайти це місто. Спробуйте назву англійською або івритом."
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Showing the newest openings. Narrow the cause, type or distance to see the rest."
+msgstr "Показано найновіші вакансії. Звузьте сферу, тип або відстань, щоб побачити решту."
+
+#: apps/jobs/templates/jobs/list.html
+msgid "No job openings match yet. Nonprofits are still posting openings."
+msgstr "Поки немає вакансій, що відповідають запиту. Неприбуткові організації ще публікують вакансії."
+
+#: apps/jobs/templates/jobs/list.html
+msgid "%(count)s job opening"
+msgid_plural "%(count)s job openings"
+msgstr[0] "%(count)s відкрита вакансія"
+msgstr[1] "%(count)s відкриті вакансії"
+msgstr[2] "%(count)s відкритих вакансій"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Job openings"
+msgstr "Вакансії"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Post paid openings. Applicants go to your own page or contact."
+msgstr "Публікуйте оплачувані вакансії. Кандидати переходять на вашу сторінку або до контакту."
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "You can post job openings once your organization is approved."
+msgstr "Ви зможете публікувати вакансії після схвалення вашої організації."
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Only owners, admins and coordinators can post or change job openings."
+msgstr "Публікувати або змінювати вакансії можуть лише власники, адміністратори та координатори."
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Expired"
+msgstr "Термін минув"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Change"
+msgstr "Змінити"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Close"
+msgstr "Закрити"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "You have not posted a job opening yet."
+msgstr "Ви ще не опублікували жодної вакансії."
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Back to the dashboard"
+msgstr "Назад до панелі керування"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "%(active)s of %(limit)s open"
+msgstr "Відкрито %(active)s із %(limit)s"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "until %(date)s"
+msgstr "до %(date)s"
+
+#: apps/jobs/templates/jobs/report.html
+msgid "Send report"
+msgstr "Надіслати звіт"
+
+#: apps/jobs/templates/jobs/report.html
+msgid "Back to the opening"
+msgstr "Назад до вакансії"
+
+#: apps/jobs/templates/jobs/report.html
+msgid "You are reporting “%(title)s”. Our team looks at every report."
+msgstr "Ви скаржитеся на «%(title)s». Наша команда розглядає кожну скаргу."
+
+#: apps/jobs/templatetags/jobs_tags.py
+msgid "Post job openings"
+msgstr "Опублікувати вакансії"
+
+#: apps/jobs/views.py
+msgid "%(n)d mi"
+msgstr "%(n)d мі"
+
+#: apps/jobs/views.py
+msgid "under 1 mi"
+msgstr "менше 1 мі"
+
+#: apps/jobs/views.py
+msgid "under 1 km"
+msgstr "менше 1 км"
+
+#: apps/jobs/views.py
+msgid "Thank you. Our team will look at this report."
+msgstr "Дякуємо. Наша команда розгляне цю скаргу."
+
+#: apps/jobs/views.py
+msgid "Your job opening is saved."
+msgstr "Вашу вакансію збережено."
+
+#: apps/jobs/views.py
+msgid "The job opening is closed."
+msgstr "Вакансію закрито."
+
+#: data/jobs.json
+msgid "Looks like a scam or asks for money"
+msgstr "Схоже на шахрайство або просить гроші"
+
+#: data/jobs.json
+msgid "Unfair or discriminatory wording"
+msgstr "Несправедливі або дискримінаційні формулювання"
+
+#: data/jobs.json
+msgid "Not a real nonprofit job"
+msgstr "Не справжня робота в неприбутковій організації"
+
+#: data/jobs.json
+msgid "The link or contact does not work"
+msgstr "Посилання або контакт не працюють"
+
+#: data/jobs.json
+msgid "Spam or advertising"
+msgstr "Спам або реклама"
+
+#: data/jobs.json
+msgid "Something else"
+msgstr "Інше"

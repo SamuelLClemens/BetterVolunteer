@@ -1,0 +1,274 @@
+#
+msgid ""
+msgstr ""
+"Language: am\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/waitlist/forms.py
+msgid "I agree that Better Volunteer keeps these answers and emails me to confirm my place and, later, to tell me when I can join. I can remove my address at any time."
+msgstr "Better Volunteer እነዚህን መልሶች እንደሚይዝና ቦታዬን ለማረጋገጥ፣ በኋላም መቀላቀል የምችልበትን ጊዜ ለመንገር ኢሜይል እንደሚልክልኝ እስማማለሁ። አድራሻዬን በማንኛውም ጊዜ ማስወገድ እችላለሁ።"
+
+#: apps/waitlist/forms.py
+msgid "Choose a country"
+msgstr "አገር ይምረጡ"
+
+#: apps/waitlist/forms.py
+msgid "Email address"
+msgstr "ኢሜይል አድራሻ"
+
+#: apps/waitlist/forms.py
+msgid "I am joining as"
+msgstr "የምቀላቀለው በ"
+
+#: apps/waitlist/forms.py
+msgid "Country"
+msgstr "አገር"
+
+#: apps/waitlist/forms.py
+msgid "Preferred language"
+msgstr "የሚመረጥ ቋንቋ"
+
+#: apps/waitlist/forms.py
+msgid "City (optional)"
+msgstr "ከተማ (ግዴታ አይደለም)"
+
+#: apps/waitlist/forms.py
+msgid "Organisation name (optional)"
+msgstr "የድርጅት ስም (ግዴታ አይደለም)"
+
+#: apps/waitlist/forms.py
+msgid "Register number (optional)"
+msgstr "የመዝገብ ቁጥር (ግዴታ አይደለም)"
+
+#: apps/waitlist/forms.py
+msgid "For a nonprofit or business: its number in the official register."
+msgstr "ለትርፍ ያልተቋቋመ ድርጅት ወይም ንግድ፡ በይፋዊው መዝገብ ያለው ቁጥሩ።"
+
+#: apps/waitlist/forms.py
+msgid "Please tick the box so that we may email you."
+msgstr "ኢሜይል ልንልክልዎ እንድንችል ሳጥኑን ምልክት ያድርጉ።"
+
+#: apps/waitlist/forms.py
+msgid "Business name"
+msgstr "የንግድ ስም"
+
+#: apps/waitlist/forms.py
+msgid "What you sell"
+msgstr "የሚሸጡት"
+
+#: apps/waitlist/forms.py
+msgid "Choose a category"
+msgstr "ምድብ ይምረጡ"
+
+#: apps/waitlist/forms.py
+msgid "City"
+msgstr "ከተማ"
+
+#: apps/waitlist/invites.py
+msgid "You can join Better Volunteer now"
+msgstr "አሁን Better Volunteerን መቀላቀል ይችላሉ"
+
+#: apps/waitlist/mail.py
+msgid "Confirm your place on the waiting list"
+msgstr "በጥበቃ ዝርዝሩ ላይ ያለዎትን ቦታ ያረጋግጡ"
+
+#: apps/waitlist/models.py
+msgid "Israel"
+msgstr "እስራኤል"
+
+#: apps/waitlist/models.py
+msgid "United States"
+msgstr "ዩናይትድ ስቴትስ"
+
+#: apps/waitlist/models.py
+msgid "Another country"
+msgstr "ሌላ አገር"
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "What we keep"
+msgstr "የምንይዘው"
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "Your email address, your answers above, and when you agreed to the wording."
+msgstr "ኢሜይል አድራሻዎ፣ ከላይ ያሉ መልሶችዎ፣ እና ቃሉን መቼ እንደተቀበሉ።"
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "No IP address is stored with your entry."
+msgstr "ከመግቢያዎ ጋር ምንም የIP አድራሻ አይቀመጥም።"
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "You can remove your address at any time."
+msgstr "አድራሻዎን በማንኛውም ጊዜ ማስወገድ ይችላሉ።"
+
+#: apps/waitlist/templates/waitlist/_keep.html
+msgid "We send one email with a link. If you do not confirm within %(days)s days, your entry is deleted."
+msgstr "አንድ ኢሜይል ከአገናኝ ጋር እንልካለን። በ%(days)s ቀናት ውስጥ ካላረጋገጡ መግቢያዎ ይሰረዛል።"
+
+#: apps/waitlist/templates/waitlist/_offer.html
+msgid "Not invited yet?"
+msgstr "እስካሁን አልተጋበዙም?"
+
+#: apps/waitlist/templates/waitlist/_offer.html
+msgid "Join the waiting list"
+msgstr "የጥበቃ ዝርዝሩን ተቀላቀል"
+
+#: apps/waitlist/templates/waitlist/_offer.html
+msgid "Join the waiting list with this address"
+msgstr "በዚህ አድራሻ የጥበቃ ዝርዝሩን ተቀላቀል"
+
+#: apps/waitlist/templates/waitlist/_partner_form.html
+msgid "Leave this field empty"
+msgstr "ይህን መስክ ባዶ ይተዉት"
+
+#: apps/waitlist/templates/waitlist/_partner_form.html
+msgid "Become a founding partner"
+msgstr "መስራች አጋር ይሁኑ"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "Confirm your place"
+msgstr "ቦታዎን ያረጋግጡ"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "You are on the list"
+msgstr "በዝርዝሩ ላይ ነዎት"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "Back to the home page"
+msgstr "ወደ መነሻ ገጽ ተመለስ"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "Yes, keep me on the list"
+msgstr "አዎ፣ በዝርዝሩ ላይ አስቀምጠኝ"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "If you did not ask for this, close the page: nothing happens until you press the button, and an unconfirmed entry is deleted."
+msgstr "ይህን ካልጠየቁ ገጹን ይዝጉ፡ አዝራሩን እስኪጫኑ ድረስ ምንም አይሆንም፣ ያልተረጋገጠ መግቢያ ይሰረዛል።"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "<strong>%(email)s</strong> is confirmed. We will email you when there is room for you."
+msgstr "<strong>%(email)s</strong> ተረጋግጧል። ቦታ ሲኖር ኢሜይል እንልክልዎታለን።"
+
+#: apps/waitlist/templates/waitlist/confirm.html
+msgid "Confirm that <strong>%(email)s</strong> should stay on the Better Volunteer waiting list?"
+msgstr "<strong>%(email)s</strong> በBetter Volunteer የጥበቃ ዝርዝር ላይ እንዲቆይ ያረጋግጣሉ?"
+
+#: apps/waitlist/templates/waitlist/email/confirm.txt
+msgid "You asked to join the Better Volunteer waiting list."
+msgstr "የBetter Volunteer የጥበቃ ዝርዝርን እንድትቀላቀል ጠይቀዋል።"
+
+#: apps/waitlist/templates/waitlist/email/confirm.txt
+msgid "Open this link and press the button to confirm your place:"
+msgstr "ቦታዎን ለማረጋገጥ ይህን አገናኝ ይክፈቱና አዝራሩን ይጫኑ፡"
+
+#: apps/waitlist/templates/waitlist/email/confirm.txt
+msgid "If you did not ask for this, ignore this email: an unconfirmed entry is deleted automatically. To remove your address now, go to:"
+msgstr "ይህን ካልጠየቁ ይህን ኢሜይል ችላ ይበሉ፤ ያልተረጋገጠ መግቢያ በራስ-ሰር ይሰረዛል። አድራሻዎን አሁን ለማስወገድ ይሂዱ፡"
+
+#: apps/waitlist/templates/waitlist/email/confirm.txt
+msgid "Better Volunteer"
+msgstr "Better Volunteer"
+
+#: apps/waitlist/templates/waitlist/email/invite.txt
+msgid "You asked to join the Better Volunteer waiting list, and there is now room for you."
+msgstr "የBetter Volunteer የጥበቃ ዝርዝርን እንድትቀላቀል ጠይቀዋል፣ አሁን ቦታ አለ።"
+
+#: apps/waitlist/templates/waitlist/email/invite.txt
+msgid "Open this link to join. It is made for your address only:"
+msgstr "ለመቀላቀል ይህን አገናኝ ይክፈቱ። ለእርስዎ አድራሻ ብቻ የተሰራ ነው፡"
+
+#: apps/waitlist/templates/waitlist/email/invite.txt
+msgid "The link works for %(days)s days. After that you stay on the waiting list and can be invited again."
+msgstr "አገናኙ ለ%(days)s ቀናት ይሰራል። ከዚያ በኋላ በጥበቃ ዝርዝሩ ላይ ይቆያሉ እና በድጋሚ ሊጋበዙ ይችላሉ።"
+
+#: apps/waitlist/templates/waitlist/invalid.html
+msgid "Confirmation link"
+msgstr "የማረጋገጫ አገናኝ"
+
+#: apps/waitlist/templates/waitlist/invalid.html
+msgid "This link no longer works"
+msgstr "ይህ አገናኝ ከአሁን በኋላ አይሰራም"
+
+#: apps/waitlist/templates/waitlist/invalid.html
+msgid "The entry was removed, or it was not confirmed in time and was deleted. You can join the waiting list again."
+msgstr "መግቢያው ተወግዷል፣ ወይም በጊዜ ካልተረጋገጠ ተሰርዟል። የጥበቃ ዝርዝሩን በድጋሚ መቀላቀል ይችላሉ።"
+
+#: apps/waitlist/templates/waitlist/invite_expired.html
+msgid "Invitation link"
+msgstr "የግብዣ አገናኝ"
+
+#: apps/waitlist/templates/waitlist/invite_expired.html
+msgid "This invitation link no longer works"
+msgstr "ይህ የግብዣ አገናኝ ከአሁን በኋላ አይሰራም"
+
+#: apps/waitlist/templates/waitlist/invite_expired.html
+msgid "Invitation links work for a limited time. If you are still on the waiting list, you stay on it, and we will invite you again when there is room."
+msgstr "የግብዣ አገናኞች ለተወሰነ ጊዜ ይሰራሉ። አሁንም በጥበቃ ዝርዝሩ ላይ ከሆኑ ይቆያሉ፣ ቦታ ሲኖር በድጋሚ እንጋብዝዎታለን።"
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "Join the list"
+msgstr "ዝርዝሩን ተቀላቀል"
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "Already invited?"
+msgstr "አስቀድመው ተጋብዘዋል?"
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "Join Better Volunteer"
+msgstr "Better Volunteerን ተቀላቀል"
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "We are opening in %(site_country)s a few spots at a time. Leave your email, and we will invite you as soon as there is room."
+msgstr "በ%(site_country)s ቦታዎችን በጥቂቱ እየከፈትን ነው። ኢሜይልዎን ይተዉ፣ ቦታ ሲኖር ወዲያውኑ እንጋብዝዎታለን።"
+
+#: apps/waitlist/templates/waitlist/join.html
+msgid "%(total)s people are on the list"
+msgstr "%(total)s ሰዎች በዝርዝሩ ላይ ናቸው"
+
+#: apps/waitlist/templates/waitlist/partner.html
+msgid "Tell us about your business. We will invite you when there is room for you."
+msgstr "ስለ ንግድዎ ይንገሩን። ቦታ ሲኖር እንጋብዝዎታለን።"
+
+#: apps/waitlist/templates/waitlist/partner.html
+msgid "Back to the business page"
+msgstr "ወደ የንግድ ገጹ ተመለስ"
+
+#: apps/waitlist/templates/waitlist/remove.html
+msgid "Remove your address"
+msgstr "አድራሻዎን አስወግድ"
+
+#: apps/waitlist/templates/waitlist/remove.html
+msgid "Type the address you gave. If it is on the waiting list, it is deleted at once. We show the same answer whether it was or not."
+msgstr "የሰጡትን አድራሻ ይጻፉ። በጥበቃ ዝርዝሩ ላይ ከሆነ ወዲያውኑ ይሰረዛል። ቢሆንም ባይሆንም ተመሳሳይ መልስ እናሳያለን።"
+
+#: apps/waitlist/templates/waitlist/remove.html
+msgid "Remove my address"
+msgstr "አድራሻዬን አስወግድ"
+
+#: apps/waitlist/templates/waitlist/removed.html
+msgid "Done"
+msgstr "ተጠናቋል"
+
+#: apps/waitlist/templates/waitlist/removed.html
+msgid "If that address was on the waiting list, it has been deleted. You will not hear from us about the list."
+msgstr "ያ አድራሻ በጥበቃ ዝርዝሩ ላይ ከነበረ ተሰርዟል። ስለ ዝርዝሩ ከእኛ አይሰሙም።"
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Check your email"
+msgstr "ኢሜይልዎን ያረጋግጡ"
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Thanks! We just sent you one email with a link. Open it and press the button to hold your spot on the list. It usually arrives within minutes, but on busy days it can take a few days. Check your spam folder too."
+msgstr "እናመሰግናለን! አሁን አንድ ኢሜይል ከአገናኝ ጋር ልከንልዎታል። ይክፈቱና ቦታዎን በዝርዝሩ ላይ ለመያዝ አዝራሩን ይጫኑ። ብዙውን ጊዜ በደቂቃዎች ውስጥ ይደርሳል፣ በተጨናነቁ ቀኖች ግን ጥቂት ቀናት ሊወስድ ይችላል። የአይፈለጌ መልዕክት (spam) አቃፊዎን ደግሞ ይመልከቱ።"
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Typed the wrong address, or the email never came? Remove the address and join again."
+msgstr "የተሳሳተ አድራሻ ጽፈዋል ወይም ኢሜይሉ አልደረሰም? አድራሻውን ያስወግዱና በድጋሚ ይቀላቀሉ።"
+
+#: apps/waitlist/templates/waitlist/thanks.html
+msgid "Remove an address"
+msgstr "አድራሻ አስወግድ"
+
+#: apps/waitlist/views.py
+msgid "Too many tries from here. Please wait a few minutes and try again."
+msgstr "ከዚህ ብዙ ሙከራዎች ተደርገዋል። እባክዎ ጥቂት ደቂቃዎች ይጠብቁና በድጋሚ ይሞክሩ።"

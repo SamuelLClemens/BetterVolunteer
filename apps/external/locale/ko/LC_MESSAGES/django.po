@@ -1,0 +1,155 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/external/services.py
+msgid "Use the https address of your calendar (an .ics link)."
+msgstr "캘린더의 https 주소(.ics 링크)를 사용하세요."
+
+#: apps/external/services.py
+msgid "That address did not give us a calendar file."
+msgstr "해당 주소에서 캘린더 파일을 가져올 수 없었습니다."
+
+#: apps/external/services.py
+msgid "That calendar file is too large."
+msgstr "캘린더 파일이 너무 큽니다."
+
+#: apps/external/services.py
+msgid "We could not read that calendar. Check the address and try again."
+msgstr "해당 캘린더를 읽을 수 없습니다. 주소를 확인하고 다시 시도하세요."
+
+#: apps/external/services.py
+msgid "You cannot change this organization's calendar."
+msgstr "이 단체의 캘린더는 변경할 수 없습니다."
+
+#: apps/external/services.py
+msgid "Too many tries. Please wait an hour."
+msgstr "시도 횟수가 너무 많습니다. 한 시간 후에 다시 시도하세요."
+
+#: apps/external/services.py
+msgid "The calendar was read a moment ago. Please try again in a few minutes."
+msgstr "캘린더를 방금 읽었습니다. 몇 분 후에 다시 시도하세요."
+
+#: apps/external/templates/external/_card.html
+msgid "All day"
+msgstr "종일"
+
+#: apps/external/templates/external/_card.html
+msgid "Log hours (not verified until the organization confirms them)"
+msgstr "시간 기록 (단체가 확인하기 전까지 인증되지 않음)"
+
+#: apps/external/templates/external/_card.html
+msgid "See it on their calendar"
+msgstr "그쪽 캘린더에서 보기"
+
+#: apps/external/templates/external/_card.html
+msgid "Report a problem with this listing"
+msgstr "이 게시물의 문제 신고"
+
+#: apps/external/templates/external/_card.html
+msgid "From %(name)s. Better Volunteer has not checked this day; you sign up on their page."
+msgstr "%(name)s 게시. Better Volunteer가 이 날짜를 확인하지 않았습니다. 해당 단체 페이지에서 신청하세요."
+
+#: apps/external/templates/external/_card.html
+msgid "See it on %(name)s"
+msgstr "%(name)s에서 보기"
+
+#: apps/external/templates/external/_card.html
+msgid "Listed from %(name)s’s own calendar. Better Volunteer has not checked this day, and hours here are not verified by us."
+msgstr "%(name)s의 자체 캘린더에서 가져온 내용입니다. Better Volunteer가 이 날짜를 확인하지 않았으며, 여기의 시간은 당사가 인증하지 않습니다."
+
+#: apps/external/templates/external/_section.html
+msgid "Listed elsewhere"
+msgstr "다른 곳에 게시됨"
+
+#: apps/external/templates/external/_section.html
+msgid "These days come from organisations’ own calendars and from public sources such as the National Park Service. They are not posted on Better Volunteer: you sign up with the organiser, and hours you log for them wait for the organisation to verify them."
+msgstr "이 날짜들은 단체의 자체 캘린더와 국립공원관리청 같은 공공 자료에서 가져왔습니다. Better Volunteer에 직접 게시된 것이 아니므로, 주최 측에 직접 신청하세요. 해당 활동의 시간 기록은 단체가 확인한 후에 인증됩니다."
+
+#: apps/external/templates/external/feed.html
+msgid "Your calendar"
+msgstr "나의 캘린더"
+
+#: apps/external/templates/external/feed.html
+msgid "List days from your own calendar"
+msgstr "회원님의 달력에서 날짜 가져오기"
+
+#: apps/external/templates/external/feed.html
+msgid "Add the address of your public calendar and the coming volunteer days in it appear on Better Volunteer’s Calendar and Explore pages, marked as listed from your calendar and linked back to it. We read it about once a day, never log in to anything and never copy anything but each day’s title, date, place and a short summary. These days are not volunteer days posted here: people sign up with you, and hours are not verified by us."
+msgstr "공개 캘린더의 주소를 추가하면, 그 안의 예정된 봉사 활동일이 Better Volunteer의 캘린더와 둘러보기 페이지에 표시됩니다. 표시에는 귀 캘린더에서 가져왔다는 안내가 붙고 원래 캘린더로 연결됩니다. 하루에 한 번 정도 읽으며, 어떤 것에도 로그인하지 않고, 날짜별 제목, 날짜, 장소, 짧은 요약만 복사합니다. 이 날짜들은 여기에 게시된 봉사 활동일이 아니므로, 사람들은 귀 단체에 직접 신청하며, 시간은 당사가 인증하지 않습니다."
+
+#: apps/external/templates/external/feed.html
+msgid "Your calendar address"
+msgstr "캘린더 주소"
+
+#: apps/external/templates/external/feed.html
+msgid "Add your calendar address"
+msgstr "캘린더 주소 추가"
+
+#: apps/external/templates/external/feed.html
+msgid "Save and read it now"
+msgstr "저장하고 지금 읽기"
+
+#: apps/external/templates/external/feed.html
+msgid "Add and read it now"
+msgstr "추가하고 지금 읽기"
+
+#: apps/external/templates/external/feed.html
+msgid "Only owners and admins of an approved nonprofit can change the calendar."
+msgstr "승인된 비영리단체의 소유자와 관리자만 캘린더를 변경할 수 있습니다."
+
+#: apps/external/templates/external/feed.html
+msgid "What we last read"
+msgstr "마지막으로 읽은 내용"
+
+#: apps/external/templates/external/feed.html
+msgid "Not read successfully yet."
+msgstr "아직 성공적으로 읽지 못했습니다."
+
+#: apps/external/templates/external/feed.html
+msgid "The last try did not work. The days already listed stay for up to a week; check the address."
+msgstr "마지막 시도가 실패했습니다. 이미 등록된 날짜는 최대 일주일 동안 유지됩니다. 주소를 확인하세요."
+
+#: apps/external/templates/external/feed.html
+msgid "Read it again"
+msgstr "다시 읽기"
+
+#: apps/external/templates/external/feed.html
+msgid "Stop listing my calendar"
+msgstr "내 캘린더 등록 중지"
+
+#: apps/external/templates/external/feed.html
+msgid "Back to your dashboard"
+msgstr "대시보드로 돌아가기"
+
+#: apps/external/templates/external/feed.html
+msgid "%(count)s coming day listed, read %(when)s."
+msgid_plural "%(count)s coming days listed, read %(when)s."
+msgstr[0] "예정된 날짜 %(count)s건 등록됨, %(when)s에 읽음."
+
+#: apps/external/views.py
+msgid "Calendar address"
+msgstr "캘린더 주소"
+
+#: apps/external/views.py
+msgid "The https address of your public calendar (an .ics link, or webcal://). Google Calendar, Outlook and most volunteer tools give you one."
+msgstr "공개 캘린더의 https 주소(.ics 링크 또는 webcal://)입니다. Google 캘린더, Outlook 및 대부분의 봉사 도구에서 제공합니다."
+
+#: apps/external/views.py
+msgid "Your calendar was read. Its coming days are listed."
+msgstr "캘린더를 읽었습니다. 예정된 날짜가 등록되었습니다."
+
+#: apps/external/views.py
+msgid "Your calendar is no longer listed."
+msgstr "캘린더가 더 이상 등록되지 않습니다."
+
+#: apps/external/views.py
+msgid "Too many reports. Please try again later."
+msgstr "신고가 너무 많습니다. 나중에 다시 시도하세요."
+
+#: apps/external/views.py
+msgid "Thank you. We will look at this day."
+msgstr "감사합니다. 이 날짜를 검토하겠습니다."

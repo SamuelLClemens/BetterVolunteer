@@ -359,7 +359,7 @@ msgstr "באיזו תדירות (לתרומה בלבד)"
 
 #: apps/giving/forms.py
 msgid "A donation to Better Volunteer's running costs is a promise recorded here: nothing is paid through the site and a donation buys nothing."
-msgstr ""
+msgstr "תרומה לעלויות התפעול של Better Volunteer נרשמת כאן כהתחייבות: דרך האתר לא משולם דבר, ותרומה אינה קונה דבר."
 
 #: apps/giving/forms.py
 msgid "Show our name as a supporter (a donation only)"
@@ -367,7 +367,7 @@ msgstr "הצגת השם שלנו כתומך (לתרומה בלבד)"
 
 #: apps/giving/forms.py
 msgid "Only after Better Volunteer has received it outside the site. The page says Supports Better Volunteer and never an amount."
-msgstr ""
+msgstr "רק לאחר ש-Better Volunteer קיבל אותה מחוץ לאתר. הדף כותב \"תומך ב-Better Volunteer\" ולעולם לא מציין סכום."
 
 #: apps/giving/templates/giving/_supports.html
 msgid "Supports Better Volunteer"
@@ -387,7 +387,7 @@ msgstr "תרומה אינה קונה דבר: אף הצעה, דרגה או תמי
 
 #: apps/giving/templates/giving/manage.html
 msgid "You hand each card over yourself, from your own cards or a named card list. Better Volunteer stores no card number or code, and no card reaches a member until the owner sets a yearly cap."
-msgstr ""
+msgstr "אתם מוסרים כל כרטיס בעצמכם, מהכרטיסים שלכם או מרשימת כרטיסים בשם. Better Volunteer אינו שומר מספר כרטיס או קוד, ואף כרטיס אינו מגיע לחבר לפני שהבעלים קובע תקרה שנתית."
 
 #: apps/giving/templates/giving/manage.html
 msgid "%(total)s in gift cards of %(face)s: %(cards)s cards."
@@ -407,7 +407,7 @@ msgstr "צוות עדיף להתנדב אינו משתתף בהגרלות."
 
 #: apps/giving/drawviews.py
 msgid "Draws are not open to members under 18."
-msgstr ""
+msgstr "הגרלות אינן פתוחות לחברים מתחת לגיל 18."
 
 #: apps/giving/drawviews.py
 msgid "Draws open to members from the first fruit level."
@@ -543,11 +543,11 @@ msgstr "מספר ההשתתפויות עד כה: %(n)s."
 
 #: apps/giving/templates/giving/draws.html
 msgid "Before entries open, the site makes a secret random seed and publishes its SHA-256 fingerprint here. At the close, the entries are put in the order they were made and the list's fingerprint is recorded. The member drawn is entry number HMAC-SHA256(seed, \"draw number:round:list fingerprint\") divided by the number of entries, keeping the remainder. After the draw the seed is published, so anyone with the list can repeat it. The business has no part in it."
-msgstr ""
+msgstr "לפני פתיחת ההרשמה, האתר יוצר זרע אקראי סודי ומפרסם כאן את טביעת האצבע SHA-256 שלו. בסגירה, הערכים מסודרים לפי סדר ההגשה, וטביעת האצבע של הרשימה נרשמת. החבר שנבחר הוא הערך מספר HMAC-SHA256(seed, \"draw number:round:list fingerprint\") חלקי מספר הערכים, והשארית קובעת. לאחר ההגרלה מפורסם הזרע, כך שכל מי שיש לו את הרשימה יכול לחזור על החישוב. לעסק אין חלק בכך."
 
 #: apps/giving/templates/giving/draws.html
 msgid "The member drawn has %(days)s days to accept. A prize declined or not answered in time passes to a second draw by the same method, with the next round number and without the members already drawn. Entry lists are deleted some weeks after the close; the count and fingerprint stay."
-msgstr ""
+msgstr "לחבר שנבחר יש %(days)s ימים לקבל את הפרס. פרס שנדחה או שלא נענה בזמן עובר להגרלה שנייה לפי אותה שיטה, עם מספר הסבב הבא, וללא החברים שכבר נבחרו. רשימות המשתתפים נמחקות כמה שבועות לאחר הסגירה; הספירה וטביעת האצבע נשמרות."
 
 #: apps/giving/templates/giving/manage.html
 msgid "Prize draw"
@@ -583,4 +583,4 @@ msgstr "נסגר ויוגרל ב-%(closes)s"
 
 #: apps/giving/templates/giving/draws.html
 msgid "Notice: entering is free. Rules for prize draws differ by country and state; this page is general information, not legal advice. The draw is set up by the site owner and has not been reviewed by a lawyer."
-msgstr ""
+msgstr "הודעה: ההשתתפות חינמית. הכללים להגרלות פרסים שונים לפי מדינה ואזור; דף זה הוא מידע כללי ואינו ייעוץ משפטי. ההגרלה הוגדרה על ידי בעל האתר ולא נבדקה על ידי עורך דין."

@@ -1,0 +1,395 @@
+#
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/jobs/forms.py
+msgid "Job title"
+msgstr "Chức danh công việc"
+
+#: apps/jobs/forms.py
+msgid "About the job"
+msgstr "Về công việc"
+
+#: apps/jobs/forms.py
+msgid "Describe the work and what it needs. Describe the role, not the person: do not state a preference based on age, sex, religion, nationality, disability or family status."
+msgstr "Mô tả công việc và những gì công việc cần. Hãy mô tả vai trò, không mô tả người: không nêu ưu tiên dựa trên tuổi, giới tính, tôn giáo, quốc tịch, khuyết tật hay tình trạng gia đình."
+
+#: apps/jobs/forms.py
+msgid "Type"
+msgstr "Loại"
+
+#: apps/jobs/forms.py
+msgid "Cause"
+msgstr "Lĩnh vực"
+
+#: apps/jobs/forms.py
+msgid "City"
+msgstr "Thành phố"
+
+#: apps/jobs/forms.py
+msgid "This job can be done remotely"
+msgstr "Công việc này có thể làm từ xa"
+
+#: apps/jobs/forms.py
+msgid "Link to apply"
+msgstr "Liên kết để ứng tuyển"
+
+#: apps/jobs/forms.py
+msgid "An https address on your own site. Applicants go there; we store nothing about them."
+msgstr "Một địa chỉ https trên trang của riêng bạn. Ứng viên sẽ truy cập đó; chúng tôi không lưu bất kỳ thông tin nào về họ."
+
+#: apps/jobs/forms.py
+msgid "Or how to contact you"
+msgstr "Hoặc cách liên hệ với bạn"
+
+#: apps/jobs/forms.py
+msgid "For example an email address or a phone number of your team. Shown to everyone."
+msgstr "Ví dụ địa chỉ email hoặc số điện thoại của nhóm bạn. Hiển thị cho mọi người."
+
+#: apps/jobs/forms.py
+msgid "Show until"
+msgstr "Hiển thị đến"
+
+#: apps/jobs/forms.py
+msgid "No cause"
+msgstr "Không có lĩnh vực"
+
+#: apps/jobs/forms.py
+msgid "Use an https address without a user name or password."
+msgstr "Dùng địa chỉ https, không có tên người dùng hoặc mật khẩu."
+
+#: apps/jobs/forms.py
+msgid "Give a link to apply or a way to contact you."
+msgstr "Hãy cung cấp liên kết để ứng tuyển hoặc cách liên hệ với bạn."
+
+#: apps/jobs/forms.py
+msgid "Give a city, or tick that the job can be done remotely."
+msgstr "Hãy nêu thành phố, hoặc đánh dấu rằng công việc có thể làm từ xa."
+
+#: apps/jobs/forms.py
+msgid "Distance"
+msgstr "Khoảng cách"
+
+#: apps/jobs/forms.py
+msgid "Remote only"
+msgstr "Chỉ làm từ xa"
+
+#: apps/jobs/forms.py
+msgid "Any cause"
+msgstr "Mọi lĩnh vực"
+
+#: apps/jobs/forms.py
+msgid "Any type"
+msgstr "Mọi loại"
+
+#: apps/jobs/forms.py
+msgid "%(n)d miles"
+msgstr "%(n)d dặm"
+
+#: apps/jobs/forms.py
+msgid "%(n)d km"
+msgstr "%(n)d km"
+
+#: apps/jobs/forms.py
+msgid "ZIP code or city"
+msgstr "Mã ZIP hoặc thành phố"
+
+#: apps/jobs/forms.py
+msgid "Why are you reporting this?"
+msgstr "Vì sao bạn báo cáo nội dung này?"
+
+#: apps/jobs/models.py
+msgid "Full-time"
+msgstr "Toàn thời gian"
+
+#: apps/jobs/models.py
+msgid "Part-time"
+msgstr "Bán thời gian"
+
+#: apps/jobs/models.py
+msgid "Internship"
+msgstr "Thực tập"
+
+#: apps/jobs/models.py
+msgid "Contract"
+msgstr "Hợp đồng"
+
+#: apps/jobs/models.py
+msgid "Open"
+msgstr "Mở"
+
+#: apps/jobs/models.py
+msgid "Closed"
+msgstr "Đã đóng"
+
+#: apps/jobs/models.py
+msgid "Hidden by our team"
+msgstr "Đã bị nhóm của chúng tôi ẩn"
+
+#: apps/jobs/services.py
+msgid "Only approved nonprofits can post job openings."
+msgstr "Chỉ các tổ chức phi lợi nhuận đã được phê duyệt mới đăng được tin tuyển dụng."
+
+#: apps/jobs/services.py
+msgid "Only owners, admins and coordinators can change job openings."
+msgstr "Chỉ chủ sở hữu, quản trị viên và điều phối viên mới thay đổi được tin tuyển dụng."
+
+#: apps/jobs/services.py
+msgid "The end date cannot be in the past."
+msgstr "Ngày kết thúc không thể ở quá khứ."
+
+#: apps/jobs/services.py
+msgid "An opening can run for at most %(n)d days."
+msgstr "Một tin tuyển dụng có thể đăng tối đa %(n)d ngày."
+
+#: apps/jobs/services.py
+msgid "You already have %(n)d open job openings. Close one first."
+msgstr "Bạn đã có %(n)d tin tuyển dụng đang mở. Hãy đóng một tin trước."
+
+#: apps/jobs/services.py
+msgid "Only an open job opening can be changed."
+msgstr "Chỉ có thể thay đổi tin tuyển dụng đang mở."
+
+#: apps/jobs/services.py
+msgid "Choose a reason."
+msgstr "Hãy chọn một lý do."
+
+#: apps/jobs/services.py
+msgid "You have sent many reports today. Please try again tomorrow."
+msgstr "Hôm nay bạn đã gửi nhiều báo cáo. Vui lòng thử lại vào ngày mai."
+
+#: apps/jobs/services.py
+msgid "You cannot report your own nonprofit's opening."
+msgstr "Bạn không thể báo cáo tin tuyển dụng của chính tổ chức phi lợi nhuận của bạn."
+
+#: apps/jobs/templates/jobs/_card.html
+msgid "Remote"
+msgstr "Từ xa"
+
+#: apps/jobs/templates/jobs/_card.html
+msgid "%(distance)s away"
+msgstr "cách %(distance)s"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Our team hid this opening. Only your team can see it."
+msgstr "Nhóm chúng tôi đã ẩn tin tuyển dụng này. Chỉ nhóm của bạn mới thấy."
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "This opening is closed. Only your team can see it."
+msgstr "Tin tuyển dụng này đã đóng. Chỉ nhóm của bạn mới thấy."
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "This opening has expired. Only your team can see it."
+msgstr "Tin tuyển dụng này đã hết hạn. Chỉ nhóm của bạn mới thấy."
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Posted"
+msgstr "Ngày đăng"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Open until"
+msgstr "Mở đến"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "How to apply"
+msgstr "Cách ứng tuyển"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Apply on the nonprofit's page"
+msgstr "Ứng tuyển trên trang của tổ chức phi lợi nhuận"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "(opens in a new tab)"
+msgstr "(mở trong tab mới)"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "This link leaves Better Volunteer. We do not see or keep your application."
+msgstr "Liên kết này rời khỏi Better Volunteer. Chúng tôi không xem hay lưu hồ sơ của bạn."
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Contact:"
+msgstr "Liên hệ:"
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Better Volunteer does not check openings or employers and is not part of any hiring. Never pay to apply."
+msgstr "Better Volunteer không kiểm tra tin tuyển dụng hay nhà tuyển dụng và không tham gia vào bất kỳ quy trình tuyển dụng nào. Đừng bao giờ trả tiền để ứng tuyển."
+
+#: apps/jobs/templates/jobs/detail.html
+msgid "Report this opening"
+msgstr "Báo cáo tin tuyển dụng này"
+
+#: apps/jobs/templates/jobs/form.html
+msgid "Post a job opening"
+msgstr "Đăng tin tuyển dụng"
+
+#: apps/jobs/templates/jobs/form.html
+msgid "Change a job opening"
+msgstr "Thay đổi tin tuyển dụng"
+
+#: apps/jobs/templates/jobs/form.html
+msgid "Applicants go to your own page or contact. Better Volunteer stores no application. The opening disappears by itself on its end date."
+msgstr "Ứng viên sẽ đến trang hoặc thông tin liên hệ của bạn. Better Volunteer không lưu hồ sơ nào. Tin tuyển dụng tự biến mất vào ngày kết thúc."
+
+#: apps/jobs/templates/jobs/form.html
+msgid "Save"
+msgstr "Lưu"
+
+#: apps/jobs/templates/jobs/form.html
+msgid "Back to your job openings"
+msgstr "Quay lại các tin tuyển dụng của bạn"
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Jobs at nonprofits"
+msgstr "Việc làm tại tổ chức phi lợi nhuận"
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Find paid job openings at nonprofits near you. You apply on the nonprofit's own page; we never see or keep your application."
+msgstr "Tìm các tin tuyển dụng có lương tại tổ chức phi lợi nhuận gần bạn. Bạn ứng tuyển trên trang của tổ chức; chúng tôi không bao giờ xem hay lưu hồ sơ của bạn."
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Paid openings posted by nonprofits on Better Volunteer. You apply on the nonprofit's own page."
+msgstr "Các tin tuyển dụng có lương do tổ chức phi lợi nhuận đăng trên Better Volunteer. Bạn ứng tuyển trên trang của tổ chức."
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Find jobs"
+msgstr "Tìm việc làm"
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Search"
+msgstr "Tìm kiếm"
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Remote openings follow the nearby ones."
+msgstr "Các tin tuyển dụng từ xa được xếp sau các tin gần bạn."
+
+#: apps/jobs/templates/jobs/list.html
+msgid "We could not find that place. Try a five-digit ZIP code, or a city such as Austin, TX."
+msgstr "Chúng tôi không tìm thấy địa điểm đó. Hãy thử mã bưu chính gồm năm chữ số hoặc tên thành phố như Austin, TX."
+
+#: apps/jobs/templates/jobs/list.html
+msgid "We could not find that city. Try its name in English or Hebrew."
+msgstr "Chúng tôi không tìm thấy thành phố đó. Hãy thử tên bằng tiếng Anh hoặc tiếng Do Thái."
+
+#: apps/jobs/templates/jobs/list.html
+msgid "Showing the newest openings. Narrow the cause, type or distance to see the rest."
+msgstr "Đang hiện các tin mới nhất. Hãy thu hẹp lĩnh vực, loại hoặc khoảng cách để xem phần còn lại."
+
+#: apps/jobs/templates/jobs/list.html
+msgid "No job openings match yet. Nonprofits are still posting openings."
+msgstr "Chưa có tin tuyển dụng nào khớp. Các tổ chức phi lợi nhuận vẫn đang đăng tin."
+
+#: apps/jobs/templates/jobs/list.html
+msgid "%(count)s job opening"
+msgid_plural "%(count)s job openings"
+msgstr[0] "%(count)s tin tuyển dụng"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Job openings"
+msgstr "Vị trí tuyển dụng"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Post paid openings. Applicants go to your own page or contact."
+msgstr "Đăng tin tuyển dụng có lương. Ứng viên sẽ đến trang hoặc thông tin liên hệ của bạn."
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "You can post job openings once your organization is approved."
+msgstr "Bạn có thể đăng tin tuyển dụng sau khi tổ chức của bạn được phê duyệt."
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Only owners, admins and coordinators can post or change job openings."
+msgstr "Chỉ chủ sở hữu, quản trị viên và điều phối viên mới đăng hoặc thay đổi được tin tuyển dụng."
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Expired"
+msgstr "Đã hết hạn"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Change"
+msgstr "Thay đổi"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Close"
+msgstr "Đóng"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "You have not posted a job opening yet."
+msgstr "Bạn chưa đăng tin tuyển dụng nào."
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "Back to the dashboard"
+msgstr "Quay lại bảng điều khiển"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "%(active)s of %(limit)s open"
+msgstr "%(active)s trên %(limit)s đang mở"
+
+#: apps/jobs/templates/jobs/manage.html
+msgid "until %(date)s"
+msgstr "đến %(date)s"
+
+#: apps/jobs/templates/jobs/report.html
+msgid "Send report"
+msgstr "Gửi báo cáo"
+
+#: apps/jobs/templates/jobs/report.html
+msgid "Back to the opening"
+msgstr "Quay lại tin tuyển dụng"
+
+#: apps/jobs/templates/jobs/report.html
+msgid "You are reporting “%(title)s”. Our team looks at every report."
+msgstr "Bạn đang báo cáo “%(title)s”. Nhóm chúng tôi xem xét mọi báo cáo."
+
+#: apps/jobs/templatetags/jobs_tags.py
+msgid "Post job openings"
+msgstr "Đăng tin tuyển dụng"
+
+#: apps/jobs/views.py
+msgid "%(n)d mi"
+msgstr "%(n)d dặm"
+
+#: apps/jobs/views.py
+msgid "under 1 mi"
+msgstr "dưới 1 dặm"
+
+#: apps/jobs/views.py
+msgid "under 1 km"
+msgstr "dưới 1 km"
+
+#: apps/jobs/views.py
+msgid "Thank you. Our team will look at this report."
+msgstr "Cảm ơn bạn. Nhóm chúng tôi sẽ xem xét báo cáo này."
+
+#: apps/jobs/views.py
+msgid "Your job opening is saved."
+msgstr "Tin tuyển dụng của bạn đã được lưu."
+
+#: apps/jobs/views.py
+msgid "The job opening is closed."
+msgstr "Tin tuyển dụng đã đóng."
+
+#: data/jobs.json
+msgid "Looks like a scam or asks for money"
+msgstr "Có vẻ là lừa đảo hoặc yêu cầu tiền"
+
+#: data/jobs.json
+msgid "Unfair or discriminatory wording"
+msgstr "Nội dung không công bằng hoặc phân biệt đối xử"
+
+#: data/jobs.json
+msgid "Not a real nonprofit job"
+msgstr "Không phải việc làm thật của tổ chức phi lợi nhuận"
+
+#: data/jobs.json
+msgid "The link or contact does not work"
+msgstr "Liên kết hoặc thông tin liên hệ không hoạt động"
+
+#: data/jobs.json
+msgid "Spam or advertising"
+msgstr "Thư rác hoặc quảng cáo"
+
+#: data/jobs.json
+msgid "Something else"
+msgstr "Lý do khác"

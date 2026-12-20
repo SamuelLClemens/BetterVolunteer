@@ -1,0 +1,992 @@
+#
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/hours/clock.py
+msgid "The clocks go forward on %(date)s, so %(time)s does not exist. Pick another time."
+msgstr "Часовий перехід на літній час відбудеться %(date)s, тож час %(time)s не існує. Оберіть інший час."
+
+#: apps/hours/clock.py
+msgid "Those hours have not happened yet."
+msgstr "Ці години ще не настали."
+
+#: apps/hours/clock.py
+msgid "These hours overlap hours you already logged at %(org)s on %(date)s."
+msgstr "Ці години перетинаються з годинами, які ви вже записали в %(org)s %(date)s."
+
+#: apps/hours/corrected.py
+msgid "The hours this corrects are no longer verified."
+msgstr "Години, які це виправляє, більше не підтверджені."
+
+#: apps/hours/corrected.py
+msgid "Replaced by the corrected hours."
+msgstr "Замінено виправленими годинами."
+
+#: apps/hours/edits.py
+msgid "not given"
+msgstr "не вказано"
+
+#: apps/hours/edits.py
+msgid "none"
+msgstr "немає"
+
+#: apps/hours/edits.py
+msgid "%(field)s: was %(old)s, now %(new)s"
+msgstr "%(field)s: було %(old)s, тепер %(new)s"
+
+#: apps/hours/edits.py
+msgid "Date"
+msgstr "Дата"
+
+#: apps/hours/edits.py
+msgid "Length"
+msgstr "Тривалість"
+
+#: apps/hours/edits.py
+msgid "Time"
+msgstr "Час"
+
+#: apps/hours/edits.py
+msgid "Description"
+msgstr "Опис"
+
+#: apps/hours/edits.py
+msgid "These are not your hours."
+msgstr "Це не ваші години."
+
+#: apps/hours/edits.py
+msgid "Only hours that are still waiting can be edited. Verified hours can be corrected."
+msgstr "Редагувати можна лише години, які ще очікують розгляду. Підтверджені години можна виправити."
+
+#: apps/hours/edits.py
+msgid "Hours from a check-in cannot be edited. Withdraw them and log them by hand."
+msgstr "Години з відмітки про прихід не можна редагувати. Відкличте їх і запишіть вручну."
+
+#: apps/hours/edits.py
+msgid "Nothing changed."
+msgstr "Нічого не змінилося."
+
+#: apps/hours/edits.py
+msgid "Only verified hours can be corrected. Waiting hours can be edited."
+msgstr "Виправити можна лише підтверджені години. Години, що очікують, можна редагувати."
+
+#: apps/hours/edits.py
+msgid "A correction of these hours is already waiting for the team."
+msgstr "Виправлення цих годин уже очікує на команду."
+
+#: apps/hours/edits.py
+msgid "Asks to correct the hours of %(date)s."
+msgstr "Просить виправити години за %(date)s."
+
+#: apps/hours/forms.py
+msgid "Nonprofit"
+msgstr "Некомерційна організація"
+
+#: apps/hours/forms.py
+msgid "Choose a nonprofit"
+msgstr "Оберіть неприбуткову організацію"
+
+#: apps/hours/forms.py
+msgid "What did you do?"
+msgstr "Що ви робили?"
+
+#: apps/hours/forms.py
+msgid "A few words help the organization recognise your hours."
+msgstr "Кілька слів допоможуть організації визнати ваші години."
+
+#: apps/hours/forms.py
+msgid "Start"
+msgstr "Початок"
+
+#: apps/hours/forms.py
+msgid "End"
+msgstr "Кінець"
+
+#: apps/hours/forms.py
+msgid "An end at or before the start counts as the next day. One entry is 15 minutes to 12 hours."
+msgstr "Кінець, що є раніше або дорівнює початку, відноситься до наступного дня. Один запис триває від 15 хвилин до 12 годин."
+
+#: apps/hours/forms.py
+msgid "Times are on the nonprofit's clock (%(zone)s)."
+msgstr "Час вказано за годинником неприбуткової організації (%(zone)s)."
+
+#: apps/hours/forms.py
+msgid "How long?"
+msgstr "Скільки тривало?"
+
+#: apps/hours/forms.py
+msgid "Send to the team when it joins"
+msgstr "Надіслати команді після приєднання"
+
+#: apps/hours/forms.py
+msgid "When this nonprofit joins Better Volunteer, your name and these hours go once to its team to verify. Untick to keep them private until you send them yourself."
+msgstr "Коли ця неприбуткова організація приєднається до Better Volunteer, ваше ім’я та ці години один раз надійдуть її команді для перевірки. Приберіть позначку, щоб зберігати їх приватно, доки ви самі їх не надішлете."
+
+#: apps/hours/history.py
+msgid "Only verified hours can be corrected."
+msgstr "Виправити можна лише підтверджені години."
+
+#: apps/hours/history.py
+msgid "Only hours that are still waiting can be edited."
+msgstr "Редагувати можна лише години, які ще очікують розгляду."
+
+#: apps/hours/history.py
+msgid "Your correction is waiting for the team. These hours keep counting until it is verified."
+msgstr "Ваше виправлення очікує на команду. Ці години зараховуються, доки його не підтверджено."
+
+#: apps/hours/history.py
+msgid "Your hours are changed. The old values stay in the history."
+msgstr "Ваші години змінено. Попередні значення зберігаються в історії."
+
+#: apps/hours/models.py
+msgid "Waiting"
+msgstr "Очікують"
+
+#: apps/hours/models.py
+msgid "Verified"
+msgstr "Підтверджено"
+
+#: apps/hours/models.py
+msgid "Declined"
+msgstr "Відхилено"
+
+#: apps/hours/models.py
+msgid "Withdrawn"
+msgstr "Відкликано"
+
+#: apps/hours/models.py
+msgid "Corrected"
+msgstr "Виправлено"
+
+#: apps/hours/models.py
+msgid "Logged by hand"
+msgstr "Записано вручну"
+
+#: apps/hours/models.py
+msgid "Checked in by location"
+msgstr "Відмічено на місці"
+
+#: apps/hours/models.py
+msgid "Checked in by QR code"
+msgstr "Відмічено за QR-кодом"
+
+#: apps/hours/models.py
+msgid "Checked in by the team"
+msgstr "Відмічено командою"
+
+#: apps/hours/models.py
+msgid "Entered from the paper sheet"
+msgstr "Внесено з паперового аркуша"
+
+#: apps/hours/models.py
+msgid "Inside the venue radius at check-in and at check-out"
+msgstr "У радіусі місця проведення під час відмітки про прихід і вихід"
+
+#: apps/hours/models.py
+msgid "Scanned the venue's code, and inside the radius at check-in and check-out"
+msgstr "Скановано код місця та перебування в радіусі під час відмітки про прихід і вихід"
+
+#: apps/hours/models.py
+msgid "Inside the venue radius for the whole time, from a clean check-in (position readings)"
+msgstr "Увесь час у радіусі місця проведення, з чистої відмітки про прихід (дані про положення)"
+
+#: apps/hours/models.py
+msgid "Check-out missed; ended at the last position reading inside the venue radius"
+msgstr "Відмітку про вихід пропущено; завершено за останнім даним про положення в радіусі місця проведення"
+
+#: apps/hours/models.py
+msgid "Submitted"
+msgstr "Подано"
+
+#: apps/hours/models.py
+msgid "Flagged for review"
+msgstr "Позначено для перевірки"
+
+#: apps/hours/models.py
+msgid "Edited"
+msgstr "Змінено"
+
+#: apps/hours/models.py
+msgid "Asked to correct"
+msgstr "Запит на виправлення"
+
+#: apps/hours/models.py
+msgid "Self-reported"
+msgstr "Внесено самостійно"
+
+#: apps/hours/models.py
+msgid "Sent for verification"
+msgstr "Надіслано на перевірку"
+
+#: apps/hours/mydownload.py
+msgid "Volunteer day"
+msgstr "День волонтерства"
+
+#: apps/hours/mydownload.py
+msgid "Minutes"
+msgstr "Хвилини"
+
+#: apps/hours/mydownload.py
+msgid "Hours"
+msgstr "Години"
+
+#: apps/hours/mydownload.py
+msgid "Total"
+msgstr "Разом"
+
+#: apps/hours/report.py
+msgid "Choose a first and a last date."
+msgstr "Оберіть першу та останню дату."
+
+#: apps/hours/report.py
+msgid "The last date comes before the first."
+msgstr "Остання дата раніше за першу."
+
+#: apps/hours/report.py
+msgid "A report covers at most a year."
+msgstr "Звіт охоплює не більше одного року."
+
+#: apps/hours/report.py
+msgid "Volunteer"
+msgstr "Волонтер"
+
+#: apps/hours/selfreport.py
+msgid "This nonprofit is not in the official register."
+msgstr "Цієї неприбуткової організації немає в офіційному реєстрі."
+
+#: apps/hours/selfreport.py
+msgid "This nonprofit has joined Better Volunteer. Log your hours with it instead."
+msgstr "Ця неприбуткова організація приєдналася до Better Volunteer. Натомість запишіть години з нею."
+
+#: apps/hours/selfreport.py
+msgid "You already noted exactly these hours."
+msgstr "Ви вже вказали саме ці години."
+
+#: apps/hours/selfreport.py
+msgid "A day has room for at most %(time)s of volunteering, and you have logged %(done)s."
+msgstr "За один день можна зарахувати не більше %(time)s волонтерства, а ви вже записали %(done)s."
+
+#: apps/hours/selfreport.py
+msgid "Too many of your notes are waiting. Please withdraw some first."
+msgstr "Забагато ваших записів очікують розгляду. Спершу відкличте частину з них."
+
+#: apps/hours/selfreport.py
+msgid "Only hours that are still unsent can be withdrawn."
+msgstr "Відкликати можна лише години, які ще не надіслано."
+
+#: apps/hours/selfreport.py
+msgid "Only hours that are still unsent can be sent."
+msgstr "Надіслати можна лише години, які ще не надіслано."
+
+#: apps/hours/selfreport.py
+msgid "This nonprofit has not joined Better Volunteer yet, so nobody can verify these hours."
+msgstr "Ця неприбуткова організація ще не приєдналася до Better Volunteer, тож ніхто не може перевірити ці години."
+
+#: apps/hours/selfreport.py
+msgid "I volunteer with %(name)s. Please claim its page on Better Volunteer so you can verify my volunteer hours: %(url)s"
+msgstr "Я волонтерю в організації %(name)s. Будь ласка, заявіть її сторінку на Better Volunteer, щоб ви могли підтвердити мої години волонтерства: %(url)s"
+
+#: apps/hours/services.py
+msgid "%(hours)d h"
+msgstr "%(hours)d г"
+
+#: apps/hours/services.py
+msgid "%(minutes)d min"
+msgstr "%(minutes)d хв"
+
+#: apps/hours/services.py
+msgid "%(hours)d h %(minutes)d min"
+msgstr "%(hours)d г %(minutes)d хв"
+
+#: apps/hours/services.py
+msgid "Hours can only be logged for days that have started."
+msgstr "Години можна записувати лише за дні, які вже почалися."
+
+#: apps/hours/services.py
+msgid "Hours older than %(days)d days cannot be logged. Ask the organization to help."
+msgstr "Години старші за %(days)d днів записати не можна. Попросіть організацію допомогти."
+
+#: apps/hours/services.py
+msgid "Log at least %(time)s."
+msgstr "Запишіть щонайменше %(time)s."
+
+#: apps/hours/services.py
+msgid "One entry can be at most %(time)s. Log long days as separate entries."
+msgstr "Один запис може тривати щонайбільше %(time)s. Записуйте довгі дні окремими записами."
+
+#: apps/hours/services.py
+msgid "You can only log hours for a volunteer day you joined."
+msgstr "Години можна записувати лише за день волонтерства, до якого ви приєдналися."
+
+#: apps/hours/services.py
+msgid "Hours can only be logged for a volunteer day that took place."
+msgstr "Години можна записувати лише за день волонтерства, який відбувся."
+
+#: apps/hours/services.py
+msgid "The date is not the date of that volunteer day."
+msgstr "Ця дата не є датою того дня волонтерства."
+
+#: apps/hours/services.py
+msgid "That volunteer day lasted %(time)s, so you cannot log more than that for it."
+msgstr "Той день волонтерства тривав %(time)s, тож більше записати не можна."
+
+#: apps/hours/services.py
+msgid "This organization is not taking hours yet."
+msgstr "Ця організація ще не приймає години."
+
+#: apps/hours/services.py
+msgid "You already logged hours for that volunteer day."
+msgstr "Ви вже записали години за той день волонтерства."
+
+#: apps/hours/services.py
+msgid "You already logged exactly these hours."
+msgstr "Ви вже записали саме ці години."
+
+#: apps/hours/services.py
+msgid "Too many of your hours are waiting. Please wait for them to be decided."
+msgstr "Забагато ваших годин очікують розгляду. Зачекайте, поки їх розглянуть."
+
+#: apps/hours/services.py
+msgid "Noted before the nonprofit joined."
+msgstr "Записано до приєднання неприбуткової організації."
+
+#: apps/hours/services.py
+msgid "Only hours that are still waiting can be withdrawn."
+msgstr "Відкликати можна лише години, які ще очікують розгляду."
+
+#: apps/hours/services.py
+msgid "These hours belong to another organization."
+msgstr "Ці години належать іншій організації."
+
+#: apps/hours/services.py
+msgid "Only owners, admins and coordinators can verify hours."
+msgstr "Підтверджувати години можуть лише власники, адміністратори та координатори."
+
+#: apps/hours/services.py
+msgid "You cannot decide your own hours. Another person on the team must."
+msgstr "Ви не можете вирішувати щодо власних годин. Це має зробити інший член команди."
+
+#: apps/hours/services.py
+msgid "These hours were already decided."
+msgstr "Щодо цих годин уже ухвалено рішення."
+
+#: apps/hours/services.py
+msgid "Say why you are declining, so the volunteer knows what to fix."
+msgstr "Вкажіть причину відмови, щоб волонтер знав, що виправити."
+
+#: apps/hours/teamentry.py
+msgid "a team member"
+msgstr "член команди"
+
+#: apps/hours/teamentry.py
+msgid "Entered from the paper sheet by %(name)s."
+msgstr "Внесено з паперового аркуша: %(name)s."
+
+#: apps/hours/teamentry.py
+msgid "Entered at the team's check-in screen by %(name)s."
+msgstr "Внесено на екрані відмітки команди: %(name)s."
+
+#: apps/hours/teamentry.py
+msgid "This volunteer day belongs to another organization."
+msgstr "Цей день волонтерства належить іншій організації."
+
+#: apps/hours/teamentry.py
+msgid "This person did not join the volunteer day."
+msgstr "Ця людина не приєдналася до цього дня волонтерства."
+
+#: apps/hours/templates/hours/_entry.html
+msgid "A correction is waiting for the team. These hours keep counting until it is verified."
+msgstr "Виправлення очікує на команду. Ці години зараховуються, доки його не підтверджено."
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Edit"
+msgstr "Редагувати"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Ask to correct"
+msgstr "Запитати виправлення"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "History"
+msgstr "Історія"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Withdraw these hours"
+msgstr "Відкликати ці години"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Asks to correct your hours of %(date)s"
+msgstr "Просить виправити ваші години за %(date)s"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Correction of your hours of %(date)s"
+msgstr "Виправлення ваших годин за %(date)s"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "Noted on %(date)s"
+msgstr "Записано %(date)s"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "automatically on %(date)s"
+msgstr "автоматично %(date)s"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "by %(name)s on %(date)s"
+msgstr "%(name)s, %(date)s"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "%(name)s wrote: %(note)s"
+msgstr "%(name)s написав: %(note)s"
+
+#: apps/hours/templates/hours/_entry.html
+msgid "A team member"
+msgstr "Член команди"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Find the nonprofit you volunteered with. Nonprofits in the official registers are listed even when they have not joined Better Volunteer: note your hours there and they go to the team when it joins."
+msgstr "Знайдіть неприбуткову організацію, з якою ви волонтерили. Організації з офіційних реєстрів показано, навіть якщо вони ще не приєдналися до Better Volunteer: записуйте там свої години, і вони надійдуть команді після приєднання."
+
+#: apps/hours/templates/hours/_find.html
+msgid "Name in English or Hebrew, or register number"
+msgstr "Назва англійською чи івритом або реєстраційний номер"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Type at least three letters of the name, or the whole number."
+msgstr "Введіть щонайменше три літери назви або весь номер."
+
+#: apps/hours/templates/hours/_find.html
+msgid "Search"
+msgstr "Пошук"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Type at least three letters, or the whole register number."
+msgstr "Введіть щонайменше три літери або весь реєстраційний номер."
+
+#: apps/hours/templates/hours/_find.html
+msgid "That search took too long. Try more of the name, or the register number."
+msgstr "Цей пошук виконувався занадто довго. Введіть більше літер назви або реєстраційний номер."
+
+#: apps/hours/templates/hours/_find.html
+msgid "On Better Volunteer"
+msgstr "На Better Volunteer"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Log hours here"
+msgstr "Записати години тут"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Not on Better Volunteer yet"
+msgstr "Ще не на Better Volunteer"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Note hours here"
+msgstr "Записати примітку про години тут"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Some results are left out. Add more of the name to narrow the list."
+msgstr "Частину результатів пропущено. Додайте більше назви, щоб звузити список."
+
+#: apps/hours/templates/hours/_find.html
+msgid "Nothing found"
+msgstr "Нічого не знайдено"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Check the spelling, or try a shorter part of the name or the register number. A nonprofit that is in no register can register by hand, and once it is approved you can log hours with it."
+msgstr "Перевірте правопис або спробуйте коротшу частину назви чи реєстраційного номера. Неприбуткова організація, якої немає в жодному реєстрі, може зареєструватися вручну; після схвалення ви зможете записувати з нею години."
+
+#: apps/hours/templates/hours/_find.html
+msgid "Find your nonprofit in the registers"
+msgstr "Знайдіть свою неприбуткову організацію в реєстрах"
+
+#: apps/hours/templates/hours/_find.html
+msgid "Where you logged hours before"
+msgstr "Де ви записували години раніше"
+
+#: apps/hours/templates/hours/_noted.html
+msgid "Self-reported, counts toward nothing yet"
+msgstr "Внесено самостійно, поки не зараховується"
+
+#: apps/hours/templates/hours/_noted.html
+msgid "It goes to the team when the nonprofit joins."
+msgstr "Надійде команді після приєднання неприбуткової організації."
+
+#: apps/hours/templates/hours/_noted.html
+msgid "This nonprofit has joined. These hours were meant to go to its team but have not been sent yet; send them so a team member can verify them."
+msgstr "Ця неприбуткова організація приєдналася. Ці години мали надійти її команді, але ще не надіслані; надішліть їх, щоб член команди міг їх перевірити."
+
+#: apps/hours/templates/hours/_noted.html
+msgid "This nonprofit has joined. Send these hours so a team member can verify them."
+msgstr "Ця неприбуткова організація приєдналася. Надішліть ці години, щоб член команди міг їх перевірити."
+
+#: apps/hours/templates/hours/_noted.html
+msgid "Send for verification"
+msgstr "Надіслати на перевірку"
+
+#: apps/hours/templates/hours/_noted.html
+msgid "A claim for this nonprofit is waiting for review."
+msgstr "Заявка на цю неприбуткову організацію очікує розгляду."
+
+#: apps/hours/templates/hours/_noted.html
+msgid "Invite its coordinator"
+msgstr "Запросити її координатора"
+
+#: apps/hours/templates/hours/_noted.html
+msgid "%(name)s has joined, but these hours are still waiting here:"
+msgstr "%(name)s приєдналася, але ці години ще очікують тут:"
+
+#: apps/hours/templates/hours/_queue_entry.html
+msgid "Asks to correct verified hours"
+msgstr "Просить виправити підтверджені години"
+
+#: apps/hours/templates/hours/_queue_entry.html
+msgid "These are your hours. Another team member must decide them."
+msgstr "Це ваші години. Рішення має ухвалити інший член команди."
+
+#: apps/hours/templates/hours/_queue_entry.html
+msgid "Verify"
+msgstr "Підтвердити"
+
+#: apps/hours/templates/hours/_queue_entry.html
+msgid "Details or decline"
+msgstr "Деталі або відмова"
+
+#: apps/hours/templates/hours/change.html
+msgid "Edit hours"
+msgstr "Редагувати години"
+
+#: apps/hours/templates/hours/change.html
+msgid "Ask to correct these hours"
+msgstr "Запросити виправлення цих годин"
+
+#: apps/hours/templates/hours/change.html
+msgid "Edit these hours"
+msgstr "Редагувати ці години"
+
+#: apps/hours/templates/hours/change.html
+msgid "Your verified hours keep counting until a team member verifies the new values. If the team declines, they stay as they are. Nothing is lost: both versions stay in the history."
+msgstr "Ваші підтверджені години зараховуються, доки член команди не підтвердить нові значення. Якщо команда відхилить їх, вони залишаться без змін. Нічого не втрачається: обидві версії зберігаються в історії."
+
+#: apps/hours/templates/hours/change.html
+msgid "Each change you save is kept in the history with its old and new value, and your hours keep waiting for a team member."
+msgstr "Кожна збережена зміна зберігається в історії зі старим і новим значенням, а ваші години очікують на розгляд члена команди."
+
+#: apps/hours/templates/hours/change.html
+msgid "Send the correction"
+msgstr "Надіслати виправлення"
+
+#: apps/hours/templates/hours/change.html
+msgid "Save changes"
+msgstr "Зберегти зміни"
+
+#: apps/hours/templates/hours/change.html
+msgid "Back without saving"
+msgstr "Повернутися без збереження"
+
+#: apps/hours/templates/hours/detail.html
+msgid "See those hours"
+msgstr "Переглянути ці години"
+
+#: apps/hours/templates/hours/detail.html
+msgid "A correction of these hours is waiting for the team. These hours keep counting until it is verified."
+msgstr "Виправлення цих годин очікує на команду. Ці години зараховуються, доки його не підтверджено."
+
+#: apps/hours/templates/hours/detail.html
+msgid "See the correction"
+msgstr "Переглянути виправлення"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Details"
+msgstr "Відомості"
+
+#: apps/hours/templates/hours/detail.html
+msgid "What you did"
+msgstr "Що ви робили"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Source"
+msgstr "Джерело"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Noted"
+msgstr "Внесено"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Status"
+msgstr "Статус"
+
+#: apps/hours/templates/hours/detail.html
+msgid "You"
+msgstr "Ви"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Automatic check"
+msgstr "Автоматична перевірка"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Corrections"
+msgstr "Виправлення"
+
+#: apps/hours/templates/hours/detail.html
+msgid "Back to my hours"
+msgstr "Назад до моїх годин"
+
+#: apps/hours/templates/hours/detail.html
+msgid "This asks to correct your verified hours of %(date)s. Those keep counting until a team member verifies this correction."
+msgstr "Це запит на виправлення ваших підтверджених годин за %(date)s. Вони зараховуються, доки член команди не підтвердить це виправлення."
+
+#: apps/hours/templates/hours/detail.html
+msgid "This correction was verified. It replaced your hours of %(date)s, which stay in the history."
+msgstr "Це виправлення підтверджено. Воно замінило ваші години за %(date)s, які залишаються в історії."
+
+#: apps/hours/templates/hours/detail.html
+msgid "This was a request to correct your hours of %(date)s. Those hours stand as they were."
+msgstr "Це був запит на виправлення ваших годин за %(date)s. Ці години залишаються без змін."
+
+#: apps/hours/templates/hours/detail.html
+msgid "Noted on %(date)s, before this nonprofit joined"
+msgstr "Внесено %(date)s, до приєднання цієї неприбуткової організації"
+
+#: apps/hours/templates/hours/mine.html
+msgid "My hours"
+msgstr "Мої години"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Hours count toward your totals once the nonprofit you helped verifies them."
+msgstr "Години зараховуються до ваших підсумків після того, як неприбуткова організація, якій ви допомагали, їх перевірить."
+
+#: apps/hours/templates/hours/mine.html
+msgid "Log hours"
+msgstr "Внести години"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Totals"
+msgstr "Підсумки"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Verified hours"
+msgstr "Підтверджені години"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Waiting for verification"
+msgstr "Очікують на перевірку"
+
+#: apps/hours/templates/hours/mine.html
+msgid "These count once a team member verifies them."
+msgstr "Вони зараховуються після перевірки членом команди."
+
+#: apps/hours/templates/hours/mine.html
+msgid "Download my verified hours (spreadsheet file)"
+msgstr "Завантажити мої підтверджені години (файл електронної таблиці)"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Volunteer days waiting for your hours"
+msgstr "Дні волонтерства, що очікують на ваші години"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Log hours for this day"
+msgstr "Записати години за цей день"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Not counted"
+msgstr "Не зараховано"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Pages of earlier hours"
+msgstr "Сторінки попередніх годин"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Self-reported at nonprofits that have not joined"
+msgstr "Внесено самостійно в неприбуткових організаціях, які не приєдналися"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Only you can see these. They count toward nothing (your level, Active status or benefits) until the nonprofit joins and a team member verifies them."
+msgstr "Бачите лише ви. Ці години ні на що не впливають (ваш рівень, статус Активний або пільги), доки неприбуткова організація не приєднається і член команди не перевірить їх."
+
+#: apps/hours/templates/hours/mine.html
+msgid "No hours yet"
+msgstr "Годин ще немає"
+
+#: apps/hours/templates/hours/mine.html
+msgid "Log the hours you gave, or find a volunteer day to join. Verified hours start your climb through the levels."
+msgstr "Запишіть години, які ви віддали, або знайдіть день волонтерства, до якого можна приєднатися. Підтверджені години ведуть вас сходинками рівнів."
+
+#: apps/hours/templates/hours/mine.html
+msgid "Find a volunteer day"
+msgstr "Знайти день волонтерства"
+
+#: apps/hours/templates/hours/mine.html
+msgid "With %(count)s nonprofit"
+msgid_plural "With %(count)s nonprofits"
+msgstr[0] "З %(count)s організацією"
+msgstr[1] "З %(count)s організаціями"
+msgstr[2] "З %(count)s організаціями"
+
+#: apps/hours/templates/hours/new.html
+msgid "Your hours wait for a team member of the nonprofit to verify them. Verified hours count toward your totals."
+msgstr "Ваші години очікують, поки член команди неприбуткової організації їх перевірить. Підтверджені години зараховуються до ваших підсумків."
+
+#: apps/hours/templates/hours/new.html
+msgid "Choose a different nonprofit"
+msgstr "Оберіть іншу неприбуткову організацію"
+
+#: apps/hours/templates/hours/new.html
+msgid "Log these hours"
+msgstr "Записати ці години"
+
+#: apps/hours/templates/hours/new.html
+msgid "You did not check out. Your last position reading inside the venue was at %(time)s, so the times below end there. Hours that end within a few minutes of it are verified at once; change the end and the team decides."
+msgstr "Ви не відмітили вихід. Ваш останній запис положення в межах місця проведення був о %(time)s, тож години нижче завершуються саме там. Години, що закінчуються за кілька хвилин до цього, перевіряються одразу; змініть кінець, і рішення ухвалить команда."
+
+#: apps/hours/templates/hours/note.html
+msgid "Note your hours"
+msgstr "Записати свої години"
+
+#: apps/hours/templates/hours/note.html
+msgid "A claim is waiting for review"
+msgstr "Заявку на права очікує розгляд"
+
+#: apps/hours/templates/hours/note.html
+msgid "Unclaimed"
+msgstr "Права не заявлено"
+
+#: apps/hours/templates/hours/note.html
+msgid "About this nonprofit"
+msgstr "Про цю неприбуткову організацію"
+
+#: apps/hours/templates/hours/note.html
+msgid "This nonprofit is listed from the official register and has not joined Better Volunteer, so nobody there can verify your hours yet. Note them here. Only you can see them, and they count toward nothing (your level, Active status or benefits) until the nonprofit joins and a team member verifies them."
+msgstr "Цю неприбуткову організацію внесено з офіційного реєстру, і вона ще не приєдналася до Better Volunteer, тож ніхто там не може перевірити ваші години. Запишіть їх тут. Їх бачите лише ви, і вони ні на що не впливають (ваш рівень, статус Активний або пільги), доки організація не приєднається і член команди не перевірить їх."
+
+#: apps/hours/templates/hours/note.html
+msgid "Note these hours"
+msgstr "Записати ці години"
+
+#: apps/hours/templates/hours/note.html
+msgid "Invite your coordinator"
+msgstr "Запросіть свого координатора"
+
+#: apps/hours/templates/hours/note.html
+msgid "Only the nonprofit's own team can verify your hours. Send its coordinator the link to this nonprofit's page so they can claim it."
+msgstr "Перевірити ваші години може лише власна команда неприбуткової організації. Надішліть її координатору посилання на сторінку цієї організації, щоб він міг її заявити."
+
+#: apps/hours/templates/hours/note.html
+msgid "Link to send"
+msgstr "Посилання для надсилання"
+
+#: apps/hours/templates/hours/note.html
+msgid "Send by WhatsApp"
+msgstr "Надіслати через WhatsApp"
+
+#: apps/hours/templates/hours/note.html
+msgid "Send a text message"
+msgstr "Надіслати текстове повідомлення"
+
+#: apps/hours/templates/hours/note.html
+msgid "Each button opens your own app with the message ready. Better Volunteer never reads your contacts and sends nothing for you."
+msgstr "Кожна кнопка відкриває ваш застосунок із готовим повідомленням. Better Volunteer ніколи не читає ваші контакти і нічого не надсилає за вас."
+
+#: apps/hours/templates/hours/queue.html
+msgid "Verify hours"
+msgstr "Підтвердити години"
+
+#: apps/hours/templates/hours/queue.html
+msgid "Confirm the hours people gave your organization. Verified hours count toward their totals and levels, and each one names the person or rule that verified it."
+msgstr "Підтвердіть години, які люди віддали вашій організації. Перевірені години зараховуються до їхніх підсумків і рівнів, і кожен запис вказує людину або правило, яке його перевірило."
+
+#: apps/hours/templates/hours/queue.html
+msgid "Hours report for a funder"
+msgstr "Звіт про години для донора"
+
+#: apps/hours/templates/hours/queue.html
+msgid "You can verify hours once your organization is approved."
+msgstr "Перевіряти години можна після схвалення вашої організації."
+
+#: apps/hours/templates/hours/queue.html
+msgid "Overdue"
+msgstr "Прострочено"
+
+#: apps/hours/templates/hours/queue.html
+msgid "These have waited more than a week. Please decide them first."
+msgstr "Вони очікують понад тиждень. Будь ласка, розгляньте їх першими."
+
+#: apps/hours/templates/hours/queue.html
+msgid "Nothing is waiting"
+msgstr "Нічого не очікує"
+
+#: apps/hours/templates/hours/queue.html
+msgid "When volunteers log hours with you, they appear here for you to verify. People can log hours for any volunteer day they joined."
+msgstr "Коли волонтери записують у вашій організації години, вони з’являються тут для перевірки. Люди можуть записувати години за будь-який день волонтерства, до якого приєдналися."
+
+#: apps/hours/templates/hours/queue.html
+msgid "Volunteer days"
+msgstr "Дні волонтерства"
+
+#: apps/hours/templates/hours/queue.html
+msgid "Recently decided"
+msgstr "Нещодавно вирішено"
+
+#: apps/hours/templates/hours/queue.html
+msgid "Show all"
+msgstr "Показати всі"
+
+#: apps/hours/templates/hours/report.html
+msgid "Hours report"
+msgstr "Звіт про години"
+
+#: apps/hours/templates/hours/report.html
+msgid "Verified hours for a range of dates, as a file a spreadsheet opens. It lists display names, never email addresses, and changes nothing."
+msgstr "Перевірені години за період у вигляді файлу, який відкривається в електронній таблиці. Список містить відображувані імена, ніколи електронні адреси, і нічого не змінює."
+
+#: apps/hours/templates/hours/report.html
+msgid "Dates"
+msgstr "Дати"
+
+#: apps/hours/templates/hours/report.html
+msgid "First date"
+msgstr "Перша дата"
+
+#: apps/hours/templates/hours/report.html
+msgid "Last date"
+msgstr "Остання дата"
+
+#: apps/hours/templates/hours/report.html
+msgid "Show the total"
+msgstr "Показати підсумок"
+
+#: apps/hours/templates/hours/report.html
+msgid "Download the file"
+msgstr "Завантажити файл"
+
+#: apps/hours/templates/hours/report.html
+msgid "No verified hours fall in these dates."
+msgstr "За ці дати немає перевірених годин."
+
+#: apps/hours/templates/hours/report.html
+msgid "Back to verifying hours"
+msgstr "Назад до перевірки годин"
+
+#: apps/hours/templates/hours/report.html
+msgid "%(count)s entry, %(length)s in all."
+msgid_plural "%(count)s entries, %(length)s in all."
+msgstr[0] "%(count)s запис, %(length)s загалом."
+msgstr[1] "%(count)s записи, %(length)s загалом."
+msgstr[2] "%(count)s записів, %(length)s загалом."
+
+#: apps/hours/templates/hours/review.html
+msgid "Review hours"
+msgstr "Переглянути години"
+
+#: apps/hours/templates/hours/review.html
+msgid "What they did"
+msgstr "Що вони робили"
+
+#: apps/hours/templates/hours/review.html
+msgid "Correction"
+msgstr "Виправлення"
+
+#: apps/hours/templates/hours/review.html
+msgid "These hours ask to replace hours already verified. The verified hours keep counting until a correction is verified; declining it leaves them as they are."
+msgstr "Ці години пропонують замінити вже перевірені години. Перевірені години зараховуються, доки виправлення не буде підтверджено; відхилення залишає їх без змін."
+
+#: apps/hours/templates/hours/review.html
+msgid "See the verified hours"
+msgstr "Переглянути перевірені години"
+
+#: apps/hours/templates/hours/review.html
+msgid "Verified now"
+msgstr "Перевірено зараз"
+
+#: apps/hours/templates/hours/review.html
+msgid "Asked for"
+msgstr "Запитано"
+
+#: apps/hours/templates/hours/review.html
+msgid "Your decision"
+msgstr "Ваше рішення"
+
+#: apps/hours/templates/hours/review.html
+msgid "Verify only hours you know were given. Your name is recorded with the decision."
+msgstr "Перевіряйте лише ті години, про які знаєте, що їх було віддано. Ваше ім’я записується разом із рішенням."
+
+#: apps/hours/templates/hours/review.html
+msgid "Verify these hours"
+msgstr "Перевірити ці години"
+
+#: apps/hours/templates/hours/review.html
+msgid "Decline"
+msgstr "Відхилити"
+
+#: apps/hours/templates/hours/review.html
+msgid "Reason"
+msgstr "Причина"
+
+#: apps/hours/templates/hours/review.html
+msgid "The volunteer sees this, so say what to fix."
+msgstr "Волонтер це бачить, тож вкажіть, що виправити."
+
+#: apps/hours/templates/hours/review.html
+msgid "Decline these hours"
+msgstr "Відхилити ці години"
+
+#: apps/hours/templates/hours/review.html
+msgid "Back to the queue"
+msgstr "Назад до черги"
+
+#: apps/hours/templates/hours/review.html
+msgid "Hours from %(name)s"
+msgstr "Години від %(name)s"
+
+#: apps/hours/templatetags/hours.py
+msgid "%(span)s (next day)"
+msgstr "%(span)s (наступного дня)"
+
+#: apps/hours/templatetags/hours.py
+msgid "Submitted just now"
+msgstr "Щойно подано"
+
+#: apps/hours/templatetags/hours.py
+msgid "Waiting for %(time)s"
+msgstr "Очікує %(time)s"
+
+#: apps/hours/unclaimed.py
+msgid "Your hours are noted. Only you can see them, and they count once the nonprofit has joined and a coordinator verifies them."
+msgstr "Ваші години записано. Бачите їх лише ви, і вони зараховуються після того, як неприбуткова організація приєднається і координатор їх перевірить."
+
+#: apps/hours/unclaimed.py
+msgid "They go to the team when it joins."
+msgstr "Вони надійдуть команді після приєднання."
+
+#: apps/hours/unclaimed.py
+msgid "They stay with you until you send them."
+msgstr "Вони залишаються у вас, доки ви їх не надішлете."
+
+#: apps/hours/unclaimed.py
+msgid "Your hours were sent to the nonprofit. They count once a team member verifies them."
+msgstr "Ваші години надіслано неприбутковій організації. Вони зараховуються після перевірки членом команди."
+
+#: apps/hours/unclaimed.py
+msgid "Your hours are withdrawn."
+msgstr "Ваші години відкликано."
+
+#: apps/hours/verify.py
+msgid "Choose verify or decline."
+msgstr "Оберіть «Перевірити» або «Відхилити»."
+
+#: apps/hours/verify.py
+msgid "The hours are verified and now count."
+msgstr "Години перевірено, тепер вони зараховуються."
+
+#: apps/hours/verify.py
+msgid "The hours are declined. The volunteer sees your reason."
+msgstr "Години відхилено. Волонтер бачить вашу причину."
+
+#: apps/hours/views.py
+msgid "Your hours are logged and verified: %(rule)s."
+msgstr "Ваші години записано та перевірено: %(rule)s."
+
+#: apps/hours/views.py
+msgid "Your hours are logged. They count once the organization verifies them."
+msgstr "Ваші години записано. Вони зараховуються після перевірки організацією."

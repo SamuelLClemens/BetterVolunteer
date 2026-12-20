@@ -1,0 +1,743 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/company/dayviews.py
+msgid "Accepted. Their colleagues sign up on the day's page like anyone."
+msgstr "수락되었습니다. 동료들은 일정 페이지에서 다른 분과 같은 방식으로 등록합니다."
+
+#: apps/company/dayviews.py
+msgid "Declined."
+msgstr "거절되었습니다."
+
+#: apps/company/domains.py
+msgid "Only an owner or admin of an approved business can claim a domain."
+msgstr "승인된 기업의 소유자 또는 관리자만 도메인을 등록할 수 있습니다."
+
+#: apps/company/domains.py
+msgid "Type your company's domain, for example acme.com."
+msgstr "회사의 도메인을 입력해 주십시오. 예: acme.com."
+
+#: apps/company/domains.py
+msgid "That is an email provider or a shared name, not one company's domain. Type your company's own domain."
+msgstr "이 주소는 이메일 제공업체이거나 여러 회사가 공유하는 이름입니다. 회사 고유의 도메인을 입력해 주십시오."
+
+#: apps/company/domains.py
+msgid "A business may claim at most %(count)d domains. Remove one first."
+msgstr "기업은 최대 %(count)d개의 도메인을 등록할 수 있습니다. 먼저 하나를 삭제해 주십시오."
+
+#: apps/company/domains.py
+msgid "That domain is already claimed by a business."
+msgstr "이 도메인은 이미 다른 기업이 등록했습니다."
+
+#: apps/company/domains.py
+msgid "Only an owner or admin of an approved business can remove a domain."
+msgstr "승인된 기업의 소유자 또는 관리자만 도메인을 삭제할 수 있습니다."
+
+#: apps/company/goals.py
+msgid "Only an owner or admin of an approved business can change this."
+msgstr "승인된 기업의 소유자 또는 관리자만 이를 변경할 수 있습니다."
+
+#: apps/company/goals.py
+msgid "Type a whole number of hours from 0 to %(most)d."
+msgstr "0부터 %(most)d까지의 정수 시간을 입력해 주십시오."
+
+#: apps/company/goals.py
+msgid "Only an owner or admin of an approved business can set a challenge."
+msgstr "승인된 기업의 소유자 또는 관리자만 챌린지를 설정할 수 있습니다."
+
+#: apps/company/goals.py
+msgid "Give the challenge a name of 3 to %(most)d letters."
+msgstr "챌린지 이름은 3자부터 %(most)d자까지 입력해 주십시오."
+
+#: apps/company/goals.py
+msgid "Type the goal as a whole number of hours."
+msgstr "목표는 정수 시간으로 입력해 주십시오."
+
+#: apps/company/goals.py
+msgid "Choose a first and a last date."
+msgstr "시작일과 종료일을 선택해 주세요."
+
+#: apps/company/goals.py
+msgid "The last date comes before the first."
+msgstr "종료일이 시작일보다 앞섭니다."
+
+#: apps/company/goals.py
+msgid "A challenge lasts at most %(days)d days."
+msgstr "챌린지는 최대 %(days)d일 동안 진행됩니다."
+
+#: apps/company/goals.py
+msgid "Remove or wait out a running challenge before starting another."
+msgstr "다른 챌린지를 시작하기 전에 진행 중인 챌린지를 삭제하거나 끝날 때까지 기다리십시오."
+
+#: apps/company/goals.py
+msgid "Only an owner or admin of an approved business can remove a challenge."
+msgstr "승인된 기업의 소유자 또는 관리자만 챌린지를 삭제할 수 있습니다."
+
+#: apps/company/grantlines.py
+msgid "Company volunteer grants"
+msgstr "회사 자원봉사 지원금"
+
+#: apps/company/grantlines.py
+msgid "Company"
+msgstr "회사"
+
+#: apps/company/grantlines.py
+msgid "Pledged for one verified hour"
+msgstr "확인된 시간 1시간당 약정 금액"
+
+#: apps/company/grantlines.py
+msgid "Colleagues"
+msgstr "동료"
+
+#: apps/company/grantlines.py
+msgid "Hours"
+msgstr "시간"
+
+#: apps/company/grantlines.py
+msgid "Pledged amount"
+msgstr "약정 금액"
+
+#: apps/company/grants.py
+msgid "Only an owner or admin of an approved business can pledge a grant."
+msgstr "승인된 기업의 소유자 또는 관리자만 지원금을 약정할 수 있습니다."
+
+#: apps/company/grants.py
+msgid "Volunteer grants are not available for your country yet."
+msgstr "귀하의 나라에서는 아직 자원봉사 지원금을 이용할 수 없습니다."
+
+#: apps/company/grants.py
+msgid "Type an amount for one hour, for example 15 or 7.50."
+msgstr "1시간당 금액을 입력해 주십시오. 예: 15 또는 7.50."
+
+#: apps/company/grants.py
+msgid "The amount for one hour must be more than nothing and at most %(most)s."
+msgstr "1시간당 금액은 0보다 커야 하며 %(most)s 이하여야 합니다."
+
+#: apps/company/grants.py
+msgid "The pledge was changed at the same moment. Reload and look."
+msgstr "같은 순간에 약정이 변경되었습니다. 새로고침하여 확인해 주십시오."
+
+#: apps/company/grants.py
+msgid "Only an owner or admin of an approved business can end a pledge."
+msgstr "승인된 기업의 소유자 또는 관리자만 약정을 종료할 수 있습니다."
+
+#: apps/company/join.py
+msgid "You are already on another business's volunteering team. Leave it first."
+msgstr "이미 다른 기업의 자원봉사 팀에 속해 있습니다. 먼저 그 팀에서 나가 주십시오."
+
+#: apps/company/join.py
+msgid "This business has no work email domain that staff have checked yet."
+msgstr "이 기업에는 직원이 확인한 업무용 이메일 도메인이 아직 없습니다."
+
+#: apps/company/join.py
+msgid "Confirm your work address for %(name)s's volunteering team"
+msgstr "%(name)s 자원봉사 팀의 업무용 주소를 확인하십시오"
+
+#: apps/company/join.py
+msgid "Type your work email address, for example name@acme.com."
+msgstr "업무용 이메일 주소를 입력해 주십시오. 예: name@acme.com."
+
+#: apps/company/join.py
+msgid "Use your work address: it must end in one of %(domains)s."
+msgstr "업무용 주소를 사용해 주십시오. %(domains)s 중 하나로 끝나야 합니다."
+
+#: apps/company/join.py
+msgid "Too many links were asked for today. Try again tomorrow."
+msgstr "오늘 요청된 링크가 너무 많습니다. 내일 다시 시도해 주십시오."
+
+#: apps/company/join.py
+msgid "The email could not be sent. Try again in a little while."
+msgstr "이메일을 보내지 못했습니다. 잠시 후 다시 시도해 주십시오."
+
+#: apps/company/join.py
+msgid "This link has expired or is not valid. Ask for a new one."
+msgstr "이 링크는 만료되었거나 유효하지 않습니다. 새 링크를 요청해 주십시오."
+
+#: apps/company/join.py
+msgid "This link was made for another account. Sign in to the account that asked for it."
+msgstr "이 링크는 다른 계정을 위해 만들어졌습니다. 요청한 계정으로 로그인해 주십시오."
+
+#: apps/company/join.py
+msgid "This business no longer accepts joins by that domain."
+msgstr "이 기업은 더 이상 해당 도메인으로 참여를 받지 않습니다."
+
+#: apps/company/joinviews.py
+msgid "You joined the team. Nothing is shared yet: choose below whether your verified hours count."
+msgstr "팀에 참여하셨습니다. 아직 아무것도 공유되지 않습니다. 아래에서 확인된 시간을 집계에 포함할지 선택하십시오."
+
+#: apps/company/joinviews.py
+msgid "You left the team. Nothing about you is kept with it."
+msgstr "팀에서 나가셨습니다. 팀에는 회원님에 관한 정보가 남지 않습니다."
+
+#: apps/company/joinviews.py
+msgid "Your hours now count in the team's figures."
+msgstr "이제 회원님의 시간이 팀의 수치에 포함됩니다."
+
+#: apps/company/joinviews.py
+msgid "Your hours no longer count. Nothing of yours shows in the team's figures."
+msgstr "회원님의 시간은 더 이상 포함되지 않습니다. 팀의 수치에 회원님의 정보는 나타나지 않습니다."
+
+#: apps/company/manageviews.py
+msgid "The domain was added. Staff check it before colleagues can join by it."
+msgstr "도메인이 추가되었습니다. 직원이 확인한 뒤에 동료가 이 도메인으로 참여할 수 있습니다."
+
+#: apps/company/manageviews.py
+msgid "The domain was removed."
+msgstr "도메인이 삭제되었습니다."
+
+#: apps/company/manageviews.py
+msgid "Your paid volunteer hours are saved."
+msgstr "유급 자원봉사 시간이 저장되었습니다."
+
+#: apps/company/manageviews.py
+msgid "The challenge was added."
+msgstr "챌린지가 추가되었습니다."
+
+#: apps/company/manageviews.py
+msgid "The challenge was removed."
+msgstr "챌린지가 삭제되었습니다."
+
+#: apps/company/manageviews.py
+msgid "Your pledge is saved. You pay the nonprofits yourself: the site moves no money."
+msgstr "약정이 저장되었습니다. 비영리단체에는 직접 지급하셔야 하며, 이 사이트는 금액을 이체하지 않습니다."
+
+#: apps/company/manageviews.py
+msgid "Your pledge has ended. Hours worked from tomorrow are not covered."
+msgstr "약정이 종료되었습니다. 내일부터 한 시간은 포함되지 않습니다."
+
+#: apps/company/manageviews.py
+msgid "Your request was sent to the nonprofit."
+msgstr "요청이 비영리단체에 전송되었습니다."
+
+#: apps/company/manageviews.py
+msgid "The request was withdrawn."
+msgstr "요청이 철회되었습니다."
+
+#: apps/company/manageviews.py
+msgid "Choose what to change first."
+msgstr "먼저 변경할 항목을 선택해 주십시오."
+
+#: apps/company/manageviews.py
+msgid "Company volunteering"
+msgstr "회사 자원봉사"
+
+#: apps/company/manageviews.py
+msgid "From"
+msgstr "시작"
+
+#: apps/company/manageviews.py
+msgid "To"
+msgstr "종료"
+
+#: apps/company/manageviews.py
+msgid "Figure"
+msgstr "수치"
+
+#: apps/company/manageviews.py
+msgid "Value"
+msgstr "값"
+
+#: apps/company/models.py
+msgid "Waiting for the nonprofit"
+msgstr "비영리단체의 응답 대기 중"
+
+#: apps/company/models.py
+msgid "Accepted"
+msgstr "수락됨"
+
+#: apps/company/models.py
+msgid "Declined"
+msgstr "거절됨"
+
+#: apps/company/models.py
+msgid "Withdrawn by the business"
+msgstr "기업이 철회함"
+
+#: apps/company/report.py
+msgid "Colleagues on the team"
+msgstr "팀의 동료"
+
+#: apps/company/report.py
+msgid "Colleagues whose hours count"
+msgstr "시간이 포함된 동료"
+
+#: apps/company/report.py
+msgid "Colleagues who volunteered"
+msgstr "자원봉사한 동료"
+
+#: apps/company/report.py
+msgid "Verified hours"
+msgstr "확인된 활동 시간"
+
+#: apps/company/report.py
+msgid "Nonprofits helped"
+msgstr "도움을 받은 비영리단체"
+
+#: apps/company/report.py
+msgid "Colleagues at team days"
+msgstr "팀 일정에 참여한 동료"
+
+#: apps/company/report.py
+msgid "Volunteer grant pledged"
+msgstr "약정된 자원봉사 지원금"
+
+#: apps/company/report.py
+msgid "Paid volunteer hours offered each year"
+msgstr "매년 제공되는 유급 자원봉사 시간"
+
+#: apps/company/report.py
+msgid "Share of them used this year"
+msgstr "올해 사용된 비율"
+
+#: apps/company/report.py
+msgid "%(hours)s hours"
+msgstr "%(hours)s시간"
+
+#: apps/company/report.py
+msgid "Volunteering"
+msgstr "자원봉사"
+
+#: apps/company/report.py
+msgid "Paid volunteer time"
+msgstr "유급 자원봉사 시간"
+
+#: apps/company/report.py
+msgid "Team challenges"
+msgstr "팀 챌린지"
+
+#: apps/company/report.py
+msgid "%(name)s: goal %(goal)d hour"
+msgid_plural "%(name)s: goal %(goal)d hours"
+msgstr[0] "%(name)s: 목표 %(goal)d시간"
+
+#: apps/company/teamdays.py
+msgid "Only an owner or admin of an approved business can ask for a team day."
+msgstr "승인된 기업의 소유자 또는 관리자만 팀 일정을 요청할 수 있습니다."
+
+#: apps/company/teamdays.py
+msgid "Say how many colleagues you hope to bring, from 1 to %(most)d."
+msgstr "1명부터 %(most)d명까지, 함께 데려오고 싶은 동료 수를 입력해 주십시오."
+
+#: apps/company/teamdays.py
+msgid "Choose one of the open volunteer days in the list."
+msgstr "목록에서 열려 있는 자원봉사 일정 중 하나를 선택해 주십시오."
+
+#: apps/company/teamdays.py
+msgid "Only %(left)d places are left on that day."
+msgstr "그 일정에는 %(left)d자리만 남아 있습니다."
+
+#: apps/company/teamdays.py
+msgid "Wait for some of your requests to be answered first."
+msgstr "먼저 요청 중 일부에 응답해 주십시오."
+
+#: apps/company/teamdays.py
+msgid "Only an owner or admin of an approved business can withdraw a team day."
+msgstr "승인된 기업의 소유자 또는 관리자만 팀 일정 요청을 철회할 수 있습니다."
+
+#: apps/company/teamdays.py
+msgid "Only an owner, admin or coordinator can answer a team day."
+msgstr "소유자, 관리자 또는 코디네이터만 팀 일정에 응답할 수 있습니다."
+
+#: apps/company/teamdays.py
+msgid "That request is no longer waiting for an answer."
+msgstr "이 요청은 더 이상 응답을 기다리지 않습니다."
+
+#: apps/company/templates/company/_dash_links.html
+msgid "Team days"
+msgstr "팀 일정"
+
+#: apps/company/templates/company/_dash_links.html
+msgid "Team days: %(total)s request waiting"
+msgid_plural "Team days: %(total)s requests waiting"
+msgstr[0] "팀 일정: 응답 대기 중인 요청 %(total)s건"
+
+#: apps/company/templates/company/_grants_report.html
+msgid "Businesses pledge an amount for each verified hour their colleagues volunteer with you. A business appears here once at least 10 colleagues who chose to count their hours stand behind it, so no one can be picked out. Each business pays you directly: Better Volunteer does not handle the money."
+msgstr "기업은 여러분과 함께하는 동료들이 자원봉사한 확인된 시간마다 금액을 약정합니다. 기업은 자신의 시간을 집계하기로 선택한 동료가 최소 10명 있을 때에만 여기에 표시되므로, 특정인이 드러나지 않습니다. 각 기업은 해당 비영리단체에 직접 지급합니다. Better Volunteer는 금액을 취급하지 않습니다."
+
+#: apps/company/templates/company/_sections.html
+msgid "Volunteer grant"
+msgstr "자원봉사 지원금"
+
+#: apps/company/templates/company/_sections.html
+msgid "The business pays the nonprofit directly. Better Volunteer does not handle the money."
+msgstr "기업이 비영리단체에 직접 지급합니다. Better Volunteer는 금액을 취급하지 않습니다."
+
+#: apps/company/templates/company/_sections.html
+msgid "Our team volunteers"
+msgstr "우리 팀의 자원봉사"
+
+#: apps/company/templates/company/_sections.html
+msgid "Counts only, from colleagues who chose to count their hours. No names are shown."
+msgstr "시간을 집계하기로 선택한 동료들의 수치만 표시합니다. 이름은 표시되지 않습니다."
+
+#: apps/company/templates/company/_sections.html
+msgid "You are on this business's volunteering team."
+msgstr "회원님은 이 기업의 자원봉사 팀에 속해 있습니다."
+
+#: apps/company/templates/company/_sections.html
+msgid "Open your team page"
+msgstr "팀 페이지 열기"
+
+#: apps/company/templates/company/_sections.html
+msgid "Join your company's volunteering team with your work email address. Joining is your choice: your company sees counts only, never your name."
+msgstr "업무용 이메일 주소로 회사의 자원봉사 팀에 참여하십시오. 참여는 선택 사항이며, 회사는 귀하의 이름이 아닌 집계 수치만 봅니다."
+
+#: apps/company/templates/company/_sections.html
+msgid "Log in to join the team"
+msgstr "로그인하여 팀에 참여"
+
+#: apps/company/templates/company/_sections.html
+msgid "Join the team"
+msgstr "팀에 참여"
+
+#: apps/company/templates/company/_sections.html
+msgid "Your company's volunteering"
+msgstr "회사의 자원봉사"
+
+#: apps/company/templates/company/_sections.html
+msgid "Download these figures (CSV)"
+msgstr "이 수치 내려받기 (CSV)"
+
+#: apps/company/templates/company/_sections.html
+msgid "Set up your team's volunteering"
+msgstr "팀의 봉사 활동 설정하기"
+
+#: apps/company/templates/company/_sections.html
+msgid "This business pledges %(rate)s for each verified hour its colleagues volunteer at a nonprofit in its country."
+msgstr "이 기업의 약정 금액은 국내 비영리단체에서 소속 직원이 봉사한 인증 시간마다 %(rate)s입니다."
+
+#: apps/company/templates/company/_sections.html
+msgid "In the last %(days)s days, %(people)s colleagues volunteered %(hours)s verified hours."
+msgstr "최근 %(days)s일 동안 직원 %(people)s명이 인증된 봉사 시간 %(hours)s시간을 기록했습니다."
+
+#: apps/company/templates/company/_sections.html
+msgid "They helped %(total)s nonprofit."
+msgid_plural "They helped %(total)s nonprofits."
+msgstr[0] "%(total)s곳의 비영리단체를 도왔습니다."
+
+#: apps/company/templates/company/_sections.html
+msgid "Work at %(name)s?"
+msgstr "%(name)s에서 근무하시나요?"
+
+#: apps/company/templates/company/_sections.html
+msgid "Only your team sees this. It covers the last %(days)s days, from %(start)s. It counts colleagues who chose to count their hours and never names them: a figure that rests on fewer than 10 people stays hidden."
+msgstr "이 내용은 팀만 볼 수 있습니다. 최근 %(days)s일을 다루며, %(start)s부터 집계합니다. 시간을 집계하기로 선택한 직원만 포함되며 이름은 표시되지 않습니다. 10명 미만을 근거로 한 수치는 숨겨집니다."
+
+#: apps/company/templates/company/confirm.html
+msgid "Confirm your work address"
+msgstr "근무지 주소 확인하기"
+
+#: apps/company/templates/company/confirm.html
+msgid "Ask for a new link"
+msgstr "새 링크 요청하기"
+
+#: apps/company/templates/company/confirm.html
+msgid "Press the button to join the volunteering team of %(name)s. Nothing of yours is shared: your hours do not count until you choose that on your team page."
+msgstr "버튼을 눌러 %(name)s의 봉사 팀에 참여하세요. 개인 정보는 공유되지 않으며, 팀 페이지에서 직접 선택하기 전까지 시간은 집계되지 않습니다."
+
+#: apps/company/templates/company/email/confirm.txt
+msgid "If you did not ask, ignore this message: nothing happens."
+msgstr "요청하지 않으셨다면 이 메시지를 무시해 주세요. 아무 일도 일어나지 않습니다."
+
+#: apps/company/templates/company/email/confirm.txt
+msgid "Someone asked to join %(name)s's volunteering team on Better Volunteer with this work address. If that was you, open the link below while you are signed in to your Better Volunteer account and press Join the team."
+msgstr "누군가 이 근무지 주소로 Better Volunteer에서 %(name)s의 봉사 팀 참여를 요청했습니다. 본인이 요청하셨다면 Better Volunteer 계정에 로그인한 상태에서 아래 링크를 열고 팀 참여하기를 눌러 주세요."
+
+#: apps/company/templates/company/email/confirm.txt
+msgid "The link works for %(hours)s hours and only for the account that asked. Joining shares nothing: your company sees a count of colleagues, never your name, and you choose separately whether your verified hours count. We do not keep this address."
+msgstr "이 링크는 %(hours)s시간 동안 유효하며, 요청한 계정에서만 사용할 수 있습니다. 참여해도 아무것도 공유되지 않습니다. 회사에는 직원 수만 표시되며 이름은 표시되지 않습니다. 인증된 시간의 집계 여부는 별도로 선택합니다. 이 주소는 저장하지 않습니다."
+
+#: apps/company/templates/company/join.html
+msgid "Join the volunteering team"
+msgstr "봉사 팀 참여하기"
+
+#: apps/company/templates/company/join.html
+msgid "Work here? Join your company's team to volunteer together. Joining is your choice and shares nothing by itself."
+msgstr "이곳에서 근무하시나요? 회사 팀에 참여해 함께 봉사하세요. 참여는 선택 사항이며, 그 자체로는 아무것도 공유되지 않습니다."
+
+#: apps/company/templates/company/join.html
+msgid "What your company sees"
+msgstr "회사에 표시되는 내용"
+
+#: apps/company/templates/company/join.html
+msgid "A count of the colleagues who joined, and totals of verified hours once at least 10 colleagues count theirs. Never your name, your email address or your own hours."
+msgstr "참여한 직원 수와, 최소 10명의 직원이 시간을 집계하기로 한 경우 인증된 봉사 시간의 합계가 표시됩니다. 이름, 이메일 주소, 개인 봉사 시간은 표시되지 않습니다."
+
+#: apps/company/templates/company/join.html
+msgid "You choose separately whether your verified hours count. You can stop at any time and your hours leave the figures at once."
+msgstr "인증된 시간의 집계 여부는 별도로 선택합니다. 언제든지 중단할 수 있으며, 중단하면 시간이 즉시 수치에서 빠집니다."
+
+#: apps/company/templates/company/join.html
+msgid "We do not keep your work email address."
+msgstr "근무지 이메일 주소는 보관하지 않습니다."
+
+#: apps/company/templates/company/join.html
+msgid "A link is on its way to that address. Open it while you are signed in to this account. It works for a day."
+msgstr "해당 주소로 링크를 보냈습니다. 이 계정에 로그인한 상태에서 링크를 열어 주세요. 하루 동안 유효합니다."
+
+#: apps/company/templates/company/join.html
+msgid "Use a different address"
+msgstr "다른 주소 사용하기"
+
+#: apps/company/templates/company/join.html
+msgid "Your work email address"
+msgstr "근무지 이메일 주소"
+
+#: apps/company/templates/company/join.html
+msgid "It must end in"
+msgstr "반드시 다음으로 끝나야 합니다"
+
+#: apps/company/templates/company/join.html
+msgid "Send me a link"
+msgstr "링크 보내기"
+
+#: apps/company/templates/company/join.html
+msgid "Back to the business page"
+msgstr "업체 페이지로 돌아가기"
+
+#: apps/company/templates/company/manage.html
+msgid "Your colleagues join your team by work email and choose for themselves whether their verified hours count. You see counts only, and only once at least 10 colleagues stand behind a figure. You never see a name."
+msgstr "직원들은 근무지 이메일로 팀에 참여하며, 인증된 시간의 집계 여부를 스스로 정합니다. 관리자에게는 수치만 표시되며, 최소 10명의 직원이 뒷받침하는 경우에만 표시됩니다. 이름은 표시되지 않습니다."
+
+#: apps/company/templates/company/manage.html
+msgid "Only owners and admins can change these."
+msgstr "소유자와 관리자만 이 항목을 변경할 수 있습니다."
+
+#: apps/company/templates/company/manage.html
+msgid "Work email domains"
+msgstr "근무지 이메일 도메인"
+
+#: apps/company/templates/company/manage.html
+msgid "Colleagues whose work address ends in one of these can join your team. Staff check each domain first."
+msgstr "이 중 하나로 끝나는 근무지 주소의 직원은 팀에 참여할 수 있습니다. 직원이 각 도메인을 먼저 확인합니다."
+
+#: apps/company/templates/company/manage.html
+msgid "Checked"
+msgstr "확인됨"
+
+#: apps/company/templates/company/manage.html
+msgid "Waiting for staff"
+msgstr "직원 확인 대기 중"
+
+#: apps/company/templates/company/manage.html
+msgid "Remove"
+msgstr "삭제"
+
+#: apps/company/templates/company/manage.html
+msgid "No domain yet."
+msgstr "아직 등록된 도메인이 없습니다."
+
+#: apps/company/templates/company/manage.html
+msgid "Your company's domain"
+msgstr "회사 도메인"
+
+#: apps/company/templates/company/manage.html
+msgid "Add the domain"
+msgstr "도메인 추가"
+
+#: apps/company/templates/company/manage.html
+msgid "The paid hours a year you offer each colleague for volunteering. Colleagues see it next to their own verified hours, and you see the share the team used. We do not enforce it or record any pay. Type 0 to remove it."
+msgstr "직원 한 명당 봉사 활동을 위해 매년 제공하는 유급 시간입니다. 직원은 본인의 인증된 시간과 함께 이 값을 보고, 회사는 팀이 사용한 비율을 확인합니다. 이 값을 강제하거나 급여를 기록하지 않습니다. 삭제하려면 0을 입력하세요."
+
+#: apps/company/templates/company/manage.html
+msgid "Paid hours a year for each colleague"
+msgstr "직원 한 명당 연간 유급 시간"
+
+#: apps/company/templates/company/manage.html
+msgid "Save"
+msgstr "저장"
+
+#: apps/company/templates/company/manage.html
+msgid "A goal of verified hours for your team between two days. Progress shows once at least 10 colleagues stand behind it."
+msgstr "두 날짜 사이 팀의 인증된 시간 목표입니다. 최소 10명의 직원이 참여한 경우에만 진행 상황이 표시됩니다."
+
+#: apps/company/templates/company/manage.html
+msgid "Name"
+msgstr "이름"
+
+#: apps/company/templates/company/manage.html
+msgid "Goal in verified hours"
+msgstr "인증 시간 목표"
+
+#: apps/company/templates/company/manage.html
+msgid "First day"
+msgstr "시작일"
+
+#: apps/company/templates/company/manage.html
+msgid "Last day"
+msgstr "종료일"
+
+#: apps/company/templates/company/manage.html
+msgid "Add the challenge"
+msgstr "도전 과제 추가"
+
+#: apps/company/templates/company/manage.html
+msgid "Pledge an amount for each verified hour your colleagues volunteer at a nonprofit in your country. You pay the nonprofits yourself: Better Volunteer shows the pledge and its total and never holds or moves money. Only hours of colleagues who chose to count them are included."
+msgstr "국내 비영리단체에서 직원들이 봉사한 인증 시간마다 지급할 금액을 약정하세요. 비영리단체에 대한 지급은 회사가 직접 합니다. Better Volunteer는 약정 내용과 합계만 표시하며, 금액을 보관하거나 이동하지 않습니다. 집계를 선택한 직원의 시간만 포함됩니다."
+
+#: apps/company/templates/company/manage.html
+msgid "No pledge yet."
+msgstr "아직 약정이 없습니다."
+
+#: apps/company/templates/company/manage.html
+msgid "Amount for one verified hour"
+msgstr "인증 시간 1시간당 금액"
+
+#: apps/company/templates/company/manage.html
+msgid "Change the pledge from today"
+msgstr "오늘부터 약정 변경하기"
+
+#: apps/company/templates/company/manage.html
+msgid "Make the pledge"
+msgstr "약정하기"
+
+#: apps/company/templates/company/manage.html
+msgid "End the pledge"
+msgstr "약정 종료"
+
+#: apps/company/templates/company/manage.html
+msgid "Ask a nonprofit to take your colleagues on one of its volunteer days. Its team accepts or declines. Accepting holds no places: colleagues sign up on the day's page. Only the nonprofit and your colleagues see your name on it."
+msgstr "비영리단체의 봉사 활동일 중 하나에 직원들을 받아 달라고 요청하세요. 해당 단체 팀이 수락하거나 거절합니다. 수락해도 자리가 미리 잡히지 않으며, 직원들은 해당 날짜 페이지에서 직접 신청합니다. 이 요청에 표시되는 회사 이름은 비영리단체와 직원만 볼 수 있습니다."
+
+#: apps/company/templates/company/manage.html
+msgid "Withdraw"
+msgstr "철회"
+
+#: apps/company/templates/company/manage.html
+msgid "Volunteer day"
+msgstr "봉사 일정"
+
+#: apps/company/templates/company/manage.html
+msgid "How many colleagues you hope to bring"
+msgstr "함께 참여하고 싶은 직원 수"
+
+#: apps/company/templates/company/manage.html
+msgid "Send the request"
+msgstr "요청 보내기"
+
+#: apps/company/templates/company/manage.html
+msgid "There is no open volunteer day to ask about right now."
+msgstr "지금 요청할 수 있는 봉사 활동일이 없습니다."
+
+#: apps/company/templates/company/manage.html
+msgid "See how your public page looks"
+msgstr "공개 페이지가 어떻게 보이는지 확인하세요"
+
+#: apps/company/templates/company/manage.html
+msgid "%(name)s: goal %(total)s hour"
+msgid_plural "%(name)s: goal %(total)s hours"
+msgstr[0] "%(name)s: 목표 %(total)s시간"
+
+#: apps/company/templates/company/manage.html
+msgid "Your pledge: %(rate)s for each verified hour."
+msgstr "약정 금액: 인증 시간 1시간당 %(rate)s."
+
+#: apps/company/templates/company/mine.html
+msgid "Your volunteering team"
+msgstr "나의 봉사 팀"
+
+#: apps/company/templates/company/mine.html
+msgid "Your hours"
+msgstr "회원님의 봉사 시간"
+
+#: apps/company/templates/company/mine.html
+msgid "Count my verified hours in my company's figures"
+msgstr "회사 수치에 내 인증 시간 포함하기"
+
+#: apps/company/templates/company/mine.html
+msgid "Only hours worked from the day you tick this count. If you stop, your hours leave every figure at once, and if you start again only the hours from that day count. A figure that rests on fewer than 10 colleagues is never shown."
+msgstr "이 항목을 선택한 날부터의 시간만 집계됩니다. 중단하면 모든 수치에서 시간이 즉시 빠지며, 다시 시작하면 그날 이후의 시간만 집계됩니다. 10명 미만의 직원을 근거로 한 수치는 표시되지 않습니다."
+
+#: apps/company/templates/company/mine.html
+msgid "Only you see this"
+msgstr "본인만 볼 수 있습니다"
+
+#: apps/company/templates/company/mine.html
+msgid "Your verified hours this year"
+msgstr "올해 나의 인증 시간"
+
+#: apps/company/templates/company/mine.html
+msgid "Paid volunteer hours your company offers each year"
+msgstr "회사가 매년 제공하는 유급 봉사 시간"
+
+#: apps/company/templates/company/mine.html
+msgid "Hours counted for the team so far"
+msgstr "지금까지 팀에 집계된 시간"
+
+#: apps/company/templates/company/mine.html
+msgid "Pledged by your company for those hours"
+msgstr "해당 시간에 대해 회사가 약정한 금액"
+
+#: apps/company/templates/company/mine.html
+msgid "The company pays the nonprofit directly. Better Volunteer does not handle the money."
+msgstr "회사가 비영리단체에 직접 지급합니다. Better Volunteer는 금액을 취급하지 않습니다."
+
+#: apps/company/templates/company/mine.html
+msgid "Your company asked these nonprofits to take colleagues on these days, and they accepted. Sign up on the day's page like anyone."
+msgstr "회사가 이 비영리단체들에 이 날짜의 직원 참여를 요청했고, 단체가 수락했습니다. 다른 참여자와 마찬가지로 해당 날짜 페이지에서 신청하세요."
+
+#: apps/company/templates/company/mine.html
+msgid "Leave the team"
+msgstr "팀 나가기"
+
+#: apps/company/templates/company/mine.html
+msgid "Leaving deletes your place and your choice. Nothing about you is kept with the team."
+msgstr "나가면 참여 자리와 선택 내용이 삭제됩니다. 팀에 나의 정보가 남지 않습니다."
+
+#: apps/company/templates/company/mine.html
+msgid "You are on the volunteering team of %(name)s. Your company sees counts only, never your name, your email address or your own hours."
+msgstr "%(name)s의 봉사 팀에 참여 중입니다. 회사에는 수치만 표시되며, 이름, 이메일 주소, 개인 시간은 표시되지 않습니다."
+
+#: apps/company/templates/company/mine.html
+msgid "Counting since <bdi>%(day)s</bdi>."
+msgstr "<bdi>%(day)s</bdi>부터 집계 중입니다."
+
+#: apps/company/templates/company/mine.html
+msgid "%(name)s pledges %(rate)s for each verified hour its colleagues volunteer at a nonprofit in its country, when their hours count."
+msgstr "%(name)s의 약정 금액은, 직원들의 시간이 집계되는 경우, 국내 비영리단체에서 봉사한 인증 시간마다 %(rate)s입니다."
+
+#: apps/company/templates/company/team_days.html
+msgid "Businesses can ask to bring their colleagues to one of your volunteer days. Accepting holds no places: their colleagues sign up on the day's page like anyone, and the day's capacity still applies."
+msgstr "기업은 직원들을 귀 단체의 봉사 활동일에 참여시켜 달라고 요청할 수 있습니다. 수락해도 자리가 미리 잡히지 않으며, 직원들은 다른 참여자와 마찬가지로 해당 날짜 페이지에서 신청하고 날짜별 정원도 그대로 적용됩니다."
+
+#: apps/company/templates/company/team_days.html
+msgid "Only owners, admins and coordinators can answer a request."
+msgstr "소유자, 관리자, 조정자만 요청에 답할 수 있습니다."
+
+#: apps/company/templates/company/team_days.html
+msgid "Waiting for your answer"
+msgstr "응답 대기 중"
+
+#: apps/company/templates/company/team_days.html
+msgid "Accept"
+msgstr "수락"
+
+#: apps/company/templates/company/team_days.html
+msgid "Decline"
+msgstr "거절"
+
+#: apps/company/templates/company/team_days.html
+msgid "No request is waiting."
+msgstr "대기 중인 요청이 없습니다."
+
+#: apps/company/templates/company/team_days.html
+msgid "Accepted team days"
+msgstr "수락된 팀 봉사일"
+
+#: apps/company/templates/company/team_days.html
+msgid "No accepted team day is coming up."
+msgstr "다가오는 수락된 팀 봉사일이 없습니다."
+
+#: apps/company/templates/company/team_days.html
+msgid "Back to your dashboard"
+msgstr "대시보드로 돌아가기"
+
+#: apps/company/templates/company/team_days.html
+msgid "%(name)s hopes to bring %(total)s colleague to"
+msgid_plural "%(name)s hopes to bring %(total)s colleagues to"
+msgstr[0] "%(name)s 측은 직원 %(total)s명을 다음 봉사 활동일에 보내고 싶어 합니다:"

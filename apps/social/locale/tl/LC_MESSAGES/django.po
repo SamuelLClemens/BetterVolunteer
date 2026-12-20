@@ -1,0 +1,262 @@
+#
+msgid ""
+msgstr ""
+"Language: tl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/social/invite.py
+msgid "I use Better Volunteer to log my volunteer hours. You are welcome to join: %(url)s"
+msgstr "Gamit ko ang Better Volunteer para itala ang aking mga oras ng pagboboluntaryo. Malugod kang sumali: %(url)s"
+
+#: apps/social/meet.py
+msgid "A Better Volunteer"
+msgstr "Isang Better Volunteer"
+
+#: apps/social/services.py
+msgid "You follow as many people as is allowed. Stop following someone to follow another."
+msgstr "Sumusunod ka sa kasing dami ng taong pinapayagan. Tigilan ang pagsunod sa isa para makasunod sa iba."
+
+#: apps/social/templates/social/_following.html
+msgid "People you follow"
+msgstr "Mga taong sinusundan mo"
+
+#: apps/social/templates/social/_following.html
+msgid "Turn the switch on to follow people. Anyone you already follow is kept and returns here."
+msgstr "I-on ang switch para sumunod sa mga tao. Mananatili ang sinumang sinusundan mo na at lilitaw muli rito."
+
+#: apps/social/templates/social/_following.html
+msgid "You are not following anyone yet"
+msgstr "Wala ka pang sinusundang sinuman"
+
+#: apps/social/templates/social/_following.html
+msgid "Choose Follow beside someone you may have met."
+msgstr "Piliin ang Sundan sa tabi ng taong maaaring nakilala mo na."
+
+#: apps/social/templates/social/_following.html
+msgid "People following you: %(count)s"
+msgstr "Sumusunod sa iyo: %(count)s"
+
+#: apps/social/templates/social/_invite.html
+msgid "Invite a friend"
+msgstr "Mag-imbita ng kaibigan"
+
+#: apps/social/templates/social/_invite.html
+msgid "Send this from your own phone. We never read your contacts, and the message holds no name or hours of yours."
+msgstr "Ipadala ito mula sa sarili mong telepono. Hindi namin kailanman binabasa ang iyong mga contact, at walang pangalan o oras mo ang mensahe."
+
+#: apps/social/templates/social/_invite.html
+msgid "Send by WhatsApp"
+msgstr "Ipadala sa pamamagitan ng WhatsApp"
+
+#: apps/social/templates/social/_invite.html
+msgid "Send by text message"
+msgstr "Ipadala sa pamamagitan ng text message"
+
+#: apps/social/templates/social/_invite.html
+msgid "Your invite link"
+msgstr "Ang iyong invite link"
+
+#: apps/social/templates/social/_invite.html
+msgid "While Better Volunteer is open by invitation, a friend can join only if their email address is on the invitation list."
+msgstr "Habang bukas ang Better Volunteer sa pamamagitan ng imbitasyon, makakasali lamang ang kaibigan kung nasa listahan ng imbitasyon ang kanyang email address."
+
+#: apps/social/templates/social/_invite.html
+msgid "A friend who is not on it can join the waiting list."
+msgstr "Ang kaibigang wala roon ay maaaring sumali sa listahan ng naghihintay."
+
+#: apps/social/templates/social/_invite.html
+msgid "Friends who joined with your link: %(count)s"
+msgstr "Mga kaibigang sumali gamit ang iyong link: %(count)s"
+
+#: apps/social/templates/social/_met.html
+msgid "People you may have met"
+msgstr "Mga taong maaaring nakilala mo na"
+
+#: apps/social/templates/social/_met.html
+msgid "Turn on to see who you volunteered beside"
+msgstr "I-on para makita kung sino ang kasama mong nagboluntaryo"
+
+#: apps/social/templates/social/_met.html
+msgid "Suggestions stay hidden until you choose."
+msgstr "Nananatiling nakatago ang mga mungkahi hanggang pumili ka."
+
+#: apps/social/templates/social/_met.html
+msgid "Go to the switch"
+msgstr "Pumunta sa switch"
+
+#: apps/social/templates/social/_met.html
+msgid "You and each person below had hours verified on the same volunteer day, and you both have this turned on."
+msgstr "Ikaw at ang bawat taong nasa ibaba ay may beripikadong oras sa parehong araw ng pagboboluntaryo, at kapwa ninyo ito binuksan."
+
+#: apps/social/templates/social/_met.html
+msgid "No one to suggest yet"
+msgstr "Wala pang mairerekomenda"
+
+#: apps/social/templates/social/_met.html
+msgid "After a volunteer day beside someone who also has this turned on, and once your hours are verified, they appear here."
+msgstr "Pagkatapos ng araw ng pagboboluntaryo kasama ang isang taong binuksan din ito, at kapag na-beripika na ang iyong mga oras, lilitaw sila rito."
+
+#: apps/social/templates/social/_met.html
+msgid "Find a volunteer day"
+msgstr "Maghanap ng araw ng boluntaryo"
+
+#: apps/social/templates/social/_met.html
+msgid "People you hid: %(count)s"
+msgstr "Mga taong itinago mo: %(count)s"
+
+#: apps/social/templates/social/_optin.html
+msgid "Let people find you"
+msgstr "Hayaang mahanap ka ng mga tao"
+
+#: apps/social/templates/social/_optin.html
+msgid "On"
+msgstr "Bukas"
+
+#: apps/social/templates/social/_optin.html
+msgid "People you volunteered beside can see your name and fruit level, if they have this on too."
+msgstr "Makikita ng mga taong nakasama mong magboluntaryo ang iyong pangalan at antas ng prutas, kung nakabukas din ito sa kanila."
+
+#: apps/social/templates/social/_optin.html
+msgid "Turn off"
+msgstr "Isara"
+
+#: apps/social/templates/social/_optin.html
+msgid "Off"
+msgstr "Sarado"
+
+#: apps/social/templates/social/_optin.html
+msgid "Nobody can see you, and you see nobody, until you turn this on."
+msgstr "Walang makakakita sa iyo, at wala kang makikitang sinuman, hangga't hindi mo ito binubuksan."
+
+#: apps/social/templates/social/_optin.html
+msgid "Let people I volunteered beside find me"
+msgstr "Hayaang mahanap ako ng mga taong nakasama kong magboluntaryo"
+
+#: apps/social/templates/social/_optin.html
+msgid "Two people appear to each other only when both have this on and both had hours verified on the same volunteer day. They see your name and fruit level. They never see your email address, which nonprofit, the date or the place. Turn it off at any time: you disappear at once, and what you follow is kept."
+msgstr "Dalawang tao lamang ang nagpapakita sa isa't isa kapag kapwa nila ito binuksan at kapwa may beripikadong oras sa parehong araw ng pagboboluntaryo. Makikita nila ang iyong pangalan at antas ng prutas. Hindi kailanman nila makikita ang iyong email address, aling nonprofit, ang petsa o ang lugar. Maaari mo itong isara anumang oras: agad kang mawawala, at mananatili ang iyong mga sinusundan."
+
+#: apps/social/templates/social/_person.html
+msgid "Follow"
+msgstr "Sundan"
+
+#: apps/social/templates/social/_person.html
+msgid "Not now"
+msgstr "Hindi muna"
+
+#: apps/social/templates/social/_person.html
+msgid "Stop following"
+msgstr "Itigil ang pagsunod"
+
+#: apps/social/templates/social/_person.html
+msgid "Show again"
+msgstr "Ipakitang muli"
+
+#: apps/social/templates/social/_person.html
+msgid "Ask to connect"
+msgstr "Humiling na kumonekta"
+
+#: apps/social/templates/social/_person.html
+msgid "View profile"
+msgstr "Tingnan ang profile"
+
+#: apps/social/templates/social/_wa_invite.html
+msgid "Invite a friend to this day"
+msgstr "Mag-imbita ng kaibigan sa araw na ito"
+
+#: apps/social/templates/social/_wa_invite.html
+msgid "Invite a friend to Better Volunteer"
+msgstr "Mag-imbita ng kaibigan sa Better Volunteer"
+
+#: apps/social/templates/social/_wa_invite.html
+msgid "This opens your own WhatsApp with a message ready to send. We never read your contacts or send anything for you."
+msgstr "Bubuksan nito ang sarili mong WhatsApp na may handang mensaheng ipadala. Hindi namin kailanman binabasa ang iyong mga contact o nagpapadala ng anuman para sa iyo."
+
+#: apps/social/templates/social/_wa_invite.html
+msgid "Invite via WhatsApp"
+msgstr "Mag-imbita sa pamamagitan ng WhatsApp"
+
+#: apps/social/templates/social/invite.html
+msgid "You are invited"
+msgstr "Inimbitahan ka"
+
+#: apps/social/templates/social/invite.html
+msgid "Better Volunteer"
+msgstr "Better Volunteer"
+
+#: apps/social/templates/social/invite.html
+msgid "You are invited to Better Volunteer"
+msgstr "Inimbitahan ka sa Better Volunteer"
+
+#: apps/social/templates/social/invite.html
+msgid "Volunteers here log their hours, checked by location, a QR code or the organizer, and climb 20 fruit levels."
+msgstr "Itinatala rito ng mga boluntaryo ang kanilang mga oras, na sinusuri sa pamamagitan ng lokasyon, QR code o ng organizer, at umaakyat sa 20 antas ng prutas."
+
+#: apps/social/templates/social/invite.html
+msgid "You are already a member."
+msgstr "Miyembro ka na."
+
+#: apps/social/templates/social/invite.html
+msgid "Go to my home"
+msgstr "Pumunta sa aking home"
+
+#: apps/social/templates/social/invite.html
+msgid "Join"
+msgstr "Sumali"
+
+#: apps/social/templates/social/invite.html
+msgid "Log in"
+msgstr "Mag-log in"
+
+#: apps/social/templates/social/invite.html
+msgid "Better Volunteer is open by invitation: you can join if your email address is on the invitation list."
+msgstr "Bukas ang Better Volunteer sa pamamagitan ng imbitasyon: maaari kang sumali kung nasa listahan ng imbitasyon ang iyong email address."
+
+#: apps/social/templates/social/people.html
+msgid "People"
+msgstr "Mga tao"
+
+#: apps/social/templates/social/people.html
+msgid "Community"
+msgstr "Komunidad"
+
+#: apps/social/templates/social/people.html
+msgid "Meet the neighbours you volunteered beside, follow the ones you want to stay in touch with, and invite a friend. It is private until you choose."
+msgstr "Kilalanin ang mga kapitbahay na nakasama mong magboluntaryo, sundan ang mga nais mong manatiling nakaugnayan, at mag-imbita ng kaibigan. Pribado ito hanggang pumili ka."
+
+#: apps/social/views.py
+msgid "Choose whether people you volunteered beside can find you."
+msgstr "Piliin kung makakahanap sa iyo ang mga taong nakasama mong magboluntaryo."
+
+#: apps/social/views.py
+msgid "Done. People you volunteered beside can now find you."
+msgstr "Tapos na. Makakahanap na ngayon sa iyo ang mga taong nakasama mong magboluntaryo."
+
+#: apps/social/views.py
+msgid "Done. Nobody can find you now. What you follow and hid is kept for when you turn it on."
+msgstr "Tapos na. Walang makakahanap sa iyo ngayon. Ang mga sinusundan at itinago mo ay nananatili para sa oras na buksan mo ito."
+
+#: apps/social/views.py
+msgid "You now follow them."
+msgstr "Sinusundan mo na sila ngayon."
+
+#: apps/social/views.py
+msgid "You stopped following them."
+msgstr "Itinigil mo na ang pagsunod sa kanila."
+
+#: apps/social/views.py
+msgid "Hidden. You can show them again below."
+msgstr "Nakatago. Maaari mo silang ipakitang muli sa ibaba."
+
+#: apps/social/views.py
+msgid "They can appear in your suggestions again."
+msgstr "Maaari na silang muling lumitaw sa iyong mga mungkahi."
+
+#: apps/social/wa.py
+msgid "Better Volunteer helps people find volunteer days and keep track of their hours. You are welcome to join: %(url)s"
+msgstr "Tinutulungan ng Better Volunteer ang mga tao na makahanap ng araw ng pagboboluntaryo at subaybayan ang kanilang mga oras. Malugod kang sumali: %(url)s"
+
+#: apps/social/wa.py
+msgid "There is a volunteer day on Better Volunteer that you might like: %(title)s. See it and sign up: %(url)s"
+msgstr "May araw ng pagboboluntaryo sa Better Volunteer na maaaring magustuhan mo: %(title)s. Tingnan ito at magpalista: %(url)s"

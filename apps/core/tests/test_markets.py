@@ -23,7 +23,7 @@ def test_nothing_says_where_the_visitor_is_so_the_site_is_the_united_states():
 @pytest.mark.parametrize(
     ("accept", "expected"),
     [
-        ("he", "IL"),  # Hebrew is offered by Israel's version only
+        ("he", "IL"),  # Hebrew is Israel's default language, so it still points there
         ("he-IL,en;q=0.5", "IL"),
         ("en-IL", "IL"),  # a region of a market counts first
         ("en-US,he;q=0.5", "US"),  # the first tag that says something wins
@@ -111,7 +111,9 @@ def test_the_visitor_keeps_their_language_when_the_new_market_offers_it_live(cli
     to_israel = client.post("/market/", {"market": "IL", "next": "/he/perks/?place=Haifa"})
     assert to_israel["Location"] == "/he/perks/?place=Haifa"
     to_us = client.post("/market/", {"market": "US", "next": "/he/perks/?place=Austin"})
-    assert to_us["Location"] == "/en/perks/?place=Austin"  # the United States does not offer Hebrew
+    assert (
+        to_us["Location"] == "/he/perks/?place=Austin"
+    )  # every market offers every language (owner, 2026-12-20)
 
 
 def test_a_draft_language_page_moves_to_the_markets_default_language(client, he_live):

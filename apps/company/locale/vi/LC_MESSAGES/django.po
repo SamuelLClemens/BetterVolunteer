@@ -1,0 +1,743 @@
+#
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/company/dayviews.py
+msgid "Accepted. Their colleagues sign up on the day's page like anyone."
+msgstr "Được chấp nhận. Đồng nghiệp của họ đăng ký trên trang của ngày này như bất kỳ ai."
+
+#: apps/company/dayviews.py
+msgid "Declined."
+msgstr "Đã từ chối."
+
+#: apps/company/domains.py
+msgid "Only an owner or admin of an approved business can claim a domain."
+msgstr "Chỉ chủ sở hữu hoặc quản trị viên của doanh nghiệp đã được phê duyệt mới có thể nhận tên miền."
+
+#: apps/company/domains.py
+msgid "Type your company's domain, for example acme.com."
+msgstr "Nhập tên miền của công ty bạn, chẳng hạn acme.com."
+
+#: apps/company/domains.py
+msgid "That is an email provider or a shared name, not one company's domain. Type your company's own domain."
+msgstr "Đó là nhà cung cấp email hoặc tên dùng chung, không phải tên miền riêng của một công ty. Hãy nhập tên miền riêng của công ty bạn."
+
+#: apps/company/domains.py
+msgid "A business may claim at most %(count)d domains. Remove one first."
+msgstr "Một doanh nghiệp có thể nhận tối đa %(count)d tên miền. Hãy xóa một tên miền trước."
+
+#: apps/company/domains.py
+msgid "That domain is already claimed by a business."
+msgstr "Tên miền đó đã được một doanh nghiệp nhận."
+
+#: apps/company/domains.py
+msgid "Only an owner or admin of an approved business can remove a domain."
+msgstr "Chỉ chủ sở hữu hoặc quản trị viên của doanh nghiệp đã được phê duyệt mới có thể xóa tên miền."
+
+#: apps/company/goals.py
+msgid "Only an owner or admin of an approved business can change this."
+msgstr "Chỉ chủ sở hữu hoặc quản trị viên của doanh nghiệp đã được phê duyệt mới có thể thay đổi mục này."
+
+#: apps/company/goals.py
+msgid "Type a whole number of hours from 0 to %(most)d."
+msgstr "Nhập số giờ nguyên từ 0 đến %(most)d."
+
+#: apps/company/goals.py
+msgid "Only an owner or admin of an approved business can set a challenge."
+msgstr "Chỉ chủ sở hữu hoặc quản trị viên của doanh nghiệp đã được phê duyệt mới có thể đặt thử thách."
+
+#: apps/company/goals.py
+msgid "Give the challenge a name of 3 to %(most)d letters."
+msgstr "Đặt tên cho thử thách gồm 3 đến %(most)d chữ cái."
+
+#: apps/company/goals.py
+msgid "Type the goal as a whole number of hours."
+msgstr "Nhập mục tiêu là số giờ nguyên."
+
+#: apps/company/goals.py
+msgid "Choose a first and a last date."
+msgstr "Hãy chọn ngày đầu và ngày cuối."
+
+#: apps/company/goals.py
+msgid "The last date comes before the first."
+msgstr "Ngày cuối đến trước ngày đầu."
+
+#: apps/company/goals.py
+msgid "A challenge lasts at most %(days)d days."
+msgstr "Một thử thách kéo dài tối đa %(days)d ngày."
+
+#: apps/company/goals.py
+msgid "Remove or wait out a running challenge before starting another."
+msgstr "Hãy xóa hoặc chờ thử thách đang chạy kết thúc trước khi bắt đầu thử thách khác."
+
+#: apps/company/goals.py
+msgid "Only an owner or admin of an approved business can remove a challenge."
+msgstr "Chỉ chủ sở hữu hoặc quản trị viên của doanh nghiệp đã được phê duyệt mới có thể xóa thử thách."
+
+#: apps/company/grantlines.py
+msgid "Company volunteer grants"
+msgstr "Tài trợ tình nguyện của công ty"
+
+#: apps/company/grantlines.py
+msgid "Company"
+msgstr "Công ty"
+
+#: apps/company/grantlines.py
+msgid "Pledged for one verified hour"
+msgstr "Cam kết cho một giờ đã xác nhận"
+
+#: apps/company/grantlines.py
+msgid "Colleagues"
+msgstr "Đồng nghiệp"
+
+#: apps/company/grantlines.py
+msgid "Hours"
+msgstr "Giờ"
+
+#: apps/company/grantlines.py
+msgid "Pledged amount"
+msgstr "Số tiền cam kết"
+
+#: apps/company/grants.py
+msgid "Only an owner or admin of an approved business can pledge a grant."
+msgstr "Chỉ chủ sở hữu hoặc quản trị viên của doanh nghiệp đã được phê duyệt mới có thể cam kết tài trợ."
+
+#: apps/company/grants.py
+msgid "Volunteer grants are not available for your country yet."
+msgstr "Tài trợ tình nguyện chưa có tại quốc gia của bạn."
+
+#: apps/company/grants.py
+msgid "Type an amount for one hour, for example 15 or 7.50."
+msgstr "Nhập số tiền cho một giờ, chẳng hạn 15 hoặc 7.50."
+
+#: apps/company/grants.py
+msgid "The amount for one hour must be more than nothing and at most %(most)s."
+msgstr "Số tiền cho một giờ phải lớn hơn không và tối đa %(most)s."
+
+#: apps/company/grants.py
+msgid "The pledge was changed at the same moment. Reload and look."
+msgstr "Cam kết vừa được thay đổi cùng lúc. Hãy tải lại và xem."
+
+#: apps/company/grants.py
+msgid "Only an owner or admin of an approved business can end a pledge."
+msgstr "Chỉ chủ sở hữu hoặc quản trị viên của doanh nghiệp đã được phê duyệt mới có thể kết thúc cam kết."
+
+#: apps/company/join.py
+msgid "You are already on another business's volunteering team. Leave it first."
+msgstr "Bạn đã thuộc đội tình nguyện của doanh nghiệp khác. Hãy rời đội đó trước."
+
+#: apps/company/join.py
+msgid "This business has no work email domain that staff have checked yet."
+msgstr "Doanh nghiệp này chưa có tên miền email công việc nào được nhân viên kiểm tra."
+
+#: apps/company/join.py
+msgid "Confirm your work address for %(name)s's volunteering team"
+msgstr "Xác nhận địa chỉ công việc của bạn cho đội tình nguyện của %(name)s"
+
+#: apps/company/join.py
+msgid "Type your work email address, for example name@acme.com."
+msgstr "Nhập địa chỉ email công việc của bạn, chẳng hạn name@acme.com."
+
+#: apps/company/join.py
+msgid "Use your work address: it must end in one of %(domains)s."
+msgstr "Dùng địa chỉ công việc của bạn: địa chỉ phải kết thúc bằng một trong các %(domains)s."
+
+#: apps/company/join.py
+msgid "Too many links were asked for today. Try again tomorrow."
+msgstr "Hôm nay đã yêu cầu quá nhiều liên kết. Hãy thử lại vào ngày mai."
+
+#: apps/company/join.py
+msgid "The email could not be sent. Try again in a little while."
+msgstr "Không thể gửi email. Hãy thử lại sau ít phút."
+
+#: apps/company/join.py
+msgid "This link has expired or is not valid. Ask for a new one."
+msgstr "Liên kết này đã hết hạn hoặc không hợp lệ. Hãy yêu cầu liên kết mới."
+
+#: apps/company/join.py
+msgid "This link was made for another account. Sign in to the account that asked for it."
+msgstr "Liên kết này được tạo cho tài khoản khác. Hãy đăng nhập vào tài khoản đã yêu cầu."
+
+#: apps/company/join.py
+msgid "This business no longer accepts joins by that domain."
+msgstr "Doanh nghiệp này không còn nhận tham gia bằng tên miền đó."
+
+#: apps/company/joinviews.py
+msgid "You joined the team. Nothing is shared yet: choose below whether your verified hours count."
+msgstr "Bạn đã tham gia đội. Chưa có gì được chia sẻ: hãy chọn bên dưới xem giờ đã xác nhận của bạn có được tính không."
+
+#: apps/company/joinviews.py
+msgid "You left the team. Nothing about you is kept with it."
+msgstr "Bạn đã rời đội. Không có gì về bạn được giữ lại cùng đội."
+
+#: apps/company/joinviews.py
+msgid "Your hours now count in the team's figures."
+msgstr "Giờ của bạn giờ được tính trong số liệu của đội."
+
+#: apps/company/joinviews.py
+msgid "Your hours no longer count. Nothing of yours shows in the team's figures."
+msgstr "Giờ của bạn không còn được tính. Không có gì của bạn hiển thị trong số liệu của đội."
+
+#: apps/company/manageviews.py
+msgid "The domain was added. Staff check it before colleagues can join by it."
+msgstr "Đã thêm tên miền. Nhân viên kiểm tra trước khi đồng nghiệp có thể tham gia bằng tên miền này."
+
+#: apps/company/manageviews.py
+msgid "The domain was removed."
+msgstr "Đã xóa tên miền."
+
+#: apps/company/manageviews.py
+msgid "Your paid volunteer hours are saved."
+msgstr "Giờ tình nguyện có trả công của bạn đã được lưu."
+
+#: apps/company/manageviews.py
+msgid "The challenge was added."
+msgstr "Đã thêm thử thách."
+
+#: apps/company/manageviews.py
+msgid "The challenge was removed."
+msgstr "Đã xóa thử thách."
+
+#: apps/company/manageviews.py
+msgid "Your pledge is saved. You pay the nonprofits yourself: the site moves no money."
+msgstr "Cam kết của bạn đã được lưu. Bạn tự trả cho tổ chức phi lợi nhuận: trang web không chuyển tiền."
+
+#: apps/company/manageviews.py
+msgid "Your pledge has ended. Hours worked from tomorrow are not covered."
+msgstr "Cam kết của bạn đã kết thúc. Giờ làm từ ngày mai không được tài trợ."
+
+#: apps/company/manageviews.py
+msgid "Your request was sent to the nonprofit."
+msgstr "Yêu cầu của bạn đã được gửi cho tổ chức phi lợi nhuận."
+
+#: apps/company/manageviews.py
+msgid "The request was withdrawn."
+msgstr "Yêu cầu đã được rút lại."
+
+#: apps/company/manageviews.py
+msgid "Choose what to change first."
+msgstr "Hãy chọn nội dung cần thay đổi trước."
+
+#: apps/company/manageviews.py
+msgid "Company volunteering"
+msgstr "Tình nguyện của công ty"
+
+#: apps/company/manageviews.py
+msgid "From"
+msgstr "Từ"
+
+#: apps/company/manageviews.py
+msgid "To"
+msgstr "Đến"
+
+#: apps/company/manageviews.py
+msgid "Figure"
+msgstr "Con số"
+
+#: apps/company/manageviews.py
+msgid "Value"
+msgstr "Giá trị"
+
+#: apps/company/models.py
+msgid "Waiting for the nonprofit"
+msgstr "Chờ tổ chức phi lợi nhuận"
+
+#: apps/company/models.py
+msgid "Accepted"
+msgstr "Đã chấp nhận"
+
+#: apps/company/models.py
+msgid "Declined"
+msgstr "Đã từ chối"
+
+#: apps/company/models.py
+msgid "Withdrawn by the business"
+msgstr "Doanh nghiệp đã rút lại"
+
+#: apps/company/report.py
+msgid "Colleagues on the team"
+msgstr "Đồng nghiệp trong đội"
+
+#: apps/company/report.py
+msgid "Colleagues whose hours count"
+msgstr "Đồng nghiệp có giờ được tính"
+
+#: apps/company/report.py
+msgid "Colleagues who volunteered"
+msgstr "Đồng nghiệp đã tình nguyện"
+
+#: apps/company/report.py
+msgid "Verified hours"
+msgstr "Giờ đã xác nhận"
+
+#: apps/company/report.py
+msgid "Nonprofits helped"
+msgstr "Tổ chức phi lợi nhuận được hỗ trợ"
+
+#: apps/company/report.py
+msgid "Colleagues at team days"
+msgstr "Đồng nghiệp trong ngày đội"
+
+#: apps/company/report.py
+msgid "Volunteer grant pledged"
+msgstr "Tài trợ tình nguyện đã cam kết"
+
+#: apps/company/report.py
+msgid "Paid volunteer hours offered each year"
+msgstr "Giờ tình nguyện có trả công được đưa ra mỗi năm"
+
+#: apps/company/report.py
+msgid "Share of them used this year"
+msgstr "Tỷ lệ đã dùng trong năm nay"
+
+#: apps/company/report.py
+msgid "%(hours)s hours"
+msgstr "%(hours)s giờ"
+
+#: apps/company/report.py
+msgid "Volunteering"
+msgstr "Tình nguyện"
+
+#: apps/company/report.py
+msgid "Paid volunteer time"
+msgstr "Thời gian tình nguyện có trả công"
+
+#: apps/company/report.py
+msgid "Team challenges"
+msgstr "Thử thách của đội"
+
+#: apps/company/report.py
+msgid "%(name)s: goal %(goal)d hour"
+msgid_plural "%(name)s: goal %(goal)d hours"
+msgstr[0] "%(name)s: mục tiêu %(goal)d giờ"
+
+#: apps/company/teamdays.py
+msgid "Only an owner or admin of an approved business can ask for a team day."
+msgstr "Chỉ chủ sở hữu hoặc quản trị viên của doanh nghiệp đã được phê duyệt mới có thể yêu cầu một ngày cho đội."
+
+#: apps/company/teamdays.py
+msgid "Say how many colleagues you hope to bring, from 1 to %(most)d."
+msgstr "Cho biết bạn mong đưa bao nhiêu đồng nghiệp, từ 1 đến %(most)d."
+
+#: apps/company/teamdays.py
+msgid "Choose one of the open volunteer days in the list."
+msgstr "Chọn một trong các ngày tình nguyện đang mở trong danh sách."
+
+#: apps/company/teamdays.py
+msgid "Only %(left)d places are left on that day."
+msgstr "Chỉ còn %(left)d chỗ trong ngày đó."
+
+#: apps/company/teamdays.py
+msgid "Wait for some of your requests to be answered first."
+msgstr "Hãy chờ một số yêu cầu của bạn được trả lời trước."
+
+#: apps/company/teamdays.py
+msgid "Only an owner or admin of an approved business can withdraw a team day."
+msgstr "Chỉ chủ sở hữu hoặc quản trị viên của doanh nghiệp đã được phê duyệt mới có thể rút lại một ngày cho đội."
+
+#: apps/company/teamdays.py
+msgid "Only an owner, admin or coordinator can answer a team day."
+msgstr "Chỉ chủ sở hữu, quản trị viên hoặc điều phối viên mới có thể trả lời một ngày cho đội."
+
+#: apps/company/teamdays.py
+msgid "That request is no longer waiting for an answer."
+msgstr "Yêu cầu đó không còn chờ trả lời."
+
+#: apps/company/templates/company/_dash_links.html
+msgid "Team days"
+msgstr "Ngày cho đội"
+
+#: apps/company/templates/company/_dash_links.html
+msgid "Team days: %(total)s request waiting"
+msgid_plural "Team days: %(total)s requests waiting"
+msgstr[0] "Ngày cho đội: %(total)s yêu cầu đang chờ"
+
+#: apps/company/templates/company/_grants_report.html
+msgid "Businesses pledge an amount for each verified hour their colleagues volunteer with you. A business appears here once at least 10 colleagues who chose to count their hours stand behind it, so no one can be picked out. Each business pays you directly: Better Volunteer does not handle the money."
+msgstr "Doanh nghiệp cam kết một số tiền cho mỗi giờ đã xác nhận mà đồng nghiệp của họ tình nguyện cùng bạn. Doanh nghiệp chỉ xuất hiện ở đây khi ít nhất 10 đồng nghiệp chọn tính giờ của họ đứng sau, để không ai có thể bị nhận ra. Mỗi doanh nghiệp trả trực tiếp cho bạn: Better Volunteer không xử lý tiền."
+
+#: apps/company/templates/company/_sections.html
+msgid "Volunteer grant"
+msgstr "Tài trợ tình nguyện"
+
+#: apps/company/templates/company/_sections.html
+msgid "The business pays the nonprofit directly. Better Volunteer does not handle the money."
+msgstr "Doanh nghiệp trả trực tiếp cho tổ chức phi lợi nhuận. Better Volunteer không xử lý tiền."
+
+#: apps/company/templates/company/_sections.html
+msgid "Our team volunteers"
+msgstr "Đội của chúng tôi tình nguyện"
+
+#: apps/company/templates/company/_sections.html
+msgid "Counts only, from colleagues who chose to count their hours. No names are shown."
+msgstr "Chỉ số đếm, từ các đồng nghiệp đã chọn tính giờ của họ. Không hiển thị tên."
+
+#: apps/company/templates/company/_sections.html
+msgid "You are on this business's volunteering team."
+msgstr "Bạn thuộc đội tình nguyện của doanh nghiệp này."
+
+#: apps/company/templates/company/_sections.html
+msgid "Open your team page"
+msgstr "Mở trang đội của bạn"
+
+#: apps/company/templates/company/_sections.html
+msgid "Join your company's volunteering team with your work email address. Joining is your choice: your company sees counts only, never your name."
+msgstr "Tham gia đội tình nguyện của công ty bằng địa chỉ email công việc. Tham gia là lựa chọn của bạn: công ty chỉ thấy số đếm, không bao giờ thấy tên bạn."
+
+#: apps/company/templates/company/_sections.html
+msgid "Log in to join the team"
+msgstr "Đăng nhập để tham gia đội"
+
+#: apps/company/templates/company/_sections.html
+msgid "Join the team"
+msgstr "Tham gia đội"
+
+#: apps/company/templates/company/_sections.html
+msgid "Your company's volunteering"
+msgstr "Tình nguyện của công ty bạn"
+
+#: apps/company/templates/company/_sections.html
+msgid "Download these figures (CSV)"
+msgstr "Tải các số liệu này (CSV)"
+
+#: apps/company/templates/company/_sections.html
+msgid "Set up your team's volunteering"
+msgstr "Thiết lập hoạt động tình nguyện cho nhóm của bạn"
+
+#: apps/company/templates/company/_sections.html
+msgid "This business pledges %(rate)s for each verified hour its colleagues volunteer at a nonprofit in its country."
+msgstr "Doanh nghiệp này cam kết %(rate)s cho mỗi giờ đã được xác minh mà đồng nghiệp tình nguyện tại một tổ chức phi lợi nhuận trong nước."
+
+#: apps/company/templates/company/_sections.html
+msgid "In the last %(days)s days, %(people)s colleagues volunteered %(hours)s verified hours."
+msgstr "Trong %(days)s ngày gần đây, %(people)s đồng nghiệp đã tình nguyện %(hours)s giờ đã được xác minh."
+
+#: apps/company/templates/company/_sections.html
+msgid "They helped %(total)s nonprofit."
+msgid_plural "They helped %(total)s nonprofits."
+msgstr[0] "Họ đã giúp %(total)s tổ chức phi lợi nhuận."
+
+#: apps/company/templates/company/_sections.html
+msgid "Work at %(name)s?"
+msgstr "Bạn làm việc tại %(name)s?"
+
+#: apps/company/templates/company/_sections.html
+msgid "Only your team sees this. It covers the last %(days)s days, from %(start)s. It counts colleagues who chose to count their hours and never names them: a figure that rests on fewer than 10 people stays hidden."
+msgstr "Chỉ nhóm của bạn thấy nội dung này. Số liệu bao gồm %(days)s ngày gần đây, từ %(start)s. Chỉ tính các đồng nghiệp đã chọn đưa giờ của mình vào thống kê và không bao giờ nêu tên họ: con số dựa trên dưới 10 người sẽ được ẩn."
+
+#: apps/company/templates/company/confirm.html
+msgid "Confirm your work address"
+msgstr "Xác nhận địa chỉ công việc của bạn"
+
+#: apps/company/templates/company/confirm.html
+msgid "Ask for a new link"
+msgstr "Yêu cầu liên kết mới"
+
+#: apps/company/templates/company/confirm.html
+msgid "Press the button to join the volunteering team of %(name)s. Nothing of yours is shared: your hours do not count until you choose that on your team page."
+msgstr "Nhấn nút để tham gia nhóm tình nguyện của %(name)s. Không có thông tin nào của bạn được chia sẻ: giờ của bạn chưa được tính cho đến khi bạn chọn điều đó trên trang nhóm của mình."
+
+#: apps/company/templates/company/email/confirm.txt
+msgid "If you did not ask, ignore this message: nothing happens."
+msgstr "Nếu bạn không yêu cầu, hãy bỏ qua thư này: không có gì xảy ra."
+
+#: apps/company/templates/company/email/confirm.txt
+msgid "Someone asked to join %(name)s's volunteering team on Better Volunteer with this work address. If that was you, open the link below while you are signed in to your Better Volunteer account and press Join the team."
+msgstr "Có người đã yêu cầu tham gia nhóm tình nguyện của %(name)s trên Better Volunteer bằng địa chỉ công việc này. Nếu đó là bạn, hãy mở liên kết bên dưới khi đã đăng nhập vào tài khoản Better Volunteer và nhấn Tham gia nhóm."
+
+#: apps/company/templates/company/email/confirm.txt
+msgid "The link works for %(hours)s hours and only for the account that asked. Joining shares nothing: your company sees a count of colleagues, never your name, and you choose separately whether your verified hours count. We do not keep this address."
+msgstr "Liên kết có hiệu lực trong %(hours)s giờ và chỉ dành cho tài khoản đã yêu cầu. Tham gia không chia sẻ gì cả: công ty bạn chỉ thấy số lượng đồng nghiệp, không bao giờ thấy tên bạn, và bạn tự chọn có tính giờ đã xác minh hay không. Chúng tôi không lưu địa chỉ này."
+
+#: apps/company/templates/company/join.html
+msgid "Join the volunteering team"
+msgstr "Tham gia nhóm tình nguyện"
+
+#: apps/company/templates/company/join.html
+msgid "Work here? Join your company's team to volunteer together. Joining is your choice and shares nothing by itself."
+msgstr "Bạn làm việc ở đây? Tham gia nhóm của công ty để cùng tình nguyện. Việc tham gia là lựa chọn của bạn và tự nó không chia sẻ thông tin nào."
+
+#: apps/company/templates/company/join.html
+msgid "What your company sees"
+msgstr "Công ty bạn thấy những gì"
+
+#: apps/company/templates/company/join.html
+msgid "A count of the colleagues who joined, and totals of verified hours once at least 10 colleagues count theirs. Never your name, your email address or your own hours."
+msgstr "Số lượng đồng nghiệp đã tham gia, và tổng số giờ đã xác minh khi có ít nhất 10 đồng nghiệp tính giờ của họ. Không bao giờ có tên, địa chỉ email hay giờ tình nguyện riêng của bạn."
+
+#: apps/company/templates/company/join.html
+msgid "You choose separately whether your verified hours count. You can stop at any time and your hours leave the figures at once."
+msgstr "Bạn tự chọn riêng việc có tính giờ đã xác minh hay không. Bạn có thể dừng bất cứ lúc nào và giờ của bạn sẽ rời khỏi thống kê ngay lập tức."
+
+#: apps/company/templates/company/join.html
+msgid "We do not keep your work email address."
+msgstr "Chúng tôi không lưu địa chỉ email công việc của bạn."
+
+#: apps/company/templates/company/join.html
+msgid "A link is on its way to that address. Open it while you are signed in to this account. It works for a day."
+msgstr "Một liên kết đang được gửi đến địa chỉ đó. Hãy mở khi bạn đã đăng nhập vào tài khoản này. Liên kết có hiệu lực trong một ngày."
+
+#: apps/company/templates/company/join.html
+msgid "Use a different address"
+msgstr "Dùng địa chỉ khác"
+
+#: apps/company/templates/company/join.html
+msgid "Your work email address"
+msgstr "Địa chỉ email công việc của bạn"
+
+#: apps/company/templates/company/join.html
+msgid "It must end in"
+msgstr "Địa chỉ phải kết thúc bằng"
+
+#: apps/company/templates/company/join.html
+msgid "Send me a link"
+msgstr "Gửi cho tôi liên kết"
+
+#: apps/company/templates/company/join.html
+msgid "Back to the business page"
+msgstr "Quay lại trang doanh nghiệp"
+
+#: apps/company/templates/company/manage.html
+msgid "Your colleagues join your team by work email and choose for themselves whether their verified hours count. You see counts only, and only once at least 10 colleagues stand behind a figure. You never see a name."
+msgstr "Đồng nghiệp tham gia nhóm của bạn bằng email công việc và tự chọn có tính giờ đã xác minh hay không. Bạn chỉ thấy số lượng, và chỉ khi có ít nhất 10 đồng nghiệp đứng sau một con số. Bạn không bao giờ thấy tên."
+
+#: apps/company/templates/company/manage.html
+msgid "Only owners and admins can change these."
+msgstr "Chỉ chủ sở hữu và quản trị viên mới có thể thay đổi các mục này."
+
+#: apps/company/templates/company/manage.html
+msgid "Work email domains"
+msgstr "Tên miền email công việc"
+
+#: apps/company/templates/company/manage.html
+msgid "Colleagues whose work address ends in one of these can join your team. Staff check each domain first."
+msgstr "Đồng nghiệp có địa chỉ công việc kết thúc bằng một trong các tên miền này có thể tham gia nhóm của bạn. Nhân viên sẽ kiểm tra từng tên miền trước."
+
+#: apps/company/templates/company/manage.html
+msgid "Checked"
+msgstr "Đã kiểm tra"
+
+#: apps/company/templates/company/manage.html
+msgid "Waiting for staff"
+msgstr "Đang chờ nhân viên"
+
+#: apps/company/templates/company/manage.html
+msgid "Remove"
+msgstr "Xóa"
+
+#: apps/company/templates/company/manage.html
+msgid "No domain yet."
+msgstr "Chưa có tên miền nào."
+
+#: apps/company/templates/company/manage.html
+msgid "Your company's domain"
+msgstr "Tên miền của công ty bạn"
+
+#: apps/company/templates/company/manage.html
+msgid "Add the domain"
+msgstr "Thêm tên miền"
+
+#: apps/company/templates/company/manage.html
+msgid "The paid hours a year you offer each colleague for volunteering. Colleagues see it next to their own verified hours, and you see the share the team used. We do not enforce it or record any pay. Type 0 to remove it."
+msgstr "Số giờ có lương mỗi năm mà bạn dành cho mỗi đồng nghiệp để tình nguyện. Đồng nghiệp thấy con số này bên cạnh giờ tình nguyện đã xác minh của họ, còn bạn thấy tỷ lệ nhóm đã sử dụng. Chúng tôi không áp dụng hay ghi nhận bất kỳ khoản lương nào. Nhập 0 để xóa."
+
+#: apps/company/templates/company/manage.html
+msgid "Paid hours a year for each colleague"
+msgstr "Số giờ có lương mỗi năm cho mỗi đồng nghiệp"
+
+#: apps/company/templates/company/manage.html
+msgid "Save"
+msgstr "Lưu"
+
+#: apps/company/templates/company/manage.html
+msgid "A goal of verified hours for your team between two days. Progress shows once at least 10 colleagues stand behind it."
+msgstr "Mục tiêu số giờ đã xác minh cho nhóm của bạn trong khoảng giữa hai ngày. Tiến độ được hiển thị khi có ít nhất 10 đồng nghiệp cùng tham gia."
+
+#: apps/company/templates/company/manage.html
+msgid "Name"
+msgstr "Tên"
+
+#: apps/company/templates/company/manage.html
+msgid "Goal in verified hours"
+msgstr "Mục tiêu theo giờ đã xác minh"
+
+#: apps/company/templates/company/manage.html
+msgid "First day"
+msgstr "Ngày đầu"
+
+#: apps/company/templates/company/manage.html
+msgid "Last day"
+msgstr "Ngày cuối"
+
+#: apps/company/templates/company/manage.html
+msgid "Add the challenge"
+msgstr "Thêm thử thách"
+
+#: apps/company/templates/company/manage.html
+msgid "Pledge an amount for each verified hour your colleagues volunteer at a nonprofit in your country. You pay the nonprofits yourself: Better Volunteer shows the pledge and its total and never holds or moves money. Only hours of colleagues who chose to count them are included."
+msgstr "Cam kết một khoản tiền cho mỗi giờ đã xác minh mà đồng nghiệp tình nguyện tại một tổ chức phi lợi nhuận trong nước. Bạn tự thanh toán cho các tổ chức phi lợi nhuận: Better Volunteer chỉ hiển thị cam kết và tổng số, không bao giờ giữ hay chuyển tiền. Chỉ bao gồm giờ của các đồng nghiệp đã chọn tính giờ."
+
+#: apps/company/templates/company/manage.html
+msgid "No pledge yet."
+msgstr "Chưa có cam kết nào."
+
+#: apps/company/templates/company/manage.html
+msgid "Amount for one verified hour"
+msgstr "Số tiền cho một giờ đã xác minh"
+
+#: apps/company/templates/company/manage.html
+msgid "Change the pledge from today"
+msgstr "Thay đổi cam kết từ hôm nay"
+
+#: apps/company/templates/company/manage.html
+msgid "Make the pledge"
+msgstr "Thực hiện cam kết"
+
+#: apps/company/templates/company/manage.html
+msgid "End the pledge"
+msgstr "Chấm dứt cam kết"
+
+#: apps/company/templates/company/manage.html
+msgid "Ask a nonprofit to take your colleagues on one of its volunteer days. Its team accepts or declines. Accepting holds no places: colleagues sign up on the day's page. Only the nonprofit and your colleagues see your name on it."
+msgstr "Yêu cầu một tổ chức phi lợi nhuận nhận đồng nghiệp của bạn vào một trong các ngày tình nguyện của họ. Nhóm của tổ chức sẽ chấp nhận hoặc từ chối. Việc chấp nhận không giữ chỗ nào: đồng nghiệp đăng ký trên trang của ngày đó. Chỉ tổ chức phi lợi nhuận và đồng nghiệp của bạn thấy tên bạn trong yêu cầu."
+
+#: apps/company/templates/company/manage.html
+msgid "Withdraw"
+msgstr "Rút lại"
+
+#: apps/company/templates/company/manage.html
+msgid "Volunteer day"
+msgstr "Ngày tình nguyện"
+
+#: apps/company/templates/company/manage.html
+msgid "How many colleagues you hope to bring"
+msgstr "Số đồng nghiệp bạn mong muốn đưa đến"
+
+#: apps/company/templates/company/manage.html
+msgid "Send the request"
+msgstr "Gửi yêu cầu"
+
+#: apps/company/templates/company/manage.html
+msgid "There is no open volunteer day to ask about right now."
+msgstr "Hiện không có ngày tình nguyện nào đang mở để hỏi."
+
+#: apps/company/templates/company/manage.html
+msgid "See how your public page looks"
+msgstr "Xem trang công khai của bạn trông như thế nào"
+
+#: apps/company/templates/company/manage.html
+msgid "%(name)s: goal %(total)s hour"
+msgid_plural "%(name)s: goal %(total)s hours"
+msgstr[0] "%(name)s: mục tiêu %(total)s giờ"
+
+#: apps/company/templates/company/manage.html
+msgid "Your pledge: %(rate)s for each verified hour."
+msgstr "Cam kết của bạn: %(rate)s cho mỗi giờ đã xác minh."
+
+#: apps/company/templates/company/mine.html
+msgid "Your volunteering team"
+msgstr "Nhóm tình nguyện của bạn"
+
+#: apps/company/templates/company/mine.html
+msgid "Your hours"
+msgstr "Giờ của bạn"
+
+#: apps/company/templates/company/mine.html
+msgid "Count my verified hours in my company's figures"
+msgstr "Tính giờ đã xác minh của tôi vào số liệu của công ty"
+
+#: apps/company/templates/company/mine.html
+msgid "Only hours worked from the day you tick this count. If you stop, your hours leave every figure at once, and if you start again only the hours from that day count. A figure that rests on fewer than 10 colleagues is never shown."
+msgstr "Chỉ tính giờ làm từ ngày bạn chọn tính. Nếu bạn dừng, giờ của bạn sẽ rời khỏi mọi số liệu ngay lập tức, và nếu bạn bắt đầu lại, chỉ giờ từ ngày đó được tính. Con số dựa trên dưới 10 đồng nghiệp sẽ không bao giờ được hiển thị."
+
+#: apps/company/templates/company/mine.html
+msgid "Only you see this"
+msgstr "Chỉ bạn thấy nội dung này"
+
+#: apps/company/templates/company/mine.html
+msgid "Your verified hours this year"
+msgstr "Số giờ đã xác minh của bạn trong năm nay"
+
+#: apps/company/templates/company/mine.html
+msgid "Paid volunteer hours your company offers each year"
+msgstr "Số giờ tình nguyện có lương mà công ty bạn cung cấp mỗi năm"
+
+#: apps/company/templates/company/mine.html
+msgid "Hours counted for the team so far"
+msgstr "Số giờ đã được tính cho nhóm cho đến nay"
+
+#: apps/company/templates/company/mine.html
+msgid "Pledged by your company for those hours"
+msgstr "Công ty bạn cam kết cho những giờ đó"
+
+#: apps/company/templates/company/mine.html
+msgid "The company pays the nonprofit directly. Better Volunteer does not handle the money."
+msgstr "Công ty trả trực tiếp cho tổ chức phi lợi nhuận. Better Volunteer không xử lý tiền."
+
+#: apps/company/templates/company/mine.html
+msgid "Your company asked these nonprofits to take colleagues on these days, and they accepted. Sign up on the day's page like anyone."
+msgstr "Công ty bạn đã đề nghị các tổ chức phi lợi nhuận này nhận đồng nghiệp vào những ngày này, và họ đã chấp nhận. Hãy đăng ký trên trang của ngày đó như mọi người khác."
+
+#: apps/company/templates/company/mine.html
+msgid "Leave the team"
+msgstr "Rời khỏi đội ngũ"
+
+#: apps/company/templates/company/mine.html
+msgid "Leaving deletes your place and your choice. Nothing about you is kept with the team."
+msgstr "Khi rời nhóm, chỗ và lựa chọn của bạn sẽ bị xóa. Không có thông tin nào về bạn được lưu lại trong nhóm."
+
+#: apps/company/templates/company/mine.html
+msgid "You are on the volunteering team of %(name)s. Your company sees counts only, never your name, your email address or your own hours."
+msgstr "Bạn đang ở trong nhóm tình nguyện của %(name)s. Công ty bạn chỉ thấy số lượng, không bao giờ thấy tên, địa chỉ email hay giờ tình nguyện riêng của bạn."
+
+#: apps/company/templates/company/mine.html
+msgid "Counting since <bdi>%(day)s</bdi>."
+msgstr "Được tính từ <bdi>%(day)s</bdi>."
+
+#: apps/company/templates/company/mine.html
+msgid "%(name)s pledges %(rate)s for each verified hour its colleagues volunteer at a nonprofit in its country, when their hours count."
+msgstr "%(name)s cam kết %(rate)s cho mỗi giờ đã xác minh mà đồng nghiệp tình nguyện tại một tổ chức phi lợi nhuận trong nước, khi giờ của họ được tính."
+
+#: apps/company/templates/company/team_days.html
+msgid "Businesses can ask to bring their colleagues to one of your volunteer days. Accepting holds no places: their colleagues sign up on the day's page like anyone, and the day's capacity still applies."
+msgstr "Doanh nghiệp có thể yêu cầu đưa đồng nghiệp đến một trong các ngày tình nguyện của bạn. Việc chấp nhận không giữ chỗ nào: đồng nghiệp đăng ký trên trang của ngày đó như mọi người khác, và sức chứa của ngày đó vẫn được áp dụng."
+
+#: apps/company/templates/company/team_days.html
+msgid "Only owners, admins and coordinators can answer a request."
+msgstr "Chỉ chủ sở hữu, quản trị viên và điều phối viên mới có thể trả lời yêu cầu."
+
+#: apps/company/templates/company/team_days.html
+msgid "Waiting for your answer"
+msgstr "Đang chờ phản hồi của bạn"
+
+#: apps/company/templates/company/team_days.html
+msgid "Accept"
+msgstr "Chấp nhận"
+
+#: apps/company/templates/company/team_days.html
+msgid "Decline"
+msgstr "Từ chối"
+
+#: apps/company/templates/company/team_days.html
+msgid "No request is waiting."
+msgstr "Không có yêu cầu nào đang chờ."
+
+#: apps/company/templates/company/team_days.html
+msgid "Accepted team days"
+msgstr "Các ngày nhóm đã được chấp nhận"
+
+#: apps/company/templates/company/team_days.html
+msgid "No accepted team day is coming up."
+msgstr "Chưa có ngày nhóm nào đã được chấp nhận sắp diễn ra."
+
+#: apps/company/templates/company/team_days.html
+msgid "Back to your dashboard"
+msgstr "Quay lại bảng điều khiển của bạn"
+
+#: apps/company/templates/company/team_days.html
+msgid "%(name)s hopes to bring %(total)s colleague to"
+msgid_plural "%(name)s hopes to bring %(total)s colleagues to"
+msgstr[0] "%(name)s mong muốn đưa %(total)s đồng nghiệp đến"

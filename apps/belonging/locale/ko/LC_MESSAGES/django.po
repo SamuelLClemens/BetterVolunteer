@@ -1,0 +1,608 @@
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/belonging/calm.py
+msgid "Your recap"
+msgstr "내 활동 요약"
+
+#: apps/belonging/calm.py
+msgid "You volunteered with %(org)s: %(day)s."
+msgstr "%(org)s에서 %(day)s에 자원봉사하셨습니다."
+
+#: apps/belonging/calm.py
+msgid "A connection's recap"
+msgstr "연결된 분의 활동 요약"
+
+#: apps/belonging/calm.py
+msgid "%(name)s volunteered with %(org)s: %(day)s."
+msgstr "%(name)s 님이 %(org)s에서 %(day)s에 자원봉사하셨습니다."
+
+#: apps/belonging/calm.py
+msgid "A connection"
+msgstr "연결된 분"
+
+#: apps/belonging/calm.py
+msgid "A connection's memory"
+msgstr "연결된 분의 추억"
+
+#: apps/belonging/calm.py
+msgid "%(name)s shared a memory: %(snippet)s"
+msgstr "%(name)s 님이 추억을 공유했습니다: %(snippet)s"
+
+#: apps/belonging/calm.py
+msgid "News"
+msgstr "소식"
+
+#: apps/belonging/calm.py
+msgid "The team at %(org)s reports: %(number)d %(what)s (%(day)s)."
+msgstr "%(org)s 팀 보고: %(what)s %(number)d건 (%(day)s)."
+
+#: apps/belonging/calm.py
+msgid "%(org)s posted a volunteer day: %(day)s."
+msgstr "%(org)s에서 자원봉사 일정을 올렸습니다: %(day)s."
+
+#: apps/belonging/chat.py
+msgid "This chat is not available to you."
+msgstr "이 채팅은 회원님이 이용할 수 없습니다."
+
+#: apps/belonging/chat.py
+msgid "The chat has not opened yet."
+msgstr "채팅이 아직 열리지 않았습니다."
+
+#: apps/belonging/chat.py
+msgid "This chat has closed."
+msgstr "이 채팅은 종료되었습니다."
+
+#: apps/belonging/chat.py
+msgid "The day has ended, so the chat is read only."
+msgstr "일정이 끝나서 채팅은 읽기 전용입니다."
+
+#: apps/belonging/chat.py
+msgid "Write a message first."
+msgstr "먼저 메시지를 작성해 주세요."
+
+#: apps/belonging/chat.py
+msgid "A message has at most %(count)d characters."
+msgstr "메시지는 최대 %(count)d자까지 입력할 수 있습니다."
+
+#: apps/belonging/chat.py
+msgid "Links cannot be posted here. Ask the nonprofit to share them."
+msgstr "여기에는 링크를 올릴 수 없습니다. 비영리단체에 공유를 요청해 주십시오."
+
+#: apps/belonging/chat.py
+msgid "You have written a lot in the last hour. Try again in a while."
+msgstr "지난 한 시간 동안 많은 메시지를 작성하셨습니다. 잠시 후 다시 시도해 주십시오."
+
+#: apps/belonging/chat.py
+msgid "You cannot do this for that message."
+msgstr "이 메시지에 대해서는 이 작업을 할 수 없습니다."
+
+#: apps/belonging/chat.py
+msgid "Choose a reason."
+msgstr "사유를 선택해 주십시오."
+
+#: apps/belonging/chatviews.py
+msgid "A member"
+msgstr "회원"
+
+#: apps/belonging/chatviews.py
+msgid "Thank you. Our team will look at it."
+msgstr "감사합니다. 담당팀이 확인하겠습니다."
+
+#: apps/belonging/chatviews.py
+msgid "Done. You will not see their messages, and they are not told."
+msgstr "완료되었습니다. 회원님은 상대방의 메시지를 보지 않게 되며, 상대방에게는 알리지 않습니다."
+
+#: apps/belonging/follows.py
+msgid "Following is switched off."
+msgstr "팔로우 기능이 꺼져 있습니다."
+
+#: apps/belonging/follows.py
+msgid "This nonprofit cannot be followed."
+msgstr "이 비영리단체는 팔로우할 수 없습니다."
+
+#: apps/belonging/followviews.py
+msgid "You follow %(name)s. What it shares shows in your calm list."
+msgstr "%(name)s 님을 팔로우하고 계십니다. 공유하는 내용은 차분한 목록에 표시됩니다."
+
+#: apps/belonging/followviews.py
+msgid "You stopped following %(name)s."
+msgstr "%(name)s 님의 팔로우를 취소하셨습니다."
+
+#: apps/belonging/followviews.py
+msgid "Done. Connections who chose the same can see how many connections are going to a day."
+msgstr "완료되었습니다. 같은 선택을 한 연결은 일정에 참여하는 연결 수를 볼 수 있습니다."
+
+#: apps/belonging/followviews.py
+msgid "Done. Nobody sees which days you are going to."
+msgstr "완료되었습니다. 회원님이 참여하는 일정은 아무도 볼 수 없습니다."
+
+#: apps/belonging/kudos.py
+msgid "You cannot send kudos to this person for this day."
+msgstr "이 일정에 대해 이 분에게 칭찬을 보낼 수 없습니다."
+
+#: apps/belonging/kudos.py
+msgid "Kudos are switched off."
+msgstr "칭찬 기능이 꺼져 있습니다."
+
+#: apps/belonging/kudos.py
+msgid "Choose one kind of kudos from the list."
+msgstr "목록에서 칭찬 유형 하나를 선택해 주십시오."
+
+#: apps/belonging/kudos.py
+msgid "You already sent kudos to this person for this day."
+msgstr "이 일정에 대해 이 분에게 이미 칭찬을 보내셨습니다."
+
+#: apps/belonging/outcomes.py
+msgid "Recaps are switched off."
+msgstr "활동 요약 기능이 꺼져 있습니다."
+
+#: apps/belonging/outcomes.py
+msgid "Only the owners, admins and coordinators of the nonprofit can do this."
+msgstr "비영리단체의 소유자, 관리자, 코디네이터만 이 작업을 할 수 있습니다."
+
+#: apps/belonging/outcomes.py
+msgid "You can add what a day came to once the day has ended."
+msgstr "일정이 끝난 뒤에 그날의 성과를 추가할 수 있습니다."
+
+#: apps/belonging/outcomes.py
+msgid "Say what the number counts, for example: meals packed."
+msgstr "숫자가 무엇을 세는지 입력해 주십시오. 예: 포장한 식사 수."
+
+#: apps/belonging/outcomes.py
+msgid "What the number counts has at most %(count)d characters."
+msgstr "세는 항목은 최대 %(count)d자까지 입력할 수 있습니다."
+
+#: apps/belonging/outcomes.py
+msgid "Write words only: a web address cannot go here."
+msgstr "단어만 입력해 주십시오. 웹 주소는 여기에 넣을 수 없습니다."
+
+#: apps/belonging/outcomes.py
+msgid "Enter the number with digits only."
+msgstr "숫자만 입력해 주십시오."
+
+#: apps/belonging/outcomes.py
+msgid "The number is between 1 and %(max)d."
+msgstr "숫자는 1에서 %(max)d 사이여야 합니다."
+
+#: apps/belonging/recappage.py
+msgid "I volunteered with %(org)s: %(day)s. Join me: %(link)s"
+msgstr "%(org)s에서 %(day)s에 자원봉사했습니다. 함께해 주세요: %(link)s"
+
+#: apps/belonging/recappage.py
+msgid "A volunteer day I joined"
+msgstr "제가 참여한 자원봉사 일정"
+
+#: apps/belonging/recapviews.py
+msgid "Choose who sees this recap."
+msgstr "이 활동 요약을 볼 수 있는 분을 선택해 주십시오."
+
+#: apps/belonging/recapviews.py
+msgid "Your connections can now see this recap."
+msgstr "이제 연결된 분들이 이 활동 요약을 볼 수 있습니다."
+
+#: apps/belonging/recapviews.py
+msgid "Only you can see this recap."
+msgstr "이 활동 요약은 회원님만 볼 수 있습니다."
+
+#: apps/belonging/recapviews.py
+msgid "Kudos sent. They see the kind of kudos, not who sent it."
+msgstr "칭찬을 보냈습니다. 받는 분은 칭찬의 유형만 보며, 보낸 분은 보이지 않습니다."
+
+#: apps/belonging/teamviews.py
+msgid "The number was taken away."
+msgstr "숫자를 삭제했습니다."
+
+#: apps/belonging/teamviews.py
+msgid "Saved. Volunteers see it in their recap."
+msgstr "저장되었습니다. 자원봉사자는 자신의 활동 요약에서 이를 확인합니다."
+
+#: apps/belonging/templates/belonging/_follow.html
+msgid "Stop following"
+msgstr "팔로우 해제"
+
+#: apps/belonging/templates/belonging/_follow.html
+msgid "Follow"
+msgstr "팔로우"
+
+#: apps/belonging/templates/belonging/_follow.html
+msgid "What this nonprofit shares appears in your calm list. It never sees who follows it."
+msgstr "이 비영리단체가 공유하는 내용은 차분한 목록에 표시됩니다. 비영리단체는 누가 팔로우하는지 절대 보지 못합니다."
+
+#: apps/belonging/templates/belonging/_follow.html
+msgid "You follow %(name)s."
+msgstr "%(name)s 님을 팔로우하고 계십니다."
+
+#: apps/belonging/templates/belonging/_outcome_link.html
+msgid "Report what the day came to"
+msgstr "그날의 성과 보고"
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "After the day, and with others"
+msgstr "일정이 끝난 뒤, 다른 분과 함께"
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "Your recap of this day is ready."
+msgstr "이 일정의 활동 요약이 준비되었습니다."
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "Open my recap"
+msgstr "내 활동 요약 열기"
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "The chat for this day is open to the people signed up."
+msgstr "이 일정의 채팅은 등록한 분들에게 열려 있습니다."
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "The chat for this day is read only now."
+msgstr "이 일정의 채팅은 이제 읽기 전용입니다."
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "Open the day chat"
+msgstr "일정 채팅 열기"
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "Read the day chat"
+msgstr "일정 채팅 읽기"
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "The chat for this day opens on <bdi>%(when)s</bdi>."
+msgstr "이 일정의 채팅은 <bdi>%(when)s</bdi>에 열립니다."
+
+#: apps/belonging/templates/belonging/_panel.html
+msgid "%(total)s of your connections is going to this day."
+msgid_plural "%(total)s of your connections are going to this day."
+msgstr[0] "연결된 분 중 %(total)s명이 이 일정에 참여합니다."
+
+#: apps/belonging/templates/belonging/_person.html
+msgid "Send kudos"
+msgstr "칭찬 보내기"
+
+#: apps/belonging/templates/belonging/_person.html
+msgid "Kudos sent: %(kind)s"
+msgstr "칭찬을 보냈습니다: %(kind)s"
+
+#: apps/belonging/templates/belonging/_privacy_row.html
+msgid "Recaps, following and going"
+msgstr "활동 요약, 팔로우, 참여"
+
+#: apps/belonging/templates/belonging/_privacy_row.html
+msgid "Recaps"
+msgstr "활동 요약"
+
+#: apps/belonging/templates/belonging/_privacy_row.html
+msgid "A recap is yours alone unless you share it with your connections. Nobody sees which days you are going to unless you turn it on. A nonprofit never sees who follows it."
+msgstr "활동 요약은 연결된 분과 공유하지 않는 한 회원님만 볼 수 있습니다. 설정을 켜지 않으면 참여 일정은 아무도 볼 수 없습니다. 비영리단체는 누가 팔로우하는지 절대 볼 수 없습니다."
+
+#: apps/belonging/templates/belonging/calm.html
+msgid "Your calm list"
+msgstr "내 차분한 목록"
+
+#: apps/belonging/templates/belonging/calm.html
+msgid "What is new"
+msgstr "새로운 소식"
+
+#: apps/belonging/templates/belonging/calm.html
+msgid "Open"
+msgstr "열기"
+
+#: apps/belonging/templates/belonging/calm.html
+msgid "Older items from these days are not shown."
+msgstr "이 일정들의 오래된 항목은 표시되지 않습니다."
+
+#: apps/belonging/templates/belonging/calm.html
+msgid "You are caught up"
+msgstr "모든 소식을 확인하셨습니다"
+
+#: apps/belonging/templates/belonging/calm.html
+msgid "Choose the nonprofits you follow"
+msgstr "팔로우할 비영리단체 선택"
+
+#: apps/belonging/templates/belonging/calm.html
+msgid "What is new from your connections and the nonprofits you follow, from the last %(days)s days, newest first. There is no ranking, and the list ends."
+msgstr "지난 %(days)s일 동안 연결된 분과 팔로우하는 비영리단체의 새로운 소식을 최신순으로 보여 줍니다. 순위는 매기지 않으며, 목록에는 끝이 있습니다."
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Day chat"
+msgstr "일정 채팅"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Messages"
+msgstr "메시지"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Report or block"
+msgstr "신고 또는 차단"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Why do you report it?"
+msgstr "왜 신고하시나요?"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Report this message"
+msgstr "이 메시지 신고"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Blocking is private: this person is not told, and their messages stop appearing for you."
+msgstr "차단은 비공개입니다. 상대방에게 알리지 않으며, 상대방의 메시지가 더 이상 표시되지 않습니다."
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Block this person"
+msgstr "이 사람 차단"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "No messages yet."
+msgstr "아직 메시지가 없습니다."
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Your message"
+msgstr "메시지"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Be kind. No links, and never share a phone number or an address. Everyone signed up for this day can read it."
+msgstr "친절하게 작성해 주십시오. 링크를 넣지 마시고, 전화번호나 주소를 절대 공유하지 마십시오. 이 일정에 등록한 모든 분이 읽을 수 있습니다."
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Send"
+msgstr "보내기"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Back to the day"
+msgstr "날짜로 돌아가기"
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "Only the people signed up for this day can read and write here. It opens %(hours)s hours before the day and is for the day only."
+msgstr "이 일정에 등록한 분만 여기에서 읽고 쓸 수 있습니다. 일정 시작 %(hours)s시간 전에 열리며, 일정 당일에만 사용할 수 있습니다."
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "The chat opens on <bdi>%(when)s</bdi>."
+msgstr "채팅은 <bdi>%(when)s</bdi>에 열립니다."
+
+#: apps/belonging/templates/belonging/chat.html
+msgid "The day has ended, so you can read but not write. The chat closes on <bdi>%(when)s</bdi>."
+msgstr "일정이 끝나서 읽기만 가능하고 쓸 수는 없습니다. 채팅은 <bdi>%(when)s</bdi>에 종료됩니다."
+
+#: apps/belonging/templates/belonging/following.html
+msgid "Following"
+msgstr "팔로우"
+
+#: apps/belonging/templates/belonging/following.html
+msgid "The nonprofits you follow and who sees which days you are going to. Only you see this page."
+msgstr "회원님이 팔로우하는 비영리단체와 참여 일정을 볼 수 있는 분을 관리합니다. 이 페이지는 회원님만 볼 수 있습니다."
+
+#: apps/belonging/templates/belonging/following.html
+msgid "Nonprofits you follow"
+msgstr "팔로우하는 비영리단체"
+
+#: apps/belonging/templates/belonging/following.html
+msgid "You do not follow a nonprofit yet. Open a nonprofit's page and press Follow."
+msgstr "아직 팔로우하는 비영리단체가 없습니다. 비영리단체 페이지를 열고 팔로우를 누르십시오."
+
+#: apps/belonging/templates/belonging/following.html
+msgid "A nonprofit never sees who follows it, and never how many."
+msgstr "비영리단체는 누가 팔로우하는지, 몇 명이 팔로우하는지 절대 볼 수 없습니다."
+
+#: apps/belonging/templates/belonging/following.html
+msgid "Going to a day"
+msgstr "일정 참여"
+
+#: apps/belonging/templates/belonging/following.html
+msgid "On: connections who also turned this on can see how many of their connections are going to a day. They never see names."
+msgstr "켜짐: 이 설정을 켠 연결된 분들은 자신의 연결 중 몇 명이 일정에 참여하는지 볼 수 있습니다. 이름은 절대 보이지 않습니다."
+
+#: apps/belonging/templates/belonging/following.html
+msgid "Off: nobody sees which days you are going to. Turn it on to see how many of your connections are going to a day, and to let them see it about you."
+msgstr "꺼짐: 회원님이 참여하는 일정은 아무도 볼 수 없습니다. 켜면 연결된 분 중 몇 명이 일정에 참여하는지 볼 수 있고, 연결된 분들도 회원님에 대해 볼 수 있습니다."
+
+#: apps/belonging/templates/belonging/following.html
+msgid "Turn it off"
+msgstr "끄기"
+
+#: apps/belonging/templates/belonging/following.html
+msgid "Turn it on"
+msgstr "켜기"
+
+#: apps/belonging/templates/belonging/following.html
+msgid "Open your calm list"
+msgstr "차분한 목록 열기"
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "What the day came to"
+msgstr "그날의 성과"
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "You can add this once the day has ended."
+msgstr "일정이 끝난 뒤에 추가할 수 있습니다."
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "The number"
+msgstr "숫자"
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "Number"
+msgstr "숫자"
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "What it counts"
+msgstr "세는 항목"
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "Words only, for example: meals packed."
+msgstr "단어만 입력해 주십시오. 예: 포장한 식사 수."
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "Save"
+msgstr "저장"
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "Take the number away"
+msgstr "숫자 삭제"
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "Nothing has been reported for this day yet."
+msgstr "이 일정에 대해 아직 보고된 내용이 없습니다."
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "Only your owners, admins and coordinators can change it."
+msgstr "소유자, 관리자, 코디네이터만 변경할 수 있습니다."
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "%(title)s: add one number and what it counts, for example 600 and \"meals packed\". Volunteers who checked out see it in their recap, and people who follow your nonprofit see it in their calm list. Better Volunteer does not check it and says that your team reports it."
+msgstr "%(title)s: 숫자 하나와 세는 항목을 추가해 주십시오. 예: 600, \"포장한 식사 수\". 체크아웃한 자원봉사자는 활동 요약에서, 비영리단체를 팔로우하는 분은 차분한 목록에서 이를 확인합니다. Better Volunteer는 이 숫자를 검증하지 않으며, 팀이 보고한 내용임을 표시합니다."
+
+#: apps/belonging/templates/belonging/outcome.html
+msgid "Reported: %(number)s %(what)s."
+msgstr "보고됨: %(number)s %(what)s."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "You were part of this day."
+msgstr "회원님은 이 일정에 참여하셨습니다."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "The team has not added what the day came to yet."
+msgstr "팀이 아직 그날의 성과를 추가하지 않았습니다."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Kudos you received for this day"
+msgstr "이 일정에 대해 받은 칭찬"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "People you met"
+msgstr "만난 분"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Kudos come from a short list of kind words. The person sees which kind you sent, never who sent it."
+msgstr "칭찬은 짧은 목록의 따뜻한 말에서 선택됩니다. 받는 분은 보낸 칭찬의 유형만 보며, 보낸 분은 보이지 않습니다."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Only people who chose to be found by the people they volunteered beside appear here."
+msgstr "함께 봉사한 분들이 찾을 수 있도록 선택한 분만 여기에 표시됩니다."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Nobody you volunteered beside has had their hours verified for this day yet. Come back later: this page fills in."
+msgstr "함께 봉사한 분 중 아직 이 일정의 시간이 확인된 분이 없습니다. 나중에 다시 확인해 주십시오. 이 페이지는 나중에 채워집니다."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Turn on People you may have met to see who you volunteered beside. They see you only if they turn it on too."
+msgstr "함께 봉사한 분을 보려면 '만났을 수도 있는 분' 설정을 켜십시오. 상대방도 설정을 켠 경우에만 회원님을 볼 수 있습니다."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Open People you may have met"
+msgstr "'만났을 수도 있는 분' 열기"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "What next?"
+msgstr "다음은 무엇인가요?"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "There is no open day to suggest right now."
+msgstr "지금 추천할 수 있는 열린 일정이 없습니다."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Find a volunteer day"
+msgstr "봉사 활동일 찾기"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Share this day"
+msgstr "이 일정 공유하기"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Tell a friend with your own phone or email. Better Volunteer sends nothing and keeps no contact."
+msgstr "회원님의 휴대폰이나 이메일로 친구에게 알려 주십시오. Better Volunteer는 아무것도 보내지 않으며 연락처를 보관하지 않습니다."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Text message"
+msgstr "문자 메시지"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Email"
+msgstr "이메일"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Who sees this recap"
+msgstr "이 활동 요약을 보는 분"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Your connections see it in their calm list: your name, the nonprofit and the day. Never your hours, and never who else came."
+msgstr "연결된 분은 차분한 목록에서 회원님의 이름, 비영리단체, 일정을 봅니다. 시간 기록이나 함께 참여한 다른 분은 절대 보이지 않습니다."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Keep it to me"
+msgstr "나만 보기"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Only you. If you share it, your connections see it in their calm list: your name, the nonprofit and the day. Never your hours, and never who else came."
+msgstr "회원님만 봅니다. 공유하면 연결된 분은 차분한 목록에서 회원님의 이름, 비영리단체, 일정을 봅니다. 시간 기록이나 함께 참여한 다른 분은 절대 보이지 않습니다."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "Share with my connections"
+msgstr "내 연결과 공유"
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "You were part of this day with %(total)s other person."
+msgid_plural "You were part of this day with %(total)s other people."
+msgstr[0] "회원님은 다른 %(total)s명과 함께 이 일정에 참여하셨습니다."
+
+#: apps/belonging/templates/belonging/recap.html
+msgid "The team at %(team)s reports: %(number)s %(what)s."
+msgstr "%(team)s 팀 보고: %(number)s %(what)s."
+
+#: data/belonging.json
+msgid "Thank you"
+msgstr "감사합니다"
+
+#: data/belonging.json
+msgid "Great teammate"
+msgstr "훌륭한 팀원"
+
+#: data/belonging.json
+msgid "Kind and welcoming"
+msgstr "친절하고 따뜻함"
+
+#: data/belonging.json
+msgid "Worked hard"
+msgstr "열심히 일함"
+
+#: data/belonging.json
+msgid "Made the day fun"
+msgstr "즐거운 하루를 만들어 줌"
+
+#: data/belonging.json
+msgid "Showed me how"
+msgstr "방법을 알려 줌"
+
+#: data/belonging.json
+msgid "Calm and patient"
+msgstr "차분하고 인내심 있음"
+
+#: data/belonging.json
+msgid "Inspired me"
+msgstr "영감을 줌"
+
+#: data/belonging.json
+msgid "Unkind or hurtful"
+msgstr "불친절하거나 상처를 줌"
+
+#: data/belonging.json
+msgid "Makes me feel unsafe"
+msgstr "불안함을 느끼게 함"
+
+#: data/belonging.json
+msgid "Asks for personal details"
+msgstr "개인 정보를 요구함"
+
+#: data/belonging.json
+msgid "Spam or advertising"
+msgstr "스팸 또는 광고"
+
+#: data/belonging.json
+msgid "Something else"
+msgstr "기타"
