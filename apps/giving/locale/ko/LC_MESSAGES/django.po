@@ -51,7 +51,7 @@ msgstr "응답 기한이 지났습니다."
 
 #: apps/giving/drawviews.py
 msgid "This prize was not drawn for you."
-msgstr "이 상품은 회원님을 위해 추첨되지 않았습니다."
+msgstr "이 상품의 당첨자는 회원님이 아닙니다."
 
 #: apps/giving/drawviews.py
 msgid "Draws are closed at the moment."
@@ -63,7 +63,7 @@ msgstr "추첨에 참여하셨습니다. 모두 동일하게 한 번씩 참여�
 
 #: apps/giving/drawviews.py
 msgid "You left the draw."
-msgstr "추첨에서 나가셨습니다."
+msgstr "추첨 참여를 취소하셨습니다."
 
 #: apps/giving/drawviews.py
 msgid "You declined the prize. It passes to the next member drawn."
@@ -471,7 +471,7 @@ msgstr "사업체 제공 약속"
 
 #: apps/giving/templates/giving/manage.html
 msgid "State what your business gives members, in your own words. Staff read every pledge before it shows on your page, and the page says Stated by the business. Better Volunteer holds no money, no gift card code and no member's contact details: you deliver what you pledge."
-msgstr "사업체가 회원에게 제공하는 것을 본인의 말로 적어 주세요. 직원이 모든 약속을 검토한 뒤 페이지에 표시되며, 페이지에는 '사업체 제공'이라고 나타납니다. Better Volunteer는 돈, 상품권 코드 또는 회원의 연락처를 보관하지 않으므로, 약속한 내용은 직접 전달해 주세요."
+msgstr "귀사가 회원에게 제공하는 것을 직접 적어 주세요. 직원이 모든 약속을 검토한 뒤 페이지에 표시되며, 페이지에는 ‘업체가 직접 밝힌 내용’이라고 나타납니다. Better Volunteer는 돈, 상품권 코드 또는 회원의 연락처를 보관하지 않으므로, 약속한 내용은 직접 전달해 주세요."
 
 #: apps/giving/templates/giving/manage.html
 msgid "All members"
@@ -555,7 +555,7 @@ msgstr "액면 %(face)s짜리 상품권 %(cards)s장, 합계 %(total)s."
 
 #: apps/giving/templates/giving/manage.html
 msgid "%(rest)s is left over and buys no whole card."
-msgstr "%(rest)s이 남아 상품권 한 장을 채우지 못합니다."
+msgstr "남은 금액 %(rest)s(으)로는 상품권 한 장을 살 수 없습니다."
 
 #: apps/giving/templates/giving/manage.html
 msgid "Entries: %(n)s."

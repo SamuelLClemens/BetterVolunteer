@@ -37,7 +37,7 @@ def check_languages(read, files, pending):
                 )
             if not entry.get("reviewed_on"):
                 errors.append(
-                    "languages.json: %s is live without reviewed_on, the date of its native review"
+                    "languages.json: %s is live without reviewed_on, the date of its agent review"
                     % code
                 )
     if languages.get(SOURCE, {}).get("status") != "live":

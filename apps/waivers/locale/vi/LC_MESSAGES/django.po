@@ -7,7 +7,7 @@ msgstr ""
 
 #: apps/waivers/rules.py
 msgid "Read and accept this day's waiver before you join."
-msgstr "Hãy đọc và chấp nhận giấy cam kết của ngày này trước khi tham gia."
+msgstr "Hãy đọc và chấp nhận bản miễn trừ trách nhiệm của ngày này trước khi tham gia."
 
 #: apps/waivers/rules.py
 msgid "Only an owner or an admin can change the waiver."
@@ -47,11 +47,11 @@ msgstr "Bạn đã chấp nhận giấy cam kết của ngày này."
 
 #: apps/waivers/templates/waivers/_panel.html
 msgid "This day asks you to read and accept a waiver before you join."
-msgstr "Ngày này yêu cầu bạn đọc và chấp nhận giấy cam kết trước khi tham gia."
+msgstr "Ngày này yêu cầu bạn đọc và chấp nhận bản miễn trừ trách nhiệm trước khi tham gia."
 
 #: apps/waivers/templates/waivers/_panel.html
 msgid "Read and accept the waiver"
-msgstr "Đọc và chấp nhận giấy cam kết"
+msgstr "Đọc và chấp nhận bản miễn trừ trách nhiệm"
 
 #: apps/waivers/templates/waivers/accept.html
 msgid "Waiver text"
@@ -75,7 +75,7 @@ msgstr "Việc nhập tên và ngày của bạn là chữ ký của bạn. Ch�
 
 #: apps/waivers/templates/waivers/accept.html
 msgid "I accept this waiver"
-msgstr "Tôi chấp nhận giấy cam kết này"
+msgstr "Tôi chấp nhận bản miễn trừ trách nhiệm này"
 
 #: apps/waivers/templates/waivers/accept.html
 msgid "Back to the volunteer day"
@@ -83,15 +83,15 @@ msgstr "Quay lại ngày tình nguyện"
 
 #: apps/waivers/templates/waivers/accept.html
 msgid "%(name)s asks every volunteer to accept this waiver (version %(number)s) before joining {{ event.title }}."
-msgstr "%(name)s yêu cầu mọi tình nguyện viên chấp nhận giấy cam kết này (phiên bản %(number)s) trước khi tham gia {{ event.title }}."
+msgstr "%(name)s yêu cầu mọi tình nguyện viên chấp nhận bản miễn trừ trách nhiệm này (phiên bản %(number)s) trước khi tham gia {{ event.title }}."
 
 #: apps/waivers/templates/waivers/manage.html
 msgid "Waiver"
-msgstr "Giấy cam kết"
+msgstr "Bản miễn trừ trách nhiệm"
 
 #: apps/waivers/templates/waivers/manage.html
 msgid "Write a waiver and choose the days that need it. A volunteer accepts the current version, with a typed full name and date, before joining. A new version asks everyone again. Earlier versions and their acceptances are kept."
-msgstr "Viết giấy cam kết và chọn các ngày cần đến nó. Tình nguyện viên chấp nhận phiên bản hiện tại, với họ tên đầy đủ và ngày đã nhập, trước khi tham gia. Một phiên bản mới sẽ yêu cầu mọi người chấp nhận lại. Các phiên bản trước và các lần chấp nhận của chúng được giữ lại."
+msgstr "Soạn bản miễn trừ trách nhiệm và chọn các ngày cần có bản này. Tình nguyện viên chấp nhận phiên bản hiện tại, bằng cách nhập họ tên đầy đủ và ngày, trước khi tham gia. Phiên bản mới sẽ yêu cầu mọi người chấp nhận lại. Các phiên bản trước và các lần chấp nhận chúng được giữ lại."
 
 #: apps/waivers/templates/waivers/manage.html
 msgid "Publish a new version"
@@ -135,7 +135,7 @@ msgstr "Ngừng yêu cầu"
 
 #: apps/waivers/templates/waivers/manage.html
 msgid "Require the waiver"
-msgstr "Yêu cầu giấy cam kết"
+msgstr "Yêu cầu bản miễn trừ trách nhiệm"
 
 #: apps/waivers/templates/waivers/manage.html
 msgid "No upcoming days."

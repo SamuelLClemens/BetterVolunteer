@@ -411,7 +411,7 @@ msgstr "Les tirages au sort ne sont pas ouverts aux membres de moins de 18 ans."
 
 #: apps/giving/drawviews.py
 msgid "Draws open to members from the first fruit level."
-msgstr "Tirages ouverts aux membres dès le premier niveau."
+msgstr "Tirages ouverts aux membres dès le premier niveau de fruit."
 
 #: apps/giving/drawviews.py
 msgid "This gift card is more than a member's yearly limit for gift cards."
@@ -431,7 +431,7 @@ msgstr "Les tirages sont fermés pour le moment."
 
 #: apps/giving/drawviews.py
 msgid "You are in the draw. One entry each, the same for everyone."
-msgstr "Vous participez au tirage. Une participation chacun, la même pour tous."
+msgstr "Vous participez au tirage. Une participation par personne, la même pour tous."
 
 #: apps/giving/drawviews.py
 msgid "You left the draw."
@@ -471,7 +471,7 @@ msgstr "Un lot, tiré au sort parmi les membres qui participent. Une participati
 
 #: apps/giving/templates/giving/draws.html
 msgid "A business gives one prize. Members at its level enter during the window, each with one entry, the same for everyone: hours, level, past claims and donations add nothing. On the last day one entry is drawn by chance."
-msgstr "Une entreprise offre un lot. Les membres de son niveau participent pendant la période, chacun avec une participation, la même pour tous : les heures, le niveau, les réclamations passées et les dons ne comptent pas. Le dernier jour, une participation est tirée au sort."
+msgstr "Une entreprise offre un lot. Les membres de son niveau participent pendant la période, chacun avec une participation, la même pour tous : les heures, le niveau, les avantages déjà obtenus et les dons ne comptent pas. Le dernier jour, une participation est tirée au sort."
 
 #: apps/giving/templates/giving/draws.html
 msgid "You were drawn"
@@ -547,7 +547,7 @@ msgstr "Avant l'ouverture des inscriptions, le site génère une graine aléatoi
 
 #: apps/giving/templates/giving/draws.html
 msgid "The member drawn has %(days)s days to accept. A prize declined or not answered in time passes to a second draw by the same method, with the next round number and without the members already drawn. Entry lists are deleted some weeks after the close; the count and fingerprint stay."
-msgstr "Le membre tiré au sort dispose de %(days)s jours pour accepter. Un prix refusé ou sans réponse dans le délai passe à un second tirage selon la même méthode, avec le numéro de tour suivant et sans les membres déjà tirés au sort. Les listes de participants sont supprimées quelques semaines après la clôture ; le nombre et l'empreinte sont conservés."
+msgstr "Le membre tiré au sort dispose de %(days)s jours pour accepter. Un lot refusé ou sans réponse dans le délai passe à un second tirage selon la même méthode, avec le numéro de tour suivant et sans les membres déjà tirés au sort. Les listes de participants sont supprimées quelques semaines après la clôture ; le nombre et l'empreinte sont conservés."
 
 #: apps/giving/templates/giving/manage.html
 msgid "Prize draw"

@@ -107,7 +107,7 @@ msgstr "Предложение дня открывается, когда вы с
 
 #: apps/proposals/rules.py
 msgid "You already have %(count)d proposals waiting. Withdraw one or wait for an answer."
-msgstr "У вас уже %(count)d предложений ждут ответа. Отзовите одно или дождитесь ответа."
+msgstr "Предложений, ожидающих ответа, уже %(count)d. Отзовите одно или дождитесь ответа."
 
 #: apps/proposals/rules.py
 msgid "Read and tick the risk statement before you join this day."
@@ -191,7 +191,7 @@ msgstr "Вы ещё не предлагали день."
 
 #: apps/proposals/templates/proposals/propose.html
 msgid "A claimed nonprofit reads your proposal. If it accepts, the day is posted under its name, with its check-in code and its team to verify the hours. You must be 18 or older, and the place must be public."
-msgstr "Заявленная некоммерческая организация читает ваше предложение. Если она его примет, день публикуется от её имени, с кодом отметки прибытия и её командой для подтверждения часов. Вам должно быть 18 лет или больше, а место должно быть публичным."
+msgstr "Некоммерческая организация, подтвердившая права на свою страницу, прочитает ваше предложение. Если она его примет, день будет опубликован от её имени, с её кодом отметки о приходе и её командой для подтверждения часов. Вам должно быть 18 лет или больше, а место должно быть общедоступным."
 
 #: apps/proposals/templates/proposals/propose.html
 msgid "Send the proposal"
@@ -223,7 +223,7 @@ msgstr "Заявление принимающей стороны (заглушк
 
 #: apps/proposals/texts.py
 msgid "PLACEHOLDER, pending legal review. I propose this volunteer day as its host. I confirm that the place is public, that I am 18 or older, and that I am responsible for what I describe. Better Volunteer is a marketplace and network that connects people; it does not run, supervise or insure this day."
-msgstr "ЗАГЛУШКА, ожидает юридической проверки. Я предлагаю этот день волонтёрства как его организатор. Подтверждаю, что место публичное, что мне 18 лет или больше и что я отвечаю за то, что описываю. Better Volunteer, это площадка и сеть, которые связывают людей; он не проводит, не контролирует и не страхует этот день."
+msgstr "ЗАГЛУШКА, ожидает юридической проверки. Я предлагаю этот день волонтёрства как его организатор. Подтверждаю, что место общедоступное, что мне 18 лет или больше и что я отвечаю за то, что описываю. Better Volunteer - это площадка и сеть, которые связывают людей; он не проводит, не контролирует и не страхует этот день."
 
 #: apps/proposals/texts.py
 msgid "Taking part (placeholder)"

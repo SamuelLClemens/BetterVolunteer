@@ -7,7 +7,7 @@ msgstr ""
 
 #: apps/waivers/rules.py
 msgid "Read and accept this day's waiver before you join."
-msgstr "اقرأوا إقرار هذا اليوم ووافقوا عليه قبل الانضمام."
+msgstr "اقرأوا إقرار إخلاء المسؤولية الخاص بهذا اليوم ووافقوا عليه قبل الانضمام."
 
 #: apps/waivers/rules.py
 msgid "Only an owner or an admin can change the waiver."
@@ -87,7 +87,7 @@ msgstr "يطلب %(name)s من كل متطوع الموافقة على هذا ا
 
 #: apps/waivers/templates/waivers/manage.html
 msgid "Waiver"
-msgstr "الإقرار"
+msgstr "إقرار إخلاء المسؤولية"
 
 #: apps/waivers/templates/waivers/manage.html
 msgid "Write a waiver and choose the days that need it. A volunteer accepts the current version, with a typed full name and date, before joining. A new version asks everyone again. Earlier versions and their acceptances are kept."
@@ -135,7 +135,7 @@ msgstr "إيقاف الاشتراط"
 
 #: apps/waivers/templates/waivers/manage.html
 msgid "Require the waiver"
-msgstr "اشتراط الإقرار"
+msgstr "اشتراط إقرار إخلاء المسؤولية"
 
 #: apps/waivers/templates/waivers/manage.html
 msgid "No upcoming days."
@@ -151,4 +151,4 @@ msgstr "الإصدار %(number)s: %(title)s (%(when)s)، وافق عليه %(co
 
 #: apps/waivers/views.py
 msgid "Thank you. You accepted the waiver. Tap Join to take your place."
-msgstr "شكراً. وافقتم على الإقرار. اضغطوا على انضمام لتأخذوا مكانكم."
+msgstr "شكرًا. وافقتم على إقرار إخلاء المسؤولية. اضغطوا على «انضمام» لحجز مكانكم."

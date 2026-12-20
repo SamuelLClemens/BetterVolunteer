@@ -44,8 +44,20 @@ def he_live(monkeypatch):
     """Hebrew marked live, as it will be once L5b has translated it and a native speaker has reviewed it (data/languages.json says draft today): tests of the search and share tags, the language menu and a visitor's language need two live languages."""
     from apps.core import languages
 
-    live = {**languages.statuses.__wrapped__(), "he": "live"}
+    live = {**languages.statuses(), "he": "live"}
     monkeypatch.setattr(languages, "statuses", lambda: live)
+
+
+@pytest.fixture(autouse=True)
+def _languages_as_drafts(request, monkeypatch):
+    """BV-LANG3 (2026-12-20) set all 14 translated languages live in data/languages.json. Most tests were written while only English was live and check the draft rules (noindex, no hreflang, notice, menu) on a draft language, so they run with every language but English a draft unless the test is marked `shipped_languages`; `apps/core/tests/test_lang3_live.py` checks the shipped values."""
+    if request.node.get_closest_marker("shipped_languages"):
+        return
+    from apps.core import languages
+
+    shipped = languages.statuses.__wrapped__()
+    drafts = {code: ("live" if code == "en" else "draft") for code in shipped}
+    monkeypatch.setattr(languages, "statuses", lambda: drafts)
 
 
 @pytest.fixture

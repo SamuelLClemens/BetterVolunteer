@@ -7,15 +7,15 @@ msgstr ""
 
 #: apps/waivers/rules.py
 msgid "Read and accept this day's waiver before you join."
-msgstr "शामिल होने से पहले इस दिन की छूट पढ़ें और स्वीकार करें।"
+msgstr "शामिल होने से पहले इस दिन का दायित्व-मुक्ति पत्र पढ़ें और स्वीकार करें।"
 
 #: apps/waivers/rules.py
 msgid "Only an owner or an admin can change the waiver."
-msgstr "केवल मालिक या व्यवस्थापक छूट बदल सकता है।"
+msgstr "केवल मालिक या एडमिन दायित्व-मुक्ति पत्र बदल सकता है।"
 
 #: apps/waivers/rules.py
 msgid "Write a title and the waiver text."
-msgstr "एक शीर्षक और छूट का पाठ लिखें।"
+msgstr "एक शीर्षक और दायित्व-मुक्ति पत्र का पाठ लिखें।"
 
 #: apps/waivers/rules.py
 msgid "The title or the text is too long."
@@ -23,11 +23,11 @@ msgstr "शीर्षक या पाठ बहुत लंबा है।"
 
 #: apps/waivers/rules.py
 msgid "Publish a waiver before a day can require it."
-msgstr "किसी दिन के लिए इसे अनिवार्य करने से पहले छूट प्रकाशित करें।"
+msgstr "किसी दिन के लिए इसे अनिवार्य करने से पहले दायित्व-मुक्ति पत्र प्रकाशित करें।"
 
 #: apps/waivers/rules.py
 msgid "The waiver changed. Read the new version and accept it."
-msgstr "छूट बदल गई है। नया संस्करण पढ़ें और उसे स्वीकार करें।"
+msgstr "दायित्व-मुक्ति पत्र बदल गया है। नया संस्करण पढ़ें और उसे स्वीकार करें।"
 
 #: apps/waivers/rules.py
 msgid "Type your full name."
@@ -39,23 +39,23 @@ msgstr "आज की तारीख टाइप करें।"
 
 #: apps/waivers/teamviews.py
 msgid "Version %(number)d is now the current waiver."
-msgstr "संस्करण %(number)d अब वर्तमान छूट है।"
+msgstr "संस्करण %(number)d अब वर्तमान दायित्व-मुक्ति पत्र है।"
 
 #: apps/waivers/templates/waivers/_panel.html
 msgid "You accepted this day's waiver."
-msgstr "आपने इस दिन की छूट स्वीकार की है।"
+msgstr "आपने इस दिन का दायित्व-मुक्ति पत्र स्वीकार किया है।"
 
 #: apps/waivers/templates/waivers/_panel.html
 msgid "This day asks you to read and accept a waiver before you join."
-msgstr "इस दिन शामिल होने से पहले आपको एक छूट पढ़नी और स्वीकार करनी होगी।"
+msgstr "इस दिन शामिल होने से पहले आपको एक दायित्व-मुक्ति पत्र पढ़ना और स्वीकार करना होगा।"
 
 #: apps/waivers/templates/waivers/_panel.html
 msgid "Read and accept the waiver"
-msgstr "छूट पढ़ें और स्वीकार करें"
+msgstr "दायित्व-मुक्ति पत्र पढ़ें और स्वीकार करें"
 
 #: apps/waivers/templates/waivers/accept.html
 msgid "Waiver text"
-msgstr "छूट का पाठ"
+msgstr "दायित्व-मुक्ति पत्र का पाठ"
 
 #: apps/waivers/templates/waivers/accept.html
 msgid "You accepted this version."
@@ -75,7 +75,7 @@ msgstr "अपना नाम और तारीख टाइप करना 
 
 #: apps/waivers/templates/waivers/accept.html
 msgid "I accept this waiver"
-msgstr "मैं यह छूट स्वीकार करता हूँ"
+msgstr "मैं यह दायित्व-मुक्ति पत्र स्वीकार करता/करती हूँ"
 
 #: apps/waivers/templates/waivers/accept.html
 msgid "Back to the volunteer day"
@@ -83,15 +83,15 @@ msgstr "स्वयंसेवी दिन पर वापस जाएँ"
 
 #: apps/waivers/templates/waivers/accept.html
 msgid "%(name)s asks every volunteer to accept this waiver (version %(number)s) before joining {{ event.title }}."
-msgstr "%(name)s हर स्वयंसेवक से {{ event.title }} में शामिल होने से पहले यह छूट (संस्करण %(number)s) स्वीकार करने के लिए कहता है।"
+msgstr "%(name)s हर स्वयंसेवक से {{ event.title }} में शामिल होने से पहले यह दायित्व-मुक्ति पत्र (संस्करण %(number)s) स्वीकार करने के लिए कहता है।"
 
 #: apps/waivers/templates/waivers/manage.html
 msgid "Waiver"
-msgstr "छूट"
+msgstr "दायित्व-मुक्ति पत्र"
 
 #: apps/waivers/templates/waivers/manage.html
 msgid "Write a waiver and choose the days that need it. A volunteer accepts the current version, with a typed full name and date, before joining. A new version asks everyone again. Earlier versions and their acceptances are kept."
-msgstr "एक छूट लिखें और वे दिन चुनें जिन्हें इसकी आवश्यकता है। स्वयंसेवक शामिल होने से पहले वर्तमान संस्करण स्वीकार करता है, टाइप किए गए पूरे नाम और तारीख के साथ। नया संस्करण सभी से फिर पूछता है। पिछले संस्करण और उनकी स्वीकृतियाँ सुरक्षित रखी जाती हैं।"
+msgstr "एक दायित्व-मुक्ति पत्र लिखें और वे दिन चुनें जिन्हें इसकी आवश्यकता है। स्वयंसेवक शामिल होने से पहले वर्तमान संस्करण स्वीकार करता है, टाइप किए गए पूरे नाम और तारीख के साथ। नया संस्करण सभी से फिर स्वीकृति माँगता है। पिछले संस्करण और उनकी स्वीकृतियाँ सुरक्षित रखी जाती हैं।"
 
 #: apps/waivers/templates/waivers/manage.html
 msgid "Publish a new version"
@@ -119,7 +119,7 @@ msgstr "वर्तमान"
 
 #: apps/waivers/templates/waivers/manage.html
 msgid "No waiver yet."
-msgstr "अभी कोई छूट नहीं।"
+msgstr "अभी कोई दायित्व-मुक्ति पत्र नहीं है।"
 
 #: apps/waivers/templates/waivers/manage.html
 msgid "Upcoming days"
@@ -127,7 +127,7 @@ msgstr "आने वाले दिन"
 
 #: apps/waivers/templates/waivers/manage.html
 msgid "Needs the waiver"
-msgstr "छूट की आवश्यकता है"
+msgstr "दायित्व-मुक्ति पत्र आवश्यक है"
 
 #: apps/waivers/templates/waivers/manage.html
 msgid "Stop requiring"
@@ -135,7 +135,7 @@ msgstr "अनिवार्य करना बंद करें"
 
 #: apps/waivers/templates/waivers/manage.html
 msgid "Require the waiver"
-msgstr "छूट अनिवार्य करें"
+msgstr "दायित्व-मुक्ति पत्र अनिवार्य करें"
 
 #: apps/waivers/templates/waivers/manage.html
 msgid "No upcoming days."
@@ -151,4 +151,4 @@ msgstr "संस्करण %(number)s: %(title)s (%(when)s), %(count)s द्
 
 #: apps/waivers/views.py
 msgid "Thank you. You accepted the waiver. Tap Join to take your place."
-msgstr "धन्यवाद। आपने छूट स्वीकार कर ली है। अपना स्थान लेने के लिए शामिल हों टैप करें।"
+msgstr "धन्यवाद। आपने दायित्व-मुक्ति पत्र स्वीकार कर लिया है। अपना स्थान पक्का करने के लिए \"शामिल हों\" पर टैप करें।"
