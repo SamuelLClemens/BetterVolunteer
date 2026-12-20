@@ -61,6 +61,7 @@ on this Mac (`scripts/i18n.py` replaces it).
 - Never read `REMOTE_ADDR` for a per-visitor limit (see `CLAUDE.md` Gotchas).
 - Limits enforced by `check.py`: files 300 lines, `CLAUDE.md` 100 lines, HANDOFF 40 lines.
 - 2026-12-19: Before launch run /security-review and the Anthropic security plugin once, and check that one user cannot see another's data; run it after the weekly reset on 2026-12-21. Slice edge cases: empty, failed and offline states, double actions, refunds or undo, time zones, other users' data. Source: one video (tool radar, global rules section 11), ESTIMATED; vet any plugin before install and ask the owner first.
+- 2026-12-20: `scripts/ui_measure.py` refuses to run while load is over 20 or another headless Chrome runs; with other sessions open, wrap it to skip the wait and say so. Edit `static/css/tokens.css` or any bundled sheet, then run `uv run python scripts/build_css.py`, or `check_css_bundle` fails. A new context read on Home must fail quietly (a test without `django_db` hit the database). Mascot poses come from `scripts/make_mascot.py`, never hand-edited SVG; run `make_il_globe.py` after.
 
 ## 8. Needs the owner
   outcome goes in `docs/PLAN.md`. Switches marked OFF stay OFF until the owner decides.
@@ -75,6 +76,7 @@ on this Mac (`scripts/i18n.py` replaces it).
   - 2026-11-24: the owner picks the model before any work starts.
   - 2026-11-14: job openings and other opportunities ON (owner decision).
   - 2026-11-30: the site gives no hour a money value of its own (item 554).
+  - 2026-12-20: photos (R1): mascot poses only, no new photo licence; real photography stays a later owner and counsel item.
 - Open threads: none recorded yet.
 
 ## 10. End of session
