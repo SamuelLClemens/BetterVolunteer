@@ -2,7 +2,7 @@
 {% load i18n l10n tz %}
 <li class="day-card find-card" data-near-card{% if card.event.pinnable and not find.place %} data-lat="{{ card.event.latitude|floatformat:"2u" }}" data-lng="{{ card.event.longitude|floatformat:"2u" }}"{% endif %}>
   {% with event=card.event %}
-  {% if event.ongoing %}<span class="date-block" aria-hidden="true">{% include "core/_icon.html" with name="calendar" %}</span>{% else %}{% timezone event.timezone %}<span class="date-block" aria-hidden="true"><span>{{ event.starts_at|date:"D" }}</span><b>{{ event.starts_at|date:"j" }}</b><span>{{ event.starts_at|date:"M" }}</span></span>{% endtimezone %}{% endif %}
+  {% if event.ongoing %}<span class="date-block" aria-hidden="true">{% include "core/_icon.html" with name="calendar" %}</span>{% else %}{% timezone event.timezone %}<span class="date-block" aria-hidden="true"><span>{{ event.starts_at|date:"D" }}</span><b>{{ event.starts_at|date:"j" }}</b><span>{{ event.starts_at|wdate:"M" }}</span></span>{% endtimezone %}{% endif %}
   <div class="find-card-body">
     <h3><a href="{{ event.get_absolute_url }}"><bdi>{{ event.title }}</bdi></a></h3>
     <p class="day-card-org">{% if event.org.card_logo %}<img class="org-mark" src="{{ event.org.card_logo }}" alt="" width="24" height="24" loading="lazy" decoding="async">{% endif %}<bdi>{{ event.org.name }}</bdi></p>

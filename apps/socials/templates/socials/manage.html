@@ -13,7 +13,7 @@
 {% elif can_act and days %}
 <form method="post" class="so-form">{% csrf_token %}<input type="hidden" name="action" value="create">
   <div class="field"><label for="so-day">{% translate "Day" %}</label>
-  <select id="so-day" name="day" required>{% for day in days %}<option value="{{ day.pk }}">{{ day.title }} · {{ day.org.name }} · {{ day.starts_at|date:"j M" }}</option>{% endfor %}</select></div>
+  <select id="so-day" name="day" required>{% for day in days %}<option value="{{ day.pk }}">{{ day.title }} · {{ day.org.name }} · {{ day.starts_at|wdate:"j M" }}</option>{% endfor %}</select></div>
   <div class="field"><label for="so-start">{% translate "Starts (after the day ends)" %}</label>
   <input id="so-start" name="starts_at" type="datetime-local" required></div>
   <div class="field"><label for="so-place">{% translate "Where" %}</label>
@@ -29,14 +29,14 @@
 {% else %}<p class="auth-intro">{% translate "Only owners and admins can host a social." %}</p>{% endif %}
 <h2>{% translate "Your socials" %}</h2>
 {% if rows %}<ul class="so-list">{% for social, count in rows %}<li>
-  <p><strong>{{ social.event.title }}</strong> · {% timezone social.event.timezone %}<bdi>{{ social.starts_at|date:"j M, H:i" }}</bdi>{% endtimezone %}</p>
+  <p><strong>{{ social.event.title }}</strong> · {% timezone social.event.timezone %}<bdi>{{ social.starts_at|wdate:"j M, H:i" }}</bdi>{% endtimezone %}</p>
   <p class="so-note">{{ social.get_state_display }} · {% blocktranslate with room=social.capacity %}Room for {{ room }}{% endblocktranslate %} · {% translate "People coming:" %} {{ count.text }}</p>
   {% if can_act and social.state == "proposed" or can_act and social.state == "accepted" %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="cancel"><input type="hidden" name="social" value="{{ social.pk }}"><button class="btn btn-outline" type="submit">{% translate "Cancel" %}</button></form>{% endif %}
 </li>{% endfor %}</ul>{% else %}<p class="auth-intro">{% translate "No socials yet." %}</p>{% endif %}
 {% else %}
 <p class="auth-intro">{% translate "Partner businesses may ask to host a social after one of your days. It shows to the people of that day only once you accept." %}</p>
 {% if proposals %}<ul class="so-list">{% for social in proposals %}<li>
-  <p><strong>{{ social.org.name }}</strong> · {{ social.event.title }} · {% timezone social.event.timezone %}<bdi>{{ social.starts_at|date:"j M, H:i" }}</bdi>{% endtimezone %}</p>
+  <p><strong>{{ social.org.name }}</strong> · {{ social.event.title }} · {% timezone social.event.timezone %}<bdi>{{ social.starts_at|wdate:"j M, H:i" }}</bdi>{% endtimezone %}</p>
   <p class="so-note">{{ social.place }} · {% blocktranslate with room=social.capacity %}Room for {{ room }}{% endblocktranslate %} · {{ social.get_state_display }}{% if social.alcohol %} · {% translate "Alcohol is served" %}{% endif %}</p>
   {% if social.perk %}<p class="so-note">{% translate "Offer:" %} {{ social.perk }}</p>{% endif %}
   {% if can_act and social.state == "proposed" %}<form method="post" class="so-actions">{% csrf_token %}<input type="hidden" name="social" value="{{ social.pk }}"><button class="btn btn-primary" name="action" value="accept" type="submit">{% translate "Accept" %}</button><button class="btn btn-outline" name="action" value="decline" type="submit">{% translate "Decline" %}</button></form>{% endif %}

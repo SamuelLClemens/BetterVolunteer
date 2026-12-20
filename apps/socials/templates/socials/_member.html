@@ -4,7 +4,7 @@
   <h2 id="so-title">{% translate "After the day: a social" %}</h2>
   {% for social in socials %}<div class="so-card">
     <p class="so-host">{% blocktranslate trimmed with name=social.org.name %}Hosted by <strong>{{ name }}</strong>{% endblocktranslate %}</p>
-    <p>{% timezone event.timezone %}<bdi>{{ social.starts_at|date:"j M, H:i" }}</bdi>{% endtimezone %} · {{ social.place }}</p>
+    <p>{% timezone event.timezone %}<bdi>{{ social.starts_at|wdate:"j M, H:i" }}</bdi>{% endtimezone %} · {{ social.place }}</p>
     {% if social.alcohol %}<p class="so-note">{% translate "Alcohol is served. Members of any age are never asked to drink." %}</p>{% endif %}
     {% if perk_on and social.perk %}<p class="so-perk"><span class="so-tag">{% translate "Sponsored" %}</span> {{ social.perk }}</p>{% endif %}
     <p class="so-note">{% blocktranslate trimmed count total=social.capacity %}Room for {{ total }} person.{% plural %}Room for {{ total }} people.{% endblocktranslate %}</p>

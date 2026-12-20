@@ -8,7 +8,7 @@
 {% block content %}
 <section class="page-head" aria-labelledby="page-title">
   <p class="eyebrow"><a href="{% url 'memories:list' %}">{% translate "Memories" %}</a></p>
-  <h1 id="page-title">{{ entry.created_at|date:"j M Y" }}</h1>
+  <h1 id="page-title">{{ entry.created_at|wdate:"j M Y" }}</h1>
   <p class="jr-meta"><span class="chip">{{ entry.get_audience_display }}</span>{% if entry.org %}<span>{{ entry.org.name }}</span>{% endif %}{% if entry.hidden %}<span>{% translate "Our team has hidden this entry from everyone but you." %}</span>{% endif %}</p>
 </section>
 <section class="section" aria-label="{% translate 'The entry' %}">

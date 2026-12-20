@@ -4,7 +4,7 @@
   <h2 id="crew-title">{% translate "Crews and friends" %}</h2>
   {% if held %}<p class="crew-note">{% blocktranslate trimmed count total=held %}{{ total }} place on this day is held for a crew member or a friend until they take it.{% plural %}{{ total }} places on this day are held for crew members or friends until they take them.{% endblocktranslate %}</p>{% endif %}
   {% if hold %}<div class="crew-card">
-    <p>{% timezone event.timezone %}{% blocktranslate trimmed with until=hold.expires_at|date:"j M, H:i" %}A place is held for you until <bdi>{{ until }}</bdi>. After that it goes back to everyone else.{% endblocktranslate %}{% endtimezone %}</p>
+    <p>{% timezone event.timezone %}{% blocktranslate trimmed with until=hold.expires_at|wdate:"j M, H:i" %}A place is held for you until <bdi>{{ until }}</bdi>. After that it goes back to everyone else.{% endblocktranslate %}{% endtimezone %}</p>
     <div class="actions">
       {% if not head_offers_hold %}<form method="post" action="{% url 'crews:confirm' event=event.pk %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% translate "Take my held place" %}</button></form>{% endif %}
       <form method="post" action="{% url 'crews:release' event=event.pk %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate "Not this time" %}</button></form>
@@ -19,7 +19,7 @@
     {% endfor %}</div>
   </div>{% endif %}
   {% if share %}<div class="crew-card">
-    <p>{% timezone event.timezone %}{% blocktranslate trimmed with until=share.expires_at|date:"j M, H:i" %}A place is held for your friend until <bdi>{{ until }}</bdi>. Send them this link.{% endblocktranslate %}{% endtimezone %}</p>
+    <p>{% timezone event.timezone %}{% blocktranslate trimmed with until=share.expires_at|wdate:"j M, H:i" %}A place is held for your friend until <bdi>{{ until }}</bdi>. Send them this link.{% endblocktranslate %}{% endtimezone %}</p>
     <div class="field crew-link"><label for="buddy-link">{% translate "The link to send" %}</label><input id="buddy-link" type="text" readonly value="{{ share_url }}"></div>
     <ul class="actions crew-share">
       <li><a class="btn btn-primary" href="{{ share_links.whatsapp }}" rel="noopener noreferrer">{% translate "WhatsApp" %}</a></li>

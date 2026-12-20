@@ -16,7 +16,7 @@
     {% for entry in entries %}<li class="card bl-entry">
       <p class="chip bl-tag">{{ entry.tag }}</p>
       <p>{{ entry.text }}</p>
-      <p class="help"><time datetime="{{ entry.when|date:'c' }}">{{ entry.when|date:"j M" }}</time> · <a href="{{ entry.url }}">{% translate "Open" %}<span class="visually-hidden">: {{ entry.tag }}</span></a></p>
+      <p class="help"><time datetime="{{ entry.when|date:'c' }}">{{ entry.when|wdate:"j M" }}</time> · <a href="{{ entry.url }}">{% translate "Open" %}<span class="visually-hidden">: {{ entry.tag }}</span></a></p>
     </li>{% endfor %}
     {% if capped %}<li class="bl-note help">{% translate "Older items from these days are not shown." %}</li>{% endif %}
     <li class="bl-end bl-caught-up">{% translate "You are caught up" %}</li>

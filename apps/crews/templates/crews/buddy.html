@@ -12,7 +12,7 @@
 <p class="lead"><a href="{{ event.get_absolute_url }}">{{ event.title }}</a> · {{ event.org.name }}</p>
 <p>{% include "events/_when.html" %}</p>
 {% if state == "open" %}
-  <p>{% timezone event.timezone %}{% blocktranslate trimmed with until=hold.expires_at|date:"j M, H:i" %}A friend held a place on this volunteer day for you until <bdi>{{ until }}</bdi>. After that it goes back to everyone else.{% endblocktranslate %}{% endtimezone %}</p>
+  <p>{% timezone event.timezone %}{% blocktranslate trimmed with until=hold.expires_at|wdate:"j M, H:i" %}A friend held a place on this volunteer day for you until <bdi>{{ until }}</bdi>. After that it goes back to everyone else.{% endblocktranslate %}{% endtimezone %}</p>
   {% if user.is_authenticated %}<form class="form" method="post">{% csrf_token %}<button class="btn btn-primary" type="submit">{% translate "Take the place" %}</button></form>
   {% else %}<a class="btn btn-primary" href="{{ login_url }}">{% translate "Log in to take the place" %}</a>
   <p class="help">{% translate "You need a free Better Volunteer account. Logging in or signing up brings you back to this page." %}</p>{% endif %}

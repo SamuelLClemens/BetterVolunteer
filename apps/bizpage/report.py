@@ -3,11 +3,11 @@
 from dataclasses import dataclass
 from datetime import date
 
-from django.utils import formats
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
 from apps.benefits import wall
+from apps.core.datewords import wdate_format
 from apps.measures import rules
 
 from . import growth
@@ -40,7 +40,7 @@ class Report:
     @property
     def start_text(self):
         """The first day as the active language writes it, isolated so a right-to-left page keeps it in one piece."""
-        return format_html("<bdi>{}</bdi>", formats.date_format(self.since, "j F Y"))
+        return format_html("<bdi>{}</bdi>", wdate_format(self.since, "j F Y"))
 
     @property
     def groups(self):

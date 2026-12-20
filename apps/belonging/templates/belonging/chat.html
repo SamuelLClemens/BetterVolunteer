@@ -14,12 +14,12 @@
 <section class="section bl-section" aria-labelledby="room-title">
   <h2 id="room-title" class="visually-hidden">{% translate "Messages" %}</h2>
   {% timezone event.timezone %}
-  {% if win.state == "early" %}<p class="day-notice" role="status">{% blocktranslate trimmed with when=win.opens_at|date:"j M, H:i" %}The chat opens on <bdi>{{ when }}</bdi>.{% endblocktranslate %}</p>
+  {% if win.state == "early" %}<p class="day-notice" role="status">{% blocktranslate trimmed with when=win.opens_at|wdate:"j M, H:i" %}The chat opens on <bdi>{{ when }}</bdi>.{% endblocktranslate %}</p>
   {% elif win.state == "closed" %}<p class="day-notice" role="status">{% translate "This chat has closed." %}</p>
   {% else %}
-  {% if win.state == "read_only" %}<p class="day-notice" role="status">{% blocktranslate trimmed with when=win.closes_at|date:"j M, H:i" %}The day has ended, so you can read but not write. The chat closes on <bdi>{{ when }}</bdi>.{% endblocktranslate %}</p>{% endif %}
+  {% if win.state == "read_only" %}<p class="day-notice" role="status">{% blocktranslate trimmed with when=win.closes_at|wdate:"j M, H:i" %}The day has ended, so you can read but not write. The chat closes on <bdi>{{ when }}</bdi>.{% endblocktranslate %}</p>{% endif %}
   {% if chat %}<ol class="bl-chat">{% for msg in chat %}<li class="card bl-msg{% if msg.mine %} bl-mine{% endif %}">
-    <p class="bl-msg-head"><strong>{{ msg.name }}</strong> <time datetime="{{ msg.when|date:'c' }}">{{ msg.when|date:"j M, H:i" }}</time></p>
+    <p class="bl-msg-head"><strong>{{ msg.name }}</strong> <time datetime="{{ msg.when|date:'c' }}">{{ msg.when|wdate:"j M, H:i" }}</time></p>
     <p class="bl-msg-body">{{ msg.body }}</p>
     {% if not msg.mine %}<details class="bl-tools"><summary>{% translate "Report or block" %}<span class="visually-hidden"> {{ msg.name }}</span></summary>
       <form class="form" method="post" action="{% url 'belonging:chat_report' event=event.pk message=msg.pk %}">{% csrf_token %}

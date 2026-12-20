@@ -8,6 +8,6 @@
   <p class="quest-count">{% blocktranslate trimmed with have=road.months need=road.next_months.at %}{{ have }} of {{ need }} months with a verified day{% endblocktranslate %}</p>
   <progress class="progress" max="{{ road.next_months.at }}" value="{{ road.months }}" aria-label="{% translate 'Months with a verified day toward the next milestone' %}">{{ road.months }}/{{ road.next_months.at }}</progress>{% endif %}
   {% if road.reached %}<h3 class="quest-name">{% translate "Milestones you crossed" %}</h3>
-  <ul class="quest-list">{% for done in road.reached reversed %}<li class="quest-step is-done"><span class="quest-mark" aria-hidden="true">{% include "core/_icon.html" with name="check" %}</span><p class="quest-text">{% translate done.milestone.label %}, {{ done.reached_on|date:"j F Y" }}</p></li>{% endfor %}</ul>{% endif %}
+  <ul class="quest-list">{% for done in road.reached reversed %}<li class="quest-step is-done"><span class="quest-mark" aria-hidden="true">{% include "core/_icon.html" with name="check" %}</span><p class="quest-text">{% translate done.milestone.label %}, {{ done.reached_on|wdate:"j F Y" }}</p></li>{% endfor %}</ul>{% endif %}
   <p class="quest-text">{% translate "Only verified volunteer hours move a milestone. One verified day in a month counts that month." %}</p>
 </div>

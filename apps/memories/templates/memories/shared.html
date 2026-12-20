@@ -8,7 +8,7 @@
 {% block content %}
 <section class="page-head" aria-labelledby="page-title">
   <h1 id="page-title">{% blocktranslate trimmed with name=author.display_name|default:_("A member") %}A memory from {{ name }}{% endblocktranslate %}</h1>
-  <p class="jr-meta"><time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|date:"j M Y" }}</time>{% if entry.org %}<span>{{ entry.org.name }}</span>{% endif %}</p>
+  <p class="jr-meta"><time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|wdate:"j M Y" }}</time>{% if entry.org %}<span>{{ entry.org.name }}</span>{% endif %}</p>
 </section>
 <section class="section" aria-label="{% translate 'The entry' %}">
   <p class="jr-body" dir="auto">{{ entry.body }}</p>

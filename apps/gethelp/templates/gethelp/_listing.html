@@ -16,5 +16,5 @@
     </dd></div>{% endif %}
   </dl>
   <p class="help-source">{{ listing.marking }}{% if listing.source_url %} <a href="{{ listing.source_url }}" rel="nofollow ugc noopener noreferrer">{% translate "Source" %}</a>{% endif %}</p>
-  <p class="help-updated">{% blocktranslate trimmed with day=listing.updated_on|date:"j F Y" %}Last updated {{ day }}.{% endblocktranslate %}{% if listing.stale %} <strong>{{ listing.stale }}</strong>{% endif %}</p>
+  <p class="help-updated">{% blocktranslate trimmed with day=listing.updated_on|wdate:"j F Y" %}Last updated {{ day }}.{% endblocktranslate %}{% if listing.stale %} <strong>{{ listing.stale }}</strong>{% endif %}</p>
 </li>

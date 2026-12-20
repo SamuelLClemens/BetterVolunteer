@@ -12,7 +12,7 @@
 {% if listings %}<ul class="help-rows">{% for listing in listings %}<li class="help-row">
   <div class="help-row-text">
     <strong>{{ listing.name }}</strong> <span class="chip">{{ listing.need }}</span>
-    <p class="help">{% blocktranslate trimmed with day=listing.updated_on|date:"j F Y" %}Last updated {{ day }}.{% endblocktranslate %}{% if listing.stale %} {{ listing.stale }}{% endif %}{% if listing.source == "public" %} {% translate "Staff copied this from your public sources. Change it to make it your own words." %}{% endif %}{% if listing.hidden %} {% translate "Staff hid it: the public does not see it." %}{% endif %}</p>
+    <p class="help">{% blocktranslate trimmed with day=listing.updated_on|wdate:"j F Y" %}Last updated {{ day }}.{% endblocktranslate %}{% if listing.stale %} {{ listing.stale }}{% endif %}{% if listing.source == "public" %} {% translate "Staff copied this from your public sources. Change it to make it your own words." %}{% endif %}{% if listing.hidden %} {% translate "Staff hid it: the public does not see it." %}{% endif %}</p>
   </div>
   {% if can_change %}<div class="help-row-actions">
     <a class="btn btn-ghost" href="{% url 'gethelp:edit' org=org.slug pk=listing.id %}">{% translate "Change" %}</a>

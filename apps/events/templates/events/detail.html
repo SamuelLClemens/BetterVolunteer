@@ -12,7 +12,7 @@
     <h1 id="page-title"><bdi>{{ event.title }}</bdi></h1>
     <div class="day-summary">
       <div class="day-summary-top">
-        {% if event.ongoing %}<span class="date-block" aria-hidden="true">{% include "core/_icon.html" with name="calendar" %}</span>{% else %}{% timezone event.timezone %}<span class="date-block" aria-hidden="true"><span>{{ event.starts_at|date:"D" }}</span><b>{{ event.starts_at|date:"j" }}</b><span>{{ event.starts_at|date:"M" }}</span></span>{% endtimezone %}{% endif %}
+        {% if event.ongoing %}<span class="date-block" aria-hidden="true">{% include "core/_icon.html" with name="calendar" %}</span>{% else %}{% timezone event.timezone %}<span class="date-block" aria-hidden="true"><span>{{ event.starts_at|date:"D" }}</span><b>{{ event.starts_at|date:"j" }}</b><span>{{ event.starts_at|wdate:"M" }}</span></span>{% endtimezone %}{% endif %}
         <div class="day-summary-text">
           <p class="day-when">{% include "events/_when.html" %}</p>
           {% if event.is_cancelled or event.has_ended %}{% elif event.is_full %}{% elif event.spots_left is not None %}<p><span class="mark mark-good">{% blocktranslate trimmed count count=event.spots_left %}{{ count }} place left{% plural %}{{ count }} places left{% endblocktranslate %}</span></p>{% endif %}
