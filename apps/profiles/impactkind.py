@@ -2,10 +2,10 @@
 
 from datetime import date
 
-from django.utils.formats import date_format
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
+from apps.core.datewords import wdate_sentence
 from apps.hours.services import format_duration
 from apps.notify.kinds import Kind, Written, register
 
@@ -23,7 +23,7 @@ def impact_digest(facts):
         )
     else:
         year, month = (int(part) for part in facts["month"].split("-"))
-        name = date_format(date(year, month, 1), "F Y")
+        name = wdate_sentence(date(year, month, 1), "F Y")
         title = _("Your impact in %(month)s: %(time)s verified") % {
             "month": name,
             "time": format_duration(facts["minutes_month"]),
