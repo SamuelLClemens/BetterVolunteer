@@ -24,6 +24,17 @@
   background: var(--bg);
 }
 
+.cv-cell {
+  position: relative;
+}
+
+/* The whole cell is the link (BV-POLISH-P, F9); the day's chips sit above it and keep their own links. */
+.cv-num::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
 .cv-num {
   display: flex;
   align-items: center;
@@ -99,11 +110,11 @@
 
   .cv-num {
     justify-content: flex-start;
-    min-block-size: 2rem;
     padding-inline: var(--s-2);
   }
 
   .cv-chips {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 2px;

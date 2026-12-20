@@ -44,8 +44,13 @@
 /* BV-LAYOUT-F: F7 the calendar button beside the Opportunities title from 640 px; F6 no empty band under the location row. */
 @media (min-width: 640px) { .find-head-page { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); } .find-head-page p { margin: 0; } }
 .find-where .help:empty { display: none; }
+/* F6: the location pin sits inside the place field, so the card loses a whole row; its words stay for screen readers. */
+.find-locate { position: absolute; inset-block: 0; inset-inline-end: 0; min-inline-size: 44px; padding: 0 var(--s-3); border: 0; background: transparent; }
+.find-locate-label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.find-near:has(.find-locate:not([hidden])) input { padding-inline-end: 3rem; }
 
 .find-near {
+  position: relative;
   flex: 1;
   min-inline-size: 0;
   margin: 0;

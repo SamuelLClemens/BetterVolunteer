@@ -1,4 +1,6 @@
 /* The facts of one role on the day page (BV-LAYOUT-F, F8): the label above its value, one left edge, no browser indent (logical properties only). */
+.roles-login { margin: var(--s-3) 0; }
+
 .day-facts {
   display: grid;
   gap: var(--s-2);

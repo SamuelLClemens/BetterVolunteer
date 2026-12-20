@@ -2,6 +2,7 @@
 {% load i18n skillpick %}
 <section class="section day-body" id="roles" aria-labelledby="roles-title">
   <h2 id="roles-title">{% translate "Roles" %}</h2>
+  {% if open and not user.is_authenticated %}<p class="roles-login"><a class="btn btn-primary" href="{{ login_url }}">{% translate "Log in to join" %}</a></p>{% endif %}
   <ul class="roles">{% for role, state, locked in rows %}
     <li class="card role">
       <h3>{{ role.name }}</h3>
@@ -23,7 +24,7 @@
       {% if state == "joined" %}<p class="day-notice" role="status">{% translate "You are signed up for this role." %}</p>
       {% elif state == "pending" %}<p class="day-notice" role="status">{% translate "You asked for this role. The team will answer." %}</p>
       {% elif state == "waiting" %}<p class="day-notice" role="status">{% translate "You are on the waiting list for this role." %}</p>
-      {% elif open and not locked %}{% if user.is_authenticated %}<form method="post" action="{% url 'events:join' pk=event.pk %}">{% csrf_token %}<input type="hidden" name="role" value="{{ role.pk }}"><button class="btn btn-primary" type="submit">{% if role.is_full %}{% translate "Join the waiting list" %}{% elif role.mode == "approval" %}{% translate "Ask to join this role" %}{% else %}{% translate "Join this role" %}{% endif %}</button></form>{% else %}<a class="btn btn-primary" href="{{ login_url }}">{% translate "Log in to join" %}</a>{% endif %}{% endif %}
+      {% elif open and not locked %}{% if user.is_authenticated %}<form method="post" action="{% url 'events:join' pk=event.pk %}">{% csrf_token %}<input type="hidden" name="role" value="{{ role.pk }}"><button class="btn btn-primary" type="submit">{% if role.is_full %}{% translate "Join the waiting list" %}{% elif role.mode == "approval" %}{% translate "Ask to join this role" %}{% else %}{% translate "Join this role" %}{% endif %}</button></form>{% else %}<a class="btn btn-outline" href="{{ login_url }}">{% translate "Log in to join" %}</a>{% endif %}{% endif %}
     </li>{% endfor %}
   </ul>
 </section>

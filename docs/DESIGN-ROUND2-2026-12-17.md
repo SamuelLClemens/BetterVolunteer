@@ -31,5 +31,14 @@ No app code changed here.
 4. BV-UI-R5: R5 cover or logo on day cards where data exists.
 R1 waits for the owner's photo decision.
 
+## Status of the audit findings (2026-12-20)
+- F4 done on main (map box in the first paint): layout shift 0.246 to 0.014 at 1440 px, 0.121 to 0.011 at 375 px.
+- F5, F7, F8 done in BV-LAYOUT-F (PR 409). F6 done in BV-POLISH-P: the location pin sits inside the place field and the main button reads "Search", so the first Find result starts at y 488 at 375 px (audit: 585; target: under 500; read from the screenshot, sandbox banner removed).
+- F9 done: the whole date cell is the link; day links under 44 px at 1440 px went from 51 to 16 (the rest are the event chips, which meet the 24 px floor).
+- F10 done: one filled "Log in to join" above the roles, the buttons on the cards are the outline style.
+- F11 done: the calendar filter group is an h2 (headings H1, H2, H2, H2, H2).
+- F12 done earlier (BV-A11Y-T). F13: no change needed, as the audit says. F14 done on main (BV2-4 bundled stylesheet): 6 to 9 stylesheet links per page, down from 18.
+- Still open: BV-UI-R3 (stronger primary), BV-UI-R2 (trust strip), BV-UI-R5 (cover or logo on day cards), R1 (photos, the owner's decision).
+
 ## Not verified
 - One leader viewed once. Signed-in screens, dark mode and Hebrew were not re-viewed in this round.
