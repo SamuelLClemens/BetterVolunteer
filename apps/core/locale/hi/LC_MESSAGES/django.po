@@ -396,3 +396,11 @@ msgstr "अगला पृष्ठ"
 #: apps/core/templates/core/_pager.html
 msgid "Page %(n)s of %(of)s"
 msgstr "पृष्ठ %(n)s / %(of)s"
+
+#: apps/core/templates/core/unavailable.html
+msgid "This page is paused for a moment"
+msgstr "यह पेज कुछ देर के लिए रुका हुआ है"
+
+#: apps/core/templates/core/unavailable.html
+msgid "It needs our database, which is not answering right now. Nothing you saved is lost, and the other pages of the site still work."
+msgstr "इसे हमारा डेटाबेस चाहिए, जो अभी जवाब नहीं दे रहा। आपका सहेजा हुआ कुछ भी खोया नहीं है, और साइट के बाकी पेज चल रहे हैं।"

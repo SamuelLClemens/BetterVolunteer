@@ -1,7 +1,11 @@
 """Core views: the health check used by hosting and uptime monitors, the web app manifest (home-screen name, identity and icons), robots.txt and the sitemap, the country switch, the branded 404 handler and the staff-only style guide."""
 
+import logging
+import sys
 from functools import wraps
 
+from django.contrib.auth.models import AnonymousUser
+from django.db.utils import InterfaceError, OperationalError
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.templatetags.static import static
@@ -12,11 +16,14 @@ from django.views.decorators.cache import cache_control, never_cache
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST, require_safe
 from django.views.defaults import page_not_found
+from django.views.defaults import server_error as default_server_error
 
 from . import bridge, crawlers, markets, seo
 from . import countries as countries_page
 from . import sitemap as sitemap_pages
 from . import styleguide as guide
+
+logger = logging.getLogger(__name__)
 
 
 @require_safe
@@ -106,6 +113,34 @@ def not_found(request, exception, template_name="404.html"):
     """The branded 404 page (`handler404`). The request is marked so that the shell leaves out what depends on the missing address (language links, the way back after Log in): every refusal then looks the same and nothing of the address is echoed."""
     request._bv_not_found = True
     return page_not_found(request, exception, template_name)
+
+
+def database_is_down(error):
+    """True when `error`, or the error it was raised from, is the database refusing or dropping a connection (BV-MENU-FIX)."""
+    seen = set()
+    while error is not None and id(error) not in seen:
+        if isinstance(error, (OperationalError, InterfaceError)):
+            return True
+        seen.add(id(error))
+        error = error.__cause__ or error.__context__
+    return False
+
+
+def server_error(request):
+    """The 500 handler (`handler500`). A page that needs the database while it does not answer used to end in a bare error page with no menu, so every tab that reads data looked dead. That case now answers 503 with a short explanation inside the normal site shell (so the menu still works) and `Retry-After`; any other crash keeps the plain 500 page, which needs no database."""
+    if not database_is_down(sys.exc_info()[1]):
+        return default_server_error(request)
+    try:
+        request.user = AnonymousUser()  # the signed-in person's own lookup is a query too
+        response = render(request, "core/unavailable.html", status=503)
+    except (
+        Exception
+    ):  # the shell itself needs something that is down: the plain page, which needs nothing
+        logger.warning("The paused page could not use the site shell", exc_info=True)
+        return default_server_error(request)
+    response["Retry-After"] = "120"
+    response["Cache-Control"] = "no-store"
+    return response
 
 
 @require_safe

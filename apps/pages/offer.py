@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 
+from django.db import DatabaseError
+
 from apps.levels import services as levels
 from apps.orgs.models import Organization
 from apps.rewards import catalog
@@ -50,11 +52,14 @@ def above(number, floor):
 def counts():
     """The two counts, read when the page is shown. Nothing is typed in by hand, and nothing below its floor is returned."""
     limit = floors()
-    listed = Organization.objects.filter(kind="nonprofit", status="approved").count()
-    return Counts(
-        above(listed, limit.nonprofits_listed_from),
-        above(waitlist.confirmed_count("member"), limit.people_waiting_from),
-    )
+    try:
+        listed = Organization.objects.filter(kind="nonprofit", status="approved").count()
+        return Counts(
+            above(listed, limit.nonprofits_listed_from),
+            above(waitlist.confirmed_count("member"), limit.people_waiting_from),
+        )
+    except DatabaseError:  # BV-MENU-FIX: the database is not answering; the page is still the offer, without its numbers
+        return Counts(None, None)
 
 
 def pledge_percent():
