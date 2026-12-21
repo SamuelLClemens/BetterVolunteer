@@ -396,3 +396,11 @@ msgstr "الصفحة التالية"
 #: apps/core/templates/core/_pager.html
 msgid "Page %(n)s of %(of)s"
 msgstr "الصفحة %(n)s من %(of)s"
+
+#: apps/core/templates/core/unavailable.html
+msgid "This page is paused for a moment"
+msgstr "هذه الصفحة متوقفة لحظة"
+
+#: apps/core/templates/core/unavailable.html
+msgid "It needs our database, which is not answering right now. Nothing you saved is lost, and the other pages of the site still work."
+msgstr "تحتاج إلى قاعدة بياناتنا التي لا تستجيب الآن. لم يضع شيء مما حفظته، وبقية صفحات الموقع تعمل."

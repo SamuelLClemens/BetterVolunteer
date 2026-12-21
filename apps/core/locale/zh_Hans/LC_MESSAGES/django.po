@@ -396,3 +396,11 @@ msgstr "下一页"
 #: apps/core/templates/core/_pager.html
 msgid "Page %(n)s of %(of)s"
 msgstr "第 %(n)s 页，共 %(of)s 页"
+
+#: apps/core/templates/core/unavailable.html
+msgid "This page is paused for a moment"
+msgstr "此页面暂停片刻"
+
+#: apps/core/templates/core/unavailable.html
+msgid "It needs our database, which is not answering right now. Nothing you saved is lost, and the other pages of the site still work."
+msgstr "它需要我们的数据库，而数据库目前没有响应。您保存的内容不会丢失，网站的其他页面仍可正常使用。"

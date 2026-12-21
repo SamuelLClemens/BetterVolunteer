@@ -20,6 +20,7 @@ from apps.levels import views as levels
 # Must run before `admin.site.urls` is read below, because the admin URL list is built from `admin.site.login`.
 admin.site.login = secure_admin_login(admin.site.login)
 
+handler500 = "apps.core.views.server_error"  # a database that does not answer shows the paused page inside the shell (BV-MENU-FIX)
 handler404 = "apps.core.views.not_found"  # the branded 404 page (apps/core/templates/404.html)
 
 urlpatterns = [

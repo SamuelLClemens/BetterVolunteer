@@ -396,3 +396,11 @@ msgstr "הדף הבא"
 #: apps/core/templates/core/_pager.html
 msgid "Page %(n)s of %(of)s"
 msgstr "עמוד %(n)s מתוך %(of)s"
+
+#: apps/core/templates/core/unavailable.html
+msgid "This page is paused for a moment"
+msgstr "הדף הזה מושהה לרגע"
+
+#: apps/core/templates/core/unavailable.html
+msgid "It needs our database, which is not answering right now. Nothing you saved is lost, and the other pages of the site still work."
+msgstr "הוא זקוק למסד הנתונים שלנו, שאינו עונה כרגע. שום דבר ששמרתם לא אבד, ושאר דפי האתר ממשיכים לעבוד."
