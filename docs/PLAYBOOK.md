@@ -78,7 +78,7 @@ on this Mac (`scripts/i18n.py` replaces it).
   - 2026-11-14: job openings and other opportunities ON (owner decision).
   - 2026-11-30: the site gives no hour a money value of its own (item 554).
   - 2026-12-20: photos (R1): mascot poses only, no new photo licence; real photography stays a later owner and counsel item.
-- Open threads: none recorded yet.
+- Open threads: BV-SPEED (owner asked 2026-12-21 for a site 100 times faster; measure first, no promise of 100).
 
 ## 10. End of session
 Run `/handoff`. Put new lessons in section 7, new decisions in section 9, and name each change in
