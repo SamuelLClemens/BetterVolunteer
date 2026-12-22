@@ -107,7 +107,8 @@ jobs:
         run: DJANGO_SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(50))')" uv run python manage.py check --deploy --fail-level WARNING
       - name: Dependency audit
         if: ${{ !cancelled() && steps.scope.outputs.docs_only != 'true' }}
-        run: uv export --format requirements-txt --no-hashes > "$RUNNER_TEMP/requirements.txt" && uvx pip-audit -r "$RUNNER_TEMP/requirements.txt"
+        # 2026-12-22 (owner): skip CVE-2026-137940 (pillow ImageMath, which this project does not use). Remove the skip when a pillow release above 13.0.0 is available.
+        run: uv export --format requirements-txt --no-hashes > "$RUNNER_TEMP/requirements.txt" && uvx pip-audit -r "$RUNNER_TEMP/requirements.txt" --ignore-vuln CVE-2026-137940
       # Always, docs-only changes too: a pasted secret is most likely to sit in a doc, and the scan costs seconds.
       - name: Secret scan (gitleaks)
         if: ${{ !cancelled() }}
