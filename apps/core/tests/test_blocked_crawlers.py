@@ -7,6 +7,7 @@ from apps.core import crawlers
 pytestmark = pytest.mark.django_db
 
 META = "Mozilla/5.0 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))"
+INDEXER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36 (compatible; meta-webindexer/1.1)"
 PREVIEW = "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)"
 BROWSER = (
     "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148"
@@ -29,6 +30,17 @@ def test_the_crawler_gets_403_with_no_database_query(client, django_assert_num_q
         response = client.get(path, HTTP_USER_AGENT=META)
     assert response.status_code == 403
     assert response["Content-Type"].startswith("text/plain")
+
+
+def test_the_indexer_that_looks_like_a_browser_is_turned_away_too(
+    client, django_assert_num_queries
+):
+    with django_assert_num_queries(0):
+        response = client.get("/es/nonprofits/US/871421968/", HTTP_USER_AGENT=INDEXER)
+    assert response.status_code == 403
+    assert (
+        "User-agent: meta-webindexer\nDisallow: /\n" in client.get("/robots.txt").content.decode()
+    )
 
 
 def test_the_crawler_is_turned_away_on_every_method_and_in_any_case(client):

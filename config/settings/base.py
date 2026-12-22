@@ -81,6 +81,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "apps.core.middleware.RunAppRedirect",  # L4: the temporary run.app address sends visitors to the main address
     "apps.core.crawlers.BlockedCrawlerMiddleware",  # a crawler that ignores robots.txt answers 403 before any database use
+    "apps.core.heavy.HeavyVisitorMiddleware",  # BV-CHEAP: too many register pages answer 429 before any database use
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "apps.core.compress.GuardedGZipMiddleware",  # package C: public pages for visitors with no session only
@@ -137,7 +138,18 @@ CACHES = {
         "BACKEND": "django.core.cache.backends.db.DatabaseCache",
         "LOCATION": "bv_cache",
         "OPTIONS": {"MAX_ENTRIES": 10000},
-    }
+    },
+    # BV-CHEAP: in this process's memory on purpose, so a crawler's visits never wake the database (apps/core/heavy.py, apps/orgs/pagecache.py).
+    "counters": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "counters",
+        "OPTIONS": {"MAX_ENTRIES": 20000},
+    },
+    "pages": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "pages",
+        "OPTIONS": {"MAX_ENTRIES": 200},
+    },
 }
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 AUTH_USER_MODEL = "accounts.User"
@@ -268,6 +280,10 @@ NONPROFIT_OPEN = os.environ.get("BV_NONPROFIT_OPEN", "0") == "1"
 HOURS_REPORT_OPEN = os.environ.get("BV_HOURS_REPORT", "1") == "1"
 # How long one server keeps the launch gate counts (apps/core/launch.py), so that a visitor's page does not wake the database for them; 0 reads them every time (the tests).
 LAUNCH_GATE_SECONDS = int(os.environ.get("BV_LAUNCH_GATE_SECONDS", "60"))
+# BV-CHEAP: how long an unclaimed nonprofit page is kept in memory, and how many register pages one visitor (an hour) and all declared bots together (a day) may open on one instance; 0 turns each off.
+REGISTER_PAGE_SECONDS = int(os.environ.get("BV_REGISTER_PAGE_SECONDS", "300"))
+REGISTER_HITS_PER_HOUR = int(os.environ.get("BV_REGISTER_HITS_PER_HOUR", "100"))
+REGISTER_BOT_HITS_PER_DAY = int(os.environ.get("BV_REGISTER_BOT_HITS_PER_DAY", "200"))
 # Countries whose official nonprofit register is checked at registration (apps/orgs/registry). Remove one to switch its lookups off.
 REGISTRY_COUNTRIES = [
     code.strip().upper()

@@ -79,6 +79,7 @@ on this Mac (`scripts/i18n.py` replaces it).
   - 2026-11-14: job openings and other opportunities ON (owner decision).
   - 2026-11-30: the site gives no hour a money value of its own (item 554).
   - 2026-12-20: photos (R1): mascot poses only, no new photo licence; real photography stays a later owner and counsel item.
+  - 2026-12-22: unclaimed nonprofit pages stay findable in Google, cost little, and heavy visitors are slowed down (BV-CHEAP).
   - 2026-12-22: old score and audit files live in the owner's private folder `reports/old-score-files-2026-12-22/better-volunteer/`, not in this repository. A document that names one means that copy. Never commit a new score or audit report here.
 - Open threads: BV-SPEED (owner asked 2026-12-21 for a site 100 times faster; measure first, no promise of 100).
 

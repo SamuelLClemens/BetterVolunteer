@@ -39,6 +39,15 @@ def _country_split_redirects_off(monkeypatch):
     monkeypatch.setattr(config, "settings", lambda: replace(shipped, redirects_enabled=False))
 
 
+@pytest.fixture(autouse=True)
+def _empty_memory():
+    """BV-CHEAP: the visit counters and the kept pages live in this process's memory, and every test client has the same address, so each test starts with both empty."""
+    from django.core.cache import caches
+
+    for alias in ("counters", "pages"):
+        caches[alias].clear()
+
+
 @pytest.fixture
 def he_live(monkeypatch):
     """Hebrew marked live, as it will be once L5b has translated it and a native speaker has reviewed it (data/languages.json says draft today): tests of the search and share tags, the language menu and a visitor's language need two live languages."""
