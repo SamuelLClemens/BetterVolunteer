@@ -11,6 +11,7 @@ from apps.core import markets
 from . import door
 from .enrich import show
 from .models import COUNTRIES
+from .pagecache import remembered
 from .registry import listing
 
 
@@ -57,6 +58,7 @@ def find(request):
 
 
 @require_safe
+@remembered
 def listed(request, country, number):
     """A register entry that nobody has claimed. A claimed one sends people to its own page; a number that is not an active entry is a 404."""
     found = listing.lookup(country, number)

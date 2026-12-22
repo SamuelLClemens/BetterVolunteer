@@ -4,7 +4,8 @@ from django.http import HttpResponse
 
 # Lower-case parts of a user agent. Only a crawler that proved it ignores robots.txt belongs here. `facebookexternalhit`
 # (the link preview when someone shares a page on Facebook or WhatsApp) is a different agent and is never listed.
-BLOCKED_AGENTS = ("meta-externalagent",)
+# `meta-webindexer` (2026-12): opened addresses that robots.txt closes to every crawler, in bulk.
+BLOCKED_AGENTS = ("meta-externalagent", "meta-webindexer")
 
 
 def is_blocked(user_agent):
