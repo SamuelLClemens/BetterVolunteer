@@ -73,6 +73,7 @@ on this Mac (`scripts/i18n.py` replaces it).
 - Backlog file: `docs/PLAN.md`. Every idea or feature the owner mentions is written there in the same
   turn. An entry leaves only when it ships (note the PR) or the owner drops it in words.
 - Decisions (date, decision):
+  - 2026-12-22: the dependency audit skips CVE-2026-137940 (pillow ImageMath, unused here) until a pillow release above 13.0.0.
   - 2026-12-18: every project has this playbook; the owner has the final say on every decision (global rules).
   - 2026-11-24: the owner picks the model before any work starts.
   - 2026-11-14: job openings and other opportunities ON (owner decision).
