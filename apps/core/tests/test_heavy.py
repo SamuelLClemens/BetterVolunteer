@@ -23,6 +23,13 @@ WELCOME = [
     "Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)",
     "TelegramBot (like TwitterBot)",
     "Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)",
+    "Mozilla/5.0 (compatible; redditbot/1.0; +http://www.reddit.com/feedback)",
+    "Mozilla/5.0 (compatible; Pinterestbot/1.0; +http://www.pinterest.com/bot.html)",
+    "http.rb/5.1.1 (Mastodon/4.2.0; +https://social.example.com/)",
+    "Iframely/1.3.1 (+https://iframely.com/docs/about)",
+    "Mozilla/5.0 (compatible; Embedly/0.2; +http://support.embed.ly/)",
+    "Viber/13.3.0 (+http://www.viber.com)",
+    "Mozilla/5.0 (Windows NT 6.1; WOW64) SkypeUriPreview Preview/0.5",
 ]
 BOTS = [
     "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
@@ -85,6 +92,7 @@ def test_ipv6_addresses_of_one_home_count_together():
 
 @pytest.mark.parametrize("agent", WELCOME)
 def test_google_and_link_previews_are_never_slowed_down(agent):
+    assert statuses(5, agent="SomeSpider/1.0")[-1] == 429  # the bots' allowance is used up
     assert set(statuses(20, agent=agent)) == {200}
 
 

@@ -1477,3 +1477,4 @@ Expected average (ESTIMATED): today 6.6; code only: about 7.8; with every owner 
 
 ## Added 2026-12-22 (owner)
 - BV-CHEAP: unclaimed organization pages stop using the database on each visit. Owner's choice: keep them findable in Google, make them cheap, slow down heavy visitors. Built on `feat/bv-cheap`, PR open, merge HELD until the dependency audit is green.
+- Found while checking BV-CHEAP, not fixed there: `_country_of` in `apps/core/instance.py` compares the country in the address by case, so on a one-country site `/en/nonprofits/us/<number>/` opens on the Israel instance (and `/il/` on the US instance) where the upper-case address is 404.

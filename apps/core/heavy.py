@@ -19,7 +19,8 @@ REGISTER_PATH = re.compile(r"^/(?:[a-z-]+/)?nonprofits/[^/]+/[^/]+", re.IGNORECA
 # Google Search and the agents that fetch a page once because a person shared it. Whole names only: "facebook" or
 # "google" alone would also let through crawlers that read the register in bulk.
 WELCOME = re.compile(
-    r"\b(?:googlebot|google-inspectiontool|facebookexternalhit|whatsapp|twitterbot|linkedinbot|slackbot|telegrambot|discordbot)\b",
+    r"\b(?:googlebot|google-inspectiontool|facebookexternalhit|whatsapp|twitterbot|linkedinbot|slackbot|telegrambot|discordbot"
+    r"|redditbot|pinterestbot|mastodon|iframely|embedly|viber|skypeuripreview)\b",
     re.IGNORECASE,
 )
 

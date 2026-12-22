@@ -112,8 +112,22 @@ def test_a_missing_page_and_a_claimed_one_are_never_kept(plain, us_registry, org
 
 def test_head_and_post_are_not_answered_from_the_memory(client, us_registry):
     client.get(listed())
+    (key,) = caches["pages"]._cache
+    caches["pages"].set(key.split(":", 2)[2], (b"from memory", {"X-Kept": "1"}), 300)
+    assert client.get(listed())["X-Kept"] == "1"
     assert client.post(listed()).status_code == 405
-    assert client.head(listed()).content == b""
+    assert "X-Kept" not in client.head(listed())
+
+
+def test_the_country_site_is_part_of_the_key(rf, settings):
+    from apps.orgs.pagecache import _key
+
+    keys = set()
+    for settings.BV_COUNTRY in ("", "US", "IL"):
+        request = rf.get("/en/nonprofits/US/990000001/")
+        request._bv_market = "US"  # the same market each time, so only the site differs
+        keys.add(_key(request))
+    assert len(keys) == 3
 
 
 def test_a_response_with_a_form_token_or_a_cookie_is_never_kept(rf, settings):
