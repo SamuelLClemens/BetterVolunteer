@@ -1474,3 +1474,6 @@ Expected average (ESTIMATED): today 6.6; code only: about 7.8; with every owner 
 ## Added 2026-12-21 (owner)
 - BV-MENU-FIX: the bottom menu works always. Shipped in #420 for the database-down cause; not tested: service worker update, stale cache, slow network, blocked storage.
 - BV-SPEED: load and response time, the owner asked for 100 times faster. Measure first (4 or more interleaved runs, medians, noise), fix in order of measured gain, report what cannot reach it.
+
+## Added 2026-12-22 (owner)
+- BV-CHEAP: unclaimed organization pages stop using the database on each visit. Owner's choice: keep them findable in Google, make them cheap, slow down heavy visitors. Built on `feat/bv-cheap`, PR open, merge HELD until the dependency audit is green.
