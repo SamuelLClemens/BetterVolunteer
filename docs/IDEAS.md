@@ -115,3 +115,19 @@ Source: the workspace harvest files of 2026-12-12 and 2026-12-14 (items the read
 - [OWNER-WAIT] Owner's choice to bypass idle Chrome processes for measuring | session local_4e7fbcdc-85e3-4f4d-b5f5-4c3ab14c5ddb | RECORDED in reports/owner-desk-2026-12-08.md ("idle chrome" hit).
 - [UNDONE] Council-approved plans for all seven sites: build not started | session local_682db41b-6d9e-43ff-ade1-509afe6fca41 | UNSURE: BUILD-WAVES.md exists in the council folder, but the content grep found no hit.
 - Owner request, 2026-12-19: Before launch run /security-review and the Anthropic security plugin once, and check that one user cannot see another's data; run it after the weekly reset on 2026-12-21. Slice edge cases: empty, failed and offline states, double actions, refunds or undo, time zones, other users' data. Source: one video (tool radar, global rules section 11), ESTIMATED; vet any plugin before install and ask the owner first.
+
+## Suggestions saved 2026-12-22 (not decisions)
+
+From a tool and idea review. None is planned. What other apps do, and what each tool sends over the network, is
+ESTIMATED. Nothing was installed. Check licence and fit again before using a tool.
+
+- Step-free filter on Find (unknown never shows as accessible).
+- Three-picture "your first day" strip.
+- One line on what the day achieved (as the Red Cross does).
+- Meeting point and arrival note beside "What to bring".
+- One short thank-you note from the organiser after the day.
+- My yearly hours goal, self-chosen, beside the monthly rhythm.
+- Tools: barcode-detector (MIT, QR check-in where the browser has no scanner, host its engine file), WeasyPrint (BSD-3, PDF certificates). Study only: CASA (MIT).
+- A plain "What leaves your device" table.
+- A "Report a wrong fact" button (to a dedicated address, never a personal one).
+- A "New since your last visit" line, stored only on the device.
