@@ -81,6 +81,7 @@ on this Mac (`scripts/i18n.py` replaces it).
   - 2026-12-20: photos (R1): mascot poses only, no new photo licence; real photography stays a later owner and counsel item.
   - 2026-12-22: unclaimed nonprofit pages stay findable in Google, cost little, and heavy visitors are slowed down (BV-CHEAP).
   - 2026-12-22: old score and audit files live in the owner's private folder `reports/old-score-files-2026-12-22/better-volunteer/`, not in this repository. A document that names one means that copy. Never commit a new score or audit report here.
+  - 2026-12-25: "build more first": after 2027-01-01 the launch checklist (BV-CHECK1) comes before any new building; first test is one Israeli city, recruit volunteers, then nonprofits, then shops (`docs/PLAN.md`, "Added 2026-12-25").
 - Open threads: BV-SPEED (owner asked 2026-12-21 for a site 100 times faster; measure first, no promise of 100).
 
 ## 10. End of session
