@@ -228,8 +228,14 @@ jobs:
               echo "::error::The service runs the placeholder image, not an image this workflow built. Stopping before the database is touched."; exit 1 ;;
             *) echo "::error::The service runs '${LIVE_IMAGE}', not an image this workflow built, so there is nothing to back up with. Stopping before the database is touched."; exit 1 ;;
           esac
-          echo "LIVE_IMAGE=${LIVE_IMAGE}" >> "$GITHUB_ENV"
-          echo "Backup before migrating (${COUNTRY}): made by ${LIVE_IMAGE##*:} (serving now); migrating to ${COMMIT}." | tee -a "$GITHUB_STEP_SUMMARY"
+          # The registry keeps only the newest images, so the serving one can be gone. Then the backup job uses the new image (scripts/pick_backup_image.py).
+          BACKUP_IMAGE="$(python3 -I scripts/pick_backup_image.py "$LIVE_IMAGE" "$IMAGE")"
+          echo "BACKUP_IMAGE=${BACKUP_IMAGE}" >> "$GITHUB_ENV"
+          if [ "$BACKUP_IMAGE" = "$LIVE_IMAGE" ]; then
+            echo "Backup before migrating (${COUNTRY}): made by ${LIVE_IMAGE##*:} (serving now); migrating to ${COMMIT}." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Backup before migrating (${COUNTRY}): WARNING, the serving image ${LIVE_IMAGE##*:} is no longer in the registry; the backup is made by the new image ${COMMIT}; migrating to ${COMMIT}." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
       # Before any migration runs, a full copy goes to the private backup bucket and is proven to restore into a scratch database.
       # If this step fails the deploy stops here and the database is untouched. Same direct connection as the migration.
       - name: Back up the database before migrating
@@ -237,7 +243,7 @@ jobs:
         run: |
           BACKUP_ENV="^@^DJANGO_ALLOWED_HOSTS=${HOSTS}@BV_BACKUP_BUCKET=${BACKUP_BUCKET}"
           [ -z "${INSTANCE_ENV}" ] || BACKUP_ENV="${BACKUP_ENV}@${INSTANCE_ENV}"
-          gcloud run jobs deploy "$BACKUP_JOB" --region "$REGION" --image "$LIVE_IMAGE" \
+          gcloud run jobs deploy "$BACKUP_JOB" --region "$REGION" --image "$BACKUP_IMAGE" \
             --service-account "${RUNTIME_SA}@${PROJECT_ID}.iam.gserviceaccount.com" \
             --command python --args manage.py,backup_data,--label,pre-migrate \
             --set-secrets "DATABASE_URL=${DB_URL_DIRECT_SECRET}:latest,DJANGO_SECRET_KEY=${SECRET_KEY_SECRET}:latest" \
