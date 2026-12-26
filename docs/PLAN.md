@@ -1492,3 +1492,58 @@ Expected average (ESTIMATED): today 6.6; code only: about 7.8; with every owner 
   - `save/2026-12-25-bv-deploy-fix` (db4ae2bb, pushed): deploy image picker (`scripts/pick_backup_image.py` with its test, `deploy.yml`, `docs/OPS.md`); the same files sit uncommitted in the `bv-deploy-fix` worktree. Review it at BV-CHECK1.
   - `keep/br8-wip-stash` (0fabe222, local only): the `br8-wip` stash (perks template, home feed sheet, bizpage and orgs translations); its branch is gone, so the stash was kept as a branch.
 - Already listed above: `wip/b7a-design-v3-recovered` (B7a), `ci/cut-minutes` (CI1), BV-DESIGN1 study.
+
+## New plan of 2026-12-26 (planning only; nothing is built before 2027-01-01)
+Asked by the owner, relayed by the CEO chat on 2026-12-26: "i want a new plan for each project using the new tools and tips and tricks that we now have and I want to improve everything but using these". Written by the Better Volunteer project manager chat (Opus, high), then attacked by a fresh helper (Sonnet) and fixed. Every item above stays in this file; this section only orders them and adds what the new tools bring.
+
+### Verdict: change
+- Keep the owner's "build more first" (2026-12-25, above), but point it at one thing: the main path below, for one Israeli city, proved from start to end.
+- My reading, put to the owner as Q5: no new feature family (chat, crews, company volunteering, ratings, get help, credentials, day proposals, business offers BZ4 to BZ9) starts until the test target of 2026-12-25 is met.
+- Why change and not plain build: the parts the first city needs are built (a few are switched OFF). What is not yet done is one real walk through the whole path, from a posted day to a used discount.
+- When Better Volunteer's building turn starts after 2027-01-01 is a question of the order of work across projects: Q4, answered in the CEO chat.
+
+### The main path (what BV-CHECK1 proves)
+1. A coordinator of one nonprofit in the test city gets an account (by staff invitation while nonprofit sign-up is OFF) and posts a real volunteer day.
+2. A volunteer finds the day on Find or the Calendar and joins it.
+3. The hours are verified (location, QR or the organizer).
+4. The volunteer's level rises and shows on the member card.
+5. The volunteer shows the member card at the business and the discount is recorded on the business check page.
+
+### Switches and decisions on the path (read 2026-12-26 from the repository)
+| Switch or decision | Today | Held by | Path step |
+|---|---|---|---|
+| `BV_NONPROFIT_OPEN` (nonprofit sign-up ahead of volunteers) | OFF | legal item 55 | 1; staff invite the coordinator instead |
+| `BV_INVITE_ONLY` (sign-up by invitation) | ON by default | metro gate, `data/launch.json` | 2; the test runs on invitations |
+| Benefit engine, `enabled` in `data/benefits.json` (businesses' free units handed out by rank) | OFF | legal items 14 and 154 to 157 | only if Q3 picks it |
+| Member card and business check page (C9) | built | no switch or legal item found | 4 and 5 |
+| Find, quests, national days, outside calendars | ON | owner decisions above | 2 and 4 |
+| Business page switches, `data/business_page.json` | OFF | legal items 163 to 167 | not needed for the test (my reading) |
+
+### Owner questions (one file in the owner's private questions folder, 2026-12-26; nothing waits on them before 2027-01-01)
+- Q1. Where do the test city's days come from before recruiting starts? (a) one founding nonprofit, invited by staff, posts its real days before BV-CAL2 starts (Recommended); (b) only days listed from national days and outside calendars; (c) You decide. Made-up days are never shown on the live site.
+- Q2. Which city, and which first business?
+- Q3. Does the shop test use only the member card and its check page (built, no switch), or the benefit engine (OFF, legal items 14 and 154 to 157)? Recommended: the card only; the legal items stay with the owner and counsel.
+- Q4. When does Better Volunteer's building turn start after 2027-01-01? Recommended: the CEO chat places it in the order of work.
+- Q5. Until the test target is met, park every feature family not on the main path (list at the end), and narrow BV-DESIGN2 to the five main path screens? Recommended: yes.
+
+### Slices in order (one per session, own branch, merge on green)
+| Order | Id | Model | What, and the new tool or lesson it uses | Done when | Waits for |
+|---|---|---|---|---|---|
+| 1 | BV-UPD1 | Sonnet, medium | Review the pending deploy work on `save/2026-12-25-bv-deploy-fix` (listed above), then update the US site and the Israel site through the normal deploy and check both live | `scripts/smoke.py` passes on both sites; every menu tab answers 200; Home, Find and a day page seen at 375 and 1280 px | 2027-01-01, Q4 |
+| 2 | BV-CHECK1 | Sonnet, medium | As defined above, plus the switch table of this section and a decision on `rescue/hero-parallax` and `keep/br8-wip-stash` | The owner has read and accepted the checklist; each line names its measure | BV-UPD1, Q2, Q3 |
+| 3 | BV-PATH1 | Sonnet, medium | Fix what the checklist finds broken on steps 1 to 5. Lessons: the accessibility checker with its tap size rule switched on (its default run skips it); the WCAG 2.2 hand checks (focus never hidden under the header or bottom bar, paste allowed at sign-in, nothing asked twice); form errors in the GOV.UK pattern (a summary above the heading, what was typed is kept) | Every checklist line for steps 1 to 5 passes in Hebrew and English (the test city is Israeli) at 375 px; the other live languages keep passing their guards | BV-CHECK1 |
+| 4 | BV-E2E2 | Sonnet, medium | One automated browser test of the whole path on the sandbox's made-up people (extends `scripts/e2e_browser.py`), run locally before each push. Lessons: a refusal test also checks the record did not change; every step is tried as a visitor, the owner and another user | The test passes, and it fails when one step is broken on purpose | BV-PATH1 |
+| 5 | BV-CAL2 | Sonnet, medium (Opus, high if recurring days need a new design) | As defined above. Lessons, each only where `apps/events` lacks it today: future days stored as local time plus zone name; tests for the summer time change hours in Israel and the US; the database, not the code, refuses a second join of the last place | The number of real days the checklist sets shows on the Calendar for the city; the time change and last place tests pass | BV-CHECK1, Q1 |
+| 6 | DM-1, then BV-DESIGN2 (narrowed) | Sonnet, medium; BV-DESIGN2 Opus, high | DM-1: a short `DESIGN.md` from `docs/DESIGN-MASTER.md`. Then the fresh critic and the three-direction loop on the five main path screens only. Tools: the design rules checker already on the tool list (impeccable), one motion pass from transitions.dev with a reduced motion off switch (licence read first) | As in `docs/DESIGN-MASTER.md` 7.2 | BV-E2E2, Q5 |
+| 7 | BV-SEC1 | Sonnet, medium | `/security-review`; one test user cannot see another's data on every path step (extends the access tests of BV2-7); Django's own deploy check with production settings; a review of the error reporting settings | No high finding open, as rated by `/security-review` and a fresh checker; the access test passes | BV-CAL2, BV-DESIGN2 |
+| 8 | BV-PEOPLE1 | Owner with Sonnet, medium | Think-aloud test, about 30 minutes each, with 3 to 5 adults of the test city (a coordinator, volunteers, one shop): a believable task, no button named, "we test the site, not you"; notes without names, no recordings; the invitation wording is the owner's. Fix, then test again with new people | A dated fault list, without names, shows each fault fixed and retested; each tester of the last round finishes the path without help | BV-SEC1 |
+| 9 | Stop building | none | Recruit in the order of 2026-12-25: volunteers, then nonprofits, then shops | The owner's target: 1 nonprofit, 10 people and 1 used shop discount within 4 weeks. My reading: counted from the first invitation, people with verified hours | BV-PEOPLE1 |
+
+### How each session works now (the new tools and habits)
+- Every plan is attacked by a fresh helper before code (owner, 2026-12-26). The release that opens recruiting gets two fresh checkers who do not see each other.
+- Owner questions are asked the grill way: facts are looked up first, only decisions go to the owner, each with a recommendation.
+- Proof on the real screen at 375 px with headless Chrome; the 24 px tap guard in `scripts/tap_audit.py`; JS files syntax checked.
+- Not taken, with the reason: a free model router (work leaves the machine), readers of sign-in sites (other people's data), a large workflow pack (too big to review), an outside attack scanner (cannot run on this Mac), an outside image model for layered heroes (photos leave the machine; `rescue/hero-parallax` already holds a plain CSS version).
+
+### Parked until the test target is met (kept above, nothing dropped; Q5)
+Chat CH1 to CH12, crews SO1, belonging SO2, socials SO3, company BZ2, growth BZ3, get help NP3, ratings RT1, credentials PS1, day proposals EV1, business offers BZ4 to BZ9, Donate G6, logo BV-LOGO1 and 2, BV-SPEED (measure first), BV-TRUST1 to 3, BV-VOICE1, BV-LOOP1, BV-WARM1, BV-PAR0. Any of them moves up only if the checklist names it.
