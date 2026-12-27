@@ -61,7 +61,7 @@ Open the Terminal panel in this app and run these commands one block at a time.
 
 1. Sign the Google tool in. A browser window opens; choose the Google account and click **Allow**.
 ```bash
-cd "/Users/zim/Claude Code/BetterVolunteer"
+cd "$HOME/Claude Code/BetterVolunteer"
 export PATH="$HOME/google-cloud-sdk/bin:$PATH"
 gcloud auth login
 ```
