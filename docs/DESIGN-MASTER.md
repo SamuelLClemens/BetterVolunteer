@@ -67,7 +67,7 @@ Contents: 1 purpose and status, 2 brand and visual language, 3 method, 4 per-scr
 | Idealist, Points of Light (task flow only) | Place field and radius with no account to search; passwordless email link; facts before the apply button | `UX-REVIEW-2026-12-10.md` |
 | Signal | Privacy and chat model: keep little on the server, message requests, block and report on one screen | `chat-signal-design.md` section 3 |
 | LinkedIn and Facebook | Only for the social parts: profiles, endorsements, a feed | memory `privacy-model-signal-not-social-networks`, `VISION.md` section 9 |
-| Leaders general (GOV.UK, Google Calendar, Duolingo, others) | Number ranges and patterns only | `/Users/zim/Claude Code/reports/design-leaders-2026-12-10.md` |
+| Leaders general (GOV.UK, Google Calendar, Duolingo, others) | Number ranges and patterns only | `~/Claude Code/reports/design-leaders-2026-12-10.md` |
 
 - Limit: redcross.org, icrc.org, doctorswithoutborders.org, amnestyusa.org, ifrc.org refused the automated browser, so their layout numbers are unknown and never quoted. Only WCK and Amnesty rendered at 375 px (cookie and language dialogs covered 30 to 50 percent of the first screen; headlines cut at the edge).
 
@@ -186,7 +186,7 @@ Ranking: P0 blocks a task (none), P1 WCAG AA failure, then by live and measured 
 - Machine-load noise: Mac load swung 3 to 970 during the audit; layout and contrast numbers are time-independent, timing numbers are not quoted. Run one Chrome at a time.
 - Mocks end in `.htm` because the guard demands a Django purpose comment in every `.html`.
 - The design that wins is the one with one filled action, facts first, and a plain "what happens next" line (Idealist, Points of Light, WCK).
-- Libraries: the video's React and Tailwind parts do not fit (Django, no build, strict CSP). Adopt only: one short `DESIGN.md`, name the exact native or in-house part (`<dialog>`, `popover`, `<details>`, `parts-v4.css`), check last release, licence and weight before any dependency, no outside component gallery or connector without the owner. Source: `/Users/zim/Claude Code/reports/ui-libraries-lessons-2026-12-17.md` (a single video, ESTIMATED).
+- Libraries: the video's React and Tailwind parts do not fit (Django, no build, strict CSP). Adopt only: one short `DESIGN.md`, name the exact native or in-house part (`<dialog>`, `popover`, `<details>`, `parts-v4.css`), check last release, licence and weight before any dependency, no outside component gallery or connector without the owner. Source: `~/Claude Code/reports/ui-libraries-lessons-2026-12-17.md` (a single video, ESTIMATED).
 - Habits to avoid (`DESIGN-CHECKLIST.md` 4): identical icon-heading-text card grids, big-number hero blocks as structure, gradient text, glass as decoration, emoji as icons, modals for non-blocking tasks.
 - Flags are not language symbols (W3C and 4 more sources); the project keeps the owner's flags with a code and a name beside each.
 - Privacy honesty: a web page cannot promise unreadable messages; say what is kept.
@@ -261,8 +261,8 @@ Project, origin/main only (read with `git show origin/main:<path>`): `docs/DESIG
 
 Not read for this master (named in the brief by pattern only): `docs/BOARD-2026-12-round1.md` and `round2.md` (design board findings, linked here, content not merged), `docs/SITEMAP.md`, `docs/MOCKUPS.md`, `docs/front-door-options.md`.
 
-Shared, `/Users/zim/Claude Code/`: `reports/design-upgrade-plan-2026-12-18.md` (sections 3, 5c, 6), `reports/design-leaders-2026-12-10.md`, `reports/ui-libraries-lessons-2026-12-17.md`, `docs/DESIGN-CHECKLIST.md`.
+Shared, `~/Claude Code/`: `reports/design-upgrade-plan-2026-12-18.md` (sections 3, 5c, 6), `reports/design-leaders-2026-12-10.md`, `reports/ui-libraries-lessons-2026-12-17.md`, `docs/DESIGN-CHECKLIST.md`.
 
-Memory (`/Users/zim/.claude/projects/-Users-zim-Claude-Code/memory/`): `design-model-best-designed-sites.md`, `design-brief-and-choiceful-libraries.md`, `design-loop-fresh-critic.md`, `privacy-model-signal-not-social-networks.md`.
+Memory (`~/.claude/projects/-Users-<user>-Claude-Code/memory/`): `design-model-best-designed-sites.md`, `design-brief-and-choiceful-libraries.md`, `design-loop-fresh-critic.md`, `privacy-model-signal-not-social-networks.md`.
 
 Leader pages are listed with their links inside `design-whole-site.md` section 3, `header-design.md` and `UX-REVIEW-2026-12-10.md`; they are not repeated here.
