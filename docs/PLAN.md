@@ -1547,3 +1547,18 @@ Asked by the owner, relayed by the CEO chat on 2026-12-26: "i want a new plan fo
 
 ### Parked until the test target is met (kept above, nothing dropped; Q5)
 Chat CH1 to CH12, crews SO1, belonging SO2, socials SO3, company BZ2, growth BZ3, get help NP3, ratings RT1, credentials PS1, day proposals EV1, business offers BZ4 to BZ9, Donate G6, logo BV-LOGO1 and 2, BV-SPEED (measure first), BV-TRUST1 to 3, BV-VOICE1, BV-LOOP1, BV-WARM1, BV-PAR0. Any of them moves up only if the checklist names it.
+
+## Added 2026-12-28 (saved before the project manager chat is archived; backlog only, nothing is started)
+Design and wording ideas of 2026-12-17 that were never written on `main`. Check each against the site first: some parts have shipped since.
+- BV-GRID1: one left edge per page, a plain page head in place of the gradient with a circle, 3 corner sizes, 2 shadows, 3 text weights, a gap between every section heading and its card. Done: measured on 10 pages at 375 and 1280 px.
+- BV-MAP-L10N: the pins of the country map must not use a decimal comma in Arabic, French, German and Spanish (`core/_world_map.html`; not re-checked). Done: two pins and two labels in place in every language, with a test.
+- BV-ONE-FIND: one page for finding a day; Opportunities redirects to Find with its map kept.
+- BV-LEVELS2: drawn marks in place of fruit emoji (`data/levels.json` still uses emoji on 2026-12-28).
+- BV-LONG: what is left after BV-REW2 paged Rewards and My hours: split Profile into view and edit.
+- BV-COPY2: "in the United States"; hide "Not measured" rows; the 18+ sentence should not read as a refusal; fresh Sample screens (`scripts/sample_shots.py`); thousands separators.
+- BV-JOIN-ERR: after a Join error the focus moves to a short summary that links to each field (belongs with BV-PATH1).
+- BV-GUARD-MSG: the `sideways-375` guard prints why seeding failed and lets the later guards run.
+Uncommitted work found in other worktrees (2026-12-28, read only; not reviewed, never delete without the owner's yes):
+- `bv-m3-build`: a line under the Join form that explains the emailed code, with its style, test and nine languages; `main` has a line like it in other words, so this is probably an older draft.
+- `bv-round-two`: nine translation files of `apps/home`; its other nine files equal `main`.
+- `bv-deploy-fix`: the files already saved on `save/2026-12-25-bv-deploy-fix`.
