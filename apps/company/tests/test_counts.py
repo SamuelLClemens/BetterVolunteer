@@ -116,14 +116,15 @@ def test_paid_volunteer_time_is_a_share_of_the_allowance_and_hidden_under_ten(
 ):
     Policy.objects.create(business=shop, vto_hours=4)
     team = colleagues(shop, 9)
+    # The allowance is per calendar year: hours from days ago fall in last year in early January.
     for who in team:
-        put_hours(who, org, 120)
+        put_hours(who, org, 120, days_ago=0)
     assert figures(shop)["Share of them used this year"].state == "hidden"
     assert (
         figures(shop)["Paid volunteer hours offered each year"].text == "4"
     )  # a fact of the policy
     last = colleagues(shop, 1)[0]
-    put_hours(last, org, 600)  # ten hours: capped at the four offered
+    put_hours(last, org, 600, days_ago=0)  # ten hours: capped at the four offered
     assert figures(shop)["Share of them used this year"].text == "55%"  # (9 x 2 + 4) of 40 hours
 
 
