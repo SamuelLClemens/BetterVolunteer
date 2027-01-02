@@ -1,9 +1,12 @@
 """Declared bots share a daily allowance on every page (BV-CRAWL2); people, Google, link previews, forms, calendar apps and the few fixed addresses are never refused by it; crawlers are kept off the calendar's date addresses."""
 
+import importlib.util
+import io
 import re
 
 import pytest
 
+from apps.accounts.tests.client_address import ROOT
 from apps.core import heavy, seo
 from apps.core.tests.test_heavy import BROWSER, WELCOME, visit
 from apps.core.tests.test_robots_sitemap import blocked, rules_of
@@ -173,3 +176,32 @@ def test_calendar_links_to_other_dates_are_nofollow(client, org, country, view):
     queried = [a for a in links if re.search(r'href="(?:[^"]*/calendar/)?\?', a)]
     assert queried
     assert not [a for a in queried if "nofollow" not in a]
+
+
+def smoke_agent(monkeypatch):
+    """The agent scripts/smoke.py really sends: its request is caught at the opener, which adds urllib's own name when the script sets none."""
+    spec = importlib.util.spec_from_file_location("smoke_agent", ROOT / "scripts" / "smoke.py")
+    smoke = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(smoke)
+    sent = []
+    default = dict(smoke.urllib.request.build_opener().addheaders)["User-agent"]
+
+    class Opener:
+        def open(self, request, timeout):
+            sent.append(request.get_header("User-agent", default))
+            answer = io.BytesIO(b"ok")
+            answer.status, answer.headers = 200, {}
+            return answer
+
+    with monkeypatch.context() as patched:
+        patched.setattr(smoke.urllib.request, "build_opener", lambda *handlers: Opener())
+        smoke.fetch("http://testserver", "/health", False)
+    return sent[0]
+
+
+@pytest.mark.django_db
+def test_our_smoke_test_is_not_refused_when_the_allowance_is_used_up(client, monkeypatch):
+    agent = smoke_agent(monkeypatch)
+    use_up()
+    for path in ("/en/", "/en/find/"):
+        assert client.get(path, HTTP_USER_AGENT=agent).status_code == 200, (path, agent)

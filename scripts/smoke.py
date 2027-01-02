@@ -14,6 +14,8 @@ import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
 
+AGENT = "BetterVolunteer-Smoke/1.0"
+
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
@@ -22,7 +24,8 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 def fetch(base, path, forwarded):
     """Return (status, headers, body) without following redirects."""
-    request = urllib.request.Request(base.rstrip("/") + path)
+    # Our own name: urllib's default reads as a declared bot, whose shared daily allowance crawlers can use up (apps/core/heavy.py).
+    request = urllib.request.Request(base.rstrip("/") + path, headers={"User-Agent": AGENT})
     if forwarded:
         request.add_header("X-Forwarded-Proto", "https")
     opener = urllib.request.build_opener(NoRedirect)
