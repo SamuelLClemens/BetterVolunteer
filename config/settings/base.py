@@ -280,10 +280,11 @@ NONPROFIT_OPEN = os.environ.get("BV_NONPROFIT_OPEN", "0") == "1"
 HOURS_REPORT_OPEN = os.environ.get("BV_HOURS_REPORT", "1") == "1"
 # How long one server keeps the launch gate counts (apps/core/launch.py), so that a visitor's page does not wake the database for them; 0 reads them every time (the tests).
 LAUNCH_GATE_SECONDS = int(os.environ.get("BV_LAUNCH_GATE_SECONDS", "60"))
-# BV-CHEAP: how long an unclaimed nonprofit page is kept in memory, and how many register pages one visitor (an hour) and all declared bots together (a day) may open on one instance; 0 turns each off.
+# BV-CHEAP: how long an unclaimed nonprofit page is kept in memory; register pages one visitor (an hour) and all declared bots (a day) may open; BOT_PAGES_PER_DAY (BV-CRAWL2, DRAFT) is the declared bots' shared allowance for pages of any kind. Each process counts alone and starts from zero on a restart, so the site's real total is a number times the processes running (at least). 0 turns each off.
 REGISTER_PAGE_SECONDS = int(os.environ.get("BV_REGISTER_PAGE_SECONDS", "300"))
 REGISTER_HITS_PER_HOUR = int(os.environ.get("BV_REGISTER_HITS_PER_HOUR", "100"))
 REGISTER_BOT_HITS_PER_DAY = int(os.environ.get("BV_REGISTER_BOT_HITS_PER_DAY", "200"))
+BOT_PAGES_PER_DAY = int(os.environ.get("BV_BOT_PAGES_PER_DAY", "1000"))
 # Countries whose official nonprofit register is checked at registration (apps/orgs/registry). Remove one to switch its lookups off.
 REGISTRY_COUNTRIES = [
     code.strip().upper()

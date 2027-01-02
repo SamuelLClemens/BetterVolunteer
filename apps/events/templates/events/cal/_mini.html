@@ -4,6 +4,6 @@
   <h3 id="mini-title">{{ anchor|date:"YEAR_MONTH_FORMAT" }}</h3>
   <table>
     <thead><tr>{% for full, short in headings %}<th scope="col"><span aria-hidden="true">{{ short|slice:":1" }}</span><span class="visually-hidden">{{ full }}</span></th>{% endfor %}</tr></thead>
-    <tbody>{% for week in mini %}<tr>{% for c in week %}<td class="{% if not c.in_month %}is-outside {% endif %}{% if c.is_today %}is-today {% endif %}{% if c.is_anchor %}is-selected{% endif %}"><a href="{{ c.url }}"{% if c.is_anchor %} aria-current="true"{% endif %}><span>{{ c.day.day }}</span>{% if c.count %}<span class="cv-pip" aria-hidden="true"></span><span class="visually-hidden">{% blocktranslate trimmed count count=c.count %}{{ count }} volunteer day{% plural %}{{ count }} volunteer days{% endblocktranslate %}</span>{% endif %}</a></td>{% endfor %}</tr>{% endfor %}</tbody>
+    <tbody>{% for week in mini %}<tr>{% for c in week %}<td class="{% if not c.in_month %}is-outside {% endif %}{% if c.is_today %}is-today {% endif %}{% if c.is_anchor %}is-selected{% endif %}"><a href="{{ c.url }}" rel="nofollow"{% if c.is_anchor %} aria-current="true"{% endif %}><span>{{ c.day.day }}</span>{% if c.count %}<span class="cv-pip" aria-hidden="true"></span><span class="visually-hidden">{% blocktranslate trimmed count count=c.count %}{{ count }} volunteer day{% plural %}{{ count }} volunteer days{% endblocktranslate %}</span>{% endif %}</a></td>{% endfor %}</tr>{% endfor %}</tbody>
   </table>
 </section>
