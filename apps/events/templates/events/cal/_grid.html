@@ -2,7 +2,7 @@
 {% load i18n %}
 <div class="cv-grid cv-cols-{{ grid.columns|length }} cv-rows-{{ grid.rows }}">
   {% for col in grid.columns %}<section class="cv-day{% if col.is_today %} is-today{% endif %}" aria-labelledby="col-{{ col.day.isoformat }}">
-    <h3 id="col-{{ col.day.isoformat }}" class="cv-head cv-c-{{ col.number }}"><a href="{{ col.url }}"{% if col.is_today %} aria-current="date"{% endif %}><span class="cv-dow">{{ col.day|date:"D" }}</span> <span class="cv-dom">{{ col.day|date:"j" }}</span></a></h3>
+    <h3 id="col-{{ col.day.isoformat }}" class="cv-head cv-c-{{ col.number }}"><a href="{{ col.url }}" rel="nofollow"{% if col.is_today %} aria-current="date"{% endif %}><span class="cv-dow">{{ col.day|date:"D" }}</span> <span class="cv-dom">{{ col.day|date:"j" }}</span></a></h3>
     <ul class="cv-allday cv-c-{{ col.number }}">{% for i in col.all_day %}<li>{% include "events/cal/_entry.html" %}</li>{% endfor %}</ul>
     <ol class="cv-col cv-c-{{ col.number }} cv-lanes-{{ col.lanes }}">{% for one in col.timed %}<li class="cv-rs-{{ one.row }} cv-sp-{{ one.span }} cv-ln-{{ one.lane }}">{% with i=one.item %}{% include "events/cal/_entry.html" %}{% endwith %}</li>{% endfor %}</ol>
     {% if not col.all_day and not col.timed %}<p class="cv-none">{% translate "Nothing this day" %}</p>{% endif %}

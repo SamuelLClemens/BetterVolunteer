@@ -38,6 +38,7 @@ DISALLOWED = (
     "/*/login/",
     "/*/join/",
     "/*/o/*/manage/",
+    "/*/calendar/?",  # BV-CRAWL2: the endless date, view and filter addresses; the plain calendar page stays open
     "/*/nonprofits/find/",
     "/*/nonprofits/browse/",
     "/*/nonprofits/*/*/",
